@@ -37,13 +37,27 @@ pub type SoftwareOwnerComposerV1 = dyn Fn(
     + Send
     + Sync;
 
+/// Host composition after the live prediction, with later predecessor-bound inputs.
+pub type SoftwareStagedOwnerComposerV1 = dyn Fn(
+        &AgentdIdentity,
+        &RunStartRecordV1,
+        &SoftwarePredictionObservationV1,
+    ) -> Result<crate::AgentdStagedIntelligenceInvocationV1, AgentdError>
+    + Send
+    + Sync;
+
+enum OwnerComposer {
+    Prepared(Arc<SoftwareOwnerComposerV1>),
+    Staged(Arc<SoftwareStagedOwnerComposerV1>),
+}
+
 /// Concrete ordinary Agentd provider. It never accepts model paths, weights,
 /// trust keys, labels, hidden tests or execution permissions from daemon wire.
 pub struct RegisteredSoftwareInvocationProviderV1 {
     predictor: SoftwarePredictionProcessV1,
     tasks: BTreeMap<StableId, RegisteredSoftwareInvocationTaskV1>,
     attempts: PathBuf,
-    compose: Arc<SoftwareOwnerComposerV1>,
+    compose: OwnerComposer,
 }
 
 impl RegisteredSoftwareInvocationProviderV1 {
@@ -52,6 +66,27 @@ impl RegisteredSoftwareInvocationProviderV1 {
         tasks: Vec<RegisteredSoftwareInvocationTaskV1>,
         attempts: PathBuf,
         compose: Arc<SoftwareOwnerComposerV1>,
+    ) -> Result<Self, AgentdError> {
+        Self::with_composer(predictor, tasks, attempts, OwnerComposer::Prepared(compose))
+    }
+
+    /// The actual public prediction is produced/recovered first; later NDU and
+    /// selected-context inputs are constructed inside the canonical owner worker.
+    /// This installs no evaluator key and grants no new execution purpose.
+    pub fn new_staged(
+        predictor: SoftwarePredictionProcessV1,
+        tasks: Vec<RegisteredSoftwareInvocationTaskV1>,
+        attempts: PathBuf,
+        compose: Arc<SoftwareStagedOwnerComposerV1>,
+    ) -> Result<Self, AgentdError> {
+        Self::with_composer(predictor, tasks, attempts, OwnerComposer::Staged(compose))
+    }
+
+    fn with_composer(
+        predictor: SoftwarePredictionProcessV1,
+        tasks: Vec<RegisteredSoftwareInvocationTaskV1>,
+        attempts: PathBuf,
+        compose: OwnerComposer,
     ) -> Result<Self, AgentdError> {
         if !(1..=64).contains(&tasks.len()) || !attempts.is_absolute() || !attempts.is_dir() {
             return Err(invalid(
@@ -83,6 +118,22 @@ impl AgentdIntelligenceInvocationProviderV1 for RegisteredSoftwareInvocationProv
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
+        if matches!(&self.compose, OwnerComposer::Staged(_)) {
+            return Err(invalid("staged invocation requires the build_plan entry"));
+        }
+        match self.build_plan(identity, record)? {
+            crate::AgentdIntelligenceInvocationPlanV1::Prepared(value) => Ok(value),
+            crate::AgentdIntelligenceInvocationPlanV1::Staged(_) => {
+                Err(invalid("prepared composer returned a staged invocation"))
+            }
+        }
+    }
+
+    fn build_plan(
+        &self,
+        identity: &AgentdIdentity,
+        record: &RunStartRecordV1,
+    ) -> Result<crate::AgentdIntelligenceInvocationPlanV1, AgentdError> {
         let task = self
             .tasks
             .get(&record.snapshot.run_id)
@@ -101,22 +152,45 @@ impl AgentdIntelligenceInvocationProviderV1 for RegisteredSoftwareInvocationProv
             self.predictor.predict_in_new_directory(request, &attempt)
         }
         .map_err(invalid)?;
-        let mut invocation = (self.compose)(identity, record, &prediction)?;
-        if invocation.semantic_prediction.is_some()
-            || invocation.intuition_product.is_none()
-            || (invocation.inputs.signed_evaluation.is_some()
-                == invocation.inputs.bounded_execution_readiness.is_some())
-        {
-            return Err(invalid(
-                "actual current owner signatures and sole live prediction required",
-            ));
+        match &self.compose {
+            OwnerComposer::Prepared(compose) => {
+                let mut invocation = compose(identity, record, &prediction)?;
+                if invocation.semantic_prediction.is_some()
+                    || invocation.intuition_product.is_none()
+                    || (invocation.inputs.signed_evaluation.is_some()
+                        == invocation.inputs.bounded_execution_readiness.is_some())
+                {
+                    return Err(invalid(
+                        "actual current owner signatures and sole live prediction required",
+                    ));
+                }
+                prediction
+                    .require_policy_input(&invocation.inputs.intuition_request)
+                    .map_err(invalid)?;
+                invocation.semantic_prediction = Some(prediction);
+                invocation.validate(identity, record)?;
+                Ok(crate::AgentdIntelligenceInvocationPlanV1::Prepared(
+                    invocation,
+                ))
+            }
+            OwnerComposer::Staged(compose) => {
+                let mut invocation = compose(identity, record, &prediction)?;
+                if invocation.semantic_prediction.is_some()
+                    || invocation.intuition_product.is_none()
+                {
+                    return Err(invalid(
+                        "actual policy material and sole live prediction required",
+                    ));
+                }
+                prediction
+                    .require_policy_input(&invocation.inputs.intuition_request)
+                    .map_err(invalid)?;
+                invocation.semantic_prediction = Some(prediction);
+                let plan = crate::AgentdIntelligenceInvocationPlanV1::Staged(invocation);
+                plan.validate(identity, record)?;
+                Ok(plan)
+            }
         }
-        prediction
-            .require_policy_input(&invocation.inputs.intuition_request)
-            .map_err(invalid)?;
-        invocation.semantic_prediction = Some(prediction);
-        invocation.validate(identity, record)?;
-        Ok(invocation)
     }
 }
 

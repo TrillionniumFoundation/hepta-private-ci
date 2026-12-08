@@ -1,6 +1,7 @@
 //! Bounded execution of the existing canonical owner composition.
 
 use super::*;
+use crate::intelligence_staged::AgentdOwnerInputPlanV1;
 
 impl AgentdIntelligenceProductRunnerV1 {
     /// Live model work shares the existing bounded owner pool. The permit stays
@@ -11,7 +12,7 @@ impl AgentdIntelligenceProductRunnerV1 {
         provider: std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>,
         identity: crate::AgentdIdentity,
         record: codex_hepta_learning_ledger::RunStartRecordV1,
-    ) -> Result<crate::AgentdIntelligenceInvocationV1, crate::AgentdError> {
+    ) -> Result<crate::AgentdIntelligenceInvocationPlanV1, crate::AgentdError> {
         let now =
             wall_clock_ms().map_err(|error| crate::AgentdError::Protocol(error.to_string()))?;
         let deadline = record.admission.deadline_unix_micros / 1000;
@@ -22,7 +23,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                 crate::AgentdError::Invalid("canonical invocation deadline elapsed".into())
             })?;
         let worker = self
-            .spawn_owner_work(move || provider.build(&identity, &record))
+            .spawn_owner_work(move || provider.build_plan(&identity, &record))
             .map_err(|error| crate::AgentdError::Protocol(error.to_string()))?;
         timeout(Duration::from_millis(remaining.min(600_000)), worker)
             .await
@@ -125,8 +126,13 @@ impl AgentdIntelligenceProductRunnerV1 {
         fence_bytes.extend_from_slice(&generation.to_be_bytes());
         fence_bytes.extend_from_slice(&generation.to_be_bytes());
         let fence = Digest32::of_bytes(&fence_bytes).to_string();
-        self.prepare_with_run_fence(request, inputs, generation, fence)
-            .await
+        self.prepare_with_run_fence(
+            request,
+            AgentdOwnerInputPlanV1::Prepared(inputs),
+            generation,
+            fence,
+        )
+        .await
     }
 
     /// The signed ObjectiveStart path supplies the previously revalidated durable
@@ -136,6 +142,16 @@ impl AgentdIntelligenceProductRunnerV1 {
         record: &codex_hepta_learning_ledger::RunStartRecordV1,
         request: CanonicalIntelligenceRunRequestV1,
         inputs: AgentdIntelligenceOwnerInputsV1,
+    ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+        self.prepare_plan_for_run_start(record, request, AgentdOwnerInputPlanV1::Prepared(inputs))
+            .await
+    }
+
+    pub(crate) async fn prepare_plan_for_run_start(
+        &self,
+        record: &codex_hepta_learning_ledger::RunStartRecordV1,
+        request: CanonicalIntelligenceRunRequestV1,
+        inputs: AgentdOwnerInputPlanV1,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
         self.prepare_with_run_fence(
             request,
@@ -149,7 +165,7 @@ impl AgentdIntelligenceProductRunnerV1 {
     async fn prepare_with_run_fence(
         &self,
         request: CanonicalIntelligenceRunRequestV1,
-        mut inputs: AgentdIntelligenceOwnerInputsV1,
+        inputs: AgentdOwnerInputPlanV1,
         generation: u64,
         fence_digest: String,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
@@ -160,7 +176,7 @@ impl AgentdIntelligenceProductRunnerV1 {
             .map(|candidate| candidate.candidate_id.clone())
             .collect::<Vec<_>>();
         let intuition_ids = inputs
-            .intuition_request
+            .intuition_request()
             .candidates
             .iter()
             .map(|candidate| candidate.candidate_id.clone())
@@ -178,20 +194,43 @@ impl AgentdIntelligenceProductRunnerV1 {
             .ok_or(AgentdIntelligenceProductError::Clock)?;
         let authority_file = self.authority_file.clone();
         let authority_verifier = self.authority_verifier.clone();
-        let evaluation_session = self.prepare_evaluation_session(&request, &mut inputs)?;
+        let mut ports = match inputs {
+            AgentdOwnerInputPlanV1::Prepared(mut inputs) => {
+                let evaluation_session = self.prepare_evaluation_session(&request, &mut inputs)?;
+                AgentdOwnerPortsV1::new(inputs, evaluation_session)
+            }
+            AgentdOwnerInputPlanV1::Staged {
+                inputs,
+                prediction,
+                has_intuition_product,
+            } => {
+                let evaluation = staged_evaluation::AgentdStagedEvaluationContextV1 {
+                    request: request.clone(),
+                    intuition_request: inputs.intuition_request.clone(),
+                    prediction,
+                    has_intuition_product,
+                    authority_file: authority_file.clone(),
+                    authority_verifier: authority_verifier.clone(),
+                    trust: self.evaluation_trust.clone(),
+                    qualification: self.bounded_execution.clone(),
+                };
+                AgentdOwnerPortsV1::new_staged(inputs, evaluation)
+            }
+        };
         let mut worker = self.spawn_owner_work(move || {
-            let mut ports = AgentdOwnerPortsV1::new(inputs, evaluation_session);
             let mut oracle = FileBackedFreshnessOracleV1::new(authority_file, authority_verifier);
-            prepare_intelligence_run(request, &mut ports, &mut oracle)
+            let outcome = prepare_intelligence_run(request, &mut ports, &mut oracle)?;
+            Ok((outcome, ports.neural_computation.take()))
         })?;
-        let outcome = timeout(Duration::from_micros(timeout_micros), &mut worker)
-            .await
-            .map_err(|_| {
-                worker.abort();
-                AgentdIntelligenceProductError::TimedOut
-            })?
-            .map_err(|_| AgentdIntelligenceProductError::WorkerCrashed)?
-            .map_err(AgentdIntelligenceProductError::Canonical)?;
+        let (outcome, neural_computation) =
+            timeout(Duration::from_micros(timeout_micros), &mut worker)
+                .await
+                .map_err(|_| {
+                    worker.abort();
+                    AgentdIntelligenceProductError::TimedOut
+                })?
+                .map_err(|_| AgentdIntelligenceProductError::WorkerCrashed)?
+                .map_err(AgentdIntelligenceProductError::Canonical)?;
 
         match outcome {
             CanonicalRunOutcomeV1::Ready(envelope) => {
@@ -201,6 +240,9 @@ impl AgentdIntelligenceProductRunnerV1 {
                 );
                 validate_current_snapshot(&snapshot, &mut oracle)
                     .map_err(AgentdIntelligenceProductError::Canonical)?;
+                let neural_state = neural_computation
+                    .map(|computation| computation.bind(&envelope))
+                    .transpose()?;
                 let mut bytes = b"hepta.agentd.intelligence-dispatch-proposal.v1\0".to_vec();
                 bytes.extend_from_slice(envelope.envelope_digest.as_array());
                 bytes.extend_from_slice(snapshot.revocation_frontier_digest().as_array());
@@ -242,6 +284,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                         run_snapshot,
                         context_attachment,
                         evaluation_purpose: self.evaluation_purpose(),
+                        neural_state,
                     },
                 ))
             }

@@ -161,6 +161,8 @@ pub use cell_semantic_provider::RegisteredSoftwareInvocationProviderV1;
 pub use cell_semantic_provider::RegisteredSoftwareInvocationTaskV1;
 #[cfg(unix)]
 pub use cell_semantic_provider::SoftwareOwnerComposerV1;
+#[cfg(unix)]
+pub use cell_semantic_provider::SoftwareStagedOwnerComposerV1;
 pub use cell_semantic_source::SemanticActivationV1;
 pub use cell_semantic_source::SemanticInferenceCostV1;
 pub use cell_semantic_source::SoftwarePredictionObservationV1;

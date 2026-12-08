@@ -23,7 +23,7 @@ impl AgentdState {
     pub(super) async fn execute_registered_software(
         &self,
         record: &RunStartRecordV1,
-        prediction: Option<SoftwarePredictionObservationV1>,
+        prediction: Option<&SoftwarePredictionObservationV1>,
         admission: &CanonicalIntuitionAdmissionV2,
     ) -> Result<(), AgentdError> {
         let invalid = |reason: &str| AgentdError::Invalid(format!("registered program: {reason}"));
@@ -70,7 +70,7 @@ impl AgentdState {
                 &self.identity,
                 host.process.qualification(),
                 observation,
-                &prediction,
+                prediction,
                 Arc::clone(&host.learning),
             )
             .map_err(error)?,
