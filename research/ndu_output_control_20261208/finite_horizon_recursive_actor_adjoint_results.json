@@ -1,0 +1,1347 @@
+{
+  "action_costs": {
+    "deep": 2,
+    "light": 1
+  },
+  "actor_adjoint_rows": [
+    {
+      "adjoint": {
+        "exact": "1",
+        "float": 1.0
+      },
+      "physical_transition_row_sum": {
+        "exact": "1",
+        "float": 1.0
+      },
+      "propagation_row_sum": {
+        "exact": "65755953638657580787172819738/131465939918495535264464343025",
+        "float": 0.5001748261140799
+      },
+      "state": [
+        0,
+        0,
+        3
+      ]
+    },
+    {
+      "adjoint": {
+        "exact": "35849797973060979394588272196/657329699592477676322321715125",
+        "float": 0.05453853369973493
+      },
+      "physical_transition_row_sum": {
+        "exact": "1",
+        "float": 1.0
+      },
+      "propagation_row_sum": {
+        "exact": "182/361",
+        "float": 0.5041551246537396
+      },
+      "state": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "adjoint": {
+        "exact": "149969821395771306637580165202/657329699592477676322321715125",
+        "float": 0.22815007672519216
+      },
+      "physical_transition_row_sum": {
+        "exact": "1",
+        "float": 1.0
+      },
+      "propagation_row_sum": {
+        "exact": "6131797565/12172046929",
+        "float": 0.5037605918517241
+      },
+      "state": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "adjoint": {
+        "exact": "330998885392773601811189772/2274497230423798187966511125",
+        "float": 0.1455261764953215
+      },
+      "physical_transition_row_sum": {
+        "exact": "1",
+        "float": 1.0
+      },
+      "propagation_row_sum": {
+        "exact": "146/289",
+        "float": 0.5051903114186851
+      },
+      "state": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "adjoint": {
+        "exact": "47301470945944046980261817184/657329699592477676322321715125",
+        "float": 0.0719600391938313
+      },
+      "physical_transition_row_sum": {
+        "exact": "1",
+        "float": 1.0
+      },
+      "propagation_row_sum": {
+        "exact": "34538048975/68629328784",
+        "float": 0.5032549434324656
+      },
+      "state": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "adjoint": {
+        "exact": "341872097259895267527613125/5258637596739821410578573721",
+        "float": 0.06501153406575202
+      },
+      "physical_transition_row_sum": {
+        "exact": "1",
+        "float": 1.0
+      },
+      "propagation_row_sum": {
+        "exact": "326/625",
+        "float": 0.5216
+      },
+      "state": [
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "adjoint": {
+        "exact": "153591444643640953061863647/5258637596739821410578573721",
+        "float": 0.029207459502222113
+      },
+      "physical_transition_row_sum": {
+        "exact": "1",
+        "float": 1.0
+      },
+      "propagation_row_sum": {
+        "exact": "194/361",
+        "float": 0.5373961218836565
+      },
+      "state": [
+        2,
+        1,
+        1
+      ]
+    }
+  ],
+  "actor_paths": {
+    "maximum_cost": 3,
+    "maximum_steps": 3,
+    "paths": 16,
+    "paths_stopping_before_horizon": 8,
+    "total_probability": {
+      "exact": "1",
+      "float": 1.0
+    }
+  },
+  "bellman_audit": {
+    "(0, 0, 3)": {
+      "active_actions": [
+        "deep"
+      ],
+      "candidates": {
+        "deep": {
+          "gradient": [
+            {
+              "exact": "109/77315",
+              "float": 0.0014098169824742935
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "19052/1623615",
+              "float": 0.01173430893407612
+            },
+            {
+              "exact": "144341/10824100",
+              "float": 0.013335150266534862
+            },
+            {
+              "exact": "13781/541205",
+              "float": 0.025463548932474756
+            }
+          ],
+          "value": {
+            "exact": "719/658",
+            "float": 1.0927051671732524
+          }
+        },
+        "light": {
+          "gradient": [
+            {
+              "exact": "1607/1082410",
+              "float": 0.0014846499939948818
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "12676/1623615",
+              "float": 0.007807269580534794
+            },
+            {
+              "exact": "194941/10824100",
+              "float": 0.01800990382572223
+            },
+            {
+              "exact": "15998/541205",
+              "float": 0.029559963414972145
+            }
+          ],
+          "value": {
+            "exact": "699/658",
+            "float": 1.0623100303951367
+          }
+        },
+        "stop": {
+          "gradient": [
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            }
+          ],
+          "value": {
+            "exact": "1",
+            "float": 1.0
+          }
+        }
+      },
+      "chosen": "deep",
+      "positive_gap": {
+        "exact": "10/329",
+        "float": 0.030395136778115502
+      },
+      "value": {
+        "gradient": [
+          {
+            "exact": "109/77315",
+            "float": 0.0014098169824742935
+          },
+          {
+            "exact": "0",
+            "float": 0.0
+          },
+          {
+            "exact": "19052/1623615",
+            "float": 0.01173430893407612
+          },
+          {
+            "exact": "144341/10824100",
+            "float": 0.013335150266534862
+          },
+          {
+            "exact": "13781/541205",
+            "float": 0.025463548932474756
+          }
+        ],
+        "value": {
+          "exact": "719/658",
+          "float": 1.0927051671732524
+        }
+      }
+    },
+    "(1, 0, 1)": {
+      "active_actions": [
+        "light"
+      ],
+      "candidates": {
+        "light": {
+          "gradient": [
+            {
+              "exact": "2/1805",
+              "float": 0.00110803324099723
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "16/5415",
+              "float": 0.0029547553093259462
+            },
+            {
+              "exact": "1/50",
+              "float": 0.02
+            },
+            {
+              "exact": "1/95",
+              "float": 0.010526315789473684
+            }
+          ],
+          "value": {
+            "exact": "39/38",
+            "float": 1.0263157894736843
+          }
+        },
+        "stop": {
+          "gradient": [
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            }
+          ],
+          "value": {
+            "exact": "1",
+            "float": 1.0
+          }
+        }
+      },
+      "chosen": "light",
+      "positive_gap": {
+        "exact": "1/38",
+        "float": 0.02631578947368421
+      },
+      "value": {
+        "gradient": [
+          {
+            "exact": "2/1805",
+            "float": 0.00110803324099723
+          },
+          {
+            "exact": "0",
+            "float": 0.0
+          },
+          {
+            "exact": "16/5415",
+            "float": 0.0029547553093259462
+          },
+          {
+            "exact": "1/50",
+            "float": 0.02
+          },
+          {
+            "exact": "1/95",
+            "float": 0.010526315789473684
+          }
+        ],
+        "value": {
+          "exact": "39/38",
+          "float": 1.0263157894736843
+        }
+      }
+    },
+    "(1, 0, 2)": {
+      "active_actions": [
+        "deep"
+      ],
+      "candidates": {
+        "deep": {
+          "gradient": [
+            {
+              "exact": "4/1445",
+              "float": 0.002768166089965398
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "16/1445",
+              "float": 0.011072664359861591
+            },
+            {
+              "exact": "1/50",
+              "float": 0.02
+            },
+            {
+              "exact": "3/170",
+              "float": 0.01764705882352941
+            }
+          ],
+          "value": {
+            "exact": "37/34",
+            "float": 1.088235294117647
+          }
+        },
+        "light": {
+          "gradient": [
+            {
+              "exact": "2897/1156805",
+              "float": 0.0025043114440203838
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "18436/3470415",
+              "float": 0.005312332963060613
+            },
+            {
+              "exact": "185993/5784025",
+              "float": 0.032156327125142097
+            },
+            {
+              "exact": "97479/4627220",
+              "float": 0.021066428654786244
+            }
+          ],
+          "value": {
+            "exact": "1011/962",
+            "float": 1.050935550935551
+          }
+        },
+        "stop": {
+          "gradient": [
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            }
+          ],
+          "value": {
+            "exact": "1",
+            "float": 1.0
+          }
+        }
+      },
+      "chosen": "deep",
+      "positive_gap": {
+        "exact": "305/8177",
+        "float": 0.037299743182096126
+      },
+      "value": {
+        "gradient": [
+          {
+            "exact": "4/1445",
+            "float": 0.002768166089965398
+          },
+          {
+            "exact": "0",
+            "float": 0.0
+          },
+          {
+            "exact": "16/1445",
+            "float": 0.011072664359861591
+          },
+          {
+            "exact": "1/50",
+            "float": 0.02
+          },
+          {
+            "exact": "3/170",
+            "float": 0.01764705882352941
+          }
+        ],
+        "value": {
+          "exact": "37/34",
+          "float": 1.088235294117647
+        }
+      }
+    },
+    "(1, 1, 1)": {
+      "active_actions": [
+        "stop"
+      ],
+      "candidates": {
+        "light": {
+          "gradient": [
+            {
+              "exact": "2/1445",
+              "float": 0.001384083044982699
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "16/1445",
+              "float": 0.011072664359861591
+            },
+            {
+              "exact": "1/50",
+              "float": 0.02
+            },
+            {
+              "exact": "1/85",
+              "float": 0.011764705882352941
+            }
+          ],
+          "value": {
+            "exact": "37/34",
+            "float": 1.088235294117647
+          }
+        },
+        "stop": {
+          "gradient": [
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "1/30",
+              "float": 0.03333333333333333
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            }
+          ],
+          "value": {
+            "exact": "5/4",
+            "float": 1.25
+          }
+        }
+      },
+      "chosen": "stop",
+      "positive_gap": {
+        "exact": "11/68",
+        "float": 0.16176470588235295
+      },
+      "value": {
+        "gradient": [
+          {
+            "exact": "0",
+            "float": 0.0
+          },
+          {
+            "exact": "0",
+            "float": 0.0
+          },
+          {
+            "exact": "1/30",
+            "float": 0.03333333333333333
+          },
+          {
+            "exact": "0",
+            "float": 0.0
+          },
+          {
+            "exact": "0",
+            "float": 0.0
+          }
+        ],
+        "value": {
+          "exact": "5/4",
+          "float": 1.25
+        }
+      }
+    },
+    "(1, 1, 2)": {
+      "active_actions": [
+        "stop"
+      ],
+      "candidates": {
+        "deep": {
+          "gradient": [
+            {
+              "exact": "5/1764",
+              "float": 0.002834467120181406
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "16/1323",
+              "float": 0.012093726379440665
+            },
+            {
+              "exact": "1/50",
+              "float": 0.02
+            },
+            {
+              "exact": "1/56",
+              "float": 0.017857142857142856
+            }
+          ],
+          "value": {
+            "exact": "23/21",
+            "float": 1.0952380952380953
+          }
+        },
+        "light": {
+          "gradient": [
+            {
+              "exact": "1637/981245",
+              "float": 0.0016682887556114935
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "12036/981245",
+              "float": 0.012266049763310896
+            },
+            {
+              "exact": "121562/4906225",
+              "float": 0.02477709440557659
+            },
+            {
+              "exact": "77437/3924980",
+              "float": 0.019729272505847162
+            }
+          ],
+          "value": {
+            "exact": "973/886",
+            "float": 1.0981941309255079
+          }
+        },
+        "stop": {
+          "gradient": [
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "1/30",
+              "float": 0.03333333333333333
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            }
+          ],
+          "value": {
+            "exact": "5/4",
+            "float": 1.25
+          }
+        }
+      },
+      "chosen": "stop",
+      "positive_gap": {
+        "exact": "269/1772",
+        "float": 0.1518058690744921
+      },
+      "value": {
+        "gradient": [
+          {
+            "exact": "0",
+            "float": 0.0
+          },
+          {
+            "exact": "0",
+            "float": 0.0
+          },
+          {
+            "exact": "1/30",
+            "float": 0.03333333333333333
+          },
+          {
+            "exact": "0",
+            "float": 0.0
+          },
+          {
+            "exact": "0",
+            "float": 0.0
+          }
+        ],
+        "value": {
+          "exact": "5/4",
+          "float": 1.25
+        }
+      }
+    },
+    "(2, 0, 0)": {
+      "active_actions": [
+        "stop"
+      ],
+      "candidates": {
+        "stop": {
+          "gradient": [
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            }
+          ],
+          "value": {
+            "exact": "1",
+            "float": 1.0
+          }
+        }
+      },
+      "chosen": "stop",
+      "positive_gap": null,
+      "value": {
+        "gradient": [
+          {
+            "exact": "0",
+            "float": 0.0
+          },
+          {
+            "exact": "0",
+            "float": 0.0
+          },
+          {
+            "exact": "0",
+            "float": 0.0
+          },
+          {
+            "exact": "0",
+            "float": 0.0
+          },
+          {
+            "exact": "0",
+            "float": 0.0
+          }
+        ],
+        "value": {
+          "exact": "1",
+          "float": 1.0
+        }
+      }
+    },
+    "(2, 0, 1)": {
+      "active_actions": [
+        "light"
+      ],
+      "candidates": {
+        "light": {
+          "gradient": [
+            {
+              "exact": "63/15625",
+              "float": 0.004032
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "16/3125",
+              "float": 0.00512
+            },
+            {
+              "exact": "3/100",
+              "float": 0.03
+            },
+            {
+              "exact": "7/625",
+              "float": 0.0112
+            }
+          ],
+          "value": {
+            "exact": "53/50",
+            "float": 1.06
+          }
+        },
+        "stop": {
+          "gradient": [
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            }
+          ],
+          "value": {
+            "exact": "1",
+            "float": 1.0
+          }
+        }
+      },
+      "chosen": "light",
+      "positive_gap": {
+        "exact": "3/50",
+        "float": 0.06
+      },
+      "value": {
+        "gradient": [
+          {
+            "exact": "63/15625",
+            "float": 0.004032
+          },
+          {
+            "exact": "0",
+            "float": 0.0
+          },
+          {
+            "exact": "16/3125",
+            "float": 0.00512
+          },
+          {
+            "exact": "3/100",
+            "float": 0.03
+          },
+          {
+            "exact": "7/625",
+            "float": 0.0112
+          }
+        ],
+        "value": {
+          "exact": "53/50",
+          "float": 1.06
+        }
+      }
+    },
+    "(2, 1, 0)": {
+      "active_actions": [
+        "stop"
+      ],
+      "candidates": {
+        "stop": {
+          "gradient": [
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "1/30",
+              "float": 0.03333333333333333
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            }
+          ],
+          "value": {
+            "exact": "5/4",
+            "float": 1.25
+          }
+        }
+      },
+      "chosen": "stop",
+      "positive_gap": null,
+      "value": {
+        "gradient": [
+          {
+            "exact": "0",
+            "float": 0.0
+          },
+          {
+            "exact": "0",
+            "float": 0.0
+          },
+          {
+            "exact": "1/30",
+            "float": 0.03333333333333333
+          },
+          {
+            "exact": "0",
+            "float": 0.0
+          },
+          {
+            "exact": "0",
+            "float": 0.0
+          }
+        ],
+        "value": {
+          "exact": "5/4",
+          "float": 1.25
+        }
+      }
+    },
+    "(2, 1, 1)": {
+      "active_actions": [
+        "stop"
+      ],
+      "candidates": {
+        "light": {
+          "gradient": [
+            {
+              "exact": "63/9025",
+              "float": 0.006980609418282549
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "48/1805",
+              "float": 0.026592797783933517
+            },
+            {
+              "exact": "3/100",
+              "float": 0.03
+            },
+            {
+              "exact": "7/475",
+              "float": 0.014736842105263158
+            }
+          ],
+          "value": {
+            "exact": "47/38",
+            "float": 1.236842105263158
+          }
+        },
+        "stop": {
+          "gradient": [
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "1/30",
+              "float": 0.03333333333333333
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            }
+          ],
+          "value": {
+            "exact": "5/4",
+            "float": 1.25
+          }
+        }
+      },
+      "chosen": "stop",
+      "positive_gap": {
+        "exact": "1/76",
+        "float": 0.013157894736842105
+      },
+      "value": {
+        "gradient": [
+          {
+            "exact": "0",
+            "float": 0.0
+          },
+          {
+            "exact": "0",
+            "float": 0.0
+          },
+          {
+            "exact": "1/30",
+            "float": 0.03333333333333333
+          },
+          {
+            "exact": "0",
+            "float": 0.0
+          },
+          {
+            "exact": "0",
+            "float": 0.0
+          }
+        ],
+        "value": {
+          "exact": "5/4",
+          "float": 1.25
+        }
+      }
+    }
+  },
+  "bellman_policy": {
+    "(0, 0, 3)": "deep",
+    "(1, 0, 1)": "light",
+    "(1, 0, 2)": "deep",
+    "(1, 1, 1)": "stop",
+    "(1, 1, 2)": "stop",
+    "(2, 0, 0)": "stop",
+    "(2, 0, 1)": "light",
+    "(2, 1, 0)": "stop",
+    "(2, 1, 1)": "stop"
+  },
+  "dependency_sha256": "1069ccd4e7da8347ad8dfa51568753a24331af3449bd58fcfd0e97dc77a2dc67",
+  "exact_recursive_adjoint": [
+    {
+      "exact": "9019445057719334285948945743/6573296995924776763223217151250",
+      "float": 0.0013721341152409647
+    },
+    {
+      "exact": "231592084302523491620170539/657329699592477676322321715125",
+      "float": 0.0003523225627049908
+    },
+    {
+      "exact": "41012732517476137605183662992/9859945493887165144834825726875",
+      "float": 0.004159529334406833
+    },
+    {
+      "exact": "300137612838575913383020740401/13146593991849553526446434302500",
+      "float": 0.022830066329320824
+    },
+    {
+      "exact": "197388134283715621538081796491/6573296995924776763223217151250",
+      "float": 0.03002878683347027
+    }
+  ],
+  "fixed_actor_value": {
+    "gradient": [
+      {
+        "exact": "9019445057719334285948945743/6573296995924776763223217151250",
+        "float": 0.0013721341152409647
+      },
+      {
+        "exact": "231592084302523491620170539/657329699592477676322321715125",
+        "float": 0.0003523225627049908
+      },
+      {
+        "exact": "41012732517476137605183662992/9859945493887165144834825726875",
+        "float": 0.004159529334406833
+      },
+      {
+        "exact": "300137612838575913383020740401/13146593991849553526446434302500",
+        "float": 0.022830066329320824
+      },
+      {
+        "exact": "197388134283715621538081796491/6573296995924776763223217151250",
+        "float": 0.03002878683347027
+      }
+    ],
+    "value": {
+      "exact": "751228464873329/725164643149390",
+      "float": 1.035941936731421
+    }
+  },
+  "formal_TRAIN_DEV_TEST": false,
+  "foundation_model_global_optimality_or_actual_media_gain_claimed": false,
+  "horizon": 3,
+  "infeasible_action_rejected": true,
+  "initial_state": [
+    0,
+    0,
+    3
+  ],
+  "neural_calls": 0,
+  "optimal_action_tie_counterexample": {
+    "left_directional_derivative": {
+      "exact": "0",
+      "float": 0.0
+    },
+    "ordinary_derivative_exists": false,
+    "right_directional_derivative": {
+      "exact": "27/56",
+      "float": 0.48214285714285715
+    },
+    "value": {
+      "exact": "5/4",
+      "float": 1.25
+    }
+  },
+  "optimal_adjoint": [
+    {
+      "exact": "109/77315",
+      "float": 0.0014098169824742935
+    },
+    {
+      "exact": "0",
+      "float": 0.0
+    },
+    {
+      "exact": "19052/1623615",
+      "float": 0.01173430893407612
+    },
+    {
+      "exact": "144341/10824100",
+      "float": 0.013335150266534862
+    },
+    {
+      "exact": "13781/541205",
+      "float": 0.025463548932474756
+    }
+  ],
+  "optimal_adjoint_rows": [
+    {
+      "adjoint": {
+        "exact": "1",
+        "float": 1.0
+      },
+      "physical_transition_row_sum": {
+        "exact": "1",
+        "float": 1.0
+      },
+      "propagation_row_sum": {
+        "exact": "54554/108241",
+        "float": 0.5040049519128611
+      },
+      "state": [
+        0,
+        0,
+        3
+      ]
+    },
+    {
+      "adjoint": {
+        "exact": "18050/108241",
+        "float": 0.1667575133267431
+      },
+      "physical_transition_row_sum": {
+        "exact": "1",
+        "float": 1.0
+      },
+      "propagation_row_sum": {
+        "exact": "182/361",
+        "float": 0.5041551246537396
+      },
+      "state": [
+        1,
+        0,
+        1
+      ]
+    }
+  ],
+  "optimal_paths": {
+    "maximum_cost": 3,
+    "maximum_steps": 2,
+    "paths": 3,
+    "paths_stopping_before_horizon": 3,
+    "total_probability": {
+      "exact": "1",
+      "float": 1.0
+    }
+  },
+  "optimal_value": {
+    "gradient": [
+      {
+        "exact": "109/77315",
+        "float": 0.0014098169824742935
+      },
+      {
+        "exact": "0",
+        "float": 0.0
+      },
+      {
+        "exact": "19052/1623615",
+        "float": 0.01173430893407612
+      },
+      {
+        "exact": "144341/10824100",
+        "float": 0.013335150266534862
+      },
+      {
+        "exact": "13781/541205",
+        "float": 0.025463548932474756
+      }
+    ],
+    "value": {
+      "exact": "719/658",
+      "float": 1.0927051671732524
+    }
+  },
+  "optimizer_updates": 0,
+  "parameter_coordinates": [
+    "controlled_transition_law",
+    "continuation_actor",
+    "terminal_and_stop_payoff",
+    "positive_instant_flow",
+    "positive_discount"
+  ],
+  "policy_information_operator_counterexample": {
+    "declared_joint_kernel_backup": {
+      "gradient": [
+        {
+          "exact": "0",
+          "float": 0.0
+        },
+        {
+          "exact": "-4/9",
+          "float": -0.4444444444444444
+        },
+        {
+          "exact": "0",
+          "float": 0.0
+        },
+        {
+          "exact": "0",
+          "float": 0.0
+        },
+        {
+          "exact": "0",
+          "float": 0.0
+        }
+      ],
+      "value": {
+        "exact": "7/6",
+        "float": 1.1666666666666667
+      }
+    },
+    "different_expected_action_utility": {
+      "gradient": [
+        {
+          "exact": "0",
+          "float": 0.0
+        },
+        {
+          "exact": "-1/2",
+          "float": -0.5
+        },
+        {
+          "exact": "0",
+          "float": 0.0
+        },
+        {
+          "exact": "0",
+          "float": 0.0
+        },
+        {
+          "exact": "0",
+          "float": 0.0
+        }
+      ],
+      "value": {
+        "exact": "5/4",
+        "float": 1.25
+      }
+    },
+    "different_extra_action_information_CE": {
+      "gradient": [
+        {
+          "exact": "0",
+          "float": 0.0
+        },
+        {
+          "exact": "-12/25",
+          "float": -0.48
+        },
+        {
+          "exact": "0",
+          "float": 0.0
+        },
+        {
+          "exact": "0",
+          "float": 0.0
+        },
+        {
+          "exact": "0",
+          "float": 0.0
+        }
+      ],
+      "value": {
+        "exact": "6/5",
+        "float": 1.2
+      }
+    }
+  },
+  "random_draws": 0,
+  "schema": "hepta.finite-horizon-recursive.actor-adjoint-reference.v1",
+  "source_sha256": "c1562f43b4cc944f349eca1d9e4850afa78485e3793ed30015dafd247ff2b922",
+  "status": "passed",
+  "unique_optimal_actions_envelope_valid_locally": true,
+  "wrong_physical_visitation_adjoint": [
+    {
+      "exact": "3196985358227046673646627249180307015937073190617509/915177584106538123215950566218030426012319615470000000",
+      "float": 0.003493295086929137
+    },
+    {
+      "exact": "2027240997021443109335123599018225225408796611393/2928568269140921994291041811897697363239422769504000",
+      "float": 0.0006922293799270461
+    },
+    {
+      "exact": "1811/60000",
+      "float": 0.030183333333333333
+    },
+    {
+      "exact": "51/1250",
+      "float": 0.0408
+    },
+    {
+      "exact": "950699046265655624796100803/23287925138326919824272400000",
+      "float": 0.040823690415468114
+    }
+  ]
+}
