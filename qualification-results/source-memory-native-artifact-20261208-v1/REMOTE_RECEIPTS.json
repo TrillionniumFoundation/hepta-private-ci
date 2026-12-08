@@ -1,0 +1,148 @@
+{
+  "schema": "hepta.native-memory-artifact-remote-receipts.v1",
+  "gate_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"import pathlib,hashlib,json,subprocess,os,time,sys\\nroot=pathlib.Path('/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261207-rust')\\nout=pathlib.Path('/home/qian-qi/hepta-cell-closure-ca1a-memory-artifact-gate-20261208-v1')\\nout.mkdir(mode=0o700)\\nexpected={'hepta-agentd/src/lib.rs':'7d8bb3b30fd2ffb7692627f4b1acb2b0040ff9cd0ef2bbd020d6da54fba69093','hepta-agentd/src/observed_goal_error_shadow.rs':'e98eaf4c85d82b22ef63faf29aac9e42352b8582be6cdaca66d4296d8d9ef832','hepta-agentd/src/observed_goal_error_prospective.rs':'abb245ac41efd57d719e5fc781d55680ca03f4b9a9a9745446ac970a5fccbeba','hepta-agentd/src/observed_goal_error_shadow_tests.rs':'9e6b0f3b9dbab6c5a8d59338d2074dc73953dcea4e52d05edfe2e57231d5e466','hepta-neuron/src/lib.rs':'c1753fd30bb7d5e0958b0572dbd466c5d69f8f88c721f0c36b062c60b47234c0','hepta-neuron/src/cell_capsule_artifact.rs':'ea6704c97fb640b63591ecdb1360141e19cd520a1f986f5028f5c4bd6af61582'}\\nfor name,sha in expected.items(): assert hashlib.sha256((root/'codex-rs'/name).read_bytes()).hexdigest()==sha,name\\ndef snapshot():\\n result={}\\n for crate in sorted((root/'codex-rs').glob('hepta-*')):\\n  if not crate.is_dir():continue\\n  for p in sorted(crate.rglob('*')):\\n   if not p.is_file() or p.is_symlink() or any(v in ('target','__pycache__','.git') for v in p.parts):continue\\n   result[p.relative_to(root).as_posix()]=hashlib.sha256(p.read_bytes()).hexdigest()\\n for name in ['justfile','scripts/run-nextest.py','scripts/format.py','scripts/just-shell.py','codex-rs/Cargo.toml','codex-rs/Cargo.lock','codex-rs/.config/nextest.toml','codex-rs/rust-toolchain.toml']:\\n  result[name]=hashlib.sha256((root/name).read_bytes()).hexdigest()\\n return result\\npre=snapshot()\\n(out/'SOURCE-BEFORE.json').write_text(json.dumps(pre,sort_keys=True,indent=2)+'\\\\n')\\nenv=os.environ.copy();env.update(PATH='/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin',CARGO_BUILD_JOBS='2',CARGO_NET_OFFLINE='true',HEPTA_MEMORY_ARTIFACT_ORIGINALS='/home/qian-qi/hepta-cell-closure-ca1a-memory-artifact-originals-20261208-v1')\\ncommands=[['/home/qian-qi/.cargo/bin/just','test','-p','codex-hepta-agentd','--retries','0'],['/home/qian-qi/.cargo/bin/just','test','-p','codex-hepta-agentd','--retries','0','--run-ignored','only','-E','test(source_memory_artifact::tests::read_original_cold_artifacts_and_rehashed_mutants)']]\\nrecords=[]\\nfor index,argv in enumerate(commands):\\n began=time.perf_counter_ns()\\n with (out/f'TEST-{index}.stdout').open('wb') as stdout,(out/f'TEST-{index}.stderr').open('wb') as stderr:\\n  p=subprocess.run(argv,cwd=root/'codex-rs',env=env,stdout=stdout,stderr=stderr)\\n record={'argv':argv,'returncode':p.returncode,'wall_ns':time.perf_counter_ns()-began}\\n records.append(record);(out/f'TEST-{index}.json').write_text(json.dumps(record,sort_keys=True)+'\\\\n')\\n print(json.dumps(record,sort_keys=True),flush=True)\\n if p.returncode: break\\npost=snapshot();(out/'SOURCE-AFTER.json').write_text(json.dumps(post,sort_keys=True,indent=2)+'\\\\n')\\nresult={'schema':'hepta.native-memory-artifact-gate.v1','commands':records,'source_files':len(pre),'source_unchanged':pre==post,'new_model_forwards':0,'new_program_executions':0,'new_training':0,'original_artifact_files':33,'result':'PASS' if len(records)==2 and all(r['returncode']==0 for r in records) and pre==post else 'FAILED'}\\n(out/'RESULT.json').write_text(json.dumps(result,sort_keys=True,indent=2)+'\\\\n');print(json.dumps(result,sort_keys=True),flush=True)\\nsys.exit(0 if result['result']=='PASS' else 1)\\n\"\n    ],\n    \"created_unix_ms\": 1796713459856,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a25477b090-e37d-1aee1\",\n    \"idempotency_key\": \"ca1a-memory-native-artifact-full-gate-20261208-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25477b090-e37d-1aee1\",\n    \"request_digest\": \"a06ac00c7cb86f92201132692496e19f200798f02b25c408b83b6bf76b92ee8c\",\n    \"request_fingerprint\": 11559262553464401810,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a25477b090-e37d-1aee1\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a25477b090-e37d-1aee1\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "gate_read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a25477b090-e37d-1aee1\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2261726776223a205b222f686f6d652f7169616e2d71692f2e636172676f2f62696e2f6a757374222c202274657374222c20222d70222c2022636f6465782d68657074612d6167656e7464222c20222d2d72657472696573222c202230225d2c202272657475726e636f6465223a20302c202277616c6c5f6e73223a203334373933393336303531337d0a7b2261726776223a205b222f686f6d652f7169616e2d71692f2e636172676f2f62696e2f6a757374222c202274657374222c20222d70222c2022636f6465782d68657074612d6167656e7464222c20222d2d72657472696573222c202230222c20222d2d72756e2d69676e6f726564222c20226f6e6c79222c20222d45222c20227465737428736f757263655f6d656d6f72795f61727469666163743a3a74657374733a3a726561645f6f726967696e616c5f636f6c645f6172746966616374735f616e645f72656861736865645f6d7574616e747329225d2c202272657475726e636f6465223a20302c202277616c6c5f6e73223a2031303430303335343531377d0a7b22636f6d6d616e6473223a205b7b2261726776223a205b222f686f6d652f7169616e2d71692f2e636172676f2f62696e2f6a757374222c202274657374222c20222d70222c2022636f6465782d68657074612d6167656e7464222c20222d2d72657472696573222c202230225d2c202272657475726e636f6465223a20302c202277616c6c5f6e73223a203334373933393336303531337d2c207b2261726776223a205b222f686f6d652f7169616e2d71692f2e636172676f2f62696e2f6a757374222c202274657374222c20222d70222c2022636f6465782d68657074612d6167656e7464222c20222d2d72657472696573222c202230222c20222d2d72756e2d69676e6f726564222c20226f6e6c79222c20222d45222c20227465737428736f757263655f6d656d6f72795f61727469666163743a3a74657374733a3a726561645f6f726967696e616c5f636f6c645f6172746966616374735f616e645f72656861736865645f6d7574616e747329225d2c202272657475726e636f6465223a20302c202277616c6c5f6e73223a2031303430303335343531377d5d2c20226e65775f6d6f64656c5f666f727761726473223a20302c20226e65775f70726f6772616d5f657865637574696f6e73223a20302c20226e65775f747261696e696e67223a20302c20226f726967696e616c5f61727469666163745f66696c6573223a2033332c2022726573756c74223a202250415353222c2022736368656d61223a202268657074612e6e61746976652d6d656d6f72792d61727469666163742d676174652e7631222c2022736f757263655f66696c6573223a20313932342c2022736f757263655f756e6368616e676564223a20747275657d0a\",\n    \"eof\": true,\n    \"next_offset\": 1037,\n    \"offset\": 0,\n    \"size\": 1037,\n    \"text\": \"{\\\"argv\\\": [\\\"/home/qian-qi/.cargo/bin/just\\\", \\\"test\\\", \\\"-p\\\", \\\"codex-hepta-agentd\\\", \\\"--retries\\\", \\\"0\\\"], \\\"returncode\\\": 0, \\\"wall_ns\\\": 347939360513}\\n{\\\"argv\\\": [\\\"/home/qian-qi/.cargo/bin/just\\\", \\\"test\\\", \\\"-p\\\", \\\"codex-hepta-agentd\\\", \\\"--retries\\\", \\\"0\\\", \\\"--run-ignored\\\", \\\"only\\\", \\\"-E\\\", \\\"test(source_memory_artifact::tests::read_original_cold_artifacts_and_rehashed_mutants)\\\"], \\\"returncode\\\": 0, \\\"wall_ns\\\": 10400354517}\\n{\\\"commands\\\": [{\\\"argv\\\": [\\\"/home/qian-qi/.cargo/bin/just\\\", \\\"test\\\", \\\"-p\\\", \\\"codex-hepta-agentd\\\", \\\"--retries\\\", \\\"0\\\"], \\\"returncode\\\": 0, \\\"wall_ns\\\": 347939360513}, {\\\"argv\\\": [\\\"/home/qian-qi/.cargo/bin/just\\\", \\\"test\\\", \\\"-p\\\", \\\"codex-hepta-agentd\\\", \\\"--retries\\\", \\\"0\\\", \\\"--run-ignored\\\", \\\"only\\\", \\\"-E\\\", \\\"test(source_memory_artifact::tests::read_original_cold_artifacts_and_rehashed_mutants)\\\"], \\\"returncode\\\": 0, \\\"wall_ns\\\": 10400354517}], \\\"new_model_forwards\\\": 0, \\\"new_program_executions\\\": 0, \\\"new_training\\\": 0, \\\"original_artifact_files\\\": 33, \\\"result\\\": \\\"PASS\\\", \\\"schema\\\": \\\"hepta.native-memory-artifact-gate.v1\\\", \\\"source_files\\\": 1924, \\\"source_unchanged\\\": true}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "fix_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"fix\",\n      \"-p\",\n      \"codex-hepta-agentd\"\n    ],\n    \"created_unix_ms\": 1796713941356,\n    \"cwd\": \"/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261207-rust/codex-rs\",\n    \"env_keys\": [\n      \"CARGO_BUILD_JOBS\",\n      \"CARGO_NET_OFFLINE\",\n      \"PATH\"\n    ],\n    \"executable\": \"/home/qian-qi/.cargo/bin/just\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2547f096c-e37d-1af8f\",\n    \"idempotency_key\": \"ca1a-memory-native-artifact-agentd-fix-20261208-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2547f096c-e37d-1af8f\",\n    \"request_digest\": \"d66bc16fe04f49febbac45b374de21614a2df78f83bf87eb088c1cd274d26c62\",\n    \"request_fingerprint\": 15450655632873441790,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2547f096c-e37d-1af8f\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2547f096c-e37d-1af8f\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "fix_status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1796714039843,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2547f096c-e37d-1af8f\",\n  \"launch_nonce\": \"d4bdc61375b8cd0d9db1c78e40f3381c\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 74476,\n      \"stored\": 74476\n    },\n    \"stdout\": {\n      \"seen\": 0,\n      \"stored\": 0\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "fmt_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"import pathlib,json,hashlib,subprocess,os,time,sys\\nroot=pathlib.Path('/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261207-rust')\\nout=pathlib.Path('/home/qian-qi/hepta-cell-closure-ca1a-memory-artifact-gate-20261208-v1')\\nold=json.loads((out/'SOURCE-AFTER.json').read_text())\\nbefore={p:hashlib.sha256((root/p).read_bytes()).hexdigest() for p in old}\\n(out/'SOURCE-PRE-FMT.json').write_text(json.dumps(before,sort_keys=True,indent=2)+'\\\\n')\\nenv=os.environ.copy();env.update(PATH='/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin',CARGO_BUILD_JOBS='2',CARGO_NET_OFFLINE='true')\\nbegan=time.perf_counter_ns()\\nwith (out/'FMT.stdout').open('xb') as stdout,(out/'FMT.stderr').open('xb') as stderr:\\n p=subprocess.run(['/home/qian-qi/.cargo/bin/just','fmt'],cwd=root/'codex-rs',env=env,stdout=stdout,stderr=stderr)\\nafter={p:hashlib.sha256((root/p).read_bytes()).hexdigest() for p in old}\\n(out/'SOURCE-POST-FMT.json').write_text(json.dumps(after,sort_keys=True,indent=2)+'\\\\n')\\nresult={'returncode':p.returncode,'wall_ns':time.perf_counter_ns()-began,'posttest_fix_changed':[x for x in old if old[x]!=before[x]],'fmt_changed':[x for x in old if before[x]!=after[x]],'tests_repeated_after_fix_or_fmt':False}\\n(out/'FMT.json').write_text(json.dumps(result,sort_keys=True,indent=2)+'\\\\n')\\nprint(json.dumps(result,sort_keys=True),flush=True)\\nsys.exit(p.returncode)\\n\"\n    ],\n    \"created_unix_ms\": 1796714078107,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a254811f9b-e37d-1afb9\",\n    \"idempotency_key\": \"ca1a-native-joint-memory-history-capsule-fmt-20261208-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a254811f9b-e37d-1afb9\",\n    \"request_digest\": \"7ddf60e600ea99becd331ddd120629248b7f60547e0d2231fb4ac2c59886f58d\",\n    \"request_fingerprint\": 9070074715521587646,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a254811f9b-e37d-1afb9\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a254811f9b-e37d-1afb9\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "fmt_terminal": {
+    "at_unix_ms": 1796714089551,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a254811f9b-e37d-1afb9",
+    "launch_nonce": "adee814e7c5ad2d3b0139d989ef09c41",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 823,
+        "stored": 823
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "archive": {
+    "members": 24,
+    "original_files": 23,
+    "path": "/home/qian-qi/.local/state/hepta-cell-research/native-memory-artifact-gate-ca1a-20261208-v1.tar.gz",
+    "sha256": "88e90d99313023a5fbc6c0d4b32f4804170e97fe528ebfa9ce7467b85350e57d",
+    "size": 417852
+  },
+  "archive_chunks": [
+    {
+      "offset": 0,
+      "next": 65536,
+      "sha256": "b8e87d71088a205f725e1342afcb94f880abf2ea71c948587630df000095b02d",
+      "version": "2050:55344276:417852:1796714310234881677:1796714310234881677"
+    },
+    {
+      "offset": 65536,
+      "next": 131072,
+      "sha256": "73b111e987eec350a169b7bd75998ad4967dac22515c712f58bfa606fd7e2577",
+      "version": "2050:55344276:417852:1796714310234881677:1796714310234881677"
+    },
+    {
+      "offset": 131072,
+      "next": 196608,
+      "sha256": "01c05eece123e381835b83f88f5b79fa81ecb25d0f85aae49536051e6131537a",
+      "version": "2050:55344276:417852:1796714310234881677:1796714310234881677"
+    },
+    {
+      "offset": 196608,
+      "next": 262144,
+      "sha256": "4e84fc3d789e49eec49cdd9a8ecbd365c538251368c185414ddebe15b89df792",
+      "version": "2050:55344276:417852:1796714310234881677:1796714310234881677"
+    },
+    {
+      "offset": 262144,
+      "next": 327680,
+      "sha256": "9dbbc753f574295986b71abce9950ecde10f4e4fdb6cbde13169f78b14f2b4f5",
+      "version": "2050:55344276:417852:1796714310234881677:1796714310234881677"
+    },
+    {
+      "offset": 327680,
+      "next": 393216,
+      "sha256": "7b033e1bc6ea436fa11151c1f1e987ce143d7f1096b2577619f0963c02aae675",
+      "version": "2050:55344276:417852:1796714310234881677:1796714310234881677"
+    },
+    {
+      "offset": 393216,
+      "next": 417852,
+      "sha256": "65b6c7d52e837ecc78a3bdb491007c5fbe72323ef5f1ae7af5a81bcde6b3e7c2",
+      "version": "2050:55344276:417852:1796714310234881677:1796714310234881677"
+    }
+  ],
+  "archive_local_validation": {
+    "chunk_id": "c5293a",
+    "wall_time_seconds": 0.00003707,
+    "exit_code": 0,
+    "original_token_count": 34,
+    "output": "{\"archive_sha256\": \"88e90d99313023a5fbc6c0d4b32f4804170e97fe528ebfa9ce7467b85350e57d\", \"verified_original_files\": 23, \"size\": 417852}\n"
+  }
+}
