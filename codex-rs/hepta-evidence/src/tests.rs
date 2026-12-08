@@ -24,6 +24,62 @@ fn sqlite_config(temp: &TempDir) -> SqliteConfig {
     )
 }
 
+#[tokio::test]
+async fn signed_recovery_binding_rechecks_the_live_frontier_before_writing() {
+    let temp = TempDir::new().expect("temp dir");
+    let sqlite = sqlite_config(&temp);
+    let store = HeptaEvidenceStore::open(&sqlite)
+        .await
+        .expect("open evidence");
+    let stale = store.recovery_snapshot().await.expect("original frontier");
+
+    sqlx::query(
+        "INSERT INTO authbus_replay_sequences
+         (issuer_id, key_epoch, subject_id, scope_digest, sequence, envelope_digest)
+         VALUES ('issuer:test', ?, 'subject:test', ?, ?, ?)",
+    )
+    .bind(1_u64.to_be_bytes().to_vec())
+    .bind(vec![1_u8; 32])
+    .bind(1_u64.to_be_bytes().to_vec())
+    .bind(vec![2_u8; 32])
+    .execute(&store.pool)
+    .await
+    .expect("advance the real replay frontier");
+
+    assert!(matches!(
+        store.bind_recovery_store_id_at_snapshot("store:test", &stale).await,
+        Err(EvidenceError::InvalidRecord(message)) if message.contains("signed checkpoint")
+    ));
+    assert_eq!(
+        store.recovery_store_id().await.expect("read identity"),
+        None
+    );
+
+    let current = store.recovery_snapshot().await.expect("current frontier");
+    assert_ne!(
+        current.authbus_replay_frontier_sha256,
+        stale.authbus_replay_frontier_sha256
+    );
+    store
+        .bind_recovery_store_id_at_snapshot("store:test", &current)
+        .await
+        .expect("bind the current frontier");
+    store.close().await;
+
+    let reopened = HeptaEvidenceStore::open(&sqlite)
+        .await
+        .expect("reopen evidence");
+    assert_eq!(
+        reopened
+            .recovery_store_id()
+            .await
+            .expect("persisted identity")
+            .as_deref(),
+        Some("store:test")
+    );
+    reopened.close().await;
+}
+
 fn action_for(call_id: &str, payload: &[u8]) -> ToolAction {
     ToolAction {
         schema_version: GOVERNANCE_SCHEMA_VERSION,
