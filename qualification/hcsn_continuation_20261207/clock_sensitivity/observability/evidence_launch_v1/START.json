@@ -1,0 +1,42 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import pathlib,json,sys,hashlib,subprocess,time\np=json.load(sys.stdin);root=pathlib.Path('/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/observability_train_v1');root.mkdir(exist_ok=False);src=root/'source'\nfor n,v in p['files'].items():\n b=v['text'].encode();assert hashlib.sha256(b).hexdigest()==v['sha256'];d=src/n;d.parent.mkdir(parents=True,exist_ok=True);d.write_bytes(b)\n(root/'SOURCE.json').write_text(json.dumps({'commit':p['commit'],'source_sha256':{n:v['sha256'] for n,v in p['files'].items()}},indent=2)+'\\n')\ncommand=[sys.executable,'-I','-B',str(src/'qualification/hcsn_continuation_20261207/clock_sensitivity/observability/prepare_train.py'),'--original','/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2','--source-root','/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/structural_migration_v1_retry/source','--output',str(root/'results'),'--source-commit',p['commit']]\nbegan=time.perf_counter()\nwith (root/'stdout').open('w') as o,(root/'stderr').open('w') as e:r=subprocess.run(command,stdout=o,stderr=e)\nv={'command':command,'exit_code':r.returncode,'seconds':time.perf_counter()-began};(root/'EXECUTION.json').write_text(json.dumps(v,indent=2)+'\\n')\nprint(json.dumps(v));print((root/'stdout').read_text());print((root/'stderr').read_text(),file=sys.stderr);sys.exit(r.returncode)\n"
+    ],
+    "created_unix_ms": 1796721888608,
+    "cwd": null,
+    "env_keys": [
+      "MKL_NUM_THREADS",
+      "NUMEXPR_NUM_THREADS",
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS"
+    ],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a254f84d60-e37d-1b714",
+    "idempotency_key": "hepta-complete-state-observability-train-20261208-v1",
+    "launch_error": "Remote launch outcome unavailable",
+    "launch_state": "launch_unknown",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a254f84d60-e37d-1b714",
+    "request_digest": "091cef6acce79185e42c4b8efb9babeba07ec15b8eaec032a7c263bcafa282ae",
+    "request_fingerprint": 656662887672549800,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a254f84d60-e37d-1b714"
+  },
+  "launch": {
+    "automatic_retry": false,
+    "job_id": "1a254f84d60-e37d-1b714",
+    "outcome": "unknown",
+    "reconcile_via": "process_status",
+    "state": "launch_unknown",
+    "status_authoritative": false
+  },
+  "local_record_pending": false,
+  "reused": false
+}
