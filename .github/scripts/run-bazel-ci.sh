@@ -87,12 +87,6 @@ ci_config=ci-linux
 case "${RUNNER_OS:-}" in
   macOS)
     ci_config=ci-macos
-    if [[ "${GITHUB_REPOSITORY:-}" == TrillionniumFoundation/hepta-private-ci ]]; then
-      # This repository's BuildBuddy tenant cannot pull the pinned ARM image.
-      # Keep the same Darwin targets and sandbox, using BuildBuddy for cache
-      # and reporting rather than execution.
-      ci_config=ci-macos-native
-    fi
     ;;
   Windows)
     if [[ $windows_cross_compile -eq 1 ]]; then
@@ -102,6 +96,13 @@ case "${RUNNER_OS:-}" in
     fi
     ;;
 esac
+
+if [[ "${GITHUB_REPOSITORY:-}" == TrillionniumFoundation/hepta-private-ci &&
+      ( "${RUNNER_OS:-}" == "Linux" || "${RUNNER_OS:-}" == "macOS" ) ]]; then
+  # The pinned RBE images cannot be pulled by this repository. Preserve the
+  # target and test policies, using BuildBuddy for cache and reporting only.
+  ci_config="${ci_config}-native"
+fi
 
 print_bazel_test_log_tails() {
   local console_log="$1"
@@ -347,9 +348,15 @@ fi
 
 # Bazel's default 800 remote jobs can exhaust native threads on a hosted Mac
 # during release-build cache lookups as well as before a full test run.
-if [[ "$ci_config" == "ci-macos" && -n "${BUILDBUDDY_API_KEY:-}" &&
+default_jobs=""
+if [[ "$ci_config" == *-native ]]; then
+  default_jobs=HOST_CPUS
+elif [[ "$ci_config" == "ci-macos" && -n "${BUILDBUDDY_API_KEY:-}" &&
       ( "${bazel_args[0]}" == "build" ||
         ( "${bazel_args[0]}" == "test" && " ${bazel_targets[*]} " == *" //... "* ) ) ]]; then
+  default_jobs=128
+fi
+if [[ -n "$default_jobs" ]]; then
   has_jobs_override=0
   for arg in "${bazel_args[@]}"; do
     case "$arg" in
@@ -360,7 +367,7 @@ if [[ "$ci_config" == "ci-macos" && -n "${BUILDBUDDY_API_KEY:-}" &&
     esac
   done
   if [[ $has_jobs_override -eq 0 ]]; then
-    post_config_bazel_args+=(--jobs=128)
+    post_config_bazel_args+=("--jobs=$default_jobs")
   fi
 fi
 
@@ -461,8 +468,8 @@ trap 'rm -f "$bazel_console_log"' EXIT
 bazel_run_args=(
   "${bazel_args[@]}"
 )
-if [[ "$ci_config" == "ci-macos-native" && -n "${BUILDBUDDY_API_KEY:-}" ]]; then
-  echo "Using native macOS Bazel execution with BuildBuddy caching."
+if [[ "$ci_config" == *-native && -n "${BUILDBUDDY_API_KEY:-}" ]]; then
+  echo "Using native Bazel execution with BuildBuddy caching."
 elif [[ -n "${BUILDBUDDY_API_KEY:-}" ]]; then
   echo "BuildBuddy API key is available; using remote Bazel configuration."
 else
