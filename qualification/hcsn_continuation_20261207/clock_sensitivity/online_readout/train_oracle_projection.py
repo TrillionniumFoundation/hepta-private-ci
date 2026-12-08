@@ -110,7 +110,7 @@ def run(args):
     (args.output / "RESULTS.json").write_text(json.dumps(result, indent=2) + "\n")
     (args.output / "MANIFEST.json").write_text(json.dumps({p.name: sha(p) for p in args.output.iterdir() if p.is_file()}) + "\n")
     print(json.dumps({"seconds": result["seconds"], "rows": [{"model": r["model"], "stage": r["stage"],
-          "rank": r["rank"], "families": r["family_normalized_output_units"], "cross_max": r["global_orthogonality_cross_maximum"] for r in rows]}))
+          "rank": r["rank"], "families": r["family_normalized_output_units"], "cross_max": r["global_orthogonality_cross_maximum"]} for r in rows]}))
 
 
 if __name__ == "__main__":
