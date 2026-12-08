@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.proper-joint-draft.read-only-source-audit.v1",
+  "status": "draft_only_no_new_science",
+  "draft_sha256": "942c5c129490c6b5cb334db4d7ef42f5848bebd499f4874f17730580ea90ecc6",
+  "draft_bytes": 28206,
+  "source_manifest_sha256": "79358519f97bb325ffe412017190bae3d976dd543fe1b4ec9424210be3e14388",
+  "source_files": {
+    "conditional_mechanism_v4.py": {
+      "sha256": "22deea17f626612114f026a4b623a98e3fca9bdcd4f9ce0a6556bd78caaa2cdf",
+      "bytes": 6525
+    },
+    "observable_codec_v3.py": {
+      "sha256": "fbf7c0b0561d6cd0c38e606f3475b40f526e629dc8a17e1e7a02e090c512ca33",
+      "bytes": 7055
+    },
+    "model.py": {
+      "sha256": "dcc20924b31d5bae40609c67b464f0662c0e6c492ba8500e14326b09ec29555e",
+      "bytes": 9762
+    },
+    "sampled_hepta_core_v3.py": {
+      "sha256": "df4b51160d833b4335e9646100b21435cdd3184fe58b4386bea4b3caccdcac7a",
+      "bytes": 15158
+    },
+    "sampled_hepta_torch_logmass_v4.py": {
+      "sha256": "2c66c672ca9713374d89b55c4035adb8fc5a465038c7ea14cc427a02be99fbc6",
+      "bytes": 12159
+    },
+    "kernel_control_variate_v4.py": {
+      "sha256": "a59b1d0de082d12995343c10c4afd0c0c33c0e688e0ebb6a5526fe6a03fde227",
+      "bytes": 11105
+    },
+    "kernel_score_torch_v4.py": {
+      "sha256": "29cfbc23501abacbb9ff914bfdf7de28e479466758806789dfbde1339bf1df2c",
+      "bytes": 10106
+    },
+    "joint_kernel_v4.py": {
+      "sha256": "6c607bd63b9e2194dd456b7fadce25e0a20e4f95252650491e3868a738b03a93",
+      "bytes": 2233
+    },
+    "recursive_public_observer_v1.py": {
+      "sha256": "2202e87db50611bf5254ea960c58ad7b3d4e410391d21ecfdbe44b3442a26664",
+      "bytes": 4758
+    },
+    "temporal_fitting_worker_v2.py": {
+      "sha256": "66eac1da5578d9a85894a173285a6505698e7b165e9b21d269040e86e609d20e",
+      "bytes": 17720
+    },
+    "budget_v3.py": {
+      "sha256": "4f7c00459ba7fa6607f560d131184539277ada9252e1f53afbe746100382913a",
+      "bytes": 4131
+    },
+    "recursive_hepta_worker_v1.py": {
+      "sha256": "48003f7a9744d9a6d317caffb537aa3bedf6ce27f713e61f4c316894252ea881",
+      "bytes": 27378
+    }
+  },
+  "source_pins_match_manifest": true,
+  "actual_torch_imports": 0,
+  "actual_neural_forward_paths": 0,
+  "actual_media_render_or_codec_calls": 0,
+  "actual_target_table_built": false,
+  "sigma_python_float_hex": "0x1.1eb851eb851ecp-5",
+  "sigma_python_float_rational": [
+    "1261007895663739",
+    "36028797018963968"
+  ],
+  "numerical_reference": {
+    "method": "mpmath 80 decimal digits",
+    "mpmath_version": "1.3.0",
+    "logit_cell_width": "0.1041650968766310897655832704496609687713629138959522094857690191596061",
+    "rows": [
+      {
+        "sigma_profile": "exact_decimal_0.035",
+        "maximum_one_code_probability": "0.8632683075227676622914607591973896895880552679500276543921377806661482",
+        "total_variation_lower_bound_reference": "0.1367316924772323377085392408026103104119447320499723456078622193338518"
+      },
+      {
+        "sigma_profile": "exact_value_of_python_float_literal",
+        "maximum_one_code_probability": "0.8632683075227676249505102833239901700874746586506271560841866335020291",
+        "total_variation_lower_bound_reference": "0.1367316924772323750494897166760098299125253413493728439158133664979709"
+      }
+    ],
+    "rigorous_rounding_certificate": false,
+    "does_not_convert_TV_bound_to_same_numeric_MMD_bound": true
+  },
+  "statistical_population_frozen": false,
+  "new_source_sealed": false
+}
