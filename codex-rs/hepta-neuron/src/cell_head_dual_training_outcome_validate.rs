@@ -8,6 +8,8 @@ use crate::CellHeadDualUpdateOutcomeV1;
 use crate::cell_head_dual_update::material;
 use codex_hepta_types::Digest32;
 use std::collections::BTreeMap;
+#[path = "cell_head_gated_program_record.rs"]
+mod program_record;
 
 fn numerical(
     observed: &CellHeadDualNumericalObservationV1,
@@ -104,6 +106,15 @@ pub(super) fn validate(
     let parent = admission.inputs.parent.head();
     let before = attempt.parent_retention_evaluations_attempted;
     let after = attempt.candidate_retention_evaluations_attempted;
+    let m: material::Material = serde_json::from_slice(&admission.inputs.material_observations)
+        .map_err(|_| E::JournalCorrupt)?;
+    let is_program = m.program.is_some();
+    let numerical_attempted = attempt.fit_attempted || attempt.program.is_some();
+    let numerical_succeeded = attempt.numerical.is_some()
+        || attempt
+            .program
+            .as_ref()
+            .is_some_and(|p| p.artifact_constructed);
     if attempt.authority.grants_any()
         || attempt.request_digest != r.digest()?
         || attempt.dataset_digest != r.dataset_digest()
@@ -112,31 +123,44 @@ pub(super) fn validate(
         || after > before
         || before - after > 1
         || attempt.elapsed_nanos < attempt.fitter_call_elapsed_nanos
-        || (!attempt.fit_attempted
+        || (is_program
+            && (attempt.fit_attempted
+                || attempt.numerical.is_some()
+                || attempt.fitter_call_elapsed_nanos != 0))
+        || (!is_program && attempt.program.is_some())
+        || (!numerical_attempted
             && (before != 0
                 || after != 0
                 || attempt.numerical.is_some()
                 || attempt.fitter_call_elapsed_nanos != 0))
-        || (!attempt.fit_attempted
+        || (!numerical_attempted
             && !matches!(
                 &attempt.result,
                 Err(L::DeadlineExceeded | L::CapacityExceeded)
             ))
-        || (attempt.numerical.is_none() && (before != 0 || after != 0 || attempt.result.is_ok()))
+        || (!numerical_succeeded && (before != 0 || after != 0 || attempt.result.is_ok()))
         || (attempt.result.is_ok()
-            && (!attempt.fit_attempted
-                || before as usize != facts.retention_rows
-                || after != before))
+            && (!numerical_attempted || before as usize != facts.retention_rows || after != before))
     {
         return Err(E::ContextMismatch);
     }
-    let m: material::Material = serde_json::from_slice(&admission.inputs.material_observations)
-        .map_err(|_| E::JournalCorrupt)?;
     if let Some(n) = &attempt.numerical {
         numerical(n, &m, parent.input_width(), parent.action_width())?;
         if n.fit_elapsed_nanos > attempt.fitter_call_elapsed_nanos {
             return Err(E::ContextMismatch);
         }
+    }
+    if let Some(program) = &attempt.program {
+        if program.elapsed_nanos > attempt.elapsed_nanos {
+            return Err(E::ContextMismatch);
+        }
+        program_record::validate(
+            program,
+            &m,
+            parent,
+            outcome.artifact.as_ref(),
+            attempt.result.is_ok(),
+        )?;
     }
     let candidate = match (&attempt.result, &outcome.artifact) {
         (Ok(CellHeadDualUpdateOutcomeV1::Candidate(c)), Some(_)) => c,
@@ -144,7 +168,14 @@ pub(super) fn validate(
             if attempt
                 .numerical
                 .as_ref()
-                .is_none_or(|n| n.maximum_parameter_delta_q24 != 0)
+                .map(|n| n.maximum_parameter_delta_q24)
+                .or_else(|| {
+                    attempt
+                        .program
+                        .as_ref()
+                        .map(|p| p.increments_q24.iter().copied().max().unwrap_or(0))
+                })
+                != Some(0)
             {
                 return Err(E::ContextMismatch);
             }
@@ -204,7 +235,14 @@ pub(super) fn validate(
         || attempt
             .numerical
             .as_ref()
-            .is_none_or(|n| n.maximum_parameter_delta_q24 != delta)
+            .map(|n| n.maximum_parameter_delta_q24)
+            .or_else(|| {
+                attempt
+                    .program
+                    .as_ref()
+                    .map(|p| p.increments_q24.iter().copied().max().unwrap_or(0))
+            })
+            != Some(delta)
         || CellHeadArtifactV1::from_bytes(&bytes).map_err(|_| E::ContextMismatch)? != *artifact
     {
         return Err(E::ContextMismatch);

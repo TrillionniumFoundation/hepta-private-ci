@@ -39,6 +39,8 @@ struct AttemptWire {
     fit_attempted: bool,
     fitter_nanos: u128,
     numerical: Option<NumericalWire>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    program: Option<crate::CellHeadGatedProgramObservationV1>,
     retention: [u32; 2],
     elapsed_nanos: u128,
     result: ResultWire,
@@ -115,6 +117,7 @@ fn attempt_wire(attempt: &CellHeadDualUpdateAttemptReceiptV1) -> Result<AttemptW
         fit_attempted: attempt.fit_attempted,
         fitter_nanos: attempt.fitter_call_elapsed_nanos,
         numerical: attempt.numerical.as_ref().map(numerical),
+        program: attempt.program.clone(),
         retention: [
             attempt.parent_retention_evaluations_attempted,
             attempt.candidate_retention_evaluations_attempted,
@@ -155,6 +158,7 @@ fn decode_attempt(
         fit_attempted: w.fit_attempted,
         fitter_call_elapsed_nanos: w.fitter_nanos,
         numerical: w.numerical.map(decode_numerical),
+        program: w.program,
         parent_retention_evaluations_attempted: w.retention[0],
         candidate_retention_evaluations_attempted: w.retention[1],
         elapsed_nanos: w.elapsed_nanos,

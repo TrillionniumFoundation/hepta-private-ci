@@ -21,32 +21,52 @@ impl CellHeadDualUpdateLearnerV1<'_> {
         calls: &mut Calls,
     ) -> Result<(CellHeadDualUpdateOutcomeV1, Option<CellHeadArtifactV1>), E> {
         elapsed(started, r.budget.maximum_elapsed_micros)?;
-        calls.fit_attempted = true;
-        let fitter_start = Instant::now();
-        let result = fit_cell_head_action_only_dual_ridge(
-            self.parent.head(),
-            &self.plan.ridge,
-            &self.data.training,
-        );
-        calls.fitter_nanos = fitter_start.elapsed().as_nanos();
-        let encoded = {
-            let fit = result.map_err(|_| E::InvalidInput)?;
-            let observed = fit.receipt().fit;
-            calls.numerical = Some(CellHeadDualNumericalObservationV1 {
-                training_digest: observed.training_digest,
-                plan_digest: observed.plan_digest,
-                training_rows: observed.training_rows,
-                solver_payload_bytes_bound: observed.solver_payload_bytes_bound,
-                solver_multiply_adds: observed.solver_multiply_adds,
-                fit_elapsed_nanos: observed.fit_elapsed_nanos,
-                solver_elapsed_nanos: observed.solver_elapsed_nanos,
-                freeze_elapsed_nanos: observed.freeze_elapsed_nanos,
-                condition_estimate_bits: observed.condition_estimate.to_bits(),
-                maximum_relative_residual_bits: observed.maximum_relative_residual.to_bits(),
-                maximum_parameter_delta_q24: observed.maximum_parameter_delta_q24,
-            });
-            elapsed(started, r.budget.maximum_elapsed_micros)?;
-            fit.artifact().to_bytes().map_err(|_| E::InvalidInput)?
+        let encoded = if let Some(program) = &self.material.program {
+            let mut observed = crate::CellHeadGatedProgramObservationV1 {
+                program_digest: program.digest()?.into_array(),
+                parent_evaluations_attempted: 0,
+                increments_q24: vec![0; program.gates.len()],
+                artifact_constructed: false,
+                elapsed_nanos: 0,
+            };
+            let result = crate::cell_head_gated_program::execute(
+                self.parent.head(),
+                self.data,
+                program,
+                self.plan.ridge.maximum_parameter_delta_q24,
+                &mut observed,
+            );
+            calls.program = Some(observed);
+            result?.to_bytes().map_err(|_| E::InvalidInput)?
+        } else {
+            calls.fit_attempted = true;
+            let fitter_start = Instant::now();
+            let result = fit_cell_head_action_only_dual_ridge(
+                self.parent.head(),
+                &self.plan.ridge,
+                &self.data.training,
+            );
+            calls.fitter_nanos = fitter_start.elapsed().as_nanos();
+
+            {
+                let fit = result.map_err(|_| E::InvalidInput)?;
+                let observed = fit.receipt().fit;
+                calls.numerical = Some(CellHeadDualNumericalObservationV1 {
+                    training_digest: observed.training_digest,
+                    plan_digest: observed.plan_digest,
+                    training_rows: observed.training_rows,
+                    solver_payload_bytes_bound: observed.solver_payload_bytes_bound,
+                    solver_multiply_adds: observed.solver_multiply_adds,
+                    fit_elapsed_nanos: observed.fit_elapsed_nanos,
+                    solver_elapsed_nanos: observed.solver_elapsed_nanos,
+                    freeze_elapsed_nanos: observed.freeze_elapsed_nanos,
+                    condition_estimate_bits: observed.condition_estimate.to_bits(),
+                    maximum_relative_residual_bits: observed.maximum_relative_residual.to_bits(),
+                    maximum_parameter_delta_q24: observed.maximum_parameter_delta_q24,
+                });
+                elapsed(started, r.budget.maximum_elapsed_micros)?;
+                fit.artifact().to_bytes().map_err(|_| E::InvalidInput)?
+            }
         };
         let artifact = CellHeadArtifactV1::from_bytes(&encoded).map_err(|_| E::InvalidInput)?;
         let head = artifact.head();
@@ -80,6 +100,14 @@ impl CellHeadDualUpdateLearnerV1<'_> {
             {
                 return Err(E::InvalidInput);
             }
+            if self.material.program.is_some() {
+                let action = winner(&row.targets_q24);
+                if crate::cell_head_gated_program::margin(&after.action_logits_q24, action)
+                    < crate::cell_head_gated_program::margin(&before.action_logits_q24, action)
+                {
+                    return Err(E::InvalidInput);
+                }
+            }
             let mut losses = (0_u128, 0_u128);
             for ((before, after), target) in before
                 .action_logits_q24
@@ -99,10 +127,12 @@ impl CellHeadDualUpdateLearnerV1<'_> {
             group.0 += losses.0;
             group.1 += losses.1;
         }
-        if after_error.saturating_sub(before_error) > self.plan.maximum_retention_error_increase_q48
-            || source_errors[..self.material.groups.len()]
-                .iter()
-                .any(|(before, after)| after > before)
+        if self.material.program.is_none()
+            && (after_error.saturating_sub(before_error)
+                > self.plan.maximum_retention_error_increase_q48
+                || source_errors[..self.material.groups.len()]
+                    .iter()
+                    .any(|(before, after)| after > before))
         {
             return Err(E::InvalidInput);
         }

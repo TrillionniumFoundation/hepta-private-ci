@@ -47,7 +47,12 @@ pub(crate) fn validate(
         head.encoder_digest().into_array(),
     ];
     if material.profile != super::CELL_HEAD_DUAL_SOURCE_UPDATE_PROFILE_V1
-        || material.objective != crate::CELL_HEAD_DUAL_ACTION_ONLY_RIDGE_PROFILE_V1
+        || material.objective
+            != if material.program.is_some() {
+                crate::CELL_HEAD_GATED_MARGIN_PROGRAM_PROFILE_V1
+            } else {
+                crate::CELL_HEAD_DUAL_ACTION_ONLY_RIDGE_PROFILE_V1
+            }
         || material.target != expected
         || scope.cell_id != *head.cell_id()
         || scope.principal_digest.is_zero()
@@ -68,6 +73,9 @@ pub(crate) fn validate(
             .any(|p| (p[0].kind, p[0].row) >= (p[1].kind, p[1].row))
     {
         return Err(E::InvalidInput);
+    }
+    if let Some(program) = &material.program {
+        program.validate_shape(head)?;
     }
     let ridge = f64::from_bits(material.plan.0);
     if !ridge.is_finite()
@@ -90,7 +98,8 @@ pub(crate) fn validate(
             spec.target_recipe_digest,
         );
         if interpretation.is_some_and(|old| old != common)
-            || super::context(&spec, binding, &scope, parent)?.into_array() != group.context
+            || super::context_for(&spec, binding, &scope, parent, &material.objective)?.into_array()
+                != group.context
             || group.training_rows.is_empty()
             || group.retention_rows.is_empty()
             || group.training_rows.len() > 256
@@ -143,6 +152,14 @@ pub(crate) fn validate(
         {
             return Err(E::InvalidInput);
         }
+        if let Some(program) = &material.program {
+            let active = program.active(&row.values_q24)?;
+            if row.kind == 0
+                && active.is_none_or(|g| row.targets_q24[program.gates[g].action_index] != 1 << 24)
+            {
+                return Err(E::InvalidInput);
+            }
+        }
         if row.kind == 0 {
             training_rows += 1;
         } else {
@@ -175,8 +192,17 @@ pub(crate) fn validate(
         head.action_width() as u64,
         retention_rows as u64,
     );
-    let solver_payload = 8 * (2 * n * n + 2 * k * n + 4 * n);
-    let solver_terms = n * n * p + 2 * k * n * p + (n * n * n - n) / 6 + (n + k) * n * (2 * n - 1);
+    let (solver_payload, solver_terms) = if material.program.is_some() {
+        (
+            32 * k + 8 * (k + 2) * p,
+            n * (k + 2) * (p - 1) + 4 * n * k + (k + 2) * p,
+        )
+    } else {
+        (
+            8 * (2 * n * n + 2 * k * n + 4 * n),
+            n * n * p + 2 * k * n * p + (n * n * n - n) / 6 + (n + k) * n * (2 * n - 1),
+        )
+    };
     if solver_payload > material.plan.2 || solver_terms > material.plan.3 {
         return Err(E::CapacityExceeded);
     }

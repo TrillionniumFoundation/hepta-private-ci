@@ -29,6 +29,30 @@ impl<'a> CellHeadDualUpdateLearnerV1<'a> {
         plan: &'a CellHeadUpdatePlanV1,
         groups: &[CellHeadDualSourceGroupV1],
     ) -> Result<Self, E> {
+        Self::new_internal(binding, parent, data, plan, groups, None)
+    }
+
+    /// Exact constrained editing. Ridge lambda is unused; common parameter,
+    /// payload and work bounds still apply. Protected rows guard action margins.
+    pub fn new_gated_margin(
+        binding: &'a CellHeadDualFeatureBindingV1,
+        parent: &'a CellHeadArtifactV1,
+        data: &'a CellHeadUpdateDatasetV1,
+        plan: &'a CellHeadUpdatePlanV1,
+        groups: &[CellHeadDualSourceGroupV1],
+        program: &crate::CellHeadGatedMarginProgramV1,
+    ) -> Result<Self, E> {
+        Self::new_internal(binding, parent, data, plan, groups, Some(program))
+    }
+
+    fn new_internal(
+        binding: &'a CellHeadDualFeatureBindingV1,
+        parent: &'a CellHeadArtifactV1,
+        data: &'a CellHeadUpdateDatasetV1,
+        plan: &'a CellHeadUpdatePlanV1,
+        groups: &[CellHeadDualSourceGroupV1],
+        program: Option<&crate::CellHeadGatedMarginProgramV1>,
+    ) -> Result<Self, E> {
         let head = parent.head();
         let mask = CellHeadDualActionMaskV1::for_head(head)?;
         binding
@@ -68,7 +92,7 @@ impl<'a> CellHeadDualUpdateLearnerV1<'a> {
                 return Err(E::InvalidInput);
             }
         }
-        let material = material::build(parent, binding, data, plan, groups)?;
+        let material = material::build(parent, binding, data, plan, groups, program)?;
         let facts = material::validate(&material, parent, binding)?;
         let material_bytes = material::encode(&material, material::MAX_MATERIAL)?;
         let base = material::base_digest(&material)?;
