@@ -40,6 +40,11 @@ mod signed_evaluation;
 mod structural_zero;
 mod temporal_evaluation;
 mod temporal_fold;
+mod unix_time_receipt;
+pub use unix_time_receipt::UnixMicrosecondsV1;
+pub use unix_time_receipt::UnixMillisecondsV1;
+pub use unix_time_receipt::UnixTimeReceiptErrorV1;
+pub use unix_time_receipt::VerifiedUnixMillisecondTimeReceiptV1;
 
 pub use closure::CrossFoldPartitionV1;
 pub use closure::CrossFoldPlanReceiptV1;
