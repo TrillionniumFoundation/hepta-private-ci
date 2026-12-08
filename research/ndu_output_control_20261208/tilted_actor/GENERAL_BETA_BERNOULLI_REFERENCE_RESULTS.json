@@ -1,0 +1,75 @@
+{
+  "cases": [
+    {
+      "beta": "9/10",
+      "cost_mode": "K",
+      "mean_bound": "0x4/0x1",
+      "root_C": "0x1f4/0x245",
+      "root_until_success_cost_mean": "0x77/0x32",
+      "root_until_success_cost_second": "0xffd/0x271",
+      "successful_tree_actor_gradient": [
+        "0x0/0x1",
+        "0x2d9/0x11bb1"
+      ]
+    },
+    {
+      "beta": "9/10",
+      "cost_mode": "primitive",
+      "mean_bound": "0x6/0x1",
+      "root_C": "0x1f4/0x245",
+      "root_until_success_cost_mean": "0xb3/0x32",
+      "root_until_success_cost_second": "0x2443/0x271",
+      "successful_tree_actor_gradient": [
+        "0x0/0x1",
+        "0x2d9/0x11bb1"
+      ]
+    },
+    {
+      "beta": "1",
+      "cost_mode": "K",
+      "mean_bound": "0x4/0x1",
+      "root_C": "0x5/0x6",
+      "root_until_success_cost_mean": "0xc/0x5",
+      "root_until_success_cost_second": "0xa8/0x19",
+      "successful_tree_actor_gradient": [
+        "0x0/0x1",
+        "0x3/0xfa"
+      ]
+    },
+    {
+      "beta": "1",
+      "cost_mode": "primitive",
+      "mean_bound": "0x6/0x1",
+      "root_C": "0x5/0x6",
+      "root_until_success_cost_mean": "0x12/0x5",
+      "root_until_success_cost_second": "0x17a/0x19",
+      "successful_tree_actor_gradient": [
+        "0x0/0x1",
+        "0x3/0xfa"
+      ]
+    }
+  ],
+  "scalar_checks": {
+    "Euler_quotient_sign_checks": 2,
+    "action_dependent_beta_correct_log_gradient": "1/3",
+    "half_beta_polynomial_recovery": true,
+    "incorrect_old_common_beta_score": "0",
+    "normalized_floor_example": {
+      "effective_beta": "9/11",
+      "parent_floor": "11/20",
+      "scaled_C": "11/26"
+    },
+    "raw_C_above_one_counterexample": "10/9"
+  },
+  "schema": "hepta.general-beta-Bernoulli.exact-reference.v1",
+  "scope": {
+    "PGF_rows": 12,
+    "base_finite_model_count": 1,
+    "beta_regimes": 2,
+    "native_small_step_limit_verified": false,
+    "neural_calls": 0,
+    "optimizer_updates": 0,
+    "random_draws": 0
+  },
+  "status": "passed"
+}
