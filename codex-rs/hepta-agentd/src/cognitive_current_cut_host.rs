@@ -53,6 +53,8 @@ use crate::with_cell_head_memory_replay_v1;
 
 #[path = "cognitive_current_cut_authority.rs"]
 mod authority;
+#[path = "cognitive_imported_observation.rs"]
+pub(crate) mod imported_observation;
 #[path = "observed_goal_error_memory.rs"]
 mod observed_goal_error;
 #[path = "cognitive_current_cut_policy_source.rs"]
