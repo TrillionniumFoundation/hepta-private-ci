@@ -42,6 +42,15 @@ mod artifact_lineage {
 use test_realm::digest;
 use test_realm::id;
 
+// This integration profile includes real owner fsync and signatures under
+// concurrent package tests. It does not assert a five-second product SLA.
+fn artifact_replay_budget() -> SharedReplayConsumerBudgetV1 {
+    SharedReplayConsumerBudgetV1 {
+        maximum_elapsed_micros: 15_000_000,
+        ..budget()
+    }
+}
+
 fn publish(
     publisher: &publisher::Publisher,
     owner: &mut LearningArtifactOwnerService,
@@ -131,7 +140,7 @@ async fn source_observes_real_head_advance_and_keeps_memory_withdrawal_boundary(
             &request.consumer,
             &request.purpose,
             std::slice::from_ref(&usage),
-            budget(),
+            artifact_replay_budget(),
             |live| -> TestResult<_> {
                 Ok(source.with_current_source(live, |entry| -> TestResult<_> {
                     assert_eq!(entry.payload(), b"constant authored source; no fit");
@@ -179,7 +188,7 @@ async fn source_observes_real_head_advance_and_keeps_memory_withdrawal_boundary(
                 &request.consumer,
                 &request.purpose,
                 &[usage],
-                budget(),
+                artifact_replay_budget(),
                 |_| panic!("withdrawn source entered")
             )
             .await
@@ -216,7 +225,7 @@ async fn rollback_during_callback_retains_result_and_permanently_closes_cache() 
             &request.consumer,
             &request.purpose,
             &[usage],
-            budget(),
+            artifact_replay_budget(),
             |live| -> TestResult<_> {
                 let read = source.with_current_source(live, |entry| -> TestResult<_> {
                     let bytes = std::fs::read(&newer)?;
