@@ -165,10 +165,14 @@ pub fn signatures(root: &Path) -> Result<Vec<OriginalSignature>> {
 }
 
 pub fn original_source(root: &Path) -> Result<(Digest32, Value, Value)> {
-    let bytes = pinned(root,
+    let bytes = pinned(
+        root,
         "prospective-actors/464f3c2a35ea34bbb964a4266c331d78ab117f0bf6832fed357adbfba67731bb/original-prospective-source.bin",
-        "968825df973b3a3c1fa60aa7cb138a019a1493193b6e4b56c26c1a4f2ce53188")?;
-    let mut input = bytes.strip_prefix(b"hepta.native-original-prospective-behavior.v1").ok_or("source domain")?;
+        "968825df973b3a3c1fa60aa7cb138a019a1493193b6e4b56c26c1a4f2ce53188",
+    )?;
+    let mut input = bytes
+        .strip_prefix(b"hepta.native-original-prospective-behavior.v1")
+        .ok_or("source domain")?;
     let mut parts = Vec::new();
     for _ in 0..3 {
         let length = usize::try_from(u64::from_le_bytes(take(&mut input)))?;
@@ -177,5 +181,9 @@ pub fn original_source(root: &Path) -> Result<(Digest32, Value, Value)> {
         input = tail;
     }
     assert!(input.is_empty());
-    Ok((Digest32::of_bytes(&bytes), serde_json::from_slice(parts[0])?, serde_json::from_slice(parts[2])?))
+    Ok((
+        Digest32::of_bytes(&bytes),
+        serde_json::from_slice(parts[0])?,
+        serde_json::from_slice(parts[2])?,
+    ))
 }
