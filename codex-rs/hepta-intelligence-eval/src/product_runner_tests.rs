@@ -711,3 +711,26 @@ fn product_freeze_rejects_a_multiwindow_final_fold() {
         ))
     ));
 }
+
+#[test]
+fn product_cohort_respects_the_existing_temporal_row_limit() {
+    let mut fixture = fixture();
+    let frozen = freeze_product_evaluation_plan_v1(
+        fixture.cross_fold,
+        fixture.roles,
+        fixture.sources,
+        &fixture.candidate_plan,
+        &fixture.baseline_plan,
+    )
+    .expect("frozen product cohort");
+    let inputs = fixture.provider.inputs.as_mut().expect("unreleased data");
+    inputs
+        .training
+        .resize(MAX_TEMPORAL_ROWS + 1, inputs.training[0].clone());
+    assert!(matches!(
+        validate_released_inputs(&frozen, inputs),
+        Err(ProductEvaluationError::Temporal(
+            TemporalEvaluationError::Fold(crate::TemporalFoldError::RowLimit)
+        ))
+    ));
+}
