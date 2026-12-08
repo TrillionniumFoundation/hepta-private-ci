@@ -185,6 +185,8 @@ pub use observed_goal_error::ObservedGoalErrorCandidateV1;
 #[cfg(unix)]
 pub use observed_goal_error::ObservedGoalErrorDatasetV1;
 #[cfg(unix)]
+pub use observed_goal_error::ObservedGoalErrorFeatureV1;
+#[cfg(unix)]
 pub use observed_goal_error::ObservedGoalErrorFitMeasurementsV1;
 #[cfg(unix)]
 pub use observed_goal_error::ObservedGoalErrorModelV1;

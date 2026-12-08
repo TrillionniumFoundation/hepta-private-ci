@@ -1,0 +1,123 @@
+{
+  "schema": "hepta.goalerror-feature.costs.v1",
+  "failed_preflight_wrapper": {
+    "status": "FAILED",
+    "calls": [],
+    "scope": "isolated native source modules, two protocol tests and four previously observed real pairs",
+    "error": {
+      "kind": "RuntimeError",
+      "message": "tool-nextest exited 101; original streams retained",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-scalar-feature-v1/run_native.py\", line 81, in main\n    stdout, _ = command('tool-' + name, arguments, ROOT, 30)\n                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-scalar-feature-v1/run_native.py\", line 56, in command\n    raise RuntimeError(f'{name} exited {status}; original streams retained')\nRuntimeError: tool-nextest exited 101; original streams retained\n"
+    },
+    "wall_seconds": 0.05551983701298013
+  },
+  "successful_wrapper_wall_seconds": 16.12650783295976,
+  "nested_commands": {
+    "build": {
+      "arguments": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "--bin",
+        "hepta-goalerror-feature-probe",
+        "--message-format=json"
+      ],
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-scalar-feature-v2/validation-repo/codex-rs",
+      "timeout_seconds": 300,
+      "returncode": 0,
+      "timeout": false,
+      "wall_seconds": 9.207567564968485,
+      "child_user_seconds": 11.697681,
+      "child_system_seconds": 1.033333,
+      "stdout_sha256": "220216e3ad52e9c77e8a6112fe86fde4f2f1dc0d33d3022fea96ca4a2c71a1a9",
+      "stderr_sha256": "4c549aec69b1f2360db712e80940eab2e39bc46ed83a429762b925aba7a04713"
+    },
+    "feature-tests": {
+      "arguments": [
+        "just",
+        "--justfile",
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-scalar-feature-v2/validation-repo/justfile",
+        "test",
+        "-p",
+        "hepta-goalerror-feature-probe",
+        "--lib",
+        "--locked",
+        "--offline",
+        "--profile",
+        "default",
+        "--retries",
+        "0",
+        "-E",
+        "test(observed_goal_error::feature_tests)",
+        "--status-level",
+        "all",
+        "--success-output",
+        "immediate"
+      ],
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-scalar-feature-v2/validation-repo",
+      "timeout_seconds": 300,
+      "returncode": 0,
+      "timeout": false,
+      "wall_seconds": 6.861403425980825,
+      "child_user_seconds": 10.451710000000002,
+      "child_system_seconds": 1.571922,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "47d3cf8404c43d8f443d9f5e2cbfc3602cbc14c431661d8cba59ebbb46763d83"
+    },
+    "offline-four-pairs": {
+      "arguments": [
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-scalar-feature-v2/native-target/release/hepta-goalerror-feature-probe",
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/real-encoder-closure-v1/rog-v5/host-config.json",
+        "dece3a794d659d1a63d1a5ecc86d129afda24fd9259216d3f912cd2692c61de7",
+        "4e3c2bdbcc066b179e86f6ba05b7beb6466fbf96f07a2558d86d45784d54335a",
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-scalar-feature-v2/results/features.json"
+      ],
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-scalar-feature-v2",
+      "timeout_seconds": 60,
+      "returncode": 0,
+      "timeout": false,
+      "wall_seconds": 0.010739584977272898,
+      "child_user_seconds": 0.005912999999999613,
+      "child_system_seconds": 0.0,
+      "stdout_sha256": "232b4299bb01356120c695270fcd2a27e34c91c10c3c4ed04795b919014f68f0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "format_commands": [
+    {
+      "argv": [
+        "just",
+        "fmt",
+        "--base",
+        "79231e6a130a1a704132b9bb682d635fb4c14a7e"
+      ],
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-scalar-feature-v2/formatting/repo",
+      "exit_code": 0,
+      "wall_seconds": 0.10544688301160932
+    },
+    {
+      "argv": [
+        "just",
+        "fmt",
+        "--check",
+        "--base",
+        "79231e6a130a1a704132b9bb682d635fb4c14a7e"
+      ],
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-scalar-feature-v2/formatting/repo",
+      "exit_code": 0,
+      "wall_seconds": 0.07614900299813598
+    }
+  ],
+  "nesting": "wrapper contains build, test, cold readout and tool probes; do not sum nested scopes",
+  "additional_encoder_forwards": 0,
+  "native_logistic_readouts_of_old_real_pairs": 4,
+  "protocol_fixture_successful_derivations": 16,
+  "protocol_missing_candidate_rejections": 1,
+  "optimizer_steps": 0,
+  "actor_programs": 0,
+  "new_independent_scientific_cases": 0,
+  "owner_adoption_calls": 0,
+  "wall_or_billing_for_transport": "not independently measured; not zero"
+}
