@@ -816,26 +816,52 @@ async fn retired_stale_generation_before_uncertainty_closes_without_provider_con
 }
 
 #[tokio::test]
-async fn reopen_rejects_tampered_canonical_occurrence_identity() {
+async fn reopen_rejects_tampered_canonical_occurrence_identity_after_first_page() {
     let fixture = Fixture::new();
     let store = AutomationStore::open(&fixture.layout).await.expect("store");
+    let interval_ms = 1_000;
+    let first_due_ms = 100;
+    let last_occurrence = 257;
     let task = draft(
         "019153a4-3088-7000-a56a-9b1964f75107",
-        AutomationSchedule::Once,
-        100,
+        AutomationSchedule::FixedInterval { interval_ms },
+        first_due_ms,
     );
     store.create_task(&task).await.expect("create task");
-    let lease = store
-        .claim_due(100, 1, 30_000)
-        .await
-        .expect("claim")
-        .expect("lease");
+    let scheduler = AutomationScheduler::new(
+        store.clone(),
+        Arc::new(SuccessQueue),
+        1,
+        Duration::from_secs(30),
+        Duration::from_secs(2),
+    )
+    .expect("scheduler");
+    for expected in 1..=last_occurrence {
+        let due = first_due_ms + (expected - 1) * interval_ms;
+        assert!(matches!(
+            scheduler.tick(due).await.expect("scheduled tick"),
+            AutomationTick::Submitted { occurrence, .. } if occurrence == expected
+        ));
+    }
     let occurrence = store
-        .materialize_occurrence(&lease, 100)
+        .automation_occurrence(task.task_id, last_occurrence)
         .await
-        .expect("materialize");
+        .expect("read last occurrence")
+        .expect("last occurrence exists");
     let database_path = store.path().to_path_buf();
     store.close().await;
+
+    let reopened = AutomationStore::open(&fixture.layout)
+        .await
+        .expect("valid history reopens across the page boundary");
+    assert_eq!(
+        reopened
+            .automation_occurrence(task.task_id, last_occurrence)
+            .await
+            .expect("read reopened last occurrence"),
+        Some(occurrence.clone())
+    );
+    reopened.close().await;
 
     let sqlite_home =
         AbsolutePathBuf::from_absolute_path(fixture.layout.automation_root()).expect("sqlite home");
@@ -856,7 +882,7 @@ async fn reopen_rejects_tampered_canonical_occurrence_identity() {
     )
     .bind(forged)
     .bind(task.task_id.to_string())
-    .bind(1_i64)
+    .bind(i64::try_from(last_occurrence).expect("SQLite occurrence"))
     .execute(&pool)
     .await
     .expect("tamper occurrence identity");

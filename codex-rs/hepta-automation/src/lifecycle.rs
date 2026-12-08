@@ -22,6 +22,7 @@ const ZERO_DIGEST: &str = "00000000000000000000000000000000000000000000000000000
 const MAX_CATCH_UP: u16 = 1_024;
 const MAX_RECOVERY_SCAN: usize = 1_024;
 const MAX_TERMINAL_SCAN_CURSOR_BYTES: usize = 2_048;
+const OCCURRENCE_VERIFY_PAGE_ROWS: usize = 256;
 
 #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -1156,15 +1157,43 @@ pub(crate) async fn verify_occurrence_store(
     pool: &sqlx::SqlitePool,
     expected_owner: &str,
 ) -> Result<(), AutomationError> {
-    let rows =
-        sqlx::query("SELECT * FROM automation_occurrence_lifecycle ORDER BY task_id, occurrence")
-            .fetch_all(pool)
+    let mut tx = pool.begin().await.map_err(unavailable)?;
+    let mut after: Option<(String, i64)> = None;
+    loop {
+        // Do not filter by owner: the verifier must reject foreign rows.
+        let query = match &after {
+            Some((task_id, occurrence)) => sqlx::query(
+                "SELECT * FROM automation_occurrence_lifecycle
+                 WHERE (task_id, occurrence) > (?, ?)
+                 ORDER BY task_id, occurrence LIMIT ?",
+            )
+            .bind(task_id)
+            .bind(*occurrence),
+            None => sqlx::query(
+                "SELECT * FROM automation_occurrence_lifecycle
+                 ORDER BY task_id, occurrence LIMIT ?",
+            ),
+        };
+        let rows = query
+            .bind(OCCURRENCE_VERIFY_PAGE_ROWS as i64)
+            .fetch_all(&mut *tx)
             .await
             .map_err(unavailable)?;
-    for row in &rows {
-        occurrence_from_row(row, expected_owner)?;
+        for row in &rows {
+            occurrence_from_row(row, expected_owner)?;
+        }
+        if rows.len() < OCCURRENCE_VERIFY_PAGE_ROWS {
+            break;
+        }
+        let last = rows.last().ok_or(AutomationError::Corrupt)?;
+        after = Some((
+            last.try_get("task_id")
+                .map_err(|_| AutomationError::Corrupt)?,
+            last.try_get("occurrence")
+                .map_err(|_| AutomationError::Corrupt)?,
+        ));
     }
-    Ok(())
+    tx.commit().await.map_err(unavailable)
 }
 
 fn occurrence_from_row(
