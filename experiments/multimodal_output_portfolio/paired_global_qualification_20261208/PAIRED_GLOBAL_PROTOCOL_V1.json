@@ -1,0 +1,417 @@
+{
+  "ancestor_inputs": [
+    {
+      "file_sha256": "61e71dc1f4923a6a8941592a769b857bbd2396d607c19e2f006fe3af4ea4076c",
+      "label": "hepta-17-32",
+      "mode": "dual",
+      "model_sha256": "7c740314e09f9e6a95115b0abff4eeb8330587e08a08afe3cae4f36d08e342a6",
+      "original_commit": "7db3b8347080326ded0cba037fc770df76c94a6a",
+      "original_path": "experiments/multimodal_output_portfolio/joint_hepta_20261029/evidence/v2/runs/9a0b16a620b4203093268a2a917f76bb99eb61ef/joint-v2-compact-controller-17-32-9a0b16a620b4203093268a2a917f76bb99eb61ef/original/run/hepta_dynamic_risk/MODEL.pt",
+      "path": "checkpoints/hepta-17-32/MODEL.pt",
+      "seed": 17,
+      "width": 32
+    },
+    {
+      "file_sha256": "7be4502a00063321358734340b85fafd87ca2e13df2eaba5341e362f0c2ab98f",
+      "label": "ordinary-17-32",
+      "mode": "ordinary",
+      "model_sha256": "1992575803eb04dc886432ea06b273ac2cdf9bb02f2c7e64a8eeac68215fd2cd",
+      "original_commit": "7db3b8347080326ded0cba037fc770df76c94a6a",
+      "original_path": "experiments/multimodal_output_portfolio/joint_hepta_20261029/evidence/v2/runs/9a0b16a620b4203093268a2a917f76bb99eb61ef/joint-v2-compact-controller-17-32-9a0b16a620b4203093268a2a917f76bb99eb61ef/original/run/ordinary_dynamic_risk/MODEL.pt",
+      "path": "checkpoints/ordinary-17-32/MODEL.pt",
+      "seed": 17,
+      "width": 32
+    },
+    {
+      "file_sha256": "9cb8143bce026ef0fc56cd7d5b2a1c1ab2591bf132de5aa12cf37622f885af78",
+      "label": "hepta-29-32",
+      "mode": "dual",
+      "model_sha256": "6040e176c634c95d118570b1a9d8479efb89d71d1455d07f245eef94e05a4de9",
+      "original_commit": "7db3b8347080326ded0cba037fc770df76c94a6a",
+      "original_path": "experiments/multimodal_output_portfolio/joint_hepta_20261029/evidence/v2/runs/9a0b16a620b4203093268a2a917f76bb99eb61ef/joint-v2-compact-controller-29-32-9a0b16a620b4203093268a2a917f76bb99eb61ef/original/run/hepta_dynamic_risk/MODEL.pt",
+      "path": "checkpoints/hepta-29-32/MODEL.pt",
+      "seed": 29,
+      "width": 32
+    },
+    {
+      "file_sha256": "338c09aab1fa35370936aac53c93868ae86f6c8d0d69e3fe23d666ff89a522ac",
+      "label": "ordinary-29-32",
+      "mode": "ordinary",
+      "model_sha256": "15d8d9da02d376f7dab7c747da24b8d602df5ea58243c12f915ebad1e04b15b3",
+      "original_commit": "7db3b8347080326ded0cba037fc770df76c94a6a",
+      "original_path": "experiments/multimodal_output_portfolio/joint_hepta_20261029/evidence/v2/runs/9a0b16a620b4203093268a2a917f76bb99eb61ef/joint-v2-compact-controller-29-32-9a0b16a620b4203093268a2a917f76bb99eb61ef/original/run/ordinary_dynamic_risk/MODEL.pt",
+      "path": "checkpoints/ordinary-29-32/MODEL.pt",
+      "seed": 29,
+      "width": 32
+    }
+  ],
+  "ancestor_manifest_sha256": "8c9886d38db879fe86a6904e1c19ba19f5ed604d5db89231ef9adf4d5277c9e0",
+  "base": {
+    "archive_bytes": 279759,
+    "archive_sha256": "794903b909a9e09e8f0893d42759dae2e10b1e2e09acf56111299cc0b1267f3d",
+    "archive_url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/74f68a1dcb60fead29fe9354e439cfbc4bb63375/experiments/multimodal_output_portfolio/temporal_logmass_20261208/bundles/temporal_logmass_v2_candidate.tar.gz",
+    "environment_independent_model_import_only": true,
+    "extracted_source_manifest": "temporal-logmass-v2/source/TEMPORAL_SOURCE_MANIFEST_V2.json",
+    "old_numerical_law_optimizer_or_study_files_modified": false,
+    "old_temporal_Kaggle_gate_called": false,
+    "source_manifest_sha256": "88a34c7a19a33822247e8279d18f667c84107774d0892f962fde89951ef5c433",
+    "source_member_count": 66
+  },
+  "claims_excluded": [
+    "large-model quality gain",
+    "proper native training benefit",
+    "finite-PRNG independent randomness proof",
+    "binary64 exact unbiasedness",
+    "native global second moments",
+    "learned critic accuracy",
+    "dynamic NDU/actor/STOP benefit",
+    "multistep positive-flow strict propriety",
+    "fixed K primitive as normalized CE"
+  ],
+  "cross_profile_scientific_gate_composition_allowed": false,
+  "existing_qualification_or_UNKNOWN_substituted": false,
+  "formal_TRAIN_DEV_TEST_consumed": false,
+  "input_files": {
+    "BASE_SOURCE_MANIFEST.json": {
+      "bytes": 10857,
+      "sha256": "88a34c7a19a33822247e8279d18f667c84107774d0892f962fde89951ef5c433"
+    },
+    "CHECKPOINTS.json": {
+      "bytes": 2754,
+      "sha256": "8c9886d38db879fe86a6904e1c19ba19f5ed604d5db89231ef9adf4d5277c9e0"
+    },
+    "KAGGLE_ENVIRONMENT_PROBE.json": {
+      "bytes": 1447,
+      "sha256": "60fc3b68cb6d6e700d1952e09f675624f25d810ef23f87cd58baef125ab2ff13"
+    },
+    "PUBLIC_SOURCES.json": {
+      "bytes": 8015,
+      "sha256": "216b5e3c513b5d46a6b14284bb675e731a1c9443102355d21bc071783f26d147"
+    }
+  },
+  "negative_control_coverage": {
+    "actual_native_replays": [
+      "target-only generation noninterference with actual score change",
+      "same-seed no-grad content/law/None representation"
+    ],
+    "finite_Torch_component": [
+      "missing K/r factor in K4 and K8 fixed-partial-graph surrogate"
+    ],
+    "packet_admission_only": [
+      "D as normalizer",
+      "baseline as registered D",
+      "returned X changed",
+      "returned D changed",
+      "data-seed header tampered",
+      "original receipt but incomplete files"
+    ],
+    "packet_header_tamper_is_not_native_reused_data_experiment": true,
+    "previous_pure_Fraction_proofs_not_rerun_or_counted_as_native": [
+      "single-output and affine-pair impropriety",
+      "target outside reciprocal failure",
+      "full pair law/gradient and global fixed-kernel propriety",
+      "positive-flow recursive impropriety"
+    ]
+  },
+  "objective": {
+    "A_and_D_independent_complete_data_core_emission_streams": true,
+    "G": "6/(5-S)",
+    "H": "1/q",
+    "K": 12,
+    "X": "(5-S)/6",
+    "absolute_value_gap_bound": "1/3188646",
+    "baseline": "four complete cases, K8/r2; fixed first two active graphs, partial gradient times 4",
+    "external_kernel_fixed": {
+      "bandwidths": [
+        0.1,
+        0.3,
+        1.0
+      ],
+      "embedding": "complete normalized canonical media and full 63/17 onehot text",
+      "trainable": false
+    },
+    "full_text_alphabet_size": 1071,
+    "inactive_CV_H_slots": "detached arithmetic zero only; not a probability or calculated native score",
+    "native_H_score": "every active path uses every transition global H score; no-grad stores None",
+    "optimizer_gradient_sign_if_later_used": "minimize q: D; maximize finite harmonic primitive: A12*D in minimizing optimizer",
+    "population_q_bounds": [
+      0.6666666666666666,
+      1.0
+    ],
+    "primitive": "sum(n=0..13)(1-q)^n",
+    "primitive_is_normalized_CE": false,
+    "proper_score": "S=k(Y1,T)+k(Y2,T)-k(Y1,Y2)",
+    "q": "E_complete_data_case E_iid_pair_given_public X",
+    "quantized_cell_score_minus_raw_proxy_used": false,
+    "raw_Gaussian_CV_uses_same_augmentation": true,
+    "relative_H_gradient_coefficient_tail_bound": "29/4782969",
+    "relative_value_gap_bound": "1/4782969",
+    "sample_X_bounds": [
+      0.5,
+      1.0
+    ]
+  },
+  "operational": {
+    "archive_piece_count_operational_within_complete_file_limit": true,
+    "archive_piece_max_bytes": 8388608,
+    "complete_archive_location": "task-owned /tmp; not a duplicate whole archive in provider working",
+    "complete_provider_export_max_bytes": 134217728,
+    "complete_provider_export_max_files": 32,
+    "device": "cpu",
+    "execution_keys": "unique first-dispatch keys fixed in final execution plan; uncertainty remains on original key",
+    "failed_or_UNKNOWN_tasks_may_be_replaced_to_complete_population": false,
+    "input_transport": {
+      "ancestor_model_bytes_and_SHA_pinned": true,
+      "base_url_and_length_and_SHA_pinned": true,
+      "bundle_URL_registered_after_publication_without_changing_scientific_source": true,
+      "default_TLS_verification": true,
+      "dynamic_branch_or_tag_downloads": false,
+      "each_actual_input_size_recorded_before_science": true,
+      "model_and_sidecar_original_commit": "7db3b8347080326ded0cba037fc770df76c94a6a",
+      "new_private_dataset_required": false,
+      "official_new_task_kaggle_internet": true,
+      "old_task_key_or_claim_reused": false,
+      "permitted_downloads": "immutable complete-Git-SHA HTTPS bundle/base/model/sidecar inputs only",
+      "sidecar_compressed_SHA_and_maximum_compressed_decompressed_size_pinned": true
+    },
+    "logical_parts": 5,
+    "minimum_free_disk_bytes_before_dispatch": 8589934592,
+    "model_precision": "float64",
+    "one_logical_part_per_provider_job": true,
+    "over_limit_or_timeout": "retain original raw/failed prefix/partial archive; never trim or claim qualification",
+    "provider_cgroup_quota_or_memory_limit_not_claimed_by_scientific_runner": true,
+    "provider_task_timeout_seconds": 600,
+    "provider_working_directory": "transport pieces and manifests only; Kaggle autoexports all files",
+    "raw_output_root": "new task-owned /tmp tree outside immutable input roots",
+    "retention_reserved_seconds": 120,
+    "scientific_child_timeout_seconds": 480,
+    "scientific_collector_alone_can_claim_overall_execution_qualification": false,
+    "scientific_files_and_official_attempt_ledger_are_separate_gates": true,
+    "size_bounds_are_admission_gates_not_a_disk_quota": true,
+    "task_local_raw_archive_copies_max_bytes": 2147483648,
+    "torch_intra_and_interop_threads": 1
+  },
+  "optimizer_updates": 0,
+  "population": {
+    "ancestors": [
+      "hepta-17-32",
+      "ordinary-17-32",
+      "hepta-29-32",
+      "ordinary-29-32"
+    ],
+    "baseline_repeats_D_case_indices_with_new_generation_streams": true,
+    "cases": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        15
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        15
+      ]
+    ],
+    "complete_profile": {
+      "active_graph_particles": 72,
+      "actual_core_transitions": 816,
+      "actual_generator_particles": 272,
+      "actual_media_files": 1088,
+      "baseline_particles": 128,
+      "main_D_particles": 32,
+      "no_grad_replay_particles": 8,
+      "normalizer_particles": 96,
+      "owned_data_case_index_draws": 104,
+      "source_constructor_calls": 80,
+      "target_only_replay_particles": 8
+    },
+    "components": {
+      "active_graph_particles": 0,
+      "actual_core_transitions": 0,
+      "actual_generator_particles": 0,
+      "actual_media_files": 0,
+      "baseline_particles": 0,
+      "main_D_particles": 0,
+      "no_grad_replay_particles": 0,
+      "normalizer_particles": 0,
+      "owned_data_case_index_draws": 24,
+      "source_constructor_calls": 0,
+      "target_only_replay_particles": 0
+    },
+    "counter": 0,
+    "data_law": "iid uniform complete-case sampling with replacement; no deduplication",
+    "data_role": "QUALIFICATION",
+    "namespace": "hepta-proper-pair-global-20261208-candidate-v1/qualification",
+    "per_ancestor": {
+      "active_graph_particles": 18,
+      "actual_core_transitions": 204,
+      "actual_generator_particles": 68,
+      "actual_media_files": 272,
+      "baseline_particles": 32,
+      "main_D_particles": 8,
+      "no_grad_replay_particles": 2,
+      "normalizer_particles": 24,
+      "owned_data_case_index_draws": 20,
+      "source_constructor_calls": 20,
+      "target_only_replay_particles": 2
+    },
+    "replays_reuse_one_existing_D_pair_case_and_streams_only_for_qualification": true,
+    "role_shape_fields": [
+      "complete_case_groups",
+      "particles_per_group",
+      "active_paths_per_group"
+    ],
+    "roles": {
+      "BASELINE": [
+        4,
+        8,
+        2
+      ],
+      "D": [
+        4,
+        2,
+        2
+      ],
+      "NORMALIZER": [
+        12,
+        2,
+        0
+      ]
+    },
+    "schedule": [
+      "shared",
+      "shared",
+      "shared"
+    ],
+    "study_seed": 2026120806
+  },
+  "qualification_gates": {
+    "all_parameter_grad_fields_remain_None": true,
+    "complete_logit_gradient_coordinates_each": 160,
+    "complete_pair_table_entries_each": 1147041,
+    "component_owned_data_case_index_draws": 24,
+    "component_source_constructor_calls": 0,
+    "component_text_cases": 5,
+    "finite_partial_graph_component": {
+      "K": [
+        4,
+        8
+      ],
+      "active": 2,
+      "native_generator": false,
+      "outcomes": 544
+    },
+    "full_inputs_and_gradients_retained": true,
+    "full_pair_table_retained_by_exact_hash_and_reproducible_inputs": true,
+    "global_Torch_RNG_unchanged": true,
+    "gradient_gate": "all recorded gradients finite; each declared group has connected tensor; at least one nonzero coordinate per D/baseline",
+    "model_parameter_and_flag_bytes_unchanged": true,
+    "module_gradient_groups": [
+      "encoder_fusion",
+      "core",
+      "emissions.image",
+      "emissions.audio",
+      "emissions.video",
+      "emissions.text"
+    ],
+    "no_grad_replay": {
+      "content_raw_text_media_Gaussian_score_and_RNG": "bit exact",
+      "excluded_expected_differences": [
+        "global_H_score_and_its_hash",
+        "complete_trace_hash",
+        "transport_diagnostics",
+        "training_gradient_representation_available",
+        "diagnostic_event_probability_and_saturation"
+      ],
+      "forward_trace_fields": [
+        "gaussian",
+        "uniform",
+        "hit",
+        "unreset_endpoint_audit_only",
+        "voltage",
+        "active",
+        "drift",
+        "diffusion",
+        "boundary",
+        "duration"
+      ],
+      "no_grad_q_surrogate_and_CV": null,
+      "no_grad_whole_H_log_mass": null,
+      "pre_state_and_owned_core_RNG_each_transition": "bit exact",
+      "training_numerical_guard_domain_extended": false
+    },
+    "owned_RNGs_must_be_consumed_and_retained": true,
+    "qualification_is_not_native_global_unbiasedness_or_second_moment_certificate": true,
+    "target_only_absolute_X_change_strictly_greater_than": 1e-12,
+    "target_only_transform": "image/video=255-x; audio=-x; each text head=(x+1) modulo full alphabet",
+    "target_replay_generation_RNG_state_media": "bit exact; score must change; no adaptive replacement target",
+    "tolerances": {
+      "rare_off_target_gradient_atol": 0.0,
+      "rare_off_target_gradient_rtol": 1e-09,
+      "value_gradient_atol": 2e-12,
+      "value_gradient_rtol": 2e-11
+    }
+  },
+  "runtime_profiles": {
+    "kaggle-qiqian": {
+      "account_alias": "qiqian",
+      "environment": {
+        "byteorder": "little",
+        "cpu_capability": "AVX2",
+        "default_device": "cpu",
+        "default_dtype": "torch.float32",
+        "deterministic_algorithms": true,
+        "device": "cpu",
+        "machine": "x86_64",
+        "matmul_precision": "highest",
+        "model_precision": "float64",
+        "numpy": "2.1.3",
+        "pillow": "13.0.0",
+        "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+        "python": "3.13.18",
+        "python_implementation": "CPython",
+        "torch": "2.11.0+cpu",
+        "torch_build_sha256": "4b0a06296437b8ab14fe4ddcefa886af69b057ea450f495010a5f8f5e90a087a",
+        "torch_interop_threads": 1,
+        "torch_threads": 1
+      },
+      "environment_sha256": "7ac453e7d60281a7e9f9a085cff1c0be9e8ffcb0cc936ed4ed870830a0213e2d",
+      "observed_logical_CPUs": 4,
+      "observed_memory_KiB": 32869296,
+      "probe_file_sha256": "60fc3b68cb6d6e700d1952e09f675624f25d810ef23f87cd58baef125ab2ff13",
+      "probe_is_not_scientific_qualification": true,
+      "provider": "kaggle"
+    }
+  },
+  "schema": "hepta.proper-pair.global-data-law-independent-qualification.v1",
+  "source_files": {
+    "paired_global_multiplier_v1.py": "e4daef2ccf1aaa1d7cc7dc967dbbcc395aaa6d2def0a00fbe0f45f4d55e18700",
+    "paired_global_objective_v1.py": "4886dbf2ca08d8cc6df071ed04e0206cc891882a1c335dd1e222e6092937d4b9",
+    "qualify_paired_global_v1.py": "ffb2b8b88b73e80f6e847d5cd538c9d9b8254fc17d94dab7a52af70f3c6b4c36",
+    "run_paired_global_qualification_v1.py": "9c139116e436b58d0a15ac14beb89c646ab2968444b0f4b73b59d4492ebea590"
+  },
+  "source_manifest_sha256": "37b14af291de8816823fe27fb06e12cd99a66f5b5b13356ab40cdc5ffbabc8c2",
+  "status": "sealed_before_scientific_execution"
+}
