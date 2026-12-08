@@ -22,6 +22,7 @@ def source_module(name, path):
 
 class CapsuleBackend:
     def __init__(self):
+        self._restore_attempted = False
         self.engines = []
         self.restore_seconds = 0.0
         self.advance_seconds = 0.0
@@ -31,6 +32,9 @@ class CapsuleBackend:
     def restore(self, source_root, folder, anchor_path, expected):
         began = time.perf_counter()
         try:
+            if self._restore_attempted:
+                raise ValueError("restore_already_attempted")
+            self._restore_attempted = True
             source_root, folder = Path(source_root).resolve(), Path(folder)
             if (file_digest(anchor_path) != expected["anchor_sha256"] or
                     file_digest(folder / "MANIFEST.json") != expected["manifest_sha256"]):
