@@ -56,7 +56,7 @@ async fn initialize(store: &HeptaEvidenceStore, generation: u64) -> ReplayCheckp
 
 #[tokio::test]
 async fn every_replay_mutation_requires_exact_external_checkpoint_ack() {
-    let temp = TempDir::new().unwrap();
+    let temp = crate::authbus_test_support::private_tempdir().unwrap();
     let authority = TestAuthority::open(temp.path(), "issuer:rollback", 7, 77).await;
     let store = HeptaEvidenceStore::open(&config(&temp)).await.unwrap();
     let first = initialize(&store, 1).await;
@@ -96,7 +96,7 @@ async fn every_replay_mutation_requires_exact_external_checkpoint_ack() {
 
 #[tokio::test]
 async fn external_checkpoint_detects_real_old_database_restore() {
-    let temp = TempDir::new().unwrap();
+    let temp = crate::authbus_test_support::private_tempdir().unwrap();
     let authority = TestAuthority::open(temp.path(), "issuer:rollback", 7, 77).await;
     let sqlite = config(&temp);
     let database = temp.path().join("hepta_evidence_2.sqlite");
@@ -144,7 +144,7 @@ async fn external_checkpoint_detects_real_old_database_restore() {
 
 #[tokio::test]
 async fn issuer_retirement_proof_prunes_replay_rows_but_tombstone_prevents_resurrection() {
-    let temp = TempDir::new().unwrap();
+    let temp = crate::authbus_test_support::private_tempdir().unwrap();
     let authority = TestAuthority::open(temp.path(), "issuer:rollback", 7, 77).await;
     let store = HeptaEvidenceStore::open(&config(&temp)).await.unwrap();
     let mut external = initialize(&store, 1).await;
@@ -184,7 +184,7 @@ async fn issuer_retirement_proof_prunes_replay_rows_but_tombstone_prevents_resur
 
     // A separate still-active registry models stale issuer authority. Its
     // genuine signed message must still be rejected by the evidence tombstone.
-    let stale_root = TempDir::new().unwrap();
+    let stale_root = crate::authbus_test_support::private_tempdir().unwrap();
     let stale_authority = TestAuthority::open(stale_root.path(), "issuer:rollback", 7, 77).await;
     let replacement = fixture(&stale_authority, 2);
     assert!(matches!(
@@ -212,7 +212,7 @@ async fn altered_replay_checkpoint_schema_is_rejected_before_recovery() {
             "CREATE TABLE authbus_retired_epochs (singleton INTEGER, generation BLOB)",
         ),
     ] {
-        let root = TempDir::new().unwrap();
+        let root = crate::authbus_test_support::private_tempdir().unwrap();
         let settings = config(&root);
         let store = HeptaEvidenceStore::open(&settings).await.unwrap();
         sqlx::query(drop_statement)

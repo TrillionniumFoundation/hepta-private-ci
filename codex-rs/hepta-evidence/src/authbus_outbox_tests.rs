@@ -8,7 +8,6 @@ use codex_state::SqliteConfig;
 use codex_utils_absolute_path::AbsolutePathBuf;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
-use tempfile::TempDir;
 
 use crate::authbus_outbox::maintain;
 use crate::authbus_test_support::TestAuthority;
@@ -72,7 +71,7 @@ async fn claim(
 
 #[tokio::test]
 async fn enqueue_commit_response_loss_is_idempotent_across_reopen() {
-    let temp = TempDir::new().unwrap();
+    let temp = crate::authbus_test_support::private_tempdir().unwrap();
     let authority = TestAuthority::open(temp.path(), "issuer:queue", 1, 37).await;
     let sqlite = config(temp.path());
     let first = HeptaEvidenceStore::open(&sqlite).await.unwrap();
@@ -122,7 +121,7 @@ async fn enqueue_commit_response_loss_is_idempotent_across_reopen() {
 
 #[tokio::test]
 async fn failed_insert_rolls_back_replay_and_direct_admission_cannot_be_upgraded() {
-    let temp = TempDir::new().unwrap();
+    let temp = crate::authbus_test_support::private_tempdir().unwrap();
     let authority = TestAuthority::open(temp.path(), "issuer:queue", 1, 37).await;
     let store = HeptaEvidenceStore::open(&config(temp.path()))
         .await
@@ -181,7 +180,7 @@ async fn failed_insert_rolls_back_replay_and_direct_admission_cannot_be_upgraded
 
 #[tokio::test]
 async fn payload_route_and_retained_message_identity_cannot_be_substituted() {
-    let temp = TempDir::new().unwrap();
+    let temp = crate::authbus_test_support::private_tempdir().unwrap();
     let authority = TestAuthority::open(temp.path(), "issuer:queue", 1, 37).await;
     let store = HeptaEvidenceStore::open(&config(temp.path()))
         .await
@@ -239,7 +238,7 @@ async fn payload_route_and_retained_message_identity_cannot_be_substituted() {
 
 #[tokio::test]
 async fn two_handles_serialize_claim_and_every_new_fence_rejects_old_worker() {
-    let temp = TempDir::new().unwrap();
+    let temp = crate::authbus_test_support::private_tempdir().unwrap();
     let authority = TestAuthority::open(temp.path(), "issuer:queue", 1, 37).await;
     let sqlite = config(temp.path());
     let first = HeptaEvidenceStore::open(&sqlite).await.unwrap();
@@ -295,7 +294,7 @@ async fn two_handles_serialize_claim_and_every_new_fence_rejects_old_worker() {
 
 #[tokio::test]
 async fn expiry_and_current_revocation_are_terminal_and_never_acknowledged() {
-    let temp = TempDir::new().unwrap();
+    let temp = crate::authbus_test_support::private_tempdir().unwrap();
     let authority = TestAuthority::open(temp.path(), "issuer:queue", 1, 37).await;
     let store = HeptaEvidenceStore::open(&config(temp.path()))
         .await
@@ -358,7 +357,7 @@ async fn expiry_and_current_revocation_are_terminal_and_never_acknowledged() {
 
 #[tokio::test]
 async fn expired_lease_cannot_renew_retry_or_ack_before_or_after_reclaim() {
-    let temp = TempDir::new().unwrap();
+    let temp = crate::authbus_test_support::private_tempdir().unwrap();
     let authority = TestAuthority::open(temp.path(), "issuer:queue", 1, 37).await;
     let store = HeptaEvidenceStore::open(&config(temp.path()))
         .await
@@ -404,7 +403,7 @@ async fn expired_lease_cannot_renew_retry_or_ack_before_or_after_reclaim() {
 
 #[tokio::test]
 async fn delivery_attempt_budget_quarantines_without_resending_forever() {
-    let temp = TempDir::new().unwrap();
+    let temp = crate::authbus_test_support::private_tempdir().unwrap();
     let authority = TestAuthority::open(temp.path(), "issuer:queue", 1, 37).await;
     let store = HeptaEvidenceStore::open(&config(temp.path()))
         .await
@@ -427,7 +426,7 @@ async fn delivery_attempt_budget_quarantines_without_resending_forever() {
 
 #[tokio::test]
 async fn bounded_capacity_prunes_only_terminal_history_and_keeps_replay_consumed() {
-    let temp = TempDir::new().unwrap();
+    let temp = crate::authbus_test_support::private_tempdir().unwrap();
     let authority = TestAuthority::open(temp.path(), "issuer:queue", 1, 37).await;
     let store = HeptaEvidenceStore::open(&config(temp.path()))
         .await
@@ -571,7 +570,7 @@ async fn bounded_capacity_prunes_only_terminal_history_and_keeps_replay_consumed
     tx.commit().await.unwrap();
     // Even a separate registry that still trusts the original key cannot
     // resurrect an already-consumed sequence after terminal history is pruned.
-    let stale_root = TempDir::new().unwrap();
+    let stale_root = crate::authbus_test_support::private_tempdir().unwrap();
     let authority = TestAuthority::open(stale_root.path(), "issuer:queue", 1, 37).await;
     let old = fixture(&authority, 1, u64::MAX);
     assert!(matches!(
@@ -609,7 +608,7 @@ async fn crash_delivery_child() {
 
 #[tokio::test]
 async fn actual_process_crash_after_send_before_ack_redelivers_same_id() {
-    let temp = TempDir::new().unwrap();
+    let temp = crate::authbus_test_support::private_tempdir().unwrap();
     let status = std::process::Command::new(std::env::current_exe().unwrap())
         .args([
             "--exact",
@@ -646,7 +645,7 @@ async fn actual_process_crash_after_send_before_ack_redelivers_same_id() {
 
 #[tokio::test]
 async fn missing_outbox_guard_is_rejected_on_reopen() {
-    let temp = TempDir::new().unwrap();
+    let temp = crate::authbus_test_support::private_tempdir().unwrap();
     let sqlite = config(temp.path());
     let store = HeptaEvidenceStore::open(&sqlite).await.unwrap();
     sqlx::query("DROP TRIGGER authbus_outbox_active_no_delete")
@@ -662,7 +661,7 @@ async fn missing_outbox_guard_is_rejected_on_reopen() {
 
 #[tokio::test]
 async fn one_issuer_cannot_exhaust_the_global_active_outbox_across_epochs() {
-    let temp = TempDir::new().unwrap();
+    let temp = crate::authbus_test_support::private_tempdir().unwrap();
     let authority = TestAuthority::open(temp.path(), "issuer:queue", 1, 37).await;
     let store = HeptaEvidenceStore::open(&config(temp.path()))
         .await

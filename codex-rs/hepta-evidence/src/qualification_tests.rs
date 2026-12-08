@@ -77,7 +77,7 @@ async fn issuer(principal: &str, seed: u8) -> (TestIssuer, SigningKey) {
 }
 
 async fn issuer_with_key(principal: &str, key: &SigningKey) -> TestIssuer {
-    let root = TempDir::new().expect("issuer authority root");
+    let root = crate::authbus_test_support::private_tempdir().expect("issuer authority root");
     let authority = TestAuthority::open_with_key(root.path(), principal, 1, key.clone()).await;
     let registration = authority.handle().await;
     TestIssuer {

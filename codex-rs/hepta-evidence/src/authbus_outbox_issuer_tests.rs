@@ -2,7 +2,6 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 use codex_state::SqliteConfig;
 use codex_utils_absolute_path::AbsolutePathBuf;
-use tempfile::TempDir;
 
 use crate::authbus_test_support::TestAuthority;
 use crate::*;
@@ -34,14 +33,14 @@ async fn enqueue(
 
 #[tokio::test]
 async fn current_issuer_scan_cannot_be_starved_by_older_epochs_or_other_issuers() {
-    let temp = TempDir::new().unwrap();
+    let temp = crate::authbus_test_support::private_tempdir().unwrap();
     let config = SqliteConfig::new_for_testing(
         AbsolutePathBuf::try_from(temp.path().to_path_buf()).unwrap(),
     );
     let store = HeptaEvidenceStore::open(&config).await.unwrap();
     let old = TestAuthority::open(temp.path(), "issuer:rotation", 1, 49).await;
     let foreign = TestAuthority::open(temp.path(), "issuer:other", 2, 49).await;
-    let current_root = TempDir::new().unwrap();
+    let current_root = crate::authbus_test_support::private_tempdir().unwrap();
     let current = TestAuthority::open(current_root.path(), "issuer:rotation", 2, 49).await;
     let mut previous = Vec::new();
     for sequence in 1..=17 {

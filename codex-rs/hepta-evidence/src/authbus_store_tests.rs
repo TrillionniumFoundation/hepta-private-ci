@@ -41,7 +41,7 @@ async fn admit(
 
 #[tokio::test]
 async fn replay_fence_survives_reopen_and_preserves_full_unsigned_sequence() {
-    let temp = TempDir::new().unwrap();
+    let temp = crate::authbus_test_support::private_tempdir().unwrap();
     let authority = TestAuthority::open(temp.path(), "issuer:durable", 1, 19).await;
     let sqlite = config(&temp);
     let store = HeptaEvidenceStore::open(&sqlite).await.unwrap();
@@ -62,7 +62,7 @@ async fn replay_fence_survives_reopen_and_preserves_full_unsigned_sequence() {
 
 #[tokio::test]
 async fn independent_database_handles_cannot_both_admit_one_sequence() {
-    let temp = TempDir::new().unwrap();
+    let temp = crate::authbus_test_support::private_tempdir().unwrap();
     let authority = TestAuthority::open(temp.path(), "issuer:durable", 1, 19).await;
     let sqlite = config(&temp);
     let first = HeptaEvidenceStore::open(&sqlite).await.unwrap();
@@ -78,7 +78,7 @@ async fn independent_database_handles_cannot_both_admit_one_sequence() {
 
 #[tokio::test]
 async fn rejected_authentication_does_not_consume_sequence() {
-    let temp = TempDir::new().unwrap();
+    let temp = crate::authbus_test_support::private_tempdir().unwrap();
     let authority = TestAuthority::open(temp.path(), "issuer:durable", 1, 19).await;
     let store = HeptaEvidenceStore::open(&config(&temp)).await.unwrap();
     let mut message = fixture(&authority, 1);
@@ -103,7 +103,7 @@ async fn rejected_authentication_does_not_consume_sequence() {
 
 #[tokio::test]
 async fn capacity_failure_does_not_burn_a_new_replay_key() {
-    let temp = TempDir::new().unwrap();
+    let temp = crate::authbus_test_support::private_tempdir().unwrap();
     let authority = TestAuthority::open(temp.path(), "issuer:durable", 1, 19).await;
     let store = HeptaEvidenceStore::open(&config(&temp)).await.unwrap();
     sqlx::query(

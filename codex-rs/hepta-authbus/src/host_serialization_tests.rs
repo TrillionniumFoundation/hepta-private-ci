@@ -4,6 +4,8 @@ use std::sync::Arc;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
+use codex_state::SqliteConfig;
+use codex_utils_absolute_path::AbsolutePathBuf;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
 use pretty_assertions::assert_eq;
@@ -345,6 +347,10 @@ async fn existing_database_without_external_witness_is_not_bootstrap_material() 
     std::fs::set_permissions(&database_dir, std::fs::Permissions::from_mode(0o700))
         .expect("private database directory");
     let database = database_dir.join("authority.sqlite");
+    let home = AbsolutePathBuf::from_absolute_path(&database_dir).expect("absolute database home");
+    SqliteConfig::from_sqlite_home(home)
+        .prepare_private_bootstrap_database(&database)
+        .expect("private preexisting database fixture");
     let store = AuthBusAuthorityStore::open(&database)
         .await
         .expect("preexisting database");

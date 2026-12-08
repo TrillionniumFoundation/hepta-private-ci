@@ -9,6 +9,11 @@ use std::fs::OpenOptions;
 #[cfg(unix)]
 use std::io::Write;
 
+#[cfg(unix)]
+use codex_state::SqliteConfig;
+#[cfg(unix)]
+use codex_utils_absolute_path::AbsolutePathBuf;
+
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
@@ -111,6 +116,14 @@ impl AuthBusAuthorityHost {
             storage_entry_exists(&checkpoint_path)?,
         ) {
             (false, false) => {
+                #[cfg(unix)]
+                {
+                    let home = AbsolutePathBuf::from_absolute_path(&db_parent)
+                        .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
+                    SqliteConfig::from_sqlite_home(home)
+                        .prepare_private_bootstrap_database(database_path)
+                        .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
+                }
                 let store = AuthBusAuthorityStore::open(database_path).await?;
                 let initial = AuthorityCheckpoint {
                     generation: 1,
@@ -926,3 +939,7 @@ mod serialization_tests;
 #[cfg(all(test, unix))]
 #[path = "host_owner_tests.rs"]
 mod owner_tests;
+
+#[cfg(all(test, unix))]
+#[path = "host_bootstrap_tests.rs"]
+mod bootstrap_tests;

@@ -937,7 +937,9 @@ async fn append_direct_evidence(
     sequence: u64,
     envelope: &QualificationEvidenceEnvelopeV1,
 ) -> Result<()> {
-    let authority_root = tempfile::tempdir()?;
+    let authority_root = tempfile::Builder::new()
+        .permissions(std::fs::Permissions::from_mode(/*mode*/ 0o700))
+        .tempdir()?;
     let authority = AuthBusAuthorityHost::open_or_bootstrap(
         &authority_root
             .path()

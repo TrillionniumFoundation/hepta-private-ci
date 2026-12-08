@@ -5,7 +5,6 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 use codex_state::SqliteConfig;
 use codex_utils_absolute_path::AbsolutePathBuf;
-use tempfile::TempDir;
 
 use crate::authbus_test_support::TestAuthority;
 use crate::*;
@@ -61,7 +60,7 @@ async fn claim(
 
 #[tokio::test]
 async fn quarantine_requires_current_fence_and_survives_reopen_without_acknowledgement() {
-    let temp = TempDir::new().unwrap();
+    let temp = crate::authbus_test_support::private_tempdir().unwrap();
     let authority = TestAuthority::open(temp.path(), "issuer:relay", 1, 43).await;
     let sqlite = config(temp.path());
     let store = HeptaEvidenceStore::open(&sqlite).await.unwrap();
@@ -144,7 +143,7 @@ async fn quarantine_requires_current_fence_and_survives_reopen_without_acknowled
 
 #[tokio::test]
 async fn recovered_claim_reports_attempt_and_fences_expired_quarantine_worker() {
-    let temp = TempDir::new().unwrap();
+    let temp = crate::authbus_test_support::private_tempdir().unwrap();
     let authority = TestAuthority::open(temp.path(), "issuer:relay", 1, 43).await;
     let sqlite = config(temp.path());
     let store = HeptaEvidenceStore::open(&sqlite).await.unwrap();
@@ -209,12 +208,12 @@ async fn recovered_claim_reports_attempt_and_fences_expired_quarantine_worker() 
 
 #[tokio::test]
 async fn quarantine_rechecks_current_issuer_and_does_not_retire_other_messages() {
-    let temp = TempDir::new().unwrap();
+    let temp = crate::authbus_test_support::private_tempdir().unwrap();
     let authority = TestAuthority::open(temp.path(), "issuer:relay", 1, 43).await;
     let store = HeptaEvidenceStore::open(&config(temp.path()))
         .await
         .unwrap();
-    let wrong_root = TempDir::new().unwrap();
+    let wrong_root = crate::authbus_test_support::private_tempdir().unwrap();
     let wrong_epoch = TestAuthority::open(wrong_root.path(), "issuer:relay", 2, 43).await;
     let queued = enqueue(&store, &authority, /*sequence*/ 1).await;
     let other = enqueue(&store, &authority, /*sequence*/ 2).await;
