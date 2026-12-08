@@ -1,0 +1,127 @@
+{
+  "checker_sha256": "7f9645f28e48469d1a934ccbcef683aac6acb9a41ac43a388cac2be7aafb3200",
+  "explicit_calibration_constraint": {
+    "feasible_candidates": [
+      "7/10",
+      "3/4",
+      "4/5"
+    ],
+    "finite_candidates": 21,
+    "identity_kernel_calibration_excess_cap": "1/200",
+    "scope": "Exact known-q finite reference. No fitted neural endpoint, finite-sample population certificate, or optimization claim.",
+    "zero_excess_cap_unique_law": "3/4"
+  },
+  "fixed_information_sufficient_examples": {
+    "independent_state_reports_complete_policies": 25,
+    "independent_state_reports_minimum_W": "11248/14809",
+    "same_target_conditional_law_single_report_candidates": 15,
+    "same_target_law_examples": [
+      {
+        "minimum_W": "2318/2837",
+        "q": "1/4"
+      },
+      {
+        "minimum_W": "470/563",
+        "q": "1/2"
+      },
+      {
+        "minimum_W": "2318/2837",
+        "q": "3/4"
+      }
+    ],
+    "unique_optimal_state_reports": [
+      "1/4",
+      "3/4"
+    ]
+  },
+  "generated_particle_filtration_counterexample": {
+    "all_four_conditional_generated_pair_laws": [
+      {
+        "conditional_score_mean": "1/2",
+        "g_of_conditional_inverse_mean": "7/9",
+        "pair": [
+          0,
+          0
+        ]
+      },
+      {
+        "conditional_score_mean": "-1",
+        "g_of_conditional_inverse_mean": "2/3",
+        "pair": [
+          0,
+          1
+        ]
+      },
+      {
+        "conditional_score_mean": "-1",
+        "g_of_conditional_inverse_mean": "2/3",
+        "pair": [
+          1,
+          0
+        ]
+      },
+      {
+        "conditional_score_mean": "-1/2",
+        "g_of_conditional_inverse_mean": "5/7",
+        "pair": [
+          1,
+          1
+        ]
+      }
+    ],
+    "flat_proper_W_at_nested_optimum": "119/50",
+    "flat_proper_W_at_truth": "19/8",
+    "flat_proper_degradation": "1/200",
+    "nested_W_at_global_optimum": "7/10",
+    "nested_W_at_truth": "353/504",
+    "nested_improvement": "1/2520",
+    "nested_polynomial_coefficients": [
+      "7/9",
+      "-2/9",
+      "10/63"
+    ],
+    "reports_on_complete_declared_grid": 21,
+    "strict_global_quadratic_optimum": "7/10",
+    "target_is_not_revealed_at_intermediate_information_time": true,
+    "target_probability": "3/4",
+    "tuple_target_terms_enumerated_including_zero_probability": 168
+  },
+  "linear_recursion": {
+    "constant_beta_tower_identities": 27,
+    "state_dependent_target_weighted_counterexample": {
+      "W_at_tilted_optimum": "11/6",
+      "W_at_truth": "15/8",
+      "difference": "1/24",
+      "inverse_beta_weights_y0_y1": [
+        "1",
+        "2"
+      ],
+      "truth_probability": "1/2",
+      "unique_weighted_Brier_optimum": "2/3"
+    }
+  },
+  "schema": "hepta.recursive-properness.finite-check.v1",
+  "scope": {
+    "autograd_calls": 0,
+    "frozen_experiment_source_changes": 0,
+    "global_neural_optimality_claim": false,
+    "neural_forward_calls": 0,
+    "optimizer_steps": 0,
+    "random_draws": 0,
+    "sufficient_conditions_are_not_empirically_verified_for_actual_Hepta": true,
+    "torch_imports": 0
+  },
+  "status": "all_declared_exact_checks_passed",
+  "target_revelation_counterexample": {
+    "Y_revealed_at_F1_report_committed_at_F0": true,
+    "alternative_report": "7/8",
+    "flat_alternative_W": "77/64",
+    "flat_truth_W": "19/16",
+    "nested_alternative_W": "4091/7611",
+    "nested_derivative_at_truth": "-18944/610203",
+    "nested_truth_W": "243/451",
+    "nested_truth_minus_alternative": "4432/3432561",
+    "same_arithmetic_also_shows_shared_report_misspecification": true,
+    "target_probability": "3/4"
+  }
+}

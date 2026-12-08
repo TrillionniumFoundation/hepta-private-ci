@@ -1,0 +1,84 @@
+{
+  "Torch_imports": 0,
+  "additional_nontrivial_singular_hull": {
+    "calibration_cap": "1/400",
+    "complete_policy_count": 4,
+    "continuous_global_inverse_optimum": "1",
+    "correlated_positive_definite_kernel": [
+      [
+        "1",
+        "1/2",
+        "0"
+      ],
+      [
+        "1/2",
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "1"
+      ]
+    ],
+    "derived_A_is_singular_PSD": true,
+    "dual_multiplier": "2",
+    "grid_feasible_points": 13,
+    "grid_is_not_used_as_continuous_optimality_proof": true,
+    "independent_complete_square_gap_identities": 455,
+    "output_support": 3,
+    "simplex_Lagrangian_gradient": [
+      "1",
+      "1",
+      "1",
+      "1"
+    ],
+    "two_distinct_zero_gap_policy_weights": [
+      [
+        "1/4",
+        "1/4",
+        "1/2",
+        "0"
+      ],
+      [
+        "1/20",
+        "1/20",
+        "3/10",
+        "3/5"
+      ]
+    ],
+    "unique_optimal_output_law_not_unique_policy_weights": [
+      "1/4",
+      "1/4",
+      "1/2"
+    ]
+  },
+  "author_code_imports": 0,
+  "frozen_scientific_source_changes": 0,
+  "independent_feasibility_repairs": 5,
+  "independent_original_exact_KKT_certificates": 2,
+  "independent_original_residual_certificates": 44,
+  "independent_uniform_error_worlds": 12,
+  "manual_mathematical_and_code_review": [
+    "Whole-policy root coin before information gives a linear inverse objective, not arbitrary nested NDU",
+    "Actual delivered joint law includes policy selection and stopping; conditional and marginal calibration differ",
+    "Weak dual lower bound follows from a convex supporting plane on the entire simplex",
+    "Zero KKT plus primal feasibility is sufficient without assuming Slater or a pre-solved dual",
+    "PSD Schur pivots correctly reject nonzero off-diagonals at a zero diagonal",
+    "Certificate reconstructs A,b,c from the bound complete probability laws",
+    "Baseline mixing uses true feasibility and does not silently normalize invalid probabilities",
+    "Uniform-error lower bound uses original caps and includes objective and constraint uncertainty",
+    "Positive utility bounds are omitted when estimated inverse lower bounds are not positive",
+    "Probability-estimation assumptions, observer validity and true confidence bounds remain external"
+  ],
+  "neural_or_optimizer_calls": 0,
+  "pinned_author_artifacts": {
+    "portfolio_math/FINITE_POLICY_CALIBRATION_QP_EXACT_CHECK_V1.json": "29434e1c4a95b1c93e6e0b27ac258660076ac4491d553a8648112b128bac431b",
+    "portfolio_math/finite_policy_calibration_qp_v1.py": "01168802f993f97cb2cfcc380b519b9509cbf2e54fcbe4edbc5ace0db6375ab4",
+    "portfolio_math/verify_finite_policy_calibration_qp_v1.py": "af325e41eda940138d206af800d9f7029453ba97991721f71c5b28bf63217be5",
+    "research/portfolio_control_v5/FINITE_POLICY_CALIBRATION_CONVEX_CERTIFICATE.zh-CN.md": "05e26eff8459f798ffdefae36c556e61566da6d2efea6058212dbb22c088d71f"
+  },
+  "root_checker_sha256": "d01396685d4cee2961b61ca6c028b63df0f082518c33c2b21fd1317a6bb2f6cc",
+  "schema": "hepta.finite-policy-calibration-root-peer.v1",
+  "status": "mathematical_and_independent_exact_checks_passed"
+}

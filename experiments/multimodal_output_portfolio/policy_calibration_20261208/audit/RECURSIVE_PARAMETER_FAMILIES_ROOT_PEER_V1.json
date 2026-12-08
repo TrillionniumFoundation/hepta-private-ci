@@ -1,0 +1,96 @@
+{
+  "author_receipt_observed_not_reexecuted": {
+    "gap_identities": 2968,
+    "profiles": 486
+  },
+  "exact_polynomial_identities": {
+    "Brier_argument_order": {
+      "difference_nonzero_monomials": 0,
+      "left_nonzero_monomials": 2,
+      "right_nonzero_monomials": 2
+    },
+    "Brier_derivative_at_truth_chain_rule_factor": {
+      "difference_nonzero_monomials": 0,
+      "left_nonzero_monomials": 4,
+      "right_nonzero_monomials": 4
+    },
+    "g_difference_cross_multiplied": {
+      "difference_nonzero_monomials": 0,
+      "left_nonzero_monomials": 2,
+      "right_nonzero_monomials": 2
+    },
+    "gprime_difference_sign_factor": {
+      "difference_nonzero_monomials": 0,
+      "left_nonzero_monomials": 4,
+      "right_nonzero_monomials": 4
+    },
+    "particle_shift_from_half": {
+      "difference_nonzero_monomials": 0,
+      "left_nonzero_monomials": 2,
+      "right_nonzero_monomials": 2
+    },
+    "particle_shift_from_truth": {
+      "difference_nonzero_monomials": 0,
+      "left_nonzero_monomials": 3,
+      "right_nonzero_monomials": 3
+    },
+    "particle_stationarity_denominator": {
+      "difference_nonzero_monomials": 0,
+      "left_nonzero_monomials": 3,
+      "right_nonzero_monomials": 3
+    },
+    "particle_upper_probability_boundary": {
+      "difference_nonzero_monomials": 0,
+      "left_nonzero_monomials": 4,
+      "right_nonzero_monomials": 4
+    },
+    "quadratic_continuous_domain_completion_of_square": {
+      "difference_nonzero_monomials": 0,
+      "left_nonzero_monomials": 14,
+      "right_nonzero_monomials": 14
+    }
+  },
+  "formal_polynomial_indeterminates": [
+    "q",
+    "A",
+    "B",
+    "p",
+    "a",
+    "b",
+    "d",
+    "x",
+    "y",
+    "beta",
+    "i"
+  ],
+  "manual_analytic_checks": {
+    "Brier": "The chain rule yields equation (1). Positive denominators and the gprime difference factor establish a strictly negative derivative for i>0 and 1/2<q<1, and the reversed sign for 0<q<1/2; this is a local statement.",
+    "conditional_strictness": "A strict downstream improvement propagates to a specified root only with positive probability conditional on that root's information; unconditional positive probability is insufficient for every root state.",
+    "log_score": "Differentiate the two log-loss terms before substituting p=q. Their report derivatives cancel q and 1-q, giving equation (2); log monotonicity and strictly decreasing gprime prove the same local direction. No rational-valued logarithm was asserted.",
+    "particle_convexity": "For all q in [0,1], at least one of 2q/s and 2(1-q)/s is positive; strict monotonicity of g makes (a-b)+(d-b)>0, including q endpoints and i=0.",
+    "particle_direction": "A>0, B>=0 and q in [0,1] make the denominator positive. The truth and half shift identities establish strict movement toward but not across 1/2 when i>0 and q is interior away from 1/2. Degenerate cases have exactly zero shift and retain strict quadratic convexity.",
+    "particle_vertex": "g differences have factors 2beta/(sA), q/(A+Bq), and (1-q)/(A+B(1-q)). Cancelling the common positive factor yields the stated numerator/denominator. The coefficient identity proves the unique global minimum on the full continuous simplex."
+  },
+  "reviewed_pins": {
+    "portfolio_math/RECURSIVE_PROPERNESS_PARAMETER_FAMILIES_EXACT_V1.json": "ecc88b3613435b948110fc3f9a1701a06e0d1a369fc123f86d2671253fc24a1d",
+    "portfolio_math/verify_recursive_properness_parameter_families_v1.py": "8a6af0d9abeac836f664cd5070a49b2db0bc6d9758fb5e7ee542f8ac7834a321",
+    "research/portfolio_control_v5/RECURSIVE_PROPERNESS_TWO_PARAMETER_FAMILIES.zh-CN.md": "bc65fe27065d725dd18a27a03c5caf11ad2b2a39d5c4e76c760bf99f0824f32e"
+  },
+  "reviewer_sha256": "18240a32af0be8f50470579ea5eb9c07ef73b08fc68e8fa7242ebd56191fb552",
+  "schema": "hepta.recursive-properness.parameter-families-root-peer.v1",
+  "scope": {
+    "author_checker_executed": false,
+    "author_modules_imported": 0,
+    "frozen_scientific_source_modified": false,
+    "neural_calls": 0,
+    "optimizer_steps": 0,
+    "parameter_grid_reexecuted": false,
+    "random_draws": 0
+  },
+  "separate_exact_witnesses": {
+    "Brier_endpoint_value": "17/24",
+    "Brier_half_stationary_value": "7/9",
+    "current_bridge_parameter_vertex": "87/118"
+  },
+  "status": "analytic_proof_and_formal_polynomial_identities_passed"
+}
