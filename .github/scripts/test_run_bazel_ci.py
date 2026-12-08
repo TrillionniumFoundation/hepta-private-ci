@@ -161,6 +161,28 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
         ]
         return result, calls
 
+    def test_private_repository_macos_uses_native_execution_and_same_targets(
+        self,
+    ) -> None:
+        self.env.update(
+            RUNNER_OS="macOS",
+            GITHUB_REPOSITORY="TrillionniumFoundation/hepta-private-ci",
+            BUILDBUDDY_API_KEY="recording-probe-key",
+        )
+        targets = ["//...", "-//codex-rs/v8-poc:v8-poc-unit-tests"]
+        result, calls = self.run_wrapper(
+            "--", "test", "--test_tag_filters=-argument-comment-lint", "--", *targets
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(len(calls), 1)
+        args = calls[0]
+        self.assertIn("--config=ci-macos-native", args)
+        self.assertIn("--config=buildbuddy-generic", args)
+        self.assertNotIn("--config=buildbuddy-generic-rbe", args)
+        self.assertNotIn("--jobs=128", args)
+        self.assertIn("--test_tag_filters=-argument-comment-lint", args)
+        self.assertEqual(args[args.index("--") + 1 :], targets)
+
     def test_keyless_cross_uses_msvc_exec_and_gnullvm_target(self) -> None:
         result, calls = self.run_wrapper(
             "--windows-cross-compile",
