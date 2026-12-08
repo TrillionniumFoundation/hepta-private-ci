@@ -177,9 +177,9 @@ class Model:
     def predict_proba(self, x, action, **kwargs):
         return softmax(self.forward(x, action, **kwargs))
 
-    def loss_and_grads(self, x, action, allowed_mask, sample_weights=None, **kwargs):
-        """Coarsened NLL: unknown/all-allowed targets contribute zero information."""
-        logits = self.forward(x, action, cache=True, **kwargs)
+    @staticmethod
+    def _coarsened_loss_and_gradient(logits, allowed_mask, sample_weights=None):
+        """Coarsened NLL and logit gradients, shared by recurrent kernels."""
         allowed = np.asarray(allowed_mask, dtype=bool)
         if allowed.shape != logits.shape or not allowed.any(axis=1).all():
             raise ValueError("each label must allow at least one joint category")
@@ -192,15 +192,38 @@ class Model:
             weights.shape != (len(logits),)
             or not np.isfinite(weights).all()
             or (weights < 0).any()
-            or weights.sum() <= 0
+            or not (weights > 0).any()
         ):
             raise ValueError("invalid sample weights")
+        # Relative weights are unchanged, while their sum cannot overflow.
+        weights = weights / weights.max()
         weights = weights / weights.sum()
-        logz = np.logaddexp.reduce(logits, axis=1)
-        allowed_logits = np.where(allowed, logits, -np.inf)
+        # L = log(1 + mass(disallowed) / mass(allowed)). Subtracting
+        # total and allowed log partitions loses small positive losses, while
+        # subtracting their softmaxes loses the matching negative gradients.
+        shifted = logits - logits.max(axis=1, keepdims=True)
+        allowed_logits = np.where(allowed, shifted, -np.inf)
+        disallowed_logits = np.where(~allowed, shifted, -np.inf)
         logza = np.logaddexp.reduce(allowed_logits, axis=1)
-        loss = float(weights @ (logz - logza))
-        dl = (softmax(logits) - softmax(allowed_logits)) * weights[:, None]
+        logzb = np.logaddexp.reduce(disallowed_logits, axis=1)
+        relative_mass = logzb - logza
+        loss = float(weights @ np.logaddexp(0.0, relative_mass))
+        disallowed_mass = sigmoid(relative_mass)
+        dl = -np.exp(allowed_logits - logza[:, None]) * disallowed_mass[:, None]
+        has_disallowed = (~allowed).any(axis=1)
+        dl[has_disallowed] += (
+            np.exp(disallowed_logits[has_disallowed] - logzb[has_disallowed, None])
+            * disallowed_mass[has_disallowed, None]
+        )
+        dl *= weights[:, None]
+        return loss, dl
+
+    def loss_and_grads(self, x, action, allowed_mask, sample_weights=None, **kwargs):
+        """Coarsened NLL: unknown/all-allowed targets contribute zero information."""
+        logits = self.forward(x, action, cache=True, **kwargs)
+        loss, dl = self._coarsened_loss_and_gradient(
+            logits, allowed_mask, sample_weights
+        )
         p = self.params
         g = {key: np.zeros_like(value) for key, value in p.items()}
         history, (features, hidden) = self._cache

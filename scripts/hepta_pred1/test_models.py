@@ -1,5 +1,6 @@
 """Gradient and learning checks for the hand-written recurrent optimization path."""
 
+import math
 import tempfile
 import unittest
 from pathlib import Path
@@ -13,6 +14,71 @@ except ImportError:
 
 
 class ModelTests(unittest.TestCase):
+    @staticmethod
+    def constant_logits_model(logits):
+        model = Model("single_step", 1, 1, len(logits), 1, 31)
+        for parameter in model.params.values():
+            parameter.fill(0.0)
+        model.params["by"][:] = logits
+        return model
+
+    def test_correct_confident_label_preserves_signed_tail_gradient(self):
+        model = self.constant_logits_model([40.0, 0.0])
+        loss, gradients = model.loss_and_grads(
+            np.zeros((1, 1, 1)), np.zeros((1, 1)), [[True, False]]
+        )
+        tail = math.exp(-40.0)
+        expected_loss = math.log1p(tail)
+        expected_gradient = tail / (1.0 + tail)
+        self.assertTrue(math.isclose(loss, expected_loss, rel_tol=1e-12))
+        np.testing.assert_allclose(
+            gradients["by"], [-expected_gradient, expected_gradient], rtol=1e-12, atol=0
+        )
+
+    def test_coarsened_label_preserves_both_allowed_gradients(self):
+        model = self.constant_logits_model([40.0, 40.0, 0.0])
+        loss, gradients = model.loss_and_grads(
+            np.zeros((1, 1, 1)), np.zeros((1, 1)), [[True, True, False]]
+        )
+        tail = math.exp(-40.0) / 2.0
+        expected_gradient = tail / (1.0 + tail)
+        self.assertTrue(math.isclose(loss, math.log1p(tail), rel_tol=1e-12))
+        np.testing.assert_allclose(
+            gradients["by"],
+            [-expected_gradient / 2, -expected_gradient / 2, expected_gradient],
+            rtol=1e-12,
+            atol=0,
+        )
+
+    def test_loss_is_invariant_to_representable_common_logit_shift(self):
+        results = []
+        for logits in ([4.0, 0.0], [1e16 + 4.0, 1e16]):
+            model = self.constant_logits_model(logits)
+            results.append(
+                model.loss_and_grads(
+                    np.zeros((1, 1, 1)), np.zeros((1, 1)), [[True, False]]
+                )
+            )
+        expected = math.log1p(math.exp(-4.0))
+        for loss, _ in results:
+            self.assertTrue(math.isclose(loss, expected, rel_tol=1e-12))
+        np.testing.assert_array_equal(results[0][1]["by"], results[1][1]["by"])
+
+    def test_large_finite_weights_retain_relative_contribution(self):
+        model = self.constant_logits_model([0.0, 0.0])
+        x, action = np.zeros((2, 1, 1)), np.zeros((2, 1))
+        labels = [[True, False], [False, True]]
+        reference = model.loss_and_grads(x, action, labels, sample_weights=[2.0, 1.0])
+        scaled = model.loss_and_grads(x, action, labels, sample_weights=[1e308, 5e307])
+        for loss, _ in (reference, scaled):
+            self.assertTrue(math.isclose(loss, math.log(2.0), rel_tol=1e-12))
+        np.testing.assert_array_equal(reference[1]["by"], scaled[1]["by"])
+        uniform, gradients = model.loss_and_grads(
+            x, action, [[True, False], [True, False]], sample_weights=[1e308, 1e308]
+        )
+        self.assertTrue(math.isclose(uniform, math.log(2.0), rel_tol=1e-12))
+        np.testing.assert_array_equal(gradients["by"], [-0.5, 0.5])
+
     def test_all_parameters_have_correct_bptt(self):
         rng = np.random.default_rng(31)
         x, action = rng.normal(size=(3, 4, 2)), rng.normal(size=(3, 2))

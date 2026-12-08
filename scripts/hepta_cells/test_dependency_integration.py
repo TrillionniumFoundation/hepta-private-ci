@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import json
+import math
 import tempfile
 import unittest
 
@@ -24,6 +25,34 @@ from .semantic_component import SemanticComponent, semantic_bundle
 
 
 class DependencyIntegrationTests(unittest.TestCase):
+    def test_cfc_uses_stable_coarsened_objective(self):
+        from .cfc import CfCModel
+
+        cases = [
+            ([40.0, 0.0], [[True, False]], None, 40.0),
+            ([1e16 + 4.0, 1e16], [[True, False]], None, 4.0),
+            ([0.0, 0.0], [[True, False]] * 2, [1e308, 1e308], 0.0),
+        ]
+        for logits, labels, weights, margin in cases:
+            with self.subTest(logits=logits, weights=weights):
+                model = CfCModel("cfc", 1, 1, 2, 1, 31)
+                for parameter in model.params.values():
+                    parameter.fill(0.0)
+                model.params["by"][:] = logits
+                batch = len(labels)
+                loss, gradients = model.loss_and_grads(
+                    np.zeros((batch, 1, 1)),
+                    np.zeros((batch, 1)),
+                    labels,
+                    sample_weights=weights,
+                )
+                tail = math.exp(-margin)
+                gradient = tail / (1.0 + tail)
+                self.assertTrue(math.isclose(loss, math.log1p(tail), rel_tol=1e-12))
+                np.testing.assert_allclose(
+                    gradients["by"], [-gradient, gradient], rtol=1e-12, atol=0
+                )
+
     def exercise_population(self, *, temporal):
         binding = SemanticBinding(*(digest(name) for name in REQUIRED[:5]))
         calls = []

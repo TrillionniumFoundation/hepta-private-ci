@@ -1,0 +1,104 @@
+{
+  "schema": "hepta.pred1.coarsened-nll-fixed-probes.v1",
+  "source_sha256": "30ca5ef36cfdde4cd14f764bd04519127f4870d3f3eec0fb7c2f9f99afba5c84",
+  "model_class": "CfCModel",
+  "pred1_dependency_sha256": "cc0ede61a20e7b37cfa45ce375068395670da2166c8a3aec7a3a9a27dbf993aa",
+  "probe_runner_sha256": "0dd664e232834b19d54830789c5a509982518c7fb7a23e79726fc3ae871ce363",
+  "plan_sha256": "8774bc01841e9f8c477330b7c91d8ff3676c508e02df259c08310f82c06a2c72",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "wall_seconds": 0.01132527099980507,
+  "model_constructions": 3,
+  "loss_and_grads_calls": 3,
+  "forward_calls": 3,
+  "fit_steps": 0,
+  "probes": [
+    {
+      "probe": 0,
+      "input": {
+        "logits": [
+          40.0,
+          0.0
+        ],
+        "allowed": [
+          true,
+          false
+        ],
+        "weights": null
+      },
+      "loss": 4.248354255291589e-18,
+      "expected_loss": 4.248354255291589e-18,
+      "bias_gradient": [
+        -4.248354255291589e-18,
+        4.248354255291589e-18
+      ],
+      "expected_bias_gradient": [
+        -4.248354255291589e-18,
+        4.248354255291589e-18
+      ],
+      "gradient_sum": 0.0,
+      "loss_relative_match_1e_12": true,
+      "gradient_relative_match_1e_12": true,
+      "warnings": []
+    },
+    {
+      "probe": 1,
+      "input": {
+        "logits": [
+          1.0000000000000004e+16,
+          1e+16
+        ],
+        "allowed": [
+          true,
+          false
+        ],
+        "weights": null
+      },
+      "loss": 0.018149927917809738,
+      "expected_loss": 0.018149927917809738,
+      "bias_gradient": [
+        -0.017986209962091562,
+        0.017986209962091562
+      ],
+      "expected_bias_gradient": [
+        -0.017986209962091562,
+        0.017986209962091562
+      ],
+      "gradient_sum": 0.0,
+      "loss_relative_match_1e_12": true,
+      "gradient_relative_match_1e_12": true,
+      "warnings": []
+    },
+    {
+      "probe": 2,
+      "input": {
+        "logits": [
+          0.0,
+          0.0
+        ],
+        "allowed": [
+          true,
+          false
+        ],
+        "weights": [
+          1e+308,
+          1e+308
+        ]
+      },
+      "loss": 0.6931471805599453,
+      "expected_loss": 0.6931471805599453,
+      "bias_gradient": [
+        -0.5,
+        0.5
+      ],
+      "expected_bias_gradient": [
+        -0.5,
+        0.5
+      ],
+      "gradient_sum": 0.0,
+      "loss_relative_match_1e_12": true,
+      "gradient_relative_match_1e_12": true,
+      "warnings": []
+    }
+  ]
+}
