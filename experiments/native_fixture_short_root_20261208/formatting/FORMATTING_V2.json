@@ -1,0 +1,95 @@
+{
+  "schema": "hepta.native-fixture-short-root-preparation.v2",
+  "base_commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+  "base_tree": "33e293f02f9cceb339ffeb8aea77832d1cd924f5",
+  "original_source": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/main-full/hepta-private-ci-494689d10dde0883f9140b9ed6c42f1c97833fac",
+  "isolated_source": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo",
+  "tests_executed": 0,
+  "new_scientific_requests": 0,
+  "prior_attempt": "v1 correctly rebuilt tree but incorrectly compared tree SHA against API response commit SHA; failed before source patch or formatter",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "write-tree"
+      ],
+      "exit_code": 0,
+      "stdout": "33e293f02f9cceb339ffeb8aea77832d1cd924f5\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Hepta audit workspace",
+        "-c",
+        "user.email=hepta-audit@localhost",
+        "commit",
+        "-q",
+        "-m",
+        "Local isolated baseline for fixed main 494689d10dde0883f9140b9ed6c42f1c97833fac"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--name-only"
+      ],
+      "exit_code": 0,
+      "stdout": "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs\ncodex-rs/hepta-supervisor/tests/paired_process_product.rs\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "hash-object",
+        "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs"
+      ],
+      "exit_code": 0,
+      "stdout": "d1f3f6b070108800a4c2e30e0e2f4c5aa125e370\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "hash-object",
+        "codex-rs/hepta-supervisor/tests/paired_process_product.rs"
+      ],
+      "exit_code": 0,
+      "stdout": "d05cfed269bd85f584ad7639491b15b11f730524\n",
+      "stderr": ""
+    }
+  ],
+  "base_file_count": 11575,
+  "base_tree_rebuilt": "33e293f02f9cceb339ffeb8aea77832d1cd924f5",
+  "changed_files": [
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+      "base_sha256": "f2b62b6078ae68362ea8d1731097b853d44963998729c64ad06cac7ea68c6a23",
+      "formatted_sha256": "52a7a85a964375518c1bd33cf5349ae86ebd751861145f1a9b31cbe16037a8fa",
+      "formatted_git_blob": "d1f3f6b070108800a4c2e30e0e2f4c5aa125e370"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/tests/paired_process_product.rs",
+      "base_sha256": "fea8a9d0f9ded047801fe8182c5402e3d7408b4475e5e3672ff66b89170268df",
+      "formatted_sha256": "513e45a537ab4a9eeb83a4ef02bc97b44fc37c2a870623309fa40cdec81879dc",
+      "formatted_git_blob": "d05cfed269bd85f584ad7639491b15b11f730524"
+    }
+  ],
+  "original_source_unchanged": true,
+  "patch_sha256": "1133cd1b293e335b1703496085ef145910ebb6b12797a8dc56bd481dd5e91de7",
+  "status": "formatted_exact_two_file_change"
+}

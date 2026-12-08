@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "/home/qian-qi/.cargo/bin/just",
+    "test",
+    "-p",
+    "codex-hepta-agentd",
+    "-p",
+    "codex-hepta-supervisor",
+    "--test",
+    "native_terminal_capture_driver",
+    "--test",
+    "native_terminal_capture_durable_driver",
+    "--test",
+    "native_terminal_capture_durable_history",
+    "--test",
+    "paired_process_product",
+    "--locked",
+    "-j",
+    "2",
+    "-E",
+    "test(=actual_driver_captures_censored_evidence_and_recovers_cancelled_reply) | test(=actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends) | test(=cold_history_preserves_outcome_ack_without_claiming_relation_admission) | test(=five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash) | test(=two_real_pairs_restart_one_without_peer_pid_churn)"
+  ],
+  "exit_code": 100,
+  "wall_seconds": 733.5389790534973,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "caae6bf52aa1f0d32cf954f2918d22f846149bf726aeaaa9b3d83341e060f8e0"
+}

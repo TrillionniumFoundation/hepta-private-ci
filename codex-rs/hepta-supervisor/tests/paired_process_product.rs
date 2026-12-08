@@ -218,9 +218,19 @@ impl PairFleet {
         // product.  Keep the synthetic fleet under a short root so Darwin's
         // SUN_LEN limit is exercised against production geometry, not the
         // SSD harness's intentionally deep temporary directory.
+        // Keep the short default for deep build TMPDIRs, with an explicit
+        // writable override for hosts whose /tmp quota cannot hold the fixture.
+        // Invalid overrides fail; they never fall back or skip either product test.
+        let socket_tmp = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR")
+            .map(PathBuf::from)
+            .unwrap_or_else(|| PathBuf::from("/tmp"));
+        anyhow::ensure!(
+            socket_tmp.is_absolute(),
+            "HEPTA_TEST_SOCKET_TMPDIR must be an absolute short writable directory"
+        );
         let temp = tempfile::Builder::new()
             .prefix("hsup-pairs-")
-            .tempdir_in("/tmp")?;
+            .tempdir_in(&socket_tmp)?;
         let root = HeptaFleetRoot::parse(temp.path().join("fleet"))?;
         let registry = FleetRegistry::initialize(root.clone())?;
         let mut agents = Vec::new();
@@ -228,11 +238,24 @@ impl PairFleet {
             let workspace = temp.path().join(format!("workspace-{index}"));
             std::fs::create_dir(&workspace)?;
             let agent_id = AgentId::parse(*value)?;
-            registry.register(AgentManifest::new(
+            let record = registry.register(AgentManifest::new(
                 agent_id.clone(),
                 WorkspaceBinding::new(workspace.canonicalize()?, &root)?,
                 ResourceBudget::local_default(),
             )?)?;
+            // Bound the real paths, including the longest App Server suffix,
+            // before any pair starts. Darwin's 104-byte limit is the smaller one.
+            for socket in [
+                record.layout.agentd_control_socket(),
+                record.layout.matrixd_control_socket(),
+                record.layout.app_server_socket(),
+            ] {
+                anyhow::ensure!(
+                    socket.as_os_str().len() < 104,
+                    "test socket exceeds portable Unix limit; select a shorter HEPTA_TEST_SOCKET_TMPDIR: {}",
+                    socket.display()
+                );
+            }
             agents.push(agent_id);
         }
         let release_id = ReleaseId::parse("paired-process-fixture-v1")?;

@@ -1,0 +1,1426 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling smallvec v1.15.1
+   Compiling serde_json v1.0.154
+   Compiling parking_lot_core v0.9.12
+   Compiling parking_lot v0.12.5
+   Compiling tokio v1.53.3
+   Compiling rustix v1.1.6
+   Compiling tokio-util v0.7.20
+   Compiling icu_normalizer v2.2.0
+   Compiling idna_adapter v1.2.1
+   Compiling idna v1.1.0
+   Compiling url v2.5.9
+   Compiling h2 v0.4.16
+   Compiling tokio-rustls v0.26.4
+   Compiling tokio-stream v0.1.19
+   Compiling tower v0.5.3
+   Compiling tracing-subscriber v0.3.23
+   Compiling hyper v1.11.1
+   Compiling ahash v0.8.12
+   Compiling hyper-util v0.1.20
+   Compiling nibble_vec v0.1.0
+   Compiling rama-utils v0.3.0
+   Compiling hyper-rustls v0.27.7
+   Compiling tracing-appender v0.2.4
+   Compiling tokio-graceful v0.2.2
+   Compiling radix_trie v0.3.0
+   Compiling rama-core v0.3.0
+   Compiling tower-http v0.6.8
+   Compiling tempfile v3.27.0
+   Compiling schemars v0.8.22
+   Compiling tokio-native-tls v0.3.1
+   Compiling rama-net v0.3.0
+   Compiling publicsuffix v2.3.0
+   Compiling cookie_store v0.22.1
+   Compiling hyper-tls v0.6.0
+   Compiling ts-rs v11.1.0
+   Compiling reqwest v0.12.28
+   Compiling codex-utils-absolute-path v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/utils/absolute-path)
+   Compiling lock_free_hashtable v0.1.4
+   Compiling rama-json v0.3.0
+   Compiling dashmap v6.2.1
+   Compiling static_interner v0.1.2
+   Compiling terminal_size v0.4.3
+   Compiling pagable v0.4.2 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/third_party/pagable-0.4.2-postcard-std)
+   Compiling rama-crypto v0.3.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/third_party/rama-crypto-0.3.0-time-backport)
+   Compiling rama-tls v0.3.0
+   Compiling clap_builder v4.5.58
+   Compiling rama-http-types v0.3.0
+   Compiling hickory-proto v0.26.3
+   Compiling rama-http-headers v0.3.0
+   Compiling tracing-opentelemetry v0.33.0
+   Compiling moka v0.12.13
+   Compiling rama-http v0.3.0
+   Compiling radix_trie v0.2.1
+   Compiling clap v4.5.58
+   Compiling codex-http-client v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/http-client)
+   Compiling hickory-net v0.26.3
+   Compiling lsp-types v0.97.0
+   Compiling starlark_map v0.14.2
+   Compiling rama-tcp v0.3.0
+   Compiling tokio-test v0.4.5
+   Compiling fd-lock v4.0.4
+   Compiling rustyline v14.0.0
+   Compiling hickory-resolver v0.26.3
+   Compiling rama-http-core v0.3.0
+   Compiling starlark_syntax v0.14.2
+   Compiling debugserver-types v0.5.0
+   Compiling rama-udp v0.3.0
+   Compiling rama-unix v0.3.0
+   Compiling codex-utils-home-dir v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/utils/home-dir)
+   Compiling codex-utils-cache v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/utils/cache)
+   Compiling rama-http-backend v0.3.0
+   Compiling starlark v0.14.2 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/third_party/starlark-0.14.2-blake3-backport)
+   Compiling rama-socks5 v0.3.0
+   Compiling rama-dns v0.3.0
+   Compiling rama-tls-rustls v0.3.0
+   Compiling fixed_decimal v0.7.2
+   Compiling icu_decimal v2.2.0
+   Compiling codex-network-proxy v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/network-proxy)
+   Compiling codex-execpolicy v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/execpolicy)
+   Compiling codex-utils-image v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/utils/image)
+   Compiling codex-utils-path-uri v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/utils/path-uri)
+   Compiling codex-extension-items v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/ext/items)
+   Compiling codex-utils-redacted-string v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/utils/redacted-string)
+   Compiling codex-utils-string v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/utils/string)
+   Compiling codex-async-utils v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/async-utils)
+   Compiling prodash v31.0.0
+   Compiling codex-protocol v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/protocol)
+   Compiling gix-features v0.48.1
+   Compiling gix-hash v0.25.1
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:51:17
+    |
+ 51 |                   unsafe {
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: `#[warn(unused_unsafe)]` (part of `#[warn(unused)]`) on by default
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:86:17
+    |
+ 86 |                   unsafe { core::arch::x86_64::$add_intrinsic(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:105:17
+    |
+105 |                   unsafe { core::arch::x86_64::$sub_intrinsic(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:115:17
+    |
+115 |                   unsafe { core::arch::x86_64::_mm256_and_si256(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:125:17
+    |
+125 |                   unsafe { core::arch::x86_64::_mm256_xor_si256(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:152:17
+    |
+152 |                   unsafe { core::arch::x86_64::$shl_intrinsic(self.0, N).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:157:17
+    |
+157 |                   unsafe { core::arch::x86_64::$shr_intrinsic(self.0, N).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:162:17
+    |
+162 |                   unsafe { core::arch::x86_64::$extract_intrinsic(self.0, N) as $lane_ty }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:51:17
+    |
+ 51 |                   unsafe {
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:86:17
+    |
+ 86 |                   unsafe { core::arch::x86_64::$add_intrinsic(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:105:17
+    |
+105 |                   unsafe { core::arch::x86_64::$sub_intrinsic(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:115:17
+    |
+115 |                   unsafe { core::arch::x86_64::_mm256_and_si256(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:125:17
+    |
+125 |                   unsafe { core::arch::x86_64::_mm256_xor_si256(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:152:17
+    |
+152 |                   unsafe { core::arch::x86_64::$shl_intrinsic(self.0, N).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:157:17
+    |
+157 |                   unsafe { core::arch::x86_64::$shr_intrinsic(self.0, N).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:162:17
+    |
+162 |                   unsafe { core::arch::x86_64::$extract_intrinsic(self.0, N) as $lane_ty }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:258:9
+    |
+258 |         unsafe {
+    |         ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:270:9
+    |
+270 |         unsafe { u64x4(core::arch::x86_64::_mm256_set1_epi64x(x as i64)) }
+    |         ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:309:9
+    |
+309 |         unsafe {
+    |         ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:322:9
+    |
+322 |         unsafe { u32x8(core::arch::x86_64::_mm256_set1_epi32(x as i32)) }
+    |         ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:335:9
+    |
+335 |         unsafe { core::arch::x86_64::_mm256_mul_epu32(self.0, rhs.0).into() }
+    |         ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+  --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:68:5
+   |
+68 |     unsafe {
+   |     ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+  --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:89:5
+   |
+89 |     unsafe {
+   |     ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:432:13
+    |
+432 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:456:13
+    |
+456 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:479:28
+    |
+479 |         let c9_19: u32x8 = unsafe {
+    |                            ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:663:13
+    |
+663 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: `curve25519-dalek` (lib) generated 27 warnings
+   Compiling gix-hashtable v0.15.2
+   Compiling gix-object v0.60.0
+   Compiling gix-fs v0.21.2
+   Compiling gix-tempfile v23.0.2
+   Compiling gix-lock v23.0.1
+   Compiling gix-commitgraph v0.37.1
+   Compiling gix-revwalk v0.31.0
+   Compiling gix-ref v0.63.0
+   Compiling codex-utils-pty v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/utils/pty)
+   Compiling gix-glob v0.26.1
+   Compiling gix-pack v0.70.0
+   Compiling gix-transport v0.57.2
+   Compiling gix-revision v0.45.0
+   Compiling gix-shallow v0.12.1
+   Compiling gix-config v0.56.0
+   Compiling gix-protocol v0.61.0
+   Compiling gix-refspec v0.41.0
+   Compiling codex-file-system v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/file-system)
+   Compiling gix-odb v0.80.0
+   Compiling gix-discover v0.51.0
+   Compiling gix-traverse v0.57.0
+   Compiling gix-diff v0.63.0
+   Compiling gix v0.83.0
+   Compiling hyper-timeout v0.5.2
+   Compiling tonic v0.14.6
+   Compiling codex-git-utils v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/git-utils)
+   Compiling tokio-tungstenite v0.28.0 (https://github.com/openai-oss-forks/tokio-tungstenite?rev=0e5b2d73aa18dd9f0a50ee9ff199d5aef7594186#0e5b2d73)
+   Compiling codex-websocket-client v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/websocket-client)
+   Compiling tonic-prost v0.14.3
+   Compiling reqwest v0.13.5
+   Compiling codex-client v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/codex-client)
+   Compiling codex-api v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/codex-api)
+   Compiling opentelemetry_sdk v0.32.1
+   Compiling opentelemetry-proto v0.32.0
+   Compiling tonic-types v0.14.6
+   Compiling opentelemetry-http v0.32.0
+   Compiling opentelemetry-otlp v0.32.0
+   Compiling opentelemetry-appender-tracing v0.32.0
+   Compiling gethostname v1.1.0
+   Compiling codex-hepta-contracts v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-contracts)
+   Compiling codex-otel v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/otel)
+   Compiling aws-smithy-async v1.3.1
+   Compiling aws-smithy-runtime-api v1.19.1
+   Compiling which v8.0.0
+   Compiling codex-utils-path v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/utils/path-utils)
+   Compiling codex-shell-command v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/shell-command)
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/i18n-config-0.4.8/src/lib.rs:144:9
+    |
+144 |         &self,
+    |         ^^^^^ the lifetime is elided here
+145 |     ) -> Result<Option<(&'_ Crate, &'_ I18nConfig)>, I18nConfigError> {
+    |                          ^^ ^^^^^   ^^ the same lifetime is elided here
+    |                          |  |
+    |                          |  the same lifetime is hidden here
+    |                          the same lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+145 |     ) -> Result<Option<(&'_ Crate<'_>, &'_ I18nConfig)>, I18nConfigError> {
+    |                                  ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/i18n-config-0.4.8/src/lib.rs:155:26
+    |
+155 |     pub fn active_config(&self) -> Result<Option<(&'_ Crate, &'_ I18nConfig)>, I18nConfigError> {
+    |                          ^^^^^                     ^^ ^^^^^   ^^ the same lifetime is elided here
+    |                          |                         |  |
+    |                          |                         |  the same lifetime is hidden here
+    |                          |                         the same lifetime is elided here
+    |                          the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+155 |     pub fn active_config(&self) -> Result<Option<(&'_ Crate<'_>, &'_ I18nConfig)>, I18nConfigError> {
+    |                                                            ++++
+
+warning: `i18n-config` (lib) generated 2 warnings (run `cargo fix --lib -p i18n-config` to apply 2 suggestions)
+   Compiling codex-features v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/features)
+   Compiling codex-model-provider-info v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/model-provider-info)
+   Compiling zruntime v0.2.0
+   Compiling codex-config v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/config)
+   Compiling zbus v6.0.0
+   Compiling secret-service v6.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/third_party/secret-service-6.0.0)
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:204:55
+    |
+204 |     use time::format_description::BorrowedFormatItem::Literal;
+    |                                                       ^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated tuple variant `time::format_description::Component::Year`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:208:52
+    |
+208 |     const YEAR: BorrowedFormatItem<'_> = Component(Year({
+    |                                                    ^^^^
+
+warning: use of deprecated struct `time::format_description::modifier::Year`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:209:35
+    |
+209 |         let mut value = modifier::Year::default();
+    |                                   ^^^^
+
+warning: use of deprecated unit variant `time::format_description::modifier::YearRepr::Full`: used only in the deprecated `Year` component
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:211:42
+    |
+211 |         value.repr = modifier::YearRepr::Full;
+    |                                          ^^^^
+
+warning: use of deprecated tuple variant `time::format_description::Component::Month`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:217:53
+    |
+217 |     const MONTH: BorrowedFormatItem<'_> = Component(Month({
+    |                                                     ^^^^^
+
+warning: use of deprecated struct `time::format_description::modifier::Month`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:218:35
+    |
+218 |         let mut value = modifier::Month::default();
+    |                                   ^^^^^
+
+warning: use of deprecated unit variant `time::format_description::modifier::MonthRepr::Numerical`: used only in the deprecated `Month` component
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:220:43
+    |
+220 |         value.repr = modifier::MonthRepr::Numerical;
+    |                                           ^^^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::Component::Hour`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:231:52
+    |
+231 |     const HOUR: BorrowedFormatItem<'_> = Component(Hour({
+    |                                                    ^^^^
+
+warning: use of deprecated struct `time::format_description::modifier::Hour`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:232:35
+    |
+232 |         let mut value = modifier::Hour::default();
+    |                                   ^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:272:13
+    |
+272 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:274:13
+    |
+274 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:276:23
+    |
+276 |             Optional(&Literal(b" ")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:277:23
+    |
+277 |             Optional(&Literal(b"T")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:279:13
+    |
+279 |             Literal(b":"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:281:23
+    |
+281 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:283:23
+    |
+283 |             Optional(&Literal(b".")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:286:23
+    |
+286 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:294:13
+    |
+294 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:296:13
+    |
+296 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:298:13
+    |
+298 |             Literal(b" "),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:300:13
+    |
+300 |             Literal(b":"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:302:23
+    |
+302 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:304:23
+    |
+304 |             Optional(&Literal(b".")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:306:23
+    |
+306 |             Optional(&Literal(b"Z")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:313:13
+    |
+313 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:315:13
+    |
+315 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:317:13
+    |
+317 |             Literal(b"T"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:319:13
+    |
+319 |             Literal(b":"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:321:23
+    |
+321 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:323:23
+    |
+323 |             Optional(&Literal(b".")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:325:23
+    |
+325 |             Optional(&Literal(b"Z")),
+    |                       ^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::padding`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:210:9
+    |
+210 |         value.padding = modifier::Padding::Zero;
+    |         ^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::repr`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:211:9
+    |
+211 |         value.repr = modifier::YearRepr::Full;
+    |         ^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::iso_week_based`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:212:9
+    |
+212 |         value.iso_week_based = false;
+    |         ^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::sign_is_mandatory`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:213:9
+    |
+213 |         value.sign_is_mandatory = false;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Month::padding`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:219:9
+    |
+219 |         value.padding = modifier::Padding::Zero;
+    |         ^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Month::repr`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:220:9
+    |
+220 |         value.repr = modifier::MonthRepr::Numerical;
+    |         ^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Month::case_sensitive`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:221:9
+    |
+221 |         value.case_sensitive = true;
+    |         ^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Hour::padding`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:233:9
+    |
+233 |         value.padding = modifier::Padding::Zero;
+    |         ^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Hour::is_12_hour_clock`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:234:9
+    |
+234 |         value.is_12_hour_clock = false;
+    |         ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `sqlx-sqlite` (lib) generated 40 warnings
+   Compiling fluent-bundle v0.16.0
+   Compiling futures-intrusive v0.5.0
+   Compiling zbus-secret-service-keyring-store v1.0.1 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/third_party/zbus-secret-service-keyring-store-1.0.1)
+   Compiling sqlx-core v0.9.0
+   Compiling fluent v0.17.0
+   Compiling aws-smithy-schema v0.2.1
+   Compiling sqlx-sqlite v0.9.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/third_party/sqlx-sqlite-0.9.0)
+warning: `sqlx-sqlite` (lib) generated 40 warnings (40 duplicates)
+   Compiling codex-windows-sandbox v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/windows-sandbox-rs)
+   Compiling i18n-embed v0.16.0
+   Compiling keyring v4.2.0
+   Compiling age v0.11.5 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/third_party/age-0.11.5-i18n)
+   Compiling codex-keyring-store v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/keyring-store)
+warning: unexpected `cfg` condition name: `fuzzing`
+   --> third_party/age-0.11.5-i18n/src/lib.rs:452:7
+    |
+452 | #[cfg(fuzzing)]
+    |       ^^^^^^^
+    |
+    = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(fuzzing)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(fuzzing)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: `#[warn(unexpected_cfgs)]` on by default
+
+   Compiling sqlx v0.9.0
+   Compiling codex-sandboxing v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/sandboxing)
+   Compiling aws-smithy-http v0.64.2
+warning: `age` (lib) generated 1 warning
+   Compiling aws-credential-types v1.3.0
+   Compiling codex-history v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/history)
+   Compiling axum v0.8.8
+   Compiling codex-state v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/state)
+   Compiling codex-secrets v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/secrets)
+   Compiling codex-exec-server-protocol v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/exec-server-protocol)
+   Compiling aws-smithy-observability v0.3.0
+   Compiling aws-smithy-http-client v1.5.1
+   Compiling aws-smithy-schema v1.0.0
+   Compiling sentry-types v0.46.1
+   Compiling aws-smithy-runtime v1.16.1
+   Compiling codex-exec-server v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/exec-server)
+   Compiling aws-types v1.6.0
+   Compiling aws-sigv4 v1.6.0
+   Compiling jsonwebtoken v10.3.0
+   Compiling aws-runtime v1.10.0
+   Compiling sentry-core v0.46.1
+   Compiling aws-smithy-json v0.63.1
+   Compiling webbrowser v1.2.4
+   Compiling codex-agent-identity v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/agent-identity)
+   Compiling codex-workload-identity v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/workload-identity)
+   Compiling fixedbitset v0.5.7
+   Compiling aws-smithy-xml v0.62.1
+   Compiling petgraph v0.8.3
+   Compiling codex-login v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/login)
+   Compiling prost-build v0.14.3
+   Compiling schemars v1.2.1
+   Compiling process-wrap v10.0.1
+   Compiling sentry-backtrace v0.46.1
+   Compiling aws-smithy-query v0.62.1
+   Compiling oauth2 v5.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/third_party/oauth2-5.0.0-time)
+   Compiling codex-utils-output-truncation v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/utils/output-truncation)
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:708:29
+    |
+708 |     pub fn authorize_url<S>(&self, state_fn: S) -> AuthorizationRequest
+    |                             ^^^^^                  ^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                             |
+    |                             the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+708 |     pub fn authorize_url<S>(&self, state_fn: S) -> AuthorizationRequest<'_>
+    |                                                                        ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:775:29
+    |
+775 |     pub fn authorize_url<S>(&self, state_fn: S) -> Result<AuthorizationRequest, ConfigurationError>
+    |                             ^^^^^                         ^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                             |
+    |                             the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+775 |     pub fn authorize_url<S>(&self, state_fn: S) -> Result<AuthorizationRequest<'_>, ConfigurationError>
+    |                                                                               ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:817:40
+    |
+817 |     pub fn exchange_client_credentials(&self) -> ClientCredentialsTokenRequest<TE, TR> {
+    |                                        ^^^^^     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                                        |
+    |                                        the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+817 |     pub fn exchange_client_credentials(&self) -> ClientCredentialsTokenRequest<'_, TE, TR> {
+    |                                                                                +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:830:26
+    |
+830 |     pub fn exchange_code(&self, code: AuthorizationCode) -> CodeTokenRequest<TE, TR> {
+    |                          ^^^^^ the lifetime is elided here  ^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+830 |     pub fn exchange_code(&self, code: AuthorizationCode) -> CodeTokenRequest<'_, TE, TR> {
+    |                                                                              +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:916:9
+    |
+916 |         &self,
+    |         ^^^^^ the lifetime is elided here
+917 |     ) -> Result<ClientCredentialsTokenRequest<TE, TR>, ConfigurationError> {
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+917 |     ) -> Result<ClientCredentialsTokenRequest<'_, TE, TR>, ConfigurationError> {
+    |                                               +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:935:9
+    |
+935 |         &self,
+    |         ^^^^^ the lifetime is elided here
+936 |         code: AuthorizationCode,
+937 |     ) -> Result<CodeTokenRequest<TE, TR>, ConfigurationError> {
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+937 |     ) -> Result<CodeTokenRequest<'_, TE, TR>, ConfigurationError> {
+    |                                  +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1045:33
+     |
+1045 |     pub fn exchange_device_code(&self) -> DeviceAuthorizationRequest<TE> {
+     |                                 ^^^^^     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |                                 |
+     |                                 the lifetime is elided here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1045 |     pub fn exchange_device_code(&self) -> DeviceAuthorizationRequest<'_, TE> {
+     |                                                                      +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1094:9
+     |
+1094 |         &self,
+     |         ^^^^^ the lifetime is elided here
+1095 |     ) -> Result<DeviceAuthorizationRequest<TE>, ConfigurationError> {
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1095 |     ) -> Result<DeviceAuthorizationRequest<'_, TE>, ConfigurationError> {
+     |                                            +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1234:9
+     |
+1234 |         &self,
+     |         ^^^^^ the lifetime is elided here
+1235 |         token: RT,
+1236 |     ) -> Result<RevocationRequest<RT, TRE>, ConfigurationError> {
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1236 |     ) -> Result<RevocationRequest<'_, RT, TRE>, ConfigurationError> {
+     |                                   +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1282:9
+     |
+1282 |         &self,
+     |         ^^^^^ the lifetime is elided here
+1283 |         token: RT,
+1284 |     ) -> Result<RevocationRequest<RT, TRE>, ConfigurationError> {
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1284 |     ) -> Result<RevocationRequest<'_, RT, TRE>, ConfigurationError> {
+     |                                   +++
+
+warning: `oauth2` (lib) generated 10 warnings (run `cargo fix --lib -p oauth2` to apply 10 suggestions)
+   Compiling rmcp v3.9.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/third_party/rmcp-3.9.0-time)
+   Compiling sentry-contexts v0.46.1
+   Compiling codex-install-context v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/install-context)
+   Compiling tonic-prost-build v0.14.3
+   Compiling aws-sdk-sts v1.119.0
+   Compiling sentry-panic v0.46.1
+   Compiling sentry-debug-images v0.46.1
+   Compiling codex-utils-plugins v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/utils/plugins)
+   Compiling aws-sdk-sso v1.114.0
+   Compiling aws-sdk-signin v1.27.0
+warning: constant `JSON_RPC_BODY_PREVIEW_LEN` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:280:18
+    |
+280 | pub(crate) const JSON_RPC_BODY_PREVIEW_LEN: usize = 256;
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `json_rpc_body_preview` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:283:15
+    |
+283 | pub(crate) fn json_rpc_body_preview(body: &[u8]) -> Cow<'static, str> {
+    |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `json_rpc_parse_error_message` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:300:15
+    |
+300 | pub(crate) fn json_rpc_parse_error_message(err: &serde_json::Error, body: &[u8]) -> String {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `legacy_discover_response` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:431:15
+    |
+431 | pub(super) fn legacy_discover_response(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `validate_custom_header` is never used
+  --> third_party/rmcp-3.9.0-time/src/transport/common/http_header.rs:31:15
+   |
+31 | pub(crate) fn validate_custom_header(name: &http::HeaderName) -> Result<(), String> {
+   |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `extract_scope_from_header` is never used
+  --> third_party/rmcp-3.9.0-time/src/transport/common/http_header.rs:50:15
+   |
+50 | pub(crate) fn extract_scope_from_header(header: &str) -> Option<String> {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated function `new` is never used
+  --> third_party/rmcp-3.9.0-time/src/transport/common/client_side_sse.rs:41:8
+   |
+40 | impl SseEventSizeLimiter {
+   | ------------------------ associated function in this implementation
+41 |     fn new(max_size: usize) -> Self {
+   |        ^^^
+
+warning: function `bounded_sse_stream` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/common/client_side_sse.rs:147:15
+    |
+147 | pub(crate) fn bounded_sse_stream<S, E>(stream: S, max_event_size: usize) -> BoxedSseResponse
+    |               ^^^^^^^^^^^^^^^^^^
+
+   Compiling aws-sdk-ssooidc v1.116.0
+   Compiling aws-config v1.12.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/third_party/aws-config-1.12.0)
+warning: `rmcp` (lib) generated 8 warnings
+   Compiling codex-plugin v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/plugin)
+   Compiling sentry v0.46.1
+   Compiling codex-code-mode-protocol v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/code-mode-protocol)
+   Compiling codex-models-manager v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/models-manager)
+   Compiling codex-aws-auth v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/aws-auth)
+   Compiling codex-feedback v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/feedback)
+   Compiling codex-response-debug-context v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/response-debug-context)
+   Compiling codex-model-provider v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/model-provider)
+   Compiling codex-code-mode v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/code-mode)
+   Compiling codex-connectors v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/connectors)
+   Compiling codex-rmcp-client v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/rmcp-client)
+   Compiling codex-exec-server-test-support v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/exec-server/tests/support)
+   Compiling codex-tools v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/tools)
+   Compiling codex-mcp v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/codex-mcp)
+   Compiling symphonia-core v0.6.0
+   Compiling nucleo v0.5.0 (https://github.com/helix-editor/nucleo.git?rev=4253de9faabb4e5c6d81d946a5e35a90f87347ee#4253de9f)
+   Compiling codex-context-fragments v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/context-fragments)
+   Compiling codex-file-search v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/file-search)
+   Compiling symphonia-metadata v0.6.0
+   Compiling granit-parser v2.2.0
+   Compiling codex-rollout v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/rollout)
+   Compiling codex-extension-api v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/ext/extension-api)
+   Compiling serde-saphyr v2.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/third_party/serde-saphyr-2.0.0)
+   Compiling codex-app-server-protocol v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/app-server-protocol)
+   Compiling symphonia-common v0.6.0
+   Compiling codex-utils-yaml v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/utils/yaml)
+   Compiling codex-skills v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/skills)
+   Compiling symphonia-format-riff v0.6.0
+   Compiling symphonia-format-mkv v0.6.0
+   Compiling symphonia-format-isomp4 v0.6.0
+   Compiling symphonia-format-ogg v0.6.0
+   Compiling symphonia-bundle-mp3 v0.6.0
+   Compiling codex-hooks v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hooks)
+   Compiling cached v0.56.0
+   Compiling symphonia v0.6.0
+   Compiling codex-apply-patch v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/apply-patch)
+   Compiling codex-shell-escalation v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/shell-escalation)
+   Compiling bm25 v2.3.2
+   Compiling codex-utils-audio v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/utils/audio)
+   Compiling codex-prompts v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/prompts)
+   Compiling codex-rollout-trace v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/rollout-trace)
+   Compiling codex-analytics v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/analytics)
+   Compiling codex-core-plugins v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/core-plugins)
+   Compiling codex-skills-extension v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/ext/skills)
+   Compiling codex-thread-store v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/thread-store)
+   Compiling codex-agent-graph-store v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/agent-graph-store)
+   Compiling codex-memories-read v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/memories/read)
+   Compiling codex-hepta-cognitive-types v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-cognitive-types)
+   Compiling codex-core v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/core)
+   Compiling codex-hepta-memory-retrieval v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-memory-retrieval)
+   Compiling codex-hepta-prompt-registry v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-prompt-registry)
+   Compiling codex-hepta-paths v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-paths)
+   Compiling codex-hepta-kg v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-kg)
+   Compiling codex-hepta-operations v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-operations)
+   Compiling codex-hepta-cognitive-read v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-cognitive-read)
+   Compiling codex-hepta-memory v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-memory)
+   Compiling codex-hepta-intuition v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-intuition)
+   Compiling codex-hepta-learning-ledger v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-learning-ledger)
+   Compiling codex-backend-openapi-models v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/codex-backend-openapi-models)
+   Compiling codex-uds v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/uds)
+   Compiling codex-backend-client v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/backend-client)
+   Compiling codex-linux-sandbox v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/linux-sandbox)
+   Compiling codex-hepta-ndu v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-ndu)
+   Compiling codex-arg0 v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/arg0)
+   Compiling codex-hepta-intelligence-eval v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-intelligence-eval)
+   Compiling codex-hepta-automation v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-automation)
+   Compiling codex-hepta-fleet v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-fleet)
+   Compiling codex-home v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/codex-home)
+   Compiling codex-hepta-authbus v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-authbus)
+   Compiling codex-hepta-evidence v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-evidence)
+   Compiling codex-hepta-agent-protocol v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-agent-protocol)
+   Compiling codex-memories-write v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/memories/write)
+   Compiling codex-hepta-control-plane v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-control-plane)
+   Compiling codex-connectors-extension v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/ext/connectors)
+   Compiling codex-utils-cli v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/utils/cli)
+   Compiling codex-chatgpt v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/chatgpt)
+   Compiling codex-mcp-extension v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/ext/mcp)
+   Compiling codex-app-server-transport v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/app-server-transport)
+   Compiling codex-external-agent-migration v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/external-agent-migration)
+   Compiling codex-hepta-governance v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/ext/hepta-governance)
+   Compiling codex-guardian-v2 v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/ext/guardian-v2)
+   Compiling codex-memories-extension v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/ext/memories)
+   Compiling codex-queue-extension v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/ext/queue)
+   Compiling codex-agent-extension v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/ext/agent)
+   Compiling codex-goal-extension v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/ext/goal)
+   Compiling codex-cloud-config v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/cloud-config)
+   Compiling codex-history-notes-extension v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/ext/history-notes)
+   Compiling codex-web-search-extension v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/ext/web-search)
+   Compiling codex-image-generation-extension v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/ext/image-generation)
+   Compiling codex-file-watcher v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/file-watcher)
+   Compiling codex-git-attribution v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/ext/git-attribution)
+   Compiling codex-hepta-memory-extension v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/ext/hepta-memory)
+   Compiling codex-hepta-prompt-extension v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/ext/hepta-prompt)
+   Compiling codex-utils-json-to-toml v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/utils/json-to-toml)
+warning: associated function `new` is never used
+   --> ext/hepta-memory/src/cognitive/mod.rs:274:19
+    |
+273 | impl CognitiveExtension {
+    | ----------------------- associated function in this implementation
+274 |     pub(crate) fn new(runtime: CognitiveRuntime) -> Self {
+    |                   ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling codex-hepta-infer-core v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-infer-core)
+   Compiling codex-app-server v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/app-server)
+warning: `codex-hepta-memory-extension` (lib) generated 1 warning
+   Compiling codex-hepta-neuron v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-neuron)
+   Compiling codex-hepta-context-compiler v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-context-compiler)
+   Compiling codex-hepta-prompt-optimizer v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-prompt-optimizer)
+   Compiling codex-hepta-objective v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-objective)
+   Compiling codex-hepta-learning-artifacts v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-learning-artifacts)
+   Compiling codex-hepta-intelligence v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-intelligence)
+   Compiling codex-hepta-bellman-operator v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-bellman-operator)
+   Compiling codex-hepta-cognitive-store v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-cognitive-store)
+   Compiling codex-hepta-matrix-protocol v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-matrix-protocol)
+   Compiling deadpool v0.12.3
+   Compiling codex-hepta-supervisor v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-supervisor)
+warning: function `read_restart_journal` is never used
+   --> hepta-supervisor/src/restart_journal.rs:390:15
+    |
+390 | pub(crate) fn read_restart_journal(
+    |               ^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `restore_window` is never used
+   --> hepta-supervisor/src/restart_journal.rs:433:15
+    |
+433 | pub(crate) fn restore_window(
+    |               ^^^^^^^^^^^^^^
+
+warning: methods `reset_restart_budget_for_release`, `reset_restart_budget`, and `restore_restart_budget` are never used
+  --> hepta-supervisor/src/restart_state.rs:37:19
+   |
+19 | impl<D: ProcessDriver> Supervisor<D> {
+   | ------------------------------------ methods in this implementation
+...
+37 |     pub(crate) fn reset_restart_budget_for_release(
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+47 |     pub(crate) fn reset_restart_budget(
+   |                   ^^^^^^^^^^^^^^^^^^^^
+...
+64 |     pub(crate) fn restore_restart_budget(
+   |                   ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `reset_slot_restart_budget` is never used
+   --> hepta-supervisor/src/restart_state.rs:147:4
+    |
+147 | fn reset_slot_restart_budget<P>(slot: &mut AgentSlot<P>) {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: fields `restart_window_started_at`, `restart_window_started_unix_millis`, `restart_automatic`, and `restart_exhausted` are never read
+   --> hepta-supervisor/src/runtime.rs:153:9
+    |
+145 | pub(crate) struct AgentSlot<P> {
+    |                   --------- fields in this struct
+...
+153 |     pub restart_window_started_at: Option<Instant>,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+154 |     pub restart_window_started_unix_millis: Option<u64>,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+155 |     pub restart_retry_at: Option<Instant>,
+156 |     pub restart_automatic: bool,
+    |         ^^^^^^^^^^^^^^^^^
+157 |     pub restart_after_exit: bool,
+158 |     pub restart_exhausted: bool,
+    |         ^^^^^^^^^^^^^^^^^
+
+warning: `codex-hepta-supervisor` (lib) generated 5 warnings
+   Compiling assert-json-diff v2.0.2
+   Compiling wiremock v0.6.5
+   Compiling core_test_support v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/core/tests/common)
+   Compiling codex-app-server-client v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/app-server-client)
+   Compiling codex-hepta-codex-adapter v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-codex-adapter)
+   Compiling codex-hepta-agentd v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-agentd)
+   Compiling borrow-or-share v0.2.2
+   Compiling fluent-uri v0.3.2
+warning: field `sequence` is never read
+   --> hepta-agentd/src/browser_servo.rs:317:5
+    |
+316 | struct DecodedFrame {
+    |        ------------ field in this struct
+317 |     sequence: u64,
+    |     ^^^^^^^^
+    |
+    = note: `DecodedFrame` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `append` and `append_with_delivery` are never used
+  --> hepta-agentd/src/cognitive_retrieval_learning.rs:32:19
+   |
+24 | impl CognitiveRetrievalLearningSink {
+   | ----------------------------------- methods in this implementation
+...
+32 |     pub(crate) fn append(
+   |                   ^^^^^^
+...
+52 |     pub(crate) fn append_with_delivery(
+   |                   ^^^^^^^^^^^^^^^^^^^^
+
+warning: field `handle` is never read
+  --> hepta-agentd/src/plasticity_learning_producer.rs:24:5
+   |
+23 | pub(crate) struct AgentdLearningPlasticityProducerV1 {
+   |                   ---------------------------------- field in this struct
+24 |     handle: PlasticityRuntimeHandleV1,
+   |     ^^^^^^
+   |
+   = note: `AgentdLearningPlasticityProducerV1` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: methods `submit_parameter` and `submit_topology` are never used
+  --> hepta-agentd/src/plasticity_learning_producer.rs:32:25
+   |
+27 | impl AgentdLearningPlasticityProducerV1 {
+   | --------------------------------------- methods in this implementation
+...
+32 |     pub(crate) async fn submit_parameter(
+   |                         ^^^^^^^^^^^^^^^^
+...
+40 |     pub(crate) async fn submit_topology(
+   |                         ^^^^^^^^^^^^^^^
+
+warning: methods `submit_parameter_plasticity_v1` and `submit_topology_plasticity_v1` are never used
+   --> hepta-agentd/src/state.rs:243:25
+    |
+ 78 | impl AgentdState {
+    | ---------------- methods in this implementation
+...
+243 |     pub(crate) async fn submit_parameter_plasticity_v1(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+260 |     pub(crate) async fn submit_topology_plasticity_v1(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+   Compiling app_test_support v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/app-server/tests/common)
+   Compiling referencing v0.33.0
+   Compiling fraction v0.15.4
+   Compiling codex-hepta-infer-worker-host v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/codex-rs/hepta-infer-worker-host)
+   Compiling uuid-simd v0.8.0
+   Compiling email_address v0.2.9
+   Compiling num-cmp v0.1.0
+   Compiling bytecount v0.6.9
+warning: `codex-hepta-agentd` (lib) generated 5 warnings
+   Compiling yansi v1.0.1
+   Compiling diff v0.1.13
+   Compiling jsonschema v0.33.0
+   Compiling pretty_assertions v1.4.1
+warning: variant `ReadOnly` is never constructed
+  --> hepta-agentd/tests/../src/native_terminal_owners_test_support.rs:36:5
+   |
+34 | pub(crate) enum WitnessMode {
+   |                 ----------- variant in this enum
+35 |     Writable,
+36 |     ReadOnly,
+   |     ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `codex-hepta-agentd` (test "native_terminal_capture_driver") generated 1 warning
+warning: method `learning` is never used
+   --> hepta-agentd/tests/support/native_capture_driver_host.rs:267:12
+    |
+ 45 | impl DriverHost {
+    | --------------- method in this implementation
+...
+267 |     pub fn learning(
+    |            ^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: variant `NeverReturns` is never constructed
+  --> hepta-agentd/tests/support/native_capture_observer.rs:24:5
+   |
+22 | pub(super) enum ObserverMode {
+   |                 ------------ variant in this enum
+23 |     Censored,
+24 |     NeverReturns,
+   |     ^^^^^^^^^^^^
+
+warning: variant `ReadOnly` is never constructed
+  --> hepta-agentd/tests/../src/native_terminal_owners_test_support.rs:36:5
+   |
+34 | pub(crate) enum WitnessMode {
+   |                 ----------- variant in this enum
+35 |     Writable,
+36 |     ReadOnly,
+   |     ^^^^^^^^
+
+warning: fields `identity` and `registry` are never read
+  --> hepta-agentd/tests/support/native_capture_driver_host.rs:33:9
+   |
+31 | pub(super) struct DriverHost {
+   |                   ---------- fields in this struct
+32 |     pub root: tempfile::TempDir,
+33 |     pub identity: AgentdIdentity,
+   |         ^^^^^^^^
+...
+40 |     registry: FleetRegistry,
+   |     ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `admit_next` and `learning` are never used
+   --> hepta-agentd/tests/support/native_capture_driver_host.rs:241:18
+    |
+ 45 | impl DriverHost {
+    | --------------- methods in this implementation
+...
+241 |     pub async fn admit_next(&mut self) -> TestResult<()> {
+    |                  ^^^^^^^^^^
+...
+267 |     pub fn learning(
+    |            ^^^^^^^^
+
+warning: `codex-hepta-agentd` (test "native_terminal_capture_durable_driver") generated 3 warnings
+warning: `codex-hepta-agentd` (test "native_terminal_capture_durable_history") generated 4 warnings (2 duplicates)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9m 14s
+────────────
+ Nextest run ID d08ad4c2-01f6-41f4-b2a8-45dd0fd3f464 with nextest profile: local
+    Starting 5 tests across 4 binaries (2 tests skipped)
+        PASS [  13.476s] (1/5) codex-hepta-agentd::native_terminal_capture_driver actual_driver_captures_censored_evidence_and_recovers_cancelled_reply
+        PASS [  13.554s] (2/5) codex-hepta-agentd::native_terminal_capture_durable_driver actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends
+  TRY 1 FAIL [  16.988s] (───) codex-hepta-agentd::native_terminal_capture_durable_history cold_history_preserves_outcome_ack_without_claiming_relation_admission
+  stdout ───
+
+    running 1 test
+    test cold_history_preserves_outcome_ack_without_claiming_relation_admission ... FAILED
+
+    failures:
+
+    failures:
+        cold_history_preserves_outcome_ack_without_claiming_relation_admission
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.97s
+
+  stderr ───
+    2026-12-08T06:23:26.413009Z ERROR codex_app_server: Project-local config, hooks, and exec policies are disabled in the following folders until the project is trusted, but skills still load.
+        1. /home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo/.codex
+           To load project-local config, hooks, and exec policies, add /home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo as a trusted project in /home/qian-qi/ha456586/ncaptWFGpH/fleet/agents/00000000-0000-4000-8000-000000000032/home/config.toml.
+
+    Error: "Observer did not persist: deadline has elapsed; Observer request timed out; query original attempt"
+
+        SLOW [> 30.000s] (───) codex-hepta-supervisor::paired_process_product five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash
+  TRY 2 PASS [  18.002s] (3/5) codex-hepta-agentd::native_terminal_capture_durable_history cold_history_preserves_outcome_ack_without_claiming_relation_admission
+TRY 1 TRMNTG [> 60.000s] (───) codex-hepta-supervisor::paired_process_product five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash
+   TRY 1 TMT [  60.003s] (───) codex-hepta-supervisor::paired_process_product five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash
+  stdout ───
+
+    running 1 test
+
+    (test timed out)
+
+        SLOW [> 30.000s] (───) codex-hepta-supervisor::paired_process_product two_real_pairs_restart_one_without_peer_pid_churn
+  TRY 2 SLOW [> 30.000s] (───) codex-hepta-supervisor::paired_process_product five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash
+TRY 1 TRMNTG [> 60.000s] (───) codex-hepta-supervisor::paired_process_product two_real_pairs_restart_one_without_peer_pid_churn
+   TRY 1 TMT [  60.004s] (───) codex-hepta-supervisor::paired_process_product two_real_pairs_restart_one_without_peer_pid_churn
+  stdout ───
+
+    running 1 test
+    test two_real_pairs_restart_one_without_peer_pid_churn has been running for over 60 seconds
+
+    (test timed out)
+
+TRY 2 TRMNTG [> 60.000s] (───) codex-hepta-supervisor::paired_process_product five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash
+   TRY 2 TMT [  60.004s] (4/5) codex-hepta-supervisor::paired_process_product five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash
+  stdout ───
+
+    running 1 test
+
+    (test timed out)
+
+  TRY 2 SLOW [> 30.000s] (───) codex-hepta-supervisor::paired_process_product two_real_pairs_restart_one_without_peer_pid_churn
+TRY 2 TRMNTG [> 60.000s] (───) codex-hepta-supervisor::paired_process_product two_real_pairs_restart_one_without_peer_pid_churn
+   TRY 2 TMT [  60.004s] (5/5) codex-hepta-supervisor::paired_process_product two_real_pairs_restart_one_without_peer_pid_churn
+  stdout ───
+
+    running 1 test
+
+    (test timed out)
+
+────────────
+     Summary [ 169.472s] 5 tests run: 3 passed (1 flaky), 2 timed out, 2 skipped
+   FLAKY 2/2 [  18.002s] (3/5) codex-hepta-agentd::native_terminal_capture_durable_history cold_history_preserves_outcome_ack_without_claiming_relation_admission
+   TRY 2 TMT [  60.004s] (4/5) codex-hepta-supervisor::paired_process_product five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash
+   TRY 2 TMT [  60.004s] (5/5) codex-hepta-supervisor::paired_process_product two_real_pairs_restart_one_without_peer_pid_churn
+error: test run failed
+error: recipe `test` failed on line 89 with exit code 100

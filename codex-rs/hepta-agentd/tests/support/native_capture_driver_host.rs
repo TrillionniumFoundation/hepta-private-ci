@@ -44,13 +44,22 @@ pub(super) struct DriverHost {
 
 impl DriverHost {
     pub async fn start(base_url: &str) -> TestResult<Self> {
-        // Real Unix control and App Server sockets must fit sockaddr_un even
-        // when the build's TMPDIR contains a long workspace path. The Observer
-        // also requires protected socket ancestry under a group-writable umask.
+        // Preserve the short default when TMPDIR is a deep build path. Hosts
+        // with a restricted /tmp quota can explicitly select a short writable
+        // test root; an invalid override fails without fallback or skipped work.
+        let socket_tmp = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR")
+            .map(std::path::PathBuf::from)
+            .unwrap_or_else(|| std::path::PathBuf::from("/tmp"));
+        if !socket_tmp.is_absolute() {
+            return Err(
+                "HEPTA_TEST_SOCKET_TMPDIR must be an absolute short writable directory".into(),
+            );
+        }
+        // The Observer requires protected ancestry under a group-writable umask.
         let root = tempfile::Builder::new()
             .prefix("ncap")
             .permissions(Permissions::from_mode(0o700))
-            .tempdir_in("/tmp")?;
+            .tempdir_in(&socket_tmp)?;
         let canonical = root.path().canonicalize()?;
         let fleet_path = canonical.join("fleet");
         let fleet = HeptaFleetRoot::parse(fleet_path.clone())?;
@@ -63,6 +72,22 @@ impl DriverHost {
             WorkspaceBinding::new(&workspace, &fleet)?,
             ResourceBudget::local_default(),
         )?)?;
+        // Check the actual fleet sockets and the longest Observer endpoint
+        // against the smaller Darwin sun_path bound, also safe on Linux.
+        let observer_socket = canonical.join("observer-timeout/observer.sock");
+        for socket in [
+            record.layout.agentd_control_socket(),
+            record.layout.matrixd_control_socket(),
+            record.layout.app_server_socket(),
+            observer_socket.as_path(),
+        ] {
+            if socket.as_os_str().len() >= 104 {
+                return Err(format!(
+                    "test socket exceeds portable Unix limit; select a shorter HEPTA_TEST_SOCKET_TMPDIR: {}",
+                    socket.display()
+                ).into());
+            }
+        }
         registry.compare_and_transition(&agent, 0, AgentLifecycle::Starting)?;
         let config = AgentdConfig::load(
             fleet_path,

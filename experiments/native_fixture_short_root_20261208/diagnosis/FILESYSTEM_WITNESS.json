@@ -1,0 +1,72 @@
+{
+  "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/main49-filesystem-witness-v1/RESULTS.json",
+  "sha256": "b5052909e8cb8d4ad5debd48e2de81594d3c04bd454a5bedc6dca4ca82db86ad",
+  "result": {
+    "schema": "hepta.main49.failure-filesystem-witness.v1",
+    "original_main_modified": false,
+    "Rust_tests_rerun": 0,
+    "witnesses": [
+      {
+        "parent": "/tmp",
+        "create_dir": "ok",
+        "regular_write": {
+          "status": "failed",
+          "type": "OSError",
+          "errno": 122,
+          "error": "[Errno 122] Disk quota exceeded"
+        },
+        "sqlite_WAL": {
+          "status": "failed",
+          "type": "OperationalError",
+          "sqlite_errorcode": 778,
+          "sqlite_errorname": "SQLITE_IOERR_WRITE",
+          "error": "disk I/O error"
+        },
+        "maximum_regular_test_bytes": 131072,
+        "only_new_private_files_touched": true,
+        "path": "/tmp/h456586-02p0azvj",
+        "created_files": [
+          {
+            "name": "probe.sqlite",
+            "bytes": 0
+          },
+          {
+            "name": "regular.bin",
+            "bytes": 0
+          }
+        ],
+        "own_probe_cleanup_complete": true
+      },
+      {
+        "parent": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/main49-filesystem-witness-v1",
+        "create_dir": "ok",
+        "regular_write": {
+          "status": "ok",
+          "bytes": 131072
+        },
+        "sqlite_WAL": {
+          "status": "ok",
+          "journal_mode": [
+            "wal"
+          ],
+          "rows": 1,
+          "sqlite_version": "3.46.1"
+        },
+        "maximum_regular_test_bytes": 131072,
+        "only_new_private_files_touched": true,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/main49-filesystem-witness-v1/h456586-ox2s533j",
+        "created_files": [
+          {
+            "name": "regular.bin",
+            "bytes": 131072
+          },
+          {
+            "name": "probe.sqlite",
+            "bytes": 12288
+          }
+        ],
+        "own_probe_cleanup_complete": true
+      }
+    ]
+  }
+}

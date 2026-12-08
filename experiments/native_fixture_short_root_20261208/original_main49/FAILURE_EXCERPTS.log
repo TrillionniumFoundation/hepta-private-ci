@@ -1,0 +1,351 @@
+{"log_bytes": 607358, "children": ["/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/main-worker-tests-v2", "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/main49-default-coverage-v4", "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/main-worker-tests", "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/main-49-hepta-tests", "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/main-audit-target", "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/candidate-full", "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/rust-worker-tmp", "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/main49-default-coverage-v3", "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/main49-default-coverage-v5", "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/rust-audit-tmp", "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/main-full", "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/main-core-tests", "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/main-worker-tests-v3", "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/main-core-tests-v2", "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-tools"]}
+1724-  --> hepta-agentd/tests/../src/native_terminal_owners_test_support.rs:36:5
+1725-   |
+1726-34 | pub(crate) enum WitnessMode {
+1727-   |                 ----------- variant in this enum
+1728-35 |     Writable,
+1729-36 |     ReadOnly,
+1730-   |     ^^^^^^^^
+1731-   |
+1732-   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+1733-
+1734:warning: `codex-hepta-agentd` (test "native_terminal_capture_durable_driver") generated 3 warnings
+1735:warning: `codex-hepta-agentd` (test "native_terminal_capture_driver") generated 1 warning
+1736-warning: fields `identity` and `registry` are never read
+1737-  --> hepta-agentd/tests/support/native_capture_driver_host.rs:33:9
+1738-   |
+1739-31 | pub(super) struct DriverHost {
+1740-   |                   ---------- fields in this struct
+1741-32 |     pub root: tempfile::TempDir,
+1742-33 |     pub identity: AgentdIdentity,
+1743-   |         ^^^^^^^^
+1744-...
+1745-40 |     registry: FleetRegistry,
+--
+1792-...
+1793-52 |     pub(crate) fn append_with_delivery(
+1794-   |                   ^^^^^^^^^^^^^^^^^^^^
+1795-
+1796-warning: function `now_ms` is never used
+1797-  --> hepta-agentd/src/native_terminal_owners_test_support.rs:18:15
+1798-   |
+1799-18 | pub(crate) fn now_ms() -> TestResult<u64> {
+1800-   |               ^^^^^^
+1801-
+1802:warning: `codex-hepta-agentd` (test "native_terminal_capture_durable_history") generated 4 warnings (2 duplicates)
+1803-warning: `codex-hepta-agentd` (lib test) generated 6 warnings (1 duplicate)
+1804-   Compiling codex-hepta-authbus-p1-3-qualification v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/main-full/hepta-private-ci-494689d10dde0883f9140b9ed6c42f1c97833fac/codex-rs/hepta-authbus-p1-3-qualification)
+1805-   Compiling codex-hepta-operator-acceptance v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/main-full/hepta-private-ci-494689d10dde0883f9140b9ed6c42f1c97833fac/codex-rs/hepta-operator-acceptance)
+1806-   Compiling codex-hepta-compact-engine v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/main-full/hepta-private-ci-494689d10dde0883f9140b9ed6c42f1c97833fac/codex-rs/hepta-compact-engine)
+1807-   Compiling codex-hepta-inferd v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/main-full/hepta-private-ci-494689d10dde0883f9140b9ed6c42f1c97833fac/codex-rs/hepta-inferd)
+1808-    Finished `test` profile [unoptimized + debuginfo] target(s) in 19m 08s
+1809-────────────
+1810- Nextest run ID f6624a6b-270a-4332-ba9a-dae2209ab4f9 with nextest profile: local
+1811-    Starting 3577 tests across 133 binaries (28 tests skipped)
+1812-        PASS [   0.015s] (   1/3577) codex-hepta-agent-protocol capabilities::tests::duplicate_and_invalid_ids_are_rejected
+--
+1896-        PASS [   0.006s] (  85/3577) codex-hepta-agentd control::tests::accept_path_authenticates_before_consuming_a_permit
+1897-        PASS [   0.016s] (  86/3577) codex-hepta-agentd control::tests::control_peer_check_runs_before_control_frames
+1898-        PASS [   4.840s] (  87/3577) codex-hepta-agentd cognitive_retrieval_learning::tests::historical_assignment_retry_keeps_original_predecessor_after_later_appends
+1899-        PASS [   7.404s] (  88/3577) codex-hepta-agentd cross_owner_terminal::tests::corrected_b_evaluation_closes_selection_that_alone_is_still_live
+1900-        PASS [   4.437s] (  89/3577) codex-hepta-agentd cross_owner_terminal::tests::current_dataset_withdrawal_blocks_reuse_while_grant_selection_and_historical_ack_remain
+1901-        PASS [   2.015s] (  90/3577) codex-hepta-agentd cross_owner_terminal::tests::final_owner_boundary_samples_real_ms_and_micros_after_elapsed_work
+1902-        PASS [   1.517s] (  91/3577) codex-hepta-agentd cross_owner_terminal::tests::preview_reads_actual_pinned_bytes_without_candidate_fallback
+1903-        PASS [   1.649s] (  92/3577) codex-hepta-agentd cross_owner_terminal::tests::receiver_policy_pins_owner_selector_workspace_and_failed_cache_does_not_revive
+1904-        PASS [   1.516s] (  93/3577) codex-hepta-agentd cross_owner_terminal::tests::separate_clocks_expiry_and_cross_trust_signature_substitution_fail_closed
+1905-        PASS [   1.796s] (  94/3577) codex-hepta-agentd cross_owner_terminal::tests::two_actual_owners_use_immutable_model_after_separate_grants_then_b_revokes
+1906:        PASS [   0.006s] (  95/3577) codex-hepta-agentd error::tests::intuition_policy_service_error_keeps_its_type_and_stable_code
+1907-        PASS [   0.005s] (  96/3577) codex-hepta-agentd event_buffer::tests::bounded_buffer_reports_cursor_gap_and_resumes
+1908-        PASS [   0.062s] (  97/3577) codex-hepta-agentd intelligence_product::evaluation_tests::evaluator_key_epoch_expiry_and_signed_metrics_are_not_self_asserted
+1909-        PASS [   0.030s] (  98/3577) codex-hepta-agentd intelligence_product::evaluation_tests::signed_candidate_passes_only_with_bound_owner_run_context_and_root_trust
+1910-        PASS [   0.047s] (  99/3577) codex-hepta-agentd intelligence_product::evaluation_tests::signed_use_rejects_context_snapshot_candidate_set_and_run_substitution
+1911-        PASS [   0.020s] ( 100/3577) codex-hepta-agentd intelligence_product::tests::aborted_owner_work_retains_its_budget_until_computation_finishes
+1912-        PASS [   0.223s] ( 101/3577) codex-hepta-agentd intelligence_product::tests::canonical_runner_uses_the_durable_running_generation_and_fence
+1913-        PASS [   0.029s] ( 102/3577) codex-hepta-agentd intelligence_product::tests::missing_current_owner_fails_before_product_use
+1914-        PASS [   0.215s] ( 103/3577) codex-hepta-agentd intelligence_product::tests::signed::signed_evaluation_completes_existing_owner_preparation_and_run_admission
+1915-        PASS [   0.114s] ( 104/3577) codex-hepta-agentd intelligence_product::tests::signed::signed_input_cannot_install_host_trust_or_change_actual_context
+1916-        PASS [   0.017s] ( 105/3577) codex-hepta-agentd intelligence_product::tests::total_budget_timeout_never_creates_a_dispatch_or_ledger_capability
+--
+2107-        PASS [   0.368s] ( 295/3577) codex-hepta-agentd::fleet_harness_diagnostics readiness_reports_exited_child_with_bounded_decoded_output
+2108-        PASS [   0.260s] ( 296/3577) codex-hepta-agentd::intuition_policy_commit_boundary prepared_decision_rejects_every_changed_host_pin_before_writing
+2109-        PASS [   0.153s] ( 297/3577) codex-hepta-agentd::intuition_policy_commit_boundary v3_product_host_commits_once_replays_idempotently_and_reopens
+2110-        PASS [   0.028s] ( 298/3577) codex-hepta-agentd::intuition_policy_commit_boundary v3_product_rejects_evaluator_observer_controller_collision_despite_distinct_keys
+2111-        PASS [   0.056s] ( 299/3577) codex-hepta-agentd::intuition_policy_product agentd_calls_authenticated_current_intuition_policy_with_owner_pins
+2112-        PASS [   0.229s] ( 300/3577) codex-hepta-agentd::intuition_policy_product_v3 v3_product_host_commits_once_replays_idempotently_and_reopens
+2113-        PASS [   0.030s] ( 301/3577) codex-hepta-agentd::intuition_policy_product_v3 v3_product_rejects_evaluator_observer_controller_collision_despite_distinct_keys
+2114-        PASS [  29.724s] ( 302/3577) codex-hepta-agentd::five_agent_rolling_upgrade six_agent_fleet_lifecycle_keeps_peers_fair_and_isolated
+2115-        PASS [   2.743s] ( 303/3577) codex-hepta-agentd::kernel_evidence_product real_agentd_composes_authenticated_evidence_writer_query_verifier_and_terminal_observer
+2116-        PASS [   2.577s] ( 304/3577) codex-hepta-agentd::kernel_evidence_product signed_recovery_frontier_allows_exact_current_database
+2117:  TRY 1 FAIL [   0.443s] (─────────) codex-hepta-agentd::native_terminal_capture_driver actual_driver_captures_censored_evidence_and_recovers_cancelled_reply
+2118-  stdout ───
+2119-
+2120-    running 1 test
+2121:    test actual_driver_captures_censored_evidence_and_recovers_cancelled_reply ... FAILED
+2122-
+2123-    failures:
+2124-
+2125-    failures:
+2126-        actual_driver_captures_censored_evidence_and_recovers_cancelled_reply
+2127-
+2128:    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s
+2129-
+2130-  stderr ───
+2131:    Error: Unavailable("while executing migrations: error returned from database: (code: 778) disk I/O error")
+2132-
+2133:  TRY 2 FAIL [   0.050s] ( 305/3577) codex-hepta-agentd::native_terminal_capture_driver actual_driver_captures_censored_evidence_and_recovers_cancelled_reply
+2134-  stdout ───
+2135-
+2136-    running 1 test
+2137:    test actual_driver_captures_censored_evidence_and_recovers_cancelled_reply ... FAILED
+2138-
+2139-    failures:
+2140-
+2141-    failures:
+2142-        actual_driver_captures_censored_evidence_and_recovers_cancelled_reply
+2143-
+2144:    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+2145-
+2146-  stderr ───
+2147:    Error: Unavailable("while executing migrations: error returned from database: (code: 778) disk I/O error")
+2148-
+2149-        PASS [   0.888s] ( 306/3577) codex-hepta-agentd::kernel_evidence_product signed_recovery_frontier_rejects_valid_older_database_image
+2150:  TRY 1 FAIL [   0.414s] (─────────) codex-hepta-agentd::native_terminal_capture_durable_driver actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends
+2151-  stdout ───
+2152-
+2153-    running 1 test
+2154:    test actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends ... FAILED
+2155-
+2156-    failures:
+2157-
+2158-    failures:
+2159-        actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends
+2160-
+2161:    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+2162-
+2163-  stderr ───
+2164:    Error: Unavailable("while executing migrations: error returned from database: (code: 778) disk I/O error")
+2165-
+2166:  TRY 2 FAIL [   0.055s] ( 307/3577) codex-hepta-agentd::native_terminal_capture_durable_driver actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends
+2167-  stdout ───
+2168-
+2169-    running 1 test
+2170:    test actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends ... FAILED
+2171-
+2172-    failures:
+2173-
+2174-    failures:
+2175-        actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends
+2176-
+2177:    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+2178-
+2179-  stderr ───
+2180:    Error: Unavailable("while executing migrations: error returned from database: (code: 778) disk I/O error")
+2181-
+2182:  TRY 1 FAIL [   0.439s] (─────────) codex-hepta-agentd::native_terminal_capture_durable_history cold_history_preserves_outcome_ack_without_claiming_relation_admission
+2183-  stdout ───
+2184-
+2185-    running 1 test
+2186:    test cold_history_preserves_outcome_ack_without_claiming_relation_admission ... FAILED
+2187-
+2188-    failures:
+2189-
+2190-    failures:
+2191-        cold_history_preserves_outcome_ack_without_claiming_relation_admission
+2192-
+2193:    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s
+2194-
+2195-  stderr ───
+2196:    Error: Unavailable("while executing migrations: error returned from database: (code: 778) disk I/O error")
+2197-
+2198:  TRY 2 FAIL [   0.049s] ( 308/3577) codex-hepta-agentd::native_terminal_capture_durable_history cold_history_preserves_outcome_ack_without_claiming_relation_admission
+2199-  stdout ───
+2200-
+2201-    running 1 test
+2202:    test cold_history_preserves_outcome_ack_without_claiming_relation_admission ... FAILED
+2203-
+2204-    failures:
+2205-
+2206-    failures:
+2207-        cold_history_preserves_outcome_ack_without_claiming_relation_admission
+2208-
+2209:    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+2210-
+2211-  stderr ───
+2212:    Error: Unavailable("while executing migrations: error returned from database: (code: 778) disk I/O error")
+2213-
+2214-        PASS [  11.604s] ( 309/3577) codex-hepta-agentd::optional_module_restart forty_first_service_survives_faults_replacement_retirement_and_real_process_restart
+2215-        PASS [  12.148s] ( 310/3577) codex-hepta-agentd::plasticity_process_e2e supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descriptor
+2216-        PASS [   3.767s] ( 311/3577) codex-hepta-agentd::queue_capacity_product real_agentd_manifest_capacity_bounds_its_private_app_server_queue
+2217-        PASS [   3.619s] ( 312/3577) codex-hepta-agentd::queue_capacity_product real_agentd_rejects_redirected_sqlite_and_in_memory_thread_stores
+2218-        PASS [   0.049s] ( 313/3577) codex-hepta-agentd::runtime_shutdown_outcomes already_ready_shutdown_cannot_hide_unobserved_required_failure
+2219-        PASS [   0.111s] ( 314/3577) codex-hepta-agentd::runtime_shutdown_outcomes forced_abort_never_publishes_retirement_acknowledgement
+2220-        PASS [   0.005s] ( 315/3577) codex-hepta-agentd::runtime_shutdown_outcomes normal_host_stop_is_not_permanent_module_retirement
+2221-        PASS [   0.003s] ( 316/3577) codex-hepta-agentd::runtime_shutdown_outcomes optional_failure_during_shutdown_is_quarantined_exactly_once
+2222-        PASS [   0.004s] ( 317/3577) codex-hepta-agentd::runtime_shutdown_outcomes optional_shared_fence_during_shutdown_still_stops_the_host
+--
+2674-        PASS [   0.002s] ( 768/3577) codex-hepta-contracts authbus::b3::tests::rotation_wire_shape_is_strict_and_terminal_rules_hold
+2675-        PASS [   0.003s] ( 769/3577) codex-hepta-contracts authbus::b3::tests::state_machine_is_fail_closed_after_response_loss
+2676-        PASS [   0.004s] ( 770/3577) codex-hepta-contracts authbus::b3::tests::status_lookup_is_binding_checked_and_lookup_only
+2677-        PASS [   0.004s] ( 771/3577) codex-hepta-contracts authbus_b4::tests::b4_atomic_hold_and_release_prevent_oversell
+2678-        PASS [   0.003s] ( 772/3577) codex-hepta-contracts authbus_b4::tests::b4_authority_flags_and_resource_states_are_explicitly_non_production
+2679-        PASS [   0.003s] ( 773/3577) codex-hepta-contracts authbus_b4::tests::b4_completion_and_release_overflow_are_transactional
+2680-        PASS [   0.003s] ( 774/3577) codex-hepta-contracts authbus_b4::tests::b4_cooldown_deadline_and_unavailable_states_fail_closed
+2681-        PASS [   0.003s] ( 775/3577) codex-hepta-contracts authbus_b4::tests::b4_default_denies_unknown_quota_without_mutating_head
+2682-        PASS [   0.003s] ( 776/3577) codex-hepta-contracts authbus_b4::tests::b4_duplicate_and_stale_callbacks_are_side_effect_free
+2683-        PASS [   0.010s] ( 777/3577) codex-hepta-contracts authbus_b4::tests::b4_edf_within_subject_and_jain_fairness_are_deterministic
+2684:        PASS [   0.002s] ( 778/3577) codex-hepta-contracts authbus_b4::tests::b4_enqueue_counter_overflow_is_transactional
+2685-        PASS [   0.002s] ( 779/3577) codex-hepta-contracts authbus_b4::tests::b4_grant_counter_overflow_is_transactional
+2686-        PASS [   0.004s] ( 780/3577) codex-hepta-contracts authbus_b4::tests::b4_safety_margin_is_counted_once_and_payload_conflict_is_non_mutating
+2687-        PASS [   0.003s] ( 781/3577) codex-hepta-contracts authbus_b5::tests::b5_dispatch_responses_and_lookup_uncertainty_are_explicit
+2688-        PASS [   0.162s] ( 782/3577) codex-hepta-contracts authbus_b5::tests::b5_fault_matrix_keeps_rpo_zero_for_one_thousand_crash_points
+2689-        PASS [   0.004s] ( 783/3577) codex-hepta-contracts authbus_b5::tests::b5_fsync_before_call_and_crash_recovery_are_lookup_only
+2690-        PASS [   0.003s] ( 784/3577) codex-hepta-contracts authbus_b5::tests::b5_lookup_terminal_ack_is_bound_and_terminal_replay_is_immutable
+2691-        PASS [   0.004s] ( 785/3577) codex-hepta-contracts authbus_b5::tests::b5_outbox_dedupe_and_payload_conflict_are_side_effect_free
+2692-        PASS [   0.003s] ( 786/3577) codex-hepta-contracts authbus_b5::tests::b5_recovery_snapshot_maps_unknown_intent_to_safe_stop
+2693-        PASS [   0.003s] ( 787/3577) codex-hepta-contracts authbus_b5::tests::b5_reopen_rejects_corrupt_hash_or_missing_fsync_witness
+2694-        PASS [   0.003s] ( 788/3577) codex-hepta-contracts authbus_b5::tests::b5_unknown_intent_and_stale_fence_stop_without_dispatch
+--
+3674-        PASS [   0.002s] (1768/3577) codex-hepta-kg tests::rebuild_is_canonical_and_authority_free
+3675-        PASS [   0.010s] (1769/3577) codex-hepta-learning-artifacts admin::tests::owner_status_is_bounded_read_only_and_scope_specific
+3676-        PASS [   0.002s] (1770/3577) codex-hepta-learning-artifacts admission_v3::tests::art_05_admission_binds_exact_withdrawal_head
+3677-        PASS [   0.002s] (1771/3577) codex-hepta-learning-artifacts admission_v3::tests::art_05_admission_is_domain_registry_and_scope_bound
+3678-        PASS [   0.002s] (1772/3577) codex-hepta-learning-artifacts admission_v3::tests::art_05_admission_rejects_unscoped_withdrawal_registry
+3679-        PASS [   0.002s] (1773/3577) codex-hepta-learning-artifacts admission_v3::tests::art_05_withdrawal_race_invalidates_admission
+3680-        PASS [   0.002s] (1774/3577) codex-hepta-learning-artifacts cell_parameter_bundle::tests::digest_mismatch_and_missing_predecessor_fail_closed
+3681-        PASS [   0.002s] (1775/3577) codex-hepta-learning-artifacts cell_parameter_bundle::tests::malformed_inheritance_fails_closed
+3682-        PASS [   0.002s] (1776/3577) codex-hepta-learning-artifacts cell_parameter_bundle::tests::manifest_references_must_match_the_entire_artifact
+3683-        PASS [   0.002s] (1777/3577) codex-hepta-learning-artifacts cell_parameter_bundle::tests::owner_cas_append_receipt_replay_and_predecessor_check
+3684:        PASS [   0.003s] (1778/3577) codex-hepta-learning-artifacts cell_parameter_bundle::tests::rollback_cannot_claim_restoration_while_replacing_components_or_state
+3685-        PASS [   0.002s] (1779/3577) codex-hepta-learning-artifacts cell_parameter_bundle::tests::rollback_is_a_new_generation_and_conflicts_fail_closed
+3686-        PASS [   0.003s] (1780/3577) codex-hepta-learning-artifacts cell_parameter_bundle::tests::rollback_request_replay_survives_lost_acknowledgement_and_later_successor
+3687-        PASS [   0.002s] (1781/3577) codex-hepta-learning-artifacts cell_parameter_bundle::tests::schema_and_owner_are_static_and_authority_free
+3688-        PASS [   0.002s] (1782/3577) codex-hepta-learning-artifacts cell_parameter_bundle::tests::sealed_bundle_round_trip_binds_lineage_manifest_and_bundle_digest
+3689-        PASS [   0.002s] (1783/3577) codex-hepta-learning-artifacts closure_v2::tests::art_01_manifest_v2_normalizes_complete_lineage
+3690-        PASS [   0.002s] (1784/3577) codex-hepta-learning-artifacts closure_v2::tests::art_02_persistent_withdrawal_blocks_future_admission_and_replays
+3691-        PASS [   0.002s] (1785/3577) codex-hepta-learning-artifacts closure_v2::tests::art_03_registry_head_witness_rejects_rollback
+3692-        PASS [   0.002s] (1786/3577) codex-hepta-learning-artifacts closure_v2::tests::art_04_lifecycle_forbids_self_selection_and_state_skips
+3693-        PASS [   0.002s] (1787/3577) codex-hepta-learning-artifacts closure_v2::tests::artifact_manifest_rejects_duplicate_lineage_and_missing_rollback_parent
+3694-        PASS [   0.002s] (1788/3577) codex-hepta-learning-artifacts dataset_revocation::tests::batch_revokes_direct_targets_and_blocks_descendants_without_mutating_input
+--
+4675-        PASS [   0.002s] (2768/3577) codex-hepta-ndu sngr_graph_shadow::tests::tie_breaks_by_name_even_when_edge_order_reverses
+4676-        PASS [   0.002s] (2769/3577) codex-hepta-ndu sngr_graph_shadow::tests::value_graph_depth_is_explicitly_bounded
+4677-        PASS [   0.002s] (2770/3577) codex-hepta-ndu z_conversion::tests::conversion_rejects_wrong_shape_nonfinite_bound_and_missing_source_identity
+4678-        PASS [   0.002s] (2771/3577) codex-hepta-ndu z_conversion::tests::coordinate_profile_digest_binds_transform_and_convention
+4679-        PASS [   0.002s] (2772/3577) codex-hepta-ndu z_conversion::tests::original_coordinates_quantize_q24_with_nearest_ties_even
+4680-        PASS [   0.002s] (2773/3577) codex-hepta-ndu z_conversion::tests::profile_admission_rejects_ambiguous_or_singular_coordinate_conventions
+4681-        PASS [   0.002s] (2774/3577) codex-hepta-ndu z_conversion::tests::whitened_head_is_converted_back_to_original_increment_coordinates
+4682-        PASS [   0.014s] (2775/3577) codex-hepta-ndu::bin/ndu-modality-portfolio modality_portfolio::tests::committed_plan_is_immutable_and_emission_seals
+4683-        PASS [   0.002s] (2776/3577) codex-hepta-ndu::bin/ndu-modality-portfolio modality_portfolio::tests::finite_complete_tables_and_order_independent_ties
+4684-        PASS [   0.002s] (2777/3577) codex-hepta-ndu::bin/ndu-modality-portfolio modality_portfolio::tests::native_selects_each_modality_and_requires_isolated_feedback
+4685:        PASS [   0.002s] (2778/3577) codex-hepta-ndu::bin/ndu-modality-portfolio modality_portfolio_protocol::tests::bounded_and_unfinished_protocols_fail
+4686-        PASS [   0.002s] (2779/3577) codex-hepta-ndu::bin/ndu-modality-portfolio modality_portfolio_protocol::tests::persistent_protocol_binds_updates_budget_outputs_and_sequence
+4687-        PASS [   0.002s] (2780/3577) codex-hepta-ndu::bin/ndu-modality-portfolio modality_portfolio_protocol::tests::profiles_and_committed_action_order_cannot_be_replaced
+4688-        PASS [   0.011s] (2781/3577) codex-hepta-neuron cell_evidence::tests::binds_head_and_runtime_receipts_into_replayable_evidence
+4689-        PASS [   0.003s] (2782/3577) codex-hepta-neuron cell_evidence::tests::evidence_fences_authority_calibration_and_receipt_integrity
+4690-        PASS [   0.002s] (2783/3577) codex-hepta-neuron cell_evidence::tests::evidence_fences_cell_and_head_binding
+4691-        PASS [   0.003s] (2784/3577) codex-hepta-neuron cell_head::tests::binding_generation_cell_and_width_fences_fail_closed
+4692-        PASS [   0.003s] (2785/3577) codex-hepta-neuron cell_head::tests::each_cell_gets_private_head_outputs_from_one_shared_feature_artifact
+4693-        PASS [   0.002s] (2786/3577) codex-hepta-neuron cell_head::tests::head_definition_is_digest_and_shape_bound
+4694-        PASS [   0.003s] (2787/3577) codex-hepta-neuron continuous_time::tests::coarse_batch_uses_one_real_anchor_and_commits_only_its_final_state
+4695-        PASS [   0.003s] (2788/3577) codex-hepta-neuron continuous_time::tests::elapsed_time_is_computed_as_integer_before_conversion_to_seconds
+--
+5380-        PASS [   0.009s] (3473/3577) codex-hepta-supervisor writer_handoff::recovery_tests::writer_handoff_rejects_acknowledged_prefix_rollback_before_tail_repair
+5381-        PASS [   0.008s] (3474/3577) codex-hepta-supervisor writer_handoff::recovery_tests::writer_handoff_rejects_oversized_sparse_history_and_releases_failed_lock
+5382-        PASS [   0.024s] (3475/3577) codex-hepta-supervisor writer_handoff::recovery_tests::writer_handoff_restarts_at_every_phase_and_retries_without_appending
+5383-        PASS [   0.010s] (3476/3577) codex-hepta-supervisor writer_handoff::tests::durable_handoff_reopens_at_exact_committed_phase
+5384-        PASS [   0.014s] (3477/3577) codex-hepta-supervisor writer_handoff::tests::full_handoff_has_no_dual_writer_window
+5385-        PASS [   0.012s] (3478/3577) codex-hepta-supervisor writer_handoff::tests::handoff_allows_monotone_generation_gap_without_resurrection
+5386-        PASS [   0.006s] (3479/3577) codex-hepta-supervisor writer_handoff::tests::handoff_refuses_to_fence_before_drain_and_unknown_effects
+5387-        PASS [   0.007s] (3480/3577) codex-hepta-supervisor writer_handoff::tests::torn_tail_is_removed_before_resume
+5388-        PASS [   0.120s] (3481/3577) codex-hepta-supervisor::daemon_product product_binary_is_single_instance_owner_only_and_bad_frames_are_isolated
+5389-        PASS [   0.097s] (3482/3577) codex-hepta-supervisor::isolated_execution_handoff_unix repeated_hanging_isolated_generations_are_killed_and_old_results_stay_fenced
+5390:  TRY 1 FAIL [   0.020s] (─────────) codex-hepta-supervisor::paired_process_product five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash
+5391-  stdout ───
+5392-
+5393-    running 1 test
+5394:    test five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash ... FAILED
+5395-
+5396-    failures:
+5397-
+5398-    failures:
+5399-        five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash
+5400-
+5401:    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.01s
+5402-
+5403-  stderr ───
+5404-    Error: Disk quota exceeded (os error 122)
+5405-
+5406:  TRY 2 FAIL [   0.006s] (3483/3577) codex-hepta-supervisor::paired_process_product five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash
+5407-  stdout ───
+5408-
+5409-    running 1 test
+5410:    test five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash ... FAILED
+5411-
+5412-    failures:
+5413-
+5414-    failures:
+5415-        five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash
+5416-
+5417:    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+5418-
+5419-  stderr ───
+5420-    Error: Disk quota exceeded (os error 122)
+5421-
+5422:        PASS [   0.012s] (3484/3577) codex-hepta-supervisor::paired_process_product paired_fixture_survives_a_closed_probe
+5423:  TRY 1 FAIL [   0.004s] (─────────) codex-hepta-supervisor::paired_process_product two_real_pairs_restart_one_without_peer_pid_churn
+5424-  stdout ───
+5425-
+5426-    running 1 test
+5427:    test two_real_pairs_restart_one_without_peer_pid_churn ... FAILED
+5428-
+5429-    failures:
+5430-
+5431-    failures:
+5432-        two_real_pairs_restart_one_without_peer_pid_churn
+5433-
+5434:    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+5435-
+5436-  stderr ───
+5437-    Error: Disk quota exceeded (os error 122)
+5438-
+5439:  TRY 2 FAIL [   0.004s] (3485/3577) codex-hepta-supervisor::paired_process_product two_real_pairs_restart_one_without_peer_pid_churn
+5440-  stdout ───
+5441-
+5442-    running 1 test
+5443:    test two_real_pairs_restart_one_without_peer_pid_churn ... FAILED
+5444-
+5445-    failures:
+5446-
+5447-    failures:
+5448-        two_real_pairs_restart_one_without_peer_pid_churn
+5449-
+5450:    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+5451-
+5452-  stderr ───
+5453-    Error: Disk quota exceeded (os error 122)
+5454-
+5455-        PASS [   0.041s] (3486/3577) codex-hepta-supervisor::process_deadline_unix real_hanging_child_is_killed_and_observed_exited
+5456-        PASS [   0.134s] (3487/3577) codex-hepta-supervisor::restart_budget unexpected_agent_crashes_back_off_and_stop_after_three_restarts
+5457-        PASS [   0.235s] (3488/3577) codex-hepta-supervisor::restart_budget_recovery restart_budget_survives_repeated_supervisord_recovery
+5458-        PASS [   0.531s] (3489/3577) codex-hepta-supervisor::robrix_control_projection robrix_control_v2_generated_projection_and_cross_parser_corpus
+5459-        PASS [   0.128s] (3490/3577) codex-hepta-supervisor::robrix_control_projection writer_reproduces_the_tracked_artifact_set_byte_for_byte
+5460-        PASS [   0.057s] (3491/3577) codex-hepta-supervisor::signed_intent_recovery exact_digest_abort_terminalizes_unresolved_intent
+--
+5539-        PASS [   0.002s] (3570/3577) codex-hepta-wire stream::tests::one_byte_chunks_do_not_dispatch_until_complete
+5540-        PASS [   0.002s] (3571/3577) codex-hepta-wire stream::tests::oversized_advertised_payload_rejects_at_header_boundary
+5541-        PASS [   0.002s] (3572/3577) codex-hepta-wire version::tests::current_offer_matches_frozen_negotiation_bytes
+5542-        PASS [   0.002s] (3573/3577) codex-hepta-wire version::tests::future_version_numbers_are_advertised_but_not_invented
+5543-        PASS [   0.002s] (3574/3577) codex-hepta-wire version::tests::negotiation_hello_rejects_unknown_bits_and_noncanonical_versions
+5544-        PASS [   0.002s] (3575/3577) codex-hepta-wire version::tests::negotiation_selects_highest_explicit_common_version
+5545-        PASS [   0.002s] (3576/3577) codex-hepta-wire version::tests::required_metadata_binding_prevents_v1_downgrade
+5546-        PASS [  10.512s] (3577/3577) codex-hepta-shadow-qualification::durable_learning_roundtrip durable_experience_candidate_reopen_next_snapshot_and_revocation_safe_rollback
+5547-────────────
+5548-     Summary [ 506.791s] 3577 tests run: 3572 passed (3 slow), 5 failed, 28 skipped
+5549:  TRY 2 FAIL [   0.050s] ( 305/3577) codex-hepta-agentd::native_terminal_capture_driver actual_driver_captures_censored_evidence_and_recovers_cancelled_reply
+5550:  TRY 2 FAIL [   0.055s] ( 307/3577) codex-hepta-agentd::native_terminal_capture_durable_driver actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends
+5551:  TRY 2 FAIL [   0.049s] ( 308/3577) codex-hepta-agentd::native_terminal_capture_durable_history cold_history_preserves_outcome_ack_without_claiming_relation_admission
+5552:  TRY 2 FAIL [   0.006s] (3483/3577) codex-hepta-supervisor::paired_process_product five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash
+5553:  TRY 2 FAIL [   0.004s] (3485/3577) codex-hepta-supervisor::paired_process_product two_real_pairs_restart_one_without_peer_pid_churn
+5554:error: test run failed
+5555:error: recipe `test` failed on line 89 with exit code 100
+

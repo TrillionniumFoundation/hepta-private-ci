@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.native-fixture-short-root-preparation.v1",
+  "base_commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+  "base_tree": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+  "original_source": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/main-full/hepta-private-ci-494689d10dde0883f9140b9ed6c42f1c97833fac",
+  "isolated_source": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-fixture-short-root-v1/repo",
+  "tests_executed": 0,
+  "new_scientific_requests": 0,
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "init",
+        "-q"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "-f",
+        "--all"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "write-tree"
+      ],
+      "exit_code": 0,
+      "stdout": "33e293f02f9cceb339ffeb8aea77832d1cd924f5\n",
+      "stderr": ""
+    }
+  ],
+  "status": "failed",
+  "error": "AssertionError(('33e293f02f9cceb339ffeb8aea77832d1cd924f5', '494689d10dde0883f9140b9ed6c42f1c97833fac'))",
+  "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 30, in <module>\n    tree=run(['git','write-tree'],repo);assert tree==payload['base_tree'],(tree,payload['base_tree'])\n                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('33e293f02f9cceb339ffeb8aea77832d1cd924f5', '494689d10dde0883f9140b9ed6c42f1c97833fac')\n"
+}
