@@ -1,0 +1,42 @@
+{
+  "host": "ai395",
+  "executable": "/home/qq/.venvs/rocm10/bin/python",
+  "args": [
+    "-B",
+    "/home/qq/HeptaRuntimeTasks/ndu-output-control-20261208-88bf4ebef313/candidates/harmonic_qualification_ai395_v1/harmonic-root-qualification-v1/source/run_harmonic_qualification_v1.py",
+    "--mode",
+    "ancestor",
+    "--runtime-profile",
+    "ai395",
+    "--protocol",
+    "/home/qq/HeptaRuntimeTasks/ndu-output-control-20261208-88bf4ebef313/candidates/harmonic_qualification_ai395_v1/harmonic-root-qualification-v1/HARMONIC_PROTOCOL_V1.json",
+    "--protocol-sha256",
+    "1d9c0779c0eb4e9abe98acb53355e4e47df97fc3e5146402460736055f7ae386",
+    "--source-manifest",
+    "/home/qq/HeptaRuntimeTasks/ndu-output-control-20261208-88bf4ebef313/candidates/harmonic_qualification_ai395_v1/harmonic-root-qualification-v1/source/HARMONIC_SOURCE_MANIFEST_V1.json",
+    "--base-archive",
+    "/home/qq/HeptaRuntimeTasks/ndu-output-control-20261208-88bf4ebef313/candidates/harmonic_qualification_ai395_v1/temporal_logmass_v2_candidate.tar.gz",
+    "--base-source-manifest",
+    "/home/qq/HeptaRuntimeTasks/ndu-output-control-20261208-88bf4ebef313/candidates/harmonic_qualification_ai395_v1/temporal-logmass-v2/source/TEMPORAL_SOURCE_MANIFEST_V2.json",
+    "--ancestor-manifest",
+    "/home/qq/HeptaRuntimeTasks/ndu-output-control-20261208-88bf4ebef313/candidates/harmonic_qualification_ai395_v1/harmonic-root-qualification-v1/inputs/CHECKPOINTS.json",
+    "--execution-key",
+    "ndu-harmonic-88bf4ebef313-ai395-ordinary-29-32-v1",
+    "--output",
+    "/home/qq/HeptaRuntimeTasks/ndu-output-control-20261208-88bf4ebef313/candidates/harmonic_qualification_ai395_v1/tasks/ordinary-29-32",
+    "--ancestor",
+    "ordinary-29-32",
+    "--ancestor-root",
+    "/home/qq/HeptaRuntimeTasks/ndu-output-control-20261208-88bf4ebef313/candidates/harmonic_qualification_ai395_v1/original_ancestors"
+  ],
+  "cwd": "/home/qq/HeptaRuntimeTasks/ndu-output-control-20261208-88bf4ebef313/candidates/harmonic_qualification_ai395_v1",
+  "nice": 10,
+  "timeout_seconds": 600,
+  "idempotency_key": "ndu-harmonic-88bf4ebef313-ai395-ordinary-29-32-v1",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
+}

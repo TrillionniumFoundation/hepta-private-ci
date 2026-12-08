@@ -99,15 +99,18 @@ reference 实际完成六组有理分布、360 组尾项/primitive 和共享样�
 并保留完整状态不连续和 reset 不满足时间组合的反例。该证据支持有限
 动作核接口；没有把小步插值或一项局部梯度对照当作连续时间模型资格。
 
-## 真实生成器 harmonic 资格候选与下一层数学边界
+## 真实生成器 harmonic 资格与下一层数学边界
 
 [封存候选与复现命令](../../experiments/multimodal_output_portfolio/harmonic_root_qualification_20261208/README.md)
 将完整 encoder、sampled core、四输出头的 reciprocal 梯度 D 接到独立 K=12
 归一化。完整 63×17 文本 law、真实媒体编码及 mixed-law score/transport
 分别审查；源码、四祖先、新 Colab 与备用 ai395 环境均已锁定。
-本段发布时，五部分 Colab 科学资格已授权执行，完成状态由独立原始结果另记；
-不能把封存/准入等同于实际资格通过。该候选不含 optimizer，不调用 learned
-critic 或 actor，也不宣称两步一般递归控制或模型质量已经改善。
+[ai395 完整结果](../../experiments/multimodal_output_portfolio/harmonic_root_qualification_20261208/RESULTS.zh-CN.md)
+现已完成五部分独立资格和完整留存核验：136 个实际粒子、272 次 core
+转移、544 个真实媒体文件；全部 1,702 个原件共 511,173,876 字节已逐一
+核对。382 份科学 JSON 原件均已回传并发布。原 Colab 任务仍独立保留
+UNKNOWN，没有混入此结果。该资格不含 optimizer、learned critic 或 actor，
+也不宣称两步一般递归控制或模型质量已经改善。
 
 [严格正值 helper v2](clock_bridge/HARMONIC_BOUNDARY_V2.md) 保留 v1 全部证据，
 仅修复 harmonic 返回域并完成九项独立边界检查；它没有重跑或替换 v1 的时钟实验。
@@ -116,3 +119,12 @@ critic 或 actor，也不宣称两步一般递归控制或模型质量已经改�
 [critic value 与梯度](HARMONIC_CRITIC_VALUE_AND_GRADIENT.md) 给出 C1 充分条件、
 value 校准不能推出 encoder 梯度准确的反例，以及纯 survivor LR 二阶矩可能
 发散的解析边界。三类结论均有自己的适用范围，不能互相代替。
+
+## 原始输入到可控制状态
+
+[encoder 控制充分性](ENCODER_CONTROL_SUFFICIENCY.zh-CN.md) 给出状态压缩
+保持合法动作、STOP、偏好和 controlled pushforward law 时的精确 Bellman
+等价，并推导正值 harmonic profile 的近似策略损失界。独立 reference
+完成 128 个精确有限模型、2,816 个值/策略等式、12 个近似模型和六项
+负向准入；输入碰撞的反例明确说明，多模态张量能够送入 encoder 并不
+等于已保留最优控制所需的信息。

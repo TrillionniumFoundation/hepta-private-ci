@@ -13,7 +13,8 @@ tree：`33e293f02f9cceb339ffeb8aea77832d1cd924f5`。
 
 仓库已经超过纯概念阶段，存在真实四模态生成、训练、动态策略、原生
 owner 与实际成本记录。另一方面，已有完整实验不支持把当前动态策略
-宣称为胜过强固定调度，原 temporal 训练还存在一个已定位的数值失败。
+宣称为胜过强固定调度，原 temporal 训练存在一个已定位的数值失败；
+本轮修复的新独立 cohort 已通过完整资格并进入正式训练。
 本轮工作的重点是恢复实际进度、修复具体阻塞、推进正确的数学接口，
 而不是重复已经做过的 toy Bellman 表或只安排定时续研。
 
@@ -179,6 +180,34 @@ TEST shards。云端 submitted、provider running、科学进程成功与完整
 归档验收分别记录，不能互相替代。最终实际结果另行绑定；这份源封存
 本身没有证明新训练完成。
 
+### 4.4 修复后的实际资格与独立新 cohort
+
+原 Kaggle v2 的祖先 A0 已成功且完整保全：1,141 个文件、89,140,485
+索引字节，完整归档 56,630,541 字节。原失败 TRAIN case 的完整图回归
+覆盖了那个稀有 log-complement 坐标，全部梯度有限且原参数未改变。
+原始三份 receipt 已发布于
+[`1e0b24be`](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/1e0b24bed2e139ee580afc958fcab7a0fb6b6071/experiments/multimodal_output_portfolio/temporal_logmass_20261208/evidence/ancestor-0)。
+另外三份原请求仍 UNKNOWN；原键恢复得到的 403 不构成不存在的证明。
+A3 的成功科学回执已追回，但完整归档的网络恢复仍单独推进，没有用
+成功回执替代完整文件验收，也没有据此重发科学任务。
+
+为继续闭合训练链，另冻结了 **ai395 v3 全新 cohort**：
+[`a1f561a8`](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/a1f561a86bf3aa441070f8d6f541e152f9f77659/experiments/multimodal_output_portfolio/temporal_ai395_20261208)。
+它只修订 runtime profile、明确 operational grouping 并加强对 parent
+source 的继承约束：原 v2 的 66 份 source 中 64 份逐字节不变，仅两份
+计划/契约文件有明确的非数值修改；模型、数值核、数据、种子、目标、
+optimizer 和完整 24-run 人口均保持。新 archive、68-member source
+manifest 和精确 18 字段环境在执行前已经封存并独立复核。
+
+该 v3 已实际完成 56/56 组件检查、零失败/跳过、四祖先完整资格和
+collector；合计 2,072 个实际媒体文件。四祖先的完整失败 case 回归
+均通过，hepta17 实际包含一个 rare-log-complement 坐标。新
+`QUALIFIED.json` 原件的 SHA-256 为
+`5f2ac1292e9b466b13d19748b071819de411aafb4534d23f09348120fa4dfd69`。
+所有归档均已逐文件核对精确集合、长度和 hash。正式 24-run、40-chunk
+TRAIN 已开始；最终完成、28-model registry、224 TEST shards 和分析
+须分别由后续原件证明。本次资格不拼接旧 23 个终点或 Kaggle 资格部件。
+
 ## 5. 正确的模型应该是什么
 
 输入 `x` 含可用模态、缺失 mask、时间戳和固定任务 `J`。encoder 输出
@@ -275,6 +304,20 @@ log 坐标的非扩张。真正应训练 `E[1/V_next|state,action]`；回归
 与折扣下，倒数变换给出有界 Lipschitz BSDE 构造及显式正下界。
 这是对既有 Brownian 正值结果的有限强度 Poisson 扩展；first-passage
 边界 reset 和可能使效用变负的实际费用需要各自的可行域处理。
+
+### 完整固定终端 harmonic 生成图已通过实际资格
+
+[完整结果和原件](../../experiments/multimodal_output_portfolio/harmonic_root_qualification_20261208/RESULTS.zh-CN.md)
+记录了 ai395 独立五任务实际通过：32 个 D 样本、96 个独立归一化
+样本、8 个目标重放，共 136 粒子、272 core transitions、544 个真实
+媒体文件。全部 1,702 个原件的精确集合/长度/hash 已验证，全部 382
+科学 JSON 原件已回传。完整 63×17 文字 law、实际 quantization-cell
+score/CV、全图 mixed-law 梯度、20 项 packet 负向准入与独立 K=12
+归一化都在同一冻结身份下执行。
+
+这是固定正终值 `G=1+k` 的一阶接口资格，没有 optimizer/正式 TEST，
+没有 learned critic/actor 或动态收益结论。有限 K 对应明确的 primitive
+及理想系数尾界，不是一般递归 CE 或 binary64 完全无偏的证明。
 
 ## 7. 训练与推理的实现次序
 
