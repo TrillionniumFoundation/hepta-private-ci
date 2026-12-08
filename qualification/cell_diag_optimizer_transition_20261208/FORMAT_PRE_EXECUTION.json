@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.optimizer-transition.actual-format.v1",
+  "base_commit": "eb22bd412a654c31e5037ce669291dec370dff1c",
+  "fixture_commit": "e8a7b0e1fb8d3f65f4a1d30cc72941e1739e455e",
+  "started_at_utc": "2026-12-08T22:41:41.570391+00:00",
+  "commands": [
+    {
+      "label": "uv-version",
+      "command": [
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/optimizer-norm-format-v3/tools/uv",
+        "--version"
+      ],
+      "returncode": 0,
+      "wall_s": 0.020188659022096545
+    },
+    {
+      "label": "ruff-version",
+      "command": [
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/optimizer-transition-v1/format-base/scripts/.venv/bin/ruff",
+        "--version"
+      ],
+      "returncode": 0,
+      "wall_s": 0.010704567015636712
+    },
+    {
+      "label": "fmt",
+      "command": [
+        "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+        "fmt",
+        "--base",
+        "e8a7b0e1fb8d3f65f4a1d30cc72941e1739e455e"
+      ],
+      "returncode": 0,
+      "wall_s": 0.16102627501823008
+    },
+    {
+      "label": "check",
+      "command": [
+        "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+        "fmt",
+        "--base",
+        "e8a7b0e1fb8d3f65f4a1d30cc72941e1739e455e",
+        "--check"
+      ],
+      "returncode": 0,
+      "wall_s": 0.07158049300778657
+    }
+  ],
+  "scientific_calls": 0,
+  "offline": true,
+  "expected_formatter_context": {
+    "justfile": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+    "scripts/format.py": "bc173bb53fb2e58cf330be747635add9ec95e0a6",
+    "scripts/just-shell.py": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+    "scripts/pyproject.toml": "4340b6b78e83971e0032a7c90852f02791d3acbf",
+    "scripts/uv.lock": "6c0c3bd0810badf5f901317b61d642d1dc84e026",
+    ".github/format-frozen-artifacts.json": "632a7a565ea2e00f3fed63b3ac5494620d96bd1e"
+  },
+  "passed": true,
+  "before_sha256": "b7cad5906b9ef808c300b5477bdddacc56730e898226722f41384aa467deb57e",
+  "after_sha256": "b7cad5906b9ef808c300b5477bdddacc56730e898226722f41384aa467deb57e",
+  "changed": false,
+  "semantic_ast_equal": true
+}

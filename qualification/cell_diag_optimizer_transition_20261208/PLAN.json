@@ -1,0 +1,124 @@
+{
+  "schema": "hepta.optimizer-transition.plan.v1",
+  "status": "FROZEN before first Model import/construction and campaign",
+  "base_commit": "eb22bd412a654c31e5037ce669291dec370dff1c",
+  "original_model_sha256": "bbf3ead13ed5eb96cafa64be1a71bf253881ab4497d7133417f5fc4bb4b33a2b",
+  "candidate_model_sha256": "b7cad5906b9ef808c300b5477bdddacc56730e898226722f41384aa467deb57e",
+  "cases": [
+    {
+      "id": "ordinary_transition",
+      "source_fit_calls": 4,
+      "description": "Actual nonzero moments; source old/new fit bitwise; trace-to-single-tail candidate; source zero-gradient no-op control"
+    },
+    {
+      "id": "delayed_feedback_rebase",
+      "source_fit_calls": 2,
+      "description": "Pending old ticket, one actual intervening original fit, stale gradient refused; actual replay-rebase candidate versus original new-target fit; isolated explicit stale algorithm comparison with no prescribed loss ordering"
+    },
+    {
+      "id": "moment_identity",
+      "source_fit_calls": 0,
+      "description": "Same actual source-derived gradient and derivative identity; different controlled moments; opposite by[0] updates checked by independent scalar Adam expression"
+    }
+  ],
+  "learning_rate": 0.003,
+  "ordinary_gradient_cap": 0.25,
+  "gradient_cap": 5.0,
+  "state_tolerance": {
+    "atol": 5e-12,
+    "rtol": 5e-11
+  },
+  "scalar_tolerance": 5e-15,
+  "refusal_cases": [
+    "duplicate_proposal",
+    "wrong_target",
+    "wrong_ticket",
+    "wrong_proposal_commitment",
+    "existing_candidate_path",
+    "boolean_learning_rate",
+    "boolean_steps",
+    "steps_outside_i64_profile",
+    "moment_dtype",
+    "negative_second_moment",
+    "nonfinite_proposal_loss",
+    "late_gradient_at_new_checkpoint",
+    "moments_changed_after_intent",
+    "different_moments_same_derivative_identity"
+  ],
+  "refusal_contract": "Exact expected code, no source Model calls, unchanged p/m/v/steps in all observed parent/control objects; existing candidates remain unmodified. No missing-label zero-loss teaching.",
+  "budget": {
+    "campaigns": 1,
+    "cases": 3,
+    "source_fit_attempts": 6,
+    "source_fit_completed": 6,
+    "source_fit_step_deltas": 4,
+    "candidate_optimizer_tail_calls": 7,
+    "candidate_optimizer_tail_step_deltas": 6,
+    "original_inline_optimizer_step_deltas": 3,
+    "physical_optimizer_steps": 9,
+    "published_research_candidates": 4,
+    "model_constructions_including_cold": 11,
+    "cold_processes": 1,
+    "cold_model_loads": 4,
+    "new_finite_difference_objective_calls": 0,
+    "new_independent_tasks": 0,
+    "external_encoder_calls": 0,
+    "dependency_downloads": 0,
+    "gpu": false,
+    "automatic_retries": false,
+    "source_calls": {
+      "original.__init__": 2,
+      "original.initial_state": 4,
+      "original._step": 7,
+      "original._head": 4,
+      "original._coarsened_loss_and_gradient": 4,
+      "original.forward": 4,
+      "original.loss_and_grads": 4,
+      "original.fit_step": 4,
+      "original.save": 0,
+      "original.load": 0,
+      "candidate.__init__": 9,
+      "candidate.initial_state": 9,
+      "candidate._step": 16,
+      "candidate._head": 8,
+      "candidate._coarsened_loss_and_gradient": 8,
+      "candidate.forward": 4,
+      "candidate.loss_and_grads": 2,
+      "candidate.fit_step": 2,
+      "candidate._apply_gradients": 7,
+      "candidate.save": 4,
+      "candidate.load": 4
+    }
+  },
+  "cold_timeout_s": 30,
+  "timeout_s": 180,
+  "source_call_semantics": "sys.settrace dispatches only exact source code-object ids; local line/opcode tracing is disabled. Every actual Python exception event is retained. returned counts return events with no observed exception in that frame; return_events and returns_after_exception are separate. All planned successful source calls must have zero exception events. Original inline Adam steps and shared-tail steps are summed without double-counting factored fit_step. All BPTT return gradients and helper before/after states are retained.",
+  "negative_comparator_semantics": "Explicit stale update is an isolated declared mathematical algorithm on a deep-copied model, not a production escape route or an implied current-target gradient. Post-update losses are reported; no loss advantage/harm gate.",
+  "optimizer_domain": "New research consumer only: ordinary float64 p/m/v, finite v>=0, Python int non-bool steps within signed i64 checkpoint range, <=4096 parameters, positive finite float controls. Original fit_step behavior and order are mechanically preserved; no new general source validation semantics.",
+  "candidate_semantics": "Create-only research checkpoint plus final record binding complete input/output optimizer states, actual checkpoint SHA, proposal/target/ticket/control identities. Parent object unchanged. One local consumer refuses duplicate use; not cross-process exactly-once or atomic multi-file commit.",
+  "rebase_semantics": "Same existing target evidence/body and recorded observations; fresh new-checkpoint ReplayFromIndependentStart via #8221 boundary. Separate saved preterminal ordinary origin is restored; original old pending/taught stream is not relabelled or mutated.",
+  "preservation": "Stop at first case/gate failure; preserve all attempted states, real before/after p/m/v/steps, partial outputs, method call/exception counters, source gradients, original stderr, cold timeout output and all candidate records. Do not modify thresholds or choose a new seed after execution.",
+  "nonclaims": [
+    "Production PRED parameter owner or artifact admission",
+    "Global custody/signing/anti-rollback",
+    "Gradient truth from caller-supplied digest",
+    "New continuous-learning or agent advantage",
+    "Learning-rule improvement or RSI",
+    "Full-domain optimizer numerical stability",
+    "New independent tasks from reused fixtures"
+  ],
+  "resource_preference": {
+    "provider": "colab",
+    "account": "tomas",
+    "accelerator": "cpu",
+    "installed_numpy_only": true
+  },
+  "frozen_at_utc": "2026-12-08 22:49:30 UTC",
+  "pre_execution_validation": {
+    "model_imports": 0,
+    "model_constructions": 0,
+    "campaigns": 0,
+    "method": "AST/source/fixture inspection only; actual repository formatter ran without Model imports",
+    "actual_formatter_evidence_sha256": "381a1edcb33ad62ada36a0ab07c72acb45694de59fde14e634facff1c4c9f25c"
+  }
+}

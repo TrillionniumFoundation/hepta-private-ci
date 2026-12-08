@@ -280,6 +280,10 @@ class Model:
         loss, grads = self.loss_and_grads(
             x, action, allowed_mask, sample_weights, **kwargs
         )
+        return self._apply_gradients(loss, grads, lr, clip)
+
+    def _apply_gradients(self, loss, grads, lr, clip):
+        """Internal optimizer transition shared with source-bound research callers."""
         if not np.isfinite(loss) or not all(
             np.isfinite(value).all() for value in grads.values()
         ):
