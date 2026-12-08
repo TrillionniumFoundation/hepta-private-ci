@@ -726,6 +726,15 @@ async fn upgrade_preserves_the_last_retained_authbus_time_observation()
 #[tokio::test]
 async fn unsupported_authbus_migration_slot_leaves_its_ledger_untouched()
 -> Result<(), Box<dyn std::error::Error>> {
+    for retired_version in [13, 16] {
+        assert_unsupported_authbus_migration_preserves_ledger(retired_version).await?;
+    }
+    Ok(())
+}
+
+async fn assert_unsupported_authbus_migration_preserves_ledger(
+    retired_version: i64,
+) -> Result<(), Box<dyn std::error::Error>> {
     use sqlx::migrate::Migrate;
 
     let dir = TempDir::new()?;
@@ -748,10 +757,10 @@ async fn unsupported_authbus_migration_slot_leaves_its_ledger_untouched()
         }
         let mut experimental = migrator
             .iter()
-            .find(|migration| migration.version == 16)
+            .find(|migration| migration.description == "authbus time floor")
             .expect("time floor schema")
             .clone();
-        experimental.version = 13;
+        experimental.version = retired_version;
         connection.apply("_sqlx_migrations", &experimental).await?;
     }
     let ledger =
