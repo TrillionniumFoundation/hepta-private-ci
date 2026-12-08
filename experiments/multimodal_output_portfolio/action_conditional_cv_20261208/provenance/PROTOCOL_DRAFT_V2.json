@@ -1,0 +1,172 @@
+{
+  "SELECTION": {
+    "candidates": 49,
+    "choices": 100,
+    "draws": 2,
+    "execution_budget": 190,
+    "models": 20,
+    "namespace": "hepta-action-conditional-cv-20261208-456586-v1/selection",
+    "requests": 15680,
+    "selection": "min service moment among affordable candidates, fixed-index tie break",
+    "sources": 8
+  },
+  "TEST": {
+    "budgets": [
+      65,
+      90,
+      115,
+      140,
+      190
+    ],
+    "draws": 4,
+    "models": 20,
+    "namespace": "hepta-action-conditional-cv-20261208-456586-v1/test",
+    "policies": [
+      "dynamic",
+      "greedy",
+      "train_selected_fixed",
+      "stop0"
+    ],
+    "requests": 25600,
+    "requires_complete_frozen_selection": true,
+    "sources": 16
+  },
+  "TRAIN": {
+    "batch_size": 5,
+    "budgets": [
+      65,
+      90,
+      115,
+      140,
+      190
+    ],
+    "horizon": 3,
+    "namespace": "closure-v3-sampled-training-20261207-train",
+    "requests": 2560,
+    "runs": 16,
+    "same_ancestor_replicate_owned_streams_across_arms": true,
+    "updates_per_run": 32
+  },
+  "actor_score_coefficient": {
+    "F_raw": "canonical_text_RB_risk + 0.05*pre_emission_anchor",
+    "F_used": "F_raw - baseline",
+    "Q_raw": "baseline + q_psi(features,baseline)",
+    "baseline": "frozen prior canonical-risk history only",
+    "c_used": "q_psi.detach()"
+  },
+  "ancestor_manifest_sha256": "8c9886d38db879fe86a6904e1c19ba19f5ed604d5db89231ef9adf4d5277c9e0",
+  "arms": {
+    "joint_media_cv_action0_anchor": 0.0,
+    "joint_media_cv_action1_anchor": 1.0
+  },
+  "bootstrap": {
+    "clusters": "16 sources shared over all models/arms/policies/metrics",
+    "multiplicity_adjusted": false,
+    "replicates": 2000,
+    "seed": 202612080903,
+    "training_seed_coverage": false
+  },
+  "checkpoint": "model+modelAdam+critic+criticAdam+criticprogress+baseline+RNG+source/runtime/run/prefix; safe strict restore",
+  "correction": "mean_episodes(sum_actual_stochastic_nodes(lambda*(delta-delta.detach()))); delta=sum_legal(p*c)-c[A]*logp[A]",
+  "critic": {
+    "actor_feature_width": 12120,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "clip_norm": 5.0,
+    "empty_node_batch": "no critic optimizer step",
+    "eps": 1e-08,
+    "init": "explicit zeros no RNG",
+    "input_width_with_old_baseline": 12121,
+    "label": "F_used",
+    "lr": 0.001,
+    "optimizer": "Adam",
+    "outputs": 7,
+    "parameters": 84854,
+    "trained_in_both_arms": true,
+    "transform": "tanh(input)/sqrt(12121)",
+    "updates": "one MSE step on detached actual current-batch nodes after model step, usable next batch only",
+    "weight_decay": 0.0
+  },
+  "execution_failure": "retain full declared population, original attempt, partial state and complete bytes; no success filtering or replacement seeds",
+  "formal_total_requests": 43840,
+  "greedy_comparisons": "descriptive",
+  "historical_registry_for_wiring_only_sha256": "1e7e4a0dfaf341d1af66158d55c75f27d997b98ef2985e5b2a64dd4d45edffc8",
+  "inherited_source_files_unchanged": 111,
+  "inherited_source_sha256": "d78d883473beba7f40c20aaf62cef3aadf545094df0f68c4d4344a3a9cac4f09",
+  "initial_parameter_sha256": {
+    "hepta-17-32": "c6bdc0649541a2062f41470b7dc2501015db09d9390ebd3faf223fd96fd88966",
+    "hepta-29-32": "26aa7c3ca709a6bebc05c46c34d2707260b19becb4313336e1916d4a287498aa",
+    "ordinary-17-32": "2b37b628b6bf9babc57ce66b800160b388ca35b5e76d40eea54b9137166c1dd2",
+    "ordinary-29-32": "c9142d35076848a7f9bc08960175bc950f034246d3a180844469557950346110"
+  },
+  "logmass_kernel_sha256": "2c66c672ca9713374d89b55c4035adb8fc5a465038c7ea14cc427a02be99fbc6",
+  "media_cv_coefficient": 1.0,
+  "metric": "one CE from the uniform pooled-budget exponential moment; secondary net_with_audit_close",
+  "model_optimizers": {
+    "actor_lr": 0.001,
+    "generator_lr": 1e-05,
+    "group_clip_norm": 5.0,
+    "objective_groups": "one common scalar",
+    "original_model_critics": "frozen"
+  },
+  "namespace": "hepta-action-conditional-cv-20261208-456586-v1",
+  "old_numeric_qualification_is_new_neural_qualification": false,
+  "physical_gradient_or_global_optimality_or_test_advantage_claimed": false,
+  "policy": "uncoalesced original seven-action law with logical_zero clocks; physical costs retained",
+  "primary_comparisons": "8 matched action1-minus-action0 dynamic service CE; each model dynamic-minus-own-selected-fixed and STOP",
+  "prior_logmass_numerical_qualification_sha256": "f97bad74f1bcffe3b518bc03fe548b61e6d7c35e8d0ad51e8fda93a189759531",
+  "qualification": {
+    "action_coefficient_schedule": [
+      0.0,
+      1.0
+    ],
+    "actual_media_files": 256,
+    "actual_requests": 64,
+    "actual_training_requests": 40,
+    "all_named_gradient_forms_retained": true,
+    "contexts": [
+      {
+        "budget": 115,
+        "horizon": 3,
+        "name": "budget115_horizon3",
+        "source_id": 0
+      },
+      {
+        "budget": 190,
+        "horizon": 3,
+        "name": "budget190_horizon3",
+        "source_id": 1
+      }
+    ],
+    "episode_parity_requests": 24,
+    "finite_action_coefficients": [
+      0.5,
+      0.9,
+      1.3,
+      1.7,
+      2.1,
+      1.9,
+      0.7
+    ],
+    "finite_action_gradient_groups": 24,
+    "formal_endpoint": false,
+    "gradient_tolerance": {
+      "absolute": 2e-11,
+      "relative": 2e-10
+    },
+    "historical_endpoints_only_for_wiring": true,
+    "models": 12,
+    "negative_controls": "record all theoretical/observed discrepancies and resolution coverage; never reseed",
+    "probe_critic": "fixed analytic nonzero parameters only for finite-law diagnostics; no outcome fitting",
+    "raw_gradient_parameter_upper_bound_bytes": 938948160,
+    "runs": 4,
+    "updates_per_run": 2
+  },
+  "qualified_logmass_source_sha256": "2b2be7278596974e8090f06f597634310d0b5b230c1476bb687127aca56a5b0a",
+  "runtime": "same newly qualified full runtime for both arms, initial models and all evaluation; old ROG results are external history only",
+  "schema": "hepta.action-conditional-cv-paired-training-plan.v1",
+  "target": "same_delivered_service_entropic_moment_plus_0.05_complete_anchor",
+  "zero_head_and_zero_coefficient": "return exact original reference loss graph at every historical baseline"
+}

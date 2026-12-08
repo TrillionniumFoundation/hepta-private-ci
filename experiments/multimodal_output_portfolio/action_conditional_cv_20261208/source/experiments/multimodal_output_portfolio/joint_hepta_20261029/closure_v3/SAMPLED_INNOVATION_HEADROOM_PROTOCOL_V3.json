@@ -1,0 +1,360 @@
+{
+  "CAL_noise_pairing": "same_ancestor_source_prefix_future_named_seeds_as_branch_panel;_STOP0_leaves_both_core_streams_unused",
+  "TRAIN_STATIC_noise_pairing": "first_content_seed_and_continuation_emission_seeds_derive_separately_from_role_source_ancestor_draw;_no_schedule_dependency",
+  "all_ancestors_retained": true,
+  "ancestor_file_sha256": {
+    "hepta-17-32": "61e71dc1f4923a6a8941592a769b857bbd2396d607c19e2f006fe3af4ea4076c",
+    "hepta-29-32": "9cb8143bce026ef0fc56cd7d5b2a1c1ab2591bf132de5aa12cf37622f885af78",
+    "ordinary-17-32": "7be4502a00063321358734340b85fafd87ca2e13df2eaba5341e362f0c2ab98f",
+    "ordinary-29-32": "338c09aab1fa35370936aac53c93868ae86f6c8d0d69e3fe23d666ff89a522ac"
+  },
+  "bootstrap_replicates": 2000,
+  "bootstrap_unit": "source; retain all ancestor/prefix/future/choice rows in one paired resample",
+  "budget_service_credits": 140,
+  "conditional_branch_parent_plan_sha256": "91c63ec4eb196606740bfa31f19bad1c19cce07c51a24a204a08c5d99ded10af",
+  "conditional_suffixes": [
+    [
+      "stop"
+    ],
+    [
+      "image",
+      "stop"
+    ],
+    [
+      "audio",
+      "stop"
+    ],
+    [
+      "video",
+      "stop"
+    ],
+    [
+      "text",
+      "stop"
+    ]
+  ],
+  "confidence_intervals": "nominal_conditional_source_bootstrap; physical_cross_request_coverage_not_certified",
+  "confirmation": false,
+  "data_namespace_suffix": {
+    "CAL_BRANCH": "cal",
+    "CAL_GLOBAL": "cal",
+    "TRAIN": "train",
+    "TRAIN_STATIC": "train_static"
+  },
+  "deployed_public_query_cost_measured": false,
+  "failed_requests_retained": true,
+  "fixed_prefix": [
+    "shared"
+  ],
+  "freeze_before_CAL": [
+    "complete_source_manifest",
+    "public_feature_layout",
+    "all_ridge_weights_and_TRAIN_normalizers",
+    "four_global_fixed_choices",
+    "four_conditional_fixed_suffixes",
+    "all_seed_allocations",
+    "block_order"
+  ],
+  "full_invocation_meter": "immediately_before_execute_sampled_no_grad_context_through_return_and_no_grad_exit; service_fee_plus_process_CPU_and_wall",
+  "future_training_stage": "separate_source_and_protocol; fresh_final_DEV; all_four_ancestors; no_CAL_reuse",
+  "gamma": 2.0,
+  "generator_training_steps": 0,
+  "global_CAL_policies": [
+    "stop0",
+    "frozen_strong_fixed"
+  ],
+  "horizon": 2,
+  "multiple_comparison_correction": false,
+  "namespace": "closure-v3-sampled-innovation-headroom-20261207",
+  "no_prior_qualification_return_reinterpreted": true,
+  "order": {
+    "CAL_block_members": "4_ancestors_x_5_branches_plus_2_global_policies;_randomized_within_source_prefix_future_block",
+    "CAL_joint_seed": 9700202,
+    "TRAIN_STATIC_seed": 9700201,
+    "TRAIN_seed": 9700200,
+    "kind": "source_draw_block_interleaved"
+  },
+  "outside_invocation_cost": "data_construction_model_loading_offline_public_Q_fit_prediction_verification_inventory_seals; whole_process_only",
+  "physical_cost_gradient_certified": false,
+  "previous_unexecuted_protocol_sha256": "e291667c20ec7f72a665b8dbef69eb7fbb6b3d5f7bf38b94c650ff8f516c2313",
+  "primary_claim_scope": "public_predictability_of_conditional_branch_effects; actual fullcost global controls provided; no deployed gain claim",
+  "primary_row_return": "full_invocation_return",
+  "privileged_selector": "future_draws_0_1_select_then_2_3_evaluate_and_reverse;_target_aware_diagnostic_only;_not_upper_bound",
+  "public_predictor": {
+    "clipping": false,
+    "dtype": "float64",
+    "head": "five_output_linear_ridge",
+    "hyperparameter_search": false,
+    "intercept_penalized": false,
+    "negative_predictions": "report_count_and_range;_ranking_unchanged;_never_treat_predicted_values_as_a_true_risk_distribution",
+    "normalization": "TRAIN_only_coordinate_population_mean_std;_zero_std_to_one",
+    "objective": "mean_over_prefix_rows_sum_over_5_suffixes_squared_error_plus_ridge_weight_norm_squared",
+    "ridge": 0.001,
+    "source_cross_validation": {
+      "all_prefixes_futures_and_suffixes_of_source_same_fold": true,
+      "assignment": "source_id_mod_4_as_grouping_metadata_only",
+      "final_fit": "all_TRAIN_before_CAL",
+      "folds": 4,
+      "hyperparameter_selection": false,
+      "normalizer_fit_within_each_fold": true
+    },
+    "target": "mean_over_four_future_draws_of_exp_minus2_full_invocation_return",
+    "views": [
+      "innovation",
+      "input_history"
+    ]
+  },
+  "public_predictor_CAL_choices_depend_on_private_observer": false,
+  "qualification_final_seal_sha256": "80bc87d06affcec43a77750ad917c22b669c6a528093983602284dcdcdb171cf",
+  "qualification_source_sha256": "68959213af85084045f1ff0c3d23732bc50e6eda4152d6a94770a82f95d5f9bb",
+  "raw_noise_future_state_and_targets_are_features": false,
+  "resource_observation": "logical_zero",
+  "revision": 3,
+  "roles": {
+    "CAL_BRANCH": {
+      "choices": 5,
+      "episodes": 5120,
+      "future_draws": 4,
+      "models": 4,
+      "prefix_draws": 4,
+      "sources": 16
+    },
+    "CAL_GLOBAL": {
+      "choices": 2,
+      "episodes": 2048,
+      "future_draws": 4,
+      "models": 4,
+      "prefix_draws": 4,
+      "sources": 16
+    },
+    "TRAIN": {
+      "choices": 5,
+      "episodes": 10240,
+      "future_draws": 4,
+      "models": 4,
+      "prefix_draws": 4,
+      "sources": 32
+    },
+    "TRAIN_STATIC": {
+      "choices": 41,
+      "draws": 4,
+      "episodes": 20992,
+      "models": 4,
+      "sources": 32
+    }
+  },
+  "schema": "hepta.sampled-innovation.headroom-global-controls.protocol.v3",
+  "secondary_returns": [
+    "net_with_audit_close",
+    "net_return",
+    "service_only_return",
+    "observed_utility"
+  ],
+  "semantic_qualification": false,
+  "source_id_namespace_and_draw_index_are_features": false,
+  "static_choice_rule": "minimum_mean_exp_minus2_full_invocation_return_on_TRAIN_STATIC;_canonical_order_tie_break",
+  "static_schedules": [
+    [
+      "stop"
+    ],
+    [
+      "shared",
+      "stop"
+    ],
+    [
+      "image",
+      "stop"
+    ],
+    [
+      "audio",
+      "stop"
+    ],
+    [
+      "video",
+      "stop"
+    ],
+    [
+      "text",
+      "stop"
+    ],
+    [
+      "verify",
+      "stop"
+    ],
+    [
+      "shared",
+      "image",
+      "stop"
+    ],
+    [
+      "shared",
+      "audio",
+      "stop"
+    ],
+    [
+      "shared",
+      "video",
+      "stop"
+    ],
+    [
+      "shared",
+      "text",
+      "stop"
+    ],
+    [
+      "shared",
+      "verify",
+      "stop"
+    ],
+    [
+      "image",
+      "shared",
+      "stop"
+    ],
+    [
+      "image",
+      "image",
+      "stop"
+    ],
+    [
+      "image",
+      "audio",
+      "stop"
+    ],
+    [
+      "image",
+      "video",
+      "stop"
+    ],
+    [
+      "image",
+      "text",
+      "stop"
+    ],
+    [
+      "image",
+      "verify",
+      "stop"
+    ],
+    [
+      "audio",
+      "shared",
+      "stop"
+    ],
+    [
+      "audio",
+      "image",
+      "stop"
+    ],
+    [
+      "audio",
+      "audio",
+      "stop"
+    ],
+    [
+      "audio",
+      "video",
+      "stop"
+    ],
+    [
+      "audio",
+      "text",
+      "stop"
+    ],
+    [
+      "audio",
+      "verify",
+      "stop"
+    ],
+    [
+      "video",
+      "shared",
+      "stop"
+    ],
+    [
+      "video",
+      "image",
+      "stop"
+    ],
+    [
+      "video",
+      "audio",
+      "stop"
+    ],
+    [
+      "video",
+      "video",
+      "stop"
+    ],
+    [
+      "video",
+      "text",
+      "stop"
+    ],
+    [
+      "video",
+      "verify",
+      "stop"
+    ],
+    [
+      "text",
+      "shared",
+      "stop"
+    ],
+    [
+      "text",
+      "image",
+      "stop"
+    ],
+    [
+      "text",
+      "audio",
+      "stop"
+    ],
+    [
+      "text",
+      "video",
+      "stop"
+    ],
+    [
+      "text",
+      "text",
+      "stop"
+    ],
+    [
+      "text",
+      "verify",
+      "stop"
+    ],
+    [
+      "verify",
+      "shared",
+      "stop"
+    ],
+    [
+      "verify",
+      "image",
+      "stop"
+    ],
+    [
+      "verify",
+      "audio",
+      "stop"
+    ],
+    [
+      "verify",
+      "video",
+      "stop"
+    ],
+    [
+      "verify",
+      "text",
+      "stop"
+    ]
+  ],
+  "status": "specified_before_formal_data;_new_source_qualification_pending",
+  "strong_fixed_definition": "all_legal_open_loop_action_sequences_of_length_0_to_2_under_B140;_no_prefix_requirement",
+  "successful_media_files_upper_bound": 153600,
+  "total_episodes": 38400,
+  "whole_process_cost_includes_offline_fit_verify_seal": true
+}

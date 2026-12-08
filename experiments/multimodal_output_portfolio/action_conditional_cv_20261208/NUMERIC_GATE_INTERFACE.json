@@ -1,0 +1,56 @@
+{
+  "actual_environment_fields_compared": 18,
+  "actual_neural_requests": 0,
+  "all_cases": {
+    "autograd_calls": 114,
+    "expected_rejections": 32,
+    "kernel_api_attempts": 89,
+    "returned_gradient_tensor_arrays": 684,
+    "successful_forward_returns": 57
+  },
+  "argv": [
+    "--source-manifest",
+    "<numeric_source>/LOGMASS_SOURCE_MANIFEST.json",
+    "--source-sha256",
+    "2b2be7278596974e8090f06f597634310d0b5b230c1476bb687127aca56a5b0a",
+    "--inputs",
+    "<numeric_inputs>",
+    "--protocol",
+    "<KERNEL_PROTOCOL.json>",
+    "--output",
+    "<new_owned_output>"
+  ],
+  "complete_raw_archive_retention_required": true,
+  "entry_module": "experiments.multimodal_output_portfolio.joint_hepta_20261029.qualify_logmass_kernel_v1",
+  "expected_ordered_call_bindings": "bacf01ebafc61955fee930542a3c7f1721aa25c639be2bcd459c394b5333531c",
+  "expected_population": "b64e641458fac943906650bfb864cef3d11228a405dfcd02aff07d70ae408541",
+  "expected_protocol": "a451bf5bb9d6342dca6858f26f12160e9a588dd0fbeb254c0f04fdb1dc70e2c6",
+  "inputs": {
+    "KERNEL_PROTOCOL.json": {
+      "bytes": 2302,
+      "sha256": "bbbd2a25db5da3453af4964561ee17de1aa738d7f0c75f0ebb180e85a6d711cd"
+    },
+    "hepta_logmass_source_v1.tar.xz": {
+      "bytes": 187316,
+      "sha256": "c0f6e6c1f7ffba65799630d68221a3abf815f025ce5b7dd9fcec6f5e3995b723"
+    },
+    "inputs/HIGH_PRECISION_REFERENCE.json": {
+      "bytes": 162812,
+      "sha256": "8e4f65fd31236508d4772d2e274e0e44dc4edf2fcb42eaecf1a16ca67bf3edb3"
+    },
+    "inputs/TERMS-004-EXCEPTION.json": {
+      "bytes": 50195,
+      "sha256": "a889000bfbb1088a014bb6ca258dc442a4e041e280e2f2874df3065cf50e67e4"
+    },
+    "source_v1/LOGMASS_SOURCE_MANIFEST.json": {
+      "bytes": 10626,
+      "sha256": "2b2be7278596974e8090f06f597634310d0b5b230c1476bb687127aca56a5b0a"
+    }
+  },
+  "kernel": "2c66c672ca9713374d89b55c4035adb8fc5a465038c7ea14cc427a02be99fbc6",
+  "qualified_result_pin": "actual RESULTS.json SHA required as --numeric-qualification-sha256; never automatically f97",
+  "schema": "hepta.action-cv-explicit-numeric-gate-interface.v1",
+  "source": "2b2be7278596974e8090f06f597634310d0b5b230c1476bb687127aca56a5b0a",
+  "source_or_qualification_execution_performed_by_this_document": false,
+  "subsequent_action_qualification_requests": 64
+}

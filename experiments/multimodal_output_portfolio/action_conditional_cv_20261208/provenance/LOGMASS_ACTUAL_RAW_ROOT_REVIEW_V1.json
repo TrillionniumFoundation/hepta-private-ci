@@ -1,0 +1,1200 @@
+{
+  "actual_scientific_environment": {
+    "byteorder": "little",
+    "cpu_capability": "AVX2",
+    "default_device": "cpu",
+    "default_dtype": "torch.float32",
+    "deterministic_algorithms": true,
+    "device": "cpu",
+    "machine": "x86_64",
+    "matmul_precision": "highest",
+    "model_precision": "float64",
+    "numpy": "2.4.6",
+    "pillow": "13.0.0",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "python_implementation": "CPython",
+    "torch": "2.14.1+cpu",
+    "torch_build_sha256": "3c1440a866c0ec1ecdffb9c62da237523c25701ab893521410516ba91173c365",
+    "torch_interop_threads": 1,
+    "torch_threads": 1
+  },
+  "call_reviews": [
+    {
+      "gradient_scalar_components": 384,
+      "index": 0,
+      "maximum_relative_log_mass_error": 4.409637636745054e-11,
+      "maximum_relative_probability_error": 1.2678388819889144e-14,
+      "maximum_relative_score_error": 1.0355402289653509e-13,
+      "maximum_relative_transport_error": 3.6770944006070914e-14,
+      "point_ids": [
+        "captured-00",
+        "captured-01",
+        "captured-02",
+        "captured-03",
+        "captured-04",
+        "captured-05",
+        "captured-06",
+        "captured-07",
+        "captured-08",
+        "captured-09",
+        "captured-10",
+        "captured-11",
+        "captured-12",
+        "captured-13",
+        "captured-14",
+        "captured-15",
+        "captured-16",
+        "captured-17",
+        "captured-18",
+        "captured-19",
+        "captured-20",
+        "captured-21",
+        "captured-22",
+        "captured-23",
+        "captured-24",
+        "captured-25",
+        "captured-26",
+        "captured-27",
+        "captured-28",
+        "captured-29",
+        "captured-30",
+        "captured-31"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 1,
+      "maximum_relative_log_mass_error": 1.200497099151942e-16,
+      "maximum_relative_probability_error": 1.764508298300325e-16,
+      "maximum_relative_score_error": 1.6828142349407928e-16,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "ordinary-00-hit"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "old",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 2,
+      "maximum_relative_log_mass_error": 1.200497099151942e-16,
+      "maximum_relative_probability_error": 1.764508298300325e-16,
+      "maximum_relative_score_error": 1.6828142349407928e-16,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "ordinary-00-hit"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 3,
+      "maximum_relative_log_mass_error": 6.487095467687422e-16,
+      "maximum_relative_probability_error": 1.764508298300325e-16,
+      "maximum_relative_score_error": 4.507679716778023e-16,
+      "maximum_relative_transport_error": 3.9330892320306866e-16,
+      "point_ids": [
+        "ordinary-00-survive"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "old",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 4,
+      "maximum_relative_log_mass_error": 6.487095467687422e-16,
+      "maximum_relative_probability_error": 1.764508298300325e-16,
+      "maximum_relative_score_error": 4.507679716778023e-16,
+      "maximum_relative_transport_error": 3.9330892320306866e-16,
+      "point_ids": [
+        "ordinary-00-survive"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 5,
+      "maximum_relative_log_mass_error": 4.4068319799963675e-16,
+      "maximum_relative_probability_error": 4.985227287033801e-16,
+      "maximum_relative_score_error": 1.59200404360159e-16,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "ordinary-01-hit"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "old",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 6,
+      "maximum_relative_log_mass_error": 4.4068319799963675e-16,
+      "maximum_relative_probability_error": 4.985227287033801e-16,
+      "maximum_relative_score_error": 1.59200404360159e-16,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "ordinary-01-hit"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 7,
+      "maximum_relative_log_mass_error": 2.956813798672974e-16,
+      "maximum_relative_probability_error": 4.985227287033801e-16,
+      "maximum_relative_score_error": 7.952218119894843e-16,
+      "maximum_relative_transport_error": 1.5161513323877173e-14,
+      "point_ids": [
+        "ordinary-01-survive"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "old",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 8,
+      "maximum_relative_log_mass_error": 2.956813798672974e-16,
+      "maximum_relative_probability_error": 4.985227287033801e-16,
+      "maximum_relative_score_error": 7.952218119894843e-16,
+      "maximum_relative_transport_error": 1.5161513323877173e-14,
+      "point_ids": [
+        "ordinary-01-survive"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 9,
+      "maximum_relative_log_mass_error": 0.0,
+      "maximum_relative_probability_error": 1.3755441387870912e-16,
+      "maximum_relative_score_error": 6.040496059548254e-16,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "ordinary-02-hit"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "old",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 10,
+      "maximum_relative_log_mass_error": 0.0,
+      "maximum_relative_probability_error": 1.3755441387870912e-16,
+      "maximum_relative_score_error": 6.040496059548254e-16,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "ordinary-02-hit"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 11,
+      "maximum_relative_log_mass_error": 0.0,
+      "maximum_relative_probability_error": 1.3755441387870912e-16,
+      "maximum_relative_score_error": 5.973929878593906e-16,
+      "maximum_relative_transport_error": 1.0775577517596316e-14,
+      "point_ids": [
+        "ordinary-02-survive"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "old",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 12,
+      "maximum_relative_log_mass_error": 0.0,
+      "maximum_relative_probability_error": 1.3755441387870912e-16,
+      "maximum_relative_score_error": 5.973929878593906e-16,
+      "maximum_relative_transport_error": 1.0775577517596316e-14,
+      "point_ids": [
+        "ordinary-02-survive"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 13,
+      "maximum_relative_log_mass_error": 0.0,
+      "maximum_relative_probability_error": 1.820701189197655e-16,
+      "maximum_relative_score_error": 6.654089600655638e-16,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "ordinary-03-hit"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "old",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 14,
+      "maximum_relative_log_mass_error": 0.0,
+      "maximum_relative_probability_error": 1.820701189197655e-16,
+      "maximum_relative_score_error": 6.654089600655638e-16,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "ordinary-03-hit"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 15,
+      "maximum_relative_log_mass_error": 5.357346126090554e-16,
+      "maximum_relative_probability_error": 1.820701189197655e-16,
+      "maximum_relative_score_error": 6.273365576856429e-16,
+      "maximum_relative_transport_error": 9.122903624513226e-16,
+      "point_ids": [
+        "ordinary-03-survive"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "old",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 16,
+      "maximum_relative_log_mass_error": 5.357346126090554e-16,
+      "maximum_relative_probability_error": 1.820701189197655e-16,
+      "maximum_relative_score_error": 6.273365576856429e-16,
+      "maximum_relative_transport_error": 9.122903624513226e-16,
+      "point_ids": [
+        "ordinary-03-survive"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 17,
+      "maximum_relative_log_mass_error": 1.5569674215926658e-16,
+      "maximum_relative_probability_error": 2.1774985483437063e-16,
+      "maximum_relative_score_error": 2.0828010796091243e-16,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "ordinary-04-hit"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "old",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 18,
+      "maximum_relative_log_mass_error": 1.5569674215926658e-16,
+      "maximum_relative_probability_error": 2.1774985483437063e-16,
+      "maximum_relative_score_error": 2.0828010796091243e-16,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "ordinary-04-hit"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 19,
+      "maximum_relative_log_mass_error": 3.296309114773048e-16,
+      "maximum_relative_probability_error": 2.1774985483437063e-16,
+      "maximum_relative_score_error": 4.82348113830532e-16,
+      "maximum_relative_transport_error": 1.6107726283092343e-15,
+      "point_ids": [
+        "ordinary-04-survive"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "old",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 20,
+      "maximum_relative_log_mass_error": 3.296309114773048e-16,
+      "maximum_relative_probability_error": 2.1774985483437063e-16,
+      "maximum_relative_score_error": 4.82348113830532e-16,
+      "maximum_relative_transport_error": 1.6107726283092343e-15,
+      "point_ids": [
+        "ordinary-04-survive"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 21,
+      "maximum_relative_log_mass_error": 0.0,
+      "maximum_relative_probability_error": 0.0,
+      "maximum_relative_score_error": 1.5456303955293023e-16,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "ordinary-05-hit"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "old",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 22,
+      "maximum_relative_log_mass_error": 0.0,
+      "maximum_relative_probability_error": 0.0,
+      "maximum_relative_score_error": 1.5456303955293023e-16,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "ordinary-05-hit"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 23,
+      "maximum_relative_log_mass_error": 0.0,
+      "maximum_relative_probability_error": 0.0,
+      "maximum_relative_score_error": 1.8723323288043768e-16,
+      "maximum_relative_transport_error": 6.842849426450473e-16,
+      "point_ids": [
+        "ordinary-05-survive"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "old",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 24,
+      "maximum_relative_log_mass_error": 0.0,
+      "maximum_relative_probability_error": 0.0,
+      "maximum_relative_score_error": 1.8723323288043768e-16,
+      "maximum_relative_transport_error": 6.842849426450473e-16,
+      "point_ids": [
+        "ordinary-05-survive"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 25,
+      "maximum_relative_log_mass_error": 2.817113045945029e-15,
+      "maximum_relative_probability_error": 1.0235587344147347e-15,
+      "maximum_relative_score_error": 4.0691459596056225e-16,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "ordinary-06-hit"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "old",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 26,
+      "maximum_relative_log_mass_error": 2.817113045945029e-15,
+      "maximum_relative_probability_error": 1.0235587344147347e-15,
+      "maximum_relative_score_error": 4.0691459596056225e-16,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "ordinary-06-hit"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 27,
+      "maximum_relative_log_mass_error": 3.9364254112608667e-16,
+      "maximum_relative_probability_error": 1.0235587344147347e-15,
+      "maximum_relative_score_error": 1.155511146187733e-15,
+      "maximum_relative_transport_error": 7.68199598555146e-13,
+      "point_ids": [
+        "ordinary-06-survive"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "old",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 28,
+      "maximum_relative_log_mass_error": 3.9364254112608667e-16,
+      "maximum_relative_probability_error": 1.0235587344147347e-15,
+      "maximum_relative_score_error": 1.155511146187733e-15,
+      "maximum_relative_transport_error": 7.68199598555146e-13,
+      "point_ids": [
+        "ordinary-06-survive"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 29,
+      "maximum_relative_log_mass_error": 1.1920030707757493e-16,
+      "maximum_relative_probability_error": 1.491024144372452e-16,
+      "maximum_relative_score_error": 3.9152116858520775e-15,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "ordinary-07-hit"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "old",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 30,
+      "maximum_relative_log_mass_error": 1.1920030707757493e-16,
+      "maximum_relative_probability_error": 1.491024144372452e-16,
+      "maximum_relative_score_error": 3.9152116858520775e-15,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "ordinary-07-hit"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 31,
+      "maximum_relative_log_mass_error": 2.2473024566014514e-16,
+      "maximum_relative_probability_error": 1.491024144372452e-16,
+      "maximum_relative_score_error": 3.676821345697428e-15,
+      "maximum_relative_transport_error": 4.648645706558065e-15,
+      "point_ids": [
+        "ordinary-07-survive"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "old",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 32,
+      "maximum_relative_log_mass_error": 2.2473024566014514e-16,
+      "maximum_relative_probability_error": 1.491024144372452e-16,
+      "maximum_relative_score_error": 3.676821345697428e-15,
+      "maximum_relative_transport_error": 4.648645706558065e-15,
+      "point_ids": [
+        "ordinary-07-survive"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "index": 33,
+      "point_ids": [
+        "rare-a10-v-1-hit"
+      ],
+      "role": "old",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 34,
+      "maximum_relative_log_mass_error": 0.0,
+      "maximum_relative_probability_error": 1.2700429470352042e-15,
+      "maximum_relative_score_error": 4.367787468852011e-15,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "rare-a10-v-1-hit"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "index": 35,
+      "point_ids": [
+        "rare-a10-v-1-survive"
+      ],
+      "role": "old",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 36,
+      "maximum_relative_log_mass_error": 2.1167382450586736e-15,
+      "maximum_relative_probability_error": 1.2700429470352042e-15,
+      "maximum_relative_score_error": 5.551715031748454e-15,
+      "maximum_relative_transport_error": 6.081498855590904e-16,
+      "point_ids": [
+        "rare-a10-v-1-survive"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "index": 37,
+      "point_ids": [
+        "rare-a10-v0-hit"
+      ],
+      "role": "old",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 38,
+      "maximum_relative_log_mass_error": 0.0,
+      "maximum_relative_probability_error": 1.3498391028123763e-15,
+      "maximum_relative_score_error": 7.638334409421077e-15,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "rare-a10-v0-hit"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "index": 39,
+      "point_ids": [
+        "rare-a10-v0-survive"
+      ],
+      "role": "old",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 40,
+      "maximum_relative_log_mass_error": 2.6996782056247526e-15,
+      "maximum_relative_probability_error": 1.3498391028123763e-15,
+      "maximum_relative_score_error": 6.324960367463705e-15,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "rare-a10-v0-survive"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "index": 41,
+      "point_ids": [
+        "rare-a10-v1-hit"
+      ],
+      "role": "old",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 42,
+      "maximum_relative_log_mass_error": 0.0,
+      "maximum_relative_probability_error": 3.2792568056785156e-15,
+      "maximum_relative_score_error": 5.908559590553984e-15,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "rare-a10-v1-hit"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "index": 43,
+      "point_ids": [
+        "rare-a10-v1-survive"
+      ],
+      "role": "old",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 44,
+      "maximum_relative_log_mass_error": 1.990977346304813e-15,
+      "maximum_relative_probability_error": 3.2792568056785156e-15,
+      "maximum_relative_score_error": 9.141557790536343e-15,
+      "maximum_relative_transport_error": 1.0944900109430704e-15,
+      "point_ids": [
+        "rare-a10-v1-survive"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "index": 45,
+      "point_ids": [
+        "rare-a14-v-1-hit"
+      ],
+      "role": "old",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 46,
+      "maximum_relative_log_mass_error": 0.0,
+      "maximum_relative_probability_error": 3.7558641157847875e-15,
+      "maximum_relative_score_error": 2.867767739008395e-14,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "rare-a14-v-1-hit"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "index": 47,
+      "point_ids": [
+        "rare-a14-v-1-survive"
+      ],
+      "role": "old",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 48,
+      "maximum_relative_log_mass_error": 7.511728231569576e-16,
+      "maximum_relative_probability_error": 3.7558641157847875e-15,
+      "maximum_relative_score_error": 3.2392137797192546e-14,
+      "maximum_relative_transport_error": 2.3312075044397e-15,
+      "point_ids": [
+        "rare-a14-v-1-survive"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "index": 49,
+      "point_ids": [
+        "rare-a14-v0-hit"
+      ],
+      "role": "old",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 50,
+      "maximum_relative_log_mass_error": 0.0,
+      "maximum_relative_probability_error": 1.75666503269468e-15,
+      "maximum_relative_score_error": 1.7763568394002505e-15,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "rare-a14-v0-hit"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "index": 51,
+      "point_ids": [
+        "rare-a14-v0-survive"
+      ],
+      "role": "old",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 52,
+      "maximum_relative_log_mass_error": 1.596968211540618e-15,
+      "maximum_relative_probability_error": 1.75666503269468e-15,
+      "maximum_relative_score_error": 3.467702402202485e-15,
+      "maximum_relative_transport_error": 1.206486393160267e-16,
+      "point_ids": [
+        "rare-a14-v0-survive"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "index": 53,
+      "point_ids": [
+        "rare-a14-v1-hit"
+      ],
+      "role": "old",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 54,
+      "maximum_relative_log_mass_error": 0.0,
+      "maximum_relative_probability_error": 1.941659703061899e-15,
+      "maximum_relative_score_error": 1.0376872353706591e-14,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "rare-a14-v1-hit"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "index": 55,
+      "point_ids": [
+        "rare-a14-v1-survive"
+      ],
+      "role": "old",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 56,
+      "maximum_relative_log_mass_error": 7.995069365548996e-16,
+      "maximum_relative_probability_error": 1.941659703061899e-15,
+      "maximum_relative_score_error": 1.222041912102285e-14,
+      "maximum_relative_transport_error": 9.288466353946672e-16,
+      "point_ids": [
+        "rare-a14-v1-survive"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "index": 57,
+      "point_ids": [
+        "rare-a22-v-1-hit"
+      ],
+      "role": "old",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 58,
+      "maximum_relative_log_mass_error": 0.0,
+      "maximum_relative_probability_error": 2.0343597117550256e-14,
+      "maximum_relative_score_error": 2.178356117854052e-14,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "rare-a22-v-1-hit"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "index": 59,
+      "point_ids": [
+        "rare-a22-v-1-survive"
+      ],
+      "role": "old",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 60,
+      "maximum_relative_log_mass_error": 1.4428083062092382e-15,
+      "maximum_relative_probability_error": 2.0343597117550256e-14,
+      "maximum_relative_score_error": 4.216260792434659e-14,
+      "maximum_relative_transport_error": 1.7303706358732606e-15,
+      "point_ids": [
+        "rare-a22-v-1-survive"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "index": 61,
+      "point_ids": [
+        "rare-a22-v0-hit"
+      ],
+      "role": "old",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 62,
+      "maximum_relative_log_mass_error": 0.0,
+      "maximum_relative_probability_error": 2.1011725318017896e-15,
+      "maximum_relative_score_error": 1.7117620452402414e-14,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "rare-a22-v0-hit"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "index": 63,
+      "point_ids": [
+        "rare-a22-v0-survive"
+      ],
+      "role": "old",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 64,
+      "maximum_relative_log_mass_error": 1.0926097165369307e-14,
+      "maximum_relative_probability_error": 2.1011725318017896e-15,
+      "maximum_relative_score_error": 1.9254381018692763e-14,
+      "maximum_relative_transport_error": 2.0263698726431316e-16,
+      "point_ids": [
+        "rare-a22-v0-survive"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "index": 65,
+      "point_ids": [
+        "rare-a22-v1-hit"
+      ],
+      "role": "old",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 66,
+      "maximum_relative_log_mass_error": 0.0,
+      "maximum_relative_probability_error": 8.905116556809501e-15,
+      "maximum_relative_score_error": 1.8774965260493386e-14,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "rare-a22-v1-hit"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "index": 67,
+      "point_ids": [
+        "rare-a22-v1-survive"
+      ],
+      "role": "old",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 68,
+      "maximum_relative_log_mass_error": 1.449670137155035e-15,
+      "maximum_relative_probability_error": 8.905116556809501e-15,
+      "maximum_relative_score_error": 9.780899127625026e-15,
+      "maximum_relative_transport_error": 6.276340964698019e-16,
+      "point_ids": [
+        "rare-a22-v1-survive"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "index": 69,
+      "point_ids": [
+        "rare-a36-v-1-hit"
+      ],
+      "role": "old",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 70,
+      "maximum_relative_log_mass_error": 0.0,
+      "maximum_relative_probability_error": 3.8173330263151436e-14,
+      "maximum_relative_score_error": 5.684578251641163e-14,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "rare-a36-v-1-hit"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "index": 71,
+      "point_ids": [
+        "rare-a36-v-1-survive"
+      ],
+      "role": "old",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 72,
+      "maximum_relative_log_mass_error": 5.382552172798344e-14,
+      "maximum_relative_probability_error": 3.8173330263151436e-14,
+      "maximum_relative_score_error": 1.850462400510027e-14,
+      "maximum_relative_transport_error": 1.2931088988354804e-16,
+      "point_ids": [
+        "rare-a36-v-1-survive"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "index": 73,
+      "point_ids": [
+        "rare-a36-v0-hit"
+      ],
+      "role": "old",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 74,
+      "maximum_relative_log_mass_error": 1.74417121087695e-16,
+      "maximum_relative_probability_error": 6.725992600245441e-14,
+      "maximum_relative_score_error": 9.197580968450186e-14,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "rare-a36-v0-hit"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "index": 75,
+      "point_ids": [
+        "rare-a36-v0-survive"
+      ],
+      "role": "old",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 76,
+      "maximum_relative_log_mass_error": 1.0039008063635978e-13,
+      "maximum_relative_probability_error": 6.725992600245441e-14,
+      "maximum_relative_score_error": 1.5917706479278666e-13,
+      "maximum_relative_transport_error": 1.6853919432719069e-16,
+      "point_ids": [
+        "rare-a36-v0-survive"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "index": 77,
+      "point_ids": [
+        "rare-a36-v1-hit"
+      ],
+      "role": "old",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 78,
+      "maximum_relative_log_mass_error": 1.8446393005099254e-16,
+      "maximum_relative_probability_error": 1.2656523452766292e-14,
+      "maximum_relative_score_error": 1.5144045208306196e-13,
+      "maximum_relative_transport_error": 0.0,
+      "point_ids": [
+        "rare-a36-v1-hit"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "index": 79,
+      "point_ids": [
+        "rare-a36-v1-survive"
+      ],
+      "role": "old",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "gradient_scalar_components": 12,
+      "index": 80,
+      "maximum_relative_log_mass_error": 5.996488781504806e-14,
+      "maximum_relative_probability_error": 1.2656523452766292e-14,
+      "maximum_relative_score_error": 1.641308671213217e-13,
+      "maximum_relative_transport_error": 4.474950854351989e-15,
+      "point_ids": [
+        "rare-a36-v1-survive"
+      ],
+      "returned_gradient_arrays": 12,
+      "role": "new",
+      "status": "raw_numerical_witness_passed"
+    },
+    {
+      "index": 81,
+      "point_ids": [
+        "reject-underflowed-F"
+      ],
+      "role": "new",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "index": 82,
+      "point_ids": [
+        "reject-high-hit-saturation"
+      ],
+      "role": "new",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "index": 83,
+      "point_ids": [
+        "reject-x-at-barrier"
+      ],
+      "role": "new",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "index": 84,
+      "point_ids": [
+        "reject-zero-sigma"
+      ],
+      "role": "new",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "index": 85,
+      "point_ids": [
+        "reject-zero-duration"
+      ],
+      "role": "new",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "index": 86,
+      "point_ids": [
+        "reject-rare-near-barrier-helper"
+      ],
+      "role": "new",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "index": 87,
+      "point_ids": [
+        "reject-lower-survivor-tail"
+      ],
+      "role": "new",
+      "status": "expected_rejection_verified"
+    },
+    {
+      "index": 88,
+      "point_ids": [
+        "reject-upper-survivor-tail"
+      ],
+      "role": "new",
+      "status": "expected_rejection_verified"
+    }
+  ],
+  "candidate_or_original_qualifier_imported": false,
+  "expected_rejections_verified": 32,
+  "gradient_tensor_arrays": 684,
+  "neural_model_calls": 0,
+  "new_autograd_calls": 0,
+  "new_kernel_calls": 0,
+  "no_cross_runtime_execution_equivalence_claim": true,
+  "no_full_tail_or_roundoff_certificate": true,
+  "not_temporal_training_qualification": true,
+  "optimizer_updates": 0,
+  "ordinary_byte_parity": [
+    {
+      "all_21_arrays_exactly_equal": true,
+      "point_id": "ordinary-00-hit"
+    },
+    {
+      "all_21_arrays_exactly_equal": true,
+      "point_id": "ordinary-00-survive"
+    },
+    {
+      "all_21_arrays_exactly_equal": true,
+      "point_id": "ordinary-01-hit"
+    },
+    {
+      "all_21_arrays_exactly_equal": true,
+      "point_id": "ordinary-01-survive"
+    },
+    {
+      "all_21_arrays_exactly_equal": true,
+      "point_id": "ordinary-02-hit"
+    },
+    {
+      "all_21_arrays_exactly_equal": true,
+      "point_id": "ordinary-02-survive"
+    },
+    {
+      "all_21_arrays_exactly_equal": true,
+      "point_id": "ordinary-03-hit"
+    },
+    {
+      "all_21_arrays_exactly_equal": true,
+      "point_id": "ordinary-03-survive"
+    },
+    {
+      "all_21_arrays_exactly_equal": true,
+      "point_id": "ordinary-04-hit"
+    },
+    {
+      "all_21_arrays_exactly_equal": true,
+      "point_id": "ordinary-04-survive"
+    },
+    {
+      "all_21_arrays_exactly_equal": true,
+      "point_id": "ordinary-05-hit"
+    },
+    {
+      "all_21_arrays_exactly_equal": true,
+      "point_id": "ordinary-05-survive"
+    },
+    {
+      "all_21_arrays_exactly_equal": true,
+      "point_id": "ordinary-06-hit"
+    },
+    {
+      "all_21_arrays_exactly_equal": true,
+      "point_id": "ordinary-06-survive"
+    },
+    {
+      "all_21_arrays_exactly_equal": true,
+      "point_id": "ordinary-07-hit"
+    },
+    {
+      "all_21_arrays_exactly_equal": true,
+      "point_id": "ordinary-07-survive"
+    }
+  ],
+  "original_retention_receipt_sha256": "d03bef5d0ab15fe8a3896e492e878dde6e8bcc7686abcdeb986a79de1e2964d9",
+  "original_scientific_result_sha256": "f97bad74f1bcffe3b518bc03fe548b61e6d7c35e8d0ad51e8fda93a189759531",
+  "random_draws": 0,
+  "raw_packets_read": 228,
+  "reader_global_rng_unchanged": true,
+  "reference_sha256": "8e4f65fd31236508d4772d2e274e0e44dc4edf2fcb42eaecf1a16ca67bf3edb3",
+  "reviewer_python": "3.12.3",
+  "reviewer_torch": "2.10.0+cpu",
+  "scalar_gradient_components": 1056,
+  "schema": "hepta.actual-logmass-raw-independent-root-review.v1",
+  "source_manifest_sha256": "2b2be7278596974e8090f06f597634310d0b5b230c1476bb687127aca56a5b0a",
+  "status": "all_original_raw_numerical_witnesses_passed",
+  "tensor_deserialization_only": true,
+  "verifier_sha256": "a198b57cd85b94c5d55a23bf9659141cb45d365ed5ef8151065d82d6a2c41e18",
+  "wall_seconds": 0.17470181203680113
+}
