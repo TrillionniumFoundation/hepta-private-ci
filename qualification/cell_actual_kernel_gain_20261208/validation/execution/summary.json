@@ -1,0 +1,76 @@
+{
+  "schema": "hepta.actual-kernel-once-execution.v1",
+  "runner_sha256": "120ae899fafcf3a1ff0cba66484cf485f31a2c67697f9a088fb3fdd588c3e4e2",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "numpy": "2.3.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "commands": [
+    {
+      "name": "tests",
+      "args": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "test_gain",
+        "-v"
+      ],
+      "cwd": "/hepta-audit-recovery/kernel-stability",
+      "started_at_utc": "2026-12-08T17:48:53.570359+00:00",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.26676258200313896,
+      "child_user_cpu_seconds": 1.08409,
+      "child_system_cpu_seconds": 0.114644,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "ee54eb47c8c59d552e309a30103bdfbb65c0f203cffc3fd5bfecd4a69cfcdcb3"
+    },
+    {
+      "name": "campaign",
+      "args": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "experiment.py",
+        "--output",
+        "/hepta-audit-recovery/kernel-stability/results"
+      ],
+      "cwd": "/hepta-audit-recovery/kernel-stability",
+      "started_at_utc": "2026-12-08T17:48:53.837261+00:00",
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.18615021000005072,
+      "child_user_cpu_seconds": 1.0720100000000001,
+      "child_system_cpu_seconds": 0.019414999999999988,
+      "stdout_sha256": "1e96fd993b75ee83c4cc7a1bfd0e4ce34b36d76cbb9a44f483983e7369159ecf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "training_steps": 0,
+  "external_model_calls": 0,
+  "cloud_allocations": 0,
+  "gpu_jobs": 0,
+  "billing_currency": null,
+  "billing_note": "No monetary billing measurement; local CPU only.",
+  "task_started_at_utc": "2026-12-08T17:48:53.570305+00:00",
+  "tests": {
+    "executed": 6,
+    "status_ok": true,
+    "observe_calls_from_executed_test_source": 3,
+    "observe_state_rows_from_executed_test_source": 4,
+    "count_scope": "call-site accounting, not an independent runtime meter"
+  },
+  "campaign": {
+    "status": "COMPLETED",
+    "cases": 5,
+    "execution_counts": {
+      "observe_attempted": 768,
+      "observe_completed": 768,
+      "validated_steps": 768,
+      "models_constructed": 6
+    },
+    "report_sha256": "d0daa7c570874ef88a2df503ee4200b3ddb73f35c478301e7aa8d7e23ff8b2b8"
+  },
+  "executed_source_archive_sha256": "e02435da24bd9252e4a7782840ce21785f33cec18aa3c5248f110ff33e93b4af",
+  "task_finished_at_utc": "2026-12-08T17:48:54.024388+00:00",
+  "all_expected_execution_checks": true
+}

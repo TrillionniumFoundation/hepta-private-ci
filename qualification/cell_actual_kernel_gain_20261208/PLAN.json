@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.actual-kernel-gain-diagnostic.v1",
+  "source_commit": "bd2442cc15755eb5c79178181706693a638e3a9d",
+  "source_path": "scripts/hepta_pred1/models.py",
+  "source_git_blob": "896f7f7dc3965030476f00e7b6bf76655480bf00",
+  "source_sha256": "d39e2b2aac855d256c2f0071932b89ce43df4b5a73054a7d9290dfb42ebb41f7",
+  "numpy": "2.3.5",
+  "model_dimensions": {"input": 1, "action": 1, "output": 2},
+  "initialization_seed": 20261208,
+  "training_steps": 0,
+  "scope": "actual NumPy Model.observe hidden-state kernel; explicitly constructed parameter controls; no trained-checkpoint efficacy, no action head, no router or full-system certificate",
+  "domain": "each hidden coordinate in [-1,1]; common input x=0 for paired trajectories",
+  "exact_arithmetic": "stored binary64 weights interpreted using Fraction.from_float; only zero-logit constant gates receive the exact half-gate refinement",
+  "generic_gate_bounds": "0<=sigmoid<=1 and derivative<=1/4; an inconclusive gain inequality is not instability",
+  "float_boundary": "the contraction theorem concerns the real-valued map at the stored coefficients, not a global Lipschitz claim for rounded floating operations; finite actual trajectories are separate observations",
+  "cases": [
+    {"name": "scalar_contraction", "kind": "gru", "hidden": 1, "zero_gates": true, "Un": [[1.0]], "weights": [1], "kappa": "3/4", "initial_states": [[1.0], [-1.0]], "steps": 64},
+    {"name": "weighted_nonnormal_contraction", "kind": "gru", "hidden": 2, "zero_gates": true, "Un": [[0.0, 4.0], [0.0, 0.0]], "weights": [1, 4], "kappa": "3/4", "initial_states": [[1.0, 1.0], [-1.0, -1.0]], "steps": 64},
+    {"name": "scalar_bistable", "kind": "gru", "hidden": 1, "zero_gates": true, "Un": [[4.0]], "weights": [1], "initial_states": [[0.1], [-0.1], [0.0]], "steps": 128, "analytic": "F(h)=h/2+tanh(2h)/2; F'(0)=3/2; three fixed points; bounded does not imply contraction"},
+    {"name": "diagonal_rounding_boundary", "kind": "diag_ssm", "hidden": 1, "decays": [0.0, 50.0], "initial_states": [[1.0], [0.0]], "steps": 32, "analytic": "ideal sigmoid of finite decay is below one; actual binary64 sigmoid can equal one; inspect the executed coefficient and actual next states"},
+    {"name": "untouched_initialization", "kind": "gru", "hidden": 2, "weights": [1, 1], "kappa": "999/1000", "steps": 0, "interpretation": "generic interval bound only; failure to certify says nothing about actual stability"}
+  ],
+  "frozen_primary_checks": [
+    "source and plan identity before model construction",
+    "exact gain extraction transposes row-vector recurrent weights correctly",
+    "scalar half-gate positive control has gain 3/4",
+    "weighted two-dimensional nonlinear control passes with v=(1,4) even though scalar row-sum bound is 3/2",
+    "bistable control has exact derivative 3/2 at zero and a measured near-zero expansion; all sampled states stay in the declared invariant domain",
+    "actual binary64 diagonal coefficient at decay 50 equals one and preserves distinct states",
+    "reject nonfinite/malformed weights, invalid certificates and states outside the declared diagnostic domain"
+  ],
+  "stop_rule": "run all declared controls once; keep all outputs, including inconclusive outcomes; do not tune parameters after observations",
+  "real_task_families": 0,
+  "rsi_success_claim": false,
+  "production_adoption": false
+}
