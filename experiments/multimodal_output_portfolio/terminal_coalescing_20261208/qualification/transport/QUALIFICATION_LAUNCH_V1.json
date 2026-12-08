@@ -1,0 +1,29 @@
+{
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-closure-20261207-65a7539481f0/observer-native-v3-venv/bin/python",
+    "args": [
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-output-portfolio-456586c72ec9/terminal_coalescing_once_v1.py"
+    ],
+    "idempotency_key": "456586-terminal-coalescing-71f5-qualified-runtime-v1",
+    "timeout_seconds": 1800,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 4294967296,
+    "nice": 10,
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-output-portfolio-456586c72ec9/terminal-coalescing-v1"
+  },
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-output-portfolio-456586c72ec9/terminal_coalescing_once_v1.py\"\n    ],\n    \"created_unix_ms\": 1796733398185,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-output-portfolio-456586c72ec9/terminal-coalescing-v1\",\n    \"env_keys\": [\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-closure-20261207-65a7539481f0/observer-native-v3-venv/bin/python\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a255a7eca9-e37d-1c444\",\n    \"idempotency_key\": \"456586-terminal-coalescing-71f5-qualified-runtime-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a255a7eca9-e37d-1c444\",\n    \"request_digest\": \"f107c79d9068650551d15588d310d3e2cc280bb44d53facd0778389f40de8003\",\n    \"request_fingerprint\": 17368069967524160773,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a255a7eca9-e37d-1c444\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a255a7eca9-e37d-1c444\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

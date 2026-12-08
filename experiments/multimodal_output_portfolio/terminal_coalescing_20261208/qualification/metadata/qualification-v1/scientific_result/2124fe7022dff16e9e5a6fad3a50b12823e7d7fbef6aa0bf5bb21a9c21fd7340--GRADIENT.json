@@ -1,0 +1,828 @@
+{
+  "case_id": "2124fe7022dff16e9e5a6fad3a50b12823e7d7fbef6aa0bf5bb21a9c21fd7340",
+  "context": {
+    "credits": 115,
+    "horizon": 3,
+    "label": "budget_dominance",
+    "source_id": 2
+  },
+  "fixed_action_coefficients_not_a_codec_return_gradient": true,
+  "frozen_parameter_None_is_explicit_and_distinguished_by_requires_grad": true,
+  "full_live_parameter_blocks_compared": true,
+  "model_id": "ordinary-17-32--initial",
+  "negative_control": {
+    "absolute_formula_residual": 4.163336342344337e-17,
+    "expected_max_absolute_difference": 0.08978612475151086,
+    "expected_wrong_minus_correct_logit_gradient": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.08978612475151086,
+        0.08978612475151086
+      ]
+    ],
+    "observed_max_absolute_difference": 0.08978612475151088,
+    "observed_wrong_minus_correct_logit_gradient": [
+      [
+        -4.163336342344337e-17,
+        -2.42861286636753e-17,
+        -3.122502256758253e-17,
+        -2.7755575615628914e-17,
+        -2.7755575615628914e-17,
+        -0.08978612475151088,
+        0.08978612475151088
+      ]
+    ],
+    "original_VERIFY_probability": 0.1282658925021584,
+    "relative_formula_residual": 4.636948474908178e-16,
+    "resolution_threshold": 1e-12,
+    "resolved": true,
+    "unresolved_case_retained_without_reseeding_or_weight_edit": true
+  },
+  "optimizer_updates": 0,
+  "parameter_layout": [
+    {
+      "dtype": "torch.float64",
+      "name": "image_encoder.0.weight",
+      "numel": 49152,
+      "requires_grad": true,
+      "shape": [
+        32,
+        1536
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "image_encoder.0.bias",
+      "numel": 32,
+      "requires_grad": true,
+      "shape": [
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "audio_encoder.0.weight",
+      "numel": 65536,
+      "requires_grad": true,
+      "shape": [
+        32,
+        2048
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "audio_encoder.0.bias",
+      "numel": 32,
+      "requires_grad": true,
+      "shape": [
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "video_encoder.0.weight",
+      "numel": 4096,
+      "requires_grad": true,
+      "shape": [
+        32,
+        128
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "video_encoder.0.bias",
+      "numel": 32,
+      "requires_grad": true,
+      "shape": [
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "token_encoder.weight",
+      "numel": 4096,
+      "requires_grad": true,
+      "shape": [
+        128,
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "encoder_fusion.0.weight",
+      "numel": 4096,
+      "requires_grad": true,
+      "shape": [
+        32,
+        128
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "encoder_fusion.0.bias",
+      "numel": 32,
+      "requires_grad": true,
+      "shape": [
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "initial_slots.weight",
+      "numel": 4096,
+      "requires_grad": true,
+      "shape": [
+        128,
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "initial_slots.bias",
+      "numel": 128,
+      "requires_grad": true,
+      "shape": [
+        128
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "core.layers.0.drift_bias",
+      "numel": 32,
+      "requires_grad": true,
+      "shape": [
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "core.layers.0.raw_diffusion",
+      "numel": 32,
+      "requires_grad": true,
+      "shape": [
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "core.layers.0.raw_recovery",
+      "numel": 32,
+      "requires_grad": true,
+      "shape": [
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "core.layers.0.raw_regeneration",
+      "numel": 32,
+      "requires_grad": true,
+      "shape": [
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "core.layers.0.raw_adaptation",
+      "numel": 32,
+      "requires_grad": true,
+      "shape": [
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "core.layers.0.raw_adaptation_decay",
+      "numel": 32,
+      "requires_grad": true,
+      "shape": [
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "core.layers.0.raw_content_rate",
+      "numel": 32,
+      "requires_grad": true,
+      "shape": [
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "core.layers.0.raw_boundary",
+      "numel": 32,
+      "requires_grad": true,
+      "shape": [
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "core.layers.0.drift_input.weight",
+      "numel": 1024,
+      "requires_grad": true,
+      "shape": [
+        32,
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "core.layers.0.channel_gates.weight",
+      "numel": 4096,
+      "requires_grad": true,
+      "shape": [
+        64,
+        64
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "core.layers.0.channel_gates.bias",
+      "numel": 64,
+      "requires_grad": true,
+      "shape": [
+        64
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "core.layers.0.content_input.weight",
+      "numel": 1024,
+      "requires_grad": true,
+      "shape": [
+        32,
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "core.layers.0.content_input.bias",
+      "numel": 32,
+      "requires_grad": true,
+      "shape": [
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "core.layers.0.content_state.weight",
+      "numel": 1024,
+      "requires_grad": true,
+      "shape": [
+        32,
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "core.layers.0.output.weight",
+      "numel": 1024,
+      "requires_grad": true,
+      "shape": [
+        32,
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "core.layers.0.norm.weight",
+      "numel": 32,
+      "requires_grad": true,
+      "shape": [
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "core.layers.0.norm.bias",
+      "numel": 32,
+      "requires_grad": true,
+      "shape": [
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "action_embedding.weight",
+      "numel": 160,
+      "requires_grad": true,
+      "shape": [
+        5,
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "feedback_projection.weight",
+      "numel": 96,
+      "requires_grad": true,
+      "shape": [
+        32,
+        3
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "feedback_projection.bias",
+      "numel": 32,
+      "requires_grad": true,
+      "shape": [
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "transition_input.weight",
+      "numel": 3072,
+      "requires_grad": true,
+      "shape": [
+        32,
+        96
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "transition_input.bias",
+      "numel": 32,
+      "requires_grad": true,
+      "shape": [
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "adapters.image.0.weight",
+      "numel": 3072,
+      "requires_grad": true,
+      "shape": [
+        32,
+        96
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "adapters.image.0.bias",
+      "numel": 32,
+      "requires_grad": true,
+      "shape": [
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "adapters.audio.0.weight",
+      "numel": 3072,
+      "requires_grad": true,
+      "shape": [
+        32,
+        96
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "adapters.audio.0.bias",
+      "numel": 32,
+      "requires_grad": true,
+      "shape": [
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "adapters.video.0.weight",
+      "numel": 3072,
+      "requires_grad": true,
+      "shape": [
+        32,
+        96
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "adapters.video.0.bias",
+      "numel": 32,
+      "requires_grad": true,
+      "shape": [
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "adapters.text.0.weight",
+      "numel": 3072,
+      "requires_grad": true,
+      "shape": [
+        32,
+        96
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "adapters.text.0.bias",
+      "numel": 32,
+      "requires_grad": true,
+      "shape": [
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "emissions.image.0.weight",
+      "numel": 4096,
+      "requires_grad": true,
+      "shape": [
+        64,
+        64
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "emissions.image.0.bias",
+      "numel": 64,
+      "requires_grad": true,
+      "shape": [
+        64
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "emissions.image.2.weight",
+      "numel": 49152,
+      "requires_grad": true,
+      "shape": [
+        768,
+        64
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "emissions.image.2.bias",
+      "numel": 768,
+      "requires_grad": true,
+      "shape": [
+        768
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "emissions.audio.0.weight",
+      "numel": 4096,
+      "requires_grad": true,
+      "shape": [
+        64,
+        64
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "emissions.audio.0.bias",
+      "numel": 64,
+      "requires_grad": true,
+      "shape": [
+        64
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "emissions.audio.2.weight",
+      "numel": 65536,
+      "requires_grad": true,
+      "shape": [
+        1024,
+        64
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "emissions.audio.2.bias",
+      "numel": 1024,
+      "requires_grad": true,
+      "shape": [
+        1024
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "emissions.video.0.weight",
+      "numel": 6144,
+      "requires_grad": true,
+      "shape": [
+        96,
+        64
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "emissions.video.0.bias",
+      "numel": 96,
+      "requires_grad": true,
+      "shape": [
+        96
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "emissions.video.2.weight",
+      "numel": 294912,
+      "requires_grad": true,
+      "shape": [
+        3072,
+        96
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "emissions.video.2.bias",
+      "numel": 3072,
+      "requires_grad": true,
+      "shape": [
+        3072
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "emissions.text.weight",
+      "numel": 5120,
+      "requires_grad": true,
+      "shape": [
+        80,
+        64
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "emissions.text.bias",
+      "numel": 80,
+      "requires_grad": true,
+      "shape": [
+        80
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "actor.0.weight",
+      "numel": 387840,
+      "requires_grad": true,
+      "shape": [
+        32,
+        12120
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "actor.0.bias",
+      "numel": 32,
+      "requires_grad": true,
+      "shape": [
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "actor.2.weight",
+      "numel": 224,
+      "requires_grad": true,
+      "shape": [
+        7,
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "actor.2.bias",
+      "numel": 7,
+      "requires_grad": true,
+      "shape": [
+        7
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "critic.0.weight",
+      "numel": 387840,
+      "requires_grad": false,
+      "shape": [
+        32,
+        12120
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "critic.0.bias",
+      "numel": 32,
+      "requires_grad": false,
+      "shape": [
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "critic.2.weight",
+      "numel": 32,
+      "requires_grad": false,
+      "shape": [
+        1,
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "critic.2.bias",
+      "numel": 1,
+      "requires_grad": false,
+      "shape": [
+        1
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "delivery_critic.0.weight",
+      "numel": 387840,
+      "requires_grad": false,
+      "shape": [
+        32,
+        12120
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "delivery_critic.0.bias",
+      "numel": 32,
+      "requires_grad": false,
+      "shape": [
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "delivery_critic.2.weight",
+      "numel": 32,
+      "requires_grad": false,
+      "shape": [
+        1,
+        32
+      ]
+    },
+    {
+      "dtype": "torch.float64",
+      "name": "delivery_critic.2.bias",
+      "numel": 1,
+      "requires_grad": false,
+      "shape": [
+        1
+      ]
+    }
+  ],
+  "raw_full_parameter_vectors_retained": true,
+  "raw_witness_bytes": 21397257,
+  "raw_witness_path": "2124fe7022dff16e9e5a6fad3a50b12823e7d7fbef6aa0bf5bb21a9c21fd7340.pt",
+  "raw_witness_sha256": "edc1da7235fb72d20066887bc23e3883511b34cf8391ea4e13c62fa1e91b9cfb",
+  "statistics": {
+    "effective_expectation": {
+      "groups": {
+        "actor": {
+          "nonzero_elements": 175879,
+          "norm": 6.571498186325194,
+          "unused_tensors": 0,
+          "used_tensors": 4
+        },
+        "generator": {
+          "nonzero_elements": 94528,
+          "norm": 0.04338771448964403,
+          "unused_tensors": 44,
+          "used_tensors": 11
+        }
+      },
+      "logit_gradient": [
+        [
+          -0.10172612917217382,
+          -0.023185744231078578,
+          0.02538583885933332,
+          0.09960658344241821,
+          0.12307658441781114,
+          -0.054623638379742996,
+          -0.06853349493656717
+        ]
+      ],
+      "max_absolute_difference_from_latent_expectation": 2.7755575615628914e-17
+    },
+    "effective_score": {
+      "groups": {
+        "actor": {
+          "nonzero_elements": 175879,
+          "norm": 6.571498186325194,
+          "unused_tensors": 0,
+          "used_tensors": 4
+        },
+        "generator": {
+          "nonzero_elements": 94528,
+          "norm": 0.04338771448964403,
+          "unused_tensors": 44,
+          "used_tensors": 11
+        }
+      },
+      "logit_gradient": [
+        [
+          -0.10172612917217382,
+          -0.023185744231078578,
+          0.02538583885933332,
+          0.09960658344241821,
+          0.12307658441781114,
+          -0.054623638379742996,
+          -0.06853349493656717
+        ]
+      ],
+      "max_absolute_difference_from_latent_expectation": 2.7755575615628914e-17
+    },
+    "incorrect_unmerged_STOP_score": {
+      "groups": {
+        "actor": {
+          "nonzero_elements": 175879,
+          "norm": 7.882095545181424,
+          "unused_tensors": 0,
+          "used_tensors": 4
+        },
+        "generator": {
+          "nonzero_elements": 94528,
+          "norm": 0.053874782391253775,
+          "unused_tensors": 44,
+          "used_tensors": 11
+        }
+      },
+      "logit_gradient": [
+        [
+          -0.10172612917217386,
+          -0.023185744231078602,
+          0.02538583885933329,
+          0.09960658344241818,
+          0.12307658441781111,
+          -0.1444097631312539,
+          0.021252629814943698
+        ]
+      ],
+      "max_absolute_difference_from_latent_expectation": 0.08978612475151088
+    },
+    "latent_expectation": {
+      "groups": {
+        "actor": {
+          "nonzero_elements": 175879,
+          "norm": 6.571498186325194,
+          "unused_tensors": 0,
+          "used_tensors": 4
+        },
+        "generator": {
+          "nonzero_elements": 94528,
+          "norm": 0.043387714489644034,
+          "unused_tensors": 44,
+          "used_tensors": 11
+        }
+      },
+      "logit_gradient": [
+        [
+          -0.10172612917217382,
+          -0.023185744231078578,
+          0.02538583885933332,
+          0.09960658344241821,
+          0.12307658441781114,
+          -0.05462363837974301,
+          -0.06853349493656717
+        ]
+      ],
+      "max_absolute_difference_from_latent_expectation": 0.0
+    },
+    "latent_score": {
+      "groups": {
+        "actor": {
+          "nonzero_elements": 175879,
+          "norm": 6.571498186325194,
+          "unused_tensors": 0,
+          "used_tensors": 4
+        },
+        "generator": {
+          "nonzero_elements": 94528,
+          "norm": 0.043387714489644034,
+          "unused_tensors": 44,
+          "used_tensors": 11
+        }
+      },
+      "logit_gradient": [
+        [
+          -0.10172612917217382,
+          -0.023185744231078578,
+          0.02538583885933332,
+          0.09960658344241821,
+          0.12307658441781114,
+          -0.05462363837974301,
+          -0.06853349493656717
+        ]
+      ],
+      "max_absolute_difference_from_latent_expectation": 0.0
+    }
+  }
+}

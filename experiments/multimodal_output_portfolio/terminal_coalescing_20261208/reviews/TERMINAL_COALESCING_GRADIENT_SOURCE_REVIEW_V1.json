@@ -1,0 +1,28 @@
+{
+  "blocking_findings": [],
+  "checks": {
+    "all_named_parameters_none_semantics": true,
+    "four_expectation_and_score_forms": true,
+    "frozen_requires_grad_explicit": true,
+    "greedy_original_argmax_then_map": true,
+    "incorrect_STOP_contrast_exact_formula": true,
+    "legal_support_only": true,
+    "live_encoder_features_actor_path": true,
+    "raw_feature_and_logit_gradients_retained": true,
+    "unresolved_negative_control_kept_without_resampling": true,
+    "weights_detached_scores_live": true
+  },
+  "fixed_action_coefficients_not_codec_gradient": true,
+  "optimizer_steps": 0,
+  "review_scope": "Source and algebra only; no execution",
+  "reviewer": "portfolio_math",
+  "schema": "hepta.terminal-coalescing-live-gradient-peer-review.v1",
+  "scientific_requests": 0,
+  "source_files": {
+    "qualify_terminal_coalescing_v1.py": "a05e5700fb8e4ab74bda1276f9b6153a723a0c501192c928c3b8ea34c1f106da",
+    "terminal_coalescing_policy_v1.py": "9a5ceaaf2759841b2d5ee10008b4605acb64eeb71eba2dec7ecf35bc483bd9ed"
+  },
+  "source_manifest_sha256": "71f5d9b03b5af8b39baea572e98f5ffc8a4ab22f00ad59e2ce3273569aee5628",
+  "torch_calls": 0,
+  "wrong_minus_correct_logit_gradient": "c_STOP * p_VERIFY * (e_STOP - e_VERIFY)"
+}

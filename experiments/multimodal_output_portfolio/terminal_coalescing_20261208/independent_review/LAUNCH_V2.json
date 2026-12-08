@@ -1,0 +1,38 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import hashlib,os,pathlib\np=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/terminal-coalescer-raw-review-format-v2/review_actual_v2.py\")\nassert hashlib.sha256(p.read_bytes()).hexdigest()==\"f3457f0f92982f2d6b9324cedf5e1b772eb97961edf7e0ad4933fafd4ae31883\"\nos.execv(\"/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-closure-20261207-65a7539481f0/observer-native-v3-venv/bin/python\",[\"/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-closure-20261207-65a7539481f0/observer-native-v3-venv/bin/python\",\"-B\",str(p),\"--root\",\"/home/qian-qi/HeptaRuntimeTasks/ndu-output-portfolio-456586c72ec9/terminal-coalescing-v1\",\"--output\",\"/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/terminal-coalescer-independent-raw-review-v2\"])\n"
+    ],
+    "created_unix_ms": 1796734647396,
+    "cwd": null,
+    "env_keys": [
+      "MKL_NUM_THREADS",
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS"
+    ],
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-closure-20261207-65a7539481f0/observer-native-v3-venv/bin/python",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a255bafc64-e37d-1c55d",
+    "idempotency_key": "ndu-456586-terminal-coalescer-independent-raw-review-v2",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a255bafc64-e37d-1c55d",
+    "request_digest": "a217f0c3afaae070717017cc992438927606240703f216b4e8e2bf17c453219a",
+    "request_fingerprint": 11680068881865170000,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a255bafc64-e37d-1c55d"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a255bafc64-e37d-1c55d"
+  },
+  "local_record_pending": false,
+  "reused": false
+}
