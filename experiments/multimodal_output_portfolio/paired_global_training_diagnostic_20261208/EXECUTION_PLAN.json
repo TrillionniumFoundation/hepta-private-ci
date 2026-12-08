@@ -1,0 +1,422 @@
+{
+  "actual_cold_input_admission_is_a_phase_inside_each_original_task_not_a_separate_probe": true,
+  "dispatch_waits_for_complete_native_qualification_and_final_seal": true,
+  "original_readout_tasks": 8,
+  "original_training_tasks": 18,
+  "protocol_sha256": "858cd3ef9a903cb9be227c6352f245ffe238066ded0350ac5355309805b68443",
+  "provider_envelopes_cannot_merge_scientific_updates": true,
+  "schema": "hepta.proper-pair.three-arm-finite-update-diagnostic.v1.execution-plan",
+  "status": "sealed_before_scientific_execution",
+  "tasks": [
+    {
+      "ancestor": "hepta-17-32",
+      "arm": "fresh_harmonic",
+      "dependencies": [],
+      "execution_key": "ndu-proper-diag-88bf-858cd3ef9a90-00",
+      "logical_task_id": "cd884a5a3b9f4313e7a258830033fdd7f237afecba958000102b5047ff742af9",
+      "mode": "step",
+      "step": 1
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "arm": "fresh_harmonic",
+      "dependencies": [
+        "cd884a5a3b9f4313e7a258830033fdd7f237afecba958000102b5047ff742af9"
+      ],
+      "execution_key": "ndu-proper-diag-88bf-858cd3ef9a90-01",
+      "logical_task_id": "d1b8f0b48974145d02b8a2fe49c90f506a333502aff85890b47bff4ed28c3ad9",
+      "mode": "step",
+      "step": 2
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "arm": "fresh_harmonic",
+      "dependencies": [
+        "d1b8f0b48974145d02b8a2fe49c90f506a333502aff85890b47bff4ed28c3ad9"
+      ],
+      "execution_key": "ndu-proper-diag-88bf-858cd3ef9a90-02",
+      "logical_task_id": "5e71c7aecd8284b6a878516d5445dd2f923084fd4e529b21a30a68c5fe23b353",
+      "mode": "step",
+      "step": 3
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "arm": "proper_k8_r2",
+      "dependencies": [],
+      "execution_key": "ndu-proper-diag-88bf-858cd3ef9a90-03",
+      "logical_task_id": "b72a20e11aa72f72a452642d82134bf582e8d17c0d41e3b3cd13d63bc1a970b0",
+      "mode": "step",
+      "step": 1
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "arm": "proper_k8_r2",
+      "dependencies": [
+        "b72a20e11aa72f72a452642d82134bf582e8d17c0d41e3b3cd13d63bc1a970b0"
+      ],
+      "execution_key": "ndu-proper-diag-88bf-858cd3ef9a90-04",
+      "logical_task_id": "94d0ab663ee52d0c74154d2c880b5fdc5c001e6f54b58bb1dbacb7a22cd57e2f",
+      "mode": "step",
+      "step": 2
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "arm": "proper_k8_r2",
+      "dependencies": [
+        "94d0ab663ee52d0c74154d2c880b5fdc5c001e6f54b58bb1dbacb7a22cd57e2f"
+      ],
+      "execution_key": "ndu-proper-diag-88bf-858cd3ef9a90-05",
+      "logical_task_id": "7d0e81d7a5556d77b73e63b138ceac4adaefebad869e572526f6522382cb5620",
+      "mode": "step",
+      "step": 3
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "arm": "predictable_coefficient",
+      "dependencies": [],
+      "execution_key": "ndu-proper-diag-88bf-858cd3ef9a90-06",
+      "logical_task_id": "4cdcdd97e1fb57b33ba30989cb1ef5cfe18409544395946859a9eddfc080b51b",
+      "mode": "step",
+      "step": 1
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "arm": "predictable_coefficient",
+      "dependencies": [
+        "4cdcdd97e1fb57b33ba30989cb1ef5cfe18409544395946859a9eddfc080b51b"
+      ],
+      "execution_key": "ndu-proper-diag-88bf-858cd3ef9a90-07",
+      "logical_task_id": "4c818847f9b9508dbd038ae9b50880230fa0cc7fc4a553358dcf9debb41b8de3",
+      "mode": "step",
+      "step": 2
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "arm": "predictable_coefficient",
+      "dependencies": [
+        "4c818847f9b9508dbd038ae9b50880230fa0cc7fc4a553358dcf9debb41b8de3"
+      ],
+      "execution_key": "ndu-proper-diag-88bf-858cd3ef9a90-08",
+      "logical_task_id": "1d31e2ba409a74a969d325a21c870d3a20204487406eb7a30142e2ff204ad779",
+      "mode": "step",
+      "step": 3
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "arm": null,
+      "dependencies": [
+        "cd884a5a3b9f4313e7a258830033fdd7f237afecba958000102b5047ff742af9",
+        "d1b8f0b48974145d02b8a2fe49c90f506a333502aff85890b47bff4ed28c3ad9",
+        "5e71c7aecd8284b6a878516d5445dd2f923084fd4e529b21a30a68c5fe23b353",
+        "b72a20e11aa72f72a452642d82134bf582e8d17c0d41e3b3cd13d63bc1a970b0",
+        "94d0ab663ee52d0c74154d2c880b5fdc5c001e6f54b58bb1dbacb7a22cd57e2f",
+        "7d0e81d7a5556d77b73e63b138ceac4adaefebad869e572526f6522382cb5620",
+        "4cdcdd97e1fb57b33ba30989cb1ef5cfe18409544395946859a9eddfc080b51b",
+        "4c818847f9b9508dbd038ae9b50880230fa0cc7fc4a553358dcf9debb41b8de3",
+        "1d31e2ba409a74a969d325a21c870d3a20204487406eb7a30142e2ff204ad779",
+        "abdbdbad43d2418430181de3cd371762344777769234e198ca494ff4623bd6f0",
+        "8ac177cbb1b6b2a3da9b3993eb429c00578f6f1b85a6c929bba01b805d8472f4",
+        "c6b8ff52c004520b1073b592d15292063a050dfab1d14eccf2edd296d06a87a1",
+        "473af0129dd4d3b132de2011269467ade1421aebc4555d11212f590c41791a96",
+        "45f62998a29c6673c95c9a6fef11b03c94d1524a6bfd64c7ec1e8a9092da8bcc",
+        "82f35549e10130e95033da153947b974c71e816e680bf8c8c55117a786f8afe6",
+        "4b9596caad96c2905b35c5b5c0f8eb99fe366eeda9d344ab4e7c50f23b4611e6",
+        "121a07438d7ffd6fc8ea5efeab9c1d98238bae30c90fe628f7bd70133b95ca62",
+        "585fad593435b0f6089bf78bdaf212f0b83ba2f03d70b978dcd1a5d00c66b8a6"
+      ],
+      "execution_key": "ndu-proper-diag-88bf-858cd3ef9a90-09",
+      "logical_task_id": "a3a967ec8932bb8926812a60d5f9caedecdb88acffc4fedc244cf4301ed1ac3e",
+      "mode": "readout",
+      "step": 0
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "arm": "fresh_harmonic",
+      "dependencies": [
+        "cd884a5a3b9f4313e7a258830033fdd7f237afecba958000102b5047ff742af9",
+        "d1b8f0b48974145d02b8a2fe49c90f506a333502aff85890b47bff4ed28c3ad9",
+        "5e71c7aecd8284b6a878516d5445dd2f923084fd4e529b21a30a68c5fe23b353",
+        "b72a20e11aa72f72a452642d82134bf582e8d17c0d41e3b3cd13d63bc1a970b0",
+        "94d0ab663ee52d0c74154d2c880b5fdc5c001e6f54b58bb1dbacb7a22cd57e2f",
+        "7d0e81d7a5556d77b73e63b138ceac4adaefebad869e572526f6522382cb5620",
+        "4cdcdd97e1fb57b33ba30989cb1ef5cfe18409544395946859a9eddfc080b51b",
+        "4c818847f9b9508dbd038ae9b50880230fa0cc7fc4a553358dcf9debb41b8de3",
+        "1d31e2ba409a74a969d325a21c870d3a20204487406eb7a30142e2ff204ad779",
+        "abdbdbad43d2418430181de3cd371762344777769234e198ca494ff4623bd6f0",
+        "8ac177cbb1b6b2a3da9b3993eb429c00578f6f1b85a6c929bba01b805d8472f4",
+        "c6b8ff52c004520b1073b592d15292063a050dfab1d14eccf2edd296d06a87a1",
+        "473af0129dd4d3b132de2011269467ade1421aebc4555d11212f590c41791a96",
+        "45f62998a29c6673c95c9a6fef11b03c94d1524a6bfd64c7ec1e8a9092da8bcc",
+        "82f35549e10130e95033da153947b974c71e816e680bf8c8c55117a786f8afe6",
+        "4b9596caad96c2905b35c5b5c0f8eb99fe366eeda9d344ab4e7c50f23b4611e6",
+        "121a07438d7ffd6fc8ea5efeab9c1d98238bae30c90fe628f7bd70133b95ca62",
+        "585fad593435b0f6089bf78bdaf212f0b83ba2f03d70b978dcd1a5d00c66b8a6"
+      ],
+      "execution_key": "ndu-proper-diag-88bf-858cd3ef9a90-10",
+      "logical_task_id": "56492b1041448fedbbd24d5897a2640f964a0396550953023eb8b641a30e6459",
+      "mode": "readout",
+      "step": 3
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "arm": "proper_k8_r2",
+      "dependencies": [
+        "cd884a5a3b9f4313e7a258830033fdd7f237afecba958000102b5047ff742af9",
+        "d1b8f0b48974145d02b8a2fe49c90f506a333502aff85890b47bff4ed28c3ad9",
+        "5e71c7aecd8284b6a878516d5445dd2f923084fd4e529b21a30a68c5fe23b353",
+        "b72a20e11aa72f72a452642d82134bf582e8d17c0d41e3b3cd13d63bc1a970b0",
+        "94d0ab663ee52d0c74154d2c880b5fdc5c001e6f54b58bb1dbacb7a22cd57e2f",
+        "7d0e81d7a5556d77b73e63b138ceac4adaefebad869e572526f6522382cb5620",
+        "4cdcdd97e1fb57b33ba30989cb1ef5cfe18409544395946859a9eddfc080b51b",
+        "4c818847f9b9508dbd038ae9b50880230fa0cc7fc4a553358dcf9debb41b8de3",
+        "1d31e2ba409a74a969d325a21c870d3a20204487406eb7a30142e2ff204ad779",
+        "abdbdbad43d2418430181de3cd371762344777769234e198ca494ff4623bd6f0",
+        "8ac177cbb1b6b2a3da9b3993eb429c00578f6f1b85a6c929bba01b805d8472f4",
+        "c6b8ff52c004520b1073b592d15292063a050dfab1d14eccf2edd296d06a87a1",
+        "473af0129dd4d3b132de2011269467ade1421aebc4555d11212f590c41791a96",
+        "45f62998a29c6673c95c9a6fef11b03c94d1524a6bfd64c7ec1e8a9092da8bcc",
+        "82f35549e10130e95033da153947b974c71e816e680bf8c8c55117a786f8afe6",
+        "4b9596caad96c2905b35c5b5c0f8eb99fe366eeda9d344ab4e7c50f23b4611e6",
+        "121a07438d7ffd6fc8ea5efeab9c1d98238bae30c90fe628f7bd70133b95ca62",
+        "585fad593435b0f6089bf78bdaf212f0b83ba2f03d70b978dcd1a5d00c66b8a6"
+      ],
+      "execution_key": "ndu-proper-diag-88bf-858cd3ef9a90-11",
+      "logical_task_id": "d9bc2f39848b5d4e79f2a705e088f6c4706982cd2333fe03e966602ae39e82f9",
+      "mode": "readout",
+      "step": 3
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "arm": "predictable_coefficient",
+      "dependencies": [
+        "cd884a5a3b9f4313e7a258830033fdd7f237afecba958000102b5047ff742af9",
+        "d1b8f0b48974145d02b8a2fe49c90f506a333502aff85890b47bff4ed28c3ad9",
+        "5e71c7aecd8284b6a878516d5445dd2f923084fd4e529b21a30a68c5fe23b353",
+        "b72a20e11aa72f72a452642d82134bf582e8d17c0d41e3b3cd13d63bc1a970b0",
+        "94d0ab663ee52d0c74154d2c880b5fdc5c001e6f54b58bb1dbacb7a22cd57e2f",
+        "7d0e81d7a5556d77b73e63b138ceac4adaefebad869e572526f6522382cb5620",
+        "4cdcdd97e1fb57b33ba30989cb1ef5cfe18409544395946859a9eddfc080b51b",
+        "4c818847f9b9508dbd038ae9b50880230fa0cc7fc4a553358dcf9debb41b8de3",
+        "1d31e2ba409a74a969d325a21c870d3a20204487406eb7a30142e2ff204ad779",
+        "abdbdbad43d2418430181de3cd371762344777769234e198ca494ff4623bd6f0",
+        "8ac177cbb1b6b2a3da9b3993eb429c00578f6f1b85a6c929bba01b805d8472f4",
+        "c6b8ff52c004520b1073b592d15292063a050dfab1d14eccf2edd296d06a87a1",
+        "473af0129dd4d3b132de2011269467ade1421aebc4555d11212f590c41791a96",
+        "45f62998a29c6673c95c9a6fef11b03c94d1524a6bfd64c7ec1e8a9092da8bcc",
+        "82f35549e10130e95033da153947b974c71e816e680bf8c8c55117a786f8afe6",
+        "4b9596caad96c2905b35c5b5c0f8eb99fe366eeda9d344ab4e7c50f23b4611e6",
+        "121a07438d7ffd6fc8ea5efeab9c1d98238bae30c90fe628f7bd70133b95ca62",
+        "585fad593435b0f6089bf78bdaf212f0b83ba2f03d70b978dcd1a5d00c66b8a6"
+      ],
+      "execution_key": "ndu-proper-diag-88bf-858cd3ef9a90-12",
+      "logical_task_id": "17b58851c7719dec8498e508ea51b1d57dd79ebb741896116bd28c9fa15cbe8c",
+      "mode": "readout",
+      "step": 3
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "arm": "fresh_harmonic",
+      "dependencies": [],
+      "execution_key": "ndu-proper-diag-88bf-858cd3ef9a90-13",
+      "logical_task_id": "abdbdbad43d2418430181de3cd371762344777769234e198ca494ff4623bd6f0",
+      "mode": "step",
+      "step": 1
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "arm": "fresh_harmonic",
+      "dependencies": [
+        "abdbdbad43d2418430181de3cd371762344777769234e198ca494ff4623bd6f0"
+      ],
+      "execution_key": "ndu-proper-diag-88bf-858cd3ef9a90-14",
+      "logical_task_id": "8ac177cbb1b6b2a3da9b3993eb429c00578f6f1b85a6c929bba01b805d8472f4",
+      "mode": "step",
+      "step": 2
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "arm": "fresh_harmonic",
+      "dependencies": [
+        "8ac177cbb1b6b2a3da9b3993eb429c00578f6f1b85a6c929bba01b805d8472f4"
+      ],
+      "execution_key": "ndu-proper-diag-88bf-858cd3ef9a90-15",
+      "logical_task_id": "c6b8ff52c004520b1073b592d15292063a050dfab1d14eccf2edd296d06a87a1",
+      "mode": "step",
+      "step": 3
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "arm": "proper_k8_r2",
+      "dependencies": [],
+      "execution_key": "ndu-proper-diag-88bf-858cd3ef9a90-16",
+      "logical_task_id": "473af0129dd4d3b132de2011269467ade1421aebc4555d11212f590c41791a96",
+      "mode": "step",
+      "step": 1
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "arm": "proper_k8_r2",
+      "dependencies": [
+        "473af0129dd4d3b132de2011269467ade1421aebc4555d11212f590c41791a96"
+      ],
+      "execution_key": "ndu-proper-diag-88bf-858cd3ef9a90-17",
+      "logical_task_id": "45f62998a29c6673c95c9a6fef11b03c94d1524a6bfd64c7ec1e8a9092da8bcc",
+      "mode": "step",
+      "step": 2
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "arm": "proper_k8_r2",
+      "dependencies": [
+        "45f62998a29c6673c95c9a6fef11b03c94d1524a6bfd64c7ec1e8a9092da8bcc"
+      ],
+      "execution_key": "ndu-proper-diag-88bf-858cd3ef9a90-18",
+      "logical_task_id": "82f35549e10130e95033da153947b974c71e816e680bf8c8c55117a786f8afe6",
+      "mode": "step",
+      "step": 3
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "arm": "predictable_coefficient",
+      "dependencies": [],
+      "execution_key": "ndu-proper-diag-88bf-858cd3ef9a90-19",
+      "logical_task_id": "4b9596caad96c2905b35c5b5c0f8eb99fe366eeda9d344ab4e7c50f23b4611e6",
+      "mode": "step",
+      "step": 1
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "arm": "predictable_coefficient",
+      "dependencies": [
+        "4b9596caad96c2905b35c5b5c0f8eb99fe366eeda9d344ab4e7c50f23b4611e6"
+      ],
+      "execution_key": "ndu-proper-diag-88bf-858cd3ef9a90-20",
+      "logical_task_id": "121a07438d7ffd6fc8ea5efeab9c1d98238bae30c90fe628f7bd70133b95ca62",
+      "mode": "step",
+      "step": 2
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "arm": "predictable_coefficient",
+      "dependencies": [
+        "121a07438d7ffd6fc8ea5efeab9c1d98238bae30c90fe628f7bd70133b95ca62"
+      ],
+      "execution_key": "ndu-proper-diag-88bf-858cd3ef9a90-21",
+      "logical_task_id": "585fad593435b0f6089bf78bdaf212f0b83ba2f03d70b978dcd1a5d00c66b8a6",
+      "mode": "step",
+      "step": 3
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "arm": null,
+      "dependencies": [
+        "cd884a5a3b9f4313e7a258830033fdd7f237afecba958000102b5047ff742af9",
+        "d1b8f0b48974145d02b8a2fe49c90f506a333502aff85890b47bff4ed28c3ad9",
+        "5e71c7aecd8284b6a878516d5445dd2f923084fd4e529b21a30a68c5fe23b353",
+        "b72a20e11aa72f72a452642d82134bf582e8d17c0d41e3b3cd13d63bc1a970b0",
+        "94d0ab663ee52d0c74154d2c880b5fdc5c001e6f54b58bb1dbacb7a22cd57e2f",
+        "7d0e81d7a5556d77b73e63b138ceac4adaefebad869e572526f6522382cb5620",
+        "4cdcdd97e1fb57b33ba30989cb1ef5cfe18409544395946859a9eddfc080b51b",
+        "4c818847f9b9508dbd038ae9b50880230fa0cc7fc4a553358dcf9debb41b8de3",
+        "1d31e2ba409a74a969d325a21c870d3a20204487406eb7a30142e2ff204ad779",
+        "abdbdbad43d2418430181de3cd371762344777769234e198ca494ff4623bd6f0",
+        "8ac177cbb1b6b2a3da9b3993eb429c00578f6f1b85a6c929bba01b805d8472f4",
+        "c6b8ff52c004520b1073b592d15292063a050dfab1d14eccf2edd296d06a87a1",
+        "473af0129dd4d3b132de2011269467ade1421aebc4555d11212f590c41791a96",
+        "45f62998a29c6673c95c9a6fef11b03c94d1524a6bfd64c7ec1e8a9092da8bcc",
+        "82f35549e10130e95033da153947b974c71e816e680bf8c8c55117a786f8afe6",
+        "4b9596caad96c2905b35c5b5c0f8eb99fe366eeda9d344ab4e7c50f23b4611e6",
+        "121a07438d7ffd6fc8ea5efeab9c1d98238bae30c90fe628f7bd70133b95ca62",
+        "585fad593435b0f6089bf78bdaf212f0b83ba2f03d70b978dcd1a5d00c66b8a6"
+      ],
+      "execution_key": "ndu-proper-diag-88bf-858cd3ef9a90-22",
+      "logical_task_id": "58a97fa68a646dc59e3059a136620d56e2a600bbae1825febc4ee6651a999bfa",
+      "mode": "readout",
+      "step": 0
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "arm": "fresh_harmonic",
+      "dependencies": [
+        "cd884a5a3b9f4313e7a258830033fdd7f237afecba958000102b5047ff742af9",
+        "d1b8f0b48974145d02b8a2fe49c90f506a333502aff85890b47bff4ed28c3ad9",
+        "5e71c7aecd8284b6a878516d5445dd2f923084fd4e529b21a30a68c5fe23b353",
+        "b72a20e11aa72f72a452642d82134bf582e8d17c0d41e3b3cd13d63bc1a970b0",
+        "94d0ab663ee52d0c74154d2c880b5fdc5c001e6f54b58bb1dbacb7a22cd57e2f",
+        "7d0e81d7a5556d77b73e63b138ceac4adaefebad869e572526f6522382cb5620",
+        "4cdcdd97e1fb57b33ba30989cb1ef5cfe18409544395946859a9eddfc080b51b",
+        "4c818847f9b9508dbd038ae9b50880230fa0cc7fc4a553358dcf9debb41b8de3",
+        "1d31e2ba409a74a969d325a21c870d3a20204487406eb7a30142e2ff204ad779",
+        "abdbdbad43d2418430181de3cd371762344777769234e198ca494ff4623bd6f0",
+        "8ac177cbb1b6b2a3da9b3993eb429c00578f6f1b85a6c929bba01b805d8472f4",
+        "c6b8ff52c004520b1073b592d15292063a050dfab1d14eccf2edd296d06a87a1",
+        "473af0129dd4d3b132de2011269467ade1421aebc4555d11212f590c41791a96",
+        "45f62998a29c6673c95c9a6fef11b03c94d1524a6bfd64c7ec1e8a9092da8bcc",
+        "82f35549e10130e95033da153947b974c71e816e680bf8c8c55117a786f8afe6",
+        "4b9596caad96c2905b35c5b5c0f8eb99fe366eeda9d344ab4e7c50f23b4611e6",
+        "121a07438d7ffd6fc8ea5efeab9c1d98238bae30c90fe628f7bd70133b95ca62",
+        "585fad593435b0f6089bf78bdaf212f0b83ba2f03d70b978dcd1a5d00c66b8a6"
+      ],
+      "execution_key": "ndu-proper-diag-88bf-858cd3ef9a90-23",
+      "logical_task_id": "80c74d2e92ecb9487897e0eb9de19c26609f3bd2c053732c2319c33d0c04696e",
+      "mode": "readout",
+      "step": 3
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "arm": "proper_k8_r2",
+      "dependencies": [
+        "cd884a5a3b9f4313e7a258830033fdd7f237afecba958000102b5047ff742af9",
+        "d1b8f0b48974145d02b8a2fe49c90f506a333502aff85890b47bff4ed28c3ad9",
+        "5e71c7aecd8284b6a878516d5445dd2f923084fd4e529b21a30a68c5fe23b353",
+        "b72a20e11aa72f72a452642d82134bf582e8d17c0d41e3b3cd13d63bc1a970b0",
+        "94d0ab663ee52d0c74154d2c880b5fdc5c001e6f54b58bb1dbacb7a22cd57e2f",
+        "7d0e81d7a5556d77b73e63b138ceac4adaefebad869e572526f6522382cb5620",
+        "4cdcdd97e1fb57b33ba30989cb1ef5cfe18409544395946859a9eddfc080b51b",
+        "4c818847f9b9508dbd038ae9b50880230fa0cc7fc4a553358dcf9debb41b8de3",
+        "1d31e2ba409a74a969d325a21c870d3a20204487406eb7a30142e2ff204ad779",
+        "abdbdbad43d2418430181de3cd371762344777769234e198ca494ff4623bd6f0",
+        "8ac177cbb1b6b2a3da9b3993eb429c00578f6f1b85a6c929bba01b805d8472f4",
+        "c6b8ff52c004520b1073b592d15292063a050dfab1d14eccf2edd296d06a87a1",
+        "473af0129dd4d3b132de2011269467ade1421aebc4555d11212f590c41791a96",
+        "45f62998a29c6673c95c9a6fef11b03c94d1524a6bfd64c7ec1e8a9092da8bcc",
+        "82f35549e10130e95033da153947b974c71e816e680bf8c8c55117a786f8afe6",
+        "4b9596caad96c2905b35c5b5c0f8eb99fe366eeda9d344ab4e7c50f23b4611e6",
+        "121a07438d7ffd6fc8ea5efeab9c1d98238bae30c90fe628f7bd70133b95ca62",
+        "585fad593435b0f6089bf78bdaf212f0b83ba2f03d70b978dcd1a5d00c66b8a6"
+      ],
+      "execution_key": "ndu-proper-diag-88bf-858cd3ef9a90-24",
+      "logical_task_id": "409af45da77dcd008b7470067f91f5e3f6271043e9501f62d3863f1b590c2843",
+      "mode": "readout",
+      "step": 3
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "arm": "predictable_coefficient",
+      "dependencies": [
+        "cd884a5a3b9f4313e7a258830033fdd7f237afecba958000102b5047ff742af9",
+        "d1b8f0b48974145d02b8a2fe49c90f506a333502aff85890b47bff4ed28c3ad9",
+        "5e71c7aecd8284b6a878516d5445dd2f923084fd4e529b21a30a68c5fe23b353",
+        "b72a20e11aa72f72a452642d82134bf582e8d17c0d41e3b3cd13d63bc1a970b0",
+        "94d0ab663ee52d0c74154d2c880b5fdc5c001e6f54b58bb1dbacb7a22cd57e2f",
+        "7d0e81d7a5556d77b73e63b138ceac4adaefebad869e572526f6522382cb5620",
+        "4cdcdd97e1fb57b33ba30989cb1ef5cfe18409544395946859a9eddfc080b51b",
+        "4c818847f9b9508dbd038ae9b50880230fa0cc7fc4a553358dcf9debb41b8de3",
+        "1d31e2ba409a74a969d325a21c870d3a20204487406eb7a30142e2ff204ad779",
+        "abdbdbad43d2418430181de3cd371762344777769234e198ca494ff4623bd6f0",
+        "8ac177cbb1b6b2a3da9b3993eb429c00578f6f1b85a6c929bba01b805d8472f4",
+        "c6b8ff52c004520b1073b592d15292063a050dfab1d14eccf2edd296d06a87a1",
+        "473af0129dd4d3b132de2011269467ade1421aebc4555d11212f590c41791a96",
+        "45f62998a29c6673c95c9a6fef11b03c94d1524a6bfd64c7ec1e8a9092da8bcc",
+        "82f35549e10130e95033da153947b974c71e816e680bf8c8c55117a786f8afe6",
+        "4b9596caad96c2905b35c5b5c0f8eb99fe366eeda9d344ab4e7c50f23b4611e6",
+        "121a07438d7ffd6fc8ea5efeab9c1d98238bae30c90fe628f7bd70133b95ca62",
+        "585fad593435b0f6089bf78bdaf212f0b83ba2f03d70b978dcd1a5d00c66b8a6"
+      ],
+      "execution_key": "ndu-proper-diag-88bf-858cd3ef9a90-25",
+      "logical_task_id": "6baed609be9054c6c65bf657d6de9ceefe20447ef7b4d17d5f605b79e298c655",
+      "mode": "readout",
+      "step": 3
+    }
+  ]
+}
