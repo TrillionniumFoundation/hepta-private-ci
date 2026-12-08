@@ -1,0 +1,456 @@
+"""One original three-arm diagnostic task; awaiting final sealed CONFIG.
+
+This file is a preparation template, not a provider submission. All input and
+raw scientific bytes stay in a new owned /tmp tree. Only complete transport
+outputs are written in the provider working directory. Failed or unknown
+original tasks never authorize a replacement scientific execution.
+"""
+import base64
+import gzip
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import resource
+import shutil
+import signal
+import ssl
+import stat
+import subprocess
+import sys
+import tarfile
+import time
+import traceback
+import urllib.parse
+import urllib.request
+
+
+CONFIG = __FINAL_SEALED_CONFIG__
+PART_COUNT = 26
+MAX_PART_BYTES = 8 * 1024**2
+MAX_ARCHIVE_BYTES = 127 * 1024**2
+MAX_EXPORT_BYTES = 128 * 1024**2
+MAX_EXPORT_FILES = 32
+METADATA_RESERVE_BYTES = MAX_EXPORT_BYTES - MAX_ARCHIVE_BYTES
+BASE_SHA = "794903b909a9e09e8f0893d42759dae2e10b1e2e09acf56111299cc0b1267f3d"
+BASE_SOURCE_SHA = "88a34c7a19a33822247e8279d18f667c84107774d0892f962fde89951ef5c433"
+ANCESTOR_MANIFEST_SHA = "8c9886d38db879fe86a6904e1c19ba19f5ed604d5db89231ef9adf4d5277c9e0"
+ENVIRONMENT_SHA = "7ac453e7d60281a7e9f9a085cff1c0be9e8ffcb0cc936ed4ed870830a0213e2d"
+PROBE_SHA = "60fc3b68cb6d6e700d1952e09f675624f25d810ef23f87cd58baef125ab2ff13"
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+
+def sha(path):
+    with Path(path).open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+
+def fsync_directory(path):
+    descriptor = os.open(path, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(descriptor)
+    finally:
+        os.close(descriptor)
+
+
+
+def mkdir_new(path):
+    path.mkdir(parents=False, exist_ok=False)
+    fsync_directory(path.parent)
+    fsync_directory(path)
+
+
+
+def write_bytes(path, data):
+    with Path(path).open("xb") as stream:
+        stream.write(data)
+        stream.flush()
+        os.fsync(stream.fileno())
+    fsync_directory(Path(path).parent)
+
+
+
+def encoded(value):
+    return (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
+
+
+
+def write_json(path, value):
+    write_bytes(path, encoded(value))
+    return sha(path)
+
+
+
+def safe_relative(name):
+    path = PurePosixPath(name)
+    require(type(name) is str and name and not path.is_absolute()
+            and ".." not in path.parts and str(path) == name and "\\" not in name,
+            "Unsafe noncanonical relative transport path")
+    return path
+
+
+
+def pinned_download(url, destination, expected_sha, maximum_bytes, exact_bytes=None):
+    """One ordinary TLS request. An interrupted prefix is itself retained."""
+    address = urllib.parse.urlsplit(url)
+    require(address.scheme == "https" and address.netloc == "raw.githubusercontent.com"
+            and not address.query and not address.fragment and not address.username
+            and re.match(r"^/TrillionniumFoundation/hepta-private-ci/[0-9a-f]{40}/", address.path),
+            "Only an immutable public repository URL is permitted")
+    require(re.fullmatch("[0-9a-f]{64}", expected_sha) is not None, "Invalid input byte identity")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    partial = destination.with_name(destination.name + ".download-partial")
+    request = urllib.request.Request(url, headers={"User-Agent": "HeptaPairedGlobal/immutable-input-v1"})
+    count = 0
+    with partial.open("xb") as target:
+        try:
+            with urllib.request.urlopen(request, timeout=45, context=ssl.create_default_context()) as response:
+                require(response.geturl() == url, "Immutable input redirected to a different address")
+                while True:
+                    block = response.read(min(65536, maximum_bytes + 1 - count))
+                    if not block:
+                        break
+                    target.write(block)
+                    count += len(block)
+                    require(count <= maximum_bytes, "Immutable input exceeds its registered byte bound")
+        finally:
+            target.flush()
+            os.fsync(target.fileno())
+            fsync_directory(partial.parent)
+    fsync_directory(partial.parent)
+    require((exact_bytes is None or count == exact_bytes) and sha(partial) == expected_sha,
+            "Immutable input length or SHA256 differs")
+    require(not destination.exists(), "Immutable destination already exists")
+    partial.rename(destination)
+    fsync_directory(destination.parent)
+    return {"url": url, "bytes": count, "sha256": expected_sha, "TLS_verified": True,
+            "single_original_request": True, "path": str(destination)}
+
+
+
+def extract_regular(archive_path, destination, expected_root, expected_members):
+    """Extract every original regular member without links or implicit filtering."""
+    with tarfile.open(archive_path, "r:gz") as archive:
+        members = archive.getmembers()
+        require(len(members) == expected_members, "Immutable archive member count differs")
+        seen = set()
+        for member in members:
+            name = safe_relative(member.name)
+            require(member.isfile() and member.name not in seen and name.parts[0] == expected_root,
+                    "Nonregular, duplicate or unexpected immutable archive member")
+            seen.add(member.name)
+        for member in members:
+            target = destination / member.name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            source = archive.extractfile(member)
+            require(source is not None, "Immutable member cannot be read")
+            with source, target.open("xb") as output:
+                shutil.copyfileobj(source, output, 1048576)
+                output.flush()
+                os.fsync(output.fileno())
+            require(target.stat().st_size == member.size, "Immutable member was truncated")
+            fsync_directory(target.parent)
+    return destination / expected_root
+
+
+
+def inventory(root):
+    rows = []
+    def fail_walk(error):
+        raise error
+    for directory, directories, files in os.walk(root, followlinks=False, onerror=fail_walk):
+        for name in sorted(directories + files):
+            path = Path(directory) / name
+            metadata = path.lstat()
+            require(not stat.S_ISLNK(metadata.st_mode), "Links cannot establish complete raw retention")
+            if stat.S_ISREG(metadata.st_mode):
+                require(metadata.st_nlink == 1, "A raw file has an unexpected hard link")
+                rows.append({"path": path.relative_to(root).as_posix(), "bytes": metadata.st_size, "sha256": sha(path)})
+            else:
+                require(stat.S_ISDIR(metadata.st_mode), "Unexpected nonregular raw artifact")
+    return sorted(rows, key=lambda row: row["path"])
+
+
+
+def stop_owned_child(child):
+    if child is None or child.poll() is not None:
+        return
+    os.killpg(child.pid, signal.SIGTERM)
+    try:
+        child.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        os.killpg(child.pid, signal.SIGKILL)
+        child.wait()
+
+
+
+def export_archive(archive_path, working, manifest):
+    """Never replace a whole archive with a selected subset to meet a budget."""
+    size = archive_path.stat().st_size
+    manifest.update(archive_bytes=size, archive_sha256=sha(archive_path), parts=[],
+                    declared_archive_bound_bytes=MAX_ARCHIVE_BYTES,
+                    metadata_reserve_bytes=METADATA_RESERVE_BYTES,
+                    reserve_is_not_actual_export_measurement=True)
+    if size <= MAX_ARCHIVE_BYTES:
+        require(size >= PART_COUNT, "Unexpectedly empty complete raw archive")
+        with archive_path.open("rb") as source:
+            offset = 0
+            for index in range(PART_COUNT):
+                stop = size * (index + 1) // PART_COUNT
+                data = source.read(stop - offset)
+                require(0 < len(data) <= MAX_PART_BYTES and len(data) == stop - offset,
+                        "Original archive part size or coverage differs")
+                name = "PAIRED.part%02d" % index
+                write_bytes(working / name, data)
+                manifest["parts"].append({"name": name, "offset": offset, "bytes": len(data),
+                                          "sha256": hashlib.sha256(data).hexdigest()})
+                offset = stop
+            require(offset == size and source.read(1) == b"", "Complete archive coverage differs")
+        manifest["local_archive_within_reserved_envelope"] = True
+    else:
+        # Preserve the entire original result as a resource failure. This does
+        # not enlarge the accepted budget, promise successful provider retention,
+        # or permit another scientific execution.
+        target = working / "OVER_BUDGET_COMPLETE.tar.gz"
+        with archive_path.open("rb") as source, target.open("xb") as output:
+            shutil.copyfileobj(source, output, 1048576)
+            output.flush(); os.fsync(output.fileno())
+        fsync_directory(working)
+        require(target.stat().st_size == size and sha(target) == manifest["archive_sha256"],
+                "The unadmitted over-budget full archive copy differs")
+        manifest.update(local_archive_within_reserved_envelope=False,
+                        resource_blocker="EXPORT_BUDGET_EXCEEDED",
+                        full_over_budget_archive=target.name,
+                        accepted_export_budget_unchanged=True)
+
+
+def registration(study):
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, str(study / "source"))
+    import paired_diagnostic_contract_v1 as contract
+    import paired_diagnostic_admission_v1 as admission
+    protocol = contract.read_protocol(study / "PAIRED_DIAGNOSTIC_PROTOCOL_V1.json", CONFIG["protocol_sha256"])
+    admission.verify_source(study / "source/PAIRED_DIAGNOSTIC_SOURCE_MANIFEST_V1.json", protocol)
+    admission.admit_qualification(study / "inputs/qualification", protocol)
+    require(sha(study / "EXECUTION_PLAN.json") == CONFIG["execution_plan_sha256"]
+        and protocol["source_manifest_sha256"] == CONFIG["source_manifest_sha256"]
+        and sha(study / "source/run_paired_diagnostic_v1.py") == CONFIG["runner_sha256"]
+        and protocol["runtime"]["environment_sha256"] == ENVIRONMENT_SHA,
+        "The reviewed scientific source, plan or numerical identity changed")
+    task = next(t for t in contract.task_rows(CONFIG["protocol_sha256"]) if t["execution_key"] == CONFIG["execution_key"])
+    require(all(task[k] == CONFIG[k] for k in ("mode", "ancestor", "arm", "step", "logical_task_id"))
+        and protocol["resources"] == contract.RESOURCES, "The original task or resource population changed")
+    completed = CONFIG["step"] - 1 if CONFIG["mode"] == "step" else CONFIG["step"]
+    require(bool(CONFIG["controller_predecessor_admission"]) == bool(completed)
+        and bool(CONFIG["controller_cohort_gate"]) == (CONFIG["mode"] == "readout"), "Missing or extra original controller receipt")
+    if not completed:
+        require(CONFIG["expected_parent"] == protocol["initial_transport_anchors"][CONFIG["ancestor"]],
+                "Initial original private anchor changed")
+    require("torch" not in sys.modules, "Registration imported a neural runtime")
+    return protocol, task, contract, admission
+
+
+def ancestor_input(study, root, downloads):
+    sources_path = study / "inputs/PUBLIC_SOURCES.json"
+    require(sha(sources_path) == CONFIG["public_sources_sha256"], "Original ancestor source metadata changed")
+    sources = json.loads(sources_path.read_bytes())
+    entry = next(r for r in sources["checkpoints"] if r["label"] == CONFIG["ancestor"])
+    url = "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/" + entry["original_commit"] + "/" + entry["original_path"]
+    require(entry["original_commit"] == "7db3b8347080326ded0cba037fc770df76c94a6a"
+        and entry["url"] == url and entry["compressed_sidecar_url"] == url + ".manifest.json.gz",
+        "Original ancestor revision changed")
+    destination = root / "inputs/original_ancestors" / safe_relative(entry["path"])
+    downloads.append(pinned_download(url, destination, entry["file_sha256"], sources["bounds"]["per_model_bytes"], entry["bytes"]))
+    sidecar = Path(str(destination) + ".manifest.json.gz")
+    downloads.append(pinned_download(entry["compressed_sidecar_url"], sidecar,
+        entry["compressed_sidecar_sha256"], sources["bounds"]["compressed_sidecar_bytes"]))
+    with gzip.open(sidecar, "rb") as stream:
+        body = stream.read(sources["bounds"]["decompressed_sidecar_bytes"] + 1)
+    require(len(body) <= sources["bounds"]["decompressed_sidecar_bytes"], "Original sidecar exceeds byte bound")
+    value = json.loads(body)
+    require(value["file_sha256"] == entry["file_sha256"] and value["model_sha256"] == entry["model_sha256"],
+            "Original ancestor sidecar binding differs")
+    return root / "inputs/original_ancestors"
+
+
+def main():
+    began = time.monotonic()
+    require(re.fullmatch(r"ndu-proper-diag-88bf-[0-9a-f]{12}-[0-9]{2}", CONFIG["execution_key"]), "Unsafe original task key")
+    working = Path("/kaggle/working").resolve()
+    require(Path.cwd().resolve() == working and working.is_dir(), "Expected official Kaggle working directory")
+    workspace = Path("/tmp") / CONFIG["execution_key"]
+    mkdir_new(workspace); root = workspace / "raw"; mkdir_new(root)
+    intent = {"schema": "hepta.paired-diagnostic.original-provider-intent.v1", **{k: CONFIG[k] for k in
+        ("execution_key", "logical_task_id", "logical_label", "mode", "ancestor", "arm", "step", "protocol_sha256",
+         "source_manifest_sha256", "study_archive_sha256", "kernel_source", "parent_provider_request_id")},
+        "provider": "kaggle", "account": "qiqian", "accelerator": "cpu", "kaggle_internet": True,
+        "kernel_source_is_explicit_original_version": True, "automatic_retry": False,
+        "controller_small_receipts_via_exact_source_CONFIG": True, "private_checkpoint_public_upload": False}
+    write_json(root / "TRANSPORT_CLAIM.json", intent); write_json(working / "PROVIDER_INTENT.json", intent)
+    write_json(root / "ORIGINAL_CONFIG.json", CONFIG)
+    result = {**intent, "schema": "hepta.paired-diagnostic.kaggle-original-envelope.v1",
+        "environment_sha256": ENVIRONMENT_SHA, "provider_wall_limit_seconds": 600,
+        "scientific_process_limit_seconds": 480, "scientific_process_started": False,
+        "scientific_returncode": None, "scientific_timeout": False,
+        "optimizer_updates_planned": 1 if CONFIG["mode"] == "step" else 0,
+        "full_original_prefix_retention_required": True, "official_ledger_admission_performed_here": False}
+    child, cold_result = None, None
+    try:
+        free = {"raw_filesystem": shutil.disk_usage(root).free, "working_filesystem": shutil.disk_usage(working).free}
+        write_json(root / "RESOURCE_ADMISSION.json", {"free_disk_bytes": free,
+            "minimum_free_disk_bytes": 8 * 1024**3, "task_storage_budget_bytes": 2 * 1024**3,
+            "working_initial_files": inventory(working), "all_input_reconstructions_and_mounts_also_charged": True})
+        require(min(free.values()) >= 8 * 1024**3, "Insufficient registered free disk")
+        inputs = root / "inputs"; mkdir_new(inputs)
+        study_archive = inputs / "SEALED_STUDY.tar.gz"
+        downloads = [pinned_download(CONFIG["study_archive_url"], study_archive,
+            CONFIG["study_archive_sha256"], CONFIG["study_archive_bytes"], CONFIG["study_archive_bytes"])]
+        study = extract_regular(study_archive, inputs, "paired-diagnostic-v1", 17)
+        protocol, task, contract, admission = registration(study)
+        write_json(root / "REGISTRATION.json", {"execution_key": task["execution_key"],
+            "logical_task_id": task["logical_task_id"], "protocol_sha256": CONFIG["protocol_sha256"],
+            "qualification_admission": protocol["qualification_admission"], "new_neural_calls": 0})
+        base_archive = inputs / "SEALED_BASE.tar.gz"
+        downloads.append(pinned_download(CONFIG["base_archive_url"], base_archive, BASE_SHA, 279759, 279759))
+        base = extract_regular(base_archive, inputs, "temporal-logmass-v2", 79)
+        base_manifest = base / "source/TEMPORAL_SOURCE_MANIFEST_V2.json"
+        require(sha(base_manifest) == BASE_SOURCE_SHA and sha(study / "inputs/CHECKPOINTS.json") == ANCESTOR_MANIFEST_SHA
+            and sha(study / "inputs/KAGGLE_ENVIRONMENT_PROBE.json") == PROBE_SHA, "Immutable base inputs changed")
+        qualified_archive = inputs / "SEALED_QUALIFIED_ESTIMATOR.tar.gz"
+        downloads.append(pinned_download(CONFIG["qualification_archive_url"], qualified_archive,
+            contract.QUALIFICATION_ARCHIVE, 35551, 35551))
+        qualified = extract_regular(qualified_archive, inputs, "paired-global-qualification-v1", 12)
+        admission.verify_frozen_estimator(qualified / "source")
+        completed = CONFIG["step"] - 1 if CONFIG["mode"] == "step" else CONFIG["step"]
+        ancestor_root = None if completed else ancestor_input(study, root, downloads)
+        write_json(root / "INPUT_TRANSPORT.json", {"files": downloads, "original_input_bytes_verified": True})
+        helpers = root / "operations"; mkdir_new(helpers)
+        helper = CONFIG["cold_helper"]
+        body = base64.b64decode(helper["data_base64"], validate=True)
+        require(len(body) == helper["bytes"] <= 65536 and hashlib.sha256(body).hexdigest() == helper["sha256"],
+                "Reviewed cold-input operational source changed")
+        helper_path = helpers / "paired_diagnostic_cold_input_v1.py"; write_bytes(helper_path, body)
+        spec = importlib.util.spec_from_file_location("original_diagnostic_cold_input", helper_path)
+        cold = importlib.util.module_from_spec(spec); spec.loader.exec_module(cold)
+        cold_result = cold.prepare(CONFIG, protocol, task, workspace, root, working, globals())
+        admission.admit_cold_transport(root / "COLD_INPUT_ADMISSION.json", cold_result["admission_sha256"],
+            protocol, CONFIG["protocol_sha256"], task, CONFIG["expected_parent"])
+        if completed:
+            previous, _, _ = admission.admit_predecessor(cold_result["predecessor_root"],
+                CONFIG["controller_predecessor_admission"]["sha256"], protocol, CONFIG["protocol_sha256"],
+                CONFIG["ancestor"], CONFIG["arm"], completed)
+            require(previous["transport_parent"] == CONFIG["expected_parent"], "Mounted predecessor differs from its official admission")
+        cohort_path = None
+        if CONFIG["controller_cohort_gate"] is not None:
+            cohort_path = cold.controller_receipt(CONFIG["controller_cohort_gate"], inputs / "COHORT_READY.json", globals())
+        argv = [sys.executable, "-B", str(study / "source/run_paired_diagnostic_v1.py"),
+            "--mode", CONFIG["mode"], "--ancestor", CONFIG["ancestor"], "--step", str(CONFIG["step"]),
+            "--protocol", str(study / "PAIRED_DIAGNOSTIC_PROTOCOL_V1.json"), "--protocol-sha256", CONFIG["protocol_sha256"],
+            "--source-manifest", str(study / "source/PAIRED_DIAGNOSTIC_SOURCE_MANIFEST_V1.json"),
+            "--qualification-source-root", str(qualified / "source"), "--qualification-gate-root", str(study / "inputs/qualification"),
+            "--cold-input-admission", str(root / "COLD_INPUT_ADMISSION.json"), "--cold-input-admission-sha256", cold_result["admission_sha256"],
+            "--base-archive", str(base_archive), "--base-source-manifest", str(base_manifest),
+            "--ancestor-manifest", str(study / "inputs/CHECKPOINTS.json"), "--execution-key", CONFIG["execution_key"],
+            "--output", str(root / "scientific_result")]
+        if CONFIG["arm"] is not None: argv += ["--arm", CONFIG["arm"]]
+        if ancestor_root is not None: argv += ["--ancestor-root", str(ancestor_root)]
+        if completed: argv += ["--predecessor-root", str(cold_result["predecessor_root"]),
+            "--predecessor-admission-sha256", CONFIG["controller_predecessor_admission"]["sha256"]]
+        if cohort_path is not None: argv += ["--cohort-gate", str(cohort_path), "--cohort-gate-sha256", CONFIG["controller_cohort_gate"]["sha256"]]
+        write_json(root / "ARGV.json", argv)
+        remaining = min(480.0, 480.0 - (time.monotonic() - began))
+        require(remaining > 0 and "torch" not in sys.modules, "Pre-neural admission exhausted the bounded task window")
+        environment = dict(os.environ)
+        environment.update(PYTHONDONTWRITEBYTECODE="1", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
+        write_json(root / "PROCESS_START_INTENT.json", {"argv": argv, "timeout_seconds": remaining,
+            "cold_input_admission_sha256": cold_result["admission_sha256"], "old_execution_replayed": False})
+        before, science_began = resource.getrusage(resource.RUSAGE_CHILDREN), time.monotonic()
+        with (root / "SCIENCE_STDOUT.log").open("xb") as stdout, (root / "SCIENCE_STDERR.log").open("xb") as stderr:
+            try:
+                child = subprocess.Popen(argv, cwd=root, env=environment, stdout=stdout, stderr=stderr, start_new_session=True)
+                result["scientific_process_started"] = True
+                write_json(root / "PROCESS_LAUNCHED.json", {"pid": child.pid, "argv_sha256": sha(root / "ARGV.json")})
+                try: result["scientific_returncode"] = child.wait(timeout=remaining)
+                except subprocess.TimeoutExpired:
+                    result["scientific_timeout"] = True; stop_owned_child(child); result["scientific_returncode"] = child.returncode
+            finally:
+                stop_owned_child(child); stdout.flush(); os.fsync(stdout.fileno()); stderr.flush(); os.fsync(stderr.fileno())
+        after = resource.getrusage(resource.RUSAGE_CHILDREN)
+        result.update(scientific_wall_seconds=time.monotonic()-science_began,
+            scientific_cpu_seconds=after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime,
+            scientific_peak_rss_kib=after.ru_maxrss)
+    except BaseException as error:
+        stop_owned_child(child)
+        result.update(envelope_exception_type=type(error).__name__, envelope_exception=str(error))
+        write_bytes(root / "ENVELOPE_FAILURE.txt", traceback.format_exc().encode())
+    result["scientific_exit_succeeded"] = (result["scientific_process_started"] and result["scientific_returncode"] == 0
+        and not result["scientific_timeout"] and "envelope_exception" not in result)
+    task_path = root / "scientific_result/TASK.json"
+    result["original_task_sha256"] = sha(task_path) if task_path.is_file() else None
+    mount_observation = root / "MOUNT_OBSERVATION.json"
+    mount_observed = json.loads(mount_observation.read_bytes()) if mount_observation.is_file() else None
+    mount_complete = mount_observed is not None and mount_observed["inventory_complete"] is True
+    known_mounted_bytes = mount_observed["all_input_regular_bytes"] if mount_observed is not None else 0
+    mounted_bytes = known_mounted_bytes if mount_complete else None
+    cold_root = workspace / "cold_original_input"
+    if cold_result is None and cold_root.exists():
+        cold_root.rename(root / "FAILED_COLD_INPUT_REMAINDER"); fsync_directory(root)
+    cold_rows = inventory(cold_root) if cold_root.exists() else []
+    write_json(root / "REFERENCE_INPUT_STORAGE.json", {"mounted_input_regular_bytes": mounted_bytes,
+        "input_mount_inventory_complete": mount_complete, "known_input_regular_bytes_lower_bound": known_mounted_bytes,
+        "verified_parent_reconstruction_files": cold_rows,
+        "verified_parent_reconstruction_bytes": sum(r["bytes"] for r in cold_rows),
+        "only_verified_original_parent_inputs_excluded_from_new_export": cold_result is not None,
+        "parent_complete_retention_is_independent": True})
+    result["wall_seconds_before_retention"] = time.monotonic()-began
+    write_json(root / "ENVELOPE.json", result)
+    rows = inventory(root)
+    index_sha = write_json(root / "COMPLETE_TREE.json", {"schema": "hepta.complete-tree-index.v1",
+        "index_excludes_only_itself": True, "files": rows, "failure_prefix_files_filtered": False})
+    archive_path = workspace / "COMPLETE_ORIGINAL.tar.gz"
+    with tarfile.open(archive_path, "x:gz", compresslevel=1) as archive:
+        for row in [*rows, {"path": "COMPLETE_TREE.json"}]:
+            archive.add(root / row["path"], arcname=row["path"], recursive=False)
+    with archive_path.open("rb") as stream: os.fsync(stream.fileno())
+    fsync_directory(workspace)
+    manifest = {"schema": "hepta.paired-diagnostic.complete-archive-parts.v1",
+        "execution_key": CONFIG["execution_key"], "logical_label": CONFIG["logical_label"],
+        "protocol_sha256": CONFIG["protocol_sha256"], "source_manifest_sha256": CONFIG["source_manifest_sha256"],
+        "complete_tree_sha256": index_sha, "raw_regular_files": len(rows)+1,
+        "raw_bytes_excluding_index": sum(r["bytes"] for r in rows), "all_original_success_or_failure_prefix_bytes_archived": True,
+        "admitted_parent_full_bytes_retained_by_exact_reference": cold_result is not None,
+        "archive_contains_all_current_raw_and_consumed_inputs_stdout_stderr_and_scientific_files": True,
+        "scientific_exit_succeeded": result["scientific_exit_succeeded"], "original_task_sha256": result["original_task_sha256"],
+        "collected_or_qualified": False}
+    export_archive(archive_path, working, manifest)
+    manifest_sha = write_json(working / "ARCHIVE_MANIFEST.json", manifest)
+    known_stored = sum(r["bytes"] for r in inventory(workspace)) + sum(r["bytes"] for r in inventory(working)) + known_mounted_bytes
+    stored = known_stored if mount_complete else None
+    result.update(archive_manifest_sha256=manifest_sha, archive_sha256=manifest["archive_sha256"], archive_bytes=manifest["archive_bytes"],
+        local_archive_within_reserved_envelope=manifest["local_archive_within_reserved_envelope"],
+        raw_plus_archive_plus_export_plus_all_inputs_storage_bytes_before_result=stored,
+        input_mount_inventory_complete=mount_complete, known_total_owned_storage_bytes_lower_bound=known_stored,
+        mounted_input_storage_bytes=mounted_bytes, verified_parent_reconstruction_storage_bytes=sum(r["bytes"] for r in cold_rows),
+        task_storage_budget_bytes=2*1024**3, storage_within_budget_before_final_metadata=mount_complete and stored <= 2*1024**3,
+        provider_generated_manifest_and_logs_require_actual_collection_measurement=True,
+        whole_provider_export_accepted_here=False, scientific_qualification_claimed=False,
+        outer_wall_seconds_before_result=time.monotonic()-began)
+    write_json(working / "PAIRED_RESULT.json", result)
+    print(json.dumps({"execution_key": CONFIG["execution_key"], "scientific_exit_succeeded": result["scientific_exit_succeeded"],
+        "original_task_sha256": result["original_task_sha256"], "archive_sha256": result["archive_sha256"],
+        "archive_bytes": result["archive_bytes"], "result_sha256": sha(working / "PAIRED_RESULT.json"),
+        "admission_still_requires_complete_retention_and_original_official_ledger": True}, sort_keys=True), flush=True)
+    # A preserved failure exits normally for provider export. Its original
+    # scientific/file ledger cannot authorize continuation or a fresh key.
+
+
+if __name__ == "__main__":
+    main()
+
