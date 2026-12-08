@@ -73,6 +73,21 @@ impl RawObject {
     pub(super) fn hash(&self, key: &str) -> Result<Digest32> {
         Ok(Digest32::of_bytes(self.raw(key)?.as_bytes()))
     }
+    pub(super) fn hash_without(&self, excluded: &str) -> Result<Digest32> {
+        self.raw(excluded)?;
+        let mut fields = Vec::new();
+        for (key, value) in &self.0 {
+            if !key.is_ascii() {
+                return Err("registered ASCII source fields required".into());
+            }
+            if key != excluded {
+                fields.push(format!("{}:{}", serde_json::to_string(key)?, value.get()));
+            }
+        }
+        Ok(Digest32::of_bytes(
+            format!("{{{}}}", fields.join(",")).as_bytes(),
+        ))
+    }
     pub(super) fn require_literal(&self, key: &str, expected: &str) -> Result<()> {
         if self.raw(key)? != expected {
             return Err(format!("invalid original {key}").into());
