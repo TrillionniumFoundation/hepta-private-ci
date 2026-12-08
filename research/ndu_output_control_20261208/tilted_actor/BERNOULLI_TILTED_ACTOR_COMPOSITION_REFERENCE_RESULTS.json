@@ -1,0 +1,111 @@
+{
+  "horizon": 2,
+  "models": 1,
+  "modes": [
+    {
+      "all_internal_and_outer_cost_mean": "0x29/0xe",
+      "all_internal_and_outer_cost_second_moment": "0x8c59/0xe5b",
+      "cost_mode": "K",
+      "cost_second_upper": "0xac8/0x1",
+      "gradient_second_moment": "0x121/0x2328",
+      "log_utility_gradient": [
+        "0x0/0x1",
+        "0x3/0x36b"
+      ],
+      "outer_edge_count_mean": "0x11/0x15",
+      "outer_edge_count_second_moment": "0x1d/0x15",
+      "rows": [
+        {
+          "alive_probability": "0x6/0xb",
+          "row_cost_mean": "0x6/0x5",
+          "row_cost_second_moment": "0x2a/0x19",
+          "row_cost_second_upper": "0x22/0x1",
+          "state": [
+            1,
+            1
+          ]
+        },
+        {
+          "alive_probability": "0x6/0xb",
+          "row_cost_mean": "0x6/0x5",
+          "row_cost_second_moment": "0x2a/0x19",
+          "row_cost_second_upper": "0x22/0x1",
+          "state": [
+            1,
+            0
+          ]
+        },
+        {
+          "alive_probability": "0xb/0x15",
+          "row_cost_mean": "0x17/0xa",
+          "row_cost_second_moment": "0x93/0x19",
+          "row_cost_second_upper": "0x5c/0x1",
+          "state": [
+            0,
+            0
+          ]
+        }
+      ],
+      "uniform_score_square_bound": "0x9/0x64"
+    },
+    {
+      "all_internal_and_outer_cost_mean": "0x14d/0x46",
+      "all_internal_and_outer_cost_second_moment": "0x3659/0x20d",
+      "cost_mode": "primitive",
+      "cost_second_upper": "0xac8/0x1",
+      "gradient_second_moment": "0x121/0x2328",
+      "log_utility_gradient": [
+        "0x0/0x1",
+        "0x3/0x36b"
+      ],
+      "outer_edge_count_mean": "0x11/0x15",
+      "outer_edge_count_second_moment": "0x1d/0x15",
+      "rows": [
+        {
+          "alive_probability": "0x6/0xb",
+          "row_cost_mean": "0xc/0x5",
+          "row_cost_second_moment": "0xa8/0x19",
+          "row_cost_second_upper": "0x22/0x1",
+          "state": [
+            1,
+            1
+          ]
+        },
+        {
+          "alive_probability": "0x6/0xb",
+          "row_cost_mean": "0xc/0x5",
+          "row_cost_second_moment": "0xa8/0x19",
+          "row_cost_second_upper": "0x22/0x1",
+          "state": [
+            1,
+            0
+          ]
+        },
+        {
+          "alive_probability": "0xb/0x15",
+          "row_cost_mean": "0x7/0x2",
+          "row_cost_second_moment": "0x45/0x5",
+          "row_cost_second_upper": "0x5c/0x1",
+          "state": [
+            0,
+            0
+          ]
+        }
+      ],
+      "uniform_score_square_bound": "0x9/0x64"
+    }
+  ],
+  "schema": "hepta.Bernoulli-tilted-actor.composition-pgf.v1",
+  "scope": {
+    "hard_cap_distribution_sampled": false,
+    "inner_oracle_scores_added_to_gradient": false,
+    "native_conditional_oracle_qualified": false,
+    "neural_calls": 0,
+    "optimizer_updates": 0,
+    "outer_futures_independent_of_internal_query_trees": true,
+    "random_draws": 0,
+    "reference_dependency_sha256": "3c08c4993bfb17b2bbbe6f8b40153d3e369cf116a3854cb5315d286e841e7c99",
+    "retry_laws_analytically_summed": true
+  },
+  "status": "passed"
+}
