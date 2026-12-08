@@ -79,6 +79,8 @@ pub struct CellHeadDualUpdateAttemptReceiptV1 {
     /// Includes failed fitter calls; no numerical success is inferred from it.
     pub fitter_call_elapsed_nanos: u128,
     pub numerical: Option<CellHeadDualNumericalObservationV1>,
+    /// A separate exact margin program; never a ridge fit receipt.
+    pub program: Option<crate::CellHeadGatedProgramObservationV1>,
     pub parent_retention_evaluations_attempted: u32,
     pub candidate_retention_evaluations_attempted: u32,
     pub elapsed_nanos: u128,
@@ -90,6 +92,7 @@ struct Calls {
     fit_attempted: bool,
     fitter_nanos: u128,
     numerical: Option<CellHeadDualNumericalObservationV1>,
+    program: Option<crate::CellHeadGatedProgramObservationV1>,
     parent_retention: u32,
     candidate_retention: u32,
 }
@@ -150,6 +153,7 @@ impl CellHeadDualUpdateLearnerV1<'_> {
     ) -> Result<CellHeadDualUpdateRequestV1, E> {
         let r = CellHeadDualUpdateRequestV1 {
             proposal_id,
+            objective_profile: self.material.objective.clone(),
             scope: self.data.scope.clone(),
             base_binding_digest: self.base,
             source_frontier: self.data.source_frontier,
@@ -171,7 +175,8 @@ impl CellHeadDualUpdateLearnerV1<'_> {
     }
     pub(crate) fn check_request(&self, r: &CellHeadDualUpdateRequestV1) -> Result<(), E> {
         request::encode(r)?;
-        if r.scope != self.data.scope
+        if r.objective_profile != self.material.objective
+            || r.scope != self.data.scope
             || r.base_binding_digest != self.base
             || r.source_frontier != self.data.source_frontier
             || r.dataset_digest != self.dataset
@@ -222,6 +227,7 @@ impl CellHeadDualUpdateLearnerV1<'_> {
             fit_attempted: calls.fit_attempted,
             fitter_call_elapsed_nanos: calls.fitter_nanos,
             numerical: calls.numerical,
+            program: calls.program,
             parent_retention_evaluations_attempted: calls.parent_retention,
             candidate_retention_evaluations_attempted: calls.candidate_retention,
             elapsed_nanos: start.elapsed().as_nanos(),
