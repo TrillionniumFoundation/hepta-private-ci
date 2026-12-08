@@ -398,11 +398,8 @@ pub fn select_resource_portfolio_shadow_v1(
             ));
         }
     }
-    if prices.len() != actions.len()
-        || actions
-            .values()
-            .any(|action| !prices.contains_key(&action.factor_id))
-    {
+    let action_factors: BTreeSet<_> = actions.values().map(|action| &action.factor_id).collect();
+    if prices.len() != actions.len() || !prices.keys().eq(action_factors) {
         return Err(ResourcePortfolioError::PricingBatchMismatch);
     }
 
@@ -897,6 +894,16 @@ mod tests {
         assert_eq!(result.aggregate_resources.tokens, 4);
         assert_eq!(result.disposition, ResourcePortfolioDispositionV1::Selected);
         assert!(!result.authority.grants_any());
+    }
+
+    #[test]
+    fn pricing_factors_must_bind_exactly_one_action_each() {
+        let mut request = input();
+        request.actions[1].factor_id = request.actions[0].factor_id.clone();
+        assert_eq!(
+            select_resource_portfolio_shadow_v1(request),
+            Err(ResourcePortfolioError::PricingBatchMismatch)
+        );
     }
 
     #[test]
