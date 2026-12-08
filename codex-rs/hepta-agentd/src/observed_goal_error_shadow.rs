@@ -151,26 +151,38 @@ impl ObservedGoalErrorShadowV1 {
     /// It performs no score/forward/cache load and grants no new numerical use;
     /// the separate activation lease remains mandatory in `preflight`.
     pub(crate) async fn require_recorded_source_current(
-        &self, identity: &AgentdIdentity, objective: Digest32,
+        &self,
+        identity: &AgentdIdentity,
+        objective: Digest32,
     ) -> SemanticPredictionResultV1<()> {
         if identity != &self.identity || objective.is_zero() {
             return Err("historical source belongs to another host generation or objective".into());
         }
-        self.publication.source.with_current(|check| {
-            check()?;
-            self.publication.require_completion()?;
-            let owner = self.owner.lock().map_err(|_| "Artifact owner poisoned")?;
-            let now = self.publication.source.dataset.owner.clock.now_unix_ms()? / 1000;
-            let current = owner.current_registry_view(now)?;
-            self.publication.lineage.require_current(&owner, &current, now)?;
-            super::artifact_lineage::require_manifest(&owner, &current, &self.manifest, now)?;
-            if self.selector.verify(&self.selection, &current, now)?.selection_digest() != self.selection_digest {
-                return Err("current recorded selection changed".into());
-            }
-            owner.revalidate_current_registry_view(&current, now)?;
-            check()?;
-            Ok(())
-        }).await
+        self.publication
+            .source
+            .with_current(|check| {
+                check()?;
+                self.publication.require_completion()?;
+                let owner = self.owner.lock().map_err(|_| "Artifact owner poisoned")?;
+                let now = self.publication.source.dataset.owner.clock.now_unix_ms()? / 1000;
+                let current = owner.current_registry_view(now)?;
+                self.publication
+                    .lineage
+                    .require_current(&owner, &current, now)?;
+                super::artifact_lineage::require_manifest(&owner, &current, &self.manifest, now)?;
+                if self
+                    .selector
+                    .verify(&self.selection, &current, now)?
+                    .selection_digest()
+                    != self.selection_digest
+                {
+                    return Err("current recorded selection changed".into());
+                }
+                owner.revalidate_current_registry_view(&current, now)?;
+                check()?;
+                Ok(())
+            })
+            .await
     }
 
     /// Run before a new backend forward, and again with the original features.
