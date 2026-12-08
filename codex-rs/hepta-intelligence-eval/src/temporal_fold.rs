@@ -80,6 +80,7 @@ pub enum TemporalFoldError {
     ActionLimit,
     DuplicateAction,
     UnsupportedAction,
+    StructuralZeroSource,
     Arithmetic,
 }
 
@@ -99,6 +100,15 @@ pub fn fit_temporal_fold(
     plan: &TemporalFoldPlan,
     training: &[OutcomeTrainingSample],
     targets: &[HeldOutTarget],
+) -> Result<TemporalFoldReceipt, TemporalFoldError> {
+    fit_temporal_fold_inner(plan, training, targets, None)
+}
+
+pub(crate) fn fit_temporal_fold_inner(
+    plan: &TemporalFoldPlan,
+    training: &[OutcomeTrainingSample],
+    targets: &[HeldOutTarget],
+    structural_zero: Option<&crate::DoublyRobustStructuralZeroV1>,
 ) -> Result<TemporalFoldReceipt, TemporalFoldError> {
     if plan.plan_digest.is_zero()
         || plan.minimum_per_action == 0
@@ -121,6 +131,10 @@ pub fn fit_temporal_fold(
     let mut windows = BTreeSet::new();
     let mut means: BTreeMap<StableId, (i128, usize)> = BTreeMap::new();
     let mut model_bytes = b"hepta.ope.temporal-fold.model.v1".to_vec();
+    if let Some(source) = structural_zero {
+        model_bytes = b"hepta.ope.DoublyRobustStructuralZeroV1.model.v1".to_vec();
+        model_bytes.extend_from_slice(source.source_digest().as_array());
+    }
     model_bytes.extend_from_slice(plan.plan_digest.as_array());
     push_id(&mut model_bytes, &plan.fold_id);
     model_bytes.extend_from_slice(&plan.training_watermark.to_be_bytes());
@@ -210,22 +224,28 @@ pub fn fit_temporal_fold(
             if !seen.insert(action) {
                 return Err(TemporalFoldError::DuplicateAction);
             }
-            let (sum, count) = means
-                .get(action)
-                .ok_or(TemporalFoldError::UnsupportedAction)?;
-            if *count < plan.minimum_per_action {
-                return Err(TemporalFoldError::UnsupportedAction);
-            }
-            let count = i128::try_from(*count).map_err(|_| TemporalFoldError::Arithmetic)?;
-            let quotient = sum / count;
-            let twice_remainder = (sum % count) * 2;
-            let rounded = quotient
-                + i128::from(
-                    twice_remainder > count || (twice_remainder == count && quotient % 2 != 0),
-                );
-            let prediction = FixedQ32::from_raw(
-                i64::try_from(rounded).map_err(|_| TemporalFoldError::Arithmetic)?,
-            );
+            let prediction = if structural_zero
+                .is_some_and(|source| source.is_zero(&target.decision_id, action))
+            {
+                FixedQ32::ZERO
+            } else {
+                let (sum, count) = means
+                    .get(action)
+                    .ok_or(TemporalFoldError::UnsupportedAction)?;
+                if *count < plan.minimum_per_action {
+                    return Err(TemporalFoldError::UnsupportedAction);
+                }
+                let count = i128::try_from(*count).map_err(|_| TemporalFoldError::Arithmetic)?;
+                let quotient = sum / count;
+                let twice_remainder = (sum % count) * 2;
+                let rounded = quotient
+                    + i128::from(
+                        twice_remainder > count || (twice_remainder == count && quotient % 2 != 0),
+                    );
+                FixedQ32::from_raw(
+                    i64::try_from(rounded).map_err(|_| TemporalFoldError::Arithmetic)?,
+                )
+            };
             push_id(&mut bytes, action);
             bytes.extend_from_slice(&prediction.raw().to_be_bytes());
             outcomes.push((action.clone(), prediction));

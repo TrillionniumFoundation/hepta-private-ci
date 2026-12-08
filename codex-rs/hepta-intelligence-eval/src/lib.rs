@@ -37,6 +37,7 @@ mod product_runner;
 mod self_evolution_selection;
 mod sequential;
 mod signed_evaluation;
+mod structural_zero;
 mod temporal_evaluation;
 mod temporal_fold;
 
@@ -185,6 +186,9 @@ pub use signed_evaluation::decide_with_signed_evidence_v2;
 pub use signed_evaluation::evaluation_signing_payload_v1;
 pub use signed_evaluation::evaluation_signing_payload_v2;
 
+pub use structural_zero::DoublyRobustActionMassV1;
+pub use structural_zero::DoublyRobustPolicySourceV1;
+pub use structural_zero::DoublyRobustStructuralZeroV1;
 pub use temporal_evaluation::TemporalEvaluationError;
 pub use temporal_evaluation::TemporalEvaluationPlan;
 pub use temporal_evaluation::TemporalEvaluationReceipt;
