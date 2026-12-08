@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.proper-harmonic.root-independent-math-review.v1",
+  "reviewed_proofs": {
+    "HARMONIC_PROPRIETY_AND_DATA_FILTRATION.zh-CN.md": "fe251740b6e365acba84f41ce48ea270d647d6d974f7f7540683e3f9cdb7a94f",
+    "RECURSIVE_PROPRIETY_BOUNDARY.zh-CN.md": "7a785b5467dbc9a3edda03b8ad2e59e4069a8ddc66c596badc9340414d4b4eb5"
+  },
+  "references_previously_executed_independently_by_root": [
+    {
+      "source": "proper_harmonic_reference.py",
+      "source_sha256": "91b8843d069f457ec0cd63350f1a96c1bf0e74c9210b40cf1bfd459475b0daf6",
+      "original_result": "proper_harmonic_reference_results.json",
+      "independent_result": "proper_harmonic_root_recheck.json",
+      "original_and_independent_result_sha256": "5404ac67f9e8a7ab0fb1d4391b28596c25e1f9ef8094cd97f9820b0082fa6aae",
+      "byte_exact": true,
+      "new_execution_in_this_publication_step": false
+    },
+    {
+      "source": "recursive_propriety_reference.py",
+      "source_sha256": "1af8856dab6e5b15a42832f49e1f1f1441410e7296e696059ff32ce366406c46",
+      "original_result": "recursive_propriety_reference_results.json",
+      "independent_result": "recursive_propriety_root_recheck.json",
+      "original_and_independent_result_sha256": "4789399e23de3895c1f907c1003bf258bc85dbf9f7ac3986f8d578900a147859",
+      "byte_exact": true,
+      "new_execution_in_this_publication_step": false
+    }
+  ],
+  "review": {
+    "fixed_external_characteristic_kernel_required": true,
+    "data_target_averaged_inside_global_reciprocal_moment": true,
+    "independent_complete_data_cases_for_A_and_D": true,
+    "single_target_harmonic_counterexample_exact": true,
+    "positive_flow_recursive_counterexample_does_not_leak_target": true,
+    "global_harmonic_population_gradient_only_positive_scalar_rescaling": true,
+    "K8_r2_comparison_matches_forward_and_graph_counts_not_all_physical_costs": true,
+    "finite_reference_is_not_native_global_unbiasedness_or_moment_certificate": true
+  },
+  "neural_calls": 0,
+  "random_draws": 0,
+  "optimizer_updates": 0,
+  "formal_TRAIN_DEV_TEST_opened": false,
+  "native_candidate_sources_or_training_draft_admitted": false,
+  "old_unknown_requests_replayed_or_reclassified": false
+}

@@ -1,0 +1,615 @@
+{
+  "TRAIN_DEV_TEST_opened": false,
+  "conjugated_tower": {
+    "different_aggregator_than_original_positive_flow_NDU": true,
+    "partitions": [
+      "trivial",
+      "first_output",
+      "two_outputs",
+      "target_only_evaluator_information"
+    ],
+    "target_only_partition_does_not_enter_generator": true,
+    "value_and_gradient_partition_checks": 48
+  },
+  "exogenous_conditional_sufficiency": {
+    "candidate_law_pairs": 25,
+    "fixed_exogenous_state_weights": [
+      "1/3",
+      "2/3"
+    ],
+    "state_law_and_flow_independent_of_generator_and_policy": true,
+    "target_distribution_averaged_inside_each_local_reciprocal": true,
+    "true_conditional_laws": [
+      "3/4",
+      "1/2"
+    ],
+    "unique_grid_optimum": [
+      "3/4",
+      "1/2"
+    ]
+  },
+  "neural_calls": 0,
+  "optimizer_updates": 0,
+  "parent_source_sha256": "91b8843d069f457ec0cd63350f1a96c1bf0e74c9210b40cf1bfd459475b0daf6",
+  "positive_flow_counterexample": {
+    "P_A": "3/4",
+    "complete_terminal_outcomes_per_model": 8,
+    "original_optimum": {
+      "conjugated": {
+        "gradient": [
+          "2862252/261824761",
+          "0",
+          "0"
+        ],
+        "value": "38369/32362"
+      },
+      "global_q": {
+        "gradient": [
+          "-1/86",
+          "0",
+          "0"
+        ],
+        "value": "16181/22188"
+      },
+      "nodes": [
+        {
+          "U1": {
+            "gradient": [
+              "0",
+              "0",
+              "0"
+            ],
+            "value": "7/6"
+          },
+          "key": [
+            0,
+            0
+          ],
+          "mass": {
+            "gradient": [
+              "63/43",
+              "0",
+              "0"
+            ],
+            "value": "3969/7396"
+          },
+          "q": {
+            "gradient": [
+              "0",
+              "0",
+              "0"
+            ],
+            "value": "3/4"
+          }
+        },
+        {
+          "U1": {
+            "gradient": [
+              "0",
+              "0",
+              "0"
+            ],
+            "value": "5/4"
+          },
+          "key": [
+            0,
+            1
+          ],
+          "mass": {
+            "gradient": [
+              "-20/43",
+              "0",
+              "0"
+            ],
+            "value": "1449/7396"
+          },
+          "q": {
+            "gradient": [
+              "0",
+              "0",
+              "0"
+            ],
+            "value": "2/3"
+          }
+        },
+        {
+          "U1": {
+            "gradient": [
+              "0",
+              "0",
+              "0"
+            ],
+            "value": "5/4"
+          },
+          "key": [
+            1,
+            0
+          ],
+          "mass": {
+            "gradient": [
+              "-20/43",
+              "0",
+              "0"
+            ],
+            "value": "1449/7396"
+          },
+          "q": {
+            "gradient": [
+              "0",
+              "0",
+              "0"
+            ],
+            "value": "2/3"
+          }
+        },
+        {
+          "U1": {
+            "gradient": [
+              "0",
+              "0",
+              "0"
+            ],
+            "value": "23/22"
+          },
+          "key": [
+            1,
+            1
+          ],
+          "mass": {
+            "gradient": [
+              "-23/43",
+              "0",
+              "0"
+            ],
+            "value": "529/7396"
+          },
+          "q": {
+            "gradient": [
+              "0",
+              "0",
+              "0"
+            ],
+            "value": "11/12"
+          }
+        }
+      ],
+      "original": {
+        "gradient": [
+          "0",
+          "0",
+          "0"
+        ],
+        "value": "198/181"
+      },
+      "original_denominator": {
+        "gradient": [
+          "0",
+          "0",
+          "0"
+        ],
+        "value": "181/215"
+      }
+    },
+    "positive_quadratic_coefficient": "172/805",
+    "same_terminal_law_different_information_timing": {
+      "coarse": "153/140",
+      "fine": {
+        "gradient": [
+          "-38640/7349521",
+          "0",
+          "0"
+        ],
+        "value": "5931/5422"
+      }
+    },
+    "target_used_in_generation_or_prefix": false,
+    "truth": {
+      "conjugated": {
+        "gradient": [
+          "0",
+          "0",
+          "0"
+        ],
+        "value": "83/70"
+      },
+      "global_q": {
+        "gradient": [
+          "0",
+          "0",
+          "0"
+        ],
+        "value": "35/48"
+      },
+      "nodes": [
+        {
+          "U1": {
+            "gradient": [
+              "0",
+              "0",
+              "0"
+            ],
+            "value": "7/6"
+          },
+          "key": [
+            0,
+            0
+          ],
+          "mass": {
+            "gradient": [
+              "3/2",
+              "0",
+              "0"
+            ],
+            "value": "9/16"
+          },
+          "q": {
+            "gradient": [
+              "0",
+              "0",
+              "0"
+            ],
+            "value": "3/4"
+          }
+        },
+        {
+          "U1": {
+            "gradient": [
+              "0",
+              "0",
+              "0"
+            ],
+            "value": "5/4"
+          },
+          "key": [
+            0,
+            1
+          ],
+          "mass": {
+            "gradient": [
+              "-1/2",
+              "0",
+              "0"
+            ],
+            "value": "3/16"
+          },
+          "q": {
+            "gradient": [
+              "0",
+              "0",
+              "0"
+            ],
+            "value": "2/3"
+          }
+        },
+        {
+          "U1": {
+            "gradient": [
+              "0",
+              "0",
+              "0"
+            ],
+            "value": "5/4"
+          },
+          "key": [
+            1,
+            0
+          ],
+          "mass": {
+            "gradient": [
+              "-1/2",
+              "0",
+              "0"
+            ],
+            "value": "3/16"
+          },
+          "q": {
+            "gradient": [
+              "0",
+              "0",
+              "0"
+            ],
+            "value": "2/3"
+          }
+        },
+        {
+          "U1": {
+            "gradient": [
+              "0",
+              "0",
+              "0"
+            ],
+            "value": "23/22"
+          },
+          "key": [
+            1,
+            1
+          ],
+          "mass": {
+            "gradient": [
+              "-1/2",
+              "0",
+              "0"
+            ],
+            "value": "1/16"
+          },
+          "q": {
+            "gradient": [
+              "0",
+              "0",
+              "0"
+            ],
+            "value": "11/12"
+          }
+        }
+      ],
+      "original": {
+        "gradient": [
+          "-38640/7349521",
+          "0",
+          "0"
+        ],
+        "value": "5931/5422"
+      },
+      "original_denominator": {
+        "gradient": [
+          "6/805",
+          "0",
+          "0"
+        ],
+        "value": "2711/3220"
+      }
+    },
+    "unique_original_optimum_Q_A": "63/86"
+  },
+  "positive_flow_family": [
+    {
+      "P_A": "1/6",
+      "bias": "0",
+      "optimum_Q_A": "1/6",
+      "positive_flow": "0",
+      "truth_derivative": "0"
+    },
+    {
+      "P_A": "1/6",
+      "bias": "5/8223",
+      "optimum_Q_A": "917/5482",
+      "positive_flow": "1/100",
+      "truth_derivative": "5726591640/28804163036401"
+    },
+    {
+      "P_A": "1/6",
+      "bias": "1/57",
+      "optimum_Q_A": "7/38",
+      "positive_flow": "1/2",
+      "truth_derivative": "39060/7327849"
+    },
+    {
+      "P_A": "1/6",
+      "bias": "5/204",
+      "optimum_Q_A": "13/68",
+      "positive_flow": "1",
+      "truth_derivative": "90090/12439729"
+    },
+    {
+      "P_A": "1/6",
+      "bias": "50/1311",
+      "optimum_Q_A": "179/874",
+      "positive_flow": "10",
+      "truth_derivative": "3851578800/359674873441"
+    },
+    {
+      "P_A": "1/4",
+      "bias": "0",
+      "optimum_Q_A": "1/4",
+      "positive_flow": "0",
+      "truth_derivative": "0"
+    },
+    {
+      "P_A": "1/4",
+      "bias": "3/4876",
+      "optimum_Q_A": "611/2438",
+      "positive_flow": "1/100",
+      "truth_derivative": "226236192/1174706977921"
+    },
+    {
+      "P_A": "1/4",
+      "bias": "3/172",
+      "optimum_Q_A": "23/86",
+      "positive_flow": "1/2",
+      "truth_derivative": "38640/7349521"
+    },
+    {
+      "P_A": "1/4",
+      "bias": "3/124",
+      "optimum_Q_A": "17/62",
+      "positive_flow": "1",
+      "truth_derivative": "57120/7946761"
+    },
+    {
+      "P_A": "1/4",
+      "bias": "15/404",
+      "optimum_Q_A": "29/101",
+      "positive_flow": "10",
+      "truth_derivative": "7661568/713415125"
+    },
+    {
+      "P_A": "1/3",
+      "bias": "0",
+      "optimum_Q_A": "1/3",
+      "positive_flow": "0",
+      "truth_derivative": "0"
+    },
+    {
+      "P_A": "1/3",
+      "bias": "1/2058",
+      "optimum_Q_A": "229/686",
+      "positive_flow": "1/100",
+      "truth_derivative": "17895663/121301744656"
+    },
+    {
+      "P_A": "1/3",
+      "bias": "2/147",
+      "optimum_Q_A": "17/49",
+      "positive_flow": "1/2",
+      "truth_derivative": "765/187489"
+    },
+    {
+      "P_A": "1/3",
+      "bias": "4/213",
+      "optimum_Q_A": "25/71",
+      "positive_flow": "1",
+      "truth_derivative": "36225/6465608"
+    },
+    {
+      "P_A": "1/3",
+      "bias": "40/1401",
+      "optimum_Q_A": "169/467",
+      "positive_flow": "10",
+      "truth_derivative": "9745047/1156112180"
+    },
+    {
+      "P_A": "1/2",
+      "bias": "0",
+      "optimum_Q_A": "1/2",
+      "positive_flow": "0",
+      "truth_derivative": "0"
+    },
+    {
+      "P_A": "1/2",
+      "bias": "0",
+      "optimum_Q_A": "1/2",
+      "positive_flow": "1/100",
+      "truth_derivative": "0"
+    },
+    {
+      "P_A": "1/2",
+      "bias": "0",
+      "optimum_Q_A": "1/2",
+      "positive_flow": "1/2",
+      "truth_derivative": "0"
+    },
+    {
+      "P_A": "1/2",
+      "bias": "0",
+      "optimum_Q_A": "1/2",
+      "positive_flow": "1",
+      "truth_derivative": "0"
+    },
+    {
+      "P_A": "1/2",
+      "bias": "0",
+      "optimum_Q_A": "1/2",
+      "positive_flow": "10",
+      "truth_derivative": "0"
+    },
+    {
+      "P_A": "2/3",
+      "bias": "0",
+      "optimum_Q_A": "2/3",
+      "positive_flow": "0",
+      "truth_derivative": "0"
+    },
+    {
+      "P_A": "2/3",
+      "bias": "-1/2058",
+      "optimum_Q_A": "457/686",
+      "positive_flow": "1/100",
+      "truth_derivative": "-17895663/121301744656"
+    },
+    {
+      "P_A": "2/3",
+      "bias": "-2/147",
+      "optimum_Q_A": "32/49",
+      "positive_flow": "1/2",
+      "truth_derivative": "-765/187489"
+    },
+    {
+      "P_A": "2/3",
+      "bias": "-4/213",
+      "optimum_Q_A": "46/71",
+      "positive_flow": "1",
+      "truth_derivative": "-36225/6465608"
+    },
+    {
+      "P_A": "2/3",
+      "bias": "-40/1401",
+      "optimum_Q_A": "298/467",
+      "positive_flow": "10",
+      "truth_derivative": "-9745047/1156112180"
+    },
+    {
+      "P_A": "3/4",
+      "bias": "0",
+      "optimum_Q_A": "3/4",
+      "positive_flow": "0",
+      "truth_derivative": "0"
+    },
+    {
+      "P_A": "3/4",
+      "bias": "-3/4876",
+      "optimum_Q_A": "1827/2438",
+      "positive_flow": "1/100",
+      "truth_derivative": "-226236192/1174706977921"
+    },
+    {
+      "P_A": "3/4",
+      "bias": "-3/172",
+      "optimum_Q_A": "63/86",
+      "positive_flow": "1/2",
+      "truth_derivative": "-38640/7349521"
+    },
+    {
+      "P_A": "3/4",
+      "bias": "-3/124",
+      "optimum_Q_A": "45/62",
+      "positive_flow": "1",
+      "truth_derivative": "-57120/7946761"
+    },
+    {
+      "P_A": "3/4",
+      "bias": "-15/404",
+      "optimum_Q_A": "72/101",
+      "positive_flow": "10",
+      "truth_derivative": "-7661568/713415125"
+    },
+    {
+      "P_A": "5/6",
+      "bias": "0",
+      "optimum_Q_A": "5/6",
+      "positive_flow": "0",
+      "truth_derivative": "0"
+    },
+    {
+      "P_A": "5/6",
+      "bias": "-5/8223",
+      "optimum_Q_A": "4565/5482",
+      "positive_flow": "1/100",
+      "truth_derivative": "-5726591640/28804163036401"
+    },
+    {
+      "P_A": "5/6",
+      "bias": "-1/57",
+      "optimum_Q_A": "31/38",
+      "positive_flow": "1/2",
+      "truth_derivative": "-39060/7327849"
+    },
+    {
+      "P_A": "5/6",
+      "bias": "-5/204",
+      "optimum_Q_A": "55/68",
+      "positive_flow": "1",
+      "truth_derivative": "-90090/12439729"
+    },
+    {
+      "P_A": "5/6",
+      "bias": "-50/1311",
+      "optimum_Q_A": "695/874",
+      "positive_flow": "10",
+      "truth_derivative": "-3851578800/359674873441"
+    }
+  ],
+  "profile": "hepta.recursive-propriety-boundary.exact-reference.v1",
+  "random_draws": 0,
+  "source_sha256": "1af8856dab6e5b15a42832f49e1f1f1441410e7296e696059ff32ce366406c46",
+  "status": "passed"
+}
