@@ -96,6 +96,9 @@ impl VerifiedUnixMillisecondTimeReceiptV1 {
     pub fn original_payload(&self) -> &[u8] {
         &self.original_payload
     }
+    pub(crate) fn original_verified(&self) -> &VerifiedLearningEvidenceV1 {
+        &self.verified
+    }
     pub fn issued_at(&self) -> UnixMicrosecondsV1 {
         self.issued
     }
