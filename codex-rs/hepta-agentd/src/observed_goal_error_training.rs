@@ -24,6 +24,15 @@ use std::os::unix::fs::DirBuilderExt;
 use std::path::PathBuf;
 use std::time::Instant;
 
+fn implementation_digest() -> Digest32 {
+    Digest32::of_parts(&[
+        include_bytes!("observed_goal_error_training.rs"),
+        include_bytes!("observed_goal_error_fit.rs"),
+        include_bytes!("observed_goal_error_model.rs"),
+        include_bytes!("observed_goal_error_storage.rs"),
+    ])
+}
+
 pub struct ObservedGoalErrorTrainingAttemptV1 {
     pub attempt_id: String,
     pub model_lease_id: String,
@@ -93,6 +102,7 @@ pub async fn train_observed_program_goal_error_v1(
     let sources_bytes = serde_json::to_vec(&dataset.originals)?;
     let intent = serde_json::to_vec(&serde_json::json!({
         "schema":"hepta.observed-program-risk-training-intent.v1", "recipe":RECIPE,
+        "training_code_sha256":implementation_digest().to_string(),
         "attempt_id":attempt.attempt_id, "parent_sha256":dataset.parent_digest.to_string(),
         "parent_parameters_sha256":Digest32::of_bytes(&parent_parameters).to_string(),
         "dataset_sha256":dataset.digest.to_string(), "ledger_dataset_sha256":dataset.frozen.snapshot.dataset_digest.to_string(),

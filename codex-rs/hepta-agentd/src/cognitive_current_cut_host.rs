@@ -593,3 +593,6 @@ fn checked_root(layout: &HeptaAgentLayout) -> Result<PathBuf> {
 #[cfg(test)]
 #[path = "cognitive_current_cut_host_tests.rs"]
 mod tests;
+
+#[path = "cognitive_current_cut_bundle.rs"]
+mod citation_bundle;

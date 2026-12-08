@@ -122,3 +122,15 @@ retries = 0
 filter = 'package(=codex-hepta-agentd) & binary(=cell_head_artifact_publication) & test(=dense_cell_head_publication_one_fit_current_shadow_and_refusals)'
 slow-timeout = { period = "30s", terminate-after = 4 }
 retries = 0
+
+# Exact opt-in actual-backend lifecycle: six actual forwards and a separate
+# cold process. Never automatically redispatch its registered program attempt.
+[[profile.default.overrides]]
+filter = 'package(=codex-hepta-agentd) & test(=observed_goal_error::shadow_live_tests::actual_normal_provider_shadow_cold_owners_and_revocation)'
+slow-timeout = { period = "30s", terminate-after = 6 }
+retries = 0
+
+[[profile.default.overrides]]
+filter = 'package(=codex-hepta-agentd) & test(=observed_goal_error::prospective_tests::actual_prospective_native_owners_record_only_and_original_ope)'
+slow-timeout = { period = "30s", terminate-after = 6 }
+retries = 0

@@ -6,6 +6,7 @@ use crate::SemanticPredictionResultV1;
 use crate::cell_semantic_process::read_bounded;
 use crate::cell_semantic_process::read_pinned;
 use crate::cell_semantic_wire::public_canonical_bytes;
+use crate::registered_execution_basis::RegisteredExecutionBasisV1;
 use codex_hepta_contracts::SignedFinalUseGrant;
 use codex_hepta_types::Digest32;
 use serde::Deserialize;
@@ -66,17 +67,17 @@ impl RegisteredSoftwareActionObservationV1 {
 pub(crate) fn observe_terminal(
     path: &Path,
     request: &RegisteredSoftwareActionRequestV1,
-    qualification: Digest32,
-    workload: Digest32,
+    basis: RegisteredExecutionBasisV1,
 ) -> SemanticPredictionResultV1<RegisteredSoftwareActionObservationV1> {
+    let workload = basis.workload();
     let request_bytes = public_canonical_bytes(&serde_json::to_value(request)?)?;
     let stored = read_bounded(&path.join("request.json"), 65536)?;
     if stored.strip_suffix(b"\n") != Some(request_bytes.as_slice()) {
         return Err("stored actor request changed".into());
     }
     read_pinned(
-        &path.join("qualification.bin"),
-        qualification,
+        &path.join(basis.source_name()),
+        basis.digest(),
         24 * 1024 * 1024,
     )?;
     read_pinned(&path.join("workload.json"), workload, 1024 * 1024)?;
@@ -113,13 +114,7 @@ pub(crate) fn observe_terminal(
                 .parse::<Digest32>()?
                 .into_array()
         || binding.destination_id != format!("registered-pure-software:{workload}")
-        || binding.scope_sha256
-            != Digest32::of_parts(&[
-                b"hepta.explicit-registered-fixture-program-execution.v1",
-                qualification.as_array(),
-                workload.as_array(),
-            ])
-            .into_array()
+        || binding.scope_sha256 != basis.effect_scope().into_array()
     {
         return Err("stored original actor grant or effect scope changed".into());
     }
@@ -206,7 +201,7 @@ pub(crate) fn observe_terminal(
             );
         }
     };
-    let mut source = b"hepta.agentd.selected-registered-program-observation.v1".to_vec();
+    let mut source = basis.observation_domain().to_vec();
     for bytes in [
         &request_bytes,
         &terminal,
@@ -218,7 +213,7 @@ pub(crate) fn observe_terminal(
         source.extend_from_slice(&(bytes.len() as u64).to_le_bytes());
         source.extend_from_slice(bytes);
     }
-    source.extend_from_slice(qualification.as_array());
+    source.extend_from_slice(basis.digest().as_array());
     source.extend_from_slice(workload.as_array());
     Ok(RegisteredSoftwareActionObservationV1 {
         request: request.clone(),

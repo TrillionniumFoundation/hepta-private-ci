@@ -39,6 +39,7 @@ pub async fn run(
     mut config: AgentdConfig,
     arg0_paths: Arg0DispatchPaths,
 ) -> Result<(), AgentdError> {
+    let control_response_timeout = config.control_response_timeout();
     let production_operations = config.take_production_operations();
     let borrowed_provider_auth_store = config.take_borrowed_provider_auth_store();
     let plasticity_bootstrap = config.take_plasticity_runtime_bootstrap();
@@ -309,7 +310,8 @@ pub async fn run(
         Arc::clone(&state),
         cancellation.clone(),
     )
-    .await?;
+    .await?
+    .with_response_timeout(control_response_timeout)?;
     // The single task host owns cancellation and joining on every exit path.
     // All fallible owner opens and control binding above precede task startup.
     let mut tasks = RuntimeTasks::new(cancellation.clone(), TASK_SHUTDOWN_GRACE)?;

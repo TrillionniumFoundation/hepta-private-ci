@@ -144,11 +144,21 @@ pub(super) fn read_original(
     {
         return Err("full original semantic prediction does not reproduce".into());
     }
-    let actual = frames(
-        &citations[1],
-        b"hepta.agentd.selected-registered-program-observation.v1",
-        64,
-    )?;
+    let independent_domain =
+        b"hepta.agentd.independently-verified-registered-program-observation.v1";
+    let independent = citations[1].starts_with(independent_domain);
+    if independent
+        && (relation["controller_source"] != "explicit-independent-registered-verification"
+            || !relation["canonical_observation_sha256"].is_null())
+    {
+        return Err("independent verification cannot claim a canonical selected policy".into());
+    }
+    let domain: &[u8] = if independent {
+        independent_domain
+    } else {
+        b"hepta.agentd.selected-registered-program-observation.v1"
+    };
+    let actual = frames(&citations[1], domain, 64)?;
     let descriptor: RegisteredSoftwareActionRequestV1 = serde_json::from_slice(actual[0])?;
     if public_canonical_bytes(&serde_json::to_value(&descriptor)?)? != actual[0] {
         return Err("original program descriptor changed".into());

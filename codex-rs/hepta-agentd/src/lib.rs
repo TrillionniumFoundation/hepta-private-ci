@@ -38,6 +38,8 @@ mod cell_semantic_number;
 mod cell_semantic_process;
 #[cfg(unix)]
 mod cell_semantic_provider;
+#[cfg(unix)]
+mod cell_semantic_research;
 mod cell_semantic_source;
 mod cell_semantic_wire;
 pub mod cell_split_owner;
@@ -78,7 +80,13 @@ mod plasticity_runtime;
 mod predecision_input;
 mod production_writer_host;
 mod prompt_runtime;
+mod prospective_behavior;
 mod qualification_writer;
+#[cfg(unix)]
+mod registered_execution_basis;
+pub use observed_goal_error::ProspectiveGoalErrorPoliciesV1;
+#[cfg(unix)]
+mod registered_outcome_origin;
 #[cfg(unix)]
 mod registered_software_action;
 #[cfg(unix)]
@@ -87,6 +95,10 @@ mod registered_software_outcome;
 mod registered_software_process;
 #[cfg(unix)]
 mod registered_software_result;
+#[cfg(unix)]
+mod registered_verification_controller;
+#[cfg(unix)]
+mod registered_verification_plan;
 mod reserved_terminal_source_binding;
 mod runtime;
 mod runtime_tasks;
@@ -160,6 +172,8 @@ pub use cell_semantic_provider::RegisteredSoftwareInvocationProviderV1;
 pub use cell_semantic_provider::RegisteredSoftwareInvocationTaskV1;
 #[cfg(unix)]
 pub use cell_semantic_provider::SoftwareOwnerComposerV1;
+#[cfg(unix)]
+pub use cell_semantic_research::SoftwareGoalErrorResearchSidecarV1;
 pub use cell_semantic_source::SemanticActivationV1;
 pub use cell_semantic_source::SemanticInferenceCostV1;
 pub use cell_semantic_source::SoftwarePredictionObservationV1;
@@ -181,13 +195,33 @@ pub use hcsn_pen_model::HcsnPenModelPredictionV1;
 pub use hcsn_pen_model::HcsnPenPhaseProfileV1;
 pub use hcsn_pen_model::PublishedHcsnPenPhaseModelV1;
 #[cfg(unix)]
+pub use observed_goal_error::OBSERVED_GOAL_ERROR_ARTIFACT_PROFILE_V1;
+#[cfg(unix)]
 pub use observed_goal_error::ObservedGoalErrorCandidateV1;
 #[cfg(unix)]
 pub use observed_goal_error::ObservedGoalErrorDatasetV1;
 #[cfg(unix)]
+pub use observed_goal_error::ObservedGoalErrorEvaluatorV1;
+#[cfg(unix)]
+pub use observed_goal_error::ObservedGoalErrorFeedbackConfigV1;
+#[cfg(unix)]
+pub use observed_goal_error::ObservedGoalErrorFeedbackConsumerV1;
+#[cfg(unix)]
+pub use observed_goal_error::ObservedGoalErrorFeedbackReceiptV1;
+#[cfg(unix)]
 pub use observed_goal_error::ObservedGoalErrorFitMeasurementsV1;
 #[cfg(unix)]
 pub use observed_goal_error::ObservedGoalErrorModelV1;
+#[cfg(unix)]
+pub use observed_goal_error::ObservedGoalErrorPublicationPinsV1;
+#[cfg(unix)]
+pub use observed_goal_error::ObservedGoalErrorPublicationV1;
+#[cfg(unix)]
+pub use observed_goal_error::ObservedGoalErrorReplayV1;
+#[cfg(unix)]
+pub use observed_goal_error::ObservedGoalErrorShadowAuthorityV1;
+#[cfg(unix)]
+pub use observed_goal_error::ObservedGoalErrorShadowV1;
 #[cfg(unix)]
 pub use observed_goal_error::ObservedGoalErrorSourceOwnerV1;
 #[cfg(unix)]
@@ -199,9 +233,17 @@ pub use observed_goal_error::ObservedGoalErrorTrainingExecutionV1;
 #[cfg(unix)]
 pub use observed_goal_error::ObservedGoalErrorUpdatePlanV1;
 #[cfg(unix)]
+pub use observed_goal_error::observed_goal_error_artifact_bytes_v1;
+#[cfg(unix)]
+pub use observed_goal_error::observed_goal_error_imported_parent_manifest_v1;
+#[cfg(unix)]
 pub use observed_goal_error::observed_goal_error_parameter_scope_v1;
 #[cfg(unix)]
+pub use observed_goal_error::observed_goal_error_shadow_binding_v1;
+#[cfg(unix)]
 pub use observed_goal_error::recover_observed_goal_error_candidate_v1;
+#[cfg(unix)]
+pub use observed_goal_error::score_cold_observed_goal_error_v1;
 #[cfg(unix)]
 pub use observed_goal_error::train_observed_program_goal_error_v1;
 pub use shared_terminal_cell::AgentdSharedReplayHostV1;
@@ -440,6 +482,18 @@ pub use prompt_runtime::AgentdPromptPipelineOwner;
 pub use prompt_runtime::AgentdPromptRuntimeError;
 pub use prompt_runtime::AgentdPromptRuntimeOwner;
 pub use prompt_runtime::PromptRuntimeStageDisposition;
+pub use prospective_behavior::PreparedProspectiveBehaviorV1;
+pub use prospective_behavior::PreparedProspectiveProgramV1;
+pub use prospective_behavior::ProspectiveBehaviorGeneratorV1;
+pub use prospective_behavior::ProspectiveBehaviorIntentV1;
+pub use prospective_behavior::ProspectiveBehaviorOwnerContextV1;
+pub use prospective_behavior::ProspectiveBehaviorPolicyV1;
+pub use prospective_behavior::ProspectiveBehaviorProcessConfigV1;
+pub use prospective_behavior::ProspectiveBehaviorProcessV1;
+pub use prospective_behavior::ProspectiveBehaviorRequestV1;
+pub use prospective_behavior::ProspectiveGoalErrorControllerV1;
+pub use prospective_behavior::ProspectiveIpsEvidenceV1;
+pub use prospective_behavior::ProspectiveProgramCaptureV1;
 #[cfg(unix)]
 pub use registered_software_action::PreparedRegisteredSoftwareActionV1;
 #[cfg(unix)]
@@ -464,6 +518,14 @@ pub use registered_software_process::RegisteredSoftwareProcessConfigV1;
 pub use registered_software_process::RegisteredSoftwareProcessV1;
 #[cfg(unix)]
 pub use registered_software_result::RegisteredSoftwareActionObservationV1;
+#[cfg(unix)]
+pub use registered_verification_controller::RegisteredVerificationControllerV1;
+#[cfg(unix)]
+pub use registered_verification_controller::RegisteredVerificationGeneratorV1;
+#[cfg(unix)]
+pub use registered_verification_plan::RegisteredVerificationIntentV1;
+#[cfg(unix)]
+pub use registered_verification_plan::RegisteredVerificationPlanV1;
 pub use runtime::run;
 pub use runtime_tasks::RuntimeTaskFailure;
 pub use runtime_tasks::RuntimeTasks;

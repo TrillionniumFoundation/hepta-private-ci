@@ -26,6 +26,9 @@ use tokio_util::sync::CancellationToken;
 #[path = "predecision_input_tests.rs"]
 mod predecision;
 
+#[path = "control_response_wait_tests.rs"]
+mod response_wait;
+
 fn id(value: &str) -> StableId {
     StableId::new(value).unwrap()
 }
@@ -47,7 +50,7 @@ fn resource(name: &str, class: &str, suffix: usize) -> serde_json::Value {
     })
 }
 
-fn profile_json() -> Vec<u8> {
+pub(crate) fn profile_json() -> Vec<u8> {
     let risk = json!({
         "evidenceSource": "profile.risk",
         "class": "principal",
@@ -123,6 +126,12 @@ fn profile_json() -> Vec<u8> {
 }
 
 fn request(fixture: &Fixture, sequence: u64, actions: &[&str]) -> AuthBusObjectiveIngress {
+    let mut request = unsigned_request(sequence, actions);
+    sign_request(fixture, &mut request);
+    request
+}
+
+pub(crate) fn unsigned_request(sequence: u64, actions: &[&str]) -> AuthBusObjectiveIngress {
     let mut source = json!({
         "requestId":format!("capture.{sequence}"),"principalScopeDigest":digit_digest('3'),
         "intentDigest":digit_digest('4'),"inputSchemaDigest":digit_digest('1'),
@@ -150,7 +159,7 @@ fn request(fixture: &Fixture, sequence: u64, actions: &[&str]) -> AuthBusObjecti
             .unwrap()
             .to_string()
     );
-    let mut request = AuthBusObjectiveIngress {
+    AuthBusObjectiveIngress {
         issuer_id: "issuer:test".into(),
         key_epoch: 1,
         message_id: format!("objective:{sequence}"),
@@ -170,10 +179,7 @@ fn request(fixture: &Fixture, sequence: u64, actions: &[&str]) -> AuthBusObjecti
             artifact_set_digest: digest("artifacts").to_string(),
             authority_epoch: 1,
         },
-    };
-
-    sign_request(fixture, &mut request);
-    request
+    }
 }
 
 fn sign_request(fixture: &Fixture, request: &mut AuthBusObjectiveIngress) {
@@ -219,6 +225,19 @@ async fn attach_with_profile(
     CancellationToken,
     tokio::task::JoinHandle<Result<(), crate::AgentdError>>,
 ) {
+    attach_with_wait(fixture, owner, profile, std::time::Duration::from_secs(2)).await
+}
+
+async fn attach_with_wait(
+    fixture: &Fixture,
+    owner: Arc<AgentdObjectiveInputOwnerV1>,
+    profile: Vec<u8>,
+    response_timeout: std::time::Duration,
+) -> (
+    AgentdClient,
+    CancellationToken,
+    tokio::task::JoinHandle<Result<(), crate::AgentdError>>,
+) {
     let identity = fixture.state.identity();
     let path = identity.home_root.join("objective-capture-profile.json");
     std::fs::write(&path, profile).unwrap();
@@ -233,6 +252,8 @@ async fn attach_with_profile(
         cancellation.clone(),
     )
     .await
+    .unwrap()
+    .with_response_timeout(response_timeout)
     .unwrap();
     let task = tokio::spawn(server.run());
     let client = AgentdClient::new(

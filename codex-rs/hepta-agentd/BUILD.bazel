@@ -26,9 +26,35 @@ _RESERVED_OWNER_TEST_FIXTURES = [
     "tests/fixtures/registered_software_hold/qualification.json",
 ]
 
+# The explicit development controller binds its compiled implementation bytes.
+_REGISTERED_VERIFICATION_SOURCES = [
+    "src/registered_verification_plan.rs",
+    "src/observed_goal_error_prospective.rs",
+    "src/prospective_behavior_decision.rs",
+    "src/prospective_behavior_controller.rs",
+    "src/prospective_behavior_process.rs",
+    "src/prospective_behavior_prepared.rs",
+    "src/prospective_behavior_wire.rs",
+    "src/prospective_behavior_observe.rs",
+    "src/prospective_behavior_evaluation.rs",
+    "src/registered_software_capture_source.rs",
+    "src/cognitive_current_cut_bundle.rs",
+    "src/registered_verification_controller.rs",
+    "src/registered_software_stage.rs",
+    "src/registered_software_process.rs",
+    "src/registered_software_result.rs",
+    "src/registered_execution_basis.rs",
+    "src/registered_outcome_origin.rs",
+    "src/registered_software_outcome.rs",
+    "src/observed_goal_error_training.rs",
+    "src/observed_goal_error_fit.rs",
+    "src/observed_goal_error_model.rs",
+    "src/observed_goal_error_storage.rs",
+]
+
 codex_rust_crate(
     name = "hepta-agentd",
-    compile_data = _HCSN_PEN_FIXTURES + _RESERVED_OWNER_TEST_FIXTURES,
+    compile_data = _HCSN_PEN_FIXTURES + _RESERVED_OWNER_TEST_FIXTURES + _REGISTERED_VERIFICATION_SOURCES,
     crate_name = "codex_hepta_agentd",
     extra_binaries_non_windows = ["//codex-rs/cli:codex"],
     integration_compile_data_extra = ["src/native_terminal_owners_test_support.rs"] + glob(["tests/fixtures/dense_cell_head_publication/**"]),
@@ -51,7 +77,7 @@ rust_library(
     name = "hepta-agentd-cognitive-write-qualification-lib",
     testonly = True,
     srcs = glob(["src/**/*.rs"]),
-    compile_data = _HCSN_PEN_FIXTURES + _RESERVED_OWNER_TEST_FIXTURES,
+    compile_data = _HCSN_PEN_FIXTURES + _RESERVED_OWNER_TEST_FIXTURES + _REGISTERED_VERIFICATION_SOURCES,
     crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
     crate_name = "codex_hepta_agentd",
     crate_root = "src/lib.rs",

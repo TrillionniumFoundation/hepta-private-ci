@@ -195,6 +195,20 @@ impl AgentdState {
                     captured.append
                 ))
             })?;
+        if let Some(feedback) = &host.feedback {
+            let result = match feedback.consume_original(action.request(), &captured).await {
+                Ok(receipt) => {
+                    serde_json::to_value(receipt).map_err(|error| invalid(&error.to_string()))?
+                }
+                Err(error) => {
+                    serde_json::json!({ "status":"research_unavailable", "authority":"NO_ADOPTION",
+                    "reason":error.to_string(), "actual_outcome_preserved":true, "retry_execution":false })
+                }
+            };
+            host.process
+                .record_feedback_research(&action, &result)
+                .map_err(error)?;
+        }
         tracing::info!(run_id = %record.snapshot.run_id, source_digest = %observation.source_digest(),
             outcome_operation = ?observation.operation_id(), goal_error = ?observation.goal_error(),
             outcome_append = ?captured.append,

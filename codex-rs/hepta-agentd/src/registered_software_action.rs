@@ -56,6 +56,7 @@ pub struct RegisteredSoftwareExecutionHostV1 {
     pub(crate) grants: Arc<dyn crate::AgentdFinalUseGrantProvider>,
     pub(crate) learning: Arc<IntuitionPolicyLearningSink>,
     pub(crate) outcomes: Arc<crate::RegisteredSoftwareOutcomeOwnerV1>,
+    pub(crate) feedback: Option<Arc<crate::ObservedGoalErrorFeedbackConsumerV1>>,
 }
 
 impl RegisteredSoftwareExecutionHostV1 {
@@ -71,7 +72,22 @@ impl RegisteredSoftwareExecutionHostV1 {
             grants,
             learning: Arc::clone(&outcomes.learning),
             outcomes,
+            feedback: None,
         }
+    }
+
+    /// Optional, explicitly configured research fit after the actual Outcome.
+    /// The original effect and selected-policy qualification are unchanged.
+    pub fn with_observed_goal_error_feedback(
+        mut self,
+        feedback: Arc<crate::ObservedGoalErrorFeedbackConsumerV1>,
+    ) -> SemanticPredictionResultV1<Self> {
+        if self.feedback.is_some() {
+            return Err("registered-program feedback owner already configured".into());
+        }
+        self.outcomes.require_feedback_owner(&feedback)?;
+        self.feedback = Some(feedback);
+        Ok(self)
     }
 }
 

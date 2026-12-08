@@ -6,7 +6,6 @@ use std::fs::File;
 use std::path::PathBuf;
 use std::process::Child;
 use std::process::Command;
-use std::process::Stdio;
 use std::sync::Arc;
 use std::time::Duration;
 use std::time::Instant;
@@ -19,14 +18,18 @@ use crate::BoundedExecutionQualificationV1;
 use crate::PreparedRegisteredSoftwareActionV1;
 use crate::RegisteredSoftwareActionRequestV1;
 use crate::SemanticPredictionResultV1;
-use crate::cell_semantic_process::private_new;
 use crate::cell_semantic_process::read_bounded;
 use crate::cell_semantic_process::read_pinned;
 use crate::cell_semantic_process::write_new;
 use crate::cell_semantic_wire::public_canonical_bytes;
+use crate::registered_execution_basis::RegisteredExecutionBasisV1;
 use crate::registered_software_result::RegisteredSoftwareActionObservationV1;
 use crate::registered_software_result::TerminalReceipt;
 use crate::registered_software_result::observe_terminal;
+#[path = "registered_software_stage.rs"]
+mod stage;
+pub(crate) use stage::RegisteredProcessSourceV1;
+pub(crate) use stage::stage_registered_process;
 
 pub struct RegisteredSoftwareProcessConfigV1 {
     pub python: PathBuf,
@@ -42,14 +45,17 @@ pub struct RegisteredSoftwareProcessV1 {
 }
 
 pub(crate) struct StagedRegisteredSoftwareV1 {
-    pub(crate) action: Arc<PreparedRegisteredSoftwareActionV1>,
+    request: RegisteredSoftwareActionRequestV1,
+    binding: codex_hepta_contracts::FinalUseBinding,
+    basis: RegisteredExecutionBasisV1,
     path: PathBuf,
     command: Command,
     maximum_elapsed: Duration,
 }
 
 pub(crate) struct PendingRegisteredSoftwareV1 {
-    action: Arc<PreparedRegisteredSoftwareActionV1>,
+    request: RegisteredSoftwareActionRequestV1,
+    basis: RegisteredExecutionBasisV1,
     path: PathBuf,
     child: Child,
     started: Instant,
@@ -83,6 +89,24 @@ impl RegisteredSoftwareProcessV1 {
 
     pub fn qualification(&self) -> &Arc<BoundedExecutionQualificationV1> {
         &self.qualification
+    }
+
+    pub(crate) fn record_feedback_research(
+        &self,
+        action: &PreparedRegisteredSoftwareActionV1,
+        result: &serde_json::Value,
+    ) -> SemanticPredictionResultV1<()> {
+        let request = public_canonical_bytes(&serde_json::to_value(action.request())?)?;
+        let directory = self
+            .config
+            .attempts_root
+            .join(Digest32::of_bytes(&request).to_string());
+        write_new(
+            &directory.join("feedback-research.json"),
+            &serde_json::to_vec(result)?,
+        )?;
+        File::open(directory)?.sync_all()?;
+        Ok(())
     }
 
     /// Persist the actual CurrentCut/ledger routing receipt in this original
@@ -119,8 +143,7 @@ impl RegisteredSoftwareProcessV1 {
         Ok(())
     }
 
-    /// No child is started by this operation. All mutable checkout bytes are
-    /// copied only after their exact frozen pins have been verified.
+    /// Staging retains the selected-policy qualification check unchanged.
     pub(crate) fn stage(
         &self,
         action: Arc<PreparedRegisteredSoftwareActionV1>,
@@ -128,103 +151,24 @@ impl RegisteredSoftwareProcessV1 {
         if action.qualification_digest() != self.qualification.source_digest() {
             return Err("actor and canonical qualification differ".into());
         }
-        let workload = read_pinned(
-            &self.config.workload,
-            self.qualification.pins().workload,
-            1024 * 1024,
-        )?;
-        let mut sources = Vec::new();
-        for (relative, digest) in self.qualification.source_pins() {
-            sources.push((
-                relative.clone(),
-                read_pinned(
-                    &self.config.project_root.join(relative),
-                    *digest,
-                    512 * 1024,
-                )?,
-            ));
-        }
-        let mut input = public_canonical_bytes(&serde_json::to_value(action.request())?)?;
-        let path = self
-            .config
-            .attempts_root
-            .join(Digest32::of_bytes(&input).to_string());
-        std::fs::create_dir(&path)?;
-        {
-            use std::os::unix::fs::PermissionsExt;
-            std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o700))?;
-        }
-        File::open(&self.config.attempts_root)?.sync_all()?;
-        input.push(b'\n');
-        write_new(&path.join("request.json"), &input)?;
-        write_new(&path.join("workload.json"), &workload)?;
-        write_new(
-            &path.join("qualification.bin"),
-            self.qualification.source_bytes(),
-        )?;
-        write_new(
-            &path.join("binding.json"),
-            &serde_json::to_vec(action.final_use_binding())?,
-        )?;
-        if let Some((_, source)) = action.original_observation().semantic_source() {
-            write_new(&path.join("predecision-source.bin"), source)?;
-        } else {
-            return Err("actor requires full original semantic source".into());
-        }
-        let package = path.join("package");
-        std::fs::create_dir(&package)?;
-        for (relative, bytes) in sources {
-            let target = package.join(relative);
-            std::fs::create_dir_all(target.parent().ok_or("source parent missing")?)?;
-            write_new(&target, &bytes)?;
-        }
-        if !package.join("experiments/__init__.py").exists() {
-            write_new(
-                &package.join("experiments/__init__.py"),
-                b"\"\"\"Isolated registered actor namespace.\"\"\"\n",
-            )?;
-        }
-        for relative in self.qualification.source_pins().keys() {
-            let mut directory = package
-                .join(relative)
-                .parent()
-                .ok_or("source parent missing")?
-                .to_path_buf();
-            while directory.starts_with(&package) {
-                File::open(&directory)?.sync_all()?;
-                if !directory.pop() {
-                    break;
-                }
-            }
-        }
-        let stdout = private_new(&path.join("stdout.json"))?;
-        let stderr = private_new(&path.join("stderr.log"))?;
-        let mut command = Command::new(&self.config.python);
-        command
-            .args([
-                "-B",
-                "-m",
-                "experiments.verification_cell_verify1.software_action",
-                "execute",
-                "--workload",
-            ])
-            .arg(path.join("workload.json"))
-            .arg("--workload-sha")
-            .arg(self.qualification.pins().workload.to_string())
-            .arg("--directory")
-            .arg(path.join("actor-result"))
-            .current_dir(&package)
-            .env_remove("PYTHONPATH")
-            .stdin(Stdio::from(File::open(path.join("request.json"))?))
-            .stdout(Stdio::from(stdout))
-            .stderr(Stdio::from(stderr));
-        File::open(&path)?.sync_all()?;
-        Ok(StagedRegisteredSoftwareV1 {
-            action,
-            path,
-            command,
-            maximum_elapsed: self.config.maximum_elapsed,
-        })
+        let (_, semantic) = action
+            .original_observation()
+            .semantic_source()
+            .ok_or("actor requires full original semantic source")?;
+        stage_registered_process(
+            &self.config,
+            RegisteredProcessSourceV1 {
+                request: action.request(),
+                binding: action.final_use_binding(),
+                semantic,
+                basis: RegisteredExecutionBasisV1::SelectedPolicy {
+                    qualification: self.qualification.source_digest(),
+                    workload: self.qualification.pins().workload,
+                },
+                provenance: self.qualification.source_bytes(),
+                sources: self.qualification.source_pins(),
+            },
+        )
     }
 
     /// Read an already-completed exact attempt. This never starts a process,
@@ -241,8 +185,10 @@ impl RegisteredSoftwareProcessV1 {
         observe_terminal(
             &path,
             request,
-            self.qualification.source_digest(),
-            self.qualification.pins().workload,
+            RegisteredExecutionBasisV1::SelectedPolicy {
+                qualification: self.qualification.source_digest(),
+                workload: self.qualification.pins().workload,
+            },
         )
     }
 }
@@ -252,7 +198,7 @@ impl StagedRegisteredSoftwareV1 {
         &self,
         grant: &SignedFinalUseGrant,
     ) -> SemanticPredictionResultV1<()> {
-        if &grant.grant.binding != self.action.final_use_binding() {
+        if grant.grant.binding != self.binding {
             return Err("issuer grant differs from the explicit registered-program effect".into());
         }
         write_new(
@@ -289,7 +235,8 @@ impl StagedRegisteredSoftwareV1 {
             }
         };
         Ok(PendingRegisteredSoftwareV1 {
-            action: self.action,
+            request: self.request,
+            basis: self.basis,
             path: self.path,
             child,
             started,
@@ -317,7 +264,7 @@ impl PendingRegisteredSoftwareV1 {
             }
             std::thread::sleep(Duration::from_millis(10));
         };
-        let input = public_canonical_bytes(&serde_json::to_value(self.action.request())?)?;
+        let input = public_canonical_bytes(&serde_json::to_value(&self.request)?)?;
         let receipt = TerminalReceipt {
             schema: "hepta.agentd.registered-program-terminal.v1".into(),
             request_digest: Digest32::of_bytes(&input).to_string(),
@@ -355,15 +302,6 @@ impl PendingRegisteredSoftwareV1 {
             &serde_json::to_vec(&receipt)?,
         )?;
         File::open(&self.path)?.sync_all()?;
-        let workload_digest = Digest32::of_bytes(&read_bounded(
-            &self.path.join("workload.json"),
-            1024 * 1024,
-        )?);
-        observe_terminal(
-            &self.path,
-            self.action.request(),
-            self.action.qualification_digest(),
-            workload_digest,
-        )
+        observe_terminal(&self.path, &self.request, self.basis)
     }
 }

@@ -100,6 +100,8 @@ fn semantic(
 pub(super) struct Source {
     pub reference: ObservedGoalErrorSourceReferenceV1,
     pub outcome: AuthenticatedOutcomeV1,
+    pub request: RegisteredSoftwareActionRequestV1,
+    pub receipt: RegisteredSoftwareOutcomeReceiptV1,
 }
 
 pub(super) async fn install(
@@ -260,6 +262,7 @@ pub(super) async fn install(
     }
     let index = serde_json::to_string(
         &json!({"schema":"hepta.registered-program.observed-feedback-index.v1","authority":"descriptive-original-source-only",
+        "request_sha256":Digest32::of_bytes(&descriptor_bytes).to_string(),
         "semantic_source_sha256":Digest32::of_bytes(&semantic).to_string(),"outcome_source_sha256":Digest32::of_bytes(&action).to_string(),
         "signed_source_sha256":Digest32::of_bytes(&signed_bytes).to_string(),"relation_sha256":relation_digest.to_string(),
         "outcome_event_sha256":append.event_digest.to_string(),"outcome_sequence":append.sequence.get(),"outcome_chain_sha256":append.chain_digest.to_string()}),
@@ -284,10 +287,18 @@ pub(super) async fn install(
         .await?;
     Ok(Source {
         reference: ObservedGoalErrorSourceReferenceV1 {
-            memory_id: memory.id.memory_id,
+            memory_id: memory.id.memory_id.clone(),
             revision: memory.id.revision,
             content_digest: Digest32::of_bytes(memory.content.as_bytes()),
         },
         outcome,
+        request: descriptor,
+        receipt: RegisteredSoftwareOutcomeReceiptV1 {
+            append: Some(append),
+            semantic_source: memory.citations[0].clone(),
+            outcome_source: memory.citations[1].clone(),
+            relation_digest,
+            feedback_memory: Some(memory),
+        },
     })
 }

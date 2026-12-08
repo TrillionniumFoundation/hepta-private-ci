@@ -23,6 +23,8 @@ use std::sync::Arc;
 
 #[path = "observed_goal_error_source_join.rs"]
 mod join;
+#[path = "observed_goal_error_source_recovery.rs"]
+mod recovery;
 
 /// Cold descriptor for an original Memory revision. It grants no source use.
 pub struct ObservedGoalErrorSourceReferenceV1 {
@@ -50,6 +52,7 @@ pub struct ObservedGoalErrorDatasetV1 {
     verified_sources: Vec<join::Original>,
     pub(super) digest: Digest32,
     pub(super) preprocessing_elapsed_nanos: u128,
+    recovery_descriptor: Vec<u8>,
 }
 
 impl ObservedGoalErrorSourceOwnerV1 {
@@ -103,6 +106,7 @@ impl ObservedGoalErrorSourceOwnerV1 {
             return Err("explicit selected-program feedback inclusion law required".into());
         }
         parent.validate()?;
+        let recovery_descriptor = recovery::encode(&plan, evaluator, references)?;
         if original_checkpoint.len() > 1024 * 1024
             || Digest32::of_bytes(original_checkpoint) != parent.original_checkpoint()?
         {
@@ -205,6 +209,7 @@ impl ObservedGoalErrorSourceOwnerV1 {
             verified_sources: material,
             digest: Digest32::of_bytes(&bytes),
             preprocessing_elapsed_nanos: started.elapsed().as_nanos(),
+            recovery_descriptor,
         })
     }
 }

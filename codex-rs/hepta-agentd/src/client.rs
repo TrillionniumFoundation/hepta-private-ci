@@ -51,6 +51,7 @@ pub struct AgentdClient {
     spawn_generation: u64,
     next_request_id: AtomicU64,
     timeout: Duration,
+    response_timeout: Duration,
 }
 
 impl AgentdClient {
@@ -71,7 +72,17 @@ impl AgentdClient {
             spawn_generation,
             next_request_id: AtomicU64::new(1),
             timeout: Duration::from_secs(2),
+            response_timeout: Duration::from_secs(2),
         })
+    }
+
+    /// Wait for bounded owner work without changing connect/write limits or
+    /// retrying a request. A read timeout leaves the original outcome UNKNOWN;
+    /// reconcile that request identity before any independently authorized retry.
+    pub fn with_response_timeout(mut self, timeout: Duration) -> Result<Self, AgentdError> {
+        crate::control::validate_response_timeout(timeout)?;
+        self.response_timeout = timeout;
+        Ok(self)
     }
 
     pub async fn capabilities(&self) -> Result<AgentdCapabilitySet, AgentdError> {
@@ -733,11 +744,15 @@ impl AgentdClient {
             .map_err(|_| AgentdError::Protocol("agentd control write timed out".to_string()))??;
         let mut reader = BufReader::new(reader).take(MAX_CONTROL_FRAME_BYTES + 1);
         let mut response_bytes = Vec::new();
-        let count = timeout(self.timeout, reader.read_until(b'\n', &mut response_bytes))
+        let count = timeout(self.response_timeout, reader.read_until(b'\n', &mut response_bytes))
             .await
-            .map_err(|_| AgentdError::Protocol("agentd control read timed out".to_string()))??;
-        if count == 0 || count as u64 > MAX_CONTROL_FRAME_BYTES || !response_bytes.ends_with(b"\n")
-        {
+            .map_err(|_| AgentdError::Protocol(format!("agentd control read timed out (request {expected_request_id}); outcome unknown; reconcile the original request")))??;
+        if count == 0 {
+            return Err(AgentdError::Protocol(format!(
+                "agentd closed before a terminal response (request {expected_request_id}); outcome unknown; reconcile the original request"
+            )));
+        }
+        if count as u64 > MAX_CONTROL_FRAME_BYTES || !response_bytes.ends_with(b"\n") {
             return Err(AgentdError::Protocol(
                 "agentd returned an invalid bounded response frame".to_string(),
             ));
@@ -785,3 +800,7 @@ fn unexpected<T>(payload: AgentdPayload) -> Result<T, AgentdError> {
         ))),
     }
 }
+
+#[cfg(all(test, unix))]
+#[path = "client_response_timeout_tests.rs"]
+mod response_timeout_tests;

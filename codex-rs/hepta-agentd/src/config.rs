@@ -72,6 +72,7 @@ fn cognitive_retrieval_mode_from_process_environment() -> Result<CognitiveRetrie
 }
 
 pub struct AgentdConfig {
+    control_response_timeout: std::time::Duration,
     borrowed_provider_auth_store: Option<codex_app_server::BorrowedProviderAuthStore>,
     identity: AgentdIdentity,
     registry: FleetRegistry,
@@ -192,6 +193,7 @@ impl AgentdConfig {
         let app_server_socket = layout.app_server_socket().to_path_buf();
 
         Ok(Self {
+            control_response_timeout: std::time::Duration::from_secs(2),
             borrowed_provider_auth_store: None,
             identity: AgentdIdentity {
                 agent_id,
@@ -743,3 +745,6 @@ fn require_exact_path(actual: &Path, expected: &Path, label: &str) -> Result<(),
 #[cfg(test)]
 #[path = "config_tests.rs"]
 mod tests;
+
+#[path = "config_control_wait.rs"]
+mod control_wait;

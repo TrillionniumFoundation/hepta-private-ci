@@ -51,7 +51,7 @@ fn fresh_key() -> TestResult<SigningKey> {
 }
 
 struct Role {
-    key: SigningKey,
+    key: Arc<SigningKey>,
     trusted: TrustedLearningSignerV1,
 }
 
@@ -73,15 +73,18 @@ impl Role {
             roles: vec![role],
             revoked_at: None,
         };
-        Ok(Self { key, trusted })
+        Ok(Self {
+            key: Arc::new(key),
+            trusted,
+        })
     }
 }
 
 pub(super) struct Realm {
-    _temp: tempfile::TempDir,
+    _temp: Option<tempfile::TempDir>,
     pub root: PathBuf,
     pub memory: Arc<HostCurrentCutMemoryV1>,
-    pub admin: AuthorityLeaseRegistry,
+    pub admin: Arc<AuthorityLeaseRegistry>,
     pub clock: Arc<dyn AuthorityClock>,
     pub access: CognitiveAccess,
     pub consumer: FederationConsumerAccess,
@@ -110,9 +113,23 @@ impl Realm {
     pub async fn new(parent: &ObservedGoalErrorModelV1) -> TestResult<Self> {
         let temp = tempfile::tempdir()?;
         let root = temp.path().canonicalize()?;
+        Self::initialize(root, Some(temp), parent).await
+    }
+    pub async fn new_retained(root: &Path, parent: &ObservedGoalErrorModelV1) -> TestResult<Self> {
+        if !root.is_absolute() {
+            return Err("explicit new retained development realm required".into());
+        }
+        std::fs::create_dir(root)?;
+        Self::initialize(root.to_path_buf(), None, parent).await
+    }
+    async fn initialize(
+        root: PathBuf,
+        temp: Option<tempfile::TempDir>,
+        parent: &ObservedGoalErrorModelV1,
+    ) -> TestResult<Self> {
         directory(&root)?;
         let control = root.join("separate-control");
-        for name in ["clock", "registry", "cut", "ledger"] {
+        for name in ["clock", "registry", "cut", "ledger", "signatures"] {
             directory(&control.join(name))?;
         }
         let clock: Arc<dyn AuthorityClock> = Arc::new(HostAnchoredAuthorityClockV1::from_host(
@@ -220,6 +237,17 @@ impl Realm {
             signature: [0; 64],
         };
         signed.signature = root_key.sign(&signed.signing_bytes()?).to_bytes();
+        let public = serde_json::json!({"schema":"hepta.isolated-development-learning-trust-evidence.v1", "created_at":now,
+            "claim":"actual independently keyed development components; not production deployment or independent scientific evaluation",
+            "root_id":root_trust.root_id.as_str(),"root_verifying_key":root_trust.verifying_key.to_vec(),
+            "distribution_payload":signed.signing_bytes()?,"distribution_signature":signed.signature.to_vec(),
+            "signers":roles.iter().map(|role|serde_json::json!({"principal_id":role.trusted.principal.principal_id.as_str(),
+                "controller_id":role.trusted.controller_id.as_str(),"verifying_key":role.trusted.verifying_key.to_vec(),
+                "scope_sha256":role.trusted.principal.scope_digest.to_string(),"roles":format!("{:?}",role.trusted.roles)})).collect::<Vec<_>>()});
+        std::fs::write(
+            control.join("original-learning-trust-public.json"),
+            serde_json::to_vec(&public)?,
+        )?;
         let trust = activate_learning_trust(&root_trust, signed, None, now)?;
         let binding = digest("observed-test-ledger");
         let file = |name| {
@@ -248,7 +276,7 @@ impl Realm {
             _temp: temp,
             root,
             memory,
-            admin,
+            admin: Arc::new(admin),
             clock,
             access,
             consumer,
@@ -300,3 +328,12 @@ impl Realm {
         Ok(value)
     }
 }
+
+#[path = "observed_goal_error_test_signers.rs"]
+mod signers;
+pub(super) use signers::development_final_use;
+#[path = "observed_goal_error_prospective_effect_tests.rs"]
+mod prospective_effect;
+#[path = "observed_goal_error_reopen_tests.rs"]
+mod reopen;
+pub(super) use prospective_effect::ProspectiveIssuer;

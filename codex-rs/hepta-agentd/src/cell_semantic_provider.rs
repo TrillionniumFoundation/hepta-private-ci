@@ -44,6 +44,7 @@ pub struct RegisteredSoftwareInvocationProviderV1 {
     tasks: BTreeMap<StableId, RegisteredSoftwareInvocationTaskV1>,
     attempts: PathBuf,
     compose: Arc<SoftwareOwnerComposerV1>,
+    research: Option<Arc<crate::SoftwareGoalErrorResearchSidecarV1>>,
 }
 
 impl RegisteredSoftwareInvocationProviderV1 {
@@ -73,7 +74,19 @@ impl RegisteredSoftwareInvocationProviderV1 {
             tasks: registered,
             attempts,
             compose,
+            research: None,
         })
+    }
+
+    pub fn with_goal_error_research_shadow(
+        mut self,
+        research: Arc<crate::SoftwareGoalErrorResearchSidecarV1>,
+    ) -> Result<Self, AgentdError> {
+        if self.research.is_some() {
+            return Err(invalid("research sidecar already installed"));
+        }
+        self.research = Some(research);
+        Ok(self)
     }
 }
 
@@ -90,6 +103,9 @@ impl AgentdIntelligenceInvocationProviderV1 for RegisteredSoftwareInvocationProv
         if task.objective_digest != record.snapshot.objective_digest {
             return Err(invalid("registered objective changed"));
         }
+        if let Some(research) = &self.research {
+            research.preflight(identity, record).map_err(invalid)?;
+        }
         let request = task.public_request.clone();
         let request_digest = Digest32::of_bytes(&request.canonical_bytes().map_err(invalid)?);
         let attempt = self.attempts.join(request_digest.to_string());
@@ -101,6 +117,11 @@ impl AgentdIntelligenceInvocationProviderV1 for RegisteredSoftwareInvocationProv
             self.predictor.predict_in_new_directory(request, &attempt)
         }
         .map_err(invalid)?;
+        if let Some(research) = &self.research {
+            research
+                .observe(identity, record, &prediction, &attempt)
+                .map_err(invalid)?;
+        }
         let mut invocation = (self.compose)(identity, record, &prediction)?;
         if invocation.semantic_prediction.is_some()
             || invocation.intuition_product.is_none()

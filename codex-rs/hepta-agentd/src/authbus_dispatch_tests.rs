@@ -482,4 +482,4 @@ async fn matching_receipt_metadata_with_different_queue_input_never_acknowledges
 }
 
 #[path = "objective_input_tests.rs"]
-mod objective_input_tests;
+pub(crate) mod objective_input_tests;

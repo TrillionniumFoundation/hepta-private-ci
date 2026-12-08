@@ -34,6 +34,7 @@ pub(crate) struct AgentdControlServer {
     state: Arc<AgentdState>,
     cancellation: CancellationToken,
     connections: Arc<Semaphore>,
+    response_timeout: Duration,
 }
 
 impl AgentdControlServer {
@@ -53,7 +54,16 @@ impl AgentdControlServer {
             state,
             cancellation,
             connections: Arc::new(Semaphore::new(CONNECTION_CAPACITY)),
+            response_timeout: IO_TIMEOUT,
         })
+    }
+
+    /// Host configuration only. The original peer check, frame limits,
+    /// connection semaphore and downstream owner pool remain unchanged.
+    pub(crate) fn with_response_timeout(mut self, timeout: Duration) -> Result<Self, AgentdError> {
+        validate_response_timeout(timeout)?;
+        self.response_timeout = timeout;
+        Ok(self)
     }
 
     pub(crate) async fn run(mut self) -> Result<(), AgentdError> {
@@ -80,12 +90,22 @@ impl AgentdControlServer {
                 continue;
             };
             let state = Arc::clone(&self.state);
+            let response_timeout = self.response_timeout;
             tokio::spawn(async move {
                 let _permit = permit;
-                let _ = timeout(IO_TIMEOUT, serve_connection(stream, state)).await;
+                let _ = timeout(response_timeout, serve_connection(stream, state)).await;
             });
         }
     }
+}
+
+pub(crate) fn validate_response_timeout(wait: Duration) -> Result<(), AgentdError> {
+    if !(Duration::from_secs(1)..=Duration::from_secs(600)).contains(&wait) {
+        return Err(AgentdError::Invalid(
+            "agentd response timeout must be between 1 and 600 seconds".into(),
+        ));
+    }
+    Ok(())
 }
 
 impl Drop for AgentdControlServer {
@@ -105,7 +125,9 @@ async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result
     let (reader, mut writer) = tokio::io::split(stream);
     let mut reader = BufReader::new(reader).take(MAX_CONTROL_FRAME_BYTES + 1);
     let mut frame = Vec::new();
-    let count = reader.read_until(b'\n', &mut frame).await?;
+    let count = timeout(IO_TIMEOUT, reader.read_until(b'\n', &mut frame))
+        .await
+        .map_err(|_| AgentdError::Protocol("agentd control frame read timed out".into()))??;
     if count == 0 || count as u64 > MAX_CONTROL_FRAME_BYTES || !frame.ends_with(b"\n") {
         return Err(AgentdError::Protocol(
             "agentd control request must be one bounded newline JSON frame".to_string(),
@@ -142,8 +164,12 @@ async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result
             "agentd control response exceeded frame bound".to_string(),
         ));
     }
-    writer.write_all(&bytes).await?;
-    writer.shutdown().await?;
+    timeout(IO_TIMEOUT, async {
+        writer.write_all(&bytes).await?;
+        writer.shutdown().await
+    })
+    .await
+    .map_err(|_| AgentdError::Protocol("agentd control response write timed out".into()))??;
     Ok(())
 }
 

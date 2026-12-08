@@ -9,6 +9,33 @@ use codex_hepta_memory::SharedReplayConsumerEntryV1;
 use codex_hepta_memory::with_shared_replay_sources_v1;
 
 impl HostCurrentCutMemoryV1 {
+    pub(crate) async fn read_observed_goal_error_grants(
+        &self,
+        consumer: &FederationConsumerAccess,
+        purpose: &SharedExperiencePurposeV1,
+        pins: &[(codex_hepta_contracts::Sha256Digest, u64)],
+    ) -> Result<Vec<SharedExperienceUseV1>> {
+        self.check_purpose(consumer, purpose)?;
+        if !(1..=16).contains(&pins.len()) {
+            return Err(E::Invalid("bounded original observed Replay grants"));
+        }
+        let mut current = self.current.lock().await;
+        self.require_current(&mut current)?;
+        let mut uses = Vec::new();
+        for (policy, revision) in pins {
+            let usage = self
+                .store
+                .read_shared_experience(consumer, policy, purpose)
+                .await?;
+            if usage.policy_revision() != *revision {
+                return Err(E::Fenced("original observed Replay revision changed"));
+            }
+            uses.push(usage);
+        }
+        self.require_current(&mut current)?;
+        Ok(uses)
+    }
+
     pub(crate) async fn with_observed_goal_error_replay<T>(
         &self,
         dataset: &ObservedGoalErrorDatasetV1,

@@ -160,7 +160,7 @@ id = "final_use_claim"
 symbol = "claim_final_use"
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn claim_final_use(", "authority.claim(signed, expected)"]
-product_callers = ["codex-rs/hepta-bao-adapter/src/https_consumer.rs", "codex-rs/hepta-agentd/src/browser_servo.rs", "codex-rs/hepta-agentd/src/registered_software_runtime.rs"]
+product_callers = ["codex-rs/hepta-bao-adapter/src/https_consumer.rs", "codex-rs/hepta-agentd/src/browser_servo.rs", "codex-rs/hepta-agentd/src/registered_software_runtime.rs", "codex-rs/hepta-agentd/src/registered_verification_controller.rs", "codex-rs/hepta-agentd/src/prospective_behavior_controller.rs"]
 caller_markers = ["claim_final_use"]
 
 [[boundary]]
@@ -211,7 +211,7 @@ id = "final_use_dispatch_witness"
 symbol = "dispatch_final_use_with_witness"
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn dispatch_final_use_with_witness", "VerifiedUseTokenWitnessV1", "DispatchEntry"]
-product_callers = ["codex-rs/hepta-agentd/src/registered_software_runtime.rs"]
+product_callers = ["codex-rs/hepta-agentd/src/registered_software_runtime.rs", "codex-rs/hepta-agentd/src/registered_verification_controller.rs", "codex-rs/hepta-agentd/src/prospective_behavior_controller.rs"]
 caller_markers = ["dispatch_final_use_with_witness", "require_current_decision", "staged.spawn(witness)"]
 
 [[boundary]]
@@ -390,7 +390,7 @@ symbol = "AuthorityLeaseVerifier::verify_use"
 call_pattern = '\bverifier\s*\.\s*verify_use\s*\('
 definition_path = "codex-rs/hepta-contracts/src/authority_lease.rs"
 definition_markers = ["pub struct AuthorityLeaseVerifier", "pub fn verify_use(", "LeaseVerifiedUseToken"]
-product_callers = ["codex-rs/hepta-fleet/src/authority_port.rs", "codex-rs/hepta-agentd/src/cell_head_model_update_lease.rs", "codex-rs/hepta-agentd/src/cell_head_source_set_model_update_lease.rs", "codex-rs/hepta-agentd/src/cell_learning_cold_score.rs", "codex-rs/hepta-agentd/src/cell_learning_cold_start.rs", "codex-rs/hepta-agentd/src/observed_goal_error_training.rs"]
+product_callers = ["codex-rs/hepta-fleet/src/authority_port.rs", "codex-rs/hepta-agentd/src/cell_head_model_update_lease.rs", "codex-rs/hepta-agentd/src/cell_head_source_set_model_update_lease.rs", "codex-rs/hepta-agentd/src/cell_learning_cold_score.rs", "codex-rs/hepta-agentd/src/cell_learning_cold_start.rs", "codex-rs/hepta-agentd/src/observed_goal_error_training.rs", "codex-rs/hepta-agentd/src/observed_goal_error_shadow.rs"]
 caller_markers = [".verify_use(", "binding"]
 
 [[boundary]]
@@ -453,6 +453,16 @@ forbidden = ["permit_all", "AllowVerifier"]
 [[protected_file]]
 path = "codex-rs/hepta-agentd/src/observed_goal_error_training.rs"
 required = ["model_admin.verifier()", ".verify_use(", "with_observed_goal_error_replay", ".with_dispatch_boundary(", "NO_ADOPTION", "observed_goal_error_parameter_scope_v1"]
+forbidden = ["permit_all", "AllowVerifier", "SigningKey"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/observed_goal_error_shadow.rs"
+required = ["ArtifactSelectionVerifierV1", ".verify_use(", ".with_verified_use(", ".source.with_current", "current_registry_view", "DENY_ALL", "candidate_adopted\":false"]
+forbidden = ["permit_all", "AllowVerifier", "SigningKey"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/registered_verification_controller.rs"
+required = ["claim_final_use", "dispatch_final_use_with_witness", "require_current_decision", "staged.spawn(witness)", "record_independent_verification", "NO_ADOPTION", "HOLD"]
 forbidden = ["permit_all", "AllowVerifier", "SigningKey"]
 
 [[protected_file]]
@@ -575,3 +585,8 @@ definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn with_verified_effect", "enter_verified_effect", "active_dispatches"]
 product_callers = ["codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs"]
 caller_markers = ["with_verified_effect"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/prospective_behavior_controller.rs"
+required = ["claim_final_use", "dispatch_final_use_with_witness", "require_current_decision", "require_prospective_current", "staged.spawn(witness)", "DENY_ALL"]
+forbidden = ["permit_all", "AllowVerifier", "SigningKey"]

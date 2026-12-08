@@ -96,6 +96,24 @@ pub struct RegisteredSoftwareOutcomeAcknowledgedErrorV1 {
 }
 
 impl RegisteredSoftwareOutcomeOwnerV1 {
+    pub(crate) fn original_clock(&self) -> Arc<dyn AuthorityClock> {
+        self.clock.clone()
+    }
+    pub(crate) fn require_independent_subject(
+        &self,
+        subject: &codex_hepta_contracts::AgentId,
+    ) -> SemanticPredictionResultV1<()> {
+        if self.memory.owner_agent_id() != subject {
+            return Err("independent verifier differs from original Outcome Memory owner".into());
+        }
+        Ok(())
+    }
+    pub(crate) fn require_feedback_owner(
+        &self,
+        feedback: &crate::ObservedGoalErrorFeedbackConsumerV1,
+    ) -> SemanticPredictionResultV1<()> {
+        feedback.require_original_owners(&self.memory, &self.learning)
+    }
     pub fn new(
         memory: Arc<HostCurrentCutMemoryV1>,
         access: CognitiveAccess,
@@ -122,34 +140,81 @@ impl RegisteredSoftwareOutcomeOwnerV1 {
         state: &crate::AgentdState,
         record: &codex_hepta_learning_ledger::RunStartRecordV1,
     ) -> SemanticPredictionResultV1<RegisteredSoftwareOutcomeReceiptV1> {
-        state.require_current_run_start(record)?;
-        if !Arc::ptr_eq(&self.learning, &action.learning)
-            || self.access.agent_id() != action.original_observation().owner()
-            || observation.request() != action.request()
+        self.record_origin(
+            &crate::registered_outcome_origin::RegisteredOutcomeOriginV1::Canonical {
+                action,
+                state,
+                record,
+            },
+            observation,
+        )
+        .await
+    }
+
+    pub(crate) async fn record_independent_verification(
+        &self,
+        action: &crate::registered_verification_controller::PreparedRegisteredVerificationV1,
+        observation: &RegisteredSoftwareActionObservationV1,
+    ) -> SemanticPredictionResultV1<RegisteredSoftwareOutcomeReceiptV1> {
+        self.record_origin(
+            &crate::registered_outcome_origin::RegisteredOutcomeOriginV1::Independent(action),
+            observation,
+        )
+        .await
+    }
+
+    pub(crate) async fn record_prospective(
+        &self,
+        action: &crate::PreparedProspectiveProgramV1,
+        observation: &RegisteredSoftwareActionObservationV1,
+    ) -> SemanticPredictionResultV1<RegisteredSoftwareOutcomeReceiptV1> {
+        if action.capture_source().is_none() {
+            return Err(
+                "original prospective observation must be independently checked before signing"
+                    .into(),
+            );
+        }
+        self.record_origin(
+            &crate::registered_outcome_origin::RegisteredOutcomeOriginV1::Prospective(action),
+            observation,
+        )
+        .await
+    }
+
+    async fn record_origin(
+        &self,
+        source: &crate::registered_outcome_origin::RegisteredOutcomeOriginV1<'_>,
+        observation: &RegisteredSoftwareActionObservationV1,
+    ) -> SemanticPredictionResultV1<RegisteredSoftwareOutcomeReceiptV1> {
+        source.require_run()?;
+        if !Arc::ptr_eq(&self.learning, source.learning())
+            || self.access.agent_id() != source.owner()
+            || observation.request() != source.request()
         {
             return Err("actual Outcome source, selected program or original owner differs".into());
         }
         self.learning
-            .with_writer(|writer| action.require_current_decision(writer))??;
+            .with_writer(|writer| source.require_current_decision(writer))??;
         let now = self.clock.now_unix_ms()?;
         let observed_at = observation.completed_unix_ms();
         if observed_at == 0 || observed_at > now {
             return Err("actual observation host clock invalid".into());
         }
         let seconds = i64::try_from(observed_at / 1000)?;
-        let (semantic_digest, semantic_bytes) = action
-            .original_observation()
-            .semantic_source()
-            .ok_or("actual full predecision semantic source missing")?;
+        let (semantic_digest, semantic_bytes) = source.semantic()?;
         let mut citations = Vec::new();
-        for (name, digest, bytes) in [
+        let mut originals = vec![
             ("predecision", semantic_digest, semantic_bytes),
             (
                 "selected-program",
                 observation.source_digest(),
                 observation.source_bytes(),
             ),
-        ] {
+        ];
+        if let Some(bytes) = source.additional_source() {
+            originals.push(("prospective-predecision", Digest32::of_bytes(bytes), bytes));
+        }
+        for (name, digest, bytes) in originals {
             citations.push(
                 self.memory
                     .append_source(
@@ -168,16 +233,16 @@ impl RegisteredSoftwareOutcomeOwnerV1 {
         let relation = serde_json::to_vec(&serde_json::json!({
             "schema": "hepta.actual-selected-program-outcome-relation.v1",
             "target_semantics": "observed selected-program independent-reference success = 1 - goal_error; no fitting authorization",
-            "run_id": action.request().run_id, "action_id": action.request().action_id,
-            "candidate_id": action.request().candidate_id, "public_evidence_sha256": action.request().public_evidence_sha256,
-            "decision_record_id": action.original.decision.record_id.as_str(),
-            "decision_event_sha256": action.decision_event.to_string(), "ledger_binding_sha256": action.ledger_binding.to_string(),
-            "canonical_observation_sha256": action.original_observation().digest().to_string(),
+            "run_id": source.request().run_id, "action_id": source.request().action_id,
+            "candidate_id": source.request().candidate_id, "public_evidence_sha256": source.request().public_evidence_sha256,
+            "decision_record_id": source.original().decision.record_id.as_str(),
+            "decision_event_sha256": source.decision_event().to_string(), "ledger_binding_sha256": source.ledger_binding().to_string(),
+            "canonical_observation_sha256": source.canonical_observation().map(|v|v.to_string()),
             "semantic_source_sha256": semantic_digest.to_string(), "outcome_source_sha256": observation.source_digest().to_string(),
             "operation_id": observation.operation_id().map(|value| value.to_string()),
             "memory_citations": citations, "observed_at_ms": observed_at,
             "goal_error": observation.goal_error(), "counterfactual": false,
-            "learning_target_recipe": "unchanged-policy-imitation-v1",
+            "learning_target_recipe": source.target_route(), "controller_source": source.name(),
         }))?;
         let relation_digest = Digest32::of_bytes(&relation);
         self.memory
@@ -215,7 +280,7 @@ impl RegisteredSoftwareOutcomeOwnerV1 {
                 "registered-result:{}",
                 observation.source_digest()
             ))?,
-            episode_id: action.original.decision.episode_id.clone(),
+            episode_id: source.original().decision.episode_id.clone(),
             observer: self.observer.principal(),
             observed_at: Some(observed_at),
             value: Some(if goal_error {
@@ -274,17 +339,21 @@ impl RegisteredSoftwareOutcomeOwnerV1 {
                 },
             )
             .await?;
-        for (citation, expected) in [
+        let mut current_sources = vec![
             (&citations[0], semantic_bytes),
             (&citations[1], observation.source_bytes()),
             (&signed_citation, signed_source.as_slice()),
-        ] {
+        ];
+        if let Some(bytes) = source.additional_source() {
+            current_sources.push((&citations[2], bytes));
+        }
+        for (citation, expected) in &current_sources {
             if self
                 .memory
                 .read_citation(&self.access, citation)
                 .await?
                 .content
-                != expected
+                != *expected
             {
                 return Err("current actual outcome Memory source changed before append".into());
             }
@@ -292,8 +361,7 @@ impl RegisteredSoftwareOutcomeOwnerV1 {
         let append = self
             .learning
             .with_writer(|writer| -> SemanticPredictionResultV1<_> {
-                state.require_current_run_start(record)?;
-                action.require_current_decision(writer)?;
+                source.require_current_decision(writer)?;
                 let now = self.clock.now_unix_ms()?;
                 let verifier = writer.verifier();
                 let observer = verifier.verify(
@@ -318,13 +386,9 @@ impl RegisteredSoftwareOutcomeOwnerV1 {
                 let predecessor = writer.snapshot()?.head_digest;
                 Ok(writer.append_outcome(predecessor, material.outcome, &evidence.outcome, now)?)
             })??;
-        for (citation, expected) in [
-            (&citations[0], semantic_bytes),
-            (&citations[1], observation.source_bytes()),
-            (&signed_citation, signed_source.as_slice()),
-        ] {
+        for (citation, expected) in &current_sources {
             match self.memory.read_citation(&self.access, citation).await {
-                Ok(value) if value.content == expected => {}
+                Ok(value) if value.content == *expected => {}
                 _ => return Err(RegisteredSoftwareOutcomeAcknowledgedErrorV1 {
                     append,
                     reason:
@@ -336,8 +400,9 @@ impl RegisteredSoftwareOutcomeOwnerV1 {
         }
         let index = serde_json::to_string(&serde_json::json!({
             "schema":"hepta.registered-program.observed-feedback-index.v1",
+            "request_sha256": Digest32::of_bytes(&crate::cell_semantic_wire::public_canonical_bytes(&serde_json::to_value(source.request())?)?).to_string(),
             "relation_sha256": relation_digest.to_string(),
-            "decision_event_sha256": action.decision_event.to_string(),
+            "decision_event_sha256": source.decision_event().to_string(),
             "outcome_event_sha256": append.event_digest.to_string(),
             "outcome_chain_sha256": append.chain_digest.to_string(),
             "outcome_sequence": append.sequence.get(),
@@ -346,6 +411,11 @@ impl RegisteredSoftwareOutcomeOwnerV1 {
             "signed_source_sha256": Digest32::of_bytes(&signed_source).to_string(),
             "authority": "descriptive-original-source-only",
         }))?;
+        let mut feedback_citations =
+            vec![citations[0].clone(), citations[1].clone(), signed_citation];
+        if source.additional_source().is_some() {
+            feedback_citations.push(citations[2].clone());
+        }
         let feedback = self
             .memory
             .create_memory(
@@ -359,11 +429,7 @@ impl RegisteredSoftwareOutcomeOwnerV1 {
                         lifecycle: MemoryLifecycleState::Active,
                         valid_from_unix_seconds: seconds,
                         valid_to_unix_seconds: None,
-                        citations: vec![
-                            citations[0].clone(),
-                            citations[1].clone(),
-                            signed_citation,
-                        ],
+                        citations: feedback_citations,
                     },
                 },
             )
@@ -377,3 +443,6 @@ impl RegisteredSoftwareOutcomeOwnerV1 {
         Ok(result)
     }
 }
+
+#[path = "registered_software_capture_source.rs"]
+mod prospective_capture;
