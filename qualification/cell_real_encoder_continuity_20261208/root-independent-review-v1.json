@@ -1,0 +1,172 @@
+{
+  "schema": "hepta.real-encoder.root-independent-readonly-review.v1",
+  "checked_utc": "2026-12-08T19:16:43.896606+00:00",
+  "scope": "read original bytes and recompute four frozen-head scalar scores; no native re-execution, no provider, no model forward, no training, no scientific evaluation",
+  "new_model_forwards": 0,
+  "model_updates": 0,
+  "independent_scientific_N": 0,
+  "original_archive_sha256": "c9f6fe82d19ef357801cda2c13d2dfaa7c2af44c133ed991edbf7d2019806cd4",
+  "checks": [
+    {
+      "check": "live cold model records exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "completion raw byte hash",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "same attempt file hash maps before and after cold",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "exact 7 operations and 2 genuine feature operations",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "final source counters",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "full signed f32 feature program.left",
+      "passed": true,
+      "detail": {
+        "minimum": -18.317840576171875,
+        "maximum": 82.05280303955078,
+        "sha256": "2625e49efd4602c7bfef51571075e4c06ccce316a926be94a5184fcec8af6d9c"
+      }
+    },
+    {
+      "check": "full signed f32 feature program.right",
+      "passed": true,
+      "detail": {
+        "minimum": -18.40399169921875,
+        "maximum": 81.64128875732422,
+        "sha256": "6369bef1693cb95a85c473179e780b71fca4676981ce37054565b480130a7ef1"
+      }
+    },
+    {
+      "check": "parameter byte commitment 0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "parameter byte domain and size 0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "model json byte commitment 0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "model json preserves all binary parameters 0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "independent Python scalar replay same score bits 0 program.left",
+      "passed": true,
+      "detail": {
+        "score": 0.830058803427596,
+        "bits": "3fea8fd77acf4f32"
+      }
+    },
+    {
+      "check": "independent Python scalar replay same score bits 0 program.right",
+      "passed": true,
+      "detail": {
+        "score": 0.8314280401127769,
+        "bits": "3fea9b0efa286048"
+      }
+    },
+    {
+      "check": "parameter byte commitment 1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "parameter byte domain and size 1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "model json byte commitment 1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "model json preserves all binary parameters 1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "independent Python scalar replay same score bits 1 program.left",
+      "passed": true,
+      "detail": {
+        "score": 0.819239308541806,
+        "bits": "3fea37355ab91c59"
+      }
+    },
+    {
+      "check": "independent Python scalar replay same score bits 1 program.right",
+      "passed": true,
+      "detail": {
+        "score": 0.8318112681370143,
+        "bits": "3fea9e32aa22f7eb"
+      }
+    }
+  ],
+  "input_checksums": {
+    "completion.json": "4e3c2bdbcc066b179e86f6ba05b7beb6466fbf96f07a2558d86d45784d54335a",
+    "model-0.json": "e54d0db8b65e75cd46ba34a74b44e28684687601f132815faaa3315d905b8b9b",
+    "model-0.f64le": "9428d759d7e2541b13031a0c8ec431ece9aab7f31bd8fd67727f9b5c2bb346e7",
+    "model-1.json": "d029803028dadee4df6c6fa1c6f9b96223c99a81fad4ada48f566ea6ebe995c3",
+    "model-1.f64le": "1a46d344287dc45758685520ad94667cfb9cdf6b7b0ad78b618fd2fcaa0be6a3"
+  },
+  "decimal80_diagnostics": [
+    {
+      "model": 0,
+      "candidate_id": "program.left",
+      "decimal80_logit": "1.5860440710872882150367517779421599042770541211951188907472165068662880242514401",
+      "decimal80_sigmoid": "0.83005880342759595751693131855440101128699550128551455170614372019318876189547483",
+      "binary64_score": 0.830058803427596,
+      "absolute_difference_from_decimal80": "1.283092069830295854705689182781604794829385627980681123810452517E-17",
+      "scope": "descriptive independent high-precision arithmetic diagnostic; no quality or all-domain error gate"
+    },
+    {
+      "model": 0,
+      "candidate_id": "program.right",
+      "decimal80_logit": "1.5957820323575644652583169850318480971879050271134396038808200904046052515867980",
+      "decimal80_sigmoid": "0.83142804011277707254869486779500324967906187350636785980276686575242673309796373",
+      "binary64_score": 0.8314280401127769,
+      "absolute_difference_from_decimal80": "1.3878100393332135458234355161960011785980276686575242673309796373E-16",
+      "scope": "descriptive independent high-precision arithmetic diagnostic; no quality or all-domain error gate"
+    },
+    {
+      "model": 1,
+      "candidate_id": "program.left",
+      "decimal80_logit": "1.5112022273748894011442422217022775619975826870867135418480000372470232991221656",
+      "decimal80_sigmoid": "0.81923930854180604857383033109815022292227951037449278340021882255206304268773856",
+      "binary64_score": 0.819239308541806,
+      "absolute_difference_from_decimal80": "4.68979325038250698092074600207371153340021882255206304268773856E-18",
+      "scope": "descriptive independent high-precision arithmetic diagnostic; no quality or all-domain error gate"
+    },
+    {
+      "model": 1,
+      "candidate_id": "program.right",
+      "decimal80_logit": "1.5985188211038001115169098033948321050891423566740715569938380741611622512370174",
+      "decimal80_sigmoid": "0.83181126813701436834928925910499432411477058816682628064880833325246195740671628",
+      "binary64_score": 0.8318112681370143,
+      "absolute_difference_from_decimal80": "3.148396898487699703600689857888948253064880833325246195740671628E-17",
+      "scope": "descriptive independent high-precision arithmetic diagnostic; no quality or all-domain error gate"
+    }
+  ],
+  "timing_note": "request_wall_seconds nested inside session_wall_seconds; service times not additive. Native command wall and enclosing wrapper wall are distinct scopes."
+}

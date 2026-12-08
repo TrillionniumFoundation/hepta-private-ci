@@ -1,0 +1,441 @@
+{
+  "accounting_rule": "Never sum nested live/request/session/wrapper scopes or overlapping preparation phases. No zero-cost claim for failed or unknown runs.",
+  "colab_preallocation_rejections": [
+    "COLAB_EXPLICIT_NETWORK_OR_INPUT_REFS_UNSUPPORTED",
+    "COLAB_SOURCE_LIMIT_EXCEEDED"
+  ],
+  "independent_scientific_N": 0,
+  "kaggle": {
+    "account": "tomas",
+    "billed_cost": null,
+    "cancellation_confirmed": false,
+    "error": "TRANSPORT_ERROR; original identity query returned HTTP403 PERMISSION_DENIED kernels.get",
+    "evidence": "control-originals/orchestration-colab-v3-v4-rog-prepare-v5.json",
+    "new_forwards": null,
+    "provider_request_id": "hc-93fb1401b49a01cf51a71107ec242d0097536fa2",
+    "request_id": "hepta-real-encoder-043f-20261208-v2",
+    "resource_seconds": null,
+    "status": "RECONCILIATION_REQUIRED",
+    "submit_outcome": "UNKNOWN"
+  },
+  "known_new_forwards": 2,
+  "nested_execution_scopes": {
+    "driver_execute_wall_seconds": 10.977237490995321,
+    "execution_roster_revalidation": {
+      "hf_download_requests": 0,
+      "hf_local_cache_hits": 18,
+      "materialized_file_bytes": 2246266895,
+      "note": "materialized bytes are not a measurement of physical network traffic",
+      "wall_seconds": 1.9392060739919543
+    },
+    "feature_operations": [
+      {
+        "cpu_seconds": 2.093381994,
+        "id": "op/4",
+        "prompt_tokens": 154,
+        "wall_seconds": 1.049958075
+      },
+      {
+        "cpu_seconds": 2.032042734,
+        "id": "op/6",
+        "prompt_tokens": 155,
+        "wall_seconds": 0.958562302
+      }
+    ],
+    "features_cpu_seconds": 4.125424728,
+    "features_wall_seconds": 2.008520377,
+    "native_child_elapsed_seconds": 8.483838585,
+    "note": "Nested scopes, not addends. Feature operation time includes code around model forward, not pure kernel timing.",
+    "service_request_wall_seconds": 2.194022297975607,
+    "service_session_wall_seconds": 6.385708456975408,
+    "wrapper_stage_wall_seconds": 10.955966376990546
+  },
+  "phases": [
+    {
+      "allocation_confirmed_at": "2026-12-08T17:49:48.923037+00:00",
+      "allocation_evidence": "colab-collect-full-v3.json",
+      "allocation_interval_is_not_compute_or_billing_meter": true,
+      "bootstrap_commands": [
+        {
+          "args": [
+            "/usr/bin/python3",
+            "-m",
+            "venv",
+            "/tmp/hepta-real-encoder-043f-anjt89o4/venv"
+          ],
+          "returncode": 1,
+          "stage": "venv",
+          "wall_seconds": 0.11980496599994694
+        }
+      ],
+      "evidence": "colab-v3-encoder-originals.tar.gz",
+      "failure": "venv failed; exact logs retained",
+      "new_forward_count": 0,
+      "observed_allocated_interval_seconds": 113.521234,
+      "provider_request_id": "hc-236bdb54cf2236f28d2b7b78ee1249e2c7e53394",
+      "release_confirmed_at": "2026-12-08T17:51:42.444271+00:00",
+      "request_id": "hepta-real-encoder-043f-20261208-colab-v3",
+      "source_sha256": "b5f7db6d7994885bd3153cc7345b2b20df898aaf521303ad900d884a8e262be0",
+      "stage": "colab-v3-bootstrap",
+      "status": "FAILED_BEFORE_ENCODER",
+      "wall_seconds": 0.16475677599999017
+    },
+    {
+      "allocation_confirmed_at": "2026-12-08T18:01:22.406715+00:00",
+      "allocation_evidence": "colab-collect-full-v4.json",
+      "allocation_interval_is_not_compute_or_billing_meter": true,
+      "bootstrap_commands": [
+        {
+          "args": [
+            "/usr/bin/python3",
+            "-m",
+            "venv",
+            "--without-pip",
+            "/tmp/hepta-real-encoder-043f-9ws5rulb/venv"
+          ],
+          "returncode": 0,
+          "stage": "venv-without-pip",
+          "wall_seconds": 0.0789886000000024
+        },
+        {
+          "args": [
+            "/tmp/hepta-real-encoder-043f-9ws5rulb/venv/bin/python",
+            "/tmp/hepta-real-encoder-043f-9ws5rulb/get-pip.py",
+            "pip==25.3",
+            "--disable-pip-version-check",
+            "--isolated",
+            "--index-url",
+            "https://pypi.org/simple"
+          ],
+          "returncode": 0,
+          "stage": "seed-pip",
+          "wall_seconds": 3.6496374970000716
+        },
+        {
+          "args": [
+            "/tmp/hepta-real-encoder-043f-9ws5rulb/venv/bin/python",
+            "-m",
+            "pip",
+            "--isolated",
+            "install",
+            "--disable-pip-version-check",
+            "--index-url",
+            "https://download.pytorch.org/whl/cpu",
+            "torch==2.11.0+cpu"
+          ],
+          "returncode": 2,
+          "stage": "pip-cpu-torch",
+          "wall_seconds": 2.4377150109999093
+        }
+      ],
+      "evidence": "colab-v4-encoder-originals.tar.gz",
+      "failure": "pip-cpu-torch failed; exact logs retained",
+      "new_forward_count": 0,
+      "observed_allocated_interval_seconds": 659.317317,
+      "provider_request_id": "hc-b363b6404eed8f07cecb8d462afe1fe56db1eefa",
+      "release_confirmed_at": "2026-12-08T18:12:21.724032+00:00",
+      "request_id": "hepta-real-encoder-043f-20261208-colab-v4",
+      "source_sha256": "0c8b575f3576a7390bce4009d446b697a92ff3b486de46c2e6e99f6441585bf3",
+      "stage": "colab-v4-bootstrap",
+      "status": "FAILED_BEFORE_ENCODER",
+      "wall_seconds": 6.423414791000027
+    },
+    {
+      "commands": {
+        "environment": {
+          "args": [
+            "/home/qian-qi/.local/share/hepta-cell-audit-043f/real-encoder-closure-v1/rog-v5/venv/bin/python",
+            "-c",
+            "import importlib.metadata,json,sys; print(json.dumps({'python':sys.version,'dependencies':{k:importlib.metadata.version(k) for k in ['torch','transformers','numpy','tokenizers','safetensors','huggingface-hub','pip']}}))"
+          ],
+          "returncode": 0,
+          "wall_seconds": 0.052119193016551435
+        },
+        "pip-cpu-torch": {
+          "args": [
+            "/home/qian-qi/.local/share/hepta-cell-audit-043f/real-encoder-closure-v1/rog-v5/venv/bin/python",
+            "-m",
+            "pip",
+            "--isolated",
+            "install",
+            "--disable-pip-version-check",
+            "--index-url",
+            "https://download.pytorch.org/whl/cpu",
+            "torch==2.11.0+cpu"
+          ],
+          "returncode": 0,
+          "wall_seconds": 251.73308413702762
+        },
+        "pip-frozen-backend": {
+          "args": [
+            "/home/qian-qi/.local/share/hepta-cell-audit-043f/real-encoder-closure-v1/rog-v5/venv/bin/python",
+            "-m",
+            "pip",
+            "--isolated",
+            "install",
+            "--disable-pip-version-check",
+            "--index-url",
+            "https://pypi.org/simple",
+            "transformers==4.57.3",
+            "numpy==2.1.3",
+            "tokenizers==0.22.2",
+            "safetensors==0.8.0",
+            "huggingface-hub==0.36.0"
+          ],
+          "returncode": 0,
+          "wall_seconds": 141.5404254879686
+        },
+        "seed-pip": {
+          "args": [
+            "/home/qian-qi/.local/share/hepta-cell-audit-043f/real-encoder-closure-v1/rog-v5/venv/bin/python",
+            "/home/qian-qi/.local/share/hepta-cell-audit-043f/real-encoder-closure-v1/bootstrap-fix-v4/get-pip.py",
+            "pip==25.3",
+            "--disable-pip-version-check",
+            "--isolated",
+            "--index-url",
+            "https://pypi.org/simple"
+          ],
+          "returncode": 0,
+          "wall_seconds": 2.4648542780196294
+        },
+        "venv": {
+          "args": [
+            "/usr/bin/python3.12",
+            "-m",
+            "venv",
+            "--without-pip",
+            "/home/qian-qi/.local/share/hepta-cell-audit-043f/real-encoder-closure-v1/rog-v5/venv"
+          ],
+          "returncode": 0,
+          "wall_seconds": 0.0320399510092102
+        }
+      },
+      "evidence": "rog-v5/prepare-environment-result.json",
+      "new_forward_count": 0,
+      "stage": "rog-isolated-environment",
+      "wall_seconds": 395.83794034301536
+    },
+    {
+      "evidence": "controller-observations-v6.json#realencoder-rog-assets-cancel-status-v5",
+      "exit_code": -15,
+      "job_id": "1a256e7e407-e37d-1d7d8",
+      "new_forward_count": 0,
+      "observed_terminal_unix_ms": 1796754808883,
+      "stage": "rog-hf-xet-cancelled",
+      "status": "cancelled",
+      "wall_note": "No command-level duration was retained for the interrupted transfer; unknown is not zero. Qwen and Smol HTTP preparation overlapped.",
+      "wall_seconds": null
+    },
+    {
+      "evidence": "controller-observations-v6.json#realencoder-rog-http-cancel-status-v5",
+      "exit_code": -15,
+      "job_id": "1a256ef6d54-e37d-1d843",
+      "new_forward_count": 0,
+      "observed_terminal_unix_ms": 1796755383508,
+      "stage": "rog-http-qwen-cancelled",
+      "status": "cancelled",
+      "wall_note": "No command-level duration was retained for the interrupted transfer; unknown is not zero. Qwen and Smol HTTP preparation overlapped.",
+      "wall_seconds": null
+    },
+    {
+      "evidence": "controller-observations-v6.json#realencoder-rog-smol-cancel-status-v5",
+      "exit_code": -15,
+      "job_id": "1a256f3774b-e37d-1d87e",
+      "new_forward_count": 0,
+      "observed_terminal_unix_ms": 1796755389599,
+      "stage": "rog-http-smol-cancelled",
+      "status": "cancelled",
+      "wall_note": "No command-level duration was retained for the interrupted transfer; unknown is not zero. Qwen and Smol HTTP preparation overlapped.",
+      "wall_seconds": null
+    },
+    {
+      "details": {
+        "bytes": 1048576,
+        "content_length": "1048576",
+        "content_range": "bytes 1502251752-1503300327/1503300328",
+        "end": 1503300327,
+        "expected_total": 1503300328,
+        "forwards": 0,
+        "mode": "bounded-official-public-range-read",
+        "public_url": "https://huggingface.co/Qwen/Qwen3-0.6B/resolve/c1899de289a04d12100db370d81485cdf75e47ca/model.safetensors",
+        "sha256": "500b46bb8b92e2ea5cf3c1e11f63a97375dd7e6792d5846c84010d76a1d371f3",
+        "start": 1502251752,
+        "status": "COMPLETED",
+        "status_code": 206,
+        "wall_seconds": 15.000581878994126
+      },
+      "evidence": "rog-v5/http-range-preflight-1.json",
+      "new_forward_count": 0,
+      "stage": "rog-http-range-preflight",
+      "wall_seconds": 15.000581878994126
+    },
+    {
+      "cpu_seconds": 6.3213819440000005,
+      "evidence": "rog-v5/range-assets/attempt-1.json",
+      "new_forward_count": 0,
+      "payload_body_bytes_are_not_physical_network_traffic": true,
+      "payload_body_bytes_received": 1386462364,
+      "stage": "rog-ranged-assets-attempt-1",
+      "status": "PREPARATION_INCOMPLETE",
+      "wall_seconds": 358.7811289750389,
+      "workers": 16
+    },
+    {
+      "cpu_seconds": 4.062513537999999,
+      "evidence": "rog-v5/range-assets/attempt-2.json",
+      "new_forward_count": 0,
+      "payload_body_bytes_are_not_physical_network_traffic": true,
+      "payload_body_bytes_received": 548223871,
+      "stage": "rog-ranged-assets-attempt-2",
+      "status": "COMPLETED",
+      "wall_seconds": 61.61439511901699,
+      "workers": 16
+    },
+    {
+      "evidence": "rog-v5/asset-preparation-initial-cost.json",
+      "hf_download_requests": 11,
+      "hf_local_cache_hits": 7,
+      "materialized_file_bytes": 2246266895,
+      "new_forward_count": 0,
+      "note": "materialized bytes are not a measurement of physical network traffic",
+      "stage": "rog-final-asset-roster",
+      "wall_seconds": 15.540563672024291
+    },
+    {
+      "evidence": "rog-v5/backend-import-preflight.json",
+      "model_instances_created": 0,
+      "new_forward_count": 0,
+      "stage": "rog-backend-import-help-preflight",
+      "wall_seconds": 3.280718505033292
+    },
+    {
+      "commands": [
+        {
+          "args": [
+            "/home/qian-qi/.cargo/bin/rustfmt",
+            "+1.96.0-x86_64-unknown-linux-gnu",
+            "--edition",
+            "2024",
+            "--config",
+            "imports_granularity=Item,skip_children=true",
+            "--",
+            "/home/qian-qi/.local/share/hepta-cell-audit-043f/real-encoder-closure-v1/native/probe/src/lib.rs",
+            "/home/qian-qi/.local/share/hepta-cell-audit-043f/real-encoder-closure-v1/native/probe/src/main.rs",
+            "/home/qian-qi/.local/share/hepta-cell-audit-043f/real-encoder-closure-v1/native/probe/src/observed_goal_error/real_encoder_probe.rs"
+          ],
+          "exit": 0,
+          "name": "rustfmt",
+          "wall_seconds": 0.013888143002986908
+        },
+        {
+          "args": [
+            "/home/qian-qi/.cargo/bin/rustfmt",
+            "+1.96.0-x86_64-unknown-linux-gnu",
+            "--edition",
+            "2024",
+            "--check",
+            "--config",
+            "imports_granularity=Item,skip_children=true",
+            "--",
+            "/home/qian-qi/.local/share/hepta-cell-audit-043f/real-encoder-closure-v1/native/probe/src/lib.rs",
+            "/home/qian-qi/.local/share/hepta-cell-audit-043f/real-encoder-closure-v1/native/probe/src/main.rs",
+            "/home/qian-qi/.local/share/hepta-cell-audit-043f/real-encoder-closure-v1/native/probe/src/observed_goal_error/real_encoder_probe.rs"
+          ],
+          "exit": 0,
+          "name": "rustfmt-check",
+          "wall_seconds": 0.008452894981019199
+        },
+        {
+          "args": [
+            "/home/qian-qi/.cargo/bin/rustc",
+            "-Vv"
+          ],
+          "exit": 0,
+          "name": "compiler",
+          "wall_seconds": 0.012488616979680955
+        },
+        {
+          "args": [
+            "/home/qian-qi/.cargo/bin/cargo",
+            "-V"
+          ],
+          "exit": 0,
+          "name": "cargo",
+          "wall_seconds": 0.007476200989913195
+        },
+        {
+          "args": [
+            "/home/qian-qi/.cargo/bin/cargo",
+            "build",
+            "--release",
+            "--offline",
+            "--message-format=json-render-diagnostics",
+            "--bin",
+            "hepta-real-encoder-probe"
+          ],
+          "exit": 0,
+          "name": "build",
+          "wall_seconds": 8.52650956902653
+        }
+      ],
+      "evidence": "cloud-payload/native-build/commands.json",
+      "new_forward_count": 0,
+      "stage": "native-release-offline-build",
+      "wall_seconds": 8.52650956902653
+    },
+    {
+      "evidence": "rog-v5/native-live.command.json",
+      "exit_code": 0,
+      "forward_basis": "Actual TorchBackend source with two completed model_features journal operations and cumulative counters; not the wrapper constant.",
+      "new_forward_count": 2,
+      "stage": "native-live-command",
+      "wall_seconds": 8.782875108008739
+    },
+    {
+      "evidence": "rog-v5/native-cold.command.json",
+      "exit_code": 0,
+      "forward_basis": "Reviewed recover_completed and restore_parameters branch has no encoder spawn; original 25 attempt file hashes unchanged.",
+      "new_forward_count": 0,
+      "stage": "native-cold-command",
+      "wall_seconds": 0.0432939559686929
+    }
+  ],
+  "repository_base": "bd2442cc15755eb5c79178181706693a638e3a9d",
+  "resource_boundary": {
+    "cause": "installed remote_runner applies max_artifact_bytes to both soft/hard RLIMIT_FSIZE, also restricting installation/input/scratch files",
+    "changed_limits": false,
+    "legacy_artifact_bytes": 33554432,
+    "profiles_sha256": "f037d5b1b2bc9faeead014a19fd00d3c69d1183ebf270b6f9677331e4e7512f1",
+    "qwen_weights_bytes": 1503300328,
+    "research_artifact_bytes": 134217728,
+    "runner_sha256": "e5c1ab1259a466772f91254f4ca2d87323083fab54ade944a795fe4eba73d9a7",
+    "smol_weights_bytes": 723674912,
+    "torch_wheel_bytes_precision": "pip display of190.3MB, not exact downloaded archive length",
+    "torch_wheel_displayed_bytes": 190300000
+  },
+  "rog_limits": {
+    "cpu_quota_percent": 200,
+    "device": "cpu",
+    "gpu_requested": false,
+    "memory_max_bytes": 12884901888,
+    "nice": 15,
+    "torch_threads_set_by_frozen_service": 4
+  },
+  "schema": "hepta.real-encoder-cost-ledger.v1",
+  "scope": "Preparation, execution and control observations for one engineering continuity probe. No billed cost or full physical resource total is measured.",
+  "total_billed_cost": null,
+  "total_cpu_seconds": null,
+  "total_potential_new_forwards_upper_bound": 4,
+  "total_wall_seconds": null,
+  "unmeasured": [
+    "Complete billed resource and energy costs; operation energy_joules was null.",
+    "Complete physical network traffic; byte counters are payload bodies/materialized files and omit protocol overhead and some failed/retried transfer bytes.",
+    "Command duration of the three interrupted initial HF transfers; they consumed time/resources and are not counted as zero.",
+    "Brief controller/API/help and artifact transfer/packaging overhead is retained in control observations where present, not presented as a complete metered total.",
+    "The Rog bootstrap v4 prerequisite installer download/preflight was separate from the v5 environment phase. Exact original commands remain in the Colab v4 payload/bootstrap-preflight archive; no double-counted aggregate is reported."
+  ],
+  "unreconciled_kaggle_new_forwards_range": [
+    0,
+    2
+  ]
+}
