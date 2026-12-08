@@ -1,0 +1,13 @@
+--- dynamic_pair_actor_root_v1.py.before
++++ dynamic_pair_actor_root_v1.py
+@@ -134,7 +134,9 @@
+         "actual_media_files": 4, "public_sha256": q.tensor_digest(public),
+         "observation_sha256": q.array_identity(actual), "private_target_used_in_path": False}
+     q.write_json(root / "PATH.json", receipt)
+-    return actual, particle["text_probabilities"], torch.stack(scores).sum(), analytic, receipt
++    with torch.enable_grad():
++        joint_score = torch.stack(scores).sum()
++    return actual, particle["text_probabilities"], joint_score, analytic, receipt
+ 
+ 
+ def draw_actor_pair_root(model, law, *, source_manifest, study_seed, root_index, horizon, output):
