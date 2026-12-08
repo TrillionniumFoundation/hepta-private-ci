@@ -19,6 +19,17 @@ impl ImportedCountRequestV1 {
     pub(crate) fn digest(&self) -> Digest32 { Digest32::of_bytes(&self.bytes) }
     pub(crate) fn dataset_digest(&self) -> Digest32 { self.dataset }
     pub(crate) fn parameter_scope(&self) -> &str { &self.parameter_scope }
+
+    pub(super) fn with_prior(mut self, prior: &dataset::prior::ImportedCountPriorEntryV1<'_>) -> ImportResult<Self> {
+        prior.check_current()?;
+        if prior.dataset_digest()!=self.dataset { return Err("actual prior Dataset differs from current request".into()); }
+        let mut request:Value=serde_json::from_slice(&self.bytes)?;
+        request["prior_checkpoint"]=serde_json::json!({"utf8":std::str::from_utf8(prior.payload())?,"sha256":Digest32::of_bytes(prior.payload()).to_string()});
+        self.bytes=serde_json::to_vec(&request)?;
+        if self.bytes.len()>4*1024*1024 { return Err("actual restored request exceeds native process byte bound".into()); }
+        prior.check_current()?;
+        Ok(self)
+    }
 }
 
 /// This scope binds the exact new counter implementation/runtime and mode.

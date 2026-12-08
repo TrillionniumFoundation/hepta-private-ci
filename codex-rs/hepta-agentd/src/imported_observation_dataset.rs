@@ -5,6 +5,8 @@ use codex_hepta_learning_ledger::{VerifiedLearningEvidenceV1,verify_signed_indep
 use serde_json::Value;
 
 const PROFILE: &str = "hepta.imported-external-observation-dataset.v1";
+#[path = "imported_count_prior.rs"]
+pub(super) mod prior;
 pub(crate) struct ImportedObservationDatasetProposalV1 {
     snapshot_id: StableId,
     consumer: FederationConsumerAccess,
