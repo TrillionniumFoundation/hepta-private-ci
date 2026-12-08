@@ -1,0 +1,144 @@
+{
+  "attempt": "first verification before any edits to candidate artifacts",
+  "verifier_sha256": "ff50347c2a8483636300f6cb4776ae5984c56e50bcb70d6d66600b245b000bf1",
+  "failed_gate": "prior CUDA accuracy absolute tolerance 3e-8",
+  "source_of_difference": "integer correct count divided on CPU versus CUDA FP32 mean reduction; checking exact FP32 reciprocal arithmetic",
+  "rows": [
+    {
+      "key": "s812081_phase",
+      "correct": 2415,
+      "reported": 0.6903945207595825,
+      "exact": 0.6903945111492281,
+      "float32_multiply_reciprocal": 0.6903945207595825,
+      "float32_rounded_division": 0.6903945207595825,
+      "error": 9.610354401168308e-09
+    },
+    {
+      "key": "s812081_leaky",
+      "correct": 2431,
+      "reported": 0.6949685215950012,
+      "exact": 0.6949685534591195,
+      "float32_multiply_reciprocal": 0.6949685215950012,
+      "float32_rounded_division": 0.694968581199646,
+      "error": 3.1864118232860505e-08
+    },
+    {
+      "key": "s812081_surrogate_lif",
+      "correct": 2332,
+      "reported": 0.6666666865348816,
+      "exact": 0.6666666666666666,
+      "float32_multiply_reciprocal": 0.6666666865348816,
+      "float32_rounded_division": 0.6666666865348816,
+      "error": 1.9868214962137642e-08
+    },
+    {
+      "key": "s812081_transformer",
+      "correct": 3279,
+      "reported": 0.9373927712440491,
+      "exact": 0.9373927958833619,
+      "float32_multiply_reciprocal": 0.9373927712440491,
+      "float32_rounded_division": 0.9373927712440491,
+      "error": 2.4639312812269054e-08
+    },
+    {
+      "key": "s812081_mlp",
+      "correct": 3343,
+      "reported": 0.9556889533996582,
+      "exact": 0.9556889651229273,
+      "float32_multiply_reciprocal": 0.9556889533996582,
+      "float32_rounded_division": 0.9556889533996582,
+      "error": 1.1723269133234737e-08
+    },
+    {
+      "key": "s812083_phase",
+      "correct": 2325,
+      "reported": 0.6646655201911926,
+      "exact": 0.6646655231560892,
+      "float32_multiply_reciprocal": 0.6646655201911926,
+      "float32_rounded_division": 0.6646655201911926,
+      "error": 2.9648965504947e-09
+    },
+    {
+      "key": "s812083_leaky",
+      "correct": 2414,
+      "reported": 0.6901086568832397,
+      "exact": 0.69010863350486,
+      "float32_multiply_reciprocal": 0.6901086568832397,
+      "float32_rounded_division": 0.6901086568832397,
+      "error": 2.3378379787608594e-08
+    },
+    {
+      "key": "s812083_surrogate_lif",
+      "correct": 2246,
+      "reported": 0.6420812010765076,
+      "exact": 0.6420811892510006,
+      "float32_multiply_reciprocal": 0.6420812010765076,
+      "float32_rounded_division": 0.6420812010765076,
+      "error": 1.1825507018059511e-08
+    },
+    {
+      "key": "s812083_transformer",
+      "correct": 3286,
+      "reported": 0.939393937587738,
+      "exact": 0.9393939393939394,
+      "float32_multiply_reciprocal": 0.939393937587738,
+      "float32_rounded_division": 0.939393937587738,
+      "error": 1.806201410659014e-09
+    },
+    {
+      "key": "s812083_mlp",
+      "correct": 3331,
+      "reported": 0.9522584080696106,
+      "exact": 0.9522584333905089,
+      "float32_multiply_reciprocal": 0.9522584080696106,
+      "float32_rounded_division": 0.9522584080696106,
+      "error": 2.532089826701167e-08
+    },
+    {
+      "key": "s812089_phase",
+      "correct": 2331,
+      "reported": 0.666380763053894,
+      "exact": 0.6663807890222985,
+      "float32_multiply_reciprocal": 0.666380763053894,
+      "float32_rounded_division": 0.666380763053894,
+      "error": 2.5968404426812697e-08
+    },
+    {
+      "key": "s812089_leaky",
+      "correct": 2356,
+      "reported": 0.673527717590332,
+      "exact": 0.6735277301315037,
+      "float32_multiply_reciprocal": 0.673527717590332,
+      "float32_rounded_division": 0.673527717590332,
+      "error": 1.2541171656721417e-08
+    },
+    {
+      "key": "s812089_surrogate_lif",
+      "correct": 2413,
+      "reported": 0.6898227334022522,
+      "exact": 0.6898227558604917,
+      "float32_multiply_reciprocal": 0.6898227334022522,
+      "float32_rounded_division": 0.6898227334022522,
+      "error": 2.2458239490319443e-08
+    },
+    {
+      "key": "s812089_transformer",
+      "correct": 3251,
+      "reported": 0.9293882250785828,
+      "exact": 0.9293882218410521,
+      "float32_multiply_reciprocal": 0.9293882250785828,
+      "float32_rounded_division": 0.9293882250785828,
+      "error": 3.237530687982826e-09
+    },
+    {
+      "key": "s812089_mlp",
+      "correct": 3322,
+      "reported": 0.9496855139732361,
+      "exact": 0.949685534591195,
+      "float32_multiply_reciprocal": 0.9496855139732361,
+      "float32_rounded_division": 0.9496855139732361,
+      "error": 2.061795889574114e-08
+    }
+  ],
+  "candidate_artifacts_changed": false
+}
