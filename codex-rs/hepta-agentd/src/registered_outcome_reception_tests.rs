@@ -5,6 +5,7 @@ use super::*;
 use crate::RegisteredSoftwareOutcomeOwnerV1;
 use crate::registered_software_outcome::RegisteredProgramReceptionOwnerV1;
 use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
+use codex_hepta_memory::{CognitiveScope, LedgerSourceKind, MemoryDraft, MemoryRevisionDraft, SourceDraft};
 use codex_hepta_types::Digest32;
 use std::sync::Arc;
 
@@ -41,6 +42,30 @@ async fn original_native_reception_retains_full_source_bytes_and_refuses_substit
     let mut changed = source.request.clone();
     changed.public_evidence_sha256 = digest("unexecuted-program").to_string();
     assert!(receiver.consume_original(&changed, &source.receipt).await.is_err());
+    assert!(!directory.exists());
+    // Actual new source revision with identical bytes cannot replace the
+    // revision IDs already committed by the original Observer's relation.
+    let original_index = source.receipt.feedback_memory.as_ref().ok_or("original route")?;
+    let first = realm.memory.read_citation(&realm.access, &source.receipt.semantic_source).await?;
+    let alias = realm.memory.append_source(&realm.access, &SourceDraft {
+        scope: CognitiveScope::AgentPrivate, kind: LedgerSourceKind::PersistedToolResult,
+        event_key: "artificial-same-bytes-other-revision".into(), content: first.content,
+        observed_at_unix_seconds: (realm.now / 1000) as i64,
+    }).await?;
+    let alias_index = realm.memory.create_memory(&realm.access, &MemoryDraft {
+        stable_key: "artificial-alias-feedback".into(), revision: MemoryRevisionDraft {
+            scope: original_index.scope.clone(), content: original_index.content.clone(), verification: original_index.verification,
+            lifecycle: original_index.lifecycle.clone(), valid_from_unix_seconds: original_index.valid_from_unix_seconds,
+            valid_to_unix_seconds: original_index.valid_to_unix_seconds,
+            citations: vec![alias.clone(), original_index.citations[1].clone(), original_index.citations[2].clone()],
+        },
+    }).await?;
+    let aliased = crate::RegisteredSoftwareOutcomeReceiptV1 {
+        append: source.receipt.append.clone(), semantic_source: alias,
+        outcome_source: source.receipt.outcome_source.clone(), relation_digest: source.receipt.relation_digest,
+        feedback_memory: Some(alias_index),
+    };
+    assert!(receiver.consume_original(&source.request, &aliased).await.is_err());
     assert!(!directory.exists());
     let actual = serde_json::to_value(receiver.consume_original(&source.request, &source.receipt).await?)?;
     assert_eq!(actual["status"], "original_received");
