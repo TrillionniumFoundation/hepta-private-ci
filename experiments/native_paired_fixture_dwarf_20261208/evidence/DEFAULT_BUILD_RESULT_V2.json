@@ -1,0 +1,128 @@
+{
+  "schema": "hepta.native-paired-minimal-default-build.v2",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "nextest",
+        "list",
+        "--help"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/repo/codex-rs",
+      "exit_code": 0,
+      "wall_seconds": 0.032012348994612694,
+      "stdout_sha256": "bb263f32a9a71c90697b63a949048b58c986035132ff375fc4c7762f70c40ced",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "cargo",
+        "metadata",
+        "--no-deps",
+        "--format-version=1",
+        "--locked"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/repo/codex-rs",
+      "exit_code": 0,
+      "wall_seconds": 0.11389777198201045,
+      "stdout_sha256": "01b494d445144dc3a1add4373627a9d4a3f6df10021424ba86099082a9c68544",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "cargo",
+        "nextest",
+        "list",
+        "--cargo-metadata",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/default-build-v2/CARGO_METADATA.stdout.log",
+        "-p",
+        "codex-hepta-supervisor",
+        "--test",
+        "paired_process_product",
+        "--locked",
+        "--message-format",
+        "json",
+        "-E",
+        "test(=five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash) | test(=two_real_pairs_restart_one_without_peer_pid_churn) | test(=paired_fixture_survives_a_closed_probe)"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/repo/codex-rs",
+      "exit_code": 0,
+      "wall_seconds": 188.54423107695766,
+      "stdout_sha256": "8e72aa675e6591740db9c8e726fa9ccef95b28b85395f8544758bfbfdc72ea77",
+      "stderr_sha256": "5c94219723949f13d56bfdca5652cb8c615d0dbbf4a8352abf621cd50f997836"
+    }
+  ],
+  "native_tests_executed": 0,
+  "new_neural_requests": 0,
+  "profile_overrides": {},
+  "default_features_unchanged": true,
+  "hostname": "qian-qi-ROG-Flow-Z13-GZ302EA-GZ302EA",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "source_files": {
+    "codex-rs/.config/nextest.toml": {
+      "sha256": "8fae08744bd551cc755dcab4903dbe23904cb0950df5b171663f32c57d5b5c4a",
+      "bytes": 5555
+    },
+    "codex-rs/hepta-supervisor/BUILD.bazel": {
+      "sha256": "9a9cf09dc517199a7bbb78e95cac2d096ea00f46acdb12e0e640a71ae05cd1b9",
+      "bytes": 925
+    },
+    "codex-rs/hepta-supervisor/Cargo.toml": {
+      "sha256": "c6e651357f0ec1c2a1c22d9ccf2c268bfe668e15648e54f16b14ab492c3f9cdc",
+      "bytes": 3014
+    },
+    "codex-rs/hepta-supervisor/src/bin/hepta-supervisor-paired-fixture.rs": {
+      "sha256": "f412e7ae875d4dee0de99309a4e2d7cb55fec9cf8de341777ed3655a52fdf590",
+      "bytes": 601
+    },
+    "codex-rs/hepta-supervisor/src/bin/paired_fixture_support/mod.rs": {
+      "sha256": "660216993bfd6b105104d7cfe9719cf7ec5afb659fa9c5fa4d68314bd7fc6a73",
+      "bytes": 9011
+    },
+    "codex-rs/hepta-supervisor/tests/paired_process_product.rs": {
+      "sha256": "9958ddeaea72befcdb65cbe051560a8ae86e07c118db69fee7cb8745e6abc5cf",
+      "bytes": 20934
+    }
+  },
+  "environment": {
+    "PATH": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-tools/nextest-0.9.152-musl:/home/qian-qi/.cargo/bin:/home/qian-qi/.cargo/bin:/home/qian-qi/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+    "CARGO_TARGET_DIR": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/default-target-v2",
+    "CARGO_BUILD_JOBS": "2",
+    "TMPDIR": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/build-tmp-v2"
+  },
+  "nice": 15,
+  "cgroup": {
+    "cpu.max": "200000 100000",
+    "memory.max": "8589934592"
+  },
+  "disk_before": {
+    "total": 1005867986944,
+    "used": 696018055168,
+    "free": 304713154560
+  },
+  "programs": [
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/default-target-v2/debug/hepta-supervisor-paired-fixture",
+      "bytes": 261517312,
+      "sha256": "eef4af224b92cac59ac38cb128b532eb333f1ce5035dd175a8e108bf1f270931",
+      "debug_info_section_present": true,
+      "sections_sha256": "653605a3765e2716bf31816b17091300fe5e79a9e4cfb604292ac194ec7456f0"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/default-target-v2/debug/deps/paired_process_product-cc577ed873e5908f",
+      "bytes": 320755680,
+      "sha256": "bc783646208428996bae479b656c11712ec80dc0e24663de55592e0a889681f3",
+      "debug_info_section_present": true,
+      "sections_sha256": "e9c5906d8620d45c214573e1f959bf7c140c0b6e6ca0b55551af4f3b999029de"
+    }
+  ],
+  "status": "default_profile_build_passed",
+  "cargo_lock_sha256": "fb44c80635050e54d2afa5a6bef3412be804b7f83585c683f3c111cb45e0b1d2",
+  "source_unchanged": true,
+  "test_execution_pending": true,
+  "disk_after": {
+    "total": 1005867986944,
+    "used": 705331494912,
+    "free": 295399714816
+  }
+}

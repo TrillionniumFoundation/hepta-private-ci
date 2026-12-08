@@ -1,0 +1,127 @@
+{
+  "schema": "hepta.native-paired-minimal-default-tests.v4",
+  "status": "failed",
+  "new_neural_requests": 0,
+  "test_names": [
+    "five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash",
+    "two_real_pairs_restart_one_without_peer_pid_churn",
+    "paired_fixture_survives_a_closed_probe"
+  ],
+  "hostname": "qian-qi-ROG-Flow-Z13-GZ302EA-GZ302EA",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "profile_overrides": {},
+  "default_features_unchanged": true,
+  "timeout_overrides": false,
+  "automatic_retry_policy_changed": false,
+  "started_unix": 1796753116.242685,
+  "paired_link_receipt_sha256": "30a68feff1b2efbcf57fd72acea472c0433015d50140965ce344e9a85a6016c3",
+  "test_group": {
+    "max-threads": 1
+  },
+  "test_group_rule": [
+    {
+      "filter": "package(codex-hepta-supervisor) & (test(=two_real_pairs_restart_one_without_peer_pid_churn) | test(=five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash))",
+      "test-group": "hepta_supervisor_pair_product"
+    }
+  ],
+  "cgroup": {
+    "cpu.max": "200000 100000",
+    "memory.max": "8589934592"
+  },
+  "nice": 15,
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/default-target-v2",
+    "CARGO_BUILD_JOBS": "2",
+    "TMPDIR": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/test-tmp-v4",
+    "HEPTA_TEST_SOCKET_TMPDIR": "/home/qian-qi/ha456586",
+    "NEXTEST_PROFILE": "local",
+    "RUST_MIN_STACK": "8388608"
+  },
+  "build_sha256": "230474a120bcfc7cb60be22b0d723341db25ca365db7d57349d4556e0799df3d",
+  "source_files": {
+    "codex-rs/.config/nextest.toml": {
+      "sha256": "8fae08744bd551cc755dcab4903dbe23904cb0950df5b171663f32c57d5b5c4a",
+      "bytes": 5555
+    },
+    "codex-rs/hepta-supervisor/BUILD.bazel": {
+      "sha256": "5c2b80b81c853962358d5760cfc695e9a9973422dcdff49ee9b30e5f6d654bff",
+      "bytes": 1452
+    },
+    "codex-rs/hepta-supervisor/Cargo.toml": {
+      "sha256": "1abfb4d8eb06ae6d8ed6fe6d29218df3724f9b5b42ffa56a9b1131182735c23b",
+      "bytes": 3033
+    },
+    "codex-rs/hepta-supervisor/build.rs": {
+      "sha256": "4b0ac87e059d124dd5ecbbe0f39bf0fc1e3df43f20837429dcf6f8a068fbe136",
+      "bytes": 750
+    },
+    "codex-rs/hepta-supervisor/src/bin/hepta-supervisor-paired-fixture.rs": {
+      "sha256": "f412e7ae875d4dee0de99309a4e2d7cb55fec9cf8de341777ed3655a52fdf590",
+      "bytes": 601
+    },
+    "codex-rs/hepta-supervisor/src/bin/paired_fixture_support/mod.rs": {
+      "sha256": "660216993bfd6b105104d7cfe9719cf7ec5afb659fa9c5fa4d68314bd7fc6a73",
+      "bytes": 9011
+    },
+    "codex-rs/hepta-supervisor/tests/paired_process_product.rs": {
+      "sha256": "9958ddeaea72befcdb65cbe051560a8ae86e07c118db69fee7cb8745e6abc5cf",
+      "bytes": 20934
+    }
+  },
+  "programs": [
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/default-target-v2/debug/hepta-supervisor-paired-fixture",
+      "bytes": 101290752,
+      "sha256": "96a15520bc50415f5069618802652a6904a7cca9fb307eec91a5bf04801c252b",
+      "retained_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/dwarf-compression-v4-build/cargo-compressed-fixture"
+    }
+  ],
+  "disk_before": {
+    "total": 1005867986944,
+    "used": 794869833728,
+    "free": 205861376000
+  },
+  "argv": [
+    "/home/qian-qi/.cargo/bin/just",
+    "test",
+    "-p",
+    "codex-hepta-supervisor",
+    "--test",
+    "paired_process_product",
+    "--locked",
+    "--test-threads",
+    "1",
+    "-E",
+    "test(=five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash) | test(=two_real_pairs_restart_one_without_peer_pid_churn) | test(=paired_fixture_survives_a_closed_probe)"
+  ],
+  "compile_list": {
+    "argv": [
+      "cargo",
+      "nextest",
+      "list",
+      "-p",
+      "codex-hepta-supervisor",
+      "--test",
+      "paired_process_product",
+      "--locked",
+      "--message-format",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 15.235424290993251
+  },
+  "error": "AssertionError('Normal test build changed byte-gated fixture; tests not started')",
+  "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 115, in main\nAssertionError: Normal test build changed byte-gated fixture; tests not started\n",
+  "wall_seconds": 15.388536334969103,
+  "finished_unix": 1796753131.631223,
+  "files": {
+    "LIST.stderr.log": {
+      "bytes": 27306,
+      "sha256": "aa6c5e01a250279111cc6d172ff5e927fb890c1b1ab269f94e38af78c04bee8b"
+    },
+    "LIST.stdout.json": {
+      "bytes": 3100,
+      "sha256": "a054406065e353cf1b50914a3687b6e91674e63e5431b6fe6a98ff31fe594490"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nextest-run" tests="3" skipped="0" failures="1" errors="0" uuid="db9d04a7-a41a-4c3e-b4b5-ec56eda3ddd1" timestamp="2026-12-08T11:41:55.662-05:00" time="162.932">
+    <testsuite name="codex-hepta-supervisor::paired_process_product" tests="3" skipped="0" errors="0" failures="1">
+        <testcase name="paired_fixture_survives_a_closed_probe" classname="codex-hepta-supervisor::paired_process_product" timestamp="2026-12-08T11:41:55.662-05:00" time="0.004"/>
+        <testcase name="five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash" classname="codex-hepta-supervisor::paired_process_product" timestamp="2026-12-08T11:41:55.662-05:00" time="60.003">
+            <failure type="test timeout"/>
+            <rerunFailure timestamp="2026-12-08T11:42:55.667-05:00" time="60.003" type="test timeout">
+                <system-out>
+running 1 test
+</system-out>
+                <system-err>paired-stage warm_pair_complete elapsed=7.067265355s
+</system-err>
+            </rerunFailure>
+            <system-out>
+running 1 test
+</system-out>
+            <system-err>paired-stage warm_pair_complete elapsed=6.741202925s
+</system-err>
+        </testcase>
+        <testcase name="two_real_pairs_restart_one_without_peer_pid_churn" classname="codex-hepta-supervisor::paired_process_product" timestamp="2026-12-08T11:43:55.670-05:00" time="42.924"/>
+    </testsuite>
+</testsuites>

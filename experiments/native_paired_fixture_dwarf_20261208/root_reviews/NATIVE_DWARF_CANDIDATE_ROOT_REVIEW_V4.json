@@ -1,0 +1,42 @@
+{
+  "authorized_next": [
+    "normal formatting and metadata gates",
+    "default Cargo build of same private fixture with LLD_REPRODUCE",
+    "same-object paired compressed/uncompressed links with original full inputs pinned",
+    "exact ELF comparison under explicit metadata interpretation"
+  ],
+  "candidate_manifest_sha256": "eb6cb39a71f8865c3ed90efa0ca0baf54252a263a720a7390620721d2882019e",
+  "comparison_requirements": {
+    "allowed_PT_LOAD_differences": [
+      "file offsets40..47 e_shoff equals actual independently parsed section table location",
+      "same36-byte GNU note with only generated20-byte descriptor difference"
+    ],
+    "aranges": "uncompressed full bytes and original16 alignment",
+    "manual_ELF_edits_or_forced_build_ID": false,
+    "other_ALLOC_and_PT_LOAD_bytes": "identical",
+    "other_compressed_DWARF": "all decompressed bytes, flags, size and original ch_alignment preserved",
+    "same_compressed_replay_as_Cargo_whole_bytes": true
+  },
+  "exact_linker_source_review_sha256": "72a9fb370cc019405546d2657d3034919371cd66f2f89982adb652eb320d566c",
+  "manually_read_in_full": [
+    "codex-rs/hepta-supervisor/BUILD.bazel",
+    "codex-rs/hepta-supervisor/build.rs"
+  ],
+  "native60s_timing_not_yet_authorized": true,
+  "new_test_execution": 0,
+  "nice": 15,
+  "options_td_sha256": "abae4a73daad9866cb3eea5cadce4b0d99332783ef5fbaa28c79dbb282933d1d",
+  "patch_sha256": "6a1c47a1c3daf8a043b4e114acbe1c7c411e18c971e94056fe0daded4cbf4808",
+  "preserve_v3_strict_failure": true,
+  "resource_cpu_percent": 200,
+  "resource_memory_bytes": 8589934592,
+  "schema": "hepta.native-fixture-dwarf-compression-root-review.v4",
+  "status": "exact_two_file_change_reviewed",
+  "unchanged_five_files": [
+    "codex-rs/.config/nextest.toml",
+    "codex-rs/hepta-supervisor/Cargo.toml",
+    "codex-rs/hepta-supervisor/src/bin/hepta-supervisor-paired-fixture.rs",
+    "codex-rs/hepta-supervisor/src/bin/paired_fixture_support/mod.rs",
+    "codex-rs/hepta-supervisor/tests/paired_process_product.rs"
+  ]
+}

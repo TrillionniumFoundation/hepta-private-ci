@@ -1,0 +1,62 @@
+{
+  "allocated_debug_gdb_scripts_excluded": true,
+  "allowed_next": [
+    "Format only these 2 source candidates; preserve 5 unchanged fixture files and locks.",
+    "Apply only approved two-file patch in existing isolated checkout; normal just fmt and Bazel metadata/query, reject unrelated source/lock drift.",
+    "Normal default dev build with LLD_REPRODUCE; compressed replay exact Cargo ELF; same-object uncompressed comparison using strict v4 exclusions only.",
+    "Normal original nextest list captures actual default test-profile link inputs; compare this actual ELF, not the dev product; replay byte-identical and v4 alignment/content gates.",
+    "Only after gate succeeds, run original 3 just test checks under same CPU/memory/private socket/real single test-thread, original watchdog and default retry config.",
+    "Keep all old failures and original v4 59.480s pass; no further level search."
+  ],
+  "aranges_original_bytes_and_alignment16_required": true,
+  "candidate_manifest_sha256": "49683bd2ca3e489b0da7f5de08330537f7e96a0646f151eb96831be361b81ede",
+  "constraints": {
+    "Bridge_raw_review_must_quiesce_before_native_timing": true,
+    "cpu_quota": 2,
+    "memory_gib": 8,
+    "nice": 15,
+    "no_further_compression_level_search": true,
+    "original_nextest_60_seconds": true,
+    "original_retry1": true,
+    "single_test_thread": true
+  },
+  "exact_sections": [
+    ".debug_abbrev",
+    ".debug_info",
+    ".debug_ranges",
+    ".debug_str",
+    ".debug_line",
+    ".debug_rnglists",
+    ".debug_line_str",
+    ".debug_macro"
+  ],
+  "exact_two_file_diff_verified": true,
+  "files": {
+    "codex-rs/hepta-supervisor/BUILD.bazel": {
+      "bytes": 2048,
+      "v4_sha256": "5c2b80b81c853962358d5760cfc695e9a9973422dcdff49ee9b30e5f6d654bff",
+      "v5_candidate_sha256": "e9e55d7a1e840d8121ecf2da4009848a29fb2f172570ef21b9f0d0adbadb6e7a"
+    },
+    "codex-rs/hepta-supervisor/build.rs": {
+      "bytes": 1329,
+      "v4_sha256": "4b0ac87e059d124dd5ecbbe0f39bf0fc1e3df43f20837429dcf6f8a068fbe136",
+      "v5_candidate_sha256": "7fca0c04d790ded0333db1f323e755e1e1edc17889eb3b65825b36f69e022937"
+    }
+  },
+  "main_merged": false,
+  "native_v5_actual_tests_executed": false,
+  "patch_sha256": "651d89dcf015e2423ccdd44efa5553c275b56340fb55f200f2a21ee974da7c86",
+  "production_flags_or_full_file_SHA_verifier_changed": false,
+  "same_object_measurement": {
+    "cargo_actual_product_not_replaced": true,
+    "comparison_sha256": "40499515e0646bb5dfbe138e74c24464bdfd8d7e53c91a4876ba7d75dc041eae",
+    "job_id": "1a256e45eb4-e37d-1d7a3",
+    "new_test_bodies": 0,
+    "result_sha256": "3aa2d93c2e344d69b951ec940efb138775eba142f3b4109b5fe2a26a0f9baab7",
+    "v4_bytes": 101211992,
+    "v5_measured_bytes": 91983544,
+    "v5_sha256": "39ec71daf83111e32f9cf4f022447bb0ed2e86cf529cb3aefac62ce63a638dba"
+  },
+  "schema": "hepta.native-fixture-level9.root-candidate-review.v1",
+  "status": "two-file-source-and-one-fixed-same-object-measurement-accepted"
+}

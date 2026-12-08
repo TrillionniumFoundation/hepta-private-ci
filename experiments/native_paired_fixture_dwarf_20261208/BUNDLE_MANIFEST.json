@@ -1,0 +1,1333 @@
+{
+  "schema": "hepta.native-paired-fixture-v5-publication.v1",
+  "base_commit": "4ab42519d7161007a097c0a80116c23d36ee40bb",
+  "base_tree": "034d3fe9e2b75adc4e701bb8c59f0765691c7a28",
+  "branch": "fix/native-fixture-short-root-20261208-456586",
+  "source_files": [
+    {
+      "path": "codex-rs/.config/nextest.toml",
+      "bytes": 5555,
+      "sha256": "8fae08744bd551cc755dcab4903dbe23904cb0950df5b171663f32c57d5b5c4a",
+      "git_blob_sha": "9ed0a614b3fe98d5961c1d1570e5d10e709890cc",
+      "mode": "100644",
+      "base_git_blob_sha": "5f9d26add0f2f7fafe4254c794b46d841e43ec7a"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/BUILD.bazel",
+      "bytes": 2048,
+      "sha256": "e9e55d7a1e840d8121ecf2da4009848a29fb2f172570ef21b9f0d0adbadb6e7a",
+      "git_blob_sha": "eeae4a9db4538c476fd261b155806f7c94203d0c",
+      "mode": "100644",
+      "base_git_blob_sha": "9376ab5877e6efe65041bbbeb78e0024977060bc"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/Cargo.toml",
+      "bytes": 3033,
+      "sha256": "1abfb4d8eb06ae6d8ed6fe6d29218df3724f9b5b42ffa56a9b1131182735c23b",
+      "git_blob_sha": "3d7aa1958b85dd2835be5922f9f7eb1360e90ff2",
+      "mode": "100644",
+      "base_git_blob_sha": "3a5c9f790aca3e0ee660d69d6d8f592b28e76abc"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/build.rs",
+      "bytes": 1329,
+      "sha256": "7fca0c04d790ded0333db1f323e755e1e1edc17889eb3b65825b36f69e022937",
+      "git_blob_sha": "e99637ad8f2bedbdc3b1a1c833b3d00cad17a162",
+      "mode": "100644",
+      "base_git_blob_sha": null
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/bin/hepta-supervisor-paired-fixture.rs",
+      "bytes": 601,
+      "sha256": "f412e7ae875d4dee0de99309a4e2d7cb55fec9cf8de341777ed3655a52fdf590",
+      "git_blob_sha": "55ab69ea5e2d2ce9fda19e3072a15f502b5e95f6",
+      "mode": "100644",
+      "base_git_blob_sha": null
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/bin/paired_fixture_support/mod.rs",
+      "bytes": 9011,
+      "sha256": "660216993bfd6b105104d7cfe9719cf7ec5afb659fa9c5fa4d68314bd7fc6a73",
+      "git_blob_sha": "91b465ce0c1510a6c549233046c07024b161e1f0",
+      "mode": "100644",
+      "base_git_blob_sha": null
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/tests/paired_process_product.rs",
+      "bytes": 20934,
+      "sha256": "9958ddeaea72befcdb65cbe051560a8ae86e07c118db69fee7cb8745e6abc5cf",
+      "git_blob_sha": "dcb35240095aa912bea93b8f9569932c534f207d",
+      "mode": "100644",
+      "base_git_blob_sha": "d05cfed269bd85f584ad7639491b15b11f730524"
+    }
+  ],
+  "files": [
+    {
+      "path": "codex-rs/.config/nextest.toml",
+      "bytes": 5555,
+      "sha256": "8fae08744bd551cc755dcab4903dbe23904cb0950df5b171663f32c57d5b5c4a",
+      "git_blob_sha": "9ed0a614b3fe98d5961c1d1570e5d10e709890cc",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/BUILD.bazel",
+      "bytes": 2048,
+      "sha256": "e9e55d7a1e840d8121ecf2da4009848a29fb2f172570ef21b9f0d0adbadb6e7a",
+      "git_blob_sha": "eeae4a9db4538c476fd261b155806f7c94203d0c",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/Cargo.toml",
+      "bytes": 3033,
+      "sha256": "1abfb4d8eb06ae6d8ed6fe6d29218df3724f9b5b42ffa56a9b1131182735c23b",
+      "git_blob_sha": "3d7aa1958b85dd2835be5922f9f7eb1360e90ff2",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/build.rs",
+      "bytes": 1329,
+      "sha256": "7fca0c04d790ded0333db1f323e755e1e1edc17889eb3b65825b36f69e022937",
+      "git_blob_sha": "e99637ad8f2bedbdc3b1a1c833b3d00cad17a162",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/bin/hepta-supervisor-paired-fixture.rs",
+      "bytes": 601,
+      "sha256": "f412e7ae875d4dee0de99309a4e2d7cb55fec9cf8de341777ed3655a52fdf590",
+      "git_blob_sha": "55ab69ea5e2d2ce9fda19e3072a15f502b5e95f6",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/bin/paired_fixture_support/mod.rs",
+      "bytes": 9011,
+      "sha256": "660216993bfd6b105104d7cfe9719cf7ec5afb659fa9c5fa4d68314bd7fc6a73",
+      "git_blob_sha": "91b465ce0c1510a6c549233046c07024b161e1f0",
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/tests/paired_process_product.rs",
+      "bytes": 20934,
+      "sha256": "9958ddeaea72befcdb65cbe051560a8ae86e07c118db69fee7cb8745e6abc5cf",
+      "git_blob_sha": "dcb35240095aa912bea93b8f9569932c534f207d",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/README.md",
+      "bytes": 9127,
+      "sha256": "71129ab94bd0601a7d4b862b6a3ee610f614cc204447d6a3a76a1d784fa40d30",
+      "git_blob_sha": "fb51f0f28597a85bfdbde5ef85dac8a51e00a050",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/SOURCE_FILES.json",
+      "bytes": 2422,
+      "sha256": "8a3127fa64a3ff4c26cef653a6c3e2455c8042457fb3c6b36e1defa18e0c437c",
+      "git_blob_sha": "00c2ea2c39d13dd798ef02454bcc88e97d328357",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/SOURCE_FROM_BASE.patch",
+      "bytes": 25810,
+      "sha256": "2dcb4df0e869aa7d02dd2bd71a3294e247ecdf505e0ea119d93d142b6219519b",
+      "git_blob_sha": "badb20bb860d3e2a9392bbccc72ffff762d3c7eb",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/BAZEL_LOCK_DIFF_V4.patch",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/BAZEL_MACRO_CAPABILITY_V1.json",
+      "bytes": 4510,
+      "sha256": "0c9d9a83f02c6eecac6e5687c9a00aa54d6bd9f910acaff5e0a45476a94d2267",
+      "git_blob_sha": "58f28069e0fee068ff09040af861bff19442794a",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/BAZEL_METADATA_RESULT_V4.json",
+      "bytes": 3553,
+      "sha256": "0cb5a8f1a73f668949bef1a9357b425c940e8e39edac746f84c697f379d506d6",
+      "git_blob_sha": "b1beb89a08f8fcd227bb81f7f57afcfee02dc452",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/BAZEL_METADATA_RESULT_V5.json",
+      "bytes": 3550,
+      "sha256": "bbba4327363dce854ec9cef49ad296398ee9a8493780ac405082bd30afea1362",
+      "git_blob_sha": "3359f451e7cc6f8c1dbf0ee699f7e5312fa7bbd8",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/BAZEL_RANGE_DOWNLOAD_V4.json",
+      "bytes": 833,
+      "sha256": "d74fe39b56c9768721aa4ebfb5506a1fa3c0e07555cd65461ccc67d031bf3151",
+      "git_blob_sha": "527ac4c9d1f956b5f0828e9759e170cb604a4002",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/BAZEL_TARGET_QUERY_V4.txt",
+      "bytes": 16077,
+      "sha256": "6b4aaca2004f497d402721ca6fe77a141864666b022fed58ed405730c7293e7e",
+      "git_blob_sha": "8b8e26e64e9691fed9d4770e17cd53d3b9eb834a",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/BAZEL_TARGET_QUERY_V5.txt",
+      "bytes": 16545,
+      "sha256": "37058a9b4acb9503eb6b58ce57680675517fed7e55311f9175e60fc00332b58a",
+      "git_blob_sha": "9c6d7a91c9f265948f1083cfcb4d42aab365690b",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/BUILD_SOURCE_READBACK_V1.json",
+      "bytes": 46911,
+      "sha256": "9dd7fb368932625597c1bcbe489c667a34639b385f4afac117746105975d5809",
+      "git_blob_sha": "a4ba7ecbf5220679b9d4ae58019fd9db85d5b064",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DEEP_SOURCE_READBACK_V1.json",
+      "bytes": 141426,
+      "sha256": "4cd2e3714ca8c085ca3660b421a3375334de86e2d23878e6f08931ec1102200c",
+      "git_blob_sha": "fb780a3c2e13407e0cef1b5286a55ecf6c61ef19",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DEFAULT_BUILD_LAUNCH_V1.json",
+      "bytes": 1206,
+      "sha256": "0af9e1fa3ac6a5dcafe2af6da5111881b9370be04d8f3af48b9fe3f34a9c2e20",
+      "git_blob_sha": "b9582a00872d8e8468891bbd071b91cfa024350b",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DEFAULT_BUILD_LAUNCH_V2.json",
+      "bytes": 1208,
+      "sha256": "57384629a6738f7a28e2c69643d4a07f861698952031d000496e506addd0bcbc",
+      "git_blob_sha": "5ee61defce51e4f92fed0c2bf4ce2ddee7e344f5",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DEFAULT_BUILD_RESULT_V2.json",
+      "bytes": 5410,
+      "sha256": "006ee7ba2be4e810c7c3475dfeb0fa7e705ed78ff3a16e4c6442e53e113a4326",
+      "git_blob_sha": "b53cfc1a29151033e0112ea7d84ead5a5abb0809",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DEFAULT_BUILD_RESULT_V3.json",
+      "bytes": 5470,
+      "sha256": "3214686c27ffbb6859ec8315c16b9c366324a772df310b745f7f04aa06985dd9",
+      "git_blob_sha": "1edbb55e35067a508f29d815f0ab64bbe36cc76a",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DEFAULT_TESTS_READBACK_V1.json",
+      "bytes": 9058,
+      "sha256": "1d2dc98440002cf18d8f08e021457ca30409583d7284587f23e020849b4e6477",
+      "git_blob_sha": "ce2bff1b81884bea70f3c3f3569105119d465dd7",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DEFAULT_TESTS_V1.junit.xml",
+      "bytes": 1438,
+      "sha256": "1a7444f623ba978a7e0ee025032f624dda180980402a4048b2e52b4e23ac9ea6",
+      "git_blob_sha": "da7df8a281bdaa84931f9537d2b57dcd63f00647",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DEFAULT_TESTS_V1.stderr.log",
+      "bytes": 28760,
+      "sha256": "15548531796da44fda375490bc3d7da77bccd511351d9bf92ed6e5da7035c42e",
+      "git_blob_sha": "f732ed58394d9eab7a19b8e059beec597dbdcd96",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DEFAULT_TESTS_V2.junit.xml",
+      "bytes": 1632,
+      "sha256": "75980bffda3f3b4bad488d2a664d367f55482dea68f921b958bfe6650d4380cf",
+      "git_blob_sha": "71c814dcfd2781ef26c23044998ffba65081dd6b",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DEFAULT_TESTS_V4.junit.xml",
+      "bytes": 946,
+      "sha256": "af61e576bef724f3e66a408da4a125a02f861f39d5bc45f7ed8e02b40de80199",
+      "git_blob_sha": "7515c6d4c7f4014ee36734d28efa77f8a1cb2a63",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DEFAULT_TESTS_V5.junit.xml",
+      "bytes": 946,
+      "sha256": "5504fcb1d76ebb44972045472e6e90c5ada6bbf82c94cc682cea3aadfe6971f6",
+      "git_blob_sha": "f124bffd8e451ac07304e0aec3988afb31ce5c94",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DEFAULT_TESTS_V5.stderr.log",
+      "bytes": 27502,
+      "sha256": "a631a1ce496c92eaff779d6688e9c13105c921910824ff1675cf59a2397d3bef",
+      "git_blob_sha": "016cd284f4ca07b1d9930f4caba3fa8811fb7673",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DEFAULT_TEST_RESULT_V2.json",
+      "bytes": 7143,
+      "sha256": "1ccb4c09d721cf8406f13f50b4210bb5d8bf2afbf2293df9f7f2b75de072d9ea",
+      "git_blob_sha": "5690ffc88ccc9645b2390a44fb27f2423cf96354",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DEFAULT_TEST_RESULT_V4.json",
+      "bytes": 6331,
+      "sha256": "b64a76da21da6056088f34dd6f3fc559d4656f94a5082d3f5cec93e182ceb12a",
+      "git_blob_sha": "ac8006be7c65196c798fedc16a752a1e50071a6b",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DEFAULT_TEST_RESULT_V5.json",
+      "bytes": 6335,
+      "sha256": "bf35221100259eb2aca043b1332310c947163b3d1c38271b92f60fdfa61192c4",
+      "git_blob_sha": "f70fe2d50f8328d605aae0f31f0b384bb90ec74e",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DIAGNOSIS_AND_MINIMAL_FIX_V1.md",
+      "bytes": 9053,
+      "sha256": "fe88836d270782e6fa25f591a57fb3598b8c2f5a9764d294ed92dc05d4b3a45a",
+      "git_blob_sha": "61d2c45b074cc90eab351beb9bcf065830da3a3c",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DWARF_ACTUAL_TEST_LAUNCH_V4.json",
+      "bytes": 991,
+      "sha256": "dd0a4d301381d9019668faf61be6b703e57d0cccf2762f35b2f5e26d53665cec",
+      "git_blob_sha": "9593fcb48d9531d8e2f364b4c307fec3d9dcf0ec",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DWARF_BUILD_CAPTURE_RESULT_V3.json",
+      "bytes": 5645,
+      "sha256": "652e6636d89bf4cda0a6efddc6676f571ecc9288d5875fe059371754df71eda0",
+      "git_blob_sha": "c79dfad26043a518a482884ed3c4347b18f047ec",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DWARF_BUILD_CAPTURE_RESULT_V4.json",
+      "bytes": 6226,
+      "sha256": "230474a120bcfc7cb60be22b0d723341db25ca365db7d57349d4556e0799df3d",
+      "git_blob_sha": "43b1f98167cffeeb604a5a64548421f2bb2620bf",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DWARF_BUILD_CAPTURE_RESULT_V5.json",
+      "bytes": 6225,
+      "sha256": "7f3f521ff43403af41f381ee11cdaf8611cc243f04a5a7c09bc2a7d03263d491",
+      "git_blob_sha": "d8fa25ec3de1bdc3ec01b65d1c54805d9dbc1596",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DWARF_CAPTURE_AND_V4_GATE_ADDENDUM.md",
+      "bytes": 5615,
+      "sha256": "58fe68912f1763807b92134451bebd560b9f9909014e9bc164ae1b3dd8514fad",
+      "git_blob_sha": "b2a1ac540338ddcd1a199e5c1db66120096e8a0c",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DWARF_COMPRESSION_CONTRACT_V3.md",
+      "bytes": 8043,
+      "sha256": "fca010c711fadf142e5f7dd5379538eb0081dba338971775230ef4f74df0aa5c",
+      "git_blob_sha": "64e7da2ed6354cc4120d731ab3810846296d52de",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DWARF_ELF_COMPARISON_V3.json",
+      "bytes": 45139,
+      "sha256": "d25118660c59c4e7264264d5f092c63d2b80a40184ca5f727db5583f65b30f4a",
+      "git_blob_sha": "6a8fa9e857401ed3c1ad1cfc485030bf3b450b6e",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DWARF_ELF_COMPARISON_V4.json",
+      "bytes": 45743,
+      "sha256": "52aa836fb1630221e702fdf88cc385e07cc9196eb2319ba49e9195c92393b069",
+      "git_blob_sha": "785da6b838ac25cdcc21196a9c1458b9d041c158",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DWARF_ELF_COMPARISON_V5.json",
+      "bytes": 45740,
+      "sha256": "09b2455e2c98cf060b152a1f1835ff68aa1f6e690f0e65c05a3b49f4d039d821",
+      "git_blob_sha": "13b43ef5b5bae3c840c303c3f2cd9e3bc9faa867",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DWARF_FORMAT_RESULT_V3.json",
+      "bytes": 2371,
+      "sha256": "ca0085c566f4a7a84442d43608822f5454d90bf43659ea80b4131cf0b7643eed",
+      "git_blob_sha": "f54e1d64db3c2fe37eba566b7c00f772c4180b2c",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DWARF_FORMAT_RESULT_V4.json",
+      "bytes": 2146,
+      "sha256": "ecd03d1c8f89c78584a3d56536a86c6217d440fb2346553cfec967e74572303b",
+      "git_blob_sha": "66bfd20fd93cb8926803ca4b3255e88ef24a303b",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DWARF_FORMAT_RESULT_V5.json",
+      "bytes": 3453,
+      "sha256": "c644c2df6f131d5241b2f8935da3e85002a5ec8b37b49f73cfb74d1106c17eaa",
+      "git_blob_sha": "320dc457a770b178cea13d8ef8ec8d4835fc90f5",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DWARF_PAIRED_LINK_LAUNCH_V4.json",
+      "bytes": 983,
+      "sha256": "32df9e6124151b3a29bc855759de2dbe04b72a83791fcf255d9d3c21e9c295e7",
+      "git_blob_sha": "eb57b0c7142489d87fdcf100f4e7c0d3e2329aa1",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DWARF_PAIRED_LINK_RESULT_V5.json",
+      "bytes": 314071,
+      "sha256": "1fb1260461b2ada1d3105c98c858491fa222f88d7618bafa4043588bfbd6e380",
+      "git_blob_sha": "c71d65ef6f65e528353c8d6f20f8df5dd6c9c1a3",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DWARF_TEST_BUILD_CAPTURE_RESULT_V4.json",
+      "bytes": 7633,
+      "sha256": "839f5839e4d70825636c5c0e515e598ed6cfb3554061674452a5eb298dce0cd9",
+      "git_blob_sha": "9c1f4ecae43d14399d7069fad65d8243e4ae14a3",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DWARF_TEST_BUILD_CAPTURE_RESULT_V5.json",
+      "bytes": 7778,
+      "sha256": "0b71de903458690e70c643172b0080135ea639b98542cbfa82366c3282feec09",
+      "git_blob_sha": "cb0df425d360783b74270bcf41f5aada8ee512df",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DWARF_TEST_BUILD_LAUNCH_V4.json",
+      "bytes": 987,
+      "sha256": "98192a7cd47202de645a3ab02b84b8cc81e56ab2dc91471b4ed390629eeec055",
+      "git_blob_sha": "9b1e13ec06126b172211553c6c29637313433cb3",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DWARF_TEST_ELF_COMPARISON_V4.json",
+      "bytes": 45752,
+      "sha256": "bf9a3762982600cb68ddc5a28920d0200316123efacccae63d4a33ce1785bc0b",
+      "git_blob_sha": "0cf2256b92a0f5d03d69b68fd525b81e64104178",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DWARF_TEST_ELF_COMPARISON_V5.json",
+      "bytes": 45724,
+      "sha256": "89966fd689924f30aaa38ca046cc4aaf9b26857c05fed88d4ce13b0fd8f97e5e",
+      "git_blob_sha": "0fde4163484271724898aeded0aef0c0c3f3afe2",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DWARF_TEST_PAIRED_LINK_LAUNCH_V4.json",
+      "bytes": 984,
+      "sha256": "374d46f14954807ab909faad6042f8127b1620d9c8f5dbebf95d71759db2db98",
+      "git_blob_sha": "429f3a0240011b6e97f9ecd67fbd6fb3bf26c2d3",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DWARF_TEST_PAIRED_LINK_RESULT_V4.json",
+      "bytes": 312553,
+      "sha256": "f2251d6b0ee8356ceefba70a8bd0fe9ac3c0f3d7762caeb23f5bce12ac4d3590",
+      "git_blob_sha": "33ab45b3180c0dbe98e1048ee290dd5de460554b",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DWARF_TEST_PAIRED_LINK_RESULT_V5.json",
+      "bytes": 314155,
+      "sha256": "84e30bd8ae094aab2b5e5026e934d871abaafc394690070ad37e204e839cc56b",
+      "git_blob_sha": "2d72df3cc049bc97259db86bf56b0dfdd8c94a4d",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DWARF_TEST_PREFLIGHT_LAUNCH_V4.json",
+      "bytes": 979,
+      "sha256": "7e9c32dc28a288d2c33ae51b5350afe6b0a88562a8a49346a2752a5116499421",
+      "git_blob_sha": "62c309106f30875c1a5beb252fe6795aee5578df",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DWARF_TEST_PREFLIGHT_V4.LIST.stderr.log",
+      "bytes": 27306,
+      "sha256": "aa6c5e01a250279111cc6d172ff5e927fb890c1b1ab269f94e38af78c04bee8b",
+      "git_blob_sha": "8f6af4ef18a8033ab0584d474d398d3a5e2c75d5",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DWARF_TEST_PREFLIGHT_V4.LIST.stdout.json",
+      "bytes": 3101,
+      "sha256": "f8fe2eba4d1ab7d7d099f70742d3f9406e61882455fdbefdc44074798d795828",
+      "git_blob_sha": "115a5ed8125745029f7d4d3e31225a000443ec36",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DWARF_TEST_PROFILE_PREFLIGHT_FAILURE_V4.json",
+      "bytes": 4787,
+      "sha256": "abb05fcfc957cfb765c1814d7df24a460e437293fbc625c6a17be63499d2ea61",
+      "git_blob_sha": "ad0bdac7e3d30629d546f2fdc4ae9b1876e58070",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DWARF_TEST_WRONG_TARGET_CAPTURE_RESULT_V5.json",
+      "bytes": 5824,
+      "sha256": "3e1632c9235f0069ee50241f5b2d9075958cae25a21670a0225763950323bb17",
+      "git_blob_sha": "131670c67e04e95b38af78942b95c635560768e5",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/DWARF_ZLIB9_MEASUREMENT_RESULT_V5.json",
+      "bytes": 206865,
+      "sha256": "3aa2d93c2e344d69b951ec940efb138775eba142f3b4109b5fe2a26a0f9baab7",
+      "git_blob_sha": "4ff02844315cf46ef19d44f7552a0f0dd7d7943a",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/EXISTING_EVIDENCE_V1.json",
+      "bytes": 16744,
+      "sha256": "75787f8bbaa66fa8acaa44bb19fc0b569948e77f6aa58071f8285cbaa1b19642",
+      "git_blob_sha": "9bc025306fddb5d331209e1c98b8730f078a0fd8",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/FIXTURE_DWARF_COMPRESSION_V3.json",
+      "bytes": 1956,
+      "sha256": "1063c097b16c0c329bdee98ed1d0d3b0e72478dd94f91818a2cffd2608a18f49",
+      "git_blob_sha": "66c90545b7fef0b424c53eeb0ce1a038a0ad0baf",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/FIXTURE_DWARF_COMPRESSION_V3.patch",
+      "bytes": 1600,
+      "sha256": "5fa6b1a5f761a78c7f3eb17672d3be3247e1c62074427b0ebffbceb155791f78",
+      "git_blob_sha": "4d6ee037dba7d01abe53fbaef2733f9e63b5649a",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/FIXTURE_DWARF_COMPRESSION_V4.json",
+      "bytes": 1700,
+      "sha256": "eb6cb39a71f8865c3ed90efa0ca0baf54252a263a720a7390620721d2882019e",
+      "git_blob_sha": "336882a7ec5369f5070a6d2fc539ec9a9049622a",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/FIXTURE_DWARF_COMPRESSION_V4.patch",
+      "bytes": 1134,
+      "sha256": "6a1c47a1c3daf8a043b4e114acbe1c7c411e18c971e94056fe0daded4cbf4808",
+      "git_blob_sha": "9102dcdb7a9a564181873607589ebf9a2927c1b0",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/FIXTURE_DWARF_COMPRESSION_V5_CANDIDATE.json",
+      "bytes": 2497,
+      "sha256": "49683bd2ca3e489b0da7f5de08330537f7e96a0646f151eb96831be361b81ede",
+      "git_blob_sha": "6371413bff3497d5cfe0431c8dbfbb0b51fec7d7",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/FIXTURE_DWARF_COMPRESSION_V5_CANDIDATE.patch",
+      "bytes": 1812,
+      "sha256": "651d89dcf015e2423ccdd44efa5553c275b56340fb55f200f2a21ee974da7c86",
+      "git_blob_sha": "9bb2631e66d1a2bb91f53b8e192b4a688db3737a",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/FIXTURE_MINIMAL_CANDIDATE_V1.json",
+      "bytes": 2362,
+      "sha256": "31cccbe2a430d2cb0c6a98d9d9fcd8aaafb96e25b2a731c93ef4c94a7437da0f",
+      "git_blob_sha": "7ae85993a9d367f166208d569c9a6134843fd2e7",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/FIXTURE_MINIMAL_CANDIDATE_V1.patch",
+      "bytes": 23004,
+      "sha256": "914da5b525dcd8839e5addab79bebc626b230d8018d1272ebd46088b65dd3794",
+      "git_blob_sha": "3aa1c5dbcaad5b9b8c9bea2a429a332d5b6d24ec",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/FIXTURE_RESPONSE_SERIALIZE_FORMAT_V2.json",
+      "bytes": 3111,
+      "sha256": "8cb9926095667cca53008269563ac662246c8ec5a679c2840e90b1e665136344",
+      "git_blob_sha": "fe95e23ef358be28b703b1e907b3e03c0279c5a7",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/FIXTURE_RESPONSE_SERIALIZE_V2.json",
+      "bytes": 2292,
+      "sha256": "9e4f3946bc496f9c69469f9fa6e9473182a9321fa3ac81170cca3d3ee5fad46c",
+      "git_blob_sha": "8d576b96b1fb623d3b00fac6d88b21e659844981",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/FIXTURE_RESPONSE_SERIALIZE_V2.patch",
+      "bytes": 4603,
+      "sha256": "81106d239e9ba4018397cd01984164688d9af79f75a7e8fcae303441d18c98f5",
+      "git_blob_sha": "b35c52e546caf672184f421e977da853ca082cdf",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/FORMATTING_RESULT_V3.json",
+      "bytes": 1482,
+      "sha256": "443e77a70d50e20bc8532416c876203bb21f1a47543f6be62bd5bac0903a41ab",
+      "git_blob_sha": "3cb6efc01bf1ce8fe7867a8a7341b63d22432945",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/PREPARATION_INPUT_V1.json.zlib.b64",
+      "bytes": 749248,
+      "sha256": "f1f4fc9fc33fb35b9aaa0b318570773bd9800a7a9a37705d7028f8f53728d5f2",
+      "git_blob_sha": "8cfa626e288f77be008f9500c8c325992108c17f",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/PREPARATION_INPUT_V1_RECEIPT.json",
+      "bytes": 410,
+      "sha256": "b1ee17fa4d1745e0c6c91b4e2138ee1c05136d8d8f98a9c049b758e53f48eff1",
+      "git_blob_sha": "5600bf68e65e16d5058cc645dfd3a31ee05892b1",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/PREPARATION_LAUNCH_V1.json",
+      "bytes": 1213,
+      "sha256": "9ed074ddfc180e5ab0288e2d90aa4a913e664ae4a87ad448b23b7e1264f7ddb7",
+      "git_blob_sha": "ca386b6d8a731862b00409600e9f84b299f4913a",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/PREPARATION_RESULT_V1.json",
+      "bytes": 3746,
+      "sha256": "8798d8c51d708a8382b137f200844eac94d8a7969764ec993da914ddb73eb3da",
+      "git_blob_sha": "66d35883364d7f62478799bde8611ea4355fddcc",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/SOURCE_READBACK_V1.json",
+      "bytes": 33526,
+      "sha256": "d4f8a30e13ac8648b97f8d9fcc4ff94b4747a1244edbc28ddd700cd4dfac1593",
+      "git_blob_sha": "4c827e5fc682e48e74f0d48b5b165bea1e8b9d26",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/TOOLS_FORMAT_LAUNCH_V2.json",
+      "bytes": 1208,
+      "sha256": "10cf2d3f0883d9b65640a22e7ec31266f3ea35cc7d2e1fda7280b891dc2f1a96",
+      "git_blob_sha": "189a7826d4e45d85015741817376d883736e5786",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/bazel_metadata_v1.py",
+      "bytes": 6425,
+      "sha256": "5f6fd5098cc7651bcc81e53577bc6b9f66277ff4b9beef7ea6e292c46bc4832f",
+      "git_blob_sha": "b95782ee309a38573b4cc94cb432e49820738cdc",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/bazel_metadata_v4.py",
+      "bytes": 6424,
+      "sha256": "fa7db5b91abcfa4a02d5d1be9cd56d5440f697861410ded1625ea3acec7b207b",
+      "git_blob_sha": "6668b99505f253da56ec93527b956056e68d0fc9",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/bazel_metadata_v5.py",
+      "bytes": 6424,
+      "sha256": "b634c43974d347f93133cc5b030a81d0743549d288789c29b32b8a35e32ea184",
+      "git_blob_sha": "dcbe80116bfc7132978ec3c2aa2407fccac712f6",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/build_default_fixture_v1.py",
+      "bytes": 6451,
+      "sha256": "956da7849e954e9506e5ba9c418d0bf13482bfcd2aca0d6c8df290d15c508968",
+      "git_blob_sha": "33c98117bcf2814c4dea6361100fa8c04fed5bfa",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/build_default_fixture_v2.py",
+      "bytes": 6813,
+      "sha256": "5f8295c5e5a75a15600f5b92caa71151b727e67d53bea554a451515349a5a9da",
+      "git_blob_sha": "6ad4ddde838236a46ee11e14f0d0f2f058b71cc3",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/build_default_fixture_v3.py",
+      "bytes": 6894,
+      "sha256": "2f02d0d602d59e19fda884ebc1bd887efc1d8fba9b10c474d029d9ac0fc8d885",
+      "git_blob_sha": "838b72d76f96b4dfb21195f1393f62b826a63892",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/build_dwarf_fixture_test_v4.py",
+      "bytes": 10893,
+      "sha256": "587835f209f888f0c0ca5441cd7553b4e6ce1554662bf47984cd34f6dc5fc426",
+      "git_blob_sha": "221bdf0089c010756c2b95602eb8dd2d63944e1a",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/build_dwarf_fixture_test_v5.py",
+      "bytes": 9081,
+      "sha256": "180f2b68e2b3bf258acff63c4fe019c840609089ee46d3bd6d59d3d035a9cab1",
+      "git_blob_sha": "bc1b7fdefd831d81ece5cc1e4d0a2272cda3ed51",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/build_dwarf_fixture_v3.py",
+      "bytes": 8514,
+      "sha256": "f606e081d536a0edd08116fee55318addc1a1b7c4063496b5b27c2310c601ad1",
+      "git_blob_sha": "1b5a73fdcf52867f13143a8be8ccac12f908040e",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/build_dwarf_fixture_v4.py",
+      "bytes": 8754,
+      "sha256": "a2e3ac5e4e0b31720fede498290a3a638c09c9d28ba8115a2e0651b78c420c2e",
+      "git_blob_sha": "f958d04d799a6854e230ae5621beba75ed8d6468",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/build_dwarf_fixture_v5.py",
+      "bytes": 8978,
+      "sha256": "0294446e27d470e6a930e153a46ce6a8600f0ec919cba9e3004e31f786c7a9c5",
+      "git_blob_sha": "d02812d87b555dbd7a68da38781d2ee4f9c7bfb4",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/compare_dwarf_elf_v3.py",
+      "bytes": 9598,
+      "sha256": "3df11b6e6b010854b38cbe1cf23d1876db0f0601d22e66ccecc05844cfe5bf3e",
+      "git_blob_sha": "8ce7cd79682107d8bf8c610b343093b298224824",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/compare_dwarf_elf_v4.py",
+      "bytes": 13758,
+      "sha256": "f4b08f862a157cfcb113f48f1906dee25538a01c6e3e095be1b1ad838c5593bd",
+      "git_blob_sha": "3d3d5dc41f04c5cb233e96ac6d8691ede810d78f",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/dwarf_capability_v1/CAPABILITY_INTERPRETATION_V1.json",
+      "bytes": 876,
+      "sha256": "959d467d5642b7c24c271c5f0ba379c459fa32fd4782883765b5918adf54f327",
+      "git_blob_sha": "a12c3ccc800eb3a75ccb98f3e93d67c0a9ce229d",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/dwarf_capability_v1/LLD_HELP.stdout.log",
+      "bytes": 28894,
+      "sha256": "11fa5b79f3cdd92dd23948b7d7a94dda695cddfaa3c64d9e15a8858f5f699db2",
+      "git_blob_sha": "6c0f263b6ffa46c5208a8d00da4f40c8e0ed06a8",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/dwarf_capability_v1/LLD_VERSION.stdout.log",
+      "bytes": 116,
+      "sha256": "4e769454ebd1eb597154eea272ea970cfc65f13543734b4550935473ab097d72",
+      "git_blob_sha": "0aa3c38b7766e498ae87e8bb0c00e317d050940f",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/dwarf_capability_v1/RESULTS.json",
+      "bytes": 7631,
+      "sha256": "aefe8c40b6dbba16fd9d4d7d92582d4fe0fd8150b91ba330f8ac6bcd74595311",
+      "git_blob_sha": "9c411505b054d2588f7c83e82d332fa2d1d897ce",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_candidate/codex-rs/.config/nextest.toml",
+      "bytes": 5555,
+      "sha256": "8fae08744bd551cc755dcab4903dbe23904cb0950df5b171663f32c57d5b5c4a",
+      "git_blob_sha": "9ed0a614b3fe98d5961c1d1570e5d10e709890cc",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_candidate/codex-rs/hepta-supervisor/BUILD.bazel",
+      "bytes": 925,
+      "sha256": "9a9cf09dc517199a7bbb78e95cac2d096ea00f46acdb12e0e640a71ae05cd1b9",
+      "git_blob_sha": "1f66b2b141c9fd7a3b5b5cac3ba1b45036c7a97a",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_candidate/codex-rs/hepta-supervisor/Cargo.toml",
+      "bytes": 3014,
+      "sha256": "c6e651357f0ec1c2a1c22d9ccf2c268bfe668e15648e54f16b14ab492c3f9cdc",
+      "git_blob_sha": "faa260f87ad2fea3e42de6397b9aee02d61840ef",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_candidate/codex-rs/hepta-supervisor/src/bin/hepta-supervisor-paired-fixture.rs",
+      "bytes": 567,
+      "sha256": "1af89fc992e829f2604b9a9766996c874d3dd5a96e1259c3b7e16ef7de9335ce",
+      "git_blob_sha": "65aeca68d3185923670b083d15f041b9c9ed4ec1",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_candidate/codex-rs/hepta-supervisor/src/bin/paired_fixture_support/mod.rs",
+      "bytes": 9000,
+      "sha256": "cc8e7caf3676746480810fb9f58c00b7d28f0247147bf0fd9097d89f1b90cf7a",
+      "git_blob_sha": "72939e1b2621da9e672167033fdcce1e6c967b76",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_candidate/codex-rs/hepta-supervisor/tests/paired_process_product.rs",
+      "bytes": 20935,
+      "sha256": "b6a9415b1e69809797a2d90ac3e57886c5f440f3e844e456236c2c32c07e20b9",
+      "git_blob_sha": "c6ea17ac772be927871964e29b3b328dc17a6303",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_candidate_v2/codex-rs/.config/nextest.toml",
+      "bytes": 5555,
+      "sha256": "8fae08744bd551cc755dcab4903dbe23904cb0950df5b171663f32c57d5b5c4a",
+      "git_blob_sha": "9ed0a614b3fe98d5961c1d1570e5d10e709890cc",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_candidate_v2/codex-rs/hepta-supervisor/BUILD.bazel",
+      "bytes": 925,
+      "sha256": "9a9cf09dc517199a7bbb78e95cac2d096ea00f46acdb12e0e640a71ae05cd1b9",
+      "git_blob_sha": "1f66b2b141c9fd7a3b5b5cac3ba1b45036c7a97a",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_candidate_v2/codex-rs/hepta-supervisor/Cargo.toml",
+      "bytes": 3014,
+      "sha256": "c6e651357f0ec1c2a1c22d9ccf2c268bfe668e15648e54f16b14ab492c3f9cdc",
+      "git_blob_sha": "faa260f87ad2fea3e42de6397b9aee02d61840ef",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_candidate_v2/codex-rs/hepta-supervisor/src/bin/hepta-supervisor-paired-fixture.rs",
+      "bytes": 601,
+      "sha256": "f412e7ae875d4dee0de99309a4e2d7cb55fec9cf8de341777ed3655a52fdf590",
+      "git_blob_sha": "55ab69ea5e2d2ce9fda19e3072a15f502b5e95f6",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_candidate_v2/codex-rs/hepta-supervisor/src/bin/paired_fixture_support/mod.rs",
+      "bytes": 9853,
+      "sha256": "cc26c626ced314a69cdacb32a0bdaa54100ad2369178dd195c362d48db87a268",
+      "git_blob_sha": "ac011d4f803b390f77eda9121a3713f16530e181",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_candidate_v2/codex-rs/hepta-supervisor/tests/paired_process_product.rs",
+      "bytes": 23463,
+      "sha256": "334c72df9bf3b0fbbdf3eabb313f880ecb5fa5137ee5d04016846a4977d4c3bf",
+      "git_blob_sha": "7ed0a5c32fc6448c98406443dee4f90a67f923d6",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_candidate_v3/codex-rs/.config/nextest.toml",
+      "bytes": 5555,
+      "sha256": "8fae08744bd551cc755dcab4903dbe23904cb0950df5b171663f32c57d5b5c4a",
+      "git_blob_sha": "9ed0a614b3fe98d5961c1d1570e5d10e709890cc",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_candidate_v3/codex-rs/hepta-supervisor/BUILD.bazel",
+      "bytes": 1347,
+      "sha256": "63a23c9800e58e411077d3b45515b397bda915d5de2466af1cd1b2ce65f1d1cf",
+      "git_blob_sha": "a7a3946190db86279e656bad10347ddc9bfcd0b0",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_candidate_v3/codex-rs/hepta-supervisor/Cargo.toml",
+      "bytes": 3033,
+      "sha256": "1abfb4d8eb06ae6d8ed6fe6d29218df3724f9b5b42ffa56a9b1131182735c23b",
+      "git_blob_sha": "3d7aa1958b85dd2835be5922f9f7eb1360e90ff2",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_candidate_v3/codex-rs/hepta-supervisor/build.rs",
+      "bytes": 438,
+      "sha256": "63304ecf2e2a0eace371bf17ad1dcb16ba184cd855f665d8a32cd8ba5a142544",
+      "git_blob_sha": "7d48f1812bfdac7cd4f8e1351b8124f27c4ff372",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_candidate_v3/codex-rs/hepta-supervisor/src/bin/hepta-supervisor-paired-fixture.rs",
+      "bytes": 601,
+      "sha256": "f412e7ae875d4dee0de99309a4e2d7cb55fec9cf8de341777ed3655a52fdf590",
+      "git_blob_sha": "55ab69ea5e2d2ce9fda19e3072a15f502b5e95f6",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_candidate_v3/codex-rs/hepta-supervisor/src/bin/paired_fixture_support/mod.rs",
+      "bytes": 9011,
+      "sha256": "660216993bfd6b105104d7cfe9719cf7ec5afb659fa9c5fa4d68314bd7fc6a73",
+      "git_blob_sha": "91b465ce0c1510a6c549233046c07024b161e1f0",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_candidate_v3/codex-rs/hepta-supervisor/tests/paired_process_product.rs",
+      "bytes": 20934,
+      "sha256": "9958ddeaea72befcdb65cbe051560a8ae86e07c118db69fee7cb8745e6abc5cf",
+      "git_blob_sha": "dcb35240095aa912bea93b8f9569932c534f207d",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_candidate_v4/codex-rs/.config/nextest.toml",
+      "bytes": 5555,
+      "sha256": "8fae08744bd551cc755dcab4903dbe23904cb0950df5b171663f32c57d5b5c4a",
+      "git_blob_sha": "9ed0a614b3fe98d5961c1d1570e5d10e709890cc",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_candidate_v4/codex-rs/hepta-supervisor/BUILD.bazel",
+      "bytes": 1452,
+      "sha256": "5c2b80b81c853962358d5760cfc695e9a9973422dcdff49ee9b30e5f6d654bff",
+      "git_blob_sha": "a4034a4020e50206b06975a1c7a6167df46d78f1",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_candidate_v4/codex-rs/hepta-supervisor/Cargo.toml",
+      "bytes": 3033,
+      "sha256": "1abfb4d8eb06ae6d8ed6fe6d29218df3724f9b5b42ffa56a9b1131182735c23b",
+      "git_blob_sha": "3d7aa1958b85dd2835be5922f9f7eb1360e90ff2",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_candidate_v4/codex-rs/hepta-supervisor/build.rs",
+      "bytes": 750,
+      "sha256": "4b0ac87e059d124dd5ecbbe0f39bf0fc1e3df43f20837429dcf6f8a068fbe136",
+      "git_blob_sha": "1d546be2fccbdbeaecc368557daaa425a5b9449a",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_candidate_v4/codex-rs/hepta-supervisor/src/bin/hepta-supervisor-paired-fixture.rs",
+      "bytes": 601,
+      "sha256": "f412e7ae875d4dee0de99309a4e2d7cb55fec9cf8de341777ed3655a52fdf590",
+      "git_blob_sha": "55ab69ea5e2d2ce9fda19e3072a15f502b5e95f6",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_candidate_v4/codex-rs/hepta-supervisor/src/bin/paired_fixture_support/mod.rs",
+      "bytes": 9011,
+      "sha256": "660216993bfd6b105104d7cfe9719cf7ec5afb659fa9c5fa4d68314bd7fc6a73",
+      "git_blob_sha": "91b465ce0c1510a6c549233046c07024b161e1f0",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_candidate_v4/codex-rs/hepta-supervisor/tests/paired_process_product.rs",
+      "bytes": 20934,
+      "sha256": "9958ddeaea72befcdb65cbe051560a8ae86e07c118db69fee7cb8745e6abc5cf",
+      "git_blob_sha": "dcb35240095aa912bea93b8f9569932c534f207d",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_candidate_v5/codex-rs/hepta-supervisor/BUILD.bazel",
+      "bytes": 2048,
+      "sha256": "e9e55d7a1e840d8121ecf2da4009848a29fb2f172570ef21b9f0d0adbadb6e7a",
+      "git_blob_sha": "eeae4a9db4538c476fd261b155806f7c94203d0c",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_candidate_v5/codex-rs/hepta-supervisor/build.rs",
+      "bytes": 1329,
+      "sha256": "7fca0c04d790ded0333db1f323e755e1e1edc17889eb3b65825b36f69e022937",
+      "git_blob_sha": "e99637ad8f2bedbdc3b1a1c833b3d00cad17a162",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_formatted_v1/codex-rs/.config/nextest.toml",
+      "bytes": 5555,
+      "sha256": "8fae08744bd551cc755dcab4903dbe23904cb0950df5b171663f32c57d5b5c4a",
+      "git_blob_sha": "9ed0a614b3fe98d5961c1d1570e5d10e709890cc",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_formatted_v1/codex-rs/hepta-supervisor/BUILD.bazel",
+      "bytes": 925,
+      "sha256": "9a9cf09dc517199a7bbb78e95cac2d096ea00f46acdb12e0e640a71ae05cd1b9",
+      "git_blob_sha": "1f66b2b141c9fd7a3b5b5cac3ba1b45036c7a97a",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_formatted_v1/codex-rs/hepta-supervisor/Cargo.toml",
+      "bytes": 3014,
+      "sha256": "c6e651357f0ec1c2a1c22d9ccf2c268bfe668e15648e54f16b14ab492c3f9cdc",
+      "git_blob_sha": "faa260f87ad2fea3e42de6397b9aee02d61840ef",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_formatted_v1/codex-rs/hepta-supervisor/src/bin/hepta-supervisor-paired-fixture.rs",
+      "bytes": 601,
+      "sha256": "f412e7ae875d4dee0de99309a4e2d7cb55fec9cf8de341777ed3655a52fdf590",
+      "git_blob_sha": "55ab69ea5e2d2ce9fda19e3072a15f502b5e95f6",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_formatted_v1/codex-rs/hepta-supervisor/src/bin/paired_fixture_support/mod.rs",
+      "bytes": 9011,
+      "sha256": "660216993bfd6b105104d7cfe9719cf7ec5afb659fa9c5fa4d68314bd7fc6a73",
+      "git_blob_sha": "91b465ce0c1510a6c549233046c07024b161e1f0",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_formatted_v1/codex-rs/hepta-supervisor/tests/paired_process_product.rs",
+      "bytes": 20934,
+      "sha256": "9958ddeaea72befcdb65cbe051560a8ae86e07c118db69fee7cb8745e6abc5cf",
+      "git_blob_sha": "dcb35240095aa912bea93b8f9569932c534f207d",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_formatted_v3/codex-rs/.config/nextest.toml",
+      "bytes": 5555,
+      "sha256": "8fae08744bd551cc755dcab4903dbe23904cb0950df5b171663f32c57d5b5c4a",
+      "git_blob_sha": "9ed0a614b3fe98d5961c1d1570e5d10e709890cc",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_formatted_v3/codex-rs/hepta-supervisor/BUILD.bazel",
+      "bytes": 1347,
+      "sha256": "5227d11a62b4e1cfcaad92fd9e0c705e7e9fc9a8bf48706578bffa2eb9b089b6",
+      "git_blob_sha": "423656a1800c40f1a556b3e3fc855a549825e643",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_formatted_v3/codex-rs/hepta-supervisor/Cargo.toml",
+      "bytes": 3033,
+      "sha256": "1abfb4d8eb06ae6d8ed6fe6d29218df3724f9b5b42ffa56a9b1131182735c23b",
+      "git_blob_sha": "3d7aa1958b85dd2835be5922f9f7eb1360e90ff2",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_formatted_v3/codex-rs/hepta-supervisor/build.rs",
+      "bytes": 438,
+      "sha256": "63304ecf2e2a0eace371bf17ad1dcb16ba184cd855f665d8a32cd8ba5a142544",
+      "git_blob_sha": "7d48f1812bfdac7cd4f8e1351b8124f27c4ff372",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_formatted_v3/codex-rs/hepta-supervisor/src/bin/hepta-supervisor-paired-fixture.rs",
+      "bytes": 601,
+      "sha256": "f412e7ae875d4dee0de99309a4e2d7cb55fec9cf8de341777ed3655a52fdf590",
+      "git_blob_sha": "55ab69ea5e2d2ce9fda19e3072a15f502b5e95f6",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_formatted_v3/codex-rs/hepta-supervisor/src/bin/paired_fixture_support/mod.rs",
+      "bytes": 9011,
+      "sha256": "660216993bfd6b105104d7cfe9719cf7ec5afb659fa9c5fa4d68314bd7fc6a73",
+      "git_blob_sha": "91b465ce0c1510a6c549233046c07024b161e1f0",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/fixture_formatted_v3/codex-rs/hepta-supervisor/tests/paired_process_product.rs",
+      "bytes": 20934,
+      "sha256": "9958ddeaea72befcdb65cbe051560a8ae86e07c118db69fee7cb8745e6abc5cf",
+      "git_blob_sha": "dcb35240095aa912bea93b8f9569932c534f207d",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/measure_dwarf_zlib9_v5.py",
+      "bytes": 7452,
+      "sha256": "055b23db1462b41a70e27a54fad1ebe6326d26c6761f4b501d9c10bd744bb850",
+      "git_blob_sha": "7dadc2d09a925adf451164ef9e0941a031f1c9ed",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/prepare_fixture_compression_v5.py",
+      "bytes": 5401,
+      "sha256": "83f9d565ae8f892694701bede4f79bad59c569b244281f1fe10314745c166d54",
+      "git_blob_sha": "c5edad122797d269f7596adff49e38be4269b7f8",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/prepare_fixture_v1.py",
+      "bytes": 9995,
+      "sha256": "dc1bca6ceaa979b5d9bfaa4ebb3dc1c675d59ca84ef9b59f0ac7f8e1f2418d4d",
+      "git_blob_sha": "c98e207a259dd6be596a11e48564d786f5156ea2",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/prepare_tools_and_format_v2.py",
+      "bytes": 7631,
+      "sha256": "4a52bbbc6058ddfda44361b0b84afa149464d5ec584d05db0b2b0606949dd124",
+      "git_blob_sha": "a433f0fe1271e3894694b17e734d9c669784118c",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/probe_dwarf_toolchain_v1.py",
+      "bytes": 5025,
+      "sha256": "fc5d70c8e4e8b622155bd9f33b2711d8df924a2dfb631192b3b7a6db76de49a5",
+      "git_blob_sha": "772373cae8787d075caf6a10bcccf04eaa9276ab",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/recapture_dwarf_fixture_test_v5.py",
+      "bytes": 11743,
+      "sha256": "cfea411691893ccb492362a64e9031d3db34ffc08186849292be3344b376efcf",
+      "git_blob_sha": "e54ee3122a75716fbd9ec8e9b2591e5b8a0c7722",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/replay_dwarf_link_v3.py",
+      "bytes": 9138,
+      "sha256": "ce924cf543b90b3f669499dd7a71fa7093f790238b54f410bb945c1a38aeebac",
+      "git_blob_sha": "01eaae1b6d8e0871dad0d18a3a95fc37d56d0a86",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/replay_dwarf_link_v4.py",
+      "bytes": 9285,
+      "sha256": "44f2cea57295d5dfeb5eb4a5a3c4a65aa1241746b05aca8a2741ba546c8a0f70",
+      "git_blob_sha": "91cb38be9f5c9f1f147c51313bdf4b1c9c6fbee7",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/replay_dwarf_link_v5.py",
+      "bytes": 9954,
+      "sha256": "eab588144aab17ae0a7c14d0791c876d47891a06f90449b5f64877e099d36a8a",
+      "git_blob_sha": "04a44973e62c6ae01ca26f79896d57964675d3d4",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/replay_dwarf_link_v5.template.py",
+      "bytes": 9865,
+      "sha256": "8bfc3e77002402b2f09e7a9c48e05b6dc38ed3ed9235395bb43276acfb63b7f1",
+      "git_blob_sha": "4e8b1e318ce6c16da7a814673345110b81347040",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/replay_dwarf_test_link_v4.py",
+      "bytes": 9300,
+      "sha256": "57248e13fec99af6482dec357bbd575c8a306ebf5689d336ce9275e4d7da54ed",
+      "git_blob_sha": "e3f10b52b49691efd557a16117fef8203bbb4a36",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/replay_dwarf_test_link_v5.py",
+      "bytes": 9973,
+      "sha256": "7185e0420fee7b4235730b371b0dd5ae0a0c4ae4a6544b828444fbc67dba0ea7",
+      "git_blob_sha": "09380fc5cdbad0ce69dfbf5cba874dccdc449194",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/replay_dwarf_test_link_v5.template.py",
+      "bytes": 9880,
+      "sha256": "0ed74e2c7f86f29c9fbc6920c9951810e04f4f64fe23aed7aaf2d5a9e18409fe",
+      "git_blob_sha": "f5ba405ffb219fcc8139f2e0f361f273d14412c3",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/sources/AGENTS.md",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "git_blob_sha": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/sources/cargo_bin_README.md",
+      "bytes": 1036,
+      "sha256": "19bb1468c2c7c2609758bbc9b1e8ced93b95311933c2bdcd662b979b2f546ec1",
+      "git_blob_sha": "05af2f34bf0c290dca421d7dcf5384c36f6d9d0d",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/sources/cargo_bin_lib.rs",
+      "bytes": 7999,
+      "sha256": "54c4d9cdc972f7b6e2401178bd294c7329798acf01fd3226c9da5e575a907460",
+      "git_blob_sha": "2cb25a6b17dd23e845768ad44a1f3ba22034e9dd",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/sources/defs.bzl",
+      "bytes": 34071,
+      "sha256": "5bd0a878dfe193a3d824e624f737e1f9ed0caca274beee9408db5369755518e1",
+      "git_blob_sha": "537624203c89e3064ca9d233e4d628863b4e95e5",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/sources/hepta-supervisor/src/lib.rs",
+      "bytes": 7671,
+      "sha256": "dbcb6eb231b58a3c6c88a64e7d22f19ba68360c3a8f1ea9ec1d01748e30e15ff",
+      "git_blob_sha": "9765bcbbf6cda8009f8a8938c5a8779aaaa0d67e",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/sources/hepta-supervisor/src/matrix.rs",
+      "bytes": 32069,
+      "sha256": "bc5cbc3024673f6dfb9f65e04b39dc24a4d9fa5ec9b49c3cdad8a27f2da3130f",
+      "git_blob_sha": "c061597a212c095aa4992c9d9fa6abe03a1d1bf4",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/sources/hepta-supervisor/src/recovery.rs",
+      "bytes": 15553,
+      "sha256": "c5e93d67fbe8aa1e7d5276721247a46354fc8b6f159534e314d210ce8d888e50",
+      "git_blob_sha": "529b16dfa8e8ba0d192bedd17b4d6698e0dc3e3c",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/sources/hepta-supervisor/src/release.rs",
+      "bytes": 27972,
+      "sha256": "124fbc08bd5baf4f084c8391b50f477a24fcd74b456287bed936661252716566",
+      "git_blob_sha": "8fb9c220b1254bd6d0618896140cee7f9c17c10f",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/sources/hepta-supervisor/src/supervisor.rs",
+      "bytes": 54940,
+      "sha256": "31a8cd31050e4db2386fc0a12b61ad2b5e009bf52824bacac01cb3af1183ac2d",
+      "git_blob_sha": "15e5832a642b71c7758bf0916da249b384f06e61",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/sources/hepta-supervisor/src/unix.rs",
+      "bytes": 29671,
+      "sha256": "f8e0276ce65d5aa16d110ae2566e52fcb9deea245efbd71fc0b7ae1def1e4ea4",
+      "git_blob_sha": "58e5f8b01762e914befcfa28c04e250fc32e8acb",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/sources/hepta-supervisor-BUILD.bazel",
+      "bytes": 769,
+      "sha256": "f4a86a95a7bffb8d1ba31eff493b68c7e0a06eeef6389c960315615d9e18df2b",
+      "git_blob_sha": "9376ab5877e6efe65041bbbeb78e0024977060bc",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/sources/hepta-supervisor-Cargo.toml",
+      "bytes": 2755,
+      "sha256": "16c8f5bb4a0f8681198c35a14970f918a716f48d89d305d0dade7d0496df0a5c",
+      "git_blob_sha": "3a5c9f790aca3e0ee660d69d6d8f592b28e76abc",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/sources/nextest.toml",
+      "bytes": 5086,
+      "sha256": "21c130811b0127df646540429006b71dc802903e688e9a804efdd9f8e6d2ea85",
+      "git_blob_sha": "5f9d26add0f2f7fafe4254c794b46d841e43ec7a",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/sources/test_notify_capture.rs",
+      "bytes": 633,
+      "sha256": "9526705dbd780a4943d5f339829cd672bb5c51e37731f1fbf5cc744b0d2a2a8a",
+      "git_blob_sha": "b3d96b8545489246a7310f6271498aeb4ded231c",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/test_default_fixture_test_profile_v4.py",
+      "bytes": 9051,
+      "sha256": "80a414e68ec533ed6051e597d4c599e654cf75665aa30fcc4ad26fe85f07c308",
+      "git_blob_sha": "0fae435aa4166c509cf1294bb1824c33685916e3",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/test_default_fixture_test_profile_v5.py",
+      "bytes": 9055,
+      "sha256": "6d880a7982090380e6b3938a9002b36f80ab8473c109380842173bbc5e63927d",
+      "git_blob_sha": "f46e41120320ad150c2301e9f8a75f84137ae530",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/test_default_fixture_test_profile_v5.template.py",
+      "bytes": 9010,
+      "sha256": "6e7ae8e466659498d12605decda7c38da92032b8d759ec70e9cefc67571b0112",
+      "git_blob_sha": "83a41b928f963a557b78c5b9af93f1f7e522e4f0",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/test_default_fixture_v1.py",
+      "bytes": 6811,
+      "sha256": "90e8de82d04fbe3b10531fdee273e9b3ed1b7e8daa554d36efc8304a5dae8c0d",
+      "git_blob_sha": "379f26a900058149b0fdac16dcaf51d986a57a00",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/test_default_fixture_v2.py",
+      "bytes": 7224,
+      "sha256": "a4da362e5257d01edf6383456d63859d2fe8f7d535ae5d11370925d184336411",
+      "git_blob_sha": "8b177a801a5d35d3046956ab66af5c6af04590fc",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/evidence/test_default_fixture_v4.py",
+      "bytes": 9015,
+      "sha256": "ba942d8661e250c7368019a87aa6b8d45ac19480de465b149fcfebb6ddf0fdbc",
+      "git_blob_sha": "66dbca96a675165ed04c179233e2b41cb19651dc",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/root_reviews/GITHUB_NATIVE_FIXTURE_V1_ROOT_REVIEW.json",
+      "bytes": 6865,
+      "sha256": "269d17ceb4685b724c75083488365c2b207e1293fd046d73c76e9c41a91954b7",
+      "git_blob_sha": "936928383b9428807fb4e58c77a128fc1738d575",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/root_reviews/MAIN49_V5_FAILED.json",
+      "bytes": 282,
+      "sha256": "b66e73e3a3a5f59b82e57dc2198f4a703995ce3ad3c7f9611485ce4d66dbe3a1",
+      "git_blob_sha": "32f4ef8e55d018f857d85dc2c3cedc111adb0945",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/root_reviews/MAIN49_V5_RESULTS.json",
+      "bytes": 17454,
+      "sha256": "9a8e72a33e420013329fe172a3fea5fd53d0edceff2a109c7db8bfa9e9c569d6",
+      "git_blob_sha": "e5cc032fbcbfc35225fc7bf3d4351fd54f116c63",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/root_reviews/NATIVE_DWARF_CANDIDATE_ROOT_REVIEW_V4.json",
+      "bytes": 2019,
+      "sha256": "5bdef525ed3d40ead00deaaec01bcd9b7e70910972cf4b264c9ab2d8faf2c087",
+      "git_blob_sha": "85d7d38791bb76b4b50d7ff9db6319b505d156ee",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/root_reviews/NATIVE_DWARF_CANDIDATE_ROOT_REVIEW_V5.json",
+      "bytes": 2969,
+      "sha256": "13b04a6752019138ef4f005b100ee7871ee4a8277b93c6f36dac975ac8a4a434",
+      "git_blob_sha": "71e6423eed57f230ae2e218b0b133400d42251cb",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/root_reviews/NATIVE_DWARF_EXACT_LINKER_ROOT_REVIEW_V1.json",
+      "bytes": 3148,
+      "sha256": "72a9fb370cc019405546d2657d3034919371cd66f2f89982adb652eb320d566c",
+      "git_blob_sha": "982478dcab70884b0c4c19a9362b98d6609104b4",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/root_reviews/NATIVE_DWARF_V5_ROOT_ACTUAL_ACCEPTANCE.json",
+      "bytes": 1826,
+      "sha256": "049399c38178e1ff171df8b9824f3416421cd0db28087dc3314762b1068e5437",
+      "git_blob_sha": "4c30346deaccf4f058f289aa53a5e51acce340ed",
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/native_paired_fixture_dwarf_20261208/root_reviews/NATIVE_PAIRED_FIXTURE_V4_ACTUAL_ROOT_REVIEW.json",
+      "bytes": 1745,
+      "sha256": "efcec7c8085d1f93e916c24ec161b55f86677d06dfce8e18f442d88616c1a762",
+      "git_blob_sha": "ed28064259bd0fbe247fb805f795b85d7b347ec7",
+      "mode": "100644"
+    }
+  ],
+  "manifest_excluded_from_own_file_list": true,
+  "historical_original_bytes_preserved": true,
+  "production_verification_modified": false,
+  "default_debug_and_features_preserved": true,
+  "watchdog_seconds": 60,
+  "new_full_49_crate_run": false,
+  "scope": "Seven fixture/build/nextest files plus historical evidence; no main merge or neural changes."
+}

@@ -1,0 +1,41 @@
+--- a/codex-rs/hepta-supervisor/build.rs
++++ b/codex-rs/hepta-supervisor/build.rs
+@@ -11,5 +11,21 @@
+         println!(
+             "cargo:rustc-link-arg-bin=hepta-supervisor-paired-fixture=-Wl,--compress-sections=.debug_aranges=none"
+         );
++        // Only these eight non-ALLOC DWARF sections use level 9. Do not glob
++        // .debug_*: .debug_gdb_scripts is an allocated runtime section.
++        for section in [
++            ".debug_abbrev",
++            ".debug_info",
++            ".debug_ranges",
++            ".debug_str",
++            ".debug_line",
++            ".debug_rnglists",
++            ".debug_line_str",
++            ".debug_macro",
++        ] {
++            println!(
++                "cargo:rustc-link-arg-bin=hepta-supervisor-paired-fixture=-Wl,--compress-sections={section}=zlib:9"
++            );
++        }
+     }
+ }
+--- a/codex-rs/hepta-supervisor/BUILD.bazel
++++ b/codex-rs/hepta-supervisor/BUILD.bazel
+@@ -7,6 +7,14 @@
+             "@platforms//os:linux": [
+                 "-Clink-arg=-Wl,--compress-debug-sections=zlib",
+                 "-Clink-arg=-Wl,--compress-sections=.debug_aranges=none",
++                "-Clink-arg=-Wl,--compress-sections=.debug_abbrev=zlib:9",
++                "-Clink-arg=-Wl,--compress-sections=.debug_info=zlib:9",
++                "-Clink-arg=-Wl,--compress-sections=.debug_ranges=zlib:9",
++                "-Clink-arg=-Wl,--compress-sections=.debug_str=zlib:9",
++                "-Clink-arg=-Wl,--compress-sections=.debug_line=zlib:9",
++                "-Clink-arg=-Wl,--compress-sections=.debug_rnglists=zlib:9",
++                "-Clink-arg=-Wl,--compress-sections=.debug_line_str=zlib:9",
++                "-Clink-arg=-Wl,--compress-sections=.debug_macro=zlib:9",
+             ],
+             "//conditions:default": [],
+         }),

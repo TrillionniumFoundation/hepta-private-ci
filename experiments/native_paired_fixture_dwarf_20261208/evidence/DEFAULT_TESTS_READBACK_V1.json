@@ -1,0 +1,108 @@
+{
+  "schema": "hepta.default-tests-existing-output-readback.v1",
+  "new_tests_executed": 0,
+  "neural_requests": 0,
+  "original_result_sha256": "161fe7b2882a2b8d4ea8eb126166cc5cc150d3a1b509324a6080024ea3822310",
+  "stderr_sha256": "15548531796da44fda375490bc3d7da77bccd511351d9bf92ed6e5da7035c42e",
+  "stderr_final_lines": [
+    "warning: `codex-hepta-supervisor` (lib) generated 5 warnings",
+    "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.65s",
+    "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+    " Nextest run ID db9d04a7-a41a-4c3e-b4b5-ec56eda3ddd1 with nextest profile: local",
+    "    Starting 3 tests across 1 binary (1 test skipped)",
+    "        PASS [   0.004s] (1/3) codex-hepta-supervisor::paired_process_product paired_fixture_survives_a_closed_probe",
+    "        SLOW [> 30.000s] (\u2500\u2500\u2500) codex-hepta-supervisor::paired_process_product five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash",
+    "TRY 1 TRMNTG [> 60.000s] (\u2500\u2500\u2500) codex-hepta-supervisor::paired_process_product five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash",
+    "   TRY 1 TMT [  60.003s] (\u2500\u2500\u2500) codex-hepta-supervisor::paired_process_product five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash",
+    "  stdout \u2500\u2500\u2500",
+    "",
+    "    running 1 test",
+    "  stderr \u2500\u2500\u2500",
+    "    paired-stage warm_pair_complete elapsed=6.741202925s",
+    "",
+    "    (test timed out)",
+    "",
+    "  TRY 2 SLOW [> 30.000s] (\u2500\u2500\u2500) codex-hepta-supervisor::paired_process_product five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash",
+    "TRY 2 TRMNTG [> 60.000s] (\u2500\u2500\u2500) codex-hepta-supervisor::paired_process_product five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash",
+    "   TRY 2 TMT [  60.003s] (2/3) codex-hepta-supervisor::paired_process_product five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash",
+    "  stdout \u2500\u2500\u2500",
+    "",
+    "    running 1 test",
+    "  stderr \u2500\u2500\u2500",
+    "    paired-stage warm_pair_complete elapsed=7.067265355s",
+    "",
+    "    (test timed out)",
+    "",
+    "        SLOW [> 30.000s] (\u2500\u2500\u2500) codex-hepta-supervisor::paired_process_product two_real_pairs_restart_one_without_peer_pid_churn",
+    "        PASS [  42.924s] (3/3) codex-hepta-supervisor::paired_process_product two_real_pairs_restart_one_without_peer_pid_churn",
+    "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+    "     Summary [ 162.932s] 3 tests run: 2 passed (1 slow), 1 timed out, 1 skipped",
+    "   TRY 2 TMT [  60.003s] (2/3) codex-hepta-supervisor::paired_process_product five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash",
+    "error: test run failed",
+    "error: recipe `test` failed on line 89 with exit code 100"
+  ],
+  "metadata_target_directory": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/default-target-v2",
+  "junit_files": [
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/repo/codex-rs/target/nextest/local/junit.xml",
+      "bytes": 1438,
+      "sha256": "1a7444f623ba978a7e0ee025032f624dda180980402a4048b2e52b4e23ac9ea6",
+      "cases": [
+        {
+          "name": "paired_fixture_survives_a_closed_probe",
+          "classname": "codex-hepta-supervisor::paired_process_product",
+          "timestamp": "2026-12-08T11:41:55.662-05:00",
+          "time": "0.004"
+        },
+        {
+          "name": "five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash",
+          "classname": "codex-hepta-supervisor::paired_process_product",
+          "timestamp": "2026-12-08T11:41:55.662-05:00",
+          "time": "60.003"
+        },
+        {
+          "name": "two_real_pairs_restart_one_without_peer_pid_churn",
+          "classname": "codex-hepta-supervisor::paired_process_product",
+          "timestamp": "2026-12-08T11:43:55.670-05:00",
+          "time": "42.924"
+        }
+      ]
+    }
+  ],
+  "source_files": {
+    "codex-rs/.config/nextest.toml": {
+      "sha256": "8fae08744bd551cc755dcab4903dbe23904cb0950df5b171663f32c57d5b5c4a",
+      "bytes": 5555
+    },
+    "codex-rs/hepta-supervisor/BUILD.bazel": {
+      "sha256": "9a9cf09dc517199a7bbb78e95cac2d096ea00f46acdb12e0e640a71ae05cd1b9",
+      "bytes": 925
+    },
+    "codex-rs/hepta-supervisor/Cargo.toml": {
+      "sha256": "c6e651357f0ec1c2a1c22d9ccf2c268bfe668e15648e54f16b14ab492c3f9cdc",
+      "bytes": 3014
+    },
+    "codex-rs/hepta-supervisor/src/bin/hepta-supervisor-paired-fixture.rs": {
+      "sha256": "f412e7ae875d4dee0de99309a4e2d7cb55fec9cf8de341777ed3655a52fdf590",
+      "bytes": 601
+    },
+    "codex-rs/hepta-supervisor/src/bin/paired_fixture_support/mod.rs": {
+      "sha256": "660216993bfd6b105104d7cfe9719cf7ec5afb659fa9c5fa4d68314bd7fc6a73",
+      "bytes": 9011
+    },
+    "codex-rs/hepta-supervisor/tests/paired_process_product.rs": {
+      "sha256": "9958ddeaea72befcdb65cbe051560a8ae86e07c118db69fee7cb8745e6abc5cf",
+      "bytes": 20934
+    }
+  },
+  "git_status": {
+    "exit_code": 0,
+    "stdout": " M .config/nextest.toml\n M hepta-supervisor/BUILD.bazel\n M hepta-supervisor/Cargo.toml\n M hepta-supervisor/tests/paired_process_product.rs\n?? hepta-supervisor/src/bin/hepta-supervisor-paired-fixture.rs\n?? hepta-supervisor/src/bin/paired_fixture_support/\n",
+    "stderr": ""
+  },
+  "agent_protocol_tree": {
+    "exit_code": 0,
+    "stdout": "codex-hepta-agent-protocol v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/repo/codex-rs/hepta-agent-protocol)\n\u251c\u2500\u2500 codex-hepta-automation v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/repo/codex-rs/hepta-automation)\n\u2502   \u251c\u2500\u2500 codex-hepta-contracts v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/repo/codex-rs/hepta-contracts)\n\u2502   \u251c\u2500\u2500 codex-hepta-operations v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/repo/codex-rs/hepta-operations)\n\u2502   \u251c\u2500\u2500 codex-hepta-paths v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/repo/codex-rs/hepta-paths)\n\u2502   \u251c\u2500\u2500 codex-hepta-types v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/repo/codex-rs/hepta-types)\n\u2502   \u251c\u2500\u2500 codex-state v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/repo/codex-rs/state)\n\u2502   \u251c\u2500\u2500 codex-utils-absolute-path v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/repo/codex-rs/utils/absolute-path)\n\u2502   \u251c\u2500\u2500 serde v1.0.229\n\u2502   \u251c\u2500\u2500 serde_json v1.0.154\n\u2502   \u251c\u2500\u2500 sha2 v0.10.9\n\u2502   \u251c\u2500\u2500 sqlx v0.9.0\n\u2502   \u251c\u2500\u2500 thiserror v2.0.21\n\u2502   \u251c\u2500\u2500 tokio v1.53.3\n\u2502   \u2514\u2500\u2500 uuid v1.28.0\n\u251c\u2500\u2500 codex-hepta-contracts v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/repo/codex-rs/hepta-contracts) (*)\n\u251c\u2500\u2500 codex-hepta-fleet v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/repo/codex-rs/hepta-fleet)\n\u2502   \u251c\u2500\u2500 codex-hepta-contracts v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/repo/codex-rs/hepta-contracts) (*)\n\u2502   \u251c\u2500\u2500 codex-hepta-paths v0.0.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/repo/codex-rs/hepta-paths) (*)\n\u2502   \u251c\u2500\u2500 serde v1.0.229 (*)\n\u2502   \u251c\u2500\u2500 serde_json v1.0.154 (*)\n\u2502   \u251c\u2500\u2500 sha2 v0.10.9 (*)\n\u2502   \u251c\u2500\u2500 thiserror v2.0.21 (*)\n\u2502   \u2514\u2500\u2500 toml v0.9.11+spec-1.1.0\n\u2514\u2500\u2500 serde v1.0.229 (*)\n[dev-dependencies]\n\u2514\u2500\u2500 serde_json v1.0.154 (*)\n",
+    "stderr": "warning: patch `imbl v6.1.0 (/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/repo/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph\nhelp: Check that the patched package version and available features are compatible\n      with the dependency requirements. If the patch has a different version from\n      what is locked in the Cargo.lock file, run `cargo update` to use the new\n      version. This may also occur with an optional dependency that is not enabled.\n"
+  }
+}

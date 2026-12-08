@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.fixture-dwarf.exact-linker-source-root-review.v1",
+  "commit": "1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e",
+  "files": [
+    {
+      "name": "OutputSections.cpp",
+      "source_url": "https://github.com/rust-lang/llvm-project/blob/1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e/lld/ELF/OutputSections.cpp",
+      "bytes": 36981,
+      "sha256": "e24bfc8d87e2a2cfcee43c6de30d22abc42c89cd6adfccaf5d254ff93645159b",
+      "retrieval": "GitHub connector fetch at exact advertised compiler LLVM commit"
+    },
+    {
+      "name": "SyntheticSections.cpp",
+      "source_url": "https://github.com/rust-lang/llvm-project/blob/1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e/lld/ELF/SyntheticSections.cpp",
+      "bytes": 185998,
+      "sha256": "d72ae89b043466e8cfba2a8b3cd4444ee5b23057b099769eb7d4f04807d19cb2",
+      "retrieval": "GitHub connector fetch at exact advertised compiler LLVM commit"
+    },
+    {
+      "name": "Writer.cpp",
+      "source_url": "https://github.com/rust-lang/llvm-project/blob/1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e/lld/ELF/Writer.cpp",
+      "bytes": 122167,
+      "sha256": "0e2fc1bcfd015469c3b5587e787d1f5dd7cb4fda8c54248ad62427491eaaf338",
+      "retrieval": "GitHub connector fetch at exact advertised compiler LLVM commit"
+    }
+  ],
+  "findings": {
+    "output_sections": "maybeCompress assigns addralign=1 before compression; writeTo copies that value into ch_addralign. Thus the observed .debug_aranges16 to1 change matches this exact implementation and is not an untouched metadata field.",
+    "writer": "writeBuildId operates on the complete output buffer after sections are written; Sha1 style uses a tree of BLAKE3 20-byte digests. Compression changes the complete buffer, so an automatically changed GNU descriptor is expected.",
+    "synthetic_sections": "The GNU note is SHT_NOTE SHF_ALLOC, with an unchanged16-byte header and20-byte generated descriptor in this observed binary.",
+    "gabi": "The compression header ch_addralign describes the uncompressed section alignment; section sh_addralign describes the compressed representation. A blanket requirement of8 for every compressed section was unjustified.",
+    "pt_load": "The observed PT_LOAD includes ELF header e_shoff; allowing that header field while requiring every loaded file byte identical was contradictory."
+  },
+  "gabi_url": "https://gabi.xinuos.com/v42/elf/03-sheader.html",
+  "observed_comparison_sha256": "d25118660c59c4e7264264d5f092c63d2b80a40184ca5f727db5583f65b30f4a",
+  "decision": {
+    "v3_original_strict_failure_preserved": true,
+    "do_not_claim_all_alloc_bytes_identical": true,
+    "prepare_v4": "Keep .debug_aranges uncompressed with the officially supported section-specific none override; preserve its original16 alignment and all debug data. Compress remaining eligible debug sections, whose original alignment is1.",
+    "planned_semantic_exceptions": "Only verified e_shoff bytes40..47 and the automatically generated GNU descriptor bytes at the same exact note location. No manual ELF edits or build-ID forcing.",
+    "test_timing_authorized_by_this_review": false,
+    "actual_new_builds_or_tests": 0
+  }
+}

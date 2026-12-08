@@ -1,0 +1,334 @@
+{
+  "schema": "hepta.actual-fixture-linker-capabilities.v1",
+  "commands": [
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "-vV"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "f64c55ed9f210d80a9b248206104a47175faf5ec94a093e4ad132549209089fc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "--print",
+        "sysroot"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "746eab377b92e7208b2c397d630b2c75de988bd84984f002fa8a4d94e1fa28fa",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+        "-flavor",
+        "gnu",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "4e769454ebd1eb597154eea272ea970cfc65f13543734b4550935473ab097d72",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+        "-flavor",
+        "gnu",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "11fa5b79f3cdd92dd23948b7d7a94dda695cddfaa3c64d9e15a8858f5f699db2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "native_compiles": 0,
+  "native_test_bodies": 0,
+  "neural_requests": 0,
+  "compression_execution_not_yet_qualified": true,
+  "original_fixture_sha256": "eef4af224b92cac59ac38cb128b532eb333f1ce5035dd175a8e108bf1f270931",
+  "original_comment": [
+    "rustc version 1.96.0 (ac68faa20 2026-05-25)",
+    "Linker: LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e)",
+    "",
+    "GCC: (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    ""
+  ],
+  "original_sections": [
+    {
+      "name": "",
+      "flags": 0,
+      "bytes": 0
+    },
+    {
+      "name": ".interp",
+      "flags": 2,
+      "bytes": 28
+    },
+    {
+      "name": ".note.ABI-tag",
+      "flags": 2,
+      "bytes": 32
+    },
+    {
+      "name": ".note.gnu.build-id",
+      "flags": 2,
+      "bytes": 36
+    },
+    {
+      "name": ".dynsym",
+      "flags": 2,
+      "bytes": 2544
+    },
+    {
+      "name": ".gnu.version",
+      "flags": 2,
+      "bytes": 212
+    },
+    {
+      "name": ".gnu.version_r",
+      "flags": 2,
+      "bytes": 416
+    },
+    {
+      "name": ".gnu.hash",
+      "flags": 2,
+      "bytes": 28
+    },
+    {
+      "name": ".dynstr",
+      "flags": 2,
+      "bytes": 1568
+    },
+    {
+      "name": ".rela.dyn",
+      "flags": 2,
+      "bytes": 2547384
+    },
+    {
+      "name": ".rela.plt",
+      "flags": 66,
+      "bytes": 408
+    },
+    {
+      "name": ".debug_gdb_scripts",
+      "flags": 2,
+      "bytes": 4523
+    },
+    {
+      "name": ".gcc_except_table",
+      "flags": 2,
+      "bytes": 3118600
+    },
+    {
+      "name": ".rodata",
+      "flags": 50,
+      "bytes": 813676
+    },
+    {
+      "name": ".eh_frame_hdr",
+      "flags": 2,
+      "bytes": 711108
+    },
+    {
+      "name": ".eh_frame",
+      "flags": 2,
+      "bytes": 2313156
+    },
+    {
+      "name": ".text",
+      "flags": 6,
+      "bytes": 14574263
+    },
+    {
+      "name": ".init",
+      "flags": 6,
+      "bytes": 27
+    },
+    {
+      "name": ".fini",
+      "flags": 6,
+      "bytes": 13
+    },
+    {
+      "name": ".plt",
+      "flags": 6,
+      "bytes": 288
+    },
+    {
+      "name": ".tdata",
+      "flags": 1027,
+      "bytes": 152
+    },
+    {
+      "name": ".tbss",
+      "flags": 1027,
+      "bytes": 176
+    },
+    {
+      "name": ".fini_array",
+      "flags": 3,
+      "bytes": 24
+    },
+    {
+      "name": ".init_array",
+      "flags": 2097155,
+      "bytes": 2992
+    },
+    {
+      "name": ".data.rel.ro",
+      "flags": 3,
+      "bytes": 654928
+    },
+    {
+      "name": ".dynamic",
+      "flags": 3,
+      "bytes": 480
+    },
+    {
+      "name": ".got",
+      "flags": 3,
+      "bytes": 506968
+    },
+    {
+      "name": ".got.plt",
+      "flags": 3,
+      "bytes": 160
+    },
+    {
+      "name": ".relro_padding",
+      "flags": 3,
+      "bytes": 1128
+    },
+    {
+      "name": ".tm_clone_table",
+      "flags": 3,
+      "bytes": 0
+    },
+    {
+      "name": ".data",
+      "flags": 3,
+      "bytes": 25576
+    },
+    {
+      "name": ".bss",
+      "flags": 3,
+      "bytes": 632
+    },
+    {
+      "name": ".comment",
+      "flags": 48,
+      "bytes": 177
+    },
+    {
+      "name": ".debug_abbrev",
+      "flags": 0,
+      "bytes": 969366
+    },
+    {
+      "name": ".debug_info",
+      "flags": 0,
+      "bytes": 30043780
+    },
+    {
+      "name": ".debug_aranges",
+      "flags": 0,
+      "bytes": 7006368
+    },
+    {
+      "name": ".debug_ranges",
+      "flags": 0,
+      "bytes": 8969552
+    },
+    {
+      "name": ".debug_str",
+      "flags": 48,
+      "bytes": 128631390
+    },
+    {
+      "name": ".debug_line",
+      "flags": 0,
+      "bytes": 44778502
+    },
+    {
+      "name": ".debug_rnglists",
+      "flags": 0,
+      "bytes": 46765
+    },
+    {
+      "name": ".debug_line_str",
+      "flags": 48,
+      "bytes": 34377
+    },
+    {
+      "name": ".debug_macro",
+      "flags": 0,
+      "bytes": 49787
+    },
+    {
+      "name": ".symtab",
+      "flags": 0,
+      "bytes": 4267488
+    },
+    {
+      "name": ".shstrtab",
+      "flags": 0,
+      "bytes": 481
+    },
+    {
+      "name": ".strtab",
+      "flags": 0,
+      "bytes": 11436000
+    }
+  ],
+  "rust_lld_path": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld",
+  "rust_lld_sha256": "d9e01686cf6c278090dd461f9f033e49252829e1388cfa88c9643579701d8c39",
+  "linker_version": "LLD 22.1.2 (/checkout/src/llvm-project/llvm 1cb4e3833c1919c2e6fb579a23ac0e2b22587b7e) (compatible with GNU linkers)",
+  "compression_option_lines": [
+    "  --compress-debug-sections=[none,zlib,zstd]",
+    "  --compress-sections=<section-glob>={none,zlib,zstd}[:level]"
+  ],
+  "same_linker_version_as_original_ELF": false,
+  "status": "failed",
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 87, in main\nAssertionError\n",
+  "files": {
+    "RUSTC_VERSION.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "LLD_VERSION.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "LLD_HELP.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "RUSTC_SYSROOT.stdout.log": {
+      "bytes": 65,
+      "sha256": "746eab377b92e7208b2c397d630b2c75de988bd84984f002fa8a4d94e1fa28fa"
+    },
+    "RUSTC_VERSION.stdout.log": {
+      "bytes": 196,
+      "sha256": "f64c55ed9f210d80a9b248206104a47175faf5ec94a093e4ad132549209089fc"
+    },
+    "RUSTC_SYSROOT.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "LLD_VERSION.stdout.log": {
+      "bytes": 116,
+      "sha256": "4e769454ebd1eb597154eea272ea970cfc65f13543734b4550935473ab097d72"
+    },
+    "ORIGINAL_COMMENT.bin": {
+      "bytes": 177,
+      "sha256": "e90eed6032f02694b2c6811b9350bc1c64435248099d0793cadd38dd4d2fcacb"
+    },
+    "LLD_HELP.stdout.log": {
+      "bytes": 28894,
+      "sha256": "11fa5b79f3cdd92dd23948b7d7a94dda695cddfaa3c64d9e15a8858f5f699db2"
+    }
+  }
+}

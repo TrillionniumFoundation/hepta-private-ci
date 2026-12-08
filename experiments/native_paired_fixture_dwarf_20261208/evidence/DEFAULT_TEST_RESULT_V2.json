@@ -1,0 +1,195 @@
+{
+  "schema": "hepta.native-paired-minimal-default-tests.v2",
+  "status": "failed",
+  "new_neural_requests": 0,
+  "test_names": [
+    "five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash",
+    "two_real_pairs_restart_one_without_peer_pid_churn",
+    "paired_fixture_survives_a_closed_probe",
+    "paired_fixture_responses_match_production_wire_bytes"
+  ],
+  "hostname": "qian-qi-ROG-Flow-Z13-GZ302EA-GZ302EA",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "profile_overrides": {},
+  "default_features_unchanged": true,
+  "timeout_overrides": false,
+  "automatic_retry_policy_changed": false,
+  "started_unix": 1796749967.431442,
+  "test_group": {
+    "max-threads": 1
+  },
+  "test_group_rule": [
+    {
+      "filter": "package(codex-hepta-supervisor) & (test(=two_real_pairs_restart_one_without_peer_pid_churn) | test(=five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash))",
+      "test-group": "hepta_supervisor_pair_product"
+    }
+  ],
+  "cgroup": {
+    "cpu.max": "200000 100000",
+    "memory.max": "8589934592"
+  },
+  "nice": 15,
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/default-target-v2",
+    "CARGO_BUILD_JOBS": "2",
+    "TMPDIR": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/test-tmp-v2",
+    "HEPTA_TEST_SOCKET_TMPDIR": "/home/qian-qi/ha456586",
+    "NEXTEST_PROFILE": "local",
+    "RUST_MIN_STACK": "8388608"
+  },
+  "build_sha256": "3214686c27ffbb6859ec8315c16b9c366324a772df310b745f7f04aa06985dd9",
+  "source_files": {
+    "codex-rs/.config/nextest.toml": {
+      "sha256": "8fae08744bd551cc755dcab4903dbe23904cb0950df5b171663f32c57d5b5c4a",
+      "bytes": 5555
+    },
+    "codex-rs/hepta-supervisor/BUILD.bazel": {
+      "sha256": "9a9cf09dc517199a7bbb78e95cac2d096ea00f46acdb12e0e640a71ae05cd1b9",
+      "bytes": 925
+    },
+    "codex-rs/hepta-supervisor/Cargo.toml": {
+      "sha256": "c6e651357f0ec1c2a1c22d9ccf2c268bfe668e15648e54f16b14ab492c3f9cdc",
+      "bytes": 3014
+    },
+    "codex-rs/hepta-supervisor/tests/paired_process_product.rs": {
+      "sha256": "f1f9eef3ff16daa869035c71a0000662e714c82fc511b85ac4c40bc9d0ddb0cd",
+      "bytes": 23567
+    },
+    "codex-rs/hepta-supervisor/src/bin/hepta-supervisor-paired-fixture.rs": {
+      "sha256": "f412e7ae875d4dee0de99309a4e2d7cb55fec9cf8de341777ed3655a52fdf590",
+      "bytes": 601
+    },
+    "codex-rs/hepta-supervisor/src/bin/paired_fixture_support/mod.rs": {
+      "sha256": "cc26c626ced314a69cdacb32a0bdaa54100ad2369178dd195c362d48db87a268",
+      "bytes": 9853
+    }
+  },
+  "programs": [
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/default-target-v2/debug/hepta-supervisor-paired-fixture",
+      "bytes": 260780904,
+      "sha256": "6b0b21e014be73fc9a6b6026b378b955eefd79a78ca690253f18f04e34fc93b1",
+      "debug_info_section_present": true,
+      "sections_sha256": "2815f4b1266818aeb6f99310358d5aa012de1a870bec437147a0d69c7fed2e44"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/default-target-v2/debug/deps/paired_process_product-cc577ed873e5908f",
+      "bytes": 320942784,
+      "sha256": "a589e55bbb8c6a200d1f3bd2096676a7a2c2ffd9a3cee432598da5e895dbcceb",
+      "debug_info_section_present": true,
+      "sections_sha256": "435d1fbf53457985dc7784170da27452b6c74d7649c12db657b1d839c3134d94"
+    }
+  ],
+  "disk_before": {
+    "total": 1005867986944,
+    "used": 743978274816,
+    "free": 256752934912
+  },
+  "argv": [
+    "/home/qian-qi/.cargo/bin/just",
+    "test",
+    "-p",
+    "codex-hepta-supervisor",
+    "--test",
+    "paired_process_product",
+    "--locked",
+    "--test-threads",
+    "2",
+    "-E",
+    "test(=five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash) | test(=two_real_pairs_restart_one_without_peer_pid_churn) | test(=paired_fixture_survives_a_closed_probe) | test(=paired_fixture_responses_match_production_wire_bytes)"
+  ],
+  "prior_junit_sha256": "1a7444f623ba978a7e0ee025032f624dda180980402a4048b2e52b4e23ac9ea6",
+  "exit_code": 100,
+  "junit": [
+    {
+      "attributes": {
+        "name": "paired_fixture_responses_match_production_wire_bytes",
+        "classname": "codex-hepta-supervisor::paired_process_product",
+        "timestamp": "2026-12-08T12:12:48.803-05:00",
+        "time": "0.005"
+      },
+      "children": []
+    },
+    {
+      "attributes": {
+        "name": "paired_fixture_survives_a_closed_probe",
+        "classname": "codex-hepta-supervisor::paired_process_product",
+        "timestamp": "2026-12-08T12:12:48.809-05:00",
+        "time": "0.004"
+      },
+      "children": []
+    },
+    {
+      "attributes": {
+        "name": "five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash",
+        "classname": "codex-hepta-supervisor::paired_process_product",
+        "timestamp": "2026-12-08T12:12:48.803-05:00",
+        "time": "60.004"
+      },
+      "children": [
+        {
+          "tag": "failure",
+          "attributes": {
+            "type": "test timeout"
+          },
+          "text": null
+        },
+        {
+          "tag": "rerunFailure",
+          "attributes": {
+            "timestamp": "2026-12-08T12:13:48.808-05:00",
+            "time": "60.004",
+            "type": "test timeout"
+          },
+          "text": "\n                "
+        },
+        {
+          "tag": "system-out",
+          "attributes": {},
+          "text": "\nrunning 1 test\n"
+        },
+        {
+          "tag": "system-err",
+          "attributes": {},
+          "text": "paired-stage warm_pair_complete elapsed=7.359485877s\n"
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "name": "two_real_pairs_restart_one_without_peer_pid_churn",
+        "classname": "codex-hepta-supervisor::paired_process_product",
+        "timestamp": "2026-12-08T12:14:48.812-05:00",
+        "time": "44.592"
+      },
+      "children": []
+    }
+  ],
+  "source_and_cargo_lock_unchanged": true,
+  "error": "AssertionError('Targeted default-profile tests failed; original logs retained')",
+  "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 124, in main\nAssertionError: Targeted default-profile tests failed; original logs retained\n",
+  "wall_seconds": 166.00105590897147,
+  "finished_unix": 1796750133.4324977,
+  "files": {
+    "PLAN.json": {
+      "bytes": 4116,
+      "sha256": "ed238b4ee07219c366113ca7cb74187f8f3faf24d74c2e488ffa1dbe2b48c5d4"
+    },
+    "TEST.stderr.log": {
+      "bytes": 28891,
+      "sha256": "0803e79b13f4b966e9fd97a3f4cdc48a2af9cffe54637b2171b13e3eef696a19"
+    },
+    "TEST.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "junit.xml": {
+      "bytes": 1632,
+      "sha256": "75980bffda3f3b4bad488d2a664d367f55482dea68f921b958bfe6650d4380cf"
+    },
+    "prior-v1.junit.xml": {
+      "bytes": 1438,
+      "sha256": "1a7444f623ba978a7e0ee025032f624dda180980402a4048b2e52b4e23ac9ea6"
+    }
+  }
+}

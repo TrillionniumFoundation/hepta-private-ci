@@ -1,0 +1,115 @@
+--- a/codex-rs/hepta-supervisor/src/bin/paired_fixture_support/mod.rs
++++ b/codex-rs/hepta-supervisor/src/bin/paired_fixture_support/mod.rs
+@@ -15,9 +15,7 @@
+ use anyhow::Result;
+ use codex_hepta_agent_protocol::AGENTD_CONTROL_SCHEMA_VERSION;
+ use codex_hepta_agent_protocol::AgentdMethod;
+-use codex_hepta_agent_protocol::AgentdPayload;
+ use codex_hepta_agent_protocol::AgentdRequest;
+-use codex_hepta_agent_protocol::AgentdResponse;
+ use codex_hepta_agent_protocol::DrainSnapshot;
+ use codex_hepta_agent_protocol::HealthSnapshot;
+ use codex_hepta_contracts::AgentId;
+@@ -31,6 +29,30 @@
+ use codex_hepta_matrix_protocol::MatrixdRequest;
+ use codex_hepta_matrix_protocol::MatrixdResponse;
+ use codex_hepta_paths::HeptaFleetRoot;
++
++// The child only constructs these three response variants. Serializing the
++// complete production payload enum would also instantiate serializers for
++// unrelated automation, event and memory payloads in this private executable.
++// Keep the original request decoder, common snapshots, field order and tags;
++// the integration test checks these bytes against the production response type.
++#[derive(serde::Serialize)]
++#[serde(deny_unknown_fields)]
++pub(crate) struct AgentdResponse {
++    pub(crate) schema_version: u32,
++    pub(crate) request_id: u64,
++    pub(crate) agent_id: AgentId,
++    pub(crate) spawn_generation: u64,
++    pub(crate) current_generation: u64,
++    pub(crate) payload: AgentdPayload,
++}
++
++#[derive(serde::Serialize)]
++#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
++pub(crate) enum AgentdPayload {
++    Health(HealthSnapshot),
++    Drain(DrainSnapshot),
++    Error { code: String, message: String },
++}
+ 
+ pub(crate) fn run() -> Result<()> {
+     if std::env::var_os("HEPTA_MATRIXD_CONTROL_SOCKET").is_some() {
+--- a/codex-rs/hepta-supervisor/tests/paired_process_product.rs
++++ b/codex-rs/hepta-supervisor/tests/paired_process_product.rs
+@@ -559,3 +559,69 @@
+     assert_eq!(reply, "{\"ready\":true}\n");
+     Ok(())
+ }
++
++#[test]
++fn paired_fixture_responses_match_production_wire_bytes() -> Result<()> {
++    use codex_hepta_agent_protocol::AGENTD_CONTROL_SCHEMA_VERSION;
++    use codex_hepta_agent_protocol::AgentdPayload;
++    use codex_hepta_agent_protocol::AgentdResponse;
++    use codex_hepta_agent_protocol::DrainSnapshot;
++    use codex_hepta_agent_protocol::HealthSnapshot;
++    use codex_hepta_fleet::AgentLifecycle;
++    use paired_fixture_support::AgentdPayload as FixturePayload;
++    use paired_fixture_support::AgentdResponse as FixtureResponse;
++
++    let health = HealthSnapshot {
++        promotion_ready: true,
++        ready: true,
++        fenced: false,
++        lifecycle: AgentLifecycle::Running,
++        process_id: 123,
++        workspace: PathBuf::from("/fixture/work space"),
++        home_root: PathBuf::from("/fixture/home"),
++        run_root: PathBuf::from("/fixture/run"),
++    };
++    let drain = DrainSnapshot {
++        admission_closed: true,
++        running_turns: 0,
++        drained: true,
++        lifecycle: AgentLifecycle::Draining,
++        fenced: false,
++    };
++    let pairs = [
++        (FixturePayload::Health(health.clone()), AgentdPayload::Health(health)),
++        (FixturePayload::Drain(drain.clone()), AgentdPayload::Drain(drain)),
++        (
++            FixturePayload::Error {
++                code: "invalid_fixture_envelope".to_string(),
++                message: "fixture schema or spawn generation does not match".to_string(),
++            },
++            AgentdPayload::Error {
++                code: "invalid_fixture_envelope".to_string(),
++                message: "fixture schema or spawn generation does not match".to_string(),
++            },
++        ),
++    ];
++    for (fixture_payload, production_payload) in pairs {
++        let fixture = FixtureResponse {
++            schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
++            request_id: 17,
++            agent_id: AgentId::parse(IDS[0])?,
++            spawn_generation: 3,
++            current_generation: 5,
++            payload: fixture_payload,
++        };
++        let production = AgentdResponse {
++            schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
++            request_id: 17,
++            agent_id: AgentId::parse(IDS[0])?,
++            spawn_generation: 3,
++            current_generation: 5,
++            payload: production_payload,
++        };
++        let bytes = serde_json::to_vec(&fixture)?;
++        assert_eq!(bytes, serde_json::to_vec(&production)?);
++        assert_eq!(serde_json::from_slice::<AgentdResponse>(&bytes)?, production);
++    }
++    Ok(())
++}

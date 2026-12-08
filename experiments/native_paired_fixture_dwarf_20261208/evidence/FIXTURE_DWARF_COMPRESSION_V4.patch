@@ -1,0 +1,27 @@
+--- a/codex-rs/hepta-supervisor/BUILD.bazel
++++ b/codex-rs/hepta-supervisor/BUILD.bazel
+@@ -4,7 +4,10 @@
+     name = "hepta-supervisor",
+     binary_rustc_flags_extra = {
+         "hepta-supervisor-paired-fixture": select({
+-            "@platforms//os:linux": ["-Clink-arg=-Wl,--compress-debug-sections=zlib"],
++            "@platforms//os:linux": [
++                "-Clink-arg=-Wl,--compress-debug-sections=zlib",
++                "-Clink-arg=-Wl,--compress-sections=.debug_aranges=none",
++            ],
+             "//conditions:default": [],
+         }),
+     },
+--- a/codex-rs/hepta-supervisor/build.rs
++++ b/codex-rs/hepta-supervisor/build.rs
+@@ -6,5 +6,10 @@
+         println!(
+             "cargo:rustc-link-arg-bin=hepta-supervisor-paired-fixture=-Wl,--compress-debug-sections=zlib"
+         );
++        // LLD normalizes compressed-section alignment. Keep aranges uncompressed
++        // so its original 16-byte DWARF alignment is preserved as well as its bytes.
++        println!(
++            "cargo:rustc-link-arg-bin=hepta-supervisor-paired-fixture=-Wl,--compress-sections=.debug_aranges=none"
++        );
+     }
+ }

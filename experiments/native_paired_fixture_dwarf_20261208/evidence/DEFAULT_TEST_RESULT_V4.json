@@ -1,0 +1,179 @@
+{
+  "schema": "hepta.native-paired-minimal-default-tests.v4",
+  "status": "passed",
+  "new_neural_requests": 0,
+  "test_names": [
+    "five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash",
+    "two_real_pairs_restart_one_without_peer_pid_churn",
+    "paired_fixture_survives_a_closed_probe"
+  ],
+  "hostname": "qian-qi-ROG-Flow-Z13-GZ302EA-GZ302EA",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "profile_overrides": {},
+  "default_features_unchanged": true,
+  "timeout_overrides": false,
+  "automatic_retry_policy_changed": false,
+  "started_unix": 1796753370.426256,
+  "paired_link_receipt_sha256": "f2251d6b0ee8356ceefba70a8bd0fe9ac3c0f3d7762caeb23f5bce12ac4d3590",
+  "test_group": {
+    "max-threads": 1
+  },
+  "test_group_rule": [
+    {
+      "filter": "package(codex-hepta-supervisor) & (test(=two_real_pairs_restart_one_without_peer_pid_churn) | test(=five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash))",
+      "test-group": "hepta_supervisor_pair_product"
+    }
+  ],
+  "cgroup": {
+    "cpu.max": "200000 100000",
+    "memory.max": "8589934592"
+  },
+  "nice": 15,
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/default-target-v2",
+    "CARGO_BUILD_JOBS": "2",
+    "TMPDIR": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/test-tmp-v4-test-profile",
+    "HEPTA_TEST_SOCKET_TMPDIR": "/home/qian-qi/ha456586",
+    "NEXTEST_PROFILE": "local",
+    "RUST_MIN_STACK": "8388608"
+  },
+  "build_sha256": "839f5839e4d70825636c5c0e515e598ed6cfb3554061674452a5eb298dce0cd9",
+  "source_files": {
+    "codex-rs/.config/nextest.toml": {
+      "sha256": "8fae08744bd551cc755dcab4903dbe23904cb0950df5b171663f32c57d5b5c4a",
+      "bytes": 5555
+    },
+    "codex-rs/hepta-supervisor/BUILD.bazel": {
+      "sha256": "5c2b80b81c853962358d5760cfc695e9a9973422dcdff49ee9b30e5f6d654bff",
+      "bytes": 1452
+    },
+    "codex-rs/hepta-supervisor/Cargo.toml": {
+      "sha256": "1abfb4d8eb06ae6d8ed6fe6d29218df3724f9b5b42ffa56a9b1131182735c23b",
+      "bytes": 3033
+    },
+    "codex-rs/hepta-supervisor/build.rs": {
+      "sha256": "4b0ac87e059d124dd5ecbbe0f39bf0fc1e3df43f20837429dcf6f8a068fbe136",
+      "bytes": 750
+    },
+    "codex-rs/hepta-supervisor/src/bin/hepta-supervisor-paired-fixture.rs": {
+      "sha256": "f412e7ae875d4dee0de99309a4e2d7cb55fec9cf8de341777ed3655a52fdf590",
+      "bytes": 601
+    },
+    "codex-rs/hepta-supervisor/src/bin/paired_fixture_support/mod.rs": {
+      "sha256": "660216993bfd6b105104d7cfe9719cf7ec5afb659fa9c5fa4d68314bd7fc6a73",
+      "bytes": 9011
+    },
+    "codex-rs/hepta-supervisor/tests/paired_process_product.rs": {
+      "sha256": "9958ddeaea72befcdb65cbe051560a8ae86e07c118db69fee7cb8745e6abc5cf",
+      "bytes": 20934
+    }
+  },
+  "programs": [
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/default-target-v2/debug/hepta-supervisor-paired-fixture",
+      "bytes": 101211992,
+      "sha256": "6965e2cd66af58feb8b277b2a994719c25ec233b2fc65f2fc424b9e12fbb5c4e",
+      "retained_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/dwarf-compression-v4-test-build/cargo-compressed-fixture"
+    }
+  ],
+  "disk_before": {
+    "total": 1005867986944,
+    "used": 804499345408,
+    "free": 196231864320
+  },
+  "argv": [
+    "/home/qian-qi/.cargo/bin/just",
+    "test",
+    "-p",
+    "codex-hepta-supervisor",
+    "--test",
+    "paired_process_product",
+    "--locked",
+    "--test-threads",
+    "1",
+    "-E",
+    "test(=five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash) | test(=two_real_pairs_restart_one_without_peer_pid_churn) | test(=paired_fixture_survives_a_closed_probe)"
+  ],
+  "compile_list": {
+    "argv": [
+      "cargo",
+      "nextest",
+      "list",
+      "-p",
+      "codex-hepta-supervisor",
+      "--test",
+      "paired_process_product",
+      "--locked",
+      "--message-format",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 1.5671949610114098
+  },
+  "fixture_identical_after_test_profile_build": true,
+  "prior_junit_sha256": "75980bffda3f3b4bad488d2a664d367f55482dea68f921b958bfe6650d4380cf",
+  "exit_code": 0,
+  "junit": [
+    {
+      "attributes": {
+        "name": "five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash",
+        "classname": "codex-hepta-supervisor::paired_process_product",
+        "timestamp": "2026-12-08T13:09:32.838-05:00",
+        "time": "59.480"
+      },
+      "children": []
+    },
+    {
+      "attributes": {
+        "name": "paired_fixture_survives_a_closed_probe",
+        "classname": "codex-hepta-supervisor::paired_process_product",
+        "timestamp": "2026-12-08T13:10:32.321-05:00",
+        "time": "0.004"
+      },
+      "children": []
+    },
+    {
+      "attributes": {
+        "name": "two_real_pairs_restart_one_without_peer_pid_churn",
+        "classname": "codex-hepta-supervisor::paired_process_product",
+        "timestamp": "2026-12-08T13:10:32.325-05:00",
+        "time": "17.616"
+      },
+      "children": []
+    }
+  ],
+  "source_and_cargo_lock_unchanged": true,
+  "fixture_identical_after_actual_tests": true,
+  "wall_seconds": 79.60318689100677,
+  "finished_unix": 1796753450.029446,
+  "files": {
+    "LIST.stderr.log": {
+      "bytes": 27128,
+      "sha256": "c061748bc68ee52ba24e8abecdc19fac72ff048661a3b8170cc462355e3db927"
+    },
+    "LIST.stdout.json": {
+      "bytes": 3100,
+      "sha256": "a054406065e353cf1b50914a3687b6e91674e63e5431b6fe6a98ff31fe594490"
+    },
+    "PLAN.json": {
+      "bytes": 4221,
+      "sha256": "7c6b680b69d7ee4df7dca9880692f25aa1f16e75518dec429fa9123448b8de1c"
+    },
+    "TEST.stderr.log": {
+      "bytes": 27502,
+      "sha256": "34e718f96aae7065db463743279269a7c9fc0e431c594c2a502adf1c474e9f07"
+    },
+    "TEST.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "junit.xml": {
+      "bytes": 946,
+      "sha256": "af61e576bef724f3e66a408da4a125a02f861f39d5bc45f7ed8e02b40de80199"
+    },
+    "prior-v2.junit.xml": {
+      "bytes": 1632,
+      "sha256": "75980bffda3f3b4bad488d2a664d367f55482dea68f921b958bfe6650d4380cf"
+    }
+  }
+}

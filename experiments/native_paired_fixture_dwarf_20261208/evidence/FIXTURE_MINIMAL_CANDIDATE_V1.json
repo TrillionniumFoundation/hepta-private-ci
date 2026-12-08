@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.native-minimal-paired-fixture-candidate.v1",
+  "base_commit": "4ab42519d7161007a097c0a80116c23d36ee40bb",
+  "files": [
+    {
+      "path": "codex-rs/hepta-supervisor/tests/paired_process_product.rs",
+      "base_sha256": "513e45a537ab4a9eeb83a4ef02bc97b44fc37c2a870623309fa40cdec81879dc",
+      "candidate_sha256": "b6a9415b1e69809797a2d90ac3e57886c5f440f3e844e456236c2c32c07e20b9",
+      "bytes": 20935
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/bin/paired_fixture_support/mod.rs",
+      "base_sha256": null,
+      "candidate_sha256": "cc8e7caf3676746480810fb9f58c00b7d28f0247147bf0fd9097d89f1b90cf7a",
+      "bytes": 9000
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/bin/hepta-supervisor-paired-fixture.rs",
+      "base_sha256": null,
+      "candidate_sha256": "1af89fc992e829f2604b9a9766996c874d3dd5a96e1259c3b7e16ef7de9335ce",
+      "bytes": 567
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/Cargo.toml",
+      "base_sha256": "16c8f5bb4a0f8681198c35a14970f918a716f48d89d305d0dade7d0496df0a5c",
+      "candidate_sha256": "c6e651357f0ec1c2a1c22d9ccf2c268bfe668e15648e54f16b14ab492c3f9cdc",
+      "bytes": 3014
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/BUILD.bazel",
+      "base_sha256": "f4a86a95a7bffb8d1ba31eff493b68c7e0a06eeef6389c960315615d9e18df2b",
+      "candidate_sha256": "9a9cf09dc517199a7bbb78e95cac2d096ea00f46acdb12e0e640a71ae05cd1b9",
+      "bytes": 925
+    },
+    {
+      "path": "codex-rs/.config/nextest.toml",
+      "base_sha256": "21c130811b0127df646540429006b71dc802903e688e9a804efdd9f8e6d2ea85",
+      "candidate_sha256": "8fae08744bd551cc755dcab4903dbe23904cb0950df5b171663f32c57d5b5c4a",
+      "bytes": 5555
+    }
+  ],
+  "production_release_verifier_changed": false,
+  "default_features_unchanged": true,
+  "default_debug_profile_unchanged": true,
+  "timeouts_unchanged": true,
+  "original_product_assertions_unchanged": true,
+  "closed_probe_test_unchanged": true,
+  "all_original_child_handler_bodies_byte_equal_after_visibility_only": true,
+  "compiled": false,
+  "tests_executed": false,
+  "pending_gates": [
+    "actual just fmt",
+    "Cargo/Bazel metadata lock regeneration for new binary target",
+    "built fixture size/pin inspection",
+    "same default-profile two product tests under original60s watchdog; no full49 rerun"
+  ],
+  "new_neural_requests": 0
+}

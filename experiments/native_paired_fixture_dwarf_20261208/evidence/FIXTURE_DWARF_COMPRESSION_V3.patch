@@ -1,0 +1,39 @@
+--- a/codex-rs/hepta-supervisor/BUILD.bazel
++++ b/codex-rs/hepta-supervisor/BUILD.bazel
+@@ -3,6 +3,15 @@
+ codex_rust_crate(
+     name = "hepta-supervisor",
+     crate_name = "codex_hepta_supervisor",
++    # Cargo's build script only configures this fixture. Keep that target-only
++    # behavior explicit in Bazel; no sibling binary receives the link option.
++    build_script_enabled = False,
++    binary_rustc_flags_extra = {
++        "hepta-supervisor-paired-fixture": select({
++            "@platforms//os:linux": ["-Clink-arg=-Wl,--compress-debug-sections=zlib"],
++            "//conditions:default": [],
++        }),
++    },
+     # The product test and its small binary share the exact child handlers.
+     integration_compile_data_extra = ["src/bin/paired_fixture_support/mod.rs"],
+     # This target serially exercises two- and five-pair process fleets.
+--- a/codex-rs/hepta-supervisor/Cargo.toml
++++ b/codex-rs/hepta-supervisor/Cargo.toml
+@@ -1,4 +1,5 @@
+ [package]
++build = "build.rs"
+ edition.workspace = true
+ license.workspace = true
+ name = "codex-hepta-supervisor"
+--- /dev/null
++++ b/codex-rs/hepta-supervisor/build.rs
+@@ -0,0 +1,10 @@
++// Preserve complete DWARF while reducing the private fixture's repeated full-file
++// release digest cost. This link option never applies to a production binary.
++fn main() {
++    println!("cargo:rerun-if-changed=build.rs");
++    if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("linux") {
++        println!(
++            "cargo:rustc-link-arg-bin=hepta-supervisor-paired-fixture=-Wl,--compress-debug-sections=zlib"
++        );
++    }
++}

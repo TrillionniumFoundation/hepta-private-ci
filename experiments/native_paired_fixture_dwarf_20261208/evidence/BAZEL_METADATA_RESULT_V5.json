@@ -1,0 +1,93 @@
+{
+  "schema": "hepta.native-paired-fixture-bazel-metadata.v5",
+  "status": "metadata_recipe_and_new_targets_passed_pending_lock_diff_review",
+  "commands": [
+    {
+      "name": "LOCK_UPDATE",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "bazel-lock-update"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/repo",
+      "exit_code": 0,
+      "wall_seconds": 6.645053755026311,
+      "stdout_sha256": "3e7b29182cce6e36002b75542488111789f464957b5728ab4de90ab2cf4c4fe3",
+      "stderr_sha256": "83d5444e3ded45d8e656e7c7698e1130aac0dda6f5e6f51553feb2b0eed52b29"
+    },
+    {
+      "name": "TARGET_QUERY",
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/bazel-metadata-v5/bin/bazel",
+        "query",
+        "--output=build",
+        "set(//codex-rs/hepta-supervisor:hepta-supervisor-paired-fixture //codex-rs/hepta-supervisor:hepta-supervisor-paired_process_product-test)"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/native-paired-minimal-fixture-v1/repo",
+      "exit_code": 0,
+      "wall_seconds": 5.3491717430297285,
+      "stdout_sha256": "37058a9b4acb9503eb6b58ce57680675517fed7e55311f9175e60fc00332b58a",
+      "stderr_sha256": "fd75d1e97f734a1a34a2d5754ff870ce8ddc672ef7aacb65cbbd2aabda951dda"
+    }
+  ],
+  "new_neural_requests": 0,
+  "native_test_bodies_executed": 0,
+  "rust_compilation_requested": false,
+  "started_unix": 1796755428.286652,
+  "bazel_sha256": "c44a93f25398c68f904fa1d19b61d321de6c0d2f09dca375d7bc0dc9b9428403",
+  "startup_wrapper_sha256": "fdc7099324bfcf30bf4ba4dc8035e49efab6cd8ace4cec60e5f56f1a95335037",
+  "cgroup": {
+    "cpu.max": "100000 100000",
+    "memory.max": "4294967296"
+  },
+  "nice": 15,
+  "changed_files": [],
+  "after_changed_sha256": {},
+  "unrelated_change_paths": [],
+  "finished_unix": 1796755448.661813,
+  "files": {
+    "LOCK_UPDATE.stderr.log": {
+      "bytes": 755,
+      "sha256": "83d5444e3ded45d8e656e7c7698e1130aac0dda6f5e6f51553feb2b0eed52b29"
+    },
+    "LOCK_UPDATE.stdout.log": {
+      "bytes": 18,
+      "sha256": "3e7b29182cce6e36002b75542488111789f464957b5728ab4de90ab2cf4c4fe3"
+    },
+    "MODULE_LOCK_DIFF.patch": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "SOURCE_AFTER.json": {
+      "bytes": 1542296,
+      "sha256": "87e1eb580a1ec8ab95096a1c92cc7ef43dd80b14aca9bbc598a40874cc9774fd"
+    },
+    "SOURCE_BEFORE.json": {
+      "bytes": 1542296,
+      "sha256": "87e1eb580a1ec8ab95096a1c92cc7ef43dd80b14aca9bbc598a40874cc9774fd"
+    },
+    "TARGET_QUERY.stderr.log": {
+      "bytes": 780,
+      "sha256": "fd75d1e97f734a1a34a2d5754ff870ce8ddc672ef7aacb65cbbd2aabda951dda"
+    },
+    "TARGET_QUERY.stdout.log": {
+      "bytes": 16545,
+      "sha256": "37058a9b4acb9503eb6b58ce57680675517fed7e55311f9175e60fc00332b58a"
+    },
+    "before/MODULE.bazel": {
+      "bytes": 24715,
+      "sha256": "873de8f99cbeef752c2fc0fcc95c6f409dea97e39d9f1409d5dda4ad0e21403a"
+    },
+    "before/MODULE.bazel.lock": {
+      "bytes": 1756429,
+      "sha256": "366b2121f31377b8262528a3afb8d0168b56b4f5d23b61d8eb2af2242a7f60a1"
+    },
+    "before/codex-rs/Cargo.lock": {
+      "bytes": 421080,
+      "sha256": "fb44c80635050e54d2afa5a6bef3412be804b7f83585c683f3c111cb45e0b1d2"
+    },
+    "bin/bazel": {
+      "bytes": 520,
+      "sha256": "fdc7099324bfcf30bf4ba4dc8035e49efab6cd8ace4cec60e5f56f1a95335037"
+    }
+  }
+}

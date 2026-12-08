@@ -1,0 +1,495 @@
+{
+  "schema": "hepta.native-pair-prestart-source-and-existing-timing-audit.v1",
+  "status": "supported_prestart_full_program_hash_cost_not_new_profile",
+  "base_commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+  "fixture_fix_commit": "4ab42519d7161007a097c0a80116c23d36ee40bb",
+  "source_pins": [
+    {
+      "path": "codex-rs/hepta-supervisor/tests/paired_process_product.rs",
+      "sha256": "fea8a9d0f9ded047801fe8182c5402e3d7408b4475e5e3672ff66b89170268df",
+      "git_blob": "733379fdede87021d48c9fe105bd406d142fc4bc",
+      "bytes": 27943
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/release.rs",
+      "sha256": "b8d950a53bcde9f17936dc4538289f081052637efaba4e75beb466e0f59123de",
+      "git_blob": "ad53ab07c317c784849cf26f21cbf9b67c712b84",
+      "bytes": 49914
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "bytes": 22519
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/Cargo.toml",
+      "sha256": "16c8f5bb4a0f8681198c35a14970f918a716f48d89d305d0dade7d0496df0a5c",
+      "git_blob": "3a5c9f790aca3e0ee660d69d6d8f592b28e76abc",
+      "bytes": 2755
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/BUILD.bazel",
+      "sha256": "f4a86a95a7bffb8d1ba31eff493b68c7e0a06eeef6389c960315615d9e18df2b",
+      "git_blob": "9376ab5877e6efe65041bbbeb78e0024977060bc",
+      "bytes": 769
+    },
+    {
+      "path": "codex-rs/.config/nextest.toml",
+      "sha256": "21c130811b0127df646540429006b71dc802903e688e9a804efdd9f8e6d2ea85",
+      "git_blob": "5f9d26add0f2f7fafe4254c794b46d841e43ec7a",
+      "bytes": 5086
+    },
+    {
+      "path": "codex-rs/utils/cargo-bin/README.md",
+      "sha256": "19bb1468c2c7c2609758bbc9b1e8ced93b95311933c2bdcd662b979b2f546ec1",
+      "git_blob": "05af2f34bf0c290dca421d7dcf5384c36f6d9d0d",
+      "bytes": 1036
+    },
+    {
+      "path": "codex-rs/utils/cargo-bin/src/lib.rs",
+      "sha256": "54c4d9cdc972f7b6e2401178bd294c7329798acf01fd3226c9da5e575a907460",
+      "git_blob": "2cb25a6b17dd23e845768ad44a1f3ba22034e9dd",
+      "bytes": 7999
+    },
+    {
+      "path": "defs.bzl",
+      "sha256": "5bd0a878dfe193a3d824e624f737e1f9ed0caca274beee9408db5369755518e1",
+      "git_blob": "537624203c89e3064ca9d233e4d628863b4e95e5",
+      "bytes": 34071
+    },
+    {
+      "path": "codex-rs/app-server/src/bin/test_notify_capture.rs",
+      "sha256": "9526705dbd780a4943d5f339829cd672bb5c51e37731f1fbf5cc744b0d2a2a8a",
+      "git_blob": "b3d96b8545489246a7310f6271498aeb4ded231c",
+      "bytes": 633
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/recovery.rs",
+      "sha256": "c5e93d67fbe8aa1e7d5276721247a46354fc8b6f159534e314d210ce8d888e50",
+      "git_blob": "529b16dfa8e8ba0d192bedd17b4d6698e0dc3e3c",
+      "bytes": 15553
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/supervisor.rs",
+      "sha256": "31a8cd31050e4db2386fc0a12b61ad2b5e009bf52824bacac01cb3af1183ac2d",
+      "git_blob": "15e5832a642b71c7758bf0916da249b384f06e61",
+      "bytes": 54940
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/release.rs",
+      "sha256": "124fbc08bd5baf4f084c8391b50f477a24fcd74b456287bed936661252716566",
+      "git_blob": "8fb9c220b1254bd6d0618896140cee7f9c17c10f",
+      "bytes": 27972
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/unix.rs",
+      "sha256": "f8e0276ce65d5aa16d110ae2566e52fcb9deea245efbd71fc0b7ae1def1e4ea4",
+      "git_blob": "58e5f8b01762e914befcfa28c04e250fc32e8acb",
+      "bytes": 29671
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/lib.rs",
+      "sha256": "dbcb6eb231b58a3c6c88a64e7d22f19ba68360c3a8f1ea9ec1d01748e30e15ff",
+      "git_blob": "9765bcbbf6cda8009f8a8938c5a8779aaaa0d67e",
+      "bytes": 7671
+    }
+  ],
+  "prior_artifacts": {
+    "SERIAL_TIMEOUT_READONLY.json": {
+      "sha256": "39fadba6e8e2756e6991ef550e92ef0f8228668034390812eb3398c02f3342d0",
+      "bytes": 44327
+    },
+    "targeted_v1/RESULTS.json": {
+      "sha256": "e6172bc9a09d76d947c2a463481f73c7cbcfad7f478bab10f009a29e2873d8c6",
+      "bytes": 9061
+    },
+    "targeted_serial_v2/RESULTS.json": {
+      "sha256": "c6599b4af565a62ebf48a79b2c2525b7f7290bca0d94ea0cdc63ca3972b8df3c",
+      "bytes": 5657
+    },
+    "targeted_nodebug_v3/RESULTS.json": {
+      "sha256": "e43a46bcad21f2b694a0e715e5f3e70e04626b898c64e64fde8f2ed5d2576441",
+      "bytes": 5338
+    },
+    "targeted_v1/TEST.stderr.log": {
+      "sha256": "caae6bf52aa1f0d32cf954f2918d22f846149bf726aeaaa9b3d83341e060f8e0",
+      "bytes": 79780
+    },
+    "targeted_serial_v2/TEST.stderr.log": {
+      "sha256": "f8a465a24d6c1d9bc76f33950ecbb2ba7c0ac529ed4fdd8452f25428fe83b97b",
+      "bytes": 45924
+    },
+    "targeted_nodebug_v3/TEST.stderr.log": {
+      "sha256": "3ca246037050f293f882c53c492dba4c63aa7eadfbda7778729fadac3329e035",
+      "bytes": 53604
+    }
+  },
+  "explicit_pre_first_spawn_hash_path": [
+    {
+      "phase": "install.copy_immutable_program(agentd,matrixd)",
+      "full_program_copies": 2,
+      "full_program_hashes": 0,
+      "program_hash_bytes": 0,
+      "program_copy_bytes": 636646544
+    },
+    {
+      "phase": "install.metadata_program_sha256(agentd,matrixd)",
+      "full_program_copies": 0,
+      "full_program_hashes": 2,
+      "program_hash_bytes": 636646544,
+      "program_copy_bytes": 0
+    },
+    {
+      "phase": "install.return resolve_catalog_release -> 2 resolve_program",
+      "full_program_copies": 0,
+      "full_program_hashes": 2,
+      "program_hash_bytes": 636646544,
+      "program_copy_bytes": 0
+    },
+    {
+      "phase": "5 allow_release -> 5 resolve_catalog_release -> 10 resolve_program",
+      "full_program_copies": 0,
+      "full_program_hashes": 10,
+      "program_hash_bytes": 3183232720,
+      "program_copy_bytes": 0
+    },
+    {
+      "phase": "warm_first_pair resolve_release -> 2 resolve_program before first spawn",
+      "full_program_copies": 0,
+      "full_program_hashes": 2,
+      "program_hash_bytes": 636646544,
+      "program_copy_bytes": 0
+    }
+  ],
+  "full_program_hash_count_before_first_spawn_lower_bound": 16,
+  "full_program_hash_bytes_before_first_spawn_lower_bound": 5093172352,
+  "full_program_copy_bytes_before_first_spawn": 636646544,
+  "other_small_json_hashes_excluded": true,
+  "five_pair_pre_warm_hash_count": 14,
+  "five_pair_pre_warm_hash_bytes": 4456525808,
+  "actual_default_program_bytes": 318323272,
+  "actual_nodebug_program_bytes": 49732640,
+  "default_to_nodebug_size_ratio": 6.400691216070572,
+  "existing_directory_observations_all": [
+    {
+      "root": "/home/qian-qi/ha456586/hsup-pairs-S4KnHP",
+      "all_retained_files": 28,
+      "binding_count": 5,
+      "complete_five_binding_timeline": true,
+      "program_sizes": [
+        318323272,
+        318323272
+      ],
+      "matrix_copy_last_write_to_manifest_seconds": 8.4767746925354,
+      "manifest_to_first_binding_seconds": 16.07457947731018,
+      "subsequent_binding_intervals_seconds": [
+        7.90579628944397,
+        7.931797504425049,
+        7.945799112319946,
+        8.246793746948242
+      ],
+      "subsequent_binding_interval_median_seconds": 7.938798308372498,
+      "all_recorded_lifecycles": [
+        {
+          "schema_version": 1,
+          "agent_id": "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12",
+          "generation": 0,
+          "lifecycle": "stopped"
+        },
+        {
+          "schema_version": 1,
+          "agent_id": "019153a4-3088-7e03-a56a-9b1964f75dd3",
+          "generation": 0,
+          "lifecycle": "stopped"
+        },
+        {
+          "schema_version": 1,
+          "agent_id": "019153a4-3088-7e03-a56a-9b1964f75dd4",
+          "generation": 0,
+          "lifecycle": "stopped"
+        },
+        {
+          "schema_version": 1,
+          "agent_id": "019153a4-3088-7e03-a56a-9b1964f75dd5",
+          "generation": 0,
+          "lifecycle": "stopped"
+        },
+        {
+          "schema_version": 1,
+          "agent_id": "019153a4-3088-7e03-a56a-9b1964f75dd6",
+          "generation": 0,
+          "lifecycle": "stopped"
+        }
+      ],
+      "all_recorded_release_states": [
+        {
+          "schema_version": 1,
+          "agent_id": "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12",
+          "generation": 0,
+          "current": null,
+          "previous": null
+        },
+        {
+          "schema_version": 1,
+          "agent_id": "019153a4-3088-7e03-a56a-9b1964f75dd3",
+          "generation": 0,
+          "current": null,
+          "previous": null
+        },
+        {
+          "schema_version": 1,
+          "agent_id": "019153a4-3088-7e03-a56a-9b1964f75dd4",
+          "generation": 0,
+          "current": null,
+          "previous": null
+        },
+        {
+          "schema_version": 1,
+          "agent_id": "019153a4-3088-7e03-a56a-9b1964f75dd5",
+          "generation": 0,
+          "current": null,
+          "previous": null
+        },
+        {
+          "schema_version": 1,
+          "agent_id": "019153a4-3088-7e03-a56a-9b1964f75dd6",
+          "generation": 0,
+          "current": null,
+          "previous": null
+        }
+      ],
+      "no_process_leases_in_retained_inventory": false,
+      "binding_rows": [
+        {
+          "path": "fleet/agents/018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12/matrix/binding.json",
+          "size": 313,
+          "mtime": 1796711989.0534208
+        },
+        {
+          "path": "fleet/agents/019153a4-3088-7e03-a56a-9b1964f75dd3/matrix/binding.json",
+          "size": 313,
+          "mtime": 1796711996.959217
+        },
+        {
+          "path": "fleet/agents/019153a4-3088-7e03-a56a-9b1964f75dd4/matrix/binding.json",
+          "size": 313,
+          "mtime": 1796712004.8910146
+        },
+        {
+          "path": "fleet/agents/019153a4-3088-7e03-a56a-9b1964f75dd5/matrix/binding.json",
+          "size": 313,
+          "mtime": 1796712012.8368137
+        },
+        {
+          "path": "fleet/agents/019153a4-3088-7e03-a56a-9b1964f75dd6/matrix/binding.json",
+          "size": 313,
+          "mtime": 1796712021.0836074
+        }
+      ],
+      "manifest_row": {
+        "path": "fleet/releases/paired-process-fixture-v1/release.json",
+        "size": 538,
+        "mtime": 1796711972.9788413
+      },
+      "copy_rows": [
+        {
+          "path": "fleet/releases/paired-process-fixture-v1/bin/hepta-agentd",
+          "size": 318323272,
+          "mtime": 1796711964.043079
+        },
+        {
+          "path": "fleet/releases/paired-process-fixture-v1/bin/hepta-matrixd",
+          "size": 318323272,
+          "mtime": 1796711964.5020666
+        }
+      ]
+    },
+    {
+      "root": "/home/qian-qi/ha456586/hsup-pairs-gB6CMb",
+      "all_retained_files": 3,
+      "binding_count": 0,
+      "complete_five_binding_timeline": false,
+      "program_sizes": [
+        318323272,
+        318323272
+      ],
+      "matrix_copy_last_write_to_manifest_seconds": 8.537803649902344,
+      "manifest_to_first_binding_seconds": null,
+      "subsequent_binding_intervals_seconds": [],
+      "subsequent_binding_interval_median_seconds": null,
+      "all_recorded_lifecycles": [],
+      "all_recorded_release_states": [],
+      "no_process_leases_in_retained_inventory": false,
+      "binding_rows": [],
+      "manifest_row": {
+        "path": "fleet/releases/paired-process-fixture-v1/release.json",
+        "size": 538,
+        "mtime": 1796712092.602901
+      },
+      "copy_rows": [
+        {
+          "path": "fleet/releases/paired-process-fixture-v1/bin/hepta-agentd",
+          "size": 318323272,
+          "mtime": 1796712083.602108
+        },
+        {
+          "path": "fleet/releases/paired-process-fixture-v1/bin/hepta-matrixd",
+          "size": 318323272,
+          "mtime": 1796712084.0650973
+        }
+      ]
+    },
+    {
+      "root": "/home/qian-qi/ha456586/hsup-pairs-yoa21k",
+      "all_retained_files": 28,
+      "binding_count": 5,
+      "complete_five_binding_timeline": true,
+      "program_sizes": [
+        318323272,
+        318323272
+      ],
+      "matrix_copy_last_write_to_manifest_seconds": 8.537789344787598,
+      "manifest_to_first_binding_seconds": 16.20560598373413,
+      "subsequent_binding_intervals_seconds": [
+        7.949809551239014,
+        7.967810869216919,
+        7.967812776565552,
+        8.126810550689697
+      ],
+      "subsequent_binding_interval_median_seconds": 7.967811822891235,
+      "all_recorded_lifecycles": [
+        {
+          "schema_version": 1,
+          "agent_id": "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12",
+          "generation": 0,
+          "lifecycle": "stopped"
+        },
+        {
+          "schema_version": 1,
+          "agent_id": "019153a4-3088-7e03-a56a-9b1964f75dd3",
+          "generation": 0,
+          "lifecycle": "stopped"
+        },
+        {
+          "schema_version": 1,
+          "agent_id": "019153a4-3088-7e03-a56a-9b1964f75dd4",
+          "generation": 0,
+          "lifecycle": "stopped"
+        },
+        {
+          "schema_version": 1,
+          "agent_id": "019153a4-3088-7e03-a56a-9b1964f75dd5",
+          "generation": 0,
+          "lifecycle": "stopped"
+        },
+        {
+          "schema_version": 1,
+          "agent_id": "019153a4-3088-7e03-a56a-9b1964f75dd6",
+          "generation": 0,
+          "lifecycle": "stopped"
+        }
+      ],
+      "all_recorded_release_states": [
+        {
+          "schema_version": 1,
+          "agent_id": "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12",
+          "generation": 0,
+          "current": null,
+          "previous": null
+        },
+        {
+          "schema_version": 1,
+          "agent_id": "019153a4-3088-7e03-a56a-9b1964f75dd3",
+          "generation": 0,
+          "current": null,
+          "previous": null
+        },
+        {
+          "schema_version": 1,
+          "agent_id": "019153a4-3088-7e03-a56a-9b1964f75dd4",
+          "generation": 0,
+          "current": null,
+          "previous": null
+        },
+        {
+          "schema_version": 1,
+          "agent_id": "019153a4-3088-7e03-a56a-9b1964f75dd5",
+          "generation": 0,
+          "current": null,
+          "previous": null
+        },
+        {
+          "schema_version": 1,
+          "agent_id": "019153a4-3088-7e03-a56a-9b1964f75dd6",
+          "generation": 0,
+          "current": null,
+          "previous": null
+        }
+      ],
+      "no_process_leases_in_retained_inventory": false,
+      "binding_rows": [
+        {
+          "path": "fleet/agents/018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12/matrix/binding.json",
+          "size": 313,
+          "mtime": 1796712048.827928
+        },
+        {
+          "path": "fleet/agents/019153a4-3088-7e03-a56a-9b1964f75dd3/matrix/binding.json",
+          "size": 313,
+          "mtime": 1796712056.7777376
+        },
+        {
+          "path": "fleet/agents/019153a4-3088-7e03-a56a-9b1964f75dd4/matrix/binding.json",
+          "size": 313,
+          "mtime": 1796712064.7455485
+        },
+        {
+          "path": "fleet/agents/019153a4-3088-7e03-a56a-9b1964f75dd5/matrix/binding.json",
+          "size": 313,
+          "mtime": 1796712072.7133613
+        },
+        {
+          "path": "fleet/agents/019153a4-3088-7e03-a56a-9b1964f75dd6/matrix/binding.json",
+          "size": 313,
+          "mtime": 1796712080.8401718
+        }
+      ],
+      "manifest_row": {
+        "path": "fleet/releases/paired-process-fixture-v1/release.json",
+        "size": 538,
+        "mtime": 1796712032.622322
+      },
+      "copy_rows": [
+        {
+          "path": "fleet/releases/paired-process-fixture-v1/bin/hepta-agentd",
+          "size": 318323272,
+          "mtime": 1796712023.6245441
+        },
+        {
+          "path": "fleet/releases/paired-process-fixture-v1/bin/hepta-matrixd",
+          "size": 318323272,
+          "mtime": 1796712024.0845327
+        }
+      ]
+    }
+  ],
+  "nextest_effective_timeout_seconds": 60,
+  "original_timeout_unchanged": true,
+  "observed_serial_two_pair_seconds": 49.489,
+  "observed_serial_five_pair_timeout_attempts": 2,
+  "observed_nodebug_five_pair_seconds": 31.692,
+  "observed_cgroup_cpu_quota": 2,
+  "observed_memory_max_bytes": 8589934592,
+  "observed_nice": 15,
+  "nextest_static_mutex_scope": "process-local; it does not serialize distinct nextest test processes",
+  "new_test_executions": 0,
+  "new_diagnostic_processes": 0,
+  "production_code_modified": false,
+  "limitations": [
+    "mtime intervals are retained post-execution observations, not a CPU profiler or dynamic per-function trace",
+    "the 16 full hashes are a pinned-source lower bound for the stated initial path, not a complete full-test dynamic count",
+    "default-debug five-pair has not passed; debug=0 remains a distinct qualification",
+    "Bazel long timeout already present does not change nextest 60s; no timeout change proposed"
+  ]
+}
