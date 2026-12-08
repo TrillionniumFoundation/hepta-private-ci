@@ -56,7 +56,8 @@ impl SqliteConfig {
 fn create_bootstrap_file_at(parent: &File, name: &OsStr) -> std::io::Result<File> {
     let name = CString::new(name.as_bytes())
         .map_err(|error| std::io::Error::new(std::io::ErrorKind::InvalidInput, error))?;
-    let mode: libc::mode_t = 0o600;
+    // Use a C integer for the variadic argument: Darwin's mode_t is u16.
+    let mode: libc::c_uint = 0o600;
     // SAFETY: the retained directory descriptor and NUL-terminated direct-child
     // name are valid. Only a successful, newly owned descriptor is transferred.
     let descriptor = unsafe {
