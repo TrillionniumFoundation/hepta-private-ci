@@ -674,6 +674,114 @@ async fn open_existing_read_only_rejects_a_partial_ledger_without_migrating_it()
     raw.close().await;
 }
 
+#[tokio::test]
+async fn upgrade_preserves_the_last_retained_authbus_time_observation()
+-> Result<(), Box<dyn std::error::Error>> {
+    use sqlx::migrate::Migrate;
+
+    const LEGACY_LAST_MIGRATION: i64 = 12;
+    const RETAINED_OBSERVATION: i64 = 9_000_000_000_000;
+    let temp = TempDir::new()?;
+    let sqlite = sqlite_config(&temp);
+    let path = sqlite.home().join("hepta_evidence_2.sqlite");
+    let legacy = sqlite.open_durable_evidence_pool(&path).await?;
+    {
+        let mut connection = legacy.acquire().await?;
+        let migrator = sqlx::migrate!("./migrations");
+        connection
+            .ensure_migrations_table("_sqlx_migrations")
+            .await?;
+        for migration in migrator
+            .iter()
+            .take_while(|migration| migration.version <= LEGACY_LAST_MIGRATION)
+        {
+            connection.apply("_sqlx_migrations", migration).await?;
+        }
+    }
+    sqlx::query(
+        "INSERT INTO authbus_retired_epochs
+         (issuer_id, key_epoch, retirement_digest, retired_at_ms)
+         VALUES (?, ?, ?, ?)",
+    )
+    .bind("legacy-issuer")
+    .bind(1_u64.to_be_bytes().as_slice())
+    .bind([0x47_u8; 32].as_slice())
+    .bind(RETAINED_OBSERVATION)
+    .execute(&legacy)
+    .await?;
+    legacy.close().await;
+
+    let store = HeptaEvidenceStore::open(&sqlite).await?;
+    assert_eq!(
+        store.authbus_time_floor().await?,
+        crate::AuthBusTimeFloor {
+            wall_time_ms: u64::try_from(RETAINED_OBSERVATION)?,
+            revision: 2,
+        },
+    );
+    store.close().await;
+    Ok(())
+}
+
+#[tokio::test]
+async fn unsupported_authbus_migration_slot_leaves_its_ledger_untouched()
+-> Result<(), Box<dyn std::error::Error>> {
+    for retired_version in [13, 16] {
+        assert_unsupported_authbus_migration_preserves_ledger(retired_version).await?;
+    }
+    Ok(())
+}
+
+async fn assert_unsupported_authbus_migration_preserves_ledger(
+    retired_version: i64,
+) -> Result<(), Box<dyn std::error::Error>> {
+    use sqlx::migrate::Migrate;
+
+    let dir = TempDir::new()?;
+    let sqlite = sqlite_config(&dir);
+    let path = sqlite
+        .home()
+        .join(crate::recovery_frontier::EVIDENCE_DATABASE_LINEAGE);
+    let legacy = sqlite.open_durable_evidence_pool(&path).await?;
+    {
+        let mut connection = legacy.acquire().await?;
+        let migrator = sqlx::migrate!("./migrations");
+        connection
+            .ensure_migrations_table("_sqlx_migrations")
+            .await?;
+        for migration in migrator
+            .iter()
+            .take_while(|migration| migration.version <= 12)
+        {
+            connection.apply("_sqlx_migrations", migration).await?;
+        }
+        let mut experimental = migrator
+            .iter()
+            .find(|migration| migration.description == "authbus time floor")
+            .expect("time floor schema")
+            .clone();
+        experimental.version = retired_version;
+        connection.apply("_sqlx_migrations", &experimental).await?;
+    }
+    let ledger =
+        "SELECT version, description, success, checksum FROM _sqlx_migrations ORDER BY version";
+    let before: Vec<(i64, String, bool, Vec<u8>)> =
+        sqlx::query_as(ledger).fetch_all(&legacy).await?;
+    legacy.close().await;
+
+    let error = match HeptaEvidenceStore::open(&sqlite).await {
+        Ok(_) => panic!("the unsupported experimental migration must not be accepted"),
+        Err(error) => error,
+    };
+    assert!(matches!(error, EvidenceError::Corrupt(_)));
+    let reopened = sqlite.open_read_only_pool(&path).await?;
+    let after: Vec<(i64, String, bool, Vec<u8>)> =
+        sqlx::query_as(ledger).fetch_all(&reopened).await?;
+    assert_eq!(after, before);
+    reopened.close().await;
+    Ok(())
+}
+
 #[test]
 fn lineage_two_preserves_reserved_migration_checksums() {
     let migrator = sqlx::migrate!("./migrations");
