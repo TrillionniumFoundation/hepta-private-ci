@@ -93,6 +93,8 @@ impl<'a> PreparedEventMemoryWorkerV1<'a> {
 
 }
 
+#[path = "event_memory_process_submit.rs"]
+mod submit;
 
 impl Drop for PreparedEventMemoryWorkerV1<'_> {
     fn drop(&mut self) {
@@ -110,3 +112,6 @@ impl Drop for PreparedEventMemoryWorkerV1<'_> {
 }
 
 
+#[cfg(test)]
+#[path = "event_memory_process_tests.rs"]
+mod tests;
