@@ -50,22 +50,42 @@ pub(crate) struct ImportedObservationDatasetOutcomeV1<T> {
     pub(crate) outcome: T,
     pub(crate) provenance_postcheck: ImportResult<()>,
     pub(crate) memory_postcheck: ImportResult<()>,
+    pub(crate) cost: ImportedDatasetScopeCostV1,
+}
+
+#[derive(Debug,serde::Serialize)]
+pub(crate) struct ImportedDatasetScopeCostV1 {
+    pub(crate) full_source_admission_nanos: u128,
+    pub(crate) current_revalidation_calls: u64,
+    pub(crate) current_revalidation_nanos: u128,
+    pub(crate) callback_scope_nanos: u128,
 }
 
 struct Material {
     sources: Vec<ImportedLiveSourceV1>,
     metadata: Vec<Value>,
     observers: Vec<VerifiedLearningEvidenceV1>,
+    trust: Option<(Digest32,u64)>,
+}
+// Only the original locked live source admission constructs this value. SQLite
+// writer exclusion and the host CurrentCut mutex keep bodies/grants immutable.
+// Deterministic byte/receipt/signature work is done once; every later use still
+// reads the actual current trust and opaque evidence validity/revocation gates.
+struct VerifiedDatasetScope {
+    material: Material,
+    evaluator: VerifiedLearningEvidenceV1,
 }
 impl ImportedObservationOwnerV1 {
     fn collect_live(&self, live: &HostCurrentReplaySourceEntryV1<'_>) -> ImportResult<Material> {
         live.check_current()?;
-        let mut result=Material { sources:vec![],metadata:vec![],observers:vec![] };
+        let mut result=Material { sources:vec![],metadata:vec![],observers:vec![],trust:None };
         let mut events=std::collections::BTreeSet::new();
         for evidence in live.sources() {
             let usage=evidence.usage(); let memory=usage.memory();
             if usage.owner_id()!=self.memory.owner_agent_id() || memory.citations.len()!=1 { return Err("original imported Memory owner/citation required".into()); }
             let (envelope,receipt,source)=wire::decode(memory.content.as_bytes())?;
+            let trust=(receipt.trust_distribution_sha256.parse()?,receipt.trust_generation);
+            if result.trust.replace(trust).is_some_and(|previous| previous!=trust) { return Err("imported source trust distributions differ".into()); }
             if !events.insert((source.kind(),source.operation)) { return Err("duplicate external operation cannot create extra Dataset rows".into()); }
             result.observers.push(self.authenticate(&envelope,&receipt,live.current_unix_milliseconds()?.0)?);
             let SharedExperiencePurposeV1::Replay { parameter_scope,artifact_consumer }=usage.purpose() else { return Err("actual Replay grant required".into()); };
@@ -105,17 +125,35 @@ impl ImportedObservationOwnerV1 {
         Ok(ImportedObservationDatasetProposalV1 { snapshot_id,consumer,purpose,uses,payload:result.outcome? })
     }
 
-    fn validate_dataset(&self, live: &HostCurrentReplaySourceEntryV1<'_>, dataset: &ImportedObservationDatasetV1) -> ImportResult<Material> {
+    fn validate_dataset(&self, live: &HostCurrentReplaySourceEntryV1<'_>, dataset: &ImportedObservationDatasetV1) -> ImportResult<VerifiedDatasetScope> {
         let material=self.collect_live(live)?;
         if Self::dataset_payload(&dataset.proposal.snapshot_id,&material)?!=dataset.proposal.payload { return Err("original imported Dataset sources/permissions changed".into()); }
         let now=live.current_unix_milliseconds()?.0;
-        self.learning.try_with_writer(|writer| -> ImportResult<()> {
+        let evaluator=self.learning.try_with_writer(|writer| -> ImportResult<_> {
+            if material.trust!=Some((writer.trust_distribution_digest(),writer.trust_generation())) { return Err("imported source trust changed before Dataset entry".into()); }
             let evaluator=writer.verifier().verify(LearningEvidenceRoleV1::Evaluator,&dataset.evaluator,&dataset.proposal.payload,now)?;
             for observer in &material.observers { verify_signed_independent_roles_v1(observer,&evaluator,now)?; }
+            Ok(evaluator)
+        })??;
+        live.check_current()?;
+        Ok(VerifiedDatasetScope { material,evaluator })
+    }
+
+    fn revalidate_dataset_scope(&self, live: &HostCurrentReplaySourceEntryV1<'_>, verified: &VerifiedDatasetScope) -> ImportResult<()> {
+        let now=live.current_unix_milliseconds()?.0;
+        self.learning.try_with_writer(|writer| -> ImportResult<()> {
+            if verified.material.trust!=Some((writer.trust_distribution_digest(),writer.trust_generation())) {
+                return Err("imported Dataset trust changed during its live scope".into());
+            }
+            verified.evaluator.revalidate_current(writer.verifier(),now)?;
+            for observer in &verified.material.observers {
+                observer.revalidate_current(writer.verifier(),now)?;
+                verify_signed_independent_roles_v1(observer,&verified.evaluator,now)?;
+            }
             Ok(())
         })??;
         live.check_current()?;
-        Ok(material)
+        Ok(())
     }
 
     pub(crate) async fn admit_dataset(&self, proposal: ImportedObservationDatasetProposalV1, evaluator: SignedLearningEvidenceV1,
@@ -138,14 +176,25 @@ impl ImportedObservationOwnerV1 {
         let p=&dataset.proposal;
         let SharedExperiencePurposeV1::Replay { parameter_scope,.. }=&p.purpose else { return Err("actual imported Dataset Replay purpose required".into()); };
         let result=self.memory.with_current_replay_sources_v1(&p.consumer,&p.purpose,&p.uses,budget,|live| -> ImportResult<_> {
-            let material=self.validate_dataset(live,dataset)?;
-            let current=|| self.validate_dataset(live,dataset).map(|_| ());
-            let entry=ImportedObservationDatasetEntryV1 { sources:&material.sources,dataset:dataset.digest(),parameter_scope,current:&current };
+            let admitting=std::time::Instant::now();
+            let verified=self.validate_dataset(live,dataset)?;
+            let full_source_admission_nanos=admitting.elapsed().as_nanos();
+            let checks=std::cell::Cell::new(0_u64); let check_nanos=std::cell::Cell::new(0_u128);
+            let current=|| {
+                let started=std::time::Instant::now();
+                let result=self.revalidate_dataset_scope(live,&verified);
+                checks.set(checks.get()+1); check_nanos.set(check_nanos.get()+started.elapsed().as_nanos());
+                result
+            };
+            let entry=ImportedObservationDatasetEntryV1 { sources:&verified.material.sources,dataset:dataset.digest(),parameter_scope,current:&current };
+            let consuming=std::time::Instant::now();
             entry.check_current()?;
             let outcome=consume(&entry);
-            Ok((outcome,entry.check_current()))
+            let postcheck=entry.check_current();
+            Ok((outcome,postcheck,ImportedDatasetScopeCostV1 { full_source_admission_nanos,current_revalidation_calls:checks.get(),
+                current_revalidation_nanos:check_nanos.get(),callback_scope_nanos:consuming.elapsed().as_nanos() }))
         }).await?;
-        let (outcome,provenance_postcheck)=result.outcome?;
-        Ok(ImportedObservationDatasetOutcomeV1 { outcome,provenance_postcheck,memory_postcheck:result.source_postcheck.map_err(Into::into) })
+        let (outcome,provenance_postcheck,cost)=result.outcome?;
+        Ok(ImportedObservationDatasetOutcomeV1 { outcome,provenance_postcheck,memory_postcheck:result.source_postcheck.map_err(Into::into),cost })
     }
 }

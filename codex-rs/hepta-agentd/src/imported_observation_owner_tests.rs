@@ -76,11 +76,20 @@ async fn actual_six_sources_enter_native_memory_and_independent_imported_dataset
         uses.push(realm.memory.grant_shared_experience(&realm.access,&SharedExperienceGrantV1 { memory_id:receipt.memory.id.memory_id,
             memory_revision:receipt.memory.id.revision,consumer:realm.consumer.clone(),purpose:realm.purpose.clone(),expires_at_unix_seconds:(realm.clock.now_unix_ms()?/1000) as i64+120 },0).await?);
     }
-    let proposal=realm.source.preview_dataset(StableId::new("count-dev-imported-dataset")?,realm.consumer.clone(),realm.purpose.clone(),uses.clone(),budget()).await?;
+    let started=std::time::Instant::now();
+    let proposal=realm.source.preview_dataset(StableId::new("count-dev-imported-dataset")?,realm.consumer.clone(),realm.purpose.clone(),uses.clone(),budget()).await;
+    crate::cell_semantic_process::write_new(&realm.root.join("DATASET-PREVIEW-COST.json"),&serde_json::to_vec(&serde_json::json!({
+        "elapsed_nanos":started.elapsed().as_nanos(),"result":proposal.as_ref().map(|_| "OK").map_err(ToString::to_string),"budget_micros":budget().maximum_elapsed_micros}))?)?;
+    let proposal=proposal?;
     let signed=realm.sign(LearningEvidenceRoleV1::Evaluator,proposal.signing_payload())?;
-    let dataset=realm.source.admit_dataset(proposal,signed,budget()).await?;
+    let started=std::time::Instant::now();
+    let dataset=realm.source.admit_dataset(proposal,signed,budget()).await;
+    crate::cell_semantic_process::write_new(&realm.root.join("DATASET-ADMISSION-COST.json"),&serde_json::to_vec(&serde_json::json!({
+        "elapsed_nanos":started.elapsed().as_nanos(),"result":dataset.as_ref().map(|_| "OK").map_err(ToString::to_string),"budget_micros":budget().maximum_elapsed_micros}))?)?;
+    let dataset=dataset?;
     crate::cell_semantic_process::write_new(&realm.root.join("DATASET.json"),&dataset.original_descriptor()?)?;
     let result=realm.source.with_current_dataset(&dataset,budget(),|entry| entry.initial_count_request(StableId::new("count-native-preview")?,&identity,mode,&order)).await?;
+    crate::cell_semantic_process::write_new(&realm.root.join("LIVE-REQUEST-SCOPE-COST.json"),&serde_json::to_vec(&result.cost)?)?;
     result.provenance_postcheck?; result.memory_postcheck?;
     let request=result.outcome?;
     assert_eq!(request.dataset_digest(),dataset.digest()); assert_eq!(request.parameter_scope(),scope);
