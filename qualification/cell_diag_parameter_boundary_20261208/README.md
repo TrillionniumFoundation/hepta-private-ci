@@ -18,6 +18,7 @@ See [RESULTS.zh-CN.md](RESULTS.zh-CN.md) for results and limitations and [THEORY
 | frozen-source.tar.gz | Complete as-run source, fixtures and model snapshot |
 | cloud-evidence.tar.gz | Untouched cloud output, all raw arrays/journals and original inputs |
 | qa_readback.py / QA.json | Read-only byte/array/journal verification and result |
+| root_review.py / ROOT_READONLY_REVIEW.json | Independent reviewer: closed-form bias and all FD sign journals |
 | FROZEN_BUNDLE.json / COST.json / FORMAT.json | Freeze identity, measured cost and formatter scope |
 | control-evidence.tar.gz | Exact wrapper, plan/execute/collect records, original errors and local QA/format logs |
 | PUBLICATION_MANIFEST.json / CONTENT_SCAN.json | Publication byte roster and bounded credential/URL pattern scan |
@@ -48,3 +49,5 @@ The implementation is one cutover from an ordinary zero-origin trace with identi
 
 This study has no new independent tasks and no claim of continual-learning advantage, improved agent performance or RSI. Full history retention/replay, source/parameter hashing and audit copying have real costs beyond the compact derivative state.
 
+
+The independent root review also verifies every encoder stale-minus-detached bias against the saved teaching signal and alpha, with maximum error 2.7755575615628914e-17. It adds no model calls. Its script resolves archived cloud/originals next to itself; copy it into the fresh review directory before a read-only replay.

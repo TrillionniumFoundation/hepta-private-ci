@@ -1,8 +1,8 @@
 {
   "schema": "hepta.publication-content-pattern-scan.v1",
-  "root_files": 17,
-  "recursive_streams": 564,
-  "expanded_bytes": 976187,
+  "root_files": 19,
+  "recursive_streams": 566,
+  "expanded_bytes": 988220,
   "patterns": {
     "private_key": "-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----",
     "github_token": "(?:gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{30,})",
@@ -20,8 +20,8 @@
     },
     {
       "path": "FORMAT.json",
-      "bytes": 3469,
-      "sha256": "1e6f12b9fcbc6596c2699bfdf1b1e1eeeab2ec36036d5272fa12f6f4752bf177"
+      "bytes": 8132,
+      "sha256": "392717d4ad93b1afddee2ae2a5f8a5691924a610810f545fabf16d1bc61e8bad"
     },
     {
       "path": "FROZEN_BUNDLE.json",
@@ -45,13 +45,18 @@
     },
     {
       "path": "README.md",
-      "bytes": 4169,
-      "sha256": "ee937944a751097912e48862c1b64fd0ae8491512065c0f3964c135b491cc2a7"
+      "bytes": 4605,
+      "sha256": "e599b84d6e42d058af77b22dcab9593b6d8fbf885df3a8749befefda303995ec"
     },
     {
       "path": "RESULTS.zh-CN.md",
-      "bytes": 6531,
-      "sha256": "e69e1df50fd749b64516bc51ba2bd375912125338e76154919caa24bcb336a9f"
+      "bytes": 6955,
+      "sha256": "43f1d01d57cb8b52a872f95fab33f208842cbdbaae11dfd47671bc8c28483f4c"
+    },
+    {
+      "path": "ROOT_READONLY_REVIEW.json",
+      "bytes": 1711,
+      "sha256": "9838065e33465729ebdaf43f658eaf9a2845f6db8d4f0d6529a0e670fcbcf95c"
     },
     {
       "path": "THEORY.zh-CN.md",
@@ -2829,10 +2834,16 @@
       "sha256": "a62f81664d4f39854f0ee0a8570c4bea0a053856b9bf045310806830f6db3b03"
     },
     {
+      "path": "root_review.py",
+      "bytes": 4799,
+      "sha256": "9cd3c4e0a35fbe0e77b1381225663e53bae66e7aae24a28fa59e9187438457f3"
+    },
+    {
       "path": "version_boundary.py",
       "bytes": 6991,
       "sha256": "e3dc1c65c1a49902fe863d893320c866f92c968f994e7205acaf5da96884140a"
     }
   ],
-  "scope": "Read-only bounded heuristic credential and signed-URL pattern scan of all publication files and every tar/NPZ/zip member; not a proof of absence. This scan record and the subsequently generated publication manifest are excluded to avoid self-reference."
+  "scope": "Read-only bounded heuristic credential and signed-URL pattern scan of all publication files and every tar/NPZ/zip member; not a proof of absence. This scan record and the subsequently generated publication manifest are excluded to avoid self-reference.",
+  "revision": "Independent root review added; frozen science and original cloud/control archives unchanged."
 }

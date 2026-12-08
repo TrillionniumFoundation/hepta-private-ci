@@ -7,9 +7,9 @@
   "scope": "One frozen campaign; 3 synthetic cases; 2 actual source fit steps; no production integration; no new independent tasks",
   "files": {
     "CONTENT_SCAN.json": {
-      "bytes": 121709,
-      "sha256": "7697da7b1a0de2acf0f392f8e06430615019e21d0cbda153cf27ba2a591c240a",
-      "git_blob": "b4aaeb10f214db25ecfd74f9d56280cc69192a64"
+      "bytes": 122128,
+      "sha256": "d3040f183d47f4050674455bd1922f346c6631bbde3902abf73e7e887d38b404",
+      "git_blob": "e9d8b5a0614d5d7642c536472da17119bd4893cc"
     },
     "COST.json": {
       "bytes": 2716,
@@ -17,9 +17,9 @@
       "git_blob": "8b1166fb1c8792fab07bda18a9f5931e9bcf1bbb"
     },
     "FORMAT.json": {
-      "bytes": 3469,
-      "sha256": "1e6f12b9fcbc6596c2699bfdf1b1e1eeeab2ec36036d5272fa12f6f4752bf177",
-      "git_blob": "eea3328cc4ede6ac6652063f1dfb3b07455fe1ec"
+      "bytes": 8132,
+      "sha256": "392717d4ad93b1afddee2ae2a5f8a5691924a610810f545fabf16d1bc61e8bad",
+      "git_blob": "0a8c9c741f74728145ad693f4027242b8ef82aff"
     },
     "FROZEN_BUNDLE.json": {
       "bytes": 476,
@@ -42,14 +42,19 @@
       "git_blob": "a09f834c34f720552000eff747ac3a6f39a5d12b"
     },
     "README.md": {
-      "bytes": 4169,
-      "sha256": "ee937944a751097912e48862c1b64fd0ae8491512065c0f3964c135b491cc2a7",
-      "git_blob": "403bf591e04c42bc20538d624d9dba206a0724d5"
+      "bytes": 4605,
+      "sha256": "e599b84d6e42d058af77b22dcab9593b6d8fbf885df3a8749befefda303995ec",
+      "git_blob": "f225a74c9d1ffcd951f423fd22f0bf9b95198eb6"
     },
     "RESULTS.zh-CN.md": {
-      "bytes": 6531,
-      "sha256": "e69e1df50fd749b64516bc51ba2bd375912125338e76154919caa24bcb336a9f",
-      "git_blob": "826dee80343e84c637ac82e56fccac4473a86992"
+      "bytes": 6955,
+      "sha256": "43f1d01d57cb8b52a872f95fab33f208842cbdbaae11dfd47671bc8c28483f4c",
+      "git_blob": "61bf3d34dcc804130cd08b7e12a9ecf7e4778c55"
+    },
+    "ROOT_READONLY_REVIEW.json": {
+      "bytes": 1711,
+      "sha256": "9838065e33465729ebdaf43f658eaf9a2845f6db8d4f0d6529a0e670fcbcf95c",
+      "git_blob": "184aa7dcc3a0c0b84a3b048c59a69a20cbff679b"
     },
     "THEORY.zh-CN.md": {
       "bytes": 9465,
@@ -91,11 +96,17 @@
       "sha256": "a62f81664d4f39854f0ee0a8570c4bea0a053856b9bf045310806830f6db3b03",
       "git_blob": "d712610516577515c6f46879b921a8c4c7a4c04d"
     },
+    "root_review.py": {
+      "bytes": 4799,
+      "sha256": "9cd3c4e0a35fbe0e77b1381225663e53bae66e7aae24a28fa59e9187438457f3",
+      "git_blob": "df1c8806e6495cef1166c3a2391ef153e9e8dded"
+    },
     "version_boundary.py": {
       "bytes": 6991,
       "sha256": "e3dc1c65c1a49902fe863d893320c866f92c968f994e7205acaf5da96884140a",
       "git_blob": "37612981f0422b2ce3383d3b35aea1f6bb69b775"
     }
   },
-  "exclusion": "This manifest excludes itself. All nested frozen/cloud/control originals are preserved byte-for-byte."
+  "exclusion": "This manifest excludes itself. All nested frozen/cloud/control originals are preserved byte-for-byte.",
+  "independent_review": "Root readback and closed-form bias review; zero additional model calls. Original source/PLAN/campaign archives unchanged."
 }

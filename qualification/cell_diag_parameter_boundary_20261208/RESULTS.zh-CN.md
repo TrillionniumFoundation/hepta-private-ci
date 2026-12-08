@@ -73,3 +73,7 @@ readout-only 正控中，重绑定与完整 replay 的 h/E 逐字相同，所有
 
 下一步应在明确目标和真实预算下比较 replay 与 truncation 的持续任务收益，并先补 owner 的版本/历史/待教 ticket 生命周期。不能将本次等价性证明当作新学习优势，也不应强制所有有用记忆回路收缩。
 
+
+## 根线程独立原件复核
+
+另保留 root_review.py 与 ROOT_READONLY_REVIEW.json：独立核验15源/79输出，重建180对/360次FD符号求值，逐个encoder坐标复核 stale−detach=teacher·alpha·oldE（最坏误差2.7755575615628914e−17），并用闭式独立核对解析的3/8、11/16、1/2、3/4及真实head教学系数。新增模型调用为0；这是对原件的复核，不是第二次campaign。
