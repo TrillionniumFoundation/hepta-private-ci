@@ -302,6 +302,12 @@ pub enum ProductTimingEvidenceV1<'a> {
         timing: &'a LongitudinalTimeEvidenceV1,
         minimum_window_micros: u64,
     },
+    /// Original credentials/signatures use milliseconds; observed collection
+    /// windows use microseconds. Requires the separately signed V4 payload.
+    SystemLongitudinalUnixMilliseconds {
+        timing: &'a LongitudinalTimeEvidenceV1,
+        minimum_window_micros: u64,
+    },
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -528,6 +534,12 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
                     now,
                 )?
             }
+            ProductTimingEvidenceV1::SystemLongitudinalUnixMilliseconds {
+                timing, minimum_window_micros,
+            } => crate::longitudinal_time_ms::decide_with_signed_longitudinal_evidence_v4_unix_millis(
+                bundle, roles, evidence, timing, minimum_window_micros, verifier,
+                crate::UnixMillisecondsV1(now),
+            )?,
         };
         let publication_digest = sink.persist(temporal.execution_digest, &decision)?;
         if publication_digest.is_zero() {

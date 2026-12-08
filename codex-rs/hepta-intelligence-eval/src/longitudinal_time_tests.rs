@@ -1,4 +1,6 @@
 //! Virtual-clock admission tests, not observed future-calendar results.
+#[path = "longitudinal_time_ms_tests.rs"]
+mod milliseconds;
 use super::digest;
 use super::*;
 use crate::*;

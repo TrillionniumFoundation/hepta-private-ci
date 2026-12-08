@@ -164,6 +164,24 @@ pub(crate) fn validate_observed_windows(
     minimum_window_micros: u64,
     now: u64,
 ) -> Result<(), SignedEvaluationError> {
+    validate_observed_windows_with_times(
+        bundle,
+        timing,
+        frozen_signature_time,
+        timing.observer.issued_at,
+        minimum_window_micros,
+        now,
+    )
+}
+
+pub(crate) fn validate_observed_windows_with_times(
+    bundle: &IndependentEvaluationBundleV1,
+    timing: &LongitudinalTimeEvidenceV1,
+    frozen_signature_time: u64,
+    observer_issued_time: u64,
+    minimum_window_micros: u64,
+    now: u64,
+) -> Result<(), SignedEvaluationError> {
     // Bounds also apply when this validation is invoked in isolation.
     future_window_signing_payload_v1(bundle, timing, minimum_window_micros)?;
     if timing.frozen_unix_micros == 0 || timing.frozen_unix_micros != frozen_signature_time {
@@ -188,7 +206,7 @@ pub(crate) fn validate_observed_windows(
                 .ends_unix_micros
                 .checked_sub(window.starts_unix_micros)
                 .is_none_or(|duration| duration < minimum_window_micros)
-            || window.ends_unix_micros > timing.observer.issued_at
+            || window.ends_unix_micros > observer_issued_time
             || window.ends_unix_micros > now
         {
             return Err(SignedEvaluationError::Timing("window_not_observed"));

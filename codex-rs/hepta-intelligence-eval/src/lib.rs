@@ -391,11 +391,13 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 mod tests;
 
 mod longitudinal_time;
+mod longitudinal_time_ms;
 pub use longitudinal_time::LongitudinalTimeEvidenceV1;
 pub use longitudinal_time::ObservedFutureWindowV1;
 pub(crate) use longitudinal_time::decide_with_signed_longitudinal_evidence_v3;
 pub use longitudinal_time::future_window_signing_payload_v1;
 pub use longitudinal_time::longitudinal_evaluation_signing_payload_v3;
+pub use longitudinal_time_ms::longitudinal_evaluation_signing_payload_v4_unix_millis;
 
 #[cfg(test)]
 #[path = "signed_qualification_e2e_tests.rs"]
