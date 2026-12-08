@@ -1,0 +1,2838 @@
+{
+  "schema": "hepta.publication-content-pattern-scan.v1",
+  "root_files": 17,
+  "recursive_streams": 564,
+  "expanded_bytes": 976187,
+  "patterns": {
+    "private_key": "-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----",
+    "github_token": "(?:gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{30,})",
+    "aws_access_key": "(?:AKIA|ASIA)[A-Z0-9]{16}",
+    "authorization_bearer": "(?i)authorization[\"\\x27 ]*[:=][\"\\x27 ]*bearer\\s+[A-Za-z0-9._~-]{15,}",
+    "signed_url": "(?i)https?://[^\\s\"\\x27<>]+[?&](?:x-amz-signature|x-goog-signature|sig|access_token|auth_token)=[^\\s\"\\x27<>]+",
+    "credential_assignment": "(?i)(?:api_key|secret_access_key|refresh_token|client_secret)[\"\\x27 ]*[:=][\"\\x27 ]+[A-Za-z0-9_./+=-]{16,}"
+  },
+  "matches": [],
+  "streams": [
+    {
+      "path": "COST.json",
+      "bytes": 2716,
+      "sha256": "ed4bf838111159fc6359b04993aa030f1b6a558fa6a43c45e94293c426fc3033"
+    },
+    {
+      "path": "FORMAT.json",
+      "bytes": 3469,
+      "sha256": "1e6f12b9fcbc6596c2699bfdf1b1e1eeeab2ec36036d5272fa12f6f4752bf177"
+    },
+    {
+      "path": "FROZEN_BUNDLE.json",
+      "bytes": 476,
+      "sha256": "dffe959739a379cb83dcb22f3590bfd7055568b4fc310df47cb9b85037346aa2"
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 8181,
+      "sha256": "67252bdf742c194c12039b0dd3dabfbff8ae33ddedaa902a304c365b02619e7d"
+    },
+    {
+      "path": "PRE_EXECUTION_SOURCE_MANIFEST.json",
+      "bytes": 2425,
+      "sha256": "0a4a6a74bf47e4672c7033772d1e184e2c6e5923d0e7d076c9a43f9dddc037e6"
+    },
+    {
+      "path": "QA.json",
+      "bytes": 1703,
+      "sha256": "f18f497ef5a79e99028d3e56ff92ae093b6e874119aa2a04b10e2d5d37ff6182"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4169,
+      "sha256": "ee937944a751097912e48862c1b64fd0ae8491512065c0f3964c135b491cc2a7"
+    },
+    {
+      "path": "RESULTS.zh-CN.md",
+      "bytes": 6531,
+      "sha256": "e69e1df50fd749b64516bc51ba2bd375912125338e76154919caa24bcb336a9f"
+    },
+    {
+      "path": "THEORY.zh-CN.md",
+      "bytes": 9465,
+      "sha256": "e897a50d4476f0a0655b44b3507d276b5df63b924aebc1a134ddfa60d320ff67"
+    },
+    {
+      "path": "UPSTREAM_INPUTS.json",
+      "bytes": 803,
+      "sha256": "1c89f3a742ed565c22df246dd3088f41e683ac1d1cf92fd447d5feac8f04a113"
+    },
+    {
+      "path": "cloud-evidence.tar.gz",
+      "bytes": 95855,
+      "sha256": "97471bd6668744b20047de2fdcd3cdbdb5d0439a9fd2cf837f31dc3e1493134f"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/bootstrap.json",
+      "bytes": 2009,
+      "sha256": "8d15611f7cac5d5a73f2408f696d11535017c34d5f3c8cd9a7efc6f021614b46"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/experiment.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/experiment.stdout",
+      "bytes": 2394,
+      "sha256": "0f11d96fe4292ee85b5cd23f35d12e46e5d42b920428cba63674f5079e203760"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz",
+      "bytes": 25875,
+      "sha256": "bfc1c08fa03c8f112683630fbcb661e89208860794981fcfb2eaacf5fac0f11a"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/PLAN.json",
+      "bytes": 8181,
+      "sha256": "67252bdf742c194c12039b0dd3dabfbff8ae33ddedaa902a304c365b02619e7d"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/PRE_EXECUTION_SOURCE_MANIFEST.json",
+      "bytes": 2425,
+      "sha256": "0a4a6a74bf47e4672c7033772d1e184e2c6e5923d0e7d076c9a43f9dddc037e6"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/THEORY.zh-CN.md",
+      "bytes": 9465,
+      "sha256": "e897a50d4476f0a0655b44b3507d276b5df63b924aebc1a134ddfa60d320ff67"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/UPSTREAM_INPUTS.json",
+      "bytes": 803,
+      "sha256": "1c89f3a742ed565c22df246dd3088f41e683ac1d1cf92fd447d5feac8f04a113"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/diag_trace.py",
+      "bytes": 13395,
+      "sha256": "7c3953512840828e7e8888ffda9b090838b691a81ffb7928a36720ec71b5a734"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/experiment.py",
+      "bytes": 19441,
+      "sha256": "5abc67f2e51cf8b54c396e29357e1101a168f391277add1241ee5b9ecf2bc3d2"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/actual_full_fit/parameters.json",
+      "bytes": 1055,
+      "sha256": "58bbfe8fd1e4980a7f48d9a98f5db38dd538752bd38f82218d587864b901fd44"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/actual_full_fit/parameters.npz",
+      "bytes": 1302,
+      "sha256": "31a6af3268794f62c737af4b7ddf61846017a47d5a876b75297168eaa3b93bf2"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/actual_full_fit/parameters.npz!/Wx.npy",
+      "bytes": 136,
+      "sha256": "cde37045cac09dffa4efd54ea7242011ea9bbc1388af5a6f4266a71f52e23ec7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/actual_full_fit/parameters.npz!/bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/actual_full_fit/parameters.npz!/decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/actual_full_fit/parameters.npz!/Wh.npy",
+      "bytes": 144,
+      "sha256": "2d23499d5c3ba6ed2ecc693c096c937571a4cd80b693436dc8661d9e06b9381d"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/actual_full_fit/parameters.npz!/bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/actual_full_fit/parameters.npz!/Wy.npy",
+      "bytes": 144,
+      "sha256": "4c77364d6a5d6e3ca2cf553878ca56f40ca66d78f1076d6cf5f8f63f4533689d"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/actual_full_fit/parameters.npz!/by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/actual_readout_only_fit/parameters.json",
+      "bytes": 1055,
+      "sha256": "1478fe9d216ea5116613535c93a6e13dfeb65f2276e2561b8ac50579ce3d2113"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/actual_readout_only_fit/parameters.npz",
+      "bytes": 1298,
+      "sha256": "d217e5e68771c3175defbe41eb68c6b61c5e34742a3923ce1d37c87e76f0995b"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/actual_readout_only_fit/parameters.npz!/Wx.npy",
+      "bytes": 136,
+      "sha256": "cde37045cac09dffa4efd54ea7242011ea9bbc1388af5a6f4266a71f52e23ec7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/actual_readout_only_fit/parameters.npz!/bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/actual_readout_only_fit/parameters.npz!/decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/actual_readout_only_fit/parameters.npz!/Wh.npy",
+      "bytes": 144,
+      "sha256": "8715558a765cefee32f7de88f3c2a4a9874705d156cb3324c8dc76c81b0b01f7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/actual_readout_only_fit/parameters.npz!/bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/actual_readout_only_fit/parameters.npz!/Wy.npy",
+      "bytes": 144,
+      "sha256": "4c77364d6a5d6e3ca2cf553878ca56f40ca66d78f1076d6cf5f8f63f4533689d"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/actual_readout_only_fit/parameters.npz!/by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/analytic_kernel_switch/parameters.json",
+      "bytes": 1055,
+      "sha256": "58bbfe8fd1e4980a7f48d9a98f5db38dd538752bd38f82218d587864b901fd44"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/analytic_kernel_switch/parameters.npz",
+      "bytes": 1302,
+      "sha256": "31a6af3268794f62c737af4b7ddf61846017a47d5a876b75297168eaa3b93bf2"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/analytic_kernel_switch/parameters.npz!/Wx.npy",
+      "bytes": 136,
+      "sha256": "cde37045cac09dffa4efd54ea7242011ea9bbc1388af5a6f4266a71f52e23ec7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/analytic_kernel_switch/parameters.npz!/bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/analytic_kernel_switch/parameters.npz!/decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/analytic_kernel_switch/parameters.npz!/Wh.npy",
+      "bytes": 144,
+      "sha256": "2d23499d5c3ba6ed2ecc693c096c937571a4cd80b693436dc8661d9e06b9381d"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/analytic_kernel_switch/parameters.npz!/bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/analytic_kernel_switch/parameters.npz!/Wy.npy",
+      "bytes": 144,
+      "sha256": "4c77364d6a5d6e3ca2cf553878ca56f40ca66d78f1076d6cf5f8f63f4533689d"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/analytic_kernel_switch/parameters.npz!/by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/inputs.npz",
+      "bytes": 789,
+      "sha256": "0118b5815c251b244df849835ac384e4be6610ee8f7914eea54783911a4e7a70"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/inputs.npz!/history.npy",
+      "bytes": 144,
+      "sha256": "46e04f52768cd61adceac936567e34887755721ea1736fbab1f4b4061f29bdb5"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/inputs.npz!/action.npy",
+      "bytes": 136,
+      "sha256": "2cabcb9773848419128d4465abee37919bc98536ae2a4bf90135f88a885cc8a1"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/inputs.npz!/allowed.npy",
+      "bytes": 130,
+      "sha256": "0b4891e3ac530711241d972a2b8d57fc63ad9b1d7f3b201b51243979bd0d8b8c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/fixtures/inputs.npz!/weights.npy",
+      "bytes": 136,
+      "sha256": "23dd9625d24644656662ca7303243396e67b51e057569add945ffb4505059573"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/vendor/hepta_pred1/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/vendor/hepta_pred1/models.py",
+      "bytes": 14845,
+      "sha256": "bbf3ead13ed5eb96cafa64be1a71bf253881ab4497d7133417f5fc4bb4b33a2b"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/frozen-source.tar.gz!/version_boundary.py",
+      "bytes": 6991,
+      "sha256": "e3dc1c65c1a49902fe863d893320c866f92c968f994e7205acaf5da96884140a"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/PLAN.json",
+      "bytes": 8181,
+      "sha256": "67252bdf742c194c12039b0dd3dabfbff8ae33ddedaa902a304c365b02619e7d"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/PRE_EXECUTION_SOURCE_MANIFEST.json",
+      "bytes": 2425,
+      "sha256": "0a4a6a74bf47e4672c7033772d1e184e2c6e5923d0e7d076c9a43f9dddc037e6"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/THEORY.zh-CN.md",
+      "bytes": 9465,
+      "sha256": "e897a50d4476f0a0655b44b3507d276b5df63b924aebc1a134ddfa60d320ff67"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/UPSTREAM_INPUTS.json",
+      "bytes": 803,
+      "sha256": "1c89f3a742ed565c22df246dd3088f41e683ac1d1cf92fd447d5feac8f04a113"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/diag_trace.py",
+      "bytes": 13395,
+      "sha256": "7c3953512840828e7e8888ffda9b090838b691a81ffb7928a36720ec71b5a734"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/experiment.py",
+      "bytes": 19441,
+      "sha256": "5abc67f2e51cf8b54c396e29357e1101a168f391277add1241ee5b9ecf2bc3d2"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/actual_full_fit/parameters.json",
+      "bytes": 1055,
+      "sha256": "58bbfe8fd1e4980a7f48d9a98f5db38dd538752bd38f82218d587864b901fd44"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/actual_full_fit/parameters.npz",
+      "bytes": 1302,
+      "sha256": "31a6af3268794f62c737af4b7ddf61846017a47d5a876b75297168eaa3b93bf2"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/actual_full_fit/parameters.npz!/Wx.npy",
+      "bytes": 136,
+      "sha256": "cde37045cac09dffa4efd54ea7242011ea9bbc1388af5a6f4266a71f52e23ec7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/actual_full_fit/parameters.npz!/bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/actual_full_fit/parameters.npz!/decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/actual_full_fit/parameters.npz!/Wh.npy",
+      "bytes": 144,
+      "sha256": "2d23499d5c3ba6ed2ecc693c096c937571a4cd80b693436dc8661d9e06b9381d"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/actual_full_fit/parameters.npz!/bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/actual_full_fit/parameters.npz!/Wy.npy",
+      "bytes": 144,
+      "sha256": "4c77364d6a5d6e3ca2cf553878ca56f40ca66d78f1076d6cf5f8f63f4533689d"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/actual_full_fit/parameters.npz!/by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/actual_readout_only_fit/parameters.json",
+      "bytes": 1055,
+      "sha256": "1478fe9d216ea5116613535c93a6e13dfeb65f2276e2561b8ac50579ce3d2113"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/actual_readout_only_fit/parameters.npz",
+      "bytes": 1298,
+      "sha256": "d217e5e68771c3175defbe41eb68c6b61c5e34742a3923ce1d37c87e76f0995b"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/actual_readout_only_fit/parameters.npz!/Wx.npy",
+      "bytes": 136,
+      "sha256": "cde37045cac09dffa4efd54ea7242011ea9bbc1388af5a6f4266a71f52e23ec7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/actual_readout_only_fit/parameters.npz!/bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/actual_readout_only_fit/parameters.npz!/decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/actual_readout_only_fit/parameters.npz!/Wh.npy",
+      "bytes": 144,
+      "sha256": "8715558a765cefee32f7de88f3c2a4a9874705d156cb3324c8dc76c81b0b01f7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/actual_readout_only_fit/parameters.npz!/bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/actual_readout_only_fit/parameters.npz!/Wy.npy",
+      "bytes": 144,
+      "sha256": "4c77364d6a5d6e3ca2cf553878ca56f40ca66d78f1076d6cf5f8f63f4533689d"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/actual_readout_only_fit/parameters.npz!/by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/analytic_kernel_switch/parameters.json",
+      "bytes": 1055,
+      "sha256": "58bbfe8fd1e4980a7f48d9a98f5db38dd538752bd38f82218d587864b901fd44"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/analytic_kernel_switch/parameters.npz",
+      "bytes": 1302,
+      "sha256": "31a6af3268794f62c737af4b7ddf61846017a47d5a876b75297168eaa3b93bf2"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/analytic_kernel_switch/parameters.npz!/Wx.npy",
+      "bytes": 136,
+      "sha256": "cde37045cac09dffa4efd54ea7242011ea9bbc1388af5a6f4266a71f52e23ec7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/analytic_kernel_switch/parameters.npz!/bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/analytic_kernel_switch/parameters.npz!/decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/analytic_kernel_switch/parameters.npz!/Wh.npy",
+      "bytes": 144,
+      "sha256": "2d23499d5c3ba6ed2ecc693c096c937571a4cd80b693436dc8661d9e06b9381d"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/analytic_kernel_switch/parameters.npz!/bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/analytic_kernel_switch/parameters.npz!/Wy.npy",
+      "bytes": 144,
+      "sha256": "4c77364d6a5d6e3ca2cf553878ca56f40ca66d78f1076d6cf5f8f63f4533689d"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/analytic_kernel_switch/parameters.npz!/by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/inputs.npz",
+      "bytes": 789,
+      "sha256": "0118b5815c251b244df849835ac384e4be6610ee8f7914eea54783911a4e7a70"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/inputs.npz!/history.npy",
+      "bytes": 144,
+      "sha256": "46e04f52768cd61adceac936567e34887755721ea1736fbab1f4b4061f29bdb5"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/inputs.npz!/action.npy",
+      "bytes": 136,
+      "sha256": "2cabcb9773848419128d4465abee37919bc98536ae2a4bf90135f88a885cc8a1"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/inputs.npz!/allowed.npy",
+      "bytes": 130,
+      "sha256": "0b4891e3ac530711241d972a2b8d57fc63ad9b1d7f3b201b51243979bd0d8b8c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/fixtures/inputs.npz!/weights.npy",
+      "bytes": 136,
+      "sha256": "23dd9625d24644656662ca7303243396e67b51e057569add945ffb4505059573"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/ARTIFACT_MANIFEST.json",
+      "bytes": 11992,
+      "sha256": "7d7f8da49df1f5affc35fa1130dd0fa67a4e4083b9cd8a29d35268000415c207"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/actual_update.json",
+      "bytes": 498,
+      "sha256": "5827b319f7625030ce3a71001cd3b9ecaa71ef82f98352d924a3c26570a15e3d"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/coordinates.json",
+      "bytes": 441,
+      "sha256": "78018bda23ee193fb9f552a5603b3f2fc1d6cea23ca924fcbda52d95fb490ffd"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/detach-fd-grid00.npz",
+      "bytes": 276,
+      "sha256": "a2f85841fc5e723d664bd075e3a6c167edf82e01507b9bf2c1d3bdade0060d13"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/detach-fd-grid00.npz!/derivatives.npy",
+      "bytes": 208,
+      "sha256": "23aed79944b230fb4e0ba05f7232e37eb2e577fe33b794f933da23c7f1baa56a"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/detach-fd-grid01.npz",
+      "bytes": 275,
+      "sha256": "59da560f56a44aba7b584043181a9784ba74ce5d2385a079ad2839781b0408f9"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/detach-fd-grid01.npz!/derivatives.npy",
+      "bytes": 208,
+      "sha256": "d6f7587373357a134f44137fda410c5b42767bd70334e91b7c304902c12c7877"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/detach-fd-grid02.npz",
+      "bytes": 274,
+      "sha256": "95f6ba86db12b515c8fc73178546f5bd3bc3e309d34629e910574a67a29251f4"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/detach-fd-grid02.npz!/derivatives.npy",
+      "bytes": 208,
+      "sha256": "08ece908d6e3cb13afbbc7cfe4071d83578bd1972f036653a89c32bc1d3aedb5"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/detach.proposal",
+      "bytes": 5642,
+      "sha256": "afe1b7ccd08f3cfd27c3504c11dad7b3ab79daa9875214835ad95c5ab458a839"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/detach_initial.snapshot",
+      "bytes": 3944,
+      "sha256": "9cbcec1b674d40e6e192628002fbfc1441bc5ce3cbab40a5079b815aaed15358"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/detach_terminal.snapshot",
+      "bytes": 3944,
+      "sha256": "35c0b10854216c796c3a1cca2c4251549d14c73e6653bd4df3a76994e3fd10ba"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/diagnostics.npz",
+      "bytes": 4307,
+      "sha256": "3eb0da73fb508b42ac5b5a29e30967923845b92c532ddba48b7c6582fd4b9310"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/diagnostics.npz!/bptt.npy",
+      "bytes": 208,
+      "sha256": "ee80e131e1931534d1a5e3d17ad1f5def5a8ca2d894faffbc13d2f199dde526a"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/diagnostics.npz!/stale_invalid.npy",
+      "bytes": 208,
+      "sha256": "09e05ccf0dae0f03d08c87a5adc6ecc1ee841210e56f26ef6a958951f912ead5"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/diagnostics.npz!/old_h.npy",
+      "bytes": 136,
+      "sha256": "ca38301dc419c1c3bfeab76137700c0074b96632cfdafc05123db6137eba2cd5"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/diagnostics.npz!/old_e.npy",
+      "bytes": 152,
+      "sha256": "5b4756808d39d68e56725801eaa5a9694b451a4da3ec39f333c82c752dc5fce0"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/diagnostics.npz!/h.npy",
+      "bytes": 136,
+      "sha256": "5bdc5df969dc2e1148168ace86cf6dd29b15c1c9832c0114146d9274d751cec5"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/diagnostics.npz!/e.npy",
+      "bytes": 152,
+      "sha256": "5bc63d5f430109993f10cd0af57de2ea161a86ee69ad7609d633b2386c3f8009"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/diagnostics.npz!/teacher.npy",
+      "bytes": 136,
+      "sha256": "941ddbaee1d955f6dfde36c02becdfe612887b0a2d316e69dff33413a77ee96a"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/diagnostics.npz!/alpha.npy",
+      "bytes": 136,
+      "sha256": "bfedc36e9387b7d6ca7f70c5db4241e2dd288add7580355aa5f674324440df25"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/diagnostics.npz!/expected_encoder_bias.npy",
+      "bytes": 152,
+      "sha256": "fd063314f0e4b0d8ff3ea5d30992f1e4cc470dc5e363f91cde09304d7194a2a5"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/diagnostics.npz!/replay_gradient.npy",
+      "bytes": 208,
+      "sha256": "f749262ad6a972b1d28ae60a1397185fabe4d669de223a3ae9f9d29105704fe7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/diagnostics.npz!/detach_gradient.npy",
+      "bytes": 208,
+      "sha256": "ab6f4514c795ae3c61317197441fcd1238ef26d8e2dc4535a7f37c86e52d069b"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/diagnostics.npz!/replay_fd.npy",
+      "bytes": 368,
+      "sha256": "fd8114b5194c499527a292acecc0a1f58baac1067ba35d0734addd8761ebdf3a"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/diagnostics.npz!/detach_fd.npy",
+      "bytes": 368,
+      "sha256": "61a8bc6f1822f99b85002dc71a26c4f6175f5f8bfc74bdebaf4713a4bfe59fa0"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/diagnostics.npz!/replay_h.npy",
+      "bytes": 136,
+      "sha256": "80982eab25abf97c0056b857c19eb125cd4bd5165604b37a6185703cc82851b0"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/diagnostics.npz!/replay_e.npy",
+      "bytes": 152,
+      "sha256": "4de1a3a8065a3bd3c3a9692997a6c263060197ed0958f5bcf017dea88ef55263"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/diagnostics.npz!/replay_loss.npy",
+      "bytes": 136,
+      "sha256": "95b56ae7d87de5a8bbd4d2419366ebd4043183a46d4e93a0576f9a26870a08a2"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/diagnostics.npz!/detach_h.npy",
+      "bytes": 136,
+      "sha256": "5bdc5df969dc2e1148168ace86cf6dd29b15c1c9832c0114146d9274d751cec5"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/diagnostics.npz!/detach_e.npy",
+      "bytes": 152,
+      "sha256": "b3989b981fc89910de3d7a97adc2c924c3b77ccc4620023e43d1c26ab899619e"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/diagnostics.npz!/detach_loss.npy",
+      "bytes": 136,
+      "sha256": "ae47a01947d3fe3cc0965fa054d90601abf59edcb518272baa1df9a9b2195c8f"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/fd-events.jsonl",
+      "bytes": 22422,
+      "sha256": "c039acd195eb93257b05ec7497cb1b1a032a226c0c81f71e503a1660402f24fe"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/old_checkpoint.npz",
+      "bytes": 3916,
+      "sha256": "229ca303d7c483e379b7a375d5c1f70d56d6a2b273f792f1d814d796630bab27"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/old_checkpoint.npz!/p_Wx.npy",
+      "bytes": 136,
+      "sha256": "cde37045cac09dffa4efd54ea7242011ea9bbc1388af5a6f4266a71f52e23ec7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/old_checkpoint.npz!/p_bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/old_checkpoint.npz!/p_decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/old_checkpoint.npz!/p_Wh.npy",
+      "bytes": 144,
+      "sha256": "2d23499d5c3ba6ed2ecc693c096c937571a4cd80b693436dc8661d9e06b9381d"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/old_checkpoint.npz!/p_bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/old_checkpoint.npz!/p_Wy.npy",
+      "bytes": 144,
+      "sha256": "4c77364d6a5d6e3ca2cf553878ca56f40ca66d78f1076d6cf5f8f63f4533689d"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/old_checkpoint.npz!/p_by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/old_checkpoint.npz!/m_Wx.npy",
+      "bytes": 136,
+      "sha256": "2cabcb9773848419128d4465abee37919bc98536ae2a4bf90135f88a885cc8a1"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/old_checkpoint.npz!/m_bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/old_checkpoint.npz!/m_decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/old_checkpoint.npz!/m_Wh.npy",
+      "bytes": 144,
+      "sha256": "8715558a765cefee32f7de88f3c2a4a9874705d156cb3324c8dc76c81b0b01f7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/old_checkpoint.npz!/m_bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/old_checkpoint.npz!/m_Wy.npy",
+      "bytes": 144,
+      "sha256": "41ec83527689de534587bfaeb08dcd8fc9006051e9bd829bc7d8b19b1fbc39de"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/old_checkpoint.npz!/m_by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/old_checkpoint.npz!/v_Wx.npy",
+      "bytes": 136,
+      "sha256": "2cabcb9773848419128d4465abee37919bc98536ae2a4bf90135f88a885cc8a1"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/old_checkpoint.npz!/v_bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/old_checkpoint.npz!/v_decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/old_checkpoint.npz!/v_Wh.npy",
+      "bytes": 144,
+      "sha256": "8715558a765cefee32f7de88f3c2a4a9874705d156cb3324c8dc76c81b0b01f7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/old_checkpoint.npz!/v_bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/old_checkpoint.npz!/v_Wy.npy",
+      "bytes": 144,
+      "sha256": "41ec83527689de534587bfaeb08dcd8fc9006051e9bd829bc7d8b19b1fbc39de"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/old_checkpoint.npz!/v_by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/origin.snapshot",
+      "bytes": 678,
+      "sha256": "f6c9c71f84fd974865871c33d74315f80c9be76d753d93c459f90be3e6b68e09"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/replay-fd-grid00.npz",
+      "bytes": 276,
+      "sha256": "d96c407087b9d91726d509c56d90b4af87ac5126ad5fe5b9f8bbe5059a3f0e7b"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/replay-fd-grid00.npz!/derivatives.npy",
+      "bytes": 208,
+      "sha256": "1002318c77c2acd0c9ff45530a4ebc33c968bc232f8014e92404efea7cf118cf"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/replay-fd-grid01.npz",
+      "bytes": 276,
+      "sha256": "af62c0dcc26d4005d092f1da4d04f2c8171dc23b554e94eaca5e8a73fbbf67dc"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/replay-fd-grid01.npz!/derivatives.npy",
+      "bytes": 208,
+      "sha256": "26594f7e9bca8eb90d4a57a104909f50de8ae33fc4ea1662676617f62af6f965"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/replay-fd-grid02.npz",
+      "bytes": 276,
+      "sha256": "80376fa610f392c451a51a5448cb4a1dd7b3df85468f94c8d9a3aee98e26dba4"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/replay-fd-grid02.npz!/derivatives.npy",
+      "bytes": 208,
+      "sha256": "0d81a813429a3ecf5b8cc73e5367f0a4306547b8a68c25e1bfa89bfe01eeb97c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/replay.proposal",
+      "bytes": 5750,
+      "sha256": "ec0ea67c2be051d0c3d1352e0ec875c275bc64b9b1513dcbba51ff6a9e61476c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/replay_initial.snapshot",
+      "bytes": 4052,
+      "sha256": "697df38dac0beb41de752651023de57cf35065beef407807d838d07828870d0b"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/replay_terminal.snapshot",
+      "bytes": 4052,
+      "sha256": "202ea2f3971054e49c163e3831b2b9aeaefc843e959d08bd70615920861a9fe8"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/result.json",
+      "bytes": 647,
+      "sha256": "2b1750053d4136d517caebc89ac47f25099c77e43f0246442d760b56b2a0453b"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/source-bptt.json",
+      "bytes": 104,
+      "sha256": "f4fd132c458138f0c0b0604c3a059850402aa623d8eabc83a4accfab2bf95002"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/source-bptt.npz",
+      "bytes": 1335,
+      "sha256": "29487d2ccb825800efc74156adbed5e391ea284aa4686250eaf670caddccd4c3"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/source-bptt.npz!/Wx.npy",
+      "bytes": 136,
+      "sha256": "7b9826a14c6794b184df3065161cf1823b6c98ec9d6b7a6be9f234b2848a688e"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/source-bptt.npz!/bx.npy",
+      "bytes": 136,
+      "sha256": "dc9ee04d8ed5eaa0d503a901017e541ebc908e96fe6d33c63ad32bdd71c88df5"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/source-bptt.npz!/decay.npy",
+      "bytes": 136,
+      "sha256": "79126bc88886e4a29febded51f6c7ac4e9f1e53baf17f21a0d794dca50d361d3"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/source-bptt.npz!/Wh.npy",
+      "bytes": 144,
+      "sha256": "be7bd299a5bf1c7dc34e443594bea02be71589d13163bf423c40b8770b8b4eef"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/source-bptt.npz!/bh.npy",
+      "bytes": 136,
+      "sha256": "3692f9d7464c95e32f3d040504347f418f14f826f23ce202b9b123a37233f3dd"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/source-bptt.npz!/Wy.npy",
+      "bytes": 144,
+      "sha256": "00308a88ecd585749eefecf3f104ca0937b4071db543faa0ac91a14016b0f5cc"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/source-bptt.npz!/by.npy",
+      "bytes": 144,
+      "sha256": "7c6d7544bb6de5b9e4150eaef225f27d9239219c7d6fe16bb5a5ec0725cc3e3a"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/stale-probe.npz",
+      "bytes": 2573,
+      "sha256": "0bb48a5f6b6452bb393970c1df5f92c69e17c46bd1722f6108739c22aeb31ae3"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/stale-probe.npz!/h.npy",
+      "bytes": 136,
+      "sha256": "5bdc5df969dc2e1148168ace86cf6dd29b15c1c9832c0114146d9274d751cec5"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/stale-probe.npz!/e.npy",
+      "bytes": 152,
+      "sha256": "5bc63d5f430109993f10cd0af57de2ea161a86ee69ad7609d633b2386c3f8009"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/stale-probe.npz!/teacher.npy",
+      "bytes": 136,
+      "sha256": "941ddbaee1d955f6dfde36c02becdfe612887b0a2d316e69dff33413a77ee96a"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/stale-probe.npz!/alpha.npy",
+      "bytes": 136,
+      "sha256": "bfedc36e9387b7d6ca7f70c5db4241e2dd288add7580355aa5f674324440df25"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/stale-probe.npz!/expected_encoder_bias.npy",
+      "bytes": 152,
+      "sha256": "fd063314f0e4b0d8ff3ea5d30992f1e4cc470dc5e363f91cde09304d7194a2a5"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/stale-probe.npz!/invalid_gradient_Wh.npy",
+      "bytes": 144,
+      "sha256": "ffdd64179c40829fb4c8991d0ae16d0d8e28808900a8558690fcced17e5c7476"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/stale-probe.npz!/invalid_gradient_bh.npy",
+      "bytes": 136,
+      "sha256": "40279cd0659531d0f38b40fcb08fcd81ef661438307506b0ef764b3f2e119104"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/stale-probe.npz!/invalid_gradient_Wy.npy",
+      "bytes": 144,
+      "sha256": "92d8223eef4ed2e407a53a4e8b05844fcb041f548ee26b4f94bc99f9abdc322f"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/stale-probe.npz!/invalid_gradient_by.npy",
+      "bytes": 144,
+      "sha256": "11282a6ead24a5089644b330b72fa24245d7af1d485e346c8baa2f4ac51294ad"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/stale-probe.npz!/invalid_gradient_Wx.npy",
+      "bytes": 136,
+      "sha256": "6acc625447d2ced5396726fc2ad03be7b48badc8fd4f88ad482e1429b11f8e11"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/stale-probe.npz!/invalid_gradient_bx.npy",
+      "bytes": 136,
+      "sha256": "bdb83056dd8a9b17477c77550706fc949d956b717ad12007c4df5f80f95f1724"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/stale-probe.npz!/invalid_gradient_decay.npy",
+      "bytes": 136,
+      "sha256": "983dc420ef271beb64467f708bf249854fa993d07fde057375210d81423c1f5e"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update-execution.json",
+      "bytes": 115,
+      "sha256": "69ab3dd4c9208994c3626e71c27b3168b97f3a96c55b3b3c765fad5c0e1ff79f"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_after.npz",
+      "bytes": 4038,
+      "sha256": "c178de734a53f3ee1c5841189b9850c024307d3eb6a499f7a769c9b2a504fd82"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_after.npz!/p_Wx.npy",
+      "bytes": 136,
+      "sha256": "a11c85caf664e0ee753ec21a6cc5f2c30f282b62746c7744394faeb0abe2037d"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_after.npz!/p_bx.npy",
+      "bytes": 136,
+      "sha256": "1655dc725646e9a639709f2789d1b4867735f774c1243f37429d1fa26e17125f"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_after.npz!/p_decay.npy",
+      "bytes": 136,
+      "sha256": "2f1b3fa48fbd8fb13092d7b7fc636b2dac19c6f760445b634ea317498fde3a3a"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_after.npz!/p_Wh.npy",
+      "bytes": 144,
+      "sha256": "9dc7f0d86a700bfcf10ea33016666e0fdaa5637cc11b1b94e78bba13fe5d21d9"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_after.npz!/p_bh.npy",
+      "bytes": 136,
+      "sha256": "53bdc4034d14027e1adfe27a613057413a9eb5cb865ac729be2d50bcf8e92538"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_after.npz!/p_Wy.npy",
+      "bytes": 144,
+      "sha256": "73fab1a1041ebe1d7435dfde4b35ab8c68ca58ec3178451d46101e036e40dfd0"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_after.npz!/p_by.npy",
+      "bytes": 144,
+      "sha256": "ecefbc957f90c8bdb1b6120ca08eddb2f6a6f53060fcf42a862e9f18b718eeb3"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_after.npz!/m_Wx.npy",
+      "bytes": 136,
+      "sha256": "fe73a0fe9afefa5411ce70a20a3e8d9fa47ec1976a89ab54d7b07c95f6b7f0d5"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_after.npz!/m_bx.npy",
+      "bytes": 136,
+      "sha256": "bd66b80e878a52d97b954241e60fb6840d7c08b3ad7ef2a5be84db5f99576060"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_after.npz!/m_decay.npy",
+      "bytes": 136,
+      "sha256": "ec0f2ecee856a4f41c81eeee5ae9e25adda1c5557e8a6040508356ac0e43891e"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_after.npz!/m_Wh.npy",
+      "bytes": 144,
+      "sha256": "7c1c6da297d6916a50613e1807f3e30745ede5bbcbde07b9883a26686720698b"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_after.npz!/m_bh.npy",
+      "bytes": 136,
+      "sha256": "03065a643bd13a739953209c09231affc813d78985b24d4ddc486e1354321177"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_after.npz!/m_Wy.npy",
+      "bytes": 144,
+      "sha256": "f8fa7e0f26cc598f08a5a6bfcaf05c70c7488753fb69cb0b8943bf0f18ec2889"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_after.npz!/m_by.npy",
+      "bytes": 144,
+      "sha256": "dc3cc5fb554a65d547e090166a2d5ee98b17da3751f46d3864d1c53680d2ee60"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_after.npz!/v_Wx.npy",
+      "bytes": 136,
+      "sha256": "b2062477b8598b31f933305992604efe3b090796d7df1404887851b25988d216"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_after.npz!/v_bx.npy",
+      "bytes": 136,
+      "sha256": "5c5bac8386f05b20bdabaee2ac70333fb512fa0d4802e0648e97ca6156bc0665"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_after.npz!/v_decay.npy",
+      "bytes": 136,
+      "sha256": "c98830677a6d10110d072789098d16325a744bc9ef5393460a6bee184f0a46a5"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_after.npz!/v_Wh.npy",
+      "bytes": 144,
+      "sha256": "c0e336714cf00aca5220fb28cf2ce3ee0fbb483dde59a6b47c409196a60aad83"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_after.npz!/v_bh.npy",
+      "bytes": 136,
+      "sha256": "c5d29d4c99d88877005f64416fdc2c81e5a9ce479654b5468320e15a424edecc"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_after.npz!/v_Wy.npy",
+      "bytes": 144,
+      "sha256": "7eeb99cfc82bea89dbe81b85619a3e2536f7d6f9b0f7c54cbf1f2761047d24f4"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_after.npz!/v_by.npy",
+      "bytes": 144,
+      "sha256": "7317098a3c5df1397f7084d4e2ec6581cc32a528027494667551a3158c20e413"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_before.npz",
+      "bytes": 3916,
+      "sha256": "229ca303d7c483e379b7a375d5c1f70d56d6a2b273f792f1d814d796630bab27"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_before.npz!/p_Wx.npy",
+      "bytes": 136,
+      "sha256": "cde37045cac09dffa4efd54ea7242011ea9bbc1388af5a6f4266a71f52e23ec7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_before.npz!/p_bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_before.npz!/p_decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_before.npz!/p_Wh.npy",
+      "bytes": 144,
+      "sha256": "2d23499d5c3ba6ed2ecc693c096c937571a4cd80b693436dc8661d9e06b9381d"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_before.npz!/p_bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_before.npz!/p_Wy.npy",
+      "bytes": 144,
+      "sha256": "4c77364d6a5d6e3ca2cf553878ca56f40ca66d78f1076d6cf5f8f63f4533689d"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_before.npz!/p_by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_before.npz!/m_Wx.npy",
+      "bytes": 136,
+      "sha256": "2cabcb9773848419128d4465abee37919bc98536ae2a4bf90135f88a885cc8a1"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_before.npz!/m_bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_before.npz!/m_decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_before.npz!/m_Wh.npy",
+      "bytes": 144,
+      "sha256": "8715558a765cefee32f7de88f3c2a4a9874705d156cb3324c8dc76c81b0b01f7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_before.npz!/m_bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_before.npz!/m_Wy.npy",
+      "bytes": 144,
+      "sha256": "41ec83527689de534587bfaeb08dcd8fc9006051e9bd829bc7d8b19b1fbc39de"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_before.npz!/m_by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_before.npz!/v_Wx.npy",
+      "bytes": 136,
+      "sha256": "2cabcb9773848419128d4465abee37919bc98536ae2a4bf90135f88a885cc8a1"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_before.npz!/v_bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_before.npz!/v_decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_before.npz!/v_Wh.npy",
+      "bytes": 144,
+      "sha256": "8715558a765cefee32f7de88f3c2a4a9874705d156cb3324c8dc76c81b0b01f7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_before.npz!/v_bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_before.npz!/v_Wy.npy",
+      "bytes": 144,
+      "sha256": "41ec83527689de534587bfaeb08dcd8fc9006051e9bd829bc7d8b19b1fbc39de"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_full_fit/update_before.npz!/v_by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/actual_update.json",
+      "bytes": 498,
+      "sha256": "331b47dc0d072b14c56c79f5640a5dedcb3ff3ad6882b25da7c0684dc9782789"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/coordinates.json",
+      "bytes": 441,
+      "sha256": "78018bda23ee193fb9f552a5603b3f2fc1d6cea23ca924fcbda52d95fb490ffd"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/detach-fd-grid00.npz",
+      "bytes": 275,
+      "sha256": "95039179800ce12d85aa11845d04b3bca1f8dbe1fa2ba644608b548cf7619269"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/detach-fd-grid00.npz!/derivatives.npy",
+      "bytes": 208,
+      "sha256": "c646b7e0fd5d63c1c476598e32f1fb158b7e3343eb190d99441f38fd73a7dbc8"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/detach-fd-grid01.npz",
+      "bytes": 275,
+      "sha256": "3e47ec19ad3e05c113ee3fb06ff480b7b69523fd655b32227f61dd945f1d996e"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/detach-fd-grid01.npz!/derivatives.npy",
+      "bytes": 208,
+      "sha256": "5dd870fe10497a05c67920680cf8633a65aa155f98e380d9df0e4c2d1e791c38"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/detach-fd-grid02.npz",
+      "bytes": 274,
+      "sha256": "987b7fc998f7e2464fa6837b83719badbfde071dc676f7b938b6c753a7ef7fe5"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/detach-fd-grid02.npz!/derivatives.npy",
+      "bytes": 208,
+      "sha256": "fd6318471ec81175f78e08378f061d095844b859440ff3b0421d99c1aec1f1b3"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/detach.proposal",
+      "bytes": 5704,
+      "sha256": "7e1c4d05cee3d7ebb356c82bcda5e295a8aa35f00360737f3a3c69b44640611c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/detach_initial.snapshot",
+      "bytes": 3990,
+      "sha256": "6c3a624f1bc1236576b8a4088a1e8dd02e2d1885741bda970c3c9a284ce465be"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/detach_terminal.snapshot",
+      "bytes": 3990,
+      "sha256": "fda2f92ce321094575e3c29e58bffeccaf5e822ccc8b90be119d3a61bf5866a5"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/diagnostics.npz",
+      "bytes": 5154,
+      "sha256": "dccd1e12138aebdb037f0eb462c8e1cf280599b8fd4af58d052aedb46dfdec18"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/diagnostics.npz!/bptt.npy",
+      "bytes": 208,
+      "sha256": "61f20f18ef52a96384955aa073af3e399062a686db161a4abfe3477aace5b343"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/diagnostics.npz!/stale_invalid.npy",
+      "bytes": 208,
+      "sha256": "61f20f18ef52a96384955aa073af3e399062a686db161a4abfe3477aace5b343"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/diagnostics.npz!/old_h.npy",
+      "bytes": 136,
+      "sha256": "ca38301dc419c1c3bfeab76137700c0074b96632cfdafc05123db6137eba2cd5"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/diagnostics.npz!/old_e.npy",
+      "bytes": 152,
+      "sha256": "5b4756808d39d68e56725801eaa5a9694b451a4da3ec39f333c82c752dc5fce0"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/diagnostics.npz!/h.npy",
+      "bytes": 136,
+      "sha256": "128e38e4a68f9adc5174dbf21f9943e2a01d612c24f5078a8c22902cc83b9504"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/diagnostics.npz!/e.npy",
+      "bytes": 152,
+      "sha256": "b08b7b01d18f2cf4af29e4e2ba1df21ab19d540df1b0ce27c255e0f01ff211d0"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/diagnostics.npz!/teacher.npy",
+      "bytes": 136,
+      "sha256": "a658efde9a99ec7b0bd6f6c8b913a3a64e266b2650156485fd3fc4f52a20cfdf"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/diagnostics.npz!/alpha.npy",
+      "bytes": 136,
+      "sha256": "0040e6abf1f9e563e010c569e7102acd43209f505f5cb91b888cf9da1b07c40f"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/diagnostics.npz!/expected_encoder_bias.npy",
+      "bytes": 152,
+      "sha256": "18663b046b628e414539c49410f4f93ed7c89f7531f9a1a7712c7e09e1c76df1"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/diagnostics.npz!/replay_gradient.npy",
+      "bytes": 208,
+      "sha256": "61f20f18ef52a96384955aa073af3e399062a686db161a4abfe3477aace5b343"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/diagnostics.npz!/detach_gradient.npy",
+      "bytes": 208,
+      "sha256": "d7f1f3ecbbefcb70a017bd4253cdd6062b68481ed232d36584faa25c09f9852e"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/diagnostics.npz!/readout_only_gradient.npy",
+      "bytes": 208,
+      "sha256": "61f20f18ef52a96384955aa073af3e399062a686db161a4abfe3477aace5b343"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/diagnostics.npz!/replay_fd.npy",
+      "bytes": 368,
+      "sha256": "1030d57d5549b2878433cba1cebe016486d437446607548328a32d2b287978ec"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/diagnostics.npz!/detach_fd.npy",
+      "bytes": 368,
+      "sha256": "8c7ec1a86ad986f275bf28794403f4e2d029726bdc4500cc280282544afb703d"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/diagnostics.npz!/replay_h.npy",
+      "bytes": 136,
+      "sha256": "128e38e4a68f9adc5174dbf21f9943e2a01d612c24f5078a8c22902cc83b9504"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/diagnostics.npz!/replay_e.npy",
+      "bytes": 152,
+      "sha256": "b08b7b01d18f2cf4af29e4e2ba1df21ab19d540df1b0ce27c255e0f01ff211d0"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/diagnostics.npz!/replay_loss.npy",
+      "bytes": 136,
+      "sha256": "2f20e2077eca71f54de866b6d01c7d405a29002f0ec530f61e9e0dee29cbe5a0"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/diagnostics.npz!/detach_h.npy",
+      "bytes": 136,
+      "sha256": "128e38e4a68f9adc5174dbf21f9943e2a01d612c24f5078a8c22902cc83b9504"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/diagnostics.npz!/detach_e.npy",
+      "bytes": 152,
+      "sha256": "4c67a4ab5ed2c0ab60532b0f403fa56b45b38aa1bbad221bb257878db53c214f"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/diagnostics.npz!/detach_loss.npy",
+      "bytes": 136,
+      "sha256": "2f20e2077eca71f54de866b6d01c7d405a29002f0ec530f61e9e0dee29cbe5a0"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/diagnostics.npz!/readout_only_h.npy",
+      "bytes": 136,
+      "sha256": "128e38e4a68f9adc5174dbf21f9943e2a01d612c24f5078a8c22902cc83b9504"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/diagnostics.npz!/readout_only_e.npy",
+      "bytes": 152,
+      "sha256": "b08b7b01d18f2cf4af29e4e2ba1df21ab19d540df1b0ce27c255e0f01ff211d0"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/diagnostics.npz!/readout_only_loss.npy",
+      "bytes": 136,
+      "sha256": "2f20e2077eca71f54de866b6d01c7d405a29002f0ec530f61e9e0dee29cbe5a0"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/fd-events.jsonl",
+      "bytes": 22434,
+      "sha256": "8fd5d34c0caa4b58218ca75ae1953d1c70bf15ffdc82e37573981c4dba98de68"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/old_checkpoint.npz",
+      "bytes": 3912,
+      "sha256": "4834c99437f567205febdcbd534e5f77c0cb4e0ce60de0297800fe85167b2064"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/old_checkpoint.npz!/p_Wx.npy",
+      "bytes": 136,
+      "sha256": "cde37045cac09dffa4efd54ea7242011ea9bbc1388af5a6f4266a71f52e23ec7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/old_checkpoint.npz!/p_bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/old_checkpoint.npz!/p_decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/old_checkpoint.npz!/p_Wh.npy",
+      "bytes": 144,
+      "sha256": "8715558a765cefee32f7de88f3c2a4a9874705d156cb3324c8dc76c81b0b01f7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/old_checkpoint.npz!/p_bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/old_checkpoint.npz!/p_Wy.npy",
+      "bytes": 144,
+      "sha256": "4c77364d6a5d6e3ca2cf553878ca56f40ca66d78f1076d6cf5f8f63f4533689d"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/old_checkpoint.npz!/p_by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/old_checkpoint.npz!/m_Wx.npy",
+      "bytes": 136,
+      "sha256": "2cabcb9773848419128d4465abee37919bc98536ae2a4bf90135f88a885cc8a1"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/old_checkpoint.npz!/m_bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/old_checkpoint.npz!/m_decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/old_checkpoint.npz!/m_Wh.npy",
+      "bytes": 144,
+      "sha256": "8715558a765cefee32f7de88f3c2a4a9874705d156cb3324c8dc76c81b0b01f7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/old_checkpoint.npz!/m_bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/old_checkpoint.npz!/m_Wy.npy",
+      "bytes": 144,
+      "sha256": "41ec83527689de534587bfaeb08dcd8fc9006051e9bd829bc7d8b19b1fbc39de"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/old_checkpoint.npz!/m_by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/old_checkpoint.npz!/v_Wx.npy",
+      "bytes": 136,
+      "sha256": "2cabcb9773848419128d4465abee37919bc98536ae2a4bf90135f88a885cc8a1"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/old_checkpoint.npz!/v_bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/old_checkpoint.npz!/v_decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/old_checkpoint.npz!/v_Wh.npy",
+      "bytes": 144,
+      "sha256": "8715558a765cefee32f7de88f3c2a4a9874705d156cb3324c8dc76c81b0b01f7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/old_checkpoint.npz!/v_bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/old_checkpoint.npz!/v_Wy.npy",
+      "bytes": 144,
+      "sha256": "41ec83527689de534587bfaeb08dcd8fc9006051e9bd829bc7d8b19b1fbc39de"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/old_checkpoint.npz!/v_by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/origin.snapshot",
+      "bytes": 694,
+      "sha256": "370f66772727e34ac425237763c4623e664df8c5c2e6d0d380efdd9f7249c9a0"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/readout_only.proposal",
+      "bytes": 5692,
+      "sha256": "f1bade1d5d19dd706f3675d7e1bdbfd9cff0fc8a5bc29f952923eebd09d55885"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/readout_only_initial.snapshot",
+      "bytes": 3978,
+      "sha256": "39a7b9c8e11d0f666d3128fd0aee2e04e8b446a15253db3680d7079e813ab91e"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/readout_only_terminal.snapshot",
+      "bytes": 3978,
+      "sha256": "a5657296fccf998c1017461bc8d9a437337ca23f06e989dad1be19e6987bc151"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/replay-fd-grid00.npz",
+      "bytes": 275,
+      "sha256": "3ef1b227b9647f30e74f837d2dfd79ec744e8f959ba7d9555c396b2dec0daeb2"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/replay-fd-grid00.npz!/derivatives.npy",
+      "bytes": 208,
+      "sha256": "39f7b980944486eaedf17ec64c0b49ccebdde1a16804ad5cb617f7eeca0684cd"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/replay-fd-grid01.npz",
+      "bytes": 276,
+      "sha256": "29f4a3209a7a86b212a28a3397f3d17122542c80a8afda3753fef386dc66f0e3"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/replay-fd-grid01.npz!/derivatives.npy",
+      "bytes": 208,
+      "sha256": "6f9c9f269e6b5a693d1b8705303e834d6504a9d38c4fbd7f28db13958dc55648"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/replay-fd-grid02.npz",
+      "bytes": 273,
+      "sha256": "663abbae83ea1a79749818d052cc0970e2985424d8d998c5639306839e094189"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/replay-fd-grid02.npz!/derivatives.npy",
+      "bytes": 208,
+      "sha256": "4292ac5e42ee2adfbffd9ac897f6eed0b082e0917c902150ca09c5c7d598bf80"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/replay.proposal",
+      "bytes": 5812,
+      "sha256": "8912459490d1dc8aabfdf6f3fd5bcc0c86be5a56bd37f56eb0eb2a8c66a539b3"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/replay_initial.snapshot",
+      "bytes": 4098,
+      "sha256": "cc35dbb399c3476e8f44a3d57fd8ad7a8352581426d0781ea2b3cec7d1a3830e"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/replay_terminal.snapshot",
+      "bytes": 4098,
+      "sha256": "47c90ca62192746f580c32b9c3481867b8b394e34581f69e8bd44a887fdb3713"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/result.json",
+      "bytes": 453,
+      "sha256": "f15a70864e4c730183e20b3258ab36d9a8b0822c5cf01546055690f37bf6f929"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/source-bptt.json",
+      "bytes": 104,
+      "sha256": "c112c59c74c5df8be19902b30beb47ab842c617f693b9f512a3d332156c6518c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/source-bptt.npz",
+      "bytes": 1335,
+      "sha256": "6d534f3b9412789276619b2fe74a19fd6366acbfe929d703003dd1bac1788a32"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/source-bptt.npz!/Wx.npy",
+      "bytes": 136,
+      "sha256": "0e656053bf7455ac32425178222f831e836ddc5a5d10494aadec0292e8bdf12f"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/source-bptt.npz!/bx.npy",
+      "bytes": 136,
+      "sha256": "4d863d99a6488adddb6243c141f2b2180b41e50889576f769c9264b88cb7de24"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/source-bptt.npz!/decay.npy",
+      "bytes": 136,
+      "sha256": "0a2526ebc0a06537edcef6a70172c791ef01b7e2481cb5acb8e9d18638e802e6"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/source-bptt.npz!/Wh.npy",
+      "bytes": 144,
+      "sha256": "aa86d837f36899dc74cd42b483a228f558f8caa431d08f4a5cabbd63a2a7b314"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/source-bptt.npz!/bh.npy",
+      "bytes": 136,
+      "sha256": "7125911f2e4c983bf098061cf22aa81c1df97f61605c2e1dd6ac71cfc2f7b914"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/source-bptt.npz!/Wy.npy",
+      "bytes": 144,
+      "sha256": "081749d5827e2e4d9ed5cf680591bdb27383825f2d6b62d28b3e6b39e489b59c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/source-bptt.npz!/by.npy",
+      "bytes": 144,
+      "sha256": "260f3b0dd9f5968abe66427454ac09bedda5de488431a177562e96c8f0b849c9"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/stale-probe.npz",
+      "bytes": 2554,
+      "sha256": "52e3ffa370a63113ca376cefce98129fe9e5478b4627b2d1f274032babb1706b"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/stale-probe.npz!/h.npy",
+      "bytes": 136,
+      "sha256": "128e38e4a68f9adc5174dbf21f9943e2a01d612c24f5078a8c22902cc83b9504"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/stale-probe.npz!/e.npy",
+      "bytes": 152,
+      "sha256": "b08b7b01d18f2cf4af29e4e2ba1df21ab19d540df1b0ce27c255e0f01ff211d0"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/stale-probe.npz!/teacher.npy",
+      "bytes": 136,
+      "sha256": "a658efde9a99ec7b0bd6f6c8b913a3a64e266b2650156485fd3fc4f52a20cfdf"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/stale-probe.npz!/alpha.npy",
+      "bytes": 136,
+      "sha256": "0040e6abf1f9e563e010c569e7102acd43209f505f5cb91b888cf9da1b07c40f"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/stale-probe.npz!/expected_encoder_bias.npy",
+      "bytes": 152,
+      "sha256": "18663b046b628e414539c49410f4f93ed7c89f7531f9a1a7712c7e09e1c76df1"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/stale-probe.npz!/invalid_gradient_Wh.npy",
+      "bytes": 144,
+      "sha256": "aa86d837f36899dc74cd42b483a228f558f8caa431d08f4a5cabbd63a2a7b314"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/stale-probe.npz!/invalid_gradient_bh.npy",
+      "bytes": 136,
+      "sha256": "7125911f2e4c983bf098061cf22aa81c1df97f61605c2e1dd6ac71cfc2f7b914"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/stale-probe.npz!/invalid_gradient_Wy.npy",
+      "bytes": 144,
+      "sha256": "081749d5827e2e4d9ed5cf680591bdb27383825f2d6b62d28b3e6b39e489b59c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/stale-probe.npz!/invalid_gradient_by.npy",
+      "bytes": 144,
+      "sha256": "260f3b0dd9f5968abe66427454ac09bedda5de488431a177562e96c8f0b849c9"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/stale-probe.npz!/invalid_gradient_Wx.npy",
+      "bytes": 136,
+      "sha256": "0e656053bf7455ac32425178222f831e836ddc5a5d10494aadec0292e8bdf12f"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/stale-probe.npz!/invalid_gradient_bx.npy",
+      "bytes": 136,
+      "sha256": "4d863d99a6488adddb6243c141f2b2180b41e50889576f769c9264b88cb7de24"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/stale-probe.npz!/invalid_gradient_decay.npy",
+      "bytes": 136,
+      "sha256": "0a2526ebc0a06537edcef6a70172c791ef01b7e2481cb5acb8e9d18638e802e6"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update-execution.json",
+      "bytes": 115,
+      "sha256": "8f6e2acce1f04176e58d1d75c1ab431a56c6bc93f7fb4885b163c97f6fd986bd"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_after.npz",
+      "bytes": 3969,
+      "sha256": "118fea652bc67233b13b649ae20f726b07abe1a7578df76635b55fb05db49325"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_after.npz!/p_Wx.npy",
+      "bytes": 136,
+      "sha256": "cde37045cac09dffa4efd54ea7242011ea9bbc1388af5a6f4266a71f52e23ec7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_after.npz!/p_bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_after.npz!/p_decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_after.npz!/p_Wh.npy",
+      "bytes": 144,
+      "sha256": "4d8e8c4ad57fa36378df35057e4651a693e3d249cc5d2efac55329028c2df44e"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_after.npz!/p_bh.npy",
+      "bytes": 136,
+      "sha256": "3f5fabf4daa4a7a38efc1dfcbafa6eb0047f4ea43f3c79468cc72a126ff6bfb1"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_after.npz!/p_Wy.npy",
+      "bytes": 144,
+      "sha256": "4c77364d6a5d6e3ca2cf553878ca56f40ca66d78f1076d6cf5f8f63f4533689d"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_after.npz!/p_by.npy",
+      "bytes": 144,
+      "sha256": "9c7330276042623543748a6cf27305ab9f2ce3c8de0050e389f68d23f0af3b2b"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_after.npz!/m_Wx.npy",
+      "bytes": 136,
+      "sha256": "2cabcb9773848419128d4465abee37919bc98536ae2a4bf90135f88a885cc8a1"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_after.npz!/m_bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_after.npz!/m_decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_after.npz!/m_Wh.npy",
+      "bytes": 144,
+      "sha256": "8fc9947e36770fee0d21d053b5edd1610217767295f438c2a02d96fe8fd3641c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_after.npz!/m_bh.npy",
+      "bytes": 136,
+      "sha256": "4fdb612afcf0f3affaa2601ef2f810119cd0ce84708072c3546c3ab8492593bd"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_after.npz!/m_Wy.npy",
+      "bytes": 144,
+      "sha256": "41ec83527689de534587bfaeb08dcd8fc9006051e9bd829bc7d8b19b1fbc39de"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_after.npz!/m_by.npy",
+      "bytes": 144,
+      "sha256": "a68ebea1371c781d513871bcf83591fdf1c0fed733264ab86580a4f291443138"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_after.npz!/v_Wx.npy",
+      "bytes": 136,
+      "sha256": "2cabcb9773848419128d4465abee37919bc98536ae2a4bf90135f88a885cc8a1"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_after.npz!/v_bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_after.npz!/v_decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_after.npz!/v_Wh.npy",
+      "bytes": 144,
+      "sha256": "290c09a31792b5be6a5e609498ab35b3b6a7e77bbc420809be22bd7bf744e635"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_after.npz!/v_bh.npy",
+      "bytes": 136,
+      "sha256": "1d8dc70d4b9917024194dde04b714afab37f11a080b83b6fedd95db1059d4ffb"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_after.npz!/v_Wy.npy",
+      "bytes": 144,
+      "sha256": "41ec83527689de534587bfaeb08dcd8fc9006051e9bd829bc7d8b19b1fbc39de"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_after.npz!/v_by.npy",
+      "bytes": 144,
+      "sha256": "eb838e477d6ae9ca8f3cec8b9b7f294d4c63cca661fa4a54ac049db7bbe1f650"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_before.npz",
+      "bytes": 3912,
+      "sha256": "4834c99437f567205febdcbd534e5f77c0cb4e0ce60de0297800fe85167b2064"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_before.npz!/p_Wx.npy",
+      "bytes": 136,
+      "sha256": "cde37045cac09dffa4efd54ea7242011ea9bbc1388af5a6f4266a71f52e23ec7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_before.npz!/p_bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_before.npz!/p_decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_before.npz!/p_Wh.npy",
+      "bytes": 144,
+      "sha256": "8715558a765cefee32f7de88f3c2a4a9874705d156cb3324c8dc76c81b0b01f7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_before.npz!/p_bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_before.npz!/p_Wy.npy",
+      "bytes": 144,
+      "sha256": "4c77364d6a5d6e3ca2cf553878ca56f40ca66d78f1076d6cf5f8f63f4533689d"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_before.npz!/p_by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_before.npz!/m_Wx.npy",
+      "bytes": 136,
+      "sha256": "2cabcb9773848419128d4465abee37919bc98536ae2a4bf90135f88a885cc8a1"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_before.npz!/m_bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_before.npz!/m_decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_before.npz!/m_Wh.npy",
+      "bytes": 144,
+      "sha256": "8715558a765cefee32f7de88f3c2a4a9874705d156cb3324c8dc76c81b0b01f7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_before.npz!/m_bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_before.npz!/m_Wy.npy",
+      "bytes": 144,
+      "sha256": "41ec83527689de534587bfaeb08dcd8fc9006051e9bd829bc7d8b19b1fbc39de"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_before.npz!/m_by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_before.npz!/v_Wx.npy",
+      "bytes": 136,
+      "sha256": "2cabcb9773848419128d4465abee37919bc98536ae2a4bf90135f88a885cc8a1"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_before.npz!/v_bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_before.npz!/v_decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_before.npz!/v_Wh.npy",
+      "bytes": 144,
+      "sha256": "8715558a765cefee32f7de88f3c2a4a9874705d156cb3324c8dc76c81b0b01f7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_before.npz!/v_bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_before.npz!/v_Wy.npy",
+      "bytes": 144,
+      "sha256": "41ec83527689de534587bfaeb08dcd8fc9006051e9bd829bc7d8b19b1fbc39de"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/actual_readout_only_fit/update_before.npz!/v_by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/actual_update.json",
+      "bytes": 494,
+      "sha256": "58b383e0cfa6b7a8d7359fc1a363f6bc1a72b10c0a8cef0ec350954d76c43031"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/coordinates.json",
+      "bytes": 441,
+      "sha256": "78018bda23ee193fb9f552a5603b3f2fc1d6cea23ca924fcbda52d95fb490ffd"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/detach-fd-grid00.npz",
+      "bytes": 274,
+      "sha256": "9b2e9dce0de3aca2db2f4991cdf0208090ee5d0eb242165b4c7bfa452dbc1f1a"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/detach-fd-grid00.npz!/derivatives.npy",
+      "bytes": 208,
+      "sha256": "b9199eef5a915ca88f10b070e2132588190deaacd366a3a71b8e13a9e27361f2"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/detach-fd-grid01.npz",
+      "bytes": 265,
+      "sha256": "5205798486e766bad0ff6e1dcbff06aeca6b365015db38cc74e2a9f5437fa732"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/detach-fd-grid01.npz!/derivatives.npy",
+      "bytes": 208,
+      "sha256": "0162940c514d5b47536470c26de44085074fb662bb3ba1b4234bd595d7dc3b80"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/detach-fd-grid02.npz",
+      "bytes": 271,
+      "sha256": "c67e0c0524e2d5b1c4d810774ed4bda50228d90649b0a5392434ec3d3fd07b84"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/detach-fd-grid02.npz!/derivatives.npy",
+      "bytes": 208,
+      "sha256": "4c8e5612d6491c8873740e5615c03a033fbbdd633aae68af1333e54b15181b48"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/detach.proposal",
+      "bytes": 5698,
+      "sha256": "11101ca49f1cc2e39bfaf0e33ae3ca679b1c8f02d7f3ea3a63b6b44b2bb24447"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/detach_initial.snapshot",
+      "bytes": 3986,
+      "sha256": "145a3455ca84594ce4e819e7e2d64a22649fb589a91a07cebad214abd0210632"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/detach_terminal.snapshot",
+      "bytes": 3986,
+      "sha256": "4cb6c0bf3ea3588fe97ab246b207e4965b7dc4813d41255e87006e2d3f1ef83e"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/diagnostics.npz",
+      "bytes": 4087,
+      "sha256": "bf8b44afecbfa8da40d8be1c7173ad67b4619afbfa08fa0189a8c1f4cfc24db5"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/diagnostics.npz!/bptt.npy",
+      "bytes": 208,
+      "sha256": "ed5eeaf6565a9afaa1f542e0b6dda8897309fefccb70e2ca26aa189cc902c0d8"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/diagnostics.npz!/stale_invalid.npy",
+      "bytes": 208,
+      "sha256": "b0969c023229b66d5d1c82ad8f43580ee14d1b22f4661bcc3ac033bf59050969"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/diagnostics.npz!/old_h.npy",
+      "bytes": 136,
+      "sha256": "ca38301dc419c1c3bfeab76137700c0074b96632cfdafc05123db6137eba2cd5"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/diagnostics.npz!/old_e.npy",
+      "bytes": 152,
+      "sha256": "5b4756808d39d68e56725801eaa5a9694b451a4da3ec39f333c82c752dc5fce0"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/diagnostics.npz!/h.npy",
+      "bytes": 136,
+      "sha256": "9f661e5eebe9270802ed6566fb66c171dda0b6b97010b4385f3fed0560d46b7b"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/diagnostics.npz!/e.npy",
+      "bytes": 152,
+      "sha256": "c53c0efdad398fcb5e30fbf4f02b138c64d99980b0c02d6a392f63d127193bb6"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/diagnostics.npz!/teacher.npy",
+      "bytes": 136,
+      "sha256": "824fd6610c452362d914e66a26acc5d39686023ecc06de22dee3e7f25cc32506"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/diagnostics.npz!/alpha.npy",
+      "bytes": 136,
+      "sha256": "0040e6abf1f9e563e010c569e7102acd43209f505f5cb91b888cf9da1b07c40f"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/diagnostics.npz!/expected_encoder_bias.npy",
+      "bytes": 152,
+      "sha256": "87a65bf884a3e1f19939cafe08418cdb292612a5a01a03a1dedbeb4f921f7789"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/diagnostics.npz!/replay_gradient.npy",
+      "bytes": 208,
+      "sha256": "ed5eeaf6565a9afaa1f542e0b6dda8897309fefccb70e2ca26aa189cc902c0d8"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/diagnostics.npz!/detach_gradient.npy",
+      "bytes": 208,
+      "sha256": "022a61fe9f2820731a0d56a75f79c48f63d93b24c55b5c7d9bc5da4ed36c659f"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/diagnostics.npz!/replay_fd.npy",
+      "bytes": 368,
+      "sha256": "f8447da300f5903b0332a15203f63564ebf8ff2559b301a4cc36dee7b7b2de42"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/diagnostics.npz!/detach_fd.npy",
+      "bytes": 368,
+      "sha256": "557da0f35d0d2c38076a4b7709b147b337ba36f68f04ecb602fc103ddb933192"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/diagnostics.npz!/replay_h.npy",
+      "bytes": 136,
+      "sha256": "2cabcb9773848419128d4465abee37919bc98536ae2a4bf90135f88a885cc8a1"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/diagnostics.npz!/replay_e.npy",
+      "bytes": 152,
+      "sha256": "65f4cb6cbe82b64bc69ef0aef77dfefb6b9986ed54234e8147e8b83cb971cc52"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/diagnostics.npz!/replay_loss.npy",
+      "bytes": 136,
+      "sha256": "ce47850ba12f7bd96bfc40d0a2aa9a05ea16b9eb6f5d796c9a424d1636e8e8e5"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/diagnostics.npz!/detach_h.npy",
+      "bytes": 136,
+      "sha256": "9f661e5eebe9270802ed6566fb66c171dda0b6b97010b4385f3fed0560d46b7b"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/diagnostics.npz!/detach_e.npy",
+      "bytes": 152,
+      "sha256": "52677835c3ada581b5073ce9b9f219b5977a073308359d839edfacd594f6064f"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/diagnostics.npz!/detach_loss.npy",
+      "bytes": 136,
+      "sha256": "9cb82af96627f38daabf67fa0b18ecf3f9748a2f647e0bb51063a5d8f3132082"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/fd-events.jsonl",
+      "bytes": 22494,
+      "sha256": "688dd70dce2f975e78c2ba3dc26ff85e5428d70711e651994a82732d4e140592"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/old_checkpoint.npz",
+      "bytes": 3916,
+      "sha256": "229ca303d7c483e379b7a375d5c1f70d56d6a2b273f792f1d814d796630bab27"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/old_checkpoint.npz!/p_Wx.npy",
+      "bytes": 136,
+      "sha256": "cde37045cac09dffa4efd54ea7242011ea9bbc1388af5a6f4266a71f52e23ec7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/old_checkpoint.npz!/p_bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/old_checkpoint.npz!/p_decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/old_checkpoint.npz!/p_Wh.npy",
+      "bytes": 144,
+      "sha256": "2d23499d5c3ba6ed2ecc693c096c937571a4cd80b693436dc8661d9e06b9381d"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/old_checkpoint.npz!/p_bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/old_checkpoint.npz!/p_Wy.npy",
+      "bytes": 144,
+      "sha256": "4c77364d6a5d6e3ca2cf553878ca56f40ca66d78f1076d6cf5f8f63f4533689d"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/old_checkpoint.npz!/p_by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/old_checkpoint.npz!/m_Wx.npy",
+      "bytes": 136,
+      "sha256": "2cabcb9773848419128d4465abee37919bc98536ae2a4bf90135f88a885cc8a1"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/old_checkpoint.npz!/m_bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/old_checkpoint.npz!/m_decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/old_checkpoint.npz!/m_Wh.npy",
+      "bytes": 144,
+      "sha256": "8715558a765cefee32f7de88f3c2a4a9874705d156cb3324c8dc76c81b0b01f7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/old_checkpoint.npz!/m_bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/old_checkpoint.npz!/m_Wy.npy",
+      "bytes": 144,
+      "sha256": "41ec83527689de534587bfaeb08dcd8fc9006051e9bd829bc7d8b19b1fbc39de"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/old_checkpoint.npz!/m_by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/old_checkpoint.npz!/v_Wx.npy",
+      "bytes": 136,
+      "sha256": "2cabcb9773848419128d4465abee37919bc98536ae2a4bf90135f88a885cc8a1"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/old_checkpoint.npz!/v_bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/old_checkpoint.npz!/v_decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/old_checkpoint.npz!/v_Wh.npy",
+      "bytes": 144,
+      "sha256": "8715558a765cefee32f7de88f3c2a4a9874705d156cb3324c8dc76c81b0b01f7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/old_checkpoint.npz!/v_bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/old_checkpoint.npz!/v_Wy.npy",
+      "bytes": 144,
+      "sha256": "41ec83527689de534587bfaeb08dcd8fc9006051e9bd829bc7d8b19b1fbc39de"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/old_checkpoint.npz!/v_by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/origin.snapshot",
+      "bytes": 692,
+      "sha256": "a79007e0d1872e67de6edf0a031dbcd545e69a4b407c57de94be0b50fc2b9155"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/replay-fd-grid00.npz",
+      "bytes": 252,
+      "sha256": "a4c78e8297134ffcd0033191081361c52937586330986d50e4b054a5241bdaa6"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/replay-fd-grid00.npz!/derivatives.npy",
+      "bytes": 208,
+      "sha256": "e498f06061024bebb406ef2a91cf2cf0313002024631517b68c390075a0ece58"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/replay-fd-grid01.npz",
+      "bytes": 250,
+      "sha256": "bb5a24e4856d797d4d73fb905b60653837050231a31ee2f04b9e53e267736f26"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/replay-fd-grid01.npz!/derivatives.npy",
+      "bytes": 208,
+      "sha256": "6224f7355c08986b353b845fd2c6f396bc2c4f3e2bafb2849cff4d6dc4ac2e12"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/replay-fd-grid02.npz",
+      "bytes": 249,
+      "sha256": "275004e7531d42ce5a0d53dd423d87fd040f4e71e27ced117531e30dbff6b3ed"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/replay-fd-grid02.npz!/derivatives.npy",
+      "bytes": 208,
+      "sha256": "ce24d87c0eb6e455563bf79ace8359fdb17cdcaf407d8be5cb129e255c428275"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/replay.proposal",
+      "bytes": 5806,
+      "sha256": "546823e87659033379f2a0d60283a16fe6d23bf50ef66fe449b875811d59ecce"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/replay_initial.snapshot",
+      "bytes": 4094,
+      "sha256": "19bfe58a969d4d2d5004afbdfad4d6e3f82d07c0ce6264427b7c86fc84b89d6c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/replay_terminal.snapshot",
+      "bytes": 4094,
+      "sha256": "5c4014969805f58239abb30c73f3b9131f3906090ed751fb83ce323a16e6520c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/result.json",
+      "bytes": 1625,
+      "sha256": "1d9c08dfa6089b52bc43f6d44bfcb0de9e68719e66057de7795cbc3cf8283838"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/source-bptt.json",
+      "bytes": 104,
+      "sha256": "ec92f53015ff2a6890e4b7f18b04d3f9ee6272651e24063bfb10a44d77b58f53"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/source-bptt.npz",
+      "bytes": 1298,
+      "sha256": "ade5416e67d21ea80c88eb6e400d15716ab839f2033ee69f466d3487016bbe8f"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/source-bptt.npz!/Wx.npy",
+      "bytes": 136,
+      "sha256": "31c36ebc5ed10c74540bbd32b345cdf13c528834b6c6eb8239579fcad438de15"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/source-bptt.npz!/bx.npy",
+      "bytes": 136,
+      "sha256": "b9dcc3d80ee86104f7e0fa2d1443c4673a62bd0f03f911a3fea724188e148d18"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/source-bptt.npz!/decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/source-bptt.npz!/Wh.npy",
+      "bytes": 144,
+      "sha256": "8715558a765cefee32f7de88f3c2a4a9874705d156cb3324c8dc76c81b0b01f7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/source-bptt.npz!/bh.npy",
+      "bytes": 136,
+      "sha256": "be9df507dff373170789b6ec8de1d9fac81783aacdaa8227465b8ad5d70eb2e3"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/source-bptt.npz!/Wy.npy",
+      "bytes": 144,
+      "sha256": "41ec83527689de534587bfaeb08dcd8fc9006051e9bd829bc7d8b19b1fbc39de"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/source-bptt.npz!/by.npy",
+      "bytes": 144,
+      "sha256": "c5a9d598469db86781ad651c736384714aefc78ecdcec31064809008a8fcc81a"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/stale-probe.npz",
+      "bytes": 2551,
+      "sha256": "1db2aff4e467147b9851473c152cff4c61664ebf4140995918470d4f46c2114e"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/stale-probe.npz!/h.npy",
+      "bytes": 136,
+      "sha256": "9f661e5eebe9270802ed6566fb66c171dda0b6b97010b4385f3fed0560d46b7b"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/stale-probe.npz!/e.npy",
+      "bytes": 152,
+      "sha256": "c53c0efdad398fcb5e30fbf4f02b138c64d99980b0c02d6a392f63d127193bb6"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/stale-probe.npz!/teacher.npy",
+      "bytes": 136,
+      "sha256": "824fd6610c452362d914e66a26acc5d39686023ecc06de22dee3e7f25cc32506"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/stale-probe.npz!/alpha.npy",
+      "bytes": 136,
+      "sha256": "0040e6abf1f9e563e010c569e7102acd43209f505f5cb91b888cf9da1b07c40f"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/stale-probe.npz!/expected_encoder_bias.npy",
+      "bytes": 152,
+      "sha256": "87a65bf884a3e1f19939cafe08418cdb292612a5a01a03a1dedbeb4f921f7789"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/stale-probe.npz!/invalid_gradient_Wh.npy",
+      "bytes": 144,
+      "sha256": "e49607e3e3d6699a3c24483457631274aa6b5ce4a1cdfd140df697e28a45987e"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/stale-probe.npz!/invalid_gradient_bh.npy",
+      "bytes": 136,
+      "sha256": "c35b1282daafaeeff8db8fdb273407119e52152373b336acd7b8b44bbc99ee93"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/stale-probe.npz!/invalid_gradient_Wy.npy",
+      "bytes": 144,
+      "sha256": "c232d8d405ebc81e469626651ee18d6e5c84a1e38363f21c757aad206c845556"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/stale-probe.npz!/invalid_gradient_by.npy",
+      "bytes": 144,
+      "sha256": "e13dc407c8ec3589216a5b37f303e7f231bca56b87424bd343f03e5f150ca565"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/stale-probe.npz!/invalid_gradient_Wx.npy",
+      "bytes": 136,
+      "sha256": "3979cc8ded90b22ff76a41f39e83761c2ef0187d459d90b1ff0142913beafdd9"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/stale-probe.npz!/invalid_gradient_bx.npy",
+      "bytes": 136,
+      "sha256": "6b24524d4f614f60ee47e8d7e2f0a5a7f6114f87f64e146f23dceadb983e4ddf"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/stale-probe.npz!/invalid_gradient_decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update-execution.json",
+      "bytes": 111,
+      "sha256": "0982a1181621b258c5cee58cfb2aba457a300248d1a7643f41d6afea3025d6a1"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_after.npz",
+      "bytes": 3910,
+      "sha256": "f2d56af4a97efcbc1696e02fc0546537af49aab95c9794445a52895e20826264"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_after.npz!/p_Wx.npy",
+      "bytes": 136,
+      "sha256": "2cabcb9773848419128d4465abee37919bc98536ae2a4bf90135f88a885cc8a1"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_after.npz!/p_bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_after.npz!/p_decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_after.npz!/p_Wh.npy",
+      "bytes": 144,
+      "sha256": "2d23499d5c3ba6ed2ecc693c096c937571a4cd80b693436dc8661d9e06b9381d"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_after.npz!/p_bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_after.npz!/p_Wy.npy",
+      "bytes": 144,
+      "sha256": "4c77364d6a5d6e3ca2cf553878ca56f40ca66d78f1076d6cf5f8f63f4533689d"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_after.npz!/p_by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_after.npz!/m_Wx.npy",
+      "bytes": 136,
+      "sha256": "2cabcb9773848419128d4465abee37919bc98536ae2a4bf90135f88a885cc8a1"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_after.npz!/m_bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_after.npz!/m_decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_after.npz!/m_Wh.npy",
+      "bytes": 144,
+      "sha256": "8715558a765cefee32f7de88f3c2a4a9874705d156cb3324c8dc76c81b0b01f7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_after.npz!/m_bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_after.npz!/m_Wy.npy",
+      "bytes": 144,
+      "sha256": "41ec83527689de534587bfaeb08dcd8fc9006051e9bd829bc7d8b19b1fbc39de"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_after.npz!/m_by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_after.npz!/v_Wx.npy",
+      "bytes": 136,
+      "sha256": "2cabcb9773848419128d4465abee37919bc98536ae2a4bf90135f88a885cc8a1"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_after.npz!/v_bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_after.npz!/v_decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_after.npz!/v_Wh.npy",
+      "bytes": 144,
+      "sha256": "8715558a765cefee32f7de88f3c2a4a9874705d156cb3324c8dc76c81b0b01f7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_after.npz!/v_bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_after.npz!/v_Wy.npy",
+      "bytes": 144,
+      "sha256": "41ec83527689de534587bfaeb08dcd8fc9006051e9bd829bc7d8b19b1fbc39de"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_after.npz!/v_by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_before.npz",
+      "bytes": 3916,
+      "sha256": "229ca303d7c483e379b7a375d5c1f70d56d6a2b273f792f1d814d796630bab27"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_before.npz!/p_Wx.npy",
+      "bytes": 136,
+      "sha256": "cde37045cac09dffa4efd54ea7242011ea9bbc1388af5a6f4266a71f52e23ec7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_before.npz!/p_bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_before.npz!/p_decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_before.npz!/p_Wh.npy",
+      "bytes": 144,
+      "sha256": "2d23499d5c3ba6ed2ecc693c096c937571a4cd80b693436dc8661d9e06b9381d"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_before.npz!/p_bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_before.npz!/p_Wy.npy",
+      "bytes": 144,
+      "sha256": "4c77364d6a5d6e3ca2cf553878ca56f40ca66d78f1076d6cf5f8f63f4533689d"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_before.npz!/p_by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_before.npz!/m_Wx.npy",
+      "bytes": 136,
+      "sha256": "2cabcb9773848419128d4465abee37919bc98536ae2a4bf90135f88a885cc8a1"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_before.npz!/m_bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_before.npz!/m_decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_before.npz!/m_Wh.npy",
+      "bytes": 144,
+      "sha256": "8715558a765cefee32f7de88f3c2a4a9874705d156cb3324c8dc76c81b0b01f7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_before.npz!/m_bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_before.npz!/m_Wy.npy",
+      "bytes": 144,
+      "sha256": "41ec83527689de534587bfaeb08dcd8fc9006051e9bd829bc7d8b19b1fbc39de"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_before.npz!/m_by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_before.npz!/v_Wx.npy",
+      "bytes": 136,
+      "sha256": "2cabcb9773848419128d4465abee37919bc98536ae2a4bf90135f88a885cc8a1"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_before.npz!/v_bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_before.npz!/v_decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_before.npz!/v_Wh.npy",
+      "bytes": 144,
+      "sha256": "8715558a765cefee32f7de88f3c2a4a9874705d156cb3324c8dc76c81b0b01f7"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_before.npz!/v_bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_before.npz!/v_Wy.npy",
+      "bytes": 144,
+      "sha256": "41ec83527689de534587bfaeb08dcd8fc9006051e9bd829bc7d8b19b1fbc39de"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/analytic_kernel_switch/update_before.npz!/v_by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/results/report.json",
+      "bytes": 4690,
+      "sha256": "baea3ce4d1edf189a3f67e780917b68692d5ce20af0fb87875be7e2264e0b3d0"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/vendor/hepta_pred1/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/vendor/hepta_pred1/models.py",
+      "bytes": 14845,
+      "sha256": "bbf3ead13ed5eb96cafa64be1a71bf253881ab4497d7133417f5fc4bb4b33a2b"
+    },
+    {
+      "path": "cloud-evidence.tar.gz!/source/version_boundary.py",
+      "bytes": 6991,
+      "sha256": "e3dc1c65c1a49902fe863d893320c866f92c968f994e7205acaf5da96884140a"
+    },
+    {
+      "path": "control-evidence.tar.gz",
+      "bytes": 42082,
+      "sha256": "53a24e1e3f05188e4cfd798c5e6bd3f8f5192c9930022e995abad88389e95950"
+    },
+    {
+      "path": "control-evidence.tar.gz!/CLOUD_PAYLOAD_MANIFEST.json",
+      "bytes": 865,
+      "sha256": "58a45cd316e2a31ab96b9d5041b14cb3393fa19bf86c4817916f72cae5236f6c"
+    },
+    {
+      "path": "control-evidence.tar.gz!/FORMAT.json",
+      "bytes": 3469,
+      "sha256": "1e6f12b9fcbc6596c2699bfdf1b1e1eeeab2ec36036d5272fa12f6f4752bf177"
+    },
+    {
+      "path": "control-evidence.tar.gz!/QA_EXECUTION.json",
+      "bytes": 333,
+      "sha256": "abb46c3a34c9399c624ac8483733d25595f69dbf99f955b36aade382d76f53e4"
+    },
+    {
+      "path": "control-evidence.tar.gz!/cloud/DOWNLOAD.json",
+      "bytes": 1569,
+      "sha256": "df32106dbadb62f540bae52a595f511e89581412a13863bde33e4f68f40157fb"
+    },
+    {
+      "path": "control-evidence.tar.gz!/cloud/boundary-summary.json",
+      "bytes": 2009,
+      "sha256": "8d15611f7cac5d5a73f2408f696d11535017c34d5f3c8cd9a7efc6f021614b46"
+    },
+    {
+      "path": "control-evidence.tar.gz!/cloud/provider.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "control-evidence.tar.gz!/cloud/provider.stdout",
+      "bytes": 1613,
+      "sha256": "983f5cfa8cb93bb6094608412096488b0d7b04807aaeea7cb74ea2456d3792f5"
+    },
+    {
+      "path": "control-evidence.tar.gz!/cloud_source.py",
+      "bytes": 38404,
+      "sha256": "6a15f71f08664b7a5a988215336941f9eaaac5a9a997ecf2a1fb2611ac4d24ff"
+    },
+    {
+      "path": "control-evidence.tar.gz!/control/DOWNLOAD_AND_TERMINAL_STATUS.json",
+      "bytes": 2329,
+      "sha256": "8f04b8c0dcefc3bb9405b7daeddbf20419c5e1f13aba277dad79b099fe361c89"
+    },
+    {
+      "path": "control-evidence.tar.gz!/control/ORCHESTRATION.json",
+      "bytes": 68411,
+      "sha256": "119cf970268d6c9a70453eaf8b724e6bb852ac2aed5fd6b3c827bf10ea13339e"
+    },
+    {
+      "path": "control-evidence.tar.gz!/control/TERMINAL.json",
+      "bytes": 8031,
+      "sha256": "7240925433f29c456ab9a05be9d1afccc1e7dfe7c2b09902253f545e767f3499"
+    },
+    {
+      "path": "control-evidence.tar.gz!/control/format.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "control-evidence.tar.gz!/control/format.stdout",
+      "bytes": 73,
+      "sha256": "b6a6d5ad920f48c9b49a3ca8c2308227b7849b9e0a498dc452f3a7bd2f7fb752"
+    },
+    {
+      "path": "control-evidence.tar.gz!/qa.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "control-evidence.tar.gz!/qa.stdout",
+      "bytes": 1703,
+      "sha256": "f18f497ef5a79e99028d3e56ff92ae093b6e874119aa2a04b10e2d5d37ff6182"
+    },
+    {
+      "path": "diag_trace.py",
+      "bytes": 13395,
+      "sha256": "7c3953512840828e7e8888ffda9b090838b691a81ffb7928a36720ec71b5a734"
+    },
+    {
+      "path": "experiment.py",
+      "bytes": 19441,
+      "sha256": "5abc67f2e51cf8b54c396e29357e1101a168f391277add1241ee5b9ecf2bc3d2"
+    },
+    {
+      "path": "frozen-source.tar.gz",
+      "bytes": 25875,
+      "sha256": "bfc1c08fa03c8f112683630fbcb661e89208860794981fcfb2eaacf5fac0f11a"
+    },
+    {
+      "path": "frozen-source.tar.gz!/PLAN.json",
+      "bytes": 8181,
+      "sha256": "67252bdf742c194c12039b0dd3dabfbff8ae33ddedaa902a304c365b02619e7d"
+    },
+    {
+      "path": "frozen-source.tar.gz!/PRE_EXECUTION_SOURCE_MANIFEST.json",
+      "bytes": 2425,
+      "sha256": "0a4a6a74bf47e4672c7033772d1e184e2c6e5923d0e7d076c9a43f9dddc037e6"
+    },
+    {
+      "path": "frozen-source.tar.gz!/THEORY.zh-CN.md",
+      "bytes": 9465,
+      "sha256": "e897a50d4476f0a0655b44b3507d276b5df63b924aebc1a134ddfa60d320ff67"
+    },
+    {
+      "path": "frozen-source.tar.gz!/UPSTREAM_INPUTS.json",
+      "bytes": 803,
+      "sha256": "1c89f3a742ed565c22df246dd3088f41e683ac1d1cf92fd447d5feac8f04a113"
+    },
+    {
+      "path": "frozen-source.tar.gz!/diag_trace.py",
+      "bytes": 13395,
+      "sha256": "7c3953512840828e7e8888ffda9b090838b691a81ffb7928a36720ec71b5a734"
+    },
+    {
+      "path": "frozen-source.tar.gz!/experiment.py",
+      "bytes": 19441,
+      "sha256": "5abc67f2e51cf8b54c396e29357e1101a168f391277add1241ee5b9ecf2bc3d2"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/actual_full_fit/parameters.json",
+      "bytes": 1055,
+      "sha256": "58bbfe8fd1e4980a7f48d9a98f5db38dd538752bd38f82218d587864b901fd44"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/actual_full_fit/parameters.npz",
+      "bytes": 1302,
+      "sha256": "31a6af3268794f62c737af4b7ddf61846017a47d5a876b75297168eaa3b93bf2"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/actual_full_fit/parameters.npz!/Wx.npy",
+      "bytes": 136,
+      "sha256": "cde37045cac09dffa4efd54ea7242011ea9bbc1388af5a6f4266a71f52e23ec7"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/actual_full_fit/parameters.npz!/bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/actual_full_fit/parameters.npz!/decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/actual_full_fit/parameters.npz!/Wh.npy",
+      "bytes": 144,
+      "sha256": "2d23499d5c3ba6ed2ecc693c096c937571a4cd80b693436dc8661d9e06b9381d"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/actual_full_fit/parameters.npz!/bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/actual_full_fit/parameters.npz!/Wy.npy",
+      "bytes": 144,
+      "sha256": "4c77364d6a5d6e3ca2cf553878ca56f40ca66d78f1076d6cf5f8f63f4533689d"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/actual_full_fit/parameters.npz!/by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/actual_readout_only_fit/parameters.json",
+      "bytes": 1055,
+      "sha256": "1478fe9d216ea5116613535c93a6e13dfeb65f2276e2561b8ac50579ce3d2113"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/actual_readout_only_fit/parameters.npz",
+      "bytes": 1298,
+      "sha256": "d217e5e68771c3175defbe41eb68c6b61c5e34742a3923ce1d37c87e76f0995b"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/actual_readout_only_fit/parameters.npz!/Wx.npy",
+      "bytes": 136,
+      "sha256": "cde37045cac09dffa4efd54ea7242011ea9bbc1388af5a6f4266a71f52e23ec7"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/actual_readout_only_fit/parameters.npz!/bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/actual_readout_only_fit/parameters.npz!/decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/actual_readout_only_fit/parameters.npz!/Wh.npy",
+      "bytes": 144,
+      "sha256": "8715558a765cefee32f7de88f3c2a4a9874705d156cb3324c8dc76c81b0b01f7"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/actual_readout_only_fit/parameters.npz!/bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/actual_readout_only_fit/parameters.npz!/Wy.npy",
+      "bytes": 144,
+      "sha256": "4c77364d6a5d6e3ca2cf553878ca56f40ca66d78f1076d6cf5f8f63f4533689d"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/actual_readout_only_fit/parameters.npz!/by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/analytic_kernel_switch/parameters.json",
+      "bytes": 1055,
+      "sha256": "58bbfe8fd1e4980a7f48d9a98f5db38dd538752bd38f82218d587864b901fd44"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/analytic_kernel_switch/parameters.npz",
+      "bytes": 1302,
+      "sha256": "31a6af3268794f62c737af4b7ddf61846017a47d5a876b75297168eaa3b93bf2"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/analytic_kernel_switch/parameters.npz!/Wx.npy",
+      "bytes": 136,
+      "sha256": "cde37045cac09dffa4efd54ea7242011ea9bbc1388af5a6f4266a71f52e23ec7"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/analytic_kernel_switch/parameters.npz!/bx.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/analytic_kernel_switch/parameters.npz!/decay.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/analytic_kernel_switch/parameters.npz!/Wh.npy",
+      "bytes": 144,
+      "sha256": "2d23499d5c3ba6ed2ecc693c096c937571a4cd80b693436dc8661d9e06b9381d"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/analytic_kernel_switch/parameters.npz!/bh.npy",
+      "bytes": 136,
+      "sha256": "02fcf6a2d17f32c6d543e461ca7153bb33744f77743d69e715d9cfbce788ca0c"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/analytic_kernel_switch/parameters.npz!/Wy.npy",
+      "bytes": 144,
+      "sha256": "4c77364d6a5d6e3ca2cf553878ca56f40ca66d78f1076d6cf5f8f63f4533689d"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/analytic_kernel_switch/parameters.npz!/by.npy",
+      "bytes": 144,
+      "sha256": "3afed06dabc0d9764715404234454ed2e41c4e2dc175c1f257c5e76387176491"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/inputs.npz",
+      "bytes": 789,
+      "sha256": "0118b5815c251b244df849835ac384e4be6610ee8f7914eea54783911a4e7a70"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/inputs.npz!/history.npy",
+      "bytes": 144,
+      "sha256": "46e04f52768cd61adceac936567e34887755721ea1736fbab1f4b4061f29bdb5"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/inputs.npz!/action.npy",
+      "bytes": 136,
+      "sha256": "2cabcb9773848419128d4465abee37919bc98536ae2a4bf90135f88a885cc8a1"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/inputs.npz!/allowed.npy",
+      "bytes": 130,
+      "sha256": "0b4891e3ac530711241d972a2b8d57fc63ad9b1d7f3b201b51243979bd0d8b8c"
+    },
+    {
+      "path": "frozen-source.tar.gz!/fixtures/inputs.npz!/weights.npy",
+      "bytes": 136,
+      "sha256": "23dd9625d24644656662ca7303243396e67b51e057569add945ffb4505059573"
+    },
+    {
+      "path": "frozen-source.tar.gz!/vendor/hepta_pred1/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "frozen-source.tar.gz!/vendor/hepta_pred1/models.py",
+      "bytes": 14845,
+      "sha256": "bbf3ead13ed5eb96cafa64be1a71bf253881ab4497d7133417f5fc4bb4b33a2b"
+    },
+    {
+      "path": "frozen-source.tar.gz!/version_boundary.py",
+      "bytes": 6991,
+      "sha256": "e3dc1c65c1a49902fe863d893320c866f92c968f994e7205acaf5da96884140a"
+    },
+    {
+      "path": "qa_readback.py",
+      "bytes": 9791,
+      "sha256": "a62f81664d4f39854f0ee0a8570c4bea0a053856b9bf045310806830f6db3b03"
+    },
+    {
+      "path": "version_boundary.py",
+      "bytes": 6991,
+      "sha256": "e3dc1c65c1a49902fe863d893320c866f92c968f994e7205acaf5da96884140a"
+    }
+  ],
+  "scope": "Read-only bounded heuristic credential and signed-URL pattern scan of all publication files and every tar/NPZ/zip member; not a proof of absence. This scan record and the subsequently generated publication manifest are excluded to avoid self-reference."
+}
