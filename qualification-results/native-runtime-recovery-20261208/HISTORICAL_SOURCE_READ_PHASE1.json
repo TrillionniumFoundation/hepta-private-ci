@@ -1,0 +1,214 @@
+{
+  "schema": "hepta.runtime.historical-source-read-phase.v1",
+  "pretest_code_commit": "2343f31",
+  "postfmt_code_commit": "111109c275b937865b46a99efddf511f79ae9808",
+  "changed_lines": 58,
+  "host": "desktop",
+  "source_package": {
+    "sha256": "f9db54667d1e3120d2bc7ebe91b5c0280c8ecb35cb06db7e35097b552f11d1d5",
+    "size": 13642
+  },
+  "sync_job": "1a25470f8e6-e37d-1ae68",
+  "gate": {
+    "at_unix_ms": 1796713822956,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a25477b090-e37d-1aee1",
+    "launch_nonce": "fb73bfdae7265bb29c5cd9ef1d44dfa8",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 1037,
+        "stored": 1037
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "test_summary": {
+    "nextest": "c4b2091e-6435-442f-87b3-881722c96f09",
+    "passed": 394,
+    "failed": 0,
+    "test_seconds": 67.42,
+    "build_and_test_ns": 347939360513
+  },
+  "joint_memory_check": {
+    "code_commit": "c1d7baa",
+    "nextest": "d5c093ab-239c-440e-b73b-61d33245bf80",
+    "passed": 1,
+    "test_seconds": 4.434,
+    "build_and_test_ns": 10400354517
+  },
+  "original_driver_stdout_records": [
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--retries",
+        "0"
+      ],
+      "returncode": 0,
+      "wall_ns": 347939360513
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--retries",
+        "0",
+        "--run-ignored",
+        "only",
+        "-E",
+        "test(source_memory_artifact::tests::read_original_cold_artifacts_and_rehashed_mutants)"
+      ],
+      "returncode": 0,
+      "wall_ns": 10400354517
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "/home/qian-qi/.cargo/bin/just",
+            "test",
+            "-p",
+            "codex-hepta-agentd",
+            "--retries",
+            "0"
+          ],
+          "returncode": 0,
+          "wall_ns": 347939360513
+        },
+        {
+          "argv": [
+            "/home/qian-qi/.cargo/bin/just",
+            "test",
+            "-p",
+            "codex-hepta-agentd",
+            "--retries",
+            "0",
+            "--run-ignored",
+            "only",
+            "-E",
+            "test(source_memory_artifact::tests::read_original_cold_artifacts_and_rehashed_mutants)"
+          ],
+          "returncode": 0,
+          "wall_ns": 10400354517
+        }
+      ],
+      "new_model_forwards": 0,
+      "new_program_executions": 0,
+      "new_training": 0,
+      "original_artifact_files": 33,
+      "result": "PASS",
+      "schema": "hepta.native-memory-artifact-gate.v1",
+      "source_files": 1924,
+      "source_unchanged": true
+    }
+  ],
+  "counter_scope_correction": "Original driver RESULT counters new_model_forwards/new_program_executions/new_training = 0 describe only the new read-only Memory artifact check. They do not enumerate the entire package's existing numeric-fit or process-driver fixtures; no aggregate-zero claim is made.",
+  "scope": "Historical read omits numerical activation lease/cache reuse; CURRENT Artifact/Memory/Dataset/selector/correction/revocation/unlearning checks retained. New effects retain original preflight/live leases.",
+  "fix": {
+    "at_unix_ms": 1796714039843,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2547f096c-e37d-1af8f",
+    "launch_nonce": "d4bdc61375b8cd0d9db1c78e40f3381c",
+    "log_bytes": {
+      "stderr": {
+        "seen": 74476,
+        "stored": 74476
+      },
+      "stdout": {
+        "seen": 0,
+        "stored": 0
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "fmt": {
+    "job": "1a254811f9b-e37d-1afb9",
+    "exit_code": 0,
+    "wall_ns": 9703031484,
+    "posttest_fix_changed": []
+  },
+  "postfmt_snapshot": {
+    "path": "/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261208-recovery/history-ms-postfmt-v1.json.gz",
+    "size": 39901,
+    "sha256": "8f879ec2276daba2166cb637ab5996e74e8574069fe31ad0c424a098986963f7",
+    "files": [
+      {
+        "path": "codex-rs/hepta-agentd/src/observed_goal_error_shadow.rs",
+        "bytes": 17332,
+        "sha256": "af7fa123ce541f1d42eb0a2884d2b9761360cb2a2934d507f683187a3d87227e"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/observed_goal_error_prospective.rs",
+        "bytes": 7422,
+        "sha256": "50e3f811d217385ddcbeba266b8a1665bdd929d7492390e9f2e1e2e1216e9171"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/observed_goal_error_shadow_tests.rs",
+        "bytes": 11462,
+        "sha256": "5da7e5ec2e56c00e56b6192ad2b58dd9cb37fbdae805ae02fe20a30b3d66efed"
+      }
+    ]
+  },
+  "tests_after_fix_or_fmt": false,
+  "original_b73": {
+    "current_admission": "HOLD_EXPIRED_SELECTOR_MANIFEST_AND_TRUST",
+    "new_scientific_cases": 0,
+    "candidate_adopted": false,
+    "paired_ips_difference": 0
+  },
+  "remaining": "Original-owner complete policy projection and actual archival IPS are next separate phases; cross-trust rotation historical-leaf withdrawal is not claimed closed.",
+  "joint_dependencies": {
+    "source_memory_code": "c1d7baa596ee3a18ccf80f95833315958ba1f539",
+    "neuron_carrier_source": "71f6b68342be6b5b06729aa9de6cab38343b0130",
+    "neuron_carrier_fixture": "ab3870a1b08e3d7c0a8fb74776c07e40bab32e10",
+    "neuron_carrier_evidence": "f223d60c3ce0ace90e7162b306bcf70b0e535296"
+  }
+}
