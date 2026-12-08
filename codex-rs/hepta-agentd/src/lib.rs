@@ -107,6 +107,8 @@ mod shared_terminal_clock;
 mod shared_terminal_publication;
 mod shared_terminal_runtime;
 mod shared_terminal_source_binding;
+mod source_memory_artifact;
+mod source_memory_raw;
 mod state;
 pub use cell_head_artifact_publication::CELL_HEAD_PUBLICATION_PROFILE_V1;
 pub use cell_head_artifact_publication::CellHeadPublicationErrorV1;
@@ -275,6 +277,8 @@ pub use shared_terminal_runtime::SignedNativeTerminalOutcomeV1;
 pub use shared_terminal_runtime::decode_native_terminal_capture_payload_v1;
 pub use shared_terminal_runtime::native_terminal_capture_payload_v1;
 pub use shared_terminal_runtime::native_terminal_outcome_relation_payload_v1;
+pub use source_memory_artifact::SourceMemoryArtifactPinsV1;
+pub use source_memory_artifact::SourceMemoryArtifactV1;
 #[doc(hidden)]
 pub mod test_support;
 mod topology_plasticity_host;
