@@ -65,7 +65,9 @@
     "identity_rounding_evidence_archive": "1a253d956fb-e37d-1a5d2",
     "native_live_action_port_qualification_passed": "1a253dcebf3-e37d-1a5fa",
     "port_evidence_archive": "1a253f5a5fe-e37d-1a7b4",
-    "actual_semantic_router_fit_v1": "1a253f78491-e37d-1a7d8"
+    "actual_semantic_router_fit_v1": "1a253f78491-e37d-1a7d8",
+    "router_dev_archive": "1a253fb987d-e37d-1a817",
+    "editability_native": "1a2540e61a8-e37d-1a907"
   },
   "scope_limits": [
     "No main merge, HIA change or production model adoption.",
@@ -143,6 +145,23 @@
       "tree": "0a8044524606655d5a7c2cfd4e57265a148f2170",
       "branch": "research/cell-circuit-exact-identity-20261208-7846",
       "pr": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8141"
+    },
+    {
+      "stage": 7,
+      "local_sha": "2e5fdfcfcb033ac1efe49be9ba1151a6d223f739",
+      "remote_sha": "a2df46028d10867f7da21b99f02d92b8ed0f5137",
+      "tree": "19b1698a7ee3d29b4ece9be09be081e567c3b105",
+      "branch": "research/cell-circuit-live-port-20261208-7846",
+      "pr": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8142"
+    },
+    {
+      "stage": 8,
+      "local_sha": "ab6d5830966f086eae620944290b9e83ef7a6df9",
+      "remote_sha": "32af5b328f6da17c4d7814f8984f797e0e549f3c",
+      "tree": "0319adb9a5b90e6315494f010860f552f063d50e",
+      "branch": "research/cell-circuit-semantic-router-fit-20261208-7846",
+      "pr": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8161",
+      "number": 8161
     }
   ],
   "native_qualification_v2": {
@@ -173,7 +192,7 @@
     "actual_failed_child_calls": 1,
     "pre_dispatch_refusals": 3,
     "production_authority_claimed": false,
-    "publication": "pending stacked extension",
+    "publication": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8142",
     "purpose": "actual native logits before each semantic experiment action; per-episode router only at entry"
   },
   "integer_rounding_bug": {
@@ -222,7 +241,13 @@
       "Exact code tree mapped to #8128; unavailable older local commit hashes are not GitHub ancestors.",
       "Root owns draft publication; neuron agent continues new 3072 block-row / 128 Memory chunk / 8MiB profile.",
       "Outside-codex MODULES.json exact bytes independently matched GitHub base SHA be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5; original manifest omission explicitly supplemented."
-    ]
+    ],
+    "publication": {
+      "evidence_pr": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8160",
+      "head": "0ab1485ba81b3bbdea7d5cf913a89d400f9f6e25",
+      "source_stack": "#8143-#8159",
+      "codex_tree": "ac3e6b9ac9f1ed1101230eb7531a15ccc4149a10"
+    }
   },
   "agent_progress_checkpoint": {
     "chain": "BEP52 #1083 head68b9154; actual signed pair15 parent10 child15, 5Gain/10NoGain/0Negative; known future and duplicate refuse; historical-only cold replay; Evaluation false, M12 unsettled; final cost incomplete including unknown launch fenced through official retire_unobserved.",
@@ -238,5 +263,36 @@
     "development_tool_calls": 38,
     "final_seeds_drawn": false,
     "input_sha256": "f2747bda8f716d4ad374aa83b16dbbefb97dfc6efb93cfc391a3faa6399b77c1"
+  },
+  "editability": {
+    "protocol_sha256": "c8e04b1ee68a29643eaa0502d25c477e4ddc9a32b8ac5ec0ff86ba6977b76e06",
+    "local_result": "editability-study-v1/RESULT.json",
+    "known_train": 111,
+    "known_retention": 8,
+    "combined_exact_ranks": [
+      119,
+      119,
+      119,
+      119
+    ],
+    "exact_dual_infeasible_rows": 7,
+    "tested_rows": 8,
+    "fixed_box": [
+      -8,
+      8
+    ],
+    "note": "Exact one-hot plus exact old retention logits only, not proof that action classification is impossible. Bounded max-margin follow-on pending.",
+    "native_job": "1a2540e61a8-e37d-1a907",
+    "actual_native_head_rows": 476,
+    "actual_native_processes": 8,
+    "protected_actions_preserved": [
+      8,
+      8
+    ],
+    "maximum_native_protected_logit_shift": [
+      2,
+      1
+    ],
+    "new_semantic_samples": 0
   }
 }
