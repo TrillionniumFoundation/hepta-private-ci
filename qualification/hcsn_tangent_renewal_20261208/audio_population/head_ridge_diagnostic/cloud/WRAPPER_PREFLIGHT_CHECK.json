@@ -1,0 +1,102 @@
+{
+  "all_checks_passed": true,
+  "cases": {
+    "missing_cc": {
+      "actual_compiler_invocations": 0,
+      "artifact_bytes": 1030,
+      "artifact_sha256": "2d76f5253febf4e761bc9013fbdbac7c5a82ee69ab8576d8c77f9c2dee686d71",
+      "expected_failure_code": "CC_UNAVAILABLE",
+      "packaging_clock": {
+        "artifact_packaging_wall_seconds": 0.00026712399994721636,
+        "wrapper_parent_cpu_through_packaging": 0.0009575629999999946,
+        "wrapper_wall_through_packaging": 0.0009600679986760952
+      },
+      "passed": true,
+      "real_calibration_solves": 0,
+      "receipt": {
+        "artifact_inventory": {},
+        "automatic_retry": false,
+        "cc_available": false,
+        "compiler_invocations": 0,
+        "compiler_probe": "shutil.which('cc') only; this probe invokes no compiler",
+        "diagnostic_protocol_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "diagnostic_source_manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "execution_protocol_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "failure_code": "CC_UNAVAILABLE",
+        "original_bundle_sha256": "599deef578c943b865a7a367212f5357041775da8cdb9965dc12e26c8f780ef2",
+        "original_bundle_verified": true,
+        "original_source_manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "overlay_sha256": "5641c916d482f10740f6326c58e84891758d0e5bbca97c67cecbbcb278d7c1fd",
+        "phase": "preflight",
+        "preflight_passed": false,
+        "real_calibration_solves": 0,
+        "reaped_child_tree_cpu_including_startup_and_compiler": 0.0,
+        "scientific_child_started": false,
+        "scientific_complete": false,
+        "scope": "One exploratory head-only ridge diagnostic; original science and input bytes remain frozen.",
+        "seed": 271,
+        "time_scope": "Child-tree CPU covers the sole scientific child and descendants it reaped, including fresh compilation; the scientific driver supplies separate feature, solve, scoring, compile and full-workflow clocks. Wrapper wall excludes final zip writing and provider transfer/queueing.",
+        "tools_installed": false,
+        "verified_original_parts": [
+          "part_00.bin",
+          "part_01.bin",
+          "part_02.bin",
+          "part_03.bin"
+        ],
+        "wrapper_exception_message": "cc is unavailable; no installation or alternate backend is permitted.",
+        "wrapper_exception_type": "FileNotFoundError",
+        "wrapper_parent_cpu_until_packaging": 0.0006793790000000077,
+        "wrapper_template_sha256": "99955388ae558f1458ed7212f44d4f182e3fb9ed9c2d304c0d195073fe686c50",
+        "wrapper_wall_until_packaging": 0.0006798260001232848
+      },
+      "scientific_processes": 0
+    },
+    "missing_part": {
+      "actual_compiler_invocations": 0,
+      "artifact_bytes": 946,
+      "artifact_sha256": "0bea70249238ef457492aaf8e0ddf5c565279e78fe34459562f53f6380ee5827",
+      "expected_failure_code": "ORIGINAL_INPUT_PART_UNAVAILABLE",
+      "packaging_clock": {
+        "artifact_packaging_wall_seconds": 0.0003066509998461697,
+        "wrapper_parent_cpu_through_packaging": 0.000533184000000006,
+        "wrapper_wall_through_packaging": 0.0005352000007405877
+      },
+      "passed": true,
+      "real_calibration_solves": 0,
+      "receipt": {
+        "artifact_inventory": {},
+        "automatic_retry": false,
+        "compiler_invocations": 0,
+        "diagnostic_protocol_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "diagnostic_source_manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "execution_protocol_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "failure_code": "ORIGINAL_INPUT_PART_UNAVAILABLE",
+        "missing_original_part": "part_00.bin",
+        "original_bundle_sha256": "599deef578c943b865a7a367212f5357041775da8cdb9965dc12e26c8f780ef2",
+        "original_source_manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "overlay_sha256": "5641c916d482f10740f6326c58e84891758d0e5bbca97c67cecbbcb278d7c1fd",
+        "phase": "preflight",
+        "preflight_passed": false,
+        "real_calibration_solves": 0,
+        "reaped_child_tree_cpu_including_startup_and_compiler": 0.0,
+        "scientific_child_started": false,
+        "scientific_complete": false,
+        "scope": "One exploratory head-only ridge diagnostic; original science and input bytes remain frozen.",
+        "seed": 271,
+        "time_scope": "Child-tree CPU covers the sole scientific child and descendants it reaped, including fresh compilation; the scientific driver supplies separate feature, solve, scoring, compile and full-workflow clocks. Wrapper wall excludes final zip writing and provider transfer/queueing.",
+        "tools_installed": false,
+        "wrapper_exception_message": "Required original part unavailable: part_00.bin",
+        "wrapper_exception_type": "FileNotFoundError",
+        "wrapper_parent_cpu_until_packaging": 0.00022021400000001023,
+        "wrapper_template_sha256": "99955388ae558f1458ed7212f44d4f182e3fb9ed9c2d304c0d195073fe686c50",
+        "wrapper_wall_until_packaging": 0.00022109999918029644
+      },
+      "scientific_processes": 0
+    }
+  },
+  "cpu": 0.005755859000000002,
+  "scope": "Pure synthetic failure checks for missing original part and compiler; no real original inputs, overlay, native process, fitting or cloud request.",
+  "verifier_sha256": "597cb33e98749239a73e40e6864500df649c35dadaf1b10de8a466f851454cab",
+  "wall": 0.005755235000833636,
+  "wrapper_sha256": "99955388ae558f1458ed7212f44d4f182e3fb9ed9c2d304c0d195073fe686c50"
+}

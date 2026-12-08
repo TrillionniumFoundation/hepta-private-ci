@@ -1,0 +1,76 @@
+{
+  "schema": "hcsn-gauge-nonlinear-generator-manifest-v1",
+  "state": "sealed after root independent mathematical/source review",
+  "files": {
+    "INDEPENDENT_REVIEW.json": {
+      "sha256": "68da6c90bf7cf71c8bba87ee08680d161d473c5c0032e63602df3034d5a48005",
+      "bytes": 3793
+    },
+    "INDEPENDENT_REVIEW.md": {
+      "sha256": "67954c08129beea85ecca2a74662ad8742ff69e278b335882b594cbed63a97e0",
+      "bytes": 10153
+    },
+    "PROTOCOL.json": {
+      "sha256": "f12025a71d896f2660da4a73722ce829d89b1c4bdc3a89ae1d889b8614340599",
+      "bytes": 3471
+    },
+    "README.md": {
+      "sha256": "5c8bc84c0ac481652e989a4b7ff30d44bf43bc63f09d04273a4402a5d3516ee5",
+      "bytes": 7824
+    },
+    "RESULTS.json": {
+      "sha256": "38b5ade6e123b81a298f2ba728c6547c3eb6b3ef6e2b483dd161d2685f52268e",
+      "bytes": 189001
+    },
+    "RUN_NOTE.json": {
+      "sha256": "d73fa452a4598be07ef38c8616102d6d83609dc2b516db08b07a768a3a49af9b",
+      "bytes": 681
+    },
+    "THEORY.md": {
+      "sha256": "da614d983d2a02fbb2d18e653bfec33ad4e4be4bab1bf4f784ed02e23fa21d83",
+      "bytes": 31985
+    },
+    "gauge_channels.py": {
+      "sha256": "faab8e82f643deb10ed2bb54244fa5f3db3e04658afa96964a4b675345567e45",
+      "bytes": 12612
+    },
+    "initial_source/verify_gauge.py": {
+      "sha256": "7e6f677dee134238057e55a485aedd56e7f3faf1ad1f2cdf7f99fff4fe26ddad",
+      "bytes": 14935
+    },
+    "verify_gauge.py": {
+      "sha256": "7953659c7b52ef250dac42bc839ccdac3c64a46745f3069ad220026588ee412c",
+      "bytes": 14952
+    }
+  },
+  "file_count_excluding_manifest": 10,
+  "bytes_excluding_manifest": 289407,
+  "referenced_frozen_files": {
+    "../dual_channel_closed_form/analytic_channels.py": "bffb49cad6329eb55350460af80d66f85b8f7e8bc8875b033312e96315960f2d",
+    "../transmission_delayed_guard/THEORY.md": "5e185e041c3b464aec29c4def036fd9d93256397119b9909f53f78a60de95e22",
+    "../continuous_frechet/THEORY.md": "daa4e4fc311071e98da1b4ba1f9a2b5f08902fff7a5ff3981b4ea923c0df553d",
+    "../regenerative/TRANSIENT_THEORY.md": "a25b105c9c06c178dfa41d9afbfe98988f003ef0ab8a85127dd8d8a2b0fddd9f",
+    "../regenerative/verify_transient.py": "8c05abf520cce8faac107e993fe84f4a10466a225504cbc0c1a7d20e064f3d16",
+    "../regenerative/TRANSIENT_RESULTS.json": "eb9552ca41be3a2e878509903bdcdadc2e9d0d1ba22db1a2e893143026915d20",
+    "../regenerative/INDEPENDENT_REVIEW.md": "3ff584405ec85bf9d53ec869e3998785b391cb385adc715a4fd971768c1d6225"
+  },
+  "scientific_identity": {
+    "protocol_sha256": "f12025a71d896f2660da4a73722ce829d89b1c4bdc3a89ae1d889b8614340599",
+    "core_sha256": "faab8e82f643deb10ed2bb54244fa5f3db3e04658afa96964a4b675345567e45",
+    "first_result_sha256": "38b5ade6e123b81a298f2ba728c6547c3eb6b3ef6e2b483dd161d2685f52268e",
+    "first_producer_sha256": "7e6f677dee134238057e55a485aedd56e7f3faf1ad1f2cdf7f99fff4fe26ddad",
+    "current_stdout_corrected_producer_sha256": "7953659c7b52ef250dac42bc839ccdac3c64a46745f3069ad220026588ee412c",
+    "original_process_exit_code": 1,
+    "reason": "Complete scientific result saved, then stdout-only numpy.bool_ serialization failure; original source archived and only stdout conversion fixed.",
+    "scientific_runs": 1,
+    "scientific_reruns_after_stdout_patch": 0,
+    "fixed_gate_count": 16,
+    "all_fixed_gates_pass": true
+  },
+  "scope": [
+    "Same bounded nonlinear generator for elementary frozen value/risk, actual MFPT/rate, and positive-delay population gauge.",
+    "Continuous finite-T Frechet extension includes time-independent alpha and compatible initial-shape/history directions.",
+    "General nonlinear-generator susceptibility and an unquantified small-alpha persistence theorem, not a numeric spectral certificate at alpha=+/-0.05.",
+    "Only fixed-boundary killed-mode physical FP/BVP numerical verification; no new audio fit, test read, or end-to-end speed claim."
+  ]
+}

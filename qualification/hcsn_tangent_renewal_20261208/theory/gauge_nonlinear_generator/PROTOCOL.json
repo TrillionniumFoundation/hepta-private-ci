@@ -1,0 +1,65 @@
+{
+  "schema": "hcsn-gauge-nonlinear-generator-v1",
+  "status_at_creation": "prospective; no scientific run of this experiment has occurred",
+  "purpose": "Check one fixed nonlinear-generator family against independent static BVPs, an exact killed heat mode and a directly discretized physical Fokker-Planck equation; check the new alpha derivative including alpha=0.",
+  "parameters": {
+    "D": 1.0,
+    "r": 0.3,
+    "c": 2.0,
+    "ell": -2.0,
+    "L": 1.0,
+    "a": 0.9,
+    "d": 1.755,
+    "b": -0.7,
+    "alphas": [-0.05, 0.0, 0.05]
+  },
+  "static": {
+    "bvp_initial_nodes": 81,
+    "bvp_tolerance": 1e-9,
+    "bvp_max_nodes": 5000,
+    "comparison_sites": 201,
+    "cost_inverse_bracket": [-1.5, 0.4],
+    "alpha_fd_epsilons": [0.0001, 0.00003, 0.00001],
+    "derivative_channels": ["U", "C", "h", "N", "K", "mean_hit", "rate"],
+    "all_alpha_fd_epsilons_retained": true
+  },
+  "gauge": {
+    "physical_initial_density": "p0(y)=A_alpha H_alpha(y) sin(pi*(y-b)/(2*(L-b))); A_alpha normalizes its active mass to one",
+    "source": "zero; this check is the killed linear block, not a reset population rollout",
+    "exact_density": "p(t,y)=exp(-(D*pi^2/(4*(L-b)^2)+D*alpha)*t)*p0(y)",
+    "exact_flux": "J(t)=D*A_alpha*H_alpha(b)*pi/(2*(L-b))*exp(-(D*pi^2/(4*(L-b)^2)+D*alpha)*t)",
+    "volterra_identity_times": [0.02, 0.1, 0.2],
+    "quadrature_abs_rel_tolerance": 1e-10,
+    "direct_physical_fp_time": 0.2,
+    "direct_physical_fp_cells": [32, 64, 128],
+    "direct_physical_fp_method": "Static-grid Scharfetter-Gummel physical drift flux; absorbing half-cell rate, zero reflecting upper flux; scipy.sparse.linalg.expm_multiply. This solver does not use the gauge transform to evolve the density.",
+    "initial_cell_mass_quadrature_order": 12,
+    "all_grids_retained": true
+  },
+  "gates": {
+    "all_bvps_success": true,
+    "value_bvp_max_abs_error": 1e-6,
+    "hit_bvp_max_abs_error": 1e-7,
+    "mean_hit_bvp_max_abs_error": 1e-7,
+    "analytic_equation_boundary_max_abs_residual": 1e-10,
+    "positive_compiled_cost": true,
+    "cost_inverse_max_abs_error": 1e-9,
+    "qvi_max_positive_residual": 1e-10,
+    "stationary_mass_max_abs_error": 1e-9,
+    "alpha_zero_existing_channel_max_abs_error": 1e-11,
+    "all_alpha_fd_scaled_max_error": 2e-6,
+    "gauge_volterra_max_abs_residual": 1e-8,
+    "direct_fp_finest_relative_cell_mass_l1_error": 0.002,
+    "direct_fp_finest_relative_flux_error": 0.002,
+    "direct_fp_error_strictly_decreases_on_all_retained_grids": true,
+    "direct_fp_min_cell_mass_lower_tolerance": -1e-14
+  },
+  "scope": [
+    "The BVPs use the physical drift directly and do not use the analytic U or h as their initial guess.",
+    "The gauge check has a fixed absorbing boundary and no reinjection. It does not numerically validate the full nonlinear delayed controller theorem.",
+    "The continuous positive-delay existence and alpha Frechet results are proved separately, rather than inferred from finite differences.",
+    "D, r, geometry and both delays are fixed in the differentiability claim. Each population alpha is fixed in time during a rollout.",
+    "No actual audio data, training, test set, additional parameter search, local spectrum or performance superiority is part of this experiment.",
+    "If a gate fails, retain the first result. Any implementation correction must preserve the original source and result identity and explain its reason. Do not tune scientific parameters or choose a favorable grid."
+  ]
+}

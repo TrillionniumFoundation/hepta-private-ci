@@ -1,0 +1,164 @@
+{
+  "backend": {
+    "existing_cc_only": true,
+    "flags": [
+      "-O3",
+      "-std=c11",
+      "-fPIC",
+      "-shared",
+      "-fno-fast-math",
+      "-ffp-contract=off"
+    ],
+    "fresh_compile_per_seed": true,
+    "kind": "Only the original three-helper compiled C backend; no complete-step C fusion or new numerical model.",
+    "link_libraries": [
+      "m"
+    ],
+    "single_thread": true,
+    "source_sha256": {
+      "theory/population_acceleration/compiled_kernels.py": "5b0ac563c8f935dbe9a77dbeb0da6f076c109d9f7c7c4abfa4a54bd76b215f03",
+      "theory/population_acceleration/kernels.c": "fef5889214346d214bee6f0dbc910f05dc56d1dfe756686a01ebccfb4c041295"
+    }
+  },
+  "candidate_order": [
+    "initial_hidden",
+    "stage2_hidden"
+  ],
+  "cost_scope": {
+    "inheritance": "For stage2_hidden report that seed's full preceding stage-two training actual CPU and full workflow CPU/wall, separately from new diagnostic cost. Also retain earlier stage-one workflow cost as already-spent development evidence, not a weight dependency of the independently initialized stage-two run.",
+    "initialized_hidden": "Its encoder/controller starts at the original seed; its original random 130 head entries are also replaced. No prior BP weights are inherited by this candidate, but the method's preceding research/development cost is not erased.",
+    "no_fixed_update_budget": "Exactly one ridge solve per hidden; no iterative fitting or CPU-budget endpoint.",
+    "no_speed_claim": "No fair same-quality end-to-end training speed comparison follows from the linear solve time alone."
+  },
+  "data": {
+    "calibration": [
+      "old_cal",
+      "new_cal"
+    ],
+    "development": [
+      "old_dev",
+      "new_dev"
+    ],
+    "development_decoding": "Only after both candidate checkpoints and their ridge records are sealed; the same development split was already seen in prior stages. Each final candidate is scored once per fixed development panel.",
+    "expected_examples": {
+      "new_cal": 480,
+      "new_dev": 480,
+      "old_cal": 300,
+      "old_dev": 300
+    },
+    "feature_normalization": "Fit component mean and population std (ddof=0) on combined 780 calibration feature rows, separately for each fixed hidden; feature std floor 1e-8.",
+    "forbidden": "No historical test files, no new dataset/split, no feature/head/lambda search, no best-seed or best-candidate substitution.",
+    "input_batch_size": 32,
+    "input_normalization": "Use exact sealed stage-two per-band NORMALIZATION, recompute its mean/std from combined calibration only and require equality; original std floor 1e-6."
+  },
+  "execution_authorization": "Preparation and synthetic checks only until root review, immutable publication and explicit scientific greenlight.",
+  "frozen_reference": {
+    "record_sha256": {
+      "reference_records/seed_271/FIT.json": "81d11b0acc5d8354c43b2d2950a18011d33433b172d4101aa7faeebc75129f6c",
+      "reference_records/seed_271/FIT_SEAL.json": "5fe2ce7fb3282c1682eca5498469c420613d73d059ce6dd4bc3930cd87883cc5",
+      "reference_records/seed_271/FULL_CLOCK.json": "75b3ee871c264fb249588cba77a57330db205711763eeffe3068326be9a665b2",
+      "reference_records/seed_271/NORMALIZATION.npz": "4ab5c5690c07a690907e5113e4e7f9d4888e7be4c16bcc02bece1d9546f6ef6c",
+      "reference_records/seed_271/RESULTS.json": "48ae47db3fd0e4b0108c4ec516c514a484921fe81f46c0cd1d19bf62e426dba1",
+      "reference_records/seed_271/RUN_MANIFEST.json": "2ba7bbb237b546e4a62c1539d55ad1d7dc528db63b0c5a6cc22dff0f2ca6619d",
+      "reference_records/seed_271/STAGE_ONE_FULL_CLOCK.json": "644a49ff66326f3d2bb92f8f74b18b48f311cdce2bbf4d8af4d84569192a096a",
+      "reference_records/seed_271/checkpoint.npz": "9fe7ff76ee9113452d3fbc351f0971f8cc1878c156af230275e9f51aadceffb6",
+      "reference_records/seed_577/FIT.json": "6690a3ac176935b2147365f564ee7856774ccddc59ed6842e08209e795c49a9f",
+      "reference_records/seed_577/FIT_SEAL.json": "72c076fd589896b231cc22ef631f73c21726a4452e65b528dc8434d8e66788aa",
+      "reference_records/seed_577/FULL_CLOCK.json": "e604dc3720c975b9b6c2ccc639273e6b97d8e0dc2a2130f4c006c33acb12e9fd",
+      "reference_records/seed_577/NORMALIZATION.npz": "4ab5c5690c07a690907e5113e4e7f9d4888e7be4c16bcc02bece1d9546f6ef6c",
+      "reference_records/seed_577/RESULTS.json": "79b1a2d0038143dce995d89dfcadaee0e0b6d0e7b4c30ad87cc4396bf5cbe6fb",
+      "reference_records/seed_577/RUN_MANIFEST.json": "357dbd66093bf760dc07d5ff02b8cc90421eb2b344c338c7ce5920bd081a099a",
+      "reference_records/seed_577/STAGE_ONE_FULL_CLOCK.json": "c3faa8e6dc0ee69584cd37afb7b773d1c6b417de46e9d74874803ca5616cf6e2",
+      "reference_records/seed_577/checkpoint.npz": "873c01f39f618042059e6ce9d123a7742625f104599d4c5a3661458d28f5a698",
+      "reference_records/seed_911/FIT.json": "6def03959975c23ed0f5d5af1b42dd0627af03efb31ba7735b42c744f3baef1c",
+      "reference_records/seed_911/FIT_SEAL.json": "8912d849fd2fdbedde21480886adf6428edc4c39936546976e18734631f77906",
+      "reference_records/seed_911/FULL_CLOCK.json": "8014ee2cd8eca83430260660d63963d36b02a5d43d936415f7932ca482047a88",
+      "reference_records/seed_911/NORMALIZATION.npz": "4ab5c5690c07a690907e5113e4e7f9d4888e7be4c16bcc02bece1d9546f6ef6c",
+      "reference_records/seed_911/RESULTS.json": "558a16d4607a82e94e6113e932de0e736ce027838c42c7fbcc4f707041db7137",
+      "reference_records/seed_911/RUN_MANIFEST.json": "6de8c14c289d4854d67f36e0351fb6e4500039ccdb8616f2bcc9398e48538323",
+      "reference_records/seed_911/STAGE_ONE_FULL_CLOCK.json": "4337af83d345c415bbbcf926a0dda05536829be8c038a1633aebda29ab50659f",
+      "reference_records/seed_911/checkpoint.npz": "936d63ac8f1bde7a35c27e614adc5ebec88a0091bf9a705b4d9d6581728be741"
+    },
+    "stage_one_protocol_sha256": "a99a43d5b3a762c795d227edb9c86aa0e5b3ca3e441ee3d3dc9f277f2a37d923",
+    "stage_one_source_manifest_sha256": "9af5544749cb224be3a00fda3bc91aae9d519eed1b4d294e7cbd7df3e1dc6953",
+    "stage_two_protocol_sha256": "aa1e4da3b1e5b5c5e449b7052c8976496da161407027ffdd3e7526bd8809eebf",
+    "stage_two_source_manifest_sha256": "f956c744b4345bd9de01be4943aecc87f3d507a9e3c5b552dd0d02045b25e3c7"
+  },
+  "id": "population-fixed-hidden-head-ridge-cal-dev-v1",
+  "input_sha256": {
+    "new_cal.npz": "a9076ed42c7fddd3726249a5ae06badfb8d566f437cac0c6555333b90a81aae6",
+    "new_dev.npz": "92b21f06f0eae6024b06968c8d24ed138eef80eedd1da25b894cba84965a9b02",
+    "old_cal.npz": "31f9570ec05a25e4d63f8ceb313fa98365133fa91ea2e9531d0dcc7d87843834",
+    "old_dev.npz": "ac24a197be70326b9175e3f53a594a78963040e014cd59a5d91400bd5ab50a04"
+  },
+  "numerical_checks": {
+    "finite_outputs_required": true,
+    "fixed_mesh": {
+      "additional_reports": [
+        "logit_rms_difference",
+        "argmax_disagreements"
+      ],
+      "failure": "Keep both sealed candidates and all partial scores. A numerical exception or failed gate is an explicit diagnostic failure; do not silently replace a candidate or grid.",
+      "limits": {
+        "final_failure": "Retain the fitted candidate and all scores, flag continuum-resolution qualification failed; no retuning or silent switch to the finer grid.",
+        "fine_cells": 64,
+        "fine_refractory_bins": 120,
+        "initial_failure": "Abort before fitting and preserve the numerical result.",
+        "max_boundary_absolute_difference": 0.01,
+        "maximum_mass_drift": 5e-10,
+        "minimum_mass": 0.0,
+        "normalized_channel_feature_rms_difference_max": 0.02,
+        "records": "First eight old_cal and first eight new_cal, no labels used by this check.",
+        "relative_total_emission_l2_max": 0.02
+      },
+      "records": "First eight old_cal and first eight new_cal; no labels used.",
+      "timing": "After both candidate seals; report for each ridge candidate without acceptance, selection or retuning."
+    },
+    "fold_max_scaled_error": 1e-09,
+    "maximum_mass_drift": 5e-10,
+    "minimum_mass": 0.0,
+    "normal_equation_max_scaled_residual": 1e-10
+  },
+  "one_seed_per_scientific_run": true,
+  "outputs": [
+    "Both full 304-parameter candidate checkpoints and exact base parameter snapshots",
+    "Cal-only feature moments, raw/standardized spectra, ridge system residual and objective",
+    "Per panel feature rows, logits, labels, speaker and record indices",
+    "Exact fold error and hidden-byte identity for both candidates",
+    "Both mesh diagnostics, all partial failures, seed/source/native/seal identities",
+    "Parent and compiler-child CPU and wall for compilation, feature construction, ridge solve, scoring, mesh, serialization and complete workflow"
+  ],
+  "ridge": {
+    "classes": 10,
+    "feature_std_floor": 1e-08,
+    "features": 12,
+    "intercept": "Unpenalized meanY; fold the calibration standardization into original head_weight=A/stdF[:,None], head_bias=meanY-meanF@head_weight.",
+    "objective": "(1/n) * || Z A - (onehot(y) - meanY) ||_F^2 + lambda * ||A||_F^2, with Z=(F-meanF)/stdF.",
+    "parameter_contract": "Overwrite exactly the original 120 head-weight and 10 bias slots; all other 174 raw parameter values, dtype and canonical array bytes remain identical to the selected initial or stage-two source. No model structure change.",
+    "regularization": 0.001,
+    "scope": "No BP in this head calibration step. This label-target linear solve is not the strict WeightCode main protocol and does not replace prior full-network BP.",
+    "solver": "One Cholesky factorization of Z.T@Z/n + lambda*I and two triangular solves; no retry with another lambda or least-squares/rank fallback.",
+    "target_semantics": "Supervised one-hot least squares; resulting scores are real logits, not guaranteed probabilities. Softmax CE is a reporting metric, not the fitted objective."
+  },
+  "seeds": [
+    271,
+    577,
+    911
+  ],
+  "status": "Prospective fixed diagnostic specification before implementation checks or real calibration solve. Stage-one and stage-two development outcomes were already observed.",
+  "synthetic_validation": {
+    "cases": [
+      "Ordinary full-rank feature design, exact folded versus standardized scores and augmented-intercept reference solve",
+      "Rank-deficient/constant and near-zero-variance columns exercising std floor, exact folded versus standardized scores"
+    ],
+    "failure_paths": [
+      "Nonfinite or invalid shape/label ridge input rejected",
+      "Factorization failure has no fallback",
+      "Development decode refused before complete two-candidate seal or after checkpoint tampering",
+      "Driver invalid seed failure retained before compiler or data decoding",
+      "Driver role mismatch failure retained before model/data use"
+    ],
+    "no_real_data_arrays_or_fits": true,
+    "rng_seed": 2026120811
+  }
+}

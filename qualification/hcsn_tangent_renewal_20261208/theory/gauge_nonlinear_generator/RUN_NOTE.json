@@ -1,0 +1,9 @@
+{
+  "event": "First scientific run completed and successfully wrote the complete RESULTS.json using convert(result), then failed while printing its stdout summary because numpy.bool_ was not converted there.",
+  "result_intact": true,
+  "scientific_rerun": false,
+  "scientific_parameters_or_gates_changed": false,
+  "archived_initial_verifier_sha256": "7e6f677dee134238057e55a485aedd56e7f3faf1ad1f2cdf7f99fff4fe26ddad",
+  "original_result_sha256": "38b5ade6e123b81a298f2ba728c6547c3eb6b3ef6e2b483dd161d2685f52268e",
+  "fix": "Wrap only the stdout summary dictionary in the already existing convert function. Scientific computation and saved-result serialization are unchanged."
+}

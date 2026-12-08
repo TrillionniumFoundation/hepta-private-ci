@@ -1,0 +1,75 @@
+{
+  "schema": "gauge-nonlinear-generator-independent-review-v1",
+  "decision": "No blocking discrepancy in the explicitly scoped same-generator family after clarifying continuity of the piecewise-C1 initial profile.",
+  "review_scope": "Independent full mathematical and static source review, original producer lineage and retained-array error recount. No BVP/FV/model fitting or spectral experiment rerun.",
+  "checks": {
+    "all_16_original_gates": true,
+    "original_core_and_protocol_identity": true,
+    "archived_original_verifier_identity": true,
+    "verifier_ast_equal_except_print": true,
+    "initial_partition_continuity_explicit": true,
+    "all_three_fixed_alphas_retained": true,
+    "all_epsilon_records_retained": true,
+    "all_grid_records_retained": true,
+    "retained_array_error_summaries_recount": true
+  },
+  "maximum_retained_array_summary_recount_difference": 6.776263578034403e-21,
+  "mathematical_derivations_checked": [
+    "actual generator intertwining and L_mu mu=0",
+    "prescribed linear reward particular solution and both reflecting/smooth-fit conditions",
+    "strict q derivative and K_b, QVI with the full lower-reflected comparison process",
+    "mean first passage, stationary current and total mass",
+    "physical forward gauge, initial/reset/flux normalizations and reflected boundary",
+    "positive-delay method of steps with bounded gauge and slope inheritance",
+    "alpha and boundary Frechet chain, physical compatibility trace and kernel difference cancellation",
+    "moving-flux extra drift term, full susceptibility and removable zero/DC limit",
+    "uniform right-half-plane tail plus compact continuity for an unquantified nonzero-alpha spectral neighborhood"
+  ],
+  "limitations": [
+    "No independent mechanical C/h gain training or arbitrary time-varying alpha",
+    "Fixed diffusion, geometry and delays in the continuum derivative claim",
+    "Static/killed-block numeric checks do not validate a complete delayed nonlinear-network rollout",
+    "No quantified spectral neighborhood, nonlinear asymptotic stability or stable limit cycle",
+    "No audio fit, native adoption, memory reduction or complete training-cost advantage for this alpha family",
+    "No uniform extreme-floating-point accuracy guarantee"
+  ],
+  "sources": {
+    "THEORY.md": {
+      "sha256": "da614d983d2a02fbb2d18e653bfec33ad4e4be4bab1bf4f784ed02e23fa21d83",
+      "bytes": 31985
+    },
+    "gauge_channels.py": {
+      "sha256": "faab8e82f643deb10ed2bb54244fa5f3db3e04658afa96964a4b675345567e45",
+      "bytes": 12612
+    },
+    "PROTOCOL.json": {
+      "sha256": "f12025a71d896f2660da4a73722ce829d89b1c4bdc3a89ae1d889b8614340599",
+      "bytes": 3471
+    },
+    "verify_gauge.py": {
+      "sha256": "7953659c7b52ef250dac42bc839ccdac3c64a46745f3069ad220026588ee412c",
+      "bytes": 14952
+    },
+    "RESULTS.json": {
+      "sha256": "38b5ade6e123b81a298f2ba728c6547c3eb6b3ef6e2b483dd161d2685f52268e",
+      "bytes": 189001
+    },
+    "RUN_NOTE.json": {
+      "sha256": "d73fa452a4598be07ef38c8616102d6d83609dc2b516db08b07a768a3a49af9b",
+      "bytes": 681
+    },
+    "initial_source/verify_gauge.py": {
+      "sha256": "7e6f677dee134238057e55a485aedd56e7f3faf1ad1f2cdf7f99fff4fe26ddad",
+      "bytes": 14935
+    },
+    "INDEPENDENT_REVIEW.md": {
+      "sha256": "67954c08129beea85ecca2a74662ad8742ff69e278b335882b594cbed63a97e0",
+      "bytes": 10153
+    }
+  },
+  "additional_reference_sha256": {
+    "theory/continuous_frechet/THEORY.md": "daa4e4fc311071e98da1b4ba1f9a2b5f08902fff7a5ff3981b4ea923c0df553d",
+    "theory/transmission_delayed_guard/THEORY.md": "5e185e041c3b464aec29c4def036fd9d93256397119b9909f53f78a60de95e22",
+    "theory/regenerative/TRANSIENT_RESULTS.json": "eb9552ca41be3a2e878509903bdcdadc2e9d0d1ba22db1a2e893143026915d20"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "head-ridge-independent-cloud-transport-review-v1",
+  "scope": "Full static wrapper/builder review plus original/overlay/member/generated-source byte checks, AST-only extraction. No source execution, compiler, data decode, model call or calibration solve.",
+  "decision": "Ready for publication, followed by one explicit authorized dispatch per fixed seed on the reconciled original allocation.",
+  "checks": {
+    "overlay_identity": true,
+    "mother_identity": true,
+    "execution_protocol_identity": true,
+    "wrapper_identity": true,
+    "builder_identity": true,
+    "exact_overlay_member_set": true,
+    "overlay_source_bytes_match_checkout": true,
+    "overlay_safe_names": true,
+    "additive_without_original_overwrite": true,
+    "all_three_generated_sources_verified_without_execution": true,
+    "correct_seed_order": true
+  },
+  "sources": [
+    {
+      "seed": 271,
+      "passed": true,
+      "bytes": 161279,
+      "sha256": "b148464fec9cdfb5fd875e4487e355adfd5b420f3e17a5a1792ae98f467bdef7"
+    },
+    {
+      "seed": 577,
+      "passed": true,
+      "bytes": 161279,
+      "sha256": "d1386ac3aa985bedd27439860fc9d159db8aa989e7b58fc37acafa49e1c9cf5a"
+    },
+    {
+      "seed": 911,
+      "passed": true,
+      "bytes": 161279,
+      "sha256": "9d37943e10af3640b99c03fbae0183586baff0398be2f626d42308e3e10afdf6"
+    }
+  ],
+  "source_sha256": {
+    "cloud/EXECUTION_PROTOCOL.json": "75ab676e2aae92c9e8089264456bf1bd6fc5c9ad109e28bcc8224fcef9863670",
+    "cloud/TRANSPORT_MANIFEST.json": "b217561056dce79960bdcf990da251e13f16d688534315f4c9bb411d3ff50965",
+    "cloud/seed_runner.py": "99955388ae558f1458ed7212f44d4f182e3fb9ed9c2d304c0d195073fe686c50",
+    "cloud/build_transport.py": "a1594619e245fd11130691a8f26c74a9ae19cc63862cee99049fb29616de9ea0",
+    "cloud/verify_preflight.py": "597cb33e98749239a73e40e6864500df649c35dadaf1b10de8a466f851454cab",
+    "cloud/WRAPPER_PREFLIGHT_CHECK.json": "5d7d4d3fb1607cbf43c3e750c2caceed2cdcfb22bd3a1b8b26febe30dcfb235d",
+    "OVERLAY_MANIFEST.json": "54263cba761b3a11aeb84fdffb6260aac770f85b21a6e3fcf4c17f82e7d884a2"
+  },
+  "limitations": [
+    "Root did not rerun the two synthetic preflight failures; their retained receipts were inspected.",
+    "No cloud success, scientific quality or training speed is established by preparation.",
+    "The wrapper keeps incomplete scientific/native artifacts and preserves an existing work directory; it does not retry a failed fit.",
+    "Provider/allocation identities belong only in the private operational ledger."
+  ]
+}
