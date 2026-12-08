@@ -156,7 +156,7 @@ async fn discover_bedrock_profiles_and_environment_credentials() -> Result<()> {
 }
 
 #[tokio::test]
-async fn setup_bedrock_environment_rejects_container_only_credentials_without_changes() -> Result<()> {
+async fn bedrock_setup_rejects_container_only_credentials_without_changes() -> Result<()> {
     let credentials_server = MockServer::start().await;
     Mock::given(method("GET"))
         .and(path("/credentials"))
