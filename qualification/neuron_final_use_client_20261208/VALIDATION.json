@@ -1,0 +1,345 @@
+{
+  "schema": "hepta.neuron-final-use-client.qualification.v1",
+  "status": "v2 scoped real-crate tests and original fix/fmt/check passed; v1 failures retained",
+  "base_commit": "c54a7787103a01af897c686005d5b313951b710d",
+  "runtime": {
+    "host": "rog",
+    "provider": "HeptaRuntime native operator",
+    "cpu_quota_percent": 200,
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+    "cache_policy": "Shared completed cache only after C2 releases it; separate source, logs, JUnit and exact source manifest. No prior source/log/ELF archive is changed."
+  },
+  "v1": {
+    "job_id": "1a257c8ac32-e37d-1e731",
+    "command": [
+      "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+      "test",
+      "-p",
+      "codex-hepta-infer-worker-host",
+      "--lib",
+      "-E",
+      "test(final_use_authorizer::)",
+      "--test-threads",
+      "2",
+      "--success-output",
+      "immediate"
+    ],
+    "selected": 14,
+    "new": 8,
+    "existing": 6,
+    "passed": 8,
+    "failed": 6,
+    "nextest_retry_policy": "Default one retry; each of six failures failed again.",
+    "failed_attempts_including_retries": 12,
+    "filtered_outside_selection": 133,
+    "just_wall_seconds": 133.50212874199497,
+    "nextest_phase_seconds": 120.962,
+    "successful_new_reconstruction_calls": 0,
+    "cause": "Actual pinned peer was the 498054328-byte libtest executable. Real pre/post hashing exhausted the unchanged request deadline; the no-response fixture did not reach its intended state.",
+    "test_names": [
+      "final_use_authorizer::neuron::tests::denial_advances_same_owner_and_stale_head_is_rejected",
+      "final_use_authorizer::neuron::tests::exact_neuron_operation_reaches_original_worker_once",
+      "final_use_authorizer::neuron::tests::malformed_or_oversized_response_never_dispatches",
+      "final_use_authorizer::neuron::tests::mismatched_grant_binding_rejected_without_claim_or_intent",
+      "final_use_authorizer::neuron::tests::pinned_process_mismatch_rejects_before_request",
+      "final_use_authorizer::neuron::tests::strong_trust_uses_provided_clock_and_frontier",
+      "final_use_authorizer::neuron::tests::revoked_expired_or_forged_grant_never_dispatches",
+      "final_use_authorizer::tests::connected_issuer_peer_uid_must_match_configured_owner",
+      "final_use_authorizer::tests::endpoint_denial_updates_head_and_old_head_cannot_roll_back",
+      "final_use_authorizer::tests::exact_signed_grant_becomes_one_entry_verified_token",
+      "final_use_authorizer::tests::forged_grant_never_reaches_effect_entry",
+      "final_use_authorizer::tests::linux_issuer_process_pin_checks_each_field",
+      "final_use_authorizer::tests::linux_production_open_keeps_legacy_config_and_rejects_an_invalid_pin",
+      "final_use_authorizer::neuron::tests::timeout_does_not_fallback_or_claim"
+    ]
+  },
+  "v2": {
+    "job_id": "1a257d79094-e37d-1e7c9",
+    "command": [
+      "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+      "test",
+      "-p",
+      "codex-hepta-infer-worker-host",
+      "--lib",
+      "--test",
+      "final_use_process",
+      "-E",
+      "test(final_use_authorizer::) | test(linux_connected_peer_is_bound_before_and_after_grant_exchange)",
+      "--test-threads",
+      "2",
+      "--retries",
+      "0",
+      "--success-output",
+      "immediate"
+    ],
+    "selected": 15,
+    "new": 8,
+    "existing_unit": 6,
+    "existing_process": 1,
+    "passed": 15,
+    "failed": 0,
+    "skipped_selected": 0,
+    "retries": 0,
+    "filtered_outside_selection": 133,
+    "just_wall_seconds": 25.31168899696786,
+    "nextest_phase_seconds": 5.472,
+    "successful_new_reconstruction_calls": 1,
+    "test_names": [
+      "final_use_authorizer::neuron::tests::exact_neuron_operation_reaches_original_worker_once",
+      "final_use_authorizer::neuron::tests::denial_advances_same_owner_and_stale_head_is_rejected",
+      "final_use_authorizer::neuron::tests::malformed_or_oversized_response_never_dispatches",
+      "final_use_authorizer::neuron::tests::pinned_process_mismatch_rejects_before_request",
+      "final_use_authorizer::neuron::tests::mismatched_grant_binding_rejected_without_claim_or_intent",
+      "final_use_authorizer::neuron::tests::strong_trust_uses_provided_clock_and_frontier",
+      "final_use_authorizer::neuron::tests::revoked_expired_or_forged_grant_never_dispatches",
+      "final_use_authorizer::tests::connected_issuer_peer_uid_must_match_configured_owner",
+      "final_use_authorizer::tests::endpoint_denial_updates_head_and_old_head_cannot_roll_back",
+      "final_use_authorizer::tests::exact_signed_grant_becomes_one_entry_verified_token",
+      "final_use_authorizer::tests::forged_grant_never_reaches_effect_entry",
+      "final_use_authorizer::tests::linux_issuer_process_pin_checks_each_field",
+      "final_use_authorizer::tests::linux_production_open_keeps_legacy_config_and_rejects_an_invalid_pin",
+      "final_use_authorizer::neuron::tests::timeout_does_not_fallback_or_claim",
+      "linux_connected_peer_is_bound_before_and_after_grant_exchange"
+    ],
+    "correction": "Existing small test issuer gained a private unsigned byte relay. Test peer is the relay; controlled parent task holds test signer. Production source, deadlines and double-pin behavior unchanged."
+  },
+  "cost_scope": {
+    "request_call_count": 18,
+    "post_exchange_pin_path_count": 15,
+    "post_exchange_pin_range_micros": [
+      16820,
+      22526
+    ],
+    "peer_capture_count": 17,
+    "interpretation": "Complete request_grant timing includes actual phases reached by that branch. Early failures do not execute a post-response pin. Controlled observations, not a production performance benchmark."
+  },
+  "request_costs": [
+    {
+      "elapsed_micros": 17598,
+      "result": "proposal",
+      "scope": "complete request_grant including pre/post process pin and revocation synchronization",
+      "timeout_ms": 10000
+    },
+    {
+      "elapsed_micros": 17428,
+      "result": "proposal",
+      "scope": "complete request_grant including pre/post process pin and revocation synchronization",
+      "timeout_ms": 10000
+    },
+    {
+      "elapsed_micros": 22097,
+      "result": "final-use authority denied neuron microbatch: fixture policy denied",
+      "scope": "complete request_grant including pre/post process pin and revocation synchronization",
+      "timeout_ms": 10000
+    },
+    {
+      "elapsed_micros": 16820,
+      "result": "StaleRevocationHead",
+      "scope": "complete request_grant including pre/post process pin and revocation synchronization",
+      "timeout_ms": 10000
+    },
+    {
+      "elapsed_micros": 17666,
+      "result": "unsupported neuron final-use authority response schema",
+      "scope": "complete request_grant including pre/post process pin and revocation synchronization",
+      "timeout_ms": 10000
+    },
+    {
+      "elapsed_micros": 17490,
+      "result": "neuron authority response must contain exactly one outcome",
+      "scope": "complete request_grant including pre/post process pin and revocation synchronization",
+      "timeout_ms": 10000
+    },
+    {
+      "elapsed_micros": 8202,
+      "result": "final-use authority response exceeds its bound",
+      "scope": "complete request_grant including pre/post process pin and revocation synchronization",
+      "timeout_ms": 10000
+    },
+    {
+      "elapsed_micros": 16884,
+      "result": "EOF while parsing an object at line 1 column 1",
+      "scope": "complete request_grant including pre/post process pin and revocation synchronization",
+      "timeout_ms": 10000
+    },
+    {
+      "elapsed_micros": 8608,
+      "result": "connected final-use authority process identity mismatch",
+      "scope": "complete request_grant including pre/post process pin and revocation synchronization",
+      "timeout_ms": 10000
+    },
+    {
+      "elapsed_micros": 18717,
+      "result": "neuron authority grant does not bind the exact plan",
+      "scope": "complete request_grant including pre/post process pin and revocation synchronization",
+      "timeout_ms": 10000
+    },
+    {
+      "elapsed_micros": 17438,
+      "result": "neuron authority grant does not bind the exact plan",
+      "scope": "complete request_grant including pre/post process pin and revocation synchronization",
+      "timeout_ms": 10000
+    },
+    {
+      "elapsed_micros": 17488,
+      "result": "neuron authority grant does not bind the exact plan",
+      "scope": "complete request_grant including pre/post process pin and revocation synchronization",
+      "timeout_ms": 10000
+    },
+    {
+      "elapsed_micros": 17675,
+      "result": "neuron authority grant does not bind the exact plan",
+      "scope": "complete request_grant including pre/post process pin and revocation synchronization",
+      "timeout_ms": 10000
+    },
+    {
+      "elapsed_micros": 17730,
+      "result": "neuron authority grant does not bind the exact plan",
+      "scope": "complete request_grant including pre/post process pin and revocation synchronization",
+      "timeout_ms": 10000
+    },
+    {
+      "elapsed_micros": 22526,
+      "result": "proposal",
+      "scope": "complete request_grant including pre/post process pin and revocation synchronization",
+      "timeout_ms": 10000
+    },
+    {
+      "elapsed_micros": 17404,
+      "result": "proposal",
+      "scope": "complete request_grant including pre/post process pin and revocation synchronization",
+      "timeout_ms": 10000
+    },
+    {
+      "elapsed_micros": 17865,
+      "result": "proposal",
+      "scope": "complete request_grant including pre/post process pin and revocation synchronization",
+      "timeout_ms": 10000
+    },
+    {
+      "elapsed_micros": 5001170,
+      "result": "final-use authority request timed out",
+      "scope": "complete request_grant including pre/post process pin and revocation synchronization",
+      "timeout_ms": 5000
+    }
+  ],
+  "actual_frozen_binaries": [
+    {
+      "path": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/target/debug/deps/codex_hepta_infer_worker_host-6e78bf3dcea09765",
+      "bytes": 498102800,
+      "sha256": "8440b860427e5dba41ec89d3255bb5f11b7e387bbd155df7d0b4db8a1ff14258",
+      "mtime_ns": 1796770090777512477,
+      "mtime_at_or_after_gate_start": true,
+      "depfile_sha256": "56a2d39e331f410e3a285b69bbfbbf3382049eb2bcbbc301aac38758f35e4429",
+      "depfile_names_new_neuron_authorizer": true,
+      "depfile_paths_are_relative_to_recorded_compilation_cwd": true,
+      "preserved_path": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-issuer-client-v1/frozen-native-v2/codex_hepta_infer_worker_host-6e78bf3dcea09765"
+    },
+    {
+      "path": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/target/debug/test_final_use_issuer",
+      "bytes": 629144,
+      "sha256": "99c3965e3296cce3ad2beb1caeda705680fe5ba64ffb13b59d591ed3d7d7336b",
+      "mtime_ns": 1796770095061520858,
+      "preserved_path": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-issuer-client-v1/frozen-native-v2/test_final_use_issuer"
+    },
+    {
+      "path": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/target/debug/deps/final_use_process-7d9afc432ab56571",
+      "bytes": 65382584,
+      "sha256": "8c5e2dea2ecb3bef56dfce7247ae06a773a6a1fb8bb7751f82319424a1cce4fa",
+      "preserved_path": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-issuer-client-v1/frozen-native-v2/final_use_process-7d9afc432ab56571",
+      "depfile_sha256": "d00bb505799eb42ea77295f9f80635045c286b9d774be0d0d6ca4545cc4efac1",
+      "role": "Fresh process-integration artifact from the v2 compile; no extra execution"
+    }
+  ],
+  "tooling": {
+    "just_fix": {
+      "job_id": "1a257db0b72-e37d-1e7f7",
+      "command": [
+        "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+        "fix",
+        "-p",
+        "codex-hepta-infer-worker-host"
+      ],
+      "exit_code": 0,
+      "seconds": 12.116135407006368,
+      "source_change": "One test logging closure to method reference; no unrelated fixes."
+    },
+    "just_fmt": {
+      "job_id": "1a257de8311-e37d-1e824",
+      "command": [
+        "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "seconds": 0.3593916569952853
+    },
+    "just_fmt_check": {
+      "command": [
+        "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+        "fmt",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.29076966899447143
+    },
+    "formatter_dependency_install": {
+      "kind": "official formatter dependency installation, no behavior tests",
+      "release_api": "https://api.github.com/repos/meta/dotslash/releases/tags/v0.5.9",
+      "release_tag": "v0.5.9",
+      "asset_name": "dotslash-ubuntu-22.04.x86_64.tar.gz",
+      "download_url": "https://github.com/meta/dotslash/releases/download/v0.5.9/dotslash-ubuntu-22.04.x86_64.tar.gz",
+      "archive_bytes": 775216,
+      "official_sha256": "7400dd0dbdf05d3be4e604b62807eb1bcbaa0d1bced010d30746243759e0ac03",
+      "binary_sha256": "54a03b42f0337eba584bc33563237d45aeca11a34de2e7159f76d7695fe5b936",
+      "binary_bytes": 1642752,
+      "dotslash_path": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-issuer-client-v1/tools/dotslash",
+      "buildifier_manifest_base": "c54a7787103a01af897c686005d5b313951b710d",
+      "buildifier_manifest_gitblob": "d18dd60ac6b317d06c6ccf850654b2e06e29395d",
+      "commands": [
+        {
+          "command": [
+            "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-issuer-client-v1/tools/dotslash",
+            "--version"
+          ],
+          "exit_code": 0,
+          "seconds": 0.0023690860252827406,
+          "stdout": "DotSlash 0.5.9\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-issuer-client-v1/tools/dotslash",
+            "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-issuer-client-v1/source/tools/buildifier",
+            "--version"
+          ],
+          "exit_code": 0,
+          "seconds": 0.004340047016739845,
+          "stdout": "buildifier version: 8.5.1-3-g0951e28 \nbuildifier scm revision: 0951e28ad5a191e4d421d3899f3259e3e0f1aa54 \n",
+          "stderr": ""
+        }
+      ],
+      "seconds": 10.233745965990238
+    },
+    "formatter_path_record_note": "The formatter script prepends its own tools directory to PATH; the command JSON environment inherits the earlier gate PATH. The executed script and verified tool identities preserve this difference.",
+    "behavior_tests_after_fix_fmt": false,
+    "bazel_behavior_gate_executed": false
+  },
+  "limits": [
+    "Complete real crate compilation; selected 15 tests, not all 148 or all 49 Hepta crates. Filtered tests and retry attempts are never added to passes.",
+    "Actual C1 Q24 diagonal reconstruction, original authority verifier/claim/fence and metrics WAL execute. Model runtime/calibration/resource observer inputs are controlled fixtures.",
+    "Same-process cold new local handles retain external clock/frontier owners. Not a machine restart or independent custody/attestation.",
+    "Actual endpoint is a pinned unsigned relay. Signing keys and policy decisions remain in the controlled test task; this is not a deployed issuer policy service.",
+    "External clock/frontier trait inputs are required and consumed; the host must establish protected custody, initial time and rollback separation.",
+    "Original old turn client remains compatible and is not silently upgraded to the new strong-trust constructor.",
+    "Default daemon composition, ordinary inference-control registration, real issuer policy service, C2 artifact owner selection and C4 host measurements are outside this branch.",
+    "All returned authority DENY_ALL; no adoption, new learning, model accuracy, cell necessity or RSI gain claim."
+  ],
+  "evidence_collection": "Read-only chunk transfer checked fixed versions and each SHA; 48 remote originals verified. A separately named recovery pack collected existing logs after prior conversational pack metadata was unavailable; no behavior execution repeated.",
+  "originals": {
+    "path": "evidence/originals.tar.gz",
+    "bytes": 396261,
+    "sha256": "c42521e5b8978153bcdd2495a5e9d53abd61ccaf63a24df0058cf4f58a2a15da",
+    "git_blob": "c8cb4d8771182a44807e118c6180bb4c66e7ad20"
+  }
+}
