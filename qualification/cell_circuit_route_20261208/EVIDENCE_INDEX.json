@@ -1,0 +1,27 @@
+{
+  "base_commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+  "qualification_only": true,
+  "binary_included": false,
+  "archives": [
+    {
+      "path": "native/NATIVE_CIRCUIT_EVIDENCE_V1.tar.xz",
+      "size": 2277624,
+      "sha256": "4019ca48c29f74b0dd4bb092ad349d56b402244b9a457816b25ae7b5a0b79f24",
+      "manifest_verified_file_count_excluding_manifest": 84,
+      "manifest_name": "NATIVE_CIRCUIT_EVIDENCE_MANIFEST.json"
+    },
+    {
+      "path": "native/NATIVE_CIRCUIT_EVIDENCE_V2.tar.xz",
+      "size": 98880,
+      "sha256": "c09f7a15aa354bbde09068700ae74cab27f7b0238a2fd014085b3feec343296c",
+      "manifest_verified_file_count_excluding_manifest": 100,
+      "manifest_name": "NATIVE_CIRCUIT_EVIDENCE_V2_MANIFEST.json"
+    }
+  ],
+  "notes": [
+    "The first archive contains retained debug symbols; the second omits them.",
+    "Native binary hash and retained host path are in each manifest.",
+    "Exact source, compilation inputs, prior failures, SQLite stores and raw process reports are included.",
+    "All cases were exposed qualification fixtures; no learning-utility or production-authority claim."
+  ]
+}
