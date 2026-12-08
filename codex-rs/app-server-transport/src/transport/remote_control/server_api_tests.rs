@@ -7,7 +7,7 @@ use tokio::io::AsyncWriteExt;
 use tokio::net::TcpListener;
 use tokio::sync::oneshot;
 
-const TEST_REQUEST_TIMEOUT: Duration = Duration::from_millis(100);
+const TEST_REQUEST_TIMEOUT: Duration = Duration::from_secs(1);
 
 fn auth() -> RemoteControlConnectionAuth {
     RemoteControlConnectionAuth {
@@ -248,6 +248,12 @@ async fn request_timeout_before_response_headers_is_transient() {
 async fn response_body_timeout_is_transient() {
     let err = timed_out_request(Some(b"HTTP/1.1 200 OK\r\nContent-Length: 20\r\n\r\n{")).await;
     assert_transient_timeout(&err, Some(StatusCode::OK));
+}
+
+#[tokio::test]
+async fn incomplete_response_headers_cannot_claim_an_http_status() {
+    let err = timed_out_request(Some(b"HTTP/1.1 200 OK\r\nContent-Len")).await;
+    assert_transient_timeout(&err, /*expected_status*/ None);
 }
 
 #[test]
