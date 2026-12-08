@@ -1,0 +1,64 @@
+{
+  "parameters": {
+    "theta": 0.15,
+    "leak": 0.35,
+    "feedback": 0.4,
+    "diffusion": 0.12,
+    "discount": 0.3,
+    "reward_slope": 1.0,
+    "reward_cost": 0.6,
+    "reset_cost": 0.15,
+    "delay": 0.2,
+    "reset": 0.8,
+    "cap": 2.5,
+    "lower_search": -3.0
+  },
+  "model_scope": "Nonlinear state feedback on a finite interval with a declared reflecting cap; constant external parameters; fixed absolute reset and deterministic refractory delay.",
+  "boundary": 0.3434374641646741,
+  "value_at_boundary": 0.029250928254119724,
+  "value_at_reset": 0.19033518662288212,
+  "root_bracket_residuals": [
+    -4.056879215741266,
+    0.2259831732251687
+  ],
+  "value_matching_residual": -4.4977910285126654e-13,
+  "smooth_fit_residual": 1.3836086754819764e-32,
+  "cap_reflection_residual": 1.315730025939097e-19,
+  "maximum_continuation_pde_residual": 1.4722569829928034e-09,
+  "maximum_risk_pde_residual": 7.206977237217416e-10,
+  "minimum_active_intervention_gap": 0.0,
+  "maximum_stopping_continuation_residual": -0.26533781431156184,
+  "minimum_value_derivative": 1.3836086754819764e-32,
+  "maximum_mu_prime_minus_discount": -0.6606368906732643,
+  "risk_range": [
+    0.41270384060467175,
+    1.0
+  ],
+  "maximum_risk_derivative": 4.160718481141729e-22,
+  "renewal_denominator": 0.3072646827396085,
+  "count_boundary_residual": 0.0,
+  "boundary_residual_derivative_Rb": 0.7987138503644131,
+  "theta_boundary_gradient": 0.11034317849025484,
+  "theta_boundary_gradient_fd": 0.11034317814184734,
+  "theta_boundary_gradient_abs_error": 3.484074972970319e-10,
+  "reset_cost_boundary_gradient": -1.2520128448301606,
+  "reset_cost_boundary_gradient_fd": -1.2520128451723456,
+  "reset_cost_boundary_gradient_abs_error": 3.4218494704418845e-10,
+  "theta_value_gradient": 1.5199455218752989,
+  "theta_value_gradient_fd": 1.519945521633297,
+  "theta_value_gradient_abs_error": 2.420017519710882e-10,
+  "direct_reset_cost_edit": {
+    "target_boundary": 0.45,
+    "original_cost": 0.15,
+    "programmed_cost": 0.07195087506914533,
+    "verified_boundary": 0.4500000000007097,
+    "boundary_error": 7.097100684916313e-13,
+    "method": "One Neumann BVP at the specified target boundary followed by K=exp(-r*d)U(a)-U(b). Independent bracketing free-boundary solve verifies the edit.",
+    "target_source": "Synthetic declared boundary target, not a learned task target."
+  },
+  "claims_excluded": [
+    "No global uniqueness claimed for arbitrary recurrent or time-dependent feedback.",
+    "No end-to-end training benchmark is performed.",
+    "Financial HX values are not asserted to solve this new generator."
+  ]
+}
