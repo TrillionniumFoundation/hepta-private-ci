@@ -50,7 +50,7 @@ pub(crate) struct ReceivedExternalObservationV1 {
 #[error("external import stopped during {stage}; original journal and owner require read-only reconciliation: {cause}")]
 pub(crate) struct PartialExternalImportV1 {
     pub(crate) stage: &'static str,
-    pub(crate) source: Option<SourceRevisionId>,
+    pub(crate) known_source: Option<SourceRevisionId>,
     pub(crate) cause: String,
 }
 
@@ -117,15 +117,15 @@ impl ImportedObservationOwnerV1 {
         let key = format!("external-reception:{}",receipt.import_id);
         let source = self.memory.append_source(&self.access,&SourceDraft {
             scope:CognitiveScope::AgentPrivate,kind:LedgerSourceKind::FileObservation,event_key:key.clone(),content:bytes.clone(),observed_at_unix_seconds:observed,
-        }).await.map_err(|error| PartialExternalImportV1 { stage:"source append (possibly committed)",source:None,cause:error.to_string() })?;
+        }).await.map_err(|error| PartialExternalImportV1 { stage:"source append (possibly committed)",known_source:None,cause:error.to_string() })?;
         (|| -> ImportResult<()> {
             crate::cell_semantic_process::write_new(&directory.join("SOURCE-APPENDED.json"),&serde_json::to_vec(&source)?)?;
             File::open(directory)?.sync_all()?; Ok(())
-        })().map_err(|error| PartialExternalImportV1 { stage:"known source acknowledgement",source:Some(source.clone()),cause:error.to_string() })?;
+        })().map_err(|error| PartialExternalImportV1 { stage:"known source acknowledgement",known_source:Some(source.clone()),cause:error.to_string() })?;
         let memory = self.memory.create_memory(&self.access,&MemoryDraft { stable_key:key,revision:MemoryRevisionDraft {
             scope:CognitiveScope::AgentPrivate,content:String::from_utf8(bytes.clone())?,verification:MemoryVerification::Verified,
             lifecycle:MemoryLifecycleState::Active,valid_from_unix_seconds:observed,valid_to_unix_seconds:None,citations:vec![source.clone()],
-        }}).await.map_err(|error| PartialExternalImportV1 { stage:"Memory create (possibly committed)",source:Some(source.clone()),cause:error.to_string() })?;
+        }}).await.map_err(|error| PartialExternalImportV1 { stage:"Memory create (possibly committed)",known_source:Some(source.clone()),cause:error.to_string() })?;
         let journal_postcheck = (|| -> ImportResult<()> {
             crate::cell_semantic_process::write_new(&directory.join("MEMORY-CREATED.json"),&serde_json::to_vec(&memory)?)?;
             File::open(directory)?.sync_all()?; Ok(())
