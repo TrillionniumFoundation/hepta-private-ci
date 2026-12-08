@@ -6,7 +6,7 @@ use super::super::update::{CapturedImportedCountAttemptV1,ImportedCountAttemptV1
 use crate::current_artifact_replay_source::{CurrentArtifactReplayEntryV1,CurrentArtifactReplaySourceV1};
 use crate::EventMemoryProcessConfigV1;
 use codex_hepta_contracts::authority_lease::AuthorityLeaseRegistry;
-use codex_hepta_learning_artifacts::{ArtifactManifest,LearningArtifactOwnerService,validate_artifact_manifest_v2};
+use codex_hepta_learning_artifacts::{ArtifactManifest,LearningArtifactOwnerService};
 
 pub(crate) struct ImportedCountPriorEntryV1<'a> {
     payload: &'a [u8],
@@ -36,7 +36,7 @@ fn actual_prior_current(entry: &CurrentArtifactReplayEntryV1<'_>, owner: &Learni
     if (observed.receipt(),observed.trust_digest(),observed.witness_digest())!=(view.receipt(),view.trust_digest(),view.witness_digest()) {
         return Err("count prior reader and actual Artifact owner differ".into());
     }
-    let full=validate_artifact_manifest_v2(material.manifest().clone(),now)?;
+    let full=owner.withdrawal_registry().admit_manifest(material.manifest().clone(),now)?;
     let m=&full.manifest;
     if m.source_dataset_digests!=vec![dataset] { return Err("this restored-count profile requires the exact original imported Dataset".into()); }
     let expected=ArtifactManifest { artifact_id:m.artifact_id.clone(),kind:m.kind,generation:m.generation,predecessor_id:m.predecessor_ids.first().cloned(),
@@ -45,7 +45,6 @@ fn actual_prior_current(entry: &CurrentArtifactReplayEntryV1<'_>, owner: &Learni
     if entry.spec().manifest!=expected || view.registry().manifest(&m.artifact_id)!=Some(&expected) {
         return Err("cold prior does not bind the full actual imported-count manifest".into());
     }
-    owner.withdrawal_registry().check_dataset_eligibility(&full)?;
     Ok(())
 }
 
