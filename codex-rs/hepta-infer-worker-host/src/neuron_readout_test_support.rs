@@ -80,7 +80,7 @@ pub(super) struct Fixture {
     _root: tempfile::TempDir,
     metrics_path: std::path::PathBuf,
     pub(super) definition: CellDefinitionV1,
-    payload: Vec<u8>,
+    pub(super) payload: Vec<u8>,
     pub(super) authority: FinalUseAuthority,
     pub(super) signing: SigningKey,
     pub(super) now: u64,
@@ -262,10 +262,7 @@ impl Fixture {
         .expect("authorized original worker")
     }
 
-    pub(super) fn model(
-        &self,
-        outcome: Observation,
-    ) -> (CellReconstructionWorkerV1<Observer>, Calls) {
+    pub(super) fn observer(&self, outcome: Observation) -> (Observer, Calls) {
         let calls = Rc::new(Cell::new((0, 0)));
         let runtime = &self.definition.runtime;
         let facts = CellReadoutHostObservationV1 {
@@ -283,15 +280,26 @@ impl Fixture {
             transient_allocation_bytes: 256,
             queue_age_micros: 3,
         };
-        let model = CellReconstructionWorkerV1::from_bytes(
-            &self.definition,
-            &self.payload,
-            self.definition.runtime.head_digest,
+        (
             Observer {
                 calls: Rc::clone(&calls),
                 facts,
                 outcome,
             },
+            calls,
+        )
+    }
+
+    pub(super) fn model(
+        &self,
+        outcome: Observation,
+    ) -> (CellReconstructionWorkerV1<Observer>, Calls) {
+        let (observer, calls) = self.observer(outcome);
+        let model = CellReconstructionWorkerV1::from_bytes(
+            &self.definition,
+            &self.payload,
+            self.definition.runtime.head_digest,
+            observer,
         )
         .expect("exact cold reconstruction");
         (model, calls)
