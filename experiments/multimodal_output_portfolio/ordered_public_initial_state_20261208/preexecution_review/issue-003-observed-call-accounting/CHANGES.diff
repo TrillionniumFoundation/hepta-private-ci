@@ -1,0 +1,116 @@
+--- before
++++ after
+@@ -74,6 +74,24 @@
+         "base_frozen": frozen, "expected_counts": EXPECTED_COUNTS,
+         "global_rng_sha256": q.tensor_digest(global_rng), "parameter_assignment": ASSIGNED_WEIGHT,
+         "same_innovation_pairs_not_independent_observations": True})
++    counts = {name: 0 for name in EXPECTED_COUNTS}
++    calls = []
++    def observe(name):
++        def completed(module, inputs, result):
++            counts[name] += 1
++            calls.append({"sequence": len(calls), "completed_module": name,
++                          "grad_enabled": torch.is_grad_enabled()})
++        return completed
++    observers = [base.initial_slots.register_forward_hook(observe("initial_slots_evaluations")),
++        model.public_residual.register_forward_hook(observe("adapter_evaluations")),
++        base.actor.register_forward_hook(observe("actor_forward_calls"))]
++    def initialize(generator, value):
++        state = generator.encode(value)
++        counts["base_encode_calls"] += 1
++        counts["core_initial_state_evaluations"] += 2 if generator is model else 1
++        calls.append({"sequence": len(calls), "completed_encode": "ordered" if generator is model else "base",
++                      "core_initial_state_fanout_from_verified_source": 2 if generator is model else 1})
++        return state
+     completed_phase = "constructed_zero_adapter"
+     try:
+         zero_model = identity(model)
+@@ -81,7 +99,9 @@
+             "all_named_buffers": dict(model.named_buffers()), "identity": zero_model,
+             "global_torch_rng": global_rng})
+         target, source_receipt = q.source(SOURCE_ID, NAMESPACE)
++        counts["source_calls"] += 1
+         public, tensor_target = q.tensor_task(target, SUBSET)
++        counts["tensor_task_calls"] += 1
+         q.write_json(root / "SOURCE.json", source_receipt)
+         q.save_packet(root / "ORIGINAL_PUBLIC_AND_CONSTRUCTOR_TARGET.pt",
+                       {"public": public, "tensor_target": tensor_target})
+@@ -95,8 +115,8 @@
+                   "The witness may change only the predeclared token order")
+         public_pins = {label: q.tensor_digest(value) for label, value in variants.items()}
+         with torch.no_grad():
+-            base_states = {label: base.encode(value) for label, value in variants.items()}
+-            zero_state = model.encode(variants["A"])
++            base_states = {label: initialize(base, value) for label, value in variants.items()}
++            zero_state = initialize(model, variants["A"])
+         for label, state in base_states.items():
+             q.save_packet(root / f"BASE_INITIAL_{label}.pt", state.tensors())
+         q.save_packet(root / "ZERO_INITIAL_A.pt", zero_state.tensors())
+@@ -115,13 +135,14 @@
+         q.require(offset == 9728, "The complete ordered public feature layout changed")
+         with torch.no_grad():
+             model.public_residual.weight[0, offset + 1] = ASSIGNED_WEIGHT
++        counts["manual_declared_parameter_assignments"] += 1
+         assigned = identity(model)
+         patch = q.save_packet(root / "WITNESS_ADAPTER.pt", {
+             "state_dict": model.public_residual.state_dict(), "full_model_identity": assigned,
+             "base_frozen_identity": frozen, "complete_zero_model_packet": checkpoint,
+             "manual_assignment": {"row": 0, "column": offset + 1, "value": ASSIGNED_WEIGHT}})
+         with torch.no_grad():
+-            witness = {label: model.encode(value) for label, value in variants.items()}
++            witness = {label: initialize(model, value) for label, value in variants.items()}
+         expected_delta = 0.25 * math.tanh(ASSIGNED_WEIGHT)
+         max_base = max(float(state.context.abs().max()) for state in base_states.values())
+         tolerance = 64 * torch.finfo(torch.float64).eps * (1 + max_base + expected_delta)
+@@ -143,9 +164,10 @@
+         completed_phase = "all_four_original_paths_complete"
+ 
+         with torch.enable_grad():
+-            probe = model.encode(variants["A"])
++            probe = initialize(model, variants["A"])
+             derivatives = torch.autograd.grad(probe.base_state.context[0, 0],
+                 tuple(model.public_residual.parameters()), allow_unused=False)
++            counts["adapter_context_autograd_calls"] += 1
+         feature = model.public_features(variants["A"]).detach()
+         slope = 0.25 * (1 - math.tanh(ASSIGNED_WEIGHT) ** 2)
+         expected_weight = torch.zeros_like(model.public_residual.weight)
+@@ -186,6 +208,16 @@
+                   and torch.equal(torch.get_rng_state(), global_rng),
+                   "Read-only work changed frozen base, assigned adapter, public input or global RNG")
+         paths = [zero_base, zero_wrapped, *witness_paths]
++        counts["generator_paths"] = len(paths)
++        for name, field in (("core_transitions", "actual_core_transitions"),
++                            ("generator_output_calls", "actual_generator_output_calls"),
++                            ("emission_particles", "actual_emission_particles"),
++                            ("actual_media_files", "actual_media_files")):
++            counts[name] = sum(path["receipt"][field] for path in paths)
++        q.require(counts == EXPECTED_COUNTS, "Observed invocation and complete-path counts differ from the sealed scope")
++        q.write_json(root / "MODEL_CALL_LEDGER.json", {"completed_calls": calls, "counts": counts,
++            "core_initial_state_count_uses_completed_encode_and_verified_source_fanout": True,
++            "module_observers_return_None_and_do_not_change_outputs": True})
+         result = {"profile": PROFILE, "status": "qualified_recorded_interfaces",
+             "model_profile": MODEL_PROFILE, "study_seed": study_seed, "streams": streams,
+             "model_zero": zero_model, "model_assigned": assigned, "base_frozen": frozen,
+@@ -194,7 +226,7 @@
+             "context_gradient_absolute_tolerance": grad_tolerance, "zero_pair": parity,
+             "witness_expected_context_residual_difference": expected_delta,
+             "witness_absolute_tolerance": tolerance, "schema_rejections": rejected,
+-            "counts": dict(EXPECTED_COUNTS), "adapter_accounting": model.conditioning_accounting(),
++            "counts": counts, "adapter_accounting": model.conditioning_accounting(),
+             "paths": [path["receipt"] for path in paths],
+             "additional_public_feature_constructions_for_gradient_reference": 1,
+             "global_rng_unchanged": True, "accumulated_gradients_remain_None": True,
+@@ -209,8 +241,13 @@
+         q.write_json(root / "QUALIFICATION.json", result)
+         return result
+     except BaseException as error:
++        q.write_json(root / "PARTIAL_MODEL_CALL_LEDGER.json", {"completed_calls": calls,
++            "partial_counts": counts, "not_a_complete_actual_cost_certificate": True})
+         q.write_json(root / "FAILED.json", {"profile": PROFILE, "completed_phase": completed_phase,
+             "exception": type(error).__name__, "message": str(error), "traceback": traceback.format_exc(),
+             "original_partial_files_retained": True, "automatic_retry_or_resample": False,
+             "partial_population_admissible": False, "optimizer_updates": 0})
+         raise
++    finally:
++        for observer in observers:
++            observer.remove()

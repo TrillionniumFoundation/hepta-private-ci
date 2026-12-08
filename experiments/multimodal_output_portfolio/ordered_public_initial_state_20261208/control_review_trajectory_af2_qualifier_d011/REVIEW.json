@@ -1,0 +1,40 @@
+{
+  "checks": [
+    "Read full 114-line trajectory and 253-line qualifier and exact c6d0 wrapper",
+    "Four forward-only fixed shared/image paths, same-innovation paired equality not independent observations",
+    "Zero adapter compares complete initial/step inner values, complete core traces, raw latents, text laws, RNG, actual codec bytes; signed-zero byte equality separately reported",
+    "Ordered residual subtracts observed base context difference; FP tolerance preregistered, no exact mean-collision assumption",
+    "Full adapter context derivative analytic row validated at fixed manual weight .25; no full NDU/core/media gradient claim",
+    "Frozen base plus nonpersistent buffers/modes/requires_grad/grad None/global RNG preserved after deliberate freeze and assignment",
+    "Observed hooks and completed encodes give six base calls/four adapters/ten slots/ten core-initial calls; four paths/eight transitions/four emissions/sixteen media",
+    "Original targets used only public case construction/retention; paths use public only, fixed content actions, no verification or external feedback",
+    "Bad old schema/private public field/mutated snapshot guards do not add native trajectories"
+  ],
+  "limitations": [
+    "No Torch imported or source executed, no model/path/media/optimizer/provider call",
+    "Failed partial_counts path totals are not finalized before terminal aggregation; do not interpret those zeros as actual zero calls",
+    "New full protocol/runner/official ledgers not yet written or admitted",
+    "No sequence sufficiency, language quality, optimized adapter, full gradient, or model improvement qualified"
+  ],
+  "required_narrow_fix": {
+    "file": "qualify_ordered_initial_v1.py",
+    "issue": "Witness tokens torch.tensor lacks device=cpu despite explicit CPU-only scope; ambient default device may differ from CPU frozen base",
+    "requested_change": "Add device=cpu to that one tensor constructor; preserve before and diff; no population or mathematical change"
+  },
+  "reviewed_sources": {
+    "ordered_initial_trajectory_v1.py": {
+      "lines": 114,
+      "sha256": "af2dd9f51f8fc66c63000f46913eeb219bba3697d61a7934d4df8bdf1cebba98"
+    },
+    "ordered_public_initial_v1.py": {
+      "lines": 176,
+      "sha256": "c6d0c0387f06b9e46ce9f5115179864418198103526a999375d85ce142a4a0f9"
+    },
+    "qualify_ordered_initial_v1.py": {
+      "lines": 253,
+      "sha256": "d0118f1bbe1e022eaa58294be29ef174409957599bbdcb4b66a72a9d31c7273f"
+    }
+  },
+  "schema": "hepta.ordered-initial.trajectory-qualifier.control-static-review.v1",
+  "status": "one_narrow_cpu_device_fix_requested_before_seal"
+}

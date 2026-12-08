@@ -1,0 +1,12 @@
+--- 8a77.before
++++ ordered_public_initial_v1.py
+@@ -153,7 +153,8 @@
+             "schema": PROFILE, "conditional_kernel_profile": EXPECTED_BASE_PROFILE,
+             "initial_conditioning_profile": INITIAL_CONDITIONING,
+             "new_public_adapter_evaluations_this_transition": 0,
+-            "private_target_or_member_read": False}}
++            "initial_adapter_accepts_target_or_private_member_fields": False,
++            "inherited_external_feedback_used": feedback_override is not None}}
+ 
+     def conditioning_accounting(self):
+         dimension, width = self.base.public_width, self.width

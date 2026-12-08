@@ -1,0 +1,11 @@
+--- before
++++ after
+@@ -109,7 +109,7 @@
+             np.savez_compressed(stream, **target)
+         variants = {label: {k: v.detach().clone() for k, v in public.items()} for label in ("A", "B")}
+         for label, first in (("A", [1, 2]), ("B", [2, 1])):
+-            variants[label]["tokens"] = torch.tensor([first + [0] * (TOKEN_LENGTH - 2)], dtype=torch.long)
++            variants[label]["tokens"] = torch.tensor([first + [0] * (TOKEN_LENGTH - 2)], dtype=torch.long, device="cpu")
+             q.save_packet(root / f"PUBLIC_{label}.pt", variants[label])
+         q.require(all(torch.equal(variants["A"][k], variants["B"][k]) for k in public if k != "tokens"),
+                   "The witness may change only the predeclared token order")

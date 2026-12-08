@@ -1,0 +1,29 @@
+--- c0fd62.before
++++ ordered_public_initial_v1.py
+@@ -36,7 +36,8 @@
+ 
+     The adapter has exactly zero weights and bias initially. Its construction
+     preserves the global Torch RNG; an explicit caller may later set or train
+-    its parameters. Zero adapter weights reproduce the inner initial tensors.
++    its parameters. Zero adapter weights reproduce the inner initial values
++    mathematically; signed-zero bits and native equality are checked separately.
+     All original dense media, masks, token positions and length enter the
+     adapter. No target, source identifier, utility or private member is input.
+     """
+@@ -52,7 +53,8 @@
+             raise ValueError("Mixed devices or precisions are outside this profile")
+         self.base = base
+         with torch.random.fork_rng(devices=[]):
+-            self.public_residual = nn.Linear(base.public_width, base.width, dtype=torch.float64)
++            self.public_residual = nn.Linear(base.public_width, base.width,
++                                            device="cpu", dtype=torch.float64)
+         with torch.no_grad():
+             self.public_residual.weight.zero_()
+             self.public_residual.bias.zero_()
+@@ -168,5 +170,6 @@
+             "arbitrary_input_sufficient_statistic_claimed": False,
+             "scalable_memory_attention_claimed": False,
+             "context_coordinate_absolute_bound_if_base_context_bounded_by_one": 1 + RESIDUAL_SCALE,
++            "jacobian_bound_input": "complete_continuous_public_feature_vector_not_discrete_token_indices",
+             "adapter_residual_jacobian_operator_upper_bound": RESIDUAL_SCALE
+                 * float(self.public_residual.weight.detach().norm())}
