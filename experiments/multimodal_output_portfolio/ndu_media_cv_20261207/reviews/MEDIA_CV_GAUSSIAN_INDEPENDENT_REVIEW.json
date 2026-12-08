@@ -1,0 +1,246 @@
+{
+  "schema": "hepta.independent-discontinuous-gaussian-media-cv-check.v1",
+  "source_sha256": "8af192cdf8ba42bce5f79dde91266fc461403e399ce0810648e1ce2e92d9eb8a",
+  "candidate_torch_module_imported": false,
+  "actual_neural_requests": 0,
+  "method": "analytic five-bin Gaussian objective derivative; adaptive quadrature of estimator first/second moments inside every bin",
+  "quadrature_is_not_exact_rational_or_machine_roundoff_certificate": true,
+  "all_correct_estimator_means_match_within_2e_minus_10": true,
+  "designed_scalar_variance_is_not_real_model_variance": true,
+  "rows": [
+    {
+      "theta": -1.0,
+      "baseline_fixed_before_draw": 0.0,
+      "objective": -0.3463444211954366,
+      "analytic_objective_derivative": -0.025130147348354198,
+      "estimators": {
+        "text_rb": {
+          "mean": -0.025130147348354212,
+          "mean_minus_analytic_derivative": -1.3877787807814457e-17,
+          "variance": 0.04983827275980503,
+          "quadrature_reported_mean_absolute_error": 1.0802797732539559e-13
+        },
+        "media_cv": {
+          "mean": -0.025130147348354198,
+          "mean_minus_analytic_derivative": 0.0,
+          "variance": 0.012813673363227807,
+          "quadrature_reported_mean_absolute_error": 1.3256262336327275e-13
+        },
+        "wrong_add_proxy_path_only": {
+          "mean": -0.04841548003817747,
+          "mean_minus_analytic_derivative": -0.023285332689823274,
+          "variance": 0.04609856291575473,
+          "quadrature_reported_mean_absolute_error": 1.0672804762193889e-13
+        },
+        "wrong_subtract_proxy_from_prefix": {
+          "mean": -0.022732846454449576,
+          "mean_minus_analytic_derivative": 0.002397300893904622,
+          "variance": 0.00037174601670073785,
+          "quadrature_reported_mean_absolute_error": 1.4091849268835504e-13
+        },
+        "wrong_detach_compensating_transport": {
+          "mean": -0.0018448146585309153,
+          "mean_minus_analytic_derivative": 0.023285332689823284,
+          "variance": 0.013023370547677318,
+          "quadrature_reported_mean_absolute_error": 1.2775369998092598e-13
+        }
+      },
+      "media_cv_variance_divided_by_text_rb": 0.25710508518188735
+    },
+    {
+      "theta": -1.0,
+      "baseline_fixed_before_draw": -0.33,
+      "objective": -0.3463444211954366,
+      "analytic_objective_derivative": -0.025130147348354198,
+      "estimators": {
+        "text_rb": {
+          "mean": -0.02513014734835419,
+          "mean_minus_analytic_derivative": 6.938893903907228e-18,
+          "variance": 0.0010488186724547043,
+          "quadrature_reported_mean_absolute_error": 6.493154921614741e-14
+        },
+        "media_cv": {
+          "mean": -0.0251301473483542,
+          "mean_minus_analytic_derivative": -3.469446951953614e-18,
+          "variance": 0.0005269860741390795,
+          "quadrature_reported_mean_absolute_error": 4.690292309221914e-14
+        },
+        "wrong_add_proxy_path_only": {
+          "mean": -0.048415480038177465,
+          "mean_minus_analytic_derivative": -0.023285332689823267,
+          "variance": 0.0007434356793260002,
+          "quadrature_reported_mean_absolute_error": 6.565355121853575e-14
+        },
+        "wrong_subtract_proxy_from_prefix": {
+          "mean": -0.022732846454449573,
+          "mean_minus_analytic_derivative": 0.0023973008939046254,
+          "variance": 0.011701735942174527,
+          "quadrature_reported_mean_absolute_error": 9.659730307002645e-14
+        },
+        "wrong_detach_compensating_transport": {
+          "mean": -0.0018448146585309244,
+          "mean_minus_analytic_derivative": 0.023285332689823274,
+          "variance": 0.0003990770921137487,
+          "quadrature_reported_mean_absolute_error": 3.6758335732764125e-14
+        }
+      },
+      "media_cv_variance_divided_by_text_rb": 0.5024568001880598
+    },
+    {
+      "theta": 0.3,
+      "baseline_fixed_before_draw": 0.0,
+      "objective": -0.37445909908687297,
+      "analytic_objective_derivative": -0.01703416637512429,
+      "estimators": {
+        "text_rb": {
+          "mean": -0.017034166375124272,
+          "mean_minus_analytic_derivative": 1.734723475976807e-17,
+          "variance": 0.05775491716135054,
+          "quadrature_reported_mean_absolute_error": 1.6236980036492065e-13
+        },
+        "media_cv": {
+          "mean": -0.017034166375124307,
+          "mean_minus_analytic_derivative": -1.734723475976807e-17,
+          "variance": 0.017114692707902474,
+          "quadrature_reported_mean_absolute_error": 1.2924937803942437e-13
+        },
+        "wrong_add_proxy_path_only": {
+          "mean": -0.03126497180269796,
+          "mean_minus_analytic_derivative": -0.01423080542757367,
+          "variance": 0.052192695470697825,
+          "quadrature_reported_mean_absolute_error": 1.6550916410383055e-13
+        },
+        "wrong_subtract_proxy_from_prefix": {
+          "mean": -0.015037615882253086,
+          "mean_minus_analytic_derivative": 0.0019965504928712036,
+          "variance": 0.00039313240245857236,
+          "quadrature_reported_mean_absolute_error": 1.639824329145226e-13
+        },
+        "wrong_detach_compensating_transport": {
+          "mean": -0.002803360947550615,
+          "mean_minus_analytic_derivative": 0.014230805427573674,
+          "variance": 0.017503976217802513,
+          "quadrature_reported_mean_absolute_error": 1.3761265839883464e-13
+        }
+      },
+      "media_cv_variance_divided_by_text_rb": 0.2963330838149931
+    },
+    {
+      "theta": 0.3,
+      "baseline_fixed_before_draw": -0.33,
+      "objective": -0.37445909908687297,
+      "analytic_objective_derivative": -0.01703416637512429,
+      "estimators": {
+        "text_rb": {
+          "mean": -0.017034166375124303,
+          "mean_minus_analytic_derivative": -1.3877787807814457e-17,
+          "variance": 0.0011435683755396588,
+          "quadrature_reported_mean_absolute_error": 1.42010566127952e-13
+        },
+        "media_cv": {
+          "mean": -0.0170341663751243,
+          "mean_minus_analytic_derivative": -1.0408340855860843e-17,
+          "variance": 0.0006912261957062975,
+          "quadrature_reported_mean_absolute_error": 2.339086051776364e-13
+        },
+        "wrong_add_proxy_path_only": {
+          "mean": -0.03126497180269799,
+          "mean_minus_analytic_derivative": -0.014230805427573698,
+          "variance": 0.0008152029984992044,
+          "quadrature_reported_mean_absolute_error": 5.5205083733370455e-14
+        },
+        "wrong_subtract_proxy_from_prefix": {
+          "mean": -0.015037615882253092,
+          "mean_minus_analytic_derivative": 0.0019965504928711967,
+          "variance": 0.014435536475464842,
+          "quadrature_reported_mean_absolute_error": 1.2253631014996144e-13
+        },
+        "wrong_detach_compensating_transport": {
+          "mean": -0.0028033609475506195,
+          "mean_minus_analytic_derivative": 0.01423080542757367,
+          "variance": 0.0005304639082865333,
+          "quadrature_reported_mean_absolute_error": 1.801034821575235e-13
+        }
+      },
+      "media_cv_variance_divided_by_text_rb": 0.6044467567408048
+    },
+    {
+      "theta": 1.0,
+      "baseline_fixed_before_draw": 0.0,
+      "objective": -0.38425872271895667,
+      "analytic_objective_derivative": -0.01089068497019446,
+      "estimators": {
+        "text_rb": {
+          "mean": -0.010890684970194459,
+          "mean_minus_analytic_derivative": 1.734723475976807e-18,
+          "variance": 0.05926135451053488,
+          "quadrature_reported_mean_absolute_error": 4.244631347889623e-14
+        },
+        "media_cv": {
+          "mean": -0.010890684970194462,
+          "mean_minus_analytic_derivative": -1.734723475976807e-18,
+          "variance": 0.016692072181807537,
+          "quadrature_reported_mean_absolute_error": 1.1627108364978105e-14
+        },
+        "wrong_add_proxy_path_only": {
+          "mean": -0.019542360744088057,
+          "mean_minus_analytic_derivative": -0.008651675773893596,
+          "variance": 0.05379593968436284,
+          "quadrature_reported_mean_absolute_error": 4.202457904314198e-14
+        },
+        "wrong_subtract_proxy_from_prefix": {
+          "mean": -0.009556200851797864,
+          "mean_minus_analytic_derivative": 0.0013344841183965967,
+          "variance": 0.00036309085915351417,
+          "quadrature_reported_mean_absolute_error": 7.57722077057384e-14
+        },
+        "wrong_detach_compensating_transport": {
+          "mean": -0.002239009196300873,
+          "mean_minus_analytic_derivative": 0.008651675773893587,
+          "variance": 0.017050141184605738,
+          "quadrature_reported_mean_absolute_error": 5.252300675791811e-14
+        }
+      },
+      "media_cv_variance_divided_by_text_rb": 0.28166875900280325
+    },
+    {
+      "theta": 1.0,
+      "baseline_fixed_before_draw": -0.33,
+      "objective": -0.38425872271895667,
+      "analytic_objective_derivative": -0.01089068497019446,
+      "estimators": {
+        "text_rb": {
+          "mean": -0.010890684970194464,
+          "mean_minus_analytic_derivative": -3.469446951953614e-18,
+          "variance": 0.0011881143096308924,
+          "quadrature_reported_mean_absolute_error": 2.504615191448456e-14
+        },
+        "media_cv": {
+          "mean": -0.010890684970194468,
+          "mean_minus_analytic_derivative": -6.938893903907228e-18,
+          "variance": 0.0006923048232052276,
+          "quadrature_reported_mean_absolute_error": 1.3393382238656241e-13
+        },
+        "wrong_add_proxy_path_only": {
+          "mean": -0.01954236074408806,
+          "mean_minus_analytic_derivative": -0.0086516757738936,
+          "variance": 0.0008139282426110265,
+          "quadrature_reported_mean_absolute_error": 7.713467955364112e-14
+        },
+        "wrong_subtract_proxy_from_prefix": {
+          "mean": -0.009556200851797939,
+          "mean_minus_analytic_derivative": 0.0013344841183965221,
+          "variance": 0.013582253883555545,
+          "quadrature_reported_mean_absolute_error": 2.0086793665975744e-14
+        },
+        "wrong_detach_compensating_transport": {
+          "mean": -0.0022390091963008694,
+          "mean_minus_analytic_derivative": 0.008651675773893591,
+          "variance": 0.0005499225992080331,
+          "quadrature_reported_mean_absolute_error": 1.3331623593050365e-13
+        }
+      },
+      "media_cv_variance_divided_by_text_rb": 0.5826921009143503
+    }
+  ]
+}

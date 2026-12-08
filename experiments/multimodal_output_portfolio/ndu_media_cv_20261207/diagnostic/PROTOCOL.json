@@ -1,0 +1,202 @@
+{
+  "ancestors": [
+    {
+      "file_sha256": "61e71dc1f4923a6a8941592a769b857bbd2396d607c19e2f006fe3af4ea4076c",
+      "label": "hepta-17-32"
+    },
+    {
+      "file_sha256": "7be4502a00063321358734340b85fafd87ca2e13df2eaba5341e362f0c2ab98f",
+      "label": "ordinary-17-32"
+    },
+    {
+      "file_sha256": "9cb8143bce026ef0fc56cd7d5b2a1c1ab2591bf132de5aa12cf37622f885af78",
+      "label": "hepta-29-32"
+    },
+    {
+      "file_sha256": "338c09aab1fa35370936aac53c93868ae86f6c8d0d69e3fe23d666ff89a522ac",
+      "label": "ordinary-29-32"
+    }
+  ],
+  "coefficient": 1.0,
+  "emission_sigma_fixed": 0.035,
+  "failure_rule": "retain_complete_plan_and_failed_prefix; no_drop_no_seed_replacement_no_success_only_dispersion",
+  "formal_replay": {
+    "all_generator_metrics": "sum disjoint core/emissions/generator_other Gram blocks",
+    "batches_per_model": 16,
+    "clipping_or_Adam": false,
+    "finite_empirical_dispersion_not_iid_population_variance": true,
+    "metrics": [
+      "same_snapshot_complete_group_Gram",
+      "squared_norm_of_mean",
+      "empirical_mean_squared_norm",
+      "finite_sample_dispersion_trace_ddof1",
+      "paired_difference_and_cross_dispersion",
+      "unclipped_norm_exceeds_original_5_threshold",
+      "exact_original_core_reference_match"
+    ],
+    "models": 36,
+    "original_requests_replayed": 2880,
+    "original_text_rb_and_anchor_raw_core_gradients": "must match bitwise including None patterns",
+    "parameter_groups": [
+      "actor",
+      "core",
+      "emissions",
+      "generator_other"
+    ],
+    "posthoc_not_independent_confirmatory_superiority": true,
+    "primary_target": "risk_only",
+    "requests_per_batch": 5,
+    "selection_of_successful_models_or_batches": false,
+    "supplement": "risk_plus_point05_anchor",
+    "three_backward_estimators": [
+      "text_rb",
+      "media_cv",
+      "anchor"
+    ]
+  },
+  "inherited_b950_source_sha256": "b950bf2a35d66405110d779e305bb34aeac10f506df435ad5b49d14903ac6de8",
+  "inherited_declared_files_unchanged": 95,
+  "media_score_uses": "canonical F minus continuous proxy C; no old risk baseline at lambda=1",
+  "motivation_known_before_new_comparison": "all_512_original_joint_generator_updates_clipped; no_new_estimator_results_seen",
+  "new_estimator": "text_RB_plus_raw_Gaussian_media_control_variate",
+  "new_formal_generation_requests": 0,
+  "optimizer_updates": 0,
+  "original_36_model_registry_sha256": "44c95abc1533f09d4edf01b315823af08116c5195531078887b0e9c8ff024799",
+  "original_ancestor_manifest_sha256": "8c9886d38db879fe86a6904e1c19ba19f5ed604d5db89231ef9adf4d5277c9e0",
+  "original_scientific_population_unchanged": true,
+  "prefix_score_uses": "canonical text-RB F minus original prior baseline",
+  "qualification": {
+    "actual_ancestor_requests": 24,
+    "actual_media_files": 120,
+    "all_actual_requests": 30,
+    "all_four_ancestors": true,
+    "case_population_sha256": "c9698ca68230985646859e90d3e541cee2172ec9bb4deed60fe976150ee968c5",
+    "cases_per_ancestor": [
+      {
+        "budget": 65,
+        "fixed_actions": [
+          "shared",
+          "image",
+          "audio",
+          "video",
+          "text",
+          "stop"
+        ],
+        "horizon": 3,
+        "namespace": "ndu-media-cv-20261208-456586/qualification-ancestors",
+        "position": 0,
+        "role": "QUALIFICATION",
+        "seed": 202612080400,
+        "source_id": 0,
+        "strategy": "dynamic"
+      },
+      {
+        "budget": 90,
+        "fixed_actions": [
+          "shared",
+          "image",
+          "audio",
+          "video",
+          "text",
+          "stop"
+        ],
+        "horizon": 3,
+        "namespace": "ndu-media-cv-20261208-456586/qualification-ancestors",
+        "position": 1,
+        "role": "QUALIFICATION",
+        "seed": 202612080401,
+        "source_id": 1,
+        "strategy": "dynamic"
+      },
+      {
+        "budget": 115,
+        "fixed_actions": [
+          "shared",
+          "image",
+          "audio",
+          "video",
+          "text",
+          "stop"
+        ],
+        "horizon": 3,
+        "namespace": "ndu-media-cv-20261208-456586/qualification-ancestors",
+        "position": 2,
+        "role": "QUALIFICATION",
+        "seed": 202612080402,
+        "source_id": 2,
+        "strategy": "dynamic"
+      },
+      {
+        "budget": 140,
+        "fixed_actions": [
+          "shared",
+          "image",
+          "audio",
+          "video",
+          "text",
+          "stop"
+        ],
+        "horizon": 3,
+        "namespace": "ndu-media-cv-20261208-456586/qualification-ancestors",
+        "position": 3,
+        "role": "QUALIFICATION",
+        "seed": 202612080403,
+        "source_id": 3,
+        "strategy": "dynamic"
+      },
+      {
+        "budget": 190,
+        "fixed_actions": [
+          "shared",
+          "image",
+          "audio",
+          "video",
+          "text",
+          "stop"
+        ],
+        "horizon": 3,
+        "namespace": "ndu-media-cv-20261208-456586/qualification-ancestors",
+        "position": 4,
+        "role": "QUALIFICATION",
+        "seed": 202612080404,
+        "source_id": 4,
+        "strategy": "dynamic"
+      },
+      {
+        "budget": 190,
+        "fixed_actions": [
+          "shared",
+          "shared",
+          "shared",
+          "stop"
+        ],
+        "horizon": 3,
+        "namespace": "ndu-media-cv-20261208-456586/qualification-ancestors",
+        "position": 5,
+        "role": "QUALIFICATION",
+        "seed": 202612080405,
+        "source_id": 5,
+        "strategy": "fixed"
+      }
+    ],
+    "cloud_priority": "first actual qualification on available Colab; no empty readiness compute",
+    "interop_threads": "observe and bind actual setting; never silently change the original retained replay execution profile",
+    "optimizer_updates": 0,
+    "per_runtime_admission": "new source requires exact runtime-qualified receipt; cloud receipt does not qualify a different Torch/Python environment",
+    "repeated_qualification_across_runtime_profiles_is_separate_from_formal_population": true,
+    "unit_actual_requests": 6,
+    "unit_tests": 5
+  },
+  "raw_sample_and_initial_final_rng_identity": "strict unchanged hashes",
+  "remaining_limits": [
+    "ideal_continuous_raw_law_gradient_conditions",
+    "core_weak_gradient_and_integrability",
+    "no_finite_precision_exactness_theorem",
+    "no_variance_dominance_or_training_gain_guarantee",
+    "no_physical_cost_gradient",
+    "no_natural_semantic_foundation_claim"
+  ],
+  "same_canonical_objective": "original ideal fault-free logical-clock service exponential moment",
+  "scalar_forward_proxy_discrepancy_bound": 1e-12,
+  "schema": "hepta.sampled-service-media-cv.plan.v4"
+}

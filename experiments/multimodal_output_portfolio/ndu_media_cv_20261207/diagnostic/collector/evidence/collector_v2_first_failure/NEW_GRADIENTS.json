@@ -1,0 +1,284 @@
+{
+  "backward_count": 3,
+  "coefficient_frozen_before_comparison": 1.0,
+  "control_variate_statistics": {
+    "actual_full_net_replaced": false,
+    "actual_service_ce": 0.8124952294016144,
+    "actual_service_returns": [
+      0.8923760709762574,
+      0.6792587671279907,
+      0.8184755454063416,
+      0.8821720466613769,
+      0.8204227905273438
+    ],
+    "anchor_weight": 0.0,
+    "canonical_minus_proxy_values": [
+      -8.189910593814353e-06,
+      -2.6322902532127657e-06,
+      1.4951177782107639e-05,
+      3.5140994703586337e-06,
+      -1.1285805681326977e-05
+    ],
+    "canonical_text_rb_risks": [
+      -0.40500642520870384,
+      -0.39288296814665113,
+      -0.39192002846218876,
+      -0.4047842159450302,
+      -0.3796755538572423
+    ],
+    "coefficient": 1.0,
+    "counterfactual_files_written": 0,
+    "current_risk_population_mean_for_next_update_only": -0.39485383832396326,
+    "emission_identity_checks": [
+      {
+        "emitted_sample_sha256": "aed22eb600408da2f8c4061254c32660aaf58c74985fc5112191e360132b9f8f",
+        "final_rng_sha256": "f8ad85d337428f3bb4c678f89642380d4c984d6011cce4b1b61f47054e965275",
+        "fixed_and_pathwise_values_equal": true,
+        "linked_derivative_preserved_with_fixed_forward_value": true,
+        "original_linked_minus_fixed_proxy": 0.0,
+        "predeclared_scalar_proxy_discrepancy_bound": 1e-12
+      },
+      {
+        "emitted_sample_sha256": "f5d7f19944d16699d13709d23f034699254c2c668a76b4f19af031a76cc1b8d0",
+        "final_rng_sha256": "28cde95be6cdab8566a1e6ac9fe1825cb221a29f519db4eb9983d973bc7485dc",
+        "fixed_and_pathwise_values_equal": true,
+        "linked_derivative_preserved_with_fixed_forward_value": true,
+        "original_linked_minus_fixed_proxy": 0.0,
+        "predeclared_scalar_proxy_discrepancy_bound": 1e-12
+      },
+      {
+        "emitted_sample_sha256": "5ca0ef66d457922e7377289ba9f514bf21d674af9d1ab59e12b54850483aa54a",
+        "final_rng_sha256": "f5302b293dd909fce72d81be71bd5226bd59bf1de4069137ecab6fee83333b82",
+        "fixed_and_pathwise_values_equal": true,
+        "linked_derivative_preserved_with_fixed_forward_value": true,
+        "original_linked_minus_fixed_proxy": 0.0,
+        "predeclared_scalar_proxy_discrepancy_bound": 1e-12
+      },
+      {
+        "emitted_sample_sha256": "e2bd01d592ea3809ec82da38c416404e502872da25bf1283160b0475e02e017f",
+        "final_rng_sha256": "8833ca3fbaad0a28b38fd17f681cdbd3c4dfd5d22670709570b1eaea26e29a85",
+        "fixed_and_pathwise_values_equal": true,
+        "linked_derivative_preserved_with_fixed_forward_value": true,
+        "original_linked_minus_fixed_proxy": 0.0,
+        "predeclared_scalar_proxy_discrepancy_bound": 1e-12
+      },
+      {
+        "emitted_sample_sha256": "aa482faa8b56f901af885a815ccc07a3f127f24d5cf65787470a217d76f9be1c",
+        "final_rng_sha256": "1475668cd9f4d263e92cbb7df037c8b0c16dc5f7367bf757a4d368cf27fae6c8",
+        "fixed_and_pathwise_values_equal": true,
+        "linked_derivative_preserved_with_fixed_forward_value": true,
+        "original_linked_minus_fixed_proxy": 0.0,
+        "predeclared_scalar_proxy_discrepancy_bound": 1e-12
+      }
+    ],
+    "episodes": 5,
+    "estimator": "text_rb_raw_media_cv",
+    "finite_precision_exactness_or_variance_dominance_claimed": false,
+    "first_order_only": true,
+    "gamma": 2.0,
+    "historical_baseline": {
+      "expected_episodes": 5,
+      "history_sha256": "daac69028e56c9f16cfecd5cc4368ee933c7fb39595ec53077fd3ca6fb1f7004",
+      "information_scope": "completed_prior_batches_only; frozen_before_current_requests",
+      "mean": 0.0,
+      "prior_episodes": 0,
+      "prior_updates": 0,
+      "schema": "hepta.v3.predictable-residual-baseline",
+      "strength": 1.0,
+      "update": 0
+    },
+    "mean_actual_anchor_objective": 0.36468690235726997,
+    "media_score_coefficient": "canonical_risk_minus_lambda_fixed_proxy_minus_(1-lambda)_prior_baseline",
+    "new_scientific_episodes": 0,
+    "objective": "same_ideal_registered_fault_free_service_return_entropic_moment",
+    "offline_counterfactual_utility_constants": [
+      [
+        0.5488761067390442,
+        0.7238761186599731,
+        0.7238761186599731,
+        0.8988760709762573
+      ],
+      [
+        0.5132587552070618,
+        0.6882587671279907,
+        0.6882587671279907,
+        0.8632587194442749
+      ],
+      [
+        0.47997555136680603,
+        0.6549755334854126,
+        0.6549755334854126,
+        0.8299755454063416
+      ],
+      [
+        0.546172022819519,
+        0.721172034740448,
+        0.721172034740448,
+        0.896172046661377
+      ],
+      [
+        0.4849228262901306,
+        0.6599228382110596,
+        0.6599228382110596,
+        0.8349227905273438
+      ]
+    ],
+    "prefix_score_coefficient": "canonical_text_RB_risk_minus_frozen_prior_baseline",
+    "proxy_is_not_substituted_for_actual_objective": true,
+    "schema": "hepta.sampled.delivered-service.raw-emission-control-variate.v4",
+    "smooth_proxy_values": [
+      -0.40499823529811,
+      -0.3928803358563979,
+      -0.39193497963997087,
+      -0.4047877300445006,
+      -0.37966426805156095
+    ],
+    "source_sha256": "9806b1e1243f73b2c37564b129445387177bc0006617506410c8ca31d76adc57"
+  },
+  "gradient_clipping": false,
+  "new_scientific_requests": 0,
+  "optimizer_steps": 0,
+  "original_raw_core_gradients_sha256": "798a5b2a0acce1d101719e0ec223c916dd832f2857c17006ba66d79459d6d4ce",
+  "raw_core_gradients_sha256": "a93e47f1e83a14591dbc00c5440422be29e01816b9a22c3f3fe7fca26ba1c9b4",
+  "raw_group_l2": {
+    "anchor": {
+      "actor": 8.164054952932997,
+      "core": 3.1262314957259214,
+      "emissions": 0.17563034689841672,
+      "generator_other": 1.5742519023420707
+    },
+    "media_cv": {
+      "actor": 9.684209197864153,
+      "core": 3.2511637002821256,
+      "emissions": 0.06786513787637391,
+      "generator_other": 1.501775511490087
+    },
+    "text_rb": {
+      "actor": 9.684209197864153,
+      "core": 82.06023515241895,
+      "emissions": 2727.226468745374,
+      "generator_other": 616.127821790937
+    }
+  },
+  "reference_statistics": {
+    "actual_full_net_ce_without_separate_audit_close": 0.8111928101127485,
+    "actual_full_net_replaced": false,
+    "actual_full_net_returns_unchanged": [
+      0.8915023395072579,
+      0.6769109240539793,
+      0.8175317718093372,
+      0.8811695090953726,
+      0.8195124806823378
+    ],
+    "actual_numerical_failure_law_gradient_certified": false,
+    "actual_service_ce": 0.8124952294016144,
+    "actual_service_returns": [
+      0.8923760709762574,
+      0.6792587671279907,
+      0.8184755454063416,
+      0.8821720466613769,
+      0.8204227905273438
+    ],
+    "anchor_gradient": "direct_pre_emission_anchor_plus_actor_and_all_kernel_global_event_scores",
+    "anchor_weight": 0.0,
+    "audit_close_full_net_if_present": [
+      0.8914797760632688,
+      0.6768892464560029,
+      0.8175099266493416,
+      0.8811462146693957,
+      0.8194885423933377
+    ],
+    "baseline_information": "frozen_completed_prior_batches_before_every_request",
+    "complete_physical_objective_gradient_certified": false,
+    "counterfactual_files_written": 0,
+    "current_risk_population_count": 5,
+    "current_risk_population_mean_for_next_update_only": -0.39485383832396326,
+    "episodes": 5,
+    "estimator": "text_rb",
+    "finite_precision_transport_is_exact": false,
+    "gamma": 2.0,
+    "historical_baseline": {
+      "expected_episodes": 5,
+      "history_sha256": "daac69028e56c9f16cfecd5cc4368ee933c7fb39595ec53077fd3ca6fb1f7004",
+      "information_scope": "completed_prior_batches_only; frozen_before_current_requests",
+      "mean": 0.0,
+      "prior_episodes": 0,
+      "prior_updates": 0,
+      "schema": "hepta.v3.predictable-residual-baseline",
+      "strength": 1.0,
+      "update": 0
+    },
+    "mean_actual_anchor_objective": 0.0,
+    "mean_actual_sampled_service_risk": -0.4015432230069017,
+    "objective": "ideal_registered_fault_free_service_return_entropic_moment",
+    "offline_counterfactual_utility_constants": [
+      [
+        0.5488761067390442,
+        0.7238761186599731,
+        0.7238761186599731,
+        0.8988760709762573
+      ],
+      [
+        0.5132587552070618,
+        0.6882587671279907,
+        0.6882587671279907,
+        0.8632587194442749
+      ],
+      [
+        0.47997555136680603,
+        0.6549755334854126,
+        0.6549755334854126,
+        0.8299755454063416
+      ],
+      [
+        0.546172022819519,
+        0.721172034740448,
+        0.721172034740448,
+        0.896172046661377
+      ],
+      [
+        0.4849228262901306,
+        0.6599228382110596,
+        0.6599228382110596,
+        0.8349227905273438
+      ]
+    ],
+    "ordinary_bridge_laws_are_distinct": true,
+    "resource_observation": "logical_zero",
+    "same_batch_or_future_baseline_used": false,
+    "schema": "hepta.sampled.logical-zero.ideal-service-moment-learning.v3",
+    "score_population": {
+      "actions": 9,
+      "kernel_layers": 8,
+      "terminal_media": 5,
+      "terminal_text_scores": 0
+    },
+    "semantic_qualification": false,
+    "source_sha256": {
+      "media.py": "7bd03030498e2585bfdcd2e598141843bea2bcadcd9648e7519be64149a56d79",
+      "model.py": "dcc20924b31d5bae40609c67b464f0662c0e6c492ba8500e14326b09ec29555e",
+      "predictable_baseline_v3.py": "3d5d26aea82674bf7681e0aaf359660f9463d49e26a5338d0dc02769e05a79f5",
+      "sampled_execution_contract_v3.py": "2c10ff9906da408c2585bbc70452642d83137bb58bdd125ef4a62ebf1d6bdcb6",
+      "sampled_learning_v3.py": "17c085451c0d195fcf1589d7b63768cfaa45c60f06bfea0dfdca1b7420a3a2ad",
+      "sampled_replay_v3.py": "ca1b02736f8f9918f63ad21b247931d802bed866854dccf51a41b5da4c14513c"
+    },
+    "text_rb_method": "four_registered_correctness_patterns_with_observed_media_fixed",
+    "unsupported_failure_rows_filtered": 0
+  },
+  "reference_text_rb_and_anchor_core_bitwise_equal": true,
+  "schema": "hepta.sampled-service-media-cv.posthoc-replay.v4.batch",
+  "unused_parameter_names": {
+    "anchor": [
+      "adapters.image.0.weight",
+      "adapters.image.0.bias"
+    ],
+    "media_cv": [
+      "adapters.image.0.weight",
+      "adapters.image.0.bias"
+    ],
+    "text_rb": [
+      "adapters.image.0.weight",
+      "adapters.image.0.bias"
+    ]
+  }
+}

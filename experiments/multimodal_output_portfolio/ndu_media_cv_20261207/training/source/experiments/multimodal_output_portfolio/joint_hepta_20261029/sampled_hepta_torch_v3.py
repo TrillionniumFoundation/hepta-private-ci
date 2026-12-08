@@ -1,0 +1,194 @@
+"""Research-only float64 sampled interval kernel with distribution gradients.
+
+Forward uses Gaussian endpoints and Brownian bridge events. Backward represents
+the same (H,V) law by global Bernoulli H and conditional-survivor transport; it
+is NOT the derivative of the original fixed Gaussian/uniform forward path.
+Only first derivatives of sufficiently smooth continuation objectives are
+supported. No codec, physical-cost, tail-roundoff or renewal claim is made.
+Numerical/domain failures abort the caller's batch; never resample or clip them.
+"""
+
+from dataclasses import dataclass
+import math
+
+import torch
+from torch.autograd.function import once_differentiable
+
+from .hepta_transport_stability_v3 import near_barrier_transport
+from .sampled_hepta_kernel_v3 import Kernel
+
+
+PROFILE = "hepta.sampled-interval-end-reset.implicit-gradient.research.v3"
+PARAMETERS = ("x", "b", "mu", "sigma", "dt", "reset")
+NEAR_BARRIER_SCALES = 1e-3
+MAXIMUM_ANALYTIC_TRANSPORT_ERROR = 1e-9
+
+
+def _cdf(value):
+    return .5 * torch.special.erfc(-value / math.sqrt(2.))
+
+
+def _pdf(value):
+    return torch.exp(-.5 * value.square()) / math.sqrt(2 * math.pi)
+
+
+def _finite(values, message):
+    if any(not bool(torch.isfinite(value).all()) for value in values):
+        raise FloatingPointError(message)
+
+
+def _terms(x, b, mu, sigma, dt, reset):
+    d, s, m = b - x, sigma * dt.sqrt(), x + mu * dt
+    z, w = (mu * dt - d) / s, (-mu * dt - d) / s
+    log_multiplier = 2 * mu * d / sigma.square()
+    image = torch.exp(log_multiplier + torch.special.log_ndtr(w))
+    hit, survival = _cdf(z) + image, _cdf(-z) - image
+    _finite((d, s, m, image, hit, survival), "Saturated first-passage arithmetic")
+    if bool(((hit <= 0) | (hit >= 1) | (survival <= 0) | (survival >= 1)).any()):
+        raise FloatingPointError("First-passage probabilities outside strict numerical interior")
+    density, ss = _pdf(z), sigma.square()
+    fd = -2 * density / s + 2 * mu * image / ss
+    gradients = (-fd, fd, 2 * d * image / ss,
+        2 * d * density / (s * sigma) - 4 * mu * d * image / sigma.pow(3),
+        d * density / (s * dt), torch.zeros_like(x))
+    _finite(gradients, "Nonfinite first-passage derivatives")
+    return d, s, m, log_multiplier, hit, survival, gradients
+
+
+def _survivor_transport(x, b, mu, sigma, dt, reset, endpoint):
+    """Direct interior reference; near-boundary/tail arithmetic fails closed.
+
+    These explicit conservative guards are numerical implementation limits,
+    not truncation of the mathematical law or a derivative error certificate.
+    A rejected draw must remain a failed/incomplete experiment, not be replaced.
+    """
+    d, s, m, log_multiplier, hit, survival, fgrad = _terms(x, b, mu, sigma, dt, reset)
+    eta = b - endpoint
+    u, v = (endpoint - m) / s, (endpoint - m - 2 * d) / s
+    image_y = torch.exp(log_multiplier + torch.special.log_ndtr(v))
+    value = _cdf(u) - image_y
+    uniform = value / survival
+    killed = _pdf(u) / s * (-torch.expm1(-2 * d * eta / s.square()))
+    _finite((uniform, killed), "Saturated conditional-survivor arithmetic")
+    if bool(((eta / s < 1e-5) | (uniform <= 0) | (uniform >= 1 - 1e-12)
+             | (killed <= 0)).any()):
+        raise FloatingPointError("Survivor outside the declared direct-CDF research domain")
+    zeros, ones = torch.zeros_like(x), torch.ones_like(x)
+    tangents = ((ones, -ones, zeros, -2 * mu / sigma.square()),
+                (zeros, ones, zeros, 2 * mu / sigma.square()),
+                (dt, zeros, zeros, 2 * d / sigma.square()),
+                (zeros, zeros, dt.sqrt(), -4 * mu * d / sigma.pow(3)),
+                (mu, zeros, s / (2 * dt), zeros),
+                (zeros, zeros, zeros, zeros))
+    reflected_density = torch.exp(log_multiplier - .5 * v.square()) / math.sqrt(2 * math.pi)
+    gradients = []
+    for (dm, dd, ds, dell), fg in zip(tangents, fgrad, strict=True):
+        du, dv = -dm / s - u * ds / s, -(dm + 2 * dd) / s - v * ds / s
+        kg = _pdf(u) * du - image_y * dell - reflected_density * dv
+        gradients.append((-uniform * fg - kg) / killed)
+    _finite(gradients, "Nonfinite conditional transport derivatives")
+    return gradients, uniform
+
+
+class _BridgeImplicit(torch.autograd.Function):
+    @staticmethod
+    def forward(ctx, x, b, mu, sigma, dt, reset, gaussian, uniform):
+        d, s, m, _, hit_mass, survival, fgrad = _terms(x, b, mu, sigma, dt, reset)
+        endpoint = m + s * gaussian
+        exponent = -2 * d * (b - endpoint).clamp_min(0) / s.square()
+        bridge = torch.exp(exponent)
+        _finite((endpoint, bridge), "Nonfinite auxiliary endpoint or bridge probability")
+        hit = uniform < bridge
+        voltage = torch.where(hit, reset, endpoint)
+        log_mass = torch.where(hit, hit_mass.log(), survival.log())
+        score = [torch.where(hit, fg / hit_mass, -fg / survival) for fg in fgrad]
+        transport = [torch.zeros_like(voltage) for _ in PARAMETERS]
+        transport[-1] = hit.to(x.dtype)
+        analytic_error = torch.zeros((*x.shape, 6), dtype=x.dtype)
+        method = torch.zeros_like(hit, dtype=torch.int64)
+        if bool((~hit).any()):
+            selected = tuple(value[~hit] for value in (x, b, mu, sigma, dt, reset, endpoint))
+            sx, sb, smu, ssigma, sdt, sreset, sy = selected
+            near = (sb - sy) / (ssigma * sdt.sqrt()) < NEAR_BARRIER_SCALES
+            gradients = [torch.zeros_like(sy) for _ in PARAMETERS]
+            errors = torch.zeros((len(sy), 6), dtype=x.dtype)
+            methods = torch.zeros_like(near, dtype=torch.int64)
+            if bool((~near).any()):
+                direct, _ = _survivor_transport(*(value[~near] for value in selected))
+                for result, derivative in zip(gradients, direct, strict=True):
+                    result[~near] = derivative
+            for index in near.nonzero().flatten().tolist():
+                spec = Kernel(*(float(value[index]) for value in selected[:6]))
+                stable = near_barrier_transport(spec, float(sy[index]),
+                    maximum_error=MAXIMUM_ANALYTIC_TRANSPORT_ERROR, max_panels=256)
+                for coordinate, name in enumerate(PARAMETERS):
+                    gradients[coordinate][index] = stable["gradient"][name]
+                    errors[index, coordinate] = stable["analytic_error_bound"][name]
+                methods[index] = 1 if stable["method"] == "first_order_barrier_series" else 2
+            for result, derivative in zip(transport, gradients, strict=True):
+                result[~hit] = derivative
+            analytic_error[~hit], method[~hit] = errors, methods
+        _finite((voltage, log_mass, *transport, *score), "Nonfinite sampled-kernel result")
+        ctx.save_for_backward(*transport, *score)
+        ctx.mark_non_differentiable(hit, endpoint, bridge, analytic_error, method, hit_mass, survival)
+        return voltage, log_mass, hit, endpoint, bridge, analytic_error, method, hit_mass, survival
+
+    @staticmethod
+    @once_differentiable
+    def backward(ctx, grad_voltage, grad_log_mass, _grad_hit, _grad_endpoint, _grad_bridge,
+                 _grad_error, _grad_method, _grad_hit_mass, _grad_survival):
+        saved = ctx.saved_tensors
+        return tuple(grad_voltage * path + grad_log_mass * score
+                     for path, score in zip(saved[:6], saved[6:], strict=True)) + (None, None)
+
+
+@dataclass(frozen=True)
+class Sample:
+    voltage: torch.Tensor
+    log_hit_mass: torch.Tensor
+    hit: torch.Tensor
+    unreset_endpoint: torch.Tensor
+    conditional_bridge_probability: torch.Tensor
+    transport_analytic_error: torch.Tensor
+    transport_method: torch.Tensor
+    hit_probability: torch.Tensor
+    survival_probability: torch.Tensor
+    profile: str = PROFILE
+
+
+def sample_interval(x, b, mu, sigma, dt, reset, *, gaussian, uniform):
+    """Sample independent coordinates given caller-owned independent innovations.
+
+    Inputs must be broadcastable CPU float64 tensors. The caller records its
+    RNG/innovation law and uses independent coordinate Z and U when claiming
+    the product kernel. Noise is not differentiated. Both hit and endpoint
+    diagnostics are detached; only voltage and global hit log mass carry the
+    declared distribution-gradient representation. The unreset endpoint and
+    bridge probability are AUDIT-ONLY: a downstream payoff/policy must not use
+    them, since the new representation preserves (H,V), not the auxiliary hit
+    endpoint's parameter transport. Conditioning on that endpoint would require
+    an additional, separately derived hit-conditional gradient representation.
+
+    For a scalar smooth payoff f use f + stop_gradient(f-baseline)*sum(log_mass)
+    as a gradient surrogate. Baseline must be measurable BEFORE this entire
+    kernel draw. Operationally sampling Y first does not permit baseline(Y).
+    This API cannot infer or prove a caller's baseline filtration.
+
+    Near-barrier transport uses a declared bounded analytic approximation.
+    Methods 0/1/2 denote direct formula / first-order series / stable integral;
+    per-coordinate analytic errors exclude all float64 rounding and errors in
+    input mass/derivatives. A zero value is not a machine-precision certificate.
+    """
+    values = (x, b, mu, sigma, dt, reset, gaussian, uniform)
+    if any(not isinstance(value, torch.Tensor) or value.dtype != torch.float64
+           or value.device.type != "cpu" for value in values):
+        raise ValueError("Research sampled kernel requires CPU float64 tensor inputs")
+    if gaussian.requires_grad or uniform.requires_grad:
+        raise ValueError("Innovations cannot carry a parameter gradient")
+    _finite(values, "Nonfinite sampled-kernel input")
+    values = torch.broadcast_tensors(*values)
+    x, b, mu, sigma, dt, reset, gaussian, uniform = values
+    if not x.numel() or bool(((x >= b) | (sigma <= 0) | (dt <= 0)
+                             | (uniform < 0) | (uniform >= 1)).any()):
+        raise ValueError("Strict x<b, sigma>0, dt>0 and U in [0,1) required")
+    return Sample(*_BridgeImplicit.apply(*values))
