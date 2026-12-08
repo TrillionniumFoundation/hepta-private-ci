@@ -1,0 +1,360 @@
+{
+  "schema": "hcsn-saved-spectrum-independent-recount-v1",
+  "input_sha256": {
+    "PROTOCOL.json": "28237aceaf11dd719733a89972db1f900e4ea9c6ea066dee80224da5705b9a55",
+    "CERTIFICATION_SCHEME.md": "5d67c876eaf574b7365530698b50dda83a9c25145dddb036f8f25e561ad9156b",
+    "certify_spectrum.py": "f5fe7870a2e58ae9c6137dd5c6d3d8878e3a982c27f34f18c33f2e5b5a7ab1ec",
+    "RESULTS.json": "5ebe16591591669592d147b6e71082be457dbc83de1be903a53c7474983f709c"
+  },
+  "check_counts": {
+    "identity": 8,
+    "saved_endpoint_encoding": 3336,
+    "saved_finite_values": 98,
+    "root_identity": 3,
+    "root_0": 332,
+    "root_1": 328,
+    "root_2": 328,
+    "outer_identity": 1,
+    "outer_0": 2071,
+    "outer_2": 1315,
+    "middle": 4,
+    "BVP": 73,
+    "aggregate": 5,
+    "identity_after": 4
+  },
+  "total_checks": 7906,
+  "all_recount_checks_passed": true,
+  "roots": [
+    {
+      "index": 0,
+      "bracket": [
+        "-1430333059380797955849061/1511157274518286468382720",
+        "-71516652969039897792453/75557863725914323419136"
+      ],
+      "binary64_display": -0.9465150209707637,
+      "width": "1/1511157274518286468382720",
+      "bisections": 79,
+      "retained_endpoint_sign_enclosures": [
+        {
+          "lower": "36623/1000000000000000000000000000000",
+          "upper": "2289/62500000000000000000000000000"
+        },
+        {
+          "lower": "-43067/500000000000000000000000000000",
+          "upper": "-86133/1000000000000000000000000000000"
+        }
+      ],
+      "gain_saved": {
+        "lower": "407248058577369130263794594937/500000000000000000000000000000",
+        "upper": "814496117154738260527590180641/1000000000000000000000000000000"
+      },
+      "dc_gate": true
+    },
+    {
+      "index": 1,
+      "bracket": [
+        "-26241232566164123040459/1511157274518286468382720",
+        "-13120616283082061520229/755578637259143234191360"
+      ],
+      "binary64_display": -0.017364991062580878,
+      "width": "1/1511157274518286468382720",
+      "bisections": 78,
+      "retained_endpoint_sign_enclosures": [
+        {
+          "lower": "-2869/250000000000000000000000000000",
+          "upper": "-459/40000000000000000000000000000"
+        },
+        {
+          "lower": "14851/250000000000000000000000000000",
+          "upper": "11881/200000000000000000000000000000"
+        }
+      ],
+      "gain_saved": {
+        "lower": "1107111947939269457287581535067/1000000000000000000000000000000",
+        "upper": "1107111947939269457287583056353/1000000000000000000000000000000"
+      },
+      "dc_gate": true
+    },
+    {
+      "index": 2,
+      "bracket": [
+        "37841199872645784040845/75557863725914323419136",
+        "756823997452915680816901/1511157274518286468382720"
+      ],
+      "binary64_display": 0.5008241102463471,
+      "width": "1/1511157274518286468382720",
+      "bisections": 78,
+      "retained_endpoint_sign_enclosures": [
+        {
+          "lower": "25781/1000000000000000000000000000000",
+          "upper": "12891/500000000000000000000000000000"
+        },
+        {
+          "lower": "-108027/1000000000000000000000000000000",
+          "upper": "-54013/500000000000000000000000000000"
+        }
+      ],
+      "gain_saved": {
+        "lower": "159558957312785792314864875741/200000000000000000000000000000",
+        "upper": "159558957312785792314865160801/200000000000000000000000000000"
+      },
+      "dc_gate": true
+    }
+  ],
+  "outer_certificates": [
+    {
+      "root_index": 0,
+      "accepted_segments": 171,
+      "processed_segments": 341,
+      "maximum_depth": 9,
+      "exact_cover": [
+        "1/100",
+        "64"
+      ],
+      "minimum_saved_segment_denominator": "1309609016972572125812316457/1000000000000000000000000000000",
+      "saved_whole_upper": "487829534798595330836794756307/500000000000000000000000000000",
+      "saved_whole_upper_decimal": 0.9756590695971906,
+      "saved_gap_to_one": "12170465201404669163205243693/500000000000000000000000000000",
+      "conservative_recount_low_upper": "833617474200209192438748115893/1000000000000000000000000000000",
+      "conservative_recount_middle_upper": "121957383699648832709198689113/125000000000000000000000000000",
+      "conservative_recount_tail_upper": "4397862963711086560003623301/1000000000000000000000000000000",
+      "conservative_recount_whole_upper": "121957383699648832709198689113/125000000000000000000000000000",
+      "conservative_recount_whole_upper_decimal": 0.9756590695971906,
+      "all_strict_targets_pass": true
+    },
+    {
+      "root_index": 2,
+      "accepted_segments": 108,
+      "processed_segments": 215,
+      "maximum_depth": 12,
+      "exact_cover": [
+        "1/100",
+        "64"
+      ],
+      "minimum_saved_segment_denominator": "466707187785621336836978703/500000000000000000000000000000",
+      "saved_whole_upper": "236392180443369698999207865833/250000000000000000000000000000",
+      "saved_whole_upper_decimal": 0.9455687217734788,
+      "saved_gap_to_one": "13607819556630301000792134167/250000000000000000000000000000",
+      "conservative_recount_low_upper": "805376353116801751443499623123/1000000000000000000000000000000",
+      "conservative_recount_middle_upper": "118196090221684849499603932917/125000000000000000000000000000",
+      "conservative_recount_tail_upper": "19198040531621558110227796159/1000000000000000000000000000000",
+      "conservative_recount_whole_upper": "118196090221684849499603932917/125000000000000000000000000000",
+      "conservative_recount_whole_upper_decimal": 0.9455687217734788,
+      "all_strict_targets_pass": true
+    }
+  ],
+  "middle": {
+    "root_index": 1,
+    "bracket": [
+      "0",
+      "1/100"
+    ],
+    "certified_positive_real_root": true,
+    "characteristic_at_zero": {
+      "lower": "-107111947939269457287583056353/1000000000000000000000000000000",
+      "upper": "-107111947939269457287581535067/1000000000000000000000000000000"
+    },
+    "characteristic_at_right": {
+      "lower": "748721765092905206568532256107/1000000000000000000000000000000",
+      "upper": "146234719744708048157918721/195312500000000000000000000"
+    }
+  },
+  "bvp": [
+    {
+      "root_index": 0,
+      "frequency_exact": "1/20",
+      "status": 0,
+      "nodes": 81,
+      "scaled_response_error": 6.16671747433419e-14,
+      "recorded_boundary_residual": 3.4705309847724295e-17,
+      "passed": true,
+      "message": "The algorithm converged to the desired accuracy.",
+      "failure": null
+    },
+    {
+      "root_index": 0,
+      "frequency_exact": "1/5",
+      "status": 0,
+      "nodes": 128,
+      "scaled_response_error": 7.336359417287988e-14,
+      "recorded_boundary_residual": 2.797157557069881e-17,
+      "passed": true,
+      "message": "The algorithm converged to the desired accuracy.",
+      "failure": null
+    },
+    {
+      "root_index": 0,
+      "frequency_exact": "1",
+      "status": 0,
+      "nodes": 321,
+      "scaled_response_error": 7.514409136248277e-14,
+      "recorded_boundary_residual": 6.938893903907228e-18,
+      "passed": true,
+      "message": "The algorithm converged to the desired accuracy.",
+      "failure": null
+    },
+    {
+      "root_index": 0,
+      "frequency_exact": "4",
+      "status": 0,
+      "nodes": 961,
+      "scaled_response_error": 4.475095024502001e-14,
+      "recorded_boundary_residual": 1.3877787807814457e-17,
+      "passed": true,
+      "message": "The algorithm converged to the desired accuracy.",
+      "failure": null
+    },
+    {
+      "root_index": 0,
+      "frequency_exact": "16",
+      "status": 0,
+      "nodes": 1642,
+      "scaled_response_error": 5.803421050669245e-14,
+      "recorded_boundary_residual": 3.1401849173675503e-16,
+      "passed": true,
+      "message": "The algorithm converged to the desired accuracy.",
+      "failure": null
+    },
+    {
+      "root_index": 1,
+      "frequency_exact": "1/20",
+      "status": 0,
+      "nodes": 81,
+      "scaled_response_error": 8.976699088056486e-15,
+      "recorded_boundary_residual": 7.152448122690996e-18,
+      "passed": true,
+      "message": "The algorithm converged to the desired accuracy.",
+      "failure": null
+    },
+    {
+      "root_index": 1,
+      "frequency_exact": "1/5",
+      "status": 0,
+      "nodes": 81,
+      "scaled_response_error": 7.66716274990519e-14,
+      "recorded_boundary_residual": 5.551247542059436e-17,
+      "passed": true,
+      "message": "The algorithm converged to the desired accuracy.",
+      "failure": null
+    },
+    {
+      "root_index": 1,
+      "frequency_exact": "1",
+      "status": 0,
+      "nodes": 161,
+      "scaled_response_error": 1.6466691879371873e-13,
+      "recorded_boundary_residual": 6.938893903907228e-18,
+      "passed": true,
+      "message": "The algorithm converged to the desired accuracy.",
+      "failure": null
+    },
+    {
+      "root_index": 1,
+      "frequency_exact": "4",
+      "status": 0,
+      "nodes": 404,
+      "scaled_response_error": 2.0962289007098344e-13,
+      "recorded_boundary_residual": 1.2412670766236366e-16,
+      "passed": true,
+      "message": "The algorithm converged to the desired accuracy.",
+      "failure": null
+    },
+    {
+      "root_index": 1,
+      "frequency_exact": "16",
+      "status": 0,
+      "nodes": 961,
+      "scaled_response_error": 7.919259283334745e-14,
+      "recorded_boundary_residual": 2.482534153247273e-16,
+      "passed": true,
+      "message": "The algorithm converged to the desired accuracy.",
+      "failure": null
+    },
+    {
+      "root_index": 2,
+      "frequency_exact": "1/20",
+      "status": 0,
+      "nodes": 81,
+      "scaled_response_error": 8.785267159560571e-15,
+      "recorded_boundary_residual": 5.551117770103112e-17,
+      "passed": true,
+      "message": "The algorithm converged to the desired accuracy.",
+      "failure": null
+    },
+    {
+      "root_index": 2,
+      "frequency_exact": "1/5",
+      "status": 0,
+      "nodes": 81,
+      "scaled_response_error": 3.2814631716372004e-15,
+      "recorded_boundary_residual": 5.551157474611588e-17,
+      "passed": true,
+      "message": "The algorithm converged to the desired accuracy.",
+      "failure": null
+    },
+    {
+      "root_index": 2,
+      "frequency_exact": "1",
+      "status": 0,
+      "nodes": 81,
+      "scaled_response_error": 8.705233551743883e-14,
+      "recorded_boundary_residual": 1.1152956441087812e-16,
+      "passed": true,
+      "message": "The algorithm converged to the desired accuracy.",
+      "failure": null
+    },
+    {
+      "root_index": 2,
+      "frequency_exact": "4",
+      "status": 0,
+      "nodes": 161,
+      "scaled_response_error": 7.137379136666349e-14,
+      "recorded_boundary_residual": 5.551115123125783e-17,
+      "passed": true,
+      "message": "The algorithm converged to the desired accuracy.",
+      "failure": null
+    },
+    {
+      "root_index": 2,
+      "frequency_exact": "16",
+      "status": 1,
+      "nodes": 2561,
+      "scaled_response_error": 0.13710320527484005,
+      "recorded_boundary_residual": 0.11335185906579437,
+      "passed": false,
+      "message": "The maximum number of mesh nodes is exceeded.",
+      "failure": "The fixed BVP convergence/response gate failed; no fallback."
+    }
+  ],
+  "bvp_pass_count": 14,
+  "bvp_total_count": 15,
+  "independently_recounted_scientific_gates": {
+    "three_isolated_roots_and_dc": true,
+    "both_outer_full_RHP_certificates": true,
+    "middle_positive_real_root": true,
+    "all_fixed_physical_response_bvps": false
+  },
+  "scientific_all_gates_pass": false,
+  "original_scientific_clock": {
+    "cpu_seconds": 2.875353407,
+    "wall_seconds": 1.6298681099979149
+  },
+  "original_libraries": {
+    "mpmath": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "limitations": [
+    "Saved rational interval endpoints are trusted under the separately reviewed producer/outward-rounding contract; transcendental intervals are not re-evaluated.",
+    "The recount verifies signed root-bisection logs, exact dyadic coverage, conservative algebraic inequalities and saved complex-response error arithmetic only.",
+    "Raw binary interval endpoints and collocation states were not stored; original endpoint rounding and BVP boundary residuals cannot be independently reconstructed from RESULTS.json alone.",
+    "The conservative tail recount uses the saved hitting bound and elementary coth/score inequalities; no new spectral parameter or model evaluation occurs.",
+    "Passing the recount means faithful evidence/aggregation, not that the scientific all-gates criterion passed.",
+    "Spectrum conclusions concern the fixed normalized linear characteristic problem; no nonlinear attraction or audio/training claim follows."
+  ],
+  "recount_source_sha256": "bf79e4fdbfc1bac5cb8905bf075225f7239e2eca712ec8b2a4557a61210ea89a",
+  "recount_clock": {
+    "cpu_seconds": 0.046222066000000006,
+    "wall_seconds": 0.04711033900093753
+  }
+}

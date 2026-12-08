@@ -1,0 +1,63 @@
+{
+  "checks": {
+    "actual_guard_and_delay_comparison_direction": true,
+    "complex_cosh_division_and_B_imaginary_sign": true,
+    "conjugate_symmetry_completes_negative_frequencies": true,
+    "exact_fraction_inputs_and_80_decimal_iv_context": true,
+    "exact_gap_and_overlap_free_frequency_coverage": true,
+    "exact_raw_endpoint_and_directed_rational_export": true,
+    "exclusive_first_result_publication": true,
+    "existing_result_or_partial_prevents_recomputation": true,
+    "fixed_depth_and_segment_caps_preserve_failure": true,
+    "interval_constructor_lower_left_upper_right_verified_from_library_source": true,
+    "low_middle_tail_formulas_match_prospective_scheme": true,
+    "middle_positive_real_characteristic_sign_test": true,
+    "moving_boundary_flux_mu_J_over_D_term": true,
+    "negative_reset_derivative_jump_and_reflection": true,
+    "nonfinite_BVP_structured_failure_retention": true,
+    "physical_forward_Lstar_drift_derivative_sign": true,
+    "positive_denominator_lower_bound_before_division": true,
+    "root_bisection_strict_signs_and_fixed_brackets": true,
+    "uniform_root_enclosure_used_in_all_certificates": true,
+    "zero_BVP_guess_before_analytic_comparison": true
+  },
+  "decision": "No remaining blocker found for the one fixed positive-alpha protocol; numerical gates have not been executed by this reviewer.",
+  "identified_and_closed": [
+    {
+      "issue": "Nonfinite failed BVP values would invalidate strict JSON serialization.",
+      "resolution": "Attach finite row first, explicitly reject or mark nonfinite response/state/error/norm values and leave null numeric fields; fixed mathematical gates unchanged."
+    },
+    {
+      "issue": "Existing partial result did not prevent a repeat computation before exclusive writer failed.",
+      "resolution": "Reject existing final or partial result before mathematical computation."
+    }
+  ],
+  "limitations": [
+    "Conditional on the stated outward-rounding library contract.",
+    "Fixed positive-alpha instance only.",
+    "No observed numerical pass or spectral classification from this static review.",
+    "BVP checks are floating point, not part of the interval proof.",
+    "No nonlinear attraction, arbitrary-state, finite-closure or training-speed conclusion."
+  ],
+  "locally_inspected_library": {
+    "scope": "Relevant conversion/directed primitive source paths only; no formal verification of the library.",
+    "source_sha256": {
+      "mpmath/ctx_iv.py": "b6a74cafe1837e4664d4486819e0806a3cbba50bfe456b6b56a8588df23caf88",
+      "mpmath/libmp/libmpi.py": "bb4239122c24a9afb8f9d5c44e2e64eccb9ac417996ef0803c5b65f7753d605d"
+    },
+    "version_read_from_source": "mpmath 1.3.0"
+  },
+  "review_markdown_sha256": "38e8ac0ac5cb799b9863bad82eb00a94163ea136e5848aa342807fbf7d6b4841",
+  "review_type": "Independent read-only source/mathematical audit, before numerical execution",
+  "reviewer_executions": {
+    "BVP_solves": 0,
+    "model_or_training_calls": 0,
+    "root_isolations": 0,
+    "spectrum_certificates": 0
+  },
+  "source_sha256": {
+    "CERTIFICATION_SCHEME.md": "5d67c876eaf574b7365530698b50dda83a9c25145dddb036f8f25e561ad9156b",
+    "PROTOCOL.json": "28237aceaf11dd719733a89972db1f900e4ea9c6ea066dee80224da5705b9a55",
+    "certify_spectrum.py": "f5fe7870a2e58ae9c6137dd5c6d3d8878e3a982c27f34f18c33f2e5b5a7ab1ec"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "hcsn-gauge-nonlinear-spectrum-protocol-v1",
+  "status_at_freeze": "Prospective fixed draft. No roots, spectrum grid, interval certificate or BVP from this protocol have been computed. Execution awaits root review of the scheme and implementation.",
+  "purpose": "Quantify one explicitly nonzero-alpha instance of the same nonlinear generator, with three stationary roots and rigorous characteristic-spectrum claims for its actual delayed population. Do not select alpha after a spectral scan.",
+  "parameters_exact_rational": {
+    "alpha": "1/100",
+    "D": "1",
+    "L": "1",
+    "a": "9/10",
+    "d": "351/200",
+    "w": "45/8",
+    "baseline": "-5/2",
+    "ell": "-2",
+    "u": "4/5",
+    "guard_controller_tau": "50",
+    "transmission_delta": "1/10",
+    "frozen_value_r": "3/10",
+    "frozen_value_c": "2"
+  },
+  "frozen_parent": {
+    "manifest": "../gauge_nonlinear_generator/MANIFEST.json",
+    "manifest_sha256": "d72bc05b9f51365a3bbb6d4fdc444e7bc3fd2fc78239d9d315ff62860343e443",
+    "analytic_core": "../gauge_nonlinear_generator/gauge_channels.py",
+    "analytic_core_sha256": "faab8e82f643deb10ed2bb54244fa5f3db3e04658afa96964a4b675345567e45",
+    "theory": "../gauge_nonlinear_generator/THEORY.md",
+    "theory_sha256": "da614d983d2a02fbb2d18e653bfec33ad4e4be4bab1bf4f784ed02e23fa21d83",
+    "immutable": true
+  },
+  "stationary_roots": {
+    "equation": "F(b)=baseline+w/(d+T_alpha(a;b))-b",
+    "ordered_initial_brackets_exact_rational": [["-6/5", "-4/5"], ["-1/10", "1/10"], ["2/5", "3/5"]],
+    "required_endpoint_signs": [[1, -1], [-1, 1], [1, -1]],
+    "method": "Exact-rational bisection; each midpoint function sign certified by outward interval arithmetic. The brackets and alpha may not be enlarged or changed after observing a failure.",
+    "maximum_bisections_per_root": 160,
+    "target_enclosure_width_exact_rational": "1/1000000000000000000000000",
+    "all_roots_scope": "A separate analytic Rolle/unimodality proof establishes at most three roots on the entire guard interval: with x=.1*(L-b)<=.3, A=T_Z has A'>0 and A''<0, so ((d+T)A'-2A^2)'<0. Three successful disjoint brackets therefore establish exactly three guard-admissible roots.",
+    "dc_gate": "At both outer isolated roots w*Phi_b<1, and at the middle isolated root w*Phi_b>1, all as strict interval bounds."
+  },
+  "interval_arithmetic": {
+    "library": "mpmath.iv, under its outward-rounding contract; exact rational inputs are created by numerator/denominator, never by wrapping a binary64 approximation",
+    "decimal_precision": 80,
+    "complex_evaluation": "Use real interval sqrt, cosh, sinh, sin and cos to construct cosh((x+i*y)*Z). For s=i*omega, x=sqrt((sqrt(alpha^2+(omega/D)^2)+alpha)/2), y=(omega/D)/(2*x). No unsupported complex interval sqrt and no point-only complex evaluation in the certificate.",
+    "output_rounding": "Export conservative rational bounds by exact conversion of interval endpoint binary tuples and directed floor/ceiling to denominator 10^30. Preserve exact rational root/frequency endpoints and full covering partitions.",
+    "precision_change_after_results": false
+  },
+  "outer_branch_certificate": {
+    "comparison_controller_time_exact_rational": "50",
+    "comparison_reason": "Actual tau_eff=50/m(b)>=50 since m(b)<=7/10. Also |exp(-s*delta)|<=1 in Re(s)>=0. A strict bound for w*chi_alpha(s)/(1+50*s) therefore bounds the actual loop.",
+    "target_strict_upper_bound_exact_rational": "99/100",
+    "low_frequency_endpoint_exact_rational": "1/100",
+    "high_frequency_radius_exact_rational": "64",
+    "Q_representation": "Q(s)=(k_s*tanh(k_s*Z)+a_H(b))/s=(D*H(b)^2)^-1 * integral_b^L H(y)^2 h_s(y) dy; |Q(s)|<=Q0=-T_b on Re(s)>=0.",
+    "B_representation": "B(s)=(1-exp(-s*d)*h_s(a))/s=E integral_0^(d+tau_hit) exp(-s*t)dt; B(0)=d+T(a;b).",
+    "second_cycle_moment_upper_bound": "M2=d^2+2*d*T(a;b)+2*T(L;b)*T(a;b), which bounds E[(d+tau_hit)^2].",
+    "low_frequency_rule": "For omega in [0,epsilon], use |B(i*omega)|>=B0-epsilon*M2/2 and |1+50*i*omega|>=1. Certify w*J*Q0/(B0-epsilon*M2/2)<99/100 with outward bounds uniform on the root enclosure.",
+    "middle_frequency_initial_interval_exact_rational": ["1/100", "64"],
+    "middle_frequency_rule": "For [l,u], exact midpoint c and radius h=(u-l)/2: evaluate complex B(i*c) with the full root interval, and use |B(i*omega)|>=lower_abs_B_mid-L_B*h. L_B=min(M2/2,B0/l+2/l^2). Accept only if denominator>0 and outward upper w*J*Q0/[denominator*sqrt(1+50^2*l^2)]<99/100. Otherwise bisect into exact equal rational halves.",
+    "subdivision_order": "Deterministic depth-first traversal, left child before right child. Accept using the fixed criterion; do not choose a favorable mesh after evaluating the true loop.",
+    "maximum_subdivision_depth": 22,
+    "maximum_processed_segments_per_outer_root": 100000,
+    "maximum_accepted_segments_per_outer_root": 50000,
+    "high_frequency_rule": "For all Re(s)>=0 and |s|>=R, x_R=sqrt(R/(4D)) because R>=4D|alpha|. hbound=(H(b)/H(a))*2*exp(-x_R*(a-b))/(1-exp(-2*x_R*Z)). Require hbound<1 and upper w*J*[sqrt(R/D+|alpha|)*coth(x_R*Z)+|a_H(b)|]/[50*R*(1-hbound)]<99/100, uniform on the root interval. The radial bound decreases for larger |s|.",
+    "coverage_rule": "Exact Fraction equality must show accepted middle intervals form a disjoint complete cover of [epsilon,R]. Combine low, middle and high bounds and analyticity of the mass-normalized loop with the maximum-modulus argument on growing right half-disks.",
+    "meaning": "A successful certificate excludes characteristic roots in the closed right half-plane for the actual positive-delay guarded population at that equilibrium. It is not a nonlinear attraction, limit-cycle or arbitrary-state guarantee. A failed bound is recorded as uncertified, not automatically as an unstable model."
+  },
+  "middle_branch_instability": {
+    "positive_real_root_bracket_exact_rational": ["0", "1/100"],
+    "characteristic": "C(s)=1+(50/m(b))*s-w*exp(-s/10)*chi_alpha(s)",
+    "rule": "Use chi_alpha(0)=Phi_b to certify C(0)<0 and interval-evaluate C(1/100)>0. Continuity gives a positive real characteristic root. If this fixed bracket does not certify, retain failure and do not enlarge it."
+  },
+  "independent_response_bvp": {
+    "roots": "All three certified root enclosures, evaluated at their binary64 midpoint only for this numerical cross-check; interval certificates continue to use the whole rational enclosure.",
+    "frequencies_exact_rational": ["1/20", "1/5", "1", "4", "16"],
+    "spectral_parameters": "s=i*omega; no frequency search or pole selection",
+    "method": "Independent complex two-piece physical forward BVP for u and unknown j. Use mu directly, u(b)=-J/D, u'(L)=0, continuity at a, derivative jump u'(a+)-u'(a-)=-exp(-s*d)*j/D, and j=D*u'(b)+mu(b)*J/D. No analytic response used in the initial guess.",
+    "initial_nodes_per_piece": 81,
+    "tolerance": 1e-9,
+    "maximum_nodes": 5000,
+    "maximum_scaled_response_error": 1e-6,
+    "all_frequencies_and_failures_retained": true,
+    "scope": "This floating-point BVP cross-check supports the derivation but is not the interval spectral certificate."
+  },
+  "failure_and_cost_policy": {
+    "single_fixed_parameter_instance": true,
+    "no_alpha_scan": true,
+    "no_bracket_expansion": true,
+    "no_precision_or_target_tuning_after_run": true,
+    "retain_incomplete_partitions_and_all_branch_outcomes": true,
+    "scientific_runs_before_root_execution_greenlight": 0,
+    "no_real_audio_or_training": true,
+    "record_cpu_wall_and_library_versions": true,
+    "implementation_bug": "If a concrete implementation bug is found, preserve the first source/result/failure identity and explain a minimal correction. Do not alter mathematical parameters, target margin or prescribed checks to hide failure."
+  }
+}
