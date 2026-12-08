@@ -17,6 +17,12 @@ fn read_actual_five_suites_and_rehashed_false_reference() -> Result<()> {
         Ok((bytes, pin))
     };
     let (plan, plan_pin) = read("PLAN.json")?;
+    let protocol = std::fs::read(root.parent().ok_or("original protocol parent")?.join("PROTOCOL.json"))?;
+    assert_eq!(Digest32::of_bytes(&protocol).to_string(), PROTOCOL_FILE_SHA);
+    let original_protocol: Value = serde_json::from_slice(&protocol)?;
+    let plan_value: Value = serde_json::from_slice(&plan)?;
+    assert_eq!(original_protocol, plan_value["protocol"]);
+    assert_eq!(RawObject::parse(&plan)?.hash("protocol")?.to_string(), PROTOCOL_CONTENT_SHA);
     for (slot, expected) in [("R_A1",false),("M_A1",true),("M_A2",false),("M_B1",false),("M_C1",true)] {
         let (attempt, attempt_pin) = read(&format!("{slot}-ATTEMPT.json"))?;
         let (execution, execution_pin) = read(&format!("{slot}-EXECUTION.json"))?;
