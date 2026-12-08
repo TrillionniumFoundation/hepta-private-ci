@@ -1,0 +1,1198 @@
+--- sealed-v1/experiments/multimodal_output_portfolio/joint_hepta_20261029/qualify_temporal_logmass_v2.py
++++ candidate-v2/experiments/multimodal_output_portfolio/joint_hepta_20261029/qualify_temporal_logmass_v2.py
+@@ -0,0 +1,233 @@
++"""Integrated regression of the previously failed TRAIN case, with no update.
++
++This reads a known original TRAIN input/stream, never a TEST observation. It
++uses the unchanged canonical K4 objective, global-H scores and raw-emission CV,
++then replays every actual transition only to retain complete numerical traces.
++The replay is counted separately. None gradients remain None; no optimizer is
++constructed or stepped.
++"""
++
++from pathlib import Path
++import time
++
++import numpy as np
++import torch
++
++from .conditional_mechanism_v4 import array_identity, source, tensor_task
++from .kernel_control_variate_v4 import registered_emission_particle
++from .model import tensor_digest
++from .observable_codec_v3 import read_observation, write_observation
++from .proper_fitting_worker_v4 import HEAD_PREFIXES, objective, sha, validate_model, write_json
++from .sampled_hepta_torch_logmass_v4 import PROFILE as KERNEL_PROFILE
++from .temporal_fitting_contract_v1 import read_pinned, require
++from .temporal_fitting_plan_v1 import SCHEMA, identity, training_cases
++from .temporal_fitting_worker_v1 import gradient_statistics
++
++PROFILE = SCHEMA + ".known-failed-TRAIN-regression"
++TERMS_SHA256 = "a889000bfbb1088a014bb6ca258dc442a4e041e280e2f2874df3065cf50e67e4"
++KNOWN_REPLICATE = 2026120801
++KNOWN_CASE_POSITION = 10
++EXPECTED_CORE_SEED = 6875155234420662129
++EXPECTED_EMISSION_SEED = 5680311833232336071
++EXPECTED_MEDIA_FILES = 16
++
++
++def known_case():
++    case = training_cases(0, "H3-U24", KNOWN_REPLICATE)[KNOWN_CASE_POSITION]
++    require(case["source_id"] == 3 and case["subset"] == 9
++            and case["seeds"][0] == EXPECTED_CORE_SEED
++            and case["emission_seeds"][0] == EXPECTED_EMISSION_SEED
++            and case["schedule"] == ["shared"] * 3,
++            "The exact previously failed TRAIN case/streams changed")
++    return case
++
++
++def _save_tensor(path, value):
++    with Path(path).open("xb") as stream:
++        torch.save(value, stream)
++    return {"file_sha256": sha(path), "payload_sha256": tensor_digest(value),
++            "bytes": Path(path).stat().st_size}
++
++
++def qualify_boundary(model, ancestor, inputs, output, *, bindings):
++    started, started_cpu = time.perf_counter(), time.process_time()
++    root = Path(output)
++    root.mkdir(parents=True, exist_ok=False)
++    fixture = Path(inputs) / "ORIGINAL_FAILED_TRAIN_TERMS.json"
++    require(sha(fixture) == TERMS_SHA256, "Original failed TRAIN numerical fixture changed")
++    case = known_case()
++    before = validate_model(model)
++    require(all(parameter.grad is None for parameter in model.parameters()),
++            "Regression starts from an original ancestor with no accumulated gradients")
++    write_json(root / "PLAN.json", {
++        "schema": PROFILE + ".plan", "ancestor": ancestor, "case": case,
++        "case_id": identity(case), "bindings": bindings,
++        "original_failed_train_case_regression": True, "original_train_data_read": True,
++        "TEST_opened": False, "optimizer_updates": 0,
++        "original_terms_file_sha256": TERMS_SHA256,
++        "objective_particle_paths": 4, "additional_trace_replay_particle_paths": 4,
++        "objective_core_transitions": 12, "additional_trace_replay_core_transitions": 12,
++        "actual_media_files": EXPECTED_MEDIA_FILES,
++    })
++    observation, source_receipt = source(case["source_id"], case["namespace"])
++    public, target = tensor_task(observation, case["subset"])
++    write_json(root / "SOURCE.json", source_receipt)
++    with (root / "TARGET.npz").open("xb") as stream:
++        np.savez_compressed(stream, **observation)
++    public_packet = _save_tensor(root / "PUBLIC.pt", public)
++    named = [(name, parameter) for name, parameter in model.named_parameters()
++             if parameter.requires_grad]
++    with torch.enable_grad():
++        result = objective(model, public, observation, target, case, 0.0)
++        require(bool(torch.isfinite(result["surrogate"])) and
++                bool(torch.isfinite(result["objective"])),
++                "Known failed case remains nonfinite in the integrated objective")
++        # Same minimization sign as temporal train_update; no /15 aggregation
++        # is claimed for this one-case diagnostic, and no optimizer is present.
++        gradients = torch.autograd.grad(-result["surrogate"],
++                                        [p for _, p in named], allow_unused=True)
++    raw = {name: None if gradient is None else gradient.detach().clone()
++           for (name, _), gradient in zip(named, gradients, strict=True)}
++    stats = {name: gradient_statistics(raw[name], parameter.numel())
++             for name, parameter in named}
++    require(all(row["finite"] for row in stats.values()),
++            "Known failed case produced a nonfinite full generator gradient")
++    require(any(not row["exact_zero"] for row in stats.values()),
++            "Integrated regression lost all generator gradients")
++    require(all(parameter.grad is None for parameter in model.parameters()),
++            "Read-only autograd changed .grad or unused-gradient semantics")
++    require(all(not p.requires_grad for name, p in model.named_parameters()
++                if name.startswith(HEAD_PREFIXES)), "Frozen head membership changed")
++    gradient_packet = _save_tensor(root / "RAW_GENERATOR_GRADIENTS.pt", raw)
++    write_json(root / "OBJECTIVE.json", {
++        "canonical_objective": float(result["objective"].detach()),
++        "numeric_gradient_surrogate": float(result["surrogate"].detach()),
++        "surrogate_not_reported_as_objective": True,
++        "receipt": result["receipt"], "gradient_statistics": stats,
++        "minimization_sign": "negative_unscaled_one_case_surrogate",
++        "no_gradient_clip_or_optimizer": True,
++    })
++    particles, deliveries, rare_count, hit_count, survivor_count = [], [], 0, 0, 0
++    for index, (core_seed, emission_seed) in enumerate(
++            zip(case["seeds"], case["emission_seeds"], strict=True)):
++        core_rng = torch.Generator(device="cpu").manual_seed(core_seed)
++        emission_rng = torch.Generator(device="cpu").manual_seed(emission_seed)
++        traces, transitions = [], []
++        with torch.enable_grad():
++            state = model.encode(public)
++            for step, action in enumerate(case["schedule"]):
++                state, auxiliary = model.advance(state, action, public, core_generator=core_rng)
++                transition = auxiliary["sampled_receipt"]
++                require(transition == result["receipt"]["particles"][index]["transitions"][step],
++                        "Read-only trace replay differs from the original gradient path")
++                traces.append(auxiliary["trace"])
++                transitions.append(transition)
++                for trace in auxiliary["trace"]:
++                    rare = trace["rare_log_complement_domain"]
++                    active = trace["active"]
++                    hits = trace["hit"].bool() & active
++                    rare_count += int(rare.sum())
++                    hit_count += int(hits.sum())
++                    survivor_count += int((active & ~hits).sum())
++                    if bool(rare.any()):
++                        mass = trace["observed_global_hit_log_mass"][rare & ~hits]
++                        require(bool(torch.isfinite(mass).all()) and bool((mass < 0).all()),
++                                "Rare survivor lost its finite negative log complement")
++            emitted = registered_emission_particle(model.outputs(state), emission_rng)
++        expected = result["receipt"]["particles"][index]
++        require(tensor_digest(state.tensors()) == expected["terminal_state_sha256"]
++                and tensor_digest(core_rng.get_state()) == expected["final_core_rng_sha256"]
++                and tensor_digest(emission_rng.get_state()) == expected["final_emission_rng_sha256"]
++                and array_identity(emitted["observation"]) == expected["observation_sha256"]
++                and array_identity(emitted["observation"]) ==
++                    array_identity(result["observations"][index]),
++                "Full model replay changed state, streams or canonical output")
++        trace_packet = _save_tensor(root / f"TRACE-{index:02d}.pt", traces)
++        recovered, hashes = write_observation(result["observations"][index],
++                                              root / f"DRAW-{index:02d}")
++        require(array_identity(recovered) == expected["observation_sha256"],
++                "Actual boundary-regression media readback changed its canonical law")
++        deliveries.append({"directory": f"DRAW-{index:02d}", "files": hashes,
++                           "observation_sha256": array_identity(recovered)})
++        particles.append({"index": index, "trace_packet": trace_packet,
++                          "transitions": transitions,
++                          "terminal_state_sha256": expected["terminal_state_sha256"],
++                          "final_core_rng_sha256": expected["final_core_rng_sha256"],
++                          "final_emission_rng_sha256": expected["final_emission_rng_sha256"]})
++    require(ancestor != "hepta-17-32" or rare_count > 0,
++            "The originally failing whole-model ancestor did not exercise the repair")
++    require(validate_model(model) == before,
++            "Boundary regression changed the original model/flags/source identity")
++    receipt = {
++        "schema": PROFILE, "status": "qualified", "ancestor": ancestor,
++        "case": case, "case_id": identity(case), "bindings": bindings,
++        "kernel_profile": KERNEL_PROFILE,
++        "original_failed_train_case_regression": True, "original_train_data_read": True,
++        "TEST_opened": False, "optimizer_updates": 0,
++        "original_terms_file_sha256": TERMS_SHA256,
++        "public_packet": public_packet, "gradient_packet": gradient_packet,
++        "objective_receipt_sha256": sha(root / "OBJECTIVE.json"),
++        "source_receipt_sha256": sha(root / "SOURCE.json"),
++        "target_file_sha256": sha(root / "TARGET.npz"),
++        "objective_particle_paths": 4, "additional_trace_replay_particle_paths": 4,
++        "objective_core_transitions": 12, "additional_trace_replay_core_transitions": 12,
++        "actual_media_files": EXPECTED_MEDIA_FILES,
++        "hit_coordinates_in_trace_replay": hit_count,
++        "survivor_coordinates_in_trace_replay": survivor_count,
++        "rare_log_complement_coordinates_in_trace_replay": rare_count,
++        "all_raw_generator_gradients_finite": True,
++        "actual_None_gradients_preserved": True,
++        "all_parameter_grad_attributes_remained_None": True,
++        "model_and_frozen_heads_unchanged": True,
++        "full_global_H_path_and_raw_emission_CV_objective_used": True,
++        "gradient_with_respect_to_discrete_PRNG_claimed": False,
++        "numerical_all_tail_stability_claimed": False,
++        "particles": particles, "deliveries": deliveries,
++        "cpu_seconds": time.process_time() - started_cpu,
++        "wall_seconds_before_receipt": time.perf_counter() - started,
++    }
++    write_json(root / "BOUNDARY.json", receipt)
++    return receipt
++
++
++def verify_boundary(directory, pin, *, ancestor, bindings):
++    root = Path(directory)
++    value = read_pinned(root / "BOUNDARY.json", pin)
++    require(value["schema"] == PROFILE and value["status"] == "qualified"
++            and value["ancestor"] == ancestor and value["bindings"] == bindings
++            and value["case"] == known_case()
++            and value["case_id"] == identity(known_case())
++            and value["kernel_profile"] == KERNEL_PROFILE
++            and value["original_terms_file_sha256"] == TERMS_SHA256
++            and value["original_failed_train_case_regression"] is True
++            and value["original_train_data_read"] is True
++            and value["TEST_opened"] is False and value["optimizer_updates"] == 0
++            and value["all_raw_generator_gradients_finite"] is True
++            and value["actual_None_gradients_preserved"] is True
++            and value["all_parameter_grad_attributes_remained_None"] is True
++            and value["model_and_frozen_heads_unchanged"] is True
++            and value["full_global_H_path_and_raw_emission_CV_objective_used"] is True
++            and value["objective_particle_paths"] == value["additional_trace_replay_particle_paths"] == 4
++            and value["objective_core_transitions"] == value["additional_trace_replay_core_transitions"] == 12
++            and value["actual_media_files"] == EXPECTED_MEDIA_FILES
++            and len(value["particles"]) == len(value["deliveries"]) == 4,
++            "Complete integrated numerical-boundary qualification is missing")
++    require(ancestor != "hepta-17-32" or
++            value["rare_log_complement_coordinates_in_trace_replay"] > 0,
++            "The failing ancestor's rare branch was not exercised")
++    require(sha(root / "OBJECTIVE.json") == value["objective_receipt_sha256"]
++            and sha(root / "SOURCE.json") == value["source_receipt_sha256"]
++            and sha(root / "TARGET.npz") == value["target_file_sha256"]
++            and sha(root / "PUBLIC.pt") == value["public_packet"]["file_sha256"]
++            and sha(root / "RAW_GENERATOR_GRADIENTS.pt") == value["gradient_packet"]["file_sha256"],
++            "Integrated regression scientific bytes changed")
++    for index, (particle, delivery) in enumerate(zip(value["particles"], value["deliveries"], strict=True)):
++        require(particle["index"] == index and delivery["directory"] == f"DRAW-{index:02d}"
++                and sha(root / f"TRACE-{index:02d}.pt") == particle["trace_packet"]["file_sha256"],
++                "A whole-model boundary trace is missing or changed")
++        readback, hashes = read_observation(root / delivery["directory"])
++        require(hashes == delivery["files"]
++                and array_identity(readback) == delivery["observation_sha256"],
++                "Actual boundary media were not fully retained/read back")
++    return value
++
+--- sealed-v1/experiments/multimodal_output_portfolio/joint_hepta_20261029/sampled_execution_contract_v3.py
++++ candidate-v2/experiments/multimodal_output_portfolio/joint_hepta_20261029/sampled_execution_contract_v3.py
+@@ -25,7 +25,7 @@
+ 
+ 
+ OBSERVER_PROFILE = "hepta.sampled.fixed-restoration-observer.v3"
+-EXECUTION_PROFILE = "hepta.sampled.closed-model-execution-snapshot.v3"
++EXECUTION_PROFILE = "hepta.sampled.closed-model-execution-snapshot.log-complement.v4"
+ 
+ 
+ def _source_pins(names):
+@@ -317,6 +317,7 @@
+             "torch_deterministic_algorithms": torch.are_deterministic_algorithms_enabled(),
+             "source_sha256": _source_pins(("sampled_execution_contract_v3.py", "sampled_model_v3.py",
+                 "sampled_hepta_core_v3.py", "sampled_hepta_torch_v3.py", "sampled_hepta_inference_v3.py",
++                "sampled_hepta_torch_logmass_v4.py",
+                 "sampled_hepta_kernel_v3.py", "hepta_transport_stability_v3.py",
+                 "hepta_core.py", "model.py", "model_v3.py")),
+             "scope": "closed declared Python module profile; not arbitrary-process or physical-law attestation"}
+--- sealed-v1/experiments/multimodal_output_portfolio/joint_hepta_20261029/sampled_hepta_core_v3.py
++++ candidate-v2/experiments/multimodal_output_portfolio/joint_hepta_20261029/sampled_hepta_core_v3.py
+@@ -10,11 +10,15 @@
+ from torch.nn import functional as F
+ 
+ from .hepta_core import HeptaCore, STATE_FIELDS
+-from .sampled_hepta_torch_v3 import sample_interval
++from .sampled_hepta_torch_logmass_v4 import (
++    PROFILE as KERNEL_PROFILE,
++    RARE_HIT_MAXIMUM,
++    sample_interval,
++)
+ from .sampled_hepta_inference_v3 import sample_interval_forward
+ 
+ 
+-PROFILE = "hepta.output-portfolio.sampled-interval-end-core.v3"
++PROFILE = "hepta.output-portfolio.sampled-interval-end-core.log-complement.v4"
+ 
+ 
+ class SampledHeptaCore(HeptaCore):
+@@ -110,6 +114,7 @@
+         transport_error = torch.zeros((*x.shape, 6), dtype=x.dtype)
+         transport_method = torch.full_like(x, -2, dtype=torch.int64)
+         diagnostic_saturated = torch.zeros_like(x, dtype=torch.bool)
++        rare_log_complement = torch.zeros_like(x, dtype=torch.bool)
+         training_representation = torch.is_grad_enabled()
+         if bool(active.any()):
+             old, bar, mu, sig, dt, z, u = (v[active] for v in
+@@ -143,6 +148,11 @@
+                 probability[active] = sampled.hit_probability
+                 endpoint[active] = sampled.unreset_endpoint
+                 transport_error[active], transport_method[active] = sampled.transport_analytic_error, sampled.transport_method
++                rare_log_complement[active] = (
++                    (sampled.survival_probability == 1)
++                    & (sampled.hit_probability > 0)
++                    & (sampled.hit_probability <= RARE_HIT_MAXIMUM)
++                )
+             event[active] = hit.to(x.dtype)
+         next_adaptation = adaptation
+         if self.mode != "no_adaptation":
+@@ -165,6 +175,8 @@
+             "observed_global_hit_log_mass": log_mass.detach().clone() if training_representation else None,
+             "training_gradient_representation_available": training_representation,
+             "diagnostic_probability_saturated": diagnostic_saturated,
++            "kernel_numerical_profile": KERNEL_PROFILE if self.mode != "ordinary" else "unchanged_ordinary_sigmoid",
++            "rare_log_complement_domain": rare_log_complement,
+             "transport_analytic_error": transport_error, "transport_method": transport_method,
+             "roundoff_certified": False}
+         return x + layer.output(following["content"]), following, log_mass.sum(-1) if training_representation else None, trace
+--- sealed-v1/experiments/multimodal_output_portfolio/joint_hepta_20261029/sampled_hepta_torch_logmass_v4.py
++++ candidate-v2/experiments/multimodal_output_portfolio/joint_hepta_20261029/sampled_hepta_torch_logmass_v4.py
+@@ -0,0 +1,283 @@
++"""Independent small-hit log-complement extension of the frozen v3 kernel.
++
++Forward uses Gaussian endpoints and Brownian bridge events. Backward represents
++the same (H,V) law by global Bernoulli H and conditional-survivor transport; it
++is NOT the derivative of the original fixed Gaussian/uniform forward path.
++Only first derivatives of sufficiently smooth continuation objectives are
++supported. No codec, physical-cost, tail-roundoff or renewal claim is made.
++Numerical/domain failures abort the caller's batch; never resample or clip them.
++
++Only S==1 with 0<F<=2**-54 is added. Its observed survivor log mass uses
++log1mexp(log F), retaining the complete original global-H score. Every originally
++accepted tensor operation/result is preserved. Survivor lower/upper-CDF,
++killed-density, and near-barrier scalar-helper guards remain unchanged. This is
++not an all-tail implementation or a floating-point error certificate.
++"""
++
++from dataclasses import dataclass
++import math
++
++import torch
++from torch.autograd.function import once_differentiable
++
++from .hepta_transport_stability_v3 import near_barrier_transport
++from .sampled_hepta_kernel_v3 import Kernel
++
++
++PROFILE = (
++    "hepta.sampled-interval-end-reset.implicit-gradient.log-complement.research.v4"
++)
++RARE_HIT_MAXIMUM = 2.0**-54
++PARAMETERS = ("x", "b", "mu", "sigma", "dt", "reset")
++NEAR_BARRIER_SCALES = 1e-3
++MAXIMUM_ANALYTIC_TRANSPORT_ERROR = 1e-9
++
++
++def _cdf(value):
++    return 0.5 * torch.special.erfc(-value / math.sqrt(2.0))
++
++
++def _pdf(value):
++    return torch.exp(-0.5 * value.square()) / math.sqrt(2 * math.pi)
++
++
++def _finite(values, message):
++    if any(not bool(torch.isfinite(value).all()) for value in values):
++        raise FloatingPointError(message)
++
++
++def _terms(x, b, mu, sigma, dt, reset):
++    d, s, m = b - x, sigma * dt.sqrt(), x + mu * dt
++    z, w = (mu * dt - d) / s, (-mu * dt - d) / s
++    log_multiplier = 2 * mu * d / sigma.square()
++    image = torch.exp(log_multiplier + torch.special.log_ndtr(w))
++    hit, survival = _cdf(z) + image, _cdf(-z) - image
++    _finite((d, s, m, image, hit, survival), "Saturated first-passage arithmetic")
++    # Only the small-hit complement-rounding case is added to the old domain.
++    # No probability is clipped and underflowed F/high-hit cancellation still fail.
++    rare_complement = (survival == 1) & (hit > 0) & (hit <= RARE_HIT_MAXIMUM)
++    invalid = (
++        (hit <= 0)
++        | (hit >= 1)
++        | (survival <= 0)
++        | (survival > 1)
++        | ((survival == 1) & ~rare_complement)
++    )
++    if bool(invalid.any()):
++        raise FloatingPointError(
++            "First-passage probabilities outside the declared log-complement domain"
++        )
++    density, ss = _pdf(z), sigma.square()
++    fd = -2 * density / s + 2 * mu * image / ss
++    gradients = (
++        -fd,
++        fd,
++        2 * d * image / ss,
++        2 * d * density / (s * sigma) - 4 * mu * d * image / sigma.pow(3),
++        d * density / (s * dt),
++        torch.zeros_like(x),
++    )
++    _finite(gradients, "Nonfinite first-passage derivatives")
++    return d, s, m, log_multiplier, hit, survival, gradients
++
++
++def _survivor_transport(x, b, mu, sigma, dt, reset, endpoint):
++    """Direct interior reference; near-boundary/tail arithmetic fails closed.
++
++    These explicit conservative guards are numerical implementation limits,
++    not truncation of the mathematical law or a derivative error certificate.
++    A rejected draw must remain a failed/incomplete experiment, not be replaced.
++    """
++    d, s, m, log_multiplier, hit, survival, fgrad = _terms(x, b, mu, sigma, dt, reset)
++    eta = b - endpoint
++    u, v = (endpoint - m) / s, (endpoint - m - 2 * d) / s
++    image_y = torch.exp(log_multiplier + torch.special.log_ndtr(v))
++    value = _cdf(u) - image_y
++    uniform = value / survival
++    killed = _pdf(u) / s * (-torch.expm1(-2 * d * eta / s.square()))
++    _finite((uniform, killed), "Saturated conditional-survivor arithmetic")
++    if bool(
++        (
++            (eta / s < 1e-5) | (uniform <= 0) | (uniform >= 1 - 1e-12) | (killed <= 0)
++        ).any()
++    ):
++        raise FloatingPointError(
++            "Survivor outside the declared direct-CDF research domain"
++        )
++    zeros, ones = torch.zeros_like(x), torch.ones_like(x)
++    tangents = (
++        (ones, -ones, zeros, -2 * mu / sigma.square()),
++        (zeros, ones, zeros, 2 * mu / sigma.square()),
++        (dt, zeros, zeros, 2 * d / sigma.square()),
++        (zeros, zeros, dt.sqrt(), -4 * mu * d / sigma.pow(3)),
++        (mu, zeros, s / (2 * dt), zeros),
++        (zeros, zeros, zeros, zeros),
++    )
++    reflected_density = torch.exp(log_multiplier - 0.5 * v.square()) / math.sqrt(
++        2 * math.pi
++    )
++    gradients = []
++    for (dm, dd, ds, dell), fg in zip(tangents, fgrad, strict=True):
++        du, dv = -dm / s - u * ds / s, -(dm + 2 * dd) / s - v * ds / s
++        kg = _pdf(u) * du - image_y * dell - reflected_density * dv
++        gradients.append((-uniform * fg - kg) / killed)
++    _finite(gradients, "Nonfinite conditional transport derivatives")
++    return gradients, uniform
++
++
++class _BridgeImplicit(torch.autograd.Function):
++    @staticmethod
++    def forward(ctx, x, b, mu, sigma, dt, reset, gaussian, uniform):
++        d, s, m, _, hit_mass, survival, fgrad = _terms(x, b, mu, sigma, dt, reset)
++        endpoint = m + s * gaussian
++        exponent = -2 * d * (b - endpoint).clamp_min(0) / s.square()
++        bridge = torch.exp(exponent)
++        _finite(
++            (endpoint, bridge), "Nonfinite auxiliary endpoint or bridge probability"
++        )
++        hit = uniform < bridge
++        voltage = torch.where(hit, reset, endpoint)
++        log_mass = torch.where(hit, hit_mass.log(), survival.log())
++        rare_survivor = (~hit) & (survival == 1) & (hit_mass <= RARE_HIT_MAXIMUM)
++        if bool(rare_survivor.any()):
++            # log1mexp(log F), on its small-F log1p branch. exp(log F) may
++            # differ from F by roundoff; this is qualified, not real arithmetic.
++            log_hit = hit_mass[rare_survivor].log()
++            complement = torch.log1p(-torch.exp(log_hit))
++            if not bool((torch.isfinite(complement) & (complement < 0)).all()):
++                raise FloatingPointError(
++                    "Rare-hit log complement is not finite and negative"
++                )
++            log_mass[rare_survivor] = complement
++        # Full ideal-law score, including x/b/mu/sigma/dt. For rare complements
++        # S rounds to 1, while log(S) remains a finite negative value above.
++        score = [torch.where(hit, fg / hit_mass, -fg / survival) for fg in fgrad]
++        transport = [torch.zeros_like(voltage) for _ in PARAMETERS]
++        transport[-1] = hit.to(x.dtype)
++        analytic_error = torch.zeros((*x.shape, 6), dtype=x.dtype)
++        method = torch.zeros_like(hit, dtype=torch.int64)
++        if bool((~hit).any()):
++            selected = tuple(
++                value[~hit] for value in (x, b, mu, sigma, dt, reset, endpoint)
++            )
++            sx, sb, smu, ssigma, sdt, sreset, sy = selected
++            near = (sb - sy) / (ssigma * sdt.sqrt()) < NEAR_BARRIER_SCALES
++            gradients = [torch.zeros_like(sy) for _ in PARAMETERS]
++            errors = torch.zeros((len(sy), 6), dtype=x.dtype)
++            methods = torch.zeros_like(near, dtype=torch.int64)
++            if bool((~near).any()):
++                direct, _ = _survivor_transport(*(value[~near] for value in selected))
++                for result, derivative in zip(gradients, direct, strict=True):
++                    result[~near] = derivative
++            for index in near.nonzero().flatten().tolist():
++                spec = Kernel(*(float(value[index]) for value in selected[:6]))
++                stable = near_barrier_transport(
++                    spec,
++                    float(sy[index]),
++                    maximum_error=MAXIMUM_ANALYTIC_TRANSPORT_ERROR,
++                    max_panels=256,
++                )
++                for coordinate, name in enumerate(PARAMETERS):
++                    gradients[coordinate][index] = stable["gradient"][name]
++                    errors[index, coordinate] = stable["analytic_error_bound"][name]
++                methods[index] = (
++                    1 if stable["method"] == "first_order_barrier_series" else 2
++                )
++            for result, derivative in zip(transport, gradients, strict=True):
++                result[~hit] = derivative
++            analytic_error[~hit], method[~hit] = errors, methods
++        _finite(
++            (voltage, log_mass, *transport, *score), "Nonfinite sampled-kernel result"
++        )
++        ctx.save_for_backward(*transport, *score)
++        ctx.mark_non_differentiable(
++            hit, endpoint, bridge, analytic_error, method, hit_mass, survival
++        )
++        return (
++            voltage,
++            log_mass,
++            hit,
++            endpoint,
++            bridge,
++            analytic_error,
++            method,
++            hit_mass,
++            survival,
++        )
++
++    @staticmethod
++    @once_differentiable
++    def backward(
++        ctx,
++        grad_voltage,
++        grad_log_mass,
++        _grad_hit,
++        _grad_endpoint,
++        _grad_bridge,
++        _grad_error,
++        _grad_method,
++        _grad_hit_mass,
++        _grad_survival,
++    ):
++        saved = ctx.saved_tensors
++        return tuple(
++            grad_voltage * path + grad_log_mass * score
++            for path, score in zip(saved[:6], saved[6:], strict=True)
++        ) + (None, None)
++
++
++@dataclass(frozen=True)
++class Sample:
++    voltage: torch.Tensor
++    log_hit_mass: torch.Tensor
++    hit: torch.Tensor
++    unreset_endpoint: torch.Tensor
++    conditional_bridge_probability: torch.Tensor
++    transport_analytic_error: torch.Tensor
++    transport_method: torch.Tensor
++    hit_probability: torch.Tensor
++    survival_probability: torch.Tensor
++    profile: str = PROFILE
++
++
++def sample_interval(x, b, mu, sigma, dt, reset, *, gaussian, uniform):
++    """Sample independent coordinates given caller-owned independent innovations.
++
++    Inputs must be broadcastable CPU float64 tensors. The caller records its
++    RNG/innovation law and uses independent coordinate Z and U when claiming
++    the product kernel. Noise is not differentiated. Both hit and endpoint
++    diagnostics are detached; only voltage and global hit log mass carry the
++    declared distribution-gradient representation. The unreset endpoint and
++    bridge probability are AUDIT-ONLY: a downstream payoff/policy must not use
++    them, since the new representation preserves (H,V), not the auxiliary hit
++    endpoint's parameter transport. Conditioning on that endpoint would require
++    an additional, separately derived hit-conditional gradient representation.
++
++    For a scalar smooth payoff f use f + stop_gradient(f-baseline)*sum(log_mass)
++    as a gradient surrogate. Baseline must be measurable BEFORE this entire
++    kernel draw. Operationally sampling Y first does not permit baseline(Y).
++    This API cannot infer or prove a caller's baseline filtration.
++
++    Near-barrier transport uses a declared bounded analytic approximation.
++    Methods 0/1/2 denote direct formula / first-order series / stable integral;
++    per-coordinate analytic errors exclude all float64 rounding and errors in
++    input mass/derivatives. A zero value is not a machine-precision certificate.
++    """
++    values = (x, b, mu, sigma, dt, reset, gaussian, uniform)
++    if any(
++        not isinstance(value, torch.Tensor)
++        or value.dtype != torch.float64
++        or value.device.type != "cpu"
++        for value in values
++    ):
++        raise ValueError("Research sampled kernel requires CPU float64 tensor inputs")
++    if gaussian.requires_grad or uniform.requires_grad:
++        raise ValueError("Innovations cannot carry a parameter gradient")
++    _finite(values, "Nonfinite sampled-kernel input")
++    values = torch.broadcast_tensors(*values)
++    x, b, mu, sigma, dt, reset, gaussian, uniform = values
++    if not x.numel() or bool(
++        ((x >= b) | (sigma <= 0) | (dt <= 0) | (uniform < 0) | (uniform >= 1)).any()
++    ):
++        raise ValueError("Strict x<b, sigma>0, dt>0 and U in [0,1) required")
++    return Sample(*_BridgeImplicit.apply(*values))
+--- sealed-v1/experiments/multimodal_output_portfolio/joint_hepta_20261029/sampled_model_v3.py
++++ candidate-v2/experiments/multimodal_output_portfolio/joint_hepta_20261029/sampled_model_v3.py
+@@ -14,7 +14,7 @@
+ from .sampled_hepta_core_v3 import PROFILE as CORE_PROFILE, SampledHeptaCore
+ 
+ 
+-PROFILE = "hepta.joint-generation.sampled-control-state.v3"
++PROFILE = "hepta.joint-generation.sampled-control-state.log-complement.v4"
+ 
+ 
+ @dataclass
+--- sealed-v1/experiments/multimodal_output_portfolio/joint_hepta_20261029/temporal_fitting_analysis_v1.py
++++ candidate-v2/experiments/multimodal_output_portfolio/joint_hepta_20261029/temporal_fitting_analysis_v1.py
+@@ -28,7 +28,7 @@
+ )
+ 
+ 
+-SCHEMA = "hepta.temporal-proper-kernel-complete-analysis.v1"
++SCHEMA = "hepta.temporal-proper-kernel-complete-analysis.log-complement.v2"
+ MODEL_KEYS = (
+     "model_id",
+     "ancestor",
+--- sealed-v1/experiments/multimodal_output_portfolio/joint_hepta_20261029/temporal_fitting_contract_v1.py
++++ candidate-v2/experiments/multimodal_output_portfolio/joint_hepta_20261029/temporal_fitting_contract_v1.py
+@@ -15,7 +15,11 @@
+ from .temporal_fitting_plan_v1 import (
+     ANCESTORS,
+     ANCESTOR_MANIFEST_SHA256,
++    EXPECTED_RUNTIME,
++    EXPECTED_RUNTIME_SHA256,
+     INHERITED_SOURCE_SHA256,
++    LOGMASS_KERNEL_SHA256,
++    PARENT_TEMPORAL_SOURCE_SHA256,
+     SCHEMA,
+     identity,
+     protocol,
+@@ -144,6 +148,8 @@
+         and actual["deterministic_algorithms"] is True,
+         "Execution differs from the registered CPU numerical profile",
+     )
++    require(actual == EXPECTED_RUNTIME and identity(actual) == EXPECTED_RUNTIME_SHA256,
++            "Execution differs from the prequalified 18-field Kaggle v2 environment")
+     return actual
+ 
+ 
+@@ -154,23 +160,64 @@
+ 
+ 
+ def verify_inheritance(source_root):
++    """Admit exactly the declared v2 overlay, never relabel old byte identity.
++
++    The executing complete source manifest is checked independently before
++    this function. Both original manifest files stay byte-exact. Every old
++    member is either byte-exact or has an explicit before/after amendment.
++    """
+     root = Path(source_root)
+     old = root / "SOURCE_MANIFEST.json"
+     require(
+         sha(old) == INHERITED_SOURCE_SHA256, "The inherited original manifest changed"
+     )
++    parent = root / "TEMPORAL_SOURCE_MANIFEST.json"
++    require(sha(parent) == PARENT_TEMPORAL_SOURCE_SHA256,
++            "The original temporal manifest changed")
++    overlay = json.loads(relative_file(root, "NUMERICAL_OVERLAY_V2.json").read_bytes())
++    prefix = "experiments/multimodal_output_portfolio/joint_hepta_20261029/"
++    amended = {
++        prefix + name for name in (
++            "sampled_hepta_core_v3.py", "sampled_model_v3.py",
++            "sampled_execution_contract_v3.py", "temporal_fitting_plan_v1.py",
++            "temporal_fitting_contract_v1.py", "temporal_fitting_run_v1.py",
++            "temporal_fitting_worker_v1.py", "temporal_fitting_analysis_v1.py",
++        )
++    }
++    require(overlay.get("schema") == SCHEMA + ".numerical-overlay"
++            and overlay.get("parent_temporal_source_sha256") == PARENT_TEMPORAL_SOURCE_SHA256
++            and overlay.get("original_inherited_source_sha256") == INHERITED_SOURCE_SHA256
++            and set(overlay.get("modified_files", {})) == amended,
++            "The reviewed numerical overlay member set or provenance changed")
+     inherited = json.loads(old.read_bytes())
+-    for name, item in inherited["files"].items():
+-        path = relative_file(root, name)
+-        expected = item["sha256"] if isinstance(item, dict) else item
+-        require(
+-            sha(path) == expected,
+-            "A byte-exact inherited scientific file changed: " + name,
+-        )
++    temporal = json.loads(parent.read_bytes())
++    for manifest in (inherited, temporal):
++        for name, item in manifest["files"].items():
++            path = relative_file(root, name)
++            expected = item["sha256"] if isinstance(item, dict) else item
++            if name in amended:
++                receipt = overlay["modified_files"][name]
++                require(set(receipt) == {"before_sha256", "after_sha256"}
++                        and receipt["before_sha256"] == expected
++                        and valid_sha(receipt["after_sha256"])
++                        and sha(path) == receipt["after_sha256"],
++                        "An explicitly amended source file differs: " + name)
++            else:
++                require(sha(path) == expected,
++                        "A byte-exact inherited scientific file changed: " + name)
++    require(sha(relative_file(root, prefix + "sampled_hepta_torch_logmass_v4.py"))
++            == LOGMASS_KERNEL_SHA256,
++            "The independently qualified log-complement kernel bytes changed")
+     return {
+         "manifest_sha256": INHERITED_SOURCE_SHA256,
+         "declared_files": len(inherited["files"]),
+         "original_manifest_also_byteexact": True,
++        "parent_temporal_source_sha256": PARENT_TEMPORAL_SOURCE_SHA256,
++        "parent_temporal_manifest_also_byteexact": True,
++        "original_source_files_all_byteexact": False,
++        "explicitly_amended_files": sorted(amended),
++        "overlay_file_sha256": sha(root / "NUMERICAL_OVERLAY_V2.json"),
++        "no_old_endpoint_reuse": True,
+     }
+ 
+ 
+--- sealed-v1/experiments/multimodal_output_portfolio/joint_hepta_20261029/temporal_fitting_plan_v1.py
++++ candidate-v2/experiments/multimodal_output_portfolio/joint_hepta_20261029/temporal_fitting_plan_v1.py
+@@ -11,8 +11,26 @@
+ from .sampled_training_plan_v3 import ANCESTORS, ANCESTOR_MANIFEST_SHA256
+ 
+ 
+-SCHEMA = "hepta.temporal-proper-kernel-study.v1"
++SCHEMA = "hepta.temporal-proper-kernel-study.log-complement.v2"
++# These identities reproduce the already frozen data, stream ownership and
++# ordering. Scientific execution/receipt identities use the distinct SCHEMA.
++DATA_IDENTITY_SCHEMA = "hepta.temporal-proper-kernel-study.v1"
+ NAMESPACE = "hepta-temporal-kernel-fitting-20261208-456586-v1"
++PARENT_TEMPORAL_SOURCE_SHA256 = "584493e73331fd028c8a2568abacf56116d66be0b7c68d02f372cb8aae3b6145"
++LOGMASS_KERNEL_SHA256 = "2c66c672ca9713374d89b55c4035adb8fc5a465038c7ea14cc427a02be99fbc6"
++EXPECTED_RUNTIME_SHA256 = "7ac453e7d60281a7e9f9a085cff1c0be9e8ffcb0cc936ed4ed870830a0213e2d"
++EXPECTED_RUNTIME = {
++    "byteorder": "little", "cpu_capability": "AVX2",
++    "default_device": "cpu", "default_dtype": "torch.float32",
++    "deterministic_algorithms": True, "device": "cpu", "machine": "x86_64",
++    "matmul_precision": "highest", "model_precision": "float64",
++    "numpy": "2.1.3", "pillow": "13.0.0",
++    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
++    "python": "3.13.18", "python_implementation": "CPython",
++    "torch": "2.11.0+cpu",
++    "torch_build_sha256": "4b0a06296437b8ab14fe4ddcefa886af69b057ea450f495010a5f8f5e90a087a",
++    "torch_interop_threads": 1, "torch_threads": 1,
++}
+ INHERITED_SOURCE_SHA256 = (
+     "36303c54bf4b34043eabc877824888a3eaa782f99029343a67dddba1e9aa2cb9"
+ )
+@@ -90,7 +108,7 @@
+         sorted(
+             rows,
+             key=lambda row: (
+-                identity([SCHEMA, "run-order", row["run_id"]]),
++                identity([DATA_IDENTITY_SCHEMA, "run-order", row["run_id"]]),
+                 row["run_id"],
+             ),
+         )
+@@ -126,7 +144,7 @@
+ def owned_seed(role, *parts):
+     # One declared stream per particle/role. Distinctness is checked over the
+     # entire finite population; hash-derived streams do not prove PRNG iid.
+-    return int(identity([SCHEMA, NAMESPACE, role, *parts])[:16], 16) % (2**63)
++    return int(identity([DATA_IDENTITY_SCHEMA, NAMESPACE, role, *parts])[:16], 16) % (2**63)
+ 
+ 
+ def source_order(replicate):
+@@ -135,7 +153,7 @@
+         sorted(
+             range(TRAIN_SOURCES),
+             key=lambda source: (
+-                identity([SCHEMA, "source-order", replicate, source]),
++                identity([DATA_IDENTITY_SCHEMA, "source-order", replicate, source]),
+                 source,
+             ),
+         )
+@@ -163,7 +181,7 @@
+     subsets = sorted(
+         SUBSETS,
+         key=lambda mask: (
+-            identity([SCHEMA, role, "mask-order", replicate, update, mask]),
++            identity([DATA_IDENTITY_SCHEMA, role, "mask-order", replicate, update, mask]),
+             mask,
+         ),
+     )
+@@ -328,9 +346,26 @@
+     return {
+         "schema": SCHEMA,
+         "namespace": NAMESPACE,
++        "data_identity_schema": DATA_IDENTITY_SCHEMA,
++        "numerical_amendment": {
++            "parent_temporal_source_sha256": PARENT_TEMPORAL_SOURCE_SHA256,
++            "kernel_file_sha256": LOGMASS_KERNEL_SHA256,
++            "kernel_profile": "hepta.sampled-interval-end-reset.implicit-gradient.log-complement.research.v4",
++            "extension": "S_binary64_equals_1_and_0_lt_F_le_2_power_minus54_only",
++            "survivor_log_mass": "log1p(-exp(log(F))); complete_original_global_H_score_retained",
++            "old_accepted_arithmetic_and_forward_bridge_law_preserved": True,
++            "all_tail_stability_or_roundoff_certificate_claimed": False,
++            "source_admission": "explicit_reviewed_overlay_over_byte_pinned_parent_manifests",
++            "complete_new_24_runs_required": True,
++            "old_23_endpoints_not_admissible": True,
++            "old_failure_and_completed_population_preserved_separately": True,
++            "original_data_seeds_order_and_H1_prefix_pairing_preserved": True,
++            "formal_TEST_opened_before_amendment": False,
++        },
+         "status": "new_exploratory_study_designed_after_old_DEV; not_new_confirmatory_evidence",
+         "inherited_source_manifest_sha256": INHERITED_SOURCE_SHA256,
+-        "old_scientific_sources_and_protocols_modified": False,
++        "sealed_parent_source_and_protocol_trees_modified": False,
++        "new_execution_source_contains_explicit_reviewed_overlay": True,
+         "ancestor_manifest_sha256": ANCESTOR_MANIFEST_SHA256,
+         "ancestors": [{"label": label, "file_sha256": pin} for label, pin in ANCESTORS],
+         "runs": list(all_runs()),
+@@ -365,6 +400,15 @@
+             "default_dtype": "float32",
+             "deterministic_algorithms": True,
+             "same_exact_qualified_source_and_runtime_for_all_endpoints": True,
++            "expected_runtime": dict(EXPECTED_RUNTIME),
++            "expected_runtime_payload_sha256": EXPECTED_RUNTIME_SHA256,
++            "provider": "kaggle",
++            "same_18_field_environment_on_three_independent_hosts_allowed": True,
++            "runtime_equality_asserted_at_every_logical_task": True,
++            "Colab_or_ROG_numerical_environment_mixing_permitted": False,
++            "physical_cross_host_timing_equality_claimed": False,
++            "read_only_collection_runtime_may_differ": True,
++            "read_only_collection_cannot_execute_generator_or_optimizer": True,
+         },
+         "observable_profile": "hepta.four-modal-observable.lossless-apng.v3",
+         "data_profile": "hepta.conditional-mechanism.integer-observable.v4",
+@@ -418,6 +462,31 @@
+             "operational_partition_may_use_qualification_timing_but_not_outcomes": True,
+             "timeout_does_not_authorize_drop_repeat_resample_or_reduced_population": True,
+         },
++        "operational_grouping": {
++            "provider": "kaggle",
++            "provider_job_maximum_wall_seconds": 600,
++            "provider_job_maximum_retained_artifact_bytes": 128 * 1024 * 1024,
++            "provider_job_maximum_retained_artifact_count": 32,
++            "provider_source_maximum_bytes": 2 * 1024 * 1024,
++            "independent_logical_shards_may_run_sequentially_in_one_provider_job": True,
++            "same_run_complete_predecessor_chunks_may_run_sequentially_in_one_provider_job": True,
++            "same_run_next_chunk_requires_full_completed_predecessor_admission": True,
++            "any_failed_or_partial_chunk_stops_its_run_chain": True,
++            "H1_U24_and_H1_U72_remain_independently_initialized_logical_runs": True,
++            "all_18_runtime_fields_asserted_for_each_logical_shard": True,
++            "each_logical_shard_requires_separate_identity_claim_receipt_and_archive": True,
++            "all_failed_and_partial_logical_shards_must_be_retained": True,
++            "transport_requires_official_task_owned_inputs_and_complete_byte_attestation": True,
++            "allowed_cross_job_transport": [
++                "private_input_manifest",
++                "same_account_kernel_source_prior_task_outputs",
++            ],
++            "cross_job_transport_must_pass_actual_probe_before_formal_use": True,
++            "logical_population_and_source_protocol_pins_cannot_change_with_grouping": True,
++            "no_continuation_from_failed_or_partial_prefix": True,
++            "partition_may_depend_on_qualification_timing_not_scientific_outcomes": True,
++            "provider_limits_do_not_authorize_missing_scientific_artifacts": True,
++        },
+         "qualification": {
+             "logical_shards": "one_component_test_shard_plus_four_original_ancestor_shards",
+             "each_ancestor": "H1_and_H3_one_complete_15_mask_K4_update; checkpoints_0_1_strict_restore; each_horizon_15mask_K4_actual_evaluation",
+@@ -430,6 +499,17 @@
+             "evaluation_media_files": 1920,
+             "all_five_shards_same_exact_source_and_runtime_required": True,
+             "old_qualification_not_inherited": True,
++            "original_temporal_component_tests": 52,
++            "new_kernel_integration_component_tests": 4,
++            "known_failed_TRAIN_case_regression_per_ancestor": True,
++            "regression_original_train_data_read": True,
++            "regression_TEST_opened": False,
++            "regression_optimizer_updates": 0,
++            "regression_objective_particle_paths": 16,
++            "regression_trace_replay_particle_paths": 16,
++            "regression_objective_core_transitions": 48,
++            "regression_trace_replay_core_transitions": 48,
++            "regression_actual_media_files": 64,
+         },
+         "evaluation": {
+             "role": "fresh_TEST",
+--- sealed-v1/experiments/multimodal_output_portfolio/joint_hepta_20261029/temporal_fitting_run_v1.py
++++ candidate-v2/experiments/multimodal_output_portfolio/joint_hepta_20261029/temporal_fitting_run_v1.py
+@@ -72,8 +72,9 @@
+     "test_temporal_fitting_v1",
+     "test_temporal_fitting_analysis_v1",
+     "test_temporal_fitting_registry_v1",
++    "test_temporal_logmass_v2",
+ )
+-EXPECTED_TESTS = 52
++EXPECTED_TESTS = 56
+ EXPECTED_COMPONENT_MEDIA = 88
+ SCIENCE_KEYS = ("model", "buffers", "execution", "optimizer", "history")
+ 
+@@ -271,8 +272,13 @@
+             "expected_tests": EXPECTED_TESTS,
+             "inherited_tests": 37,
+             "new_tests": EXPECTED_TESTS - 37,
++            "original_temporal_tests": 52,
++            "added_logmass_integration_tests": 4,
+             "expected_actual_component_media_files": EXPECTED_COMPONENT_MEDIA,
+-            "new_formal_TRAIN_or_TEST_consumed": False,
++            "known_failed_TRAIN_scalar_numerical_fixture_used": True,
++            "original_TRAIN_public_input_read": False,
++            "TEST_opened": False,
++            "formal_training_optimizer_updates": 0,
+         },
+     )
+     variables = (
+@@ -329,6 +335,8 @@
+         and not actual.skipped,
+         "inherited_tests": 37,
+         "new_tests": EXPECTED_TESTS - 37,
++        "original_temporal_tests": 52,
++        "added_logmass_integration_tests": 4,
+     }
+     write_json(root / "TEST_RESULT.json", unit)
+     media = sum(
+@@ -365,7 +373,10 @@
+         "component_operation_counts": counts,
+         "all_files_sha256": inventory_sha,
+         "plan_sha256": sha(root / "PLAN.json"),
+-        "new_formal_TRAIN_or_TEST_consumed": False,
++        "known_failed_TRAIN_scalar_numerical_fixture_used": True,
++        "original_TRAIN_public_input_read": False,
++        "TEST_opened": False,
++        "formal_training_optimizer_updates": 0,
+         "cpu_seconds": time.process_time() - cpu,
+         "wall_seconds_before_receipt": time.perf_counter() - started,
+     }
+@@ -383,6 +394,7 @@
+     *,
+     ancestor_root=None,
+ ):
++    from .qualify_temporal_logmass_v2 import qualify_boundary
+     started, cpu = time.perf_counter(), time.process_time()
+     common = source_admission(source_manifest, source_sha, inputs, protocol_path)
+     require(
+@@ -404,6 +416,11 @@
+             "replicate": QUALIFICATION_REPLICATE,
+             "training_cases_per_condition": 15,
+             "evaluation_cases_per_condition": 15,
++            "original_failed_train_case_regression": True,
++            "original_train_data_read": True,
++            "TEST_opened": False,
++            "boundary_optimizer_updates": 0,
++            "boundary_actual_media_files": 16,
+         },
+     )
+     if ancestor_root is None:
+@@ -412,6 +429,20 @@
+     else:
+         entries, _ = load_inputs(inputs)
+         ancestor_directory = Path(ancestor_root)
++    boundary_model, boundary_import = load_sampled_ancestor(ancestor_directory, entries[ancestor])
++    configure(boundary_model)
++    write_json(root / "BOUNDARY_IMPORT.json", boundary_import)
++    boundary_binding = {**common, "ancestor": ancestor, "environment": environment}
++    try:
++        boundary = qualify_boundary(
++            boundary_model, ancestor, inputs, root / "known-failed-TRAIN-regression",
++            bindings=boundary_binding,
++        )
++    except BaseException as error:
++        retain_failure(root / "known-failed-TRAIN-regression", error,
++                       bindings=boundary_binding, model=boundary_model)
++        raise
++    del boundary_model
+     cohorts = []
+     for condition in ("H1-U24", "H3-U24"):
+         target = root / condition
+@@ -537,9 +568,22 @@
+         "ancestor_index": ancestor_index,
+         "environment": environment,
+         "cohorts": cohorts,
++        "boundary_regression": {
++            "directory": "known-failed-TRAIN-regression",
++            "result_sha256": sha(root / "known-failed-TRAIN-regression/BOUNDARY.json"),
++            "actual_media_files": boundary["actual_media_files"],
++            "original_failed_train_case_regression": True,
++            "original_train_data_read": True,
++            "TEST_opened": False,
++            "optimizer_updates": 0,
++        },
+         "all_files_sha256": inventory_sha,
+         "plan_sha256": sha(root / "PLAN.json"),
+-        "new_formal_TRAIN_or_TEST_consumed": False,
++        "original_train_data_read": True,
++        "original_failed_train_case_regression": True,
++        "TEST_opened": False,
++        "formal_training_optimizer_updates": 0,
++        "separate_qualification_optimizer_updates": 2,
+         "cpu_seconds": time.process_time() - cpu,
+         "wall_seconds_before_receipt": time.perf_counter() - started,
+     }
+@@ -557,6 +601,7 @@
+     output,
+ ):
+     from .temporal_fitting_registry_v1 import read_checkpoint
++    from .qualify_temporal_logmass_v2 import verify_boundary
+ 
+     common = source_admission(source_manifest, source_sha, inputs, protocol_path)
+     collection = read_pinned(collection_path, collection_sha)
+@@ -590,6 +635,7 @@
+     )
+     environment = tests["environment"]
+     actual = []
++    boundaries = []
+     for index, (ref, (ancestor, _)) in enumerate(
+         zip(collection["ancestors"], ANCESTORS, strict=True)
+     ):
+@@ -610,6 +656,18 @@
+             and len(result["cohorts"]) == 2,
+             "Ancestor qualification source/runtime or population differs",
+         )
++        boundary_ref = result["boundary_regression"]
++        require(boundary_ref["directory"] == "known-failed-TRAIN-regression"
++                and boundary_ref["actual_media_files"] == 16,
++                "Missing whole-model log-complement regression")
++        boundary = verify_boundary(
++            Path(ref["directory"]) / boundary_ref["directory"],
++            boundary_ref["result_sha256"], ancestor=ancestor,
++            bindings={**common, "ancestor": ancestor, "environment": environment},
++        )
++        boundaries.append({"ancestor": ancestor, **boundary_ref,
++                           "rare_log_complement_coordinates_in_trace_replay":
++                               boundary["rare_log_complement_coordinates_in_trace_replay"]})
+         for row, condition, horizon in zip(
+             result["cohorts"], ("H1-U24", "H3-U24"), (1, 3), strict=True
+         ):
+@@ -763,6 +821,12 @@
+         "component_tests": tests["tests"],
+         "component_operation_counts": tests["component_operation_counts"],
+         "actual_ancestors": actual,
++        "known_failed_TRAIN_regressions": boundaries,
++        "boundary_objective_particle_paths": 16,
++        "boundary_additional_trace_replay_particle_paths": 16,
++        "boundary_objective_core_transitions": 48,
++        "boundary_additional_trace_replay_core_transitions": 48,
++        "boundary_actual_media_files": 64,
+         "ancestor_training_tasks": 120,
+         "ancestor_training_particle_paths": 480,
+         "ancestor_training_core_transitions": 960,
+@@ -771,12 +835,15 @@
+         "ancestor_evaluation_core_transitions": 960,
+         "ancestor_actual_media_files": 1920,
+         "component_actual_media_files": EXPECTED_COMPONENT_MEDIA,
+-        "total_actual_media_files": 1920 + EXPECTED_COMPONENT_MEDIA,
++        "total_actual_media_files": 1920 + EXPECTED_COMPONENT_MEDIA + 64,
+         "component_API_events_not_added_to_scientific_case_denominators": True,
+         "collection_file_sha256": collection_sha,
+         "all_files_sha256": inventory_sha,
+         "qualification_does_not_prove_fit_or_NDU_advantage": True,
+-        "new_formal_TRAIN_or_TEST_consumed": False,
++        "original_train_data_read": True,
++        "original_failed_train_case_regression": True,
++        "TEST_opened": False,
++        "formal_training_optimizer_updates": 0,
+     }
+     write_json(root / "QUALIFIED.json", result)
+     return result
+@@ -793,7 +860,14 @@
+         and result["component_tests"]["ran"] == EXPECTED_TESTS
+         and result["component_tests"]["success"] is True
+         and result["component_tests"]["skipped"] == 0
+-        and result["total_actual_media_files"] == 2008
++        and result["total_actual_media_files"] == 2072
++        and result.get("boundary_actual_media_files") == 64
++        and result.get("original_train_data_read") is True
++        and result.get("original_failed_train_case_regression") is True
++        and result.get("TEST_opened") is False
++        and len(result.get("known_failed_TRAIN_regressions", [])) == 4
++        and [row["ancestor"] for row in result["known_failed_TRAIN_regressions"]]
++        == [name for name, _ in ANCESTORS]
+         and len(result["actual_ancestors"]) == 4
+         and [row["ancestor"] for row in result["actual_ancestors"]]
+         == [name for name, _ in ANCESTORS]
+@@ -1060,12 +1134,13 @@
+     return result
+ 
+ 
+-def configure_process():
++def configure_process(*, scientific=True):
+     torch.set_num_threads(1)
+     if torch.get_num_interop_threads() != 1:
+         torch.set_num_interop_threads(1)
+     torch.use_deterministic_algorithms(True)
+-    validate_runtime()
++    if scientific:
++        validate_runtime()
+ 
+ 
+ def main():
+@@ -1107,7 +1182,7 @@
+     parser.add_argument("--horizon", type=int, choices=(1, 3))
+     parser.add_argument("--source-block", type=int, choices=range(4))
+     args = parser.parse_args()
+-    configure_process()
++    configure_process(scientific=args.mode not in {"qualification-collect", "registry", "collect"})
+     common_args = (args.source_manifest, args.source_sha256, args.inputs, args.protocol)
+     try:
+         if args.mode == "qualification-tests":
+--- sealed-v1/experiments/multimodal_output_portfolio/joint_hepta_20261029/temporal_fitting_worker_v1.py
++++ candidate-v2/experiments/multimodal_output_portfolio/joint_hepta_20261029/temporal_fitting_worker_v1.py
+@@ -37,7 +37,7 @@
+ )
+ 
+ 
+-SCHEMA = "hepta.temporal-complete-generator-update.v1"
++SCHEMA = "hepta.temporal-complete-generator-update.log-complement.v2"
+ TEMPORAL_SUFFIXES = (
+     "raw_recovery",
+     "raw_regeneration",
+--- sealed-v1/experiments/multimodal_output_portfolio/joint_hepta_20261029/test_temporal_logmass_v2.py
++++ candidate-v2/experiments/multimodal_output_portfolio/joint_hepta_20261029/test_temporal_logmass_v2.py
+@@ -0,0 +1,96 @@
++"""Four integration gates added to the unchanged 52 temporal component tests."""
++
++import unittest
++
++import torch
++
++from . import sampled_hepta_core_v3
++from . import sampled_hepta_torch_logmass_v4 as new_kernel
++from . import sampled_hepta_torch_v3 as old_kernel
++from .conditional_mechanism_v4 import source, tensor_task
++from .model import tensor_digest
++from .sampled_execution_contract_v3 import model_execution_snapshot
++from .sampled_model_v3 import SampledJointGeneratorV3
++
++
++def parameters(rows):
++    return tuple(torch.tensor(value, dtype=torch.float64, requires_grad=True)
++                 for value in rows)
++
++
++class TemporalLogmassIntegrationTests(unittest.TestCase):
++    def test_original_small_hit_complement_failure_now_has_complete_score(self):
++        values = (-2.8548556986353586, 1.0638416021526864,
++                  0.19758180214245502, 0.633633854341468, 0.5, 0.0)
++        gaussian = torch.tensor(0.1, dtype=torch.float64)
++        uniform = torch.tensor(0.5, dtype=torch.float64)
++        with self.assertRaises(FloatingPointError):
++            old_kernel.sample_interval(*parameters(values), gaussian=gaussian, uniform=uniform)
++        inputs = parameters(values)
++        sample = new_kernel.sample_interval(*inputs, gaussian=gaussian, uniform=uniform)
++        self.assertFalse(bool(sample.hit))
++        self.assertEqual(float(sample.survival_probability), 1.0)
++        self.assertGreater(float(sample.hit_probability), 0.0)
++        self.assertLessEqual(float(sample.hit_probability), new_kernel.RARE_HIT_MAXIMUM)
++        self.assertLess(float(sample.log_hit_mass.detach()), 0.0)
++        score = torch.autograd.grad(sample.log_hit_mass, inputs, retain_graph=True)
++        transport = torch.autograd.grad(sample.voltage, inputs)
++        self.assertTrue(all(bool(torch.isfinite(value).all()) for value in (*score, *transport)))
++        self.assertTrue(all(float(value) != 0.0 for value in score[:5]))
++        self.assertEqual(float(score[5]), 0.0)
++
++    def test_original_accepted_hit_and_survivor_values_gradients_stay_exact(self):
++        rows = ([0.1, 0.1], [0.9, 0.9], [0.2, 0.2],
++                [0.7, 0.7], [0.5, 0.5], [-0.2, -0.2])
++        gaussian = torch.tensor([-0.3, 2.0], dtype=torch.float64)
++        uniform = torch.tensor([0.9, 0.1], dtype=torch.float64)
++        old_inputs, new_inputs = parameters(rows), parameters(rows)
++        old = old_kernel.sample_interval(*old_inputs, gaussian=gaussian, uniform=uniform)
++        new = new_kernel.sample_interval(*new_inputs, gaussian=gaussian, uniform=uniform)
++        self.assertEqual(old.hit.tolist(), [False, True])
++        for field in ("voltage", "log_hit_mass", "hit", "unreset_endpoint",
++                      "conditional_bridge_probability", "transport_analytic_error",
++                      "transport_method", "hit_probability", "survival_probability"):
++            self.assertTrue(torch.equal(getattr(old, field), getattr(new, field)), field)
++        old_grad = torch.autograd.grad(old.voltage.square().sum() + old.log_hit_mass.sum(), old_inputs)
++        new_grad = torch.autograd.grad(new.voltage.square().sum() + new.log_hit_mass.sum(), new_inputs)
++        self.assertTrue(all(torch.equal(left, right)
++                            for left, right in zip(old_grad, new_grad, strict=True)))
++
++    def test_actual_generator_uses_versioned_kernel_and_same_forward_law(self):
++        self.assertIs(sampled_hepta_core_v3.sample_interval, new_kernel.sample_interval)
++        with torch.random.fork_rng(devices=[]):
++            torch.manual_seed(20261208077)
++            model = SampledJointGeneratorV3(width=4, depth=1, mode="dual",
++                                           observation="full_public", controller_width=4)
++        before = model_execution_snapshot(model)
++        self.assertIn("sampled_hepta_torch_logmass_v4.py", before["source_sha256"])
++        self.assertIn("log-complement", before["config"]["core_profile"])
++        observation, _ = source(5, "hepta-logmass-integrated-qualification-v2")
++        public, _ = tensor_task(observation, 15)
++        def advance():
++            rng = torch.Generator(device="cpu").manual_seed(2026120881)
++            state = model.encode(public)
++            for _ in range(3):
++                state, _ = model.advance(state, "shared", public, core_generator=rng)
++            return state, rng
++        with torch.enable_grad():
++            training, training_rng = advance()
++        with torch.no_grad():
++            inference, inference_rng = advance()
++        self.assertEqual(tensor_digest(training.tensors()), tensor_digest(inference.tensors()))
++        self.assertEqual(tensor_digest(model.outputs(training)), tensor_digest(model.outputs(inference)))
++        self.assertTrue(torch.equal(training_rng.get_state(), inference_rng.get_state()))
++        self.assertEqual(before, model_execution_snapshot(model))
++
++    def test_unqualified_underflow_and_high_hit_domains_still_reject(self):
++        gaussian = torch.tensor(0.0, dtype=torch.float64)
++        uniform = torch.tensor(0.5, dtype=torch.float64)
++        for values in ((-40.0, 1.0, 0.0, 1.0, 1.0, 0.0),
++                       (0.0, 1.0, 100.0, 1.0, 1.0, 0.0)):
++            for kernel in (old_kernel, new_kernel):
++                with self.assertRaises(FloatingPointError):
++                    kernel.sample_interval(*parameters(values), gaussian=gaussian, uniform=uniform)
++        self.assertFalse(gaussian.requires_grad)
++        self.assertFalse(uniform.requires_grad)
++

@@ -1,0 +1,508 @@
+{
+  "inputs_relative_path": "inputs",
+  "module": "experiments.multimodal_output_portfolio.joint_hepta_20261029.temporal_fitting_run_v1",
+  "new_TEST_must_wait_for_complete_24_run_registry": true,
+  "operational_grouping": {
+    "H1_U24_and_H1_U72_remain_independently_initialized_logical_runs": true,
+    "all_18_runtime_fields_asserted_for_each_logical_shard": true,
+    "all_failed_and_partial_logical_shards_must_be_retained": true,
+    "allowed_cross_job_transport": [
+      "private_input_manifest",
+      "same_account_kernel_source_prior_task_outputs"
+    ],
+    "any_failed_or_partial_chunk_stops_its_run_chain": true,
+    "cross_job_transport_must_pass_actual_probe_before_formal_use": true,
+    "each_logical_shard_requires_separate_identity_claim_receipt_and_archive": true,
+    "independent_logical_shards_may_run_sequentially_in_one_provider_job": true,
+    "logical_population_and_source_protocol_pins_cannot_change_with_grouping": true,
+    "no_continuation_from_failed_or_partial_prefix": true,
+    "partition_may_depend_on_qualification_timing_not_scientific_outcomes": true,
+    "provider": "kaggle",
+    "provider_job_maximum_retained_artifact_bytes": 134217728,
+    "provider_job_maximum_retained_artifact_count": 32,
+    "provider_job_maximum_wall_seconds": 600,
+    "provider_limits_do_not_authorize_missing_scientific_artifacts": true,
+    "provider_source_maximum_bytes": 2097152,
+    "same_run_complete_predecessor_chunks_may_run_sequentially_in_one_provider_job": true,
+    "same_run_next_chunk_requires_full_completed_predecessor_admission": true,
+    "transport_requires_official_task_owned_inputs_and_complete_byte_attestation": true
+  },
+  "protocol_relative_path": "TEMPORAL_PROTOCOL_V2.json",
+  "protocol_sha256": "2fc732f3f0f2fe08a10a7a1aa7ca325eb0c5172d877a3f84adcc3f3d812a5468",
+  "qualification": [
+    {
+      "logical_task_id": "component-tests",
+      "mode": "qualification-tests"
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "ancestor_index": 0,
+      "logical_task_id": "ancestor-0",
+      "mode": "qualification-ancestor"
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "ancestor_index": 1,
+      "logical_task_id": "ancestor-1",
+      "mode": "qualification-ancestor"
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "ancestor_index": 2,
+      "logical_task_id": "ancestor-2",
+      "mode": "qualification-ancestor"
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "ancestor_index": 3,
+      "logical_task_id": "ancestor-3",
+      "mode": "qualification-ancestor"
+    }
+  ],
+  "qualification_required_before_training": true,
+  "schema": "hepta.temporal-proper-kernel-study.log-complement.v2.operational-task-plan",
+  "source_manifest_relative_path": "source/TEMPORAL_SOURCE_MANIFEST_V2.json",
+  "source_manifest_sha256": "88a34c7a19a33822247e8279d18f667c84107774d0892f962fde89951ef5c433",
+  "standard_24_update_train_partition": [
+    {
+      "ancestor": "hepta-29-32",
+      "condition": "H1-U72",
+      "logical_task_index": 0,
+      "mode": "train",
+      "requires_exact_complete_predecessor": false,
+      "run_id": "hepta-29-32--r2026120801--h1-u72",
+      "run_index": 0,
+      "start_update": 0,
+      "stop_update": 24
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "condition": "H1-U72",
+      "logical_task_index": 1,
+      "mode": "train",
+      "requires_exact_complete_predecessor": true,
+      "run_id": "hepta-29-32--r2026120801--h1-u72",
+      "run_index": 0,
+      "start_update": 24,
+      "stop_update": 48
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "condition": "H1-U72",
+      "logical_task_index": 2,
+      "mode": "train",
+      "requires_exact_complete_predecessor": true,
+      "run_id": "hepta-29-32--r2026120801--h1-u72",
+      "run_index": 0,
+      "start_update": 48,
+      "stop_update": 72
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "condition": "H1-U72",
+      "logical_task_index": 3,
+      "mode": "train",
+      "requires_exact_complete_predecessor": false,
+      "run_id": "ordinary-17-32--r2026120801--h1-u72",
+      "run_index": 1,
+      "start_update": 0,
+      "stop_update": 24
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "condition": "H1-U72",
+      "logical_task_index": 4,
+      "mode": "train",
+      "requires_exact_complete_predecessor": true,
+      "run_id": "ordinary-17-32--r2026120801--h1-u72",
+      "run_index": 1,
+      "start_update": 24,
+      "stop_update": 48
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "condition": "H1-U72",
+      "logical_task_index": 5,
+      "mode": "train",
+      "requires_exact_complete_predecessor": true,
+      "run_id": "ordinary-17-32--r2026120801--h1-u72",
+      "run_index": 1,
+      "start_update": 48,
+      "stop_update": 72
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "condition": "H1-U72",
+      "logical_task_index": 6,
+      "mode": "train",
+      "requires_exact_complete_predecessor": false,
+      "run_id": "hepta-17-32--r2026120801--h1-u72",
+      "run_index": 2,
+      "start_update": 0,
+      "stop_update": 24
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "condition": "H1-U72",
+      "logical_task_index": 7,
+      "mode": "train",
+      "requires_exact_complete_predecessor": true,
+      "run_id": "hepta-17-32--r2026120801--h1-u72",
+      "run_index": 2,
+      "start_update": 24,
+      "stop_update": 48
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "condition": "H1-U72",
+      "logical_task_index": 8,
+      "mode": "train",
+      "requires_exact_complete_predecessor": true,
+      "run_id": "hepta-17-32--r2026120801--h1-u72",
+      "run_index": 2,
+      "start_update": 48,
+      "stop_update": 72
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "condition": "H3-U24",
+      "logical_task_index": 9,
+      "mode": "train",
+      "requires_exact_complete_predecessor": false,
+      "run_id": "ordinary-17-32--r2026120801--h3-u24",
+      "run_index": 3,
+      "start_update": 0,
+      "stop_update": 24
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "condition": "H3-U24",
+      "logical_task_index": 10,
+      "mode": "train",
+      "requires_exact_complete_predecessor": false,
+      "run_id": "ordinary-29-32--r2026120801--h3-u24",
+      "run_index": 4,
+      "start_update": 0,
+      "stop_update": 24
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "condition": "H3-U24",
+      "logical_task_index": 11,
+      "mode": "train",
+      "requires_exact_complete_predecessor": false,
+      "run_id": "hepta-29-32--r2026120801--h3-u24",
+      "run_index": 5,
+      "start_update": 0,
+      "stop_update": 24
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "condition": "H3-U24",
+      "logical_task_index": 12,
+      "mode": "train",
+      "requires_exact_complete_predecessor": false,
+      "run_id": "ordinary-29-32--r2026120802--h3-u24",
+      "run_index": 6,
+      "start_update": 0,
+      "stop_update": 24
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "condition": "H1-U24",
+      "logical_task_index": 13,
+      "mode": "train",
+      "requires_exact_complete_predecessor": false,
+      "run_id": "hepta-17-32--r2026120801--h1-u24",
+      "run_index": 7,
+      "start_update": 0,
+      "stop_update": 24
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "condition": "H3-U24",
+      "logical_task_index": 14,
+      "mode": "train",
+      "requires_exact_complete_predecessor": false,
+      "run_id": "ordinary-17-32--r2026120802--h3-u24",
+      "run_index": 8,
+      "start_update": 0,
+      "stop_update": 24
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "condition": "H1-U72",
+      "logical_task_index": 15,
+      "mode": "train",
+      "requires_exact_complete_predecessor": false,
+      "run_id": "ordinary-29-32--r2026120801--h1-u72",
+      "run_index": 9,
+      "start_update": 0,
+      "stop_update": 24
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "condition": "H1-U72",
+      "logical_task_index": 16,
+      "mode": "train",
+      "requires_exact_complete_predecessor": true,
+      "run_id": "ordinary-29-32--r2026120801--h1-u72",
+      "run_index": 9,
+      "start_update": 24,
+      "stop_update": 48
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "condition": "H1-U72",
+      "logical_task_index": 17,
+      "mode": "train",
+      "requires_exact_complete_predecessor": true,
+      "run_id": "ordinary-29-32--r2026120801--h1-u72",
+      "run_index": 9,
+      "start_update": 48,
+      "stop_update": 72
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "condition": "H1-U72",
+      "logical_task_index": 18,
+      "mode": "train",
+      "requires_exact_complete_predecessor": false,
+      "run_id": "hepta-17-32--r2026120802--h1-u72",
+      "run_index": 10,
+      "start_update": 0,
+      "stop_update": 24
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "condition": "H1-U72",
+      "logical_task_index": 19,
+      "mode": "train",
+      "requires_exact_complete_predecessor": true,
+      "run_id": "hepta-17-32--r2026120802--h1-u72",
+      "run_index": 10,
+      "start_update": 24,
+      "stop_update": 48
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "condition": "H1-U72",
+      "logical_task_index": 20,
+      "mode": "train",
+      "requires_exact_complete_predecessor": true,
+      "run_id": "hepta-17-32--r2026120802--h1-u72",
+      "run_index": 10,
+      "start_update": 48,
+      "stop_update": 72
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "condition": "H1-U24",
+      "logical_task_index": 21,
+      "mode": "train",
+      "requires_exact_complete_predecessor": false,
+      "run_id": "ordinary-17-32--r2026120801--h1-u24",
+      "run_index": 11,
+      "start_update": 0,
+      "stop_update": 24
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "condition": "H1-U72",
+      "logical_task_index": 22,
+      "mode": "train",
+      "requires_exact_complete_predecessor": false,
+      "run_id": "ordinary-29-32--r2026120802--h1-u72",
+      "run_index": 12,
+      "start_update": 0,
+      "stop_update": 24
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "condition": "H1-U72",
+      "logical_task_index": 23,
+      "mode": "train",
+      "requires_exact_complete_predecessor": true,
+      "run_id": "ordinary-29-32--r2026120802--h1-u72",
+      "run_index": 12,
+      "start_update": 24,
+      "stop_update": 48
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "condition": "H1-U72",
+      "logical_task_index": 24,
+      "mode": "train",
+      "requires_exact_complete_predecessor": true,
+      "run_id": "ordinary-29-32--r2026120802--h1-u72",
+      "run_index": 12,
+      "start_update": 48,
+      "stop_update": 72
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "condition": "H1-U24",
+      "logical_task_index": 25,
+      "mode": "train",
+      "requires_exact_complete_predecessor": false,
+      "run_id": "hepta-29-32--r2026120801--h1-u24",
+      "run_index": 13,
+      "start_update": 0,
+      "stop_update": 24
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "condition": "H1-U24",
+      "logical_task_index": 26,
+      "mode": "train",
+      "requires_exact_complete_predecessor": false,
+      "run_id": "ordinary-29-32--r2026120802--h1-u24",
+      "run_index": 14,
+      "start_update": 0,
+      "stop_update": 24
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "condition": "H3-U24",
+      "logical_task_index": 27,
+      "mode": "train",
+      "requires_exact_complete_predecessor": false,
+      "run_id": "hepta-17-32--r2026120801--h3-u24",
+      "run_index": 15,
+      "start_update": 0,
+      "stop_update": 24
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "condition": "H1-U24",
+      "logical_task_index": 28,
+      "mode": "train",
+      "requires_exact_complete_predecessor": false,
+      "run_id": "ordinary-29-32--r2026120801--h1-u24",
+      "run_index": 16,
+      "start_update": 0,
+      "stop_update": 24
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "condition": "H1-U24",
+      "logical_task_index": 29,
+      "mode": "train",
+      "requires_exact_complete_predecessor": false,
+      "run_id": "hepta-17-32--r2026120802--h1-u24",
+      "run_index": 17,
+      "start_update": 0,
+      "stop_update": 24
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "condition": "H1-U24",
+      "logical_task_index": 30,
+      "mode": "train",
+      "requires_exact_complete_predecessor": false,
+      "run_id": "hepta-29-32--r2026120802--h1-u24",
+      "run_index": 18,
+      "start_update": 0,
+      "stop_update": 24
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "condition": "H3-U24",
+      "logical_task_index": 31,
+      "mode": "train",
+      "requires_exact_complete_predecessor": false,
+      "run_id": "hepta-17-32--r2026120802--h3-u24",
+      "run_index": 19,
+      "start_update": 0,
+      "stop_update": 24
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "condition": "H1-U72",
+      "logical_task_index": 32,
+      "mode": "train",
+      "requires_exact_complete_predecessor": false,
+      "run_id": "ordinary-17-32--r2026120802--h1-u72",
+      "run_index": 20,
+      "start_update": 0,
+      "stop_update": 24
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "condition": "H1-U72",
+      "logical_task_index": 33,
+      "mode": "train",
+      "requires_exact_complete_predecessor": true,
+      "run_id": "ordinary-17-32--r2026120802--h1-u72",
+      "run_index": 20,
+      "start_update": 24,
+      "stop_update": 48
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "condition": "H1-U72",
+      "logical_task_index": 34,
+      "mode": "train",
+      "requires_exact_complete_predecessor": true,
+      "run_id": "ordinary-17-32--r2026120802--h1-u72",
+      "run_index": 20,
+      "start_update": 48,
+      "stop_update": 72
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "condition": "H3-U24",
+      "logical_task_index": 35,
+      "mode": "train",
+      "requires_exact_complete_predecessor": false,
+      "run_id": "hepta-29-32--r2026120802--h3-u24",
+      "run_index": 21,
+      "start_update": 0,
+      "stop_update": 24
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "condition": "H1-U72",
+      "logical_task_index": 36,
+      "mode": "train",
+      "requires_exact_complete_predecessor": false,
+      "run_id": "hepta-29-32--r2026120802--h1-u72",
+      "run_index": 22,
+      "start_update": 0,
+      "stop_update": 24
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "condition": "H1-U72",
+      "logical_task_index": 37,
+      "mode": "train",
+      "requires_exact_complete_predecessor": true,
+      "run_id": "hepta-29-32--r2026120802--h1-u72",
+      "run_index": 22,
+      "start_update": 24,
+      "stop_update": 48
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "condition": "H1-U72",
+      "logical_task_index": 38,
+      "mode": "train",
+      "requires_exact_complete_predecessor": true,
+      "run_id": "hepta-29-32--r2026120802--h1-u72",
+      "run_index": 22,
+      "start_update": 48,
+      "stop_update": 72
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "condition": "H1-U24",
+      "logical_task_index": 39,
+      "mode": "train",
+      "requires_exact_complete_predecessor": false,
+      "run_id": "ordinary-17-32--r2026120802--h1-u24",
+      "run_index": 23,
+      "start_update": 0,
+      "stop_update": 24
+    }
+  ]
+}

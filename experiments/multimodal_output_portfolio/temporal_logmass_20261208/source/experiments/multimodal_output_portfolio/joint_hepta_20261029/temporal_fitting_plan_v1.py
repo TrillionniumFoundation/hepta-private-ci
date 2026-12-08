@@ -11,8 +11,26 @@ import json
 from .sampled_training_plan_v3 import ANCESTORS, ANCESTOR_MANIFEST_SHA256
 
 
-SCHEMA = "hepta.temporal-proper-kernel-study.v1"
+SCHEMA = "hepta.temporal-proper-kernel-study.log-complement.v2"
+# These identities reproduce the already frozen data, stream ownership and
+# ordering. Scientific execution/receipt identities use the distinct SCHEMA.
+DATA_IDENTITY_SCHEMA = "hepta.temporal-proper-kernel-study.v1"
 NAMESPACE = "hepta-temporal-kernel-fitting-20261208-456586-v1"
+PARENT_TEMPORAL_SOURCE_SHA256 = "584493e73331fd028c8a2568abacf56116d66be0b7c68d02f372cb8aae3b6145"
+LOGMASS_KERNEL_SHA256 = "2c66c672ca9713374d89b55c4035adb8fc5a465038c7ea14cc427a02be99fbc6"
+EXPECTED_RUNTIME_SHA256 = "7ac453e7d60281a7e9f9a085cff1c0be9e8ffcb0cc936ed4ed870830a0213e2d"
+EXPECTED_RUNTIME = {
+    "byteorder": "little", "cpu_capability": "AVX2",
+    "default_device": "cpu", "default_dtype": "torch.float32",
+    "deterministic_algorithms": True, "device": "cpu", "machine": "x86_64",
+    "matmul_precision": "highest", "model_precision": "float64",
+    "numpy": "2.1.3", "pillow": "13.0.0",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "python": "3.13.18", "python_implementation": "CPython",
+    "torch": "2.11.0+cpu",
+    "torch_build_sha256": "4b0a06296437b8ab14fe4ddcefa886af69b057ea450f495010a5f8f5e90a087a",
+    "torch_interop_threads": 1, "torch_threads": 1,
+}
 INHERITED_SOURCE_SHA256 = (
     "36303c54bf4b34043eabc877824888a3eaa782f99029343a67dddba1e9aa2cb9"
 )
@@ -90,7 +108,7 @@ def all_runs():
         sorted(
             rows,
             key=lambda row: (
-                identity([SCHEMA, "run-order", row["run_id"]]),
+                identity([DATA_IDENTITY_SCHEMA, "run-order", row["run_id"]]),
                 row["run_id"],
             ),
         )
@@ -126,7 +144,7 @@ def model_entries():
 def owned_seed(role, *parts):
     # One declared stream per particle/role. Distinctness is checked over the
     # entire finite population; hash-derived streams do not prove PRNG iid.
-    return int(identity([SCHEMA, NAMESPACE, role, *parts])[:16], 16) % (2**63)
+    return int(identity([DATA_IDENTITY_SCHEMA, NAMESPACE, role, *parts])[:16], 16) % (2**63)
 
 
 def source_order(replicate):
@@ -135,7 +153,7 @@ def source_order(replicate):
         sorted(
             range(TRAIN_SOURCES),
             key=lambda source: (
-                identity([SCHEMA, "source-order", replicate, source]),
+                identity([DATA_IDENTITY_SCHEMA, "source-order", replicate, source]),
                 source,
             ),
         )
@@ -163,7 +181,7 @@ def training_cases(update, condition, replicate, *, qualification=False):
     subsets = sorted(
         SUBSETS,
         key=lambda mask: (
-            identity([SCHEMA, role, "mask-order", replicate, update, mask]),
+            identity([DATA_IDENTITY_SCHEMA, role, "mask-order", replicate, update, mask]),
             mask,
         ),
     )
@@ -328,9 +346,26 @@ def protocol():
     return {
         "schema": SCHEMA,
         "namespace": NAMESPACE,
+        "data_identity_schema": DATA_IDENTITY_SCHEMA,
+        "numerical_amendment": {
+            "parent_temporal_source_sha256": PARENT_TEMPORAL_SOURCE_SHA256,
+            "kernel_file_sha256": LOGMASS_KERNEL_SHA256,
+            "kernel_profile": "hepta.sampled-interval-end-reset.implicit-gradient.log-complement.research.v4",
+            "extension": "S_binary64_equals_1_and_0_lt_F_le_2_power_minus54_only",
+            "survivor_log_mass": "log1p(-exp(log(F))); complete_original_global_H_score_retained",
+            "old_accepted_arithmetic_and_forward_bridge_law_preserved": True,
+            "all_tail_stability_or_roundoff_certificate_claimed": False,
+            "source_admission": "explicit_reviewed_overlay_over_byte_pinned_parent_manifests",
+            "complete_new_24_runs_required": True,
+            "old_23_endpoints_not_admissible": True,
+            "old_failure_and_completed_population_preserved_separately": True,
+            "original_data_seeds_order_and_H1_prefix_pairing_preserved": True,
+            "formal_TEST_opened_before_amendment": False,
+        },
         "status": "new_exploratory_study_designed_after_old_DEV; not_new_confirmatory_evidence",
         "inherited_source_manifest_sha256": INHERITED_SOURCE_SHA256,
-        "old_scientific_sources_and_protocols_modified": False,
+        "sealed_parent_source_and_protocol_trees_modified": False,
+        "new_execution_source_contains_explicit_reviewed_overlay": True,
         "ancestor_manifest_sha256": ANCESTOR_MANIFEST_SHA256,
         "ancestors": [{"label": label, "file_sha256": pin} for label, pin in ANCESTORS],
         "runs": list(all_runs()),
@@ -365,6 +400,15 @@ def protocol():
             "default_dtype": "float32",
             "deterministic_algorithms": True,
             "same_exact_qualified_source_and_runtime_for_all_endpoints": True,
+            "expected_runtime": dict(EXPECTED_RUNTIME),
+            "expected_runtime_payload_sha256": EXPECTED_RUNTIME_SHA256,
+            "provider": "kaggle",
+            "same_18_field_environment_on_three_independent_hosts_allowed": True,
+            "runtime_equality_asserted_at_every_logical_task": True,
+            "Colab_or_ROG_numerical_environment_mixing_permitted": False,
+            "physical_cross_host_timing_equality_claimed": False,
+            "read_only_collection_runtime_may_differ": True,
+            "read_only_collection_cannot_execute_generator_or_optimizer": True,
         },
         "observable_profile": "hepta.four-modal-observable.lossless-apng.v3",
         "data_profile": "hepta.conditional-mechanism.integer-observable.v4",
@@ -418,6 +462,31 @@ def protocol():
             "operational_partition_may_use_qualification_timing_but_not_outcomes": True,
             "timeout_does_not_authorize_drop_repeat_resample_or_reduced_population": True,
         },
+        "operational_grouping": {
+            "provider": "kaggle",
+            "provider_job_maximum_wall_seconds": 600,
+            "provider_job_maximum_retained_artifact_bytes": 128 * 1024 * 1024,
+            "provider_job_maximum_retained_artifact_count": 32,
+            "provider_source_maximum_bytes": 2 * 1024 * 1024,
+            "independent_logical_shards_may_run_sequentially_in_one_provider_job": True,
+            "same_run_complete_predecessor_chunks_may_run_sequentially_in_one_provider_job": True,
+            "same_run_next_chunk_requires_full_completed_predecessor_admission": True,
+            "any_failed_or_partial_chunk_stops_its_run_chain": True,
+            "H1_U24_and_H1_U72_remain_independently_initialized_logical_runs": True,
+            "all_18_runtime_fields_asserted_for_each_logical_shard": True,
+            "each_logical_shard_requires_separate_identity_claim_receipt_and_archive": True,
+            "all_failed_and_partial_logical_shards_must_be_retained": True,
+            "transport_requires_official_task_owned_inputs_and_complete_byte_attestation": True,
+            "allowed_cross_job_transport": [
+                "private_input_manifest",
+                "same_account_kernel_source_prior_task_outputs",
+            ],
+            "cross_job_transport_must_pass_actual_probe_before_formal_use": True,
+            "logical_population_and_source_protocol_pins_cannot_change_with_grouping": True,
+            "no_continuation_from_failed_or_partial_prefix": True,
+            "partition_may_depend_on_qualification_timing_not_scientific_outcomes": True,
+            "provider_limits_do_not_authorize_missing_scientific_artifacts": True,
+        },
         "qualification": {
             "logical_shards": "one_component_test_shard_plus_four_original_ancestor_shards",
             "each_ancestor": "H1_and_H3_one_complete_15_mask_K4_update; checkpoints_0_1_strict_restore; each_horizon_15mask_K4_actual_evaluation",
@@ -430,6 +499,17 @@ def protocol():
             "evaluation_media_files": 1920,
             "all_five_shards_same_exact_source_and_runtime_required": True,
             "old_qualification_not_inherited": True,
+            "original_temporal_component_tests": 52,
+            "new_kernel_integration_component_tests": 4,
+            "known_failed_TRAIN_case_regression_per_ancestor": True,
+            "regression_original_train_data_read": True,
+            "regression_TEST_opened": False,
+            "regression_optimizer_updates": 0,
+            "regression_objective_particle_paths": 16,
+            "regression_trace_replay_particle_paths": 16,
+            "regression_objective_core_transitions": 48,
+            "regression_trace_replay_core_transitions": 48,
+            "regression_actual_media_files": 64,
         },
         "evaluation": {
             "role": "fresh_TEST",

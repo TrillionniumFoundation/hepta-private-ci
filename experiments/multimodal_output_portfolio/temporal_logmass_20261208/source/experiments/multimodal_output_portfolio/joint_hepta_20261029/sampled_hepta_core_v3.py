@@ -10,11 +10,15 @@ import torch
 from torch.nn import functional as F
 
 from .hepta_core import HeptaCore, STATE_FIELDS
-from .sampled_hepta_torch_v3 import sample_interval
+from .sampled_hepta_torch_logmass_v4 import (
+    PROFILE as KERNEL_PROFILE,
+    RARE_HIT_MAXIMUM,
+    sample_interval,
+)
 from .sampled_hepta_inference_v3 import sample_interval_forward
 
 
-PROFILE = "hepta.output-portfolio.sampled-interval-end-core.v3"
+PROFILE = "hepta.output-portfolio.sampled-interval-end-core.log-complement.v4"
 
 
 class SampledHeptaCore(HeptaCore):
@@ -110,6 +114,7 @@ class SampledHeptaCore(HeptaCore):
         transport_error = torch.zeros((*x.shape, 6), dtype=x.dtype)
         transport_method = torch.full_like(x, -2, dtype=torch.int64)
         diagnostic_saturated = torch.zeros_like(x, dtype=torch.bool)
+        rare_log_complement = torch.zeros_like(x, dtype=torch.bool)
         training_representation = torch.is_grad_enabled()
         if bool(active.any()):
             old, bar, mu, sig, dt, z, u = (v[active] for v in
@@ -143,6 +148,11 @@ class SampledHeptaCore(HeptaCore):
                 probability[active] = sampled.hit_probability
                 endpoint[active] = sampled.unreset_endpoint
                 transport_error[active], transport_method[active] = sampled.transport_analytic_error, sampled.transport_method
+                rare_log_complement[active] = (
+                    (sampled.survival_probability == 1)
+                    & (sampled.hit_probability > 0)
+                    & (sampled.hit_probability <= RARE_HIT_MAXIMUM)
+                )
             event[active] = hit.to(x.dtype)
         next_adaptation = adaptation
         if self.mode != "no_adaptation":
@@ -165,6 +175,8 @@ class SampledHeptaCore(HeptaCore):
             "observed_global_hit_log_mass": log_mass.detach().clone() if training_representation else None,
             "training_gradient_representation_available": training_representation,
             "diagnostic_probability_saturated": diagnostic_saturated,
+            "kernel_numerical_profile": KERNEL_PROFILE if self.mode != "ordinary" else "unchanged_ordinary_sigmoid",
+            "rare_log_complement_domain": rare_log_complement,
             "transport_analytic_error": transport_error, "transport_method": transport_method,
             "roundoff_certified": False}
         return x + layer.output(following["content"]), following, log_mass.sum(-1) if training_representation else None, trace

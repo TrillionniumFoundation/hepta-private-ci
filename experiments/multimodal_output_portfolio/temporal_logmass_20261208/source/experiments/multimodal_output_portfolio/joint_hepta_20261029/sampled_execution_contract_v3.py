@@ -25,7 +25,7 @@ from .sampled_model_v3 import PROFILE as MODEL_PROFILE, SampledJointGeneratorV3
 
 
 OBSERVER_PROFILE = "hepta.sampled.fixed-restoration-observer.v3"
-EXECUTION_PROFILE = "hepta.sampled.closed-model-execution-snapshot.v3"
+EXECUTION_PROFILE = "hepta.sampled.closed-model-execution-snapshot.log-complement.v4"
 
 
 def _source_pins(names):
@@ -317,6 +317,7 @@ def model_execution_snapshot(model):
             "torch_deterministic_algorithms": torch.are_deterministic_algorithms_enabled(),
             "source_sha256": _source_pins(("sampled_execution_contract_v3.py", "sampled_model_v3.py",
                 "sampled_hepta_core_v3.py", "sampled_hepta_torch_v3.py", "sampled_hepta_inference_v3.py",
+                "sampled_hepta_torch_logmass_v4.py",
                 "sampled_hepta_kernel_v3.py", "hepta_transport_stability_v3.py",
                 "hepta_core.py", "model.py", "model_v3.py")),
             "scope": "closed declared Python module profile; not arbitrary-process or physical-law attestation"}

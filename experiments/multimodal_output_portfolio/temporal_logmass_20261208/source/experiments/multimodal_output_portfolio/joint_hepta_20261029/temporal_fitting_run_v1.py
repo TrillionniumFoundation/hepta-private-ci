@@ -72,8 +72,9 @@ TEST_MODULES = (
     "test_temporal_fitting_v1",
     "test_temporal_fitting_analysis_v1",
     "test_temporal_fitting_registry_v1",
+    "test_temporal_logmass_v2",
 )
-EXPECTED_TESTS = 52
+EXPECTED_TESTS = 56
 EXPECTED_COMPONENT_MEDIA = 88
 SCIENCE_KEYS = ("model", "buffers", "execution", "optimizer", "history")
 
@@ -271,8 +272,13 @@ def qualify_tests(source_manifest, source_sha, inputs, protocol_path, output):
             "expected_tests": EXPECTED_TESTS,
             "inherited_tests": 37,
             "new_tests": EXPECTED_TESTS - 37,
+            "original_temporal_tests": 52,
+            "added_logmass_integration_tests": 4,
             "expected_actual_component_media_files": EXPECTED_COMPONENT_MEDIA,
-            "new_formal_TRAIN_or_TEST_consumed": False,
+            "known_failed_TRAIN_scalar_numerical_fixture_used": True,
+            "original_TRAIN_public_input_read": False,
+            "TEST_opened": False,
+            "formal_training_optimizer_updates": 0,
         },
     )
     variables = (
@@ -329,6 +335,8 @@ def qualify_tests(source_manifest, source_sha, inputs, protocol_path, output):
         and not actual.skipped,
         "inherited_tests": 37,
         "new_tests": EXPECTED_TESTS - 37,
+        "original_temporal_tests": 52,
+        "added_logmass_integration_tests": 4,
     }
     write_json(root / "TEST_RESULT.json", unit)
     media = sum(
@@ -365,7 +373,10 @@ def qualify_tests(source_manifest, source_sha, inputs, protocol_path, output):
         "component_operation_counts": counts,
         "all_files_sha256": inventory_sha,
         "plan_sha256": sha(root / "PLAN.json"),
-        "new_formal_TRAIN_or_TEST_consumed": False,
+        "known_failed_TRAIN_scalar_numerical_fixture_used": True,
+        "original_TRAIN_public_input_read": False,
+        "TEST_opened": False,
+        "formal_training_optimizer_updates": 0,
         "cpu_seconds": time.process_time() - cpu,
         "wall_seconds_before_receipt": time.perf_counter() - started,
     }
@@ -383,6 +394,7 @@ def qualify_ancestor(
     *,
     ancestor_root=None,
 ):
+    from .qualify_temporal_logmass_v2 import qualify_boundary
     started, cpu = time.perf_counter(), time.process_time()
     common = source_admission(source_manifest, source_sha, inputs, protocol_path)
     require(
@@ -404,6 +416,11 @@ def qualify_ancestor(
             "replicate": QUALIFICATION_REPLICATE,
             "training_cases_per_condition": 15,
             "evaluation_cases_per_condition": 15,
+            "original_failed_train_case_regression": True,
+            "original_train_data_read": True,
+            "TEST_opened": False,
+            "boundary_optimizer_updates": 0,
+            "boundary_actual_media_files": 16,
         },
     )
     if ancestor_root is None:
@@ -412,6 +429,20 @@ def qualify_ancestor(
     else:
         entries, _ = load_inputs(inputs)
         ancestor_directory = Path(ancestor_root)
+    boundary_model, boundary_import = load_sampled_ancestor(ancestor_directory, entries[ancestor])
+    configure(boundary_model)
+    write_json(root / "BOUNDARY_IMPORT.json", boundary_import)
+    boundary_binding = {**common, "ancestor": ancestor, "environment": environment}
+    try:
+        boundary = qualify_boundary(
+            boundary_model, ancestor, inputs, root / "known-failed-TRAIN-regression",
+            bindings=boundary_binding,
+        )
+    except BaseException as error:
+        retain_failure(root / "known-failed-TRAIN-regression", error,
+                       bindings=boundary_binding, model=boundary_model)
+        raise
+    del boundary_model
     cohorts = []
     for condition in ("H1-U24", "H3-U24"):
         target = root / condition
@@ -537,9 +568,22 @@ def qualify_ancestor(
         "ancestor_index": ancestor_index,
         "environment": environment,
         "cohorts": cohorts,
+        "boundary_regression": {
+            "directory": "known-failed-TRAIN-regression",
+            "result_sha256": sha(root / "known-failed-TRAIN-regression/BOUNDARY.json"),
+            "actual_media_files": boundary["actual_media_files"],
+            "original_failed_train_case_regression": True,
+            "original_train_data_read": True,
+            "TEST_opened": False,
+            "optimizer_updates": 0,
+        },
         "all_files_sha256": inventory_sha,
         "plan_sha256": sha(root / "PLAN.json"),
-        "new_formal_TRAIN_or_TEST_consumed": False,
+        "original_train_data_read": True,
+        "original_failed_train_case_regression": True,
+        "TEST_opened": False,
+        "formal_training_optimizer_updates": 0,
+        "separate_qualification_optimizer_updates": 2,
         "cpu_seconds": time.process_time() - cpu,
         "wall_seconds_before_receipt": time.perf_counter() - started,
     }
@@ -557,6 +601,7 @@ def collect_qualification(
     output,
 ):
     from .temporal_fitting_registry_v1 import read_checkpoint
+    from .qualify_temporal_logmass_v2 import verify_boundary
 
     common = source_admission(source_manifest, source_sha, inputs, protocol_path)
     collection = read_pinned(collection_path, collection_sha)
@@ -590,6 +635,7 @@ def collect_qualification(
     )
     environment = tests["environment"]
     actual = []
+    boundaries = []
     for index, (ref, (ancestor, _)) in enumerate(
         zip(collection["ancestors"], ANCESTORS, strict=True)
     ):
@@ -610,6 +656,18 @@ def collect_qualification(
             and len(result["cohorts"]) == 2,
             "Ancestor qualification source/runtime or population differs",
         )
+        boundary_ref = result["boundary_regression"]
+        require(boundary_ref["directory"] == "known-failed-TRAIN-regression"
+                and boundary_ref["actual_media_files"] == 16,
+                "Missing whole-model log-complement regression")
+        boundary = verify_boundary(
+            Path(ref["directory"]) / boundary_ref["directory"],
+            boundary_ref["result_sha256"], ancestor=ancestor,
+            bindings={**common, "ancestor": ancestor, "environment": environment},
+        )
+        boundaries.append({"ancestor": ancestor, **boundary_ref,
+                           "rare_log_complement_coordinates_in_trace_replay":
+                               boundary["rare_log_complement_coordinates_in_trace_replay"]})
         for row, condition, horizon in zip(
             result["cohorts"], ("H1-U24", "H3-U24"), (1, 3), strict=True
         ):
@@ -763,6 +821,12 @@ def collect_qualification(
         "component_tests": tests["tests"],
         "component_operation_counts": tests["component_operation_counts"],
         "actual_ancestors": actual,
+        "known_failed_TRAIN_regressions": boundaries,
+        "boundary_objective_particle_paths": 16,
+        "boundary_additional_trace_replay_particle_paths": 16,
+        "boundary_objective_core_transitions": 48,
+        "boundary_additional_trace_replay_core_transitions": 48,
+        "boundary_actual_media_files": 64,
         "ancestor_training_tasks": 120,
         "ancestor_training_particle_paths": 480,
         "ancestor_training_core_transitions": 960,
@@ -771,12 +835,15 @@ def collect_qualification(
         "ancestor_evaluation_core_transitions": 960,
         "ancestor_actual_media_files": 1920,
         "component_actual_media_files": EXPECTED_COMPONENT_MEDIA,
-        "total_actual_media_files": 1920 + EXPECTED_COMPONENT_MEDIA,
+        "total_actual_media_files": 1920 + EXPECTED_COMPONENT_MEDIA + 64,
         "component_API_events_not_added_to_scientific_case_denominators": True,
         "collection_file_sha256": collection_sha,
         "all_files_sha256": inventory_sha,
         "qualification_does_not_prove_fit_or_NDU_advantage": True,
-        "new_formal_TRAIN_or_TEST_consumed": False,
+        "original_train_data_read": True,
+        "original_failed_train_case_regression": True,
+        "TEST_opened": False,
+        "formal_training_optimizer_updates": 0,
     }
     write_json(root / "QUALIFIED.json", result)
     return result
@@ -793,7 +860,14 @@ def admit_qualification(path, pin, common, *, require_same_runtime):
         and result["component_tests"]["ran"] == EXPECTED_TESTS
         and result["component_tests"]["success"] is True
         and result["component_tests"]["skipped"] == 0
-        and result["total_actual_media_files"] == 2008
+        and result["total_actual_media_files"] == 2072
+        and result.get("boundary_actual_media_files") == 64
+        and result.get("original_train_data_read") is True
+        and result.get("original_failed_train_case_regression") is True
+        and result.get("TEST_opened") is False
+        and len(result.get("known_failed_TRAIN_regressions", [])) == 4
+        and [row["ancestor"] for row in result["known_failed_TRAIN_regressions"]]
+        == [name for name, _ in ANCESTORS]
         and len(result["actual_ancestors"]) == 4
         and [row["ancestor"] for row in result["actual_ancestors"]]
         == [name for name, _ in ANCESTORS]
@@ -1060,12 +1134,13 @@ def train_chunk(
     return result
 
 
-def configure_process():
+def configure_process(*, scientific=True):
     torch.set_num_threads(1)
     if torch.get_num_interop_threads() != 1:
         torch.set_num_interop_threads(1)
     torch.use_deterministic_algorithms(True)
-    validate_runtime()
+    if scientific:
+        validate_runtime()
 
 
 def main():
@@ -1107,7 +1182,7 @@ def main():
     parser.add_argument("--horizon", type=int, choices=(1, 3))
     parser.add_argument("--source-block", type=int, choices=range(4))
     args = parser.parse_args()
-    configure_process()
+    configure_process(scientific=args.mode not in {"qualification-collect", "registry", "collect"})
     common_args = (args.source_manifest, args.source_sha256, args.inputs, args.protocol)
     try:
         if args.mode == "qualification-tests":

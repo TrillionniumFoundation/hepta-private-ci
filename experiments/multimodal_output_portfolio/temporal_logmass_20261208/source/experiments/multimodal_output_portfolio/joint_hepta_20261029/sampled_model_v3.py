@@ -14,7 +14,7 @@ from .model_v3 import JointGeneratorV3, PROFILE as MEAN_STATE_PROFILE, StateV3
 from .sampled_hepta_core_v3 import PROFILE as CORE_PROFILE, SampledHeptaCore
 
 
-PROFILE = "hepta.joint-generation.sampled-control-state.v3"
+PROFILE = "hepta.joint-generation.sampled-control-state.log-complement.v4"
 
 
 @dataclass

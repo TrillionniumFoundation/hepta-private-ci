@@ -37,7 +37,7 @@ from .temporal_fitting_plan_v1 import (
 )
 
 
-SCHEMA = "hepta.temporal-complete-generator-update.v1"
+SCHEMA = "hepta.temporal-complete-generator-update.log-complement.v2"
 TEMPORAL_SUFFIXES = (
     "raw_recovery",
     "raw_regeneration",

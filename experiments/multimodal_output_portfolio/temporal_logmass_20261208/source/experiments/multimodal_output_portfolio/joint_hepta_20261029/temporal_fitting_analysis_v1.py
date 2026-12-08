@@ -28,7 +28,7 @@ from .temporal_fitting_plan_v1 import (
 )
 
 
-SCHEMA = "hepta.temporal-proper-kernel-complete-analysis.v1"
+SCHEMA = "hepta.temporal-proper-kernel-complete-analysis.log-complement.v2"
 MODEL_KEYS = (
     "model_id",
     "ancestor",
