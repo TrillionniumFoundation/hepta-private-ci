@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.media-cv-analysis-operational-formatting.v1",
+  "scientific_source_edited": false,
+  "model_requests": 0,
+  "commands": [
+    {
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/candidate-full/format-tools-v3/bin/uv",
+        "run",
+        "--frozen",
+        "--project",
+        "scripts",
+        "ruff",
+        "check",
+        "--select",
+        "F",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/media-cv-collect-helpers-format-v1/collect_analysis_v1.py",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/media-cv-collect-helpers-format-v1/freeze_test_assignment_v1.py"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/candidate-full/hepta-private-ci-d13761500aba28634238ec23fb1d62eae5cf81ec",
+      "exit_code": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/candidate-full/format-tools-v3/bin/uv",
+        "run",
+        "--frozen",
+        "--project",
+        "scripts",
+        "ruff",
+        "format",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/media-cv-collect-helpers-format-v1/collect_analysis_v1.py",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/media-cv-collect-helpers-format-v1/freeze_test_assignment_v1.py"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/candidate-full/hepta-private-ci-d13761500aba28634238ec23fb1d62eae5cf81ec",
+      "exit_code": 0,
+      "stdout": "2 files reformatted\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/candidate-full/hepta-private-ci-d13761500aba28634238ec23fb1d62eae5cf81ec/codex-rs",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "files": {
+    "collect_analysis_v1.py": {
+      "input_sha256": "086c63f24379453e85e35a1613d2345ce9c6a9660821076e4e58300c0e00acfa",
+      "formatted_sha256": "e360312de12dc28e445946a47abe479a856fb1ac88b68eb400c9d080022a3c5e",
+      "AST_unchanged": true
+    },
+    "freeze_test_assignment_v1.py": {
+      "input_sha256": "106977badb4caf275a5fda6e69316613cc94c0c641015df850f68c87834da7a0",
+      "formatted_sha256": "cbf20f00968e62db100d0ca2afa71e3c81dbbc3f67b2efd680f5fd2a454aff5f",
+      "AST_unchanged": true
+    }
+  },
+  "unrelated_repo_changes": [],
+  "status": "formatted_static_passed"
+}

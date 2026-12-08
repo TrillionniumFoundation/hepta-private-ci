@@ -1,0 +1,31 @@
+{
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-closure-20261207-65a7539481f0/observer-native-v3-venv/bin/python",
+    "args": [
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-output-portfolio-456586c72ec9/sampled-media-cv-training-v1/evaluation_guard_v2.py",
+      "--role",
+      "SELECTION",
+      "--index",
+      "5",
+      "--assignment-sha256",
+      "fbf5ae066486f84da14c8cf0c3ee0e6b83dc8f776c030b30e7443329a941d059"
+    ],
+    "idempotency_key": "456586-cv44-fbf5-SELECTION-shard05-a588-v1",
+    "timeout_seconds": 1200,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 4294967296,
+    "nice": 10
+  },
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-output-portfolio-456586c72ec9/sampled-media-cv-training-v1/evaluation_guard_v2.py\",\n      \"--role\",\n      \"SELECTION\",\n      \"--index\",\n      \"5\",\n      \"--assignment-sha256\",\n      \"fbf5ae066486f84da14c8cf0c3ee0e6b83dc8f776c030b30e7443329a941d059\"\n    ],\n    \"created_unix_ms\": 1796712273863,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-closure-20261207-65a7539481f0/observer-native-v3-venv/bin/python\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2546597c7-e37d-1adaa\",\n    \"idempotency_key\": \"456586-cv44-fbf5-SELECTION-shard05-a588-v1\",\n    \"launch_error\": \"Remote launch outcome unavailable\",\n    \"launch_state\": \"launch_unknown\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2546597c7-e37d-1adaa\",\n    \"request_digest\": \"0bb95fc2b0209ac54ae8b522c640fa8c2fb5ef0b5786aec862410dc746745800\",\n    \"request_fingerprint\": 844811694891899589,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2546597c7-e37d-1adaa\"\n  },\n  \"launch\": {\n    \"automatic_retry\": false,\n    \"job_id\": \"1a2546597c7-e37d-1adaa\",\n    \"outcome\": \"unknown\",\n    \"reconcile_via\": \"process_status\",\n    \"state\": \"launch_unknown\",\n    \"status_authoritative\": false\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

@@ -48,9 +48,60 @@ model packet export/import, and both real collectors passed. The receipt is
 SHA256 `32ddcbfdeb6d391d27eb2c7d383b86740eb08dbc3d254e02dce61bb9f089543f`.
 Its complete 162,982,760-byte archive was independently verified.
 
-The new eight-run formal study is in progress. This commit contains no accepted
-complete eight-run training result, no new complete SELECTION result, and no
-new TEST performance claim. `STATUS_AT_PUBLICATION.json` records this boundary.
+The full eight-run study is now complete: **256 optimizer updates and 1,280
+training requests**, a strictly restored **44-model registry**, **34,496 fresh
+SELECTION requests**, and **56,320 fresh TEST requests**. The original 274-request
+qualification is separate. All formal requests were retained, with no failed
+episodes discarded. The actual complete results, exact source/bootstrap
+bindings, all eight raw per-run results, and independent checks are included in
+`training/formal/` and `evaluation/`.
+
+**The strong fixed-policy performance blocker remains open.** On the new TEST,
+all eight CV endpoints have a lower dynamic service certainty equivalent than
+their own independently selected fixed schedule; six paired source confidence
+intervals are wholly negative. Media-CV minus text-RB is positive for all four
+Hepta endpoints, with small positive conditional source intervals, but the
+ordinary endpoints are mixed. CV minus anchor reverses with training replicate
+for every ancestor: replicate 2026120701 is positive and 2026120702 is negative.
+The reduction in estimator dispersion does not establish a strong-baseline
+training advantage.
+
+The following values use the **joint uniform-budget exponential moment followed
+by one logarithm**, not an arithmetic average of per-budget certainty equivalents.
+
+| Ancestor | Replicate | Dynamic CE | Selected-fixed CE | Dynamic − fixed | Paired source 95% CI |
+| --- | ---: | ---: | ---: | ---: | --- |
+| hepta-17-32 | 2026120701 | 0.786498731 | 0.790823548 | -0.004324817 | [-0.011107365, +0.002284109] |
+| hepta-17-32 | 2026120702 | 0.776680338 | 0.790974649 | -0.014294312 | [-0.021335624, -0.007041843] |
+| ordinary-17-32 | 2026120701 | 0.752300182 | 0.765650824 | -0.013350643 | [-0.019876689, -0.006785512] |
+| ordinary-17-32 | 2026120702 | 0.745106171 | 0.765722099 | -0.020615928 | [-0.031922334, -0.011855055] |
+| hepta-29-32 | 2026120701 | 0.834872840 | 0.836506620 | -0.001633780 | [-0.005586030, +0.002253975] |
+| hepta-29-32 | 2026120702 | 0.825752213 | 0.836567115 | -0.010814902 | [-0.016170154, -0.005864943] |
+| ordinary-29-32 | 2026120701 | 0.828408702 | 0.834068590 | -0.005659888 | [-0.010629418, -0.001529543] |
+| ordinary-29-32 | 2026120702 | 0.822475065 | 0.834733339 | -0.012258274 | [-0.019042306, -0.006430258] |
+
+The 2,000 paired bootstrap resamples use the fixed 16 TEST sources and fixed seed
+202612080503. These are conditional source intervals, not training-seed coverage
+or multiplicity-adjusted intervals. Every endpoint, both replicates and the
+negative results remain visible. Greedy comparisons are descriptive. The
+secondary metric is `net_with_audit_close`, with measured physical settlement;
+it also leaves all eight dynamic-minus-fixed point estimates negative.
+
+The independent SELECTION audit rebuilt all 34,496 exact cases, 2,156 candidate
+summaries and 220 budget-filtered choices without calling the scientific selector.
+The independent TEST audit read all 56,320 exact rows, rebuilt summaries with
+50-digit Decimal arithmetic, and independently reproduced the complete 2,000
+source-bootstrap contrasts. It did not import the scientific analyzer, invoke
+Torch, run a model or update parameters. Complete CSVs, including all endpoint
+and budget summaries, are retained without truncation. See
+[`evaluation/TEST/independent_review/INDEPENDENT_TEST_REVIEW.zh-CN.md`](evaluation/TEST/independent_review/INDEPENDENT_TEST_REVIEW.zh-CN.md).
+
+This evidence update does not change any sealed scientific source bytes. The
+original README is preserved in `provenance/README_AT_PUBLICATION_V1.md`.
+`STATUS_AT_PUBLICATION.json`, `BUNDLE_MANIFEST.json`, and early receipts remain
+historical records of the first commit; the current status and complete inventory
+are `STATUS_AT_EVIDENCE_UPDATE_V2.json` and `BUNDLE_MANIFEST_V2.json`.
+
 
 ## What the estimator changes
 
@@ -216,6 +267,7 @@ qualification from the same source/runtime. Its independent collector and
 exact original command are in `diagnostic/collector/` and
 `diagnostic/results/CV_ANALYSIS_COMMAND_V3.json`.
 
-`BUNDLE_MANIFEST.json` pins every delivered file except itself. Files are copied
+`BUNDLE_MANIFEST_V2.json` pins the complete updated bundle except itself. The
+original v1 manifest is retained as historical evidence. Files are copied
 byte-for-byte, including CSV line endings. No credential, signed download URL,
 external message, deployment, or main-branch merge is part of this bundle.

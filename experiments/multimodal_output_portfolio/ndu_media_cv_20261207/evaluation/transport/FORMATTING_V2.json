@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.media-cv-evaluation-guard-format.v1",
+  "commands": [
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--frozen",
+        "--project",
+        "scripts",
+        "ruff",
+        "check",
+        "--select",
+        "F",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/candidate-full/hepta-private-ci-d13761500aba28634238ec23fb1d62eae5cf81ec/experiments/multimodal_output_portfolio/ndu_media_cv_training_transport/evaluation_guard_v2.py"
+      ],
+      "exit_code": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--frozen",
+        "--project",
+        "scripts",
+        "ruff",
+        "format",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/candidate-full/hepta-private-ci-d13761500aba28634238ec23fb1d62eae5cf81ec/experiments/multimodal_output_portfolio/ndu_media_cv_training_transport/evaluation_guard_v2.py"
+      ],
+      "exit_code": 0,
+      "stdout": "1 file reformatted\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "source_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/candidate-full/hepta-private-ci-d13761500aba28634238ec23fb1d62eae5cf81ec/experiments/multimodal_output_portfolio/ndu_media_cv_training_transport/evaluation_guard_v2.py",
+  "input_sha256": "4685d5b84a99bde89b846297af3f1fc8836be22ec06f08fed6f19ce0d4cc945e",
+  "output_sha256": "a588ba8f0e1a9b59d74a5122b82d1c371a310fb3f57875d70ca8e9f66036f386",
+  "AST_equal_same_interpreter": true,
+  "unrelated_files_changed": false,
+  "scientific_requests": 0,
+  "tests_executed": 0
+}

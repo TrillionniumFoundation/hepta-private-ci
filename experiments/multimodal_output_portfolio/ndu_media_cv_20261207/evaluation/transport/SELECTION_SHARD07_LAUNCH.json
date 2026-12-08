@@ -1,0 +1,31 @@
+{
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-closure-20261207-65a7539481f0/observer-native-v3-venv/bin/python",
+    "args": [
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-output-portfolio-456586c72ec9/sampled-media-cv-training-v1/evaluation_guard_v2.py",
+      "--role",
+      "SELECTION",
+      "--index",
+      "7",
+      "--assignment-sha256",
+      "fbf5ae066486f84da14c8cf0c3ee0e6b83dc8f776c030b30e7443329a941d059"
+    ],
+    "idempotency_key": "456586-cv44-fbf5-SELECTION-shard07-a588-v1",
+    "timeout_seconds": 1200,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 4294967296,
+    "nice": 10
+  },
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-output-portfolio-456586c72ec9/sampled-media-cv-training-v1/evaluation_guard_v2.py\",\n      \"--role\",\n      \"SELECTION\",\n      \"--index\",\n      \"7\",\n      \"--assignment-sha256\",\n      \"fbf5ae066486f84da14c8cf0c3ee0e6b83dc8f776c030b30e7443329a941d059\"\n    ],\n    \"created_unix_ms\": 1796712314730,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-closure-20261207-65a7539481f0/observer-native-v3-venv/bin/python\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a25466376a-e37d-1adb8\",\n    \"idempotency_key\": \"456586-cv44-fbf5-SELECTION-shard07-a588-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25466376a-e37d-1adb8\",\n    \"request_digest\": \"f29ee52da7b50de6f88741c11ff77fbc09610902a64e6a0893aa24b2a98c6ee4\",\n    \"request_fingerprint\": 17482662787748793830,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a25466376a-e37d-1adb8\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a25466376a-e37d-1adb8\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "assigned_run_ids": [
+    "hepta-17-32--r2026120701--joint_media_cv_anchor"
+  ],
+  "complete_formal_training_population": false,
+  "completed_runs": 1,
+  "new_selection_TEST_completed": false,
+  "prior_cv_analysis_sha256": "37ca117114a7be04fc648554fb7b65f1829a2baf0a834c78657e785948ad2a5c",
+  "protocol_sha256": "5aa0b2973f22db715c646c8c86bd1017fa6c8ff6f9d8fc4e34a12d32bb8914e4",
+  "qualification_checks": null,
+  "role": "TRAIN",
+  "runs": [
+    {
+      "ancestor": "hepta-17-32",
+      "arm": "joint_media_cv_anchor",
+      "attempted_requests": 160,
+      "completed_updates": 32,
+      "final_checkpoint": {
+        "binding": {
+          "ancestor_file_sha256": "61e71dc1f4923a6a8941592a769b857bbd2396d607c19e2f006fe3af4ea4076c",
+          "original_registry_sha256": "44c95abc1533f09d4edf01b315823af08116c5195531078887b0e9c8ff024799",
+          "prior_cv_analysis_sha256": "37ca117114a7be04fc648554fb7b65f1829a2baf0a834c78657e785948ad2a5c",
+          "protocol_sha256": "5aa0b2973f22db715c646c8c86bd1017fa6c8ff6f9d8fc4e34a12d32bb8914e4",
+          "qualification": false,
+          "run_id": "hepta-17-32--r2026120701--joint_media_cv_anchor",
+          "runtime": {
+            "default_dtype": "torch.float32",
+            "deterministic_algorithms": false,
+            "device": "cpu",
+            "dtype": "float64",
+            "interop_threads": 32,
+            "numpy": "2.2.6",
+            "python": "3.12.3",
+            "threads": 1,
+            "torch": "2.10.0+cpu"
+          },
+          "schema": "hepta.sampled-service-media-cv-training-worker.v5",
+          "source_sha256": "d78d883473beba7f40c20aaf62cef3aadf545094df0f68c4d4344a3a9cac4f09"
+        },
+        "completed_updates": 32,
+        "exported": true,
+        "history": {
+          "completed_episodes": 160,
+          "completed_updates": 32,
+          "mean": -0.39889241609760606,
+          "residual_sum": -63.82278657561697,
+          "schema": "hepta.v3.completed-residual-history",
+          "strength": 1.0
+        },
+        "model_sha256": "4a103ffb722392d0610afd5540ee23e9b37ca83a946caea8f68583e46a6fb43e",
+        "optimizer_sha256": "8d9b1ecb98550e8ac8029fd3b3e434d2e548ce16e08c3b9deb3c9858721a2757",
+        "path": "CHECKPOINT-0032.pt",
+        "sha256": "b8670eb08951942e91b7ee9953139f178e560a910a733eee5f62f51ae3ac505e"
+      },
+      "frozen_critics_unchanged": true,
+      "planned_requests": 160,
+      "replicate": 2026120701,
+      "returned_requests": 160,
+      "status": "complete"
+    }
+  ],
+  "runtime": {
+    "default_dtype": "torch.float32",
+    "deterministic_algorithms": false,
+    "device": "cpu",
+    "dtype": "float64",
+    "interop_threads": 32,
+    "numpy": "2.2.6",
+    "python": "3.12.3",
+    "threads": 1,
+    "torch": "2.10.0+cpu"
+  },
+  "schema": "hepta.sampled-service-media-cv-training-worker.v5",
+  "source_sha256": "d78d883473beba7f40c20aaf62cef3aadf545094df0f68c4d4344a3a9cac4f09",
+  "status": "complete_assigned_shard"
+}

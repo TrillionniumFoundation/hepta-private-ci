@@ -1,0 +1,960 @@
+{
+  "assigned_run_ids": [
+    "hepta-29-32--r2026120701--joint_media_cv_anchor"
+  ],
+  "full_population_run_count": 8,
+  "prior_cv_analysis_sha256": "37ca117114a7be04fc648554fb7b65f1829a2baf0a834c78657e785948ad2a5c",
+  "prior_cv_qualification_sha256": "5745ba9d7bc587ca1260f0e8a6357cf7cb0df592fabde78f89bc09c8fb852335",
+  "protocol": {
+    "None_gradients": "preserve None and Adam skip; never synthesize numeric zero",
+    "TEST": {
+      "aggregation": "uniform population exponential moment then one log; never average budget CE",
+      "bootstrap": {
+        "multiplicity_corrected": false,
+        "nominal_percentile_95": true,
+        "paired_across_all_comparisons": true,
+        "replicates": 2000,
+        "seed": 202612080503,
+        "training_seed_uncertainty_covered": false,
+        "unit": "complete_source_cluster_retaining_draws_budgets_models_policies"
+      },
+      "budgets": [
+        65,
+        90,
+        115,
+        140,
+        190
+      ],
+      "draw_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "policies": [
+        "dynamic",
+        "greedy",
+        "train_selected_fixed",
+        "stop0"
+      ],
+      "primary_metric": "service_only_return",
+      "requests": 56320,
+      "secondary_metric": "net_with_audit_close",
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "TRAIN_pairing": "exact original source_id/budget/position/data_namespace/owned_runtime_seed for each ancestor/replicate/update; new study/run/case IDs",
+    "ancestor_manifest_sha256": "8c9886d38db879fe86a6904e1c19ba19f5ed604d5db89231ef9adf4d5277c9e0",
+    "ancestors": [
+      {
+        "file_sha256": "61e71dc1f4923a6a8941592a769b857bbd2396d607c19e2f006fe3af4ea4076c",
+        "label": "hepta-17-32"
+      },
+      {
+        "file_sha256": "7be4502a00063321358734340b85fafd87ca2e13df2eaba5341e362f0c2ab98f",
+        "label": "ordinary-17-32"
+      },
+      {
+        "file_sha256": "9cb8143bce026ef0fc56cd7d5b2a1c1ab2591bf132de5aa12cf37622f885af78",
+        "label": "hepta-29-32"
+      },
+      {
+        "file_sha256": "338c09aab1fa35370936aac53c93868ae86f6c8d0d69e3fe23d666ff89a522ac",
+        "label": "ordinary-29-32"
+      }
+    ],
+    "anchor_weight_both_groups": 0.05,
+    "arm": "joint_media_cv_anchor",
+    "auto_promotion": false,
+    "automatic_resume": false,
+    "baseline": "same HistoricalResidualBaseline strength=1; completed own prior canonical text-RB risks only; commit after complete update",
+    "batch_size": 5,
+    "budgets": [
+      65,
+      90,
+      115,
+      140,
+      190
+    ],
+    "checkpoint_updates": [
+      0,
+      8,
+      16,
+      24,
+      32
+    ],
+    "complete_posthoc_CV_acceptance_sha256": "37ca117114a7be04fc648554fb7b65f1829a2baf0a834c78657e785948ad2a5c",
+    "compute": "prefer qualified matching-runtime Colab/Kaggle; at most eight single-CPU scientific slots; runtime owner alone dispatches",
+    "critic_frozen": true,
+    "data_namespaces": {
+      "QUALIFICATION": "ndu-media-cv-training-20261208-456586-v1/qualification",
+      "SELECTION": "ndu-media-cv-training-20261208-456586-v1/selection",
+      "TEST": "ndu-media-cv-training-20261208-456586-v1/test",
+      "TRAIN": "closure-v3-sampled-training-20261207-train"
+    },
+    "emission_sigma_fixed": 0.035,
+    "evaluation_failure_rule": "retain every finite returned failure; missing/nonfinite/duplicate cells block complete analysis; never replace seeds or report successful subsets as full",
+    "evaluation_models": 44,
+    "execution_runtime": "same original registry base runtime and prior CV full replay runtime; new source independently qualified; no silent interop/default_dtype changes",
+    "failure_rule": "returned_episode_failure_finishes_all_5_requests_then_rejects_update; uncaught_preflight_IO_exception_retains_attempts_and_missing_plan_without_replacement; stop_affected_run; never_publish_partial_as_32_step_endpoint",
+    "formal_generation_requests": 92096,
+    "full_physical_net_metric_reported_separately": true,
+    "gamma": 2.0,
+    "generator_action_state_derivative_retained": true,
+    "greedy_comparisons": "descriptive complete policy values; not an added primary interval",
+    "horizon": 3,
+    "inherited_declared_files_unchanged": 101,
+    "inherited_media_cv_source_sha256": "fffcae7b6ed47631e2c434e3da9b55069cc522b5592cc15d6706a8951b49f78d",
+    "initial_sampled_model_sha256": {
+      "hepta-17-32": "c6bdc0649541a2062f41470b7dc2501015db09d9390ebd3faf223fd96fd88966",
+      "hepta-29-32": "26aa7c3ca709a6bebc05c46c34d2707260b19becb4313336e1916d4a287498aa",
+      "ordinary-17-32": "2b37b628b6bf9babc57ce66b800160b388ca35b5e76d40eea54b9137166c1dd2",
+      "ordinary-29-32": "c9142d35076848a7f9bc08960175bc950f034246d3a180844469557950346110"
+    },
+    "initialization": "same four sampled imports and head seed 0 as original 32 runs; not old final checkpoints",
+    "matched_comparison_population": "all four ancestors times both original training replicates; report all 24 separately",
+    "media_cv_coefficient": 1.0,
+    "model_population": [
+      {
+        "ancestor": "hepta-17-32",
+        "arm": null,
+        "kind": "initial",
+        "model_id": "hepta-17-32--initial",
+        "replicate": null
+      },
+      {
+        "ancestor": "ordinary-17-32",
+        "arm": null,
+        "kind": "initial",
+        "model_id": "ordinary-17-32--initial",
+        "replicate": null
+      },
+      {
+        "ancestor": "hepta-29-32",
+        "arm": null,
+        "kind": "initial",
+        "model_id": "hepta-29-32--initial",
+        "replicate": null
+      },
+      {
+        "ancestor": "ordinary-29-32",
+        "arm": null,
+        "kind": "initial",
+        "model_id": "ordinary-29-32--initial",
+        "replicate": null
+      },
+      {
+        "ancestor": "hepta-17-32",
+        "arm": "joint_text_rb_anchor",
+        "kind": "trained",
+        "model_id": "hepta-17-32--r2026120702--joint_text_rb_anchor",
+        "replicate": 2026120702
+      },
+      {
+        "ancestor": "hepta-29-32",
+        "arm": "joint_text_rb_anchor",
+        "kind": "trained",
+        "model_id": "hepta-29-32--r2026120702--joint_text_rb_anchor",
+        "replicate": 2026120702
+      },
+      {
+        "ancestor": "hepta-17-32",
+        "arm": "joint_score_anchor",
+        "kind": "trained",
+        "model_id": "hepta-17-32--r2026120702--joint_score_anchor",
+        "replicate": 2026120702
+      },
+      {
+        "ancestor": "ordinary-29-32",
+        "arm": "joint_score_anchor",
+        "kind": "trained",
+        "model_id": "ordinary-29-32--r2026120702--joint_score_anchor",
+        "replicate": 2026120702
+      },
+      {
+        "ancestor": "hepta-29-32",
+        "arm": "joint_text_rb_anchor",
+        "kind": "trained",
+        "model_id": "hepta-29-32--r2026120701--joint_text_rb_anchor",
+        "replicate": 2026120701
+      },
+      {
+        "ancestor": "hepta-17-32",
+        "arm": "joint_score_anchor",
+        "kind": "trained",
+        "model_id": "hepta-17-32--r2026120701--joint_score_anchor",
+        "replicate": 2026120701
+      },
+      {
+        "ancestor": "hepta-29-32",
+        "arm": "actor_risk_text_rb_anchor",
+        "kind": "trained",
+        "model_id": "hepta-29-32--r2026120701--actor_risk_text_rb_anchor",
+        "replicate": 2026120701
+      },
+      {
+        "ancestor": "ordinary-17-32",
+        "arm": "actor_risk_text_rb_anchor",
+        "kind": "trained",
+        "model_id": "ordinary-17-32--r2026120701--actor_risk_text_rb_anchor",
+        "replicate": 2026120701
+      },
+      {
+        "ancestor": "ordinary-29-32",
+        "arm": "anchor_only",
+        "kind": "trained",
+        "model_id": "ordinary-29-32--r2026120701--anchor_only",
+        "replicate": 2026120701
+      },
+      {
+        "ancestor": "ordinary-29-32",
+        "arm": "joint_text_rb_anchor",
+        "kind": "trained",
+        "model_id": "ordinary-29-32--r2026120702--joint_text_rb_anchor",
+        "replicate": 2026120702
+      },
+      {
+        "ancestor": "hepta-17-32",
+        "arm": "joint_text_rb_anchor",
+        "kind": "trained",
+        "model_id": "hepta-17-32--r2026120701--joint_text_rb_anchor",
+        "replicate": 2026120701
+      },
+      {
+        "ancestor": "hepta-29-32",
+        "arm": "actor_risk_text_rb_anchor",
+        "kind": "trained",
+        "model_id": "hepta-29-32--r2026120702--actor_risk_text_rb_anchor",
+        "replicate": 2026120702
+      },
+      {
+        "ancestor": "ordinary-29-32",
+        "arm": "actor_risk_text_rb_anchor",
+        "kind": "trained",
+        "model_id": "ordinary-29-32--r2026120701--actor_risk_text_rb_anchor",
+        "replicate": 2026120701
+      },
+      {
+        "ancestor": "ordinary-17-32",
+        "arm": "anchor_only",
+        "kind": "trained",
+        "model_id": "ordinary-17-32--r2026120701--anchor_only",
+        "replicate": 2026120701
+      },
+      {
+        "ancestor": "hepta-29-32",
+        "arm": "anchor_only",
+        "kind": "trained",
+        "model_id": "hepta-29-32--r2026120702--anchor_only",
+        "replicate": 2026120702
+      },
+      {
+        "ancestor": "ordinary-29-32",
+        "arm": "joint_score_anchor",
+        "kind": "trained",
+        "model_id": "ordinary-29-32--r2026120701--joint_score_anchor",
+        "replicate": 2026120701
+      },
+      {
+        "ancestor": "hepta-29-32",
+        "arm": "joint_score_anchor",
+        "kind": "trained",
+        "model_id": "hepta-29-32--r2026120702--joint_score_anchor",
+        "replicate": 2026120702
+      },
+      {
+        "ancestor": "hepta-17-32",
+        "arm": "actor_risk_text_rb_anchor",
+        "kind": "trained",
+        "model_id": "hepta-17-32--r2026120702--actor_risk_text_rb_anchor",
+        "replicate": 2026120702
+      },
+      {
+        "ancestor": "ordinary-29-32",
+        "arm": "anchor_only",
+        "kind": "trained",
+        "model_id": "ordinary-29-32--r2026120702--anchor_only",
+        "replicate": 2026120702
+      },
+      {
+        "ancestor": "ordinary-17-32",
+        "arm": "actor_risk_text_rb_anchor",
+        "kind": "trained",
+        "model_id": "ordinary-17-32--r2026120702--actor_risk_text_rb_anchor",
+        "replicate": 2026120702
+      },
+      {
+        "ancestor": "hepta-17-32",
+        "arm": "actor_risk_text_rb_anchor",
+        "kind": "trained",
+        "model_id": "hepta-17-32--r2026120701--actor_risk_text_rb_anchor",
+        "replicate": 2026120701
+      },
+      {
+        "ancestor": "hepta-29-32",
+        "arm": "joint_score_anchor",
+        "kind": "trained",
+        "model_id": "hepta-29-32--r2026120701--joint_score_anchor",
+        "replicate": 2026120701
+      },
+      {
+        "ancestor": "ordinary-29-32",
+        "arm": "actor_risk_text_rb_anchor",
+        "kind": "trained",
+        "model_id": "ordinary-29-32--r2026120702--actor_risk_text_rb_anchor",
+        "replicate": 2026120702
+      },
+      {
+        "ancestor": "hepta-17-32",
+        "arm": "anchor_only",
+        "kind": "trained",
+        "model_id": "hepta-17-32--r2026120702--anchor_only",
+        "replicate": 2026120702
+      },
+      {
+        "ancestor": "ordinary-17-32",
+        "arm": "joint_text_rb_anchor",
+        "kind": "trained",
+        "model_id": "ordinary-17-32--r2026120702--joint_text_rb_anchor",
+        "replicate": 2026120702
+      },
+      {
+        "ancestor": "hepta-29-32",
+        "arm": "anchor_only",
+        "kind": "trained",
+        "model_id": "hepta-29-32--r2026120701--anchor_only",
+        "replicate": 2026120701
+      },
+      {
+        "ancestor": "ordinary-17-32",
+        "arm": "joint_text_rb_anchor",
+        "kind": "trained",
+        "model_id": "ordinary-17-32--r2026120701--joint_text_rb_anchor",
+        "replicate": 2026120701
+      },
+      {
+        "ancestor": "ordinary-17-32",
+        "arm": "anchor_only",
+        "kind": "trained",
+        "model_id": "ordinary-17-32--r2026120702--anchor_only",
+        "replicate": 2026120702
+      },
+      {
+        "ancestor": "hepta-17-32",
+        "arm": "anchor_only",
+        "kind": "trained",
+        "model_id": "hepta-17-32--r2026120701--anchor_only",
+        "replicate": 2026120701
+      },
+      {
+        "ancestor": "ordinary-17-32",
+        "arm": "joint_score_anchor",
+        "kind": "trained",
+        "model_id": "ordinary-17-32--r2026120701--joint_score_anchor",
+        "replicate": 2026120701
+      },
+      {
+        "ancestor": "ordinary-29-32",
+        "arm": "joint_text_rb_anchor",
+        "kind": "trained",
+        "model_id": "ordinary-29-32--r2026120701--joint_text_rb_anchor",
+        "replicate": 2026120701
+      },
+      {
+        "ancestor": "ordinary-17-32",
+        "arm": "joint_score_anchor",
+        "kind": "trained",
+        "model_id": "ordinary-17-32--r2026120702--joint_score_anchor",
+        "replicate": 2026120702
+      },
+      {
+        "ancestor": "ordinary-17-32",
+        "arm": "joint_media_cv_anchor",
+        "kind": "media_cv_trained",
+        "model_id": "ordinary-17-32--r2026120702--joint_media_cv_anchor",
+        "replicate": 2026120702
+      },
+      {
+        "ancestor": "hepta-29-32",
+        "arm": "joint_media_cv_anchor",
+        "kind": "media_cv_trained",
+        "model_id": "hepta-29-32--r2026120702--joint_media_cv_anchor",
+        "replicate": 2026120702
+      },
+      {
+        "ancestor": "ordinary-29-32",
+        "arm": "joint_media_cv_anchor",
+        "kind": "media_cv_trained",
+        "model_id": "ordinary-29-32--r2026120701--joint_media_cv_anchor",
+        "replicate": 2026120701
+      },
+      {
+        "ancestor": "hepta-29-32",
+        "arm": "joint_media_cv_anchor",
+        "kind": "media_cv_trained",
+        "model_id": "hepta-29-32--r2026120701--joint_media_cv_anchor",
+        "replicate": 2026120701
+      },
+      {
+        "ancestor": "ordinary-17-32",
+        "arm": "joint_media_cv_anchor",
+        "kind": "media_cv_trained",
+        "model_id": "ordinary-17-32--r2026120701--joint_media_cv_anchor",
+        "replicate": 2026120701
+      },
+      {
+        "ancestor": "hepta-17-32",
+        "arm": "joint_media_cv_anchor",
+        "kind": "media_cv_trained",
+        "model_id": "hepta-17-32--r2026120702--joint_media_cv_anchor",
+        "replicate": 2026120702
+      },
+      {
+        "ancestor": "ordinary-29-32",
+        "arm": "joint_media_cv_anchor",
+        "kind": "media_cv_trained",
+        "model_id": "ordinary-29-32--r2026120702--joint_media_cv_anchor",
+        "replicate": 2026120702
+      },
+      {
+        "ancestor": "hepta-17-32",
+        "arm": "joint_media_cv_anchor",
+        "kind": "media_cv_trained",
+        "model_id": "hepta-17-32--r2026120701--joint_media_cv_anchor",
+        "replicate": 2026120701
+      }
+    ],
+    "namespace": "ndu-media-cv-training-20261208-456586-v1",
+    "new_formal_gradient_diagnostic_requests": 0,
+    "objective": "E[(exp(-2*actual_service_return)-1)/2] + 0.05*E[complete_pre_emission_anchor]",
+    "old_32_arm_study_modified": false,
+    "old_DEV_is_independent_confirmation": false,
+    "old_TRAIN_reuse_is_declared": true,
+    "old_training_protocol_sha256": "511b5c1976fa0bd0eb1a992d970176028b39db74a79b9f3ef11d740c28eceefd",
+    "optimizer": {
+      "actor_lr": 0.001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "combined_global_clip": false,
+      "critic_training": false,
+      "epsilon": 1e-08,
+      "generator_lr": 1e-05,
+      "gradient_clip_l2_each_group": 5.0,
+      "name": "Adam",
+      "risk_clipping_is_an_update_rule_not_unbiased_gradient": true,
+      "weight_decay": 0.0
+    },
+    "optimizer_updates": 256,
+    "original_36_model_registry_sha256": "44c95abc1533f09d4edf01b315823af08116c5195531078887b0e9c8ff024799",
+    "policy_comparisons": "each of all 44 models dynamic minus own new selected_fixed and STOP0; CV subset marked, no best seed selection",
+    "primary_matched_comparisons": [
+      "joint_media_cv_anchor_minus_joint_text_rb_anchor",
+      "joint_media_cv_anchor_minus_joint_score_anchor",
+      "joint_media_cv_anchor_minus_anchor_only"
+    ],
+    "prior_CV_qualification_sha256": "5745ba9d7bc587ca1260f0e8a6357cf7cb0df592fabde78f89bc09c8fb852335",
+    "proxy_replaces_delivered_objective": false,
+    "qualification": {
+      "TEST_dispatch_requests": 32,
+      "checks": [
+        "all_four_ancestor_updates",
+        "same_scalar_full_and_block_gradients",
+        "generator_from_live_actor_state",
+        "strict_model_Adam_history_roundtrip",
+        "frozen_critics_and_None_semantics",
+        "full_actual_fixed_and_TEST_collectors",
+        "packet_restore"
+      ],
+      "fixed_selection_requests": 196,
+      "inherited_media_cv_test_actual_requests": 6,
+      "inherited_media_cv_tests": 5,
+      "separate_namespaces_and_never_formal": true,
+      "total_actual_requests": 274,
+      "training_requests": 40,
+      "training_runs": 4,
+      "updates_per_run": 2
+    },
+    "replicate_seeds": [
+      2026120701,
+      2026120702
+    ],
+    "runs": [
+      {
+        "ancestor": "ordinary-17-32",
+        "arm": "joint_media_cv_anchor",
+        "replicate": 2026120702,
+        "run_id": "ordinary-17-32--r2026120702--joint_media_cv_anchor",
+        "training_case_sha256": "8a889c05fff03bf118672c651879ff89c47d6639c2762c892e0a01402fc5d88c"
+      },
+      {
+        "ancestor": "hepta-29-32",
+        "arm": "joint_media_cv_anchor",
+        "replicate": 2026120702,
+        "run_id": "hepta-29-32--r2026120702--joint_media_cv_anchor",
+        "training_case_sha256": "863a81618fee00556bf26eaff9243f44df9fab0c4fb924a992f1be3dc23434b0"
+      },
+      {
+        "ancestor": "ordinary-29-32",
+        "arm": "joint_media_cv_anchor",
+        "replicate": 2026120701,
+        "run_id": "ordinary-29-32--r2026120701--joint_media_cv_anchor",
+        "training_case_sha256": "f95086470d2527f7c85917446d655370d31601ed52cf66047c38916c20346e67"
+      },
+      {
+        "ancestor": "hepta-29-32",
+        "arm": "joint_media_cv_anchor",
+        "replicate": 2026120701,
+        "run_id": "hepta-29-32--r2026120701--joint_media_cv_anchor",
+        "training_case_sha256": "9b3f708076b6e0497ad44a84b44f9e0f69c3adb1abf4700cd7ea1865ba1ca3fb"
+      },
+      {
+        "ancestor": "ordinary-17-32",
+        "arm": "joint_media_cv_anchor",
+        "replicate": 2026120701,
+        "run_id": "ordinary-17-32--r2026120701--joint_media_cv_anchor",
+        "training_case_sha256": "23809d53e3af91fb1e88e4a2b0c951ad0ad1c889b56cfb763180f5dd67878a8c"
+      },
+      {
+        "ancestor": "hepta-17-32",
+        "arm": "joint_media_cv_anchor",
+        "replicate": 2026120702,
+        "run_id": "hepta-17-32--r2026120702--joint_media_cv_anchor",
+        "training_case_sha256": "60fd6f123c5f3e297ecd912c7df6bc1b13ebd0abcc9c9011c6b11ef31a436ae2"
+      },
+      {
+        "ancestor": "ordinary-29-32",
+        "arm": "joint_media_cv_anchor",
+        "replicate": 2026120702,
+        "run_id": "ordinary-29-32--r2026120702--joint_media_cv_anchor",
+        "training_case_sha256": "f0c2b5b7cfcc0a6311400e84a0e247e88dabd9feefad2d10f408944e1c8b5539"
+      },
+      {
+        "ancestor": "hepta-17-32",
+        "arm": "joint_media_cv_anchor",
+        "replicate": 2026120701,
+        "run_id": "hepta-17-32--r2026120701--joint_media_cv_anchor",
+        "training_case_sha256": "fafb0cefe6b25c06d89c66a2535baa0c609d2d07c8f47cd2ba991a4e524adbe7"
+      }
+    ],
+    "schema": "hepta.sampled-service-media-cv-training.plan.v5",
+    "scope": "synthetic four-output mechanism task; no natural-semantic, foundation-model, finite-precision exact-gradient, physical-cost-gradient or global-optimality claim",
+    "static_selection": {
+      "actual_execution_budget": 190,
+      "budget_interpretation": "budget_filtered_fixed_path_counterfactual_selection; TEST_runs_actual_each_budget",
+      "candidates": [
+        {
+          "required_credits": 65,
+          "schedule": []
+        },
+        {
+          "required_credits": 90,
+          "schedule": [
+            "audio"
+          ]
+        },
+        {
+          "required_credits": 90,
+          "schedule": [
+            "image"
+          ]
+        },
+        {
+          "required_credits": 105,
+          "schedule": [
+            "shared"
+          ]
+        },
+        {
+          "required_credits": 90,
+          "schedule": [
+            "text"
+          ]
+        },
+        {
+          "required_credits": 95,
+          "schedule": [
+            "verify"
+          ]
+        },
+        {
+          "required_credits": 90,
+          "schedule": [
+            "video"
+          ]
+        },
+        {
+          "required_credits": 115,
+          "schedule": [
+            "audio",
+            "audio"
+          ]
+        },
+        {
+          "required_credits": 115,
+          "schedule": [
+            "audio",
+            "image"
+          ]
+        },
+        {
+          "required_credits": 130,
+          "schedule": [
+            "audio",
+            "shared"
+          ]
+        },
+        {
+          "required_credits": 115,
+          "schedule": [
+            "audio",
+            "text"
+          ]
+        },
+        {
+          "required_credits": 120,
+          "schedule": [
+            "audio",
+            "verify"
+          ]
+        },
+        {
+          "required_credits": 115,
+          "schedule": [
+            "audio",
+            "video"
+          ]
+        },
+        {
+          "required_credits": 115,
+          "schedule": [
+            "image",
+            "audio"
+          ]
+        },
+        {
+          "required_credits": 115,
+          "schedule": [
+            "image",
+            "image"
+          ]
+        },
+        {
+          "required_credits": 130,
+          "schedule": [
+            "image",
+            "shared"
+          ]
+        },
+        {
+          "required_credits": 115,
+          "schedule": [
+            "image",
+            "text"
+          ]
+        },
+        {
+          "required_credits": 120,
+          "schedule": [
+            "image",
+            "verify"
+          ]
+        },
+        {
+          "required_credits": 115,
+          "schedule": [
+            "image",
+            "video"
+          ]
+        },
+        {
+          "required_credits": 130,
+          "schedule": [
+            "shared",
+            "audio"
+          ]
+        },
+        {
+          "required_credits": 130,
+          "schedule": [
+            "shared",
+            "image"
+          ]
+        },
+        {
+          "required_credits": 145,
+          "schedule": [
+            "shared",
+            "shared"
+          ]
+        },
+        {
+          "required_credits": 130,
+          "schedule": [
+            "shared",
+            "text"
+          ]
+        },
+        {
+          "required_credits": 135,
+          "schedule": [
+            "shared",
+            "verify"
+          ]
+        },
+        {
+          "required_credits": 130,
+          "schedule": [
+            "shared",
+            "video"
+          ]
+        },
+        {
+          "required_credits": 115,
+          "schedule": [
+            "text",
+            "audio"
+          ]
+        },
+        {
+          "required_credits": 115,
+          "schedule": [
+            "text",
+            "image"
+          ]
+        },
+        {
+          "required_credits": 130,
+          "schedule": [
+            "text",
+            "shared"
+          ]
+        },
+        {
+          "required_credits": 115,
+          "schedule": [
+            "text",
+            "text"
+          ]
+        },
+        {
+          "required_credits": 120,
+          "schedule": [
+            "text",
+            "verify"
+          ]
+        },
+        {
+          "required_credits": 115,
+          "schedule": [
+            "text",
+            "video"
+          ]
+        },
+        {
+          "required_credits": 120,
+          "schedule": [
+            "verify",
+            "audio"
+          ]
+        },
+        {
+          "required_credits": 120,
+          "schedule": [
+            "verify",
+            "image"
+          ]
+        },
+        {
+          "required_credits": 135,
+          "schedule": [
+            "verify",
+            "shared"
+          ]
+        },
+        {
+          "required_credits": 120,
+          "schedule": [
+            "verify",
+            "text"
+          ]
+        },
+        {
+          "required_credits": 120,
+          "schedule": [
+            "verify",
+            "video"
+          ]
+        },
+        {
+          "required_credits": 115,
+          "schedule": [
+            "video",
+            "audio"
+          ]
+        },
+        {
+          "required_credits": 115,
+          "schedule": [
+            "video",
+            "image"
+          ]
+        },
+        {
+          "required_credits": 130,
+          "schedule": [
+            "video",
+            "shared"
+          ]
+        },
+        {
+          "required_credits": 115,
+          "schedule": [
+            "video",
+            "text"
+          ]
+        },
+        {
+          "required_credits": 120,
+          "schedule": [
+            "video",
+            "verify"
+          ]
+        },
+        {
+          "required_credits": 115,
+          "schedule": [
+            "video",
+            "video"
+          ]
+        },
+        {
+          "required_credits": 140,
+          "schedule": [
+            "audio",
+            "audio",
+            "audio"
+          ]
+        },
+        {
+          "required_credits": 140,
+          "schedule": [
+            "image",
+            "image",
+            "image"
+          ]
+        },
+        {
+          "required_credits": 155,
+          "schedule": [
+            "shared",
+            "image",
+            "audio"
+          ]
+        },
+        {
+          "required_credits": 185,
+          "schedule": [
+            "shared",
+            "shared",
+            "shared"
+          ]
+        },
+        {
+          "required_credits": 140,
+          "schedule": [
+            "text",
+            "text",
+            "text"
+          ]
+        },
+        {
+          "required_credits": 140,
+          "schedule": [
+            "text",
+            "video",
+            "audio"
+          ]
+        },
+        {
+          "required_credits": 140,
+          "schedule": [
+            "video",
+            "video",
+            "video"
+          ]
+        }
+      ],
+      "candidates_per_budget": {
+        "115": 23,
+        "140": 46,
+        "190": 49,
+        "65": 1,
+        "90": 5
+      },
+      "data_role": "NEW_SELECTION_only",
+      "draw_ids": [
+        0,
+        1
+      ],
+      "old_DEV_used": false,
+      "old_selection_reused": false,
+      "requests": 34496,
+      "same_selected_schedule_for_service_and_actual_full_net_reporting": true,
+      "selected_schedules_per_model_budget": 1,
+      "selector": "minimum_sample_service_exponential_moment; ties_by_listed_candidate_order",
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "status": "new_pre_outcome_training_and_TEST_design_after_observed_old_DEV_and_CV_diagnostic",
+    "surrogate": "unchanged fffcae sampled_service_cv_loss with full prefix scores and full anchor LR correction",
+    "threshold_or_endpoint_selection_from_TEST": false,
+    "training_requests": 1280,
+    "updates": 32
+  },
+  "protocol_sha256": "5aa0b2973f22db715c646c8c86bd1017fa6c8ff6f9d8fc4e34a12d32bb8914e4",
+  "qualification_sha256": "32ddcbfdeb6d391d27eb2c7d383b86740eb08dbc3d254e02dce61bb9f089543f",
+  "role": "TRAIN",
+  "runtime": {
+    "default_dtype": "torch.float32",
+    "deterministic_algorithms": false,
+    "device": "cpu",
+    "dtype": "float64",
+    "interop_threads": 32,
+    "numpy": "2.2.6",
+    "python": "3.12.3",
+    "threads": 1,
+    "torch": "2.10.0+cpu"
+  },
+  "schema": "hepta.sampled-service-media-cv-training-worker.v5",
+  "source": {
+    "files": 110,
+    "manifest_sha256": "d78d883473beba7f40c20aaf62cef3aadf545094df0f68c4d4344a3a9cac4f09",
+    "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-output-portfolio-456586c72ec9/sampled-media-cv-training-v1/source"
+  }
+}
