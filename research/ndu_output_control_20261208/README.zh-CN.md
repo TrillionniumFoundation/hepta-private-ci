@@ -67,3 +67,17 @@ TV 误差界、正值对数坐标下的非扩张，以及有限时域策略误�
 `harmonic_stability_reference.py` 已执行 2,048 个精确有理样本检查和
 105 个精确 TV 极值等式。相应结果是数学接口资格，不是 neural critic
 已经校准或真实策略已达到这些条件界的证据。
+
+## 全仓进度和跳跃递归扩展
+
+[完整审计](AUDIT.zh-CN.md) 区分源码、资格、真实训练、评价结果与开放问题，
+包括已追回的 media-CV 负结果、原 temporal 的 23/24 终点和新数值修复。
+`verification/BASELINE_FILES.csv.gz` 是全部 11,575 个 tracked blobs 的
+完整路径/字节清单，解压后 SHA-256 由 `BASELINE_INVENTORY.json` 绑定；
+`MODULE_COVERAGE.json` 记录全部 40 个模块的 source map 覆盖范围。
+
+[有限跳跃项](HARMONIC_JUMPS.zh-CN.md) 与
+[正值存在唯一性附录](POSITIVE_HARMONIC_JUMP_BSDE_WELLPOSEDNESS.md)
+给出既有 harmonic profile 的有限强度 Poisson 扩展及适用条件。
+参考脚本以 180 个精确有理数案例和五个小步尺度核对恒等式。
+first-passage 边界 reset、完整 neural control 和模型质量仍分别验证。

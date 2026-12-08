@@ -1,0 +1,160 @@
+{
+  "schema": "hepta.research.harmonic-finite-jump-identities.v1",
+  "scope": "specified finite-intensity mathematical model; not first-hit reset qualification",
+  "script_sha256": "88466e3380c27ddf351ce3f8a1f0672c9296aa994debfa952c6e7fbaa500b09a",
+  "python_version": "3.12.16",
+  "exact_rational_identity_cases": 180,
+  "small_step_exact_rational_expansion": [
+    {
+      "dt": {
+        "numerator": 1,
+        "denominator": 10,
+        "float": 0.1
+      },
+      "exact_harmonic_increment_rate": {
+        "numerator": 260,
+        "denominator": 15487,
+        "float": 0.0167882740362885
+      },
+      "limit_rate": {
+        "numerator": 13,
+        "denominator": 775,
+        "float": 0.016774193548387096
+      },
+      "absolute_error": {
+        "numerator": 169,
+        "denominator": 12002425,
+        "float": 1.4080487901403258e-05
+      }
+    },
+    {
+      "dt": {
+        "numerator": 1,
+        "denominator": 100,
+        "float": 0.01
+      },
+      "exact_harmonic_increment_rate": {
+        "numerator": 2600,
+        "denominator": 154987,
+        "float": 0.016775600534238357
+      },
+      "limit_rate": {
+        "numerator": 13,
+        "denominator": 775,
+        "float": 0.016774193548387096
+      },
+      "absolute_error": {
+        "numerator": 169,
+        "denominator": 120114925,
+        "float": 1.4069858512587009e-06
+      }
+    },
+    {
+      "dt": {
+        "numerator": 1,
+        "denominator": 1000,
+        "float": 0.001
+      },
+      "exact_harmonic_increment_rate": {
+        "numerator": 26000,
+        "denominator": 1549987,
+        "float": 0.01677433423635166
+      },
+      "limit_rate": {
+        "numerator": 13,
+        "denominator": 775,
+        "float": 0.016774193548387096
+      },
+      "absolute_error": {
+        "numerator": 169,
+        "denominator": 1201239925,
+        "float": 1.406879645629494e-07
+      }
+    },
+    {
+      "dt": {
+        "numerator": 1,
+        "denominator": 10000,
+        "float": 0.0001
+      },
+      "exact_harmonic_increment_rate": {
+        "numerator": 260000,
+        "denominator": 15499987,
+        "float": 0.016774207617077357
+      },
+      "limit_rate": {
+        "numerator": 13,
+        "denominator": 775,
+        "float": 0.016774193548387096
+      },
+      "absolute_error": {
+        "numerator": 169,
+        "denominator": 12012489925,
+        "float": 1.4068690259484234e-08
+      }
+    },
+    {
+      "dt": {
+        "numerator": 1,
+        "denominator": 100000,
+        "float": 1e-05
+      },
+      "exact_harmonic_increment_rate": {
+        "numerator": 2600000,
+        "denominator": 154999987,
+        "float": 0.016774194955255062
+      },
+      "limit_rate": {
+        "numerator": 13,
+        "denominator": 775,
+        "float": 0.016774193548387096
+      },
+      "absolute_error": {
+        "numerator": 169,
+        "denominator": 120124989925,
+        "float": 1.406867963989134e-09
+      }
+    }
+  ],
+  "large_negative_jump_example": {
+    "before": {
+      "numerator": 2,
+      "denominator": 1,
+      "float": 2.0
+    },
+    "jump": {
+      "numerator": -3,
+      "denominator": 2,
+      "float": -1.5
+    },
+    "after": {
+      "numerator": 1,
+      "denominator": 2,
+      "float": 0.5
+    },
+    "exact_transformed_jump": {
+      "numerator": -3,
+      "denominator": 2,
+      "float": -1.5
+    },
+    "incorrect_linearized_transformed_jump": {
+      "numerator": -3,
+      "denominator": 8,
+      "float": -0.375
+    },
+    "exact_risk_penalty_per_jump": {
+      "numerator": 9,
+      "denominator": 2,
+      "float": 4.5
+    },
+    "incorrect_brownian_style_penalty": {
+      "numerator": 9,
+      "denominator": 8,
+      "float": 1.125
+    }
+  },
+  "neural_network_calls": 0,
+  "optimizer_steps": 0,
+  "media_files": 0,
+  "status": "passed"
+}
