@@ -10,7 +10,7 @@ use codex_hepta_learning_artifacts::PinnedCandidateLoadError;
 use codex_hepta_learning_artifacts::PinnedCandidateSpec;
 use codex_hepta_learning_artifacts::RegistrySnapshotReceipt;
 use codex_hepta_learning_artifacts::RevalidatingCandidate;
-use codex_hepta_learning_ledger::UnixMillisecondsV1;
+use codex_hepta_intelligence_eval::UnixMillisecondsV1;
 use codex_hepta_memory::SharedReplaySourceEvidenceV1;
 use codex_hepta_types::Digest32;
 
