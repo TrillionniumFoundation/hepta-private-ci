@@ -1,0 +1,321 @@
+{
+  "all_subsets": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "ancestor_manifest_sha256": "8c9886d38db879fe86a6904e1c19ba19f5ed604d5db89231ef9adf4d5277c9e0",
+  "ancestors": [
+    {
+      "file_sha256": "61e71dc1f4923a6a8941592a769b857bbd2396d607c19e2f006fe3af4ea4076c",
+      "label": "hepta-17-32"
+    },
+    {
+      "file_sha256": "7be4502a00063321358734340b85fafd87ca2e13df2eaba5341e362f0c2ab98f",
+      "label": "ordinary-17-32"
+    },
+    {
+      "file_sha256": "9cb8143bce026ef0fc56cd7d5b2a1c1ab2591bf132de5aa12cf37622f885af78",
+      "label": "hepta-29-32"
+    },
+    {
+      "file_sha256": "338c09aab1fa35370936aac53c93868ae86f6c8d0d69e3fe23d666ff89a522ac",
+      "label": "ordinary-29-32"
+    }
+  ],
+  "arbitrary_action_policy_or_natural_language_coverage_claimed": false,
+  "arms": [
+    "joint_bound_k1",
+    "joint_bound_k4",
+    "reconstruction_k1",
+    "reconstruction_k4",
+    "kernel_cv_k4"
+  ],
+  "checkpoint_updates": [
+    0,
+    128,
+    256
+  ],
+  "conditional_tasks_per_update": 15,
+  "counts": {
+    "DEV_actual_media_files": 92160,
+    "DEV_actual_observable_bundles": 23040,
+    "DEV_latent_particle_paths": 184320,
+    "DEV_underlying_sources": 16,
+    "data_task_evaluations": 76800,
+    "evaluation_models": 24,
+    "kernel_training_canonical_particle_bundles": 61440,
+    "training_latent_particle_paths": 215040,
+    "training_runs": 20,
+    "unique_TRAIN_conditional_tasks": 3840
+  },
+  "data_profile": "hepta.conditional-mechanism.integer-observable.v4",
+  "data_roles": {
+    "DEV": "closure-v4-proper-conditional-fitting-20261207/dev",
+    "QUALIFICATION": "closure-v4-proper-conditional-fitting-20261207/qualification",
+    "TRAIN": "closure-v4-proper-conditional-fitting-20261207/train"
+  },
+  "evaluation": {
+    "actual_sample_count_per_conditional_task": 4,
+    "bootstrap": {
+      "conditional_nominal_only": true,
+      "multiplicity_or_retraining_coverage": false,
+      "replicates": 2000,
+      "seed": 9701000000,
+      "unit": "16_underlying_source_blocks; all_masks_models_draws_paired"
+    },
+    "exact_conditional_likelihood_claimed": false,
+    "execution": "after_all_256_updates_in_the_same_private_cloud_task; final_checkpoint_plus_initial_only_in_joint_bound_k1_owner_run",
+    "initial_checkpoint_evaluated_only_after_training_decisions_complete": true,
+    "mean_of_bounds_does_not_certify_a_true_likelihood_ranking": true,
+    "metrics": [
+      "proper_joint_kernel_U_statistic_K4",
+      "joint_log_mean_emission_by_K",
+      "per_modality_conditional_log_mass_diagnostics",
+      "finite_particle_text_log_marginal_surrogates",
+      "proper_text_Brier_U_statistic",
+      "known_prior_or_instruction_text_l2_calibration_unbiased_particle_pair_U_statistic",
+      "actual_canonical_media_reconstruction",
+      "out_of_task_text_class_probability"
+    ],
+    "negative_U_statistic_calibration_estimates_retained": true,
+    "nested_particle_counts": [
+      1,
+      4,
+      16,
+      32
+    ],
+    "nested_single_draw_estimates_need_not_be_monotone": true,
+    "no_DEV_optimizer_or_checkpoint_selection": true,
+    "primary_pairing": "kernel_cv_k4_minus_joint_bound_k4_and_kernel_cv_k4_minus_reconstruction_k4_within_each_ancestor",
+    "same_source_qualification": "37_tests_plus_four_original_ancestors_each_one_complete_15_mask_qualification_cohort; 1048_actual_media_files",
+    "secondary_pairing": "joint_bound_k4_minus_reconstruction_k4_and_joint_bound_k1_minus_reconstruction_k1_within_each_ancestor",
+    "single_draw_logmean_is_not_a_pointwise_lower_bound": true,
+    "source_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "failure_rule": "retain_partial_attempts_and_full_plan; stop_failed_run; no_drop_resample_or_success_only_fit",
+  "formal_execution_admission": "exact_frozen_source_and_protocol; complete_same_source_qualification; actual_ancestor_pins; exact_environment_and_cost_receipts",
+  "initialization": "explicit_original_generator_only_parameter_import; head_seed_0; all_actors_and_critics_frozen",
+  "input_semantics": "selected_media_partial_masks; absent_media_all_values_and_masks_zero; visible_values_from_target_integer_lattice",
+  "namespace": "closure-v4-proper-conditional-fitting-20261207",
+  "numerical_profile": "CPU_float64; registered_sampled_Hepta_core; emission_sigma_0.035",
+  "objectives": {
+    "K1_baseline": "same_subset_arithmetic_mean_from_completed_previous_updates; zero_initially; detached",
+    "finite_K_not_a_strict_proper_marginal_score": true,
+    "joint_bound": "maximize E log(mean_i q_theta(y|Z_i,x))/4866; complete_pathwise_plus_global_hit_scores",
+    "joint_bound_K4_baseline": "leave_one_complete_particle_out_log_mean_emission; detached",
+    "kernel_cv": "maximize strictly proper canonical joint kernel score; fixed Gaussian mixture bandwidths .1/.3/1; exact text RB and complete raw-emission/H mixed derivative",
+    "no_modality_power_weights_in_joint_density": true,
+    "not_exact_marginal_NLL_gradient": true,
+    "parameter_dependent_Jensen_gap_may_suppress_latent_variation": true,
+    "reconstruction": "maximize E[-(5*visual_mean_squared_errors+2*audio_mean_squared_error+0.2*two_text_CE)]",
+    "reconstruction_K4_baseline": "mean_negative_supervised_loss_of_other_particles; detached",
+    "surrogate_numeric_value_is_not_reported_as_objective": true
+  },
+  "observable_profile": "hepta.four-modal-observable.lossless-apng.v3",
+  "one_training_seed_and_initial_ancestor_seed_uncertainty_not_identified": true,
+  "optimizer": {
+    "actor_critic_updates": false,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "clip_bias_explicit": true,
+    "eps": 1e-08,
+    "global_generator_l2_clip": 5.0,
+    "lr": 0.001,
+    "name": "Adam",
+    "one_step_after_complete_15_mask_average": true,
+    "weight_decay": 0.0
+  },
+  "realizability": {
+    "fixed_positive_emission_sigma_cannot_exactly_copy_known_integer_coordinates": true,
+    "joint_kernel_is_strictly_proper_over_laws_not_a_neural_optimization_guarantee": true,
+    "universal_function_class_or_exact_conditional_law_membership_claimed": false
+  },
+  "retention": {
+    "complete_checkpoints": "model+optimizer+history+execution_at_0_128_256",
+    "development": "complete_particle_metadata_and_every_actual_four_file_bundle",
+    "every_training_target": "canonical_integer_arrays_and_private_factor_receipt_once_per_update",
+    "kernel_training_draws": "all_canonical_integer_arrays_and_core/emission_seeds+raw_latent_hashes; raw_Gaussian_latent_bytes_not_all_retained"
+  },
+  "runs": [
+    {
+      "ancestor": "ordinary-17-32",
+      "arm": "joint_bound_k1",
+      "case_sha256": "04f340f086b8df9b857a39ba65d4c0de5581b34358f63987f817759f7f7182bc",
+      "run_id": "ordinary-17-32--joint_bound_k1"
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "arm": "kernel_cv_k4",
+      "case_sha256": "c56350b7f2ec4f3ecbfa55398c9b7f57df730819484cc1e43f539f12382060c3",
+      "run_id": "hepta-17-32--kernel_cv_k4"
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "arm": "joint_bound_k4",
+      "case_sha256": "1303d4e39e2e71e102a9d0504568ee6f43507a622e09d4a61b9b28ea42ddd514",
+      "run_id": "hepta-17-32--joint_bound_k4"
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "arm": "kernel_cv_k4",
+      "case_sha256": "c56350b7f2ec4f3ecbfa55398c9b7f57df730819484cc1e43f539f12382060c3",
+      "run_id": "ordinary-29-32--kernel_cv_k4"
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "arm": "reconstruction_k4",
+      "case_sha256": "1f91fa12fdbb02ee869e1e4bd9b0d2b920844ac5444960b29551602c7951920c",
+      "run_id": "ordinary-29-32--reconstruction_k4"
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "arm": "reconstruction_k1",
+      "case_sha256": "5e55ad910c7ab3a62c67c6c97d198afa22cfc144f7bfb57ab0aa70d277dae3cb",
+      "run_id": "hepta-29-32--reconstruction_k1"
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "arm": "joint_bound_k1",
+      "case_sha256": "04f340f086b8df9b857a39ba65d4c0de5581b34358f63987f817759f7f7182bc",
+      "run_id": "ordinary-29-32--joint_bound_k1"
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "arm": "reconstruction_k1",
+      "case_sha256": "5e55ad910c7ab3a62c67c6c97d198afa22cfc144f7bfb57ab0aa70d277dae3cb",
+      "run_id": "ordinary-29-32--reconstruction_k1"
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "arm": "joint_bound_k1",
+      "case_sha256": "04f340f086b8df9b857a39ba65d4c0de5581b34358f63987f817759f7f7182bc",
+      "run_id": "hepta-29-32--joint_bound_k1"
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "arm": "joint_bound_k4",
+      "case_sha256": "1303d4e39e2e71e102a9d0504568ee6f43507a622e09d4a61b9b28ea42ddd514",
+      "run_id": "hepta-29-32--joint_bound_k4"
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "arm": "kernel_cv_k4",
+      "case_sha256": "c56350b7f2ec4f3ecbfa55398c9b7f57df730819484cc1e43f539f12382060c3",
+      "run_id": "hepta-29-32--kernel_cv_k4"
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "arm": "reconstruction_k4",
+      "case_sha256": "1f91fa12fdbb02ee869e1e4bd9b0d2b920844ac5444960b29551602c7951920c",
+      "run_id": "hepta-17-32--reconstruction_k4"
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "arm": "reconstruction_k4",
+      "case_sha256": "1f91fa12fdbb02ee869e1e4bd9b0d2b920844ac5444960b29551602c7951920c",
+      "run_id": "ordinary-17-32--reconstruction_k4"
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "arm": "joint_bound_k1",
+      "case_sha256": "04f340f086b8df9b857a39ba65d4c0de5581b34358f63987f817759f7f7182bc",
+      "run_id": "hepta-17-32--joint_bound_k1"
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "arm": "reconstruction_k1",
+      "case_sha256": "5e55ad910c7ab3a62c67c6c97d198afa22cfc144f7bfb57ab0aa70d277dae3cb",
+      "run_id": "ordinary-17-32--reconstruction_k1"
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "arm": "reconstruction_k4",
+      "case_sha256": "1f91fa12fdbb02ee869e1e4bd9b0d2b920844ac5444960b29551602c7951920c",
+      "run_id": "hepta-29-32--reconstruction_k4"
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "arm": "joint_bound_k4",
+      "case_sha256": "1303d4e39e2e71e102a9d0504568ee6f43507a622e09d4a61b9b28ea42ddd514",
+      "run_id": "ordinary-17-32--joint_bound_k4"
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "arm": "joint_bound_k4",
+      "case_sha256": "1303d4e39e2e71e102a9d0504568ee6f43507a622e09d4a61b9b28ea42ddd514",
+      "run_id": "ordinary-29-32--joint_bound_k4"
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "arm": "reconstruction_k1",
+      "case_sha256": "5e55ad910c7ab3a62c67c6c97d198afa22cfc144f7bfb57ab0aa70d277dae3cb",
+      "run_id": "hepta-17-32--reconstruction_k1"
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "arm": "kernel_cv_k4",
+      "case_sha256": "c56350b7f2ec4f3ecbfa55398c9b7f57df730819484cc1e43f539f12382060c3",
+      "run_id": "ordinary-17-32--kernel_cv_k4"
+    }
+  ],
+  "schedule": [
+    "shared"
+  ],
+  "schema": "hepta.proper-observable-fitting-plan.v4",
+  "shape_prior": [
+    0.55,
+    0.25,
+    0.15,
+    0.05
+  ],
+  "status": "pre_outcome; new_worker_and_environment_qualification_required",
+  "structured_text_tokens": {
+    "absent": [
+      0,
+      0,
+      0
+    ],
+    "present": "[1,2+shape,6+tone]"
+  },
+  "tone_prior": [
+    0.4,
+    0.3,
+    0.2,
+    0.1
+  ],
+  "unique_TRAIN_sources": 256,
+  "updates": 256,
+  "work_cost_scope": "offline_data_model_fit_and_evaluation; no_NDU_hardware_gradient_or_request_performance_claim"
+}
