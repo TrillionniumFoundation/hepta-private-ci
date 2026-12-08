@@ -1,0 +1,42 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import hashlib,runpy,sys; p=sys.argv[1]; expected=sys.argv[2]; assert hashlib.sha256(open(p,'rb').read()).hexdigest()==expected; sys.argv=[p]+sys.argv[3:]; runpy.run_path(p,run_name='__main__')",
+      "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/audit_temporal_ai395_v3_exports_v2.py",
+      "70381bb240404952abf2f423cf335abee20f161972f7e905f043b379125a6a58",
+      "--job-list",
+      "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/TEMPORAL_AI395_V3_ORIGINAL_TRAINING_EXPORT_SPEC.json",
+      "--job-list-sha256",
+      "408050770604a21fe219953df79c2e5bbeebec13298a4edb4dcb4ac18e4034fa",
+      "--export-audit-label",
+      "training-39-complete-1-original-unknown-v2"
+    ],
+    "created_unix_ms": 1796752225482,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "ai395",
+    "id": "1a256c734ca-e37d-1d607",
+    "idempotency_key": "ndu-ai395-v3-88bf-export-audit-39chunks-v2",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a256c734ca-e37d-1d607",
+    "request_digest": "86dfd289588af6c2417131bac7087c65ccc8ee10aea1b6c4881d161f0fe7998c",
+    "request_fingerprint": 9718718008226674370,
+    "ssh_target": "ai395-lan",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a256c734ca-e37d-1d607"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a256c734ca-e37d-1d607"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

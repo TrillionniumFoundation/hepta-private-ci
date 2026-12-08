@@ -1,0 +1,794 @@
+{
+  "all_original_40_scientific_chunks_remain_the_denominator": true,
+  "historical_unknown_scientific_runs": [
+    {
+      "closed_provider_only": true,
+      "complete_observed": false,
+      "fence_sha256": "293d673d4fdc38dca9415f7d936d21f14af09a4037e8211a79a21365056bd4fb",
+      "future_original_launch_fenced": true,
+      "historical_execution_outcome": "unknown",
+      "initial_plan_sha256": "91027602ad58f470e728604d2240884507764f7438ead15c308b1d467a28694e",
+      "job_id": "1a256a6aa9a-e37d-1d439",
+      "key": "ndu-ai395-v3-88bf-group-r19-u000-024-v1",
+      "kind": "one_chunk_group",
+      "label": "train-r19-u000-024",
+      "named_unit_observed_not_found_in_system_and_user_scope_after_fence": true,
+      "original_launch_unknown_was_previously_displayed_as_launched": true,
+      "original_logical_key": "ndu-ai395-v3-88bf-train-r19-u000-024-v1",
+      "original_request_digest": "72da2693195a0fceefd7c0b982060a986744b066d8e5a66788d58f7af7b2c582",
+      "present_named_service_observation": "system_and_user_not_found_inactive_dead_MainPID0",
+      "run_id": "hepta-17-32--r2026120802--h3-u24",
+      "run_index": 19,
+      "start": 0,
+      "state": "retired_unobserved_historical_unknown",
+      "stop": 24
+    }
+  ],
+  "jobs": [
+    {
+      "completed_logical_labels": [
+        "train-r00-u000-024"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-train-r00-u000-024-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_logical_task.py",
+        "--plan",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/plans/train-r00-u000-024.json",
+        "--plan-sha256",
+        "2df39b3ea210d64e0f79d4a55be790a6eeb171caa2756253cc926e6e50a61b60"
+      ],
+      "expected_request_digest": "f8c822208dcac2bf5232d7ad5cb1b88949ec11e1501e3e9d535f5fc961c60af9",
+      "group_directory": null,
+      "job_id": "1a25680609e-e37d-1d1de",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r01-u000-024"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-train-r01-u000-024-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_logical_task.py",
+        "--plan",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/plans/train-r01-u000-024.json",
+        "--plan-sha256",
+        "b7de308dc37f1cb9ce849fc1828bfd9b3a8e9f5d59996276930964fca1a27251"
+      ],
+      "expected_request_digest": "263e4f460fbbdfc3a41c1a04750948c76537fe1b136ba52970ee0fa1ff373d5b",
+      "group_directory": null,
+      "job_id": "1a25680a795-e37d-1d1e3",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r00-u024-048",
+        "train-r00-u048-072"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-train-r00-remaining24-72-group-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_chain.py",
+        "--run-index",
+        "0",
+        "--start-update",
+        "24"
+      ],
+      "expected_request_digest": "4d7241d2055ac18599fafd3362e0ec8b74026766afe3707eab6a93e95e806eea",
+      "group_directory": "training-groups/r00-u024",
+      "job_id": "1a25683eeb5-e37d-1d213",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r01-u024-048",
+        "train-r01-u048-072"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-train-r01-remaining24-72-group-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_chain.py",
+        "--run-index",
+        "1",
+        "--start-update",
+        "24"
+      ],
+      "expected_request_digest": "03f21a3ed0efa30361812d48f94bd34ba5cb17a1b23415c0c3d985b62509097c",
+      "group_directory": "training-groups/r01-u024",
+      "job_id": "1a25683f53f-e37d-1d214",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r02-u000-024",
+        "train-r02-u024-048"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r02-u000-048-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "2",
+        "--start-update",
+        "0",
+        "--stop-update",
+        "48",
+        "--initial-plan-sha256",
+        "368bd6bc145eede5ecb1ff09161a1a559ff399ccdae49748522bf9ef746fa4c9"
+      ],
+      "expected_request_digest": "d2aacfe36aebc7ba74bc917377e15d4abd4073e0852fd0decb9e592a3efd95d9",
+      "group_directory": "training-groups/r02-u000",
+      "job_id": "1a25686a4ed-e37d-1d245",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r02-u048-072"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r02-u048-072-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "2",
+        "--start-update",
+        "48",
+        "--stop-update",
+        "72"
+      ],
+      "expected_request_digest": "6abc497ea636d0b50f8c593098a6bc0f67c0c89ae575c59469589f86a3364d6b",
+      "group_directory": "training-groups/r02-u048",
+      "job_id": "1a2568845a7-e37d-1d25f",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r03-u000-024"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r03-u000-024-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "3",
+        "--start-update",
+        "0",
+        "--stop-update",
+        "24",
+        "--initial-plan-sha256",
+        "533076059746836108bf4e88bd8d19e3058025680eb3483eb547cd066befe384"
+      ],
+      "expected_request_digest": "8396d67b8d787c7ab572a1071fe5160241e3306868d7fc312b880fd01856f107",
+      "group_directory": "training-groups/r03-u000",
+      "job_id": "1a256885483-e37d-1d264",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r04-u000-024"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r04-u000-024-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "4",
+        "--start-update",
+        "0",
+        "--stop-update",
+        "24",
+        "--initial-plan-sha256",
+        "e95fe838a81fe2a37564197cbba0f7690a7c12af781fde1786f6c8c3f04ea187"
+      ],
+      "expected_request_digest": "43c80145be304aede37dd3501113e0c5e94d4b6085f524ccb308e8f45a8a744c",
+      "group_directory": "training-groups/r04-u000",
+      "job_id": "1a256891001-e37d-1d26e",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r05-u000-024"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r05-u000-024-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "5",
+        "--start-update",
+        "0",
+        "--stop-update",
+        "24",
+        "--initial-plan-sha256",
+        "586da960fe2a711df5dbe106951ee5443e506005d6c540a21981d8de0739d063"
+      ],
+      "expected_request_digest": "6e86c985eea4cc378b47063f4b9b5e8a8146a9e916b5b229b262abfc39a4ce3e",
+      "group_directory": "training-groups/r05-u000",
+      "job_id": "1a2568a3a5d-e37d-1d27f",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r06-u000-024"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r06-u000-024-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "6",
+        "--start-update",
+        "0",
+        "--stop-update",
+        "24",
+        "--initial-plan-sha256",
+        "877287e022fee03bdd828f1ee68cbcc30d7b251002bf01efe81fbc11a52f3637"
+      ],
+      "expected_request_digest": "740c1472b0cd97f7a8b26aa9228cbe4a5b9a296e6a0f8501fbc2297ad1ffa753",
+      "group_directory": "training-groups/r06-u000",
+      "job_id": "1a2568a45ce-e37d-1d280",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r07-u000-024"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r07-u000-024-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "7",
+        "--start-update",
+        "0",
+        "--stop-update",
+        "24",
+        "--initial-plan-sha256",
+        "7218a45ab25050684a09d682fb98bca8526dbb5b4ab7523bd0dfa2a60938ff3f"
+      ],
+      "expected_request_digest": "72be06f632d850bb8cbf3893c96d8658564c7f2f902d352f2f896b8165f43b9c",
+      "group_directory": "training-groups/r07-u000",
+      "job_id": "1a2568c03cb-e37d-1d29b",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r08-u000-024"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r08-u000-024-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "8",
+        "--start-update",
+        "0",
+        "--stop-update",
+        "24",
+        "--initial-plan-sha256",
+        "73292ccb4cbb82dd08d87fe3bbe96b0ead664e6edcf449df8e96914f3396713a"
+      ],
+      "expected_request_digest": "c35947441b69a163d591f46acec85566e1d64067af5dbdc68a4a7344fa8689fc",
+      "group_directory": "training-groups/r08-u000",
+      "job_id": "1a2568c1cdc-e37d-1d29d",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r09-u000-024"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r09-u000-048-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "9",
+        "--start-update",
+        "0",
+        "--stop-update",
+        "48",
+        "--initial-plan-sha256",
+        "dc53250bb1e2fa16cf4560e9416d02bef2cf2f0d0d76963477829e1864a5ebb8"
+      ],
+      "expected_request_digest": "d0d18eee341b8de04d4edfd9428278f808e4628a8c69ffd0df40b26114092104",
+      "group_directory": "training-groups/r09-u000",
+      "job_id": "1a2568d49af-e37d-1d2b0",
+      "prepared_but_never_dispatched_logical_labels": [
+        "train-r09-u024-048"
+      ],
+      "terminal_classification": "resource_group_stop_before_next_dispatch"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r10-u000-024"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r10-u000-048-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "10",
+        "--start-update",
+        "0",
+        "--stop-update",
+        "48",
+        "--initial-plan-sha256",
+        "4ac306ffa777e09bb9e81224edd881d0a6fb65abb366c62438e467348e371c65"
+      ],
+      "expected_request_digest": "f904f61b8989fe3189fa90ac62407c528140503640ae1400f596a04585f0ae29",
+      "group_directory": "training-groups/r10-u000",
+      "job_id": "1a2568d5af3-e37d-1d2b2",
+      "prepared_but_never_dispatched_logical_labels": [
+        "train-r10-u024-048"
+      ],
+      "terminal_classification": "resource_group_stop_before_next_dispatch"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r09-u024-048"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-train-r09-u024-048-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_logical_task.py",
+        "--plan",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/plans/train-r09-u024-048.json",
+        "--plan-sha256",
+        "7fac31ad69b4bbf504519bf1c9525239e5d53c6bb887885c20c1017aa1499dfc"
+      ],
+      "expected_request_digest": "62840f008b79a1e6ab6b962525825c1aacdc0b6de67cfec84f9ad2cb550f02f4",
+      "group_directory": null,
+      "job_id": "1a256919e64-e37d-1d2f4",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r09-u048-072"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r09-u048-072-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "9",
+        "--start-update",
+        "48",
+        "--stop-update",
+        "72"
+      ],
+      "expected_request_digest": "716303b0476f1a005f7a844b21a61cea818238875d8252cb61c0ba4186f79452",
+      "group_directory": "training-groups/r09-u048",
+      "job_id": "1a25692dd49-e37d-1d304",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r10-u024-048"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-train-r10-u024-048-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_logical_task.py",
+        "--plan",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/plans/train-r10-u024-048.json",
+        "--plan-sha256",
+        "c4ce804ed95971fa32111aa0cedbf0beed796d0b1d00681032e9fd91d8b27916"
+      ],
+      "expected_request_digest": "6c3f17fa103f8355738bd45a2fe75b07a8c455176a1a67dc0101cd301d19aa46",
+      "group_directory": null,
+      "job_id": "1a256944656-e37d-1d314",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r10-u048-072"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r10-u048-072-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "10",
+        "--start-update",
+        "48",
+        "--stop-update",
+        "72"
+      ],
+      "expected_request_digest": "4b519ffa3f1163ea1391ba04db99110c4792fce1c9861b45fe83be825e412926",
+      "group_directory": "training-groups/r10-u048",
+      "job_id": "1a256951357-e37d-1d327",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r11-u000-024"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r11-u000-024-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "11",
+        "--start-update",
+        "0",
+        "--stop-update",
+        "24",
+        "--initial-plan-sha256",
+        "53563e970cca09e01974d33a60668ff19a1cae49e657fc9e59ad4b242f2ed3ac"
+      ],
+      "expected_request_digest": "a6cd9f14bba377eb35ad0ac2e0b4b5d02a64a3ad6e54559e79b483014fc5af4d",
+      "group_directory": "training-groups/r11-u000",
+      "job_id": "1a25695d5e3-e37d-1d33a",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r12-u000-024"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r12-u000-024-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "12",
+        "--start-update",
+        "0",
+        "--stop-update",
+        "24",
+        "--initial-plan-sha256",
+        "ba16eefc95aa64dba35516757cc2231046ebe7ad733bbbf6c52c8503b5cb19d3"
+      ],
+      "expected_request_digest": "2ec3c5a2be57efb6c84779d39113cd49cd46826c1d30070f4b671375b172c1a8",
+      "group_directory": "training-groups/r12-u000",
+      "job_id": "1a25697626a-e37d-1d359",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r12-u024-048"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r12-u024-048-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "12",
+        "--start-update",
+        "24",
+        "--stop-update",
+        "48"
+      ],
+      "expected_request_digest": "186a382582ead24f856d9cc23a10f07df93e252ec482763e1aa19201335f104e",
+      "group_directory": "training-groups/r12-u024",
+      "job_id": "1a256989381-e37d-1d36d",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r12-u048-072"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r12-u048-072-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "12",
+        "--start-update",
+        "48",
+        "--stop-update",
+        "72"
+      ],
+      "expected_request_digest": "b9699afbdb7bb630d74ba8e0bad19cd8715159cc213ba7bad7ba8ff877e572ac",
+      "group_directory": "training-groups/r12-u048",
+      "job_id": "1a256994ad8-e37d-1d37a",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r13-u000-024"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r13-u000-024-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "13",
+        "--start-update",
+        "0",
+        "--stop-update",
+        "24",
+        "--initial-plan-sha256",
+        "c0857d2096c663e2d4e558d245ae7739d78efbfd808e3ebd9657d62a3f0c6d39"
+      ],
+      "expected_request_digest": "29da794d2cccc325b1d501642dd24e7f9e9233381e9123476b267e770e6fe3d1",
+      "group_directory": "training-groups/r13-u000",
+      "job_id": "1a2569bd577-e37d-1d39c",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r14-u000-024"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r14-u000-024-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "14",
+        "--start-update",
+        "0",
+        "--stop-update",
+        "24",
+        "--initial-plan-sha256",
+        "3df1b72a59f3645e273730d86477355690ba2bb4857962ba14dee673a0aa95c5"
+      ],
+      "expected_request_digest": "4ddf9f17d13d76df92d5628cea017ee810a5ae0f20ca0d9becd7871b0c44d680",
+      "group_directory": "training-groups/r14-u000",
+      "job_id": "1a2569d54e6-e37d-1d3b5",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r15-u000-024"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r15-u000-024-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "15",
+        "--start-update",
+        "0",
+        "--stop-update",
+        "24",
+        "--initial-plan-sha256",
+        "e4892abd9f2ad2025cc6e646ea08af8c5840c39596482e0263e08f82cd512fb7"
+      ],
+      "expected_request_digest": "87dba60eb2cc7f8f5ec99023465756721fe8f9ade8c31019d234bf40f2fc8251",
+      "group_directory": "training-groups/r15-u000",
+      "job_id": "1a2569ec6f8-e37d-1d3cc",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r16-u000-024"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r16-u000-024-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "16",
+        "--start-update",
+        "0",
+        "--stop-update",
+        "24",
+        "--initial-plan-sha256",
+        "a28c95154b8e6f1a769d4da8df7db0262ea24707801f2539dd05da57550afaf9"
+      ],
+      "expected_request_digest": "b448a62aee90818d3fc5fafea7bfb887749187631053d3b0220bd6957fff7b39",
+      "group_directory": "training-groups/r16-u000",
+      "job_id": "1a256a10ba4-e37d-1d3e8",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r17-u000-024"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r17-u000-024-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "17",
+        "--start-update",
+        "0",
+        "--stop-update",
+        "24",
+        "--initial-plan-sha256",
+        "7baaa7ae518cd7c399ab091d459c427fc75655478b3e275c4c565cb293ae414c"
+      ],
+      "expected_request_digest": "52fb8ce1d5e2e3686c2e8fc8deca7576abda55bd6f8c5ff2ab8ca1017b52dac1",
+      "group_directory": "training-groups/r17-u000",
+      "job_id": "1a256a26955-e37d-1d3fb",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r18-u000-024"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r18-u000-024-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "18",
+        "--start-update",
+        "0",
+        "--stop-update",
+        "24",
+        "--initial-plan-sha256",
+        "ac3500053dc77c5f91f2d1fee31e3e191255a0d48711eba22bbe4f1b7d92fcc9"
+      ],
+      "expected_request_digest": "f68e807e1bbef5bdb0099f3d841e3deebb33cc3b09eafbe4c8429e8e4186af98",
+      "group_directory": "training-groups/r18-u000",
+      "job_id": "1a256a4c062-e37d-1d41e",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r20-u000-024"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r20-u000-024-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "20",
+        "--start-update",
+        "0",
+        "--stop-update",
+        "24",
+        "--initial-plan-sha256",
+        "3c6b7ebb7ae6eea9ba2f3c9b9bee58b8861cf3f82c45a47e031e5ae5a0271b9f"
+      ],
+      "expected_request_digest": "d721e9dbe19d7c5519f60155371c2f2e18bead8d14ef8176533540b410f5107a",
+      "group_directory": "training-groups/r20-u000",
+      "job_id": "1a256ba014c-e37d-1d549",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r20-u024-048"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r20-u024-048-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "20",
+        "--start-update",
+        "24",
+        "--stop-update",
+        "48"
+      ],
+      "expected_request_digest": "7b4faf4a727fb91dec5d7b15fa510fee10e8277b6811680871c4cdf497f40e4e",
+      "group_directory": "training-groups/r20-u024",
+      "job_id": "1a256bee9ce-e37d-1d589",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r20-u048-072"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r20-u048-072-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "20",
+        "--start-update",
+        "48",
+        "--stop-update",
+        "72"
+      ],
+      "expected_request_digest": "2ddba0881203ea8b1ca8e446a95ecbb18a0f4d929faf941e76c8d968dfd563c4",
+      "group_directory": "training-groups/r20-u048",
+      "job_id": "1a256c032a7-e37d-1d598",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r21-u000-024"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r21-u000-024-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "21",
+        "--start-update",
+        "0",
+        "--stop-update",
+        "24",
+        "--initial-plan-sha256",
+        "6a6b915c98017f347a977082f9eca246d71587e13649be5aba007d0464d07078"
+      ],
+      "expected_request_digest": "9ef1db044d5b2aecbcaffa654490b496c9138712c09daa5acb456c44f26f1b61",
+      "group_directory": "training-groups/r21-u000",
+      "job_id": "1a256c11a89-e37d-1d5a5",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r22-u000-024"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r22-u000-024-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "22",
+        "--start-update",
+        "0",
+        "--stop-update",
+        "24",
+        "--initial-plan-sha256",
+        "600f961e2dd5c6a3877d1f0371a8ff2a429be79004404b1e8c8a6494c1ab9053"
+      ],
+      "expected_request_digest": "5ede289cfc85f69c66c92cf6704a1d452d2bc94aa225127e713e00f21008c0f6",
+      "group_directory": "training-groups/r22-u000",
+      "job_id": "1a256c18eaa-e37d-1d5ac",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r22-u024-048"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r22-u024-048-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "22",
+        "--start-update",
+        "24",
+        "--stop-update",
+        "48"
+      ],
+      "expected_request_digest": "34ce0dc1112bf59d09a7a5a33c0f4c04d4222d3c696e54ddfcf2ccffef916e2e",
+      "group_directory": "training-groups/r22-u024",
+      "job_id": "1a256c4dc02-e37d-1d5e6",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r23-u000-024"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r23-u000-024-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "23",
+        "--start-update",
+        "0",
+        "--stop-update",
+        "24",
+        "--initial-plan-sha256",
+        "636f206e08c51642de069234033b523a3e075272072d6931d21d1a8fee516b74"
+      ],
+      "expected_request_digest": "2fb9e9a563c4d03fd8bef08b30ddd7d3b962c48fd40937717803a8cabf49c598",
+      "group_directory": "training-groups/r23-u000",
+      "job_id": "1a256c4e419-e37d-1d5e7",
+      "terminal_classification": "complete"
+    },
+    {
+      "completed_logical_labels": [
+        "train-r22-u048-072"
+      ],
+      "execution_key": "ndu-ai395-v3-88bf-group-r22-u048-072-v1",
+      "expected_args": [
+        "-B",
+        "/home/qq/HeptaRuntimeTasks/ndu-temporal-logmass-ai395-v3-88bf4ebef313/run_temporal_ai395_v3_training_group.py",
+        "--run-index",
+        "22",
+        "--start-update",
+        "48",
+        "--stop-update",
+        "72"
+      ],
+      "expected_request_digest": "768e19134b05ab97ea38d980a55506552d00c50bdf5c230097ab2a93e4ffc59a",
+      "group_directory": "training-groups/r22-u048",
+      "job_id": "1a256c5a857-e37d-1d5f3",
+      "terminal_classification": "complete"
+    }
+  ],
+  "observed_complete_logical_chunks": 39,
+  "protocol_sha256": "b5e1f647b15c03f8d88de4b5a98415fbd0dc4291a9aa7221351f0761060969bd",
+  "registry_and_TEST_allowed": false,
+  "schema": "hepta.temporal-ai395-v3.original-training-provider-export-list.v2",
+  "source_manifest_sha256": "eafc3c261630b81cc54c3ad6c838a7f0d581c39ed9e70870fbf2feca1a928621",
+  "unknown_task_omitted_only_from_complete_export_list_not_scientific_population": true
+}
