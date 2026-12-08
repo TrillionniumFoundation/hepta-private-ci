@@ -81,3 +81,11 @@ TV 误差界、正值对数坐标下的非扩张，以及有限时域策略误�
 给出既有 harmonic profile 的有限强度 Poisson 扩展及适用条件。
 参考脚本以 180 个精确有理数案例和五个小步尺度核对恒等式。
 first-passage 边界 reset、完整 neural control 和模型质量仍分别验证。
+
+## 总体 harmonic 梯度与有限预算
+
+[独立归一化推导](HARMONIC_POPULATION_NORMALIZER.md) 给出平方倒数的
+随机 Neumann 估计、精确二阶矩、独立梯度乘积及固定 K 的尾界。
+reference 实际完成六组有理分布、360 组尾项/primitive 和共享样本
+反例检查，主审独立复跑的数学字段全部一致。随机工作量和硬预算、
+有界偏差和无偏、有限 primitive 和归一化递归效用都作明确区分。

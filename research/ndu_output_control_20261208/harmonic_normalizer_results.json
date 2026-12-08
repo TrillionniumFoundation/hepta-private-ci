@@ -1,0 +1,732 @@
+{
+  "schema": "hepta.harmonic-population-normalizer.exact-reference.v1",
+  "status": "passed",
+  "arithmetic": "fractions.Fraction",
+  "uncapped_moments": "independent five-equation memoryless recursion; no random-time cap",
+  "two_point_distributions": [
+    {
+      "label": "harmonic_domain_endpoint_mixture",
+      "a": {
+        "fraction": "1/2",
+        "float": 0.5
+      },
+      "b": {
+        "fraction": "1",
+        "float": 1.0
+      },
+      "values": [
+        {
+          "fraction": "1/2",
+          "float": 0.5
+        },
+        {
+          "fraction": "1",
+          "float": 1.0
+        }
+      ],
+      "probabilities": [
+        {
+          "fraction": "1/2",
+          "float": 0.5
+        },
+        {
+          "fraction": "1/2",
+          "float": 0.5
+        }
+      ],
+      "r": {
+        "fraction": "1/2",
+        "float": 0.5
+      },
+      "rho": {
+        "fraction": "1/2",
+        "float": 0.5
+      },
+      "q": {
+        "fraction": "3/4",
+        "float": 0.75
+      },
+      "alpha": {
+        "fraction": "1/4",
+        "float": 0.25
+      },
+      "gamma": {
+        "fraction": "1/8",
+        "float": 0.125
+      },
+      "exact_E_A": {
+        "fraction": "16/9",
+        "float": 1.7777777777777777
+      },
+      "exact_E_A2": {
+        "fraction": "176/27",
+        "float": 6.518518518518518
+      },
+      "relative_variance": {
+        "fraction": "17/16",
+        "float": 1.0625
+      },
+      "E_N": {
+        "fraction": "1",
+        "float": 1.0
+      },
+      "recursive_moments": {
+        "E_S": {
+          "fraction": "4/3",
+          "float": 1.3333333333333333
+        },
+        "E_T": {
+          "fraction": "16/9",
+          "float": 1.7777777777777777
+        },
+        "E_S2": {
+          "fraction": "20/9",
+          "float": 2.2222222222222223
+        },
+        "E_ST": {
+          "fraction": "32/9",
+          "float": 3.5555555555555554
+        },
+        "E_T2": {
+          "fraction": "176/27",
+          "float": 6.518518518518518
+        }
+      },
+      "explicitly_capped_tree_check": {
+        "mean": {
+          "fraction": "7279/4096",
+          "float": 1.777099609375
+        },
+        "second": {
+          "fraction": "26503/4096",
+          "float": 6.470458984375
+        },
+        "probability_mass": {
+          "fraction": "1",
+          "float": 1.0
+        },
+        "enumerated_prefix_nodes": 127,
+        "maximum_samples": 6
+      }
+    },
+    {
+      "label": "sharp_r_rho_relative_variance",
+      "a": {
+        "fraction": "1/2",
+        "float": 0.5
+      },
+      "b": {
+        "fraction": "1",
+        "float": 1.0
+      },
+      "values": [
+        {
+          "fraction": "1/2",
+          "float": 0.5
+        },
+        {
+          "fraction": "1/2",
+          "float": 0.5
+        }
+      ],
+      "probabilities": [
+        {
+          "fraction": "1/2",
+          "float": 0.5
+        },
+        {
+          "fraction": "1/2",
+          "float": 0.5
+        }
+      ],
+      "r": {
+        "fraction": "1/2",
+        "float": 0.5
+      },
+      "rho": {
+        "fraction": "1/2",
+        "float": 0.5
+      },
+      "q": {
+        "fraction": "1/2",
+        "float": 0.5
+      },
+      "alpha": {
+        "fraction": "1/2",
+        "float": 0.5
+      },
+      "gamma": {
+        "fraction": "1/4",
+        "float": 0.25
+      },
+      "exact_E_A": {
+        "fraction": "4",
+        "float": 4.0
+      },
+      "exact_E_A2": {
+        "fraction": "52",
+        "float": 52.0
+      },
+      "relative_variance": {
+        "fraction": "9/4",
+        "float": 2.25
+      },
+      "E_N": {
+        "fraction": "1",
+        "float": 1.0
+      },
+      "recursive_moments": {
+        "E_S": {
+          "fraction": "2",
+          "float": 2.0
+        },
+        "E_T": {
+          "fraction": "4",
+          "float": 4.0
+        },
+        "E_S2": {
+          "fraction": "6",
+          "float": 6.0
+        },
+        "E_ST": {
+          "fraction": "16",
+          "float": 16.0
+        },
+        "E_T2": {
+          "fraction": "52",
+          "float": 52.0
+        }
+      },
+      "explicitly_capped_tree_check": {
+        "mean": {
+          "fraction": "247/64",
+          "float": 3.859375
+        },
+        "second": {
+          "fraction": "2539/64",
+          "float": 39.671875
+        },
+        "probability_mass": {
+          "fraction": "1",
+          "float": 1.0
+        },
+        "enumerated_prefix_nodes": 127,
+        "maximum_samples": 6
+      }
+    },
+    {
+      "label": "nonuniform_endpoint_probabilities",
+      "a": {
+        "fraction": "1",
+        "float": 1.0
+      },
+      "b": {
+        "fraction": "4",
+        "float": 4.0
+      },
+      "values": [
+        {
+          "fraction": "1",
+          "float": 1.0
+        },
+        {
+          "fraction": "4",
+          "float": 4.0
+        }
+      ],
+      "probabilities": [
+        {
+          "fraction": "1/3",
+          "float": 0.3333333333333333
+        },
+        {
+          "fraction": "2/3",
+          "float": 0.6666666666666666
+        }
+      ],
+      "r": {
+        "fraction": "4/5",
+        "float": 0.8
+      },
+      "rho": {
+        "fraction": "3/4",
+        "float": 0.75
+      },
+      "q": {
+        "fraction": "3",
+        "float": 3.0
+      },
+      "alpha": {
+        "fraction": "1/4",
+        "float": 0.25
+      },
+      "gamma": {
+        "fraction": "3/16",
+        "float": 0.1875
+      },
+      "exact_E_A": {
+        "fraction": "1/9",
+        "float": 0.1111111111111111
+      },
+      "exact_E_A2": {
+        "fraction": "25232/1058841",
+        "float": 0.023829829030043225
+      },
+      "relative_variance": {
+        "fraction": "109439/117649",
+        "float": 0.9302161514335013
+      },
+      "E_N": {
+        "fraction": "4",
+        "float": 4.0
+      },
+      "recursive_moments": {
+        "E_S": {
+          "fraction": "4/3",
+          "float": 1.3333333333333333
+        },
+        "E_T": {
+          "fraction": "16/9",
+          "float": 1.7777777777777777
+        },
+        "E_S2": {
+          "fraction": "320/147",
+          "float": 2.17687074829932
+        },
+        "E_ST": {
+          "fraction": "73984/21609",
+          "float": 3.423758619093896
+        },
+        "E_T2": {
+          "fraction": "6459392/1058841",
+          "float": 6.100436231691066
+        }
+      },
+      "explicitly_capped_tree_check": {
+        "mean": {
+          "fraction": "7279/65536",
+          "float": 0.1110687255859375
+        },
+        "second": {
+          "fraction": "416760871057/17592186044416",
+          "float": 0.02369011275828825
+        },
+        "probability_mass": {
+          "fraction": "1",
+          "float": 1.0
+        },
+        "enumerated_prefix_nodes": 127,
+        "maximum_samples": 6
+      }
+    },
+    {
+      "label": "second_domain_r_rho",
+      "a": {
+        "fraction": "2",
+        "float": 2.0
+      },
+      "b": {
+        "fraction": "5",
+        "float": 5.0
+      },
+      "values": [
+        {
+          "fraction": "2",
+          "float": 2.0
+        },
+        {
+          "fraction": "5",
+          "float": 5.0
+        }
+      ],
+      "probabilities": [
+        {
+          "fraction": "2/5",
+          "float": 0.4
+        },
+        {
+          "fraction": "3/5",
+          "float": 0.6
+        }
+      ],
+      "r": {
+        "fraction": "3/5",
+        "float": 0.6
+      },
+      "rho": {
+        "fraction": "3/5",
+        "float": 0.6
+      },
+      "q": {
+        "fraction": "19/5",
+        "float": 3.8
+      },
+      "alpha": {
+        "fraction": "6/25",
+        "float": 0.24
+      },
+      "gamma": {
+        "fraction": "18/125",
+        "float": 0.144
+      },
+      "exact_E_A": {
+        "fraction": "25/361",
+        "float": 0.06925207756232687
+      },
+      "exact_E_A2": {
+        "fraction": "1261/130321",
+        "float": 0.009676107457738968
+      },
+      "relative_variance": {
+        "fraction": "636/625",
+        "float": 1.0176
+      },
+      "E_N": {
+        "fraction": "3/2",
+        "float": 1.5
+      },
+      "recursive_moments": {
+        "E_S": {
+          "fraction": "25/19",
+          "float": 1.3157894736842106
+        },
+        "E_T": {
+          "fraction": "625/361",
+          "float": 1.7313019390581716
+        },
+        "E_S2": {
+          "fraction": "775/361",
+          "float": 2.146814404432133
+        },
+        "E_ST": {
+          "fraction": "23125/6859",
+          "float": 3.371482723429071
+        },
+        "E_T2": {
+          "fraction": "788125/130321",
+          "float": 6.047567161086855
+        }
+      },
+      "explicitly_capped_tree_check": {
+        "mean": {
+          "fraction": "422558617/6103515625",
+          "float": 0.06923200380928
+        },
+        "second": {
+          "fraction": "1467821533/152587890625",
+          "float": 0.0096195151986688
+        },
+        "probability_mass": {
+          "fraction": "1",
+          "float": 1.0
+        },
+        "enumerated_prefix_nodes": 127,
+        "maximum_samples": 6
+      }
+    },
+    {
+      "label": "interior_support",
+      "a": {
+        "fraction": "1",
+        "float": 1.0
+      },
+      "b": {
+        "fraction": "5",
+        "float": 5.0
+      },
+      "values": [
+        {
+          "fraction": "3",
+          "float": 3.0
+        },
+        {
+          "fraction": "4",
+          "float": 4.0
+        }
+      ],
+      "probabilities": [
+        {
+          "fraction": "1/2",
+          "float": 0.5
+        },
+        {
+          "fraction": "1/2",
+          "float": 0.5
+        }
+      ],
+      "r": {
+        "fraction": "9/10",
+        "float": 0.9
+      },
+      "rho": {
+        "fraction": "4/5",
+        "float": 0.8
+      },
+      "q": {
+        "fraction": "7/2",
+        "float": 3.5
+      },
+      "alpha": {
+        "fraction": "3/10",
+        "float": 0.3
+      },
+      "gamma": {
+        "fraction": "1/10",
+        "float": 0.1
+      },
+      "exact_E_A": {
+        "fraction": "4/49",
+        "float": 0.08163265306122448
+      },
+      "exact_E_A2": {
+        "fraction": "11259/1568000",
+        "float": 0.007180484693877551
+      },
+      "relative_variance": {
+        "fraction": "39691/512000",
+        "float": 0.077521484375
+      },
+      "E_N": {
+        "fraction": "9",
+        "float": 9.0
+      },
+      "recursive_moments": {
+        "E_S": {
+          "fraction": "10/7",
+          "float": 1.4285714285714286
+        },
+        "E_T": {
+          "fraction": "100/49",
+          "float": 2.0408163265306123
+        },
+        "E_S2": {
+          "fraction": "117/56",
+          "float": 2.0892857142857144
+        },
+        "E_ST": {
+          "fraction": "9531/3136",
+          "float": 3.03922193877551
+        },
+        "E_T2": {
+          "fraction": "56295/12544",
+          "float": 4.4878029336734695
+        }
+      },
+      "explicitly_capped_tree_check": {
+        "mean": {
+          "fraction": "2038183/25000000",
+          "float": 0.08152732
+        },
+        "second": {
+          "fraction": "1188981067583/166075312500000",
+          "float": 0.0071592884558504145
+        },
+        "probability_mass": {
+          "fraction": "1",
+          "float": 1.0
+        },
+        "enumerated_prefix_nodes": 127,
+        "maximum_samples": 6
+      }
+    },
+    {
+      "label": "near_uniform_L2_threshold",
+      "a": {
+        "fraction": "1/2",
+        "float": 0.5
+      },
+      "b": {
+        "fraction": "1",
+        "float": 1.0
+      },
+      "values": [
+        {
+          "fraction": "1/2",
+          "float": 0.5
+        },
+        {
+          "fraction": "1/2",
+          "float": 0.5
+        }
+      ],
+      "probabilities": [
+        {
+          "fraction": "1/2",
+          "float": 0.5
+        },
+        {
+          "fraction": "1/2",
+          "float": 0.5
+        }
+      ],
+      "r": {
+        "fraction": "13/50",
+        "float": 0.26
+      },
+      "rho": {
+        "fraction": "1/2",
+        "float": 0.5
+      },
+      "q": {
+        "fraction": "1/2",
+        "float": 0.5
+      },
+      "alpha": {
+        "fraction": "1/2",
+        "float": 0.5
+      },
+      "gamma": {
+        "fraction": "1/4",
+        "float": 0.25
+      },
+      "exact_E_A": {
+        "fraction": "4",
+        "float": 4.0
+      },
+      "exact_E_A2": {
+        "fraction": "106132",
+        "float": 106132.0
+      },
+      "relative_variance": {
+        "fraction": "26529/4",
+        "float": 6632.25
+      },
+      "E_N": {
+        "fraction": "13/37",
+        "float": 0.35135135135135137
+      },
+      "recursive_moments": {
+        "E_S": {
+          "fraction": "2",
+          "float": 2.0
+        },
+        "E_T": {
+          "fraction": "4",
+          "float": 4.0
+        },
+        "E_S2": {
+          "fraction": "78",
+          "float": 78.0
+        },
+        "E_ST": {
+          "fraction": "2080",
+          "float": 2080.0
+        },
+        "E_T2": {
+          "fraction": "106132",
+          "float": 106132.0
+        }
+      },
+      "explicitly_capped_tree_check": {
+        "mean": {
+          "fraction": "247/64",
+          "float": 3.859375
+        },
+        "second": {
+          "fraction": "83873392795/308915776",
+          "float": 271.5089332148579
+        },
+        "probability_mass": {
+          "fraction": "1",
+          "float": 1.0
+        },
+        "enumerated_prefix_nodes": 127,
+        "maximum_samples": 6
+      }
+    }
+  ],
+  "fixed_K_tail_and_primitive": {
+    "exact_grid_checks": 360,
+    "polynomial_coefficient_identities": true,
+    "chosen_K": 12,
+    "rho": {
+      "fraction": "1/2",
+      "float": 0.5
+    },
+    "maximum_normalizer_samples": 12,
+    "uniform_relative_gradient_bias_bound": {
+      "fraction": "15/16384",
+      "float": 0.00091552734375
+    },
+    "uniform_relative_primitive_value_gap": {
+      "fraction": "1/16384",
+      "float": 6.103515625e-05
+    },
+    "capped_randomized_expected_samples_r_rho": {
+      "fraction": "4095/4096",
+      "float": 0.999755859375
+    }
+  },
+  "shared_sample_counterexample": {
+    "parameterization": "X_theta=theta*X0; X0=1 or 2 equiprobable",
+    "theta_domain": [
+      {
+        "fraction": "3/4",
+        "float": 0.75
+      },
+      {
+        "fraction": "5/4",
+        "float": 1.25
+      }
+    ],
+    "a": {
+      "fraction": "1/2",
+      "float": 0.5
+    },
+    "b": {
+      "fraction": "3",
+      "float": 3.0
+    },
+    "shared_E_A_times_D": {
+      "fraction": "11/18",
+      "float": 0.6111111111111112
+    },
+    "independent_E_A_times_E_D": {
+      "fraction": "2/3",
+      "float": 0.6666666666666666
+    },
+    "shared_gradient": {
+      "fraction": "-11/18",
+      "float": -0.6111111111111112
+    },
+    "true_gradient": {
+      "fraction": "-2/3",
+      "float": -0.6666666666666666
+    },
+    "gradient_bias": {
+      "fraction": "1/18",
+      "float": 0.05555555555555555
+    }
+  },
+  "rho_zero_endpoint": {
+    "rho": {
+      "fraction": "0",
+      "float": 0.0
+    },
+    "constant_X": {
+      "fraction": "2",
+      "float": 2.0
+    },
+    "N": 0,
+    "A": {
+      "fraction": "1/4",
+      "float": 0.25
+    },
+    "E_A2": {
+      "fraction": "1/16",
+      "float": 0.0625
+    }
+  },
+  "scope": {
+    "neural_calls": 0,
+    "codec_calls": 0,
+    "optimizer_steps": 0,
+    "random_draws": 0,
+    "Monte_Carlo_used": false,
+    "physical_deadline_proved": false,
+    "TEST_used": false,
+    "bounded_sample_unbiased_claim": false
+  },
+  "script_sha256": "34ceb7f343e1ff7a570f728a36eb0ed1b1bc1bbcd49faf3205b92dfadf23f22d",
+  "elapsed_seconds": 0.026245123000990134
+}

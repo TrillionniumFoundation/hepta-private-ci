@@ -1,0 +1,103 @@
+{
+  "schema": "hepta.harmonic-population-normalizer.interface.v1",
+  "scope": "contract for an independent local gradient coefficient; no current temporal modification",
+  "conditional_bindings_required": [
+    "observable_prefix_sha256",
+    "schedule_or_action_profile",
+    "generator_parameter_sha256",
+    "generator_execution_profile",
+    "frozen_value_or_critic_profile",
+    "observer_profile",
+    "canonical_codec_profile",
+    "fixed_target_identity",
+    "positive_domain_m_M",
+    "gradient_parameter_membership",
+    "utility_objective_id"
+  ],
+  "candidate_domain": {
+    "value": "1+registered_joint_kernel",
+    "m": "1",
+    "M": "2",
+    "a": "1/2",
+    "b": "1",
+    "rho": "1/2"
+  },
+  "normalizer_stream": {
+    "iid_restart_from_same_prefix": true,
+    "same_generator_and_value_snapshot": true,
+    "independent_of_gradient_stream": true,
+    "independent_of_truncation_stream": true,
+    "rejection_resampling_forbidden": true,
+    "sampling_cached_particles_without_replacement_is_iid": false
+  },
+  "q_gradient_stream": {
+    "interface": "sample_q_gradient -> D with E[D|prefix]=nabla_theta E[X|prefix]",
+    "finite_second_moment_required_for_L2_claim": true,
+    "path_and_global_hit_score_required": true,
+    "raw_emission_score_and_valid_CV_as_declared": true,
+    "text_RB": "E_text[1/V], including full decoder law; never 1/E_text[V]",
+    "normalizer_detached_in_autograd": true
+  },
+  "randomized_mode": {
+    "execution_in_current_prototype": "not_run",
+    "r": "1/2",
+    "N_law": "P(N>=n)=r^n, n=0,1,...",
+    "P_n": "product_(j=1)^n(1-X_j/b)",
+    "A": "b^-2 sum_(n=0)^N (n+1) P_n/r^n",
+    "E_A": "q^-2",
+    "E_N": "1",
+    "uniform_relative_variance_bound": "9/4",
+    "hard_random_N_cap_permitted_with_unbiased_claim": false
+  },
+  "fixed_budget_mode": {
+    "K": 12,
+    "A_K": "b^-2 sum_(n=0)^K (n+1) P_n",
+    "maximum_normalizer_particles": 12,
+    "randomization_weights_present": false,
+    "normalizer_unbiased_for": "T_K, not q^-2",
+    "uniform_relative_gradient_coefficient_bias_bound": "15/16384",
+    "primitive": "H_tilde_K(q)=b^-1 sum_(n=0)^(K+1)(1-q/b)^n",
+    "uniform_relative_primitive_value_gap": "1/16384",
+    "hard_wall_deadline_guaranteed_by_K_alone": false,
+    "uniform_absolute_primitive_value_gap": "1/8192",
+    "primitive_is_constant_preserving_certainty_equivalent": false,
+    "constant_example": {
+      "V": "2",
+      "m": "1",
+      "K": 12,
+      "true_harmonic_value": "2",
+      "primitive_value": "2-1/8192"
+    },
+    "finite_K_gradient_claim": "bounded-bias gradient of original H, or unbiased gradient of a distinct non-normalized primitive",
+    "primitive_can_replace_recursive_harmonic_CE_without_profile_change": false,
+    "single_layer_tail_is_automatic_multi_layer_bias_certificate": false
+  },
+  "receipt_required": [
+    "complete_condition_and_profile_bindings",
+    "normalizer_gradient_truncation_rng_initial_and_final_identities",
+    "N_or_K_and_r",
+    "each_X_j_and_its_sampling_receipt",
+    "each_P_n_weight_and_term",
+    "final_normalizer_value",
+    "gradient_parameter_arrays_or_validated_digest",
+    "normalizer_calls_separate_from_D_calls",
+    "actual_codec_files_and_readback_as_required_by_profile",
+    "actual_credit_CPU_wall_cost",
+    "all_failures_and_partial_states_retained"
+  ],
+  "mathematical_artifacts": [
+    {
+      "path": "HARMONIC_POPULATION_NORMALIZER.md",
+      "sha256": "f6aecc29cf1a9ce55a7f32f41f7c9fafcd10fc15bd9d2cd71bce83f6f3f61a52"
+    },
+    {
+      "path": "harmonic_normalizer_reference.py",
+      "sha256": "34ceb7f343e1ff7a570f728a36eb0ed1b1bc1bbcd49faf3205b92dfadf23f22d"
+    },
+    {
+      "path": "harmonic_normalizer_results.json",
+      "sha256": "8663799f0532f24e032576107df8e372066ace090283bcce1ef58c1870752acd"
+    }
+  ],
+  "no_neural_gradient_or_population_quality_claim_from_this_contract": true
+}
