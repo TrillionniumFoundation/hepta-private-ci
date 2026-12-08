@@ -24,6 +24,10 @@ pub enum AgentdError {
     /// the service's stable code and does not disclose signed evidence payloads.
     #[error(transparent)]
     IntuitionPolicy(Box<crate::AgentdIntuitionServiceErrorV1>),
+    /// Preserve journal/witness uncertainty and post-commit admission receipts
+    /// for the existing owner recovery path rather than erasing their type.
+    #[error(transparent)]
+    NeuronBridge(Box<crate::AgentdNeuronBridgeErrorV1>),
     #[error("agentd control overloaded; retry after {retry_after_ms} ms")]
     Overloaded { retry_after_ms: u64 },
     #[error(transparent)]
@@ -45,6 +49,12 @@ pub enum AgentdError {
 impl From<crate::AgentdIntuitionServiceErrorV1> for AgentdError {
     fn from(source: crate::AgentdIntuitionServiceErrorV1) -> Self {
         Self::IntuitionPolicy(Box::new(source))
+    }
+}
+
+impl From<crate::AgentdNeuronBridgeErrorV1> for AgentdError {
+    fn from(source: crate::AgentdNeuronBridgeErrorV1) -> Self {
+        Self::NeuronBridge(Box::new(source))
     }
 }
 
