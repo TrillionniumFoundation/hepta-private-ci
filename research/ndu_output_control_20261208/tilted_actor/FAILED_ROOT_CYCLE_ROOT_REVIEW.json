@@ -1,0 +1,40 @@
+{
+  "checks": [
+    "Full unconditioned query scores form a stopped martingale with conditional zero mean",
+    "Leaf floor and proposal-child congruence establish the positive semidefinite moment cone",
+    "Random-length renewal includes positive failed-future cross terms",
+    "General two-variable rational numerator identity checked symbolically with exact polynomial arithmetic",
+    "Same H2 law exact gradient agrees with the already published independently differentiated objective",
+    "All principal minors of the two-dimensional score cone and covariance differences are nonnegative",
+    "N1 through N8 moment recurrences agree with closed finite-root formula; noaccept-N keeps failed scores",
+    "General black-box q=3/4 counterexample has raw variance0 and cycle variance4",
+    "General failure-PGF derivative derivation reviewed; exact H2 value242/125 checked"
+  ],
+  "excluded": [
+    "arbitrary black box with only q>=1/2",
+    "primitive-cap covariance dominance",
+    "fresh-outer dominance",
+    "full generator/encoder gradient",
+    "finite PRNG or binary64 exact covariance",
+    "native variance or training benefit already observed"
+  ],
+  "existing_H2_law_reused": true,
+  "exit_code": 0,
+  "finite_laws": 1,
+  "general_failure_PGF_derivative_algebra": {
+    "failure_K_second": "[2*(first_derivative)**2-(r+1)*(second_derivative+first_derivative)]/(r+1)**3",
+    "first_derivative": "-(H+2)*r+2",
+    "inverse_PGF_at_1": "r+1",
+    "r": "2**H",
+    "second_derivative": "(H**2+5*H-4)*r+4"
+  },
+  "independent_reference_sha256": "39012f8f75d10d82617857759d9d66d31ca6c7adbfe5159161af971b1a9a08c8",
+  "independent_result_sha256": "b87bd6695c2cac07b9778ad78eb51f087a0a620c5456310252ba245baf07b6f0",
+  "new_neural_calls": 0,
+  "new_provider_calls": 0,
+  "new_random_draws": 0,
+  "proof_sha256": "82513159ff93b32621f6c9093172fbc5a7e51d1abe687b55b391afccd01ac2db",
+  "reference_lines": 196,
+  "schema": "hepta.failed-root-cycle.root-independent-review.v1",
+  "status": "passed_under_stated_ideal_recursive_law_conditions"
+}
