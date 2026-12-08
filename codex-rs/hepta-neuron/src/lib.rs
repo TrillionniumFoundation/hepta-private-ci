@@ -371,6 +371,7 @@ pub use qualification::ablate_sparse_config;
 pub use qualification::requires_external_replay_ablation;
 pub use qualification::summarize_resource_samples;
 pub use runtime::NeuronRuntime;
+pub use runtime::PreparedNeuronTickV1;
 pub use runtime_binding::NeuronRuntimeBindingErrorV2;
 pub use runtime_binding::NeuronRuntimeBindingV2;
 pub use runtime_types::AnchorWitnessStore;

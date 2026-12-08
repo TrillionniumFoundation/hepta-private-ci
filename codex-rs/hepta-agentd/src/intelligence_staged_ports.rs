@@ -30,6 +30,7 @@ impl AgentdOwnerPortsV1 {
             staged_evaluation: Some(evaluation),
             utility_receipt: None,
             neural_computation: None,
+            neural_owner_preparation: None,
             intuition_receipt: None,
             context_receipt: None,
         }
@@ -50,12 +51,64 @@ impl AgentdOwnerPortsV1 {
             .stage_builder
             .as_mut()
             .ok_or_else(|| Self::reject(input.stage, "stage builder"))?;
+        let plan = builder.build_neural_plan(input, &utility)?;
+        Self::within_budget(input, started)?;
+        let numerical = match plan {
+            crate::AgentdNeuralStagePlanV1::Numerical(numerical) => numerical,
+            crate::AgentdNeuralStagePlanV1::Owned(request) => {
+                let evaluation = self
+                    .staged_evaluation
+                    .as_ref()
+                    .ok_or_else(|| Self::reject(input.stage, "host neuron context"))?;
+                let mut oracle = FileBackedFreshnessOracleV1::new(
+                    evaluation.authority_file.clone(),
+                    evaluation.authority_verifier.clone(),
+                );
+                let snapshot = &evaluation.request.snapshot;
+                let prepared = request
+                    .prepare(input, snapshot, &mut || {
+                        validate_current_snapshot(snapshot, &mut oracle)
+                            .map_err(crate::AgentdNeuronBridgeErrorV1::Authority)
+                    })
+                    .map_err(|error| CanonicalPortFailureV1 {
+                        class: match error {
+                            crate::AgentdNeuronBridgeErrorV1::Unavailable
+                            | crate::AgentdNeuronBridgeErrorV1::Runtime(
+                                codex_hepta_neuron::NeuronRuntimeError::Model(
+                                    codex_hepta_neuron::NeuronModelError::Unavailable,
+                                ),
+                            ) => CanonicalPortFailureClassV1::Unavailable,
+                            crate::AgentdNeuronBridgeErrorV1::Runtime(
+                                codex_hepta_neuron::NeuronRuntimeError::Model(
+                                    codex_hepta_neuron::NeuronModelError::Indeterminate,
+                                ),
+                            ) => CanonicalPortFailureClassV1::Indeterminate,
+                            _ => CanonicalPortFailureClassV1::Rejected,
+                        },
+                        evidence_digest: Digest32::of_bytes(error.to_string().as_bytes()),
+                    })?;
+                Self::within_budget(input, started)?;
+                let preview = prepared.preview();
+                let decision = if preview.tick.abstain || preview.signal.abstain {
+                    CanonicalPortDecisionV1::Abstained
+                } else {
+                    CanonicalPortDecisionV1::Continue
+                };
+                let receipt = Self::receipt(
+                    input,
+                    "neuron.runtime",
+                    preview.tick.checkpoint_after,
+                    decision,
+                )?;
+                self.neural_owner_preparation = Some(prepared);
+                return Ok(receipt);
+            }
+        };
         let crate::AgentdNeuralStageInputsV1 {
             config,
             tick,
             previous,
-        } = builder.build_neural(input, &utility)?;
-        Self::within_budget(input, started)?;
+        } = numerical;
         if tick.objective_digest != input.objective_digest
             || tick.ndu_digest != utility.evaluation_digest_v2
         {
