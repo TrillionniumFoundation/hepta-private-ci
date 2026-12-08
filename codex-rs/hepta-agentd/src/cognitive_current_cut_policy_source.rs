@@ -49,16 +49,23 @@ impl HostCurrentCutMemoryV1 {
         self.check_purpose(consumer, purpose)?;
         let mut current = self.current.lock().await;
         self.require_current(&mut current)?;
-        let owners = [SharedReplayOwnerV1 { store: &self.store, expected }];
+        let owners = [SharedReplayOwnerV1 {
+            store: &self.store,
+            expected,
+        }];
         let result = with_shared_replay_sources_v1(consumer, purpose, &owners, budget, |replay| {
             let current = std::cell::RefCell::new(&mut *current);
             let check = || self.require_current(&mut current.borrow_mut());
-            let entry = HostCurrentReplaySourceEntryV1 { replay, current: &check };
+            let entry = HostCurrentReplaySourceEntryV1 {
+                replay,
+                current: &check,
+            };
             entry.check_current()?;
             let outcome = consume(&entry);
             let postcheck = entry.check_current();
             Ok::<_, E>((outcome, postcheck))
-        }).await?;
+        })
+        .await?;
         let (outcome, mut source_postcheck) = result.outcome?;
         if source_postcheck.is_ok() {
             source_postcheck = result.source_postcheck.map_err(E::Memory);
@@ -66,6 +73,9 @@ impl HostCurrentCutMemoryV1 {
         if source_postcheck.is_ok() {
             source_postcheck = self.require_current(&mut current);
         }
-        Ok(HostCurrentReplaySourceOutcomeV1 { outcome, source_postcheck })
+        Ok(HostCurrentReplaySourceOutcomeV1 {
+            outcome,
+            source_postcheck,
+        })
     }
 }
