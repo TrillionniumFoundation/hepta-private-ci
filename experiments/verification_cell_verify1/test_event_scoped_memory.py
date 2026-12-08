@@ -140,6 +140,22 @@ class EventMemoryTests(unittest.TestCase):
             memory.forecast(row["public"], unknown_finite_contract_v3())
         self.assertIsNone(memory.forecast(row["public"], row["event"])["qualified_risk"])
 
+    def test_unknown_conflict_and_withdrawal_remain_in_exposure_denominators(self):
+        memory = EventScopedMemory("identity", LEGACY_SHA)
+        rows = [fixture("resolved"), fixture("unknown", ()), fixture("conflict"), fixture("withdraw")]
+        for row in rows:
+            observe(memory, row)
+        observe(memory, fixture("conflict", (17,)))
+        memory.retract(rows[-1]["operation_id"], "planned withdrawal", "d"*64)
+        result = memory.forecast(rows[0]["public"], rows[0]["event"])
+        self.assertEqual([result[key] for key in
+            ("exposure_suites", "content_bound_suites", "unknown_suites", "conflicted_suites", "withdrawn_suites")],
+            [4, 1, 1, 1, 1])
+        self.assertEqual([result[key] for key in
+            ("event_exposure_suites", "event_prior_suites", "event_unknown_suites", "event_conflicted_suites", "event_withdrawn_suites")],
+            [4, 1, 1, 1, 1])
+        self.assertEqual(EventScopedMemory.restore(memory.snapshot()).forecast(rows[0]["public"], rows[0]["event"]), result)
+
     def test_save_and_actual_cold_process_retain_withdrawn_state(self):
         memory = EventScopedMemory("identity", LEGACY_SHA)
         good, bad = fixture("cold-good"), fixture("cold-bad", (17,))

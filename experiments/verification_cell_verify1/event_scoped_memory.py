@@ -28,6 +28,10 @@ def _event(value):
     return event
 
 
+def _empty_cell():
+    return dict(count=0, errors=0, exposure=0, unknown=0, conflicted=0, withdrawn=0)
+
+
 def _same_value(left, right):
     if type(left) is not type(right):
         return False
@@ -122,16 +126,23 @@ class EventScopedMemory:
         conflicts = sorted(key for key, values in variants.items() if len(values) > 1)
         cells, priors = {}, {}
         for operation, values in variants.items():
-            if operation in withdrawn or len(values) != 1:
-                continue
             row, state = next(iter(values.values()))
-            if state == "unknown":
-                continue
-            event = digest(row["event"])
-            key = digest([event, self.projector.project(row["public"])["key"]])
-            for target in (cells.setdefault(key, dict(count=0, errors=0)), priors.setdefault(event, dict(count=0, errors=0))):
-                target["count"] += 1
-                target["errors"] += int(state == "failure")
+            disposition = ("withdrawn" if operation in withdrawn else "conflicted" if len(values) > 1
+                           else "unknown" if state == "unknown" else "resolved")
+            events, keys = set(), set()
+            for claim, _ in values.values():
+                event = digest(claim["event"])
+                events.add(event)
+                keys.add(digest([event, self.projector.project(claim["public"])["key"]]))
+            for table, indexes in ((cells, keys), (priors, events)):
+                for index in indexes:
+                    target = table.setdefault(index, _empty_cell())
+                    target["exposure"] += 1
+                    if disposition == "resolved":
+                        target["count"] += 1
+                        target["errors"] += int(state == "failure")
+                    else:
+                        target[disposition] += 1
         return dict(cells=cells, priors=priors, conflicted_operations=conflicts,
                     withdrawn_operations=sorted(withdrawn), recorded_operations=len(variants))
 
@@ -164,12 +175,16 @@ class EventScopedMemory:
         event_sha = digest(event)
         key = digest([event_sha, self.projector.project(public)["key"]])
         state = self._state()
-        cell = state["cells"].get(key, dict(count=0, errors=0))
-        prior = state["priors"].get(event_sha, dict(count=0, errors=0))
+        cell = state["cells"].get(key, _empty_cell())
+        prior = state["priors"].get(event_sha, _empty_cell())
         selected = cell if cell["count"] else prior
         return dict(event_sha256=event_sha, key=key, known=bool(cell["count"]),
                     content_bound_suites=cell["count"], failure_suites=cell["errors"],
                     event_prior_suites=prior["count"], event_prior_failures=prior["errors"],
+                    exposure_suites=cell["exposure"], unknown_suites=cell["unknown"],
+                    conflicted_suites=cell["conflicted"], withdrawn_suites=cell["withdrawn"],
+                    event_exposure_suites=prior["exposure"], event_unknown_suites=prior["unknown"],
+                    event_conflicted_suites=prior["conflicted"], event_withdrawn_suites=prior["withdrawn"],
                     empirical_mixture=0 < cell["errors"] < cell["count"],
                     score=(selected["errors"]+1)/(selected["count"]+2),
                     calibrated_risk=False, qualified_risk=None, origin_authority="UNANCHORED",
