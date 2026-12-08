@@ -1,0 +1,38 @@
+{
+  "author_exact_event_enumeration_execution_retained": true,
+  "bundle_sha256": "b00794b908842ea8c82268b2a5eeaad2fc3647ca3a6d1011e7009658f9edd8f6",
+  "current_sealed_e1c_qualification_changed": false,
+  "formatted_exact_result_sha256": "57f728ead340e34d64142f37568fbdd7e1fb8a9305d36158ddc535cd619366cc",
+  "neural_qualification_or_formal_training_authorized_by_this_peer": false,
+  "observed_utc": "2026-12-08T20:21:32.902135+00:00",
+  "original_exact_result_sha256": "ebb439c9314333c37a1ec8e01cf61eedb86cf4d16870b7b6d0e43ec2c1fff174",
+  "paper_sha256": "75b44fa9697da61908d81c0eb0358777ff7425f12cdf38ca440d1ee093a3d14c",
+  "root_exact_checks": {
+    "all_12_bundle_members_independently_read_back": true,
+    "five_matrix_differences_and_determinants_recomputed": [
+      "raw_minus_combined",
+      "raw_minus_target",
+      "raw_minus_text",
+      "target_minus_combined",
+      "text_minus_combined"
+    ],
+    "four_combined_cells_mean_and_covariance_recomputed": true,
+    "four_covariance_matrices_PSD": true,
+    "four_negative_control_mean_minus_gradient_equal_nonzero_bias": true,
+    "original_formatted_checker_AST_equal": true,
+    "original_formatted_result_equality_except_checker_pin": true
+  },
+  "root_read_complete_paper": true,
+  "root_reasoning_review": {
+    "conditioning": "Conditioning excludes innovations/seeds that determine integrated text or external targets; all student complete paths remain independent conditional on X.",
+    "formula_3": "Conditional expectation of the entire vector: nontext scores are measurable, finite categorical score identity produces the derivative of both probability endpoints.",
+    "formula_4": "Both shared-parameter endpoints remain active; exchangeability of an alternative one-sided estimator alone does not make it the same conditional vector.",
+    "formula_5": "Full joint table uses J, M1-J, M2-J, 1-M1-M2+J; marginal products require the separate independence assumption.",
+    "formula_6": "F0 is contained in FS and FT; tower property and conditional orthogonality give all five PSD inequalities. No ordering of target-only versus text-only claimed.",
+    "formula_7": "First derivative of zero-forward surrogate is coefficient-stopped nontext score plus the complete live categorical derivative. Frozen nontext kernel constants avoid adding a codec straight-through term.",
+    "scope": "Mean preservation concerns the specified original vector. Valid ideal mixed-kernel score/transport and integrability are additional requirements; no exact binary64/PRNG unbiasedness or optimizer variance claim."
+  },
+  "root_reenumerated_all_1024_events": false,
+  "schema": "hepta.proper-joint-full-vector-RB.root-math-peer.v1",
+  "status": "accepted_under_explicit_probability_and_differentiability_assumptions"
+}
