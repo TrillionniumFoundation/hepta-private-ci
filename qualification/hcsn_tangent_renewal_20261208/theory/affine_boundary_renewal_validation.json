@@ -1,0 +1,66 @@
+{
+  "parameters": {
+    "drift": -0.7,
+    "sigma": 0.45,
+    "boundary0": 0.0,
+    "velocity": 0.06,
+    "initial": 0.5,
+    "reset": 0.8,
+    "delay": 0.2,
+    "horizon": 3.0
+  },
+  "grid_refinement": [
+    {
+      "step": 0.02,
+      "count": 2.683129990252767,
+      "count_gradient_velocity": 6.607117204821005,
+      "count_from_cdf": 2.6831274771682323,
+      "count_identity_error": 2.513084534694343e-06,
+      "active_mass": 0.8099440635846108,
+      "refractory_mass": 0.1900584494999234,
+      "mass_error": 2.513084534250254e-06
+    },
+    {
+      "step": 0.01,
+      "count": 2.683128045556059,
+      "count_gradient_velocity": 6.607070020831176,
+      "count_from_cdf": 2.6831274234118467,
+      "count_identity_error": 6.221442121479015e-07,
+      "active_mass": 0.8099422354253206,
+      "refractory_mass": 0.19005838671889114,
+      "mass_error": 6.221442117038123e-07
+    },
+    {
+      "step": 0.005,
+      "count": 2.6831275789700846,
+      "count_gradient_velocity": 6.607058315756193,
+      "count_from_cdf": 2.6831274234317344,
+      "count_identity_error": 1.5553835019943563e-07,
+      "active_mass": 0.8099417833430945,
+      "refractory_mass": 0.19005837219525518,
+      "mass_error": 1.5553834975534642e-07
+    }
+  ],
+  "gradient_fd": 6.607058332375181,
+  "gradient_abs_error": 1.6618987963568088e-08,
+  "stationary_exact_count": 2.33287516400776,
+  "stationary_numerical": {
+    "step": 0.005,
+    "count": 2.3328751623538073,
+    "count_gradient_velocity": 5.17676431182522,
+    "count_from_cdf": 2.3328751640077607,
+    "count_identity_error": 1.6539534186676974e-09,
+    "active_mass": 0.8509777630112567,
+    "refractory_mass": 0.14902223533479042,
+    "mass_error": 1.653952863556185e-09
+  },
+  "stationary_abs_error": 1.6539525304892777e-09,
+  "exact_inverse_gaussian_monte_carlo": {
+    "samples": 400000,
+    "seed": 20261208,
+    "mean_count": 2.681955,
+    "standard_error": 0.0013444972904844065
+  },
+  "monte_carlo_z_score": -0.8721318952321935,
+  "scope": "Exact nonstationary affine-boundary renewal law, numerical Volterra quadrature; reset is fixed in absolute coordinates and boundary moves continuously within each cycle."
+}
