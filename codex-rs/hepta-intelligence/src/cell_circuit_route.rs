@@ -76,13 +76,55 @@ impl CellCircuitRoutePolicyV1 {
         output_schema_digest: Digest32,
         minimum_margin_q24: i64,
     ) -> Result<Self, CellCircuitRouteErrorV1> {
+        if minimum_margin_q24 < 1 {
+            return Err(CellCircuitRouteErrorV1::InvalidMargin);
+        }
+        Self::build(
+            router,
+            branches,
+            abstain_edge,
+            input_schema_digest,
+            output_schema_digest,
+            minimum_margin_q24,
+        )
+    }
+
+    /// A utility router with a deterministic first-candidate tie break. Equal
+    /// predicted utilities do not imply that both candidates have low utility.
+    /// Candidate order must be frozen before evaluation. Native U abstention
+    /// still stops dispatch; this rule grants no model or effect authority.
+    pub fn greedy(
+        router: CellHeadV1,
+        branches: Vec<CellCircuitBranchV1>,
+        abstain_edge: StableId,
+        input_schema_digest: Digest32,
+        output_schema_digest: Digest32,
+    ) -> Result<Self, CellCircuitRouteErrorV1> {
+        Self::build(
+            router,
+            branches,
+            abstain_edge,
+            input_schema_digest,
+            output_schema_digest,
+            /*minimum_margin_q24*/ 0,
+        )
+    }
+
+    fn build(
+        router: CellHeadV1,
+        branches: Vec<CellCircuitBranchV1>,
+        abstain_edge: StableId,
+        input_schema_digest: Digest32,
+        output_schema_digest: Digest32,
+        minimum_margin_q24: i64,
+    ) -> Result<Self, CellCircuitRouteErrorV1> {
         if input_schema_digest.is_zero() || output_schema_digest.is_zero() {
             return Err(CellCircuitRouteErrorV1::EmptySchema);
         }
         if branches.len() != router.action_width() || branches.is_empty() {
             return Err(CellCircuitRouteErrorV1::BranchCount);
         }
-        if !(1..=2 * MAX_CELL_HEAD_Q24_V1).contains(&minimum_margin_q24) {
+        if !(0..=2 * MAX_CELL_HEAD_Q24_V1).contains(&minimum_margin_q24) {
             return Err(CellCircuitRouteErrorV1::InvalidMargin);
         }
         let mut edges = BTreeSet::from([abstain_edge.clone()]);
@@ -142,7 +184,7 @@ impl CellCircuitRoutePolicyV1 {
     }
 
     /// Native Q24 router evaluation. Uncertainty or insufficient action margin
-    /// selects the explicit abstention edge; equal logits never break a tie.
+    /// selects abstention. The explicit greedy rule selects the first maximum.
     pub fn evaluate_route(
         &self,
         batch: &SharedFeatureBatchV1,
@@ -155,7 +197,7 @@ impl CellCircuitRoutePolicyV1 {
         let winner = logits
             .iter()
             .enumerate()
-            .max_by_key(|(_, score)| *score)
+            .max_by_key(|(index, score)| (**score, std::cmp::Reverse(*index)))
             .map(|(i, _)| i)
             .ok_or(CellCircuitRouteErrorV1::BranchCount)?;
         let selected = (!output.abstain

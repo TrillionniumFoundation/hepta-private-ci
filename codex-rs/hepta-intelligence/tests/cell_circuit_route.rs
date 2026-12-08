@@ -78,6 +78,35 @@ fn batch_for_cells(request: &str, values: Vec<i64>, cells: &[StableId]) -> Share
         .expect("shared batch")
 }
 
+#[test]
+fn equal_features_do_not_rebind_a_decision_to_a_different_cell_roster() {
+    let route = policy(
+        head("cell:router", [Q, 0, 0, Q], 0),
+        head("cell:b", [0; 4], 0),
+    );
+    let original = batch("request:roster", vec![Q, 0]);
+    let changed = batch_for_cells(
+        "request:roster",
+        vec![Q, 0],
+        &[id("cell:router"), id("cell:a")],
+    );
+    let decision = route.evaluate_route(&original).expect("original route");
+    let another = route
+        .evaluate_route(&changed)
+        .expect("same numerical route");
+    assert_eq!(decision.router_output(), another.router_output());
+    assert_ne!(decision.decision_digest(), another.decision_digest());
+    assert_eq!(
+        route.evaluate_selected(&decision, &changed),
+        Err(CellCircuitRouteErrorV1::DecisionBinding)
+    );
+    assert!(
+        route
+            .evaluate_selected(&another, &changed)
+            .expect("new correctly bound decision")
+            .is_some()
+    );
+}
 
 fn head(name: &str, action_weights: [i64; 4], uncertainty: i64) -> CellHeadV1 {
     let mut weights = action_weights.to_vec();
@@ -186,4 +215,162 @@ fn a_tie_or_uncertainty_selects_the_abstention_edge_without_a_child_call() {
         assert_eq!(decision.selected_edge(), &id("route:abstain"));
         assert_eq!(route.evaluate_selected(&decision, &features), Ok(None));
     }
+}
+
+#[test]
+fn greedy_utility_ties_choose_the_frozen_first_child_without_overriding_native_uncertainty() {
+    let features = batch("request:equal-utilities", vec![Q, Q]);
+    for uncertainty in [0, 2 * Q] {
+        let route = CellCircuitRoutePolicyV1::greedy(
+            head("cell:router", [Q, 0, 0, Q], uncertainty),
+            vec![
+                CellCircuitBranchV1 {
+                    edge_id: id("route:a"),
+                    head: head("cell:a", [Q, 0, 0, 0], 0),
+                },
+                CellCircuitBranchV1 {
+                    edge_id: id("route:b"),
+                    head: head("cell:b", [0, 0, 0, Q], 0),
+                },
+            ],
+            id("route:abstain"),
+            Digest32::of_bytes(b"input-schema"),
+            Digest32::of_bytes(b"action-schema"),
+        )
+        .expect("greedy policy");
+        let decision = route.evaluate_route(&features).expect("actual tied logits");
+        let child = route
+            .evaluate_selected(&decision, &features)
+            .expect("selected child");
+        assert_eq!(
+            child.map(|x| x.cell_id),
+            (uncertainty == 0).then(|| id("cell:a"))
+        );
+    }
+}
+
+#[test]
+fn unselected_child_is_not_evaluated_and_selected_child_failure_is_preserved() {
+    let invalid_output = head("cell:b", [8 * Q; 4], 0);
+    let features = batch("request:bounded", vec![8 * Q, 8 * Q]);
+    let route_a = policy(
+        head("cell:router", [Q / 8, 0, 0, 0], 0),
+        invalid_output.clone(),
+    );
+    let decision = route_a.evaluate_route(&features).expect("route a");
+    assert!(
+        route_a
+            .evaluate_selected(&decision, &features)
+            .expect("only child a")
+            .is_some()
+    );
+    let route_b = policy(head("cell:router", [0, 0, Q / 8, 0], 0), invalid_output);
+    assert_eq!(
+        route_b.evaluate_selected(&decision, &features),
+        Err(CellCircuitRouteErrorV1::DecisionBinding)
+    );
+    let decision_b = route_b.evaluate_route(&features).expect("route b");
+    assert_eq!(
+        route_b.evaluate_selected(&decision_b, &features),
+        Err(CellCircuitRouteErrorV1::Head(
+            CellHeadError::OutputRangeViolation
+        ))
+    );
+}
+
+#[test]
+fn route_definition_rejects_duplicate_ids_and_incompatible_children() {
+    let router = head("cell:router", [Q, 0, 0, Q], 0);
+    let a = head("cell:a", [Q, 0, 0, 0], 0);
+    let b = head("cell:b", [0, 0, 0, Q], 0);
+    let make = |branches, margin| {
+        CellCircuitRoutePolicyV1::new(
+            router.clone(),
+            branches,
+            id("route:abstain"),
+            Digest32::of_bytes(b"in"),
+            Digest32::of_bytes(b"out"),
+            margin,
+        )
+    };
+    let branch = |edge: &str, head| CellCircuitBranchV1 {
+        edge_id: id(edge),
+        head,
+    };
+    assert_eq!(
+        make(
+            vec![branch("route:a", a.clone()), branch("route:a", b.clone())],
+            1
+        )
+        .err(),
+        Some(CellCircuitRouteErrorV1::DuplicateIdentity)
+    );
+    assert_eq!(
+        make(
+            vec![branch("route:a", a.clone()), branch("route:b", a.clone())],
+            1
+        )
+        .err(),
+        Some(CellCircuitRouteErrorV1::DuplicateIdentity)
+    );
+    assert_eq!(
+        make(
+            vec![
+                branch("route:a", a.clone()),
+                branch("route:abstain", b.clone())
+            ],
+            1
+        )
+        .err(),
+        Some(CellCircuitRouteErrorV1::DuplicateIdentity)
+    );
+    assert_eq!(
+        make(
+            vec![branch("route:a", a.clone()), branch("route:b", b.clone())],
+            0
+        )
+        .err(),
+        Some(CellCircuitRouteErrorV1::InvalidMargin)
+    );
+    let other_encoder = Digest32::of_bytes(b"same-shape-different-encoder");
+    let different = CellHeadV1::new(
+        id("cell:b"),
+        generation(),
+        other_encoder,
+        canonical_cell_head_digest_v1(
+            &id("cell:b"),
+            generation(),
+            other_encoder,
+            /*input_width*/ 2,
+            /*action_width*/ 2,
+            b.weights_q24(),
+            b.bias_q24(),
+            b.abstain_threshold_q24(),
+        ),
+        /*input_width*/ 2,
+        /*action_width*/ 2,
+        b.weights_q24().to_vec(),
+        b.bias_q24().to_vec(),
+        b.abstain_threshold_q24(),
+    )
+    .expect("other valid native encoder");
+    assert_eq!(
+        make(
+            vec![branch("route:a", a.clone()), branch("route:b", different)],
+            1
+        )
+        .err(),
+        Some(CellCircuitRouteErrorV1::IncompatibleChild)
+    );
+    let forward = make(
+        vec![branch("route:a", a.clone()), branch("route:b", b.clone())],
+        1,
+    )
+    .expect("forward");
+    let reversed = make(vec![branch("route:b", b), branch("route:a", a)], 1).expect("reverse");
+    assert_ne!(forward.policy_digest(), reversed.policy_digest());
+    assert_ne!(
+        forward.candidate_set_digest(),
+        reversed.candidate_set_digest()
+    );
 }
