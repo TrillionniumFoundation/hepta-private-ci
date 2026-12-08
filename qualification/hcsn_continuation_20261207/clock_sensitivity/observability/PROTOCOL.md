@@ -118,3 +118,20 @@ receipts. This small CPU study uses the original ROG Python 3.14.4 / NumPy 2.3.5
 runtime, single BLAS thread. No old UNKNOWN is resubmitted. The original clock
 claim stays 5 observed + 1 UNKNOWN; HCSN utility stays HOLD unless the relevant
 predeclared utility gates actually pass. All research state remains UNANCHORED.
+
+## Execution-lineage addendum, before any observed new TRAIN result
+
+The initial launch `1a254f84d60-e37d-1b714` returned `launch_unknown`. Its source
+and workload output directories were not found in read-only reconciliation.
+The original identity is now immutably fenced against future launch; fence SHA
+`137867627358316eb6a398dbfe702939106d87f061244d0cfbe444a1b0ed9519`.
+Historical execution/cost and business effects remain UNKNOWN; quiescence and
+reversion are not claimed. Complete receipts are under `evidence_launch_v1`.
+
+A separately authorized controlled replacement may collect the same frozen
+scientific protocol under directory `observability_train_controlled_v2` and a
+new execution identity, explicitly linked to that fence. It must check that the
+old custom workload directory is still absent before and after execution. If
+old artifacts appear, stop any attempt to combine two result sets. The original
+request must not be replayed. Replacement results cannot erase or price the
+unknown historical cost at zero; net budget claims retain that limitation.
