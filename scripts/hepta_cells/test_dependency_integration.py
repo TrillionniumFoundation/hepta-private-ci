@@ -261,5 +261,70 @@ class DependencyIntegrationTests(unittest.TestCase):
                 )
 
 
+class SemanticObjectiveTests(unittest.TestCase):
+    def check_oracle(self, logits, target):
+        values = np.asarray([logits], dtype=np.float64)
+        labels = np.asarray([target], dtype=np.int64)
+        objective = LocalObjective("cross_entropy", len(logits), "analytic-class")
+        loss, gradient = objective.loss_and_gradient(values, labels)
+        others = [
+            math.exp(value - logits[target]) if index != target else 0.0
+            for index, value in enumerate(logits)
+        ]
+        mass = math.fsum(others)
+        expected = [value / (1 + mass) for value in others]
+        expected[target] = -mass / (1 + mass)
+        self.assertTrue(math.isclose(loss, math.log1p(mass), rel_tol=1e-12))
+        np.testing.assert_allclose(gradient[0], expected, rtol=1e-12, atol=0)
+        return loss, gradient
+
+    def test_correct_binary_class_preserves_small_negative_gradient(self):
+        self.check_oracle([40.0, 0.0], 0)
+
+    def test_correct_multiclass_preserves_total_other_mass(self):
+        self.check_oracle([40.0, 0.0, 0.0], 0)
+
+    def test_common_shift_retains_the_same_loss_and_gradient(self):
+        before = self.check_oracle([4.0, 0.0], 0)
+        after = self.check_oracle([1e16 + 4, 1e16], 0)
+        self.assertEqual(before[0], after[0])
+        np.testing.assert_array_equal(before[1], after[1])
+
+    def test_one_category_has_exact_zero_loss_and_gradient(self):
+        loss, gradient = self.check_oracle([14.25], 0)
+        self.assertEqual(loss, 0.0)
+        np.testing.assert_array_equal(gradient, [[0.0]])
+
+    def test_wrong_confident_class_remains_correct(self):
+        self.check_oracle([-40.0, 0.0], 0)
+
+    def test_integer_logits_remain_accepted(self):
+        objective = LocalObjective("cross_entropy", 2, "integer-class")
+        loss, gradient = objective.loss_and_gradient(
+            np.asarray([[40, 0]], dtype=np.int64), np.asarray([0])
+        )
+        tail = math.exp(-40.0)
+        self.assertTrue(math.isclose(loss, math.log1p(tail), rel_tol=1e-12))
+        np.testing.assert_allclose(
+            gradient, [[-tail / (1 + tail), tail / (1 + tail)]], rtol=1e-12, atol=0
+        )
+
+    def test_multiclass_gradient_matches_independent_finite_difference(self):
+        values = np.random.default_rng(11).normal(size=(3, 4))
+        labels = np.asarray([0, 3, 1])
+        objective = LocalObjective("cross_entropy", 4, "finite-difference-class")
+        _, analytic = objective.loss_and_gradient(values, labels)
+        step = 1e-6
+        for index in np.ndindex(values.shape):
+            positive, negative = values.copy(), values.copy()
+            positive[index] += step
+            negative[index] -= step
+            plus = objective.loss_and_gradient(positive, labels)[0]
+            minus = objective.loss_and_gradient(negative, labels)[0]
+            self.assertAlmostEqual(
+                (plus - minus) / (2 * step), analytic[index], places=8
+            )
+
+
 if __name__ == "__main__":
     unittest.main()

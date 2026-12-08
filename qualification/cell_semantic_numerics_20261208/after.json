@@ -1,0 +1,118 @@
+{
+  "schema": "hepta.semantic-cross-entropy-fixed-probes.v1",
+  "source_sha256": "8b4a5fd2d7f07ecfa28328335742327fd7d25ba8b9f0ee342312bd49fe522038",
+  "plan_sha256": "7f6a171fac5009a7e2f2194ba91ea2ecbc13a4231bac6dbdd9d94712fd3a4e17",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "loss_and_gradient_calls": 5,
+  "training_calls": 0,
+  "model_provider_calls": 0,
+  "wall_seconds": 0.0009368489991175011,
+  "results": [
+    {
+      "input": {
+        "logits": [
+          40.0,
+          0.0
+        ],
+        "target": 0
+      },
+      "loss": 4.248354255291589e-18,
+      "expected_loss": 4.248354255291589e-18,
+      "gradient": [
+        -4.248354255291589e-18,
+        4.248354255291589e-18
+      ],
+      "expected_gradient": [
+        -4.248354255291589e-18,
+        4.248354255291589e-18
+      ],
+      "loss_match": true,
+      "gradient_match": true
+    },
+    {
+      "input": {
+        "logits": [
+          40.0,
+          0.0,
+          0.0
+        ],
+        "target": 0
+      },
+      "loss": 8.496708510583193e-18,
+      "expected_loss": 8.496708510583178e-18,
+      "gradient": [
+        -8.496708510583193e-18,
+        4.248354255291589e-18,
+        4.248354255291589e-18
+      ],
+      "expected_gradient": [
+        -8.496708510583178e-18,
+        4.248354255291589e-18,
+        4.248354255291589e-18
+      ],
+      "loss_match": true,
+      "gradient_match": true
+    },
+    {
+      "input": {
+        "logits": [
+          1.0000000000000004e+16,
+          1e+16
+        ],
+        "target": 0
+      },
+      "loss": 0.018149927917809738,
+      "expected_loss": 0.018149927917809738,
+      "gradient": [
+        -0.017986209962091562,
+        0.017986209962091562
+      ],
+      "expected_gradient": [
+        -0.017986209962091555,
+        0.017986209962091555
+      ],
+      "loss_match": true,
+      "gradient_match": true
+    },
+    {
+      "input": {
+        "logits": [
+          0.0
+        ],
+        "target": 0
+      },
+      "loss": 0.0,
+      "expected_loss": 0.0,
+      "gradient": [
+        -0.0
+      ],
+      "expected_gradient": [
+        -0.0
+      ],
+      "loss_match": true,
+      "gradient_match": true
+    },
+    {
+      "input": {
+        "logits": [
+          -40.0,
+          0.0
+        ],
+        "target": 0
+      },
+      "loss": 40.0,
+      "expected_loss": 40.0,
+      "gradient": [
+        -1.0,
+        1.0
+      ],
+      "expected_gradient": [
+        -1.0,
+        1.0
+      ],
+      "loss_match": true,
+      "gradient_match": true
+    }
+  ]
+}
