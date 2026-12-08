@@ -1,0 +1,37 @@
+{
+  "actual_original_task_admitted": false,
+  "admitter_source_sha256": "b541416d01d49e2c5b45e23a243bf8cafecfa3bd6504f83ef6a6178d868d436e",
+  "checks": [
+    {
+      "case": "success",
+      "expected_io_failure": null,
+      "original_bytes_unchanged": true,
+      "passed": true,
+      "pending_prefix_preserved": false,
+      "unique_consumable_entry_exists": true
+    },
+    {
+      "case": "partial_copy_failure",
+      "expected_io_failure": "synthetic copy failure after a durable partial pending file",
+      "original_bytes_unchanged": true,
+      "passed": true,
+      "pending_prefix_preserved": true,
+      "unique_consumable_entry_exists": false
+    },
+    {
+      "case": "post_rename_directory_fsync_failure",
+      "expected_io_failure": "synthetic final directory fsync failure",
+      "original_bytes_unchanged": true,
+      "passed": true,
+      "pending_prefix_preserved": true,
+      "unique_consumable_entry_exists": false
+    }
+  ],
+  "common_source_sha256": "eca1680085f26e6e14bd8f77f7a656b134b8896b9369b6ce7d017e5ca379bc49",
+  "new_Torch_imports": 0,
+  "new_neural_calls": 0,
+  "new_optimizer_updates": 0,
+  "new_provider_calls": 0,
+  "status": "passed",
+  "test_source_sha256": "c6eb12d0fc235936c7d4f107b83e8f2d20cd2166c8ad5e8b50cae5fe9a2eb5e8"
+}

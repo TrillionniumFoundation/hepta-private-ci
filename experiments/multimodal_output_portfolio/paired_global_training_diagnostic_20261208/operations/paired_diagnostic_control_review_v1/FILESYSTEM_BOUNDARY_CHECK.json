@@ -1,0 +1,22 @@
+{
+  "Torch_imports": 0,
+  "checks": [
+    "mount directory denial is recorded; returned byte sum is only a lower bound",
+    "owned raw inventory propagates directory denial",
+    "failure retention preserves readable bytes and records incomplete directory retention",
+    "directory symlink is recorded by mount scan and rejected by owned inventory",
+    "absent mount produces a scan error, not a complete empty observation"
+  ],
+  "executed_scope": "Only exact snapshot filesystem functions; mocked local scandir denial and owned local files. No CONFIG/main/network/provider/native invocation.",
+  "neural_calls": 0,
+  "optimizer_updates": 0,
+  "provider_calls": 0,
+  "random_draws": 0,
+  "schema": "hepta.paired-diagnostic.control-independent-filesystem-boundary-check.v1",
+  "source_sha256": {
+    "cold": "b0d863bf07dcdef07a34dc36b3f2117bd70e32dd8d0dcbf382d4d39c6d6e588a",
+    "envelope": "e0ce78fd684c01b44261750ada5f930dbced1728954c09150980b54262ff3175"
+  },
+  "status": "passed",
+  "whole_raw_and_readable_mount_failure_prefix_retained": true
+}

@@ -1,0 +1,85 @@
+--- paired_diagnostic_kaggle_envelope_v1.py.in.reviewed-v1
++++ paired_diagnostic_kaggle_envelope_v1.py.in.revision2
+@@ -17,6 +17,7 @@
+ import shutil
+ import signal
+ import ssl
++import stat
+ import subprocess
+ import sys
+ import tarfile
+@@ -162,15 +163,19 @@
+ 
+ def inventory(root):
+     rows = []
+-    for path in sorted(root.rglob("*")):
+-        require(not path.is_symlink(), "Links cannot establish complete raw retention")
+-        if path.is_file():
+-            require(path.stat().st_nlink == 1, "A raw file has an unexpected hard link")
+-            rows.append({"path": path.relative_to(root).as_posix(),
+-                         "bytes": path.stat().st_size, "sha256": sha(path)})
+-        else:
+-            require(path.is_dir(), "Unexpected nonregular raw artifact")
+-    return rows
++    def fail_walk(error):
++        raise error
++    for directory, directories, files in os.walk(root, followlinks=False, onerror=fail_walk):
++        for name in sorted(directories + files):
++            path = Path(directory) / name
++            metadata = path.lstat()
++            require(not stat.S_ISLNK(metadata.st_mode), "Links cannot establish complete raw retention")
++            if stat.S_ISREG(metadata.st_mode):
++                require(metadata.st_nlink == 1, "A raw file has an unexpected hard link")
++                rows.append({"path": path.relative_to(root).as_posix(), "bytes": metadata.st_size, "sha256": sha(path)})
++            else:
++                require(stat.S_ISDIR(metadata.st_mode), "Unexpected nonregular raw artifact")
++    return sorted(rows, key=lambda row: row["path"])
+ 
+ 
+ 
+@@ -390,12 +395,16 @@
+     task_path = root / "scientific_result/TASK.json"
+     result["original_task_sha256"] = sha(task_path) if task_path.is_file() else None
+     mount_observation = root / "MOUNT_OBSERVATION.json"
+-    mounted_bytes = json.loads(mount_observation.read_bytes())["all_input_regular_bytes"] if mount_observation.is_file() else 0
++    mount_observed = json.loads(mount_observation.read_bytes()) if mount_observation.is_file() else None
++    mount_complete = mount_observed is not None and mount_observed["inventory_complete"] is True
++    known_mounted_bytes = mount_observed["all_input_regular_bytes"] if mount_observed is not None else 0
++    mounted_bytes = known_mounted_bytes if mount_complete else None
+     cold_root = workspace / "cold_original_input"
+     if cold_result is None and cold_root.exists():
+         cold_root.rename(root / "FAILED_COLD_INPUT_REMAINDER"); fsync_directory(root)
+     cold_rows = inventory(cold_root) if cold_root.exists() else []
+     write_json(root / "REFERENCE_INPUT_STORAGE.json", {"mounted_input_regular_bytes": mounted_bytes,
++        "input_mount_inventory_complete": mount_complete, "known_input_regular_bytes_lower_bound": known_mounted_bytes,
+         "verified_parent_reconstruction_files": cold_rows,
+         "verified_parent_reconstruction_bytes": sum(r["bytes"] for r in cold_rows),
+         "only_verified_original_parent_inputs_excluded_from_new_export": cold_result is not None,
+@@ -407,8 +416,8 @@
+         "index_excludes_only_itself": True, "files": rows, "failure_prefix_files_filtered": False})
+     archive_path = workspace / "COMPLETE_ORIGINAL.tar.gz"
+     with tarfile.open(archive_path, "x:gz", compresslevel=1) as archive:
+-        for path in sorted(root.rglob("*")):
+-            if path.is_file(): archive.add(path, arcname=path.relative_to(root).as_posix(), recursive=False)
++        for row in [*rows, {"path": "COMPLETE_TREE.json"}]:
++            archive.add(root / row["path"], arcname=row["path"], recursive=False)
+     with archive_path.open("rb") as stream: os.fsync(stream.fileno())
+     fsync_directory(workspace)
+     manifest = {"schema": "hepta.paired-diagnostic.complete-archive-parts.v1",
+@@ -422,12 +431,14 @@
+         "collected_or_qualified": False}
+     export_archive(archive_path, working, manifest)
+     manifest_sha = write_json(working / "ARCHIVE_MANIFEST.json", manifest)
+-    stored = sum(r["bytes"] for r in inventory(workspace)) + sum(r["bytes"] for r in inventory(working)) + mounted_bytes
++    known_stored = sum(r["bytes"] for r in inventory(workspace)) + sum(r["bytes"] for r in inventory(working)) + known_mounted_bytes
++    stored = known_stored if mount_complete else None
+     result.update(archive_manifest_sha256=manifest_sha, archive_sha256=manifest["archive_sha256"], archive_bytes=manifest["archive_bytes"],
+         local_archive_within_reserved_envelope=manifest["local_archive_within_reserved_envelope"],
+         raw_plus_archive_plus_export_plus_all_inputs_storage_bytes_before_result=stored,
++        input_mount_inventory_complete=mount_complete, known_total_owned_storage_bytes_lower_bound=known_stored,
+         mounted_input_storage_bytes=mounted_bytes, verified_parent_reconstruction_storage_bytes=sum(r["bytes"] for r in cold_rows),
+-        task_storage_budget_bytes=2*1024**3, storage_within_budget_before_final_metadata=stored <= 2*1024**3,
++        task_storage_budget_bytes=2*1024**3, storage_within_budget_before_final_metadata=mount_complete and stored <= 2*1024**3,
+         provider_generated_manifest_and_logs_require_actual_collection_measurement=True,
+         whole_provider_export_accepted_here=False, scientific_qualification_claimed=False,
+         outer_wall_seconds_before_result=time.monotonic()-began)

@@ -1,0 +1,15 @@
+--- before.py
++++ current.py
+@@ -76,7 +76,11 @@
+             protocol, PROTOCOL, parent_task)
+         previous, step = admission.verify_task(parent_root / "raw/scientific_result", admitted["scientific_task_sha256"], protocol, PROTOCOL)
+         checkpoint = step["after_checkpoint"]
+-        require(admitted["checkpoint_file_sha256"] == checkpoint["file_sha256"], "Official and scientific checkpoint pins differ")
++        require(previous["execution_key"] == parent_task["execution_key"]
++            and previous["logical_task_id"] == parent_task["logical_task_id"]
++            and admitted["checkpoint_file_sha256"] == checkpoint["file_sha256"]
++            and sha(parent_root / "raw/scientific_result/UPDATE/COMPLETE_CHECKPOINT.pt.json")
++                == admitted["checkpoint_receipt_sha256"], "Official and scientific parent/task/checkpoint pins differ")
+         parent = {"kind": "complete_diagnostic_training_checkpoint", "original_task_key": parent_task["execution_key"],
+             "original_task_sha256": admitted["scientific_task_sha256"],
+             "original_notebook_ref": admitted["provider_binding"]["notebook_ref"], "original_notebook_version": 1,

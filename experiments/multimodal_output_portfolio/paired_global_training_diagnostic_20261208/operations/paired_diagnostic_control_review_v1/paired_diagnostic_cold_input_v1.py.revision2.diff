@@ -1,0 +1,10 @@
+--- paired_diagnostic_cold_input_v1.py.reviewed-v1
++++ paired_diagnostic_cold_input_v1.py.revision2
+@@ -159,6 +159,7 @@
+         all_mount_bytes = sum(r["bytes"] for r in mounted_rows)
+         api["write_json"](raw / "MOUNT_OBSERVATION.json", {"all_input_regular_files": mounted_rows,
+             "symlinks_special_files_or_read_errors": problems, "all_input_regular_bytes": all_mount_bytes,
++            "inventory_complete": not problems, "byte_sum_is_only_lower_bound_if_incomplete": bool(problems),
+             "kernel_source_intent": config["kernel_source"], "provider_reported_mount_version": None})
+         require(not problems, "Provider input contains a link, special file or unreadable entry")
+         wanted = parent["registered_working_artifacts"]
