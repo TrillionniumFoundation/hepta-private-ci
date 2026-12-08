@@ -1,0 +1,81 @@
+{
+  "positive_bounded_critic_is_not_Bellman_consistency": {
+    "child_V": "2",
+    "gamma": "4/3",
+    "parent_V": "1"
+  },
+  "prefix_checks": 168,
+  "profiles": [
+    {
+      "maximum_gamma": "2048/2809",
+      "moments": [
+        {
+          "capped_score_second_moment": "834219523826064523683/717349516160716242944",
+          "edge_count": 1,
+          "gamma_product_upper": "2600391996082596380672/4708002001546146204841",
+          "maximum_live_prefix_density": "392461705018467682304/745844877814874189579",
+          "physical_score_second_moment": "9/4",
+          "tilted_score_second_moment": "881010866599962805728/745844877814874189579"
+        },
+        {
+          "capped_score_second_moment": "860699755115089987214900212696827/564521064325919886722948268032000",
+          "edge_count": 2,
+          "gamma_product_upper": "1573788266389440102400/4708002001546146204841",
+          "maximum_live_prefix_density": "668010846884726374400/2237534633444622568737",
+          "physical_score_second_moment": "14557/2560",
+          "tilted_score_second_moment": "4864124032025796283007/2983379511259496758316"
+        },
+        {
+          "capped_score_second_moment": "1208618188164789174719204297201400179691/924911311791587142406878442343628800000",
+          "edge_count": 3,
+          "gamma_product_upper": "1147425549863144652800/4708002001546146204841",
+          "maximum_live_prefix_density": "573712774931572326400/2237534633444622568737",
+          "physical_score_second_moment": "3834927/409600",
+          "tilted_score_second_moment": "2419989416047469575503/1491689755629748379158"
+        }
+      ],
+      "prefix_checks": 84,
+      "profile": "exact"
+    },
+    {
+      "maximum_gamma": "25600/27089",
+      "moments": [
+        {
+          "capped_score_second_moment": "481671/409600",
+          "edge_count": 1,
+          "gamma_product_upper": "25600/27089",
+          "maximum_live_prefix_density": "25600/27089",
+          "physical_score_second_moment": "9/4",
+          "tilted_score_second_moment": "39240/27089"
+        },
+        {
+          "capped_score_second_moment": "1992190513117/1342177280000",
+          "edge_count": 2,
+          "gamma_product_upper": "40960000/54205089",
+          "maximum_live_prefix_density": "40960000/54205089",
+          "physical_score_second_moment": "14557/2560",
+          "tilted_score_second_moment": "1166513600/580327647"
+        },
+        {
+          "capped_score_second_moment": "167983911366245001/137438953472000000",
+          "edge_count": 3,
+          "gamma_product_upper": "262144000000/444535934889",
+          "maximum_live_prefix_density": "262144000000/444535934889",
+          "physical_score_second_moment": "3834927/409600",
+          "tilted_score_second_moment": "78271077158400/41327646496007"
+        }
+      ],
+      "prefix_checks": 84,
+      "profile": "incoherent"
+    }
+  ],
+  "schema": "hepta.tilted-actor.moment-transfer.exact-reference.v1",
+  "scope": {
+    "conditional_on_survival_moment_claimed": false,
+    "native_state_or_wall_clock_moments_measured": false,
+    "neural_calls": 0,
+    "optimizer_updates": 0,
+    "random_draws": 0
+  },
+  "status": "passed"
+}
