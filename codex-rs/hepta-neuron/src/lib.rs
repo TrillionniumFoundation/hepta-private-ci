@@ -38,6 +38,7 @@ mod cell_head_update;
 mod cell_inference;
 mod cell_journal;
 mod cell_journal_codec;
+mod cell_operation_fence;
 mod cell_owner;
 mod cell_readout;
 mod cell_readout_learner;

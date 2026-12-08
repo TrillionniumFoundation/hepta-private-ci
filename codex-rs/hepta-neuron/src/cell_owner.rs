@@ -3,6 +3,11 @@
 
 use crate::cell_binding::inference_request_id;
 use crate::cell_inference::feature_request;
+use crate::cell_operation_fence::CellPendingOperationV1;
+use crate::cell_operation_fence::CellReadbackBindingV1;
+use crate::cell_operation_fence::check_cell_snapshot_v1;
+use crate::cell_operation_fence::read_cell_operation_v1;
+use crate::cell_operation_fence::replay_exact_cell_receipt_v1;
 use codex_hepta_infer_core::neuron_feature_request_digest_v1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
@@ -120,29 +125,17 @@ impl CellPartitionOwnerV1 {
             .iter()
             .find(|p| p.snapshot.scope == admission.snapshot.scope)
             .ok_or(CellExecutionError::ScopeMismatch)?;
-        if let Some(receipt) = partition
-            .receipts
-            .iter()
-            .find(|r| r.operation_id == admission.operation_id)
+        if read_cell_operation_v1(
+            &partition.receipts,
+            partition.pending.as_ref().map(CellPendingOperationV1::from),
+            &admission.operation_id,
+            CellReadbackBindingV1::Semantic(admission.semantic_request_digest),
+        )?
+        .is_some()
         {
-            return if receipt.semantic_request_digest == admission.semantic_request_digest {
-                Err(CellExecutionError::OperationAlreadyCommitted)
-            } else {
-                Err(CellExecutionError::OperationConflict)
-            };
+            return Err(CellExecutionError::OperationAlreadyCommitted);
         }
-        if let Some(pending) = &partition.pending {
-            return if pending.operation_id == admission.operation_id
-                && pending.semantic_request_digest != admission.semantic_request_digest
-            {
-                Err(CellExecutionError::OperationConflict)
-            } else {
-                Err(CellExecutionError::InferencePending)
-            };
-        }
-        if partition.snapshot != admission.snapshot {
-            return Err(CellExecutionError::CommitConflict);
-        }
+        check_cell_snapshot_v1(&partition.snapshot, &admission.snapshot)?;
         if admission.semantic_request_digest.is_zero()
             || admission.admitted_at_micros == 0
             || admission.admitted_at_micros >= admission.deadline_micros
@@ -171,16 +164,9 @@ impl CellPartitionOwnerV1 {
             .iter()
             .find(|p| p.snapshot.scope == proposal.snapshot.scope)
             .ok_or(CellExecutionError::ScopeMismatch)?;
-        if let Some(receipt) = partition
-            .receipts
-            .iter()
-            .find(|r| r.operation_id == proposal.receipt.operation_id)
+        if let Some(receipt) = replay_exact_cell_receipt_v1(&partition.receipts, &proposal.receipt)?
         {
-            return if receipt == &proposal.receipt {
-                Ok(Some(receipt.clone()))
-            } else {
-                Err(CellExecutionError::OperationConflict)
-            };
+            return Ok(Some(receipt.clone()));
         }
         if now_micros < proposal.tick.monotonic_micros
             || now_micros < proposal.decided_at_micros
@@ -188,9 +174,7 @@ impl CellPartitionOwnerV1 {
         {
             return Err(CellExecutionError::DeadlineExceeded);
         }
-        if partition.snapshot != proposal.snapshot {
-            return Err(CellExecutionError::CommitConflict);
-        }
+        check_cell_snapshot_v1(&partition.snapshot, &proposal.snapshot)?;
         let pending = partition
             .pending
             .as_ref()
@@ -320,26 +304,13 @@ impl CellStateOwnerV1 for CellPartitionOwnerV1 {
             .iter()
             .find(|p| &p.snapshot.scope == scope)
             .ok_or(CellExecutionError::ScopeMismatch)?;
-        match partition
-            .receipts
-            .iter()
-            .find(|r| &r.operation_id == operation_id)
-        {
-            Some(receipt) if receipt.semantic_request_digest == semantic_request_digest => {
-                Ok(Some(receipt.clone()))
-            }
-            Some(_) => Err(CellExecutionError::OperationConflict),
-            None => match &partition.pending {
-                Some(pending)
-                    if &pending.operation_id == operation_id
-                        && pending.semantic_request_digest != semantic_request_digest =>
-                {
-                    Err(CellExecutionError::OperationConflict)
-                }
-                Some(_) => Err(CellExecutionError::InferencePending),
-                None => Ok(None),
-            },
-        }
+        read_cell_operation_v1(
+            &partition.receipts,
+            partition.pending.as_ref().map(CellPendingOperationV1::from),
+            operation_id,
+            CellReadbackBindingV1::Semantic(semantic_request_digest),
+        )
+        .map(Option::<&CellDecisionReceiptV1>::cloned)
     }
 
     fn snapshot(&self, scope: &CellScopeV1) -> Result<CellOwnerSnapshotV1, CellExecutionError> {
@@ -385,27 +356,12 @@ impl CellStateOwnerV1 for CellPartitionOwnerV1 {
             .iter()
             .find(|p| &p.snapshot.scope == scope)
             .ok_or(CellExecutionError::ScopeMismatch)?;
-        match partition
-            .receipts
-            .iter()
-            .find(|r| &r.operation_id == operation_id)
-        {
-            Some(receipt) if receipt.operation_digest == operation_digest => {
-                Ok(Some(receipt.clone()))
-            }
-            Some(_) => Err(CellExecutionError::OperationConflict),
-            None => match &partition.pending {
-                Some(pending)
-                    if &pending.operation_id == operation_id
-                        && pending.model_request.input_digest != operation_digest =>
-                {
-                    Err(CellExecutionError::OperationConflict)
-                }
-                Some(pending) if &pending.operation_id == operation_id => {
-                    Err(CellExecutionError::InferencePending)
-                }
-                Some(_) | None => Ok(None),
-            },
-        }
+        read_cell_operation_v1(
+            &partition.receipts,
+            partition.pending.as_ref().map(CellPendingOperationV1::from),
+            operation_id,
+            CellReadbackBindingV1::Request(operation_digest),
+        )
+        .map(Option::<&CellDecisionReceiptV1>::cloned)
     }
 }
