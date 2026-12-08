@@ -599,6 +599,7 @@ fn multiple_action_conflicts_replay_legacy_and_minimal_records_after_reopen() {
         ),
         Err(ObjectiveRunError::RunStart(RunStartStoreError::Conflict))
     ));
+    drop(journal);
     assert_eq!(
         fs::read(fixture.root.join("run-start")).expect("unchanged journal"),
         file_before

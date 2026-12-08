@@ -167,6 +167,9 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
         self.env.update(
             GITHUB_REPOSITORY="TrillionniumFoundation/hepta-private-ci",
             BUILDBUDDY_API_KEY="recording-probe-key",
+            # These simulated Unix configurations still start in Git Bash on
+            # Windows. Bazel labels are not paths for MSYS to convert.
+            MSYS2_ARG_CONV_EXCL="//",
         )
         targets = ["//...", "-//codex-rs/v8-poc:v8-poc-unit-tests"]
         for runner, config in (
