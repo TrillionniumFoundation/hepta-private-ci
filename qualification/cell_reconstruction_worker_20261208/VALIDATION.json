@@ -1,0 +1,120 @@
+{
+  "schema": "hepta.cell-reconstruction.qualification.v1",
+  "status": "Scoped real-crate behavior, just fix and just fmt passed.",
+  "base_commit": "3f3c9fa1280d7b4f85617678f495a3241a0a3ee1",
+  "base_codex_tree": "7aab15309ddf104761699cb55a4b9ffda6b285b8",
+  "runtime": {
+    "host": "rog",
+    "provider": "HeptaRuntime operator native",
+    "cpu_quota_percent": 200,
+    "nice": 10,
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+    "cache_policy": "Reuse this agent own completed 8215 cargo-home/target; mutable build-cache metadata only, independent source/evidence/JUnit; original source untouched"
+  },
+  "gate": {
+    "job_id": "1a25785a7a1-e37d-1e3b7",
+    "command": [
+      "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+      "test",
+      "-p",
+      "codex-hepta-infer-worker-host",
+      "--lib",
+      "-E",
+      "test(neuron_microbatch::)",
+      "--test-threads",
+      "2",
+      "--success-output",
+      "immediate"
+    ],
+    "selected": 15,
+    "new": 6,
+    "existing": 9,
+    "passed": 15,
+    "failed": 0,
+    "skipped_selected": 0,
+    "filtered_outside_selection": 124,
+    "just_command_wall_seconds": 46.61901563598076,
+    "nextest_phase_seconds": 19.454,
+    "test_names": [
+      "neuron_microbatch::readout::tests::actual_signed_reconstruction_receipt_and_cold_replay",
+      "neuron_microbatch::readout::tests::invalid_model_or_snapshot_binding_rejects_before_intent",
+      "neuron_microbatch::readout::tests::mismatched_final_use_does_not_invoke_model",
+      "neuron_microbatch::readout::tests::observed_runtime_mismatch_never_returns_success_receipt",
+      "neuron_microbatch::readout::tests::observer_failure_retains_original_intent_and_cold_replay_fence",
+      "neuron_microbatch::readout::tests::revoked_final_use_does_not_invoke_model",
+      "neuron_microbatch::tests::adversarial_backend_reordering_fails_closed_and_never_commits_metric",
+      "neuron_microbatch::tests::backend_output_extremes_fail_closed_without_metrics_ack",
+      "neuron_microbatch::tests::native_batch_authority_claims_exact_ndu_and_prevents_unauthorized_backend_use",
+      "neuron_microbatch::tests::reference_worker_executes_exactly_one_batch_and_commits_metrics",
+      "neuron_microbatch::tests::rejects_generation_deadline_and_duplicate_reservations_before_backend",
+      "neuron_microbatch::tests::signed_backend_failure_fences_the_owner_and_freezes_the_plan_on_reopen",
+      "neuron_microbatch::tests::signed_batch_expiry_must_not_outlive_plan_deadline",
+      "neuron_microbatch::tests::snapshot_freeze_rejects_non_q24_features_and_accepts_exact_boundaries",
+      "neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend"
+    ],
+    "counting": "One selected set; no cumulative retries or filtered tests counted as passes."
+  },
+  "tooling": {
+    "job_id": "1a2578c517c-e37d-1e422",
+    "just_fix": {
+      "command": [
+        "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+        "fix",
+        "-p",
+        "codex-hepta-infer-worker-host"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 18.744541516993195,
+      "own_source_changes": [],
+      "unrelated_source_changes": []
+    },
+    "just_fmt": {
+      "command": [
+        "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.15915535000385717,
+      "changes": "Formatting only in three new files."
+    },
+    "behavior_tests_after_fix_fmt": false
+  },
+  "environment_incidents": [
+    {
+      "job_id": "1a25771e0ef-e37d-1e2b3",
+      "outcome": "600-second bootstrap timeout copying own prior cargo-home, after source tree verification; no Rust tests started. Later gate reused own completed build caches and kept source/evidence separate."
+    },
+    {
+      "job_id": "1a2577ddc86-e37d-1e362",
+      "outcome": "launch_unknown retained. Read-only reconciliation found no durable job directory, neither system nor user unit, and the unmodified source preimage. One separately authorized recovery submission used identical frozen source, gate and 15-test threshold.",
+      "service_record_limit": "Unit values are an explicitly labeled transcription; process-status error and original preimage identity are preserved."
+    },
+    {
+      "outcome": "Intermittent SSH transport failures delayed readback; they were not counted as behavior-test failures or permission to repeat execution."
+    }
+  ],
+  "coverage": [
+    "Actual diagonal Q24 reconstruction and exact successful typed feature receipt.",
+    "Model/snapshot mismatch before claim/intent; original valid plan subsequently succeeds.",
+    "Changed source/principal/features rejected by actual FinalUse verification before model.",
+    "Current grant revocation rejected before invocation.",
+    "Observer failure retains original durable intent and poison; cold new worker/model rejects replay.",
+    "Mismatched actual runtime observation never returns a success receipt.",
+    "Nine existing microbatch owner tests run in the same selection."
+  ],
+  "limits": [
+    "Issuer keys, observed runtime/calibration/resource facts are controlled fixtures; actual math, verifier/claim fence and journal fsync/reopen are real.",
+    "Cold reopening is in the same test process, not a separate-process or machine restart.",
+    "Exactly one frozen reconstruction head, compatible width 5..64. No training or task-accuracy claim.",
+    "Original metrics bind original plan and numerical execution; whole feature-receipt object is not newly persisted.",
+    "All outputs DENY_ALL. Artifact CURRENT/selection/withdrawal, independent issuer deployment, inference-control registration and default daemon composition remain open.",
+    "This is a full real crate compile with a bounded behavior selection, not all 139 crate tests or a repository-wide gate."
+  ],
+  "originals": {
+    "path": "evidence/originals.tar.gz",
+    "bytes": 347384,
+    "sha256": "1023fb41f066b105b64d4b6a5c7869e747cd1a58565d0da17ab9b34bc03ef4b7",
+    "git_blob": "fb27abfb850e1b0d7b583f5fad6db5a1e1fe89fd"
+  }
+}
