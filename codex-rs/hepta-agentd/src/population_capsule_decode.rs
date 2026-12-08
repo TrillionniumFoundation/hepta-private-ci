@@ -42,7 +42,7 @@ fn frame(bytes: &mut Vec<u8>, value: &[u8]) {
 }
 
 /// Pure description of the existing fixture-only execution profile, not a grant.
-pub(crate) fn population_capsule_definition(checkpoint: &CellCapsuleCheckpointV1) -> Digest32 {
+pub(crate) fn population_capsule_definition(checkpoint: &CellCapsuleCheckpointV1) -> Result<Digest32> {
     let mut bytes = b"hepta.population-capsule.definition.HPCAPS01.v1".to_vec();
     for (name, digest) in checkpoint.components() {
         if name != "clock" && name != "state" {
@@ -55,7 +55,20 @@ pub(crate) fn population_capsule_definition(checkpoint: &CellCapsuleCheckpointV1
         bytes.extend_from_slice(&clock.period_ns.to_be_bytes());
         bytes.extend_from_slice(&clock.input_factor.to_be_bytes());
     }
-    Digest32::of_bytes(&bytes)
+    // The original clock component combines transient tick and immutable backend
+    // metadata. Bind that metadata separately rather than dropping it with tick.
+    let contract: serde_json::Value = serde_json::from_slice(&checkpoint.files().contract)
+        .map_err(|_| PopulationCapsuleSourceErrorV1::Binding("complete model metadata"))?;
+    let models = contract.get("models").and_then(serde_json::Value::as_array)
+        .ok_or(PopulationCapsuleSourceErrorV1::Binding("complete model roster"))?;
+    for model in models {
+        for name in ["id", "backend", "state_size", "tracks", "phase", "populations", "coordinate_stage"] {
+            let value = model.get(name).ok_or(PopulationCapsuleSourceErrorV1::Binding("immutable clock metadata"))?;
+            frame(&mut bytes, name.as_bytes());
+            frame(&mut bytes, value.to_string().as_bytes());
+        }
+    }
+    Ok(Digest32::of_bytes(&bytes))
 }
 
 /// Read and prepare only. The surrounding source outcome's postcheck must also
@@ -67,7 +80,7 @@ pub(crate) fn inspect_current_population_capsule(entry: &CurrentArtifactReplayEn
     let observed = validate_population_capsule_publication(entry, owner, publication)?;
     let validated = &observed.manifest;
     let checkpoint = CellCapsuleCheckpointV1::from_bytes(entry.payload(), validated.manifest.bytes_digest)?;
-    let definition = population_capsule_definition(&checkpoint);
+    let definition = population_capsule_definition(&checkpoint)?;
     let component = |name: &str| checkpoint.components().get(name).copied().ok_or(PopulationCapsuleSourceErrorV1::Binding("complete numerical component"));
     let manifest = &validated.manifest;
     let environment = component("environment")?;
