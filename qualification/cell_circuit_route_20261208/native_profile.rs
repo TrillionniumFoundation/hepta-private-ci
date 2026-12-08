@@ -111,10 +111,35 @@ impl Profile {
         }
         let raw = std::fs::read(path)?;
         let value: Value = serde_json::from_slice(&raw)?;
-        if text(&value, "profile")? != "hepta.native.cell-circuit.v1" {
-            return Err("wrong profile".into());
-        }
-        let encoder = Digest32::of_bytes(text(&value, "encoder_identity")?.as_bytes());
+        let encoder = match text(&value, "profile")? {
+            "hepta.native.cell-circuit.v1" => {
+                if value.get("encoder_digest").is_some() {
+                    return Err("v1 requires the identity preimage only".into());
+                }
+                Digest32::of_bytes(text(&value, "encoder_identity")?.as_bytes())
+            }
+            "hepta.native.cell-circuit.v2" => {
+                if value.get("encoder_identity").is_some() {
+                    return Err("v2 requires the exact encoder digest only".into());
+                }
+                let heads = std::iter::once(&value["router"]).chain(
+                    value["branches"]
+                        .as_array()
+                        .ok_or("branches")?
+                        .iter()
+                        .map(|branch| &branch["head"]),
+                );
+                if heads.into_iter().any(|head| {
+                    head.get("expected_head_digest")
+                        .and_then(Value::as_str)
+                        .is_none()
+                }) {
+                    return Err("v2 requires every exact expected head digest".into());
+                }
+                text(&value, "encoder_digest")?.parse()?
+            }
+            _ => return Err("wrong profile".into()),
+        };
         let generation = Generation::new(value["generation"].as_u64().ok_or("generation")?)?;
         let router = parse_head(&value["router"], encoder, generation)?;
         let branches = value["branches"]

@@ -60,7 +60,12 @@
     "native_evidence_v2_sealed": "1a253c021c1-e37d-1a42c",
     "exact_exported_identity_qualification": "1a253c49d51-e37d-1a48e",
     "exact_identity_upload_old_format_hash_failed_before_mutation": "1a253c49d51-e37d-1a48e",
-    "exact_exported_identity_qualification_passed": "1a253c6fd4b-e37d-1a4af"
+    "exact_exported_identity_qualification_passed": "1a253c6fd4b-e37d-1a4af",
+    "bias_rounding_actual_native_counterexamples": "1a253d43d0f-e37d-1a57e",
+    "identity_rounding_evidence_archive": "1a253d956fb-e37d-1a5d2",
+    "native_live_action_port_qualification_passed": "1a253dcebf3-e37d-1a5fa",
+    "port_evidence_archive": "1a253f5a5fe-e37d-1a7b4",
+    "actual_semantic_router_fit_v1": "1a253f78491-e37d-1a7d8"
   },
   "scope_limits": [
     "No main merge, HIA change or production model adoption.",
@@ -123,6 +128,13 @@
       "branch": "research/cell-circuit-native-execution-20261208-7846",
       "pr": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8137",
       "number": 8137
+    },
+    {
+      "stage": 5,
+      "remote_sha": "3d3d61e26561f15e29fde28ba1f356e310005dd6",
+      "tree": "c753f3d25d47b0656b93c94aeabeb5061df64a44",
+      "branch": "research/cell-circuit-native-evidence-20261208-7846",
+      "pr": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8138"
     }
   ],
   "native_qualification_v2": {
@@ -143,5 +155,69 @@
       "ambiguous digest/preimage"
     ],
     "note": "Two previously exposed cases replayed for exact identity equivalence. Raw records on remote; extension PR pending."
+  },
+  "native_live_action_port": {
+    "file": "native_inference_port.py",
+    "binary": "/Users/qianqi/hepta-circuit-route-7846-20261208/native-build-v4/native_driver",
+    "binary_sha256": "5ad21489c010418602f72e5d310eb648495e1ef641cb8675d1f0b88c22885a27",
+    "qualified_successful_calls": 5,
+    "actual_failed_child_calls": 1,
+    "pre_dispatch_refusals": 3,
+    "production_authority_claimed": false,
+    "publication": "pending stacked extension",
+    "purpose": "actual native logits before each semantic experiment action; per-episode router only at entry"
+  },
+  "integer_rounding_bug": {
+    "affected": "student hybrid integer emulator before amendment",
+    "old": "trunc(dot/Q)+bias",
+    "native": "trunc((dot+bias*Q)/Q)",
+    "actual_native_controls": [
+      {
+        "old": [
+          1,
+          0
+        ],
+        "native": [
+          0,
+          0
+        ]
+      },
+      {
+        "old": [
+          -1,
+          0
+        ],
+        "native": [
+          0,
+          0
+        ]
+      }
+    ],
+    "training_features_unchanged": true,
+    "initial_old_student_successes": "6/32, preserved",
+    "same_head_corrected_replay_job": "1a253e4df71-e37d-1a67b"
+  },
+  "owner_publication_followup": {
+    "local_review_root": "/workspace/scratch/7846dfab265e/owner_successor_20261208/review_from_8128",
+    "local_base": "3c629fa9a956981bbcc63c6de6163dbd11e38f5b",
+    "github_base": "2c17ffd4ae6ce17d2914b42ed4c9190d6e66ba63",
+    "base_codex_rs_tree": "99718d32aa4215f2c74ce9a5c0ee2d8af2a59f9f",
+    "github_base_root_tree": "d417a0219284a6e6925ead8de2a4b211c9514083",
+    "qualified_code": "40e1124570529781e3dac1ada4ace70207f09d21",
+    "qualified_codex_tree": "9921196116824dde4108d63dc285e5b4d2328a44",
+    "qualification_commit": "ca0fd12ba47065c6f163a12e7108b5d8c853d3cc",
+    "source_archive_sha256": "505deb038dfd77a304c3d48f17276f48c42a2ff1afec2da006c6fd41dc88f005",
+    "actual_source_members": 48,
+    "notes": [
+      "Two zero-byte generated lock artifacts will be excluded with an explicit file-set mapping; no source modification.",
+      "Exact code tree mapped to #8128; unavailable older local commit hashes are not GitHub ancestors.",
+      "Root owns draft publication; neuron agent continues new 3072 block-row / 128 Memory chunk / 8MiB profile.",
+      "Outside-codex MODULES.json exact bytes independently matched GitHub base SHA be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5; original manifest omission explicitly supplemented."
+    ]
+  },
+  "agent_progress_checkpoint": {
+    "chain": "BEP52 #1083 head68b9154; actual signed pair15 parent10 child15, 5Gain/10NoGain/0Negative; known future and duplicate refuse; historical-only cold replay; Evaluation false, M12 unsettled; final cost incomplete including unknown launch fenced through official retire_unobserved.",
+    "neuron": "460/460 + 6/6 primary owner tests passed; publication archive/code ready. New native block fitter461/461; actual96x3072+8retention material in progress; tie-abstain must bind signed metadata and actual consumer.",
+    "weight": "111paired states frozen lambda.01; router_fit A4/B3 (disjoint), select A2/B3/pooled4/BP4; actual shared BP626 backward407iterations residual1.896e-7 gap4.016e-10,121.7ms. Cache195/195 hashes verified. Final seeds not drawn."
   }
 }
