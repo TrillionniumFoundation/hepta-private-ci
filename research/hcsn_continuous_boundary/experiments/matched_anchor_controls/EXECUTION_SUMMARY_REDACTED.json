@@ -1,0 +1,72 @@
+{
+  "schema": "hcsn.matched-anchor-execution-summary.v1",
+  "provider": "Kaggle",
+  "accelerator": "CPU",
+  "threads": 1,
+  "terminal_state": "COLLECTED",
+  "original_science_replayed": false,
+  "original_execution_manifest_verified": true,
+  "verified_inner_files": 148,
+  "launcher_source_sha256": "0a98fd5b8430ce45a0ef6bf0ab23c2e92509d90764294447530b57da6774299e",
+  "scientific_success": true,
+  "all_six_runs_completed_20_epochs": true,
+  "costs": {
+    "whole_launcher_wall_seconds": 1519.446609555,
+    "child_cpu_seconds": 1511.323755,
+    "launcher_cpu_seconds": 2.654873141,
+    "stage_costs": [
+      {
+        "label": "qualification",
+        "success": true,
+        "status": "EXITED",
+        "returncode": 0,
+        "wall_seconds": 20.737622320000014,
+        "child_cpu_seconds": 16.807252,
+        "allowed_seconds": 150.0
+      },
+      {
+        "label": "anchor_coordinates",
+        "success": true,
+        "status": "EXITED",
+        "returncode": 0,
+        "wall_seconds": 10.90194622300001,
+        "child_cpu_seconds": 10.857833,
+        "allowed_seconds": 90.0
+      },
+      {
+        "label": "seed_271",
+        "success": true,
+        "status": "EXITED",
+        "returncode": 0,
+        "wall_seconds": 485.784490578,
+        "child_cpu_seconds": 484.49534900000003,
+        "allowed_seconds": 800.0
+      },
+      {
+        "label": "seed_577",
+        "success": true,
+        "status": "EXITED",
+        "returncode": 0,
+        "wall_seconds": 490.80879723399994,
+        "child_cpu_seconds": 489.60723100000007,
+        "allowed_seconds": 800.0
+      },
+      {
+        "label": "seed_911",
+        "success": true,
+        "status": "EXITED",
+        "returncode": 0,
+        "wall_seconds": 511.19009795500006,
+        "child_cpu_seconds": 509.5560899999999,
+        "allowed_seconds": 800.0
+      }
+    ],
+    "excludes": "Provisioning, queueing, external artifact recovery/transfer and local read-only analysis; all scientific qualification and training setup are included"
+  },
+  "recovery": "Two standard artifact-collection timeouts; official original-request manifest-enforced artifact read populated cache, then the original standard collection completed. No science replay, account rotation, endpoint adoption or ledger modification.",
+  "original_archive_sha256": "adc7693e967aaa9ea2d209083c7de317702ba628a32102cb7dd5640600da45e1",
+  "original_archive_bytes": 1020405,
+  "public_archive_sha256": "23330a0dc3cecdf597ef0b5f671b883ef98d08308167ab8ef1a8005ccb3a9b80",
+  "public_archive_bytes": 1011224,
+  "public_metadata_redaction": "Only account-identifier protocol text and dependent document manifests changed; numerical sources, all model/prediction bytes and scientific results unchanged."
+}

@@ -47,6 +47,11 @@ accuracy; the 172-parameter MLP reaches 93.802% and trains faster.
 The [twelve additional tiny SNN/Transformer fits](experiments/tiny_comparators/README.zh-CN.md)
 use the same data split and optimizer schedule, while explicitly retaining
 their architecture, causality, surrogate-gradient and compute differences.
+The [six matched anchored controls](experiments/matched_anchor_controls/RESULTS.zh-CN.md)
+are also complete: fixed local pricing reaches 91.616%, versus Hepta
+91.639%. This does not support attributing the improvement to the explicit
+pricing feedback. [Nine sealed VP models](experiments/sealed_vp/README.md)
+include six no-BP variants and three BP variable-projection comparators.
 These are development-set results, not held-out-writer or multimodal claims.
 
 An [equivalent batched reference evaluation](experiments/anchored_batching/README.zh-CN.md)
