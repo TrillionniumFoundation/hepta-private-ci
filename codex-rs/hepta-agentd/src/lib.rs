@@ -86,6 +86,8 @@ mod qualification_writer;
 mod registered_execution_basis;
 pub use observed_goal_error::ProspectiveGoalErrorPoliciesV1;
 #[cfg(unix)]
+mod event_memory_process;
+#[cfg(unix)]
 mod event_memory_process_source;
 mod external_finite_observation;
 #[cfg(unix)]
