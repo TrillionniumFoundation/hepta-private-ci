@@ -1,0 +1,389 @@
+{
+  "schema": "hepta.cell-readout-registration.qualification.v1",
+  "base_commit": "c54a7787103a01af897c686005d5b313951b710d",
+  "native_gate": {
+    "job_id": "1a257bd9d18-e37d-1e6bb",
+    "selected": 12,
+    "passed": 12,
+    "failed": 0,
+    "new_tests": 6,
+    "original_c1_impact_tests": 6,
+    "filtered": 133,
+    "automatic_retries": 0,
+    "junit_sha256": "2c37feeb065c6863d1b589e2edd7afc9ba273a1d3d63738702e0327d9d7a93dc",
+    "cases": [
+      {
+        "name": "neuron_microbatch::readout::tests::actual_signed_reconstruction_receipt_and_cold_replay",
+        "classname": "codex-hepta-infer-worker-host",
+        "timestamp": "2026-12-08T17:20:03.169-05:00",
+        "time": "0.037"
+      },
+      {
+        "name": "neuron_microbatch::readout::tests::invalid_model_or_snapshot_binding_rejects_before_intent",
+        "classname": "codex-hepta-infer-worker-host",
+        "timestamp": "2026-12-08T17:20:03.169-05:00",
+        "time": "0.037"
+      },
+      {
+        "name": "neuron_microbatch::readout::tests::mismatched_final_use_does_not_invoke_model",
+        "classname": "codex-hepta-infer-worker-host",
+        "timestamp": "2026-12-08T17:20:03.208-05:00",
+        "time": "0.021"
+      },
+      {
+        "name": "neuron_microbatch::readout::tests::observed_runtime_mismatch_never_returns_success_receipt",
+        "classname": "codex-hepta-infer-worker-host",
+        "timestamp": "2026-12-08T17:20:03.208-05:00",
+        "time": "0.028"
+      },
+      {
+        "name": "neuron_microbatch::readout::tests::observer_failure_retains_original_intent_and_cold_replay_fence",
+        "classname": "codex-hepta-infer-worker-host",
+        "timestamp": "2026-12-08T17:20:03.228-05:00",
+        "time": "0.030"
+      },
+      {
+        "name": "neuron_microbatch::readout::tests::registered::registered_readout_cold_owner_load_and_existing_replay_fence",
+        "classname": "codex-hepta-infer-worker-host",
+        "timestamp": "2026-12-08T17:20:03.236-05:00",
+        "time": "0.368"
+      },
+      {
+        "name": "neuron_microbatch::readout::tests::registered::registered_readout_postcheck_keeps_completed_terminal_acknowledgement",
+        "classname": "codex-hepta-infer-worker-host",
+        "timestamp": "2026-12-08T17:20:03.259-05:00",
+        "time": "8.790"
+      },
+      {
+        "name": "neuron_microbatch::readout::tests::registered::registered_readout_rechecks_actual_time_after_claim_wait",
+        "classname": "codex-hepta-infer-worker-host",
+        "timestamp": "2026-12-08T17:20:03.604-05:00",
+        "time": "8.465"
+      },
+      {
+        "name": "neuron_microbatch::readout::tests::registered::registered_readout_selector_mismatch_and_expiry_never_call_model",
+        "classname": "codex-hepta-infer-worker-host",
+        "timestamp": "2026-12-08T17:20:12.070-05:00",
+        "time": "4.401"
+      },
+      {
+        "name": "neuron_microbatch::readout::tests::registered::registered_readout_withdrawal_refuses_even_with_identical_current",
+        "classname": "codex-hepta-infer-worker-host",
+        "timestamp": "2026-12-08T17:20:16.471-05:00",
+        "time": "1.686"
+      },
+      {
+        "name": "neuron_microbatch::readout::tests::revoked_final_use_does_not_invoke_model",
+        "classname": "codex-hepta-infer-worker-host",
+        "timestamp": "2026-12-08T17:20:18.157-05:00",
+        "time": "0.106"
+      },
+      {
+        "name": "neuron_microbatch::readout::tests::registered::registered_readout_rejects_signed_but_wrong_typed_interpretations",
+        "classname": "codex-hepta-infer-worker-host",
+        "timestamp": "2026-12-08T17:20:12.049-05:00",
+        "time": "15.704"
+      }
+    ],
+    "scope": "Real worker-host crate compiled; only this 12-test selection executed, not all 145 tests or all crates.",
+    "cost_scope": "Command wall49.667446971987374 seconds includes compiler24.76 seconds and nextest24.585 seconds. Do not add nested durations."
+  },
+  "numerical_accounting": {
+    "new_warm_readouts": 1,
+    "new_cold_readouts": 1,
+    "new_completed_but_late_refusal_readouts": 1,
+    "new_other_negative_readouts": 0,
+    "original_c1_impact_readouts": 4,
+    "total_readouts": 7,
+    "encoder_forwards": 0,
+    "fit_steps": 0,
+    "independent_scientific_samples": 0,
+    "basis": "Frozen source call graph, real returned numerics, per-test begin/finish counters and assertions; not an independent hardware invocation meter."
+  },
+  "observed_boundaries": {
+    "claim_wait": {
+      "artifact_expires_at_seconds": 1796768411,
+      "observed_now_seconds": 1796768412,
+      "model_calls": 0,
+      "durable_intent_sequence": 1
+    },
+    "completed_late_refusal": {
+      "model_calls": 1,
+      "preserved_terminal_metric_sequence": 2,
+      "reader_closed": true
+    },
+    "withdrawal": "Both direct and inherited declared dataset withdrawal rejected with unchanged original CURRENT receipt and witness.",
+    "cold_scope": "Same OS test process: drop and reopen owner/worker/model file-backed instances; fresh plan computes, original plan replay refuses."
+  },
+  "commands": {
+    "native-gate-v1": {
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--lib",
+        "-E",
+        "test(neuron_microbatch::readout)",
+        "--test-threads",
+        "2",
+        "--success-output",
+        "immediate",
+        "--retries",
+        "0",
+        "--no-fail-fast"
+      ],
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/cell-readout-registration-v1/source/codex-rs",
+      "started_unix_ns": 1796768288103261852,
+      "finished_unix_ns": 1796768288258563163,
+      "wall_seconds": 0.15530294296331704,
+      "children_user_seconds": 0.103367,
+      "children_system_seconds": 0.033645999999999995,
+      "exit_code": 2,
+      "stdout_bytes": 0,
+      "stderr_bytes": 320
+    },
+    "native-gate-v2": {
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--lib",
+        "-E",
+        "test(neuron_microbatch::readout)",
+        "--test-threads",
+        "2",
+        "--success-output",
+        "immediate",
+        "--retries",
+        "0"
+      ],
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/cell-readout-registration-v1/source/codex-rs",
+      "started_unix_ns": 1796768378098309331,
+      "finished_unix_ns": 1796768427765754269,
+      "wall_seconds": 49.667446971987374,
+      "children_user_seconds": 14.482077,
+      "children_system_seconds": 2.877872,
+      "exit_code": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 45854
+    },
+    "native-identity-metadata-v2": {
+      "argv": [
+        "cargo",
+        "metadata",
+        "--no-deps",
+        "--format-version=1"
+      ],
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/cell-readout-registration-v1/source/codex-rs",
+      "started_unix_ns": 1796768427768115492,
+      "finished_unix_ns": 1796768427891856234,
+      "wall_seconds": 0.12374281696975231,
+      "children_user_seconds": 0.058718999999999966,
+      "children_system_seconds": 0.01663699999999979,
+      "exit_code": 0,
+      "stdout_bytes": 1041656,
+      "stderr_bytes": 0
+    },
+    "native-binary-list-v2": {
+      "argv": [
+        "cargo",
+        "nextest",
+        "list",
+        "--cargo-metadata",
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/cell-readout-registration-v1/evidence/native-identity-metadata-v2.stdout",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--lib",
+        "-E",
+        "test(neuron_microbatch::readout)",
+        "--message-format",
+        "json"
+      ],
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/cell-readout-registration-v1/source/codex-rs",
+      "started_unix_ns": 1796768427891998731,
+      "finished_unix_ns": 1796768429461589305,
+      "wall_seconds": 1.569591484963894,
+      "children_user_seconds": 0.6547230000000006,
+      "children_system_seconds": 0.2700720000000003,
+      "exit_code": 0,
+      "stdout_bytes": 27935,
+      "stderr_bytes": 40069
+    },
+    "just-fix-v1": {
+      "argv": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-infer-worker-host"
+      ],
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/cell-readout-registration-v1/source/codex-rs",
+      "started_unix_ns": 1796768717950897651,
+      "wall_seconds": 20.116706352040637,
+      "children_user_seconds": 0.119007,
+      "children_system_seconds": 0.044372,
+      "exit_code": 101,
+      "stdout_bytes": 0,
+      "stderr_bytes": 262
+    },
+    "just-fix-v2": {
+      "argv": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--allow-no-vcs"
+      ],
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/cell-readout-registration-v1/source/codex-rs",
+      "started_unix_ns": 1796768894130113761,
+      "wall_seconds": 15.019286303024273,
+      "children_user_seconds": 7.503468,
+      "children_system_seconds": 1.617387,
+      "exit_code": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 52601
+    },
+    "just-fmt-v2": {
+      "argv": [
+        "just",
+        "fmt",
+        "--base",
+        "c391735d6757806b0607a98c9a57e40b1cbc61f0"
+      ],
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/cell-readout-registration-v1/source/codex-rs",
+      "started_unix_ns": 1796768909162635474,
+      "wall_seconds": 0.37787645997013897,
+      "children_user_seconds": 0.09675499999999992,
+      "children_system_seconds": 0.051571000000000033,
+      "exit_code": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    "just-fmt-check-v2": {
+      "argv": [
+        "just",
+        "fmt",
+        "--base",
+        "c391735d6757806b0607a98c9a57e40b1cbc61f0",
+        "--check"
+      ],
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/cell-readout-registration-v1/source/codex-rs",
+      "started_unix_ns": 1796768909540618243,
+      "wall_seconds": 0.09336728998459876,
+      "children_user_seconds": 0.07107499999999956,
+      "children_system_seconds": 0.021569999999999867,
+      "exit_code": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    "bazel-lock-update": {
+      "command": [
+        "just",
+        "bazel-lock-update"
+      ],
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/cell-readout-registration-v1/source",
+      "exit_code": 0,
+      "wall_seconds": 31.881957613979466,
+      "before_sha256": "366b2121f31377b8262528a3afb8d0168b56b4f5d23b61d8eb2af2242a7f60a1",
+      "after_sha256": "366b2121f31377b8262528a3afb8d0168b56b4f5d23b61d8eb2af2242a7f60a1",
+      "stdout_bytes": 18,
+      "stderr_bytes": 2123
+    }
+  },
+  "bazel_asset_preparation": {
+    "official_url": "https://releases.bazel.build/9.0.0/release/bazel-9.0.0-linux-x86_64",
+    "version_pin": "9.0.0",
+    "bytes": 65821854,
+    "sha256": "c44a93f25398c68f904fa1d19b61d321de6c0d2f09dca375d7bc0dc9b9428403",
+    "asset_prep_wall_seconds": 429.0129707629676
+  },
+  "failed_attempts": [
+    {
+      "kind": "local request persistence",
+      "reason": "Shell per-argument limit before h_process_start; no remote model/build dispatch."
+    },
+    {
+      "job_id": "1a257bc3e9d-e37d-1e6a7",
+      "exit_code": 2,
+      "reason": "Duplicate --no-fail-fast rejected by nextest before compilation/tests; original run-nextest wrapper supplies this flag.",
+      "model_calls": 0
+    },
+    {
+      "job_id": "1a257c2c005-e37d-1e6f5",
+      "exit_code": 101,
+      "reason": "Cargo VCS guard rejected partial independently archived Git fixture; no source edits. Subsequent original just fix used formal --allow-no-vcs on owned isolated source.",
+      "model_calls": 0
+    }
+  ],
+  "source_and_binary": {
+    "gate_exit_code": 0,
+    "source_unchanged": true,
+    "binaries": [
+      {
+        "path": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/target/debug/deps/codex_hepta_infer_worker_host-1432548832ccc1da",
+        "sha256": "75790e8bbfee1910780fdd6c721380d32a446ab141355fa15b1d882204170566",
+        "bytes": 498923008,
+        "mtime_ns": 1796768402781181024,
+        "dependency_file_sha256": "68799624a8fd8f3e2dd6f0eeffdc31d414af1f8fd994ec4f68c5a7cff1f9add4",
+        "dependency_file_contains_exact_source_root": false
+      }
+    ]
+  },
+  "junit_location_correction": {
+    "reports": [
+      {
+        "path": "/home/qian-qi/.local/share/hepta-cell-audit-043f/cell-readout-registration-v1/source/codex-rs/target/nextest/local/junit.xml",
+        "sha256": "2c37feeb065c6863d1b589e2edd7afc9ba273a1d3d63738702e0327d9d7a93dc",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "mtime_ns": 1796768427754445528
+      }
+    ],
+    "no_behavior_rerun": true
+  },
+  "binary_path_interpretation": "Original .d uses relative paths resolved against recorded native command cwd. False absolute-root substring field is retained; compiler output names exact C2 source and ELF mtime lies inside compile interval. Do not relabel as compiler-artifact fresh=false.",
+  "retained_tested_binary": {
+    "binaries": [
+      {
+        "path": "/home/qian-qi/.local/share/hepta-cell-audit-043f/cell-readout-registration-v1/frozen-native/codex_hepta_infer_worker_host-1432548832ccc1da",
+        "sha256": "75790e8bbfee1910780fdd6c721380d32a446ab141355fa15b1d882204170566",
+        "bytes": 498923008
+      }
+    ],
+    "reason": "Preserve actual tested ELF before shared-cache handoff; binary is retained on Rog, excluded from small Git evidence archive."
+  },
+  "formatting_fixture": {
+    "fixture_base": "c391735d6757806b0607a98c9a57e40b1cbc61f0",
+    "upstream_commit": "c54a7787103a01af897c686005d5b313951b710d",
+    "scope": [
+      "codex-rs/Cargo.lock",
+      "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs",
+      "codex-rs/hepta-infer-worker-host/src/neuron_readout.rs",
+      "codex-rs/hepta-infer-worker-host/src/neuron_readout_artifact.rs",
+      "codex-rs/hepta-infer-worker-host/src/neuron_readout_registered.rs",
+      "codex-rs/hepta-infer-worker-host/src/neuron_readout_registered_owner_tests.rs",
+      "codex-rs/hepta-infer-worker-host/src/neuron_readout_registered_tests.rs",
+      "codex-rs/hepta-infer-worker-host/src/neuron_readout_test_support.rs",
+      "codex-rs/hepta-infer-worker-host/src/neuron_readout_tests.rs"
+    ],
+    "warning": "Git fixture commits contain only exact changed-scope preimages, not the real upstream repository tree. True source identity is pinned by the independent upstream preimage manifest."
+  },
+  "out_of_scope_source_edits": [],
+  "post_format_behavior_reruns": false,
+  "limits": [
+    "Fixture writer, selector, FinalUse signer, runtime/calibration and resource claims are explicitly controlled. Real generic owners, canonical decoder, arithmetic, signed-grant verifier/fence and WAL fsync/reopen are used.",
+    "Only complete registered signed V2 declaration ancestry is checked. Ancestor payloads are not all redecoded; training/data authenticity is not inferred.",
+    "Artifact CURRENT and withdrawal are not protected by the FinalUse fence as a distributed transaction. Late failures preserve the actual historical acknowledgement.",
+    "One diagonal reconstruction head, compatible width5..64. No GoalError1024D tensor projection, task utility, calibration, independent verification or RSI efficacy claim.",
+    "No new issuer, parallel registry, public receipt minting, inference.control installation, default Agentd composition or adoption authority. Existing C1 lower-level API remains compatible."
+  ],
+  "original_archive": {
+    "path": "qualification/cell_readout_registration_20261208/native-evidence.tar.xz",
+    "bytes": 1222072,
+    "sha256": "a6682509c47a7c8ac59c76e437d007207e1e55b2058d3960ef1b282bf322a878",
+    "git_blob": "68f20cf9bf65e2f0bd489f38e979bb2ecb55c2e9"
+  }
+}
