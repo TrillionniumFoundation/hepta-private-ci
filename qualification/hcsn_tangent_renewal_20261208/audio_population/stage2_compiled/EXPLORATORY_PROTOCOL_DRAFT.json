@@ -1,0 +1,69 @@
+{
+  "id": "compiled-population-audio-followup-v1-draft",
+  "status": "DRAFT_NOT_EXECUTABLE. No stage-two fit has been run. Final source/receipt identities and the execution wrapper must be frozen after all three stage-one scientific runs complete and before a separate dispatch greenlight.",
+  "prospective_boundary": "This follow-up was designed after seeing the negative stage-one outcomes for seeds 271 and 577. It is an exploratory implementation follow-up on the same known calibration/development data, not a new independent test or a prospectively untouched architecture comparison.",
+  "objective": "Determine whether an exactly equivalent compiled backend permits more complete population updates and improves the fixed final calibration/development endpoint under the same 30-process-CPU-second fit budget.",
+  "seeds": [271, 577, 911],
+  "order": [271, 577, 911],
+  "arms": ["compiled_population"],
+  "reference_stage_one": {
+    "protocol_sha256": "a99a43d5b3a762c795d227edb9c86aa0e5b3ca3e441ee3d3dc9f277f2a37d923",
+    "source_manifest_sha256": "9af5544749cb224be3a00fda3bc91aae9d519eed1b4d294e7cbd7df3e1dc6953",
+    "mother_bundle_sha256": "4919cf9a4cd96fc36b5726a93cc9355bfeef7466e91a47a66d24991120bc2b60",
+    "reference_arms": ["population", "leaky", "lif", "transformer"],
+    "required_before_freeze": "Bind the already sealed three RESULTS, FIT_SEAL, RUN_MANIFEST and complete scientific artifact inventories by exact SHA256. Reference all three seeds without selection.",
+    "no_baseline_rerun": true,
+    "comparison_limit": "Stage-one baselines and uncompiled population were measured earlier on the same allocated CPU runtime. Stage two does not re-create stage one's rotated four-arm order or simultaneous paired execution; hardware contention and temporal drift remain possible. Cached reference outcomes must be labeled as stage-one measurements."
+  },
+  "unchanged_science": {
+    "model": "Exactly the original 304-parameter, two-layer full density-plus-age population, fixed D/r/c/L/a/d, initial stationary law, encoder, C/h head, feature centering/scaling and topology.",
+    "data": "Exact old_cal/new_cal/old_dev/new_dev byte identities from the original protocol; no historical test access or pretrained receiver.",
+    "normalization": "The same combined-calibration per-band mean/std construction, checked against the original seed's sealed normalization arrays.",
+    "initialization": "Use the same seed in the unchanged PopulationAudio initializer. Native compilation and diagnostic checks must not consume its private RNG or the batch-stream RNG.",
+    "minibatch_order": "Use the unchanged fit helper's generator(seed+100000), batch size 32 and wrapped shuffled passes. Compiled and reference arms therefore share the same update-indexed batch prefix; different numbers of completed updates are an intended endpoint.",
+    "optimizer": "Reuse the original fit configuration and algorithm: Adam lr .01, beta1 .9, beta2 .999, epsilon 1e-8, global gradient clip 5, no decay, no update-count cap, same conservative CPU admission and over-budget noncommit rule.",
+    "selection": "Last admitted completed update only. No loss- or development-selected checkpoint, extended run, altered duration, readout normalization, whitening, or parameter preconditioner."
+  },
+  "declared_implementation_change": {
+    "source": "The independently validated population_acceleration C helpers and bridge, with final hashes supplied by its reviewed manifest.",
+    "substitutions": {
+      "private_batch.bernoulli_with_derivative": "Kernels.bernoulli -> hcsn_bernoulli",
+      "private_batch.reset_source": "Kernels.reset -> hcsn_reset",
+      "private_batch.tridiagonal_solve": "Kernels.solve -> hcsn_thomas",
+      "private_audio.batch_fv": "Private batch module containing those declared substitutions"
+    },
+    "reference_preservation": "The original twenty files and the original imported module bindings remain unchanged. A new explicitly identified stage-two runner calls the unchanged fit/score helpers with the candidate model; it must not claim that the twenty legacy hashes alone identify the actual executed model.",
+    "no_ring_rewrite": true,
+    "numerics": "Same float64 equations, branch predicates, finite checks and reset smoothing; different scalar reduction order is admitted only within the previously specified numerical tolerances."
+  },
+  "actual_execution_identity": {
+    "legacy": "All twenty frozen source hashes and four data-role hashes",
+    "backend": "Exact C source, Python bridge, final reviewed manifest, stage-two runner and frozen final protocol hashes",
+    "compiler": "Compiler version, exact flags, fresh compilation CPU/wall, produced native binary SHA256, loaded library identity and platform",
+    "runtime": "Python/NumPy/SciPy versions, one-thread BLAS state, declared substitution map and relevant validated test receipt identities",
+    "source_recheck": "Verify every legacy and backend role before fitting and again before decoding development arrays; no source changes between seeds."
+  },
+  "cost_accounting": {
+    "fit_cpu_seconds_per_seed": 30.0,
+    "fresh_compile_each_seed": true,
+    "include_in_full_workflow": ["interpreter/import startup measured by the wrapper", "source/data hashes", "input transfer separately reported", "fresh compiler child and parent CPU", "native library loading", "all primitive/full-chain/seed-specific numerical checks actually run", "model and optimizer setup", "all fit work including discarded over-budget trials", "checkpoint and seal I/O", "four-panel final scoring", "final mesh check", "artifact creation and wrapper runtime"],
+    "fit_budget_scope": "Keep the same original update-budget definition; show all other costs separately and in the full child/wrapper totals. Do not treat a 30-second fit budget as a 30-second complete experiment.",
+    "reference_costs": "Show each stage-one arm's actual fit CPU, setup, scoring and available full-run overhead. Do not invent an exact per-arm allocation of shared stage-one preparation or common audit costs.",
+    "native_source_authoring_and_review": "Report that these development costs exist and were not measured by the five-second numerical utility; do not credit them as free training work."
+  },
+  "evaluation": {
+    "pre_fit": "Same seed-specific population joint-gradient and initial 16-cal-example mesh gates; separately verify the declared C backend identity and finite-domain gates before fitting.",
+    "seal_before_dev": "Seal this seed's sole candidate before any stage-two development arrays are decoded. The dataset has already been evaluated in stage one, so this is procedural candidate sealing, not a claim of renewed blinding.",
+    "panels": ["old_cal", "new_cal", "old_dev", "new_dev"],
+    "endpoint": "One final endpoint on each panel for each of the three fixed seeds; no selection.",
+    "final_mesh": "Same 16 calibration inputs, fine grid and numerical gates as stage one. Retain and flag a failed qualification instead of substituting another model.",
+    "retain": "All final theta, exact normalizer, logits/labels/speaker/record indexes, source/backend/compile identity, fit trace, failed trial costs, clocks, seals and failures.",
+    "analysis": "Independent recount; show all seeds, arithmetic means and paired per-seed changes against the corresponding frozen uncompiled population. Present cached baseline results and their full available costs. No new hypothesis-test or large-model scaling claim."
+  },
+  "failure_and_dispatch": {
+    "dispatch_gate": "All stage-one seeds completed or their failures conclusively retained; final stage-two source/protocol/package published and independently reviewed; separate explicit root greenlight.",
+    "resource": "Use the same allocated CPU runtime as stage one if it remains available. If allocation changes, disclose it before running rather than silently treating timings as the same-device comparison.",
+    "sequence": "Three independent seed runs, sequential, with no alteration based on the first observed stage-two result.",
+    "failure": "Persist last admitted state, partial metrics and actual costs. No automatic rerun, seed replacement, backend substitution or optimizer adjustment."
+  }
+}

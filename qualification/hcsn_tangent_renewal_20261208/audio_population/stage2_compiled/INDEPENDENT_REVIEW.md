@@ -1,0 +1,13 @@
+# Independent review of the compiled-only follow-up
+
+The root reviewer read the complete final protocol, execution runner, synthetic backend checks, two-update adapter validation, and cloud wrapper. The separate C/ctypes review is retained in `../../theory/population_acceleration/INDEPENDENT_REVIEW.md`. This review performed no real-audio fit and did not repeat the author validation as a new experiment.
+
+The implementation reuses the original fit, score, gradient and mesh routines. It preserves the initializer and private batch RNG, verifies the exact original calibration normalizer and first minibatch, and keeps the original 30-process-CPU-second admission rule. The full compiled execution has its own composite identity; twenty unchanged legacy hashes are not treated as the identity of the patched model. All source/data roles are checked before fit and again before development decoding, with the native library and sealed checkpoint additionally checked before scoring.
+
+The sole last-admitted candidate is sealed before development decoding. The protocol correctly describes this as procedural sealing after stage-one outcomes were already observed. All four panel scores and the final mesh result are retained, including a failing final gate. Cached stage-one references are identified as earlier measurements, with timing drift and differing arm order disclosed.
+
+Full CPU includes both the parent process and reaped compiler/version subprocesses. The update budget remains the original process-CPU definition. The wrapper's child-tree CPU must not have compilation added twice. Source authoring/review, transfers and scheduling are not misrepresented as free or as measured fit work.
+
+The observed author receipt passes the synthetic primitive/full-chain gates and exactly two original-optimizer updates per backend. The two input batches, including the epoch-wrapped second batch, match exactly; final parameter discrepancies are at most 5.83e-15. Its artificial admission clock is explicitly test-only; actual validation CPU/wall are separately reported. Injected invalid-seed and pre-forward failures retain receipts/initial partial state with no successful update and no real data decoded. The root checked the receipt against the reviewed source hashes.
+
+No blocking inconsistency was found. Dispatch still requires publication of the final manifest/overlay/cloud identities and explicit root greenlight. The check supports faithful implementation and evidence accounting; it does not predict task accuracy, a training-speed advantage, or large-model scalability. The exact reviewed hashes and check scope are in `INDEPENDENT_REVIEW.json`.

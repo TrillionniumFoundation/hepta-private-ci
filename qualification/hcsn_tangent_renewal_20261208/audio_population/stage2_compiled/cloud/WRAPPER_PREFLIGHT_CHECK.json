@@ -1,0 +1,30 @@
+{
+  "harness_setup_note": "An initial synthetic payload length assertion failed before invoking the wrapper; the setup was corrected to exactly 28 bytes, without modifying the wrapper.",
+  "passed": true,
+  "scenarios": [
+    {
+      "compiler_invocations": 0,
+      "compiler_probe_calls": [],
+      "failure_artifact_only_contains_wrapper_receipt": true,
+      "failure_code_observed": "ORIGINAL_INPUT_PART_UNAVAILABLE",
+      "fit_updates": 0,
+      "passed": true,
+      "scenario": "missing_part",
+      "scientific_child_started": false
+    },
+    {
+      "compiler_invocations": 0,
+      "compiler_probe_calls": [
+        "cc"
+      ],
+      "failure_artifact_only_contains_wrapper_receipt": true,
+      "failure_code_observed": "CC_UNAVAILABLE",
+      "fit_updates": 0,
+      "passed": true,
+      "scenario": "missing_cc",
+      "scientific_child_started": false
+    }
+  ],
+  "scope": "Two synthetic preflight fault injections. Test-only Path mapping redirects the fixed cloud input/work roots into a temporary directory; shutil.which is a no-compiler probe. Four synthetic 7-byte parts exercise the missing-cc branch. No real data read, process spawned, compiler invoked, or fitting performed. This verifies failure-artifact custody, not scientific correctness.",
+  "seed_runner_sha256": "c81ec45a291c195255cdb93c6ca6d5dba138421be8e725200bedb11d6c312268"
+}

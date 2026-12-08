@@ -1,0 +1,78 @@
+{
+  "schema": "hcsn-audio-population-compiled-cloud-v1",
+  "scope": "Frozen preparation of a separately authorized exploratory compiled-population follow-up. No compilation, fitting, or cloud dispatch occurs during wrapper preparation.",
+  "dispatch_gate": "Scientific source/protocol/overlay and cloud helper/protocol/transport manifest identities reviewed and published, followed by explicit coordinator greenlight. No dispatch is implied by this file.",
+  "original_bundle_sha256": "4919cf9a4cd96fc36b5726a93cc9355bfeef7466e91a47a66d24991120bc2b60",
+  "original_bundle_bytes": 617491,
+  "original_source_manifest_sha256": "9af5544749cb224be3a00fda3bc91aae9d519eed1b4d294e7cbd7df3e1dc6953",
+  "original_training_protocol_sha256": "a99a43d5b3a762c795d227edb9c86aa0e5b3ca3e441ee3d3dc9f277f2a37d923",
+  "original_transport_manifest_sha256": "93d44e9aa8d82712601c0251d2b8e8e169cac319e64a5f2c1487133cda7a6821",
+  "overlay_sha256": "532742342fbbdcfcefd6c05365486b86b84c805020d316fbe643b5fede677fc0",
+  "overlay_bytes": 99171,
+  "stage2_source_manifest_path": "audio_population/stage2_compiled/SOURCE_MANIFEST.json",
+  "stage2_source_manifest_sha256": "f956c744b4345bd9de01be4943aecc87f3d507a9e3c5b552dd0d02045b25e3c7",
+  "stage2_training_protocol_path": "audio_population/stage2_compiled/TRAINING_PROTOCOL.json",
+  "stage2_training_protocol_sha256": "aa1e4da3b1e5b5c5e449b7052c8976496da161407027ffdd3e7526bd8809eebf",
+  "entrypoint": "audio_population/stage2_compiled/run_compiled_population.py",
+  "official_source_bytes_max": 262144,
+  "transport": {
+    "mode": "One inline immutable overlay per scientific source; reuse the original four content-addressed data parts.",
+    "new_data_transfer_jobs": 0,
+    "expected_original_parts": 4,
+    "expected_overlay_members": 34,
+    "original_member_overwrite_forbidden": true,
+    "base64_sources_and_overlay_not_git_blobs": true
+  },
+  "scientific_runs": {
+    "seeds_in_order": [
+      271,
+      577,
+      911
+    ],
+    "arms": [
+      "compiled_population"
+    ],
+    "official_wall_cap_seconds": 600,
+    "child_wall_timeout_seconds": 540,
+    "interrupt_grace_seconds": 15,
+    "terminate_grace_seconds": 5,
+    "kill_grace_seconds": 5,
+    "fit_cpu_ceiling_seconds_per_seed": 30,
+    "aggregate_fit_cpu_ceiling_seconds": 90,
+    "unique_workspace": "overlay SHA256 plus seed",
+    "fresh_native_build_per_seed": true,
+    "build_outside_scientific_package": true,
+    "no_baseline_rerun": true,
+    "no_quality_dependent_order_or_retry": true
+  },
+  "preflight": {
+    "verify_original_four_parts": true,
+    "verify_complete_original_archive": true,
+    "verify_twenty_original_sources": true,
+    "verify_four_original_cal_dev_input_roles": true,
+    "verify_overlay_exact_member_set_and_hashes": true,
+    "verify_stage2_manifest_and_protocol": true,
+    "required_compiler": "cc",
+    "compiler_probe": "shutil.which only; no compiler invocation",
+    "missing_part_or_compiler": "Write an explicit failure artifact with zero compiler invocations and zero fit updates; do not install tools or change the scientific protocol."
+  },
+  "environment": {
+    "resource": "Same already allocated Colab CPU runtime used for stage one if still available; disclose any resource change before any fit.",
+    "allocation_changes_by_wrapper": false,
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    }
+  },
+  "failure_and_evidence": {
+    "automatic_scientific_retry": false,
+    "preserve_existing_workspace_and_artifact": true,
+    "preserve_stdout_stderr_scientific_partial_and_native_build": true,
+    "reconcile_unknown_effect": "Only the original scientific key/provider identity; no replacement key or account.",
+    "retrieval": "Official artifact fetch, full SHA256 and size check, version-pinned chunks, safe local extraction and per-member inventory checks.",
+    "independent_recount": "Hand each retrieved scientific seed to the independent reviewer immediately; do not wait for quality feedback before executing the remaining frozen seed order.",
+    "costs": "Preserve compiler, scientific verification, fit, full workflow, child-tree CPU, provider wall and transport scopes separately. No fit-time advantage is claimed by this execution protocol."
+  }
+}

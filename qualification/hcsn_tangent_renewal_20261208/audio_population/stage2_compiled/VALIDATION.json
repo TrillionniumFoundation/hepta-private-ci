@@ -1,0 +1,203 @@
+{
+  "all_checks_passed": true,
+  "backend_checks": {
+    "chain_absolute_errors": {
+      "emission": 6.661338147750939e-16,
+      "features": 5.810781543436061e-16,
+      "final_state_active": 3.469446951953614e-17,
+      "final_state_coordinate": 5.551115123125783e-17,
+      "final_state_refractory": 2.949029909160572e-17,
+      "initial_gradient_active": 1.1102230246251565e-15,
+      "initial_gradient_coordinate": 4.440892098500626e-16,
+      "initial_gradient_refractory": 8.881784197001252e-16,
+      "input_gradient": 2.6020852139652106e-18,
+      "logits": 1.5265566588595902e-16,
+      "parameter_baseline_raw": 1.3877787807814457e-16,
+      "parameter_boundary_raw": 1.3877787807814457e-16,
+      "parameter_encoder_bias": 2.42861286636753e-17,
+      "parameter_encoder_weight": 2.7755575615628914e-17,
+      "parameter_head_bias": 0.0,
+      "parameter_head_weight": 1.052977149917922e-15,
+      "parameter_self_raw": 2.42861286636753e-17,
+      "parameter_time_raw": 6.505213034913027e-19
+    },
+    "initial_theta_equal": true,
+    "joint_finite_difference": [
+      {
+        "absolute_error": 6.306621891383202e-13,
+        "step": 0.0001
+      },
+      {
+        "absolute_error": 1.2420287021086551e-11,
+        "step": 1e-05
+      },
+      {
+        "absolute_error": 2.4438959189687637e-09,
+        "step": 1e-06
+      }
+    ],
+    "maximum_mass_drift": 3.9968028886505635e-15,
+    "minimum_mass": 0.00031254778736876924,
+    "original_module_bindings_unchanged": true,
+    "passed": true,
+    "primitive": {
+      "bernoulli_derivative_error": 3.3306690738754696e-16,
+      "bernoulli_scaled_value_error": 1.0126347059660128e-16,
+      "rejections": {
+        "nonfinite_bernoulli": true,
+        "nonpositive_pivot": true
+      },
+      "reset_db_error": 3.1086244689504383e-15,
+      "reset_mass_error": 3.3306690738754696e-16,
+      "reset_source_error": 5.551115123125783e-17,
+      "scalar_shape_preserved": true,
+      "thomas_errors": {
+        "False": 0.0,
+        "True": 0.0
+      }
+    },
+    "scope": "Fixed synthetic primitive and complete-chain checks, no optimizer update or data file decoding."
+  },
+  "compile": {
+    "compiler": "cc",
+    "compiler_child_cpu": 0.135672,
+    "flags": [
+      "-O3",
+      "-std=c11",
+      "-fPIC",
+      "-shared",
+      "-fno-fast-math",
+      "-ffp-contract=off"
+    ],
+    "library_bytes": 15600,
+    "library_sha256": "5609443fe754c38b2d9fa9d212b2573c4a0ce16d8690662bbf0bb4111b96902d",
+    "parent_cpu": 0.0003418109999997476,
+    "returncode": 0,
+    "source_sha256": "fef5889214346d214bee6f0dbc910f05dc56d1dfe756686a01ebccfb4c041295",
+    "wall": 0.1362854189974314
+  },
+  "complete_validation_cost": {
+    "compiler_and_other_child_cpu": 0.136757,
+    "parent_cpu": 5.274436973,
+    "scope": "Imports after time import, fresh compile/load, all synthetic gates, four total synthetic optimizer updates, both failure probes and validation work through receipt preparation. Excludes source authoring/review, initial interpreter startup and final receipt serialization.",
+    "total_cpu": 5.4111939730000005,
+    "wall": 3.9095104660009383
+  },
+  "failure_checks": {
+    "clock_files_retained": true,
+    "data_arrays_decoded": 0,
+    "invalid_seed_exit": 1,
+    "invalid_seed_no_build_created": true,
+    "invalid_seed_phase": "arguments",
+    "partial_initial_theta_retained_exactly": true,
+    "partial_sha256_matches": true,
+    "pre_forward_updates": 0,
+    "successful_updates_in_failure_probes": 0
+  },
+  "legacy_manifest_sha256": "9af5544749cb224be3a00fda3bc91aae9d519eed1b4d294e7cbd7df3e1dc6953",
+  "scope": "No actual audio array or real label was decoded. One compiled library; synthetic backend checks and exactly two synthetic updates per backend; failure probes have zero successful forwards/updates.",
+  "source_sha256": {
+    "TRAINING_PROTOCOL.json": "aa1e4da3b1e5b5c5e449b7052c8976496da161407027ffdd3e7526bd8809eebf",
+    "backend_checks.py": "d6da0c15e444049db534a5336639bcc2f619722507c982f7b8f8fccef27bee00",
+    "run_compiled_population.py": "768ecdc3f9502d9b1e536a6822d6ceefb8b0a33e47e8146edc3b39cf2c97c48f",
+    "verify_stage2.py": "8d96362bfcb14dad9d074e6c8b8d1adc679f2aea60f26081eaaf9d6ef4aa5ccc"
+  },
+  "two_update_path_equivalence": {
+    "actual_validation_cost": {
+      "children_cpu": 0.0,
+      "parent_cpu": 2.739693924,
+      "total_cpu": 2.739693924,
+      "wall": 2.74697361699873
+    },
+    "batch_size": 32,
+    "clock": "Deterministic test-only process_time increments; optimizer and batching are the unchanged fit function. These artificial clock values are not reported as execution measurements.",
+    "examples": 37,
+    "first_and_wrapped_second_batch_indices": [
+      [
+        5,
+        33,
+        26,
+        25,
+        21,
+        6,
+        2,
+        15,
+        13,
+        14,
+        22,
+        29,
+        11,
+        10,
+        17,
+        16,
+        9,
+        4,
+        31,
+        0,
+        32,
+        24,
+        12,
+        1,
+        18,
+        7,
+        20,
+        19,
+        3,
+        28,
+        27,
+        36
+      ],
+      [
+        23,
+        34,
+        30,
+        8,
+        35,
+        27,
+        32,
+        12,
+        23,
+        8,
+        11,
+        28,
+        14,
+        30,
+        0,
+        25,
+        9,
+        29,
+        22,
+        26,
+        24,
+        1,
+        31,
+        7,
+        2,
+        16,
+        17,
+        20,
+        35,
+        34,
+        4,
+        3
+      ]
+    ],
+    "initial_theta_equal": true,
+    "kind": "Synthetic-only fixed-update validation, not a formal fit or measured fit-budget trial.",
+    "maximum_theta_error_by_group": {
+      "baseline_raw": 6.938893903907228e-18,
+      "boundary_raw": 4.7704895589362195e-18,
+      "encoder_bias": 3.469446951953614e-18,
+      "encoder_weight": 2.7755575615628914e-17,
+      "head_bias": 3.469446951953614e-18,
+      "head_weight": 5.828670879282072e-15,
+      "self_raw": 1.0408340855860843e-17,
+      "time_raw": 5.551115123125783e-17
+    },
+    "passed": true,
+    "prefix_equal": true,
+    "seed": 271,
+    "synthetic_rng_seed": 2026120805,
+    "updates_each": 2
+  }
+}
