@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.runtime.ips-dataset-independent.phase.v1",
+  "code_commit": "757fd2e",
+  "base_commit": "e02525a",
+  "changed_lines": 359,
+  "source_package_sha256": "817e322a4515f8c45e4f956c44250b0edb97256b75d39d9b082d47a91bbcbbae",
+  "source_package_bytes": 37782,
+  "estimator_schema": "IpsOnlyDatasetIndependentConstantZeroV1",
+  "test": {
+    "job": "1a2546806a4-e37d-1adcb",
+    "nextest": "2141269c-be45-4871-8ef2-fd3dc63aa542",
+    "passed": 176,
+    "failed": 0,
+    "skipped": 2,
+    "seconds": 41.982,
+    "compile_seconds": 7.58
+  },
+  "fix": {
+    "job": "1a25469039a-e37d-1ade1",
+    "exit": 0
+  },
+  "fmt": {
+    "job": "1a2546b9dbb-e37d-1ae14",
+    "exit": 0,
+    "shared_with": "neuron raw-array phase after its 447 tests and actual 408-array read"
+  },
+  "host": "desktop",
+  "tests_after_fix_or_fmt": false,
+  "files": [
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/lib.rs",
+      "sha256": "5dbb8a7424f3ab38197dfbf6ee92731d3476f3d07fe48c7a32ecd710aa60539f"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/ips_dataset_independent.rs",
+      "sha256": "ac4e2558810bd6f353b816af1f9e46d547ff87defcf2f4888dc1b19b2d9565f2"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/ips_dataset_independent_tests.rs",
+      "sha256": "5ee4b00da83120501a636f1921a0f42911de8090c926c825d7dc2793b6390429"
+    }
+  ],
+  "semantics": [
+    "All actions including original abstain use one dataset-independent constant-zero nuisance; no outcome training accepted or performed",
+    "Complete-source support validation reused, trained DR fit never called; schema/source/receipt digests distinct",
+    "Original behavior/evaluation masses, chosen action, observed Y, outcome time and evidence unchanged",
+    "Unknown Y, missing outcome evidence, positive pi without behavior support, weight and ESS gates remain closed",
+    "Point estimates only; no temporal/fold/cluster confidence/qualification/selection/adoption token; existing policy TRAIN/DEV/future independence requirements unchanged"
+  ],
+  "scientific": {
+    "new_model_forwards": 0,
+    "new_program_executions": 0,
+    "new_scientific_cases": 0,
+    "candidate_adopted": false,
+    "original_paired_ips_delta": 0
+  },
+  "remaining": "Actual original-owner fresh source materialization and original archival row readback remain distinct next phases; current source/trust expiry cannot be bypassed."
+}
