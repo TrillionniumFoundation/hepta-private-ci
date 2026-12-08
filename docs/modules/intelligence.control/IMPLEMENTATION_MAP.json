@@ -29,7 +29,7 @@
   ],
   "sourceRootPresent": true,
   "productionImplementation": false,
-  "productCallerState": "named_agentd_runner_present_daemon_route_not_composed",
+  "productCallerState": "configured_objective_ingress_routed_default_provider_absent",
   "productionWriterState": "none_by_design_composition_facade",
   "operations": [
     {
@@ -39,7 +39,7 @@
       "sourcePath": "codex-rs/hepta-intelligence/src/canonical.rs",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "state": "source_implemented_named_runner_not_daemon_routed",
+      "state": "source_implemented_configured_objective_ingress_routed",
       "authority": "none",
       "tests": [
         "codex-rs/hepta-intelligence/src/canonical_tests.rs"
@@ -89,7 +89,7 @@
           "role": "declared_module_dependency_not_callsite_proof"
         }
       ],
-      "state": "source_implemented_named_runner_not_daemon_routed",
+      "state": "source_implemented_configured_objective_ingress_routed",
       "authority": "none",
       "tests": [
         "codex-rs/hepta-intelligence/src/canonical_tests.rs",
@@ -104,7 +104,7 @@
       "sourcePath": "codex-rs/hepta-intelligence/src/canonical.rs",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "state": "source_implemented_named_runner_not_daemon_routed",
+      "state": "source_implemented_configured_objective_ingress_routed",
       "authority": "none",
       "tests": [
         "codex-rs/hepta-intelligence/src/canonical_tests.rs"
@@ -118,7 +118,7 @@
       "sourcePath": "codex-rs/hepta-intelligence/src/canonical.rs",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "state": "source_implemented_named_runner_not_daemon_routed",
+      "state": "source_implemented_configured_objective_ingress_routed",
       "authority": "none",
       "tests": [
         "codex-rs/hepta-intelligence/src/canonical_tests.rs"
@@ -132,7 +132,7 @@
       "sourcePath": "codex-rs/hepta-intelligence/src/canonical.rs",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
-      "state": "source_implemented_named_runner_not_daemon_routed",
+      "state": "source_implemented_configured_objective_ingress_routed",
       "authority": "none",
       "tests": [
         "codex-rs/hepta-intelligence/src/canonical_tests.rs",
@@ -517,9 +517,9 @@
   "productCallers": [
     {
       "caller": "AgentdIntelligenceProductRunnerV1",
-      "sourcePath": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+      "sourcePath": "codex-rs/hepta-agentd/src/intelligence_product_runner.rs",
       "state": "authenticated_objective_ingress_routed_when_host_owned_provider_is_configured",
-      "entrypoint": "prepare_for_composition"
+      "entrypoint": "prepare_for_run_start"
     },
     {
       "caller": "AgentdState::start_canonical_intelligence",
@@ -542,6 +542,7 @@
     "currentnessVerifier": "IntelligenceAuthorityVerifierV1"
   },
   "repositoryControlledGaps": [
+    "Provision a host-owned AgentdIntelligenceInvocationProviderV1 through AgentdConfig::with_intelligence_invocation_provider. config.rs defaults this provider to None and main.rs installs only the optional runner. The existing source route is state_control.rs::ObjectiveStart -> objective_runtime.rs::submit -> state.rs::start_canonical_intelligence -> intelligence_product_runner.rs::prepare_for_run_start; it does not establish default CLI execution or production qualification.",
     "Complete durable product Decision/Outcome append and process-loss reconciliation, then exercise the daemon-prepared binding through the physical App Server caller; the authenticated ObjectiveStart-to-canonical-run route is now source-wired.",
     "Make ambiguous Decision/Outcome append recovery survive Agentd process loss; PendingIntelligenceLedgerAppendV1 is currently only an in-memory replay object.",
     "Obtain current exact-head and deterministic synthetic-merge green receipts for this candidate; prior candidate receipts are provenance only.",
@@ -570,6 +571,10 @@
     {
       "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
       "object": "1781996175ec7f16f44b9f58ac3e2c2bd41358af"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_product_runner.rs",
+      "object": "d287cb7a77a06cf906252e1311bfd3f53fb74114"
     },
     {
       "path": "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
