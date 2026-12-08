@@ -486,3 +486,121 @@ fn compiler_conflict_is_durably_published_without_runtime_snapshot() {
         other => panic!("expected idempotent durable conflict, got {other:?}"),
     }
 }
+
+#[test]
+fn multiple_action_conflicts_replay_legacy_and_minimal_records_after_reopen() {
+    let fixture = Fixture::new();
+    let domain = digest("principal-run-start-scope");
+    let mut journal = DurableRunStartJournal::create(fixture.file(), domain, 16).expect("journal");
+    let mut profile = profile();
+    profile.actions.push(ObjectiveActionProfileV1 {
+        source_action_class: "report".to_string(),
+        action_id: id("action.report"),
+    });
+    let mut envelope = envelope();
+    envelope.structured_intent.legal_action_classes =
+        vec!["report".to_string(), "read".to_string()];
+    envelope.structured_intent.forbidden_action_classes =
+        vec!["read".to_string(), "report".to_string()];
+    refresh(&mut envelope);
+    let context = context(&profile, &envelope);
+    let result = compile_and_publish_objective_run_v1(
+        &envelope,
+        &profile,
+        &context,
+        bindings("minimal", Digest32::ZERO),
+        &mut journal,
+    );
+    let Err(ObjectiveRunError::Conflict {
+        conflict: minimal,
+        publication: minimal_publication,
+    }) = result
+    else {
+        panic!("expected a newly published minimal conflict, got {result:?}");
+    };
+    assert_eq!(minimal.conflicting_ids, vec![id("action.read")]);
+    assert_eq!(
+        minimal_publication.disposition,
+        RunStartAppendDisposition::Appended
+    );
+
+    // Persist the original V1 representation containing all overlaps using
+    // the original record format and the ordinary durable destination owner.
+    let legacy_bindings = bindings("legacy", minimal_publication.chain_digest);
+    let mut legacy = minimal.clone();
+    legacy.conflicting_ids.push(id("action.report"));
+    let legacy_bytes = canonical_native_objective_conflict_bytes_v1(&legacy);
+    legacy.conflict_digest = Digest32::of_bytes(&legacy_bytes);
+    let mut legacy_record = journal
+        .get_conflict(&id("minimal"))
+        .expect("read")
+        .expect("minimal")
+        .clone();
+    legacy_record.run_id = legacy_bindings.run_id.clone();
+    legacy_record.authentication = legacy_bindings.authentication.clone();
+    legacy_record.conflict_digest = legacy.conflict_digest;
+    legacy_record.conflict_receipt_bytes = legacy_bytes;
+    let legacy_publication = journal
+        .append_conflict(legacy_bindings.expected_run_start_head, legacy_record)
+        .expect("write legacy conflict");
+    let anchor = RunStartAnchor {
+        sequence: legacy_publication.sequence,
+        chain_digest: legacy_publication.chain_digest,
+    };
+    drop(journal);
+    let file_before = fs::read(fixture.root.join("run-start")).expect("legacy bytes");
+    let mut journal = DurableRunStartJournal::recover(
+        fixture.file(),
+        domain,
+        16,
+        RunStartRecovery::Acknowledged(anchor),
+    )
+    .expect("recover mixed conflict formats");
+
+    for (run, expected_conflict, expected_publication) in [
+        ("minimal", minimal, minimal_publication),
+        ("legacy", legacy, legacy_publication),
+    ] {
+        let outcome = compile_and_publish_objective_run_v1(
+            &envelope,
+            &profile,
+            &context,
+            bindings(run, Digest32::ZERO),
+            &mut journal,
+        );
+        let Err(ObjectiveRunError::Conflict {
+            conflict,
+            publication,
+        }) = outcome
+        else {
+            panic!("expected to replay {run}, got {outcome:?}");
+        };
+        assert_eq!(conflict, expected_conflict);
+        assert_eq!(
+            publication.disposition,
+            RunStartAppendDisposition::IdempotentReplay
+        );
+        assert_eq!(
+            publication.record_digest,
+            expected_publication.record_digest
+        );
+        assert_eq!(publication.chain_digest, expected_publication.chain_digest);
+    }
+
+    let mut changed_bindings = legacy_bindings;
+    changed_bindings.runtime_body_digest = digest("different runtime body");
+    assert!(matches!(
+        compile_and_publish_objective_run_v1(
+            &envelope,
+            &profile,
+            &context,
+            changed_bindings,
+            &mut journal
+        ),
+        Err(ObjectiveRunError::RunStart(RunStartStoreError::Conflict))
+    ));
+    assert_eq!(
+        fs::read(fixture.root.join("run-start")).expect("unchanged journal"),
+        file_before
+    );
+}

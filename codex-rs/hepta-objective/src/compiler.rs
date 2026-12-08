@@ -32,7 +32,14 @@ const CONSTRAINT_DIGEST_DOMAIN: &[u8] = b"hepta.objective.constraints.v1";
 /// include it explicitly, but cannot forbid it or consume its reserved slot
 /// with another action.
 pub(crate) fn compile(
+    source: ObjectiveSourceEnvelope,
+) -> Result<Result<ObjectiveCompileReceipt, ObjectiveConflictReceipt>, ObjectiveError> {
+    compile_with_published_conflict(source, None)
+}
+
+pub(crate) fn compile_with_published_conflict(
     mut source: ObjectiveSourceEnvelope,
+    published_conflict_digest: Option<Digest32>,
 ) -> Result<Result<ObjectiveCompileReceipt, ObjectiveConflictReceipt>, ObjectiveError> {
     validate_source(&source)?;
 
@@ -53,15 +60,25 @@ pub(crate) fn compile(
     // canonically sorted above, selecting the first overlap produces a stable
     // inclusion-minimal singleton rather than publishing every independent
     // overlap as one non-minimal conflict core.
-    if let Some(conflicting_action) = source
+    let mut overlaps = source
         .allowed_actions
         .iter()
-        .find(|action| forbidden.contains(&action.id))
-    {
-        return Ok(Err(conflict_receipt(
-            &source,
-            vec![conflicting_action.id.clone()],
-        )));
+        .filter(|action| forbidden.contains(&action.id))
+        .map(|action| action.id.clone());
+    if let Some(first) = overlaps.next() {
+        let minimal = conflict_receipt(&source, vec![first.clone()]);
+        if let Some(published) = published_conflict_digest
+            && published != minimal.conflict_digest
+        {
+            // Older journals retained every overlap. Rebuild those exact bytes
+            // from the admitted source, rather than trusting a stored receipt.
+            let previous =
+                conflict_receipt(&source, std::iter::once(first).chain(overlaps).collect());
+            if previous.conflict_digest == published {
+                return Ok(Err(previous));
+            }
+        }
+        return Ok(Err(minimal));
     }
 
     let removed_action_ids = Vec::new();
