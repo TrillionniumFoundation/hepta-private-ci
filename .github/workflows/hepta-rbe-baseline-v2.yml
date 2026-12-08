@@ -31,9 +31,11 @@ jobs:
   build_amd64:
     if: >-
       github.repository == 'TrillionniumFoundation/hepta-private-ci' &&
-      github.ref == 'refs/heads/integration/rust-consolidation-rbe-20261207-d673' &&
-      (github.event_name == 'push' ||
-       (github.event_name == 'workflow_dispatch' && inputs.source_sha == github.sha))
+      ((github.ref == 'refs/heads/integration/rust-consolidation-rbe-20261207-d673' &&
+        github.event_name == 'push') ||
+       ((github.ref == 'refs/heads/integration/rust-consolidation-rbe-20261207-d673' ||
+         github.ref == 'refs/heads/main') &&
+        github.event_name == 'workflow_dispatch' && inputs.source_sha == github.sha))
     name: Native new baseline image (amd64)
     runs-on: ubuntu-24.04
     timeout-minutes: 21
@@ -81,9 +83,11 @@ jobs:
     needs: [build_amd64]
     if: >-
       github.repository == 'TrillionniumFoundation/hepta-private-ci' &&
-      github.ref == 'refs/heads/integration/rust-consolidation-rbe-20261207-d673' &&
-      (github.event_name == 'push' ||
-       (github.event_name == 'workflow_dispatch' &&
+      ((github.ref == 'refs/heads/integration/rust-consolidation-rbe-20261207-d673' &&
+        github.event_name == 'push') ||
+       ((github.ref == 'refs/heads/integration/rust-consolidation-rbe-20261207-d673' ||
+         github.ref == 'refs/heads/main') &&
+        github.event_name == 'workflow_dispatch' &&
         inputs.publish_private && inputs.source_sha == github.sha))
     name: Publish exact new baseline privately (amd64)
     runs-on: ubuntu-24.04
@@ -143,9 +147,11 @@ jobs:
     needs: [build_amd64, publish_amd64]
     if: >-
       github.repository == 'TrillionniumFoundation/hepta-private-ci' &&
-      github.ref == 'refs/heads/integration/rust-consolidation-rbe-20261207-d673' &&
-      (github.event_name == 'push' ||
-       (github.event_name == 'workflow_dispatch' &&
+      ((github.ref == 'refs/heads/integration/rust-consolidation-rbe-20261207-d673' &&
+        github.event_name == 'push') ||
+       ((github.ref == 'refs/heads/integration/rust-consolidation-rbe-20261207-d673' ||
+         github.ref == 'refs/heads/main') &&
+        github.event_name == 'workflow_dispatch' &&
         inputs.publish_private && inputs.source_sha == github.sha))
     name: Verify separate package reader (amd64)
     runs-on: ubuntu-24.04
@@ -209,9 +215,11 @@ jobs:
   build_arm64:
     if: >-
       github.repository == 'TrillionniumFoundation/hepta-private-ci' &&
-      github.ref == 'refs/heads/integration/rust-consolidation-rbe-20261207-d673' &&
-      (github.event_name == 'push' ||
-       (github.event_name == 'workflow_dispatch' && inputs.source_sha == github.sha))
+      ((github.ref == 'refs/heads/integration/rust-consolidation-rbe-20261207-d673' &&
+        github.event_name == 'push') ||
+       ((github.ref == 'refs/heads/integration/rust-consolidation-rbe-20261207-d673' ||
+         github.ref == 'refs/heads/main') &&
+        github.event_name == 'workflow_dispatch' && inputs.source_sha == github.sha))
     name: Native new baseline image (arm64)
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 21
@@ -259,9 +267,11 @@ jobs:
     needs: [build_arm64]
     if: >-
       github.repository == 'TrillionniumFoundation/hepta-private-ci' &&
-      github.ref == 'refs/heads/integration/rust-consolidation-rbe-20261207-d673' &&
-      (github.event_name == 'push' ||
-       (github.event_name == 'workflow_dispatch' &&
+      ((github.ref == 'refs/heads/integration/rust-consolidation-rbe-20261207-d673' &&
+        github.event_name == 'push') ||
+       ((github.ref == 'refs/heads/integration/rust-consolidation-rbe-20261207-d673' ||
+         github.ref == 'refs/heads/main') &&
+        github.event_name == 'workflow_dispatch' &&
         inputs.publish_private && inputs.source_sha == github.sha))
     name: Publish exact new baseline privately (arm64)
     runs-on: ubuntu-24.04-arm
@@ -321,9 +331,11 @@ jobs:
     needs: [build_arm64, publish_arm64]
     if: >-
       github.repository == 'TrillionniumFoundation/hepta-private-ci' &&
-      github.ref == 'refs/heads/integration/rust-consolidation-rbe-20261207-d673' &&
-      (github.event_name == 'push' ||
-       (github.event_name == 'workflow_dispatch' &&
+      ((github.ref == 'refs/heads/integration/rust-consolidation-rbe-20261207-d673' &&
+        github.event_name == 'push') ||
+       ((github.ref == 'refs/heads/integration/rust-consolidation-rbe-20261207-d673' ||
+         github.ref == 'refs/heads/main') &&
+        github.event_name == 'workflow_dispatch' &&
         inputs.publish_private && inputs.source_sha == github.sha))
     name: Verify separate package reader (arm64)
     runs-on: ubuntu-24.04-arm

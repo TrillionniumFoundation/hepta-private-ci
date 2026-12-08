@@ -32,7 +32,13 @@ def sha(data):
 def command(argv, *, cwd=None):
     remaining = DEADLINE - time.monotonic()
     require(remaining > 0, "new-baseline helper deadline exhausted")
-    result = subprocess.run(argv, cwd=cwd, capture_output=True, timeout=remaining)
+    result = subprocess.run(
+        argv,
+        cwd=cwd,
+        capture_output=True,
+        timeout=remaining,
+        env={**os.environ, "GIT_NO_LAZY_FETCH": "1"},
+    )
     LOGS.append(
         {
             "argv": argv,

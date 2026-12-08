@@ -13,7 +13,7 @@ import tempfile
 import time
 import traceback
 
-from build import Attempt, BRANCH, PACKAGE, REPOSITORY, SOURCE
+from build import Attempt, BRANCH, PACKAGE, REPOSITORY, SOURCE, workflow_ref_allowed
 from common import (
     CONFIG_FIELDS,
     REGISTRY_REPOSITORY,
@@ -374,7 +374,7 @@ def validate_activation(environment, event):
     require(
         environment.get("GITHUB_ACTIONS") == "true"
         and environment.get("GITHUB_REPOSITORY") == REPOSITORY
-        and environment.get("GITHUB_REF") == BRANCH,
+        and workflow_ref_allowed(environment),
         "registry operations require the exact reviewed workflow branch",
     )
     name = environment.get("GITHUB_EVENT_NAME")

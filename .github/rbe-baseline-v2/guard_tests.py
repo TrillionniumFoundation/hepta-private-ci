@@ -88,7 +88,10 @@ class WorkflowIdentityTests(unittest.TestCase):
 
     def git(self, *args):
         return subprocess.check_output(
-            ["git", *args], text=True, stderr=subprocess.DEVNULL
+            ["git", *args],
+            text=True,
+            stderr=subprocess.DEVNULL,
+            env={**os.environ, "GIT_NO_LAZY_FETCH": "1"},
         )
 
     @contextmanager
@@ -158,6 +161,36 @@ class WorkflowIdentityTests(unittest.TestCase):
             GITHUB_EVENT_NAME="workflow_dispatch", GITHUB_EVENT_PATH=str(event)
         ) as attempt:
             self.assertEqual(attempt.source_identity()["github_commit"], self.commit)
+
+    def test_main_manual_dispatch_binds_actual_source_and_workflow(self):
+        event = self.root / "main-event.json"
+        event.write_text(json.dumps({"inputs": {"source_sha": self.commit}}))
+        environment = {
+            "GITHUB_REF": build.DISPATCH_BRANCH,
+            "GITHUB_WORKFLOW_REF": build.REPOSITORY
+            + "/"
+            + build.WORKFLOW
+            + "@"
+            + build.DISPATCH_BRANCH,
+            "GITHUB_EVENT_NAME": "workflow_dispatch",
+            "GITHUB_EVENT_PATH": str(event),
+        }
+        with self.attempt(**environment) as attempt:
+            identity = attempt.source_identity()
+        self.assertEqual(identity["github_commit"], self.commit)
+        self.assertEqual(identity["ref"], build.DISPATCH_BRANCH)
+        with self.attempt(
+            **{
+                **environment,
+                "GITHUB_WORKFLOW_REF": self.environment["GITHUB_WORKFLOW_REF"],
+            }
+        ) as attempt:
+            with self.assertRaisesRegex(RuntimeError, "workflow source mismatch"):
+                attempt.source_identity()
+        event.write_text(json.dumps({"inputs": {"source_sha": "0" * 40}}))
+        with self.attempt(**environment) as attempt:
+            with self.assertRaisesRegex(RuntimeError, "dispatch source differs"):
+                attempt.source_identity()
 
 
 class PublicationHandoffTests(unittest.TestCase):

@@ -27,19 +27,11 @@ class CoordinationTests(unittest.TestCase):
                     "status": "in_progress" if role == "build" else "queued",
                     "conclusion": None,
                     "runner_id": index + 10 if role == "build" else 0,
+                    "runner_name": "native-builder" if role == "build" else "",
                     "started_at": datetime.fromtimestamp(
                         950, tz=timezone.utc
                     ).isoformat(),
-                    "steps": (
-                        [
-                            {
-                                "name": coordination.WAIT_STEPS[role],
-                                "status": "in_progress",
-                            }
-                        ]
-                        if role != "build"
-                        else []
-                    ),
+                    "steps": [],
                 }
             )
         self.artifacts = [
@@ -58,7 +50,7 @@ class CoordinationTests(unittest.TestCase):
         for role in ("publish", "consume"):
             jobs = copy.deepcopy(self.jobs)
             coordination.role_job(jobs, role, "amd64").update(
-                status="in_progress", runner_id=99
+                status="in_progress", runner_id=99, runner_name="allocated-runner"
             )
             with (
                 self.subTest(role=role),
@@ -277,11 +269,16 @@ class CoordinationTests(unittest.TestCase):
                 jobs = copy.deepcopy(self.jobs)
                 jobs[0].update(status="completed", conclusion="success")
                 current = coordination.role_job(jobs, role, "amd64")
-                current.update(status="in_progress", runner_id=88)
+                current.update(
+                    status="in_progress", runner_id=88, runner_name="current-runner"
+                )
                 artifacts = copy.deepcopy(self.artifacts)
                 if role == "consume":
                     coordination.role_job(jobs, "publish", "amd64").update(
-                        status="completed", conclusion="success", runner_id=77
+                        status="completed",
+                        conclusion="success",
+                        runner_id=77,
+                        runner_name="publisher",
                     )
                     artifacts.append(
                         {
@@ -309,6 +306,99 @@ class CoordinationTests(unittest.TestCase):
                 self.assertEqual(
                     json.loads(evidence.read_bytes())["status"], "exact-artifacts-ready"
                 )
+
+    def test_downstream_unknown_or_contradictory_allocation_is_rejected(self):
+        unknown = object()
+        changes = (
+            ("runner_id", None),
+            ("runner_id", False),
+            ("runner_id", "0"),
+            ("runner_id", unknown),
+            ("runner_name", None),
+            ("runner_name", "allocated-runner"),
+            ("runner_name", unknown),
+            ("steps", None),
+            ("steps", {}),
+            ("steps", [{"name": "started", "status": "in_progress"}]),
+            ("steps", unknown),
+            ("status", None),
+            ("status", unknown),
+        )
+        for role in ("publish", "consume"):
+            for key, value in changes:
+                jobs = copy.deepcopy(self.jobs)
+                job = coordination.role_job(jobs, role, "amd64")
+                if value is unknown:
+                    job.pop(key)
+                else:
+                    job[key] = value
+                with (
+                    self.subTest(role=role, key=key, value=repr(value)),
+                    self.assertRaisesRegex(
+                        RuntimeError, "downstream role started or ended before"
+                    ),
+                ):
+                    coordination.ready(jobs, "amd64", 1000)
+
+    def test_all_supported_unallocated_queue_states_keep_original_budget(self):
+        for status in ("queued", "pending", "waiting"):
+            jobs = copy.deepcopy(self.jobs)
+            for job in jobs[1:]:
+                job["status"] = status
+            with self.subTest(status=status):
+                self.assertTrue(coordination.ready(jobs, "amd64", 1000))
+                with self.assertRaisesRegex(RuntimeError, "original image budget"):
+                    coordination.ready(jobs, "amd64", 1006)
+
+    def test_main_coordination_requires_manual_exact_workflow_ref(self):
+        environment = {
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_REPOSITORY": coordination.REPOSITORY,
+            "GITHUB_REF": coordination.DISPATCH_BRANCH,
+            "GITHUB_EVENT_NAME": "workflow_dispatch",
+            "GITHUB_WORKFLOW_REF": coordination.REPOSITORY
+            + "/"
+            + coordination.WORKFLOW
+            + "@"
+            + coordination.DISPATCH_BRANCH,
+            "GITHUB_RUN_ID": "123",
+            "GITHUB_RUN_ATTEMPT": "2",
+            "GITHUB_SHA": "1" * 40,
+        }
+        self.assertEqual(coordination.identity(environment), self.context)
+        for change in (
+            {"GITHUB_EVENT_NAME": "push"},
+            {"GITHUB_EVENT_NAME": "pull_request"},
+            {"GITHUB_WORKFLOW_REF": environment["GITHUB_WORKFLOW_REF"] + "-other"},
+        ):
+            with self.subTest(change=change), self.assertRaises(RuntimeError):
+                coordination.identity({**environment, **change})
+
+    def test_builder_unknown_or_invalid_allocation_cannot_start_image(self):
+        unknown = object()
+        changes = (
+            ("runner_id", None),
+            ("runner_id", False),
+            ("runner_id", True),
+            ("runner_id", "10"),
+            ("runner_id", -1),
+            ("runner_id", unknown),
+            ("runner_name", None),
+            ("runner_name", ""),
+            ("runner_name", 10),
+            ("runner_name", unknown),
+            ("steps", None),
+            ("steps", {}),
+            ("steps", unknown),
+        )
+        for key, value in changes:
+            jobs = copy.deepcopy(self.jobs)
+            if value is unknown:
+                jobs[0].pop(key)
+            else:
+                jobs[0][key] = value
+            with self.subTest(key=key, value=repr(value)):
+                self.assertFalse(coordination.ready(jobs, "amd64", 1000))
 
 
 if __name__ == "__main__":

@@ -49,7 +49,9 @@ def remaining():
 
 def command(argv, *, data=None, success=True):
     environment = os.environ.copy()
-    environment.update(LC_ALL="C", LANG="C", DEBIAN_FRONTEND="noninteractive")
+    environment.update(
+        LC_ALL="C", LANG="C", DEBIAN_FRONTEND="noninteractive", GIT_NO_LAZY_FETCH="1"
+    )
     entry = {"argv": argv, "status": "requested"}
     LOGS.append(entry)
     try:

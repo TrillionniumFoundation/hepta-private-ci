@@ -21,12 +21,20 @@ from verify_image import verify
 
 REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
 BRANCH = "refs/heads/integration/rust-consolidation-rbe-20261207-d673"
+DISPATCH_BRANCH = "refs/heads/main"
 WORKFLOW = ".github/workflows/hepta-rbe-baseline-v2.yml"
 PACKAGE = ".github/rbe-baseline-v2"
 # The task's native ARM VZ route reset Go registry token requests while verified
 # HTTPS requests succeeded. Keep this compatibility policy explicit in source
 # for both buildx's auth session and BuildKit, without disabling TLS validation.
 GO_TRANSPORT = "http2client=0,tlsmlkem=0"
+
+
+def workflow_ref_allowed(environment):
+    return environment.get("GITHUB_REF") == BRANCH or (
+        environment.get("GITHUB_REF") == DISPATCH_BRANCH
+        and environment.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+    )
 
 
 def check_builder_transport(container):
@@ -147,7 +155,11 @@ class Attempt:
                 stdout=stdout,
                 stderr=stderr,
                 stdin=subprocess.DEVNULL,
-                env={**self.environment, **(environment or {})},
+                env={
+                    **self.environment,
+                    **(environment or {}),
+                    "GIT_NO_LAZY_FETCH": "1",
+                },
                 start_new_session=True,
             )
             try:
@@ -224,12 +236,12 @@ class Attempt:
         if os.environ.get("GITHUB_ACTIONS") == "true":
             require(
                 os.environ["GITHUB_REPOSITORY"] == REPOSITORY
-                and os.environ["GITHUB_REF"] == BRANCH,
+                and workflow_ref_allowed(os.environ),
                 "GitHub repository/ref mismatch",
             )
             require(
                 os.environ["GITHUB_WORKFLOW_REF"]
-                == REPOSITORY + "/" + WORKFLOW + "@" + BRANCH,
+                == REPOSITORY + "/" + WORKFLOW + "@" + os.environ["GITHUB_REF"],
                 "workflow source mismatch",
             )
             event_name = os.environ["GITHUB_EVENT_NAME"]
@@ -263,7 +275,7 @@ class Attempt:
                 kind="github-workflow",
                 github_commit=commit,
                 tree=self.run(["git", "rev-parse", "HEAD^{tree}"]).decode().strip(),
-                ref=BRANCH,
+                ref=os.environ["GITHUB_REF"],
                 workflow=WORKFLOW,
                 github_run_id=os.environ["GITHUB_RUN_ID"],
                 github_run_attempt=os.environ["GITHUB_RUN_ATTEMPT"],
@@ -293,6 +305,7 @@ class Attempt:
             "guard_tests.py",
             "private_publication_tests.py",
             "rendezvous_tests.py",
+            "subprocess_environment_tests.py",
         ):
             self.run([sys.executable, "-B", PACKAGE + "/" + test])
         self.run(["docker", "version"])

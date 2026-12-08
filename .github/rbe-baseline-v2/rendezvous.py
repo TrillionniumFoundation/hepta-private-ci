@@ -9,7 +9,7 @@ import sys
 import time
 import urllib.request
 
-from build import BRANCH, REPOSITORY, WORKFLOW
+from build import BRANCH, DISPATCH_BRANCH, REPOSITORY, WORKFLOW, workflow_ref_allowed
 from common import json_write, require
 from publish_image import NoRedirect
 
@@ -30,9 +30,9 @@ def identity(environment):
     require(
         environment.get("GITHUB_ACTIONS") == "true"
         and environment.get("GITHUB_REPOSITORY") == REPOSITORY
-        and environment.get("GITHUB_REF") == BRANCH
+        and workflow_ref_allowed(environment)
         and environment.get("GITHUB_WORKFLOW_REF")
-        == REPOSITORY + "/" + WORKFLOW + "@" + BRANCH,
+        == REPOSITORY + "/" + WORKFLOW + "@" + environment.get("GITHUB_REF", ""),
         "coordination requires the exact reviewed workflow",
     )
     for name in ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"):
@@ -67,14 +67,21 @@ def remaining(job, now):
     return JOB_SECONDS - elapsed
 
 
+def allocated(job):
+    return (
+        job.get("status") == "in_progress"
+        and type(job.get("runner_id")) is int
+        and job["runner_id"] > 0
+        and isinstance(job.get("runner_name"), str)
+        and bool(job["runner_name"])
+        and type(job.get("steps")) is list
+    )
+
+
 def ready(jobs, arch, now):
     roles = {name: role_job(jobs, name, arch) for name in ROLE_NAMES}
     builder = roles["build"]
-    if (
-        builder is None
-        or builder["status"] != "in_progress"
-        or not builder["runner_id"]
-    ):
+    if builder is None or not allocated(builder):
         if builder and builder["status"] == "completed":
             raise RuntimeError("native build ended before coordination")
         return False
@@ -91,8 +98,12 @@ def ready(jobs, arch, now):
         require(
             job is None
             or (
-                job["status"] in ("queued", "pending", "waiting")
-                and not job["runner_id"]
+                job.get("status") in ("queued", "pending", "waiting")
+                and type(job.get("runner_id")) is int
+                and job["runner_id"] == 0
+                and job.get("runner_name") == ""
+                and type(job.get("steps")) is list
+                and not job["steps"]
             ),
             "downstream role started or ended before native build: " + name,
         )
@@ -207,7 +218,7 @@ def main():
             observed_unix = now
             current = role_job(jobs, role, arch)
             require(
-                current and current["status"] == "in_progress" and current["runner_id"],
+                current and allocated(current),
                 "current isolated role has no allocated runner",
             )
             require(remaining(current, now) > 30, "role coordination time exhausted")
@@ -220,6 +231,7 @@ def main():
                         "status",
                         "conclusion",
                         "runner_id",
+                        "runner_name",
                         "started_at",
                         "run_id",
                         "run_attempt",

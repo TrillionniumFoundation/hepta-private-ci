@@ -194,6 +194,7 @@ class Evidence:
             env.pop(key, None)
         if environment:
             env.update(environment)
+        env["GIT_NO_LAZY_FETCH"] = "1"
         started = time.monotonic()
         with out.open("xb") as stdout, err.open("xb") as stderr:
             process = subprocess.Popen(

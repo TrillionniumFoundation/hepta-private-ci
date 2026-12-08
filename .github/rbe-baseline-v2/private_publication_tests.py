@@ -537,6 +537,28 @@ class ActivationTests(unittest.TestCase):
                     environment, {"inputs": {**event["inputs"], **change}}
                 )
 
+    def test_main_manual_publication_requires_private_opt_in_for_exact_sha(self):
+        environment = {
+            **self.environment,
+            "GITHUB_REF": "refs/heads/main",
+            "GITHUB_EVENT_NAME": "workflow_dispatch",
+        }
+        event = {"inputs": {"source_sha": "1" * 40, "publish_private": "true"}}
+        flow.validate_activation(environment, event)
+        for change in (
+            {"publish_private": "false"},
+            {"publish_private": False},
+            {"source_sha": "2" * 40},
+        ):
+            with self.subTest(change=change), self.assertRaises(RuntimeError):
+                flow.validate_activation(
+                    environment, {"inputs": {**event["inputs"], **change}}
+                )
+        with self.assertRaises(RuntimeError):
+            flow.validate_activation(
+                {**environment, "GITHUB_EVENT_NAME": "push"}, self.event
+            )
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
