@@ -1,0 +1,81 @@
+{
+  "execution_allocation": {
+    "coordination_owner": "runtime_audit",
+    "environment_modification_authorized_by_this_protocol": false,
+    "max_concurrent_scientific_tasks_on_host": 2,
+    "max_concurrent_tasks_for_this_study": 1,
+    "new_GPU_requested": false,
+    "new_independent_execution_namespace_required": true,
+    "one_ancestor_per_execution_job": true,
+    "original_Colab_UNKNOWN_task_replaced_or_admitted": false,
+    "selected_host": "ai395",
+    "selection_reason": "Original owned Colab endpoint disappeared and its request remains UNKNOWN; preserve it; use already owned and independently probed ai395 without touching other endpoints.",
+    "temporal_formal_TRAIN_has_priority": true
+  },
+  "protocol_sha256": "ed1d7397af34013ffeca208f7d15ae418f358d6f9fabb4018e66c3b6f783a4e0",
+  "python": "/home/qq/.venvs/rocm10/bin/python",
+  "resource_limits": {
+    "collection_requires_original_resource_and_retention_envelopes": true,
+    "compressed_export_max_bytes": 134217728,
+    "compressed_limit_is_total_per_logical_task_not_per_part": true,
+    "cpu_quota_percent": 100,
+    "dispatch_disk_free_min_bytes": 8589934592,
+    "export_parts_max": 32,
+    "hard_timeout_or_resource_failure_may_prevent_child_FAILED_json": "outer owner must retain original exit/timeout/resource evidence and all remaining files without claiming success",
+    "job_wall_seconds": 600,
+    "limits_apply_per_original_logical_job": true,
+    "local_raw_archives_copies_max_bytes": 2147483648,
+    "local_size_limit_is_total_per_logical_task": true,
+    "measurement_includes_raw_scientific_tree_archives_parts_and_copies": true,
+    "memory_max_bytes": 2147483648,
+    "nice": 10,
+    "over_limit_action": "retain complete original failed tree and every produced archive/part; never trim scientific population, tensors, traces or media",
+    "partial_archive_can_substitute_for_complete_retention": false,
+    "retention_reserved_seconds": 120,
+    "retry_resample_or_new_scientific_key_after_limit_failure": false,
+    "science_wall_seconds": 480,
+    "source_and_environment_bytes_may_be_modified_to_meet_limit": false,
+    "task_may_qualify_if_operational_limits_violated": false
+  },
+  "runtime_environment_sha256": "1dcb833f115382452fa9c9734ce914929486cd5021777a8b95ef23a34c11fd1a",
+  "schema": "hepta.harmonic-real-generator.two-step-capped12.independent-qualification.v1.execution-plan",
+  "science_owner": "control_theory",
+  "scientific_calls_before_immutable_publication": 0,
+  "selected_host": "ai395",
+  "slot_coordinator": "runtime_audit",
+  "source_manifest_sha256": "2a6ef01925d759ecb65250459d256c12406555449c4a17c2e575f38e7de46f2d",
+  "task_owned_root": "/home/qq/HeptaRuntimeTasks/ndu-recursive-harmonic-two-step-20261208-88bf4ebef313",
+  "tasks": [
+    {
+      "ancestor": null,
+      "execution_key": "ndu-recursive-harmonic-88bf-ai395-components-v1",
+      "label": "components",
+      "mode": "components"
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "execution_key": "ndu-recursive-harmonic-88bf-ai395-hepta-17-32-v1",
+      "label": "hepta-17-32",
+      "mode": "ancestor"
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "execution_key": "ndu-recursive-harmonic-88bf-ai395-ordinary-17-32-v1",
+      "label": "ordinary-17-32",
+      "mode": "ancestor"
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "execution_key": "ndu-recursive-harmonic-88bf-ai395-hepta-29-32-v1",
+      "label": "hepta-29-32",
+      "mode": "ancestor"
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "execution_key": "ndu-recursive-harmonic-88bf-ai395-ordinary-29-32-v1",
+      "label": "ordinary-29-32",
+      "mode": "ancestor"
+    }
+  ],
+  "unknown_or_failed_original_tasks_retried_under_new_keys": false
+}

@@ -1,0 +1,476 @@
+{
+  "cases": [
+    {
+      "draw_id": 0,
+      "namespace": "hepta-two-step-positive-harmonic-20261208-v1/qualification",
+      "schedule": [
+        "shared",
+        "shared"
+      ],
+      "source_id": 0,
+      "subset": 9
+    }
+  ],
+  "current_harmonic_v1_qualification": {
+    "new_recursive_qualification_inherited": false,
+    "qualified_receipt": {
+      "bytes": 2628,
+      "path": "inputs/PARENT_HARMONIC_QUALIFIED.json",
+      "sha256": "fbe10c53e6ff90b58beff92ee93cb93a595283be3f2b40f1d710e4ae6f3b6a31"
+    },
+    "remote_complete_retention": {
+      "bytes": 5618,
+      "path": "inputs/PARENT_HARMONIC_REMOTE_RETENTION.json",
+      "sha256": "414b80c7d6f8b0dff4a4b43227e874e2d48052a4c591b56095c5172a37581908"
+    },
+    "runtime_profile": "ai395"
+  },
+  "data_policy": {
+    "DEV_consumed": false,
+    "TEST_consumed": false,
+    "TRAIN_consumed": false,
+    "fresh_synthetic_qualification_namespace_only": true
+  },
+  "draft_outer": {
+    "bytes": 23456,
+    "path": "source/run_recursive_qualification_v1.py",
+    "sha256": "5609d10609533708949618649997de6fc30ae5bc47cee86ed12c9eb136837357"
+  },
+  "draft_qualifier": {
+    "bytes": 17019,
+    "path": "source/qualify_recursive_q_v1.py",
+    "sha256": "7f0dd1bb6faabc01348badfc9f90d331460db6c28d0fdbed0fa133156991e8bb"
+  },
+  "draft_source": {
+    "bytes": 27978,
+    "path": "source/recursive_q_gradient_v1.py",
+    "sha256": "bbad55f56117b6347fbac371d79c2ee4ac3e6cd2cefbc29a2a77b3917ee17af4"
+  },
+  "execution_allocation": {
+    "coordination_owner": "runtime_audit",
+    "environment_modification_authorized_by_this_protocol": false,
+    "max_concurrent_scientific_tasks_on_host": 2,
+    "max_concurrent_tasks_for_this_study": 1,
+    "new_GPU_requested": false,
+    "new_independent_execution_namespace_required": true,
+    "one_ancestor_per_execution_job": true,
+    "original_Colab_UNKNOWN_task_replaced_or_admitted": false,
+    "selected_host": "ai395",
+    "selection_reason": "Original owned Colab endpoint disappeared and its request remains UNKNOWN; preserve it; use already owned and independently probed ai395 without touching other endpoints.",
+    "temporal_formal_TRAIN_has_priority": true
+  },
+  "gradient_contract": {
+    "None_preserved": true,
+    "all_model_bytes_unchanged": true,
+    "complete_text_law": 1071,
+    "leaf_H_contains_prefix": false,
+    "model_parameters_autograd": "encoder/core/all four decoders; actor and both critics frozen and uncalled",
+    "native_event_reset_semantics_modified": false,
+    "native_interval_dt": 0.5,
+    "native_slot_gain": 0.25,
+    "optimizer_updates": 0,
+    "prefix_H_occurrences": 1,
+    "prefix_live_graph_shared_without_detach": true,
+    "quantized_cell_score_minus_raw_proxy": false,
+    "quantized_straight_through": false,
+    "raw_Gaussian_CV": "same raw augmentation as actual canonical media",
+    "suffix_initial_prefix_mutation_allowed": false,
+    "text_groups": 4,
+    "tree_surrogate": "Chat+sum_j stopgrad(w_j)*(leaf_surrogate_j-Cj)+stopgrad(Chat)*prefix_H_logmass",
+    "w_j": ".5*sum(n=j..Ncap) product(l<=n,l!=j)(1-C_l)"
+  },
+  "immutable_dependencies": {
+    "ancestor_index": {
+      "bytes": 2754,
+      "path": "inputs/CHECKPOINTS.json",
+      "sha256": "8c9886d38db879fe86a6904e1c19ba19f5ed604d5db89231ef9adf4d5277c9e0"
+    },
+    "ancestors": [
+      {
+        "file_sha256": "61e71dc1f4923a6a8941592a769b857bbd2396d607c19e2f006fe3af4ea4076c",
+        "label": "hepta-17-32",
+        "mode": "dual",
+        "model_sha256": "7c740314e09f9e6a95115b0abff4eeb8330587e08a08afe3cae4f36d08e342a6",
+        "original_commit": "7db3b8347080326ded0cba037fc770df76c94a6a",
+        "original_path": "experiments/multimodal_output_portfolio/joint_hepta_20261029/evidence/v2/runs/9a0b16a620b4203093268a2a917f76bb99eb61ef/joint-v2-compact-controller-17-32-9a0b16a620b4203093268a2a917f76bb99eb61ef/original/run/hepta_dynamic_risk/MODEL.pt",
+        "path": "checkpoints/hepta-17-32/MODEL.pt",
+        "seed": 17,
+        "width": 32
+      },
+      {
+        "file_sha256": "7be4502a00063321358734340b85fafd87ca2e13df2eaba5341e362f0c2ab98f",
+        "label": "ordinary-17-32",
+        "mode": "ordinary",
+        "model_sha256": "1992575803eb04dc886432ea06b273ac2cdf9bb02f2c7e64a8eeac68215fd2cd",
+        "original_commit": "7db3b8347080326ded0cba037fc770df76c94a6a",
+        "original_path": "experiments/multimodal_output_portfolio/joint_hepta_20261029/evidence/v2/runs/9a0b16a620b4203093268a2a917f76bb99eb61ef/joint-v2-compact-controller-17-32-9a0b16a620b4203093268a2a917f76bb99eb61ef/original/run/ordinary_dynamic_risk/MODEL.pt",
+        "path": "checkpoints/ordinary-17-32/MODEL.pt",
+        "seed": 17,
+        "width": 32
+      },
+      {
+        "file_sha256": "9cb8143bce026ef0fc56cd7d5b2a1c1ab2591bf132de5aa12cf37622f885af78",
+        "label": "hepta-29-32",
+        "mode": "dual",
+        "model_sha256": "6040e176c634c95d118570b1a9d8479efb89d71d1455d07f245eef94e05a4de9",
+        "original_commit": "7db3b8347080326ded0cba037fc770df76c94a6a",
+        "original_path": "experiments/multimodal_output_portfolio/joint_hepta_20261029/evidence/v2/runs/9a0b16a620b4203093268a2a917f76bb99eb61ef/joint-v2-compact-controller-29-32-9a0b16a620b4203093268a2a917f76bb99eb61ef/original/run/hepta_dynamic_risk/MODEL.pt",
+        "path": "checkpoints/hepta-29-32/MODEL.pt",
+        "seed": 29,
+        "width": 32
+      },
+      {
+        "file_sha256": "338c09aab1fa35370936aac53c93868ae86f6c8d0d69e3fe23d666ff89a522ac",
+        "label": "ordinary-29-32",
+        "mode": "ordinary",
+        "model_sha256": "15d8d9da02d376f7dab7c747da24b8d602df5ea58243c12f915ebad1e04b15b3",
+        "original_commit": "7db3b8347080326ded0cba037fc770df76c94a6a",
+        "original_path": "experiments/multimodal_output_portfolio/joint_hepta_20261029/evidence/v2/runs/9a0b16a620b4203093268a2a917f76bb99eb61ef/joint-v2-compact-controller-29-32-9a0b16a620b4203093268a2a917f76bb99eb61ef/original/run/ordinary_dynamic_risk/MODEL.pt",
+        "path": "checkpoints/ordinary-29-32/MODEL.pt",
+        "seed": 29,
+        "width": 32
+      }
+    ],
+    "base_archive_bytes": 279759,
+    "base_archive_sha256": "794903b909a9e09e8f0893d42759dae2e10b1e2e09acf56111299cc0b1267f3d",
+    "base_archive_url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/74f68a1dcb60fead29fe9354e439cfbc4bb63375/experiments/multimodal_output_portfolio/temporal_logmass_20261208/bundles/temporal_logmass_v2_candidate.tar.gz",
+    "base_source_manifest_sha256": "88a34c7a19a33822247e8279d18f667c84107774d0892f962fde89951ef5c433",
+    "frozen_dependencies_modified": false,
+    "independent_fraction_reference": {
+      "bytes": 14185,
+      "path": "source/recursive_harmonic_two_step_reference_v2.py",
+      "sha256": "1069ccd4e7da8347ad8dfa51568753a24331af3449bd58fcfd0e97dc77a2dc67"
+    },
+    "independent_fraction_reference_results": {
+      "bytes": 75091,
+      "path": "inputs/FRACTION_REFERENCE_RESULTS.json",
+      "sha256": "d3e83f69299dd4ce4df72811aa64af72fcb11437806b287638012e261196c624"
+    },
+    "leaf_module_sha256": "7c46bb68101f73ac37395d5f83044461cb8ed3648a94237250622804682dd82a",
+    "leaf_publication_commit": "b5f15e2ef3cc69ecd74337216ecae568c2e5d0b1",
+    "leaf_qualification_archive_sha256": "81f0e60741e9b93978e2831a24e9394c2d9477d0b198044ea055d7a66cc01d8b",
+    "leaf_source_manifest_sha256": "1f2a71911799caac2197bcef7603f6b195fd8103bed823c0952352b68de36579",
+    "temporal_Kaggle_runtime_gate_called": false
+  },
+  "independent_proof": {
+    "bytes": 17451,
+    "path": "math/INDEPENDENT_PROOF.md",
+    "sha256": "9e997523dee378bd8ed982f174c2d7424cf99e2ae2d1be667187d29e69e2e853"
+  },
+  "information_and_streams": {
+    "D_and_normalizer_share_any_prefix_or_seed": false,
+    "all_declared_seed_collisions_rejected": true,
+    "coin_plan_may_be_reselected": false,
+    "complete_objective_identity_contains_target": true,
+    "generation_stream_binding_contains_target_or_score_only_fields": false,
+    "global_Torch_RNG_unchanged": true,
+    "mathematical_iid_assumption_not_finite_PRNG_certificate": true,
+    "owned_seed_addresses": [
+      "role",
+      "draw_id",
+      "tree_index",
+      "prefix/core",
+      "coin",
+      "leaf_index/core",
+      "leaf_index/emission"
+    ],
+    "owned_streams_correctly_consumed_and_retained": true,
+    "same_condition_and_theta_across_each_A_and_D": true
+  },
+  "mathematical_design": {
+    "bytes": 16603,
+    "path": "math/DESIGN.zh-CN.md",
+    "sha256": "ae07d957cc7f29344f4947ec34986a077cb23b4bb146dfe4169d0d472ddbcd9f"
+  },
+  "new_optimizer_updates": 0,
+  "objective": {
+    "U0_J": "1/2+1/(2*q0_J)",
+    "ascent_gradient": "G_JK=-.5*stopgrad(A12)*D0_J",
+    "beta": [
+      "1/2",
+      "1/2"
+    ],
+    "exact_C1": "2*q1/(1+q1)",
+    "exact_U0": "1/2+1/(2*exact_q0)",
+    "exact_q0": "E_prefix[exact_C1]",
+    "exact_q1": "E[leaf_X | live complete S1]",
+    "finite_gradient_primitive": "U0_JK=.5+.5*sum(n=0..13)(1-q0_J)^n",
+    "finite_primitive_is_normalized_certainty_equivalent": false,
+    "full_generator_gradient_error_certificate_claimed": false,
+    "inner_J": 12,
+    "inner_estimator": "positive_geometric_half N capped as min(N,12); Chat=1-.5*sum(n<=Ncap) product(j<=n)(1-Cj)",
+    "inner_mean_tail_bound": "1/50331648",
+    "inner_population": "C12(q1)=1-sum(n=1..12)((1-q1)/2)^n",
+    "inner_scalar_derivative_relative_tail": "40/67108864",
+    "instant": [
+      "1/2",
+      "1/2"
+    ],
+    "leaf_X_bounds": [
+      "1/2",
+      "1"
+    ],
+    "leaf_X_definition": "E_full_1071_text[1/G | raw media]",
+    "q0_J": "E_prefix[C12(q1)]",
+    "root_A": "sum(n=0..12)(n+1)*product(j<=n)(1-Chat_j), independent restarted complete trees",
+    "root_K": 12,
+    "root_coefficient_relative_tail": "29/4782969",
+    "source_of_flow_units": "fixed synthetic preference profile, not measured compute cost",
+    "terminal_G": "1+registered characteristic joint kernel on complete canonical output and fixed offline target",
+    "terminal_G_bounds": [
+      "1",
+      "2"
+    ]
+  },
+  "population": {
+    "D_trees_per_case": 4,
+    "N_depends_on_prefix_or_leaf_outcomes": false,
+    "all_coin_values_generated_before_that_tree_prefix": true,
+    "ancestor_tasks": 4,
+    "cases_per_ancestor": 1,
+    "coin_values_generated_per_tree": 11,
+    "component_tasks": 1,
+    "expected_L_ideal_coin_law": "69615/512",
+    "expected_count_used_instead_of_actual_cost": false,
+    "main_prefixes": 64,
+    "normalizer_trees_per_case": 12,
+    "planned_actual_media_file_count_max": 3264,
+    "planned_actual_media_file_count_min": 272,
+    "planned_core_transition_count_max": 884,
+    "planned_core_transition_count_min": 136,
+    "planned_leaf_count_max": 816,
+    "planned_leaf_count_min": 68,
+    "realized_counts": "L=sum_Ncap_over_all_actual_trees_including_target_replays; core=68+L; terminal_emissions=L; media_files=4*L",
+    "replayed_prefixes": 4,
+    "target_replay_draw_id": 0,
+    "target_replay_enters_any_mean_or_normalizer": false,
+    "target_replay_matches_main_D_tree_index": 0,
+    "target_replay_role": "D",
+    "target_replay_trees_per_case": 1,
+    "text_RB_groups_or_prefix_counted_as_media": false,
+    "total_encoded_prefixes": 68
+  },
+  "preexecution_seal": {
+    "final_draft_independent_review_sha256": "ea5b34a0aea9ceb957663275f7db474d0757212f151f0b9d07ad6bb9c70d2e9d",
+    "neural_calls_before_seal": 0,
+    "previous_review_draft_protocol_sha256": "14590328bc0164c317b919b30d30c00ccc5f00533a43f0a3aa14274c0d4868ee",
+    "scientific_source_changed_at_seal": false,
+    "selected_profile": "ai395",
+    "source_review": "root+control_theory"
+  },
+  "qualification": {
+    "ancestor_checks": [
+      "full model/source/environment identity",
+      "all finite raw gradients with None preserved",
+      "target-only raw core/coin/emission/media/RNG replay",
+      "same live prefix unchanged for all leaves",
+      "actual trace/leaf/file counts",
+      "independent complete packet admission",
+      "zero optimizer and frozen heads"
+    ],
+    "ancestor_packet_negative_cases": 5,
+    "component_actual_generator_calls": 0,
+    "component_actual_media_files": 0,
+    "component_finite_caps": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "component_integrated_outcome_trees": 104,
+    "component_polynomial_boundary_cases": 6,
+    "component_weight_detachment_negative_cases": 1,
+    "components": "Actual new combination/surrogate Torch operations vs independent Fraction finite-tree oracle; no generator/media calls.",
+    "negative_controls": {
+      "actual_Torch_component_surrogate_ablations": {
+        "J1_expected_equivalence": [
+          "repeat prefix H when there is exactly one leaf",
+          "replace full prefix coefficient: removed .5 is a legal constant baseline"
+        ],
+        "caps": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "cases": [
+          "omit prefix H term",
+          "repeat prefix H term for each leaf",
+          "replace full prefix reward by sum(w*C)",
+          "differentiate otherwise detached leaf weights"
+        ],
+        "media_files": 0,
+        "native_generator_calls": 0,
+        "nonlinear_prefix_rejections_require_J_at_least": 2,
+        "planned_complete_finite_outcome_trees": 104,
+        "weight_detachment_counterexample": "realized capped N=2, coefficients(.5,.5), C1=C2=.75+theta: correct .75; wrong .75+.75*log(2)",
+        "wrong_native_model_executed": false
+      },
+      "actual_complete_packet_admission_negatives": {
+        "additional_generator_calls": 0,
+        "cases": [
+          "same D packet used as normalizer",
+          "complete target-replay D paired with original-target normalizer",
+          "returned X changed while original receipt retained",
+          "returned D tensor changed while original packet retained",
+          "partial normalizer directory with original RESULT but missing scientific files"
+        ],
+        "original_scientific_artifacts_modified": false,
+        "planned_cases_per_ancestor": 5
+      },
+      "actual_native_target_only_replay": {
+        "a_deliberately_target_seeded_native_variant_is_executed": false,
+        "checks": [
+          "private target changes complete objective identity",
+          "generation binding and coin plan unchanged",
+          "all prefix states and traces unchanged",
+          "all leaf core/emission RNG and raw tensors unchanged",
+          "all four actual media files per leaf unchanged"
+        ],
+        "is_a_noninterference_contrast_not_eleven_native_negative_ablations": true,
+        "main_D_tree_index": 0,
+        "planned_replays_per_ancestor": 1,
+        "same_role_draw_and_all_node_streams": true
+      },
+      "coverage_status": "preregistered coverage mapping; current candidate native/Torch qualification has not executed",
+      "independent_exact_math_only": {
+        "actual_native_generator_ablations": false,
+        "cases": [
+          "detached shared-prefix derivative coordinate",
+          "same-prefix A/D with distinct leaf randomness can reverse gradient direction",
+          "fixed N with unchanged .5 coefficients targets wrong law",
+          "finite-J scalar tail gives no uniform relative full-gradient bound"
+        ],
+        "new_generator_calls": 0,
+        "retained_result_sha256": "d3e83f69299dd4ce4df72811aa64af72fcb11437806b287638012e261196c624",
+        "source": "source/recursive_harmonic_two_step_reference_v2.py",
+        "source_sha256": "1069ccd4e7da8347ad8dfa51568753a24331af3449bd58fcfd0e97dc77a2dc67"
+      }
+    },
+    "new_component_mechanisms": [
+      "capped N law and exact-vs-truncated target",
+      "prefix-law gradient",
+      "leaf-law gradient",
+      "shared-prefix state affects both leaf law and payoff",
+      "leaf direct gradient",
+      "weight stopgrad",
+      "complete prefix coefficient",
+      "finite root primitive .5 factor"
+    ]
+  },
+  "resource_limits": {
+    "collection_requires_original_resource_and_retention_envelopes": true,
+    "compressed_export_max_bytes": 134217728,
+    "compressed_limit_is_total_per_logical_task_not_per_part": true,
+    "cpu_quota_percent": 100,
+    "dispatch_disk_free_min_bytes": 8589934592,
+    "export_parts_max": 32,
+    "hard_timeout_or_resource_failure_may_prevent_child_FAILED_json": "outer owner must retain original exit/timeout/resource evidence and all remaining files without claiming success",
+    "job_wall_seconds": 600,
+    "limits_apply_per_original_logical_job": true,
+    "local_raw_archives_copies_max_bytes": 2147483648,
+    "local_size_limit_is_total_per_logical_task": true,
+    "measurement_includes_raw_scientific_tree_archives_parts_and_copies": true,
+    "memory_max_bytes": 2147483648,
+    "nice": 10,
+    "over_limit_action": "retain complete original failed tree and every produced archive/part; never trim scientific population, tensors, traces or media",
+    "partial_archive_can_substitute_for_complete_retention": false,
+    "retention_reserved_seconds": 120,
+    "retry_resample_or_new_scientific_key_after_limit_failure": false,
+    "science_wall_seconds": 480,
+    "source_and_environment_bytes_may_be_modified_to_meet_limit": false,
+    "task_may_qualify_if_operational_limits_violated": false
+  },
+  "retention_and_failure": {
+    "all_files_sha_bytes_exact_set_required": true,
+    "all_inputs_and_full_source_pins_bound": true,
+    "artifact_size_bound_is_measured_not_inferred_from_expected_N": true,
+    "complete_failures_and_original_provider_keys_retained": true,
+    "each_actual_leaf_retains_trace_raw_latents_text_law_CV_and_four_actual_media_files": true,
+    "each_prefix_retains_complete_start_end_trace_and_rng": true,
+    "failed_partial_population_dropped_or_retried": false,
+    "large_model_payload_saved_per_leaf": false,
+    "nonfinite_values_or_wrong_counts_or_changed_bytes": "fail original task; never clip, resample, replace seed or use partial success",
+    "one_ancestor_per_provider_job": true,
+    "provider_success_is_scientific_qualification": false
+  },
+  "runtime_policy": {
+    "cross_profile_parts_may_be_combined": false,
+    "original_cloud_UNKNOWN_attempts_may_be_replaced_by_new_keys": false,
+    "same_exact_18_fields_per_task": true,
+    "selection_fixed_before_first_scientific_call": true
+  },
+  "runtime_profiles": {
+    "ai395": {
+      "environment": {
+        "byteorder": "little",
+        "cpu_capability": "AVX512",
+        "default_device": "cpu",
+        "default_dtype": "torch.float32",
+        "deterministic_algorithms": true,
+        "device": "cpu",
+        "machine": "x86_64",
+        "matmul_precision": "highest",
+        "model_precision": "float64",
+        "numpy": "2.5.2",
+        "pillow": "12.3.0",
+        "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+        "python": "3.14.4",
+        "python_implementation": "CPython",
+        "torch": "2.13.0+rocm10.0.0",
+        "torch_build_sha256": "6b5e07508ec4df235b24edf0f386e2bcd6a953e04d9604472b17658c598ae48d",
+        "torch_interop_threads": 1,
+        "torch_threads": 1
+      },
+      "environment_sha256": "1dcb833f115382452fa9c9734ce914929486cd5021777a8b95ef23a34c11fd1a",
+      "fresh_runtime_identity_recheck_required": true,
+      "probe": {
+        "bytes": 1408,
+        "path": "inputs/ENVIRONMENT_AI395.json",
+        "sha256": "785a05c26eb8a472d0624e7c36da9a8bd3ecc9e8823a8c9bfa7d4c0076f2e9c6"
+      }
+    },
+    "colab": {
+      "environment": {
+        "byteorder": "little",
+        "cpu_capability": "AVX2",
+        "default_device": "cpu",
+        "default_dtype": "torch.float32",
+        "deterministic_algorithms": true,
+        "device": "cpu",
+        "machine": "x86_64",
+        "matmul_precision": "highest",
+        "model_precision": "float64",
+        "numpy": "2.4.6",
+        "pillow": "13.0.0",
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "python": "3.13.18",
+        "python_implementation": "CPython",
+        "torch": "2.14.1+cpu",
+        "torch_build_sha256": "3c1440a866c0ec1ecdffb9c62da237523c25701ab893521410516ba91173c365",
+        "torch_interop_threads": 1,
+        "torch_threads": 1
+      },
+      "environment_sha256": "625b8239e4a04ba1cb0ce64ba25149482a08e6679e24e728e32087dc29b6e9e9",
+      "fresh_runtime_identity_recheck_required": true,
+      "probe": {
+        "bytes": 1134,
+        "path": "inputs/ENVIRONMENT_COLAB.json",
+        "sha256": "6bf8e43e3db472b9c9daf4fa7f44bff49593e9860a6ef73c75a4667fc2f00bd4"
+      }
+    }
+  },
+  "schema": "hepta.harmonic-real-generator.two-step-capped12.independent-qualification.v1",
+  "scientific_execution_before_sealing": false,
+  "selected_complete_cohort_profile": "ai395",
+  "source_files": {
+    "harmonic_q_gradient_v1.py": "7c46bb68101f73ac37395d5f83044461cb8ed3648a94237250622804682dd82a",
+    "qualify_recursive_q_v1.py": "7f0dd1bb6faabc01348badfc9f90d331460db6c28d0fdbed0fa133156991e8bb",
+    "recursive_harmonic_two_step_reference_v2.py": "1069ccd4e7da8347ad8dfa51568753a24331af3449bd58fcfd0e97dc77a2dc67",
+    "recursive_q_gradient_v1.py": "bbad55f56117b6347fbac371d79c2ee4ac3e6cd2cefbc29a2a77b3917ee17af4",
+    "run_recursive_qualification_v1.py": "5609d10609533708949618649997de6fc30ae5bc47cee86ed12c9eb136837357"
+  },
+  "source_manifest_sha256": "2a6ef01925d759ecb65250459d256c12406555449c4a17c2e575f38e7de46f2d",
+  "status": "sealed_before_scientific_execution",
+  "unresolved_before_sealing": []
+}
