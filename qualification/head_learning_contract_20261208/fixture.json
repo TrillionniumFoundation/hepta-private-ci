@@ -1,0 +1,68 @@
+{
+  "contract": {
+    "encoder_digest": "aeeae112fcf5b30c0014354d481ee1a93e8a5a46335e5044c5250c7e8f91047f",
+    "feature_schema_digest": "d20b664ee97ea8ea5898fffa8a0346be9637cb2f8c56a6a4658c8e48d9cb1c8c",
+    "normalization_digest": "b8e45614a42de84d3e7c2d88b0c7b0ae89c670f936f09eae5f3776b4eefdc43b",
+    "target_units_digest": "fe077aa12178c267e9d1b7cab119d55525a9ad12e33b78d02ca74f84d446265d",
+    "objective_digest": "4db055268383a84c35b2095e62a1c8827240c929f152f5273808aeabc2d11db9",
+    "prior_digest": "b0ad117a9270f3f8436baa63ed000024c94ecd34b7a47af9cfd1b72f196fba54",
+    "generation": 1,
+    "feature_width": 2,
+    "action_ids": [
+      "add",
+      "remove"
+    ]
+  },
+  "head": {
+    "cell_id": "cell:a892:artifact-probe",
+    "generation": 1,
+    "encoder_digest": "aeeae112fcf5b30c0014354d481ee1a93e8a5a46335e5044c5250c7e8f91047f",
+    "input_width": 2,
+    "action_width": 2,
+    "weights_q24": [
+      16777216,
+      0,
+      0,
+      16777216,
+      0,
+      0,
+      0,
+      0
+    ],
+    "bias_q24": [
+      0,
+      0,
+      0,
+      8388608
+    ],
+    "abstain_threshold_q24": 16777216
+  },
+  "cases": [
+    {
+      "features_q24": [
+        16777216,
+        33554432
+      ],
+      "expected_action_logits_q24": [
+        16777216,
+        33554432
+      ],
+      "expected_value_q24": 0,
+      "expected_uncertainty_q24": 8388608,
+      "expected_abstain": false
+    },
+    {
+      "features_q24": [
+        -33554432,
+        16777216
+      ],
+      "expected_action_logits_q24": [
+        -33554432,
+        16777216
+      ],
+      "expected_value_q24": 0,
+      "expected_uncertainty_q24": 8388608,
+      "expected_abstain": false
+    }
+  ]
+}
