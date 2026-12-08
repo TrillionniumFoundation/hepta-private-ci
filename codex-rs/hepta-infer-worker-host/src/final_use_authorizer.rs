@@ -5,6 +5,17 @@
 //! authority endpoint for a signed grant, synchronizes the trusted revocation
 //! head supplied by that endpoint, and then verifies/claims the grant locally.
 
+#[path = "final_use_endpoint.rs"]
+mod endpoint;
+#[path = "neuron_authorizer.rs"]
+mod neuron;
+
+use endpoint::AuthorityOperationV1;
+use endpoint::UnixAuthorityEndpointV1;
+pub use neuron::NeuronFinalUseAuthorizerConfigV1;
+pub use neuron::NeuronFinalUseIssuerKeyV1;
+pub use neuron::UnixNeuronFinalUseAuthorizerV1;
+
 use std::collections::BTreeSet;
 use std::error::Error as StdError;
 #[cfg(unix)]
@@ -98,11 +109,7 @@ pub struct FinalUseAuthorizerConfig {
 /// Production runtime.codex authorizer. The independent endpoint decides
 /// whether to issue a grant; this process only verifies and consumes it.
 pub struct UnixFinalUseAuthorizer {
-    issuer_socket: PathBuf,
-    issuer_uid: u32,
-    issuer_timeout: Duration,
-    #[cfg(target_os = "linux")]
-    issuer_process_identity: Option<IssuerProcessIdentityConfig>,
+    endpoint: UnixAuthorityEndpointV1,
     authority: FinalUseAuthority,
 }
 
@@ -117,16 +124,12 @@ impl UnixFinalUseAuthorizer {
         if !config.issuer_socket.is_absolute() || !config.authority_state_dir.is_absolute() {
             return Err("final-use authority socket and state directory must be absolute".into());
         }
-        let issuer_timeout = Duration::from_millis(config.issuer_timeout_ms);
-        if issuer_timeout.is_zero() || issuer_timeout > MAX_ISSUER_TIMEOUT {
-            return Err("final-use issuer timeout must be 1..=30000 ms".into());
-        }
-        if let Some(expected) = &config.issuer_process_identity {
-            if !cfg!(target_os = "linux") {
-                return Err("final-use issuer process pinning requires Linux".into());
-            }
-            validate_process_identity_config(expected)?;
-        }
+        let endpoint = UnixAuthorityEndpointV1::new(
+            config.issuer_socket,
+            config.issuer_uid,
+            config.issuer_timeout_ms,
+            config.issuer_process_identity,
+        )?;
         let authority = FinalUseAuthority::open_state_dir(
             &config.authority_state_dir,
             config.signer_id,
@@ -138,17 +141,16 @@ impl UnixFinalUseAuthorizer {
             },
         )?;
         Ok(Self {
-            issuer_socket: config.issuer_socket,
-            issuer_uid: config.issuer_uid,
-            issuer_timeout,
-            #[cfg(target_os = "linux")]
-            issuer_process_identity: config.issuer_process_identity,
+            endpoint,
             authority,
         })
     }
 
     async fn claim_exact(&self, binding: FinalUseBinding) -> Result<VerifiedUseToken> {
-        let response = self.request_grant(&binding).await?;
+        let response = self
+            .endpoint
+            .request(AuthorityOperationV1::CodexTurnStart, &binding)
+            .await?;
         if response.schema_version != AUTHORITY_PORT_SCHEMA_VERSION {
             return Err("unsupported final-use authority response schema".into());
         }
@@ -163,72 +165,6 @@ impl UnixFinalUseAuthorizer {
             }
             _ => Err("final-use authority response must contain exactly one outcome".into()),
         }
-    }
-
-    #[cfg(unix)]
-    async fn request_grant(&self, binding: &FinalUseBinding) -> Result<IssuerResponse> {
-        validate_issuer_socket(&self.issuer_socket, self.issuer_uid)?;
-        #[cfg(target_os = "linux")]
-        if self.issuer_process_identity.is_some() {
-            let parent = self
-                .issuer_socket
-                .parent()
-                .ok_or("issuer socket has no parent directory")?;
-            validate_pinned_issuer_ancestors(parent, self.issuer_uid)?;
-        }
-        let request = IssuerRequest {
-            schema_version: AUTHORITY_PORT_SCHEMA_VERSION,
-            operation: AUTHORITY_PORT_OPERATION.to_string(),
-            binding: binding.clone(),
-        };
-        let request_bytes = serde_json::to_vec(&request)?;
-        if request_bytes.is_empty() || request_bytes.len() > MAX_REQUEST_BYTES {
-            return Err("final-use authority request exceeds its bound".into());
-        }
-        let request_len = u32::try_from(request_bytes.len())?;
-        let exchange = async {
-            let mut stream = tokio::net::UnixStream::connect(&self.issuer_socket).await?;
-            let peer = stream.peer_cred()?;
-            validate_issuer_peer_uid(peer.uid(), self.issuer_uid)?;
-            #[cfg(target_os = "linux")]
-            let process_guard = if let Some(expected) = self.issuer_process_identity.clone() {
-                let pid = peer.pid().map(u32::try_from).transpose()?;
-                tokio::task::spawn_blocking(move || {
-                    validate_connected_issuer_process(pid, Some(&expected))
-                })
-                .await??
-            } else {
-                None
-            };
-            stream.write_all(&request_len.to_be_bytes()).await?;
-            stream.write_all(&request_bytes).await?;
-            stream.flush().await?;
-
-            let mut length = [0_u8; 4];
-            stream.read_exact(&mut length).await?;
-            let response_len = usize::try_from(u32::from_be_bytes(length))?;
-            if response_len == 0 || response_len > MAX_RESPONSE_BYTES {
-                return Err::<Vec<u8>, Box<dyn StdError + Send + Sync>>(
-                    "final-use authority response exceeds its bound".into(),
-                );
-            }
-            let mut response = vec![0_u8; response_len];
-            stream.read_exact(&mut response).await?;
-            #[cfg(target_os = "linux")]
-            if let Some(guard) = process_guard {
-                tokio::task::spawn_blocking(move || guard.revalidate()).await??;
-            }
-            Ok(response)
-        };
-        let response = timeout(self.issuer_timeout, exchange)
-            .await
-            .map_err(|_| "final-use authority request timed out")??;
-        Ok(serde_json::from_slice(&response)?)
-    }
-
-    #[cfg(not(unix))]
-    async fn request_grant(&self, _binding: &FinalUseBinding) -> Result<IssuerResponse> {
-        Err("runtime.codex final-use Unix authority port is unsupported on this platform".into())
     }
 }
 
