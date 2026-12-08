@@ -207,8 +207,22 @@ async fn corruption_after_first_event_page_fails_reopen() {
             .expect("advance lease generation");
     }
 
-    let pool = inspection_pool(&fixture, &store).await;
+    let expected = store
+        .taskflow_run("event-page-run")
+        .await
+        .expect("verify the complete event chain")
+        .expect("persisted run");
     store.close().await;
+    let recovered = open_store(&fixture).await;
+    assert_eq!(
+        recovered
+            .taskflow_run("event-page-run")
+            .await
+            .expect("verify events again after cold reopen"),
+        Some(expected),
+    );
+    let pool = inspection_pool(&fixture, &recovered).await;
+    recovered.close().await;
     sqlx::query("DROP TRIGGER taskflow_events_no_update")
         .execute(&pool)
         .await
