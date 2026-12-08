@@ -261,3 +261,6 @@ fn observed_runtime_mismatch_never_returns_success_receipt() {
     assert_eq!(worker.metrics.recorded_sequence(), 1);
     assert!(worker.poisoned);
 }
+
+#[path = "neuron_readout_registered_tests.rs"]
+mod registered;
