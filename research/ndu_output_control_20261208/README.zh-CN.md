@@ -93,3 +93,8 @@ reference 实际完成六组有理分布、360 组尾项/primitive 和共享样�
 [训练与推理设计](TRAINING_AND_INFERENCE.zh-CN.md) 具体说明 encoder/初态、
 联合 forward law、NDU critic、完整梯度、预算内信息获取和实际推理循环，
 并把已实现接口、待资格模块和开放语义能力分别列出。
+
+[真实 sampled 核的时钟接口审查](clock_bridge/SAMPLED_NDU_CLOCK_INTERFACE.md)
+及其原始脚本/receipt 保留 40 个 dt=0 恒等、40 个 dt=.5 原生一致性检查，
+并保留完整状态不连续和 reset 不满足时间组合的反例。该证据支持有限
+动作核接口；没有把小步插值或一项局部梯度对照当作连续时间模型资格。
