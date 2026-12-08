@@ -1,0 +1,91 @@
+{
+  "auto_promotion": false,
+  "bootstrap": {
+    "conditional_nominal_DEV_only": true,
+    "covers_training_seed_uncertainty": false,
+    "multiplicity_corrected": false,
+    "replicates": 2000,
+    "seed": 2026120703,
+    "source_clusters": 16
+  },
+  "complete_final_models": 32,
+  "complete_populations_verified": true,
+  "development_result_sha256": "44af49691408cb39d204d9fa88f93d847c5d97ba9155208d482d12ac928ab098",
+  "evaluation_source_sha256": "b950bf2a35d66405110d779e305bb34aeac10f506df435ad5b49d14903ac6de8",
+  "formal_failure_requests": 0,
+  "formal_requests": {
+    "DEV": 46080,
+    "GRADIENT": 2880,
+    "SELECTION": 28224,
+    "TRAIN": 5120,
+    "total": 82304
+  },
+  "foundation_model_qualification_claimed": false,
+  "full_evaluation_raw_archives": {
+    "all_members_independently_readback_verified": true,
+    "archives": 57,
+    "bytes": 1849990846,
+    "downloaded_to_scratch_or_embedded_in_git": false,
+    "files": 640501,
+    "location": "ROG persistent task; exact per-archive paths and pins in full_archive_retention"
+  },
+  "gradient_diagnostic": {
+    "batches": 576,
+    "complete_models": 36,
+    "requests": 2880,
+    "scope": "finite sampled unclipped gradient dispersion at frozen weights; not model performance",
+    "updates": 0
+  },
+  "gradient_result_sha256": "41dffc6c8e65403b5eb879f333f94c876a0e5fd2c816a4a996b5bf6db1f8680a",
+  "initial_models": 4,
+  "main_merged": false,
+  "new_media_cv_science_included": false,
+  "optimizer_updates": 1024,
+  "population_optimality_claimed": false,
+  "posthoc_mechanism": {
+    "predeclared_primary_evaluation_modified": false,
+    "rows": 5120,
+    "run_population": 32,
+    "scientific_requests": 0
+  },
+  "primary_service_development": {
+    "joint_rb_minus_anchor": {
+      "nominal_CI_contains_zero": 3,
+      "nominal_CI_negative": 3,
+      "nominal_CI_positive": 2,
+      "positive_point_differences": 3,
+      "same_ancestor_and_seed_pairs": 8
+    },
+    "joint_score_minus_anchor": {
+      "nominal_CI_contains_zero": 2,
+      "nominal_CI_negative": 3,
+      "nominal_CI_positive": 3,
+      "positive_point_differences": 4,
+      "same_ancestor_and_seed_pairs": 8
+    },
+    "trained_dynamic_minus_selected_fixed": {
+      "CI_contains_zero": 4,
+      "negative_point_differences": 32,
+      "nominal_source_CI95_entirely_negative": 28,
+      "positive_point_differences": 0
+    },
+    "trained_dynamic_minus_stop0": {
+      "nominal_source_CI95_entirely_positive": 15,
+      "positive_point_differences": 24
+    }
+  },
+  "qualification_requests_separate": {
+    "EVALUATION": 248,
+    "TRAIN": 160,
+    "total": 408
+  },
+  "registry_sha256": "44c95abc1533f09d4edf01b315823af08116c5195531078887b0e9c8ff024799",
+  "schema": "hepta.complete-sampled-ndu-study-evidence.v1",
+  "selection_result_sha256": "258c1ad8e9104f1c2c1fc57c14f7e8d6edb5474265944964794279ad0d0e25a0",
+  "source_files_changed": 0,
+  "training_seeds_reported_separately": [
+    2026120701,
+    2026120702
+  ],
+  "training_source_sha256": "c1f5efcc2d10876a9280472e9c6d32833d32d76be9e015889f8828a6399fbf55"
+}

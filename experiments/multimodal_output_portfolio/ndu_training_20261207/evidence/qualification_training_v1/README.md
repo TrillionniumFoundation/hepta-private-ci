@@ -18,3 +18,8 @@
 原训练资格验包器的文件扩展名计数漏掉 PNG/GIF，曾显示 320；`TRAINING_FOUR_MODAL_VERIFICATION.json` 随后根据每条实际 trajectory 的 artifact 映射重新核验，确认 160 × 4 = 640 个文件和全部 SHA。原始计数报告保留为 `TRAINING_ARCHIVE_VERIFICATION_ORIGINAL_COUNTER.json`。这次修正没有重跑或修改科学请求。
 
 本提交不包含正式 SELECTION、DEV 或完整 GRADIENT 诊断的结果；它们的冻结人口和分片计划已保留。训练完成以及资格通过只证明此小型研究流程确实执行，不证明优于 STOP/selected-static、不构成自然语义或大模型质量资格，也不证明全局最优。
+
+
+后续完整 SELECTION/DEV/GRADIENT 已完成并独立复算，见
+[完整研究证据](../complete_study_v1/README.md)。以上“本提交不包含”保留原阶段说明，
+不代表后续阶段仍在等待；两份封存源字节及原阶段回执未更改。

@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.independent-dev-review-format.v1",
+  "commands": [
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--frozen",
+        "--project",
+        "scripts",
+        "ruff",
+        "check",
+        "--select",
+        "F401",
+        "--fix",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/candidate-full/hepta-private-ci-d13761500aba28634238ec23fb1d62eae5cf81ec/experiments/ndu_development_independent_review/review_sampled_ndu_development.py"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/candidate-full/hepta-private-ci-d13761500aba28634238ec23fb1d62eae5cf81ec",
+      "returncode": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--frozen",
+        "--project",
+        "scripts",
+        "ruff",
+        "format",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/candidate-full/hepta-private-ci-d13761500aba28634238ec23fb1d62eae5cf81ec/experiments/ndu_development_independent_review/review_sampled_ndu_development.py"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/candidate-full/hepta-private-ci-d13761500aba28634238ec23fb1d62eae5cf81ec",
+      "returncode": 0,
+      "stdout": "1 file reformatted\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-portfolio-audit-20261208-456586/candidate-full/hepta-private-ci-d13761500aba28634238ec23fb1d62eae5cf81ec/codex-rs",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "original_sha256": "edc43f2b760c4975b23dba6c6b2b88a06f379da9a9814cc7f1c24cdd6229cd9f",
+  "formatted_sha256": "9aadb322d6091f18d70cf4bbd13d02ab440c388166255d9d846415ff63e33fd5",
+  "ast_equal": true,
+  "unrelated_changed_tracked_files_preserved": 19
+}

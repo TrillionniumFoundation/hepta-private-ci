@@ -99,6 +99,27 @@ contains the real 63-component/160-request training qualification, independent
 248-request evaluation qualification, all 32 completed training runs with
 5,120 actual requests, and complete archive/media verification. The scientific
 source manifests remain unchanged. The 36-model registry binds the four initial
-imports and every final endpoint. Formal SELECTION, DEV and the complete
-gradient diagnostic results are still pending in this evidence commit; no
-performance or global-optimality claim is made from training alone.
+imports and every final endpoint.
+
+## Complete registered evaluation and independent review
+
+[The complete study evidence](evidence/complete_study_v1/README.md) retains all
+28,224 SELECTION, 46,080 DEV and 2,880 frozen-gradient requests, their exact
+result/collection identities and complete numeric reviews. Together with
+training, the frozen formal population is 82,304 requests. The original
+2,000-draw paired source bootstrap and all 46,080 actual DEV case rows were
+independently reconstructed without importing the original analyzer.
+
+All 32 trained dynamic endpoints had lower primary service CE than their own
+SELECTION-chosen fixed comparator; 28 nominal source intervals were entirely
+negative. Joint-risk versus anchor-only results vary with the training seed.
+The complete 32-endpoint table and both seeds are retained. Successful training
+execution and lower frozen-gradient dispersion are not evidence of stable
+DEV superiority or global optimality.
+
+All 57 evaluation raw archives were fully read back and verified on ROG;
+1,849,990,846 bytes and 640,501 members are bound by their retained receipts.
+Only their manifests, complete analysis metadata and compact diagnostics are
+included here; the large raw media archives have not been uploaded to Git.
+The new media-control-variate study is separate and does not alter these
+immutable c1/b950 sources or their registered comparisons.
