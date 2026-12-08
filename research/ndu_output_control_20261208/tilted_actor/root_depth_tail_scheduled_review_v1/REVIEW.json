@@ -1,0 +1,89 @@
+{
+  "executions": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "fixed_half_primitive_tail_reference.py",
+        "--output",
+        "/workspace/scratch/88bf4ebef313/root_depth_tail_scheduled_review_v1/TAIL.json"
+      ],
+      "byte_equal": true,
+      "elapsed_seconds": 0.0835978300019633,
+      "exit_code": 0,
+      "label": "tail",
+      "output_sha256": "c51c089de60127623f1a1efcd9bd6aed01b7f3f002516a1a4516748a0e92e15e",
+      "reference_sha256": "c51c089de60127623f1a1efcd9bd6aed01b7f3f002516a1a4516748a0e92e15e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "successful_query_martingale_reference.py",
+        "--output",
+        "/workspace/scratch/88bf4ebef313/root_depth_tail_scheduled_review_v1/MARTINGALE.json"
+      ],
+      "byte_equal": true,
+      "elapsed_seconds": 0.05237373699492309,
+      "exit_code": 0,
+      "label": "martingale",
+      "output_sha256": "12fe36532c1affab9e84adfe414c18d0a864c7140a0b80d1cdd5d2fa8961b723",
+      "reference_sha256": "12fe36532c1affab9e84adfe414c18d0a864c7140a0b80d1cdd5d2fa8961b723",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "scheduled_flow_native_candidate/scheduled_flow_fraction_reference.py",
+        "--output",
+        "/workspace/scratch/88bf4ebef313/root_depth_tail_scheduled_review_v1/SCHEDULED.json"
+      ],
+      "byte_equal": true,
+      "elapsed_seconds": 0.06134784099413082,
+      "exit_code": 0,
+      "label": "scheduled_fraction",
+      "output_sha256": "d7d2a12ee4adcaa1c7e730bbadd19764f095e219e802fe610c5b3d174d03ada3",
+      "reference_sha256": "d7d2a12ee4adcaa1c7e730bbadd19764f095e219e802fe610c5b3d174d03ada3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "scheduled_flow_native_candidate/test_scheduled_global_engine_v1.py",
+        "-v"
+      ],
+      "elapsed_seconds": 0.10585888999776216,
+      "exit_code": 0,
+      "label": "scheduled_traces",
+      "stderr_sha256": "84101582d95181539a487cb2d1216fdb7a354c8e7b678949e3a6c9b55b41118b",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "proof_review": {
+    "fixed_half_native_profile_unchanged": true,
+    "full_success_tree_score_includes_failed_descendants": true,
+    "joint_success_cost_PGF_not_independent_geometric_cost_product": true,
+    "logical_tree_coupling_and_fresh_outer_required": true,
+    "primitive_cap_scalar_objective_not_claimed": true,
+    "scheduled_flow_new_types_coin_domain_and_generic_bounds_checked": true,
+    "score_L2_uses_unconditioned_predictable_stopped_martingale": true,
+    "tail_law_is_dominating_not_actual_cost_distribution": true
+  },
+  "schema": "hepta.depth-tail-scheduled.root-independent-review.v1",
+  "scope": {
+    "new_neural_calls": 0,
+    "new_provider_calls": 0,
+    "new_random_draws": 0,
+    "old_36_rows_rechecked_without_model_grid_rerun": true,
+    "scheduled_finite_laws": 1,
+    "scheduled_semantic_tests": 7,
+    "single_H2_R64_PGF": true
+  },
+  "status": "passed"
+}
