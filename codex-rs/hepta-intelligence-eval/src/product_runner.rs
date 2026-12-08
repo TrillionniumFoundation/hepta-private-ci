@@ -44,8 +44,9 @@ use crate::TemporalEvaluationPlan;
 use crate::TemporalEvaluationReceipt;
 use crate::decide_with_signed_evidence_v2;
 use crate::decide_with_signed_longitudinal_evidence_v3;
-use crate::evaluate_temporal_holdout;
+use crate::evaluate_temporal_holdout_with_policy_sources;
 use crate::freeze_cross_fold_plan_v2;
+use crate::temporal_nuisance::validate_nuisance_pair;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum ProductMetricSourceV1 {
@@ -107,6 +108,7 @@ pub fn freeze_product_evaluation_plan_v1(
     candidate_temporal: &TemporalEvaluationPlan,
     baseline_temporal: &TemporalEvaluationPlan,
 ) -> Result<ProductFrozenEvaluationPlanV1, ProductEvaluationError> {
+    validate_nuisance_pair(candidate_temporal, baseline_temporal)?;
     if candidate_temporal.plan_digest.is_zero()
         || baseline_temporal.plan_digest.is_zero()
         || candidate_temporal.plan_digest != candidate_temporal.canonical_digest()?
@@ -186,6 +188,9 @@ pub struct TemporalComparisonInputsV1 {
     pub assignments: Vec<ClusterAssignment>,
     pub snapshot_ids: Vec<StableId>,
     pub future_window_ids: Vec<StableId>,
+    /// Fresh original-owner projections; never obtained by cloning a frozen
+    /// caller policy assertion. Empty only for the fully trained legacy route.
+    pub current_policy_sources: Vec<crate::DoublyRobustPolicySourceV1>,
 }
 
 pub trait FinalHoldoutProviderV1 {
@@ -393,19 +398,22 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         normalize_unique_ids(&mut inputs.snapshot_ids)?;
         normalize_unique_ids(&mut inputs.future_window_ids)?;
 
-        let candidate = evaluate_temporal_holdout(
+        validate_nuisance_pair(candidate_plan, baseline_plan)?;
+        let candidate = evaluate_temporal_holdout_with_policy_sources(
             candidate_plan,
             &inputs.training,
             &inputs.targets,
             &inputs.candidate_observations,
             &inputs.assignments,
+            &inputs.current_policy_sources,
         )?;
-        let baseline = evaluate_temporal_holdout(
+        let baseline = evaluate_temporal_holdout_with_policy_sources(
             baseline_plan,
             &inputs.training,
             &inputs.targets,
             &inputs.baseline_observations,
             &inputs.assignments,
+            &inputs.current_policy_sources,
         )?;
         candidate.validate_integrity()?;
         baseline.validate_integrity()?;

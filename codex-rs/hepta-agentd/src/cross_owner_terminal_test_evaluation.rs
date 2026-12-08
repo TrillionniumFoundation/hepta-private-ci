@@ -90,6 +90,7 @@ struct Fixture {
 
 fn temporal_plan(name: &str, objective: Digest32) -> TemporalEvaluationPlan {
     let mut plan = TemporalEvaluationPlan {
+        nuisance: codex_hepta_intelligence_eval::TemporalNuisanceContractV1::TrainedDoublyRobustV1,
         plan_digest: Digest32::ZERO,
         evaluation_id: id(name),
         objective_digest: objective,
@@ -283,6 +284,7 @@ fn fixture(
         provider: Provider {
             manifest,
             inputs: Some(TemporalComparisonInputsV1 {
+                current_policy_sources: Vec::new(),
                 training,
                 targets,
                 candidate_observations,

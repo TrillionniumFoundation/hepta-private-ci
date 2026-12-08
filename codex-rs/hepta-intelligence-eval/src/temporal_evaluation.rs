@@ -26,7 +26,6 @@ use crate::OutcomeTrainingSample;
 use crate::TemporalFoldError;
 use crate::TemporalFoldPlan;
 use crate::estimate_cluster_intervals;
-use crate::fit_temporal_fold;
 use crate::push_id;
 
 const MAX_EVALUATION_ROWS: usize = 16_384;
@@ -40,6 +39,7 @@ pub struct TemporalEvaluationPlan {
     pub fold: TemporalFoldPlan,
     pub ope: OpePlan,
     pub confidence: ClusterConfidencePlan,
+    pub nuisance: crate::TemporalNuisanceContractV1,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -117,6 +117,7 @@ impl TemporalEvaluationPlan {
         bytes.extend_from_slice(&self.confidence.simultaneous_comparisons.to_be_bytes());
         push_usize(&mut bytes, self.confidence.minimum_clusters)?;
 
+        self.nuisance.bind_plan(&mut bytes);
         Ok(Digest32::of_bytes(&bytes))
     }
 }
@@ -133,6 +134,27 @@ pub fn evaluate_temporal_holdout(
     targets: &[HeldOutTarget],
     observations: &[OpeRow],
     assignments: &[ClusterAssignment],
+) -> Result<TemporalEvaluationReceipt, TemporalEvaluationError> {
+    evaluate_temporal_holdout_with_policy_sources(
+        plan,
+        training,
+        targets,
+        observations,
+        assignments,
+        &[],
+    )
+}
+
+/// The source provider must reread original owner/CurrentCut evidence. A copied
+/// caller assertion is not an authenticated current source. The frozen plan
+/// binds the exact full policy pair and route before final-holdout consumption.
+pub fn evaluate_temporal_holdout_with_policy_sources(
+    plan: &TemporalEvaluationPlan,
+    training: &[OutcomeTrainingSample],
+    targets: &[HeldOutTarget],
+    observations: &[OpeRow],
+    assignments: &[ClusterAssignment],
+    current_sources: &[crate::DoublyRobustPolicySourceV1],
 ) -> Result<TemporalEvaluationReceipt, TemporalEvaluationError> {
     if plan.objective_digest.is_zero() {
         return Err(TemporalEvaluationError::MissingObjective);
@@ -156,7 +178,9 @@ pub fn evaluate_temporal_holdout(
             .filter(|count| *count <= MAX_ACTION_CELLS)
             .ok_or(TemporalEvaluationError::ResourceLimit)?;
     }
-    let fitted = fit_temporal_fold(&plan.fold, training, targets)?;
+    let fitted = plan
+        .nuisance
+        .fit(&plan.fold, training, targets, observations, current_sources)?;
     let targets_by_id: BTreeMap<_, _> = targets
         .iter()
         .map(|target| (&target.decision_id, target))

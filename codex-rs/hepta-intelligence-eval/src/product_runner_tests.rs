@@ -1,4 +1,6 @@
 use super::*;
+#[path = "product_structural_zero_tests.rs"]
+mod structural_zero;
 
 use std::sync::Arc;
 use std::sync::Mutex;
@@ -125,6 +127,7 @@ struct Fixture {
 
 fn temporal_plan(name: &str, objective: Digest32) -> TemporalEvaluationPlan {
     let mut plan = TemporalEvaluationPlan {
+        nuisance: crate::TemporalNuisanceContractV1::TrainedDoublyRobustV1,
         plan_digest: Digest32::ZERO,
         evaluation_id: id(name),
         objective_digest: objective,
@@ -308,6 +311,7 @@ fn fixture() -> Fixture {
         provider: Provider {
             manifest,
             inputs: Some(TemporalComparisonInputsV1 {
+                current_policy_sources: Vec::new(),
                 training,
                 targets,
                 candidate_observations,

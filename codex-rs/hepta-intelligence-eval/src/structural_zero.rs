@@ -44,6 +44,44 @@ pub struct DoublyRobustStructuralZeroV1 {
 }
 
 impl DoublyRobustStructuralZeroV1 {
+    pub(crate) fn bind_observations(
+        &self,
+        side: crate::EvaluationPolicySideV1,
+        observations: &[crate::OpeRow],
+    ) -> Result<(), TemporalFoldError> {
+        if observations.len() != self.sources.len() {
+            return Err(TemporalFoldError::StructuralZeroSource);
+        }
+        let mut seen = BTreeSet::new();
+        for row in observations {
+            let source = self
+                .sources
+                .get(&row.decision_id)
+                .ok_or(TemporalFoldError::StructuralZeroSource)?;
+            if !row.complete_candidates
+                || !seen.insert(&row.decision_id)
+                || row.actions.len() != source.actions.len()
+            {
+                return Err(TemporalFoldError::StructuralZeroSource);
+            }
+            let mut actions: Vec<_> = row.actions.iter().collect();
+            actions.sort_by(|a, b| a.action_id.cmp(&b.action_id));
+            for (actual, frozen) in actions.into_iter().zip(&source.actions) {
+                let pi = match side {
+                    crate::EvaluationPolicySideV1::Baseline => frozen.baseline,
+                    crate::EvaluationPolicySideV1::Candidate => frozen.candidate,
+                };
+                if actual.action_id != frozen.action_id
+                    || actual.behavior_probability != frozen.behavior
+                    || actual.evaluation_probability != pi
+                {
+                    return Err(TemporalFoldError::StructuralZeroSource);
+                }
+            }
+        }
+        Ok(())
+    }
+
     pub fn freeze(sources: &[DoublyRobustPolicySourceV1]) -> Result<Self, TemporalFoldError> {
         if sources.is_empty() || sources.len() > 16_384 {
             return Err(TemporalFoldError::StructuralZeroSource);

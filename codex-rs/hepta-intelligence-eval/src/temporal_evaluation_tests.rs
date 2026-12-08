@@ -1,4 +1,6 @@
 use super::*;
+#[path = "temporal_structural_zero_tests.rs"]
+mod structural_zero;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::ProbabilityQ32;
 use std::fmt::Debug;
@@ -32,6 +34,7 @@ struct Fixture {
 
 fn fixture() -> Fixture {
     let mut plan = TemporalEvaluationPlan {
+        nuisance: crate::TemporalNuisanceContractV1::TrainedDoublyRobustV1,
         plan_digest: Digest32::ZERO,
         evaluation_id: id("evaluation"),
         objective_digest: Digest32::of_bytes(b"immutable-objective"),
