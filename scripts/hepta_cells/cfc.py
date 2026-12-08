@@ -15,7 +15,7 @@ This source was reconstructed after executor loss and requires fresh validation.
 
 import numpy as np
 
-from hepta_pred1.models import Model, sigmoid, softmax
+from hepta_pred1.models import Model, sigmoid
 
 
 NCPS_REFERENCE_COMMIT = "695ec22d7d1831f2ced67346ef7d2f08c525bd47"
@@ -79,31 +79,9 @@ class CfCModel(Model):
     def loss_and_grads(self, x, action, allowed_mask, sample_weights=None, **kwargs):
         """Coarsened NLL through every observation, including recurrent gates."""
         logits = self.forward(x, action, cache=True, **kwargs)
-        allowed = np.asarray(allowed_mask, dtype=bool)
-        if allowed.shape != logits.shape or not allowed.any(axis=1).all():
-            raise ValueError("each label must allow at least one joint category")
-        weights = (
-            np.ones(len(logits))
-            if sample_weights is None
-            else np.asarray(sample_weights, dtype=float)
+        loss, dl = self._coarsened_loss_and_gradient(
+            logits, allowed_mask, sample_weights
         )
-        if (
-            weights.shape != (len(logits),)
-            or not np.isfinite(weights).all()
-            or (weights < 0).any()
-            or weights.sum() <= 0
-        ):
-            raise ValueError("invalid sample weights")
-        weights = weights / weights.sum()
-        allowed_logits = np.where(allowed, logits, -np.inf)
-        loss = float(
-            weights
-            @ (
-                np.logaddexp.reduce(logits, axis=1)
-                - np.logaddexp.reduce(allowed_logits, axis=1)
-            )
-        )
-        dl = (softmax(logits) - softmax(allowed_logits)) * weights[:, None]
         p = self.params
         grads = {key: np.zeros_like(value) for key, value in p.items()}
         history, (features, hidden) = self._cache

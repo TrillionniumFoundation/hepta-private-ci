@@ -1,0 +1,16 @@
+{
+  "schema": "hepta.pred1.coarsened-nll-cfc-extension.v1",
+  "frozen_at_utc": "2026-12-08T18:43:52.803130+00:00",
+  "reason": "Read of actual Cell caller revealed CfC overrides loss_and_grads with the same unstable formula; the PRED-1-only fix does not reach it.",
+  "original_plan_sha256": "8774bc01841e9f8c477330b7c91d8ff3676c508e02df259c08310f82c06a2c72",
+  "cfc_source": {
+    "path": "scripts/hepta_cells/cfc.py",
+    "bytes": 5365,
+    "sha256": "89a553114123e45d722e45a38e5921835626a3d3cc5c1f3e3c8fe6a36340b29e",
+    "git_blob_sha1": "1596cff901a24091cb592b9b305ecb9aaf00c5b6"
+  },
+  "probes": "The same three fixed scalar oracles, actual CfC forward with zero params and fixed final biases, 3 constructions/forward/loss calls, 0 fit steps.",
+  "repair": "Factor the already reviewed loss/gradient math into one documented shared helper, use in both Model and CfCModel; leave recurrent BPTT logic and optimizer unchanged.",
+  "validation": "Original ten Model tests plus three existing real Cell/SQLite/temporal integration tests and one CfC-specific numerical regression. This second validation resolves the newly found overridden implementation, not extra efficacy sampling.",
+  "source_identity": "PRED-1 upstream_commit in TemporalKernel denotes historical origin; amended loss code is identified by the new source manifest/commit, not claimed byte-identical to upstream."
+}
