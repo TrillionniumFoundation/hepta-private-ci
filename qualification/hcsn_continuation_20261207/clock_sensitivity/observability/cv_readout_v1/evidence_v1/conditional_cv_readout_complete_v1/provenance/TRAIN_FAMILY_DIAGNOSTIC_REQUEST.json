@@ -1,0 +1,16 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-I",
+    "-B",
+    "-u",
+    "-c",
+    "import pathlib,json\nb=pathlib.Path(\"/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/conditional_cv_readout_fit_v1/results\")\nd=json.loads((b/\"RESULTS.json\").read_text())\nrows=[]\nfor s in d[\"selections\"]:\n c=[]\n for r in s[\"candidates\"]:\n  f=[sum(v[\"validation\"][\"family_mse_per_view\"][dt][k] for v in r[\"folds\"] for dt in (0,1))/10 for k in (0,1)]\n  c.append({\"ridge\":r[\"ridge\"],\"joint\":r[\"selection_score\"],\"families\":f,\"fold_families\":[v[\"validation\"][\"family_mse_per_view\"] for v in r[\"folds\"]]})\n rows.append({\"seed\":s[\"seed\"],\"model\":s[\"model\"],\"global_choice\":s[\"selected_ridge\"],\"candidates\":c})\nprint(json.dumps({\"source_sha256\":__import__(\"hashlib\").sha256((b/\"RESULTS.json\").read_bytes()).hexdigest(),\"rows\":rows,\"new_fits\":0,\"new_future_reads\":0}))\n"
+  ],
+  "idempotency_key": "hepta-conditional-cv-original-TRAIN-score-read-20261208-v1",
+  "timeout_seconds": 60,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 536870912,
+  "nice": 10
+}

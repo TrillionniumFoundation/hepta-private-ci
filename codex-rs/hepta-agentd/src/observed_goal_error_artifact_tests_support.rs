@@ -212,12 +212,19 @@ impl Publisher {
 
     // Test-only publisher signs a new, genuinely short-lived head before it
     // is published. It never edits an already issued signature or its bytes.
-    pub fn with_original_head_expiry(&self,mut request:LearningArtifactPublishRequestV1,expires_at:u64) -> TestResult<LearningArtifactPublishRequestV1> {
-        if expires_at<request.now || expires_at>request.signed_current_head.witness.expires_at {
+    pub fn with_original_head_expiry(
+        &self,
+        mut request: LearningArtifactPublishRequestV1,
+        expires_at: u64,
+    ) -> TestResult<LearningArtifactPublishRequestV1> {
+        if expires_at < request.now || expires_at > request.signed_current_head.witness.expires_at {
             return Err("test head expiry must be a bounded original future window".into());
         }
-        request.signed_current_head.witness.expires_at=expires_at;
-        request.signed_current_head.signature=self.writer.sign(&request.signed_current_head.signing_bytes()).to_bytes();
+        request.signed_current_head.witness.expires_at = expires_at;
+        request.signed_current_head.signature = self
+            .writer
+            .sign(&request.signed_current_head.signing_bytes())
+            .to_bytes();
         Ok(request)
     }
 

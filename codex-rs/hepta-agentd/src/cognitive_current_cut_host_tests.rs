@@ -4,6 +4,9 @@
 #[path = "cognitive_current_cut_policy_source_tests.rs"]
 mod policy_source_tests;
 
+#[path = "cognitive_current_cut_authority_timestamp_tests.rs"]
+mod authority_timestamp_tests;
+
 use super::*;
 use codex_hepta_contracts::FileAuthorityFrontierStoreV1;
 use codex_hepta_contracts::HostAnchoredAuthorityClockV1;

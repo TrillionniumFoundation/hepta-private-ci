@@ -86,9 +86,9 @@ mod qualification_writer;
 mod registered_execution_basis;
 pub use observed_goal_error::ProspectiveGoalErrorPoliciesV1;
 #[cfg(unix)]
-mod event_memory_process;
-#[cfg(unix)]
 mod event_memory_completed;
+#[cfg(unix)]
+mod event_memory_process;
 #[cfg(unix)]
 mod event_memory_process_recovery;
 #[cfg(unix)]
@@ -522,6 +522,8 @@ pub use registered_software_action::RegisteredSoftwareActionRequestV1;
 #[cfg(unix)]
 pub use registered_software_action::RegisteredSoftwareExecutionHostV1;
 #[cfg(unix)]
+pub use registered_software_outcome::RegisteredProgramReceptionOwnerV1;
+#[cfg(unix)]
 pub use registered_software_outcome::RegisteredSoftwareObserverV1;
 #[cfg(unix)]
 pub use registered_software_outcome::RegisteredSoftwareOutcomeAcknowledgedErrorV1;
@@ -606,3 +608,8 @@ pub use cognitive_current_cut_host::MemoryCurrentCutFrontierV1;
 pub use cognitive_current_cut_host::RegistryMemoryAuthorityV1;
 #[cfg(unix)]
 pub use cognitive_current_cut_host::host_memory_recovery_binding_v1;
+
+#[cfg(unix)]
+mod research_learning_namespace;
+#[cfg(unix)]
+pub use research_learning_namespace::{NewResearchLearningNamespaceV1,ResearchLearningNamespaceV1,ResearchLearningNamespacePinV1,ResearchLearningPathsV1};

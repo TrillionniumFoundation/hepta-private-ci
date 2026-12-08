@@ -1,0 +1,466 @@
+{
+  "schema": "hepta.supervised-basis-local-collection.v1",
+  "archive": {
+    "full_derived_artifact": {
+      "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/supervised_coefficient_basis_complete_v1/FULL_ARTIFACT.tar.gz",
+      "size": 39492215,
+      "sha256": "e51367167d35534811d3193c8aae8826297d59e2c029e0b1474108be281d0b0e",
+      "members": 60
+    },
+    "new_numeric_steps": 0,
+    "seconds": 0.8309346280002501,
+    "index_sha256": "15862046d458d31018522afd1671f916fe2f1adb3eeada33b8ad407df778aec8",
+    "metadata": {
+      "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/supervised_coefficient_basis_complete_v1/METADATA.tar.gz",
+      "size": 319564,
+      "sha256": "97fe7414ad0479946b84fd7790d3c8f80c88a0a49d093cd37600245d9152bb3f",
+      "members": 55
+    }
+  },
+  "archive_terminal": {
+    "at_unix_ms": 1796728612692,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2555edd6e-e37d-1bf39",
+    "launch_nonce": "3755c070635a1d11a5ca97da549b87b5",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 652,
+        "stored": 652
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "archive_first_read_failure": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 192.168.0.10 port 22"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  },
+  "archive_reconciled_original_read": {
+    "audit_recorded": true,
+    "job_id": "1a2555edd6e-e37d-1bf39",
+    "stderr": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "bytes_hex": "7b2266756c6c5f646572697665645f6172746966616374223a207b2270617468223a20222f686f6d652f7169616e2d71692f68657074612d63656c6c732d636131612d636c6f636b2d32303236313230372d61756469742f76322f737570657276697365645f636f656666696369656e745f62617369735f636f6d706c6574655f76312f46554c4c5f41525449464143542e7461722e677a222c202273697a65223a2033393439323231352c2022736861323536223a202265353133363731363764333535333438313164333139336338616165383832363239376435396532633032396530623134373431303862653238316430623065222c20226d656d62657273223a2036307d2c20226e65775f6e756d657269635f7374657073223a20302c20227365636f6e6473223a20302e383330393334363238303030323530312c2022696e6465785f736861323536223a202231353836323034366434353864333130313835323261666431363731663931366665326631616462336565616461333362386164343037646637373861656338222c20226d65746164617461223a207b2270617468223a20222f686f6d652f7169616e2d71692f68657074612d63656c6c732d636131612d636c6f636b2d32303236313230372d61756469742f76322f737570657276697365645f636f656666696369656e745f62617369735f636f6d706c6574655f76312f4d455441444154412e7461722e677a222c202273697a65223a203331393536342c2022736861323536223a202239376665373431346164303437393934366238346664373739306433633866383063383861306134396430393363643337363030323435643931353262623366222c20226d656d62657273223a2035357d7d0a",
+      "eof": true,
+      "next_offset": 652,
+      "offset": 0,
+      "size": 652,
+      "text": "{\"full_derived_artifact\": {\"path\": \"/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/supervised_coefficient_basis_complete_v1/FULL_ARTIFACT.tar.gz\", \"size\": 39492215, \"sha256\": \"e51367167d35534811d3193c8aae8826297d59e2c029e0b1474108be281d0b0e\", \"members\": 60}, \"new_numeric_steps\": 0, \"seconds\": 0.8309346280002501, \"index_sha256\": \"15862046d458d31018522afd1671f916fe2f1adb3eeada33b8ad407df778aec8\", \"metadata\": {\"path\": \"/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/supervised_coefficient_basis_complete_v1/METADATA.tar.gz\", \"size\": 319564, \"sha256\": \"97fe7414ad0479946b84fd7790d3c8f80c88a0a49d093cd37600245d9152bb3f\", \"members\": 55}}\n"
+    }
+  },
+  "fit_execution": {
+    "command": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/supervised_coefficient_basis_fit_v1/source/fit.py",
+      "--output",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/supervised_coefficient_basis_fit_v1/results",
+      "--source-commit",
+      "84288fcf921b3ca8d7e6ba3f29f1b78dcf293e1f"
+    ],
+    "pid": 3152979,
+    "exit_code": 0,
+    "seconds": 0.6414974300132599,
+    "original_unknown_directory_absent_after": true
+  },
+  "future_execution": {
+    "command": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/supervised_coefficient_basis_future_v1/source/qualification/hcsn_continuation_20261207/clock_sensitivity/observability/supervised_basis_v1/future.py",
+      "--training",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/observability_train_controlled_v2/results",
+      "--bases",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/learned_observation_basis_v1/results",
+      "--heads",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/supervised_coefficient_basis_fit_v1/results",
+      "--old-heads",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/observability_analysis_v1/heads",
+      "--old-pca-heads",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/learned_observation_heads_v1/results",
+      "--old-cv-heads",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/conditional_cv_readout_fit_v1/results",
+      "--original-rules",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/observability_analysis_v1/source",
+      "--source-root",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/structural_migration_v1_retry/source",
+      "--output",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/supervised_coefficient_basis_future_v1/results"
+    ],
+    "pid": 3162387,
+    "exit_code": 0,
+    "seconds": 2.5591375499789137,
+    "original_unknown_directory_absent_after": true
+  },
+  "local_members": 55,
+  "indexed_originals_verified": 53,
+  "remote_only_complete_npz": 6,
+  "complete_cost_summary": {
+    "backend_cost": {
+      "hcsn": {
+        "state_steps": 768,
+        "kernel_calls": 3072,
+        "kernel_seconds": 0.7653209122363478,
+        "head_parameter_decode_seconds": 0.00646096802665852,
+        "loaded_parameter_operand_bytes": 126208,
+        "wall_including_parameter_load_observers_and_all_heads_seconds": 1.0070957010611892,
+        "old_snapshot_observer_seconds": 0.03271299201878719,
+        "pca_observer_seconds": 0.0012821730051655322,
+        "supervised_observer_seconds": 0.001479524013120681,
+        "each_projection_scalar_multiplies": 1376256,
+        "head_prediction_matmuls": 3072,
+        "captured_array_bytes": 17268736,
+        "head_prediction_seconds": {
+          "legacy": 0.001286855258513242,
+          "fixed": 0.0011198899883311242,
+          "pca": 0.0011138439003843814,
+          "cv": 0.0010564753611106426,
+          "supervised": 0.0010394189157523215,
+          "provisional_full": 0.0014488849556073546
+        },
+        "provisional_seconds": 0.1025605599861592,
+        "basis_seconds": 0.011434044979978353,
+        "head_fit_seconds": 0.02064580307342112,
+        "validation_seconds": 0.002351201925193891,
+        "max_mesh_supervised": 5.200400017507112e-7,
+        "max_mesh_full": 5.186210276618486e-7
+      },
+      "ordinary_linear": {
+        "state_steps": 768,
+        "kernel_calls": 1536,
+        "kernel_seconds": 0.05379748050472699,
+        "head_parameter_decode_seconds": 0.006273116945521906,
+        "loaded_parameter_operand_bytes": 126208,
+        "wall_including_parameter_load_observers_and_all_heads_seconds": 0.24428147997241467,
+        "old_snapshot_observer_seconds": 0.01767582556931302,
+        "pca_observer_seconds": 0.0011848372523672879,
+        "supervised_observer_seconds": 0.0014742544444743544,
+        "each_projection_scalar_multiplies": 1376256,
+        "head_prediction_matmuls": 3072,
+        "captured_array_bytes": 13205504,
+        "head_prediction_seconds": {
+          "legacy": 0.0011848059366457164,
+          "fixed": 0.001008310675388202,
+          "pca": 0.0010239494731649756,
+          "cv": 0.0010083258675877005,
+          "supervised": 0.001007721497444436,
+          "provisional_full": 0.0013808810035698116
+        },
+        "provisional_seconds": 0.09115031693363562,
+        "basis_seconds": 0.010328246018616483,
+        "head_fit_seconds": 0.01926854092744179,
+        "validation_seconds": 0.002202350791776553,
+        "max_mesh_supervised": 7.807000282996516e-7,
+        "max_mesh_full": 4.811498528600594e-7
+      }
+    },
+    "shared_cost": {
+      "restore_seconds": 0.13019839097978547,
+      "save_seconds": 0.022475634003058076
+    },
+    "teacher_seconds": 0.2852932480163872,
+    "teacher_error": 9.320322291728189e-14,
+    "fit_rss": 81840,
+    "future_rss": 125996,
+    "fit_cost": {
+      "attempted_provisional_fits": 48,
+      "completed_provisional_fits": 48,
+      "attempted_basis_svd": 48,
+      "completed_basis_svd": 48,
+      "attempted_head_fits": 168,
+      "completed_head_fits": 168,
+      "training_scalar_label_equations": 319488,
+      "validation_scalar_label_equations": 98304,
+      "training_residual_scalar_comparisons": 319488,
+      "target_rms_scalar_values": 159744,
+      "basis_projection_scalar_multiplies": 16515072,
+      "all_lstsq_seconds": 0.20110977598233148,
+      "provisional_seconds": 0.19371087691979483,
+      "head_seconds": 0.03991434400086291,
+      "basis_svd_seconds": 0.004001540975878015,
+      "basis_and_projection_seconds": 0.021762290998594835,
+      "validation_basis_projection_seconds": 0.0008384700049646199,
+      "validation_seconds": 0.004553552716970444
+    },
+    "final_basis": [
+      {
+        "seed": 930823,
+        "model": "860201__hcsn",
+        "ridge": 0.0001,
+        "basis": {
+          "coefficient_shape": [
+            28,
+            32
+          ],
+          "rank": 23,
+          "threshold": 1.9722856062797033e-13,
+          "basis_columns": 3,
+          "effective_basis_coefficients": 84,
+          "shared_channel_rms_statistics": 28,
+          "orthogonality_linf": 1.7763568394002505e-15,
+          "tail_squared": 5.779841224020231,
+          "coefficient_compression_error_squared": 5.779841224020227,
+          "norm_bound_excess_max": -11.520797585535146,
+          "normalized_compression_error_max": 5.664011182599966,
+          "normalized_bound_max": 57.185980958561494,
+          "physical_output_error_bound_max": 3.7710401502276016,
+          "projection_scalar_multiplies": 344064,
+          "svd_seconds": 0.00013640298857353628,
+          "seconds": 0.0007332529930863529
+        },
+        "provisional_condition": 796.4608579127101,
+        "head_condition": 332.90661522633604
+      },
+      {
+        "seed": 930823,
+        "model": "860201__ordinary_linear",
+        "ridge": 0.000001,
+        "basis": {
+          "coefficient_shape": [
+            28,
+            32
+          ],
+          "rank": 26,
+          "threshold": 1.603209403161655e-14,
+          "basis_columns": 3,
+          "effective_basis_coefficients": 84,
+          "shared_channel_rms_statistics": 28,
+          "orthogonality_linf": 2.220446049250313e-16,
+          "tail_squared": 0.12930415809049034,
+          "coefficient_compression_error_squared": 0.12930415809049023,
+          "norm_bound_excess_max": -1.5829045185745325,
+          "normalized_compression_error_max": 1.1263084794646645,
+          "normalized_bound_max": 11.018234548095956,
+          "physical_output_error_bound_max": 0.726580259165321,
+          "projection_scalar_multiplies": 344064,
+          "svd_seconds": 0.00010383001063019037,
+          "seconds": 0.0005475750076584518
+        },
+        "provisional_condition": 1042.608172476699,
+        "head_condition": 3629.4902819236395
+      },
+      {
+        "seed": 930823,
+        "model": "860203__hcsn",
+        "ridge": 0.0001,
+        "basis": {
+          "coefficient_shape": [
+            28,
+            32
+          ],
+          "rank": 23,
+          "threshold": 1.8121320303340827e-13,
+          "basis_columns": 3,
+          "effective_basis_coefficients": 84,
+          "shared_channel_rms_statistics": 28,
+          "orthogonality_linf": 1.1102230246251565e-15,
+          "tail_squared": 1.4085106639735638,
+          "coefficient_compression_error_squared": 1.4085106639735652,
+          "norm_bound_excess_max": -6.026178474222974,
+          "normalized_compression_error_max": 2.8939857045710724,
+          "normalized_bound_max": 27.58553055479111,
+          "physical_output_error_bound_max": 1.8190847047430683,
+          "projection_scalar_multiplies": 344064,
+          "svd_seconds": 0.00008159800199791789,
+          "seconds": 0.0005060149997007102
+        },
+        "provisional_condition": 811.9299761350014,
+        "head_condition": 318.4952417119102
+      },
+      {
+        "seed": 930823,
+        "model": "860203__ordinary_linear",
+        "ridge": 0.01,
+        "basis": {
+          "coefficient_shape": [
+            28,
+            32
+          ],
+          "rank": 26,
+          "threshold": 1.0936725242200953e-14,
+          "basis_columns": 3,
+          "effective_basis_coefficients": 84,
+          "shared_channel_rms_statistics": 28,
+          "orthogonality_linf": 8.881784197001252e-16,
+          "tail_squared": 0.057446093419414604,
+          "coefficient_compression_error_squared": 0.05744609341941467,
+          "norm_bound_excess_max": -0.9630542191441828,
+          "normalized_compression_error_max": 1.416586046677418,
+          "normalized_bound_max": 7.039806045367832,
+          "physical_output_error_bound_max": 0.46422900861198907,
+          "projection_scalar_multiplies": 344064,
+          "svd_seconds": 0.00008099598926492035,
+          "seconds": 0.0005243910127319396
+        },
+        "provisional_condition": 1079.2677353065324,
+        "head_condition": 38.628457836357406
+      },
+      {
+        "seed": 930827,
+        "model": "860201__hcsn",
+        "ridge": 0.0001,
+        "basis": {
+          "coefficient_shape": [
+            28,
+            32
+          ],
+          "rank": 23,
+          "threshold": 1.0220830757710848e-13,
+          "basis_columns": 3,
+          "effective_basis_coefficients": 84,
+          "shared_channel_rms_statistics": 28,
+          "orthogonality_linf": 1.3322676295501878e-15,
+          "tail_squared": 3.0464531708354574,
+          "coefficient_compression_error_squared": 3.0464531708354574,
+          "norm_bound_excess_max": -5.127360557158995,
+          "normalized_compression_error_max": 5.276449586872057,
+          "normalized_bound_max": 43.60064491923662,
+          "physical_output_error_bound_max": 4.617583168333089,
+          "projection_scalar_multiplies": 344064,
+          "svd_seconds": 0.00007325099431909621,
+          "seconds": 0.0005292700079735368
+        },
+        "provisional_condition": 898.2330667839768,
+        "head_condition": 354.3501497108947
+      },
+      {
+        "seed": 930827,
+        "model": "860201__ordinary_linear",
+        "ridge": 0.01,
+        "basis": {
+          "coefficient_shape": [
+            28,
+            32
+          ],
+          "rank": 25,
+          "threshold": 2.1497768914730303e-14,
+          "basis_columns": 3,
+          "effective_basis_coefficients": 84,
+          "shared_channel_rms_statistics": 28,
+          "orthogonality_linf": 2.284805165234678e-16,
+          "tail_squared": 0.18029064159945407,
+          "coefficient_compression_error_squared": 0.18029064159945385,
+          "norm_bound_excess_max": -0.8395383963735326,
+          "normalized_compression_error_max": 2.2071309536956347,
+          "normalized_bound_max": 14.947809185323603,
+          "physical_output_error_bound_max": 1.5830672281444198,
+          "projection_scalar_multiplies": 344064,
+          "svd_seconds": 0.0000723899865988642,
+          "seconds": 0.00045250201947055757
+        },
+        "provisional_condition": 1217.2434575625557,
+        "head_condition": 40.523126103462445
+      },
+      {
+        "seed": 930827,
+        "model": "860203__hcsn",
+        "ridge": 0.0001,
+        "basis": {
+          "coefficient_shape": [
+            28,
+            32
+          ],
+          "rank": 23,
+          "threshold": 7.016482362769069e-14,
+          "basis_columns": 3,
+          "effective_basis_coefficients": 84,
+          "shared_channel_rms_statistics": 28,
+          "orthogonality_linf": 1.2212453270876722e-15,
+          "tail_squared": 2.2835842127178685,
+          "coefficient_compression_error_squared": 2.283584212717866,
+          "norm_bound_excess_max": -4.731839185337501,
+          "normalized_compression_error_max": 3.5679780141994697,
+          "normalized_bound_max": 35.48543115222636,
+          "physical_output_error_bound_max": 3.7581308696942997,
+          "projection_scalar_multiplies": 344064,
+          "svd_seconds": 0.00007304098107852042,
+          "seconds": 0.00045399399823509157
+        },
+        "provisional_condition": 819.7332314759653,
+        "head_condition": 365.00698083374164
+      },
+      {
+        "seed": 930827,
+        "model": "860203__ordinary_linear",
+        "ridge": 0.000001,
+        "basis": {
+          "coefficient_shape": [
+            28,
+            32
+          ],
+          "rank": 27,
+          "threshold": 1.2695954569261192e-14,
+          "basis_columns": 3,
+          "effective_basis_coefficients": 84,
+          "shared_channel_rms_statistics": 28,
+          "orthogonality_linf": 1.3322676295501878e-15,
+          "tail_squared": 0.08347385353865347,
+          "coefficient_compression_error_squared": 0.08347385353865347,
+          "norm_bound_excess_max": -0.5198363728449986,
+          "normalized_compression_error_max": 1.8919815013262347,
+          "normalized_bound_max": 9.438112211822096,
+          "physical_output_error_bound_max": 0.9995555838881781,
+          "projection_scalar_multiplies": 344064,
+          "svd_seconds": 0.00006812100764364004,
+          "seconds": 0.0004393459821585566
+        },
+        "provisional_condition": 1082.3172278053667,
+        "head_condition": 3785.0466830874025
+      }
+    ]
+  },
+  "source_bundle_upload": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"mode\":384,\"sha256\":\"1fdd87b665509bc2ebe7d7d66ed8fca2f1e121c342a50bedc8bbf0b7ac822865\",\"size\":226501,\"version\":\"66306:36045110:226501:1796728457676771165:1796728457679085393\",\"written\":226501}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "new_model_reexecution": 0
+}

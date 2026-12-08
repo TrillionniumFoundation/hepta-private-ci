@@ -1,0 +1,41 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-u",
+      "-c",
+      "import pathlib,json,sys,hashlib,subprocess,time\npacket=json.load(sys.stdin)\nbase=pathlib.Path(\"/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2\")\nif (base/\"observability_train_v1\").exists():raise RuntimeError(\"original_unknown_artifact_appeared\")\nroot=base/\"learned_observation_revealed_diagnostic_v1\";root.mkdir(exist_ok=False)\nsource=root/\"source\";source.mkdir()\nfor name,item in packet[\"files\"].items():\n p=source/name\n if p.parent!=source:raise ValueError(\"source_filename\")\n raw=item[\"text\"].encode()\n if hashlib.sha256(raw).hexdigest()!=item[\"sha256\"]:raise ValueError(\"source_pin\")\n with p.open(\"xb\") as target:target.write(raw)\n(root/\"SOURCE.json\").write_text(json.dumps({\"commit\":packet[\"commit\"],\"files\":{n:x[\"sha256\"] for n,x in packet[\"files\"].items()}},indent=2)+\"\\n\")\ncommand=[\"/usr/bin/python3\",\"-I\",\"-B\",str(source/\"diagnose_revealed.py\"),\"--output\",str(root/\"results\"),\"--source-commit\",packet[\"commit\"]]\nbegan=time.perf_counter()\nwith (root/\"stdout\").open(\"xb\") as out,(root/\"stderr\").open(\"xb\") as err:\n child=subprocess.Popen(command,stdout=out,stderr=err)\n code=child.wait()\nrecord={\"command\":command,\"pid\":child.pid,\"exit_code\":code,\"seconds\":time.perf_counter()-began,\"original_unknown_directory_absent_after\":not (base/\"observability_train_v1\").exists()}\n(root/\"EXECUTION.json\").write_text(json.dumps(record,indent=2)+\"\\n\")\nprint(json.dumps(record))\nprint((root/\"stdout\").read_text())\nprint((root/\"stderr\").read_text(),file=sys.stderr)\nraise SystemExit(code)\n"
+    ],
+    "created_unix_ms": 1796725678642,
+    "cwd": null,
+    "env_keys": [
+      "MKL_NUM_THREADS",
+      "NUMEXPR_NUM_THREADS",
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS"
+    ],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a255322232-e37d-1bbb0",
+    "idempotency_key": "hepta-pca-revealed-readonly-diagnosis-20261208-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a255322232-e37d-1bbb0",
+    "request_digest": "b85bbe9a0ec4ebcdd32344948a09d80924dfedabec0d87c89310f72737f5fd9d",
+    "request_fingerprint": 13284421094741437389,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a255322232-e37d-1bbb0"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a255322232-e37d-1bbb0"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

@@ -281,13 +281,9 @@ fn post_read_time_revalidation_preserves_expiry_revocation_and_reader_identity()
     let key = signer();
     let withdrawals = DatasetWithdrawalRegistry::new_scoped(withdrawal_scope());
     let scope = withdrawals.scope_digest().fixture("scope");
-    let owner = LearningArtifactOwnerHost::open(
-        &directory.0,
-        trust(&key, scope),
-        lease(&key, scope),
-        20,
-    )
-    .fixture("live owner");
+    let owner =
+        LearningArtifactOwnerHost::open(&directory.0, trust(&key, scope), lease(&key, scope), 20)
+            .fixture("live owner");
     let head = publish_next(
         &owner,
         &withdrawals,
@@ -303,7 +299,9 @@ fn post_read_time_revalidation_preserves_expiry_revocation_and_reader_identity()
         20,
     )
     .fixture("original reader");
-    let original = reader.current_registry_view(20).fixture("actual opaque view");
+    let original = reader
+        .current_registry_view(20)
+        .fixture("actual opaque view");
     let before = store_files(&directory.0);
     reader
         .revalidate_current_registry_view(&original, 1_000)
@@ -325,7 +323,9 @@ fn post_read_time_revalidation_preserves_expiry_revocation_and_reader_identity()
         revoked_reader.revalidate_current_registry_view(&original, 20),
         Err(ArtifactOwnerHostError::CurrentHeadContext)
     ));
-    let current = revoked_reader.current_registry_view(20).fixture("own trust view");
+    let current = revoked_reader
+        .current_registry_view(20)
+        .fixture("own trust view");
     revoked_reader
         .revalidate_current_registry_view(&current, 24)
         .fixture("before actual scheduled boundary");

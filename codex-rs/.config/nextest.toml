@@ -143,3 +143,13 @@ retries = 0
 filter = 'package(=codex-hepta-agentd) & test(=cognitive_current_cut_host::imported_observation::tests::count_update::actual_count_update_publishes_cold_restores_and_refuses_live_revocation)'
 slow-timeout = { period = "30s", terminate-after = 6 }
 retries = 0
+
+# These two real-clock owner fixtures fail under whole-package disk contention:
+# the 3-second manifest can expire before cold load, and the three full shadow
+# cases can exceed the unchanged 60-second harness limit. Both pass on the same
+# source when isolated. Reserve the current runner pool for these exact tests;
+# keep the real expiry, production deadlines, source checks and no retry.
+[[profile.default.overrides]]
+filter = 'package(=codex-hepta-agentd) & (test(=shared_terminal_runtime::pen_tests::rejection::pen_manifest_expiry_after_load_closes_the_live_runtime_handle) | test(=observed_goal_error::shadow_tests::original_owner_shadow_requires_exact_lineage_selector_activation_and_current_sources))'
+threads-required = "num-test-threads"
+retries = 0

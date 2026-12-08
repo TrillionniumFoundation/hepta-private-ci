@@ -83,8 +83,13 @@ fn publication_request(
     publisher.request(owner, &format!("publish-{name}"), manifest, payload, now)
 }
 
-fn publish(publisher:&publisher::Publisher,owner:&mut LearningArtifactOwnerService,name:&str,now:u64) -> TestResult<SignedCurrentArtifactHeadV1> {
-    let request=publication_request(publisher,owner,name,now)?;
+fn publish(
+    publisher: &publisher::Publisher,
+    owner: &mut LearningArtifactOwnerService,
+    name: &str,
+    now: u64,
+) -> TestResult<SignedCurrentArtifactHeadV1> {
+    let request = publication_request(publisher, owner, name, now)?;
     let head = request.signed_current_head.clone();
     owner.publish(request)?;
     Ok(head)
@@ -256,81 +261,131 @@ async fn rollback_during_callback_retains_result_and_permanently_closes_cache() 
     Ok(())
 }
 
-
 #[tokio::test]
 async fn same_reader_view_refuses_a_different_actual_owner_and_fences_candidate() -> TestResult {
-    let c=Context::new()?;
-    let memory=c.initialize().await?;
-    let (request,usage)=granted(&c,&memory).await?;
-    let (_,owner,mut source)=setup(&c)?;
-    let other=Context::new()?;
-    let (_,other_owner,_)=setup(&other)?;
-    let result=memory.with_current_replay_sources_v1(&request.consumer,&request.purpose,&[usage],artifact_replay_budget(),|live| -> TestResult<_> {
-        let result=source.with_current_source(live,|entry| {
-            entry.current_observation_for_owner(&owner)?;
-            assert!(entry.current_observation_for_owner(&other_owner).is_err());
-            assert!(entry.check_current().is_err());
-            Ok::<_,crate::current_artifact_replay_source::CurrentArtifactReplayErrorV1>("original callback retained")
-        })?;
-        assert_eq!(result.outcome?,"original callback retained");
-        assert!(result.source_postcheck.is_err());
-        assert_eq!(result.cost.owner_checks,2);
-        Ok(())
-    }).await?;
-    result.outcome?; result.source_postcheck?;
+    let c = Context::new()?;
+    let memory = c.initialize().await?;
+    let (request, usage) = granted(&c, &memory).await?;
+    let (_, owner, mut source) = setup(&c)?;
+    let other = Context::new()?;
+    let (_, other_owner, _) = setup(&other)?;
+    let result = memory
+        .with_current_replay_sources_v1(
+            &request.consumer,
+            &request.purpose,
+            &[usage],
+            artifact_replay_budget(),
+            |live| -> TestResult<_> {
+                let result = source.with_current_source(live, |entry| {
+                    entry.current_observation_for_owner(&owner)?;
+                    assert!(entry.current_observation_for_owner(&other_owner).is_err());
+                    assert!(entry.check_current().is_err());
+                    Ok::<_, crate::current_artifact_replay_source::CurrentArtifactReplayErrorV1>(
+                        "original callback retained",
+                    )
+                })?;
+                assert_eq!(result.outcome?, "original callback retained");
+                assert!(result.source_postcheck.is_err());
+                assert_eq!(result.cost.owner_checks, 2);
+                Ok(())
+            },
+        )
+        .await?;
+    result.outcome?;
+    result.source_postcheck?;
     memory.close().await;
     Ok(())
 }
 
-
-fn actual_artifact_head_expired(error:&crate::current_artifact_replay_source::CurrentArtifactReplayErrorV1) -> bool {
+fn actual_artifact_head_expired(
+    error: &crate::current_artifact_replay_source::CurrentArtifactReplayErrorV1,
+) -> bool {
     use crate::current_artifact_replay_source::CurrentArtifactReplayErrorV1;
     match error {
-        CurrentArtifactReplayErrorV1::Measured { source,.. }=>actual_artifact_head_expired(source),
-        CurrentArtifactReplayErrorV1::Artifact(ArtifactOwnerHostError::CurrentHeadExpired)=>true,
-        _=>false,
+        CurrentArtifactReplayErrorV1::Measured { source, .. } => {
+            actual_artifact_head_expired(source)
+        }
+        CurrentArtifactReplayErrorV1::Artifact(ArtifactOwnerHostError::CurrentHeadExpired) => true,
+        _ => false,
     }
 }
 
 #[tokio::test]
 async fn real_head_expiry_during_current_read_refuses_reader_and_same_owner_modes() -> TestResult {
     use crate::current_artifact_replay_source::ArtifactReadDelayTargetV1;
-    for target in [ArtifactReadDelayTargetV1::ReaderOnly,ArtifactReadDelayTargetV1::SameOwner] {
-        let c=Context::new()?;
-        let memory=c.initialize().await?;
-        let (request,usage)=granted(&c,&memory).await?;
-        let (publisher,mut owner,mut source)=setup(&c)?;
-        let publish_short=|owner:&mut LearningArtifactOwnerService| -> TestResult {
-            let now=c.clock.now_unix_ms()?/1000;
-            let publication=publisher.with_original_head_expiry(publication_request(&publisher,owner,"short-head",now)?,now+3)?;
-            owner.publish(publication)?; Ok(())
-        };
-        if target==ArtifactReadDelayTargetV1::ReaderOnly { publish_short(&mut owner)?; }
-        source.delay_current_read_for_test(target,std::time::Duration::from_secs(4));
-        let result=memory.with_current_replay_sources_v1(&request.consumer,&request.purpose,&[usage],artifact_replay_budget(),|live| -> TestResult<_> {
-            let returned=source.with_current_source(live,|entry| -> TestResult<_> {
-                // The SameOwner case primes the general reader while its old
-                // original head is live, then actually publishes the short head.
-                if target==ArtifactReadDelayTargetV1::SameOwner { publish_short(&mut owner)?; }
-                Ok(entry.current_observation_for_owner(&owner))
-            });
-            match target {
-                ArtifactReadDelayTargetV1::ReaderOnly=> {
-                    let error=returned.err().ok_or("ReaderOnly accepted an expired signed head")?;
-                    assert!(actual_artifact_head_expired(&error),"wrong rejection: {error}");
-                }
-                ArtifactReadDelayTargetV1::SameOwner=> {
-                    let returned=returned?;
-                    let error=returned.outcome?.err().ok_or("SameOwner accepted an expired signed head")?;
-                    assert!(actual_artifact_head_expired(&error),"wrong rejection: {error}");
-                    assert!(returned.source_postcheck.is_err());
-                }
-            }
-            assert_eq!(source.delayed_current_reads_for_test(),1);
-            assert!(source.with_current_source(live,|_| panic!("expired candidate remained open")).is_err());
+    for target in [
+        ArtifactReadDelayTargetV1::ReaderOnly,
+        ArtifactReadDelayTargetV1::SameOwner,
+    ] {
+        let c = Context::new()?;
+        let memory = c.initialize().await?;
+        let (request, usage) = granted(&c, &memory).await?;
+        let (publisher, mut owner, mut source) = setup(&c)?;
+        let publish_short = |owner: &mut LearningArtifactOwnerService| -> TestResult {
+            let now = c.clock.now_unix_ms()? / 1000;
+            let publication = publisher.with_original_head_expiry(
+                publication_request(&publisher, owner, "short-head", now)?,
+                now + 3,
+            )?;
+            owner.publish(publication)?;
             Ok(())
-        }).await?;
-        result.outcome?; result.source_postcheck?;
+        };
+        if target == ArtifactReadDelayTargetV1::ReaderOnly {
+            publish_short(&mut owner)?;
+        }
+        source.delay_current_read_for_test(target, std::time::Duration::from_secs(4));
+        let result = memory
+            .with_current_replay_sources_v1(
+                &request.consumer,
+                &request.purpose,
+                &[usage],
+                artifact_replay_budget(),
+                |live| -> TestResult<_> {
+                    let returned = source.with_current_source(live, |entry| -> TestResult<_> {
+                        // The SameOwner case primes the general reader while its old
+                        // original head is live, then actually publishes the short head.
+                        if target == ArtifactReadDelayTargetV1::SameOwner {
+                            publish_short(&mut owner)?;
+                        }
+                        Ok(entry.current_observation_for_owner(&owner))
+                    });
+                    match target {
+                        ArtifactReadDelayTargetV1::ReaderOnly => {
+                            let error = returned
+                                .err()
+                                .ok_or("ReaderOnly accepted an expired signed head")?;
+                            assert!(
+                                actual_artifact_head_expired(&error),
+                                "wrong rejection: {error}"
+                            );
+                        }
+                        ArtifactReadDelayTargetV1::SameOwner => {
+                            let returned = returned?;
+                            let error = returned
+                                .outcome?
+                                .err()
+                                .ok_or("SameOwner accepted an expired signed head")?;
+                            assert!(
+                                actual_artifact_head_expired(&error),
+                                "wrong rejection: {error}"
+                            );
+                            assert!(returned.source_postcheck.is_err());
+                        }
+                    }
+                    assert_eq!(source.delayed_current_reads_for_test(), 1);
+                    assert!(
+                        source
+                            .with_current_source(live, |_| panic!(
+                                "expired candidate remained open"
+                            ))
+                            .is_err()
+                    );
+                    Ok(())
+                },
+            )
+            .await?;
+        result.outcome?;
+        result.source_postcheck?;
         memory.close().await;
     }
     Ok(())

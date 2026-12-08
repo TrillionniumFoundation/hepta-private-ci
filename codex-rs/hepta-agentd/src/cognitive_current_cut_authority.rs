@@ -177,6 +177,15 @@ impl RegistryMemoryAuthorityV1 {
     fn current_token(
         &self,
     ) -> Result<codex_hepta_contracts::authority_lease::LeaseVerifiedUseToken> {
+        self.current_token_and_time().map(|(token, _)| token)
+    }
+
+    fn current_token_and_time(
+        &self,
+    ) -> Result<(
+        codex_hepta_contracts::authority_lease::LeaseVerifiedUseToken,
+        u64,
+    )> {
         let token = self
             .registry
             .verify_use(
@@ -190,10 +199,14 @@ impl RegistryMemoryAuthorityV1 {
             .lease_expires_at_unix_seconds
             .checked_mul(1000)
             .ok_or(E::Invalid("Memory authority expiry overflow"))?;
-        if token.lease() != &self.actual_lease || self.clock.now_unix_ms()? >= expires {
+        if token.lease() != &self.actual_lease {
             return Err(E::Authority("changed or expired Memory owner grant".into()));
         }
-        Ok(token)
+        let now = self.clock.now_unix_ms()?;
+        if now >= expires {
+            return Err(E::Authority("changed or expired Memory owner grant".into()));
+        }
+        Ok((token, now))
     }
 
     pub(crate) fn check_current(&self) -> Result<()> {
@@ -204,10 +217,15 @@ impl RegistryMemoryAuthorityV1 {
     }
 
     pub(crate) fn current_unix_milliseconds(&self) -> Result<u64> {
-        self.check_current()?;
-        let now = self.clock.now_unix_ms()?;
-        self.check_current()?;
-        Ok(now)
+        // The real registry creates an opaque token before the protected clock
+        // is read. Consume that same token at the final registry boundary after
+        // the read, which rechecks the exact lease, revision, epoch, revocation,
+        // binding and expiry. No business use or I/O occurs between this final
+        // check and returning the clock observation. It is not a cached grant.
+        let (token, now) = self.current_token_and_time()?;
+        self.registry
+            .with_verified_use(token, &self.binding, || now)
+            .map_err(|e| E::Authority(e.to_string()))
     }
 
     /// The only callback here publishes an already-selected, bounded local

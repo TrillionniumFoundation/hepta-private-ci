@@ -27,13 +27,13 @@ mod request;
 pub(crate) use request::ImportedCountModeV1;
 pub(crate) use request::ImportedCountRequestV1;
 pub(crate) use request::imported_count_parameter_scope_v1;
-#[path = "imported_count_update.rs"]
-pub(super) mod update;
 #[path = "imported_count_artifact.rs"]
 pub(super) mod artifact;
 #[cfg(test)]
 #[path = "imported_observation_owner_tests.rs"]
 mod tests;
+#[path = "imported_count_update.rs"]
+pub(super) mod update;
 
 /// Real owner handles survive every source-use boundary. Nothing deserialized
 /// from a source document can choose this trust or replace the Memory owner.

@@ -26,6 +26,10 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::StableId;
 
+#[path = "registered_outcome_reception.rs"]
+mod reception;
+pub use reception::RegisteredProgramReceptionOwnerV1;
+
 use crate::HostCurrentCutMemoryV1;
 use crate::IntuitionPolicyLearningSink;
 use crate::NativeTerminalSignedOutcomeWireV1;

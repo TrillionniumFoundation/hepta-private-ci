@@ -22,6 +22,10 @@ use crate::SoftwarePredictionObservationV1;
 use crate::cell_semantic_wire::public_canonical_bytes;
 use crate::descriptive_calibrated_request_from_bytes_v1;
 
+#[path = "registered_software_feedback.rs"]
+mod feedback;
+use feedback::RegisteredSoftwareFeedbackV1;
+
 #[derive(Clone, Debug, Eq, PartialEq, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct RegisteredSoftwareActionRequestV1 {
@@ -56,7 +60,7 @@ pub struct RegisteredSoftwareExecutionHostV1 {
     pub(crate) grants: Arc<dyn crate::AgentdFinalUseGrantProvider>,
     pub(crate) learning: Arc<IntuitionPolicyLearningSink>,
     pub(crate) outcomes: Arc<crate::RegisteredSoftwareOutcomeOwnerV1>,
-    pub(crate) feedback: Option<Arc<crate::ObservedGoalErrorFeedbackConsumerV1>>,
+    pub(crate) feedback: Option<RegisteredSoftwareFeedbackV1>,
 }
 
 impl RegisteredSoftwareExecutionHostV1 {
@@ -86,7 +90,23 @@ impl RegisteredSoftwareExecutionHostV1 {
             return Err("registered-program feedback owner already configured".into());
         }
         self.outcomes.require_feedback_owner(&feedback)?;
-        self.feedback = Some(feedback);
+        self.feedback = Some(RegisteredSoftwareFeedbackV1::ObservedGoalError(feedback));
+        Ok(self)
+    }
+
+    /// Receive complete original native feedback after the acknowledged Outcome.
+    /// This specific source branch freezes no Dataset and grants no fitting.
+    pub fn with_native_outcome_reception(
+        mut self,
+        receiver: Arc<crate::registered_software_outcome::RegisteredProgramReceptionOwnerV1>,
+    ) -> SemanticPredictionResultV1<Self> {
+        if self.feedback.is_some() {
+            return Err("registered-program feedback owner already configured".into());
+        }
+        receiver.require_original_owner(&self.outcomes)?;
+        self.feedback = Some(RegisteredSoftwareFeedbackV1::NativeOriginalReception(
+            receiver,
+        ));
         Ok(self)
     }
 }

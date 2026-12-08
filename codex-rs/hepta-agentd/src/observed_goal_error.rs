@@ -74,6 +74,9 @@ mod live_tests;
 #[path = "observed_goal_error_math_tests.rs"]
 mod math_tests;
 #[cfg(test)]
+#[path = "registered_outcome_reception_tests.rs"]
+mod native_reception_tests;
+#[cfg(test)]
 #[path = "observed_goal_error_owner_tests.rs"]
 mod owner_tests;
 #[cfg(test)]

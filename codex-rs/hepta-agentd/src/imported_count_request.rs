@@ -36,12 +36,19 @@ impl ImportedCountRequestV1 {
     // before and after the callback. The effectful callback also requires its
     // separate fresh current/ModelUpdate check after composition and before
     // dispatch; serialization itself performs no I/O, await, spawn or effect.
-    pub(super) fn with_prior_in_checked_scope(mut self, prior: &dataset::prior::ImportedCountPriorEntryV1<'_>) -> ImportResult<Self> {
-        if prior.dataset_digest()!=self.dataset { return Err("actual prior Dataset differs from current request".into()); }
-        let mut request:Value=serde_json::from_slice(&self.bytes)?;
-        request["prior_checkpoint"]=serde_json::json!({"utf8":std::str::from_utf8(prior.payload())?,"sha256":Digest32::of_bytes(prior.payload()).to_string()});
-        self.bytes=serde_json::to_vec(&request)?;
-        if self.bytes.len()>4*1024*1024 { return Err("actual restored request exceeds native process byte bound".into()); }
+    pub(super) fn with_prior_in_checked_scope(
+        mut self,
+        prior: &dataset::prior::ImportedCountPriorEntryV1<'_>,
+    ) -> ImportResult<Self> {
+        if prior.dataset_digest() != self.dataset {
+            return Err("actual prior Dataset differs from current request".into());
+        }
+        let mut request: Value = serde_json::from_slice(&self.bytes)?;
+        request["prior_checkpoint"] = serde_json::json!({"utf8":std::str::from_utf8(prior.payload())?,"sha256":Digest32::of_bytes(prior.payload()).to_string()});
+        self.bytes = serde_json::to_vec(&request)?;
+        if self.bytes.len() > 4 * 1024 * 1024 {
+            return Err("actual restored request exceeds native process byte bound".into());
+        }
         Ok(self)
     }
 }
@@ -79,7 +86,12 @@ impl ImportedObservationDatasetEntryV1<'_> {
         ordered_source_ids: &[String],
     ) -> ImportResult<ImportedCountRequestV1> {
         self.check_current()?;
-        let request = self.assemble_initial_count_request(transaction_id, identity, mode, ordered_source_ids)?;
+        let request = self.assemble_initial_count_request(
+            transaction_id,
+            identity,
+            mode,
+            ordered_source_ids,
+        )?;
         self.check_current()?;
         Ok(request)
     }

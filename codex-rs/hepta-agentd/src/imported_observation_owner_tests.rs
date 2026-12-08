@@ -3,10 +3,10 @@ use crate::ExternalFiniteObservationPinsV1;
 use crate::ExternalFiniteObservationV1;
 use serde_json::Value;
 
-#[path = "imported_count_realm_tests_support.rs"]
-mod realm;
 #[path = "imported_count_update_tests.rs"]
 mod count_update;
+#[path = "imported_count_realm_tests_support.rs"]
+mod realm;
 
 fn budget() -> SharedReplayConsumerBudgetV1 {
     SharedReplayConsumerBudgetV1 {
