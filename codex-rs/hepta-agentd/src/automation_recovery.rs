@@ -24,6 +24,7 @@ use codex_app_server_protocol::Turn;
 use codex_app_server_protocol::TurnItemsView;
 use codex_app_server_protocol::TurnStatus;
 use codex_app_server_protocol::UserInput;
+use codex_hepta_automation::AutomationAdmission;
 use codex_hepta_automation::AutomationOccurrenceTerminalState;
 use codex_hepta_automation::AutomationOccurrenceWork;
 use codex_hepta_automation::AutomationQueueReceipt;
@@ -179,7 +180,20 @@ async fn reconcile_one_unknown_dispatch(
                     now_ms,
                 )
                 .await?;
-            let work = pending_exact(store, occurrence.task_id, occurrence.occurrence).await?;
+            // Use the exact row admitted with the verified receipt. A global
+            // pending scan can omit it behind older work.
+            let work = AutomationOccurrenceWork {
+                admission: AutomationAdmission {
+                    agent_id: store.owner_agent_id().clone(),
+                    task_id: occurrence.task_id,
+                    occurrence: occurrence.occurrence,
+                    scheduled_for_ms: occurrence.scheduled_for_ms,
+                    thread_id: task.thread_id,
+                    prompt: task.prompt,
+                    client_user_message_id: occurrence.client_user_message_id.clone(),
+                },
+                occurrence,
+            };
             complete_work(
                 store,
                 &work,
@@ -406,23 +420,6 @@ async fn complete_work(
         )
         .await?;
     Ok(())
-}
-
-async fn pending_exact(
-    store: &AutomationStore,
-    task_id: codex_hepta_automation::AutomationTaskId,
-    occurrence: u64,
-) -> Result<AutomationOccurrenceWork, AgentdError> {
-    store
-        .pending_occurrence_work(1024)
-        .await?
-        .into_iter()
-        .find(|work| work.occurrence.task_id == task_id && work.occurrence.occurrence == occurrence)
-        .ok_or_else(|| {
-            AgentdError::Protocol(
-                "automation occurrence is not in the recovery frontier".to_string(),
-            )
-        })
 }
 
 async fn connect(
