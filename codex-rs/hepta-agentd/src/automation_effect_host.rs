@@ -58,9 +58,16 @@ const MAX_PROVIDER_HEADERS: usize = 64;
 
 #[derive(Clone, Debug)]
 pub(crate) enum AgentdAutomationEffectReconcileOutcome {
-    Observed(TaskFlowStepReceipt),
+    Observed(Box<TaskFlowStepReceipt>),
     Indeterminate,
     ProvenAbsent,
+}
+
+#[cfg(test)]
+#[test]
+fn reconciliation_outcome_keeps_receipts_out_of_line() {
+    let size = std::mem::size_of::<AgentdAutomationEffectReconcileOutcome>();
+    assert!(size <= 32, "reconciliation outcome occupied {size} bytes");
 }
 
 #[derive(Clone)]
@@ -315,7 +322,9 @@ impl AgentdAutomationEffectHost {
                 AuthorizedEffectRecoveryResult::Observed(receipt)
                     if receipt.observation != Some(TaskFlowStepObservation::Indeterminate) =>
                 {
-                    return Ok(AgentdAutomationEffectReconcileOutcome::Observed(receipt));
+                    return Ok(AgentdAutomationEffectReconcileOutcome::Observed(Box::new(
+                        receipt,
+                    )));
                 }
                 AuthorizedEffectRecoveryResult::ProvenAbsent => {
                     return Ok(AgentdAutomationEffectReconcileOutcome::ProvenAbsent);
@@ -344,9 +353,9 @@ impl AgentdAutomationEffectHost {
                             "reconcile authorized effect terminal observation: {error}"
                         ))
                     })? {
-                    AuthorizedEffectRecoveryResult::Observed(receipt) => {
-                        Ok(AgentdAutomationEffectReconcileOutcome::Observed(receipt))
-                    }
+                    AuthorizedEffectRecoveryResult::Observed(receipt) => Ok(
+                        AgentdAutomationEffectReconcileOutcome::Observed(Box::new(receipt)),
+                    ),
                     AuthorizedEffectRecoveryResult::ProvenAbsent => Err(AgentdError::Protocol(
                         "status lookup cannot manufacture provider absence".to_string(),
                     )),
