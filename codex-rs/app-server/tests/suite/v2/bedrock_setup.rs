@@ -26,7 +26,6 @@ use tokio::time::timeout;
 use wiremock::Mock;
 use wiremock::MockServer;
 use wiremock::ResponseTemplate;
-use wiremock::matchers::header;
 use wiremock::matchers::method;
 use wiremock::matchers::path;
 
@@ -157,73 +156,12 @@ async fn discover_bedrock_profiles_and_environment_credentials() -> Result<()> {
 }
 
 #[tokio::test]
-async fn setup_bedrock_environment_resolves_sdk_container_credentials() -> Result<()> {
-    let credentials_server = MockServer::start().await;
-    Mock::given(method("GET"))
-        .and(path("/credentials"))
-        .and(header("authorization", "container-authorization-token"))
-        .respond_with(ResponseTemplate::new(/*s*/ 200).set_body_json(json!({
-            "AccessKeyId": "container-access-key",
-            "SecretAccessKey": "container-secret-key",
-            "Token": "container-session-token",
-            "Expiration": "2099-01-01T00:00:00Z"
-        })))
-        .expect(/*r*/ 1)
-        .mount(&credentials_server)
-        .await;
-    let credentials_uri = format!("{}/credentials", credentials_server.uri());
-    let codex_home = private_codex_home()?;
-    let mut app_server = bedrock_app_server(
-        codex_home.path(),
-        &[
-            (
-                "AWS_CONTAINER_CREDENTIALS_FULL_URI",
-                Some(credentials_uri.as_str()),
-            ),
-            (
-                "AWS_CONTAINER_AUTHORIZATION_TOKEN",
-                Some("container-authorization-token"),
-            ),
-        ],
-    )
-    .await?;
-
-    let response: BedrockSetupResponse = app_server
-        .request(|request_id| ClientRequest::BedrockSetup {
-            request_id,
-            params: BedrockSetupParams::Environment {
-                region: "us-west-2".to_string(),
-            },
-        })
-        .await?;
-    assert_eq!(response, BedrockSetupResponse {});
-    credentials_server.verify().await;
-
-    let config: toml::Value = toml::from_str(&std::fs::read_to_string(
-        codex_home.path().join("config.toml"),
-    )?)?;
-    assert_eq!(
-        config,
-        toml::toml! {
-            model_provider = "amazon-bedrock"
-            [model_providers.amazon-bedrock.aws]
-            region = "us-west-2"
-        }
-        .into()
-    );
-    assert!(!codex_home.path().join("auth.json").exists());
-    assert!(!codex_home.path().join(".env").exists());
-
-    Ok(())
-}
-
-#[tokio::test]
-async fn setup_bedrock_environment_rejects_failed_sdk_credentials_without_changes() -> Result<()> {
+async fn setup_bedrock_environment_rejects_container_only_credentials_without_changes() -> Result<()> {
     let credentials_server = MockServer::start().await;
     Mock::given(method("GET"))
         .and(path("/credentials"))
         .respond_with(ResponseTemplate::new(/*s*/ 403))
-        .expect(/*r*/ 1)
+        .expect(/*r*/ 0)
         .mount(&credentials_server)
         .await;
     let credentials_uri = format!("{}/credentials", credentials_server.uri());
