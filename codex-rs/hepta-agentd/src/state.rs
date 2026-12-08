@@ -694,12 +694,12 @@ impl AgentdState {
             .await?;
         self.require_current_run_start(record)?;
         invocation.validate(&self.identity, record)?;
-        let crate::AgentdIntelligenceInvocationV1 {
+        let crate::intelligence_staged::AgentdInvocationPartsV1 {
             request,
             inputs,
             intuition_product,
             semantic_prediction,
-        } = invocation;
+        } = invocation.into_parts();
         let episode_id = request.run_id.clone();
         let run_snapshot_digest = request.snapshot.digest();
 
@@ -708,7 +708,7 @@ impl AgentdState {
                 self,
                 record,
                 &request,
-                &inputs.intuition_request,
+                inputs.intuition_request(),
             )
             .await?;
             self.require_current_run_start(record)?;
@@ -716,7 +716,7 @@ impl AgentdState {
         } else {
             None
         };
-        let intuition_request = inputs.intuition_request.clone();
+        let intuition_request = inputs.intuition_request().clone();
         let semantic_source = semantic_prediction
             .as_ref()
             .map(|prediction| prediction.bind_source(&intuition_request))
@@ -726,7 +726,7 @@ impl AgentdState {
         // Carry the current, authenticated durable generation and fence into both
         // the prepared run snapshot and its context attachment.
         let outcome = runner
-            .prepare_for_run_start(record, request, inputs)
+            .prepare_plan_for_run_start(record, request, inputs)
             .await
             .map_err(|error| {
                 AgentdError::Protocol(format!(
@@ -826,7 +826,7 @@ impl AgentdState {
         #[cfg(unix)]
         if admission.disposition() == "canonical_ready" && self.registered_software.get().is_some()
         {
-            self.execute_registered_software(record, semantic_prediction, &admission)
+            self.execute_registered_software(record, semantic_prediction.as_deref(), &admission)
                 .await
                 .map_err(|source| match admission.policy_receipt().cloned() {
                     Some(receipt) => {

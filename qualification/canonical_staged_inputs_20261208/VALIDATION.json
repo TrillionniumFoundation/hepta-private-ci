@@ -1,0 +1,115 @@
+{
+  "schema": "hepta.canonical-staged-inputs.validation.v1",
+  "base_commit": "bd2442cc15755eb5c79178181706693a638e3a9d",
+  "gate": {
+    "base": "bd2442cc15755eb5c79178181706693a638e3a9d",
+    "patch_manifest_sha256": "2311525efdc08d1c2afa6dca21ab1870dfefc44e46c5d44c0438a92c60e04c2f",
+    "command": [
+      "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--lib",
+      "-E",
+      "test(intelligence_product::)",
+      "--test-threads",
+      "2"
+    ],
+    "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/staged-inputs-v1/source/codex-rs",
+    "env_overrides": {
+      "PATH": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools:/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+      "RUSTUP_TOOLCHAIN": "1.96.0",
+      "CARGO_HOME": "/home/qian-qi/.local/share/hepta-cell-audit-043f/staged-inputs-v1/cargo-home",
+      "CARGO_TARGET_DIR": "/home/qian-qi/.local/share/hepta-cell-audit-043f/staged-inputs-v1/target",
+      "TMPDIR": "/home/qian-qi/.local/share/hepta-cell-audit-043f/staged-inputs-v1/tmp",
+      "CARGO_BUILD_JOBS": "2",
+      "CARGO_NET_OFFLINE": "true",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "CARGO_INCREMENTAL": "0",
+      "RUSTY_V8_ARCHIVE": "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/v8/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+      "RUSTY_V8_SRC_BINDING_PATH": "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/v8/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs"
+    },
+    "timeout_seconds": 900,
+    "exit_code": 0,
+    "seconds": 394.2032841789769
+  },
+  "selected_tests_passed": 19,
+  "new_tests": 8,
+  "existing_selected_tests": 11,
+  "other_library_tests_filtered": 302,
+  "full_workspace_or_daemon_gate": false,
+  "tests_seconds_reported_by_nextest": 2.227,
+  "compile_time_reported": "6m31s",
+  "clippy": {
+    "base": "bd2442cc15755eb5c79178181706693a638e3a9d",
+    "as_tested_patch_manifest_sha256": "2311525efdc08d1c2afa6dca21ab1870dfefc44e46c5d44c0438a92c60e04c2f",
+    "changes_since_test": "provider rustdoc attachment and required trait doc comment only",
+    "command": [
+      "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+      "fix",
+      "-p",
+      "codex-hepta-agentd"
+    ],
+    "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/staged-inputs-v1/source/codex-rs",
+    "env_overrides": {
+      "PATH": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools:/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+      "RUSTUP_TOOLCHAIN": "1.96.0",
+      "CARGO_HOME": "/home/qian-qi/.local/share/hepta-cell-audit-043f/staged-inputs-v1/cargo-home",
+      "CARGO_TARGET_DIR": "/home/qian-qi/.local/share/hepta-cell-audit-043f/staged-inputs-v1/target",
+      "TMPDIR": "/home/qian-qi/.local/share/hepta-cell-audit-043f/staged-inputs-v1/tmp",
+      "CARGO_BUILD_JOBS": "2",
+      "CARGO_NET_OFFLINE": "true",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "CARGO_INCREMENTAL": "0",
+      "RUSTY_V8_ARCHIVE": "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/v8/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+      "RUSTY_V8_SRC_BINDING_PATH": "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/v8/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs"
+    },
+    "timeout_seconds": 900,
+    "exit_code": 0,
+    "seconds": 207.26876300398726
+  },
+  "formatter": {
+    "base": "bd2442cc15755eb5c79178181706693a638e3a9d",
+    "as_tested_patch_manifest_sha256": "2311525efdc08d1c2afa6dca21ab1870dfefc44e46c5d44c0438a92c60e04c2f",
+    "unrelated_clippy_paths_restored": [
+      "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs",
+      "codex-rs/hepta-agentd/src/cognitive_context.rs"
+    ],
+    "code_after_test": "documentation only before format; unrelated preexisting Clippy fixes retained as diff then restored",
+    "command": [
+      "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+      "fmt"
+    ],
+    "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/staged-inputs-v1/source/codex-rs",
+    "env_overrides": {
+      "PATH": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools:/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+      "RUSTUP_TOOLCHAIN": "1.96.0",
+      "CARGO_HOME": "/home/qian-qi/.local/share/hepta-cell-audit-043f/staged-inputs-v1/cargo-home",
+      "CARGO_TARGET_DIR": "/home/qian-qi/.local/share/hepta-cell-audit-043f/staged-inputs-v1/target",
+      "TMPDIR": "/home/qian-qi/.local/share/hepta-cell-audit-043f/staged-inputs-v1/tmp",
+      "CARGO_BUILD_JOBS": "2",
+      "CARGO_NET_OFFLINE": "true",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "CARGO_INCREMENTAL": "0",
+      "RUSTY_V8_ARCHIVE": "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/v8/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+      "RUSTY_V8_SRC_BINDING_PATH": "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/v8/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs"
+    },
+    "timeout_seconds": 900,
+    "exit_code": 0,
+    "seconds": 0.26457595301326364
+  },
+  "post_test_changes": "Rustdoc and mechanical formatter only in final 13 files; unrelated Clippy fixes retained in evidence and restored to exact base; no post-fix/format test repeat",
+  "evidence_archive": {
+    "bytes": 126745,
+    "sha256": "648a14ac60b928334a4bdab6db6195a458b49e0e3c8061c23589cfa84b8d31b5",
+    "git_blob": "3b0be9d03c285e7b35dd5672a349cec74bd72fbd"
+  },
+  "preparation_failures": [
+    "formatter support v1 expected dict rows but archive had list rows; no behavior/source mutation",
+    "formatter support v2 git add explicitly named ignored .vscode; code not staged; v3 used scoped git add excluding codex-rs and succeeded"
+  ],
+  "scope": "actual complete codex-hepta-agentd crate and dependencies, filtered lib execution; protocol fixtures, no model or daemon execution"
+}

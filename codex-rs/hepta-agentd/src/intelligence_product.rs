@@ -38,6 +38,11 @@ pub use evaluation::intelligence_evaluation_binding_payload_v1;
 mod evaluation_dispatch;
 use evaluation_dispatch::AgentdOwnerEvaluationSessionV1;
 
+#[path = "intelligence_staged_evaluation.rs"]
+mod staged_evaluation;
+#[path = "intelligence_staged_ports.rs"]
+mod staged_ports;
+
 use std::collections::BTreeMap;
 use std::error::Error as StdError;
 use std::fmt;
@@ -252,6 +257,12 @@ struct AgentdOwnerPortsV1 {
     evaluation_request: Option<EvaluationRequest>,
     evaluation_session: Option<AgentdOwnerEvaluationSessionV1>,
     selected_candidate: Option<StableId>,
+    stage_builder: Option<Box<dyn crate::AgentdIntelligenceStageInputBuilderV1>>,
+    staged_evaluation: Option<staged_evaluation::AgentdStagedEvaluationContextV1>,
+    utility_receipt: Option<codex_hepta_ndu::NduEvaluationReceiptV2>,
+    neural_computation: Option<crate::intelligence_staged::AgentdNeuralStageComputationV1>,
+    intuition_receipt: Option<codex_hepta_intuition::CalibratedIntuitionReceiptV1>,
+    context_receipt: Option<codex_hepta_context_compiler::ContextCompilationReceipt>,
 }
 
 impl AgentdOwnerPortsV1 {
@@ -276,6 +287,12 @@ impl AgentdOwnerPortsV1 {
             evaluation_request: Some(value.evaluation_request),
             evaluation_session,
             selected_candidate: None,
+            stage_builder: None,
+            staged_evaluation: None,
+            utility_receipt: None,
+            neural_computation: None,
+            intuition_receipt: None,
+            context_receipt: None,
         }
     }
 
@@ -407,18 +424,25 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
         if receipt.base.objective_digest != input.objective_digest {
             return Err(Self::reject(input.stage, "utility receipt objective"));
         }
-        Self::receipt(
+        let output = Self::receipt(
             input,
             "utility.ndu",
             receipt.evaluation_digest_v2,
             CanonicalPortDecisionV1::Continue,
-        )
+        )?;
+        if self.stage_builder.is_some() {
+            self.utility_receipt = Some(receipt);
+        }
+        Ok(output)
     }
 
     fn collect_neural_signal(
         &mut self,
         input: &CanonicalPortInputV1,
     ) -> Result<CanonicalPortReceiptV1, CanonicalPortFailureV1> {
+        if self.stage_builder.is_some() {
+            return self.collect_staged_neural_signal(input);
+        }
         let config = Self::take(&mut self.neural_config, input.stage, "neural config")?;
         let tick = Self::take(&mut self.neural_tick, input.stage, "neural tick")?;
         let previous = Self::take(&mut self.neural_previous, input.stage, "neural previous")?;
@@ -502,7 +526,11 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
             CalibratedDispositionV1::Abstained(_) => CanonicalPortDecisionV1::Abstained,
             CalibratedDispositionV1::SlowPath(_) => CanonicalPortDecisionV1::SlowPath,
         };
-        Self::receipt(input, "intuition.policy", receipt.receipt_digest, decision)
+        let output = Self::receipt(input, "intuition.policy", receipt.receipt_digest, decision)?;
+        if self.stage_builder.is_some() {
+            self.intuition_receipt = Some(receipt);
+        }
+        Ok(output)
     }
 
     fn compile_context(
@@ -521,18 +549,25 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
         if receipt.authority.grants_any() {
             return Err(Self::reject(input.stage, "context authority"));
         }
-        Self::receipt(
+        let output = Self::receipt(
             input,
             "context.compiler",
             receipt.context_digest,
             CanonicalPortDecisionV1::Continue,
-        )
+        )?;
+        if self.stage_builder.is_some() {
+            self.context_receipt = Some(receipt);
+        }
+        Ok(output)
     }
 
     fn evaluate_candidate(
         &mut self,
         input: &CanonicalPortInputV1,
     ) -> Result<CanonicalPortReceiptV1, CanonicalPortFailureV1> {
+        if self.stage_builder.is_some() {
+            return self.evaluate_staged_candidate(input);
+        }
         let request = Self::take(
             &mut self.evaluation_request,
             input.stage,
@@ -572,9 +607,16 @@ pub struct PreparedAgentdIntelligenceRunV1 {
     run_snapshot: crate::AgentRunSnapshot,
     context_attachment: crate::AgentContextAttachment,
     evaluation_purpose: crate::AgentdEvaluationPurposeV1,
+    neural_state: Option<crate::AgentdPreparedNeuralStateV1>,
 }
 
 impl PreparedAgentdIntelligenceRunV1 {
+    /// Staged computation evidence only. This is not a state-adoption permit;
+    /// publication remains the responsibility of the authoritative neuron owner.
+    pub fn neural_state(&self) -> Option<&crate::AgentdPreparedNeuralStateV1> {
+        self.neural_state.as_ref()
+    }
+
     pub fn evaluation_purpose(&self) -> &crate::AgentdEvaluationPurposeV1 {
         &self.evaluation_purpose
     }
@@ -615,6 +657,7 @@ pub enum AgentdIntelligenceProductError {
     Busy,
     TimedOut,
     CandidateSetMismatch,
+    NeuralStateMismatch,
     Clock,
     InvalidAuthorityVerifier,
     Run(crate::AgentRunError),
