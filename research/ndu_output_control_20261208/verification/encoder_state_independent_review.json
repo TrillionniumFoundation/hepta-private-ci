@@ -1,0 +1,50 @@
+{
+  "TRAIN_DEV_TEST_read": false,
+  "full_proof_and_source_read": true,
+  "limitations": [
+    "Finite reference arithmetic and the proof do not certify any actual trained encoder is sufficient.",
+    "The final log comparisons use binary64 tolerance 1e-14; no machine-roundoff theorem is claimed.",
+    "Value/control abstraction error does not imply a bound for learned-critic state Jacobians or generator gradients."
+  ],
+  "new_neural_calls": 0,
+  "new_optimizer_updates": 0,
+  "new_random_draws": 0,
+  "previous_wording_observations_resolved": [
+    "range includes lifted fixed policy",
+    "general-space measurable argmax",
+    "illegal STOP excluded"
+  ],
+  "proof": {
+    "bytes": 9952,
+    "path": "/workspace/scratch/88bf4ebef313/hepta-private-ci/research/ndu_output_control_20261208/ENCODER_CONTROL_SUFFICIENCY.zh-CN.md",
+    "sha256": "1d22e810e42c29ebb87c28f2a81886cced954b5ad394dab9fc3a73d16101f46a"
+  },
+  "proof_checks": {
+    "approximate_population": "4 horizons *3 exact TV perturbations; state values remain in [1,2] for optimal and fixed policies",
+    "backward_error": "E_T=0; max and fixed-policy operators both obey E_t<=epsilon_t+kappa_t*E_next.",
+    "common_value_range": "explicitly includes original optimum, abstract optimum and fixed lifted-policy values",
+    "exact_backward_induction": "controlled pushforward law plus exact admissibility/profile/terminal implies value and lifted-policy equality",
+    "exact_population": "8 horizons *4 margins *4 internal splits=128 models; 4*16*sum(h+1,h=1..8)=2816 equalities",
+    "log_continuation_bound": "log harmonic derivatives in log continuation are nonnegative and sum to one; outer derivative beta*H/(i+beta*H)<=beta*M/(i+beta*M).",
+    "log_kernel_bound": "absolute harmonic B and positive denominator i+beta*m imply log-Q error <= log(1+beta*B/(i+beta*m)).",
+    "measurability": "explicit finite labels, measurable legality and deterministic tie-break; illegal STOP omitted",
+    "reference_constants": "m=1,M=2,i=beta=1/2 give B=2*delta/(1+delta), epsilon=log(1+delta/(1+delta)), kappa=2/3",
+    "regret": "V_star>=V_lifted by admissibility; their separate comparison to barV_star yields log regret <=2E0.",
+    "sharp_TV_bound": "For reciprocal moments x,y>=1/M and |x-y|<=d(1/m-1/M), reciprocal difference <= M(M-m)d/(m+(M-m)d)."
+  },
+  "reference_reexecuted_by_this_reviewer": false,
+  "retained_result": {
+    "bytes": 14765,
+    "path": "/workspace/scratch/88bf4ebef313/hepta-private-ci/research/ndu_output_control_20261208/encoder_state_reference_results.json",
+    "sha256": "792d61c2e17216237acfdab670ea26e02f951600c4539d47ff15eec36dc9c0f1"
+  },
+  "retained_result_metadata_checked": true,
+  "reviewer": "/root/neuron_audit",
+  "schema": "hepta.harmonic.encoder-sufficiency.independent-review.v1",
+  "source": {
+    "bytes": 11019,
+    "path": "/workspace/scratch/88bf4ebef313/hepta-private-ci/research/ndu_output_control_20261208/encoder_state_reference.py",
+    "sha256": "9999c8c6086ba145d09d45a0b2b213cf3a2fbe03fa19a5702b277b96eecc863a"
+  },
+  "status": "passed_static_mathematical_review_and_retained_result_binding"
+}
