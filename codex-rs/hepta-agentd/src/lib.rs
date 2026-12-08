@@ -25,9 +25,41 @@ mod cell_head_source_set_model_update_lease;
 pub use cell_head_dual_model_update_lease::CellHeadDualModelUpdateLeaseV1;
 pub use cell_head_dual_model_update_lease::cell_head_dual_model_update_binding_v1;
 mod cell_head_dual_memory_source;
+#[cfg(unix)]
+mod cell_head_dual_next_use_journal;
+#[cfg(unix)]
+mod cell_head_dual_publication;
 pub use cell_head_dual_memory_source::CellHeadDualMemoryReplayEntryV1;
 pub use cell_head_dual_memory_source::CellHeadDualMemoryReplayTargetV1;
 pub use cell_head_dual_memory_source::CellHeadDualMemorySourceAuthorizationV1;
+#[cfg(unix)]
+pub use cell_head_dual_next_use_journal::CellHeadDualNextUseJournalV1;
+#[cfg(unix)]
+pub use cell_head_dual_publication::CELL_HEAD_DUAL_PUBLICATION_PROFILE_V1;
+#[cfg(unix)]
+pub use cell_head_dual_publication::CellHeadDualPublicationErrorV1;
+#[cfg(unix)]
+pub use cell_head_dual_publication::CompletedCellHeadDualPublicationV1;
+#[cfg(unix)]
+pub use cell_head_dual_publication::PublishedCellHeadDualArtifactV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadDualNextUseLeaseV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadDualNextUseMaterialV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadDualNextUseOutcomeV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadDualPublicationEntryV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadDualPublicationLeaseV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadDualPublicationPreviewV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadDualPublicationScopeOutcomeV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::cell_head_dual_next_use_binding_v1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::cell_head_dual_publication_binding_v1;
 pub mod cell_split_owner;
 mod client;
 mod cognitive_context;
