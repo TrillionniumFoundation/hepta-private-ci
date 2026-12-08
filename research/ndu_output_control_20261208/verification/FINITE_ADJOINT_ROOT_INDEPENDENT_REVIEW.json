@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.root-independent-finite-adjoint-review.v1",
+  "date": "2026-12-08",
+  "sources_fully_read": true,
+  "proofs_fully_read": true,
+  "original_v1_source_sha256": "c1562f43b4cc944f349eca1d9e4850afa78485e3793ed30015dafd247ff2b922",
+  "original_v1_result_sha256": "379824249fbe91a1434716612fe97e5284f10e0cfa916e7342b35962b8e30b21",
+  "original_v2_source_sha256": "1f8226dbad3f934229aae7a9d65ec61d4b7aa146398fef69d64d527748b43c17",
+  "original_v2_result_sha256": "db685b3334b07a11559c2cc9b00bbe6d027463e9e5594b0dce06a90d323fe606",
+  "root_independent_executions": [
+    {
+      "command": "python -B finite_horizon_recursive_actor_adjoint_reference.py --output finite_horizon_recursive_actor_adjoint_root_recheck.json",
+      "exit_code": 0,
+      "result_bytes_equal_original": true
+    },
+    {
+      "command": "python -B finite_horizon_recursive_actor_adjoint_reference_v2.py --output finite_horizon_recursive_actor_adjoint_root_recheck_v2.json",
+      "exit_code": 0,
+      "result_bytes_equal_original": true
+    }
+  ],
+  "reviewed_obligations": [
+    "joint action-next-state information operator explicitly differs from additional action CE",
+    "fixed actor full reverse adjoint equals independent forward Dual",
+    "ordinary visitation weights fail the finite reference",
+    "STOP absorbs sensitivity without fictitious continuation",
+    "unique Bellman action envelope versus nondifferentiable ties",
+    "relative adjoint equals lambda times U divided by root U",
+    "tilted transition kernel normalized, total instant-plus-boundary absorption exactly one",
+    "five log-gradient coordinates and actor score coordinate exact",
+    "positive common support or zero-mass zero-derivative condition explicit",
+    "one-sided zero-probability score counterexample retained"
+  ],
+  "neural_calls": 0,
+  "random_draws": 0,
+  "optimizer_updates": 0,
+  "formal_TRAIN_DEV_TEST": false,
+  "continuous_native_state_critic_certificate": false,
+  "global_neural_optimality_claimed": false
+}
