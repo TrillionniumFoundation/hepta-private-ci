@@ -94,6 +94,22 @@ impl ObservedGoalErrorFitMeasurementsV1 {
     }
 }
 
+pub(super) fn binary_log_loss(logit: f64, goal_error: bool) -> f64 {
+    // The target is the observed binary error, so positive logits agree with
+    // true. Form the signed margin before softplus to avoid subtracting large
+    // nearly equal terms and losing a still-representable positive tail.
+    let margin = if goal_error { -logit } else { logit };
+    margin.max(/*other*/ 0.0) + (-margin.abs()).exp().ln_1p()
+}
+
+pub(super) fn binary_residual(logit: f64, goal_error: bool) -> f64 {
+    if goal_error {
+        -sigmoid(-logit)
+    } else {
+        sigmoid(logit)
+    }
+}
+
 fn log_loss(
     model: &ObservedGoalErrorModelV1,
     features: &[Vec<f64>],
@@ -102,8 +118,7 @@ fn log_loss(
     let mut total = 0.0;
     for (vector, row) in features.iter().zip(rows) {
         let value = model.logit(vector)?;
-        total += value.max(0.0) + (-value.abs()).exp().ln_1p()
-            - f64::from(u8::from(row.goal_error)) * value;
+        total += binary_log_loss(value, row.goal_error);
     }
     let result = total / rows.len() as f64;
     if !result.is_finite() {
@@ -143,9 +158,8 @@ pub(super) fn fit(
         let mut gradient = vec![0.0; WIDTH];
         let mut bias_gradient = 0.0;
         for (vector, row) in features.iter().zip(rows) {
-            let residual = (sigmoid(candidate.logit(vector)?)
-                - f64::from(u8::from(row.goal_error)))
-                / rows.len() as f64;
+            let residual =
+                binary_residual(candidate.logit(vector)?, row.goal_error) / rows.len() as f64;
             for (gradient, feature) in gradient.iter_mut().zip(vector) {
                 *gradient += residual * feature;
             }
