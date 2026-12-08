@@ -65,6 +65,7 @@ mod intuition_policy_serving;
 mod lane_b_runtime;
 mod neuron_canonical_bridge;
 mod neuron_canonical_maintenance;
+mod neuron_canonical_ready;
 mod neuron_runtime;
 #[cfg(feature = "frozen-credit-preview")]
 mod objective_frozen_credit;
@@ -376,6 +377,7 @@ pub use intelligence_staged::AgentdEvaluationStageInputV1;
 pub use intelligence_staged::AgentdIntelligenceInvocationPlanV1;
 pub use intelligence_staged::AgentdIntelligenceStageInputBuilderV1;
 pub use intelligence_staged::AgentdNeuralStageInputsV1;
+pub use intelligence_staged::AgentdNeuralStagePlanV1;
 pub use intelligence_staged::AgentdPreparedNeuralStateV1;
 pub use intelligence_staged::AgentdStagedIntelligenceInvocationV1;
 pub use intelligence_staged::AgentdStagedOwnerInputsV1;

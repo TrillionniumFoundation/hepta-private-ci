@@ -7,7 +7,8 @@
 //! proposal digest or append the exact Decision/Outcome event.
 //!
 //! A timed-out worker may finish pure computation later, but its result is
-//! dropped and it has no effect/ledger capability. Durable ledger uncertainty is
+//! dropped without invoking the private Ready publication path. Builders are
+//! trusted host code, not an untrusted-code sandbox. Durable ledger uncertainty is
 //! represented explicitly and reconciled only by replaying the exact event with
 //! its original predecessor through a freshly recovered journal.
 
@@ -38,6 +39,10 @@ pub use evaluation::intelligence_evaluation_binding_payload_v1;
 mod evaluation_dispatch;
 use evaluation_dispatch::AgentdOwnerEvaluationSessionV1;
 
+#[path = "intelligence_neuron_commit.rs"]
+mod neuron_commit;
+#[path = "intelligence_neuron_maintenance.rs"]
+mod neuron_maintenance;
 #[path = "intelligence_staged_evaluation.rs"]
 mod staged_evaluation;
 #[path = "intelligence_staged_ports.rs"]
@@ -261,6 +266,7 @@ struct AgentdOwnerPortsV1 {
     staged_evaluation: Option<staged_evaluation::AgentdStagedEvaluationContextV1>,
     utility_receipt: Option<codex_hepta_ndu::NduEvaluationReceiptV2>,
     neural_computation: Option<crate::intelligence_staged::AgentdNeuralStageComputationV1>,
+    neural_owner_preparation: Option<crate::neuron_canonical_bridge::PreparedCanonicalNeuronV1>,
     intuition_receipt: Option<codex_hepta_intuition::CalibratedIntuitionReceiptV1>,
     context_receipt: Option<codex_hepta_context_compiler::ContextCompilationReceipt>,
 }
@@ -291,6 +297,7 @@ impl AgentdOwnerPortsV1 {
             staged_evaluation: None,
             utility_receipt: None,
             neural_computation: None,
+            neural_owner_preparation: None,
             intuition_receipt: None,
             context_receipt: None,
         }
@@ -608,6 +615,8 @@ pub struct PreparedAgentdIntelligenceRunV1 {
     context_attachment: crate::AgentContextAttachment,
     evaluation_purpose: crate::AgentdEvaluationPurposeV1,
     neural_state: Option<crate::AgentdPreparedNeuralStateV1>,
+    neuron_commit: Option<crate::neuron_canonical_ready::ReadyNeuronCommitV1>,
+    committed_neuron: Option<codex_hepta_neuron::NeuronRuntimeOutputV1>,
 }
 
 impl PreparedAgentdIntelligenceRunV1 {
@@ -615,6 +624,12 @@ impl PreparedAgentdIntelligenceRunV1 {
     /// publication remains the responsibility of the authoritative neuron owner.
     pub fn neural_state(&self) -> Option<&crate::AgentdPreparedNeuralStateV1> {
         self.neural_state.as_ref()
+    }
+
+    /// Present only after the actual owner journal and witness both commit.
+    /// Readiness or numerical computation alone cannot produce this receipt.
+    pub fn committed_neuron(&self) -> Option<&codex_hepta_neuron::NeuronRuntimeOutputV1> {
+        self.committed_neuron.as_ref()
     }
 
     pub fn evaluation_purpose(&self) -> &crate::AgentdEvaluationPurposeV1 {
@@ -658,6 +673,7 @@ pub enum AgentdIntelligenceProductError {
     TimedOut,
     CandidateSetMismatch,
     NeuralStateMismatch,
+    NeuronBridge(Box<crate::AgentdNeuronBridgeErrorV1>),
     Clock,
     InvalidAuthorityVerifier,
     Run(crate::AgentRunError),
