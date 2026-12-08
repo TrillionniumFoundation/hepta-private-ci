@@ -1,0 +1,167 @@
+{
+  "parameters": {
+    "r": 0.08,
+    "delta": 0.02,
+    "sigma": 0.23,
+    "tax": 0.27,
+    "alpha": 0.6,
+    "liquidity": 0.01,
+    "maturity": 1.0,
+    "coupon": 6.39,
+    "principal": 61.68
+  },
+  "boundary": 67.44151539060368,
+  "J_checks": [
+    {
+      "s": 0.0,
+      "analytic": 0.11145837536407635,
+      "quadrature": 0.11145837536407632,
+      "abs_error": 2.7755575615628914e-17
+    },
+    {
+      "s": 1e-07,
+      "analytic": 0.11145837409242419,
+      "quadrature": 0.11145837366605468,
+      "abs_error": 4.263695091433206e-10
+    },
+    {
+      "s": -1e-07,
+      "analytic": 0.11145837629526076,
+      "quadrature": 0.11145837706209802,
+      "abs_error": 7.668372603575335e-10
+    },
+    {
+      "s": -2.0,
+      "analytic": 0.15656264412531137,
+      "quadrature": 0.1565626441253114,
+      "abs_error": 2.7755575615628914e-17
+    },
+    {
+      "s": 0.3,
+      "analytic": 0.10655364689566793,
+      "quadrature": 0.10655364689566783,
+      "abs_error": 9.71445146547012e-17
+    },
+    {
+      "s": 2.0,
+      "analytic": 0.08457448418987024,
+      "quadrature": 0.08457448418987018,
+      "abs_error": 5.551115123125783e-17
+    }
+  ],
+  "J_max_abs_error": 7.668372603575335e-10,
+  "zero_liquidity_boundary": 65.04840293603543,
+  "boundary_liquidity_curve": [
+    {
+      "liquidity": 0.0,
+      "boundary": 65.04840293603543
+    },
+    {
+      "liquidity": 0.001,
+      "boundary": 65.28846294038959
+    },
+    {
+      "liquidity": 0.01,
+      "boundary": 67.44151539060368
+    },
+    {
+      "liquidity": 0.02,
+      "boundary": 69.81805488067815
+    },
+    {
+      "liquidity": 0.05,
+      "boundary": 76.84927460315764
+    },
+    {
+      "liquidity": 0.1,
+      "boundary": 88.24615079685395
+    }
+  ],
+  "at_boundary": {
+    "F": 1.0,
+    "G": 1.0,
+    "debt": 40.46490923436221,
+    "expected_debt": 40.46490923436221,
+    "equity": 4.988415310817394e-14
+  },
+  "one_sided_equity_x_derivative": 1.6754147375144324e-05,
+  "equity_xx_at_boundary_from_pde": 927.4465201446394,
+  "equity_checks": [
+    {
+      "log_margin": 0.01,
+      "equity": 0.045541833234488203,
+      "pde_residual": 1.4715086393835008e-07
+    },
+    {
+      "log_margin": 0.05,
+      "equity": 1.0591743878534694,
+      "pde_residual": 1.154630737687512e-07
+    },
+    {
+      "log_margin": 0.2,
+      "equity": 12.984166779223948,
+      "pde_residual": 1.4789920399493894e-07
+    },
+    {
+      "log_margin": 0.7,
+      "equity": 80.39221858374816,
+      "pde_residual": 1.493338261937538e-07
+    },
+    {
+      "log_margin": 1.5,
+      "equity": 252.99237583887435,
+      "pde_residual": 3.7446057277179534e-07
+    }
+  ],
+  "debt_pde_checks": [
+    {
+      "log_margin": 0.01,
+      "T": 0.1,
+      "residual": 1.2302180310008737e-05
+    },
+    {
+      "log_margin": 0.05,
+      "T": 0.4,
+      "residual": 9.560881064629712e-07
+    },
+    {
+      "log_margin": 0.2,
+      "T": 1.0,
+      "residual": 1.878094399998531e-07
+    },
+    {
+      "log_margin": 0.7,
+      "T": 0.6,
+      "residual": -1.520994885595428e-09
+    }
+  ],
+  "first_passage_x_derivative_at_zero": -4.1398580785967365,
+  "near_boundary_margin_sensitivity": [
+    {
+      "x": 0.0,
+      "F": 1.0,
+      "E": 4.988415310817394e-14
+    },
+    {
+      "x": 0.0001,
+      "F": 0.9995860141921403,
+      "E": 4.636394801026846e-06
+    },
+    {
+      "x": 0.001,
+      "F": 0.9958625146774944,
+      "E": 0.0004628860780626201
+    },
+    {
+      "x": 0.01,
+      "F": 0.9588710012877802,
+      "E": 0.045541833234488203
+    },
+    {
+      "x": 0.1,
+      "F": 0.6210393606037602,
+      "E": 3.8722198996131176
+    }
+  ],
+  "scope": "Deterministic numerical validation only; no benchmark training or neural biological validity claimed."
+}
