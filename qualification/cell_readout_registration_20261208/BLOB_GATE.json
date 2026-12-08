@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.changed-blob-policy-evidence.v1",
+  "upstream_commit": "c54a7787103a01af897c686005d5b313951b710d",
+  "fixture_base": "27d6b7e0e25594a9538bff719f3a0834c666b098",
+  "warning": "These are small Git comparison fixtures, not the true upstream repository tree. Real publication ancestry and every changed blob must independently match the GitHub API compare.",
+  "checker_sha256": "a6a66ffc6c1fe7f52092c96e746725de38a7ea8a2bb4d7fd7f4c825b778c14c9",
+  "max_bytes": 512000,
+  "allowlist_semantics": "Exact repository paths only. It does not enforce SHA; ORIGINALS_MANIFEST separately pins the archive digest.",
+  "added_exception": "qualification/cell_readout_registration_20261208/native-evidence.tar.xz",
+  "before": {
+    "command": [
+      "python3",
+      "scripts/check_blob_size.py",
+      "--base",
+      "27d6b7e0e25594a9538bff719f3a0834c666b098",
+      "--head",
+      "dff3fed1746324fbf670a6d57af15d5e3f88f942",
+      "--allowlist",
+      ".github/blob-size-allowlist.txt"
+    ],
+    "cwd": "/hepta-cell-readout-owner-043f/blob-fixture",
+    "exit_code": 1,
+    "wall_seconds": 0.1400287409996963,
+    "stdout": "Checked 17 changed file(s) against the 512000-byte limit.\n- codex-rs/Cargo.lock: 421186 bytes (411.3 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/Cargo.toml: 1767 bytes (1.7 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs: 21323 bytes (20.8 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_readout.rs: 10081 bytes (9.8 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_readout_artifact.rs: 9019 bytes (8.8 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_readout_registered.rs: 9924 bytes (9.7 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_readout_registered_owner_tests.rs: 9535 bytes (9.3 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_readout_registered_tests.rs: 22122 bytes (21.6 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_readout_test_support.rs: 12719 bytes (12.4 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_readout_tests.rs: 9087 bytes (8.9 KiB) [non-binary, ok]\n- qualification/cell_readout_registration_20261208/ORIGINALS_MANIFEST.json: 26928 bytes (26.3 KiB) [non-binary, ok]\n- qualification/cell_readout_registration_20261208/PLAN.v1.json: 2597 bytes (2.5 KiB) [non-binary, ok]\n- qualification/cell_readout_registration_20261208/PLAN.v2.json: 3083 bytes (3.0 KiB) [non-binary, ok]\n- qualification/cell_readout_registration_20261208/README.md: 11151 bytes (10.9 KiB) [non-binary, ok]\n- qualification/cell_readout_registration_20261208/SOURCE_MANIFEST.json: 5880 bytes (5.7 KiB) [non-binary, ok]\n- qualification/cell_readout_registration_20261208/VALIDATION.json: 15864 bytes (15.5 KiB) [non-binary, ok]\n- qualification/cell_readout_registration_20261208/native-evidence.tar.xz: 1222072 bytes (1193.4 KiB) [binary, blocked]\n\nFile(s) exceed the configured limit:\n- qualification/cell_readout_registration_20261208/native-evidence.tar.xz: 1222072 bytes > 512000 bytes\n\nIf one of these is a real checked-in asset we want to keep, add its repo-relative path to .github/blob-size-allowlist.txt. Otherwise, shrink it or keep it out of git.\n",
+    "stderr": ""
+  },
+  "after": {
+    "command": [
+      "python3",
+      "scripts/check_blob_size.py",
+      "--base",
+      "27d6b7e0e25594a9538bff719f3a0834c666b098",
+      "--head",
+      "6aa3fe8be8d5ae09499f8f3923b4e31e3c76d0a1",
+      "--allowlist",
+      ".github/blob-size-allowlist.txt"
+    ],
+    "cwd": "/hepta-cell-readout-owner-043f/blob-fixture",
+    "exit_code": 0,
+    "wall_seconds": 0.15584561699506594,
+    "stdout": "Checked 18 changed file(s) against the 512000-byte limit.\n- .github/blob-size-allowlist.txt: 2264 bytes (2.2 KiB) [non-binary, ok]\n- codex-rs/Cargo.lock: 421186 bytes (411.3 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/Cargo.toml: 1767 bytes (1.7 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs: 21323 bytes (20.8 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_readout.rs: 10081 bytes (9.8 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_readout_artifact.rs: 9019 bytes (8.8 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_readout_registered.rs: 9924 bytes (9.7 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_readout_registered_owner_tests.rs: 9535 bytes (9.3 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_readout_registered_tests.rs: 22122 bytes (21.6 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_readout_test_support.rs: 12719 bytes (12.4 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_readout_tests.rs: 9087 bytes (8.9 KiB) [non-binary, ok]\n- qualification/cell_readout_registration_20261208/ORIGINALS_MANIFEST.json: 26928 bytes (26.3 KiB) [non-binary, ok]\n- qualification/cell_readout_registration_20261208/PLAN.v1.json: 2597 bytes (2.5 KiB) [non-binary, ok]\n- qualification/cell_readout_registration_20261208/PLAN.v2.json: 3083 bytes (3.0 KiB) [non-binary, ok]\n- qualification/cell_readout_registration_20261208/README.md: 11151 bytes (10.9 KiB) [non-binary, ok]\n- qualification/cell_readout_registration_20261208/SOURCE_MANIFEST.json: 5880 bytes (5.7 KiB) [non-binary, ok]\n- qualification/cell_readout_registration_20261208/VALIDATION.json: 15864 bytes (15.5 KiB) [non-binary, ok]\n- qualification/cell_readout_registration_20261208/native-evidence.tar.xz: 1222072 bytes (1193.4 KiB) [binary, allowlisted]\n",
+    "stderr": ""
+  },
+  "scope": "The before/after runs cover the complete source and qualification scope as then written. This later small evidence JSON is additionally included in the final prepublication check."
+}
