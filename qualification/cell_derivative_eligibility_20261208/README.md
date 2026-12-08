@@ -17,6 +17,7 @@
 | `evidence.tar.gz` | 云端原始源码、参数、输入、梯度、trace、stdout/stderr、环境和报告 |
 | `control.tar.gz` | CLI plan/execute/collect、资源释放、封装源码、传输与工程记录 |
 | `QA.json` | 取回后的只读哈希与数组完整性核对，无新模型执行 |
+| `ROOT_REVIEW.json` / `root_review.py` | 主线程独立读取原 NPZ 的复核与原脚本；不是新增 campaign |
 | `THEORY.zh-CN.md` | 链式法则、逐算子 Jacobian、解析反例、复杂度与适用条件 |
 | `NEXT_MODULE.zh-CN.md` | 由本轮结果支持的最小后续模块；仍是待实现方案 |
 
@@ -89,3 +90,5 @@ diag-SSM 的每参数压缩 trace 与 dense E、原 BPTT 同样一致。普通�
 完整证据已经保留，不需要为阅读报告重新执行。若独立复现，在一个全新空目录解开 `frozen-source.tar.gz`，使用其记录的 NumPy 版本，从该目录运行 `python experiment.py`，并设置 `OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=MKL_NUM_THREADS=1`、`PYTHONDONTWRITEBYTECODE=1`。程序先校验 15 个输入 SHA，再 create-only 创建 `results/`；不会覆盖已有运行。原命令、退出码、环境及所有案例前缀在 evidence 中。
 
 发布前只读 QA 核对了 15 个输入文件、69 个结果清单成员和 117 个参数数组；复核 raw gradient 数组与报告一致，没有重新构造模型。按仓库原 AGENTS/justfile 执行最终 `just fmt`，具体选择范围及修改记录见 `FORMAT.json`。本 PR 仅新增研究材料；不改产品算子、Rust 合同、注册表、训练配置或采用门槛。通过这些导数判据，不构成独立 EVAL、生产资格或跨代改进器收益的证据。
+
+初始草稿发布后，主线程独立从原 NPZ 重算全部 696 坐标、三档 FD、压缩 trace、GRU 解析负例与 SVD 下界，结果一致。其原始复核脚本和 JSON 随第二个提交保留；该脚本使用审计时的绝对原件路径，不是新模型运行。追加材料的原件哈希、局部扫描及再次执行同一格式配方的零改动结果在 `ROOT_REVIEW_APPENDIX.json`。
