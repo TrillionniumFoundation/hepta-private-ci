@@ -1,0 +1,269 @@
+{
+  "scope": "Engineered reward and fixed drift family; not the He-Xiong financial equation, not a new general training algorithm, and not a modification of the frozen audio model",
+  "protocol_sha256_before_calculation": "1762b4527601fc6dfce44e634bc5c9659b217fb5f52986069e4811013c954ccb",
+  "parameters": {
+    "diffusion": 1.0,
+    "kappa": 1.0,
+    "discount": 2.0,
+    "anchor": 0.0,
+    "reset": 1.0,
+    "refractory": 0.2,
+    "lower_reflection": -0.5
+  },
+  "boundary_cases": [
+    {
+      "boundary": 0.0,
+      "cost": 0.16103032366764142,
+      "cost_derivative": -0.6394463480927493,
+      "risk_generator_error": 4.440892098500626e-16,
+      "value_generator_error": 1.7763568394002505e-15,
+      "smooth_pasting_error": 0.0,
+      "minimum_continuation_value_derivative": 0.0,
+      "maximum_action_generator_residual": -0.5,
+      "minimum_reward_derivative": 1.477953152190049,
+      "force_identity_error": 8.881784197001252e-16,
+      "minimum_risk_force": 0.0006709252558050236,
+      "minimum_risk_force_derivative_in_h": 1.0006710377909798,
+      "cost_envelope_fd_error": 4.010347600877373e-10,
+      "mean_active_time_upper_bound": 1.0,
+      "independent_value_BVP": {
+        "boundary": -1.7713677686072925e-15,
+        "maximum_value_error": 1.0658141036401503e-13,
+        "upper_boundary_truncation": 5.395578965090618e-23,
+        "maximum_solver_residual": 9.994344887193249e-11,
+        "mesh_nodes": 2319,
+        "boundary_condition_residual": 2.7755575615628914e-17,
+        "boundary_error_to_target": 1.7713677686072925e-15
+      },
+      "independent_risk_BVP": {
+        "first_passage_maximum_error": 3.045995902552071e-08,
+        "renewal_count_maximum_error": 4.763489402413885e-08,
+        "solver_residual": 9.96918402945785e-11
+      }
+    },
+    {
+      "boundary": 0.1,
+      "cost": 0.09948427019568513,
+      "cost_derivative": -0.5924378700193111,
+      "risk_generator_error": 4.440892098500626e-16,
+      "value_generator_error": 1.7763568394002505e-15,
+      "smooth_pasting_error": 6.938893903907228e-18,
+      "minimum_continuation_value_derivative": -6.938893903907228e-18,
+      "maximum_action_generator_residual": -0.5012479196142161,
+      "minimum_reward_derivative": 1.477953152190049,
+      "force_identity_error": 8.881784197001252e-16,
+      "minimum_risk_force": 0.0006037659198772265,
+      "minimum_risk_force_derivative_in_h": 0.9005714696365108,
+      "cost_envelope_fd_error": 4.3497657298968706e-10,
+      "mean_active_time_upper_bound": 0.9,
+      "independent_value_BVP": {
+        "boundary": 0.0999999999999983,
+        "maximum_value_error": 3.051077612781228e-09,
+        "upper_boundary_truncation": 3.051075101323973e-09,
+        "maximum_solver_residual": 9.990712907970163e-11,
+        "mesh_nodes": 2386,
+        "boundary_condition_residual": 2.7755575615628914e-17,
+        "boundary_error_to_target": 1.7069679003611782e-15
+      },
+      "independent_risk_BVP": {
+        "first_passage_maximum_error": 3.2061709953151024e-08,
+        "renewal_count_maximum_error": 5.1671892241560224e-08,
+        "solver_residual": 9.932351100241762e-11
+      }
+    },
+    {
+      "boundary": 0.25,
+      "cost": 0.015326921443186259,
+      "cost_derivative": -0.5312740250564428,
+      "risk_generator_error": 4.440892098500626e-16,
+      "value_generator_error": 1.7763568394002505e-15,
+      "smooth_pasting_error": 1.3877787807814457e-17,
+      "minimum_continuation_value_derivative": -1.3877787807814457e-17,
+      "maximum_action_generator_residual": -0.5077318345248032,
+      "minimum_reward_derivative": 1.477953152190049,
+      "force_identity_error": 8.881784197001252e-16,
+      "minimum_risk_force": 0.0005015549264226898,
+      "minimum_risk_force_derivative_in_h": 0.7482281481296096,
+      "cost_envelope_fd_error": 4.18204707842984e-10,
+      "mean_active_time_upper_bound": 0.75,
+      "independent_value_BVP": {
+        "boundary": 0.2500000000000011,
+        "maximum_value_error": 7.694563208815453e-09,
+        "upper_boundary_truncation": 7.6945608193187e-09,
+        "maximum_solver_residual": 9.999047892444657e-11,
+        "mesh_nodes": 2532,
+        "boundary_condition_residual": 5.551115123125783e-17,
+        "boundary_error_to_target": 1.1102230246251565e-15
+      },
+      "independent_risk_BVP": {
+        "first_passage_maximum_error": 3.478566030277824e-08,
+        "renewal_count_maximum_error": 5.913483302214778e-08,
+        "solver_residual": 9.948671752830862e-11
+      }
+    }
+  ],
+  "all_state_Howard": [
+    {
+      "nodes": 261,
+      "spacing": 0.04999999999999999,
+      "iterations": 3,
+      "cost": 0.015326921443186259,
+      "maximum_value_error": 4.9243753553196434e-05,
+      "QVI_maximum_residual": 2.014388655879884e-12,
+      "threshold_emerged_without_policy_restriction": true,
+      "last_action_node": 0.25,
+      "first_continuation_node": 0.30000000000000004,
+      "history": [
+        {
+          "iteration": 0,
+          "action_nodes": 0,
+          "changed_nodes": 30
+        },
+        {
+          "iteration": 1,
+          "action_nodes": 30,
+          "changed_nodes": 14
+        },
+        {
+          "iteration": 2,
+          "action_nodes": 16,
+          "changed_nodes": 0
+        }
+      ],
+      "far_field_terminal_error": 1.882789966973401e-06
+    },
+    {
+      "nodes": 521,
+      "spacing": 0.025000000000000022,
+      "iterations": 3,
+      "cost": 0.015326921443186259,
+      "maximum_value_error": 1.2308981824471488e-05,
+      "QVI_maximum_residual": 1.1116441100966767e-11,
+      "threshold_emerged_without_policy_restriction": true,
+      "last_action_node": 0.25,
+      "first_continuation_node": 0.275,
+      "history": [
+        {
+          "iteration": 0,
+          "action_nodes": 0,
+          "changed_nodes": 60
+        },
+        {
+          "iteration": 1,
+          "action_nodes": 60,
+          "changed_nodes": 29
+        },
+        {
+          "iteration": 2,
+          "action_nodes": 31,
+          "changed_nodes": 0
+        }
+      ],
+      "far_field_terminal_error": 1.882789966973401e-06
+    },
+    {
+      "nodes": 1041,
+      "spacing": 0.012500000000000011,
+      "iterations": 5,
+      "cost": 0.015326921443186259,
+      "maximum_value_error": 3.07721758885382e-06,
+      "QVI_maximum_residual": 3.26387805671402e-11,
+      "threshold_emerged_without_policy_restriction": true,
+      "last_action_node": 0.25,
+      "first_continuation_node": 0.26250000000000007,
+      "history": [
+        {
+          "iteration": 0,
+          "action_nodes": 0,
+          "changed_nodes": 120
+        },
+        {
+          "iteration": 1,
+          "action_nodes": 120,
+          "changed_nodes": 61
+        },
+        {
+          "iteration": 2,
+          "action_nodes": 59,
+          "changed_nodes": 3
+        },
+        {
+          "iteration": 3,
+          "action_nodes": 62,
+          "changed_nodes": 1
+        },
+        {
+          "iteration": 4,
+          "action_nodes": 61,
+          "changed_nodes": 0
+        }
+      ],
+      "far_field_terminal_error": 1.882789966973401e-06
+    },
+    {
+      "nodes": 2081,
+      "spacing": 0.006249999999999978,
+      "iterations": 7,
+      "cost": 0.015326921443186259,
+      "maximum_value_error": 1.8827899666007397e-06,
+      "QVI_maximum_residual": 1.6344969822057465e-10,
+      "threshold_emerged_without_policy_restriction": true,
+      "last_action_node": 0.25,
+      "first_continuation_node": 0.2562500000000001,
+      "history": [
+        {
+          "iteration": 0,
+          "action_nodes": 0,
+          "changed_nodes": 240
+        },
+        {
+          "iteration": 1,
+          "action_nodes": 240,
+          "changed_nodes": 123
+        },
+        {
+          "iteration": 2,
+          "action_nodes": 117,
+          "changed_nodes": 7
+        },
+        {
+          "iteration": 3,
+          "action_nodes": 124,
+          "changed_nodes": 1
+        },
+        {
+          "iteration": 4,
+          "action_nodes": 123,
+          "changed_nodes": 1
+        },
+        {
+          "iteration": 5,
+          "action_nodes": 122,
+          "changed_nodes": 1
+        },
+        {
+          "iteration": 6,
+          "action_nodes": 121,
+          "changed_nodes": 0
+        }
+      ],
+      "far_field_terminal_error": 1.882789966973401e-06
+    }
+  ],
+  "gates": {
+    "generator": true,
+    "unknown_boundary_BVP": true,
+    "value_and_risk_BVP": true,
+    "positive_cost_and_QVI_signs": true,
+    "force_identity_and_positive_risk": true,
+    "cost_envelope": true,
+    "Howard_convergence_and_unrestricted_threshold": true
+  },
+  "all_gates_passed": true,
+  "wall_seconds": 0.40786990000196965,
+  "source_sha256": {
+    "PROTOCOL.json": "1762b4527601fc6dfce44e634bc5c9659b217fb5f52986069e4811013c954ccb",
+    "nonlinear_channels.py": "e28910eef26a7a0079afee32371f67df1483c8643174259d1228ac35b5e46cff",
+    "verify_nonlinear_channels.py": "e242dbb40879de5b9c47789e78d4d51453f58b0acc54a367456944dc9aa7d119"
+  }
+}

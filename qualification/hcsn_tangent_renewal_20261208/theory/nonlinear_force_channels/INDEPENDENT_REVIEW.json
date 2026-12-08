@@ -1,0 +1,91 @@
+{
+  "all_independent_api_rechecks_passed": true,
+  "author_domain_receipt_read_only": {
+    "all_arithmetic_cases_rejected": true,
+    "all_domain_cases_rejected": true,
+    "arithmetic_case_count": 3,
+    "domain_case_count": 36,
+    "valid_example_passed": true
+  },
+  "current_author_scientific_gates_passed": true,
+  "identified_defects_and_resolution": [
+    {
+      "issue": "Original Model and physical channels admitted nonfinite parameters and unreachable b below lower reflector.",
+      "resolution": "Author added finite/model/physical domain checks; preserved original source and original scientific receipt.",
+      "status": "resolved"
+    },
+    {
+      "issue": "After physical-domain check, a finite admitted extreme example with reset=2000 and b=y=1000 returned NaN channels.",
+      "resolution": "Author added explicit ArithmeticError for unsupported physical float64 arithmetic; this is rejection, not a new stable all-parameter formula.",
+      "status": "resolved"
+    }
+  ],
+  "independent_api_rechecks": [
+    {
+      "case": "nonfinite_model_parameter",
+      "exception_type": "ValueError",
+      "message": "Every model parameter must be a finite scalar.",
+      "passed": true
+    },
+    {
+      "case": "unreachable_boundary",
+      "exception_type": "ValueError",
+      "message": "Physical boundary must be finite and strictly between reflector and reset.",
+      "passed": true
+    },
+    {
+      "case": "large_finite_physical_boundary",
+      "exception_type": "ArithmeticError",
+      "message": "Physical operator exceeded its float64 arithmetic domain.",
+      "passed": true
+    },
+    {
+      "C_h_N": [
+        0.0,
+        1.0,
+        1.6999773040796593
+      ],
+      "case": "valid_boundary_identity",
+      "passed": true
+    }
+  ],
+  "original_and_current_scientific_receipts_exactly_equal_except": [
+    "source_sha256",
+    "wall_seconds"
+  ],
+  "proof_checks": {
+    "all_admissible_policies": "Active-only stopping with each full refractory interval; augmented age value accounts for unfinished inactive periods.",
+    "force_identity": "Restoring minus risk plus fixed background exactly equals the same fixed drift; threshold dependence cancels.",
+    "force_monotonicity": "Nonnegative monotone risk holds in the expressly guarded coefficient range.",
+    "global_action_region": "Reward strictly increases, yielding the correct stopping QVI inequality throughout [ell,b].",
+    "infinite_domain_transversality": "Explicit uniform polynomial state-moment bound derived from reflected comparison, finite intervention counts, and Doob inequality; discounted terminal and absolute running-reward bounds follow.",
+    "no_unjustified_model_composition": "No import of bounded zero-drift population global/spectral theorems or arbitrary-frequency resolvent.",
+    "positive_cost_compiler": "K strictly decreases; positive-cost intervals and bracket restrictions retained.",
+    "renewal_interpretation": "Negative drift gives finite first-hit mean; H/Hb is the fixed-r transform and N includes repeated discounted events.",
+    "same_generator_value_and_risk": "Independently derived LH=rH and g=rF-LF.",
+    "smooth_fit_and_monotonicity": "Derived exact U derivative and positive boundary curvature for every ell<b<a."
+  },
+  "remaining_limits": [
+    "The running reward is inverse-designed, not a literal unchanged He-Xiong cash flow or biological calibration.",
+    "The b-dependent force components cancel; independent force-gain training invalidates the displayed analytic identities.",
+    "The same fixed generator does not acquire an arbitrary-frequency transform by replacing its physical r with another Laplace variable.",
+    "A globally defined single-particle impulse-control problem is not a proof for an unspecified coupled continuum network.",
+    "Finite mathematical parameters may exceed this implementation's float64 arithmetic domain; the physical API now fails explicitly.",
+    "No learned model quality or training-time advantage is established by this review."
+  ],
+  "reviewer": "independent theory agent",
+  "scientific_receipt_equality_verified": true,
+  "scope": "Independent mathematical derivation and read-only source review. No fit or dataset access; original BVP/Howard experiments inspected, not rerun. Only four tiny synthetic API rechecks were independently executed.",
+  "source_sha256": {
+    "DOMAIN_VALIDATION.json": "9df9b959bbf4c7cbd04e6021a49ca62da6a909a60d1217e54274d5765e66f0e8",
+    "PROTOCOL.json": "1762b4527601fc6dfce44e634bc5c9659b217fb5f52986069e4811013c954ccb",
+    "README.md": "ec25c2e7af625fbc1d37080207479d19bbb487b3df36726964b524d38d9ac106",
+    "RESULTS.json": "b01d2080dfff5ba6b1a45bf529bb4957afea67b03dd2e0c7083254b6c4cc9d09",
+    "RESULTS_INITIAL.json": "7d91ab8613783d6f77ba72c0af473c34a859f11ab75512edc23456f6c1fe5181",
+    "history/nonlinear_channels_initial.py": "7b12c4890328e0ecd0407373b85161a13b87c7514c8f8dbcd01878f80ca74f5a",
+    "nonlinear_channels.py": "e28910eef26a7a0079afee32371f67df1483c8643174259d1228ac35b5e46cff",
+    "verify_domain.py": "b52306e19cda36513dee1766c7a4a1de54ef1ae8c5fb72cb5fcdaceaf975014e",
+    "verify_nonlinear_channels.py": "e242dbb40879de5b9c47789e78d4d51453f58b0acc54a367456944dc9aa7d119"
+  },
+  "verdict": "No remaining blocking mathematical or reviewed physical-API defect in the stated engineered fixed-generator construction after author corrections."
+}

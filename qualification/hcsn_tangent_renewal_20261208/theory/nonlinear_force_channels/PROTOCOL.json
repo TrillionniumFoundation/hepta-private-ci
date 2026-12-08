@@ -1,0 +1,16 @@
+{
+  "study": "Exploratory constructive nonlinear diffusion with same-generator value, risk and force identities",
+  "scope": "Engineered reward and fixed drift family; not the He-Xiong financial equation, not a new general training algorithm, and not a modification of the frozen audio model",
+  "parameters": {"diffusion": 1.0, "kappa": 1.0, "discount": 2.0, "anchor": 0.0, "reset": 1.0, "refractory": 0.2, "lower_reflection": -0.5},
+  "target_boundaries": [0.0, 0.1, 0.25],
+  "bvp_initial_boundary_guess": 0.15,
+  "bvp_upper_endpoint": 18.0,
+  "bvp_tolerance": 1e-10,
+  "bvp_independent_unknowns": "Two coupled second-order ODE domains meeting at reset, with unknown free boundary and a far-field value condition; no smooth-pasting boundary value is inserted into the ODE solution",
+  "howard_target_boundary": 0.25,
+  "howard_domain": [-0.5, 12.5],
+  "howard_grid_points": [261, 521, 1041, 2081],
+  "fixed_gates": {"generator_max_residual": 1e-11, "bvp_boundary_error": 1e-7, "bvp_value_error": 1e-7, "cost_envelope_fd_error": 1e-7, "force_identity_error": 1e-11, "howard_refinement": "Each refinement decreases maximum value error and all positive continuation nodes form one upper interval"},
+  "quality_or_speed_claim": "None; all calculations are theorem verification without a learning dataset",
+  "failure_policy": "Retain failures and report them; do not replace target boundaries or tolerances after observing results"
+}

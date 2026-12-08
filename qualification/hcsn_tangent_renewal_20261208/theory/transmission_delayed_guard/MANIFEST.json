@@ -1,0 +1,53 @@
+{
+  "dependencies": {
+    "guarded_feedback/MANIFEST.json": "a5e8f9a97422aeb64043406c2c3bf1a7a29825ef1dc205666d61fbc5ffc81a0d",
+    "population_operator/finite_volume.py": "d65f515fa9f2f994d2c2305212ffbe8d6b4df367afa23e0b766bcbee78846fb1",
+    "regenerative/TRANSIENT_MANIFEST.json": "3167a488473c157f6c25dc0ca014329ced63e052b6595715e03c2a1ced59d284"
+  },
+  "exclusions": [
+    "No full delayed closed-loop numerical implementation or fit in this directory.",
+    "No finite scalar exact closure, zero-delay limit, or uniform-in-time flux bound.",
+    "No claim that the stationary closed-form values are nonstationary future values.",
+    "No modification to previously sealed proof, population, or audio source files."
+  ],
+  "files": {
+    "INDEPENDENT_REVIEW.json": {
+      "bytes": 2771,
+      "sha256": "98b65815226aee0622833396c726b8dd27ba5ea037f34a353c490263d3480cab"
+    },
+    "INDEPENDENT_REVIEW.md": {
+      "bytes": 12268,
+      "sha256": "6bc9b48095a6cadfd18b1c4fbdd9533b908ca05fe5a2ccd9994da86b6cbb3e4f"
+    },
+    "README.md": {
+      "bytes": 8989,
+      "sha256": "3b9332f578d3ea83b7ab5689d275d4db9987661484060532babb20b8f11fa5af"
+    },
+    "RESULTS.json": {
+      "bytes": 7110,
+      "sha256": "b0141bb9c8f5d00263ddc62daa27e6febc09a33052d63fd4015b73c9687b51d0"
+    },
+    "THEORY.md": {
+      "bytes": 17566,
+      "sha256": "5e185e041c3b464aec29c4def036fd9d93256397119b9909f53f78a60de95e22"
+    },
+    "reflected_volterra.py": {
+      "bytes": 8308,
+      "sha256": "4249094a066f0b7cb1145fc85bdde8db97c883b4758547756f7679c2b709ac58"
+    },
+    "verify_linear_construction.py": {
+      "bytes": 12281,
+      "sha256": "2e659205ee2585c18f90ea80d96f7217130a281ada40377330a2aea80f933c73"
+    }
+  },
+  "format": 1,
+  "scientific_result": {
+    "global_existence_uniqueness": "Proved for the explicit D1-D4 hypotheses and the declared solution class in THEORY.md, with fixed-step continuation and finite-slab flux/slope bounds.",
+    "independent_review": "No blocking sign, factor, or continuation error reported; reviewer did not rerun the numerical experiments.",
+    "instantaneous_feedback": "Not proved by this extension. Existing zero-delay audio source unchanged.",
+    "numerical_verification": "All saved deterministic diagnostics passed. The PDE comparison is independent of the Volterra discretization.",
+    "small_gain": "Prior selected-point strict certificates survive the additional transmission factor exp(-s delta); no global attraction conclusion."
+  },
+  "scope": "Global existence and uniqueness proof for the explicitly modified positive-transmission-delay, positive-refractory, guarded zero-drift continuum population; independently reviewed. Data-free numerical verification checks the linear reflected moving-boundary construction, not a full delayed-network training run.",
+  "self_excluded": true
+}

@@ -1,0 +1,64 @@
+{
+  "scope": "Independent retrieval, source identity and science-gate verification of the managed Colab CPU population replay. No provider or account identities.",
+  "preregistered_commit": "589bd34e3c77cd65a5498c33627d3f4341599b5b",
+  "source_sha256": "4892519efddfc97a369f2fe1c21b4ef97c505d3f268712b97b7a0676f80afd13",
+  "artifact_sha256": "9ac68cc72fd7eb06b1b25b08ea7619af577d8f97d83f86bfe737895c1354c251",
+  "artifact_bytes": 36836,
+  "dependency_versions": {
+    "numpy": "2.4.6",
+    "scipy": "1.16.3"
+  },
+  "python": "3.13.18",
+  "records": [
+    {
+      "script": "population_operator/verify_population.py",
+      "exit_code": 0,
+      "wall_seconds": 7.566107963999912,
+      "output_sha256": "14a6fc742c8c3dccad4d4fb832ec54a372fc263cf905c2c668fb10fe4a475124",
+      "assertions_passed": true
+    },
+    {
+      "script": "population_operator/train_demonstration.py",
+      "exit_code": 0,
+      "wall_seconds": 2.903487748000316,
+      "output_sha256": "aeffb36e8337a36a036cb321549de486e492646b6f9216e55b8764de95267643",
+      "assertions_passed": true,
+      "all_fixed_gates_passed": true
+    },
+    {
+      "script": "population_operator/verify_renewal_response.py",
+      "exit_code": 0,
+      "wall_seconds": 0.7377165270004298,
+      "output_sha256": "806b8b45410907c4340bbf26f1dd41ef3d69af6803b29d3f5f8ae8ce03f8225c",
+      "assertions_passed": true,
+      "all_gates_passed": true
+    },
+    {
+      "script": "population_operator/verify_branch_response.py",
+      "exit_code": 0,
+      "wall_seconds": 2.4417601270001796,
+      "output_sha256": "18bc6c493085db8e9bfdcd43812de384b441ab895a4d0c01a402a2379aa18848",
+      "assertions_passed": true,
+      "all_gates_passed": true
+    },
+    {
+      "script": "population_operator/verify_refined_response.py",
+      "exit_code": 0,
+      "wall_seconds": 0.7771031880001829,
+      "output_sha256": "701272c95fc7424bd92c399d00e1628286b880a2de204b6527fdd436a36c46dc",
+      "assertions_passed": true,
+      "all_gates_passed": true
+    },
+    {
+      "script": "operator_programming/verify_programming.py",
+      "exit_code": 0,
+      "wall_seconds": 0.7727591389998452,
+      "output_sha256": "9a2cab92209cf04c23cb3fecc597644c68d84f5348b16128fd88df6f6c0c439f",
+      "assertions_passed": true,
+      "all_gates_passed": true
+    }
+  ],
+  "sum_program_wall_seconds": 15.198934693000865,
+  "all_six_reproduced": true,
+  "scope_limit": "Platform reproduction only; not six new independent statistical runs, not a new downstream quality trial, and not proof of total training-time advantage."
+}

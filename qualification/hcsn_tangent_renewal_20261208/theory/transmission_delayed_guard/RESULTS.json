@@ -1,0 +1,199 @@
+{
+  "all_checks_passed": true,
+  "analytic_slab_bounds": {
+    "flux_bound": 253.28666934747736,
+    "kernel_constant": 1.294260334546064,
+    "mittag_leffler_argument": 2.1489194681212456,
+    "mittag_leffler_multiplier": 202.31272714129753,
+    "next_slope_bound": 575.9709298295357
+  },
+  "checks": {
+    "analytic_flux_bound_exceeds_observation": true,
+    "kernel_envelope_on_sample": true,
+    "moving_volterra_refines": true,
+    "moving_volterra_resolution": true,
+    "pde_boundary_and_source_match": true,
+    "pde_errors_decrease": true,
+    "pde_final_flux_error_below_two_percent": true,
+    "pde_mass_and_positivity": true,
+    "reflection_envelope_equality": true,
+    "source_erfc_identity": true,
+    "stationary_flux_identity": true
+  },
+  "cpu_seconds": 0.7800298480000003,
+  "duration": 0.8775,
+  "erfc_source_checks": [
+    {
+      "distance": 0.1,
+      "duration": 0.01,
+      "error": 5.551115123125783e-17
+    },
+    {
+      "distance": 0.1,
+      "duration": 0.2,
+      "error": 0.0
+    },
+    {
+      "distance": 0.1,
+      "duration": 1.0,
+      "error": 5.551115123125783e-17
+    },
+    {
+      "distance": 0.7,
+      "duration": 0.01,
+      "error": 5.505714157152952e-21
+    },
+    {
+      "distance": 0.7,
+      "duration": 0.2,
+      "error": 2.7755575615628914e-17
+    },
+    {
+      "distance": 0.7,
+      "duration": 1.0,
+      "error": 5.551115123125783e-17
+    },
+    {
+      "distance": 2.0,
+      "duration": 0.01,
+      "error": 4.8919123099266435e-57
+    },
+    {
+      "distance": 2.0,
+      "duration": 0.2,
+      "error": 1.4094628242311558e-18
+    },
+    {
+      "distance": 2.0,
+      "duration": 1.0,
+      "error": 1.3877787807814457e-17
+    }
+  ],
+  "fixed_boundary_checks": [
+    {
+      "boundary": -1.0,
+      "exact_stationary_flux": 0.26666666666666666,
+      "intervals": 256,
+      "maximum_absolute_flux_error": 1.8329217588153313e-08,
+      "minimum_flux": 0.2666666483374491
+    },
+    {
+      "boundary": -1.0,
+      "exact_stationary_flux": 0.26666666666666666,
+      "intervals": 1024,
+      "maximum_absolute_flux_error": 1.145573580441095e-09,
+      "minimum_flux": 0.2666666655210931
+    },
+    {
+      "boundary": 0.0,
+      "exact_stationary_flux": 0.4444444444444444,
+      "intervals": 256,
+      "maximum_absolute_flux_error": 5.640754350832999e-07,
+      "minimum_flux": 0.44444388036900934
+    },
+    {
+      "boundary": 0.0,
+      "exact_stationary_flux": 0.4444444444444444,
+      "intervals": 1024,
+      "maximum_absolute_flux_error": 3.5254874686252435e-08,
+      "minimum_flux": 0.44444440918956973
+    },
+    {
+      "boundary": 0.5,
+      "exact_stationary_flux": 0.5333333333333333,
+      "intervals": 256,
+      "maximum_absolute_flux_error": 1.0829771623144246e-05,
+      "minimum_flux": 0.5333225035617102
+    },
+    {
+      "boundary": 0.5,
+      "exact_stationary_flux": 0.5333333333333333,
+      "intervals": 1024,
+      "maximum_absolute_flux_error": 6.768905221887778e-07,
+      "minimum_flux": 0.5333326564428111
+    }
+  ],
+  "independent_pde_comparison": [
+    {
+      "absolute_emitted_mass_error": 0.0005507246763245544,
+      "actual_emitted_mass": 0.28049665481403174,
+      "cells": 32,
+      "delay_bins": 128,
+      "maximum_absolute_flux_error": 0.0052460562649981335,
+      "maximum_constant_source_error": 0.0,
+      "maximum_mass_drift": 1.9984014443252818e-15,
+      "maximum_prescribed_boundary_error": 4.440892098500626e-16,
+      "minimum_mass": 0.0003426739194242026,
+      "relative_flux_l2_error": 0.006834030815283937,
+      "time_steps": 64,
+      "volterra_integrated_flux": 0.2799459301377072
+    },
+    {
+      "absolute_emitted_mass_error": 0.000158211042262435,
+      "actual_emitted_mass": 0.2801041411799696,
+      "cells": 64,
+      "delay_bins": 256,
+      "maximum_absolute_flux_error": 0.0033777917169008354,
+      "maximum_constant_source_error": 0.0,
+      "maximum_mass_drift": 4.440892098500626e-16,
+      "maximum_prescribed_boundary_error": 4.440892098500626e-16,
+      "minimum_mass": 8.532687985333842e-05,
+      "relative_flux_l2_error": 0.0032850801207259346,
+      "time_steps": 128,
+      "volterra_integrated_flux": 0.2799459301377072
+    },
+    {
+      "absolute_emitted_mass_error": 5.891200302443611e-05,
+      "actual_emitted_mass": 0.2800048421407316,
+      "cells": 128,
+      "delay_bins": 512,
+      "maximum_absolute_flux_error": 0.0022635892857754136,
+      "maximum_constant_source_error": 0.0,
+      "maximum_mass_drift": 1.5543122344752192e-15,
+      "maximum_prescribed_boundary_error": 4.440892098500626e-16,
+      "minimum_mass": 2.1301888875946485e-05,
+      "relative_flux_l2_error": 0.0016427332179766556,
+      "time_steps": 256,
+      "volterra_integrated_flux": 0.2799459301377072
+    }
+  ],
+  "limits": [
+    "Numerical convergence is evidence for factors, signs, and implementation; the continuum existence proof is in THEORY.md.",
+    "This is not a full delayed closed-loop simulation or a global numerical stability certificate.",
+    "The old FV controller flux dt*J_old differs from conserved emitted mass E; the comparison reports them separately and does not assume their equality.",
+    "The reflection/flux inequalities are proved algebraically; their sampled check is not an interval-arithmetic proof over all boundaries."
+  ],
+  "moving_volterra": {
+    "coarse_to_medium_max_difference": 2.3067322664660495e-05,
+    "difference_ratio": 2.0062661561704744,
+    "flux_at_final_time": 0.40270947942897095,
+    "grids": [
+      512,
+      1024,
+      2048
+    ],
+    "maximum_flux": 0.41552272249030314,
+    "maximum_sampled_kernel_over_bound": 0.19810131579693954,
+    "medium_to_fine_max_difference": 1.1497638333635152e-05,
+    "minimum_collocation_diagonal": 0.9929210237628495,
+    "minimum_flux": 0.22999690372083778,
+    "reflection_kernel_at_envelope_ratio": 1.0
+  },
+  "parameters": {
+    "diffusion": 1.0,
+    "initial_boundary": -0.7,
+    "refractory": 1.755,
+    "reset": 0.9,
+    "upper": 1.0
+  },
+  "prescribed_boundary": "-.7+.12*sin(2*pi*t/T)+.05*t",
+  "scope": "Mathematical verification only. No data access, fitting, Monte Carlo, or modified zero-delay audio experiment. Prescribed boundary and known constant reinjection on a horizon shorter than refractory time; independent Volterra versus existing ALE FV discretization.",
+  "source_sha256": {
+    "population_operator/finite_volume.py": "d65f515fa9f2f994d2c2305212ffbe8d6b4df367afa23e0b766bcbee78846fb1",
+    "transmission_delayed_guard/THEORY.md": "5e185e041c3b464aec29c4def036fd9d93256397119b9909f53f78a60de95e22",
+    "transmission_delayed_guard/reflected_volterra.py": "4249094a066f0b7cb1145fc85bdde8db97c883b4758547756f7679c2b709ac58",
+    "transmission_delayed_guard/verify_linear_construction.py": "2e659205ee2585c18f90ea80d96f7217130a281ada40377330a2aea80f933c73"
+  },
+  "source_unchanged": true,
+  "verification_development_note": "An initial deterministic check reached JSON serialization but could not export NumPy booleans. The exporter was corrected to native booleans; the formulas, grids, tolerances, and data-free verification cases were unchanged."
+}

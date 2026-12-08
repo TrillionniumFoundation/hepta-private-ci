@@ -1,0 +1,49 @@
+{
+  "excluded_claims": [
+    "zero-transmission-delay global existence",
+    "a uniform delta-to-zero limit",
+    "finite moment closure",
+    "nonstationary option-value identity",
+    "global attraction or stable limit cycle",
+    "finite-particle mean-field convergence",
+    "validation of the unchanged zero-delay audio model"
+  ],
+  "independently_checked": {
+    "exterior_neumann_converse": "Eprime <= M^2 E/(2D), zero initial exterior field",
+    "initial_half_trace": "g(0)=D*p0prime(b0+), compatible with eta(0)",
+    "kernel_constant": "(M+2D/(e*(L-u)))/sqrt(4*pi*D)",
+    "known_forcing_bound": "2D*K0+2F",
+    "left_domain_jump": "+J/(2D)",
+    "local_spectrum_scope": "Delay factor modulus <=1 only transfers the specified prior strict small-gain certificates",
+    "mass_and_guard": "Cumulative flow bound follows after positivity/existence; no J<=1/d claim",
+    "method_of_steps": "Fixed h=min(delta,d_i)>0; no norm-dependent shrinking steps",
+    "mittag_leffler_bound": "H0*Ehalf(c*sqrt(pi*T)) on every prescribed finite slab",
+    "regularity_passed": "W1infinity plus one-sided continuous absorbing derivative; finite reset jump is distributional",
+    "right_domain_jump": "-J/(2D); reflected image contributes no jump",
+    "single_moving_sink_slope": "exp(M^2*T/(4D))*(1/(sqrt(2)*D)+M*sqrt(T)/(2D*sqrt(pi*D)))",
+    "volterra_factor_and_sign": "J = 2D A_y - 2D integral N_y J"
+  },
+  "numerical_receipt_read_only": {
+    "all_checks_passed": true,
+    "finest_independent_fv_relative_flux_l2_error": 0.0016427332179766556,
+    "moving_volterra_difference_ratio": 2.0062661561704744,
+    "read_did_not_repeat_or_certify_interval_arithmetic": true
+  },
+  "primary_sources_checked": [
+    {
+      "locator": "Lemma 2.5, equation (2.4), printed p.840",
+      "role": "Local heat single-layer jump identity at D=1/2; independent diffusion rescaling and active-domain orientation checked.",
+      "url": "https://alea.math.cnrs.fr/articles/v15/15-31.pdf"
+    },
+    {
+      "locator": "Theorem 4.9, PDF p.13",
+      "role": "Prior delayed NNLIF global-existence context; not imported as a mixed-boundary theorem.",
+      "url": "https://arxiv.org/pdf/1806.01934"
+    }
+  ],
+  "read_numerical_receipt_sha256": "b0141bb9c8f5d00263ddc62daa27e6febc09a33052d63fd4015b73c9687b51d0",
+  "review_document_sha256": "6bc9b48095a6cadfd18b1c4fbdd9533b908ca05fe5a2ccd9994da86b6cbb3e4f",
+  "reviewed_theory_sha256": "5e185e041c3b464aec29c4def036fd9d93256397119b9909f53f78a60de95e22",
+  "scope": "Independent derivation and primary-source check; no additional numerical run, no data decoded, no fitting, no frozen audio changes.",
+  "verdict": "No blocking sign, factor, regularity-continuation or fixed-positive-delay existence gap identified in the stated class."
+}

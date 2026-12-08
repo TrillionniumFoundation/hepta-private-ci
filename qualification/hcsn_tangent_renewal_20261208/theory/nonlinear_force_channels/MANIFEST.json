@@ -1,0 +1,60 @@
+{
+  "scope": "Engineered nonlinear diffusion and inverse running reward; fixed-generator QVI, value/risk and algebraic force decomposition. No independently trainable force gains or arbitrary-frequency resolvent claim.",
+  "files": {
+    "DOMAIN_VALIDATION.json": {
+      "bytes": 3529,
+      "sha256": "9df9b959bbf4c7cbd04e6021a49ca62da6a909a60d1217e54274d5765e66f0e8"
+    },
+    "INDEPENDENT_REVIEW.json": {
+      "bytes": 5409,
+      "sha256": "956e8ed35c472740162263fa9a9f6a8de02de3aeecd68a1b555f200051e01e5d"
+    },
+    "INDEPENDENT_REVIEW.md": {
+      "bytes": 15881,
+      "sha256": "4c5b2ef57fa6cfa240def0a68b1eabdec8c5d184a2622ccc98353484aeccd9dc"
+    },
+    "PROTOCOL.json": {
+      "bytes": 1432,
+      "sha256": "1762b4527601fc6dfce44e634bc5c9659b217fb5f52986069e4811013c954ccb"
+    },
+    "README.md": {
+      "bytes": 13465,
+      "sha256": "ec25c2e7af625fbc1d37080207479d19bbb487b3df36726964b524d38d9ac106"
+    },
+    "RESULTS.json": {
+      "bytes": 8957,
+      "sha256": "b01d2080dfff5ba6b1a45bf529bb4957afea67b03dd2e0c7083254b6c4cc9d09"
+    },
+    "RESULTS_INITIAL.json": {
+      "bytes": 8957,
+      "sha256": "7d91ab8613783d6f77ba72c0af473c34a859f11ab75512edc23456f6c1fe5181"
+    },
+    "history/nonlinear_channels_initial.py": {
+      "bytes": 4590,
+      "sha256": "7b12c4890328e0ecd0407373b85161a13b87c7514c8f8dbcd01878f80ca74f5a"
+    },
+    "nonlinear_channels.py": {
+      "bytes": 7670,
+      "sha256": "e28910eef26a7a0079afee32371f67df1483c8643174259d1228ac35b5e46cff"
+    },
+    "verify_domain.py": {
+      "bytes": 3691,
+      "sha256": "b52306e19cda36513dee1766c7a4a1de54ef1ae8c5fb72cb5fcdaceaf975014e"
+    },
+    "verify_nonlinear_channels.py": {
+      "bytes": 12743,
+      "sha256": "e242dbb40879de5b9c47789e78d4d51453f58b0acc54a367456944dc9aa7d119"
+    }
+  },
+  "all_science_gates_passed": true,
+  "domain_checks": {
+    "invalid_domain_rejections": 36,
+    "explicit_arithmetic_rejections": 3
+  },
+  "initial_source_and_result_preserved": true,
+  "independent_review_included": true,
+  "reproduce": [
+    "python -B verify_nonlinear_channels.py --output nonlinear_recheck.json",
+    "python -B verify_domain.py"
+  ]
+}

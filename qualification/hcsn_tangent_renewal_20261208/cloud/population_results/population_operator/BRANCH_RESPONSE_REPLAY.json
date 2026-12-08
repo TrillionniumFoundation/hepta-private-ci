@@ -1,0 +1,1033 @@
+{
+  "scope": "Open-loop full-population shape susceptibility, at both original outer boundaries and frequencies including 3.35; finite-grid numerical convergence evidence, not nonlinear closed-loop stability or a uniform spectral theorem.",
+  "physical_constants": {
+    "diffusion": 1.0,
+    "upper": 1.0,
+    "reset": 0.9,
+    "delay": 1.755
+  },
+  "feedback": {
+    "W": 0.0,
+    "B": 0.0,
+    "controller_time": 1.0,
+    "input": "Known external forcing calibrates the physical boundary perturbation"
+  },
+  "frequency_units": "radians per model-time unit",
+  "frequencies": [
+    0.3,
+    1.71,
+    3.35,
+    6.0
+  ],
+  "linearization": "Full discrete JVP on all density and refractory-age masses; (zI-F)^-1(g_old+z*g_new), z=exp(i*omega*dt).",
+  "flux_time_level": "Old-state instantaneous J_n; interval E_n/dt is not used as the measured output.",
+  "mass_mode": "Retained in the probability map; z differs from 1 at every tested nonzero frequency. Response is checked to have zero total probability tangent.",
+  "branches": [
+    {
+      "boundary": -1.0,
+      "rows": [
+        {
+          "boundary": -1.0,
+          "grid": {
+            "cells": 32,
+            "delay_steps": 39,
+            "dt": 0.045,
+            "upper": 1.0,
+            "reset": 0.9,
+            "lower_guard": -2.0,
+            "upper_guard": 0.8,
+            "source_width_cells": 1.5
+          },
+          "activity_and_age_dimension": 71,
+          "stationary_rate": 0.26702864385105396,
+          "exact_stationary_rate": 0.26666666666666666,
+          "stationary_rate_absolute_error": 0.00036197718438729654,
+          "mass_column_error": 4.440892098500626e-16,
+          "forcing_total_mass_error": 6.938893903907228e-18,
+          "input_physical_boundary_calibration": {
+            "old_input_next_boundary": 0.0,
+            "new_input_next_boundary": 1.0
+          },
+          "responses": [
+            {
+              "frequency": 0.3,
+              "discrete_chi": [
+                0.14158641929115123,
+                0.039024752182117484
+              ],
+              "continuum_chi": [
+                0.14123470555514533,
+                0.03867731241670477
+              ],
+              "continuum_chi_modulus": 0.14643488842836597,
+              "absolute_error": 0.0004943854191673397,
+              "relative_error": 0.003376145018945991,
+              "continuum_renewal_denominator": [
+                0.5858200197779234,
+                0.7964751751700754
+              ],
+              "continuum_renewal_denominator_modulus": 0.9887152270673335,
+              "distance_z_from_mass_eigenvalue": 0.013499897484608543,
+              "linear_resolvent_residual": 3.904633366932812e-18,
+              "probability_tangent_total_mass": 1.098824139021274e-15,
+              "prescribed_physical_boundary_amplitude": 1.0
+            },
+            {
+              "frequency": 1.71,
+              "discrete_chi": [
+                0.18252527204103516,
+                0.3106773203507846
+              ],
+              "continuum_chi": [
+                0.1700823755823469,
+                0.3190445630655735
+              ],
+              "continuum_chi_modulus": 0.3615486795791643,
+              "absolute_error": 0.014994546439616795,
+              "relative_error": 0.04147310524566196,
+              "continuum_renewal_denominator": [
+                0.954255592728764,
+                -0.31814902998640987
+              ],
+              "continuum_renewal_denominator_modulus": 1.0058939017289141,
+              "distance_z_from_mass_eigenvalue": 0.07693101622902197,
+              "linear_resolvent_residual": 1.0444418402013022e-17,
+              "probability_tangent_total_mass": 3.608224830031759e-16,
+              "prescribed_physical_boundary_amplitude": 1.0
+            },
+            {
+              "frequency": 3.35,
+              "discrete_chi": [
+                0.3684445840256729,
+                0.265722789557619
+              ],
+              "continuum_chi": [
+                0.35082460088714884,
+                0.27334860722451254
+              ],
+              "continuum_chi_modulus": 0.4447441530354369,
+              "absolute_error": 0.01919939845126869,
+              "relative_error": 0.04316953538395117,
+              "continuum_renewal_denominator": [
+                1.084890426224699,
+                0.12355572959016216
+              ],
+              "continuum_renewal_denominator_modulus": 1.0919035008775118,
+              "distance_z_from_mass_eigenvalue": 0.15060729560455016,
+              "linear_resolvent_residual": 1.0408340855860843e-17,
+              "probability_tangent_total_mass": 6.582812753581314e-17,
+              "prescribed_physical_boundary_amplitude": 1.0
+            },
+            {
+              "frequency": 6.0,
+              "discrete_chi": [
+                0.5204581016378691,
+                0.4111012946394287
+              ],
+              "continuum_chi": [
+                0.4928154898890457,
+                0.43604189068297333
+              ],
+              "continuum_chi_modulus": 0.6580270796137209,
+              "absolute_error": 0.03723099938631064,
+              "relative_error": 0.05657973742990366,
+              "continuum_renewal_denominator": [
+                0.9891889514537983,
+                0.06163097475629909
+              ],
+              "continuum_renewal_denominator_modulus": 0.9911070369680948,
+              "distance_z_from_mass_eigenvalue": 0.2691806220146966,
+              "linear_resolvent_residual": 7.757919228897728e-18,
+              "probability_tangent_total_mass": 1.1857187100668868e-16,
+              "prescribed_physical_boundary_amplitude": 1.0
+            }
+          ]
+        },
+        {
+          "boundary": -1.0,
+          "grid": {
+            "cells": 64,
+            "delay_steps": 78,
+            "dt": 0.0225,
+            "upper": 1.0,
+            "reset": 0.9,
+            "lower_guard": -2.0,
+            "upper_guard": 0.8,
+            "source_width_cells": 1.5
+          },
+          "activity_and_age_dimension": 142,
+          "stationary_rate": 0.2667423601873734,
+          "exact_stationary_rate": 0.26666666666666666,
+          "stationary_rate_absolute_error": 7.569352070674329e-05,
+          "mass_column_error": 1.1102230246251565e-15,
+          "forcing_total_mass_error": 1.1102230246251565e-16,
+          "input_physical_boundary_calibration": {
+            "old_input_next_boundary": 0.0,
+            "new_input_next_boundary": 1.0
+          },
+          "responses": [
+            {
+              "frequency": 0.3,
+              "discrete_chi": [
+                0.14140000632732463,
+                0.03885934257262268
+              ],
+              "continuum_chi": [
+                0.14123470555514533,
+                0.03867731241670477
+              ],
+              "continuum_chi_modulus": 0.14643488842836597,
+              "absolute_error": 0.00024588477575191386,
+              "relative_error": 0.001679140663751026,
+              "continuum_renewal_denominator": [
+                0.5858200197779234,
+                0.7964751751700754
+              ],
+              "continuum_renewal_denominator_modulus": 0.9887152270673335,
+              "distance_z_from_mass_eigenvalue": 0.006749987185554173,
+              "linear_resolvent_residual": 2.4632003555769392e-18,
+              "probability_tangent_total_mass": 2.5817307340568648e-14,
+              "prescribed_physical_boundary_amplitude": 1.0
+            },
+            {
+              "frequency": 1.71,
+              "discrete_chi": [
+                0.17658382571588666,
+                0.31506557451101835
+              ],
+              "continuum_chi": [
+                0.1700823755823469,
+                0.3190445630655735
+              ],
+              "continuum_chi_modulus": 0.3615486795791643,
+              "absolute_error": 0.007622414562078404,
+              "relative_error": 0.02108267846794724,
+              "continuum_renewal_denominator": [
+                0.954255592728764,
+                -0.31814902998640987
+              ],
+              "continuum_renewal_denominator_modulus": 1.0058939017289141,
+              "distance_z_from_mass_eigenvalue": 0.03847262689689491,
+              "linear_resolvent_residual": 4.9656466897503215e-18,
+              "probability_tangent_total_mass": 6.03216210204077e-15,
+              "prescribed_physical_boundary_amplitude": 1.0
+            },
+            {
+              "frequency": 3.35,
+              "discrete_chi": [
+                0.35929647284574295,
+                0.2696095031094553
+              ],
+              "continuum_chi": [
+                0.35082460088714884,
+                0.27334860722451254
+              ],
+              "continuum_chi_modulus": 0.4447441530354369,
+              "absolute_error": 0.009260319328514066,
+              "relative_error": 0.020821677508992928,
+              "continuum_renewal_denominator": [
+                1.084890426224699,
+                0.12355572959016216
+              ],
+              "continuum_renewal_denominator_modulus": 1.0919035008775118,
+              "distance_z_from_mass_eigenvalue": 0.075357158149697,
+              "linear_resolvent_residual": 5.275955480050202e-18,
+              "probability_tangent_total_mass": 8.137461908537215e-16,
+              "prescribed_physical_boundary_amplitude": 1.0
+            },
+            {
+              "frequency": 6.0,
+              "discrete_chi": [
+                0.5063476037327851,
+                0.4241415526653887
+              ],
+              "continuum_chi": [
+                0.4928154898890457,
+                0.43604189068297333
+              ],
+              "continuum_chi_modulus": 0.6580270796137209,
+              "absolute_error": 0.018020437009481548,
+              "relative_error": 0.02738555534836046,
+              "continuum_renewal_denominator": [
+                0.9891889514537983,
+                0.06163097475629909
+              ],
+              "continuum_renewal_denominator_modulus": 0.9911070369680948,
+              "distance_z_from_mass_eigenvalue": 0.13489750772680745,
+              "linear_resolvent_residual": 5.275955480050202e-18,
+              "probability_tangent_total_mass": 9.654792038585928e-16,
+              "prescribed_physical_boundary_amplitude": 1.0
+            }
+          ]
+        },
+        {
+          "boundary": -1.0,
+          "grid": {
+            "cells": 128,
+            "delay_steps": 156,
+            "dt": 0.01125,
+            "upper": 1.0,
+            "reset": 0.9,
+            "lower_guard": -2.0,
+            "upper_guard": 0.8,
+            "source_width_cells": 1.5
+          },
+          "activity_and_age_dimension": 284,
+          "stationary_rate": 0.26668403152123643,
+          "exact_stationary_rate": 0.26666666666666666,
+          "stationary_rate_absolute_error": 1.7364854569767996e-05,
+          "mass_column_error": 2.55351295663786e-15,
+          "forcing_total_mass_error": 9.71445146547012e-17,
+          "input_physical_boundary_calibration": {
+            "old_input_next_boundary": 0.0,
+            "new_input_next_boundary": 1.0
+          },
+          "responses": [
+            {
+              "frequency": 0.3,
+              "discrete_chi": [
+                0.14132160823225196,
+                0.03877070260688804
+              ],
+              "continuum_chi": [
+                0.14123470555514533,
+                0.03867731241670477
+              ],
+              "continuum_chi_modulus": 0.14643488842836597,
+              "absolute_error": 0.0001275688163728257,
+              "relative_error": 0.0008711640903474358,
+              "continuum_renewal_denominator": [
+                0.5858200197779234,
+                0.7964751751700754
+              ],
+              "continuum_renewal_denominator_modulus": 0.9887152270673335,
+              "distance_z_from_mass_eigenvalue": 0.0033749983981935876,
+              "linear_resolvent_residual": 1.734723475976807e-18,
+              "probability_tangent_total_mass": 4.499810951907821e-14,
+              "prescribed_physical_boundary_amplitude": 1.0
+            },
+            {
+              "frequency": 1.71,
+              "discrete_chi": [
+                0.17340368243063797,
+                0.3171038134053472
+              ],
+              "continuum_chi": [
+                0.1700823755823469,
+                0.3190445630655735
+              ],
+              "continuum_chi_modulus": 0.3615486795791643,
+              "absolute_error": 0.0038467633699219928,
+              "relative_error": 0.010639683083339015,
+              "continuum_renewal_denominator": [
+                0.954255592728764,
+                -0.31814902998640987
+              ],
+              "continuum_renewal_denominator_modulus": 1.0058939017289141,
+              "distance_z_from_mass_eigenvalue": 0.019237203357995076,
+              "linear_resolvent_residual": 2.6020852139652106e-18,
+              "probability_tangent_total_mass": 9.55956985753932e-15,
+              "prescribed_physical_boundary_amplitude": 1.0
+            },
+            {
+              "frequency": 3.35,
+              "discrete_chi": [
+                0.3549950636060695,
+                0.2714950043144694
+              ],
+              "continuum_chi": [
+                0.35082460088714884,
+                0.27334860722451254
+              ],
+              "continuum_chi_modulus": 0.4447441530354369,
+              "absolute_error": 0.004563836438570931,
+              "relative_error": 0.010261712059443956,
+              "continuum_renewal_denominator": [
+                1.084890426224699,
+                0.12355572959016216
+              ],
+              "continuum_renewal_denominator_modulus": 1.0919035008775118,
+              "distance_z_from_mass_eigenvalue": 0.03768526964991982,
+              "linear_resolvent_residual": 2.852090620525622e-18,
+              "probability_tangent_total_mass": 9.6228224407467e-16,
+              "prescribed_physical_boundary_amplitude": 1.0
+            },
+            {
+              "frequency": 6.0,
+              "discrete_chi": [
+                0.4994982223132911,
+                0.43023722320368274
+              ],
+              "continuum_chi": [
+                0.4928154898890457,
+                0.43604189068297333
+              ],
+              "continuum_chi_modulus": 0.6580270796137209,
+              "absolute_error": 0.008851727356804118,
+              "relative_error": 0.013451919580574578,
+              "continuum_renewal_denominator": [
+                0.9891889514537983,
+                0.06163097475629909
+              ],
+              "continuum_renewal_denominator_modulus": 0.9911070369680948,
+              "distance_z_from_mass_eigenvalue": 0.06748718627667835,
+              "linear_resolvent_residual": 1.939479807224432e-18,
+              "probability_tangent_total_mass": 2.653389841872202e-15,
+              "prescribed_physical_boundary_amplitude": 1.0
+            }
+          ]
+        },
+        {
+          "boundary": -1.0,
+          "grid": {
+            "cells": 256,
+            "delay_steps": 312,
+            "dt": 0.005625,
+            "upper": 1.0,
+            "reset": 0.9,
+            "lower_guard": -2.0,
+            "upper_guard": 0.8,
+            "source_width_cells": 1.5
+          },
+          "activity_and_age_dimension": 568,
+          "stationary_rate": 0.2666710070151312,
+          "exact_stationary_rate": 0.26666666666666666,
+          "stationary_rate_absolute_error": 4.340348464526578e-06,
+          "mass_column_error": 1.021405182655144e-14,
+          "forcing_total_mass_error": 1.1934897514720433e-15,
+          "input_physical_boundary_calibration": {
+            "old_input_next_boundary": 0.0,
+            "new_input_next_boundary": 1.0
+          },
+          "responses": [
+            {
+              "frequency": 0.3,
+              "discrete_chi": [
+                0.14127777312920875,
+                0.03872448934382323
+              ],
+              "continuum_chi": [
+                0.14123470555514533,
+                0.03867731241670477
+              ],
+              "continuum_chi_modulus": 0.14643488842836597,
+              "absolute_error": 6.387862230862333e-05,
+              "relative_error": 0.00043622543093527823,
+              "continuum_renewal_denominator": [
+                0.5858200197779234,
+                0.7964751751700754
+              ],
+              "continuum_renewal_denominator_modulus": 0.9887152270673335,
+              "distance_z_from_mass_eigenvalue": 0.0016874997997741769,
+              "linear_resolvent_residual": 1.0849173651093362e-18,
+              "probability_tangent_total_mass": 8.60119323782333e-13,
+              "prescribed_physical_boundary_amplitude": 1.0
+            },
+            {
+              "frequency": 1.71,
+              "discrete_chi": [
+                0.17175599680938353,
+                0.31808580937816383
+              ],
+              "continuum_chi": [
+                0.1700823755823469,
+                0.3190445630655735
+              ],
+              "continuum_chi_modulus": 0.3615486795791643,
+              "absolute_error": 0.0019287863139055108,
+              "relative_error": 0.005334790092859918,
+              "continuum_renewal_denominator": [
+                0.954255592728764,
+                -0.31814902998640987
+              ],
+              "continuum_renewal_denominator_modulus": 1.0058939017289141,
+              "distance_z_from_mass_eigenvalue": 0.009618712919620733,
+              "linear_resolvent_residual": 2.0676495846139258e-18,
+              "probability_tangent_total_mass": 2.6526501974340897e-13,
+              "prescribed_physical_boundary_amplitude": 1.0
+            },
+            {
+              "frequency": 3.35,
+              "discrete_chi": [
+                0.3528946020772916,
+                0.2724291342540027
+              ],
+              "continuum_chi": [
+                0.35082460088714884,
+                0.27334860722451254
+              ],
+              "continuum_chi_modulus": 0.4447441530354369,
+              "absolute_error": 0.0022650243863346514,
+              "relative_error": 0.005092870520895135,
+              "continuum_renewal_denominator": [
+                1.084890426224699,
+                0.12355572959016216
+              ],
+              "continuum_renewal_denominator_modulus": 1.0919035008775118,
+              "distance_z_from_mass_eigenvalue": 0.0188434712025276,
+              "linear_resolvent_residual": 1.735570302229821e-18,
+              "probability_tangent_total_mass": 7.049752293584612e-15,
+              "prescribed_physical_boundary_amplitude": 1.0
+            },
+            {
+              "frequency": 6.0,
+              "discrete_chi": [
+                0.49613653783994455,
+                0.43317933662464475
+              ],
+              "continuum_chi": [
+                0.4928154898890457,
+                0.43604189068297333
+              ],
+              "continuum_chi_modulus": 0.6580270796137209,
+              "absolute_error": 0.0043844697774101165,
+              "relative_error": 0.0066630537150293495,
+              "continuum_renewal_denominator": [
+                0.9891889514537983,
+                0.06163097475629909
+              ],
+              "continuum_renewal_denominator_modulus": 0.9911070369680948,
+              "distance_z_from_mass_eigenvalue": 0.033748398216166195,
+              "linear_resolvent_residual": 1.3585014283360144e-18,
+              "probability_tangent_total_mass": 4.019755079581642e-14,
+              "prescribed_physical_boundary_amplitude": 1.0
+            }
+          ]
+        }
+      ],
+      "refinement_orders": {
+        "0.3": [
+          1.0076537831667662,
+          0.9467066996791569,
+          0.9978706087260579
+        ],
+        "1.71": [
+          0.9761179041172919,
+          0.9866029881653948,
+          0.9959517671635746
+        ],
+        "3.35": [
+          1.0519272609701222,
+          1.0208148551555891,
+          1.0107205053085382
+        ],
+        "6.0": [
+          1.0468703447207328,
+          1.025603077742081,
+          1.0135566299294525
+        ]
+      }
+    },
+    {
+      "boundary": 0.5,
+      "rows": [
+        {
+          "boundary": 0.5,
+          "grid": {
+            "cells": 32,
+            "delay_steps": 39,
+            "dt": 0.045,
+            "upper": 1.0,
+            "reset": 0.9,
+            "lower_guard": -2.0,
+            "upper_guard": 0.8,
+            "source_width_cells": 1.5
+          },
+          "activity_and_age_dimension": 71,
+          "stationary_rate": 0.5334027972749433,
+          "exact_stationary_rate": 0.5333333333333333,
+          "stationary_rate_absolute_error": 6.946394161000402e-05,
+          "mass_column_error": 3.1086244689504383e-15,
+          "forcing_total_mass_error": 1.942890293094024e-16,
+          "input_physical_boundary_calibration": {
+            "old_input_next_boundary": 0.0,
+            "new_input_next_boundary": 1.0
+          },
+          "responses": [
+            {
+              "frequency": 0.3,
+              "discrete_chi": [
+                0.13966569607654544,
+                0.049142477448206864
+              ],
+              "continuum_chi": [
+                0.13935300904403647,
+                0.03663316764031176
+              ],
+              "continuum_chi_modulus": 0.14408764728799792,
+              "absolute_error": 0.012513217214217926,
+              "relative_error": 0.08684448285290478,
+              "continuum_renewal_denominator": [
+                0.15446612619189504,
+                0.5330453380237642
+              ],
+              "continuum_renewal_denominator_modulus": 0.5549748791878777,
+              "distance_z_from_mass_eigenvalue": 0.013499897484608543,
+              "linear_resolvent_residual": 1.3884562417838567e-17,
+              "probability_tangent_total_mass": 5.6037252353676096e-14,
+              "prescribed_physical_boundary_amplitude": 1.0
+            },
+            {
+              "frequency": 1.71,
+              "discrete_chi": [
+                0.044867211877572366,
+                0.3034648097502197
+              ],
+              "continuum_chi": [
+                0.024784675116852,
+                0.22526887515306201
+              ],
+              "continuum_chi_modulus": 0.22662821146841747,
+              "absolute_error": 0.08073358947964998,
+              "relative_error": 0.3562380383119287,
+              "continuum_renewal_denominator": [
+                1.9831759411247742,
+                -0.06197462829804356
+              ],
+              "continuum_renewal_denominator_modulus": 1.9841440643281967,
+              "distance_z_from_mass_eigenvalue": 0.07693101622902197,
+              "linear_resolvent_residual": 1.3985787785349405e-17,
+              "probability_tangent_total_mass": 1.1008585247776955e-14,
+              "prescribed_physical_boundary_amplitude": 1.0
+            },
+            {
+              "frequency": 3.35,
+              "discrete_chi": [
+                1.3730720501698832,
+                10.093775278975928
+              ],
+              "continuum_chi": [
+                0.35846355222664605,
+                15.281981283825788
+              ],
+              "continuum_chi_modulus": 15.286184876465306,
+              "absolute_error": 5.286483893180682,
+              "relative_error": 0.34583409371947227,
+              "continuum_renewal_denominator": [
+                0.0538678725451297,
+                -0.013393792425908142
+              ],
+              "continuum_renewal_denominator_modulus": 0.05550802976224839,
+              "distance_z_from_mass_eigenvalue": 0.15060729560455016,
+              "linear_resolvent_residual": 1.7554167342883506e-16,
+              "probability_tangent_total_mass": 2.79421460407541e-14,
+              "prescribed_physical_boundary_amplitude": 1.0
+            },
+            {
+              "frequency": 6.0,
+              "discrete_chi": [
+                -0.025561236867580384,
+                1.3709015448506507
+              ],
+              "continuum_chi": [
+                -0.3955717582960995,
+                1.0974701885805378
+              ],
+              "continuum_chi_modulus": 1.1665838293000932,
+              "absolute_error": 0.4600787895127508,
+              "relative_error": 0.3943812505859788,
+              "continuum_renewal_denominator": [
+                0.8368146308260803,
+                -0.8366702853842819
+              ],
+              "continuum_renewal_denominator_modulus": 1.1833325368676402,
+              "distance_z_from_mass_eigenvalue": 0.2691806220146966,
+              "linear_resolvent_residual": 2.1103821920200808e-17,
+              "probability_tangent_total_mass": 3.877941641870503e-15,
+              "prescribed_physical_boundary_amplitude": 1.0
+            }
+          ]
+        },
+        {
+          "boundary": 0.5,
+          "grid": {
+            "cells": 64,
+            "delay_steps": 78,
+            "dt": 0.0225,
+            "upper": 1.0,
+            "reset": 0.9,
+            "lower_guard": -2.0,
+            "upper_guard": 0.8,
+            "source_width_cells": 1.5
+          },
+          "activity_and_age_dimension": 142,
+          "stationary_rate": 0.5333506950096031,
+          "exact_stationary_rate": 0.5333333333333333,
+          "stationary_rate_absolute_error": 1.7361676269755932e-05,
+          "mass_column_error": 5.551115123125783e-15,
+          "forcing_total_mass_error": 3.7470027081099033e-16,
+          "input_physical_boundary_calibration": {
+            "old_input_next_boundary": 0.0,
+            "new_input_next_boundary": 1.0
+          },
+          "responses": [
+            {
+              "frequency": 0.3,
+              "discrete_chi": [
+                0.1395484121566597,
+                0.04290366936704769
+              ],
+              "continuum_chi": [
+                0.13935300904403647,
+                0.03663316764031176
+              ],
+              "continuum_chi_modulus": 0.14408764728799792,
+              "absolute_error": 0.006273545590925524,
+              "relative_error": 0.0435397878236304,
+              "continuum_renewal_denominator": [
+                0.15446612619189504,
+                0.5330453380237642
+              ],
+              "continuum_renewal_denominator_modulus": 0.5549748791878777,
+              "distance_z_from_mass_eigenvalue": 0.006749987185554173,
+              "linear_resolvent_residual": 6.939105658912966e-18,
+              "probability_tangent_total_mass": 1.6956902063391022e-13,
+              "prescribed_physical_boundary_amplitude": 1.0
+            },
+            {
+              "frequency": 1.71,
+              "discrete_chi": [
+                0.034105104407623266,
+                0.2647104335503943
+              ],
+              "continuum_chi": [
+                0.024784675116852,
+                0.22526887515306201
+              ],
+              "continuum_chi_modulus": 0.22662821146841747,
+              "absolute_error": 0.040527853767186345,
+              "relative_error": 0.17882969425822892,
+              "continuum_renewal_denominator": [
+                1.9831759411247742,
+                -0.06197462829804356
+              ],
+              "continuum_renewal_denominator_modulus": 1.9841440643281967,
+              "distance_z_from_mass_eigenvalue": 0.03847262689689491,
+              "linear_resolvent_residual": 6.952433221959954e-18,
+              "probability_tangent_total_mass": 3.125180523473757e-14,
+              "prescribed_physical_boundary_amplitude": 1.0
+            },
+            {
+              "frequency": 3.35,
+              "discrete_chi": [
+                1.019682852261744,
+                12.175751501934839
+              ],
+              "continuum_chi": [
+                0.35846355222664605,
+                15.281981283825788
+              ],
+              "continuum_chi_modulus": 15.286184876465306,
+              "absolute_error": 3.1758265728224515,
+              "relative_error": 0.20775795913027137,
+              "continuum_renewal_denominator": [
+                0.0538678725451297,
+                -0.013393792425908142
+              ],
+              "continuum_renewal_denominator_modulus": 0.05550802976224839,
+              "distance_z_from_mass_eigenvalue": 0.075357158149697,
+              "linear_resolvent_residual": 1.2412670766236366e-16,
+              "probability_tangent_total_mass": 7.582580570809699e-14,
+              "prescribed_physical_boundary_amplitude": 1.0
+            },
+            {
+              "frequency": 6.0,
+              "discrete_chi": [
+                -0.21594222363211646,
+                1.2518132010405667
+              ],
+              "continuum_chi": [
+                -0.3955717582960995,
+                1.0974701885805378
+              ],
+              "continuum_chi_modulus": 1.1665838293000932,
+              "absolute_error": 0.23683018223789745,
+              "relative_error": 0.20301171359454445,
+              "continuum_renewal_denominator": [
+                0.8368146308260803,
+                -0.8366702853842819
+              ],
+              "continuum_renewal_denominator_modulus": 1.1833325368676402,
+              "distance_z_from_mass_eigenvalue": 0.13489750772680745,
+              "linear_resolvent_residual": 1.0842021724855044e-17,
+              "probability_tangent_total_mass": 1.0367552758305676e-14,
+              "prescribed_physical_boundary_amplitude": 1.0
+            }
+          ]
+        },
+        {
+          "boundary": 0.5,
+          "grid": {
+            "cells": 128,
+            "delay_steps": 156,
+            "dt": 0.01125,
+            "upper": 1.0,
+            "reset": 0.9,
+            "lower_guard": -2.0,
+            "upper_guard": 0.8,
+            "source_width_cells": 1.5
+          },
+          "activity_and_age_dimension": 284,
+          "stationary_rate": 0.5333376736464348,
+          "exact_stationary_rate": 0.5333333333333333,
+          "stationary_rate_absolute_error": 4.340313101480753e-06,
+          "mass_column_error": 4.218847493575595e-15,
+          "forcing_total_mass_error": 2.7755575615628914e-17,
+          "input_physical_boundary_calibration": {
+            "old_input_next_boundary": 0.0,
+            "new_input_next_boundary": 1.0
+          },
+          "responses": [
+            {
+              "frequency": 0.3,
+              "discrete_chi": [
+                0.1394603825450722,
+                0.03977257772461869
+              ],
+              "continuum_chi": [
+                0.13935300904403647,
+                0.03663316764031176
+              ],
+              "continuum_chi_modulus": 0.14408764728799792,
+              "absolute_error": 0.003141245731580496,
+              "relative_error": 0.021800937073404157,
+              "continuum_renewal_denominator": [
+                0.15446612619189504,
+                0.5330453380237642
+              ],
+              "continuum_renewal_denominator_modulus": 0.5549748791878777,
+              "distance_z_from_mass_eigenvalue": 0.0033749983981935876,
+              "linear_resolvent_residual": 3.469552829456483e-18,
+              "probability_tangent_total_mass": 1.4068003155469795e-13,
+              "prescribed_physical_boundary_amplitude": 1.0
+            },
+            {
+              "frequency": 1.71,
+              "discrete_chi": [
+                0.029261564228916903,
+                0.24507278747627362
+              ],
+              "continuum_chi": [
+                0.024784675116852,
+                0.22526887515306201
+              ],
+              "continuum_chi_modulus": 0.22662821146841747,
+              "absolute_error": 0.020303632173263426,
+              "relative_error": 0.08959004724834492,
+              "continuum_renewal_denominator": [
+                1.9831759411247742,
+                -0.06197462829804356
+              ],
+              "continuum_renewal_denominator_modulus": 1.9841440643281967,
+              "distance_z_from_mass_eigenvalue": 0.019237203357995076,
+              "linear_resolvent_residual": 1.3888371683765852e-17,
+              "probability_tangent_total_mass": 2.917907111788551e-14,
+              "prescribed_physical_boundary_amplitude": 1.0
+            },
+            {
+              "frequency": 3.35,
+              "discrete_chi": [
+                0.7451041718967515,
+                13.558825895607892
+              ],
+              "continuum_chi": [
+                0.35846355222664605,
+                15.281981283825788
+              ],
+              "continuum_chi_modulus": 15.286184876465306,
+              "absolute_error": 1.7659998473168814,
+              "relative_error": 0.11552914357563636,
+              "continuum_renewal_denominator": [
+                0.0538678725451297,
+                -0.013393792425908142
+              ],
+              "continuum_renewal_denominator_modulus": 0.05550802976224839,
+              "distance_z_from_mass_eigenvalue": 0.03768526964991982,
+              "linear_resolvent_residual": 8.391472671209643e-17,
+              "probability_tangent_total_mass": 9.485608367800616e-14,
+              "prescribed_physical_boundary_amplitude": 1.0
+            },
+            {
+              "frequency": 6.0,
+              "discrete_chi": [
+                -0.3075646929989504,
+                1.1791191565866779
+              ],
+              "continuum_chi": [
+                -0.3955717582960995,
+                1.0974701885805378
+              ],
+              "continuum_chi_modulus": 1.1665838293000932,
+              "absolute_error": 0.12004914626387123,
+              "relative_error": 0.1029065749487512,
+              "continuum_renewal_denominator": [
+                0.8368146308260803,
+                -0.8366702853842819
+              ],
+              "continuum_renewal_denominator_modulus": 1.1833325368676402,
+              "distance_z_from_mass_eigenvalue": 0.06748718627667835,
+              "linear_resolvent_residual": 6.952433221959954e-18,
+              "probability_tangent_total_mass": 1.0502029104473703e-14,
+              "prescribed_physical_boundary_amplitude": 1.0
+            }
+          ]
+        },
+        {
+          "boundary": 0.5,
+          "grid": {
+            "cells": 256,
+            "delay_steps": 312,
+            "dt": 0.005625,
+            "upper": 1.0,
+            "reset": 0.9,
+            "lower_guard": -2.0,
+            "upper_guard": 0.8,
+            "source_width_cells": 1.5
+          },
+          "activity_and_age_dimension": 568,
+          "stationary_rate": 0.5333344184049962,
+          "exact_stationary_rate": 0.5333333333333333,
+          "stationary_rate_absolute_error": 1.085071662854098e-06,
+          "mass_column_error": 6.439293542825908e-15,
+          "forcing_total_mass_error": 2.3245294578089215e-16,
+          "input_physical_boundary_calibration": {
+            "old_input_next_boundary": 0.0,
+            "new_input_next_boundary": 1.0
+          },
+          "responses": [
+            {
+              "frequency": 0.3,
+              "discrete_chi": [
+                0.13940910857939537,
+                0.03820393877545402
+              ],
+              "continuum_chi": [
+                0.13935300904403647,
+                0.03663316764031176
+              ],
+              "continuum_chi_modulus": 0.14408764728799792,
+              "absolute_error": 0.0015717726034206027,
+              "relative_error": 0.010908447969026744,
+              "continuum_renewal_denominator": [
+                0.15446612619189504,
+                0.5330453380237642
+              ],
+              "continuum_renewal_denominator_modulus": 0.5549748791878777,
+              "distance_z_from_mass_eigenvalue": 0.0016874997997741769,
+              "linear_resolvent_residual": 1.1926278227943393e-18,
+              "probability_tangent_total_mass": 2.734879295974911e-14,
+              "prescribed_physical_boundary_amplitude": 1.0
+            },
+            {
+              "frequency": 1.71,
+              "discrete_chi": [
+                0.02697690412792708,
+                0.2351912657290005
+              ],
+              "continuum_chi": [
+                0.024784675116852,
+                0.22526887515306201
+              ],
+              "continuum_chi_modulus": 0.22662821146841747,
+              "absolute_error": 0.01016167814775061,
+              "relative_error": 0.044838540100144264,
+              "continuum_renewal_denominator": [
+                1.9831759411247742,
+                -0.06197462829804356
+              ],
+              "continuum_renewal_denominator_modulus": 1.9841440643281967,
+              "distance_z_from_mass_eigenvalue": 0.009618712919620733,
+              "linear_resolvent_residual": 1.735570302229821e-18,
+              "probability_tangent_total_mass": 8.542499874922956e-15,
+              "prescribed_physical_boundary_amplitude": 1.0
+            },
+            {
+              "frequency": 3.35,
+              "discrete_chi": [
+                0.5691462263230358,
+                14.37054500790549
+              ],
+              "continuum_chi": [
+                0.35846355222664605,
+                15.281981283825788
+              ],
+              "continuum_chi_modulus": 15.286184876465306,
+              "absolute_error": 0.9354695474615236,
+              "relative_error": 0.06119705832563739,
+              "continuum_renewal_denominator": [
+                0.0538678725451297,
+                -0.013393792425908142
+              ],
+              "continuum_renewal_denominator_modulus": 0.05550802976224839,
+              "distance_z_from_mass_eigenvalue": 0.0188434712025276,
+              "linear_resolvent_residual": 4.177767360805209e-17,
+              "probability_tangent_total_mass": 2.6261409832479854e-14,
+              "prescribed_physical_boundary_amplitude": 1.0
+            },
+            {
+              "frequency": 6.0,
+              "discrete_chi": [
+                -0.3520820283564303,
+                1.1394173673169576
+              ],
+              "continuum_chi": [
+                -0.3955717582960995,
+                1.0974701885805378
+              ],
+              "continuum_chi_modulus": 1.1665838293000932,
+              "absolute_error": 0.060422863339720245,
+              "relative_error": 0.051794703322753675,
+              "continuum_renewal_denominator": [
+                0.8368146308260803,
+                -0.8366702853842819
+              ],
+              "continuum_renewal_denominator_modulus": 1.1833325368676402,
+              "distance_z_from_mass_eigenvalue": 0.033748398216166195,
+              "linear_resolvent_residual": 3.634908046050479e-18,
+              "probability_tangent_total_mass": 3.5052336117886365e-15,
+              "prescribed_physical_boundary_amplitude": 1.0
+            }
+          ]
+        }
+      ],
+      "refinement_orders": {
+        "0.3": [
+          0.9960998217491712,
+          0.997944229116439,
+          0.9989442952881618
+        ],
+        "1.71": [
+          0.9942552598626644,
+          0.9971759384036295,
+          0.9985991629384023
+        ],
+        "3.35": [
+          0.7351763555201898,
+          0.8466469129408444,
+          0.9167226232696254
+        ],
+        "6.0": [
+          0.9580279936601198,
+          0.9802278095920977,
+          0.9904586860652357
+        ]
+      }
+    }
+  ],
+  "gates": {
+    "mass_columns": true,
+    "zero_mass_shape_inputs": true,
+    "physical_boundary_calibration": true,
+    "nonzero_distance_from_mass_eigenvalue": true,
+    "linear_solve_residual": true,
+    "zero_mass_response": true,
+    "final_refinement_error_decreases_at_all_points": true
+  },
+  "all_gates_passed": true,
+  "verification_wall_seconds": 2.0088608480000403,
+  "source_sha256": {
+    "finite_volume.py": "d65f515fa9f2f994d2c2305212ffbe8d6b4df367afa23e0b766bcbee78846fb1",
+    "verify_renewal_response.py": "886313cc1b39ec812a8ac1bbf0677ac8dee5c83fe813455419036d3c8369bd5c",
+    "verify_branch_response.py": "a9e1757e55c033725f4dd1b80ae8efb2b3b99b0925a4415c52c7653cd854c394"
+  }
+}

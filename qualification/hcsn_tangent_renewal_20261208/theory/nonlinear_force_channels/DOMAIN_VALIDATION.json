@@ -1,0 +1,167 @@
+{
+  "scope": "Additional API validity checks prompted by independent review; original scientific protocol and cases unchanged.",
+  "initial_source_sha256": "7b12c4890328e0ecd0407373b85161a13b87c7514c8f8dbcd01878f80ca74f5a",
+  "current_source_sha256": "e28910eef26a7a0079afee32371f67df1483c8643174259d1228ac35b5e46cff",
+  "cases": [
+    {
+      "case": "diffusion_nan",
+      "rejected": true
+    },
+    {
+      "case": "diffusion_positive_infinity",
+      "rejected": true
+    },
+    {
+      "case": "diffusion_negative_infinity",
+      "rejected": true
+    },
+    {
+      "case": "kappa_nan",
+      "rejected": true
+    },
+    {
+      "case": "kappa_positive_infinity",
+      "rejected": true
+    },
+    {
+      "case": "kappa_negative_infinity",
+      "rejected": true
+    },
+    {
+      "case": "discount_nan",
+      "rejected": true
+    },
+    {
+      "case": "discount_positive_infinity",
+      "rejected": true
+    },
+    {
+      "case": "discount_negative_infinity",
+      "rejected": true
+    },
+    {
+      "case": "anchor_nan",
+      "rejected": true
+    },
+    {
+      "case": "anchor_positive_infinity",
+      "rejected": true
+    },
+    {
+      "case": "anchor_negative_infinity",
+      "rejected": true
+    },
+    {
+      "case": "reset_nan",
+      "rejected": true
+    },
+    {
+      "case": "reset_positive_infinity",
+      "rejected": true
+    },
+    {
+      "case": "reset_negative_infinity",
+      "rejected": true
+    },
+    {
+      "case": "refractory_nan",
+      "rejected": true
+    },
+    {
+      "case": "refractory_positive_infinity",
+      "rejected": true
+    },
+    {
+      "case": "refractory_negative_infinity",
+      "rejected": true
+    },
+    {
+      "case": "lower_reflection_nan",
+      "rejected": true
+    },
+    {
+      "case": "lower_reflection_positive_infinity",
+      "rejected": true
+    },
+    {
+      "case": "lower_reflection_negative_infinity",
+      "rejected": true
+    },
+    {
+      "case": "boundary_below_reflector",
+      "rejected": true
+    },
+    {
+      "case": "boundary_on_reflector",
+      "rejected": true
+    },
+    {
+      "case": "boundary_on_reset",
+      "rejected": true
+    },
+    {
+      "case": "nonfinite_boundary",
+      "rejected": true
+    },
+    {
+      "case": "coordinate_below_boundary",
+      "rejected": true
+    },
+    {
+      "case": "nonfinite_coordinate",
+      "rejected": true
+    },
+    {
+      "case": "unreachable_cost_boundary",
+      "rejected": true
+    },
+    {
+      "case": "unreachable_cost_derivative_boundary",
+      "rejected": true
+    },
+    {
+      "case": "zero_compiler_cost",
+      "rejected": true
+    },
+    {
+      "case": "nonfinite_compiler_cost",
+      "rejected": true
+    },
+    {
+      "case": "nonfinite_compiler_bracket",
+      "rejected": true
+    },
+    {
+      "case": "force_outside_certified_boundary",
+      "rejected": true
+    },
+    {
+      "case": "force_below_boundary",
+      "rejected": true
+    },
+    {
+      "case": "risk_force_outside_risk_range",
+      "rejected": true
+    },
+    {
+      "case": "extreme_force_boundary_rejected_before_sinh",
+      "rejected": true
+    }
+  ],
+  "all_rejected_as_required": true,
+  "arithmetic_domain_cases": [
+    {
+      "case": "risk_at_large_boundary",
+      "explicit_arithmetic_rejection": true
+    },
+    {
+      "case": "cost_at_large_boundary",
+      "explicit_arithmetic_rejection": true
+    },
+    {
+      "case": "cost_derivative_at_large_boundary",
+      "explicit_arithmetic_rejection": true
+    }
+  ],
+  "valid_physical_example_passed": true
+}

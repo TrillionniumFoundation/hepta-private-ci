@@ -1,0 +1,62 @@
+{
+  "scope": "Independent cloud CPU reproduction of frozen mathematical checks, a synthetic 30-update BP demonstration, and an exploratory full-trajectory compiler; not real encoder quality.",
+  "source_archive_sha256": "ee7b3fb29b0cff488a6833041c27294ae17b07393e4dc277e5d85d1a9e95768b",
+  "python_version": "3.13.18",
+  "python_implementation": "CPython",
+  "machine_architecture": "x86_64",
+  "records": [
+    {
+      "script": "population_operator/verify_population.py",
+      "output": "population_operator/VALIDATION_REPLAY.json",
+      "returncode": 0,
+      "wall_seconds": 7.566107963999912,
+      "output_sha256": "14a6fc742c8c3dccad4d4fb832ec54a372fc263cf905c2c668fb10fe4a475124",
+      "result_gate": true
+    },
+    {
+      "script": "population_operator/train_demonstration.py",
+      "output": "population_operator/TRAINING_REPLAY.json",
+      "returncode": 0,
+      "wall_seconds": 2.903487748000316,
+      "output_sha256": "aeffb36e8337a36a036cb321549de486e492646b6f9216e55b8764de95267643",
+      "result_gate": true
+    },
+    {
+      "script": "population_operator/verify_renewal_response.py",
+      "output": "population_operator/RENEWAL_RESPONSE_REPLAY.json",
+      "returncode": 0,
+      "wall_seconds": 0.7377165270004298,
+      "output_sha256": "806b8b45410907c4340bbf26f1dd41ef3d69af6803b29d3f5f8ae8ce03f8225c",
+      "result_gate": true
+    },
+    {
+      "script": "population_operator/verify_branch_response.py",
+      "output": "population_operator/BRANCH_RESPONSE_REPLAY.json",
+      "returncode": 0,
+      "wall_seconds": 2.4417601270001796,
+      "output_sha256": "18bc6c493085db8e9bfdcd43812de384b441ab895a4d0c01a402a2379aa18848",
+      "result_gate": true
+    },
+    {
+      "script": "population_operator/verify_refined_response.py",
+      "output": "population_operator/REFINED_RESPONSE_REPLAY.json",
+      "returncode": 0,
+      "wall_seconds": 0.7771031880001829,
+      "output_sha256": "701272c95fc7424bd92c399d00e1628286b880a2de204b6527fdd436a36c46dc",
+      "result_gate": true
+    },
+    {
+      "script": "operator_programming/verify_programming.py",
+      "output": "operator_programming/PROGRAMMING_REPLAY.json",
+      "returncode": 0,
+      "wall_seconds": 0.7727591389998452,
+      "output_sha256": "9a2cab92209cf04c23cb3fecc597644c68d84f5348b16128fd88df6f6c0c439f",
+      "result_gate": true
+    }
+  ],
+  "dependencies": {
+    "numpy": "2.4.6",
+    "scipy": "1.16.3"
+  },
+  "all_replays_passed": true
+}

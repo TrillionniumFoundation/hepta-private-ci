@@ -1,0 +1,331 @@
+{
+  "scope": "Validation of a first-order positive conservative numerical approximation; not full nonlinear PDE well-posedness, exact transient resolvent, or downstream learning quality.",
+  "invariants": {
+    "units": 3,
+    "steps": 300,
+    "grid": {
+      "cells": 32,
+      "delay_steps": 37,
+      "dt": 0.01,
+      "upper": 1.0,
+      "reset": 0.6,
+      "lower_guard": -0.5,
+      "upper_guard": 0.3,
+      "source_width_cells": 1.5
+    },
+    "maximum_step_mass_error": 6.661338147750939e-16,
+    "maximum_total_mass_error": 6.328271240363392e-15,
+    "minimum_activity_mass": 0.0003235197710238771,
+    "minimum_refractory_mass": 0.002186704988888549,
+    "minimum_reset_gap": 0.3999713897081577,
+    "minimum_guard_gap": 0.09997138970815772,
+    "minimum_boundary_velocity": -0.07596419640237828,
+    "maximum_boundary_velocity": 0.061344176425887076,
+    "jacobian_integral_error": 2.220446049250313e-16,
+    "mass_renormalization": false,
+    "negative_mass_clipping": false
+  },
+  "deterministic_delay": {
+    "delay": 0.14,
+    "time_step": 0.02,
+    "delay_steps": 7,
+    "steps_observed": 30,
+    "maximum_shifted_history_error": 0.0,
+    "refractory_initial_history": "zero",
+    "semantics": "Integrated event mass from step n is reinjected in step n+M; within-step timing is first-order."
+  },
+  "stationary_PDE": {
+    "reference": "Independent exact reflected/absorbed diffusion mean and piecewise-linear density",
+    "source_regularization": "Gaussian width=1.5 reference cells, vanishing under refinement",
+    "rows": [
+      {
+        "cells": 16,
+        "rate": 1.0056125215203342,
+        "exact_rate": 1.0,
+        "rate_error": 0.005612521520334202,
+        "mean_error": 0.005581196932441634,
+        "active_density_L1_error": 0.005926364225244686,
+        "fixed_step_state_error": 6.938893903907228e-18,
+        "mass_error": 0.0
+      },
+      {
+        "cells": 32,
+        "rate": 1.001397038278846,
+        "exact_rate": 1.0,
+        "rate_error": 0.0013970382788459634,
+        "mean_error": 0.001395089285711415,
+        "active_density_L1_error": 0.0017976764959215636,
+        "fixed_step_state_error": 2.688821387764051e-17,
+        "mass_error": 2.220446049250313e-16
+      },
+      {
+        "cells": 64,
+        "rate": 1.0003488940060028,
+        "exact_rate": 1.0,
+        "rate_error": 0.00034889400600279785,
+        "mean_error": 0.00034877232143049053,
+        "active_density_L1_error": 0.0004962073963660104,
+        "fixed_step_state_error": 1.9081958235744878e-17,
+        "mass_error": 0.0
+      },
+      {
+        "cells": 128,
+        "rate": 1.000087200683629,
+        "exact_rate": 1.0,
+        "rate_error": 8.720068362899625e-05,
+        "mean_error": 8.719308033289241e-05,
+        "active_density_L1_error": 0.00013103821912638993,
+        "fixed_step_state_error": 1.7780915628762273e-16,
+        "mass_error": 0.0
+      },
+      {
+        "cells": 256,
+        "rate": 1.0000217987451396,
+        "exact_rate": 1.0,
+        "rate_error": 2.179874513963398e-05,
+        "mean_error": 2.179826996473455e-05,
+        "active_density_L1_error": 3.37436558964633e-05,
+        "fixed_step_state_error": 1.0104764247564901e-15,
+        "mass_error": 0.0
+      }
+    ],
+    "rate_orders": [
+      2.006277520522338,
+      2.0015108337655367,
+      2.0003774617667065,
+      2.000094357752668
+    ],
+    "density_L1_orders": [
+      1.7210138733936275,
+      1.857118276431502,
+      1.9209555846157371,
+      1.9572994618544206
+    ]
+  },
+  "killed_heat_PDE": {
+    "reference": "Exact killed heat eigenmode sin(pi*x/2), before the first deterministic reinjection",
+    "duration": 0.2,
+    "diffusion": 0.4,
+    "spatial": [
+      {
+        "cells": 16,
+        "activity_L1_error": 0.00013011185808922167
+      },
+      {
+        "cells": 32,
+        "activity_L1_error": 3.253386961245318e-05
+      },
+      {
+        "cells": 64,
+        "activity_L1_error": 8.133836475944295e-06
+      },
+      {
+        "cells": 128,
+        "activity_L1_error": 2.0334820234391474e-06
+      }
+    ],
+    "spatial_orders": [
+      1.9997381185326586,
+      1.9999345362271388,
+      1.999983749879968
+    ],
+    "temporal": [
+      {
+        "dt": 0.02,
+        "activity_L1_error_to_PDE": 0.0015804816697668153,
+        "time_error_to_exact_semidiscrete": 0.0015799732984428732,
+        "total_mass_error": 6.072919944699606e-14
+      },
+      {
+        "dt": 0.01,
+        "activity_L1_error_to_PDE": 0.0007952666196498379,
+        "time_error_to_exact_semidiscrete": 0.0007947582483258961,
+        "total_mass_error": 1.1324274851176597e-14
+      },
+      {
+        "dt": 0.005,
+        "activity_L1_error_to_PDE": 0.00039909279636667636,
+        "time_error_to_exact_semidiscrete": 0.0003985844250427344,
+        "total_mass_error": 2.743361093848762e-13
+      },
+      {
+        "dt": 0.0025,
+        "activity_L1_error_to_PDE": 0.00020010347972283378,
+        "time_error_to_exact_semidiscrete": 0.0001995951083988918,
+        "total_mass_error": 2.5912605394751154e-13
+      }
+    ],
+    "temporal_orders": [
+      0.9913121876222449,
+      0.9956307473304002,
+      0.9978089729029574
+    ],
+    "scope": "Space error isolated using independent sparse exponential; time error uses actual full activity+age forward steps."
+  },
+  "moving_boundary_manufactured_PDE": {
+    "reference": "Manufactured physical PDE p=(L-b(t))^2-(L-y)^2, b=b_initial+speed*t",
+    "bulk_source": "2*D-2*speed*(L-b); included only in this independent verification problem",
+    "ALE_jacobian": "r=(L-b)*p and cell masses integrate r dx",
+    "rows": [
+      {
+        "boundary_speed": -0.15,
+        "rows": [
+          {
+            "cells": 16,
+            "dt": 0.00625,
+            "L1_activity_error": 0.000329996763986973,
+            "maximum_mass_source_balance_error": 5.828670879282072e-16,
+            "minimum_activity_mass": 0.003279347737630208
+          },
+          {
+            "cells": 32,
+            "dt": 0.003125,
+            "L1_activity_error": 9.413952014905992e-05,
+            "maximum_mass_source_balance_error": 3.885780586188048e-16,
+            "minimum_activity_mass": 0.000828558603922526
+          },
+          {
+            "cells": 64,
+            "dt": 0.0015625,
+            "L1_activity_error": 3.5902755620837855e-05,
+            "maximum_mass_source_balance_error": 6.661338147750939e-16,
+            "minimum_activity_mass": 0.00020822985967000322
+          },
+          {
+            "cells": 128,
+            "dt": 0.00078125,
+            "L1_activity_error": 1.76569194036532e-05,
+            "maximum_mass_source_balance_error": 5.828670879282072e-16,
+            "minimum_activity_mass": 5.2193741003672274e-05
+          }
+        ],
+        "orders": [
+          1.8095794727820216,
+          1.3907059207635457,
+          1.0238609200725335
+        ]
+      },
+      {
+        "boundary_speed": 0.15,
+        "rows": [
+          {
+            "cells": 16,
+            "dt": 0.00625,
+            "L1_activity_error": 0.0005443809784701687,
+            "maximum_mass_source_balance_error": 3.0531133177191805e-16,
+            "minimum_activity_mass": 0.0030396770575267912
+          },
+          {
+            "cells": 32,
+            "dt": 0.003125,
+            "L1_activity_error": 0.00018174259570868186,
+            "maximum_mass_source_balance_error": 6.245004513516506e-16,
+            "minimum_activity_mass": 0.0007604017785486336
+          },
+          {
+            "cells": 64,
+            "dt": 0.0015625,
+            "L1_activity_error": 6.813305986015593e-05,
+            "maximum_mass_source_balance_error": 7.494005416219807e-16,
+            "minimum_activity_mass": 0.00019011862244251566
+          },
+          {
+            "cells": 128,
+            "dt": 0.00078125,
+            "L1_activity_error": 2.837161800289581e-05,
+            "maximum_mass_source_balance_error": 5.828670879282072e-16,
+            "minimum_activity_mass": 4.7529350160934704e-05
+          }
+        ],
+        "orders": [
+          1.5827200685143836,
+          1.415469684306683,
+          1.2639065714424174
+        ]
+      }
+    ]
+  },
+  "derivatives": {
+    "seed": 739,
+    "grid": {
+      "cells": 32,
+      "delay_steps": 10,
+      "dt": 0.01,
+      "upper": 1.0,
+      "reset": 0.6,
+      "lower_guard": -0.5,
+      "upper_guard": 0.3,
+      "source_width_cells": 1.5
+    },
+    "one_step_duality_error": 2.6020852139652106e-18,
+    "one_step_finite_differences": [
+      {
+        "epsilon": 0.001,
+        "state_max_error": 1.1775363045751774e-09,
+        "event_max_error": 3.042984646813712e-11
+      },
+      {
+        "epsilon": 0.0001,
+        "state_max_error": 1.1469061811375525e-11,
+        "event_max_error": 3.3933305384342694e-13
+      },
+      {
+        "epsilon": 1e-05,
+        "state_max_error": 7.404743485039944e-12,
+        "event_max_error": 2.4392326266470254e-13
+      },
+      {
+        "epsilon": 1e-06,
+        "state_max_error": 6.291588083850996e-11,
+        "event_max_error": 1.2072613416770628e-11
+      }
+    ],
+    "trajectory_steps": 35,
+    "delay_cycles_crossed": 3.5,
+    "trajectory_duality_error": 5.204170427930421e-18,
+    "trajectory_objective_fd_error": 1.3256940684103213e-11,
+    "trajectory_final_state_fd_max_error": 1.4746302269552647e-11,
+    "mass_weighted_readout_fd_error": 2.828759448902929e-11,
+    "parameters_differentiated": [
+      "diffusion",
+      "controller_time",
+      "baseline",
+      "flux_weights",
+      "boundary_weights",
+      "initial_density",
+      "initial_age",
+      "initial_boundary_coordinate",
+      "forcing_time_series"
+    ],
+    "not_differentiated": [
+      "integer_grid_sizes",
+      "time_step",
+      "deterministic_delay_bin_count"
+    ],
+    "implicit_solver_or_backprop_stop_gradient": false
+  },
+  "boundary_DAG": {
+    "topology": "Two populations, diagonal self-flux W, source-0 to receiver-1 boundary DAG B",
+    "steps": 70,
+    "final_boundaries": [
+      -0.13684203125946864,
+      0.030742780332270958
+    ],
+    "final_without_boundary_edge": [
+      -0.13684203125946864,
+      0.034695696696643075
+    ],
+    "receiver_boundary_difference": -0.003952916364372117,
+    "source_boundary_difference": 0.0,
+    "maximum_mass_error": 1.5543122344752192e-15,
+    "minimum_activity_mass": 0.00035648142022598136,
+    "minimum_refractory_mass": 0.0033751203618839773,
+    "message_is_complete_markov_state": false,
+    "full_state": "Activity density masses, refractory age masses, boundary coordinate"
+  },
+  "verification_wall_seconds": 7.072167217000242,
+  "source_sha256": {
+    "finite_volume.py": "d65f515fa9f2f994d2c2305212ffbe8d6b4df367afa23e0b766bcbee78846fb1",
+    "verify_population.py": "988d1e3e9fd0e212934aaa708af7230d892667b0acbe45c84389036adc45f93a"
+  }
+}
