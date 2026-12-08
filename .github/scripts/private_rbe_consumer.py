@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import platform
 import re
+import stat
 import subprocess
 import sys
 import tempfile
@@ -26,6 +27,7 @@ TARGETS = (
 )
 TRIPLE = "aarch64-unknown-linux-gnu"
 MAX_OBJECT = 64 * 1024 * 1024
+MAX_DISPATCH_EVENT = 1024 * 1024
 
 
 def unique_object(pairs):
@@ -310,12 +312,72 @@ def audit(output, environment):
         raise ValueError("credential material detected; artifact upload is fenced")
 
 
+def dispatch_source_sha(environment):
+    """Read the main dispatch input once from a bounded, stable regular file."""
+    try:
+        path = Path(environment["GITHUB_EVENT_PATH"])
+        if (
+            not path.is_absolute()
+            or os.name != "posix"
+            or not all(
+                hasattr(os, name) for name in ("O_NOFOLLOW", "O_NONBLOCK", "O_CLOEXEC")
+            )
+        ):
+            raise ValueError("event descriptor checks unavailable")
+        before = path.lstat()
+        if not stat.S_ISREG(before.st_mode) or before.st_size > MAX_DISPATCH_EVENT:
+            raise ValueError("event is not a bounded regular file")
+
+        def identity(value):
+            return (
+                value.st_dev,
+                value.st_ino,
+                value.st_mode,
+                value.st_nlink,
+                value.st_size,
+                value.st_mtime_ns,
+                value.st_ctime_ns,
+            )
+
+        flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC
+        with os.fdopen(os.open(path, flags), "rb") as stream:
+            opened = os.fstat(stream.fileno())
+            if not stat.S_ISREG(opened.st_mode) or identity(before) != identity(opened):
+                raise ValueError("event changed before opening")
+            raw = stream.read(MAX_DISPATCH_EVENT + 1)
+            after = os.fstat(stream.fileno())
+        if (
+            len(raw) > MAX_DISPATCH_EVENT
+            or len(raw) != opened.st_size
+            or identity(opened) != identity(after)
+            or identity(after) != identity(path.lstat())
+        ):
+            raise ValueError("event changed while reading")
+        event = json.loads(raw, object_pairs_hook=unique_object)
+        source_sha = event["inputs"]["source_sha"]
+        if not isinstance(source_sha, str) or not re.fullmatch(
+            "[0-9a-f]{40}", source_sha
+        ):
+            raise ValueError("event source SHA is not canonical")
+        return source_sha
+    except (OSError, KeyError, TypeError, ValueError, RecursionError):
+        raise ValueError(
+            "main dispatch event is not a bounded exact-source request"
+        ) from None
+
+
 def context():
     environment = os.environ
+    ref = environment.get("GITHUB_REF")
+    event_name = environment.get("GITHUB_EVENT_NAME")
+    carrier = ref == "refs/heads/" + private_registry.CARRIER and event_name in {
+        "push",
+        "workflow_dispatch",
+    }
+    main_dispatch = ref == "refs/heads/main" and event_name == "workflow_dispatch"
     if (
         environment.get("GITHUB_REPOSITORY") != private_registry.REPOSITORY
-        or environment.get("GITHUB_REF") != "refs/heads/" + private_registry.CARRIER
-        or environment.get("GITHUB_EVENT_NAME") not in {"push", "workflow_dispatch"}
+        or not (carrier or main_dispatch)
         or environment.get("HEPTA_RBE_PRIVATE_IMAGE") != IMAGE
         or environment.get("HEPTA_RBE_PRIVATE_REGISTRY") != "true"
         or environment.get("CODEX_BAZEL_CI_RUNNER_EXECUTION") != "false"
@@ -324,8 +386,18 @@ def context():
         or platform.machine() not in {"aarch64", "arm64"}
     ):
         raise ValueError(
-            "private consumer requires the exact carrier and native ARM context"
+            "private consumer requires the carrier or main dispatch and native ARM context"
         )
+    if main_dispatch:
+        expected_sha = environment.get("GITHUB_SHA", "")
+        if (
+            not re.fullmatch("[0-9a-f]{40}", expected_sha)
+            or environment.get("GITHUB_WORKFLOW_REF")
+            != private_registry.REPOSITORY
+            + "/.github/workflows/hepta-rbe-private-consumer.yml@refs/heads/main"
+            or dispatch_source_sha(environment) != expected_sha
+        ):
+            raise ValueError("main dispatch is not bound to the exact workflow commit")
     for name in ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"):
         if not re.fullmatch("[1-9][0-9]*", environment.get(name, "")):
             raise ValueError("invalid workflow identity")

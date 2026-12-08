@@ -10,6 +10,11 @@ on:
       - .github/scripts/private_rbe_consumer.py
       - .github/scripts/test_private_rbe_consumer.py
   workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Exact main commit SHA (required when dispatching main)
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -23,7 +28,16 @@ jobs:
   arm64:
     if: >-
       github.repository == 'TrillionniumFoundation/hepta-private-ci' &&
-      github.ref == 'refs/heads/integration/rust-consolidation-20261205-batch70-reviewed-runtime'
+      (
+        github.ref == 'refs/heads/integration/rust-consolidation-20261205-batch70-reviewed-runtime' ||
+        (
+          github.event_name == 'workflow_dispatch' &&
+          github.ref == 'refs/heads/main' &&
+          github.workflow_ref == 'TrillionniumFoundation/hepta-private-ci/.github/workflows/hepta-rbe-private-consumer.yml@refs/heads/main' &&
+          inputs.source_sha != '' &&
+          inputs.source_sha == github.sha
+        )
+      )
     name: ARM64 original roster on private RBE
     runs-on: ubuntu-24.04-arm
     # The original failed RBE workflow at 34c547e used 120 minutes.
