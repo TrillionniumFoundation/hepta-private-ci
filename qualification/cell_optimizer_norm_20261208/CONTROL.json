@@ -1,0 +1,490 @@
+{
+  "scope": "Control-plane receipts for two unique frozen campaigns; all inference/training budgets recorded in COST.json. No automatic retries.",
+  "campaigns": [
+    {
+      "request_id": "hepta-optimizer-norm-043f-20261208-v1",
+      "provider": "colab",
+      "account": "tomas",
+      "adapter_job_id": "51c160a3-cc9c-40a4-8282-a085d6892c3d",
+      "state": "COLLECTED",
+      "created_at": "2026-12-08T21:15:24.920599+00:00",
+      "updated_at": "2026-12-08T21:18:09.990622+00:00",
+      "outcome": {
+        "accelerator_execution_verification": "requires_task_specific_artifact",
+        "accelerator_requested": "cpu",
+        "compute_succeeded": false,
+        "provider_terminal_state": "failed"
+      },
+      "effects": {
+        "allocate": {
+          "at": "2026-12-08T21:16:03.973007+00:00",
+          "status": "confirmed"
+        },
+        "bind": {
+          "at": "2026-12-08T21:16:14.658182+00:00",
+          "status": "confirmed"
+        },
+        "release": {
+          "at": "2026-12-08T21:18:03.112221+00:00",
+          "status": "confirmed"
+        },
+        "run": {
+          "at": "2026-12-08T21:16:24.429393+00:00",
+          "status": "confirmed"
+        },
+        "submit_local": {
+          "at": "2026-12-08T21:16:23.614427+00:00",
+          "status": "confirmed"
+        }
+      },
+      "events": [
+        {
+          "at": "2026-12-08T21:15:24.920607+00:00",
+          "event": "planned"
+        },
+        {
+          "at": "2026-12-08T21:16:00.863421+00:00",
+          "event": "execution_claimed"
+        },
+        {
+          "at": "2026-12-08T21:16:03.973032+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "allocate"
+        },
+        {
+          "at": "2026-12-08T21:16:14.644792+00:00",
+          "event": "effect_response_received",
+          "stage": "allocate"
+        },
+        {
+          "at": "2026-12-08T21:16:14.658189+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "bind"
+        },
+        {
+          "at": "2026-12-08T21:16:23.609379+00:00",
+          "event": "effect_response_received",
+          "stage": "bind"
+        },
+        {
+          "at": "2026-12-08T21:16:23.614438+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "submit_local"
+        },
+        {
+          "at": "2026-12-08T21:16:24.414395+00:00",
+          "event": "effect_response_received",
+          "stage": "submit_local"
+        },
+        {
+          "at": "2026-12-08T21:16:24.426515+00:00",
+          "event": "adapter_job_bound"
+        },
+        {
+          "at": "2026-12-08T21:16:24.429400+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "run"
+        },
+        {
+          "at": "2026-12-08T21:16:46.266092+00:00",
+          "event": "effect_response_received",
+          "stage": "run"
+        },
+        {
+          "at": "2026-12-08T21:16:50.349730+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-08T21:17:57.914701+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-08T21:18:03.096410+00:00",
+          "event": "artifacts_verified_and_retained"
+        },
+        {
+          "at": "2026-12-08T21:18:03.112246+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "release"
+        },
+        {
+          "at": "2026-12-08T21:18:09.984045+00:00",
+          "event": "effect_response_received",
+          "stage": "release"
+        },
+        {
+          "at": "2026-12-08T21:18:09.990657+00:00",
+          "event": "complete_and_resources_reconciled"
+        }
+      ],
+      "receipts": {
+        "allocate": {
+          "actual_spec": {
+            "accelerator": "NONE",
+            "shape": "STANDARD",
+            "variant": "DEFAULT"
+          },
+          "endpoint": "m-s-usw1c5-9zhu57moj1r2",
+          "kernel_submit_attempts": 0,
+          "key": "hc-d805333bd865b12559dbd20dbb0fbc033e55d777",
+          "owned_kernel": false,
+          "owned_runtime": true,
+          "phase": "runtime_ready",
+          "runtime_submit_attempts": 1,
+          "updated_at": "2026-12-08T21:16:14.571531+00:00"
+        },
+        "bind": {
+          "actual_spec": {
+            "accelerator": "NONE",
+            "shape": "STANDARD",
+            "variant": "DEFAULT"
+          },
+          "endpoint": "m-s-usw1c5-9zhu57moj1r2",
+          "kernel_id": "2f411f8d-fd52-4f50-bf3a-71a98faff53d",
+          "kernel_submit_attempts": 1,
+          "key": "hc-d805333bd865b12559dbd20dbb0fbc033e55d777",
+          "owned_kernel": true,
+          "owned_runtime": true,
+          "phase": "bound",
+          "profile_hash": "50a44d9dab5aa4ddfa9b5c3dc0e078b8dece21e012b831d7594e9a1baf748151",
+          "runtime_submit_attempts": 1,
+          "updated_at": "2026-12-08T21:16:23.547690+00:00"
+        },
+        "observation": {
+          "cloud_execution_stopped": true,
+          "code_sha256": "a683e1b4a02484d9565a1fadeba6112c5b61c1ae9702ded0cdb5d1208acc2b15",
+          "endpoint": "m-s-usw1c5-9zhu57moj1r2",
+          "error_code": null,
+          "job_id": "51c160a3-cc9c-40a4-8282-a085d6892c3d",
+          "kernel_id": "2f411f8d-fd52-4f50-bf3a-71a98faff53d",
+          "local_only_cancel": false,
+          "payload_sha256": "129e13e75c688cd5842ea4dff34d79f8d882cc4f67c86fb8c03324e16e002043",
+          "session_id": "27bdd31d-2e6f-49e6-9ba7-df04685233f3",
+          "state": "failed",
+          "submit_attempts": 1,
+          "updated_at": 1796764600.825639
+        },
+        "release": {
+          "actual_spec": {
+            "accelerator": "NONE",
+            "shape": "STANDARD",
+            "variant": "DEFAULT"
+          },
+          "endpoint": "m-s-usw1c5-9zhu57moj1r2",
+          "kernel_id": "2f411f8d-fd52-4f50-bf3a-71a98faff53d",
+          "kernel_submit_attempts": 1,
+          "key": "hc-d805333bd865b12559dbd20dbb0fbc033e55d777",
+          "owned_kernel": true,
+          "owned_runtime": true,
+          "phase": "released",
+          "profile_hash": "50a44d9dab5aa4ddfa9b5c3dc0e078b8dece21e012b831d7594e9a1baf748151",
+          "release_submit_attempts": 1,
+          "runtime_submit_attempts": 1,
+          "updated_at": "2026-12-08T21:18:09.811957+00:00"
+        },
+        "run": {
+          "cloud_execution_stopped": true,
+          "code_sha256": "a683e1b4a02484d9565a1fadeba6112c5b61c1ae9702ded0cdb5d1208acc2b15",
+          "endpoint": "m-s-usw1c5-9zhu57moj1r2",
+          "error_code": null,
+          "job_id": "51c160a3-cc9c-40a4-8282-a085d6892c3d",
+          "kernel_id": "2f411f8d-fd52-4f50-bf3a-71a98faff53d",
+          "local_only_cancel": false,
+          "payload_sha256": "129e13e75c688cd5842ea4dff34d79f8d882cc4f67c86fb8c03324e16e002043",
+          "session_id": "27bdd31d-2e6f-49e6-9ba7-df04685233f3",
+          "state": "failed",
+          "submit_attempts": 1,
+          "updated_at": 1796764600.825639
+        },
+        "submit_local": {
+          "cloud_execution_stopped": false,
+          "code_sha256": "a683e1b4a02484d9565a1fadeba6112c5b61c1ae9702ded0cdb5d1208acc2b15",
+          "endpoint": "m-s-usw1c5-9zhu57moj1r2",
+          "error_code": null,
+          "job_id": "51c160a3-cc9c-40a4-8282-a085d6892c3d",
+          "kernel_id": "2f411f8d-fd52-4f50-bf3a-71a98faff53d",
+          "local_only_cancel": false,
+          "payload_sha256": "129e13e75c688cd5842ea4dff34d79f8d882cc4f67c86fb8c03324e16e002043",
+          "session_id": "27bdd31d-2e6f-49e6-9ba7-df04685233f3",
+          "state": "queued",
+          "submit_attempts": 0,
+          "updated_at": 1796764584.3813818
+        }
+      },
+      "artifact_manifest": {
+        "norm-evidence.tar.gz": {
+          "sha256": "d8adc5c6150492958e1b810a4d268d3cc92bd59044233cb98bf4db6bcfce719f",
+          "size": 273091
+        },
+        "norm-summary.json": {
+          "sha256": "c5e4e5d84695627a5cf0d6fed9dd572863c1c0482debd2273c1c80102703f2b7",
+          "size": 10867
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "sha256": "1a09297f54efea6da0e0cbbf6360f0675c0083946530a2df0edaf326622f54ef",
+          "size": 8547
+        }
+      }
+    },
+    {
+      "request_id": "hepta-optimizer-norm-043f-20261208-repair-v2",
+      "provider": "colab",
+      "account": "tomas",
+      "adapter_job_id": "22e04a17-a336-43fb-8952-162c531ecb26",
+      "state": "COLLECTED",
+      "created_at": "2026-12-08T21:22:21.540178+00:00",
+      "updated_at": "2026-12-08T21:25:47.878542+00:00",
+      "outcome": {
+        "accelerator_execution_verification": "requires_task_specific_artifact",
+        "accelerator_requested": "cpu",
+        "compute_succeeded": true,
+        "provider_terminal_state": "succeeded"
+      },
+      "effects": {
+        "allocate": {
+          "at": "2026-12-08T21:23:34.309018+00:00",
+          "status": "confirmed"
+        },
+        "bind": {
+          "at": "2026-12-08T21:23:44.794708+00:00",
+          "status": "confirmed"
+        },
+        "release": {
+          "at": "2026-12-08T21:25:41.699710+00:00",
+          "status": "confirmed"
+        },
+        "run": {
+          "at": "2026-12-08T21:24:16.966243+00:00",
+          "status": "confirmed"
+        },
+        "submit_local": {
+          "at": "2026-12-08T21:24:16.192383+00:00",
+          "status": "confirmed"
+        }
+      },
+      "events": [
+        {
+          "at": "2026-12-08T21:22:21.540186+00:00",
+          "event": "planned"
+        },
+        {
+          "at": "2026-12-08T21:23:31.615764+00:00",
+          "event": "execution_claimed"
+        },
+        {
+          "at": "2026-12-08T21:23:34.309039+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "allocate"
+        },
+        {
+          "at": "2026-12-08T21:23:44.780807+00:00",
+          "event": "effect_response_received",
+          "stage": "allocate"
+        },
+        {
+          "at": "2026-12-08T21:23:44.794725+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "bind"
+        },
+        {
+          "at": "2026-12-08T21:24:16.188060+00:00",
+          "event": "effect_response_received",
+          "stage": "bind"
+        },
+        {
+          "at": "2026-12-08T21:24:16.192395+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "submit_local"
+        },
+        {
+          "at": "2026-12-08T21:24:16.953117+00:00",
+          "event": "effect_response_received",
+          "stage": "submit_local"
+        },
+        {
+          "at": "2026-12-08T21:24:16.963773+00:00",
+          "event": "adapter_job_bound"
+        },
+        {
+          "at": "2026-12-08T21:24:16.966249+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "run"
+        },
+        {
+          "at": "2026-12-08T21:24:32.738245+00:00",
+          "event": "effect_response_received",
+          "stage": "run"
+        },
+        {
+          "at": "2026-12-08T21:24:37.665638+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-08T21:25:38.234396+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-08T21:25:41.690497+00:00",
+          "event": "artifacts_verified_and_retained"
+        },
+        {
+          "at": "2026-12-08T21:25:41.699727+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "release"
+        },
+        {
+          "at": "2026-12-08T21:25:47.867177+00:00",
+          "event": "effect_response_received",
+          "stage": "release"
+        },
+        {
+          "at": "2026-12-08T21:25:47.878564+00:00",
+          "event": "complete_and_resources_reconciled"
+        }
+      ],
+      "receipts": {
+        "allocate": {
+          "actual_spec": {
+            "accelerator": "NONE",
+            "shape": "STANDARD",
+            "variant": "DEFAULT"
+          },
+          "endpoint": "m-s-euw4b11-2jny5c08xcapi",
+          "kernel_submit_attempts": 0,
+          "key": "hc-916e8b5b92433a514db1ebdbdddd3f14de6968e2",
+          "owned_kernel": false,
+          "owned_runtime": true,
+          "phase": "runtime_ready",
+          "runtime_submit_attempts": 1,
+          "updated_at": "2026-12-08T21:23:44.693009+00:00"
+        },
+        "bind": {
+          "actual_spec": {
+            "accelerator": "NONE",
+            "shape": "STANDARD",
+            "variant": "DEFAULT"
+          },
+          "endpoint": "m-s-euw4b11-2jny5c08xcapi",
+          "kernel_id": "80233c5e-2445-4b0b-bac4-c01003711823",
+          "kernel_submit_attempts": 1,
+          "key": "hc-916e8b5b92433a514db1ebdbdddd3f14de6968e2",
+          "owned_kernel": true,
+          "owned_runtime": true,
+          "phase": "bound",
+          "profile_hash": "66ac159373ebbe56991ac7d6f924d2a8100fb2b990d6542ebe334f25f2d8160c",
+          "runtime_submit_attempts": 1,
+          "updated_at": "2026-12-08T21:24:16.126813+00:00"
+        },
+        "observation": {
+          "cloud_execution_stopped": true,
+          "code_sha256": "3c866d00b7f0779abeed2c55dbf2f29195ab9f046cedfeeb373acec73089abcc",
+          "endpoint": "m-s-euw4b11-2jny5c08xcapi",
+          "error_code": null,
+          "job_id": "22e04a17-a336-43fb-8952-162c531ecb26",
+          "kernel_id": "80233c5e-2445-4b0b-bac4-c01003711823",
+          "local_only_cancel": false,
+          "payload_sha256": "f73b8db4028a3edc0fb308d3abe2f43adefa78a5ba3ca26a0b02adb064d07537",
+          "session_id": "804cf02f-95ed-4abd-a4b5-5cbaaf0446f5",
+          "state": "succeeded",
+          "submit_attempts": 1,
+          "updated_at": 1796765066.655393
+        },
+        "release": {
+          "actual_spec": {
+            "accelerator": "NONE",
+            "shape": "STANDARD",
+            "variant": "DEFAULT"
+          },
+          "endpoint": "m-s-euw4b11-2jny5c08xcapi",
+          "kernel_id": "80233c5e-2445-4b0b-bac4-c01003711823",
+          "kernel_submit_attempts": 1,
+          "key": "hc-916e8b5b92433a514db1ebdbdddd3f14de6968e2",
+          "owned_kernel": true,
+          "owned_runtime": true,
+          "phase": "released",
+          "profile_hash": "66ac159373ebbe56991ac7d6f924d2a8100fb2b990d6542ebe334f25f2d8160c",
+          "release_submit_attempts": 1,
+          "runtime_submit_attempts": 1,
+          "updated_at": "2026-12-08T21:25:47.755491+00:00"
+        },
+        "run": {
+          "cloud_execution_stopped": true,
+          "code_sha256": "3c866d00b7f0779abeed2c55dbf2f29195ab9f046cedfeeb373acec73089abcc",
+          "endpoint": "m-s-euw4b11-2jny5c08xcapi",
+          "error_code": null,
+          "job_id": "22e04a17-a336-43fb-8952-162c531ecb26",
+          "kernel_id": "80233c5e-2445-4b0b-bac4-c01003711823",
+          "local_only_cancel": false,
+          "payload_sha256": "f73b8db4028a3edc0fb308d3abe2f43adefa78a5ba3ca26a0b02adb064d07537",
+          "session_id": "804cf02f-95ed-4abd-a4b5-5cbaaf0446f5",
+          "state": "succeeded",
+          "submit_attempts": 1,
+          "updated_at": 1796765066.655393
+        },
+        "submit_local": {
+          "cloud_execution_stopped": false,
+          "code_sha256": "3c866d00b7f0779abeed2c55dbf2f29195ab9f046cedfeeb373acec73089abcc",
+          "endpoint": "m-s-euw4b11-2jny5c08xcapi",
+          "error_code": null,
+          "job_id": "22e04a17-a336-43fb-8952-162c531ecb26",
+          "kernel_id": "80233c5e-2445-4b0b-bac4-c01003711823",
+          "local_only_cancel": false,
+          "payload_sha256": "f73b8db4028a3edc0fb308d3abe2f43adefa78a5ba3ca26a0b02adb064d07537",
+          "session_id": "804cf02f-95ed-4abd-a4b5-5cbaaf0446f5",
+          "state": "queued",
+          "submit_attempts": 0,
+          "updated_at": 1796765056.909162
+        }
+      },
+      "artifact_manifest": {
+        "norm-repair-evidence.tar.gz": {
+          "sha256": "7b3bd04354e1d0d5fa251f5c7f8eb34389ed875e353b45a5046fd0e00156c66d",
+          "size": 124957
+        },
+        "norm-repair-summary.json": {
+          "sha256": "b49f8bdb84fd938c2d4b32d7472b284f49f3d673610386b52a45aba17b99d03f",
+          "size": 4793
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "sha256": "2e69b6c0f7f878289d1458a9f36294fe64e70f4b7ef351ded0dc2fa10005bb3e",
+          "size": 3769
+        }
+      }
+    }
+  ],
+  "format_jobs": [
+    {
+      "version": 1,
+      "job_id": "1a2578d8699-e37d-1e431",
+      "outcome": "Original just fmt failed before formatter: missing uv."
+    },
+    {
+      "version": 2,
+      "job_id": "1a2578fbdae-e37d-1e462",
+      "outcome": "pip install uv timed out150s; no formatter; capture_output partial buffers not retained."
+    },
+    {
+      "version": 3,
+      "job_id": "1a25798293b-e37d-1e4d7",
+      "outcome": "Supervisor timed_out124 after240s; uv wheel complete; Ruff partial3145728 bytes; no formatter/finally completed."
+    },
+    {
+      "version": 4,
+      "job_id": "1a257a1e4c9-e37d-1e56b",
+      "outcome": "Exact wheel ranged continuation verified; direct-file install then frozen uv source-provenance mismatch; fmt exit1 before Ruff."
+    },
+    {
+      "version": 5,
+      "job_id": "1a257a5376f-e37d-1e593",
+      "outcome": "Named locked requirement from verified local wheel installed; original just fmt/check both0; no model-source byte change."
+    }
+  ]
+}

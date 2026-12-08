@@ -1,0 +1,385 @@
+{
+  "scope": "Independent raw-array and input/log identity review; no Model/test-module import or new training",
+  "verified_files": {
+    "INPUT_MANIFEST.json": 44,
+    "results/OUTPUT_MANIFEST.json": 13
+  },
+  "capture_records_checked": 36,
+  "model_calls_during_review": 0,
+  "observed_total_v1_optimizer": {
+    "fit_attempts": 450,
+    "fit_non_none_returns": 447,
+    "observed_steps_delta": 437
+  },
+  "new_regression_outcome": "12 old failing kernel/case combinations reproduced; all15 candidate kernel/case combinations pass, including 3 unknown-label positive controls",
+  "whole_v1_campaign_passed": false,
+  "remaining_gate_error": "Missing upstream dependency in cloud fixture, not a passing full26-method gate",
+  "rows": [
+    {
+      "variant": "baseline",
+      "kind": "diag_ssm",
+      "case": "large_finite",
+      "step_delta": 0,
+      "all_arrays_bitwise_equal": true,
+      "error": {
+        "type": "FloatingPointError",
+        "message": "nonfinite optimization step"
+      },
+      "loss": null
+    },
+    {
+      "variant": "baseline",
+      "kind": "gru",
+      "case": "large_finite",
+      "step_delta": 0,
+      "all_arrays_bitwise_equal": true,
+      "error": {
+        "type": "FloatingPointError",
+        "message": "nonfinite optimization step"
+      },
+      "loss": null
+    },
+    {
+      "variant": "baseline",
+      "kind": "cfc",
+      "case": "large_finite",
+      "step_delta": 0,
+      "all_arrays_bitwise_equal": true,
+      "error": {
+        "type": "FloatingPointError",
+        "message": "nonfinite optimization step"
+      },
+      "loss": null
+    },
+    {
+      "variant": "baseline",
+      "kind": "diag_ssm",
+      "case": "tiny_clip_ratio",
+      "step_delta": 1,
+      "all_arrays_bitwise_equal": true,
+      "error": null,
+      "loss": 0.6931471805599453,
+      "first_step_effective_gradient_norm": 0.0
+    },
+    {
+      "variant": "baseline",
+      "kind": "gru",
+      "case": "tiny_clip_ratio",
+      "step_delta": 1,
+      "all_arrays_bitwise_equal": true,
+      "error": null,
+      "loss": 0.6931471805599453,
+      "first_step_effective_gradient_norm": 0.0
+    },
+    {
+      "variant": "baseline",
+      "kind": "cfc",
+      "case": "tiny_clip_ratio",
+      "step_delta": 1,
+      "all_arrays_bitwise_equal": true,
+      "error": null,
+      "loss": 0.6931471805599453,
+      "first_step_effective_gradient_norm": 0.0
+    },
+    {
+      "variant": "baseline",
+      "kind": "diag_ssm",
+      "case": "tail_400",
+      "step_delta": 0,
+      "all_arrays_bitwise_equal": true,
+      "error": null,
+      "loss": 1.9151695967140057e-174
+    },
+    {
+      "variant": "baseline",
+      "kind": "gru",
+      "case": "tail_400",
+      "step_delta": 0,
+      "all_arrays_bitwise_equal": true,
+      "error": null,
+      "loss": 1.9151695967140057e-174
+    },
+    {
+      "variant": "baseline",
+      "kind": "cfc",
+      "case": "tail_400",
+      "step_delta": 0,
+      "all_arrays_bitwise_equal": true,
+      "error": null,
+      "loss": 1.9151695967140057e-174
+    },
+    {
+      "variant": "baseline",
+      "kind": "diag_ssm",
+      "case": "small_norm_clip",
+      "step_delta": 1,
+      "all_arrays_bitwise_equal": false,
+      "error": null,
+      "loss": 9.999999999999992e-21,
+      "first_step_effective_gradient_norm": 1.4142135623730937e-29,
+      "relative_to_requested_cap": 1.4142135623730939e-08
+    },
+    {
+      "variant": "baseline",
+      "kind": "gru",
+      "case": "small_norm_clip",
+      "step_delta": 1,
+      "all_arrays_bitwise_equal": false,
+      "error": null,
+      "loss": 9.999999999999992e-21,
+      "first_step_effective_gradient_norm": 1.4142135623730937e-29,
+      "relative_to_requested_cap": 1.4142135623730939e-08
+    },
+    {
+      "variant": "baseline",
+      "kind": "cfc",
+      "case": "small_norm_clip",
+      "step_delta": 1,
+      "all_arrays_bitwise_equal": false,
+      "error": null,
+      "loss": 9.999999999999992e-21,
+      "first_step_effective_gradient_norm": 1.4142135623730937e-29,
+      "relative_to_requested_cap": 1.4142135623730939e-08
+    },
+    {
+      "variant": "baseline",
+      "kind": "diag_ssm",
+      "case": "warmup_for_unknown",
+      "step_delta": 1,
+      "all_arrays_bitwise_equal": false,
+      "error": null,
+      "loss": 0.6931471805599453
+    },
+    {
+      "variant": "baseline",
+      "kind": "diag_ssm",
+      "case": "unknown_after_warmup",
+      "step_delta": 0,
+      "all_arrays_bitwise_equal": true,
+      "error": null,
+      "loss": 0.0
+    },
+    {
+      "variant": "baseline",
+      "kind": "gru",
+      "case": "warmup_for_unknown",
+      "step_delta": 1,
+      "all_arrays_bitwise_equal": false,
+      "error": null,
+      "loss": 0.6931471805599453
+    },
+    {
+      "variant": "baseline",
+      "kind": "gru",
+      "case": "unknown_after_warmup",
+      "step_delta": 0,
+      "all_arrays_bitwise_equal": true,
+      "error": null,
+      "loss": 0.0
+    },
+    {
+      "variant": "baseline",
+      "kind": "cfc",
+      "case": "warmup_for_unknown",
+      "step_delta": 1,
+      "all_arrays_bitwise_equal": false,
+      "error": null,
+      "loss": 0.6931471805599453
+    },
+    {
+      "variant": "baseline",
+      "kind": "cfc",
+      "case": "unknown_after_warmup",
+      "step_delta": 0,
+      "all_arrays_bitwise_equal": true,
+      "error": null,
+      "loss": 0.0
+    },
+    {
+      "variant": "candidate",
+      "kind": "diag_ssm",
+      "case": "large_finite",
+      "step_delta": 1,
+      "all_arrays_bitwise_equal": false,
+      "error": null,
+      "loss": 0.6931471805599453,
+      "first_step_effective_gradient_norm": 5.0,
+      "relative_to_requested_cap": 1.0
+    },
+    {
+      "variant": "candidate",
+      "kind": "gru",
+      "case": "large_finite",
+      "step_delta": 1,
+      "all_arrays_bitwise_equal": false,
+      "error": null,
+      "loss": 0.6931471805599453,
+      "first_step_effective_gradient_norm": 5.0,
+      "relative_to_requested_cap": 1.0
+    },
+    {
+      "variant": "candidate",
+      "kind": "cfc",
+      "case": "large_finite",
+      "step_delta": 1,
+      "all_arrays_bitwise_equal": false,
+      "error": null,
+      "loss": 0.6931471805599453,
+      "first_step_effective_gradient_norm": 5.0,
+      "relative_to_requested_cap": 1.0
+    },
+    {
+      "variant": "candidate",
+      "kind": "diag_ssm",
+      "case": "tiny_clip_ratio",
+      "step_delta": 1,
+      "all_arrays_bitwise_equal": false,
+      "error": null,
+      "loss": 0.6931471805599453,
+      "first_step_effective_gradient_norm": 9.999999999999999e-251,
+      "relative_to_requested_cap": 0.9999999999999999
+    },
+    {
+      "variant": "candidate",
+      "kind": "gru",
+      "case": "tiny_clip_ratio",
+      "step_delta": 1,
+      "all_arrays_bitwise_equal": false,
+      "error": null,
+      "loss": 0.6931471805599453,
+      "first_step_effective_gradient_norm": 9.999999999999999e-251,
+      "relative_to_requested_cap": 0.9999999999999999
+    },
+    {
+      "variant": "candidate",
+      "kind": "cfc",
+      "case": "tiny_clip_ratio",
+      "step_delta": 1,
+      "all_arrays_bitwise_equal": false,
+      "error": null,
+      "loss": 0.6931471805599453,
+      "first_step_effective_gradient_norm": 9.999999999999999e-251,
+      "relative_to_requested_cap": 0.9999999999999999
+    },
+    {
+      "variant": "candidate",
+      "kind": "diag_ssm",
+      "case": "tail_400",
+      "step_delta": 1,
+      "all_arrays_bitwise_equal": false,
+      "error": null,
+      "loss": 1.9151695967140057e-174,
+      "first_step_effective_gradient_norm": 2.7084588179175578e-174,
+      "by1_parameter_change": -5.745508790142019e-169
+    },
+    {
+      "variant": "candidate",
+      "kind": "gru",
+      "case": "tail_400",
+      "step_delta": 1,
+      "all_arrays_bitwise_equal": false,
+      "error": null,
+      "loss": 1.9151695967140057e-174,
+      "first_step_effective_gradient_norm": 2.7084588179175578e-174,
+      "by1_parameter_change": -5.745508790142019e-169
+    },
+    {
+      "variant": "candidate",
+      "kind": "cfc",
+      "case": "tail_400",
+      "step_delta": 1,
+      "all_arrays_bitwise_equal": false,
+      "error": null,
+      "loss": 1.9151695967140057e-174,
+      "first_step_effective_gradient_norm": 2.7084588179175578e-174,
+      "by1_parameter_change": -5.745508790142019e-169
+    },
+    {
+      "variant": "candidate",
+      "kind": "diag_ssm",
+      "case": "small_norm_clip",
+      "step_delta": 1,
+      "all_arrays_bitwise_equal": false,
+      "error": null,
+      "loss": 9.999999999999992e-21,
+      "first_step_effective_gradient_norm": 1e-21,
+      "relative_to_requested_cap": 1.0
+    },
+    {
+      "variant": "candidate",
+      "kind": "gru",
+      "case": "small_norm_clip",
+      "step_delta": 1,
+      "all_arrays_bitwise_equal": false,
+      "error": null,
+      "loss": 9.999999999999992e-21,
+      "first_step_effective_gradient_norm": 1e-21,
+      "relative_to_requested_cap": 1.0
+    },
+    {
+      "variant": "candidate",
+      "kind": "cfc",
+      "case": "small_norm_clip",
+      "step_delta": 1,
+      "all_arrays_bitwise_equal": false,
+      "error": null,
+      "loss": 9.999999999999992e-21,
+      "first_step_effective_gradient_norm": 1e-21,
+      "relative_to_requested_cap": 1.0
+    },
+    {
+      "variant": "candidate",
+      "kind": "diag_ssm",
+      "case": "warmup_for_unknown",
+      "step_delta": 1,
+      "all_arrays_bitwise_equal": false,
+      "error": null,
+      "loss": 0.6931471805599453
+    },
+    {
+      "variant": "candidate",
+      "kind": "diag_ssm",
+      "case": "unknown_after_warmup",
+      "step_delta": 0,
+      "all_arrays_bitwise_equal": true,
+      "error": null,
+      "loss": 0.0
+    },
+    {
+      "variant": "candidate",
+      "kind": "gru",
+      "case": "warmup_for_unknown",
+      "step_delta": 1,
+      "all_arrays_bitwise_equal": false,
+      "error": null,
+      "loss": 0.6931471805599453
+    },
+    {
+      "variant": "candidate",
+      "kind": "gru",
+      "case": "unknown_after_warmup",
+      "step_delta": 0,
+      "all_arrays_bitwise_equal": true,
+      "error": null,
+      "loss": 0.0
+    },
+    {
+      "variant": "candidate",
+      "kind": "cfc",
+      "case": "warmup_for_unknown",
+      "step_delta": 1,
+      "all_arrays_bitwise_equal": false,
+      "error": null,
+      "loss": 0.6931471805599453
+    },
+    {
+      "variant": "candidate",
+      "kind": "cfc",
+      "case": "unknown_after_warmup",
+      "step_delta": 0,
+      "all_arrays_bitwise_equal": true,
+      "error": null,
+      "loss": 0.0
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "fixture_commit": "f3edeaed40a105997c4fb1b88ab92c977588eecd",
+  "commands": [
+    {
+      "label": "locked-ruff",
+      "command": [
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/optimizer-norm-format-v3/tools/uv",
+        "pip",
+        "install",
+        "--python",
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/optimizer-norm-format-v1/base/scripts/.venv/bin/python",
+        "--reinstall",
+        "--no-index",
+        "--find-links",
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/optimizer-norm-format-v4",
+        "ruff==0.15.13"
+      ],
+      "exit_code": 0,
+      "wall_s": 0.11425584799144417
+    },
+    {
+      "label": "ruff-version",
+      "command": [
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/optimizer-norm-format-v1/base/scripts/.venv/bin/ruff",
+        "--version"
+      ],
+      "exit_code": 0,
+      "wall_s": 0.003658625006210059
+    },
+    {
+      "label": "fmt",
+      "command": [
+        "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+        "fmt",
+        "--base",
+        "f3edeaed40a105997c4fb1b88ab92c977588eecd"
+      ],
+      "exit_code": 0,
+      "wall_s": 0.16754839598434046
+    },
+    {
+      "label": "check",
+      "command": [
+        "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+        "fmt",
+        "--base",
+        "f3edeaed40a105997c4fb1b88ab92c977588eecd",
+        "--check"
+      ],
+      "exit_code": 0,
+      "wall_s": 0.11410597298527136
+    }
+  ],
+  "semantic_ast_equal": true,
+  "sealed_rust_files": 13,
+  "ruff_version": "0.15.13",
+  "final": [
+    {
+      "path": "scripts/hepta_pred1/models.py",
+      "bytes": 14845,
+      "sha256": "bbf3ead13ed5eb96cafa64be1a71bf253881ab4497d7133417f5fc4bb4b33a2b",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/hepta_cells/test_optimizer_numerics.py",
+      "bytes": 6306,
+      "sha256": "908bea826cba56f135808511d6d7898d2fe67a92186c51541e3c6a1d9d7fcb9e",
+      "unchanged": false
+    },
+    {
+      "path": ".github/workflows/hepta-architecture-convergence.yml",
+      "bytes": 20583,
+      "sha256": "7aed2b1338582d11b1df3891d761c2151bd986bc6be160b3da666eb8e8f6339f",
+      "unchanged": true
+    }
+  ],
+  "behavioral_runs": 0
+}
