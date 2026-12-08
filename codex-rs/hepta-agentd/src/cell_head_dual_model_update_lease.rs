@@ -171,7 +171,14 @@ fn binding(
     .map_err(|_| E::InvalidInput)?;
     Ok(AuthorityLeaseBinding {
         principal_id: r.scope().principal_digest.to_string(),
-        operation_class: "cell.head.fit.budgeted-strict-dual-source.action-only.v1".into(),
+        operation_class: if r.objective_profile()
+            == codex_hepta_neuron::CELL_HEAD_GATED_MARGIN_PROGRAM_PROFILE_V1
+        {
+            "cell.head.program.budgeted-strict-dual-source.gated-margin.v1"
+        } else {
+            "cell.head.fit.budgeted-strict-dual-source.action-only.v1"
+        }
+        .into(),
         destination_id: "hepta.neuron.cell-head-dual-source-training".into(),
         scope_sha256: Digest32::of_bytes(&scope).into_array(),
         payload_sha256: use_digest.into_array(),

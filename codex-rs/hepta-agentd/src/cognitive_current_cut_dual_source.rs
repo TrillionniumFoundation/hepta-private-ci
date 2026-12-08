@@ -38,6 +38,23 @@ impl HostCurrentCutMemoryV1 {
         ) -> std::result::Result<T, CellHeadTrainingErrorV1>,
     ) -> Result<CellHeadDualCurrentReplayOutcomeV1<T>> {
         let started = Instant::now();
+        if !(1..=30_000_000).contains(&request.budget.maximum_elapsed_micros) {
+            return Err(E::Invalid("dual Current Replay deadline"));
+        }
+        let deadline = started + Duration::from_micros(request.budget.maximum_elapsed_micros);
+        self.with_dual_replay_until(request, deadline, consume)
+            .await
+    }
+
+    /// Same absolute public-entry deadline; internal wrappers cannot reset it.
+    pub(super) async fn with_dual_replay_until<T>(
+        &self,
+        request: CellHeadDualCurrentReplayRequestV1<'_>,
+        deadline: Instant,
+        consume: impl FnOnce(
+            &CellHeadDualMemoryReplayEntryV1<'_>,
+        ) -> std::result::Result<T, CellHeadTrainingErrorV1>,
+    ) -> Result<CellHeadDualCurrentReplayOutcomeV1<T>> {
         let budget = request.budget;
         if !(1..=16 * 1024 * 1024).contains(&budget.maximum_content_bytes)
             || !(1..=30_000_000).contains(&budget.maximum_elapsed_micros)
@@ -48,7 +65,6 @@ impl HostCurrentCutMemoryV1 {
         {
             return Err(E::Invalid("dual Current Replay bounds/owner groups"));
         }
-        let deadline = started + Duration::from_micros(budget.maximum_elapsed_micros);
         self.check_purpose(request.consumer, &request.target.purpose(request.consumer)?)?;
         let mut guard = tokio::time::timeout_at(deadline.into(), self.current.lock())
             .await

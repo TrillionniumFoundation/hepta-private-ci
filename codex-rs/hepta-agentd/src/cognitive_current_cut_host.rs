@@ -56,8 +56,20 @@ pub use authority::HostMemoryRecoveryScopeV1;
 pub use authority::RegistryMemoryAuthorityV1;
 pub use authority::host_memory_recovery_binding_v1;
 
+#[path = "cognitive_current_cut_dual_publication.rs"]
+mod dual_publication;
 #[path = "cognitive_current_cut_dual_source.rs"]
 mod dual_source;
+pub use dual_publication::CellHeadDualNextUseLeaseV1;
+pub use dual_publication::CellHeadDualNextUseMaterialV1;
+pub use dual_publication::CellHeadDualNextUseOutcomeV1;
+pub use dual_publication::CellHeadDualPublicationEntryV1;
+pub use dual_publication::CellHeadDualPublicationLeaseV1;
+pub use dual_publication::CellHeadDualPublicationPreviewV1;
+pub use dual_publication::CellHeadDualPublicationScopeOutcomeV1;
+pub(crate) use dual_publication::DualPublicationSourceIdentity;
+pub use dual_publication::cell_head_dual_next_use_binding_v1;
+pub use dual_publication::cell_head_dual_publication_binding_v1;
 pub use dual_source::CellHeadDualCurrentReplayOutcomeV1;
 pub use dual_source::CellHeadDualCurrentReplayRequestV1;
 #[path = "cognitive_current_cut_pair.rs"]
