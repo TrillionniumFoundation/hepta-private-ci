@@ -124,7 +124,7 @@ pub enum IndependentEvaluationDispositionV1 {
 }
 
 impl IndependentEvaluationDispositionV1 {
-    const fn tag(self) -> u8 {
+    pub(crate) const fn tag(self) -> u8 {
         match self {
             Self::EligibleForIndependentSelection => 0,
             Self::Ineligible => 1,
