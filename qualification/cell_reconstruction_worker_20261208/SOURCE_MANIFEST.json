@@ -1,0 +1,64 @@
+{
+  "base_commit": "3f3c9fa1280d7b4f85617678f495a3241a0a3ee1",
+  "base_codex_tree": "7aab15309ddf104761699cb55a4b9ffda6b285b8",
+  "publication_ancestry": "Use the published base commit, not the locally reconstructed source commit.",
+  "as_tested_payload": {
+    "path": "sources/patch-v1.json (inside originals archive)",
+    "bytes": 69152,
+    "sha256": "9308b2d0cefb33c2cd1fc2126fb6e21a3121f5b74c30cd87cdf54b5188acd94e",
+    "git_blob": "e91a5297a64fb46062db7275cd3aa190d6dd8b57"
+  },
+  "frozen_plan": {
+    "path": "plans/PLAN.json (inside originals archive)",
+    "bytes": 4134,
+    "sha256": "06a8c5b77617b09ceb6a3d78804d7cadc0f87c9b26a8f76e7fbaa8eac34fd475",
+    "git_blob": "be2589fa5a6bf815e404d07a1aea6ccb7415adfc"
+  },
+  "final_source": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs",
+      "bytes": 20934,
+      "sha256": "0ce042249b8bf7abbd15aafa69eaa62eb250c20a389d551153db34ce53a87585",
+      "git_blob": "9eb885d5908a65aa22c7b1af699e118e453a0ae8",
+      "base_sha256": "72780164d1c721cac4d892113be988bf5ba2dd61cf9064472202f91455fd73ba",
+      "as_tested_sha256": "0ce042249b8bf7abbd15aafa69eaa62eb250c20a389d551153db34ce53a87585",
+      "post_clippy_sha256": "0ce042249b8bf7abbd15aafa69eaa62eb250c20a389d551153db34ce53a87585"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_readout.rs",
+      "bytes": 9220,
+      "sha256": "772ae4feb55b9fb3da68521e8f7861902fa82f7f1242699ca6c86180aeb97daa",
+      "git_blob": "bae5d027c83e9f3c6ef9bc0e42f61f11f2d73f0e",
+      "base_sha256": null,
+      "as_tested_sha256": "a053c221aec628b592669793402018150a5f8306d420cc9c262a0701c0c52ce4",
+      "post_clippy_sha256": "a053c221aec628b592669793402018150a5f8306d420cc9c262a0701c0c52ce4"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_readout_tests.rs",
+      "bytes": 9023,
+      "sha256": "c4cd3a1c6ee7d65b20661974be3b2eeac87ce7b077b130be07e554e017cf4f65",
+      "git_blob": "d4b2656f9d9212eec42aad5dc36d92a27eca63a3",
+      "base_sha256": null,
+      "as_tested_sha256": "3659d8d603b4128ffddbafaccb2c5c2ce5783d33256b627f8d061c47f960e45e",
+      "post_clippy_sha256": "3659d8d603b4128ffddbafaccb2c5c2ce5783d33256b627f8d061c47f960e45e"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_readout_test_support.rs",
+      "bytes": 12505,
+      "sha256": "d03fa1328f36db9cbe23fe51e95436afae158de1d71e49854f44d93efa7c7050",
+      "git_blob": "9c86aa4dc3aecf887e5ca0461e2aa4bc05455691",
+      "base_sha256": null,
+      "as_tested_sha256": "ca30c716ec4e38890652295fa780bd51bc29afdfe800ceba1ce9effef1734869",
+      "post_clippy_sha256": "ca30c716ec4e38890652295fa780bd51bc29afdfe800ceba1ce9effef1734869"
+    }
+  ],
+  "clippy_changes": [],
+  "formatter_changes": "Line wrapping and whitespace only; full diffs preserved in originals archive.",
+  "post_format_behavior_tests": false,
+  "audit": {
+    "crates": 49,
+    "selected_source_files": 97,
+    "all_recorded_source_hashes_verified_against_base": true,
+    "scope": "All manifests and root module surfaces; selected concrete implementations and callers. Not a whole-repository line audit or all-crate execution."
+  }
+}
