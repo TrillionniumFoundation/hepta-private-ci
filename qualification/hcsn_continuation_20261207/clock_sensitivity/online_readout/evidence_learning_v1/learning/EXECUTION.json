@@ -1,0 +1,70 @@
+[
+  {
+    "phase": "partition_labelled.py",
+    "command": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/online_readout_learning_v1/source/partition_labelled.py",
+      "--features",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/online_readout_features_v1/results/FEATURES.npz",
+      "--features-sha256",
+      "87ed1fd331326fee62487246861679cb2e088b2af1c35e5e754cad5830556669",
+      "--output",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/online_readout_learning_v1/partition"
+    ],
+    "exit_code": 0,
+    "seconds": 0.09430176499881782,
+    "child_user_seconds": 0.082117,
+    "child_system_seconds": 0.012017,
+    "cumulative_children_maxrss_kib": 39728
+  },
+  {
+    "phase": "train_online.py",
+    "command": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/online_readout_learning_v1/source/train_online.py",
+      "--features",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/online_readout_learning_v1/partition/LABELLED.npz",
+      "--features-sha256",
+      "1e3784095694ef5c845de34a03eb1af4590a234da147e352b3991e8143547f22",
+      "--partition",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/online_readout_learning_v1/partition/PARTITION.json",
+      "--output",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/online_readout_learning_v1/training",
+      "--source-commit",
+      "4fdc863bd9ef63d8465b192a076702043c223d3b"
+    ],
+    "exit_code": 0,
+    "seconds": 0.9797211029799655,
+    "child_user_seconds": 0.963409,
+    "child_system_seconds": 0.016010999999999997,
+    "cumulative_children_maxrss_kib": 39728
+  },
+  {
+    "phase": "evaluate_online.py",
+    "command": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/online_readout_learning_v1/source/evaluate_online.py",
+      "--features",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/online_readout_features_v1/results/FEATURES.npz",
+      "--features-sha256",
+      "87ed1fd331326fee62487246861679cb2e088b2af1c35e5e754cad5830556669",
+      "--training",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/online_readout_learning_v1/training",
+      "--training-manifest",
+      "de51976ee5da753013d11c59f833d8eb1cd1bc97e99297bd59d4a34bb279d5e3",
+      "--output",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/online_readout_learning_v1/evaluation"
+    ],
+    "exit_code": 0,
+    "seconds": 0.11917242198251188,
+    "child_user_seconds": 0.10657500000000009,
+    "child_system_seconds": 0.011059,
+    "cumulative_children_maxrss_kib": 40820
+  }
+]
