@@ -1,0 +1,112 @@
+{
+  "schema": "hepta.runtime.structural-zero-product-phase.v1",
+  "code_commit": "4fd2929",
+  "changed_lines": 448,
+  "base_commit": "be4f74e7057f1d7ba7ec801349c7b44f395a3416",
+  "dependency_neuron_commit": "75d33c6d2d0ca842fbc70a84438e502d9d96e81e",
+  "source_package": {
+    "sha256": "dec3ff1f0a35a48b06151a4f5775e1bb3dca6b13ec592a07a7e5c0b70302f23a",
+    "size": 44464
+  },
+  "failed_gate": {
+    "job": "1a254572ae3-e37d-1acb1",
+    "nextest": "5a45fd9b-9c6c-4828-bebb-f3b39176758d",
+    "passed": 564,
+    "failed": 1,
+    "skipped": 15,
+    "seconds": 207.594,
+    "compile_seconds": 372,
+    "reason": "New test incorrectly expected no provider call on exact same holdout receipt replay. Original owner idempotent journal behavior correct; same anchor/record_count=1."
+  },
+  "test_only_delta": {
+    "sha256": "dfb0303101617271006f6b9b6a10de611e77b0f2984e9f7ea71637d118150c07",
+    "size": 5839
+  },
+  "passing_gate": {
+    "job": "1a254618d5d-e37d-1ad68",
+    "nextest": "de9c438d-b629-495f-b3a4-ebfb0397e5ae",
+    "passed": 172,
+    "failed": 0,
+    "skipped": 2,
+    "seconds": 41.997,
+    "compile_seconds": 9.37,
+    "scope": "codex-hepta-intelligence-eval",
+    "agentd_scope": "All 393 agentd tests passed in original full gate; product implementation unchanged by test-only correction, no duplicate rerun."
+  },
+  "fix": {
+    "job": "1a25462d86c-e37d-1ad79",
+    "exit_code": 0,
+    "scope": [
+      "codex-hepta-intelligence-eval",
+      "codex-hepta-agentd"
+    ]
+  },
+  "fmt": {
+    "job": "1a254651aea-e37d-1ad9d",
+    "exit_code": 0
+  },
+  "tests_after_fix_or_fmt": false,
+  "host": "desktop",
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cross_owner_terminal_test_evaluation.rs",
+      "sha256": "97c80b804ab13e3345efc31cf38c8bce0c891585f012ccdb1052b735b2e83e92",
+      "size": 20858
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/lib.rs",
+      "sha256": "d8113d099a7e2d4bf5205413541ff55775a504e02f7bb883c80a1d6fc099920e",
+      "size": 16203
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/product_runner.rs",
+      "sha256": "46400348302acd873558a1dc5b897f48be9c55c4399a25adfc1b7379e06733ab",
+      "size": 36658
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/product_runner_tests.rs",
+      "sha256": "7233e208ef469c98481e48da7df9416c03c23e87d91cc59caf9a7d911e485495",
+      "size": 20332
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/product_structural_zero_tests.rs",
+      "sha256": "017f066984ab46525fb46f05b351b41b5b967d4353edcf77dcebdd2b2b8d901b",
+      "size": 5150
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/structural_zero.rs",
+      "sha256": "5fa0e002bf2c13e516da95ef8b67132648ff0ed30468053553e4749174cd61a5",
+      "size": 7612
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/temporal_evaluation.rs",
+      "sha256": "c679b23448958170ed5a113aae471be47e5904d565b04845b3255dd42f9a562c",
+      "size": 12080
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/temporal_evaluation_tests.rs",
+      "sha256": "f777dd3657fbbe57245d98e0598d7a0909db1243033b12fb7b6091e191bc84d2",
+      "size": 10307
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/temporal_nuisance.rs",
+      "sha256": "32709044547f34f2fdee714d939b31b293c3fc3333775b79751bc50f2937f483",
+      "size": 3503
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/temporal_structural_zero_tests.rs",
+      "sha256": "e94c45dc7a77c6d71984b8cf387fbd1d77be103c1ce1b22bdc3c773cba588c56",
+      "size": 3889
+    }
+  ],
+  "source_owner_limit": "New numerical source fields still require actual original owner materialization; scalar complete_candidates is not authority.",
+  "scientific": {
+    "new_model_forwards": 0,
+    "new_program_executions": 0,
+    "new_scientific_cases": 0,
+    "candidate_adopted": false,
+    "original_hold": true,
+    "original_paired_ips_delta": 0
+  },
+  "next": "Separate IPS DatasetIndependent all-action zero nuisance schema, then original owner source/time integration. Route B still requires actual TRAIN on positive behavior action right."
+}
