@@ -25,6 +25,22 @@ pub(crate) struct CapturedImportedCountAttemptV1 {
     pub(super) directory: PathBuf,
     pub(super) parameter_scope: String,
     pub(super) admitted: Vec<u8>,
+    pub(super) process_digest: Option<Digest32>,
+}
+
+fn process_digest(process: &CapturedEventMemoryUpdateV1) -> Digest32 {
+    let mut bytes=b"hepta.imported-count-actual-process.v1".to_vec();
+    for part in [&process.request,&process.stdout,&process.stderr,&process.terminal,&process.preparation] {
+        bytes.extend_from_slice(&(part.len() as u64).to_le_bytes()); bytes.extend_from_slice(part);
+    }
+    Digest32::of_bytes(&bytes)
+}
+impl CapturedImportedCountAttemptV1 {
+    pub(super) fn original_process(&self) -> ImportResult<&CapturedEventMemoryUpdateV1> {
+        let process=self.process.as_ref().map_err(|error|format!("original process capture failed: {error}"))?;
+        if self.process_digest!=Some(process_digest(process)) { return Err("descriptive process bytes changed after actual ModelUpdate return".into()); }
+        Ok(process)
+    }
 }
 
 #[path = "imported_count_dispatch.rs"]

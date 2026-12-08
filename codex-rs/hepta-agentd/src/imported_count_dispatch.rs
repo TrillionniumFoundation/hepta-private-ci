@@ -88,8 +88,9 @@ impl<'a> PreparedCountDispatchV1<'a> {
 
 impl CountDispatchOutcomeV1 {
     pub(crate) fn finish(self, provenance_postcheck: ImportResult<()>, memory_postcheck: ImportResult<()>) -> CapturedImportedCountAttemptV1 {
+        let process_digest=self.process.as_ref().ok().map(super::process_digest);
         CapturedImportedCountAttemptV1 { process:self.process,model_postcheck:self.model_postcheck,provenance_postcheck,memory_postcheck,
             dataset_digest:self.request.dataset_digest(),request_digest:self.request.digest(),actual_elapsed_nanos:self.started.elapsed().as_nanos(),
-            lease:self.lease,directory:self.directory,parameter_scope:self.request.parameter_scope().into(),admitted:self.admitted }
+            lease:self.lease,directory:self.directory,parameter_scope:self.request.parameter_scope().into(),admitted:self.admitted,process_digest }
     }
 }

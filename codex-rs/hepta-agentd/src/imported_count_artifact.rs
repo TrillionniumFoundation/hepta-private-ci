@@ -26,7 +26,7 @@ impl ImportedObservationOwnerV1 {
         for (name,result) in [("model",&captured.model_postcheck),("provenance",&captured.provenance_postcheck),("Memory",&captured.memory_postcheck)] {
             if let Err(error)=result { return Err(format!("original {name} postcheck failed; retained output cannot become a candidate: {error}").into()); }
         }
-        let process=captured.process.as_ref().map_err(|error| format!("original process did not complete its terminal capture: {error}"))?;
+        let process=captured.original_process()?;
         let completed=process.completed(config)?;
         if captured.dataset_digest!=dataset.digest() || completed.request_digest()!=captured.request_digest {
             return Err("actual completed update differs from its admitted Dataset/request".into());

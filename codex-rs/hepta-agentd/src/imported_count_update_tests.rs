@@ -18,12 +18,24 @@ async fn actual_count_update_publishes_cold_restores_and_refuses_live_revocation
     let attempt=|name:&str| -> ImportResult<_> { Ok(ImportedCountAttemptV1 {
         transaction_id:StableId::new(format!("count-native:{name}"))?,model_lease_id:format!("count-native-{name}-model-update"),
         directory:r.root.join(name),lease_lifetime_ms:60_000,replay_budget:fixture::update_budget() }) };
-    let first=r.source.update_initial_counts(&fixture.dataset,&fixture.config,&fixture.identity,ImportedCountModeV1::Identity,
+    let mut first=r.source.update_initial_counts(&fixture.dataset,&fixture.config,&fixture.identity,ImportedCountModeV1::Identity,
         &fixture.order,&r.admin,attempt("initial")?).await?;
     for result in [&first.model_postcheck,&first.provenance_postcheck,&first.memory_postcheck] {
         result.as_ref().map_err(ToString::to_string)?;
     }
-    let first_process=first.process.as_ref().map_err(ToString::to_string)?;
+    // Raw Captured fields are descriptive, not execution authority. Even a
+    // self-consistently rehashed edit must fail the private actual-return pin.
+    let process=first.process.as_mut().map_err(|error|error.to_string())?;
+    let (stdout,terminal)=(process.stdout.clone(),process.terminal.clone());
+    process.stdout.push(b' ');
+    let mut rewritten:Value=serde_json::from_slice(&process.terminal)?;
+    rewritten["stdout_sha256"]=Value::String(Digest32::of_bytes(&process.stdout).to_string());
+    process.terminal=serde_json::to_vec(&rewritten)?;
+    process.completed(&fixture.config)?;
+    assert!(first.original_process().is_err());
+    let process=first.process.as_mut().map_err(|error|error.to_string())?;
+    process.stdout=stdout; process.terminal=terminal;
+    let first_process=first.original_process()?;
     let completed=first_process.completed(&fixture.config)?;
     let state:Value=serde_json::from_slice(completed.checkpoint())?;
     let mut cells:Vec<[u64;6]>=state["derived"]["cells"].as_object().ok_or("actual count cells")?.values().map(|cell| {
