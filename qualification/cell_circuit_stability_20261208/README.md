@@ -6,6 +6,11 @@ checkpoint or production circuit. Passing the arithmetic check does not establis
 that its inputs describe an actual model, or that a product execution is stable.
 No production admission, routing or state owner is changed.
 
+The follow-up [SWITCHING.md](SWITCHING.md) proves a conditional tracking bound
+for changing versions, with exact counterexamples to per-version stability
+and to nonuniform contraction. Its frozen plan, six tests and experiment are
+separate from the original fixed-version study below.
+
 ## Run
 
 From this directory, using Python 3.10 or newer:

@@ -1,0 +1,40 @@
+{
+  "scope": "six new software/math checks and exact synthetic diagnostic, not biological or task evidence",
+  "commands": [
+    {
+      "name": "tests",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "test_switching",
+        "-v"
+      ],
+      "started_at_utc": "2026-12-08T16:38:46.080471+00:00",
+      "wall_seconds": 0.15898574300081236,
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "faa20831625b655936c8a2e257888be68351b42f7a8896ccd13940b81ded03e3"
+    },
+    {
+      "name": "experiment",
+      "command": [
+        "python",
+        "-B",
+        "switching.py"
+      ],
+      "started_at_utc": "2026-12-08T16:38:46.239664+00:00",
+      "wall_seconds": 0.06267235899576917,
+      "exit_code": 0,
+      "stdout_sha256": "5bd546ce5b9d1eee4ccb8225d81206a4e8a61521e1ff0eb6ffdeaacf55546380",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "source_sha256": {
+    "stability.py": "90987e16c52e98472f943d28d53805093eaa4e919cbcbdea8a6750e4ffbb6f92",
+    "switching.py": "1108e8b240b44a6aeb562ba28e80f18d68913d39d6faafab6063c73a16317e40",
+    "switching_plan.json": "8824b7a951a0ee8fbeacac9a413d364bbe82559735d7f63c2fd84052a7584775",
+    "test_switching.py": "2a96ca016245a692d24c7a4ebe70c6e2f67522f5c952296bc1dd4ef71ea36713"
+  }
+}

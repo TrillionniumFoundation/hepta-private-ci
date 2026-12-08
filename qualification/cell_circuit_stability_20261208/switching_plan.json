@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.cell.switching-diagnostic-plan.v1",
+  "scope": "exact algebra and synthetic linear trajectories, not a learned kernel certificate",
+  "prerequisite": "fixed-version study in PR 8196 at c43abbc66b74c1ed55ecaa4c4d8e6bf7f26233ca",
+  "negative": {
+    "matrices": [[["1/2", "2"], ["0", "1/2"]], [["1/2", "0"], ["2", "1/2"]]],
+    "individual_weights": [["8", "1"], ["1", "8"]],
+    "individual_kappa": "3/4",
+    "initial": ["1", "1"],
+    "alternating_pairs": 10
+  },
+  "positive": {
+    "matrices": [[["1/2", "1/2"], ["0", "1/4"]], [["1/4", "0"], ["1/4", "1/4"]]],
+    "common_weights": ["2", "1"],
+    "common_kappa": "3/4",
+    "initial": ["0", "0"],
+    "fixed_point_at_t": ["t/8", "t/16"],
+    "events": 128
+  },
+  "sharp_scalar": {
+    "map_at_t": "F_t(x) = 3*x/4 + t/32",
+    "operator_change": "1/32",
+    "fixed_point_drift": "1/8",
+    "initial": "0",
+    "events": 128
+  },
+  "nonuniform_contraction": {
+    "map_at_t": "F_t(x) = (1 - 1/(t+2)^2)*x",
+    "initial": "1",
+    "events": 128,
+    "limit": "1/2"
+  },
+  "result_rule": "Report exact certificate and every trajectory outcome, including rejected common certificates. No seed search, timing efficacy, task benefit, or RSI claim."
+}
