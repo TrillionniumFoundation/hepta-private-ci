@@ -50,6 +50,16 @@ def run(args):
     fit_process = json.loads((args.analysis / "heads.EXECUTION.json").read_text())
     if fit_process["exit_code"] != 0 or fit_process["pid"] == os.getpid():
         raise ValueError("fresh_process_after_complete_head_seal_required")
+    with (args.analysis / "FUTURE_EVALUATION_ONCE.json").open("x") as claim:
+        json.dump({"head_seal_sha256": file_digest(heads / "HEAD_SEAL.json"),
+                   "evaluation_source_sha256": file_digest(Path(__file__)), "pid": os.getpid()}, claim)
+        claim.flush()
+        os.fsync(claim.fileno())
+    directory = os.open(args.analysis, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(directory)
+    finally:
+        os.close(directory)
     arrays, records, streams, roster = {}, [], {}, []
     with np.load(heads / "HEADS.npz", allow_pickle=False) as data:
         projection = data["fixed_projection"].copy()
