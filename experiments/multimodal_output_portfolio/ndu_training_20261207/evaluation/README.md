@@ -234,3 +234,11 @@ successful qualification establishes execution, identity and gradient plumbing.
 Only the complete held-out population can assess this pilot's task behavior.
 Neither result qualifies a natural semantic observer, a foundation model,
 unbounded horizon, physical-time risk gradient or global optimal policy.
+
+## Recorded execution status
+
+The [qualification and training evidence](../evidence/qualification_training_v1/README.md)
+records the actual successful same-source/runtime qualifications and the complete
+32-run training population. Scientific source bytes are unchanged. Held-out
+SELECTION/DEV and complete gradient diagnostics are reported only when their
+separate complete-population results are available.

@@ -1,0 +1,199 @@
+{
+  "assigned_run_ids": [
+    "ordinary-29-32--r2026120701--anchor_only",
+    "ordinary-29-32--r2026120702--joint_text_rb_anchor",
+    "hepta-17-32--r2026120701--joint_text_rb_anchor",
+    "hepta-29-32--r2026120702--actor_risk_text_rb_anchor"
+  ],
+  "complete_formal_training_population": false,
+  "completed_runs": 4,
+  "protocol_sha256": "511b5c1976fa0bd0eb1a992d970176028b39db74a79b9f3ef11d740c28eceefd",
+  "qualification_checks": null,
+  "role": "TRAIN",
+  "runs": [
+    {
+      "ancestor": "ordinary-29-32",
+      "arm": "anchor_only",
+      "attempted_requests": 160,
+      "completed_updates": 32,
+      "final_checkpoint": {
+        "binding": {
+          "ancestor_file_sha256": "338c09aab1fa35370936aac53c93868ae86f6c8d0d69e3fe23d666ff89a522ac",
+          "protocol_sha256": "511b5c1976fa0bd0eb1a992d970176028b39db74a79b9f3ef11d740c28eceefd",
+          "qualification": false,
+          "run_id": "ordinary-29-32--r2026120701--anchor_only",
+          "runtime": {
+            "device": "cpu",
+            "dtype": "float64",
+            "numpy": "2.2.6",
+            "python": "3.12.3",
+            "threads": 1,
+            "torch": "2.10.0+cpu"
+          },
+          "schema": "hepta.sampled-service-training-worker.v3",
+          "source_sha256": "c1f5efcc2d10876a9280472e9c6d32833d32d76be9e015889f8828a6399fbf55"
+        },
+        "completed_updates": 32,
+        "exported": true,
+        "history": {
+          "completed_episodes": 160,
+          "completed_updates": 32,
+          "mean": -0.40441186739773416,
+          "residual_sum": -64.70589878363747,
+          "schema": "hepta.v3.completed-residual-history",
+          "strength": 1.0
+        },
+        "model_sha256": "1d4d121bf13d839834c2c89f3f0941f848044cf1707f7ba82c847e7458dbb0c5",
+        "optimizer_sha256": "25d4bdbc445cd16e1855cdd73dfde28aa4cb8766e53867735047629e203f8ff4",
+        "path": "CHECKPOINT-0032.pt",
+        "sha256": "00b80129ab540a62813b9f1194e1433f4df22be3966daf588f3f64add4ece7bb"
+      },
+      "frozen_critics_unchanged": true,
+      "planned_requests": 160,
+      "replicate": 2026120701,
+      "returned_requests": 160,
+      "status": "complete"
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "arm": "joint_text_rb_anchor",
+      "attempted_requests": 160,
+      "completed_updates": 32,
+      "final_checkpoint": {
+        "binding": {
+          "ancestor_file_sha256": "338c09aab1fa35370936aac53c93868ae86f6c8d0d69e3fe23d666ff89a522ac",
+          "protocol_sha256": "511b5c1976fa0bd0eb1a992d970176028b39db74a79b9f3ef11d740c28eceefd",
+          "qualification": false,
+          "run_id": "ordinary-29-32--r2026120702--joint_text_rb_anchor",
+          "runtime": {
+            "device": "cpu",
+            "dtype": "float64",
+            "numpy": "2.2.6",
+            "python": "3.12.3",
+            "threads": 1,
+            "torch": "2.10.0+cpu"
+          },
+          "schema": "hepta.sampled-service-training-worker.v3",
+          "source_sha256": "c1f5efcc2d10876a9280472e9c6d32833d32d76be9e015889f8828a6399fbf55"
+        },
+        "completed_updates": 32,
+        "exported": true,
+        "history": {
+          "completed_episodes": 160,
+          "completed_updates": 32,
+          "mean": -0.4040978258750899,
+          "residual_sum": -64.65565214001438,
+          "schema": "hepta.v3.completed-residual-history",
+          "strength": 1.0
+        },
+        "model_sha256": "21b3cd0424071df5c4584e0c605b1fdca0a1d87121c965d804fb4303303fa18d",
+        "optimizer_sha256": "44b81ba3c9a33f8b2e8b103a9cf0aa506e9e305d8842dca7ae6e439f2c2f6f9d",
+        "path": "CHECKPOINT-0032.pt",
+        "sha256": "a5ec8bc006db1faf05ca0a54fc84fe7fefe37cf05015e3bcceb87e1439bff123"
+      },
+      "frozen_critics_unchanged": true,
+      "planned_requests": 160,
+      "replicate": 2026120702,
+      "returned_requests": 160,
+      "status": "complete"
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "arm": "joint_text_rb_anchor",
+      "attempted_requests": 160,
+      "completed_updates": 32,
+      "final_checkpoint": {
+        "binding": {
+          "ancestor_file_sha256": "61e71dc1f4923a6a8941592a769b857bbd2396d607c19e2f006fe3af4ea4076c",
+          "protocol_sha256": "511b5c1976fa0bd0eb1a992d970176028b39db74a79b9f3ef11d740c28eceefd",
+          "qualification": false,
+          "run_id": "hepta-17-32--r2026120701--joint_text_rb_anchor",
+          "runtime": {
+            "device": "cpu",
+            "dtype": "float64",
+            "numpy": "2.2.6",
+            "python": "3.12.3",
+            "threads": 1,
+            "torch": "2.10.0+cpu"
+          },
+          "schema": "hepta.sampled-service-training-worker.v3",
+          "source_sha256": "c1f5efcc2d10876a9280472e9c6d32833d32d76be9e015889f8828a6399fbf55"
+        },
+        "completed_updates": 32,
+        "exported": true,
+        "history": {
+          "completed_episodes": 160,
+          "completed_updates": 32,
+          "mean": -0.39889420602105774,
+          "residual_sum": -63.823072963369235,
+          "schema": "hepta.v3.completed-residual-history",
+          "strength": 1.0
+        },
+        "model_sha256": "934fab4a5defa224f99f659425bc5b84b26b027524525777ffa41d54244a0550",
+        "optimizer_sha256": "bdbbfa2bb1e7e55f13fc9ed1bacd1d983c4c6dd7f2c4870576a9408212b98e71",
+        "path": "CHECKPOINT-0032.pt",
+        "sha256": "e029d61f2d34b069d5bbbce5be215fb854b9e12286de0c437b9d8dc87b1db2d2"
+      },
+      "frozen_critics_unchanged": true,
+      "planned_requests": 160,
+      "replicate": 2026120701,
+      "returned_requests": 160,
+      "status": "complete"
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "arm": "actor_risk_text_rb_anchor",
+      "attempted_requests": 160,
+      "completed_updates": 32,
+      "final_checkpoint": {
+        "binding": {
+          "ancestor_file_sha256": "9cb8143bce026ef0fc56cd7d5b2a1c1ab2591bf132de5aa12cf37622f885af78",
+          "protocol_sha256": "511b5c1976fa0bd0eb1a992d970176028b39db74a79b9f3ef11d740c28eceefd",
+          "qualification": false,
+          "run_id": "hepta-29-32--r2026120702--actor_risk_text_rb_anchor",
+          "runtime": {
+            "device": "cpu",
+            "dtype": "float64",
+            "numpy": "2.2.6",
+            "python": "3.12.3",
+            "threads": 1,
+            "torch": "2.10.0+cpu"
+          },
+          "schema": "hepta.sampled-service-training-worker.v3",
+          "source_sha256": "c1f5efcc2d10876a9280472e9c6d32833d32d76be9e015889f8828a6399fbf55"
+        },
+        "completed_updates": 32,
+        "exported": true,
+        "history": {
+          "completed_episodes": 160,
+          "completed_updates": 32,
+          "mean": -0.40535091708456417,
+          "residual_sum": -64.85614673353027,
+          "schema": "hepta.v3.completed-residual-history",
+          "strength": 1.0
+        },
+        "model_sha256": "ac5d4d213c33d777adf7ccaa38945143c54a491854e69da7b195893148a54f6b",
+        "optimizer_sha256": "59b886e227b6b377ea2fa0acb7215efcf442afa33d1446328c4e451d6942e9eb",
+        "path": "CHECKPOINT-0032.pt",
+        "sha256": "9e609788e287bbfb3697fe490f034bac172fc2434f6d733bede952281d4136f4"
+      },
+      "frozen_critics_unchanged": true,
+      "planned_requests": 160,
+      "replicate": 2026120702,
+      "returned_requests": 160,
+      "status": "complete"
+    }
+  ],
+  "runtime": {
+    "device": "cpu",
+    "dtype": "float64",
+    "numpy": "2.2.6",
+    "python": "3.12.3",
+    "threads": 1,
+    "torch": "2.10.0+cpu"
+  },
+  "schema": "hepta.sampled-service-training-worker.v3",
+  "selection_dev_gradient_diagnostics_completed": false,
+  "source_sha256": "c1f5efcc2d10876a9280472e9c6d32833d32d76be9e015889f8828a6399fbf55",
+  "status": "complete_assigned_shard"
+}

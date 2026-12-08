@@ -27,7 +27,7 @@ are `sampled_training_update_v3.py`, `sampled_training_checkpoint_v3.py`, and
 
 The new files were formatted in a fresh complete checkout with the repository's
 `just fmt` requirement before sealing. The worker has independent source review;
-actual cloud qualification results and their archive identities must be reported
+actual runtime qualification results and their archive identities must be reported
 separately. A historical claim of 55 tests in the frozen original plan must not
 be copied as a new test result.
 
@@ -174,3 +174,11 @@ plain strings before serialization. It retains safe loading and requires a new
 complete qualification. The old worker manifest is included as
 `PRIOR_WORKER_SOURCE_MANIFEST.json`; an old qualification is never promoted as
 qualification for the corrected source.
+
+## Recorded execution status
+
+The [qualification and training evidence](../evidence/qualification_training_v1/README.md)
+records the actual successful same-source/runtime qualifications and the complete
+32-run training population. Scientific source bytes are unchanged. Held-out
+SELECTION/DEV and complete gradient diagnostics are reported only when their
+separate complete-population results are available.

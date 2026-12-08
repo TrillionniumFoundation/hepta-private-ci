@@ -1,0 +1,131 @@
+{
+  "evaluation_qualification": {
+    "actual_media_files": 992,
+    "analysis_tests": {
+      "errors": 0,
+      "failures": 0,
+      "run": 6,
+      "skipped": 0,
+      "synthetic_contract_fixtures_not_model_results": true
+    },
+    "archive_bytes": 49698341,
+    "archive_sha256": "381eb42dc03303a9a2d4570240bebd618dc5a14089962653398ffd742e957904",
+    "raw_core_gram_verified": true,
+    "requests": 248,
+    "results_sha256": "47eb89073c52c5bd752e80e35e1cf7caf1f9d01228987bf33ab5551514d03e57",
+    "status": "qualified"
+  },
+  "evaluation_source_sha256": "b950bf2a35d66405110d779e305bb34aeac10f506df435ad5b49d14903ac6de8",
+  "formal_training": {
+    "actual_media_files": 20480,
+    "actual_requests": 5120,
+    "archives": [
+      {
+        "bytes": 358146109,
+        "sha256": "5f72a9691524c46fd5369663a33f390d2b4b4ee818e0f672b89b17914462602e",
+        "task_id": "456586-ndu-formal-cpu-v2-shard-00",
+        "verified_files": 6344
+      },
+      {
+        "bytes": 362131848,
+        "sha256": "3d7561fc0637218ea591ba939b478501fedc0c2e1142201c42072240aea84b6e",
+        "task_id": "456586-ndu-formal-cpu-v2-shard-01",
+        "verified_files": 6729
+      },
+      {
+        "bytes": 360775324,
+        "sha256": "e01deed03cec82a4d1fa8e4c473514a2c8eeef8a9f607635354bfd7475915214",
+        "task_id": "456586-ndu-formal-cpu-v2-shard-02",
+        "verified_files": 6590
+      },
+      {
+        "bytes": 363146317,
+        "sha256": "430e3664c77b905bcd844d15bdf5473a233b221f09b9040dc8667c048b0de1dd",
+        "task_id": "456586-ndu-formal-cpu-v2-shard-03",
+        "verified_files": 6808
+      },
+      {
+        "bytes": 359875707,
+        "sha256": "7af1ce42331e690340a598266215e2bd824693aec04ecca980fea49ebe61284c",
+        "task_id": "456586-ndu-formal-cpu-v2-shard-04",
+        "verified_files": 6474
+      },
+      {
+        "bytes": 361704876,
+        "sha256": "784a649cee25f0a647280847c396f4ab648ba90cf6b74dee8df83143b531c67c",
+        "task_id": "456586-ndu-formal-cpu-v2-shard-05",
+        "verified_files": 6675
+      },
+      {
+        "bytes": 362196574,
+        "sha256": "a0e7663d72162625719005a3ba0a8a23cb3484b5af7ba77a9fdb2556aaa6d06a",
+        "task_id": "456586-ndu-formal-cpu-v2-shard-06",
+        "verified_files": 6736
+      },
+      {
+        "bytes": 361656384,
+        "sha256": "36dc9144c8c570e923f2e3258275aa1ec794fbf5ab74788b4b06987cd1b61a69",
+        "task_id": "456586-ndu-formal-cpu-v2-shard-07",
+        "verified_files": 6675
+      }
+    ],
+    "failed_trajectories": 0,
+    "runs": 32,
+    "total_updates": 1024,
+    "updates_each": 32
+  },
+  "gradient_diagnostic_results_in_this_commit": false,
+  "held_out_selection_dev_results_in_this_commit": false,
+  "interpretation": "actual training and execution qualification completed; no task efficacy, natural-semantic qualification or global optimality result claimed",
+  "model_population": {
+    "initial": 4,
+    "trained_final_endpoints": 32
+  },
+  "model_registry_sha256": "44c95abc1533f09d4edf01b315823af08116c5195531078887b0e9c8ff024799",
+  "runtime": {
+    "device": "cpu",
+    "dtype": "float64",
+    "numpy": "2.2.6",
+    "python": "3.12.3",
+    "threads": 1,
+    "torch": "2.10.0+cpu"
+  },
+  "schema": "hepta.accepted-sampled-ndu-training-evidence.v1",
+  "source_files_changed": false,
+  "training_component_tests": {
+    "errors": 0,
+    "expected_failures": 0,
+    "failures": 0,
+    "modules": [
+      "experiments.multimodal_output_portfolio.joint_hepta_20261029.test_sampled_hepta_torch_v3",
+      "experiments.multimodal_output_portfolio.joint_hepta_20261029.test_sampled_hepta_core_v3",
+      "experiments.multimodal_output_portfolio.joint_hepta_20261029.test_sampled_hepta_inference_v3",
+      "experiments.multimodal_output_portfolio.joint_hepta_20261029.test_sampled_runtime_v3",
+      "experiments.multimodal_output_portfolio.joint_hepta_20261029.test_sampled_replay_v3",
+      "experiments.multimodal_output_portfolio.joint_hepta_20261029.test_sampled_learning_v3",
+      "experiments.multimodal_output_portfolio.joint_hepta_20261029.test_sampled_execution_contract_v3",
+      "experiments.multimodal_output_portfolio.joint_hepta_20261029.test_sampled_hepta_kernel_v3"
+    ],
+    "skipped": 0,
+    "success": true,
+    "tests_run": 63,
+    "unexpected_successes": 0
+  },
+  "training_qualification": {
+    "actual_media_files": 640,
+    "archive_bytes": 434857640,
+    "archive_sha256": "fe43464b9d8ad111323400c3911384b5d73795d645dce872a8a586640c20a84c",
+    "checks": {
+      "all_frozen_critics_unchanged": true,
+      "checkpoint_roundtrips": 16,
+      "generator_action_path_nonzero_batches": 32,
+      "joint_gradient_comparisons": 24,
+      "passed": true
+    },
+    "requests": 160,
+    "results_sha256": "2c53e5e96e56905406ffa3a57b8fa2423e1f869672f1a88021ebc4dcba125ddd",
+    "status": "qualified"
+  },
+  "training_source_sha256": "c1f5efcc2d10876a9280472e9c6d32833d32d76be9e015889f8828a6399fbf55",
+  "verification_counter_correction": "original qualifier suffix counter omitted PNG and GIF; request-bound four-modality check verifies all 640 actual files without rerunning science"
+}

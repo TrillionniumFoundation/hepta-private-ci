@@ -92,10 +92,13 @@ module, and the actual evaluation/collection modules. These are independently
 reviewable changes; no existing research implementation or main branch is
 silently replaced.
 
-## Qualification status in this source-only commit
+## Actual qualification and complete training
 
-Actual qualification receipts are pending inclusion in this commit. The
-training and evaluation sources require their exact same-source/runtime
-receipts before formal use. Completed external executions, their full artifact
-verification and any subsequent results will be recorded in follow-up commits;
-this source-only commit does not assert an actual runtime qualification pass.
+[The evidence directory](evidence/qualification_training_v1/README.md) now
+contains the real 63-component/160-request training qualification, independent
+248-request evaluation qualification, all 32 completed training runs with
+5,120 actual requests, and complete archive/media verification. The scientific
+source manifests remain unchanged. The 36-model registry binds the four initial
+imports and every final endpoint. Formal SELECTION, DEV and the complete
+gradient diagnostic results are still pending in this evidence commit; no
+performance or global-optimality claim is made from training alone.
