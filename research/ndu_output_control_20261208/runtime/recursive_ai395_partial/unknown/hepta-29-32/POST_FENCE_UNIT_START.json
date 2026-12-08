@@ -1,0 +1,28 @@
+{
+  "request": {
+    "host": "ai395",
+    "executable": "/usr/bin/systemctl",
+    "args": [
+      "--user",
+      "show",
+      "hepta-runtime-job-1a256a6aa71-e37d-1d438.service",
+      "--property=LoadState,ActiveState,SubState,MainPID,ControlGroup"
+    ],
+    "cwd": "/home/qq/HeptaRuntimeTasks/ndu-recursive-harmonic-two-step-20261208-88bf4ebef313",
+    "nice": 10,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 2147483648,
+    "timeout_seconds": 30,
+    "idempotency_key": "ndu-recursive-harmonic-88bf-ai395-hepta29-post-fence-unit-observation-v1"
+  },
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"--user\",\n      \"show\",\n      \"hepta-runtime-job-1a256a6aa71-e37d-1d438.service\",\n      \"--property=LoadState,ActiveState,SubState,MainPID,ControlGroup\"\n    ],\n    \"created_unix_ms\": 1796751462967,\n    \"cwd\": \"/home/qq/HeptaRuntimeTasks/ndu-recursive-harmonic-two-step-20261208-88bf4ebef313\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/systemctl\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"ai395\",\n    \"id\": \"1a256bb9237-e37d-1d55e\",\n    \"idempotency_key\": \"ndu-recursive-harmonic-88bf-ai395-hepta29-post-fence-unit-observation-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a256bb9237-e37d-1d55e\",\n    \"request_digest\": \"feabfef603ac0468d830f0dfbc802caea547f79c8a466a6b619614ab6659a50f\",\n    \"request_fingerprint\": 18351041439228232808,\n    \"ssh_target\": \"ai395-lan\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a256bb9237-e37d-1d55e\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a256bb9237-e37d-1d55e\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

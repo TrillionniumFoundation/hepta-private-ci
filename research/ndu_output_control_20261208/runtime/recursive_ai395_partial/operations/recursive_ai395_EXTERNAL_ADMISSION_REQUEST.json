@@ -1,0 +1,28 @@
+{
+  "host": "ai395",
+  "executable": "/home/qq/.venvs/rocm10/bin/python",
+  "args": [
+    "-B",
+    "-c",
+    "import hashlib,pathlib,sys;p=pathlib.Path(sys.argv[1]);b=p.read_bytes();assert hashlib.sha256(b).hexdigest()=='7487b559432f50daa249546430a3316c1ba27ef5e663ae131d53b4521c19f6d6';sys.argv=[str(p),*sys.argv[2:]];exec(compile(b,str(p),'exec'),{'__name__':'__main__','__file__':str(p)})",
+    "/home/qq/HeptaRuntimeTasks/ndu-recursive-harmonic-two-step-20261208-88bf4ebef313/recursive_ai395_external_admission_v1.py",
+    "--provider-packet",
+    "/home/qq/HeptaRuntimeTasks/ndu-recursive-harmonic-two-step-20261208-88bf4ebef313/retention/ORIGINAL_PROVIDER_RECEIPT_PACKET_V1.json",
+    "--packet-sha256",
+    "74e4626e2cc5ddbeb89c27eee9257b6aa15e7ac332bad2cd7abe48969b9ef2b4",
+    "--output",
+    "/home/qq/HeptaRuntimeTasks/ndu-recursive-harmonic-two-step-20261208-88bf4ebef313/retention/ACTUAL_EXPORT_ADMISSION_V1.json"
+  ],
+  "cwd": "/home/qq/HeptaRuntimeTasks/ndu-recursive-harmonic-two-step-20261208-88bf4ebef313",
+  "nice": 10,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 2147483648,
+  "timeout_seconds": 120,
+  "idempotency_key": "ndu-recursive-harmonic-88bf-ai395-external-admission-v1",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
+}

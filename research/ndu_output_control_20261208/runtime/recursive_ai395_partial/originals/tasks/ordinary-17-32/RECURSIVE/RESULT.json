@@ -1,0 +1,440 @@
+{
+  "D_result_sha256": "83377af6c0d593d2f9da90f2dc2bec505af8cfc50b82b646b86a2362099d126f",
+  "actual_core_transitions": 53,
+  "actual_encoded_prefixes": 17,
+  "actual_media_files": 144,
+  "actual_terminal_emissions": 36,
+  "ancestor": "ordinary-17-32",
+  "case": {
+    "formal_TRAIN_DEV_TEST_constructed": false,
+    "namespace": "hepta-two-step-positive-harmonic-20261208-v1/qualification",
+    "source_id": 0,
+    "source_receipt": {
+      "factors": {
+        "cx": 7.607318170303891,
+        "cy": 5.370593884359444,
+        "phase": -0.04849801209197835,
+        "shape": 0,
+        "tone": 1
+      },
+      "finite_prng_independence_certified": false,
+      "namespace": "hepta-two-step-positive-harmonic-20261208-v1/qualification",
+      "numpy_version": "2.5.2",
+      "observation_sha256": "af1bf894f72615ed88c866b47f32ce90e5f026e99f9fd9e9ba70d80acc12679e",
+      "profile": "hepta.conditional-mechanism.integer-observable.v4",
+      "real_language_or_natural_media": false,
+      "seed": 3314531145803642755,
+      "source_id": 0
+    },
+    "subset": 9
+  },
+  "dynamic_controller_or_training_gain_claimed": false,
+  "exact_recursive_NDU_gradient_claimed": false,
+  "finite_gradient_does_not_certify_full_law_unbiasedness_or_second_moments": true,
+  "finite_gradient_primitive": "U0_JK=.5+.5*sum(n=0..13)(1-q0_J)^n",
+  "formal_TRAIN_DEV_TEST_consumed": false,
+  "gradient_statistics": {
+    "action_embedding.weight": {
+      "None": false,
+      "elements": 160,
+      "l2": 0.1756011546160947,
+      "nonzero": 32
+    },
+    "adapters.audio.0.bias": {
+      "None": false,
+      "elements": 32,
+      "l2": 0.004545200945505991,
+      "nonzero": 32
+    },
+    "adapters.audio.0.weight": {
+      "None": false,
+      "elements": 3072,
+      "l2": 0.02592263630638174,
+      "nonzero": 3072
+    },
+    "adapters.image.0.bias": {
+      "None": false,
+      "elements": 32,
+      "l2": 0.002483265553407562,
+      "nonzero": 32
+    },
+    "adapters.image.0.weight": {
+      "None": false,
+      "elements": 3072,
+      "l2": 0.016598027244838463,
+      "nonzero": 3072
+    },
+    "adapters.text.0.bias": {
+      "None": false,
+      "elements": 32,
+      "l2": 0.0040205249705189934,
+      "nonzero": 32
+    },
+    "adapters.text.0.weight": {
+      "None": false,
+      "elements": 3072,
+      "l2": 0.027154258706831455,
+      "nonzero": 3072
+    },
+    "adapters.video.0.bias": {
+      "None": false,
+      "elements": 32,
+      "l2": 0.003637213391307747,
+      "nonzero": 32
+    },
+    "adapters.video.0.weight": {
+      "None": false,
+      "elements": 3072,
+      "l2": 0.023852409352214176,
+      "nonzero": 3072
+    },
+    "audio_encoder.0.bias": {
+      "None": false,
+      "elements": 32,
+      "l2": 0.1775703440278461,
+      "nonzero": 32
+    },
+    "audio_encoder.0.weight": {
+      "None": false,
+      "elements": 65536,
+      "l2": 0.0,
+      "nonzero": 0
+    },
+    "core.layers.0.channel_gates.bias": {
+      "None": false,
+      "elements": 64,
+      "l2": 0.04702352915021207,
+      "nonzero": 51
+    },
+    "core.layers.0.channel_gates.weight": {
+      "None": false,
+      "elements": 4096,
+      "l2": 0.29420231598601715,
+      "nonzero": 3264
+    },
+    "core.layers.0.content_input.bias": {
+      "None": false,
+      "elements": 32,
+      "l2": 0.025634832491186692,
+      "nonzero": 32
+    },
+    "core.layers.0.content_input.weight": {
+      "None": false,
+      "elements": 1024,
+      "l2": 0.14789957561384237,
+      "nonzero": 1024
+    },
+    "core.layers.0.content_state.weight": {
+      "None": false,
+      "elements": 1024,
+      "l2": 0.07271859252855595,
+      "nonzero": 1024
+    },
+    "core.layers.0.drift_bias": {
+      "None": false,
+      "elements": 32,
+      "l2": 1.2047244275152988,
+      "nonzero": 32
+    },
+    "core.layers.0.drift_input.weight": {
+      "None": false,
+      "elements": 1024,
+      "l2": 2.5662731257256914,
+      "nonzero": 1024
+    },
+    "core.layers.0.norm.bias": {
+      "None": false,
+      "elements": 32,
+      "l2": 0.2882225561000192,
+      "nonzero": 32
+    },
+    "core.layers.0.norm.weight": {
+      "None": false,
+      "elements": 32,
+      "l2": 0.29581666347402685,
+      "nonzero": 32
+    },
+    "core.layers.0.output.weight": {
+      "None": false,
+      "elements": 1024,
+      "l2": 0.08930037537712689,
+      "nonzero": 1024
+    },
+    "core.layers.0.raw_adaptation": {
+      "None": false,
+      "elements": 32,
+      "l2": 0.05501902252526443,
+      "nonzero": 20
+    },
+    "core.layers.0.raw_adaptation_decay": {
+      "None": false,
+      "elements": 32,
+      "l2": 0.0,
+      "nonzero": 0
+    },
+    "core.layers.0.raw_boundary": {
+      "None": false,
+      "elements": 32,
+      "l2": 1.289272879491469,
+      "nonzero": 32
+    },
+    "core.layers.0.raw_content_rate": {
+      "None": false,
+      "elements": 32,
+      "l2": 0.0025955434194230046,
+      "nonzero": 32
+    },
+    "core.layers.0.raw_diffusion": {
+      "None": false,
+      "elements": 32,
+      "l2": 0.8367916520994174,
+      "nonzero": 32
+    },
+    "core.layers.0.raw_recovery": {
+      "None": false,
+      "elements": 32,
+      "l2": 0.032499222495339146,
+      "nonzero": 31
+    },
+    "core.layers.0.raw_regeneration": {
+      "None": false,
+      "elements": 32,
+      "l2": 0.13502641308070715,
+      "nonzero": 20
+    },
+    "emissions.audio.0.bias": {
+      "None": false,
+      "elements": 64,
+      "l2": 0.0031186961291701067,
+      "nonzero": 64
+    },
+    "emissions.audio.0.weight": {
+      "None": false,
+      "elements": 4096,
+      "l2": 0.015097609784267243,
+      "nonzero": 4096
+    },
+    "emissions.audio.2.bias": {
+      "None": false,
+      "elements": 1024,
+      "l2": 0.0009987928828357865,
+      "nonzero": 1024
+    },
+    "emissions.audio.2.weight": {
+      "None": false,
+      "elements": 65536,
+      "l2": 0.0031162107865836046,
+      "nonzero": 65536
+    },
+    "emissions.image.0.bias": {
+      "None": false,
+      "elements": 64,
+      "l2": 4.094581079688852e-05,
+      "nonzero": 64
+    },
+    "emissions.image.0.weight": {
+      "None": false,
+      "elements": 4096,
+      "l2": 0.00030159096282870605,
+      "nonzero": 4096
+    },
+    "emissions.image.2.bias": {
+      "None": false,
+      "elements": 768,
+      "l2": 0.0002546327570110883,
+      "nonzero": 768
+    },
+    "emissions.image.2.weight": {
+      "None": false,
+      "elements": 49152,
+      "l2": 0.001879440825343773,
+      "nonzero": 49152
+    },
+    "emissions.text.bias": {
+      "None": false,
+      "elements": 80,
+      "l2": 0.009018297410784625,
+      "nonzero": 80
+    },
+    "emissions.text.weight": {
+      "None": false,
+      "elements": 5120,
+      "l2": 0.064090766983449,
+      "nonzero": 5120
+    },
+    "emissions.video.0.bias": {
+      "None": false,
+      "elements": 96,
+      "l2": 0.00010259439385627495,
+      "nonzero": 96
+    },
+    "emissions.video.0.weight": {
+      "None": false,
+      "elements": 6144,
+      "l2": 0.0007141610282425938,
+      "nonzero": 6144
+    },
+    "emissions.video.2.bias": {
+      "None": false,
+      "elements": 3072,
+      "l2": 0.00045378274847721506,
+      "nonzero": 3072
+    },
+    "emissions.video.2.weight": {
+      "None": false,
+      "elements": 294912,
+      "l2": 0.004017938365410674,
+      "nonzero": 294912
+    },
+    "encoder_fusion.0.bias": {
+      "None": false,
+      "elements": 32,
+      "l2": 0.22855378280983119,
+      "nonzero": 32
+    },
+    "encoder_fusion.0.weight": {
+      "None": false,
+      "elements": 4096,
+      "l2": 1.4459081344707765,
+      "nonzero": 4096
+    },
+    "feedback_projection.bias": {
+      "None": false,
+      "elements": 32,
+      "l2": 0.1756011546160947,
+      "nonzero": 32
+    },
+    "feedback_projection.weight": {
+      "None": false,
+      "elements": 96,
+      "l2": 0.0,
+      "nonzero": 0
+    },
+    "image_encoder.0.bias": {
+      "None": false,
+      "elements": 32,
+      "l2": 0.30065005872997386,
+      "nonzero": 32
+    },
+    "image_encoder.0.weight": {
+      "None": false,
+      "elements": 49152,
+      "l2": 0.9425126577583585,
+      "nonzero": 36864
+    },
+    "initial_slots.bias": {
+      "None": false,
+      "elements": 128,
+      "l2": 0.046468401292367234,
+      "nonzero": 128
+    },
+    "initial_slots.weight": {
+      "None": false,
+      "elements": 4096,
+      "l2": 0.15630307963115486,
+      "nonzero": 4096
+    },
+    "token_encoder.weight": {
+      "None": false,
+      "elements": 4096,
+      "l2": 0.04311812283916061,
+      "nonzero": 96
+    },
+    "transition_input.bias": {
+      "None": false,
+      "elements": 32,
+      "l2": 0.1756011546160947,
+      "nonzero": 32
+    },
+    "transition_input.weight": {
+      "None": false,
+      "elements": 3072,
+      "l2": 0.9528558132577121,
+      "nonzero": 3072
+    },
+    "video_encoder.0.bias": {
+      "None": false,
+      "elements": 32,
+      "l2": 0.15161642186474222,
+      "nonzero": 32
+    },
+    "video_encoder.0.weight": {
+      "None": false,
+      "elements": 4096,
+      "l2": 0.022664468894842724,
+      "nonzero": 4096
+    }
+  },
+  "main_D_trees": 4,
+  "model_unchanged": true,
+  "normalizer_result_sha256": "8c9b637175578c43383ff541af8bfddc92e4a9274145f9b8aa083bb18b3ee802",
+  "normalizer_trees": 12,
+  "optimizer_updates": 0,
+  "packet_negatives": [
+    {
+      "message": "Different complete recursive laws or roles",
+      "name": "same_D_as_normalizer",
+      "rejected": "ValueError"
+    },
+    {
+      "message": "Different complete recursive laws or roles",
+      "name": "changed_target_condition",
+      "rejected": "ValueError"
+    },
+    {
+      "message": "Changed tree values/profile",
+      "name": "returned_X_changed",
+      "rejected": "ValueError"
+    },
+    {
+      "message": "Changed raw D",
+      "name": "returned_D_changed",
+      "rejected": "ValueError"
+    },
+    {
+      "message": "Unsealed or incomplete recursive tree",
+      "name": "unsealed_partial_normalizer",
+      "rejected": "ValueError"
+    }
+  ],
+  "profile": "hepta.harmonic-real-generator.two-step-capped12.v1.qualification",
+  "realized_leaf_counts": {
+    "D": [
+      3,
+      1,
+      1,
+      1
+    ],
+    "NORMALIZER": [
+      5,
+      1,
+      2,
+      2,
+      3,
+      2,
+      3,
+      1,
+      3,
+      1,
+      3,
+      1
+    ],
+    "TARGET_REPLAY": [
+      3
+    ]
+  },
+  "replay_result_sha256": "6063a850ee41bdaa93be916c0853354524fc223579e6ef13e15a29d5d6766c1c",
+  "root_gradient_result_sha256": "5941754574b8feb41a4491f11912362b73bb55ed928bd7d8681b065f22ede017",
+  "status": "qualified",
+  "target_noninterference": {
+    "actual_replayed_leaves": 3,
+    "changed_target_tree_X": 0.960435130444678,
+    "main_tree_X": 0.910474720753834,
+    "objective_identity_changed_only": true,
+    "raw_prefix_leaves_media_rng_equal": true,
+    "replay_excluded_from_D_and_A": true,
+    "same_role_draw_tree_prefix_leaf_coin_seeds": true
+  },
+  "target_replay_trees": 1,
+  "wall_seconds_before_receipt": 0.8015710460022092
+}
