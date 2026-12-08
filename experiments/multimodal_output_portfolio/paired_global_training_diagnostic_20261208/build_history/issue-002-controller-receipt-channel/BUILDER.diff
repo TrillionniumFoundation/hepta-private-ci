@@ -1,0 +1,12 @@
+--- build_final_candidate_v1.py.before
++++ build_final_candidate_v1.py
+@@ -117,6 +117,9 @@
+     protocol["transport"].update({"mounted_artifact_scope": c.MOUNT_ARTIFACT_SCOPE,
+         "mount_version_evidence": c.MOUNT_VERSION_EVIDENCE, "provider_reported_mounted_version_claimed": False,
+         "provider_stdout_and_router_sidecars_preserved_at_predecessor_not_required_in_mount": True,
++        "post_collection_ADMITTED_TASK_and_COHORT_READY_transport":
++            "complete_original_bytes_and_SHA256_embedded_in_next_original_source_CONFIG_not_from_mount",
++        "checkpoint_STEP_TASK_and_checkpoint_sidecar_transport": "extract_only_from_original_version_mounted_complete_archive",
+         "unknown_files_in_selected_source_mount_block_admission": True,
+         "unknown_mount_files_are_inventoried_and_charged_before_failure": True,
+         "registered_artifact_sets_come_from_complete_original_provider_collect_receipts": True})

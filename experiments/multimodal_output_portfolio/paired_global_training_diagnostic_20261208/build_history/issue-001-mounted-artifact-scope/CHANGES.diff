@@ -1,0 +1,157 @@
+--- paired_diagnostic_contract_v1.py.before
++++ paired_diagnostic_contract_v1.py
+@@ -26,6 +26,8 @@
+ BASE_ARCHIVE = "794903b909a9e09e8f0893d42759dae2e10b1e2e09acf56111299cc0b1267f3d"
+ ANCESTOR_MANIFEST = "8c9886d38db879fe86a6904e1c19ba19f5ed604d5db89231ef9adf4d5277c9e0"
+ ENVIRONMENT = "7ac453e7d60281a7e9f9a085cff1c0be9e8ffcb0cc936ed4ed870830a0213e2d"
++MOUNT_ARTIFACT_SCOPE = "original_kaggle_working_artifacts_excluding_provider_logs_and_router_metadata"
++MOUNT_VERSION_EVIDENCE = "explicit_kernel_source_intent_and_byte_identity_to_original_v1"
+ LOCKED_QUALIFICATION_MODULES = {
+     "paired_global_objective_v1.py": "4886dbf2ca08d8cc6df071ed04e0206cc891882a1c335dd1e222e6092937d4b9",
+     "paired_global_multiplier_v1.py": "e4daef2ccf1aaa1d7cc7dc967dbbcc395aaa6d2def0a00fbe0f45f4d55e18700",
+@@ -133,7 +135,11 @@
+     require(value["cold_transport_admission"] is None
+             and value["cold_transport_mode"] == "within_each_original_task_before_any_neural_or_optimizer_call"
+             and set(value["initial_transport_anchors"]) == set(ANCESTORS)
+-            and value["private_checkpoint_transport"] == "same_account_original_owner_slug_explicit_version_no_bare_latest",
++            and value["private_checkpoint_transport"] == "same_account_original_owner_slug_explicit_version_no_bare_latest"
++            and value["transport"]["mounted_artifact_scope"] == MOUNT_ARTIFACT_SCOPE
++            and value["transport"]["mount_version_evidence"] == MOUNT_VERSION_EVIDENCE
++            and value["transport"]["provider_reported_mounted_version_claimed"] is False
++            and value["transport"]["unknown_files_in_selected_source_mount_block_admission"] is True,
+             "Cold transport is an actual phase of the original task, not a separate probe or assumed prior success")
+     require(value["predecessor_rule"] == "one_complete_admitted_immediate_predecessor_no_retry_no_failed_prefix"
+             and value["readout_gate"] == "all_18_original_updates_complete_and_admitted_before_any_readout"
+--- paired_diagnostic_admission_v1.py.before
++++ paired_diagnostic_admission_v1.py
+@@ -10,7 +10,8 @@
+ 
+ from paired_diagnostic_contract_v1 import (
+     ANCESTORS, ARMS, BASE_ARCHIVE, BASE_SOURCE, ENVIRONMENT, LOCKED_QUALIFICATION_MODULES,
+-    PROFILE, QUALIFICATION_PROTOCOL, QUALIFICATION_SOURCE, READOUT_COUNTS, READOUT_TOTALS, STEP_COUNTS,
++    MOUNT_ARTIFACT_SCOPE, MOUNT_VERSION_EVIDENCE, PROFILE, QUALIFICATION_PROTOCOL, QUALIFICATION_SOURCE,
++    READOUT_COUNTS, READOUT_TOTALS, STEP_COUNTS,
+     TRAIN_TOTALS, identity, read_pinned, regular, require, run_binding, sha, task_rows, write_json,
+ )
+ 
+@@ -64,8 +65,38 @@
+         require(sha(regular(root, name)) == pin, "Frozen estimator bytes changed")
+ 
+ 
++def artifact_index(rows):
++    """Canonical original working artifacts; provider logs/router metadata are separate."""
++    require(type(rows) is list and 1 <= len(rows) <= 32, "Missing or oversized original artifact set")
++    names = []
++    for row in rows:
++        require(type(row) is dict and set(row) == {"path", "bytes", "sha256"}, "Unknown artifact descriptor fields")
++        name = row["path"]; relative = PurePosixPath(name)
++        require(type(name) is str and name and "\\" not in name and not relative.is_absolute()
++                and ".." not in relative.parts and str(relative) == name and name != "."
++                and type(row["bytes"]) is int and row["bytes"] >= 0
++                and type(row["sha256"]) is str and len(row["sha256"]) == 64
++                and all(c in "0123456789abcdef" for c in row["sha256"]), "Unsafe original artifact descriptor")
++        names.append(name)
++    require(names == sorted(names) and len(set(names)) == len(names)
++            and "hepta-execution-manifest.json" in names, "Repeated, unordered or incomplete artifact index")
++    return identity(rows)
++
++
+ def admit_cold_transport(path, pin, protocol, protocol_pin, task, parent):
+     value = read_pinned(path, pin)
++    artifacts = parent["registered_working_artifacts"]
++    artifact_pin = artifact_index(artifacts)
++    require(artifact_pin == parent["registered_working_artifacts_sha256"]
++            and value["artifact_scope"] == MOUNT_ARTIFACT_SCOPE
++            and value["registered_working_artifacts_sha256"] == artifact_pin
++            and value["mounted_working_artifacts"] == artifacts
++            and value["mounted_artifact_inventory_is_complete"] is True
++            and value["all_registered_working_artifacts_hashes_verified"] is True
++            and value["unexpected_mount_files"] == [] and value["mount_symlinks_or_special_files"] == []
++            and value["actual_mounted_artifact_bytes"] == sum(row["bytes"] for row in artifacts)
++            and value["provider_logs_and_router_metadata_required_in_mount"] is False,
++            "Selected source mount must equal every registered original working artifact, without unknown files")
+     require(value["schema"] == PROFILE + ".cold-input-admission"
+             and value["status"] == "complete_original_version_inputs_verified"
+             and value["protocol_sha256"] == protocol_pin
+@@ -74,9 +105,10 @@
+             and value["expected_parent"] == parent
+             and value["provider"] == "kaggle" and value["account"] == "qiqian"
+             and value["source_account_matches_consumer"] is True
+-            and value["observed_mounted_original_version"] == parent["original_notebook_version"] == 1
++            and parent["original_notebook_version"] == 1
+             and value["kernel_source"] == parent["original_notebook_ref"] + "/1"
+-            and value["complete_original_source_outputs_hashes_verified"] is True
++            and value["version_evidence"] == MOUNT_VERSION_EVIDENCE
++            and value["provider_reported_mount_version"] is None
+             and value["all_26_original_archive_parts_verified"] is True
+             and value["complete_original_archive_tree_verified"] is True
+             and value["complete_archive_sha256"] == parent["complete_archive_sha256"]
+@@ -85,11 +117,13 @@
+             and value["checkpoint_bytes"] == parent["checkpoint_bytes"]
+             and value["all_input_and_temporary_copy_storage_charged"] is True
+             and type(value["actual_input_storage_bytes"]) is int and value["actual_input_storage_bytes"] > 0
+-            and value["actual_input_storage_bytes"] <= value["actual_total_owned_storage_bytes"] <= 2 * 2**30
++            and value["actual_mounted_artifact_bytes"] <= value["actual_input_storage_bytes"]
++                <= value["actual_total_owned_storage_bytes"] <= 2 * 2**30
+             and value["neural_calls"] == value["model_constructions"] == value["optimizer_updates"] == value["Torch_imports"] == 0,
+             "Original-task mount/version/manifest/archive/raw/checkpoint admission failed before science")
+     return {"input_admission_sha256": pin, "expected_parent": parent,
+-        "private_versioned_transport_actually_verified_in_this_original_task": True,
++        "private_input_bytes_bound_to_explicit_original_version_in_this_task": True,
++        "version_evidence": MOUNT_VERSION_EVIDENCE, "provider_reported_mount_version": None,
+         "separate_probe_or_substitute_scientific_attempt": False}
+ 
+ 
+@@ -112,6 +146,9 @@
+     require(type(row["complete_archive_sha256"]) is str and len(row["complete_archive_sha256"]) == 64
+             and type(row["complete_tree_sha256"]) is str and len(row["complete_tree_sha256"]) == 64,
+             "Original predecessor full raw/archive provenance is absent")
++    require(artifact_index(row["registered_working_artifacts"]) == row["registered_working_artifacts_sha256"]
++            and type(row["original_router_collect_sha256"]) is str and len(row["original_router_collect_sha256"]) == 64,
++            "Original admitted working artifact set or its provider collection binding is absent")
+     return row
+ 
+ 
+@@ -140,6 +177,9 @@
+     parent = {"kind": "complete_diagnostic_training_checkpoint", "original_task_key": expected["execution_key"],
+         "original_task_sha256": admitted["scientific_task_sha256"],
+         "original_notebook_ref": admitted["provider_binding"]["notebook_ref"], "original_notebook_version": 1,
++        "original_router_collect_sha256": admitted["original_router_collect_sha256"],
++        "registered_working_artifacts": admitted["registered_working_artifacts"],
++        "registered_working_artifacts_sha256": admitted["registered_working_artifacts_sha256"],
+         "complete_archive_sha256": admitted["complete_archive_sha256"], "complete_tree_sha256": admitted["complete_tree_sha256"],
+         "checkpoint_member": "scientific_result/UPDATE/COMPLETE_CHECKPOINT.pt",
+         "checkpoint_file_sha256": checkpoint["file_sha256"], "checkpoint_bytes": checkpoint["bytes"]}
+--- DRAFT_DESIGN.zh-CN.md.before
++++ DRAFT_DESIGN.zh-CN.md
+@@ -1,6 +1,6 @@
+ # Proper pair：18 次更新与完整 checkpoint 冷交接诊断
+ 
+-**这是不可执行的草案。** 本候选只进行源码与协议审查，没有 import Torch，没有 native generation，没有 optimizer update。前置 paired/global 资格使用已经封存的 `37b14af…` source、`1fa9d064…` protocol 和 `f1d0025a…` archive；其全部五个原任务、完整保全和官方 attempted-ledger 总门必须实际通过，并将最终三份准入 receipt 的 SHA 写进本协议，才可以封存本诊断。
++**本诊断尚未执行。** 本候选只进行源码与协议审查，没有 import Torch，没有 native generation，没有 optimizer update。前置 paired/global 资格使用已经封存的 `37b14af…` source、`1fa9d064…` protocol 和 `f1d0025a…` archive；其全部五个原任务已经完整通过科学与官方 attempted-ledger 双门，原 `QUALIFIED.json` 的 SHA 为 `dd1163b1081d53585dbd94505109ddad2a4e771c674019ce5043beddc86a868f`。新协议绑定这份总门及原科学、官方两份准入 receipt 的精确 bytes。科学源码封存不等于 provider 执行授权，实际执行仍需完成操作封装与原任务完整留存审查。
+ 
+ 本次要关闭的是“正确的 paired/global objective 能否进入真实全图 Adam 更新、完整 checkpoint 和固定读出”的接口问题。三步诊断没有训练优越性、跨 seed 稳健性、条件校准或泛化的统计功效。全局 harmonic 目标的正标量梯度重标度本身也不构成一种新的生成机制。
+ 
+@@ -58,7 +58,13 @@
+ 
+ 固定使用同一 Kaggle account、`owner/unique-original-slug/1`；拒绝 bare latest、其他账户、版本不符、manifest、archive 或 checkpoint 不符。初始训练任务与初始 readout 以同祖先已经完整通过的 qualification 原 notebook/version 为挂载锚点，核其完整 archive 和原 `MODEL_BEFORE.pt`。这个初值 packet 没有 Adam，不会被描述成 Adam cold-restore 资格；初始 optimizer 是相同的空 Adam。续步和最终 readout 使用同 run 的完整已准入训练 checkpoint，包含全部 Adam/history。
+ 
+-操作外壳必须先核原 provider execution manifest、全部 26 分片、整 archive SHA、完整 raw exact set/每文件 SHA、原 TASK、目标 checkpoint bytes，并输出属于**当前原 task**的 `COLD_INPUT_ADMISSION.json`。它绑定当前 source/protocol/key/logical ID、原 owner/ref/version、archive/tree/checkpoint，以及实测输入和临时存储计量；这一步 model construction、Torch import、neural call、optimizer update 均为零。科学 outer 读取并验证该原事实后才 import 神经 runtime。任何 mount 或绑定失败会冻结这个原任务并保全 failure prefix，不能换 key 再提交。
++挂载集合严格指原 Kaggle working artifacts。两个初始资格锚点各为原 `COLLECT.outputs.files` 中的 30 件 artifacts：29 件被原 hepta execution manifest 索引，加 manifest 自身；其完整排序 `{path, bytes, sha256}` 列表及 canonical SHA 写入协议。原 provider stdout 与两份 router/controller sidecars 在前驱中完整、独立保全，不能假定它们随 `kernel-source` 挂载。后续训练前驱也从其原已准入 COLLECT 固定完整 working artifact 集合。
++
++操作外壳先对选定 source mount subtree 作完整 inventory，逐 byte 核对该原 artifact 集合，再核原 execution manifest、全部 26 分片、整 archive SHA、完整 raw exact set/每文件 SHA、原 TASK、目标 checkpoint bytes，输出属于**当前原 task**的 `COLD_INPUT_ADMISSION.json`。未知、重复、缺失、symlink 或特殊文件先记入实际 inventory 与计量，再阻止科学准入，不能悄悄忽略额外文件。
++
++版本证据是**固定 `owner/slug/1` source intent 与全部挂载 artifacts 对原 version 1 的 byte identity**。没有 provider 返回的 mounted-version metadata 时，`provider_reported_mount_version` 必须为 null；不能把上述组合证据写成“服务端已观察到挂载版本 1”。原 source notebook 的版本 1 已由前驱官方 receipt 绑定，与后继实际 mount 尚未发生是两件事。
++
++输入准入绑定当前 source/protocol/key/logical ID、原 owner/ref/version、artifact 集合、archive/tree/checkpoint，以及实测输入和临时存储计量；这一步 model construction、Torch import、neural call、optimizer update 均为零。科学 outer 读取并验证该原事实后才 import 神经 runtime。任何 mount 或绑定失败会冻结这个原任务并保全 failure prefix，不能换 key 再提交。
+ 
+ 前驱原 full raw/archive 已在其原任务中完整、独立留存。后继保存完整被消费的 checkpoint、sidecar、原 STEP/TASK/ADMITTED receipts 与前驱 archive/tree/provider identity 引用，**不递归重新导出全部旧 raw**。挂载输入、临时重建、解包和 checkpoint 副本仍完整计入本任务存储。所有本次新输出和失败前缀都必须保全，不能用引用旧任务为借口删本次数据。
+ 
+@@ -85,6 +91,6 @@
+ | `paired_diagnostic_admission_v1.py` | 纯文件资格、前驱、18条完整链与8读出总门 |
+ | `run_paired_diagnostic_v1.py` | 外层源/runtime/input gate，覆盖 init/CLAIM/科学/封存失败 |
+ 
+-当前还需填写真实 complete-five-part gate 与两个初始私有 mount anchor pins，完成 outer/collector 与操作外壳的独立审查，封存新协议和 26 个原 logical keys，再按已授权范围执行。外层捕获 initializer、INITIAL_CHECKPOINT、CLAIM 及其之后的异常；如果 optimizer 曾返回但最终 receipt 未产生，失败记录会保留实际可观测进度，不把缺 receipt 误报成零更新。
++真实 complete-five-part gate 与两个初始私有 anchor 已由原件绑定；它们证明前驱科学与完整保全，不证明新任务实际 mount 已成功。执行只允许封存协议的 26 个原 logical keys；每个原任务内部还须通过 0-neural 冷输入门，并独立通过最终科学、资源、留存与官方原任务账本准入。外层捕获 initializer、INITIAL_CHECKPOINT、CLAIM 及其之后的异常；如果 optimizer 曾返回但最终 receipt 未产生，失败记录会保留实际可观测进度，不把缺 receipt 误报成零更新。
+ 
+ 成功只关闭这一新 proper-pair 目标的有限更新接口和完整续训链。它不提供 dynamic portfolio choice、actor improvement、learned critic 校准、STOP 标尺或全模态大模型能力的证据。
