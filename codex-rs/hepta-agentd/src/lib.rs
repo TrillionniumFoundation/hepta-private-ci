@@ -56,6 +56,8 @@ mod research_frozen_features_entry;
 mod research_frozen_program_entry;
 #[cfg(unix)]
 mod research_fresh_readout_entry;
+#[cfg(unix)]
+mod research_continued_readout_entry;
 mod authored_goal_error_root;
 pub use frozen_software_feature_basis::FrozenSoftwareFeatureBasisV1;
 pub use frozen_software_feature_source::{FrozenSoftwareFeaturesV1,FrozenSoftwareActivationV1};
@@ -67,8 +69,12 @@ pub use research_frozen_features_entry::{ResearchFeatureCaptureModeV1,ResearchFr
 pub use research_frozen_program_entry::{ResearchReadoutMemoryModeV1,ResearchFrozenProgramTaskV1,ResearchFrozenProgramResultV1,ResearchReadoutShadowPlanV1,execute_research_frozen_program_v1,execute_research_frozen_program_shadow_v1};
 #[cfg(unix)]
 pub use research_frozen_program_entry::{ResearchReadoutSourceSessionPlanV2,execute_research_frozen_program_session_shadow_v2};
+#[cfg(target_os="linux")]
+pub use research_learning_namespace::{ResearchReadoutSessionPredecessorV1,ResearchLearnedDecisionPlanV1,ResearchLearnedProgramResultV1,execute_research_learned_program_v1};
 #[cfg(unix)]
 pub use research_fresh_readout_entry::{ResearchOriginalReceptionReferenceV1,ResearchFreshReadoutTaskV1,ResearchFreshReadoutResultV1,train_research_fresh_readout_v1,train_publish_research_fresh_readout_v1,recover_research_fresh_readout_v1};
+#[cfg(unix)]
+pub use research_continued_readout_entry::{ResearchContinuedReadoutParentV2,ResearchContinuedReadoutTaskV2,ResearchContinuedReadoutResultV2,continue_publish_research_readout_v2};
 pub use authored_goal_error_root::{AuthoredGoalErrorRootV1,AuthoredGoalErrorRootPinsV1,AUTHORED_GOAL_ERROR_ROOT_PROFILE_V1};
 pub mod cell_split_owner;
 mod client;
@@ -674,8 +680,13 @@ pub use research_learning_namespace::ResearchLearningNamespaceV1;
 #[cfg(unix)]
 pub use research_learning_namespace::ResearchLearningPathsV1;
 #[cfg(unix)]
+pub use research_learning_namespace::{ResearchRetainedSourcePinV1,ResearchRetainedToolActionV1,ResearchRetainedToolTaskV1,
+    ResearchRetainedToolResultV1,execute_research_retained_tool_v1};
+#[cfg(unix)]
 pub use research_learning_namespace::{ResearchToolOriginalReferenceV1,ResearchToolStateTaskV1,
-    ResearchToolWindowReferenceV1,ResearchToolStateResultV1,initialize_research_tool_state_v1};
+    ResearchToolWindowReferenceV1,ResearchToolStateBatchTaskV1,ResearchToolStateContinueTaskV1,ResearchToolStateResultV1,initialize_research_tool_state_v1,initialize_research_tool_state_batches_v1};
+#[cfg(unix)]
+pub use research_learning_namespace::continue_research_tool_state_v1;
 
 #[cfg(unix)]
 mod file_learning_custody;

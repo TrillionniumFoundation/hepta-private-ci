@@ -1,0 +1,12 @@
+{
+  "schema": "hepta.original-return-local-collection-failure.v1",
+  "source_sha256": "bbefeb73d85fe1ce0da214ac13f9a5d39c6caf0f76670bb0de561609cd27af9b",
+  "error": "ValueError: actual successful wrapper and child return framing",
+  "cause": "The actual wrapper prints the already newline-terminated child stream, adding a final blank line; the original collection assertion expected exactly two splitlines.",
+  "writes_before_failure": 0,
+  "original_remote_execution_repeated": false,
+  "numeric_calls": 0,
+  "tool_wall_seconds": 3.9549e-05,
+  "process_CPU_seconds": "NOT_INSTRUMENTED",
+  "original_process_and_raw_read_pages": "unchanged"
+}

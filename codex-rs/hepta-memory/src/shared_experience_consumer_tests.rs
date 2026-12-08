@@ -182,13 +182,22 @@ async fn summary_grant_exposes_only_summary_and_owner_checked_citation_commitmen
     .await
     .unwrap();
     outcome.source_postcheck.unwrap();
-    // The exported evidence has no citation-body accessor or field. The only
-    // textual record obtainable through its public API is the granted Memory.
+    // Metadata does not expose private citation text. The only full textual
+    // source record available through this entry remains the granted Memory.
     assert_eq!(outcome.outcome[0].0, *original);
     assert_eq!(
         outcome.outcome[0].0.memory().content,
         "authorized short summary"
     );
+    let metadata = with_shared_replay_sources_v1(
+        &fixture.consumer, &fixture.purpose, &[fixture.batch()], exact,
+        |entry| entry.sources()[0].original_citation_metadata_bytes().to_vec(),
+    ).await.unwrap();
+    metadata.source_postcheck.unwrap();
+    let expected = serde_json::to_vec(&(&citation.id, &citation.scope, citation.kind,
+        &citation.content_sha256, citation.content.len() as u64, citation.observed_at_unix_seconds)).unwrap();
+    assert_eq!(metadata.outcome, vec![expected]);
+    assert!(!String::from_utf8(metadata.outcome.concat()).unwrap().contains("PRIVATE CITATION"));
     let short = SharedReplayConsumerBudgetV1 {
         maximum_content_bytes: exact.maximum_content_bytes - 1,
         ..exact

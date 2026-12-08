@@ -30,6 +30,11 @@ use crate::registered_software_result::observe_terminal;
 mod stage;
 pub(crate) use stage::RegisteredProcessSourceV1;
 pub(crate) use stage::stage_registered_process;
+#[cfg(target_os="linux")]
+#[path="registered_software_held.rs"]
+mod held;
+#[cfg(target_os="linux")]
+pub(crate) use held::{HeldRegisteredSoftwareV1,CapturedHeldRegisteredProgramV1};
 
 pub struct RegisteredSoftwareProcessConfigV1 {
     pub python: PathBuf,
@@ -214,6 +219,9 @@ impl StagedRegisteredSoftwareV1 {
         mut self,
         witness: &VerifiedUseTokenWitnessV1,
     ) -> SemanticPredictionResultV1<PendingRegisteredSoftwareV1> {
+        if matches!(self.basis,RegisteredExecutionBasisV1::ResearchLearnedDecision {..}) {
+            return Err("learned research requires its prestarted held-stdin source/FinalUse boundary".into());
+        }
         write_new(
             &self.path.join("final-use-witness.json"),
             &serde_json::to_vec(witness)?,

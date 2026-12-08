@@ -8,6 +8,8 @@ use std::time::Duration;
 
 #[path="research_tool_state_memory_tests.rs"]
 mod tool_state;
+#[path="research_retained_tool_history_tests.rs"]
+mod retained_history;
 
 // The pre-extraction flat wire is retained as an independent compatibility
 // target. It is not inferred from the new closed-profile serializer.

@@ -23,6 +23,18 @@ pub struct ResearchToolStateTaskV1 {
     pub operation_id:String,pub host_config:ResearchToolOriginalReferenceV1,
     pub sources:Vec<ResearchToolOriginalReferenceV1>,pub windows:Vec<ResearchToolWindowReferenceV1>,
 }
+/// An explicit new reception layout, never an implicit conversion of old grants.
+#[derive(Clone,Deserialize,Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct ResearchToolStateBatchTaskV1 {
+    pub task:ResearchToolStateTaskV1,pub batch_sizes:Vec<usize>,
+}
+#[derive(Clone,Deserialize,Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct ResearchToolStateContinueTaskV1 {
+    pub task:ResearchToolStateTaskV1,pub expected_parent_manifest_sha256:String,pub expected_parent_payload_sha256:String,
+    pub inherited_body_count:usize,pub new_batch_sizes:Vec<usize>,
+}
 pub(crate) struct ResearchToolStateInputsV1 {
     pub(crate) config:PolicyToolStateProcessConfigV1,pub(crate) identity:PolicyToolStateIdentityV1,
     pub(crate) bodies:Vec<PolicyEligibleToolExposureV2>,pub(crate) windows:Vec<PolicyToolStageReadEvidenceV2>,
@@ -50,7 +62,13 @@ pub(crate) fn tool_host_profile(raw:&[u8]) -> Result<(PolicyToolStateProcessConf
 
 impl ResearchToolStateInputsV1 {
     pub(crate) fn read(task:&ResearchToolStateTaskV1,journal:&File) -> Result<Self> {
-        if !(1..=16).contains(&task.sources.len()) || task.windows.len()>32 {
+        Self::read_bounded(task,journal,16)
+    }
+    pub(super) fn read_batched(task:&ResearchToolStateTaskV1,journal:&File) -> Result<Self> {
+        Self::read_bounded(task,journal,256)
+    }
+    fn read_bounded(task:&ResearchToolStateTaskV1,journal:&File,maximum:usize) -> Result<Self> {
+        if !(1..=maximum).contains(&task.sources.len()) || task.windows.len()>32 {
             return Err("one complete bounded actual Replay source set required".into());
         }
         let raw=original(&task.host_config,128*1024,journal,"HOST-CONFIG.json")?;

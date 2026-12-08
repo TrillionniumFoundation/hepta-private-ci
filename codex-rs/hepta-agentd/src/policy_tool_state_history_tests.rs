@@ -73,6 +73,9 @@ fn complete_historical_prior_pin_matches_original_manifest_but_v1_cannot_claim_v
     let root=AuthoredToolStateRootV1::from_original_bytes(&f.prior,Digest32::of_bytes(&f.prior),&f.identity)?;
     let lineage=ToolArtifactLineageV1::from_manifests(&root,vec![full.manifest])?;
     assert!(decoded.require_complete_prior_lineage(&lineage).is_err());
+    // Original V1 proof lacks a full predecessor descriptor. It remains valid
+    // historical data and cannot acquire a new source/grant ancestry capability.
+    assert!(f.decode(PROOF,ORIGINAL_SHA.parse()?)?.into_original_grant_cut().is_err());
     for (pointer,value) in [("/manifest/kind",json!("model")),("/manifest/generation",json!(0)),("/registry/records",json!(-1)),
         ("/registry/head_digest",json!("not-an-original-digest"))] {
         let mut original=f.decode(PROOF,ORIGINAL_SHA.parse()?)?;
@@ -100,6 +103,50 @@ fn complete_memory_bodies_join_public_inputs_without_counting_duplicate_grants_t
     let f=Fixture::new()?;let request:Value=serde_json::from_str(codec::text(&original["original_request_utf8"])?)?;
     let error=check_descriptor(&serde_json::to_string(&descriptor)?,&request,&f.prior,&f.identity).unwrap_err().to_string();
     assert_eq!(error,"complete original Memory bodies differ from the exact public input set");
+    Ok(())
+}
+
+#[test]
+fn explicit_v3_memory_wrapper_keeps_all_original_bodies_and_rejects_accounting_or_legacy_reinterpretation() -> Result<()> {
+    use crate::policy_tool_state_dataset::memory_content::{CONTENT_PROFILE,PolicyToolMemoryContentV1};
+    let original:Value=serde_json::from_slice(PROOF)?;
+    let descriptor:Value=serde_json::from_str(codec::text(&original["original_dataset_utf8"])?)?;
+    let old:Value=serde_json::from_str(codec::text(&descriptor["complete_proposal_utf8"])?)?;
+    let expected=memory_public_sources(&old)?;
+    let bodies=expected.values().map(|raw|crate::PolicyEligibleToolExposureV2::from_original_bytes(raw,Digest32::of_bytes(raw))).collect::<Result<Vec<_>>>()?;
+    let batch=PolicyToolMemoryContentV1::batch(&bodies)?;
+    // Deliberate data-only metadata case, never claimed to be a native old row
+    // or a new signed freeze. Actual citations/grants require the owner stage.
+    let mut row=old["sources"][0].clone();
+    row["memory"]["content"]=json!(std::str::from_utf8(batch.original_bytes())?);
+    row["memory"]["content_sha256"]=json!(Digest32::of_bytes(batch.original_bytes()).to_string());
+    let mut value=old.clone();value["sources"]=json!([row.clone()]);
+    assert!(memory_public_sources(&value).is_err());
+    // These are newly authored test metadata, not recovered original citation
+    // bytes or grant authority. The complete old proof remains unchanged.
+    let mut references=Vec::new();let mut metadata=Vec::new();let mut frame=Vec::new();
+    let domain=b"hepta.shared-replay.citations.v1";
+    frame.extend_from_slice(&(domain.len() as u64).to_be_bytes());frame.extend_from_slice(domain);
+    for (index,body) in bodies.iter().enumerate() {
+        let id=json!({"source_id":format!("source:v1:{}",Digest32::of_bytes(format!("synthetic-source-{index}").as_bytes())),"revision":1});
+        let raw=format!("[{{\"source_id\":{},\"revision\":1}},{},\"file_observation\",{},{},0]",
+            id["source_id"],row["memory"]["scope"],json!(body.digest().to_string()),body.original_bytes().len());
+        frame.extend_from_slice(&(raw.len() as u64).to_be_bytes());frame.extend_from_slice(raw.as_bytes());
+        references.push(id);metadata.push(raw);
+    }
+    row["memory"]["citations"]=json!(references);row["original_citation_metadata_utf8"]=json!(metadata);
+    row["citations_sha256"]=json!(Digest32::of_bytes(&frame).to_string());value["sources"]=json!([row]);
+    value["schema"]=json!("hepta.conditional-tool-state-dataset-proposal.v3");
+    value["source_content_profile"]=json!(CONTENT_PROFILE);value["replay_grant_count"]=json!(1);
+    value["source_body_copies"]=json!(14);value["unique_source_bodies"]=json!(14);
+    assert_eq!(memory_public_sources(&value)?,expected);
+    for field in ["replay_grant_count","source_body_copies","unique_source_bodies"] {
+        let mut changed=value.clone();changed[field]=json!(0);
+        assert!(memory_public_sources(&changed).is_err(),"{field}");
+    }
+    let mut changed=value.clone();changed["sources"][0]["memory"]["content"]=old["sources"][0]["memory"]["content"].clone();
+    assert!(memory_public_sources(&changed).is_err());
+    assert_eq!(memory_public_sources(&old)?,expected);
     Ok(())
 }
 

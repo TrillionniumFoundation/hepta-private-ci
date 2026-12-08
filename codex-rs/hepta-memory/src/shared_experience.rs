@@ -32,6 +32,10 @@ const MAX_LIFETIME_SECONDS: i64 = 31 * 24 * 60 * 60;
 mod consumer;
 #[path = "shared_experience_successor.rs"]
 mod successor;
+#[path = "shared_experience_retention.rs"]
+mod retention;
+pub use retention::{RetainedReplayCommitV1, RetainedReplayPinV1, RetainedReplayRecordV1, RetainedReplayRequestV1,
+    RetainedReplaySourceV1, RetainedReplayConsumerEntryV1, RetainedReplayConsumerOutcomeV1};
 pub use successor::SharedReplayPredecessorV1;
 use successor::GrantPredecessor;
 pub use consumer::SharedReplayConsumerBudgetV1;

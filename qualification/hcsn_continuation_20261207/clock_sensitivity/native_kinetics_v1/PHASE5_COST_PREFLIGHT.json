@@ -1,0 +1,15 @@
+{
+  "schema": "hepta.kinetic-cost-source-preflight.v1",
+  "source_sha256": "8eccce63cc0a228c2f934f7eda7aa66c797a083a6abeee649896bad788de2148",
+  "bytes": 16505,
+  "lines": 268,
+  "ast_parse_only": true,
+  "module_imports": 0,
+  "numerical_execution": 0,
+  "checks": [
+    "initial complete static-array byte hash charged before static_stamp",
+    "public step input finite positions charged before check",
+    "every observed return finite positions charged before check"
+  ],
+  "scope": "Owner-level explicit finite checks and hashes; copied_bytes counts explicitly tracked copies, not all allocations. Whole nested wall/CPU covers kernel/internal NumPy work; fine counters are not claimed as all operations."
+}

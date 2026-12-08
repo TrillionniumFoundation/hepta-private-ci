@@ -9,10 +9,29 @@ use codex_hepta_memory::{FederationConsumerAccess,SharedReplayConsumerBudgetV1};
 #[path="research_readout_ranking.rs"]
 pub(crate) mod ranking;
 use ranking::{NumericalUse,Score};
+#[path="research_readout_behavior.rs"]
+pub(crate) mod behavior;
+#[path="research_readout_decision_plan.rs"]
+pub(crate) mod decision_plan;
+#[path="research_readout_decision_use.rs"]
+pub(crate) mod decision_use;
+#[path="research_readout_decision_scoring.rs"]
+pub(crate) mod decision_scoring;
+#[path="research_readout_decision_draw.rs"]
+pub(crate) mod decision_draw;
+#[path="research_readout_decision_material.rs"]
+pub(crate) mod decision_material;
+#[path="research_readout_decision_append.rs"]
+pub(crate) mod decision_append;
 #[path="research_readout_prediction_sources.rs"]
 mod prediction_sources;
 #[path="research_readout_session_shadow.rs"]
 mod session_shadow;
+#[cfg(target_os="linux")]
+#[path="research_readout_program_entry.rs"]
+mod program_entry;
+#[cfg(target_os="linux")]
+pub use program_entry::{ResearchReadoutSessionPredecessorV1,ResearchLearnedDecisionPlanV1,ResearchLearnedProgramResultV1,execute_research_learned_program_v1};
 
 pub(crate) struct ResearchColdReadoutV1 {
     decoded:DecodedFreshReadoutArtifactV1,source:CurrentArtifactReplaySourceV1,
@@ -162,7 +181,8 @@ impl ResearchColdReadoutV1 {
             artifact_postcheck.as_ref().map_err(|error|format!("original Artifact postcheck failed: {error}"))?;Ok(())
         })();
         let completed_dot_products=values.len();
-        let report=serde_json::json!({"schema":"hepta.actual-cold-native-readout-next-software-shadow.v1","status":if completion.is_ok(){"CURRENT_SHADOW_RETURN"}else{"ORIGINAL_RETAINED_USE_REFUSED"},
+        let decision_use=matches!(numerical_use,NumericalUse::Decision(_));
+        let mut report=serde_json::json!({"schema":"hepta.actual-cold-native-readout-next-software-shadow.v1","status":if completion.is_ok(){"CURRENT_SHADOW_RETURN"}else{"ORIGINAL_RETAINED_USE_REFUSED"},
             "artifact_payload_sha256":decoded.digest().to_string(),"readout_sha256":decoded.readout_digest().to_string(),"full_manifest_sha256":trained.manifest_digest.to_string(),
             "native_dataset_sha256":decoded.dataset_digest()?.to_string(),"feature_source_sha256":features.source_digest().to_string(),"next_task_run_id":features.request().request_id,
             "source_use":sources.description(),
@@ -173,6 +193,12 @@ impl ResearchColdReadoutV1 {
             "completed_dot_products":completed_dot_products,"completed_logit_multiply_accumulates":completed_dot_products*1024,"load_elapsed_nanos":*load_elapsed_nanos,
             "total_shadow_elapsed_nanos":started.elapsed().as_nanos(),"training_steps":0,"new_encoder_forwards_in_this_consumer":0,
             "target_visibility":"prediction returned before next task actual program outcome","qualified_risk":null,"selected_action_changed":false,"adoption":"NO_ADOPTION"});
+        if decision_use {
+            report["schema"]=serde_json::json!("hepta.actual-cold-native-readout-research-decision-scores.v1");
+            if completion.is_ok() {report["status"]=serde_json::json!("CURRENT_RESEARCH_DECISION_SCORES");}
+            let total=report.as_object_mut().and_then(|v|v.remove("total_shadow_elapsed_nanos"));
+            report["total_score_elapsed_nanos"]=total.unwrap_or(serde_json::Value::Null);
+        }
         Ok(ResearchReadoutShadowV1 {report,completion,scores:values})
     }
 }

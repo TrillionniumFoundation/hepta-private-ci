@@ -1,0 +1,12 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-"
+  ],
+  "cwd": "/home/qian-qi",
+  "stdin": "from pathlib import Path\nimport json,re,hashlib\np=Path('/home/qian-qi/hepta-cell-closure-ca1a-native-integrated-preflight-20261208-v5/TEST.stderr')\nb=p.read_bytes();lines=b.decode('utf8').splitlines();groups=[]\nfor i,s in enumerate(lines):\n if re.search(r'(^|\\s)(FAIL|TIMEOUT)\\s+\\[',s):\n  j=i+1\n  while j<len(lines) and not re.search(r'^\\s*(PASS|FAIL|TIMEOUT|SLOW|SKIP)\\s+\\[|^\\s*Summary\\s+\\[',lines[j]):j+=1\n  groups.append({'start_line':i+1,'end_line':j,'text':'\\n'.join(lines[i:j])})\nprint(json.dumps({'path':str(p),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'failure_blocks':groups,'tail':'\\n'.join(lines[-25:]),'action':'read_only_no_test_or_source_change'},ensure_ascii=False))\n",
+  "idempotency_key": "ca1a-native-v5-original-five-failure-extract-20261208-v1",
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 134217728
+}

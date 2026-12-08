@@ -13,10 +13,15 @@ use codex_hepta_types::Digest32;
 use serde_json::{Value,json};
 use std::collections::{BTreeMap,BTreeSet};
 
+#[path="policy_tool_original_grant_cut.rs"]
+mod original_grants;
+pub(crate) use original_grants::ToolOriginalGrantCutV1;
+
 /// Historical content only. Actual publication must supply typed material and
 /// current independent owners; cold use must also load every real pinned parent.
 pub(crate) struct OriginalToolStateTransitionV1 {
     proof:Vec<u8>,prior:Vec<u8>,payload:Vec<u8>,dataset:Digest32,prior_pin:Value,prior_lineage:Option<String>,
+    original_sources:Vec<Value>,batched:bool,
 }
 impl OriginalToolStateTransitionV1 {
     pub(crate) fn original_proof(&self) -> &[u8] {&self.proof}
@@ -24,6 +29,11 @@ impl OriginalToolStateTransitionV1 {
     pub(crate) fn payload(&self) -> &[u8] {&self.payload}
     pub(crate) fn dataset_digest(&self) -> Digest32 {self.dataset}
     pub(crate) fn prior_pin(&self) -> &Value {&self.prior_pin}
+    pub(crate) fn into_original_grant_cut(self) -> Result<ToolOriginalGrantCutV1> {
+        let prior=self.prior_spec()?.manifest;
+        let lineage=self.prior_lineage.ok_or("original source obligations require the original complete predecessor descriptor")?;
+        Ok(ToolOriginalGrantCutV1::from_decoded(&self.proof,self.dataset,&self.prior,&self.payload,prior,self.original_sources,self.batched,lineage.into_bytes()))
+    }
     pub(crate) fn require_complete_prior_lineage(&self,lineage:&crate::policy_tool_artifact_lineage::ToolArtifactLineageV1) -> Result<()> {
         if self.prior_lineage.as_deref().map(str::as_bytes)!=Some(lineage.descriptor_bytes()) {
             return Err("ordinary Tool continuation requires its exact complete original V2 ancestor descriptor".into());
@@ -125,7 +135,9 @@ impl OriginalToolStateTransitionV1 {
             return Err("historical dispatch witness differs from its complete original lease".into());
         }
         let prior_lineage=proposal.get("complete_artifact_lineage_utf8").map(codec::text).transpose()?.map(str::to_owned);
-        let result=Self {proof:proof.to_vec(),prior:prior.to_vec(),payload:payload.to_vec(),dataset,prior_pin:proposal["immutable_artifact_pin"].clone(),prior_lineage};
+        let original_sources=codec::array(&proposal["sources"],16)?.to_vec();
+        let batched=proposal["schema"]=="hepta.conditional-tool-state-dataset-proposal.v3";
+        let result=Self {proof:proof.to_vec(),prior:prior.to_vec(),payload:payload.to_vec(),dataset,prior_pin:proposal["immutable_artifact_pin"].clone(),prior_lineage,original_sources,batched};
         result.prior_spec()?;Ok(result)
     }
 }
@@ -146,6 +158,10 @@ fn check_descriptor(raw:&str,request:&Value,prior:&[u8],identity:&PolicyToolStat
         "hepta.conditional-tool-state-dataset-proposal.v1"=>codec::fields(&p,proposal_fields)?,
         "hepta.conditional-tool-state-dataset-proposal.v2"=>{
             codec::fields(&p,&format!("{proposal_fields} complete_artifact_lineage_utf8"))?;
+            codec::text(&p["complete_artifact_lineage_utf8"])?;
+        }
+        "hepta.conditional-tool-state-dataset-proposal.v3"=>{
+            codec::fields(&p,&format!("{proposal_fields} complete_artifact_lineage_utf8 source_content_profile replay_grant_count source_body_copies unique_source_bodies"))?;
             codec::text(&p["complete_artifact_lineage_utf8"])?;
         }
         _=>return Err("registered historical Tool proposal version required".into()),
@@ -201,18 +217,35 @@ fn check_descriptor(raw:&str,request:&Value,prior:&[u8],identity:&PolicyToolStat
 }
 
 fn memory_public_sources(proposal:&Value) -> Result<BTreeMap<String,Vec<u8>>> {
+    use crate::policy_tool_state_dataset::memory_content::{CONTENT_PROFILE,PolicyToolMemoryContentV1};
     let mut bodies=BTreeMap::new();let sources=codec::array(&proposal["sources"],256)?;
     if sources.is_empty() {return Err("complete historical Memory source rows required".into());}
+    let allow_batch=proposal["schema"]=="hepta.conditional-tool-state-dataset-proposal.v3";
+    let mut copies=0usize;let mut batched=false;
     for source in sources {
-        codec::fields(source,"owner policy_id policy_revision consumer consumer_workspace artifact_consumer expires_at_unix_seconds source_support_sha256 citations_sha256 memory")?;
+        let fields="owner policy_id policy_revision consumer consumer_workspace artifact_consumer expires_at_unix_seconds source_support_sha256 citations_sha256 memory";
+        if allow_batch {codec::fields(source,&format!("{fields} original_citation_metadata_utf8"))?;}
+        else {codec::fields(source,fields)?;}
         let memory=&source["memory"];
         codec::fields(memory,"id scope content content_sha256 verification lifecycle valid_from_unix_seconds valid_to_unix_seconds citations supersedes_revision")?;
         let raw=codec::text(&memory["content"])?.as_bytes();let digest=Digest32::of_bytes(raw);
         if memory["content_sha256"]!=digest.to_string() {return Err("original Memory content differs from its retained digest".into());}
-        crate::PolicyEligibleToolExposureV2::from_original_bytes(raw,digest)?;
-        if bodies.insert(digest.to_string(),raw.to_vec()).is_some_and(|previous|previous!=raw) {
-            return Err("different original public bytes cannot share one content digest".into());
+        let content=PolicyToolMemoryContentV1::decode(raw,digest,allow_batch)?;
+        if allow_batch {crate::policy_tool_state_dataset::memory_content::check_original_citations(source,&content)?;}
+        copies+=content.bodies().len();batched |= content.is_batch();
+        if copies>256 {return Err("bounded complete public body copies required".into());}
+        for body in content.bodies() {
+            let raw=body.original_bytes();
+            if bodies.insert(body.digest().to_string(),raw.to_vec()).is_some_and(|previous|previous!=raw) {
+                return Err("different original public bytes cannot share one content digest".into());
+            }
         }
+    }
+    if allow_batch && (!batched || sources.len()>16 || proposal["source_content_profile"]!=CONTENT_PROFILE
+        || proposal["replay_grant_count"].as_u64()!=Some(sources.len() as u64)
+        || proposal["source_body_copies"].as_u64()!=Some(copies as u64)
+        || proposal["unique_source_bodies"].as_u64()!=Some(bodies.len() as u64)) {
+        return Err("complete V3 grant/body accounting differs from original Memory content".into());
     }
     // Multiple granted Memory identities may refer to one complete body. Full
     // metadata remains in proof; deduplication creates no new observation credit.

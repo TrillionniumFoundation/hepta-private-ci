@@ -18,6 +18,7 @@ pub(crate) struct IssuedContinuedReadoutSourcesV2<'a,'parent,'namespace> {
     pub(super) recorded:RecordedContinuedReadoutSourcesV2<'a,'parent,'namespace>,
     pub(super) uses:Vec<SharedExperienceUseV1>,
     pub(super) original_return:Vec<u8>,
+    pub(super) grant_originals:std::collections::BTreeMap<String,Vec<u8>>,
 }
 impl IssuedContinuedReadoutSourcesV2<'_, '_, '_> {
     pub(super) fn check_original_files(&self) -> Result<()> {
@@ -27,7 +28,9 @@ impl IssuedContinuedReadoutSourcesV2<'_, '_, '_> {
             ("CONTINUATION-SESSION-ORIGINALS.bin",self.recorded.session_archive_digest,17*1024*1024),
             ("CONTINUATION-SOURCE-RETURN.json",Digest32::of_bytes(&self.original_return),1024*1024)] {
             read_pinned(&self.recorded.directory.join(name),digest,maximum)?;
-        }Ok(())
+        }
+        for (name,bytes) in &self.grant_originals {read_pinned(&self.recorded.directory.join(name),Digest32::of_bytes(bytes),1024*1024)?;}
+        Ok(())
     }
 }
 pub(crate) struct ContinuedReadoutSourceIssueAttemptV2<'a,'parent,'namespace> {
@@ -57,13 +60,16 @@ impl<'a,'parent,'namespace> PreparedContinuedReadoutSourcesV2<'a,'parent,'namesp
         // type accepted by the actual host's new-source mutation entry.
         let recorded=RecordedContinuedReadoutSourcesV2 {prepared:self,directory,session_archive_digest:Digest32::of_bytes(&original_bytes)};
         let mut grants:Vec<ReadoutSourceGrantOriginalV2>=Vec::new();let mut uses=recorded.prepared.inherited.clone();
+        let mut grant_originals=std::collections::BTreeMap::new();
         let result:Result<()>=async {
             for index in 0..recorded.prepared.new_source_count() {
                 let memory=&recorded.prepared.dataset.owner.memory;
                 let returned=memory.grant_continued_readout_first_source_v2(&recorded,index).await?;
                 grants.push(ReadoutSourceGrantOriginalV2 {returned,archive:Err("not yet archived".into())});
                 let saved=grants.last_mut().ok_or("new source original return absent")?;
-                saved.archive=(|| -> Result<()> {write_new(&recorded.directory.join(format!("CONTINUATION-FIRST-GRANT-{index:02}.json")),&serde_json::to_vec(&description(&saved.returned))?)?;Ok(())})();
+                saved.archive=(|| -> Result<()> {
+                    let name=format!("CONTINUATION-FIRST-GRANT-{index:02}.json");let bytes=serde_json::to_vec(&description(&saved.returned))?;
+                    grant_originals.insert(name.clone(),bytes.clone());write_new(&recorded.directory.join(name),&bytes)?;Ok(())})();
                 if saved.archive.is_err() || saved.returned.cut_completion.is_err() || saved.returned.authority_postcheck.is_err() {
                     return Err("new source returned with an unavailable cut/authority/archive; original return retained".into());
                 }
@@ -92,7 +98,7 @@ impl<'a,'parent,'namespace> PreparedContinuedReadoutSourcesV2<'a,'parent,'namesp
             std::fs::File::open(&recorded.directory)?.sync_all()?;Ok(())})();
         let admission=(|| -> Result<_> {result?;
             if let Err(error)=&archive {return Err(format!("cumulative source return archive failed: {error}").into());}
-            Ok(IssuedContinuedReadoutSourcesV2 {recorded,uses,original_return:original_return_bytes})})();
+            Ok(IssuedContinuedReadoutSourcesV2 {recorded,uses,original_return:original_return_bytes,grant_originals})})();
         Ok(ContinuedReadoutSourceIssueAttemptV2 {grants,original_return,archive,admission})
     }
 }

@@ -33,6 +33,7 @@ pub(super) struct Score {
 pub(super) enum NumericalUse<'a> {
     Shadow,
     Ranking {verifier:&'a AuthorityLeaseVerifier,lease_id:&'a str,revision:u64,binding:AuthorityLeaseBinding,lease_digest:Digest32},
+    Decision(&'a super::decision_use::DecisionReadoutModelUseV1),
 }
 impl NumericalUse<'_> {
     /// Registry verification may wait. Its consumer runs after the Registry
@@ -40,12 +41,17 @@ impl NumericalUse<'_> {
     /// check safely reenters that same Registry at the innermost boundary.
     pub(super) fn compute_with_source<T>(&self,source:&crate::registered_software_outcome::fresh::ReadoutNumericalSourceEntryV1<'_>,
         before_time:impl FnOnce()->Result<()>,compute:impl FnOnce(u64)->Result<T>) -> Result<T> {
-        self.compute(|| {before_time()?;source.with_current(compute)?})
+        self.compute(|| {before_time()?;source.with_current(|now| {
+            if let Self::Decision(permission)=self {permission.require_time(now)?;}
+            compute(now)
+        })?})
     }
     pub(super) fn check_current(&self) -> Result<()> {
-        if let Self::Ranking {verifier,lease_id,revision,binding,..}=self {
-            verifier.verify_use(lease_id,*revision,binding)?;
-        }Ok(())
+        match self {
+            Self::Shadow=>Ok(()),
+            Self::Ranking {verifier,lease_id,revision,binding,..}=> {verifier.verify_use(lease_id,*revision,binding)?;Ok(())},
+            Self::Decision(permission)=>permission.check_current(),
+        }
     }
     pub(super) fn compute<T>(&self,compute:impl FnOnce()->Result<T>) -> Result<T> {
         match self {
@@ -54,6 +60,7 @@ impl NumericalUse<'_> {
                 let token=verifier.verify_use(lease_id,*revision,binding)?;
                 verifier.with_verified_use(token,binding,compute)?
             }
+            Self::Decision(permission)=>permission.compute(compute),
         }
     }
     pub(super) fn description(&self) -> serde_json::Value {
@@ -61,6 +68,7 @@ impl NumericalUse<'_> {
             Self::Shadow=>serde_json::json!({"mode":"historical-shadow-only","selection":false}),
             Self::Ranking {binding,lease_digest,..}=>serde_json::json!({"mode":"research-ranking-numerical-use-only",
                 "binding":binding,"lease_sha256":lease_digest.to_string(),"selection":false}),
+            Self::Decision(permission)=>permission.description(),
         }
     }
 }
@@ -125,7 +133,9 @@ impl ResearchColdReadoutV1 {
                 "tie_rule":"minimum uncalibrated probability; then public evidence SHA; then candidate id",
                 "probability_bits":numerical.scores.iter().map(|s|s.new_uncalibrated_goal_error.to_bits()).collect::<Vec<_>>(),
                 "model_use_lease_sha256":lease_digest.to_string(),"selection_qualified":false,"action_authorized":false,"adoption":"NO_ADOPTION"});
-            let raw=crate::cell_semantic_wire::public_canonical_bytes(&report)?;
+            // The public-input codec accepts string leaves only. This report
+            // contains exact probability bits plus numeric/bool/null fields.
+            let raw=serde_json::to_vec(&report)?;
             Ok(ResearchReadoutRankingProposalV1 {preferred:preferred.to_owned(),report,digest:Digest32::of_bytes(&raw)})
         })();
         // Never discard completed dot products when a later owner gate refuses.
@@ -133,7 +143,7 @@ impl ResearchColdReadoutV1 {
     }
 }
 
-fn preferred_program(scores:&[Score]) -> Result<&str> {
+pub(super) fn preferred_program(scores:&[Score]) -> Result<&str> {
     if scores.len()!=2 || scores[0].candidate_id!="program.left" || scores[1].candidate_id!="program.right" {
         return Err("exact two programs required; abstain remains a separate unscored legal action".into());
     }

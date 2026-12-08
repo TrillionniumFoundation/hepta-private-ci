@@ -79,6 +79,8 @@ impl PreparedFreshGoalErrorRuntimeV1 {
         Ok(())
     }
     pub(super) fn bytes(&self) -> &[u8] {&self.bytes}
+    /// Original descriptive capture only; it grants no use of this process.
+    pub(crate) fn original_receipt_bytes(&self) -> &[u8] {&self.bytes}
     pub(super) fn started(&self) -> Instant {self.started}
     pub(super) fn elapsed_nanos(&self) -> u128 {self.elapsed_nanos}
 }

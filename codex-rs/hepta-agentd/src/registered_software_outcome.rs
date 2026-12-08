@@ -187,6 +187,16 @@ impl RegisteredSoftwareOutcomeOwnerV1 {
         .await
     }
 
+    #[cfg(target_os="linux")]
+    pub(crate) async fn record_learned_research(&self,original:&crate::research_learning_namespace::ResearchReadoutProgramAttemptV1)
+        -> SemanticPredictionResultV1<RegisteredSoftwareOutcomeReceiptV1> {
+        // Factual execution remains recordable after a source postcheck fails.
+        // This requires the actual joint dispatch and fully collected terminal;
+        // UNKNOWN never supplies an invented binary label or another dispatch.
+        let observation=original.factual_original()?;
+        self.record_origin(&crate::registered_outcome_origin::RegisteredOutcomeOriginV1::LearnedResearch(original.action()),observation).await
+    }
+
     async fn record_origin(
         &self,
         source: &crate::registered_outcome_origin::RegisteredOutcomeOriginV1<'_>,

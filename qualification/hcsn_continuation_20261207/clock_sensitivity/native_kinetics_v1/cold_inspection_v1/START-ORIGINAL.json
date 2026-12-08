@@ -1,0 +1,38 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-u",
+      "-c",
+      "import hashlib,sys; source=sys.stdin.buffer.read(65537); assert len(source)<=65536 and hashlib.sha256(source).hexdigest()=='c29c6232bf2bf02de112ae3906c3f26b577f7eda17f10dc78e90652bc5cbab5c'; exec(compile(source,'native_kinetic_cold_inspection','exec'),{'__name__':'__main__','ORIGINAL_SOURCE':source})"
+    ],
+    "created_unix_ms": 1796755897046,
+    "cwd": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2",
+    "env_keys": [
+      "PATH"
+    ],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a256ff3ad6-e37d-1d95e",
+    "idempotency_key": "ca1a-native-kinetics-original-cold-inspection-v1-20261208",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a256ff3ad6-e37d-1d95e",
+    "request_digest": "a6a79217306489c4088b26b5d3d1cf2a528c4e5d93fd0c3ac8f97f282841316e",
+    "request_fingerprint": 12008727559700515268,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a256ff3ad6-e37d-1d95e"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a256ff3ad6-e37d-1d95e"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

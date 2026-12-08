@@ -13,6 +13,7 @@ pub(crate) struct HostCurrentReplaySourceEntryV1<'a> {
     current: &'a dyn Fn() -> Result<u64>,
     immutable_time: &'a dyn Fn(u64) -> Result<()>,
     fresh_time: &'a dyn Fn() -> Result<u64>,
+    authority: &'a RegistryMemoryAuthorityV1,
 }
 
 impl HostCurrentReplaySourceEntryV1<'_> {
@@ -49,6 +50,14 @@ impl HostCurrentReplaySourceEntryV1<'_> {
         if fresh<earlier {return Err(E::Invalid("protected Memory clock regressed"));}
         self.recheck_immutable_time(fresh)?;
         Ok(codex_hepta_intelligence_eval::UnixMillisecondsV1(fresh))
+    }
+    /// The original owner/SQLite exclusions stay held. Inside the pair fence,
+    /// use only immutable time checks and the separate short FinalUse boundary;
+    /// never reenter this Registry, source owner or arbitrary worker code.
+    pub(crate) fn dispatch_readout_model_v1<T>(&self,model:&crate::research_learning_namespace::DecisionReadoutModelUseV1,
+        actual_clock:&Arc<dyn AuthorityClock>,dispatch:impl FnOnce(&[codex_hepta_contracts::VerifiedUseTokenWitnessV1;2])->T)
+        -> crate::SemanticPredictionResultV1<std::result::Result<(T,[codex_hepta_contracts::VerifiedUseTokenWitnessV1;2]),codex_hepta_contracts::authority_lease::AuthorityLeaseError>> {
+        self.check_current()?;self.authority.dispatch_readout_model_v1(model,actual_clock,dispatch)
     }
 }
 
@@ -97,6 +106,7 @@ impl HostCurrentCutMemoryV1 {
                 current: &check,
                 immutable_time: &immutable_time,
                 fresh_time: &fresh_time,
+                authority: &self.authority,
             };
             entry.check_current()?;
             let outcome = consume(&entry);

@@ -268,7 +268,7 @@ impl CognitiveStore {
         decode_revision(transaction, row, scope).await
     }
 
-    async fn publish_legacy_zero_fact_projection_tx(
+    pub(crate) async fn publish_legacy_zero_fact_projection_tx(
         &self,
         transaction: &mut Transaction<'_, Sqlite>,
         memory: &MemoryRevisionRecord,

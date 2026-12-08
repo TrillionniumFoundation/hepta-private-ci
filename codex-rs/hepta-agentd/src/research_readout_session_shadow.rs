@@ -4,6 +4,20 @@ use super::*;
 use crate::ResearchReadoutSourceSessionPlanV2;
 
 impl ResearchColdReadoutV1 {
+    /// A distinct gen3 source authorization over the exact actual cold gen2
+    /// parent. The original predecessor is historical; actual SQL still must
+    /// accept its latest revision before the returned preparation can be used.
+    pub(crate) async fn prepare_continued_source_session_v3<'a,'namespace>(&self,
+        owner:&'a std::cell::RefCell<ResearchReadoutArtifactOwnerV1<'namespace>>,
+        outcomes:&Arc<RegisteredSoftwareOutcomeOwnerV1>,memory:&ResearchReadoutMemoryV1,
+        prior:&crate::registered_software_outcome::fresh::ReadoutSourceSessionRecoveryPinsV2,
+        plan:&ResearchReadoutSourceSessionPlanV2)
+        -> Result<crate::registered_software_outcome::fresh::PreparedReadoutSourceSessionV2<'a,'namespace>> {
+        let parent=self.bind_managed_original_source_parent(owner)?;
+        outcomes.prepare_readout_source_successor_v3(&self.decoded,parent,memory,prior,
+            StableId::new(&plan.session_id)?,plan.maximum_lifetime_seconds).await
+    }
+
     pub(crate) async fn predict_in_new_source_session(&mut self,owner:&ResearchReadoutArtifactOwnerV1<'_>,
         outcomes:&Arc<RegisteredSoftwareOutcomeOwnerV1>,memory:&ResearchReadoutMemoryV1,
         features:&FrozenSoftwareFeaturesV1,budget:SharedReplayConsumerBudgetV1,plan:&ResearchReadoutSourceSessionPlanV2)

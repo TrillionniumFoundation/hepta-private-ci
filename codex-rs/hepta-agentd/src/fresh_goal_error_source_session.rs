@@ -174,9 +174,15 @@ impl SignedReadoutSourceSessionV2<'_, '_> {
     /// Pure current proof/time checks after native or Artifact I/O. Only this
     /// already admitted signature can reach here; no historical TTL is renewed.
     pub(super) fn recheck_issued_time(&self,writer:&LedgerWriter,now:u64) -> Result<()> {
+        self.recheck_native_issued_time(writer,now)?;
+        self.prepared.parent.recheck_observed_time(now)
+    }
+    /// Native/session part only. Publication separately checks the same actual
+    /// mutable Artifact owner by reference, avoiding a RefCell reborrow.
+    pub(super) fn recheck_native_issued_time(&self,writer:&LedgerWriter,now:u64) -> Result<()> {
         recheck_source_session_window(&self.authority,writer,self.prepared.prepared_at,self.prepared.expires,now)?;
         for proof in &self.prepared.provenance.proofs {proof.current(writer,now)?;}
-        self.prepared.parent.recheck_observed_time(now)
+        Ok(())
     }
     /// Fresh proof TTL is enforced normally. Historical verification is used
     /// only for the immutable original facts, never for this new authorization.

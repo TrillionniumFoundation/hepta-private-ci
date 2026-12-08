@@ -1,0 +1,1592 @@
+{
+  "source_pins": {
+    "schema": "hepta.common-protection-frozen-source.v1",
+    "source_commit": "bc019867839a0b7a8bba386a7160369a8f197312",
+    "status": "SEALED_NOT_EXECUTED",
+    "files": {
+      "COMMON_PROTECTION_DIRECTION_PROOF.zh-CN.md": {
+        "bytes": 10411,
+        "sha256": "22894ca768fa63553c3e10adea1119384056c5ba337c1bbbeaf4849f32996672"
+      },
+      "COMMON_PROTECTION_DIRECTION_PROTOCOL.zh-CN.md": {
+        "bytes": 9376,
+        "sha256": "f05473dc5b25a3584fd7c8a3987d09e82030fc7941508fa26b83967350eb4877"
+      },
+      "COMMON_PROTECTION_INPUTS.json": {
+        "bytes": 29853,
+        "sha256": "d1f0603e0cc6463fbac5fdc305ccdd26c023790e2fe1634930688f67d12b6a5b"
+      },
+      "COMMON_PROTECTION_OPERATION_BUDGET.json": {
+        "bytes": 3887,
+        "sha256": "0b97a79fdc966a24028603b0c4905c417da3da4994925e76e2b96cb0f0c217f7"
+      },
+      "GN_BCD_COLLECTION.json": {
+        "bytes": 1368889,
+        "sha256": "b8b834338e8a9aeed528c448a3cfd366c3ef7d39c04760f267221a246954dbd6"
+      },
+      "GN_DIRECTION_PROTECTION_INPUTS.json": {
+        "bytes": 297432,
+        "sha256": "d17a35a109ba0846d2c2afddee20a3210061d426117533a2203d9d30ef20cc6d"
+      },
+      "GN_PROTECTION_COLLECTION.json": {
+        "bytes": 257251,
+        "sha256": "9ed173688e62c6475e96d3e18b90992bb1ffab417cde82d306f0b11960f168ed"
+      },
+      "JOINT_STEP_COLLECTION.json": {
+        "bytes": 629921,
+        "sha256": "cd9d3709678d1ae9bfd007bf45a141650bfc05d60c3be1527283a1751bec9cc5"
+      },
+      "common_protection_direction.py": {
+        "bytes": 4292,
+        "sha256": "edc3e7c26c8f8800e2639c219c701d7e9d70c1949d18f599f04c7798923116fe"
+      },
+      "common_protection_evidence.py": {
+        "bytes": 6383,
+        "sha256": "c8e8b74c2ac9b989868532cd8049fc4fcd774c59a60c8d268bfc955ebe908c87"
+      },
+      "common_protection_gradients.py": {
+        "bytes": 3928,
+        "sha256": "babb50d4ee7e67c5e9c27749d4d5331569ba1fab94260a3a78d6e6bb41c76d6d"
+      },
+      "common_protection_inputs.py": {
+        "bytes": 7367,
+        "sha256": "a4992560d5fec32bb6e1f19e4ef3e684d854f5689e6aadc0afe4fa7fa2684276"
+      },
+      "common_protection_limits.py": {
+        "bytes": 1825,
+        "sha256": "a400df0c95f26381b78a2c1f815f1080827aadfc58c8ac97485120eacdd8c1b7"
+      },
+      "common_protection_ops.py": {
+        "bytes": 6169,
+        "sha256": "7b525e0d6f0dda07971cb381f85d98f21ef163bf3273a911f66ad906b0508f94"
+      },
+      "common_protection_supports.py": {
+        "bytes": 5776,
+        "sha256": "840c234f992ed24639cb2c55c9b632cc003aa3a77c038932aa11236cf84cb2d1"
+      },
+      "diagnose_common_protection.py": {
+        "bytes": 14870,
+        "sha256": "9beab994ae71a1d5bdc7db1b97460733389a664d288e40ded9a4073cf3cd272f"
+      },
+      "gn_protection_inputs.py": {
+        "bytes": 11348,
+        "sha256": "9953c2673541748a098686a38dc2efaec09c4f1a9454663e250122327a5a4a98"
+      },
+      "prepare_common_protection_inputs.py": {
+        "bytes": 4332,
+        "sha256": "47b69487adc3d3f0c9ecb03af05774b9961b44dbe61270b168a6b43e4ee05b42"
+      },
+      "step_journal.py": {
+        "bytes": 4622,
+        "sha256": "7368cc68d5d1a0b86a0fe112e4de0fe8eae41bcb98acbcf9208380b20f662f2e"
+      }
+    },
+    "new_model_fits_or_finite_trials": 0,
+    "at_most_original_points": 8,
+    "at_most_small_KKT_solves": 504,
+    "at_most_direction_proposals": 8,
+    "original_UNKNOWN_cost_remains_UNKNOWN": true,
+    "authority": "UNANCHORED",
+    "adoption": "HOLD"
+  },
+  "input_audit": {
+    "input_reads": [
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_common_protection_v1/source/COMMON_PROTECTION_INPUTS.json",
+        "kind": "metadata",
+        "expected_bytes": 29853,
+        "expected_sha256": "d1f0603e0cc6463fbac5fdc305ccdd26c023790e2fe1634930688f67d12b6a5b",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 29853,
+        "observed_sha256": "d1f0603e0cc6463fbac5fdc305ccdd26c023790e2fe1634930688f67d12b6a5b",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 5.9560989029705524e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_common_protection_v1/source/GN_DIRECTION_PROTECTION_INPUTS.json",
+        "kind": "metadata",
+        "expected_bytes": 297432,
+        "expected_sha256": "d17a35a109ba0846d2c2afddee20a3210061d426117533a2203d9d30ef20cc6d",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 297432,
+        "observed_sha256": "d17a35a109ba0846d2c2afddee20a3210061d426117533a2203d9d30ef20cc6d",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.0001700980355963111
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_complete_v1/INDEX.json",
+        "kind": "metadata",
+        "expected_bytes": 11858,
+        "expected_sha256": "4309b180fb6732eced23ed16ac23e0014c31979f51c8f47ab6b883394080d976",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 11858,
+        "observed_sha256": "4309b180fb6732eced23ed16ac23e0014c31979f51c8f47ab6b883394080d976",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.0002611679956316948
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_complete_v1/INDEX.json",
+        "kind": "metadata",
+        "expected_bytes": 12190,
+        "expected_sha256": "c85155fc4aedb321b3d9961a908a30b9d9b8e93ddef38475bf415fe1a95306bf",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 12190,
+        "observed_sha256": "c85155fc4aedb321b3d9961a908a30b9d9b8e93ddef38475bf415fe1a95306bf",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00016156199853867292
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_complete_v1/INDEX.json",
+        "kind": "metadata",
+        "expected_bytes": 87612,
+        "expected_sha256": "2ffb149c17d2ab1dfc53e204968816056b4b0fb16c158e3504067b51c2f59803",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 87612,
+        "observed_sha256": "2ffb149c17d2ab1dfc53e204968816056b4b0fb16c158e3504067b51c2f59803",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00029604299925267696
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930823__860201__hcsn/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 569,
+        "expected_sha256": "30d4809f7f4ec3d7a26c1fa1a24807459dea1461285c5bcb095d6c4326b9dbd0",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 569,
+        "observed_sha256": "30d4809f7f4ec3d7a26c1fa1a24807459dea1461285c5bcb095d6c4326b9dbd0",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00014640402514487505
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930823__860201__hcsn/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 415,
+        "expected_sha256": "0a5d174b5de141373bdb21371bd87e2f0074a917c666acc076d61dd40302cf15",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 415,
+        "observed_sha256": "0a5d174b5de141373bdb21371bd87e2f0074a917c666acc076d61dd40302cf15",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00012267904821783304
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930823__860201__hcsn/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 68742,
+        "expected_sha256": "e067a91ea156875c9ce27665298531c098bf2c486582d8fbb9fca8b4e3d8da97",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 68742,
+        "observed_sha256": "e067a91ea156875c9ce27665298531c098bf2c486582d8fbb9fca8b4e3d8da97",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.0002487950259819627
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930823__860201__hcsn/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 2981106,
+        "expected_sha256": "49e235e154830483cc28cdcafeabb4d5ba5491aa5371d42923b304e394288b64",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 2981106,
+        "observed_sha256": "49e235e154830483cc28cdcafeabb4d5ba5491aa5371d42923b304e394288b64",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00494712102226913
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930823__860201__hcsn/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 568,
+        "expected_sha256": "09c79a5174685fb2ab411ae9e6ff96f65c6f0e557305ca8884675a417c0997f6",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 568,
+        "observed_sha256": "09c79a5174685fb2ab411ae9e6ff96f65c6f0e557305ca8884675a417c0997f6",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00015218497719615698
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930823__860201__hcsn/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 486,
+        "expected_sha256": "79cea5ff570df378ea44f8c0128d184ff17f907628d65b5d3bbe24041c881013",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 486,
+        "observed_sha256": "79cea5ff570df378ea44f8c0128d184ff17f907628d65b5d3bbe24041c881013",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00013743701856583357
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930823__860201__hcsn/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 17909,
+        "expected_sha256": "21f3ab771262a0ba5e81791513f0143d98a9bca76bbd2d349a6d4757ff506ef5",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 17909,
+        "observed_sha256": "21f3ab771262a0ba5e81791513f0143d98a9bca76bbd2d349a6d4757ff506ef5",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 9.469699580222368e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930823__860201__hcsn/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 2872441,
+        "expected_sha256": "af1028a5fc9b5c84656137c96d29ffa59745b5b0cecd1ce51daaec92b5c2d51d",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 2872441,
+        "observed_sha256": "af1028a5fc9b5c84656137c96d29ffa59745b5b0cecd1ce51daaec92b5c2d51d",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.004820253001525998
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860201__hcsn/initial/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 570,
+        "expected_sha256": "0f5111cbfcb508d502a8fc3677d95967f9fb770acc643126d5af570d5c29cfa6",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 570,
+        "observed_sha256": "0f5111cbfcb508d502a8fc3677d95967f9fb770acc643126d5af570d5c29cfa6",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.0001651289639994502
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860201__hcsn/initial/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 194,
+        "expected_sha256": "a7e647cc8da4ab5d31eaa577a018e0e0a12e458e2654594109d2d9437cef57ac",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 194,
+        "observed_sha256": "a7e647cc8da4ab5d31eaa577a018e0e0a12e458e2654594109d2d9437cef57ac",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 9.629997657611966e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860201__hcsn/initial/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 10991,
+        "expected_sha256": "02bee9219e0a4d10215711ab172c3de9ec624132a07e102680a5b19c97f8e8d6",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 10991,
+        "observed_sha256": "02bee9219e0a4d10215711ab172c3de9ec624132a07e102680a5b19c97f8e8d6",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 4.7287961933761835e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860201__hcsn/initial/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 117654,
+        "expected_sha256": "2dfd9cf2f7cd2cfcc699e2571302e1c92261914cca4d1fea30d8396bc029e80e",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 117654,
+        "observed_sha256": "2dfd9cf2f7cd2cfcc699e2571302e1c92261914cca4d1fea30d8396bc029e80e",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00034482398768886924
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860201__hcsn/GN/direction/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 568,
+        "expected_sha256": "d67fb3d021db03af7c053ff925aaca0662bf9e9c16a978dc8dd5e2cfa752236a",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 568,
+        "observed_sha256": "d67fb3d021db03af7c053ff925aaca0662bf9e9c16a978dc8dd5e2cfa752236a",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00011515500955283642
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860201__hcsn/GN/direction/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 243,
+        "expected_sha256": "589875b63114a036b38b2ac142d97de1963dc3f3f5cef1f75dc89e0c81dbde49",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 243,
+        "observed_sha256": "589875b63114a036b38b2ac142d97de1963dc3f3f5cef1f75dc89e0c81dbde49",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 9.928602958098054e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860201__hcsn/GN/direction/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 8593,
+        "expected_sha256": "3092478c49156ab2c70ea3e6dd4bd146e6365e26e535803f442bbde7ba839d9b",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 8593,
+        "observed_sha256": "3092478c49156ab2c70ea3e6dd4bd146e6365e26e535803f442bbde7ba839d9b",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 4.6195986215025187e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860201__hcsn/GN/direction/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 152108,
+        "expected_sha256": "cf821aef0882e99a572232a379d53e5ab877a23207bac7ca5f0b48dfa100e243",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 152108,
+        "observed_sha256": "cf821aef0882e99a572232a379d53e5ab877a23207bac7ca5f0b48dfa100e243",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.0004592689801938832
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930823__860201__ordinary_linear/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 569,
+        "expected_sha256": "24ec75c9a1a79b449a7e420330115b718ef9548b7227cf973ba300fff0a9383c",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 569,
+        "observed_sha256": "24ec75c9a1a79b449a7e420330115b718ef9548b7227cf973ba300fff0a9383c",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.0001465840032324195
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930823__860201__ordinary_linear/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 488,
+        "expected_sha256": "505d809439c86ed6dcad6abc66b2318480d1a90724976aa27ba469471a9b6632",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 488,
+        "observed_sha256": "505d809439c86ed6dcad6abc66b2318480d1a90724976aa27ba469471a9b6632",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00011372205335646868
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930823__860201__ordinary_linear/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 69005,
+        "expected_sha256": "31a65f74c752b487ffd576f0ac212be1531857efd3f309bc6a42f5b98a46e442",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 69005,
+        "observed_sha256": "31a65f74c752b487ffd576f0ac212be1531857efd3f309bc6a42f5b98a46e442",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00023117201635614038
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930823__860201__ordinary_linear/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 2954709,
+        "expected_sha256": "222c2ffdd3daf81693958d4c614dd85e8e75e8c79cc8522008ca71a76b3acc25",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 2954709,
+        "observed_sha256": "222c2ffdd3daf81693958d4c614dd85e8e75e8c79cc8522008ca71a76b3acc25",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.004739572003018111
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930823__860201__ordinary_linear/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 568,
+        "expected_sha256": "09d6df71d4f73c700581e46dc26f93d129b4071c1a1bd48a517286d747e1f1af",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 568,
+        "observed_sha256": "09d6df71d4f73c700581e46dc26f93d129b4071c1a1bd48a517286d747e1f1af",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00014731497503817081
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930823__860201__ordinary_linear/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 559,
+        "expected_sha256": "4af8f9c0528747e426de44fcb749d11693f6163d2c59d9d04e9cb8396cdaf8c4",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 559,
+        "observed_sha256": "4af8f9c0528747e426de44fcb749d11693f6163d2c59d9d04e9cb8396cdaf8c4",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 8.765404345467687e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930823__860201__ordinary_linear/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 17938,
+        "expected_sha256": "f365df4a2ed2e068f7f5fc64e349d9294750428562eaebc27aae49eb36417759",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 17938,
+        "observed_sha256": "f365df4a2ed2e068f7f5fc64e349d9294750428562eaebc27aae49eb36417759",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00010400399332866073
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930823__860201__ordinary_linear/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 2850213,
+        "expected_sha256": "2af540ad72f143cdc420c02e86610ac1fe0525be277ceec192aa92f22b48e907",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 2850213,
+        "observed_sha256": "2af540ad72f143cdc420c02e86610ac1fe0525be277ceec192aa92f22b48e907",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.004625658970326185
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860201__ordinary_linear/initial/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 569,
+        "expected_sha256": "9ad9b814248316090674bcbe342270c6de18970664c49407c4610718e36cefd5",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 569,
+        "observed_sha256": "9ad9b814248316090674bcbe342270c6de18970664c49407c4610718e36cefd5",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00012387201422825456
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860201__ordinary_linear/initial/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 194,
+        "expected_sha256": "8e30bb622ba6ee3c886d393205849f2ff5c4077bf5f5fb8a74749523f55672ae",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 194,
+        "observed_sha256": "8e30bb622ba6ee3c886d393205849f2ff5c4077bf5f5fb8a74749523f55672ae",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 8.362700464203954e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860201__ordinary_linear/initial/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 11012,
+        "expected_sha256": "34c03b058009271a8b5af0d84c528139b2c72f0664dd9c71f408b8af34f72f62",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 11012,
+        "observed_sha256": "34c03b058009271a8b5af0d84c528139b2c72f0664dd9c71f408b8af34f72f62",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 5.1126000471413136e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860201__ordinary_linear/initial/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 118632,
+        "expected_sha256": "0ad3ad45b642aef5cdadc2c300742a2d9711351111eeb850dfd7e07928bebd79",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 118632,
+        "observed_sha256": "0ad3ad45b642aef5cdadc2c300742a2d9711351111eeb850dfd7e07928bebd79",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00033899396657943726
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860201__ordinary_linear/GN/direction/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 568,
+        "expected_sha256": "be2c32679a7bbc4291c6c5998c781392017f017eb085607b56da2b3c5b441550",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 568,
+        "observed_sha256": "be2c32679a7bbc4291c6c5998c781392017f017eb085607b56da2b3c5b441550",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00010073796147480607
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860201__ordinary_linear/GN/direction/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 243,
+        "expected_sha256": "3a055589d048a56cc6a24a5784612ca5e7a5b96e6fc43dee65af339df14d3540",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 243,
+        "observed_sha256": "3a055589d048a56cc6a24a5784612ca5e7a5b96e6fc43dee65af339df14d3540",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 7.606204599142075e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860201__ordinary_linear/GN/direction/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 8622,
+        "expected_sha256": "02520fb6b5ed9a2a135074e8d197a710991c1c5cca121e7890a715534e461320",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 8622,
+        "observed_sha256": "02520fb6b5ed9a2a135074e8d197a710991c1c5cca121e7890a715534e461320",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 4.614598583430052e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860201__ordinary_linear/GN/direction/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 150299,
+        "expected_sha256": "33f5b6b9389c1f46c8173a89fee1fbc944dc8e843936b59081844be94ad3d700",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 150299,
+        "observed_sha256": "33f5b6b9389c1f46c8173a89fee1fbc944dc8e843936b59081844be94ad3d700",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.000485447992105037
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930823__860203__hcsn/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 569,
+        "expected_sha256": "0148eb8ff562163705e668e39fd0d9c7e988008ffbec2ed1ea21a3f46def43e4",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 569,
+        "observed_sha256": "0148eb8ff562163705e668e39fd0d9c7e988008ffbec2ed1ea21a3f46def43e4",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 9.473698446527123e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930823__860203__hcsn/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 477,
+        "expected_sha256": "1a6e24860ba6b630b992874594fe777d217a5b3ffcb505ab313bbcc9c8d8ecf4",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 477,
+        "observed_sha256": "1a6e24860ba6b630b992874594fe777d217a5b3ffcb505ab313bbcc9c8d8ecf4",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 7.47599988244474e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930823__860203__hcsn/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 68806,
+        "expected_sha256": "0895f3986813be55dc8d461a84d469599b8f4741ca449edb12d4cf63e6e1c8b4",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 68806,
+        "observed_sha256": "0895f3986813be55dc8d461a84d469599b8f4741ca449edb12d4cf63e6e1c8b4",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00025005702627822757
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930823__860203__hcsn/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 2987832,
+        "expected_sha256": "bad1f31b1407965a1dac8873b839fa7423053ebe1342aae99aac8a70c9cc52b7",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 2987832,
+        "observed_sha256": "bad1f31b1407965a1dac8873b839fa7423053ebe1342aae99aac8a70c9cc52b7",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.005023844016250223
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930823__860203__hcsn/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 569,
+        "expected_sha256": "3c3e63962186092bcf7663b32b7b84e25892d6e000e58e0ab30e6c0cbaf53b31",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 569,
+        "observed_sha256": "3c3e63962186092bcf7663b32b7b84e25892d6e000e58e0ab30e6c0cbaf53b31",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00014589302008971572
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930823__860203__hcsn/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 548,
+        "expected_sha256": "b8f61822403c746ff1b78e7759fa344ed17460b9c7e401d7b925250bd7df1b8b",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 548,
+        "observed_sha256": "b8f61822403c746ff1b78e7759fa344ed17460b9c7e401d7b925250bd7df1b8b",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 8.580100256949663e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930823__860203__hcsn/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 17927,
+        "expected_sha256": "e42a93366293a52492cfcc0c28a09fef87d451fbd13220a0046e7c3633496002",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 17927,
+        "observed_sha256": "e42a93366293a52492cfcc0c28a09fef87d451fbd13220a0046e7c3633496002",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00010355398990213871
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930823__860203__hcsn/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 2879971,
+        "expected_sha256": "f9c51ec8ee674697bc6328f1b3f299bca9161cb2bdfb8e37f907300b82b7453a",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 2879971,
+        "observed_sha256": "f9c51ec8ee674697bc6328f1b3f299bca9161cb2bdfb8e37f907300b82b7453a",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.0046924540074542165
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860203__hcsn/initial/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 569,
+        "expected_sha256": "96db88d6d730b7c53f84c5d42b8504a3b0fd44ac636af28582f1306ac3b680b1",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 569,
+        "observed_sha256": "96db88d6d730b7c53f84c5d42b8504a3b0fd44ac636af28582f1306ac3b680b1",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00011159898713231087
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860203__hcsn/initial/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 194,
+        "expected_sha256": "8aba01805524e859bdf155864cc62e87218b5e5c437ba081fafdd80455dfea64",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 194,
+        "observed_sha256": "8aba01805524e859bdf155864cc62e87218b5e5c437ba081fafdd80455dfea64",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 9.331502951681614e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860203__hcsn/initial/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 11021,
+        "expected_sha256": "f3ff55940dee6c36403c11a5263413c7a962e461e7f68f7df5bc10eda665b3cd",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 11021,
+        "observed_sha256": "f3ff55940dee6c36403c11a5263413c7a962e461e7f68f7df5bc10eda665b3cd",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 4.596600774675608e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860203__hcsn/initial/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 117664,
+        "expected_sha256": "3c6f7d5ea4321d70ab1bc6e8a6c39a9c2b1182c779456b5152b1e4a44203a669",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 117664,
+        "observed_sha256": "3c6f7d5ea4321d70ab1bc6e8a6c39a9c2b1182c779456b5152b1e4a44203a669",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00031820498406887054
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860203__hcsn/GN/direction/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 569,
+        "expected_sha256": "5cf3fe626db25595595d2d96c82aca8c542915541ef0f6ada0864a0b6cb55e4c",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 569,
+        "observed_sha256": "5cf3fe626db25595595d2d96c82aca8c542915541ef0f6ada0864a0b6cb55e4c",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00010277196997776628
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860203__hcsn/GN/direction/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 243,
+        "expected_sha256": "82a64b8750b8efdc8a800b345880b2d05ffb7e8f5efe0f7d5186574943045959",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 243,
+        "observed_sha256": "82a64b8750b8efdc8a800b345880b2d05ffb7e8f5efe0f7d5186574943045959",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 9.024899918586016e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860203__hcsn/GN/direction/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 8609,
+        "expected_sha256": "c1e6a80966a03e69ba7a9bf2c486a3917ef604b4af162c23f4b4ec5329f8477e",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 8609,
+        "observed_sha256": "c1e6a80966a03e69ba7a9bf2c486a3917ef604b4af162c23f4b4ec5329f8477e",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 4.547502612695098e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860203__hcsn/GN/direction/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 153284,
+        "expected_sha256": "e6b3295f7e02e23216c063f7d8aa738d47adfa9b67af8dc1451eabf924b020b4",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 153284,
+        "observed_sha256": "e6b3295f7e02e23216c063f7d8aa738d47adfa9b67af8dc1451eabf924b020b4",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.0004876519669778645
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930823__860203__ordinary_linear/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 568,
+        "expected_sha256": "0d1e0898d7a21b21036aac66cc7990016d6af52235d9fc956fda48908be742bb",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 568,
+        "observed_sha256": "0d1e0898d7a21b21036aac66cc7990016d6af52235d9fc956fda48908be742bb",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 9.371497435495257e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930823__860203__ordinary_linear/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 488,
+        "expected_sha256": "16462e0db54ff7418b4b9094a55c551aefc526d96d01747f5ccdc9f52f40ce5c",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 488,
+        "observed_sha256": "16462e0db54ff7418b4b9094a55c551aefc526d96d01747f5ccdc9f52f40ce5c",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 3.870198270305991e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930823__860203__ordinary_linear/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 69054,
+        "expected_sha256": "8a8f41a1cbbea8068b4c6f46383482e94ff6954989e85e2531c6b2069fb2b8a9",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 69054,
+        "observed_sha256": "8a8f41a1cbbea8068b4c6f46383482e94ff6954989e85e2531c6b2069fb2b8a9",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00025069800904020667
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930823__860203__ordinary_linear/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 2955331,
+        "expected_sha256": "2ddd54d3f25725967148f8b7e4e708400dc111fa6fb1c8cd49e477c8a3fe6e00",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 2955331,
+        "observed_sha256": "2ddd54d3f25725967148f8b7e4e708400dc111fa6fb1c8cd49e477c8a3fe6e00",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.004863093025051057
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930823__860203__ordinary_linear/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 569,
+        "expected_sha256": "d05c3d27af9fa0a7267e5088f9ce0caf7c9fd093a2497472287cd3a4d69d5aca",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 569,
+        "observed_sha256": "d05c3d27af9fa0a7267e5088f9ce0caf7c9fd093a2497472287cd3a4d69d5aca",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00014251604443416
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930823__860203__ordinary_linear/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 559,
+        "expected_sha256": "1ae31cf7d5ef331e26723632af03ab3f731809fc4506ed0d099d66331ceb963b",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 559,
+        "observed_sha256": "1ae31cf7d5ef331e26723632af03ab3f731809fc4506ed0d099d66331ceb963b",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 7.60320108383894e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930823__860203__ordinary_linear/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 17933,
+        "expected_sha256": "8b9f72ef9bcf9b88d0f2cfd0305f237a273574763140b8f0c6d1fd55d0f7b1a0",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 17933,
+        "observed_sha256": "8b9f72ef9bcf9b88d0f2cfd0305f237a273574763140b8f0c6d1fd55d0f7b1a0",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 9.820301784202456e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930823__860203__ordinary_linear/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 2848616,
+        "expected_sha256": "23d1089966c31b00097e012ce630bcc4fc9e46884b0c3179426759d0a1496152",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 2848616,
+        "observed_sha256": "23d1089966c31b00097e012ce630bcc4fc9e46884b0c3179426759d0a1496152",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.004648551985155791
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860203__ordinary_linear/initial/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 569,
+        "expected_sha256": "6ed9f92b7c4d08ba0e54b64886513699d7793a1dfb6fd9fa763d1c4dcd07aae6",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 569,
+        "observed_sha256": "6ed9f92b7c4d08ba0e54b64886513699d7793a1dfb6fd9fa763d1c4dcd07aae6",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00014359800843521953
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860203__ordinary_linear/initial/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 194,
+        "expected_sha256": "aae6d6f94a3076c0648dea5f43f0b8ea8e05b0cbbf4c0ec13ea1320a869a6a32",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 194,
+        "observed_sha256": "aae6d6f94a3076c0648dea5f43f0b8ea8e05b0cbbf4c0ec13ea1320a869a6a32",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 8.542003342881799e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860203__ordinary_linear/initial/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 11013,
+        "expected_sha256": "3a0b714e15ee6b4d1c5ca26f13d27a3e17f5d5490814a5fe15f695c2f10fca1b",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 11013,
+        "observed_sha256": "3a0b714e15ee6b4d1c5ca26f13d27a3e17f5d5490814a5fe15f695c2f10fca1b",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 6.083399057388306e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860203__ordinary_linear/initial/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 118646,
+        "expected_sha256": "ec71655571d19335240bc286150e306c53bc51f3ba412a8e18e0f257237efca3",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 118646,
+        "observed_sha256": "ec71655571d19335240bc286150e306c53bc51f3ba412a8e18e0f257237efca3",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00033644901122897863
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860203__ordinary_linear/GN/direction/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 568,
+        "expected_sha256": "e1278f3dadd443ca30a1989ed153230eb9999183ded55b3021123f09047e44e8",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 568,
+        "observed_sha256": "e1278f3dadd443ca30a1989ed153230eb9999183ded55b3021123f09047e44e8",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 9.782298002392054e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860203__ordinary_linear/GN/direction/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 243,
+        "expected_sha256": "cdda938ef5b79f82fa49bc6c29bc4f235a971556bcd4b9263e8871eea28c2692",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 243,
+        "observed_sha256": "cdda938ef5b79f82fa49bc6c29bc4f235a971556bcd4b9263e8871eea28c2692",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 7.397797890007496e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860203__ordinary_linear/GN/direction/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 8618,
+        "expected_sha256": "18799189e83b56721c07157580fa7b3d3cc0af4483ee388207e77bdfd3f379b0",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 8618,
+        "observed_sha256": "18799189e83b56721c07157580fa7b3d3cc0af4483ee388207e77bdfd3f379b0",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 4.344095941632986e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930823__860203__ordinary_linear/GN/direction/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 151455,
+        "expected_sha256": "ca4bc9413bea480781660bd645b6d6570d87bde80a2210fff1fb17a8bc003b97",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 151455,
+        "observed_sha256": "ca4bc9413bea480781660bd645b6d6570d87bde80a2210fff1fb17a8bc003b97",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.0004469359992071986
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930827__860201__hcsn/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 569,
+        "expected_sha256": "6fd6a8adbdb805efbfd26879f2a3528a02ec5550261625a02617680850c08dbf",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 569,
+        "observed_sha256": "6fd6a8adbdb805efbfd26879f2a3528a02ec5550261625a02617680850c08dbf",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00013057503383606672
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930827__860201__hcsn/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 477,
+        "expected_sha256": "84858d01bfb5468699859b9e670ba7cf1f06f25de7f2d4ed832b3abcce6958dc",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 477,
+        "observed_sha256": "84858d01bfb5468699859b9e670ba7cf1f06f25de7f2d4ed832b3abcce6958dc",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 7.606198778375983e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930827__860201__hcsn/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 68945,
+        "expected_sha256": "c367d3b842d3f692e67a41fef0780cc2513baf706c815fb7278a78305f81d5ec",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 68945,
+        "observed_sha256": "c367d3b842d3f692e67a41fef0780cc2513baf706c815fb7278a78305f81d5ec",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.0002454490168020129
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930827__860201__hcsn/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 2982902,
+        "expected_sha256": "3166693371db83d56d8b1af4e8b2ad45c4beac81eae2b67f1ce2631dba8262aa",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 2982902,
+        "observed_sha256": "3166693371db83d56d8b1af4e8b2ad45c4beac81eae2b67f1ce2631dba8262aa",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.005148887983523309
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930827__860201__hcsn/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 569,
+        "expected_sha256": "b914c3296f4bc1cf8e66f5cb67c2a56f4a8f4731aeb42fb08ebe4d6bc174f966",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 569,
+        "observed_sha256": "b914c3296f4bc1cf8e66f5cb67c2a56f4a8f4731aeb42fb08ebe4d6bc174f966",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00014536199159920216
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930827__860201__hcsn/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 548,
+        "expected_sha256": "e822e93b72a7801751bfd4c911cea343729aecbacefd645acd76256fdd32c7f6",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 548,
+        "observed_sha256": "e822e93b72a7801751bfd4c911cea343729aecbacefd645acd76256fdd32c7f6",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00012178800534456968
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930827__860201__hcsn/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 17928,
+        "expected_sha256": "17c39cf655f8b8d46cee9caa6b7548a1c626a7dbe75080dc798f1e89bbab4956",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 17928,
+        "observed_sha256": "17c39cf655f8b8d46cee9caa6b7548a1c626a7dbe75080dc798f1e89bbab4956",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 9.24530322663486e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930827__860201__hcsn/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 2870226,
+        "expected_sha256": "4b9dd6bc70834f76ab2ab31e6a66d52a261173f8ce53e484b2cd820064886132",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 2870226,
+        "observed_sha256": "4b9dd6bc70834f76ab2ab31e6a66d52a261173f8ce53e484b2cd820064886132",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.004667547007557005
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860201__hcsn/initial/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 570,
+        "expected_sha256": "0b0f7991062fd0149c0c4c874a649bd7e4e2ba8878b595e95ba0c4c3264052d3",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 570,
+        "observed_sha256": "0b0f7991062fd0149c0c4c874a649bd7e4e2ba8878b595e95ba0c4c3264052d3",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00010352302342653275
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860201__hcsn/initial/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 194,
+        "expected_sha256": "87341923c5685e55dfc42c11a00bb43766b29067364853edb03b4f480b2e8fc9",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 194,
+        "observed_sha256": "87341923c5685e55dfc42c11a00bb43766b29067364853edb03b4f480b2e8fc9",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 7.624202407896519e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860201__hcsn/initial/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 11013,
+        "expected_sha256": "71a2ce20ae159be7a12ba6f5c7b7e0810a68e2899779c77dee951236860cfd48",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 11013,
+        "observed_sha256": "71a2ce20ae159be7a12ba6f5c7b7e0810a68e2899779c77dee951236860cfd48",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 4.555599298328161e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860201__hcsn/initial/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 117784,
+        "expected_sha256": "dbe1de92daec9fc8cb81fbd9d33357b02f7e6c2dac04e914e629ca64bf66f8d4",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 117784,
+        "observed_sha256": "dbe1de92daec9fc8cb81fbd9d33357b02f7e6c2dac04e914e629ca64bf66f8d4",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.0003501049941405654
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860201__hcsn/GN/direction/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 568,
+        "expected_sha256": "08f4f3403ebea9b7a46b18fef1597c9e6b85386b080b73e7c45b0f90983fdec3",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 568,
+        "observed_sha256": "08f4f3403ebea9b7a46b18fef1597c9e6b85386b080b73e7c45b0f90983fdec3",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 9.944598423317075e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860201__hcsn/GN/direction/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 243,
+        "expected_sha256": "b372f4437c1de03e911b3fcfac0fbb9d774e7ca3a8ddb43060a21b3db09b65f0",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 243,
+        "observed_sha256": "b372f4437c1de03e911b3fcfac0fbb9d774e7ca3a8ddb43060a21b3db09b65f0",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 7.585197454318404e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860201__hcsn/GN/direction/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 8615,
+        "expected_sha256": "d0b51c48b263c84cefd0883bd9bb3228d7c59546f53e3b31b52e0ec527fb1e03",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 8615,
+        "observed_sha256": "d0b51c48b263c84cefd0883bd9bb3228d7c59546f53e3b31b52e0ec527fb1e03",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 4.410301335155964e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860201__hcsn/GN/direction/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 151719,
+        "expected_sha256": "fc49ea204545387e776542e78f8ade80cd591ece86eee9a92b67d9a8890ce4a3",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 151719,
+        "observed_sha256": "fc49ea204545387e776542e78f8ade80cd591ece86eee9a92b67d9a8890ce4a3",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00045527098700404167
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930827__860201__ordinary_linear/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 569,
+        "expected_sha256": "5daa7c33d5b2039290aae129e1efd3c181d3db68ae3d4a4336ad42dc00b5e9b6",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 569,
+        "observed_sha256": "5daa7c33d5b2039290aae129e1efd3c181d3db68ae3d4a4336ad42dc00b5e9b6",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 9.247299749404192e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930827__860201__ordinary_linear/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 488,
+        "expected_sha256": "84efa3be55916a44555972290006ab959d6ea5c3d1e38f33063e6d32ff7f1f74",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 488,
+        "observed_sha256": "84efa3be55916a44555972290006ab959d6ea5c3d1e38f33063e6d32ff7f1f74",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 3.073696279898286e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930827__860201__ordinary_linear/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 69005,
+        "expected_sha256": "b1810d57c441b4a67313d6b56d35d6029b0ae2b301ef05cee7387b9f2972370c",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 69005,
+        "observed_sha256": "b1810d57c441b4a67313d6b56d35d6029b0ae2b301ef05cee7387b9f2972370c",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00024143100017681718
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930827__860201__ordinary_linear/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 2952989,
+        "expected_sha256": "a7b0e983365b9e1ff217b1b57b2023535c012e85833e10418b7dbd7bc2935aa3",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 2952989,
+        "observed_sha256": "a7b0e983365b9e1ff217b1b57b2023535c012e85833e10418b7dbd7bc2935aa3",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.005007613042835146
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930827__860201__ordinary_linear/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 568,
+        "expected_sha256": "64917ffa413c8872ef36c56a570b3fe2d9d5e7e148efc972f2f6ad7a07466eb0",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 568,
+        "observed_sha256": "64917ffa413c8872ef36c56a570b3fe2d9d5e7e148efc972f2f6ad7a07466eb0",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00010549701983109117
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930827__860201__ordinary_linear/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 559,
+        "expected_sha256": "86a1b2b122d595aecb57c070a2a20fdbcac025c63589c109bb9e36b48f8c545c",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 559,
+        "observed_sha256": "86a1b2b122d595aecb57c070a2a20fdbcac025c63589c109bb9e36b48f8c545c",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 8.541898569092155e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930827__860201__ordinary_linear/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 17936,
+        "expected_sha256": "ab6798b75e2b839a6c35f9482b1c49c72915abb8528b560bd8ce1aa7dbe8fe6a",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 17936,
+        "observed_sha256": "ab6798b75e2b839a6c35f9482b1c49c72915abb8528b560bd8ce1aa7dbe8fe6a",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 9.476701961830258e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930827__860201__ordinary_linear/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 2849241,
+        "expected_sha256": "9318e1b917d6da529fb5c32fb8add1adec1829ecbefb8e83888bb81d0bcf5bf2",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 2849241,
+        "observed_sha256": "9318e1b917d6da529fb5c32fb8add1adec1829ecbefb8e83888bb81d0bcf5bf2",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.004709365020971745
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860201__ordinary_linear/initial/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 569,
+        "expected_sha256": "48642ae3b36cf8f11d9f27985795d406b829c216c8a649fcd59ef95e2885842e",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 569,
+        "observed_sha256": "48642ae3b36cf8f11d9f27985795d406b829c216c8a649fcd59ef95e2885842e",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00015856703976169229
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860201__ordinary_linear/initial/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 194,
+        "expected_sha256": "d7e6260b693feda89f201fe59f97a187e52fa1745b51a55cdc3faaec6deac0a7",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 194,
+        "observed_sha256": "d7e6260b693feda89f201fe59f97a187e52fa1745b51a55cdc3faaec6deac0a7",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 9.043904719874263e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860201__ordinary_linear/initial/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 11009,
+        "expected_sha256": "2a1a59af92fc51fc19d74d40a68172355026259ec4ab39e1b99a1361a177b070",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 11009,
+        "observed_sha256": "2a1a59af92fc51fc19d74d40a68172355026259ec4ab39e1b99a1361a177b070",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 4.7549023292958736e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860201__ordinary_linear/initial/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 118756,
+        "expected_sha256": "397bcf712d538d28e8ffee2d5dff2451882a944965f5ec3950df59b6bdbf7422",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 118756,
+        "observed_sha256": "397bcf712d538d28e8ffee2d5dff2451882a944965f5ec3950df59b6bdbf7422",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00035673700040206313
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860201__ordinary_linear/GN/direction/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 568,
+        "expected_sha256": "9162da5b81f9863ee121784ac0a2b5765b5decffbbf224e92614b94b8db881e6",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 568,
+        "observed_sha256": "9162da5b81f9863ee121784ac0a2b5765b5decffbbf224e92614b94b8db881e6",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00011279096361249685
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860201__ordinary_linear/GN/direction/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 243,
+        "expected_sha256": "337cb9038449822bac871665b2c49ce8dd4d70007f8fbdf752af83e8bd335e44",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 243,
+        "observed_sha256": "337cb9038449822bac871665b2c49ce8dd4d70007f8fbdf752af83e8bd335e44",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 8.94279801286757e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860201__ordinary_linear/GN/direction/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 8621,
+        "expected_sha256": "263987a1aed22db214f1b80155f16594a5ccf6c3723fd9436a7122633808714d",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 8621,
+        "observed_sha256": "263987a1aed22db214f1b80155f16594a5ccf6c3723fd9436a7122633808714d",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.0001376770087517798
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860201__ordinary_linear/GN/direction/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 148768,
+        "expected_sha256": "73d3c3e45e3558245ee8241de4c593d51be71915fbcd5816e228230360d6d807",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 148768,
+        "observed_sha256": "73d3c3e45e3558245ee8241de4c593d51be71915fbcd5816e228230360d6d807",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.0004559130175039172
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930827__860203__hcsn/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 569,
+        "expected_sha256": "d0ca9b599ea219ff0f05e725927abd6d43131fa34149f2310381ebda18237840",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 569,
+        "observed_sha256": "d0ca9b599ea219ff0f05e725927abd6d43131fa34149f2310381ebda18237840",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00014337903121486306
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930827__860203__hcsn/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 477,
+        "expected_sha256": "5bffb1bc46b2e349c85d18c747ac5b209297c3bdfe32095092378e051ce9cdf1",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 477,
+        "observed_sha256": "5bffb1bc46b2e349c85d18c747ac5b209297c3bdfe32095092378e051ce9cdf1",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00012496300041675568
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930827__860203__hcsn/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 68823,
+        "expected_sha256": "11d190c3e019aa67c62dcba28bf249de7d332a68d0fb111b82644730a0c5e2a5",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 68823,
+        "observed_sha256": "11d190c3e019aa67c62dcba28bf249de7d332a68d0fb111b82644730a0c5e2a5",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.0002444669953547418
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930827__860203__hcsn/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 2986349,
+        "expected_sha256": "1994fa8f9c911236c1d3b54f74b9b97cb34d5da82e2e586778977ffdf639454a",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 2986349,
+        "observed_sha256": "1994fa8f9c911236c1d3b54f74b9b97cb34d5da82e2e586778977ffdf639454a",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.005001773010008037
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930827__860203__hcsn/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 569,
+        "expected_sha256": "b370f62a0c6ad97edd0c52b0deebf7daf1cedfe7ca60311c18b43a67b5d5e7e6",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 569,
+        "observed_sha256": "b370f62a0c6ad97edd0c52b0deebf7daf1cedfe7ca60311c18b43a67b5d5e7e6",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.0001237209653481841
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930827__860203__hcsn/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 548,
+        "expected_sha256": "c76c12afa83520a31feadcc120d77c433b24d03528a743b973573c27049f54ed",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 548,
+        "observed_sha256": "c76c12afa83520a31feadcc120d77c433b24d03528a743b973573c27049f54ed",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 7.501995423808694e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930827__860203__hcsn/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 17923,
+        "expected_sha256": "ed39f228e7a4ec7eae94233523b896f707eaef9db9acc5168f52f6092214fafe",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 17923,
+        "observed_sha256": "ed39f228e7a4ec7eae94233523b896f707eaef9db9acc5168f52f6092214fafe",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 9.642000077292323e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930827__860203__hcsn/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 2876745,
+        "expected_sha256": "ed2282eb792d61fefd040a8cdbe5f027a9821dc35738581c2e9ca12d707a4cd2",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 2876745,
+        "observed_sha256": "ed2282eb792d61fefd040a8cdbe5f027a9821dc35738581c2e9ca12d707a4cd2",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.004717840987723321
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860203__hcsn/initial/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 569,
+        "expected_sha256": "94cbe0782e6a13226f8db4a69c2f347dbf1b9544165d4839fef1bdfc85875cbc",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 569,
+        "observed_sha256": "94cbe0782e6a13226f8db4a69c2f347dbf1b9544165d4839fef1bdfc85875cbc",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00015642197104170918
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860203__hcsn/initial/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 194,
+        "expected_sha256": "5d66be6516465be4da1dfa6f8532c50724a9d11fe7c0931a4b63b993ffd30c9f",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 194,
+        "observed_sha256": "5d66be6516465be4da1dfa6f8532c50724a9d11fe7c0931a4b63b993ffd30c9f",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 9.04990010894835e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860203__hcsn/initial/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 11018,
+        "expected_sha256": "6197e69b79a03ce4578ed1f85e11f2064b1f60a2c3a9ebe207f2b2de734721c0",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 11018,
+        "observed_sha256": "6197e69b79a03ce4578ed1f85e11f2064b1f60a2c3a9ebe207f2b2de734721c0",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 4.6456989366561174e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860203__hcsn/initial/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 117754,
+        "expected_sha256": "f2ca2ce3fcd8fa1face09c6dd973ad08413dbc4139a422836af4e1a565bd9c64",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 117754,
+        "observed_sha256": "f2ca2ce3fcd8fa1face09c6dd973ad08413dbc4139a422836af4e1a565bd9c64",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.0003340350231155753
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860203__hcsn/GN/direction/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 568,
+        "expected_sha256": "c989e6d582128a1e8465a1fbdefc88d938735e073b8a2a024487f7c451b47274",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 568,
+        "observed_sha256": "c989e6d582128a1e8465a1fbdefc88d938735e073b8a2a024487f7c451b47274",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00011217000428587198
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860203__hcsn/GN/direction/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 243,
+        "expected_sha256": "6480b5bb44536a04559cb7318f180a662f90ddfec68ed36eba137d81f8401fb1",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 243,
+        "observed_sha256": "6480b5bb44536a04559cb7318f180a662f90ddfec68ed36eba137d81f8401fb1",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 9.217200567945838e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860203__hcsn/GN/direction/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 8609,
+        "expected_sha256": "2ab97012a6552bf167c15c3c6042e8bfbd5a5c202cb787184f34b494bd7ccb75",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 8609,
+        "observed_sha256": "2ab97012a6552bf167c15c3c6042e8bfbd5a5c202cb787184f34b494bd7ccb75",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 4.351098323240876e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860203__hcsn/GN/direction/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 152601,
+        "expected_sha256": "c8b38bcccafba42a41c7a42aa9acaeb7aec865ac1db70db6341d0e24987bf244",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 152601,
+        "observed_sha256": "c8b38bcccafba42a41c7a42aa9acaeb7aec865ac1db70db6341d0e24987bf244",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00046380702406167984
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930827__860203__ordinary_linear/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 569,
+        "expected_sha256": "78234c735d49cb9ac6a6fc4bec434094e3d1542cb07ce939019e39c23f1c05b0",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 569,
+        "observed_sha256": "78234c735d49cb9ac6a6fc4bec434094e3d1542cb07ce939019e39c23f1c05b0",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00013039394980296493
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930827__860203__ordinary_linear/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 488,
+        "expected_sha256": "a4d68c52739c57d3a5f30445ebb252ce7e0f56f4c641fb81a8ff0eaede0585a8",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 488,
+        "observed_sha256": "a4d68c52739c57d3a5f30445ebb252ce7e0f56f4c641fb81a8ff0eaede0585a8",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 7.289595669135451e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930827__860203__ordinary_linear/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 69081,
+        "expected_sha256": "e31bebc2a8dc53a979bc8854951850460a4a7cb1dd30c28b47eed8eb63845126",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 69081,
+        "observed_sha256": "e31bebc2a8dc53a979bc8854951850460a4a7cb1dd30c28b47eed8eb63845126",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00024522899184376
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_reduced_curvature_v1/results/930827__860203__ordinary_linear/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 2954782,
+        "expected_sha256": "94404751de410e9a52be8fc14e56a1932851e78042d2930c5e45054a5749a6cb",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 2954782,
+        "observed_sha256": "94404751de410e9a52be8fc14e56a1932851e78042d2930c5e45054a5749a6cb",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00485378602752462
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930827__860203__ordinary_linear/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 569,
+        "expected_sha256": "d1fa1e35ce93960de17e6125e1ac68ff9708c6bf20d2abc8011b2b17c6261775",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 569,
+        "observed_sha256": "d1fa1e35ce93960de17e6125e1ac68ff9708c6bf20d2abc8011b2b17c6261775",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.0001307940110564232
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930827__860203__ordinary_linear/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 559,
+        "expected_sha256": "62b72c4d9db35f5610965ec4a4f1b11969b1ba18db420d9c98930cee727bcbdf",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 559,
+        "observed_sha256": "62b72c4d9db35f5610965ec4a4f1b11969b1ba18db420d9c98930cee727bcbdf",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 7.494003511965275e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930827__860203__ordinary_linear/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 17929,
+        "expected_sha256": "56ccfae98646f5792d12df6ae2be34d9b952c508c2f98a34df98bf1ffacaaacf",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 17929,
+        "observed_sha256": "56ccfae98646f5792d12df6ae2be34d9b952c508c2f98a34df98bf1ffacaaacf",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.0001000469783321023
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_QR_bound_components_v1/results/930827__860203__ordinary_linear/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 2847587,
+        "expected_sha256": "880ad9dc5c024a2a7c402db1fa97a9daac2c4dc1110aa2f10379e95640c14e7d",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 2847587,
+        "observed_sha256": "880ad9dc5c024a2a7c402db1fa97a9daac2c4dc1110aa2f10379e95640c14e7d",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.004641538951545954
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860203__ordinary_linear/initial/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 569,
+        "expected_sha256": "7dd2a00c231b0565d0500163a1cee9f925e5cc05cd93026c9961307f57bf5278",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 569,
+        "observed_sha256": "7dd2a00c231b0565d0500163a1cee9f925e5cc05cd93026c9961307f57bf5278",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00015568098751828074
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860203__ordinary_linear/initial/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 194,
+        "expected_sha256": "8696a3d2a1aa4348ee70fe2a97005268585a433440bc45aa66f441955d5daa10",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 194,
+        "observed_sha256": "8696a3d2a1aa4348ee70fe2a97005268585a433440bc45aa66f441955d5daa10",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00011396303307265043
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860203__ordinary_linear/initial/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 11009,
+        "expected_sha256": "0514a19ba0e36ae456e806e2309b2e2639d8be6ba86da53c6bf53990a62bae0a",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 11009,
+        "observed_sha256": "0514a19ba0e36ae456e806e2309b2e2639d8be6ba86da53c6bf53990a62bae0a",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 9.195203892886639e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860203__ordinary_linear/initial/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 118742,
+        "expected_sha256": "ea9ea6dd20a63cec4bb78e62514143b6edf99209962c16949fd5d36d9f7bfcd6",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 118742,
+        "observed_sha256": "ea9ea6dd20a63cec4bb78e62514143b6edf99209962c16949fd5d36d9f7bfcd6",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.0006797719979658723
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860203__ordinary_linear/GN/direction/MANIFEST.json",
+        "kind": "metadata",
+        "expected_bytes": 568,
+        "expected_sha256": "37ef425b4b05e15426d084cb3d7db361ec43ca8f32b865c9a213e644535ba796",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 568,
+        "observed_sha256": "37ef425b4b05e15426d084cb3d7db361ec43ca8f32b865c9a213e644535ba796",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00011463399277999997
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860203__ordinary_linear/GN/direction/INTENT.json",
+        "kind": "metadata",
+        "expected_bytes": 243,
+        "expected_sha256": "743cd8d0d83fcad70d73d6e6710ea0bdbe8b311dc3d27149312689e5646463f6",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 243,
+        "observed_sha256": "743cd8d0d83fcad70d73d6e6710ea0bdbe8b311dc3d27149312689e5646463f6",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 8.870603051036596e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860203__ordinary_linear/GN/direction/RECORD.json",
+        "kind": "metadata",
+        "expected_bytes": 8617,
+        "expected_sha256": "86634afeceec70f2fb43fc95371ae2ce6d3db3630a39157a3595d87bf8f8857c",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 8617,
+        "observed_sha256": "86634afeceec70f2fb43fc95371ae2ce6d3db3630a39157a3595d87bf8f8857c",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 4.452303983271122e-05
+      },
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results/930827__860203__ordinary_linear/GN/direction/ARRAYS.npz",
+        "kind": "npz",
+        "expected_bytes": 150062,
+        "expected_sha256": "560da024dda930c7f41d6ce255fbe895f646d42d83660b23e0480f71a19bb44a",
+        "status": "VERIFIED_COMPLETE_BYTES",
+        "observed_bytes": 150062,
+        "observed_sha256": "560da024dda930c7f41d6ce255fbe895f646d42d83660b23e0480f71a19bb44a",
+        "observed_prefix_only_if_oversized": false,
+        "seconds": 0.00046113203279674053
+      }
+    ],
+    "decoded_arrays": [],
+    "reader_state": "READY_ALL_ORIGINAL_BYTES_VERIFIED",
+    "common_reader_state": "READY_ALL_ORIGINAL_BYTES_VERIFIED"
+  },
+  "input_sha256": "d1f0603e0cc6463fbac5fdc305ccdd26c023790e2fe1634930688f67d12b6a5b",
+  "cost_before_record": {
+    "source_manifest_bytes_hashed": 3294,
+    "source_bytes_hashed": 2677932,
+    "source_files_hashed": 19,
+    "source_verification_wall_seconds": 0.0019517099717631936,
+    "source_verification_CPU_seconds": 0.0019524729999999962,
+    "journal_bytes_written": 0,
+    "journal_files_written": 0,
+    "journal_write_seconds": 0,
+    "journal_encode_seconds": 0,
+    "journal_raw_array_bytes": 0,
+    "journal_readback_bytes": 0,
+    "journal_readback_files": 0,
+    "journal_readback_seconds": 0,
+    "journal_completed_checkpoints": 0,
+    "metadata_read_attempts": 101,
+    "metadata_bytes_read": 1320678,
+    "metadata_bytes_hashed": 1320678,
+    "metadata_read_and_hash_seconds": 0.011437289242167026,
+    "npz_read_attempts": 32,
+    "npz_bytes_read": 48806968,
+    "npz_bytes_hashed": 48806968,
+    "npz_read_and_hash_seconds": 0.08388344902778044,
+    "input_preparation_wall_seconds": 0.1045525370282121,
+    "input_preparation_CPU_seconds": 0.048512716,
+    "common_prepare_wall_seconds_including_base": 0.10488002904457971,
+    "common_prepare_CPU_seconds_including_base": 0.048833316
+  },
+  "original_UNKNOWN_output_absent": true
+}

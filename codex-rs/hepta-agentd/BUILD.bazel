@@ -19,6 +19,7 @@ _HCSN_PEN_FIXTURES = [
 # Internal owner-boundary tests reuse the durable integration fixtures verbatim.
 _RESERVED_OWNER_TEST_FIXTURES = [
     "tests/fixtures/policy_tool_exposure_v2/public-originals.json",
+    "tests/fixtures/policy_tool_exposure_v2/next-task-public-originals-v1.json",
     "tests/fixtures/policy_tool_exposure_v2/historical-stage-window-originals.json",
     "tests/fixtures/policy_tool_state_process/request-migrate-v1.json",
     "tests/fixtures/policy_tool_state_process/native-initial-proof-v1.json",
@@ -59,6 +60,8 @@ _REGISTERED_VERIFICATION_SOURCES = [
     "src/registered_verification_controller.rs",
     "src/registered_software_stage.rs",
     "src/registered_software_process.rs",
+    "src/registered_software_held.rs",
+    "src/registered_software_held_finish.rs",
     "src/registered_software_result.rs",
     "src/registered_execution_basis.rs",
     "src/registered_outcome_origin.rs",
@@ -93,6 +96,25 @@ _REGISTERED_VERIFICATION_SOURCES = [
     "src/research_readout_cold.rs",
     "src/research_readout_prediction_sources.rs",
     "src/research_readout_ranking.rs",
+    "src/research_readout_behavior.rs",
+    "src/research_readout_decision_plan.rs",
+    "src/file_readout_pre_feature_generator.rs",
+    "src/research_readout_decision_use.rs",
+    "src/research_readout_decision_scoring.rs",
+    "src/research_readout_decision_draw.rs",
+    "src/research_readout_decision_material.rs",
+    "src/research_readout_decision_append.rs",
+    "src/research_readout_decision_commit.rs",
+    "src/research_readout_decision_action.rs",
+    "src/research_readout_decision_effect.rs",
+    "src/research_readout_program_claim.rs",
+    "src/research_readout_program_execute.rs",
+    "src/research_readout_program_entry.rs",
+    "src/registered_learned_reception.rs",
+    "src/fresh_goal_error_program_dispatch.rs",
+    "src/cognitive_readout_model_dispatch.rs",
+    "src/fresh_goal_error_research_decision.rs",
+    "src/file_readout_research_generator.rs",
 ]
 
 codex_rust_crate(

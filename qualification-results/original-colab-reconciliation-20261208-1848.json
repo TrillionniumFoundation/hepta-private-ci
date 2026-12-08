@@ -1,0 +1,299 @@
+{
+  "schema": "hepta.original-provider-reconciliation-read.v1",
+  "observed_user_timezone": "America/New_York",
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "args": [
+      "collect",
+      "--request-id",
+      "hepta-cells-ca1a-env-20261207-v1",
+      "--max-bytes",
+      "1048576"
+    ],
+    "idempotency_key": "ca1a-original-colab-readiness-reconcile-20261208-1849-v1",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "timeout_seconds": 120
+  },
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"collect\",\n      \"--request-id\",\n      \"hepta-cells-ca1a-env-20261207-v1\",\n      \"--max-bytes\",\n      \"1048576\"\n    ],\n    \"created_unix_ms\": 1796755638563,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/.local/bin/hepta-compute\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a256fb4923-e37d-1d916\",\n    \"idempotency_key\": \"ca1a-original-colab-readiness-reconcile-20261208-1849-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a256fb4923-e37d-1d916\",\n    \"request_digest\": \"cb6c8085c054ba345b232f1625db3c5c97f1fc90bdbd193a57b46fcd9651616b\",\n    \"request_fingerprint\": 14658232199129905716,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a256fb4923-e37d-1d916\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a256fb4923-e37d-1d916\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1796755701954,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a256fb4923-e37d-1d916\",\n  \"launch_nonce\": \"df9ab18fa19376d8af7ff9230b792d11\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 6261,\n      \"stored\": 6261\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a256fb4923-e37d-1d916\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226f6b223a747275652c22726573756c74223a7b226163636f756e74223a2271697169616e222c226163636f756e745f6964656e746974795f736861323536223a2261643831326466386365306531353634613433643563653931636237323235353362663038306234393334653834346365636262376435613061646665663031222c22637265617465645f6174223a22323032362d31322d30375431313a31373a30312e3734373034352b30303a3030222c22646967657374223a2236326536333066616637363533323434616364396334663533663139323461633965343339336438613265373331376437316364396535633736353637383665222c2265666665637473223a7b22616c6c6f63617465223a7b226174223a22323032362d31322d30375431313a31373a33392e3036303335332b30303a3030222c22737461747573223a22756e6b6e6f776e227d7d2c226576616c756174696f6e223a7b226175746f6d617469635f6163636f756e745f726f746174696f6e223a66616c73652c2263616e64696461746573223a5b7b226163636f756e74223a2271697169616e222c226163636f756e745f6964656e746974795f736861323536223a2261643831326466386365306531353634613433643563653931636237323235353362663038306234393334653834346365636262376435613061646665663031222c226163746976655f72756e74696d655f636f756e74223a302c22616c6c6f636174696f6e5f626c6f636b657273223a5b5d2c2261757468656e74696361746564223a747275652c22626c6f636b657273223a5b5d2c22636f6d706c657465645f6174223a22323032362d31322d30375431313a31363a35332e3639313930392b30303a3030222c226f627365727665645f6174223a22323032362d31322d30375431313a31363a32392e3035393638372b30303a3030222c2270726f66696c655f62696e64696e675f7265616479223a747275652c2270726f7669646572223a22636f6c6162222c227265616479223a747275652c227265736f75726365223a7b22616363656c657261746f72223a225434222c22656c69676962696c6974795f65766964656e6365223a227075626c69635f72756e74696d655f73706563735f656c696769626c655f74727565222c22656c696769626c65223a747275657d7d2c7b226163636f756e74223a2273756e666f222c226163636f756e745f6964656e746974795f736861323536223a2231666436343131363235303831343133666461623930353138653336333662613965396138333063343132303861613839356431336133313637663432636139222c226163746976655f72756e74696d655f636f756e74223a302c22616c6c6f636174696f6e5f626c6f636b657273223a5b5d2c2261757468656e74696361746564223a747275652c22626c6f636b657273223a5b5d2c22636f6d706c657465645f6174223a22323032362d31322d30375431313a31363a35332e3534353534352b30303a3030222c226f627365727665645f6174223a22323032362d31322d30375431313a31363a32392e3035393935392b30303a3030222c2270726f66696c655f62696e64696e675f7265616479223a747275652c2270726f7669646572223a22636f6c6162222c227265616479223a747275652c227265736f75726365223a7b22616363656c657261746f72223a225434222c22656c69676962696c6974795f65766964656e6365223a227075626c69635f72756e74696d655f73706563735f656c696769626c655f74727565222c22656c696769626c65223a747275657d7d2c7b226163636f756e74223a22746f6d6173222c226163636f756e745f6964656e746974795f736861323536223a2262373939323564363435376262633439333863353961666437333665386464343462343239353530303666346466613861393734663937346632663435636330222c226163746976655f72756e74696d655f636f756e74223a302c22616c6c6f636174696f6e5f626c6f636b657273223a5b5d2c2261757468656e74696361746564223a747275652c22626c6f636b657273223a5b5d2c22636f6d706c657465645f6174223a22323032362d31322d30375431313a31373a30312e3734313639392b30303a3030222c226f627365727665645f6174223a22323032362d31322d30375431313a31363a32392e3036303131342b30303a3030222c2270726f66696c655f62696e64696e675f7265616479223a747275652c2270726f7669646572223a22636f6c6162222c227265616479223a747275652c227265736f75726365223a7b22616363656c657261746f72223a225434222c22656c69676962696c6974795f65766964656e6365223a227075626c69635f72756e74696d655f73706563735f656c696769626c655f74727565222c22656c696769626c65223a747275657d7d5d2c22656c61707365645f7365636f6e6473223a33322e3638332c226f627365727665645f6174223a22323032362d31322d30375431313a31373a30312e3734323239302b30303a3030222c2271756f74615f69735f616c6c6f636174696f6e5f67756172616e746565223a66616c73652c22736368656d61223a2268657074612d636f6d707574652d6576616c756174696f6e2d7631227d2c226576656e7473223a5b7b226174223a22323032362d31322d30375431313a31373a30312e3734373035372b30303a3030222c226576656e74223a22706c616e6e6564227d2c7b226174223a22323032362d31322d30375431313a31373a33342e3034353537342b30303a3030222c226576656e74223a22657865637574696f6e5f636c61696d6564227d2c7b226174223a22323032362d31322d30375431313a31373a33392e3036303338322b30303a3030222c226576656e74223a226566666563745f696e74656e745f706572736973746564222c227374616765223a22616c6c6f63617465227d2c7b226174223a22323032362d31322d30375431313a31383a33352e3739333333312b30303a3030222c226576656e74223a226566666563745f726573706f6e73655f7265636569766564222c227374616765223a22616c6c6f63617465227d2c7b226174223a22323032362d31322d30375431313a31383a33352e3739363936342b30303a3030222c226572726f725f636f6465223a22414c4c4f434154494f4e5f4e4f545f434f4e4649524d4544222c226576656e74223a22657865637574696f6e5f6e656564735f6f62736572766174696f6e227d2c7b226174223a22323032362d31322d30375431313a31383a34332e3833363035392b30303a3030222c226576656e74223a226f627365727665645f6f726967696e616c5f62696e64696e67227d2c7b226174223a22323032362d31322d30375431313a32303a33392e3635303236302b30303a3030222c226576656e74223a226f627365727665645f6f726967696e616c5f62696e64696e67227d2c7b226174223a22323032362d31322d30375431313a33383a32312e3832323736332b30303a3030222c226576656e74223a226f627365727665645f6f726967696e616c5f62696e64696e67227d2c7b226174223a22323032362d31322d30375431323a35363a31372e3436363434302b30303a3030222c226576656e74223a226f627365727665645f6f726967696e616c5f62696e64696e67227d2c7b226174223a22323032362d31322d30375431343a31323a33382e3730323335342b30303a3030222c226576656e74223a226f627365727665645f6f726967696e616c5f62696e64696e67227d2c7b226174223a22323032362d31322d30375431343a35383a31382e3435333934312b30303a3030222c226576656e74223a226f627365727665645f6f726967696e616c5f62696e64696e67227d2c7b226174223a22323032362d31322d30375431383a31323a32302e3032343836312b30303a3030222c226576656e74223a226f627365727665645f6f726967696e616c5f62696e64696e67227d2c7b226174223a22323032362d31322d30375431383a32343a31302e3037383731312b30303a3030222c226576656e74223a226f627365727665645f6f726967696e616c5f62696e64696e67227d2c7b226174223a22323032362d31322d30385430363a30303a35362e3736333831372b30303a3030222c226576656e74223a226f627365727665645f6f726967696e616c5f62696e64696e67227d2c7b226174223a22323032362d31322d30385430383a30323a34302e3331343333372b30303a3030222c226576656e74223a226f627365727665645f6f726967696e616c5f62696e64696e67227d2c7b226174223a22323032362d31322d30385430383a30323a34302e3332393138352b30303a3030222c226572726f725f636f6465223a22434f4c41425f52554e54494d455f4e4f545f5441534b5f4f574e4544222c226576656e74223a22636f6c61625f72756e74696d655f6f776e6572736869705f72656675736564222c227265736572766174696f6e5f72656c6561736564223a66616c73657d2c7b226174223a22323032362d31322d30385431303a33343a35312e3639343730302b30303a3030222c226576656e74223a226f627365727665645f6f726967696e616c5f62696e64696e67227d2c7b226174223a22323032362d31322d30385431303a33343a35312e3639383533332b30303a3030222c226572726f725f636f6465223a22434f4c41425f52554e54494d455f4e4f545f5441534b5f4f574e4544222c226576656e74223a22636f6c61625f72756e74696d655f6f776e6572736869705f72656675736564222c227265736572766174696f6e5f72656c6561736564223a66616c73657d2c7b226174223a22323032362d31322d30385431323a32353a33382e3438363334362b30303a3030222c226576656e74223a226f627365727665645f6f726967696e616c5f62696e64696e67227d2c7b226174223a22323032362d31322d30385431323a32353a33382e3439303630312b30303a3030222c226572726f725f636f6465223a22434f4c41425f52554e54494d455f4e4f545f5441534b5f4f574e4544222c226576656e74223a22636f6c61625f72756e74696d655f6f776e6572736869705f72656675736564222c227265736572766174696f6e5f72656c6561736564223a66616c73657d2c7b226174223a22323032362d31322d30385431323a34303a35392e3738383432302b30303a3030222c226576656e74223a226f627365727665645f6f726967696e616c5f62696e64696e67227d2c7b226174223a22323032362d31322d30385431323a34303a35392e3739373436302b30303a3030222c226572726f725f636f6465223a22434f4c41425f52554e54494d455f4e4f545f5441534b5f4f574e4544222c226576656e74223a22636f6c61625f72756e74696d655f6f776e6572736869705f72656675736564222c227265736572766174696f6e5f72656c6561736564223a66616c73657d2c7b226174223a22323032362d31322d30385431383a34383a32302e3334373736302b30303a3030222c226576656e74223a226f627365727665645f6f726967696e616c5f62696e64696e67227d2c7b226174223a22323032362d31322d30385431383a34383a32312e3031313930352b30303a3030222c226572726f725f636f6465223a22434f4c41425f52554e54494d455f4e4f545f5441534b5f4f574e4544222c226576656e74223a22636f6c61625f72756e74696d655f6f776e6572736869705f72656675736564222c227265736572766174696f6e5f72656c6561736564223a66616c73657d5d2c22657865637574696f6e5f636f6e66696775726174696f6e223a7b226e6574776f726b223a2270726f76696465725f64656661756c74222c227669736962696c697479223a2261757468656e746963617465645f6163636f756e745f72756e74696d65227d2c22696e74656e74223a7b22616363656c657261746f72223a225434222c22617274696661637473223a5b22656e7669726f6e6d656e742e6a736f6e225d2c226b6167676c655f696e7465726e6574223a66616c73652c226b6167676c655f70726976617465223a747275652c227265717565737465645f6163636f756e74223a6e756c6c2c227265717565737465645f70726f7669646572223a22636f6c6162222c22736f757263655f736861323536223a2232633262366437393565366138623730373363333462356132363464373365343930333435633335323334386162366666336162326230656263323865646534222c2274696d656f7574223a3132307d2c226c6173745f6572726f72223a22434f4c41425f52554e54494d455f4e4f545f5441534b5f4f574e4544222c226c656173655f756e74696c223a302c226f62736572766174696f6e5f6572726f72223a22415554485f555345525f494e544552414354494f4e5f5245515549524544222c2270726f7669646572223a22636f6c6162222c2270726f76696465725f726571756573745f6964223a2268632d64653637393534323437626462656534646161626261373662623562623631633764353766643562222c2270726f766973696f6e5f6b6579223a2268632d64653637393534323437626462656534646161626261373662623562623631633764353766643562222c227265636569707473223a7b22616c6c6f63617465223a7b226572726f725f636f6465223a22414c4c4f434154494f4e5f554e434f4e4649524d4544222c226b65726e656c5f7375626d69745f617474656d707473223a302c226b6579223a2268632d64653637393534323437626462656534646161626261373662623562623631633764353766643562222c226f776e65645f6b65726e656c223a66616c73652c226f776e65645f72756e74696d65223a66616c73652c227068617365223a22616c6c6f636174696f6e5f756e6b6e6f776e222c2272756e74696d655f7375626d69745f617474656d707473223a312c22757064617465645f6174223a22323032362d31322d30375431313a31383a33352e3731383638352b30303a3030227d2c226f776e6572736869705f6f62736572766174696f6e223a7b226572726f725f636f6465223a22414c4c4f434154494f4e5f4e4f545f4f425345525645445f4e4f5f52455355424d4954222c226b65726e656c5f7375626d69745f617474656d707473223a302c226b6579223a2268632d64653637393534323437626462656534646161626261373662623562623631633764353766643562222c226f776e65645f6b65726e656c223a66616c73652c226f776e65645f72756e74696d65223a66616c73652c227068617365223a22616c6c6f636174696f6e5f756e6b6e6f776e222c2272756e74696d655f7375626d69745f617474656d707473223a312c22757064617465645f6174223a22323032362d31322d30385431323a34303a35392e3537303631302b30303a3030227d2c2270726f766973696f6e5f6f62736572766174696f6e223a7b226572726f725f636f6465223a22414c4c4f434154494f4e5f4e4f545f4f425345525645445f4e4f5f52455355424d4954222c226b65726e656c5f7375626d69745f617474656d707473223a302c226b6579223a2268632d64653637393534323437626462656534646161626261373662623562623631633764353766643562222c226f776e65645f6b65726e656c223a66616c73652c226f776e65645f72756e74696d65223a66616c73652c227068617365223a22616c6c6f636174696f6e5f756e6b6e6f776e222c2272756e74696d655f7375626d69745f617474656d707473223a312c22757064617465645f6174223a22323032362d31322d30385431323a34303a35392e3537303631302b30303a3030227d7d2c22726571756573745f6964223a2268657074612d63656c6c732d636131612d656e762d32303236313230372d7631222c227265736572766174696f6e5f646973706f736974696f6e223a2272657461696e65645f6f776e6572736869705f756e636f6e6669726d6564222c22726f757465725f76657273696f6e223a22302e312e362d6c6976652d63617061636974792b707269766174652d696e707574732d7265766965772d76322b65786163742d6d6f756e742d6c61796f75742d76312b61646f7074696f6e2d7631222c22736368656d61223a2268657074612d636f6d707574652d6a6f622d7631222c22736f75726365223a222f686f6d652f7169616e2d71692f2e6c6f63616c2f73746174652f68657074612d636f6d707574652f6a6f62732f646536373935343234376264626565346461616262613736626235626236316337643537666435626463646630653430373865383762663834313965303432302f736f757263652e7079222c227374617465223a225245434f4e43494c494154494f4e5f5245515549524544222c22757064617465645f6174223a22323032362d31322d30385431383a34383a32312e3031313838392b30303a3030227d7d0a\",\n    \"eof\": true,\n    \"next_offset\": 6261,\n    \"offset\": 0,\n    \"size\": 6261,\n    \"text\": \"{\\\"ok\\\":true,\\\"result\\\":{\\\"account\\\":\\\"qiqian\\\",\\\"account_identity_sha256\\\":\\\"ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01\\\",\\\"created_at\\\":\\\"2026-12-07T11:17:01.747045+00:00\\\",\\\"digest\\\":\\\"62e630faf7653244acd9c4f53f1924ac9e4393d8a2e7317d71cd9e5c7656786e\\\",\\\"effects\\\":{\\\"allocate\\\":{\\\"at\\\":\\\"2026-12-07T11:17:39.060353+00:00\\\",\\\"status\\\":\\\"unknown\\\"}},\\\"evaluation\\\":{\\\"automatic_account_rotation\\\":false,\\\"candidates\\\":[{\\\"account\\\":\\\"qiqian\\\",\\\"account_identity_sha256\\\":\\\"ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01\\\",\\\"active_runtime_count\\\":0,\\\"allocation_blockers\\\":[],\\\"authenticated\\\":true,\\\"blockers\\\":[],\\\"completed_at\\\":\\\"2026-12-07T11:16:53.691909+00:00\\\",\\\"observed_at\\\":\\\"2026-12-07T11:16:29.059687+00:00\\\",\\\"profile_binding_ready\\\":true,\\\"provider\\\":\\\"colab\\\",\\\"ready\\\":true,\\\"resource\\\":{\\\"accelerator\\\":\\\"T4\\\",\\\"eligibility_evidence\\\":\\\"public_runtime_specs_eligible_true\\\",\\\"eligible\\\":true}},{\\\"account\\\":\\\"sunfo\\\",\\\"account_identity_sha256\\\":\\\"1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9\\\",\\\"active_runtime_count\\\":0,\\\"allocation_blockers\\\":[],\\\"authenticated\\\":true,\\\"blockers\\\":[],\\\"completed_at\\\":\\\"2026-12-07T11:16:53.545545+00:00\\\",\\\"observed_at\\\":\\\"2026-12-07T11:16:29.059959+00:00\\\",\\\"profile_binding_ready\\\":true,\\\"provider\\\":\\\"colab\\\",\\\"ready\\\":true,\\\"resource\\\":{\\\"accelerator\\\":\\\"T4\\\",\\\"eligibility_evidence\\\":\\\"public_runtime_specs_eligible_true\\\",\\\"eligible\\\":true}},{\\\"account\\\":\\\"tomas\\\",\\\"account_identity_sha256\\\":\\\"b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0\\\",\\\"active_runtime_count\\\":0,\\\"allocation_blockers\\\":[],\\\"authenticated\\\":true,\\\"blockers\\\":[],\\\"completed_at\\\":\\\"2026-12-07T11:17:01.741699+00:00\\\",\\\"observed_at\\\":\\\"2026-12-07T11:16:29.060114+00:00\\\",\\\"profile_binding_ready\\\":true,\\\"provider\\\":\\\"colab\\\",\\\"ready\\\":true,\\\"resource\\\":{\\\"accelerator\\\":\\\"T4\\\",\\\"eligibility_evidence\\\":\\\"public_runtime_specs_eligible_true\\\",\\\"eligible\\\":true}}],\\\"elapsed_seconds\\\":32.683,\\\"observed_at\\\":\\\"2026-12-07T11:17:01.742290+00:00\\\",\\\"quota_is_allocation_guarantee\\\":false,\\\"schema\\\":\\\"hepta-compute-evaluation-v1\\\"},\\\"events\\\":[{\\\"at\\\":\\\"2026-12-07T11:17:01.747057+00:00\\\",\\\"event\\\":\\\"planned\\\"},{\\\"at\\\":\\\"2026-12-07T11:17:34.045574+00:00\\\",\\\"event\\\":\\\"execution_claimed\\\"},{\\\"at\\\":\\\"2026-12-07T11:17:39.060382+00:00\\\",\\\"event\\\":\\\"effect_intent_persisted\\\",\\\"stage\\\":\\\"allocate\\\"},{\\\"at\\\":\\\"2026-12-07T11:18:35.793331+00:00\\\",\\\"event\\\":\\\"effect_response_received\\\",\\\"stage\\\":\\\"allocate\\\"},{\\\"at\\\":\\\"2026-12-07T11:18:35.796964+00:00\\\",\\\"error_code\\\":\\\"ALLOCATION_NOT_CONFIRMED\\\",\\\"event\\\":\\\"execution_needs_observation\\\"},{\\\"at\\\":\\\"2026-12-07T11:18:43.836059+00:00\\\",\\\"event\\\":\\\"observed_original_binding\\\"},{\\\"at\\\":\\\"2026-12-07T11:20:39.650260+00:00\\\",\\\"event\\\":\\\"observed_original_binding\\\"},{\\\"at\\\":\\\"2026-12-07T11:38:21.822763+00:00\\\",\\\"event\\\":\\\"observed_original_binding\\\"},{\\\"at\\\":\\\"2026-12-07T12:56:17.466440+00:00\\\",\\\"event\\\":\\\"observed_original_binding\\\"},{\\\"at\\\":\\\"2026-12-07T14:12:38.702354+00:00\\\",\\\"event\\\":\\\"observed_original_binding\\\"},{\\\"at\\\":\\\"2026-12-07T14:58:18.453941+00:00\\\",\\\"event\\\":\\\"observed_original_binding\\\"},{\\\"at\\\":\\\"2026-12-07T18:12:20.024861+00:00\\\",\\\"event\\\":\\\"observed_original_binding\\\"},{\\\"at\\\":\\\"2026-12-07T18:24:10.078711+00:00\\\",\\\"event\\\":\\\"observed_original_binding\\\"},{\\\"at\\\":\\\"2026-12-08T06:00:56.763817+00:00\\\",\\\"event\\\":\\\"observed_original_binding\\\"},{\\\"at\\\":\\\"2026-12-08T08:02:40.314337+00:00\\\",\\\"event\\\":\\\"observed_original_binding\\\"},{\\\"at\\\":\\\"2026-12-08T08:02:40.329185+00:00\\\",\\\"error_code\\\":\\\"COLAB_RUNTIME_NOT_TASK_OWNED\\\",\\\"event\\\":\\\"colab_runtime_ownership_refused\\\",\\\"reservation_released\\\":false},{\\\"at\\\":\\\"2026-12-08T10:34:51.694700+00:00\\\",\\\"event\\\":\\\"observed_original_binding\\\"},{\\\"at\\\":\\\"2026-12-08T10:34:51.698533+00:00\\\",\\\"error_code\\\":\\\"COLAB_RUNTIME_NOT_TASK_OWNED\\\",\\\"event\\\":\\\"colab_runtime_ownership_refused\\\",\\\"reservation_released\\\":false},{\\\"at\\\":\\\"2026-12-08T12:25:38.486346+00:00\\\",\\\"event\\\":\\\"observed_original_binding\\\"},{\\\"at\\\":\\\"2026-12-08T12:25:38.490601+00:00\\\",\\\"error_code\\\":\\\"COLAB_RUNTIME_NOT_TASK_OWNED\\\",\\\"event\\\":\\\"colab_runtime_ownership_refused\\\",\\\"reservation_released\\\":false},{\\\"at\\\":\\\"2026-12-08T12:40:59.788420+00:00\\\",\\\"event\\\":\\\"observed_original_binding\\\"},{\\\"at\\\":\\\"2026-12-08T12:40:59.797460+00:00\\\",\\\"error_code\\\":\\\"COLAB_RUNTIME_NOT_TASK_OWNED\\\",\\\"event\\\":\\\"colab_runtime_ownership_refused\\\",\\\"reservation_released\\\":false},{\\\"at\\\":\\\"2026-12-08T18:48:20.347760+00:00\\\",\\\"event\\\":\\\"observed_original_binding\\\"},{\\\"at\\\":\\\"2026-12-08T18:48:21.011905+00:00\\\",\\\"error_code\\\":\\\"COLAB_RUNTIME_NOT_TASK_OWNED\\\",\\\"event\\\":\\\"colab_runtime_ownership_refused\\\",\\\"reservation_released\\\":false}],\\\"execution_configuration\\\":{\\\"network\\\":\\\"provider_default\\\",\\\"visibility\\\":\\\"authenticated_account_runtime\\\"},\\\"intent\\\":{\\\"accelerator\\\":\\\"T4\\\",\\\"artifacts\\\":[\\\"environment.json\\\"],\\\"kaggle_internet\\\":false,\\\"kaggle_private\\\":true,\\\"requested_account\\\":null,\\\"requested_provider\\\":\\\"colab\\\",\\\"source_sha256\\\":\\\"2c2b6d795e6a8b7073c34b5a264d73e490345c352348ab6ff3ab2b0ebc28ede4\\\",\\\"timeout\\\":120},\\\"last_error\\\":\\\"COLAB_RUNTIME_NOT_TASK_OWNED\\\",\\\"lease_until\\\":0,\\\"observation_error\\\":\\\"AUTH_USER_INTERACTION_REQUIRED\\\",\\\"provider\\\":\\\"colab\\\",\\\"provider_request_id\\\":\\\"hc-de67954247bdbee4daabba76bb5bb61c7d57fd5b\\\",\\\"provision_key\\\":\\\"hc-de67954247bdbee4daabba76bb5bb61c7d57fd5b\\\",\\\"receipts\\\":{\\\"allocate\\\":{\\\"error_code\\\":\\\"ALLOCATION_UNCONFIRMED\\\",\\\"kernel_submit_attempts\\\":0,\\\"key\\\":\\\"hc-de67954247bdbee4daabba76bb5bb61c7d57fd5b\\\",\\\"owned_kernel\\\":false,\\\"owned_runtime\\\":false,\\\"phase\\\":\\\"allocation_unknown\\\",\\\"runtime_submit_attempts\\\":1,\\\"updated_at\\\":\\\"2026-12-07T11:18:35.718685+00:00\\\"},\\\"ownership_observation\\\":{\\\"error_code\\\":\\\"ALLOCATION_NOT_OBSERVED_NO_RESUBMIT\\\",\\\"kernel_submit_attempts\\\":0,\\\"key\\\":\\\"hc-de67954247bdbee4daabba76bb5bb61c7d57fd5b\\\",\\\"owned_kernel\\\":false,\\\"owned_runtime\\\":false,\\\"phase\\\":\\\"allocation_unknown\\\",\\\"runtime_submit_attempts\\\":1,\\\"updated_at\\\":\\\"2026-12-08T12:40:59.570610+00:00\\\"},\\\"provision_observation\\\":{\\\"error_code\\\":\\\"ALLOCATION_NOT_OBSERVED_NO_RESUBMIT\\\",\\\"kernel_submit_attempts\\\":0,\\\"key\\\":\\\"hc-de67954247bdbee4daabba76bb5bb61c7d57fd5b\\\",\\\"owned_kernel\\\":false,\\\"owned_runtime\\\":false,\\\"phase\\\":\\\"allocation_unknown\\\",\\\"runtime_submit_attempts\\\":1,\\\"updated_at\\\":\\\"2026-12-08T12:40:59.570610+00:00\\\"}},\\\"request_id\\\":\\\"hepta-cells-ca1a-env-20261207-v1\\\",\\\"reservation_disposition\\\":\\\"retained_ownership_unconfirmed\\\",\\\"router_version\\\":\\\"0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1\\\",\\\"schema\\\":\\\"hepta-compute-job-v1\\\",\\\"source\\\":\\\"/home/qian-qi/.local/state/hepta-compute/jobs/de67954247bdbee4daabba76bb5bb61c7d57fd5bdcdf0e4078e87bf8419e0420/source.py\\\",\\\"state\\\":\\\"RECONCILIATION_REQUIRED\\\",\\\"updated_at\\\":\\\"2026-12-08T18:48:21.011889+00:00\\\"}}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "result": {
+    "ok": true,
+    "result": {
+      "account": "qiqian",
+      "account_identity_sha256": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
+      "created_at": "2026-12-07T11:17:01.747045+00:00",
+      "digest": "62e630faf7653244acd9c4f53f1924ac9e4393d8a2e7317d71cd9e5c7656786e",
+      "effects": {
+        "allocate": {
+          "at": "2026-12-07T11:17:39.060353+00:00",
+          "status": "unknown"
+        }
+      },
+      "evaluation": {
+        "automatic_account_rotation": false,
+        "candidates": [
+          {
+            "account": "qiqian",
+            "account_identity_sha256": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
+            "active_runtime_count": 0,
+            "allocation_blockers": [],
+            "authenticated": true,
+            "blockers": [],
+            "completed_at": "2026-12-07T11:16:53.691909+00:00",
+            "observed_at": "2026-12-07T11:16:29.059687+00:00",
+            "profile_binding_ready": true,
+            "provider": "colab",
+            "ready": true,
+            "resource": {
+              "accelerator": "T4",
+              "eligibility_evidence": "public_runtime_specs_eligible_true",
+              "eligible": true
+            }
+          },
+          {
+            "account": "sunfo",
+            "account_identity_sha256": "1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9",
+            "active_runtime_count": 0,
+            "allocation_blockers": [],
+            "authenticated": true,
+            "blockers": [],
+            "completed_at": "2026-12-07T11:16:53.545545+00:00",
+            "observed_at": "2026-12-07T11:16:29.059959+00:00",
+            "profile_binding_ready": true,
+            "provider": "colab",
+            "ready": true,
+            "resource": {
+              "accelerator": "T4",
+              "eligibility_evidence": "public_runtime_specs_eligible_true",
+              "eligible": true
+            }
+          },
+          {
+            "account": "tomas",
+            "account_identity_sha256": "b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0",
+            "active_runtime_count": 0,
+            "allocation_blockers": [],
+            "authenticated": true,
+            "blockers": [],
+            "completed_at": "2026-12-07T11:17:01.741699+00:00",
+            "observed_at": "2026-12-07T11:16:29.060114+00:00",
+            "profile_binding_ready": true,
+            "provider": "colab",
+            "ready": true,
+            "resource": {
+              "accelerator": "T4",
+              "eligibility_evidence": "public_runtime_specs_eligible_true",
+              "eligible": true
+            }
+          }
+        ],
+        "elapsed_seconds": 32.683,
+        "observed_at": "2026-12-07T11:17:01.742290+00:00",
+        "quota_is_allocation_guarantee": false,
+        "schema": "hepta-compute-evaluation-v1"
+      },
+      "events": [
+        {
+          "at": "2026-12-07T11:17:01.747057+00:00",
+          "event": "planned"
+        },
+        {
+          "at": "2026-12-07T11:17:34.045574+00:00",
+          "event": "execution_claimed"
+        },
+        {
+          "at": "2026-12-07T11:17:39.060382+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "allocate"
+        },
+        {
+          "at": "2026-12-07T11:18:35.793331+00:00",
+          "event": "effect_response_received",
+          "stage": "allocate"
+        },
+        {
+          "at": "2026-12-07T11:18:35.796964+00:00",
+          "error_code": "ALLOCATION_NOT_CONFIRMED",
+          "event": "execution_needs_observation"
+        },
+        {
+          "at": "2026-12-07T11:18:43.836059+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-07T11:20:39.650260+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-07T11:38:21.822763+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-07T12:56:17.466440+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-07T14:12:38.702354+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-07T14:58:18.453941+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-07T18:12:20.024861+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-07T18:24:10.078711+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-08T06:00:56.763817+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-08T08:02:40.314337+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-08T08:02:40.329185+00:00",
+          "error_code": "COLAB_RUNTIME_NOT_TASK_OWNED",
+          "event": "colab_runtime_ownership_refused",
+          "reservation_released": false
+        },
+        {
+          "at": "2026-12-08T10:34:51.694700+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-08T10:34:51.698533+00:00",
+          "error_code": "COLAB_RUNTIME_NOT_TASK_OWNED",
+          "event": "colab_runtime_ownership_refused",
+          "reservation_released": false
+        },
+        {
+          "at": "2026-12-08T12:25:38.486346+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-08T12:25:38.490601+00:00",
+          "error_code": "COLAB_RUNTIME_NOT_TASK_OWNED",
+          "event": "colab_runtime_ownership_refused",
+          "reservation_released": false
+        },
+        {
+          "at": "2026-12-08T12:40:59.788420+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-08T12:40:59.797460+00:00",
+          "error_code": "COLAB_RUNTIME_NOT_TASK_OWNED",
+          "event": "colab_runtime_ownership_refused",
+          "reservation_released": false
+        },
+        {
+          "at": "2026-12-08T18:48:20.347760+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-08T18:48:21.011905+00:00",
+          "error_code": "COLAB_RUNTIME_NOT_TASK_OWNED",
+          "event": "colab_runtime_ownership_refused",
+          "reservation_released": false
+        }
+      ],
+      "execution_configuration": {
+        "network": "provider_default",
+        "visibility": "authenticated_account_runtime"
+      },
+      "intent": {
+        "accelerator": "T4",
+        "artifacts": [
+          "environment.json"
+        ],
+        "kaggle_internet": false,
+        "kaggle_private": true,
+        "requested_account": null,
+        "requested_provider": "colab",
+        "source_sha256": "2c2b6d795e6a8b7073c34b5a264d73e490345c352348ab6ff3ab2b0ebc28ede4",
+        "timeout": 120
+      },
+      "last_error": "COLAB_RUNTIME_NOT_TASK_OWNED",
+      "lease_until": 0,
+      "observation_error": "AUTH_USER_INTERACTION_REQUIRED",
+      "provider": "colab",
+      "provider_request_id": "hc-de67954247bdbee4daabba76bb5bb61c7d57fd5b",
+      "provision_key": "hc-de67954247bdbee4daabba76bb5bb61c7d57fd5b",
+      "receipts": {
+        "allocate": {
+          "error_code": "ALLOCATION_UNCONFIRMED",
+          "kernel_submit_attempts": 0,
+          "key": "hc-de67954247bdbee4daabba76bb5bb61c7d57fd5b",
+          "owned_kernel": false,
+          "owned_runtime": false,
+          "phase": "allocation_unknown",
+          "runtime_submit_attempts": 1,
+          "updated_at": "2026-12-07T11:18:35.718685+00:00"
+        },
+        "ownership_observation": {
+          "error_code": "ALLOCATION_NOT_OBSERVED_NO_RESUBMIT",
+          "kernel_submit_attempts": 0,
+          "key": "hc-de67954247bdbee4daabba76bb5bb61c7d57fd5b",
+          "owned_kernel": false,
+          "owned_runtime": false,
+          "phase": "allocation_unknown",
+          "runtime_submit_attempts": 1,
+          "updated_at": "2026-12-08T12:40:59.570610+00:00"
+        },
+        "provision_observation": {
+          "error_code": "ALLOCATION_NOT_OBSERVED_NO_RESUBMIT",
+          "kernel_submit_attempts": 0,
+          "key": "hc-de67954247bdbee4daabba76bb5bb61c7d57fd5b",
+          "owned_kernel": false,
+          "owned_runtime": false,
+          "phase": "allocation_unknown",
+          "runtime_submit_attempts": 1,
+          "updated_at": "2026-12-08T12:40:59.570610+00:00"
+        }
+      },
+      "request_id": "hepta-cells-ca1a-env-20261207-v1",
+      "reservation_disposition": "retained_ownership_unconfirmed",
+      "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+      "schema": "hepta-compute-job-v1",
+      "source": "/home/qian-qi/.local/state/hepta-compute/jobs/de67954247bdbee4daabba76bb5bb61c7d57fd5bdcdf0e4078e87bf8419e0420/source.py",
+      "state": "RECONCILIATION_REQUIRED",
+      "updated_at": "2026-12-08T18:48:21.011889+00:00"
+    }
+  }
+}

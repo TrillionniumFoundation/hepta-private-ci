@@ -10,6 +10,12 @@ use codex_hepta_memory::ProductionAuthorityLease;
 use codex_hepta_memory::ProductionAuthorityToken;
 use codex_hepta_memory::ProductionAuthorityVerifier;
 use sha2::Digest;
+#[path="cognitive_readout_model_dispatch.rs"]
+mod readout_model_dispatch;
+
+#[path="cognitive_retention_authority.rs"]
+mod retention;
+pub(super) use retention::{RegistryRetentionAuthorityV1,RegistryRetainedUseAuthorityV1};
 
 const OPERATIONS: &[&str] = &[
     "initialize-absent-cognitive-root",

@@ -10,6 +10,9 @@ mod authority_timestamp_tests;
 #[path = "policy_tool_state_native_tests.rs"]
 mod tool_state_native_tests;
 
+#[path="cognitive_retained_replay_tests.rs"]
+mod retained_replay_tests;
+
 use super::*;
 use codex_hepta_contracts::FileAuthorityFrontierStoreV1;
 use codex_hepta_contracts::HostAnchoredAuthorityClockV1;

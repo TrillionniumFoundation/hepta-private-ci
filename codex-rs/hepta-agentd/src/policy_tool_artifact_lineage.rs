@@ -13,6 +13,9 @@ use std::collections::BTreeSet;
 #[path="policy_tool_artifact_manifest.rs"]
 mod storage;
 pub(crate) use storage::{decode_tool_manifest,encode_tool_manifest};
+#[path="policy_tool_grant_obligations.rs"]
+mod grants;
+use grants::ToolGrantObligationsV1;
 
 /// Immutable descriptive material, not a reusable current grant. Every actual
 /// use rechecks the real owner, signed CURRENT, complete support digests, and
@@ -21,6 +24,7 @@ pub(crate) struct ToolArtifactLineageV1 {
     nodes: Vec<ValidatedArtifactManifestV2>,
     parameter_scope: String,
     descriptor: Vec<u8>,
+    grant_obligations:ToolGrantObligationsV1,
 }
 impl ToolArtifactLineageV1 {
     pub(crate) fn from_manifests(root: &AuthoredToolStateRootV1, manifests: Vec<LearningArtifactManifestV2>) -> Result<Self> {
@@ -55,14 +59,27 @@ impl ToolArtifactLineageV1 {
             }
             nodes.push(valid);
         }
-        let descriptor = serde_json::to_vec(&json!({"schema":"hepta.full-tool-artifact-lineage.v1",
-            "parameter_scope":root.parameter_scope(),"nodes":nodes.iter().map(full_manifest).collect::<Vec<_>>(),
-            "statement":"complete historical manifest closure; actual owner and Dataset withdrawal checks still required"}))?;
+        let descriptor = manifest_descriptor(root.parameter_scope(),&nodes)?;
         if descriptor.len() > 4*1024*1024 { return Err("bounded complete Tool lineage descriptor required".into()); }
-        Ok(Self { nodes, parameter_scope:root.parameter_scope().into(), descriptor })
+        let grant_obligations=ToolGrantObligationsV1::unbound(nodes.len());
+        Ok(Self { nodes, parameter_scope:root.parameter_scope().into(), descriptor,grant_obligations })
     }
     pub(crate) fn descriptor_bytes(&self) -> &[u8] { &self.descriptor }
     pub(crate) fn parameter_scope(&self) -> &str { &self.parameter_scope }
+    /// Every cut comes from the checked complete original transition codec and
+    /// must match these full manifests. The old manifest descriptor is unchanged:
+    /// its original proof digests already bind the full source metadata.
+    pub(crate) fn with_complete_original_grants(mut self,cuts:&[crate::policy_tool_state_history::ToolOriginalGrantCutV1]) -> Result<Self> {
+        self.grant_obligations=ToolGrantObligationsV1::from_complete(&self.nodes,cuts,&self.parameter_scope)?;Ok(self)
+    }
+    pub(crate) fn require_original_grants(&self,rows:&[Value],batched:bool) -> Result<()> {
+        self.grant_obligations.require_current_rows(rows,batched)
+    }
+    /// Full retained descriptions used only to locate actual owner policies.
+    /// The caller must read the real store and enter its ordinary live scope.
+    pub(crate) fn original_grant_rows(&self) -> Result<(Vec<Value>,bool)> {
+        self.grant_obligations.original_rows()
+    }
     /// Time component only, after the enrolled owner performs its own final
     /// protected-clock/floor check. This does not grant current ancestry.
     pub(crate) fn recheck_observed_time(&self,now:u64) -> Result<()> {
@@ -109,6 +126,12 @@ impl ToolArtifactLineageV1 {
         }
         Ok(())
     }
+}
+
+fn manifest_descriptor(scope:&str,nodes:&[ValidatedArtifactManifestV2]) -> Result<Vec<u8>> {
+    Ok(serde_json::to_vec(&json!({"schema":"hepta.full-tool-artifact-lineage.v1",
+        "parameter_scope":scope,"nodes":nodes.iter().map(full_manifest).collect::<Vec<_>>(),
+        "statement":"complete historical manifest closure; actual owner and Dataset withdrawal checks still required"}))?)
 }
 
 pub(crate) fn projection(full: &ValidatedArtifactManifestV2) -> ArtifactManifest {

@@ -8,6 +8,12 @@ mod unix {
     use codex_hepta_agentd::{ResearchReadoutSourceSessionPlanV2,execute_research_frozen_program_session_shadow_v2};
     use codex_hepta_agentd::{ResearchFreshReadoutTaskV1,train_research_fresh_readout_v1,train_publish_research_fresh_readout_v1,recover_research_fresh_readout_v1};
     use codex_hepta_agentd::{ResearchToolStateTaskV1,initialize_research_tool_state_v1};
+    use codex_hepta_agentd::{ResearchContinuedReadoutTaskV2,continue_publish_research_readout_v2};
+    use codex_hepta_agentd::{ResearchToolStateBatchTaskV1,initialize_research_tool_state_batches_v1};
+    use codex_hepta_agentd::{ResearchToolStateContinueTaskV1,continue_research_tool_state_v1};
+    #[cfg(target_os="linux")]
+    use codex_hepta_agentd::{ResearchLearnedDecisionPlanV1,execute_research_learned_program_v1};
+    use codex_hepta_agentd::{ResearchRetainedToolTaskV1,execute_research_retained_tool_v1};
     use codex_hepta_contracts::{AuthorityClock,HostAuthorityClockPolicyV1};
     use codex_hepta_types::Digest32;
     use serde::Deserialize;
@@ -76,13 +82,24 @@ mod unix {
             process:FeatureProcess,task:ProgramTask,shadow:ResearchReadoutShadowPlanV1 },
         ProgramWithSourceSessionReadoutShadow { schema:String,data_directory:PathBuf,custody_directory:PathBuf,expected_pin:ResearchLearningNamespacePinV1,clock_policy:ClockPolicy,
             process:FeatureProcess,task:ProgramTask,shadow:ResearchReadoutShadowPlanV1,source_session:ResearchReadoutSourceSessionPlanV2 },
+        #[cfg(target_os="linux")]
+        LearnedResearchProgram { schema:String,data_directory:PathBuf,custody_directory:PathBuf,expected_pin:ResearchLearningNamespacePinV1,clock_policy:ClockPolicy,
+            process:FeatureProcess,task:ProgramTask,decision:ResearchLearnedDecisionPlanV1 },
         TrainFreshReadout { schema:String,data_directory:PathBuf,custody_directory:PathBuf,expected_pin:ResearchLearningNamespacePinV1,clock_policy:ClockPolicy,
             task:ResearchFreshReadoutTaskV1 },
         TrainPublishFreshReadout { schema:String,data_directory:PathBuf,custody_directory:PathBuf,expected_pin:ResearchLearningNamespacePinV1,clock_policy:ClockPolicy,
             task:ResearchFreshReadoutTaskV1 },
+        ContinuePublishReadout { schema:String,data_directory:PathBuf,custody_directory:PathBuf,expected_pin:ResearchLearningNamespacePinV1,clock_policy:ClockPolicy,
+            task:ResearchContinuedReadoutTaskV2 },
         RecoverFreshReadout { schema:String,directory:PathBuf,original_return_sha256:String },
         InitializeToolState { schema:String,data_directory:PathBuf,custody_directory:PathBuf,expected_pin:ResearchLearningNamespacePinV1,clock_policy:ClockPolicy,
             task:ResearchToolStateTaskV1 },
+        InitializeToolStateBatches { schema:String,data_directory:PathBuf,custody_directory:PathBuf,expected_pin:ResearchLearningNamespacePinV1,clock_policy:ClockPolicy,
+            task:ResearchToolStateBatchTaskV1 },
+        ContinueToolState { schema:String,data_directory:PathBuf,custody_directory:PathBuf,expected_pin:ResearchLearningNamespacePinV1,clock_policy:ClockPolicy,
+            task:ResearchToolStateContinueTaskV1 },
+        RetainedToolHistory { schema:String,data_directory:PathBuf,custody_directory:PathBuf,expected_pin:ResearchLearningNamespacePinV1,clock_policy:ClockPolicy,
+            task:ResearchRetainedToolTaskV1 },
     }
     pub(super) fn run() -> Result<()> {
         let args:Vec<_>=std::env::args_os().skip(1).collect();
@@ -153,6 +170,16 @@ mod unix {
                 captured.completion().map_err(|error|format!("original fit returned; checked completion refused: {error}"))?;
                 return Ok(());
             }
+            Request::ContinuePublishReadout {schema,data_directory,custody_directory,expected_pin,clock_policy,task}=> {
+                if schema!="hepta.research-continued-readout-command.v2" {return Err("explicit complete-parent continuation schema required".into());}
+                let namespace=ResearchLearningNamespaceV1::open(ResearchLearningPathsV1 {data_directory,custody_directory},expected_pin,clock_policy.native())?;
+                let runtime=tokio::runtime::Builder::new_current_thread().enable_all().build()?;
+                let captured=runtime.block_on(continue_publish_research_readout_v2(&namespace,task))?;
+                persist(&output,&serde_json::to_vec(&serde_json::json!({"schema":"hepta.research-continued-readout-command-receipt.v2",
+                    "request_sha256":expected.to_string(),"continuation":captured.receipt()}))?)?;
+                captured.completion().map_err(|error|format!("actual continuation originals retained; completion refused: {error}"))?;
+                return Ok(());
+            }
             Request::ProgramWithCurrentReadoutShadow {schema,data_directory,custody_directory,expected_pin,clock_policy,process,task,shadow}=> {
                 if schema!="hepta.research-frozen-program-command.v1" {return Err("unknown current-readout software shadow command schema".into());}
                 let namespace=std::sync::Arc::new(ResearchLearningNamespaceV1::open(ResearchLearningPathsV1 {data_directory,custody_directory},expected_pin,clock_policy.native())?);
@@ -185,6 +212,36 @@ mod unix {
                 captured.completion().map_err(|error|format!("original Tool initialization retained; checked completion refused: {error}"))?;
                 return Ok(());
             }
+            Request::InitializeToolStateBatches {schema,data_directory,custody_directory,expected_pin,clock_policy,task}=> {
+                if schema!="hepta.research-tool-state-batch-initialize-command.v1" {return Err("unknown explicit Tool batch initialization command schema".into());}
+                let namespace=ResearchLearningNamespaceV1::open(ResearchLearningPathsV1 {data_directory,custody_directory},expected_pin,clock_policy.native())?;
+                let runtime=tokio::runtime::Builder::new_current_thread().enable_all().build()?;
+                let captured=runtime.block_on(initialize_research_tool_state_batches_v1(&namespace,task))?;
+                persist(&output,&serde_json::to_vec(&serde_json::json!({"schema":"hepta.research-tool-state-batch-initialize-command-receipt.v1",
+                    "request_sha256":expected.to_string(),"original":captured.receipt()}))?)?;
+                captured.completion().map_err(|error|format!("original Tool batch initialization retained; checked completion refused: {error}"))?;
+                return Ok(());
+            }
+            #[cfg(target_os="linux")]
+            Request::LearnedResearchProgram {schema,data_directory,custody_directory,expected_pin,clock_policy,process,task,decision}=> {
+                if schema!="hepta.learned-research-program-command.v1" {return Err("explicit bounded uncalibrated learned-program schema required".into());}
+                let namespace=std::sync::Arc::new(ResearchLearningNamespaceV1::open(ResearchLearningPathsV1 {data_directory,custody_directory},expected_pin,clock_policy.native())?);
+                let process=process.native(ResearchFeatureCaptureModeV1::Execute,&task.directory.join("feature-attempt"))?;
+                let runtime=tokio::runtime::Builder::new_current_thread().enable_all().build()?;
+                let captured=runtime.block_on(execute_research_learned_program_v1(namespace,&process,task.native()?,decision))?;
+                persist(&output,&serde_json::to_vec(&serde_json::json!({"schema":"hepta.learned-research-program-command-receipt.v1",
+                    "request_sha256":expected.to_string(),"program":captured.receipt()}))?)?;
+                captured.completion().map_err(|error|format!("original learned program retained; completion refused: {error}"))?;return Ok(());
+            }
+            Request::RetainedToolHistory {schema,data_directory,custody_directory,expected_pin,clock_policy,task}=> {
+                if schema!="hepta.research-tool-retention-command.v1" {return Err("explicit Tool retention/read command schema required".into());}
+                let namespace=ResearchLearningNamespaceV1::open(ResearchLearningPathsV1 {data_directory,custody_directory},expected_pin,clock_policy.native())?;
+                let runtime=tokio::runtime::Builder::new_current_thread().enable_all().build()?;
+                let captured=runtime.block_on(execute_research_retained_tool_v1(&namespace,task))?;
+                persist(&output,&serde_json::to_vec(&serde_json::json!({"schema":"hepta.research-tool-retention-command-receipt.v1",
+                    "request_sha256":expected.to_string(),"original":captured.receipt()}))?)?;
+                captured.completion().map_err(|error|format!("original retention/read kept; completion refused: {error}"))?;return Ok(());
+            }
             Request::RecoverFreshReadout {schema,directory,original_return_sha256}=> {
                 if schema!="hepta.research-fresh-readout-command.v1" {return Err("unknown fresh readout recovery schema".into());}
                 let captured=recover_research_fresh_readout_v1(&directory,original_return_sha256.parse()?)?;
@@ -202,6 +259,16 @@ mod unix {
                 captured.completion().map_err(|error|format!("original fit/publication returned; checked completion refused: {error}"))?;
                 return Ok(());
             }
+            Request::ContinueToolState {schema,data_directory,custody_directory,expected_pin,clock_policy,task}=> {
+                if schema!="hepta.research-tool-state-continue-command.v1" {return Err("unknown Tool state continuation command schema".into());}
+                let namespace=ResearchLearningNamespaceV1::open(ResearchLearningPathsV1 {data_directory,custody_directory},expected_pin,clock_policy.native())?;
+                let runtime=tokio::runtime::Builder::new_current_thread().enable_all().build()?;
+                let captured=runtime.block_on(continue_research_tool_state_v1(&namespace,task))?;
+                persist(&output,&serde_json::to_vec(&serde_json::json!({"schema":"hepta.research-tool-state-continue-command-receipt.v1",
+                    "request_sha256":expected.to_string(),"original":captured.receipt()}))?)?;
+                captured.completion().map_err(|error|format!("original Tool continuation retained; checked completion refused: {error}"))?;
+                return Ok(());
+            }
         };
         let observer=value.observer(60_000)?.principal();
         let receipt=serde_json::to_vec(&serde_json::json!({"schema":"hepta.research-learning-command-receipt.v1","operation":operation,
@@ -212,7 +279,7 @@ mod unix {
         persist(&output,&receipt)
     }
     // serde_json/arbitrary_precision represents a decimal through a private
-    // map when Serde buffers an internally tagged enum. Decode these two
+    // map when Serde buffers an internally tagged enum. Decode numeric
     // numeric commands directly from the original JSON into a plain struct.
     // Keep duplicate/unknown-field rejection and the pinned original bytes;
     // a Value round trip could silently collapse duplicate request fields.
@@ -226,7 +293,19 @@ mod unix {
             expected_pin:ResearchLearningNamespacePinV1,clock_policy:ClockPolicy,
             task:ResearchFreshReadoutTaskV1,
         }
+        #[derive(Deserialize)]
+        #[serde(deny_unknown_fields)]
+        struct Continued {
+            operation:String,schema:String,data_directory:PathBuf,custody_directory:PathBuf,
+            expected_pin:ResearchLearningNamespacePinV1,clock_policy:ClockPolicy,task:ResearchContinuedReadoutTaskV2,
+        }
         let operation=serde_json::from_slice::<Operation>(bytes)?.operation;
+        if operation=="continue_publish_readout" {
+            let Continued {operation:decoded,schema,data_directory,custody_directory,expected_pin,clock_policy,task}
+                =serde_json::from_slice::<Continued>(bytes)?;
+            debug_assert_eq!(operation,decoded);
+            return Ok(Request::ContinuePublishReadout {schema,data_directory,custody_directory,expected_pin,clock_policy,task});
+        }
         if operation!="train_fresh_readout" && operation!="train_publish_fresh_readout" {
             return serde_json::from_slice(bytes);
         }
@@ -292,7 +371,33 @@ mod unix {
             for bytes in bad {assert!(decode_request(bytes.as_bytes()).is_err());}
             Ok(())
         }
+
+        #[test]
+        fn retained_tool_commands_keep_distinct_actions_and_refuse_caller_authority_fields() -> Result<()> {
+            let mut value:serde_json::Value=serde_json::from_slice(&original("train_fresh_readout"))?;
+            value["operation"]=json!("retained_tool_history");value["schema"]=json!("hepta.research-tool-retention-command.v1");
+            let actions=[json!({"action":"retain","retention_key":"frozen-originals","sources":[{"policy_id":"7".repeat(64),"revision":1}],
+                    "retain_until_unix_seconds":1796759999_i64}),
+                json!({"action":"read","retention_key":"frozen-originals","request_key":"new-short-read","lifetime_ms":20000})];
+            for action in actions {
+                value["task"]=json!({"operation_id":"explicit-retention-command","host_config":{"path":"/synthetic/no-io/host.json","sha256":"8".repeat(64)},"request":action});
+                let raw=serde_json::to_vec(&value)?;
+                assert!(matches!(decode_request(&raw)?,Request::RetainedToolHistory {..}));
+                let text=String::from_utf8(raw)?;
+                for bad in [text.replacen("\"action\":","\"caller_current\":true,\"action\":",1),
+                    text.replacen("\"retention_key\":","\"retention_key\":\"duplicate\",\"retention_key\":",1)] {
+                    assert!(decode_request(bad.as_bytes()).is_err());
+                }
+            }Ok(())
+        }
     }
+
+    #[cfg(test)]
+    #[path="hepta_learning_research_continued_tests.rs"]
+    mod continued_decoding_tests;
+    #[cfg(all(test,target_os="linux"))]
+    #[path="hepta_learning_research_learned_tests.rs"]
+    mod learned_decoding_tests;
 
     fn persist(output:&Path,receipt:&[u8]) -> Result<()> {
         let mut file=OpenOptions::new().write(true).create_new(true).mode(0o600).custom_flags(rustix::fs::OFlags::NOFOLLOW.bits() as i32).open(output)?;
@@ -301,6 +406,7 @@ mod unix {
         Ok(())
     }
 }
+
 #[cfg(unix)]
 fn main() -> anyhow::Result<()> { unix::run().map_err(|error|anyhow::anyhow!("{error}")) }
 #[cfg(not(unix))]

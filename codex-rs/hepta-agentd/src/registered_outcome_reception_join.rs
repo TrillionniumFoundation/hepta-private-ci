@@ -6,6 +6,9 @@ use codex_hepta_learning_ledger::LedgerEvent;
 use codex_hepta_memory::MemoryRevisionRecord;
 use serde_json::Value;
 
+#[path="registered_learned_reception.rs"]
+mod learned;
+
 pub(super) fn authenticate(
     owner: &RegisteredSoftwareOutcomeOwnerV1,
     request: &RegisteredSoftwareActionRequestV1,
@@ -60,7 +63,9 @@ pub(super) fn authenticate(
     }
     let independent_domain=b"hepta.agentd.independently-verified-registered-program-observation.v1";
     let independent=sources[1].content.starts_with(independent_domain);
-    let domain:&[u8]=if independent { independent_domain } else { b"hepta.agentd.selected-registered-program-observation.v1" };
+    let learned_domain=b"hepta.agentd.learned-research-registered-program-observation.v1";
+    let learned=sources[1].content.starts_with(learned_domain);
+    let domain:&[u8]=if independent { independent_domain } else if learned {learned_domain} else { b"hepta.agentd.selected-registered-program-observation.v1" };
     let framed = sources[1].content.strip_prefix(domain)
         .ok_or("exact canonical or explicit independent software source domain required")?;
     let length = framed.get(..8).ok_or("missing original request frame")?;
@@ -80,6 +85,12 @@ pub(super) fn authenticate(
     if independent && (relation["controller_source"]!="explicit-independent-registered-verification"
         || !relation["canonical_observation_sha256"].is_null()) {
         return Err("independent program source cannot claim canonical selected-policy custody".into());
+    }
+    if learned != (relation["controller_source"]=="explicit-uncalibrated-learned-research-program")
+        || learned && (relation["controller_source"]!="explicit-uncalibrated-learned-research-program"
+        || relation["learning_target_recipe"]!="learned research selected-only actual software outcome; no fitting or qualification authority"
+        || !relation["canonical_observation_sha256"].is_null()) {
+        return Err("learned research program cannot claim fixed or qualified selected-policy custody".into());
     }
     let relation_bytes = serde_json::to_vec(relation)?;
     let descriptor = serde_json::to_value(request)?;
@@ -120,6 +131,7 @@ pub(super) fn authenticate(
         let decision_record = records.iter().find(|r| r.event_digest.to_string() == relation["decision_event_sha256"])
             .ok_or("original Decision missing from real ledger")?;
         let LedgerEvent::AuthenticatedDecisionV2(decision) = &decision_record.event else { return Err("original native Decision type differs".into()); };
+        if learned {learned::authenticate(&sources[0].content,request,decision)?;}
         if decision.record_id.as_str() != relation["decision_record_id"] || decision.selected_candidate_id.as_str() != request.candidate_id
             || decision.episode_id != outcome.episode_id || decision_record.sequence >= record.sequence
             || decision.generator_id == outcome.observer_id || decision.generator_controller_id == outcome.observer_controller_id {

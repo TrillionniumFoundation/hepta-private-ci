@@ -1,0 +1,124 @@
+{
+  "schema": "hepta.common-protection-fixed-operation-budget.v1",
+  "limits": {
+    "POINTS": 8,
+    "SUPPORTS": 63,
+    "CHECKPOINTS_PER_POINT": 66,
+    "PER_POINT_RAW_BYTES": 12582912,
+    "PER_CHECKPOINT_RAW_BYTES": 4194304,
+    "CAPS": {
+      "metadata_read_attempts": 101,
+      "metadata_bytes_read": 1320678,
+      "npz_read_attempts": 32,
+      "npz_bytes_read": 48806968,
+      "selected_array_attempts": 88,
+      "decoded_arrays": 88,
+      "decoded_raw_bytes": 22764992,
+      "input_finite_check_positions": 2845624,
+      "matrix_attempts": 1104,
+      "matrix_scalar_multiplies": 20658288,
+      "dot_attempts": 4712,
+      "dot_scalar_multiplies": 193248,
+      "norm_attempts": 2232,
+      "norm_positions": 127584,
+      "triangular_vector_attempts": 56,
+      "triangular_rows": 4200,
+      "triangular_scalar_divisions": 4200,
+      "triangular_scalar_subtractions": 4200,
+      "kkt_lstsq_attempts": 504,
+      "kkt_design_elements": 8952,
+      "multiply_positions": 21504,
+      "divide_positions": 5456,
+      "subtract_positions": 14424,
+      "add_positions": 288,
+      "identity_bound_positions": 48,
+      "triangle_extract_positions": 45000,
+      "index_copy_positions": 5376,
+      "assignment_positions": 70472,
+      "reduction_positions": 6144,
+      "finite_positions": 171464,
+      "input_validation_positions": 47344,
+      "scalar_metadata_operations": 9648,
+      "support_selection_candidates_inspected": 504,
+      "new_direction_proposals": 8,
+      "journal_completed_checkpoints": 528,
+      "journal_raw_array_bytes": 134217728
+    },
+    "NO_EXECUTIONS": [
+      "predictive_fit",
+      "finite_trial",
+      "new_target",
+      "future",
+      "teacher",
+      "encoder",
+      "kernel",
+      "new_curvature"
+    ]
+  },
+  "matrix_categories": [
+    {
+      "stage": "six_gradients_plus_old_direction_crosscheck",
+      "calls_per_point": 5,
+      "scalar_multiplies_per_point": 2503506
+    },
+    {
+      "stage": "whitening_LV_and_Gram",
+      "calls_per_point": 2,
+      "scalar_multiplies_per_point": 36450
+    },
+    {
+      "stage": "all_support_KKT_residual_and_maximum_eligible_combinations",
+      "calls_per_point": 126,
+      "scalar_multiplies_per_point": 29469
+    },
+    {
+      "stage": "final_KKT_triangle_12_slopes_and_chart",
+      "calls_per_point": 5,
+      "scalar_multiplies_per_point": 12861
+    }
+  ],
+  "scalar_categories_are_not_complete_hardware_FLOPs": true,
+  "support_search": {
+    "nonempty_supports_per_point": 63,
+    "KKT_calls_at_most": 504,
+    "largest_square_dimension": 7,
+    "full_rank_or_rejected_native_returns_retained": true,
+    "KKT_dimension_squared_sum_per_point": 1119,
+    "KKT_dimension_sum_per_point": 255,
+    "all_63_persist_and_readback_before_selection": true
+  },
+  "norms": {
+    "calls_at_most": 2232,
+    "positions_at_most": 127584,
+    "Euclidean_vector_and_Frobenius_matrix_only": true
+  },
+  "triangles": {
+    "forward_vector_calls": 48,
+    "backward_vector_calls_at_most": 8,
+    "rows_at_most": 4200,
+    "dot_scalar_multiplies_at_most": 155400,
+    "divisions_at_most": 4200,
+    "subtractions_at_most": 4200
+  },
+  "supervised_original_inputs": {
+    "selected_arrays": 88,
+    "raw_bytes": 22764992,
+    "cache_positions_excluding_residual": 2813816,
+    "saved_data_residual_positions": 16384,
+    "saved_mesh_and_ridge_residual_positions": 15424,
+    "new_target_arrays": 0,
+    "not_zero_supervision_computation": true
+  },
+  "cumulative_named_predictive_fits": 832,
+  "cumulative_block_fits": 424,
+  "additional_predictive_fits": 0,
+  "additional_finite_trials": 0,
+  "new_75D_direction_proposals_at_most": 8,
+  "new_curvature_or_Cholesky": 0,
+  "future_teacher_encoder_kernel_scientific_cohort": 0,
+  "historical_UNKNOWN_cost": "UNKNOWN",
+  "old_K3_step_times": "MISSING",
+  "interval_certificate": false,
+  "authority": "UNANCHORED",
+  "adoption": "HOLD"
+}

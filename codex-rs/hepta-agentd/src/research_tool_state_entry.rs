@@ -16,8 +16,16 @@ use std::cell::RefCell;
 
 #[path="research_tool_state_inputs.rs"]
 mod inputs;
-pub use inputs::{ResearchToolOriginalReferenceV1,ResearchToolStateTaskV1,ResearchToolWindowReferenceV1};
+pub use inputs::{ResearchToolOriginalReferenceV1,ResearchToolStateTaskV1,ResearchToolWindowReferenceV1,ResearchToolStateBatchTaskV1,ResearchToolStateContinueTaskV1};
 use inputs::ResearchToolStateInputsV1;
+#[path="research_tool_state_batch_reception.rs"]
+mod batch_reception;
+#[path="research_tool_state_continue_sources.rs"]
+mod continue_sources;
+#[path="research_tool_state_continue.rs"]
+mod continued;
+pub use continued::continue_research_tool_state_v1;
+pub(super) use inputs::tool_host_profile;
 
 pub struct ResearchToolStateResultV1 { receipt:Value,completion:std::result::Result<(),String> }
 impl ResearchToolStateResultV1 {
@@ -71,21 +79,31 @@ async fn receive(namespace:&ResearchLearningNamespaceV1,memory:&ResearchToolStat
 }
 
 pub async fn initialize_research_tool_state_v1(namespace:&ResearchLearningNamespaceV1,task:ResearchToolStateTaskV1) -> Result<ResearchToolStateResultV1> {
+    initialize(namespace,task,None).await
+}
+pub async fn initialize_research_tool_state_batches_v1(namespace:&ResearchLearningNamespaceV1,task:ResearchToolStateBatchTaskV1) -> Result<ResearchToolStateResultV1> {
+    initialize(namespace,task.task,Some(task.batch_sizes)).await
+}
+async fn initialize(namespace:&ResearchLearningNamespaceV1,task:ResearchToolStateTaskV1,batch_sizes:Option<Vec<usize>>) -> Result<ResearchToolStateResultV1> {
     let started=std::time::Instant::now();namespace.check_current()?;
     let operation=StableId::new(&task.operation_id)?;
     let directory=format!("tool-initialize-{}",Digest32::of_bytes(operation.as_str().as_bytes()));
     let journal=files::create_directory(&namespace._data,&directory)?;
     record(&journal,"TASK.json",&serde_json::to_value(&task)?)?;
+    if let Some(sizes)=&batch_sizes {record(&journal,"EXPLICIT-BATCH-LAYOUT.json",&json!({"schema":"hepta.tool-batch-layout.v1","batch_sizes":sizes}))?;}
     let path=namespace.paths.data_directory.join(&directory);
     let mut progress=json!({"source_append_attempts":0,"memory_create_attempts":0,"replay_grant_attempts":0,"complete_returned_grants":0});
     let mut memory_owner=None;
     let returned:Result<Value>=async {
-        let inputs=ResearchToolStateInputsV1::read(&task,&journal)?;
+        let inputs=if batch_sizes.is_some() {ResearchToolStateInputsV1::read_batched(&task,&journal)?} else {ResearchToolStateInputsV1::read(&task,&journal)?};
+        let batches=batch_sizes.as_deref().map(|sizes|batch_reception::prepare_batches(&inputs.bodies,sizes)).transpose()?;
         let root=AuthoredToolStateRootV1::initialize(&inputs.identity)?;
         files::write_new(&journal,"AUTHORED-TOOL-ROOT.json",root.payload())?;
         memory_owner=Some(namespace.create_tool_state_memory(&root,/*lifetime_ms*/120_000).await?);
         let memory=memory_owner.as_ref().ok_or("actual Tool Memory absent")?;
-        let (purpose,uses)=receive(namespace,memory,&inputs,&journal,&mut progress).await?;
+        let (purpose,uses)=if let Some(batches)=&batches {
+            batch_reception::receive_batches(namespace,memory,&inputs.identity,batches,&journal,&mut progress).await?
+        } else {receive(namespace,memory,&inputs,&journal,&mut progress).await?};
         let roles=namespace.tool_state_roles(/*lifetime_ms*/60_000)?;
         let mut publisher=namespace.create_tool_state_artifacts(&root)?;
         let initial=publisher.publish_authored_tool_root(&root)?;
@@ -127,7 +145,7 @@ pub async fn initialize_research_tool_state_v1(namespace:&ResearchLearningNamesp
             "artifact_postcheck":source.artifact_postcheck.as_ref().err().map(ToString::to_string),"dataset_postcheck":source.dataset_postcheck.as_ref().err().map(ToString::to_string),
             "role_postcheck":roles.source_and_role_postcheck.as_ref().err().map(ToString::to_string),"cost":source.cost,"retry_authorized":false}))?;
         published.source_postcheck?;source.artifact_postcheck?;source.dataset_postcheck?;roles.source_and_role_postcheck?;
-        let captured=captured?;captured.checked()?;drop(publisher);
+        let captured=captured?;captured.checked()?;drop(publisher);drop(uses);drop(purpose);
         let original_cut=memory.memory.current_anchor().await?;
         memory_owner.take().ok_or("original Memory owner absent before close")?.close().await?;
         memory_owner=Some(namespace.open_tool_state_memory(&root).await?);
@@ -138,7 +156,11 @@ pub async fn initialize_research_tool_state_v1(namespace:&ResearchLearningNamesp
         if restored_cut!=original_cut {return Err("ordinary cold Memory differs from its retained original cut".into());}
         let cold=RefCell::new(namespace.open_tool_state_artifacts(&root)?);
         let (mut current,history)=cold.borrow().cold_tool_state(&root,&inputs.config,&inputs.identity)?;
-        let read=memory.memory.with_current_replay_sources_v1(&memory.consumer,&purpose,&uses,budget(),|live| {
+        let recovered=memory.read_original_tool_state_sources(&history,budget()).await;
+        record(&journal,"SOURCE-COLD-READ-RETURN.json",&json!({"original":recovered.as_ref().ok().map(|value|value.report()),
+            "error":recovered.as_ref().err().map(ToString::to_string),"retry_authorized":false}))?;
+        let recovered=recovered?;let (purpose,uses)=recovered.checked()?;
+        let read=memory.memory.with_current_replay_sources_v1(&memory.consumer,purpose,uses,budget(),|live| {
             with_tool_state_source_v1(live,&mut current,history.lineage(),(&cold).into(),inputs.identity.parameter_scope(),&windows,|entry| -> Result<_> {
                 entry.check_current()?;
                 if entry.prior_payload()!=expected_payload {return Err("ordinary cold source differs from complete actual returned payload".into());}
@@ -150,19 +172,26 @@ pub async fn initialize_research_tool_state_v1(namespace:&ResearchLearningNamesp
             "memory_postcheck":read.source_postcheck.as_ref().err().map(ToString::to_string),"artifact_postcheck":source.artifact_postcheck.as_ref().err().map(ToString::to_string),
             "dataset_postcheck":source.dataset_postcheck.as_ref().err().map(ToString::to_string),"cost":source.cost,"full_history":history.report()}))?;
         read.source_postcheck?;source.artifact_postcheck?;source.dataset_postcheck?;
-        Ok(json!({"complete_payload_sha256":payload?,"complete_payload_bytes":expected_payload.len(),"generation":history.leaf().manifest.generation.get(),
+        let mut output=json!({"complete_payload_sha256":payload?,"complete_payload_bytes":expected_payload.len(),
+            "complete_payload_utf8":std::str::from_utf8(&expected_payload)?,"complete_manifest_sha256":history.leaf().manifest_digest.to_string(),
+            "payload_scope":"complete original bytes matched inside the actual cold current-source read; this return is not a subsequent use lease",
+            "generation":history.leaf().manifest.generation.get(),
             "original_model_update":updated.report(),"original_publication":captured.report(),"actual_source_count":uses.len(),
             "actual_window_count":windows.len(),"current_uses":uses.iter().map(usage_value).collect::<Vec<_>>(),
-            "cold_mode":"same Rust process; original Memory and Artifact owners dropped and reopened, full history/payload and unchanged grants reread"}))
+            "original_cold_source_read":recovered.report(),
+            "cold_mode":"same Rust process; original owners and all old use values dropped, full history/payload reopened, exact grants reconstructed only by actual current store reads"});
+        if batches.is_some() {output["actual_source_body_count"]=json!(inputs.bodies.len());output["actual_replay_grant_count"]=json!(uses.len());}
+        Ok(output)
     }.await;
     let namespace_post=namespace.check_current().map_err(|error|error.to_string());
     let closed=match memory_owner.take() {Some(memory)=>memory.close().await.map_err(|error|error.to_string()),None=>Ok(())};
     let completion=match (&returned,&namespace_post,&closed) {(Ok(_),Ok(()),Ok(()))=>Ok(()),_=>Err(format!("ordinary Tool entry: {}; namespace: {namespace_post:?}; close: {closed:?}",returned.as_ref().err().map(ToString::to_string).unwrap_or_default()))};
-    let receipt=json!({"schema":"hepta.ordinary-tool-state-initialization-result.v1","namespace_pin":namespace.pin(),"original_command":task,
+    let mut receipt=json!({"schema":"hepta.ordinary-tool-state-initialization-result.v1","namespace_pin":namespace.pin(),"original_command":task,
         "original_result":returned.as_ref().ok(),"original_error":returned.as_ref().err().map(ToString::to_string),"progress":progress,
         "namespace_postcheck":namespace_post,"memory_close":closed,"completion":completion,"total_elapsed_nanos":started.elapsed().as_nanos(),
         "new_tool_executions":0,"neural_forwards":0,"historical_execution_custody":false,"native_dataset_v3":false,
         "independent_goal_error_labels":0,"independent_science_n":0,"adoption":"NO_ADOPTION","retry_authorized":false});
+    if let Some(sizes)=batch_sizes {receipt["schema"]=json!("hepta.ordinary-tool-state-batch-initialization-result.v1");receipt["original_batch_sizes"]=json!(sizes);}
     record(&journal,"RESULT.json",&receipt)?;Ok(ResearchToolStateResultV1 {receipt,completion})
 }
 

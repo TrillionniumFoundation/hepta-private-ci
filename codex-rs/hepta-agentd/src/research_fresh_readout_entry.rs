@@ -33,7 +33,7 @@ impl ResearchFreshReadoutResultV1 {
     pub fn completion(&self) -> std::result::Result<(),&str> {self.completion.as_ref().map(|()|()).map_err(String::as_str)}
 }
 
-fn reference(value:&ResearchOriginalReceptionReferenceV1) -> Result<FreshGoalErrorReferenceV1> {
+pub(crate) fn reference(value:&ResearchOriginalReceptionReferenceV1) -> Result<FreshGoalErrorReferenceV1> {
     if !value.path.is_absolute() {return Err("absolute original native reception required".into());}
     let bytes=read_pinned(&value.path,value.sha256.parse()?,4*1024*1024)?;
     let mut remaining=bytes.strip_prefix(b"hepta.agentd.native-program-feedback-reception.v1\0").ok_or("native reception domain differs")?;

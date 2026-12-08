@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.native-kinetics.phase1-source-preflight.v1",
+  "parent_plan": "c7f067246850739bedee3f1e4f9987b991cc8916",
+  "status": "AST_ONLY_PRETEST",
+  "files": [
+    {
+      "file": "kinetic_clock.py",
+      "bytes": 5445,
+      "sha256": "c45773cdcda3459994f63b9698d7327945c96c3c07165fe0f52f603e1e02d6ee",
+      "ast_checked": true
+    },
+    {
+      "file": "kinetic_step.py",
+      "bytes": 5537,
+      "sha256": "9ecbe9a4a413c557bfc07d0347940225f801ee8a7ce23983f12515007f74946a",
+      "ast_checked": true
+    },
+    {
+      "file": "ONE_PAGE_PLAN.zh-CN.md",
+      "bytes": 4793,
+      "sha256": "868e0fc16dd73de270c668c49b19048306a81a6978752577bf076911f5523732",
+      "ast_checked": false
+    },
+    {
+      "file": "STATE_AND_PROOF.zh-CN.md",
+      "bytes": 13828,
+      "sha256": "29ba4c27a5cb10ecd632a3f3873da3b447401a7d344399558e88f3d600fd8f09",
+      "ast_checked": false
+    },
+    {
+      "file": "PHASE1_SOURCE_ONLY.md",
+      "bytes": 1618,
+      "sha256": "c26dd8a32a63e39841efe14f01e4e8b088230ddc8514e04cedf9cb7504c6ad12",
+      "ast_checked": false
+    }
+  ],
+  "original_tanh_source_evidence": [
+    {
+      "path": "qualification/hcsn_continuation_20261207/clock_sensitivity/cold_dynamics/PROTOCOL.md",
+      "git_blob": "45a41379e9f72bd4962eef03f1c37f84e14bc384",
+      "bytes": 4641,
+      "sha256": "7bd468a2ff1aeda08479ad89ed2469adbd0d95c2c35af9c40ded5c1e20a82310"
+    },
+    {
+      "path": "qualification/hcsn_continuation_20261207/clock_sensitivity/cold_dynamics/prepare.py",
+      "git_blob": "1ad04452178748fc1ba41369bcfaab13afe9c237",
+      "bytes": 9030,
+      "sha256": "e1ca314fbc4e2614bc6c04b87d66618a45f3cf3b1ed174908da99009a072a175"
+    },
+    {
+      "path": "qualification/hcsn_continuation_20261207/clock_sensitivity/cold_dynamics/engine.py",
+      "git_blob": "3848c0ed36339f449b04cb709c5edc7c0c2fb158",
+      "bytes": 6896,
+      "sha256": "d6d4e19df7c585418b365e358751dbc58c4cbd1e2ee07b490f3da1bb1e4bad18"
+    }
+  ],
+  "correction": "Original twelve-context cold protocol already includes tanh; later eight-context event subset does not prove absence. Original member bytes must be checked before any preparation.",
+  "original_plan_audit_sha256": "37e41d8fcdd7cb289e3e8646ff542657aad55de4fe455e2e0a7c11b3c90df990",
+  "numerical_modules_imported": 0,
+  "new_fits": 0,
+  "new_forwards": 0,
+  "new_teacher": 0,
+  "new_future": 0,
+  "source_ast_wall_seconds": 0.02407264999783365,
+  "source_ast_parent_cpu_seconds": 0.005792677000000003,
+  "git_child_cpu": "NOT_SEPARATELY_INSTRUMENTED"
+}

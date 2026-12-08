@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.normal-cli-v4-current-preparation.v1",
+  "state": "PREPARED_NOT_EXECUTED",
+  "native_source_commit": "c1123042e04c2d9f3980a6c36d4b3a21de33a3d7",
+  "prior_preparation_source": "1f24adc326edf6d372296a93518bea0592fce5d7",
+  "config_bytes_unchanged": true,
+  "source_and_runtime_gate": "v6 actual670 core+2CLI then explicit normal binary build+fix/fmt, no tests afterwards",
+  "driver_files": {
+    "run_normal.py": {
+      "bytes": 14627,
+      "sha256": "78cdbdb16cc4097e821fc0dba803ff588924a13aacf42d8ed6f72fb1809cfd90"
+    },
+    "validate_originals.py": {
+      "bytes": 7780,
+      "sha256": "ced42c89bf8c7a0f223cf3b1d4c55e7b6f81197afb4bc493f1372ef37a9cd36e"
+    }
+  },
+  "binary_execution": "hash whole retained FD and use the same /proc/self/fd descriptor for all5 native children; original terminal preserved even if STARTED archive fails",
+  "new_source_session_max_seconds": 120,
+  "maximum_new_forwards": 4,
+  "maximum_new_programs": 2,
+  "native_gradient_steps": 4,
+  "all_prior_known_failure_and_UNKNOWN_retained": true,
+  "scientific_n": 0,
+  "adoption": "NO_ADOPTION"
+}

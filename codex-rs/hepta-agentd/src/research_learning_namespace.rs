@@ -27,22 +27,49 @@ mod identity;
 #[path = "research_learning_roots.rs"]
 mod roots;
 pub(crate) use roots::Roots as ResearchNamespaceRootGateV1;
-#[path="research_fixed_program_effect.rs"]
+#[path = "research_fixed_program_effect.rs"]
 mod fixed_program_effect;
+#[path="research_readout_decision_effect.rs"]
+mod readout_decision_effect;
+pub(crate) use readout_decision_effect::{ResearchLearnedEffectIssuerV1,ResearchLearnedEffectGrantAttemptV1};
+pub(crate) use readout_decision_effect::OriginalEffectEnrollmentV1;
+pub(crate) use readout_decision_effect::ResearchProgramDispatchEntryV1;
+#[cfg(target_os="linux")]
+pub(crate) use readout_decision_effect::ClaimedResearchReadoutProgramV1;
 #[path="research_readout_memory.rs"]
 mod readout_memory;
-pub(crate) use readout_memory::{ResearchReadoutMemoryV1,ResearchToolStateMemoryV1};
+pub(crate) use readout_memory::{ResearchReadoutMemoryV1,ResearchToolStateMemoryV1,ToolStateOriginalSourceReadV1};
+pub(crate) use readout_memory::RetainedToolAvailabilityEntryV1;
+#[path="research_retained_tool_command.rs"]
+mod retained_tool_command;
+pub use retained_tool_command::{ResearchRetainedSourcePinV1,ResearchRetainedToolActionV1,ResearchRetainedToolTaskV1,
+    ResearchRetainedToolResultV1,execute_research_retained_tool_v1};
 #[path="research_readout_artifact.rs"]
 mod readout_artifact;
-pub(crate) use readout_artifact::{ResearchReadoutArtifactOwnerV1,ResearchToolStateArtifactOwnerV1};
 pub(crate) use readout_artifact::ReadoutSourceParentV2;
 pub(crate) use readout_artifact::ReadoutSourceSessionJournalV2;
-pub(crate) use readout_artifact::{ResearchToolStateHistoryV1,ResearchToolStateDerivedPublicationV1,publish_derived_tool_state_v1};
-#[path="research_tool_state_entry.rs"]
+pub(crate) use readout_artifact::ResearchReadoutArtifactOwnerV1;
+pub(crate) use readout_artifact::ResearchToolStateArtifactOwnerV1;
+pub(crate) use readout_artifact::ResearchToolStateDerivedPublicationV1;
+pub(crate) use readout_artifact::ResearchToolStateHistoryV1;
+pub(crate) use readout_artifact::publish_derived_tool_state_v1;
+#[path = "research_tool_state_entry.rs"]
 mod tool_entry;
 pub use tool_entry::{ResearchToolOriginalReferenceV1,ResearchToolStateTaskV1,ResearchToolWindowReferenceV1,
-    ResearchToolStateResultV1,initialize_research_tool_state_v1};
+    ResearchToolStateBatchTaskV1,ResearchToolStateContinueTaskV1,ResearchToolStateResultV1,initialize_research_tool_state_v1,initialize_research_tool_state_batches_v1};
 pub(crate) use readout_artifact::{encode_readout_manifest_chain_v1,decode_readout_manifest_chain_v1};
+pub(crate) use readout_artifact::{publish_continued_readout_v2,ResearchContinuedReadoutPublicationAttemptV2};
+pub(crate) use readout_artifact::ResearchContinuedColdReadoutV2;
+pub(crate) use readout_artifact::FrozenResearchReadoutDecisionPlanV1;
+pub(crate) use readout_artifact::ResearchReadoutDecisionMaterialV1;
+pub(crate) use readout_artifact::DecisionReadoutModelUseV1;
+#[cfg(target_os="linux")]
+pub(crate) use readout_artifact::ResearchReadoutProgramAttemptV1;
+pub(crate) use readout_artifact::PreparedReadoutDecisionAppendV1;
+pub(crate) use readout_artifact::PreparedResearchReadoutActionV1;
+pub use tool_entry::continue_research_tool_state_v1;
+#[cfg(target_os="linux")]
+pub use readout_artifact::{ResearchReadoutSessionPredecessorV1,ResearchLearnedDecisionPlanV1,ResearchLearnedProgramResultV1,execute_research_learned_program_v1};
 
 #[derive(Clone, Debug)]
 pub struct ResearchLearningPathsV1 {
@@ -85,15 +112,20 @@ pub struct ResearchLearningNamespaceV1 {
 impl ResearchLearningNamespaceV1 {
     /// Create only absent roots for an explicitly named research purpose.
     /// Partial initialization remains on disk and is never reset or retried.
-    pub fn create(config:NewResearchLearningNamespaceV1) -> Result<Self> {
-        Self::create_profile(config,identity::EnrollmentProfile::ProgramLearning)
+    pub fn create(config: NewResearchLearningNamespaceV1) -> Result<Self> {
+        Self::create_profile(config, identity::EnrollmentProfile::ProgramLearning)
     }
     /// New namespace only. This enrolls a distinct Selector from inception and
     /// never rotates, rewrites or expands an existing three-role namespace.
-    pub fn create_with_independent_selector(config:NewResearchLearningNamespaceV1) -> Result<Self> {
-        Self::create_profile(config,identity::EnrollmentProfile::IndependentSelection)
+    pub fn create_with_independent_selector(
+        config: NewResearchLearningNamespaceV1,
+    ) -> Result<Self> {
+        Self::create_profile(config, identity::EnrollmentProfile::IndependentSelection)
     }
-    fn create_profile(config:NewResearchLearningNamespaceV1,profile:identity::EnrollmentProfile) -> Result<Self> {
+    fn create_profile(
+        config: NewResearchLearningNamespaceV1,
+        profile: identity::EnrollmentProfile,
+    ) -> Result<Self> {
         files::validate_paths(&config.paths)?;
         if !config.namespace.starts_with("research:")
             || !(10..=80).contains(&config.namespace.len())
@@ -199,7 +231,10 @@ impl ResearchLearningNamespaceV1 {
             pin,
             trust,
             clock,
-            learning: Arc::new(IntuitionPolicyLearningSink::new_research(writer, roots.clone())),
+            learning: Arc::new(IntuitionPolicyLearningSink::new_research(
+                writer,
+                roots.clone(),
+            )),
             roots,
             _data: data,
             _custody: custody,
@@ -308,7 +343,10 @@ impl ResearchLearningNamespaceV1 {
             pin: expected,
             trust,
             clock,
-            learning: Arc::new(IntuitionPolicyLearningSink::new_research(writer, roots.clone())),
+            learning: Arc::new(IntuitionPolicyLearningSink::new_research(
+                writer,
+                roots.clone(),
+            )),
             roots,
             _data: data,
             _custody: custody,
@@ -342,6 +380,35 @@ impl ResearchLearningNamespaceV1 {
         })??;
         self.roots.current()
     }
+    /// The signer already holds this exact sink's writer. Revalidate all
+    /// original namespace gates without recursively acquiring the same lock.
+    pub(crate) fn check_current_in_learning_scope(
+        &self,
+        scope: &crate::file_learning_custody::FileLearningWriterScopeV1<'_>,
+    ) -> Result<()> {
+        let writer = scope.writer_for(&self.learning)?;
+        self.roots.current()?;
+        if self
+            .trust
+            .load(&format!("{}:learning-trust", self.pin.namespace))?
+            != self.pin
+        {
+            return Err("original trust floor changed; explicit re-enrollment required".into());
+        }
+        if (
+            writer.trust_distribution_digest().to_string(),
+            writer.trust_generation(),
+        ) != (self.pin.distribution_digest.clone(), self.pin.generation)
+        {
+            return Err(
+                "actual learning writer trust changed from this research enrollment".into(),
+            );
+        }
+        writer
+            .verifier()
+            .require_current(self.clock.now_unix_ms()?)?;
+        self.roots.current()
+    }
     pub fn pin(&self) -> &ResearchLearningNamespacePinV1 {
         &self.pin
     }
@@ -352,39 +419,108 @@ impl ResearchLearningNamespaceV1 {
         self.check_current()?;
         Ok(self.learning.clone())
     }
-    fn signer_config(&self,label:&str,lifetime_ms:u64) -> Result<crate::file_learning_custody::FileLearningSignerConfigV1> {
+    fn signer_config(
+        &self,
+        label: &str,
+        lifetime_ms: u64,
+    ) -> Result<crate::file_learning_custody::FileLearningSignerConfigV1> {
         self.check_current()?;
-        Ok(crate::file_learning_custody::FileLearningSignerConfigV1 { key_file:self.paths.custody_directory.join(format!("{label}.seed")),
-            expected_public_key:self.identity.role_public_key(label)?,principal_id:self.identity.principal_id(label)?,
-            signature_journal:self.paths.custody_directory.join(format!("{label}-journal")),evidence_lifetime_ms:lifetime_ms })
+        Ok(crate::file_learning_custody::FileLearningSignerConfigV1 {
+            key_file: self.paths.custody_directory.join(format!("{label}.seed")),
+            expected_public_key: self.identity.role_public_key(label)?,
+            principal_id: self.identity.principal_id(label)?,
+            signature_journal: self
+                .paths
+                .custody_directory
+                .join(format!("{label}-journal")),
+            evidence_lifetime_ms: lifetime_ms,
+        })
     }
-    pub fn observer(&self,lifetime_ms:u64) -> Result<crate::file_learning_custody::FileRegisteredProgramObserverV1> {
-        let value=crate::file_learning_custody::FileRegisteredProgramObserverV1::open(self.signer_config("observer",lifetime_ms)?,self.learning.clone(),self.clock.clone())?;
-        self.check_current()?; Ok(value)
+    pub fn observer(
+        &self,
+        lifetime_ms: u64,
+    ) -> Result<crate::file_learning_custody::FileRegisteredProgramObserverV1> {
+        let value = crate::file_learning_custody::FileRegisteredProgramObserverV1::open(
+            self.signer_config("observer", lifetime_ms)?,
+            self.learning.clone(),
+            self.clock.clone(),
+        )?;
+        self.check_current()?;
+        Ok(value)
     }
-    pub(crate) fn tool_state_roles(&self,lifetime_ms:u64) -> Result<Arc<crate::file_learning_custody::FileToolStateDatasetRolesV1>> {
-        let value=crate::file_learning_custody::FileToolStateDatasetRolesV1::open(
-            self.signer_config("observer",lifetime_ms)?,self.signer_config("evaluator",lifetime_ms)?,
-            self.learning.clone(),self.clock.clone())?;
-        self.check_current()?; Ok(value)
+    pub(crate) fn tool_state_roles(
+        &self,
+        lifetime_ms: u64,
+    ) -> Result<Arc<crate::file_learning_custody::FileToolStateDatasetRolesV1>> {
+        let value = crate::file_learning_custody::FileToolStateDatasetRolesV1::open(
+            self.signer_config("observer", lifetime_ms)?,
+            self.signer_config("evaluator", lifetime_ms)?,
+            self.learning.clone(),
+            self.clock.clone(),
+        )?;
+        self.check_current()?;
+        Ok(value)
     }
-    pub fn generator(&self,plan:Arc<crate::RegisteredVerificationPlanV1>,features:&crate::FrozenSoftwareFeaturesV1,lifetime_ms:u64)
-        -> Result<crate::file_learning_custody::FileRegisteredVerificationGeneratorV1> {
-        let value=crate::file_learning_custody::FileRegisteredVerificationGeneratorV1::open(self.signer_config("generator",lifetime_ms)?,
-            self.learning.clone(),self.clock.clone(),plan,features)?;
-        self.check_current()?; Ok(value)
+    pub fn generator(
+        &self,
+        plan: Arc<crate::RegisteredVerificationPlanV1>,
+        features: &crate::FrozenSoftwareFeaturesV1,
+        lifetime_ms: u64,
+    ) -> Result<crate::file_learning_custody::FileRegisteredVerificationGeneratorV1> {
+        let value = crate::file_learning_custody::FileRegisteredVerificationGeneratorV1::open(
+            self.signer_config("generator", lifetime_ms)?,
+            self.learning.clone(),
+            self.clock.clone(),
+            plan,
+            features,
+        )?;
+        self.check_current()?;
+        Ok(value)
     }
-    pub fn evaluator(&self,plan:codex_hepta_learning_ledger::DatasetFreezePlanV2,lifetime_ms:u64) -> Result<crate::file_learning_custody::FileSnapshotEvaluatorV1> {
-        let value=crate::file_learning_custody::FileSnapshotEvaluatorV1::open(self.signer_config("evaluator",lifetime_ms)?,self.learning.clone(),self.clock.clone(),plan)?;
-        self.check_current()?; Ok(value)
+    pub fn evaluator(
+        &self,
+        plan: codex_hepta_learning_ledger::DatasetFreezePlanV2,
+        lifetime_ms: u64,
+    ) -> Result<crate::file_learning_custody::FileSnapshotEvaluatorV1> {
+        let value = crate::file_learning_custody::FileSnapshotEvaluatorV1::open(
+            self.signer_config("evaluator", lifetime_ms)?,
+            self.learning.clone(),
+            self.clock.clone(),
+            plan,
+        )?;
+        self.check_current()?;
+        Ok(value)
     }
-    pub fn selector(&self,lifetime_ms:u64) -> Result<crate::FileSelfEvolutionSelectorV2> {
-        let value=crate::FileSelfEvolutionSelectorV2::open(self.signer_config("selector",lifetime_ms)?,self.learning.clone(),self.clock.clone())?;
-        self.check_current()?;Ok(value)
+    pub fn selector(&self, lifetime_ms: u64) -> Result<crate::FileSelfEvolutionSelectorV2> {
+        let value = crate::FileSelfEvolutionSelectorV2::open(
+            self.signer_config("selector", lifetime_ms)?,
+            self.learning.clone(),
+            self.clock.clone(),
+        )?;
+        self.check_current()?;
+        Ok(value)
     }
-    pub(crate) fn readout_source_evaluator(&self,lifetime_ms:u64) -> Result<crate::file_learning_custody::FileReadoutSourceSessionEvaluatorV2> {
-        let value=crate::file_learning_custody::FileReadoutSourceSessionEvaluatorV2::open(self.signer_config("evaluator",lifetime_ms)?,self.learning.clone(),self.clock.clone())?;
-        self.check_current()?;Ok(value)
+    pub(crate) fn readout_source_evaluator(
+        &self,
+        lifetime_ms: u64,
+    ) -> Result<crate::file_learning_custody::FileReadoutSourceSessionEvaluatorV2> {
+        let value = crate::file_learning_custody::FileReadoutSourceSessionEvaluatorV2::open(
+            self.signer_config("evaluator", lifetime_ms)?,
+            self.learning.clone(),
+            self.clock.clone(),
+        )?;
+        self.check_current()?;
+        Ok(value)
+    }
+    pub(crate) fn sign_readout_feature_plan(&self,plan:&FrozenResearchReadoutDecisionPlanV1,lifetime_ms:u64)
+        -> Result<crate::file_learning_custody::ReadoutPreFeatureSignatureAttemptV1> {
+        let signer=crate::file_learning_custody::FileReadoutPreFeatureGeneratorV1::open(self.signer_config("generator",lifetime_ms)?,self.learning.clone(),self.clock.clone())?;
+        self.check_current()?;signer.sign_plan(plan)
+    }
+    pub(crate) fn research_readout_generator(&self,material:&ResearchReadoutDecisionMaterialV1,lifetime_ms:u64)
+        -> Result<crate::file_learning_custody::FileReadoutResearchGeneratorV1> {
+        let signer=crate::file_learning_custody::FileReadoutResearchGeneratorV1::open(self.signer_config("generator",lifetime_ms)?,self.learning.clone(),self.clock.clone(),material)?;
+        self.check_current()?;Ok(signer)
     }
 }
 

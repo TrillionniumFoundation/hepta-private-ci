@@ -43,6 +43,7 @@ impl ResearchToolStateArtifactOwnerV1<'_> {
         let store=files::open_directory(&owner.data,"store")?;let registries=files::open_directory(&store,"registries")?;
         let payload_dir=files::open_directory(&store,"payloads")?;let receipt=view.receipt();
         let mut nodes:Vec<ValidatedArtifactManifestV2>=Vec::new();let mut payloads:Vec<Vec<u8>>=Vec::new();let mut proofs=Vec::new();
+        let mut grant_cuts=Vec::new();
         let mut total=0_usize;let mut loaded_leaf=None;
         for (index,registered) in registered.into_iter().enumerate() {
             let generation=index as u64+1;
@@ -80,11 +81,13 @@ impl ResearchToolStateArtifactOwnerV1<'_> {
                 let old=load_pinned_candidate(files::open_file(&registries,&format!("{}-{}.snapshot",historical.head_digest,historical.file_digest))?,
                     files::open_file(&payload_dir,&format!("{}-{}.bin",parent.manifest.artifact_id,parent.manifest.bytes_digest))?,pin)?;
                 if old.bytes()!=prior {return Err("full historical pinned parent bytes changed".into());}
+                grant_cuts.push(transition.into_original_grant_cut()?);
                 proofs.push(proof);
             }
             payloads.push(loaded.bytes().to_vec());nodes.push(full);loaded_leaf=Some(loaded);
         }
-        let lineage=ToolArtifactLineageV1::from_manifests(root,nodes.iter().map(|node|node.manifest.clone()).collect())?;
+        let lineage=ToolArtifactLineageV1::from_manifests(root,nodes.iter().map(|node|node.manifest.clone()).collect())?
+            .with_complete_original_grants(&grant_cuts)?;
         let fresh=owner.current()?;reader.revalidate_current_registry_view(&view,fresh)?;
         owner.owner.revalidate_current_registry_view(&view,fresh)?;
         // No full hashes or filesystem loads follow this final protected clock.

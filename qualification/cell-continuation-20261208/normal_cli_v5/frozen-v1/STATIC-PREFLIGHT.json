@@ -1,0 +1,92 @@
+{
+  "actual_GATE_result": null,
+  "actual_POSTFIX_result": null,
+  "actual_binary_sha256": null,
+  "actual_compiled_source_commit": null,
+  "adoption": "NO_ADOPTION",
+  "all_new_operation_ids": [
+    "learned-readout-chain-v5-cli-train",
+    "learned-readout-chain-v5-cli-next",
+    "learned-readout-chain-v5-cli-fit",
+    "learned-readout-chain-v5-cli-dataset",
+    "learned-readout-chain-v5-cli-model-update",
+    "learned-readout-chain-v5-cli-source-use",
+    "learned-readout-chain-v5-cli-decision-model-use"
+  ],
+  "baseline_config_bytes": 4121,
+  "baseline_config_sha256": "1d13b8e0d0ae4fbd8a9bbac6edf98b15fd1994b4c4d86a0769f6a1819dcc7bd3",
+  "behavior_draws": 0,
+  "behavior_rule": "winner 3*2^30, loser 2^30, abstain 0; complete action roster; exact original single u32LE",
+  "choice_rule_depends_on_prior_NEXT_results": false,
+  "config_bytes": 4682,
+  "config_sha256": "a00e69b6a81bc07991f092f18239dfbbcdd7f06f4c8031fe5cb67038b7bccdd7",
+  "decision_ModelUse_ms": 60000,
+  "driver_source_pins": {
+    "costs.py": "c56da2c72a83d52749b5b86f50ef9952411684f93a93dbe1360067340afd4c1d",
+    "native_io.py": "756f99adf7fac9be0c71a625c66f1581e6938b0aedfc0981dbdd79c0ce8f61a5",
+    "run_normal.py": "6657441b85e06eec424b1a61e26ac6d6b8000f5b80b20fb242ba2cf71066df2e",
+    "validate_originals.py": "f963d1ec20a2f86d1f1cc9a6caf4161a8bab25765162093f77ac718391733d74"
+  },
+  "execution_pin_created": false,
+  "fit_attempts": 0,
+  "forwards": 0,
+  "frozen_command_order": [
+    "CREATE",
+    "PROGRAM",
+    "TRAIN",
+    "COLD",
+    "LEARNED-PROGRAM"
+  ],
+  "independent_science_n": 0,
+  "kind": "static source/config check; not Rust decoding or native test PASS",
+  "namespace": "research:ca1a-normal-learned-readout-20261208-v5-cli",
+  "namespace_authority_ms": 900000,
+  "native_source_review_commit_before_actual_Bazel": "702ab4c48c3891a45ad4c3fbbe121ca5ee322b8f",
+  "native_source_review_files": [
+    {
+      "bytes": 34432,
+      "path": "codex-rs/hepta-agentd/src/bin/hepta-learning-research.rs",
+      "sha256": "7580f3f13225efcb726cbe7253fe5c0425251538634aa6f0cbf8e2b474c093d7"
+    },
+    {
+      "bytes": 15874,
+      "path": "codex-rs/hepta-agentd/src/research_readout_program_entry.rs",
+      "sha256": "43fb5245edfd253d795656b726291992222f84ce5d62e6dc0ddd00145c745c98"
+    },
+    {
+      "bytes": 16461,
+      "path": "codex-rs/hepta-agentd/src/research_readout_decision_plan.rs",
+      "sha256": "5619e3d43097a2b836e2e1c0d8c1a6f7596dbb53f11cac6e062042c66d6cc9d7"
+    },
+    {
+      "bytes": 9644,
+      "path": "codex-rs/hepta-agentd/src/research_readout_behavior.rs",
+      "sha256": "d574da2e8520d117ab0d89ef2f2ea14abeb12bd25204eec5bac3d0528e36fb57"
+    },
+    {
+      "bytes": 10032,
+      "path": "codex-rs/hepta-agentd/src/research_fresh_readout_entry.rs",
+      "sha256": "ac0712cdcbeaca1a15fc613d3d06100d499ea1fd94128d386c530b8257b118bf"
+    }
+  ],
+  "ordinary_commands_executed": 0,
+  "output": "/home/qian-qi/hepta-cell-normal-learned-readout-ca1a-20261208-v5-cli-execution",
+  "preflight_assets_executed_or_remote_rehashed_in_this_step": false,
+  "program_executions": 0,
+  "protected_clock_maximum_anchor_age_ms": 900000,
+  "protected_clock_maximum_wall_clock_skew_ms": 5000,
+  "remote_execution_directory_absence_checked": false,
+  "schema": "hepta.normal-learned-config-static-review.v1",
+  "source_session_seconds": 120,
+  "status": "CONFIG_FROZEN_NOT_EXECUTED",
+  "typed_learner_scope": "new single readout only; 1 actual row, 4 planned steps, fixed Qwen stem",
+  "unchanged": [
+    "process complete assets/basis/source/device/60s encoder limit",
+    "two complete preselected workload files and original episode IDs",
+    "objective",
+    "30s actor limit",
+    "600s initial Memory limit",
+    "all numerical/source/ModelUpdate settings"
+  ],
+  "zero_TV_or_same_word_same_action_is_engineering_failure": false
+}

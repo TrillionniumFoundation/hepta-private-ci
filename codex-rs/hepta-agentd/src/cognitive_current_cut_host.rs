@@ -61,6 +61,12 @@ mod observed_goal_error;
 mod policy_source;
 #[path="cognitive_readout_source_session.rs"]
 mod readout_session;
+#[path="cognitive_retained_replay.rs"]
+mod retained_replay;
+pub(crate) use retained_replay::{RetainedReplayBoundaryV1,RetainedReplayCustodyV1,RetainedReplayHostAttemptV1,RetainedReplayPlanV1};
+#[path="cognitive_retained_use.rs"]
+mod retained_use;
+pub(crate) use retained_use::{RetainedReplayUsePlanV1,HostRetainedReplayUseEntryV1,HostRetainedReplayUseOutcomeV1};
 pub(crate) use readout_session::{ReadoutSourceGrantAttemptV2,ReadoutSourceGrantDispatchV2};
 pub use authority::HostMemoryRecoveryScopeV1;
 pub use authority::RegistryMemoryAuthorityV1;

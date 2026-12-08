@@ -30,6 +30,9 @@ use std::sync::Mutex;
 #[path = "authority_lease_windows.rs"]
 mod windows;
 
+#[path = "authority_lease_pair.rs"]
+mod pair;
+
 const LEASE_SCHEMA_VERSION: u32 = 1;
 const STORE_SCHEMA_VERSION: u32 = 2;
 pub const MAX_AUTHORITY_LEASES: usize = 16_384;
@@ -732,33 +735,7 @@ impl AuthorityLeaseVerifier {
         expected: &AuthorityLeaseBinding,
         dispatch_boundary: impl FnOnce(&VerifiedUseTokenWitnessV1) -> T,
     ) -> Result<(T, VerifiedUseTokenWitnessV1), AuthorityLeaseError> {
-        if !Arc::ptr_eq(&self.0, &token.owner) || &token.lease.binding != expected {
-            return Err(AuthorityLeaseError::BindingMismatch);
-        }
-        let state = self.lock_state()?;
-        // Time spent waiting for the owner fence counts toward lease expiry.
-        let now_unix_ms = self.0.clock.now_unix_ms().map_err(map_trust_error)?;
-        validate_live(
-            &token.lease,
-            &state,
-            token.lease.revision,
-            expected,
-            now_unix_ms,
-        )?;
-        let witness = VerifiedUseTokenWitnessV1::authority_lease(
-            state.authority_epoch,
-            now_unix_ms,
-            VerifiedUseBoundaryV1::DispatchEntry,
-            AuthorityLeaseWitnessRefV1 {
-                owner_id: self.0.owner_id.clone(),
-                lease_id: token.lease.lease_id.clone(),
-                lease_revision: token.lease.revision,
-                store_revision: state.store_revision,
-                binding_sha256: authority_lease_binding_witness_sha256(expected)?,
-            },
-        );
-        let result = dispatch_boundary(&witness);
-        drop(state);
+        let (result,[witness])=self.with_dispatch_fixed([token],[expected],|witnesses|dispatch_boundary(&witnesses[0]))?;
         Ok((result, witness))
     }
 

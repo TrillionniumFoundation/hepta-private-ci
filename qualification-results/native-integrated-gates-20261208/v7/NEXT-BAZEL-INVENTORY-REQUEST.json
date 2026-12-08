@@ -1,0 +1,12 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-"
+  ],
+  "cwd": "/home/qian-qi",
+  "stdin": "import json,os,shutil,subprocess,time\ns=time.perf_counter_ns()\np='/home/qian-qi/.cargo/bin:/home/qian-qi/.local/bin:/usr/local/bin:/usr/bin:/bin'\nout={}\nfor name in ['bazel','bazelisk','just','rustc']:\n value=shutil.which(name,path=p)\n out[name]={'path':value}\n if value and name in ['bazel','bazelisk']:\n  r=subprocess.run([value,'--version'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,env={**os.environ,'PATH':p})\n  out[name].update(returncode=r.returncode,stdout=r.stdout.decode(errors='replace'),stderr=r.stderr.decode(errors='replace'))\nprint(json.dumps({'schema':'hepta.readonly.next-native-build-tool-inventory.v1','tools':out,'wall_ns':time.perf_counter_ns()-s,'source_mutations':0,'tests':0,'science_n':0}),flush=True)\n",
+  "idempotency_key": "ca1a-next-native-bazel-tool-inventory-20261208-v1",
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 1073741824
+}

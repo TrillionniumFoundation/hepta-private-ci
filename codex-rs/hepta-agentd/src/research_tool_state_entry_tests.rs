@@ -35,6 +35,8 @@ async fn ordinary_tool_entry_updates_publishes_reopens_full_originals_and_refuse
     assert_eq!((output["actual_source_count"].as_u64(),output["actual_window_count"].as_u64(),output["generation"].as_u64()),(Some(14),Some(2),Some(2)));
     assert_eq!(output["complete_payload_sha256"],"9a2429551c286d96555b804bd6059b994591e591f3e28d7ea15f1f3cd639a773");
     assert_eq!(output["complete_payload_bytes"],22405);
+    assert_eq!(output["original_cold_source_read"]["complete_owner_policy_returns"],14);
+    assert!(output["original_cold_source_read"]["error"].is_null());
     let before=serde_json::to_vec(original.receipt())?;
     assert!(initialize_research_tool_state_v1(&namespace,task).await.is_err());
     assert_eq!(serde_json::to_vec(original.receipt())?,before);

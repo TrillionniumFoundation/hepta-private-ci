@@ -7,6 +7,15 @@ use crate::cognitive_current_cut_host::HostCurrentReplaySourceEntryV1;
 use crate::current_artifact_replay_source::{CurrentArtifactReplaySourceV1,CurrentArtifactReplayEntryV1,CurrentArtifactReplayOutcomeV1};
 use codex_hepta_memory::{SharedExperiencePurposeV1,SharedReplayConsumerBudgetV1};
 
+#[path="fresh_goal_error_research_decision.rs"]
+mod research_decision;
+pub(crate) use research_decision::{ReadoutDecisionSourceEntryV1,OriginalReadoutDecisionAppendV1};
+#[cfg(target_os="linux")]
+#[path="fresh_goal_error_program_dispatch.rs"]
+mod program_dispatch;
+#[cfg(target_os="linux")]
+pub(crate) use program_dispatch::{ReadoutProgramSourceEntryV1,ReadoutProgramPairReturnV1};
+
 pub(crate) struct ReadoutSourceSessionLiveV2<'a,'b,'parent,'namespace> {
     sources:&'a IssuedReadoutSourceSessionV2<'parent,'namespace>,entry:&'a HostCurrentReplaySourceEntryV1<'b>,
 }

@@ -1,0 +1,17 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-I",
+    "-B",
+    "-u",
+    "-c",
+    "\"\"\"Lossless transport only: keep the original gzip and every tar member byte.\"\"\"\nimport gzip\nimport hashlib\nimport json\nimport lzma\nimport os\nfrom pathlib import Path\nimport time\n\nROOT = Path(\"/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_common_protection_complete_v1\")\n\n\ndef write(path, raw):\n    with path.open(\"xb\") as stream:\n        if stream.write(raw) != len(raw):\n            raise IOError(\"short create-only transport write\")\n        stream.flush()\n        os.fsync(stream.fileno())\n\n\ndef main():\n    began, cpu = time.perf_counter(), time.process_time()\n    original_path = ROOT / \"METADATA.tar.gz\"\n    if original_path.is_symlink():\n        raise ValueError(\"regular original metadata archive required\")\n    original = original_path.read_bytes()\n    original_sha = hashlib.sha256(original).hexdigest()\n    if len(original) != 4882621 or original_sha != \"b8577e37dd93419dde747308bd02e948b1beb0b7ddc446a0e0bf50ca7dc3174b\":\n        raise ValueError(\"exact original complete metadata gzip required\")\n    tar = gzip.decompress(original)\n    encoded = lzma.compress(tar, format=lzma.FORMAT_XZ, preset=6)\n    path = ROOT / \"METADATA_TRANSPORT_v1.tar.xz\"\n    write(path, encoded)\n    observed = path.read_bytes()\n    if observed != encoded or lzma.decompress(observed) != tar:\n        raise ValueError(\"entire original tar byte stream must roundtrip exactly\")\n    receipt = {\"schema\": \"hepta.common-protection-lossless-metadata-transport.v1\",\n        \"original_gzip_bytes\": len(original), \"original_gzip_sha256\": original_sha,\n        \"original_tar_bytes\": len(tar), \"original_tar_sha256\": hashlib.sha256(tar).hexdigest(),\n        \"transport_path\": str(path), \"transport_bytes\": len(observed), \"transport_sha256\": hashlib.sha256(observed).hexdigest(),\n        \"all_original_tar_bytes_equal\": True, \"new_transport_identity_not_original_gzip_bytes\": True,\n        \"original_gzip_retained\": True, \"NumPy_imported\": False, \"numerical_work\": 0,\n        \"wall_seconds_before_receipt\": time.perf_counter() - began, \"CPU_seconds_before_receipt\": time.process_time() - cpu}\n    write(ROOT / \"METADATA_TRANSPORT_v1.json\", (json.dumps(receipt, indent=2) + \"\\n\").encode())\n    fd = os.open(ROOT, os.O_RDONLY | os.O_DIRECTORY)\n    try:\n        os.fsync(fd)\n    finally:\n        os.close(fd)\n    print(json.dumps({**receipt, \"wall_seconds_including_receipt_and_fsync\": time.perf_counter() - began,\n        \"CPU_seconds_including_receipt_and_fsync\": time.process_time() - cpu}))\n\n\nif __name__ == \"__main__\":\n    main()\n"
+  ],
+  "cwd": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2",
+  "idempotency_key": "ca1a-common-metadata-lossless-xz-v1-20261208",
+  "timeout_seconds": 180,
+  "cpu_quota_percent": 200,
+  "memory_max_bytes": 2147483648,
+  "nice": 10
+}

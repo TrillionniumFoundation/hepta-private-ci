@@ -48,6 +48,7 @@ pub struct SharedReplayConsumerBudgetV1 {
 pub struct SharedReplaySourceEvidenceV1 {
     usage: SharedExperienceUseV1,
     citations_digest: Sha256Digest,
+    citation_metadata: Vec<Vec<u8>>,
 }
 
 impl SharedReplaySourceEvidenceV1 {
@@ -56,6 +57,13 @@ impl SharedReplaySourceEvidenceV1 {
     }
     pub fn citations_digest(&self) -> &Sha256Digest {
         &self.citations_digest
+    }
+    /// Exact ordered metadata bytes already checked and included in the
+    /// citation commitment: (id, scope, kind, content hash, size, observed time).
+    /// This exposes no citation body or event key. These data are not a new
+    /// current capability and must remain joined to this actual live entry.
+    pub fn original_citation_metadata_bytes(&self) -> &[Vec<u8>] {
+        &self.citation_metadata
     }
 }
 
@@ -296,6 +304,7 @@ async fn read_evidence(
     };
     let mut hash = Sha256::new();
     frame_part(&mut hash, b"hepta.shared-replay.citations.v1");
+    let mut citation_metadata = Vec::with_capacity(usage.memory().citations.len());
     for id in &usage.memory().citations {
         let citation = store.read_citation_tx(tx, &access, id).await?;
         if citation.scope != usage.memory().scope {
@@ -311,10 +320,12 @@ async fn read_evidence(
         ))
         .map_err(unavailable)?;
         frame_part(&mut hash, &metadata);
+        citation_metadata.push(metadata);
     }
     Ok(SharedReplaySourceEvidenceV1 {
         usage,
         citations_digest: Sha256Digest::from_sha256_output(hash.finalize()),
+        citation_metadata,
     })
 }
 

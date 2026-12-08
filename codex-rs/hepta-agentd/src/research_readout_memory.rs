@@ -14,6 +14,13 @@ const DIRECTORY: &str = "authored-readout-memory";
 #[path="research_memory_profile.rs"]
 mod profile;
 use profile::{MemoryIdentity,Profile};
+#[path="research_tool_state_source_read.rs"]
+mod tool_source_read;
+pub(crate) use tool_source_read::ToolStateOriginalSourceReadV1;
+
+#[path="research_retained_tool_history.rs"]
+mod retained_tool_history;
+pub(crate) use retained_tool_history::{CapturedRetainedToolPreparationV1,ResearchRetainedToolHistoryV1,RetainedToolAvailabilityEntryV1};
 
 pub(crate) struct ResearchMemoryOwnerV1 {
     pub(crate) memory:Arc<HostCurrentCutMemoryV1>,

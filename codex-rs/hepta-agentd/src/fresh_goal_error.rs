@@ -74,6 +74,10 @@ mod source_live;
 #[cfg(unix)]
 pub(crate) use source_live::{ReadoutSourceSessionLiveV2,ReadoutSourceSessionUseV2};
 #[cfg(unix)]
+pub(crate) use source_live::{ReadoutDecisionSourceEntryV1,OriginalReadoutDecisionAppendV1};
+#[cfg(target_os="linux")]
+pub(crate) use source_live::{ReadoutProgramSourceEntryV1,ReadoutProgramPairReturnV1};
+#[cfg(unix)]
 #[path="fresh_goal_error_continued_sources.rs"]
 mod continued_sources;
 #[cfg(unix)]
@@ -96,6 +100,19 @@ mod continued_authority;
 mod continued_training;
 #[cfg(unix)]
 pub(crate) use continued_training::{ContinuedReadoutTrainingAttemptV2,ContinuedReadoutTrainingCaptureV2,train_continued_goal_error_v2};
+#[cfg(unix)]
+#[path="fresh_goal_error_continued_codec.rs"]
+mod continued_codec;
+#[cfg(unix)]
+pub(crate) use continued_codec::{DecodedContinuedReadoutArtifactV2,CONTINUED_BUNDLE_PROFILE};
+#[cfg(unix)]
+#[path="fresh_goal_error_continued_material.rs"]
+mod continued_material;
+#[cfg(unix)]
+pub(crate) use continued_material::{ContinuedReadoutArtifactMaterialV2,ContinuedReadoutMaterialAttemptV2};
+#[cfg(unix)]
+#[path="fresh_goal_error_continued_publication_source.rs"]
+mod continued_publication_source;
 
 pub(crate) const RECIPE: &str = "hepta.fresh-readout.actual-selected-software-failure.dev-fit.v1";
 

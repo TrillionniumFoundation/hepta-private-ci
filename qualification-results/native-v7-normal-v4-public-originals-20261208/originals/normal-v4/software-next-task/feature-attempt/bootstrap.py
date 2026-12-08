@@ -1,0 +1,1 @@
+import runpy,sys;sys.path.insert(0,sys.argv.pop(1));runpy.run_module('experiments.verification_cell_verify1.software_feature_service',run_name='__main__')

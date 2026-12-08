@@ -38,6 +38,7 @@ impl IssuedContinuedReadoutSourcesV2<'_, '_, '_> {
     }
 }
 impl ContinuedReadoutLiveV2<'_, '_, '_, '_, '_> {
+    pub(super) fn entry(&self) -> &HostCurrentReplaySourceEntryV1<'_> {self.entry}
     pub(crate) fn check_current(&self) -> Result<()> {
         self.entry.check_current()?;self.sources.recorded.prepared.check_current()?;self.entry.check_current()?;Ok(())
     }

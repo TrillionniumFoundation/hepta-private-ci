@@ -1,0 +1,13 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-"
+  ],
+  "cwd": "/home/qian-qi",
+  "stdin": "import hashlib,json,pathlib,re\np=pathlib.Path('/home/qian-qi/hepta-cell-closure-ca1a-native-integrated-preflight-20261208-v6/TEST.stderr')\nb=p.read_bytes();s=b.decode();lines=s.splitlines();blocks=[]\nfor i,line in enumerate(lines):\n if re.search(r'FAIL \\[|panicked at|^Error:',line): blocks.append({'line':i+1,'original_lines':lines[max(0,i-3):min(len(lines),i+48)]})\nprint(json.dumps({'path':str(p),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'blocks':blocks,'new_tests':0,'source_mutations':0}))\n",
+  "idempotency_key": "ca1a-native-v6-original-failure-extract-20261208-v1",
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 268435456,
+  "timeout_seconds": 60
+}

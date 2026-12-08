@@ -86,6 +86,9 @@ pub(crate) async fn train_continued_goal_error_v2(sources:&IssuedContinuedReadou
         ("CONTINUATION-SESSION-ORIGINALS.bin",sources.recorded.session_archive_digest,17*1024*1024)] {
         originals.insert(name.into(),read_pinned(&directory.join(name),expected,maximum)?);
     }
+    for (name,bytes) in &sources.grant_originals {
+        originals.insert(name.clone(),read_pinned(&directory.join(name),Digest32::of_bytes(bytes),1024*1024)?);
+    }
     let authority=sources.issue_model_permissions(ContinuedModelRequestV2 {use_id:&attempt.model_use_lease_id,
         update_id:&attempt.model_update_lease_id,lifetime_ms:attempt.lease_lifetime_ms,training_intent:&intent});
     let mut capture=ContinuedReadoutTrainingCaptureV2 {directory:directory.clone(),originals,

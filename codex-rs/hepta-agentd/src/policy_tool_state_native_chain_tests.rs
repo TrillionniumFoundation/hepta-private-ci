@@ -117,7 +117,11 @@ async fn actual_tool_state_updates_publishes_cold_restores_and_refuses_withdrawa
         let read = cold_owner.try_borrow()?;
         native(publisher.cold_source(&read,&material.manifest().artifact_id,head,c.clock.now_unix_ms()? / 1000))?
     };
-    let cold_lineage = native(ToolArtifactLineageV1::from_manifests(&f.authored,vec![manifest,material.manifest().clone()]))?;
+    let original=native(crate::policy_tool_state_history::OriginalToolStateTransitionV1::decode(material.original_proof(),
+        Digest32::of_bytes(material.original_proof()),f.authored.payload(),material.payload(),&f.config,&f.identity))?;
+    let grant_cut=native(original.into_original_grant_cut())?;
+    let cold_lineage = native(native(ToolArtifactLineageV1::from_manifests(&f.authored,vec![manifest,material.manifest().clone()]))?
+        .with_complete_original_grants(&[grant_cut]))?;
     let second_freeze = f.freeze(&mut cold,&cold_lineage,&cold_owner,"RESTORE").await?;
     let second_frozen = native(second_freeze.checked())?;
     let second_return = update_policy_tool_state_v1(PolicyToolStateSourcePlanV1 { memory:&f.memory,consumer:&f.grant.consumer,

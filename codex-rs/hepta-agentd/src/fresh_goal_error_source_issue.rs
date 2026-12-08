@@ -80,6 +80,16 @@ impl<'a,'namespace> SignedReadoutSourceSessionV2<'a,'namespace> {
 }
 
 impl IssuedReadoutSourceSessionV2<'_, '_> {
+    /// Actual realm identity only; the live source scope still independently
+    /// verifies each original policy/body and its current owner at use.
+    pub(crate) fn require_decision_model_realm(&self,memory:&crate::research_learning_namespace::ResearchReadoutMemoryV1,
+        session_id:&codex_hepta_types::StableId) -> Result<()> {
+        let prepared=&self.session.prepared;let owner=&prepared.provenance.owner;
+        if !std::sync::Arc::ptr_eq(self.session.memory(),&memory.memory) || &prepared.session!=session_id
+            || prepared.consumer!=memory.consumer {return Err("actual original decision source session and Memory realm required".into());}
+        prepared.parent.require_original_realm(memory,&owner.learning,&owner.clock)?;
+        self.session.check_current()
+    }
     pub(crate) fn artifact_digest(&self) -> Digest32 {self.session.prepared.provenance.artifact}
     pub(crate) fn model_digest(&self) -> Digest32 {self.session.prepared.provenance.model}
     pub(crate) fn native_dataset_digest(&self) -> Digest32 {self.session.prepared.provenance.freeze.receipt().snapshot.dataset_digest}
