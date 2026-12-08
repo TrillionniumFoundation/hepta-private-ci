@@ -1,0 +1,71 @@
+{
+  "schema": "hcsn-phase-table-lineage-v1",
+  "source_commit": "bba0205d677fb42bbecf570df7d08dc55883b30b",
+  "main_pin": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+  "retrieval": "GitHub file API at the exact source commit; every returned UTF-8 content checked against its Git blob object SHA-1",
+  "sources": [
+    {
+      "path": "qualification/hcsn_boundary_telemetry_20261201/pen_phase_reader/qualify.py",
+      "local_snapshot": "lineage/qualify.py",
+      "git_blob": "8c112ca01eb0555d8a14d07ca51d50af9ce9eeaa",
+      "github_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bba0205d677fb42bbecf570df7d08dc55883b30b/qualification/hcsn_boundary_telemetry_20261201/pen_phase_reader/qualify.py",
+      "bytes": 9125,
+      "sha256": "ac2e1e6a31c9d08d68b5ba851d86981580cd12dae9d844b992b591cae434b892"
+    },
+    {
+      "path": "qualification/hcsn_boundary_telemetry_20261201/pen_phase_reader/build_gpu_replay.py",
+      "local_snapshot": "lineage/build_gpu_replay.py",
+      "git_blob": "4458076f1fff74f577425fc910a7f9595846a81b",
+      "github_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bba0205d677fb42bbecf570df7d08dc55883b30b/qualification/hcsn_boundary_telemetry_20261201/pen_phase_reader/build_gpu_replay.py",
+      "bytes": 1352,
+      "sha256": "ba0429f627ada4aed5c0fe88dfd202954a4c5890c9d9b642430f969b89f4adae"
+    },
+    {
+      "path": "qualification/hcsn_boundary_telemetry_20261201/pen_phase_reader/README.zh.md",
+      "local_snapshot": "lineage/README.zh.md",
+      "git_blob": "384233cfc8b5a38649ab29d73c3ca6a71fb442cf",
+      "github_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bba0205d677fb42bbecf570df7d08dc55883b30b/qualification/hcsn_boundary_telemetry_20261201/pen_phase_reader/README.zh.md",
+      "bytes": 7714,
+      "sha256": "49bc6b8e0075345ba972d2b5ad28b4906f8679bcbb8625f5dac5d324f754fe4b"
+    },
+    {
+      "path": "qualification/hcsn_boundary_telemetry_20261201/gpu_pen/build.py",
+      "local_snapshot": "lineage/gpu_build.py",
+      "git_blob": "60d687413722c3d572888cb9e7cac15de2aa88c6",
+      "github_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bba0205d677fb42bbecf570df7d08dc55883b30b/qualification/hcsn_boundary_telemetry_20261201/gpu_pen/build.py",
+      "bytes": 1143,
+      "sha256": "c5b6951ac31588e62d90f80e5791dfcee3bb3e4e266608189e7d38438ee9b270"
+    },
+    {
+      "path": "qualification/hcsn_boundary_telemetry_20261201/gpu_pen/experiment.py",
+      "local_snapshot": "lineage/gpu_experiment.py",
+      "git_blob": "800da3da9a77875a3700018e21fee3b2f899d1c7",
+      "github_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bba0205d677fb42bbecf570df7d08dc55883b30b/qualification/hcsn_boundary_telemetry_20261201/gpu_pen/experiment.py",
+      "bytes": 5294,
+      "sha256": "ad360039ac694aa7ca0b593ab6bf7dad5b453eb05d914e113ca97eed3986830d"
+    },
+    {
+      "path": "qualification/hcsn_boundary_telemetry_20261201/finite_link.py",
+      "local_snapshot": "lineage/finite_link.py",
+      "git_blob": "a29534bb6c9aaccd2db2b1b7402e5eca3c123ea6",
+      "github_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bba0205d677fb42bbecf570df7d08dc55883b30b/qualification/hcsn_boundary_telemetry_20261201/finite_link.py",
+      "bytes": 8381,
+      "sha256": "c1fe1fe413266e787b0489e380993ae5d44b42ade7b6570ae2a07b3dd67aafca"
+    },
+    {
+      "path": "qualification/hcsn_stopped_voltage_20261201/deep-native-direct/native_contract.py",
+      "local_snapshot": "lineage/native_contract.py",
+      "git_blob": "76ee56692d6a4b376cab94b26ba666ff27cabe32",
+      "github_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bba0205d677fb42bbecf570df7d08dc55883b30b/qualification/hcsn_stopped_voltage_20261201/deep-native-direct/native_contract.py",
+      "bytes": 8999,
+      "sha256": "ae1671e741e1aa070e6bcd964c093972b08b6da12b2c912379d6d599634d42ef"
+    }
+  ],
+  "chain": [
+    "pen_phase_reader/qualify.py exports mean, scale, fixture native table, and learned weights",
+    "gpu_pen/build.py evaluates and endpoint-normalizes 1025 equity and credit prices on log-margin [0,0.65]",
+    "finite_link.py maps equity to RolloverCell.equity and credit to riskless finite debt value minus RolloverCell.bond",
+    "deep-native-direct/native_contract.py evaluates the analytic equity resolvent, debt formula, and endogenous boundary at fixed default Parameters"
+  ],
+  "scope": "Source lineage was recovered after the frozen phase experiment ran; the frozen experiment source and protocol were not changed."
+}

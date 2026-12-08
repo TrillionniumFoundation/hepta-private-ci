@@ -1,0 +1,67 @@
+{
+  "source_ref": "951e6f06b6b5a0595a3714df7767426f8e71c546",
+  "financial_parameters": {
+    "rate": 0.08,
+    "dividend": 0.02,
+    "volatility": 0.23,
+    "premium": 0.08,
+    "maturity": 1.0,
+    "tax": 0.27,
+    "recovery": 0.6,
+    "annual_coupon": 0.10811663121159082,
+    "aggregate_face": 0.7453629947722588
+  },
+  "boundary": 1.0000000000000002,
+  "smooth_condition_error": 5.551115123125783e-16,
+  "observations": [
+    {
+      "x": 0.15,
+      "normalized_call": 0.07047920041341746,
+      "normalized_credit_loss": 0.08154348784670283,
+      "force": 0.6855184922160955,
+      "neural_drift_at_control_zero": -0.20551849221609553,
+      "price_drift": 0.033549999999999996,
+      "price_diffusion": 0.02645,
+      "neural_diffusion": 0.004,
+      "equity_pde_residual_under_neural_generator": -0.2903590997559973
+    },
+    {
+      "x": 0.4,
+      "normalized_call": 0.3718183297322293,
+      "normalized_credit_loss": 0.0107641738230768,
+      "force": 0.5056164143458907,
+      "neural_drift_at_control_zero": -0.02561641434589068,
+      "price_drift": 0.033549999999999996,
+      "price_diffusion": 0.02645,
+      "neural_diffusion": 0.004,
+      "equity_pde_residual_under_neural_generator": -0.12786050779304145
+    },
+    {
+      "x": 0.65,
+      "normalized_call": 0.7965075964317991,
+      "normalized_credit_loss": 0.0005211157885510146,
+      "force": 0.7298317461432365,
+      "neural_drift_at_control_zero": -0.24983174614323655,
+      "price_drift": 0.033549999999999996,
+      "price_diffusion": 0.02645,
+      "neural_diffusion": 0.004,
+      "equity_pde_residual_under_neural_generator": -0.5880686268128121
+    },
+    {
+      "x": 1.0,
+      "normalized_call": 1.6014128020522365,
+      "normalized_credit_loss": 1.2087404829359304e-06,
+      "force": 1.1601412811792595,
+      "neural_drift_at_control_zero": -0.6801412811792595,
+      "price_drift": 0.033549999999999996,
+      "price_diffusion": 0.02645,
+      "neural_diffusion": 0.004,
+      "equity_pde_residual_under_neural_generator": -2.003666715567291
+    }
+  ],
+  "source_sha256": {
+    "theory/he_xiong_reference.py": "0a82fa1bd8bd8802a5c351a9b8a2e3223b3a7ca9d50acd8f12cbd1ce9141b78d",
+    "contract-edit/contract_edit.py": "d78b0eb9a20e67d45e4e85728e8e003f3e7bc7b165d0527e68990243101cfc6b"
+  },
+  "second_derivative_method": "Original He-Xiong price ODE: (r*E-mu_H*E_x-g_H)/D_H"
+}
