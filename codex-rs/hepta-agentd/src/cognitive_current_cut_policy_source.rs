@@ -22,10 +22,10 @@ impl HostCurrentReplaySourceEntryV1<'_> {
     pub(crate) fn check_current(&self) -> Result<()> {
         self.current_unix_milliseconds().map(|_| ())
     }
-    pub(crate) fn current_unix_milliseconds(&self) -> Result<codex_hepta_learning_ledger::UnixMillisecondsV1> {
+    pub(crate) fn current_unix_milliseconds(&self) -> Result<codex_hepta_intelligence_eval::UnixMillisecondsV1> {
         let now = (self.current)()?;
         self.replay.check_current()?;
-        Ok(codex_hepta_learning_ledger::UnixMillisecondsV1(now))
+        Ok(codex_hepta_intelligence_eval::UnixMillisecondsV1(now))
     }
 }
 
