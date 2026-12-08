@@ -1,0 +1,34 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import json,hashlib,os,tarfile\nfrom pathlib import Path,PurePosixPath\narc=Path('/home/qian-qi/HeptaRuntimeTasks/ndu-dynamic-actor-qualification-88bf-90822b27cab9-STAGING.tar.gz');root=Path('/home/qian-qi/HeptaRuntimeTasks/ndu-dynamic-actor-qualification-88bf-90822b27cab9')\nassert hashlib.sha256(arc.read_bytes()).hexdigest()=='40c2082dcd30d96975e040f906d9678767b4dcb816b48ec8636bae39141d83df'\nroot.mkdir(exist_ok=False)\nwith tarfile.open(arc,'r:gz') as t:\n members=t.getmembers();names=[m.name for m in members]\n assert len(names)==len(set(names)) and len(members)==33\n for m in members:\n  p=PurePosixPath(m.name);assert m.isfile() and not p.is_absolute() and '..' not in p.parts and str(p)==m.name\n  out=root/m.name;out.parent.mkdir(parents=True,exist_ok=True)\n  with t.extractfile(m) as src,out.open('xb') as dst:dst.write(src.read());dst.flush();os.fsync(dst.fileno())\nmanifest=json.loads((root/'STAGING_MANIFEST.json').read_bytes())\nassert set(names)=={r['path'] for r in manifest['files']}|{'STAGING_MANIFEST.json'}\nfor r in manifest['files']:\n b=(root/r['path']).read_bytes();assert len(b)==r['bytes'] and hashlib.sha256(b).hexdigest()==r['sha256']\nfor d,_,_ in os.walk(root):\n fd=os.open(d,os.O_RDONLY|os.O_DIRECTORY);os.fsync(fd);os.close(fd)\nprint(json.dumps({'state':'complete','files_verified':len(manifest['files']),'archive_sha256':'40c2082dcd30d96975e040f906d9678767b4dcb816b48ec8636bae39141d83df','remote_root':'/home/qian-qi/HeptaRuntimeTasks/ndu-dynamic-actor-qualification-88bf-90822b27cab9','provider_calls':0,'scientific_calls':0},sort_keys=True),flush=True)\n"
+    ],
+    "created_unix_ms": 1796767597980,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a257b1c59c-e37d-1e631",
+    "idempotency_key": "ndu-dynamic-actor-88bf-90822b27cab9-original-stage-001",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a257b1c59c-e37d-1e631",
+    "request_digest": "94f6e39e7dd96ca0f8826922355283766653d30a4bb45746443ff92d35654131",
+    "request_fingerprint": 10734017031739894944,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a257b1c59c-e37d-1e631"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a257b1c59c-e37d-1e631"
+  },
+  "local_record_pending": false,
+  "reused": false
+}
