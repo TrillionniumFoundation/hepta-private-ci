@@ -1,0 +1,17 @@
+# Virtual data-root engine 独立静审与一次 trace 复跑
+
+全文读 engine 134 行（1d1a11e7f04b4aac9c62ce37a53d273ea067e65955870f1a02eed937a7000430）、tests 110 行（fd834f6f8616b6f626a3625f9b3c885d2de58b440bdbb5f4f4879958e85040e0）和已核610de父类。独立实际运行现有7个scripted tests，全部通过；STDOUT、STDERR和TEST_RUN.json为完整原件。未新增或扩大测试网格，无随机抽样、Torch、native模型、provider或optimizer。
+
+## 结论与关键核对
+
+未发现阻断。新的PublicRoot只有state/identity，没有score token；每次root draw都调用父类同一_charge，root-query和内容outer使用同一个sampler实例和cap，没有reset。父类把root暂计在proposals中，GlobalOutcome明确减去public_root_queries，最终primitives=public_roots+content_proposals+leaves成立。cap先于某个新primitive时，该primitive和其callback不会启动。
+
+root拒绝时每次调用fresh public_root；正确条件coin返回一后，outer从最初的root.state出发，内部已接受未来没有被保存或返回。内容outer loop复用原fair-race/conditional query law，仅被接受alive edge追加到梯度；根及内部query score没有叠加。它实现class权重p_x C_x/q*，并且只在callback给出正确条件law和fresh streams时成立。Engine本身不证明callback独立性、完整条件state或posterior。
+
+只有捕获到self._cap_signal这个确切实例时才转成primitive_cap_zero_gradient；同类型foreign callback异常继续抛出。合法cap清空整份gradient_edges，completed_outer_edges仍保存先前已完成计数；未完成root时final_state=None，不谎称已接受类。非cap错误不会生成complete outcome。
+
+H=0仍执行所声明data-root rejection/leaf law，因此返回已采类和零gradient，而不是优化掉根查询；这是有效但比直接零梯度多做的工作。测试确认leaf和class计数均保留。初始化boundary或H0不能把根叶查询算成零cost。
+
+7个现有trace分别核：失败类+fresh outer的全call-ID与成本、辅助kill零root/inner token、根尚未接受时cap、已有accepted content prefix后cap整零、零content horizon、foreign cap异常、错误PublicRoot类型。一次完整复跑与静审不构成概率law的统计验证；law正确性由既有递归oracle/tilted证明和新virtual-root恒等式承担。
+
+有限共享primitive cap只具有显式偏差界；源码明确不声称共同gradient scaling或同optimum。后续native必须独立验证PublicRoot接线、原state不变、所有query的新随机流、末层score和完整trace文件准入，不能继承本7条scripted tests为native资格。
