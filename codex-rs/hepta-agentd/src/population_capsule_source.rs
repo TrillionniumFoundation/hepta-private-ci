@@ -136,7 +136,7 @@ fn frontier(entry: &CurrentArtifactReplayEntryV1<'_>, current: &VerifiedCurrentR
     for digest in [receipt.binding, receipt.head_digest, receipt.file_digest, current.trust_digest(), current.witness_digest()] {
         bytes.extend_from_slice(digest.as_array());
     }
-    let agent = expected[0].consumer().agent_id.as_str();
+    let agent = expected[0].consumer().agent_id().as_str();
     for (evidence, usage) in entry.memory_sources().iter().zip(expected) {
         let SharedExperiencePurposeV1::Replay { parameter_scope, artifact_consumer } = usage.purpose() else {
             return Err(PopulationCapsuleSourceErrorV1::Binding("Replay purpose required"));
@@ -146,7 +146,7 @@ fn frontier(entry: &CurrentArtifactReplayEntryV1<'_>, current: &VerifiedCurrentR
         }
         let support = usage.source_support_digest();
         for value in [usage.owner_id().as_str(), usage.policy_id().as_str(), agent,
-                      usage.consumer().workspace_sha256.as_str(), parameter_scope.as_str(), artifact_consumer.as_str(),
+                      usage.consumer().workspace_sha256().as_str(), parameter_scope.as_str(), artifact_consumer.as_str(),
                       support.as_str(), evidence.citations_digest().as_str()] {
             frame(&mut bytes, value.as_bytes());
         }
