@@ -1,0 +1,265 @@
+{
+  "schema": "hepta.goalerror.research-registration.costs.v1",
+  "owner_protocol_mechanism_only": true,
+  "commands": {
+    "v1/artifact-tests.command.json": {
+      "arguments": [
+        "just",
+        "--justfile",
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-publication-v1/validation-repo/justfile",
+        "test",
+        "-p",
+        "hepta-goalerror-publication-probe",
+        "--lib",
+        "--locked",
+        "--offline",
+        "--profile",
+        "default",
+        "--retries",
+        "0",
+        "--test-threads",
+        "1",
+        "-E",
+        "test(observed_goal_error::artifact_tests)",
+        "--status-level",
+        "all",
+        "--success-output",
+        "immediate"
+      ],
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-publication-v1/validation-repo",
+      "timeout_seconds": 200,
+      "returncode": 0,
+      "timeout": false,
+      "wall_seconds": 11.177219276025426,
+      "child_user_seconds": 17.367668,
+      "child_system_seconds": 2.383519,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "d3e934303fc7bb7f7d2e67f0f367e09c3818d82601cc2b4b08db75f875a6598b"
+    },
+    "v1/build.command.json": {
+      "arguments": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "--bin",
+        "hepta-goalerror-publication-probe",
+        "--message-format=json"
+      ],
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-publication-v1/validation-repo/codex-rs",
+      "timeout_seconds": 200,
+      "returncode": 0,
+      "timeout": false,
+      "wall_seconds": 14.226806983991992,
+      "child_user_seconds": 19.729788000000003,
+      "child_system_seconds": 1.6332119999999999,
+      "stdout_sha256": "a9715a9a49c317b4b8955c3d407c3afabfafe4bbc2401b2c38a394651b048097",
+      "stderr_sha256": "5864042130db38d47d7143732b5543379ffed0061b69f9699d5708206517ec00"
+    },
+    "v1/lock-preparation.command.json": {
+      "arguments": [
+        "cargo",
+        "generate-lockfile",
+        "--offline"
+      ],
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-publication-v1/validation-repo/codex-rs",
+      "timeout_seconds": 30,
+      "returncode": 0,
+      "timeout": false,
+      "wall_seconds": 0.08132742100860924,
+      "child_user_seconds": 0.04497999999999999,
+      "child_system_seconds": 0.031374,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "7e71f9429f0162956ddce014bd4024842f59501e6d239466ebb5dfc58bad7a7b"
+    },
+    "v1/research-live.command.json": {
+      "arguments": [
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-publication-v1/native-target/release/hepta-goalerror-publication-probe",
+        "live",
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-publication-v1/PLAN.json",
+        "d8c821c7ffaeeef640404e99f40231c0bafb32e11d91d86c86f42788bc81d039",
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-publication-v1/fixture-owner-store",
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-publication-v1/results/live.json",
+        "none"
+      ],
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-publication-v1",
+      "timeout_seconds": 30,
+      "returncode": 1,
+      "timeout": false,
+      "wall_seconds": 0.24816167703829706,
+      "child_user_seconds": 0.052680999999999756,
+      "child_system_seconds": 0.003039000000000236,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "6ff7867018dd953860d5fbe24966c340b1a210a0340fbce3df7c76512335bdd0"
+    },
+    "v1/tool-cargo.command.json": {
+      "arguments": [
+        "cargo",
+        "--version"
+      ],
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-publication-v1",
+      "timeout_seconds": 10,
+      "returncode": 0,
+      "timeout": false,
+      "wall_seconds": 0.0021717060008086264,
+      "child_user_seconds": 0.0019910000000000006,
+      "child_system_seconds": 0.0,
+      "stdout_sha256": "b6ef6807dd96d18b833474ad68e7a23a29e562a29c67afa71a59fb9a73df0068",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "v1/tool-just.command.json": {
+      "arguments": [
+        "just",
+        "--version"
+      ],
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-publication-v1",
+      "timeout_seconds": 10,
+      "returncode": 0,
+      "timeout": false,
+      "wall_seconds": 0.008194248017389327,
+      "child_user_seconds": 0.0,
+      "child_system_seconds": 0.0010370000000000002,
+      "stdout_sha256": "5f61500d03d8e5947e434b80f148a9d93c09293ab3186fd5fc5138e6ff8c03ea",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "v1/tool-nextest.command.json": {
+      "arguments": [
+        "cargo",
+        "nextest",
+        "--version"
+      ],
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-publication-v1",
+      "timeout_seconds": 10,
+      "returncode": 0,
+      "timeout": false,
+      "wall_seconds": 0.02568949497072026,
+      "child_user_seconds": 0.007408,
+      "child_system_seconds": 0.0012339999999999999,
+      "stdout_sha256": "d3ec01d78c947ac4bf443a541d0cf8744e3547bf774217a6d02ef53cede6d1e6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "v1/tool-rustc.command.json": {
+      "arguments": [
+        "rustc",
+        "--version"
+      ],
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-publication-v1",
+      "timeout_seconds": 10,
+      "returncode": 0,
+      "timeout": false,
+      "wall_seconds": 0.005480872991029173,
+      "child_user_seconds": 0.0052369999999999995,
+      "child_system_seconds": 0.0,
+      "stdout_sha256": "7aaf71af0cccdebda4e70ae5216dcf348bccfeb5cc30d148247005558cec03ad",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "v2/cold.command.json": {
+      "arguments": [
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-publication-v1/native-target/release/hepta-goalerror-publication-probe",
+        "cold",
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-publication-v2/PLAN.json",
+        "74a095889571610f62bfa317b513d06ae558beb071526f5294df9bf80ef31af8",
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-publication-v2/fixture-owner-store",
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-publication-v2/results/cold.json",
+        "d9e62150a6b55827b4c02142f50244d65c03a53b3baa02ce11657c160152e52e"
+      ],
+      "returncode": 0,
+      "timeout": false,
+      "wall_seconds": 0.03766759898280725,
+      "child_user_seconds": 0.031025999999999998,
+      "child_system_seconds": 0.003003,
+      "stdout_sha256": "139294ec442edbc4388771cbe765d9d8711c83de59f24ce13afdfc62533c78dc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "v2/live.command.json": {
+      "arguments": [
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-publication-v1/native-target/release/hepta-goalerror-publication-probe",
+        "live",
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-publication-v2/PLAN.json",
+        "74a095889571610f62bfa317b513d06ae558beb071526f5294df9bf80ef31af8",
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-publication-v2/fixture-owner-store",
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-publication-v2/results/live.json",
+        "none"
+      ],
+      "returncode": 0,
+      "timeout": false,
+      "wall_seconds": 0.09239883598638698,
+      "child_user_seconds": 0.056173,
+      "child_system_seconds": 0.00312,
+      "stdout_sha256": "c46a83424abbac55a76359af3febde86e26eb12eabd3b5033affb79959fefa44",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "format/just-fix.command.json": {
+      "argv": [
+        "just",
+        "--justfile",
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-publication-format-v1/fix-workspace/justfile",
+        "fix",
+        "-p",
+        "hepta-goalerror-publication-probe",
+        "--allow-no-vcs",
+        "--locked",
+        "--offline"
+      ],
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-publication-format-v1/fix-workspace",
+      "returncode": 0,
+      "timeout": false,
+      "wall_seconds": 14.438612821977586,
+      "child_user_seconds": 12.252798,
+      "child_system_seconds": 1.869755
+    },
+    "format/original-format-wrapper.command.json": {
+      "argv": [
+        "/usr/bin/python3",
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-publication-format-v1/run_format.py"
+      ],
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-publication-format-v1",
+      "returncode": 0,
+      "timeout": false,
+      "wall_seconds": 0.28121776500483975,
+      "child_user_seconds": 0.16296099999999925,
+      "child_system_seconds": 0.0738439999999998
+    },
+    "format/just-fmt.json": {
+      "argv": [
+        "just",
+        "fmt",
+        "--base",
+        "b0d42c6ba6fcea4955540dce6e64075073ccba52"
+      ],
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-publication-format-v1/repo",
+      "exit_code": 0,
+      "wall_seconds": 0.13579291198402643
+    },
+    "format/just-fmt-check.json": {
+      "argv": [
+        "just",
+        "fmt",
+        "--check",
+        "--base",
+        "b0d42c6ba6fcea4955540dce6e64075073ccba52"
+      ],
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/goalerror-publication-format-v1/repo",
+      "exit_code": 0,
+      "wall_seconds": 0.08669865201227367
+    }
+  },
+  "wrapper_wall_seconds": {
+    "v1_failed_including_build_test": 25.79532814997947,
+    "v2_reused_elf": 0.14021011599106714
+  },
+  "nesting": "wrapper contains commands; test command contains compilation and three test processes; format wrapper contains fmt/check; do not sum nested scopes",
+  "unknown_or_unmeasured": "No currency meter. SSH/API transfer and local packaging are separate from recorded native commands; status transport errors do not imply model work. Original model/encoder preparation cost remains in #8208, not repeated here.",
+  "actual_model_work": {
+    "encoder_forward": 0,
+    "fit_steps": 0,
+    "old_pair_readouts_v1": 0,
+    "old_pair_readouts_v2": 2
+  },
+  "real_owner_fixture_publications": {
+    "v1_before_candidate_ID_failure": 1,
+    "v2_successful_path": 1
+  },
+  "isolated_fixture_keys": "owner/head key and selector key differ; not deployed authority"
+}
