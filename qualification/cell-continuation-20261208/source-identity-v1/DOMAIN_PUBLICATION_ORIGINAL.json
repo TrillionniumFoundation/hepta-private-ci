@@ -1,0 +1,63 @@
+{
+  "branch": "work/cell-domain-recovery-ca1a-20261208-v2",
+  "bundle_sha256": "7cc2e8297b7b89fdadfb07296d7636e0fddb6d26a99965fb73cfc9017fde56a2",
+  "completed_unix_ns": 1796710629115539008,
+  "force": false,
+  "main_unchanged": true,
+  "schema": "hepta.git.domain-recovery-publication.v2",
+  "source_commit": "1dce294406140b3e2abba2193f5c595c6d605d9e",
+  "started_unix_ns": 1796710570590213785,
+  "status": "REMOTE_EXACT_HEAD_CONFIRMED",
+  "steps": [
+    {
+      "argv": [
+        "bundle",
+        "verify",
+        "/home/qian-qi/.local/state/hepta-cell-research/git-recovery-ca1a-20261208-v2/domain-recovery-v2.bundle"
+      ],
+      "returncode": 0,
+      "stderr": "/home/qian-qi/.local/state/hepta-cell-research/git-recovery-ca1a-20261208-v2/domain-recovery-v2.bundle is okay\n",
+      "stdout": "The bundle contains this ref:\n1dce294406140b3e2abba2193f5c595c6d605d9e refs/heads/work/cell-integrated-recovery-20261208-v1\nThe bundle requires this ref:\na3a815667c206f30037da16428f2eb8fa4db3adb \nThe bundle uses this hash algorithm: sha1\n"
+    },
+    {
+      "argv": [
+        "fetch",
+        "/home/qian-qi/.local/state/hepta-cell-research/git-recovery-ca1a-20261208-v2/domain-recovery-v2.bundle",
+        "refs/heads/work/cell-integrated-recovery-20261208-v1:refs/heads/work/cell-domain-recovery-ca1a-20261208-v2"
+      ],
+      "returncode": 0,
+      "stderr": "From /home/qian-qi/.local/state/hepta-cell-research/git-recovery-ca1a-20261208-v2/domain-recovery-v2.bundle\n * [new branch]      work/cell-integrated-recovery-20261208-v1 -> work/cell-domain-recovery-ca1a-20261208-v2\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "ls-remote",
+        "origin",
+        "refs/heads/work/cell-domain-recovery-ca1a-20261208-v2"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "push",
+        "origin",
+        "1dce294406140b3e2abba2193f5c595c6d605d9e:refs/heads/work/cell-domain-recovery-ca1a-20261208-v2"
+      ],
+      "returncode": 0,
+      "stderr": "remote: \nremote: Create a pull request for 'work/cell-domain-recovery-ca1a-20261208-v2' on GitHub by visiting:        \nremote:      https://github.com/TrillionniumFoundation/hepta-private-ci/pull/new/work/cell-domain-recovery-ca1a-20261208-v2        \nremote: \nremote: GitHub found 123 vulnerabilities on TrillionniumFoundation/hepta-private-ci's default branch (1 critical, 46 high, 63 moderate, 13 low). To find out more, visit:        \nremote:      https://github.com/TrillionniumFoundation/hepta-private-ci/security/dependabot        \nremote: \nTo https://github.com/TrillionniumFoundation/hepta-private-ci.git\n * [new branch]      1dce294406140b3e2abba2193f5c595c6d605d9e -> work/cell-domain-recovery-ca1a-20261208-v2\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "ls-remote",
+        "origin",
+        "refs/heads/work/cell-domain-recovery-ca1a-20261208-v2"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "1dce294406140b3e2abba2193f5c595c6d605d9e\trefs/heads/work/cell-domain-recovery-ca1a-20261208-v2\n"
+    }
+  ]
+}
