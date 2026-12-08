@@ -45,7 +45,7 @@ def run(args):
         stream = EventStreamV1.from_bytes(Path(inputs["path"]).read_bytes(), inputs["sha256"])
         if cp["kind"] == "origin":
             backend.restore_origin(request["source_root"], cp["folder"], cp["anchor_path"], cp["identity"],
-                                   cp["original_events_path"], stream.episode, stream.members)
+                                   cp["original_events_path"], cp["episode"], tuple(cp["members"]))
         elif cp["kind"] == "event":
             backend.restore_event(request["source_root"], cp["folder"], cp["anchor_path"], cp["identity"])
         else:
