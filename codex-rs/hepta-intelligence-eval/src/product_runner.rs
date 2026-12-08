@@ -42,10 +42,14 @@ use crate::SignedEvaluationEvidenceV1;
 use crate::TemporalEvaluationError;
 use crate::TemporalEvaluationPlan;
 use crate::TemporalEvaluationReceipt;
+use crate::closure::MAX_FOLDS;
+use crate::closure::MAX_LINEAGE_IDS;
 use crate::decide_with_signed_evidence_v2;
 use crate::decide_with_signed_longitudinal_evidence_v3;
 use crate::evaluate_temporal_holdout;
 use crate::freeze_cross_fold_plan_v2;
+use crate::product_cohort::cohort_digest;
+use crate::temporal_fold::MAX_ROWS as MAX_TEMPORAL_ROWS;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum ProductMetricSourceV1 {
@@ -79,6 +83,7 @@ pub struct ProductFrozenEvaluationPlanV1 {
     pub base_estimand_digest: Digest32,
     pub candidate_temporal_plan_digest: Digest32,
     pub baseline_temporal_plan_digest: Digest32,
+    final_cohort_digest: Digest32,
     receipt_seal: Digest32,
 }
 
@@ -148,6 +153,43 @@ pub fn freeze_product_evaluation_plan_v1(
         baseline_temporal.plan_digest,
         &metric_sources,
     )?;
+    if !(2..=MAX_FOLDS).contains(&plan.folds.len()) {
+        return Err(EvaluationClosureError::FoldLimit.into());
+    }
+    if plan
+        .folds
+        .iter()
+        .any(|fold| fold.holdout_windows.len() > MAX_LINEAGE_IDS)
+    {
+        return Err(EvaluationClosureError::FoldLineageLimit.into());
+    }
+    let final_fold = plan
+        .folds
+        .iter()
+        .find(|fold| fold.holdout_windows.contains(&plan.final_holdout_window_id))
+        .ok_or(ProductEvaluationError::Binding("final holdout cohort"))?;
+    // This product adapter releases one final window; other folds remain in the
+    // generic cross-fold contract and are not silently pooled into this cohort.
+    if final_fold.holdout_windows.len() != 1 {
+        return Err(ProductEvaluationError::Binding(
+            "final holdout cohort window",
+        ));
+    }
+    let groups = [
+        &final_fold.training_principals,
+        &final_fold.training_episodes,
+        &final_fold.training_windows,
+        &final_fold.holdout_principals,
+        &final_fold.holdout_episodes,
+        &final_fold.holdout_windows,
+    ];
+    if groups
+        .iter()
+        .any(|group| group.is_empty() || group.len() > MAX_LINEAGE_IDS)
+    {
+        return Err(EvaluationClosureError::FoldLineageLimit.into());
+    }
+    let final_cohort_digest = cohort_digest(groups.map(|group| group.iter().collect()));
     let frozen_plan = freeze_cross_fold_plan_v2(plan, metric_roles.clone())?;
     let mut receipt = ProductFrozenEvaluationPlanV1 {
         frozen_plan,
@@ -157,6 +199,7 @@ pub fn freeze_product_evaluation_plan_v1(
         base_estimand_digest,
         candidate_temporal_plan_digest: candidate_temporal.plan_digest,
         baseline_temporal_plan_digest: baseline_temporal.plan_digest,
+        final_cohort_digest,
         receipt_seal: Digest32::ZERO,
     };
     receipt.receipt_seal = product_plan_seal(&receipt)?;
@@ -385,7 +428,7 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
 
         let holdout = self.holdout.consume(&product_plan.frozen_plan)?;
         let mut inputs = provider.release_after_consumption(&holdout)?;
-        validate_released_inputs(&product_plan.frozen_plan, &inputs)?;
+        validate_released_inputs(product_plan, &inputs)?;
         validate_comparable_observations(
             &inputs.candidate_observations,
             &inputs.baseline_observations,
@@ -602,9 +645,13 @@ fn push_principal(bytes: &mut Vec<u8>, principal: &AuthenticatedPrincipalV1) {
 }
 
 fn validate_released_inputs(
-    frozen: &CrossFoldPlanReceiptV1,
+    plan: &ProductFrozenEvaluationPlanV1,
     inputs: &TemporalComparisonInputsV1,
 ) -> Result<(), ProductEvaluationError> {
+    let frozen = &plan.frozen_plan;
+    if inputs.training.len() > MAX_TEMPORAL_ROWS || inputs.targets.len() > MAX_TEMPORAL_ROWS {
+        return Err(TemporalEvaluationError::Fold(crate::TemporalFoldError::RowLimit).into());
+    }
     if inputs.targets.is_empty()
         || inputs
             .targets
@@ -615,6 +662,35 @@ fn validate_released_inputs(
         || inputs.targets.len() != inputs.assignments.len()
     {
         return Err(ProductEvaluationError::Binding("released holdout cohort"));
+    }
+    let released = cohort_digest([
+        inputs
+            .training
+            .iter()
+            .map(|row| &row.principal_lineage)
+            .collect(),
+        inputs
+            .training
+            .iter()
+            .map(|row| &row.episode_lineage)
+            .collect(),
+        inputs.training.iter().map(|row| &row.window_id).collect(),
+        inputs
+            .targets
+            .iter()
+            .map(|row| &row.principal_lineage)
+            .collect(),
+        inputs
+            .targets
+            .iter()
+            .map(|row| &row.episode_lineage)
+            .collect(),
+        inputs.targets.iter().map(|row| &row.window_id).collect(),
+    ]);
+    if released != plan.final_cohort_digest {
+        return Err(ProductEvaluationError::Binding(
+            "frozen final holdout cohort",
+        ));
     }
     Ok(())
 }
@@ -813,6 +889,7 @@ fn product_plan_seal(
         plan.base_estimand_digest,
         plan.candidate_temporal_plan_digest,
         plan.baseline_temporal_plan_digest,
+        plan.final_cohort_digest,
     ] {
         bytes.extend_from_slice(digest.as_array());
     }
