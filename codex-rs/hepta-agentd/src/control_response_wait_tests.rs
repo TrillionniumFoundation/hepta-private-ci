@@ -10,6 +10,7 @@ use std::time::Duration;
 struct DelayedRejection {
     calls: AtomicUsize,
     completed: AtomicBool,
+    completion: tokio::sync::Notify,
 }
 
 impl crate::AgentdIntelligenceInvocationProviderV1 for DelayedRejection {
@@ -21,6 +22,7 @@ impl crate::AgentdIntelligenceInvocationProviderV1 for DelayedRejection {
         self.calls.fetch_add(1, Ordering::SeqCst);
         std::thread::sleep(Duration::from_millis(2400));
         self.completed.store(true, Ordering::SeqCst);
+        self.completion.notify_one();
         Err(crate::AgentdError::Invalid(
             "delayed original owner rejection".into(),
         ))
@@ -49,6 +51,7 @@ async fn host_wait_extends_only_transport_and_keeps_authentication_and_unknown_r
         let delayed = Arc::new(DelayedRejection {
             calls: AtomicUsize::new(0),
             completed: AtomicBool::new(false),
+            completion: tokio::sync::Notify::new(),
         });
         let runner = crate::AgentdIntelligenceProductRunnerV1::new(
             identity.home_root.join("unused-policy.json"),
@@ -92,7 +95,9 @@ async fn host_wait_extends_only_transport_and_keeps_authentication_and_unknown_r
         assert!(owner.get(&run).unwrap().is_some());
         // The original worker outlives a transport timeout, retaining its
         // existing owner permit. Wait for that same work; never redispatch it.
-        tokio::time::sleep(Duration::from_millis(500)).await;
+        tokio::time::timeout(Duration::from_secs(5), delayed.completion.notified())
+            .await
+            .expect("the original owner worker must complete without redispatch");
         assert_eq!(delayed.calls.load(Ordering::SeqCst), 1);
         assert!(delayed.completed.load(Ordering::SeqCst));
         cancel.cancel();
