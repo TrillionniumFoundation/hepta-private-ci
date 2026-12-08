@@ -191,7 +191,20 @@ pub(super) async fn install(
         ],
         &[0; 64],
     );
+    // Artificial protocol source, using the real producer's ordering: the
+    // signed relation binds the already-appended two original revision IDs.
+    let mut citations = Vec::new();
+    for (index, bytes) in [&semantic, &action].into_iter().enumerate() {
+        citations.push(realm.memory.append_source(&realm.access, &SourceDraft {
+            scope: CognitiveScope::AgentPrivate,
+            kind: LedgerSourceKind::PersistedToolResult,
+            event_key: format!("artificial-protocol-source-{index}"),
+            content: bytes.clone(),
+            observed_at_unix_seconds: (realm.now / 1000) as i64,
+        }).await?);
+    }
     let relation = json!({"schema":"hepta.actual-selected-program-outcome-relation.v1","counterfactual":false,
+        "memory_citations":citations,
         "semantic_source_sha256":Digest32::of_bytes(&semantic).to_string(),"outcome_source_sha256":Digest32::of_bytes(&action).to_string(),
         "run_id":request.request_id,"action_id":descriptor.action_id,"candidate_id":descriptor.candidate_id,"public_evidence_sha256":evidence,
         "decision_record_id":decision.record_id.to_string(),"decision_event_sha256":decision_append.event_digest.to_string(),
@@ -242,27 +255,17 @@ pub(super) async fn install(
             realm.now,
         )
     })??;
-    let mut citations = Vec::new();
-    for (index, bytes) in [&semantic, &action, &signed_bytes].into_iter().enumerate() {
-        citations.push(
-            realm
-                .memory
-                .append_source(
-                    &realm.access,
-                    &SourceDraft {
-                        scope: CognitiveScope::AgentPrivate,
-                        kind: LedgerSourceKind::PersistedToolResult,
-                        event_key: format!("artificial-protocol-source-{index}"),
-                        content: bytes.clone(),
-                        observed_at_unix_seconds: (realm.now / 1000) as i64,
-                    },
-                )
-                .await?,
-        );
-    }
+    citations.push(realm.memory.append_source(&realm.access, &SourceDraft {
+        scope: CognitiveScope::AgentPrivate,
+        kind: LedgerSourceKind::PersistedToolResult,
+        event_key: "artificial-protocol-source-2".into(),
+        content: signed_bytes.clone(),
+        observed_at_unix_seconds: (realm.now / 1000) as i64,
+    }).await?);
     let index = serde_json::to_string(
         &json!({"schema":"hepta.registered-program.observed-feedback-index.v1","authority":"descriptive-original-source-only",
         "request_sha256":Digest32::of_bytes(&descriptor_bytes).to_string(),
+        "decision_event_sha256":decision_append.event_digest.to_string(),
         "semantic_source_sha256":Digest32::of_bytes(&semantic).to_string(),"outcome_source_sha256":Digest32::of_bytes(&action).to_string(),
         "signed_source_sha256":Digest32::of_bytes(&signed_bytes).to_string(),"relation_sha256":relation_digest.to_string(),
         "outcome_event_sha256":append.event_digest.to_string(),"outcome_sequence":append.sequence.get(),"outcome_chain_sha256":append.chain_digest.to_string()}),

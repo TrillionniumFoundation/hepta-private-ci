@@ -59,6 +59,8 @@ pub(super) fn authenticate(
         || relation["counterfactual"] != false
         || relation["semantic_source_sha256"] != index["semantic_source_sha256"]
         || relation["outcome_source_sha256"] != index["outcome_source_sha256"]
+        || relation["memory_citations"] != serde_json::to_value(&memory.citations[..2])?
+        || relation["decision_event_sha256"] != index["decision_event_sha256"]
         || Digest32::of_bytes(&relation_bytes) != receipt.relation_digest
         || signed.outcome.support_digest != receipt.relation_digest
         || signed.outcome.episode_id.as_str() != request.run_id
