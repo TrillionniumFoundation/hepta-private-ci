@@ -1,0 +1,35 @@
+{
+  "id": "audio-population-colab-three-seed-v1",
+  "status": "Prepared before dispatch; all scientific bundle bytes are frozen",
+  "bundle_sha256": "4919cf9a4cd96fc36b5726a93cc9355bfeef7466e91a47a66d24991120bc2b60",
+  "bundle_bytes": 617491,
+  "source_manifest_sha256": "9af5544749cb224be3a00fda3bc91aae9d519eed1b4d294e7cbd7df3e1dc6953",
+  "training_protocol_sha256": "a99a43d5b3a762c795d227edb9c86aa0e5b3ca3e441ee3d3dc9f277f2a37d923",
+  "transfer": {
+    "chunk_bytes_max": 180000,
+    "expected_chunks": 4,
+    "source_bytes_max": 262144,
+    "destination": "/content/hcsn_audio_population_inputs/<bundle-sha256>/",
+    "overwrite_policy": "Existing identical verified chunk is accepted; different content or a symlink is rejected",
+    "dispatch": "One stable request key per transfer role; sequential official submit/run/fetch; uncertain effects reconcile the same key and job identity"
+  },
+  "scientific_runs": {
+    "seeds_in_order": [271, 577, 911],
+    "official_wall_cap_seconds": 600,
+    "child_wall_timeout_seconds": 540,
+    "interrupt_grace_seconds": 15,
+    "terminate_grace_seconds": 5,
+    "kill_grace_seconds": 5,
+    "single_thread_environment": ["OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"],
+    "workspace": "/content/hcsn_audio_population_runs/<bundle-sha256>/seed_<seed>/",
+    "duplicate_execution_policy": "Refuse to fit in an existing per-seed workspace; do not remove, reuse, select from or overwrite an earlier attempt",
+    "entrypoint": "python -B audio_population/run_audio_comparison.py --data inputs --output run_<seed> --seed <seed>",
+    "budget": "The unchanged inner protocol supplies four 30-process-CPU-second arms for each seed",
+    "artifacts": "Independent per-seed zip containing all completed or partial scientific outputs, stdout, stderr, wrapper receipt and artifact inventory",
+    "failure_policy": "Caught failures and timeouts are packaged; no automatic scientific retry, seed substitution, grid change or parameter adjustment",
+    "assembly_and_packaging": "Transport only; source hashes and dataset file bytes remain unchanged; no arrays decoded by wrapper"
+  },
+  "data_scope": "Only old_cal/new_cal/old_dev/new_dev in the frozen package; no test file or pretrained receiver dependency",
+  "publication": "Commit this protocol, reusable helper/runner and manifest; do not commit the mother archive or base64-bearing temporary transfer sources",
+  "dispatch_gate": "Root publishes these sources and manifest, finishes its current independent math job, and provides an explicit dispatch greenlight; preparation does not start a remote task"
+}

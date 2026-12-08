@@ -1,0 +1,73 @@
+{
+  "scope": "Unlabelled old-cal waveform-feature kernel/gradient validation; no labels decoded, no fitting, no development/test arrays read.",
+  "input_name": "old_cal.npz",
+  "input_sha256": "31f9570ec05a25e4d63f8ceb313fa98365133fa91ea2e9531d0dcc7d87843834",
+  "source_sha256": {
+    "finite_volume.py": "d65f515fa9f2f994d2c2305212ffbe8d6b4df367afa23e0b766bcbee78846fb1",
+    "batched_finite_volume.py": "b80acedd1d649a44ba74dce08a966e3c91826a3119fb8764d19a26933e32cb9a",
+    "verify_batch.py": "825da734c363b056558297c6977c4b33aaf053cf1008f5eab92f13b1d8184296"
+  },
+  "batch": 3,
+  "units": 4,
+  "steps": 65,
+  "delay_steps": 30,
+  "full_delay_cycles": 2.1666666666666665,
+  "maximum_forward_error": 2.7755575615628914e-16,
+  "maximum_emission_error": 1.5265566588595902e-16,
+  "maximum_initial_state_vjp_error": 2.7755575615628914e-16,
+  "maximum_forcing_vjp_error": 1.6046192152785466e-17,
+  "maximum_shared_parameter_vjp_error": 2.498001805406602e-16,
+  "joint_directional_finite_differences": [
+    {
+      "step": 0.0001,
+      "finite_difference": 0.11431282263961451,
+      "analytic": 0.11431282220159791,
+      "absolute_error": 4.380165952166948e-10
+    },
+    {
+      "step": 1e-05,
+      "finite_difference": 0.11431282219767634,
+      "analytic": 0.11431282220159791,
+      "absolute_error": 3.921571400944401e-12
+    },
+    {
+      "step": 1e-06,
+      "finite_difference": 0.11431282236767926,
+      "analytic": 0.11431282220159791,
+      "absolute_error": 1.660813431225705e-10
+    }
+  ],
+  "maximum_mass_drift": 2.4424906541753444e-15,
+  "minimum_active_mass": 0.0006196591441734306,
+  "minimum_refractory_mass": 0.016362639364464304,
+  "timings": [
+    {
+      "batch": 1,
+      "units": 4,
+      "cells": 24,
+      "steps": 12,
+      "batched_cpu_median": 0.0068837819999999494,
+      "serial_cpu_median": 0.00479148500000004,
+      "serial_over_batch": 0.696054145816947
+    },
+    {
+      "batch": 8,
+      "units": 4,
+      "cells": 24,
+      "steps": 12,
+      "batched_cpu_median": 0.011204970999999952,
+      "serial_cpu_median": 0.03423679499999999,
+      "serial_over_batch": 3.0555005452490804
+    },
+    {
+      "batch": 32,
+      "units": 4,
+      "cells": 24,
+      "steps": 12,
+      "batched_cpu_median": 0.01955180500000009,
+      "serial_cpu_median": 0.14190781100000005,
+      "serial_over_batch": 7.2580414442553725
+    }
+  ],
+  "timing_scope": "Forward population kernel only, same finite-volume arithmetic and real calibration inputs; not a training-speed result."
+}

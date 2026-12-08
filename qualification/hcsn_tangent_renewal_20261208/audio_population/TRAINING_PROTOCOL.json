@@ -1,0 +1,94 @@
+{
+  "id": "full-population-audio-cal-dev-v1",
+  "status": "Frozen prospectively before any fit in this protocol.",
+  "seeds": [271, 577, 911],
+  "one_seed_per_scientific_run": true,
+  "execution": "All three seeds on the same allocated Colab CPU runtime, one at a time; no best-seed or best-device selection. Infrastructure-only interruptions are preserved and reported before a content-identical retry.",
+  "arm_order": {
+    "271": ["population", "leaky", "lif", "transformer"],
+    "577": ["leaky", "lif", "transformer", "population"],
+    "911": ["lif", "transformer", "population", "leaky"]
+  },
+  "input_sha256": {
+    "old_cal.npz": "31f9570ec05a25e4d63f8ceb313fa98365133fa91ea2e9531d0dcc7d87843834",
+    "new_cal.npz": "a9076ed42c7fddd3726249a5ae06badfb8d566f437cac0c6555333b90a81aae6",
+    "old_dev.npz": "ac24a197be70326b9175e3f53a594a78963040e014cd59a5d91400bd5ab50a04",
+    "new_dev.npz": "92b21f06f0eae6024b06968c8d24ed138eef80eedd1da25b894cba84965a9b02"
+  },
+  "data": {
+    "fit": ["old_cal", "new_cal"],
+    "development": ["old_dev", "new_dev"],
+    "normalization": "One per-band mean/std from combined 780 calibration examples and all six frames; std floor 1e-6, reused unchanged for development.",
+    "frontend": "Original fixed waveform-to-16-band, six-time-bin log-mel transform; the encoder after this fixed frontend is learned from scratch.",
+    "no_test_access": true,
+    "no_pretrained_receiver_weights": true,
+    "development_decoding": "Only after all four candidates for this seed are sealed; exactly one fixed final checkpoint per arm, no selection or early stopping."
+  },
+  "fit": {
+    "cpu_seconds_per_arm": 30.0,
+    "batch_size": 32,
+    "dtype": "float64",
+    "optimizer": "Adam",
+    "learning_rate": 0.01,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-8,
+    "global_gradient_norm_clip": 5.0,
+    "weight_decay": 0.0,
+    "loss": "Mean 10-class cross entropy on the pooled calibration records, with no class or domain reweighting.",
+    "batch_order": "Independent generator(seed+100000), shuffled full passes with a wrapped final batch; every arm starts the same stream, faster arms may complete more updates.",
+    "budget_scope": "Process CPU for batch selection, complete forward/backward, diagnostic accounting, Adam and committed updates. Model construction, GC/theta/Adam setup, input decoding, numerical gates, checkpoint I/O, seal verification, and final scoring are outside the update budget but inside full main wall/CPU. Explicit phases and per-arm setup/checkpoint-array clocks are reported; remaining small manifest/FIT/result JSON serialization is included only in full main, not falsely presented as a separately timed phase.",
+    "budget_admission": "After the first step, start another step only if remaining CPU exceeds 1.2 times the maximum completed step cost. Commit a candidate only if it finishes before 30 CPU seconds; discard an over-budget trial and report its actual cost. Never call actual total CPU exactly 30 seconds when it differs.",
+    "selection": "Last admitted completed update. No development-based or training-loss checkpoint selection. No maximum-update cap on fast baselines.",
+    "caught_failure": "Persist phase/arm/seed, actual clocks, last admitted theta and fit trace where available. Completed scoring panels remain in per-panel prediction files and SCORING_PROGRESS.json. No automatic scientific retry; preserve failure evidence. Uncatchable process termination or unavailable storage may prevent a receipt."
+  },
+  "models": {
+    "population": {
+      "parameter_count": 304,
+      "width_per_layer": 6,
+      "units": 12,
+      "cells": 32,
+      "refractory_bins": 60,
+      "steps": 120,
+      "duration": 3.51,
+      "delay": 1.755,
+      "state_scalars_per_example": 1116,
+      "structure": "Learned 16-to-6 tanh encoder drives layer one; self-diagonal flux W; lower-left 6x6 B sends only the physical boundary to layer two; final-layer active C/h cell-mass readouts averaged at six frame endpoints; linear 12-to-10 head.",
+      "fixed": "D=1,r=.3,c=1,L=1,a=.9,d=1.755; fixed initial stationary law and fixed continuum channel centering. No diffusion or initial-law parameter is learned.",
+      "gradient": "Exact reverse derivative of the declared conservative finite-volume scheme, including encoder, moving readout sites, reset-source derivatives, refractory release and all recurrent feedback."
+    },
+    "leaky": {"parameter_count": 314, "width_per_layer": 8, "steps": 6, "state_scalars_per_example": 16, "structure": "Two leaky tanh layers at the six observed frame times, trainable positive time constants, mean second-layer readout and linear head."},
+    "lif": {"parameter_count": 314, "width_per_layer": 8, "steps": 120, "voltage_state_scalars_per_example": 16, "structure": "Two hard-threshold LIF layers, subtractive reset, trainable positive time constants, second-layer firing-rate readout and linear head.", "gradient": "Full-reset triangular surrogate with peak .3 and support |voltage-1|<1. It is not the derivative of the discontinuous hard objective or an EventProp implementation."},
+    "transformer": {"parameter_count": 274, "width": 4, "heads": 1, "tokens": 6, "ffn_width": 8, "residual_token_scalars_per_example": 24, "attention_entries_per_example": 36, "structure": "One complete pre-LN attention block, residual connection, GELU feed-forward branch and second residual; fixed sinusoidal positions; mean pooling and linear head. No dropout, cache, or pretrained weights."}
+  },
+  "gates": {
+    "source_identity": "All source roles and input files must match SOURCE_MANIFEST.json and this protocol, checked before fitting and again before scoring.",
+    "seed_specific_population_gradient": {"cal_records": [0, 1], "objective": "Seeded random linear logits, all trainable parameters and normalized input perturbed jointly.", "finite_difference_step": 1e-5, "absolute_error_max": 2e-7},
+    "initial_and_final_population_mesh": {
+      "records": "First eight old_cal and first eight new_cal, no labels used by this check.",
+      "fine_cells": 64,
+      "fine_refractory_bins": 120,
+      "relative_total_emission_l2_max": 0.02,
+      "max_boundary_absolute_difference": 0.01,
+      "normalized_channel_feature_rms_difference_max": 0.02,
+      "maximum_mass_drift": 5e-10,
+      "minimum_mass": 0.0,
+      "initial_failure": "Abort before fitting and preserve the numerical result.",
+      "final_failure": "Retain the fitted candidate and all scores, flag continuum-resolution qualification failed; no retuning or silent switch to the finer grid."
+    }
+  },
+  "evaluation": {
+    "batch_size": 32,
+    "panels": ["old_cal", "new_cal", "old_dev", "new_dev"],
+    "metrics": ["accuracy", "cross_entropy", "parameter_change_count_and_norm", "initial_to_final_fixed_first_minibatch_loss", "updates", "examples_seen", "actual_fit_cpu_and_wall", "full_main_cpu_and_wall", "population_mass_positivity_boundary_and_mesh"],
+    "retain": "Every final theta, normalization, final logits, labels and speaker/record indexes, per-seed source/input manifest, pre-score seal, fit trace and clocks.",
+    "aggregation": "Show every prespecified seed and the arithmetic mean over all three. No inferential claim or scaling claim from a single seed, a tiny development set, or these untuned reference baselines."
+  },
+  "interpretation": [
+    "This is a prospective small calibration/development feasibility comparison, not a held-out test result or a full-modality model benchmark.",
+    "Parameter counts are near matched; physical state size, temporal updates, memory and arithmetic cost are not matched. Equal fit CPU is a separate explicit control.",
+    "The population model has an expensive density-plus-age state. Analytic C/h readouts do not remove that state or replace its transient solver.",
+    "The common fixed optimizer is not an architecture-specific tuning study. Report negative or inconclusive outcomes without post-hoc adjustment.",
+    "The earlier batching kernel ratio must not be presented as an end-to-end encoder training speedup."
+  ]
+}

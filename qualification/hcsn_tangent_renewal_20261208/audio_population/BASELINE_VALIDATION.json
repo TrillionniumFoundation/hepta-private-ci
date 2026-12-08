@@ -1,0 +1,89 @@
+{
+  "scope": "No fitting, labels, development arrays or test access.",
+  "input_sha256": "31f9570ec05a25e4d63f8ceb313fa98365133fa91ea2e9531d0dcc7d87843834",
+  "source_sha256": {
+    "baselines.py": "da6a305d2ab9f426658bbd898baf75bb58bcf3f19114a2323f6eb656d1617ac9",
+    "verify_baselines.py": "2738bcb3ac037d6eddd77fdc8f8b8511640046a0987927910f21293d50a532cd"
+  },
+  "passed": true,
+  "results": [
+    {
+      "arm": "leaky",
+      "parameter_count": 314,
+      "analytic": 0.09605227188264379,
+      "finite_differences": [
+        {
+          "step": 0.0001,
+          "finite_difference": 0.09605227131012514,
+          "absolute_error": 5.725186436045249e-10
+        },
+        {
+          "step": 1e-05,
+          "finite_difference": 0.09605227187831206,
+          "absolute_error": 4.331729419604358e-12
+        },
+        {
+          "step": 1e-06,
+          "finite_difference": 0.0960522718707625,
+          "absolute_error": 1.1881287620418846e-11
+        }
+      ],
+      "batch32_forward_reverse_cpu_single_sample": 0.0005898799999999316,
+      "scope": "Full actual differentiable forward objective.",
+      "initial_diagnostics": {}
+    },
+    {
+      "arm": "lif",
+      "parameter_count": 314,
+      "analytic": 4.364700729909732,
+      "finite_differences": [
+        {
+          "step": 0.0001,
+          "finite_difference": 4.364700754243357,
+          "absolute_error": 2.4333624892847183e-08
+        },
+        {
+          "step": 1e-05,
+          "finite_difference": 4.364700729995185,
+          "absolute_error": 8.545342211618845e-11
+        },
+        {
+          "step": 1e-06,
+          "finite_difference": 4.364700733490367,
+          "absolute_error": 3.5806353437806138e-09
+        }
+      ],
+      "batch32_forward_reverse_cpu_single_sample": 0.018830707000000002,
+      "scope": "Frozen local affine surrogate graph, not derivative of the hard threshold objective.",
+      "initial_diagnostics": {
+        "first_layer_spikes": 2100.0,
+        "second_layer_spikes": 4604.0
+      }
+    },
+    {
+      "arm": "transformer",
+      "parameter_count": 274,
+      "analytic": 0.9000399579121703,
+      "finite_differences": [
+        {
+          "step": 0.0001,
+          "finite_difference": 0.9000399576386828,
+          "absolute_error": 2.734874549048527e-10
+        },
+        {
+          "step": 1e-05,
+          "finite_difference": 0.9000399579052435,
+          "absolute_error": 6.926792472938814e-12
+        },
+        {
+          "step": 1e-06,
+          "finite_difference": 0.9000399578260084,
+          "absolute_error": 8.616185542820176e-11
+        }
+      ],
+      "batch32_forward_reverse_cpu_single_sample": 0.0012314920000000562,
+      "scope": "Full actual differentiable forward objective.",
+      "initial_diagnostics": {}
+    }
+  ]
+}

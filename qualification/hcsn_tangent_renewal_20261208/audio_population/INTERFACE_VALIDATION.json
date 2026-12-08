@@ -1,0 +1,183 @@
+{
+  "scope": "Unlabelled old_cal waveform-derived features only; no fit, development quality, or test access.",
+  "protocol_sha256": "812b5df82c816b5c3052971279c4675ade9dd0308688e0c5a533c2e671d695d4",
+  "source_sha256": {
+    "audio_population/population_audio.py": "c7a3e00f76df22bba800853a2be94a7740520a2c172dadf2ae2a125fceac2834",
+    "audio_population/verify_audio_interface.py": "b21f2eefbe19942925b36746b925acc88f1b1ec785c8ed930da76e2a7c4cb907",
+    "audio_population/INTERFACE_VALIDATION_PROTOCOL.json": "812b5df82c816b5c3052971279c4675ade9dd0308688e0c5a533c2e671d695d4",
+    "theory/population_operator/finite_volume.py": "d65f515fa9f2f994d2c2305212ffbe8d6b4df367afa23e0b766bcbee78846fb1",
+    "theory/population_operator/batched_finite_volume.py": "b80acedd1d649a44ba74dce08a966e3c91826a3119fb8764d19a26933e32cb9a",
+    "theory/dual_channel_closed_form/analytic_channels.py": "bffb49cad6329eb55350460af80d66f85b8f7e8bc8875b033312e96315960f2d"
+  },
+  "input_sha256": "31f9570ec05a25e4d63f8ceb313fa98365133fa91ea2e9531d0dcc7d87843834",
+  "parameter_count": 304,
+  "state_scalars_per_example": 1116,
+  "gradient_checks": [
+    {
+      "direction": "all_parameters_and_input",
+      "analytic": -0.1123614950426778,
+      "finite_differences": [
+        {
+          "step": 0.0001,
+          "finite_difference": -0.11236149518766737,
+          "absolute_error": 1.4498957590092232e-10
+        },
+        {
+          "step": 1e-05,
+          "finite_difference": -0.11236149512205572,
+          "absolute_error": 7.937792090295659e-11
+        },
+        {
+          "step": 1e-06,
+          "finite_difference": -0.11236149463652062,
+          "absolute_error": 4.0615717733505363e-10
+        }
+      ]
+    },
+    {
+      "direction": "encoder_only",
+      "analytic": -0.030902350850739398,
+      "finite_differences": [
+        {
+          "step": 0.0001,
+          "finite_difference": -0.030902350820693113,
+          "absolute_error": 3.004628490455019e-11
+        },
+        {
+          "step": 1e-05,
+          "finite_difference": -0.030902350915328364,
+          "absolute_error": 6.458896611993836e-11
+        },
+        {
+          "step": 1e-06,
+          "finite_difference": -0.030902349383635303,
+          "absolute_error": 1.4671040944602698e-09
+        }
+      ]
+    },
+    {
+      "direction": "boundary_coupling_only",
+      "analytic": -0.014077136035904464,
+      "finite_differences": [
+        {
+          "step": 0.0001,
+          "finite_difference": -0.014077136005333587,
+          "absolute_error": 3.057087742674991e-11
+        },
+        {
+          "step": 1e-05,
+          "finite_difference": -0.014077135910855382,
+          "absolute_error": 1.250490822002348e-10
+        },
+        {
+          "step": 1e-06,
+          "finite_difference": -0.014077135280813275,
+          "absolute_error": 7.550911892278966e-10
+        }
+      ]
+    },
+    {
+      "direction": "head_only",
+      "analytic": -0.05798070121592887,
+      "finite_differences": [
+        {
+          "step": 0.0001,
+          "finite_difference": -0.057980701215947464,
+          "absolute_error": 1.8596235662471372e-14
+        },
+        {
+          "step": 1e-05,
+          "finite_difference": -0.05798070121567315,
+          "absolute_error": 2.557190570406931e-13
+        },
+        {
+          "step": 1e-06,
+          "finite_difference": -0.05798070121225191,
+          "absolute_error": 3.67695457414996e-12
+        }
+      ]
+    }
+  ],
+  "refinement": {
+    "relative_total_emission_l2": 0.0008583575517503063,
+    "max_boundary_absolute_difference": 0.00046093005163605483,
+    "normalized_channel_feature_rms_difference": 0.0016562633503342588,
+    "pooled_channel_absolute_difference": 0.00033361045744584317,
+    "coarse_maximum_mass_drift": 4.6629367034256575e-15,
+    "fine_maximum_mass_drift": 9.103828801926284e-15,
+    "minimum_active_mass": 7.740994199309741e-05,
+    "minimum_refractory_mass": 0.003811586753684526,
+    "admitted": true
+  },
+  "timings": [
+    {
+      "batch": 16,
+      "samples": [
+        {
+          "forward_cpu": 0.8173359480000002,
+          "reverse_cpu": 0.12504950299999962,
+          "full_wall": 0.9542975080003089,
+          "forward_wall": 0.8192764560008072
+        },
+        {
+          "forward_cpu": 0.6963462279999995,
+          "reverse_cpu": 0.1045435010000002,
+          "full_wall": 0.8040600829990581,
+          "forward_wall": 0.6989645799985738
+        },
+        {
+          "forward_cpu": 0.3995861500000002,
+          "reverse_cpu": 0.10309641899999988,
+          "full_wall": 0.5042736769973999,
+          "forward_wall": 0.40117280800041044
+        }
+      ],
+      "retained_array_bytes": 95532576
+    },
+    {
+      "batch": 32,
+      "samples": [
+        {
+          "forward_cpu": 1.0362336049999996,
+          "reverse_cpu": 0.16952751100000008,
+          "full_wall": 1.2105993020013557,
+          "forward_wall": 1.0410465109998768
+        },
+        {
+          "forward_cpu": 1.3131108999999999,
+          "reverse_cpu": 0.21562239700000063,
+          "full_wall": 1.5396162340002775,
+          "forward_wall": 1.3216545200011751
+        },
+        {
+          "forward_cpu": 0.8519818049999994,
+          "reverse_cpu": 0.2375628540000001,
+          "full_wall": 1.1008376710015,
+          "forward_wall": 0.8632782120002958
+        }
+      ],
+      "retained_array_bytes": 190832160
+    }
+  ],
+  "gradient_gate_passed": true,
+  "threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    }
+  ]
+}

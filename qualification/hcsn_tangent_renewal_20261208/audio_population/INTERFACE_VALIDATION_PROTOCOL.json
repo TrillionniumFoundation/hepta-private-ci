@@ -1,0 +1,38 @@
+{
+  "id": "population-audio-interface-v1",
+  "scope": "Unlabelled old_cal waveform-derived features only; no fit, development quality, or test access.",
+  "input_sha256": "31f9570ec05a25e4d63f8ceb313fa98365133fa91ea2e9531d0dcc7d87843834",
+  "seed": 271,
+  "normalization": "Per-band mean and standard deviation over all old_cal x frames; floor 1e-6; labels not decoded.",
+  "full_gradient": {
+    "records": [0, 1, 2],
+    "objective": "Fixed seeded random linear logit projection; no labels.",
+    "directions": ["all_parameters_and_input", "encoder_only", "boundary_coupling_only", "head_only"],
+    "steps": [0.0001, 0.00001, 0.000001],
+    "maximum_best_absolute_error": 0.0000002
+  },
+  "numerical_resolution": {
+    "records": [0, 1, 2, 3, 4, 5, 6, 7],
+    "coarse": {"cells": 32, "delay_steps": 60, "total_steps": 120},
+    "fine": {"cells": 64, "delay_steps": 120, "total_steps": 240},
+    "same_physical_parameters_initial_law_and_duration": true,
+    "relative_total_emission_l2_max": 0.02,
+    "max_boundary_absolute_difference": 0.01,
+    "normalized_channel_feature_rms_difference_max": 0.02,
+    "maximum_mass_drift": 0.0000000005,
+    "minimum_mass": 0.0,
+    "on_failure": "Do not launch a formal coarse-grid quality comparison. Report the failed criterion and cost; a revised numerical protocol requires a new version before further fitting."
+  },
+  "cost_measurement": {
+    "records": "First 16, then first 32 old_cal examples",
+    "repetitions": 3,
+    "scope": "Full encoder, all population states, analytic C/h readout, head, and reverse pass; excludes data loading and initialization.",
+    "admission_diagnostic": "Median CPU seconds per batch and retained array bytes; no speed advantage claim and no fit budget chosen from labels."
+  },
+  "limitations": [
+    "The gradient is exact for this declared finite-volume discretization, not an exact continuous-PDE gradient.",
+    "A two-grid check on eight calibration inputs is a local numerical diagnostic, not a uniform convergence theorem or a guarantee for all future learned weights.",
+    "The fixed log-mel frontend is waveform-derived; it is not a learned raw-sample encoder.",
+    "C and h are instantaneous frozen-family active-mass readouts. They are not true nonstationary future option values."
+  ]
+}

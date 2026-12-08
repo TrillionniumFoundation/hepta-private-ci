@@ -1,0 +1,195 @@
+{
+  "batch_vs_individual": {
+    "maximum_input_gradient_error": 2.3852447794681098e-18,
+    "maximum_logit_error": 3.469446951953614e-16,
+    "maximum_parameter_gradient_error": 1.97758476261356e-16,
+    "mean_cross_entropy_error": 0.0
+  },
+  "cpu_seconds": 8.760147669,
+  "directional_checks": [
+    {
+      "analytic": -0.046694584303889085,
+      "direction": "all_parameters_and_input",
+      "finite_differences": [
+        {
+          "absolute_error": 1.083242523458594e-11,
+          "finite_difference": -0.04669458431472151,
+          "step": 0.0001
+        },
+        {
+          "absolute_error": 6.3915261971914106e-12,
+          "finite_difference": -0.04669458431028061,
+          "step": 1e-05
+        }
+      ]
+    },
+    {
+      "analytic": -0.00022670512701703245,
+      "direction": "time_raw",
+      "finite_differences": [
+        {
+          "absolute_error": 1.2338770684437034e-12,
+          "finite_difference": -0.00022670512578315538,
+          "step": 0.0001
+        },
+        {
+          "absolute_error": 5.674769194049384e-12,
+          "finite_difference": -0.00022670512134226326,
+          "step": 1e-05
+        }
+      ]
+    },
+    {
+      "analytic": -0.0014576513804095829,
+      "direction": "baseline_raw",
+      "finite_differences": [
+        {
+          "absolute_error": 5.8511669901589736e-12,
+          "finite_difference": -0.0014576513862607499,
+          "step": 0.0001
+        },
+        {
+          "absolute_error": 1.9173843068820418e-11,
+          "finite_difference": -0.001457651399583426,
+          "step": 1e-05
+        }
+      ]
+    },
+    {
+      "analytic": -0.0003523893747607248,
+      "direction": "self_raw",
+      "finite_differences": [
+        {
+          "absolute_error": 5.137729759858989e-12,
+          "finite_difference": -0.00035238937989845454,
+          "step": 0.0001
+        },
+        {
+          "absolute_error": 9.578621804149506e-12,
+          "finite_difference": -0.0003523893843393466,
+          "step": 1e-05
+        }
+      ]
+    },
+    {
+      "analytic": 0.001150076919308737,
+      "direction": "boundary_raw",
+      "finite_differences": [
+        {
+          "absolute_error": 1.0555475764284505e-12,
+          "finite_difference": 0.0011500769203642847,
+          "step": 0.0001
+        },
+        {
+          "absolute_error": 2.5480454118181894e-11,
+          "finite_difference": 0.0011500769447891912,
+          "step": 1e-05
+        }
+      ]
+    },
+    {
+      "analytic": 0.003713492454138435,
+      "direction": "encoder",
+      "finite_differences": [
+        {
+          "absolute_error": 9.4815275422655e-12,
+          "finite_difference": 0.0037134924446569073,
+          "step": 0.0001
+        },
+        {
+          "absolute_error": 7.261081926696056e-12,
+          "finite_difference": 0.003713492446877353,
+          "step": 1e-05
+        }
+      ]
+    },
+    {
+      "analytic": -0.049154951050390444,
+      "direction": "head",
+      "finite_differences": [
+        {
+          "absolute_error": 8.778255899954956e-13,
+          "finite_difference": -0.04915495104951262,
+          "step": 0.0001
+        },
+        {
+          "absolute_error": 7.539170676640339e-12,
+          "finite_difference": -0.04915495104285127,
+          "step": 1e-05
+        }
+      ]
+    },
+    {
+      "analytic": -0.00036645674475847985,
+      "direction": "input",
+      "finite_differences": [
+        {
+          "absolute_error": 4.631474132162083e-12,
+          "finite_difference": -0.000366456749389954,
+          "step": 0.0001
+        },
+        {
+          "absolute_error": 1.313209431605053e-11,
+          "finite_difference": -0.00036645673162638554,
+          "step": 1e-05
+        }
+      ]
+    }
+  ],
+  "loss": 2.3267733399189168,
+  "mass_positivity": {
+    "maximum_mass_drift": 3.552713678800501e-15,
+    "minimum_active_mass": 0.0002967467059754007,
+    "minimum_refractory_mass": 0.007190586371911531
+  },
+  "maximum_fd_absolute_error": 2.5480454118181894e-11,
+  "parameter_count": 304,
+  "reproduction": {
+    "fd_steps": [
+      0.0001,
+      1e-05
+    ],
+    "input_direction_standard_deviation": 0.1,
+    "model_seed": 101,
+    "parameter_direction_standard_deviation": 0.1,
+    "parameter_perturbation_standard_deviation": 0.12,
+    "rng_seed": 20261208,
+    "synthetic_input_shape": [
+      3,
+      6,
+      16
+    ],
+    "synthetic_labels": [
+      1,
+      7,
+      4
+    ]
+  },
+  "reviewer": "independent theory agent",
+  "scope": "Synthetic mathematical code review only: no fit; no real calibration, development, or test array decoded. Default full 120-step, two-delay-cycle model; perturbed noninitial trainable parameters; exact mean cross-entropy objective. This is not a prespecified empirical quality run or performance benchmark.",
+  "source_sha256": {
+    "audio_population/INTERFACE_VALIDATION_PROTOCOL.json": "812b5df82c816b5c3052971279c4675ade9dd0308688e0c5a533c2e671d695d4",
+    "audio_population/TRAINING_PROTOCOL.json": "a99a43d5b3a762c795d227edb9c86aa0e5b3ca3e441ee3d3dc9f277f2a37d923",
+    "audio_population/population_audio.py": "c7a3e00f76df22bba800853a2be94a7740520a2c172dadf2ae2a125fceac2834",
+    "audio_population/run_audio_comparison.py": "24076866f5caa3c596984803ea4be563d92a3c83a0b422ad96430f741548244b",
+    "theory/dual_channel_closed_form/analytic_channels.py": "bffb49cad6329eb55350460af80d66f85b8f7e8bc8875b033312e96315960f2d",
+    "theory/population_operator/batched_finite_volume.py": "b80acedd1d649a44ba74dce08a966e3c91826a3119fb8764d19a26933e32cb9a",
+    "theory/population_operator/finite_volume.py": "d65f515fa9f2f994d2c2305212ffbe8d6b4df367afa23e0b766bcbee78846fb1"
+  },
+  "source_unchanged_during_check": true,
+  "structure_checks": {
+    "first_layer_forcing_only": true,
+    "frame_block_forcing_max_error": 0.0,
+    "frame_end_steps_one_indexed": [
+      20,
+      40,
+      60,
+      80,
+      100,
+      120
+    ],
+    "maximum_forbidden_boundary_coupling": 0.0,
+    "maximum_off_diagonal_flux_coupling": 0.0
+  },
+  "verdict": "No blocking missing gradient term found in reviewed population encoder/readout implementation. Numerical checks corroborate the independent chain-rule derivation; they do not prove uniform continuum convergence or global nonlinear stability."
+}
