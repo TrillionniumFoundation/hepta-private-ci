@@ -26,10 +26,7 @@ impl WorkspaceBinding {
         let path = path.into();
         validate_absolute_normalized(&path, "workspace root")?;
         let canonical = path.canonicalize()?;
-        let same_spelling = canonical == path;
-        #[cfg(windows)]
-        let same_spelling = same_spelling || windows_canonical_prefix_only(&path, &canonical);
-        if !same_spelling {
+        if !same_physical_path_spelling(&path, &canonical) {
             return Err(FleetRegistryError::Invalid(format!(
                 "workspace root must be canonical and must not traverse a symlink: {}",
                 path.display()
@@ -206,6 +203,13 @@ fn validate_absolute_normalized(path: &Path, label: &str) -> Result<(), FleetReg
         )));
     }
     Ok(())
+}
+
+pub(crate) fn same_physical_path_spelling(requested: &Path, canonical: &Path) -> bool {
+    let same_spelling = requested == canonical;
+    #[cfg(windows)]
+    let same_spelling = same_spelling || windows_canonical_prefix_only(requested, canonical);
+    same_spelling
 }
 
 #[cfg(windows)]
