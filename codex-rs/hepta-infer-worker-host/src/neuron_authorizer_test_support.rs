@@ -272,3 +272,305 @@ impl ModelFixture {
         }
     }
 }
+pub(super) struct IssuerFixture {
+    pub root: tempfile::TempDir,
+    pub config: NeuronFinalUseAuthorizerConfigV1,
+    pub clock: Arc<dyn AuthorityClock>,
+    pub frontier: Arc<dyn AuthorityFrontierStore<FinalUseFrontier>>,
+    signing: SigningKey,
+    peer: tokio::process::Child,
+    backend: PathBuf,
+}
+impl IssuerFixture {
+    pub async fn new() -> Result<Self> {
+        let root = tempfile::tempdir().unwrap();
+        std::fs::set_permissions(root.path(), std::fs::Permissions::from_mode(0o700)).unwrap();
+        let signing = SigningKey::from_bytes(&[91; 32]);
+        let revocations = FinalUseRevocations {
+            authority_epoch: 1,
+            revision: 1,
+            revoked_grant_ids: BTreeSet::new(),
+        };
+        let frontier = Arc::new(
+            FileAuthorityFrontierStoreV1::create(
+                private_dir(root.path(), "frontier"),
+                "fixture-neuron-issuer".to_owned(),
+                FinalUseFrontier::for_initial_head(&revocations).unwrap(),
+            )
+            .unwrap(),
+        );
+        let clock_floor = Arc::new(
+            FileAuthorityFrontierStoreV1::create(
+                private_dir(root.path(), "clock"),
+                "fixture-neuron-clock".to_owned(),
+                0_u64,
+            )
+            .unwrap(),
+        );
+        let clock = Arc::new(
+            HostAnchoredAuthorityClockV1::from_host(
+                "fixture-neuron-clock".to_owned(),
+                HostAuthorityClockPolicyV1 {
+                    maximum_anchor_age: Duration::from_secs(120),
+                    maximum_wall_clock_skew: Duration::from_secs(30),
+                },
+                clock_floor,
+            )
+            .unwrap(),
+        );
+        let executable = if codex_utils_cargo_bin::runfiles_available() {
+            codex_utils_cargo_bin::find_resource!("test_final_use_issuer")?
+        } else {
+            codex_utils_cargo_bin::cargo_bin("test_final_use_issuer")?
+        };
+        let frontend = root.path().join("issuer.sock");
+        let backend = root.path().join("signer.sock");
+        let mut peer = tokio::process::Command::new(&executable)
+            .arg("--proxy")
+            .arg(&frontend)
+            .arg(&backend)
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::inherit())
+            .kill_on_drop(true)
+            .spawn()?;
+        let mut ready = [0_u8; 6];
+        timeout(
+            Duration::from_secs(10),
+            peer.stdout
+                .as_mut()
+                .ok_or("missing peer stdout")?
+                .read_exact(&mut ready),
+        )
+        .await??;
+        assert_eq!(&ready, b"ready\n");
+        let pid = peer.id().ok_or("peer exited before identity capture")?;
+        let before = Instant::now();
+        let actual = capture_issuer_process_identity(pid)?;
+        println!(
+            "C3_PEER_IDENTITY {}",
+            serde_json::json!({
+            "pid":pid,"executable_bytes":std::fs::metadata(&executable)?.len(),
+            "executable_sha256":actual.executable_sha256,"capture_micros":before.elapsed().as_micros(),
+            "source":"actual separate small test peer; signing remains controlled in parent fixture"})
+        );
+        let config = NeuronFinalUseAuthorizerConfigV1 {
+            schema_version: 1,
+            issuer_socket: frontend,
+            issuer_uid: rustix::process::geteuid().as_raw(),
+            issuer_timeout_ms: 10_000,
+            issuer_process_identity: IssuerProcessIdentityConfig {
+                executable_sha256: actual.executable_sha256,
+                cgroup_sha256: actual.cgroup_sha256,
+                boot_id_sha256: actual.boot_id_sha256,
+            },
+            authority_state_dir: root.path().join("authority"),
+            signer_id: "fixture-neuron-issuer".to_owned(),
+            issuer_keys: vec![NeuronFinalUseIssuerKeyV1 {
+                key_id: "fixture-key".to_owned(),
+                verifying_key: signing.verifying_key().to_bytes(),
+                not_before_authority_epoch: 1,
+                not_after_authority_epoch: 2,
+            }],
+            revocations,
+        };
+        Ok(Self {
+            root,
+            config,
+            clock,
+            frontier,
+            signing,
+            peer,
+            backend,
+        })
+    }
+    pub fn client(&self) -> UnixNeuronFinalUseAuthorizerV1 {
+        let path = self.root.path().join("client.json");
+        std::fs::write(&path, serde_json::to_vec(&self.config).unwrap()).unwrap();
+        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o600)).unwrap();
+        UnixNeuronFinalUseAuthorizerV1::open(&path, self.clock.clone(), self.frontier.clone())
+            .unwrap()
+    }
+    pub async fn request(
+        &self,
+        client: &UnixNeuronFinalUseAuthorizerV1,
+        plan: &NeuronMicrobatchPlanV1,
+    ) -> Result<SignedFinalUseGrant> {
+        let start = Instant::now();
+        let result = client.request_grant(plan).await;
+        println!(
+            "C3_REQUEST_COST {}",
+            serde_json::json!({
+            "elapsed_micros":start.elapsed().as_micros(),"timeout_ms":self.config.issuer_timeout_ms,
+            "scope":"complete request_grant including pre/post process pin and revocation synchronization",
+            "result":result.as_ref().map(|_|"proposal".to_owned()).unwrap_or_else(std::string::ToString::to_string)})
+        );
+        result
+    }
+    pub async fn finish(mut self) -> Result<()> {
+        drop(self.peer.stdin.take());
+        if !timeout(Duration::from_secs(10), self.peer.wait())
+            .await??
+            .success()
+        {
+            return Err("test peer failed its controlled shutdown".into());
+        }
+        Ok(())
+    }
+    pub fn serve(
+        &self,
+        plan: &NeuronMicrobatchPlanV1,
+        replies: Vec<Reply>,
+    ) -> (tokio::task::JoinHandle<Result<()>>, Arc<AtomicUsize>) {
+        let listener = UnixListener::bind(&self.backend).unwrap();
+        std::fs::set_permissions(&self.backend, std::fs::Permissions::from_mode(0o660)).unwrap();
+        let expected = plan.final_use_binding();
+        let signer = self.signing.clone();
+        let calls = Arc::new(AtomicUsize::new(0));
+        let observed = calls.clone();
+        let task = tokio::spawn(async move {
+            for reply in replies {
+                let (mut stream, _) = listener.accept().await?;
+                let mut length = [0_u8; 4];
+                if matches!(reply, Reply::DisconnectBeforeRequest) {
+                    assert!(stream.read_exact(&mut length).await.is_err());
+                    continue;
+                }
+                stream.read_exact(&mut length).await?;
+                let len = usize::try_from(u32::from_be_bytes(length))?;
+                assert!(len > 0 && len <= MAX_REQUEST_BYTES);
+                let mut bytes = vec![0; len];
+                stream.read_exact(&mut bytes).await?;
+                let request: IssuerRequest = serde_json::from_slice(&bytes)?;
+                assert_eq!(request.schema_version, AUTHORITY_PORT_SCHEMA_VERSION);
+                assert_eq!(request.operation, "neuron.microbatch.worker.v1");
+                assert_eq!(request.binding, expected);
+                observed.fetch_add(1, Ordering::SeqCst);
+                if matches!(reply, Reply::NoReply) {
+                    let mut extra = [0_u8; 1];
+                    assert_eq!(
+                        stream.read(&mut extra).await?,
+                        0,
+                        "caller closes the unanswered exchange"
+                    );
+                    assert!(
+                        timeout(Duration::from_millis(100), listener.accept())
+                            .await
+                            .is_err(),
+                        "no second connection or fallback after the timed-out exchange"
+                    );
+                    continue;
+                }
+                if matches!(reply, Reply::Oversized) {
+                    stream
+                        .write_all(&u32::try_from(MAX_RESPONSE_BYTES + 1)?.to_be_bytes())
+                        .await?;
+                    stream.flush().await?;
+                    continue;
+                }
+                let bytes = if matches!(reply, Reply::Malformed) {
+                    b"{".to_vec()
+                } else {
+                    serde_json::to_vec(&response(&signer, request.binding, reply)?)?
+                };
+                stream
+                    .write_all(&u32::try_from(bytes.len())?.to_be_bytes())
+                    .await?;
+                stream.write_all(&bytes).await?;
+                stream.flush().await?;
+            }
+            Ok(())
+        });
+        (task, calls)
+    }
+}
+fn private_dir(root: &Path, name: &str) -> File {
+    let path = root.join(name);
+    std::fs::create_dir(&path).unwrap();
+    std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o700)).unwrap();
+    File::open(path).unwrap()
+}
+
+#[derive(Clone, Copy)]
+pub(super) enum Reply {
+    Grant,
+    WrongBinding(u8),
+    Revoked,
+    Expired,
+    Forged,
+    Denied,
+    Stale,
+    WrongSchema,
+    Ambiguous,
+    Oversized,
+    Malformed,
+    NoReply,
+    DisconnectBeforeRequest,
+}
+fn response(
+    signer: &SigningKey,
+    mut binding: FinalUseBinding,
+    reply: Reply,
+) -> Result<IssuerResponse> {
+    let now = unix_ms();
+    let mut head = FinalUseRevocations {
+        authority_epoch: 1,
+        revision: 1,
+        revoked_grant_ids: BTreeSet::new(),
+    };
+    if matches!(reply, Reply::Revoked | Reply::Denied) {
+        head.revision = 2;
+        head.revoked_grant_ids
+            .insert("fixture-neuron-grant".to_owned());
+    }
+    if matches!(reply, Reply::Denied) {
+        return Ok(IssuerResponse {
+            schema_version: 1,
+            revocations: head,
+            grant: None,
+            denial_reason: Some("fixture policy denied".to_owned()),
+        });
+    }
+    if let Reply::WrongBinding(field) = reply {
+        match field {
+            0 => binding.subject_id = "other-subject".to_owned(),
+            1 => binding.destination_id = "runtime.codex.turn_start".to_owned(),
+            2 => binding.request_sha256 = [1; 32],
+            3 => binding.scope_sha256 = [2; 32],
+            4 => binding.payload_sha256 = [3; 32],
+            _ => unreachable!(),
+        }
+    }
+    let expired = matches!(reply, Reply::Expired);
+    let grant = FinalUseGrant {
+        schema_version: 1,
+        signer_id: "fixture-neuron-issuer".to_owned(),
+        authority_epoch: 1,
+        grant_id: "fixture-neuron-grant".to_owned(),
+        nonce: [94; 32],
+        binding,
+        not_before_unix_ms: now.saturating_sub(3_000),
+        expires_at_unix_ms: if expired {
+            now.saturating_sub(2_000)
+        } else {
+            now + 30_000
+        },
+    };
+    let forged = SigningKey::from_bytes(&[92; 32]);
+    let key = if matches!(reply, Reply::Forged) {
+        &forged
+    } else {
+        signer
+    };
+    let signature = key.sign(&grant.signing_bytes()?).to_bytes().to_vec();
+    Ok(IssuerResponse {
+        schema_version: if matches!(reply, Reply::WrongSchema) {
+            2
+        } else {
+            1
+        },
+        revocations: head,
+        grant: Some(SignedFinalUseGrant { grant, signature }),
+        denial_reason: matches!(reply, Reply::Ambiguous).then(|| "ambiguous outcome".to_owned()),
+    })
+}
