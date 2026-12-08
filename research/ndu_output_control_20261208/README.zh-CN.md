@@ -98,3 +98,21 @@ reference 实际完成六组有理分布、360 组尾项/primitive 和共享样�
 及其原始脚本/receipt 保留 40 个 dt=0 恒等、40 个 dt=.5 原生一致性检查，
 并保留完整状态不连续和 reset 不满足时间组合的反例。该证据支持有限
 动作核接口；没有把小步插值或一项局部梯度对照当作连续时间模型资格。
+
+## 真实生成器 harmonic 资格候选与下一层数学边界
+
+[封存候选与复现命令](../../experiments/multimodal_output_portfolio/harmonic_root_qualification_20261208/README.md)
+将完整 encoder、sampled core、四输出头的 reciprocal 梯度 D 接到独立 K=12
+归一化。完整 63×17 文本 law、真实媒体编码及 mixed-law score/transport
+分别审查；源码、四祖先、新 Colab 与备用 ai395 环境均已锁定。
+本段发布时，五部分 Colab 科学资格已授权执行，完成状态由独立原始结果另记；
+不能把封存/准入等同于实际资格通过。该候选不含 optimizer，不调用 learned
+critic 或 actor，也不宣称两步一般递归控制或模型质量已经改善。
+
+[严格正值 helper v2](clock_bridge/HARMONIC_BOUNDARY_V2.md) 保留 v1 全部证据，
+仅修复 harmonic 返回域并完成九项独立边界检查；它没有重跑或替换 v1 的时钟实验。
+[core score 常数 baseline](HARMONIC_CORE_SCORE_BASELINE.md) 给出分量 covariance
+界和完整梯度方差反而上升的精确反例，当前封存 D 仍为 baseline=0。
+[critic value 与梯度](HARMONIC_CRITIC_VALUE_AND_GRADIENT.md) 给出 C1 充分条件、
+value 校准不能推出 encoder 梯度准确的反例，以及纯 survivor LR 二阶矩可能
+发散的解析边界。三类结论均有自己的适用范围，不能互相代替。

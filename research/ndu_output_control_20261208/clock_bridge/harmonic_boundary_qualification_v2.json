@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.research.positive-harmonic-boundary-qualification.v2",
+  "status": "passed",
+  "candidate_profile": "hepta.research.shared-core-duration-scaled-tensors.v2",
+  "previous_wrapper_sha256": "c0c76c5939af5f8b55fc8aad4caaaca8cc1fedfbb4e788306ec0a76a87b29d50",
+  "candidate_wrapper_sha256": "02847f0391a47bfb302149d1f9798055a5aff30317786b0c1bcb11c3c4f6d12e",
+  "validator_sha256": "bfc977a7129c25719af35c23e696e3c82ad28025e6a50bc2bd1c7524f8289120",
+  "cases": [
+    {
+      "case": "zero_mass_zero_value",
+      "status": "accepted",
+      "value": 1.25
+    },
+    {
+      "case": "negative_probability",
+      "status": "rejected",
+      "exception": "ValueError",
+      "message": "normalized law, strictly positive support, and registered coefficients required"
+    },
+    {
+      "case": "mass_not_normalized",
+      "status": "rejected",
+      "exception": "ValueError",
+      "message": "normalized law, strictly positive support, and registered coefficients required"
+    },
+    {
+      "case": "zero_value_on_positive_support",
+      "status": "rejected",
+      "exception": "ValueError",
+      "message": "normalized law, strictly positive support, and registered coefficients required"
+    },
+    {
+      "case": "negative_recursive_output",
+      "status": "rejected",
+      "exception": "ValueError",
+      "message": "recursive harmonic output must remain finite and strictly positive"
+    },
+    {
+      "case": "zero_recursive_output",
+      "status": "rejected",
+      "exception": "ValueError",
+      "message": "recursive harmonic output must remain finite and strictly positive"
+    },
+    {
+      "case": "beta_zero_positive_instant",
+      "status": "accepted",
+      "value": 0.75
+    },
+    {
+      "case": "beta_zero_nonpositive_instant",
+      "status": "rejected",
+      "exception": "ValueError",
+      "message": "recursive harmonic output must remain finite and strictly positive"
+    },
+    {
+      "case": "nonfinite_recursive_output",
+      "status": "rejected",
+      "exception": "ValueError",
+      "message": "recursive harmonic output must remain finite and strictly positive"
+    }
+  ],
+  "clock_ast_unchanged_except_profile_and_harmonic_helper": true,
+  "clock_parity_qualification_rerun": false,
+  "model_instantiations": 0,
+  "optimizer_steps": 0,
+  "TEST_used": false,
+  "scope": "positive harmonic support/output contract only; prior v1 evidence remains immutable"
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.research.sampled-control-bridge-helper-revision.v2.manifest",
+  "profile": "hepta.research.shared-core-duration-scaled-tensors.v2",
+  "previous_manifest_sha256": "95fa0bcf164779609f0ef8ede9ef668fa3c46d43edb23a1a3c8b01036d0c9107",
+  "previous_all_four_artifacts_unchanged": true,
+  "artifacts": [
+    {
+      "path": "sampled_control_bridge_v2.py",
+      "sha256": "02847f0391a47bfb302149d1f9798055a5aff30317786b0c1bcb11c3c4f6d12e",
+      "bytes": 11283
+    },
+    {
+      "path": "validate_harmonic_boundary_v2.py",
+      "sha256": "bfc977a7129c25719af35c23e696e3c82ad28025e6a50bc2bd1c7524f8289120",
+      "bytes": 3655
+    },
+    {
+      "path": "harmonic_boundary_qualification_v2.json",
+      "sha256": "95dc0262c7c9b066c1e4a87c0ed7d8c9a8325d71125e6321031449beb77d5fc6",
+      "bytes": 2424
+    },
+    {
+      "path": "HARMONIC_BOUNDARY_V2.md",
+      "sha256": "200c8fcfa18ab39ddba1edd1aa5dfbe696ffadab8c0b08343f7cce48dbf504a8",
+      "bytes": 1903
+    }
+  ],
+  "clock_ast_unchanged_except_profile_and_harmonic_helper": true,
+  "actual_boundary_cases": 9,
+  "clock_qualification_rerun": false,
+  "model_instantiations": 0,
+  "optimizer_steps": 0,
+  "TEST_used": false,
+  "execution": {
+    "host": "ai395",
+    "executable": "/home/qq/.venvs/rocm10/bin/python",
+    "argv": [
+      "/home/qq/HeptaRuntimeTasks/ndu-output-control-20261208-88bf4ebef313/candidates/control_bridge_v1/validate_harmonic_boundary_v2.py",
+      "--source-root",
+      "/home/qq/HeptaRuntimeTasks/ndu-output-control-20261208-88bf4ebef313/experiments/multimodal_output_portfolio/temporal_fitting_20261208/source",
+      "--previous-wrapper-root",
+      "/home/qq/HeptaRuntimeTasks/ndu-output-control-20261208-88bf4ebef313/candidates/control_bridge_v1",
+      "--output",
+      "/home/qq/HeptaRuntimeTasks/ndu-output-control-20261208-88bf4ebef313/candidates/control_bridge_v1/harmonic_boundary_qualification_v2.json"
+    ],
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "nice": 10,
+    "timeout_seconds": 600,
+    "idempotency_key": "ndu-control-bridge-88bf4ebef313-harmonic-boundary-v2",
+    "job_id": "1a255f818b4-e37d-1c8e2",
+    "state": "succeeded",
+    "exit_code": 0,
+    "request_digest": "8f5ad2c488e3c026409c1224e9fcaf3ab4e5016fd2927aa09db8124bc5399606"
+  },
+  "scope": "Only strict positive harmonic input/output admission; no temporal candidate or clock architecture experiment changed."
+}
