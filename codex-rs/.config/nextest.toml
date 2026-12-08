@@ -173,3 +173,10 @@ retries = 0
 filter = 'package(=codex-hepta-agentd) & test(=cognitive_current_cut_host::tests::tool_state_native_tests::chain::actual_tool_state_updates_publishes_cold_restores_and_refuses_withdrawal)'
 slow-timeout = { period = "30s", terminate-after = 6 }
 retries = 0
+
+# One explicit new ordinary Tool profile; production source/role/worker limits
+# remain 90/60/25 seconds. This bounds the complete multi-owner fixture only.
+[[profile.default.overrides]]
+filter = 'package(=codex-hepta-agentd) & test(=research_learning_namespace::tool_entry::tests::ordinary_tool_entry_updates_publishes_reopens_full_originals_and_refuses_replay)'
+slow-timeout = { period = "30s", terminate-after = 6 }
+retries = 0

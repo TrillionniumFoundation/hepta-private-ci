@@ -65,7 +65,7 @@ impl ReadoutSourceSessionLiveV2<'_, '_, '_, '_> {
             let cut=provenance.freeze.current_source_cut_v1(writer,provenance.owner.clock.now_unix_ms()?)?;
             let current=|| -> Result<u64> {
                 provenance.owner.learning.require_current_owner_roots()?;
-                let fresh=self.entry.current_unix_milliseconds()?.0;
+                let fresh=self.entry.final_current_unix_milliseconds()?.0;
                 cut.recheck_current_time(fresh)?;session.recheck_issued_time(writer,fresh)?;Ok(fresh)
             };
             Ok(consume(&ReadoutNumericalSourceEntryV1::new(&current)))

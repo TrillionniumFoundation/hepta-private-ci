@@ -11,6 +11,8 @@ use codex_hepta_memory::with_shared_replay_sources_v1;
 pub(crate) struct HostCurrentReplaySourceEntryV1<'a> {
     replay: &'a SharedReplayConsumerEntryV1,
     current: &'a dyn Fn() -> Result<u64>,
+    immutable_time: &'a dyn Fn(u64) -> Result<()>,
+    fresh_time: &'a dyn Fn() -> Result<u64>,
 }
 
 impl HostCurrentReplaySourceEntryV1<'_> {
@@ -28,6 +30,25 @@ impl HostCurrentReplaySourceEntryV1<'_> {
         let now = (self.current)()?;
         self.replay.check_current()?;
         Ok(codex_hepta_intelligence_eval::UnixMillisecondsV1(now))
+    }
+    /// No disk reads or owner reentry: only already authenticated windows and
+    /// the original synchronous Replay deadline. Current checks stay separate.
+    pub(crate) fn recheck_immutable_time(&self, now: u64) -> Result<()> {
+        (self.immutable_time)(now)?;
+        self.replay.check_current()?;
+        let seconds = i64::try_from(now / 1000).map_err(|_| E::Invalid("protected Memory time overflow"))?;
+        for source in self.replay.sources() { source.usage().revalidate_time_window(seconds)?; }
+        Ok(())
+    }
+    /// Complete actual cut/Registry/Replay checks before the final sample from
+    /// this same owner's protected clock. Only immutable time/deadline checks
+    /// follow it; this does not claim irrevocable authority during computation.
+    pub(crate) fn final_current_unix_milliseconds(&self) -> Result<codex_hepta_intelligence_eval::UnixMillisecondsV1> {
+        let earlier=self.current_unix_milliseconds()?.0;
+        let fresh=(self.fresh_time)()?;
+        if fresh<earlier {return Err(E::Invalid("protected Memory clock regressed"));}
+        self.recheck_immutable_time(fresh)?;
+        Ok(codex_hepta_intelligence_eval::UnixMillisecondsV1(fresh))
     }
 }
 
@@ -69,9 +90,13 @@ impl HostCurrentCutMemoryV1 {
                 self.require_current_frontier(&mut current.borrow_mut())?;
                 self.authority.current_unix_milliseconds()
             };
+            let immutable_time = |now| self.authority.recheck_immutable_time(now);
+            let fresh_time = || self.authority.fresh_immutable_time();
             let entry = HostCurrentReplaySourceEntryV1 {
                 replay,
                 current: &check,
+                immutable_time: &immutable_time,
+                fresh_time: &fresh_time,
             };
             entry.check_current()?;
             let outcome = consume(&entry);

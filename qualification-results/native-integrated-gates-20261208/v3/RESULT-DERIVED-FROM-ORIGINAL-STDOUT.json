@@ -1,0 +1,119 @@
+{
+  "cli": null,
+  "core": {
+    "executed_tests": null,
+    "logs": {
+      "TEST.stderr": {
+        "bytes": 154865,
+        "sha256": "6dc7b239aa0829d7aec8a831953fe6dc2ca1c2f88e535f30f4e47c5566c4407d"
+      },
+      "TEST.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "required_tests": {
+      "actual_source_revocation_after_scalar_return_keeps_original_value": false,
+      "capture_hashes_retained_fd_after_declared_path_replacement": false,
+      "complete_descriptive_originals_keep_bytes_and_reject_missing_or_rehashed_failed_grant": false,
+      "complete_historical_prior_pin_matches_original_manifest_but_v1_cannot_claim_v2_lineage": false,
+      "final_replay_window_after_artifact_io_refuses_zero_scalar_calls": false,
+      "final_source_session_window_after_artifact_io_refuses_zero_scalar_calls": false,
+      "fixed_program_plan_binds_complete_feature_basis_request_and_private_implementation": false,
+      "ordinary_tool_root_publication_cold_reopens_complete_original_and_retains_ack": false,
+      "rehashed_signature_link_and_duplicate_json_cannot_change_original_session": false,
+      "retained_fd_recheck_rejects_in_place_change_without_rehashing": false
+    },
+    "returncode": 101,
+    "summaries": [],
+    "wall_ns": 602250907412
+  },
+  "intent": {
+    "adoption": "NO_ADOPTION",
+    "argv": [
+      "/home/qian-qi/.cargo/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "-p",
+      "codex-hepta-memory",
+      "-p",
+      "codex-hepta-learning-ledger",
+      "-p",
+      "codex-hepta-intelligence-eval",
+      "--test-threads",
+      "2",
+      "--retries",
+      "0",
+      "--success-output",
+      "immediate"
+    ],
+    "automatic_retries": 0,
+    "base_source": "ea3f67e6097038d80715ee29b1d7c7343e0ad7af",
+    "complete_source_preflight_and_patch_ns": 8051341119,
+    "conditional_cli_argv": [
+      "/home/qian-qi/.cargo/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--bin",
+      "hepta-learning-research",
+      "--test-threads",
+      "1",
+      "--retries",
+      "0",
+      "--success-output",
+      "immediate"
+    ],
+    "deployed_profile": "same native 10849-file profile with exact two-field lease-wrapper correction",
+    "external_python_changes_excluded_from_this_crate_gate": [
+      "experiments/stateful_tool_loop_v2/public_process.py",
+      "experiments/stateful_tool_loop_v2/stage_planner.py",
+      "experiments/stateful_tool_loop_v2/stage_planner_child.py",
+      "experiments/stateful_tool_loop_v2/stage_planner_identity.py",
+      "experiments/stateful_tool_loop_v2/test_stage_planner.py",
+      "experiments/stateful_tool_loop_v2/test_stage_planner_child.py"
+    ],
+    "independent_science_n": 0,
+    "old_source_and_original_failure_evidence_untouched": true,
+    "previous_compile_failure": {
+      "job": "1a2565df187-e37d-1cf43",
+      "original_retained": true,
+      "returncode": 101,
+      "test_execution_started": false,
+      "wall_ns": 700902415317
+    },
+    "prior_preflight_failure": {
+      "compiled": false,
+      "job": "1a2565acf12-e37d-1cef8",
+      "reason": "inherited native source profile has no experiments directory; original retained",
+      "tests": 0
+    },
+    "production_ttl_or_budget_changed": false,
+    "required_core_tests": [
+      "capture_hashes_retained_fd_after_declared_path_replacement",
+      "retained_fd_recheck_rejects_in_place_change_without_rehashing",
+      "complete_descriptive_originals_keep_bytes_and_reject_missing_or_rehashed_failed_grant",
+      "rehashed_signature_link_and_duplicate_json_cannot_change_original_session",
+      "ordinary_tool_root_publication_cold_reopens_complete_original_and_retains_ack",
+      "complete_historical_prior_pin_matches_original_manifest_but_v1_cannot_claim_v2_lineage",
+      "final_source_session_window_after_artifact_io_refuses_zero_scalar_calls",
+      "final_replay_window_after_artifact_io_refuses_zero_scalar_calls",
+      "actual_source_revocation_after_scalar_return_keeps_original_value",
+      "fixed_program_plan_binds_complete_feature_basis_request_and_private_implementation"
+    ],
+    "same_warmed_source_path_after_terminal_failure": true,
+    "schema": "hepta.integrated-native-preflight-gate.v3",
+    "source_commit": "addfa33159d05181c85e76046c3f74523aa1c699",
+    "source_files": 10849,
+    "source_sync_sha256": "75a42b5ede1509a832df9a868642f7cac3b5ff16a674abffe923c446f0e4ca28",
+    "source_tree": "9fa42a69a849a1b66c42b5914ba6f1b6a39ae51d",
+    "test_phase": "new frozen source before fix/fmt; normal and Tool opt-in runs remain separate",
+    "unit_fixture_compute": "retained in complete original logs; not counted as real tasks"
+  },
+  "old_source_unchanged": true,
+  "postfix_complete": false,
+  "result": "FAILED_OR_MISSING_COVERAGE",
+  "source_unchanged": true,
+  "tests_after_fix_or_fmt": 0
+}

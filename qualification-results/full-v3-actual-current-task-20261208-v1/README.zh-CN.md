@@ -1,0 +1,13 @@
+# 完整原Tool记忆参与一个实际新任务
+
+固定source35a10925，ROG原job1a2566b6c3a-e37d-1d02d已succeeded0、output_complete/durable。一个新SQLite world从17达到34：实际read→stage→read→commit→read，每次返回后以一个新冷Python进程读取完整旧22,405B artifact和已经收到的任务前缀。最后一次真实read确认目标与clean stage，消费者才STOP。两种CAS计数均实际使用，ACK自身不当作目标标签。
+
+完整旧artifact SHA9a2429551c286d96555b804bd6059b994591e591f3e28d7ea15f1f3cd639a773不变，14历史来源/2窗口和原10文件生产者身份全部保留。新13文件消费者是独立注册profile；固定公开工具语义没有新随机目标族。actual owner journal逐请求/响应/公开body绑定；原私有SQLite只在远端。
+
+原公开archive238,108B/114成员，SHAfdcfebe3d9a41bcee90fd955b6dec4edbcdf4354eb0e1d3316674288e00c8f64；INDEX同时记录私有数据库身份但不带其bytes。根独立审查113份公开原文件857,415B逐SHA、5个新source/request、5个实际coldchild完整stdin/stdout/stderr、返回关联、CAS与最终read全部PASS。该审查只有读取/JSON/哈希，0重执行；14.351525ms wall。
+
+原owner子树完整wall0.457303053s，OS已回收子树CPU0.378436s。进程内部run wall0.402590034995s及CPU0.368322334s为不同包含范围，不能与前两项相加。已知owner派生算术80、5个consumer合计440；不声称是完整CPU操作或FLOPs。wrapper到返回0.464725010s，到归档0.527796261s。所有实际原件均在完整包，不用结果摘要替代。
+
+明确范围：新工具调用5、coldchildren5、retry0、新fit0、encoder forward0、新GoalError标签0、独立科学N0、native_authority=false、NO_ADOPTION、qualified_risk=null。这闭合了外部工程owner下完整v3记忆参与新任务及fresh-read停止，尚不闭合原生效力/正式采用、保持、系统净收益或RSI。
+
+独立审查最初曾把previous_decision hash误按保存文件的尾换行计算而拒绝；核对原owner_worker既有合同后，改为其原canonical JSON无尾换行摘要，并同时保留已索引的文件全字节。未修改任何原实验结果，也未重跑工具或消费者。

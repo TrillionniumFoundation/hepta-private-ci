@@ -13,6 +13,9 @@ use std::os::fd::AsRawFd;
 mod wire;
 #[path="research_readout_manifest.rs"]
 mod manifest;
+#[path="research_readout_ancestry_wire.rs"]
+mod ancestry_wire;
+pub(crate) use ancestry_wire::{encode_readout_manifest_chain_v1,decode_readout_manifest_chain_v1};
 #[path="research_readout_publication.rs"]
 mod publication;
 pub(crate) use publication::ResearchReadoutPublicationV1;
@@ -29,6 +32,14 @@ mod profile;
 #[path="research_tool_state_root_publication.rs"]
 mod tool_root_publication;
 pub(crate) use tool_root_publication::ResearchToolStatePublicationV1;
+#[path="research_tool_state_current.rs"]
+mod tool_current;
+#[path="research_tool_state_cold.rs"]
+mod tool_cold;
+pub(crate) use tool_cold::ResearchToolStateHistoryV1;
+#[path="research_tool_state_publication.rs"]
+mod tool_publication;
+pub(crate) use tool_publication::{ResearchToolStateDerivedPublicationV1,publish_derived_tool_state_v1};
 const DIRECTORY:&str="fresh-readout-artifact-owner";
 const FLOOR:&str="hepta.research-readout-artifact-floor.v1";
 
@@ -169,3 +180,6 @@ mod tests;
 #[cfg(test)]
 #[path="research_tool_state_artifact_tests.rs"]
 mod tool_tests;
+#[cfg(test)]
+#[path="research_tool_state_final_gate_tests.rs"]
+mod tool_final_gate_tests;

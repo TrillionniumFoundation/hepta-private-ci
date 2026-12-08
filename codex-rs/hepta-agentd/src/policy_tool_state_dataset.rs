@@ -14,6 +14,10 @@ use serde_json::{Value, json};
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};
 
+#[path="policy_tool_artifact_owner.rs"]
+mod artifact_owner;
+pub(crate) use artifact_owner::PolicyToolArtifactOwnerV1;
+
 const MAX_BYTES: usize = 6 * 1024 * 1024;
 
 /// Private construction keeps the actual original owner checks in this bounded
@@ -25,6 +29,8 @@ pub(crate) struct PolicyToolStateDatasetEntryV1<'a> {
     parameter_scope: &'a str,
     prior_lineage: Option<&'a ToolArtifactLineageV1>,
     current: &'a dyn Fn() -> Result<()>,
+    memory_current: &'a dyn Fn() -> Result<u64>,
+    immutable_time: &'a dyn Fn(u64) -> Result<()>,
 }
 impl PolicyToolStateDatasetEntryV1<'_> {
     /// Only complete public bodies and public window descriptors; no owner
@@ -33,6 +39,8 @@ impl PolicyToolStateDatasetEntryV1<'_> {
     /// Owner-only proposal for a later independent freeze, not signed evidence.
     pub(crate) fn signing_payload(&self) -> &[u8] { &self.owner_proposal }
     pub(crate) fn check_current(&self) -> Result<()> { (self.current)() }
+    pub(crate) fn current_memory_unix_ms(&self) -> Result<u64> { (self.memory_current)() }
+    pub(crate) fn recheck_immutable_time(&self, now: u64) -> Result<()> { (self.immutable_time)(now) }
     pub(crate) fn prior_payload(&self) -> &[u8] { self.prior_payload }
     pub(crate) fn parameter_scope(&self) -> &str { self.parameter_scope }
     pub(crate) fn require_artifact_lineage(&self) -> Result<()> {
@@ -111,14 +119,14 @@ pub(crate) fn with_policy_tool_state_dataset_v1<T>(
 /// releasing it before a separately authorized publication can mutate it.
 pub(crate) fn with_policy_tool_state_lineage_dataset_v1<T>(
     source: &CurrentArtifactReplayEntryV1<'_>, lineage: &ToolArtifactLineageV1,
-    owner: &RefCell<LearningArtifactOwnerService>, parameter_scope: &str,
+    owner: PolicyToolArtifactOwnerV1<'_,'_>, parameter_scope: &str,
     windows: &[&PolicyToolStageReadEvidenceV2], consume: impl FnOnce(&PolicyToolStateDatasetEntryV1<'_>) -> T,
 ) -> Result<PolicyToolStateDatasetOutcomeV1<T>> {
     with_dataset(source, parameter_scope, windows, Some((lineage, owner)), consume)
 }
 
 fn with_dataset<T>(source: &CurrentArtifactReplayEntryV1<'_>, parameter_scope: &str,
-    windows: &[&PolicyToolStageReadEvidenceV2], lineage: Option<(&ToolArtifactLineageV1, &RefCell<LearningArtifactOwnerService>)>,
+    windows: &[&PolicyToolStageReadEvidenceV2], lineage: Option<(&ToolArtifactLineageV1, PolicyToolArtifactOwnerV1<'_,'_>)>,
     consume: impl FnOnce(&PolicyToolStateDatasetEntryV1<'_>) -> T,
 ) -> Result<PolicyToolStateDatasetOutcomeV1<T>> {
     let started = std::time::Instant::now();
@@ -126,8 +134,7 @@ fn with_dataset<T>(source: &CurrentArtifactReplayEntryV1<'_>, parameter_scope: &
         match lineage {
             Some((bound, owner)) => {
                 if bound.parameter_scope() != parameter_scope { return Err("actual Tool ancestry scope differs".into()); }
-                let owner = owner.try_borrow().map_err(|_| "actual Artifact owner already borrowed; no cached lineage fallback")?;
-                bound.check_current(source, &owner)
+                owner.check_current(source,bound)
             }
             None => source.check_current().map_err(Into::into),
         }
@@ -181,8 +188,15 @@ fn with_dataset<T>(source: &CurrentArtifactReplayEntryV1<'_>, parameter_scope: &
     current()?;
     Ok((public_inputs, owner_proposal))
     })().map_err(|source| PolicyToolStateDatasetAdmissionErrorV1 { elapsed_nanos:started.elapsed().as_nanos(), source })?;
+    let memory_current = || source.current_memory_unix_ms().map_err(Into::into);
+    let immutable_time = |now| -> Result<()> {
+        source.recheck_memory_time(now)?;
+        if let Some((bound, _)) = lineage { bound.recheck_observed_time(now / 1000)?; }
+        Ok(())
+    };
     let entry = PolicyToolStateDatasetEntryV1 { public_inputs, owner_proposal,
-        prior_payload:source.payload(), parameter_scope, prior_lineage:lineage.map(|(bound, _)| bound), current: &current };
+        prior_payload:source.payload(), parameter_scope, prior_lineage:lineage.map(|(bound, _)| bound), current: &current,
+        memory_current:&memory_current, immutable_time:&immutable_time };
     let source_admission_nanos = started.elapsed().as_nanos();
     let proposal_digest = Digest32::of_bytes(entry.signing_payload());
     let consuming = std::time::Instant::now();

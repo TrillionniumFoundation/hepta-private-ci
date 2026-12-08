@@ -55,6 +55,34 @@ fn original_commitment_and_complete_parent_cannot_be_replaced_by_valid_output_or
 }
 
 #[test]
+fn complete_historical_prior_pin_matches_original_manifest_but_v1_cannot_claim_v2_lineage() -> Result<()> {
+    use crate::policy_tool_artifact_lineage::{ToolArtifactLineageV1,decode_tool_manifest,projection};
+    let f=Fixture::new()?;let decoded=f.decode(PROOF,ORIGINAL_SHA.parse()?)?;
+    let pin=decoded.prior_spec()?;
+    let bytes=include_bytes!("../tests/fixtures/policy_tool_state_process/native-root-manifest-v1.json");
+    assert_eq!(Digest32::of_bytes(bytes).to_string(),"120ce0ba0cf2941949007268c0ddf0bd620a4cfa8fa0a3f3d0ce23d238afeb14");
+    // Explicit data conversion retains every original field. This new storage
+    // envelope is not represented as an old native record or current authority.
+    let mut node:Value=serde_json::from_slice(bytes)?;
+    assert_eq!(node["schema"],"hepta.tool-fixture.complete-v2-manifest.v1");
+    node.as_object_mut().ok_or("original manifest")?.remove("schema");
+    node["manifest_sha256"]=json!(pin.manifest.support_digest.to_string());
+    let envelope=serde_json::to_vec(&json!({"schema":"hepta.full-tool-artifact-node.v1","node":node}))?;
+    let full=decode_tool_manifest(&envelope,1796740511)?;
+    assert_eq!(pin.manifest,projection(&full));assert_eq!(pin.registry_receipt.records,1);
+    let root=AuthoredToolStateRootV1::from_original_bytes(&f.prior,Digest32::of_bytes(&f.prior),&f.identity)?;
+    let lineage=ToolArtifactLineageV1::from_manifests(&root,vec![full.manifest])?;
+    assert!(decoded.require_complete_prior_lineage(&lineage).is_err());
+    for (pointer,value) in [("/manifest/kind",json!("model")),("/manifest/generation",json!(0)),("/registry/records",json!(-1)),
+        ("/registry/head_digest",json!("not-an-original-digest"))] {
+        let mut original=f.decode(PROOF,ORIGINAL_SHA.parse()?)?;
+        *original.prior_pin.pointer_mut(pointer).ok_or("original prior field")?=value;
+        assert!(original.prior_spec().is_err(),"{pointer}");
+    }
+    Ok(())
+}
+
+#[test]
 fn complete_memory_bodies_join_public_inputs_without_counting_duplicate_grants_twice() -> Result<()> {
     let original:Value=serde_json::from_slice(PROOF)?;
     let descriptor:Value=serde_json::from_str(codec::text(&original["original_dataset_utf8"])?)?;

@@ -46,7 +46,7 @@ async fn actual_tool_state_updates_publishes_cold_restores_and_refuses_withdrawa
         transaction_id:StableId::new(format!("native_tool_{name}"))?, model_lease_id:format!("native-tool-{name}-model-update"),
         directory:c.root.join(name), lease_lifetime_ms:60_000, replay_budget:update_budget() }) };
     let first_return = update_policy_tool_state_v1(PolicyToolStateSourcePlanV1 { memory:&f.memory, consumer:&f.grant.consumer,
-        purpose:&f.grant.purpose, uses:&f.uses, artifact:&mut prior, lineage:&lineage, artifact_owner:&owner, windows:&windows, frozen },
+        purpose:&f.grant.purpose, uses:&f.uses, artifact:&mut prior, lineage:&lineage, artifact_owner:(&owner).into(), windows:&windows, frozen },
         &f.config, &f.identity, PolicyToolStateModeV1::Migrate, &c.admin, &c.clock, attempt("initial")?).await;
     save(&c.root, "INITIAL-RETURN.json", &json!({"original":first_return.as_ref().ok().map(|r|r.report()),
         "original_error":first_return.as_ref().err().map(ToString::to_string),"retry_authorized":false}))?;
@@ -64,7 +64,7 @@ async fn actual_tool_state_updates_publishes_cold_restores_and_refuses_withdrawa
     assert_eq!((&q.request,&q.stdout,&q.stderr,&q.terminal,&q.preparation), (&p.request,&p.stdout,&p.stderr,&p.terminal,&p.preparation));
 
     let published = f.memory.with_current_replay_sources_v1(&f.grant.consumer,&f.grant.purpose,&f.uses,update_budget(),|live| {
-        with_tool_state_source_v1(live,&mut prior,&lineage,&owner,f.identity.parameter_scope(),&windows,|entry| {
+        with_tool_state_source_v1(live,&mut prior,&lineage,(&owner).into(),f.identity.parameter_scope(),&windows,|entry| {
             frozen.with_current(entry,|dataset| -> TestResult<_> {
                 let material = native(first.prepare_artifact(dataset,&f.config,&c.clock,StableId::new("conditional-tool-state-generation-2")?,
                     publisher.config.writer_lease.producer_id.clone()))?;
@@ -121,7 +121,7 @@ async fn actual_tool_state_updates_publishes_cold_restores_and_refuses_withdrawa
     let second_freeze = f.freeze(&mut cold,&cold_lineage,&cold_owner,"RESTORE").await?;
     let second_frozen = native(second_freeze.checked())?;
     let second_return = update_policy_tool_state_v1(PolicyToolStateSourcePlanV1 { memory:&f.memory,consumer:&f.grant.consumer,
-        purpose:&f.grant.purpose,uses:&f.uses,artifact:&mut cold,lineage:&cold_lineage,artifact_owner:&cold_owner,windows:&windows,frozen:second_frozen },
+        purpose:&f.grant.purpose,uses:&f.uses,artifact:&mut cold,lineage:&cold_lineage,artifact_owner:(&cold_owner).into(),windows:&windows,frozen:second_frozen },
         &f.config,&f.identity,PolicyToolStateModeV1::Restore,&c.admin,&c.clock,attempt("restored")?).await;
     save(&c.root,"RESTORE-RETURN.json",&json!({"original":second_return.as_ref().ok().map(|r|r.report()),
         "original_error":second_return.as_ref().err().map(ToString::to_string),"retry_authorized":false}))?;
@@ -137,7 +137,7 @@ async fn actual_tool_state_updates_publishes_cold_restores_and_refuses_withdrawa
 
     f.memory.revoke_shared_experience(&c.access(),&f.uses[0]).await?;
     let denied = update_policy_tool_state_v1(PolicyToolStateSourcePlanV1 { memory:&f.memory,consumer:&f.grant.consumer,
-        purpose:&f.grant.purpose,uses:&f.uses,artifact:&mut cold,lineage:&cold_lineage,artifact_owner:&cold_owner,windows:&windows,frozen:second_frozen },
+        purpose:&f.grant.purpose,uses:&f.uses,artifact:&mut cold,lineage:&cold_lineage,artifact_owner:(&cold_owner).into(),windows:&windows,frozen:second_frozen },
         &f.config,&f.identity,PolicyToolStateModeV1::Restore,&c.admin,&c.clock,attempt("withdrawn")?).await;
     save(&c.root,"WITHDRAWAL-RETURN.json",&json!({"policy_id":f.uses[0].policy_id().as_str(),"original_error":denied.as_ref().err().map(ToString::to_string),
         "attempt_directory_created":c.root.join("withdrawn").exists(),"retry_authorized":false}))?;

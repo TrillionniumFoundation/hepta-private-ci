@@ -1,0 +1,1680 @@
+{
+  "schema": "hepta.K20-TRAIN-fixed-continuation-collection.v1",
+  "protocol_commit": "b8e3285a3f0f382fdbb0be07dd287c16aa86afbb",
+  "source_commit": "7599305df88a0ecdd7cddd354d473e9894455c26",
+  "archive_source_commit": "1ee3918da69815e8d7a1dccc1793a834f71a54a2",
+  "job_id": "1a2559f40ab-e37d-1c3a6",
+  "execution": {
+    "command": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_block_K20_TRAIN_continuation_v1/source/continue_k20.py",
+      "--output",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_block_K20_TRAIN_continuation_v1/results",
+      "--source-commit",
+      "7599305df88a0ecdd7cddd354d473e9894455c26"
+    ],
+    "pid": 3796343,
+    "exit_code": 0,
+    "seconds": 5.775295991013991,
+    "original_unknown_directory_absent_after": true
+  },
+  "terminal": {
+    "at_unix_ms": 1796732837206,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2559f40ab-e37d-1c3a6",
+    "launch_nonce": "307a66fd836b28203219863086d819c1",
+    "log_bytes": {
+      "stderr": {
+        "seen": 1,
+        "stored": 1
+      },
+      "stdout": {
+        "seen": 27820,
+        "stored": 27820
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "archive_job_id": "1a255a20217-e37d-1c3d7",
+  "archive_terminal": {
+    "at_unix_ms": 1796733015401,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a255a20217-e37d-1c3d7",
+    "launch_nonce": "46b71f4e672b985c12f6777c32be8b2a",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 827,
+        "stored": 827
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "archive": {
+    "full_derived_artifact": {
+      "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_block_K20_TRAIN_complete_v1/FULL_ARTIFACT.tar.gz",
+      "size": 99979343,
+      "sha256": "e5dca12ad0fdf18389158522cd307da38532babfdd8d4df2dc9d898a6effb46b",
+      "members": 1178
+    },
+    "new_numeric_steps": 0,
+    "seconds": 2.7744509970070794,
+    "index_sha256": "97afc65e5a1d3c9a5e0ad743cfbe2efa822866032720c34a4938b3398a8849d6",
+    "journal_verification": {
+      "source_files": 12,
+      "result_members": 1154,
+      "steps": 272,
+      "checkpoints": 288,
+      "seconds": 0.22011421600473113,
+      "new_fits": 0,
+      "new_future_arrays": 0
+    },
+    "metadata": {
+      "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_block_K20_TRAIN_complete_v1/METADATA.tar.gz",
+      "size": 1662406,
+      "sha256": "3b0ea8a1cc4c2f4a159e48de5d46d325186c2012beb52c83b955f079d77fd812",
+      "members": 891
+    }
+  },
+  "cost_including_summary_io": {
+    "attempted_solves": 272,
+    "attempted_A": 136,
+    "attempted_B": 136,
+    "completed_solves": 272,
+    "lstsq_invocations": 272,
+    "solver_rhs_label_equations": 557056,
+    "solver_residual_label_terms": 557056,
+    "design_identity_label_terms": 557056,
+    "objective_evaluations": 416,
+    "objective_label_residual_terms": 851968,
+    "objective_prediction_scalar_multiplies": 288817152,
+    "product_scalar_multiplies": 1849344,
+    "attempted_rank_svd": 136,
+    "attempted_qr": 136,
+    "accepted_A": 136,
+    "accepted_B": 136,
+    "rejected_increasing_proposals": 0,
+    "numeric_stops": 0,
+    "retained_array_bytes": 102683776,
+    "design_seconds": 0.2784352999879047,
+    "lstsq_seconds": 0.7090779538266361,
+    "solve_total_seconds": 1.0435783498978708,
+    "rank_svd_seconds": 0.005924962053541094,
+    "qr_seconds": 0.011155932326801121,
+    "objective_seconds": 0.2569955690414645,
+    "product_seconds": 0.009722494432935491,
+    "retained_array_seconds": 0.012863974872743711,
+    "raw_capture_bytes": 42633280,
+    "raw_capture_seconds": 0.005969957011984661,
+    "input_sha_bytes": 77884230,
+    "input_sha_checks": 36,
+    "input_sha_seconds": 0.09426050400361419,
+    "decoded_arrays": 130,
+    "decoded_bytes": 7900800,
+    "decode_seconds": 0.030398602946661413,
+    "journal_bytes_written": 111688912,
+    "journal_files_written": 1155,
+    "journal_write_seconds": 1.6891604944539722,
+    "journal_encode_seconds": 1.8641882060910575,
+    "journal_raw_array_bytes": 102683776,
+    "journal_readback_bytes": 108027483,
+    "journal_readback_files": 1152,
+    "journal_readback_seconds": 0.0639993901422713,
+    "journal_completed_checkpoints": 288
+  },
+  "gradient_cost": {
+    "residual_fast_slow_contractions": 32,
+    "residual_operand_positions_with_repetition": 49152,
+    "residual_contraction_scalar_multiplies": 5554176,
+    "parameter_gradient_contractions": 48,
+    "parameter_gradient_contraction_scalar_multiplies": 129024,
+    "coefficient_products": 8,
+    "coefficient_product_scalar_multiplies": 21504,
+    "gradient_points": 8,
+    "gradient_seconds": 0.008384596032556146
+  },
+  "inner_seconds_including_summary_io": 5.659783351991791,
+  "maxrss_kib": 75392,
+  "cumulative_block_solves": {
+    "original_K3": 56,
+    "new_K20": 272,
+    "total": 328
+  },
+  "cumulative_block_rank_svd_and_qr": {
+    "original_K3_each": 24,
+    "new_K20_each": 136,
+    "total_each": 160
+  },
+  "named_branch_predictive_fits": {
+    "before_K20": 464,
+    "after_K20": 736,
+    "scope": "Only the named observability branch; not complete global compute or statistical N."
+  },
+  "parameter_storage": {
+    "basis": 84,
+    "heads": 96,
+    "slow": 8,
+    "total": 188,
+    "gauge": "GL(3); stored coefficients are not strict effective/statistical degrees of freedom.",
+    "fixed_basis_readout": 104,
+    "full_reference": 904
+  },
+  "rows": [
+    {
+      "seed": 930823,
+      "model": "860201__hcsn",
+      "status": "COMPLETED_FIXED_17_CYCLES",
+      "final": {
+        "J": 0.0009364755220196392,
+        "data": 0.0005669697162249303,
+        "mesh": 0.0000014391046907461295,
+        "ridge": 0.00036806670110396276,
+        "risk_per_view_output": [
+          [
+            0.00006713875516997242,
+            0.000044416770097384566,
+            0.00032208116380689345,
+            0.0002325803721626176
+          ],
+          [
+            0.00006715192320654853,
+            0.000044481293956484496,
+            0.0003223310350642833,
+            0.00023290984453646412
+          ]
+        ],
+        "risk_per_view_family": [
+          [
+            0.00005577776263367849,
+            0.00027733076798475555
+          ],
+          [
+            0.000055816608581516516,
+            0.0002776204398003737
+          ]
+        ],
+        "risk_per_family": [
+          0.0000557971856075975,
+          0.00027747560389256465
+        ],
+        "seconds": 0.0006037100101821125
+      },
+      "reference_comparisons": {
+        "K3": {
+          "J_ratio": 0.8524095617091902,
+          "data_ratio": 0.8379735706728507,
+          "mesh_ratio": 0.8785900398287214,
+          "ridge_ratio": 0.8755416853213681,
+          "risk_per_family_ratio": [
+            0.7022433760908845,
+            0.8339209585002596
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              0.7021284181022142,
+              0.833548740098068
+            ],
+            [
+              0.7023582916842795,
+              0.8342931205800036
+            ]
+          ]
+        },
+        "initial_refit": {
+          "J_ratio": 0.2812390363020774,
+          "data_ratio": 0.20096582772621757,
+          "mesh_ratio": 9.297786871906348,
+          "ridge_ratio": 0.7239119273091562,
+          "risk_per_family_ratio": [
+            0.0872536437612834,
+            0.2517413175132319
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              0.08724555230898087,
+              0.25160889483025717
+            ],
+            [
+              0.08726173108171548,
+              0.2518737412693264
+            ]
+          ]
+        },
+        "full": {
+          "J_ratio": 2.8238551492229567,
+          "data_ratio": 3.1208181508445016,
+          "mesh_ratio": 1.3675446813751626,
+          "ridge_ratio": 2.4718321874148614,
+          "risk_per_family_ratio": [
+            20.73350536948822,
+            2.9857758194445463
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              20.733552617660937,
+              2.9851435777127326
+            ],
+            [
+              20.733458154413306,
+              2.98640766893953
+            ]
+          ]
+        },
+        "old_cv": {
+          "J_ratio": 0.4232727171963559,
+          "data_ratio": 0.35305064983282347,
+          "mesh_ratio": 15.987817128781474,
+          "ridge_ratio": 0.6069124990893309,
+          "risk_per_family_ratio": [
+            0.15866896729447083,
+            0.39609955760175414
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              0.15858426265448455,
+              0.3958804091023697
+            ],
+            [
+              0.15875370342412912,
+              0.396318719823086
+            ]
+          ]
+        }
+      },
+      "final_gradient_norms": {
+        "basis": {
+          "frobenius": 0.004148740815903017,
+          "linf": 0.0017801904079699452,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.004564859582138891,
+              "linf": 0.002534473389612492
+            },
+            {
+              "frobenius": 0.000017377170641634286,
+              "linf": 0.000014039060580576407
+            },
+            {
+              "frobenius": 0.0024400596674004084,
+              "linf": 0.0010950883835178483
+            }
+          ],
+          "relative_cancellation_residual": 0.5907954560249284
+        },
+        "heads": {
+          "frobenius": 1.2777647707248752e-14,
+          "linf": 4.867742493808169e-15,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.00030018648555314644,
+              "linf": 0.00010513382994076666
+            },
+            {
+              "frobenius": 0.00000860101508819859,
+              "linf": 0.000004647486260786471
+            },
+            {
+              "frobenius": 0.00029853528849266417,
+              "linf": 0.00010529407655932955
+            }
+          ],
+          "relative_cancellation_residual": 2.1039302222576884e-11
+        },
+        "slow": {
+          "frobenius": 1.0661857206579834e-15,
+          "linf": 4.746577818835231e-16,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.000005626779142981676,
+              "linf": 0.000004069043253864634
+            },
+            {
+              "frobenius": 2.9760801562009992e-19,
+              "linf": 1.9487889736622287e-19
+            },
+            {
+              "frobenius": 0.000005626779143313126,
+              "linf": 0.00000406904325427249
+            }
+          ],
+          "relative_cancellation_residual": 9.474209787995806e-11
+        }
+      },
+      "seconds": 0.7690451689995825
+    },
+    {
+      "seed": 930823,
+      "model": "860201__ordinary_linear",
+      "status": "COMPLETED_FIXED_17_CYCLES",
+      "final": {
+        "J": 0.0030988673652326978,
+        "data": 0.0029446603077745654,
+        "mesh": 0.0000015487819013328894,
+        "ridge": 0.00015265827555679967,
+        "risk_per_view_output": [
+          [
+            0.00000466178978920646,
+            0.000048070043397110143,
+            0.0018055670017191278,
+            0.00159243877020304
+          ],
+          [
+            0.000004667617631157208,
+            0.00004807000755364952,
+            0.0018039762695956883,
+            0.0015923064135168054
+          ]
+        ],
+        "risk_per_view_family": [
+          [
+            0.000026365916593158303,
+            0.0016990028859610838
+          ],
+          [
+            0.00002636881259240336,
+            0.0016981413415562468
+          ]
+        ],
+        "risk_per_family": [
+          0.000026367364592780832,
+          0.0016985721137586654
+        ],
+        "seconds": 0.0005763689987361431
+      },
+      "reference_comparisons": {
+        "K3": {
+          "J_ratio": 0.9987380499069608,
+          "data_ratio": 0.9980621914476464,
+          "mesh_ratio": 1.0045487596081126,
+          "ridge_ratio": 1.0118961552928856,
+          "risk_per_family_ratio": [
+            0.9834241317986653,
+            0.9975094707286544
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              0.9835358162289861,
+              0.9975078128859978
+            ],
+            [
+              0.983312484991646,
+              0.9975111294179249
+            ]
+          ]
+        },
+        "initial_refit": {
+          "J_ratio": 0.14019756535624958,
+          "data_ratio": 0.972135875838286,
+          "mesh_ratio": 0.6329372100114792,
+          "ridge_ratio": 0.00800428654312049,
+          "risk_per_family_ratio": [
+            1.0798425853502278,
+            0.9867843101381374
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              1.089191203201826,
+              0.986898850725809
+            ],
+            [
+              1.0706540823877762,
+              0.9866697380433773
+            ]
+          ]
+        },
+        "full": {
+          "J_ratio": 1.0391567582148165,
+          "data_ratio": 1.0307014041459501,
+          "mesh_ratio": 0.9964673864898894,
+          "ridge_ratio": 1.2351412208272479,
+          "risk_per_family_ratio": [
+            93.68602079148299,
+            1.024973733627039
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              93.41200604236842,
+              1.0249825260711571
+            ],
+            [
+              93.9616174994757,
+              1.024964936873073
+            ]
+          ]
+        },
+        "old_cv": {
+          "J_ratio": 0.025249070405524036,
+          "data_ratio": 0.7976308104693522,
+          "mesh_ratio": 0.1465122111480225,
+          "ridge_ratio": 0.0012825235364959141,
+          "risk_per_family_ratio": [
+            2.00676844591322,
+            0.8104641669505224
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              2.0507411006227962,
+              0.8113191086415583
+            ],
+            [
+              1.9646464864220308,
+              0.8096105928004911
+            ]
+          ]
+        }
+      },
+      "final_gradient_norms": {
+        "basis": {
+          "frobenius": 0.00000834553324645485,
+          "linf": 0.000003255529516031644,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.00022625131181338808,
+              "linf": 0.00007763946146881195
+            },
+            {
+              "frobenius": 0.00004047345946459828,
+              "linf": 0.000030512694912000063
+            },
+            {
+              "frobenius": 0.00022019476742008784,
+              "linf": 0.00007140659728948184
+            }
+          ],
+          "relative_cancellation_residual": 0.017139450326370435
+        },
+        "heads": {
+          "frobenius": 2.130861993006638e-14,
+          "linf": 7.529855238679398e-15,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.0002329908268756295,
+              "linf": 0.0001419611748690409
+            },
+            {
+              "frobenius": 0.000004078807638148127,
+              "linf": 0.000001808383085139526
+            },
+            {
+              "frobenius": 0.00023070209629348247,
+              "linf": 0.0001403866805501567
+            }
+          ],
+          "relative_cancellation_residual": 4.555345807942026e-11
+        },
+        "slow": {
+          "frobenius": 1.3551333001888787e-15,
+          "linf": 8.220735597464559e-16,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.0000021274343265417288,
+              "linf": 0.0000019935490900223236
+            },
+            {
+              "frobenius": 1.5673928264918005e-19,
+              "linf": 8.949615671581668e-20
+            },
+            {
+              "frobenius": 0.0000021274343266353005,
+              "linf": 0.0000019935490897797516
+            }
+          ],
+          "relative_cancellation_residual": 3.184900429715913e-10
+        }
+      },
+      "seconds": 1.0522668809862807
+    },
+    {
+      "seed": 930823,
+      "model": "860203__hcsn",
+      "status": "COMPLETED_FIXED_17_CYCLES",
+      "final": {
+        "J": 0.0007068925502131294,
+        "data": 0.000440666033334682,
+        "mesh": 0.0000015141563133376058,
+        "ridge": 0.0002647123605651098,
+        "risk_per_view_output": [
+          [
+            0.000034987446068421494,
+            0.0000307566386575765,
+            0.0002399655571588979,
+            0.00022428256295197775
+          ],
+          [
+            0.00003500077719485616,
+            0.000030765303208871796,
+            0.00024005601168519732,
+            0.00022433305786891477
+          ]
+        ],
+        "risk_per_view_family": [
+          [
+            0.00003287204236299899,
+            0.00023212406005543784
+          ],
+          [
+            0.00003288304020186398,
+            0.00023219453477705605
+          ]
+        ],
+        "risk_per_family": [
+          0.000032877541282431485,
+          0.00023215929741624694
+        ],
+        "seconds": 0.000575947982724756
+      },
+      "reference_comparisons": {
+        "K3": {
+          "J_ratio": 0.6026483514529108,
+          "data_ratio": 0.6628944688096304,
+          "mesh_ratio": 7.144916017683639,
+          "ridge_ratio": 0.5210827667619697,
+          "risk_per_family_ratio": [
+            0.408308344696627,
+            0.710929086369095
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              0.4085313040625968,
+              0.7111130344402634
+            ],
+            [
+              0.4080857030092914,
+              0.7107452892271713
+            ]
+          ]
+        },
+        "initial_refit": {
+          "J_ratio": 0.1411417179003804,
+          "data_ratio": 0.10692997209442368,
+          "mesh_ratio": 0.953803927454786,
+          "ridge_ratio": 0.2988635879049927,
+          "risk_per_family_ratio": [
+            0.0465851807344611,
+            0.12500780127564198
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              0.04657432460351595,
+              0.12499159225849256
+            ],
+            [
+              0.04659603829414632,
+              0.12502400957572737
+            ]
+          ]
+        },
+        "full": {
+          "J_ratio": 2.4810702063488987,
+          "data_ratio": 2.493354044618601,
+          "mesh_ratio": 0.5923909332642973,
+          "ridge_ratio": 2.5062210094230943,
+          "risk_per_family_ratio": [
+            16.53675650590207,
+            2.542867791064255
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              16.541913150631757,
+              2.543142432358274
+            ],
+            [
+              16.531604798198085,
+              2.542593292413431
+            ]
+          ]
+        },
+        "old_cv": {
+          "J_ratio": 0.12400988840049144,
+          "data_ratio": 0.07779999436195172,
+          "mesh_ratio": 90.35259219144653,
+          "ridge_ratio": 7.315163326193086,
+          "risk_per_family_ratio": [
+            0.025557359973880506,
+            0.09441639967520049
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              0.025553445111330283,
+              0.0944042765324208
+            ],
+            [
+              0.025561274726211034,
+              0.09442852225103904
+            ]
+          ]
+        }
+      },
+      "final_gradient_norms": {
+        "basis": {
+          "frobenius": 0.012886695079645474,
+          "linf": 0.008722082409091197,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.013355302386226288,
+              "linf": 0.008470541836392073
+            },
+            {
+              "frobenius": 0.00005927639747490794,
+              "linf": 0.000050919844093786395
+            },
+            {
+              "frobenius": 0.0019512521308246607,
+              "linf": 0.0014478752629969694
+            }
+          ],
+          "relative_cancellation_residual": 0.8386591751093155
+        },
+        "heads": {
+          "frobenius": 1.7614892567051536e-14,
+          "linf": 5.643868618981918e-15,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.0003829738783464149,
+              "linf": 0.00018727310117416026
+            },
+            {
+              "frobenius": 0.000009784703192307915,
+              "linf": 0.000004074275606157563
+            },
+            {
+              "frobenius": 0.0003824839794589971,
+              "linf": 0.00018532324543368711
+            }
+          ],
+          "relative_cancellation_residual": 2.2721782127624108e-11
+        },
+        "slow": {
+          "frobenius": 1.409103483075465e-15,
+          "linf": 1.1741985760983266e-15,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.000004907252360695556,
+              "linf": 0.000004282460108701594
+            },
+            {
+              "frobenius": 4.2382927993846546e-19,
+              "linf": 3.0563169196468663e-19
+            },
+            {
+              "frobenius": 0.000004907252359796371,
+              "linf": 0.000004282460107527701
+            }
+          ],
+          "relative_cancellation_residual": 1.4357357026211473e-10
+        }
+      },
+      "seconds": 0.5813624060247093
+    },
+    {
+      "seed": 930823,
+      "model": "860203__ordinary_linear",
+      "status": "COMPLETED_FIXED_17_CYCLES",
+      "final": {
+        "J": 0.003114974155350843,
+        "data": 0.002959985327606057,
+        "mesh": 0.0000015564398174888703,
+        "ridge": 0.00015343238792729684,
+        "risk_per_view_output": [
+          [
+            0.0000023124717708529293,
+            0.00006975313448952358,
+            0.001811265106988897,
+            0.0015885479369986987
+          ],
+          [
+            0.0000023593743334029147,
+            0.0000695849355762243,
+            0.0018096850309771296,
+            0.0015884899803938453
+          ]
+        ],
+        "risk_per_view_family": [
+          [
+            0.00003603280313018826,
+            0.0016999065219937977
+          ],
+          [
+            0.00003597215495481361,
+            0.0016990875056854876
+          ]
+        ],
+        "risk_per_family": [
+          0.00003600247904250094,
+          0.0016994970138396427
+        ],
+        "seconds": 0.0005814280011691153
+      },
+      "reference_comparisons": {
+        "K3": {
+          "J_ratio": 0.9967503326235051,
+          "data_ratio": 1.0012229755723976,
+          "mesh_ratio": 0.9805030717027723,
+          "ridge_ratio": 0.9178080145974811,
+          "risk_per_family_ratio": [
+            1.0677920973846189,
+            1.0006490178391905
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              1.0678022744249918,
+              1.00059612282358
+            ],
+            [
+              1.0677819033804845,
+              1.0007019439487177
+            ]
+          ]
+        },
+        "initial_refit": {
+          "J_ratio": 0.6387172351575374,
+          "data_ratio": 0.6248507226327109,
+          "mesh_ratio": 0.9031223768633081,
+          "ridge_ratio": 1.1110988024695567,
+          "risk_per_family_ratio": [
+            0.07539971628381575,
+            0.6963688212186178
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              0.0753349191872375,
+              0.6956868471484714
+            ],
+            [
+              0.07546473447173518,
+              0.6970524633664654
+            ]
+          ]
+        },
+        "full": {
+          "J_ratio": 1.0405213908057858,
+          "data_ratio": 1.0327735292319844,
+          "mesh_ratio": 1.0066261947440864,
+          "ridge_ratio": 1.2170815594438225,
+          "risk_per_family_ratio": [
+            123.58275966162064,
+            1.0227461921042003
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              123.26268105472295,
+              1.022755312868956
+            ],
+            [
+              123.90504877430814,
+              1.0227370671057259
+            ]
+          ]
+        },
+        "old_cv": {
+          "J_ratio": 0.012641382725414372,
+          "data_ratio": 0.8084349569041401,
+          "mesh_ratio": 0.05984030901843992,
+          "ridge_ratio": 0.0006321283136477222,
+          "risk_per_family_ratio": [
+            1.5067212478924292,
+            0.8055948946781891
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              1.5243279739635003,
+              0.8064316739671253
+            ],
+            [
+              1.489487935096032,
+              0.8047594480254973
+            ]
+          ]
+        }
+      },
+      "final_gradient_norms": {
+        "basis": {
+          "frobenius": 0.000001775653768046328,
+          "linf": 6.514680513537284e-7,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.00023626430056511552,
+              "linf": 0.00007613809616699933
+            },
+            {
+              "frobenius": 0.000041875387493660444,
+              "linf": 0.00003179550431840457
+            },
+            {
+              "frobenius": 0.0002298717295338488,
+              "linf": 0.00007196754076419189
+            }
+          ],
+          "relative_cancellation_residual": 0.003495302874216555
+        },
+        "heads": {
+          "frobenius": 2.742998757500689e-14,
+          "linf": 7.534329266706795e-15,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.00022823741075472098,
+              "linf": 0.00010926136540438062
+            },
+            {
+              "frobenius": 0.0000032351997092325445,
+              "linf": 0.000001243330960387276
+            },
+            {
+              "frobenius": 0.0002258028292886224,
+              "linf": 0.00010801803444243765
+            }
+          ],
+          "relative_cancellation_residual": 5.998570050000673e-11
+        },
+        "slow": {
+          "frobenius": 2.121781196843994e-15,
+          "linf": 1.2256202522602407e-15,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.0000021750217482633655,
+              "linf": 0.0000020078397693512165
+            },
+            {
+              "frobenius": 1.5274536873032955e-19,
+              "linf": 8.962808015253928e-20
+            },
+            {
+              "frobenius": 0.0000021750217494057063,
+              "linf": 0.0000020078397703014668
+            }
+          ],
+          "relative_cancellation_residual": 4.877609150301268e-10
+        }
+      },
+      "seconds": 0.5883796050038654
+    },
+    {
+      "seed": 930827,
+      "model": "860201__hcsn",
+      "status": "COMPLETED_FIXED_17_CYCLES",
+      "final": {
+        "J": 0.001169743288219615,
+        "data": 0.0008589828973569697,
+        "mesh": 0.000001602601887776001,
+        "ridge": 0.00030915778897486933,
+        "risk_per_view_output": [
+          [
+            0.00007614249845170246,
+            0.0001324324066161065,
+            0.0005690144036964818,
+            0.0006395913105288544
+          ],
+          [
+            0.0000761661436390014,
+            0.00013245350611288957,
+            0.0005691617888889673,
+            0.0006397027705607119
+          ]
+        ],
+        "risk_per_view_family": [
+          [
+            0.00010428745253390447,
+            0.0006043028571126681
+          ],
+          [
+            0.00010430982487594548,
+            0.0006044322797248397
+          ]
+        ],
+        "risk_per_family": [
+          0.00010429863870492498,
+          0.0006043675684187539
+        ],
+        "seconds": 0.0005873699847143143
+      },
+      "reference_comparisons": {
+        "K3": {
+          "J_ratio": 0.4742190632380677,
+          "data_ratio": 0.6592119848056206,
+          "mesh_ratio": 0.5016879946987366,
+          "ridge_ratio": 0.26641579565303297,
+          "risk_per_family_ratio": [
+            0.39018702959306173,
+            0.7699895468325794
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              0.3897331239732816,
+              0.7696405029244793
+            ],
+            [
+              0.39064189604052096,
+              0.7703388326380353
+            ]
+          ]
+        },
+        "initial_refit": {
+          "J_ratio": 0.061541646163888485,
+          "data_ratio": 0.06789770597476429,
+          "mesh_ratio": 0.47868528234132884,
+          "ridge_ratio": 0.04866431689211353,
+          "risk_per_family_ratio": [
+            0.026000207825317864,
+            0.11349079635291658
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              0.025976814031091384,
+              0.11346561856608897
+            ],
+            [
+              0.026023638761691507,
+              0.11351597992129903
+            ]
+          ]
+        },
+        "full": {
+          "J_ratio": 3.5007225009333696,
+          "data_ratio": 4.159689402450308,
+          "mesh_ratio": 0.4799199722587324,
+          "ridge_ratio": 2.487142774266276,
+          "risk_per_family_ratio": [
+            33.30918044527709,
+            3.4889144012971207
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              33.31910491666586,
+              3.4891530140330147
+            ],
+            [
+              33.29926401105626,
+              3.4886758722769167
+            ]
+          ]
+        },
+        "old_cv": {
+          "J_ratio": 0.531512605044518,
+          "data_ratio": 1.0411059527681203,
+          "mesh_ratio": 63.994572812588174,
+          "ridge_ratio": 0.22472940334931507,
+          "risk_per_family_ratio": [
+            1.090858604351863,
+            1.004360261760723
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              1.0905246813451552,
+              1.0042654526604269
+            ],
+            [
+              1.091192660232788,
+              1.0044550684573623
+            ]
+          ]
+        }
+      },
+      "final_gradient_norms": {
+        "basis": {
+          "frobenius": 0.0016153809428945485,
+          "linf": 0.0006918924036562586,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.0016729503409371332,
+              "linf": 0.0006606646200881455
+            },
+            {
+              "frobenius": 0.000015042553668641538,
+              "linf": 0.000010509980965228448
+            },
+            {
+              "frobenius": 0.00044845917052747534,
+              "linf": 0.0001538845941168169
+            }
+          ],
+          "relative_cancellation_residual": 0.7561044636841864
+        },
+        "heads": {
+          "frobenius": 1.1004679820686655e-14,
+          "linf": 4.970341900643188e-15,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.00032678145140408105,
+              "linf": 0.00010896007580908643
+            },
+            {
+              "frobenius": 0.000012744523571783629,
+              "linf": 0.000008760444736812848
+            },
+            {
+              "frobenius": 0.00032469431400044787,
+              "linf": 0.0001075538085305402
+            }
+          ],
+          "relative_cancellation_residual": 1.656781643578958e-11
+        },
+        "slow": {
+          "frobenius": 1.1863307941014067e-15,
+          "linf": 7.479347511067571e-16,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.0000055318651671990204,
+              "linf": 0.0000042180612961793166
+            },
+            {
+              "frobenius": 4.894694516328974e-19,
+              "linf": 3.995278382790064e-19
+            },
+            {
+              "frobenius": 0.0000055318651668767456,
+              "linf": 0.000004218061295807487
+            }
+          ],
+          "relative_cancellation_residual": 1.07227016411229e-10
+        }
+      },
+      "seconds": 0.5987820699810982
+    },
+    {
+      "seed": 930827,
+      "model": "860201__ordinary_linear",
+      "status": "COMPLETED_FIXED_17_CYCLES",
+      "final": {
+        "J": 0.007119502926316064,
+        "data": 0.006858328426732478,
+        "mesh": 0.0000013502453338066157,
+        "ridge": 0.0002598242542497797,
+        "risk_per_view_output": [
+          [
+            0.00001964451704941793,
+            0.00019265072368511042,
+            0.002636195342510059,
+            0.007215565205709452
+          ],
+          [
+            0.00001974470469836196,
+            0.00019338522625369904,
+            0.0026324683912383067,
+            0.007214487572441182
+          ]
+        ],
+        "risk_per_view_family": [
+          [
+            0.00010614762036726418,
+            0.004925880274109755
+          ],
+          [
+            0.0001065649654760305,
+            0.004923477981839744
+          ]
+        ],
+        "risk_per_family": [
+          0.00010635629292164733,
+          0.00492467912797475
+        ],
+        "seconds": 0.0005892229964956641
+      },
+      "reference_comparisons": {
+        "K3": {
+          "J_ratio": 0.9946464963492998,
+          "data_ratio": 0.9860246745114322,
+          "mesh_ratio": 0.6538333351697106,
+          "ridge_ratio": 1.2976746847487133,
+          "risk_per_family_ratio": [
+            0.9500583575678931,
+            0.9803351184703427
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              0.9517802040086176,
+              0.980400068777005
+            ],
+            [
+              0.9483494366961676,
+              0.9802701450842309
+            ]
+          ]
+        },
+        "initial_refit": {
+          "J_ratio": 0.8386055335670904,
+          "data_ratio": 0.8427733113749794,
+          "mesh_ratio": 0.26897921734677815,
+          "ridge_ratio": 0.7490684383354589,
+          "risk_per_family_ratio": [
+            0.17239117103299265,
+            0.9211566079957179
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              0.1725062857588775,
+              0.9217550689181842
+            ],
+            [
+              0.17227665976704726,
+              0.9205586322490693
+            ]
+          ]
+        },
+        "full": {
+          "J_ratio": 1.036956807204993,
+          "data_ratio": 1.0415543954581532,
+          "mesh_ratio": 0.47966720385512673,
+          "ridge_ratio": 0.933792720088332,
+          "risk_per_family_ratio": [
+            265.3394116429784,
+            1.0428432141145998
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              264.26343218542695,
+              1.0428690106673495
+            ],
+            [
+              266.41992321260443,
+              1.0428174062521611
+            ]
+          ]
+        },
+        "old_cv": {
+          "J_ratio": 0.06555545301591731,
+          "data_ratio": 0.9272919714230083,
+          "mesh_ratio": 0.06231139184563448,
+          "ridge_ratio": 0.0025678138324522525,
+          "risk_per_family_ratio": [
+            8.917659036790647,
+            0.8952571781138413
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              9.095749318870087,
+              0.8957610884568099
+            ],
+            [
+              8.747066517706198,
+              0.8947535889453077
+            ]
+          ]
+        }
+      },
+      "final_gradient_norms": {
+        "basis": {
+          "frobenius": 7.75973143461788e-7,
+          "linf": 2.9944905434653506e-7,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.00042473450139041596,
+              "linf": 0.00010076842781747842
+            },
+            {
+              "frobenius": 0.00011504920421567584,
+              "linf": 0.00006336581559826152
+            },
+            {
+              "frobenius": 0.00040680525680386685,
+              "linf": 0.00009998251737905786
+            }
+          ],
+          "relative_cancellation_residual": 0.0008197572275575736
+        },
+        "heads": {
+          "frobenius": 4.037082014404107e-14,
+          "linf": 1.6362130359913636e-14,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.0003179220966514055,
+              "linf": 0.00014639493959751212
+            },
+            {
+              "frobenius": 0.0000034043754587511904,
+              "linf": 0.0000020141320973772225
+            },
+            {
+              "frobenius": 0.00031625930148511345,
+              "linf": 0.00014580197419283283
+            }
+          ],
+          "relative_cancellation_residual": 6.331825742659663e-11
+        },
+        "slow": {
+          "frobenius": 3.1346217309016417e-15,
+          "linf": 1.983314834622617e-15,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.000007721037193235899,
+              "linf": 0.0000069004113674646445
+            },
+            {
+              "frobenius": 1.454391298119353e-19,
+              "linf": 1.0236990689162449e-19
+            },
+            {
+              "frobenius": 0.00000772103719246423,
+              "linf": 0.000006900411366594529
+            }
+          ],
+          "relative_cancellation_residual": 2.0299226986008927e-10
+        }
+      },
+      "seconds": 0.6357216619944666
+    },
+    {
+      "seed": 930827,
+      "model": "860203__hcsn",
+      "status": "COMPLETED_FIXED_17_CYCLES",
+      "final": {
+        "J": 0.0008887899159784252,
+        "data": 0.0005991356449699952,
+        "mesh": 2.384723085913654e-7,
+        "ridge": 0.0002894157986998387,
+        "risk_per_view_output": [
+          [
+            0.0000307149670288445,
+            0.000027873757245896846,
+            0.00038658126904755354,
+            0.0005066768110393976
+          ],
+          [
+            0.000030699847959572864,
+            0.0000278313189277063,
+            0.0003866357109931417,
+            0.0005069600222167289
+          ]
+        ],
+        "risk_per_view_family": [
+          [
+            0.00002929436213737067,
+            0.00044662904004347557
+          ],
+          [
+            0.000029265583443639584,
+            0.0004467978666049353
+          ]
+        ],
+        "risk_per_family": [
+          0.000029279972790505127,
+          0.00044671345332420543
+        ],
+        "seconds": 0.0005696970038115978
+      },
+      "reference_comparisons": {
+        "K3": {
+          "J_ratio": 0.531055436113832,
+          "data_ratio": 0.5605316924798309,
+          "mesh_ratio": 0.11257460345891739,
+          "ridge_ratio": 0.4802460462021838,
+          "risk_per_family_ratio": [
+            0.33975142919639906,
+            0.6239889388348794
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              0.3399143518066486,
+              0.6237631054159509
+            ],
+            [
+              0.33958850270872076,
+              0.6242148504131011
+            ]
+          ]
+        },
+        "initial_refit": {
+          "J_ratio": 0.19910393275669236,
+          "data_ratio": 0.15692006966871327,
+          "mesh_ratio": 0.03630786282307475,
+          "ridge_ratio": 0.4527164861767079,
+          "risk_per_family_ratio": [
+            0.08973313983026121,
+            0.1928508668447293
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              0.08971318762951402,
+              0.19269205742781984
+            ],
+            [
+              0.08975312054107305,
+              0.1930098780907318
+            ]
+          ]
+        },
+        "full": {
+          "J_ratio": 2.1595572615113445,
+          "data_ratio": 2.187085646160201,
+          "mesh_ratio": 0.08423368748446497,
+          "ridge_ratio": 2.147198659079977,
+          "risk_per_family_ratio": [
+            10.022360179670395,
+            2.041059867818652
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              10.03009265349881,
+              2.0410559333750102
+            ],
+            [
+              10.01463203275061,
+              2.0410638007907886
+            ]
+          ]
+        },
+        "old_cv": {
+          "J_ratio": 0.31670305924585707,
+          "data_ratio": 0.36486578453005586,
+          "mesh_ratio": 12.991062212565783,
+          "ridge_ratio": 0.2485764763208551,
+          "risk_per_family_ratio": [
+            0.09921252208527497,
+            0.43934590222304065
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              0.09925756018035597,
+              0.43923459531103426
+            ],
+            [
+              0.09916748061517043,
+              0.4394572234718615
+            ]
+          ]
+        }
+      },
+      "final_gradient_norms": {
+        "basis": {
+          "frobenius": 0.002665507976883279,
+          "linf": 0.0015162700140334603,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.003630639660957033,
+              "linf": 0.0019191058131196584
+            },
+            {
+              "frobenius": 0.000008690344262691218,
+              "linf": 0.000007327213385777203
+            },
+            {
+              "frobenius": 0.0017009958449882845,
+              "linf": 0.0009638778775946343
+            }
+          ],
+          "relative_cancellation_residual": 0.49912834003929846
+        },
+        "heads": {
+          "frobenius": 2.4926030158856132e-14,
+          "linf": 8.958972615418642e-15,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.0003546567474073444,
+              "linf": 0.0002025051869906068
+            },
+            {
+              "frobenius": 0.000002957088031634074,
+              "linf": 0.0000014076159766959701
+            },
+            {
+              "frobenius": 0.0003541961412232652,
+              "linf": 0.00020251839747546284
+            }
+          ],
+          "relative_cancellation_residual": 3.501781511371485e-11
+        },
+        "slow": {
+          "frobenius": 2.231143633378056e-15,
+          "linf": 1.499679456410264e-15,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.000005536553892253457,
+              "linf": 0.00000464227693565615
+            },
+            {
+              "frobenius": 1.6867106930047075e-19,
+              "linf": 1.1546661359043315e-19
+            },
+            {
+              "frobenius": 0.000005536553892152033,
+              "linf": 0.000004642276935440528
+            }
+          ],
+          "relative_cancellation_residual": 2.0149209028021857e-10
+        }
+      },
+      "seconds": 0.5963456040190067
+    },
+    {
+      "seed": 930827,
+      "model": "860203__ordinary_linear",
+      "status": "COMPLETED_FIXED_17_CYCLES",
+      "final": {
+        "J": 0.007134748906657555,
+        "data": 0.006874983473613541,
+        "mesh": 0.0000013732764925998907,
+        "ridge": 0.00025839215655141444,
+        "risk_per_view_output": [
+          [
+            0.000013110291576359736,
+            0.00017773258849543177,
+            0.002678230686682673,
+            0.007228968663875679
+          ],
+          [
+            0.000013207452202649889,
+            0.0001782350194313667,
+            0.0026746911110366194,
+            0.007227960583877484
+          ]
+        ],
+        "risk_per_view_family": [
+          [
+            0.00009542144003589575,
+            0.004953599675279176
+          ],
+          [
+            0.0000957212358170083,
+            0.004951325847457052
+          ]
+        ],
+        "risk_per_family": [
+          0.00009557133792645202,
+          0.004952462761368114
+        ],
+        "seconds": 0.0007499440107494593
+      },
+      "reference_comparisons": {
+        "K3": {
+          "J_ratio": 0.9948760741089495,
+          "data_ratio": 0.9864339926296355,
+          "mesh_ratio": 0.6095365804402725,
+          "ridge_ratio": 1.2938372813504608,
+          "risk_per_family_ratio": [
+            0.8514887580989501,
+            0.9854083363731754
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              0.8523022982117696,
+              0.9854690584747614
+            ],
+            [
+              0.8506793102906263,
+              0.9853475938735824
+            ]
+          ]
+        },
+        "initial_refit": {
+          "J_ratio": 0.05372330136447425,
+          "data_ratio": 1.0427764749060382,
+          "mesh_ratio": 0.3117188521997202,
+          "ridge_ratio": 0.002047349762165284,
+          "risk_per_family_ratio": [
+            1.711195833300214,
+            1.0609654607945382
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              1.7159464944887979,
+              1.0612182538333286
+            ],
+            [
+              1.706486160281251,
+              1.0607126721540792
+            ]
+          ]
+        },
+        "full": {
+          "J_ratio": 1.0358803731888284,
+          "data_ratio": 1.0399103286964444,
+          "mesh_ratio": 0.4775230256448577,
+          "ridge_ratio": 0.9443754318214499,
+          "risk_per_family_ratio": [
+            268.7230457065493,
+            1.0442019348229572
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              267.5703655904544,
+              1.0442353022397417
+            ],
+            [
+              269.8820430703213,
+              1.0441685542164896
+            ]
+          ]
+        },
+        "old_cv": {
+          "J_ratio": 0.010081092511950343,
+          "data_ratio": 0.8952584971082275,
+          "mesh_ratio": 0.014516064891608716,
+          "ridge_ratio": 0.00036915182240641577,
+          "risk_per_family_ratio": [
+            4.539348887331314,
+            0.878016185960451
+          ],
+          "risk_per_view_family_ratio": [
+            [
+              4.580264512400847,
+              0.8788894884773182
+            ],
+            [
+              4.499282556921445,
+              0.8771442173645744
+            ]
+          ]
+        }
+      },
+      "final_gradient_norms": {
+        "basis": {
+          "frobenius": 0.000016283876047194287,
+          "linf": 0.000005266763321417244,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.0004149732816451716,
+              "linf": 0.00012189721549838383
+            },
+            {
+              "frobenius": 0.00009938224645938464,
+              "linf": 0.00006723737002387166
+            },
+            {
+              "frobenius": 0.00039863247279485036,
+              "linf": 0.00012101967751501244
+            }
+          ],
+          "relative_cancellation_residual": 0.017835805104944036
+        },
+        "heads": {
+          "frobenius": 3.866371139733828e-14,
+          "linf": 1.554280555442992e-14,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.00034403261762891386,
+              "linf": 0.00012978110449671294
+            },
+            {
+              "frobenius": 0.000004140028865552765,
+              "linf": 0.000001931994545186511
+            },
+            {
+              "frobenius": 0.00034243120589357636,
+              "linf": 0.00012929678109671556
+            }
+          ],
+          "relative_cancellation_residual": 5.5985368838651585e-11
+        },
+        "slow": {
+          "frobenius": 2.6138448164605036e-15,
+          "linf": 1.3507727583488525e-15,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.00000780993828515186,
+              "linf": 0.000006965547066503361
+            },
+            {
+              "frobenius": 1.3857325728482069e-19,
+              "linf": 9.211368503669002e-20
+            },
+            {
+              "frobenius": 0.000007809938285592625,
+              "linf": 0.00000696554706679644
+            }
+          ],
+          "relative_cancellation_residual": 1.6734093925915687e-10
+        }
+      },
+      "seconds": 0.6236629030026961
+    }
+  ],
+  "boundaries": {
+    "new_future_arrays": 0,
+    "new_encoder_steps": 0,
+    "new_teacher_calls": 0,
+    "new_scientific_cohorts": 0,
+    "authority": "UNANCHORED",
+    "utility": "HOLD",
+    "adoption": "HOLD",
+    "retention": "NOT_ASSESSED",
+    "old_clock_observed": 5,
+    "old_clock_unknown": 1,
+    "original_TRAIN_launch_cost": "UNKNOWN",
+    "old_K3_per_step_total_timings": "MISSING",
+    "new_diagnostics_not_executed": "Variable-projection Hessian plan is separate; no extra optimization authorized."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-u",
+      "-c",
+      "\"\"\"One observation of the original cloud identities; never allocate or submit.\"\"\"\nfrom concurrent.futures import ThreadPoolExecutor\nfrom datetime import datetime, timezone\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport re\nimport subprocess\nimport time\n\n\nROOT = Path(\"/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/resource_status_after_gn_20261208_v1\")\nCOMMANDS = {\n    \"colab\": [\"/home/qian-qi/.local/bin/hepta-colab-account\", \"qiqian\", \"manage\", \"reconcile\", \"--key\",\n        \"hc-de67954247bdbee4daabba76bb5bb61c7d57fd5b\"],\n    \"kaggle\": [\"/home/qian-qi/.local/bin/hepta-kaggle-account\", \"qiqian\", \"batch\", \"--http-timeout\", \"30\", \"resume\", \"--request-id\",\n        \"hc-142fb3fa5a56eb613c2d59e03fde83359a64ee1a\"],\n}\nPUBLIC_KEYS = {\"ok\", \"state\", \"phase\", \"code\", \"error_code\", \"http_status\", \"api_error_code\", \"api_error_status\",\n    \"denied_permission\", \"rpc_action\", \"runtime_submit_attempts\", \"kernel_submit_attempts\", \"owned_runtime\",\n    \"owned_kernel\", \"remote_effect_unknown\", \"reservation_released\", \"allocation_confirmed\"}\n\n\ndef write(path, raw):\n    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)\n    with os.fdopen(fd, \"wb\") as out:\n        out.write(raw); out.flush(); os.fsync(out.fileno())\n    return {\"path\": str(path), \"bytes\": len(raw), \"sha256\": hashlib.sha256(raw).hexdigest()}\n\n\ndef public_fields(value, found):\n    if isinstance(value, dict):\n        for key, item in value.items():\n            if key in PUBLIC_KEYS and (item is None or isinstance(item, (bool, int, float)) or\n                    isinstance(item, str) and len(item) < 160 and re.fullmatch(r\"[A-Za-z0-9_./:-]+\", item)):\n                if {\"field\": key, \"value\": item} not in found:\n                    found.append({\"field\": key, \"value\": item})\n            public_fields(item, found)\n    elif isinstance(value, list):\n        for item in value:\n            public_fields(item, found)\n\n\ndef observe(provider):\n    began = time.perf_counter()\n    command = COMMANDS[provider]\n    timed_out = False\n    try:\n        done = subprocess.run(command, stdin=subprocess.DEVNULL, capture_output=True, timeout=55, check=False)\n        stdout, stderr, code = done.stdout, done.stderr, done.returncode\n    except subprocess.TimeoutExpired as error:\n        timed_out = True\n        stdout, stderr, code = error.stdout or b\"\", error.stderr or b\"\", None\n    stdout_pin = write(ROOT / (provider + \".stdout.private\"), stdout)\n    stderr_pin = write(ROOT / (provider + \".stderr.private\"), stderr)\n    fields, parsed = [], False\n    try:\n        public_fields(json.loads(stdout), fields); parsed = True\n    except (ValueError, TypeError):\n        pass\n    return {\"provider\": provider, \"original_identity\": command[-1], \"command\": command,\n        \"returncode\": code, \"CLI_timeout\": timed_out, \"stdout_is_JSON\": parsed,\n        \"public_status_fields\": fields, \"private_original_stdout\": stdout_pin, \"private_original_stderr\": stderr_pin,\n        \"seconds\": time.perf_counter() - began, \"observed_UTC\": datetime.now(timezone.utc).isoformat(),\n        \"new_allocation_or_kernel_submission_requested\": False, \"account_rotation\": False,\n        \"release_requested\": False, \"automatic_retry\": False,\n        \"this_read_cannot_reclassify_historical_unknown_cost_as_zero\": True}\n\n\ndef main():\n    began = time.perf_counter()\n    ROOT.mkdir(mode=0o700, exist_ok=False)\n    write(ROOT / \"INTENT.json\", (json.dumps({\"commands\": COMMANDS, \"original_identities_only\": True,\n        \"authorization\": \"root requested one current original-key read; no create, resend, release or account rotation\"}, indent=2) + \"\\n\").encode())\n    with ThreadPoolExecutor(max_workers=2) as pool:\n        results = list(pool.map(observe, COMMANDS))\n    receipt = {\"schema\": \"hepta.original-cloud-status-after-GN.v1\", \"results\": results,\n        \"seconds_before_receipt\": time.perf_counter() - began, \"raw_account_information_remains_owner_private\": True}\n    pin = write(ROOT / \"PUBLIC_RECEIPT.json\", (json.dumps(receipt, indent=2) + \"\\n\").encode())\n    print(json.dumps({**receipt, \"public_receipt\": pin}))\n\n\nif __name__ == \"__main__\":\n    main()\n"
+    ],
+    "created_unix_ms": 1796743698185,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a256451709-e37d-1cd03",
+    "idempotency_key": "ca1a-original-cloud-read-after-gn-v1-20261208",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a256451709-e37d-1cd03",
+    "request_digest": "712cf81eaf0e618ed7c292298ebb0c1dffbe61a2a4f666ee40bdcc529a0d4cdf",
+    "request_fingerprint": 8155165835930788238,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a256451709-e37d-1cd03"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a256451709-e37d-1cd03"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

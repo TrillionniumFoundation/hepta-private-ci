@@ -39,6 +39,7 @@ mod recovery;
 mod freeze_wire;
 #[path="fresh_goal_error_runtime.rs"]
 mod runtime;
+pub(crate) use runtime::PreparedFreshGoalErrorRuntimeV1;
 pub(crate) use recovery::recover_fresh_readout_original_v1;
 #[cfg(unix)]
 #[path="fresh_goal_error_artifact.rs"]
@@ -58,6 +59,8 @@ pub(crate) use recorded_sources::{RecordedFreshReadoutSourcesV1,RecordedFreshRea
 mod source_session;
 #[cfg(unix)]
 pub(crate) use source_session::{PreparedReadoutSourceSessionV2,SignedReadoutSourceSessionV2};
+#[cfg(unix)]
+pub(crate) use source_session::{ReadoutSourceSessionRecoveryPinsV2,RecoveredReadoutSourceSessionV2};
 #[cfg(test)]
 pub(crate) use source_session::recheck_source_session_window;
 #[cfg(unix)]
@@ -70,6 +73,29 @@ pub(crate) use source_issue::{IssuedReadoutSourceSessionV2,ReadoutSourceSessionI
 mod source_live;
 #[cfg(unix)]
 pub(crate) use source_live::{ReadoutSourceSessionLiveV2,ReadoutSourceSessionUseV2};
+#[cfg(unix)]
+#[path="fresh_goal_error_continued_sources.rs"]
+mod continued_sources;
+#[cfg(unix)]
+pub(crate) use continued_sources::PreparedContinuedReadoutSourcesV2;
+#[cfg(unix)]
+#[path="fresh_goal_error_continued_issue.rs"]
+mod continued_issue;
+#[cfg(unix)]
+pub(crate) use continued_issue::{RecordedContinuedReadoutSourcesV2,IssuedContinuedReadoutSourcesV2,ContinuedReadoutSourceIssueAttemptV2};
+#[cfg(unix)]
+#[path="fresh_goal_error_continued_live.rs"]
+mod continued_live;
+#[cfg(unix)]
+pub(crate) use continued_live::{ContinuedReadoutLiveV2,ContinuedNumericalSourceUseV2};
+#[cfg(unix)]
+#[path="fresh_goal_error_continued_authority.rs"]
+mod continued_authority;
+#[cfg(unix)]
+#[path="fresh_goal_error_continued_training.rs"]
+mod continued_training;
+#[cfg(unix)]
+pub(crate) use continued_training::{ContinuedReadoutTrainingAttemptV2,ContinuedReadoutTrainingCaptureV2,train_continued_goal_error_v2};
 
 pub(crate) const RECIPE: &str = "hepta.fresh-readout.actual-selected-software-failure.dev-fit.v1";
 

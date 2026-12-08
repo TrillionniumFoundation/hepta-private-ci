@@ -115,7 +115,7 @@ impl ToolFixture {
         owner: &RefCell<LearningArtifactOwnerService>, label: &str) -> TestResult<CapturedToolStateFreezeV1> {
         let windows = self.windows.iter().collect::<Vec<_>>();
         let outer = self.memory.with_current_replay_sources_v1(&self.grant.consumer, &self.grant.purpose, &self.uses, update_budget(), |live| {
-            with_tool_state_source_v1(live, source, lineage, owner, self.identity.parameter_scope(), &windows, |entry| self.roles.freeze(entry, &self.identity))
+            with_tool_state_source_v1(live, source, lineage, owner.into(), self.identity.parameter_scope(), &windows, |entry| self.roles.freeze(entry, &self.identity))
         }).await?;
         let source = native(outer.outcome)?;
         save(&self.context.root, &format!("{label}-FREEZE.json"), source.outcome.report())?;

@@ -63,6 +63,13 @@ impl ToolArtifactLineageV1 {
     }
     pub(crate) fn descriptor_bytes(&self) -> &[u8] { &self.descriptor }
     pub(crate) fn parameter_scope(&self) -> &str { &self.parameter_scope }
+    /// Time component only, after the enrolled owner performs its own final
+    /// protected-clock/floor check. This does not grant current ancestry.
+    pub(crate) fn recheck_observed_time(&self,now:u64) -> Result<()> {
+        if self.nodes.iter().any(|node|now<node.manifest.created_at || now>node.manifest.expires_at) {
+            return Err("complete Tool ancestry expired after its enrolled owner check".into());
+        }Ok(())
+    }
 
     /// The timestamp, registry and trust come from actual owner observation,
     /// not a caller clock, bool, withdrawal list, or retained checksum.

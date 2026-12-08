@@ -6,7 +6,7 @@ use crate::EventMemoryProcessConfigV1;
 use pretty_assertions::assert_eq;
 use std::time::Duration;
 
-pub(super) fn tool_root() -> Result<AuthoredToolStateRootV1> {
+pub(super) fn tool_profile() -> Result<(PolicyToolStateProcessConfigV1,PolicyToolStateIdentityV1)> {
     let raw:serde_json::Value=serde_json::from_slice(include_bytes!("../tests/fixtures/policy_tool_state_process/request-migrate-v1.json"))?;
     let expected=raw["expected_identity"].clone();
     let config=PolicyToolStateProcessConfigV1::new(EventMemoryProcessConfigV1 {
@@ -15,7 +15,11 @@ pub(super) fn tool_root() -> Result<AuthoredToolStateRootV1> {
         source_pins:expected["project_module_sha256"].as_object().ok_or("complete fixture identity")?.iter()
             .map(|(p,h)|Ok((PathBuf::from(p),codec::text(h)?.parse()?))).collect::<Result<_>>()?,maximum_elapsed:Duration::from_secs(5),
     })?;
-    AuthoredToolStateRootV1::initialize(&PolicyToolStateIdentityV1::from_process(&config,expected)?)
+    let identity=PolicyToolStateIdentityV1::from_process(&config,expected)?;
+    Ok((config,identity))
+}
+pub(super) fn tool_root() -> Result<AuthoredToolStateRootV1> {
+    AuthoredToolStateRootV1::initialize(&tool_profile()?.1)
 }
 
 #[test]

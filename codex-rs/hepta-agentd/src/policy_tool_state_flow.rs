@@ -6,21 +6,19 @@ use crate::{HostCurrentCutMemoryV1, PolicyToolStageReadEvidenceV2};
 use crate::cognitive_current_cut_host::HostCurrentReplaySourceEntryV1;
 use crate::current_artifact_replay_source::CurrentArtifactReplaySourceV1;
 use crate::file_learning_custody::FrozenToolStateDatasetV1;
-use crate::policy_tool_state_dataset::with_policy_tool_state_lineage_dataset_v1;
+use crate::policy_tool_state_dataset::{PolicyToolArtifactOwnerV1,with_policy_tool_state_lineage_dataset_v1};
 use crate::policy_tool_artifact_lineage::ToolArtifactLineageV1;
-use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
-use std::cell::RefCell;
 use codex_hepta_memory::{FederationConsumerAccess, SharedExperiencePurposeV1, SharedExperienceUseV1};
 use serde_json::json;
 
-pub(crate) struct PolicyToolStateSourcePlanV1<'a> {
+pub(crate) struct PolicyToolStateSourcePlanV1<'a,'realm> {
     pub(crate) memory: &'a HostCurrentCutMemoryV1,
     pub(crate) consumer: &'a FederationConsumerAccess,
     pub(crate) purpose: &'a SharedExperiencePurposeV1,
     pub(crate) uses: &'a [SharedExperienceUseV1],
     pub(crate) artifact: &'a mut CurrentArtifactReplaySourceV1,
     pub(crate) lineage: &'a ToolArtifactLineageV1,
-    pub(crate) artifact_owner: &'a RefCell<LearningArtifactOwnerService>,
+    pub(crate) artifact_owner: PolicyToolArtifactOwnerV1<'a,'realm>,
     pub(crate) windows: &'a [&'a PolicyToolStageReadEvidenceV2],
     pub(crate) frozen: &'a FrozenToolStateDatasetV1,
 }
@@ -32,7 +30,7 @@ pub(crate) struct ToolStateSourceOutcomeV1<T> {
     pub(crate) cost: Value,
 }
 pub(crate) fn with_tool_state_source_v1<T>(live: &HostCurrentReplaySourceEntryV1<'_>, artifact: &mut CurrentArtifactReplaySourceV1,
-    lineage: &ToolArtifactLineageV1, owner: &RefCell<LearningArtifactOwnerService>, parameter_scope: &str,
+    lineage: &ToolArtifactLineageV1, owner: PolicyToolArtifactOwnerV1<'_,'_>, parameter_scope: &str,
     windows: &[&PolicyToolStageReadEvidenceV2], consume: impl FnOnce(&PolicyToolStateDatasetEntryV1<'_>) -> T) -> Result<ToolStateSourceOutcomeV1<T>> {
     let read = artifact.with_current_source(live, |entry| with_policy_tool_state_lineage_dataset_v1(entry, lineage, owner, parameter_scope, windows, consume))?;
     let data = read.outcome?;
@@ -42,7 +40,7 @@ pub(crate) fn with_tool_state_source_v1<T>(live: &HostCurrentReplaySourceEntryV1
 }
 
 pub(crate) async fn update_policy_tool_state_v1(
-    source: PolicyToolStateSourcePlanV1<'_>, config: &PolicyToolStateProcessConfigV1,
+    source: PolicyToolStateSourcePlanV1<'_,'_>, config: &PolicyToolStateProcessConfigV1,
     identity: &PolicyToolStateIdentityV1, mode: PolicyToolStateModeV1, admin: &AuthorityLeaseRegistry,
     clock: &HostAnchoredAuthorityClockV1, attempt: LearningModelAttemptV1,
 ) -> Result<CapturedPolicyToolStateAttemptV1> {

@@ -1,5 +1,5 @@
 //! A final source-time callback scoped to the actual locked learning writer.
-//! Only the two owner-backed live source implementations can construct it.
+//! Only the closed owner-backed live source implementations can construct it.
 use super::*;
 
 pub(crate) struct ReadoutNumericalSourceEntryV1<'a> {

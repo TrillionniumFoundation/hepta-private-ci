@@ -1,0 +1,85 @@
+{
+  "actual_result_present": false,
+  "intent": {
+    "adoption": "NO_ADOPTION",
+    "all_source_clock_lease_deadline_limits_unchanged": true,
+    "argv": [
+      "/home/qian-qi/.cargo/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--test",
+      "research_fresh_readout_entry",
+      "-E",
+      "test(=normal_entry_runs_fresh_native_bce_artifact_cold_and_next_task_shadow)",
+      "--run-ignored",
+      "only",
+      "--test-threads",
+      "1",
+      "--retries",
+      "0",
+      "--success-output",
+      "immediate"
+    ],
+    "automatic_retries": 0,
+    "canonical_regression": {
+      "actual_original_test_passed": 1,
+      "complete_original_log_count_reconciled_without_new_test": true,
+      "original_job": "1a2561e60d8-e37d-1cb07",
+      "original_plural_only_count_failure_preserved": true
+    },
+    "config_sha256": "08c91941a20986928c775f642b5ba9182c2ac968def1bac28912f130e140c03e",
+    "execution_directory": "/home/qian-qi/hepta-cell-normal-fresh-readout-ca1a-20261208-v3-execution",
+    "frozen_files": 10812,
+    "frozen_source_manifest_sha256": "cf80270d593ca7ea3cd63991dadadacf59c0773d2c574f92ce31ec43a6599460",
+    "independent_science_n": 0,
+    "maximum_new_program_executions": 2,
+    "maximum_new_qwen_forwards": 4,
+    "planned_gradient_steps": 4,
+    "previous_actual_normal": {
+      "actual_prompt_tokens": 313,
+      "actual_qwen_forwards": 2,
+      "gradient_steps": 0,
+      "job": "1a255e4191d-e37d-1c7de",
+      "old_namespace_and_grants_reused": false,
+      "original_tasks_and_costs_preserved": true,
+      "result": "FAILED_TRAIN_PARSE"
+    },
+    "previous_full_package_result": "645_PASS_WITH_ORIGINAL_MISSING_CLI_COVERAGE_FAILURE_RETAINED_AND_SEPARATE_TWO_CLI_TESTS_PASS",
+    "previous_launch_wrapper": {
+      "error": "KeyError authority_lifetime_ms; before output or subprocess creation",
+      "forward_program_fit_calls": 0,
+      "job": "1a255e3b76e-e37d-1c7d5",
+      "state": "FAILED"
+    },
+    "previous_second_actual_normal": {
+      "actual_prompt_tokens": 313,
+      "actual_qwen_forwards": 2,
+      "gradient_steps": 0,
+      "job": "1a2560a8ec2-e37d-1c9dc",
+      "old_namespace_and_grants_reused": false,
+      "original_tasks_and_costs_preserved": true,
+      "result": "FAILED_NATIVE_CANONICAL_DECISION_JOIN"
+    },
+    "schema": "hepta.actual-normal-fresh-readout-launch.v3",
+    "source_commit": "6cb367e72dec0074609503cd25917f3b8539ee5f"
+  },
+  "logs": {
+    "TEST.stderr": {
+      "bytes": 127031,
+      "sha256": "a67f0492cdf14a3b446976857863fabb55ebce0aacd7b0cf2d4d641eddcd1cc8"
+    },
+    "TEST.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "original_bytes": 2845663,
+  "original_files": 135,
+  "postfix_complete": false,
+  "result": "FAILED_OR_PARTIAL_ORIGINALS_RETAINED",
+  "returncode": 100,
+  "source_unchanged": true,
+  "tests_after_fix_or_fmt": 0,
+  "wall_ns": 122159384734
+}

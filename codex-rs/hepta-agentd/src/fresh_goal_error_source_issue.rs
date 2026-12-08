@@ -20,7 +20,7 @@ pub(crate) struct IssuedReadoutSourceSessionV2<'a,'namespace> {
     pub(super) uses:Vec<SharedExperienceUseV1>,
 }
 
-fn description(original:&ReadoutSourceGrantAttemptV2) -> serde_json::Value {
+pub(super) fn description(original:&ReadoutSourceGrantAttemptV2) -> serde_json::Value {
     let returned=original.returned.as_ref().ok().map(|usage|serde_json::json!({
         "policy_id":usage.policy_id().as_str(),"policy_revision":usage.policy_revision(),"owner":usage.owner_id().as_str(),
         "consumer":usage.consumer().agent_id().as_str(),"workspace":usage.consumer().workspace_sha256().as_str(),

@@ -228,6 +228,24 @@ impl RegistryMemoryAuthorityV1 {
             .map_err(|e| E::Authority(e.to_string()))
     }
 
+    /// Time-only tightening inside an already live source scope. This neither
+    /// reads revocation state nor replaces current_token/with_verified_use.
+    pub(super) fn recheck_immutable_time(&self, now: u64) -> Result<()> {
+        let conservative_end = self.material.lease_expires_at_unix_seconds
+            .checked_mul(1000).ok_or(E::Invalid("Memory authority expiry overflow"))?;
+        if now < self.actual_lease.issued_at_unix_ms
+            || now >= self.actual_lease.expires_at_unix_ms || now >= conservative_end {
+            return Err(E::Authority("original Memory owner time window ended".into()));
+        }
+        Ok(())
+    }
+    /// Sample this actual owner's protected clock after all current I/O. It
+    /// grants no use and is only exposed through the still-live opaque entry.
+    pub(super) fn fresh_immutable_time(&self) -> Result<u64> {
+        let now=self.clock.now_unix_ms()?;
+        self.recheck_immutable_time(now)?;Ok(now)
+    }
+
     /// The only callback here publishes an already-selected, bounded local
     /// Pending frontier. No await, model call, or SQLite mutation is put under
     /// the kernel's revocation mutex. The durable intent is the linearization

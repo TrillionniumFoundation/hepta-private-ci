@@ -1,0 +1,7 @@
+# Root independent audit of fixed joint steps
+
+The complete 215 local metadata originals (5,268,509 bytes) match their preserved SHA256 and complete archive index. The 56 NPZ files remain remote; this audit checks their index and checkpoint identities without opening arrays. All 40 scalar joint gates, all eight original starting states, largest passing fixed-alpha selection, 56 checkpoint joins, 3,568 array descriptors, 40-fit accounting, and four absolute Hepta/ordinary risk comparisons were checked independently. Result: PASS, with 15 accepted trials, 25 rejected trials, 3 selected research points, and no new scientific sample or native adoption.
+
+The first local audit assertion compared rejection-list order against an independently ordered metric mapping. The original report uses mesh before the four risks; the independent mapping used mesh last. The audit now checks the complete unique rejection set. No original record, numerical gate, experiment, or result was changed or repeated. The final metadata/scalar audit took 0.110868659 seconds wall and 0.110868359 seconds CPU; these are local verification costs, not model execution costs.
+
+This is evidence integrity and scalar recomputation, not a second numerical reproduction or an interval certificate. The previously unresolved execution, missing timing records, native authorization, retention, and system-level comparison remain unresolved.

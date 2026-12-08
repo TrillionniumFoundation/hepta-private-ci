@@ -37,6 +37,12 @@ mod readout_artifact;
 pub(crate) use readout_artifact::{ResearchReadoutArtifactOwnerV1,ResearchToolStateArtifactOwnerV1};
 pub(crate) use readout_artifact::ReadoutSourceParentV2;
 pub(crate) use readout_artifact::ReadoutSourceSessionJournalV2;
+pub(crate) use readout_artifact::{ResearchToolStateHistoryV1,ResearchToolStateDerivedPublicationV1,publish_derived_tool_state_v1};
+#[path="research_tool_state_entry.rs"]
+mod tool_entry;
+pub use tool_entry::{ResearchToolOriginalReferenceV1,ResearchToolStateTaskV1,ResearchToolWindowReferenceV1,
+    ResearchToolStateResultV1,initialize_research_tool_state_v1};
+pub(crate) use readout_artifact::{encode_readout_manifest_chain_v1,decode_readout_manifest_chain_v1};
 
 #[derive(Clone, Debug)]
 pub struct ResearchLearningPathsV1 {

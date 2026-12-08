@@ -66,6 +66,12 @@ impl ResearchColdReadoutV1 {
         -> Result<ReadoutSourceParentV2<'a,'namespace>> {
         ReadoutSourceParentV2::from_fresh_cold(owner,&self.decoded,&self.root,&self.trained,&self.identity_sha256)
     }
+    /// Same original full parent, held by a host that will later publish a
+    /// continuation. No owner borrow or numerical authority escapes this call.
+    pub(crate) fn bind_managed_original_source_parent<'a,'namespace>(&self,owner:&'a std::cell::RefCell<ResearchReadoutArtifactOwnerV1<'namespace>>)
+        -> Result<ReadoutSourceParentV2<'a,'namespace>> {
+        ReadoutSourceParentV2::from_managed_fresh_cold(owner,&self.decoded,&self.root,&self.trained,&self.identity_sha256)
+    }
 
     pub(crate) fn payload_digest(&self) -> Digest32 {self.decoded.digest()}
     pub(crate) fn readout_digest(&self) -> Digest32 {self.decoded.readout_digest()}

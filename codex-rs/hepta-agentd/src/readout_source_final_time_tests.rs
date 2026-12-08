@@ -11,6 +11,8 @@ use std::cell::Cell;
 use std::time::Duration;
 use pretty_assertions::assert_eq;
 
+fn legacy_test_error(error:Box<dyn std::error::Error+Send+Sync>) -> Box<dyn std::error::Error> {error}
+
 #[tokio::test]
 async fn final_source_session_window_after_artifact_io_refuses_zero_scalar_calls() -> TestResult {
     let c=Context::new()?;let memory=c.initialize().await?;
@@ -21,8 +23,8 @@ async fn final_source_session_window_after_artifact_io_refuses_zero_scalar_calls
         paths:paths.clone(),namespace:"research:final-source-time-mechanism".into(),purpose_digest:digest("actual source time mechanics"),
         objective_digest:digest("authored scalar only; no Dataset or software label"),authority_lifetime_ms:300_000,
         clock_policy:HostAuthorityClockPolicyV1 {maximum_anchor_age:Duration::from_secs(300),maximum_wall_clock_skew:Duration::from_secs(5)},
-    })?;
-    let learning=namespace.learning()?;
+    }).map_err(legacy_test_error)?;
+    let learning=namespace.learning().map_err(legacy_test_error)?;
     // Only this test's actual newly generated, independently enrolled key.
     // No product entry accepts an arbitrary signature payload.
     let key=codex_hepta_supervisor::load_signing_key_from_path(&paths.custody_directory.join("evaluator.seed"))?;
@@ -41,7 +43,7 @@ async fn final_source_session_window_after_artifact_io_refuses_zero_scalar_calls
                     payload_digest:Digest32::of_bytes(&payload),signature:[0;64]};
                 original.signature=key.sign(&original.signing_bytes()).to_bytes();
                 let verified=verifier.verify(LearningEvidenceRoleV1::Evaluator,&original,&payload,prepared)?;
-                recheck_source_session_window(&verified,writer,prepared,expires,live.current_unix_milliseconds()?.0)?;
+                recheck_source_session_window(&verified,writer,prepared,expires,live.current_unix_milliseconds()?.0).map_err(legacy_test_error)?;
                 Ok((original,verified))
             })??;
             // A real wait models completed Artifact I/O crossing the source

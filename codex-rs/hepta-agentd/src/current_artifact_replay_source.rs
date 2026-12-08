@@ -73,6 +73,8 @@ pub(crate) struct CurrentArtifactReplayEntryV1<'a> {
     current: &'a dyn Fn() -> Result<ArtifactSourceObservationV1>,
     current_for_owner:
         &'a dyn Fn(&LearningArtifactOwnerService) -> Result<ArtifactSourceObservationV1>,
+    memory_current: &'a dyn Fn() -> Result<u64>,
+    memory_time: &'a dyn Fn(u64) -> Result<()>,
 }
 
 impl CurrentArtifactReplayEntryV1<'_> {
@@ -101,6 +103,9 @@ impl CurrentArtifactReplayEntryV1<'_> {
     pub(crate) fn check_current(&self) -> Result<()> {
         self.current_observation().map(|_| ())
     }
+    /// Actual Memory current-cut check without borrowing the Artifact writer.
+    pub(crate) fn current_memory_unix_ms(&self) -> Result<u64> { (self.memory_current)() }
+    pub(crate) fn recheck_memory_time(&self, now: u64) -> Result<()> { (self.memory_time)(now) }
 }
 
 /// A postcheck failure retains the original outcome, including any separately
@@ -315,12 +320,16 @@ impl CurrentArtifactReplaySourceV1 {
             self.refresh(memory, OwnerCheck::SameOwner(owner), &cost, |_| ())
                 .map(|(_, observation)| observation)
         };
+        let memory_current = || memory.current_unix_milliseconds().map(|now| now.0).map_err(Into::into);
+        let memory_time = |now| memory.recheck_immutable_time(now).map_err(Into::into);
         let entry = CurrentArtifactReplayEntryV1 {
             payload: &payload,
             spec: &spec,
             memory_sources: memory.sources(),
             current: &check,
             current_for_owner: &check_owner,
+            memory_current: &memory_current,
+            memory_time: &memory_time,
         };
         // The initial refresh has already checked original Memory, fresh
         // signed CURRENT, candidate eligibility and trailing Memory. Only

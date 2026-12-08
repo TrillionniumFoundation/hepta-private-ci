@@ -673,6 +673,9 @@ pub use research_learning_namespace::ResearchLearningNamespacePinV1;
 pub use research_learning_namespace::ResearchLearningNamespaceV1;
 #[cfg(unix)]
 pub use research_learning_namespace::ResearchLearningPathsV1;
+#[cfg(unix)]
+pub use research_learning_namespace::{ResearchToolOriginalReferenceV1,ResearchToolStateTaskV1,
+    ResearchToolWindowReferenceV1,ResearchToolStateResultV1,initialize_research_tool_state_v1};
 
 #[cfg(unix)]
 mod file_learning_custody;

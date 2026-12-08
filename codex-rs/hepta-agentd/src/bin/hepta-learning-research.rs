@@ -7,6 +7,7 @@ mod unix {
     use codex_hepta_agentd::{ResearchReadoutMemoryModeV1,ResearchFrozenProgramTaskV1,ResearchReadoutShadowPlanV1,execute_research_frozen_program_v1,execute_research_frozen_program_shadow_v1};
     use codex_hepta_agentd::{ResearchReadoutSourceSessionPlanV2,execute_research_frozen_program_session_shadow_v2};
     use codex_hepta_agentd::{ResearchFreshReadoutTaskV1,train_research_fresh_readout_v1,train_publish_research_fresh_readout_v1,recover_research_fresh_readout_v1};
+    use codex_hepta_agentd::{ResearchToolStateTaskV1,initialize_research_tool_state_v1};
     use codex_hepta_contracts::{AuthorityClock,HostAuthorityClockPolicyV1};
     use codex_hepta_types::Digest32;
     use serde::Deserialize;
@@ -80,6 +81,8 @@ mod unix {
         TrainPublishFreshReadout { schema:String,data_directory:PathBuf,custody_directory:PathBuf,expected_pin:ResearchLearningNamespacePinV1,clock_policy:ClockPolicy,
             task:ResearchFreshReadoutTaskV1 },
         RecoverFreshReadout { schema:String,directory:PathBuf,original_return_sha256:String },
+        InitializeToolState { schema:String,data_directory:PathBuf,custody_directory:PathBuf,expected_pin:ResearchLearningNamespacePinV1,clock_policy:ClockPolicy,
+            task:ResearchToolStateTaskV1 },
     }
     pub(super) fn run() -> Result<()> {
         let args:Vec<_>=std::env::args_os().skip(1).collect();
@@ -170,6 +173,16 @@ mod unix {
                 persist(&output,&serde_json::to_vec(&serde_json::json!({"schema":"hepta.research-frozen-program-source-session-command-receipt.v2",
                     "request_sha256":expected.to_string(),"program":result.receipt()}))?)?;
                 result.completion().map_err(|error|format!("original source-session/program retained; completion refused: {error}"))?;
+                return Ok(());
+            }
+            Request::InitializeToolState {schema,data_directory,custody_directory,expected_pin,clock_policy,task}=> {
+                if schema!="hepta.research-tool-state-initialize-command.v1" {return Err("unknown Tool state initialization command schema".into());}
+                let namespace=ResearchLearningNamespaceV1::open(ResearchLearningPathsV1 {data_directory,custody_directory},expected_pin,clock_policy.native())?;
+                let runtime=tokio::runtime::Builder::new_current_thread().enable_all().build()?;
+                let captured=runtime.block_on(initialize_research_tool_state_v1(&namespace,task))?;
+                persist(&output,&serde_json::to_vec(&serde_json::json!({"schema":"hepta.research-tool-state-initialize-command-receipt.v1",
+                    "request_sha256":expected.to_string(),"original":captured.receipt()}))?)?;
+                captured.completion().map_err(|error|format!("original Tool initialization retained; checked completion refused: {error}"))?;
                 return Ok(());
             }
             Request::RecoverFreshReadout {schema,directory,original_return_sha256}=> {

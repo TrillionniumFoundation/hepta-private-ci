@@ -87,7 +87,7 @@ impl RecordedFreshReadoutLiveV1<'_, '_> {
             let cut=self.sources.freeze.current_source_cut_v1(writer,self.sources.owner.clock.now_unix_ms()?)?;
             let current=|| -> Result<u64> {
                 self.sources.owner.learning.require_current_owner_roots()?;
-                let fresh=self.entry.current_unix_milliseconds()?.0;
+                let fresh=self.entry.final_current_unix_milliseconds()?.0;
                 cut.recheck_current_time(fresh)?;
                 for proof in &self.sources.proofs {proof.current(writer,fresh)?;}Ok(fresh)
             };

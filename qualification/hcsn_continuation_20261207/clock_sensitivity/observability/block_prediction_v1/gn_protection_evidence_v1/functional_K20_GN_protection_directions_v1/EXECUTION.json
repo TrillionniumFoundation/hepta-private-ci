@@ -1,0 +1,28 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "-u",
+    "-c",
+    "import runpy,sys;from pathlib import Path;p=Path(sys.argv[1]);sys.path.insert(0,str(p));sys.argv=[str(p/'diagnose_gn_protection.py')]+sys.argv[2:];runpy.run_path(sys.argv[0],run_name='__main__')",
+    "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_protection_directions_v1/source",
+    "--output",
+    "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_protection_directions_v1/results",
+    "--source-commit",
+    "93c6363a69ec80c03a2200e81763546d4b359c22",
+    "--source-manifest-sha256",
+    "a43119bc36951f06441faee088432108777b7d092bb6fa6753e0b7d43bb74d30"
+  ],
+  "pid": 891795,
+  "exit_code": 0,
+  "seconds_child_and_log_fsync": 1.1879245070158504,
+  "source_preparation_seconds": 0.024037864990532398,
+  "wrapper_seconds_before_receipt": 1.2119767289841548,
+  "wrapper_process_seconds_before_receipt": 0.012157181999999996,
+  "child_user_seconds": 0.939419,
+  "child_system_seconds": 0.071107,
+  "original_unknown_directory_absent_after": true,
+  "source_commit": "93c6363a69ec80c03a2200e81763546d4b359c22",
+  "no_automatic_retry": true
+}

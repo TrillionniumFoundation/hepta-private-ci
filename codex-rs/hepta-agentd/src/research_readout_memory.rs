@@ -49,8 +49,8 @@ impl ResearchReadoutMemoryV1 {
         self.memory.current_anchor().await?;
         let view=self.0.identity.view();
         let original=self.admin.read_lease(view.lease_id)?.ok_or("original source authority lease absent")?;
-        if original.revision!=view.lease_revision {return Err("original source authority revision changed".into());}
-        self.memory.current_anchor().await?;Ok(original.expires_at_unix_ms)
+        if original.lease.revision!=view.lease_revision {return Err("original source authority revision changed".into());}
+        self.memory.current_anchor().await?;Ok(original.lease.expires_at_unix_ms)
     }
     pub(crate) async fn close(self) -> Result<()> { self.0.close().await }
 }

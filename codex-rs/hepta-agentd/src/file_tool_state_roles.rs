@@ -4,7 +4,7 @@
 use super::*;
 use crate::policy_tool_state_codec::PolicyToolStateIdentityV1;
 use crate::policy_tool_state_dataset::PolicyToolStateDatasetEntryV1;
-use codex_hepta_learning_ledger::verify_signed_independent_roles_v1;
+use codex_hepta_learning_ledger::{VerifiedLearningEvidenceV1,verify_signed_independent_roles_v1};
 use serde_json::{Value, json};
 
 pub(crate) struct FileToolStateDatasetRolesV1 {
@@ -40,6 +40,7 @@ impl CapturedToolStateFreezeV1 {
 
 pub(crate) struct FrozenToolStateDatasetEntryV1<'a> {
     frozen: &'a FrozenToolStateDatasetV1,
+    source: &'a PolicyToolStateDatasetEntryV1<'a>,
     current: &'a dyn Fn() -> Result<()>,
 }
 impl FrozenToolStateDatasetEntryV1<'_> {
@@ -48,6 +49,26 @@ impl FrozenToolStateDatasetEntryV1<'_> {
     pub(crate) fn digest(&self) -> Digest32 { self.frozen.digest() }
     pub(crate) fn parameter_scope(&self) -> &str { self.frozen.parameter_scope() }
     pub(crate) fn proposal_digest(&self) -> Digest32 { Digest32::of_bytes(&self.frozen.proposal) }
+    /// The caller already performed full source admission. This last role
+    /// scope holds the real Ledger writer and never reenters its Artifact owner.
+    pub(crate) fn with_verified_roles<T>(&self, consume: impl FnOnce(&ToolStateFinalRoleGateV1<'_>) -> T) -> Result<T> {
+        self.frozen.with_verified_roles(self.source, consume)
+    }
+}
+
+/// Only created under the original locked Ledger, Memory cut and SQLite Replay
+/// scope. It tightens already verified windows; it cannot construct CURRENT.
+pub(crate) struct ToolStateFinalRoleGateV1<'a> {
+    observed: VerifiedLearningEvidenceV1,
+    evaluated: VerifiedLearningEvidenceV1,
+    source: &'a PolicyToolStateDatasetEntryV1<'a>,
+}
+impl ToolStateFinalRoleGateV1<'_> {
+    pub(crate) fn recheck_observed_time(&self, now: u64) -> Result<()> {
+        self.source.recheck_immutable_time(now)?;
+        verify_signed_independent_roles_v1(&self.observed, &self.evaluated, now)?;
+        Ok(())
+    }
 }
 
 pub(crate) struct FrozenToolStateDatasetOutcomeV1<T> {
@@ -171,17 +192,27 @@ impl FrozenToolStateDatasetV1 {
         if source.signing_payload() != self.proposal.as_slice() || source.parameter_scope() != self.parameter_scope {
             return Err("original Tool Dataset body, prior Artifact, sources or exact Replay grants changed".into());
         }
-        self.roles.evaluator.learning.try_with_writer(|writer| -> Result<()> {
+        // Complete source I/O precedes the final authenticated role scope.
+        // A trailing large source read must not stale a successful role check.
+        source.check_current()?;
+        self.with_verified_roles(source, |_| ())
+    }
+
+    fn with_verified_roles<T>(&self, source: &PolicyToolStateDatasetEntryV1<'_>,
+        consume: impl FnOnce(&ToolStateFinalRoleGateV1<'_>) -> T) -> Result<T> {
+        self.roles.evaluator.learning.try_with_writer(|writer| -> Result<T> {
             self.roles.observer.verify(writer, &self.observation, &self.observation_payload)?;
             self.roles.evaluator.verify(writer, &self.freeze, &self.freeze_payload)?;
             let now = self.roles.evaluator.current(writer)?;
             let verifier = writer.verifier();
             let observed = verifier.verify(LearningEvidenceRoleV1::Observer, &self.observation, &self.observation_payload, now)?;
             let evaluated = verifier.verify(LearningEvidenceRoleV1::Evaluator, &self.freeze, &self.freeze_payload, now)?;
-            verify_signed_independent_roles_v1(&observed, &evaluated, now)?;
-            Ok(())
-        })??;
-        source.check_current()
+            source.current_memory_unix_ms()?;
+            let gate=ToolStateFinalRoleGateV1 { observed,evaluated,source };
+            gate.recheck_observed_time(self.roles.evaluator.clock.now_unix_ms()?)?;
+            // No Ledger/Artifact reentry or await inside this synchronous call.
+            Ok(consume(&gate))
+        })?
     }
 
     /// Synchronous use stays inside the caller's actual Memory/Artifact cut.
@@ -199,7 +230,7 @@ impl FrozenToolStateDatasetV1 {
             let result = self.require_current(source);
             calls.set(calls.get() + 1); nanos.set(nanos.get() + began.elapsed().as_nanos()); result
         };
-        let entry = FrozenToolStateDatasetEntryV1 { frozen:self, current:&current };
+        let entry = FrozenToolStateDatasetEntryV1 { frozen:self, source, current:&current };
         let consuming = std::time::Instant::now();
         let outcome = consume(&entry);
         let source_and_role_postcheck = entry.check_current();

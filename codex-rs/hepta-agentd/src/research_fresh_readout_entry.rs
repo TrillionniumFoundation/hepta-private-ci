@@ -64,6 +64,14 @@ async fn train(namespace:&ResearchLearningNamespaceV1,task:ResearchFreshReadoutT
     }
     let root=AuthoredGoalErrorRootV1::from_original_bytes(&read_pinned(&task.authored_root,task.authored_root_sha256.parse()?,128*1024)?,task.authored_root_sha256.parse()?)?;
     let references=task.original_receptions.iter().map(reference).collect::<Result<Vec<_>>>()?;
+    let plan=FreshGoalErrorFitPlanV1 {steps:task.steps,requested_learning_rate:task.requested_learning_rate,
+        l2:task.l2,maximum_elapsed_micros:task.maximum_numerical_elapsed_micros};
+    plan.validate()?;
+    // No new Dataset proof, Replay or ModelUpdate exists during this complete
+    // image read. Old PROGRAM facts use their existing recorded-owner API;
+    // namespace, credential and Memory expiry are never extended here.
+    let prepared_runtime=fresh::PreparedFreshGoalErrorRuntimeV1::capture()?;
+    let runtime_preparation_completed_original_unix_ms=namespace.clock().now_unix_ms()?;
     let memory=namespace.open_readout_memory(&root).await?;
     let outcome:Result<serde_json::Value>=async {
         let owner=Arc::new(RegisteredSoftwareOutcomeOwnerV1::new(memory.memory.clone(),memory.access.clone(),namespace.learning()?,
@@ -72,13 +80,13 @@ async fn train(namespace:&ResearchLearningNamespaceV1,task:ResearchFreshReadoutT
             inclusion_policy_digest:Digest32::of_bytes(fresh::RECIPE.as_bytes())};
         let evaluator=namespace.evaluator(freeze.clone(),60_000)?;
         let payload=owner.fresh_snapshot_payload(&freeze).await?;
+        prepared_runtime.require_same_process()?;
         let signed=evaluator.sign_original_snapshot(&payload,namespace.clock().now_unix_ms()?)?;
         let dataset=owner.prepare_fresh_dataset(root,freeze,&signed,&references).await?;
-        let captured=fresh::train_fresh_goal_error_v1(&dataset,&FreshGoalErrorFitPlanV1 {steps:task.steps,requested_learning_rate:task.requested_learning_rate,
-            l2:task.l2,maximum_elapsed_micros:task.maximum_numerical_elapsed_micros},&memory.consumer,&memory.admin,FreshGoalErrorTrainingAttemptV1 {
+        let captured=fresh::train_fresh_goal_error_v1(&dataset,&plan,&memory.consumer,&memory.admin,FreshGoalErrorTrainingAttemptV1 {
                 attempt_id:task.attempt_id.clone(),model_lease_id:task.model_lease_id.clone(),directory:task.directory.clone(),lease_lifetime_ms:task.model_lease_lifetime_ms,
                 replay_budget:SharedReplayConsumerBudgetV1 {maximum_content_bytes:task.maximum_source_bytes,maximum_elapsed_micros:task.maximum_source_elapsed_micros},
-            }).await?;
+            },prepared_runtime).await?;
         let checked=captured.checked_original().map(|model|model.digest().to_string()).map_err(|error|error.to_string());
         let publication=if publish {Some(publication::publish(namespace,&dataset,&captured,&memory.consumer,
             SharedReplayConsumerBudgetV1 {maximum_content_bytes:task.maximum_source_bytes,maximum_elapsed_micros:task.maximum_source_elapsed_micros},&task.directory).await)} else {None};
@@ -98,6 +106,7 @@ async fn train(namespace:&ResearchLearningNamespaceV1,task:ResearchFreshReadoutT
     let receipt=serde_json::json!({"schema":"hepta.research-fresh-readout-result.v1","namespace_pin":namespace.pin(),"original_command":task,
         "fit":outcome.as_ref().ok(),"error":outcome.as_ref().err().map(ToString::to_string),"namespace_postcheck":current,"memory_close":close,
         "completion":completion,"total_elapsed_nanos":started.elapsed().as_nanos(),"new_encoder_forwards":0,"program_reexecutions":0,
+        "runtime_preparation_completed_original_unix_ms":runtime_preparation_completed_original_unix_ms,
         "independent_science_n":0,"adoption":"NO_ADOPTION"});
     if task.directory.is_dir() {write_new(&task.directory.join("NORMAL-RESULT.json"),&serde_json::to_vec(&receipt)?)?;File::open(&task.directory)?.sync_all()?;}
     Ok(ResearchFreshReadoutResultV1 {receipt,completion})

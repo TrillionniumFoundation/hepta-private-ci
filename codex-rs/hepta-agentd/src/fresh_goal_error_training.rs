@@ -47,8 +47,12 @@ fn implementation_digest() -> Digest32 {
 }
 
 pub(crate) async fn train_fresh_goal_error_v1(dataset:&FreshGoalErrorDatasetV1,plan:&FreshGoalErrorFitPlanV1,
-    consumer:&FederationConsumerAccess,model_admin:&AuthorityLeaseRegistry,attempt:FreshGoalErrorTrainingAttemptV1) -> Result<FreshGoalErrorTrainingCaptureV1> {
-    let started=std::time::Instant::now();plan.validate()?;
+    consumer:&FederationConsumerAccess,model_admin:&AuthorityLeaseRegistry,attempt:FreshGoalErrorTrainingAttemptV1,
+    prepared_runtime:PreparedFreshGoalErrorRuntimeV1) -> Result<FreshGoalErrorTrainingCaptureV1> {
+    // Full preparation cost remains in the attempt's elapsed/offset, even
+    // though the new Evaluator window is created only after the image hash.
+    let started=prepared_runtime.started();let after_preparation=std::time::Instant::now();plan.validate()?;
+    prepared_runtime.require_same_process()?;
     if consumer.agent_id()!=dataset.owner.memory.owner_agent_id() || !attempt.directory.is_absolute()
         || !attempt.directory.parent().is_some_and(std::path::Path::is_dir)
         || !(1_000..=60_000).contains(&attempt.lease_lifetime_ms)
@@ -56,7 +60,7 @@ pub(crate) async fn train_fresh_goal_error_v1(dataset:&FreshGoalErrorDatasetV1,p
         || model_admin.read_lease(&attempt.model_lease_id)?.is_some() { return Err("actual original consumer and unused bounded fresh fit attempt required".into()); }
     std::fs::DirBuilder::new().mode(0o700).create(&attempt.directory)?;
     File::open(attempt.directory.parent().ok_or("fit parent absent")?)?.sync_all()?;
-    let code=implementation_digest();let rows=serde_json::to_vec(&dataset.rows)?;let runtime=super::runtime::capture()?;
+    let code=implementation_digest();let rows=serde_json::to_vec(&dataset.rows)?;let runtime=prepared_runtime.bytes();
     let intent=serde_json::to_vec(&serde_json::json!({"schema":"hepta.fresh-readout.bce-intent.v1","recipe":RECIPE,
         "attempt_id":attempt.attempt_id,"training_code_sha256":code.to_string(),"authored_root_sha256":dataset.root.digest().to_string(),
         "external_frozen_basis_sha256":dataset.root.basis().digest().to_string(),"dataset_sha256":dataset.digest.to_string(),
@@ -70,7 +74,7 @@ pub(crate) async fn train_fresh_goal_error_v1(dataset:&FreshGoalErrorDatasetV1,p
         "source_preprocessing_elapsed_nanos":dataset.preprocessing_elapsed_nanos(),"independent_science_n":0,"adoption":"NO_ADOPTION"}))?;
     for (name,bytes) in [("INTENT.json",intent.as_slice()),("AUTHORED-ROOT.bin",dataset.root.payload()),
         ("ROWS.json",rows.as_slice()),("COMPLETE-SOURCES.bin",dataset.complete_sources()),("NATIVE-DATASET-FREEZE.json",dataset.original_freeze.as_slice()),
-        ("TRAINING-RUNTIME.json",runtime.as_slice())] { write_new(&attempt.directory.join(name),bytes)?; }
+        ("TRAINING-RUNTIME.json",runtime)] { write_new(&attempt.directory.join(name),bytes)?; }
     File::open(&attempt.directory)?.sync_all()?;
     let purpose=dataset.replay_purpose();let now=dataset.owner.clock.now_unix_ms()?;
     let expires=i64::try_from(now/1000)?.checked_add(120).ok_or("fresh Replay expiry overflow")?;
@@ -129,6 +133,9 @@ pub(crate) async fn train_fresh_goal_error_v1(dataset:&FreshGoalErrorDatasetV1,p
         "dataset_postcheck_error":capture.dataset_postcheck.as_ref().err().map(ToString::to_string),
         "source_postcheck_error":capture.source_postcheck.as_ref().err().map(ToString::to_string),
         "source_scope_elapsed_nanos":output.elapsed_nanos,"actual_total_elapsed_nanos":started.elapsed().as_nanos(),
+        "runtime_preparation_elapsed_nanos":prepared_runtime.elapsed_nanos(),
+        "after_runtime_preparation_training_elapsed_nanos":after_preparation.elapsed().as_nanos(),
+        "elapsed_scope":"same-process complete runtime preparation through this original return; normal command also retains its full elapsed cost",
         "numerical_progress":numerical.progress,"arithmetic_count_scope":"selected executed scalar operation categories; elapsed covers all work; not total hardware FLOPs",
         "new_encoder_forwards":0,"program_reexecutions":0,"independent_science_n":0,"adoption":"NO_ADOPTION"});
     // Historical return capture remains possible after lease expiry/revocation.
@@ -137,7 +144,7 @@ pub(crate) async fn train_fresh_goal_error_v1(dataset:&FreshGoalErrorDatasetV1,p
         let mut originals=std::collections::BTreeMap::new();
         for (name,bytes) in [("INTENT.json",intent.as_slice()),("AUTHORED-ROOT.bin",dataset.root.payload()),
             ("ROWS.json",rows.as_slice()),("COMPLETE-SOURCES.bin",dataset.complete_sources()),("MODEL-LEASE.json",lease_bytes.as_slice()),("ADMITTED.json",admitted.as_slice()),
-            ("NATIVE-DATASET-FREEZE.json",dataset.original_freeze.as_slice()),("TRAINING-RUNTIME.json",runtime.as_slice())] {
+            ("NATIVE-DATASET-FREEZE.json",dataset.original_freeze.as_slice()),("TRAINING-RUNTIME.json",runtime)] {
             let digest=Digest32::of_bytes(bytes);
             crate::cell_semantic_process::read_pinned(&attempt.directory.join(name),digest,16*1024*1024)?;
             originals.insert(name,digest.to_string());

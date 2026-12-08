@@ -13,6 +13,19 @@ use codex_hepta_types::StableId;
 use std::collections::BTreeSet;
 use std::sync::Arc;
 
+#[path="fresh_goal_error_source_originals.rs"]
+mod source_originals;
+pub(crate) use source_originals::ReadoutSourceSessionRecoveryPinsV2;
+#[path="fresh_goal_error_source_recovery.rs"]
+mod source_recovery;
+pub(crate) use source_recovery::RecoveredReadoutSourceSessionV2;
+#[path="fresh_goal_error_source_history.rs"]
+mod source_history;
+#[path="fresh_goal_error_source_successor.rs"]
+mod source_successor;
+#[path="fresh_goal_error_source_capture.rs"]
+mod source_capture;
+
 pub(crate) struct PreparedReadoutSourceSessionV2<'a,'namespace> {
     pub(super) provenance:OriginalReadoutProvenanceV2,
     pub(super) parent:ReadoutSourceParentV2<'a,'namespace>,
@@ -39,6 +52,43 @@ pub(crate) fn recheck_source_session_window(authority:&VerifiedLearningEvidenceV
     }Ok(())
 }
 
+// Descriptive operation identity shared by actual dispatch and exact original
+// reconstruction. The returned digest supplies no signing or Replay authority.
+fn successor_operation(payload:&[u8],evidence:&SignedLearningEvidenceV1,index:usize) -> Result<Sha256Digest> {
+    Ok(Sha256Digest::for_bytes(&serde_json::to_vec(&("hepta.readout-source-session.actual-successor.v2",index,
+        Digest32::of_bytes(payload).to_string(),evidence.signing_bytes(),evidence.signature.to_vec()))?))
+}
+
+fn original_policy_requests(provenance:&OriginalReadoutProvenanceV2,memory:&ResearchReadoutMemoryV1,expires:i64)
+    -> Result<(Vec<SharedReplayPredecessorV1>,Vec<SharedExperienceGrantV1>,Vec<serde_json::Value>)> {
+    let purpose=SharedExperiencePurposeV1::Replay {parameter_scope:format!("authored-goal-error:{}",provenance.root.digest()),artifact_consumer:memory.consumer.agent_id().clone()};
+    let raw:serde_json::Value=serde_json::from_slice(&provenance.original_uses)?;
+    let descriptors=raw["sources"].as_array().ok_or("original complete Replay descriptions absent")?;
+    if raw["schema"]!="hepta.fresh-readout.original-Replay-uses.v1" || raw["parameter_scope"]!=memory.parameter_scope()
+        || raw["artifact_consumer"]!=memory.consumer.agent_id().as_str() || descriptors.len()!=provenance.originals.len() {
+        return Err("original Replay family, recipient or source coverage differs".into());
+    }
+    let mut predecessors=Vec::new();let mut requests=Vec::new();let mut unique=BTreeSet::new();
+    for value in descriptors {
+        let id=value["memory"]["id"]["memory_id"].as_str().ok_or("original Replay Memory identity absent")?;
+        let original=provenance.originals.iter().find(|original|original.memory.id.memory_id.as_str()==id).ok_or("original Replay source omitted")?;
+        let revision=value["policy_revision"].as_u64().ok_or("original policy revision absent")?;
+        let old_expiry=value["expires_at_unix_seconds"].as_i64().ok_or("original policy expiry absent")?;
+        let policy_id=Sha256Digest::parse(value["policy_id"].as_str().ok_or("original policy identity absent")?)?;
+        let exact=serde_json::json!({"policy_id":policy_id.as_str(),"policy_revision":revision,"owner":provenance.owner.memory.owner_agent_id().as_str(),
+            "consumer":memory.consumer.agent_id().as_str(),"workspace":memory.consumer.workspace_sha256().as_str(),
+            "expires_at_unix_seconds":old_expiry,"memory":original.memory});
+        if !unique.insert(id) || revision==0 || value!=&exact || expires<=old_expiry {
+            return Err("complete original policy and a distinct later bounded authorization required".into());
+        }
+        let request=SharedExperienceGrantV1 {memory_id:original.memory.id.memory_id.clone(),memory_revision:original.memory.id.revision,
+            consumer:memory.consumer.clone(),purpose:purpose.clone(),expires_at_unix_seconds:expires};
+        predecessors.push(SharedReplayPredecessorV1 {policy_id,policy_revision:revision,owner_id:provenance.owner.memory.owner_agent_id().clone(),
+            original_request:SharedExperienceGrantV1 {expires_at_unix_seconds:old_expiry,..request.clone()},content_sha256:original.memory.content_sha256.clone()});
+        requests.push(request);
+    }Ok((predecessors,requests,descriptors.clone()))
+}
+
 impl RegisteredSoftwareOutcomeOwnerV1 {
     pub(crate) async fn prepare_readout_source_session_v2<'a,'namespace>(self:&Arc<Self>,
         decoded:&DecodedFreshReadoutArtifactV1,parent:ReadoutSourceParentV2<'a,'namespace>,memory:&ResearchReadoutMemoryV1,
@@ -60,33 +110,7 @@ impl RegisteredSoftwareOutcomeOwnerV1 {
             .min(source_expiry).min(parent.original_authority_expiry_ms()?);
         let expires=i64::try_from(expiry/1000)?;
         if expires<=i64::try_from(now/1000)? {return Err("original authorities leave no new source-session window".into());}
-        let purpose=SharedExperiencePurposeV1::Replay {parameter_scope:format!("authored-goal-error:{}",provenance.root.digest()),
-            artifact_consumer:memory.consumer.agent_id().clone()};
-        let raw:serde_json::Value=serde_json::from_slice(&provenance.original_uses)?;
-        let descriptors=raw["sources"].as_array().ok_or("original complete Replay descriptions absent")?;
-        if raw["schema"]!="hepta.fresh-readout.original-Replay-uses.v1" || raw["parameter_scope"]!=memory.parameter_scope()
-            || raw["artifact_consumer"]!=memory.consumer.agent_id().as_str() || descriptors.len()!=provenance.originals.len() {
-            return Err("original Replay family, recipient or source coverage differs".into());
-        }
-        let mut predecessors=Vec::new();let mut requests=Vec::new();let mut unique=BTreeSet::new();
-        for value in descriptors {
-            let id=value["memory"]["id"]["memory_id"].as_str().ok_or("original Replay Memory identity absent")?;
-            let original=provenance.originals.iter().find(|original|original.memory.id.memory_id.as_str()==id).ok_or("original Replay source omitted")?;
-            let revision=value["policy_revision"].as_u64().ok_or("original policy revision absent")?;
-            let old_expiry=value["expires_at_unix_seconds"].as_i64().ok_or("original policy expiry absent")?;
-            let policy_id=Sha256Digest::parse(value["policy_id"].as_str().ok_or("original policy identity absent")?)?;
-            let exact=serde_json::json!({"policy_id":policy_id.as_str(),"policy_revision":revision,"owner":self.memory.owner_agent_id().as_str(),
-                "consumer":memory.consumer.agent_id().as_str(),"workspace":memory.consumer.workspace_sha256().as_str(),
-                "expires_at_unix_seconds":old_expiry,"memory":original.memory});
-            if !unique.insert(id) || revision==0 || value!=&exact || expires<=old_expiry {
-                return Err("complete original policy and a distinct later bounded authorization required".into());
-            }
-            let request=SharedExperienceGrantV1 {memory_id:original.memory.id.memory_id.clone(),memory_revision:original.memory.id.revision,
-                consumer:memory.consumer.clone(),purpose:purpose.clone(),expires_at_unix_seconds:expires};
-            predecessors.push(SharedReplayPredecessorV1 {policy_id,policy_revision:revision,owner_id:self.memory.owner_agent_id().clone(),
-                original_request:SharedExperienceGrantV1 {expires_at_unix_seconds:old_expiry,..request.clone()},content_sha256:original.memory.content_sha256.clone()});
-            requests.push(request);
-        }
+        let (predecessors,requests,descriptors)=original_policy_requests(&provenance,memory,expires)?;
         let observed_parent=parent.current_description()?;let observed_memory=self.memory.current_anchor().await?;
         let payload=serde_json::to_vec(&serde_json::json!({"schema":"hepta.fresh-readout.Replay-successor-intent.v2","session_id":session.as_str(),
             "artifact_parent_observation":observed_parent,"observed_memory_anchor":observed_memory,
@@ -185,8 +209,7 @@ impl SignedReadoutSourceSessionV2<'_, '_> {
         if !std::ptr::eq(owner,self.memory().as_ref()) {return Err("new source grant requires the exact original Memory owner".into());}
         let previous=self.prepared.predecessors.get(index).ok_or("original source-session index absent")?;
         let request=self.prepared.requests.get(index).ok_or("new source-session request absent")?;
-        let operation=Sha256Digest::for_bytes(&serde_json::to_vec(&("hepta.readout-source-session.actual-successor.v2",index,
-            Digest32::of_bytes(&self.prepared.payload).to_string(),self.original.signing_bytes(),self.original.signature.to_vec()))?);
+        let operation=successor_operation(&self.prepared.payload,&self.original,index)?;
         Ok((&self.prepared.provenance.owner.access,previous,request,operation))
     }
 }

@@ -23,7 +23,7 @@ impl ResearchToolStatePublicationV1 {
             "new_workers":0,"independent_goal_error_labels":0,"independent_science_n":0,"adoption":"NO_ADOPTION","retry_authorized":false})
     }
 }
-fn receipt(value:&ArtifactPublicationReceiptV1) -> Value {
+pub(super) fn receipt(value:&ArtifactPublicationReceiptV1) -> Value {
     json!({"operation_id":value.operation_id.as_str(),"admission_digest":value.admission_digest.to_string(),"registry_head_digest":value.registry_head_digest.to_string(),
         "witness_digest":value.witness_digest.to_string(),"state_digest":value.state_digest.to_string(),"acknowledged_at":value.acknowledged_at,"grants_any":value.authority.grants_any()})
 }
@@ -106,7 +106,7 @@ impl ResearchToolStateArtifactOwnerV1<'_> {
 }
 
 impl ResearchArtifactOwnerV1<'_> {
-    fn require_tool_manifest_current(&self,full:&ValidatedArtifactManifestV2) -> Result<()> {
+    pub(super) fn require_tool_manifest_current(&self,full:&ValidatedArtifactManifestV2) -> Result<()> {
         let view=self.owner.current_registry_view(self.current()?)?;
         if full.manifest.kind!=ArtifactKind::Policy || view.registry().manifest(&full.manifest.artifact_id)!=Some(&projection(full))
             || !view.registry().is_eligible(&full.manifest.artifact_id)

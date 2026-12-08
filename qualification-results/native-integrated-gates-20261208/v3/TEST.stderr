@@ -1,0 +1,3352 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261208-isolated-rust-v3/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#libc@0.2.186` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#parking_lot_core@0.9.12` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#portable-atomic@1.13.1` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#libc@0.2.186` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#thiserror@2.0.21` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.19` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#getrandom@0.4.3` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.154` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#num-traits@0.2.19` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#prettyplease@0.2.37` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#clang-sys@1.8.1` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#bindgen@0.72.1` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#aws-lc-sys@0.45.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#aws-lc-rs@1.18.1` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#ring@0.17.14` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#icu_normalizer_data@2.2.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#icu_properties_data@2.2.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zerocopy@0.8.37` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#crossbeam-utils@0.8.21` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#rustix@1.1.6` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#getrandom@0.3.4` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#rustls@0.23.46` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#httparse@1.10.1` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#crc32fast@1.5.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#anyhow@1.0.103` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.154` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#ahash@0.8.12` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#crossbeam-epoch@0.9.20` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#rustversion@1.0.22` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#openssl-sys@0.9.117` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#openssl@0.10.81` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#oid-registry@0.8.1` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#native-tls@0.2.14` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#rayon-core@1.13.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#syn@1.0.109` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#schemars@0.8.22` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#cookie@0.18.3` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#ref-cast@1.0.25` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zstd-sys@2.1.2+zstd.1.5.7` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#mime_guess@2.0.5` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#typeid@1.0.3` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zstd-safe@8.2.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#erased-serde@0.4.10` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#allocative@0.3.6` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#logos-codegen@0.15.1` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#blake3@1.8.7` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#nix@0.28.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#rama-http-headers@0.3.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#starlark_map@0.14.2` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#icu_locale_data@2.2.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#paste@1.0.15` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#memoffset@0.9.1` which wasn't produced by cargo metadata
+warning: warning: saw package ID `path+file:///home/qian-qi/hepta-cell-closure-ca1a-runtime-20261208-isolated-rust-v3/codex-rs/third_party/starlark-0.14.2-blake3-backport#starlark@0.14.2` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#icu_decimal_data@2.2.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#rama-dns@0.3.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `path+file:///home/qian-qi/hepta-cell-closure-ca1a-runtime-20261208-isolated-rust-v3/codex-rs/third_party/curve25519-dalek-4.1.3#curve25519-dalek@4.1.3` which wasn't produced by cargo metadata
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:51:17
+    |
+ 51 |                   unsafe {
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: `#[warn(unused_unsafe)]` (part of `#[warn(unused)]`) on by default
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:86:17
+    |
+ 86 |                   unsafe { core::arch::x86_64::$add_intrinsic(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:105:17
+    |
+105 |                   unsafe { core::arch::x86_64::$sub_intrinsic(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:115:17
+    |
+115 |                   unsafe { core::arch::x86_64::_mm256_and_si256(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:125:17
+    |
+125 |                   unsafe { core::arch::x86_64::_mm256_xor_si256(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:152:17
+    |
+152 |                   unsafe { core::arch::x86_64::$shl_intrinsic(self.0, N).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:157:17
+    |
+157 |                   unsafe { core::arch::x86_64::$shr_intrinsic(self.0, N).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:162:17
+    |
+162 |                   unsafe { core::arch::x86_64::$extract_intrinsic(self.0, N) as $lane_ty }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:51:17
+    |
+ 51 |                   unsafe {
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:86:17
+    |
+ 86 |                   unsafe { core::arch::x86_64::$add_intrinsic(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:105:17
+    |
+105 |                   unsafe { core::arch::x86_64::$sub_intrinsic(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:115:17
+    |
+115 |                   unsafe { core::arch::x86_64::_mm256_and_si256(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:125:17
+    |
+125 |                   unsafe { core::arch::x86_64::_mm256_xor_si256(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:152:17
+    |
+152 |                   unsafe { core::arch::x86_64::$shl_intrinsic(self.0, N).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:157:17
+    |
+157 |                   unsafe { core::arch::x86_64::$shr_intrinsic(self.0, N).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:162:17
+    |
+162 |                   unsafe { core::arch::x86_64::$extract_intrinsic(self.0, N) as $lane_ty }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:258:9
+    |
+258 |         unsafe {
+    |         ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:270:9
+    |
+270 |         unsafe { u64x4(core::arch::x86_64::_mm256_set1_epi64x(x as i64)) }
+    |         ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:309:9
+    |
+309 |         unsafe {
+    |         ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:322:9
+    |
+322 |         unsafe { u32x8(core::arch::x86_64::_mm256_set1_epi32(x as i32)) }
+    |         ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:335:9
+    |
+335 |         unsafe { core::arch::x86_64::_mm256_mul_epu32(self.0, rhs.0).into() }
+    |         ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+  --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:68:5
+   |
+68 |     unsafe {
+   |     ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+  --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:89:5
+   |
+89 |     unsafe {
+   |     ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:432:13
+    |
+432 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:456:13
+    |
+456 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:479:28
+    |
+479 |         let c9_19: u32x8 = unsafe {
+    |                            ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:663:13
+    |
+663 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: `curve25519-dalek` (lib) generated 27 warnings
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#heapless@0.8.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#thiserror@1.0.69` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#nix@0.30.1` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#tree-sitter-language@0.1.7` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#windows_x86_64_gnu@0.52.6` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#tree-sitter-powershell@0.26.4` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#tree-sitter-bash@0.25.1` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#tree-sitter@0.25.10` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#crossbeam-utils@0.8.21` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#rustls@0.23.46` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#num-traits@0.2.19` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#libsqlite3-sys@0.39.1` which wasn't produced by cargo metadata
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/i18n-config-0.4.8/src/lib.rs:144:9
+    |
+144 |         &self,
+    |         ^^^^^ the lifetime is elided here
+145 |     ) -> Result<Option<(&'_ Crate, &'_ I18nConfig)>, I18nConfigError> {
+    |                          ^^ ^^^^^   ^^ the same lifetime is elided here
+    |                          |  |
+    |                          |  the same lifetime is hidden here
+    |                          the same lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+145 |     ) -> Result<Option<(&'_ Crate<'_>, &'_ I18nConfig)>, I18nConfigError> {
+    |                                  ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/i18n-config-0.4.8/src/lib.rs:155:26
+    |
+155 |     pub fn active_config(&self) -> Result<Option<(&'_ Crate, &'_ I18nConfig)>, I18nConfigError> {
+    |                          ^^^^^                     ^^ ^^^^^   ^^ the same lifetime is elided here
+    |                          |                         |  |
+    |                          |                         |  the same lifetime is hidden here
+    |                          |                         the same lifetime is elided here
+    |                          the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+155 |     pub fn active_config(&self) -> Result<Option<(&'_ Crate<'_>, &'_ I18nConfig)>, I18nConfigError> {
+    |                                                            ++++
+
+warning: `i18n-config` (lib) generated 2 warnings (run `cargo fix --lib -p i18n-config` to apply 2 suggestions)
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:204:55
+    |
+204 |     use time::format_description::BorrowedFormatItem::Literal;
+    |                                                       ^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated tuple variant `time::format_description::Component::Year`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:208:52
+    |
+208 |     const YEAR: BorrowedFormatItem<'_> = Component(Year({
+    |                                                    ^^^^
+
+warning: use of deprecated struct `time::format_description::modifier::Year`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:209:35
+    |
+209 |         let mut value = modifier::Year::default();
+    |                                   ^^^^
+
+warning: use of deprecated unit variant `time::format_description::modifier::YearRepr::Full`: used only in the deprecated `Year` component
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:211:42
+    |
+211 |         value.repr = modifier::YearRepr::Full;
+    |                                          ^^^^
+
+warning: use of deprecated tuple variant `time::format_description::Component::Month`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:217:53
+    |
+217 |     const MONTH: BorrowedFormatItem<'_> = Component(Month({
+    |                                                     ^^^^^
+
+warning: use of deprecated struct `time::format_description::modifier::Month`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:218:35
+    |
+218 |         let mut value = modifier::Month::default();
+    |                                   ^^^^^
+
+warning: use of deprecated unit variant `time::format_description::modifier::MonthRepr::Numerical`: used only in the deprecated `Month` component
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:220:43
+    |
+220 |         value.repr = modifier::MonthRepr::Numerical;
+    |                                           ^^^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::Component::Hour`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:231:52
+    |
+231 |     const HOUR: BorrowedFormatItem<'_> = Component(Hour({
+    |                                                    ^^^^
+
+warning: use of deprecated struct `time::format_description::modifier::Hour`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:232:35
+    |
+232 |         let mut value = modifier::Hour::default();
+    |                                   ^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:272:13
+    |
+272 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:274:13
+    |
+274 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:276:23
+    |
+276 |             Optional(&Literal(b" ")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:277:23
+    |
+277 |             Optional(&Literal(b"T")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:279:13
+    |
+279 |             Literal(b":"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:281:23
+    |
+281 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:283:23
+    |
+283 |             Optional(&Literal(b".")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:286:23
+    |
+286 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:294:13
+    |
+294 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:296:13
+    |
+296 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:298:13
+    |
+298 |             Literal(b" "),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:300:13
+    |
+300 |             Literal(b":"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:302:23
+    |
+302 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:304:23
+    |
+304 |             Optional(&Literal(b".")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:306:23
+    |
+306 |             Optional(&Literal(b"Z")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:313:13
+    |
+313 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:315:13
+    |
+315 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:317:13
+    |
+317 |             Literal(b"T"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:319:13
+    |
+319 |             Literal(b":"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:321:23
+    |
+321 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:323:23
+    |
+323 |             Optional(&Literal(b".")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:325:23
+    |
+325 |             Optional(&Literal(b"Z")),
+    |                       ^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::padding`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:210:9
+    |
+210 |         value.padding = modifier::Padding::Zero;
+    |         ^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::repr`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:211:9
+    |
+211 |         value.repr = modifier::YearRepr::Full;
+    |         ^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::iso_week_based`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:212:9
+    |
+212 |         value.iso_week_based = false;
+    |         ^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::sign_is_mandatory`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:213:9
+    |
+213 |         value.sign_is_mandatory = false;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Month::padding`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:219:9
+    |
+219 |         value.padding = modifier::Padding::Zero;
+    |         ^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Month::repr`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:220:9
+    |
+220 |         value.repr = modifier::MonthRepr::Numerical;
+    |         ^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Month::case_sensitive`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:221:9
+    |
+221 |         value.case_sensitive = true;
+    |         ^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Hour::padding`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:233:9
+    |
+233 |         value.padding = modifier::Padding::Zero;
+    |         ^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Hour::is_12_hour_clock`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:234:9
+    |
+234 |         value.is_12_hour_clock = false;
+    |         ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `sqlx-sqlite` (lib) generated 40 warnings
+warning: unexpected `cfg` condition name: `fuzzing`
+   --> third_party/age-0.11.5-i18n/src/lib.rs:452:7
+    |
+452 | #[cfg(fuzzing)]
+    |       ^^^^^^^
+    |
+    = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(fuzzing)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(fuzzing)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: `age` (lib) generated 1 warning
+warning: `sqlx-sqlite` (lib) generated 40 warnings (40 duplicates)
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#aws-types@1.6.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#getrandom@0.4.3` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#object@0.37.3` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#rustix@1.1.6` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#nix@0.31.3` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#findshlibs@0.10.2` which wasn't produced by cargo metadata
+warning: warning: saw package ID `path+file:///home/qian-qi/hepta-cell-closure-ca1a-runtime-20261208-isolated-rust-v3/codex-rs/third_party/rmcp-3.9.0-time#rmcp@3.9.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#sentry-contexts@0.46.1` which wasn't produced by cargo metadata
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:708:29
+    |
+708 |     pub fn authorize_url<S>(&self, state_fn: S) -> AuthorizationRequest
+    |                             ^^^^^                  ^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                             |
+    |                             the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+708 |     pub fn authorize_url<S>(&self, state_fn: S) -> AuthorizationRequest<'_>
+    |                                                                        ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:775:29
+    |
+775 |     pub fn authorize_url<S>(&self, state_fn: S) -> Result<AuthorizationRequest, ConfigurationError>
+    |                             ^^^^^                         ^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                             |
+    |                             the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+775 |     pub fn authorize_url<S>(&self, state_fn: S) -> Result<AuthorizationRequest<'_>, ConfigurationError>
+    |                                                                               ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:817:40
+    |
+817 |     pub fn exchange_client_credentials(&self) -> ClientCredentialsTokenRequest<TE, TR> {
+    |                                        ^^^^^     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                                        |
+    |                                        the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+817 |     pub fn exchange_client_credentials(&self) -> ClientCredentialsTokenRequest<'_, TE, TR> {
+    |                                                                                +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:830:26
+    |
+830 |     pub fn exchange_code(&self, code: AuthorizationCode) -> CodeTokenRequest<TE, TR> {
+    |                          ^^^^^ the lifetime is elided here  ^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+830 |     pub fn exchange_code(&self, code: AuthorizationCode) -> CodeTokenRequest<'_, TE, TR> {
+    |                                                                              +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:916:9
+    |
+916 |         &self,
+    |         ^^^^^ the lifetime is elided here
+917 |     ) -> Result<ClientCredentialsTokenRequest<TE, TR>, ConfigurationError> {
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+917 |     ) -> Result<ClientCredentialsTokenRequest<'_, TE, TR>, ConfigurationError> {
+    |                                               +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:935:9
+    |
+935 |         &self,
+    |         ^^^^^ the lifetime is elided here
+936 |         code: AuthorizationCode,
+937 |     ) -> Result<CodeTokenRequest<TE, TR>, ConfigurationError> {
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+937 |     ) -> Result<CodeTokenRequest<'_, TE, TR>, ConfigurationError> {
+    |                                  +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1045:33
+     |
+1045 |     pub fn exchange_device_code(&self) -> DeviceAuthorizationRequest<TE> {
+     |                                 ^^^^^     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |                                 |
+     |                                 the lifetime is elided here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1045 |     pub fn exchange_device_code(&self) -> DeviceAuthorizationRequest<'_, TE> {
+     |                                                                      +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1094:9
+     |
+1094 |         &self,
+     |         ^^^^^ the lifetime is elided here
+1095 |     ) -> Result<DeviceAuthorizationRequest<TE>, ConfigurationError> {
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1095 |     ) -> Result<DeviceAuthorizationRequest<'_, TE>, ConfigurationError> {
+     |                                            +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1234:9
+     |
+1234 |         &self,
+     |         ^^^^^ the lifetime is elided here
+1235 |         token: RT,
+1236 |     ) -> Result<RevocationRequest<RT, TRE>, ConfigurationError> {
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1236 |     ) -> Result<RevocationRequest<'_, RT, TRE>, ConfigurationError> {
+     |                                   +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1282:9
+     |
+1282 |         &self,
+     |         ^^^^^ the lifetime is elided here
+1283 |         token: RT,
+1284 |     ) -> Result<RevocationRequest<RT, TRE>, ConfigurationError> {
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1284 |     ) -> Result<RevocationRequest<'_, RT, TRE>, ConfigurationError> {
+     |                                   +++
+
+warning: `oauth2` (lib) generated 10 warnings (run `cargo fix --lib -p oauth2` to apply 10 suggestions)
+warning: constant `JSON_RPC_BODY_PREVIEW_LEN` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:280:18
+    |
+280 | pub(crate) const JSON_RPC_BODY_PREVIEW_LEN: usize = 256;
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `json_rpc_body_preview` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:283:15
+    |
+283 | pub(crate) fn json_rpc_body_preview(body: &[u8]) -> Cow<'static, str> {
+    |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `json_rpc_parse_error_message` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:300:15
+    |
+300 | pub(crate) fn json_rpc_parse_error_message(err: &serde_json::Error, body: &[u8]) -> String {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `legacy_discover_response` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:431:15
+    |
+431 | pub(super) fn legacy_discover_response(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `validate_custom_header` is never used
+  --> third_party/rmcp-3.9.0-time/src/transport/common/http_header.rs:31:15
+   |
+31 | pub(crate) fn validate_custom_header(name: &http::HeaderName) -> Result<(), String> {
+   |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `extract_scope_from_header` is never used
+  --> third_party/rmcp-3.9.0-time/src/transport/common/http_header.rs:50:15
+   |
+50 | pub(crate) fn extract_scope_from_header(header: &str) -> Option<String> {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated function `new` is never used
+  --> third_party/rmcp-3.9.0-time/src/transport/common/client_side_sse.rs:41:8
+   |
+40 | impl SseEventSizeLimiter {
+   | ------------------------ associated function in this implementation
+41 |     fn new(max_size: usize) -> Self {
+   |        ^^^
+
+warning: function `bounded_sse_stream` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/common/client_side_sse.rs:147:15
+    |
+147 | pub(crate) fn bounded_sse_stream<S, E>(stream: S, max_event_size: usize) -> BoxedSseResponse
+    |               ^^^^^^^^^^^^^^^^^^
+
+warning: `rmcp` (lib) generated 8 warnings
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#assert_cmd@2.1.2` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#pulldown-cmark@0.10.3` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#stop-words@0.9.0` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#owo-colors@4.3.0` which wasn't produced by cargo metadata
+warning: associated function `new` is never used
+   --> ext/hepta-memory/src/cognitive/mod.rs:274:19
+    |
+273 | impl CognitiveExtension {
+    | ----------------------- associated function in this implementation
+274 |     pub(crate) fn new(runtime: CognitiveRuntime) -> Self {
+    |                   ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `codex-hepta-memory-extension` (lib) generated 1 warning
+warning: function `read_restart_journal` is never used
+   --> hepta-supervisor/src/restart_journal.rs:390:15
+    |
+390 | pub(crate) fn read_restart_journal(
+    |               ^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `restore_window` is never used
+   --> hepta-supervisor/src/restart_journal.rs:433:15
+    |
+433 | pub(crate) fn restore_window(
+    |               ^^^^^^^^^^^^^^
+
+warning: methods `reset_restart_budget_for_release`, `reset_restart_budget`, and `restore_restart_budget` are never used
+  --> hepta-supervisor/src/restart_state.rs:37:19
+   |
+19 | impl<D: ProcessDriver> Supervisor<D> {
+   | ------------------------------------ methods in this implementation
+...
+37 |     pub(crate) fn reset_restart_budget_for_release(
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+47 |     pub(crate) fn reset_restart_budget(
+   |                   ^^^^^^^^^^^^^^^^^^^^
+...
+64 |     pub(crate) fn restore_restart_budget(
+   |                   ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `reset_slot_restart_budget` is never used
+   --> hepta-supervisor/src/restart_state.rs:147:4
+    |
+147 | fn reset_slot_restart_budget<P>(slot: &mut AgentSlot<P>) {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: fields `restart_window_started_at`, `restart_window_started_unix_millis`, `restart_automatic`, and `restart_exhausted` are never read
+   --> hepta-supervisor/src/runtime.rs:153:9
+    |
+145 | pub(crate) struct AgentSlot<P> {
+    |                   --------- fields in this struct
+...
+153 |     pub restart_window_started_at: Option<Instant>,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+154 |     pub restart_window_started_unix_millis: Option<u64>,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+155 |     pub restart_retry_at: Option<Instant>,
+156 |     pub restart_automatic: bool,
+    |         ^^^^^^^^^^^^^^^^^
+157 |     pub restart_after_exit: bool,
+158 |     pub restart_exhausted: bool,
+    |         ^^^^^^^^^^^^^^^^^
+
+warning: `codex-hepta-supervisor` (lib) generated 5 warnings
+   Compiling codex-hepta-agentd v0.0.0 (/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261208-isolated-rust-v3/codex-rs/hepta-agentd)
+   Compiling codex-hepta-memory v0.0.0 (/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261208-isolated-rust-v3/codex-rs/hepta-memory)
+warning: unused imports: `PolicyToolStateSourcePlanV1`, `update_policy_tool_state_v1`, and `with_tool_state_source_v1`
+  --> hepta-agentd/src/policy_tool_state_update.rs:18:23
+   |
+18 | pub(crate) use flow::{PolicyToolStateSourcePlanV1, update_policy_tool_state_v1, with_tool_state_source_v1};
+   |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `PolicyToolStateArtifactMaterialV1`
+  --> hepta-agentd/src/policy_tool_state_update.rs:21:27
+   |
+21 | pub(crate) use artifact::{PolicyToolStateArtifactMaterialV1, PROFILE as POLICY_TOOL_STATE_ARTIFACT_PROFILE};
+   |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `BUNDLE_PROFILE`
+  --> hepta-agentd/src/fresh_goal_error.rs:48:88
+   |
+48 | pub(crate) use artifact::{DecodedFreshReadoutArtifactV1,FreshReadoutArtifactMaterialV1,BUNDLE_PROFILE};
+   |                                                                                        ^^^^^^^^^^^^^^
+
+warning: unused imports: `ReadoutSourceSessionRecoveryPinsV2` and `RecoveredReadoutSourceSessionV2`
+  --> hepta-agentd/src/fresh_goal_error.rs:63:33
+   |
+63 | pub(crate) use source_session::{ReadoutSourceSessionRecoveryPinsV2,RecoveredReadoutSourceSessionV2};
+   |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `ReadoutSourceSessionIssueAttemptV2`
+  --> hepta-agentd/src/fresh_goal_error.rs:70:60
+   |
+70 | pub(crate) use source_issue::{IssuedReadoutSourceSessionV2,ReadoutSourceSessionIssueAttemptV2};
+   |                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `ReadoutSourceSessionUseV2`
+  --> hepta-agentd/src/fresh_goal_error.rs:75:57
+   |
+75 | pub(crate) use source_live::{ReadoutSourceSessionLiveV2,ReadoutSourceSessionUseV2};
+   |                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `request::imported_count_parameter_scope_v1`
+  --> hepta-agentd/src/cognitive_imported_observation.rs:29:16
+   |
+29 | pub(crate) use request::imported_count_parameter_scope_v1;
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `ResearchToolStateMemoryV1`
+  --> hepta-agentd/src/research_learning_namespace.rs:34:57
+   |
+34 | pub(crate) use readout_memory::{ResearchReadoutMemoryV1,ResearchToolStateMemoryV1};
+   |                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `publication::ResearchReadoutPublicationV1`
+  --> hepta-agentd/src/research_readout_artifact.rs:18:16
+   |
+18 | pub(crate) use publication::ResearchReadoutPublicationV1;
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `ResearchColdReadoutV1` and `ResearchReadoutShadowV1`
+  --> hepta-agentd/src/research_readout_artifact.rs:25:23
+   |
+25 | pub(crate) use cold::{ResearchColdReadoutV1,ResearchReadoutShadowV1};
+   |                       ^^^^^^^^^^^^^^^^^^^^^ ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `ResearchReadoutNumericalLeaseV1`, `ResearchReadoutRankingAttemptV1`, and `ResearchReadoutRankingProposalV1`
+  --> hepta-agentd/src/research_readout_artifact.rs:26:32
+   |
+26 | pub(crate) use cold::ranking::{ResearchReadoutNumericalLeaseV1,ResearchReadoutRankingAttemptV1,ResearchReadoutRankingProposalV1};
+   |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `tool_root_publication::ResearchToolStatePublicationV1`
+  --> hepta-agentd/src/research_readout_artifact.rs:31:16
+   |
+31 | pub(crate) use tool_root_publication::ResearchToolStatePublicationV1;
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `tool_cold::ResearchToolStateHistoryV1`
+  --> hepta-agentd/src/research_readout_artifact.rs:36:16
+   |
+36 | pub(crate) use tool_cold::ResearchToolStateHistoryV1;
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `ResearchReadoutArtifactOwnerV1`
+  --> hepta-agentd/src/research_learning_namespace.rs:37:35
+   |
+37 | pub(crate) use readout_artifact::{ResearchReadoutArtifactOwnerV1,ResearchToolStateArtifactOwnerV1};
+   |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `CapturedToolStateFreezeV1`
+  --> hepta-agentd/src/file_learning_custody.rs:24:29
+   |
+24 | pub(crate) use tool_state::{CapturedToolStateFreezeV1, FileToolStateDatasetRolesV1, FrozenToolStateDatasetEntryV1, FrozenToolStateDa...
+   |                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `ReadoutSourceSessionSignatureAttemptV2`
+  --> hepta-agentd/src/file_learning_custody.rs:32:70
+   |
+32 | pub(crate) use readout_session::{FileReadoutSourceSessionEvaluatorV2,ReadoutSourceSessionSignatureAttemptV2};
+   |                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+   Compiling codex-hepta-intelligence-eval v0.0.0 (/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261208-isolated-rust-v3/codex-rs/hepta-intelligence-eval)
+warning: field `sequence` is never read
+   --> hepta-agentd/src/browser_servo.rs:317:5
+    |
+316 | struct DecodedFrame {
+    |        ------------ field in this struct
+317 |     sequence: u64,
+    |     ^^^^^^^^
+    |
+    = note: `DecodedFrame` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `observe` is never used
+   --> hepta-agentd/src/cell_learning_runtime.rs:223:19
+    |
+116 | impl AgentdCellLearningObservationOwnerV1 {
+    | ----------------------------------------- method in this implementation
+...
+223 |     pub(crate) fn observe(
+    |                   ^^^^^^^
+
+warning: methods `append` and `append_with_delivery` are never used
+  --> hepta-agentd/src/cognitive_retrieval_learning.rs:32:19
+   |
+24 | impl CognitiveRetrievalLearningSink {
+   | ----------------------------------- methods in this implementation
+...
+32 |     pub(crate) fn append(
+   |                   ^^^^^^
+...
+52 |     pub(crate) fn append_with_delivery(
+   |                   ^^^^^^^^^^^^^^^^^^^^
+
+warning: method `require_recorded_source_current` is never used
+   --> hepta-agentd/src/observed_goal_error_shadow.rs:153:25
+    |
+ 70 | impl ObservedGoalErrorShadowV1 {
+    | ------------------------------ method in this implementation
+...
+153 |     pub(crate) async fn require_recorded_source_current(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `require_historical_prospective_current` is never used
+   --> hepta-agentd/src/observed_goal_error_prospective.rs:155:25
+    |
+ 37 | impl ObservedGoalErrorShadowV1 {
+    | ------------------------------ method in this implementation
+...
+155 |     pub(crate) async fn require_historical_prospective_current(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: field `handle` is never read
+  --> hepta-agentd/src/plasticity_learning_producer.rs:24:5
+   |
+23 | pub(crate) struct AgentdLearningPlasticityProducerV1 {
+   |                   ---------------------------------- field in this struct
+24 |     handle: PlasticityRuntimeHandleV1,
+   |     ^^^^^^
+   |
+   = note: `AgentdLearningPlasticityProducerV1` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: methods `submit_parameter` and `submit_topology` are never used
+  --> hepta-agentd/src/plasticity_learning_producer.rs:32:25
+   |
+27 | impl AgentdLearningPlasticityProducerV1 {
+   | --------------------------------------- methods in this implementation
+...
+32 |     pub(crate) async fn submit_parameter(
+   |                         ^^^^^^^^^^^^^^^^
+...
+40 |     pub(crate) async fn submit_topology(
+   |                         ^^^^^^^^^^^^^^^
+
+warning: struct `CompletedEventMemoryUpdateV1` is never constructed
+ --> hepta-agentd/src/event_memory_completed.rs:8:19
+  |
+8 | pub(crate) struct CompletedEventMemoryUpdateV1 {
+  |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `checkpoint`, `checkpoint_digest`, and `request_digest` are never used
+  --> hepta-agentd/src/event_memory_completed.rs:14:19
+   |
+13 | impl CompletedEventMemoryUpdateV1 {
+   | --------------------------------- methods in this implementation
+14 |     pub(crate) fn checkpoint(&self) -> &[u8] {
+   |                   ^^^^^^^^^^
+...
+17 |     pub(crate) fn checkpoint_digest(&self) -> Digest32 {
+   |                   ^^^^^^^^^^^^^^^^^
+...
+20 |     pub(crate) fn request_digest(&self) -> Digest32 {
+   |                   ^^^^^^^^^^^^^^
+
+warning: method `completed` is never used
+  --> hepta-agentd/src/event_memory_completed.rs:26:19
+   |
+25 | impl CapturedEventMemoryUpdateV1 {
+   | -------------------------------- method in this implementation
+26 |     pub(crate) fn completed(
+   |                   ^^^^^^^^^
+
+warning: function `check_manifest` is never used
+   --> hepta-agentd/src/event_memory_completed.rs:135:4
+    |
+135 | fn check_manifest(request: &RawObject, response: &RawObject) -> Result<()> {
+    |    ^^^^^^^^^^^^^^
+
+warning: function `observer_content_digest` is never used
+   --> hepta-agentd/src/event_memory_completed.rs:242:4
+    |
+242 | fn observer_content_digest(evidence: &RawObject) -> Result<Digest32> {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `BOOTSTRAP` is never used
+  --> hepta-agentd/src/event_memory_process.rs:23:18
+   |
+23 | pub(super) const BOOTSTRAP: &str = "import sys,runpy,signal;root=sys.argv[1];signal.signal(signal.SIGALRM,signal.SIG_DFL);signal.set...
+   |                  ^^^^^^^^^
+
+warning: struct `EventMemoryProcessTerminalV1` is never constructed
+  --> hepta-agentd/src/event_memory_process.rs:27:19
+   |
+27 | pub(crate) struct EventMemoryProcessTerminalV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `CapturedEventMemoryUpdateV1` is never constructed
+  --> hepta-agentd/src/event_memory_process.rs:44:19
+   |
+44 | pub(crate) struct CapturedEventMemoryUpdateV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `PreparedEventMemoryWorkerV1` is never constructed
+  --> hepta-agentd/src/event_memory_process.rs:52:19
+   |
+52 | pub(crate) struct PreparedEventMemoryWorkerV1<'a> {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated functions `prepare` and `prepare_profile` are never used
+  --> hepta-agentd/src/event_memory_process.rs:66:19
+   |
+64 | impl<'a> PreparedEventMemoryWorkerV1<'a> {
+   | ---------------------------------------- associated functions in this implementation
+65 |     /// This must run before acquiring a live source or ModelUpdate scope.
+66 |     pub(crate) fn prepare(
+   |                   ^^^^^^^
+...
+73 |     pub(crate) fn prepare_profile(config: &'a EventMemoryProcessConfigV1, directory: &Path, profile: LearningProcessProfileV1) -> Re...
+   |                   ^^^^^^^^^^^^^^^
+
+warning: method `submit` is never used
+  --> hepta-agentd/src/event_memory_process_submit.rs:11:19
+   |
+ 8 | impl PreparedEventMemoryWorkerV1<'_> {
+   | ------------------------------------ method in this implementation
+...
+11 |     pub(crate) fn submit(
+   |                   ^^^^^^
+
+warning: enum `LearningProcessProfileV1` is never used
+ --> hepta-agentd/src/learning_process_profile.rs:9:17
+  |
+9 | pub(crate) enum LearningProcessProfileV1 { EventCounts, ToolState }
+  |                 ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `TOOL_BOOTSTRAP` is never used
+  --> hepta-agentd/src/learning_process_profile.rs:11:7
+   |
+11 | const TOOL_BOOTSTRAP: &str = "import sys,runpy,signal;root=sys.argv[1];signal.signal(signal.SIGALRM,signal.SIG_DFL);signal.setitimer...
+   |       ^^^^^^^^^^^^^^
+
+warning: multiple methods are never used
+  --> hepta-agentd/src/learning_process_profile.rs:14:19
+   |
+13 | impl LearningProcessProfileV1 {
+   | ----------------------------- methods in this implementation
+14 |     pub(crate) fn package(self) -> &'static str {
+   |                   ^^^^^^^
+...
+17 |     pub(crate) fn required_files(self) -> &'static [&'static str] {
+   |                   ^^^^^^^^^^^^^^
+...
+25 |     pub(crate) fn namespace(self) -> Option<&'static [u8]> {
+   |                   ^^^^^^^^^
+...
+28 |     pub(crate) fn bootstrap(self) -> &'static str {
+   |                   ^^^^^^^^^
+...
+31 |     pub(crate) fn schemas(self) -> [&'static str; 3] {
+   |                   ^^^^^^^
+...
+37 |     pub(crate) fn io_limit(self) -> usize { match self { Self::EventCounts => 4*1024*1024, Self::ToolState => 6*1024*1024 } }
+   |                   ^^^^^^^^
+38 |
+39 |     pub(crate) fn validate_request(self, config: &EventMemoryProcessConfigV1, bytes: &[u8]) -> Result<()> {
+   |                   ^^^^^^^^^^^^^^^^
+
+warning: struct `PolicyToolStateProcessConfigV1` is never constructed
+ --> hepta-agentd/src/policy_tool_state_process.rs:9:19
+  |
+9 | pub(crate) struct PolicyToolStateProcessConfigV1 { common: EventMemoryProcessConfigV1 }
+  |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `new` and `common` are never used
+  --> hepta-agentd/src/policy_tool_state_process.rs:11:19
+   |
+10 | impl PolicyToolStateProcessConfigV1 {
+   | ----------------------------------- associated items in this implementation
+11 |     pub(crate) fn new(common: EventMemoryProcessConfigV1) -> Result<Self> {
+   |                   ^^^
+...
+15 |     pub(crate) fn common(&self) -> &EventMemoryProcessConfigV1 { &self.common }
+   |                   ^^^^^^
+
+warning: struct `PreparedPolicyToolStateWorkerV1` is never constructed
+  --> hepta-agentd/src/policy_tool_state_process.rs:18:19
+   |
+18 | pub(crate) struct PreparedPolicyToolStateWorkerV1<'a> { worker: PreparedEventMemoryWorkerV1<'a> }
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `CapturedPolicyToolStateUpdateV1` is never constructed
+  --> hepta-agentd/src/policy_tool_state_process.rs:19:19
+   |
+19 | pub(crate) struct CapturedPolicyToolStateUpdateV1 { capture: CapturedEventMemoryUpdateV1 }
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `prepare` and `submit` are never used
+  --> hepta-agentd/src/policy_tool_state_process.rs:24:19
+   |
+21 | impl<'a> PreparedPolicyToolStateWorkerV1<'a> {
+   | -------------------------------------------- associated items in this implementation
+...
+24 |     pub(crate) fn prepare(config: &'a PolicyToolStateProcessConfigV1, directory: &Path) -> Result<Self> {
+   |                   ^^^^^^^
+...
+27 |     pub(crate) fn submit(self, request: &[u8], current: impl Fn() -> Result<()>) -> Result<CapturedPolicyToolStateUpdateV1> {
+   |                   ^^^^^^
+
+warning: associated items `original` and `recover` are never used
+  --> hepta-agentd/src/policy_tool_state_process.rs:33:19
+   |
+32 | impl CapturedPolicyToolStateUpdateV1 {
+   | ------------------------------------ associated items in this implementation
+33 |     pub(crate) fn original(&self) -> &CapturedEventMemoryUpdateV1 { &self.capture }
+   |                   ^^^^^^^^
+34 |     /// Original terminal/readback only; this contains no retry or process spawn.
+35 |     pub(crate) fn recover(config: &PolicyToolStateProcessConfigV1, directory: &Path, expected_request: &[u8]) -> Result<Self> {
+   |                   ^^^^^^^
+
+warning: constant `MAX_BYTES` is never used
+  --> hepta-agentd/src/policy_tool_state_codec.rs:12:18
+   |
+12 | pub(crate) const MAX_BYTES: usize = 6 * 1024 * 1024;
+   |                  ^^^^^^^^^
+
+warning: constant `ARTIFACT` is never used
+  --> hepta-agentd/src/policy_tool_state_codec.rs:13:18
+   |
+13 | pub(crate) const ARTIFACT: &str = "hepta.public-stage-cas-artifact.v2";
+   |                  ^^^^^^^^
+
+warning: constant `STATE` is never used
+  --> hepta-agentd/src/policy_tool_state_codec.rs:14:18
+   |
+14 | pub(crate) const STATE: &str = "hepta.public-tool-conditional-memory.v3";
+   |                  ^^^^^
+
+warning: constant `LEGACY` is never used
+  --> hepta-agentd/src/policy_tool_state_codec.rs:15:18
+   |
+15 | pub(crate) const LEGACY: &str = "hepta.public-tool-conditional-memory.v2";
+   |                  ^^^^^^
+
+warning: constant `RULE` is never used
+  --> hepta-agentd/src/policy_tool_state_codec.rs:16:18
+   |
+16 | pub(crate) const RULE: &str = "hepta.exact-probe-and-bound-stage-learning.v1";
+   |                  ^^^^
+
+warning: constant `LEGACY_SCOPE` is never used
+  --> hepta-agentd/src/policy_tool_state_codec.rs:17:18
+   |
+17 | pub(crate) const LEGACY_SCOPE: &str = "only declared public modules/interpreter/runtime; not OS isolation or native custody";
+   |                  ^^^^^^^^^^^^
+
+warning: constant `SCOPE` is never used
+  --> hepta-agentd/src/policy_tool_state_codec.rs:18:18
+   |
+18 | pub(crate) const SCOPE: &str = "declared public probe/stage derivation only; external owner must bind historical windows and current...
+   |                  ^^^^^
+
+warning: struct `PolicyToolStateIdentityV1` is never constructed
+  --> hepta-agentd/src/policy_tool_state_codec.rs:22:19
+   |
+22 | pub(crate) struct PolicyToolStateIdentityV1 { value: Value, parameter_scope: String }
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `from_process`, `value`, and `parameter_scope` are never used
+  --> hepta-agentd/src/policy_tool_state_codec.rs:24:19
+   |
+23 | impl PolicyToolStateIdentityV1 {
+   | ------------------------------ associated items in this implementation
+24 |     pub(crate) fn from_process(config: &crate::policy_tool_state_process::PolicyToolStateProcessConfigV1, value: Value) -> Result<Se...
+   |                   ^^^^^^^^^^^^
+...
+35 |     pub(crate) fn value(&self) -> &Value { &self.value }
+   |                   ^^^^^
+36 |     pub(crate) fn parameter_scope(&self) -> &str { &self.parameter_scope }
+   |                   ^^^^^^^^^^^^^^^
+
+warning: function `fields` is never used
+  --> hepta-agentd/src/policy_tool_state_codec.rs:39:15
+   |
+39 | pub(crate) fn fields(value: &Value, names: &str) -> Result<()> {
+   |               ^^^^^^
+
+warning: function `array` is never used
+  --> hepta-agentd/src/policy_tool_state_codec.rs:47:15
+   |
+47 | pub(crate) fn array(value: &Value, bound: usize) -> Result<&Vec<Value>> {
+   |               ^^^^^
+
+warning: function `text` is never used
+  --> hepta-agentd/src/policy_tool_state_codec.rs:50:15
+   |
+50 | pub(crate) fn text(value: &Value) -> Result<&str> { value.as_str().ok_or_else(|| "public string required".into()) }
+   |               ^^^^
+
+warning: function `count` is never used
+  --> hepta-agentd/src/policy_tool_state_codec.rs:51:15
+   |
+51 | pub(crate) fn count(value: &Value) -> Result<u64> { value.as_u64().ok_or_else(|| "exact public nonnegative integer required".into()) }
+   |               ^^^^^
+
+warning: function `identity` is never used
+  --> hepta-agentd/src/policy_tool_state_codec.rs:53:15
+   |
+53 | pub(crate) fn identity(value: &Value) -> Result<()> {
+   |               ^^^^^^^^
+
+warning: function `canonical` is never used
+  --> hepta-agentd/src/policy_tool_state_codec.rs:81:15
+   |
+81 | pub(crate) fn canonical(value: &Value) -> Result<Vec<u8>> {
+   |               ^^^^^^^^^
+
+warning: function `canonical_line` is never used
+   --> hepta-agentd/src/policy_tool_state_codec.rs:106:15
+    |
+106 | pub(crate) fn canonical_line(value: &Value) -> Result<Vec<u8>> {
+    |               ^^^^^^^^^^^^^^
+
+warning: function `windows` is never used
+   --> hepta-agentd/src/policy_tool_state_codec.rs:110:15
+    |
+110 | pub(crate) fn windows(values: &Value, bodies: &BTreeMap<String, Value>) -> Result<BTreeSet<Vec<String>>> {
+    |               ^^^^^^^
+
+warning: function `source_map` is never used
+   --> hepta-agentd/src/policy_tool_state_codec.rs:122:15
+    |
+122 | pub(crate) fn source_map(values: &Value) -> Result<BTreeMap<String, Value>> {
+    |               ^^^^^^^^^^
+
+warning: function `identity_for_state` is never used
+   --> hepta-agentd/src/policy_tool_state_codec.rs:142:15
+    |
+142 | pub(crate) fn identity_for_state(expected_identity: &Value, state_schema: &str) -> Result<Value> {
+    |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `artifact` is never used
+   --> hepta-agentd/src/policy_tool_state_codec.rs:158:15
+    |
+158 | pub(crate) fn artifact(bytes: &[u8], expected_identity: &Value, state_schema: &str) -> Result<Value> {
+    |               ^^^^^^^^
+
+warning: constant `BASE` is never used
+ --> hepta-agentd/src/policy_tool_state_derived.rs:5:7
+  |
+5 | const BASE: &str = "hypothesis_profile contexts quarantined_requests ambiguous_source_ids source_identities exposure_body_variants fu...
+  |       ^^^^
+
+warning: constant `EXTRA` is never used
+ --> hepta-agentd/src/policy_tool_state_derived.rs:6:7
+  |
+6 | const EXTRA: &str = "derivation_profile functional_probe_facts functional_stage_facts stage_window_records rejected_stage_windows fai...
+  |       ^^^^^
+
+warning: constant `FUNCTIONS` is never used
+ --> hepta-agentd/src/policy_tool_state_derived.rs:7:7
+  |
+7 | const FUNCTIONS: &[&str] = &["increment", "decrement", "double", "negate", "square", "floor_half", "mod_five", "add_seven"];
+  |       ^^^^^^^^^
+
+warning: constant `QUARANTINE` is never used
+ --> hepta-agentd/src/policy_tool_state_derived.rs:8:7
+  |
+8 | const QUARANTINE: &[&str] = &["source_identity_has_different_bytes", "request_identity_has_different_semantics",
+  |       ^^^^^^^^^^
+
+warning: constant `REJECTED` is never used
+  --> hepta-agentd/src/policy_tool_state_derived.rs:10:7
+   |
+10 | const REJECTED: &[&str] = &["multiple_windows_for_one_stage_source", "source_or_request_quarantined",
+   |       ^^^^^^^^
+
+warning: function `status` is never used
+  --> hepta-agentd/src/policy_tool_state_derived.rs:16:4
+   |
+16 | fn status(value: &Value) -> Result<()> {
+   |    ^^^^^^
+
+warning: function `vocabulary` is never used
+  --> hepta-agentd/src/policy_tool_state_derived.rs:20:4
+   |
+20 | fn vocabulary(values: &Value, allowed: &[&str], bound: usize) -> Result<()> {
+   |    ^^^^^^^^^^
+
+warning: function `histogram` is never used
+  --> hepta-agentd/src/policy_tool_state_derived.rs:26:4
+   |
+26 | fn histogram(value: &Value, allowed: &[&str]) -> Result<()> {
+   |    ^^^^^^^^^
+
+warning: function `validate` is never used
+  --> hepta-agentd/src/policy_tool_state_derived.rs:33:15
+   |
+33 | pub(super) fn validate(d: &Value, bodies: &BTreeMap<String, Value>, window_set: &BTreeSet<Vec<String>>, schema: &str) -> Result<()> {
+   |               ^^^^^^^^
+
+warning: enum `PolicyToolStateModeV1` is never used
+  --> hepta-agentd/src/policy_tool_state_request.rs:14:17
+   |
+14 | pub(crate) enum PolicyToolStateModeV1 { Migrate, Continue, Restore }
+   |                 ^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `name` and `prior_schema` are never used
+  --> hepta-agentd/src/policy_tool_state_request.rs:16:19
+   |
+15 | impl PolicyToolStateModeV1 {
+   | -------------------------- methods in this implementation
+16 |     pub(crate) fn name(self) -> &'static str { match self { Self::Migrate => "migrate", Self::Continue => "continue", Self::Restore ...
+   |                   ^^^^
+17 |     pub(crate) fn prior_schema(self) -> &'static str { match self { Self::Migrate => codec::LEGACY, Self::Continue | Self::Restore =...
+   |                   ^^^^^^^^^^^^
+
+warning: struct `PolicyToolStateRequestV1` is never constructed
+  --> hepta-agentd/src/policy_tool_state_request.rs:20:19
+   |
+20 | pub(crate) struct PolicyToolStateRequestV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `bytes`, `digest`, `proposal_digest`, and `parameter_scope` are never used
+  --> hepta-agentd/src/policy_tool_state_request.rs:26:19
+   |
+25 | impl PolicyToolStateRequestV1 {
+   | ----------------------------- methods in this implementation
+26 |     pub(crate) fn bytes(&self) -> &[u8] { &self.bytes }
+   |                   ^^^^^
+27 |     pub(crate) fn digest(&self) -> Digest32 { Digest32::of_bytes(&self.bytes) }
+   |                   ^^^^^^
+28 |     pub(crate) fn proposal_digest(&self) -> Digest32 { self.proposal_digest }
+   |                   ^^^^^^^^^^^^^^^
+29 |     pub(crate) fn parameter_scope(&self) -> &str { &self.parameter_scope }
+   |                   ^^^^^^^^^^^^^^^
+
+warning: function `public_sources` is never used
+  --> hepta-agentd/src/policy_tool_state_request.rs:34:15
+   |
+34 | pub(crate) fn public_sources(values: &Value) -> Result<BTreeMap<String, Value>> {
+   |               ^^^^^^^^^^^^^^
+
+warning: function `compose` is never used
+  --> hepta-agentd/src/policy_tool_state_request.rs:49:4
+   |
+49 | fn compose(inputs: &[u8], prior: &[u8], operation: &StableId, expected: &Value, mode: PolicyToolStateModeV1) -> Result<Vec<u8>> {
+   |    ^^^^^^^
+
+warning: method `request` is never used
+  --> hepta-agentd/src/policy_tool_state_request.rs:76:19
+   |
+75 | impl PolicyToolStateDatasetEntryV1<'_> {
+   | -------------------------------------- method in this implementation
+76 |     pub(crate) fn request(&self, config: &PolicyToolStateProcessConfigV1, operation: &StableId, identity: &codec::PolicyToolStateIde...
+   |                   ^^^^^^^
+
+warning: struct `CompletedPolicyToolStateUpdateV1` is never constructed
+  --> hepta-agentd/src/policy_tool_state_completed.rs:12:19
+   |
+12 | pub(crate) struct CompletedPolicyToolStateUpdateV1 { artifact: Vec<u8>, request_digest: Digest32 }
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `artifact`, `artifact_digest`, and `request_digest` are never used
+  --> hepta-agentd/src/policy_tool_state_completed.rs:14:19
+   |
+13 | impl CompletedPolicyToolStateUpdateV1 {
+   | ------------------------------------- methods in this implementation
+14 |     pub(crate) fn artifact(&self) -> &[u8] { &self.artifact }
+   |                   ^^^^^^^^
+15 |     pub(crate) fn artifact_digest(&self) -> Digest32 { Digest32::of_bytes(&self.artifact) }
+   |                   ^^^^^^^^^^^^^^^
+16 |     pub(crate) fn request_digest(&self) -> Digest32 { self.request_digest }
+   |                   ^^^^^^^^^^^^^^
+
+warning: method `completed` is never used
+  --> hepta-agentd/src/policy_tool_state_completed.rs:19:19
+   |
+18 | impl CapturedPolicyToolStateUpdateV1 {
+   | ------------------------------------ method in this implementation
+19 |     pub(crate) fn completed(&self, config: &PolicyToolStateProcessConfigV1, request: &PolicyToolStateRequestV1) -> Result<CompletedP...
+   |                   ^^^^^^^^^
+
+warning: function `result_data` is never used
+  --> hepta-agentd/src/policy_tool_state_completed.rs:39:15
+   |
+39 | pub(crate) fn result_data(request_bytes: &[u8], response_bytes: &[u8]) -> Result<CompletedPolicyToolStateUpdateV1> {
+   |               ^^^^^^^^^^^
+
+warning: struct `OriginalToolStateTransitionV1` is never constructed
+  --> hepta-agentd/src/policy_tool_state_history.rs:18:19
+   |
+18 | pub(crate) struct OriginalToolStateTransitionV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+  --> hepta-agentd/src/policy_tool_state_history.rs:22:19
+   |
+21 | impl OriginalToolStateTransitionV1 {
+   | ---------------------------------- associated items in this implementation
+22 |     pub(crate) fn original_proof(&self) -> &[u8] {&self.proof}
+   |                   ^^^^^^^^^^^^^^
+23 |     pub(crate) fn prior_payload(&self) -> &[u8] {&self.prior}
+   |                   ^^^^^^^^^^^^^
+24 |     pub(crate) fn payload(&self) -> &[u8] {&self.payload}
+   |                   ^^^^^^^
+25 |     pub(crate) fn dataset_digest(&self) -> Digest32 {self.dataset}
+   |                   ^^^^^^^^^^^^^^
+26 |     pub(crate) fn prior_pin(&self) -> &Value {&self.prior_pin}
+   |                   ^^^^^^^^^
+27 |     pub(crate) fn require_complete_prior_lineage(&self,lineage:&crate::policy_tool_artifact_lineage::ToolArtifactLineageV1) -> Resul...
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+34 |     pub(crate) fn prior_spec(&self) -> Result<codex_hepta_learning_artifacts::PinnedCandidateSpec> {
+   |                   ^^^^^^^^^^
+...
+53 |     pub(crate) fn decode(proof:&[u8],committed_proof:Digest32,prior:&[u8],payload:&[u8],
+   |                   ^^^^^^
+
+warning: function `check_descriptor` is never used
+   --> hepta-agentd/src/policy_tool_state_history.rs:133:4
+    |
+133 | fn check_descriptor(raw:&str,request:&Value,prior:&[u8],identity:&PolicyToolStateIdentityV1) -> Result<Value> {
+    |    ^^^^^^^^^^^^^^^^
+
+warning: function `memory_public_sources` is never used
+   --> hepta-agentd/src/policy_tool_state_history.rs:203:4
+    |
+203 | fn memory_public_sources(proposal:&Value) -> Result<BTreeMap<String,Vec<u8>>> {
+    |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `LearningModelAttemptV1` is never constructed
+  --> hepta-agentd/src/learning_model_dispatch.rs:13:19
+   |
+13 | pub(crate) struct LearningModelAttemptV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: enum `Profile` is never used
+  --> hepta-agentd/src/learning_model_dispatch.rs:22:6
+   |
+22 | enum Profile { Counts, ToolState }
+   |      ^^^^^^^
+
+warning: method `domains` is never used
+  --> hepta-agentd/src/learning_model_dispatch.rs:24:8
+   |
+23 | impl Profile {
+   | ------------ method in this implementation
+24 |     fn domains(self) -> [&'static str; 5] {
+   |        ^^^^^^^
+
+warning: struct `RegisteredLearningUpdateV1` is never constructed
+  --> hepta-agentd/src/learning_model_dispatch.rs:35:19
+   |
+35 | pub(crate) struct RegisteredLearningUpdateV1<'a> {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated functions `counts` and `tool_state` are never used
+  --> hepta-agentd/src/learning_model_dispatch.rs:43:19
+   |
+42 | impl<'a> RegisteredLearningUpdateV1<'a> {
+   | --------------------------------------- associated functions in this implementation
+43 |     pub(crate) fn counts(request: &'a ImportedCountRequestV1, dataset: &ImportedObservationDatasetV1) -> Result<Self> {
+   |                   ^^^^^^
+...
+48 |     pub(crate) fn tool_state(preview: &'a crate::policy_tool_state_update::PolicyToolStateUpdatePreviewV1<'_>) -> Result<Self> {
+   |                   ^^^^^^^^^^
+
+warning: struct `PreparedLearningModelV1` is never constructed
+  --> hepta-agentd/src/learning_model_dispatch.rs:57:19
+   |
+57 | pub(crate) struct PreparedLearningModelV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `prepare`, `lease`, `verify`, `check`, and `admit` are never used
+   --> hepta-agentd/src/learning_model_dispatch.rs:69:19
+    |
+ 66 | impl PreparedLearningModelV1 {
+    | ---------------------------- associated items in this implementation
+...
+ 69 |     pub(crate) fn prepare(
+    |                   ^^^^^^^
+...
+103 |     pub(crate) fn lease(&self) -> &AuthorityLease { &self.lease }
+    |                   ^^^^^
+104 |     pub(crate) fn verify(&self) -> Result<()> {
+    |                   ^^^^^^
+...
+108 |     pub(crate) fn check(&self, source_current: &impl Fn() -> Result<()>) -> Result<()> {
+    |                   ^^^^^
+...
+111 |     pub(crate) fn admit(&self, source_current: &impl Fn() -> Result<()>) -> Result<Vec<u8>> {
+    |                   ^^^^^
+
+warning: struct `PolicyToolStateUpdatePreviewV1` is never constructed
+  --> hepta-agentd/src/policy_tool_state_update.rs:25:19
+   |
+25 | pub(crate) struct PolicyToolStateUpdatePreviewV1<'a> {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `from_current`, `request`, `descriptor_bytes`, and `dataset_digest` are never used
+  --> hepta-agentd/src/policy_tool_state_update.rs:35:19
+   |
+34 | impl<'a> PolicyToolStateUpdatePreviewV1<'a> {
+   | ------------------------------------------- associated items in this implementation
+35 |     pub(crate) fn from_current(source: &PolicyToolStateDatasetEntryV1<'_>, frozen: &FrozenToolStateDatasetEntryV1<'_>,
+   |                   ^^^^^^^^^^^^
+...
+50 |     pub(crate) fn request(&self) -> &PolicyToolStateRequestV1 { &self.request }
+   |                   ^^^^^^^
+51 |     pub(crate) fn descriptor_bytes(&self) -> &[u8] { &self.descriptor }
+   |                   ^^^^^^^^^^^^^^^^
+52 |     pub(crate) fn dataset_digest(&self) -> Digest32 { self.dataset }
+   |                   ^^^^^^^^^^^^^^
+
+warning: struct `PreparedPolicyToolStateDispatchV1` is never constructed
+  --> hepta-agentd/src/policy_tool_state_update.rs:55:19
+   |
+55 | pub(crate) struct PreparedPolicyToolStateDispatchV1<'a> {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `PolicyToolStateDispatchOutcomeV1` is never constructed
+  --> hepta-agentd/src/policy_tool_state_update.rs:63:19
+   |
+63 | pub(crate) struct PolicyToolStateDispatchOutcomeV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `prepare` and `submit` are never used
+  --> hepta-agentd/src/policy_tool_state_update.rs:75:19
+   |
+74 | impl<'a> PreparedPolicyToolStateDispatchV1<'a> {
+   | ---------------------------------------------- associated items in this implementation
+75 |     pub(crate) fn prepare(preview: PolicyToolStateUpdatePreviewV1<'a>, config: &'a PolicyToolStateProcessConfigV1,
+   |                   ^^^^^^^
+...
+85 |     pub(crate) fn submit(self, source: &PolicyToolStateDatasetEntryV1<'_>, frozen: &FrozenToolStateDatasetEntryV1<'_>) -> Result<Pol...
+   |                   ^^^^^^
+
+warning: struct `CapturedPolicyToolStateAttemptV1` is never constructed
+   --> hepta-agentd/src/policy_tool_state_update.rs:103:19
+    |
+103 | pub(crate) struct CapturedPolicyToolStateAttemptV1 {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `ToolStatePostchecksV1` is never constructed
+   --> hepta-agentd/src/policy_tool_state_update.rs:117:8
+    |
+117 | struct ToolStatePostchecksV1 {
+    |        ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `original_bytes_digest` is never used
+   --> hepta-agentd/src/policy_tool_state_update.rs:123:15
+    |
+123 | pub(crate) fn original_bytes_digest(p: &crate::event_memory_process::CapturedEventMemoryUpdateV1) -> Digest32 {
+    |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `original_process`, `checked_completion`, and `report` are never used
+   --> hepta-agentd/src/policy_tool_state_update.rs:131:19
+    |
+130 | impl CapturedPolicyToolStateAttemptV1 {
+    | ------------------------------------- methods in this implementation
+131 |     pub(crate) fn original_process(&self) -> Result<&CapturedPolicyToolStateUpdateV1> {
+    |                   ^^^^^^^^^^^^^^^^
+...
+136 |     pub(crate) fn checked_completion(&self, config: &PolicyToolStateProcessConfigV1) -> Result<crate::policy_tool_state_completed::...
+    |                   ^^^^^^^^^^^^^^^^^^
+...
+143 |     pub(crate) fn report(&self) -> Value {
+    |                   ^^^^^^
+
+warning: method `finish` is never used
+   --> hepta-agentd/src/policy_tool_state_update.rs:155:8
+    |
+154 | impl PolicyToolStateDispatchOutcomeV1 {
+    | ------------------------------------- method in this implementation
+155 |     fn finish(self, checks: ToolStatePostchecksV1, scope_cost: Value) -> CapturedPolicyToolStateAttemptV1 {
+    |        ^^^^^^
+
+warning: struct `PolicyToolStateSourcePlanV1` is never constructed
+  --> hepta-agentd/src/policy_tool_state_flow.rs:14:19
+   |
+14 | pub(crate) struct PolicyToolStateSourcePlanV1<'a,'realm> {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `ToolStateSourceOutcomeV1` is never constructed
+  --> hepta-agentd/src/policy_tool_state_flow.rs:26:19
+   |
+26 | pub(crate) struct ToolStateSourceOutcomeV1<T> {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `with_tool_state_source_v1` is never used
+  --> hepta-agentd/src/policy_tool_state_flow.rs:32:15
+   |
+32 | pub(crate) fn with_tool_state_source_v1<T>(live: &HostCurrentReplaySourceEntryV1<'_>, artifact: &mut CurrentArtifactReplaySourceV1,
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `update_policy_tool_state_v1` is never used
+  --> hepta-agentd/src/policy_tool_state_flow.rs:42:21
+   |
+42 | pub(crate) async fn update_policy_tool_state_v1(
+   |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `PROFILE` is never used
+  --> hepta-agentd/src/policy_tool_state_artifact.rs:10:18
+   |
+10 | pub(crate) const PROFILE: &str = "hepta.native-conditional-tool-state-artifact.v1";
+   |                  ^^^^^^^
+
+warning: struct `PolicyToolStateArtifactMaterialV1` is never constructed
+  --> hepta-agentd/src/policy_tool_state_artifact.rs:12:19
+   |
+12 | pub(crate) struct PolicyToolStateArtifactMaterialV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `manifest`, `payload`, `original_proof`, `publication_journal`, and `check_current` are never used
+  --> hepta-agentd/src/policy_tool_state_artifact.rs:22:19
+   |
+21 | impl PolicyToolStateArtifactMaterialV1 {
+   | -------------------------------------- methods in this implementation
+22 |     pub(crate) fn manifest(&self) -> &LearningArtifactManifestV2 { &self.manifest }
+   |                   ^^^^^^^^
+23 |     pub(crate) fn payload(&self) -> &[u8] { &self.payload }
+   |                   ^^^^^^^
+24 |     pub(crate) fn original_proof(&self) -> &[u8] { &self.proof }
+   |                   ^^^^^^^^^^^^^^
+25 |     pub(crate) fn publication_journal(&self) -> &std::path::Path { &self.journal }
+   |                   ^^^^^^^^^^^^^^^^^^^
+26 |     pub(crate) fn check_current(&self, current: &FrozenToolStateDatasetEntryV1<'_>) -> Result<()> {
+   |                   ^^^^^^^^^^^^^
+
+warning: method `prepare_artifact` is never used
+  --> hepta-agentd/src/policy_tool_state_artifact.rs:41:19
+   |
+37 | impl CapturedPolicyToolStateAttemptV1 {
+   | ------------------------------------- method in this implementation
+...
+41 |     pub(crate) fn prepare_artifact(&self, current: &FrozenToolStateDatasetEntryV1<'_>,
+   |                   ^^^^^^^^^^^^^^^^
+
+warning: constant `PROFILE` is never used
+ --> hepta-agentd/src/authored_tool_state_root.rs:9:18
+  |
+9 | pub(crate) const PROFILE: &str = "hepta.authored-empty-conditional-tool-state.v1";
+  |                  ^^^^^^^
+
+warning: constant `LAW` is never used
+  --> hepta-agentd/src/authored_tool_state_root.rs:10:7
+   |
+10 | const LAW: &[u8] = b"hepta.authored-empty-tool-state-initialization.v1;sources=[];contexts=[];facts=0;counts=0;no-calibration;no-lea...
+   |       ^^^
+
+warning: field `identity` is never read
+  --> hepta-agentd/src/authored_tool_state_root.rs:14:5
+   |
+12 | pub(crate) struct AuthoredToolStateRootV1 {
+   |                   ----------------------- field in this struct
+13 |     payload: Vec<u8>,
+14 |     identity: Value,
+   |     ^^^^^^^^
+
+warning: associated items `initialize`, `from_original_bytes`, `identity`, and `manifest` are never used
+  --> hepta-agentd/src/authored_tool_state_root.rs:18:19
+   |
+17 | impl AuthoredToolStateRootV1 {
+   | ---------------------------- associated items in this implementation
+18 |     pub(crate) fn initialize(identity: &PolicyToolStateIdentityV1) -> Result<Self> {
+   |                   ^^^^^^^^^^
+...
+30 |     pub(crate) fn from_original_bytes(bytes: &[u8], expected: Digest32, identity: &PolicyToolStateIdentityV1) -> Result<Self> {
+   |                   ^^^^^^^^^^^^^^^^^^^
+...
+39 |     pub(crate) fn identity(&self) -> &Value { &self.identity }
+   |                   ^^^^^^^^
+...
+44 |     pub(crate) fn manifest(&self, artifact_id: StableId, producer_id: StableId, created_at: u64, expires_at: u64) -> Result<Learning...
+   |                   ^^^^^^^^
+
+warning: struct `ToolArtifactLineageV1` is never constructed
+  --> hepta-agentd/src/policy_tool_artifact_lineage.rs:20:19
+   |
+20 | pub(crate) struct ToolArtifactLineageV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `from_manifests`, `descriptor_bytes`, `parameter_scope`, `recheck_observed_time`, and `check_current` are never used
+  --> hepta-agentd/src/policy_tool_artifact_lineage.rs:26:19
+   |
+25 | impl ToolArtifactLineageV1 {
+   | -------------------------- associated items in this implementation
+26 |     pub(crate) fn from_manifests(root: &AuthoredToolStateRootV1, manifests: Vec<LearningArtifactManifestV2>) -> Result<Self> {
+   |                   ^^^^^^^^^^^^^^
+...
+64 |     pub(crate) fn descriptor_bytes(&self) -> &[u8] { &self.descriptor }
+   |                   ^^^^^^^^^^^^^^^^
+65 |     pub(crate) fn parameter_scope(&self) -> &str { &self.parameter_scope }
+   |                   ^^^^^^^^^^^^^^^
+...
+68 |     pub(crate) fn recheck_observed_time(&self,now:u64) -> Result<()> {
+   |                   ^^^^^^^^^^^^^^^^^^^^^
+...
+76 |     pub(crate) fn check_current(&self, source: &CurrentArtifactReplayEntryV1<'_>, owner: &LearningArtifactOwnerService) -> Result<()> {
+   |                   ^^^^^^^^^^^^^
+
+warning: function `projection` is never used
+   --> hepta-agentd/src/policy_tool_artifact_lineage.rs:114:15
+    |
+114 | pub(crate) fn projection(full: &ValidatedArtifactManifestV2) -> ArtifactManifest {
+    |               ^^^^^^^^^^
+
+warning: function `full_manifest` is never used
+   --> hepta-agentd/src/policy_tool_artifact_lineage.rs:122:4
+    |
+122 | fn full_manifest(full: &ValidatedArtifactManifestV2) -> Value {
+    |    ^^^^^^^^^^^^^
+
+warning: struct `Stored` is never constructed
+ --> hepta-agentd/src/policy_tool_artifact_manifest.rs:8:8
+  |
+8 | struct Stored {schema:String,node:Node}
+  |        ^^^^^^
+
+warning: struct `Node` is never constructed
+  --> hepta-agentd/src/policy_tool_artifact_manifest.rs:11:8
+   |
+11 | struct Node {
+   |        ^^^^
+
+warning: function `encode_tool_manifest` is never used
+  --> hepta-agentd/src/policy_tool_artifact_manifest.rs:18:15
+   |
+18 | pub(crate) fn encode_tool_manifest(full:&ValidatedArtifactManifestV2) -> Result<Vec<u8>> {
+   |               ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `decode_tool_manifest` is never used
+  --> hepta-agentd/src/policy_tool_artifact_manifest.rs:24:15
+   |
+24 | pub(crate) fn decode_tool_manifest(bytes:&[u8],now:u64) -> Result<ValidatedArtifactManifestV2> {
+   |               ^^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `recover`, `recover_profile`, `check_transport`, and `check_transport_profile` are never used
+  --> hepta-agentd/src/event_memory_process_recovery.rs:16:19
+   |
+13 | impl CapturedEventMemoryUpdateV1 {
+   | -------------------------------- associated items in this implementation
+...
+16 |     pub(crate) fn recover(
+   |                   ^^^^^^^
+...
+24 |     pub(crate) fn recover_profile(config: &EventMemoryProcessConfigV1, directory: &Path, expected_request: &[u8], profile: LearningP...
+   |                   ^^^^^^^^^^^^^^^
+...
+64 |     pub(super) fn check_transport(
+   |                   ^^^^^^^^^^^^^^^
+...
+71 |     pub(crate) fn check_transport_profile(&self, config: &EventMemoryProcessConfigV1, profile: LearningProcessProfileV1) -> Result<E...
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: multiple methods are never used
+   --> hepta-agentd/src/event_memory_process_source.rs:33:19
+    |
+ 32 | impl EventMemoryProcessConfigV1 {
+    | ------------------------------- methods in this implementation
+ 33 |     pub(super) fn validate(&self) -> Result<()> {
+    |                   ^^^^^^^^
+...
+ 37 |     pub(crate) fn validate_profile(&self, profile: LearningProcessProfileV1) -> Result<()> {
+    |                   ^^^^^^^^^^^^^^^^
+...
+ 76 |     pub(super) fn manifest_bytes(&self) -> Result<Vec<u8>> {
+    |                   ^^^^^^^^^^^^^^
+...
+ 92 |     pub(super) fn stage_new(&self, attempt: &Path) -> Result<()> {
+    |                   ^^^^^^^^^
+...
+ 96 |     pub(crate) fn stage_new_profile(&self, attempt: &Path, profile: LearningProcessProfileV1) -> Result<()> {
+    |                   ^^^^^^^^^^^^^^^^^
+...
+150 |     pub(super) fn check_original_package(&self, attempt: &Path) -> Result<()> {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^
+...
+154 |     pub(crate) fn check_original_package_profile(&self, attempt: &Path, profile: LearningProcessProfileV1) -> Result<()> {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: field `originals` is never read
+  --> hepta-agentd/src/external_finite_observation.rs:46:5
+   |
+41 | pub struct ExternalFiniteObservationV1 {
+   |            --------------------------- field in this struct
+...
+46 |     originals: [String; 4],
+   |     ^^^^^^^^^
+
+warning: method `memory_body` is never used
+   --> hepta-agentd/src/external_finite_observation.rs:159:19
+    |
+ 49 | impl ExternalFiniteObservationV1 {
+    | -------------------------------- method in this implementation
+...
+159 |     pub(crate) fn memory_body(&self) -> Result<String> {
+    |                   ^^^^^^^^^^^
+
+warning: variant `CompletePrior` is never constructed
+  --> hepta-agentd/src/fresh_goal_error_fit.rs:25:5
+   |
+23 | pub(super) enum ParameterStart<'a> {
+   |                 -------------- variant in this enum
+24 |     AuthoredZero,
+25 |     CompletePrior { weights:&'a [f64],bias:f64 },
+   |     ^^^^^^^^^^^^^
+
+warning: fields `coefficients`, `bias`, `parent`, and `metadata` are never read
+  --> hepta-agentd/src/fresh_goal_error_continuation.rs:30:34
+   |
+29 | pub(crate) struct CompleteGoalErrorReadoutV2 {
+   |                   -------------------------- fields in this struct
+30 |     root:AuthoredGoalErrorRootV1,coefficients:Vec<f64>,bias:f64,
+   |                                  ^^^^^^^^^^^^          ^^^^
+31 |     depth:u32,parent:Option<Digest32>,datasets:Vec<Digest32>,
+   |               ^^^^^^
+32 |     payload:Vec<u8>,metadata:Vec<u8>,
+   |                     ^^^^^^^^
+
+warning: associated items `from_parameters`, `payload`, `parent_readout_digest`, `metadata_bytes`, and `estimate_uncalibrated_goal_error` are never used
+   --> hepta-agentd/src/fresh_goal_error_continuation.rs:84:8
+    |
+ 46 | impl CompleteGoalErrorReadoutV2 {
+    | ------------------------------- associated items in this implementation
+...
+ 84 |     fn from_parameters(parent:&Self,source:&FitSources<'_>,plan:&FreshGoalErrorFitPlanV1,parameters:super::fit::Parameters) -> Resu...
+    |        ^^^^^^^^^^^^^^^
+...
+ 99 |     pub(crate) fn payload(&self) -> &[u8] {&self.payload}
+    |                   ^^^^^^^
+...
+104 |     pub(crate) fn parent_readout_digest(&self) -> Option<Digest32> {self.parent}
+    |                   ^^^^^^^^^^^^^^^^^^^^^
+105 |     pub(crate) fn described_native_dataset_union(&self) -> &[Digest32] {&self.datasets}
+106 |     pub(crate) fn metadata_bytes(&self) -> &[u8] {&self.metadata}
+    |                   ^^^^^^^^^^^^^^
+107 |     pub(crate) fn estimate_uncalibrated_goal_error(&self,features:&[f32]) -> Result<f64> {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `ContinuedNumericalAttemptV2` is never constructed
+   --> hepta-agentd/src/fresh_goal_error_continuation.rs:112:19
+    |
+112 | pub(super) struct ContinuedNumericalAttemptV2 {pub model:Result<CompleteGoalErrorReadoutV2>,pub progress:Progress}
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `continue_numerical` is never used
+   --> hepta-agentd/src/fresh_goal_error_continuation.rs:116:15
+    |
+116 | pub(super) fn continue_numerical(source:FitSources<'_>,parent:&CompleteGoalErrorReadoutV2,
+    |               ^^^^^^^^^^^^^^^^^^
+
+warning: field `preparation_elapsed_nanos` is never read
+  --> hepta-agentd/src/fresh_goal_error_recorded_provenance.rs:15:71
+   |
+11 | pub(crate) struct OriginalReadoutProvenanceV2 {
+   |                   --------------------------- field in this struct
+...
+15 |     pub(super) artifact:Digest32,pub(super) model:Digest32,pub(super) preparation_elapsed_nanos:u128,
+   |                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `ReadoutSourceSessionRecoveryPinsV2` is never constructed
+ --> hepta-agentd/src/fresh_goal_error_source_originals.rs:8:19
+  |
+8 | pub(crate) struct ReadoutSourceSessionRecoveryPinsV2 {
+  |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `SourceSessionOriginalsV2` is never constructed
+  --> hepta-agentd/src/fresh_goal_error_source_originals.rs:13:19
+   |
+13 | pub(super) struct SourceSessionOriginalsV2 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `SignatureReturn` is never constructed
+  --> hepta-agentd/src/fresh_goal_error_source_originals.rs:20:19
+   |
+20 | pub(super) struct SignatureReturn {
+   |                   ^^^^^^^^^^^^^^^
+
+warning: method `original` is never used
+  --> hepta-agentd/src/fresh_goal_error_source_originals.rs:27:19
+   |
+26 | impl SignatureReturn {
+   | -------------------- method in this implementation
+27 |     pub(super) fn original(&self,session:&StableId,payload:&[u8]) -> Result<SignedLearningEvidenceV1> {
+   |                   ^^^^^^^^
+
+warning: function `exact_keys` is never used
+  --> hepta-agentd/src/fresh_goal_error_source_originals.rs:39:15
+   |
+39 | pub(super) fn exact_keys(value:&Value,keys:&[&str]) -> Result<()> {
+   |               ^^^^^^^^^^
+
+warning: associated functions `read` and `read_with` are never used
+  --> hepta-agentd/src/fresh_goal_error_source_originals.rs:44:19
+   |
+43 | impl SourceSessionOriginalsV2 {
+   | ----------------------------- associated functions in this implementation
+44 |     pub(super) fn read(journal:&ReadoutSourceSessionJournalV2,pins:&ReadoutSourceSessionRecoveryPinsV2) -> Result<Self> {
+   |                   ^^^^
+...
+47 |     fn read_with(pins:&ReadoutSourceSessionRecoveryPinsV2,mut original:impl FnMut(&str,usize)->Result<Vec<u8>>) -> Result<Self> {
+   |        ^^^^^^^^^
+
+warning: struct `RecoveredReadoutSourceSessionV2` is never constructed
+ --> hepta-agentd/src/fresh_goal_error_source_recovery.rs:8:19
+  |
+8 | pub(crate) struct RecoveredReadoutSourceSessionV2<'a,'namespace> {
+  |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `originals` and `report` are never used
+  --> hepta-agentd/src/fresh_goal_error_source_recovery.rs:13:19
+   |
+12 | impl RecoveredReadoutSourceSessionV2<'_, '_> {
+   | -------------------------------------------- methods in this implementation
+13 |     pub(crate) fn originals(&self) -> &BTreeMap<String,Vec<u8>> {&self.originals}
+   |                   ^^^^^^^^^
+14 |     pub(crate) fn report(&self) -> &serde_json::Value {&self.report}
+   |                   ^^^^^^
+
+warning: function `same_parent` is never used
+  --> hepta-agentd/src/fresh_goal_error_source_recovery.rs:17:4
+   |
+17 | fn same_parent(original:&serde_json::Value,current:&serde_json::Value,signature_time:u64) -> Result<()> {
+   |    ^^^^^^^^^^^
+
+warning: method `recover_current_readout_source_session_v2` is never used
+  --> hepta-agentd/src/fresh_goal_error_source_recovery.rs:27:25
+   |
+26 | impl RegisteredSoftwareOutcomeOwnerV1 {
+   | ------------------------------------- method in this implementation
+27 |     pub(crate) async fn recover_current_readout_source_session_v2<'a,'namespace>(self:&Arc<Self>,
+   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: field `grants` is never read
+  --> hepta-agentd/src/fresh_goal_error_source_issue.rs:13:16
+   |
+12 | pub(crate) struct ReadoutSourceSessionIssueAttemptV2<'a,'namespace> {
+   |                   ---------------------------------- field in this struct
+13 |     pub(crate) grants:Vec<ReadoutSourceGrantOriginalV2>,
+   |                ^^^^^^
+
+warning: methods `original_model_digest`, `original_artifact_digest`, `original_native_dataset_digest`, and `current_session_evidence` are never used
+  --> hepta-agentd/src/fresh_goal_error_source_live.rs:53:19
+   |
+45 | impl ReadoutSourceSessionLiveV2<'_, '_, '_, '_> {
+   | ----------------------------------------------- methods in this implementation
+...
+53 |     pub(crate) fn original_model_digest(&self) -> Digest32 {self.sources.session.prepared.provenance.model}
+   |                   ^^^^^^^^^^^^^^^^^^^^^
+54 |     pub(crate) fn original_artifact_digest(&self) -> Digest32 {self.sources.session.prepared.provenance.artifact}
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^
+55 |     pub(crate) fn original_native_dataset_digest(&self) -> Digest32 {self.sources.session.prepared.provenance.freeze.receipt().snaps...
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+56 |     pub(crate) fn current_session_evidence(&self) -> &codex_hepta_learning_ledger::SignedLearningEvidenceV1 {&self.sources.session.o...
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `MemoryOriginalQueryV1` is never constructed
+  --> hepta-agentd/src/source_memory_observation.rs:14:19
+   |
+14 | pub(super) struct MemoryOriginalQueryV1<'a> {
+   |                   ^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated function `from_completed` is never used
+  --> hepta-agentd/src/source_memory_observation.rs:50:19
+   |
+49 | impl SourceMemoryObservationV1 {
+   | ------------------------------ associated function in this implementation
+50 |     pub(super) fn from_completed(
+   |                   ^^^^^^^^^^^^^^
+
+warning: function `finite_probability` is never used
+   --> hepta-agentd/src/source_memory_observation.rs:349:4
+    |
+349 | fn finite_probability(raw: &str) -> Result<f64> {
+    |    ^^^^^^^^^^^^^^^^^^
+
+warning: method `hash_without` is never used
+  --> hepta-agentd/src/source_memory_raw.rs:76:19
+   |
+40 | impl RawObject {
+   | -------------- method in this implementation
+...
+76 |     pub(super) fn hash_without(&self, excluded: &str) -> Result<Digest32> {
+   |                   ^^^^^^^^^^^^
+
+warning: methods `submit_parameter_plasticity_v1` and `submit_topology_plasticity_v1` are never used
+   --> hepta-agentd/src/state.rs:257:25
+    |
+ 88 | impl AgentdState {
+    | ---------------- methods in this implementation
+...
+257 |     pub(crate) async fn submit_parameter_plasticity_v1(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+274 |     pub(crate) async fn submit_topology_plasticity_v1(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `ImportedObservationOwnerV1` is never constructed
+  --> hepta-agentd/src/cognitive_imported_observation.rs:40:19
+   |
+40 | pub(crate) struct ImportedObservationOwnerV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `PreparedExternalReceptionV1` is never constructed
+  --> hepta-agentd/src/cognitive_imported_observation.rs:45:19
+   |
+45 | pub(crate) struct PreparedExternalReceptionV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `signing_payload` is never used
+  --> hepta-agentd/src/cognitive_imported_observation.rs:52:19
+   |
+51 | impl PreparedExternalReceptionV1 {
+   | -------------------------------- method in this implementation
+52 |     pub(crate) fn signing_payload(&self) -> &[u8] {
+   |                   ^^^^^^^^^^^^^^^
+
+warning: struct `ReceivedExternalObservationV1` is never constructed
+  --> hepta-agentd/src/cognitive_imported_observation.rs:56:19
+   |
+56 | pub(crate) struct ReceivedExternalObservationV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `PartialExternalImportV1` is never constructed
+  --> hepta-agentd/src/cognitive_imported_observation.rs:68:19
+   |
+68 | pub(crate) struct PartialExternalImportV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `new`, `prepare`, `authenticate`, and `import` are never used
+   --> hepta-agentd/src/cognitive_imported_observation.rs:75:19
+    |
+ 74 | impl ImportedObservationOwnerV1 {
+    | ------------------------------- associated items in this implementation
+ 75 |     pub(crate) fn new(
+    |                   ^^^
+...
+ 88 |     pub(crate) async fn prepare(
+    |                         ^^^^^^^
+...
+129 |     fn authenticate(
+    |        ^^^^^^^^^^^^
+...
+163 |     pub(crate) async fn import(
+    |                         ^^^^^^
+
+warning: struct `ImportedExternalSourceV1` is never constructed
+ --> hepta-agentd/src/imported_observation_source.rs:8:19
+  |
+8 | pub(crate) struct ImportedExternalSourceV1 {
+  |                   ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `observation`, `retraction`, `kind`, and `read_body` are never used
+  --> hepta-agentd/src/imported_observation_source.rs:16:19
+   |
+15 | impl ImportedExternalSourceV1 {
+   | ----------------------------- associated items in this implementation
+16 |     pub(crate) fn observation(original: &ExternalFiniteObservationV1) -> Result<Self> {
+   |                   ^^^^^^^^^^^
+...
+31 |     pub(crate) fn retraction(original: &[u8], expected: Digest32) -> Result<Self> {
+   |                   ^^^^^^^^^^
+...
+58 |     pub(crate) fn kind(&self) -> &'static str {
+   |                   ^^^^
+...
+66 |     pub(super) fn read_body(body: &str) -> Result<Self> {
+   |                   ^^^^^^^^^
+
+warning: constant `PROFILE` is never used
+ --> hepta-agentd/src/imported_observation_dataset.rs:8:7
+  |
+8 | const PROFILE: &str = "hepta.imported-external-observation-dataset.v1";
+  |       ^^^^^^^
+
+warning: struct `ImportedObservationDatasetProposalV1` is never constructed
+  --> hepta-agentd/src/imported_observation_dataset.rs:11:19
+   |
+11 | pub(crate) struct ImportedObservationDatasetProposalV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `signing_payload` and `digest` are never used
+  --> hepta-agentd/src/imported_observation_dataset.rs:19:19
+   |
+18 | impl ImportedObservationDatasetProposalV1 {
+   | ----------------------------------------- methods in this implementation
+19 |     pub(crate) fn signing_payload(&self) -> &[u8] {
+   |                   ^^^^^^^^^^^^^^^
+...
+22 |     pub(crate) fn digest(&self) -> Digest32 {
+   |                   ^^^^^^
+
+warning: struct `ImportedObservationDatasetV1` is never constructed
+  --> hepta-agentd/src/imported_observation_dataset.rs:26:19
+   |
+26 | pub(crate) struct ImportedObservationDatasetV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `digest` and `original_descriptor` are never used
+  --> hepta-agentd/src/imported_observation_dataset.rs:32:19
+   |
+31 | impl ImportedObservationDatasetV1 {
+   | --------------------------------- methods in this implementation
+32 |     pub(crate) fn digest(&self) -> Digest32 {
+   |                   ^^^^^^
+...
+35 |     pub(crate) fn original_descriptor(&self) -> ImportResult<Vec<u8>> {
+   |                   ^^^^^^^^^^^^^^^^^^^
+
+warning: struct `ImportedLiveSourceV1` is never constructed
+  --> hepta-agentd/src/imported_observation_dataset.rs:45:19
+   |
+45 | pub(crate) struct ImportedLiveSourceV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `ImportedObservationDatasetEntryV1` is never constructed
+  --> hepta-agentd/src/imported_observation_dataset.rs:50:19
+   |
+50 | pub(crate) struct ImportedObservationDatasetEntryV1<'a> {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `check_current` and `dataset_digest` are never used
+  --> hepta-agentd/src/imported_observation_dataset.rs:57:19
+   |
+56 | impl ImportedObservationDatasetEntryV1<'_> {
+   | ------------------------------------------ methods in this implementation
+57 |     pub(crate) fn check_current(&self) -> ImportResult<()> {
+   |                   ^^^^^^^^^^^^^
+...
+60 |     pub(crate) fn dataset_digest(&self) -> Digest32 {
+   |                   ^^^^^^^^^^^^^^
+
+warning: struct `ImportedObservationDatasetOutcomeV1` is never constructed
+  --> hepta-agentd/src/imported_observation_dataset.rs:64:19
+   |
+64 | pub(crate) struct ImportedObservationDatasetOutcomeV1<T> {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `ImportedDatasetScopeCostV1` is never constructed
+  --> hepta-agentd/src/imported_observation_dataset.rs:72:19
+   |
+72 | pub(crate) struct ImportedDatasetScopeCostV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `Material` is never constructed
+  --> hepta-agentd/src/imported_observation_dataset.rs:79:8
+   |
+79 | struct Material {
+   |        ^^^^^^^^
+
+warning: struct `VerifiedDatasetScope` is never constructed
+  --> hepta-agentd/src/imported_observation_dataset.rs:89:8
+   |
+89 | struct VerifiedDatasetScope {
+   |        ^^^^^^^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> hepta-agentd/src/imported_observation_dataset.rs:94:8
+    |
+ 93 | impl ImportedObservationOwnerV1 {
+    | ------------------------------- associated items in this implementation
+ 94 |     fn collect_live(&self, live: &HostCurrentReplaySourceEntryV1<'_>) -> ImportResult<Material> {
+    |        ^^^^^^^^^^^^
+...
+166 |     fn dataset_payload(snapshot: &StableId, material: &Material) -> ImportResult<Vec<u8>> {
+    |        ^^^^^^^^^^^^^^^
+...
+178 |     pub(crate) async fn preview_dataset(
+    |                         ^^^^^^^^^^^^^^^
+...
+208 |     fn validate_dataset(
+    |        ^^^^^^^^^^^^^^^^
+...
+249 |     fn revalidate_dataset_scope(
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+278 |     pub(crate) async fn admit_dataset(
+    |                         ^^^^^^^^^^^^^
+...
+310 |     pub(crate) async fn with_current_dataset<T>(
+    |                         ^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `ImportedCountPriorEntryV1` is never constructed
+  --> hepta-agentd/src/imported_count_prior.rs:16:19
+   |
+16 | pub(crate) struct ImportedCountPriorEntryV1<'a> {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `payload`, `dataset_digest`, and `check_current` are never used
+  --> hepta-agentd/src/imported_count_prior.rs:22:19
+   |
+21 | impl ImportedCountPriorEntryV1<'_> {
+   | ---------------------------------- methods in this implementation
+22 |     pub(crate) fn payload(&self) -> &[u8] {
+   |                   ^^^^^^^
+...
+25 |     pub(crate) fn dataset_digest(&self) -> Digest32 {
+   |                   ^^^^^^^^^^^^^^
+...
+28 |     pub(crate) fn check_current(&self) -> ImportResult<()> {
+   |                   ^^^^^^^^^^^^^
+
+warning: struct `ImportedCountPriorOutcomeV1` is never constructed
+  --> hepta-agentd/src/imported_count_prior.rs:33:19
+   |
+33 | pub(crate) struct ImportedCountPriorOutcomeV1<T> {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `ImportedCountPriorCostV1` is never constructed
+  --> hepta-agentd/src/imported_count_prior.rs:45:19
+   |
+45 | pub(crate) struct ImportedCountPriorCostV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `actual_prior_current` is never used
+  --> hepta-agentd/src/imported_count_prior.rs:56:4
+   |
+56 | fn actual_prior_current(
+   |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `with_current_count_prior` and `update_restored_counts` are never used
+   --> hepta-agentd/src/imported_count_prior.rs:97:25
+    |
+ 96 | impl ImportedObservationOwnerV1 {
+    | ------------------------------- methods in this implementation
+ 97 |     pub(crate) async fn with_current_count_prior<T>(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+203 |     pub(crate) async fn update_restored_counts(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `OUTER` is never used
+  --> hepta-agentd/src/imported_observation_wire.rs:10:18
+   |
+10 | pub(super) const OUTER: &str = "hepta.native-received-external-observation.v1";
+   |                  ^^^^^
+
+warning: constant `RECEPTION` is never used
+  --> hepta-agentd/src/imported_observation_wire.rs:11:18
+   |
+11 | pub(super) const RECEPTION: &str = "hepta.external-source-reception.v1";
+   |                  ^^^^^^^^^
+
+warning: struct `Evidence` is never constructed
+  --> hepta-agentd/src/imported_observation_wire.rs:15:19
+   |
+15 | pub(super) struct Evidence {
+   |                   ^^^^^^^^
+
+warning: associated items `original` and `claimed` are never used
+  --> hepta-agentd/src/imported_observation_wire.rs:29:19
+   |
+28 | impl Evidence {
+   | ------------- associated items in this implementation
+29 |     pub(super) fn original(e: &SignedLearningEvidenceV1) -> Result<Self> {
+   |                   ^^^^^^^^
+...
+47 |     pub(super) fn claimed(&self) -> Result<SignedLearningEvidenceV1> {
+   |                   ^^^^^^^
+
+warning: struct `Envelope` is never constructed
+  --> hepta-agentd/src/imported_observation_wire.rs:69:19
+   |
+69 | pub(super) struct Envelope {
+   |                   ^^^^^^^^
+
+warning: struct `Reception` is never constructed
+  --> hepta-agentd/src/imported_observation_wire.rs:78:19
+   |
+78 | pub(super) struct Reception {
+   |                   ^^^^^^^^^
+
+warning: function `decode` is never used
+  --> hepta-agentd/src/imported_observation_wire.rs:94:15
+   |
+94 | pub(super) fn decode(
+   |               ^^^^^^
+
+warning: enum `ImportedCountModeV1` is never used
+  --> hepta-agentd/src/imported_count_request.rs:10:17
+   |
+10 | pub(crate) enum ImportedCountModeV1 {
+   |                 ^^^^^^^^^^^^^^^^^^^
+
+warning: struct `ImportedCountRequestV1` is never constructed
+  --> hepta-agentd/src/imported_count_request.rs:15:19
+   |
+15 | pub(crate) struct ImportedCountRequestV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `bytes`, `digest`, `dataset_digest`, `parameter_scope`, and `with_prior_in_checked_scope` are never used
+  --> hepta-agentd/src/imported_count_request.rs:21:19
+   |
+20 | impl ImportedCountRequestV1 {
+   | --------------------------- methods in this implementation
+21 |     pub(crate) fn bytes(&self) -> &[u8] {
+   |                   ^^^^^
+...
+24 |     pub(crate) fn digest(&self) -> Digest32 {
+   |                   ^^^^^^
+...
+27 |     pub(crate) fn dataset_digest(&self) -> Digest32 {
+   |                   ^^^^^^^^^^^^^^
+...
+30 |     pub(crate) fn parameter_scope(&self) -> &str {
+   |                   ^^^^^^^^^^^^^^^
+...
+39 |     pub(super) fn with_prior_in_checked_scope(
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `imported_count_parameter_scope_v1` is never used
+  --> hepta-agentd/src/imported_count_request.rs:58:15
+   |
+58 | pub(crate) fn imported_count_parameter_scope_v1(
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `initial_count_request` and `assemble_initial_count_request` are never used
+   --> hepta-agentd/src/imported_count_request.rs:81:19
+    |
+ 77 | impl ImportedObservationDatasetEntryV1<'_> {
+    | ------------------------------------------ methods in this implementation
+...
+ 81 |     pub(crate) fn initial_count_request(
+    |                   ^^^^^^^^^^^^^^^^^^^^^
+...
+102 |     pub(super) fn assemble_initial_count_request(
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `PROFILE` is never used
+  --> hepta-agentd/src/imported_count_artifact.rs:15:7
+   |
+15 | const PROFILE: &str = "hepta.native-imported-event-count-artifact.v1";
+   |       ^^^^^^^
+
+warning: struct `ImportedCountArtifactMaterialV1` is never constructed
+  --> hepta-agentd/src/imported_count_artifact.rs:16:19
+   |
+16 | pub(crate) struct ImportedCountArtifactMaterialV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `manifest`, `payload`, and `original_proof` are never used
+  --> hepta-agentd/src/imported_count_artifact.rs:24:19
+   |
+23 | impl ImportedCountArtifactMaterialV1 {
+   | ------------------------------------ methods in this implementation
+24 |     pub(crate) fn manifest(&self) -> &LearningArtifactManifestV2 {
+   |                   ^^^^^^^^
+...
+27 |     pub(crate) fn payload(&self) -> &[u8] {
+   |                   ^^^^^^^
+...
+30 |     pub(crate) fn original_proof(&self) -> &[u8] {
+   |                   ^^^^^^^^^^^^^^
+
+warning: methods `prepare_count_artifact` and `publish_count_artifact` are never used
+   --> hepta-agentd/src/imported_count_artifact.rs:36:25
+    |
+ 35 | impl ImportedObservationOwnerV1 {
+    | ------------------------------- methods in this implementation
+ 36 |     pub(crate) async fn prepare_count_artifact(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^
+...
+122 |     pub(crate) async fn publish_count_artifact(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `CapturedImportedCountAttemptV1` is never constructed
+  --> hepta-agentd/src/imported_count_update.rs:11:19
+   |
+11 | pub(crate) struct CapturedImportedCountAttemptV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `process_digest` is never used
+  --> hepta-agentd/src/imported_count_update.rs:26:4
+   |
+26 | fn process_digest(process: &CapturedEventMemoryUpdateV1) -> Digest32 {
+   |    ^^^^^^^^^^^^^^
+
+warning: method `original_process` is never used
+  --> hepta-agentd/src/imported_count_update.rs:41:19
+   |
+40 | impl CapturedImportedCountAttemptV1 {
+   | ----------------------------------- method in this implementation
+41 |     pub(super) fn original_process(&self) -> ImportResult<&CapturedEventMemoryUpdateV1> {
+   |                   ^^^^^^^^^^^^^^^^
+
+warning: method `update_initial_counts` is never used
+  --> hepta-agentd/src/imported_count_update.rs:60:25
+   |
+57 | impl ImportedObservationOwnerV1 {
+   | ------------------------------- method in this implementation
+...
+60 |     pub(crate) async fn update_initial_counts(
+   |                         ^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `PreparedCountDispatchV1` is never constructed
+  --> hepta-agentd/src/imported_count_dispatch.rs:11:19
+   |
+11 | pub(crate) struct PreparedCountDispatchV1<'a> {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `CountDispatchOutcomeV1` is never constructed
+  --> hepta-agentd/src/imported_count_dispatch.rs:19:19
+   |
+19 | pub(crate) struct CountDispatchOutcomeV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `prepare` and `submit` are never used
+  --> hepta-agentd/src/imported_count_dispatch.rs:30:19
+   |
+29 | impl<'a> PreparedCountDispatchV1<'a> {
+   | ------------------------------------ associated items in this implementation
+30 |     pub(crate) fn prepare(
+   |                   ^^^^^^^
+...
+49 |     pub(crate) fn submit(
+   |                   ^^^^^^
+
+warning: method `finish` is never used
+  --> hepta-agentd/src/imported_count_dispatch.rs:68:19
+   |
+67 | impl CountDispatchOutcomeV1 {
+   | --------------------------- method in this implementation
+68 |     pub(crate) fn finish(
+   |                   ^^^^^^
+
+warning: field `memory_sources` is never read
+  --> hepta-agentd/src/current_artifact_replay_source.rs:72:5
+   |
+69 | pub(crate) struct CurrentArtifactReplayEntryV1<'a> {
+   |                   ---------------------------- field in this struct
+...
+72 |     memory_sources: &'a [SharedReplaySourceEvidenceV1],
+   |     ^^^^^^^^^^^^^^
+
+warning: method `memory_sources` is never used
+  --> hepta-agentd/src/current_artifact_replay_source.rs:85:19
+   |
+78 | impl CurrentArtifactReplayEntryV1<'_> {
+   | ------------------------------------- method in this implementation
+...
+85 |     pub(crate) fn memory_sources(&self) -> &[SharedReplaySourceEvidenceV1] {
+   |                   ^^^^^^^^^^^^^^
+
+warning: struct `InspectedPopulationCapsuleV1` is never constructed
+  --> hepta-agentd/src/population_capsule_decode.rs:17:19
+   |
+17 | pub(crate) struct InspectedPopulationCapsuleV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `definition_digest`, `source_frontier`, and `request` are never used
+  --> hepta-agentd/src/population_capsule_decode.rs:25:19
+   |
+24 | impl InspectedPopulationCapsuleV1 {
+   | --------------------------------- methods in this implementation
+25 |     pub(crate) fn definition_digest(&self) -> Digest32 {
+   |                   ^^^^^^^^^^^^^^^^^
+...
+28 |     pub(crate) fn source_frontier(&self) -> Digest32 {
+   |                   ^^^^^^^^^^^^^^^
+...
+32 |     pub(crate) fn request(
+   |                   ^^^^^^^
+
+warning: function `frame` is never used
+  --> hepta-agentd/src/population_capsule_decode.rs:53:4
+   |
+53 | fn frame(bytes: &mut Vec<u8>, value: &[u8]) {
+   |    ^^^^^
+
+warning: function `population_capsule_definition` is never used
+  --> hepta-agentd/src/population_capsule_decode.rs:59:15
+   |
+59 | pub(crate) fn population_capsule_definition(
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `inspect_current_population_capsule` is never used
+   --> hepta-agentd/src/population_capsule_decode.rs:109:15
+    |
+109 | pub(crate) fn inspect_current_population_capsule(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: type alias `Result` is never used
+  --> hepta-agentd/src/population_capsule_source.rs:26:17
+   |
+26 | pub(crate) type Result<T> = std::result::Result<T, PopulationCapsuleSourceErrorV1>;
+   |                 ^^^^^^
+
+warning: enum `PopulationCapsuleSourceErrorV1` is never used
+  --> hepta-agentd/src/population_capsule_source.rs:29:17
+   |
+29 | pub(crate) enum PopulationCapsuleSourceErrorV1 {
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `PopulationCapsulePublicationV1` is never constructed
+  --> hepta-agentd/src/population_capsule_source.rs:47:19
+   |
+47 | pub(crate) struct PopulationCapsulePublicationV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `owner_view` is never used
+  --> hepta-agentd/src/population_capsule_source.rs:53:4
+   |
+53 | fn owner_view(
+   |    ^^^^^^^^^^
+
+warning: function `projection` is never used
+  --> hepta-agentd/src/population_capsule_source.rs:82:4
+   |
+82 | fn projection(node: &ValidatedArtifactManifestV2) -> ArtifactManifest {
+   |    ^^^^^^^^^^
+
+warning: function `closure` is never used
+   --> hepta-agentd/src/population_capsule_source.rs:102:4
+    |
+102 | fn closure(
+    |    ^^^^^^^
+
+warning: function `frame` is never used
+   --> hepta-agentd/src/population_capsule_source.rs:183:4
+    |
+183 | fn frame(bytes: &mut Vec<u8>, value: &[u8]) {
+    |    ^^^^^
+
+warning: function `frontier` is never used
+   --> hepta-agentd/src/population_capsule_source.rs:188:4
+    |
+188 | fn frontier(
+    |    ^^^^^^^^
+
+warning: struct `PopulationCapsuleSourceEvidenceV1` is never constructed
+   --> hepta-agentd/src/population_capsule_source.rs:249:19
+    |
+249 | pub(crate) struct PopulationCapsuleSourceEvidenceV1 {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `validate_population_capsule_publication` is never used
+   --> hepta-agentd/src/population_capsule_source.rs:255:15
+    |
+255 | pub(crate) fn validate_population_capsule_publication(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `MAX_BYTES` is never used
+  --> hepta-agentd/src/policy_tool_state_dataset.rs:21:7
+   |
+21 | const MAX_BYTES: usize = 6 * 1024 * 1024;
+   |       ^^^^^^^^^
+
+warning: struct `PolicyToolStateDatasetEntryV1` is never constructed
+  --> hepta-agentd/src/policy_tool_state_dataset.rs:25:19
+   |
+25 | pub(crate) struct PolicyToolStateDatasetEntryV1<'a> {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `public_inputs`, `signing_payload`, `check_current`, `prior_payload`, `parameter_scope`, and `require_artifact_lineage` are never used
+  --> hepta-agentd/src/policy_tool_state_dataset.rs:36:19
+   |
+33 | impl PolicyToolStateDatasetEntryV1<'_> {
+   | -------------------------------------- methods in this implementation
+...
+36 |     pub(crate) fn public_inputs(&self) -> &[u8] { &self.public_inputs }
+   |                   ^^^^^^^^^^^^^
+37 |     /// Owner-only proposal for a later independent freeze, not signed evidence.
+38 |     pub(crate) fn signing_payload(&self) -> &[u8] { &self.owner_proposal }
+   |                   ^^^^^^^^^^^^^^^
+39 |     pub(crate) fn check_current(&self) -> Result<()> { (self.current)() }
+   |                   ^^^^^^^^^^^^^
+40 |     pub(crate) fn prior_payload(&self) -> &[u8] { self.prior_payload }
+   |                   ^^^^^^^^^^^^^
+41 |     pub(crate) fn parameter_scope(&self) -> &str { self.parameter_scope }
+   |                   ^^^^^^^^^^^^^^^
+42 |     pub(crate) fn require_artifact_lineage(&self) -> Result<()> {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `PolicyToolStateDatasetOutcomeV1` is never constructed
+  --> hepta-agentd/src/policy_tool_state_dataset.rs:51:19
+   |
+51 | pub(crate) struct PolicyToolStateDatasetOutcomeV1<T> {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `PolicyToolStateDatasetAdmissionErrorV1` is never constructed
+  --> hepta-agentd/src/policy_tool_state_dataset.rs:62:19
+   |
+62 | pub(crate) struct PolicyToolStateDatasetAdmissionErrorV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `public_material` is never used
+  --> hepta-agentd/src/policy_tool_state_dataset.rs:68:4
+   |
+68 | fn public_material(rows: &[Vec<u8>], windows: &[&PolicyToolStageReadEvidenceV2]) -> Result<Vec<u8>> {
+   |    ^^^^^^^^^^^^^^^
+
+warning: function `with_policy_tool_state_dataset_v1` is never used
+   --> hepta-agentd/src/policy_tool_state_dataset.rs:104:15
+    |
+104 | pub(crate) fn with_policy_tool_state_dataset_v1<T>(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `with_policy_tool_state_lineage_dataset_v1` is never used
+   --> hepta-agentd/src/policy_tool_state_dataset.rs:116:15
+    |
+116 | pub(crate) fn with_policy_tool_state_lineage_dataset_v1<T>(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `with_dataset` is never used
+   --> hepta-agentd/src/policy_tool_state_dataset.rs:124:4
+    |
+124 | fn with_dataset<T>(source: &CurrentArtifactReplayEntryV1<'_>, parameter_scope: &str,
+    |    ^^^^^^^^^^^^
+
+warning: enum `PolicyToolArtifactOwnerV1` is never used
+ --> hepta-agentd/src/policy_tool_artifact_owner.rs:7:17
+  |
+7 | pub(crate) enum PolicyToolArtifactOwnerV1<'a,'realm> {
+  |                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `check_current` is never used
+  --> hepta-agentd/src/policy_tool_artifact_owner.rs:15:19
+   |
+14 | impl PolicyToolArtifactOwnerV1<'_,'_> {
+   | ------------------------------------- method in this implementation
+15 |     pub(super) fn check_current(self,source:&CurrentArtifactReplayEntryV1<'_>,lineage:&ToolArtifactLineageV1) -> Result<()> {
+   |                   ^^^^^^^^^^^^^
+
+warning: method `tool_state_roles` is never used
+   --> hepta-agentd/src/research_learning_namespace.rs:359:19
+    |
+ 79 | impl ResearchLearningNamespaceV1 {
+    | -------------------------------- method in this implementation
+...
+359 |     pub(crate) fn tool_state_roles(&self,lifetime_ms:u64) -> Result<Arc<crate::file_learning_custody::FileToolStateDatasetRolesV1>> {
+    |                   ^^^^^^^^^^^^^^^^
+
+warning: fields `paths` and `data` are never read
+  --> hepta-agentd/src/research_fixed_program_effect.rs:17:34
+   |
+14 | struct Issuer {
+   |        ------ fields in this struct
+...
+17 |     key:SigningKey,signer:String,paths:ResearchLearningPathsV1,roots:roots::Roots,data:File,custody:File,
+   |                                  ^^^^^                                            ^^^^
+
+warning: struct `ResearchToolStateMemoryV1` is never constructed
+  --> hepta-agentd/src/research_readout_memory.rs:36:19
+   |
+36 | pub(crate) struct ResearchToolStateMemoryV1(ResearchMemoryOwnerV1);
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `close` is never used
+  --> hepta-agentd/src/research_readout_memory.rs:57:54
+   |
+57 | impl ResearchToolStateMemoryV1 { pub(crate) async fn close(self) -> Result<()> { self.0.close().await } }
+   | ------------------------------                       ^^^^^
+   | |
+   | method in this implementation
+
+warning: methods `create_tool_state_memory` and `open_tool_state_memory` are never used
+  --> hepta-agentd/src/research_readout_memory.rs:66:25
+   |
+59 | impl ResearchLearningNamespaceV1 {
+   | -------------------------------- methods in this implementation
+...
+66 |     pub(crate) async fn create_tool_state_memory(&self,root:&AuthoredToolStateRootV1,lifetime_ms:u64) -> Result<ResearchToolStateMem...
+   |                         ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+69 |     pub(crate) async fn open_tool_state_memory(&self,root:&AuthoredToolStateRootV1) -> Result<ResearchToolStateMemoryV1> {
+   |                         ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: variant `ToolState` is never constructed
+ --> hepta-agentd/src/research_memory_profile.rs:6:69
+  |
+6 | pub(super) enum Profile<'a> { Readout(&'a AuthoredGoalErrorRootV1), ToolState(&'a AuthoredToolStateRootV1) }
+  |                 ------- variant in this enum                        ^^^^^^^^^
+
+warning: struct `ResearchToolStateArtifactOwnerV1` is never constructed
+  --> hepta-agentd/src/research_readout_artifact.rs:41:19
+   |
+41 | pub(crate) struct ResearchToolStateArtifactOwnerV1<'a>(ResearchArtifactOwnerV1<'a>);
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `create_tool_state_artifacts` and `open_tool_state_artifacts` are never used
+  --> hepta-agentd/src/research_readout_artifact.rs:68:19
+   |
+59 | impl ResearchLearningNamespaceV1 {
+   | -------------------------------- methods in this implementation
+...
+68 |     pub(crate) fn create_tool_state_artifacts(&self,root:&AuthoredToolStateRootV1) -> Result<ResearchToolStateArtifactOwnerV1<'_>> {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+71 |     pub(crate) fn open_tool_state_artifacts(&self,root:&AuthoredToolStateRootV1) -> Result<ResearchToolStateArtifactOwnerV1<'_>> {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: field `scores` is never read
+  --> hepta-agentd/src/research_readout_cold.rs:22:91
+   |
+22 | pub(crate) struct ResearchReadoutShadowV1 {report:serde_json::Value,completion:Result<()>,scores:Vec<Score>}
+   |                   ----------------------- field in this struct                            ^^^^^^
+
+warning: constant `CONTRACT` is never used
+ --> hepta-agentd/src/research_readout_ranking.rs:9:7
+  |
+9 | const CONTRACT:&str="hepta.fresh-software.single-qwen1024-readout.rank-two-programs-with-abstain.v1";
+  |       ^^^^^^^^
+
+warning: struct `ResearchReadoutNumericalLeaseV1` is never constructed
+  --> hepta-agentd/src/research_readout_ranking.rs:11:19
+   |
+11 | pub(crate) struct ResearchReadoutNumericalLeaseV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated function `from_memory` is never used
+  --> hepta-agentd/src/research_readout_ranking.rs:18:19
+   |
+15 | impl ResearchReadoutNumericalLeaseV1 {
+   | ------------------------------------ associated function in this implementation
+...
+18 |     pub(crate) fn from_memory(memory:&ResearchReadoutMemoryV1,lease_id:String,revision:u64) -> Self {
+   |                   ^^^^^^^^^^^
+
+warning: variant `Ranking` is never constructed
+  --> hepta-agentd/src/research_readout_ranking.rs:35:5
+   |
+33 | pub(super) enum NumericalUse<'a> {
+   |                 ------------ variant in this enum
+34 |     Shadow,
+35 |     Ranking {verifier:&'a AuthorityLeaseVerifier,lease_id:&'a str,revision:u64,binding:AuthorityLeaseBinding,lease_digest:Digest32},
+   |     ^^^^^^^
+
+warning: function `contract_digest` is never used
+  --> hepta-agentd/src/research_readout_ranking.rs:68:4
+   |
+68 | fn contract_digest() -> Digest32 {
+   |    ^^^^^^^^^^^^^^^
+
+warning: methods `ranking_use_binding` and `rank_current` are never used
+  --> hepta-agentd/src/research_readout_ranking.rs:81:19
+   |
+78 | impl ResearchColdReadoutV1 {
+   | -------------------------- methods in this implementation
+...
+81 |     pub(crate) fn ranking_use_binding(&self,owner:&ResearchReadoutArtifactOwnerV1<'_>,
+   |                   ^^^^^^^^^^^^^^^^^^^
+...
+97 |     pub(crate) async fn rank_current(&mut self,owner:&ResearchReadoutArtifactOwnerV1<'_>,outcomes:&Arc<RegisteredSoftwareOutcomeOwne...
+   |                         ^^^^^^^^^^^^
+
+warning: function `preferred_program` is never used
+   --> hepta-agentd/src/research_readout_ranking.rs:136:4
+    |
+136 | fn preferred_program(scores:&[Score]) -> Result<&str> {
+    |    ^^^^^^^^^^^^^^^^^
+
+warning: struct `ResearchReadoutRankingProposalV1` is never constructed
+   --> hepta-agentd/src/research_readout_ranking.rs:150:19
+    |
+150 | pub(crate) struct ResearchReadoutRankingProposalV1 {preferred:String,report:serde_json::Value,digest:Digest32}
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `preferred_program`, `report`, and `digest` are never used
+   --> hepta-agentd/src/research_readout_ranking.rs:152:19
+    |
+151 | impl ResearchReadoutRankingProposalV1 {
+    | ------------------------------------- methods in this implementation
+152 |     pub(crate) fn preferred_program(&self) -> &str {&self.preferred}
+    |                   ^^^^^^^^^^^^^^^^^
+153 |     pub(crate) fn report(&self) -> &serde_json::Value {&self.report}
+    |                   ^^^^^^
+154 |     pub(crate) fn digest(&self) -> Digest32 {self.digest}
+    |                   ^^^^^^
+
+warning: struct `ResearchReadoutRankingAttemptV1` is never constructed
+   --> hepta-agentd/src/research_readout_ranking.rs:156:19
+    |
+156 | pub(crate) struct ResearchReadoutRankingAttemptV1 {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `read_original` is never used
+ --> hepta-agentd/src/research_readout_source_journal.rs:9:19
+  |
+8 | impl ReadoutSourceSessionJournalV2 {
+  | ---------------------------------- method in this implementation
+9 |     pub(crate) fn read_original(&self,name:&str,bound:usize) -> Result<Vec<u8>> {
+  |                   ^^^^^^^^^^^^^
+
+warning: method `open_session` is never used
+  --> hepta-agentd/src/research_readout_source_journal.rs:40:19
+   |
+37 | impl ReadoutSourceParentV2<'_, '_> {
+   | ---------------------------------- method in this implementation
+...
+40 |     pub(crate) fn open_session(&self,session:&StableId) -> Result<ReadoutSourceSessionJournalV2> {
+   |                   ^^^^^^^^^^^^
+
+warning: variant `ToolState` is never constructed
+ --> hepta-agentd/src/research_artifact_profile.rs:7:77
+  |
+7 | pub(super) enum AuthoredProfile<'a> { Readout(&'a AuthoredGoalErrorRootV1), ToolState(&'a AuthoredToolStateRootV1) }
+  |                 --------------- variant in this enum                        ^^^^^^^^^
+
+warning: struct `ResearchToolStatePublicationV1` is never constructed
+ --> hepta-agentd/src/research_tool_state_root_publication.rs:8:19
+  |
+8 | pub(crate) struct ResearchToolStatePublicationV1 {
+  |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `checked` and `report` are never used
+  --> hepta-agentd/src/research_tool_state_root_publication.rs:13:19
+   |
+12 | impl ResearchToolStatePublicationV1 {
+   | ----------------------------------- methods in this implementation
+13 |     pub(crate) fn checked(&self) -> Result<&ArtifactPublicationReceiptV1> {
+   |                   ^^^^^^^
+...
+17 |     pub(crate) fn report(&self) -> Value {
+   |                   ^^^^^^
+
+warning: function `receipt` is never used
+  --> hepta-agentd/src/research_tool_state_root_publication.rs:26:4
+   |
+26 | fn receipt(value:&ArtifactPublicationReceiptV1) -> Value {
+   |    ^^^^^^^
+
+warning: methods `publish_authored_tool_root` and `cold_authored_tool_root` are never used
+  --> hepta-agentd/src/research_tool_state_root_publication.rs:32:19
+   |
+31 | impl ResearchToolStateArtifactOwnerV1<'_> {
+   | ----------------------------------------- methods in this implementation
+32 |     pub(crate) fn publish_authored_tool_root(&mut self,root:&AuthoredToolStateRootV1) -> Result<ResearchToolStatePublicationV1> {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+87 |     pub(crate) fn cold_authored_tool_root(&self,root:&AuthoredToolStateRootV1) -> Result<(CurrentArtifactReplaySourceV1,ToolArtifact...
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `require_tool_manifest_current` is never used
+   --> hepta-agentd/src/research_tool_state_root_publication.rs:109:8
+    |
+108 | impl ResearchArtifactOwnerV1<'_> {
+    | -------------------------------- method in this implementation
+109 |     fn require_tool_manifest_current(&self,full:&ValidatedArtifactManifestV2) -> Result<()> {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `check_current_tool_lineage` is never used
+ --> hepta-agentd/src/research_tool_state_current.rs:7:19
+  |
+6 | impl ResearchToolStateArtifactOwnerV1<'_> {
+  | ----------------------------------------- method in this implementation
+7 |     pub(crate) fn check_current_tool_lineage(&self,source:&CurrentArtifactReplayEntryV1<'_>,lineage:&ToolArtifactLineageV1) -> Result...
+  |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `recheck_tool_observed_time` is never used
+  --> hepta-agentd/src/research_tool_state_current.rs:23:19
+   |
+20 | impl ResearchArtifactOwnerV1<'_> {
+   | -------------------------------- method in this implementation
+...
+23 |     pub(super) fn recheck_tool_observed_time(&self,now_ms:u64) -> Result<()> {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `MAX_COMPLETE_BYTES` is never used
+  --> hepta-agentd/src/research_tool_state_cold.rs:10:7
+   |
+10 | const MAX_COMPLETE_BYTES:usize=64*1024*1024;
+   |       ^^^^^^^^^^^^^^^^^^
+
+warning: struct `ResearchToolStateHistoryV1` is never constructed
+  --> hepta-agentd/src/research_tool_state_cold.rs:11:19
+   |
+11 | pub(crate) struct ResearchToolStateHistoryV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `lineage`, `leaf`, `payload`, and `report` are never used
+  --> hepta-agentd/src/research_tool_state_cold.rs:16:19
+   |
+15 | impl ResearchToolStateHistoryV1 {
+   | ------------------------------- methods in this implementation
+16 |     pub(crate) fn lineage(&self) -> &ToolArtifactLineageV1 {&self.lineage}
+   |                   ^^^^^^^
+17 |     pub(crate) fn leaf(&self) -> &ValidatedArtifactManifestV2 {self.nodes.last().expect("checked nonempty Tool history")}
+   |                   ^^^^
+18 |     pub(crate) fn payload(&self) -> &[u8] {self.payloads.last().expect("checked nonempty Tool payload history")}
+   |                   ^^^^^^^
+19 |     pub(crate) fn report(&self) -> serde_json::Value {
+   |                   ^^^^^^
+
+warning: method `cold_tool_state` is never used
+  --> hepta-agentd/src/research_tool_state_cold.rs:31:19
+   |
+28 | impl ResearchToolStateArtifactOwnerV1<'_> {
+   | ----------------------------------------- method in this implementation
+...
+31 |     pub(crate) fn cold_tool_state(&self,root:&AuthoredToolStateRootV1,config:&PolicyToolStateProcessConfigV1,
+   |                   ^^^^^^^^^^^^^^^
+
+warning: function `account` is never used
+  --> hepta-agentd/src/research_tool_state_cold.rs:98:4
+   |
+98 | fn account(total:usize,bytes:usize) -> Result<usize> {
+   |    ^^^^^^^
+
+warning: method `tool_artifact_id` is never used
+   --> hepta-agentd/src/research_tool_state_cold.rs:103:8
+    |
+102 | impl ResearchArtifactOwnerV1<'_> {
+    | -------------------------------- method in this implementation
+103 |     fn tool_artifact_id(&self,generation:u64) -> Result<StableId> {
+    |        ^^^^^^^^^^^^^^^^
+
+warning: struct `FileToolStateDatasetRolesV1` is never constructed
+  --> hepta-agentd/src/file_tool_state_roles.rs:10:19
+   |
+10 | pub(crate) struct FileToolStateDatasetRolesV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `FrozenToolStateDatasetV1` is never constructed
+  --> hepta-agentd/src/file_tool_state_roles.rs:17:19
+   |
+17 | pub(crate) struct FrozenToolStateDatasetV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `CapturedToolStateFreezeV1` is never constructed
+  --> hepta-agentd/src/file_tool_state_roles.rs:28:19
+   |
+28 | pub(crate) struct CapturedToolStateFreezeV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `report` and `checked` are never used
+  --> hepta-agentd/src/file_tool_state_roles.rs:34:19
+   |
+33 | impl CapturedToolStateFreezeV1 {
+   | ------------------------------ methods in this implementation
+34 |     pub(crate) fn report(&self) -> &Value { &self.report }
+   |                   ^^^^^^
+35 |     pub(crate) fn checked(&self) -> Result<&FrozenToolStateDatasetV1> {
+   |                   ^^^^^^^
+
+warning: struct `FrozenToolStateDatasetEntryV1` is never constructed
+  --> hepta-agentd/src/file_tool_state_roles.rs:41:19
+   |
+41 | pub(crate) struct FrozenToolStateDatasetEntryV1<'a> {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `check_current`, `descriptor_bytes`, `digest`, `parameter_scope`, and `proposal_digest` are never used
+  --> hepta-agentd/src/file_tool_state_roles.rs:46:19
+   |
+45 | impl FrozenToolStateDatasetEntryV1<'_> {
+   | -------------------------------------- methods in this implementation
+46 |     pub(crate) fn check_current(&self) -> Result<()> { (self.current)() }
+   |                   ^^^^^^^^^^^^^
+47 |     pub(crate) fn descriptor_bytes(&self) -> &[u8] { self.frozen.descriptor_bytes() }
+   |                   ^^^^^^^^^^^^^^^^
+48 |     pub(crate) fn digest(&self) -> Digest32 { self.frozen.digest() }
+   |                   ^^^^^^
+49 |     pub(crate) fn parameter_scope(&self) -> &str { self.frozen.parameter_scope() }
+   |                   ^^^^^^^^^^^^^^^
+50 |     pub(crate) fn proposal_digest(&self) -> Digest32 { Digest32::of_bytes(&self.frozen.proposal) }
+   |                   ^^^^^^^^^^^^^^^
+
+warning: struct `FrozenToolStateDatasetOutcomeV1` is never constructed
+  --> hepta-agentd/src/file_tool_state_roles.rs:53:19
+   |
+53 | pub(crate) struct FrozenToolStateDatasetOutcomeV1<T> {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `ToolStateFreezeAdmissionErrorV1` is never constructed
+  --> hepta-agentd/src/file_tool_state_roles.rs:64:8
+   |
+64 | struct ToolStateFreezeAdmissionErrorV1 {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `open` and `freeze` are never used
+  --> hepta-agentd/src/file_tool_state_roles.rs:71:19
+   |
+70 | impl FileToolStateDatasetRolesV1 {
+   | -------------------------------- associated items in this implementation
+71 |     pub(crate) fn open(observer: FileLearningSignerConfigV1, evaluator: FileLearningSignerConfigV1,
+   |                   ^^^^
+...
+84 |     pub(crate) fn freeze(self: &Arc<Self>, source: &PolicyToolStateDatasetEntryV1<'_>,
+   |                   ^^^^^^
+
+warning: methods `descriptor_bytes`, `digest`, `parameter_scope`, `require_current`, and `with_current` are never used
+   --> hepta-agentd/src/file_tool_state_roles.rs:166:19
+    |
+165 | impl FrozenToolStateDatasetV1 {
+    | ----------------------------- methods in this implementation
+166 |     pub(crate) fn descriptor_bytes(&self) -> &[u8] { &self.descriptor }
+    |                   ^^^^^^^^^^^^^^^^
+167 |     pub(crate) fn digest(&self) -> Digest32 { Digest32::of_bytes(&self.descriptor) }
+    |                   ^^^^^^
+168 |     pub(crate) fn parameter_scope(&self) -> &str { &self.parameter_scope }
+    |                   ^^^^^^^^^^^^^^^
+169 |     fn require_current(&self, source: &PolicyToolStateDatasetEntryV1<'_>) -> Result<()> {
+    |        ^^^^^^^^^^^^^^^
+...
+189 |     pub(crate) fn with_current<T>(&self, source: &PolicyToolStateDatasetEntryV1<'_>,
+    |                   ^^^^^^^^^^^^
+
+warning: `codex-hepta-agentd` (lib) generated 275 warnings (run `cargo fix --lib -p codex-hepta-agentd` to apply 16 suggestions)
+   Compiling codex-hepta-infer-worker-host v0.0.0 (/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261208-isolated-rust-v3/codex-rs/hepta-infer-worker-host)
+warning: fields `identity` and `registry` are never read
+  --> hepta-agentd/tests/support/native_capture_driver_host.rs:33:9
+   |
+31 | pub(super) struct DriverHost {
+   |                   ---------- fields in this struct
+32 |     pub root: tempfile::TempDir,
+33 |     pub identity: AgentdIdentity,
+   |         ^^^^^^^^
+...
+40 |     registry: FleetRegistry,
+   |     ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `admit_next` and `learning` are never used
+   --> hepta-agentd/tests/support/native_capture_driver_host.rs:216:18
+    |
+ 45 | impl DriverHost {
+    | --------------- methods in this implementation
+...
+216 |     pub async fn admit_next(&mut self) -> TestResult<()> {
+    |                  ^^^^^^^^^^
+...
+242 |     pub fn learning(
+    |            ^^^^^^^^
+
+warning: variant `NeverReturns` is never constructed
+  --> hepta-agentd/tests/support/native_capture_observer.rs:24:5
+   |
+22 | pub(super) enum ObserverMode {
+   |                 ------------ variant in this enum
+23 |     Censored,
+24 |     NeverReturns,
+   |     ^^^^^^^^^^^^
+
+warning: variant `ReadOnly` is never constructed
+  --> hepta-agentd/tests/../src/native_terminal_owners_test_support.rs:36:5
+   |
+34 | pub(crate) enum WitnessMode {
+   |                 ----------- variant in this enum
+35 |     Writable,
+36 |     ReadOnly,
+   |     ^^^^^^^^
+
+warning: `codex-hepta-agentd` (test "native_terminal_capture_durable_history") generated 4 warnings
+warning: unused import: `PolicyToolStateArtifactMaterialV1`
+  --> hepta-agentd/src/policy_tool_state_update.rs:21:27
+   |
+21 | pub(crate) use artifact::{PolicyToolStateArtifactMaterialV1, PROFILE as POLICY_TOOL_STATE_ARTIFACT_PROFILE};
+   |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `codex_hepta_learning_artifacts::*`
+ --> hepta-agentd/src/imported_count_publisher_tests_support.rs:4:5
+  |
+4 | use codex_hepta_learning_artifacts::*;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `FixtureAuthorization` is never constructed
+   --> hepta-agentd/tests/support/cell_head_source_set_model_update.rs:402:12
+    |
+402 | pub struct FixtureAuthorization {
+    |            ^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `authorization` is never used
+   --> hepta-agentd/tests/support/cell_head_source_set_model_update.rs:467:8
+    |
+467 | pub fn authorization(
+    |        ^^^^^^^^^^^^^
+
+error[E0277]: `?` couldn't convert the error: `dyn StdError + std::marker::Send + std::marker::Sync: Sized` is not satisfied
+  --> hepta-agentd/src/readout_source_final_time_tests.rs:44:117
+   |
+44 |                 recheck_source_session_window(&verified,writer,prepared,expires,live.current_unix_milliseconds()?.0)?;
+   |                 ----------------------------------------------------------------------------------------------------^ doesn't have a size known at compile-time
+   |                 |
+   |                 this can't be annotated with `?` because it has type `Result<_, Box<(dyn StdError + std::marker::Send + std::marker::Sync + 'static)>>`
+   |
+   = help: the trait `Sized` is not implemented for `dyn StdError + std::marker::Send + std::marker::Sync`
+   = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+   = note: required for `Box<dyn StdError + std::marker::Send + std::marker::Sync>` to implement `StdError`
+   = note: required for `Box<dyn StdError>` to implement `From<Box<dyn StdError + std::marker::Send + std::marker::Sync>>`
+
+error[E0277]: `?` couldn't convert the error: `dyn StdError + std::marker::Send + std::marker::Sync: Sized` is not satisfied
+  --> hepta-agentd/src/readout_source_final_time_tests.rs:24:7
+   |
+20 |       let namespace=ResearchLearningNamespaceV1::create(NewResearchLearningNamespaceV1 {
+   |  ___________________-
+21 | |         paths:paths.clone(),namespace:"research:final-source-time-mechanism".into(),purpose_digest:digest("actual source time mech...
+22 | |         objective_digest:digest("authored scalar only; no Dataset or software label"),authority_lifetime_ms:300_000,
+23 | |         clock_policy:HostAuthorityClockPolicyV1 {maximum_anchor_age:Duration::from_secs(300),maximum_wall_clock_skew:Duration::fro...
+24 | |     })?;
+   | |      -^ doesn't have a size known at compile-time
+   | |______|
+   |        this can't be annotated with `?` because it has type `Result<_, Box<(dyn StdError + std::marker::Send + std::marker::Sync + 'static)>>`
+   |
+   = help: the trait `Sized` is not implemented for `dyn StdError + std::marker::Send + std::marker::Sync`
+   = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+   = note: required for `Box<dyn StdError + std::marker::Send + std::marker::Sync>` to implement `StdError`
+   = note: required for `Box<dyn StdError>` to implement `From<Box<dyn StdError + std::marker::Send + std::marker::Sync>>`
+
+error[E0277]: `?` couldn't convert the error: `dyn StdError + std::marker::Send + std::marker::Sync: Sized` is not satisfied
+  --> hepta-agentd/src/readout_source_final_time_tests.rs:25:38
+   |
+25 |     let learning=namespace.learning()?;
+   |                            ----------^ doesn't have a size known at compile-time
+   |                            |
+   |                            this can't be annotated with `?` because it has type `Result<_, Box<(dyn StdError + std::marker::Send + std::marker::Sync + 'static)>>`
+   |
+   = help: the trait `Sized` is not implemented for `dyn StdError + std::marker::Send + std::marker::Sync`
+   = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+   = note: required for `Box<dyn StdError + std::marker::Send + std::marker::Sync>` to implement `StdError`
+   = note: required for `Box<dyn StdError>` to implement `From<Box<dyn StdError + std::marker::Send + std::marker::Sync>>`
+
+warning: `codex-hepta-agentd` (test "cell_head_memory_source_owner") generated 2 warnings
+warning: variant `ReadOnly` is never constructed
+  --> hepta-agentd/tests/../src/native_terminal_owners_test_support.rs:36:5
+   |
+34 | pub(crate) enum WitnessMode {
+   |                 ----------- variant in this enum
+35 |     Writable,
+36 |     ReadOnly,
+   |     ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+For more information about this error, try `rustc --explain E0277`.
+warning: `codex-hepta-agentd` (lib test) generated 14 warnings (12 duplicates)
+error: could not compile `codex-hepta-agentd` (lib test) due to 3 previous errors; 14 warnings emitted
+warning: build failed, waiting for other jobs to finish...
+warning: `codex-hepta-agentd` (test "native_terminal_capture_driver") generated 1 warning
+error: command `/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo test --no-run --message-format json-render-diagnostics --package codex-hepta-agentd --package codex-hepta-memory --package codex-hepta-learning-ledger --package codex-hepta-intelligence-eval` exited with code 101
+error: recipe `test` failed on line 89 with exit code 101

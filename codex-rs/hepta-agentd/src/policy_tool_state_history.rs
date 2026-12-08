@@ -16,7 +16,7 @@ use std::collections::{BTreeMap,BTreeSet};
 /// Historical content only. Actual publication must supply typed material and
 /// current independent owners; cold use must also load every real pinned parent.
 pub(crate) struct OriginalToolStateTransitionV1 {
-    proof:Vec<u8>,prior:Vec<u8>,payload:Vec<u8>,dataset:Digest32,prior_pin:Value,
+    proof:Vec<u8>,prior:Vec<u8>,payload:Vec<u8>,dataset:Digest32,prior_pin:Value,prior_lineage:Option<String>,
 }
 impl OriginalToolStateTransitionV1 {
     pub(crate) fn original_proof(&self) -> &[u8] {&self.proof}
@@ -24,6 +24,31 @@ impl OriginalToolStateTransitionV1 {
     pub(crate) fn payload(&self) -> &[u8] {&self.payload}
     pub(crate) fn dataset_digest(&self) -> Digest32 {self.dataset}
     pub(crate) fn prior_pin(&self) -> &Value {&self.prior_pin}
+    pub(crate) fn require_complete_prior_lineage(&self,lineage:&crate::policy_tool_artifact_lineage::ToolArtifactLineageV1) -> Result<()> {
+        if self.prior_lineage.as_deref().map(str::as_bytes)!=Some(lineage.descriptor_bytes()) {
+            return Err("ordinary Tool continuation requires its exact complete original V2 ancestor descriptor".into());
+        }Ok(())
+    }
+    /// Descriptive historical pin only. The real current owner must verify its
+    /// complete stored snapshot and prefix before it can be used for cold join.
+    pub(crate) fn prior_spec(&self) -> Result<codex_hepta_learning_artifacts::PinnedCandidateSpec> {
+        use codex_hepta_learning_artifacts::{ArtifactKind,ArtifactManifest,PinnedCandidateSpec,RegistrySnapshotReceipt};
+        use codex_hepta_types::{Generation,StableId};
+        codec::fields(&self.prior_pin,"manifest registry")?;
+        let m=&self.prior_pin["manifest"];let r=&self.prior_pin["registry"];
+        codec::fields(m,"artifact_id compatibility_digest content_digest encoded_size_bytes generation kind objective_digest predecessor_id producer_id support_digest")?;
+        codec::fields(r,"binding encoded_bytes file_digest head_digest records")?;
+        if m["kind"]!="policy" {return Err("original Tool prior must remain a Policy".into());}
+        let predecessor_id=if m["predecessor_id"].is_null() {None} else {Some(StableId::new(codec::text(&m["predecessor_id"])?)?)};
+        Ok(PinnedCandidateSpec {registry_receipt:RegistrySnapshotReceipt {binding:codec::text(&r["binding"])?.parse()?,
+            head_digest:codec::text(&r["head_digest"])?.parse()?,file_digest:codec::text(&r["file_digest"])?.parse()?,
+            records:usize::try_from(codec::count(&r["records"])?)?,encoded_bytes:usize::try_from(codec::count(&r["encoded_bytes"])?)?},
+            manifest:ArtifactManifest {artifact_id:StableId::new(codec::text(&m["artifact_id"])?)?,kind:ArtifactKind::Policy,
+                generation:Generation::new(codec::count(&m["generation"])?)?,predecessor_id,
+                content_digest:codec::text(&m["content_digest"])?.parse()?,objective_digest:codec::text(&m["objective_digest"])?.parse()?,
+                support_digest:codec::text(&m["support_digest"])?.parse()?,producer_id:StableId::new(codec::text(&m["producer_id"])?)?,
+                compatibility_digest:codec::text(&m["compatibility_digest"])?.parse()?,encoded_size_bytes:codec::count(&m["encoded_size_bytes"])?}})
+    }
 
     pub(crate) fn decode(proof:&[u8],committed_proof:Digest32,prior:&[u8],payload:&[u8],
         config:&PolicyToolStateProcessConfigV1,identity:&PolicyToolStateIdentityV1) -> Result<Self> {
@@ -99,7 +124,9 @@ impl OriginalToolStateTransitionV1 {
             || reference.binding_sha256!=Digest32::of_bytes(&binding_bytes).into_array() {
             return Err("historical dispatch witness differs from its complete original lease".into());
         }
-        Ok(Self {proof:proof.to_vec(),prior:prior.to_vec(),payload:payload.to_vec(),dataset,prior_pin:proposal["immutable_artifact_pin"].clone()})
+        let prior_lineage=proposal.get("complete_artifact_lineage_utf8").map(codec::text).transpose()?.map(str::to_owned);
+        let result=Self {proof:proof.to_vec(),prior:prior.to_vec(),payload:payload.to_vec(),dataset,prior_pin:proposal["immutable_artifact_pin"].clone(),prior_lineage};
+        result.prior_spec()?;Ok(result)
     }
 }
 
