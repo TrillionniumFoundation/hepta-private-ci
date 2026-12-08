@@ -39,7 +39,9 @@ def run(args):
     heads = args.analysis / "heads"
     checked(heads)
     seal = json.loads((heads / "HEAD_SEAL.json").read_text())
-    if (seal["source_manifest_sha256"] != file_digest(args.training / "MANIFEST.json") or
+    if (seal["head_artifact_sha256"] != file_digest(heads / "HEADS.npz") or
+            seal["fixed_projection_file_sha256"] != train_manifest["FIXED_PROJECTION.npy"] or
+            seal["source_manifest_sha256"] != file_digest(args.training / "MANIFEST.json") or
             seal["source_input_seal_sha256"] != train_manifest["INPUT_SEAL.json"] or seal["future_exposed"]):
         raise ValueError("sealed_head_TRAIN_binding")
     for name, expected in seal["source_sha256"].items():
