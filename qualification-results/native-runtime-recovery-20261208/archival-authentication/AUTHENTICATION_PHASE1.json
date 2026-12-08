@@ -1,0 +1,306 @@
+{
+  "failed_gate_receipt": {
+    "argv": [
+      "/home/qian-qi/.cargo/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--test",
+      "prospective_archival_ips",
+      "--run-ignored",
+      "only",
+      "--success-output",
+      "immediate",
+      "--retries",
+      "0"
+    ],
+    "new_model_forwards": 0,
+    "new_program_executions": 0,
+    "new_scientific_cases": 0,
+    "returncode": 101,
+    "schema": "hepta.runtime.archival-authentication-gate.v1",
+    "source_files": 666,
+    "source_package_sha256": "0f483b10082049b047626e217ff744cf0f3de65595854d4edec0ca4e4fecfd4c",
+    "source_unchanged": true,
+    "wall_ns": 60054068319
+  },
+  "first_failure": "Two pretty_assertions imports had no existing agentd dev dependency. Removed the imports and used existing std assert style; no dependency or lock change.",
+  "gate_archive": {
+    "bytes": 161446,
+    "file": "archival-authentication-evidence-v1.tar.gz",
+    "sha256": "13cd27b96d39405559e156f2fbcf9f3301f4e5e533b7c3c6661b31653e037f68",
+    "verified_files": 14
+  },
+  "gates": {
+    "archival_auth_phase1_fix_status": {
+      "at_unix_ms": 1796715057812,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2548eab9a-e37d-1b105",
+      "launch_nonce": "539f1a6fd8d086bec331164b7213c644",
+      "log_bytes": {
+        "stderr": {
+          "seen": 75914,
+          "stored": 75914
+        },
+        "stdout": {
+          "seen": 0,
+          "stored": 0
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "archival_auth_phase1_fmt_status": {
+      "at_unix_ms": 1796715117322,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a25490d058-e37d-1b12d",
+      "launch_nonce": "a0c481a99a50461657673ef20c395f51",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 0,
+          "stored": 0
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "archival_auth_phase1_status": {
+      "at_unix_ms": 1796714765044,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 101,
+      "job_id": "1a2548aaa09-e37d-1b0a2",
+      "launch_nonce": "7d9d0ae54dd8b5313bbbf526815dd5d1",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 12519,
+          "stored": 12519
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "archival_auth_phase1_v2_status": {
+      "at_unix_ms": 1796714940477,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2548e15fa-e37d-1b0f3",
+      "launch_nonce": "3e01c18fa0520cf87cea9f440e02217b",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 12571,
+          "stored": 12571
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "nextest_run_id": "f86f5fc9-4bbf-407c-ba7a-0fb575e5f724",
+  "original_b73_archive_sha256": "263f9b69b09cd13d092772fe85e299c8d3acbbac4864199a0d2d391dbdf0a181",
+  "passed_gate_receipt": {
+    "argv": [
+      "/home/qian-qi/.cargo/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--test",
+      "prospective_archival_ips",
+      "--run-ignored",
+      "only",
+      "--success-output",
+      "immediate",
+      "--retries",
+      "0"
+    ],
+    "new_model_forwards": 0,
+    "new_program_executions": 0,
+    "new_scientific_cases": 0,
+    "returncode": 0,
+    "schema": "hepta.runtime.archival-authentication-gate.v1",
+    "source_files": 666,
+    "source_package_sha256": "9deac85018ae3295996f024c650479ab1354bf16148968849c168513fa2944dc",
+    "source_unchanged": true,
+    "wall_ns": 11587807084
+  },
+  "schema": "hepta.native-original-signature-archival-authentication.phase1.v1",
+  "scope": {
+    "actual_now_root_receipts_and_dataset_rejected": true,
+    "adoption": "DENY_ALL",
+    "authenticated_original_signed_payloads": 9,
+    "authentication_time": "each original signed issued_at in original Unix milliseconds; not actual CURRENT",
+    "new_model_forwards": 0,
+    "new_program_executions": 0,
+    "new_science_n": 0,
+    "new_training": 0,
+    "original_dataset_digest_recovered": "151395996dfd8bc2bbbccf1059ec87dbc9b6368b3fa8099b1d352d15306bb4eb",
+    "original_payload_bytes_preserved": true,
+    "remaining": "Fresh CURRENT trust/source owners, native provenance and independent future confirmation are not supplied by historical authentication.",
+    "time_conversion": "checked typed derived microsecond receipt after original authentication"
+  },
+  "source_commit": "7c601cd",
+  "source_manifest": {
+    "files": [
+      {
+        "bytes": 5026,
+        "path": "final/tests/prospective_archival_ips.rs",
+        "sha256": "df7bec8bfb440a9d362fb6486fbb43b3c8d86ca1e2bf378d7a3a9547766d6be2"
+      },
+      {
+        "bytes": 7031,
+        "path": "final/tests/support/prospective_archive.rs",
+        "sha256": "cccd2394723e1df4aad3cae8460faa0208deb19ad362335381064ce7bdc1dc14"
+      },
+      {
+        "bytes": 6717,
+        "path": "packages/archival-authentication-phase1-v2.json.gz",
+        "sha256": "9deac85018ae3295996f024c650479ab1354bf16148968849c168513fa2944dc"
+      },
+      {
+        "bytes": 6626,
+        "path": "packages/archival-authentication-phase1.json.gz",
+        "sha256": "0f483b10082049b047626e217ff744cf0f3de65595854d4edec0ca4e4fecfd4c"
+      },
+      {
+        "bytes": 591,
+        "path": "v1/RESULT.json",
+        "sha256": "20bbb57a9b58bd25388b07c46018808e27c17bea892ce8e1a7825d8be9705fe0"
+      },
+      {
+        "bytes": 85119,
+        "path": "v1/SOURCE-AFTER.json",
+        "sha256": "5c95c5a846abb110ad66847b4ed75e07a23cfa56e589598567f9216af1fbcdd1"
+      },
+      {
+        "bytes": 85119,
+        "path": "v1/SOURCE-BEFORE.json",
+        "sha256": "5c95c5a846abb110ad66847b4ed75e07a23cfa56e589598567f9216af1fbcdd1"
+      },
+      {
+        "bytes": 57986,
+        "path": "v1/test.stderr",
+        "sha256": "12cf90a36e5ec8d45ad5306f9b271dc3a9fb7835c28ef37368671cf024c596f8"
+      },
+      {
+        "bytes": 0,
+        "path": "v1/test.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 589,
+        "path": "v2/RESULT.json",
+        "sha256": "a85f408be6353c69e6fc15132c54695362555e21a3bcdeb284f226a685d638f8"
+      },
+      {
+        "bytes": 85119,
+        "path": "v2/SOURCE-AFTER.json",
+        "sha256": "7c6c67655a02eeb1c74f45a2f6e527313b23b8248b2e9222aacbfc47268bfb3f"
+      },
+      {
+        "bytes": 85119,
+        "path": "v2/SOURCE-BEFORE.json",
+        "sha256": "7c6c67655a02eeb1c74f45a2f6e527313b23b8248b2e9222aacbfc47268bfb3f"
+      },
+      {
+        "bytes": 57293,
+        "path": "v2/test.stderr",
+        "sha256": "d7f6bcdb2e642f000063b5b30edc48a416c0f5365833696623ee264f6ed38e31"
+      },
+      {
+        "bytes": 0,
+        "path": "v2/test.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "original_b73_archive_sha256": "263f9b69b09cd13d092772fe85e299c8d3acbbac4864199a0d2d391dbdf0a181",
+    "source_code_commit": "7c601cd",
+    "tests_after_fix_fmt": false
+  },
+  "tests_after_fix_fmt": false,
+  "tests_passed": 1
+}
