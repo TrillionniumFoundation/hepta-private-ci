@@ -1,6 +1,9 @@
 //! Authored local qualification using the real registry, protected host clock,
 //! durable external file frontiers and SQLite recovery. No teacher/user data.
 
+#[path = "cognitive_current_cut_policy_source_tests.rs"]
+mod policy_source_tests;
+
 use super::*;
 use codex_hepta_contracts::FileAuthorityFrontierStoreV1;
 use codex_hepta_contracts::HostAnchoredAuthorityClockV1;

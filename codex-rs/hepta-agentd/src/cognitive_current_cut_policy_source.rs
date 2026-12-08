@@ -1,0 +1,71 @@
+//! Live Replay source reads through the actual CurrentCut owner. This entry
+//! proves neither a native Dataset binding nor permission to update a model.
+
+use super::*;
+use codex_hepta_memory::SharedReplayConsumerEntryV1;
+use codex_hepta_memory::SharedReplaySourceEvidenceV1;
+use codex_hepta_memory::with_shared_replay_sources_v1;
+
+/// A synchronous borrow of the original Memory owner and live Replay grants.
+/// No constructor, Clone or serialized form can recreate this scope.
+pub(crate) struct HostCurrentReplaySourceEntryV1<'a> {
+    replay: &'a SharedReplayConsumerEntryV1,
+    current: &'a dyn Fn() -> Result<()>,
+}
+
+impl HostCurrentReplaySourceEntryV1<'_> {
+    /// Only grant-authorized Memory bodies and citation metadata commitments.
+    /// This does not expose all citation bodies or make a native Dataset.
+    pub(crate) fn sources(&self) -> &[SharedReplaySourceEvidenceV1] {
+        self.replay.sources()
+    }
+    pub(crate) fn check_current(&self) -> Result<()> {
+        (self.current)()?;
+        self.replay.check_current()?;
+        Ok(())
+    }
+}
+
+/// A completed callback is retained even when a later current check fails.
+/// A failed postcheck is not permission to repeat a fit or another effect.
+pub(crate) struct HostCurrentReplaySourceOutcomeV1<T> {
+    pub(crate) outcome: T,
+    pub(crate) source_postcheck: Result<()>,
+}
+
+impl HostCurrentCutMemoryV1 {
+    /// Hold this exact host cut and the original SQLite writer exclusions for
+    /// one bounded synchronous read. Callers must separately bind actual rows,
+    /// native Dataset provenance, parameter scope and any ModelUpdate lease.
+    /// Do not reenter this owner, await, or retain the entry in spawned work.
+    pub(crate) async fn with_current_replay_sources_v1<T>(
+        &self,
+        consumer: &FederationConsumerAccess,
+        purpose: &SharedExperiencePurposeV1,
+        expected: &[SharedExperienceUseV1],
+        budget: SharedReplayConsumerBudgetV1,
+        consume: impl FnOnce(&HostCurrentReplaySourceEntryV1<'_>) -> T,
+    ) -> Result<HostCurrentReplaySourceOutcomeV1<T>> {
+        self.check_purpose(consumer, purpose)?;
+        let mut current = self.current.lock().await;
+        self.require_current(&mut current)?;
+        let owners = [SharedReplayOwnerV1 { store: &self.store, expected }];
+        let result = with_shared_replay_sources_v1(consumer, purpose, &owners, budget, |replay| {
+            let current = std::cell::RefCell::new(&mut *current);
+            let check = || self.require_current(&mut current.borrow_mut());
+            let entry = HostCurrentReplaySourceEntryV1 { replay, current: &check };
+            entry.check_current()?;
+            let outcome = consume(&entry);
+            let postcheck = entry.check_current();
+            Ok::<_, E>((outcome, postcheck))
+        }).await?;
+        let (outcome, mut source_postcheck) = result.outcome?;
+        if source_postcheck.is_ok() {
+            source_postcheck = result.source_postcheck.map_err(E::Memory);
+        }
+        if source_postcheck.is_ok() {
+            source_postcheck = self.require_current(&mut current);
+        }
+        Ok(HostCurrentReplaySourceOutcomeV1 { outcome, source_postcheck })
+    }
+}
