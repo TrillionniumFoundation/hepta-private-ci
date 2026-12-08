@@ -1,7 +1,11 @@
 //! Pure task-pairing fixture. Full runtime/content qualification is separate.
-use serde::{Deserialize, Serialize};
-use std::io::{Read, Write};
-use std::path::{Component, Path, PathBuf};
+use serde::Deserialize;
+use serde::Serialize;
+use std::io::Read;
+use std::io::Write;
+use std::path::Component;
+use std::path::Path;
+use std::path::PathBuf;
 
 mod store {
     use super::*;

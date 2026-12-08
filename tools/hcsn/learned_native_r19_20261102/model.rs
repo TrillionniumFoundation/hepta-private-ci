@@ -1,6 +1,11 @@
 //! Native forward pass of the actual fitted learned-latent-model checkpoints.
-use crate::common::{Result, checksum, ensure, read};
-use crate::numeric::{self, Matrix, Vector};
+use crate::common::checksum;
+use crate::common::ensure;
+use crate::common::read;
+use crate::common::Result;
+use crate::numeric::Matrix;
+use crate::numeric::Vector;
+use crate::numeric::{self};
 use std::collections::BTreeMap;
 use std::path::Path;
 pub type Beliefs = [Vector; 4];

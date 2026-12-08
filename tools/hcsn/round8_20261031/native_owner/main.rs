@@ -23,7 +23,8 @@ fn run() -> Result<(), String> {
     let args = std::env::args().collect::<Vec<_>>();
     if args.len() == 3 && args[1] == "--tail-probe" {
         let model: Model =
-            serde_json::from_slice(&std::fs::read(&args[2]).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
+            serde_json::from_slice(&std::fs::read(&args[2]).map_err(|e| e.to_string())?)
+                .map_err(|e| e.to_string())?;
         let mut rows = Vec::new();
         for index in 0..5 {
             let mut cell = Cell::new(model.parameters, Family::Distribution, 173)?;
@@ -43,7 +44,8 @@ fn run() -> Result<(), String> {
     }
     if args.len() == 4 && args[1] == "--ensemble" {
         let model: Model =
-            serde_json::from_slice(&std::fs::read(&args[2]).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
+            serde_json::from_slice(&std::fs::read(&args[2]).map_err(|e| e.to_string())?)
+                .map_err(|e| e.to_string())?;
         let n = args[3].parse::<u64>().map_err(|e| e.to_string())?;
         if !(100..=50_000).contains(&n) {
             return Err("ensemble envelope".into());
@@ -69,8 +71,8 @@ fn run() -> Result<(), String> {
     if args.len() != 4 {
         return Err("usage: native-cell MODEL.json OWNER_DIR ACKNOWLEDGED_PAIR_SHA256".into());
     }
-    let model: Model =
-        serde_json::from_slice(&std::fs::read(&args[1]).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
+    let model: Model = serde_json::from_slice(&std::fs::read(&args[1]).map_err(|e| e.to_string())?)
+        .map_err(|e| e.to_string())?;
     let seed = u64::from_str_radix(&model.seed_hex, 16).map_err(|e| e.to_string())?;
     let cell = Cell::new(model.parameters, model.family, seed)?;
     let mut owner = Owner::open(Path::new(&args[2]), cell, &args[3])?;

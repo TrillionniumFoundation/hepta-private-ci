@@ -2,13 +2,20 @@
 //! Receipt hashing binds evidence; it does not authenticate a remote provider.
 #![forbid(unsafe_code)]
 
-use codex_hepta_neuron::{
-    AnchorWitnessStore, FileAnchorWitnessStore, JournalAnchor, JournalScope, SparseConfig,
-    SparseJournal, SparseTick,
-};
-use codex_hepta_types::{AuthorityPosture, Digest32, Generation};
+use codex_hepta_neuron::AnchorWitnessStore;
+use codex_hepta_neuron::FileAnchorWitnessStore;
+use codex_hepta_neuron::JournalAnchor;
+use codex_hepta_neuron::JournalScope;
+use codex_hepta_neuron::SparseConfig;
+use codex_hepta_neuron::SparseJournal;
+use codex_hepta_neuron::SparseTick;
+use codex_hepta_types::AuthorityPosture;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Generation;
 use std::error::Error;
-use std::fs::{self, File, OpenOptions};
+use std::fs::File;
+use std::fs::OpenOptions;
+use std::fs::{self};
 use std::io;
 use std::io::Read;
 use std::path::Path;

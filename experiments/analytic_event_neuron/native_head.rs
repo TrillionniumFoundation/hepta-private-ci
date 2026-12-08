@@ -1,20 +1,34 @@
 //! An actual NeuronModelPort over a Gaussian terminal-event head.
 //! The Linux libm ABI is part of this experiment's platform qualification.
 use std::error::Error;
-use std::fs::{self, File, OpenOptions};
+use std::fs::File;
+use std::fs::OpenOptions;
+use std::fs::{self};
 use std::path::Path;
 use std::time::Instant;
 
-use codex_hepta_neuron::{
-    AnchorWitnessStore, FileAnchorWitnessStore, JournalScope, LocalModelRuntimeReceiptV1,
-    NeuronCalibrationProfileV1, NeuronModelError, NeuronModelOutputV1, NeuronModelPort,
-    NeuronModelRequestV1, NeuronResourceEnvelopeV1, NeuronRuntime, NeuronRuntimeConfigV1,
-    NeuronTickInputV1, canonical_feature_vector_digest_v1, canonical_model_output_digest_v1,
-};
-use codex_hepta_types::{Digest32, StableId};
-use serde_json::{Value, json};
+use codex_hepta_neuron::canonical_feature_vector_digest_v1;
+use codex_hepta_neuron::canonical_model_output_digest_v1;
+use codex_hepta_neuron::AnchorWitnessStore;
+use codex_hepta_neuron::FileAnchorWitnessStore;
+use codex_hepta_neuron::JournalScope;
+use codex_hepta_neuron::LocalModelRuntimeReceiptV1;
+use codex_hepta_neuron::NeuronCalibrationProfileV1;
+use codex_hepta_neuron::NeuronModelError;
+use codex_hepta_neuron::NeuronModelOutputV1;
+use codex_hepta_neuron::NeuronModelPort;
+use codex_hepta_neuron::NeuronModelRequestV1;
+use codex_hepta_neuron::NeuronResourceEnvelopeV1;
+use codex_hepta_neuron::NeuronRuntime;
+use codex_hepta_neuron::NeuronRuntimeConfigV1;
+use codex_hepta_neuron::NeuronTickInputV1;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::StableId;
+use serde_json::json;
+use serde_json::Value;
 
-use super::{Q, config};
+use super::config;
+use super::Q;
 
 #[link(name = "m")]
 unsafe extern "C" {

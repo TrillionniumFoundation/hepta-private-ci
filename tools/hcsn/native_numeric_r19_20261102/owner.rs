@@ -1,7 +1,18 @@
 //! Native filter/controller owns state; the provider exposes only legal observations.
-use crate::common::{Result, atomic, ensure, fault, lock, read, seal, unseal};
+use crate::common::atomic;
+use crate::common::ensure;
+use crate::common::fault;
+use crate::common::lock;
+use crate::common::read;
+use crate::common::seal;
+use crate::common::unseal;
+use crate::common::Result;
 use crate::mailbox::rpc;
-use crate::numeric::{self, Matrix, Model, N, Vector};
+use crate::numeric::Matrix;
+use crate::numeric::Model;
+use crate::numeric::Vector;
+use crate::numeric::N;
+use crate::numeric::{self};
 use std::path::Path;
 #[derive(Clone)]
 struct State {

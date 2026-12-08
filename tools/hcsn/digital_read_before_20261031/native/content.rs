@@ -341,7 +341,11 @@ fn dot_column(input: &[f32], matrix: &[f32], width: usize, column: usize) -> f32
 }
 fn sigmoid(z: f32) -> f32 {
     let e = (-z.abs()).exp();
-    if z >= 0. { 1. / (1. + e) } else { e / (1. + e) }
+    if z >= 0. {
+        1. / (1. + e)
+    } else {
+        e / (1. + e)
+    }
 }
 fn closed_write(z: f32) -> f32 {
     let x = z.max(0.);

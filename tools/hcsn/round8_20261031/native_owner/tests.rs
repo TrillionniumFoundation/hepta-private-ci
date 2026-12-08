@@ -16,7 +16,12 @@ fn temporary() -> PathBuf {
     p
 }
 fn cell(family: Family) -> Cell {
-    Cell::new([0.2, -0.3, 0.4, -0.1, 0.5, 0.2, 0.4, -0.2, 0.3, 0.5, -0.1], family, 173).unwrap()
+    Cell::new(
+        [0.2, -0.3, 0.4, -0.1, 0.5, 0.2, 0.4, -0.2, 0.3, 0.5, -0.1],
+        family,
+        173,
+    )
+    .unwrap()
 }
 fn request(sequence: u64, pair: &str) -> Request {
     Request {
@@ -61,7 +66,10 @@ fn sampled_split_keeps_path_and_hazard() {
     assert_eq!((coarse.index, coarse.events), (dense.index, dense.events));
     let sa = coarse.snapshot();
     let sb = dense.snapshot();
-    assert_eq!((&sa.rng_state_hex, sa.rng_draws), (&sb.rng_state_hex, sb.rng_draws));
+    assert_eq!(
+        (&sa.rng_state_hex, sa.rng_draws),
+        (&sb.rng_state_hex, sb.rng_draws)
+    );
 }
 
 #[test]
@@ -170,7 +178,11 @@ fn interrupted_pair_publication_fails_closed() {
     let p = temporary();
     let mut o = Owner::open(&p, cell(Family::Sampled), &zero()).unwrap();
     let first = o.step(request(1, &zero())).unwrap();
-    std::fs::write(p.join("cell-checkpoint.pending"), b"interrupted publication").unwrap();
+    std::fs::write(
+        p.join("cell-checkpoint.pending"),
+        b"interrupted publication",
+    )
+    .unwrap();
     assert!(o.step(request(2, &first.pair_after)).is_err());
     assert!(o.step(request(2, &first.pair_after)).is_err());
     drop(o);

@@ -5,7 +5,9 @@ mod common;
 mod owner;
 mod provider;
 
-use common::{Job, Result, ensure};
+use common::ensure;
+use common::Job;
+use common::Result;
 use std::path::Path;
 
 fn main() {

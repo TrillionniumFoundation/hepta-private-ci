@@ -146,8 +146,10 @@ impl Model {
             ("write_bias", 1),
         ];
         if weights.schema != "hcsn.fullhx.frozen-f32.v1"
-            || weights.checkpoint_sha256 != "4962cd6126dc5e393cf7dbe72bea5519125bfb7971a7e3665a36af908aff5fcb"
-            || weights.table_sha256 != "c77e407162061c06a9a34c5822b8751ebb2a71b1a5ff2a584c60e6b6ec63e764"
+            || weights.checkpoint_sha256
+                != "4962cd6126dc5e393cf7dbe72bea5519125bfb7971a7e3665a36af908aff5fcb"
+            || weights.table_sha256
+                != "c77e407162061c06a9a34c5822b8751ebb2a71b1a5ff2a584c60e6b6ec63e764"
             || weights.parameters.len() != shapes.len()
             || shapes
                 .iter()
@@ -184,9 +186,14 @@ impl Model {
                 .chain(weights.table.values())
                 .flatten()
                 .any(|x| !x.is_finite())
-            || ["call_step", "risk_step", "diffusion_scale", "epsilon_scaled"]
-                .iter()
-                .any(|k| weights.table[*k][0] <= 0.)
+            || [
+                "call_step",
+                "risk_step",
+                "diffusion_scale",
+                "epsilon_scaled",
+            ]
+            .iter()
+            .any(|k| weights.table[*k][0] <= 0.)
         {
             return Err("frozen content table envelope".into());
         }
@@ -204,7 +211,9 @@ impl Model {
         if packet.schema != "hcsn.memory.packet.v1"
             || !(2..=128).contains(&length)
             || packet.symbols[length - 1] != -1
-            || packet.symbols[..length - 1].iter().any(|x| !(0..4).contains(x))
+            || packet.symbols[..length - 1]
+                .iter()
+                .any(|x| !(0..4).contains(x))
             || packet.dt.len() != length
             || packet.dt.iter().any(|x| !x.is_finite() || *x <= 0.)
         {
@@ -213,7 +222,8 @@ impl Model {
         let p = &self.weights.parameters;
         let mut gram = [[0_f32; KEY]; KEY];
         let mut cross = [[0_f32; WIDTH]; KEY];
-        let (mut xx, mut yy, mut current, mut key) = ([0_f32; WIDTH], [0_f32; WIDTH], [0_f32; WIDTH], [0_f32; KEY]);
+        let (mut xx, mut yy, mut current, mut key) =
+            ([0_f32; WIDTH], [0_f32; WIDTH], [0_f32; WIDTH], [0_f32; KEY]);
         let mut mass = 1_f32;
         for index in 0..length {
             let mut u = [0_f32; 17];
@@ -238,16 +248,22 @@ impl Model {
             let mut candidate = [0_f32; WIDTH];
             for j in 0..WIDTH {
                 let (q, a) = full_gates(xx[j] - p["boundary"][j] - shift, &self.weights.table);
-                let drive = 3. * (hidden[j] + 0.5 * p["recurrent_diag"][j].tanh() * (2. * q - 1.)).tanh();
+                let drive =
+                    3. * (hidden[j] + 0.5 * p["recurrent_diag"][j].tanh() * (2. * q - 1.)).tanh();
                 let fast = 0.2 + 4.8 * sigmoid(p["tau_fast"][j]);
                 let slow = 2. + 98. * sigmoid(p["tau_slow"][j]);
                 let ef = (-packet.dt[index] / fast).exp();
                 let es = (-packet.dt[index] / slow).exp();
                 xx[j] = ef * xx[j]
-                    + (1. - ef) * (2. * sigmoid(p["call"][j]) * a + 4. * sigmoid(p["regen"][j]) * q - yy[j] + drive);
+                    + (1. - ef)
+                        * (2. * sigmoid(p["call"][j]) * a + 4. * sigmoid(p["regen"][j]) * q
+                            - yy[j]
+                            + drive);
                 yy[j] = es * yy[j] + (1. - es) * 6. * sigmoid(p["recover"][j]) * q;
-                candidate[j] =
-                    (dot_column(&hidden, &p["value"], WIDTH, j) + p["value_bias"][j] + 0.1 * xx[j].tanh()).tanh();
+                candidate[j] = (dot_column(&hidden, &p["value"], WIDTH, j)
+                    + p["value_bias"][j]
+                    + 0.1 * xx[j].tanh())
+                .tanh();
                 current[j] = p["read_current"][j].tanh() * hidden[j]
                     + p["read_fast"][j].tanh() * xx[j].tanh()
                     + p["read_slow"][j].tanh() * yy[j].tanh();
@@ -269,10 +285,13 @@ impl Model {
         let fitted = solve(&gram, &cross, mass)?;
         let mut decoded = [0_f32; WIDTH];
         for j in 0..WIDTH {
-            let read = (0..KEY).map(|i| f64::from(key[i]) * fitted[i][j]).sum::<f64>() as f32;
+            let read = (0..KEY)
+                .map(|i| f64::from(key[i]) * fitted[i][j])
+                .sum::<f64>() as f32;
             decoded[j] = read.tanh() + current[j];
         }
-        let logits: [f32; 4] = std::array::from_fn(|j| dot_column(&decoded, &p["out"], 4, j) + p["out_bias"][j]);
+        let logits: [f32; 4] =
+            std::array::from_fn(|j| dot_column(&decoded, &p["out"], 4, j) + p["out_bias"][j]);
         if logits.iter().any(|x| !x.is_finite()) {
             return Err("nonfinite content result".into());
         }
@@ -294,7 +313,11 @@ fn dot_column(input: &[f32], matrix: &[f32], width: usize, column: usize) -> f32
 }
 fn sigmoid(z: f32) -> f32 {
     let e = (-z.abs()).exp();
-    if z >= 0. { 1. / (1. + e) } else { e / (1. + e) }
+    if z >= 0. {
+        1. / (1. + e)
+    } else {
+        e / (1. + e)
+    }
 }
 fn closed_write(z: f32) -> f32 {
     let x = z.max(0.);
@@ -306,7 +329,9 @@ fn closed_write(z: f32) -> f32 {
     }
 }
 fn hermite(t: f32, y0: f32, y1: f32, m0: f32, m1: f32, step: f32) -> f32 {
-    y0 + (y1 - y0) * t * t * (3. - 2. * t) + step * m0 * t * (1. - t).powi(2) + step * m1 * t * t * (t - 1.)
+    y0 + (y1 - y0) * t * t * (3. - 2. * t)
+        + step * m0 * t * (1. - t).powi(2)
+        + step * m1 * t * t * (t - 1.)
 }
 fn cubic(u: f32, coeff: &[f32], step: f32, end: f32, slope: f32) -> f32 {
     let i = ((u / step).floor() as usize).min(4095);
@@ -353,10 +378,13 @@ fn full_gates(z: f32, t: &BTreeMap<String, Vec<f32>>) -> (f32, f32) {
     }
     let safe = scalar("diffusion_scale") * (-z);
     let a = if safe > scalar("call_distance_limit") {
-        1. - (1. - scalar("call_end")) * (-scalar("call_tail_rate") * (safe - scalar("call_distance_limit"))).exp()
+        1. - (1. - scalar("call_end"))
+            * (-scalar("call_tail_rate") * (safe - scalar("call_distance_limit"))).exp()
     } else {
         cubic(
-            (safe / scalar("diffusion_scale")).ln_1p().min(scalar("call_limit")),
+            (safe / scalar("diffusion_scale"))
+                .ln_1p()
+                .min(scalar("call_limit")),
             &t["call_coeff"],
             scalar("call_step"),
             scalar("call_end"),
@@ -367,7 +395,11 @@ fn full_gates(z: f32, t: &BTreeMap<String, Vec<f32>>) -> (f32, f32) {
     };
     (0.5 * risk, a)
 }
-fn solve(gram: &[[f32; KEY]; KEY], cross: &[[f32; WIDTH]; KEY], mass: f32) -> Result<[[f64; WIDTH]; KEY], String> {
+fn solve(
+    gram: &[[f32; KEY]; KEY],
+    cross: &[[f32; WIDTH]; KEY],
+    mass: f32,
+) -> Result<[[f64; WIDTH]; KEY], String> {
     let mut l = [[0_f64; KEY]; KEY];
     for i in 0..KEY {
         for j in 0..=i {

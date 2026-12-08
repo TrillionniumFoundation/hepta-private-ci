@@ -12,7 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-use serde::{Deserialize, Serialize};
+use serde::Deserialize;
+use serde::Serialize;
 use serde_json::Value;
 use std::path::PathBuf;
 use std::sync::OnceLock;
@@ -52,37 +53,37 @@ static SESSION_ROOT: OnceLock<PathBuf> = OnceLock::new();
 /// Set the session root directory (set once at startup from CLI).
 /// This is the default workdir for new server instances.
 pub fn set_session_root_directory(path: PathBuf) {
-	SESSION_ROOT.set(path).ok();
+    SESSION_ROOT.set(path).ok();
 }
 
 /// Get the session root directory (default for new sessions).
 pub fn get_session_root_directory() -> PathBuf {
-	SESSION_ROOT
-		.get()
-		.cloned()
-		.unwrap_or_else(|| std::env::current_dir().unwrap_or_default())
+    SESSION_ROOT
+        .get()
+        .cloned()
+        .unwrap_or_else(|| std::env::current_dir().unwrap_or_default())
 }
 
 /// MCP tool call with per-session working directory context.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct McpToolCall {
-	pub tool_name: String,
-	pub parameters: Value,
-	#[serde(default)]
-	pub tool_id: String,
-	/// Per-session working directory for this call.
-	pub workdir: PathBuf,
+    pub tool_name: String,
+    pub parameters: Value,
+    #[serde(default)]
+    pub tool_id: String,
+    /// Per-session working directory for this call.
+    pub workdir: PathBuf,
 }
 
 impl McpToolCall {
-	/// Create a test call with default working directory.
-	#[cfg(test)]
-	pub fn test_call(tool_name: &str, parameters: Value) -> Self {
-		Self {
-			tool_name: tool_name.to_string(),
-			parameters,
-			tool_id: "test".to_string(),
-			workdir: std::env::current_dir().unwrap_or_default(),
-		}
-	}
+    /// Create a test call with default working directory.
+    #[cfg(test)]
+    pub fn test_call(tool_name: &str, parameters: Value) -> Self {
+        Self {
+            tool_name: tool_name.to_string(),
+            parameters,
+            tool_id: "test".to_string(),
+            workdir: std::env::current_dir().unwrap_or_default(),
+        }
+    }
 }

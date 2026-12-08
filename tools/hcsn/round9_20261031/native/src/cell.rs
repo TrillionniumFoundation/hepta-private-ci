@@ -225,12 +225,21 @@ impl Cell {
         );
         Ok(result)
     }
-    pub fn advance(&mut self, sequence: u64, driver: f64, micros: u64, reset: bool) -> Result<Vec<Jump>, String> {
+    pub fn advance(
+        &mut self,
+        sequence: u64,
+        driver: f64,
+        micros: u64,
+        reset: bool,
+    ) -> Result<Vec<Jump>, String> {
         domain(driver, micros)?;
         if self.sequence.checked_add(1) != Some(sequence) {
             return Err("duplicate/stale sequence".into());
         }
-        let end = self.elapsed_micros.checked_add(micros).ok_or("clock overflow")?;
+        let end = self
+            .elapsed_micros
+            .checked_add(micros)
+            .ok_or("clock overflow")?;
         if end > (1_u64 << 52) {
             return Err("clock precision envelope".into());
         }
@@ -306,9 +315,15 @@ impl Cell {
             || self.events < 0.0
             || self.index >= 5
             || !self.hazard.is_finite()
-            || self.probability.iter().any(|x| !x.is_finite() || *x < -2e-12)
+            || self
+                .probability
+                .iter()
+                .any(|x| !x.is_finite() || *x < -2e-12)
             || (self.probability.iter().sum::<f64>() - 1.0).abs() > 2e-10
-            || self.gates.iter().any(|x| !x.is_finite() || !(0.0..=1.0).contains(x))
+            || self
+                .gates
+                .iter()
+                .any(|x| !x.is_finite() || !(0.0..=1.0).contains(x))
             || (self.family == Family::Sampled && self.hazard <= 0.0)
         {
             return Err("invalid physical state".into());
@@ -409,7 +424,8 @@ fn uniformize(mut p: [f64; 6], q: [[f64; 6]; 6], t: f64) -> Result<[f64; 6], Str
                 let remaining_steps = remaining_mass / (1.0 - ratio);
                 let reward_tail = initial_reward * remaining_mass
                     + mass * reward_per_jump * (k as f64 * remaining_mass + remaining_steps);
-                let relative_ok = reward_per_jump == 0.0 || (sum[5] > 0.0 && reward_tail <= 8e-15 * sum[5]);
+                let relative_ok =
+                    reward_per_jump == 0.0 || (sum[5] > 0.0 && reward_tail <= 8e-15 * sum[5]);
                 if mass * remaining_mass <= 1e-16 && reward_tail <= 1e-16 && relative_ok {
                     converged = true;
                     break;

@@ -16,7 +16,12 @@ fn temporary() -> PathBuf {
     p
 }
 fn cell(family: Family) -> Cell {
-    Cell::new([0.2, -0.3, 0.4, -0.1, 0.5, 0.2, 0.4, -0.2, 0.3, 0.5, -0.1], family, 173).unwrap()
+    Cell::new(
+        [0.2, -0.3, 0.4, -0.1, 0.5, 0.2, 0.4, -0.2, 0.3, 0.5, -0.1],
+        family,
+        173,
+    )
+    .unwrap()
 }
 fn request(sequence: u64, pair: &str) -> Request {
     Request {
@@ -62,7 +67,10 @@ fn sampled_split_keeps_path_and_hazard() {
     assert_eq!((coarse.index, coarse.events), (dense.index, dense.events));
     let sa = coarse.snapshot();
     let sb = dense.snapshot();
-    assert_eq!((&sa.rng_state_hex, sa.rng_draws), (&sb.rng_state_hex, sb.rng_draws));
+    assert_eq!(
+        (&sa.rng_state_hex, sa.rng_draws),
+        (&sb.rng_state_hex, sb.rng_draws)
+    );
 }
 
 #[test]
@@ -110,7 +118,13 @@ fn distribution_and_ordinary_semigroup() {
 #[test]
 fn real_runtime_restart_restores_physics_and_signal() {
     let p = temporary();
-    let mut o = Owner::open(&p, cell(Family::Sampled), &zero(), /*content_model*/ None).unwrap();
+    let mut o = Owner::open(
+        &p,
+        cell(Family::Sampled),
+        &zero(),
+        /*content_model*/ None,
+    )
+    .unwrap();
     let first = o.step(request(1, &zero())).unwrap();
     drop(o);
     let mut o = Owner::open(
@@ -124,7 +138,13 @@ fn real_runtime_restart_restores_physics_and_signal() {
     assert!(second.native_physics_executed);
     assert_eq!(second.signals_q24.len(), 5);
     let p2 = temporary();
-    let mut other = Owner::open(&p2, cell(Family::Sampled), &zero(), /*content_model*/ None).unwrap();
+    let mut other = Owner::open(
+        &p2,
+        cell(Family::Sampled),
+        &zero(),
+        /*content_model*/ None,
+    )
+    .unwrap();
     let first2 = other.step(request(1, &zero())).unwrap();
     let second2 = other.step(request(2, &first2.pair_after)).unwrap();
     assert_eq!(
@@ -140,7 +160,13 @@ fn real_runtime_restart_restores_physics_and_signal() {
 #[test]
 fn rejection_consumes_neither_physics_rng_nor_journal() {
     let p = temporary();
-    let mut o = Owner::open(&p, cell(Family::Sampled), &zero(), /*content_model*/ None).unwrap();
+    let mut o = Owner::open(
+        &p,
+        cell(Family::Sampled),
+        &zero(),
+        /*content_model*/ None,
+    )
+    .unwrap();
     let first = o.step(request(1, &zero())).unwrap();
     let before = o.cell.snapshot();
     let journal = std::fs::read(p.join("journal.bin")).unwrap();
@@ -157,7 +183,13 @@ fn rejection_consumes_neither_physics_rng_nor_journal() {
 #[test]
 fn acknowledged_physics_tamper_and_native_loss_rejected() {
     let p = temporary();
-    let mut o = Owner::open(&p, cell(Family::Distribution), &zero(), /*content_model*/ None).unwrap();
+    let mut o = Owner::open(
+        &p,
+        cell(Family::Distribution),
+        &zero(),
+        /*content_model*/ None,
+    )
+    .unwrap();
     let first = o.step(request(1, &zero())).unwrap();
     drop(o);
     let path = p.join("cell-checkpoint.json");
@@ -165,66 +197,80 @@ fn acknowledged_physics_tamper_and_native_loss_rejected() {
     let mut corrupt: serde_json::Value = serde_json::from_slice(&good).unwrap();
     corrupt["cell"]["elapsed_micros"] = serde_json::json!(999);
     std::fs::write(&path, serde_json::to_vec(&corrupt).unwrap()).unwrap();
-    assert!(
-        Owner::open(
-            &p,
-            cell(Family::Distribution),
-            &first.pair_after,
-            /*content_model*/ None
-        )
-        .is_err()
-    );
+    assert!(Owner::open(
+        &p,
+        cell(Family::Distribution),
+        &first.pair_after,
+        /*content_model*/ None
+    )
+    .is_err());
     std::fs::write(&path, good).unwrap();
     std::fs::write(p.join("journal.bin"), []).unwrap();
-    assert!(
-        Owner::open(
-            &p,
-            cell(Family::Distribution),
-            &first.pair_after,
-            /*content_model*/ None
-        )
-        .is_err()
-    );
+    assert!(Owner::open(
+        &p,
+        cell(Family::Distribution),
+        &first.pair_after,
+        /*content_model*/ None
+    )
+    .is_err());
     std::fs::remove_dir_all(p).unwrap();
 }
 
 #[test]
 fn interrupted_pair_publication_fails_closed() {
     let p = temporary();
-    let mut o = Owner::open(&p, cell(Family::Sampled), &zero(), /*content_model*/ None).unwrap();
+    let mut o = Owner::open(
+        &p,
+        cell(Family::Sampled),
+        &zero(),
+        /*content_model*/ None,
+    )
+    .unwrap();
     let first = o.step(request(1, &zero())).unwrap();
-    std::fs::write(p.join("cell-checkpoint.pending"), b"interrupted publication").unwrap();
+    std::fs::write(
+        p.join("cell-checkpoint.pending"),
+        b"interrupted publication",
+    )
+    .unwrap();
     assert!(o.step(request(2, &first.pair_after)).is_err());
     assert!(o.step(request(2, &first.pair_after)).is_err());
     drop(o);
-    assert!(
-        Owner::open(
-            &p,
-            cell(Family::Sampled),
-            &first.pair_after,
-            /*content_model*/ None
-        )
-        .is_err()
-    );
+    assert!(Owner::open(
+        &p,
+        cell(Family::Sampled),
+        &first.pair_after,
+        /*content_model*/ None
+    )
+    .is_err());
     std::fs::remove_dir_all(p).unwrap();
 }
 
 #[test]
 fn native_model_and_exclusive_owner_are_bound() {
     let p = temporary();
-    let mut o = Owner::open(&p, cell(Family::Sampled), &zero(), /*content_model*/ None).unwrap();
-    assert!(Owner::open(&p, cell(Family::Sampled), &zero(), /*content_model*/ None).is_err());
+    let mut o = Owner::open(
+        &p,
+        cell(Family::Sampled),
+        &zero(),
+        /*content_model*/ None,
+    )
+    .unwrap();
+    assert!(Owner::open(
+        &p,
+        cell(Family::Sampled),
+        &zero(),
+        /*content_model*/ None
+    )
+    .is_err());
     let first = o.step(request(1, &zero())).unwrap();
     drop(o);
-    assert!(
-        Owner::open(
-            &p,
-            cell(Family::Ordinary),
-            &first.pair_after,
-            /*content_model*/ None
-        )
-        .is_err()
-    );
+    assert!(Owner::open(
+        &p,
+        cell(Family::Ordinary),
+        &first.pair_after,
+        /*content_model*/ None
+    )
+    .is_err());
     std::fs::remove_dir_all(p).unwrap();
 }
 
@@ -232,15 +278,33 @@ fn native_model_and_exclusive_owner_are_bound() {
 fn owner_schedules_the_same_public_interval_with_fewer_commits() {
     let event_root = temporary();
     let dense_root = temporary();
-    let mut event = Owner::open(&event_root, cell(Family::Sampled), &zero(), /*content_model*/ None).unwrap();
-    let mut dense = Owner::open(&dense_root, cell(Family::Sampled), &zero(), /*content_model*/ None).unwrap();
+    let mut event = Owner::open(
+        &event_root,
+        cell(Family::Sampled),
+        &zero(),
+        /*content_model*/ None,
+    )
+    .unwrap();
+    let mut dense = Owner::open(
+        &dense_root,
+        cell(Family::Sampled),
+        &zero(),
+        /*content_model*/ None,
+    )
+    .unwrap();
     let public = serde_json::json!({"operation":"interval", "pair_before":zero(),
         "driver":0.3,"duration_micros":2_000_007,"horizon_micros":500_000,"reset":false});
     let a = event
-        .interval(serde_json::from_value(public.clone()).unwrap(), /*subdivisions*/ 1)
+        .interval(
+            serde_json::from_value(public.clone()).unwrap(),
+            /*subdivisions*/ 1,
+        )
         .unwrap();
     let b = dense
-        .interval(serde_json::from_value(public).unwrap(), /*subdivisions*/ 16)
+        .interval(
+            serde_json::from_value(public).unwrap(),
+            /*subdivisions*/ 16,
+        )
         .unwrap();
     assert_eq!((a.scheduled_commits, b.scheduled_commits), (1, 16));
     assert_eq!(a.signals_q24, b.signals_q24);
@@ -272,17 +336,24 @@ fn owner_schedules_the_same_public_interval_with_fewer_commits() {
 #[test]
 fn failed_content_request_does_not_partially_commit_a_dense_interval() {
     let root = temporary();
-    let mut owner = Owner::open(&root, cell(Family::Sampled), &zero(), /*content_model*/ None).unwrap();
+    let mut owner = Owner::open(
+        &root,
+        cell(Family::Sampled),
+        &zero(),
+        /*content_model*/ None,
+    )
+    .unwrap();
     let before = owner.cell.snapshot();
     let journal = std::fs::read(root.join("journal.bin")).unwrap();
     let public = serde_json::json!({"operation":"interval", "pair_before":zero(),
         "driver":0.3,"duration_micros":2_000_000,"horizon_micros":500_000,"reset":false,
         "content":{"path":"missing.json","sha256":zero()}});
-    assert!(
-        owner
-            .interval(serde_json::from_value(public).unwrap(), /*subdivisions*/ 16)
-            .is_err()
-    );
+    assert!(owner
+        .interval(
+            serde_json::from_value(public).unwrap(),
+            /*subdivisions*/ 16
+        )
+        .is_err());
     assert_eq!(before, owner.cell.snapshot());
     assert_eq!(journal, std::fs::read(root.join("journal.bin")).unwrap());
     drop(owner);

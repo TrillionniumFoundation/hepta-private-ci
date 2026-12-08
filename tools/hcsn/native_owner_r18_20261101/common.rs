@@ -1,15 +1,21 @@
 //! Bounded local test protocol and crash-safe file replacement; no release authority.
 
 use std::error::Error;
-use std::fs::{File, OpenOptions};
-use std::io::{Read, Write};
+use std::fs::File;
+use std::fs::OpenOptions;
+use std::io::Read;
+use std::io::Write;
 use std::path::Path;
 
 pub type Result<T> = std::result::Result<T, Box<dyn Error>>;
 pub const MAX_FILE: usize = 4_000_000;
 
 pub fn ensure(value: bool, message: &str) -> Result<()> {
-    if value { Ok(()) } else { Err(message.into()) }
+    if value {
+        Ok(())
+    } else {
+        Err(message.into())
+    }
 }
 
 pub fn checksum(bytes: &[u8]) -> u64 {

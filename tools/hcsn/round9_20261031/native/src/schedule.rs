@@ -32,8 +32,13 @@ impl Owner {
         // leave fifteen dense commits behind a caller's old acknowledged frontier.
         let content_start = Instant::now();
         let mut decoded = self.decode(&interval.content)?;
-        let content_nanos = content_start.elapsed().as_nanos().try_into().unwrap_or(u64::MAX);
-        let (mut physics, mut native, mut journal, mut witness, mut checkpoint, mut durable) = (0, 0, 0, 0, 0, 0);
+        let content_nanos = content_start
+            .elapsed()
+            .as_nanos()
+            .try_into()
+            .unwrap_or(u64::MAX);
+        let (mut physics, mut native, mut journal, mut witness, mut checkpoint, mut durable) =
+            (0, 0, 0, 0, 0, 0);
         let mut jumps = Vec::new();
         let mut last = None;
         for part in 0..subdivisions {
@@ -46,9 +51,14 @@ impl Owner {
                     + u64::from(part < interval.duration_micros % subdivisions),
                 horizon_micros: interval.horizon_micros,
                 reset: interval.reset && final_part,
-                content: if final_part { interval.content.clone() } else { None },
+                content: if final_part {
+                    interval.content.clone()
+                } else {
+                    None
+                },
             };
-            let mut receipt = self.commit(request, if final_part { decoded.take() } else { None })?;
+            let mut receipt =
+                self.commit(request, if final_part { decoded.take() } else { None })?;
             physics += receipt.physics_execution_nanos;
             native += receipt.native_execution_micros;
             journal += receipt.journal_bytes_written;

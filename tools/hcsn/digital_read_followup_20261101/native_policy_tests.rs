@@ -1,4 +1,5 @@
-use crate::policy::{Controller, Scores};
+use crate::policy::Controller;
+use crate::policy::Scores;
 
 #[test]
 fn structured_terminal_values_replace_only_terminal_coordinates() {

@@ -89,9 +89,14 @@ pub struct CellPort {
     pub execution_nanos: u64,
 }
 impl NeuronModelPort for CellPort {
-    fn execute(&mut self, request: &NeuronModelRequestV1) -> Result<NeuronModelOutputV1, NeuronModelError> {
+    fn execute(
+        &mut self,
+        request: &NeuronModelRequestV1,
+    ) -> Result<NeuronModelOutputV1, NeuronModelError> {
         let start = Instant::now();
-        if request.feature_vector_q24 != self.expected_input || request.weights_digest != self.config.weights_digest {
+        if request.feature_vector_q24 != self.expected_input
+            || request.weights_digest != self.config.weights_digest
+        {
             return Err(NeuronModelError::Rejected);
         }
         let features = self
@@ -119,8 +124,8 @@ impl NeuronModelPort for CellPort {
             resident_bytes: 512,
         };
         let prediction = vec![0; 5];
-        let output_digest =
-            canonical_model_output_digest_v1(&drive, &prediction, &receipt).map_err(|_| NeuronModelError::Rejected)?;
+        let output_digest = canonical_model_output_digest_v1(&drive, &prediction, &receipt)
+            .map_err(|_| NeuronModelError::Rejected)?;
         Ok(NeuronModelOutputV1 {
             encoder_digest: self.config.encoder_digest,
             head_digest: self.config.head_digest,

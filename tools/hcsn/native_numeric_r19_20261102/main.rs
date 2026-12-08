@@ -8,7 +8,8 @@ mod common;
 mod mailbox;
 mod numeric;
 mod owner;
-use common::{Result, ensure};
+use common::ensure;
+use common::Result;
 use std::path::Path;
 fn execute() -> Result<()> {
     let a: Vec<_> = std::env::args().collect();

@@ -126,7 +126,9 @@ impl Owner {
         if !root.is_dir() || root.is_symlink() {
             return Err("private owner directory required".into());
         }
-        let expected = acknowledged.parse::<Digest32>().map_err(|e| e.to_string())?;
+        let expected = acknowledged
+            .parse::<Digest32>()
+            .map_err(|e| e.to_string())?;
         let path = root.join("cell-checkpoint.json");
         let checkpoint = if expected.is_zero() {
             if path.exists() || path.is_symlink() {
@@ -140,7 +142,9 @@ impl Owner {
                 .open(&path)
                 .map_err(|e| e.to_string())?;
             let mut bytes = Vec::new();
-            f.take(32_769).read_to_end(&mut bytes).map_err(|e| e.to_string())?;
+            f.take(32_769)
+                .read_to_end(&mut bytes)
+                .map_err(|e| e.to_string())?;
             if bytes.len() > 32_768 {
                 return Err("checkpoint size limit".into());
             }
@@ -158,7 +162,9 @@ impl Owner {
                 _ => return Err("content owner model presence mismatch".into()),
             }
             content_state = pair.content;
-            pair.native_checkpoint.parse::<Digest32>().map_err(|e| e.to_string())?
+            pair.native_checkpoint
+                .parse::<Digest32>()
+                .map_err(|e| e.to_string())?
         };
         let (sparse, config) = native::configuration(cell.model);
         let subject = native::id("hcsn.native-cell-owner.v1");
@@ -184,8 +190,18 @@ impl Owner {
         }
         let journal = private_file(&root.join("journal.bin"))?;
         let runtime = match prior {
-            None => NeuronRuntime::bootstrap(journal, sparse, scope, LIMIT, config.clone(), witness),
-            Some(anchor) => NeuronRuntime::recover(journal, sparse, scope, LIMIT, config.clone(), anchor, witness),
+            None => {
+                NeuronRuntime::bootstrap(journal, sparse, scope, LIMIT, config.clone(), witness)
+            }
+            Some(anchor) => NeuronRuntime::recover(
+                journal,
+                sparse,
+                scope,
+                LIMIT,
+                config.clone(),
+                anchor,
+                witness,
+            ),
         }
         .map_err(|e| e.to_string())?;
         if runtime.current_anchor().map_err(|e| e.to_string())? != prior {
@@ -204,7 +220,10 @@ impl Owner {
         })
     }
 
-    fn decode(&self, request: &Option<content::Request>) -> Result<Option<content::Output>, String> {
+    fn decode(
+        &self,
+        request: &Option<content::Request>,
+    ) -> Result<Option<content::Output>, String> {
         match (request, &self.content_model) {
             (Some(request), Some(model)) => model.read(request).map(Some),
             (Some(_), None) => Err("content model is not configured".into()),
@@ -217,7 +236,11 @@ impl Owner {
         self.validate_request(&request)?;
         let content_start = Instant::now();
         let decoded = self.decode(&request.content)?;
-        let content_nanos = content_start.elapsed().as_nanos().try_into().unwrap_or(u64::MAX);
+        let content_nanos = content_start
+            .elapsed()
+            .as_nanos()
+            .try_into()
+            .unwrap_or(u64::MAX);
         let mut receipt = self.commit(request, decoded)?;
         receipt.content_execution_nanos = content_nanos;
         receipt.complete_owner_nanos = start.elapsed().as_nanos().try_into().unwrap_or(u64::MAX);
@@ -241,7 +264,11 @@ impl Owner {
         Ok(())
     }
 
-    fn commit(&mut self, request: Request, decoded: Option<content::Output>) -> Result<Receipt, String> {
+    fn commit(
+        &mut self,
+        request: Request,
+        decoded: Option<content::Output>,
+    ) -> Result<Receipt, String> {
         let start = Instant::now();
         self.validate_request(&request)?;
         let mut content_state = self.content_state.clone();
@@ -252,9 +279,18 @@ impl Owner {
         }
         let physics_start = Instant::now();
         let mut candidate = self.cell.clone();
-        let jumps = candidate.advance(request.sequence, request.driver, request.duration_micros, request.reset)?;
+        let jumps = candidate.advance(
+            request.sequence,
+            request.driver,
+            request.duration_micros,
+            request.reset,
+        )?;
         let snapshot = candidate.snapshot();
-        let physics_nanos: u64 = physics_start.elapsed().as_nanos().try_into().unwrap_or(u64::MAX);
+        let physics_nanos: u64 = physics_start
+            .elapsed()
+            .as_nanos()
+            .try_into()
+            .unwrap_or(u64::MAX);
         let causal_input = [
             request.driver,
             request.duration_micros as f64 / 128_000_000.0,
@@ -266,7 +302,8 @@ impl Owner {
             .iter()
             .map(|x| (x * Q as f64).round() as i64)
             .collect::<Vec<_>>();
-        let binding = serde_json::to_vec(&(&request, &snapshot, &content_state)).map_err(|e| e.to_string())?;
+        let binding = serde_json::to_vec(&(&request, &snapshot, &content_state))
+            .map_err(|e| e.to_string())?;
         let input = NeuronTickInputV1 {
             tick_id: native::id(&format!("native.cell.{}", request.sequence)),
             subject_id: native::id("hcsn.native-cell-owner.v1"),
@@ -324,7 +361,8 @@ impl Owner {
         file.write_all(&bytes)
             .and_then(|()| file.sync_all())
             .map_err(|e| e.to_string())?;
-        std::fs::rename(&temporary, self.root.join("cell-checkpoint.json")).map_err(|e| e.to_string())?;
+        std::fs::rename(&temporary, self.root.join("cell-checkpoint.json"))
+            .map_err(|e| e.to_string())?;
         File::open(&self.root)
             .and_then(|f| f.sync_all())
             .map_err(|e| e.to_string())?;

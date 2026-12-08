@@ -4,7 +4,10 @@
 //! roundoff allowance is conditional on ordinary IEEE arithmetic without harmful
 //! underflow and a small libm exp error. It is an engineering error contract,
 //! not a machine-checked interval certificate or a guarantee for arbitrary laws.
-use crate::common::{Result, checksum, ensure, read};
+use crate::common::checksum;
+use crate::common::ensure;
+use crate::common::read;
+use crate::common::Result;
 use std::collections::BTreeMap;
 use std::path::Path;
 pub const N: usize = 40;

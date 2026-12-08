@@ -12,7 +12,8 @@ mod model;
 #[allow(dead_code)]
 #[path = "../native_numeric_r19_20261102/numeric.rs"]
 mod numeric;
-use common::{Result, ensure};
+use common::ensure;
+use common::Result;
 use std::path::Path;
 fn execute() -> Result<()> {
     let a: Vec<_> = std::env::args().collect();

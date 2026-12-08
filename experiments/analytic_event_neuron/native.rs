@@ -1,12 +1,19 @@
 //! Research adapter executing the pinned original kernel and typed runtime.
 use std::error::Error;
-use std::io::{self, BufRead, Write};
+use std::io::BufRead;
+use std::io::Write;
+use std::io::{self};
 use std::time::Instant;
 
-use codex_hepta_neuron::{InhibitoryEdge, SparseConfig, SparseTick, sparse_tick};
-use codex_hepta_types::{Digest32, Generation};
+use codex_hepta_neuron::sparse_tick;
+use codex_hepta_neuron::InhibitoryEdge;
+use codex_hepta_neuron::SparseConfig;
+use codex_hepta_neuron::SparseTick;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Generation;
 use serde::Deserialize;
-use serde_json::{Value, json};
+use serde_json::json;
+use serde_json::Value;
 
 #[path = "native_head.rs"]
 mod native_head;

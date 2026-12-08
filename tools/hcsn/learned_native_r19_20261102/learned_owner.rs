@@ -1,7 +1,16 @@
 //! Forecast once, then own the physical observation protocol separately.
-use crate::common::{Result, atomic, ensure, fault, lock, read, seal, unseal};
+use crate::common::atomic;
+use crate::common::ensure;
+use crate::common::fault;
+use crate::common::lock;
+use crate::common::read;
+use crate::common::seal;
+use crate::common::unseal;
+use crate::common::Result;
 use crate::mailbox::rpc;
-use crate::model::{Beliefs, Decision, Model};
+use crate::model::Beliefs;
+use crate::model::Decision;
+use crate::model::Model;
 use std::path::Path;
 struct State {
     run: String,
