@@ -148,6 +148,8 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             journal,
             witness,
             pending: None,
+            operations: None,
+            durable_chain_pending: false,
             binding: Some(record),
         }
     }

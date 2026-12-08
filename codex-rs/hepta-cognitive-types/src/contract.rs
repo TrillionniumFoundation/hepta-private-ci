@@ -7,8 +7,19 @@
 use std::fmt;
 use std::ops::Deref;
 
+use codex_hepta_types::Digest32;
 use serde::Deserialize;
 use serde::Serialize;
+
+use crate::wire::CognitiveContractV1;
+use crate::wire::CognitiveWireError;
+use crate::wire::encode_payload_canonical_v1;
+use crate::wire::encode_wire_v1;
+
+pub const CANONICAL_JSON_V1_ID: &str =
+    "canonical-json/sorted-keys/utf8/integer-only/no-whitespace/v1";
+pub const UNICODE_POLICY_V1_ID: &str = "preserve-code-points/no-normalization/v1";
+pub const DIGEST_ALGORITHM_V1_ID: &str = "sha-256/v1";
 
 /// Frozen canonicalization profile used by cognitive contract Wire V1.
 pub const CANONICALIZATION_ALGORITHM_V1: &str =
@@ -49,6 +60,7 @@ pub enum ContractErrorCodeV1 {
     SchemaMismatch,
     VersionMismatch,
     ContractMismatch,
+    BindingMismatch,
 }
 
 /// Stable error code plus the canonical field path that failed validation.
@@ -131,10 +143,80 @@ impl<T> AsRef<T> for Validated<T> {
     }
 }
 
+impl<T: CognitiveContractV1> Validated<T> {
+    pub fn from_cognitive_contract(value: T) -> Result<Self, CognitiveWireError> {
+        value
+            .validate_contract()
+            .map_err(CognitiveWireError::Contract)?;
+        Ok(Self(value))
+    }
+
+    pub fn encode_wire_v1(&self) -> Result<Vec<u8>, CognitiveWireError> {
+        encode_wire_v1(&self.0)
+    }
+
+    pub fn domain_bound_digest_v1(&self) -> Result<Digest32, CognitiveWireError> {
+        canonical_contract_digest_domain_bound_v1(&self.0)
+    }
+}
+
 impl<T> Deref for Validated<T> {
     type Target = T;
 
     fn deref(&self) -> &Self::Target {
         self.as_inner()
     }
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct ContractDigestDomainV1 {
+    pub schema_id: &'static str,
+    pub schema_version: u32,
+    pub contract_id: &'static str,
+    pub canonicalization_id: &'static str,
+    pub unicode_policy_id: &'static str,
+    pub digest_algorithm_id: &'static str,
+}
+
+impl ContractDigestDomainV1 {
+    #[must_use]
+    pub fn digest(self, canonical_payload: &[u8]) -> Digest32 {
+        Digest32::of_parts(&[
+            b"hepta.cognitive.contract-domain.v1\0",
+            self.schema_id.as_bytes(),
+            b"\0",
+            &self.schema_version.to_be_bytes(),
+            b"\0",
+            self.contract_id.as_bytes(),
+            b"\0",
+            self.canonicalization_id.as_bytes(),
+            b"\0",
+            self.unicode_policy_id.as_bytes(),
+            b"\0",
+            self.digest_algorithm_id.as_bytes(),
+            b"\0",
+            canonical_payload,
+        ])
+    }
+}
+
+/// Domain-bound digest for every canonical cognitive contract.
+///
+/// Unlike the legacy compatibility digest, this profile commits to the schema
+/// id, schema version, contract id, canonicalization profile, Unicode policy
+/// and digest algorithm. The existing V1 digest remains unchanged for callers
+/// that need byte-for-byte compatibility.
+pub fn canonical_contract_digest_domain_bound_v1<T: CognitiveContractV1>(
+    value: &T,
+) -> Result<Digest32, CognitiveWireError> {
+    let payload = encode_payload_canonical_v1(value)?;
+    Ok(ContractDigestDomainV1 {
+        schema_id: T::SCHEMA_ID,
+        schema_version: crate::wire::COGNITIVE_WIRE_VERSION_V1,
+        contract_id: T::CONTRACT_ID,
+        canonicalization_id: CANONICAL_JSON_V1_ID,
+        unicode_policy_id: UNICODE_POLICY_V1_ID,
+        digest_algorithm_id: DIGEST_ALGORITHM_V1_ID,
+    }
+    .digest(&payload))
 }

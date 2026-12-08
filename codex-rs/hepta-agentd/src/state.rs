@@ -5,6 +5,7 @@ use std::time::UNIX_EPOCH;
 
 use codex_app_server::AppServerDrainHandle;
 use codex_hepta_agent_protocol::DrainSnapshot;
+use codex_hepta_authbus::IssuerRegistration;
 use codex_hepta_authbus::SignedMessage;
 use codex_hepta_authbus::SignedMessageClaims;
 use codex_hepta_automation::AutomationStore;
@@ -70,6 +71,7 @@ struct RuntimeState {
     app_server_ready: bool,
     critical_stores_ready: bool,
     revocation_ready: bool,
+    authbus_maintenance_required: bool,
     required_ports_ready: bool,
     admission_open: bool,
     fenced: bool,
@@ -162,7 +164,7 @@ impl AgentdState {
             identity.app_server_socket.display(),
             crate::AGENTD_CONTROL_SCHEMA_VERSION
         );
-        let run_coordinator = AgentRunCoordinator::compose_runtime(RuntimeComposition {
+        let mut run_coordinator = AgentRunCoordinator::compose_runtime(RuntimeComposition {
             agent_id: identity.agent_id.as_str().to_string(),
             supervisor_generation: identity.spawn_generation,
             agentd_generation: identity.spawn_generation,
@@ -175,6 +177,22 @@ impl AgentdState {
             max_active_runs: usize::from(identity.resources.max_concurrent_turns),
         })
         .map_err(run_error)?;
+        let running_generation = identity
+            .spawn_generation
+            .checked_add(/*rhs*/ 1)
+            .ok_or_else(|| {
+                AgentdError::GenerationFenced("lifecycle generation overflow".to_string())
+            })?;
+        run_coordinator
+            .bind_run_epoch(
+                crate::intelligence_identity::AgentdRunEpochV1::running(
+                    identity.agent_id.as_str(),
+                    identity.spawn_generation,
+                    running_generation,
+                )
+                .map_err(run_error)?,
+            )
+            .map_err(run_error)?;
 
         let prompt_registry_root = identity.home_root.join("prompt-registry");
         let prompt_runtime_root = identity.run_root.join("prompt-runtime");
@@ -210,6 +228,7 @@ impl AgentdState {
                 app_server_ready: false,
                 critical_stores_ready: false,
                 revocation_ready: false,
+                authbus_maintenance_required: false,
                 required_ports_ready: false,
                 admission_open: false,
                 fenced: false,
@@ -493,8 +512,56 @@ impl AgentdState {
         let critical_stores_ready = self.cognitive.lock().map_err(poisoned_state)?.is_some();
         let mut runtime = self.runtime.lock().map_err(poisoned_state)?;
         runtime.critical_stores_ready = critical_stores_ready;
-        runtime.revocation_ready = true;
+        runtime.revocation_ready = !runtime.authbus_maintenance_required;
         Ok(())
+    }
+
+    /// Replace the default zero-authority readiness baseline before a required
+    /// AuthBus service starts. Control remains available while bounded backlog
+    /// drains; effect admission requires a published, current maintenance result.
+    pub(crate) fn require_authbus_maintenance(&self) -> Result<(), AgentdError> {
+        let mut runtime = self.runtime.lock().map_err(poisoned_state)?;
+        if runtime.authbus_maintenance_required {
+            return Err(AgentdError::Protocol(
+                "AuthBus maintenance readiness was already attached".to_string(),
+            ));
+        }
+        runtime.authbus_maintenance_required = true;
+        runtime.revocation_ready = false;
+        runtime.admission_open = false;
+        Ok(())
+    }
+
+    pub(crate) fn publish_authbus_maintenance_readiness(
+        &self,
+        ready: bool,
+    ) -> Result<(), AgentdError> {
+        self.refresh_generation()?;
+        let mut runtime = self.runtime.lock().map_err(poisoned_state)?;
+        if !runtime.authbus_maintenance_required {
+            return Err(AgentdError::Protocol(
+                "AuthBus maintenance readiness is not attached".to_string(),
+            ));
+        }
+        runtime.revocation_ready = ready;
+        runtime.admission_open = ready
+            && runtime.lifecycle == AgentLifecycle::Running
+            && runtime.app_server_ready
+            && runtime.critical_stores_ready
+            && runtime.required_ports_ready
+            && !runtime.fenced;
+        Ok(())
+    }
+
+    /// Closing readiness must also work during cancellation or a generation
+    /// fence. A poisoned runtime already fails every admission reader closed.
+    pub(crate) fn close_authbus_maintenance_readiness(&self) {
+        if let Ok(mut state) = self.runtime.lock()
+            && state.authbus_maintenance_required
+        {
+            state.revocation_ready = false;
+            state.admission_open = false;
+        }
     }
 
     pub(crate) fn mark_app_server_ready(&self) -> Result<(), AgentdError> {
@@ -674,9 +741,11 @@ impl AgentdState {
 
         // The caller authenticates ObjectiveStart; repeat the current trust and Fleet
         // checks at the host-owned provider boundary before any owner work.
-        self.require_current_run_start(record)?;
+        let issuer = crate::authbus_trust::current_issuer(self).await?;
+        self.require_current_run_start(record, &issuer)?;
         let invocation = provider.build(&self.identity, record)?;
         invocation.validate(&self.identity, record)?;
+        drop(issuer);
         let crate::AgentdIntelligenceInvocationV1 {
             request,
             inputs,
@@ -697,7 +766,8 @@ impl AgentdState {
                 ))
             })?;
 
-        let policy_now = self.require_current_run_start(record)?;
+        let issuer = crate::authbus_trust::current_issuer(self).await?;
+        let policy_now = self.require_current_run_start(record, &issuer)?;
         let authenticated_intuition =
             crate::intuition_policy_serving::authenticate_canonical_intuition(
                 self,
@@ -714,15 +784,16 @@ impl AgentdState {
         // either freshness check, run-lock acquisition and context attachment.
         let admission = (|| match outcome {
             crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {
-                let first_now = self.require_current_run_start(record)?;
-                let second_now = self.require_current_run_start(record)?;
+                let first_now = self.require_current_run_start(record, &issuer)?;
+                let second_now = self.require_current_run_start(record, &issuer)?;
                 let now_ms = first_now.max(second_now);
                 let snapshot = prepared.run_snapshot();
                 let attachment = prepared.context_attachment();
                 let mut runs = self.runs.lock().map_err(poisoned_state)?;
-                let admitted = runs
-                    .start_run(
+                let run_receipt = runs
+                    .admit_revalidated_intelligence_context(
                         now_ms,
+                        record,
                         crate::RunSnapshot {
                             run_id: snapshot.run_id,
                             request_digest: snapshot.request_digest,
@@ -734,12 +805,6 @@ impl AgentdState {
                             fence_digest: snapshot.fence_digest,
                             deadline_ms: snapshot.deadline_ms,
                         },
-                    )
-                    .map_err(run_error)?;
-                let run_receipt = runs
-                    .attach_context(
-                        now_ms,
-                        admitted.revision,
                         crate::ContextAttachment {
                             run_id: attachment.run_id,
                             request_digest: attachment.request_digest,
@@ -781,6 +846,7 @@ impl AgentdState {
         &self,
         journal: &DurableRunStartJournal,
         run_id: &StableId,
+        issuer: &IssuerRegistration,
     ) -> Result<RunReceipt, AgentdError> {
         let record = journal
             .get(run_id)
@@ -790,18 +856,19 @@ impl AgentdState {
             .ok_or_else(|| {
                 AgentdError::Protocol(format!("durable run-start {run_id} is not published"))
             })?;
-        self.start_current_run_start_record(record)
+        self.start_current_run_start_record(record, issuer)
     }
 
     pub(crate) fn start_current_run_start_record(
         &self,
         record: &RunStartRecordV1,
+        issuer: &IssuerRegistration,
     ) -> Result<RunReceipt, AgentdError> {
-        let now_ms = self.require_current_run_start(record)?;
+        let now_ms = self.require_current_run_start(record, issuer)?;
         // Re-read both mutable authority domains immediately before mutation.
         // This is intentionally redundant: a trust/fleet change during the
         // first validation must not survive into runtime admission.
-        let final_now_ms = self.require_current_run_start(record)?;
+        let final_now_ms = self.require_current_run_start(record, issuer)?;
         let now_ms = now_ms.max(final_now_ms);
         self.runs
             .lock()
@@ -810,7 +877,11 @@ impl AgentdState {
             .map_err(run_error)
     }
 
-    fn require_current_run_start(&self, record: &RunStartRecordV1) -> Result<u64, AgentdError> {
+    fn require_current_run_start(
+        &self,
+        record: &RunStartRecordV1,
+        issuer: &IssuerRegistration,
+    ) -> Result<u64, AgentdError> {
         crate::authbus_ingress::require_ready(self)?;
         let now_ms = crate::authbus_ingress::now_ms()?;
         let current_generation = self
@@ -829,6 +900,11 @@ impl AgentdState {
 
         let host = crate::authbus_ingress::attached(self)?;
         let trust = host.trust(self)?;
+        if !trust.matches_issuer(issuer)? {
+            return Err(AgentdError::Invalid(
+                "durable run-start trust differs from the fenced issuer".to_string(),
+            ));
+        }
         let authentication = &record.authentication;
         let message = SignedMessage {
             claims: SignedMessageClaims {
@@ -849,7 +925,7 @@ impl AgentdState {
         };
         message
             .authenticate(
-                &trust.issuer()?,
+                issuer,
                 objective_run_scope(&self.identity),
                 authentication.signed_body_digest,
                 now_ms,
@@ -905,11 +981,12 @@ fn objective_run_scope(identity: &AgentdIdentity) -> Digest32 {
 }
 
 pub(crate) fn objective_run_fence(identity: &AgentdIdentity, current_generation: u64) -> String {
-    let mut bytes = b"hepta:agentd:objective-fence:v1\0".to_vec();
-    bytes.extend_from_slice(identity.agent_id.as_str().as_bytes());
-    bytes.extend_from_slice(&identity.spawn_generation.to_be_bytes());
-    bytes.extend_from_slice(&current_generation.to_be_bytes());
-    Sha256Digest::for_bytes(&bytes).as_str().to_string()
+    crate::intelligence_identity::objective_run_fence_digest(
+        identity.agent_id.as_str(),
+        identity.spawn_generation,
+        current_generation,
+    )
+    .to_string()
 }
 
 fn unix_now_ms() -> Result<u64, AgentdError> {

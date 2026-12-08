@@ -1,6 +1,9 @@
 use super::super::*;
 use pretty_assertions::assert_eq;
 
+#[path = "official_marketplace_tests.rs"]
+mod official_marketplace;
+
 #[tokio::test]
 async fn import_plugins_requires_source_marketplace_details() {
     let (_root, external_agent_home, codex_home) = fixture_paths();
@@ -480,7 +483,10 @@ async fn import_plugins_supports_relative_external_agent_plugin_marketplace_path
 
 #[tokio::test]
 async fn import_plugins_infers_external_official_marketplace_when_missing_from_settings() {
-    let (_root, external_agent_home, codex_home) = fixture_paths();
+    let Some((external_agent_home, codex_home)) = official_marketplace::local_remote_fixture()
+    else {
+        return;
+    };
     fs::create_dir_all(&external_agent_home).expect("create external agent home");
     fs::create_dir_all(&codex_home).expect("create codex home");
 
@@ -496,6 +502,24 @@ async fn import_plugins_infers_external_official_marketplace_when_missing_from_s
     )
     .expect("write settings");
 
+    assert_eq!(
+        crate::source_cla::marketplace_import_sources(
+            &serde_json::from_str(
+                &fs::read_to_string(external_agent_home.join("settings.json"))
+                    .expect("read source settings"),
+            )
+            .expect("decode source settings"),
+            &external_agent_home,
+            &external_agent_home,
+        ),
+        std::collections::BTreeMap::from([(
+            EXTERNAL_OFFICIAL_MARKETPLACE_NAME.to_string(),
+            crate::migration_source::MarketplaceImportSource {
+                source: "anthropics/claude-plugins-official".to_string(),
+                ref_name: None,
+            },
+        )]),
+    );
     let outcome = service_for_paths(external_agent_home, codex_home)
         .import_plugins(
             /*cwd*/ None,

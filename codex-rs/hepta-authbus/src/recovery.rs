@@ -204,7 +204,7 @@ impl AuthBusAuthorityStore {
     }
 }
 
-async fn load_checkpoint(
+pub(crate) async fn load_checkpoint(
     tx: &mut Transaction<'_, Sqlite>,
 ) -> Result<Option<AuthorityCheckpoint>, AuthBusAuthorityError> {
     let row: Option<(Vec<u8>, Vec<u8>)> = sqlx::query_as(
@@ -273,7 +273,7 @@ async fn set_dirty(
     Ok(())
 }
 
-async fn authority_frontier_digest_tx(
+pub(crate) async fn authority_frontier_digest_tx(
     tx: &mut Transaction<'_, Sqlite>,
 ) -> Result<Digest32, AuthBusAuthorityError> {
     let mut bytes = b"hepta.authbus.authority-frontier.v1\0".to_vec();

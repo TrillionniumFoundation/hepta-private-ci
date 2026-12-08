@@ -1,0 +1,31 @@
+{
+  "phase": "export",
+  "command": [
+    "/home/qian-qi/hepta-receiver-information-dcd208d0bfcd/venv/bin/python",
+    "/home/qian-qi/hepta-hcsn-interval-gain-dcd208d0bfcd/source-v1/export_tables.py",
+    "--upstream",
+    "/home/qian-qi/hepta-receiver-information-dcd208d0bfcd/materialized-01/upstream",
+    "--parent-fit",
+    "/home/qian-qi/hepta-receiver-information-dcd208d0bfcd/materialized-01/parent_fit",
+    "--source-manifest-sha256",
+    "162cff4d122cabac9cb8635c7e4c79a7cde4287b6d35eccbdd3a758344b4006d",
+    "--output",
+    "/home/qian-qi/hepta-hcsn-interval-gain-dcd208d0bfcd/export-attempt-01"
+  ],
+  "started_utc": "2026-12-06T17:21:12.214817+00:00",
+  "ended_utc": "2026-12-06T17:21:13.711509+00:00",
+  "exit_code": 0,
+  "wall_seconds_including_child_imports": 1.4967057008761913,
+  "user_seconds": 0.676789,
+  "system_seconds": 0.149277,
+  "max_rss_platform_units": 72988,
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONOPTIMIZE": "0"
+  },
+  "time_scope": "child launch through log fsync; excludes outer launcher setup and final receipt write"
+}

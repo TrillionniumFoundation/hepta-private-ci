@@ -2,20 +2,38 @@
 //!
 //! The supervisor does not execute turns or forward messages, models, or tokens.
 
+mod admission_driver;
+mod authority_bundle;
 mod authority_signer;
+#[cfg(all(test, unix))]
+mod cell_split_reference;
 mod control;
 mod daemon;
 mod daemon_client;
 mod daemon_protocol;
 mod driver;
+mod durability;
 mod durable_publish;
 mod error;
+mod fleet_admission_authority;
+mod fleet_admission_profile;
+mod fleet_process_admission;
+mod fleet_process_binding;
+#[cfg(test)]
+mod fleet_process_test_fixtures;
+mod fleet_profile_file;
+mod fleet_runtime_product;
 mod lease;
+mod lock_telemetry;
 mod matrix;
 mod model;
 mod module_runtime;
+mod process_admission;
 mod process_deadline;
+#[cfg(feature = "qualification")]
+mod qualification_faults;
 mod recovery;
+mod recovery_diagnostics;
 mod release;
 mod release_transaction;
 mod restart_budget;
@@ -33,9 +51,17 @@ mod supervisor_qualification;
 mod tick;
 mod writer_handoff;
 
+#[cfg(all(test, feature = "qualification"))]
+mod durability_qualification_tests;
+
 #[cfg(unix)]
 mod unix;
 
+pub use admission_driver::AdmissionProcessDriver;
+pub use authority_bundle::PRODUCTION_AUTHORITY_BUNDLE_NAMESPACE;
+pub use authority_bundle::PRODUCTION_AUTHORITY_BUNDLE_SCHEMA_VERSION;
+pub use authority_bundle::ProductionAuthorityBundle;
+pub use authority_bundle::ProductionAuthorityBundleError;
 pub use authority_signer::ExternalSignerError;
 pub use authority_signer::MAX_SIGNING_KEY_INPUT_BYTES;
 pub use authority_signer::MAX_SIGNING_REQUEST_BYTES;
@@ -47,6 +73,7 @@ pub use authority_signer::read_request;
 pub use authority_signer::sign_request;
 pub use daemon::PRODUCTION_AUTHORITY_FEATURE_ENABLED;
 pub use daemon::run_supervisord;
+pub use daemon::run_supervisord_with_fleet_controls;
 pub use daemon::run_supervisord_with_grant_verifier;
 pub use daemon_client::SupervisordClient;
 pub use daemon_protocol::ControlStateDigest;
@@ -76,6 +103,18 @@ pub use driver::SpawnSpec;
 pub use driver::SpawnedProcess;
 pub use error::ProcessDriverError;
 pub use error::SupervisorError;
+pub use fleet_admission_profile::FLEET_PROCESS_ADMISSION_SCHEMA_VERSION;
+pub use fleet_admission_profile::MAX_FLEET_PROCESS_ADMISSION_PROFILE_BYTES;
+pub use fleet_process_admission::FleetProcessAdmissionV2;
+pub use fleet_process_binding::fleet_adopt_spec_sha256;
+pub use fleet_process_binding::fleet_matrix_adopt_spec_sha256;
+pub use fleet_process_binding::fleet_matrix_spawn_spec_sha256;
+pub use fleet_process_binding::fleet_spawn_spec_sha256;
+pub use fleet_runtime_product::FleetInitialState;
+pub use fleet_runtime_product::FleetProductConfig;
+pub use fleet_runtime_product::parse_fleet_product_config;
+pub use lock_telemetry::LockTelemetrySnapshot;
+pub use lock_telemetry::MeasuredMutex;
 pub use model::AgentCommand;
 pub use model::AgentFault;
 pub use model::AgentRelease;
@@ -96,12 +135,27 @@ pub use module_runtime::RuntimeModuleInitializationWitnessV1;
 pub use module_runtime::RuntimeModuleRetirementWitnessV1;
 pub use module_runtime::RuntimeModuleSupervisorErrorV1;
 pub use module_runtime::RuntimeModuleSupervisorV1;
+pub use process_admission::ProcessAdmission;
 pub use process_deadline::ProcessDeadlineOutcomeV1;
 pub use process_deadline::ProcessDeadlinePolicyErrorV1;
 pub use process_deadline::ProcessDeadlinePolicyV1;
 pub use process_deadline::ProcessTerminationOutcomeV1;
 pub use process_deadline::enforce_process_deadline_v1;
 pub use process_deadline::enforce_process_termination_deadline_v1;
+#[cfg(feature = "qualification")]
+pub use qualification_faults::QualificationCrashProbeError;
+#[cfg(feature = "qualification")]
+pub use qualification_faults::QualificationCrashProbeReceipt;
+#[cfg(feature = "qualification")]
+pub use qualification_faults::inspect_qualification_crash_probe;
+#[cfg(feature = "qualification")]
+pub use qualification_faults::publish_qualification_crash_probe;
+pub use recovery_diagnostics::RecoveryBlockerDiagnostic;
+pub use recovery_diagnostics::RecoveryBlockerKind;
+pub use recovery_diagnostics::RecoveryDiagnostic;
+pub use recovery_diagnostics::RecoveryDiagnosticContext;
+pub use recovery_diagnostics::RecoveryOperatorAction;
+pub use recovery_diagnostics::diagnose_recovery;
 pub use release_transaction::DurableReleaseTransaction;
 pub use release_transaction::ReleaseTransactionKind;
 pub use release_transaction::ReleaseTransactionPhase;
@@ -128,6 +182,7 @@ pub use signed_authority::H7H89ProductionGrantVerifier;
 pub use signed_authority::H7H89ProductionTransition;
 pub use signed_authority::PRODUCTION_RECOVERY_NAMESPACE;
 pub use signed_authority::PRODUCTION_RECOVERY_SCHEMA_VERSION;
+pub use signed_authority::ProductionAuthorityError;
 pub use signed_authority::ProductionMutationReceipt;
 pub use signed_authority::ProductionMutationState;
 pub use signed_authority::ProductionMutationStatus;

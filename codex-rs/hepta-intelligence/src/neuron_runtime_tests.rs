@@ -61,13 +61,17 @@ impl AnchorWitnessStore for Witness {
     }
 }
 
-struct Control;
+#[derive(Default)]
+struct Control {
+    calls: usize,
+}
 
 impl NeuronInferenceControlPort for Control {
     fn execute_feature(
         &mut self,
         request: &NeuronFeatureRequestV1,
     ) -> Result<NeuronFeatureReceiptV1, NeuronModelError> {
+        self.calls += 1;
         build_neuron_feature_receipt_v1(
             request,
             NeuronModelRuntimeTupleV1 {
@@ -212,21 +216,29 @@ fn tick() -> NeuronTickInputV1 {
 #[test]
 fn named_product_caller_runs_through_runtime_without_extra_authority() {
     let root = tempfile::tempdir().expect("tempdir");
-    let file = checked(
-        OpenOptions::new()
-            .read(true)
-            .write(true)
-            .create_new(true)
-            .open(root.path().join("journal")),
-    );
+    let create_file = |name: &str| {
+        checked(
+            OpenOptions::new()
+                .read(true)
+                .write(true)
+                .create_new(true)
+                .open(root.path().join(name)),
+        )
+    };
     let native = native();
-    let mut runtime = checked(NeuronRuntime::bootstrap(
-        file,
+    let binding = checked(codex_hepta_neuron::NeuronRuntimeBindingV2::new(
         native.clone(),
+        config(&native),
+    ));
+    let witness = Witness::default();
+    let mut runtime = checked(NeuronRuntime::bootstrap_durable_bound_v2(
+        create_file("journal"),
+        create_file("binding"),
+        create_file("operations"),
         scope(),
         /*max_records*/ 8,
-        config(&native),
-        Witness::default(),
+        binding.clone(),
+        witness.clone(),
     ));
     let mut unbound = UnboundModel { called: false };
     assert_eq!(
@@ -236,11 +248,40 @@ fn named_product_caller_runs_through_runtime_without_extra_authority() {
     assert!(!unbound.called);
     assert!(checked(runtime.current_anchor()).is_none());
 
-    let mut control = Control;
-    let mut adapter = InferenceControlModelPort::new(&mut control);
-    let output = checked(run_neuron_tick_v1(&mut runtime, &mut adapter, tick()));
+    let mut control = Control::default();
+    let output = {
+        let mut adapter = InferenceControlModelPort::new(&mut control);
+        checked(run_neuron_tick_v1(&mut runtime, &mut adapter, tick()))
+    };
+    assert_eq!(control.calls, 1);
     assert_eq!(output.tick.sparsity_ppm, 200_000);
     assert!(!output.tick.abstain);
     assert!(!output.signal.authority.grants_any());
     assert!(checked(runtime.current_anchor()).is_some());
+    let anchor = checked(witness.current()).expect("independently retained checkpoint");
+    drop(runtime);
+    let open_file = |name: &str| {
+        checked(
+            OpenOptions::new()
+                .read(true)
+                .write(true)
+                .open(root.path().join(name)),
+        )
+    };
+    let mut recovered = checked(NeuronRuntime::recover_durable_bound_v2(
+        open_file("journal"),
+        open_file("binding"),
+        open_file("operations"),
+        scope(),
+        /*max_records*/ 8,
+        binding,
+        anchor,
+        witness,
+    ));
+    let replay = {
+        let mut adapter = InferenceControlModelPort::new(&mut control);
+        checked(run_neuron_tick_v1(&mut recovered, &mut adapter, tick()))
+    };
+    assert_eq!(replay, output);
+    assert_eq!(control.calls, 1);
 }

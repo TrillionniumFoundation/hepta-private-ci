@@ -47,6 +47,17 @@ use crate::cognitive_model::SourceRevisionId;
 use crate::cognitive_path::canonical_path_without_redirection;
 use crate::framing::frame_part;
 
+#[path = "cognitive_store_sync.rs"]
+mod sync;
+use sync::sync_cognitive_directory;
+
+#[path = "cognitive_store_gate.rs"]
+mod gate;
+use gate::CognitiveCommitGate;
+
+#[path = "cognitive_store_transactions.rs"]
+mod transactions;
+
 #[path = "cognitive_store_recovery.rs"]
 mod recovery;
 pub use recovery::CognitiveRecoveryAnchor;
@@ -61,6 +72,9 @@ const COGNITIVE_RECOVERED_DB_PREFIX: &str = "cognitive_recovered_v1_";
 static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("./migrations");
 
 const REQUIRED_SCHEMA_OBJECTS: &[(&str, &str)] = &[
+    ("cognitive_atomic_semantic_commits", "table"),
+    ("cognitive_atomic_semantic_commits_no_update", "trigger"),
+    ("cognitive_atomic_semantic_commits_no_delete", "trigger"),
     ("shared_experience_use_events", "table"),
     ("shared_experience_use_no_update", "trigger"),
     ("shared_experience_use_no_delete", "trigger"),
@@ -198,9 +212,19 @@ const REQUIRED_SCHEMA_OBJECTS: &[(&str, &str)] = &[
     ("cognitive_operation_dispatch_claims_no_delete", "trigger"),
     ("cognitive_operation_dispatch_claims_active_lookup", "index"),
     ("cognitive_operation_dispatch_claims_expiry_lookup", "index"),
+    ("cognitive_operation_pre_boundary_rejections", "table"),
+    (
+        "cognitive_operation_pre_boundary_rejections_no_update",
+        "trigger",
+    ),
+    (
+        "cognitive_operation_pre_boundary_rejections_no_delete",
+        "trigger",
+    ),
+    ("cognitive_local_outbox_hos2_delivery", "index"),
 ];
 const REQUIRED_SCHEMA_ORACLE_SHA256: &str =
-    "046f23bab5d4c779735c762159c79e61cfe3a6a8a35e18ff8ec4f40e5c4e2be2";
+    "407ce3f170098291faaeb8e1e6772be02ef4b99270c9b8860d78ce18ad6cbd11";
 
 #[derive(Debug, thiserror::Error)]
 pub enum CognitiveStoreError {
@@ -219,6 +243,7 @@ pub enum CognitiveStoreError {
 #[derive(Clone)]
 pub struct CognitiveStore {
     pub(crate) pool: SqlitePool,
+    pub(crate) commit_gate: CognitiveCommitGate,
     pub(crate) owner_agent_id: AgentId,
     path: PathBuf,
     _open_guard: Option<Arc<CognitiveStoreOpenGuard>>,
@@ -306,6 +331,7 @@ impl CognitiveStore {
             owner_agent_id,
             path,
             _open_guard: None,
+            commit_gate: CognitiveCommitGate::default(),
         }
     }
 
@@ -327,8 +353,10 @@ impl CognitiveStore {
         sqlite_config
             .prepare_private_bootstrap_database(&path)
             .map_err(unavailable)?;
+        let commit_gate = CognitiveCommitGate::default();
+        let pool_gate = commit_gate.clone();
         let pool = sqlite_config
-            .open_durable_evidence_pool(&path)
+            .open_durable_evidence_pool_guarded(&path, move || pool_gate.commit_allowed())
             .await
             .map_err(unavailable)?;
         MIGRATOR.run(&pool).await.map_err(classify_migrate_error)?;
@@ -349,6 +377,7 @@ impl CognitiveStore {
             owner_agent_id: layout.agent_id().clone(),
             path,
             _open_guard: Some(open_guard),
+            commit_gate,
         })
     }
 
@@ -382,11 +411,7 @@ impl CognitiveStore {
         access: &CognitiveAccess,
         draft: &SourceDraft,
     ) -> Result<SourceRevisionId, CognitiveStoreError> {
-        let mut transaction = self
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
+        let mut transaction = self.begin_write_transaction().await?;
         let source = self
             .append_source_tx(&mut transaction, access, draft)
             .await?;
@@ -597,17 +622,17 @@ async fn verify_store(pool: &SqlitePool, owner: &AgentId) -> Result<(), Cognitiv
         ));
     }
     let mut schema_oracle_parts = Vec::with_capacity(REQUIRED_SCHEMA_OBJECTS.len());
-    for (name, expected_type) in REQUIRED_SCHEMA_OBJECTS {
-        let object = sqlx::query("SELECT type, sql FROM sqlite_schema WHERE name = ?")
-            .bind(name)
-            .fetch_optional(pool)
-            .await
+    let schema_objects = read_required_schema_objects(pool).await?;
+    for ((name, expected_type), object) in REQUIRED_SCHEMA_OBJECTS.iter().zip(schema_objects) {
+        if object
+            .try_get::<Option<i64>, _>("schema_rowid")
             .map_err(unavailable)?
-            .ok_or_else(|| {
-                CognitiveStoreError::Corrupt(format!(
-                    "required cognitive schema object `{name}` is missing"
-                ))
-            })?;
+            .is_none()
+        {
+            return Err(CognitiveStoreError::Corrupt(format!(
+                "required cognitive schema object `{name}` is missing"
+            )));
+        }
         let object_type: String = object.try_get("type").map_err(unavailable)?;
         let sql: Option<String> = object.try_get("sql").map_err(unavailable)?;
         let Some(sql) = sql.filter(|value| !value.is_empty()) else {
@@ -825,6 +850,45 @@ async fn verify_store(pool: &SqlitePool, owner: &AgentId) -> Result<(), Cognitiv
     crate::local_lease_outbox::verify_local_lease_outbox(pool, owner).await?;
     crate::local_compact_executor::verify_local_compact_events(pool, owner).await?;
     Ok(())
+}
+
+/// Read only the fixed required names in one driver round trip. The scalar
+/// lookup intentionally retains the original unordered first-match predicate:
+/// a trigger can have the same name as a table. The outer order preserves the
+/// original required-object validation order; it does not order schema matches.
+async fn read_required_schema_objects(
+    pool: &SqlitePool,
+) -> Result<Vec<sqlx::sqlite::SqliteRow>, CognitiveStoreError> {
+    let mut query =
+        sqlx::QueryBuilder::<Sqlite>::new("WITH required_names(name, ordinal) AS (VALUES ");
+    for ((name, _), ordinal) in REQUIRED_SCHEMA_OBJECTS.iter().zip(0_i64..) {
+        if ordinal != 0 {
+            query.push(", ");
+        }
+        query
+            .push("(")
+            .push_bind(*name)
+            .push(", ")
+            .push_bind(ordinal)
+            .push(")");
+    }
+    query.push(
+        ") SELECT s.rowid AS schema_rowid, s.type, s.sql
+         FROM required_names r
+         LEFT JOIN sqlite_schema s ON s.rowid = (
+             SELECT rowid FROM sqlite_schema WHERE name = r.name LIMIT 1
+         )
+         ORDER BY r.ordinal",
+    );
+    let rows = query.build().fetch_all(pool).await.map_err(unavailable)?;
+    // One requested name always yields one row, including an absent object.
+    // No unrelated definition or duplicate-name tail is materialized.
+    if rows.len() != REQUIRED_SCHEMA_OBJECTS.len() {
+        return Err(CognitiveStoreError::Corrupt(
+            "required cognitive schema lookup returned an incomplete inventory".to_string(),
+        ));
+    }
+    Ok(rows)
 }
 
 async fn verify_migration_ledger(pool: &SqlitePool) -> Result<(), CognitiveStoreError> {
@@ -1636,9 +1700,7 @@ pub(crate) fn publish_active_database(
         file.write_all(b"\n").map_err(unavailable)?;
         file.sync_all().map_err(unavailable)?;
         fs::rename(&temporary, &pointer).map_err(unavailable)?;
-        File::open(root)
-            .and_then(|directory| directory.sync_all())
-            .map_err(unavailable)?;
+        sync_cognitive_directory(root)?;
         Ok(())
     })();
     if result.is_err() {

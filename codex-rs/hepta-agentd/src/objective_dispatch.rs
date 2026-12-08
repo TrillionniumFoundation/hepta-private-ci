@@ -52,7 +52,7 @@ pub(crate) async fn tick(state: &AgentdState) -> Result<(), AgentdError> {
     let objective = objective_ingress::attached(state)?;
     let authbus = authbus_ingress::attached(state)?;
     let trust = authbus.trust(state)?;
-    let issuer = trust.issuer()?;
+    let issuer = trust.reconcile(&authbus.authority).await?;
     if issuer.revoked {
         authbus
             .evidence
@@ -81,6 +81,7 @@ pub(crate) async fn tick(state: &AgentdState) -> Result<(), AgentdError> {
     else {
         return Ok(());
     };
+    drop(issuer);
 
     let worker = StableId::new(format!(
         "agentd-objective:{}",
@@ -90,7 +91,7 @@ pub(crate) async fn tick(state: &AgentdState) -> Result<(), AgentdError> {
     let delivery = authbus
         .evidence
         .claim_authbus_delivery(
-            &issuer,
+            &authbus.authority,
             AuthBusClaimRequest {
                 delivery_id: status.delivery_id,
                 subject_id: objective.subject(),
@@ -111,29 +112,32 @@ async fn deliver(
 ) -> Result<(), AgentdError> {
     let authbus = authbus_ingress::attached(state)?;
     let trust = authbus.trust(state)?;
-    let issuer = trust.issuer()?;
+    let issuer = trust.reconcile(&authbus.authority).await?;
     if issuer.revoked || !objective.permits_issuer(&issuer.issuer_id) {
+        drop(issuer);
         return authbus
             .evidence
-            .quarantine_authbus_delivery(&issuer, &delivery.lease)
+            .quarantine_authbus_delivery(&authbus.authority, &delivery.lease)
             .await
             .map_err(|error| objective_invalid(&error.to_string()));
     }
 
     let body = serde_json::from_slice::<crate::AuthBusObjectiveBody>(&delivery.payload);
     let Ok(body) = body else {
+        drop(issuer);
         return authbus
             .evidence
-            .quarantine_authbus_delivery(&issuer, &delivery.lease)
+            .quarantine_authbus_delivery(&authbus.authority, &delivery.lease)
             .await
             .map_err(|error| objective_invalid(&error.to_string()));
     };
     if !objective_ingress::objective_payload(state.identity(), &body)
         .is_ok_and(|bytes| bytes == delivery.payload)
     {
+        drop(issuer);
         return authbus
             .evidence
-            .quarantine_authbus_delivery(&issuer, &delivery.lease)
+            .quarantine_authbus_delivery(&authbus.authority, &delivery.lease)
             .await
             .map_err(|error| objective_invalid(&error.to_string()));
     }
@@ -142,7 +146,7 @@ async fn deliver(
     delivery
         .message
         .authenticate(
-            &issuer,
+            issuer,
             objective.scope(),
             Digest32::of_bytes(&delivery.payload),
             authbus_ingress::now_ms()?,
@@ -151,17 +155,22 @@ async fn deliver(
 
     let lease = authbus
         .evidence
-        .renew_authbus_delivery(&issuer, &delivery.lease, /*lease_ms*/ 30_000)
+        .renew_authbus_delivery(
+            &authbus.authority,
+            &delivery.lease,
+            /*lease_ms*/ 30_000,
+        )
         .await
         .map_err(|error| objective_invalid(&error.to_string()))?;
     authbus_ingress::require_ready(state)?;
 
     let fresh = authbus.trust(state)?;
-    let fresh_issuer = fresh.issuer()?;
+    let fresh_issuer = fresh.reconcile(&authbus.authority).await?;
     if fresh_issuer.revoked || !objective.permits_issuer(&fresh_issuer.issuer_id) {
+        drop(fresh_issuer);
         return authbus
             .evidence
-            .quarantine_authbus_delivery(&fresh_issuer, &lease)
+            .quarantine_authbus_delivery(&authbus.authority, &lease)
             .await
             .map_err(|error| objective_invalid(&error.to_string()));
     }
@@ -175,23 +184,26 @@ async fn deliver(
         )
         .map_err(|error| objective_invalid(&format!("signature revalidation: {error}")))?;
 
-    let result = objective.process_delivery(state, &delivery, authbus_ingress::now_ms()?);
+    let result =
+        objective.process_delivery(state, &delivery, &fresh_issuer, authbus_ingress::now_ms()?);
+    drop(fresh_issuer);
     match result {
         Ok(digest) => {
             authbus_ingress::require_ready(state)?;
             let current = authbus.trust(state)?;
-            let current_issuer = current.issuer()?;
+            let current_issuer = current.reconcile(&authbus.authority).await?;
             if current_issuer.revoked || !objective.permits_issuer(&current_issuer.issuer_id) {
+                drop(current_issuer);
                 return authbus
                     .evidence
-                    .quarantine_authbus_delivery(&current_issuer, &lease)
+                    .quarantine_authbus_delivery(&authbus.authority, &lease)
                     .await
                     .map_err(|error| objective_invalid(&error.to_string()));
             }
             delivery
                 .message
                 .authenticate(
-                    &current_issuer,
+                    current_issuer,
                     objective.scope(),
                     Digest32::of_bytes(&delivery.payload),
                     authbus_ingress::now_ms()?,
@@ -199,7 +211,7 @@ async fn deliver(
                 .map_err(|error| objective_invalid(&format!("final signature fence: {error}")))?;
             authbus
                 .evidence
-                .ack_authbus_delivery(&current_issuer, &lease, digest)
+                .ack_authbus_delivery(&authbus.authority, &lease, digest)
                 .await
                 .map_err(|error| objective_invalid(&error.to_string()))
         }
@@ -211,14 +223,14 @@ async fn deliver(
         {
             authbus
                 .evidence
-                .quarantine_authbus_delivery(&fresh_issuer, &lease)
+                .quarantine_authbus_delivery(&authbus.authority, &lease)
                 .await
                 .map_err(|error| objective_invalid(&error.to_string()))
         }
         Err(error) => {
             authbus
                 .evidence
-                .retry_authbus_delivery(&fresh_issuer, &lease, /*delay_ms*/ 1_000)
+                .retry_authbus_delivery(&authbus.authority, &lease, /*delay_ms*/ 1_000)
                 .await
                 .map_err(|retry| objective_invalid(&format!("{error}; retry scheduling: {retry}")))
         }

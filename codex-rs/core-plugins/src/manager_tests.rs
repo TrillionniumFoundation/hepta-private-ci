@@ -7193,6 +7193,72 @@ fn reconciliation_fences_refresh_publication_and_recovers_after_cancellation() {
 }
 
 #[test]
+fn remote_catalog_refresh_queue_preserves_auth_mode_boundary() {
+    let codex_home = TempDir::new().unwrap();
+    let manager = Arc::new(test_plugins_manager(codex_home.path().to_path_buf()));
+    // Hold the worker in flight so scheduling leaves requests queued for inspection.
+    manager
+        .remote_catalog_cache_refresh_state
+        .write()
+        .expect("catalog refresh state lock")
+        .in_flight = true;
+    let service_config = RemotePluginServiceConfig::new(
+        "https://plugins.example/".to_string(),
+        test_http_client_factory(),
+    );
+    for (auth_mode, scope, mode) in [
+        (
+            AuthMode::ApiKey,
+            RemotePluginScope::Global,
+            RemoteCatalogCacheRefreshMode::OnlyIfStale,
+        ),
+        (
+            AuthMode::Headers,
+            RemotePluginScope::Global,
+            RemoteCatalogCacheRefreshMode::OnlyIfStale,
+        ),
+        (
+            AuthMode::ApiKey,
+            RemotePluginScope::Workspace,
+            RemoteCatalogCacheRefreshMode::Force,
+        ),
+    ] {
+        manager.schedule_remote_catalog_cache_refresh(RemoteCatalogCacheRefreshRequest {
+            service_config: service_config.clone(),
+            auth: test_auth_manager(Some(auth_mode)).auth_cached(),
+            scopes: BTreeSet::from([scope]),
+            mode,
+        });
+    }
+
+    let state = manager
+        .remote_catalog_cache_refresh_state
+        .read()
+        .expect("catalog refresh state lock");
+    assert_eq!(state.requests.len(), 2);
+    let api_request = &state.requests[0];
+    assert_eq!(
+        api_request.auth.as_ref().map(CodexAuth::api_auth_mode),
+        Some(AuthMode::ApiKey)
+    );
+    assert_eq!(
+        api_request.scopes,
+        BTreeSet::from([RemotePluginScope::Global, RemotePluginScope::Workspace])
+    );
+    assert!(api_request.mode == RemoteCatalogCacheRefreshMode::Force);
+    let headers_request = &state.requests[1];
+    assert_eq!(
+        headers_request.auth.as_ref().map(CodexAuth::api_auth_mode),
+        Some(AuthMode::Headers)
+    );
+    assert_eq!(
+        headers_request.scopes,
+        BTreeSet::from([RemotePluginScope::Global])
+    );
+    assert!(headers_request.mode == RemoteCatalogCacheRefreshMode::OnlyIfStale);
+}
+
+#[test]
 fn plugin_install_error_preserves_store_io_sub_error_type() {
     let error = PluginInstallError::Store(PluginStoreError::Io {
         context: "failed to copy plugin file",

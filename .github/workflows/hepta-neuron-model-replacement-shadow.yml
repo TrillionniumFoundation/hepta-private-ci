@@ -1,0 +1,108 @@
+name: Hepta Neuron five-model replacement shadow preflight
+
+on:
+  pull_request:
+    paths:
+      - "qa/stem-bakeoff/replacement_*.py"
+      - "qa/stem-bakeoff/replacement_models.json"
+      - "qa/stem-bakeoff/test_replacement_*.py"
+      - "qa/stem-bakeoff/prepare_news_cohorts.py"
+      - "qa/stem-bakeoff/test_prepare_news_cohorts.py"
+      - "qa/stem-bakeoff/requirements-real.txt"
+      - "research/real_cell_calibration/**"
+      - ".github/workflows/hepta-neuron-five-model-physical-shadow.yml"
+      - "docs/learning/HEPTA_NEURON_REPLACEMENT_EXECUTION.md"
+      - ".github/workflows/hepta-neuron-model-replacement-shadow.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+
+# Never cancel an evidence run for another exact commit.
+concurrency:
+  group: neuron-replacement-shadow-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  fail-closed-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Bind exact executing commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - name: Install pinned CPU runtime for real task-Head contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/contracts"
+          "$RUNNER_TEMP/contracts/bin/python" -m pip install --only-binary=:all: \
+            --index-url https://download.pytorch.org/whl/cpu 'torch==2.10.0'
+          "$RUNNER_TEMP/contracts/bin/python" -m pip install --only-binary=:all: 'numpy==2.2.6' 'pyyaml==6.0.3'
+      - name: Run five-model registry and six-stage adversarial gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/contracts/bin/python" -m unittest discover -s qa/stem-bakeoff -p 'test_replacement_*.py' -v
+          "$RUNNER_TEMP/contracts/bin/python" -m unittest discover -s qa/stem-bakeoff -p 'test_prepare_news_cohorts.py' -v
+          "$RUNNER_TEMP/contracts/bin/python" qa/stem-bakeoff/replacement_gate.py --assert-no-production
+          "$RUNNER_TEMP/contracts/bin/python" -m py_compile qa/stem-bakeoff/replacement_gate.py qa/stem-bakeoff/replacement_metadata.py
+          test -z "$(git status --porcelain)"
+
+  calibration-contracts:
+    name: Frozen-feature engineering regressions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Run data-free calibration checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          python3 -m venv "$RUNNER_TEMP/calibration"
+          "$RUNNER_TEMP/calibration/bin/python" -m pip install --only-binary=:all: \
+            'numpy==2.2.6' 'scipy==1.17.0' 'scikit-learn==1.8.0'
+          "$RUNNER_TEMP/calibration/bin/python" -m unittest discover \
+            -s research/real_cell_calibration -p 'test_*.py' -v
+          git diff --check
+          git diff --exit-code
+
+  publisher-weight-metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Bind exact executing commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - name: Inspect immutable upstream revision/LFS metadata (no weight load)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 qa/stem-bakeoff/replacement_metadata.py --out "$RUNNER_TEMP/replacement-hub-pointers.json"
+      - name: Preserve provenance-preflight result
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hepta-replacement-hub-pins-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/replacement-hub-pointers.json
+          if-no-files-found: ignore
+          retention-days: 30

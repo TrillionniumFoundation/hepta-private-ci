@@ -31,6 +31,10 @@ use crate::cognitive_test_support::source;
 #[path = "cognitive_store_recovery_read_only_tests.rs"]
 mod cold_read_only;
 
+#[cfg(unix)]
+#[path = "cognitive_store_hos2_migration_tests.rs"]
+mod hos2_migration;
+
 struct RecoveryVerifier;
 
 impl crate::ProductionAuthorityVerifier for RecoveryVerifier {

@@ -480,6 +480,7 @@ rcgen = { version = "0.14.7", default-features = false, features = [
 regex = "1.12.3"
 regex-lite = "0.1.8"
 reqwest = { version = "0.12", features = ["cookies"] }
+ring = { version = "0.17.14", default-features = false }
 rmcp = { version = "=3.9.0", default-features = false }
 runfiles = { git = "https://github.com/dzbarsky/rules_rust", rev = "b56cbaa8465e74127f1ea216f813cd377295ad81" }
 rustix = { version = "1.1.4", features = ["net"] }
@@ -671,6 +672,7 @@ inherits = "test"
 opt-level = 0
 
 [patch.crates-io]
+faster-hex = { path = "third_party/faster-hex-0.10.1" }
 # Avoid loading bcrypt.dll inside the restricted Windows filesystem helper.
 getrandom = { path = "third_party/getrandom-0.2.17" }
 serde-saphyr = { path = "third_party/serde-saphyr-2.0.0" }

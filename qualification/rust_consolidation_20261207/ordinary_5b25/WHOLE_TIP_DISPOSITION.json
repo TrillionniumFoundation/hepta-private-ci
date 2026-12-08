@@ -1,0 +1,421 @@
+{
+  "additional_paths": [
+    {
+      "contract": "Ten actual Linux/source-platform regressions: real FIFO/symlink/new-inode/hardlink swaps, bounded oversized/growth reads, same-inode overwrite/truncation, permitted public modes/hardlinks, and explicit unavailable-platform/primitive rejection.",
+      "contribution": "new_regression_file",
+      "final_e26": {
+        "bytes": 9181,
+        "mode": "100644",
+        "oid": "1853725d9a5636f9f6cc5b17610b847dad680686",
+        "sha256": "53422745082a9c19938c8655e5b19a5546c06c0d55d58d6e74e5e63ba5688d73"
+      },
+      "in_original14_delta": false,
+      "path": "scripts/test_hepta_cell_split_observer_key_reader.py",
+      "preintegration_current_oid": null,
+      "test_count": 10
+    },
+    {
+      "contract": "Keep all13 current validation/legacy regression cases, supply real trusted signed positive fixtures and re-sign semantic tampering so negatives do not pass for missing trust arguments. Includes four OriginalMatrixRegressions delegating to the unchanged legacy helper.",
+      "contribution": "adapted_existing_current_test_file_outside_original14_delta",
+      "final_e26": {
+        "bytes": 8189,
+        "mode": "100644",
+        "oid": "092300708989a822ac9f25ab8b61f3d670ae9b40",
+        "sha256": "52fab5a80fc1339b9d79f32326af3b07974598aa2fcb40538be94593bdd9e2a0"
+      },
+      "in_original14_delta": false,
+      "path": "scripts/test_hepta_cell_split_target_matrix_validation.py",
+      "preintegration_current_oid": "d38ce564791d53b3888aa5404fd364b08b8a5550",
+      "test_count": 13
+    }
+  ],
+  "additional_regression_paths": 2,
+  "final_python_workflow_paths": 9,
+  "immutable_evidence": {
+    "e26_complete_manifest_sha256": "fde3547b64134e43be10379187b8ce9c9a911031f5547351a64735db8e403779",
+    "root_checkpoint_v62_sha256": "18e2b8af3fe9f385bc252d85853b3a345fed787164d3e142ef676dcc1cb9ea91",
+    "rust7_complete_review_sha256": "30198958b208c2542733e735a2395f5cc937dba78c715647f98958c698fd78f2",
+    "whole_tip_three_way_manifest_sha256": "3e2d71608aa576b8cd3dd31984b2c6da3cf2eec98ffe533b339f10871dbc8b09"
+  },
+  "original_python_workflow_paths": 7,
+  "original_rust_dependency_paths": 7,
+  "original_tip_changed_paths": 14,
+  "paths": [
+    {
+      "contract": "Retain exact-source checkout, contents:read and10-minute integrity scope; include all four current unittest modules and the four unchanged legacy helper regressions. This workflow is source-reviewed, not claimed executed by the local50-case job.",
+      "disposition": "forward_ported_with_current_test_wiring",
+      "evidence": [
+        "python50",
+        "workflow-static"
+      ],
+      "final_e26": {
+        "mode": "100644",
+        "oid": "d05b9ba268d578961a642d357f09ddb4eb857c4e"
+      },
+      "path": ".github/workflows/hepta-cell-split-matrix-integrity.yml",
+      "source_5b25": {
+        "bytes": 2010,
+        "mode": "100644",
+        "oid": "c5f2927f7e6528ce762f53b57b08f6718f63309c",
+        "sha256": "f162b7fd7815bd56801b402d52d8687790a357e66515c0728961a85a86a8f04b"
+      }
+    },
+    {
+      "contract": "Keep30-minute exact-PR lock-candidate generation, existing prepare-bazel-ci action, lock/log artifact retention and cancel-in-progress:false. The local Python qualification did not execute this Bazel workflow.",
+      "disposition": "forward_ported_with_current_action_wiring",
+      "evidence": [
+        "workflow-static"
+      ],
+      "final_e26": {
+        "mode": "100644",
+        "oid": "104df37c3fb4f14c8659c1c8224fb5903686f126"
+      },
+      "path": ".github/workflows/hepta-temporary-bazel-lock.yml",
+      "source_5b25": {
+        "bytes": 1578,
+        "mode": "100644",
+        "oid": "a4563796e4d9b3886b6119df29ff0afaab2c99ed",
+        "sha256": "0f8625e46db41c0dcdcadad579a669e9d01bb01c8662c6e7118525f7f3ed5be7"
+      }
+    },
+    {
+      "contract": "Retain70-minute Windows WAL gate, jobs2, pinned Rust1.96.0/just1.51.0/nextest0.9.103, exact checkout, actual scope_lane_wal filter, single test thread and formatting/immutability checks. No Windows runtime pass is asserted.",
+      "disposition": "forward_ported_explicit_unexecuted_platform_gate",
+      "evidence": [
+        "workflow-static"
+      ],
+      "final_e26": {
+        "mode": "100644",
+        "oid": "9c52d9116b9a2b89832c64c7213f501b43970ddc"
+      },
+      "path": ".github/workflows/hepta-windows-scope-lane-wal.yml",
+      "source_5b25": {
+        "bytes": 2175,
+        "mode": "100644",
+        "oid": "c0c54fc52ccd3cb819357169dbab2b950d217b39",
+        "sha256": "c6d8bcd650ce7edcb36d0491f8b6944a2774b72578d23eab16898b8dd13cd8b6"
+      }
+    },
+    {
+      "contract": "Preserve the current workspace lock. The source branch's libc addition is superseded by the current target-Unix rustix dependency; reverting the old lock would regress unrelated current packages.",
+      "disposition": "superseded_by_current",
+      "evidence": [
+        "rust7-review",
+        "control-plane-remote-target"
+      ],
+      "final_e26": {
+        "mode": "100644",
+        "oid": "2bde018a8ce0ecc6065e6e79f99ef5fc13bfb749"
+      },
+      "path": "codex-rs/Cargo.lock",
+      "source_5b25": {
+        "bytes": 418070,
+        "mode": "100644",
+        "oid": "232fc40e53a20d597a5faa7b0737d642909d26ed",
+        "sha256": "17bef7bc25e239f0a9ba7dfe8aef6a5ca0c8ef4b5c01d32994132cae153e6384"
+      }
+    },
+    {
+      "contract": "Preserve current cfg(unix) rustix fs/process wiring and production Ed25519 dependency scope; do not reintroduce the older libc/dev-only arrangement.",
+      "disposition": "superseded_by_current",
+      "evidence": [
+        "rust7-review",
+        "control-plane-remote-target"
+      ],
+      "final_e26": {
+        "mode": "100644",
+        "oid": "8b0331506ba1ec54e083fe552ee9d9e85e052074"
+      },
+      "path": "codex-rs/hepta-control-plane/Cargo.toml",
+      "source_5b25": {
+        "bytes": 676,
+        "mode": "100644",
+        "oid": "eac52190589d64a7b6809c313c044d28d70e1252",
+        "sha256": "e3aab0b702f89e12d8bdc90b31fc15f823d66f6114b611c8948688e97eea2fe6"
+      }
+    },
+    {
+      "contract": "Retain writable torn-tail recovery and subsequent append. Current Unix uses RDWR|CREATE|APPEND|NOFOLLOW|CLOEXEC, and Windows uses read/write with exclusive locking and explicit append seeking. Current link-count rejection precedes header access/truncation; parsing, poisoning and fsync boundaries remain.",
+      "disposition": "superseded_by_stronger_current",
+      "evidence": [
+        "rust7-review",
+        "control-plane-remote-target"
+      ],
+      "final_e26": {
+        "mode": "100644",
+        "oid": "ef641500672ba39caceacd0578e9a0b42feb82e0"
+      },
+      "path": "codex-rs/hepta-control-plane/src/scope_lane_wal.rs",
+      "source_5b25": {
+        "bytes": 26344,
+        "mode": "100644",
+        "oid": "373c6d35415d4dc8872031352918576e3f960396",
+        "sha256": "93f036763d7e8b8f28114a2f9db4be0d5b9b738af678264b0ea263105c01f9a5"
+      }
+    },
+    {
+      "contract": "The source name torn_tail_recovery_can_append_again_without_overwriting_predecessor is explicitly subsumed by file_wal_syncs_frames_and_repairs_torn_tail (two committed frames, partial body, repair, third append and full replay). Retain incomplete-length, symlink/hardlink target-integrity and pre-truncation hardlink rejection tests. Preserve the Windows-specific body-repair case without claiming Linux executed it.",
+      "disposition": "superseded_by_stronger_current_tests",
+      "evidence": [
+        "rust7-review",
+        "control-plane-remote-target"
+      ],
+      "final_e26": {
+        "mode": "100644",
+        "oid": "989975dcc34623d40c1941fd017a3099a494d69c"
+      },
+      "path": "codex-rs/hepta-control-plane/src/scope_lane_wal_tests.rs",
+      "source_5b25": {
+        "bytes": 10399,
+        "mode": "100644",
+        "oid": "dd1c0e2904f18c0d1f68e2ea3f24a1f5e2a47286",
+        "sha256": "47aa6ab52a1d9a4c5aa2c5dc661dc57ff8f87aa6e75d1ddbe9b2c00ee58576ab"
+      }
+    },
+    {
+      "contract": "Preserve durable-attempt AutomaticRestartQueued, legacy RestartQueued compatibility, durable budget exhaustion plus typed event/fault, and current ExitedPendingLogs drain handling. Replacing with the old branch would regress later drain semantics.",
+      "disposition": "superseded_by_stronger_current",
+      "evidence": [
+        "rust7-review",
+        "supervisor-three-scopes"
+      ],
+      "final_e26": {
+        "mode": "100644",
+        "oid": "144a5d409a8056bdaf9d8c9546c412c72a10a37c"
+      },
+      "path": "codex-rs/hepta-supervisor/src/tick.rs",
+      "source_5b25": {
+        "bytes": 14176,
+        "mode": "100644",
+        "oid": "c416f28b9b5bf0c2a62ce782d36ba6a3151f11c8",
+        "sha256": "4cd8bac2916b37ad4579f4f20b83f9f699ce3fb91458f6618189162393c1e6f7"
+      }
+    },
+    {
+      "contract": "Keep the same unexpected_agent_crashes_back_off_and_stop_after_three_restarts case and backoff/no-early-spawn/exhaustion checks. Current exact RestartBudgetExhausted error-string equality strengthens the source substring assertion.",
+      "disposition": "preserved_with_stronger_assertion",
+      "evidence": [
+        "rust7-review",
+        "supervisor-three-scopes"
+      ],
+      "final_e26": {
+        "mode": "100644",
+        "oid": "a27100074e9155972ed9b0b931a1426cf92f9ca6"
+      },
+      "path": "codex-rs/hepta-supervisor/tests/restart_budget.rs",
+      "source_5b25": {
+        "bytes": 9126,
+        "mode": "100644",
+        "oid": "8cc2c85f6f8f81ae8ef97c63cd867eefc8941296",
+        "sha256": "558dc78c03665b183c5d5667b82a45ec3d820374e5382188642a0ea20ad52b49"
+      }
+    },
+    {
+      "contract": "Keep restart_budget_survives_repeated_supervisord_recovery with typed attempts2/3 and499/999ms no-early-spawn checks. Current additionally verifies30s no retry, durable schema2/attempt3/pending=false and exact journal bytes, repeated recovery/manual-refusal/no-extra-spawn.",
+      "disposition": "preserved_and_extended",
+      "evidence": [
+        "rust7-review",
+        "supervisor-three-scopes"
+      ],
+      "final_e26": {
+        "mode": "100644",
+        "oid": "e8e468b6198fb575abaea1519d0b9c9c38eb058b"
+      },
+      "path": "codex-rs/hepta-supervisor/tests/restart_budget_recovery.rs",
+      "source_5b25": {
+        "bytes": 11201,
+        "mode": "100644",
+        "oid": "2354d4ced699c872c3143ff7d45235fa1518ad17",
+        "sha256": "3647ba26e7025b19561e6b8b1fab332f1fd74ef00ece3bacf7e3f02c18875c8c"
+      }
+    },
+    {
+      "contract": "Combine strict signed observer verification and frozen16-case source/workload/factor binding with current --check behavior and exact boolean observer_verified validation. Synthetic signing evidence remains synthetic-only. Preserve the original13 validation cases using valid signed positive fixtures and re-signed semantic mutations.",
+      "disposition": "forward_ported_and_merged_with_current_semantics",
+      "evidence": [
+        "python50"
+      ],
+      "final_e26": {
+        "mode": "100644",
+        "oid": "f6493f91794410abe94d07b3737a52a35b86b6e0"
+      },
+      "path": "scripts/hepta-cell-split-target-matrix.py",
+      "source_5b25": {
+        "bytes": 22084,
+        "mode": "100644",
+        "oid": "145adc8d346ee21a72fdaf2e09b3fa407ae7410c",
+        "sha256": "03a35f39bc8464b87af8fdc895d1ee312243b3d96fd271cc670f9d2a02f39702"
+      }
+    },
+    {
+      "contract": "Retain original Ed25519/signature algorithms and11 signature regressions. Replace precheck/read_bytes with one16KiB-bounded NOFOLLOW|NONBLOCK|CLOEXEC descriptor, regular/type/identity and before/after named metadata binding. Preserve public modes and existing hardlinks; OpenSSL uses captured bytes. Unsupported platforms/primitives fail closed. Correct backend docstring and omit __future__ per AGENTS.",
+      "disposition": "forward_ported_with_descriptor_bound_key_read",
+      "evidence": [
+        "python50",
+        "crypto-reader-review"
+      ],
+      "final_e26": {
+        "mode": "100644",
+        "oid": "83be966932c47f03e2a1b3e932335f03509e320e"
+      },
+      "path": "scripts/hepta_cell_split_observer_crypto.py",
+      "source_5b25": {
+        "bytes": 8576,
+        "mode": "100644",
+        "oid": "6072906ab8804b42f067817284477c79de011169",
+        "sha256": "d0b89e039eaa37692ddc42963f5fbc7a20b9f30580ecf2072d0eda576a21aa27"
+      }
+    },
+    {
+      "contract": "Keep all15 source integrity cases and add one exact boolean-type regression. Actual16 selected cases passed, including replay/digest/factor/source/workload/blocked-state checks.",
+      "disposition": "forward_ported_and_extended",
+      "evidence": [
+        "python50"
+      ],
+      "final_e26": {
+        "mode": "100644",
+        "oid": "7f2b05935067cb69de24bc74e4ce9e6d85ef3527"
+      },
+      "path": "scripts/test_hepta_cell_split_matrix_integrity.py",
+      "source_5b25": {
+        "bytes": 12060,
+        "mode": "100644",
+        "oid": "6206c73e6615b4e8f01bd84151e518a68a872abd",
+        "sha256": "089010976a6dff084d027483168e9d5f8481a89651d58cda73404a41ac8f418d"
+      }
+    },
+    {
+      "contract": "Retain all11 signature cases with actual test OpenSSL signing, including missing/wrong trust roots, principal/signature/message/reordering and low-order-key rejection. Temporary test keys do not establish a production observer deployment.",
+      "disposition": "forward_ported_original_case_inventory_retained",
+      "evidence": [
+        "python50"
+      ],
+      "final_e26": {
+        "mode": "100644",
+        "oid": "881d9c2b1e2b55913476ed6bed37f40d5670e13e"
+      },
+      "path": "scripts/test_hepta_cell_split_signed_observer.py",
+      "source_5b25": {
+        "bytes": 10045,
+        "mode": "100644",
+        "oid": "adc8c090a92b8ec34f675fabe185b30e149a3458",
+        "sha256": "6951ca8ece8c03f13779cb8e5ebc828c4af143782189e553516c80e121d87d98"
+      }
+    }
+  ],
+  "preservation": {
+    "no_blanket_ours_resolution": true,
+    "old_failed_runs_and_unknown_platforms_not_relabelled": true,
+    "old_source_and_case_names_remain_in_original_head_and_sealed_three_way_blobs": true,
+    "source_wal_case_supersession_is_explicit": true
+  },
+  "qualification": {
+    "control_plane": {
+      "cas_per_case_log_fetched_for_this_bridge": false,
+      "evidence_sha256": "964e8c19a770d93c7109d3555059f12e7e38213361265a61c3d2d9c12274083d",
+      "job_id": "146987831709",
+      "run_id": "47922169857",
+      "runtime_retirement_dependencies_target": "PASSED",
+      "source_head": "e089d80cb29d49033bc9690493688ec27aa9cfd9",
+      "unit_target": "PASSED",
+      "whole_rbe_run": "FAILED",
+      "windows_cross_target": "SKIPPED"
+    },
+    "full_current_workspace_or_main_ci_qualified": false,
+    "macos_native_qualified": false,
+    "python50": {
+      "actual_groups": {
+        "scripts.test_hepta_cell_split_matrix_integrity": 16,
+        "scripts.test_hepta_cell_split_observer_key_reader": 10,
+        "scripts.test_hepta_cell_split_signed_observer": 11,
+        "scripts.test_hepta_cell_split_target_matrix_validation": 13
+      },
+      "actual_results_sha256": "3a3af683fb4e0b5d68d6950e970d7bb269258683405b496225787399c50c2006",
+      "failed": 0,
+      "final_payload_sha256": "3b4258f94678c217355446975b576b216d34577f0bf23e25eb0866850b126fba",
+      "format_patch_sha256": "35896ba6378b45fed09787ef8aa93e63c731cc05f7d3ef2404647861526cf3b3",
+      "host": "ai395",
+      "job_id": "1a252ce9727-e37d-19a2e",
+      "natural_exit_code": 0,
+      "new_case_groups": {
+        "descriptor_key_reader": 10,
+        "exact_boolean_integrity": 1
+      },
+      "passed": 50,
+      "result_sha256": "97214fe2151de374c7bf2a551c80049c74793bae67d4803c788b2636b9ca0214",
+      "retained_original_case_groups": {
+        "matrix_integrity": 15,
+        "matrix_validation": 13,
+        "signed_observer": 11
+      },
+      "selected": 50,
+      "six_python_asts_equal_after_ruff": true,
+      "skipped": 0,
+      "source_unchanged_during_execution": true,
+      "temporary_test_keys_only": true,
+      "tests_after_ruff": false
+    },
+    "supervisor": {
+      "evidence_sha256": "bc181f2a2dc217d99715bdc0ae4e1257bf0face6120e5813092a53cd29c59588",
+      "flaky_passes": 0,
+      "later_fix_fmt_only_continuation_succeeded": true,
+      "original_job": "1a25252bbc7-e37d-196d2",
+      "original_later_fix_exit": 101,
+      "relevant_exact_cases_per_scope": 5,
+      "scope_counts": {
+        "default": 189,
+        "qualification": 195,
+        "qualification-production-authority": 195
+      },
+      "source7_exact_at_tested_tree_and_e26": true,
+      "tested_tree": "9252b8988f699be19ca9d011eb17af5e7742bf8d",
+      "whole_current_tree_pass_claimed": false
+    },
+    "windows_native_qualified": false,
+    "workflows": [
+      {
+        "actually_executed_here": false,
+        "contents_permission": "read",
+        "oid": "d05b9ba268d578961a642d357f09ddb4eb857c4e",
+        "path": ".github/workflows/hepta-cell-split-matrix-integrity.yml",
+        "timeout_minutes": 10
+      },
+      {
+        "actually_executed_here": false,
+        "contents_permission": "read",
+        "oid": "104df37c3fb4f14c8659c1c8224fb5903686f126",
+        "path": ".github/workflows/hepta-temporary-bazel-lock.yml",
+        "timeout_minutes": 30
+      },
+      {
+        "actually_executed_here": false,
+        "contents_permission": "read",
+        "oid": "9c52d9116b9a2b89832c64c7213f501b43970ddc",
+        "path": ".github/workflows/hepta-windows-scope-lane-wal.yml",
+        "timeout_minutes": 70
+      }
+    ]
+  },
+  "reviewed_current_head": "e26c934c5aaa41ee5401f5c4a51b3cdfec8e27a9",
+  "reviewed_current_tree": "d8d4136a7aa3810cbd292a797cbac91de066a6b6",
+  "root_reviewed_integration_commits": [
+    "3c32974d3a41a6ff2f17915fe70814fb255a560e",
+    "270814a031a39e73605d7704edd768b5fed27377",
+    "a86f95db4efa77cc24de16749e15b85ab6744d20",
+    "32b033f89d3e10ab3320900355f4c5956f97ff69",
+    "e26c934c5aaa41ee5401f5c4a51b3cdfec8e27a9"
+  ],
+  "schema": "hepta.ordinary5b25.whole-tip-disposition.v1",
+  "source_head": "5b25b9e8e10101b519079425d55f8e5b65ed98ee",
+  "source_history_parent_status": "prepared_for_root_history_integration; this ledger does not assert that parent attachment or remote publication occurred",
+  "source_main_relative_commits": 5,
+  "source_merge_base": "3d4cc109ee04cfcdae1f74dde395d3fb7b8622fe",
+  "source_merge_base_relative_commits": 6,
+  "source_tree": "0beffc39a59b1425fb3d084599f8d0dc2d632584",
+  "this_preparation": {
+    "data_only": true,
+    "refs_modified": false,
+    "rust_or_archived_source_executed": false,
+    "source_modified": false
+  }
+}

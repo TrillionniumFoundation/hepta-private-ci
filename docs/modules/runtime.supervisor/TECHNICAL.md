@@ -399,3 +399,30 @@ This receipt records repository source bindings for the current documentation ca
 - The daemon product never executes unsigned `Upgrade` or `Rollback`; those wire variants are compatibility rejection surfaces. Ordinary `Supervisor::upgrade/rollback` remain library-level qualification/fault-injection APIs.
 - Consumer callsites and durable owner stores remain an explicit follow-up when not listed above.
 - Production implementation, runtime composition, independent acceptance, activation, and release remain false until their separate evidence gates pass.
+
+### Repository-controlled qualification implementation (2026-09-30)
+
+The source tree now measures wait and hold time on the existing global supervisor
+writer lock and carries an executable 256-instance qualification covering healthy
+fleets, 10/50/100 percent crash waves, slow process-driver work, slow durable work,
+and concurrent status/drain/tick traffic. The measurement does not partition the
+lock or widen lifecycle authority. The ordering decision and refactor trigger are
+recorded in [HOL_REFACTOR_DECISION.md](HOL_REFACTOR_DECISION.md).
+
+Crash-relevant process lease, restart record, signed-intent and release-transaction
+writers share qualification-only write, fsync, rename/link and directory-sync fault
+points. The default product contains no runtime fault switch. A real subprocess
+SIGKILL test validates the resulting files from a fresh process. Commands and the
+remaining target-host evidence boundary are documented in
+[qualification/runtime-supervisor/README.md](../../../qualification/runtime-supervisor/README.md).
+
+The named `hepta-supervisord` product caller can consume an exact-digest public-key
+bundle produced by the external release-policy owner. The bundle contains no
+signing key, and rotation changes the pinned signer identity/epoch/key/digest tuple.
+This closes source composition only; deployment, external signer operation and
+independent acceptance remain externally governed.
+
+`hepta-supervisor-recovery-diagnose` is a read-only operator command. It classifies
+process ambiguity, release-state ambiguity, intent mismatch, Fleet-frontier drift,
+authority-epoch change and durability failure, and maps each class to a bounded
+operator action. It never terminalizes a transaction or manufactures authority.

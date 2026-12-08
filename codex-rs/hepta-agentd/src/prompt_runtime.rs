@@ -312,6 +312,7 @@ impl AgentdPromptRuntimeOwner {
         let prepare_owner = Arc::clone(self);
         let dispatch_owner = Arc::clone(self);
         let record_owner = Arc::clone(self);
+        let output_owner = Arc::clone(self);
         PromptRuntimeHost::new(
             PROMPT_RUNTIME_CAPABILITY_ID,
             move |request: PromptRuntimePrepareRequest| -> PromptRuntimePrepareFuture {
@@ -327,6 +328,12 @@ impl AgentdPromptRuntimeOwner {
                 Box::pin(async move { owner.record(record) })
             },
         )
+        .map(|host| {
+            host.with_output_prepare(move |record| {
+                let owner = Arc::clone(&output_owner);
+                Box::pin(async move { owner.prepare_output(record) })
+            })
+        })
         .map_err(|error| AgentdPromptRuntimeError::Adapter(error.to_string()))
     }
 
@@ -346,6 +353,8 @@ impl AgentdPromptRuntimeOwner {
             .state
             .lock()
             .map_err(|_| AgentdPromptRuntimeError::StatePoisoned)?;
+        // A prior holder may have lost durability while this caller waited.
+        self.ensure_available()?;
         let mut next = current.clone();
         let result = mutation(&mut next)?;
         validate_state(&next)?;
@@ -382,8 +391,9 @@ impl AgentdPromptRuntimeOwner {
                 "Agentd prompt runtime state lock is poisoned",
             )
         })?;
+        self.ensure_available().map_err(host_error)?;
         if has_unresolved_dispatch(&state, &key) {
-            return Err(PromptRuntimeHostError::new(
+            return Err(PromptRuntimeHostError::pending_owner_recheck(
                 "agentd_prompt_runtime_indeterminate_pending",
                 "a provider attempt may have crossed the effect boundary and requires reconciliation",
             ));
@@ -1315,6 +1325,9 @@ fn validate_model(model: &str) -> Result<(), AgentdPromptRuntimeError> {
 fn host_error(error: AgentdPromptRuntimeError) -> PromptRuntimeHostError {
     PromptRuntimeHostError::new("agentd_prompt_runtime_error", error.to_string())
 }
+
+#[path = "prompt_runtime_output.rs"]
+mod output;
 
 #[cfg(test)]
 #[path = "prompt_runtime_tests.rs"]

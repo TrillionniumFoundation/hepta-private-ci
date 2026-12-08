@@ -1,7 +1,7 @@
 use std::collections::BTreeMap;
 
-use codex_hepta_learning_ledger::RunStartObjectiveDispositionV1;
 use codex_hepta_learning_ledger::RunStartRecordV1;
+use codex_hepta_types::Digest32;
 
 const MAX_SUPPORTED_ACTIVE_RUNS: usize = 256;
 const MAX_RETAINED_RUNS: usize = 1_024;
@@ -82,6 +82,8 @@ pub struct RunRecovery {
     pub revision: u64,
     pub context_digest: String,
     pub compilation_receipt_digest: String,
+    pub dispatch_binding_digest: Option<String>,
+    pub pre_effect_abort_digest: Option<String>,
     pub cancel_reason: Option<String>,
 }
 
@@ -98,6 +100,9 @@ pub struct RunReceipt {
     pub cancel_reason: Option<String>,
     pub cancel_ack_deadline_ms: Option<u64>,
     pub compilation_receipt_digest: Option<String>,
+    pub dispatch_binding_digest: Option<String>,
+    pub pre_effect_abort_digest: Option<String>,
+    pub pre_effect_aborted: bool,
     pub terminal_observed: bool,
     pub idempotent: bool,
 }
@@ -105,6 +110,7 @@ pub struct RunReceipt {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum CancellationDisposition {
     CancelledBeforeDispatch,
+    CancelledBeforeEffect,
     CancellingAfterDispatch,
     AlreadyTerminal,
 }
@@ -130,15 +136,23 @@ pub enum AgentRunError {
     InvalidRunStart(&'static str),
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Eq, PartialEq)]
 struct RunRecord {
     snapshot: RunSnapshot,
+    // Never reconstructed from a public snapshot or generic recovery.
+    run_start_identity: Option<Digest32>,
     revision: u64,
     phase: RunPhase,
     context_digest: Option<String>,
     compilation_receipt_digest: Option<String>,
+    dispatch_binding_digest: Option<String>,
+    pre_effect_abort_digest: Option<String>,
+    pre_effect_aborted: bool,
     cancel_reason: Option<String>,
     cancel_ack_deadline_ms: Option<u64>,
+    // Only the live owner's cancel-ack expiry transition establishes this
+    // boundary. Generic recovery and terminal observation cannot recreate it.
+    cancel_ack_expired: bool,
 }
 
 /// Owner-local Lane B coordinator for Agentd.
@@ -150,6 +164,7 @@ struct RunRecord {
 #[derive(Debug)]
 pub struct AgentRunCoordinator {
     composition: RuntimeComposition,
+    run_epoch: Option<crate::intelligence_identity::AgentdRunEpochV1>,
     runs: BTreeMap<String, RunRecord>,
     accepting_runs: bool,
     max_active_runs: usize,
@@ -169,6 +184,7 @@ impl AgentRunCoordinator {
         let max_active_runs = composition.max_active_runs;
         Ok(Self {
             composition,
+            run_epoch: None,
             runs: BTreeMap::new(),
             accepting_runs: true,
             max_active_runs,
@@ -192,31 +208,7 @@ impl AgentRunCoordinator {
         now_ms: u64,
         snapshot: RunSnapshot,
     ) -> Result<RunReceipt, AgentRunError> {
-        validate_snapshot(now_ms, &snapshot)?;
-        if let Some(current) = self.runs.get(&snapshot.run_id) {
-            if current.snapshot == snapshot {
-                return Ok(receipt(current, /*idempotent*/ true));
-            }
-            return Err(AgentRunError::Conflict);
-        }
-        if !self.accepting_runs {
-            return Err(AgentRunError::AdmissionClosed);
-        }
-        if self.active_run_count() >= self.max_active_runs || self.runs.len() >= MAX_RETAINED_RUNS {
-            return Err(AgentRunError::CapacityExceeded);
-        }
-        let record = RunRecord {
-            snapshot: snapshot.clone(),
-            revision: 1,
-            phase: RunPhase::Admitted,
-            context_digest: None,
-            compilation_receipt_digest: None,
-            cancel_reason: None,
-            cancel_ack_deadline_ms: None,
-        };
-        let result = receipt(&record, /*idempotent*/ false);
-        self.runs.insert(snapshot.run_id, record);
-        Ok(result)
+        self.start_run_with_identity(now_ms, snapshot, /*run_start_identity*/ None)
     }
 
     /// Admit one durable run-start record only after the product owner has
@@ -228,39 +220,8 @@ impl AgentRunCoordinator {
         now_ms: u64,
         record: &RunStartRecordV1,
     ) -> Result<RunReceipt, AgentRunError> {
-        if record.objective_function_v1_digest.is_zero()
-            || record.objective_function_v1_bytes.is_empty()
-        {
-            return Err(AgentRunError::InvalidRunStart(
-                "canonical ObjectiveFunctionV1 identity",
-            ));
-        }
-        if record.disposition != RunStartObjectiveDispositionV1::Compiled {
-            return Err(AgentRunError::InvalidRunStart("objective disposition"));
-        }
-        if record.admission.authority.grants_any() {
-            return Err(AgentRunError::InvalidRunStart("authority"));
-        }
-        let deadline_ms = record
-            .admission
-            .deadline_unix_micros
-            .checked_add(999)
-            .map(|value| value / 1_000)
-            .ok_or(AgentRunError::ArithmeticOverflow)?;
-        self.start_run(
-            now_ms,
-            RunSnapshot {
-                run_id: record.snapshot.run_id.to_string(),
-                request_digest: record.admission.admitted_source_digest.to_string(),
-                objective_digest: record.snapshot.objective_digest.to_string(),
-                body_digest: record.runtime_body_digest.to_string(),
-                artifact_set_digest: record.snapshot.artifact_set_digest.to_string(),
-                authority_epoch: record.snapshot.authority_epoch,
-                generation: record.snapshot.generation,
-                fence_digest: record.snapshot.fence_digest.to_string(),
-                deadline_ms,
-            },
-        )
+        let bound = crate::intelligence_identity::AgentdRunStartV1::from_record(record)?;
+        self.start_run_with_identity(now_ms, bound.snapshot, Some(bound.identity_digest))
     }
 
     pub fn attach_context(
@@ -297,10 +258,10 @@ impl AgentRunCoordinator {
         if record.phase != RunPhase::Admitted {
             return Err(AgentRunError::InvalidTransition);
         }
+        advance_revision(record)?;
         record.context_digest = Some(attachment.context_digest);
         record.compilation_receipt_digest = Some(attachment.compilation_receipt_digest);
         record.phase = RunPhase::ContextAttached;
-        advance_revision(record)?;
         Ok(receipt(record, /*idempotent*/ false))
     }
 
@@ -310,12 +271,57 @@ impl AgentRunCoordinator {
         run_id: &str,
         expected_revision: u64,
     ) -> Result<RunReceipt, AgentRunError> {
+        self.mark_dispatched_with_binding(
+            now_ms,
+            run_id,
+            expected_revision,
+            /*dispatch_binding_digest*/ None,
+            /*pre_effect_abort_digest*/ None,
+        )
+    }
+
+    pub fn mark_dispatched_bound(
+        &mut self,
+        now_ms: u64,
+        run_id: &str,
+        expected_revision: u64,
+        dispatch_binding_digest: &str,
+        pre_effect_abort_digest: &str,
+    ) -> Result<RunReceipt, AgentRunError> {
+        validate_digest(dispatch_binding_digest, "dispatch binding")?;
+        validate_digest(pre_effect_abort_digest, "pre-effect abort")?;
+        self.mark_dispatched_with_binding(
+            now_ms,
+            run_id,
+            expected_revision,
+            Some(dispatch_binding_digest),
+            Some(pre_effect_abort_digest),
+        )
+    }
+
+    fn mark_dispatched_with_binding(
+        &mut self,
+        now_ms: u64,
+        run_id: &str,
+        expected_revision: u64,
+        dispatch_binding_digest: Option<&str>,
+        pre_effect_abort_digest: Option<&str>,
+    ) -> Result<RunReceipt, AgentRunError> {
+        if dispatch_binding_digest.is_some() != pre_effect_abort_digest.is_some() {
+            return Err(AgentRunError::Conflict);
+        }
         validate_identity(run_id, "run")?;
         let record = self
             .runs
             .get_mut(run_id)
             .ok_or(AgentRunError::RunNotFound)?;
         if record.phase == RunPhase::Dispatched {
+            if record.dispatch_binding_digest.as_deref() != dispatch_binding_digest {
+                return Err(AgentRunError::Conflict);
+            }
+            if record.pre_effect_abort_digest.as_deref() != pre_effect_abort_digest {
+                return Err(AgentRunError::Conflict);
+            }
             return Ok(receipt(record, /*idempotent*/ true));
         }
         require_revision(record, expected_revision)?;
@@ -326,9 +332,88 @@ impl AgentRunCoordinator {
         if record.phase != RunPhase::ContextAttached {
             return Err(AgentRunError::ContextRequired);
         }
-        record.phase = RunPhase::Dispatched;
         advance_revision(record)?;
+        record.dispatch_binding_digest = dispatch_binding_digest.map(str::to_string);
+        record.pre_effect_abort_digest = pre_effect_abort_digest.map(str::to_string);
+        record.pre_effect_aborted = false;
+        record.phase = RunPhase::Dispatched;
         Ok(receipt(record, /*idempotent*/ false))
+    }
+
+    /// Close an exact bound dispatch only while the caller still has proof
+    /// that physical effect entry has not occurred. This is deliberately a
+    /// separate transition from ordinary cancellation: once the effect-entry
+    /// proof is gone, a dispatched run remains reconcile-only. A ContextAttached
+    /// predecessor can be atomically tombstoned at its exact current revision
+    /// when dispatch acknowledgement is unknown; no later dispatch may win.
+    pub fn abort_before_effect(
+        &mut self,
+        run_id: &str,
+        expected_revision: u64,
+        dispatch_binding_digest: &str,
+        pre_effect_abort_nonce: &str,
+        reason: &str,
+    ) -> Result<(CancellationDisposition, RunReceipt), AgentRunError> {
+        validate_identity(run_id, "run")?;
+        validate_digest(dispatch_binding_digest, "dispatch binding")?;
+        let nonce = decode_hex_32(pre_effect_abort_nonce, "pre-effect abort nonce")?;
+        let supplied_abort_digest = Digest32::of_bytes(&nonce).to_string();
+        validate_cancel_reason(reason)?;
+        let record = self
+            .runs
+            .get_mut(run_id)
+            .ok_or(AgentRunError::RunNotFound)?;
+        if record.phase == RunPhase::Cancelled && record.pre_effect_aborted {
+            if record.dispatch_binding_digest.as_deref() == Some(dispatch_binding_digest)
+                && record.pre_effect_abort_digest.as_deref() == Some(supplied_abort_digest.as_str())
+                && record.cancel_reason.as_deref() == Some(reason)
+            {
+                return Ok((
+                    CancellationDisposition::CancelledBeforeEffect,
+                    receipt(record, /*idempotent*/ true),
+                ));
+            }
+            return Err(AgentRunError::Conflict);
+        }
+        require_revision(record, expected_revision)?;
+        match record.phase {
+            RunPhase::ContextAttached => {
+                if record.dispatch_binding_digest.is_some()
+                    || record.pre_effect_abort_digest.is_some()
+                {
+                    return Err(AgentRunError::Conflict);
+                }
+            }
+            RunPhase::Dispatched | RunPhase::Cancelling | RunPhase::Indeterminate => {
+                if record.phase == RunPhase::Indeterminate && !record.cancel_ack_expired {
+                    return Err(AgentRunError::InvalidTransition);
+                }
+                if record.dispatch_binding_digest.as_deref() != Some(dispatch_binding_digest)
+                    || record.pre_effect_abort_digest.as_deref()
+                        != Some(supplied_abort_digest.as_str())
+                {
+                    return Err(AgentRunError::Conflict);
+                }
+                if matches!(record.phase, RunPhase::Cancelling | RunPhase::Indeterminate)
+                    && record.cancel_reason.as_deref() != Some(reason)
+                {
+                    return Err(AgentRunError::Conflict);
+                }
+            }
+            _ => return Err(AgentRunError::InvalidTransition),
+        }
+        advance_revision(record)?;
+        record.dispatch_binding_digest = Some(dispatch_binding_digest.to_string());
+        record.pre_effect_abort_digest = Some(supplied_abort_digest);
+        record.phase = RunPhase::Cancelled;
+        record.pre_effect_aborted = true;
+        record.cancel_reason = Some(reason.to_string());
+        record.cancel_ack_deadline_ms = None;
+        record.cancel_ack_expired = false;
+        Ok((
+            CancellationDisposition::CancelledBeforeEffect,
+            receipt(record, /*idempotent*/ false),
+        ))
     }
 
     pub fn cancel_run(
@@ -357,16 +442,17 @@ impl AgentRunCoordinator {
 
         let disposition = match record.phase {
             RunPhase::Admitted | RunPhase::ContextAttached => {
+                advance_revision(record)?;
                 record.phase = RunPhase::Cancelled;
                 record.cancel_reason = Some(reason.to_string());
-                advance_revision(record)?;
                 CancellationDisposition::CancelledBeforeDispatch
             }
             RunPhase::Dispatched => {
+                let deadline = cancel_ack_deadline(now_ms)?;
+                advance_revision(record)?;
                 record.phase = RunPhase::Cancelling;
                 record.cancel_reason = Some(reason.to_string());
-                record.cancel_ack_deadline_ms = Some(cancel_ack_deadline(now_ms)?);
-                advance_revision(record)?;
+                record.cancel_ack_deadline_ms = Some(deadline);
                 CancellationDisposition::CancellingAfterDispatch
             }
             RunPhase::Cancelling => {
@@ -421,9 +507,10 @@ impl AgentRunCoordinator {
         } else if phase != RunPhase::Indeterminate {
             return Err(AgentRunError::TerminalObservationRequired);
         }
+        advance_revision(record)?;
         record.phase = phase;
         record.cancel_ack_deadline_ms = None;
-        advance_revision(record)?;
+        record.cancel_ack_expired = false;
         Ok(receipt(record, /*idempotent*/ false))
     }
 
@@ -440,6 +527,10 @@ impl AgentRunCoordinator {
                 && current.context_digest.as_deref() == Some(recovery.context_digest.as_str())
                 && current.compilation_receipt_digest.as_deref()
                     == Some(recovery.compilation_receipt_digest.as_str())
+                && current.dispatch_binding_digest == recovery.dispatch_binding_digest
+                && current.pre_effect_abort_digest == recovery.pre_effect_abort_digest
+                && !current.pre_effect_aborted
+                && !current.cancel_ack_expired
                 && current.cancel_reason == recovery.cancel_reason;
             if same {
                 return Ok(receipt(current, /*idempotent*/ true));
@@ -451,12 +542,17 @@ impl AgentRunCoordinator {
         }
         let record = RunRecord {
             snapshot: recovery.snapshot,
+            run_start_identity: None,
             revision: recovery.revision,
             phase: RunPhase::Indeterminate,
             context_digest: Some(recovery.context_digest),
             compilation_receipt_digest: Some(recovery.compilation_receipt_digest),
+            dispatch_binding_digest: recovery.dispatch_binding_digest,
+            pre_effect_abort_digest: recovery.pre_effect_abort_digest,
+            pre_effect_aborted: false,
             cancel_reason: recovery.cancel_reason,
             cancel_ack_deadline_ms: None,
+            cancel_ack_expired: false,
         };
         let result = receipt(&record, /*idempotent*/ false);
         self.runs.insert(run_id, record);
@@ -484,15 +580,16 @@ impl AgentRunCoordinator {
             }
             match record.phase {
                 RunPhase::Admitted | RunPhase::ContextAttached => {
+                    advance_revision(record)?;
                     record.phase = RunPhase::Cancelled;
                     record.cancel_reason = Some(reason.to_string());
-                    advance_revision(record)?;
                 }
                 RunPhase::Dispatched => {
+                    let deadline = cancel_ack_deadline(now_ms)?;
+                    advance_revision(record)?;
                     record.phase = RunPhase::Cancelling;
                     record.cancel_reason = Some(reason.to_string());
-                    record.cancel_ack_deadline_ms = Some(cancel_ack_deadline(now_ms)?);
-                    advance_revision(record)?;
+                    record.cancel_ack_deadline_ms = Some(deadline);
                 }
                 RunPhase::Cancelling
                 | RunPhase::Cancelled
@@ -509,12 +606,13 @@ impl AgentRunCoordinator {
         let mut changed = 0usize;
         for record in self.runs.values_mut() {
             if matches!(record.phase, RunPhase::Dispatched | RunPhase::Cancelling) {
+                advance_revision(record)?;
                 record.phase = RunPhase::Indeterminate;
                 record.cancel_ack_deadline_ms = None;
+                record.cancel_ack_expired = false;
                 if record.cancel_reason.is_none() {
                     record.cancel_reason = Some(reason.to_string());
                 }
-                advance_revision(record)?;
                 changed = changed
                     .checked_add(1)
                     .ok_or(AgentRunError::ArithmeticOverflow)?;
@@ -617,6 +715,15 @@ fn validate_recovery(value: &RunRecovery) -> Result<(), AgentRunError> {
     }
     validate_digest(&value.context_digest, "context")?;
     validate_digest(&value.compilation_receipt_digest, "compilation receipt")?;
+    if let Some(dispatch_binding_digest) = value.dispatch_binding_digest.as_deref() {
+        validate_digest(dispatch_binding_digest, "dispatch binding")?;
+    }
+    if let Some(pre_effect_abort_digest) = value.pre_effect_abort_digest.as_deref() {
+        validate_digest(pre_effect_abort_digest, "pre-effect abort")?;
+    }
+    if value.dispatch_binding_digest.is_some() != value.pre_effect_abort_digest.is_some() {
+        return Err(AgentRunError::Conflict);
+    }
     if let Some(reason) = value.cancel_reason.as_deref() {
         validate_cancel_reason(reason)?;
     }
@@ -645,6 +752,25 @@ fn validate_digest(value: &str, field: &'static str) -> Result<(), AgentRunError
         return Err(AgentRunError::InvalidDigest(field));
     }
     Ok(())
+}
+
+fn decode_hex_32(value: &str, field: &'static str) -> Result<[u8; 32], AgentRunError> {
+    validate_digest(value, field)?;
+    let mut decoded = [0_u8; 32];
+    for (index, pair) in value.as_bytes().chunks_exact(/*chunk_size*/ 2).enumerate() {
+        let high = decode_hex_nibble(pair[0]).ok_or(AgentRunError::InvalidDigest(field))?;
+        let low = decode_hex_nibble(pair[1]).ok_or(AgentRunError::InvalidDigest(field))?;
+        decoded[index] = (high << 4) | low;
+    }
+    Ok(decoded)
+}
+
+fn decode_hex_nibble(value: u8) -> Option<u8> {
+    match value {
+        b'0'..=b'9' => Some(value - b'0'),
+        b'a'..=b'f' => Some(value - b'a' + 10),
+        _ => None,
+    }
 }
 
 fn validate_cancel_reason(reason: &str) -> Result<(), AgentRunError> {
@@ -678,9 +804,10 @@ fn expire_record(record: &mut RunRecord, now_ms: u64) -> Result<bool, AgentRunEr
             .cancel_ack_deadline_ms
             .is_some_and(|deadline| deadline <= now_ms)
     {
+        advance_revision(record)?;
         record.phase = RunPhase::Indeterminate;
         record.cancel_ack_deadline_ms = None;
-        advance_revision(record)?;
+        record.cancel_ack_expired = true;
         return Ok(true);
     }
     if record.snapshot.deadline_ms > now_ms {
@@ -688,16 +815,17 @@ fn expire_record(record: &mut RunRecord, now_ms: u64) -> Result<bool, AgentRunEr
     }
     match record.phase {
         RunPhase::Admitted | RunPhase::ContextAttached => {
+            advance_revision(record)?;
             record.phase = RunPhase::Cancelled;
             record.cancel_reason = Some(DEADLINE_CANCEL_REASON.to_string());
-            advance_revision(record)?;
             Ok(true)
         }
         RunPhase::Dispatched => {
+            let deadline = cancel_ack_deadline(now_ms)?;
+            advance_revision(record)?;
             record.phase = RunPhase::Cancelling;
             record.cancel_reason = Some(DEADLINE_CANCEL_REASON.to_string());
-            record.cancel_ack_deadline_ms = Some(cancel_ack_deadline(now_ms)?);
-            advance_revision(record)?;
+            record.cancel_ack_deadline_ms = Some(deadline);
             Ok(true)
         }
         RunPhase::Cancelling
@@ -735,6 +863,9 @@ fn receipt(record: &RunRecord, idempotent: bool) -> RunReceipt {
         cancel_reason: record.cancel_reason.clone(),
         cancel_ack_deadline_ms: record.cancel_ack_deadline_ms,
         compilation_receipt_digest: record.compilation_receipt_digest.clone(),
+        dispatch_binding_digest: record.dispatch_binding_digest.clone(),
+        pre_effect_abort_digest: record.pre_effect_abort_digest.clone(),
+        pre_effect_aborted: record.pre_effect_aborted,
         terminal_observed: record.phase.terminal_observed(),
         idempotent,
     }
@@ -743,3 +874,10 @@ fn receipt(record: &RunRecord, idempotent: bool) -> RunReceipt {
 #[cfg(test)]
 #[path = "lane_b_runtime_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "lane_b_runtime_fault_tests.rs"]
+mod fault_tests;
+
+#[path = "intelligence_run_admission.rs"]
+mod intelligence_admission;

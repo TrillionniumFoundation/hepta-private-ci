@@ -25,6 +25,8 @@ workspace = true
 
 [dependencies]
 base64 = { workspace = true }
+codex-hepta-neuron = { path = "../hepta-neuron" }
+codex-hepta-types = { path = "../hepta-types" }
 ed25519-dalek = { workspace = true }
 libc = { workspace = true }
 rand = { workspace = true }
@@ -34,8 +36,13 @@ sha2 = { workspace = true }
 thiserror = { workspace = true }
 
 [target.'cfg(windows)'.dependencies]
+codex-utils-path = { workspace = true }
 winapi-util = { workspace = true }
-windows-sys = { version = "0.52", features = ["Win32_Foundation", "Win32_Storage_FileSystem"] }
+windows-sys = { version = "0.52", features = [
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+    "Win32_System_SystemInformation",
+] }
 
 [dev-dependencies]
 pretty_assertions = { workspace = true }

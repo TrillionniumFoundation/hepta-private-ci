@@ -430,6 +430,16 @@ crate.annotation(
 
 inject_repo(crate, "zlib")
 
+# Match .cargo/config.toml: Unix SQLite uses its supported data-sync
+# primitive without changing FULL durability or the Apple/Windows sync paths.
+crate.annotation(
+    build_script_env = {
+        "LIBSQLITE3_FLAGS": "-DHAVE_FDATASYNC=1",
+    },
+    crate = "libsqlite3-sys",
+    gen_build_script = "on",
+)
+
 bazel_dep(name = "xz", version = "5.4.5.bcr.8")
 single_version_override(
     module_name = "xz",

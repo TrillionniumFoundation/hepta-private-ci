@@ -1,0 +1,192 @@
+{
+  "schema": "hepta.vendored-dependency-source.v1",
+  "crate": "dylint_internal",
+  "version": "5.0.0",
+  "official_archive": "https://static.crates.io/crates/dylint_internal/dylint_internal-5.0.0.crate",
+  "archive_sha256": "2e11f358a59510be7fa5c4f412729fabbe31a3587a342e4241a6a72020a2a0c5",
+  "changes": [
+    {
+      "path": "Cargo.toml",
+      "reason": "git2 0.20 -> 0.21; retain the prior git2 default HTTPS and SSH transports explicitly because git2 0.21 defaults to no transports. Dylint and compiler versions remain unchanged."
+    },
+    {
+      "path": "src/git.rs",
+      "reason": "Adapt Reference::name from Option to Result in git2 0.21: only an Ok UTF-8 name sets symbolic HEAD; an absent reference or invalid UTF-8 name keeps the previous detached-HEAD fallback.",
+      "upstream_sha256": "23b12ea634cc552f751c140020dd06d9b58228f8ac1828d0dbe37ccb477e6dc6",
+      "patched_sha256": "5524c94e9b7008080183ca951864048f01dc4c1da8d00fdd19081cc069b8257d",
+      "diff": "if let Some(refname) = reference.name(); -> if let Ok(refname) = reference.name();",
+      "upstream_api": "https://docs.rs/git2/0.21.0/git2/struct.Reference.html#method.name"
+    }
+  ],
+  "excluded_files": [
+    {
+      "path": "Cargo.lock",
+      "sha256": "46b4da4238ccab6cbe008e737b900b93360868ffe0967bf850c6d92051f97607",
+      "reason": "Upstream independent development lock is not consumed by this path dependency; the enclosing lint workspace retains one authoritative Cargo.lock."
+    }
+  ],
+  "upstream_files": [
+    {
+      "path": ".cargo_vcs_info.json",
+      "upstream_sha256": "ed931ec880bdb2965bd193681e0305a4319f6cabb3b18cf3c02fb99e49288182",
+      "vendored_sha256": "ed931ec880bdb2965bd193681e0305a4319f6cabb3b18cf3c02fb99e49288182"
+    },
+    {
+      "path": ".gitignore",
+      "upstream_sha256": "8638cb118fc23daa0b2acc52a2fab7f618af86f05edc053537b626a94db471d9",
+      "vendored_sha256": "8638cb118fc23daa0b2acc52a2fab7f618af86f05edc053537b626a94db471d9"
+    },
+    {
+      "path": "Cargo.toml",
+      "upstream_sha256": "8722097f47838700e9112e2acea8bf0cf7a021a958f69c86f8b9ea780e5ed31a",
+      "vendored_sha256": "affb554f074d88549c588089fabdcd1d011e10b1fae668068eaaeef3f014abe6"
+    },
+    {
+      "path": "Cargo.toml.orig",
+      "upstream_sha256": "20db30f52e4a693e0dd1cfb8a0b13fc06ffe6b428d8039c712730f38b9c3b329",
+      "vendored_sha256": "20db30f52e4a693e0dd1cfb8a0b13fc06ffe6b428d8039c712730f38b9c3b329"
+    },
+    {
+      "path": "README.md",
+      "upstream_sha256": "447cac333c73cf164d18a1fb05e6e7b81fd371f9fd6cd41a5a870ae2b93fd662",
+      "vendored_sha256": "447cac333c73cf164d18a1fb05e6e7b81fd371f9fd6cd41a5a870ae2b93fd662"
+    },
+    {
+      "path": "build.rs",
+      "upstream_sha256": "c8fca0c241891dd4915dbfbcaaa8eae2200afb817022875beebe954098c75f15",
+      "vendored_sha256": "84bc0c1b2feaaab349054eb7438138b443ae951172620e3913b3fae9a50fe180"
+    },
+    {
+      "path": "src/bin/preinstall-toolchains.rs",
+      "upstream_sha256": "3b1a54b9d723f05d22b7b0370b19de3117279895cdbd1f16ed15032a716cdee1",
+      "vendored_sha256": "72afb6e5732bbe3d949b9c3edb55724d2cfde88a41aa5b86f9b70e0ae42cdb5c"
+    },
+    {
+      "path": "src/cargo.rs",
+      "upstream_sha256": "026719929b8b77ddf2fb56a7dcf1f19240986e920cfb74d486256bb9527466ca",
+      "vendored_sha256": "b23553d65c5475aa17407e46ff6ee7fda5d1dd65da7282782fe4e9858d67520e"
+    },
+    {
+      "path": "src/clippy_utils/mod.rs",
+      "upstream_sha256": "4c9742d148636e7bd705301f17fe64e2f9ea10f02a089c269be1097d97fd34c7",
+      "vendored_sha256": "f935325006327e4fdfb4fdde0007e0bd9e9a245285197744e525c973bcb7e22b"
+    },
+    {
+      "path": "src/clippy_utils/repository.rs",
+      "upstream_sha256": "cc1b30d100da9430117710e229d7ec181e01a5727d89ddd0443fb6a1b3835376",
+      "vendored_sha256": "96354fa09c04430f791e43efbc177a679f5a72baf9d10853c4d24833eb410ae2"
+    },
+    {
+      "path": "src/clippy_utils/revs_no_preinstall.rs",
+      "upstream_sha256": "5b13abb3970368afd36a399fe990ffa58f0a02b454e16e4b413d57e9f28419bc",
+      "vendored_sha256": "f9ab7c773c1325a2e1a498f2a698d687487cc6a61f19b8ec7b14a61e2623872a"
+    },
+    {
+      "path": "src/command.rs",
+      "upstream_sha256": "6d6cd0478f670a8e9d7a8d55562077c2f1e021d86012c4e68f8c43efdff5c1da",
+      "vendored_sha256": "cebc1004d37f3a18e65afdf545f784dc2c54c3bfce882b2705bee4e7f032712d"
+    },
+    {
+      "path": "src/config.rs",
+      "upstream_sha256": "bccf788cb7675eb70f6d337e6de38d83490ab5f4003191ef29640adaea28dd15",
+      "vendored_sha256": "e9791f28043f3af0aaf0eb106112f640dba89d6935c0402830da1c9c546d51a2"
+    },
+    {
+      "path": "src/env.rs",
+      "upstream_sha256": "a2ba08e7d00dc714b597ff5bf9671bece7806129a6670bad0ea190614646f8e5",
+      "vendored_sha256": "cb1cb76413ba87cd2650ffb84dc16f783c4c4dfb68ab664e635ddb0e685fa81f"
+    },
+    {
+      "path": "src/examples.rs",
+      "upstream_sha256": "9836f56506c5fc1ae99810e7e35ee1e78f5aa618da0e606575be325d721ae4e1",
+      "vendored_sha256": "8ad0539d87d9584c07a5fbc2498b08ccd34e37707fcf9c5271135cbee40d95f2"
+    },
+    {
+      "path": "src/filename.rs",
+      "upstream_sha256": "2972a2f3dfa673427a3d59f2f11f53060c10664eb8a1f71d0aca79371e3c1e4d",
+      "vendored_sha256": "404d7463e8ff7a83b291dd613a45b208698d74dbeefa49aed1aa59d2dbc2839f"
+    },
+    {
+      "path": "src/git.rs",
+      "upstream_sha256": "23b12ea634cc552f751c140020dd06d9b58228f8ac1828d0dbe37ccb477e6dc6",
+      "vendored_sha256": "5524c94e9b7008080183ca951864048f01dc4c1da8d00fdd19081cc069b8257d"
+    },
+    {
+      "path": "src/home.rs",
+      "upstream_sha256": "5481f1364122607ba23de786c0bcf09bad042da47d0ff202aa5db65f367d46c3",
+      "vendored_sha256": "5481f1364122607ba23de786c0bcf09bad042da47d0ff202aa5db65f367d46c3"
+    },
+    {
+      "path": "src/lib.rs",
+      "upstream_sha256": "19bb24bb1a3a9b8e9906dab39726e46b2f2a2c300465375ff56ffc47540460c8",
+      "vendored_sha256": "a498f545f692c909a9144bf621a63e56d6bb41c9f49211a998448b0109c631d7"
+    },
+    {
+      "path": "src/match_def_path.rs",
+      "upstream_sha256": "befc7c15ea0b6bf94e395827cfcf473d3fed4ccb9cf73d5bcd25898b0f1b238d",
+      "vendored_sha256": "26484e09ac73dde19aa049a4f332a79066280228a499977286a2b2f8960eaaf7"
+    },
+    {
+      "path": "src/packaging.rs",
+      "upstream_sha256": "490ce1e7d7eebe2ffa9afaef5bf9daaeed4a52ea6ba7f1c8004d7a986ac5214a",
+      "vendored_sha256": "023056c1d55f0b091c280ffd0aee8da45a5f463402df04670adc78475c8e2284"
+    },
+    {
+      "path": "src/paths.rs",
+      "upstream_sha256": "681ef77b6bf2f362310b22f7e81297c1a2f3f716b931365455c138e3c9099646",
+      "vendored_sha256": "681ef77b6bf2f362310b22f7e81297c1a2f3f716b931365455c138e3c9099646"
+    },
+    {
+      "path": "src/rustup.rs",
+      "upstream_sha256": "c257167c7b0752ec07296bc9f62210625562324eca0eec0324a3713b5de31974",
+      "vendored_sha256": "1973d7761abee81adc083ec3fb24896c2097a9ade97956dddfa79667b346111d"
+    },
+    {
+      "path": "src/sed.rs",
+      "upstream_sha256": "b0da8b40b5fd17311935a57dfacaea6307c22f393d821e11d6fbde57aca55f73",
+      "vendored_sha256": "24e9c658b1e889ca79cb085df687de6bbcca83e592ffa30f3ff8d3e3b7ed9b18"
+    },
+    {
+      "path": "src/testing.rs",
+      "upstream_sha256": "7b0379ae2ffd3ef702760681a8039cc35fdeae0dae8342f420c35c9b28dfd186",
+      "vendored_sha256": "046c6a3dc6a375ff6da9537d4fca89a2d39a75f27384cd87b566aee57663b996"
+    },
+    {
+      "path": "template.tar",
+      "upstream_sha256": "11c12e8cc7f8e879e50e0b2d4636f3ce643b03a69cf74bc1afd6bd9f417b0710",
+      "vendored_sha256": "11c12e8cc7f8e879e50e0b2d4636f3ce643b03a69cf74bc1afd6bd9f417b0710"
+    }
+  ],
+  "source_revision": {
+    "git": {
+      "sha1": "3d7a35af4fb617bd945df7501de8518fdff6e768"
+    },
+    "path_in_vcs": "internal"
+  },
+  "formatting": {
+    "command": "just fmt",
+    "toolchain": "nightly-2025-09-18",
+    "policy": "Repository imports_granularity=Item and original per-file formatter; no independent vendor formatter exemption.",
+    "changed_rust_paths": [
+      "build.rs",
+      "src/config.rs",
+      "src/rustup.rs",
+      "src/testing.rs",
+      "src/lib.rs",
+      "src/sed.rs",
+      "src/command.rs",
+      "src/env.rs",
+      "src/filename.rs",
+      "src/packaging.rs",
+      "src/git.rs",
+      "src/examples.rs",
+      "src/cargo.rs",
+      "src/match_def_path.rs",
+      "src/bin/preinstall-toolchains.rs",
+      "src/clippy_utils/repository.rs",
+      "src/clippy_utils/revs_no_preinstall.rs",
+      "src/clippy_utils/mod.rs"
+    ],
+    "verification": "For every vendored Rust source, applying the exact original formatter command to tested and final bytes produces identical canonical bytes. This explicitly normalizes import decomposition/ordering; it is not a claim that raw lexical tokens are identical before import normalization."
+  }
+}

@@ -85,6 +85,7 @@ pub struct AgentdConfig {
     authbus_checkpoint_file: Option<PathBuf>,
     cognitive_ranker: Option<std::sync::Arc<crate::PinnedCognitiveRanker>>,
     production_operations: Option<crate::AgentdProductionOperationRuntimeConfig>,
+    authbus_maintenance: Option<crate::AgentdAuthBusMaintenanceConfig>,
     production_writer_host: Option<std::sync::Arc<crate::AgentdProductionWriterHost>>,
     cognitive_retrieval_mode: CognitiveRetrievalMode,
     cognitive_retrieval_context: Option<std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
@@ -210,6 +211,7 @@ impl AgentdConfig {
             authbus_checkpoint_file: None,
             cognitive_ranker: None,
             production_operations: None,
+            authbus_maintenance: None,
             production_writer_host: None,
             cognitive_retrieval_mode: CognitiveRetrievalMode::Compatibility,
             cognitive_retrieval_context: None,
@@ -344,6 +346,28 @@ impl AgentdConfig {
         &mut self,
     ) -> Option<crate::AgentdProductionOperationRuntimeConfig> {
         self.production_operations.take()
+    }
+
+    /// Attach an explicitly configured, identity-bound AuthBus maintenance
+    /// service. No process default supplies a time source or enrolls its issuer.
+    pub fn with_authbus_maintenance(
+        mut self,
+        maintenance: crate::AgentdAuthBusMaintenanceConfig,
+    ) -> Result<Self, AgentdError> {
+        maintenance.require_identity(&self.identity)?;
+        if self.authbus_maintenance.is_some() {
+            return Err(AgentdError::Invalid(
+                "AuthBus maintenance runtime already configured".to_string(),
+            ));
+        }
+        self.authbus_maintenance = Some(maintenance);
+        Ok(self)
+    }
+
+    pub(crate) fn take_authbus_maintenance(
+        &mut self,
+    ) -> Option<crate::AgentdAuthBusMaintenanceConfig> {
+        self.authbus_maintenance.take()
     }
 
     /// Attach an externally verified production cognitive writer to normal

@@ -11,6 +11,18 @@ from tempfile import TemporaryDirectory
 import run_bazel_with_buildbuddy
 
 
+def expected_api_transport(host: str, key: str) -> str:
+    if os.name == "posix":
+        helper = Path(__file__).resolve().with_name("buildbuddy_api_credentials.py")
+        return f"--credential_helper={host}={helper}"
+    if os.name == "nt":
+        helper = (
+            Path(__file__).resolve().with_name("buildbuddy_windows_credentials.cmd")
+        )
+        return f"--credential_helper={host}={helper}"
+    return f"--remote_header=x-buildbuddy-api-key={key}"
+
+
 class RunBazelWithBuildBuddyTest(unittest.TestCase):
     def test_raw_target_patterns_still_reject_embedded_and_trailing_line_breaks(
         self,
@@ -81,6 +93,56 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
             ["build", "--", "//codex-rs/cli:codex"],
         )
 
+    def test_posix_ci_runner_preserves_ci_config_targets_and_authenticated_cache(
+        self,
+    ) -> None:
+        with TemporaryDirectory() as temp_dir:
+            env = self.github_env(temp_dir, repository="example/codex")
+            env["CODEX_BAZEL_CI_RUNNER_EXECUTION"] = "true"
+            for runner, config in (("Linux", "ci-linux"), ("macOS", "ci-macos")):
+                with self.subTest(runner=runner):
+                    env["RUNNER_OS"] = runner
+                    args = [
+                        "test",
+                        f"--config={config}",
+                        "--",
+                        "//...",
+                        "-//example:skip",
+                    ]
+                    platform_args = (
+                        ["--extra_execution_platforms=//:rbe"]
+                        if runner == "Linux"
+                        else []
+                    )
+                    self.assertEqual(
+                        run_bazel_with_buildbuddy.bazel_args_with_remote_config(
+                            args, env
+                        ),
+                        [
+                            "test",
+                            "--config=buildbuddy-generic",
+                            expected_api_transport("remote.buildbuddy.io", "token"),
+                            f"--config={config}",
+                            *platform_args,
+                            *args[2:],
+                        ],
+                    )
+                    if runner == "Linux":
+                        explicit = "--extra_execution_platforms=//:rbe"
+                        configured = (
+                            run_bazel_with_buildbuddy.bazel_args_with_remote_config(
+                                [*args[:2], explicit, *args[2:]], env
+                            )
+                        )
+                        self.assertEqual(configured.count(explicit), 1)
+            env["RUNNER_OS"] = "Windows"
+            self.assertEqual(
+                run_bazel_with_buildbuddy.remote_config(
+                    ["test", "--config=ci-windows-cross"], env
+                ),
+                "buildbuddy-generic-rbe",
+            )
+
     def test_program_arguments_after_separator_do_not_select_or_lose_rbe(self) -> None:
         args = ["run", "//codex-rs/cli:codex", "--", "--config=remote"]
 
@@ -107,7 +169,7 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                 [
                     "build",
                     "--config=buildbuddy-openai-rbe",
-                    "--remote_header=x-buildbuddy-api-key=token",
+                    expected_api_transport("openai.buildbuddy.io", "token"),
                     "--config=ci-linux",
                     "--",
                     "//codex-rs/cli:codex",
@@ -125,7 +187,7 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
             [
                 "build",
                 "--config=buildbuddy-generic-rbe",
-                "--remote_header=x-buildbuddy-api-key=fork-token",
+                expected_api_transport("remote.buildbuddy.io", "fork-token"),
                 "--config=ci-windows-cross",
                 "//codex-rs/cli:codex",
             ],
@@ -150,7 +212,7 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                     [
                         command,
                         "--config=buildbuddy-generic-rbe",
-                        "--remote_header=x-buildbuddy-api-key=fork-token",
+                        expected_api_transport("remote.buildbuddy.io", "fork-token"),
                         "--config=ci-windows-cross",
                         "--output=label",
                         expression,

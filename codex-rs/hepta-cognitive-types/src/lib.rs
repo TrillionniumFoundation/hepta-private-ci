@@ -5,12 +5,17 @@
 
 #![forbid(unsafe_code)]
 
+pub mod consumer;
 pub mod consumer_adapters;
 pub mod contract;
 pub mod hnmf;
 pub mod hnmf_learning;
 pub mod lane_c;
+pub mod memory_cell;
+pub mod registry;
+pub mod strict;
 pub mod wire;
+pub mod write_receipt;
 
 use std::collections::BTreeSet;
 use std::error::Error as StdError;
@@ -251,3 +256,19 @@ mod tests;
 #[cfg(test)]
 #[path = "contract_tests.rs"]
 mod contract_tests;
+
+#[cfg(test)]
+#[path = "hardening_tests.rs"]
+mod hardening_tests;
+
+#[cfg(test)]
+#[path = "consumer_tests.rs"]
+mod consumer_tests;
+
+#[cfg(test)]
+#[path = "contract_compatibility_tests.rs"]
+mod contract_compatibility_tests;
+
+#[cfg(test)]
+#[path = "consumer_profile_binding_tests.rs"]
+mod consumer_profile_binding_tests;

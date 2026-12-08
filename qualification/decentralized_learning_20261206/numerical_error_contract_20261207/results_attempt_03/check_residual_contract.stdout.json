@@ -1,0 +1,434 @@
+{
+  "arithmetic": "exact Fraction reference and explicit IEEE binary32 round-to-nearest ties-to-even emulator",
+  "enumeration": {
+    "additional_states": 7,
+    "certified_step_cases": 1848,
+    "failures": 0,
+    "full_case_record_sha256": "24ae0da1075b9c6c8dfee8d3f8194962fc76279d7f4ca3344b6f9ba55df0f9aa",
+    "incomplete_residual_only_bound_violations": 492,
+    "nonzero_mass_defect_cases": 1375,
+    "rate_fixtures": 8,
+    "simplex_grid_states": 70,
+    "time_steps": 3
+  },
+  "first_incomplete_contract_counterexample": {
+    "case": [
+      0,
+      0,
+      76
+    ],
+    "eta_verified": "1/268435456",
+    "half_l1_error": "1/268435456",
+    "mass_defect": "-1/134217728",
+    "minimum_observed_pivot": "1",
+    "observed_bits_le": [
+      "0000003f",
+      "00008032",
+      "00000032",
+      "ffffff3e",
+      "00000000"
+    ],
+    "observed_solve_bits_le": [
+      "0000003f",
+      "00000000",
+      "00000000"
+    ],
+    "q_0": "0",
+    "q_1": "0",
+    "q_p_l1": "1/134217728",
+    "residual_only_eta": "0",
+    "rho_l1": "0",
+    "slack": "0"
+  },
+  "fits": 0,
+  "fixtures": {
+    "additional_states": [
+      [
+        "-1/4",
+        "1/2",
+        "1/4",
+        "1/2",
+        "0"
+      ],
+      [
+        "2",
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "-1/2",
+        "-1/4",
+        "-1/4",
+        "0",
+        "0"
+      ],
+      [
+        "16",
+        "-16",
+        "1/1048576",
+        "1/2",
+        "1/4"
+      ],
+      [
+        "4194305/4194304",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "1/2",
+        "1/4",
+        "0",
+        "1/8",
+        "1048577/8388608"
+      ],
+      [
+        "1/2",
+        "0",
+        "0",
+        "1/33554432",
+        "16777215/33554432"
+      ]
+    ],
+    "rates": [
+      [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      [
+        [
+          "1",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "1"
+        ]
+      ],
+      [
+        [
+          "3/2",
+          "7/4",
+          "0"
+        ],
+        [
+          "1/4",
+          "9/8",
+          "5/2"
+        ]
+      ],
+      [
+        [
+          "1/4096",
+          "1024",
+          "0"
+        ],
+        [
+          "32",
+          "1/256",
+          "1/16"
+        ]
+      ],
+      [
+        [
+          "1024",
+          "1/4096",
+          "0"
+        ],
+        [
+          "1/512",
+          "256",
+          "2048"
+        ]
+      ],
+      [
+        [
+          "0",
+          "3/4",
+          "0"
+        ],
+        [
+          "2",
+          "0",
+          "1/8"
+        ]
+      ],
+      [
+        [
+          "1/2",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1/4",
+          "0"
+        ]
+      ],
+      [
+        [
+          "15/4",
+          "17/8",
+          "0"
+        ],
+        [
+          "7/8",
+          "19/16",
+          "21/32"
+        ]
+      ]
+    ],
+    "reset": [
+      "1/4",
+      "1/2",
+      "1/4"
+    ],
+    "simplex_grid": "all nonnegative 5-vectors of denominator 4 and exact sum 1",
+    "time_steps": [
+      "1/64",
+      "1/4",
+      "13421773/536870912"
+    ]
+  },
+  "maximum_observed_half_l1_error": {
+    "case": [
+      7,
+      2,
+      73
+    ],
+    "eta_verified": "153025191945/144115188075855872",
+    "half_l1_error": "50380530900629962082998830305103/52064496628980509226275270950500958208",
+    "mass_defect": "29/33554432",
+    "minimum_observed_pivot": "4259733/4194304",
+    "observed_bits_le": [
+      "efaf6141",
+      "fc3955c1",
+      "72a915bf",
+      "0000803e",
+      "c1949c3e"
+    ],
+    "observed_solve_bits_le": [
+      "efaf5f41",
+      "fc3959c1",
+      "72a935bf"
+    ],
+    "q_0": "0",
+    "q_1": "-7101621/4503599627370496",
+    "q_p_l1": "0",
+    "residual_only_eta": "152911566009/144115188075855872",
+    "rho_l1": "152911566009/72057594037927936",
+    "slack": "10528861046787984173001909528292162292421/111807655152086766474139276312970225160011382784"
+  },
+  "maximum_verified_eta": {
+    "case": [
+      4,
+      1,
+      68
+    ],
+    "eta_verified": "649514329/281474976710656",
+    "half_l1_error": "112284327/281474976710656",
+    "mass_defect": "-112284327/140737488355328",
+    "minimum_observed_pivot": "327473/262144",
+    "observed_bits_le": [
+      "af884e3e",
+      "51574c3f",
+      "59f1cb33",
+      "00000000",
+      "af88ce38"
+    ],
+    "observed_solve_bits_le": [
+      "af884e3e",
+      "51574c3f",
+      "59f1cb33"
+    ],
+    "q_0": "0",
+    "q_1": "0",
+    "q_p_l1": "0",
+    "residual_only_eta": "649514329/281474976710656",
+    "rho_l1": "649514329/140737488355328",
+    "slack": "268615001/140737488355328"
+  },
+  "message_inequalities": {
+    "cases": 729,
+    "exactly_tight_cases": 258
+  },
+  "native_hcsn_forward_calls": 0,
+  "negative_controls": {
+    "missing_mass_term": {
+      "actual_message_error": "7/8388608",
+      "coefficient": [
+        "7",
+        "7",
+        "7"
+      ],
+      "corrected_bound": "7/8388608",
+      "counterexample_verified": true,
+      "invalid_zero_mass_bound": "0",
+      "x": [
+        "8388609/8388608",
+        "0",
+        "0"
+      ],
+      "y": [
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    "missing_reset_rounding": {
+      "counterexample_verified": true,
+      "invalid_claim": "An exact active solve alone certifies the complete rounded step",
+      "receipt": {
+        "eta_verified": "1/268435456",
+        "half_l1_error": "1/268435456",
+        "mass_defect": "-1/134217728",
+        "observed_bits_le": [
+          "0000003f",
+          "00008032",
+          "00000032",
+          "ffffff3e",
+          "00000000"
+        ],
+        "observed_solve_bits_le": [
+          "0000003f",
+          "00000000",
+          "00000000"
+        ],
+        "q_0": "0",
+        "q_1": "0",
+        "q_p_l1": "1/134217728",
+        "residual_only_eta": "0",
+        "rho_l1": "0",
+        "slack": "0"
+      },
+      "state": [
+        "1/2",
+        "0",
+        "0",
+        "1/33554432",
+        "16777215/33554432"
+      ]
+    },
+    "missing_shift_or_event_terms": {
+      "age_shift": {
+        "fault_injected": true,
+        "receipt": {
+          "eta_verified": "1/2097152",
+          "half_l1_error": "1/2097152",
+          "mass_defect": "1/1048576",
+          "observed_bits_le": [
+            "0000403f",
+            "2000803e",
+            "00000000"
+          ],
+          "observed_solve_bits_le": [
+            "0000003f"
+          ],
+          "q_0": "1/1048576",
+          "q_1": "0",
+          "q_p_l1": "0",
+          "residual_only_eta": "0",
+          "rho_l1": "0",
+          "slack": "0"
+        }
+      },
+      "escape_event": {
+        "fault_injected": true,
+        "receipt": {
+          "eta_verified": "1/2097152",
+          "half_l1_error": "1/2097152",
+          "mass_defect": "1/1048576",
+          "observed_bits_le": [
+            "0000403f",
+            "0000803e",
+            "00008035"
+          ],
+          "observed_solve_bits_le": [
+            "0000003f"
+          ],
+          "q_0": "0",
+          "q_1": "1/1048576",
+          "q_p_l1": "0",
+          "residual_only_eta": "0",
+          "rho_l1": "0",
+          "slack": "0"
+        }
+      }
+    },
+    "unbound_reference_rates": {
+      "counterexample_verified": true,
+      "intended_reference_rate": "1",
+      "intended_reference_receipt": {
+        "eta_verified": "1/4",
+        "half_l1_error": "1/5",
+        "mass_defect": "0",
+        "observed_bits_le": [
+          "0000803f",
+          "00000000",
+          "00000000"
+        ],
+        "observed_solve_bits_le": [
+          "0000803f"
+        ],
+        "q_0": "0",
+        "q_1": "-1/4",
+        "q_p_l1": "0",
+        "residual_only_eta": "1/8",
+        "rho_l1": "1/4",
+        "slack": "1/20"
+      },
+      "observed_rate": "0",
+      "wrong_reference_receipt": {
+        "eta_verified": "0",
+        "half_l1_error": "0",
+        "mass_defect": "0",
+        "observed_bits_le": [
+          "0000803f",
+          "00000000",
+          "00000000"
+        ],
+        "observed_solve_bits_le": [
+          "0000803f"
+        ],
+        "q_0": "0",
+        "q_1": "0",
+        "q_p_l1": "0",
+        "residual_only_eta": "0",
+        "rho_l1": "0",
+        "slack": "0"
+      }
+    }
+  },
+  "network_forward_calls": 0,
+  "new_task_samples": 0,
+  "pinned_dt_exact": "13421773/536870912",
+  "reference": "real transition using declared exact rational rate fixtures; not continuous Bernoulli rates",
+  "rounding_checks": {
+    "exact_edge_checks": 7,
+    "native_pack_fixture_checks": 524
+  },
+  "schema": "hepta.hcsn.exact-rational-error-contract-checks.v1",
+  "table_sha256": "536c3e2b41e06e343e5eb0afd28a5dda042bee7aa08afc9686e230d076fb1c79",
+  "uncertified": [
+    "native compiler/library equivalence",
+    "Bernoulli/expm1/tanh evaluation",
+    "full raw-input drive error nu",
+    "task utility",
+    "long-run contraction"
+  ],
+  "universal_proof_by_enumeration_claimed": false,
+  "verified": true
+}

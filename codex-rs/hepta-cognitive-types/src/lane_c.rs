@@ -945,3 +945,10 @@ const fn context_delivery_disposition_code(value: ContextDeliveryDispositionV1) 
 #[cfg(test)]
 #[path = "lane_c_tests.rs"]
 mod tests;
+
+#[path = "lane_c_compaction.rs"]
+mod compaction;
+
+pub use compaction::CompactCheckpointV2;
+pub use compaction::CompactionProofV2;
+pub use compaction::CompactionProofWitnessV1;

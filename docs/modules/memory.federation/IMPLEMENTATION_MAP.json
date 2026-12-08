@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "8914a46dfc5984532f03dd2d559bf547ca4f1e69",
-    "tree": "1bd6444d2d980a9fdf06358dbee973b34722f0e1"
+    "commit": "9bb20649f5081a92ea28d9d05aec42b2a05bc8e5",
+    "tree": "d745120131307967f36843595231408a80736a38"
   },
   "laneId": "LANE-C-MEMORY",
   "module": "memory.federation",
@@ -11,10 +11,12 @@
   "deputy": "security-authority",
   "technicalGuide": "docs/modules/memory.federation/TECHNICAL.md",
   "declaredRoots": [
-    "codex-rs/hepta-memory-federation"
+    "codex-rs/hepta-memory-federation",
+    "codex-rs/hepta-memory-federation-wire"
   ],
   "resolvedRoots": [
-    "codex-rs/hepta-memory-federation"
+    "codex-rs/hepta-memory-federation",
+    "codex-rs/hepta-memory-federation-wire"
   ],
   "sourceRootPresent": true,
   "productionImplementation": false,
@@ -29,7 +31,11 @@
       "authority": "none",
       "tests": [
         "codex-rs/hepta-memory-federation/src/v2_tests.rs",
-        "codex-rs/hepta-memory/src/cognitive_runtime_tests.rs"
+        "codex-rs/hepta-memory/src/cognitive_runtime_tests.rs",
+        "codex-rs/hepta-memory/src/cognitive_runtime_nonce_tests.rs",
+        "codex-rs/hepta-memory/src/cognitive_runtime_control_tests.rs",
+        "codex-rs/hepta-memory/src/cognitive_runtime_diagnostics_tests.rs",
+        "codex-rs/ext/hepta-memory/src/cognitive/federation_control_tests.rs"
       ],
       "sourcePathExists": true,
       "designOperation": "execute_once",
@@ -37,7 +43,11 @@
       "delegatedCallees": [
         "codex-rs/hepta-memory/src/cognitive_runtime.rs",
         "codex-rs/hepta-agentd/src/runtime.rs",
-        "codex-rs/ext/hepta-memory/src/cognitive/federation.rs"
+        "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+        "codex-rs/hepta-memory/src/cognitive_runtime_nonce.rs",
+        "codex-rs/hepta-memory/src/cognitive_runtime_control.rs",
+        "codex-rs/hepta-memory/src/cognitive_runtime_diagnostics.rs",
+        "codex-rs/ext/hepta-memory/src/cognitive/federation_control.rs"
       ]
     },
     {
@@ -47,17 +57,178 @@
       "state": "source_hardened_candidate_pending_execution",
       "authority": "none",
       "tests": [
-        "codex-rs/hepta-memory-federation/src/v2_tests.rs"
+        "codex-rs/hepta-memory-federation/src/v2_tests.rs",
+        "codex-rs/hepta-memory/src/cognitive_runtime_control_tests.rs::product_control_interrupts_pending_transport_and_retains_one_receipt",
+        "codex-rs/hepta-memory/src/cognitive_runtime_control_tests.rs::dropped_product_read_retains_interruption_without_remote_terminal_claim",
+        "codex-rs/hepta-memory/src/cognitive_runtime_control_tests.rs::cancellation_stops_pending_batch_before_queued_owner_starts",
+        "codex-rs/hepta-memory/src/cognitive_runtime_control_tests.rs::controlled_final_batch_rejects_cancellation_even_for_an_empty_attachment",
+        "codex-rs/ext/hepta-memory/src/cognitive/federation_control_tests.rs::prepared_diagnostics_tamper_and_cancellation_fence_final_use"
       ],
       "sourcePathExists": true,
       "designOperation": "observe_cancellation",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [
+        "codex-rs/hepta-memory/src/cognitive_runtime_control.rs",
+        "codex-rs/hepta-memory/src/cognitive_runtime.rs",
+        "codex-rs/ext/hepta-memory/src/cognitive/federation_control.rs",
+        "codex-rs/ext/hepta-memory/src/cognitive/federation.rs"
+      ]
+    },
+    {
+      "operation": "wire_encode_authenticated_frame",
+      "nativeSymbol": "encode_registered_frame_v1",
+      "sourcePath": "codex-rs/hepta-memory-federation-wire/src/codec.rs",
+      "state": "source_implemented_not_product_composed",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-memory-federation-wire/src/tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "wire_encode_authenticated_frame",
+      "mappingClass": "owner_native",
+      "delegatedCallees": []
+    },
+    {
+      "operation": "wire_admit_authenticated_frame",
+      "nativeSymbol": "admit",
+      "sourcePath": "codex-rs/hepta-memory-federation-wire/src/host.rs",
+      "state": "source_implemented_not_product_composed",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-memory-federation-wire/src/host_tests.rs",
+        "codex-rs/hepta-memory-federation-wire/src/host_atomicity_tests.rs",
+        "codex-rs/hepta-memory-federation-wire/src/host_terminal_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "wire_admit_authenticated_frame",
+      "mappingClass": "owner_native",
+      "delegatedCallees": []
+    },
+    {
+      "operation": "wire_begin_durable_query",
+      "nativeSymbol": "begin_query",
+      "sourcePath": "codex-rs/hepta-memory-federation-wire/src/client/lifecycle.rs",
+      "state": "source_implemented_not_product_composed",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-memory-federation-wire/src/client_tests/duplex.rs",
+        "codex-rs/hepta-memory-federation-wire/src/client_tests/recovery.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "wire_begin_durable_query",
+      "mappingClass": "owner_native",
+      "delegatedCallees": []
+    },
+    {
+      "operation": "wire_cancel_durable_query",
+      "nativeSymbol": "cancel_query",
+      "sourcePath": "codex-rs/hepta-memory-federation-wire/src/client/lifecycle.rs",
+      "state": "source_implemented_not_product_composed",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-memory-federation-wire/src/client_tests/duplex.rs",
+        "codex-rs/hepta-memory-federation-wire/src/client_tests/validation.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "wire_cancel_durable_query",
+      "mappingClass": "owner_native",
+      "delegatedCallees": []
+    },
+    {
+      "operation": "wire_correlate_authenticated_reply",
+      "nativeSymbol": "admit",
+      "sourcePath": "codex-rs/hepta-memory-federation-wire/src/client/admission.rs",
+      "state": "source_implemented_not_product_composed",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-memory-federation-wire/src/client_tests/frontier.rs",
+        "codex-rs/hepta-memory-federation-wire/src/client_tests/validation.rs",
+        "codex-rs/hepta-memory-federation-wire/src/client_tests/recovery.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "wire_correlate_authenticated_reply",
+      "mappingClass": "owner_native",
+      "delegatedCallees": []
+    },
+    {
+      "operation": "wire_restore_coherent_client_snapshot",
+      "nativeSymbol": "restore_client_snapshot",
+      "sourcePath": "codex-rs/hepta-memory-federation-wire/src/client/snapshot.rs",
+      "state": "source_implemented_not_product_composed",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-memory-federation-wire/src/client/snapshot_validation_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "wire_restore_coherent_client_snapshot",
+      "mappingClass": "owner_native",
+      "delegatedCallees": []
+    },
+    {
+      "operation": "wire_restore_durable_attempts",
+      "nativeSymbol": "restore",
+      "sourcePath": "codex-rs/hepta-memory-federation-wire/src/recovery_client.rs",
+      "state": "source_implemented_not_product_composed",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-memory-federation-wire/src/recovery_validation_tests.rs",
+        "codex-rs/hepta-memory-federation-wire/src/recovery_index_tests.rs",
+        "codex-rs/hepta-memory-federation-wire/src/file_store_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "wire_restore_durable_attempts",
+      "mappingClass": "owner_native",
+      "delegatedCallees": []
+    },
+    {
+      "operation": "wire_open_durable_store",
+      "nativeSymbol": "open",
+      "sourcePath": "codex-rs/hepta-memory-federation-wire/src/file_store.rs",
+      "state": "source_implemented_not_product_composed",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-memory-federation-wire/src/file_store_tests.rs::real_process_restart_preserves_host_replay_and_cancellation_fences"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "wire_open_durable_store",
+      "mappingClass": "owner_native",
+      "delegatedCallees": []
+    },
+    {
+      "operation": "wire_admit_canonical_product_query",
+      "nativeSymbol": "admit",
+      "sourcePath": "codex-rs/hepta-memory-federation-wire/src/product/bridge.rs",
+      "state": "source_implemented_not_product_composed",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-memory-federation-wire/src/product_tests/mod.rs",
+        "codex-rs/hepta-memory-federation-wire/src/product_tests/atomicity.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "wire_admit_canonical_product_query",
+      "mappingClass": "owner_native",
+      "delegatedCallees": []
+    },
+    {
+      "operation": "wire_send_single_product_attempt",
+      "nativeSymbol": "send_once",
+      "sourcePath": "codex-rs/hepta-memory-federation-wire/src/product/transport.rs",
+      "state": "source_implemented_not_product_composed",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-memory-federation-wire/src/product_tests/adapter.rs",
+        "codex-rs/hepta-memory-federation-wire/src/product/transport_contention_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "wire_send_single_product_attempt",
       "mappingClass": "owner_native",
       "delegatedCallees": []
     }
   ],
   "repositoryControlledGaps": [
     "Run exact-current-head focused/package/product-composition/all-target/strict-lint checks and deterministic merge-candidate checks; fix any defect before changing productExecutionProved.",
-    "Product turn cancellation is currently enforced by host future-drop propagation; add explicit product cancellation attribution/receipt wiring if canonical cancellation observability is required."
+    "Qualify the restored request-owned cancellation receipts, interrupted final owner batches, OS-entropy nonces and bounded diagnostic bindings on the exact hosted and synthetic-merge candidate; local package receipts do not establish cross-host acceptance.",
+    "The standalone wire workspace supplies authenticated protocol, recovery and a canonical V2 adapter; selecting a real transport and wiring Agentd serving remain separate explicit integration work."
   ],
   "externalEvidenceGates": [
     "independent semantic and security review",
@@ -76,15 +247,16 @@
     "implementedOperationMappingComplete": true
   },
   "sourceRoot": [
-    "codex-rs/hepta-memory-federation"
+    "codex-rs/hepta-memory-federation",
+    "codex-rs/hepta-memory-federation-wire"
   ],
   "headAttestation": {
-    "candidateBranch": "fix/memory-federation-v2-closure-20260920",
-    "baseCommit": "a74246c4d7657d4c6b09fc50c41f1d715ace5e0e",
-    "candidateHead": "395244ed716934c0e63a4a01dbe708a8c989276e",
-    "candidateTree": "64951a030a3642179408aa1b821fe60a07002ebe",
-    "headMeaning": "current_main_merged canonical_v2 integrity ordered_prefix partial_empty live_authority interruptible_transport concurrent_product_fanout typed_failure_coverage peer_omission_visibility batch_final_use post_batch_expiry_recheck physical_http_final_use_guard current_verifier_and_generated_indexes",
-    "status": "pending_exact_current_head_and_merge_candidate_execution",
+    "candidateBranch": "integration/rust-consolidation-20261205-batch71-owner-closure",
+    "baseCommit": "9a601397ea9bf5618d0ab913c5948c834c33a1a9",
+    "candidateHead": "9bb20649f5081a92ea28d9d05aec42b2a05bc8e5",
+    "candidateTree": "d745120131307967f36843595231408a80736a38",
+    "headMeaning": "combined_current_source_adaptation_of_audited_historical_full_closure",
+    "status": "native_scoped_receipts_retained_pending_combined_hosted_and_synthetic_merge_qualification",
     "scope": [
       "remote_response_field_binding",
       "cross_query_response_replay_protection",
@@ -116,7 +288,11 @@
       "bounded_concurrent_peer_fanout_one_global_horizon",
       "peer_truncation_and_owner_candidate_omission_visibility",
       "typed_failure_coverage_bound_to_result_and_attachment",
-      "dispatch_contract_aligned_final_use_revocation_semantics"
+      "dispatch_contract_aligned_final_use_revocation_semantics",
+      "os_entropy_attempt_nonce_fail_closed",
+      "request_owned_bounded_canonical_interruption_evidence",
+      "cancelled_final_batch_stops_pending_and_queued_owner_groups",
+      "bounded_diagnostic_ledger_source_binding_v3"
     ],
     "productCallsites": [
       "codex-rs/hepta-agentd/src/runtime.rs",
@@ -140,9 +316,17 @@
       "docs/modules/MODULE_DOCS.json",
       "qualification/module-execution-dossiers/DETAILS.json",
       "qualification/module-execution-dossiers/IMPLEMENTATION_PROFILES.json",
-      "codex-rs/core/tests/suite/model_provider_policy_http_ephemeral.rs"
+      "codex-rs/core/tests/suite/model_provider_policy_http_ephemeral.rs",
+      "codex-rs/hepta-memory/src/cognitive_runtime_nonce.rs",
+      "codex-rs/hepta-memory/src/cognitive_runtime_control.rs",
+      "codex-rs/hepta-memory/src/cognitive_runtime_diagnostics.rs",
+      "codex-rs/ext/hepta-memory/src/cognitive/federation_control.rs",
+      "codex-rs/hepta-memory/src/cognitive_runtime_nonce_tests.rs",
+      "codex-rs/hepta-memory/src/cognitive_runtime_control_tests.rs",
+      "codex-rs/hepta-memory/src/cognitive_runtime_diagnostics_tests.rs",
+      "codex-rs/ext/hepta-memory/src/cognitive/federation_control_tests.rs"
     ],
-    "note": "sourceBase uses candidate_or_exact_observation_v1 and is bound to the frozen current-main merge candidate. The candidate includes current main, exact-scope same-snapshot owner data frontier, ordered prefix-sensitive response integrity, Partial+[] preservation, live pre/post-I/O authority, interruptible single-attempt transport, concurrent bounded product peer fan-out under one global horizon, deterministic aggregation, explicit peer truncation and owner-candidate omission, typed discovery/deadline-authority/integrity/transport failure coverage bound into result/attachment evidence, V2-only product attachment, batch final-use revalidation, a fresh post-batch wall-clock check that rejects capability expiry crossing or clock regression before provider transport entry, and dispatch-contract-aligned revocation semantics. Product cancellation safety currently relies on the host dropping the contributor future through its turn cancellation token; explicit canonical cancellation receipt attribution remains a repository-controlled observability gap. productExecutionProved, independent acceptance, activation and release remain false until executable and external gates pass.",
+    "note": "Current source navigation includes OS-entropy nonces, explicit request cancellation, bounded canonical nonterminal deny-all interruption receipts, controlled final owner batches and bounded digest-only peer diagnostics committed to the prepared source binding. The diagnostic commitment covers the retained 64 entries and omitted count, not the identities or reasons of omitted entries. Already queued SQLite reads may complete after local cancellation; no remote acknowledgement or retry authority is inferred. Source identities identify an isolated adaptation, not a passing hosted or synthetic-merge run. productExecutionProved, independentAcceptance, activation and release remain false.",
     "metadataOnlyPaths": [
       "docs/modules/memory.federation/IMPLEMENTATION_MAP.json",
       "qualification/memory-federation/FINAL_V2_VERIFICATION.md"
@@ -150,13 +334,30 @@
   },
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "8914a46dfc5984532f03dd2d559bf547ca4f1e69",
-    "tree": "1bd6444d2d980a9fdf06358dbee973b34722f0e1"
+    "commit": "9bb20649f5081a92ea28d9d05aec42b2a05bc8e5",
+    "tree": "d745120131307967f36843595231408a80736a38"
   },
   "observedSourcePaths": [
+    ".github/workflows/memory-federation-v2-final-verify.yml",
+    "MODULE.bazel.lock",
     "codex-rs/Cargo.lock",
     "codex-rs/Cargo.toml",
-    "codex-rs/hepta-memory-federation"
+    "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+    "codex-rs/ext/hepta-memory/src/cognitive/federation_control.rs",
+    "codex-rs/ext/hepta-memory/src/cognitive/federation_control_tests.rs",
+    "codex-rs/hepta-memory-federation",
+    "codex-rs/hepta-memory-federation-wire",
+    "codex-rs/hepta-memory/Cargo.toml",
+    "codex-rs/hepta-memory/src/cognitive_runtime.rs",
+    "codex-rs/hepta-memory/src/cognitive_runtime_control.rs",
+    "codex-rs/hepta-memory/src/cognitive_runtime_control_tests.rs",
+    "codex-rs/hepta-memory/src/cognitive_runtime_diagnostics.rs",
+    "codex-rs/hepta-memory/src/cognitive_runtime_diagnostics_tests.rs",
+    "codex-rs/hepta-memory/src/cognitive_runtime_nonce.rs",
+    "codex-rs/hepta-memory/src/cognitive_runtime_nonce_tests.rs",
+    "codex-rs/hepta-memory/src/lib.rs",
+    "docs/modules/memory.federation/TECHNICAL.md",
+    "docs/modules/memory.federation/V2_HARDENING.md"
   ],
   "productCallers": [
     {
@@ -172,36 +373,207 @@
   ],
   "sourceObjects": [
     {
+      "path": ".github/workflows/memory-federation-v2-final-verify.yml",
+      "object": "e459c8bec9914c1b92178e8c7319db4637713089"
+    },
+    {
+      "path": "MODULE.bazel.lock",
+      "object": "c9c47769c7d5794358557460feb0680c3ad1bb7e"
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "object": "7d698e53cb3fcd011cbe3a61abef9ec71fa32088"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "object": "a34ff70dd119b6875a0cdf6aba98d4b5098d07ed"
+    },
+    {
       "path": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
-      "object": "61b143142015b17924d9f2804714fb9968b2e9a6"
+      "object": "01da9996f253c7a2f54e5ffba44e7c5169150780"
+    },
+    {
+      "path": "codex-rs/ext/hepta-memory/src/cognitive/federation_control.rs",
+      "object": "27c27062c5a68b8144662bbc3bda5ebaace99bd6"
+    },
+    {
+      "path": "codex-rs/ext/hepta-memory/src/cognitive/federation_control_tests.rs",
+      "object": "71ee2c7736fc61aa639d6ec01d48f865a41aaa05"
     },
     {
       "path": "codex-rs/hepta-agentd/src/runtime.rs",
-      "object": "b3d9131f5b07c7f3d1f61c82657512985e7033ad"
+      "object": "03c44e6e8dab34632e9a85ecbbf8be2d2ed4b0d3"
     },
     {
       "path": "codex-rs/hepta-memory-federation",
-      "object": "f2fb3418d116d61deae41ade0b4e1f8e9354172d"
+      "object": "0dbad90233ad86eb46cca05bcbeb630fe8f78a9f"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire",
+      "object": "ed722c6346079a00b5b333b43759f82a23271fd2"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/client/admission.rs",
+      "object": "f4b7bc0d6b3dd3e4881b30781a9671dac5842318"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/client/lifecycle.rs",
+      "object": "d9771df2743322b69d917697e258348f76c13da6"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/client/snapshot.rs",
+      "object": "66f2c6e4a300a06fa5ae3a2e035bf3329b8fbe62"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/client/snapshot_validation_tests.rs",
+      "object": "6ab62b8bb7db9e3518d3d8cdb4cb50461d2543b3"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/client_tests/duplex.rs",
+      "object": "56c49f46b743ac1f3be70a2d2eb3a61b7d539dc2"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/client_tests/frontier.rs",
+      "object": "3a9d43d905d0df0db7d567a2154702c642953a85"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/client_tests/recovery.rs",
+      "object": "f2f7ae624231fa612f038ec57f7e8172359987d3"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/client_tests/validation.rs",
+      "object": "b2210b0366e95d10c1e93b4f852453a51d8ac7b6"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/codec.rs",
+      "object": "d84e70a6d5957749e0bdf1e602b3ff47ecf7e171"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/file_store.rs",
+      "object": "206c6947472731dc322097f7361e93386f07a7c4"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/file_store_tests.rs",
+      "object": "16812672fc064d4e2519adbd0d2a7bfbc12283e9"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/host.rs",
+      "object": "ee50a3fc72c785521840eb7c1160bb9f02173489"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/host_atomicity_tests.rs",
+      "object": "9f644d5b1491f2e4005dc36ab106d814c94e909d"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/host_terminal_tests.rs",
+      "object": "88004d4ebbe92282bb1154a6a264ff7ec7cca60f"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/host_tests.rs",
+      "object": "830261f5f5d5b31f7ece799f99db86c9e7e132d8"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/product/bridge.rs",
+      "object": "0ebb2e549cf8494f967c3ab67cbaf098b0951988"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/product/transport.rs",
+      "object": "a5949204096b6726f11933d03890154bbdbf6e5d"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/product/transport_contention_tests.rs",
+      "object": "c4b12d96d4e646f5ba5654f95496ed30bc2b3985"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/product_tests/adapter.rs",
+      "object": "7ab6acf6fb5ca62b81cb2f47deea27552b94a82a"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/product_tests/atomicity.rs",
+      "object": "f2eb295513d0de2aa3f43848978f691d1237e00b"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/product_tests/mod.rs",
+      "object": "3d61d084a8fb08d252e391f78931c08ecefd7602"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/recovery_client.rs",
+      "object": "de99c6486149467bb46285a6c76e65c18b6dbbae"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/recovery_index_tests.rs",
+      "object": "2b2bce57ab57591b1e87249fa6c4c351d74f2626"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/recovery_validation_tests.rs",
+      "object": "21e82c32772877f6fad90b005f5c25ccfd92f3dd"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation-wire/src/tests.rs",
+      "object": "f5c71098019f65524bf0a0dfb5a4011bd792112e"
     },
     {
       "path": "codex-rs/hepta-memory-federation/src/v2.rs",
-      "object": "760d972ef2adec706a2cbeada5727a1c379f2e4d"
+      "object": "69cd87406922c03a67aa51ae29ab8ac1ee2ccd5f"
     },
     {
       "path": "codex-rs/hepta-memory-federation/src/v2_tests.rs",
-      "object": "040cc8abbd8414e4df9127ffd17069c4cec12c95"
+      "object": "58a6b45bc4608a02aca28fb90f5539658b124cbf"
+    },
+    {
+      "path": "codex-rs/hepta-memory/Cargo.toml",
+      "object": "d6a0dc6c14cf6f0289486f1e0cefed2132d9b292"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_runtime.rs",
-      "object": "7ad7a60f7832b037819ae1966b25054d048c641f"
+      "object": "d8be524ea717b43a85d6fbfe67113f9fa2ba34a5"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_runtime_control.rs",
+      "object": "1693995b26e2fe36523772f11265bc4cb1946a34"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_runtime_control_tests.rs",
+      "object": "b94cf431dbd2ff701985991a304cae6ec33899e4"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_runtime_diagnostics.rs",
+      "object": "293c4d257a8d4a18b50e0d52e7e4c9ea358ad63c"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_runtime_diagnostics_tests.rs",
+      "object": "23f82dc3019572b9233f3f0d58025dbc7cde1808"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_runtime_nonce.rs",
+      "object": "f9f1a8b53f2e15077e9c038fc31e458a517525d4"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_runtime_nonce_tests.rs",
+      "object": "f3f19a0e5e765165c8b475404285b4f4e12625d3"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_runtime_tests.rs",
-      "object": "7f397fe3e35205bae51ef95c4475315559c2b0ea"
+      "object": "e9d95645fbb93a262e7ec2e9dcd54889b43d6b4b"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/lib.rs",
+      "object": "5b9795e8fd311ecf6ddbe479786af378a4a2448c"
     },
     {
       "path": "docs/modules/memory.federation/TECHNICAL.md",
-      "object": "cfe666c5e0d3fbc76b86382b6c3c738bd065a335"
+      "object": "f9934333c8f65dd33b24a5aa43550d34435e871a"
+    },
+    {
+      "path": "docs/modules/memory.federation/V2_HARDENING.md",
+      "object": "6f2db7e6623035b5e163a30c1f09e3ceec58a05c"
     }
-  ]
+  ],
+  "adaptedSource": {
+    "branch": "fix/memory-federation-full-closure-20260927",
+    "commit": "50d1c4cb36e86a39bc1dd9e956cf5eff66b45911",
+    "mergeBase": "a126987b84737dbc2ee2592442a314117bddb4a2",
+    "adaptationBase": "709575fd27df00ba5af7d736e301e5f0882204a1",
+    "historicalGeneratorsExecuted": false
+  }
 }

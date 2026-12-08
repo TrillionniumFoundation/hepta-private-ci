@@ -17,6 +17,7 @@ use codex_hepta_types::StableId;
 pub mod canonical;
 mod graph;
 pub mod local_shadow;
+pub mod resource_portfolio;
 pub mod verified;
 
 pub use graph::GraphBoundPromptPortfolioReceipt;

@@ -207,83 +207,7 @@ impl<'claim, T: MatrixOutboundTransport + ?Sized, A: MatrixOutboundAuthorizer + 
                 persistence
                     .map_err(|_| EnteredFaultClass::ProofPersistenceUnknown)?
                     .map_err(|_| EnteredFaultClass::ProofPersistenceUnknown)?;
-                self.preflight(grant, stats)
-                    .map_err(EnteredFaultClass::from_live_error)?;
-                let permit = MatrixSendPermit::new(
-                    Arc::clone(&entered.proof),
-                    binding,
-                    self.expected_identity,
-                    self.record,
-                );
-                self.preflight(grant, stats)
-                    .map_err(EnteredFaultClass::from_live_error)?;
-
-                // Keep permit validation and transport-future construction
-                // inside the first live-gated poll. The public transport trait
-                // has no overridable authorized method, and even synchronous
-                // constructor work cannot happen before this preflight.
-                let mut permit = Some(permit);
-                let mut send: Option<MatrixSendFuture<'_>> = None;
-                let mut first_poll = true;
-                let mut transport_started = None;
-                let gated = poll_fn(|context| {
-                    if let Err(error) = self.preflight(grant, stats) {
-                        return Poll::Ready(Err(EnteredFaultClass::from_live_error(error)));
-                    }
-                    if send.is_none() {
-                        let Some(permit) = permit.take() else {
-                            return Poll::Ready(Err(EnteredFaultClass::InternalInvariant));
-                        };
-                        let future = match self.transport.send_authorized(self.record, permit) {
-                            Ok(future) => future,
-                            Err(error) => {
-                                return Poll::Ready(Err(EnteredFaultClass::from_permit_error(
-                                    error,
-                                )));
-                            }
-                        };
-                        send = Some(future);
-                        transport_started = Some(std::time::Instant::now());
-                        // Identity/permit validation and future construction are
-                        // synchronous and may consume the remaining live window.
-                        if let Err(error) = self.preflight(grant, stats) {
-                            return Poll::Ready(Err(EnteredFaultClass::from_live_error(error)));
-                        }
-                    }
-                    if first_poll {
-                        let now_ms = match self.clock.now_ms() {
-                            Ok(now_ms) => now_ms,
-                            Err(_) => {
-                                return Poll::Ready(Err(EnteredFaultClass::ClockUnavailable));
-                            }
-                        };
-                        let wait_ms = now_ms.saturating_sub(self.claim.claimed_at_ms());
-                        stats.claim_to_first_poll_samples =
-                            stats.claim_to_first_poll_samples.saturating_add(1);
-                        stats.claim_to_first_poll_ms =
-                            stats.claim_to_first_poll_ms.saturating_add(wait_ms);
-                        stats.claim_to_first_poll_max_ms =
-                            stats.claim_to_first_poll_max_ms.max(wait_ms);
-                        stats.claim_to_first_poll_latency.observe_ms(wait_ms);
-                        first_poll = false;
-                    }
-                    let Some(send) = send.as_mut() else {
-                        return Poll::Ready(Err(EnteredFaultClass::InternalInvariant));
-                    };
-                    stats.transport_polls = stats.transport_polls.saturating_add(1);
-                    send.as_mut().poll(context).map(Ok)
-                });
-                let result = tokio::select! {
-                    biased;
-                    _ = self.cancel.cancelled() => Err(EnteredFaultClass::Canceled),
-                    result = tokio::time::timeout_at(self.deadline, gated) => {
-                        result.unwrap_or(Err(EnteredFaultClass::DeadlineExpired))
-                    }
-                };
-                if let Some(started) = transport_started {
-                    stats.transport_latency.observe_duration(started.elapsed());
-                }
-                result
+                self.send_proven(&entered, binding, grant, stats).await
             }
             .await;
         entered.result = match observed {
@@ -294,6 +218,113 @@ impl<'claim, T: MatrixOutboundTransport + ?Sized, A: MatrixOutboundAuthorizer + 
             }
         };
         entered
+    }
+
+    // Proof persistence and the final local entry reservation are separate
+    // durable boundaries. Keep this continuation private: it accepts only the
+    // typed entered value, and every failure still denotes uncertain entry.
+    async fn send_proven(
+        &self,
+        entered: &EnteredSend<'claim>,
+        binding: &FinalUseBinding,
+        grant: LiveGrant,
+        stats: &mut OutboxDispatchStats,
+    ) -> Result<Result<MatrixEventId, MatrixTransportError>, EnteredFaultClass> {
+        let scope_started = std::time::Instant::now();
+        let scope_entry = tokio::select! {
+            biased;
+            _ = self.cancel.cancelled() => Err(EnteredFaultClass::Canceled),
+            result = tokio::time::timeout_at(
+                self.deadline,
+                self.store.guard_outbox_transport_entry(
+                    entered.claim,
+                    self.clock.now_ms().map_err(EnteredFaultClass::from_live_error)?,
+                ),
+            ) => result.map_err(|_| EnteredFaultClass::DeadlineExpired)
+                .and_then(|result| result.map_err(|_| EnteredFaultClass::StoreUnavailable)),
+        };
+        stats
+            .sqlite_latency
+            .observe_duration(scope_started.elapsed());
+        let mut scope_entry = Some(scope_entry?);
+        self.preflight(grant, stats)
+            .map_err(EnteredFaultClass::from_live_error)?;
+        let permit = MatrixSendPermit::new(
+            Arc::clone(&entered.proof),
+            binding,
+            self.expected_identity,
+            self.record,
+        );
+        self.preflight(grant, stats)
+            .map_err(EnteredFaultClass::from_live_error)?;
+
+        // Keep permit validation and transport-future construction
+        // inside the first live-gated poll. The public transport trait
+        // has no overridable authorized method, and even synchronous
+        // constructor work cannot happen before this preflight.
+        let mut permit = Some(permit);
+        let mut send: Option<MatrixSendFuture<'_>> = None;
+        let mut first_poll = true;
+        let mut transport_started = None;
+        let gated = poll_fn(|context| {
+            if let Err(error) = self.preflight(grant, stats) {
+                return Poll::Ready(Err(EnteredFaultClass::from_live_error(error)));
+            }
+            if send.is_none() {
+                let Some(permit) = permit.take() else {
+                    return Poll::Ready(Err(EnteredFaultClass::InternalInvariant));
+                };
+                let future = match self.transport.send_authorized(self.record, permit) {
+                    Ok(future) => future,
+                    Err(error) => {
+                        return Poll::Ready(Err(EnteredFaultClass::from_permit_error(error)));
+                    }
+                };
+                send = Some(future);
+                transport_started = Some(std::time::Instant::now());
+                // Identity/permit validation and future construction are
+                // synchronous and may consume the remaining live window.
+                if let Err(error) = self.preflight(grant, stats) {
+                    return Poll::Ready(Err(EnteredFaultClass::from_live_error(error)));
+                }
+            }
+            if first_poll {
+                let now_ms = match self.clock.now_ms() {
+                    Ok(now_ms) => now_ms,
+                    Err(_) => {
+                        return Poll::Ready(Err(EnteredFaultClass::ClockUnavailable));
+                    }
+                };
+                let wait_ms = now_ms.saturating_sub(self.claim.claimed_at_ms());
+                stats.claim_to_first_poll_samples =
+                    stats.claim_to_first_poll_samples.saturating_add(1);
+                stats.claim_to_first_poll_ms = stats.claim_to_first_poll_ms.saturating_add(wait_ms);
+                stats.claim_to_first_poll_max_ms = stats.claim_to_first_poll_max_ms.max(wait_ms);
+                stats.claim_to_first_poll_latency.observe_ms(wait_ms);
+                first_poll = false;
+            }
+            let Some(send) = send.as_mut() else {
+                return Poll::Ready(Err(EnteredFaultClass::InternalInvariant));
+            };
+            stats.transport_polls = stats.transport_polls.saturating_add(1);
+            let result = send.as_mut().poll(context).map(Ok);
+            // No same-pool writes or asynchronous network wait while
+            // holding the writer reservation. Later quarantine cannot
+            // reinterpret this entered attempt as never dispatched.
+            drop(scope_entry.take());
+            result
+        });
+        let result = tokio::select! {
+            biased;
+            _ = self.cancel.cancelled() => Err(EnteredFaultClass::Canceled),
+            result = tokio::time::timeout_at(self.deadline, gated) => {
+                result.unwrap_or(Err(EnteredFaultClass::DeadlineExpired))
+            }
+        };
+        if let Some(started) = transport_started {
+            stats.transport_latency.observe_duration(started.elapsed());
+        }
+        result
     }
 
     fn preflight(
@@ -423,3 +454,7 @@ mod tests {
         assert_eq!(stats.entered_invariant_faults, 1);
     }
 }
+
+#[cfg(all(test, unix))]
+#[path = "gate_entry_tests.rs"]
+mod entry_tests;

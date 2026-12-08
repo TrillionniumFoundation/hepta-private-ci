@@ -47,3 +47,108 @@ async fn compiled_migrations_match_schema_oracle_and_weakened_trigger_is_rejecte
     );
     pool.close().await;
 }
+
+async fn assert_original_schema_selection(pool: &SqlitePool) {
+    let batched = read_required_schema_objects(pool)
+        .await
+        .expect("bounded schema batch");
+    assert_eq!(
+        batched.len(),
+        REQUIRED_SCHEMA_OBJECTS.len(),
+        "one lookup slot per required schema object"
+    );
+    for ((name, _), row) in REQUIRED_SCHEMA_OBJECTS.iter().zip(batched) {
+        // This is the original production statement, including its unordered
+        // first-row selection when a table and trigger share a name.
+        let original = sqlx::query("SELECT type, sql FROM sqlite_schema WHERE name = ?")
+            .bind(name)
+            .fetch_optional(pool)
+            .await
+            .expect("original per-object lookup")
+            .map(|row| {
+                (
+                    row.try_get::<String, _>("type").expect("original type"),
+                    row.try_get::<Option<String>, _>("sql")
+                        .expect("original SQL"),
+                )
+            });
+        let actual = row
+            .try_get::<Option<i64>, _>("schema_rowid")
+            .expect("selected schema row identity")
+            .map(|_| {
+                (
+                    row.try_get::<String, _>("type").expect("batched type"),
+                    row.try_get::<Option<String>, _>("sql")
+                        .expect("batched SQL"),
+                )
+            });
+        assert_eq!(actual, original, "required schema object {name}");
+    }
+}
+
+#[tokio::test]
+async fn batched_schema_lookup_preserves_extra_same_name_missing_and_wrong_class() {
+    let temp = tempfile::tempdir().expect("schema selection directory");
+    let home = AbsolutePathBuf::try_from(temp.path().canonicalize().expect("fixture path"))
+        .expect("absolute fixture path");
+    let pool = SqliteConfig::new_for_testing(home)
+        .open_durable_evidence_pool(&temp.path().join("schema-selection.sqlite"))
+        .await
+        .expect("reference SQLite");
+    MIGRATOR.run(&pool).await.expect("compiled migration chain");
+    let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13").expect("owner");
+    sqlx::query(
+        "INSERT INTO cognitive_meta (singleton, schema_version, owner_agent_id) VALUES (1, ?, ?)",
+    )
+    .bind(i64::from(COGNITIVE_SCHEMA_VERSION))
+    .bind(owner.as_str())
+    .execute(&pool)
+    .await
+    .expect("owner metadata");
+    assert_original_schema_selection(&pool).await;
+    verify_store(&pool, &owner)
+        .await
+        .expect("original schema oracle");
+
+    sqlx::raw_sql(
+        "CREATE TRIGGER cognitive_meta AFTER INSERT ON memory_heads BEGIN SELECT 1; END;
+         CREATE INDEX schema_batch_extra_index ON memory_heads(revision);",
+    )
+    .execute(&pool)
+    .await
+    .expect("legal extra objects including a same-name trigger");
+    let same_name: i64 =
+        sqlx::query_scalar("SELECT COUNT(*) FROM sqlite_schema WHERE name = 'cognitive_meta'")
+            .fetch_one(&pool)
+            .await
+            .expect("actual duplicate name");
+    assert_eq!(same_name, 2);
+    assert_original_schema_selection(&pool).await;
+    verify_store(&pool, &owner)
+        .await
+        .expect("preserve original required-only oracle with extra objects");
+
+    sqlx::query("DROP INDEX kg_projection_generation_semantics_digest_lookup")
+        .execute(&pool)
+        .await
+        .expect("remove required index");
+    assert_original_schema_selection(&pool).await;
+    assert!(matches!(
+        verify_store(&pool, &owner).await,
+        Err(CognitiveStoreError::Corrupt(message))
+            if message == "required cognitive schema object `kg_projection_generation_semantics_digest_lookup` is missing"
+    ));
+    sqlx::query(
+        "CREATE VIEW kg_projection_generation_semantics_digest_lookup AS SELECT 1 AS value",
+    )
+    .execute(&pool)
+    .await
+    .expect("same required name with the wrong class");
+    assert_original_schema_selection(&pool).await;
+    assert!(matches!(
+        verify_store(&pool, &owner).await,
+        Err(CognitiveStoreError::Corrupt(message))
+            if message == "required cognitive schema object `kg_projection_generation_semantics_digest_lookup` has the wrong definition class"
+    ));
+    pool.close().await;
+}

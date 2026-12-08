@@ -1,0 +1,89 @@
+{
+  "schema": "rank_compiler_audit_supervisor_receipts_v1",
+  "metadata_preflight_failure": {
+    "host": "rog",
+    "job_id": "1a2406d0e51-e37d-8c46",
+    "plan_sha256": "4a0df018161f7689ec070b6d220102ddea48f55e7e10b85aa446ce814b38cc3e",
+    "terminal": {
+      "at_unix_ms": 1796377219688,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 1,
+      "job_id": "1a2406d0e51-e37d-8c46",
+      "launch_nonce": "cdd75b074ab88af77c77ee0974780444",
+      "log_bytes": {
+        "stderr": {
+          "seen": 419,
+          "stored": 419
+        },
+        "stdout": {
+          "seen": 0,
+          "stored": 0
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stderr": "Traceback (most recent call last):\n  File \"/home/qian-qi/wsp-public-20261204/rrr_independent_audit_v1/audit_rank_compiler.py\", line 97, in <module>\n    assert seal['fit_report'] == plan['inputs']['fit'] and seal['test_arrays_read_before_seal'] == fit['test_arrays_read'] == 0\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "successful_corrected_audit": {
+    "host": "rog",
+    "job_id": "1a2406e948d-e37d-8c65",
+    "plan_sha256": "6ce40a778f15758e2b38efb1b06a25a60b8d8e1167b723dd283572ea5efdcfe1",
+    "terminal": {
+      "at_unix_ms": 1796377322687,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2406e948d-e37d-8c65",
+      "launch_nonce": "19f56549b1b952bc47121e9228829fc9",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 5288,
+          "stored": 5288
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "stdout": "{\"phase\": \"deployed\", \"plan_sha256\": \"6ce40a778f15758e2b38efb1b06a25a60b8d8e1167b723dd283572ea5efdcfe1\"}\n{\"phase\": \"independent_audit\", \"representations\": 1, \"wall_seconds\": 0.22616218397160992}\n{\"phase\": \"independent_audit\", \"representations\": 2, \"wall_seconds\": 0.3260794169618748}\n{\"phase\": \"independent_audit\", \"representations\": 3, \"wall_seconds\": 0.4256230609607883}\n{\"phase\": \"independent_audit\", \"representations\": 4, \"wall_seconds\": 0.5248072950053029}\n{\"phase\": \"independent_audit\", \"representations\": 5, \"wall_seconds\": 0.6244534909492359}\n{\"phase\": \"independent_audit\", \"representations\": 6, \"wall_seconds\": 0.7240600239601918}\n{\"phase\": \"independent_audit\", \"representations\": 7, \"wall_seconds\": 0.822851384000387}\n{\"phase\": \"independent_audit\", \"representations\": 8, \"wall_seconds\": 0.9213211829774082}\n{\"phase\": \"independent_audit\", \"representations\": 9, \"wall_seconds\": 0.980637960950844}\n{\"phase\": \"independent_audit\", \"representations\": 10, \"wall_seconds\": 1.0314245889894664}\n{\"phase\": \"independent_audit\", \"representations\": 11, \"wall_seconds\": 1.0918018579832278}\n{\"phase\": \"independent_audit\", \"representations\": 12, \"wall_seconds\": 1.15352965897182}\n{\"phase\": \"independent_audit\", \"representations\": 13, \"wall_seconds\": 1.2542653999989852}\n{\"phase\": \"independent_audit\", \"representations\": 14, \"wall_seconds\": 1.3538234119769186}\n{\"phase\": \"independent_audit\", \"representations\": 15, \"wall_seconds\": 1.4526662579737604}\n{\"phase\": \"independent_audit\", \"representations\": 16, \"wall_seconds\": 1.5505871819914319}\n{\"phase\": \"independent_audit\", \"representations\": 17, \"wall_seconds\": 1.6496000560000539}\n{\"phase\": \"independent_audit\", \"representations\": 18, \"wall_seconds\": 1.7486684029572643}\n{\"phase\": \"independent_audit\", \"representations\": 19, \"wall_seconds\": 1.8459939159802161}\n{\"phase\": \"independent_audit\", \"representations\": 20, \"wall_seconds\": 1.9436179859912954}\n{\"phase\": \"independent_audit\", \"representations\": 21, \"wall_seconds\": 1.9997614279855043}\n{\"phase\": \"independent_audit\", \"representations\": 22, \"wall_seconds\": 2.049826286965981}\n{\"phase\": \"independent_audit\", \"representations\": 23, \"wall_seconds\": 2.1107506879488938}\n{\"phase\": \"independent_audit\", \"representations\": 24, \"wall_seconds\": 2.172715962980874}\n{\"phase\": \"independent_audit\", \"representations\": 25, \"wall_seconds\": 2.272509423957672}\n{\"phase\": \"independent_audit\", \"representations\": 26, \"wall_seconds\": 2.383640029001981}\n{\"phase\": \"independent_audit\", \"representations\": 27, \"wall_seconds\": 2.481987148988992}\n{\"phase\": \"independent_audit\", \"representations\": 28, \"wall_seconds\": 2.5797720800037496}\n{\"phase\": \"independent_audit\", \"representations\": 29, \"wall_seconds\": 2.6777765099541284}\n{\"phase\": \"independent_audit\", \"representations\": 30, \"wall_seconds\": 2.776247280999087}\n{\"phase\": \"independent_audit\", \"representations\": 31, \"wall_seconds\": 2.873837238003034}\n{\"phase\": \"independent_audit\", \"representations\": 32, \"wall_seconds\": 2.972001536982134}\n{\"phase\": \"independent_audit\", \"representations\": 33, \"wall_seconds\": 3.02815482695587}\n{\"phase\": \"independent_audit\", \"representations\": 34, \"wall_seconds\": 3.078178148949519}\n{\"phase\": \"independent_audit\", \"representations\": 35, \"wall_seconds\": 3.1378849360044114}\n{\"phase\": \"independent_audit\", \"representations\": 36, \"wall_seconds\": 3.197665680956561}\n{\"status\": \"succeeded\", \"audit\": {\"path\": \"/home/qian-qi/wsp-public-20261204/rrr_independent_audit_v2/INDEPENDENT_AUDIT.json\", \"bytes\": 277992, \"sha256\": \"ea03c70b1bbd9d236f58cc739e5bf89af7d835e723902e172e0cb8b9c82b0d06\"}, \"wall_seconds\": 3.210522190958727, \"maxima\": {\"original_transposed_parameter_binding\": 0.0, \"original_W_binding\": 0.0, \"original_b_binding\": 0.0, \"selected_ridge_W_binding\": 4.558714516988971e-13, \"selected_ridge_b_binding\": 1.52101416112191e-14, \"independent_full_normal_equation\": 2.5673907444456745e-16, \"right_gram_eigen_residual\": 9.71445146547012e-17, \"serialized_full_normal_equation\": 2.589942149633373e-15, \"serialized_full_bias_centering\": 7.310833261840413e-16, \"full_squared_error_half_mean\": 3.608224830031759e-16, \"full_penalty\": 1.734723475976807e-17, \"full_objective\": 3.608224830031759e-16, \"singular_spectrum_square\": 1.5334955527634975e-15, \"metric_class_f1\": 0.0, \"metric_accuracy\": 0.0, \"metric_macro_f1\": 0.0, \"metric_nll\": 4.412183242541846e-16, \"metric_brier\": 3.3306690738754696e-16, \"serialized_test_score_replay\": 6.217248937900877e-15, \"factorized_actual_W_binding\": 0.0, \"candidate_bias_centering\": 1.0547118733938987e-15, \"rank_tail_relative\": 2.9092264212567354e-16, \"candidate_squared_error_half_mean\": 8.326672684688674e-16, \"candidate_penalty\": 2.7755575615628914e-17, \"candidate_objective\": 8.326672684688674e-16, \"completed_square\": 2.0539125955565396e-15, \"reported_objective_excess\": 8.604228440844963e-16, \"reported_weighted_square\": 1.970645868709653e-15, \"reported_spectral_gap\": 2.1094237467877974e-15, \"metric_optimal_spectral_gap\": 1.887379141862766e-15, \"independent_eigen_objective\": 3.885780586188048e-16, \"reported_delta_norm\": 2.220446049250313e-16, \"weight_svd_frobenius_optimality\": 8.880997199477954e-16, \"metric_objective_noninferiority\": 8.326672684688674e-17, \"summary_accuracy\": 0.0, \"summary_macro_f1\": 0.0, \"summary_nll\": 3.616365717066399e-16, \"summary_brier\": 2.220446049250313e-16}}\n"
+  }
+}

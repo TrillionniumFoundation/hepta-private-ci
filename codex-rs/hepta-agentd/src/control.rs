@@ -12,6 +12,7 @@ use tokio::io::AsyncWriteExt;
 use tokio::io::BufReader;
 use tokio::sync::Semaphore;
 use tokio::time::timeout;
+use tokio::time::timeout_at;
 use tokio_util::sync::CancellationToken;
 
 use crate::AGENTD_CONTROL_OVERLOAD_FRAME;
@@ -82,7 +83,7 @@ impl AgentdControlServer {
             let state = Arc::clone(&self.state);
             tokio::spawn(async move {
                 let _permit = permit;
-                let _ = timeout(IO_TIMEOUT, serve_connection(stream, state)).await;
+                let _ = serve_connection(stream, state).await;
             });
         }
     }
@@ -102,16 +103,25 @@ impl Drop for AgentdControlServer {
 }
 
 async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result<(), AgentdError> {
+    // Legacy methods keep their original total connection deadline. Only the
+    // versioned packet operation separates provider work from bounded framing.
+    let connection_deadline = tokio::time::Instant::now() + IO_TIMEOUT;
     let (reader, mut writer) = tokio::io::split(stream);
     let mut reader = BufReader::new(reader).take(MAX_CONTROL_FRAME_BYTES + 1);
     let mut frame = Vec::new();
-    let count = reader.read_until(b'\n', &mut frame).await?;
+    let count = timeout_at(connection_deadline, reader.read_until(b'\n', &mut frame))
+        .await
+        .map_err(|_| AgentdError::Protocol("agentd control frame read timed out".to_string()))??;
     if count == 0 || count as u64 > MAX_CONTROL_FRAME_BYTES || !frame.ends_with(b"\n") {
         return Err(AgentdError::Protocol(
             "agentd control request must be one bounded newline JSON frame".to_string(),
         ));
     }
     let request: AgentdRequest = serde_json::from_slice(&frame)?;
+    let packet_budget = request
+        .method
+        .pon_packet_control_timeout_ms()
+        .map(Duration::from_millis);
     let response = if request.schema_version != AGENTD_CONTROL_SCHEMA_VERSION {
         error_response(
             &state,
@@ -121,18 +131,48 @@ async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result
             "unsupported agentd control schema",
         )
     } else {
-        match state
-            .response(request.request_id, request.spawn_generation, request.method)
-            .await
+        let operation_deadline = packet_budget
+            .map(|budget| tokio::time::Instant::now() + budget)
+            .unwrap_or(connection_deadline);
+        let provider_deadline = packet_budget.map(|budget| std::time::Instant::now() + budget);
+        match timeout_at(operation_deadline, async {
+            if provider_deadline.is_some() {
+                state
+                    .response_with_effect_deadline(
+                        request.request_id,
+                        request.spawn_generation,
+                        request.method,
+                        provider_deadline,
+                    )
+                    .await
+            } else {
+                state
+                    .response(request.request_id, request.spawn_generation, request.method)
+                    .await
+            }
+        })
+        .await
         {
-            Ok(response) => response,
-            Err(error) => error_response(
+            Ok(Ok(response)) => response,
+            Ok(Err(error)) => error_response(
                 &state,
                 request.request_id,
                 request.spawn_generation,
                 "request_rejected",
                 &error.to_string(),
             ),
+            Err(_) if packet_budget.is_some() => error_response(
+                &state,
+                request.request_id,
+                request.spawn_generation,
+                "effect_outcome_unknown",
+                "packet operation deadline elapsed; outcome is unknown; reconcile the exact original intent and command using durable owner evidence",
+            ),
+            Err(_) => {
+                return Err(AgentdError::Protocol(
+                    "agentd control operation timed out".to_string(),
+                ));
+            }
         }
     };
     let mut bytes = serde_json::to_vec(&response)?;
@@ -142,8 +182,17 @@ async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result
             "agentd control response exceeded frame bound".to_string(),
         ));
     }
-    writer.write_all(&bytes).await?;
-    writer.shutdown().await?;
+    let write_deadline = if packet_budget.is_some() {
+        tokio::time::Instant::now() + IO_TIMEOUT
+    } else {
+        connection_deadline
+    };
+    timeout_at(write_deadline, async {
+        writer.write_all(&bytes).await?;
+        writer.shutdown().await
+    })
+    .await
+    .map_err(|_| AgentdError::Protocol("agentd control frame write timed out".to_string()))??;
     Ok(())
 }
 
@@ -192,7 +241,7 @@ async fn prepare_socket(socket_path: &Path) -> Result<(), AgentdError> {
             ));
         }
     }
-    match UnixStream::connect(socket_path).await {
+    let probe_kind = match UnixStream::connect(socket_path).await {
         Ok(_) => {
             return Err(AgentdError::Io(std::io::Error::new(
                 ErrorKind::AddrInUse,
@@ -202,8 +251,14 @@ async fn prepare_socket(socket_path: &Path) -> Result<(), AgentdError> {
                 ),
             )));
         }
-        Err(error) if error.kind() == ErrorKind::NotFound => return Ok(()),
-        Err(error) if error.kind() == ErrorKind::ConnectionRefused => {}
+        Err(error)
+            if matches!(
+                error.kind(),
+                ErrorKind::NotFound | ErrorKind::ConnectionRefused
+            ) =>
+        {
+            error.kind()
+        }
         Err(error) => {
             return Err(io_context(
                 /* operation */ "probe existing agentd control socket",
@@ -211,6 +266,30 @@ async fn prepare_socket(socket_path: &Path) -> Result<(), AgentdError> {
                 /* source */ error,
             ));
         }
+    };
+    // A failed connect can follow a dangling symlink or AF_UNIX reparse
+    // point. Recheck the entry itself before treating NotFound as absence.
+    match tokio::fs::symlink_metadata(socket_path).await {
+        Ok(_) => {}
+        Err(error) if error.kind() == ErrorKind::NotFound => return Ok(()),
+        Err(error) => {
+            return Err(io_context(
+                "inspect agentd control socket after probe",
+                socket_path,
+                error,
+            ));
+        }
+    }
+    // The Windows fallback only checks existence, so it cannot establish
+    // that an entry surviving a NotFound probe can be safely replaced.
+    if cfg!(windows) && probe_kind == ErrorKind::NotFound {
+        return Err(AgentdError::Io(std::io::Error::new(
+            ErrorKind::AlreadyExists,
+            format!(
+                "agentd control socket entry could not be verified as stale: {}",
+                socket_path.display()
+            ),
+        )));
     }
     if codex_uds::is_stale_socket_path(socket_path)
         .await
@@ -230,6 +309,10 @@ async fn prepare_socket(socket_path: &Path) -> Result<(), AgentdError> {
         )))
     }
 }
+
+#[cfg(test)]
+#[path = "control_socket_entry_tests.rs"]
+mod socket_entry_tests;
 
 #[cfg(unix)]
 async fn set_owner_only(path: &Path) -> Result<(), AgentdError> {

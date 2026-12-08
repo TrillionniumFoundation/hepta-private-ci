@@ -1,0 +1,31 @@
+{
+  "build_steps": [
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "generate-lockfile",
+        "--offline"
+      ],
+      "exit_code": 101,
+      "stage": "lock",
+      "stderr_sha256": "6a7a8128f57618d4483335d33ae2b8b741652a83b4cd7a76814346840daca9e2",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.07284196699038148
+    }
+  ],
+  "cargo_version": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)\n",
+  "error": "RuntimeError: offline lock failed with exit 101",
+  "generated_manifests_omit_dev_only_dependencies": true,
+  "isolated_build": true,
+  "online_runtime_or_guard_changed": false,
+  "original_rust_sources_modified": false,
+  "passed": false,
+  "plan_sha256": "950790a25f5ac4df94c6a16de0231feaba7f4dde2f95bb0f973e4daef2c829c9",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "rustc_verbose": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "schema": "hepta.ndu-native-path-execution.v1",
+  "source_manifest_sha256": "369bb184f8747638e8b27f6cbfbc73c9ad2fc378d3df7372d0bfe4af9949b137",
+  "total_wall_seconds": 0.20355536602437496
+}

@@ -12,7 +12,8 @@ doctest = true
 
 [features]
 default = []
-# Offline/shadow harness API; never enabled by a product dependency.
+# Offline/shadow harness API and deterministic durability fault points; never
+# enabled by a product dependency.
 qualification = []
 # Explicit build opt-in for externally authorized mutation; default daemons
 # remain lifecycle-only and keep signed mutation admission fail-closed.
@@ -26,6 +27,16 @@ test = false
 [[bin]]
 name = "hepta-supervisor-intent-recovery"
 path = "src/bin/hepta-supervisor-intent-recovery.rs"
+test = false
+
+[[bin]]
+name = "hepta-supervisor-authority-bundle"
+path = "src/bin/hepta-supervisor-authority-bundle.rs"
+test = false
+
+[[bin]]
+name = "hepta-supervisor-recovery-diagnose"
+path = "src/bin/hepta-supervisor-recovery-diagnose.rs"
 test = false
 
 [[bin]]
@@ -51,6 +62,11 @@ name = "hepta-final-use-revocation-signer"
 path = "src/bin/hepta-final-use-revocation-signer.rs"
 test = false
 required-features = ["production-authority"]
+
+[[bin]]
+name = "test_paired_process_fixture"
+path = "src/bin/test_paired_process_fixture.rs"
+test = false
 
 [lints]
 workspace = true
@@ -94,6 +110,9 @@ codex-utils-cargo-bin = { workspace = true }
 jsonschema = { version = "=0.33.0", default-features = false }
 pretty_assertions = { workspace = true }
 tempfile = { workspace = true }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { workspace = true, features = ["fs"] }
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.52", features = ["Win32_Foundation", "Win32_Storage_FileSystem"] }

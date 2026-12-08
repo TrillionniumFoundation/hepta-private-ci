@@ -46,6 +46,214 @@ use crate::driver::SpawnedProcess;
 const FIRST_AGENT_ID: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
 const SECOND_AGENT_ID: &str = "019153a4-3088-7e03-a56a-9b1964f75dd3";
 
+#[test]
+fn owner_local_tick_ignores_corrupt_peers_but_recovery_still_rejects_them()
+-> Result<(), SupervisorError> {
+    let fleet = TestFleet::new()?;
+    let control = FakeControl::default();
+    let now = Instant::now();
+    let (mut supervisor, recovered) =
+        Supervisor::recover(fleet.registry.clone(), control.driver(), config(), now)?;
+    assert_eq!(recovered, TickReport::default());
+    let peer = fleet
+        .registry
+        .layout()
+        .agents_root()
+        .join("019153a4-3088-7e03-a56a-000000000001");
+    std::fs::create_dir(peer)?;
+    assert!(fleet.registry.load().is_err());
+
+    supervisor.start(&fleet.first, command()?, now)?;
+    control.set_healthy(&fleet.first);
+    assert_eq!(supervisor.tick(now), TickReport::default());
+    assert!(
+        supervisor
+            .snapshot(&fleet.first)
+            .expect("first slot")
+            .healthy
+    );
+    assert_eq!(control.spawn_count(&fleet.first), 1);
+    assert!(Supervisor::recover(fleet.registry.clone(), control.driver(), config(), now).is_err());
+    Ok(())
+}
+
+#[test]
+fn admitted_manifest_workspace_and_budget_changes_are_rejected_before_spawn()
+-> Result<(), SupervisorError> {
+    let fleet = TestFleet::new()?;
+    let control = FakeControl::default();
+    let now = Instant::now();
+    let (mut supervisor, _) =
+        Supervisor::recover(fleet.registry.clone(), control.driver(), config(), now)?;
+    let original = fleet.registry.load_agent(&fleet.first)?;
+    let peer = fleet.registry.load_agent(&fleet.second)?;
+    let path = original.layout.agent_config();
+    let bytes = std::fs::read(path)?;
+    let text = String::from_utf8(bytes.clone()).expect("fixture TOML is UTF-8");
+    let root_line = text
+        .lines()
+        .find(|line| line.starts_with("root = "))
+        .expect("fixture workspace root");
+    assert_eq!(text.matches(root_line).count(), 1);
+    let peer_root = serde_json::to_string(peer.manifest.workspace.as_path())
+        .expect("fixture path is a TOML-compatible quoted string");
+    let workspace_change = text.replace(root_line, &format!("root = {peer_root}"));
+    assert_eq!(text.matches("memory_limit_mib = 4096").count(), 1);
+    let budget_change = text.replace("memory_limit_mib = 4096", "memory_limit_mib = 8192");
+    for changed in [workspace_change, budget_change] {
+        std::fs::write(path, changed)?;
+        assert!(matches!(
+            supervisor.start(&fleet.first, command()?, now),
+            Err(SupervisorError::Invalid(message))
+                if message.contains("manifest changed since supervisor recovery")
+        ));
+        assert_eq!(control.spawn_count(&fleet.first), 0);
+        assert_eq!(
+            fleet
+                .registry
+                .load_agent(&fleet.first)?
+                .lifecycle
+                .generation,
+            0
+        );
+    }
+    std::fs::write(path, bytes)?;
+    supervisor.start(&fleet.first, command()?, now)?;
+    assert_eq!(control.spawn_count(&fleet.first), 1);
+    Ok(())
+}
+
+#[test]
+fn owner_local_record_reads_latest_lifecycle_and_release_generation() -> Result<(), SupervisorError>
+{
+    let fleet = TestFleet::new()?;
+    let control = FakeControl::default();
+    let (supervisor, _) = Supervisor::recover(
+        fleet.registry.clone(),
+        control.driver(),
+        config(),
+        Instant::now(),
+    )?;
+    let initial = supervisor.record(&fleet.first)?;
+    let lifecycle = fleet.registry.compare_and_transition(
+        &fleet.first,
+        initial.lifecycle.generation,
+        AgentLifecycle::Starting,
+    )?;
+    let release_state = fleet.registry.compare_and_set_release_state(
+        &fleet.first,
+        initial.release_state.generation,
+        /*current*/ None,
+        /*previous*/ None,
+    )?;
+    let current = supervisor.record(&fleet.first)?;
+    assert_eq!(current.manifest, initial.manifest);
+    assert_eq!(current.lifecycle, lifecycle);
+    assert_eq!(current.release_state, release_state);
+    assert_ne!(current.lifecycle.generation, initial.lifecycle.generation);
+    assert_ne!(
+        current.release_state.generation,
+        initial.release_state.generation
+    );
+    Ok(())
+}
+
+#[test]
+fn owner_local_record_rejects_its_own_corrupt_or_missing_control_state()
+-> Result<(), SupervisorError> {
+    let fleet = TestFleet::new()?;
+    let control = FakeControl::default();
+    let (supervisor, _) = Supervisor::recover(
+        fleet.registry.clone(),
+        control.driver(),
+        config(),
+        Instant::now(),
+    )?;
+    let record = supervisor.record(&fleet.first)?;
+    let lifecycle = record
+        .layout
+        .run_root()
+        .join("lifecycle-00000000000000000000.json");
+    let lifecycle_bytes = std::fs::read(&lifecycle)?;
+    std::fs::write(&lifecycle, b"not-json")?;
+    assert!(supervisor.record(&fleet.first).is_err());
+    std::fs::write(&lifecycle, lifecycle_bytes)?;
+    let manifest = record.layout.agent_config();
+    let manifest_bytes = std::fs::read(manifest)?;
+    std::fs::remove_file(manifest)?;
+    assert!(supervisor.record(&fleet.first).is_err());
+    std::fs::write(manifest, manifest_bytes)?;
+    assert_eq!(supervisor.record(&fleet.first)?, record);
+    Ok(())
+}
+
+#[test]
+fn global_recovery_and_registration_reject_overlapping_workspaces() -> Result<(), SupervisorError> {
+    let fleet = TestFleet::new()?;
+    let first = fleet.registry.load_agent(&fleet.first)?;
+    let second = fleet.registry.load_agent(&fleet.second)?;
+    let third = AgentId::parse("019153a4-3088-7e03-a56a-000000000002")
+        .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+    assert!(
+        fleet
+            .registry
+            .register(AgentManifest::new(
+                third,
+                first.manifest.workspace.clone(),
+                ResourceBudget::local_default(),
+            )?)
+            .is_err()
+    );
+    let text = std::fs::read_to_string(second.layout.agent_config())?;
+    let root_line = text
+        .lines()
+        .find(|line| line.starts_with("root = "))
+        .expect("workspace root");
+    assert_eq!(text.matches(root_line).count(), 1);
+    let first_root = serde_json::to_string(first.manifest.workspace.as_path())
+        .expect("fixture path is a TOML-compatible quoted string");
+    std::fs::write(
+        second.layout.agent_config(),
+        text.replace(root_line, &format!("root = {first_root}")),
+    )?;
+    assert!(fleet.registry.load().is_err());
+    let control = FakeControl::default();
+    assert!(
+        Supervisor::recover(fleet.registry, control.driver(), config(), Instant::now()).is_err()
+    );
+    Ok(())
+}
+
+#[test]
+fn newly_registered_agents_require_new_supervisor_admission() -> Result<(), SupervisorError> {
+    let fleet = TestFleet::new()?;
+    let control = FakeControl::default();
+    let now = Instant::now();
+    let (mut supervisor, _) =
+        Supervisor::recover(fleet.registry.clone(), control.driver(), config(), now)?;
+    let original_ids = supervisor.agent_ids();
+    let third = register_agent(
+        &fleet.registry,
+        fleet.registry.layout().fleet_root(),
+        fleet._temp.path(),
+        "019153a4-3088-7e03-a56a-000000000003",
+        "workspace-c",
+    )?;
+    assert!(fleet.registry.load()?.agent(&third).is_some());
+    assert_eq!(supervisor.agent_ids(), original_ids);
+    assert!(
+        matches!(supervisor.record(&third), Err(SupervisorError::UnknownAgent(id)) if id == third)
+    );
+    assert!(
+        matches!(supervisor.start(&third, command()?, now), Err(SupervisorError::UnknownAgent(id)) if id == third)
+    );
+    assert_eq!(control.spawn_count(&third), 0);
+    let (readmitted, _) = Supervisor::recover(fleet.registry, control.driver(), config(), now)?;
+    assert!(readmitted.agent_ids().contains(&third));
+    assert_eq!(readmitted.record(&third)?.manifest.agent_id, third);
+    Ok(())
+}
+
 struct TestFleet {
     _temp: TempDir,
     registry: FleetRegistry,

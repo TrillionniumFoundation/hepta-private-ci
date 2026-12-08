@@ -6,7 +6,7 @@ on:
     branches: [main]
 
 concurrency:
-  group: blocking-ci-${{ github.event.pull_request.head.ref || github.ref_name }}
+  group: blocking-ci-${{ github.event.pull_request.head.repo.full_name || github.repository }}::${{ github.event.pull_request.head.ref || github.ref_name }}
   cancel-in-progress: true
 
 permissions:
@@ -26,6 +26,9 @@ jobs:
       native: ${{ steps.scope.outputs.native }}
       derived: ${{ steps.scope.outputs.derived }}
       full_repo: ${{ steps.scope.outputs.full_repo }}
+      pon_pair: ${{ steps.scope.outputs.pon_pair }}
+      runtime_codex: ${{ steps.scope.outputs.runtime_codex }}
+      chat_owner: ${{ steps.scope.outputs.chat_owner }}
     steps:
       - name: Checkout exact candidate
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -50,8 +53,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m unittest -v scripts.tests.test_hepta_ci_scope scripts.tests.test_hepta_ci_dependencies
-          python3 -m unittest -v scripts.test_hepta_readiness_semantics
+          python3 -m unittest -v scripts.tests.test_hepta_ci_scope scripts.tests.test_hepta_ci_dependencies scripts.tests.test_hepta_ci_scoped_disk scripts.test_hepta_ci_runner_disk scripts.tests.test_hepta_ci_disk_admission
+          python3 -m unittest -v scripts.test_hepta_readiness_semantics scripts.test_hepta_ci_cancellation
+          python3 -m unittest -v scripts.test_hepta_pon_pair_ci
+          python3 .github/scripts/test_hepta_blocking_ci_fanin.py
           args=(--head "$HEAD_SHA" --github-output "$GITHUB_OUTPUT")
           if [ "$EVENT_NAME" = "pull_request" ]; then
             args+=(--base "$BASE_SHA")
@@ -73,6 +78,13 @@ jobs:
             exit 1
           fi
 
+  runtime-codex:
+    name: runtime.codex qualification
+    needs: scope
+    if: needs.scope.outputs.runtime_codex == 'true'
+    uses: ./.github/workflows/runtime-codex-required.yml
+    secrets: inherit
+
   hepta-contract-gate:
     name: Hepta contract gate
     needs: scope
@@ -82,12 +94,24 @@ jobs:
       profile: development
     secrets: inherit
 
+  hepta-chat-owner:
+    name: Hepta chat owner and real queue
+    needs: scope
+    if: needs.scope.outputs.chat_owner == 'true'
+    uses: ./.github/workflows/hepta-chat-owner-qualification.yml
+
   bazel:
     name: Bazel
     needs: scope
     if: needs.scope.outputs.full_repo == 'true'
     uses: ./.github/workflows/bazel.yml
     secrets: inherit
+
+  pon-native-pair:
+    name: Closed native PoN pair qualification
+    needs: scope
+    if: needs.scope.outputs.pon_pair == 'true'
+    uses: ./.github/workflows/hepta-pon-native-pair.yml
 
   blob-size-policy:
     name: Blob size policy
@@ -156,6 +180,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/hepta_ci_history.py --with-blobs --commit "$BASE_SHA"
 
+      - name: Admit exact-source build disk before native prerequisites
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          DRIVER_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 -I scripts/hepta_ci_runner_disk.py --apply --min-free-gib 20 --receipt "$RUNNER_TEMP/hepta-disk-prerequisites.json"
+
       - name: Prepare native test prerequisites before compilation
         run: |
           sudo apt-get update
@@ -175,6 +205,19 @@ jobs:
           PYTHONPATH: scripts
         run: python3 scripts/hepta_ci_v8.py
 
+      - name: Recheck exact-source build capacity before native compilation
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          DRIVER_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 -I scripts/hepta_ci_runner_disk.py --apply --min-free-gib 20 --receipt "$RUNNER_TEMP/hepta-disk-compilation.json"
+
+      - name: Record free disk before this exact reverse-consumer shard
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h "$RUNNER_TEMP" .
+          df -B1 "$RUNNER_TEMP" > "$RUNNER_TEMP/shard-disk-before-${{ matrix.shard }}.txt"
+
       - name: Test this shard of the exact affected owners and reverse consumers
         env:
           SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -188,6 +231,16 @@ jobs:
           --shard-count 4 --shard-index "$SHARD_INDEX"
           --output "$RUNNER_TEMP/cargo-impact.json" --run
 
+      - name: Preserve actual per-shard disk evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -B1 "$RUNNER_TEMP" > "$RUNNER_TEMP/shard-disk-after-${{ matrix.shard }}.txt"
+          if [ -d codex-rs/target ]; then
+            du -sh codex-rs/target >> "$RUNNER_TEMP/shard-disk-after-${{ matrix.shard }}.txt"
+          fi
+
       - name: Retain dependency plan and real command output
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -196,12 +249,116 @@ jobs:
           path: |
             ${{ runner.temp }}/cargo-impact.json
             ${{ runner.temp }}/impact-test.json*
+            ${{ runner.temp }}/hepta-disk-prerequisites.json
+            ${{ runner.temp }}/hepta-disk-compilation.json
+            ${{ runner.temp }}/shard-disk-before-${{ matrix.shard }}.txt
+            ${{ runner.temp }}/shard-disk-after-${{ matrix.shard }}.txt
           if-no-files-found: error
           retention-days: 14
 
       - name: Verify generated projections when applicable
         if: matrix.shard == 0 && needs.scope.outputs.derived == 'true'
         run: python3 scripts/hepta-module-docs.py refresh-derived --check
+
+  learning-artifacts-qualification:
+    name: Exact-head learning artifacts qualification
+    needs: scope
+    if: needs.scope.outputs.learning == 'true' || needs.scope.outputs.full_repo == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+        with:
+          version: "0.11.3"
+
+      - name: Test qualification evidence and CI boundaries
+        env:
+          PYTHONPATH: scripts
+        run: >-
+          uv run --frozen --project scripts --group qualification python -m unittest -v
+          scripts.test_hepta_learning_artifacts_qualification
+          scripts.test_hepta_learning_artifacts_claims
+          scripts.test_hepta_learning_artifacts_ci
+          scripts.test_hepta_lane_e_registry
+          scripts.tests.test_hepta_ci_scope
+          scripts.test_hepta_pon_pair_ci
+
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+        with:
+          components: clippy
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532 # v2.62.49
+        with:
+          tool: just@1.51.0,nextest@0.9.103
+
+      - name: Admit exact-source build disk
+        env:
+          DRIVER_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 -I scripts/hepta_ci_runner_disk.py --apply --min-free-gib 20 --receipt "$RUNNER_TEMP/learning-artifacts-disk.json"
+
+      - name: Bind the exact source tree
+        id: source
+        env:
+          GIT_NO_LAZY_FETCH: "1"
+          GIT_NO_REPLACE_OBJECTS: "1"
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          echo "tree=$(git rev-parse "$SOURCE_SHA^{tree}")" >> "$GITHUB_OUTPUT"
+          printf 'EVIDENCE_ROOT=%s\n' "$RUNNER_TEMP/learning-artifacts-exact-head-$SOURCE_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+
+      - name: Execute all ten source qualification tasks
+        id: qualify
+        continue-on-error: true
+        env:
+          SOURCE_TREE: ${{ steps.source.outputs.tree }}
+        run: >-
+          python3 scripts/hepta-learning-artifacts-qualification.py run
+          --root "$GITHUB_WORKSPACE" --output "$EVIDENCE_ROOT/qualification.json"
+          --source-sha "$SOURCE_SHA" --source-tree "$SOURCE_TREE"
+          --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT"
+
+      - name: Retain complete command records and logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: learning-artifacts-exact-head-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/learning-artifacts-exact-head-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Retain source-bound disk admission
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: learning-artifacts-disk-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/learning-artifacts-disk.json
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Require actual execution and retained evidence
+        if: always()
+        env:
+          QUALIFICATION_OUTCOME: ${{ steps.qualify.outcome }}
+          SOURCE_TREE: ${{ steps.source.outputs.tree }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$QUALIFICATION_OUTCOME" = success
+          python3 scripts/hepta-learning-artifacts-qualification.py verify \
+            --root "$GITHUB_WORKSPACE" --output "$EVIDENCE_ROOT/qualification.json" \
+            --source-sha "$SOURCE_SHA" --source-tree "$SOURCE_TREE" \
+            --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT"
 
   lightweight:
     name: Lightweight prose and derived checks
@@ -241,10 +398,12 @@ jobs:
   required:
     timeout-minutes: 30
     name: CI required
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     needs:
       - scope
+      - runtime-codex
       - hepta-contract-gate
+      - hepta-chat-owner
       - bazel
       - blob-size-policy
       - cargo-deny
@@ -253,6 +412,8 @@ jobs:
       - rust-ci
       - sdk
       - hepta-scoped
+      - pon-native-pair
+      - learning-artifacts-qualification
       - lightweight
     runs-on: ubuntu-24.04
     steps:
@@ -263,27 +424,14 @@ jobs:
       - name: Require successful applicable dependencies
         env:
           NEEDS: ${{ toJSON(needs) }}
+          EXPECTED_NEEDS: '["scope", "runtime-codex", "hepta-contract-gate", "hepta-chat-owner", "bazel", "blob-size-policy", "cargo-deny", "codespell", "repo-checks", "rust-ci", "sdk", "hepta-scoped", "pon-native-pair", "learning-artifacts-qualification", "lightweight"]'
           NATIVE: ${{ needs.scope.outputs.native }}
           FULL_REPO: ${{ needs.scope.outputs.full_repo }}
+          PON_PAIR: ${{ needs.scope.outputs.pon_pair }}
+          LEARNING: ${{ needs.scope.outputs.learning }}
+          RUNTIME_CODEX: ${{ needs.scope.outputs.runtime_codex }}
+          CHAT_OWNER: ${{ needs.scope.outputs.chat_owner }}
         shell: bash
         run: |
           set -euo pipefail
-          export ALLOWED_SKIPPED="$(
-            python3 - <<'PY'
-          import json
-          import os
-          native = os.environ["NATIVE"] == "true"
-          full = os.environ["FULL_REPO"] == "true"
-          allowed = []
-          if not (native or full):
-              allowed.append("hepta-contract-gate")
-          if not full:
-              allowed += ["bazel", "cargo-deny", "repo-checks", "rust-ci", "sdk"]
-          if not (native and not full):
-              allowed.append("hepta-scoped")
-          if not (not native and not full):
-              allowed.append("lightweight")
-          print(json.dumps(allowed))
-          PY
-          )"
-          python3 .github/scripts/check_ci_results.py
+          python3 .github/scripts/hepta_blocking_ci_fanin.py

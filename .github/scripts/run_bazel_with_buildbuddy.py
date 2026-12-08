@@ -10,6 +10,9 @@ from collections.abc import Sequence
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+import buildbuddy_private_registry as private_registry
+import buildbuddy_api_credentials as api_credentials
+
 
 OPENAI_REPOSITORY = "openai/codex"
 # Remote configurations select cache/BES/download endpoints. Their -rbe forms
@@ -39,6 +42,12 @@ REMOTE_REPO_CONTENTS_CACHE_STARTUP_OPTIONS = {
 }
 
 
+def uses_windows_credential_helper(_env: Mapping[str, str]) -> bool:
+    # Native ACL, lifecycle and real-Bazel TLS qualification precedes activation.
+    # The former qualification flag cannot downgrade credential isolation.
+    return os.name == "nt"
+
+
 def startup_args(args: Sequence[str], env: Mapping[str, str]) -> list[str]:
     """Return shared startup options that are missing from a Bazel invocation.
 
@@ -53,6 +62,10 @@ def startup_args(args: Sequence[str], env: Mapping[str, str]) -> list[str]:
     )
     configured_startup_args = args[:command_idx]
     injected_args = []
+    if (os.name == "posix" or uses_windows_credential_helper(env)) and env.get(
+        "BUILDBUDDY_API_KEY"
+    ):
+        injected_args.extend(api_credentials.batch_startup_args(args))
 
     output_user_root = env.get("BAZEL_OUTPUT_USER_ROOT")
     if output_user_root and not any(
@@ -114,12 +127,21 @@ def uses_remote_execution(args: Sequence[str]) -> bool:
     return any(arg in REMOTE_EXECUTION_CONFIGS for arg in args[:separator_idx])
 
 
+def uses_ci_runner_execution(env: Mapping[str, str]) -> bool:
+    """Use the existing POSIX CI runner without changing cache authentication."""
+    return (
+        env.get("GITHUB_ACTIONS") == "true"
+        and env.get("RUNNER_OS") in {"Linux", "macOS"}
+        and env.get("CODEX_BAZEL_CI_RUNNER_EXECUTION") == "true"
+    )
+
+
 def remote_config(args: Sequence[str], env: Mapping[str, str]) -> str | None:
     if not env.get("BUILDBUDDY_API_KEY"):
         return None
 
     config = OPENAI_REMOTE_CONFIG if uses_openai_host(env) else GENERIC_REMOTE_CONFIG
-    if uses_remote_execution(args):
+    if uses_remote_execution(args) and not uses_ci_runner_execution(env):
         config += "-rbe"
     return config
 
@@ -227,6 +249,8 @@ def bazel_args_without_remote_execution(
 def bazel_args_with_remote_config(
     args: Sequence[str], env: Mapping[str, str]
 ) -> list[str]:
+    if private_registry.enabled(env):
+        private_registry.validate(args, env)
     command_idx = next(
         (idx for idx, arg in enumerate(args) if not arg.startswith("-")),
         None,
@@ -267,11 +291,29 @@ def bazel_args_with_remote_config(
             # as keyless builds; credentialed RBE configurations stay unchanged.
             args = bazel_args_without_remote_execution(args, env)
         # `remote_config()` returns a configuration only when this key is present.
-        api_key = env["BUILDBUDDY_API_KEY"]
-        remote_args = [
-            f"--config={config}",
-            f"--remote_header=x-buildbuddy-api-key={api_key}",
-        ]
+        remote_args = [f"--config={config}"]
+        if private_registry.enabled(env):
+            remote_args.append(private_registry.helper_argument(args, env))
+        elif os.name == "posix":
+            host = (
+                "openai.buildbuddy.io"
+                if uses_openai_host(env)
+                else "remote.buildbuddy.io"
+            )
+            remote_args.append(api_credentials.helper_argument(args, env, host))
+        elif uses_windows_credential_helper(env):
+            import buildbuddy_windows_credentials as windows_credentials
+
+            host = (
+                "openai.buildbuddy.io"
+                if uses_openai_host(env)
+                else "remote.buildbuddy.io"
+            )
+            remote_args.append(windows_credentials.helper_argument(args, env, host))
+        else:
+            remote_args.append(
+                f"--remote_header=x-buildbuddy-api-key={env['BUILDBUDDY_API_KEY']}"
+            )
 
         # Insert immediately after the Bazel command. This keeps wrapper-added
         # options out of positional payloads and lets later CI configs override
@@ -287,6 +329,20 @@ def bazel_args_with_remote_config(
     except ValueError:
         separator_idx = len(configured_args)
 
+    platform_args = []
+    ci_configuration_args = configured_args[:separator_idx]
+    if (
+        env.get("RUNNER_OS") == "Linux"
+        and uses_ci_runner_execution(env)
+        and option_contains_value(ci_configuration_args, "--config", "ci-linux")
+        and not option_contains_value(
+            ci_configuration_args, "--extra_execution_platforms", "//:rbe"
+        )
+    ):
+        # The Linux CI target uses clang and GNU constraints from this platform.
+        # Register its toolchains without starting the remote executor.
+        platform_args.append("--extra_execution_platforms=//:rbe")
+
     cache_args = [
         f"{option_prefix}{env[env_name]}"
         for env_name, option_prefix in (
@@ -300,6 +356,7 @@ def bazel_args_with_remote_config(
     ]
     return [
         *configured_args[:separator_idx],
+        *platform_args,
         *cache_args,
         *configured_args[separator_idx:],
     ]
@@ -365,6 +422,17 @@ def windows_target_patterns(args: Sequence[str], env: Mapping[str, str]):
 
 def main() -> None:
     args = invocation_args(sys.argv[1:])
+    if private_registry.enabled(os.environ):
+        try:
+            with private_registry.credential_environment(
+                args, os.environ
+            ) as environment:
+                status = private_registry.run_bazel(bazel_command(*args), environment)
+        except (OSError, ValueError, subprocess.SubprocessError):
+            print("Private RBE credential request refused.", file=sys.stderr)
+            raise SystemExit(1) from None
+        raise SystemExit(status)
+
     config = remote_config(args, os.environ)
     if config is None:
         print(
@@ -379,6 +447,50 @@ def main() -> None:
             f"Using {host_description} BuildBuddy configuration: {config}.",
             file=sys.stderr,
         )
+
+    if config is not None and uses_windows_credential_helper(os.environ):
+        import buildbuddy_windows_credentials as windows_credentials
+
+        host = (
+            "openai.buildbuddy.io"
+            if uses_openai_host(os.environ)
+            else "remote.buildbuddy.io"
+        )
+        try:
+            with windows_credentials.credential_environment(
+                args, os.environ, host
+            ) as environment:
+                with windows_target_patterns(bazel_command(*args), environment) as (
+                    command,
+                    _,
+                ):
+                    status = windows_credentials.WindowsSecurity().run_bazel(
+                        command, environment
+                    )
+        except (OSError, ValueError, subprocess.SubprocessError):
+            print("BuildBuddy credential request refused.", file=sys.stderr)
+            raise SystemExit(1) from None
+        raise SystemExit(status)
+
+    if config is not None and os.name == "posix":
+        host = (
+            "openai.buildbuddy.io"
+            if uses_openai_host(os.environ)
+            else "remote.buildbuddy.io"
+        )
+        try:
+            with api_credentials.credential_environment(
+                args, os.environ, host
+            ) as environment:
+                with windows_target_patterns(bazel_command(*args), environment) as (
+                    command,
+                    _,
+                ):
+                    status = private_registry.run_bazel(command, environment)
+        except (OSError, ValueError, subprocess.SubprocessError):
+            print("BuildBuddy credential request refused.", file=sys.stderr)
+            raise SystemExit(1) from None
+        raise SystemExit(status)
 
     with windows_target_patterns(bazel_command(*args), os.environ) as (
         command,

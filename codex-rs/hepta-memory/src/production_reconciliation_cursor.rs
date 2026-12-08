@@ -189,6 +189,8 @@ mod tests {
         Ok(Arc::new(DurableWriterLock {
             _file: tempfile::tempfile()?,
             _path: PathBuf::from("cursor-identity-fixture"),
+            hos2_uses: super::super::Hos2OwnerGate::default(),
+            reauthorization_cursor: ReconciliationCursor::default(),
         }))
     }
 

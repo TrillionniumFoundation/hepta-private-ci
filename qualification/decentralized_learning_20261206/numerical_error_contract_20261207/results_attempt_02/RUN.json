@@ -1,0 +1,66 @@
+{
+  "finished_utc": "2026-12-07T01:07:20.347935+00:00",
+  "historical_note": "An earlier age/reset stdout-only run passed; an attempted log write then failed ENOSPC. This directory contains a fresh, recorded replay of retained byte-identical inputs, not the lost log.",
+  "observation_scope": "actual local execution of exact rational/emulated scalar checks",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "retained_inputs_reconstructed_this_run": false,
+  "runs": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/5ff3f98cc313/hcsn_review_work/check_age_reset.py",
+        "/workspace/scratch/5ff3f98cc313/hcsn_review_work/TABLES.json"
+      ],
+      "elapsed_ns": 30821261,
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stderr_file": "check_age_reset.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 913,
+      "stdout_file": "check_age_reset.stdout.json",
+      "stdout_sha256": "204bc607b91eeeacce3b58a4163562a4b8c4e5ee895ae911578e44d971f780a4"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/5ff3f98cc313/hcsn_review_work/check_residual_contract.py",
+        "/workspace/scratch/5ff3f98cc313/hcsn_review_work/TABLES.json"
+      ],
+      "elapsed_ns": 907932256,
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stderr_file": "check_residual_contract.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 9102,
+      "stdout_file": "check_residual_contract.stdout.json",
+      "stdout_sha256": "ee16adf9ae3f6eec78d29c376df7b0eb581cdb082bd5758a96467e85b9525320"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/5ff3f98cc313/hcsn_review_work/verify_trace.py",
+        "/workspace/scratch/5ff3f98cc313/hcsn_review_work/TRACE_RESET_FIXTURE.json"
+      ],
+      "elapsed_ns": 31142697,
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stderr_file": "verify_trace.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1225,
+      "stdout_file": "verify_trace.stdout.json",
+      "stdout_sha256": "36a8fd716585ff868b39625a67c07719e2c0ce2e125d20ef06c27a6401fbe8de"
+    }
+  ],
+  "schema": "hepta.hcsn.error-contract-replay-ledger.v1",
+  "source_sha256": {
+    "TABLES.json": "536c3e2b41e06e343e5eb0afd28a5dda042bee7aa08afc9686e230d076fb1c79",
+    "TRACE_RESET_FIXTURE.json": "ed34e365ca49a23c682f3a3a7201a3d0fffbea6be848a4ab778f07c40641a04d",
+    "check_age_reset.py": "b426b2f9d2fa49d7a685d463781a25e4eb5b44c4c01fbaa9bf6ff3b026a8e523",
+    "check_residual_contract.py": "18ecd0bcabd392744ce37c2e73fd2e5cb0fabbddabe515824d6ff6e66b044a39",
+    "replay.py": "53f4d62e5c04795c595837acef1fee37b6d4d9dca8940cb783de4ee15c4051bf",
+    "verify_trace.py": "8c399e8479c27be7299f03336cb1b83d15223d9ba8238a17a0154db40f3a2883"
+  },
+  "started_utc": "2026-12-07T01:07:19.374860+00:00",
+  "success": true
+}

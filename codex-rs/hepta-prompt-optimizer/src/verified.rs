@@ -16,6 +16,7 @@ use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
 use codex_hepta_learning_ledger::LearningEvidenceVerifierV1;
 use codex_hepta_learning_ledger::SignedLearningEvidenceV1;
 use codex_hepta_learning_ledger::verify_signed_actor_separation;
+use codex_hepta_prompt_registry::PromptFactorRelationKind;
 use codex_hepta_prompt_registry::PromptRegistry;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
@@ -53,3 +54,20 @@ include!("verified_types.rs");
 include!("verified_pipeline.rs");
 include!("verified_validation.rs");
 include!("verified_digest.rs");
+
+#[path = "verified_registered.rs"]
+mod registered;
+
+pub use registered::RegisteredEnumeratedPromptCandidatesV3;
+pub use registered::RegisteredPricedPromptCandidatesV3;
+pub use registered::RegisteredPromptExerciseDecisionV3;
+pub use registered::RegisteredPromptPortfolioContextV3;
+pub use registered::RegisteredPromptPortfolioReceiptV3;
+pub use registered::RegisteredPromptSourceContextV3;
+pub use registered::RegisteredSelectedPromptPortfolioV3;
+pub use registered::enumerate_registered_factors_v3;
+pub use registered::exercise_registered_portfolio_v3;
+pub use registered::price_registered_factors_v3;
+pub use registered::select_registered_portfolio_v3;
+pub use registered::verify_registered_prompt_candidates_v3;
+pub use registered::verify_registered_selected_portfolio_v3;

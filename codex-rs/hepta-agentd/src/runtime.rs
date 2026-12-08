@@ -26,6 +26,10 @@ use crate::RuntimeTasks;
 use crate::app_runtime::run_app_server;
 use crate::automation::spawn_automation_service;
 
+#[path = "production_operation_reconciler.rs"]
+mod production_operation_reconciler;
+use production_operation_reconciler::run as run_production_operation_reconciler;
+
 const EVENT_CAPACITY: usize = 128;
 const GENERATION_POLL_INTERVAL: Duration = Duration::from_millis(50);
 const APP_SERVER_PROBE_TIMEOUT: Duration = Duration::from_secs(2);
@@ -40,6 +44,7 @@ pub async fn run(
     arg0_paths: Arg0DispatchPaths,
 ) -> Result<(), AgentdError> {
     let production_operations = config.take_production_operations();
+    let authbus_maintenance = config.take_authbus_maintenance();
     let plasticity_bootstrap = config.take_plasticity_runtime_bootstrap();
     let shared_terminal_runtime = config.take_shared_terminal_runtime();
     let trust_file = config
@@ -180,7 +185,8 @@ pub async fn run(
             &state,
             current_generation,
             crate::authbus_ingress::now_ms()?,
-        )?;
+        )
+        .await?;
         state
             .objective_runtime
             .set(host)
@@ -244,6 +250,12 @@ pub async fn run(
         state.refresh_generation()?;
         state.attach_automation_effect_host(Arc::new(host))?;
     }
+    let authbus_maintenance = match authbus_maintenance {
+        Some(config) => {
+            Some(crate::authbus_maintenance::prepare(Arc::clone(&state), config).await?)
+        }
+        None => None,
+    };
     state.mark_runtime_prerequisites_ready()?;
     let cancellation = CancellationToken::new();
     let control = AgentdControlServer::bind(
@@ -256,6 +268,9 @@ pub async fn run(
     // All fallible owner opens and control binding above precede task startup.
     let mut tasks = RuntimeTasks::new(cancellation.clone(), TASK_SHUTDOWN_GRACE)?;
     let startup: Result<(), AgentdError> = async {
+        if let Some(task) = authbus_maintenance {
+            task.spawn(&mut tasks, cancellation.clone())?;
+        }
         if let Some((host, interval)) = production_operations {
             tasks.spawn_required(
                 "production-operation-reconciler",
@@ -422,22 +437,6 @@ where
     Ok(cognitive_runtime)
 }
 
-async fn run_production_operation_reconciler(
-    host: Arc<crate::AgentdProductionWriterHost>,
-    interval: Duration,
-    cancellation: CancellationToken,
-) -> Result<(), AgentdError> {
-    loop {
-        // Reconcile immediately after startup/restart, then at a bounded
-        // cadence. Agentd never dispatches from this recovery loop.
-        host.reconcile(256).await?;
-        tokio::select! {
-            _ = cancellation.cancelled() => return Ok(()),
-            _ = tokio::time::sleep(interval) => {}
-        }
-    }
-}
-
 async fn monitor_runtime(
     state: Arc<AgentdState>,
     cancellation: CancellationToken,
@@ -467,7 +466,8 @@ async fn monitor_runtime(
                             &state,
                             state.current_generation()?,
                             crate::authbus_ingress::now_ms()?,
-                        )?;
+                        )
+                        .await?;
                     }
                     app_server_ready = true;
                 }
@@ -572,3 +572,7 @@ async fn shutdown_signal() -> Result<(), AgentdError> {
 #[cfg(test)]
 #[path = "runtime_tests.rs"]
 mod tests;
+
+#[cfg(all(test, unix))]
+#[path = "production_hos2_host_tests.rs"]
+mod hos2_recovery_tests;

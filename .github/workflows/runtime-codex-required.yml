@@ -1,0 +1,289 @@
+name: runtime.codex required
+
+on:
+  workflow_call: {}
+
+permissions:
+  contents: read
+
+env:
+  SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+  RUST_BACKTRACE: "1"
+  CARGO_BUILD_JOBS: "2"
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_PROFILE_TEST_DEBUG: "0"
+  GIT_NO_LAZY_FETCH: "1"
+  GIT_NO_REPLACE_OBJECTS: "1"
+
+jobs:
+  exact-head:
+    name: runtime.codex exact-head
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout exact source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          ref: ${{ env.SOURCE_SHA }}
+
+      - name: Bind exact source identity
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          printf 'tree=%s\n' "$(git rev-parse HEAD^{tree})" >> "$GITHUB_OUTPUT"
+          target="$RUNNER_TEMP/runtime-codex-${{ github.run_id }}-${{ github.run_attempt }}-exact-head-target"
+          test ! -e "$target"
+          printf 'CARGO_TARGET_DIR=%s\n' "$target" >> "$GITHUB_ENV"
+          printf 'UV_PROJECT_ENVIRONMENT=%s\n' "$RUNNER_TEMP/runtime-qualification-python" >> "$GITHUB_ENV"
+
+      - name: Admit build capacity before native prerequisites
+        env:
+          DRIVER_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 -I scripts/hepta_ci_runner_disk.py --apply --min-free-gib 20 --receipt "$RUNNER_TEMP/runtime-disk-prerequisites.json"
+
+      - name: Prepare native prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential bubblewrap libcap-dev pkg-config
+          sudo sysctl -w kernel.unprivileged_userns_clone=1
+          if sysctl kernel.apparmor_restrict_unprivileged_userns >/dev/null 2>&1; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+
+      - name: Resolve the source-pinned Rust toolchain
+        working-directory: codex-rs
+        run: rustup show active-toolchain
+
+      - name: Install repository test runners
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,nextest@0.9.103
+
+      - name: Install locked Python tooling
+        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+        with:
+          version: "0.11.3"
+
+      - name: Check qualification rejection boundaries
+        run: >-
+          uv run --frozen --project scripts --group qualification python -m unittest -v
+          scripts.test_runtime_codex_qualification scripts.test_runtime_codex_target_host_receipt
+          scripts.test_runtime_codex_quarantine_schema scripts.test_runtime_codex_ci
+
+      - name: Install DotSlash
+        uses: facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
+      - run: sudo install -m 0755 "$(command -v dotslash)" /usr/local/bin/dotslash
+
+      - name: Resolve verified V8 artifacts
+        env:
+          CODEX_REPO_ROOT: ${{ github.workspace }}
+          PYTHONPATH: scripts
+        run: python3 scripts/hepta_ci_v8.py
+
+      - name: Recheck native build capacity
+        env:
+          DRIVER_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 -I scripts/hepta_ci_runner_disk.py --apply --min-free-gib 20 --receipt "$RUNNER_TEMP/runtime-disk-compilation.json"
+
+      - name: Execute complete exact-head qualification
+        id: qualify
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/runtime_codex_qualification.py run \
+            --mode exact-head --source-sha "$SOURCE_SHA" \
+            --source-tree "${{ steps.source.outputs.tree }}" \
+            --candidate-sha "$SOURCE_SHA" --candidate-tree "${{ steps.source.outputs.tree }}" \
+            --run-id "${{ github.run_id }}" --run-attempt "${{ github.run_attempt }}" \
+            --output "$RUNNER_TEMP/runtime-codex-exact-head/receipt.json"
+
+      - name: Retain actual command records and complete logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: runtime-codex-exact-head-${{ env.SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/runtime-codex-exact-head/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Enforce complete exact-head evidence
+        if: always()
+        env:
+          OUTCOME: ${{ steps.qualify.outcome }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$OUTCOME" = success
+          python3 scripts/runtime_codex_qualification.py verify \
+            --mode exact-head --source-sha "$SOURCE_SHA" \
+            --source-tree "${{ steps.source.outputs.tree }}" \
+            --candidate-sha "$SOURCE_SHA" --candidate-tree "${{ steps.source.outputs.tree }}" \
+            --run-id "${{ github.run_id }}" --run-attempt "${{ github.run_attempt }}" \
+            --output "$RUNNER_TEMP/runtime-codex-exact-head/receipt.json"
+
+  synthetic-merge:
+    name: runtime.codex synthetic-merge
+    if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout exact source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          ref: ${{ env.SOURCE_SHA }}
+
+      - name: Bind exact source identity
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          printf 'tree=%s\n' "$(git rev-parse HEAD^{tree})" >> "$GITHUB_OUTPUT"
+          target="$RUNNER_TEMP/runtime-codex-${{ github.run_id }}-${{ github.run_attempt }}-synthetic-merge-target"
+          test ! -e "$target"
+          printf 'CARGO_TARGET_DIR=%s\n' "$target" >> "$GITHUB_ENV"
+          printf 'UV_PROJECT_ENVIRONMENT=%s\n' "$RUNNER_TEMP/runtime-qualification-python" >> "$GITHUB_ENV"
+
+      - name: Fetch only the explicit base and source histories
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/hepta_ci_history.py --full-history --with-blobs --commit "$BASE_SHA" --commit "$SOURCE_SHA"
+
+      - name: Construct ordered-parent deterministic merge
+        id: merge
+        uses: ./.github/actions/hepta-synthetic-merge
+        with:
+          base-sha: ${{ env.BASE_SHA }}
+          source-sha: ${{ env.SOURCE_SHA }}
+          pr-number: ${{ github.event.pull_request.number || github.run_number }}
+          author-name: runtime-codex-ci
+          author-email: runtime-codex-ci@users.noreply.github.com
+          message: runtime.codex synthetic merge qualification
+
+      - name: Admit build capacity before native prerequisites
+        env:
+          SOURCE_SHA: ${{ steps.merge.outputs.sha }}
+          TESTED_SHA: ${{ steps.merge.outputs.sha }}
+          DRIVER_SHA: ${{ steps.merge.outputs.sha }}
+        run: python3 -I scripts/hepta_ci_runner_disk.py --apply --min-free-gib 20 --receipt "$RUNNER_TEMP/runtime-disk-prerequisites.json"
+
+      - name: Prepare native prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential bubblewrap libcap-dev pkg-config
+          sudo sysctl -w kernel.unprivileged_userns_clone=1
+          if sysctl kernel.apparmor_restrict_unprivileged_userns >/dev/null 2>&1; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+
+      - name: Resolve the source-pinned Rust toolchain
+        working-directory: codex-rs
+        run: rustup show active-toolchain
+
+      - name: Install repository test runners
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,nextest@0.9.103
+
+      - name: Install locked Python tooling
+        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+        with:
+          version: "0.11.3"
+
+      - name: Check qualification rejection boundaries
+        run: >-
+          uv run --frozen --project scripts --group qualification python -m unittest -v
+          scripts.test_runtime_codex_qualification scripts.test_runtime_codex_target_host_receipt
+          scripts.test_runtime_codex_quarantine_schema scripts.test_runtime_codex_ci
+
+      - name: Install DotSlash
+        uses: facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
+      - run: sudo install -m 0755 "$(command -v dotslash)" /usr/local/bin/dotslash
+
+      - name: Resolve verified V8 artifacts
+        env:
+          CODEX_REPO_ROOT: ${{ github.workspace }}
+          PYTHONPATH: scripts
+        run: python3 scripts/hepta_ci_v8.py
+
+      - name: Recheck native build capacity
+        env:
+          SOURCE_SHA: ${{ steps.merge.outputs.sha }}
+          TESTED_SHA: ${{ steps.merge.outputs.sha }}
+          DRIVER_SHA: ${{ steps.merge.outputs.sha }}
+        run: python3 -I scripts/hepta_ci_runner_disk.py --apply --min-free-gib 20 --receipt "$RUNNER_TEMP/runtime-disk-compilation.json"
+
+      - name: Execute complete synthetic-merge qualification
+        id: qualify
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/runtime_codex_qualification.py run \
+            --mode synthetic-merge --source-sha "$SOURCE_SHA" \
+            --source-tree "${{ steps.source.outputs.tree }}" \
+            --base-sha "$BASE_SHA" \
+            --candidate-sha "${{ steps.merge.outputs.sha }}" --candidate-tree "${{ steps.merge.outputs.tree }}" \
+            --run-id "${{ github.run_id }}" --run-attempt "${{ github.run_attempt }}" \
+            --output "$RUNNER_TEMP/runtime-codex-synthetic-merge/receipt.json"
+
+      - name: Retain actual command records and complete logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: runtime-codex-synthetic-merge-${{ env.SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/runtime-codex-synthetic-merge/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Enforce complete synthetic-merge evidence
+        if: always()
+        env:
+          OUTCOME: ${{ steps.qualify.outcome }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$OUTCOME" = success
+          python3 scripts/runtime_codex_qualification.py verify \
+            --mode synthetic-merge --source-sha "$SOURCE_SHA" \
+            --source-tree "${{ steps.source.outputs.tree }}" \
+            --base-sha "$BASE_SHA" \
+            --candidate-sha "${{ steps.merge.outputs.sha }}" --candidate-tree "${{ steps.merge.outputs.tree }}" \
+            --run-id "${{ github.run_id }}" --run-attempt "${{ github.run_attempt }}" \
+            --output "$RUNNER_TEMP/runtime-codex-synthetic-merge/receipt.json"
+
+  required:
+    name: runtime.codex required
+    if: always()
+    needs: [exact-head, synthetic-merge]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Require both applicable complete lanes
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+          EXPECTED_NEEDS: '["exact-head", "synthetic-merge"]'
+          EVENT_NAME: ${{ github.event_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export ALLOWED_SKIPPED="$(python3 -c 'import json,os; from scripts.runtime_codex_qualification import required_skips; print(json.dumps(required_skips(os.environ["EVENT_NAME"], os.environ["BASE_SHA"])))')"
+          python3 .github/scripts/check_ci_results.py

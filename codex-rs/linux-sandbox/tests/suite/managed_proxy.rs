@@ -19,6 +19,7 @@ use std::net::Ipv4Addr;
 use std::net::TcpListener;
 use std::os::unix::fs::MetadataExt;
 use std::os::unix::fs::PermissionsExt;
+use std::path::Path;
 use std::process::Output;
 use std::process::Stdio;
 use std::time::Duration;
@@ -293,8 +294,10 @@ async fn namespace_reaper_collects_orphaned_descendants() {
 
 #[tokio::test]
 async fn unsupported_system_bwrap_falls_back_to_bundled_bwrap() {
-    if option_env!("CODEX_BWRAP_SHA256")
-        .is_some_and(|digest| digest.chars().any(|character| character != '0'))
+    let is_bazel_build = option_env!("BAZEL_PACKAGE").is_some();
+    if !is_bazel_build
+        && option_env!("CODEX_BWRAP_SHA256")
+            .is_some_and(|digest| digest.chars().any(|character| character != '0'))
     {
         eprintln!("skipping system bwrap fallback test: bundled binaries require a release digest");
         return;
@@ -305,9 +308,14 @@ async fn unsupported_system_bwrap_falls_back_to_bundled_bwrap() {
         return;
     }
 
-    let Some(system_bwrap) = codex_sandboxing::find_system_bwrap_in_path() else {
-        eprintln!("skipping system bwrap fallback test: no system bubblewrap is available");
-        return;
+    let fixture_bwrap = if is_bazel_build {
+        super::bundled_bwrap::bazel_bwrap_runfile()
+    } else {
+        let Some(system_bwrap) = codex_sandboxing::find_system_bwrap_in_path() else {
+            eprintln!("skipping system bwrap fallback test: no system bubblewrap is available");
+            return;
+        };
+        system_bwrap
     };
 
     let tempdir = tempfile::tempdir().expect("create isolated sandbox installation");
@@ -319,8 +327,14 @@ async fn unsupported_system_bwrap_falls_back_to_bundled_bwrap() {
 
     let resources_dir = tempdir.path().join("codex-resources");
     std::fs::create_dir(&resources_dir).expect("create bundled resource directory");
-    std::os::unix::fs::symlink(&system_bwrap, resources_dir.join("bwrap"))
-        .expect("install bundled bubblewrap");
+    if is_bazel_build {
+        std::fs::copy(&fixture_bwrap, resources_dir.join("bwrap"))
+            .expect("install the matching bundled bubblewrap fixture");
+    } else {
+        // System bubblewrap can have host permissions tied to its installed path.
+        std::os::unix::fs::symlink(&fixture_bwrap, resources_dir.join("bwrap"))
+            .expect("install the system bubblewrap fixture");
+    }
 
     let system_dir = tempdir.path().join("system");
     std::fs::create_dir(&system_dir).expect("create fake system binary directory");
@@ -578,7 +592,11 @@ async fn managed_proxy_mode_routes_through_bridge_and_blocks_direct_egress() {
         format!("http://127.0.0.1:{proxy_port}"),
     );
 
-    let sandbox_helper_dir = std::path::Path::new(env!("CARGO_BIN_EXE_codex-linux-sandbox"))
+    // The inner process re-executes the resolved binary, not its runfiles link.
+    let sandbox_helper = Path::new(env!("CARGO_BIN_EXE_codex-linux-sandbox"))
+        .canonicalize()
+        .expect("sandbox helper should resolve to its executable");
+    let sandbox_helper_dir = sandbox_helper
         .parent()
         .expect("sandbox helper should have a parent");
     let file_system_sandbox_policy =

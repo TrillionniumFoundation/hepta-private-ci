@@ -963,7 +963,9 @@ fn copy_immutable_program(source: &Path, destination: &Path) -> Result<(), Fleet
 
 fn sha256_file(path: &Path) -> Result<String, FleetRegistryError> {
     let mut file = File::open(path)?;
-    let mut hasher = Sha256::new();
+    // Hash every byte again at each admission boundary. The native backend
+    // keeps large release programs efficient on CPUs without SHA instructions.
+    let mut hasher = ring::digest::Context::new(&ring::digest::SHA256);
     let mut buffer = [0_u8; 64 * 1024];
     loop {
         let count = file.read(&mut buffer)?;
@@ -973,7 +975,8 @@ fn sha256_file(path: &Path) -> Result<String, FleetRegistryError> {
         hasher.update(&buffer[..count]);
     }
     Ok(hasher
-        .finalize()
+        .finish()
+        .as_ref()
         .iter()
         .map(|byte| format!("{byte:02x}"))
         .collect())
@@ -1364,3 +1367,7 @@ mod tests {
 #[cfg(test)]
 #[path = "release_copy_tests.rs"]
 mod copy_tests;
+
+#[cfg(test)]
+#[path = "release_digest_tests.rs"]
+mod digest_tests;

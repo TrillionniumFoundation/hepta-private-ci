@@ -18,6 +18,14 @@ use crate::PlanningRequest;
 use crate::compose;
 use crate::push_id;
 
+#[path = "pipeline_v3.rs"]
+mod pipeline_v3;
+
+pub use pipeline_v3::LaneFRunRequestV3;
+pub use pipeline_v3::LaneFShadowPipelineReceiptV3;
+pub use pipeline_v3::PipelineErrorV3;
+pub use pipeline_v3::run_shadow_pipeline_v3;
+
 const MAX_CAPABILITIES: usize = 128;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -58,6 +66,8 @@ pub struct CapabilitySnapshotRequestV2 {
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct CapabilitySnapshotV2 {
     objective_digest: Digest32,
+    authority_epoch: u64,
+    body_generation: Generation,
     snapshot_digest: Digest32,
     absent_optional: Vec<StableId>,
     bindings: BTreeMap<StableId, CapabilityBindingV2>,
@@ -172,6 +182,8 @@ impl CapabilitySnapshotV2 {
         }
         Ok(Self {
             objective_digest: request.objective_digest,
+            authority_epoch: request.authority_epoch,
+            body_generation: request.body_generation,
             snapshot_digest: Digest32::of_bytes(&bytes),
             absent_optional,
             bindings: request

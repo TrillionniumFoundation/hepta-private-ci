@@ -22,6 +22,13 @@ use crate::validate_deletion_rebuild;
 #[path = "runtime_bound.rs"]
 mod bound;
 
+#[path = "runtime_durable.rs"]
+mod durable;
+#[path = "runtime_durable_bound.rs"]
+mod durable_bound;
+#[path = "runtime_output.rs"]
+mod output;
+
 #[derive(Clone)]
 struct PendingWitness {
     input_digest: Digest32,
@@ -35,6 +42,8 @@ pub struct NeuronRuntime<W: AnchorWitnessStore> {
     journal: SparseJournal,
     witness: W,
     pending: Option<PendingWitness>,
+    operations: Option<crate::operation_store::NeuronOperationStore>,
+    durable_chain_pending: bool,
     binding: Option<crate::runtime_binding::RuntimeBindingRecordV2>,
 }
 
@@ -60,6 +69,8 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             journal,
             witness,
             pending: None,
+            operations: None,
+            durable_chain_pending: false,
             binding: None,
         })
     }
@@ -129,6 +140,8 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             journal,
             witness,
             pending: None,
+            operations: None,
+            durable_chain_pending: false,
             binding: None,
         })
     }
@@ -172,6 +185,8 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             journal,
             witness,
             pending: None,
+            operations: None,
+            durable_chain_pending: false,
             binding: None,
         })
     }
@@ -216,7 +231,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
         if latest.sequence <= max_records as u64 {
             return Self::recover(file, native, scope, max_records, config, latest, witness);
         }
-        let journal = SparseJournal::open(file, native, scope, max_records)?;
+        let journal = SparseJournal::recover_sealed_root(file, native, scope, max_records)?;
         let current = journal
             .current()?
             .ok_or(NeuronRuntimeError::RecoveryWitnessMismatch)?;
@@ -230,6 +245,8 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             journal,
             witness,
             pending: None,
+            operations: None,
+            durable_chain_pending: false,
             binding: None,
         })
     }
@@ -237,6 +254,9 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
     /// Rotate to a fresh successor segment while preserving the exact current
     /// checkpoint as the new segment's immutable seed.
     pub fn rollover(&mut self, file: File, max_records: usize) -> Result<(), NeuronRuntimeError> {
+        if self.operations.is_some() {
+            self.reconcile_durable_frontier()?;
+        }
         if self.pending.is_some() {
             return Err(NeuronRuntimeError::PendingReconciliation);
         }
@@ -273,7 +293,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
                     JournalError::AcknowledgedHistoryMissing,
                 ));
             }
-            let recovered = self.journal.start_successor(file, max_records)?;
+            let recovered = self.journal.recover_sealed_successor(file, max_records)?;
             let current = recovered
                 .current()?
                 .ok_or(NeuronRuntimeError::RecoveryWitnessMismatch)?;
@@ -285,6 +305,16 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             recovered
         };
         self.journal = next;
+        if self.operations.is_some() {
+            let current = self
+                .journal
+                .current_anchor()?
+                .ok_or(NeuronRuntimeError::RecoveryWitnessMismatch)?;
+            if current.sequence >= latest.sequence {
+                self.durable_chain_pending = false;
+                self.reconcile_durable_frontier()?;
+            }
+        }
         Ok(())
     }
 
@@ -332,9 +362,22 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
     ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
         let model_request = self.model_request(&input)?;
         let input_digest = model_request.input_digest;
+        if self.operations.is_some() {
+            if let Some(output) = self.query_result(&input.tick_id, input_digest)? {
+                return Ok(output);
+            }
+            self.operations
+                .as_ref()
+                .ok_or(crate::OperationStoreError::Corrupt)?
+                .ensure_append_capacity()?;
+        }
         if let Some(pending) = self.pending.clone() {
             if pending.input_digest != input_digest {
                 return Err(NeuronRuntimeError::PendingReconciliation);
+            }
+            if self.witness.current().ok() == Some(Some(pending.next)) {
+                self.pending = None;
+                return Ok(pending.output);
             }
             match self
                 .witness
@@ -423,11 +466,18 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             drive_q24: model_output.drive_q24.clone(),
             prediction_q24: model_output.prediction_q24.clone(),
         };
-        let sparse_receipt = self.journal.commit(input.checkpoint_digest, &sparse_tick)?;
-        let checkpoint = self
-            .journal
-            .current()?
-            .ok_or(NeuronRuntimeError::CheckpointMismatch)?;
+        let (checkpoint, sparse_receipt) = if self.operations.is_some() {
+            self.journal
+                .preview(input.checkpoint_digest, &sparse_tick)?
+        } else {
+            let receipt = self.journal.commit(input.checkpoint_digest, &sparse_tick)?;
+            let checkpoint = self
+                .journal
+                .current()?
+                .ok_or(NeuronRuntimeError::CheckpointMismatch)?
+                .clone();
+            (checkpoint, receipt)
+        };
         let (confidence_ppm, ood_ppm, mut abstain) = calibrate(
             &self.config.calibration,
             &sparse_receipt,
@@ -491,7 +541,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             resource_receipt,
         };
         let signal = NeuronSignalReceiptV1 {
-            signal_set_id: input.tick_id,
+            signal_set_id: input.tick_id.clone(),
             model_runtime_digest,
             temporal_state_digest: checkpoint.temporal_state_digest(),
             signals_q24: sparse_receipt.activation_q24.clone(),
@@ -509,7 +559,23 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             sequence: input.logical_sequence,
             checkpoint_digest: sparse_receipt.checkpoint_after,
         };
+        if let Some(operations) = self.operations.as_mut() {
+            operations.append(crate::operation_store::NeuronPreparedOperationV1 {
+                tick_id: input.tick_id,
+                input_digest,
+                expected: expected_anchor,
+                next: next_anchor,
+                sparse_tick,
+                output,
+            })?;
+            return self
+                .reconcile_durable_frontier()?
+                .ok_or_else(|| crate::OperationStoreError::Corrupt.into());
+        }
         if let Err(error) = self.witness.compare_and_swap(expected_anchor, next_anchor) {
+            if self.witness.current().ok() == Some(Some(next_anchor)) {
+                return Ok(output);
+            }
             self.pending = Some(PendingWitness {
                 input_digest,
                 expected: expected_anchor,
@@ -561,6 +627,22 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             != Some(anchor)
         {
             return Err(crate::NeuronProtocolError::BindingMismatch("witness"));
+        }
+        if let Some(operations) = self.operations.as_ref() {
+            operations
+                .ensure_healthy()
+                .map_err(|_| crate::NeuronProtocolError::BindingMismatch("operation result"))?;
+            if self.durable_chain_pending
+                || operations.latest().map(|record| record.next) != Some(anchor)
+                || operations
+                    .find(&tick.tick_id)
+                    .map(|record| &record.output.tick)
+                    != Some(tick)
+            {
+                return Err(crate::NeuronProtocolError::BindingMismatch(
+                    "operation result",
+                ));
+            }
         }
         crate::protocol::canonical_checkpoint_v1(
             &binding.binding,

@@ -48,10 +48,23 @@ filter = 'package(codex-app-server-protocol) & (test(typescript_schema_fixtures_
 test-group = 'app_server_protocol_codegen'
 
 [[profile.default.overrides]]
+# The fallback test shares login ports 1455 and 1457 with app-server tests.
+# Keep it under the same app-server concurrency limit.
+filter = 'package(=codex-login) & kind(test) & test(=suite::login_server_e2e::falls_back_to_registered_fallback_port_when_default_port_is_in_use)'
+test-group = 'app_server_integration'
+
+[[profile.default.overrides]]
 # These integration tests spawn a fresh app-server subprocess per case.
 # Keep the library unit tests parallel.
 filter = 'package(codex-app-server) & kind(test)'
 test-group = 'app_server_integration'
+
+[[profile.local.overrides]]
+# These tests share login ports 1455 and 1457 across test processes. Reserve all
+# four existing app-server slots so they cannot cancel each other's listeners.
+filter = '(package(=codex-app-server) & kind(test) & (test(=suite::v2::account::login_account_chatgpt_start_can_be_cancelled) | test(=suite::v2::account::login_account_chatgpt_uses_debug_oauth_overrides) | test(=suite::v2::account::login_account_chatgpt_redirects_to_hosted_success_page) | test(=suite::v2::account::set_auth_token_cancels_active_chatgpt_login) | test(=suite::v2::account::login_account_chatgpt_includes_forced_workspace_query_param) | test(=suite::v2::account::login_account_chatgpt_includes_forced_workspace_allowlist_query_param))) | (package(=codex-login) & kind(test) & test(=suite::login_server_e2e::falls_back_to_registered_fallback_port_when_default_port_is_in_use))'
+test-group = 'app_server_integration_local'
+threads-required = 4
 
 [[profile.local.overrides]]
 # Use up to four app-server subprocesses locally. The global nextest pool still
@@ -114,3 +127,14 @@ filter = 'package(codex-hepta-operations) & test(growing_history_keeps_early_ide
 test-group = 'hepta_durable_capacity'
 slow-timeout = { period = "30s", terminate-after = 20 }
 retries = 0
+
+# Each Agentd product case already creates concurrent real Agent processes.
+# Bound cross-test fanout so cold App Server startup and durable SQLite/WAL
+# commits do not compete with dozens of other fleets. Keep the internal Agent
+# concurrency, every assertion, and the existing per-test watchdogs unchanged.
+[test-groups.hepta_agentd_product]
+max-threads = 1
+
+[[profile.default.overrides]]
+filter = '(package(codex-hepta-agentd) & (kind(test) | test(=runtime_tasks::service_generations::writer_tests::sqlite_writer_rotates_256_times_without_consuming_new_service_identities))) | (package(codex-hepta-infer-worker-host) & (test(=native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone) | test(=neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend)))'
+test-group = 'hepta_agentd_product'

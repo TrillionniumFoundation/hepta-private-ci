@@ -1109,3 +1109,10 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
         Some(first.committed_registry_anchor)
     );
 }
+
+#[cfg(unix)]
+#[path = "plasticity_runtime_frozen_tests.rs"]
+mod frozen_tests;
+
+#[path = "plasticity_runtime_legacy_deadline_tests.rs"]
+mod legacy_deadline_tests;

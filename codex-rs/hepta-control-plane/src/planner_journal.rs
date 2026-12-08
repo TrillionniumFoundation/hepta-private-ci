@@ -230,6 +230,10 @@ impl PlannerJournalV1 {
         if identity_digest.is_zero() || payload_digest.is_zero() {
             return Err(PlannerJournalError::EmptyDigest);
         }
+        // A previous selection cannot authorize replay after its decision is revoked.
+        if kind == PlannerJournalKindV1::SelectedPlan {
+            self.validate_semantics(kind, identity_digest, payload_digest)?;
+        }
         if let Some((existing_kind, existing_payload)) = self.identities.get(&identity_digest) {
             if *existing_kind == kind && *existing_payload == payload_digest {
                 return self

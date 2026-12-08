@@ -1,0 +1,80 @@
+name: Hepta hosted runner disk qualification (no promotion)
+
+on:
+  pull_request:
+    paths:
+      - "scripts/hepta_ci_runner_disk.py"
+      - "scripts/test_hepta_ci_runner_disk.py"
+      - "scripts/hepta_ci_scoped_disk.py"
+      - "scripts/hepta_ci_disk_admission.py"
+      - "scripts/tests/test_hepta_ci_disk_admission.py"
+      - ".github/workflows/blocking-ci.yml"
+      - ".github/workflows/hepta-hosted-runner-disk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hepta-hosted-runner-disk-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  disk-preflight:
+    name: Verify hosted SDK cleanup and disk headroom
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      DRIVER_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - name: Checkout exact candidate without credentials
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          # Source and driver are this exact commit; no history is consumed.
+          fetch-depth: 1
+
+      - name: Prove exact source identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          git diff --check
+
+      - name: Test path allowlist and hosted-only safety requirements
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m unittest -v scripts.test_hepta_ci_runner_disk
+
+      - name: Run actual hosted disk reclamation without mutating checkout
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h "$GITHUB_WORKSPACE"
+          python3 -I scripts/hepta_ci_runner_disk.py --apply --min-free-gib 20 --receipt "$RUNNER_TEMP/hepta-runner-disk.json"
+          df -h "$GITHUB_WORKSPACE"
+
+      - name: Verify the exact source remains unchanged
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --check
+          test "$(git --no-replace-objects rev-parse HEAD)" = "$SOURCE_SHA"
+          git --no-replace-objects diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=no)"
+
+      - name: Retain exact-source admission receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hepta-hosted-runner-disk-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hepta-runner-disk.json
+          if-no-files-found: error
+          retention-days: 14

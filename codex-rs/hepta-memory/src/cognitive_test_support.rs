@@ -10,6 +10,34 @@ use crate::MemoryRevisionDraft;
 use crate::MemoryVerification;
 use crate::SourceDraft;
 
+tokio::task_local! {
+    static LEASE_TEST_CLOCK: std::cell::Cell<u64>;
+}
+
+/// Scope a fixture clock to one async task; other tests retain the system clock.
+pub(crate) async fn with_lease_test_clock<T>(
+    now: u64,
+    future: impl std::future::Future<Output = T>,
+) -> T {
+    LEASE_TEST_CLOCK
+        .scope(std::cell::Cell::new(now), future)
+        .await
+}
+
+pub(crate) fn lease_test_now() -> Option<u64> {
+    LEASE_TEST_CLOCK.try_with(std::cell::Cell::get).ok()
+}
+
+pub(crate) fn advance_lease_test_clock(now: u64) {
+    LEASE_TEST_CLOCK.with(|clock| {
+        assert!(
+            now >= clock.get(),
+            "lease fixture clock must not move backwards"
+        );
+        clock.set(now);
+    });
+}
+
 pub(crate) fn agent_id(suffix: u8) -> AgentId {
     AgentId::parse(format!("00000000-0000-4000-8000-{suffix:012x}")).expect("valid agent id")
 }

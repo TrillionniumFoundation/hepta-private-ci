@@ -2481,6 +2481,8 @@ async fn seed_verified_agent_memory_with_receipt(
             },
         )
         .await?;
+    // Finish the fixture's SQLite workers before Agentd opens the same owner.
+    store.close().await;
     Ok((
         memory.id.memory_id.as_str().to_string(),
         citation.source_id.as_str().to_string(),

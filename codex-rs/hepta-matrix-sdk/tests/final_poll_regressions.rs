@@ -58,6 +58,9 @@ use tokio_util::sync::CancellationToken;
 
 type TestResult<T = ()> = Result<T, Box<dyn Error>>;
 
+#[path = "final_poll_regressions/quarantine_tests.rs"]
+mod quarantine_tests;
+
 const AGENT_ID: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
 const ROOM_ID: &str = "!allowed:example.test";
 const AGENT_USER_ID: &str = "@agent:example.test";

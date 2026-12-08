@@ -73,7 +73,7 @@ alias(
         "@rules_rs//rs/platforms/config:aarch64-pc-windows-gnullvm": ":v8_150_4_0_aarch64_pc_windows_gnullvm",
         "@rules_rs//rs/platforms/config:aarch64-pc-windows-msvc": ":v8_150_4_0_aarch64_pc_windows_msvc",
         "@rules_rs//rs/platforms/config:aarch64-unknown-linux-gnu": ":v8_150_4_0_aarch64_unknown_linux_gnu_bazel",
-        ":platform_aarch64_unknown_linux_musl": ":v8_150_4_0_aarch64_unknown_linux_musl_release_base",
+        ":platform_aarch64_unknown_linux_musl": ":v8_150_4_0_aarch64_unknown_linux_musl_release",
         "@rules_rs//rs/platforms/config:x86_64-apple-darwin": ":v8_150_4_0_x86_64_apple_darwin_bazel",
         "@rules_rs//rs/platforms/config:x86_64-pc-windows-gnullvm": ":v8_150_4_0_x86_64_pc_windows_gnullvm",
         "@rules_rs//rs/platforms/config:x86_64-pc-windows-msvc": ":v8_150_4_0_x86_64_pc_windows_msvc",
@@ -215,12 +215,26 @@ cc_static_library(
 )
 
 cc_static_library(
-    name = "v8_150_4_0_aarch64_unknown_linux_gnu_bazel",
+    name = "v8_150_4_0_aarch64_unknown_linux_gnu_bazel_base",
     features = V8_STATIC_LIBRARY_FEATURES,
     deps = [
         ":rusty_v8_custom_libcxx_runtime",
         ":v8_150_4_0_binding",
     ],
+)
+
+# V8 calls __clear_cache on ARM64 Linux, but Rust's builtins do not supply it.
+# Merge the pinned LLVM runtime into the archive consumed by the build script.
+# llvm-ar's L modifier expands archive members; s writes their symbol index.
+genrule(
+    name = "v8_150_4_0_aarch64_unknown_linux_gnu_bazel",
+    srcs = [
+        ":v8_150_4_0_aarch64_unknown_linux_gnu_bazel_base",
+        "@llvm//runtimes/compiler-rt:clang_rt.builtins.static",
+    ],
+    outs = ["libv8_150_4_0_aarch64_unknown_linux_gnu.a"],
+    cmd = '$(location @llvm//tools:llvm-ar) qcsL "$@" $(SRCS)',
+    tools = ["@llvm//tools:llvm-ar"],
 )
 
 cc_static_library(

@@ -42,6 +42,25 @@ pub(crate) async fn verify_schema(
                 "live authority schema differs from compiled migrations",
             ));
         }
+        let quick_check: String = sqlx::query_scalar("PRAGMA quick_check")
+            .fetch_one(pool)
+            .await
+            .map_err(storage)?;
+        if quick_check != "ok" {
+            return Err(AuthBusAuthorityError::CorruptState(
+                "authority quick_check failed after migration",
+            ));
+        }
+        let foreign_key_errors: i64 =
+            sqlx::query_scalar("SELECT COUNT(*) FROM pragma_foreign_key_check")
+                .fetch_one(pool)
+                .await
+                .map_err(storage)?;
+        if foreign_key_errors != 0 {
+            return Err(AuthBusAuthorityError::CorruptState(
+                "authority foreign key check failed after migration",
+            ));
+        }
         Ok(())
     }
     .await;

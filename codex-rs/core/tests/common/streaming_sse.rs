@@ -59,6 +59,34 @@ impl StreamingSseServer {
 pub async fn start_streaming_sse_server(
     responses: Vec<Vec<StreamingSseChunk>>,
 ) -> (StreamingSseServer, Vec<oneshot::Receiver<i64>>) {
+    start_streaming_sse_server_with_gate_placement(responses, FirstChunkGatePlacement::AfterHeaders)
+        .await
+}
+
+/// Hold the first gated chunk before sending HTTP response headers.
+///
+/// Request bodies are still captured immediately. This preserves the transport
+/// boundary of a delayed complete response without relying on elapsed time.
+pub async fn start_response_gated_sse_server(
+    responses: Vec<Vec<StreamingSseChunk>>,
+) -> (StreamingSseServer, Vec<oneshot::Receiver<i64>>) {
+    start_streaming_sse_server_with_gate_placement(
+        responses,
+        FirstChunkGatePlacement::BeforeHeaders,
+    )
+    .await
+}
+
+#[derive(Clone, Copy)]
+enum FirstChunkGatePlacement {
+    BeforeHeaders,
+    AfterHeaders,
+}
+
+async fn start_streaming_sse_server_with_gate_placement(
+    responses: Vec<Vec<StreamingSseChunk>>,
+    first_chunk_gate_placement: FirstChunkGatePlacement,
+) -> (StreamingSseServer, Vec<oneshot::Receiver<i64>>) {
     let listener = TcpListener::bind("127.0.0.1:0")
         .await
         .expect("bind streaming SSE server");
@@ -128,11 +156,18 @@ pub async fn start_streaming_sse_server(
                             };
                             requests.lock().await.push(body);
                             request_notify.notify_one();
-                            let Some((chunks, completion)) = take_next_stream(&state).await else {
+                            let Some((mut chunks, completion)) = take_next_stream(&state).await else {
                                 let _ = write_http_response(&mut stream, /*status*/ 500, "no responses queued", "text/plain").await;
                                 return;
                             };
 
+                            if matches!(first_chunk_gate_placement, FirstChunkGatePlacement::BeforeHeaders)
+                                && let Some(first) = chunks.first_mut()
+                                && let Some(gate) = first.gate.take()
+                                && gate.await.is_err()
+                            {
+                                return;
+                            }
                             if write_sse_headers(&mut stream).await.is_err() {
                                 return;
                             }

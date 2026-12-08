@@ -647,3 +647,12 @@ fn revoke_registry(
         )
         .expect("final-use revocation");
 }
+
+#[path = "canonical_temporal_tests.rs"]
+mod temporal;
+
+#[path = "canonical_verified_owner_tests.rs"]
+mod verified_owner;
+
+#[path = "canonical_registered_tests.rs"]
+mod registered_owner;

@@ -45,6 +45,13 @@ use crate::MemoryFederationScopeKind;
 use crate::ObjectiveStartOutcome;
 use crate::SessionIngress;
 
+#[path = "client_effect_chain.rs"]
+mod effect_chain;
+#[path = "client_objective_history.rs"]
+mod objective_history;
+#[path = "client_pon_packet.rs"]
+mod pon_packet;
+
 pub struct AgentdClient {
     socket_path: PathBuf,
     expected_agent_id: AgentId,
@@ -376,6 +383,56 @@ impl AgentdClient {
             .payload
         {
             AgentdPayload::RunReceipt(receipt) => Ok(receipt),
+            payload => unexpected(payload),
+        }
+    }
+
+    pub async fn run_mark_dispatched_bound(
+        &self,
+        run_id: String,
+        expected_revision: u64,
+        dispatch_binding_digest: String,
+        pre_effect_abort_digest: String,
+    ) -> Result<AgentRunReceipt, AgentdError> {
+        match self
+            .send(AgentdRequest::run_mark_dispatched_bound(
+                self.request_id(),
+                self.spawn_generation,
+                run_id,
+                expected_revision,
+                dispatch_binding_digest,
+                pre_effect_abort_digest,
+            ))
+            .await?
+            .payload
+        {
+            AgentdPayload::RunReceipt(receipt) => Ok(receipt),
+            payload => unexpected(payload),
+        }
+    }
+
+    pub async fn run_abort_before_effect(
+        &self,
+        run_id: String,
+        expected_revision: u64,
+        dispatch_binding_digest: String,
+        pre_effect_abort_nonce: String,
+        reason: String,
+    ) -> Result<AgentRunCancellation, AgentdError> {
+        match self
+            .send(AgentdRequest::run_abort_before_effect(
+                self.request_id(),
+                self.spawn_generation,
+                run_id,
+                expected_revision,
+                dispatch_binding_digest,
+                pre_effect_abort_nonce,
+                reason,
+            ))
+            .await?
+            .payload
+        {
+            AgentdPayload::RunCancellation(cancellation) => Ok(cancellation),
             payload => unexpected(payload),
         }
     }
@@ -717,6 +774,11 @@ impl AgentdClient {
 
     async fn send(&self, request: AgentdRequest) -> Result<AgentdResponse, AgentdError> {
         let expected_request_id = request.request_id;
+        let read_timeout = request
+            .method
+            .pon_packet_control_timeout_ms()
+            .map(|millis| Duration::from_millis(millis) + self.timeout)
+            .unwrap_or(self.timeout);
         let stream = timeout(self.timeout, UnixStream::connect(&self.socket_path))
             .await
             .map_err(|_| AgentdError::Protocol("agentd control connect timed out".to_string()))??;
@@ -733,7 +795,7 @@ impl AgentdClient {
             .map_err(|_| AgentdError::Protocol("agentd control write timed out".to_string()))??;
         let mut reader = BufReader::new(reader).take(MAX_CONTROL_FRAME_BYTES + 1);
         let mut response_bytes = Vec::new();
-        let count = timeout(self.timeout, reader.read_until(b'\n', &mut response_bytes))
+        let count = timeout(read_timeout, reader.read_until(b'\n', &mut response_bytes))
             .await
             .map_err(|_| AgentdError::Protocol("agentd control read timed out".to_string()))??;
         if count == 0 || count as u64 > MAX_CONTROL_FRAME_BYTES || !response_bytes.ends_with(b"\n")

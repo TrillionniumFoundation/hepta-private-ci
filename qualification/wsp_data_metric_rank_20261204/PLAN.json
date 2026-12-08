@@ -1,0 +1,53 @@
+{
+  "candidates": 720,
+  "compilers": [
+    "data_metric",
+    "weight_svd"
+  ],
+  "encoder_calls_authorized": 0,
+  "families": [
+    "replacement",
+    "edit_original"
+  ],
+  "fit_wall_cap_seconds": 240,
+  "fresh_blind_claimed": false,
+  "gradient_updates_authorized": 0,
+  "historically_exposed_test": true,
+  "identity": "hepta-wsp-rank-compiler-20261204-v1",
+  "lambda_selection": "fixed prior validation-selected ridge candidate; no new selection",
+  "numerical_acceptance": "floating numerical residual <=1e-8; no outward global arithmetic certificate",
+  "prior_seal": {
+    "bytes": 83948,
+    "path": "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/SELECTION_SEAL.json",
+    "sha256": "945a88c397dea983c15c3581f2a0520431b38e9fb188e4719ad81571812ad116"
+  },
+  "ranks": [
+    1,
+    2,
+    4,
+    8,
+    11
+  ],
+  "references": 108,
+  "remote_root": "/home/qian-qi/.local/state/hcsn-wsp-rank-compiler-20261204-v1",
+  "representations": "all 36 native; 12 arms x 3 seeds",
+  "resource": {
+    "blas_threads": 1,
+    "cloud_gpu_allocations": 0,
+    "cpu_quota_percent": 100,
+    "host": "rog",
+    "memory_max_bytes": 2147483648,
+    "nice": 19,
+    "rationale": "small CPU linear algebra on already retained feature arrays; avoids re-encoding or transferring caches"
+  },
+  "schema": "data_metric_rank_compiler_plan_v1",
+  "scope": "fixed-feature quadratic compiler only; no production or market-value claim",
+  "selection": "none",
+  "source_sha256": {
+    "THEOREM.md": "030c45932bea2f9a5cd4247bfc430d231145571114fdc6f4533e765b8e5b6f2e",
+    "compile_heads.py": "46414a7c019d63f0835d37480ea8c61dd72fa38aefa87fe1d190a62a1c56ee23",
+    "evaluate_heads.py": "b948b80027ad738f845e6ab440893d5f472af174d3827e67c7bef6e8402a9a86",
+    "readout_common.py": "5b49c0520cc19c4a7f8879680308024eca2b842b2e6714dc9e4ed6bb5fa64741"
+  },
+  "test_wall_cap_seconds": 120
+}

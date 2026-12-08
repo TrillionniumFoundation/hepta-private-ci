@@ -230,6 +230,7 @@ async fn assert_legacy_oauth_without_starting_an_mcp_session(
                     discovery?,
                     Some(StreamableHttpOAuthDiscovery {
                         scopes_supported: Some(vec!["mcp:read".to_string()]),
+                        initial_scopes: None,
                     }),
                 );
             }

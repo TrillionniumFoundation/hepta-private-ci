@@ -1,0 +1,264 @@
+"""Locked public counterfactual-information gradient follow-up; no private inputs."""
+from __future__ import annotations
+import hashlib, importlib.util, json, os, resource, subprocess, sys, tarfile, time, traceback
+from datetime import datetime, timezone
+from pathlib import Path
+for k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS'): os.environ[k]='2'
+os.environ['CUBLAS_WORKSPACE_CONFIG']=':4096:8'
+START=time.perf_counter()
+OUT=Path.cwd()/'result.json'
+PREVIOUS=Path('/content/hepta_jobs/fc7631b3-c105-4fac-9f2b-9534b1e6feb0/work')
+COMMIT='297c24db4b63c09a78d3552ac5f90865eaf95c9a'
+REPORT={'schema':'wsp_scan_counterfactual_followup_v1','status':'starting','started_utc':datetime.now(timezone.utc).isoformat(),'previous_65_row_diagnostics':[],'candidate_records':[],'training_trajectories':[],'timings':{},'model_api_calls':0,'private_trading_data':False}
+
+def sha(b):return hashlib.sha256(b).hexdigest()
+def record():
+ REPORT['elapsed_seconds']=time.perf_counter()-START
+ OUT.write_text(json.dumps(REPORT,indent=2,allow_nan=False)+'\n')
+def emit(event,**values):
+ print(json.dumps({'event':event,'elapsed_seconds':time.perf_counter()-START,**values}),flush=True);record()
+def require(x,msg):
+ if not x:raise RuntimeError(msg)
+
+def main():
+ import numpy as np
+ import torch
+ import base64,gzip
+ global PREVIOUS
+ if not PREVIOUS.exists():
+  PREVIOUS=Path.cwd()/'recovered_public_prior'
+  PREVIOUS.mkdir()
+  (PREVIOUS/'result.json').write_bytes(gzip.decompress(base64.b64decode(PRIOR_RESULT_GZIP_BASE64)))
+  bootstrap=PREVIOUS/'scan_compare_work';bootstrap.mkdir()
+  r=bootstrap/'WeightCode'
+  subprocess.run(['git','clone','--quiet','--depth','1','https://github.com/Gen-Verse/WeightCode.git',str(r)],check=True,timeout=180)
+  if subprocess.check_output(['git','rev-parse','HEAD'],cwd=r,text=True).strip()!=COMMIT:
+   subprocess.run(['git','fetch','--quiet','--depth','1','origin',COMMIT],cwd=r,check=True,timeout=120)
+   subprocess.run(['git','checkout','--quiet',COMMIT],cwd=r,check=True)
+  sys.path.insert(0,str(r))
+  from weightcode.examples.fetch import hf_files,checked_files
+  from weightcode.examples.scan import INSTANCE_ID,SESSION_PREFIXES,SCAN_RAW_URL
+  from weightcode.data import scan as bs
+  from weightcode.baselines.instance_io import load_instance as bootstrap_instance
+  from weightcode.common.identity import save_params as bootstrap_save,params_sha256 as bootstrap_sha
+  dl=bootstrap/'downloads'
+  hf_files([f'weights/instances/{INSTANCE_ID}/',*SESSION_PREFIXES],dl/'hf')
+  checked_files({p:SCAN_RAW_URL.format(commit=bs.SCAN_COMMIT,path=p) for p in bs.RAW_SHA256},bs.RAW_SHA256,dl/'scan')
+  oldbase=bootstrap_instance(dl/'hf/weights/instances'/INSTANCE_ID).params
+  child={k:v.copy() for k,v in oldbase.items()}
+  for item in VERIFIED_CHILD_BITS:
+   index=tuple(np.asarray(item['indices'],dtype=int).T)
+   child[item['tensor']][index]=np.asarray(item['bits'],dtype=np.uint32).view(np.float32)
+  require(bootstrap_sha(child)=='6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0','RECOVERED_CHILD_HASH_CHANGED')
+  bootstrap_save(PREVIOUS/'wsp_111.npz',child)
+  REPORT['infrastructure_recovery']={'old_job':'78966793-1d06-4446-9b1d-7a519a7f5579','old_state':'unknown','old_runtime_observation':'fixed_cloud_runtime_no_longer_exists','old_job_redispatched':False,'public_child_exact_hash_reconstructed':True,'numerical_protocol_changed':False}
+ from torch.nn import functional as F
+ prior_raw=(PREVIOUS/'result.json').read_bytes()
+ require(sha(prior_raw)=='edf5528d5996eb90f28e46443ba09c152bfae0e2874768c15cf7dbff61c1dd6d','PRIOR_RESULT_CHANGED')
+ prior=json.loads(prior_raw)
+ repo=PREVIOUS/'scan_compare_work/WeightCode'
+ require(subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip()==COMMIT,'UPSTREAM_CHANGED')
+ sys.path.insert(0,str(repo))
+ from weightcode.baselines.instance_io import load_instance
+ from weightcode.baselines.fit.seqgrad import rebuild,seq_parity
+ from weightcode.common.identity import params_sha256,count_changed,save_params,load_params
+ from weightcode.data import scan as S
+ from weightcode.evalkit.metrics import rows_right
+ from weightcode.examples.scan import INSTANCE_ID,SESSION_ID,TEST_SHA256
+ from weightcode.models import transformer as T
+ require(torch.cuda.is_available(),'GPU_REQUIRED')
+ torch.set_num_threads(2);torch.use_deterministic_algorithms(True)
+ torch.backends.cudnn.benchmark=False;torch.backends.cudnn.deterministic=True
+ torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
+ torch.set_float32_matmul_precision('highest')
+ REPORT['environment']={'python':sys.version,'numpy':np.__version__,'torch':torch.__version__,'gpu':torch.cuda.get_device_name(0),'tf32':False,'threads':2}
+ dl=PREVIOUS/'scan_compare_work/downloads'
+ instance=load_instance(dl/'hf/weights/instances'/INSTANCE_ID);base=instance.params
+ full=load_params(PREVIOUS/'wsp_111.npz')
+ require(params_sha256(base)==prior['parent_sha256'],'PARENT_CHANGED')
+ require(params_sha256(full)=='6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0','PUBLISHED_CHILD_CHANGED')
+ built=S.build_condition_splits(dl/'scan','addprim_jump')
+ require(params_sha256(built.sealed)==TEST_SHA256,'TEST_CHANGED')
+ evidence=instance.evidence
+ fitx=np.concatenate([evidence['x_prim'],evidence['x_old']]);fity=np.concatenate([evidence['y_prim'],evidence['y_old']])
+ require(params_sha256({'x':fitx,'y':fity})==prior['fit_content_sha256'],'EXPERIENCE_CHANGED')
+ require(len(fitx)==65,'EXPERIENCE_SIZE')
+ REPORT['parent_sha256']=params_sha256(base)
+ REPORT['fit_content_sha256']=params_sha256({'x':fitx,'y':fity})
+ REPORT['previous_result_sha256']=sha(prior_raw)
+ REPORT['protocol_sha256']=PROTOCOL_SHA
+ Path('protocol.json').write_text(FROZEN_PROTOCOL)
+ require(sha(Path('protocol.json').read_bytes())==PROTOCOL_SHA,'PROTOCOL_CHANGED')
+
+ def canonical_logits(p,x):
+  return np.concatenate([instance.forward(p,x[i:i+128]) for i in range(0,len(x),128)])
+ def infer(p,x):return canonical_logits(p,x).argmax(-1)
+ def diag(p):
+  ll=canonical_logits(p,fitx);pp=ll.argmax(-1);rr=rows_right(fity,pp)
+  labelled=fity!=S.IGNORE;z=ll[labelled].astype(np.float64);y=fity[labelled]
+  z=z-z.max(axis=1,keepdims=True);loss=(np.log(np.exp(z).sum(axis=1))-z[np.arange(len(y)),y]).mean()
+  return {'primitive_correct':int(rr[:1].sum()),'primitive_rows':1,'old_experience_correct':int(rr[1:].sum()),'old_experience_rows':64,'mean_token_ce_f64':float(loss)}
+ REPORT['base_fit_diagnostic']=diag(base);REPORT['wsp_fit_diagnostic']=diag(full)
+ emit('fit_baselines',base=REPORT['base_fit_diagnostic'],published_wsp=REPORT['wsp_fit_diagnostic'])
+
+ # Recreate old snapshots exactly, then inspect fit behavior only. No test access.
+ components=('tok_emb.weight','head.weight','head.bias')
+ prior_records={v['id']:v for v in prior['candidate_records']}
+ def trajectory(family,lr,x,y,checkpoints,mixture=None):
+  torch.manual_seed(0);model=rebuild(base).cuda();named=dict(model.named_parameters())
+  support={k:torch.from_numpy((full[k]!=base[k]).astype(np.float32)).cuda() for k in components}
+  trainable=list(named) if family=='adam_full' else list(components)
+  for name,p in named.items():p.requires_grad_(name in trainable)
+  optimizer=torch.optim.Adam([named[k] for k in trainable],lr=lr,betas=(.9,.999),eps=1e-8,weight_decay=0,foreach=False)
+  rng=np.random.default_rng(17004)
+  if mixture is None:xx=torch.from_numpy(x).cuda();yy=torch.from_numpy(y).cuda()
+  else:
+   pools=[(torch.from_numpy(a).cuda(),torch.from_numpy(b).cuda(),n) for a,b,n in mixture]
+  snapshots=[];torch.cuda.synchronize();tick=time.perf_counter()
+  for step in range(1,max(checkpoints)+1):
+   if mixture is not None:
+    batches=[]
+    for a,b,n in pools:
+     idx=torch.from_numpy(rng.integers(0,len(a),n)).cuda();batches.append((a[idx],b[idx]))
+    xx=torch.cat([a for a,b in batches]);yy=torch.cat([b for a,b in batches])
+   optimizer.zero_grad(set_to_none=True);ll=model(xx)
+   loss=F.cross_entropy(ll.reshape(-1,ll.shape[-1]),yy.reshape(-1),ignore_index=-1);loss.backward()
+   if family=='adam_same257':
+    for k in trainable:named[k].grad.mul_(support[k])
+   optimizer.step()
+   if step in checkpoints:
+    torch.cuda.synchronize();p=T.export_seq_params(model)
+    if family=='adam_same257':
+     for k in base:
+      mask=full[k]!=base[k] if k in components else np.zeros_like(base[k],dtype=bool)
+      require(np.array_equal(p[k][~mask],base[k][~mask]),'MASK_CHANGED')
+    snapshots.append((step,p,float(loss.detach().cpu()),time.perf_counter()-tick))
+  torch.cuda.synchronize();duration=time.perf_counter()-tick
+  del model,optimizer,named,support,xx,yy,ll,loss
+  if mixture is not None:del pools,batches
+  torch.cuda.empty_cache()
+  return snapshots,duration
+ tick=time.perf_counter()
+ for family,lrs in (('adam_same257',(1e-3,1e-2)),('adam_full',(1e-5,1e-4))):
+  for lr in lrs:
+   snaps,seconds=trajectory(family,lr,fitx,fity,(10,30,100,300))
+   for step,p,loss,elapsed in snaps:
+    cid=f'{family}_lr{lr:g}_step{step}'
+    actual=params_sha256(p);require(actual==prior_records[cid]['params_sha256'],'OLD_TRAJECTORY_HASH_MISMATCH:'+cid)
+    REPORT['previous_65_row_diagnostics'].append({'id':cid,'params_sha256':actual,'hash_matches_previous':True,'last_pre_step_loss':loss,**diag(p)})
+   emit('old_trajectory_verified',family=family,lr=lr,training_seconds=seconds)
+ REPORT['timings']['previous_trajectory_diagnostics_seconds']=time.perf_counter()-tick
+
+ # Exactly the author's command enumeration and input encoding, without grammar labels.
+ program=dl/'hf/records/sessions'/SESSION_ID/'final/centroid_meanrow_floor.py'
+ require(sha(program.read_bytes())=='b003c6b9e7a03a3d367633b600cb2ca8cac11cde428ea12b55bdc60362fc5320','EDITOR_SOURCE_CHANGED')
+ spec=importlib.util.spec_from_file_location('frozen_public_program',program);mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+ commands=mod._commands();cs=[c for c in commands if 'jump' in c.split() and c!='jump'][::8]
+ old=[c for c in commands if 'jump' not in c.split()]
+ layout=json.loads((instance.instance_dir/'model_spec.json').read_text());toks={t['name']:t['id'] for t in layout['input']['tokens']};classes=list(layout['classes'])
+ out_id=toks['OUT'];n_out=int((fitx[0]==out_id).sum());seq_len=int(layout['input']['shape'][0]);pad=int(layout['input'].get('pad_id',0))
+ def enc(c):
+  row=[toks['BOS']]+[toks[w] for w in c.split()]+[toks['SEP']]+[out_id]*n_out
+  return row+[pad]*(seq_len-len(row))
+ prim=['walk','look','run'];pc=[classes.index('I_'+p.upper()) for p in prim];jc=classes.index('I_JUMP')
+ refs=[];pidx=[]
+ for c in cs:
+  words=c.split();p=next(p for p in prim if p not in words)
+  refs.append(' '.join(p if t=='jump' else t for t in words));pidx.append(pc[prim.index(p)])
+ xj=np.asarray([enc(c) for c in cs],dtype=np.int64);xr=np.asarray([enc(c) for c in refs],dtype=np.int64);xo=np.asarray([enc(c) for c in old],dtype=np.int64)
+ require((len(xj),len(xr),len(xo))==(964,964,13203),'QUERY_COUNTS_CHANGED')
+ tick=time.perf_counter();lr=canonical_logits(base,xr);pj=lr.argmax(-1)
+ pj=np.where(pj==np.asarray(pidx)[:,None],jc,pj)
+ yj=np.where(xj==out_id,pj,-1);yo=np.where(xo==out_id,infer(base,xo),-1)
+ # Same centroid query information as the editor; its logits are diagnostic only.
+ centroid=dict(base);centroid['tok_emb.weight']=full['tok_emb.weight']
+ lc=canonical_logits(centroid,xj);jslot=(lr.argmax(-1)==np.asarray(pidx)[:,None])&(xj==out_id)
+ margins=lc[...,pc][jslot].max(-1)-lc[...,pc][jslot].mean(-1)
+ REPORT['counterfactual_information']={'jump_rows':len(xj),'reference_rows':len(xr),'old_rows':len(xo),'forward_rows':len(xj)+len(xr)+len(xo),'new_teacher_targets_sha256':params_sha256({'x':xj,'y':yj}),'old_teacher_targets_sha256':params_sha256({'x':xo,'y':yo}),'centroid_asymmetry_p99':float(np.percentile(margins,99)),'no_grammar_ground_truth_generated':True}
+ REPORT['timings']['counterfactual_teacher_seconds']=time.perf_counter()-tick
+ query_set={a.tobytes() for a in np.concatenate([xj,xr,xo,fitx])}
+ def unseen(x):return np.asarray([a.tobytes() not in query_set for a in x],dtype=bool)
+ vnew=built.private['V_check'];vold=built.private['old_check'];nc=len(vnew['x'])
+ checkx=np.concatenate([vnew['x'],vold['x']]);checky=np.concatenate([vnew['y'],vold['y']]);ucheck=unseen(vnew['x'])
+ require(ucheck.any(),'NO_UNQUERIED_VALIDATION')
+ # Input intersection only; no test targets used for selection.
+ test=built.sealed;nt=int((test['part']==S.PART_NEW).sum());utest=unseen(test['x'][:nt])
+ REPORT['query_overlap']={'unique_training_or_program_query_inputs':len(query_set),'new_validation_rows':nc,'new_validation_queried':int((~ucheck).sum()),'new_validation_unqueried':int(ucheck.sum()),'new_test_rows':nt,'new_test_queried':int((~utest).sum()),'new_test_unqueried':int(utest.sum()),'old_validation_queried':int((~unseen(vold['x'])).sum()),'old_test_queried':int((~unseen(test['x'][nt:])).sum()),'fresh_blind_cohort':False}
+ parityx=np.concatenate([fitx,xj[:32],xr[:32]])
+ def parity(p):
+  m=rebuild(p);cpu_diff,bound=seq_parity(m,p,instance.forward,parityx)
+  with torch.no_grad():
+   ref=canonical_logits(p,parityx);got=m.cuda()(torch.from_numpy(parityx).cuda()).cpu().numpy()
+  diff=float(np.abs(got.astype(float)-ref.astype(float)).max())
+  require(diff<=bound,'GPU_PARITY_FAILED')
+  return {'cpu_max_abs_difference':cpu_diff,'gpu_max_abs_difference':diff,'bound':bound,'gpu_argmax_disagreements':int((got.argmax(-1)!=ref.argmax(-1)).sum())}
+ REPORT['base_extended_parity']=parity(base)
+ emit('counterfactual_information_ready',queries=REPORT['counterfactual_information'],overlap=REPORT['query_overlap'])
+
+ basepred=infer(base,checkx);baseright=rows_right(checky,basepred)
+ candidates={'base':base,'published_wsp':full};families={}
+ def score(family,cid,p,config,train_seconds=0.,check_parity=False):
+  tick=time.perf_counter();pred=basepred if cid=='base' else infer(p,checkx);rr=rows_right(checky,pred)
+  rec={'family':family,'id':cid,'params_sha256':params_sha256(p),'changed':count_changed(base,p),'configuration':config,'training_seconds':train_seconds,'fit_diagnostic':diag(p)}
+  for key,idx in [('new',np.arange(nc)),('new_unqueried',np.flatnonzero(ucheck)),('old',np.arange(nc,len(checky)))]:
+   a,b=rr[idx],baseright[idx];rec[key]={'n':len(a),'correct':int(a.sum()),'fixed':int((a&~b).sum()),'broken':int((~a&b).sum()),'score':int(a.sum())-int(b.sum())}
+  rec['primary_joint_score']=rec['new_unqueried']['score']+rec['old']['score']
+  if check_parity:rec['parity']=parity(p)
+  rec['evaluation_seconds']=time.perf_counter()-tick
+  REPORT['candidate_records'].append(rec);candidates[cid]=p;families.setdefault(family,[]).append(rec)
+  emit('candidate_scored',**{k:rec[k] for k in ('family','id','new','new_unqueried','old','primary_joint_score')})
+ score('fixed','base',base,{})
+ score('fixed','published_wsp',full,{})
+ mixture=[(xj,yj,64),(xo,yo,56),(fitx,fity,8)]
+ for family,lrs in (('adam_same257',(1e-3,1e-2)),('adam_full',(1e-5,1e-4))):
+  for lr in lrs:
+   snaps,seconds=trajectory(family,lr,None,None,(100,300),mixture)
+   REPORT['training_trajectories'].append({'family':family,'lr':lr,'steps':300,'seconds':seconds,'forward_rows':38400,'backward_rows':38400})
+   emit('new_trajectory_complete',family=family,lr=lr,seconds=seconds)
+   for step,p,loss,elapsed in snaps:score(family,f'{family}_cf_lr{lr:g}_step{step}',p,{'lr':lr,'steps':step,'last_pre_step_loss':loss},elapsed,True)
+
+ baseline=next(r for r in REPORT['candidate_records'] if r['id']=='base')
+ selections={}
+ for family in ('adam_same257','adam_full'):
+  eligible=[baseline]+families[family]
+  primary=max(eligible,key=lambda r:(r['primary_joint_score'],-r['changed']))
+  retained=[r for r in eligible if r['old']['score']>=0]
+  secondary=max(retained,key=lambda r:(r['new_unqueried']['score'],-r['changed']))
+  selections[family]={'joint':primary['id'],'retention':secondary['id']}
+ REPORT['selections']=selections;REPORT['selection_frozen_before_test_utc']=datetime.now(timezone.utc).isoformat()
+ Path('selection_before_test.json').write_text(json.dumps(selections,indent=2)+'\n')
+ emit('selection_frozen',selections=selections)
+ ids=list(dict.fromkeys(['base','published_wsp']+[v for row in selections.values() for v in row.values()]))
+ if (PREVIOUS/'selected_test_predictions.npz').exists():
+  oldpred=np.load(PREVIOUS/'selected_test_predictions.npz');base_test=oldpred['base'];published_test=oldpred['wsp_111']
+ else:
+  base_test=infer(base,test['x']);published_test=infer(full,test['x'])
+ rrbase=rows_right(test['y'],base_test)
+ results=[];predictions={'targets':test['y'],'base':base_test,'new_unqueried_mask':utest}
+ for cid in ids:
+  p=candidates[cid]
+  if cid=='base':pred=base_test
+  elif cid=='published_wsp':pred=published_test
+  else:pred=infer(p,test['x'])
+  rr=rows_right(test['y'],pred);rec={'id':cid,'params_sha256':params_sha256(p),'changed':count_changed(base,p)}
+  for part,idx in [('new',np.arange(nt)),('new_unqueried',np.flatnonzero(utest)),('old',np.arange(nt,len(rr)))]:
+   a,b=rr[idx],rrbase[idx];rec[part]={'n':len(a),'correct':int(a.sum()),'accuracy':float(a.mean()),'fixed':int((a&~b).sum()),'broken':int((~a&b).sum())}
+  results.append(rec);predictions[cid]=pred;save_params(Path(cid+'.npz'),p)
+  emit('test_scored',result=rec)
+ REPORT['test_results']=results
+ np.savez_compressed('selected_predictions.npz',**predictions)
+ REPORT['counters']={'diagnostic_reconstruction_adam_steps':1200,'new_counterfactual_adam_steps':1200,'diagnostic_forward_rows':78000,'diagnostic_backward_rows':78000,'new_forward_rows':153600,'new_backward_rows':153600,'new_gradient_candidates':8,'test_selected_model_count':len(ids),'language_model_calls':0,'private_trading_data':False}
+ REPORT['limits']=json.loads(FROZEN_PROTOCOL)['limits']
+ REPORT['status']='completed';REPORT['completed_utc']=datetime.now(timezone.utc).isoformat();emit('completed')
+ with tarfile.open('counterfactual_artifacts.tar.gz','w:gz') as t:
+  for p in [OUT,Path('protocol.json'),Path('selection_before_test.json'),Path('selected_predictions.npz')]+[Path(cid+'.npz') for cid in ids]:t.add(p,arcname=p.name)
+
+PRIOR_RESULT_GZIP_BASE64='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'
+VERIFIED_CHILD_BITS=[{'tensor': 'tok_emb.weight', 'indices': [[7, 0], [7, 1], [7, 2], [7, 3], [7, 4], [7, 5], [7, 6], [7, 7], [7, 8], [7, 9], [7, 10], [7, 11], [7, 12], [7, 13], [7, 14], [7, 15], [7, 16], [7, 17], [7, 18], [7, 19], [7, 20], [7, 21], [7, 22], [7, 23], [7, 24], [7, 25], [7, 26], [7, 27], [7, 28], [7, 29], [7, 30], [7, 31], [7, 32], [7, 33], [7, 34], [7, 35], [7, 36], [7, 37], [7, 38], [7, 39], [7, 40], [7, 41], [7, 42], [7, 43], [7, 44], [7, 45], [7, 46], [7, 47], [7, 48], [7, 49], [7, 50], [7, 51], [7, 52], [7, 53], [7, 54], [7, 55], [7, 56], [7, 57], [7, 58], [7, 59], [7, 60], [7, 61], [7, 62], [7, 63], [7, 64], [7, 65], [7, 66], [7, 67], [7, 68], [7, 69], [7, 70], [7, 71], [7, 72], [7, 73], [7, 74], [7, 75], [7, 76], [7, 77], [7, 78], [7, 79], [7, 80], [7, 81], [7, 82], [7, 83], [7, 84], [7, 85], [7, 86], [7, 87], [7, 88], [7, 89], [7, 90], [7, 91], [7, 92], [7, 93], [7, 94], [7, 95], [7, 96], [7, 97], [7, 98], [7, 99], [7, 100], [7, 101], [7, 102], [7, 103], [7, 104], [7, 105], [7, 106], [7, 107], [7, 108], [7, 109], [7, 110], [7, 111], [7, 112], [7, 113], [7, 114], [7, 115], [7, 116], [7, 117], [7, 118], [7, 119], [7, 120], [7, 121], [7, 122], [7, 123], [7, 124], [7, 125], [7, 126], [7, 127]], 'bits': [1027407595, 1022598082, 1019357381, 999663523, 3177563005, 3164312740, 3148573063, 3167748662, 1014084317, 1035855270, 3162635873, 3156189408, 3176888033, 1034119279, 1023004316, 3169881776, 3175439102, 1022886453, 1027887868, 1040517196, 1028105078, 3180672482, 1005411592, 1023168523, 1020258308, 3156999938, 3153589201, 3163297032, 1033340493, 1009659985, 1029686170, 3177757241, 1025660366, 1020945261, 3177350583, 1013244120, 1027034596, 1025856379, 3186935336, 3127686315, 3174839589, 3163968961, 1027066405, 1030218480, 3178026430, 3167641438, 1022496881, 3178207504, 1003285098, 3157748633, 1036993090, 1027086754, 1027045258, 1012137142, 1015208986, 3179715824, 1019586639, 1025558010, 1030912876, 3178253860, 1011173938, 1030612255, 1010803034, 3184296136, 1028152951, 3158361776, 3163940970, 3170862089, 3144580824, 1038002161, 1026394192, 3179719967, 3162411444, 3170238477, 1032848860, 3182762735, 3171183742, 1020192525, 3183512869, 3168045283, 3128579428, 3180321409, 963079616, 3181555995, 3167213387, 3160597268, 1015736864, 1034358785, 1009943065, 3185103278, 1007772493, 1028134286, 1034733760, 1004539073, 3164071124, 3185459696, 3175582535, 3169318937, 3140256867, 1011190553, 1018459507, 3170314396, 1021363654, 3169611996, 1016207380, 1012289849, 1017834214, 992094320, 1030716133, 1007479710, 3160849457, 3162191300, 1011261712, 1021172310, 3168248174, 3162622371, 3171419808, 3168052607, 3174547071, 1011326146, 983876841, 1025322673, 1010248597, 1032930164, 3171065419, 1033600309, 3162850446, 3181355442]}, {'tensor': 'head.weight', 'indices': [[3, 0], [3, 1], [3, 2], [3, 3], [3, 4], [3, 5], [3, 6], [3, 7], [3, 8], [3, 9], [3, 10], [3, 11], [3, 12], [3, 13], [3, 14], [3, 15], [3, 16], [3, 17], [3, 18], [3, 19], [3, 20], [3, 21], [3, 22], [3, 23], [3, 24], [3, 25], [3, 26], [3, 27], [3, 28], [3, 29], [3, 30], [3, 31], [3, 32], [3, 33], [3, 34], [3, 35], [3, 36], [3, 37], [3, 38], [3, 39], [3, 40], [3, 41], [3, 42], [3, 43], [3, 44], [3, 45], [3, 46], [3, 47], [3, 48], [3, 49], [3, 50], [3, 51], [3, 52], [3, 53], [3, 54], [3, 55], [3, 56], [3, 57], [3, 58], [3, 59], [3, 60], [3, 61], [3, 62], [3, 63], [3, 64], [3, 65], [3, 66], [3, 67], [3, 68], [3, 69], [3, 70], [3, 71], [3, 72], [3, 73], [3, 74], [3, 75], [3, 76], [3, 77], [3, 78], [3, 79], [3, 80], [3, 81], [3, 82], [3, 83], [3, 84], [3, 85], [3, 86], [3, 87], [3, 88], [3, 89], [3, 90], [3, 91], [3, 92], [3, 93], [3, 94], [3, 95], [3, 96], [3, 97], [3, 98], [3, 99], [3, 100], [3, 101], [3, 102], [3, 103], [3, 104], [3, 105], [3, 106], [3, 107], [3, 108], [3, 109], [3, 110], [3, 111], [3, 112], [3, 113], [3, 114], [3, 115], [3, 116], [3, 117], [3, 118], [3, 119], [3, 120], [3, 121], [3, 122], [3, 123], [3, 124], [3, 125], [3, 126], [3, 127]], 'bits': [1033287084, 1061822787, 1024113032, 3206932860, 1042207896, 1041455445, 3207476297, 987632725, 3209535922, 3195555905, 3186397884, 1068570761, 3207300127, 3208831464, 1053900661, 1057812357, 1041257110, 1063151514, 3214078329, 3194761349, 3208218292, 1047597594, 1042005027, 1051022672, 1050679021, 3199951229, 3212221320, 3195789841, 1053006545, 1049302387, 3201893692, 3206238940, 3206248776, 3211499071, 3198451932, 1052189299, 1049837906, 1039088082, 3206008195, 3202470891, 3148892368, 1069401188, 1056911784, 3199360153, 1048071227, 1065395092, 3188933024, 3210293556, 1033520736, 1054276847, 3180780654, 1049550670, 1054265552, 3192224718, 3213023933, 1061778446, 3177582988, 3199972269, 1059882974, 1020256604, 1050887867, 1063018386, 3213354627, 3204455299, 3181707998, 1057330979, 3204964133, 3178819647, 3217146913, 3210300410, 1057131828, 1047266588, 3195872754, 3205020820, 3219411605, 1043644612, 3192236665, 1053832872, 1015756489, 3201315293, 3197659102, 1067400389, 3209610648, 1052870427, 1073586011, 1066336207, 3187293499, 1055460723, 1052762493, 3204993335, 3204912004, 3214376061, 3185239698, 1058297863, 1071699712, 1027144712, 3200314993, 1059654875, 1065446172, 1052158619, 3206967085, 1040986990, 1050168640, 3207916918, 3196659187, 1043495291, 1052463792, 3215477870, 3199034809, 3206160387, 1036491142, 3196442352, 3212141300, 3199931867, 3198150681, 3146204256, 1049643793, 1069809818, 1043971368, 3209312789, 3222016584, 3192144248, 1080690198, 1068311536, 1058929196, 3204476820, 1058106424, 3197400086]}, {'tensor': 'head.bias', 'indices': [[3]], 'bits': [1089836560]}]
+
+# Literal predeclared protocol injected before the cloud payload is submitted.
+FROZEN_PROTOCOL = '{\n  "schema": "wsp_scan_counterfactual_followup_protocol_v1",\n  "frozen_at_utc": "2026-12-04T06:39:00Z",\n  "status": "exploratory_followup_frozen_before_new_candidate_training",\n  "previous_job_id": "fc7631b3-c105-4fac-9f2b-9534b1e6feb0",\n  "previous_result_sha256": "edf5528d5996eb90f28e46443ba09c152bfae0e2874768c15cf7dbff61c1dd6d",\n  "previous_work": "/content/hepta_jobs/fc7631b3-c105-4fac-9f2b-9534b1e6feb0/work",\n  "upstream_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",\n  "author_program_sha256": "b003c6b9e7a03a3d367633b600cb2ca8cac11cde428ea12b55bdc60362fc5320",\n  "objectives": [\n    "Reconstruct the four previous 65-row Adam trajectories and require all 16 snapshot hashes to match; measure primitive and replay exact-match and CE without new test selection",\n    "Compare gradient learning given the counterfactual function-query information available to the published WSP program",\n    "Separate previously queried from unqueried public evaluation commands and expose all overlap"\n  ],\n  "fit_information": {\n    "published_experience": 65,\n    "jump_counterfactual_commands": 964,\n    "reference_replacement_commands": 964,\n    "old_grammar_teacher_queries": 13203,\n    "new_pseudo_targets": "Base reference predictions, replacing the absent known primitive output class with I_JUMP; ignore all non-OUT slots",\n    "old_pseudo_targets": "Base own argmax predictions on all OUT slots; no grammar interpreter targets",\n    "centroid_jump_queries": "Repeat the same 964 centroid-embedding queries used by the editor for a recorded diagnostic; they do not generate labels",\n    "external_oracle_labels": false,\n    "public_test_commands_can_overlap": true\n  },\n  "gradient_protocol": {\n    "same257_learning_rates": [0.001, 0.01],\n    "full_learning_rates": [0.00001, 0.0001],\n    "checkpoints": [100, 300],\n    "trajectories": 4,\n    "new_training_steps": 1200,\n    "diagnostic_reconstruction_steps": 1200,\n    "batch_rows": 128,\n    "batch_mix": {"counterfactual_new": 64, "old_teacher": 56, "published_experience": 8},\n    "row_sampling": "With replacement, numpy default_rng seed 17004, identical index sequence per trajectory",\n    "optimizer": "Adam betas 0.9,0.999 eps 1e-8 weight_decay 0 foreach false",\n    "new_forward_rows": 153600,\n    "new_backward_rows": 153600,\n    "diagnostic_forward_rows": 78000,\n    "diagnostic_backward_rows": 78000,\n    "network_seed": 0\n  },\n  "validation": {\n    "inference": "Author canonical NumPy forward for every model scored",\n    "parity": "Author seq_parity plus GPU logit error <= author F32 tolerance; current candidate diagnostics rechecked",\n    "candidate_count": 8,\n    "primary_selection": "Per family, maximize new unqueried V_check score plus full old_check fixed-minus-broken; include base; tie fewer changed coordinates then stable candidate order",\n    "secondary_selection": "Require nonnegative old_check score, maximize new unqueried V_check score; same ties",\n    "unqueried_new": "An exact input row absent from all new and reference counterfactual/program queries and published experience; old grammar queries also excluded",\n    "test": "Freeze IDs before one final evaluation of unique selected IDs; include fixed base and published WSP. Report all and unqueried new subsets separately. Public test previously observed, not fresh blind."\n  },\n  "resource_budget": {"gpu": "one existing T4", "wall_seconds": 1200, "threads": 2, "model_api_calls": 0, "private_trading_data": false},\n  "limits": [\n    "Same queried function information is not identical optimization information or identical LLM construction cost",\n    "Teacher pseudolabels can contain errors inherited from the base model",\n    "Only fixed finite grids and deterministic seeds; negative results do not establish failure of all gradient learning",\n    "Existing public test exposure forbids a fresh-blind claim",\n    "No conclusion about future trading utility or HeptaTrader adoption follows from SCAN"\n  ]\n}\n'
+PROTOCOL_SHA = 'cab6f76ad1f598da5b4deaa4c3e718d9dd614fc1f163c742b671c948b92a592a'
+try:main()
+except Exception as exc:
+ REPORT['status']='failed';REPORT['error']=str(exc);REPORT['traceback']=traceback.format_exc();record();print(REPORT['traceback'],flush=True);raise

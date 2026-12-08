@@ -1,3 +1,5 @@
+use codex_extension_api::ModelProviderOutputBatch;
+use codex_extension_api::ModelProviderOutputDecision;
 use codex_extension_api::ModelProviderPolicyError;
 use codex_extension_api::ModelProviderTerminal;
 use codex_protocol::models::ResponseItem;
@@ -9,6 +11,7 @@ use super::binding::canonical_sha256;
 
 pub(crate) struct ProviderResponseTerminal {
     state: TerminalState,
+    next_output_sequence: u64,
 }
 
 impl ProviderResponseTerminal {
@@ -18,11 +21,51 @@ impl ProviderResponseTerminal {
                 Some(owner) => TerminalState::Pending(owner),
                 None => TerminalState::Inactive,
             },
+            next_output_sequence: 1,
         }
     }
 
     pub(crate) fn is_pending(&self) -> bool {
         matches!(self.state, TerminalState::Pending(_))
+    }
+
+    /// Revalidate the exact event before any output or completion becomes visible.
+    pub(crate) async fn authorize_response_event<T: Serialize>(
+        &mut self,
+        event: &T,
+    ) -> Result<(), ModelProviderPolicyError> {
+        let owner = match &self.state {
+            TerminalState::Inactive => return Ok(()),
+            TerminalState::Pending(owner) => owner,
+            TerminalState::Committed => return Err(already_finished_error()),
+            TerminalState::CommitFailed => return Err(commit_failed_error()),
+        };
+        let encoded = serde_json::to_vec(event).map_err(|_| {
+            ModelProviderPolicyError::new(
+                "model_provider_output_encoding_failed",
+                "provider output event cannot be encoded",
+            )
+        })?;
+        let batch = ModelProviderOutputBatch {
+            sequence: self.next_output_sequence,
+            event_sha256: canonical_sha256(event)?,
+            encoded_bytes: u64::try_from(encoded.len()).unwrap_or(u64::MAX),
+        };
+        batch.validate()?;
+        let decision = owner.authorize_output(batch).await?;
+        self.next_output_sequence = self.next_output_sequence.checked_add(1).ok_or_else(|| {
+            ModelProviderPolicyError::new(
+                "model_provider_output_sequence_overflow",
+                "provider output sequence exhausted",
+            )
+        })?;
+        match decision {
+            ModelProviderOutputDecision::Allow => Ok(()),
+            ModelProviderOutputDecision::Drop {
+                reason_code,
+                message,
+            } => Err(ModelProviderPolicyError::new(reason_code, message)),
+        }
     }
 
     pub(crate) async fn finish_completed<T: Serialize>(

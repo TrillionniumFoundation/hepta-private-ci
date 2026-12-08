@@ -61,6 +61,18 @@ struct FakeSnapshot {
 }
 
 impl MatrixAppServerTransport for FakeTransport {
+    fn list_persisted_turns<'a>(
+        &'a self,
+        _thread_id: &'a str,
+        _cursor: Option<&'a str>,
+    ) -> BridgeFuture<'a, BridgePage<Turn>> {
+        Box::pin(async {
+            Err(MatrixBridgeError::Protocol(
+                "unexpected bridge history read".to_string(),
+            ))
+        })
+    }
+
     fn create_project(&self, request: BridgeProjectCreate) -> BridgeFuture<'_, BridgeProject> {
         Box::pin(async move {
             let mut state = self

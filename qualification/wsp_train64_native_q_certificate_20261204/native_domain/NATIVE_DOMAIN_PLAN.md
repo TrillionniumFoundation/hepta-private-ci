@@ -1,0 +1,15 @@
+# Native-domain extension and unique-action successor
+
+The first certificate is already known: 50 nonzero action multipliers, no auxiliary multipliers, stationarity residual about4.8274e-15 and a positive bounded-class lower slack. An arithmetic read-only inspection suggests the same witness remains contradictory in the absolute native Q box of +/-1e6. A subsequent metadata read found10 of its50 supported states have overlapping restricted action-value intervals. Therefore the original proof concerns a selected map; it cannot yet establish that all optimal policies are unavailable.
+
+This successor preserves the original result and performs exactly the following:
+
+1. Reconstruct the original action-only witness in absolute Q coordinates. Apply the explicit per-operation binary64 error bound in NATIVE_DOMAIN_THEOREM.md and compare against the necessary zero-native-margin allowance. Save the complete exact residual, coordinate shift, domain minimum, arithmetic allowance and contradiction.
+2. Set the ten ambiguous-state multipliers to zero without refitting. Recompute the same exact quantities, retaining failure/inconclusiveness if residual correction is too large.
+3. Form the full original target system restricted to every state whose restricted Bellman interval certifies a unique best action. This is a stated successor problem, not a reclassification of the original map. It uses all such TRAIN64 states, not a subset chosen for solver success. Retain a mapping to original constraint indices and all excluded ambiguous states.
+4. Run one additional minimax-slack LP with the same displacement and L1 bounds, delta,60-second HiGHS budget and1e-9 tolerances. Retain its proposal and full marginals. No second candidate LP, altered margin/budget, alternate target, new feature extraction, gradient or random draw is permitted.
+5. Verify the returned witness with exact represented words. For the larger native-domain claim, use only its action multipliers; omit auxiliary weights and explicitly charge the resulting stationarity residual. If the absolute-domain contradiction exceeds the rigorous native arithmetic allowance, it rules out a native Q-only policy realizing these unique optimal decisions. Otherwise preserve the weaker bounded-domain or inconclusive result.
+
+The exact continuation decoder's source, all input/output evidence and the source of the reused affine-row reconstruction are pinned before execution. The independent reviewer must separately check the native hidden words, Bellman bounds and uniqueness classification; the successor does not call itself an independent review. It does not claim that no Q edit can improve mean return or that changing Belief/hidden representation cannot help. It does not prove root-value optimality is unattainable because some counterfactual states may not be reached from the root.
+
+One existing ROG CPU,1GiB,CPU90s/wall120s; NumPy2.3.5/SciPy1.16.3 with one solver thread. These are algebraic proofs and one small LP, not a new model-quality experiment. No test schedule is read.

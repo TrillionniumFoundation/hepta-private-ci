@@ -36,6 +36,18 @@ struct StartupBridge {
 }
 
 impl MatrixRuntimeBridge for StartupBridge {
+    fn list_persisted_turns<'a>(
+        &'a self,
+        _thread_id: &'a str,
+        _cursor: Option<&'a str>,
+    ) -> MatrixRuntimeFuture<'a, crate::BridgePage<codex_app_server_protocol::Turn>> {
+        Box::pin(async {
+            Err(crate::MatrixBridgeError::Protocol(
+                "unexpected startup history read".to_string(),
+            ))
+        })
+    }
+
     fn ensure_room_thread<'a>(
         &'a self,
         room_id: &'a MatrixRoomId,

@@ -3,6 +3,7 @@
 import unittest
 
 import run_bazel_with_buildbuddy
+from test_run_bazel_with_buildbuddy import expected_api_transport
 
 
 class NativeWindowsMsvcToolchainTest(unittest.TestCase):
@@ -34,7 +35,12 @@ class NativeWindowsMsvcToolchainTest(unittest.TestCase):
                     [
                         "test",
                         f"--config=buildbuddy-{host}",
-                        "--remote_header=x-buildbuddy-api-key=test-token",
+                        expected_api_transport(
+                            "openai.buildbuddy.io"
+                            if trusted_upstream
+                            else "remote.buildbuddy.io",
+                            "test-token",
+                        ),
                         "--extra_toolchains=//:local_windows_msvc_cc_toolchain",
                         "--repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=0",
                         *original[1:],
@@ -76,7 +82,7 @@ class NativeWindowsMsvcToolchainTest(unittest.TestCase):
             [
                 "build",
                 "--config=buildbuddy-generic",
-                "--remote_header=x-buildbuddy-api-key=test-token",
+                expected_api_transport("remote.buildbuddy.io", "test-token"),
                 "--config=ci-windows",
                 *matching[1:],
             ],
@@ -99,7 +105,7 @@ class NativeWindowsMsvcToolchainTest(unittest.TestCase):
                     [
                         original[0],
                         "--config=buildbuddy-generic",
-                        "--remote_header=x-buildbuddy-api-key=test-token",
+                        expected_api_transport("remote.buildbuddy.io", "test-token"),
                         *original[1:],
                     ],
                 )
@@ -165,7 +171,7 @@ class NativeWindowsMsvcToolchainTest(unittest.TestCase):
                 requested[0],
                 "test",
                 "--config=buildbuddy-generic",
-                "--remote_header=x-buildbuddy-api-key=test-placeholder",
+                expected_api_transport("remote.buildbuddy.io", "test-placeholder"),
                 "--extra_toolchains=//:local_windows_msvc_cc_toolchain",
                 "--repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=0",
                 *requested[2:],
@@ -247,7 +253,9 @@ class NativeWindowsMsvcToolchainTest(unittest.TestCase):
                     [
                         requested[0],
                         config,
-                        "--remote_header=x-buildbuddy-api-key=test-placeholder",
+                        expected_api_transport(
+                            "remote.buildbuddy.io", "test-placeholder"
+                        ),
                         *requested[1:],
                     ],
                 )

@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.receiver-stored-fresh-audit.static-review.v1",
+  "reviewer": "root",
+  "review_kind": "independent complete source read; no dataset generation, no fitting, no execution of the audit",
+  "reviewed_sources": [
+    {
+      "path": "stored-fresh-audit.py",
+      "git_blob": "640e8b42ad99b6addc564f13a10dcbd61fd634e5"
+    },
+    {
+      "path": "stored-fit-audit.py",
+      "git_blob": "e86e9c676eee635389ea24491d05b4bee87fe4ee"
+    },
+    {
+      "path": "run_study.py",
+      "git_blob": "d22c8090ca4e6938e103a5d7cb7f016b630be695",
+      "source_commit": "35d9496f8ac5bf6a92db458d7eed7f0263a19159"
+    }
+  ],
+  "checks": [
+    "Fresh audit imports only standard-library modules, NumPy and the exact SHA-pinned independent helper; the helper main is not executed on import and no experimental simulator is imported.",
+    "Both fit and fresh closure hashes and member sets are checked before and after audit; every member byte hash is checked.",
+    "Original selected artifact, lambda and complete row-key set are retained; 576 rows are required across 6 seeds, 2 families, 2 laws, 3 policies, 4 views and 2 bases. No comparison is selected after fresh results.",
+    "Fresh seed identities agree with the frozen run_study evaluate path. Twelve task files, 1024 examples each and 12288 unique episodes are distinguished from 73728 repeated physical episode executions.",
+    "The receiver shape/dtype, zero masked payload, receipt-derived packet count and query identity/timing are checked against stored task arrays. Source marker or onset metadata is not read.",
+    "Predictions use frozen training normalization, frozen basis arrays and selected FP32 weights with the same FP32 normalization and FP64 RFF projection/cos arithmetic. Predictions, original targets/query, zero reference and metrics are compared bitwise/exactly where applicable.",
+    "96 groups retain all six seeds; every declared A/B MSE must be at most 0.05 for the reported absolute group gate. The 504 paired differences remain descriptive and are not independent sampling or significance claims.",
+    "Fit/fresh execution counts are checked against the original evaluate contract. The audit itself performs no fit, SVD or network replay, although it does recompute fixed-head predictions and records its time/RSS.",
+    "Stored replay guard booleans and their linked artifact bytes are checked; this is not a second execution of the network or an independent proof of simulator correctness.",
+    "Any exception propagates, with a failed report written in finally. A quality-gate failure is a recorded scientific result, not a reason to alter a frozen fit."
+  ],
+  "limitations": [
+    "Static review does not make the unexecuted audit pass.",
+    "The script accepts a 40-character fit commit as an argument and validates hashes locally; root must separately verify publication and remote identities before allowing fresh generation.",
+    "Passing stored-array arithmetic and synthetic quality gates would not establish real-user usefulness, language-model generalization, HIA numerical kernels, all-system zero-BP training or chain reward authority.",
+    "Original no-direct-bypass and replay qualification remain separate inherited evidence."
+  ],
+  "status": "no blocking source issue identified",
+  "fresh_released": false
+}

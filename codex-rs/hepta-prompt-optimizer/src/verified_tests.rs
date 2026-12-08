@@ -300,3 +300,6 @@ fn portfolio_context_only_reopens_its_original_selection() {
         Err(VerifiedPromptErrorV2::DigestMismatch("portfolio receipt"))
     );
 }
+
+#[path = "verified_registered_priced_tests.rs"]
+mod registered_priced_source;

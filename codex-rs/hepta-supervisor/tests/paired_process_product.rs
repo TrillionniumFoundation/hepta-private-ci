@@ -3,44 +3,32 @@
 use std::io::BufRead;
 use std::io::BufReader;
 use std::io::Write;
-use std::os::unix::net::UnixListener;
 use std::os::unix::net::UnixStream;
-use std::path::Path;
-use std::path::PathBuf;
 use std::sync::Mutex;
 use std::time::Duration;
 use std::time::Instant;
 
 use anyhow::Context;
 use anyhow::Result;
-use codex_hepta_agent_protocol::AGENTD_CONTROL_SCHEMA_VERSION;
-use codex_hepta_agent_protocol::AgentdMethod;
-use codex_hepta_agent_protocol::AgentdPayload;
-use codex_hepta_agent_protocol::AgentdRequest;
-use codex_hepta_agent_protocol::AgentdResponse;
-use codex_hepta_agent_protocol::DrainSnapshot;
-use codex_hepta_agent_protocol::HealthSnapshot;
 use codex_hepta_contracts::AgentId;
-use codex_hepta_contracts::Sha256Digest;
-use codex_hepta_fleet::AgentLifecycle;
-use codex_hepta_fleet::AgentLifecycleState;
 use codex_hepta_fleet::AgentManifest;
 use codex_hepta_fleet::FleetRegistry;
 use codex_hepta_fleet::ReleaseId;
 use codex_hepta_fleet::ResourceBudget;
 use codex_hepta_fleet::WorkspaceBinding;
-use codex_hepta_matrix_protocol::MATRIXD_CONTROL_SCHEMA_VERSION;
-use codex_hepta_matrix_protocol::MatrixdHealth;
-use codex_hepta_matrix_protocol::MatrixdLifecycle;
-use codex_hepta_matrix_protocol::MatrixdPayload;
-use codex_hepta_matrix_protocol::MatrixdRequest;
-use codex_hepta_matrix_protocol::MatrixdResponse;
 use codex_hepta_paths::HeptaFleetRoot;
 use codex_hepta_supervisor::AgentRelease;
 use codex_hepta_supervisor::AgentSupervisorSnapshot;
 use codex_hepta_supervisor::Supervisor;
 use codex_hepta_supervisor::SupervisorConfig;
 use codex_hepta_supervisor::UnixProcessDriver;
+use codex_utils_cargo_bin::cargo_bin;
+
+#[path = "../src/bin/test_paired_process_fixture/unix.rs"]
+mod paired_fixture;
+
+use paired_fixture::read_fixture_request;
+use paired_fixture::write_fixture_response;
 
 const IDS: [&str; 5] = [
     "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12",
@@ -91,19 +79,19 @@ fn two_real_pairs_restart_one_without_peer_pid_churn() -> Result<()> {
     let _pair_product_test_guard = PAIR_PRODUCT_TEST_LOCK
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
-    let mut fixture = PairFleet::new(2)?;
+    let mut fixture = PairFleet::new(/*count*/ 2)?;
     fixture.start_all()?;
-    fixture.wait_ready(Duration::from_secs(60))?;
+    fixture.wait_ready(Duration::from_secs(/*secs*/ 60))?;
     let target = fixture.agents[0].clone();
     let peer = fixture.agents[1].clone();
     let target_before = fixture.pair_runtime_fence(&target)?;
     let peer_before = fixture.pair_runtime_fence(&peer)?;
     let expected_spawn_generation = target_before
         .runtime_generation
-        .checked_add(3)
+        .checked_add(/*rhs*/ 3)
         .context("expected restart spawn generation")?;
     let expected_runtime_generation = expected_spawn_generation
-        .checked_add(1)
+        .checked_add(/*rhs*/ 1)
         .context("expected restart runtime generation")?;
 
     fixture
@@ -116,7 +104,7 @@ fn two_real_pairs_restart_one_without_peer_pid_churn() -> Result<()> {
         target_before,
         expected_spawn_generation,
         expected_runtime_generation,
-        Duration::from_secs(60),
+        Duration::from_secs(/*secs*/ 60),
     )?;
     assert_ne!(target_after.agent_pid, target_before.agent_pid);
     assert_ne!(target_after.matrix_pid, target_before.matrix_pid);
@@ -135,7 +123,7 @@ fn five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash() -> Resu
     let _pair_product_test_guard = PAIR_PRODUCT_TEST_LOCK
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
-    let mut fixture = PairFleet::new(5)?;
+    let mut fixture = PairFleet::new(/*count*/ 5)?;
     let started = Instant::now();
     fixture.warm_first_pair()?;
     eprintln!(
@@ -143,7 +131,7 @@ fn five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash() -> Resu
         started.elapsed()
     );
     fixture.start_all()?;
-    fixture.wait_ready(Duration::from_secs(60))?;
+    fixture.wait_ready(Duration::from_secs(/*secs*/ 60))?;
     eprintln!(
         "paired-stage ten_children_ready elapsed={:?}",
         started.elapsed()
@@ -164,7 +152,7 @@ fn five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash() -> Resu
     drop(old);
     let (recovered, report) = Supervisor::recover(
         fixture.registry.clone(),
-        UnixProcessDriver::new(64).map_err(anyhow::Error::msg)?,
+        UnixProcessDriver::new(/*log_channel_capacity*/ 64).map_err(anyhow::Error::msg)?,
         test_config(),
         Instant::now(),
     )?;
@@ -174,7 +162,7 @@ fn five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash() -> Resu
         started.elapsed()
     );
     fixture.supervisor = Some(recovered);
-    fixture.wait_ready(Duration::from_secs(60))?;
+    fixture.wait_ready(Duration::from_secs(/*secs*/ 60))?;
     eprintln!(
         "paired-stage adopted_health_ready elapsed={:?}",
         started.elapsed()
@@ -192,12 +180,21 @@ fn five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash() -> Resu
     let failed_matrix_pid = adopted[0].1;
     send_kill(failed_matrix_pid)?;
     let failed_agent = fixture.agents[0].clone();
-    fixture.wait_matrix_replaced(&failed_agent, failed_matrix_pid, Duration::from_secs(60))?;
+    fixture.wait_matrix_replaced(
+        &failed_agent,
+        failed_matrix_pid,
+        Duration::from_secs(/*secs*/ 60),
+    )?;
     eprintln!(
         "paired-stage isolated_matrix_replaced elapsed={:?}",
         started.elapsed()
     );
-    for (agent_id, expected) in fixture.agents.iter().skip(1).zip(before.iter().skip(1)) {
+    for (agent_id, expected) in fixture
+        .agents
+        .iter()
+        .skip(/*n*/ 1)
+        .zip(before.iter().skip(/*n*/ 1))
+    {
         assert_eq!(fixture.pids(agent_id)?, *expected, "peer pair changed");
     }
     fixture.shutdown()?;
@@ -236,15 +233,11 @@ impl PairFleet {
             agents.push(agent_id);
         }
         let release_id = ReleaseId::parse("paired-process-fixture-v1")?;
-        // Bazel may launch this test through a runfiles symlink. The registry
-        // must still receive the real regular test executable.
-        let fixture_binary = std::env::current_exe()?.canonicalize()?;
-        let child_args = vec![
-            "--exact".to_string(),
-            "paired_child_process".to_string(),
-            "--ignored".to_string(),
-            "--nocapture".to_string(),
-        ];
+        // Publish the same native child handlers as a small fixture executable.
+        // The registry still hashes the complete real file at every admission;
+        // unrelated integration-test DWARF is not part of this workload.
+        let fixture_binary = cargo_bin("test_paired_process_fixture")?.canonicalize()?;
+        let child_args = Vec::new();
         registry.install_release_bundle(
             release_id.clone(),
             &fixture_binary,
@@ -258,7 +251,7 @@ impl PairFleet {
         }
         let (supervisor, report) = Supervisor::recover(
             registry.clone(),
-            UnixProcessDriver::new(64).map_err(anyhow::Error::msg)?,
+            UnixProcessDriver::new(/*log_channel_capacity*/ 64).map_err(anyhow::Error::msg)?,
             test_config(),
             Instant::now(),
         )?;
@@ -292,12 +285,18 @@ impl PairFleet {
             .as_mut()
             .context("supervisor")?
             .start_release(&agent_id, release, Instant::now())?;
-        self.wait_agents_ready(std::slice::from_ref(&agent_id), Duration::from_secs(60))?;
+        self.wait_agents_ready(
+            std::slice::from_ref(&agent_id),
+            Duration::from_secs(/*secs*/ 60),
+        )?;
         self.supervisor
             .as_mut()
             .context("supervisor")?
             .kill(&agent_id)?;
-        self.wait_agents_inactive(std::slice::from_ref(&agent_id), Duration::from_secs(10))
+        self.wait_agents_inactive(
+            std::slice::from_ref(&agent_id),
+            Duration::from_secs(/*secs*/ 10),
+        )
     }
 
     fn wait_ready(&mut self, timeout: Duration) -> Result<()> {
@@ -328,7 +327,7 @@ impl PairFleet {
                     .collect();
                 anyhow::bail!("pair fleet did not become ready: {snapshots:?}");
             }
-            std::thread::sleep(Duration::from_millis(20));
+            std::thread::sleep(Duration::from_millis(/*millis*/ 20));
         }
     }
 
@@ -346,7 +345,7 @@ impl PairFleet {
                 return Ok(());
             }
             anyhow::ensure!(Instant::now() < deadline, "pair fleet did not stop");
-            std::thread::sleep(Duration::from_millis(20));
+            std::thread::sleep(Duration::from_millis(/*millis*/ 20));
         }
     }
 
@@ -375,7 +374,7 @@ impl PairFleet {
                 Instant::now() < deadline,
                 "Matrix companion was not replaced"
             );
-            std::thread::sleep(Duration::from_millis(20));
+            std::thread::sleep(Duration::from_millis(/*millis*/ 20));
         }
     }
 
@@ -411,7 +410,7 @@ impl PairFleet {
                     supervisor.snapshot(agent_id)
                 );
             }
-            std::thread::sleep(Duration::from_millis(20));
+            std::thread::sleep(Duration::from_millis(/*millis*/ 20));
         }
     }
 
@@ -444,7 +443,7 @@ impl PairFleet {
         for agent_id in &self.agents {
             supervisor.kill(agent_id)?;
         }
-        let deadline = Instant::now() + Duration::from_secs(5);
+        let deadline = Instant::now() + Duration::from_secs(/*secs*/ 5);
         loop {
             let active = self.agents.iter().any(|agent_id| {
                 supervisor
@@ -468,23 +467,23 @@ impl PairFleet {
                     .collect();
                 anyhow::bail!("fixture children did not exit: {snapshots:?}");
             }
-            std::thread::sleep(Duration::from_millis(10));
+            std::thread::sleep(Duration::from_millis(/*millis*/ 10));
         }
     }
 }
 
 fn test_config() -> SupervisorConfig {
     SupervisorConfig {
-        health_timeout: Duration::from_secs(60),
-        drain_timeout: Duration::from_secs(2),
-        stop_grace: Duration::from_secs(1),
+        health_timeout: Duration::from_secs(/*secs*/ 60),
+        drain_timeout: Duration::from_secs(/*secs*/ 2),
+        stop_grace: Duration::from_secs(/*secs*/ 1),
         event_capacity: 128,
         log_capacity: 128,
         max_log_bytes: 4_096,
         driver_poll_batch: 64,
         restart_max_attempts: 3,
-        restart_window: Duration::from_secs(60),
-        restart_backoff_base: Duration::from_millis(10),
+        restart_window: Duration::from_secs(/*secs*/ 60),
+        restart_backoff_base: Duration::from_millis(/*millis*/ 10),
     }
 }
 
@@ -525,185 +524,9 @@ fn send_kill(pid: u64) -> Result<()> {
 #[test]
 #[ignore = "spawned only as a controlled process fixture"]
 fn paired_child_process() {
-    let result = if std::env::var_os("HEPTA_MATRIXD_CONTROL_SOCKET").is_some() {
-        run_matrix_child()
-    } else {
-        run_agent_child()
-    };
-    if let Err(error) = result {
+    if let Err(error) = paired_fixture::run() {
         panic!("paired child failed: {error:#}");
     }
-}
-
-fn run_agent_child() -> Result<()> {
-    let fleet_root = HeptaFleetRoot::from_env()?;
-    let agent_id = AgentId::parse(std::env::var("HEPTA_AGENT_ID")?)?;
-    let spawn_generation = std::env::var("HEPTA_AGENT_GENERATION")?.parse::<u64>()?;
-    let layout = fleet_root.layout().agent(&agent_id);
-    let socket = layout.agentd_control_socket().to_path_buf();
-    prepare_fixture_socket(&socket)?;
-    let listener = UnixListener::bind(&socket)?;
-    let mut admission_closed = false;
-    for stream in listener.incoming() {
-        let Some((stream, request)) = read_fixture_request::<AgentdRequest>(stream?)? else {
-            continue;
-        };
-        let run_root = PathBuf::from(
-            std::env::var_os("HEPTA_AGENT_RUN_ROOT").context("HEPTA_AGENT_RUN_ROOT")?,
-        );
-        let home_root =
-            PathBuf::from(std::env::var_os("HEPTA_AGENT_HOME").context("HEPTA_AGENT_HOME")?);
-        let workspace = std::env::current_dir()?;
-        let lifecycle = latest_lifecycle(&run_root)?;
-        let payload = if request.schema_version != AGENTD_CONTROL_SCHEMA_VERSION
-            || request.spawn_generation != spawn_generation
-        {
-            AgentdPayload::Error {
-                code: "invalid_fixture_envelope".to_string(),
-                message: "fixture schema or spawn generation does not match".to_string(),
-            }
-        } else {
-            match request.method {
-                AgentdMethod::Health => AgentdPayload::Health(HealthSnapshot {
-                    promotion_ready: true,
-                    ready: lifecycle.lifecycle == AgentLifecycle::Running && !admission_closed,
-                    fenced: false,
-                    lifecycle: lifecycle.lifecycle,
-                    process_id: std::process::id(),
-                    workspace,
-                    home_root,
-                    run_root,
-                }),
-                AgentdMethod::Drain
-                    if lifecycle.lifecycle == AgentLifecycle::Draining
-                        && spawn_generation.checked_add(2) == Some(lifecycle.generation) =>
-                {
-                    // This child admits no work. Acknowledge only the persisted
-                    // draining generation, never a Health response.
-                    admission_closed = true;
-                    AgentdPayload::Drain(DrainSnapshot {
-                        admission_closed,
-                        running_turns: 0,
-                        drained: true,
-                        lifecycle: lifecycle.lifecycle,
-                        fenced: false,
-                    })
-                }
-                _ => AgentdPayload::Error {
-                    code: "invalid_fixture_method_or_lifecycle".to_string(),
-                    message: "fixture supports health and the exact drain transition".to_string(),
-                },
-            }
-        };
-        let response = AgentdResponse {
-            schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
-            request_id: request.request_id,
-            agent_id: agent_id.clone(),
-            spawn_generation,
-            current_generation: lifecycle.generation,
-            payload,
-        };
-        write_fixture_response(stream, &response)?;
-    }
-    Ok(())
-}
-
-fn latest_lifecycle(run_root: &Path) -> Result<AgentLifecycleState> {
-    let mut latest: Option<(u64, PathBuf)> = None;
-    for entry in std::fs::read_dir(run_root)? {
-        let entry = entry?;
-        let Some(name) = entry.file_name().to_str().map(str::to_owned) else {
-            continue;
-        };
-        let Some(value) = name
-            .strip_prefix("lifecycle-")
-            .and_then(|value| value.strip_suffix(".json"))
-        else {
-            continue;
-        };
-        let Ok(generation) = value.parse::<u64>() else {
-            continue;
-        };
-        if latest
-            .as_ref()
-            .is_none_or(|(current, _)| generation > *current)
-        {
-            latest = Some((generation, entry.path()));
-        }
-    }
-    let (_, path) = latest.context("fixture lifecycle state")?;
-    Ok(serde_json::from_slice(&std::fs::read(path)?)?)
-}
-
-fn run_matrix_child() -> Result<()> {
-    let agent_id = AgentId::parse(std::env::var("HEPTA_AGENT_ID")?)?;
-    let agent_generation = std::env::var("HEPTA_AGENT_GENERATION")?.parse::<u64>()?;
-    let binding_revision = std::env::var("HEPTA_MATRIX_BINDING_REVISION")?.parse::<u64>()?;
-    let binding_digest = Sha256Digest::parse(std::env::var("HEPTA_MATRIX_BINDING_DIGEST")?)
-        .map_err(anyhow::Error::msg)?;
-    let release_id = std::env::var("HEPTA_MATRIX_RELEASE_ID")?;
-    let process_incarnation = std::env::var("HEPTA_MATRIX_PROCESS_INCARNATION")?;
-    let plane_epoch = std::env::var("HEPTA_MATRIX_PLANE_EPOCH")?.parse::<u64>()?;
-    let socket = PathBuf::from(
-        std::env::var_os("HEPTA_MATRIXD_CONTROL_SOCKET").context("HEPTA_MATRIXD_CONTROL_SOCKET")?,
-    );
-    prepare_fixture_socket(&socket)?;
-    let listener = UnixListener::bind(&socket)?;
-    for stream in listener.incoming() {
-        let Some((stream, request)) = read_fixture_request::<MatrixdRequest>(stream?)? else {
-            continue;
-        };
-        let response = MatrixdResponse {
-            schema_version: MATRIXD_CONTROL_SCHEMA_VERSION,
-            request_id: request.request_id,
-            agent_id: agent_id.clone(),
-            release_id: release_id.clone(),
-            binding_revision,
-            binding_digest: binding_digest.clone(),
-            attached_agent_generation: agent_generation,
-            process_incarnation: process_incarnation.clone(),
-            plane_epoch,
-            payload: MatrixdPayload::Health(MatrixdHealth {
-                lifecycle: MatrixdLifecycle::Ready,
-                process_id: std::process::id(),
-                agentd_connected: true,
-                matrix_sync_connected: true,
-                fenced: false,
-            }),
-        };
-        write_fixture_response(stream, &response)?;
-    }
-    Ok(())
-}
-
-fn read_fixture_request<T: serde::de::DeserializeOwned>(
-    stream: UnixStream,
-) -> Result<Option<(UnixStream, T)>> {
-    let mut reader = BufReader::new(stream);
-    let mut frame = Vec::new();
-    match reader.read_until(b'\n', &mut frame) {
-        // An earlier probe can disconnect before delivering a full frame.
-        Ok(_) if !frame.ends_with(b"\n") => Ok(None),
-        Ok(_) => Ok(Some((reader.into_inner(), serde_json::from_slice(&frame)?))),
-        Err(error) if error.kind() == std::io::ErrorKind::ConnectionReset => Ok(None),
-        Err(error) => Err(error.into()),
-    }
-}
-
-fn write_fixture_response(mut stream: UnixStream, response: &impl serde::Serialize) -> Result<()> {
-    let mut payload = serde_json::to_vec(response)?;
-    payload.push(b'\n');
-    // A probe may time out and close its stream while the fixture is
-    // replying. Only that connection is gone, not the listening child.
-    if let Err(error) = stream.write_all(&payload)
-        && !matches!(
-            error.kind(),
-            std::io::ErrorKind::BrokenPipe | std::io::ErrorKind::ConnectionReset
-        )
-    {
-        return Err(error.into());
-    }
-    Ok(())
 }
 
 #[test]
@@ -724,17 +547,5 @@ fn paired_fixture_survives_a_closed_probe() -> Result<()> {
     let mut reply = String::new();
     BufReader::new(client).read_line(&mut reply)?;
     assert_eq!(reply, "{\"ready\":true}\n");
-    Ok(())
-}
-
-fn prepare_fixture_socket(path: &Path) -> Result<()> {
-    if let Some(parent) = path.parent() {
-        std::fs::create_dir_all(parent)?;
-    }
-    if let Err(error) = std::fs::remove_file(path)
-        && error.kind() != std::io::ErrorKind::NotFound
-    {
-        return Err(error.into());
-    }
     Ok(())
 }

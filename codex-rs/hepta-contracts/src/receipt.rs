@@ -184,3 +184,7 @@ impl GovernanceReceipt {
         }
     }
 }
+
+#[cfg(test)]
+#[path = "receipt_tests.rs"]
+mod tests;

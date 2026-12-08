@@ -152,8 +152,8 @@ fn legacy_record_without_protocol_identity_is_rejected_at_final_use() {
 }
 
 #[cfg(unix)]
-#[test]
-fn recovered_authentication_rejects_revoked_and_stale_owner_trust() {
+#[tokio::test]
+async fn recovered_authentication_rejects_revoked_and_stale_owner_trust() {
     use std::os::unix::fs::PermissionsExt;
 
     use codex_hepta_authbus::SignedMessageClaims;
@@ -247,22 +247,31 @@ fn recovered_authentication_rejects_revoked_and_stale_owner_trust() {
 
     write_trust(/*key_epoch*/ 1, /*revoked*/ false);
     let current = TextTrust::load(&trust_path, &identity).expect("current trust");
+    let authority = crate::authbus_trust::shared_authority(&identity)
+        .await
+        .expect("persistent authority");
+    let issuer = current
+        .reconcile(&authority)
+        .await
+        .expect("fenced current issuer");
     assert!(
-        authentication_is_current(&durable, &current, &identity, now_ms)
+        authentication_is_current(&durable, &current, &issuer, &identity, now_ms)
             .expect("current authentication")
     );
 
+    // The live owner file changes while the registry capability remains fenced.
+    // Fresh matching must reject it without a lifecycle write under this read guard.
     write_trust(/*key_epoch*/ 1, /*revoked*/ true);
     let revoked = TextTrust::load(&trust_path, &identity).expect("revoked trust");
     assert!(
-        !authentication_is_current(&durable, &revoked, &identity, now_ms)
+        !authentication_is_current(&durable, &revoked, &issuer, &identity, now_ms)
             .expect("revoked authentication")
     );
 
     write_trust(/*key_epoch*/ 2, /*revoked*/ false);
     let stale = TextTrust::load(&trust_path, &identity).expect("rotated trust");
     assert!(
-        !authentication_is_current(&durable, &stale, &identity, now_ms)
+        !authentication_is_current(&durable, &stale, &issuer, &identity, now_ms)
             .expect("stale authentication")
     );
 }
@@ -286,3 +295,6 @@ fn frozen_credit_preview_requires_a_final_admitting_disposition() {
         assert!(permits_frozen_credit_preview(admitted));
     }
 }
+
+#[path = "objective_history_tests.rs"]
+mod history;

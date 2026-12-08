@@ -473,6 +473,48 @@ restrict_to_allowed_sources = true
     assert!(validate_marketplace_name_for_add(expected_name, "other").is_err());
 }
 
+#[cfg(target_os = "macos")]
+#[test]
+fn managed_bundled_source_accepts_system_tmp_alias() {
+    let codex_home = tempfile::Builder::new()
+        .prefix("codex-managed-tmp-")
+        .tempdir_in("/tmp")
+        .expect("create Codex home through the system tmp alias");
+    let bundled_root = codex_home
+        .path()
+        .join(".tmp/bundled-marketplaces")
+        .join(crate::OPENAI_BUNDLED_MARKETPLACE_NAME);
+    fs::create_dir_all(&bundled_root).expect("create bundled marketplace root");
+    let stack = config_layer_stack(
+        r#"
+[marketplaces]
+restrict_to_allowed_sources = true
+"#,
+    );
+    let source = parse_source(
+        bundled_root.to_string_lossy().as_ref(),
+        /*ref_name*/ None,
+    );
+    let canonical_root = fs::canonicalize(&bundled_root).expect("canonical bundled root");
+    assert!(bundled_root.starts_with("/tmp"));
+    assert!(canonical_root.starts_with("/private/tmp"));
+    assert_eq!(
+        source,
+        MarketplaceSource::Local {
+            path: canonical_root
+        }
+    );
+
+    let expected_name =
+        validate_marketplace_source_for_add(codex_home.path(), stack.requirements(), &source)
+            .expect("system tmp aliases should preserve managed marketplace provenance");
+    assert_eq!(
+        validate_marketplace_name_for_add(expected_name, crate::OPENAI_BUNDLED_MARKETPLACE_NAME),
+        Ok(())
+    );
+    assert!(validate_marketplace_name_for_add(expected_name, "other").is_err());
+}
+
 #[test]
 fn projected_user_config_removes_blocked_marketplaces_and_plugins() {
     let codex_home = TempDir::new().expect("create Codex home");

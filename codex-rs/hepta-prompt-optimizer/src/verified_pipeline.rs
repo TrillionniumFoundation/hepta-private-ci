@@ -86,9 +86,12 @@ pub fn price_verified_factors_v2(
                 factor_id.to_string(),
             ));
         }
-        let candidate = by_factor.get(&factor_id).ok_or(VerifiedPromptErrorV2::IdentityMismatch(
-            "pricing factor is outside candidate set",
-        ))?;
+        let candidate =
+            by_factor
+                .get(&factor_id)
+                .ok_or(VerifiedPromptErrorV2::IdentityMismatch(
+                    "pricing factor is outside candidate set",
+                ))?;
         if bound.candidate_set_digest != candidates.value.candidates_digest
             || bound.registry_snapshot_digest != candidates.value.registry_snapshot.snapshot_digest
             || bound.generation_vector_digest != candidates.value.generation_vector_digest
@@ -322,6 +325,27 @@ pub fn exercise_verified_portfolio_v2(
         || request.now_unix_ms >= graph_valid_until
     {
         return Err(VerifiedPromptErrorV2::EvidenceExpired);
+    }
+    if !portfolio.value.selected.is_empty() {
+        let current_snapshot = registry
+            .snapshot_v2(request.generation_vector_digest, &request.model_tuple)
+            .map_err(|error| CanonicalPromptError::Registry(format!("{error:?}")))?;
+        if current_snapshot.snapshot_digest != portfolio.context.registry_snapshot_digest {
+            return Err(VerifiedPromptErrorV2::Stale);
+        }
+        let factor_ids = &portfolio.value.receipt.factor_ids;
+        if registry
+            .factor_graph_source_v1()
+            .relations()
+            .iter()
+            .any(|relation| {
+                relation.kind == PromptFactorRelationKind::Conflicts
+                    && factor_ids.binary_search(&relation.left_factor_id).is_ok()
+                    && factor_ids.binary_search(&relation.right_factor_id).is_ok()
+            })
+        {
+            return Err(VerifiedPromptErrorV2::Stale);
+        }
     }
     let decision = exercise_v1(registry, &portfolio.value, request)?;
     match decision.decision {

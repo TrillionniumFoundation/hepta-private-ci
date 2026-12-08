@@ -44,6 +44,7 @@ use crate::TaskFlowTransition;
 use crate::effect_dispatch_ledger::EffectDispatchAttempt;
 use crate::effect_dispatch_ledger::EffectDispatchObservationKind;
 use crate::effect_dispatch_ledger::EffectDispatchStart;
+use crate::effect_dispatch_ledger::validate_reconciliation_payload;
 
 const MAX_AUTHORIZED_EFFECT_DEPENDENCIES: usize = 128;
 const MAX_EFFECT_ID_BYTES: usize = 256;
@@ -200,10 +201,13 @@ impl AuthorizedEffectIntent {
     }
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Eq, PartialEq)]
 pub struct AuthorizedEffectPending {
     /// Provider occurrence bound before dispatch, if the driver supplies one.
     pub provider_effect_key: Option<ProviderEffectKey>,
+    /// Exact private owner bytes only for a provider that opted in before send.
+    /// Legacy key-only attempts remain valid with no recoverable wire payload.
+    pub wire_payload: Option<Vec<u8>>,
     pub run_id: String,
     pub step_id: String,
     pub attempt: u32,
@@ -216,6 +220,23 @@ pub struct AuthorizedEffectPending {
     pub started_at_ms: u64,
 }
 
+impl std::fmt::Debug for AuthorizedEffectPending {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter
+            .debug_struct("AuthorizedEffectPending")
+            .field("run_id", &self.run_id)
+            .field("step_id", &self.step_id)
+            .field("attempt", &self.attempt)
+            .field("provider_effect_key", &self.provider_effect_key)
+            .field("payload_digest", &self.payload_digest)
+            .field(
+                "wire_payload_bytes",
+                &self.wire_payload.as_ref().map(Vec::len),
+            )
+            .finish_non_exhaustive()
+    }
+}
+
 impl From<EffectDispatchAttempt> for AuthorizedEffectPending {
     fn from(value: EffectDispatchAttempt) -> Self {
         Self {
@@ -225,6 +246,7 @@ impl From<EffectDispatchAttempt> for AuthorizedEffectPending {
             intent_digest: value.intent_digest,
             payload_digest: value.payload_digest,
             provider_effect_key: value.provider_effect_key,
+            wire_payload: value.wire_payload,
             binding_digest: value.binding_digest,
             destination_id: value.destination_id,
             authority_epoch: value.authority_epoch,
@@ -295,6 +317,11 @@ pub struct AuthorizedEffectRequest<'a> {
 /// their own bounded I/O deadline and return `Indeterminate` after ambiguous
 /// provider contact.
 pub trait AuthorizedEffectDriver {
+    /// Opt in only when exact private payload bytes are required for recovery.
+    fn requires_reconciliation_payload(&self) -> bool {
+        false
+    }
+
     /// Return the provider occurrence key to pin before consuming final use.
     /// Internal drivers without a provider status owner can leave it absent.
     fn provider_effect_key(
@@ -331,6 +358,10 @@ pub type AuthorizedEffectFuture<'a> = Pin<
 /// boundary synchronously. The caller supplies no provider key: automation
 /// derives the key and payload binding from the durable TaskFlow intent.
 pub trait AsyncAuthorizedEffectDriver {
+    fn requires_reconciliation_payload(&self) -> bool {
+        false
+    }
+
     fn dispatch<'a>(
         &'a mut self,
         request: AuthorizedProviderEffectRequest<'a>,
@@ -397,7 +428,11 @@ where
             return AuthorizedProviderEffectLookup::Unresolved;
         }
         let provider_intent = ProviderEffectIntent::new(key, pending.payload_digest.clone());
-        match self.adapter.lookup_for_intent(&provider_intent).await {
+        match self
+            .adapter
+            .lookup_for_reconciliation(&provider_intent, pending.wire_payload.as_deref())
+            .await
+        {
             ProviderEffectLookup::Ack(ack) => {
                 if ack.validate_for(&provider_intent).is_err() {
                     return AuthorizedProviderEffectLookup::Unresolved;
@@ -421,6 +456,10 @@ impl<A> AsyncAuthorizedEffectDriver for ProviderEffectTaskFlowDriver<A>
 where
     A: ProviderEffectAdapter,
 {
+    fn requires_reconciliation_payload(&self) -> bool {
+        self.adapter.requires_reconciliation_payload()
+    }
+
     fn dispatch<'a>(
         &'a mut self,
         request: AuthorizedProviderEffectRequest<'a>,
@@ -606,6 +645,31 @@ impl AutomationStore {
             &binding,
             command_id,
         )?;
+        self.terminal_effect_receipt(&durable).await
+    }
+
+    /// Read a completed provider attempt from this Agent's private store.
+    /// The terminal step hash chain, run outcome and durable provider evidence
+    /// must agree. This grants no lease, dispatch or reconciliation authority.
+    pub async fn read_terminal_authorized_taskflow_effect_receipt(
+        &self,
+        run_id: &str,
+        step_id: &str,
+        attempt: u32,
+    ) -> Result<Option<TaskFlowStepReceipt>, AuthorizedEffectError> {
+        let Some(durable) = self
+            .effect_dispatch_attempt(run_id, step_id, attempt)
+            .await?
+        else {
+            return Ok(None);
+        };
+        self.terminal_effect_receipt(&durable).await
+    }
+
+    async fn terminal_effect_receipt(
+        &self,
+        durable: &EffectDispatchAttempt,
+    ) -> Result<Option<TaskFlowStepReceipt>, AuthorizedEffectError> {
         let Some(observation) = &durable.observation else {
             return Ok(None);
         };
@@ -616,7 +680,7 @@ impl AutomationStore {
             | EffectDispatchObservationKind::ProvenAbsent => return Ok(None),
         };
         let Some(step) = self
-            .read_terminal_taskflow_step(&intent.run_id, &intent.step_id, intent.attempt)
+            .read_terminal_taskflow_step(&durable.run_id, &durable.step_id, durable.attempt)
             .await?
         else {
             return Ok(None);
@@ -635,8 +699,8 @@ impl AutomationStore {
                         )
                     )
                 });
-        if step.intent_digest != intent_digest
-            || step.payload_digest != intent.payload_digest
+        if step.intent_digest != durable.intent_digest
+            || step.payload_digest != durable.payload_digest
             || step.receipt_digest.as_ref() != Some(&observation.evidence_digest)
             || !matches_outcome
         {
@@ -734,6 +798,14 @@ impl AutomationStore {
         }
 
         let provider_effect_key = driver.provider_effect_key(intent)?;
+        let reconciliation_payload = driver
+            .requires_reconciliation_payload()
+            .then_some(wire_payload);
+        validate_reconciliation_payload(
+            provider_effect_key.as_ref(),
+            payload_digest,
+            reconciliation_payload,
+        )?;
         let token = authority
             .claim(signed_grant, expected_binding)
             .map_err(AuthorizedEffectError::FinalUse)?;
@@ -746,6 +818,7 @@ impl AutomationStore {
                 &intent_digest,
                 payload_digest,
                 provider_effect_key.as_ref(),
+                reconciliation_payload,
                 &binding_digest,
                 &expected_binding.destination_id,
                 signed_grant.grant.authority_epoch,
@@ -953,6 +1026,14 @@ impl AutomationStore {
             };
         }
 
+        let reconciliation_payload = driver
+            .requires_reconciliation_payload()
+            .then_some(wire_payload);
+        validate_reconciliation_payload(
+            Some(&provider_intent.key),
+            payload_digest,
+            reconciliation_payload,
+        )?;
         let token = authority
             .claim(signed_grant, expected_binding)
             .map_err(AuthorizedEffectError::FinalUse)?;
@@ -965,6 +1046,7 @@ impl AutomationStore {
                 &intent_digest,
                 payload_digest,
                 Some(&provider_intent.key),
+                reconciliation_payload,
                 &binding_digest,
                 &expected_binding.destination_id,
                 signed_grant.grant.authority_epoch,

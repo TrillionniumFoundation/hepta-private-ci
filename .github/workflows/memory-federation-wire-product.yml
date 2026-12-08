@@ -1,0 +1,92 @@
+name: memory federation canonical V2 product adapter
+
+on:
+  push:
+    branches: [main, feat/memory-federation-wire-product-adapter-20260930]
+    paths:
+      - codex-rs/hepta-memory-federation-wire/**
+      - codex-rs/hepta-memory-federation/**
+      - codex-rs/hepta-types/**
+      - codex-rs/hepta-wire/**
+      - codex-rs/Cargo.toml
+      - codex-rs/.config/nextest.toml
+      - codex-rs/rust-toolchain.toml
+      - scripts/run-nextest.py
+      - scripts/qualify_federation_wire.py
+      - scripts/test_qualify_federation_wire.py
+      - justfile
+      - docs/modules/memory.federation/WIRE_*.md
+      - .github/workflows/memory-federation-wire-product.yml
+  pull_request:
+    paths:
+      - codex-rs/hepta-memory-federation-wire/**
+      - codex-rs/hepta-memory-federation/**
+      - codex-rs/hepta-types/**
+      - codex-rs/hepta-wire/**
+      - codex-rs/Cargo.toml
+      - codex-rs/.config/nextest.toml
+      - codex-rs/rust-toolchain.toml
+      - scripts/run-nextest.py
+      - scripts/qualify_federation_wire.py
+      - scripts/test_qualify_federation_wire.py
+      - justfile
+      - docs/modules/memory.federation/WIRE_*.md
+      - .github/workflows/memory-federation-wire-product.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: memory-federation-wire-product-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  product-adapter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: ${{ fromJSON(github.event_name == 'pull_request' && '["source-head","synthetic-merge"]' || '["source-head"]') }}
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
+    steps:
+      - name: Check out exact source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Construct separately identified synthetic merge
+        if: matrix.lane == 'synthetic-merge'
+        uses: ./.github/actions/hepta-synthetic-merge
+        with:
+          base-sha: ${{ env.BASE_SHA }}
+          source-sha: ${{ env.SOURCE_SHA }}
+          pr-number: ${{ github.event.pull_request.number }}
+          author-name: Hepta Federation CI
+          author-email: qualification@invalid
+          message: Synthetic federation wire merge
+      - name: Install pinned repository test tools
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,nextest@0.9.103
+      - name: Verify standalone workspace and test policy
+        run: |
+          python3 scripts/hepta_workspace.py --workspace codex-rs/hepta-memory-federation-wire
+          python3 .github/scripts/verify_cargo_workspace_manifests.py
+          python3 -m unittest discover -s scripts -p test_qualify_federation_wire.py
+      - name: Run original federation qualification
+        run: |
+          python3 scripts/qualify_federation_wire.py --phase all --output-dir "$RUNNER_TEMP/federation-product"
+      - name: Verify source remains unchanged
+        run: git diff --exit-code
+      - name: Retain exact qualification diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: federation-product-${{ matrix.lane }}-${{ env.SOURCE_SHA }}
+          path: ${{ runner.temp }}/federation-product/
+          if-no-files-found: error

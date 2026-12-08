@@ -1,0 +1,42 @@
+{
+  "commands": [
+    {
+      "args": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "fmt",
+        "--manifest-path",
+        "/home/qian-qi/.local/state/wsp-train64-features-20261204-v1/reader-stage/qualification/fit53-fixed-reference-20261204/reader/Cargo.toml"
+      ],
+      "exit_code": 0,
+      "name": "fmt",
+      "wall_seconds": 0.11844301299424842
+    },
+    {
+      "args": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "nextest",
+        "run",
+        "--manifest-path",
+        "/home/qian-qi/.local/state/wsp-train64-features-20261204-v1/reader-stage/qualification/fit53-fixed-reference-20261204/reader/Cargo.toml",
+        "--locked",
+        "--offline",
+        "--no-fail-fast",
+        "--test-threads",
+        "1"
+      ],
+      "exit_code": 101,
+      "name": "nextest",
+      "wall_seconds": 0.013954898982774466
+    }
+  ],
+  "compiler": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "error": "AssertionError('nextest failed')",
+  "memory_available_before": 6882975744,
+  "model_calls": 0,
+  "result_file": "/home/qian-qi/.local/state/wsp-train64-features-20261204-v1/build/BUILD_RESULT.json",
+  "schema": "hepta.train64.feature-build.v1",
+  "status": "FAIL",
+  "wall_seconds": 0.19388426101068035
+}

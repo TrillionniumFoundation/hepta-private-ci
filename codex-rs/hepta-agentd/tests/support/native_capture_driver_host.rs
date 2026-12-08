@@ -47,10 +47,12 @@ impl DriverHost {
         // Real Unix control and App Server sockets must fit sockaddr_un even
         // when the build's TMPDIR contains a long workspace path. The Observer
         // also requires protected socket ancestry under a group-writable umask.
+        let socket_tmpdir =
+            std::env::var_os("HEPTA_BAZEL_SOCKET_TMPDIR").unwrap_or_else(|| "/tmp".into());
         let root = tempfile::Builder::new()
             .prefix("ncap")
             .permissions(Permissions::from_mode(0o700))
-            .tempdir_in("/tmp")?;
+            .tempdir_in(socket_tmpdir)?;
         let canonical = root.path().canonicalize()?;
         let fleet_path = canonical.join("fleet");
         let fleet = HeptaFleetRoot::parse(fleet_path.clone())?;
@@ -163,6 +165,7 @@ impl DriverHost {
             },
         ));
         let client = AgentdClient::new(identity.control_socket.clone(), agent.clone(), 1)?;
+        let mut last_health = "no health response".to_string();
         tokio::time::timeout(Duration::from_secs(10), async {
             let mut promoted = false;
             loop {
@@ -173,19 +176,32 @@ impl DriverHost {
                     )
                     .into());
                 }
-                if let Ok(health) = client.health().await {
-                    if health.promotion_ready && !promoted {
-                        registry.compare_and_transition(&agent, 1, AgentLifecycle::Running)?;
-                        promoted = true;
+                match client.health().await {
+                    Ok(health) => {
+                        last_health = format!(
+                            "ready={}, promotion_ready={}, fenced={}",
+                            health.ready, health.promotion_ready, health.fenced
+                        );
+                        if health.promotion_ready && !promoted {
+                            registry.compare_and_transition(&agent, 1, AgentLifecycle::Running)?;
+                            promoted = true;
+                        }
+                        if health.ready {
+                            return Ok::<(), Box<dyn std::error::Error + Send + Sync>>(());
+                        }
                     }
-                    if health.ready {
-                        return Ok::<(), Box<dyn std::error::Error + Send + Sync>>(());
-                    }
+                    Err(error) => last_health = format!("health RPC failed: {error}"),
                 }
                 tokio::time::sleep(Duration::from_millis(10)).await;
             }
         })
-        .await??;
+        .await
+        .map_err(|error| {
+            format!(
+                "native capture host readiness exceeded its original 10s limit: {error}; last_health={last_health}; runtime_finished={}",
+                runtime.is_finished()
+            )
+        })??;
         let (authorizer, issuer) =
             effect::start(&canonical.join("effect"), agent.clone().to_string(), 2).await?;
         let driver = AppServerModelDriver::new(NativeWorkerConfig {
@@ -286,9 +302,10 @@ async fn admit(
         return Err("Snapshot reply".into());
     };
     let decision = owners::decision(name)?;
-    let evidence = signing.sign(
+    let evidence = signing.sign_at(
         LearningEvidenceRoleV1::Generator,
         &decision_signing_payload_v2(&decision)?,
+        owners::now_ms()?,
     )?;
     handle
         .call(SharedTerminalRuntimeRequestV1::Decision {

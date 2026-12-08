@@ -37,18 +37,26 @@ use crate::RoomThreadBinding;
 mod input;
 mod recovery;
 mod telemetry;
+mod turn_observation;
 
 use codex_hepta_matrix_store::MatrixRecoveryPurpose;
 use input::supported_text_input;
 pub use recovery::MatrixRecoveryPolicy;
 use telemetry::GateKind;
 use telemetry::RuntimeTelemetry;
+use turn_observation::TurnObservationBudget;
 
 pub type MatrixRuntimeFuture<'a, T> =
     Pin<Box<dyn Future<Output = Result<T, MatrixBridgeError>> + Send + 'a>>;
 
 /// Narrow seam between the durable runtime and Codex App Server admission.
 pub trait MatrixRuntimeBridge: Send + Sync {
+    fn list_persisted_turns<'a>(
+        &'a self,
+        thread_id: &'a str,
+        cursor: Option<&'a str>,
+    ) -> MatrixRuntimeFuture<'a, crate::BridgePage<codex_app_server_protocol::Turn>>;
+
     fn ensure_room_thread<'a>(
         &'a self,
         room_id: &'a MatrixRoomId,
@@ -69,6 +77,14 @@ impl<T> MatrixRuntimeBridge for MatrixAppServerBridge<T>
 where
     T: MatrixAppServerTransport,
 {
+    fn list_persisted_turns<'a>(
+        &'a self,
+        thread_id: &'a str,
+        cursor: Option<&'a str>,
+    ) -> MatrixRuntimeFuture<'a, crate::BridgePage<codex_app_server_protocol::Turn>> {
+        self.transport.list_persisted_turns(thread_id, cursor)
+    }
+
     fn ensure_room_thread<'a>(
         &'a self,
         room_id: &'a MatrixRoomId,
@@ -175,14 +191,27 @@ where
             .await
             .store_operation("load inbox event")?
             .ok_or(MatrixRuntimeError::MissingInbox)?;
+        let mut observation = TurnObservationBudget::new(
+            tokio::time::Instant::now() + self.recovery_policy.pass_budget,
+        );
         if inbox.state == InboxState::Processed {
             return self
-                .process_inbox_locked(&inbox, MatrixRecoveryPurpose::Scheduled, now_ms)
+                .process_inbox_locked(
+                    &inbox,
+                    MatrixRecoveryPurpose::Scheduled,
+                    now_ms,
+                    &mut observation,
+                )
                 .await;
         }
-        self.recover_one_locked(event_id, MatrixRecoveryPurpose::Scheduled, now_ms)
-            .await?
-            .ok_or(MatrixRuntimeError::RecoveryDeferred)
+        self.recover_one_locked(
+            event_id,
+            MatrixRecoveryPurpose::Scheduled,
+            now_ms,
+            &mut observation,
+        )
+        .await?
+        .ok_or(MatrixRuntimeError::RecoveryDeferred)
     }
 
     /// A cooperative budget bounds a pass, not an in-flight external effect.
@@ -211,12 +240,6 @@ where
         event: &AppServerEvent,
         now_ms: u64,
     ) -> Result<MatrixEventProjection, MatrixRuntimeError> {
-        // Serialize projection revisions independently of slow admissions.
-        // All binding/currentness checks and durable mutations stay in the store.
-        let _projection = self
-            .telemetry
-            .acquire(&self.projection, GateKind::Projection)
-            .await?;
         let Some(projectable) = ProjectableEvent::from_app_server(event)? else {
             return Ok(MatrixEventProjection::Ignored);
         };
@@ -224,6 +247,18 @@ where
         let Some(dispatch) = self.dispatch_for_projection(&projectable, now_ms).await? else {
             return Ok(MatrixEventProjection::Ignored);
         };
+        // Resolve admission before taking the shared projection gate. Recovery
+        // holds admission while observing history, so the inverse order deadlocks.
+        let _projection = self
+            .telemetry
+            .acquire(&self.projection, GateKind::Projection)
+            .await?;
+        let dispatch = self.current_projection_dispatch(&dispatch).await?;
+        if dispatch.state == InboxDispatchState::Completed
+            && matches!(projectable, ProjectableEvent::Delta { .. })
+        {
+            return Ok(MatrixEventProjection::Ignored);
+        }
 
         let disposition = self
             .enqueue_projection(&dispatch, &projectable, now_ms)
@@ -258,6 +293,7 @@ where
         inbox: &InboxRecord,
         purpose: MatrixRecoveryPurpose,
         now_ms: u64,
+        observation: &mut TurnObservationBudget,
     ) -> Result<MatrixDispatchOutcome, MatrixRuntimeError> {
         if inbox.state == InboxState::Processed {
             return match self
@@ -276,6 +312,15 @@ where
                     event_id: inbox.event_id.clone(),
                 }),
             };
+        }
+
+        if purpose == MatrixRecoveryPurpose::Scheduled
+            && let Some(dispatch) = self.store.inbox_dispatch(&inbox.event_id).await?
+            && dispatch.state == InboxDispatchState::Admitted
+        {
+            return self
+                .recover_admitted_turn(dispatch, now_ms, observation)
+                .await;
         }
 
         let input = match supported_text_input(inbox) {
@@ -400,7 +445,12 @@ where
                     })
                     .await
                     .store_operation("record reconciled Core turn")?;
-                Ok(MatrixDispatchOutcome::Admitted { dispatch: admitted })
+                if purpose == MatrixRecoveryPurpose::Scheduled {
+                    self.recover_admitted_turn(admitted, now_ms, observation)
+                        .await
+                } else {
+                    Ok(MatrixDispatchOutcome::Admitted { dispatch: admitted })
+                }
             }
         }
     }

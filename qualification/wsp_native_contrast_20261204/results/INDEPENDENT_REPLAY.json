@@ -1,0 +1,1509 @@
+{
+  "arithmetic": "independent IEEE754 binary64 bit decomposition, exact integer margins and rational ratios",
+  "comparison_rows": 3171960,
+  "comparisons_recomputed": 3564,
+  "cpu_seconds_before_serialization": 22.882081514,
+  "encoder_calls": 0,
+  "exact_margin_certified_rows": 3171718,
+  "executed_audit_source_sha256": "6580a80743bdc3e709cf027c6f0a179f71e5637c758556155195b4d6ea92c182",
+  "failed_comparisons": 112,
+  "fit_calls": 0,
+  "gradient_calls": 0,
+  "head_split_endpoints": 324,
+  "heads": 108,
+  "labels_arrays_read": 0,
+  "margin_inconclusive_rows": 242,
+  "observed_argmax_disagreements": 28,
+  "passed": true,
+  "plan_sha256": "a21499d6892c1beb4d1f535ac0c7efd70120fc132a56b8e20d0fc4a5c7274c47",
+  "production_admission": false,
+  "qualification_passed": false,
+  "read_files": {
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000082.npy": {
+      "bytes": 237728,
+      "sha256": "f5bd4da95b1bc59b422b3212236703dc11ada692965e5e715a49d8d230257734"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000097.npy": {
+      "bytes": 475328,
+      "sha256": "133d23ae365a58b81743e1388b950c86bb8ae7450743e963502346f7ac14f983"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000121.npy": {
+      "bytes": 237728,
+      "sha256": "25f7f7151133d0c09098915315182f81c46b890f8cc04b2fa167cd0945f7196e"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000136.npy": {
+      "bytes": 475328,
+      "sha256": "8f10d18413e149bc2caeac22695648406359987bf46dc3c73360eb08357e4966"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000160.npy": {
+      "bytes": 237728,
+      "sha256": "f1b1c6a7086960c741bf6c51ecc97f54c0457c12a839b28ce1ec5af06d9da337"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000175.npy": {
+      "bytes": 475328,
+      "sha256": "508b379f42a8de8bf5ecf8d9ec57b949c7bc327fd6b199ea955c482b31d7fd47"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000199.npy": {
+      "bytes": 237728,
+      "sha256": "2468f99ae7742a35311fbd9564ab8c6581b66d325e5dbe3d5b9b67a194415652"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000214.npy": {
+      "bytes": 475328,
+      "sha256": "41b45807ab4f93cf5c75c487959d93a5fcd40629400aa72ade0babec660088ce"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000233.npy": {
+      "bytes": 237728,
+      "sha256": "f3fd8c3549914a4383c93f7df8555507bd2c9273af80de4a070bb4055231cb22"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000248.npy": {
+      "bytes": 475328,
+      "sha256": "0bc446c57268bc6bcabfd357a0ae1b2cb3441d847f0d42d52a960a5ec568669e"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000267.npy": {
+      "bytes": 237728,
+      "sha256": "882bb54377403bc7f322ed3d69e6c5a625229ff047a641becfe94b94d70f5fc8"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000282.npy": {
+      "bytes": 475328,
+      "sha256": "cd8e5b815d018563ae755bf19c2b9088242e4c743177b8162f7ae2eb66e3e1c8"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000301.npy": {
+      "bytes": 237728,
+      "sha256": "b9039ec77a505d4502bc9324825cd481046b3cd1fadbd159770ffb16684204a8"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000316.npy": {
+      "bytes": 475328,
+      "sha256": "80f46b4f489023487591d41e9ce4406252635d6ee7d230803dd1a6fe1459ab64"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000335.npy": {
+      "bytes": 237728,
+      "sha256": "f8c7d791ad3d296845364b3d0a34420415718d79c3e72fd521d700231db05504"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000350.npy": {
+      "bytes": 475328,
+      "sha256": "15bc3a4fe3db4f46fbf255962b7381ec71cd0959fa7c3ec5e1e759ba1871add8"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000369.npy": {
+      "bytes": 92528,
+      "sha256": "2cce81cfa8d892e2593e9007f3b71bca0c363dd6b967d75da693803f5f4c1878"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000384.npy": {
+      "bytes": 184928,
+      "sha256": "da46edc03d91f3a108acdc6639d055edf3be6072ca678394776119c143b6da3a"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000414.npy": {
+      "bytes": 70528,
+      "sha256": "7aaae72f86f8efe1bcb96975bb92611c410d632bc1e402c01f000567ce4d9f58"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000424.npy": {
+      "bytes": 140928,
+      "sha256": "4a3bc6d603ab8ab685a1ce2ff8e47da95f7268b7b61032c814836650e32a44b4"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000444.npy": {
+      "bytes": 105728,
+      "sha256": "f25f9681d796c016825f181a2be4ce2825fe34f66b172c46313dc1757aa029b1"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000459.npy": {
+      "bytes": 211328,
+      "sha256": "e81389b58838db4359d8bc339f90dfa7d4d779f1d2d29f63a94f67e5822b9ff1"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000484.npy": {
+      "bytes": 105728,
+      "sha256": "cf4bc624b7bdac8d494fd7dc3a8f9cc5677bdf7e66d2b1ea403653a45cc13f53"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000499.npy": {
+      "bytes": 211328,
+      "sha256": "1518731145f003fd1a6aa22521a06e5e3aae4ce754769bcf39da5170707e2445"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000583.npy": {
+      "bytes": 237728,
+      "sha256": "6ae8c56892d2f3d3c501e8bfa1a2bc4f730bc0044b348669f0226f203f397ca7"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000598.npy": {
+      "bytes": 475328,
+      "sha256": "f350e68c8fe577e5f2e597db6f039b00020531b53e621772245d3fb7b8334090"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000622.npy": {
+      "bytes": 237728,
+      "sha256": "337ff99ba462a449ac7b2f3e9d9756483ebcee6c21546bb0d8f1b306154a203c"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000637.npy": {
+      "bytes": 475328,
+      "sha256": "943c77048d20d0728941ea05d55052f39580a2094f76222ef13e437b4cb5c35b"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000661.npy": {
+      "bytes": 237728,
+      "sha256": "bb76217431ba3c164ab56d87ae743b08eb5073b3b0b9bf37d415a8e8b907c485"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000676.npy": {
+      "bytes": 475328,
+      "sha256": "42b5227c1cbb140b72de33392d60acc12511336216703f11d8ca8d9ac6473010"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000700.npy": {
+      "bytes": 237728,
+      "sha256": "3913ac9a41522bea9dceb2e69c960d9774296839a34f4d60dd25c9e3e9213020"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000715.npy": {
+      "bytes": 475328,
+      "sha256": "f2e5e1ad366b42361b75f6b658d2b3def745f4d5b1fe2675f01e208a1c5a77c3"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000734.npy": {
+      "bytes": 237728,
+      "sha256": "308880e7b5d68e429570809a69c9fe8a5a90a613294bdbe5c6e5239899d45407"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000749.npy": {
+      "bytes": 475328,
+      "sha256": "883de2cbc0218a4f05505d344dc1ee1b62a336a4b6833119deba4acfa4bea3e6"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000768.npy": {
+      "bytes": 237728,
+      "sha256": "adc56efe4679d421a430d5a3f1fc2a05c0bc333211039e0dea90dd81f09a812e"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000783.npy": {
+      "bytes": 475328,
+      "sha256": "2d3ec87e6894f83ff3f3927ea09ad109f2d40762e25ecd0e9d3a54a7a97eeacc"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000802.npy": {
+      "bytes": 237728,
+      "sha256": "9c65a3477e354823e5f3b4422128a320102aa50e504b6e37b0c6a4c87ab41e4e"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000817.npy": {
+      "bytes": 475328,
+      "sha256": "2ee819a04dfed9eb315daa42975299faab9e55c01a8fd7449ad4aa573fcd49c2"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000836.npy": {
+      "bytes": 237728,
+      "sha256": "1b322d4800563ced52c173b7c9266c77df1d84b83bbcd06ccff652fa35024787"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000851.npy": {
+      "bytes": 475328,
+      "sha256": "13892f3d910459777626703c671970b0427395a5a52e01fb4ec83bc5596c63ee"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000870.npy": {
+      "bytes": 92528,
+      "sha256": "3577bb622480d5a311b676f70f7bed6082232d52d57fcf31f6e211f8233daa78"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000885.npy": {
+      "bytes": 184928,
+      "sha256": "0031611abb983808e227dc542e004d733a270a35b220b029ef358e172a0e29fc"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000915.npy": {
+      "bytes": 70528,
+      "sha256": "b0dd865a6584684e92e4abb87e9ef15e85bcedf3374c07ffca33259e74ca940a"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000925.npy": {
+      "bytes": 140928,
+      "sha256": "d124347cb044efb7076256b683604ab966dfd1053e115e4d84e9588e0a1cf895"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000945.npy": {
+      "bytes": 105728,
+      "sha256": "4c438c7c70f5feb59f6b704eaf5eb60b747c608fcd887d42b1dbb0cbab22fffc"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000960.npy": {
+      "bytes": 211328,
+      "sha256": "8e68a6b325b8d2223be2f23d02e1ecc4abf6b24167faf528e8b81d00f41594d6"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/000985.npy": {
+      "bytes": 105728,
+      "sha256": "1d2466e0848c404389c6cded4e40a8b97ecd6e3fd828236648b096edf23ce5ef"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/001000.npy": {
+      "bytes": 211328,
+      "sha256": "0ae79783c71d703c84f8428dd8963c88841620ec71611cb4c6c23a131789982d"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/001084.npy": {
+      "bytes": 237728,
+      "sha256": "4683f81b930edd6096c86fcc861c2276bbc0a993e5bcd6d0f6da1ac991fb7edb"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/001099.npy": {
+      "bytes": 475328,
+      "sha256": "043b0b1422c06d04502e4ba4cdcc5e4894d9f8e482e62a456658b3ac14901530"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/001123.npy": {
+      "bytes": 237728,
+      "sha256": "9a2d6ada3a6e651948fb41c72a2b7a20ef70dc3f35491dd6077bea43127d4542"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/001138.npy": {
+      "bytes": 475328,
+      "sha256": "a85c1422ffb1702275392189bd71e8ae503867a912fd76b61045dbdb454a6ddf"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/001162.npy": {
+      "bytes": 237728,
+      "sha256": "464830923898971659f354be9539d85823d04887458f9dcf5dd3237306b2f2f2"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/001177.npy": {
+      "bytes": 475328,
+      "sha256": "c4d1cd47ee0fdbfc39f523d51be9ca7ac4cf83966790498293957e7b9fac0c21"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/001201.npy": {
+      "bytes": 237728,
+      "sha256": "bafb009126567e8e3de0316b399d6e0221a3757edec46839c3a752ccef3dc04b"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/001216.npy": {
+      "bytes": 475328,
+      "sha256": "9a2ab5cabe7397c47e8e9a6a9472532fbbaa87b405fe9c41019c5ba9c7da5e96"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/001235.npy": {
+      "bytes": 237728,
+      "sha256": "fa8968d93a1e8c146b786ebd631f1bdfdffa961f6c4bb2ffb9f53f67a649c533"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/001250.npy": {
+      "bytes": 475328,
+      "sha256": "7911ee8430ec7944624e989e6d5bf985dcab30e3210d4d05bdc8cbb9de36cd77"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/001269.npy": {
+      "bytes": 237728,
+      "sha256": "c4b5c5b0ffdec494572a25eba22327bcd8a6ef046323a4afd289c763e19772d7"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/001284.npy": {
+      "bytes": 475328,
+      "sha256": "fea980f9d131de46a693070a32cd4b68de7f0d0bc4ea3dfff3712c957f977ff0"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/001303.npy": {
+      "bytes": 237728,
+      "sha256": "5e1163283810d81ba7a3e15b6ccdc754eb09b431248df14bee3c16b78cdaec36"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/001318.npy": {
+      "bytes": 475328,
+      "sha256": "fe4a0ff47cf729727ef5989ac0a6ef904b387f7abc2287808a1d8ad843a3d0e4"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/001337.npy": {
+      "bytes": 237728,
+      "sha256": "a28c9f1c41d48df18ec7971b011877fe3aba4a0c2804e2a9a7325836e006632d"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/001352.npy": {
+      "bytes": 475328,
+      "sha256": "a0635d73e2bc9f10958effd9a2f5a22d300fe03cf52cdcb0ac4a6aff0616d39e"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/001371.npy": {
+      "bytes": 92528,
+      "sha256": "9166da4caa95f8e3bc959ad44715fcdf71e8b517852f8c44d33ea147ffdb196e"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/001386.npy": {
+      "bytes": 184928,
+      "sha256": "5a46dcd98b94d0672bc8f6870849dd384b2e4d7bf00d811c126ca131094d3ece"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/001416.npy": {
+      "bytes": 70528,
+      "sha256": "6035cfd33220a8c1f40c6677af94adb5aa7b8633028166ba4c3f977141aa646b"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/001426.npy": {
+      "bytes": 140928,
+      "sha256": "171b9af0470dd0acf1ac814eabfcab95a16a7e858435c389e0d0921de4505ef2"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/001446.npy": {
+      "bytes": 105728,
+      "sha256": "b82409fadaa5d260b7315e44e140f9e973588321ddf193e2bab4866250ef3de9"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/001461.npy": {
+      "bytes": 211328,
+      "sha256": "ca40a0f7645979bb85069d37918afe9f2f327aa06a7baf8a6690ed8929e35b35"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/001486.npy": {
+      "bytes": 105728,
+      "sha256": "c92e1bf535482fb0d7d4b8385e61a0aa448b1b29493c007d1f48a2668170ee72"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-final-20261204-v1/primary_heldout_v1/worker/arrays/001501.npy": {
+      "bytes": 211328,
+      "sha256": "8da92ecc55a711cf161669c2f13446ca79c3697b1bde43f468a60b8df6ddb98c"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65003_v1/worker/arrays/000090.npy": {
+      "bytes": 1594208,
+      "sha256": "60cff85668e918ba19a73b2ae9e25a638374b744b6d7e5538238e9714f3dcf66"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65003_v1/worker/arrays/000148.npy": {
+      "bytes": 1594208,
+      "sha256": "6b99cf543b6ce7d7e2b25526e280af89bfba7ab7a2c69fb3a166764dc26121a7"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65003_v1/worker/arrays/000206.npy": {
+      "bytes": 1594208,
+      "sha256": "d187b8f5a32b94ba5ac4495795895336690fe270241e7c7286e3aba346278d84"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65003_v1/worker/arrays/000264.npy": {
+      "bytes": 1594208,
+      "sha256": "4f9dfc89eeb0f74a35c1ab1ca4b41f14f9184fa643fbee1b53335815428b9c2b"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65003_v1/worker/arrays/000317.npy": {
+      "bytes": 1594208,
+      "sha256": "c7cebb06ec76903cfd64cca000d61efb0843662cc8c32f1ae3149c6cfac1e2ad"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65003_v1/worker/arrays/000370.npy": {
+      "bytes": 1594208,
+      "sha256": "2e9e69ad16831d2a8dbabd2da26876cae683537d88b801fd91c93aaba690099c"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65003_v1/worker/arrays/000423.npy": {
+      "bytes": 1594208,
+      "sha256": "b52b7dce37542eea96ba7e1b5383c1be0ee4204631c843551ab7e346937d3556"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65003_v1/worker/arrays/000476.npy": {
+      "bytes": 1594208,
+      "sha256": "7bc899db22777702a6d55c1e504778359424866b38a957b751021f28786adc98"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65003_v1/worker/arrays/000529.npy": {
+      "bytes": 620048,
+      "sha256": "63dd5b620037f12487b3a97f2277abc107d56cd3a2abaf9a9ac1884c86fac9cb"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65003_v1/worker/arrays/000593.npy": {
+      "bytes": 472448,
+      "sha256": "c1f61096ad5689df7f67a88e583e2b5749e38b72b17b767038b215ce7b87f32b"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65003_v1/worker/arrays/000636.npy": {
+      "bytes": 708608,
+      "sha256": "357daafbdc91f12306770575a48144c3ad89f1113e437e31665c41d01ef235cf"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65003_v1/worker/arrays/000695.npy": {
+      "bytes": 708608,
+      "sha256": "85712cd3ead58e2779498a999a09409f7129f0e5e7eb90dfafae1af61bffa249"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65017_v1/worker/arrays/000091.npy": {
+      "bytes": 708608,
+      "sha256": "d3e833a0ec1d3eb0793e19152bbf0cb7dbc4a2daafed21d6c05bce235467778f"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65017_v1/worker/arrays/000150.npy": {
+      "bytes": 708608,
+      "sha256": "b585bd8f02a714c72cfad1053db8ae5b210a7e80c9091127c6d61c931664c2c6"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65017_v1/worker/arrays/000214.npy": {
+      "bytes": 472448,
+      "sha256": "b3e5c2da7c7c89ea061de3f5459830484c1bb053010c7695bc3ed6c0cb4c3528"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65017_v1/worker/arrays/000251.npy": {
+      "bytes": 620048,
+      "sha256": "6549d0569351d549f8fdf78ebb66cf74dd168f66fdbb6880ab8fdc6b9437a348"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65017_v1/worker/arrays/000304.npy": {
+      "bytes": 1594208,
+      "sha256": "b95dd2765223933729f18397abfa71907aca65f505e77d4b7a21c125b82ae780"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65017_v1/worker/arrays/000357.npy": {
+      "bytes": 1594208,
+      "sha256": "417fef76b779996be5b6bcb438e9a490f5ba4821af039ee4a8f5565e748d093a"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65017_v1/worker/arrays/000410.npy": {
+      "bytes": 1594208,
+      "sha256": "6af5902635381d1d81dfb281cba4634c994bc603a88893ee7fa413d2e9a1783a"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65017_v1/worker/arrays/000463.npy": {
+      "bytes": 1594208,
+      "sha256": "69c64f17e28d04d9f710ffe3adf0eb776f0266546dd2184f07f52035a0f48124"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65017_v1/worker/arrays/000521.npy": {
+      "bytes": 1594208,
+      "sha256": "518f36c7ef61a4b6b45e69200b5ebc87d6310270be043af0a823448a1ccf5b53"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65017_v1/worker/arrays/000579.npy": {
+      "bytes": 1594208,
+      "sha256": "137b6be1d39198deb68ba2f60d5bb1abb9871b6da2c9f193e68430cc0875e343"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65017_v1/worker/arrays/000637.npy": {
+      "bytes": 1594208,
+      "sha256": "b1c775cceb93041f025a48d85e177fbd351e901f6bc80a6afb8c63969409d9d9"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65017_v1/worker/arrays/000695.npy": {
+      "bytes": 1594208,
+      "sha256": "d71bb717ce41608f1406ade2b910b91e1ec709f74e42882d1f0f063a2e069d8d"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65029_v1/worker/arrays/000085.npy": {
+      "bytes": 1594208,
+      "sha256": "4c77ddfe83a7aa3e902169096f9d8112f08e2d6a3688411bfead504174dbdefb"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65029_v1/worker/arrays/000138.npy": {
+      "bytes": 1594208,
+      "sha256": "33e250df88b0acf47594609f6aa2f4c4ef3650c6ecc0924e13e0ba0096a39d3a"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65029_v1/worker/arrays/000191.npy": {
+      "bytes": 1594208,
+      "sha256": "74af02479969bc79087c7f36268a0f7ba6c90791c418dd4f05f91309190f26d8"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65029_v1/worker/arrays/000244.npy": {
+      "bytes": 1594208,
+      "sha256": "52d6a142821cf423a0b3e7d40cc63480378c448c8953c741276dcb89c5fdc625"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65029_v1/worker/arrays/000297.npy": {
+      "bytes": 620048,
+      "sha256": "a8cbde4d0960337a7b28599dbfe53879d3abf4a86b761753c614cee3db8f308f"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65029_v1/worker/arrays/000361.npy": {
+      "bytes": 472448,
+      "sha256": "628df0694e07b002d6bc87c40fa5a3e1ae2059fea933fe11ed6ac61f069e6be3"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65029_v1/worker/arrays/000404.npy": {
+      "bytes": 708608,
+      "sha256": "deacc8c92de15cfeb6c9326c0fb2a13e47e37fa40824bbbf18f5fd9e8ec5303c"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65029_v1/worker/arrays/000463.npy": {
+      "bytes": 708608,
+      "sha256": "635b13c0818a1ec118b4ab13b60e0ee12f06b44479922b9110768d4353971158"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65029_v1/worker/arrays/000521.npy": {
+      "bytes": 1594208,
+      "sha256": "1093987df8734475252020401d21c434fbb69bcb7812d7c671be9d41c59a4ce1"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65029_v1/worker/arrays/000579.npy": {
+      "bytes": 1594208,
+      "sha256": "c034077a8d12178d045851f6c82ed8532f3e3b6ee925376bd5d1b2db8563bbe2"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65029_v1/worker/arrays/000637.npy": {
+      "bytes": 1594208,
+      "sha256": "f9fc698b3fea6383dca672cd2f97f464f477c883277f0b1e6ea88ee858288845"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65029_v1/worker/arrays/000695.npy": {
+      "bytes": 1594208,
+      "sha256": "61589e0eed92420f32f9e42afe1c30253b66703b1c1f85a0bc1966397a3203eb"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/FIT_RESULT.json": {
+      "bytes": 5861168,
+      "sha256": "729b53e540cfd0afa6429fa296ea5f53dc2bd5ae5bd4fa7e3d058c3bc076b6cb"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/SELECTION_SEAL.json": {
+      "bytes": 83948,
+      "sha256": "945a88c397dea983c15c3581f2a0520431b38e9fb188e4719ad81571812ad116"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/TEST_RESULT.json": {
+      "bytes": 2299931,
+      "sha256": "82d235ee3f62f4136d80cbe821c83e527557cb466a55ae4557b968b1de5473d9"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65003__cfc_t01__native.npz": {
+      "bytes": 46798,
+      "sha256": "5eed8047afdd781aa7f2c9a09b717a65bf0f2ad607d2f311e5fd775cc8fa2459"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65003__cfc_t1__native.npz": {
+      "bytes": 46798,
+      "sha256": "14de23d93ce02a9d105be043c61cb74bb9971874031a6e73e551a1013d36e77a"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65003__gru__native.npz": {
+      "bytes": 41614,
+      "sha256": "ed6f3b3ca6a114dd48f7519ceef0d5619b9d15e4fdbedc150c9154d8e0bfe272"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65003__phase_adaptive_legacy__native.npz": {
+      "bytes": 98638,
+      "sha256": "39419c7086f9cb98b43c3bc22fbfde40e217b47a3c5edd375435e9e15a16042a"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65003__phase_adaptive_resting__native.npz": {
+      "bytes": 98638,
+      "sha256": "bf7f57f7cbab5bc94e85dbb8749e6e69f714db0db40340960efc317c7b3d2876"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65003__phase_fixed_legacy__native.npz": {
+      "bytes": 98638,
+      "sha256": "45d89baa4091791b64bfe64d9012c9b354edd07b04b53ebb0b0f1f30382d8b37"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65003__phase_fixed_resting__native.npz": {
+      "bytes": 98638,
+      "sha256": "d4606100da3394c01a54f84a25f4cfc79bac2935f957ee197a5b07e75ddded29"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65003__price_adaptive_legacy__native.npz": {
+      "bytes": 98638,
+      "sha256": "41007cebede4e9c8dc963bffc8c4086723597eab9ebf4ae52d8f4870bc199101"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65003__price_adaptive_resting__native.npz": {
+      "bytes": 98638,
+      "sha256": "cdeeec0258dc5d0a2b77317a0585518df91afbea8f98f1b1606068561e95f6e1"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65003__price_fixed_legacy__native.npz": {
+      "bytes": 98638,
+      "sha256": "75a597f00016afcc5205744cf2e685fb7262123d9e20b3ae8a98f3b206a62e26"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65003__price_fixed_resting__native.npz": {
+      "bytes": 98638,
+      "sha256": "096650152266302fefe5fe96ed94c186446771ec590fd0b01b5c0373e672626c"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65003__transformer__native.npz": {
+      "bytes": 32974,
+      "sha256": "bda30415cac7772baa7ed4da72b48985d47231036feeece407e684b8d3af82b4"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65017__cfc_t01__native.npz": {
+      "bytes": 46798,
+      "sha256": "78f346cb6fe8b3af51460daea0ec09339874278db72138ea0c09a6a4a1011711"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65017__cfc_t1__native.npz": {
+      "bytes": 46798,
+      "sha256": "8361d896ab3582c69858ac65519c901530d170fc6dbd6885b7061c6a3f444f16"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65017__gru__native.npz": {
+      "bytes": 41614,
+      "sha256": "da94f9837b16b5ad4983e5a38a78227b1b564233e9e57fa17b7daa522dead984"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65017__phase_adaptive_legacy__native.npz": {
+      "bytes": 98638,
+      "sha256": "b618f6d5879f62f71322cdeac9f407dce43e86fa96539064d26d0496ea20afc4"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65017__phase_adaptive_resting__native.npz": {
+      "bytes": 98638,
+      "sha256": "7a6b9dfee958f5db6093d8fe6f43dd930b170c38a5134ff60ca39460ffc26272"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65017__phase_fixed_legacy__native.npz": {
+      "bytes": 98638,
+      "sha256": "d951b2d1549ceb2971effe05d4ae3d9c2fa357aa067acc41e291f229aaff737a"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65017__phase_fixed_resting__native.npz": {
+      "bytes": 98638,
+      "sha256": "51b33c2c2110ead214492bc7cf337a0bed4ebb79b8490657000905bf7801a58c"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65017__price_adaptive_legacy__native.npz": {
+      "bytes": 98638,
+      "sha256": "92c18c4ab44f26233cfc17c866d7719f80fa5f4d5830be7a0a226771bc527cdc"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65017__price_adaptive_resting__native.npz": {
+      "bytes": 98638,
+      "sha256": "c008cc7a77b221f93149edb20bac4f928fca5475809e5237cc7fb044d49382ad"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65017__price_fixed_legacy__native.npz": {
+      "bytes": 98638,
+      "sha256": "9a6de1fca28c91545fb322a0322a73bb2cd36844065ad0f87d8f216bd2ab372b"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65017__price_fixed_resting__native.npz": {
+      "bytes": 98638,
+      "sha256": "f1ed43a6bc44cab0549d01ef1881bff37bae144519c0e3c021b1319b2d31cc19"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65017__transformer__native.npz": {
+      "bytes": 32974,
+      "sha256": "2929d1c215c74f52e1a6afd6e821a8bf6a8fb19085a7a181f01d8479aa5d77ba"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65029__cfc_t01__native.npz": {
+      "bytes": 46798,
+      "sha256": "12868d05e8f4b0d0eeeee16f5bb2d79fab29b781c880f2496ef3bceec03a04fb"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65029__cfc_t1__native.npz": {
+      "bytes": 46798,
+      "sha256": "3c0aeba9e44b6c5e162813f665dcae27699778366e6606086e337506c016316b"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65029__gru__native.npz": {
+      "bytes": 41614,
+      "sha256": "812e35f151bdef89f51f3e7b90dd64b331d8e862db46a84689c60072e6cd5407"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65029__phase_adaptive_legacy__native.npz": {
+      "bytes": 98638,
+      "sha256": "fa712b94acf4d77c0a195f5ccaaaddfab8685b108416999fd69dab233f7b0084"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65029__phase_adaptive_resting__native.npz": {
+      "bytes": 98638,
+      "sha256": "a5efc6b9ebd6a4343459c8bdb6432d60d7b2890da94f0d598ae3d074ade93f5c"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65029__phase_fixed_legacy__native.npz": {
+      "bytes": 98638,
+      "sha256": "391a669bc110b224e3f8154f121e02d6da7d534ef0448b722a75a82cf75c205a"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65029__phase_fixed_resting__native.npz": {
+      "bytes": 98638,
+      "sha256": "4025ad72543d8cbd9c7dcce8e062f1b49db371892c53cd3e0b0a1d2f0f9467b7"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65029__price_adaptive_legacy__native.npz": {
+      "bytes": 98638,
+      "sha256": "7e16b9420ac5dd00d6f4e05fa629d73bde6a4cba1a1586c0a4615a066300d740"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65029__price_adaptive_resting__native.npz": {
+      "bytes": 98638,
+      "sha256": "31c5b2710db11d8a47f3ee911c145e887102f4ce74e5510a9974210bed23df64"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65029__price_fixed_legacy__native.npz": {
+      "bytes": 98638,
+      "sha256": "86ceccbbdd63a43d8af761c2245eb6e9b716e18f24b5d6bbbf058b49f664d281"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65029__price_fixed_resting__native.npz": {
+      "bytes": 98638,
+      "sha256": "8bd591bbcf46334698f3ece0aca0cc2444b3278d1629f3e35c61dd6d46efdbf2"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/candidate_arrays/65029__transformer__native.npz": {
+      "bytes": 32974,
+      "sha256": "a319598c6e45e36d0940b4bce45d64d75315ca2f1f1039fd33912206f1d7e4a7"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/fit_inputs.json": {
+      "bytes": 375442,
+      "sha256": "46ad0d5851749a384812b2dba05058f546cb5ca60a9ec3a717d9d42134f5ab57"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65003__cfc_t01__native.npz": {
+      "bytes": 173168,
+      "sha256": "5d470502b7daf440871ed0a0fbb5ab287829c2a42f0642150c33b422768ed7c7"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65003__cfc_t1__native.npz": {
+      "bytes": 173168,
+      "sha256": "183758dfd998fe470014ca54e64ff49efe85e8997c75547c7b86e58b6603cc31"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65003__gru__native.npz": {
+      "bytes": 173168,
+      "sha256": "65afe225a8ba080f3582db38400ebc7fa53b1f9a58822ef923e0eb7057f40932"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65003__phase_adaptive_legacy__native.npz": {
+      "bytes": 173168,
+      "sha256": "534e0cc81086007fe85a01598f43de08a47303c7d95905ae3133f7539e93e53e"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65003__phase_adaptive_resting__native.npz": {
+      "bytes": 173168,
+      "sha256": "e3fa640f64b651045be1fcf2033c1cc338204325b3d5dfa761f16b0509e7a0d3"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65003__phase_fixed_legacy__native.npz": {
+      "bytes": 173168,
+      "sha256": "48c654cd15b14d6c98d16a3b5231f272cda17492e35fac0d0f458cac90b5c2e0"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65003__phase_fixed_resting__native.npz": {
+      "bytes": 173168,
+      "sha256": "2cf583d13c0839c5ef0affa415ab2b41abe16b330238f184346e6ab59d39d64f"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65003__price_adaptive_legacy__native.npz": {
+      "bytes": 173168,
+      "sha256": "33bcca77a27c924e195ac6a0ca791dbe50f250725c7f9de4ee7197cd53f12eed"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65003__price_adaptive_resting__native.npz": {
+      "bytes": 173168,
+      "sha256": "3b299af99deb7665bdde097777e0715a84dc7e9f94aadeb697c5ace9cce21072"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65003__price_fixed_legacy__native.npz": {
+      "bytes": 173168,
+      "sha256": "4b215b01fcb989eb1df3cd2ff695cc7bdf06151d76ea97d9dba72181c852a9d0"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65003__price_fixed_resting__native.npz": {
+      "bytes": 173168,
+      "sha256": "8bbebc8ea54e7b5a073571223075562f42ba15573fa85c397920f3aca1f2db77"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65003__transformer__native.npz": {
+      "bytes": 173168,
+      "sha256": "b73cabe141e5a70872d8ed59a5f68a920a0096acd092d43d702de205421ebbb6"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65017__cfc_t01__native.npz": {
+      "bytes": 173168,
+      "sha256": "67678926de79021a49f4141044b3d8ff88f0b0ec8e6383652c439f2f21a31380"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65017__cfc_t1__native.npz": {
+      "bytes": 173168,
+      "sha256": "506600889f70a006a0bb5a298de03ef3fda6cf90a46bc1417ac536bae1baac64"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65017__gru__native.npz": {
+      "bytes": 173168,
+      "sha256": "f2c0b362863a060268136eddb3fd9463885e8c6175067e1715189cc0bc0379d9"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65017__phase_adaptive_legacy__native.npz": {
+      "bytes": 173168,
+      "sha256": "e4499d2254ae30b9e9448b811f171a2d7a51dfff63f6e1a0b021540c907e2e3e"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65017__phase_adaptive_resting__native.npz": {
+      "bytes": 173168,
+      "sha256": "d8d0cf4b3b6fb20ec4d584e0a64ff40aff0d44c75198cd7e94392bee24a22999"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65017__phase_fixed_legacy__native.npz": {
+      "bytes": 173168,
+      "sha256": "a12fffbab99642bfcd23814d120a9d98ca538dc677a89074a1ce05f272ba8b2e"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65017__phase_fixed_resting__native.npz": {
+      "bytes": 173168,
+      "sha256": "67df297f49a8ea0771199de5985cf0b1466c4ad6743526b73dc6294baa6c55ff"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65017__price_adaptive_legacy__native.npz": {
+      "bytes": 173168,
+      "sha256": "3f043a6931caa5aa6d2556e41c53fd515b841e2a1a5ee005cf24ab47b4b847c5"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65017__price_adaptive_resting__native.npz": {
+      "bytes": 173168,
+      "sha256": "e6c12af8ddb52f7284f917164f0a41dce238aa6fc422921ea27c82e3bfd3ffc8"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65017__price_fixed_legacy__native.npz": {
+      "bytes": 173168,
+      "sha256": "5ffb6b3dfacb66c38d1dd35238c85952f518000c032fb0713b48beff680335d5"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65017__price_fixed_resting__native.npz": {
+      "bytes": 173168,
+      "sha256": "2c1a82724750d7517ad2ba7e5b564bedc4404dcc5ee8d0b8c5c4ddec6eaf9a1b"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65017__transformer__native.npz": {
+      "bytes": 173168,
+      "sha256": "9da1ba2d3e0431462520635d58a7cc7b9eddfbb4be032390e275b5a4894ee7f3"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65029__cfc_t01__native.npz": {
+      "bytes": 173168,
+      "sha256": "651eee9eb4850748f2d066010bd74c5d788023cd47c46e1d1d5455080b451e75"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65029__cfc_t1__native.npz": {
+      "bytes": 173168,
+      "sha256": "4377580bc14b733afa511e9f657d579f09df81335a1393a838070e28aa6fe858"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65029__gru__native.npz": {
+      "bytes": 173168,
+      "sha256": "f8dbbdee0c9e2b669e6bc2bc58ca9eaf835521a6f52e8042026492e3a0f57898"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65029__phase_adaptive_legacy__native.npz": {
+      "bytes": 173168,
+      "sha256": "ec30a8ae71a1dfab8c722ec14ef8874c06ad868ca4b1e3f37c87c5e6045399fd"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65029__phase_adaptive_resting__native.npz": {
+      "bytes": 173168,
+      "sha256": "ef8373f93e8556cc8e99fd955f831c202f8eb46b5e1ad06c2b8f1aa60746ee3e"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65029__phase_fixed_legacy__native.npz": {
+      "bytes": 173168,
+      "sha256": "e998bc6b28d6bb7d9926606cab2f892766c8e3e29169074d50e88e2917271509"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65029__phase_fixed_resting__native.npz": {
+      "bytes": 173168,
+      "sha256": "a09826b0acca31987052e1d0cce6cc9760c2db9d199a884f10ad9d106087999f"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65029__price_adaptive_legacy__native.npz": {
+      "bytes": 173168,
+      "sha256": "df9a7d1f7ad8c6880672edc92822b858a56ec3f13808494aab3496f690be99be"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65029__price_adaptive_resting__native.npz": {
+      "bytes": 173168,
+      "sha256": "acba666dd3e38a3056cd0cecd2e7cf7689a36596ff490c3280d3ca657a8cdab0"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65029__price_fixed_legacy__native.npz": {
+      "bytes": 173168,
+      "sha256": "25118cfc5073f9f4667d022140b630d735937f5e0a86dd85e6a1164329dadff8"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65029__price_fixed_resting__native.npz": {
+      "bytes": 173168,
+      "sha256": "031ea6465f438e1aecc1c011b4e4e36794ad750dc4a8e90d9c87ae96f3e04dbb"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_arrays/65029__transformer__native.npz": {
+      "bytes": 173168,
+      "sha256": "025b5e67734f3dcbb0ed63869bf8182de900ec29d00c36495f0861db9c7a8f2c"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_inputs.json": {
+      "bytes": 57461,
+      "sha256": "468183606de8da85477bda4cefe4c783b63d17b63d6c346a62e811d4d53e983b"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/FIT_RESULT.json": {
+      "bytes": 3885533,
+      "sha256": "01a567922f1ea189b786180e3c8d8e6c0a195bd82db18307e7fddc6ea613a3b1"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/SELECTION_SEAL.json": {
+      "bytes": 57066,
+      "sha256": "55e63d5ccd03fe90dcb8281f795f549c821328d3cc5de028dfb99457e5e61cc9"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/TEST_RESULT.json": {
+      "bytes": 2907075,
+      "sha256": "bc02ec686dc1f1716813bdccfa261201d4c6c69409ae43753632a12540e07146"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65003__cfc_t01__native.npz": {
+      "bytes": 55726,
+      "sha256": "bd0503015743050e21a05a0bb63e63a307da50e8b48ac1485772867f87d3b5d0"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65003__cfc_t1__native.npz": {
+      "bytes": 49006,
+      "sha256": "dcfa7cd4f9b2175c9da016d4b103abf9b133b509381e06a185be6ad33c208b8e"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65003__gru__native.npz": {
+      "bytes": 60494,
+      "sha256": "b34dc54e6c3a956e318763618373dace3120b68d05b5e4fba2cb5ad14ccb24b0"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65003__phase_adaptive_legacy__native.npz": {
+      "bytes": 65054,
+      "sha256": "90431d373084268355c690489121b4eab22be40d3a0aee8318b791f12175fb65"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65003__phase_adaptive_resting__native.npz": {
+      "bytes": 68134,
+      "sha256": "1ccbaf2e559114770a839aa77aa2dca7297e3251a245186a7dbb319ab502e65b"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65003__phase_fixed_legacy__native.npz": {
+      "bytes": 81182,
+      "sha256": "c6bdd7b962eda97567b30e97141b1244ad50687cb2396f1ce8d8a49ffd3e092c"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65003__phase_fixed_resting__native.npz": {
+      "bytes": 77542,
+      "sha256": "073c6519d351d6603120e70173ed3cdb0bbdd267cb577bfd6ed2f3151047cddd"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65003__price_adaptive_legacy__native.npz": {
+      "bytes": 43438,
+      "sha256": "a22ec69240e0d2e9476dca89689cfb2c0cd6430aa594324df16c3f50bf64a955"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65003__price_adaptive_resting__native.npz": {
+      "bytes": 41926,
+      "sha256": "d1c638f94ddd38036c555585cd3020da0d8e7691121d04824bbfb590aca4c995"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65003__price_fixed_legacy__native.npz": {
+      "bytes": 79670,
+      "sha256": "fd696877ffab07034db93503ad990bd1d2c2875d50d00dc9b55c914d3bbf1a45"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65003__price_fixed_resting__native.npz": {
+      "bytes": 90926,
+      "sha256": "090c60061e6f2ae97f8f6344ec5876583636a1f3e09ad187e8d0827fc4750155"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65003__transformer__native.npz": {
+      "bytes": 39078,
+      "sha256": "c3cfcf19c31224f546a563b64ba88e15a04be51b27575e7dcf774726c2466074"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65017__cfc_t01__native.npz": {
+      "bytes": 57294,
+      "sha256": "aa7fe3d0204804d7c428ea434f09da210372c38d08ae92f41e05e0e0b235ac14"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65017__cfc_t1__native.npz": {
+      "bytes": 62838,
+      "sha256": "f430edbd475e6c3f0ceb785362af043d7828af7e12b868d4902f92abec60e10a"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65017__gru__native.npz": {
+      "bytes": 52374,
+      "sha256": "31826d5c5b5f0d430d996cd961eb82a04222d8487e8187384e622fa5c2684acd"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65017__phase_adaptive_legacy__native.npz": {
+      "bytes": 71718,
+      "sha256": "9ecabf696910299938a6d3d76c98dac607ee926ec88cfedbe9d6aaf8b88133d9"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65017__phase_adaptive_resting__native.npz": {
+      "bytes": 73230,
+      "sha256": "a8dd3bb200d4d4bf07396226b7864c24dca815bae9d9ec43de8998f0cf20f5c3"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65017__phase_fixed_legacy__native.npz": {
+      "bytes": 80174,
+      "sha256": "06df3ae9a8b55a47d8e01c5028af038bd90ffb212247cac3a889fb25da6c8d25"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65017__phase_fixed_resting__native.npz": {
+      "bytes": 88910,
+      "sha256": "1892efe91216092f4607f2f8b8b8cb43c76494f355152c5671270805b141d6b8"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65017__price_adaptive_legacy__native.npz": {
+      "bytes": 43942,
+      "sha256": "1ee194c8631cbdeb4f5dfba37b679af5c46ac11a44c988fc50c505daa7be5306"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65017__price_adaptive_resting__native.npz": {
+      "bytes": 43662,
+      "sha256": "51a1be415ff1334450ae76291d898462afab4ed1f5df4b19371f9ba66042dd84"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65017__price_fixed_legacy__native.npz": {
+      "bytes": 83534,
+      "sha256": "e9dced33d7e2c75f9d3259abe38582d5c633e396ba9856049291b6a1b9a32f57"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65017__price_fixed_resting__native.npz": {
+      "bytes": 96974,
+      "sha256": "8117d193297a603f27f7c6f8cead724520c50bc0ede5a77e6756553d3fabf66d"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65017__transformer__native.npz": {
+      "bytes": 40366,
+      "sha256": "4c53e3fbdf52e31e4790e86586abd2534d258cb45026eee75474d09ec64bc764"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65029__cfc_t01__native.npz": {
+      "bytes": 66422,
+      "sha256": "2dc26a48d4121a6608b451a0169508f528d7dedd554959e6f7b4fea8532f4787"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65029__cfc_t1__native.npz": {
+      "bytes": 55054,
+      "sha256": "0c3be5aa23c370a94bf21cbb3de02c6c986ec8449af5646e9ee4f532ca82e973"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65029__gru__native.npz": {
+      "bytes": 45654,
+      "sha256": "e771fe683e6703917b8e82305558357f957f028fa53431649ee3f0e5dd67cfd6"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65029__phase_adaptive_legacy__native.npz": {
+      "bytes": 66734,
+      "sha256": "8f3418f762cef2891a6740a5620315923c60b2cf7fd58c76d85f91ddffeae742"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65029__phase_adaptive_resting__native.npz": {
+      "bytes": 71774,
+      "sha256": "8cec57c8860911a2e0724c5350ef31a1432dc8a0f7ec711d00a71ef3916532f0"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65029__phase_fixed_legacy__native.npz": {
+      "bytes": 73846,
+      "sha256": "efd0642aa0c47da902ceae6e80a1384c6cbc5455ffb0bd600f1349434ed0cf7d"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65029__phase_fixed_resting__native.npz": {
+      "bytes": 82918,
+      "sha256": "64ecd64f4348a723da6b939c25bc6e9e48343097d25d4b0a0a46cb0030a4ece6"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65029__price_adaptive_legacy__native.npz": {
+      "bytes": 43270,
+      "sha256": "2100f85863b72f686cde4f2abda111d10bacd2dd0bdde893d1b0379d813b904e"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65029__price_adaptive_resting__native.npz": {
+      "bytes": 42542,
+      "sha256": "da5cce15588ce5da72f0abd5341a2449903fbb99ee56a6714e4055a1a2771f19"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65029__price_fixed_legacy__native.npz": {
+      "bytes": 76086,
+      "sha256": "d90ea73eacddfae330bb4aca25ecd8d71370457895f7d27a9a371b17c021126f"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65029__price_fixed_resting__native.npz": {
+      "bytes": 87174,
+      "sha256": "3d49f1e711ee9823a52151e3a65123ff1a690727f53bfb65cff3aeb82f04e641"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65029__transformer__native.npz": {
+      "bytes": 35158,
+      "sha256": "6c5e23992a3c8dcd0aeec44299c1245bc6f0cf71b39402960ddeac802416419b"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65003__cfc_t01__native.npz": {
+      "bytes": 57740,
+      "sha256": "93b576f9d8cd85a01795b2d88d7bb9907ffe53e0cd63c9d6a37bdfe2635401ad"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65003__cfc_t1__native.npz": {
+      "bytes": 57740,
+      "sha256": "ff9d046cefa62974e59f973169ee42c813c4664f3c3a395386ba6a2771a0a8e3"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65003__gru__native.npz": {
+      "bytes": 57740,
+      "sha256": "01df477ee1169e9ca3aa71dece7b088801ccf4ef4be03b28a023bae909d0c39c"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65003__phase_adaptive_legacy__native.npz": {
+      "bytes": 57740,
+      "sha256": "04d0c93ca7a4ee24bce4206be5ff597c89ace5b12b343bee6125b2d179cf03ec"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65003__phase_adaptive_resting__native.npz": {
+      "bytes": 57740,
+      "sha256": "8726e9cd9cf739940259d02acfd4bc22ba6368e5d45d9cfbb432b2190e453bf6"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65003__phase_fixed_legacy__native.npz": {
+      "bytes": 57740,
+      "sha256": "f6c162ec03574a6ccdecaf4f7629d6241835cb193d7e6c803e6b4b80ec3785fd"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65003__phase_fixed_resting__native.npz": {
+      "bytes": 57740,
+      "sha256": "9fa2039030153e22b5e2548a72b2b1f81bda2cd103abb8c9fa3b66b66f6c8177"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65003__price_adaptive_legacy__native.npz": {
+      "bytes": 57740,
+      "sha256": "dbdcc32c8d738bd60a8592cdba6dcf693b121f2bd1f3230ecdc63d8183ef4ba8"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65003__price_adaptive_resting__native.npz": {
+      "bytes": 57740,
+      "sha256": "c79417fe678ec9ab123c2718fd6af263936ab3368f57cf56458fc5515b1c912c"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65003__price_fixed_legacy__native.npz": {
+      "bytes": 57740,
+      "sha256": "2600e69f2adbfbde09c1f0050c275cce95e8f4cce1ee31777bbb9690cfbc5762"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65003__price_fixed_resting__native.npz": {
+      "bytes": 57740,
+      "sha256": "aeecd08fbe7d9bcfa00c457e7efccf68222117caa2aeaeb47ba97ee450ca60b2"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65003__transformer__native.npz": {
+      "bytes": 57740,
+      "sha256": "66f45c87a408d1716e1baa064ec2fae842d9e408b9aa2701191ce7c8e78531dc"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65017__cfc_t01__native.npz": {
+      "bytes": 57740,
+      "sha256": "18714e348ddb830c117674f434a6251b7a87b9c693f59073777a8c8e4c39b5fa"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65017__cfc_t1__native.npz": {
+      "bytes": 57740,
+      "sha256": "c12e0257935c316d402ef587113b3cad2f9335a6478c56745a405ad591353661"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65017__gru__native.npz": {
+      "bytes": 57740,
+      "sha256": "0062433e17b9ffa002215f6e3631f47cc27a82763267ff14076627424bcd7f9b"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65017__phase_adaptive_legacy__native.npz": {
+      "bytes": 115458,
+      "sha256": "d8c9540c96834cb215baba0929f8b671c6ab6b4db430104b953cda037a7f5b03"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65017__phase_adaptive_resting__native.npz": {
+      "bytes": 57740,
+      "sha256": "0e8c6ff418b83dc6fbb63d2c40af68a6b9bf1af615f8d6dd644a0b1ad85f99a8"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65017__phase_fixed_legacy__native.npz": {
+      "bytes": 57740,
+      "sha256": "40a24e133f709d041095fc693fdd8d145edce8b181e87b8ce75eddcd3e805951"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65017__phase_fixed_resting__native.npz": {
+      "bytes": 57740,
+      "sha256": "ad9cc786f5e7b4ffbd355ea238e1be5a0dbf15337cf58b4dcd741677defc32bf"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65017__price_adaptive_legacy__native.npz": {
+      "bytes": 57740,
+      "sha256": "0830f9e963076fad2a2cbd60f1d6260753b24f81047a6e8db88cbfbd3fd83ad8"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65017__price_adaptive_resting__native.npz": {
+      "bytes": 57740,
+      "sha256": "648f034a31cd1aaf6d678e1eed9fed098cc5e3d40ceeeeb3dde1a9d46f4b33ee"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65017__price_fixed_legacy__native.npz": {
+      "bytes": 57740,
+      "sha256": "f6cbfe45ca1f286be2d0e7503ec09ce4313ca5ab14df39ac8e0c2aeabfc9e9b6"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65017__price_fixed_resting__native.npz": {
+      "bytes": 57740,
+      "sha256": "886e9e91829f20a57bc7abec50d9357ed79533daa127a9fcda7f9f807e3cbf0a"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65017__transformer__native.npz": {
+      "bytes": 57740,
+      "sha256": "1801409e85819246f49ece7c1dcaa30977aec60413223ecdc9877eb74185b478"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65029__cfc_t01__native.npz": {
+      "bytes": 57740,
+      "sha256": "b624d7defe3df83057e7bed095bfd816a5d119402ad860ae0bec73dba476caa4"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65029__cfc_t1__native.npz": {
+      "bytes": 57740,
+      "sha256": "b6e783218125cb693584e9fecda0361eeabc1b308bbcd56238ee18b77a38a332"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65029__gru__native.npz": {
+      "bytes": 57740,
+      "sha256": "fa718e24214d674c7b48afcdd2b959844b0b4c9d6cccc61be25adcd934fa9ada"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65029__phase_adaptive_legacy__native.npz": {
+      "bytes": 57740,
+      "sha256": "c8b40477f12dd387d330036bc33d217ae4f31bd7e1f5ab0cacd43d01544927a1"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65029__phase_adaptive_resting__native.npz": {
+      "bytes": 57740,
+      "sha256": "9879c0af5f700eaa1166d4e90e455358d3728f3fcd8d9256152591c37fa47a78"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65029__phase_fixed_legacy__native.npz": {
+      "bytes": 57740,
+      "sha256": "8d3b6e191fee487dd2148d72aaa48ef520a7cd224fdeb6d621364efd02c5bdbe"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65029__phase_fixed_resting__native.npz": {
+      "bytes": 57740,
+      "sha256": "18346a92b09bf2df4e72d863c1c64fa20a0303e516dafb3caec0900079595307"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65029__price_adaptive_legacy__native.npz": {
+      "bytes": 57740,
+      "sha256": "d9238357da12ef5873cf7d67919287cd8cef15e0c2f7f5ab46ced9e5e2996ba8"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65029__price_adaptive_resting__native.npz": {
+      "bytes": 57740,
+      "sha256": "67cc969354fb31b59fc7a13daa07b3affc9879ccf6028e8666b905ead97f5395"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65029__price_fixed_legacy__native.npz": {
+      "bytes": 57740,
+      "sha256": "a48e5d40acc7ddb6bcc3ae859c7b3bc58e992bae28b952ca4af36ecc2d33e395"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65029__price_fixed_resting__native.npz": {
+      "bytes": 57740,
+      "sha256": "73551298aea3bd57c9d4f0a460b80a942b7793e3ba27a84ba0cf15cb94e12d91"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/test_arrays/65029__transformer__native.npz": {
+      "bytes": 57740,
+      "sha256": "c76816675e8470b1f27362d790f46a1f9592f0bbd3927cc3480e9c6acfbd74b1"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/PLAN.json": {
+      "bytes": 3512,
+      "sha256": "a21499d6892c1beb4d1f535ac0c7efd70120fc132a56b8e20d0fc4a5c7274c47"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/RESULT.json": {
+      "bytes": 14922885,
+      "sha256": "d82d7f3f45765a4eab323fedc0a24a58041c93a8ae863b395f99c887df0ee513"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__cfc_t01__native__ce.npz": {
+      "bytes": 53378,
+      "sha256": "820a07374c6c1c2b014ce1de88cf5895eecd325e488d335d8f50dd2e6bd6b17d"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__cfc_t01__native__lda.npz": {
+      "bytes": 53378,
+      "sha256": "f5ad83dce2a17633b0aee3e0e0616ba0fd4378d2342ca5dcee15a607a190e580"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__cfc_t01__native__ridge.npz": {
+      "bytes": 53378,
+      "sha256": "4c51f6a4aa7bd0c6187ba74300ba48d1fa95fe2dd1878ed6276c99356675d2dd"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__cfc_t1__native__ce.npz": {
+      "bytes": 53378,
+      "sha256": "49b8297b8bf9f315510aab1487fef9e71312b652fce8f9a35de1b8b58eca22be"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__cfc_t1__native__lda.npz": {
+      "bytes": 53378,
+      "sha256": "0eecbcc1cc01b9296ee472867603abc8d834d0acd1425690e3f437b7c141d48b"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__cfc_t1__native__ridge.npz": {
+      "bytes": 53378,
+      "sha256": "35c2d5f5b87421dea054dec6ac9fef5a164b08b86b7f5cfb18804b6881165c36"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__gru__native__ce.npz": {
+      "bytes": 48386,
+      "sha256": "cfba077c0afdf8402873bde287c1fb8849569f1e00574fa45c439f8e12a96dd4"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__gru__native__lda.npz": {
+      "bytes": 48386,
+      "sha256": "09034c77aac72dfd9b5fc8c5c1742cc5e11057d1e59f4688d61f8500ab935651"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__gru__native__ridge.npz": {
+      "bytes": 48386,
+      "sha256": "01ab000e09b9dbb504734c27e3dff5f7c06bb8a31dda961bd3c3ef7d40d71f45"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__phase_adaptive_legacy__native__ce.npz": {
+      "bytes": 103298,
+      "sha256": "4a6a5a3e9a14005f9b625195f45cd8b221d1189fecf63cdb0f99394fa216ab2b"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__phase_adaptive_legacy__native__lda.npz": {
+      "bytes": 103298,
+      "sha256": "a48adee6d6daacbc01d0be07b0d201076d3610436ca60c3ba05cb1ed9386be71"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__phase_adaptive_legacy__native__ridge.npz": {
+      "bytes": 103298,
+      "sha256": "a4ad57fcb35729fb268e5e4a6183ef9ffcd6a2837de502267ccd4c7368c59376"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__phase_adaptive_resting__native__ce.npz": {
+      "bytes": 103298,
+      "sha256": "370fbf8df95824d118fb33d9e1d7ad9f4fd42fbaf402cb58a3b33491fa42bb58"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__phase_adaptive_resting__native__lda.npz": {
+      "bytes": 103298,
+      "sha256": "97ec917ef5f3906ef1ee66be179b8de023155d2de162e719802c698ea89acabf"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__phase_adaptive_resting__native__ridge.npz": {
+      "bytes": 103298,
+      "sha256": "b087e532c60c3067a89233f1daabd5041505ecb285cff13dfbcfc1c58b040f3b"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__phase_fixed_legacy__native__ce.npz": {
+      "bytes": 103298,
+      "sha256": "91748c2252176f472da0af2a3caa5d62ebc371f1a4103c54e92faa516468d079"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__phase_fixed_legacy__native__lda.npz": {
+      "bytes": 103298,
+      "sha256": "70e2a9494555896b25e5417268e6e3ee29dc6bc787a008ebbb7cbe8cf242ceb0"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__phase_fixed_legacy__native__ridge.npz": {
+      "bytes": 103298,
+      "sha256": "60b742f47c2fd587b4de0c05ed48f7e795a2b734ed9b46512c6d9944dad3152d"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__phase_fixed_resting__native__ce.npz": {
+      "bytes": 103298,
+      "sha256": "96c621a7527f8e769e70e8120dbfed357288be249cc2de6bb03233763558f256"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__phase_fixed_resting__native__lda.npz": {
+      "bytes": 103298,
+      "sha256": "6e05d5ab4e6b9476e3fdbaaec906296daff5a8379533c890dee3e9a255ba1cd2"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__phase_fixed_resting__native__ridge.npz": {
+      "bytes": 103298,
+      "sha256": "b6c81972a4f192b4f6eeec041ad476ded5ac47d4483a80d5c00d35ac684e71a8"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__price_adaptive_legacy__native__ce.npz": {
+      "bytes": 103298,
+      "sha256": "47698d26568bd143d9a78b4677e0ea4d8eeed748fa4d9e0d2d6be17329da5fa8"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__price_adaptive_legacy__native__lda.npz": {
+      "bytes": 103298,
+      "sha256": "ab3a0e44153250e1cca45da505ebb1f16f2afad01764fb5a0e1654c513149af1"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__price_adaptive_legacy__native__ridge.npz": {
+      "bytes": 103298,
+      "sha256": "b62a5fd770c7f54c61dba44635e9e918f124a7351a634b6dde0d49d8c1c602b3"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__price_adaptive_resting__native__ce.npz": {
+      "bytes": 103298,
+      "sha256": "6a8fba242c6fdde6fb70cf114d33456f9049736086dbf0deee6b34310d2d62ff"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__price_adaptive_resting__native__lda.npz": {
+      "bytes": 103298,
+      "sha256": "c0f8ae86e069861baded29236d2d743d1cab74febe61abc188f662d729ed0967"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__price_adaptive_resting__native__ridge.npz": {
+      "bytes": 103298,
+      "sha256": "e65fd9188f622c85b05967f2631b9d88e2ec92f36219365d14de479965e9293b"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__price_fixed_legacy__native__ce.npz": {
+      "bytes": 103298,
+      "sha256": "aa08d1f45a10bdf8a823f60a415c00c5396a6c12c2df885cb9fb5a4a1be2df88"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__price_fixed_legacy__native__lda.npz": {
+      "bytes": 103298,
+      "sha256": "8ad1c0c5a49239947529f6eac2355d37c9a001c812e95af60b85811cc34bfe5a"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__price_fixed_legacy__native__ridge.npz": {
+      "bytes": 103298,
+      "sha256": "426b89fd8bb6dab9c67bfc4118ce576ce1eee29a74a962b74d370a60e8399215"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__price_fixed_resting__native__ce.npz": {
+      "bytes": 103298,
+      "sha256": "b2da2c85a591212349644ec018db99ec0915214d1d54b8b54995376b6f3a2225"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__price_fixed_resting__native__lda.npz": {
+      "bytes": 103298,
+      "sha256": "d5755c5c4a3b7f4f5dc495c563049a65ec2f02d289f3d49df7e9753db8a2e95e"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__price_fixed_resting__native__ridge.npz": {
+      "bytes": 103298,
+      "sha256": "75f36783c5958f70ff26fe06aa2cf591b80135ad6f06909269b4a14cd0c10e92"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__transformer__native__ce.npz": {
+      "bytes": 40066,
+      "sha256": "4ea94d0a6a686343a13dc630c2b6b02a3740f7720d4fdaaf33f7d7e2b3c97c18"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__transformer__native__lda.npz": {
+      "bytes": 40066,
+      "sha256": "9aa0ee88c992c6a2e52e5dbc2b682cb5764b6e3f040826073d833a2ab77022dd"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65003__transformer__native__ridge.npz": {
+      "bytes": 40066,
+      "sha256": "170ad0cfd990a1a0ee56b1d0957bc0ea3cf91c217e35b586e282870af2bdf971"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__cfc_t01__native__ce.npz": {
+      "bytes": 53378,
+      "sha256": "2daa16b13f0da337cbbacd43b0425f2ac4e74c14a4aab14beed95a0d8bc4aa0d"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__cfc_t01__native__lda.npz": {
+      "bytes": 53378,
+      "sha256": "b8001b8965be875d0fdf42ec509756ecfce2fd40ee140640b4cee6a66960fe9d"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__cfc_t01__native__ridge.npz": {
+      "bytes": 53378,
+      "sha256": "30bd28dd9b90cf029689c493afed4d095af7dfd5f1adeea9a34be47442e896f2"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__cfc_t1__native__ce.npz": {
+      "bytes": 53378,
+      "sha256": "402ef5082f0dcdba4b65116f439a2438402898addf521e14e43695af6cb6854b"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__cfc_t1__native__lda.npz": {
+      "bytes": 53378,
+      "sha256": "acc15f69bfd44b7baa908b89981577834e18b752309121d60fa665b5045922c5"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__cfc_t1__native__ridge.npz": {
+      "bytes": 53378,
+      "sha256": "2422b1b494cd2b621432e011d3a66c89d1986866da5a827ec2ce44cf51459b53"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__gru__native__ce.npz": {
+      "bytes": 48386,
+      "sha256": "9fd7a4885867ad5ad7e7f0d89dcfe148bd2253f8ea948e5af9d41bc9304e69f5"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__gru__native__lda.npz": {
+      "bytes": 48386,
+      "sha256": "75dd413e6c20a6674a0c1017db0592085f724d067515b3c6a871d65050729ffb"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__gru__native__ridge.npz": {
+      "bytes": 48386,
+      "sha256": "fcc8eb2727de1d4943acbe0b11f9d1cbc2f77033d0dc1b874b99ce51820a37e8"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__phase_adaptive_legacy__native__ce.npz": {
+      "bytes": 103298,
+      "sha256": "afa15e392e6416dcb50f0183f0f918c095b66eca01bb9b1f22ca7f1afdfe439e"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__phase_adaptive_legacy__native__lda.npz": {
+      "bytes": 103298,
+      "sha256": "7adc23e6faf84d89343d4253f55b9a55369a59c630b387632d204dfd9420e709"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__phase_adaptive_legacy__native__ridge.npz": {
+      "bytes": 103298,
+      "sha256": "f29a22f968ac7a06155f6fd7b47d6fb2c230d7f2e43a17ea5de672c56e4c7cf2"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__phase_adaptive_resting__native__ce.npz": {
+      "bytes": 103298,
+      "sha256": "4b9462fc5c3129e9afb3ff36ab8f629997689d2d1fd05642ebec775b3ada6342"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__phase_adaptive_resting__native__lda.npz": {
+      "bytes": 103298,
+      "sha256": "c9cdd3b24335078773fdaf2b6dfa4d3ff848c7f86a8244e12488fa27c7bd3bf8"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__phase_adaptive_resting__native__ridge.npz": {
+      "bytes": 103298,
+      "sha256": "f9a293ec9ce22adc4194058383ccc9bcb8afa9f1cdfe9aecd03dc5c7b313a2f3"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__phase_fixed_legacy__native__ce.npz": {
+      "bytes": 103298,
+      "sha256": "d452b79090b4c3472eafd988e43070dfe464ac489583e9795561c892f8231228"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__phase_fixed_legacy__native__lda.npz": {
+      "bytes": 103298,
+      "sha256": "d8d92044c831ced54bc4734759b22d90286f0851b75f971cd0635b4934bd3f52"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__phase_fixed_legacy__native__ridge.npz": {
+      "bytes": 103298,
+      "sha256": "43d74a414386901cdec7903d650b9021bde5341114bf50c3195c02d5d5ded261"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__phase_fixed_resting__native__ce.npz": {
+      "bytes": 103298,
+      "sha256": "c808057c0411e0f8fb5ed0745049ed42cd4be8aa3e0ed80a505aed7d61620e06"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__phase_fixed_resting__native__lda.npz": {
+      "bytes": 103298,
+      "sha256": "83d6d0aa3382ce5d2c4ba24c1201243fd24460977b880008c3d52edfe001b8e8"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__phase_fixed_resting__native__ridge.npz": {
+      "bytes": 103298,
+      "sha256": "b2383fb5f0c9214fb369d3823ab300e764852e82a72aa20a7bd1b8d6e9f38dc9"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__price_adaptive_legacy__native__ce.npz": {
+      "bytes": 103298,
+      "sha256": "74b4562f39a066603410b8911091e2f6a3d14cf4dd8bc6389ed6a95e8c90ff0d"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__price_adaptive_legacy__native__lda.npz": {
+      "bytes": 103298,
+      "sha256": "8cd484b78242a0000800757d78ae3e19cd7134c16ea12457d766e2ceaf8ec124"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__price_adaptive_legacy__native__ridge.npz": {
+      "bytes": 103298,
+      "sha256": "d96085ac528b6089721a51f30b498669e6b43b3cb9baa0105d7ec8b68ee62ace"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__price_adaptive_resting__native__ce.npz": {
+      "bytes": 103298,
+      "sha256": "21b4abbe214e2c15c63cf4de9d6d0684d71c35eff943499884da731a12a05f5c"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__price_adaptive_resting__native__lda.npz": {
+      "bytes": 103298,
+      "sha256": "ef26379ec3fb1f3509f7404978a8026a2b1c98b956882db295c8641e092758b1"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__price_adaptive_resting__native__ridge.npz": {
+      "bytes": 103298,
+      "sha256": "8299f805f62beb27a513c9c948e919b376c87a3bf47c9c925cc020aed83faace"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__price_fixed_legacy__native__ce.npz": {
+      "bytes": 103298,
+      "sha256": "0bf0629a512bbf744b9577e03f45503ba09bacd64cbf7d0950e78fd7844f3817"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__price_fixed_legacy__native__lda.npz": {
+      "bytes": 103298,
+      "sha256": "160e2a40764f67693f0dee54e3b7cd2cb369204712c03398e2d01acd0b1e571c"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__price_fixed_legacy__native__ridge.npz": {
+      "bytes": 103298,
+      "sha256": "9408d831c0243268d80bbc37af86d9d45fdeff05c3a56bd42fd85c598bb0d0fd"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__price_fixed_resting__native__ce.npz": {
+      "bytes": 103298,
+      "sha256": "f08890c75c5959d0c14cfbda7e98299fcb45031ab5c2b1200cc421a14de4df22"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__price_fixed_resting__native__lda.npz": {
+      "bytes": 103298,
+      "sha256": "d7d9220132626feaef5d87027c98b1e1474d59d4a93e9e416e96265536681ae9"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__price_fixed_resting__native__ridge.npz": {
+      "bytes": 103298,
+      "sha256": "e397f81713abfe4b650463fdfec0ba73c4d2a3a03cfc26b54e1eeec456bd9dba"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__transformer__native__ce.npz": {
+      "bytes": 40066,
+      "sha256": "0881449bc2c63f6bfbbba69cc8a99e1d9d584f50883590a68cced43653794941"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__transformer__native__lda.npz": {
+      "bytes": 40066,
+      "sha256": "2852befccb983ceb76969236c9db41eb79745ee0d19604383af1222f44ff3099"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65017__transformer__native__ridge.npz": {
+      "bytes": 40066,
+      "sha256": "689a784906b728b8f817be3bc21e60b1297d7a21a80c4f2525807bce5e8fda0e"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__cfc_t01__native__ce.npz": {
+      "bytes": 53378,
+      "sha256": "860440bd755710c05e01da9539d448dc2c2a323311ac645895a60f1aef5029b0"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__cfc_t01__native__lda.npz": {
+      "bytes": 53378,
+      "sha256": "c3eafb46ed900077c7a514e843bbed33a62fcfd18fdc089ae4b0cb24e6087efd"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__cfc_t01__native__ridge.npz": {
+      "bytes": 53378,
+      "sha256": "2d01652e6ff3811275d6925b1a9a37ca227ec592b13899df46351b23724d09f8"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__cfc_t1__native__ce.npz": {
+      "bytes": 53378,
+      "sha256": "c3a3a7b56fc13093dc259cfd09182367390d7b2b0ec0ccef5c22333a90774107"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__cfc_t1__native__lda.npz": {
+      "bytes": 53378,
+      "sha256": "eb83e1f949845cd3b8bb967b3d1cef10598cb6a98377d4211862e752983537b1"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__cfc_t1__native__ridge.npz": {
+      "bytes": 53378,
+      "sha256": "9b77f39bc526ae3bf50e2acc021b957dfc6377e11b381847456ad96ddbf46e5f"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__gru__native__ce.npz": {
+      "bytes": 48386,
+      "sha256": "da5c457002983194b0974cb7ff7f452c5f12acf7f49826580569c9f1c2e96031"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__gru__native__lda.npz": {
+      "bytes": 48386,
+      "sha256": "5f698b456c470f543e390c05b47fedbe79e920e1169380cc0f1ebdaa2a33d621"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__gru__native__ridge.npz": {
+      "bytes": 48386,
+      "sha256": "4c1fe26204cd2917ab5147da060f8306a5f8100c0f9e66f154c71b0c90129c87"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__phase_adaptive_legacy__native__ce.npz": {
+      "bytes": 103298,
+      "sha256": "a3d092b743f7e87d212428bcbfe6540d1cda41e179d21d8f9d937546dac7343c"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__phase_adaptive_legacy__native__lda.npz": {
+      "bytes": 103298,
+      "sha256": "0d3523e8d72b524de88fb7ddbe7fea201d2d2d6c0dd8ac0d409137e3bfef53e2"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__phase_adaptive_legacy__native__ridge.npz": {
+      "bytes": 103298,
+      "sha256": "f6a00691a6b3537903b66a52478f1486d90eb302b4b4ac1f244f5ce619e4b315"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__phase_adaptive_resting__native__ce.npz": {
+      "bytes": 103298,
+      "sha256": "c3f079cf4fae349e2a6b55b3771de2073def2efb7f905d253ee307085f6c8765"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__phase_adaptive_resting__native__lda.npz": {
+      "bytes": 103298,
+      "sha256": "f800e02fc56c2187c775c8b4012fee1b283ef1150f55c8dfadb58ecc9e5d79ad"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__phase_adaptive_resting__native__ridge.npz": {
+      "bytes": 103298,
+      "sha256": "9b09cd365e55e5a02eeb69874aa9c0708a7832a4089f580f499680c4725c57ed"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__phase_fixed_legacy__native__ce.npz": {
+      "bytes": 103298,
+      "sha256": "b5ea41f889562700327be7731c08d6bd2afa8d69d0d6d11c59a36336666da968"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__phase_fixed_legacy__native__lda.npz": {
+      "bytes": 103298,
+      "sha256": "ae02b9befb4e5313fddd6e8e61f4c0592268dc3dab7910df1cecaa6e9e9ae449"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__phase_fixed_legacy__native__ridge.npz": {
+      "bytes": 103298,
+      "sha256": "8f6a641bae58adc13bc3fc27b38f99240a9206b757c3f4587c23e700ed03811d"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__phase_fixed_resting__native__ce.npz": {
+      "bytes": 103298,
+      "sha256": "31e9b58ab64b5e2bec519e1e9b08185863f8ef3cc8cb4e8ba5ad1e02c858c0df"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__phase_fixed_resting__native__lda.npz": {
+      "bytes": 103298,
+      "sha256": "d4b9470295be01140668607866e2162b1ba2c6bc3ff6af0e2091f31185b4f6c5"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__phase_fixed_resting__native__ridge.npz": {
+      "bytes": 103298,
+      "sha256": "2d2d67012e8bf1176b0a0a0a2493c2bfcdd44fbe848b713ed03734c92fe9abec"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__price_adaptive_legacy__native__ce.npz": {
+      "bytes": 103298,
+      "sha256": "0fd7b399b9e0a7a68ee760780b445c5ec6d4896dfbcb31405b6740f6581b065e"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__price_adaptive_legacy__native__lda.npz": {
+      "bytes": 103298,
+      "sha256": "6824071e36e90c709ad7bc7efa2700174aa6173ffc7b15bfe4ae07c90c033fbc"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__price_adaptive_legacy__native__ridge.npz": {
+      "bytes": 103298,
+      "sha256": "6f077aee5b30a2569831bc5ce2240a22f730f08c842682b2bc7ce1c7af48ae81"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__price_adaptive_resting__native__ce.npz": {
+      "bytes": 103298,
+      "sha256": "c0f7d067acd26424a8b9007f9409f1e43c96e9827233b9bbc142bd7b31302cb2"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__price_adaptive_resting__native__lda.npz": {
+      "bytes": 103298,
+      "sha256": "8cac8d0a56877b517f78968bd595b45bf5fc1a9d687480c75f123dd704043563"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__price_adaptive_resting__native__ridge.npz": {
+      "bytes": 103298,
+      "sha256": "c269265a62f2338fe65b36e27d3a3a2609dcdb92825d10479b9b9e74eb35e72a"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__price_fixed_legacy__native__ce.npz": {
+      "bytes": 103298,
+      "sha256": "2b0b3dd603e6a70ba9b055ed2c74adc2753b9bd125b89fe2cad50efa93174a80"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__price_fixed_legacy__native__lda.npz": {
+      "bytes": 103298,
+      "sha256": "509d0b8a81db9f86c9197dfeb03f88d4dd9eb730fa4f9fa2e8c5b8ef5eb77317"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__price_fixed_legacy__native__ridge.npz": {
+      "bytes": 103298,
+      "sha256": "c8a6bbe7fa284c0e9fb83057104db93f6bcf335a18ab6bdff1675e2a92af3478"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__price_fixed_resting__native__ce.npz": {
+      "bytes": 103298,
+      "sha256": "0e6ccadeb41971cacd8d4cd555f7b67efaaaa28a75699caea4a2f0b96c146641"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__price_fixed_resting__native__lda.npz": {
+      "bytes": 103298,
+      "sha256": "bb4f35e5e15d423bb0029e54807c16ef43123db5619356f523dd65ac0c6f4731"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__price_fixed_resting__native__ridge.npz": {
+      "bytes": 103298,
+      "sha256": "ab95b83953b4c4a447fe58caf3a8af765c657be19baf3136ff34ea3f3d76007c"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__transformer__native__ce.npz": {
+      "bytes": 40066,
+      "sha256": "bfe34d73761fe573e6257fc99fcf7e7438b36ff1c14f8f6da6896a3595e24f58"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__transformer__native__lda.npz": {
+      "bytes": 40066,
+      "sha256": "8aa4cf49235d0066baaf34547c7d7a311c10695db088f1a55d0dbb9c6bdb8466"
+    },
+    "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1/compiled_models/65029__transformer__native__ridge.npz": {
+      "bytes": 40066,
+      "sha256": "a5d9bae095ea05cc2d8f5936a83a755a24f10d716f8801db1def9feb2f95d061"
+    }
+  },
+  "result_sha256": "d82d7f3f45765a4eab323fedc0a24a58041c93a8ae863b395f99c887df0ee513",
+  "schema": "native_contrast_independent_replay_v1",
+  "score_probability_tensor_hashes_replayed": 5184,
+  "unique_files_reverified": 370,
+  "universal_floating_point_proof": false,
+  "wall_seconds_before_serialization": 23.242923385987524
+}

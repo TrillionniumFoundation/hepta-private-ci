@@ -937,26 +937,26 @@ impl Environment {
         match &self.remote_client {
             Some(client) => {
                 let mut connection_state = client.subscribe_connection_state();
-                let client = client.get().await?;
-                let discover = || async {
-                    if params.roots.iter().any(|root| {
-                        root.sandbox
-                            .as_ref()
-                            .is_some_and(crate::FileSystemSandboxContext::should_run_in_sandbox)
-                    }) && !client
-                        .environment_info()
-                        .await?
-                        .capabilities
-                        .capability_discovery_sandbox
-                    {
-                        return Err(ExecServerError::Protocol(
-                            "exec-server does not support sandboxed capability discovery"
-                                .to_string(),
-                        ));
-                    }
-                    client.discover_capability_roots(params.clone()).await
-                };
-                match discover().await {
+                let discover =
+                    |client: crate::ExecServerClient, params: CapabilityRootsDiscoverParams| async move {
+                        if params.roots.iter().any(|root| {
+                            root.sandbox
+                                .as_ref()
+                                .is_some_and(crate::FileSystemSandboxContext::should_run_in_sandbox)
+                        }) && !client
+                            .environment_info()
+                            .await?
+                            .capabilities
+                            .capability_discovery_sandbox
+                        {
+                            return Err(ExecServerError::Protocol(
+                                "exec-server does not support sandboxed capability discovery"
+                                    .to_string(),
+                            ));
+                        }
+                        client.discover_capability_roots(params).await
+                    };
+                match discover(client.get().await?, params.clone()).await {
                     Err(error) if crate::client::is_retryable_recovery_error(&error) => {
                         tracing::warn!(%error, "replaying capability discovery after executor recovery");
                         let recovered =
@@ -971,7 +971,8 @@ impl Environment {
                             .await
                             .unwrap_or(false);
                         if recovered {
-                            discover().await
+                            // Recovery may replace the lazy client's underlying connection.
+                            discover(client.get().await?, params).await
                         } else {
                             Err(error)
                         }

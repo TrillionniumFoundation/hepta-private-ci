@@ -9,14 +9,17 @@
 mod claim;
 mod dispatch;
 mod model;
+mod quarantine;
 mod rand;
 mod store;
+mod turn_recovery;
 
 pub use claim::MatrixAttemptFailureClass;
 pub use claim::MatrixDispatchAttemptEvent;
 pub use claim::MatrixDispatchAttemptEventKind;
 pub use claim::MatrixFencedOutboxClaim;
 pub use claim::MatrixOutboxAuthorityWitness;
+pub use claim::MatrixOutboxEntryGuard;
 pub use codex_hepta_matrix_protocol::MatrixEventId;
 pub use codex_hepta_matrix_protocol::MatrixRoomId;
 pub use codex_hepta_matrix_protocol::MatrixTransactionId;
@@ -56,6 +59,7 @@ pub use model::RoomBinding;
 pub use model::RoomBindingDraft;
 pub use model::RoomThreadBinding;
 pub use model::RoomThreadBindingDraft;
+pub use quarantine::MatrixRedactionQuarantine;
 pub use store::MatrixDurableError;
 pub use store::MatrixDurableStore;
 pub use store::MatrixRecoveryDisposition;

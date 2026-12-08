@@ -1,0 +1,15 @@
+[package]
+name = "codex-hepta-ndu"
+version = "0.0.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+name = "codex_hepta_ndu"
+path = "../../source/codex-rs/hepta-ndu/src/lib.rs"
+doctest = false
+
+[dependencies]
+codex-hepta-contracts = { path = "../contracts" }
+codex-hepta-types = { path = "../types" }

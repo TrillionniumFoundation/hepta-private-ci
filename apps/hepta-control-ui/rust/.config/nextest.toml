@@ -1,0 +1,13 @@
+# This is a separate Cargo workspace. Its tests retain the repository's default
+# watchdog and retry policy without importing filters for unrelated packages.
+[profile.default]
+slow-timeout = { period = "30s", terminate-after = 2 }
+retries = 1
+
+[profile.default.junit]
+path = "junit.xml"
+
+[profile.local]
+
+[profile.local.junit]
+path = "junit.xml"

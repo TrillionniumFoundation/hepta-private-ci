@@ -2470,8 +2470,17 @@ Set up a named AWS profile:
 
 To select credentials already visible in the environment, use
 `{ "type": "environment", "region": "us-west-2" }`. The provider
-resolves available environment credentials through its normal authentication chain. Selecting
-profile or environment credentials leaves existing keys in `$CODEX_HOME/.env` unchanged.
+resolves available environment credentials through its normal authentication chain. When neither
+literal access keys nor a Bedrock API key are set, setup first resolves credentials through the
+same AWS SDK provider, including container credentials. This checks credential availability,
+not AWS service authorization; a resolution failure returns an error before configuration is
+written. Selecting profile or environment credentials leaves existing keys in `$CODEX_HOME/.env`
+unchanged.
+
+Selecting profile or environment credentials replaces `model_providers.amazon-bedrock.auth`
+only in the active writable user config, as part of the same validated configuration transaction.
+If command authentication comes from another configuration layer, setup returns an error before
+changing configuration; it does not edit inherited base profiles or managed configuration.
 
 Successful setup writes `model_provider = "amazon-bedrock"` and the selected AWS region to the
 active user config, and additionally writes the selected profile for profile-based setup. Clients

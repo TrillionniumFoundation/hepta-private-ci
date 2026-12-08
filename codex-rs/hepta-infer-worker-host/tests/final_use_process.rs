@@ -27,7 +27,10 @@ type Result<T> = std::result::Result<T, Box<dyn StdError + Send + Sync>>;
 
 #[tokio::test]
 async fn linux_connected_peer_is_bound_before_and_after_grant_exchange() -> Result<()> {
-    let directory = tempfile::tempdir()?;
+    let directory = match std::env::var_os("HEPTA_BAZEL_SOCKET_TMPDIR") {
+        Some(root) => tempfile::tempdir_in(root)?,
+        None => tempfile::tempdir()?,
+    };
     std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(0o700))?;
     let socket = directory.path().join("process-bound.sock");
     let signer = SigningKey::from_bytes(&[45; 32]);

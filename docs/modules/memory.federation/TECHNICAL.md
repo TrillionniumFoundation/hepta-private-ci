@@ -29,10 +29,12 @@ Plane `adapter`, kind `service`, state model `read_only_remote` and architecture
 Declared exclusive target roots:
 
 - `codex-rs/hepta-memory-federation`
+- `codex-rs/hepta-memory-federation-wire`
 
 Existing declared roots at this exact source snapshot:
 
 - `codex-rs/hepta-memory-federation`
+- `codex-rs/hepta-memory-federation-wire`
 
 Non-authoritative implementation evidence roots:
 
@@ -48,7 +50,51 @@ None.
 
 The registered primary source is [codex-rs/hepta-memory-federation/src/lib.rs](../../../codex-rs/hepta-memory-federation/src/lib.rs). The hardened generation-bound surface is implemented in [codex-rs/hepta-memory-federation/src/v2.rs](../../../codex-rs/hepta-memory-federation/src/v2.rs) and is summarized in [V2_HARDENING.md](V2_HARDENING.md). The V2 boundary recomputes remote response bindings, caps result lifetime by response/lease/query horizons, requires live authority before dispatch and after I/O, and supports interruptible single-attempt transport.
 
-The named product composition is [`CognitiveRuntime::AvailableFederatedV2`](../../../codex-rs/hepta-memory/src/cognitive_runtime.rs), composed by Agentd and consumed by the Memory extension. Product attachment registration is guarded by `has_product_federation()` and uses the V2-only `retrieve_product_federated` / `revalidate_product_federated` APIs. `CognitiveRuntime::AvailableFederated`/`FederatedRecallSet` remain explicit compatibility surfaces and cannot satisfy those product APIs. This is still a source/composition fact, not proof of exact-current-head execution, independent acceptance, activation or release. Read the [current native implementation](../../../qualification/module-execution-dossiers/detail/memory.federation.md#8-current-native-implementation) alongside the [module-specific implementation design](../../../qualification/module-execution-dossiers/detail/memory.federation.md) for the exact claim boundary and remaining external gates.
+The named product composition is [`CognitiveRuntime::AvailableFederatedV2`](../../../codex-rs/hepta-memory/src/cognitive_runtime.rs), composed by Agentd and consumed by the Memory extension. Product attachment registration is guarded by `has_product_federation()` and uses the V2-only `retrieve_product_federated_with_control` / `revalidate_product_federated_batch_with_control` APIs. `CognitiveRuntime::AvailableFederated`/`FederatedRecallSet` remain explicit compatibility surfaces and cannot satisfy those product APIs. This is still a source/composition fact, not proof of exact-current-head execution, independent acceptance, activation or release. Read the [current native implementation](../../../qualification/module-execution-dossiers/detail/memory.federation.md#8-current-native-implementation) alongside the [module-specific implementation design](../../../qualification/module-execution-dossiers/detail/memory.federation.md) for the exact claim boundary and remaining external gates.
+
+### Product cancellation, diagnostics and nonce restoration
+
+The product adapter obtains 32 bytes from the operating system random source for
+every attempt nonce. Entropy failure stops query construction; time, process
+identity and an incrementing sequence are not substitute entropy.
+
+`FederationProductControl` owns explicit request cancellation and bounded local
+interruption evidence. It races discovery and the canonical authority/transport
+attempt against cancellation. An unfinished registered attempt records the
+canonical `observe_cancellation` receipt on cancellation or future drop.
+The receipt binds the exact query, peer, lease epoch and cancellation nonce with
+`terminal_observed = false` and deny-all authority. It records local interruption,
+not a remote acknowledgement, remote completion, retry permission or a durable
+cross-host recovery result. Completed attempts unregister without interruption
+evidence. Active registrations and retained receipts are each capped at 64;
+overflow is explicit and a poisoned evidence registry fails closed.
+
+The product read returns a bounded peer diagnostic ledger alongside the existing
+coverage and candidate batch. Entries carry peer identity digests, typed phases
+and failures, and optional canonical cancellation receipt digests. They contain
+no raw peer names, query text, paths, record contents or error strings. The ledger
+retains the lexicographically first 64 entries independent of asynchronous
+completion order and records omitted entries. Its digest commits to the retained
+entries and omitted count; it does not identify omitted peers or their failure
+reasons. Successful complete empty reads produce no partial-failure diagnostic.
+
+The Memory extension keeps the control handle and ledger in turn-owned state.
+The prepared source binding commits to the ledger digest under the v3 source
+binding domain. The extension rechecks the ledger before proposing the attachment
+and passes the original control handle through final-use owner revalidation.
+The controlled batch checks cancellation at each owner-group admission, races
+pending work against the same cancellation token, and rechecks before returning.
+Cancellation drops the pending batch before later groups can start; a read
+already queued inside SQLite may still finish. Dropping an unfinished contributor
+cancels its owned control. Neither path asserts remote cancellation acknowledgement.
+Diagnostics stay outside the model context payload; existing attachment bounds,
+live authority, capability windows and memory validation remain in force.
+
+These source obligations are exercised by the separate
+`cognitive_runtime_nonce_tests.rs`, `cognitive_runtime_control_tests.rs`,
+`cognitive_runtime_diagnostics_tests.rs` and `federation_control_tests.rs`
+modules. Execution and qualification claims still require receipts for the
+exact candidate; these source references do not renew historical attestations.
 
 ## 3. Boundary, responsibilities and non-goals
 
@@ -131,9 +177,21 @@ Native in-process V2 contract surface:
 - `RemoteFederatedResponseV2`, `FederatedResultV2`;
 - `FederationCancellationRequestV2`, `FederationCancellationReceiptV2`.
 
-Registered cross-host wire protocol schemas:
+Selected production cross-host wire protocol schemas:
 
-None.
+None. The current source candidate separately registers
+`hepta-memory-federation-authenticated-frame-v1` through
+`hepta-memory-federation-wire/src/codec.rs::registered_codec_v1`. This source
+registration is not channel selection, Agentd network composition or deployment.
+
+The development layers are documented in [WIRE_CORE_LAYER.md](WIRE_CORE_LAYER.md),
+[WIRE_RECOVERY_LAYER.md](WIRE_RECOVERY_LAYER.md) and
+[WIRE_PRODUCT_LAYER.md](WIRE_PRODUCT_LAYER.md). They provide authenticated frames,
+durable replay/attempt recovery and a canonical V2 packet adapter respectively.
+The product layer still carries record identities/digests rather than a complete
+model-attachable remote memory payload. It requires that payload contract,
+selected transport/credential operations, Agentd composition and two-host
+qualification before cross-host product recall can be claimed.
 
 The V2 Rust structs are an in-process checked-adapter contract, not a registered remote wire format. A future cross-process or multi-host transport must register an authenticated versioned schema and peer-identity/credential binding before these semantics may be carried across a host boundary. It may not serialize the Rust structs by convention and treat transport integrity as remote identity authentication.
 
@@ -267,6 +325,7 @@ For `memory.federation`, this document grants no runtime, production, model, pro
 - Owner/deputy: `cognitive-platform` / `security-authority`.
 - Allowed write paths:
 - `codex-rs/hepta-memory-federation/**`
+- `codex-rs/hepta-memory-federation-wire/**` (authenticated protocol and product-adapter source; candidate only).
 - Development predecessors:
 - `MEM-0-TYPES`
 - Activation predecessors:
@@ -318,5 +377,6 @@ The following additional work packages are source-planning envelopes introduced 
 The bootstrap source-location obligation for `memory.federation` is implemented by work package `MEM-3-FEDERATION` in:
 
 - `codex-rs/hepta-memory-federation`
+- `codex-rs/hepta-memory-federation-wire`
 
 The source candidate is checked by `.github/workflows/hepta-consolidated-source.yml`, including closed-world inventory, package tests, all-target compilation, strict Clippy and clean tracked state. This receipt is source implementation evidence only. It grants no runtime, production-writer, model-provider, external-effect, independent-acceptance, selection, promotion, merge or release authority.

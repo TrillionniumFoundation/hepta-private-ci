@@ -1,0 +1,6 @@
+[env]
+# Advertise the supported Unix targets' data-sync capability to bundled SQLite.
+# FULL/WAL commits still flush data and the metadata needed to recover it, while
+# avoiding timestamp-only metadata flushes. SQLite keeps its separate Apple
+# and Windows synchronization paths. Keep this aligned with MODULE.bazel.
+LIBSQLITE3_FLAGS = { value = "-DHAVE_FDATASYNC=1", force = false }

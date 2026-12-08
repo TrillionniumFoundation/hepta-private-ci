@@ -2775,7 +2775,8 @@ async fn permission_request_hook_allows_exec_command_without_user_approval() -> 
 
     let server = start_mock_server().await;
     let call_id = "permissionrequest-exec-command";
-    let marker = std::env::temp_dir().join("permissionrequest-exec-command-marker");
+    let marker_dir = tempfile::tempdir().context("create permission request marker directory")?;
+    let marker = marker_dir.path().join("permissionrequest-exec-command-marker");
     let command = format!("rm -f {}", marker.display());
     let args = serde_json::json!({ "cmd": command });
     let responses = mount_sse_sequence(
@@ -3068,7 +3069,8 @@ async fn permission_request_hook_sees_raw_exec_command_input() -> Result<()> {
 
     let server = start_mock_server().await;
     let call_id = "permissionrequest-exec-command";
-    let marker = std::env::temp_dir().join("permissionrequest-exec-command-marker");
+    let marker_dir = tempfile::tempdir().context("create permission request marker directory")?;
+    let marker = marker_dir.path().join("permissionrequest-exec-command-marker");
     let command = format!("rm -f {}", marker.display());
     let justification = "remove the temporary marker";
     let args = serde_json::json!({

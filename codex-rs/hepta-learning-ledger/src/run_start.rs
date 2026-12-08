@@ -21,6 +21,13 @@ use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
+#[path = "run_start_publication.rs"]
+mod publication;
+pub use publication::RunStartPublication;
+
+#[path = "run_start_identity.rs"]
+mod identity;
+
 const MAGIC: &[u8; 8] = b"HEPTRS01";
 const HEADER: usize = 72;
 const FRAME_OVERHEAD: usize = 112;
@@ -276,11 +283,22 @@ impl DurableRunStartJournal {
 
     /// Recover complete frames and, only after validating an optional external
     /// acknowledgement anchor, truncate an incomplete unacknowledged tail.
+    /// Sync all recovered bytes before exposing records or idempotent receipts.
     pub fn recover(
         file: File,
         binding: Digest32,
         max_records: usize,
         recovery: RunStartRecovery,
+    ) -> Result<Self, RunStartStoreError> {
+        Self::recover_with_sync(file, binding, max_records, recovery, File::sync_all)
+    }
+
+    fn recover_with_sync(
+        file: File,
+        binding: Digest32,
+        max_records: usize,
+        recovery: RunStartRecovery,
+        sync_all: impl FnOnce(&File) -> io::Result<()>,
     ) -> Result<Self, RunStartStoreError> {
         validate_domain(binding, max_records)?;
         validate_recovery(recovery, max_records)?;
@@ -298,10 +316,8 @@ impl DurableRunStartJournal {
             file.0
                 .set_len(cursor)
                 .map_err(|_| RunStartStoreError::Indeterminate)?;
-            file.0
-                .sync_all()
-                .map_err(|_| RunStartStoreError::Indeterminate)?;
         }
+        sync_all(&file.0).map_err(|_| RunStartStoreError::Indeterminate)?;
         Ok(Self {
             file,
             records,

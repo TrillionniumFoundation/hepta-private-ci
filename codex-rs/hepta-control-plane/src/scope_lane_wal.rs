@@ -12,6 +12,7 @@ use std::collections::BTreeMap;
 use std::error::Error as StdError;
 use std::fmt;
 use std::fs::File;
+#[cfg(not(unix))]
 use std::fs::OpenOptions;
 use std::fs::TryLockError;
 use std::io::Read;
@@ -296,19 +297,51 @@ pub struct ScopeLaneFileWalV1 {
 
 impl ScopeLaneFileWalV1 {
     pub fn open(path: impl AsRef<Path>) -> Result<Self, ScopeLaneWalError> {
-        // Windows append-only handles cannot truncate incomplete tails.
-        // Use write access there; the exclusive lock and append_frame's seek
-        // preserve append order. Keep kernel append mode on other platforms.
-        let mut options = OpenOptions::new();
-        options.create(true).truncate(false).read(true);
-        #[cfg(windows)]
-        options.write(true);
-        #[cfg(not(windows))]
-        options.append(true);
-        let file = options
-            .open(path.as_ref())
-            .map_err(ScopeLaneWalError::from)?;
+        #[cfg(unix)]
+        let file = {
+            use rustix::fs::Mode;
+            use rustix::fs::OFlags;
+
+            // Refuse a final-component symlink before any header or recovery
+            // write. Callers must still retain a trusted parent directory.
+            File::from(
+                rustix::fs::open(
+                    path.as_ref(),
+                    OFlags::RDWR
+                        | OFlags::CREATE
+                        | OFlags::APPEND
+                        | OFlags::NOFOLLOW
+                        | OFlags::CLOEXEC,
+                    Mode::RUSR | Mode::WUSR,
+                )
+                .map_err(std::io::Error::from)
+                .map_err(ScopeLaneWalError::from)?,
+            )
+        };
+        #[cfg(not(unix))]
+        let file = {
+            // Windows append-only handles cannot truncate incomplete tails.
+            // The exclusive lock and append_frame's seek preserve append order.
+            let mut options = OpenOptions::new();
+            options.create(true).truncate(false).read(true);
+            #[cfg(windows)]
+            options.write(true);
+            #[cfg(not(windows))]
+            options.append(true);
+            options
+                .open(path.as_ref())
+                .map_err(ScopeLaneWalError::from)?
+        };
         let mut file = LockedFile::acquire(file)?;
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::MetadataExt;
+
+            // O_NOFOLLOW does not reject hard links to an unrelated inode.
+            if file.0.metadata().map_err(ScopeLaneWalError::from)?.nlink() != 1 {
+                return Err(ScopeLaneWalError::NotRegular);
+            }
+        }
         let physical_len = file.0.metadata().map_err(ScopeLaneWalError::from)?.len();
         if physical_len == 0 {
             file.0.write_all(MAGIC).map_err(ScopeLaneWalError::from)?;

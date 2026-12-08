@@ -530,7 +530,7 @@ pub(crate) fn create_private_directory(path: &Path) -> std::io::Result<()> {
 }
 
 #[cfg(windows)]
-fn create_private_directory(path: &Path) -> std::io::Result<()> {
+pub(crate) fn create_private_directory(path: &Path) -> std::io::Result<()> {
     // Preserve exclusive staging creation while establishing the exact private
     // owner expected by the original CognitiveStore Windows acquisition.
     drop(codex_utils_path::create_private_state_directory(path)?);
@@ -538,7 +538,7 @@ fn create_private_directory(path: &Path) -> std::io::Result<()> {
 }
 
 #[cfg(not(any(unix, windows)))]
-fn create_private_directory(path: &Path) -> std::io::Result<()> {
+pub(crate) fn create_private_directory(path: &Path) -> std::io::Result<()> {
     std::fs::create_dir(path)
 }
 

@@ -8,6 +8,7 @@ use std::path::Path;
 use std::str::FromStr;
 use std::sync::Mutex;
 
+use codex_hepta_authbus::IssuerRegistration;
 use codex_hepta_authbus::SignedMessage;
 use codex_hepta_authbus::SignedMessageClaims;
 use codex_hepta_evidence::AuthBusDelivery;
@@ -156,6 +157,7 @@ impl ObjectiveIngressHost {
         &self,
         agentd: &AgentdState,
         delivery: &AuthBusDelivery,
+        issuer: &IssuerRegistration,
         now_ms: u64,
     ) -> Result<Digest32, AgentdError> {
         let identity = agentd.identity();
@@ -239,8 +241,10 @@ impl ObjectiveIngressHost {
                 authbus_ingress::require_ready(agentd)?;
                 let authbus = authbus_ingress::attached(agentd)?;
                 let trust = authbus.trust(agentd)?;
-                let issuer = trust.issuer()?;
-                if issuer.revoked || !self.permits_issuer(&issuer.issuer_id) {
+                if !trust.matches_issuer(issuer)?
+                    || issuer.revoked
+                    || !self.permits_issuer(&issuer.issuer_id)
+                {
                     return Err(objective_invalid(
                         "issuer changed after durable RunStart publication",
                     ));
@@ -248,7 +252,7 @@ impl ObjectiveIngressHost {
                 delivery
                     .message
                     .authenticate(
-                        &issuer,
+                        issuer,
                         self.scope,
                         Digest32::of_bytes(&delivery.payload),
                         authbus_ingress::now_ms()?,
@@ -314,7 +318,7 @@ pub(crate) async fn submit(
     let objective = attached(state)?;
     let authbus = authbus_ingress::attached(state)?;
     let trust = authbus.trust(state)?;
-    let issuer = trust.issuer()?;
+    let issuer = trust.reconcile(&authbus.authority).await?;
     if issuer.revoked || !objective.permits_issuer(&issuer.issuer_id) {
         return Err(objective_invalid(
             "issuer is revoked or not registered for Objective ingress",
@@ -331,10 +335,21 @@ pub(crate) async fn submit(
         claims: authbus_objective_claims(&state.identity().agent_id, &request)?,
         signature: hex_bytes(&request.signature_hex)?,
     };
+    // Bind the message to this route's configured issuer before releasing its
+    // fence. The Evidence owner independently rechecks the durable registry and
+    // current expiry after acquiring its write lock.
+    message
+        .authenticate(
+            issuer,
+            objective.scope(),
+            Digest32::of_bytes(&payload),
+            authbus_ingress::now_ms()?,
+        )
+        .map_err(|error| objective_invalid(&format!("objective signature: {error}")))?;
     let status = authbus
         .evidence
         .enqueue_authbus_message(
-            &issuer,
+            &authbus.authority,
             &message,
             objective.subject(),
             objective.scope(),

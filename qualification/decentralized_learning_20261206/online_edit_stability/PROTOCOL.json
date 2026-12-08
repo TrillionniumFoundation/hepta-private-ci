@@ -1,0 +1,13 @@
+{
+  "schema": "hepta.online-edit-stability.protocol.v1",
+  "status": "freeze before first execution",
+  "purpose": "Check an independent finite counterexample to replacing empirical Gram bounds with population moments, plus a stated conditional repair",
+  "reviewed_primary_source": "https://arxiv.org/html/2611.33692v1",
+  "source_sections": ["3", "4", "5", "C", "E", "H"],
+  "mathematical_model": {"dimension": 1, "W0": "0", "K0": "1", "r_i": "1", "key_values": ["1/4", "1"], "key_probabilities": ["1/2", "1/2"], "population_second_moment": "17/32"},
+  "fixed_cases": {"terminal_horizon": 16, "binomial_count_cases": 17, "first_crossing_horizon": 128, "enumeration_horizon": 16, "enumerated_paths": 65536, "shared_latent_paths": 2},
+  "tests": ["exact marginal second moment", "terminal bound violation on all-small path", "total probability conservation at every prefix", "absorbed first-crossing probability", "independent complete binary-path enumeration", "same marginals with a shared latent source", "sqrt(t) regularization bound attained at t=16"],
+  "result_format": "Fraction exact numerators and denominators as decimal strings; float display fields are not authoritative",
+  "execution": "one create-only attempt; retain source/protocol identities, all counterexample states, original stdout/stderr and timing",
+  "excluded_claims": ["LLM editing replication", "refutation of fixed-target batch equivalence", "real-user independence", "measured Hepta excitation", "model quality", "training speed", "PoUW"]
+}

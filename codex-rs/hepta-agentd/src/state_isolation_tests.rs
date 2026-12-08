@@ -331,6 +331,8 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
             crate::AgentdMethod::RunMarkDispatched {
                 run_id: snapshot.run_id.clone(),
                 expected_revision: attached.revision,
+                dispatch_binding_digest: None,
+                pre_effect_abort_digest: None,
             },
         )
         .await
@@ -592,8 +594,11 @@ async fn current_durable_run_start_requires_live_owner_trust() {
         .append(Digest32::ZERO, record)
         .expect("append run start");
 
+    let issuer = crate::authbus_trust::current_issuer(&state)
+        .await
+        .expect("fenced owner issuer");
     let admitted = state
-        .start_current_run_start(&journal, &run_id)
+        .start_current_run_start(&journal, &run_id, &issuer)
         .expect("current signed durable admission");
     assert_eq!(admitted.phase, RunPhase::Admitted);
     assert_eq!(admitted.generation, 2);
@@ -623,7 +628,11 @@ async fn current_durable_run_start_requires_live_owner_trust() {
     journal
         .append(predecessor, second)
         .expect("append revoked candidate");
-    assert!(state.start_current_run_start(&journal, &second_id).is_err());
+    assert!(
+        state
+            .start_current_run_start(&journal, &second_id, &issuer)
+            .is_err()
+    );
     assert!(
         state
             .runs
@@ -666,5 +675,128 @@ fn private_owner_trust_refuses_unsupported_platform_ownership() {
     assert_eq!(
         message,
         "AuthBus text: private owner configuration currently requires Unix ownership checks"
+    );
+}
+
+#[tokio::test]
+async fn objective_admission_control_reports_missing_owner_as_unknown() {
+    use pretty_assertions::assert_eq;
+    use std::time::Duration;
+    use tokio::io::AsyncBufReadExt;
+    use tokio::io::AsyncReadExt;
+    use tokio::io::AsyncWriteExt;
+    use tokio::io::BufReader;
+    use tokio_util::sync::CancellationToken;
+
+    let (_temp, _registry, state) = fixture().expect("existing real owner fixture");
+    let identity = state.identity.clone();
+    let current_generation = state
+        .runtime
+        .lock()
+        .expect("current runtime generation")
+        .current_generation;
+    let socket_path = identity.control_socket.clone();
+    let state = Arc::new(state);
+    let cancellation = CancellationToken::new();
+    let server = crate::AgentdControlServer::bind(
+        socket_path.clone(),
+        Arc::clone(&state),
+        cancellation.clone(),
+    )
+    .await
+    .expect("bind original control server");
+    let server_task = tokio::spawn(server.run());
+    let request = serde_json::json!({
+        "schema_version": crate::AGENTD_CONTROL_SCHEMA_VERSION,
+        "request_id": 41,
+        "spawn_generation": identity.spawn_generation,
+        "method": {
+            "type": "objective_admission",
+            "query": {
+                "request": {
+                    "issuer_id": "issuer.objective",
+                    "key_epoch": 1,
+                    "message_id": "message.history.control",
+                    "sequence": 7,
+                    "expires_at_ms": 1,
+                    "signature_hex": "07".repeat(/*n*/ 64),
+                    "body": {
+                        "spawn_generation": identity.spawn_generation,
+                        "run_id": "run.history.control",
+                        "objective_revision": 1,
+                        "source_envelope_json": "{\"retained\":true}",
+                        "runtime_body_digest": digest('1'),
+                        "preference_state_digest": digest('2'),
+                        "model_tuple_digest": digest('3'),
+                        "prompt_registry_digest": digest('4'),
+                        "artifact_set_digest": digest('5'),
+                        "authority_epoch": 7
+                    }
+                },
+                "anchor": null
+            }
+        }
+    });
+    // This diagnostic uses only pre-existing types, so the same test compiles
+    // on the old implementation and still sends the actual raw control frame.
+    let parse_outcome = serde_json::from_value::<crate::AgentdRequest>(request.clone())
+        .map(|_| ())
+        .map_err(|error| error.to_string());
+    let exchange: anyhow::Result<_> = async {
+        let client = crate::AgentdClient::new(
+            socket_path.clone(),
+            identity.agent_id.clone(),
+            identity.spawn_generation,
+        )?;
+        let lifecycle = client.lifecycle().await?;
+        let mut stream = codex_uds::UnixStream::connect(&socket_path).await?;
+        let mut bytes = serde_json::to_vec(&request)?;
+        bytes.push(b'\n');
+        stream.write_all(&bytes).await?;
+        let mut reader = BufReader::new(stream).take(crate::MAX_CONTROL_FRAME_BYTES + 1);
+        let mut response = Vec::new();
+        let count = tokio::time::timeout(
+            Duration::from_secs(/*secs*/ 2),
+            reader.read_until(b'\n', &mut response),
+        )
+        .await??;
+        Ok((lifecycle, count, response))
+    }
+    .await;
+    cancellation.cancel();
+    server_task
+        .await
+        .expect("control server task joins")
+        .expect("control server stops");
+
+    let (lifecycle, count, response) = exchange.expect("real control exchange completes");
+    assert_eq!(
+        lifecycle,
+        LifecycleSnapshot {
+            lifecycle: AgentLifecycle::Running,
+            app_server_ready: true,
+            fenced: false,
+        }
+    );
+    assert!(
+        count > 0,
+        "existing Lifecycle succeeded, but raw objective_admission produced EOF; schema parse: {parse_outcome:?}"
+    );
+    assert_eq!(
+        serde_json::from_slice::<serde_json::Value>(&response).expect("bounded response JSON"),
+        serde_json::json!({
+            "schema_version": crate::AGENTD_CONTROL_SCHEMA_VERSION,
+            "request_id": 41,
+            "agent_id": identity.agent_id,
+            "spawn_generation": identity.spawn_generation,
+            "current_generation": current_generation,
+            "payload": {
+                "type": "objective_admission",
+                "outcome": {
+                    "type": "unknown",
+                    "reason": "owner_unavailable"
+                }
+            }
+        })
     );
 }

@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.research.streaming-t-readout.conditional-review.v1",
+  "document_blob": "810bfa8e132e55f62b64f3320df068517272ef3b",
+  "superseded_document_blob": "d915373ce37c39f5a2230993797a61f570d5ba1e",
+  "receiver_source_commit": "35d9496f8ac5bf6a92db458d7eed7f0263a19159",
+  "frozen_fit_manifest_sha256": "8b403bf9d62bf8dc7186c587a47ee0727970c9fb0cd1b5ce52221b31ac787f1e",
+  "status": "conditional-mathematical-and-compilation-plan-only",
+  "new_fit_count": 0,
+  "new_forward_count": 0,
+  "new_hia_execution_count": 0,
+  "review": [
+    {
+      "reviewer": "root",
+      "scope": "Full v1 text: index layout, original FP32 coordinate mapping, sparse zero-baseline identity, query branching, affine/RFF counts, mixed-precision error and paired-MSE bound.",
+      "result": "No new mathematical issue identified; requested same two HIA wording restrictions as separate reviewer."
+    },
+    {
+      "reviewer": "hepta_learning_audit",
+      "scope": "Section 7 only, static cross-check of pinned HIA opcode/native/static-budget sources.",
+      "result": "Core four scope claims accurate. Requested boundary-checked buffer wording; live profile assertion must be independently sourced or removed."
+    }
+  ],
+  "v2_changes": [
+    "Changed bounded-buffer wording to boundary-checked buffer operations.",
+    "Removed live scalar-only comparison; source borrowed-byte ABI explicitly does not certify any live deployment."
+  ],
+  "limitations": [
+    "No new streaming numerical backend was implemented, compiled, or tested.",
+    "No prediction parity, speedup, or new model quality result is claimed.",
+    "Existing receiver source/protocol, sealed fit candidates and selection remain unchanged.",
+    "No fresh holdout was generated or used to derive this plan."
+  ],
+  "readback_exact": true
+}
