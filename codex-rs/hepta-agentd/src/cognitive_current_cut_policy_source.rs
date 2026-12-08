@@ -22,7 +22,9 @@ impl HostCurrentReplaySourceEntryV1<'_> {
     pub(crate) fn check_current(&self) -> Result<()> {
         self.current_unix_milliseconds().map(|_| ())
     }
-    pub(crate) fn current_unix_milliseconds(&self) -> Result<codex_hepta_intelligence_eval::UnixMillisecondsV1> {
+    pub(crate) fn current_unix_milliseconds(
+        &self,
+    ) -> Result<codex_hepta_intelligence_eval::UnixMillisecondsV1> {
         let now = (self.current)()?;
         self.replay.check_current()?;
         Ok(codex_hepta_intelligence_eval::UnixMillisecondsV1(now))
@@ -58,10 +60,10 @@ impl HostCurrentCutMemoryV1 {
         }];
         let result = with_shared_replay_sources_v1(consumer, purpose, &owners, budget, |replay| {
             let current = std::cell::RefCell::new(&mut *current);
-                let check = || {
-                    self.require_current(&mut current.borrow_mut())?;
-                    self.authority.current_unix_milliseconds()
-                };
+            let check = || {
+                self.require_current(&mut current.borrow_mut())?;
+                self.authority.current_unix_milliseconds()
+            };
             let entry = HostCurrentReplaySourceEntryV1 {
                 replay,
                 current: &check,
