@@ -12,31 +12,38 @@ typed boundary flux. It is inspired by free-boundary valuation methods;
 neither a financial equity value nor a default probability is assumed to be
 a ready-made neuron with repeatable spikes.
 
-## Present mathematical increment
+## Mathematical results and reproducibility
 
-- [Finance-to-neuron mapping audit](mathematics/HE_XIONG_MAPPING_AUDIT.zh-CN.md)
-  distinguishes what He and Xiong proved from the additional reset/QVI
-  construction required here.
-- [Full-renewal sensitivity](mathematics/FULL_RENEWAL_SENSITIVITY.md) derives
-  a typed Volterra equation and its tangent/adjoint. It includes delayed
-  reset births at every later excursion. On the stated positive-gap,
-  positive-diffusion, finite-time domain, it proves differentiability of the
-  continuous full law and local feedback solution, not merely a first-event
-  derivative.
-- [Executed moving-boundary qualification](mathematics/MOVING_BOUNDARY_RESULTS.json)
-  records spectral comparison, independent finite-volume comparison,
-  tangent/adjoint and finite-difference checks, translation symmetry, and
-  negative controls that omit reset or birth derivatives.
+| Question | Derivation and executed checks |
+|---|---|
+| What transfers from finance? | [Mapping audit](mathematics/HE_XIONG_MAPPING_AUDIT.zh-CN.md) separates the original He-Xiong debt/equity problem from the added reset-QVI neuron. |
+| Does every renewal differentiate? | [Full-renewal sensitivity](mathematics/FULL_RENEWAL_SENSITIVITY.md) and [moving-boundary results](mathematics/MOVING_BOUNDARY_RESULTS.json) include changing reset geometry and every later birth measure. |
+| Do actual finite-volume gradients converge? | [Full-feedback adjoint](mathematics/fv_adjoint/FULL_FEEDBACK_ADJOINT.md), [constant-boundary analysis](mathematics/fv_adjoint/CONSTANT_BOUNDARY_ADJOINT.md), and [nonautonomous cohorts](mathematics/fv_adjoint/NONAUTONOMOUS_COHORT.md) treat the implemented half-cell absorption, B3 deposition and exact FIFO. |
+| Was the entire hidden derivative exercised? | [Qualification](mathematics/fv_adjoint/FULL_NETWORK_QUALIFICATION.md) and [raw results](mathematics/fv_adjoint/FULL_NETWORK_RESULTS.json) cover all 76 hidden parameters, 15 fixed-duration input amplitudes, repeated renewals and five grid levels. Differences versus the finest finite grid are not certified continuum error bounds. |
+| Is there regenerative threshold structure? | [Stationary and dynamic response](mathematics/stationary/STATIONARY_AND_DYNAMIC_RESPONSE.md) gives exact stationary laws, folds, full-law frequency response and a genuine unstable middle branch. |
+| Can two analytic moments replace the whole state? | [Finite-observation obstruction](mathematics/stationary/FINITE_OBSERVATION_LIMIT.md) and its [explicit counterexample](mathematics/stationary/NONCLOSURE_RESULTS.json) show why arbitrary hitting flow and exact refractory delay require additional state. |
 
-Run `python mathematics/qualify_moving_boundary.py` with NumPy and SciPy.
-The direct Volterra reference is quadratic in the number of time points;
-these checks do not establish a training-time speed advantage.
+The finite-horizon derivative theorems require the stated positive diffusion,
+reset gap, release-compatible fields, fixed parameters and canonical refinement.
+They do not prove global optimization, uniform-time nonlinear stability, or
+a statistical/training-time advantage. The proofs are research derivations
+with independent internal review, not externally peer-reviewed results.
+
+The [core manifest](mathematics/CORE_THEORY_MANIFEST.json) fixes sources and
+inherited prerequisites. Each numerical qualification runs from its own
+directory with Python, NumPy and SciPy; interval stationary checks also use
+mpmath. The direct Volterra reference has quadratic time-grid cost. The
+full-network finest-grid derivative experiment has substantially greater
+time/memory cost than the short coarse demonstration; its exact runtime and
+stored-state size are retained in the result JSON.
 
 ## Repository scope and completion boundaries
 
 [Current-main inventory](audit/CURRENT_MAIN_SUMMARY.json) covers the complete
 11,575-entry main tree, including 6,567 Rust and 398 Python files. The audit
-uses whole-tree enumeration/search plus focused semantic review of the
+physically reads and checks all 11,575 tracked objects against their Git blob
+identities ([record](audit/ENTIRE_MAIN_CONTENT_VERIFICATION.json)); it also uses
+whole-tree search plus focused semantic review of the
 neuron, training, artifact, inference and research paths. It does not claim
 to have read every line of unrelated or vendored code, or every historical
 branch.
@@ -48,8 +55,7 @@ theorems, numerical checks, real task training, and production activation
 are separate completion criteria. No universal advantage over SNNs,
 Transformers or multimodal encoders is asserted by the material here.
 
-Further commits add finite-volume derivative analysis, stationary and
-dynamic response, actual training/compilation outcomes, and a typed native
-inference path. Results, including failures, retain their exact source
+Actual training/compilation outcomes and a typed native inference path are
+being integrated in further commits. Results, including failures, retain their exact source
 identities and stated domains rather than being promoted into a broader
 claim of completion.
