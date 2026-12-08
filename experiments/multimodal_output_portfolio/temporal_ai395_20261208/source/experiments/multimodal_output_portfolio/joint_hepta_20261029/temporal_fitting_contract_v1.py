@@ -148,8 +148,10 @@ def validate_runtime():
         and actual["deterministic_algorithms"] is True,
         "Execution differs from the registered CPU numerical profile",
     )
-    require(actual == EXPECTED_RUNTIME and identity(actual) == EXPECTED_RUNTIME_SHA256,
-            "Execution differs from the prequalified 18-field Kaggle v2 environment")
+    require(
+        actual == EXPECTED_RUNTIME and identity(actual) == EXPECTED_RUNTIME_SHA256,
+        "Execution differs from the prequalified 18-field ai395 v3 environment",
+    )
     return actual
 
 
@@ -160,63 +162,64 @@ def verify_protocol(path):
 
 
 def verify_inheritance(source_root):
-    """Admit exactly the declared v2 overlay, never relabel old byte identity.
-
-    The executing complete source manifest is checked independently before
-    this function. Both original manifest files stay byte-exact. Every old
-    member is either byte-exact or has an explicit before/after amendment.
-    """
+    """Check the complete frozen Kaggle parent and only two declared amendments."""
     root = Path(source_root)
-    old = root / "SOURCE_MANIFEST.json"
-    require(
-        sha(old) == INHERITED_SOURCE_SHA256, "The inherited original manifest changed"
+    parent_pin = "88a34c7a19a33822247e8279d18f667c84107774d0892f962fde89951ef5c433"
+    parent_path = relative_file(root, "TEMPORAL_SOURCE_MANIFEST_V2.json")
+    parent = read_pinned(parent_path, parent_pin)
+    overlay = json.loads(
+        relative_file(root, "ENVIRONMENT_OVERLAY_V3.json").read_bytes()
     )
-    parent = root / "TEMPORAL_SOURCE_MANIFEST.json"
-    require(sha(parent) == PARENT_TEMPORAL_SOURCE_SHA256,
-            "The original temporal manifest changed")
-    overlay = json.loads(relative_file(root, "NUMERICAL_OVERLAY_V2.json").read_bytes())
     prefix = "experiments/multimodal_output_portfolio/joint_hepta_20261029/"
     amended = {
-        prefix + name for name in (
-            "sampled_hepta_core_v3.py", "sampled_model_v3.py",
-            "sampled_execution_contract_v3.py", "temporal_fitting_plan_v1.py",
-            "temporal_fitting_contract_v1.py", "temporal_fitting_run_v1.py",
-            "temporal_fitting_worker_v1.py", "temporal_fitting_analysis_v1.py",
-        )
+        prefix + name
+        for name in ("temporal_fitting_plan_v1.py", "temporal_fitting_contract_v1.py")
     }
-    require(overlay.get("schema") == SCHEMA + ".numerical-overlay"
-            and overlay.get("parent_temporal_source_sha256") == PARENT_TEMPORAL_SOURCE_SHA256
-            and overlay.get("original_inherited_source_sha256") == INHERITED_SOURCE_SHA256
-            and set(overlay.get("modified_files", {})) == amended,
-            "The reviewed numerical overlay member set or provenance changed")
-    inherited = json.loads(old.read_bytes())
-    temporal = json.loads(parent.read_bytes())
-    for manifest in (inherited, temporal):
-        for name, item in manifest["files"].items():
-            path = relative_file(root, name)
-            expected = item["sha256"] if isinstance(item, dict) else item
-            if name in amended:
-                receipt = overlay["modified_files"][name]
-                require(set(receipt) == {"before_sha256", "after_sha256"}
-                        and receipt["before_sha256"] == expected
-                        and valid_sha(receipt["after_sha256"])
-                        and sha(path) == receipt["after_sha256"],
-                        "An explicitly amended source file differs: " + name)
-            else:
-                require(sha(path) == expected,
-                        "A byte-exact inherited scientific file changed: " + name)
-    require(sha(relative_file(root, prefix + "sampled_hepta_torch_logmass_v4.py"))
-            == LOGMASS_KERNEL_SHA256,
-            "The independently qualified log-complement kernel bytes changed")
+    require(
+        overlay.get("schema") == SCHEMA + ".environment-overlay"
+        and overlay.get("parent_v2_source_manifest_sha256") == parent_pin
+        and set(overlay.get("modified_files", {})) == amended,
+        "The ai395 environment overlay changed its declared scope",
+    )
+    for name, expected in parent["files"].items():
+        path = relative_file(root, name)
+        if name in amended:
+            row = overlay["modified_files"][name]
+            require(
+                set(row) == {"before_sha256", "after_sha256"}
+                and row["before_sha256"] == expected
+                and valid_sha(row["after_sha256"])
+                and sha(path) == row["after_sha256"],
+                "An explicitly amended environment file changed: " + name,
+            )
+        else:
+            require(
+                sha(path) == expected,
+                "An unchanged Kaggle-parent file changed: " + name,
+            )
+    old = relative_file(root, "SOURCE_MANIFEST.json")
+    original_temporal = relative_file(root, "TEMPORAL_SOURCE_MANIFEST.json")
+    require(
+        sha(old) == INHERITED_SOURCE_SHA256
+        and sha(original_temporal) == PARENT_TEMPORAL_SOURCE_SHA256
+        and sha(relative_file(root, prefix + "sampled_hepta_torch_logmass_v4.py"))
+        == LOGMASS_KERNEL_SHA256,
+        "Original source provenance or numerical kernel changed",
+    )
     return {
         "manifest_sha256": INHERITED_SOURCE_SHA256,
-        "declared_files": len(inherited["files"]),
+        "declared_files": len(json.loads(old.read_bytes())["files"]),
         "original_manifest_also_byteexact": True,
         "parent_temporal_source_sha256": PARENT_TEMPORAL_SOURCE_SHA256,
         "parent_temporal_manifest_also_byteexact": True,
+        "parent_v2_source_manifest_sha256": parent_pin,
+        "parent_v2_manifest_also_byteexact": True,
+        "parent_v2_members_verified": len(parent["files"]),
         "original_source_files_all_byteexact": False,
         "explicitly_amended_files": sorted(amended),
-        "overlay_file_sha256": sha(root / "NUMERICAL_OVERLAY_V2.json"),
+        "overlay_file_sha256": sha(root / "ENVIRONMENT_OVERLAY_V3.json"),
+        "all_unamended_v2_members_byteexact": True,
+        "no_old_endpoint_or_qualification_reuse": True,
         "no_old_endpoint_reuse": True,
     }
 

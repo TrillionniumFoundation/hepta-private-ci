@@ -11,25 +11,39 @@ import json
 from .sampled_training_plan_v3 import ANCESTORS, ANCESTOR_MANIFEST_SHA256
 
 
-SCHEMA = "hepta.temporal-proper-kernel-study.log-complement.v2"
+SCHEMA = "hepta.temporal-proper-kernel-study.log-complement.ai395.v3"
 # These identities reproduce the already frozen data, stream ownership and
 # ordering. Scientific execution/receipt identities use the distinct SCHEMA.
 DATA_IDENTITY_SCHEMA = "hepta.temporal-proper-kernel-study.v1"
 NAMESPACE = "hepta-temporal-kernel-fitting-20261208-456586-v1"
-PARENT_TEMPORAL_SOURCE_SHA256 = "584493e73331fd028c8a2568abacf56116d66be0b7c68d02f372cb8aae3b6145"
-LOGMASS_KERNEL_SHA256 = "2c66c672ca9713374d89b55c4035adb8fc5a465038c7ea14cc427a02be99fbc6"
-EXPECTED_RUNTIME_SHA256 = "7ac453e7d60281a7e9f9a085cff1c0be9e8ffcb0cc936ed4ed870830a0213e2d"
+PARENT_TEMPORAL_SOURCE_SHA256 = (
+    "584493e73331fd028c8a2568abacf56116d66be0b7c68d02f372cb8aae3b6145"
+)
+LOGMASS_KERNEL_SHA256 = (
+    "2c66c672ca9713374d89b55c4035adb8fc5a465038c7ea14cc427a02be99fbc6"
+)
+EXPECTED_RUNTIME_SHA256 = (
+    "1dcb833f115382452fa9c9734ce914929486cd5021777a8b95ef23a34c11fd1a"
+)
 EXPECTED_RUNTIME = {
-    "byteorder": "little", "cpu_capability": "AVX2",
-    "default_device": "cpu", "default_dtype": "torch.float32",
-    "deterministic_algorithms": True, "device": "cpu", "machine": "x86_64",
-    "matmul_precision": "highest", "model_precision": "float64",
-    "numpy": "2.1.3", "pillow": "13.0.0",
-    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
-    "python": "3.13.18", "python_implementation": "CPython",
-    "torch": "2.11.0+cpu",
-    "torch_build_sha256": "4b0a06296437b8ab14fe4ddcefa886af69b057ea450f495010a5f8f5e90a087a",
-    "torch_interop_threads": 1, "torch_threads": 1,
+    "byteorder": "little",
+    "cpu_capability": "AVX512",
+    "default_device": "cpu",
+    "default_dtype": "torch.float32",
+    "deterministic_algorithms": True,
+    "device": "cpu",
+    "machine": "x86_64",
+    "matmul_precision": "highest",
+    "model_precision": "float64",
+    "numpy": "2.5.2",
+    "pillow": "12.3.0",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "python_implementation": "CPython",
+    "torch": "2.13.0+rocm10.0.0",
+    "torch_build_sha256": "6b5e07508ec4df235b24edf0f386e2bcd6a953e04d9604472b17658c598ae48d",
+    "torch_interop_threads": 1,
+    "torch_threads": 1,
 }
 INHERITED_SOURCE_SHA256 = (
     "36303c54bf4b34043eabc877824888a3eaa782f99029343a67dddba1e9aa2cb9"
@@ -144,7 +158,9 @@ def model_entries():
 def owned_seed(role, *parts):
     # One declared stream per particle/role. Distinctness is checked over the
     # entire finite population; hash-derived streams do not prove PRNG iid.
-    return int(identity([DATA_IDENTITY_SCHEMA, NAMESPACE, role, *parts])[:16], 16) % (2**63)
+    return int(identity([DATA_IDENTITY_SCHEMA, NAMESPACE, role, *parts])[:16], 16) % (
+        2**63
+    )
 
 
 def source_order(replicate):
@@ -181,7 +197,9 @@ def training_cases(update, condition, replicate, *, qualification=False):
     subsets = sorted(
         SUBSETS,
         key=lambda mask: (
-            identity([DATA_IDENTITY_SCHEMA, role, "mask-order", replicate, update, mask]),
+            identity(
+                [DATA_IDENTITY_SCHEMA, role, "mask-order", replicate, update, mask]
+            ),
             mask,
         ),
     )
@@ -345,6 +363,19 @@ def population_check():
 def protocol():
     return {
         "schema": SCHEMA,
+        "execution_environment_amendment": {
+            "parent_kaggle_v2_source_manifest_sha256": "88a34c7a19a33822247e8279d18f667c84107774d0892f962fde89951ef5c433",
+            "parent_kaggle_v2_protocol_payload_sha256": "2fc732f3f0f2fe08a10a7a1aa7ca325eb0c5172d877a3f84adcc3f3d812a5468",
+            "actual_ai395_environment_probe_file_sha256": "785a05c26eb8a472d0624e7c36da9a8bd3ecc9e8823a8c9bfa7d4c0076f2e9c6",
+            "reason": "original_provider_identity_recovery_denied; independent_complete_runtime_cohort",
+            "original_Kaggle_and_Colab_unknown_effects_preserved": True,
+            "original_Kaggle_source_protocol_claims_unmodified": True,
+            "old_qualifications_endpoints_or_TEST_not_admissible": True,
+            "all_56_component_test_source_bytes_unchanged": True,
+            "generator_kernel_objective_optimizer_and_data_fields_unchanged": True,
+            "new_complete_5part_qualification_24runs_224TESTshards_required": True,
+            "new_candidate_scientific_calls_before_seal": 0,
+        },
         "namespace": NAMESPACE,
         "data_identity_schema": DATA_IDENTITY_SCHEMA,
         "numerical_amendment": {
@@ -402,10 +433,11 @@ def protocol():
             "same_exact_qualified_source_and_runtime_for_all_endpoints": True,
             "expected_runtime": dict(EXPECTED_RUNTIME),
             "expected_runtime_payload_sha256": EXPECTED_RUNTIME_SHA256,
-            "provider": "kaggle",
-            "same_18_field_environment_on_three_independent_hosts_allowed": True,
+            "provider": "heptaruntime_ai395",
+            "same_18_field_environment_on_three_independent_hosts_allowed": False,
+            "only_prequalified_ai395_host_in_this_cohort": True,
             "runtime_equality_asserted_at_every_logical_task": True,
-            "Colab_or_ROG_numerical_environment_mixing_permitted": False,
+            "Colab_Kaggle_or_ROG_numerical_environment_mixing_permitted": False,
             "physical_cross_host_timing_equality_claimed": False,
             "read_only_collection_runtime_may_differ": True,
             "read_only_collection_cannot_execute_generator_or_optimizer": True,
@@ -463,11 +495,30 @@ def protocol():
             "timeout_does_not_authorize_drop_repeat_resample_or_reduced_population": True,
         },
         "operational_grouping": {
-            "provider": "kaggle",
+            "provider": "heptaruntime_ai395",
             "provider_job_maximum_wall_seconds": 600,
             "provider_job_maximum_retained_artifact_bytes": 128 * 1024 * 1024,
             "provider_job_maximum_retained_artifact_count": 32,
             "provider_source_maximum_bytes": 2 * 1024 * 1024,
+            "artifact_caps_mean_complete_compressed_export_payload_only": True,
+            "task_owned_raw_and_verified_local_copies_not_double_counted_as_export": True,
+            "per_logical_task_local_raw_archives_and_copies_budget_bytes": 2
+            * 1024
+            * 1024
+            * 1024,
+            "minimum_free_local_disk_bytes_before_dispatch": 8 * 1024 * 1024 * 1024,
+            "disk_headroom_covers_two_tasks_plus_4GiB_reserve": True,
+            "disk_or_export_limit_cannot_authorize_partial_artifact_retention": True,
+            "official_host": "ai395",
+            "executable": "/home/qq/.venvs/rocm10/bin/python",
+            "fresh_python_no_bytecode_each_logical_task": True,
+            "nice": 10,
+            "cpu_quota_percent": 100,
+            "memory_max_bytes": 2 * 1024 * 1024 * 1024,
+            "maximum_concurrent_scientific_tasks": 2,
+            "concurrency_requires_current_owner_resource_admission": True,
+            "GPU_used": False,
+            "unknown_effect_may_not_be_retried_under_new_key": True,
             "independent_logical_shards_may_run_sequentially_in_one_provider_job": True,
             "same_run_complete_predecessor_chunks_may_run_sequentially_in_one_provider_job": True,
             "same_run_next_chunk_requires_full_completed_predecessor_admission": True,
@@ -478,8 +529,7 @@ def protocol():
             "all_failed_and_partial_logical_shards_must_be_retained": True,
             "transport_requires_official_task_owned_inputs_and_complete_byte_attestation": True,
             "allowed_cross_job_transport": [
-                "private_input_manifest",
-                "same_account_kernel_source_prior_task_outputs",
+                "task_owned_local_files_after_complete_hash_and_size_verification",
             ],
             "cross_job_transport_must_pass_actual_probe_before_formal_use": True,
             "logical_population_and_source_protocol_pins_cannot_change_with_grouping": True,
