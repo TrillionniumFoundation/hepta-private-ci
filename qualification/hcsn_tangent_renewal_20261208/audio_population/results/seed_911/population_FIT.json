@@ -1,0 +1,213 @@
+{
+  "actual_fit_cpu": 28.688789805999996,
+  "actual_fit_wall": 28.85122416899958,
+  "budget_cpu": 30.0,
+  "change_l2_by_group": {
+    "baseline_raw": 0.10516445233592409,
+    "boundary_raw": 0.6802906025392141,
+    "encoder_bias": 0.1889678528498038,
+    "encoder_weight": 1.9165836656632103,
+    "head_bias": 0.03711180918806223,
+    "head_weight": 2.1597089330567365,
+    "self_raw": 0.1621775481894903,
+    "time_raw": 1.0424294171846082
+  },
+  "changed_entries_by_group": {
+    "baseline_raw": 12,
+    "boundary_raw": 36,
+    "encoder_bias": 6,
+    "encoder_weight": 96,
+    "head_bias": 10,
+    "head_weight": 120,
+    "self_raw": 12,
+    "time_raw": 12
+  },
+  "checkpoint_array_write_clock": {
+    "cpu": 0.0012741919999967877,
+    "wall": 0.001274863000617188
+  },
+  "discarded_trial_costs": [],
+  "examples_seen": 1024,
+  "first_batch_retained_array_bytes": 190626336,
+  "first_gradient_by_group": {
+    "baseline_raw": {
+      "nonzero_entries": 12,
+      "norm": 0.01393138722751031
+    },
+    "boundary_raw": {
+      "nonzero_entries": 36,
+      "norm": 0.020083576590897094
+    },
+    "encoder_bias": {
+      "nonzero_entries": 6,
+      "norm": 0.002315386313569206
+    },
+    "encoder_weight": {
+      "nonzero_entries": 96,
+      "norm": 0.009208517460184142
+    },
+    "head_bias": {
+      "nonzero_entries": 10,
+      "norm": 0.09683118125290369
+    },
+    "head_weight": {
+      "nonzero_entries": 120,
+      "norm": 0.011408088313945778
+    },
+    "self_raw": {
+      "nonzero_entries": 12,
+      "norm": 0.0016395428447237197
+    },
+    "time_raw": {
+      "nonzero_entries": 12,
+      "norm": 0.00021970417743614407
+    }
+  },
+  "first_minibatch_indices": [
+    92,
+    40,
+    236,
+    768,
+    467,
+    78,
+    387,
+    707,
+    300,
+    474,
+    506,
+    746,
+    71,
+    218,
+    81,
+    750,
+    177,
+    559,
+    131,
+    11,
+    374,
+    326,
+    539,
+    556,
+    329,
+    717,
+    216,
+    100,
+    770,
+    187,
+    736,
+    699
+  ],
+  "first_minibatch_loss": 2.3010747362280752,
+  "fit_completed_without_exception": true,
+  "fit_setup_clock": {
+    "cpu": 0.013840035000001194,
+    "scope": "GC, theta copy, zero Adam state and generator construction; outside the update CPU budget, inside full main.",
+    "wall": 0.013843048000126146
+  },
+  "initialization_clock": {
+    "cpu": 2.487900000147647e-05,
+    "scope": "Model construction and theta copy for baselines; population was already constructed and checked in preparation, so this arm records only reuse and theta copy.",
+    "wall": 2.4238000150944572e-05
+  },
+  "last_committed_update_cpu": 28.688780351,
+  "maximum_abs_training_boundary": 1.2406800681989507,
+  "maximum_completed_step_cpu": 1.238246611000008,
+  "maximum_training_mass_drift": 7.549516567451064e-15,
+  "minimum_training_population_mass": 0.00022670289988701542,
+  "over_budget_trials_discarded": 0,
+  "parameter_count": 304,
+  "trace": [
+    {
+      "cpu_seconds": 0.9469014299999898,
+      "gradient_norm_before_clipping": 0.10097895780229456,
+      "minibatch_loss": 2.3010747362280752,
+      "updates": 1
+    },
+    {
+      "cpu_seconds": 2.6527690139999933,
+      "gradient_norm_before_clipping": 0.12977334945585878,
+      "minibatch_loss": 2.302214501726973,
+      "updates": 3
+    },
+    {
+      "cpu_seconds": 4.344004030000001,
+      "gradient_norm_before_clipping": 0.12113252180755975,
+      "minibatch_loss": 2.299078694851075,
+      "updates": 5
+    },
+    {
+      "cpu_seconds": 6.028891041999991,
+      "gradient_norm_before_clipping": 0.18902201030455928,
+      "minibatch_loss": 2.2977423126283814,
+      "updates": 7
+    },
+    {
+      "cpu_seconds": 8.567084165999994,
+      "gradient_norm_before_clipping": 0.10440981009784878,
+      "minibatch_loss": 2.2852799305359297,
+      "updates": 10
+    },
+    {
+      "cpu_seconds": 10.562850425,
+      "gradient_norm_before_clipping": 0.18876035905554073,
+      "minibatch_loss": 2.3048977289269246,
+      "updates": 12
+    },
+    {
+      "cpu_seconds": 12.943708507000004,
+      "gradient_norm_before_clipping": 0.14721475908260298,
+      "minibatch_loss": 2.278853433897927,
+      "updates": 14
+    },
+    {
+      "cpu_seconds": 14.590291861999994,
+      "gradient_norm_before_clipping": 0.15013450888707636,
+      "minibatch_loss": 2.2865411462938336,
+      "updates": 16
+    },
+    {
+      "cpu_seconds": 16.258687872999992,
+      "gradient_norm_before_clipping": 0.14249699047903264,
+      "minibatch_loss": 2.272683694042655,
+      "updates": 18
+    },
+    {
+      "cpu_seconds": 18.67595448699999,
+      "gradient_norm_before_clipping": 0.13422507684315418,
+      "minibatch_loss": 2.2822467638709183,
+      "updates": 21
+    },
+    {
+      "cpu_seconds": 20.31981936399999,
+      "gradient_norm_before_clipping": 0.18514698659442452,
+      "minibatch_loss": 2.2743097338470433,
+      "updates": 23
+    },
+    {
+      "cpu_seconds": 22.778178982999997,
+      "gradient_norm_before_clipping": 0.2207784212843976,
+      "minibatch_loss": 2.2473441626239588,
+      "updates": 26
+    },
+    {
+      "cpu_seconds": 25.210970312999997,
+      "gradient_norm_before_clipping": 0.21619748304508854,
+      "minibatch_loss": 2.255863778621087,
+      "updates": 28
+    },
+    {
+      "cpu_seconds": 26.278486078999997,
+      "gradient_norm_before_clipping": 0.19460759542709674,
+      "minibatch_loss": 2.2424831320000926,
+      "updates": 29
+    },
+    {
+      "cpu_seconds": 28.688780351,
+      "gradient_norm_before_clipping": 0.1789480796915873,
+      "minibatch_loss": 2.220436200524266,
+      "updates": 32
+    }
+  ],
+  "unspent_budget_after_last_commit": 1.3112196490000017,
+  "updates": 32
+}

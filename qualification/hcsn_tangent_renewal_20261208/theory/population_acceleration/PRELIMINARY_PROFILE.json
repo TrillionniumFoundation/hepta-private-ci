@@ -1,0 +1,415 @@
+{
+  "scope": "Single profiled forward/reverse on unlabelled old_cal x; no labels, fit, development or test read; profiler instrumentation alters timing.",
+  "input_sha256": "31f9570ec05a25e4d63f8ceb313fa98365133fa91ea2e9531d0dcc7d87843834",
+  "batch": 32,
+  "units": 12,
+  "cells": 32,
+  "delay_bins": 60,
+  "steps": 120,
+  "instrumented_cpu_seconds": 1.58324959,
+  "instrumented_wall_seconds": 1.5832950580006582,
+  "top_inclusive": [
+    {
+      "file": "population_audio.py",
+      "line": 109,
+      "function": "forward",
+      "calls": 1,
+      "exclusive_seconds": 0.0032791160000000003,
+      "inclusive_seconds": 1.3803687900000001
+    },
+    {
+      "file": "batched_finite_volume.py",
+      "line": 71,
+      "function": "step",
+      "calls": 120,
+      "exclusive_seconds": 0.13446897700000002,
+      "inclusive_seconds": 1.320619141
+    },
+    {
+      "file": "finite_volume.py",
+      "line": 194,
+      "function": "bernoulli_with_derivative",
+      "calls": 240,
+      "exclusive_seconds": 0.7531241940000001,
+      "inclusive_seconds": 0.7592554210000001
+    },
+    {
+      "file": "batched_finite_volume.py",
+      "line": 37,
+      "function": "tridiagonal_solve",
+      "calls": 240,
+      "exclusive_seconds": 0.20850969800000002,
+      "inclusive_seconds": 0.250449331
+    },
+    {
+      "file": "finite_volume.py",
+      "line": 228,
+      "function": "reset_source",
+      "calls": 120,
+      "exclusive_seconds": 0.23811294600000002,
+      "inclusive_seconds": 0.24585233
+    },
+    {
+      "file": "population_audio.py",
+      "line": 147,
+      "function": "backward",
+      "calls": 1,
+      "exclusive_seconds": 0.0011249650000000001,
+      "inclusive_seconds": 0.202568046
+    },
+    {
+      "file": "batched_finite_volume.py",
+      "line": 165,
+      "function": "rollout_vjp",
+      "calls": 1,
+      "exclusive_seconds": 0.005481932,
+      "inclusive_seconds": 0.200532231
+    },
+    {
+      "file": "batched_finite_volume.py",
+      "line": 108,
+      "function": "step_vjp",
+      "calls": 120,
+      "exclusive_seconds": 0.083041997,
+      "inclusive_seconds": 0.194530913
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'reduce' of 'numpy.ufunc' objects>",
+      "calls": 21826,
+      "exclusive_seconds": 0.048523706,
+      "inclusive_seconds": 0.048523706
+    },
+    {
+      "file": "analytic_channels.py",
+      "line": 153,
+      "function": "evaluate_ale",
+      "calls": 6,
+      "exclusive_seconds": 0.005160788,
+      "inclusive_seconds": 0.047519926000000004
+    },
+    {
+      "file": "fromnumeric.py",
+      "line": 89,
+      "function": "_wrapreduction_any_all",
+      "calls": 19645,
+      "exclusive_seconds": 0.016088392,
+      "inclusive_seconds": 0.044711095000000006
+    },
+    {
+      "file": "analytic_channels.py",
+      "line": 113,
+      "function": "evaluate",
+      "calls": 6,
+      "exclusive_seconds": 0.008526177000000001,
+      "inclusive_seconds": 0.041983302
+    },
+    {
+      "file": "fromnumeric.py",
+      "line": 2589,
+      "function": "all",
+      "calls": 10165,
+      "exclusive_seconds": 0.004952603000000001,
+      "inclusive_seconds": 0.028592384000000002
+    },
+    {
+      "file": "analytic_channels.py",
+      "line": 55,
+      "function": "_value",
+      "calls": 18,
+      "exclusive_seconds": 0.019333474,
+      "inclusive_seconds": 0.026612319000000002
+    },
+    {
+      "file": "fromnumeric.py",
+      "line": 2477,
+      "function": "any",
+      "calls": 9480,
+      "exclusive_seconds": 0.005248719000000001,
+      "inclusive_seconds": 0.026320033000000003
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'sum' of 'numpy.ndarray' objects>",
+      "calls": 1683,
+      "exclusive_seconds": 0.001145519,
+      "inclusive_seconds": 0.017811712
+    },
+    {
+      "file": "analytic_channels.py",
+      "line": 93,
+      "function": "_boundary_data",
+      "calls": 6,
+      "exclusive_seconds": 0.0005279,
+      "inclusive_seconds": 0.016794623
+    },
+    {
+      "file": "_methods.py",
+      "line": 49,
+      "function": "_sum",
+      "calls": 1683,
+      "exclusive_seconds": 0.000522212,
+      "inclusive_seconds": 0.016666193000000003
+    },
+    {
+      "file": "analytic_channels.py",
+      "line": 34,
+      "function": "_sinhc_minus_one",
+      "calls": 24,
+      "exclusive_seconds": 0.00729285,
+      "inclusive_seconds": 0.00729285
+    },
+    {
+      "file": "finite_volume.py",
+      "line": 176,
+      "function": "boundary_from_coordinate",
+      "calls": 246,
+      "exclusive_seconds": 0.004646697,
+      "inclusive_seconds": 0.007088907
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.all>",
+      "calls": 240,
+      "exclusive_seconds": 0.00040841300000000005,
+      "inclusive_seconds": 0.005942261000000001
+    },
+    {
+      "file": "batched_finite_volume.py",
+      "line": 57,
+      "function": "_check",
+      "calls": 120,
+      "exclusive_seconds": 0.001122214,
+      "inclusive_seconds": 0.005428854
+    },
+    {
+      "file": "finite_volume.py",
+      "line": 74,
+      "function": "validate",
+      "calls": 120,
+      "exclusive_seconds": 0.001022151,
+      "inclusive_seconds": 0.005257634000000001
+    },
+    {
+      "file": "numeric.py",
+      "line": 98,
+      "function": "zeros_like",
+      "calls": 1120,
+      "exclusive_seconds": 0.0038314060000000003,
+      "inclusive_seconds": 0.004502843
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'max' of 'numpy.ndarray' objects>",
+      "calls": 120,
+      "exclusive_seconds": 0.000232605,
+      "inclusive_seconds": 0.004166935
+    },
+    {
+      "file": "_methods.py",
+      "line": 41,
+      "function": "_amax",
+      "calls": 120,
+      "exclusive_seconds": 9.362e-05,
+      "inclusive_seconds": 0.003934330000000001
+    },
+    {
+      "file": "batched_finite_volume.py",
+      "line": 28,
+      "function": "mass",
+      "calls": 120,
+      "exclusive_seconds": 0.00029402300000000003,
+      "inclusive_seconds": 0.00365196
+    },
+    {
+      "file": "batched_finite_volume.py",
+      "line": 64,
+      "function": "<genexpr>",
+      "calls": 600,
+      "exclusive_seconds": 0.0017481290000000002,
+      "inclusive_seconds": 0.003329593
+    },
+    {
+      "file": "batched_finite_volume.py",
+      "line": 23,
+      "function": "zeros_like",
+      "calls": 127,
+      "exclusive_seconds": 0.00044299700000000004,
+      "inclusive_seconds": 0.002985517
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'items' of 'dict' objects>",
+      "calls": 19808,
+      "exclusive_seconds": 0.0026957350000000003,
+      "inclusive_seconds": 0.0026957350000000003
+    }
+  ],
+  "top_exclusive": [
+    {
+      "file": "finite_volume.py",
+      "line": 194,
+      "function": "bernoulli_with_derivative",
+      "calls": 240,
+      "exclusive_seconds": 0.7531241940000001,
+      "inclusive_seconds": 0.7592554210000001
+    },
+    {
+      "file": "finite_volume.py",
+      "line": 228,
+      "function": "reset_source",
+      "calls": 120,
+      "exclusive_seconds": 0.23811294600000002,
+      "inclusive_seconds": 0.24585233
+    },
+    {
+      "file": "batched_finite_volume.py",
+      "line": 37,
+      "function": "tridiagonal_solve",
+      "calls": 240,
+      "exclusive_seconds": 0.20850969800000002,
+      "inclusive_seconds": 0.250449331
+    },
+    {
+      "file": "batched_finite_volume.py",
+      "line": 71,
+      "function": "step",
+      "calls": 120,
+      "exclusive_seconds": 0.13446897700000002,
+      "inclusive_seconds": 1.320619141
+    },
+    {
+      "file": "batched_finite_volume.py",
+      "line": 108,
+      "function": "step_vjp",
+      "calls": 120,
+      "exclusive_seconds": 0.083041997,
+      "inclusive_seconds": 0.194530913
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'reduce' of 'numpy.ufunc' objects>",
+      "calls": 21826,
+      "exclusive_seconds": 0.048523706,
+      "inclusive_seconds": 0.048523706
+    },
+    {
+      "file": "analytic_channels.py",
+      "line": 55,
+      "function": "_value",
+      "calls": 18,
+      "exclusive_seconds": 0.019333474,
+      "inclusive_seconds": 0.026612319000000002
+    },
+    {
+      "file": "fromnumeric.py",
+      "line": 89,
+      "function": "_wrapreduction_any_all",
+      "calls": 19645,
+      "exclusive_seconds": 0.016088392,
+      "inclusive_seconds": 0.044711095000000006
+    },
+    {
+      "file": "analytic_channels.py",
+      "line": 113,
+      "function": "evaluate",
+      "calls": 6,
+      "exclusive_seconds": 0.008526177000000001,
+      "inclusive_seconds": 0.041983302
+    },
+    {
+      "file": "analytic_channels.py",
+      "line": 34,
+      "function": "_sinhc_minus_one",
+      "calls": 24,
+      "exclusive_seconds": 0.00729285,
+      "inclusive_seconds": 0.00729285
+    },
+    {
+      "file": "batched_finite_volume.py",
+      "line": 165,
+      "function": "rollout_vjp",
+      "calls": 1,
+      "exclusive_seconds": 0.005481932,
+      "inclusive_seconds": 0.200532231
+    },
+    {
+      "file": "fromnumeric.py",
+      "line": 2477,
+      "function": "any",
+      "calls": 9480,
+      "exclusive_seconds": 0.005248719000000001,
+      "inclusive_seconds": 0.026320033000000003
+    },
+    {
+      "file": "analytic_channels.py",
+      "line": 153,
+      "function": "evaluate_ale",
+      "calls": 6,
+      "exclusive_seconds": 0.005160788,
+      "inclusive_seconds": 0.047519926000000004
+    },
+    {
+      "file": "fromnumeric.py",
+      "line": 2589,
+      "function": "all",
+      "calls": 10165,
+      "exclusive_seconds": 0.004952603000000001,
+      "inclusive_seconds": 0.028592384000000002
+    },
+    {
+      "file": "finite_volume.py",
+      "line": 176,
+      "function": "boundary_from_coordinate",
+      "calls": 246,
+      "exclusive_seconds": 0.004646697,
+      "inclusive_seconds": 0.007088907
+    },
+    {
+      "file": "numeric.py",
+      "line": 98,
+      "function": "zeros_like",
+      "calls": 1120,
+      "exclusive_seconds": 0.0038314060000000003,
+      "inclusive_seconds": 0.004502843
+    },
+    {
+      "file": "population_audio.py",
+      "line": 109,
+      "function": "forward",
+      "calls": 1,
+      "exclusive_seconds": 0.0032791160000000003,
+      "inclusive_seconds": 1.3803687900000001
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'items' of 'dict' objects>",
+      "calls": 19808,
+      "exclusive_seconds": 0.0026957350000000003,
+      "inclusive_seconds": 0.0026957350000000003
+    },
+    {
+      "file": "analytic_channels.py",
+      "line": 45,
+      "function": "_geometry",
+      "calls": 6,
+      "exclusive_seconds": 0.0023324580000000004,
+      "inclusive_seconds": 0.002546277
+    },
+    {
+      "file": "batched_finite_volume.py",
+      "line": 64,
+      "function": "<genexpr>",
+      "calls": 600,
+      "exclusive_seconds": 0.0017481290000000002,
+      "inclusive_seconds": 0.003329593
+    }
+  ]
+}

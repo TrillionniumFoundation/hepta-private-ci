@@ -1,0 +1,188 @@
+{
+  "checks_clock": {
+    "cpu": 0.5828083709999999,
+    "wall": 0.5828146489984647
+  },
+  "compile": {
+    "compiler": "cc",
+    "compiler_child_cpu": 0.17561900000000003,
+    "flags": [
+      "-O3",
+      "-std=c11",
+      "-fPIC",
+      "-shared",
+      "-fno-fast-math",
+      "-ffp-contract=off"
+    ],
+    "library_bytes": 15600,
+    "library_sha256": "5609443fe754c38b2d9fa9d212b2573c4a0ce16d8690662bbf0bb4111b96902d",
+    "parent_cpu": 0.0003832770000000707,
+    "returncode": 0,
+    "source_sha256": "fef5889214346d214bee6f0dbc910f05dc56d1dfe756686a01ebccfb4c041295",
+    "wall": 0.17610510800295742
+  },
+  "cost_scope": "Whole validation utility including imports, compiling/loading, checks, six complete forward/reverse calls and their tape release; compiler CPU is a child cost reported separately. Source authoring/review, external invocation startup and this receipt serialization are not timed here. No fitting or optimizer step was run.",
+  "environment": {
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "threadpools": [
+      {
+        "architecture": "SkylakeX",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.30"
+      },
+      {
+        "architecture": "SkylakeX",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.30"
+      }
+    ]
+  },
+  "full_utility_parent_cpu_before_serialization": 5.180468098,
+  "full_utility_wall_before_serialization": 5.38503251399743,
+  "input": {
+    "kind": "Fixed synthetic standard-normal features; no dataset file is opened.",
+    "model_seed": 271,
+    "rng_seed": 2026120804,
+    "shape": [
+      32,
+      6,
+      16
+    ]
+  },
+  "loading": {
+    "cpu": 0.002629924999999922,
+    "wall": 0.002631461000419222
+  },
+  "primitive_checks": {
+    "bernoulli_derivative_error": 2.220446049250313e-16,
+    "bernoulli_scaled_value_error": 1.0687344853708714e-16,
+    "finite_rejections": {
+      "nonfinite_bernoulli": true,
+      "nonpositive_pivot": true
+    },
+    "reset_db_error": 3.552713678800501e-15,
+    "reset_source_error": 1.1102230246251565e-16,
+    "reset_sum_error": 3.3306690738754696e-16,
+    "scalar_shape_preserved": true,
+    "thomas_errors": {
+      "False": 0.0,
+      "True": 0.0
+    }
+  },
+  "primitive_gate_passed": true,
+  "reference_over_candidate_full_chain_cpu": 3.6438045071644134,
+  "reference_source_sha256": {
+    "audio_population/population_audio.py": "c7a3e00f76df22bba800853a2be94a7740520a2c172dadf2ae2a125fceac2834",
+    "theory/dual_channel_closed_form/analytic_channels.py": "bffb49cad6329eb55350460af80d66f85b8f7e8bc8875b033312e96315960f2d",
+    "theory/population_operator/batched_finite_volume.py": "b80acedd1d649a44ba74dce08a966e3c91826a3119fb8764d19a26933e32cb9a",
+    "theory/population_operator/finite_volume.py": "d65f515fa9f2f994d2c2305212ffbe8d6b4df367afa23e0b766bcbee78846fb1"
+  },
+  "scope": "Separate formula-preserving compilation experiment, not an audio fit or a change to the frozen three-seed scientific run.",
+  "source_sha256": {
+    "PROTOCOL.json": "4cf2e187198225598894632c4edaeb4f9f48a063c3e0575adbbb225d0679c4fb",
+    "compiled_kernels.py": "5b0ac563c8f935dbe9a77dbeb0da6f076c109d9f7c7c4abfa4a54bd76b215f03",
+    "kernels.c": "fef5889214346d214bee6f0dbc910f05dc56d1dfe756686a01ebccfb4c041295",
+    "verify_compiled.py": "d5b555621fb9eebc53402fa858f2ad4a0e5b1b578056b45de27ce32ee0575a15"
+  },
+  "source_unchanged": true,
+  "timing_medians": {
+    "candidate": {
+      "cpu": 0.24714297000000007,
+      "wall": 0.247168744001101
+    },
+    "reference": {
+      "cpu": 0.9005406679999997,
+      "wall": 0.9006231759994989
+    }
+  },
+  "timing_samples": [
+    {
+      "arm": "reference",
+      "cpu": 1.459894329,
+      "wall": 1.4747777650009084
+    },
+    {
+      "arm": "candidate",
+      "cpu": 0.24714297000000007,
+      "wall": 0.247168744001101
+    },
+    {
+      "arm": "candidate",
+      "cpu": 0.2397058460000001,
+      "wall": 0.2431639679998625
+    },
+    {
+      "arm": "reference",
+      "cpu": 0.8661743580000003,
+      "wall": 0.8662481049977941
+    },
+    {
+      "arm": "reference",
+      "cpu": 0.9005406679999997,
+      "wall": 0.9006231759994989
+    },
+    {
+      "arm": "candidate",
+      "cpu": 0.26546438799999983,
+      "wall": 0.265476230000786
+    }
+  ],
+  "whole_chain_checks": {
+    "candidate_maximum_mass_drift": 3.774758283725532e-15,
+    "candidate_minimum_mass": 0.00030438806853202733,
+    "emitted_total_error": 6.661338147750939e-16,
+    "features_error": 5.325601071248798e-16,
+    "final_state_errors": {
+      "active": 3.469446951953614e-17,
+      "coordinate": 5.551115123125783e-17,
+      "refractory": 2.949029909160572e-17
+    },
+    "initial_state_gradient_errors": {
+      "active": 3.3306690738754696e-16,
+      "coordinate": 1.3877787807814457e-16,
+      "refractory": 3.885780586188048e-16
+    },
+    "input_gradient_error": 1.0842021724855044e-18,
+    "joint_finite_difference": {
+      "analytic": -0.6912031957062854,
+      "checks": [
+        {
+          "absolute_error": 2.5067170561499097e-11,
+          "finite_difference": -0.6912031956812182,
+          "step": 0.0001
+        },
+        {
+          "absolute_error": 3.250719693426163e-10,
+          "finite_difference": -0.6912031953812134,
+          "step": 1e-05
+        },
+        {
+          "absolute_error": 4.31757962715551e-10,
+          "finite_difference": -0.6912031952745274,
+          "step": 1e-06
+        }
+      ]
+    },
+    "logits_error": 1.6653345369377348e-16,
+    "parameter_gradient_errors": {
+      "baseline_raw": 6.938893903907228e-17,
+      "boundary_raw": 8.326672684688674e-17,
+      "encoder_bias": 1.3877787807814457e-17,
+      "encoder_weight": 1.3877787807814457e-17,
+      "head_bias": 0.0,
+      "head_weight": 1.1249681741709594e-15,
+      "self_raw": 1.214306433183765e-17,
+      "time_raw": 1.951563910473908e-18
+    }
+  },
+  "whole_chain_gate_passed": true
+}

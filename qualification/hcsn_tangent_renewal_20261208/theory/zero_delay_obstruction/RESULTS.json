@@ -1,0 +1,97 @@
+{
+  "all_checks_passed": true,
+  "bounds_exact": {
+    "absorbed_mass_used": "1/2",
+    "actual_polynomial_initial_moment": "1/200",
+    "contradiction_gap": "67/1600",
+    "e_taylor_upper": "11743/4320",
+    "erfc_argument": "1/20",
+    "gap_even_for_mean_equal_to_support_endpoint": "59/1600",
+    "mobility_lower_from_e_bound": "37324800/193885249",
+    "mobility_lower_used": "1/8",
+    "q_upper": "101/100",
+    "required_initial_moment": "3/64",
+    "strict_rational_lower_for_erfc": "9/10"
+  },
+  "checks": {
+    "arbitrary_smooth_profile_with_same_small_support_also_contradicts": true,
+    "both_profiles_have_initial_flux_zero": true,
+    "both_profiles_have_mass_one_and_mean": true,
+    "erfc_lower_stronger_than_required_absorption": true,
+    "mobility_bound_stronger_than_one_eighth": true,
+    "no_reinjection_before_horizon": true,
+    "q_bound_below_two": true,
+    "quartic_is_not_misrepresented_as_C2": true,
+    "rational_e_squared_upper_below_nine": true,
+    "rational_e_upper_below_three": true,
+    "strict_rational_contradiction": true,
+    "strict_reset_gap": true,
+    "stronger_witness_has_C2_compatibility": true
+  },
+  "floating_diagnostic_not_used_in_proof": {
+    "erfc_one_twentieth": 0.9436280222029834,
+    "mobility_at_q_upper": 0.3914032200974011
+  },
+  "limitations": [
+    "This does not independently establish a local-existence or blow-up-continuation theorem.",
+    "It does not locate a divergence time, prove a divergence rate, or choose a weak-solution jump size.",
+    "It does not assert failure of the different frozen audio initial law or its numerical trajectory.",
+    "The positive-transmission-delay model changes the feedback and is not contradicted by this argument."
+  ],
+  "parameters_exact": {
+    "D": "1",
+    "controller_baseline": "1",
+    "epsilon": "1/100",
+    "history_flux": "0",
+    "horizon": "1/100",
+    "initial_boundary": "0",
+    "initial_coordinate": "0",
+    "lower_guard": "-1",
+    "reflecting_upper_endpoint": "2",
+    "refractory": "1",
+    "reset": "3/2",
+    "tau": "1",
+    "transmission_delay": "0",
+    "upper_guard": "1",
+    "w": "1"
+  },
+  "polynomial_profiles_exact": [
+    {
+      "C2_zero_extension": false,
+      "first_moment": "1/200",
+      "initial_flux_zero": true,
+      "left_first_derivative": "0",
+      "left_second_derivative": "60000000",
+      "left_value": "0",
+      "mass": "1",
+      "mass_one": true,
+      "mean_epsilon_over_two": true,
+      "normalizing_integer": 30,
+      "power": 2,
+      "right_first_derivative": "0",
+      "right_second_derivative": "60000000",
+      "right_value": "0"
+    },
+    {
+      "C2_zero_extension": true,
+      "first_moment": "1/200",
+      "initial_flux_zero": true,
+      "left_first_derivative": "0",
+      "left_second_derivative": "0",
+      "left_value": "0",
+      "mass": "1",
+      "mass_one": true,
+      "mean_epsilon_over_two": true,
+      "normalizing_integer": 140,
+      "power": 3,
+      "right_first_derivative": "0",
+      "right_second_derivative": "0",
+      "right_value": "0"
+    }
+  ],
+  "scope": "Exact rational arithmetic supporting an analytic nonexistence proof for continuous finite-flux classical solutions on a fixed horizon. No PDE simulation, numerical regularization, fit, dataset access, or estimate of the singular time.",
+  "source_sha256": {
+    "README.md": "d7a8b1f32b4b46c9ddf4c3b2f1eecd15f426cf96063f3e87765230e4985da02b",
+    "verify_witness.py": "d6257ef159244446a54b0a439f823c4957b6847b44160a065ae15fe5fc97da16"
+  }
+}

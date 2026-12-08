@@ -1,0 +1,795 @@
+{
+  "aggregate": {
+    "leaky": {
+      "mean_actual_fit_cpu": 29.997910418333333,
+      "new_cal": {
+        "accuracy_mean": 1.0,
+        "cross_entropy_mean": 0.0006025456377391738
+      },
+      "new_dev": {
+        "accuracy_mean": 0.7625000000000001,
+        "cross_entropy_mean": 2.1072996437344527
+      },
+      "old_cal": {
+        "accuracy_mean": 1.0,
+        "cross_entropy_mean": 0.0011079460679698588
+      },
+      "old_dev": {
+        "accuracy_mean": 0.831111111111111,
+        "cross_entropy_mean": 1.1017225215731745
+      },
+      "updates": [
+        28656,
+        27690,
+        28577
+      ]
+    },
+    "lif": {
+      "mean_actual_fit_cpu": 29.983975101333332,
+      "new_cal": {
+        "accuracy_mean": 0.9895833333333334,
+        "cross_entropy_mean": 0.03492159576273459
+      },
+      "new_dev": {
+        "accuracy_mean": 0.7763888888888889,
+        "cross_entropy_mean": 1.5361542621250486
+      },
+      "old_cal": {
+        "accuracy_mean": 0.9755555555555556,
+        "cross_entropy_mean": 0.09500057260112642
+      },
+      "old_dev": {
+        "accuracy_mean": 0.8466666666666667,
+        "cross_entropy_mean": 0.7920912693378863
+      },
+      "updates": [
+        2486,
+        2568,
+        2551
+      ]
+    },
+    "population": {
+      "mean_actual_fit_cpu": 28.611556538333332,
+      "new_cal": {
+        "accuracy_mean": 0.13333333333333333,
+        "cross_entropy_mean": 2.2585450730377468
+      },
+      "new_dev": {
+        "accuracy_mean": 0.12986111111111112,
+        "cross_entropy_mean": 2.2511762303346923
+      },
+      "old_cal": {
+        "accuracy_mean": 0.15222222222222223,
+        "cross_entropy_mean": 2.237235698651635
+      },
+      "old_dev": {
+        "accuracy_mean": 0.16333333333333333,
+        "cross_entropy_mean": 2.237048065392664
+      },
+      "updates": [
+        32,
+        32,
+        32
+      ]
+    },
+    "transformer": {
+      "mean_actual_fit_cpu": 29.997025181666668,
+      "new_cal": {
+        "accuracy_mean": 0.9715277777777778,
+        "cross_entropy_mean": 0.09042824669074034
+      },
+      "new_dev": {
+        "accuracy_mean": 0.6777777777777777,
+        "cross_entropy_mean": 2.150062439201311
+      },
+      "old_cal": {
+        "accuracy_mean": 0.9366666666666665,
+        "cross_entropy_mean": 0.1668391101353488
+      },
+      "old_dev": {
+        "accuracy_mean": 0.7755555555555556,
+        "cross_entropy_mean": 1.4604272652406933
+      },
+      "updates": [
+        18485,
+        19061,
+        18322
+      ]
+    }
+  },
+  "checks": 481,
+  "complete_prespecified_seed_set": true,
+  "inference_limit": "Development-only, three fixed seeds and untuned small reference baselines. No hypothesis-test or scaling claim.",
+  "maximum_metric_error": 3.2612801348363973e-16,
+  "recount_script_sha256": "8069ba6743a334112d3fa7c94b9dbd9535831e2656ccc2f61ef92d85a09497f5",
+  "runs": [
+    {
+      "arms": {
+        "leaky": {
+          "actual_fit_cpu": 29.998145811,
+          "actual_fit_wall": 30.235573040999952,
+          "changed_entries": 314,
+          "changed_entries_by_group": {
+            "cross_bias": 8,
+            "cross_weight": 64,
+            "encoder_bias": 8,
+            "encoder_weight": 128,
+            "head_bias": 10,
+            "head_weight": 80,
+            "time_raw": 16
+          },
+          "examples_seen": 916992,
+          "first_minibatch_final_loss": 0.0007849258108891255,
+          "first_minibatch_initial_loss": 2.2990277410225795,
+          "last_commit_cpu": 29.998139006000002,
+          "metrics": {
+            "new_cal": {
+              "accuracy": 1.0,
+              "cross_entropy": 0.0005354373025791281,
+              "examples": 480,
+              "speakers": 4
+            },
+            "new_dev": {
+              "accuracy": 0.7604166666666666,
+              "cross_entropy": 2.2166897842058906,
+              "examples": 480,
+              "speakers": 4
+            },
+            "old_cal": {
+              "accuracy": 1.0,
+              "cross_entropy": 0.0011444593996882862,
+              "examples": 300,
+              "speakers": 6
+            },
+            "old_dev": {
+              "accuracy": 0.8433333333333334,
+              "cross_entropy": 0.9973717528806928,
+              "examples": 300,
+              "speakers": 6
+            }
+          },
+          "retained_tape_bytes": 78080,
+          "scoring_cpu": 0.022522336000008636,
+          "scoring_wall": 0.022526590999859764,
+          "updates": 28656
+        },
+        "lif": {
+          "actual_fit_cpu": 29.988188159000003,
+          "actual_fit_wall": 30.235474933000205,
+          "changed_entries": 314,
+          "changed_entries_by_group": {
+            "cross_bias": 8,
+            "cross_weight": 64,
+            "encoder_bias": 8,
+            "encoder_weight": 128,
+            "head_bias": 10,
+            "head_weight": 80,
+            "time_raw": 16
+          },
+          "examples_seen": 79552,
+          "first_minibatch_final_loss": 0.025044579351929858,
+          "first_minibatch_initial_loss": 2.4226915658143815,
+          "last_commit_cpu": 29.988178431999998,
+          "metrics": {
+            "new_cal": {
+              "accuracy": 1.0,
+              "cross_entropy": 0.01563325002272009,
+              "examples": 480,
+              "speakers": 4
+            },
+            "new_dev": {
+              "accuracy": 0.7979166666666667,
+              "cross_entropy": 1.2989210339473662,
+              "examples": 480,
+              "speakers": 4
+            },
+            "old_cal": {
+              "accuracy": 0.99,
+              "cross_entropy": 0.0327363253857659,
+              "examples": 300,
+              "speakers": 6
+            },
+            "old_dev": {
+              "accuracy": 0.8766666666666667,
+              "cross_entropy": 0.6198618279896846,
+              "examples": 300,
+              "speakers": 6
+            }
+          },
+          "retained_tape_bytes": 1992960,
+          "scoring_cpu": 0.26008547000000704,
+          "scoring_wall": 0.2603971859998637,
+          "updates": 2486
+        },
+        "population": {
+          "actual_fit_cpu": 28.524376856,
+          "actual_fit_wall": 28.70950928000002,
+          "changed_entries": 304,
+          "changed_entries_by_group": {
+            "baseline_raw": 12,
+            "boundary_raw": 36,
+            "encoder_bias": 6,
+            "encoder_weight": 96,
+            "head_bias": 10,
+            "head_weight": 120,
+            "self_raw": 12,
+            "time_raw": 12
+          },
+          "examples_seen": 1024,
+          "first_minibatch_final_loss": 2.2757906882599,
+          "first_minibatch_initial_loss": 2.302424433324557,
+          "last_commit_cpu": 28.524365723,
+          "metrics": {
+            "new_cal": {
+              "accuracy": 0.1,
+              "cross_entropy": 2.2536837862561017,
+              "examples": 480,
+              "speakers": 4
+            },
+            "new_dev": {
+              "accuracy": 0.10416666666666667,
+              "cross_entropy": 2.246138629744759,
+              "examples": 480,
+              "speakers": 4
+            },
+            "old_cal": {
+              "accuracy": 0.14,
+              "cross_entropy": 2.234564470933251,
+              "examples": 300,
+              "speakers": 6
+            },
+            "old_dev": {
+              "accuracy": 0.16,
+              "cross_entropy": 2.2329833845401366,
+              "examples": 300,
+              "speakers": 6
+            }
+          },
+          "retained_tape_bytes": 190626336,
+          "scoring_cpu": 28.50430231899999,
+          "scoring_wall": 28.699577737000254,
+          "updates": 32
+        },
+        "transformer": {
+          "actual_fit_cpu": 29.99680119,
+          "actual_fit_wall": 30.259075977000066,
+          "changed_entries": 274,
+          "changed_entries_by_group": {
+            "encoder_bias": 4,
+            "encoder_weight": 64,
+            "ff1": 32,
+            "ff1_bias": 8,
+            "ff2": 32,
+            "ff2_bias": 4,
+            "head_bias": 10,
+            "head_weight": 40,
+            "key": 16,
+            "norm1_bias": 4,
+            "norm1_scale": 4,
+            "norm2_bias": 4,
+            "norm2_scale": 4,
+            "output": 16,
+            "query": 16,
+            "value": 16
+          },
+          "examples_seen": 591520,
+          "first_minibatch_final_loss": 0.05945188722969452,
+          "first_minibatch_initial_loss": 2.271511124166219,
+          "last_commit_cpu": 29.996792232000004,
+          "metrics": {
+            "new_cal": {
+              "accuracy": 0.95625,
+              "cross_entropy": 0.14866633613980382,
+              "examples": 480,
+              "speakers": 4
+            },
+            "new_dev": {
+              "accuracy": 0.6145833333333334,
+              "cross_entropy": 2.9878826023617484,
+              "examples": 480,
+              "speakers": 4
+            },
+            "old_cal": {
+              "accuracy": 0.9366666666666666,
+              "cross_entropy": 0.15622849242852477,
+              "examples": 300,
+              "speakers": 6
+            },
+            "old_dev": {
+              "accuracy": 0.7466666666666667,
+              "cross_entropy": 1.4743572389476158,
+              "examples": 300,
+              "speakers": 6
+            }
+          },
+          "retained_tape_bytes": 111680,
+          "scoring_cpu": 0.03094840899998985,
+          "scoring_wall": 0.030963425999743777,
+          "updates": 18485
+        }
+      },
+      "final_population_mesh": {
+        "argmax_disagreements": 0,
+        "examples": 16,
+        "logit_rms_difference": 0.001970906797365216,
+        "max_boundary_absolute_difference": 0.0008892502270403391,
+        "maximum_mass_drift": 1.3433698597964394e-14,
+        "minimum_mass": 5.468527861190207e-05,
+        "normalized_channel_feature_rms_difference": 0.0017515363313612372,
+        "passed": true,
+        "pooled_channel_max_absolute_difference": 0.0003703306880988855,
+        "relative_total_emission_l2": 0.0009255296791499259
+      },
+      "full_clock": {
+        "full_main_cpu_until_receipt_serialization": 152.238114671,
+        "full_main_wall_until_receipt_serialization": 153.39166599700002,
+        "scope": "Includes imports after time import, data hashes/decoding, construction, initial numerical gates, all fits, checkpoint/seal I/O, final scoring, final mesh and result writing. Excludes interpreter startup before time import, this tiny receipt serialization and external cloud transfer/queueing/packaging."
+      },
+      "initial_gradient_passed": true,
+      "initial_mesh_passed": true,
+      "results_sha256": "5f0ab326d73375e038c4fb0e62ebe1c6396edb6dfbda7100342b32b00ee126f4",
+      "seed": 271
+    },
+    {
+      "arms": {
+        "leaky": {
+          "actual_fit_cpu": 29.997850978000002,
+          "actual_fit_wall": 30.259190634000333,
+          "changed_entries": 314,
+          "changed_entries_by_group": {
+            "cross_bias": 8,
+            "cross_weight": 64,
+            "encoder_bias": 8,
+            "encoder_weight": 128,
+            "head_bias": 10,
+            "head_weight": 80,
+            "time_raw": 16
+          },
+          "examples_seen": 886080,
+          "first_minibatch_final_loss": 0.0007022179313107002,
+          "first_minibatch_initial_loss": 2.2974129295332686,
+          "last_commit_cpu": 29.997844864999998,
+          "metrics": {
+            "new_cal": {
+              "accuracy": 1.0,
+              "cross_entropy": 0.0006690194867154682,
+              "examples": 480,
+              "speakers": 4
+            },
+            "new_dev": {
+              "accuracy": 0.7541666666666667,
+              "cross_entropy": 2.404382611523646,
+              "examples": 480,
+              "speakers": 4
+            },
+            "old_cal": {
+              "accuracy": 1.0,
+              "cross_entropy": 0.0010526277465561407,
+              "examples": 300,
+              "speakers": 6
+            },
+            "old_dev": {
+              "accuracy": 0.8133333333333334,
+              "cross_entropy": 1.2347562277322588,
+              "examples": 300,
+              "speakers": 6
+            }
+          },
+          "retained_tape_bytes": 78080,
+          "scoring_cpu": 0.023445727999998667,
+          "scoring_wall": 0.023455857999579166,
+          "updates": 27690
+        },
+        "lif": {
+          "actual_fit_cpu": 29.977760363999998,
+          "actual_fit_wall": 30.148996204000014,
+          "changed_entries": 314,
+          "changed_entries_by_group": {
+            "cross_bias": 8,
+            "cross_weight": 64,
+            "encoder_bias": 8,
+            "encoder_weight": 128,
+            "head_bias": 10,
+            "head_weight": 80,
+            "time_raw": 16
+          },
+          "examples_seen": 82176,
+          "first_minibatch_final_loss": 0.1617888052521784,
+          "first_minibatch_initial_loss": 2.8934263897403514,
+          "last_commit_cpu": 29.977748614999996,
+          "metrics": {
+            "new_cal": {
+              "accuracy": 0.9895833333333334,
+              "cross_entropy": 0.026390093551090905,
+              "examples": 480,
+              "speakers": 4
+            },
+            "new_dev": {
+              "accuracy": 0.8,
+              "cross_entropy": 1.1333272128055947,
+              "examples": 480,
+              "speakers": 4
+            },
+            "old_cal": {
+              "accuracy": 0.9533333333333334,
+              "cross_entropy": 0.17842180015099718,
+              "examples": 300,
+              "speakers": 6
+            },
+            "old_dev": {
+              "accuracy": 0.88,
+              "cross_entropy": 0.5554791595443466,
+              "examples": 300,
+              "speakers": 6
+            }
+          },
+          "retained_tape_bytes": 1992960,
+          "scoring_cpu": 0.23855956199999184,
+          "scoring_wall": 0.23864070099989476,
+          "updates": 2568
+        },
+        "population": {
+          "actual_fit_cpu": 28.62150295299999,
+          "actual_fit_wall": 28.8066028180001,
+          "changed_entries": 304,
+          "changed_entries_by_group": {
+            "baseline_raw": 12,
+            "boundary_raw": 36,
+            "encoder_bias": 6,
+            "encoder_weight": 96,
+            "head_bias": 10,
+            "head_weight": 120,
+            "self_raw": 12,
+            "time_raw": 12
+          },
+          "examples_seen": 1024,
+          "first_minibatch_final_loss": 2.269418294005999,
+          "first_minibatch_initial_loss": 2.302361237783062,
+          "last_commit_cpu": 28.621493553999997,
+          "metrics": {
+            "new_cal": {
+              "accuracy": 0.11875,
+              "cross_entropy": 2.2836491167508197,
+              "examples": 480,
+              "speakers": 4
+            },
+            "new_dev": {
+              "accuracy": 0.12916666666666668,
+              "cross_entropy": 2.2807261611505925,
+              "examples": 480,
+              "speakers": 4
+            },
+            "old_cal": {
+              "accuracy": 0.12333333333333334,
+              "cross_entropy": 2.2773591371413215,
+              "examples": 300,
+              "speakers": 6
+            },
+            "old_dev": {
+              "accuracy": 0.13666666666666666,
+              "cross_entropy": 2.2773431404760176,
+              "examples": 300,
+              "speakers": 6
+            }
+          },
+          "retained_tape_bytes": 190626336,
+          "scoring_cpu": 30.823821446999986,
+          "scoring_wall": 31.12192503999995,
+          "updates": 32
+        },
+        "transformer": {
+          "actual_fit_cpu": 29.996686394,
+          "actual_fit_wall": 30.18030975199963,
+          "changed_entries": 274,
+          "changed_entries_by_group": {
+            "encoder_bias": 4,
+            "encoder_weight": 64,
+            "ff1": 32,
+            "ff1_bias": 8,
+            "ff2": 32,
+            "ff2_bias": 4,
+            "head_bias": 10,
+            "head_weight": 40,
+            "key": 16,
+            "norm1_bias": 4,
+            "norm1_scale": 4,
+            "norm2_bias": 4,
+            "norm2_scale": 4,
+            "output": 16,
+            "query": 16,
+            "value": 16
+          },
+          "examples_seen": 609952,
+          "first_minibatch_final_loss": 0.024289869556413768,
+          "first_minibatch_initial_loss": 2.3435072983891057,
+          "last_commit_cpu": 29.996677369999993,
+          "metrics": {
+            "new_cal": {
+              "accuracy": 0.9895833333333334,
+              "cross_entropy": 0.04483947886535177,
+              "examples": 480,
+              "speakers": 4
+            },
+            "new_dev": {
+              "accuracy": 0.7625,
+              "cross_entropy": 1.5528943594652855,
+              "examples": 480,
+              "speakers": 4
+            },
+            "old_cal": {
+              "accuracy": 0.94,
+              "cross_entropy": 0.15141478166527098,
+              "examples": 300,
+              "speakers": 6
+            },
+            "old_dev": {
+              "accuracy": 0.8066666666666666,
+              "cross_entropy": 1.6214505967903305,
+              "examples": 300,
+              "speakers": 6
+            }
+          },
+          "retained_tape_bytes": 111680,
+          "scoring_cpu": 0.034233419000003096,
+          "scoring_wall": 0.03423871499944653,
+          "updates": 19061
+        }
+      },
+      "final_population_mesh": {
+        "argmax_disagreements": 1,
+        "examples": 16,
+        "logit_rms_difference": 0.0008982278651598241,
+        "max_boundary_absolute_difference": 0.0007806945149553268,
+        "maximum_mass_drift": 8.881784197001252e-15,
+        "minimum_mass": 6.673635364189004e-05,
+        "normalized_channel_feature_rms_difference": 0.0016757479319450053,
+        "passed": true,
+        "pooled_channel_max_absolute_difference": 0.00034757988555894626,
+        "relative_total_emission_l2": 0.0008656663382182223
+      },
+      "full_clock": {
+        "full_main_cpu_until_receipt_serialization": 154.541288248,
+        "full_main_wall_until_receipt_serialization": 155.65230535499995,
+        "scope": "Includes imports after time import, data hashes/decoding, construction, initial numerical gates, all fits, checkpoint/seal I/O, final scoring, final mesh and result writing. Excludes interpreter startup before time import, this tiny receipt serialization and external cloud transfer/queueing/packaging."
+      },
+      "initial_gradient_passed": true,
+      "initial_mesh_passed": true,
+      "results_sha256": "d61aa9ea65ae06dc9cc5f0922c1e8a3287c0b8978e72076a7cb083d0a5799c16",
+      "seed": 577
+    },
+    {
+      "arms": {
+        "leaky": {
+          "actual_fit_cpu": 29.997734465999997,
+          "actual_fit_wall": 30.20156237500032,
+          "changed_entries": 314,
+          "changed_entries_by_group": {
+            "cross_bias": 8,
+            "cross_weight": 64,
+            "encoder_bias": 8,
+            "encoder_weight": 128,
+            "head_bias": 10,
+            "head_weight": 80,
+            "time_raw": 16
+          },
+          "examples_seen": 914464,
+          "first_minibatch_final_loss": 0.0008857188577991448,
+          "first_minibatch_initial_loss": 2.3003394945351516,
+          "last_commit_cpu": 29.997728564,
+          "metrics": {
+            "new_cal": {
+              "accuracy": 1.0,
+              "cross_entropy": 0.0006031801239229251,
+              "examples": 480,
+              "speakers": 4
+            },
+            "new_dev": {
+              "accuracy": 0.7729166666666667,
+              "cross_entropy": 1.7008265354738221,
+              "examples": 480,
+              "speakers": 4
+            },
+            "old_cal": {
+              "accuracy": 1.0,
+              "cross_entropy": 0.0011267510576651496,
+              "examples": 300,
+              "speakers": 6
+            },
+            "old_dev": {
+              "accuracy": 0.8366666666666667,
+              "cross_entropy": 1.0730395841065723,
+              "examples": 300,
+              "speakers": 6
+            }
+          },
+          "retained_tape_bytes": 78080,
+          "scoring_cpu": 0.022901154000010138,
+          "scoring_wall": 0.022965512000155286,
+          "updates": 28577
+        },
+        "lif": {
+          "actual_fit_cpu": 29.985976781,
+          "actual_fit_wall": 30.202718305000417,
+          "changed_entries": 314,
+          "changed_entries_by_group": {
+            "cross_bias": 8,
+            "cross_weight": 64,
+            "encoder_bias": 8,
+            "encoder_weight": 128,
+            "head_bias": 10,
+            "head_weight": 80,
+            "time_raw": 16
+          },
+          "examples_seen": 81632,
+          "first_minibatch_final_loss": 0.030773706112967314,
+          "first_minibatch_initial_loss": 3.414883693596002,
+          "last_commit_cpu": 29.985963949,
+          "metrics": {
+            "new_cal": {
+              "accuracy": 0.9791666666666666,
+              "cross_entropy": 0.06274144371439278,
+              "examples": 480,
+              "speakers": 4
+            },
+            "new_dev": {
+              "accuracy": 0.73125,
+              "cross_entropy": 2.1762145396221855,
+              "examples": 480,
+              "speakers": 4
+            },
+            "old_cal": {
+              "accuracy": 0.9833333333333333,
+              "cross_entropy": 0.07384359226661617,
+              "examples": 300,
+              "speakers": 6
+            },
+            "old_dev": {
+              "accuracy": 0.7833333333333333,
+              "cross_entropy": 1.2009328204796277,
+              "examples": 300,
+              "speakers": 6
+            }
+          },
+          "retained_tape_bytes": 1992960,
+          "scoring_cpu": 0.24003142099999764,
+          "scoring_wall": 0.2402647139997498,
+          "updates": 2551
+        },
+        "population": {
+          "actual_fit_cpu": 28.688789805999996,
+          "actual_fit_wall": 28.85122416899958,
+          "changed_entries": 304,
+          "changed_entries_by_group": {
+            "baseline_raw": 12,
+            "boundary_raw": 36,
+            "encoder_bias": 6,
+            "encoder_weight": 96,
+            "head_bias": 10,
+            "head_weight": 120,
+            "self_raw": 12,
+            "time_raw": 12
+          },
+          "examples_seen": 1024,
+          "first_minibatch_final_loss": 2.2448411243217303,
+          "first_minibatch_initial_loss": 2.3010747362280752,
+          "last_commit_cpu": 28.688780351,
+          "metrics": {
+            "new_cal": {
+              "accuracy": 0.18125,
+              "cross_entropy": 2.2383023161063185,
+              "examples": 480,
+              "speakers": 4
+            },
+            "new_dev": {
+              "accuracy": 0.15625,
+              "cross_entropy": 2.226663900108725,
+              "examples": 480,
+              "speakers": 4
+            },
+            "old_cal": {
+              "accuracy": 0.19333333333333333,
+              "cross_entropy": 2.199783487880333,
+              "examples": 300,
+              "speakers": 6
+            },
+            "old_dev": {
+              "accuracy": 0.19333333333333333,
+              "cross_entropy": 2.2008176711618384,
+              "examples": 300,
+              "speakers": 6
+            }
+          },
+          "retained_tape_bytes": 190626336,
+          "scoring_cpu": 28.71213604399999,
+          "scoring_wall": 28.93711208900004,
+          "updates": 32
+        },
+        "transformer": {
+          "actual_fit_cpu": 29.997587961,
+          "actual_fit_wall": 30.25686190900069,
+          "changed_entries": 274,
+          "changed_entries_by_group": {
+            "encoder_bias": 4,
+            "encoder_weight": 64,
+            "ff1": 32,
+            "ff1_bias": 8,
+            "ff2": 32,
+            "ff2_bias": 4,
+            "head_bias": 10,
+            "head_weight": 40,
+            "key": 16,
+            "norm1_bias": 4,
+            "norm1_scale": 4,
+            "norm2_bias": 4,
+            "norm2_scale": 4,
+            "output": 16,
+            "query": 16,
+            "value": 16
+          },
+          "examples_seen": 586304,
+          "first_minibatch_final_loss": 0.08982504396773949,
+          "first_minibatch_initial_loss": 2.2847049661321193,
+          "last_commit_cpu": 29.997577778999997,
+          "metrics": {
+            "new_cal": {
+              "accuracy": 0.96875,
+              "cross_entropy": 0.07777892506706544,
+              "examples": 480,
+              "speakers": 4
+            },
+            "new_dev": {
+              "accuracy": 0.65625,
+              "cross_entropy": 1.9094103557768989,
+              "examples": 480,
+              "speakers": 4
+            },
+            "old_cal": {
+              "accuracy": 0.9333333333333333,
+              "cross_entropy": 0.19287405631225066,
+              "examples": 300,
+              "speakers": 6
+            },
+            "old_dev": {
+              "accuracy": 0.7733333333333333,
+              "cross_entropy": 1.285473959984134,
+              "examples": 300,
+              "speakers": 6
+            }
+          },
+          "retained_tape_bytes": 111680,
+          "scoring_cpu": 0.030944352000005892,
+          "scoring_wall": 0.03096342399931018,
+          "updates": 18322
+        }
+      },
+      "final_population_mesh": {
+        "argmax_disagreements": 0,
+        "examples": 16,
+        "logit_rms_difference": 0.000997237382685354,
+        "max_boundary_absolute_difference": 0.0009722253235462386,
+        "maximum_mass_drift": 8.215650382226158e-15,
+        "minimum_mass": 5.778852843166364e-05,
+        "normalized_channel_feature_rms_difference": 0.0016742610576212123,
+        "passed": true,
+        "pooled_channel_max_absolute_difference": 0.00036025299271302824,
+        "relative_total_emission_l2": 0.0008747919183354687
+      },
+      "full_clock": {
+        "full_main_cpu_until_receipt_serialization": 152.80583684,
+        "full_main_wall_until_receipt_serialization": 153.90907675299968,
+        "scope": "Includes imports after time import, data hashes/decoding, construction, initial numerical gates, all fits, checkpoint/seal I/O, final scoring, final mesh and result writing. Excludes interpreter startup before time import, this tiny receipt serialization and external cloud transfer/queueing/packaging."
+      },
+      "initial_gradient_passed": true,
+      "initial_mesh_passed": true,
+      "results_sha256": "2b08d9284af81f0e09544da90cbc29d56f6b02b96e9f756aa76ab3abe4632161",
+      "seed": 911
+    }
+  ],
+  "scope": "Independent arithmetic recount of already sealed cal/dev predictions; no fitting, model selection, or test access.",
+  "seeds": [
+    271,
+    577,
+    911
+  ],
+  "source_protocol_sha256": "a99a43d5b3a762c795d227edb9c86aa0e5b3ca3e441ee3d3dc9f277f2a37d923"
+}

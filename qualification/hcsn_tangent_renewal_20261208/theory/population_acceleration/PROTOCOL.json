@@ -1,0 +1,42 @@
+{
+  "id": "population-equivalent-cpu-kernels-v1",
+  "scope": "Separate formula-preserving compilation experiment, not an audio fit or a change to the frozen three-seed scientific run.",
+  "input": {"kind": "Fixed synthetic standard-normal features; no dataset file is opened.", "rng_seed": 2026120804, "shape": [32, 6, 16], "model_seed": 271},
+  "kernels": ["Bernoulli value and derivative with unchanged four branch domains", "Gaussian reset normalization and boundary derivative", "Batched positive-pivot Thomas solve and transpose solve"],
+  "compiler": {"language": "C11", "flags": ["-O3", "-std=c11", "-fPIC", "-shared", "-fno-fast-math", "-ffp-contract=off"], "threads": 1, "installation": "Use an already available cc; no package installation.", "cost": "Fresh compilation, parent CPU, compiler child CPU, loading, checks and entire utility wall are recorded; native binary kept outside Git."},
+  "primitive_checks": {
+    "bernoulli": "Zero, exact and adjacent branch boundaries at +/-1e-3 and +/-50, large positive/negative finite arguments, and fixed random arguments.",
+    "bernoulli_value_scaled_error_max": 5e-14,
+    "bernoulli_derivative_absolute_error_max": 2e-10,
+    "reset_source_absolute_error_max": 2e-13,
+    "reset_boundary_derivative_absolute_error_max": 2e-12,
+    "thomas_forward_and_transpose_absolute_error_max": 2e-12,
+    "finite_rejections": "Nonfinite Bernoulli argument and nonpositive Thomas pivot remain errors. Reset helper retains the original admitted-grid semantics and normalization; no clipping or extra renormalization is introduced."
+  },
+  "whole_chain_checks": {
+    "examples": 3,
+    "steps": 120,
+    "cells": 32,
+    "delay_bins": 60,
+    "parameters": "Seeded small perturbation of all trainable raw parameters, same fixed physical constants and initial law.",
+    "objective": "Seeded linear logit projection; no labels and no optimization.",
+    "equivalence_max_absolute_error": 5e-10,
+    "joint_finite_difference_steps": [0.0001, 0.00001, 0.000001],
+    "best_finite_difference_absolute_error_max": 2e-7,
+    "mass_drift_max": 5e-10,
+    "required": "Compare full logits, active/age/boundary final state, emissions, all parameter gradients and input gradients; no reduced state or omitted history."
+  },
+  "timing": {
+    "batch": 32,
+    "units": 12,
+    "cells": 32,
+    "delay_bins": 60,
+    "steps": 120,
+    "pairs": 3,
+    "order": [["reference", "candidate"], ["candidate", "reference"], ["reference", "candidate"]],
+    "scope": "Complete encoder, density/age recurrence, C/h readout, head and reverse pass, including tape release; no optimizer or fit. Both arms use the same synthetic tensors and single-thread NumPy settings.",
+    "report": "Every CPU and wall sample, medians, compile/load/check costs and full utility wall. Never call the ratio an observed training or accuracy benefit."
+  },
+  "ring_buffer": "Only a complexity design note in this version. No queue state or reverse algorithm is changed.",
+  "frozen_audio_integrity": "Verify all four reference module hashes before and after the candidate experiment. Candidate substitutions occur in separately loaded module instances; original module bindings and source bytes remain untouched."
+}

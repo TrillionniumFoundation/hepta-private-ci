@@ -1,0 +1,46 @@
+{
+  "scope": "Root independent static and small numerical review of the C helpers and Python bridge; no fitting, no real input array decoded, no whole-chain timing claim.",
+  "source_sha256": {
+    "kernels.c": "fef5889214346d214bee6f0dbc910f05dc56d1dfe756686a01ebccfb4c041295",
+    "compiled_kernels.py": "5b0ac563c8f935dbe9a77dbeb0da6f076c109d9f7c7c4abfa4a54bd76b215f03",
+    "PROTOCOL.json": "4cf2e187198225598894632c4edaeb4f9f48a063c3e0575adbbb225d0679c4fb"
+  },
+  "synthetic_seed": 619217,
+  "nonsymmetric_multirow_shape": [
+    2,
+    3,
+    7
+  ],
+  "dense_LAPACK_maximum_error": 4.440892098500626e-16,
+  "forward_and_transpose_residual": 4.440892098500626e-16,
+  "adjoint_pairing_error": 4.440892098500626e-16,
+  "reset_probability_sum_error": 2.220446049250313e-16,
+  "reset_derivative_mass_error": 8.881784197001252e-16,
+  "reset_joint_directional_fd_error": 3.546482219007885e-09,
+  "compile": {
+    "compiler": "cc",
+    "flags": [
+      "-O3",
+      "-std=c11",
+      "-fPIC",
+      "-shared",
+      "-fno-fast-math",
+      "-ffp-contract=off"
+    ],
+    "compiler_child_cpu": 0.153005,
+    "parent_cpu": 0.00037715300000001895,
+    "wall": 0.15325151900105993,
+    "returncode": 0,
+    "source_sha256": "fef5889214346d214bee6f0dbc910f05dc56d1dfe756686a01ebccfb4c041295",
+    "library_sha256": "5609443fe754c38b2d9fa9d212b2573c4a0ce16d8690662bbf0bb4111b96902d",
+    "library_bytes": 15600
+  },
+  "review_wall_seconds": 0.15597096899728058,
+  "all_gates_passed": true,
+  "limitations": [
+    "POSIX compiler bridge; native Windows behavior is not established.",
+    "C pointers require the bridge shape/buffer contract; no standalone untrusted C ABI is claimed.",
+    "Numerical equivalence is within tolerance; reduction orders can differ.",
+    "Synthetic forward/reverse acceleration does not establish quality or complete training-time advantage."
+  ]
+}
