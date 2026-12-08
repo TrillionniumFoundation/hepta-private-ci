@@ -1,0 +1,59 @@
+{
+  "Torch_imports": 0,
+  "actual_original_task": {
+    "kernel_id": 150578188,
+    "notebook_version": 1,
+    "provider_request_id": "hc-bdd8537f1d62e2acaab7bd4612c22aa4b8c0c38d",
+    "router_key": "ndu-proper-pair-88bf-1fa9d0645558-part-0"
+  },
+  "evidence_based_cause": "Official router cache contains provider-log-pages.json and router-receipt.json beyond the provider artifact/log descriptors; v1 incorrectly treated all cache log files as provider log exports.",
+  "focused_check_result": {
+    "bytes": 3731,
+    "path": "cloud_evidence/PAIRED_RETAINER_CACHE_V2_CHECKS.json",
+    "sha256": "39b76fc2035a877733cad7cb41060a5242fc771ee0b77e6a4f9ea662042aa445"
+  },
+  "focused_check_source": {
+    "bytes": 6335,
+    "path": "cloud_evidence/check_paired_retainer_cache_v2.py",
+    "sha256": "33a3b6015e94f2c1d0534a39e88b18c82a5fb7c94159287fd9d94cf04f783d90"
+  },
+  "full_actual_cache_retention_still_pending": true,
+  "local_actual_metadata_test_stdout_view_derived_from_pages_not_independent_download": true,
+  "narrow_changes": [
+    "New versioned retainer; v1 original source and failed retention evidence stay unchanged.",
+    "Exact full cache file set is provider descriptor paths plus the two verified controller sidecars; unknown extra cache files remain rejected.",
+    "Sidecars are copied in full and charged to local storage; original provider artifact/log export accounting is unchanged.",
+    "Router receipt must equal original COLLECT.result; log pages must bind the original request/ref/version and snapshot with contiguous byte cursors and exact final EOF.",
+    "Reassembled page payload must equal the independently SHA-bound original stdout bytes during actual retention.",
+    "No scientific source, protocol, population, seed, key, execution or retry policy changed."
+  ],
+  "new_provider_calls": 0,
+  "new_retainer": {
+    "bytes": 30984,
+    "path": "cloud_evidence/retain_paired_global_kaggle_v2.py",
+    "sha256": "8a64e05f98ba9338271f31edff5caf336465a41672286c2a33af2315fe377ad5"
+  },
+  "new_scientific_executions": 0,
+  "observed_controller_metadata_bytes": 15183,
+  "observed_controller_metadata_files": 2,
+  "observed_provider_export_files": 31,
+  "old_retainer": {
+    "bytes": 26991,
+    "path": "cloud_evidence/retain_paired_global_kaggle_v1.py",
+    "sha256": "1e44f472528f5adccdae98520efb2809e881ec347da2b9f92cac0b8348d1e326"
+  },
+  "optimizer_updates": 0,
+  "original_failed_retention_h_job": "1a25707fe78",
+  "preserved_first_failure": {
+    "bytes": 1678,
+    "path": "cloud_evidence/paired_retainer_repairs/issue-001-official-cache-sidecars/ORIGINAL_RETENTION_FAILED.json",
+    "sha256": "1da233a0ee23a979d9b1c6ff3844f526099e717db3ad8f559398302932951fdf"
+  },
+  "repair_diff": {
+    "bytes": 10651,
+    "path": "cloud_evidence/paired_retainer_repairs/issue-001-official-cache-sidecars/REPAIR.diff",
+    "sha256": "1e2d1188d4ff413d2e80b55e5dbcbd5ca70907e26813870c7754172854d15a28"
+  },
+  "schema": "hepta.paired-retainer.observed-cache-repair.v1",
+  "status": "reviewable_pure_stdlib_checks_passed_original_actual_retention_pending"
+}

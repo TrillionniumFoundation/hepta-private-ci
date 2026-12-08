@@ -1,0 +1,16 @@
+{
+  "all_original_inputs_and_copied_prefix_preserved": true,
+  "complete_retention_verified": false,
+  "copied_original_outputs": [],
+  "exception": "ValueError",
+  "message": "Delivered output tree and complete original provider descriptor set differ",
+  "new_neural_calls": 0,
+  "new_optimizer_updates": 0,
+  "new_provider_calls": 0,
+  "overall_execution_qualification": false,
+  "schema": "hepta.paired-global.original-kaggle-retention.v1",
+  "scientific_files_qualified": false,
+  "stage": "all_provider_outputs",
+  "status": "not_admitted",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-proper-pair-global-qualification-88bf-1fa9d0645558/retain_paired_global_kaggle_v1.py\", line 302, in retain\n    copied = copy_outputs(receipt, destination, args.download_root)\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-proper-pair-global-qualification-88bf-1fa9d0645558/retain_paired_global_kaggle_v1.py\", line 179, in copy_outputs\n    require(base.is_dir() and {p.relative_to(base).as_posix() for p in base.rglob(\"*\") if p.is_file()} == declared,\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            \"Delivered output tree and complete original provider descriptor set differ\")\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-proper-pair-global-qualification-88bf-1fa9d0645558/retain_paired_global_kaggle_v1.py\", line 37, in require\n    raise ValueError(message)\nValueError: Delivered output tree and complete original provider descriptor set differ\n"
+}

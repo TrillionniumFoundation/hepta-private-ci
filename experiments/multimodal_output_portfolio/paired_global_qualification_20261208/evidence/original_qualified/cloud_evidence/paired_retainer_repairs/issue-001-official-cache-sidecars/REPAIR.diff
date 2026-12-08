@@ -1,0 +1,143 @@
+--- retain_paired_global_kaggle_v1.py
++++ retain_paired_global_kaggle_v2.py
+@@ -1,7 +1,8 @@
+ """Retain one original paired-global Kaggle task; pure stdlib, no submission.
+ 
+-All original returned artifacts, including extras, and complete provider logs
+-are copied. A fixed original PLAN/ACK/COLLECT binding is required. Archive
++All original returned artifacts, including extras, complete provider logs and
++the two verified router cache sidecars are copied. A fixed original
++PLAN/ACK/COLLECT binding is required. Archive
+ retention, scientific-file qualification and whole attempted-ledger admission
+ remain separate. No failed or UNKNOWN scientific execution is retried here.
+ """
+@@ -19,7 +20,7 @@
+ import traceback
+ 
+ 
+-SCHEMA = "hepta.paired-global.original-kaggle-retention.v1"
++SCHEMA = "hepta.paired-global.original-kaggle-retention.v2"
+ PROTOCOL_SHA = "1fa9d06455587561b56438c8e780792360e8a449c26ed6c38f7d0117227cc309"
+ SOURCE_SHA = "37b14af291de8816823fe27fb06e12cd99a66f5b5b13356ab40cdc5ffbabc8c2"
+ STUDY_SHA = "f1d0025a8e3d4c14b24de925b9089efa2779bc6c11041b09a3d59e2935afd44b"
+@@ -174,10 +175,11 @@
+                 and Path(row["path"]) == original_root / "logs" / (name + ".log"), "Original log is incomplete or altered")
+         logs.add(name + ".log"); descriptors.append(("logs/" + name + ".log", row))
+     require(logs, "Complete original provider logs are missing")
+-    for subtree, declared in (("artifacts", names), ("logs", logs)):
+-        base = source_root / subtree
+-        require(base.is_dir() and {p.relative_to(base).as_posix() for p in base.rglob("*") if p.is_file()} == declared,
+-                "Delivered output tree and complete original provider descriptor set differ")
++    metadata, metadata_binding = cache_metadata(source_root, receipt)
++    expected = {name for name, _ in descriptors} | {row["path"] for row in metadata}
++    actual = {p.relative_to(source_root).as_posix() for p in source_root.rglob("*") if p.is_file()}
++    require(actual == expected, "Complete official cache file set differs from provider outputs plus verified router metadata")
++    require(not any(p.is_symlink() for p in source_root.rglob("*")), "Official cache contains a symlink")
+     require(len(descriptors) <= EXPORT_FILES and all(type(row["bytes"]) is int and row["bytes"] >= 0 for _, row in descriptors)
+             and sum(row["bytes"] for _, row in descriptors) <= EXPORT_BYTES, "Complete export exceeds original resource gate")
+     copied = []
+@@ -186,6 +188,10 @@
+         require(original.stat().st_size == row["bytes"] and sha(original) == row["sha256"], "Original delivered bytes differ")
+         copy_file(original, target)
+         copied.append({"path": name, "sha256": row["sha256"], "bytes": row["bytes"]})
++    for row in metadata:
++        copy_file(regular(source_root, row["path"]), destination / row["path"])
++        require(sha(destination / row["path"]) == row["sha256"]
++                and (destination / row["path"]).stat().st_size == row["bytes"], "Original cache sidecar changed while copying")
+     require(DECLARED | {"hepta-execution-manifest.json"} <= names and outputs["missing_expected_artifacts"] == [],
+             "Normal complete archive parts or provider execution manifest missing; original outputs preserved")
+     execution = read_json(destination / "artifacts/hepta-execution-manifest.json")
+@@ -198,7 +204,47 @@
+         if row["name"] != "hepta-execution-manifest.json":
+             require(indexed[row["name"]] == {"path": row["name"], "bytes": row["bytes"], "sha256": row["sha256"]},
+                     "Provider execution and collection manifests disagree")
+-    return copied
++    return copied, metadata, metadata_binding
++
++
++def cache_metadata(source_root, receipt):
++    """Validate the observed router-produced cache files; not provider exports."""
++    paths = ("logs/provider-log-pages.json", "router-receipt.json")
++    metadata = [{"path": name, "bytes": regular(source_root, name).stat().st_size,
++                 "sha256": sha(regular(source_root, name)), "origin": "controller_generated_cache_metadata"} for name in paths]
++    require(read_json(regular(source_root, paths[1])) == receipt, "Cached router receipt differs from original COLLECT.result")
++    pages = read_json(regular(source_root, paths[0])); observation = receipt["receipts"]["observation"]
++    require(type(pages) is list and 0 < len(pages) <= 1024, "Original provider log page population is invalid")
++    log = receipt["outputs"]["logs"]["stdout"]; chunks, generation, offset = [], None, 0
++    for i, page in enumerate(pages):
++        require(type(page) is dict and type(page.get("text")) is str
++                and page["request_id"] == observation["request_id"] == receipt["provider_request_id"]
++                and page["notebook_ref"] == observation["notebook_ref"]
++                and page["notebook_version"] == observation["notebook_version"]
++                and page["redacted"] is False and page["eof"] is (i == len(pages) - 1)
++                and page["snapshot_bytes"] == log["bytes"]
++                and page["snapshot_sha256"] == log["provider_snapshot_sha256"] == log["sha256"],
++                "Original provider log page identity, snapshot or terminal marker differs")
++        cursors = [page["cursor"], page["next_cursor"]]
++        require(all(type(cursor) is str and len(cursor.split(":")) == 2
++                    and all(x.isascii() and x.isdecimal() and str(int(x)) == x for x in cursor.split(":"))
++                    for cursor in cursors), "Provider log cursor is not a canonical byte cursor")
++        current, following = [tuple(map(int, cursor.split(":"))) for cursor in cursors]
++        if generation is None:
++            generation = current[0]
++        chunk = page["text"].encode("utf-8")
++        require(current == (generation, offset) and following == (generation, offset + len(chunk)),
++                "Original provider log pages are not a complete contiguous snapshot")
++        offset += len(chunk); require(offset <= EXPORT_BYTES, "Original log exceeds export budget")
++        chunks.append(chunk)
++    payload = b"".join(chunks)
++    require(len(payload) == log["bytes"] and hashlib.sha256(payload).hexdigest() == log["sha256"]
++            and regular(source_root, "logs/stdout.log").read_bytes() == payload,
++            "Provider page payload differs from the complete original stdout snapshot")
++    return metadata, {"router_receipt_equals_original_collect_result": True,
++        "provider_log_pages": len(pages), "first_cursor": pages[0]["cursor"], "last_cursor": pages[-1]["next_cursor"],
++        "complete_provider_pages_match_original_stdout_bytes": True, "stdout_sha256": log["sha256"],
++        "controller_metadata_counted_in_local_storage_not_provider_export": True}
+ 
+ 
+ def reconstruct_and_extract(artifacts, destination, manifest, already_stored_bytes=0):
+@@ -289,7 +335,7 @@
+ def retain(args):
+     destination = Path(args.destination).resolve(); destination.mkdir(parents=True, exist_ok=False)
+     sync_dir(destination.parent); sync_dir(destination)
+-    stage = "original_receipts"; copied = []; complete_retained = False
++    stage = "original_receipts"; copied = []; metadata = []; complete_retained = False
+     try:
+         inputs = (("ORIGINAL_PLAN.json", args.original_plan), ("ORIGINAL_ACK.json", args.original_ack),
+                   ("ORIGINAL_COLLECT.json", args.original_collect), ("ORIGINAL_SUBMITTED_SOURCE.py", args.submitted_source))
+@@ -299,7 +345,7 @@
+         receipt, binding = official_binding(*(read_json(destination / name) for name, _ in inputs[:3]),
+                                             config, sha(destination / "ORIGINAL_SUBMITTED_SOURCE.py"))
+         stage = "all_provider_outputs"
+-        copied = copy_outputs(receipt, destination, args.download_root)
++        copied, metadata, metadata_binding = copy_outputs(receipt, destination, args.download_root)
+         artifacts = destination / "artifacts"
+         intent, result, manifest = [read_json(artifacts / name) for name in ("PROVIDER_INTENT.json", "PAIRED_RESULT.json", "ARCHIVE_MANIFEST.json")]
+         require(intent["schema"] == "hepta.paired-global.kaggle-original-intent.v1"
+@@ -351,6 +397,9 @@
+         report = {"schema": SCHEMA, "status": "original_complete_retained", "binding": binding, **archive_info, **science,
+             "original_receipts": {name: {"sha256": sha(destination / name), "bytes": (destination / name).stat().st_size} for name, _ in inputs},
+             "all_original_provider_outputs_and_logs_verified": True, "provider_files": copied,
++            "controller_cache_metadata": metadata, "controller_cache_binding": metadata_binding,
++            "actual_controller_metadata_bytes": sum(row["bytes"] for row in metadata),
++            "actual_controller_metadata_files": len(metadata), "complete_cache_exact_set_verified": True,
+             "actual_provider_export_bytes": actual_export, "actual_provider_export_files": len(copied),
+             "extra_provider_artifacts_preserved": sorted(set(x["name"] for x in receipt["outputs"]["files"]) - DECLARED - {"hepta-execution-manifest.json"}),
+             "complete_retention_verified": True, "provider_original_single_task_binding_verified": True,
+@@ -367,7 +416,8 @@
+     except BaseException as error:
+         save_json(destination / "RETENTION_FAILED.json", {"schema": SCHEMA, "status": "not_admitted", "stage": stage,
+             "exception": type(error).__name__, "message": str(error), "traceback": traceback.format_exc(),
+-            "copied_original_outputs": copied, "complete_retention_verified": complete_retained, "scientific_files_qualified": False,
++            "copied_original_outputs": copied, "copied_controller_cache_metadata": metadata,
++            "complete_retention_verified": complete_retained, "scientific_files_qualified": False,
+             "all_original_inputs_and_copied_prefix_preserved": True, "overall_execution_qualification": False,
+             "new_provider_calls": 0, "new_neural_calls": 0, "new_optimizer_updates": 0})
+         raise
+@@ -377,5 +427,5 @@
+     parser = argparse.ArgumentParser(description=__doc__)
+     for name in ("original-plan", "original-ack", "original-collect", "submitted-source", "destination"):
+         parser.add_argument("--" + name, required=True)
+-    parser.add_argument("--download-root", help="Optional complete byte-identical artifacts/ and logs/ mirror; no partial export")
++    parser.add_argument("--download-root", help="Optional complete original cache mirror including both router sidecars; no partial export")
+     retain(parser.parse_args())
