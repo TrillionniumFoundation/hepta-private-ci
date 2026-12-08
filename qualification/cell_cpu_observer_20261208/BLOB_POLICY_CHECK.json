@@ -1,0 +1,53 @@
+{
+  "checker_source_commit": "c54a7787103a01af897c686005d5b313951b710d",
+  "checker_git_blob": "b63e1d19f0cba28e7954bc41d3800d3f967b6c9b",
+  "checker_unmodified": true,
+  "max_bytes": 512000,
+  "scope": "Exact original modified preimages and all 16 publication files before adding this small policy record. This Git comparison fixture is not an upstream commit or a native behavior gate.",
+  "comparison_base": "d30262335ea49b2a92caf56ada82aefe5ef3151f",
+  "comparison_head": "1567142849e69768b8fe5ccfc1c7b356ee2e7a84",
+  "all_changed_blob_ids_match_publication_manifest": true,
+  "exception_path": "qualification/cell_cpu_observer_20261208/evidence/originals.tar.xz",
+  "exception_kind": "One exact path; no wildcard or checker/threshold change.",
+  "commands": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/hepta-cell-cpu-observer-043f/policy-originals/scripts/check_blob_size.py",
+        "--base",
+        "d30262335ea49b2a92caf56ada82aefe5ef3151f",
+        "--head",
+        "1567142849e69768b8fe5ccfc1c7b356ee2e7a84",
+        "--max-bytes",
+        "512000",
+        "--allowlist",
+        "/hepta-cell-cpu-observer-043f/policy-originals/.github/blob-size-allowlist.txt"
+      ],
+      "cwd": "/hepta-cell-cpu-observer-043f/policy-fixture",
+      "exit_code": 1,
+      "wall_seconds": 0.11155825600144453,
+      "stdout": "Checked 16 changed file(s) against the 512000-byte limit.\n- .github/blob-size-allowlist.txt: 2269 bytes (2.2 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/cell_cpu_host.rs: 7574 bytes (7.4 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/cell_cpu_observer.rs: 12853 bytes (12.6 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/lib.rs: 8716 bytes (8.5 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/tests/cell_cpu_observer.rs: 17297 bytes (16.9 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/tests/support/cell_cpu_fixture.rs: 4891 bytes (4.8 KiB) [non-binary, ok]\n- qualification/cell_cpu_observer_20261208/INDEPENDENT_REVIEW.zh-CN.md: 5181 bytes (5.1 KiB) [non-binary, ok]\n- qualification/cell_cpu_observer_20261208/OBSERVATIONS.json: 24802 bytes (24.2 KiB) [non-binary, ok]\n- qualification/cell_cpu_observer_20261208/ORIGINALS_MANIFEST.json: 22439 bytes (21.9 KiB) [non-binary, ok]\n- qualification/cell_cpu_observer_20261208/PUBLICATION_REVIEW.json: 533 bytes (0.5 KiB) [non-binary, ok]\n- qualification/cell_cpu_observer_20261208/README.md: 8875 bytes (8.7 KiB) [non-binary, ok]\n- qualification/cell_cpu_observer_20261208/RESOURCE_SCOPE_REVIEW.zh-CN.md: 6687 bytes (6.5 KiB) [non-binary, ok]\n- qualification/cell_cpu_observer_20261208/SOURCE_IDENTITIES.json: 1443 bytes (1.4 KiB) [non-binary, ok]\n- qualification/cell_cpu_observer_20261208/SOURCE_MANIFEST.json: 3589 bytes (3.5 KiB) [non-binary, ok]\n- qualification/cell_cpu_observer_20261208/VALIDATION.json: 9770 bytes (9.5 KiB) [non-binary, ok]\n- qualification/cell_cpu_observer_20261208/evidence/originals.tar.xz: 1834308 bytes (1791.3 KiB) [binary, blocked]\n\nFile(s) exceed the configured limit:\n- qualification/cell_cpu_observer_20261208/evidence/originals.tar.xz: 1834308 bytes > 512000 bytes\n\nIf one of these is a real checked-in asset we want to keep, add its repo-relative path to .github/blob-size-allowlist.txt. Otherwise, shrink it or keep it out of git.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/hepta-cell-cpu-observer-043f/policy-originals/scripts/check_blob_size.py",
+        "--base",
+        "d30262335ea49b2a92caf56ada82aefe5ef3151f",
+        "--head",
+        "1567142849e69768b8fe5ccfc1c7b356ee2e7a84",
+        "--max-bytes",
+        "512000",
+        "--allowlist",
+        ".github/blob-size-allowlist.txt"
+      ],
+      "cwd": "/hepta-cell-cpu-observer-043f/policy-fixture",
+      "exit_code": 0,
+      "wall_seconds": 0.11263477399916155,
+      "stdout": "Checked 16 changed file(s) against the 512000-byte limit.\n- .github/blob-size-allowlist.txt: 2269 bytes (2.2 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/cell_cpu_host.rs: 7574 bytes (7.4 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/cell_cpu_observer.rs: 12853 bytes (12.6 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/lib.rs: 8716 bytes (8.5 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/tests/cell_cpu_observer.rs: 17297 bytes (16.9 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/tests/support/cell_cpu_fixture.rs: 4891 bytes (4.8 KiB) [non-binary, ok]\n- qualification/cell_cpu_observer_20261208/INDEPENDENT_REVIEW.zh-CN.md: 5181 bytes (5.1 KiB) [non-binary, ok]\n- qualification/cell_cpu_observer_20261208/OBSERVATIONS.json: 24802 bytes (24.2 KiB) [non-binary, ok]\n- qualification/cell_cpu_observer_20261208/ORIGINALS_MANIFEST.json: 22439 bytes (21.9 KiB) [non-binary, ok]\n- qualification/cell_cpu_observer_20261208/PUBLICATION_REVIEW.json: 533 bytes (0.5 KiB) [non-binary, ok]\n- qualification/cell_cpu_observer_20261208/README.md: 8875 bytes (8.7 KiB) [non-binary, ok]\n- qualification/cell_cpu_observer_20261208/RESOURCE_SCOPE_REVIEW.zh-CN.md: 6687 bytes (6.5 KiB) [non-binary, ok]\n- qualification/cell_cpu_observer_20261208/SOURCE_IDENTITIES.json: 1443 bytes (1.4 KiB) [non-binary, ok]\n- qualification/cell_cpu_observer_20261208/SOURCE_MANIFEST.json: 3589 bytes (3.5 KiB) [non-binary, ok]\n- qualification/cell_cpu_observer_20261208/VALIDATION.json: 9770 bytes (9.5 KiB) [non-binary, ok]\n- qualification/cell_cpu_observer_20261208/evidence/originals.tar.xz: 1834308 bytes (1791.3 KiB) [binary, allowlisted]\n",
+      "stderr": ""
+    }
+  ],
+  "result": "Without exception, only the complete evidence archive violates 512000. With the exact path exception, all 16 pass."
+}
