@@ -1,0 +1,842 @@
+{
+  "ancestor_manifest_sha256": "8c9886d38db879fe86a6904e1c19ba19f5ed604d5db89231ef9adf4d5277c9e0",
+  "ancestors": [
+    {
+      "file_sha256": "61e71dc1f4923a6a8941592a769b857bbd2396d607c19e2f006fe3af4ea4076c",
+      "label": "hepta-17-32"
+    },
+    {
+      "file_sha256": "7be4502a00063321358734340b85fafd87ca2e13df2eaba5341e362f0c2ab98f",
+      "label": "ordinary-17-32"
+    },
+    {
+      "file_sha256": "9cb8143bce026ef0fc56cd7d5b2a1c1ab2591bf132de5aa12cf37622f885af78",
+      "label": "hepta-29-32"
+    },
+    {
+      "file_sha256": "338c09aab1fa35370936aac53c93868ae86f6c8d0d69e3fe23d666ff89a522ac",
+      "label": "ordinary-29-32"
+    }
+  ],
+  "base_numerical_source_manifest_sha256": "2b2be7278596974e8090f06f597634310d0b5b230c1476bb687127aca56a5b0a",
+  "checkpoints": {
+    "H1-U24": [
+      0,
+      24
+    ],
+    "H1-U72": [
+      0,
+      24,
+      48,
+      72
+    ],
+    "H3-U24": [
+      0,
+      24
+    ]
+  },
+  "complete_fresh_execution_of_all_24_runs_40_chunks": true,
+  "conditions": {
+    "H1-U24": {
+      "horizon": 1,
+      "updates": 24
+    },
+    "H1-U72": {
+      "horizon": 1,
+      "updates": 72
+    },
+    "H3-U24": {
+      "horizon": 3,
+      "updates": 24
+    }
+  },
+  "continuation": {
+    "additional_chunk_boundary_checkpoints_allowed": true,
+    "all_model_buffers_flags_optimizer_history_owned_randomness_and_runtime_bound": true,
+    "exact_completed_predecessor_receipt_and_checkpoint_required": true,
+    "failure_or_partial_update_is_not_a_normal_continuation_point": true,
+    "maximum_updates_per_scientific_chunk_invocation": 24,
+    "operational_partition_may_use_qualification_timing_but_not_outcomes": true,
+    "provider_task_may_execute_several_complete_dependency_ordered_chunks": true,
+    "timeout_does_not_authorize_drop_repeat_resample_or_reduced_population": true
+  },
+  "counts": {
+    "TEST_actual_four_modal_bundles": 53760,
+    "TEST_actual_media_files": 215040,
+    "TEST_conditional_tasks": 13440,
+    "TEST_core_transitions": 107520,
+    "TEST_latent_particle_paths": 53760,
+    "TEST_underlying_sources": 16,
+    "evaluation_forward_schedules": 2,
+    "evaluation_models": 28,
+    "formal_evaluation_logical_shards": 224,
+    "optimizer_updates": 960,
+    "training_conditional_tasks": 14400,
+    "training_core_transitions": 80640,
+    "training_latent_particle_paths": 57600,
+    "training_runs": 24,
+    "unique_TRAIN_conditional_tasks": 360,
+    "unique_TRAIN_sources": 24
+  },
+  "data_namespace": "hepta-temporal-kernel-fitting-20261208-456586-v1",
+  "data_profile": "hepta.conditional-mechanism.integer-observable.v4",
+  "data_roles": {
+    "QUALIFICATION_TEST": "hepta-temporal-kernel-fitting-20261208-456586-v1/qualification/test",
+    "QUALIFICATION_TRAIN": "hepta-temporal-kernel-fitting-20261208-456586-v1/qualification/train",
+    "TEST": "hepta-temporal-kernel-fitting-20261208-456586-v1/test",
+    "TRAIN": "hepta-temporal-kernel-fitting-20261208-456586-v1/train"
+  },
+  "evaluation": {
+    "TEST_tuning_or_optimizer_updates": false,
+    "aggregation": "equal_15_masks_within_source_then_equal_16_underlying_sources; no_success_selection",
+    "all_24_final_and_4_initial_models_both_forward_schedules": true,
+    "all_training_decisions_complete_before_TEST": true,
+    "bootstrap": {
+      "multiplicity_or_retraining_distribution_coverage": false,
+      "nominal_conditional_only": true,
+      "replicates": 2000,
+      "seed": 2026120803,
+      "separate_training_replicates": true,
+      "unit": "16_source_clusters_paired_over_all_models_masks_and_both_forward_schedules"
+    },
+    "checkpoint_selection": false,
+    "contrast_pairing": "within_original_ancestor_training_replicate_and_fixed_evaluation_horizon",
+    "horizons": [
+      1,
+      3
+    ],
+    "negative_U_estimates_retained": true,
+    "other_metrics": [
+      "proper_text_Brier_U",
+      "known_law_text_L2_calibration_U_where_defined",
+      "actual_integer_media_reconstruction",
+      "actual_text_accuracy",
+      "outside_task_text_mass",
+      "finite_K1_K4_log_emission_diagnostics_not_exact_marginal_likelihood"
+    ],
+    "particles_and_actual_deliveries_per_task": 4,
+    "primary_contrasts": [
+      "H3-U24_minus_H1-U24",
+      "H3-U24_minus_H1-U72",
+      "H1-U72_minus_H1-U24"
+    ],
+    "primary_metric": "proper_joint_kernel_U_statistic_K4; larger_is_better",
+    "role": "fresh_TEST",
+    "secondary_contrast": "each_trained_condition_minus_its_initial_ancestor_at_same_forward_horizon",
+    "source_blocks": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        8,
+        9,
+        10,
+        11
+      ],
+      [
+        12,
+        13,
+        14,
+        15
+      ]
+    ],
+    "source_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "subsets": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "undefined_known_law_cells": "predeclared_structural_undefined_only; retain_None_and_denominator"
+  },
+  "failure_rule": "retain_complete_plan_attempted_prefix_and_failed_state; stop_failed_run; no_drop_resample_or_success_only_aggregate",
+  "inherited_source_manifest_sha256": "36303c54bf4b34043eabc877824888a3eaa782f99029343a67dddba1e9aa2cb9",
+  "initialization": "original_generator_only_import; heads_seed_0; actors_and_both_critics_frozen",
+  "models": [
+    {
+      "ancestor": "hepta-17-32",
+      "completed_updates": 0,
+      "condition": null,
+      "kind": "initial",
+      "model_id": "temporal-v2--hepta-17-32--initial",
+      "replicate": null
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "completed_updates": 0,
+      "condition": null,
+      "kind": "initial",
+      "model_id": "temporal-v2--ordinary-17-32--initial",
+      "replicate": null
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "completed_updates": 0,
+      "condition": null,
+      "kind": "initial",
+      "model_id": "temporal-v2--hepta-29-32--initial",
+      "replicate": null
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "completed_updates": 0,
+      "condition": null,
+      "kind": "initial",
+      "model_id": "temporal-v2--ordinary-29-32--initial",
+      "replicate": null
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "completed_updates": 72,
+      "condition": "H1-U72",
+      "kind": "trained",
+      "model_id": "temporal-v2--hepta-29-32--r2026120801--h1-u72",
+      "replicate": 2026120801
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "completed_updates": 72,
+      "condition": "H1-U72",
+      "kind": "trained",
+      "model_id": "temporal-v2--ordinary-17-32--r2026120801--h1-u72",
+      "replicate": 2026120801
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "completed_updates": 72,
+      "condition": "H1-U72",
+      "kind": "trained",
+      "model_id": "temporal-v2--hepta-17-32--r2026120801--h1-u72",
+      "replicate": 2026120801
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "completed_updates": 24,
+      "condition": "H3-U24",
+      "kind": "trained",
+      "model_id": "temporal-v2--ordinary-17-32--r2026120801--h3-u24",
+      "replicate": 2026120801
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "completed_updates": 24,
+      "condition": "H3-U24",
+      "kind": "trained",
+      "model_id": "temporal-v2--ordinary-29-32--r2026120801--h3-u24",
+      "replicate": 2026120801
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "completed_updates": 24,
+      "condition": "H3-U24",
+      "kind": "trained",
+      "model_id": "temporal-v2--hepta-29-32--r2026120801--h3-u24",
+      "replicate": 2026120801
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "completed_updates": 24,
+      "condition": "H3-U24",
+      "kind": "trained",
+      "model_id": "temporal-v2--ordinary-29-32--r2026120802--h3-u24",
+      "replicate": 2026120802
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "completed_updates": 24,
+      "condition": "H1-U24",
+      "kind": "trained",
+      "model_id": "temporal-v2--hepta-17-32--r2026120801--h1-u24",
+      "replicate": 2026120801
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "completed_updates": 24,
+      "condition": "H3-U24",
+      "kind": "trained",
+      "model_id": "temporal-v2--ordinary-17-32--r2026120802--h3-u24",
+      "replicate": 2026120802
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "completed_updates": 72,
+      "condition": "H1-U72",
+      "kind": "trained",
+      "model_id": "temporal-v2--ordinary-29-32--r2026120801--h1-u72",
+      "replicate": 2026120801
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "completed_updates": 72,
+      "condition": "H1-U72",
+      "kind": "trained",
+      "model_id": "temporal-v2--hepta-17-32--r2026120802--h1-u72",
+      "replicate": 2026120802
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "completed_updates": 24,
+      "condition": "H1-U24",
+      "kind": "trained",
+      "model_id": "temporal-v2--ordinary-17-32--r2026120801--h1-u24",
+      "replicate": 2026120801
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "completed_updates": 72,
+      "condition": "H1-U72",
+      "kind": "trained",
+      "model_id": "temporal-v2--ordinary-29-32--r2026120802--h1-u72",
+      "replicate": 2026120802
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "completed_updates": 24,
+      "condition": "H1-U24",
+      "kind": "trained",
+      "model_id": "temporal-v2--hepta-29-32--r2026120801--h1-u24",
+      "replicate": 2026120801
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "completed_updates": 24,
+      "condition": "H1-U24",
+      "kind": "trained",
+      "model_id": "temporal-v2--ordinary-29-32--r2026120802--h1-u24",
+      "replicate": 2026120802
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "completed_updates": 24,
+      "condition": "H3-U24",
+      "kind": "trained",
+      "model_id": "temporal-v2--hepta-17-32--r2026120801--h3-u24",
+      "replicate": 2026120801
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "completed_updates": 24,
+      "condition": "H1-U24",
+      "kind": "trained",
+      "model_id": "temporal-v2--ordinary-29-32--r2026120801--h1-u24",
+      "replicate": 2026120801
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "completed_updates": 24,
+      "condition": "H1-U24",
+      "kind": "trained",
+      "model_id": "temporal-v2--hepta-17-32--r2026120802--h1-u24",
+      "replicate": 2026120802
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "completed_updates": 24,
+      "condition": "H1-U24",
+      "kind": "trained",
+      "model_id": "temporal-v2--hepta-29-32--r2026120802--h1-u24",
+      "replicate": 2026120802
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "completed_updates": 24,
+      "condition": "H3-U24",
+      "kind": "trained",
+      "model_id": "temporal-v2--hepta-17-32--r2026120802--h3-u24",
+      "replicate": 2026120802
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "completed_updates": 72,
+      "condition": "H1-U72",
+      "kind": "trained",
+      "model_id": "temporal-v2--ordinary-17-32--r2026120802--h1-u72",
+      "replicate": 2026120802
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "completed_updates": 24,
+      "condition": "H3-U24",
+      "kind": "trained",
+      "model_id": "temporal-v2--hepta-29-32--r2026120802--h3-u24",
+      "replicate": 2026120802
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "completed_updates": 72,
+      "condition": "H1-U72",
+      "kind": "trained",
+      "model_id": "temporal-v2--hepta-29-32--r2026120802--h1-u72",
+      "replicate": 2026120802
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "completed_updates": 24,
+      "condition": "H1-U24",
+      "kind": "trained",
+      "model_id": "temporal-v2--ordinary-17-32--r2026120802--h1-u24",
+      "replicate": 2026120802
+    }
+  ],
+  "namespace": "hepta-temporal-kernel-fitting-20261208-456586-v2",
+  "numerical_kernel_sha256": "2c66c672ca9713374d89b55c4035adb8fc5a465038c7ea14cc427a02be99fbc6",
+  "numerical_profile": {
+    "declared_new_domain": "0 < hit_mass <= 2**-54 and rounded_survival == 1; log_survival = log1p(-exp(log_hit)); no clamp or resample",
+    "default_dtype": "float32",
+    "deterministic_algorithms": true,
+    "device": "cpu",
+    "gradient_enabled_core_profile": "hepta.output-portfolio.sampled-interval-end-core.log-complement.v4",
+    "interval_kernel_profile": "hepta.sampled-interval-end-reset.implicit-gradient.log-complement.research.v4",
+    "model_precision": "float64",
+    "no_grad_forward_only_sampler_retained_byteexact": true,
+    "ordinary_domain_output_and_gradient_bytes_preserved": true,
+    "other_old_transport_and_probability_guards_retained": true,
+    "same_exact_qualified_source_and_runtime_for_all_endpoints": true,
+    "torch_interop_threads": 1,
+    "torch_threads": 1
+  },
+  "objective": {
+    "arm": "kernel_cv_k4",
+    "fixed_emission_sigma": 0.035,
+    "gradient_of_discretized_PRNG_or_exact_natural_semantics_claimed": false,
+    "kernel_bandwidths": [
+      0.1,
+      0.3,
+      1.0
+    ],
+    "meaning": "maximize_proper_canonical_joint_kernel_U_score; exact_text_RB; complete_pathwise_global_H_and_raw_emission_terms",
+    "no_straight_through_or_global_H_omission": true,
+    "numeric_surrogate_not_reported_as_canonical_objective": true,
+    "particles": 4
+  },
+  "observable_profile": "hepta.four-modal-observable.lossless-apng.v3",
+  "old_results_are_external_pairs_not_new_endpoint_members": true,
+  "old_scientific_sources_and_protocols_modified": false,
+  "optimizer": {
+    "actual_None_gradients_preserved_and_Adam_skips_unused_parameters": true,
+    "all_masks_at_same_parameters": true,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "clipping_bias_explicit": true,
+    "eps": 1e-08,
+    "exact_zero_tensor_gradients_remain_tensor_gradients": true,
+    "generator_global_l2_clip": 5.0,
+    "lr": 0.001,
+    "name": "Adam",
+    "one_step_after_mean_over_all_15_masks": true,
+    "weight_decay": 0.0
+  },
+  "pairing": {
+    "H1_U24_vs_H1_U72_first_24_updates": "exact_public_cases_owned_noise_optimizer_and_initialization",
+    "H1_U72_later_passes": "same_24_sources_new_owned_noise_by_update_index",
+    "H3_U24_vs_H1_U72": "equal_core_transition_count_only; optimizer_decoder_and_CPU_work_differ",
+    "no_iid_guarantee_from_hash_seeds": true
+  },
+  "qualification": {
+    "all_six_shards_same_exact_source_and_runtime_required": true,
+    "component_tests": 52,
+    "each_ancestor": "H1_and_H3_one_complete_15_mask_K4_update; checkpoints_0_1_strict_restore; each_horizon_15mask_K4_actual_evaluation",
+    "evaluation_core_transitions": 960,
+    "evaluation_media_files": 1920,
+    "evaluation_particle_paths": 480,
+    "evaluation_tasks": 120,
+    "kernel_API_attempts": 89,
+    "kernel_autograd_calls": 114,
+    "kernel_gradient_tensor_arrays": 684,
+    "kernel_protocol_file_sha256": "bbbd2a25db5da3453af4964561ee17de1aa738d7f0c75f0ebb180e85a6d711cd",
+    "kernel_protocol_sha256": "a451bf5bb9d6342dca6858f26f12160e9a588dd0fbeb254c0f04fdb1dc70e2c6",
+    "logical_shards": "one_numerical_kernel_shard_plus_one_component_test_shard_plus_four_original_ancestor_shards",
+    "old_qualification_not_inherited": true,
+    "training_core_transitions": 960,
+    "training_particle_paths": 480,
+    "training_tasks": 120
+  },
+  "retention": {
+    "cost": "actual_task_latent_core_step_update_media_counts_and_CPU_wall_time; no_equal_compute_claim",
+    "evaluation": "every_four_file_bundle_target_particle_arrays_core_transitions_and_per_case_receipt",
+    "parameters": "per_update_temporal_raw_gradient_norms_and_actual_raw_softplus_parameter_deltas; no_causal_claim",
+    "training": "every_case_target_canonical_particle_arrays_receipts; per_update_raw_core_gradients_None_preserved; full_checkpoints"
+  },
+  "runs": [
+    {
+      "ancestor": "hepta-29-32",
+      "condition": "H1-U72",
+      "horizon": 1,
+      "replicate": 2026120801,
+      "run_id": "temporal-v2--hepta-29-32--r2026120801--h1-u72",
+      "updates": 72
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "condition": "H1-U72",
+      "horizon": 1,
+      "replicate": 2026120801,
+      "run_id": "temporal-v2--ordinary-17-32--r2026120801--h1-u72",
+      "updates": 72
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "condition": "H1-U72",
+      "horizon": 1,
+      "replicate": 2026120801,
+      "run_id": "temporal-v2--hepta-17-32--r2026120801--h1-u72",
+      "updates": 72
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "condition": "H3-U24",
+      "horizon": 3,
+      "replicate": 2026120801,
+      "run_id": "temporal-v2--ordinary-17-32--r2026120801--h3-u24",
+      "updates": 24
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "condition": "H3-U24",
+      "horizon": 3,
+      "replicate": 2026120801,
+      "run_id": "temporal-v2--ordinary-29-32--r2026120801--h3-u24",
+      "updates": 24
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "condition": "H3-U24",
+      "horizon": 3,
+      "replicate": 2026120801,
+      "run_id": "temporal-v2--hepta-29-32--r2026120801--h3-u24",
+      "updates": 24
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "condition": "H3-U24",
+      "horizon": 3,
+      "replicate": 2026120802,
+      "run_id": "temporal-v2--ordinary-29-32--r2026120802--h3-u24",
+      "updates": 24
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "condition": "H1-U24",
+      "horizon": 1,
+      "replicate": 2026120801,
+      "run_id": "temporal-v2--hepta-17-32--r2026120801--h1-u24",
+      "updates": 24
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "condition": "H3-U24",
+      "horizon": 3,
+      "replicate": 2026120802,
+      "run_id": "temporal-v2--ordinary-17-32--r2026120802--h3-u24",
+      "updates": 24
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "condition": "H1-U72",
+      "horizon": 1,
+      "replicate": 2026120801,
+      "run_id": "temporal-v2--ordinary-29-32--r2026120801--h1-u72",
+      "updates": 72
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "condition": "H1-U72",
+      "horizon": 1,
+      "replicate": 2026120802,
+      "run_id": "temporal-v2--hepta-17-32--r2026120802--h1-u72",
+      "updates": 72
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "condition": "H1-U24",
+      "horizon": 1,
+      "replicate": 2026120801,
+      "run_id": "temporal-v2--ordinary-17-32--r2026120801--h1-u24",
+      "updates": 24
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "condition": "H1-U72",
+      "horizon": 1,
+      "replicate": 2026120802,
+      "run_id": "temporal-v2--ordinary-29-32--r2026120802--h1-u72",
+      "updates": 72
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "condition": "H1-U24",
+      "horizon": 1,
+      "replicate": 2026120801,
+      "run_id": "temporal-v2--hepta-29-32--r2026120801--h1-u24",
+      "updates": 24
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "condition": "H1-U24",
+      "horizon": 1,
+      "replicate": 2026120802,
+      "run_id": "temporal-v2--ordinary-29-32--r2026120802--h1-u24",
+      "updates": 24
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "condition": "H3-U24",
+      "horizon": 3,
+      "replicate": 2026120801,
+      "run_id": "temporal-v2--hepta-17-32--r2026120801--h3-u24",
+      "updates": 24
+    },
+    {
+      "ancestor": "ordinary-29-32",
+      "condition": "H1-U24",
+      "horizon": 1,
+      "replicate": 2026120801,
+      "run_id": "temporal-v2--ordinary-29-32--r2026120801--h1-u24",
+      "updates": 24
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "condition": "H1-U24",
+      "horizon": 1,
+      "replicate": 2026120802,
+      "run_id": "temporal-v2--hepta-17-32--r2026120802--h1-u24",
+      "updates": 24
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "condition": "H1-U24",
+      "horizon": 1,
+      "replicate": 2026120802,
+      "run_id": "temporal-v2--hepta-29-32--r2026120802--h1-u24",
+      "updates": 24
+    },
+    {
+      "ancestor": "hepta-17-32",
+      "condition": "H3-U24",
+      "horizon": 3,
+      "replicate": 2026120802,
+      "run_id": "temporal-v2--hepta-17-32--r2026120802--h3-u24",
+      "updates": 24
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "condition": "H1-U72",
+      "horizon": 1,
+      "replicate": 2026120802,
+      "run_id": "temporal-v2--ordinary-17-32--r2026120802--h1-u72",
+      "updates": 72
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "condition": "H3-U24",
+      "horizon": 3,
+      "replicate": 2026120802,
+      "run_id": "temporal-v2--hepta-29-32--r2026120802--h3-u24",
+      "updates": 24
+    },
+    {
+      "ancestor": "hepta-29-32",
+      "condition": "H1-U72",
+      "horizon": 1,
+      "replicate": 2026120802,
+      "run_id": "temporal-v2--hepta-29-32--r2026120802--h1-u72",
+      "updates": 72
+    },
+    {
+      "ancestor": "ordinary-17-32",
+      "condition": "H1-U24",
+      "horizon": 1,
+      "replicate": 2026120802,
+      "run_id": "temporal-v2--ordinary-17-32--r2026120802--h1-u24",
+      "updates": 24
+    }
+  ],
+  "same_v1_data_and_owned_noise_except_explicit_new_study_case_identity": true,
+  "schedule": {
+    "actions": "shared_only",
+    "core_step_dt": 0.5,
+    "first_transition_RNG_pairing_does_not_imply_equal_later_states_after_training": true,
+    "horizons": [
+      1,
+      3
+    ],
+    "same_dt_not_same_total_process_time": true,
+    "total_forward_time_H1": 0.5,
+    "total_forward_time_H3": 1.5
+  },
+  "schema": "hepta.temporal-proper-kernel-study.v2",
+  "scope": {
+    "delivery_NDU_training": false,
+    "global_neural_optimum_or_full_FBSDE_solution": false,
+    "natural_language_or_open_domain_semantics": false,
+    "purpose": "learnability_and_conditional_joint_law_fit_of_H1_vs_H3_registered_discrete_Hepta_core"
+  },
+  "status": "complete_numerical_repair_replication_of_v1; exploratory_design_after_old_DEV; original_unobserved_TEST_retained",
+  "stream_schema": "hepta.temporal-proper-kernel-study.v1",
+  "subsets": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "training_case_pins": {
+    "temporal-v2--hepta-17-32--r2026120801--h1-u24": "4c2ec2eb96551fb7b1d67ab5eeb192ab23828b1fb13d8f9795d398fca2666399",
+    "temporal-v2--hepta-17-32--r2026120801--h1-u72": "d94246d0232cfd804eb77ef39f02c27edcc6106a8cac64df90b9825572fdf570",
+    "temporal-v2--hepta-17-32--r2026120801--h3-u24": "6a6e63efae773bc850e1246987f826238225594c99a617f7ba8ed393c003cea8",
+    "temporal-v2--hepta-17-32--r2026120802--h1-u24": "4ab90fb0a64a467121fb5b3d131a07828257f0124ef8085940333db9a4e1cf21",
+    "temporal-v2--hepta-17-32--r2026120802--h1-u72": "55389206b54ac0e24bd91dfafc11f485c067fe72e57a6e2d5ed82136949d6e12",
+    "temporal-v2--hepta-17-32--r2026120802--h3-u24": "70db69b21c9779d60c58d2184ac34890b4f01ca19ffa8bc3507a8d9d5aba006d",
+    "temporal-v2--hepta-29-32--r2026120801--h1-u24": "4c2ec2eb96551fb7b1d67ab5eeb192ab23828b1fb13d8f9795d398fca2666399",
+    "temporal-v2--hepta-29-32--r2026120801--h1-u72": "d94246d0232cfd804eb77ef39f02c27edcc6106a8cac64df90b9825572fdf570",
+    "temporal-v2--hepta-29-32--r2026120801--h3-u24": "6a6e63efae773bc850e1246987f826238225594c99a617f7ba8ed393c003cea8",
+    "temporal-v2--hepta-29-32--r2026120802--h1-u24": "4ab90fb0a64a467121fb5b3d131a07828257f0124ef8085940333db9a4e1cf21",
+    "temporal-v2--hepta-29-32--r2026120802--h1-u72": "55389206b54ac0e24bd91dfafc11f485c067fe72e57a6e2d5ed82136949d6e12",
+    "temporal-v2--hepta-29-32--r2026120802--h3-u24": "70db69b21c9779d60c58d2184ac34890b4f01ca19ffa8bc3507a8d9d5aba006d",
+    "temporal-v2--ordinary-17-32--r2026120801--h1-u24": "4c2ec2eb96551fb7b1d67ab5eeb192ab23828b1fb13d8f9795d398fca2666399",
+    "temporal-v2--ordinary-17-32--r2026120801--h1-u72": "d94246d0232cfd804eb77ef39f02c27edcc6106a8cac64df90b9825572fdf570",
+    "temporal-v2--ordinary-17-32--r2026120801--h3-u24": "6a6e63efae773bc850e1246987f826238225594c99a617f7ba8ed393c003cea8",
+    "temporal-v2--ordinary-17-32--r2026120802--h1-u24": "4ab90fb0a64a467121fb5b3d131a07828257f0124ef8085940333db9a4e1cf21",
+    "temporal-v2--ordinary-17-32--r2026120802--h1-u72": "55389206b54ac0e24bd91dfafc11f485c067fe72e57a6e2d5ed82136949d6e12",
+    "temporal-v2--ordinary-17-32--r2026120802--h3-u24": "70db69b21c9779d60c58d2184ac34890b4f01ca19ffa8bc3507a8d9d5aba006d",
+    "temporal-v2--ordinary-29-32--r2026120801--h1-u24": "4c2ec2eb96551fb7b1d67ab5eeb192ab23828b1fb13d8f9795d398fca2666399",
+    "temporal-v2--ordinary-29-32--r2026120801--h1-u72": "d94246d0232cfd804eb77ef39f02c27edcc6106a8cac64df90b9825572fdf570",
+    "temporal-v2--ordinary-29-32--r2026120801--h3-u24": "6a6e63efae773bc850e1246987f826238225594c99a617f7ba8ed393c003cea8",
+    "temporal-v2--ordinary-29-32--r2026120802--h1-u24": "4ab90fb0a64a467121fb5b3d131a07828257f0124ef8085940333db9a4e1cf21",
+    "temporal-v2--ordinary-29-32--r2026120802--h1-u72": "55389206b54ac0e24bd91dfafc11f485c067fe72e57a6e2d5ed82136949d6e12",
+    "temporal-v2--ordinary-29-32--r2026120802--h3-u24": "70db69b21c9779d60c58d2184ac34890b4f01ca19ffa8bc3507a8d9d5aba006d"
+  },
+  "training_order": {
+    "2026120801": [
+      3,
+      13,
+      17,
+      23,
+      0,
+      16,
+      5,
+      4,
+      11,
+      9,
+      18,
+      2,
+      10,
+      20,
+      19,
+      7,
+      1,
+      15,
+      22,
+      14,
+      12,
+      21,
+      6,
+      8
+    ],
+    "2026120802": [
+      9,
+      8,
+      1,
+      2,
+      10,
+      3,
+      14,
+      15,
+      19,
+      5,
+      21,
+      23,
+      18,
+      17,
+      0,
+      16,
+      6,
+      20,
+      4,
+      7,
+      12,
+      22,
+      13,
+      11
+    ]
+  },
+  "training_replicates": [
+    2026120801,
+    2026120802
+  ],
+  "unique_TRAIN_sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ]
+}
