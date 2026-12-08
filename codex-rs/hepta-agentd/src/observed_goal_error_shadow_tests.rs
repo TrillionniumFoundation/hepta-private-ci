@@ -254,6 +254,11 @@ async fn original_owner_shadow_requires_exact_lineage_selector_activation_and_cu
             }
             _ => unreachable!(),
         }
+        // Activation revocation closes future numerical use, not historical
+        // data. Current Memory or inherited dataset withdrawal still closes it.
+        let historical = shadow.require_recorded_source_current(
+            &identity, digest("registered-new-task")).await;
+        assert_eq!(historical.is_ok(), refusal == "activation");
         assert!(
             shadow
                 .preflight(&identity, digest("registered-new-task"))
