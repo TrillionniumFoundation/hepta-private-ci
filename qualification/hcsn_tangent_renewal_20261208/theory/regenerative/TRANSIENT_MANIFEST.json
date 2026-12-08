@@ -1,0 +1,82 @@
+{
+  "scope": "Complete regenerative deliverable: stationary bistability and actual moving-boundary/reset/delay local linear response, with independent review. No nonlinear global stability or arbitrary-network theorem.",
+  "files": {
+    "INDEPENDENT_REVIEW.md": {
+      "sha256": "3ff584405ec85bf9d53ec869e3998785b391cb385adc715a4fd971768c1d6225",
+      "bytes": 20768
+    },
+    "README.md": {
+      "sha256": "d2bd1e499502b3aa8fd345d956e91cc7f4931fa7e703db851e21f16952b51a11",
+      "bytes": 8655
+    },
+    "RESULTS.json": {
+      "sha256": "e0d87950c9043734c8bfd2f2ae22c762e341a9b56ab5e08afeea8f035fa01d59",
+      "bytes": 9607
+    },
+    "STATIONARY_ARITHMETIC_GUARD.json": {
+      "sha256": "053ba42d494683e26e9e56a67ab9c1675ec76664039b59091eb31e6c2206e614",
+      "bytes": 1161
+    },
+    "STATIONARY_GUARD_RECHECK.json": {
+      "sha256": "a9dc098766dfe0b9a958a9edac725304bf5f07c4f1ce28f77f5bde5dfefb1f25",
+      "bytes": 9607
+    },
+    "STATIONARY_MANIFEST.json": {
+      "sha256": "e8e3009d779888bf9db60922a8b2f02a814a8d5baa7a79f2892a3514632ce10c",
+      "bytes": 1333
+    },
+    "TRANSIENT_RESULTS.json": {
+      "sha256": "eb9552ca41be3a2e878509903bdcdadc2e9d0d1ba22db1a2e893143026915d20",
+      "bytes": 95546
+    },
+    "TRANSIENT_RESULTS.md": {
+      "sha256": "25bc6423844a89e32fcc88ab1755c2ff8f7a0fc8d2f9607949f6436e514efe7b",
+      "bytes": 8175
+    },
+    "TRANSIENT_THEORY.md": {
+      "sha256": "a25b105c9c06c178dfa41d9afbfe98988f003ef0ab8a85127dd8d8a2b0fddd9f",
+      "bytes": 10819
+    },
+    "stationary_boundary_feedback.py": {
+      "sha256": "6793dd5f9b7572b833342491808f01f6737908f2fb36db39cbc60586588102fd",
+      "bytes": 6072
+    },
+    "transient_response.py": {
+      "sha256": "10ecc0e95e0f8dcb6811b9f4cdc25d62b9518d49822daf3204ce90625ce26b55",
+      "bytes": 6839
+    },
+    "verify_regenerative.py": {
+      "sha256": "6b23d997e5d5adb966db76c3a3d2d3a1113fe4382dc4a5e69a8fb7a3b949c816",
+      "bytes": 6335
+    },
+    "verify_transient.py": {
+      "sha256": "8c05abf520cce8faac107e993fe84f4a10466a225504cbc0c1a7d20e064f3d16",
+      "bytes": 11796
+    }
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "mpmath": "1.3.0"
+  },
+  "verification": {
+    "all_python_ast_valid": true,
+    "no_future_imports": true,
+    "all_json_valid": true,
+    "stationary_manifest_verified": true,
+    "transient_embedded_source_hashes_verified": true,
+    "independent_review_sha256": "3ff584405ec85bf9d53ec869e3998785b391cb385adc715a4fd971768c1d6225",
+    "tau50_whole_frequency_bounds_exact_conservative": {
+      "boundary_minus_one": "878371/1000000",
+      "boundary_one_half": "937242/1000000"
+    },
+    "independent_bvp_max_absolute_error": 1.0158540675320182e-14
+  },
+  "record_history": "Initial RESULTS.json retained unchanged. Zero-drift arithmetic guard revision is documented in STATIONARY_MANIFEST.json and STATIONARY_ARITHMETIC_GUARD.json.",
+  "reproduction": [
+    "PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 python verify_regenerative.py --output /tmp/hcsn_stationary_recheck.json",
+    "PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 python verify_transient.py --output /tmp/hcsn_transient_recheck.json",
+    "Independent review appendices contain standalone Rouche and 80-digit interval verification code."
+  ]
+}

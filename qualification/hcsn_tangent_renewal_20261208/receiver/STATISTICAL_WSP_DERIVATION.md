@@ -6,6 +6,16 @@ paired experiment. Its claims below follow from the actual receiver computation
 `drive = keys @ W`; they are algebraic deductions, not empirical results or
 claims of a newly discovered transport algorithm.
 
+The related algorithmic precedents are the authors' original
+[CORAL paper, AAAI 2016](https://arxiv.org/abs/1511.05547), which aligns
+second-order domain statistics without target labels, and the
+[POT project's documented Gaussian linear transport](https://pythonot.github.io/gen_modules/ot.da.html),
+which gives the same positive transport formula with an optional bias.
+The current experiment uses uncentered moments and no bias to respect the
+actual receiver's parameterization; it is not a reproduction of either
+reference. Its empirical contribution, if any, is the auditable compilation
+and retention-constrained application to the existing Hepta hidden weights.
+
 ## 1. What can be compiled without adding a bias
 
 Let each key be a row vector k in R^d and W have shape d×m. The frozen receiver

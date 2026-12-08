@@ -33,8 +33,16 @@ def main():
         raise ValueError('prediction artifact identity differs')
     if sha(a.results/'SEAL.json')!=report['seal_sha256']:
         raise ValueError('fit seal identity differs')
+    projection_path=a.results/'PUBLIC_PROJECTION.json'
+    projection=json.loads(projection_path.read_text())['files'] if projection_path.exists() else {}
+    omitted_original_byte_checks=[]
     for relative,identity in seal['files'].items():
-        if sha(a.results/relative)!=identity:raise ValueError('sealed fit artifact differs: '+relative)
+        observed=sha(a.results/relative)
+        if observed==identity:continue
+        public=projection.get(relative)
+        if relative!='RUN_MANIFEST.json' or public is None or public['original_sha256']!=identity or public['public_sha256']!=observed:
+            raise ValueError('sealed fit artifact differs: '+relative)
+        omitted_original_byte_checks.append(relative)
     with np.load(a.results/'REPLAY_PREDICTIONS.npz',allow_pickle=False) as z:
         data={key:z[key] for key in z.files}
     seeds=manifest['seeds'];methods=['keep']+list(report['methods'])
@@ -84,6 +92,8 @@ def main():
     result={'verified':True,'source_report_sha256':sha(a.results/'REPLAY_RESULT.json'),
         'prediction_sha256':report['prediction_sha256'],'source_seal_sha256':report['seal_sha256'],
         'verification_script_sha256':sha(Path(__file__)),'numeric_checks':len(checks),
+        'public_projection_original_byte_checks_omitted':omitted_original_byte_checks,
+        'public_projection_scope':'The original operational manifest is unavailable in the public projection; its path-redacted public digest is checked separately. All scientific candidates and numeric outputs retain original identities.',
         'maximum_absolute_error':max(c['maximum_absolute_error'] for c in checks),
         'parents':seeds,'speaker_counts':speaker_counts,'per_parent_gates':per_parent,
         'bootstrap_scope':'5,000 paired speaker-cluster draws, seed 81208; averages the fixed three parents, does not resample parents or represent between-training-seed uncertainty.',

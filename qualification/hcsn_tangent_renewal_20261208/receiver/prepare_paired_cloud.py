@@ -1,4 +1,5 @@
 """Prepare the frozen actual-data package. This script does not fit a model."""
+import argparse
 import hashlib
 import json
 import lzma
@@ -8,17 +9,23 @@ import tarfile
 
 
 def main():
-    workspace=Path('/workspace/scratch/458998bcb854')
-    here=Path(__file__).resolve().parent;dest=here/'paired_cloud'
-    dest.mkdir(exist_ok=True)
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--source',type=Path,required=True)
+    parser.add_argument('--models',type=Path,required=True)
+    parser.add_argument('--data',type=Path,required=True)
+    parser.add_argument('--law',type=Path,required=True)
+    parser.add_argument('--out',type=Path,required=True)
+    args=parser.parse_args()
+    here=Path(__file__).resolve().parent;dest=args.out
+    dest.mkdir(parents=True,exist_ok=False)
     files={}
-    source=workspace/'audio-source/qualification/hcsn_independent_audiomnist_20261127'
+    source=args.source
     for name in ('receiver.py','fit.py'):files['source/'+name]=source/name
-    for seed in (271,577,911):files[f'parents/parent_{seed}.npz']=workspace/f'audio-evidence/models/parent_{seed}.npz'
+    for seed in (271,577,911):files[f'parents/parent_{seed}.npz']=args.models/f'parent_{seed}.npz'
     for split in ('old_cal','old_dev','new_cal','new_dev','old_test','new_test'):
-        files[f'data/{split}.npz']=workspace/f'audio-fit-data/{split}.npz'
-    files['data/RESTORE.json']=workspace/'audio-fit-data/RESTORE.json'
-    files['law.npz']=workspace/'catalog-evidence/paired_catalog/data/law.npz'
+        files[f'data/{split}.npz']=args.data/f'{split}.npz'
+    files['data/RESTORE.json']=args.data/'RESTORE.json'
+    files['law.npz']=args.law
     for name in ('receiver_jvp.py','fit_receiver_jvp.py','run_receiver_comparison.py','MATCHED_RECEIVER_PROTOCOL.md','run_paired_cloud.py'):
         files[name]=here/name
     for rel,src in files.items():
@@ -39,7 +46,7 @@ def main():
               'law_transport':'Original law.npz bytes losslessly encoded as 16 byte planes, delta1, XZ; exact inverse and original SHA256 verified before use.',
               'files':{rel:hashlib.sha256((dest/rel).read_bytes()).hexdigest() for rel in sorted(files)}}
     (dest/'PACKAGE_MANIFEST.json').write_text(json.dumps(manifest,indent=2)+'\n')
-    archive=here/'paired_cloud.tar.xz'
+    archive=dest.with_suffix('.tar.xz')
     with tarfile.open(archive,'w:xz',preset=9) as tar:
         for path in sorted(dest.rglob('*')):
             if path.is_file() and path.name!='law.npz':tar.add(path,arcname=str(path.relative_to(dest)))

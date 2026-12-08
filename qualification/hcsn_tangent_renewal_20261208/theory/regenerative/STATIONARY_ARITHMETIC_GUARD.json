@@ -1,0 +1,32 @@
+{
+  "scope": "Arithmetic guard patch only; original scientific numbers unchanged exactly.",
+  "checks": [
+    {
+      "case": "zero_drift_mean_overflow",
+      "rejected": true,
+      "exception": "ArithmeticError",
+      "reason": "Mean first-passage time exceeds the admitted arithmetic domain."
+    },
+    {
+      "case": "zero_drift_derivative_overflow",
+      "rejected": true,
+      "exception": "ArithmeticError",
+      "reason": "Boundary derivatives exceed the arithmetic domain."
+    }
+  ],
+  "all_stationary_scientific_results_equal_to_initial_record": true,
+  "prior_source_sha256": {
+    "verify_regenerative.py": "6b23d997e5d5adb966db76c3a3d2d3a1113fe4382dc4a5e69a8fb7a3b949c816",
+    "stationary_boundary_feedback.py": "5010de364ec13e09819a70479ebdf72fcc2d29c71a779b3d1bc30115f824674b"
+  },
+  "current_source_sha256": {
+    "verify_regenerative.py": "6b23d997e5d5adb966db76c3a3d2d3a1113fe4382dc4a5e69a8fb7a3b949c816",
+    "stationary_boundary_feedback.py": "6793dd5f9b7572b833342491808f01f6737908f2fb36db39cbc60586588102fd"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "mpmath": "1.3.0"
+  }
+}
