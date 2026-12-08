@@ -141,6 +141,11 @@ async fn tamper_stored_id(
         .execute(&mut *transaction)
         .await
         .expect("restore original exact guard");
+    let restored: String = sqlx::query_scalar(read)
+        .fetch_one(&mut *transaction)
+        .await
+        .expect("read restored guard");
+    assert_eq!(restored, actual);
     transaction
         .commit()
         .await
