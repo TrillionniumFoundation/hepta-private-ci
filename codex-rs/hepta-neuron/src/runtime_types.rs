@@ -404,6 +404,9 @@ pub enum NeuronRuntimeError {
     BootstrapWitnessPresent,
     RecoveryWitnessMismatch,
     PendingReconciliation,
+    NoPendingReconciliation,
+    PreparedOwnerMismatch,
+    PreparedInputMismatch,
     /// A caller-supplied model callback is not a product inference-control adapter.
     MissingFinalUseAuthorization,
     Binding(crate::NeuronRuntimeBindingErrorV2),
