@@ -36,6 +36,9 @@ const STATUSES = new Set([
   "unknown",
 ]);
 const FORBIDDEN_FIELDS = new Set([
+  "__proto__",
+  "constructor",
+  "prototype",
   "requestAddr",
   "request_addr",
   "responseAddr",

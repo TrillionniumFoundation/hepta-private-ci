@@ -113,8 +113,11 @@ test("bridge forwards a value-only proposal and returns admission receipt", () =
   assert.equal("sequence" in receipt, false);
 });
 
-test("bridge rejects pointer, socket, and final-use fields", () => {
+test("bridge rejects prototype, pointer, socket, and final-use fields", () => {
   for (const key of [
+    "__proto__",
+    "constructor",
+    "prototype",
     "requestAddr",
     "request_addr",
     "controlFd",
