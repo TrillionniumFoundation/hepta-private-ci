@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.cell-audit.python-composition-gate.v1",
+  "candidate_commit": "eff311c053e49480a69bd58cbfbc5a3299b5d599",
+  "scripts_tree": "a1bb962c15cae305b5e992d44c9e55e6be657d1f",
+  "workflow_before_git_blob": "e4801c069bcc89413eecfe641e3b1d319c99a6fe",
+  "problem": "The old minimum of 9 is below the 10 current ModelTests; all Cell owner and semantic integration tests could disappear while passing this count guard.",
+  "change": "Change only Cell command minimum_tests from 9 to 21; retain two exact unittest modules.",
+  "planned_gates": [
+    {
+      "name": "complete_same_source",
+      "minimum_tests": 21,
+      "modules": [
+        "hepta_pred1.test_models",
+        "hepta_cells.test_dependency_integration"
+      ],
+      "expected_observed_passed": 21,
+      "expected_wrapper_exit": 0
+    },
+    {
+      "name": "reject_missing_integration_module",
+      "minimum_tests": 21,
+      "modules": [
+        "hepta_pred1.test_models"
+      ],
+      "expected_observed_passed": 10,
+      "expected_command_exit": 0,
+      "expected_wrapper_exit": 1
+    }
+  ],
+  "old_guard_claim": "Static inference only: 10 passing exceeds prior minimum 9. Do not claim this negative command was executed under the old guard.",
+  "source_identity_scope": "Unmodified original hepta_ci_exec.py in a clean isolated Git fixture carrying exact 260 scripts and proposed workflow. Fixture Git identity is not the real repository commit; exact scripts tree and published input commit reported separately.",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "openblas_threads": 1,
+    "omp_threads": 1
+  },
+  "counters": {
+    "external_model_calls": 0,
+    "independent_scientific_task_N": 0,
+    "internal_toy_training": "not instrumented; not asserted zero"
+  },
+  "automatic_retry": false,
+  "timeout_seconds_per_command": 120,
+  "output_files_outside_fixture": true
+}

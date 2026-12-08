@@ -1,0 +1,513 @@
+{
+  "schema": "hepta.cell-audit.integration-result.v1",
+  "source_commit_before_ci_count_change": "eff311c053e49480a69bd58cbfbc5a3299b5d599",
+  "source_tree": "4d93d87308ad1c0c6865b660c4f3b10cfc5333a2",
+  "source_subtrees": {
+    "codex-rs": "0fb60596bd4294c262b9c0ab18bebbb6725c2684",
+    "scripts": "a1bb962c15cae305b5e992d44c9e55e6be657d1f"
+  },
+  "conclusion": "All 581 originally executed unique library test names have a retained passing observation under original four-package selection across v1/v4/v5. There is no single all-green parallel full-suite run. The v4 Replay deadline failure remains a documented load-sensitive reliability limitation; causal attribution to host load is not established by a later passing diagnostic.",
+  "native_runs": [
+    {
+      "name": "native-v1",
+      "counts_from_original_nextest_output": {
+        "passed": 573,
+        "failed": 8,
+        "skipped": 1,
+        "run": 581
+      },
+      "interpretation": "All eight errors are Unix-domain socket SUN_LEN path length failures.",
+      "result": {
+        "status": "COMMAND_FINISHED",
+        "exit_code": 100,
+        "timed_out": false,
+        "wall_seconds": 496.3344527519657,
+        "start_utc": "2026-12-08T19:53:55.811439+00:00",
+        "end_utc": "2026-12-08T20:02:12.145893+00:00",
+        "child_user_cpu_seconds": 734.383294,
+        "child_system_cpu_seconds": 88.923374,
+        "child_rusage_maxrss_kib": 2887256,
+        "rusage_scope": "waited subprocess descendant usage; maxrss is rusage maximum, not sum or aggregate concurrent peak",
+        "logs": {
+          "stdout.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr.log": {
+            "bytes": 192121,
+            "sha256": "af5308f9d4552d42f2a2d26719d6d9b2068e1c1e49aaf050133004ee7dd37a34"
+          }
+        },
+        "test_count": "parse original nextest output, not inferred",
+        "model_training_counters": "internal unit-test training unmetered",
+        "automatic_retry": false
+      },
+      "command": [
+        "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "-p",
+        "codex-hepta-intelligence-eval",
+        "-p",
+        "codex-hepta-intelligence",
+        "-p",
+        "codex-hepta-shadow-qualification",
+        "--lib",
+        "--test-threads",
+        "2",
+        "--retries",
+        "0"
+      ]
+    },
+    {
+      "name": "native-v3-short-tmp",
+      "counts_from_original_nextest_output": {
+        "passed": 8,
+        "failed": 0,
+        "skipped": 313,
+        "run": 8
+      },
+      "interpretation": "Short TMPDIR; only Agentd package selected. Different Cargo package set; not used alone to close original feature-unification scope.",
+      "result": {
+        "status": "COMMAND_FINISHED",
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_seconds": 43.53995658195345,
+        "start_utc": "2026-12-08T20:08:32.277263+00:00",
+        "end_utc": "2026-12-08T20:09:15.817223+00:00",
+        "child_user_cpu_seconds": 42.702126,
+        "child_system_cpu_seconds": 3.991331,
+        "child_rusage_maxrss_kib": 2791404,
+        "rusage_scope": "waited subprocess descendant usage; maxrss is rusage maximum, not sum or aggregate concurrent peak",
+        "logs": {
+          "stdout.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr.log": {
+            "bytes": 47355,
+            "sha256": "ef1004ca95f5a9fa917ddf9df317f186adbf0e4dc9c086d196d3cc8a31126f8d"
+          }
+        },
+        "test_count": "parse original nextest output, not inferred",
+        "model_training_counters": "internal unit-test training unmetered",
+        "automatic_retry": false
+      },
+      "command": [
+        "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib",
+        "-E",
+        "test(=authbus_dispatch::tests::objective_input_tests::objective_input_capture_bounds_before_clone_and_preserves_durable_replay) | test(=authbus_dispatch::tests::objective_input_tests::objective_input_capture_crosses_real_signed_control_and_refuses_forged_inputs) | test(=authbus_dispatch::tests::objective_input_tests::predecision::cell_learning::cell_learning_observation_retains_actual_input_and_refuses_rebinding_without_eviction) | test(=authbus_dispatch::tests::objective_input_tests::predecision::original_authbus_capture_has_exact_durable_input_and_cold_readback) | test(=authbus_dispatch::tests::objective_input_tests::predecision::original_predecision_refuses_capacity_and_reconciles_lost_ack_without_new_input) | test(=authbus_dispatch::tests::objective_input_tests::replay::objective_input_replay_keeps_real_provenance_and_current_explicit_permission) | test(=authbus_dispatch::tests::objective_input_tests::replay::objective_input_replay_refuses_large_real_objective_without_affecting_run) | test(=cognitive_ranker::tests::running_socket_uses_launch_bound_model_and_isolates_ranker_revocation)",
+        "--test-threads",
+        "2",
+        "--retries",
+        "0"
+      ]
+    },
+    {
+      "name": "native-v4-original-packages",
+      "counts_from_original_nextest_output": {
+        "passed": 7,
+        "failed": 1,
+        "skipped": 574,
+        "run": 8
+      },
+      "interpretation": "Original four packages and short TMPDIR. Existing cell-learning pipeline reached unchanged 10-second cooperative Replay consumer deadline.",
+      "result": {
+        "status": "COMMAND_FINISHED",
+        "exit_code": 100,
+        "timed_out": false,
+        "wall_seconds": 165.2615986869787,
+        "start_utc": "2026-12-08T20:18:44.103496+00:00",
+        "end_utc": "2026-12-08T20:21:29.365094+00:00",
+        "child_user_cpu_seconds": 42.683276,
+        "child_system_cpu_seconds": 4.1330480000000005,
+        "child_rusage_maxrss_kib": 2777136,
+        "rusage_scope": "waited subprocess descendant usage; maxrss is rusage maximum, not sum or aggregate concurrent peak",
+        "logs": {
+          "stdout.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr.log": {
+            "bytes": 48499,
+            "sha256": "d9799c9b1efe45aa3e92993a836f00283150808cf7f9ce02ad09a952ec5a9073"
+          }
+        },
+        "test_count": "parse original nextest output, not inferred",
+        "model_training_counters": "internal unit-test training unmetered",
+        "automatic_retry": false
+      },
+      "command": [
+        "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "-p",
+        "codex-hepta-intelligence-eval",
+        "-p",
+        "codex-hepta-intelligence",
+        "-p",
+        "codex-hepta-shadow-qualification",
+        "--lib",
+        "-E",
+        "test(=authbus_dispatch::tests::objective_input_tests::objective_input_capture_bounds_before_clone_and_preserves_durable_replay) | test(=authbus_dispatch::tests::objective_input_tests::objective_input_capture_crosses_real_signed_control_and_refuses_forged_inputs) | test(=authbus_dispatch::tests::objective_input_tests::predecision::cell_learning::cell_learning_observation_retains_actual_input_and_refuses_rebinding_without_eviction) | test(=authbus_dispatch::tests::objective_input_tests::predecision::original_authbus_capture_has_exact_durable_input_and_cold_readback) | test(=authbus_dispatch::tests::objective_input_tests::predecision::original_predecision_refuses_capacity_and_reconciles_lost_ack_without_new_input) | test(=authbus_dispatch::tests::objective_input_tests::replay::objective_input_replay_keeps_real_provenance_and_current_explicit_permission) | test(=authbus_dispatch::tests::objective_input_tests::replay::objective_input_replay_refuses_large_real_objective_without_affecting_run) | test(=cognitive_ranker::tests::running_socket_uses_launch_bound_model_and_isolates_ranker_revocation)",
+        "--test-threads",
+        "2",
+        "--retries",
+        "0"
+      ]
+    },
+    {
+      "name": "native-v5-one-case-diagnostic",
+      "counts_from_original_nextest_output": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 581,
+        "run": 1
+      },
+      "interpretation": "Original four packages, same source and deadlines, serial isolated case; success-output and existing artifact retention enabled. Does not prove reliability under concurrent host load.",
+      "result": {
+        "status": "COMMAND_FINISHED",
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_seconds": 8.644757719011977,
+        "start_utc": "2026-12-08T20:31:48.156556+00:00",
+        "end_utc": "2026-12-08T20:31:56.801312+00:00",
+        "child_user_cpu_seconds": 3.6736940000000002,
+        "child_system_cpu_seconds": 0.565368,
+        "child_rusage_maxrss_kib": 251604,
+        "rusage_scope": "waited subprocess descendant usage; maxrss is rusage maximum, not sum or aggregate concurrent peak",
+        "logs": {
+          "stdout.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr.log": {
+            "bytes": 46172,
+            "sha256": "666263b069c431bc571e988511126c02001547e74361d0ed13ef0fce3cdfcd0e"
+          },
+          "HOST_PRESSURE.json": {
+            "bytes": 5522,
+            "sha256": "f42efb7b6e69e38b4ac7f8fefc5983ddac8d066660748369f88ba7af249f702a"
+          },
+          "RETAINED_FIXTURE_MANIFEST.json": {
+            "bytes": 15875,
+            "sha256": "abbbc24b973b62fd4935135095ee68fa9ea6351e12387e6ebdb14a578d9605a8"
+          }
+        },
+        "test_count": "parse original nextest output, not inferred",
+        "model_training_counters": "internal unit-test training unmetered",
+        "automatic_retry": false
+      },
+      "command": [
+        "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "-p",
+        "codex-hepta-intelligence-eval",
+        "-p",
+        "codex-hepta-intelligence",
+        "-p",
+        "codex-hepta-shadow-qualification",
+        "--lib",
+        "-E",
+        "test(=authbus_dispatch::tests::objective_input_tests::predecision::cell_learning::cell_learning_observation_retains_actual_input_and_refuses_rebinding_without_eviction)",
+        "--test-threads",
+        "1",
+        "--retries",
+        "0",
+        "--success-output",
+        "immediate"
+      ]
+    }
+  ],
+  "native_total_test_executions": 598,
+  "native_unique_test_names_original_gate": 581,
+  "native_ignored_or_skipped_original_count": 1,
+  "preflight_failures": [
+    {
+      "job_id": "1a2573649ca-e37d-1de5b",
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"/home/qian-qi/.local/share/hepta-cell-audit-043f/integration-v1/prepare_scripts.py\", line 15, in <module>\n    assert rel.parts[0]==\"scripts\" and \"..\" not in rel.parts and not rel.is_absolute()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+      "stdout_bytes": 0,
+      "stderr_bytes": 376,
+      "stdout_eof": true,
+      "stderr_eof": true
+    },
+    {
+      "job_id": "1a25736ebf3-e37d-1de71",
+      "stdout": "{\"status\": \"SOURCE_MISMATCH_NO_TESTS_STARTED\", \"failures\": [{\"path\": \"FORMAT_FROZEN_ARTIFACTS.md\", \"error\": \"missing or symlink\"}, {\"path\": \"test_format_frozen_artifacts.py\", \"error\": \"missing or symlink\"}, {\"path\": \"test_format_rustfmt.py\", \"error\": \"content mismatch\", \"actual_git_blob\": \"db0c392c4ebba71f4c323d11d36a2a9e8b15cff5\"}, {\"path\": \"test_hepta_format_scope.py\", \"error\": \"content mismatch\", \"actual_git_blob\": \"0abcbddba494508a02e5f7dba2a8b4d20244bde7\"}]}\n",
+      "stderr": "",
+      "stdout_bytes": 468,
+      "stderr_bytes": 0,
+      "stdout_eof": true,
+      "stderr_eof": true
+    },
+    {
+      "job_id": "1a25742b480-e37d-1df64",
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 5, in <module>\n  File \"/home/qian-qi/.local/share/hepta-cell-audit-043f/integration-v1/run_native_v2_short_tmp.py\", line 13, in <module>\n    assert actual==want,(name,actual)\n           ^^^^^^^^^^^^\nAssertionError: ('codex-rs', '6d35d680a17288ded5228cd59260c078e7ad4a52')\n",
+      "stdout_bytes": 0,
+      "stderr_bytes": 330,
+      "stdout_eof": true,
+      "stderr_eof": true
+    },
+    {
+      "job_id": "1a257449f32-e37d-1df8b",
+      "stdout": "{\"command\": [\"git\", \"diff\", \"--name-status\", \"0fb60596bd4294c262b9c0ab18bebbb6725c2684\", \"6d35d680a17288ded5228cd59260c078e7ad4a52\"], \"exit\": 0, \"stdout\": \"A\\ttarget/nextest/local/junit.xml\\n\", \"stderr\": \"\"}\n{\"command\": [\"git\", \"diff\", \"--stat\", \"0fb60596bd4294c262b9c0ab18bebbb6725c2684\", \"6d35d680a17288ded5228cd59260c078e7ad4a52\"], \"exit\": 0, \"stdout\": \" target/nextest/local/junit.xml | 760 +++++++++++++++++++++++++++++++++++++++++\\n 1 file changed, 760 insertions(+)\\n\", \"stderr\": \"\"}\n",
+      "stderr": "",
+      "stdout_bytes": 491,
+      "stderr_bytes": 0,
+      "stdout_eof": true,
+      "stderr_eof": true
+    }
+  ],
+  "mechanical_checks": {
+    "just_fix": {
+      "status": "FIX_FINISHED_REVIEW_REQUIRED",
+      "exit_code": 0,
+      "wall_seconds": 248.1214071600116,
+      "child_user_cpu_seconds": 370.76180000000005,
+      "child_system_cpu_seconds": 48.252458000000004,
+      "changed_paths": [
+        ".github/workflows/hepta-architecture-convergence.yml",
+        "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs",
+        "codex-rs/hepta-agentd/src/cognitive_context.rs",
+        "codex-rs/hepta-intelligence/src/intuition_qualification_v3.rs"
+      ],
+      "patch_bytes": 3649,
+      "patch_sha256": "50c80751b581f54308acab186c3e53d345747a6167bf472e3e0af6ac1ca0428b",
+      "fixture_commit": "a86772e2c58ae2a5769b05ddbbb9dfc86f55074e",
+      "no_tests_run_by_wrapper": true
+    },
+    "restored_unrelated": {
+      "reason": "only original unrelated clippy changes; keep validated published product source exact",
+      "files": [
+        {
+          "path": "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs",
+          "after_fix_sha256": "c04ad627bc6b1b6f2673a04ad6723433d4363b55ad1a1abbd8aca252e2e79451",
+          "restored_sha256": "8e6a4ce07ceb2d487b0376d2c6fba91d70dea14a63715d4f6ace4126f3f6cb4c"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+          "after_fix_sha256": "a5ef3ac5d831945ac893dd10a40f8b1dfe3b4f1983ae1cd62c24f969fada7172",
+          "restored_sha256": "b558d5aca7fad33cd1b7adaa97df23fd4df90efcb8a2f0ecb797216a0a3730e3"
+        },
+        {
+          "path": "codex-rs/hepta-intelligence/src/intuition_qualification_v3.rs",
+          "after_fix_sha256": "320157ed6445b1a348025d16cae53eb2aabbb89791eedaa4a7a1ef05f03a38b2",
+          "restored_sha256": "a5e7a821bf36431e38530b17a5910967cce83bccdf3031def19fe35a71194110"
+        }
+      ]
+    },
+    "just_fmt": {
+      "exit_code": 0,
+      "wall_seconds": 6.281913948012516,
+      "frozen_rust_seals_verified": 13,
+      "source_trees_unchanged": true,
+      "changed_paths": [
+        ".github/workflows/hepta-architecture-convergence.yml"
+      ],
+      "workflow_bytes": 20537,
+      "workflow_sha256": "29cd954fbb6c2a5fd78b32b66698e9c23dc381f2b2f73ef161e7ba162e5ca8f4",
+      "workflow_git_blob": "b21cc06db675f4eeb0c710ccd522ed92b6ae80b9",
+      "stdout": "No changed files need formatting. Use --all for a full repository check.\n",
+      "stderr": "",
+      "tests_rerun": 0,
+      "language_formatter_claim": "none selected for the one-line YAML change; actual scoped just fmt executed"
+    },
+    "behavioral_rerun_after_fmt": false
+  },
+  "python_ci": {
+    "source_commit": "eff311c053e49480a69bd58cbfbc5a3299b5d599",
+    "fixture_commit": "e7264695da55d3f0c399915c7383e430635efe5f",
+    "fixture_scope": "Unmodified original hepta_ci_exec.py in a clean isolated Git fixture carrying exact 260 scripts and proposed workflow. Fixture Git identity is not the real repository commit; exact scripts tree and published input commit reported separately.",
+    "scripts_tree": "a1bb962c15cae305b5e992d44c9e55e6be657d1f",
+    "results": [
+      {
+        "name": "complete_same_source",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-B",
+          "scripts/hepta_ci_exec.py",
+          "--output",
+          "/hepta-integration-043f/python-gate-v1/complete_same_source.json",
+          "--minimum-tests",
+          "21",
+          "--timeout-seconds",
+          "120",
+          "--",
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-B",
+          "-m",
+          "unittest",
+          "hepta_pred1.test_models",
+          "hepta_cells.test_dependency_integration",
+          "-v"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 0.9845117680015392,
+        "record": {
+          "after": {
+            "commit": "e7264695da55d3f0c399915c7383e430635efe5f",
+            "dirty": false,
+            "parents": [],
+            "tree": "ffb1b26f6c43d73031c472f978b1d6b062b9cb55"
+          },
+          "base_sha": "",
+          "before": {
+            "commit": "e7264695da55d3f0c399915c7383e430635efe5f",
+            "dirty": false,
+            "parents": [],
+            "tree": "ffb1b26f6c43d73031c472f978b1d6b062b9cb55"
+          },
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "hepta_pred1.test_models",
+            "hepta_cells.test_dependency_integration",
+            "-v"
+          ],
+          "command_exit_code": 0,
+          "elapsed_seconds": 0.8972712269969634,
+          "exit_code": 0,
+          "finished_at": "2026-12-08T20:07:28.494991+00:00",
+          "job": null,
+          "lane": "source-head",
+          "log_bytes": 3429,
+          "log_file": "complete_same_source.json.826fab829a4748e9920d8add01b2b0ed.log",
+          "log_sha256": "d250722a09e5a09cc60c67b9730bd674702df0dd149322facf1ff5367b74febb",
+          "minimum_tests": 21,
+          "observed_failed_tests": 0,
+          "observed_passed_tests": 21,
+          "output_limit_exceeded": false,
+          "returncode": 0,
+          "run_attempt": null,
+          "run_id": null,
+          "schema_version": 1,
+          "source_sha": "e7264695da55d3f0c399915c7383e430635efe5f",
+          "started_at": "2026-12-08T20:07:27.597622+00:00",
+          "status": "passed",
+          "tested_sha": "e7264695da55d3f0c399915c7383e430635efe5f",
+          "timed_out": false,
+          "working_directory": "/hepta-integration-043f/python-ci-fixture"
+        }
+      },
+      {
+        "name": "reject_missing_integration_module",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-B",
+          "scripts/hepta_ci_exec.py",
+          "--output",
+          "/hepta-integration-043f/python-gate-v1/reject_missing_integration_module.json",
+          "--minimum-tests",
+          "21",
+          "--timeout-seconds",
+          "120",
+          "--",
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-B",
+          "-m",
+          "unittest",
+          "hepta_pred1.test_models",
+          "-v"
+        ],
+        "exit_code": 1,
+        "wall_seconds": 0.8516028899975936,
+        "record": {
+          "after": {
+            "commit": "e7264695da55d3f0c399915c7383e430635efe5f",
+            "dirty": false,
+            "parents": [],
+            "tree": "ffb1b26f6c43d73031c472f978b1d6b062b9cb55"
+          },
+          "base_sha": "",
+          "before": {
+            "commit": "e7264695da55d3f0c399915c7383e430635efe5f",
+            "dirty": false,
+            "parents": [],
+            "tree": "ffb1b26f6c43d73031c472f978b1d6b062b9cb55"
+          },
+          "command": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "hepta_pred1.test_models",
+            "-v"
+          ],
+          "command_exit_code": 0,
+          "elapsed_seconds": 0.8008684680025908,
+          "error": "required tests were not observed passing",
+          "exit_code": 1,
+          "finished_at": "2026-12-08T20:07:29.347736+00:00",
+          "job": null,
+          "lane": "source-head",
+          "log_bytes": 1527,
+          "log_file": "reject_missing_integration_module.json.b8c2a4564e9c4366912b6258bbbb83b5.log",
+          "log_sha256": "3906be02a7c83763dbcae89e527862fdf32ee80b32b84cb4da686afb0b9a9c16",
+          "minimum_tests": 21,
+          "observed_failed_tests": 0,
+          "observed_passed_tests": 10,
+          "output_limit_exceeded": false,
+          "returncode": 0,
+          "run_attempt": null,
+          "run_id": null,
+          "schema_version": 1,
+          "source_sha": "e7264695da55d3f0c399915c7383e430635efe5f",
+          "started_at": "2026-12-08T20:07:28.546814+00:00",
+          "status": "failed",
+          "tested_sha": "e7264695da55d3f0c399915c7383e430635efe5f",
+          "timed_out": false,
+          "working_directory": "/hepta-integration-043f/python-ci-fixture"
+        }
+      }
+    ]
+  },
+  "python_unique_cases": 21,
+  "python_test_executions": 31,
+  "ci_change": {
+    "path": ".github/workflows/hepta-architecture-convergence.yml",
+    "before_git_blob": "e4801c069bcc89413eecfe641e3b1d319c99a6fe",
+    "after_git_blob": "b21cc06db675f4eeb0c710ccd522ed92b6ae80b9",
+    "minimum_before": 9,
+    "minimum_after": 21,
+    "old_guard_weakness": "Static 10 >= 9 inference; old minimum was not executed in this negative control."
+  },
+  "source_preservation": {
+    "imported_published_files": 45,
+    "new_rust_behavior_changes_after_composition": 0,
+    "final_rust_and_python_trees_equal_validated_trees": true,
+    "frozen_rust_format_seals_verified": 13
+  },
+  "new_external_model_forwards": 0,
+  "new_external_scientific_campaigns": 0,
+  "new_independent_task_family_N": 0,
+  "unit_test_internal_training": "Executed in existing tests; not comprehensively instrumented and not asserted zero. V5 retains the actual local deterministic teacher pipeline report with one training and one retention row.",
+  "excluded": [
+    "full 49-Hepta-crate gate",
+    "new Neuron owner bridge PR8215",
+    "GoalError scalar-feature PR8213",
+    "unverified qualification seal patch",
+    "production backend registration",
+    "deployment",
+    "independent usefulness or RSI evidence"
+  ],
+  "artifact_transfer": {
+    "one_mid_chunk_invalid_argument_once": true,
+    "same_version_retry_success": true,
+    "local_first_assembly_argument_list_too_long_before_process": true,
+    "chunk_files_then_assembly_success": true,
+    "bytes": 169991,
+    "sha256": "456d4d0119824164a94bd4e51e8490a5efa78a50539feb579413bb40997ad3ad"
+  }
+}
