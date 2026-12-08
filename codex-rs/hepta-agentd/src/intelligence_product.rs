@@ -615,6 +615,7 @@ pub enum AgentdIntelligenceProductError {
     Busy,
     TimedOut,
     CandidateSetMismatch,
+    NeuralStateMismatch,
     Clock,
     InvalidAuthorityVerifier,
     Run(crate::AgentRunError),
