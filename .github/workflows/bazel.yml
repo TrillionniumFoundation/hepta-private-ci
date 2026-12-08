@@ -26,7 +26,7 @@ jobs:
     # Hosted macOS runs the full suite with bounded native test parallelism.
     # Intel can exceed 90 minutes. On private CI, cold native builds on
     # xcode-27 also need time to compile the unchanged dependency graph.
-    timeout-minutes: ${{ matrix.os == 'macos-15-intel' && 150 || (matrix.os == 'xcode-27' && github.repository == 'TrillionniumFoundation/hepta-private-ci') && 120 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
+    timeout-minutes: ${{ matrix.os == 'macos-15-intel' && (github.repository == 'TrillionniumFoundation/hepta-private-ci' && 210 || 150) || (matrix.os == 'xcode-27' && github.repository == 'TrillionniumFoundation/hepta-private-ci') && 120 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:
