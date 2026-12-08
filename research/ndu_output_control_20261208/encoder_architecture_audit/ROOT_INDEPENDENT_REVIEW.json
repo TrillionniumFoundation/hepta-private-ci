@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.actual-encoder-audit.root-independent-review.v1",
+  "source_sha256": "17350c5adf0d7b33333d33381cc0958eee0a4b149e5b50e20064c019b5824b6b",
+  "proof_sha256": "b00cd90e9a860eb9f2f7da1027c22175ba0db3dfd23132fa10071231b5137c25",
+  "original_and_independent_result_sha256": "68752edd942a191f9197da9c570ff414a95b4b1c83ecf2f9d735cdc83c95d33d",
+  "independent_reference_actually_executed": true,
+  "byte_exact_result": true,
+  "root_critical_source_reads": [
+    "model_v3.py",
+    "sampled_model_v3.py",
+    "sampled_hepta_core_v3.py",
+    "sampled_branch_worker_v3.py",
+    "kernel_control_variate_v4.py",
+    "proper_fitting_worker_v4.py"
+  ],
+  "full_public_order_and_complete_state_path_confirmed": true,
+  "fixed_schedule_content_path_does_not_read_ordered_tokens": true,
+  "raw_media_verify_and_external_feedback_exceptions_preserved": true,
+  "ideal_real_mean_identity_not_arbitrary_float_permutation_bit_identity": true,
+  "current_synthetic_factor_bags_not_general_language": true,
+  "finite_examples_not_claimed_reachable_at_real_checkpoint": true,
+  "new_neural_calls": 0,
+  "new_random_draws": 0,
+  "new_optimizer_updates": 0,
+  "post_run_comparison_attempts": [
+    {
+      "status": "failed",
+      "reason": "Root comparison first used nonexistent ordered_memory_alias_results.json; the reference execution itself succeeded.",
+      "scientific_execution_failed": false
+    },
+    {
+      "status": "passed",
+      "reason": "Compared actual ordered_memory_alias_reference_results.json to root recheck; byte exact.",
+      "reference_reexecuted": false
+    }
+  ]
+}
