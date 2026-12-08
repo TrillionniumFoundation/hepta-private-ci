@@ -9,11 +9,12 @@ use std::fs;
 #[cfg(unix)]
 use std::fs::File;
 use std::fs::OpenOptions;
-use std::fs::TryLockError;
 use std::io;
 use std::path::Path;
 
 use crate::ArtifactStorageError;
+use crate::storage::LockKind;
+use crate::storage::lock;
 use crate::storage::resolve_beneath_trusted_root;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -60,13 +61,14 @@ pub fn cleanup_zero_length_orphan_beneath(
         }
         Err(error) => return Err(error.into()),
     };
-    match file.try_lock() {
-        Ok(()) => {}
-        Err(TryLockError::WouldBlock) => return Err(ArtifactStorageError::Busy),
-        Err(TryLockError::Error(error)) => return Err(error.into()),
-    }
-    let metadata = file.metadata()?;
-    if !metadata.is_file() || metadata.len() != 0 {
+    let locked = match lock(file, LockKind::Exclusive) {
+        Ok(locked) => locked,
+        Err(ArtifactStorageError::NotRegular) => {
+            return Ok(OrphanCleanupDispositionV1::NotZeroLengthRegularFile);
+        }
+        Err(error) => return Err(error),
+    };
+    if locked.0.metadata()?.len() != 0 {
         return Ok(OrphanCleanupDispositionV1::NotZeroLengthRegularFile);
     }
 
@@ -172,15 +174,17 @@ mod tests {
         );
         assert!(path.exists());
         held.unlock().fixture("release writer lock");
+        drop(held);
 
-        held.try_lock_shared().fixture("hold reader lock");
+        let reader = fs::File::open(&path).fixture("open as reader");
+        reader.try_lock_shared().fixture("hold reader lock");
         assert_eq!(
             cleanup_zero_length_orphan_beneath(&root, "reserved.bin"),
             Err(ArtifactStorageError::Busy)
         );
         assert!(path.exists());
-        held.unlock().fixture("release reader lock");
-        drop(held);
+        reader.unlock().fixture("release reader lock");
+        drop(reader);
 
         assert_eq!(
             cleanup_zero_length_orphan_beneath(&root, "reserved.bin"),
