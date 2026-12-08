@@ -5,6 +5,9 @@
 //! terminal occurrence is published only after a persisted turn reports a
 //! terminal status and the durable TaskFlow step/run have been reconciled.
 
+use std::future::Future;
+use std::time::Duration;
+
 use codex_app_server_client::RemoteAppServerClient;
 use codex_app_server_client::RemoteAppServerConnectArgs;
 use codex_app_server_client::RemoteAppServerEndpoint;
@@ -36,6 +39,18 @@ use crate::AgentdState;
 const TURN_PAGE_SIZE: u32 = 100;
 const MAX_TURN_PAGES: usize = 16;
 const RECOVERY_RUN_LEASE_MS: u64 = 30_000;
+const RECOVERY_OBSERVATION_TIMEOUT: Duration = Duration::from_secs(5);
+
+/// A timed-out reconciliation observation is not evidence of absence.
+async fn bounded_observation<T>(
+    observation: impl Future<Output = Result<T, AgentdError>>,
+) -> Result<T, AgentdError> {
+    tokio::time::timeout(RECOVERY_OBSERVATION_TIMEOUT, observation)
+        .await
+        .map_err(|_| {
+            AgentdError::Protocol("automation recovery observation timed out".to_string())
+        })?
+}
 
 enum TurnLookup {
     Found(Turn),
@@ -84,6 +99,7 @@ async fn reconcile_one_unknown_dispatch(
     )
     .await;
     let _ = client.shutdown().await;
+    state.refresh_generation()?;
     let response = response?;
     validate_reconcile_identity(&response, &uncertain.client_user_message_id, &expected)?;
     match &response.outcome {
@@ -200,6 +216,7 @@ async fn reconcile_work(
         )
         .await;
         let _ = client.shutdown().await;
+        state.refresh_generation()?;
         let turn = match observed? {
             TurnLookup::Found(turn) => turn,
             TurnLookup::Continue(next_cursor) => {
@@ -292,6 +309,7 @@ async fn reconcile_admitted_without_turn(
     )
     .await;
     let _ = client.shutdown().await;
+    state.refresh_generation()?;
     let response = response?;
     validate_reconcile_identity(&response, &work.admission.client_user_message_id, &expected)?;
     match &response.outcome {
@@ -449,22 +467,25 @@ async fn reconcile_queue(
     client_user_message_id: &str,
     expected_payload_sha256: &str,
 ) -> Result<ThreadQueueReconcileResponse, AgentdError> {
-    client
-        .request_handle()
-        .request_typed(ClientRequest::ThreadQueueReconcile {
-            request_id: RequestId::Integer(1),
-            params: ThreadQueueReconcileParams {
-                thread_id: thread_id.to_string(),
-                input,
-                client_user_message_id: client_user_message_id.to_string(),
-                expected_payload_sha256: expected_payload_sha256.to_string(),
-                mode: ThreadQueueReconcileMode::ReconcileOnly,
-            },
-        })
-        .await
-        .map_err(|error| {
-            AgentdError::Protocol(format!("automation queue reconcile failed: {error}"))
-        })
+    bounded_observation(async {
+        client
+            .request_handle()
+            .request_typed(ClientRequest::ThreadQueueReconcile {
+                request_id: RequestId::Integer(1),
+                params: ThreadQueueReconcileParams {
+                    thread_id: thread_id.to_string(),
+                    input,
+                    client_user_message_id: client_user_message_id.to_string(),
+                    expected_payload_sha256: expected_payload_sha256.to_string(),
+                    mode: ThreadQueueReconcileMode::ReconcileOnly,
+                },
+            })
+            .await
+            .map_err(|error| {
+                AgentdError::Protocol(format!("automation queue reconcile failed: {error}"))
+            })
+    })
+    .await
 }
 
 async fn find_turn(
@@ -474,20 +495,34 @@ async fn find_turn(
     start_cursor: Option<&str>,
 ) -> Result<TurnLookup, AgentdError> {
     let mut cursor = start_cursor.map(str::to_owned);
+    let deadline = tokio::time::Instant::now() + RECOVERY_OBSERVATION_TIMEOUT;
+    let request_handle = client.request_handle();
     for page_index in 0..MAX_TURN_PAGES {
-        let response: ThreadTurnsListResponse = client
-            .request_handle()
-            .request_typed(ClientRequest::ThreadTurnsList {
-                request_id: RequestId::Integer(i64::try_from(page_index + 2).unwrap_or(i64::MAX)),
-                params: ThreadTurnsListParams {
-                    thread_id: thread_id.to_string(),
-                    cursor: cursor.clone(),
-                    limit: Some(TURN_PAGE_SIZE),
-                    sort_direction: Some(SortDirection::Desc),
-                    items_view: Some(TurnItemsView::NotLoaded),
-                },
-            })
-            .await
+        let request = request_handle.request_typed(ClientRequest::ThreadTurnsList {
+            request_id: RequestId::Integer(i64::try_from(page_index + 2).unwrap_or(i64::MAX)),
+            params: ThreadTurnsListParams {
+                thread_id: thread_id.to_string(),
+                cursor: cursor.clone(),
+                limit: Some(TURN_PAGE_SIZE),
+                sort_direction: Some(SortDirection::Desc),
+                items_view: Some(TurnItemsView::NotLoaded),
+            },
+        });
+        let response: ThreadTurnsListResponse =
+            match tokio::time::timeout_at(deadline, request).await {
+                Ok(response) => response,
+                Err(_) => {
+                    // Preserve progress only if a page advanced the cursor in this pass.
+                    if page_index > 0
+                        && let Some(cursor) = cursor
+                    {
+                        return Ok(TurnLookup::Continue(cursor));
+                    }
+                    return Err(AgentdError::Protocol(
+                        "automation recovery observation timed out".to_string(),
+                    ));
+                }
+            }
             .map_err(|error| {
                 AgentdError::Protocol(format!("automation turn observation failed: {error}"))
             })?;
@@ -551,3 +586,7 @@ fn observation_digest(value: &impl serde::Serialize) -> Result<Sha256Digest, Age
 fn taskflow_error(error: codex_hepta_automation::TaskFlowError) -> AgentdError {
     AgentdError::Protocol(format!("automation TaskFlow recovery failed: {error}"))
 }
+
+#[cfg(test)]
+#[path = "automation_recovery_tests.rs"]
+mod tests;
