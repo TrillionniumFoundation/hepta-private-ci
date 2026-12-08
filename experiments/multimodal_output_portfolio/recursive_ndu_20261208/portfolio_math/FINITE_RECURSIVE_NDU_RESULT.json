@@ -1,0 +1,3458 @@
+{
+  "Q32_runtime_byte_parity_claimed": false,
+  "all_actions_charge_physical_cost": true,
+  "all_terminal_actions_deliver": [
+    "text",
+    "image"
+  ],
+  "arithmetic": "Fraction exact; no transcendental comparisons",
+  "bellman_nodes": [
+    {
+      "action_values": [
+        {
+          "action": "STOP",
+          "value": "1"
+        },
+        {
+          "action": "REFINE_TEXT_AND_DELIVER",
+          "value": "7/5"
+        },
+        {
+          "action": "REFINE_IMAGE_AND_DELIVER",
+          "value": "7/5"
+        },
+        {
+          "action": "BALANCED_AND_DELIVER",
+          "value": "3/2"
+        },
+        {
+          "action": "QUERY",
+          "value": "7/4"
+        }
+      ],
+      "chosen_action": "QUERY",
+      "node": [
+        "unknown",
+        2,
+        2
+      ],
+      "value": "7/4"
+    },
+    {
+      "action_values": [
+        {
+          "action": "STOP",
+          "value": "1"
+        },
+        {
+          "action": "REFINE_TEXT_AND_DELIVER",
+          "value": "2"
+        },
+        {
+          "action": "REFINE_IMAGE_AND_DELIVER",
+          "value": "8/7"
+        },
+        {
+          "action": "BALANCED_AND_DELIVER",
+          "value": "3/2"
+        }
+      ],
+      "chosen_action": "REFINE_TEXT_AND_DELIVER",
+      "node": [
+        "type0",
+        1,
+        1
+      ],
+      "value": "2"
+    },
+    {
+      "action_values": [
+        {
+          "action": "STOP",
+          "value": "1"
+        },
+        {
+          "action": "REFINE_TEXT_AND_DELIVER",
+          "value": "8/7"
+        },
+        {
+          "action": "REFINE_IMAGE_AND_DELIVER",
+          "value": "2"
+        },
+        {
+          "action": "BALANCED_AND_DELIVER",
+          "value": "3/2"
+        }
+      ],
+      "chosen_action": "REFINE_IMAGE_AND_DELIVER",
+      "node": [
+        "type1",
+        1,
+        1
+      ],
+      "value": "2"
+    }
+  ],
+  "best_no_query_utility": "3/2",
+  "complete_markov_policies": 80,
+  "complete_root_history_trees": 20,
+  "constrained_root_coin_solutions": [
+    {
+      "all_policy_dual_inequalities": 80,
+      "cap": "0",
+      "dual_gap": "0",
+      "inverse_utility_objective": "2/3",
+      "lambda_inverse_utility_units": "8/21",
+      "shortfall": "0",
+      "status": "optimal_in_declared_root_coin_class",
+      "support": [
+        {
+          "policy_id": "policy-048",
+          "weight": "1"
+        }
+      ],
+      "utility": "3/2"
+    },
+    {
+      "all_policy_dual_inequalities": 80,
+      "cap": "1/8",
+      "dual_gap": "0",
+      "inverse_utility_objective": "13/21",
+      "lambda_inverse_utility_units": "8/21",
+      "shortfall": "1/8",
+      "status": "optimal_in_declared_root_coin_class",
+      "support": [
+        {
+          "policy_id": "policy-048",
+          "weight": "1/2"
+        },
+        {
+          "policy_id": "policy-070",
+          "weight": "1/2"
+        }
+      ],
+      "utility": "21/13"
+    },
+    {
+      "all_policy_dual_inequalities": 80,
+      "cap": "1/4",
+      "dual_gap": "0",
+      "inverse_utility_objective": "4/7",
+      "lambda_inverse_utility_units": "0",
+      "shortfall": "1/4",
+      "status": "optimal_in_declared_root_coin_class",
+      "support": [
+        {
+          "policy_id": "policy-070",
+          "weight": "1"
+        }
+      ],
+      "utility": "7/4"
+    },
+    {
+      "all_policy_dual_inequalities": 80,
+      "cap": "1/2",
+      "dual_gap": "0",
+      "inverse_utility_objective": "4/7",
+      "lambda_inverse_utility_units": "0",
+      "shortfall": "1/4",
+      "status": "optimal_in_declared_root_coin_class",
+      "support": [
+        {
+          "policy_id": "policy-070",
+          "weight": "1"
+        }
+      ],
+      "utility": "7/4"
+    },
+    {
+      "all_policy_dual_inequalities": 80,
+      "cap": "1",
+      "dual_gap": "0",
+      "inverse_utility_objective": "4/7",
+      "lambda_inverse_utility_units": "0",
+      "shortfall": "1/4",
+      "status": "optimal_in_declared_root_coin_class",
+      "support": [
+        {
+          "policy_id": "policy-070",
+          "weight": "1"
+        }
+      ],
+      "utility": "7/4"
+    }
+  ],
+  "counterexamples": {
+    "conditional_plugin_bias": {
+      "expected_K1_plugin": "5",
+      "expected_K2_plugin": "17/5",
+      "population": "9/5"
+    },
+    "continuation_sensitivity_not_a_probability_tilt": {
+      "derivatives": [
+        "32/25",
+        "2/25"
+      ],
+      "sum": "34/25"
+    },
+    "mean_only_transition_invalid": {
+      "constant_harmonic_utility": "5",
+      "constant_mean": "5",
+      "risky_harmonic_utility": "9/5",
+      "risky_mean": "5"
+    },
+    "negative_continuation_weight_breaks_local_improvement": {
+      "child_greedy": "2",
+      "child_options": [
+        "1",
+        "2"
+      ],
+      "parent_after_child_greedy": "-2",
+      "parent_optimal_over_both": "-1",
+      "unregistered_negative_discount_rejected": true
+    },
+    "not_translation_invariant": {
+      "old_harmonic_plus_shift": "13/5",
+      "shifted_harmonic": "20/7"
+    },
+    "root_coin_utility_not_arithmetic": {
+      "actual_harmonic": "8/5",
+      "incorrect_arithmetic": "5/2"
+    },
+    "same_terminal_distribution_different_information_timing": {
+      "early_resolution_utility": "5/3",
+      "late_resolution_utility": "7/5",
+      "no_controls_or_different_terminal_marginal_needed": true,
+      "probabilities": [
+        "1/2",
+        "1/2"
+      ],
+      "same_intermediate_discount": "1/2",
+      "same_intermediate_instant": "1/2",
+      "terminal_values": [
+        "1",
+        "9"
+      ]
+    }
+  },
+  "discount_profile": "registered action-dependent continuation coefficient; not assumed gamma**duration",
+  "general_NDU_or_neural_global_optimality_claimed": false,
+  "independent_external_terminal_values_fixed": true,
+  "new_neural_requests": 0,
+  "nodes_in_policy_order": [
+    [
+      "unknown",
+      2,
+      2
+    ],
+    [
+      "type0",
+      1,
+      1
+    ],
+    [
+      "type1",
+      1,
+      1
+    ]
+  ],
+  "one_credit_budget_optimal_utility": "3/2",
+  "optimal_deterministic_utility": "7/4",
+  "optimizer_updates": 0,
+  "ordinary_terminal_shortfall": "1{independent_terminal_utility < 2}",
+  "physical_cost_in_this_profile": "hard pathwise budget; no additional monetary utility penalty",
+  "policies": [
+    {
+      "actions": [
+        "STOP",
+        "STOP",
+        "STOP"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "STOP"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-000",
+      "maximum_path_cost": 1,
+      "shortfall": "1",
+      "utility": "1"
+    },
+    {
+      "actions": [
+        "STOP",
+        "STOP",
+        "REFINE_TEXT_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "STOP"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-001",
+      "maximum_path_cost": 1,
+      "shortfall": "1",
+      "utility": "1"
+    },
+    {
+      "actions": [
+        "STOP",
+        "STOP",
+        "REFINE_IMAGE_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "STOP"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-002",
+      "maximum_path_cost": 1,
+      "shortfall": "1",
+      "utility": "1"
+    },
+    {
+      "actions": [
+        "STOP",
+        "STOP",
+        "BALANCED_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "STOP"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-003",
+      "maximum_path_cost": 1,
+      "shortfall": "1",
+      "utility": "1"
+    },
+    {
+      "actions": [
+        "STOP",
+        "REFINE_TEXT_AND_DELIVER",
+        "STOP"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "STOP"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-004",
+      "maximum_path_cost": 1,
+      "shortfall": "1",
+      "utility": "1"
+    },
+    {
+      "actions": [
+        "STOP",
+        "REFINE_TEXT_AND_DELIVER",
+        "REFINE_TEXT_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "STOP"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-005",
+      "maximum_path_cost": 1,
+      "shortfall": "1",
+      "utility": "1"
+    },
+    {
+      "actions": [
+        "STOP",
+        "REFINE_TEXT_AND_DELIVER",
+        "REFINE_IMAGE_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "STOP"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-006",
+      "maximum_path_cost": 1,
+      "shortfall": "1",
+      "utility": "1"
+    },
+    {
+      "actions": [
+        "STOP",
+        "REFINE_TEXT_AND_DELIVER",
+        "BALANCED_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "STOP"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-007",
+      "maximum_path_cost": 1,
+      "shortfall": "1",
+      "utility": "1"
+    },
+    {
+      "actions": [
+        "STOP",
+        "REFINE_IMAGE_AND_DELIVER",
+        "STOP"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "STOP"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-008",
+      "maximum_path_cost": 1,
+      "shortfall": "1",
+      "utility": "1"
+    },
+    {
+      "actions": [
+        "STOP",
+        "REFINE_IMAGE_AND_DELIVER",
+        "REFINE_TEXT_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "STOP"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-009",
+      "maximum_path_cost": 1,
+      "shortfall": "1",
+      "utility": "1"
+    },
+    {
+      "actions": [
+        "STOP",
+        "REFINE_IMAGE_AND_DELIVER",
+        "REFINE_IMAGE_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "STOP"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-010",
+      "maximum_path_cost": 1,
+      "shortfall": "1",
+      "utility": "1"
+    },
+    {
+      "actions": [
+        "STOP",
+        "REFINE_IMAGE_AND_DELIVER",
+        "BALANCED_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "STOP"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-011",
+      "maximum_path_cost": 1,
+      "shortfall": "1",
+      "utility": "1"
+    },
+    {
+      "actions": [
+        "STOP",
+        "BALANCED_AND_DELIVER",
+        "STOP"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "STOP"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-012",
+      "maximum_path_cost": 1,
+      "shortfall": "1",
+      "utility": "1"
+    },
+    {
+      "actions": [
+        "STOP",
+        "BALANCED_AND_DELIVER",
+        "REFINE_TEXT_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "STOP"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-013",
+      "maximum_path_cost": 1,
+      "shortfall": "1",
+      "utility": "1"
+    },
+    {
+      "actions": [
+        "STOP",
+        "BALANCED_AND_DELIVER",
+        "REFINE_IMAGE_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "STOP"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-014",
+      "maximum_path_cost": 1,
+      "shortfall": "1",
+      "utility": "1"
+    },
+    {
+      "actions": [
+        "STOP",
+        "BALANCED_AND_DELIVER",
+        "BALANCED_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "STOP"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-015",
+      "maximum_path_cost": 1,
+      "shortfall": "1",
+      "utility": "1"
+    },
+    {
+      "actions": [
+        "REFINE_TEXT_AND_DELIVER",
+        "STOP",
+        "STOP"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-016",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_TEXT_AND_DELIVER",
+        "STOP",
+        "REFINE_TEXT_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-017",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_TEXT_AND_DELIVER",
+        "STOP",
+        "REFINE_IMAGE_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-018",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_TEXT_AND_DELIVER",
+        "STOP",
+        "BALANCED_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-019",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_TEXT_AND_DELIVER",
+        "REFINE_TEXT_AND_DELIVER",
+        "STOP"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-020",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_TEXT_AND_DELIVER",
+        "REFINE_TEXT_AND_DELIVER",
+        "REFINE_TEXT_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-021",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_TEXT_AND_DELIVER",
+        "REFINE_TEXT_AND_DELIVER",
+        "REFINE_IMAGE_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-022",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_TEXT_AND_DELIVER",
+        "REFINE_TEXT_AND_DELIVER",
+        "BALANCED_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-023",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_TEXT_AND_DELIVER",
+        "REFINE_IMAGE_AND_DELIVER",
+        "STOP"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-024",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_TEXT_AND_DELIVER",
+        "REFINE_IMAGE_AND_DELIVER",
+        "REFINE_TEXT_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-025",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_TEXT_AND_DELIVER",
+        "REFINE_IMAGE_AND_DELIVER",
+        "REFINE_IMAGE_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-026",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_TEXT_AND_DELIVER",
+        "REFINE_IMAGE_AND_DELIVER",
+        "BALANCED_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-027",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_TEXT_AND_DELIVER",
+        "BALANCED_AND_DELIVER",
+        "STOP"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-028",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_TEXT_AND_DELIVER",
+        "BALANCED_AND_DELIVER",
+        "REFINE_TEXT_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-029",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_TEXT_AND_DELIVER",
+        "BALANCED_AND_DELIVER",
+        "REFINE_IMAGE_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-030",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_TEXT_AND_DELIVER",
+        "BALANCED_AND_DELIVER",
+        "BALANCED_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-031",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_IMAGE_AND_DELIVER",
+        "STOP",
+        "STOP"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-032",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_IMAGE_AND_DELIVER",
+        "STOP",
+        "REFINE_TEXT_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-033",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_IMAGE_AND_DELIVER",
+        "STOP",
+        "REFINE_IMAGE_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-034",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_IMAGE_AND_DELIVER",
+        "STOP",
+        "BALANCED_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-035",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_IMAGE_AND_DELIVER",
+        "REFINE_TEXT_AND_DELIVER",
+        "STOP"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-036",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_IMAGE_AND_DELIVER",
+        "REFINE_TEXT_AND_DELIVER",
+        "REFINE_TEXT_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-037",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_IMAGE_AND_DELIVER",
+        "REFINE_TEXT_AND_DELIVER",
+        "REFINE_IMAGE_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-038",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_IMAGE_AND_DELIVER",
+        "REFINE_TEXT_AND_DELIVER",
+        "BALANCED_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-039",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_IMAGE_AND_DELIVER",
+        "REFINE_IMAGE_AND_DELIVER",
+        "STOP"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-040",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_IMAGE_AND_DELIVER",
+        "REFINE_IMAGE_AND_DELIVER",
+        "REFINE_TEXT_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-041",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_IMAGE_AND_DELIVER",
+        "REFINE_IMAGE_AND_DELIVER",
+        "REFINE_IMAGE_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-042",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_IMAGE_AND_DELIVER",
+        "REFINE_IMAGE_AND_DELIVER",
+        "BALANCED_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-043",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_IMAGE_AND_DELIVER",
+        "BALANCED_AND_DELIVER",
+        "STOP"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-044",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_IMAGE_AND_DELIVER",
+        "BALANCED_AND_DELIVER",
+        "REFINE_TEXT_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-045",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_IMAGE_AND_DELIVER",
+        "BALANCED_AND_DELIVER",
+        "REFINE_IMAGE_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-046",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "REFINE_IMAGE_AND_DELIVER",
+        "BALANCED_AND_DELIVER",
+        "BALANCED_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-047",
+      "maximum_path_cost": 1,
+      "shortfall": "1/2",
+      "utility": "7/5"
+    },
+    {
+      "actions": [
+        "BALANCED_AND_DELIVER",
+        "STOP",
+        "STOP"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "BALANCED_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "0",
+          "terminal_utility": "2"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-048",
+      "maximum_path_cost": 1,
+      "shortfall": "0",
+      "utility": "3/2"
+    },
+    {
+      "actions": [
+        "BALANCED_AND_DELIVER",
+        "STOP",
+        "REFINE_TEXT_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "BALANCED_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "0",
+          "terminal_utility": "2"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-049",
+      "maximum_path_cost": 1,
+      "shortfall": "0",
+      "utility": "3/2"
+    },
+    {
+      "actions": [
+        "BALANCED_AND_DELIVER",
+        "STOP",
+        "REFINE_IMAGE_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "BALANCED_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "0",
+          "terminal_utility": "2"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-050",
+      "maximum_path_cost": 1,
+      "shortfall": "0",
+      "utility": "3/2"
+    },
+    {
+      "actions": [
+        "BALANCED_AND_DELIVER",
+        "STOP",
+        "BALANCED_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "BALANCED_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "0",
+          "terminal_utility": "2"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-051",
+      "maximum_path_cost": 1,
+      "shortfall": "0",
+      "utility": "3/2"
+    },
+    {
+      "actions": [
+        "BALANCED_AND_DELIVER",
+        "REFINE_TEXT_AND_DELIVER",
+        "STOP"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "BALANCED_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "0",
+          "terminal_utility": "2"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-052",
+      "maximum_path_cost": 1,
+      "shortfall": "0",
+      "utility": "3/2"
+    },
+    {
+      "actions": [
+        "BALANCED_AND_DELIVER",
+        "REFINE_TEXT_AND_DELIVER",
+        "REFINE_TEXT_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "BALANCED_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "0",
+          "terminal_utility": "2"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-053",
+      "maximum_path_cost": 1,
+      "shortfall": "0",
+      "utility": "3/2"
+    },
+    {
+      "actions": [
+        "BALANCED_AND_DELIVER",
+        "REFINE_TEXT_AND_DELIVER",
+        "REFINE_IMAGE_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "BALANCED_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "0",
+          "terminal_utility": "2"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-054",
+      "maximum_path_cost": 1,
+      "shortfall": "0",
+      "utility": "3/2"
+    },
+    {
+      "actions": [
+        "BALANCED_AND_DELIVER",
+        "REFINE_TEXT_AND_DELIVER",
+        "BALANCED_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "BALANCED_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "0",
+          "terminal_utility": "2"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-055",
+      "maximum_path_cost": 1,
+      "shortfall": "0",
+      "utility": "3/2"
+    },
+    {
+      "actions": [
+        "BALANCED_AND_DELIVER",
+        "REFINE_IMAGE_AND_DELIVER",
+        "STOP"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "BALANCED_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "0",
+          "terminal_utility": "2"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-056",
+      "maximum_path_cost": 1,
+      "shortfall": "0",
+      "utility": "3/2"
+    },
+    {
+      "actions": [
+        "BALANCED_AND_DELIVER",
+        "REFINE_IMAGE_AND_DELIVER",
+        "REFINE_TEXT_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "BALANCED_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "0",
+          "terminal_utility": "2"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-057",
+      "maximum_path_cost": 1,
+      "shortfall": "0",
+      "utility": "3/2"
+    },
+    {
+      "actions": [
+        "BALANCED_AND_DELIVER",
+        "REFINE_IMAGE_AND_DELIVER",
+        "REFINE_IMAGE_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "BALANCED_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "0",
+          "terminal_utility": "2"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-058",
+      "maximum_path_cost": 1,
+      "shortfall": "0",
+      "utility": "3/2"
+    },
+    {
+      "actions": [
+        "BALANCED_AND_DELIVER",
+        "REFINE_IMAGE_AND_DELIVER",
+        "BALANCED_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "BALANCED_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "0",
+          "terminal_utility": "2"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-059",
+      "maximum_path_cost": 1,
+      "shortfall": "0",
+      "utility": "3/2"
+    },
+    {
+      "actions": [
+        "BALANCED_AND_DELIVER",
+        "BALANCED_AND_DELIVER",
+        "STOP"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "BALANCED_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "0",
+          "terminal_utility": "2"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-060",
+      "maximum_path_cost": 1,
+      "shortfall": "0",
+      "utility": "3/2"
+    },
+    {
+      "actions": [
+        "BALANCED_AND_DELIVER",
+        "BALANCED_AND_DELIVER",
+        "REFINE_TEXT_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "BALANCED_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "0",
+          "terminal_utility": "2"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-061",
+      "maximum_path_cost": 1,
+      "shortfall": "0",
+      "utility": "3/2"
+    },
+    {
+      "actions": [
+        "BALANCED_AND_DELIVER",
+        "BALANCED_AND_DELIVER",
+        "REFINE_IMAGE_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "BALANCED_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "0",
+          "terminal_utility": "2"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-062",
+      "maximum_path_cost": 1,
+      "shortfall": "0",
+      "utility": "3/2"
+    },
+    {
+      "actions": [
+        "BALANCED_AND_DELIVER",
+        "BALANCED_AND_DELIVER",
+        "BALANCED_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "BALANCED_AND_DELIVER"
+          ],
+          "cost": 1,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 1,
+          "probability": "1",
+          "shortfall": "0",
+          "terminal_utility": "2"
+        }
+      ],
+      "expected_cost": "1",
+      "id": "policy-063",
+      "maximum_path_cost": 1,
+      "shortfall": "0",
+      "utility": "3/2"
+    },
+    {
+      "actions": [
+        "QUERY",
+        "STOP",
+        "STOP"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "QUERY",
+            "STOP"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "STOP"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "2",
+      "id": "policy-064",
+      "maximum_path_cost": 2,
+      "shortfall": "1",
+      "utility": "7/8"
+    },
+    {
+      "actions": [
+        "QUERY",
+        "STOP",
+        "REFINE_TEXT_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "QUERY",
+            "STOP"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/8",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "3/8",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "2",
+      "id": "policy-065",
+      "maximum_path_cost": 2,
+      "shortfall": "7/8",
+      "utility": "14/15"
+    },
+    {
+      "actions": [
+        "QUERY",
+        "STOP",
+        "REFINE_IMAGE_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "QUERY",
+            "STOP"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "3/8",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/8",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "2",
+      "id": "policy-066",
+      "maximum_path_cost": 2,
+      "shortfall": "5/8",
+      "utility": "7/6"
+    },
+    {
+      "actions": [
+        "QUERY",
+        "STOP",
+        "BALANCED_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "QUERY",
+            "STOP"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "BALANCED_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "2"
+        }
+      ],
+      "expected_cost": "2",
+      "id": "policy-067",
+      "maximum_path_cost": 2,
+      "shortfall": "1/2",
+      "utility": "21/20"
+    },
+    {
+      "actions": [
+        "QUERY",
+        "REFINE_TEXT_AND_DELIVER",
+        "STOP"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "3/8",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/8",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "STOP"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "2",
+      "id": "policy-068",
+      "maximum_path_cost": 2,
+      "shortfall": "5/8",
+      "utility": "7/6"
+    },
+    {
+      "actions": [
+        "QUERY",
+        "REFINE_TEXT_AND_DELIVER",
+        "REFINE_TEXT_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "3/8",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/8",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/8",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "3/8",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "2",
+      "id": "policy-069",
+      "maximum_path_cost": 2,
+      "shortfall": "1/2",
+      "utility": "14/11"
+    },
+    {
+      "actions": [
+        "QUERY",
+        "REFINE_TEXT_AND_DELIVER",
+        "REFINE_IMAGE_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "3/8",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/8",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "3/8",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/8",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "2",
+      "id": "policy-070",
+      "maximum_path_cost": 2,
+      "shortfall": "1/4",
+      "utility": "7/4"
+    },
+    {
+      "actions": [
+        "QUERY",
+        "REFINE_TEXT_AND_DELIVER",
+        "BALANCED_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "3/8",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/8",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "BALANCED_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "2"
+        }
+      ],
+      "expected_cost": "2",
+      "id": "policy-071",
+      "maximum_path_cost": 2,
+      "shortfall": "1/8",
+      "utility": "3/2"
+    },
+    {
+      "actions": [
+        "QUERY",
+        "REFINE_IMAGE_AND_DELIVER",
+        "STOP"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/8",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "3/8",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "STOP"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "2",
+      "id": "policy-072",
+      "maximum_path_cost": 2,
+      "shortfall": "7/8",
+      "utility": "14/15"
+    },
+    {
+      "actions": [
+        "QUERY",
+        "REFINE_IMAGE_AND_DELIVER",
+        "REFINE_TEXT_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/8",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "3/8",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/8",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "3/8",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "2",
+      "id": "policy-073",
+      "maximum_path_cost": 2,
+      "shortfall": "3/4",
+      "utility": "1"
+    },
+    {
+      "actions": [
+        "QUERY",
+        "REFINE_IMAGE_AND_DELIVER",
+        "REFINE_IMAGE_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/8",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "3/8",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "3/8",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/8",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "2",
+      "id": "policy-074",
+      "maximum_path_cost": 2,
+      "shortfall": "1/2",
+      "utility": "14/11"
+    },
+    {
+      "actions": [
+        "QUERY",
+        "REFINE_IMAGE_AND_DELIVER",
+        "BALANCED_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/8",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "3/8",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "BALANCED_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "2"
+        }
+      ],
+      "expected_cost": "2",
+      "id": "policy-075",
+      "maximum_path_cost": 2,
+      "shortfall": "3/8",
+      "utility": "42/37"
+    },
+    {
+      "actions": [
+        "QUERY",
+        "BALANCED_AND_DELIVER",
+        "STOP"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "QUERY",
+            "BALANCED_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "2"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "STOP"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/2",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "2",
+      "id": "policy-076",
+      "maximum_path_cost": 2,
+      "shortfall": "1/2",
+      "utility": "21/20"
+    },
+    {
+      "actions": [
+        "QUERY",
+        "BALANCED_AND_DELIVER",
+        "REFINE_TEXT_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "QUERY",
+            "BALANCED_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "2"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/8",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_TEXT_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "3/8",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "2",
+      "id": "policy-077",
+      "maximum_path_cost": 2,
+      "shortfall": "3/8",
+      "utility": "42/37"
+    },
+    {
+      "actions": [
+        "QUERY",
+        "BALANCED_AND_DELIVER",
+        "REFINE_IMAGE_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "QUERY",
+            "BALANCED_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "2"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "3/8",
+          "shortfall": "0",
+          "terminal_utility": "9"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "REFINE_IMAGE_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/8",
+          "shortfall": "1",
+          "terminal_utility": "1"
+        }
+      ],
+      "expected_cost": "2",
+      "id": "policy-078",
+      "maximum_path_cost": 2,
+      "shortfall": "1/8",
+      "utility": "3/2"
+    },
+    {
+      "actions": [
+        "QUERY",
+        "BALANCED_AND_DELIVER",
+        "BALANCED_AND_DELIVER"
+      ],
+      "complete_terminal_law": [
+        {
+          "actions": [
+            "QUERY",
+            "BALANCED_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "2"
+        },
+        {
+          "actions": [
+            "QUERY",
+            "BALANCED_AND_DELIVER"
+          ],
+          "cost": 2,
+          "delivered": [
+            "text",
+            "image"
+          ],
+          "duration": 2,
+          "probability": "1/2",
+          "shortfall": "0",
+          "terminal_utility": "2"
+        }
+      ],
+      "expected_cost": "2",
+      "id": "policy-079",
+      "maximum_path_cost": 2,
+      "shortfall": "0",
+      "utility": "21/16"
+    }
+  ],
+  "registered_harmonic_positive_domain": true,
+  "root": [
+    "unknown",
+    2,
+    2
+  ],
+  "root_coin_scope": "one independent root policy coin evaluated by H of conditional policy utilities; not all behavioral randomization timings",
+  "schema": "hepta.finite-positive-recursive-ndu.v1"
+}

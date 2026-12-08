@@ -1,0 +1,32 @@
+{
+  "candidate_result_sha256": "0d7299f92b90d6a0f896bb1a34824ea7e03b99acb37142be9647bf2bf384e4f5",
+  "commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "portfolio_math/finite_recursive_ndu.py"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"path\": \"/workspace/scratch/456586c72ec9/research/recursive_ndu_formatted_publication_v2/portfolio_math/FINITE_RECURSIVE_NDU_RESULT.json\", \"sha256\": \"0d7299f92b90d6a0f896bb1a34824ea7e03b99acb37142be9647bf2bf384e4f5\", \"complete_markov_policies\": 80, \"complete_root_history_trees\": 20, \"optimal_utility\": \"7/4\", \"best_no_query\": \"3/2\", \"new_neural_requests\": 0}\n"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "research/portfolio_control_v5/verify_recursive_ndu_reference.py"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"Q32_parity_claimed\": false, \"all_bellman_nodes_checked\": 3, \"best_no_query_utility\": \"3/2\", \"candidate_result_sha256\": \"0d7299f92b90d6a0f896bb1a34824ea7e03b99acb37142be9647bf2bf384e4f5\", \"candidate_solver_imported\": false, \"caps_checked\": 5, \"complete_markov_tables_rebuilt\": 80, \"complete_terminal_outcomes_checked\": 144, \"constrained_cap_one_eighth_utility\": \"21/13\", \"counterexample_scalar_values_independently_recomputed\": true, \"distinct_root_history_trees_rebuilt\": 20, \"dual_inequalities_checked\": 400, \"general_NDU_global_optimality_claimed\": false, \"new_neural_requests\": 0, \"new_optimizer_updates\": 0, \"optimal_deterministic_utility\": \"7/4\", \"passed\": true, \"physical_cost_scope\": \"exact hard pathwise credits and duration; no additional monetary penalty\", \"schema\": \"hepta.independent-recursive-ndu-fraction-review.v1\", \"scope\": \"registered finite harmonic profile and single independent root policy coin class\"}\n"
+    }
+  ],
+  "independent_review_sha256": "e0aca312677d09d8e5b2e9121cab4d841ad5a9fd55c7c84af3e71a7c233b4d4f",
+  "new_neural_requests": 0,
+  "new_optimizer_updates": 0,
+  "original_result_byte_exact": true,
+  "original_review_byte_exact": true,
+  "python": "3.12.16",
+  "schema": "hepta.recursive-ndu-formatted-reproduction.v2"
+}
