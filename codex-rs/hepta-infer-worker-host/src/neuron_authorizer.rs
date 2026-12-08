@@ -152,3 +152,6 @@ impl UnixNeuronFinalUseAuthorizerV1 {
     }
 }
 
+#[cfg(all(test, target_os = "linux"))]
+#[path = "neuron_authorizer_tests.rs"]
+mod tests;
