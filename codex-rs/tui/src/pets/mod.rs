@@ -351,8 +351,9 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let frame = dir.path().join("frame.png");
         std::fs::write(&frame, b"png").unwrap();
-        let path_reference =
-            base64::engine::general_purpose::STANDARD.encode(frame.to_string_lossy().as_bytes());
+        let canonical_frame = frame.canonicalize().unwrap();
+        let path_reference = base64::engine::general_purpose::STANDARD
+            .encode(canonical_frame.to_string_lossy().as_bytes());
         let request = AmbientPetDraw {
             frame,
             protocol: ImageProtocol::KittyLocalFile,
