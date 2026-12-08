@@ -1,5 +1,8 @@
 use super::*;
 
+#[path = "current_artifact_replay_source_tests.rs"]
+mod artifact_tests;
+
 async fn granted(
     c: &Context,
     owner: &HostCurrentCutMemoryV1,

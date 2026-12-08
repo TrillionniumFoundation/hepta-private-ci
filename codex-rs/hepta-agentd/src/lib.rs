@@ -579,6 +579,8 @@ pub use calibrated_cell_activation::CalibratedCellProfileSpecV1;
 #[cfg(unix)]
 mod cognitive_current_cut_host;
 #[cfg(unix)]
+pub(crate) mod current_artifact_replay_source;
+#[cfg(unix)]
 pub use cognitive_current_cut_host::HostCurrentCutMemoryErrorV1;
 #[cfg(unix)]
 pub use cognitive_current_cut_host::HostCurrentCutMemoryV1;

@@ -57,6 +57,7 @@ mod authority;
 mod observed_goal_error;
 #[path = "cognitive_current_cut_policy_source.rs"]
 mod policy_source;
+pub(crate) use policy_source::HostCurrentReplaySourceEntryV1;
 pub use authority::HostMemoryRecoveryScopeV1;
 pub use authority::RegistryMemoryAuthorityV1;
 pub use authority::host_memory_recovery_binding_v1;
