@@ -30,7 +30,11 @@ def project(design, target):
         raise ArithmeticError("finite_TRAIN_projection_orthogonality")
     energy = np.mean(y ** 2, axis=0)
     error = np.mean(residual ** 2, axis=0)
-    return {"shape": list(x.shape), "rank": int(keep.sum()), "threshold": float(threshold),
+    rank = int(keep.sum())
+    return {"shape": list(x.shape), "rank": rank, "threshold": float(threshold),
+        "sample_rows": len(x), "feature_columns": x.shape[1], "residual_degrees_of_freedom": len(x) - rank,
+        "residual_row_fraction": float((len(x) - rank) / len(x)),
+        "column_count_at_least_sample_rows": x.shape[1] >= len(x), "saturated_row_rank": rank == len(x),
         "singular_values": singular.tolist(), "feature_scale": scale.tolist(),
         "orthogonality_maximum": orthogonality, "mse_per_output": error.tolist(),
         "nmse_per_family": {"linear_filter": float(error[:2].mean() / energy[:2].mean()),
