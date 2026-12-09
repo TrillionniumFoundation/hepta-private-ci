@@ -1,0 +1,11 @@
+{
+  "schema": "tsp-archived-structural-cert-v1",
+  "origin": "127eb56769445cccc80b961f870f31e44e348978",
+  "packet_sha256": "fe006d54e29c108819a8aa206e60e8526ea515ec2259705814c8d6e92c09dd3c",
+  "reader_sha256": "07f9dba7a775fc3ee24f78428c3b474cb8c35d6429d00ca5a850b683aa7eec21",
+  "analysis": "Post-confirmation retrospective. All 96 original graphs. No original heuristic or fits. Compare the finite rec_all length L with an actual feasible upper bound U from all 11 archived tours, every legal one-move symmetric 2-opt and one-city relocation, and any Hamiltonian minimum one-tree encountered. Certify L-U <= L-OPT <= L-ceil(B).",
+  "two_opt": "All n(n-3)/2 nonadjacent unordered edge pairs; reverse intervening sequence. Single-city relocations: cut one city and insert on an original nonincident edge, exactly n(n-2). Strict integer gains; original-snapshot endpoints checked.",
+  "dual": "Scale 1024, rooted one-tree. Root 0 and farthest from vertex 0 (lower index tie). Prim MST on all non-root vertices, then two distinct cheapest incident root edges; shifted integer weights c_ij*S+pi_i+pi_j. Start zero potentials. 8 blocks of 32 iterations, adjust step=max(1,floor(2*(U*S-dual)/(2^block*sum(degree-2)^2))). Update pi by step*(degree-2), clamp +/-2^34 for signed 64-bit safety. Interrupt root iteration only upon integer lower bound attaining U or a Hamiltonian one-tree; store actual Hamiltonian edges then. Maximum 49152 priced one-tree evaluations. Root order deterministic. Kruskal independently reproduces all retained minima.",
+  "checks": "Reconstruct every archived witness route length on separately recomputed integer distance matrix; all stored best neighbor moves reapplied; for fixed indices divisible by 6 independently build every legal neighbor permutation and recompute entire closed length to audit best and improvement count. Distinguish local radius certificates, global exact certificates and global intervals. Keep every size/family, changed 24 subset included.",
+  "membership": "No selection from these outcomes can become new promotion evidence. Source research files and inputs frozen on Rog before execution. Record actual CPU/wall, all priced local neighbor and one-tree calls, and certificate artifact SHA."
+}
