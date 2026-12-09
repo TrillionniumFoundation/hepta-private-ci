@@ -1,0 +1,21 @@
+{
+  "study": "hepta.absolute.conditional-mmd.560.frozen-public-encoder.v1",
+  "seed_domain": "hepta-ndu-absolute-560-456586-fresh-v1",
+  "scope": "The earlier 3186 paired differences and 560/410 transfer summaries are known. Measure the absolute conditional joint-output risk of the same frozen encoder policy on all 560 conditions with independently seeded native paths. Test risk caps 0.65 and 0.70 using a single two-sided interval.",
+  "allocation_base": 4096,
+  "shards": 4,
+  "allocation": "n_i=ceil(4096*p_i). Greedy descending n_i*(16+number_of_target_templates); break ties by ascending input index; choose lightest shard then smallest shard ID. All inputs included and two complete independent physical draws per cluster.",
+  "score": "Unbiased two-draw joint MMD squared with exact finite categorical integration and the original conditional target law. Retain all native files, frozen choices, actual streams, scores and raw archives. The cluster risk is in [-0.5,2] by kernel midpoint polarization. Pad its known range by 1e-10.",
+  "inference": "Previously recorded fresh-deployed encoder R_RB per input is the predictable center, clipped into range. Two tails, five fixed fractions of 1/max_i(p_i/n_i*width) and one fixed sample-size look. Simultaneous 95% via empirical Bernstein exponential inequality and Bonferroni over ten events. Interpret separately from previous relative study, and report uncertainty if an absolute cap remains undecided.",
+  "lambda_fractions": [
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.97
+  ],
+  "previous_frozen_predictions_sha256": "be615adb17961ed6336b39bfb43ec8b074e48b309544c51cc4bd0879ebd5e459",
+  "previous_frozen_parameters_sha256": "825cbeafbc68df64f880a4cb4b191246f156fc2cf14181b3064b8da3ec997d16",
+  "budget": "Original actual program price 65/140/155, hard cap 190. Assume independent new clusters under the stipulated conditional law, no new fitting.",
+  "audit": "Independently reprice complete physical records and raw logits with outward intervals. Bound the impact on all ten tail inversions. Enlarge the reporting guard if exact scoring exceeds 1e-9."
+}
