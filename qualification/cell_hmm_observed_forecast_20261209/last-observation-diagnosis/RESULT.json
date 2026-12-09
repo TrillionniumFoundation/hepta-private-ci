@@ -1,0 +1,316 @@
+{
+  "scope": "Secondary diagnosis planned after inspection of the published endpoint outcomes. One synthetic family, two fixed original repeats.",
+  "repeats": [
+    {
+      "repeat": 0,
+      "last_matches": 27,
+      "train_labels": 32,
+      "smoothed_match": 0.8235294117647058,
+      "slope": 1.5404450409471486,
+      "ordinary": {
+        "population": {
+          "population_nll": 0.6755450897369415,
+          "classification_error": 0.3125,
+          "expected_bernoulli_kl": 0.09683275346384407,
+          "spread_given_last_bit": [
+            0.0,
+            0.0
+          ]
+        },
+        "means_given_last_bit": [
+          -1.5404450409471486,
+          1.5404450409471486
+        ],
+        "predicted_class_agrees_with_last": 1.0,
+        "mean_prefix_controlled_flip": 3.0808900818942972,
+        "min_prefix_controlled_flip": 3.0808900818942972,
+        "max_prefix_controlled_flip": 3.0808900818942972,
+        "range_logit": [
+          -1.5404450409471486,
+          1.5404450409471486
+        ]
+      },
+      "kernel_profiles": {
+        "init": {
+          "population": {
+            "population_nll": 0.855988311339484,
+            "classification_error": 0.6989283561706543,
+            "expected_bernoulli_kl": 0.2772759750663866,
+            "spread_given_last_bit": [
+              0.21256598632517748,
+              0.21256598632517743
+            ]
+          },
+          "means_given_last_bit": [
+            0.47481997279391597,
+            -0.47481997279391597
+          ],
+          "predicted_class_agrees_with_last": 0.07082176208496094,
+          "mean_prefix_controlled_flip": -0.818641037881978,
+          "min_prefix_controlled_flip": -0.8476467211549035,
+          "max_prefix_controlled_flip": -0.7803268785516894,
+          "range_logit": [
+            -0.8382342263881024,
+            0.8382342263881024
+          ]
+        },
+        "bptt_replay": {
+          "population": {
+            "population_nll": 0.795286558767902,
+            "classification_error": 0.6820218563079834,
+            "expected_bernoulli_kl": 0.21657422249480457,
+            "spread_given_last_bit": [
+              0.14827465041009674,
+              0.1304810702442205
+            ]
+          },
+          "means_given_last_bit": [
+            0.07394039041377196,
+            -0.5311504976075571
+          ],
+          "predicted_class_agrees_with_last": 0.16215133666992188,
+          "mean_prefix_controlled_flip": -0.5205809502273091,
+          "min_prefix_controlled_flip": -0.5372677451297385,
+          "max_prefix_controlled_flip": -0.4839191641587244,
+          "range_logit": [
+            -0.7576231578385206,
+            0.323892734629618
+          ]
+        },
+        "trace_replay": {
+          "population": {
+            "population_nll": 0.795286558767902,
+            "classification_error": 0.6820218563079834,
+            "expected_bernoulli_kl": 0.21657422249480457,
+            "spread_given_last_bit": [
+              0.14827465041009674,
+              0.1304810702442205
+            ]
+          },
+          "means_given_last_bit": [
+            0.07394039041377197,
+            -0.5311504976075571
+          ],
+          "predicted_class_agrees_with_last": 0.16215133666992188,
+          "mean_prefix_controlled_flip": -0.5205809502273091,
+          "min_prefix_controlled_flip": -0.5372677451297385,
+          "max_prefix_controlled_flip": -0.4839191641587244,
+          "range_logit": [
+            -0.7576231578385206,
+            0.323892734629618
+          ]
+        },
+        "stale_trace": {
+          "population": {
+            "population_nll": 0.7952226501554076,
+            "classification_error": 0.6820218563079834,
+            "expected_bernoulli_kl": 0.21651031388231023,
+            "spread_given_last_bit": [
+              0.14777696838510795,
+              0.12992217371678733
+            ]
+          },
+          "means_given_last_bit": [
+            0.07215662084479482,
+            -0.5324024442152612
+          ],
+          "predicted_class_agrees_with_last": 0.16215133666992188,
+          "mean_prefix_controlled_flip": -0.5202635388507515,
+          "min_prefix_controlled_flip": -0.5369404475855053,
+          "max_prefix_controlled_flip": -0.48359936616346283,
+          "range_logit": [
+            -0.7579060259357021,
+            0.3212427574357297
+          ]
+        },
+        "constructive_last_bit": {
+          "population": {
+            "population_nll": 0.6755448684754803,
+            "classification_error": 0.3125,
+            "expected_bernoulli_kl": 0.09683253220238293,
+            "spread_given_last_bit": [
+              2.977479786059334e-07,
+              2.977479786059334e-07
+            ]
+          },
+          "means_given_last_bit": [
+            -1.5404442086268542,
+            1.5404442086268542
+          ],
+          "predicted_class_agrees_with_last": 1.0,
+          "mean_prefix_controlled_flip": 3.080888033105993,
+          "min_prefix_controlled_flip": 3.0808880331059925,
+          "max_prefix_controlled_flip": 3.080888033105993,
+          "range_logit": [
+            -1.5404450409471486,
+            1.5404450409471486
+          ],
+          "max_observed_logit_gap_error": 2.0487883043429633e-06,
+          "analytic_bound": 3.485416831019704e-06
+        }
+      },
+      "bptt_minus_initial_nll": -0.06070175257158206,
+      "bptt_minus_initial_error": -0.0169064998626709,
+      "bptt_minus_fitted_last_nll": 0.1197414690309605
+    },
+    {
+      "repeat": 1,
+      "last_matches": 21,
+      "train_labels": 32,
+      "smoothed_match": 0.6470588235294118,
+      "slope": 0.6061358035703157,
+      "ordinary": {
+        "population": {
+          "population_nll": 0.6247355098735692,
+          "classification_error": 0.3125,
+          "expected_bernoulli_kl": 0.04602317360047175,
+          "spread_given_last_bit": [
+            0.0,
+            0.0
+          ]
+        },
+        "means_given_last_bit": [
+          -0.6061358035703157,
+          0.6061358035703157
+        ],
+        "predicted_class_agrees_with_last": 1.0,
+        "mean_prefix_controlled_flip": 1.2122716071406314,
+        "min_prefix_controlled_flip": 1.2122716071406314,
+        "max_prefix_controlled_flip": 1.2122716071406314,
+        "range_logit": [
+          -0.6061358035703157,
+          0.6061358035703157
+        ]
+      },
+      "kernel_profiles": {
+        "init": {
+          "population": {
+            "population_nll": 0.6931524075732112,
+            "classification_error": 0.4966738820075989,
+            "expected_bernoulli_kl": 0.11444007130011379,
+            "spread_given_last_bit": [
+              0.0009723571219681371,
+              0.0009723571219679705
+            ]
+          },
+          "means_given_last_bit": [
+            0.000405394769884167,
+            -0.000405394769884167
+          ],
+          "predicted_class_agrees_with_last": 0.37298786640167236,
+          "mean_prefix_controlled_flip": -0.0010629911081200243,
+          "min_prefix_controlled_flip": -0.0010652108481392342,
+          "max_prefix_controlled_flip": -0.0010618974194779168,
+          "range_logit": [
+            -0.002475770157447158,
+            0.002475770157447158
+          ]
+        },
+        "bptt_replay": {
+          "population": {
+            "population_nll": 0.6917937009788214,
+            "classification_error": 0.41819173097610474,
+            "expected_bernoulli_kl": 0.11308136470572404,
+            "spread_given_last_bit": [
+              0.003838121419661833,
+              0.003837206426327233
+            ]
+          },
+          "means_given_last_bit": [
+            0.0031063855570420923,
+            0.012214247429951173
+          ],
+          "predicted_class_agrees_with_last": 0.628185510635376,
+          "mean_prefix_controlled_flip": 0.007289074470478636,
+          "min_prefix_controlled_flip": 0.007280151416027088,
+          "max_prefix_controlled_flip": 0.007292688811727748,
+          "range_logit": [
+            -0.0036571997903258762,
+            0.018975574689991614
+          ]
+        },
+        "trace_replay": {
+          "population": {
+            "population_nll": 0.6917937009788214,
+            "classification_error": 0.41819173097610474,
+            "expected_bernoulli_kl": 0.11308136470572404,
+            "spread_given_last_bit": [
+              0.003838121419661833,
+              0.003837206426327233
+            ]
+          },
+          "means_given_last_bit": [
+            0.0031063855570420944,
+            0.012214247429951175
+          ],
+          "predicted_class_agrees_with_last": 0.628185510635376,
+          "mean_prefix_controlled_flip": 0.007289074470478636,
+          "min_prefix_controlled_flip": 0.00728015141602709,
+          "max_prefix_controlled_flip": 0.007292688811727746,
+          "range_logit": [
+            -0.003657199790325871,
+            0.018975574689991614
+          ]
+        },
+        "stale_trace": {
+          "population": {
+            "population_nll": 0.6917609021833819,
+            "classification_error": 0.41819173097610474,
+            "expected_bernoulli_kl": 0.11304856591028448,
+            "spread_given_last_bit": [
+              0.003938170107664507,
+              0.003937010099173244
+            ]
+          },
+          "means_given_last_bit": [
+            0.0030263788914851406,
+            0.012342110201678077
+          ],
+          "predicted_class_agrees_with_last": 0.628185510635376,
+          "mean_prefix_controlled_flip": 0.007448649261666765,
+          "min_prefix_controlled_flip": 0.007439222911323654,
+          "max_prefix_controlled_flip": 0.007452294419847361,
+          "range_logit": [
+            -0.003913249132377445,
+            0.01927879750300926
+          ]
+        },
+        "constructive_last_bit": {
+          "population": {
+            "population_nll": 0.6247354806058818,
+            "classification_error": 0.3125,
+            "expected_bernoulli_kl": 0.046023144332784385,
+            "spread_given_last_bit": [
+              1.8410558350057116e-07,
+              1.841055835560823e-07
+            ]
+          },
+          "means_given_last_bit": [
+            -0.6061354760681218,
+            0.6061354760681218
+          ],
+          "predicted_class_agrees_with_last": 1.0,
+          "mean_prefix_controlled_flip": 1.2122708009814294,
+          "min_prefix_controlled_flip": 1.2122708009814291,
+          "max_prefix_controlled_flip": 1.2122708009814294,
+          "range_logit": [
+            -0.6061358035703157,
+            0.6061358035703157
+          ],
+          "max_observed_logit_gap_error": 8.061592021713082e-07,
+          "analytic_bound": 1.3714451833664049e-06
+        }
+      },
+      "bptt_minus_initial_nll": -0.001358706594389747,
+      "bptt_minus_initial_error": -0.07848215103149414,
+      "bptt_minus_fitted_last_nll": 0.06705819110525224
+    }
+  ],
+  "allowed_labels_per_fit": 32,
+  "closed_form_fits": 2,
+  "scalar_replica_forecasts": 2560,
+  "scalar_recurrence_steps": 20480,
+  "additional_model_source_imports": 0,
+  "optimizer_steps": 0,
+  "new_samples": 0
+}
