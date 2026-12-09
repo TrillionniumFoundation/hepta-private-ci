@@ -1,0 +1,251 @@
+{
+  "schema": "hepta.formal-runtime-tracing-diagnostic.preregistration.v1",
+  "reference": {
+    "repo": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "1aea7317af7a4ce6b69422fabc5758b6e18f5a23",
+    "file": "qualification/cell_diag_optimizer_transition_20261208/RESULTS.json",
+    "git_blob": "fdecfc7eac90742c55ae448e8b7d10e3c0daa2c0",
+    "field": "environment.python",
+    "note": "Published prior and independently compared by collecting host; no interpreter image/cryptographic quote is available."
+  },
+  "allowed_profiles": [
+    {
+      "implementation": "CPython",
+      "executable": "/usr/bin/python3",
+      "sys_version": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+      "version_info": [
+        3,
+        13,
+        18,
+        "final",
+        0
+      ]
+    }
+  ],
+  "source_antecedent_offline_origs_sha": "fa41953bd9c6f31a2a210e13e7545788f458af9ef736a31b4084f9e067a8a316",
+  "predeclared_sequences": {
+    "normal_value/return_value": [
+      [
+        "PY_START",
+        "NoneType"
+      ],
+      [
+        "PY_RETURN",
+        "int"
+      ]
+    ],
+    "normal_none/return_none": [
+      [
+        "PY_START",
+        "NoneType"
+      ],
+      [
+        "PY_RETURN",
+        "NoneType"
+      ]
+    ],
+    "handled/handled": [
+      [
+        "PY_START",
+        "NoneType"
+      ],
+      [
+        "RAISE",
+        "ValueError"
+      ],
+      [
+        "EXCEPTION_HANDLED",
+        "ValueError"
+      ],
+      [
+        "PY_RETURN",
+        "int"
+      ]
+    ],
+    "parent_handles/parent_handles": [
+      [
+        "PY_START",
+        "NoneType"
+      ],
+      [
+        "RAISE",
+        "ValueError"
+      ],
+      [
+        "EXCEPTION_HANDLED",
+        "ValueError"
+      ],
+      [
+        "PY_RETURN",
+        "NoneType"
+      ]
+    ],
+    "parent_handles/raising_leaf": [
+      [
+        "PY_START",
+        "NoneType"
+      ],
+      [
+        "RAISE",
+        "ValueError"
+      ],
+      [
+        "PY_UNWIND",
+        "ValueError"
+      ]
+    ],
+    "unhandled/raising_leaf": [
+      [
+        "PY_START",
+        "NoneType"
+      ],
+      [
+        "RAISE",
+        "ValueError"
+      ],
+      [
+        "PY_UNWIND",
+        "ValueError"
+      ]
+    ],
+    "reraise/bare_reraise": [
+      [
+        "PY_START",
+        "NoneType"
+      ],
+      [
+        "RAISE",
+        "ValueError"
+      ],
+      [
+        "EXCEPTION_HANDLED",
+        "ValueError"
+      ],
+      [
+        "RERAISE",
+        "ValueError"
+      ],
+      [
+        "EXCEPTION_HANDLED",
+        "ValueError"
+      ],
+      [
+        "RERAISE",
+        "ValueError"
+      ],
+      [
+        "PY_UNWIND",
+        "ValueError"
+      ]
+    ],
+    "reraise/raising_leaf": [
+      [
+        "PY_START",
+        "NoneType"
+      ],
+      [
+        "RAISE",
+        "ValueError"
+      ],
+      [
+        "PY_UNWIND",
+        "ValueError"
+      ]
+    ],
+    "generator_close/yields": [
+      [
+        "PY_START",
+        "NoneType"
+      ],
+      [
+        "PY_YIELD",
+        "int"
+      ],
+      [
+        "PY_THROW",
+        "GeneratorExit"
+      ],
+      [
+        "RAISE",
+        "GeneratorExit"
+      ],
+      [
+        "EXCEPTION_HANDLED",
+        "GeneratorExit"
+      ],
+      [
+        "RERAISE",
+        "GeneratorExit"
+      ],
+      [
+        "PY_UNWIND",
+        "GeneratorExit"
+      ]
+    ],
+    "generator_exhaust/yields": [
+      [
+        "PY_START",
+        "NoneType"
+      ],
+      [
+        "PY_YIELD",
+        "int"
+      ],
+      [
+        "PY_RESUME",
+        "NoneType"
+      ],
+      [
+        "PY_YIELD",
+        "NoneType"
+      ],
+      [
+        "PY_RESUME",
+        "NoneType"
+      ],
+      [
+        "PY_RETURN",
+        "str"
+      ]
+    ]
+  },
+  "sequence_semantics": "Compare 10 per-case/per-leaf source-filtered event and value-type sequences against the only independently complete prior fixture result CPython3.14.4. Offsets differ between versions and are retained, not identified across bytecode versions; exact events required. Any unanticipated protocol is unknown, not proof of Python defect.",
+  "account": {
+    "provider": "colab",
+    "allowed_account": "sunfo",
+    "uid_digest": "1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9",
+    "accelerator": "cpu",
+    "require_active_runtime_count": 0,
+    "auto_rotate": false,
+    "unsafe_old_account_excluded": true
+  },
+  "request_id": "hepta-hmm-runtime-trace-043f-20261209-colab-v3",
+  "budget": {
+    "plans": 1,
+    "executes": 1,
+    "fixtures": 8,
+    "monitored_code_groups": 10,
+    "model_calls": 0,
+    "optimizer_calls": 0,
+    "scientific_evaluation_rows": 0,
+    "rng_draws": 0,
+    "external_network_calls_by_payload": 0,
+    "time_limit_s": 70,
+    "returned_artifacts": [
+      "trace-control.json",
+      "trace-events.json"
+    ],
+    "max_single_artifact_bytes": 32768,
+    "max_raw_events": 75
+  },
+  "domain": "Diagnostic of CPython events in this fixed tiny stdlib fixture; no conclusion about which original HMM measurement produced an exception.",
+  "outcomes": {
+    "runtime_mismatch": "UNKNOWN_RUNTIME_PROFILE (zero monitored fixture starts)",
+    "not_ready": "NOT_EXECUTED",
+    "complete": "All eight fixtures, exact sequences/declared source, retained normal and unwind distinction, negative control, and externally verified bytes",
+    "missing_terminal": "UNKNOWN_FAIL_CLOSED original FAIL preserved",
+    "unexpected_sequence": "UNEXPLAINED_EVENT_SEQUENCE: diagnostic failed, preserve raw events",
+    "transport": "Report separately whether formal collect obtains both artifacts matching provider and checksum + verified bytes; no replacement submission.",
+    "future_training": "Not part of this experiment; a smaller evidence file proves only that file size and current path."
+  }
+}

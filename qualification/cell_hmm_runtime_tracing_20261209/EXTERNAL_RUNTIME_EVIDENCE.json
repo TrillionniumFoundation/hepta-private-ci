@@ -1,0 +1,455 @@
+{
+  "schema": "hepta.optimizer-transition.results.v1",
+  "attempted_cases": 3,
+  "completed_cases": 3,
+  "passed_cases": 3,
+  "cases": [
+    {
+      "id": "ordinary_transition",
+      "completed": true,
+      "passed": true,
+      "result": {
+        "fit_states_bitwise_equal": true,
+        "trace_candidate_max_state_error": 0.0,
+        "raw_gradient_norm": 0.9244864003083288,
+        "gradient_cap": 0.25,
+        "zero_signal_preserved_all_state": true
+      }
+    },
+    {
+      "id": "delayed_feedback_rebase",
+      "completed": true,
+      "passed": true,
+      "result": {
+        "pending_without_source_calls": true,
+        "same_target_evidence_id": "optimizer-transition:delayed:recorded-class0",
+        "original_new_target_max_state_error": 0.0,
+        "stale_gradient_max_difference": 0.00996191783655942,
+        "post_update_actual_target_losses": {
+          "rebased": 0.41550203798865937,
+          "explicit_stale": 0.41553437441527125
+        },
+        "loss_order_gate": null,
+        "scope": "Stale comparison is a distinct declared algorithm; no universal harm claim"
+      }
+    },
+    {
+      "id": "moment_identity",
+      "completed": true,
+      "passed": true,
+      "result": {
+        "derivative_identity_equal": true,
+        "optimizer_identity_equal": false,
+        "source_gradient_by0": -0.3329556022478289,
+        "unclipped_gradient_norm": 0.9244864003083288,
+        "updates": {
+          "positive": {
+            "actual_m_v_p": [
+              0.19170443977521712,
+              0.12498585943306821,
+              -0.0033828033466947903
+            ],
+            "independent_m_v_p": [
+              0.19170443977521712,
+              0.12498585943306821,
+              -0.0033828033466947903
+            ],
+            "parameter_delta": -0.0003828033950765701,
+            "output_digest": "0dfb4a5cc7d204f021eb6d1f606a349ba6efaab28943d4076b67fd242c8acd1c"
+          },
+          "negative": {
+            "actual_m_v_p": [
+              -0.2582955602247829,
+              0.12498585943306821,
+              -0.0024842246388336597
+            ],
+            "independent_m_v_p": [
+              -0.2582955602247829,
+              0.12498585943306821,
+              -0.0024842246388336597
+            ],
+            "parameter_delta": 0.0005157753127845604,
+            "output_digest": "3088b4539cd177d1f39f48711edf6591298ddce27e9b6bb9b6d9db673a8283a0"
+          }
+        }
+      }
+    }
+  ],
+  "plan_sha256": "2e3b00fa6b5de6d951eee08fbe3932b7f2c0dca375091114177927dc232d8226",
+  "new_independent_tasks": 0,
+  "source_calls_main": {
+    "original.__init__": {
+      "attempted": 2,
+      "returned": 2,
+      "nonnull_returned": 0,
+      "return_events": 2,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "original.initial_state": {
+      "attempted": 4,
+      "returned": 4,
+      "nonnull_returned": 4,
+      "return_events": 4,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "original._step": {
+      "attempted": 7,
+      "returned": 7,
+      "nonnull_returned": 7,
+      "return_events": 7,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "original._head": {
+      "attempted": 4,
+      "returned": 4,
+      "nonnull_returned": 4,
+      "return_events": 4,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "original._coarsened_loss_and_gradient": {
+      "attempted": 4,
+      "returned": 4,
+      "nonnull_returned": 4,
+      "return_events": 4,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "original.forward": {
+      "attempted": 4,
+      "returned": 4,
+      "nonnull_returned": 4,
+      "return_events": 4,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "original.loss_and_grads": {
+      "attempted": 4,
+      "returned": 4,
+      "nonnull_returned": 4,
+      "return_events": 4,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "original.fit_step": {
+      "attempted": 4,
+      "returned": 4,
+      "nonnull_returned": 4,
+      "return_events": 4,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "original.save": {
+      "attempted": 0,
+      "returned": 0,
+      "nonnull_returned": 0,
+      "return_events": 0,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "original.load": {
+      "attempted": 0,
+      "returned": 0,
+      "nonnull_returned": 0,
+      "return_events": 0,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "candidate.__init__": {
+      "attempted": 5,
+      "returned": 5,
+      "nonnull_returned": 0,
+      "return_events": 5,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "candidate.initial_state": {
+      "attempted": 9,
+      "returned": 9,
+      "nonnull_returned": 9,
+      "return_events": 9,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "candidate._step": {
+      "attempted": 16,
+      "returned": 16,
+      "nonnull_returned": 16,
+      "return_events": 16,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "candidate._head": {
+      "attempted": 8,
+      "returned": 8,
+      "nonnull_returned": 8,
+      "return_events": 8,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "candidate._coarsened_loss_and_gradient": {
+      "attempted": 8,
+      "returned": 8,
+      "nonnull_returned": 8,
+      "return_events": 8,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "candidate.forward": {
+      "attempted": 4,
+      "returned": 4,
+      "nonnull_returned": 4,
+      "return_events": 4,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "candidate.loss_and_grads": {
+      "attempted": 2,
+      "returned": 2,
+      "nonnull_returned": 2,
+      "return_events": 2,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "candidate.fit_step": {
+      "attempted": 2,
+      "returned": 2,
+      "nonnull_returned": 2,
+      "return_events": 2,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "candidate._apply_gradients": {
+      "attempted": 7,
+      "returned": 7,
+      "nonnull_returned": 7,
+      "return_events": 7,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "candidate.save": {
+      "attempted": 4,
+      "returned": 4,
+      "nonnull_returned": 4,
+      "return_events": 4,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "candidate.load": {
+      "attempted": 0,
+      "returned": 0,
+      "nonnull_returned": 0,
+      "return_events": 0,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    }
+  },
+  "cold_attempted": true,
+  "cold_command": [
+    "/usr/bin/python3",
+    "/content/hepta_jobs/5da7deb5-e6da-4aec-b792-795743907143/work/diag-optimizer-transition-v1/source/cold_readback.py",
+    "/content/hepta_jobs/5da7deb5-e6da-4aec-b792-795743907143/work/diag-optimizer-transition-v1/source/results"
+  ],
+  "cold_returncode": 0,
+  "source_calls_total": {
+    "original.__init__": {
+      "attempted": 2,
+      "returned": 2,
+      "nonnull_returned": 0,
+      "return_events": 2,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "original.initial_state": {
+      "attempted": 4,
+      "returned": 4,
+      "nonnull_returned": 4,
+      "return_events": 4,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "original._step": {
+      "attempted": 7,
+      "returned": 7,
+      "nonnull_returned": 7,
+      "return_events": 7,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "original._head": {
+      "attempted": 4,
+      "returned": 4,
+      "nonnull_returned": 4,
+      "return_events": 4,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "original._coarsened_loss_and_gradient": {
+      "attempted": 4,
+      "returned": 4,
+      "nonnull_returned": 4,
+      "return_events": 4,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "original.forward": {
+      "attempted": 4,
+      "returned": 4,
+      "nonnull_returned": 4,
+      "return_events": 4,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "original.loss_and_grads": {
+      "attempted": 4,
+      "returned": 4,
+      "nonnull_returned": 4,
+      "return_events": 4,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "original.fit_step": {
+      "attempted": 4,
+      "returned": 4,
+      "nonnull_returned": 4,
+      "return_events": 4,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "original.save": {
+      "attempted": 0,
+      "returned": 0,
+      "nonnull_returned": 0,
+      "return_events": 0,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "original.load": {
+      "attempted": 0,
+      "returned": 0,
+      "nonnull_returned": 0,
+      "return_events": 0,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "candidate.__init__": {
+      "attempted": 9,
+      "returned": 9,
+      "nonnull_returned": 0,
+      "return_events": 9,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "candidate.initial_state": {
+      "attempted": 9,
+      "returned": 9,
+      "nonnull_returned": 9,
+      "return_events": 9,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "candidate._step": {
+      "attempted": 16,
+      "returned": 16,
+      "nonnull_returned": 16,
+      "return_events": 16,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "candidate._head": {
+      "attempted": 8,
+      "returned": 8,
+      "nonnull_returned": 8,
+      "return_events": 8,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "candidate._coarsened_loss_and_gradient": {
+      "attempted": 8,
+      "returned": 8,
+      "nonnull_returned": 8,
+      "return_events": 8,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "candidate.forward": {
+      "attempted": 4,
+      "returned": 4,
+      "nonnull_returned": 4,
+      "return_events": 4,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "candidate.loss_and_grads": {
+      "attempted": 2,
+      "returned": 2,
+      "nonnull_returned": 2,
+      "return_events": 2,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "candidate.fit_step": {
+      "attempted": 2,
+      "returned": 2,
+      "nonnull_returned": 2,
+      "return_events": 2,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "candidate._apply_gradients": {
+      "attempted": 7,
+      "returned": 7,
+      "nonnull_returned": 7,
+      "return_events": 7,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "candidate.save": {
+      "attempted": 4,
+      "returned": 4,
+      "nonnull_returned": 4,
+      "return_events": 4,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    },
+    "candidate.load": {
+      "attempted": 4,
+      "returned": 4,
+      "nonnull_returned": 4,
+      "return_events": 4,
+      "exception_events": 0,
+      "returns_after_exception": 0
+    }
+  },
+  "physical_optimizer_steps": 9,
+  "all_checks_passed": true,
+  "source_count_gate": true,
+  "fit_attempts": 6,
+  "fit_completed": 6,
+  "observed_step_counter_increments": {
+    "original_inline": 3,
+    "shared_tail": 6,
+    "shared_tail_returns_observed": 7,
+    "scope": "Partial counter changes remain evidence on failure; not automatically successful full updates"
+  },
+  "wall_s": 0.7852140710000128,
+  "environment": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "numpy": "2.4.6"
+  },
+  "cpu_usage": {
+    "main": {
+      "user_s": 0.60664,
+      "system_s": 0.049887999999999995,
+      "maxrss_KiB": 40600
+    },
+    "cold_child": {
+      "user_s": 0.28532399999999997,
+      "system_s": 0.032466999999999996,
+      "maxrss_KiB": 40600
+    }
+  }
+}
