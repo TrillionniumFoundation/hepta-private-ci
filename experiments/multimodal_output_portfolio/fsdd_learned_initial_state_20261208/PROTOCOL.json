@@ -1,0 +1,52 @@
+{
+  "ROG_environment_sha256": "7a231d873a3a955cd12c1bb09a39193ba66dd054e7b551ff5d5ef47ff2cb888b",
+  "arms": [
+    "original_frozen_encoder",
+    "frozen_template_encoder",
+    "learned_initial_encoder",
+    "external_dtw_reference"
+  ],
+  "data": "FSDD CC BY-SA 4.0; Jakobovski/free-spoken-digit-dataset Git 26eb9aaf76e81b692f806f9140c2d2777410d7a1. Original four training voices, repetitions 5–12, 320 unchanged files. Test theo/yweweler repetitions 20–24, 100 distinct new recordings disjoint from all 420 files in v1. Those two speakers were seen in project development. All endpoints reported. No significance claim across voices.",
+  "data_manifest_sha256": "90b251bd6e4ae2f6a0e4c74b44304ed208c59e8e4b75bea589a9415a8b2e01df",
+  "execution": "One new owned ROG root; fixed Py3.12.3/Torch2.10.0+CPU environment, 1+1 threads, CPUQuota100/Nice10/MemoryMax2GiB. Distinct local original keys for pure features, four cache blocks, fit+delivery. Per-job wall600 seconds. No commercial/cloud provider SDK or optimizer outside this study. On interruption retain original key and complete available prefix. No dropping a code, case, arm, or endpoint and no replacing an unknown original. Weights_only files checked by original retained component receipts. Each phase writes exact-set+file hash index.",
+  "gradient_derivation_sha256": "d1f36255678cf7db1d04dbdbec8a0e5c942d1a350b880655e504c91d64cdc5ca",
+  "input_features": "Every system uses the same waveform. Pre-emphasis .97, 25 ms Hann/10 ms hop at 8 kHz, 256-point FFT, 32 mel triangular bands 40–3950Hz, log-power floor 1e-7, time interpolated to 32 positions. Fit band means/SD only on 320 training clips then tanh(z/2). Native public exposes the same 1024 values, unit audio mask, zero other media and neutral token.",
+  "native_condition": "Original hepta-17-32 physical generator, dt .5 shared, underlying sampled core fixed. Ten fixed orthogonal signed Walsh vectors with amplitude .75 are added to the original context; rebuild shared, initial four slots and native core content. Deployment samples categorical code once. Original baseline has no added code. Complete matching across arms/labels within one speaker/repetition for physical0, physical1, code selection, and independent emission roles, with distinct roles. All 11 effective initial conditions receive two registered physical transitions per row; derivative parameters are absent from the given-code transition. No generic continuous-code gradient claimed.",
+  "objective": "Finite conditional exact marginal over all codes and original 63x17 labels; use two original core draws each input/code; supervised CE=-(log p0+log p1)/2, proper q=(5-p0-p1+sum_k,l pi_k*pi_l*<a0k,a1l><b0k,b1l>)/6. Minimize mean q. Independent symbolic gate derivatives checked at first and last update in each of three phases on the learned gate, all 10250 parameters. Fixed finite cache permits learning; evaluation mean q and plug-in inverse are restricted to held-out utterances/two physical draws.",
+  "parent_original_data_sha256": "bb1d44244adc7e8001ef5357630f096d3faa7b84fd4c873ca62f08777d554c73",
+  "physical_full_model_file_sha256": "d504deeab761bd8b5edf6228510e64feacf884f0fd390eb018d0ac9d3dc8e009",
+  "physical_model_protocol_sha256": "d7ba29133c7164c5f461ad98b552a99699d5f6346435f1c5fbedb78230a03c7c",
+  "population": {
+    "acoustic_per_utterance": [
+      32,
+      32
+    ],
+    "actual_four_media_deliveries": 1300,
+    "actual_parameter_updates": 480,
+    "all_core_transitions": 10540,
+    "cache_cases_per_shard": 105,
+    "cache_shards": 4,
+    "code_choices_on_delivery": 800,
+    "direct_template_decisions": 100,
+    "independent_core_draws_per_condition": 2,
+    "media_files": 5200,
+    "native_conditions_per_case": 11,
+    "new_evaluation": 100,
+    "physical_cache_transitions": 9240,
+    "physical_delivery_replays": 1300,
+    "training": 320
+  },
+  "primary_comparison": "Unconditional learned_initial_encoder versus frozen_template_encoder at final_proper, on the 100 new recordings: lower mean paired q, together with actual registered text correctness, presented separately and per speaker. Unconditional equal-100-update final_CE comparison and original frozen encoder, frozen-template and external DTW reported. No tuning or repeat seed based on results. A tie or loss is retained.",
+  "profile": "hepta.fsdd.learned-categorical-initial-state.actual-native-delivery.v2",
+  "question": "For new recordings of two prior development speakers, does explicitly training the 10-code acoustic initial-state encoder change same-budget native text delivery relative to its frozen counterpart?",
+  "sources": {
+    "fit_code_mixture.py": "4798357b0d8ee86fb8372151d7f42b93b0ae6c833b24935fdbbe413cbe0511e3",
+    "native_code_bank.py": "93902309bda4d23762c4ff83c04091415bcbf621188865e794ee181528da8d06",
+    "prepare_data.py": "fba30e4d75d1e29d484938cac1fdbb0f7349adc4513ac6d244f90c6f622843cf",
+    "run_study.py": "2ced8f28f7aca4d500c0e45ef7ffa7c21f27a410fe5546500fde83a6db30e32e",
+    "speech_features.py": "73407a4fd3b1e7b7a15901a80c3b0a60df2f43fbd4755241b165a1f23bbddf6e"
+  },
+  "stage": "sealed_before_acoustic_template_or_neural_evaluation_on_the_100_new_utterances",
+  "template": "DTW on the identical 32x32 input, band 6, per-frame mean squared difference, divide cost by 32. Average each digit’s three closest training exemplars, divide negative distance by fixed temperature .015. Training queries exclude all examples of the same speaker. Evaluation uses four original training voices. Report standalone DTW distribution and physical registered emission, plus nearest single-template classification.",
+  "training": "Three native variants share identical original native 80x64+bias head, input/seed/schedule, 40 CE warmup, two independent 60-step forks from that same checkpoint with reset Adam state; one CE and one text-delta proper. All original/warm/final CE/final proper endpoints evaluated unconditionally. 160 actual full-batch updates per arm, 480 total, LR head .025, learned gate .0125, global gradient norm clip4. Gate starts at original train-speaker-excluded DTW logits, residual acoustic_flat/16 times W(1024,10)+b(10), W,b zero. Frozen gate has same complete physical code set but those parameters fixed. The trainable arm has 10250 additional adjustable parameters, reported. For the external baseline only the text logits are supplied by DTW; same registered four-media codec uses original native nontext emissions. External reference compute is lower than neural branches."
+}
