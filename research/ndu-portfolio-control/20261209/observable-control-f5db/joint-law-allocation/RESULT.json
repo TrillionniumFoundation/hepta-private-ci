@@ -1,0 +1,67 @@
+{
+  "all_examples_are_exact_control_problems_not_neural_quality_measurements": true,
+  "analytic_global_optimum": {
+    "costs": [
+      "3/4",
+      "17/20",
+      "9/10"
+    ],
+    "exact_optimal_multiplier": "1/2",
+    "inverse_optimum": "479/600",
+    "optimum_probabilities": [
+      "7/12",
+      "17/60",
+      "2/15"
+    ],
+    "risk_cap": "7/600",
+    "solver": {
+      "achieved_squared_joint_MMD": "849226866949770868580799217664/72790874310108184987867287144075",
+      "bisections": 48,
+      "full_dynamic_portfolio_globally_solved": false,
+      "global_harmonic_utility_gap_upper": "2981593849590561180076097759/163725358404043272497342562148040677785600",
+      "global_inverse_gap_upper": "2981593849590561180076097759/291067303829410262217497888263183427174400",
+      "global_inverse_lower_bound": "296486639408730602638726397609/371382011785466308106964172800",
+      "harmonic_utility": "295548725546448300/235946399227917587",
+      "inverse_costs": [
+        "3/4",
+        "17/20",
+        "9/10"
+      ],
+      "inverse_objective": "235946399227917587/295548725546448300",
+      "kernel": "Kronecker equality on the declared complete joint-output support",
+      "multiplier": "985162418488161/1970324836974592",
+      "neural_weights_optimized": false,
+      "probabilities": [
+        "3448068464708131/5910974510928966",
+        "8373880557149801/29554872554644830",
+        "1970324836977187/14777436277322415"
+      ],
+      "risk_cap": "7/600",
+      "schema": "hepta.finite-joint-law.convex-allocation.v1",
+      "target": [
+        "1/2",
+        "3/10",
+        "1/5"
+      ],
+      "termination": "active_risk_primal_dual_bracket"
+    },
+    "target": [
+      "1/2",
+      "3/10",
+      "1/5"
+    ],
+    "target_law_inverse_value": "81/100"
+  },
+  "exact_feasible_grid_comparisons": 11016,
+  "new_neural_forwards": 0,
+  "new_scientific_draws": 0,
+  "passed": true,
+  "schema": "hepta.finite-joint-law.exact-checks.v1",
+  "solved_convex_problems": 324,
+  "two_binary_modality_product_law": {
+    "exact_checks": 289,
+    "minimum_joint_risk": "1/4",
+    "not_a_lower_bound_for_the_existing_shared_latent_Hepta_model": true,
+    "shared_latent_joint_risk": "0"
+  }
+}

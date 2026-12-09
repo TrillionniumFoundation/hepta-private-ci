@@ -1,0 +1,9 @@
+set shell := ["bash", "-eu", "-o", "pipefail", "-c"]
+
+fmt:
+    rustfmt --edition 2021 allocator.rs allocator_tests.rs
+
+test:
+    mkdir -p build
+    rustc --edition 2021 --test -C overflow-checks=yes -D warnings allocator.rs -o build/allocator_tests
+    ./build/allocator_tests

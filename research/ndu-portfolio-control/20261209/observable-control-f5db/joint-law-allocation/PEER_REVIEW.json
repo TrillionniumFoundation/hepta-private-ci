@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.finite-joint-law-allocation.independent-peer.f5db.v1",
+  "reviewer": "portfolio_theory",
+  "status": "derivation_and_exact_solver_replay_passed",
+  "source_sha256": {
+    "solver.py": "99cedded13e3aa602aa2772796cfff173d0241746d9b6b5fe0319f71f28345f5",
+    "DERIVATION.zh-CN.md": "a2bddf3041dc7768bded91865f9483f6e66703565871ffb7bd2591b99fbfb212",
+    "check_solver.py": "11b81fabd238c7df6161d2462bbd18cff86c68d7606b3002af2ef0e534d6a85d",
+    "RESULT.json": "0636ef0ef0567b0c6cbf92841d74d3214e93735c7827f648a9d8305f27cdabb4"
+  },
+  "mathematical_checks": {
+    "NDU_linear_reduction": "For the explicitly fixed information timing and outcome-independent i>=0,beta>0, U=i+beta/(c.p) is strictly decreasing in the positive inverse continuation c.p. The stated equivalence is correct. It does not commute through additional conditional revelations or action-dependent preferences; the text expressly excludes those cases.",
+    "kernel_scope": "Kronecker equality of complete joint outputs gives MMD^2=||p-q||_2^2, and G=1+k gives c_j=1-q_j/2. A general media Gram matrix is not covered by this Euclidean solver.",
+    "projection_and_lambda_monotonicity": "Completing the square yields simplex projection of q-c/(2lambda). Strong convexity at lambda>0 gives uniqueness. Adding the two penalized minimizer inequalities proves risk nonincreasing with lambda; the actual finite bisection keeps a feasible high endpoint.",
+    "rational_high_bracket": "Let x=||c||^2/rho>0. Projection nonexpansivity gives R(p_lambda,q)<=||c||^2/(4lambda^2). With lambda=max(1,x), x/[4max(1,x)^2]<=1/4<=1, proving feasibility. This initial bound is conservative but valid.",
+    "lambda_zero_and_zero_radius": "The projected target restricted to the minimum-cost face is the closest point on that face; checking it is the correct feasibility test for a lambda0 optimum. rho0 has unique feasible p=q and needs no Slater argument.",
+    "dual_gap": "Each reported d(lambda) is the exact infimum of the Lagrangian over the simplex, so weak duality yields d(lambda)<=primal optimum. Maximum across tried multipliers and min(c) remains valid. Returned feasible c.p minus that lower bound is an actual global objective gap, even before bisection convergence.",
+    "relative_Slater": "For rho>0 even when q has zero coordinates, mix q with an arbitrarily small positive mass of the uniform law. The resulting point is in the relative interior of the simplex and has risk<rho. Thus the stated relative Slater condition is available.",
+    "utility_and_cost_error": "Positivity c_j>=c_min ensures utility suboptimality <= gap/c_min^2, multiplied by beta for the common outer transformation. The same feasible set and sup-norm cost error epsilon give true cost loss <= estimated gap+2epsilon. Unknown q needs a separate risk-feasibility error bound.",
+    "dependence_obstruction": "The identity [1+(a-b)^2+a^2b^2]/4 is correct for an unconditional two-head product law. Conditional independence given the existing shared Hepta core does not imply that product law. The explicit warning against applying the1/4 lower bound to the actual model is necessary and correct."
+  },
+  "verification": {
+    "full_existing_RESULT_exactly_replayed": true,
+    "convex_problems": 324,
+    "feasible_grid_comparisons": 11016,
+    "additional_two_point_analytic_cases": [
+      {"q": ["1/2", "1/2"], "c": ["1/2", "1"], "rho": "1/8", "optimum": "5/8", "optimum_inside_exact_reported_bounds": true},
+      {"q": ["1", "0"], "c": ["1", "1/2"], "rho": "1/2", "optimum": "3/4", "optimum_inside_exact_reported_bounds": true}
+    ]
+  },
+  "blocking_findings": [],
+  "new_neural_calls": 0,
+  "new_scientific_draws": 0,
+  "alpha_reserved": false,
+  "current_primary_gate_modified": false,
+  "actual_neural_weight_or_full_dynamic_global_optimality_claimed": false
+}

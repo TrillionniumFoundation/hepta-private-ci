@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.native-integer-portfolio-allocation.actual-validation.v1",
+  "status": "passed",
+  "host": "rog",
+  "system": "Linux",
+  "machine": "x86_64",
+  "native_job_id": "1a25be11063-e37d-23fea",
+  "rustc_version": "1.100.0",
+  "rustc_commit": "0ef1bc386059596dada8fb65b50425aab2ea637a",
+  "llvm_version": "23.1.5",
+  "command": [
+    "/home/qian-qi/.cargo/bin/just",
+    "test"
+  ],
+  "frozen_compiled_files_after_run": {
+    "allocator.rs": {
+      "sha256": "e744b1fa28cd365409f96f52755403ee60599be9c7bd47e352656e7dd12865b2",
+      "bytes": 5118
+    },
+    "allocator_tests.rs": {
+      "sha256": "66de485627bb32f6c8f80d3affa7b54fa0683c744a56f905b322e195cbc6c88b",
+      "bytes": 3649
+    },
+    "justfile": {
+      "sha256": "5192f9a38e2a3c8c09e846053cc329c41fe22d35f7220c7f75ae6d77e0c86f11",
+      "bytes": 277
+    }
+  },
+  "authoritative_terminal": {
+    "at_unix_ms": 1796837812184,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a25be11063-e37d-23fea",
+    "launch_nonce": "8d827f7e7ee7c16c3d37fb49f02c66ee",
+    "log_bytes": {
+      "stderr": {
+        "seen": 140,
+        "stored": 140
+      },
+      "stdout": {
+        "seen": 384,
+        "stored": 384
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "rust_test_cases": 4,
+  "exhaustive_integer_optimization_problems": 12096,
+  "all_feasible_three_channel_allocations_enumerated_per_problem": true,
+  "global_objective_matches_independent_exhaustive_enumeration": true,
+  "large_capacity": 1000000000,
+  "largest_input_channel_count": 64,
+  "maximum_threshold_iterations": 41,
+  "compiled_with_overflow_checks": true,
+  "compiled_with_warnings_as_errors": true,
+  "third_party_dependencies": 0,
+  "new_neural_forwards": 0,
+  "new_optimizer_updates": 0,
+  "new_scientific_random_draws": 0,
+  "alpha_reserved": false,
+  "parameters_or_main_runtime_mutated": false,
+  "scope": "Exact integer optimization of a fixed local resource objective; score learning, physical task scheduling and complete dynamic optimality remain separate."
+}
