@@ -28,6 +28,20 @@ where
         })
     }
 
+    /// Read a fresh current observation from the trusted owner on each call.
+    pub fn execute_request_set_with_context<F>(
+        &mut self,
+        request_set: &GrantRequestSetV1,
+        mut current_context: F,
+    ) -> Result<PlannerExecutionBatchV1, PlannerExecutionError>
+    where
+        F: FnMut() -> Result<CurrentExecutionContextV1, PlannerExecutionError>,
+    {
+        self.execute_request_set_with_clock(request_set, || {
+            Ok(current_context()?.observed_at_micros)
+        })
+    }
+
     /// The selected host supplies one current monotonic domain. The same clock
     /// is re-read after authority and persistence and before every dispatch.
     pub fn execute_request_set_with_clock<F>(
@@ -109,6 +123,7 @@ where
                             stage: IndeterminateStageV1::Authority,
                             request_digest,
                             grant_digest: None,
+                            execution_context: ExecutionContextEvidenceV1::LegacyUnqualified,
                             final_payload_digest: request.final_payload_digest,
                             observation_digest: request_digest,
                             expires_at_micros: request.expires_at_micros,
@@ -138,6 +153,7 @@ where
                                 stage: IndeterminateStageV1::Authority,
                                 request_digest,
                                 grant_digest: None,
+                                execution_context: ExecutionContextEvidenceV1::LegacyUnqualified,
                                 final_payload_digest: request.final_payload_digest,
                                 observation_digest: observation.observation_digest,
                                 expires_at_micros: request.expires_at_micros,
@@ -152,7 +168,7 @@ where
                         PlannerBodyKindV1::AuthorityGrant,
                         grant.grant_digest,
                         request_digest,
-                        &grant.canonical_body,
+                        &canonical_grant_record_body(&grant),
                     )?;
                     // Persistence may have consumed the remaining lease.
                     let dispatch_time = checked_time()?;
@@ -167,6 +183,7 @@ where
                                     stage: IndeterminateStageV1::Effect,
                                     request_digest,
                                     grant_digest: Some(grant.grant_digest),
+                                    execution_context: grant.execution_context,
                                     final_payload_digest: request.final_payload_digest,
                                     observation_digest: grant.grant_digest,
                                     expires_at_micros: request.expires_at_micros,
@@ -204,6 +221,7 @@ where
                                     stage: IndeterminateStageV1::Effect,
                                     request_digest,
                                     grant_digest: Some(grant.grant_digest),
+                                    execution_context: grant.execution_context,
                                     final_payload_digest: request.final_payload_digest,
                                     observation_digest: terminal.terminal_digest,
                                     expires_at_micros: request.expires_at_micros,
@@ -266,7 +284,7 @@ where
                     .parent_digest()
                     .ok_or(PlannerExecutionError::ReconciliationBindingMismatch)?;
                 if grants_by_request
-                    .insert(parent, grant.semantic_digest())
+                    .insert(parent, grant)
                     .is_some()
                 {
                     return Err(PlannerExecutionError::ReconciliationBindingMismatch);
@@ -274,7 +292,7 @@ where
             }
         }
         let mut pending = Vec::new();
-        for body in bodies {
+        for body in &bodies {
             if body.kind() != PlannerBodyKindV1::AuthorityRequest {
                 continue;
             }
@@ -282,7 +300,16 @@ where
             if grant_request_digest(&request) != body.semantic_digest() {
                 return Err(PlannerExecutionError::ReconciliationBindingMismatch);
             }
-            let grant_digest = grants_by_request.get(&body.semantic_digest()).copied();
+            let grant = grants_by_request.get(&body.semantic_digest());
+            let grant_digest = grant.map(|grant| grant.semantic_digest());
+            let execution_context = match grant {
+                Some(grant) => archived_grant_context(
+                    grant.bytes(),
+                    &request,
+                    grant.semantic_digest(),
+                )?,
+                None => ExecutionContextEvidenceV1::LegacyUnqualified,
+            };
             pending.push(PlannerIndeterminateV1 {
                 stage: if grant_digest.is_some() {
                     IndeterminateStageV1::Effect
@@ -291,6 +318,7 @@ where
                 },
                 request_digest: body.semantic_digest(),
                 grant_digest,
+                execution_context,
                 final_payload_digest: request.final_payload_digest,
                 observation_digest: grant_digest.unwrap_or(body.semantic_digest()),
                 expires_at_micros: request.expires_at_micros,

@@ -109,12 +109,16 @@ fn validate_pending(
             .ok_or(PlannerExecutionError::ReconciliationBindingMismatch)?;
         if grant.kind() != PlannerBodyKindV1::AuthorityGrant
             || grant.parent_digest() != Some(pending.request_digest)
+            || archived_grant_context(grant.bytes(), &request, grant_digest)?
+                != pending.execution_context
         {
             return Err(invalid);
         }
         grant_digest
     } else {
-        if pending.stage != IndeterminateStageV1::Authority {
+        if pending.stage != IndeterminateStageV1::Authority
+            || pending.execution_context != ExecutionContextEvidenceV1::LegacyUnqualified
+        {
             return Err(invalid);
         }
         pending.request_digest

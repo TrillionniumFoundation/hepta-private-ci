@@ -161,7 +161,18 @@ pub fn authority_observation_digest(observation: &SignedAuthorityObservationV1) 
 }
 
 pub fn authority_grant_digest(grant: &VerifiedExecutionGrantV1) -> Digest32 {
-    let mut bytes = b"hepta.control.authority-grant-binding.v1".to_vec();
+    let mut bytes = match grant.execution_context {
+        ExecutionContextEvidenceV1::LegacyUnqualified => {
+            b"hepta.control.authority-grant-binding.v1".to_vec()
+        }
+        ExecutionContextEvidenceV1::Bound(binding) => {
+            let mut bytes = b"hepta.control.authority-grant-binding.v2".to_vec();
+            push_digest(&mut bytes, binding.revocation_frontier_digest);
+            push_digest(&mut bytes, binding.authority_policy_digest);
+            push_digest(&mut bytes, binding.executor_generation_digest);
+            bytes
+        }
+    };
     push_digest(&mut bytes, grant.request_digest);
     push_digest(&mut bytes, grant.final_payload_digest);
     push_digest(&mut bytes, grant.issuer_identity_digest);
@@ -176,12 +187,13 @@ pub fn authority_grant_digest(grant: &VerifiedExecutionGrantV1) -> Digest32 {
 }
 
 pub fn terminal_observation_digest(terminal: &SignedTerminalObservationV1) -> Digest32 {
-    let mut bytes = b"hepta.control.terminal-observation-binding.v1".to_vec();
+    let mut bytes = b"hepta.control.terminal-observation-binding.v2".to_vec();
     push_digest(&mut bytes, terminal.request_digest);
     push_digest(&mut bytes, terminal.grant_digest);
     push_digest(&mut bytes, terminal.final_payload_digest);
     bytes.push(terminal.disposition.tag());
     push_digest(&mut bytes, terminal.executor_identity_digest);
+    push_digest(&mut bytes, terminal.executor_generation_digest);
     push_digest(&mut bytes, terminal.signature_digest);
     push_digest(
         &mut bytes,
