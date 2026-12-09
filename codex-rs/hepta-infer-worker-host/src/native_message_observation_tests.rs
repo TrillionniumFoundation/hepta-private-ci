@@ -46,8 +46,9 @@ fn observe_messages(
 ) -> std::result::Result<bool, String> {
     let binding = binding();
     let mut terminal = false;
+    let mut messages = AgentMessageOutput::default();
     for notification in notifications {
-        terminal |= observe_event(output, &observed(notification), &binding)?;
+        terminal |= observe_event(output, &observed(notification), &binding, &mut messages)?;
     }
     Ok(terminal)
 }
@@ -61,14 +62,17 @@ fn completed_message_without_deltas_retains_only_the_bound_reply() {
         value.observed_output_tokens = usage;
         let mut expected = value.clone();
         expected.output = "complete answer".to_string();
-        assert!(!observe_messages(
-            &mut value,
-            vec![
-                completed("other-thread", "turn-a", "item", "discard"),
-                completed("thread-a", "other-turn", "item", "discard"),
-                completed("thread-a", "turn-a", "item", "complete answer"),
-            ],
-        ).unwrap());
+        assert!(
+            !observe_messages(
+                &mut value,
+                vec![
+                    completed("other-thread", "turn-a", "item", "discard"),
+                    completed("thread-a", "other-turn", "item", "discard"),
+                    completed("thread-a", "turn-a", "item", "complete answer"),
+                ],
+            )
+            .unwrap()
+        );
         assert_eq!(value, expected);
     }
 }
@@ -76,18 +80,21 @@ fn completed_message_without_deltas_retains_only_the_bound_reply() {
 #[test]
 fn message_completion_replaces_partial_text_once_in_item_order() {
     let mut value = output();
-    assert!(!observe_messages(
-        &mut value,
-        vec![
-            started("first", "pre"),
-            started("second", ""),
-            delta("second", " tail"),
-            delta("first", "fix"),
-            completed("thread-a", "turn-a", "first", "prefix"),
-            completed("thread-a", "turn-a", "second", " tail"),
-            completed("thread-a", "turn-a", "second", " tail"),
-        ],
-    ).unwrap());
+    assert!(
+        !observe_messages(
+            &mut value,
+            vec![
+                started("first", "pre"),
+                started("second", ""),
+                delta("second", " tail"),
+                delta("first", "fix"),
+                completed("thread-a", "turn-a", "first", "prefix"),
+                completed("thread-a", "turn-a", "second", " tail"),
+                completed("thread-a", "turn-a", "second", " tail"),
+            ],
+        )
+        .unwrap()
+    );
     let mut expected = output();
     expected.output = "prefix tail".to_string();
     assert_eq!(value, expected);
@@ -100,13 +107,13 @@ fn completed_message_cannot_accept_late_delta_or_changed_completion() {
         completed("thread-a", "turn-a", "item", "changed"),
     ] {
         let mut value = output();
-        assert!(observe_messages(
-            &mut value,
-            vec![
-                completed("thread-a", "turn-a", "item", "retained"),
-                invalid,
-            ],
-        ).is_err());
+        assert!(
+            observe_messages(
+                &mut value,
+                vec![completed("thread-a", "turn-a", "item", "retained"), invalid,],
+            )
+            .is_err()
+        );
         let mut expected = output();
         expected.output = "retained".to_string();
         assert_eq!(value, expected);
@@ -133,7 +140,15 @@ fn terminal_summary_without_deltas_retains_body_after_witness_validation() {
     expected.codex_terminal_correlation_digest =
         Some(receipt.correlation_digest.unwrap().to_string());
     let mut value = output();
-    assert!(observe_event(&mut value, &event, &binding).unwrap());
+    assert!(
+        observe_event(
+            &mut value,
+            &event,
+            &binding,
+            &mut AgentMessageOutput::default()
+        )
+        .unwrap()
+    );
     assert_eq!(value, expected);
 }
 
@@ -156,7 +171,15 @@ fn message_witness_mismatch_is_rejected_before_text_is_retained() {
                 Some(home.to_string()),
             );
             let mut value = output();
-            assert!(observe_event(&mut value, &event, &binding()).is_err());
+            assert!(
+                observe_event(
+                    &mut value,
+                    &event,
+                    &binding(),
+                    &mut AgentMessageOutput::default()
+                )
+                .is_err()
+            );
             assert_eq!(value, output());
         }
     }
@@ -165,13 +188,21 @@ fn message_witness_mismatch_is_rejected_before_text_is_retained() {
 #[test]
 fn completed_text_and_delta_share_an_atomic_byte_limit() {
     let mut value = output();
-    assert!(observe_messages(
-        &mut value,
-        vec![
-            delta("item", "é"),
-            completed("thread-a", "turn-a", "item", &"x".repeat(MAX_OUTPUT_BYTES + 1)),
-        ],
-    ).is_err());
+    assert!(
+        observe_messages(
+            &mut value,
+            vec![
+                delta("item", "é"),
+                completed(
+                    "thread-a",
+                    "turn-a",
+                    "item",
+                    &"x".repeat(MAX_OUTPUT_BYTES + 1)
+                ),
+            ],
+        )
+        .is_err()
+    );
     let mut expected = output();
     expected.output = "é".to_string();
     assert_eq!(value, expected);
@@ -180,13 +211,18 @@ fn completed_text_and_delta_share_an_atomic_byte_limit() {
 #[test]
 fn empty_message_items_cannot_grow_unbounded_metadata() {
     let mut value = output();
-    let items = (0..1025).map(|index| started(&index.to_string(), "")).collect();
+    let items = (0..1025)
+        .map(|index| started(&index.to_string(), ""))
+        .collect();
     assert!(observe_messages(&mut value, items).is_err());
     assert_eq!(value, output());
 
-    assert!(observe_messages(
-        &mut value,
-        vec![started(&"x".repeat(MAX_OUTPUT_BYTES + 1), "")],
-    ).is_err());
+    assert!(
+        observe_messages(
+            &mut value,
+            vec![started(&"x".repeat(MAX_OUTPUT_BYTES + 1), "")],
+        )
+        .is_err()
+    );
     assert_eq!(value, output());
 }
