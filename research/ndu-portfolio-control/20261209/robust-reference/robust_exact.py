@@ -108,6 +108,17 @@ def certify(nodes,root,pi,ref,q,f,B,eq,lam,tau,init):
     """
     assert B>=0 and eq>=0 and lam>=0 and tau>=0 and init>=0
     assert len(q)==len(f)>0 and set(nodes)==set(pi)==set(ref)
+    def exact(x):
+        return type(x) is F or type(x) is int
+    assert all(exact(x) for x in (*q,*f,B,eq,lam,tau,init))
+    for h,acts in nodes.items():
+        assert all(type(z) is F for z in (*pi[h],*ref[h]))
+        for action in acts:
+            assert exact(action[1])
+            if action[0]=="stop":
+                assert all(exact(z) for z in (*action[2],action[3]))
+            elif action[0]=="go":
+                assert all(exact(z) for z in action[4:])
     used=set(); terminals=[]; rows={}; fn=norm_up(f)
     def run(h):
         assert h not in used
