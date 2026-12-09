@@ -1,0 +1,16 @@
+{
+ "schema":"finite-stop-price-frontier-v1",
+ "origin":"fae76722d27c5faff4549bdd3262693d7cde6abe",
+ "sources":{"stop-development.json.gz":"a97a3d4310d444d64285f37227db72007a9d10d35316d71fe2628230996d9a01","stop-confirmation.json.gz":"a08bb619d56c5a64d88ecbe8f5079b51a510e36a2bcd5dbb7565305882c0a626"},
+ "analysis":"Existing panels separately. Descriptive post hoc opportunity for one shared policy per panel. No new fits/tasks/promotion.",
+ "panels":{"calibration":16,"previous_confirmation":32},
+ "starts":[14,22],"editors":25,"policy_family":["fixed 0..3","dynamic bit masks 0..63"],"horizon":3,"tape_cardinality_per_step":200,
+ "tariff":"rho in [0,+infinity). Charge rho times (adapt MAC + paid feedback MAC + 2*dynamic reads + proposal mappings). Common prior, protected scoring and offline policy search excluded from the deployment tariff and reported separately in origin.",
+ "outer_only":"Original binary64 feedback MSE + 1e-6*(adapt+feedback) strict comparisons. Freeze all such choices; price only the deployment outcome.",
+ "joint":"Rational feedback scores interpreted from archived binary64. Vary the acceptance cost per MAC and external tariff together. Strict comparison on each legal directed edge. Endpoints evaluated separately, including zero, exact ties retain incumbent.",
+ "no_edit":"Pay only starting fit, zero feedback/gate/mapping. Dynamic zero charges an actual lookup.",
+ "ties":"Among equally scoring minimum lines prefer smaller work, then editor-major (fixed horizons first, then dynamic masks). Opportunity requires strict improvement over true no-edit.",
+ "checks":["At the original tariff compare exact-rational and original binary64 on all legal directed edges in both panels","Backward integer tape integration for all 1700 candidates; panel mean over both starts. Exact rational line intersections on every open interval.","Independent forward tape masses and exact pairwise inequalities certify returned envelope winners/intervals and tariff points. Compare all 1700 original calibration means to archived matrix within 1e-12, and original first-rejection expectation to original confirmation review."],
+ "compute":"Bounded CPU postprocessing on archived data; 0 new training, 0 sampling, 0 solver models. At most 130 distinct local case/tariff evaluations per panel for open intervals plus 130 for point cases plus exact original-price anchors; globally <=200 distinct intervals and <=200 price points per panel. Save all encountered failure records.",
+ "preflight":"Inspected only legal crossing counts, stored float dimensions and available compiler: calibration 16 unique crossing values / 29 case-crossings; past confirmation 60 / 83. No policy evaluations or price findings inspected before this plan."
+}
