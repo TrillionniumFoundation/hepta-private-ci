@@ -342,6 +342,12 @@ fn ctype_04_canonical_wire_vector_is_exact() {
         "1e1c8f2232a1f6ddfea98400f3c2ae9d29ecd39ae2a2ff0e0bac70f91f0ad273"
     );
     assert_eq!(
+        canonical_contract_digest_bound_v1(&text_span())
+            .expect("bound digest")
+            .to_string(),
+        "3b26fc9684c21992c2a1740a1b2521b9297579f48a9c9cc2d4d9ee574afcfcb3",
+    );
+    assert_eq!(
         canonical_contract_digest_v1(&event())
             .expect("canonical event digest")
             .to_string(),
