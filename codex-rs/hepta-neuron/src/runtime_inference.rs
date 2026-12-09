@@ -164,9 +164,28 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
         input: NeuronTickInputV1,
         deadline: Instant,
     ) -> Result<PendingNeuronInferenceV1, NeuronRuntimeError> {
+        self.begin_checked(input, deadline, |_| Ok(()))
+    }
+    /// Pass the original preflight result to the configured readback before
+    /// reserving its one slot. The ordinary owner computes the input hash once.
+    pub fn begin_inference_with_readback(
+        &mut self,
+        input: NeuronTickInputV1,
+        deadline: Instant,
+        port: &impl CellInferenceReadbackPortV1,
+    ) -> Result<PendingNeuronInferenceV1, NeuronRuntimeError> {
+        self.begin_checked(input, deadline, |request| port.check_before_begin(request))
+    }
+    fn begin_checked(
+        &mut self,
+        input: NeuronTickInputV1,
+        deadline: Instant,
+        check: impl FnOnce(&NeuronModelRequestV1) -> Result<(), NeuronModelError>,
+    ) -> Result<PendingNeuronInferenceV1, NeuronRuntimeError> {
         self.inference.require_idle()?;
         check_deadline(deadline)?;
         let (request, anchor) = self.preflight(&input)?;
+        check(&request)?;
         check_deadline(deadline)?;
         let nonce = self
             .inference
@@ -212,6 +231,42 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             .store(true, std::sync::atomic::Ordering::Release);
         self.inference.slot = Some((Arc::clone(&pending.0), Phase::Dispatched(Instant::now())));
         Ok(DispatchedNeuronInferenceV1(Arc::clone(&pending.0), false))
+    }
+    /// Retire completed withdrawn work without applying its output. The same
+    /// mathematical checkpoint and witness remain the basis for a new task.
+    pub fn retire_withdrawn_inference<P: CellInferenceReadbackPortV1>(
+        &mut self,
+        dispatched: &DispatchedNeuronInferenceV1,
+        original: &P,
+        replacement: &P,
+    ) -> Result<crate::RecordedNeuronWithdrawalV1, NeuronRuntimeError> {
+        let attempt = &dispatched.0;
+        if !matches!(
+            self.inference.phase(attempt)?,
+            Phase::Dispatched(_) | Phase::Prepared
+        ) {
+            return Err(NeuronRuntimeError::InferenceAttemptMismatch);
+        }
+        let (request, anchor) = self.preflight(&attempt.input)?;
+        if attempt.config != self.config || attempt.request != request || attempt.anchor != anchor {
+            return Err(NeuronRuntimeError::PreparedInputMismatch);
+        }
+        let record = original.recorded_withdrawal_for_replacement(dispatched, replacement)?;
+        let expected = crate::NeuronWithdrawnTerminalV1::request_key(
+            attempt.owner_scope_digest,
+            self.config.generation,
+            &attempt.input.tick_id,
+            request.input_digest,
+        );
+        if record.event().request_key != expected {
+            return Err(NeuronRuntimeError::InferenceAttemptMismatch);
+        }
+        attempt
+            .accepts_dispatch
+            .store(false, std::sync::atomic::Ordering::Release);
+        self.inference.checkpoint_fence = None;
+        self.inference.slot = None;
+        Ok(record)
     }
     fn recheck_attempt(&self, attempt: &Attempt) -> Result<(), NeuronRuntimeError> {
         check_deadline(attempt.deadline)?;

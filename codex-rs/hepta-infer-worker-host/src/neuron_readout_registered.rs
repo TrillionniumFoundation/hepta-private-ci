@@ -267,3 +267,4 @@ impl<O: CellReadoutHostObserverV1> RegisteredCellReconstructionWorkerV1<O> {
 mod live;
 pub use live::RegisteredCellDispatchV1;
 pub use live::RegisteredCellReadbackV1;
+pub use live::RegisteredCellWithdrawalRecorderV1;
