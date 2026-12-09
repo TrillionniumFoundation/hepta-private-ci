@@ -306,15 +306,25 @@ impl Fixture {
     }
 
     pub(super) fn signed(&self, plan: &NeuronMicrobatchPlanV1) -> SignedFinalUseGrant {
+        self.signed_for(plan, "fixture-reconstruction-grant", [82; 32], self.now)
+    }
+
+    pub(super) fn signed_for(
+        &self,
+        plan: &NeuronMicrobatchPlanV1,
+        grant_id: &str,
+        nonce: [u8; 32],
+        issued_now: u64,
+    ) -> SignedFinalUseGrant {
         let grant = FinalUseGrant {
             schema_version: 1,
             signer_id: "fixture-reconstruction-issuer".to_owned(),
             authority_epoch: 1,
-            grant_id: "fixture-reconstruction-grant".to_owned(),
-            nonce: [82; 32],
+            grant_id: grant_id.to_owned(),
+            nonce,
             binding: plan.final_use_binding(),
-            not_before_unix_ms: self.now.saturating_sub(1000),
-            expires_at_unix_ms: self.now + 30_000,
+            not_before_unix_ms: issued_now.saturating_sub(1000),
+            expires_at_unix_ms: issued_now + 30_000,
         };
         SignedFinalUseGrant {
             signature: self

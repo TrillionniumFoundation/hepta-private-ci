@@ -22,8 +22,16 @@ use serde::Serialize;
 use sha2::Digest;
 use sha2::Sha256;
 
+#[path = "final_use_claim.rs"]
+mod claim;
+#[path = "final_use_controlled.rs"]
+mod controlled;
 #[path = "final_use_store.rs"]
 mod store;
+
+pub use controlled::FinalUseControlEnvelopeV1;
+pub use controlled::FinalUseControlProfileV1;
+use controlled::VerifiedControlV1;
 
 const MAX_CLAIMS: usize = 1_048_576;
 const MAX_REVOKED_GRANTS: usize = 16_384;
@@ -233,6 +241,7 @@ struct Inner {
     store: store::Store,
     clock: Arc<dyn AuthorityClock>,
     frontier_store: Option<Arc<dyn AuthorityFrontierStore<FinalUseFrontier>>>,
+    control_profile: Option<FinalUseControlProfileV1>,
 }
 
 /// Host-configured authority owner. Clone shares the same revocation and
@@ -254,6 +263,7 @@ pub struct VerifiedUseToken {
     claimed_head: FinalUseRevocations,
     claimed_head_sha256: [u8; 32],
     witness_sha256: [u8; 32],
+    control: Option<VerifiedControlV1>,
 }
 
 impl fmt::Debug for VerifiedUseToken {
@@ -322,7 +332,12 @@ impl VerifiedUseToken {
             return Err(FinalUseError::Unavailable);
         }
         let now_unix_ms = self.owner.clock.now_unix_ms().map_err(map_trust_error)?;
-        validate_live(&self.grant, &state.head, now_unix_ms)?;
+        self.owner.validate_grant_live(
+            &self.grant,
+            self.control.as_ref(),
+            &state.head,
+            now_unix_ms,
+        )?;
         if state.head != self.claimed_head {
             return Err(FinalUseError::StaleRevocationHead);
         }
@@ -386,6 +401,7 @@ impl FinalUseAuthority {
             store,
             clock,
             frontier_store: None,
+            control_profile: None,
         })))
     }
 
@@ -427,6 +443,7 @@ impl FinalUseAuthority {
             store,
             clock,
             frontier_store: Some(frontier_store),
+            control_profile: None,
         })))
     }
 
@@ -463,6 +480,7 @@ impl FinalUseAuthority {
             store,
             clock,
             frontier_store: Some(frontier_store),
+            control_profile: None,
         })))
     }
 
@@ -483,7 +501,7 @@ impl FinalUseAuthority {
         if state.failed {
             return Err(FinalUseError::Unavailable);
         }
-        Ok(frontier_for_state(&state))
+        Ok(self.0.frontier_for_state(&state))
     }
 
     /// Return a coherent read-only snapshot that lets the trusted host alert
@@ -526,6 +544,9 @@ impl FinalUseAuthority {
     /// Called only by the trusted host, not from a provider response or grant.
     /// Revocations are monotonic within an epoch and are never silently dropped.
     pub fn update_revocations(&self, head: FinalUseRevocations) -> Result<(), FinalUseError> {
+        if self.0.control_profile.is_some() {
+            return Err(FinalUseError::ControlRequired);
+        }
         let mut state = self
             .0
             .state
@@ -534,6 +555,14 @@ impl FinalUseAuthority {
         if state.failed {
             return Err(FinalUseError::Unavailable);
         }
+        self.update_revocations_locked(&mut state, head)
+    }
+
+    fn update_revocations_locked(
+        &self,
+        state: &mut std::sync::MutexGuard<'_, State>,
+        head: FinalUseRevocations,
+    ) -> Result<(), FinalUseError> {
         if !valid_head(&head)
             || head.authority_epoch < state.head.authority_epoch
             || head.revision <= state.head.revision
@@ -554,96 +583,7 @@ impl FinalUseAuthority {
             next.used_nonces.clear();
         }
         next.head = head;
-        self.persist_or_fence(&mut state, next)
-    }
-
-    /// Atomically validate and claim one nonce immediately before dispatch.
-    /// A failed or uncertain dispatch does not refund the nonce: retry needs a
-    /// new owner-signed grant, after the caller has reconciled any unknown effect.
-    pub fn claim(
-        &self,
-        signed: &SignedFinalUseGrant,
-        expected: &FinalUseBinding,
-    ) -> Result<VerifiedUseToken, FinalUseError> {
-        let input = signed.grant.signing_bytes()?;
-        if signed.grant.signer_id != self.0.signer_id || &signed.grant.binding != expected {
-            return Err(FinalUseError::BindingMismatch);
-        }
-        let signature = Signature::from_slice(&signed.signature)
-            .map_err(|_| FinalUseError::InvalidSignature)?;
-        let verified = self.0.issuer_keys.iter().any(|candidate| {
-            signed.grant.authority_epoch >= candidate.not_before_authority_epoch
-                && signed.grant.authority_epoch <= candidate.not_after_authority_epoch
-                && candidate.key.verify_strict(&input, &signature).is_ok()
-        });
-        if !verified {
-            return Err(FinalUseError::InvalidSignature);
-        }
-        let mut state = self
-            .0
-            .state
-            .lock()
-            .map_err(|_| FinalUseError::Unavailable)?;
-        if state.failed {
-            return Err(FinalUseError::Unavailable);
-        }
-        let now_unix_ms = self.now_unix_ms()?;
-        validate_live(&signed.grant, &state.head, now_unix_ms)?;
-        if state.used_nonces.contains(&signed.grant.nonce) {
-            return Err(FinalUseError::AlreadyClaimed);
-        }
-        if state.used_nonces.len() >= MAX_CLAIMS {
-            return Err(FinalUseError::CapacityExceeded);
-        }
-        // Advance the external owner before the local append. Any uncertain
-        // append fences this owner and leaves a frontier mismatch on restart.
-        let expected_frontier = self
-            .0
-            .frontier_store
-            .as_ref()
-            .map(|_| frontier_for_state(&state));
-        state.used_nonces.insert(signed.grant.nonce);
-        if let (Some(frontier_store), Some(expected_frontier)) =
-            (&self.0.frontier_store, expected_frontier)
-            && let Err(error) = frontier_store.compare_and_set(
-                &self.0.signer_id,
-                &expected_frontier,
-                &frontier_for_state(&state),
-            )
-        {
-            state.failed = true;
-            return Err(map_trust_error(error));
-        }
-        if self
-            .0
-            .store
-            .append_claim(state.head.authority_epoch, signed.grant.nonce)
-            .is_err()
-        {
-            state.failed = true;
-            return Err(FinalUseError::Unavailable);
-        }
-        // Persistence can outlast a short grant. Never admit a dispatch using
-        // the time sampled before that I/O; its nonce stays consumed on expiry.
-        validate_live(&signed.grant, &state.head, self.now_unix_ms()?)?;
-        let claimed_head = state.head.clone();
-        let claimed_head_bytes =
-            serde_json::to_vec(&claimed_head).map_err(|_| FinalUseError::InvalidTrust)?;
-        let mut head_witness = b"hepta.kernel.authority.revocation-head.v1\0".to_vec();
-        head_witness.extend_from_slice(&claimed_head_bytes);
-        let claimed_head_sha256: [u8; 32] = Sha256::digest(&head_witness).into();
-        let mut witness = b"hepta.kernel.authority.final-use-witness.v2\0".to_vec();
-        witness.extend_from_slice(&input);
-        witness.extend_from_slice(&signed.signature);
-        witness.extend_from_slice(&claimed_head_bytes);
-        let witness_sha256: [u8; 32] = Sha256::digest(&witness).into();
-        Ok(VerifiedUseToken {
-            owner: Arc::clone(&self.0),
-            grant: signed.grant.clone(),
-            claimed_head,
-            claimed_head_sha256,
-            witness_sha256,
-        })
+        self.persist_or_fence(state, next)
     }
 
     /// Consume a verified token at the final admission point for an
@@ -731,7 +671,12 @@ impl FinalUseAuthority {
         if state.failed {
             return Err(FinalUseError::Unavailable);
         }
-        validate_live(&token.grant, &state.head, self.now_unix_ms()?)?;
+        self.0.validate_grant_live(
+            &token.grant,
+            token.control.as_ref(),
+            &state.head,
+            self.now_unix_ms()?,
+        )?;
         self.0.active_dispatches.fetch_add(1, Ordering::AcqRel);
         drop(state);
         Ok(ActiveDispatchGuard {
@@ -776,7 +721,12 @@ impl FinalUseAuthority {
             return Err(FinalUseError::Unavailable);
         }
         let now_unix_ms = self.now_unix_ms()?;
-        validate_live(&token.grant, &state.head, now_unix_ms)?;
+        self.0.validate_grant_live(
+            &token.grant,
+            token.control.as_ref(),
+            &state.head,
+            now_unix_ms,
+        )?;
         Ok(VerifiedUseTokenWitnessV1::final_use(
             self.0.signer_id.clone(),
             token.grant.grant_id.clone(),
@@ -806,7 +756,12 @@ impl FinalUseAuthority {
             return Err(FinalUseError::Unavailable);
         }
         let now_unix_ms = self.now_unix_ms()?;
-        validate_live(&token.grant, &state.head, now_unix_ms)?;
+        self.0.validate_grant_live(
+            &token.grant,
+            token.control.as_ref(),
+            &state.head,
+            now_unix_ms,
+        )?;
         let witness = VerifiedUseTokenWitnessV1::final_use(
             self.0.signer_id.clone(),
             token.grant.grant_id,
@@ -831,8 +786,8 @@ impl FinalUseAuthority {
         next: State,
     ) -> Result<(), FinalUseError> {
         if let Some(frontier_store) = &self.0.frontier_store {
-            let expected = frontier_for_state(state);
-            let advanced = frontier_for_state(&next);
+            let expected = self.0.frontier_for_state(state);
+            let advanced = self.0.frontier_for_state(&next);
             if let Err(error) =
                 frontier_store.compare_and_set(&self.0.signer_id, &expected, &advanced)
             {
@@ -1013,6 +968,11 @@ pub enum FinalUseError {
     Unavailable,
     UnsafeStateDirectory,
     StateLocked,
+    ControlRequired,
+    ControlProfileMismatch,
+    InvalidControlEvidence,
+    StaleControlEvidence,
+    ControlNotYetValid,
 }
 
 impl fmt::Display for FinalUseError {

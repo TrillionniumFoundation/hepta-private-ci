@@ -1,5 +1,7 @@
 //! One selected readout, one dispatched attempt, one original terminal. No setter
 //! for a caller-supplied receipt, no signing, and no dispatch on a read.
+use crate::final_use_authorizer::NeuronFinalUseEvidenceV1;
+use codex_hepta_contracts::FinalUseControlEnvelopeV1;
 use std::fs::File;
 use std::sync::Arc;
 use std::sync::Mutex;
@@ -109,12 +111,51 @@ impl<O: CellReadoutHostObserverV1> RegisteredCellDispatchV1<O> {
     /// Subject, scope, NDU snapshot and epoch are never derived from a feature
     /// digest here. The original worker is the sole claim/intent/terminal owner.
     pub fn execute(
-        mut self,
+        self,
         permit: NeuronInferenceDispatchPermitV1,
         worker: &mut NeuronMicrobatchWorkerV1,
         now_unix_ms: u64,
         plan: &NeuronMicrobatchPlanV1,
         signed: &SignedFinalUseGrant,
+        resources: NeuronHostResourceSampleV1,
+    ) -> std::result::Result<NeuronMicrobatchExecutionV1, Failure> {
+        self.execute_with_evidence(
+            permit,
+            worker,
+            now_unix_ms,
+            plan,
+            NeuronFinalUseEvidenceV1::IssuerOnly(signed),
+            resources,
+        )
+    }
+
+    /// Route the delivered independent approvals through the same original worker claim.
+    pub fn execute_controlled(
+        self,
+        permit: NeuronInferenceDispatchPermitV1,
+        worker: &mut NeuronMicrobatchWorkerV1,
+        now_unix_ms: u64,
+        plan: &NeuronMicrobatchPlanV1,
+        envelope: &FinalUseControlEnvelopeV1,
+        resources: NeuronHostResourceSampleV1,
+    ) -> std::result::Result<NeuronMicrobatchExecutionV1, Failure> {
+        self.execute_with_evidence(
+            permit,
+            worker,
+            now_unix_ms,
+            plan,
+            NeuronFinalUseEvidenceV1::Controlled(envelope),
+            resources,
+        )
+    }
+
+    fn execute_with_evidence(
+        mut self,
+        permit: NeuronInferenceDispatchPermitV1,
+        worker: &mut NeuronMicrobatchWorkerV1,
+        now_unix_ms: u64,
+        plan: &NeuronMicrobatchPlanV1,
+        evidence: NeuronFinalUseEvidenceV1<'_>,
         resources: NeuronHostResourceSampleV1,
     ) -> std::result::Result<NeuronMicrobatchExecutionV1, Failure> {
         if let Some(view) = self.retired_requests.get()
@@ -157,7 +198,7 @@ impl<O: CellReadoutHostObserverV1> RegisteredCellDispatchV1<O> {
             worker,
             now_unix_ms,
             plan,
-            signed,
+            evidence,
             resources,
             |admission| {
                 permit.check_dispatchable()?;

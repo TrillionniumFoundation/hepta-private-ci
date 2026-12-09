@@ -4,6 +4,8 @@
 //! durable dispatch/terminal path. Loading exact bytes does not establish live
 //! artifact selection, dataset eligibility, calibrated accuracy or deployment.
 
+use crate::final_use_authorizer::NeuronFinalUseEvidenceV1;
+use codex_hepta_contracts::FinalUseControlEnvelopeV1;
 use codex_hepta_infer_core::NeuronFeatureObservationV1;
 use codex_hepta_infer_core::NeuronFeatureReceiptV1;
 use codex_hepta_infer_core::NeuronFeatureRequestV1;
@@ -79,17 +81,45 @@ impl<O: CellReadoutHostObserverV1> CellReconstructionWorkerV1<O> {
         signed: &SignedFinalUseGrant,
         resources: NeuronHostResourceSampleV1,
     ) -> Result<CellReconstructionExecutionV1, NeuronMicrobatchErrorV1> {
-        self.execute_authorized_checked(worker, now_unix_ms, plan, signed, resources, || Ok(()))
+        self.execute_with_evidence_checked(
+            worker,
+            now_unix_ms,
+            plan,
+            NeuronFinalUseEvidenceV1::IssuerOnly(signed),
+            resources,
+            || Ok(()),
+        )
     }
 
-    // This crate-private check runs after the original FinalUse fence and durable
-    // intent, immediately before invoking the model. It cannot issue a receipt.
-    pub(super) fn execute_authorized_checked<F>(
+    /// Execute this exact reconstruction through an explicitly controlled
+    /// FinalUse owner. All three roles are verified by that same durable owner;
+    /// this adapter never pre-claims or fabricates a feature receipt.
+    pub fn execute_controlled(
         &mut self,
         worker: &mut NeuronMicrobatchWorkerV1,
         now_unix_ms: u64,
         plan: &NeuronMicrobatchPlanV1,
-        signed: &SignedFinalUseGrant,
+        envelope: &FinalUseControlEnvelopeV1,
+        resources: NeuronHostResourceSampleV1,
+    ) -> Result<CellReconstructionExecutionV1, NeuronMicrobatchErrorV1> {
+        self.execute_with_evidence_checked(
+            worker,
+            now_unix_ms,
+            plan,
+            NeuronFinalUseEvidenceV1::Controlled(envelope),
+            resources,
+            || Ok(()),
+        )
+    }
+
+    // This crate-private check runs after the original FinalUse fence and durable
+    // intent, immediately before invoking the model. It cannot issue a receipt.
+    pub(super) fn execute_with_evidence_checked<F>(
+        &mut self,
+        worker: &mut NeuronMicrobatchWorkerV1,
+        now_unix_ms: u64,
+        plan: &NeuronMicrobatchPlanV1,
+        evidence: NeuronFinalUseEvidenceV1<'_>,
         resources: NeuronHostResourceSampleV1,
         before_model: F,
     ) -> Result<CellReconstructionExecutionV1, NeuronMicrobatchErrorV1>
@@ -131,8 +161,18 @@ impl<O: CellReadoutHostObserverV1> CellReconstructionWorkerV1<O> {
             before_model,
             receipt: None,
         };
-        let execution =
-            worker.run_authorized(now_unix_ms, plan, signed, &mut invocation, resources)?;
+        let execution = match evidence {
+            NeuronFinalUseEvidenceV1::IssuerOnly(signed) => {
+                worker.run_authorized(now_unix_ms, plan, signed, &mut invocation, resources)
+            }
+            NeuronFinalUseEvidenceV1::Controlled(envelope) => worker.run_authorized_controlled(
+                now_unix_ms,
+                plan,
+                envelope,
+                &mut invocation,
+                resources,
+            ),
+        }?;
         let feature_receipt = invocation
             .receipt
             .take()
@@ -228,3 +268,7 @@ where
 #[cfg(test)]
 #[path = "neuron_readout_tests.rs"]
 mod tests;
+
+#[cfg(all(test, unix))]
+#[path = "neuron_readout_controlled_tests.rs"]
+pub(super) mod controlled_tests;
