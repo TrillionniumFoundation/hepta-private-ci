@@ -1,0 +1,146 @@
+{
+  "source_commit": "0c8d346059a5ccbe5eb1a7b9d0d4c9bcbfa79306",
+  "records": [
+    {
+      "label": "fetch",
+      "command": [
+        "git",
+        "-C",
+        "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/repo",
+        "fetch",
+        "--no-write-fetch-head",
+        "--no-tags",
+        "origin",
+        "0c8d346059a5ccbe5eb1a7b9d0d4c9bcbfa79306"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 11.436733526177704,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "toolchain",
+      "command": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "--version",
+        "--verbose"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.025409798603504896,
+      "stdout_sha256": "f64c55ed9f210d80a9b248206104a47175faf5ec94a093e4ad132549209089fc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "build-native_financial_r20_20261101",
+      "command": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "/home/qian-qi/hepta-standalone-source-60d150e3/source/tools/hcsn/native_financial_r20_20261101/main.rs",
+        "-o",
+        "/home/qian-qi/hepta-standalone-source-60d150e3/build/native_financial_r20_20261101"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.27315747318789363,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "build-native_kernel_r19_20261101",
+      "command": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "/home/qian-qi/hepta-standalone-source-60d150e3/source/tools/hcsn/native_kernel_r19_20261101/main.rs",
+        "-o",
+        "/home/qian-qi/hepta-standalone-source-60d150e3/build/native_kernel_r19_20261101"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.289222776889801,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "build-native_owner_r18_20261101",
+      "command": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "/home/qian-qi/hepta-standalone-source-60d150e3/source/tools/hcsn/native_owner_r18_20261101/main.rs",
+        "-o",
+        "/home/qian-qi/hepta-standalone-source-60d150e3/build/native_owner_r18_20261101"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.4522189567796886,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "build-native_owner_r19_20261101",
+      "command": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "/home/qian-qi/hepta-standalone-source-60d150e3/source/tools/hcsn/native_owner_r19_20261101/main.rs",
+        "-o",
+        "/home/qian-qi/hepta-standalone-source-60d150e3/build/native_owner_r19_20261101"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.5240683290176094,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "build-native_runtime_r20_20261101",
+      "command": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "--edition=2024",
+        "-D",
+        "warnings",
+        "/home/qian-qi/hepta-standalone-source-60d150e3/source/tools/hcsn/native_runtime_r20_20261101/main.rs",
+        "-o",
+        "/home/qian-qi/hepta-standalone-source-60d150e3/build/native_runtime_r20_20261101"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.6185642923228443,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "build-r12",
+      "command": [
+        "/usr/bin/python3",
+        "/home/qian-qi/hepta-standalone-source-60d150e3/source/tools/hcsn/unified_cell_r12_20261031/native/build.py",
+        "--rustc",
+        "/home/qian-qi/.cargo/bin/rustc",
+        "--output",
+        "/home/qian-qi/hepta-standalone-source-60d150e3/source/tools/hcsn/unified_cell_r12_20261031/native/evidence/build"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.349185098428279,
+      "stdout_sha256": "159d24d67a00429c4e2adc95a52816e7d406bf5ad1506458090e60ae077f6c75",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "kernel-closed-form",
+      "command": [
+        "/usr/bin/python3",
+        "/home/qian-qi/hepta-standalone-source-60d150e3/source/tools/hcsn/native_kernel_r19_20261101/independent_cycle_probe.py",
+        "--binary",
+        "/home/qian-qi/hepta-standalone-source-60d150e3/build/native_kernel_r19_20261101",
+        "--source",
+        "/home/qian-qi/hepta-standalone-source-60d150e3/source/tools/hcsn/native_kernel_r19_20261101/main.rs",
+        "--output",
+        "/home/qian-qi/hepta-standalone-source-60d150e3/kernel-closed-form"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.24484388483688235,
+      "stdout_sha256": "28c18d8b369cb7f5c25c4bb27b558fd344cfdeb64ba459a6348b78c5a6032146",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}
