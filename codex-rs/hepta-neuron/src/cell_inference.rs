@@ -23,6 +23,23 @@ use crate::runtime_types::validate_model_output;
 /// execute work. Missing/failed/indeterminate observations retain Cell pending
 /// state. No default implementation claims that absence proves no contact.
 pub trait CellInferenceReadbackPortV1 {
+    /// Check durable task retirement before this host reserves its next slot.
+    fn check_before_begin(&self, _: &crate::NeuronModelRequestV1) -> Result<(), NeuronModelError> {
+        Ok(())
+    }
+    /// Verify that this exact live port has a synced terminal withdrawal and
+    /// the proposed successor is a fresh slot at the same artifact owner.
+    fn recorded_withdrawal_for_replacement(
+        &self,
+        _: &crate::DispatchedNeuronInferenceV1,
+        _: &Self,
+    ) -> Result<crate::RecordedNeuronWithdrawalV1, NeuronModelError>
+    where
+        Self: Sized,
+    {
+        Err(NeuronModelError::Rejected)
+    }
+
     /// Some live results retain an artifact eligibility condition until the
     /// original owner writes its checkpoint. The recorded port supplies the
     /// read-only check at preview time. Durable legacy results keep their V1

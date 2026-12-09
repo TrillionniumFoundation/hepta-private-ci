@@ -112,7 +112,8 @@ where
         input: NeuronTickInputV1,
         deadline: Instant,
     ) -> Result<PendingNeuronInferenceV1, NeuronRuntimeError> {
-        self.runtime.begin_inference(input, deadline)
+        self.runtime
+            .begin_inference_with_readback(input, deadline, &self.inference_control)
     }
     pub fn cancel_before_dispatch(
         &mut self,
@@ -125,6 +126,21 @@ where
         pending: &PendingNeuronInferenceV1,
     ) -> Result<DispatchedNeuronInferenceV1, NeuronRuntimeError> {
         self.runtime.mark_inference_dispatched(pending)
+    }
+    /// Replace a spent port only after the old port confirms its original
+    /// durable terminal withdrawal. No model or checkpoint is issued here.
+    pub fn retire_withdrawn_inference(
+        &mut self,
+        dispatched: &DispatchedNeuronInferenceV1,
+        replacement: &mut P,
+    ) -> Result<codex_hepta_neuron::RecordedNeuronWithdrawalV1, NeuronRuntimeError> {
+        let record = self.runtime.retire_withdrawn_inference(
+            dispatched,
+            &self.inference_control,
+            replacement,
+        )?;
+        std::mem::swap(&mut self.inference_control, replacement);
+        Ok(record)
     }
     pub fn finish_inference(
         &mut self,
