@@ -1,13 +1,16 @@
 """A bounded one-perfect-read decision under a host-selected finite prior."""
 
+from bisect import bisect_left
 from dataclasses import dataclass, field
 from math import gcd
+from struct import Struct
 
 from .component_types import CellError, ComponentIdentity, StepResult, _hex, digest
 from .deterministic import _counter
 from .numeric_choice import MAX_MAGNITUDE, MeasurementDomain, decide_interval_choice
 
 PRICED_SCHEMA = "hepta.cell.priced-numeric-choice.v1"
+_PREFIX_COUNT = Struct("<Q")
 
 
 @dataclass(frozen=True)
@@ -24,7 +27,9 @@ class ValuePrior:
         if type(self.points) is not tuple or len(self.points) > 2048:
             raise CellError("support must be a bounded tuple")
         previous = None
-        for point in self.points:
+        cumulative = bytearray(_PREFIX_COUNT.size * (len(self.points) + 1))
+        total = 0
+        for index, point in enumerate(self.points, 1):
             if type(point) is not tuple or len(point) != 2:
                 raise CellError("each support point needs a value and integer count")
             value, count = point
@@ -35,7 +40,11 @@ class ValuePrior:
             if previous is not None and value <= previous:
                 raise CellError("prior support ticks must be unique and ordered")
             previous = value
+            total += count
+            _PREFIX_COUNT.pack_into(cumulative, index * _PREFIX_COUNT.size, total)
 
+        # Derived index stays outside the public dataclass record and its identity.
+        object.__setattr__(self, "_prefix_counts", bytes(cumulative))
         object.__setattr__(
             self,
             "identity_digest",
@@ -71,19 +80,26 @@ def _winner_mass(known, hidden, direction, prior):
     first_on_tie = known["object_id"] < hidden["object_id"]
     higher = direction == "higher"
 
-    def known_wins(y):
-        if x == y:
-            return first_on_tie
-        return (x > y) == higher
-
-    total = wins = 0
-    for value, count in prior.points:
-        if lo <= value <= hi:
-            total += count
-            if known_wins(value):
-                wins += count
-    if total:
-        return wins, total, "empirical"
+    # Tuple probes (tick,) sort before every validated (tick, positive count).
+    start = bisect_left(prior.points, (lo,))
+    end = bisect_left(prior.points, (hi + 1,), start)
+    if start < end:
+        prefix = prior._prefix_counts
+        lower_total = _PREFIX_COUNT.unpack_from(prefix, start * _PREFIX_COUNT.size)[0]
+        total = (
+            _PREFIX_COUNT.unpack_from(prefix, end * _PREFIX_COUNT.size)[0] - lower_total
+        )
+        # First losing tick for a higher-value goal, or first winning tick for a lower-value goal.
+        if higher:
+            cutoff = x + int(first_on_tie)
+        else:
+            cutoff = x + int(not first_on_tie)
+        split = bisect_left(prior.points, (cutoff,), start, end)
+        below = (
+            _PREFIX_COUNT.unpack_from(prefix, split * _PREFIX_COUNT.size)[0]
+            - lower_total
+        )
+        return below if higher else total - below, total, "empirical"
     total = hi - lo + 1
     if higher:
         last_win = x if first_on_tie else x - 1
