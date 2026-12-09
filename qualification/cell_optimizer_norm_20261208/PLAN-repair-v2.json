@@ -1,0 +1,37 @@
+{
+  "protocol": "hepta_optimizer_norm_missing_fixture_dependency_recovery_v2",
+  "frozen_at_utc": "2026-12-08T21:21:43.519803+00:00",
+  "original_plan_sha256": "7df5ccf8979476b5b3a76ca2565a8509c060271f67e662346fadbb13b9bdce91",
+  "original_evidence_archive_sha256": "d8adc5c6150492958e1b810a4d268d3cc92bd59044233cb98bf4db6bcfce719f",
+  "original_candidate_result": "26 methods attempted:25 passed and 1 import error; all 5 new methods across3kernels passed",
+  "reason": "Cloud source package omitted existing upstream hepta_cells/temporal_qualification.py. It is added byte-exact; product code, tests, data, seed and numerical thresholds do not change.",
+  "dependency": {
+    "path": "hepta_cells/temporal_qualification.py",
+    "mode": "100644",
+    "git_blob": "31a7eaadf3c9f2ace25f96d08fed68be713f191c",
+    "sha256": "115ba149da918731bc16f43e2c09c5392334af0964b62ae742531f62854ea7df",
+    "bytes": 11491
+  },
+  "upstream_commit": "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+  "candidate_model_sha256": "bbf3ead13ed5eb96cafa64be1a71bf253881ab4497d7133417f5fc4bb4b33a2b",
+  "test": "hepta_cells.test_dependency_integration.DependencyIntegrationTests.test_temporal_gradients_and_optimizer_restore",
+  "scope": "Only the previously import-blocked method runs. No baseline, new regression or other already-passed methods are repeated.",
+  "expected_test_methods": 1,
+  "expected_actual_fit_attempts_and_steps": 18,
+  "kernel_subcases": [
+    "gru",
+    "diag_ssm",
+    "cfc"
+  ],
+  "measurement": "Same non-replacing project profiler counts all actual construction, forward, gradient and fit calls; original test includes real training, all-coordinate finite differences and checkpoint/optimizer continuation.",
+  "budget": {
+    "provider_preference": "HeptaRuntime Colab CPU",
+    "campaigns": 1,
+    "timeout_s": 180,
+    "threads": 1,
+    "dependency_installs": 0,
+    "automatic_retry": false
+  },
+  "claim_limit": "A pass provides 26 unique passing methods across retained v1/v2 runs; it is not a single all-green26-method run. Hosted CI remains independent.",
+  "independent_task_N": 0
+}

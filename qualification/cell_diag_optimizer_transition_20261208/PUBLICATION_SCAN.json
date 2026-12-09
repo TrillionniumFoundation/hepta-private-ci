@@ -1,0 +1,17 @@
+{
+  "schema": "hepta.optimizer-transition.publication-scan.v1",
+  "file_roster_before_self_manifest": 26,
+  "stream_references_visited": 571,
+  "unique_byte_streams_scanned": 267,
+  "nested_containers_read": 26,
+  "patterns": [
+    "github_token",
+    "aws_access_key",
+    "private_key",
+    "bearer_credential",
+    "signed_url",
+    "openai_key"
+  ],
+  "matches": [],
+  "scope": "Read-only common credential/signed-URL literal pattern scan of every publication file, recursive tar/NPZ members and the wrapper embedded source archive; identical bytes deduplicated by SHA256. This is not a general secrecy proof. No Model imports or execution."
+}

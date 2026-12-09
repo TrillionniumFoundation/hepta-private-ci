@@ -1,0 +1,19 @@
+{
+  "scope": "isolated actual checker for new evidence relative to assembled policy parent; no behavior or hosted CI",
+  "checker_git_blob": "b63e1d19f0cba28e7954bc41d3800d3f967b6c9b",
+  "initial_fixture": "11884404eb89a4722595e47b1fb7128baa56d41c",
+  "before_exact_entry": {
+    "exit": 1,
+    "wall_s": 0.136464954004623,
+    "stdout": "Checked 7 changed file(s) against the 512000-byte limit.\n- qualification/cell_chain49_20261208/EXACT_COMPOSITION.json: 22607 bytes (22.1 KiB) [non-binary, ok]\n- qualification/cell_chain49_20261208/FAILURES.json: 18907 bytes (18.5 KiB) [non-binary, ok]\n- qualification/cell_chain49_20261208/FIRST_GATE_RESULT.json: 7345 bytes (7.2 KiB) [non-binary, ok]\n- qualification/cell_chain49_20261208/JUNIT_LOCATION.json: 826 bytes (0.8 KiB) [non-binary, ok]\n- qualification/cell_chain49_20261208/PUBLICATION_SCAN.json: 10517 bytes (10.3 KiB) [non-binary, ok]\n- qualification/cell_chain49_20261208/README.md: 5131 bytes (5.0 KiB) [non-binary, ok]\n- qualification/cell_chain49_20261208/native-49-originals.tar.xz: 3099600 bytes (3027.0 KiB) [binary, blocked]\n\nFile(s) exceed the configured limit:\n- qualification/cell_chain49_20261208/native-49-originals.tar.xz: 3099600 bytes > 512000 bytes\n\nIf one of these is a real checked-in asset we want to keep, add its repo-relative path to .github/blob-size-allowlist.txt. Otherwise, shrink it or keep it out of git.\n",
+    "stderr": ""
+  },
+  "after_exact_entry": {
+    "exit": 0,
+    "wall_s": 0.11349278304260224,
+    "stdout": "Checked 8 changed file(s) against the 512000-byte limit.\n- .github/blob-size-allowlist.txt: 2830 bytes (2.8 KiB) [non-binary, ok]\n- qualification/cell_chain49_20261208/EXACT_COMPOSITION.json: 22607 bytes (22.1 KiB) [non-binary, ok]\n- qualification/cell_chain49_20261208/FAILURES.json: 18907 bytes (18.5 KiB) [non-binary, ok]\n- qualification/cell_chain49_20261208/FIRST_GATE_RESULT.json: 7345 bytes (7.2 KiB) [non-binary, ok]\n- qualification/cell_chain49_20261208/JUNIT_LOCATION.json: 826 bytes (0.8 KiB) [non-binary, ok]\n- qualification/cell_chain49_20261208/PUBLICATION_SCAN.json: 10517 bytes (10.3 KiB) [non-binary, ok]\n- qualification/cell_chain49_20261208/README.md: 5131 bytes (5.0 KiB) [non-binary, ok]\n- qualification/cell_chain49_20261208/native-49-originals.tar.xz: 3099600 bytes (3027.0 KiB) [binary, allowlisted]\n",
+    "stderr": ""
+  },
+  "changed_files": 8,
+  "archive_sha256": "910e835ce47db17a059aacd099bde4b5638065240df204133f61d33d675e54d8"
+}

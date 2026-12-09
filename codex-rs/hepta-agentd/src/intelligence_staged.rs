@@ -51,6 +51,14 @@ pub struct AgentdNeuralStageInputsV1 {
     pub previous: Option<SparseCheckpoint>,
 }
 
+/// Numerical compatibility inputs or a request to the existing durable owner.
+/// The owned path executes the owner's actual inference-control adapter; a
+/// numerical checkpoint is never promoted to that owner's write capability.
+pub enum AgentdNeuralStagePlanV1 {
+    Numerical(AgentdNeuralStageInputsV1),
+    Owned(crate::AgentdCanonicalNeuronRequestV1),
+}
+
 /// Evidence is still consumed by the existing purpose-specific evaluator. A
 /// builder cannot replace that evaluator with a boolean or an unsigned receipt.
 pub enum AgentdEvaluationStageInputV1 {
@@ -62,6 +70,17 @@ pub enum AgentdEvaluationStageInputV1 {
 /// Implementations must return read-only inputs and independently signed evidence;
 /// they must not publish state or dispatch actions from these worker callbacks.
 pub trait AgentdIntelligenceStageInputBuilderV1: Send {
+    /// Existing builders keep their numerical behavior. Owner-aware builders
+    /// override this method and return input features through an enrolled owner.
+    fn build_neural_plan(
+        &mut self,
+        input: &CanonicalPortInputV1,
+        utility: &NduEvaluationReceiptV2,
+    ) -> Result<AgentdNeuralStagePlanV1, CanonicalPortFailureV1> {
+        self.build_neural(input, utility)
+            .map(AgentdNeuralStagePlanV1::Numerical)
+    }
+
     fn build_neural(
         &mut self,
         input: &CanonicalPortInputV1,
@@ -162,8 +181,8 @@ impl AgentdOwnerInputPlanV1 {
 /// Complete computation evidence, bound by the runner only after every owner
 /// and the final currentness fence succeed. This carries no publication right.
 /// It is not an `AgentdNeuronOwner` model-feature receipt or journal write token.
-/// A future owner bridge must preserve that owner's model-adapter validation,
-/// witness, authorization, and current frontier before its own prepare/commit.
+/// The separate owned stage preserves model-adapter validation, witness,
+/// authorization and current frontier; it never imports this numerical state.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct AgentdPreparedNeuralStateV1 {
     pub(crate) run_id: StableId,

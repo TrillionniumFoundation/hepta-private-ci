@@ -10,7 +10,10 @@ codex_rust_crate(
         "src/operator_memory_training.rs",
         "src/operator_sample_memory.rs",
     ],
-    test_data_extra = ["//codex-rs/cli:codex"],
+    test_data_extra = [
+        ":test_final_use_issuer",
+        "//codex-rs/cli:codex",
+    ],
     unit_test_dependency_replacements = {
         "//codex-rs/app-server-client": "//codex-rs/app-server-client:app-server-client-test-lib",
         "//codex-rs/hepta-codex-adapter": "//codex-rs/hepta-codex-adapter:hepta-codex-adapter-test-lib",

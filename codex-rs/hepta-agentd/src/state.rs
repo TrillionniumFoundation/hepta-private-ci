@@ -764,52 +764,70 @@ impl AgentdState {
                 )?;
             }
             match outcome {
-                crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {
+                crate::AgentdIntelligenceProductOutcomeV1::Ready(mut prepared) => {
                     let first_now = self.require_current_run_start(record)?;
                     let second_now = self.require_current_run_start(record)?;
-                    let now_ms = first_now.max(second_now);
-                    let snapshot = prepared.run_snapshot();
-                    let attachment = prepared.context_attachment();
-                    let mut runs = self.runs.lock().map_err(poisoned_state)?;
-                    let admitted = runs
-                        .start_run(
-                            now_ms,
-                            crate::RunSnapshot {
-                                run_id: snapshot.run_id,
-                                request_digest: snapshot.request_digest,
-                                objective_digest: snapshot.objective_digest,
-                                body_digest: snapshot.body_digest,
-                                artifact_set_digest: snapshot.artifact_set_digest,
-                                authority_epoch: snapshot.authority_epoch,
-                                generation: snapshot.generation,
-                                fence_digest: snapshot.fence_digest,
-                                deadline_ms: snapshot.deadline_ms,
-                            },
-                        )
-                        .map_err(run_error)?;
-                    let run_receipt = runs
-                        .attach_context(
-                            now_ms,
-                            admitted.revision,
-                            crate::ContextAttachment {
-                                run_id: attachment.run_id,
-                                request_digest: attachment.request_digest,
-                                objective_digest: attachment.objective_digest,
-                                body_digest: attachment.body_digest,
-                                artifact_set_digest: attachment.artifact_set_digest,
-                                authority_epoch: attachment.authority_epoch,
-                                generation: attachment.generation,
-                                fence_digest: attachment.fence_digest,
-                                deadline_ms: attachment.deadline_ms,
-                                context_digest: attachment.context_digest,
-                                compilation_receipt_digest: attachment.compilation_receipt_digest,
-                            },
-                        )
-                        .map_err(run_error)?;
-                    Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Ready {
-                        prepared,
-                        run_receipt,
-                    })
+                    let committed_neuron = runner.commit_prepared_neuron(&mut prepared, || {
+                        self.require_current_run_start(record).map(|_| ())
+                    })?;
+                    // Publication and run admission have independent durable
+                    // owners. Recheck ingress after publication and retain its
+                    // exact receipt if any later admission operation fails.
+                    let run_admission = (|| {
+                        let publication_now = if committed_neuron.is_some() {
+                            self.require_current_run_start(record)?
+                        } else {
+                            second_now
+                        };
+                        let now_ms = first_now.max(second_now).max(publication_now);
+                        let snapshot = prepared.run_snapshot();
+                        let attachment = prepared.context_attachment();
+                        let mut runs = self.runs.lock().map_err(poisoned_state)?;
+                        let admitted = runs
+                            .start_run(
+                                now_ms,
+                                crate::RunSnapshot {
+                                    run_id: snapshot.run_id,
+                                    request_digest: snapshot.request_digest,
+                                    objective_digest: snapshot.objective_digest,
+                                    body_digest: snapshot.body_digest,
+                                    artifact_set_digest: snapshot.artifact_set_digest,
+                                    authority_epoch: snapshot.authority_epoch,
+                                    generation: snapshot.generation,
+                                    fence_digest: snapshot.fence_digest,
+                                    deadline_ms: snapshot.deadline_ms,
+                                },
+                            )
+                            .map_err(run_error)?;
+                        let run_receipt = runs
+                            .attach_context(
+                                now_ms,
+                                admitted.revision,
+                                crate::ContextAttachment {
+                                    run_id: attachment.run_id,
+                                    request_digest: attachment.request_digest,
+                                    objective_digest: attachment.objective_digest,
+                                    body_digest: attachment.body_digest,
+                                    artifact_set_digest: attachment.artifact_set_digest,
+                                    authority_epoch: attachment.authority_epoch,
+                                    generation: attachment.generation,
+                                    fence_digest: attachment.fence_digest,
+                                    deadline_ms: attachment.deadline_ms,
+                                    context_digest: attachment.context_digest,
+                                    compilation_receipt_digest: attachment
+                                        .compilation_receipt_digest,
+                                },
+                            )
+                            .map_err(run_error)?;
+                        Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Ready {
+                            prepared,
+                            run_receipt,
+                        })
+                    })();
+                    crate::neuron_canonical_ready::finish_neuron_admission(
+                        run_admission,
+                        committed_neuron,
+                    )
                 }
                 crate::AgentdIntelligenceProductOutcomeV1::Abstained => {
                     Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Abstained)

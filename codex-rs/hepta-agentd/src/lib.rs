@@ -63,6 +63,9 @@ mod intuition_policy;
 mod intuition_policy_service;
 mod intuition_policy_serving;
 mod lane_b_runtime;
+mod neuron_canonical_bridge;
+mod neuron_canonical_maintenance;
+mod neuron_canonical_ready;
 mod neuron_runtime;
 #[cfg(feature = "frozen-credit-preview")]
 mod objective_frozen_credit;
@@ -184,9 +187,15 @@ pub use hcsn_pen_model::HcsnPenModelPredictionV1;
 pub use hcsn_pen_model::HcsnPenPhaseProfileV1;
 pub use hcsn_pen_model::PublishedHcsnPenPhaseModelV1;
 #[cfg(unix)]
+pub use observed_goal_error::FrozenObservedGoalErrorArtifactV1;
+#[cfg(unix)]
+pub use observed_goal_error::ObservedGoalErrorArtifactProfileV1;
+#[cfg(unix)]
 pub use observed_goal_error::ObservedGoalErrorCandidateV1;
 #[cfg(unix)]
 pub use observed_goal_error::ObservedGoalErrorDatasetV1;
+#[cfg(unix)]
+pub use observed_goal_error::ObservedGoalErrorFeatureV1;
 #[cfg(unix)]
 pub use observed_goal_error::ObservedGoalErrorFitMeasurementsV1;
 #[cfg(unix)]
@@ -201,6 +210,8 @@ pub use observed_goal_error::ObservedGoalErrorTrainingAttemptV1;
 pub use observed_goal_error::ObservedGoalErrorTrainingExecutionV1;
 #[cfg(unix)]
 pub use observed_goal_error::ObservedGoalErrorUpdatePlanV1;
+#[cfg(unix)]
+pub use observed_goal_error::RegisteredObservedGoalErrorResearchV1;
 #[cfg(unix)]
 pub use observed_goal_error::observed_goal_error_parameter_scope_v1;
 #[cfg(unix)]
@@ -374,6 +385,7 @@ pub use intelligence_staged::AgentdEvaluationStageInputV1;
 pub use intelligence_staged::AgentdIntelligenceInvocationPlanV1;
 pub use intelligence_staged::AgentdIntelligenceStageInputBuilderV1;
 pub use intelligence_staged::AgentdNeuralStageInputsV1;
+pub use intelligence_staged::AgentdNeuralStagePlanV1;
 pub use intelligence_staged::AgentdPreparedNeuralStateV1;
 pub use intelligence_staged::AgentdStagedIntelligenceInvocationV1;
 pub use intelligence_staged::AgentdStagedOwnerInputsV1;
@@ -397,6 +409,10 @@ pub use lane_b_runtime::RunReceipt;
 pub use lane_b_runtime::RunRecovery;
 pub use lane_b_runtime::RunSnapshot;
 pub use lane_b_runtime::RuntimeComposition;
+pub use neuron_canonical_bridge::AgentdCanonicalNeuronOwnerV1;
+pub use neuron_canonical_bridge::AgentdCanonicalNeuronRequestV1;
+pub use neuron_canonical_bridge::AgentdNeuronBridgeErrorV1;
+pub use neuron_canonical_maintenance::AgentdPendingNeuronTickV1;
 pub use neuron_runtime::AgentdNeuronOwner;
 pub use objective_input_replay::AgentdObjectiveReplayInputV1;
 pub use objective_input_replay::AgentdStoredObjectiveInputV1;

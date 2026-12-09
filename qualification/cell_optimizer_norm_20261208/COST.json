@@ -1,0 +1,127 @@
+{
+  "scope": "Observed counters and nested times of two retained unique Colab campaigns; no new computation during assembly",
+  "phases": [
+    {
+      "variant": "baseline",
+      "methods": {
+        "methods_run": 5,
+        "failed_subtests_or_methods": 9,
+        "error_subtests_or_methods": 3,
+        "skipped": 0,
+        "failed_ids": [
+          "hepta_cells.test_optimizer_numerics.OptimizerNumericsTests.test_representable_clipped_gradient_survives_tiny_scale_ratio (kind='diag_ssm')",
+          "hepta_cells.test_optimizer_numerics.OptimizerNumericsTests.test_representable_clipped_gradient_survives_tiny_scale_ratio (kind='gru')",
+          "hepta_cells.test_optimizer_numerics.OptimizerNumericsTests.test_representable_clipped_gradient_survives_tiny_scale_ratio (kind='cfc')",
+          "hepta_cells.test_optimizer_numerics.OptimizerNumericsTests.test_representable_tail_gradient_reaches_adam (kind='diag_ssm')",
+          "hepta_cells.test_optimizer_numerics.OptimizerNumericsTests.test_representable_tail_gradient_reaches_adam (kind='gru')",
+          "hepta_cells.test_optimizer_numerics.OptimizerNumericsTests.test_representable_tail_gradient_reaches_adam (kind='cfc')",
+          "hepta_cells.test_optimizer_numerics.OptimizerNumericsTests.test_small_gradient_clip_has_no_fixed_norm_floor (kind='diag_ssm')",
+          "hepta_cells.test_optimizer_numerics.OptimizerNumericsTests.test_small_gradient_clip_has_no_fixed_norm_floor (kind='gru')",
+          "hepta_cells.test_optimizer_numerics.OptimizerNumericsTests.test_small_gradient_clip_has_no_fixed_norm_floor (kind='cfc')"
+        ],
+        "error_ids": [
+          "hepta_cells.test_optimizer_numerics.OptimizerNumericsTests.test_finite_large_gradient_is_clipped_before_squaring (kind='diag_ssm')",
+          "hepta_cells.test_optimizer_numerics.OptimizerNumericsTests.test_finite_large_gradient_is_clipped_before_squaring (kind='gru')",
+          "hepta_cells.test_optimizer_numerics.OptimizerNumericsTests.test_finite_large_gradient_is_clipped_before_squaring (kind='cfc')"
+        ],
+        "success": false
+      },
+      "optimizer": {
+        "fit_attempts": 18,
+        "fit_non_none_returns": 15,
+        "observed_steps_delta": 9
+      },
+      "wall_s": 0.4463685700000042,
+      "self_cpu_s": 0.44340424300000003,
+      "maxrss_linux_KiB": 41344
+    },
+    {
+      "variant": "candidate",
+      "methods": {
+        "methods_run": 26,
+        "failed_subtests_or_methods": 0,
+        "error_subtests_or_methods": 1,
+        "skipped": 0,
+        "failed_ids": [],
+        "error_ids": [
+          "hepta_cells.test_dependency_integration.DependencyIntegrationTests.test_temporal_gradients_and_optimizer_restore"
+        ],
+        "success": false
+      },
+      "optimizer": {
+        "fit_attempts": 432,
+        "fit_non_none_returns": 432,
+        "observed_steps_delta": 428
+      },
+      "wall_s": 7.63461286800009,
+      "self_cpu_s": 7.240111799,
+      "maxrss_linux_KiB": 46052
+    },
+    {
+      "variant": "candidate-repair",
+      "methods": {
+        "methods_run": 1,
+        "failed_subtests_or_methods": 0,
+        "error_subtests_or_methods": 0,
+        "skipped": 0,
+        "failed_ids": [],
+        "error_ids": [],
+        "success": true
+      },
+      "optimizer": {
+        "fit_attempts": 18,
+        "fit_non_none_returns": 18,
+        "observed_steps_delta": 18
+      },
+      "wall_s": 1.1326677750000727,
+      "self_cpu_s": 1.073570521,
+      "maxrss_linux_KiB": 42140
+    }
+  ],
+  "model_cfc_optimizer_totals": {
+    "fit_attempts": 468,
+    "fit_non_none_returns": 465,
+    "observed_steps_delta": 455
+  },
+  "model_cfc_call_totals": {
+    "constructions": 592,
+    "forward": 1135,
+    "recurrent_step": 3985,
+    "head": 1145,
+    "coarsened_loss": 827,
+    "backward": 827
+  },
+  "non_recurrent_work": "All project call counts, including semantic tests, are retained in the original worker.json files; 455 is specifically recurrent Model/CfC Adam updates, not a global optimizer total.",
+  "bootstrap": [
+    {
+      "started_at_utc": "2026-12-08T21:16:29.261781+00:00",
+      "returncode": 1,
+      "attempted_campaigns": 1,
+      "completed_campaigns": 1,
+      "automatic_retry": false,
+      "bootstrap_wall_s": 8.872833216000004,
+      "child_user_cpu_s": 8.038034,
+      "child_system_cpu_s": 0.306452,
+      "child_maxrss_native_units": 46052
+    },
+    {
+      "started_at_utc": "2026-12-08T21:24:22.372814+00:00",
+      "returncode": 0,
+      "attempted_campaigns": 1,
+      "completed_campaigns": 1,
+      "automatic_retry": false,
+      "bootstrap_wall_s": 1.5797072000000298,
+      "child_user_cpu_s": 1.31106,
+      "child_system_cpu_s": 0.102397,
+      "child_maxrss_native_units": 42140
+    }
+  ],
+  "science_wrapper_wall_s": [
+    8.745656050999969,
+    1.507529500000146
+  ],
+  "nesting": "Worker, CI wrapper, science wrapper and bootstrap overlap; do not add them as separate elapsed cost. Provider control, source preparation, transfers, tooling repair and publication are additional work.",
+  "independent_task_N": 0,
+  "external_encoder_calls": 0,
+  "post_format_behavior_runs": 0
+}

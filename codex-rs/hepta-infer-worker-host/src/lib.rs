@@ -7,6 +7,18 @@
 
 #![forbid(unsafe_code)]
 
+mod cell_cpu_host;
+mod cell_cpu_observer;
+
+pub use cell_cpu_host::CpuRssSampleV1;
+pub use cell_cpu_host::LinuxCpuReadoutHostV1;
+pub use cell_cpu_observer::CpuAllocationCounterV1;
+pub use cell_cpu_observer::CpuAllocationSnapshotV1;
+pub use cell_cpu_observer::CpuReadoutMeasurementV1;
+pub use cell_cpu_observer::CpuReadoutObservationErrorV1;
+pub use cell_cpu_observer::CpuReadoutReadbackV1;
+pub use cell_cpu_observer::LinuxCpuReadoutObserverV1;
+
 /// Logical shared encoder and private head residency accounting.
 pub mod composition;
 

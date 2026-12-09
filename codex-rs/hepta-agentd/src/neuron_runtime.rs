@@ -15,6 +15,7 @@ use codex_hepta_neuron::NeuronRuntime;
 use codex_hepta_neuron::NeuronRuntimeError;
 use codex_hepta_neuron::NeuronRuntimeOutputV1;
 use codex_hepta_neuron::NeuronTickInputV1;
+use codex_hepta_neuron::PreparedNeuronTickV1;
 
 pub struct AgentdNeuronOwner<W, P>
 where
@@ -43,6 +44,36 @@ where
     ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
         let mut model = InferenceControlModelPort::new(&mut self.inference_control);
         self.runtime.tick_with_inference_control(&mut model, input)
+    }
+
+    /// Compute through this owner's configured feature adapter without
+    /// publishing journal or witness state. Only this live owner can commit it.
+    pub fn prepare(
+        &mut self,
+        input: NeuronTickInputV1,
+    ) -> Result<PreparedNeuronTickV1, NeuronRuntimeError> {
+        let mut model = InferenceControlModelPort::new(&mut self.inference_control);
+        self.runtime
+            .prepare_with_inference_control(&mut model, input)
+    }
+
+    /// The composing host must revalidate current use immediately before
+    /// publication. This consumes an actual model preparation, not a checkpoint.
+    pub fn commit_prepared(
+        &mut self,
+        prepared: PreparedNeuronTickV1,
+    ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
+        self.runtime.commit_prepared(prepared)
+    }
+
+    /// Finish only this owner's already-pending witness publication. This
+    /// never falls back to inference or to a fresh journal append.
+    pub fn reconcile_pending_tick(
+        &mut self,
+        input: &NeuronTickInputV1,
+        anchor: codex_hepta_neuron::JournalAnchor,
+    ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
+        self.runtime.reconcile_pending_tick(input, anchor)
     }
 
     /// Inspect the runtime without providing another way to invoke a model.
