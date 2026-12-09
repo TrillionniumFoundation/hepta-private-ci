@@ -1,0 +1,11 @@
+--- frozen/parity_origin.py
++++ parity.py
+@@ -36,7 +36,7 @@
+         require(reference[field] == leaf["receipt"][field], "Original delivery receipt differs: " + field)
+     result = {"status": "passed", "mask": mask, "reference_path_sha256": sha(destination / "PATH.json"),
+               "exact_tensor_tree_equalities": comparisons, "model_gradient_enabled_both_paths": True,
+-              "candidate_clones_detached_only_between_edges": True,
++              "candidate_complete_state_clones_preserve_all_ancestor_derivatives": True,
+               "additional_complete_paths": 1, "additional_core_transitions": 3,
+               "additional_media_files": 4, "backward_calls": 0}
+     write(destination / "PARITY.json", result)

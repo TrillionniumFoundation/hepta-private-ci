@@ -1,0 +1,27 @@
+--- frozen/gradients_origin.py
++++ gradients.py
+@@ -1,4 +1,4 @@
+-"""Three first-order complete vectors and direct terminal categorical partials."""
++"""Complete RR vectors with the correct root-local/mean categorical partials."""
+ 
+ import math
+ 
+@@ -11,7 +11,8 @@
+ LABELS = ("raw", "subtree_baseline", "whole_tree_gaussian_cv")
+ 
+ 
+-def differentiate(forms, model, leaves, baselines, directory, operations, case_id):
++def differentiate(forms, model, leaves, direct_coefficients, directory, operations, case_id):
++    require(len(direct_coefficients) == len(leaves), "Missing root-local text coefficient")
+     named = [(name, p) for name, p in model.named_parameters() if p.requires_grad]
+     require(len(named) == 55 and sum(p.numel() for _, p in named) == 589968,
+             "Original complete generator parameter population differs")
+@@ -47,7 +48,7 @@
+             basis[int(token)] += 1
+             position = 2 * leaf_index + head_index
+             for label in LABELS:
+-                coefficient = forms[label].detach() - (0 if label == "raw" else baselines[leaf["address"]].detach())
++                coefficient = direct_coefficients[leaf_index][label]
+                 expected = coefficient * basis
+                 actual = head_derivatives[label][position][0]
+                 errors[label] = max(errors[label], float((actual - expected).abs().max()))
