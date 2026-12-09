@@ -1,0 +1,23 @@
+{
+  "study_id": "ndu-fit-dev-portfolio-b388-v1",
+  "parent_commit": "dd44d7bd6eb811ca3c69efed3040c65b7625bdae",
+  "parent_archive_sha256": "fea5d7d7bfff367fa574e3b19d835428c1cebbd8a0bdc75fb60e50a03f71ba4c",
+  "question": "Can a deployable portfolio allocator price a learned distribution/atom mixture using FIT models and DEV labels, without TEST conditional target laws?",
+  "scope": "Retrospective locked-algorithm experiment on the existing finite 64-template, 410 eligible-context, four latent-disjoint folds. Historical aggregate TEST results were already inspected. This is not a new untouched prospective dataset, a new neural training run, or dynamic feedback control.",
+  "frozen_parent": "Strict410 train-only codebook heads; original FIT partitions, original ridge 0.1 and original 32-context plus four-mask features. No external64 head, no new neural encoder/core/decoder calls, no optimizer updates.",
+  "caps": [0.65, 0.70],
+  "candidate_families": ["centered_proxy", "kernel_mean_proxy"],
+  "risk_prices": {"log10_start": -4, "log10_stop": 4, "count": 81, "additional": ["zero", "infinity"]},
+  "candidate_formula": "lambda=clip(-(delta_W_hat + nu*L_hat)/(2*nu*D),0,1). centered_proxy L_hat=0. kernel_mean_proxy L_hat=2*d dot (K*p0 - clip(raw_probability_ridge*K,0,1)). W predictions clipped to the known physical payoff range.",
+  "selection": "For each fold and cap independently, minimize DEV mean inverse utility among feasible conditional candidates; ties use DEV risk then a stable candidate id. If none is feasible, select lowest DEV risk and mark infeasibility. No TEST outcomes enter candidate or hyperparameter selection.",
+  "constant_baseline": "Solve the full one-dimensional convex quadratic DEV risk constraint analytically, then minimize DEV affine inverse utility on its feasible interval. If infeasible, choose the DEV risk minimizer and flag it.",
+  "union_policy": "Select between the conditional winner and the analytically optimal constant baseline using the same DEV rule. Report both candidates and the union, including negative outcomes.",
+  "endpoints": ["learned_distribution", "learned_atom"],
+  "deployment": "Frozen head, risk price/family or constant lambda, public encoder context and mask only. Freeze all 48-bit probability tables before TEST scoring. Preparation parses the historical archive, including its full posterior file, but passes only DEV coefficients to a separate learner process. This is API data-role isolation, not a claim of operating-system access isolation or previously unseen TEST data. Production sampling requires fresh independent request randomness; no coordinated pair draws.",
+  "evaluation": "All 410 eligible out-of-fold contexts, original input-mass weights normalized over 2617/6000, complete conditional target laws, native-media-derived kernel, harmonic inverse utility and logical service cost 140. Report by fold and mask, feasibility, utility and differences to each strong baseline. The 150 excluded contexts are outside this new experiment.",
+  "physical_delivery": "Write and decode one literal text, PNG, PCM WAV and APNG bundle per context per reported policy. A PCG64 stream seeded by the first 16 SHA256 bytes of the study id gives a new 48-bit draw per context/request; comparison policies share that draw. These reproducible paired demonstrations do not establish ideal random-number independence. Full output laws are evaluated analytically, separately from individual draws.",
+  "verification": ["69 parent archive member sizes and SHA256 hashes", "64 complete native template decodes against targets.npz", "parent endpoint score reproduction", "probability mass and active-codebook checks", "learner input manifest contains DEV coefficients but no TEST labels", "frozen tables and source hashes verified before scoring"],
+  "uncertainty": "This finite population is evaluated exhaustively. Float64 results are numerical estimates, not outward interval certificates or natural-data generalization guarantees. No bootstrap is used to turn deterministic catalog evaluation into a population claim.",
+  "failure_policy": "Record errors and all completed candidates. Do not silently change the scientific protocol after reading new TEST output. Any follow-up must have a separate protocol and disclose the prior results.",
+  "compute_preference": "HeptaRuntime Colab first; Kaggle or available HeptaRuntime CPU only if the original cloud request cannot run. Never relabel local execution as cloud execution. Never duplicate an UNKNOWN request under a replacement identity."
+}
