@@ -1,0 +1,37 @@
+{
+  "schema": "weightcode-candidate-external-execution-receipt-v1",
+  "exit": 0,
+  "exception": null,
+  "real_launcher_wall_ns": 160335331701,
+  "real_outer_wall_ns": 160342838200,
+  "rusage_child_user_seconds": 5.144414,
+  "rusage_child_system_seconds": 1.040724,
+  "rusage_child_cpu_seconds": 6.185138,
+  "rusage_children_maxrss_kib": 120476,
+  "cgroup_cpu_delta": {
+    "usage_seconds": 352.844503,
+    "user_seconds": 282.318616,
+    "system_seconds": 70.525886
+  },
+  "resources_after": {
+    "cpu.max": "400000 100000",
+    "cpu.stat": "usage_usec 352958361\nuser_usec 282411500\nsystem_usec 70546860\nnice_usec 282336000\ncore_sched.force_idle_usec 0\nnr_periods 1604\nnr_throttled 62\nthrottled_usec 29895\nnr_bursts 0\nburst_usec 0",
+    "memory.max": "8589934592",
+    "memory.current": "64679936",
+    "memory.peak": "565563392",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "pids.current": "4"
+  },
+  "load_average_after": [
+    12.32080078125,
+    8.6142578125,
+    8.20263671875
+  ],
+  "stdout_sha256": "87230c2c7b218e7d1bd899062cbb5a92258362454a081dc68029bdeea7403ba5",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scientific_attempts": 1,
+  "automatic_retry": false,
+  "llm_calls": 0,
+  "cli_wall_comparable_to_original": false,
+  "time_note": "External monotonic wall and full cgroup CPU; RUSAGE_CHILDREN is separate and may omit descendants."
+}

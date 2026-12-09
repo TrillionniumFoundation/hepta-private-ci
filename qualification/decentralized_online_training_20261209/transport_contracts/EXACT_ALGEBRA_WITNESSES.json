@@ -1,0 +1,230 @@
+{
+  "schema": "hepta-transfer-contract-exact-algebra-v1",
+  "arithmetic": "Python Fraction, exact rationals",
+  "source_sha256": "c2350a667c9cbba0f89521d50c4430e6ff3f78e5952d5d6553e3ebbcd31e88d1",
+  "checks": [
+    {
+      "name": "rectangular_row_isometry_preserves_and_recovers_update",
+      "passed": true,
+      "delta": [
+        [
+          "3"
+        ],
+        [
+          "4"
+        ]
+      ],
+      "t_in": [
+        [
+          "3/5",
+          "4/5"
+        ]
+      ],
+      "t_out": [
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "3/5",
+          "4/5"
+        ]
+      ],
+      "transported": [
+        [
+          "9/5",
+          "12/5"
+        ],
+        [
+          "36/25",
+          "48/25"
+        ],
+        [
+          "48/25",
+          "64/25"
+        ]
+      ],
+      "norm_squared": "25"
+    },
+    {
+      "name": "opposite_transposes_do_not_typecheck_under_declared_row_dimensions",
+      "passed": true,
+      "source_weight_shape": [
+        2,
+        1
+      ],
+      "input_map_shape": [
+        1,
+        2
+      ],
+      "output_map_shape": [
+        2,
+        3
+      ]
+    },
+    {
+      "name": "wide_to_narrow_can_discard_the_complete_task_direction",
+      "passed": true,
+      "source_norm_squared": "1",
+      "target_norm_squared": "0",
+      "source_update": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "projection": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "name": "repeated_singular_values_allow_distinct_valid_tftv_updates",
+      "passed": true,
+      "weight": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "mean": [
+        "1",
+        "0"
+      ],
+      "steering": [
+        "1",
+        "0"
+      ],
+      "basis_1": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "basis_2": [
+        [
+          "3/5",
+          "-4/5"
+        ],
+        [
+          "4/5",
+          "3/5"
+        ]
+      ],
+      "edit_1": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "edit_2": [
+        [
+          "7/5",
+          "1/5"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "both_norm_squared": "2",
+      "mean_response_coefficients": [
+        "1",
+        "7/5"
+      ]
+    },
+    {
+      "name": "positive_mean_steering_does_not_mean_positive_for_every_input",
+      "passed": true,
+      "input": [
+        [
+          "-1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "response": [
+        [
+          "-1"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "scope": "algebraic input, not a measured language-model output"
+    },
+    {
+      "name": "calibration_equivalence_does_not_identify_unobserved_directions",
+      "passed": true,
+      "calibration": [
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "update_a": [
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "update_b": [
+        [
+          "0",
+          "100"
+        ]
+      ],
+      "off_panel_input": [
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "off_panel_responses": [
+        "0",
+        "100"
+      ]
+    }
+  ],
+  "all_passed": true,
+  "model_calls": 0,
+  "native_calls": 0,
+  "training_calls": 0,
+  "measured_benchmark_or_generalization_claim": false
+}

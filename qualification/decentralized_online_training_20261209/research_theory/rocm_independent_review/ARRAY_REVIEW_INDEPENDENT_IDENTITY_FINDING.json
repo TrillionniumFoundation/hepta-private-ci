@@ -1,0 +1,40 @@
+{
+  "schema": "independent-qualification-array-reader-identity-review.v1",
+  "reviewed_source_sha256": "4ecda268ca98809709f6da031884ebfb0d127390bae7c11fa5f5537fa90360f0",
+  "specific_predicate_false_acceptances": [
+    {
+      "name": "same_numeric_value_different_dtype",
+      "old_numeric_array_equal": true,
+      "new_strict_FP32_and_bytes_accepts": false,
+      "left_dtype": "float32",
+      "right_dtype": "float64",
+      "left_raw_hex": "0000803f",
+      "right_raw_hex": "000000000000f03f"
+    },
+    {
+      "name": "positive_zero_negative_zero_same_dtype",
+      "old_numeric_array_equal": true,
+      "new_strict_FP32_and_bytes_accepts": false,
+      "left_dtype": "float32",
+      "right_dtype": "float32",
+      "left_raw_hex": "00000000",
+      "right_raw_hex": "00000080"
+    }
+  ],
+  "actual_qualification_data_error_claimed": false,
+  "fix": "Strict float32 dtype plus C-order byte equality.",
+  "other_review_findings": [
+    "The independent KL equation logZ(z+delta)-logZ(z)-E_p[delta] correctly computes KL(parent||candidate).",
+    "Removing a common shift is mathematically invariant; Decimal precision100 is a numerical cross-check, not outward-rounded certification.",
+    "The 9 singleton groups plus other logsumexp cover the full vocabulary and original target mapping.",
+    "Gate booleans are independently recomputed; minnorm remains part of the fixed cohort.",
+    "All native shifts are read from collected arrays, not independently reexecuted; the code labels this limitation.",
+    "The numerical reader must be composed with separate exact bootstrap and full archive custody verification."
+  ],
+  "model_calls": 0,
+  "native_calls": 0,
+  "network_calls": 0,
+  "real_176_arrays_read_by_this_probe": false,
+  "new_80_outputs_read": false,
+  "semantic_execution_authorized": false
+}

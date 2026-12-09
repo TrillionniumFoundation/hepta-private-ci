@@ -1,0 +1,12 @@
+{
+  "launcher_sha256": "591f4a3ff6aef29bd91524c72034fed4695dc38e9d979b6bbdfd5864a71bc09e",
+  "discovered_by": "independent research_theory reviewer during the already-started original attempt",
+  "location": "official_record_launcher.py except ProgramProblem branch",
+  "defect": "The frozen ProgramProblem exposes original failure record as .run, while this wrapper uses .record.",
+  "effect_if_original_program_fails": "An additional AttributeError can prevent serializing the in-memory failure record. Raw driver out/result.json, stdout.txt, stderr.txt and outer logs remain available.",
+  "successful_original_program_path": "Uses Update.record correctly and returns the original Update object; unaffected by this failure-branch defect.",
+  "running_source_modified": false,
+  "scientific_retry_authorized": false,
+  "followup_candidate_wrapper": "Independent reviewer uses problem.run correctly.",
+  "status_at_discovery": "Original scientific attempt still running; no outcome presumed."
+}

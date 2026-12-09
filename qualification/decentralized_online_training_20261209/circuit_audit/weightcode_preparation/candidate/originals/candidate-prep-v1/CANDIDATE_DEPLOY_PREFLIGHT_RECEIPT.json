@@ -1,0 +1,54 @@
+{
+  "schema": "candidate-deploy-v1",
+  "files": {
+    "run_candidate.py": {
+      "sha256": "05a1f0e88ed701ea322b05c5bd7ef6d71b62a56817baf671bd918869f1314478",
+      "bytes": 21926
+    },
+    "REPLAY_INPUT_PINS.json": {
+      "sha256": "24f736cc2d135ec89bb12a358abd4f10e52e2f3c508397a4799e43c824d777f5",
+      "bytes": 137616
+    },
+    "centroid_floor_no_diagnostics.py": {
+      "sha256": "c9ac84fd786e8ffeb9c8ff973a2f4c0f00642ffe6947dc6929a46e066496f1a8",
+      "bytes": 4762
+    },
+    "PROPOSED_CANDIDATE_COMMAND.json": {
+      "sha256": "c8d06b785b0635cb99c163b69d2033f93060a7a6941e3fd66f4195a2eb610199",
+      "bytes": 2158
+    },
+    "run_candidate_once.py": {
+      "sha256": "1ab63d96d50ba92a133bb8a08976d1cd48d0448d499921c264cc4ca8f1835187",
+      "bytes": 6380
+    }
+  },
+  "forward_calls": 0,
+  "training_calls": 0,
+  "preflight_argv": [
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/venv/bin/python",
+    "-B",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/candidate-prep-v1/run_candidate.py",
+    "--source-root",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/source-snapshot",
+    "--hf-root",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/downloads/hf",
+    "--program",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/candidate-prep-v1/centroid_floor_no_diagnostics.py",
+    "--pins",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/candidate-prep-v1/REPLAY_INPUT_PINS.json",
+    "--out",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/candidate_v1_preflight_001",
+    "--original-update-record",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/OFFICIAL_PROGRAM_RUN_RECORD.json",
+    "--original-deltas",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/runs/20261209T104907.371236Z/replay/run/out/deltas.npz",
+    "--expected-original-update-record-sha256",
+    "137a8a4a1c848495cb61cd9e286a671a59ae45aa879e9cb38e06416f17e3f9de",
+    "--expected-launcher-sha256",
+    "05a1f0e88ed701ea322b05c5bd7ef6d71b62a56817baf671bd918869f1314478"
+  ],
+  "exit": 0,
+  "wall_s": 0.8598445779643953,
+  "stdout": "{\"schema\": \"weightcode-fixed-scan-candidate-replay-v1\", \"execution_complete\": false, \"preflight_complete\": true, \"run_update_calls\": 0, \"same_complete_child\": false, \"timing\": null, \"failure\": null, \"post_guard_failures\": [], \"exit\": 0}\n",
+  "stderr": ""
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "weightcode-scan-candidate-proposed-command-v1",
+  "argv": [
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/venv/bin/python",
+    "-B",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/candidate-prep-v1/run_candidate.py",
+    "--source-root",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/source-snapshot",
+    "--hf-root",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/downloads/hf",
+    "--program",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/candidate-prep-v1/centroid_floor_no_diagnostics.py",
+    "--pins",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/candidate-prep-v1/REPLAY_INPUT_PINS.json",
+    "--out",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/candidate_v1_once_001",
+    "--original-update-record",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/OFFICIAL_PROGRAM_RUN_RECORD.json",
+    "--original-deltas",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/runs/20261209T104907.371236Z/replay/run/out/deltas.npz",
+    "--expected-original-update-record-sha256",
+    "137a8a4a1c848495cb61cd9e286a671a59ae45aa879e9cb38e06416f17e3f9de",
+    "--expected-launcher-sha256",
+    "05a1f0e88ed701ea322b05c5bd7ef6d71b62a56817baf671bd918869f1314478",
+    "--execute"
+  ],
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910",
+  "environment": {
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "4",
+    "MKL_NUM_THREADS": "4",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "required_outer_cgroup": {
+    "cpu.max": "400000 100000",
+    "memory.max": "8589934592",
+    "nice": 10
+  },
+  "required_outer_timeout_seconds": 1200,
+  "program_wall_seconds": 300.0,
+  "full_tree_cpu_accounting": "Record cgroup cpu.stat before/after and external wall; retain rusage separately without equating it to descendant CPU",
+  "comparison": "Same driver update_s only; candidate has no repeated test readout, so CLI wall ratio is intentionally absent",
+  "execution_authorized": false,
+  "executed": false
+}

@@ -1,0 +1,102 @@
+{
+  "schema": "hepta-rocm-qualification-bootstrap-v3",
+  "execute_requested": true,
+  "execution_complete": true,
+  "eligible_profile_for_prospective_four_arm_run": true,
+  "source_guard_before_import": true,
+  "science_exit_code": 0,
+  "fresh_model_output_calls": 0,
+  "failure": null,
+  "cleanup_failures": [],
+  "original_cuda_qualification_claimed": false,
+  "package_extraction": {
+    "input_lock_sha256": "a5cbde7c07a95871059aba1d08484fcf4160c8375299d658adc4b55d3cc238ae",
+    "bundle_sha256": "46eef4a4d4d69861aa16e7eb4c62f5b9a28734776ee26aae89d764e21bd3eaa4",
+    "files": 178,
+    "extraction_create_only": true
+  },
+  "runtime_contract": {
+    "contract_sha256": "ea39808b24cdf3aa8faed78db737a134c6983273e699dd7a9816d462629820d0",
+    "wrapper_sha256": "8cbafc247dc703e691bcf418a06b9c8682bec24ec2626801ef5792426822ef2f",
+    "schema": "hepta-rocm-private-runtime-paths-contract-v3"
+  },
+  "resource_limits": {
+    "hierarchy": [
+      {
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a25a515279-e37d-224c5.service",
+        "cpu.max": "100000 100000",
+        "memory.max": "6442450944"
+      },
+      {
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice",
+        "cpu.max": "max 100000",
+        "memory.max": "max"
+      },
+      {
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service",
+        "cpu.max": "max 100000",
+        "memory.max": "max"
+      },
+      {
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice",
+        "cpu.max": "max 100000",
+        "memory.max": "max"
+      },
+      {
+        "path": "/sys/fs/cgroup/user.slice",
+        "cpu.max": "max 100000",
+        "memory.max": "max"
+      },
+      {
+        "path": "/sys/fs/cgroup"
+      }
+    ],
+    "effective_memory_max_bytes": 6442450944,
+    "one_cpu_or_stricter_limit_present": true,
+    "whole_job_timeout_seconds_imposed_by_h_supervisor": 600
+  },
+  "private_runtime_paths": {
+    "runtime_root": "/home/qq/hepta-rocm-evaluation-0910-20261209-v1/qualification_v2_attempt_003/runtime-private-v3",
+    "prior_environment": {
+      "TMPDIR": null,
+      "TMP": null,
+      "TEMP": null,
+      "XDG_CACHE_HOME": null,
+      "PYTORCH_KERNEL_CACHE_PATH": null,
+      "TORCH_EXTENSIONS_DIR": null,
+      "TORCHINDUCTOR_CACHE_DIR": null,
+      "TRITON_CACHE_DIR": null,
+      "AMD_COMGR_CACHE_DIR": null,
+      "MIOPEN_USER_DB_PATH": null,
+      "MIOPEN_CUSTOM_CACHE_DIR": null
+    },
+    "environment_overrides": {
+      "TMPDIR": "/home/qq/hepta-rocm-evaluation-0910-20261209-v1/qualification_v2_attempt_003/runtime-private-v3/tmp",
+      "TMP": "/home/qq/hepta-rocm-evaluation-0910-20261209-v1/qualification_v2_attempt_003/runtime-private-v3/tmp",
+      "TEMP": "/home/qq/hepta-rocm-evaluation-0910-20261209-v1/qualification_v2_attempt_003/runtime-private-v3/tmp",
+      "XDG_CACHE_HOME": "/home/qq/hepta-rocm-evaluation-0910-20261209-v1/qualification_v2_attempt_003/runtime-private-v3/cache",
+      "PYTORCH_KERNEL_CACHE_PATH": "/home/qq/hepta-rocm-evaluation-0910-20261209-v1/qualification_v2_attempt_003/runtime-private-v3/cache/torch-kernels",
+      "TORCH_EXTENSIONS_DIR": "/home/qq/hepta-rocm-evaluation-0910-20261209-v1/qualification_v2_attempt_003/runtime-private-v3/cache/torch-extensions",
+      "TORCHINDUCTOR_CACHE_DIR": "/home/qq/hepta-rocm-evaluation-0910-20261209-v1/qualification_v2_attempt_003/runtime-private-v3/cache/torchinductor",
+      "TRITON_CACHE_DIR": "/home/qq/hepta-rocm-evaluation-0910-20261209-v1/qualification_v2_attempt_003/runtime-private-v3/cache/triton",
+      "AMD_COMGR_CACHE_DIR": "/home/qq/hepta-rocm-evaluation-0910-20261209-v1/qualification_v2_attempt_003/runtime-private-v3/cache/comgr",
+      "MIOPEN_USER_DB_PATH": "/home/qq/hepta-rocm-evaluation-0910-20261209-v1/qualification_v2_attempt_003/runtime-private-v3/cache/miopen-db",
+      "MIOPEN_CUSTOM_CACHE_DIR": "/home/qq/hepta-rocm-evaluation-0910-20261209-v1/qualification_v2_attempt_003/runtime-private-v3/cache/miopen"
+    },
+    "created_before_torch_import": true,
+    "all_directories_create_only": true,
+    "directory_mode": "0o700",
+    "free_bytes_before_probe": 224509931520,
+    "free_inodes_before_probe": 99615517,
+    "anonymous_probe_bytes_written_and_fsynced": 1048576,
+    "anonymous_probe_closed": true,
+    "shared_cache_or_quota_modified": false
+  },
+  "source_report_sha256": "09c83c8fd6ebdadad7372e060170bebeff0a1412625a56029ce359fcf4a940b2",
+  "tokenizer_copy_unchanged": true,
+  "frozen_inputs_unchanged": true,
+  "evidence_archive_seconds": 2.308492961805314,
+  "evidence_manifest_sha256": "d5f9fbcf43974fe651e4c8e291245e1439231904518aea03b689716a4048a7f1",
+  "whole_bootstrap_seconds": 11.056601398158818,
+  "whole_job_timeout_seconds_imposed_by_h_supervisor": 600
+}

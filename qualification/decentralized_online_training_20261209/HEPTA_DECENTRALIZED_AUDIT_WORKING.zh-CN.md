@@ -85,6 +85,23 @@ DAgger 正是处理学生诱导状态分布与教师轨迹分布不一致的经�
 
 原始用户轨迹默认留在获授权的本地或组织域。共享的对象可以是经过许可的样本、统计量、模型更新或能力包；选哪一种取决于具体隐私与优化假设。只做列分片或对更新取哈希不构成隐私保证。
 
+### 4. 接入其他 agent 的工程路线已有先例
+
+Microsoft 的 Agent Lightning v1.0 已采用模型 API proxy 连接现有 agent harness 与训练端；其轨迹聚合器只在精确 token-prefix 连续时合并调用，工具返回的额外 token 保留为上下文但不计入策略损失。ART 也将多轮轨迹收集、外部结果评分和训练后端分开。这些是“接入既有 agent 并收集训练材料”可行的工程参照；它们不自动提供 Hepta 所需的去中心化贡献归因或通用多教师模型融合。[Agent Lightning 官方说明](https://www.microsoft.com/en-us/research/blog/agent-lightning-v1-0-a-3500-line-lightweight-agentic-rl-framework-for-training-agents-with-real-harnesses/)；[轨迹聚合配置](https://microsoft.github.io/agent-lightning/1.0.0/4-trainer-configuration/)；[ART 官方说明](https://art.openpipe.ai/getting-started/faq/)
+
+Hepta 的第一阶段可以让模型/工具适配器只观察已经授权的真实交互，异步形成训练 episode。并发调用依赖 request、parent、tool-call 与 completion 的真实关联，不能单靠机器时钟排序。缺失的工具结果、截断流或未决请求必须保留 unknown 状态。
+
+若要保持用户当前 agent 的行为，适配器还必须核验实际请求和响应是否被改变。训练代理的默认 model、temperature、流式行为不一定等同原服务；例如 Agent Lightning 配置允许训练代理覆盖 temperature。不能把“无需重写 harness”解释为“所有模型请求语义自动不变”。[官方 API Gateway 配置](https://microsoft.github.io/agent-lightning/latest/5-api-gateway-configuration/)
+
+| 采到的信息 | 第一阶段可支持的学习 | 仍然缺少的条件 |
+|---|---|---|
+| 可见输入、教师输出、工具结果 | 行为克隆、输出蒸馏、读出与路由学习 | 未观察动作的结果、学生新状态上的覆盖 |
+| 用户采纳、纠正或明确成败 | 偏好或结果学习，任务相关评分 | 稳定的评价目标、噪声及选择偏差处理 |
+| 实际行为模型的 token 概率 | 在适当假设下进行离策略校正 | 支持集、权重方差、正确模型与 tokenizer 身份 |
+| 自有学生的受控 rollout 与可验证奖励 | 在线 RL 或受约束策略优化 | 真实环境许可、成本和保留检验 |
+
+没有实际行为概率时，不应把学生事后重算的概率填成教师 propensity。只看到教师回答也不授予教师的隐藏表示；跨教师信息可先经共同任务语义、结果标签与学生表示整合，再用跨教师、跨任务族的独立留出证明组合收益。
+
 ## 四、用户增多为什么可能有用，为什么不保证有用
 
 ### 1. 新 Cell 的严格增益条件
@@ -193,6 +210,8 @@ Streaming DiLoCo 和后续 MaxText 工程是慢链路分层同步的参考，但
 
 实际系统还需要处理状态版本、递归深度、异步延迟和权限撤销。让每个 Cell 在自己的局部数据上改善，并不自动保证整个带反馈图稳定或净收益为正。采用应针对冻结的联合 successor，并在真实图上做成组消融；不能简单相加多个候选分别对旧 parent 的收益。
 
+本轮还对跨 Cell 的线性坐标迁移给出了维度一致的公式与误差界：若行特征约定为 X_B≈X_A T_in、Y_B≈Y_A T_out，则 output×input 权重的迁移是 Δ_B=T_outᵀ Δ_A T_in。在适当正交行条件下可保留模块更新范数与校准签名；宽到窄则可能完整丢失某个任务方向。独立审查确认了六个精确 Fraction 见证，并补清了零空间反例依赖校准秩不足的条件。TFTV 在重复奇异值子空间上还可能因合法 SVD 基不同而得到不同 delta，说明部署合同需要绑定分解或最终权重字节。完整推导见 transport_contracts/TRANSPORT_CONTRACT.zh-CN.md；这些是算术边界证据，没有新增模型 benchmark。
+
 ## 六、HIA 是否有用
 
 有用，主要价值在精确表达、验证和执行合同。
@@ -220,7 +239,13 @@ HIA 可以承载：
 
 例如希望在新 keys K 上写入残差 R，同时保护旧 keys G，可求满足 ΔWK=R、ΔWG=0 的受约束更新；若新需求与保护空间冲突，问题就不可行。数值近似、病态矩阵和长期编辑后的容量消耗必须单独检查。
 
+本轮进一步对现有 HCSN 的真实旧训练特征给出了精确秩证据：176×144 全矩阵秩为 144，48 个 guard 加 64 个 calibration 的 112×144 矩阵秩为 112。证据来自有限域非零子式，独立 reviewer 又用任意精度整数复算，避免将 SVD 阈值当精确秩。在冻结实数读出、要求这 112 行所有输出严格不变的更强条件下，每个输出剩 32 个方向。标准化后，目标在保护零空间上的奇异值约为 0.00470 至 0.0000346，提示需要实测参数和误差的敏感性。
+
+这不是“只能再学 32 个样本”，也不替代实际的 KL 与 guard 容差门；FP32 原生运行和改变表示的模型还要另审。推导、完整子式证据与数值诊断见 PROTECTED_EDIT_GEOMETRY.zh-CN.md。
+
 Fed3R 已正式展示冻结预训练特征上的闭式联邦读出。因此这个方向有可靠先例，但不能称为本项目新发明，也不能将只训练读出等同从零训练表征。[ICML 2024](https://proceedings.mlr.press/v235/fani-24a.html)
+
+主线另有原生 Q24 temporal/real-time credit 比较器，已把 action、feedback、可用时间、模型和 owner 声明分开，并限制冻结前缀使用。这是局部时间信用计算的真实实现；源码也明确它不认证反馈 owner、不读取或更新权重、不采用模型。eligibility 的数值来源仍需定义：任意一个局部向量乘奖励，并不自动成为全网目标的梯度或一致的学习规则。外部教师不可见的动作概率或参数导数，不能由该算术接口补出来。[主线 real-time credit](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/494689d10dde0883f9140b9ed6c42f1c97833fac/codex-rs/hepta-neuron/src/plasticity/real_time_credit.rs)；[temporal credit](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/494689d10dde0883f9140b9ed6c42f1c97833fac/codex-rs/hepta-neuron/src/plasticity/temporal_credit.rs)。
 
 ### 2. 最新论文扩大了局部可替代范围
 
@@ -238,11 +263,27 @@ MobiEdit 报告特定 3B 手机实验的编辑延迟改善；其全文也指出�
 
 [AlphaEdit 官方代码](https://github.com/jianghoucheng/AlphaEdit/blob/main/AlphaEdit/compute_z.py)；[MobiEdit ICLR 2026 全文](https://proceedings.iclr.cc/paper_files/paper/2026/file/2b35d186908df6fa14a51ba1cae9dc4e-Paper-Conference.pdf)；[LocFT-BF ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/74b8ccb5ad21871fd436867df19c35ac-Abstract-Conference.html)；[ICML 2026 重审](https://proceedings.mlr.press/v306/ren26p.html)；[WeightCode 全文](https://arxiv.org/html/2611.25476v2)；[iWSP 全文](https://arxiv.org/html/2611.18114v1)；[Program-as-Weights](https://arxiv.org/abs/2607.02512)。
 
-WeightCode 的公开 SCAN 复现尤其适合作为下一条实证：只需 NumPy，无 GPU、无需再次调用 LLM；固定更新程序只改 803,975 个参数中的 257 个。论文报告在 2,568 条新组合命令上达到 99.8053%，旧命令维持 99.6%。这是“把新能力写入网络权重”的具体证据，超过了只修改事实关联的情形。其任务给定了语法规则，因此需要同时保留普通语法解释器这一同信息强对照，不能称为从未知规则的用户日志中自动学出全部能力。
+本轮已经在真实 Linux CPU 上完成 WeightCode 官方 SCAN 的单次原版复现：固定官方代码 297c24db4b63c09a78d3552ac5f90865eaf95c9a、HF 数据版本和全部 19 个输入资产，使用 NumPy 2.3.5、4 线程及原 sandbox。更新后的模型内容哈希为 6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0，与作者发布的 child 完全一致；803,975 个参数中实际改变 257 个。新组合命令由 0/2,568 变成 2,563/2,568，旧命令保持 996/1,000，没有新增损坏。这些现在是本轮执行结果，而不只是论文引述。
 
-这里还须区分“得到程序”与“重用程序”：论文报告的程序构造会消耗 LLM 调用及搜索时间；公开重放没有包含这些历史费用。本轮已固定官方代码 297c24db4b63c09a78d3552ac5f90865eaf95c9a，正在审并复现其原程序，尚未将论文数值冒充本轮测量。[官方复现代码](https://github.com/Gen-Verse/WeightCode/tree/297c24db4b63c09a78d3552ac5f90865eaf95c9a)
+更新程序的真实 update_s 为 128.0504 秒，包含子进程启动的程序运行约 128.288 秒，完整 CLI 包括验证约 179.368 秒。整个 cgroup 的 CPU 增量为 489.443779 CPU 秒；child rusage 只读到 148.981902 秒，未覆盖本次全部执行组，因此两者分别保留，既不相加，也不将较小值称为完整 CPU 成本。原版的 record-only 包装器在异常保存路径有字段名错误，本次成功路径未触发；该限制随原件保留。完整记录见 circuit_audit/weightcode_preparation/official。
 
-### 3. 应比较的时间与收益
+这是在原网络内安装新能力的具体正证据。任务本身提供了语法规则；论文也报告同信息的语法生成微调在此条件下达到 99.6% 新任务正确率。因此应分别回答“将规则写入原神经网络”和“用任意程序解决任务”两个问题，普通语法解释器属于后者的强对照。本轮没有把该结果称为从未知规则日志中恢复任意教师能力。
+
+还须区分得到程序与重用程序：本轮重放没有再次调用 LLM，原程序合成却需要历史 LLM 搜索。原 session 配置的 7,200 秒与 150 个 Python cell 是预算，不是已测实际成本；此次获得的最小复现资产没有完整历史 token/美元用量。[官方复现代码](https://github.com/Gen-Verse/WeightCode/tree/297c24db4b63c09a78d3552ac5f90865eaf95c9a)；[论文的同信息 SCAN 对照](https://arxiv.org/html/2611.25476v2#S3.T2)。
+
+删去未进入最终更新的诊断前向计算后，候选已经实际产生同一个完整 child，257 项参数变更与原版完全一致。但首次候选 update_s 为 151.1566131 秒，比原版 128.0504143 秒慢约 23.1062 秒；原版/候选时间比为 0.84713736。这一反结果保留，不能因为操作减少就宣称墙钟加速。候选未重复完整测试，所以也不拿其较短 CLI 总时间与原版比较。已开始准备固定交错顺序的重复计时，以同范围 cgroup CPU 和 wall 区分实际工作量与主机负载；同信息 BP 对照尚在独立环境及资源资格阶段。
+
+### 3. 跨 Cell 的任务方向迁移已有可用候选
+
+TFTV 使用对比激活的均值差、模块权重的 SVD 和输入均值构造 rank-one 编辑，确实不需要在该步骤反向传播。论文明确限定：只有使用相同输入均值时，任务方向到权重增量的映射才严格线性；不同 trait 各自估计均值时是近似组合。权重增量的线性也不证明非线性整网的任务收益线性，必须验证联合编辑与旧能力保留。[TFTV v3](https://arxiv.org/html/2609.09054v3)。
+
+Theseus 用校准输入的层内激活对齐已有任务更新，可以跨不同宽度迁移，无需目标端重新做梯度训练。这意味着不能简单断言“不同架构的能力无法迁移”。但它需要可读取的源、目标模型及已有源任务更新；跨深度的层对应仍含启发式，宽到窄会舍弃未对齐方向。它没有解决仅有封闭 API 轨迹时如何取得内部更新，也不证明任意教师合并后保留全部优势。[ICML 2026 正式版本](https://proceedings.mlr.press/v306/rinaldi26a.html)；[方法与源码审查](https://github.com/apanariello4/merge-and-rebase/tree/1160d9f89edd58e19455f53bd621aa152d0486f7)。
+
+BiCo 同时对齐输入激活和输出侧梯度，校准时仍需 forward–backward。它没有目标端优化器迭代，不能因此称为完全无 BP；论文也明确其证据主要限于相关 backbone，任意 tokenizer、模态和结构之间的传输尚待更一般机制。[BiCo 原文](https://arxiv.org/html/2605.28444v1)。
+
+对 Hepta 的具体选择是：开放权重的兼容 Cell 可以提议有校准证据的低秩坐标变换或任务更新；只有可见轨迹的教师先经共同任务、输出和学生表示蒸馏。每个变换都绑定源/目标 encoder、层、坐标、校准范围和保留结果。一次 source 局部成功不能免除组合后联合 successor 的真实评价。
+
+### 4. 应比较的时间与收益
 
 完整更新成本至少包括：收集或生成目标、提取 features/keys、构造保留统计量、求解或迭代、数值部署、独立验证、失败搜索、通信与回滚。要在相同数据、任务信息、编辑成功率、保留条件和硬件上，比较合理 FT、局部 adapter、闭式读出、编辑、检索或直接不更新。
 
@@ -336,8 +377,12 @@ V1/V2 仍不能各自再花一次完整全局 α；独立风险 owner、真实�
 | 重复 Cell 的功能归因 | 13 场景、16 测试原型已通过 | 集成到实际比较流程后，仍须新鲜任务证据与成本 |
 | 原四候选 CUDA 数值资格 | Colab 原 job 已核 succeeded/exit0，但只收回 bootstrap；科学报告和原件丢失可读性 | 完整收集、哈希验证，并实际通过所有预定数值门；不能从 exit0 推断未读到的门 |
 | 独立 Kaggle 尝试 | 原提交身份未知；恢复读取 kernels.get 403 | 需要合法原身份读取权限与真实回执；没有换身份规避 |
-| 原 ROCm 环境的单独资格 | 私有 TMPDIR 修复配额失败后，176/176 实际完成；三个预定候选门通过，已知失败候选保留；完整原件回收中 | 原输入、权重、门和科学时限保持；完整原件及独立数值复核后再绑定新语义执行 |
+| 原 ROCm 环境的单独资格 | 176/176 实际完成；独立复核 8,853,504 个原始 logit、hidden 精确字节及 100 位 Decimal KL，三候选通过、minnorm_numeric 的 KL 超限保留；完整原件回收中 | 原输入、权重、门和科学时限保持；完整原件本地核验后绑定新语义执行 |
 | 冻结 80 新语义任务 | 输入和源码身份检查通过，尚未声称执行 | 先过实际设备资格，再执行一次，四候选全部保留，无事后调参 |
+| 新 80 的启动不明与重复执行 | 固定数据身份、跨 attempt 的持久一次性标记已补；26 项零模型故障/并发检查及 root 复核通过 | marker 在模型/原生调用前 O_EXCL 创建并完成文件与父目录 fsync；unknown 保留，不换目录重跑 |
+| 原版 WeightCode 的可重复编辑 | 真实 CPU 单次复现成功，child 哈希、257 个参数变更及新旧任务正确数均匹配 | 已关闭该公开 SCAN 复现门；优化版等权重及同信息 BP 成本对照另列 |
+| WeightCode 诊断删除优化 | 完整 child 相同；首次 update 151.16 秒，比原128.05秒慢，反结果保留 | 等权重已通过；时间优势尚未成立，固定交错比较与公平 BP 对照继续推进 |
+| 最新 native 整套发布资格 | 50d 原件已完整核验；1,239 项实际执行中仍有 5 fail、31 timeout，另 39 skip | 保留失败原因并在实际代码和资源条件下关闭；不能用局部 Circuit 资格替代 |
 | 七角色共同任务语义 | 最新证据仍未通过 | 同一真实任务、共同输入含义、完整执行与强普通对照 |
 | 多用户长期净增长 | 仍为科学假设 | 用户/任务族/时间隔离，长期保留，完整成本下的确认收益 |
 | 通用无 BP foundation 训练 | 无现有证明；无条件主张不成立 | 分模块比较可替代范围，不能由局部编辑扩大到整个预训练 |
