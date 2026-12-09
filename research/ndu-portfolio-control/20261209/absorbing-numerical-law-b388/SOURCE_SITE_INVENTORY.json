@@ -1,0 +1,1058 @@
+{
+  "all_sites_require_semantic_split_and_new_profile_review": true,
+  "grad_mode_changes_rejection_semantics": true,
+  "is_approved_numeric_site_whitelist": false,
+  "method": "Python AST read only; no import or neural execution",
+  "quad_bound_evaluations_maximum": 7,
+  "sampled_HV_existing_endpoint_may_be_finite_when_transport_guard_rejects": true,
+  "schema": "hepta.absorbing-law.original-source-site-inventory.v1",
+  "source_files": [
+    {
+      "file": "sampled_hepta_core_v3.py",
+      "raise_sites": [
+        {
+          "arguments": [
+            "'Sampled core requires finite nonempty CPU float64 [batch,width]'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "_validate",
+          "line": 48
+        },
+        {
+          "arguments": [
+            "'Sampled model precision/device differs from its input'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "_validate",
+          "line": 52
+        },
+        {
+          "arguments": [
+            "'Duration must be finite nonnegative scalar/[batch]/[batch,1]'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "_validate",
+          "line": 63
+        },
+        {
+          "arguments": [
+            "'Sampled core state depth differs'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "_validate",
+          "line": 67
+        },
+        {
+          "arguments": [
+            "'Sampled core state field set differs'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "_validate",
+          "line": 70
+        },
+        {
+          "arguments": [
+            "'Sampled core state shape/precision/domain differs'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "_validate",
+          "line": 78
+        },
+        {
+          "arguments": [
+            "'A fractional mean-core event is not a sampled-core checkpoint'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "_validate",
+          "line": 82
+        },
+        {
+          "arguments": [
+            "'A caller-owned CPU random generator is required'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "_validate",
+          "line": 90
+        },
+        {
+          "arguments": [
+            "'Replay needs exactly one explicit innovation record per layer and no RNG'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "_validate",
+          "line": 92
+        },
+        {
+          "arguments": [
+            "'Replay innovation fields differ'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "_noise",
+          "line": 110
+        },
+        {
+          "arguments": [
+            "'Replay innovations must be finite detached CPU float64 [batch,width]'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "_noise",
+          "line": 120
+        },
+        {
+          "arguments": [
+            "'Replay uniforms are outside [0,1)'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "_noise",
+          "line": 124
+        },
+        {
+          "arguments": [
+            "'Execution-masked rows cannot conceal random draws'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "_noise",
+          "line": 128
+        },
+        {
+          "arguments": [
+            "'Nonfinite ordinary endpoint'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "FloatingPointError",
+          "function": "_layer_step",
+          "line": 187
+        },
+        {
+          "arguments": [
+            "'Nonfinite sampled recurrent state'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "FloatingPointError",
+          "function": "_layer_step",
+          "line": 245
+        },
+        {
+          "arguments": [
+            "'Sampled sequence input must be [batch,nonempty_time,width]'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "forward",
+          "line": 302
+        },
+        {
+          "arguments": [
+            "'Sampled sequence duration shape differs'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "forward",
+          "line": 311
+        },
+        {
+          "arguments": [
+            "'Replay sequence does not cover every time step'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "forward",
+          "line": 313
+        }
+      ],
+      "read_only_original": "audit-v5-numerical-review/source-v5/experiments/multimodal_output_portfolio/joint_hepta_20261029/sampled_hepta_core_v3.py",
+      "sha256": "022ac6219a6bf566f7602a1dccf095ac486b3b112d62624d6da73c5000047c2f"
+    },
+    {
+      "file": "sampled_hepta_torch_logmass_v5.py",
+      "raise_sites": [
+        {
+          "arguments": [
+            "message"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "FloatingPointError",
+          "function": "_finite",
+          "line": 40
+        },
+        {
+          "arguments": [
+            "'First-passage probabilities outside the declared log-complement domain'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "FloatingPointError",
+          "function": "_terms",
+          "line": 71
+        },
+        {
+          "arguments": [
+            "'Survivor outside the declared direct-CDF research domain'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "FloatingPointError",
+          "function": "_survivor_transport",
+          "line": 108
+        },
+        {
+          "arguments": [
+            "'Rare-hit log complement is not finite and negative'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "FloatingPointError",
+          "function": "forward",
+          "line": 152
+        },
+        {
+          "arguments": [
+            "'Research sampled kernel requires CPU float64 tensor inputs'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "sample_interval",
+          "line": 280
+        },
+        {
+          "arguments": [
+            "'Innovations cannot carry a parameter gradient'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "sample_interval",
+          "line": 282
+        },
+        {
+          "arguments": [
+            "'Strict x<b, sigma>0, dt>0 and U in [0,1) required'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "sample_interval",
+          "line": 289
+        }
+      ],
+      "read_only_original": "audit-v5-numerical-review/source-v5/experiments/multimodal_output_portfolio/joint_hepta_20261029/sampled_hepta_torch_logmass_v5.py",
+      "sha256": "a6a0e52efee1692cdc0beb598d71160f237ee00421cbfa730695847c2c9f6672"
+    },
+    {
+      "file": "sampled_hepta_inference_v3.py",
+      "raise_sites": [
+        {
+          "arguments": [
+            "'The forward-only sampler requires an explicit no_grad execution context'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "sample_interval_forward",
+          "line": 28
+        },
+        {
+          "arguments": [
+            "'Finite CPU float64 input tensors are required'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "sample_interval_forward",
+          "line": 32
+        },
+        {
+          "arguments": [
+            "'Owned innovations cannot carry gradients'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "sample_interval_forward",
+          "line": 34
+        },
+        {
+          "arguments": [
+            "'Strict interior kernel and U in [0,1) required'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "sample_interval_forward",
+          "line": 37
+        },
+        {
+          "arguments": [
+            "'Finite positive representable interval variance is required'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "FloatingPointError",
+          "function": "sample_interval_forward",
+          "line": 40
+        },
+        {
+          "arguments": [
+            "'Nonfinite forward endpoint or bridge probability'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "FloatingPointError",
+          "function": "sample_interval_forward",
+          "line": 44
+        },
+        {
+          "arguments": [
+            "'Nonfinite diagnostic first-passage probability'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "FloatingPointError",
+          "function": "sample_interval_forward",
+          "line": 49
+        }
+      ],
+      "read_only_original": "audit-v5-numerical-review/source-v5/experiments/multimodal_output_portfolio/joint_hepta_20261029/sampled_hepta_inference_v3.py",
+      "sha256": "7d0cc6eb490ab2e274e63c6987cd2af8abd4a224eb8291b3dff7777374e24697"
+    },
+    {
+      "file": "hepta_transport_stability_v3.py",
+      "raise_sites": [
+        {
+          "arguments": [
+            "'Finite strict survivor endpoint required'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "_profile",
+          "line": 19
+        },
+        {
+          "arguments": [
+            "'Outside the declared near-barrier research domain'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ArithmeticError",
+          "function": "_profile",
+          "line": 25
+        },
+        {
+          "arguments": [
+            "'Nonfinite near-barrier coefficients'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ArithmeticError",
+          "function": "_profile",
+          "line": 40
+        },
+        {
+          "arguments": [
+            "'Positive finite analytic error limit required'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "first_order_transport",
+          "line": 56
+        },
+        {
+          "arguments": [
+            "'First-order truncation bound exceeds the declared limit'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ArithmeticError",
+          "function": "first_order_transport",
+          "line": 58
+        },
+        {
+          "arguments": [
+            "'The registered hyperbolic series domain is [0,1]'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ArithmeticError",
+          "function": "_sinhc_components",
+          "line": 71
+        },
+        {
+          "arguments": [
+            "'Positive finite error limit and even panel cap >=4 required'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "near_barrier_transport",
+          "line": 120
+        },
+        {
+          "arguments": [
+            "'Stable quadrature cap cannot meet the declared analytic error limit'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ArithmeticError",
+          "function": "near_barrier_transport",
+          "line": 131
+        },
+        {
+          "arguments": [
+            "'Nonfinite stable transport result'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ArithmeticError",
+          "function": "near_barrier_transport",
+          "line": 150
+        }
+      ],
+      "read_only_original": "audit-v5-numerical-review/source-v5/experiments/multimodal_output_portfolio/joint_hepta_20261029/hepta_transport_stability_v3.py",
+      "sha256": "ca419e07b77edc416e09c9e2b3568bc73dc1d81fb936dae48da6bc48cb290b5c"
+    },
+    {
+      "file": "kernel_control_variate_v4.py",
+      "raise_sites": [
+        {
+          "arguments": [
+            "'The full registered decoder output is required'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "registered_emission_particle",
+          "line": 33
+        },
+        {
+          "arguments": [
+            "'An explicitly owned CPU emission generator is required'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "registered_emission_particle",
+          "line": 35
+        },
+        {
+          "arguments": [
+            "'Decoder mean is outside the qualified observable numerical domain'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "registered_emission_particle",
+          "line": 42
+        },
+        {
+          "arguments": [
+            "'Both complete text heads are required'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "registered_emission_particle",
+          "line": 54
+        },
+        {
+          "arguments": [
+            "'Text logits changed their registered shape or precision'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "registered_emission_particle",
+          "line": 59
+        },
+        {
+          "arguments": [
+            "'The proxy cannot omit a generated media modality'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "continuous_proxy_terms",
+          "line": 79
+        },
+        {
+          "arguments": [
+            "'The proxy must be the registered bounded media transform'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "continuous_proxy_terms",
+          "line": 86
+        },
+        {
+          "arguments": [
+            "'Both complete owned per-particle score laws are required'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "control_variate_surrogate",
+          "line": 112
+        },
+        {
+          "arguments": [
+            "'Global-H probabilities cannot have positive log mass'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "control_variate_surrogate",
+          "line": 114
+        },
+        {
+          "arguments": [
+            "'Use the exact sampled model with an explicit offline autograd context'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "fixed_schedule_kernel_control_variate",
+          "line": 127
+        },
+        {
+          "arguments": [
+            "'Own a separate core and emission stream for each independent particle'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "fixed_schedule_kernel_control_variate",
+          "line": 130
+        },
+        {
+          "arguments": [
+            "'All stream identities must be distinct bounded integers'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "fixed_schedule_kernel_control_variate",
+          "line": 133
+        },
+        {
+          "arguments": [
+            "'Only a declared fixed public generation schedule is supported'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "fixed_schedule_kernel_control_variate",
+          "line": 136
+        },
+        {
+          "arguments": [
+            "'Each objective conditions on exactly one complete public source'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "fixed_schedule_kernel_control_variate",
+          "line": 145
+        },
+        {
+          "arguments": [
+            "'The full model changed while constructing one control-variate objective'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "RuntimeError",
+          "function": "fixed_schedule_kernel_control_variate",
+          "line": 165
+        }
+      ],
+      "read_only_original": "audit-v5-numerical-review/source-v5/experiments/multimodal_output_portfolio/joint_hepta_20261029/kernel_control_variate_v4.py",
+      "sha256": "a59b1d0de082d12995343c10c4afd0c0c33c0e688e0ebb6a5526fe6a03fde227"
+    },
+    {
+      "file": "observable_codec_v3.py",
+      "raise_sites": [
+        {
+          "arguments": [
+            "'All four declared observable modalities are required'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "validate_observation",
+          "line": 27
+        },
+        {
+          "arguments": [
+            "'Observable values must have the declared integer shape'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "validate_observation",
+          "line": 32
+        },
+        {
+          "arguments": [
+            "'Text is outside the declared two-label ontology'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "validate_observation",
+          "line": 36
+        },
+        {
+          "arguments": [
+            "'Observable value is outside the registered quantizer support'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "validate_observation",
+          "line": 38
+        },
+        {
+          "arguments": [
+            "'A complete four-modal pre-codec sample is required'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "quantize_sample",
+          "line": 51
+        },
+        {
+          "arguments": [
+            "'Pre-codec shape changed'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "quantize_sample",
+          "line": 56
+        },
+        {
+          "arguments": [
+            "'Pre-codec values are nonfinite or outside the transform range'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "quantize_sample",
+          "line": 63
+        },
+        {
+          "arguments": [
+            "'Observable bundle has missing or undeclared files'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "read_observation",
+          "line": 72
+        },
+        {
+          "arguments": [
+            "'Observable bundle cannot refer to mutable symbolic links'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "read_observation",
+          "line": 74
+        },
+        {
+          "arguments": [
+            "'Static RGB PNG contract changed'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "read_observation",
+          "line": 77
+        },
+        {
+          "arguments": [
+            "'PCM shape/clock contract changed'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "read_observation",
+          "line": 81
+        },
+        {
+          "arguments": [
+            "'APNG must contain only the four timed frames'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "read_observation",
+          "line": 85
+        },
+        {
+          "arguments": [
+            "'APNG clock changed'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "read_observation",
+          "line": 92
+        },
+        {
+          "arguments": [
+            "'APNG did not preserve the complete four-frame clock'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "read_observation",
+          "line": 96
+        },
+        {
+          "arguments": [
+            "'Text is not the canonical observable syntax'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "read_observation",
+          "line": 100
+        },
+        {
+          "arguments": [
+            "'Lossless observable codec failed its complete readback contract'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "RuntimeError",
+          "function": "write_observation",
+          "line": 129
+        }
+      ],
+      "read_only_original": "audit-v5-numerical-review/source-v5/experiments/multimodal_output_portfolio/joint_hepta_20261029/observable_codec_v3.py",
+      "sha256": "fbf7c0b0561d6cd0c38e606f3475b40f526e629dc8a17e1e7a02e090c512ca33"
+    },
+    {
+      "file": "model_v3.py",
+      "raise_sites": [
+        {
+          "arguments": [
+            "f'Invalid control resource {name}'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "__post_init__",
+          "line": 51
+        },
+        {
+          "arguments": [
+            "'Control credits require 0 <= remaining <= initial and initial > 0'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "__post_init__",
+          "line": 53
+        },
+        {
+          "arguments": [
+            "'Control horizon must be a nonnegative integer'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "__post_init__",
+          "line": 55
+        },
+        {
+          "arguments": [
+            "'Unsupported V3 observation/matching profile'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "__init__",
+          "line": 87
+        },
+        {
+          "arguments": [
+            "'The public token limit must be in [1,128]'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "__init__",
+          "line": 89
+        },
+        {
+          "arguments": [
+            "'Controller width must be a positive integer'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "__init__",
+          "line": 92
+        },
+        {
+          "arguments": [
+            "'V3 public schema differs; labels are not input features'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "_validate_public",
+          "line": 117
+        },
+        {
+          "arguments": [
+            "'Public media require a nonempty batch'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "_validate_public",
+          "line": 122
+        },
+        {
+          "arguments": [
+            "f'Invalid public tensor {key}'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "_validate_public",
+          "line": 129
+        },
+        {
+          "arguments": [
+            "'Availability masks must be in [0,1]'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "_validate_public",
+          "line": 131
+        },
+        {
+          "arguments": [
+            "'Invalid public token sequence; no truncation is permitted'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "_validate_public",
+          "line": 136
+        },
+        {
+          "arguments": [
+            "'V3 requires its own complete state schema'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "validate_state",
+          "line": 146
+        },
+        {
+          "arguments": [
+            "'Invalid V3 state clocks/freshness'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "validate_state",
+          "line": 153
+        },
+        {
+          "arguments": [
+            "'V3 immutable public snapshot changed'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "validate_state",
+          "line": 156
+        },
+        {
+          "arguments": [
+            "'Incomplete V3 core state'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "validate_state",
+          "line": 161
+        },
+        {
+          "arguments": [
+            "'Invalid V3 persistent tensor'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "validate_state",
+          "line": 166
+        },
+        {
+          "arguments": [
+            "'V3 features require a versioned ControlContext'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "features",
+          "line": 184
+        },
+        {
+          "arguments": [
+            "'Control clocks exceed model numeric range'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "features",
+          "line": 199
+        },
+        {
+          "arguments": [
+            "'Cannot choose an action after STOP'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "action_mask",
+          "line": 213
+        },
+        {
+          "arguments": [
+            "'Affordability mask must be Boolean [7] or [batch,7]'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "action_mask",
+          "line": 222
+        },
+        {
+          "arguments": [
+            "'No feasible action; runtime must reserve a legal delivery path'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "action_mask",
+          "line": 225
+        },
+        {
+          "arguments": [
+            "'Public input changed during a V3 episode'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "advance",
+          "line": 237
+        },
+        {
+          "arguments": [
+            "'Fresh verification is already cached; repeated dispatch is forbidden'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "advance",
+          "line": 239
+        }
+      ],
+      "read_only_original": "audit-v5-numerical-review/source-v5/experiments/multimodal_output_portfolio/joint_hepta_20261029/model_v3.py",
+      "sha256": "edabac8d4050737483a87a13a47f0b76a5953c405866ac1c1d0236cf2e4fdc44"
+    },
+    {
+      "file": "sampled_hepta_kernel_v3.py",
+      "raise_sites": [
+        {
+          "arguments": [
+            "'Strict finite interior x < b, sigma > 0, dt > 0 required'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "__post_init__",
+          "line": 30
+        },
+        {
+          "arguments": [
+            "'Scalar reference scale exceeds float64 domain'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "__post_init__",
+          "line": 32
+        },
+        {
+          "arguments": [
+            "'CDF saturated/cancelled: use a stable production-tail implementation'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ArithmeticError",
+          "function": "terms",
+          "line": 78
+        },
+        {
+          "arguments": [
+            "'Finite endpoint required'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "bridge_probability",
+          "line": 104
+        },
+        {
+          "arguments": [
+            "'Finite Gaussian innovation and a uniform in [0,1) required'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "bridge_sample",
+          "line": 111
+        },
+        {
+          "arguments": [
+            "'A survivor cannot have endpoint at/above the barrier'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "joint_log_density",
+          "line": 148
+        },
+        {
+          "arguments": [
+            "'Impossible survivor'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "joint_score",
+          "line": 157
+        },
+        {
+          "arguments": [
+            "'Impossible survivor'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "reparameterized_hit_score",
+          "line": 177
+        },
+        {
+          "arguments": [
+            "'Interior uniform and positive numerical tolerance required'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "survival_quantile",
+          "line": 213
+        },
+        {
+          "arguments": [
+            "'Cannot bracket the killed-endpoint quantile'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ArithmeticError",
+          "function": "survival_quantile",
+          "line": 222
+        },
+        {
+          "arguments": [
+            "'Numerically saturated inverse-CDF derivative'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ArithmeticError",
+          "function": "survival_quantile",
+          "line": 238
+        },
+        {
+          "arguments": [
+            "'A finite strict survivor endpoint is required'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "survival_transport_gradient",
+          "line": 253
+        },
+        {
+          "arguments": [
+            "'Transport CDF saturated: stable-tail implementation required'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ArithmeticError",
+          "function": "survival_transport_gradient",
+          "line": 258
+        },
+        {
+          "arguments": [
+            "'Hit uniform in [0,1) required'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "split_hit_sample",
+          "line": 267
+        },
+        {
+          "arguments": [
+            "'Positive finite gap interval and nonnegative residual bound required'"
+          ],
+          "automatically_authorized_as_failure_outcome": false,
+          "exception": "ValueError",
+          "function": "barrier_second_moment_lower_bound",
+          "line": 285
+        }
+      ],
+      "read_only_original": "audit-v5-numerical-review/source-v5/experiments/multimodal_output_portfolio/joint_hepta_20261029/sampled_hepta_kernel_v3.py",
+      "sha256": "036b31c9de40f35b16c8243894b650a892269fe4694306e26a4b36459858feb5"
+    }
+  ],
+  "v5_transport_panels_cap": 256
+}

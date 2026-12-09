@@ -1,0 +1,52 @@
+{
+  "bet_domain": "0 <= lambda <= 1/(1-eta)",
+  "candidate_budget_example": {
+    "family_delta": "1/20",
+    "maximum_candidates": 32,
+    "three_equal_parts": true
+  },
+  "capital_factor": "1-lambda*(F_i-eta)",
+  "exact_rational_sample_table": [
+    {
+      "alpha_failure": "1/1920",
+      "designated_first_paths_already_needed_by_risk": 288,
+      "extra_neural_paths_for_third_statistic": 0,
+      "failure_cap_eta": "1/10",
+      "independent_input_blocks_if_all_F_equal_zero": 72
+    },
+    {
+      "alpha_failure": "1/1920",
+      "designated_first_paths_already_needed_by_risk": 3012,
+      "extra_neural_paths_for_third_statistic": 0,
+      "failure_cap_eta": "1/100",
+      "independent_input_blocks_if_all_F_equal_zero": 753
+    },
+    {
+      "alpha_failure": "1/1920",
+      "designated_first_paths_already_needed_by_risk": 30228,
+      "extra_neural_paths_for_third_statistic": 0,
+      "failure_cap_eta": "1/1000",
+      "independent_input_blocks_if_all_F_equal_zero": 7557
+    }
+  ],
+  "existing_joint_gate_a733_changed": false,
+  "increment_upper": "1-eta",
+  "new_candidate_alpha_split": "alpha_N+alpha_R+alpha_F <= delta_candidate",
+  "null": "E_input p_failure(input) >= eta",
+  "one_independent_global_increment_per_input_block": true,
+  "sample_table_is_conditional_on_all_observed_F_zero_not_uniform_power_bound": true,
+  "schema": "hepta.proposed.third-failure-capital.v1",
+  "shared_input_false_IID_counterexample": {
+    "all_four_roots_have_the_same_failure_indicator_conditional_on_input": true,
+    "alpha": "1/100",
+    "false_acceptance_probability_exceeds_alpha": true,
+    "input_bad_probability": "1/10",
+    "p_failure_given_bad": "1",
+    "p_failure_given_good": "0",
+    "probability_all_eleven_inputs_good": "31381059609/100000000000",
+    "wrong_four_as_independent_zero_failure_acceptance_after_blocks": 11
+  },
+  "statistic": "mean of four failure indicators from four independent new RR roots at one fresh input",
+  "status": "mathematical_extension_only_no_gate_implementation_or_neural_execution",
+  "zero_failure_factor_at_maximum_bet": "1/(1-eta)"
+}
