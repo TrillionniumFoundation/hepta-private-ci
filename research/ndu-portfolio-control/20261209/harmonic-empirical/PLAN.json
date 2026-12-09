@@ -1,0 +1,15 @@
+{
+  "study": "hepta.recursive-harmonic.joint-law-real-interventions.v1",
+  "origin": "Exploratory reanalysis designed after the original paired test result; this evaluates a declared finite population of observed deliveries.",
+  "original_dataset_sha256": "19d1fbe1a046ebdda88fbc27c2af2f237f9c66830b8862a3fbe50bd6d9c095f0",
+  "folds": {"fit":{"prefixes":64,"delivered":128},"test":{"prefixes":128,"delivered":256}},
+  "model": "Fixed checkpoint ab33330f56cf8334cb8c54b949baa30246220db65a6b2794eefbbb5caf2e0883, mask 15 configuration 0, shared then text or audio then stop.",
+  "law": "The distinct observed prefix indices have equal mass within each population. For a given observed bit, each action uses its own complete empirical terminal law. The controller observes the first public bit. Identical 130-credit paths. Policy coordinates s0,s1 are audio probabilities in [0,1].",
+  "terminal_utility": "1 + joint_characteristic_kernel(delivered_y, fixed_true_target)",
+  "harmonic": "Inverse recursion g_i(q) = q/(1+i*q), with beta=1 and pre-action instant utility 1/8 at root, 1/4 at each observed bit. Use ordinary conditional probabilities at each information set.",
+  "objectives": ["minimum inverse recursive NDU with conditional joint MMD squared <= cap","inverse recursive NDU plus joint MMD squared with coefficient 1"],
+  "caps": ["0","1/2","5/8","3/4","1","2"],
+  "comparators": ["continuous two-coordinate feedback square","full continuous static diagonal"],
+  "algorithm": "Exact rational quadratic risk over boxes, monotone endpoint enclosures for recursive value, best-first subdivision. MMD uses complete empirical product including diagonal. Kernel rounding carried uniformly in risk and utility. Feasible upper incumbents on the registered 48-bit grid. Threshold 1/1000000, at most 12000 subdivisions per case. Report remaining gap and unknown/infeasible separately.",
+  "validation": "Exact rational curvature counterexample comparing genuine pre-action mixing and public root lotteries; 384 actual decoded observations and the complete target with the registered Gaussian mixture kernel. This second empirical finite-law objective has a distinct estimand from the independent-block U-statistic of the original comparison."
+}
