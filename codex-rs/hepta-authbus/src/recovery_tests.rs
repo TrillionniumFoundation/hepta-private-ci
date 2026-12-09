@@ -95,6 +95,14 @@ async fn restart_fences_new_reservations_until_dispatch_attempts_become_indeterm
     let scope = Digest32::of_bytes(b"recovery-scope");
 
     let store = AuthBusAuthorityStore::open(&path).await.unwrap();
+    let initial_checkpoint = AuthorityCheckpoint {
+        generation: 1,
+        digest: store.authority_frontier_digest().await.unwrap(),
+    };
+    store
+        .initialize_authority_checkpoint(initial_checkpoint)
+        .await
+        .unwrap();
     let created = store
         .create_policy(policy(scope), sample(1, 2_000))
         .await
@@ -147,10 +155,27 @@ async fn restart_fences_new_reservations_until_dispatch_attempts_become_indeterm
         )
         .await
         .unwrap();
+    let before_expiry = store.operational_snapshot(9_999).await.unwrap();
+    assert_eq!(before_expiry.checkpoint, initial_checkpoint);
+    assert!(before_expiry.checkpoint_dirty);
+    assert_ne!(before_expiry.frontier_digest, initial_checkpoint.digest);
+    assert_eq!(before_expiry.active_reservations, 1);
+    assert_eq!(before_expiry.expired_active_reservations, 0);
+    assert_eq!(before_expiry.oldest_expired_at_ms, None);
+    let at_expiry = store.operational_snapshot(10_000).await.unwrap();
+    assert_eq!(at_expiry.expired_active_reservations, 1);
+    assert_eq!(at_expiry.oldest_expired_at_ms, Some(10_000));
     drop(store);
 
     let reopened = AuthBusAuthorityStore::open(&path).await.unwrap();
     assert!(reopened.recovery_required().await.unwrap());
+    assert!(
+        reopened
+            .operational_snapshot(10_000)
+            .await
+            .unwrap()
+            .recovery_required
+    );
     assert!(matches!(
         reopened
             .reserve(
@@ -170,6 +195,12 @@ async fn restart_fences_new_reservations_until_dispatch_attempts_become_indeterm
     ));
     assert!(reopened.reconcile_after_restart(256).await.unwrap());
     assert!(!reopened.recovery_required().await.unwrap());
+    let recovered_snapshot = reopened.operational_snapshot(10_000).await.unwrap();
+    assert_eq!(recovered_snapshot.checkpoint, initial_checkpoint);
+    assert_eq!(recovered_snapshot.active_reservations, 1);
+    assert_eq!(recovered_snapshot.indeterminate_reservations, 1);
+    assert_eq!(recovered_snapshot.expired_active_reservations, 0);
+    assert_eq!(recovered_snapshot.oldest_expired_at_ms, None);
     let recovered = reopened
         .reservation(&dispatched.reservation_id)
         .await
