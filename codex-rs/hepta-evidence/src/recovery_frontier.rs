@@ -3,6 +3,8 @@ use codex_hepta_types::StableId;
 use serde::Deserialize;
 use serde::Serialize;
 use sqlx::Row;
+use sqlx::Sqlite;
+use sqlx::Transaction;
 
 use crate::EvidenceError;
 use crate::HeptaEvidenceStore;
@@ -25,23 +27,50 @@ pub struct EvidenceRecoverySnapshotV1 {
 
 impl HeptaEvidenceStore {
     pub async fn bind_recovery_store_id(&self, store_id: &str) -> Result<(), EvidenceError> {
-        StableId::new(store_id.to_string()).map_err(|error| {
-            EvidenceError::InvalidRecord(format!("invalid evidence recovery store id: {error}"))
-        })?;
+        validate_recovery_store_id(store_id)?;
         let mut transaction = self
             .pool
             .begin_with("BEGIN IMMEDIATE")
             .await
             .map_err(classify_sqlx_error)?;
+        Self::bind_store_id_in_transaction(&mut transaction, store_id).await?;
+        transaction.commit().await.map_err(classify_sqlx_error)
+    }
+
+    /// Bind an externally authenticated checkpoint only if the local frontier
+    /// still matches it under the same SQLite writer reservation.
+    pub async fn bind_recovery_store_id_at_snapshot(
+        &self,
+        store_id: &str,
+        expected: &EvidenceRecoverySnapshotV1,
+    ) -> Result<(), EvidenceError> {
+        validate_recovery_store_id(store_id)?;
+        let mut transaction = self
+            .pool
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .map_err(classify_sqlx_error)?;
+        if Self::recovery_snapshot_in_transaction(&mut transaction).await? != *expected {
+            return Err(EvidenceError::InvalidRecord(
+                "local evidence/replay frontier does not match the signed checkpoint".to_string(),
+            ));
+        }
+        Self::bind_store_id_in_transaction(&mut transaction, store_id).await?;
+        transaction.commit().await.map_err(classify_sqlx_error)
+    }
+
+    async fn bind_store_id_in_transaction(
+        transaction: &mut Transaction<'_, Sqlite>,
+        store_id: &str,
+    ) -> Result<(), EvidenceError> {
         let existing: Option<String> = sqlx::query_scalar(
             "SELECT store_id FROM evidence_recovery_identity WHERE singleton = 1",
         )
-        .fetch_optional(&mut *transaction)
+        .fetch_optional(&mut **transaction)
         .await
         .map_err(classify_sqlx_error)?;
         match existing {
             Some(existing) if existing != store_id => {
-                transaction.rollback().await.map_err(classify_sqlx_error)?;
                 return Err(EvidenceError::IdempotencyConflict {
                     record_id: "evidence_recovery_identity".to_string(),
                 });
@@ -52,12 +81,12 @@ impl HeptaEvidenceStore {
                     "INSERT INTO evidence_recovery_identity (singleton, store_id) VALUES (1, ?)",
                 )
                 .bind(store_id)
-                .execute(&mut *transaction)
+                .execute(&mut **transaction)
                 .await
                 .map_err(classify_sqlx_error)?;
             }
         }
-        transaction.commit().await.map_err(classify_sqlx_error)
+        Ok(())
     }
 
     pub async fn recovery_store_id(&self) -> Result<Option<String>, EvidenceError> {
@@ -68,13 +97,22 @@ impl HeptaEvidenceStore {
     }
 
     pub async fn recovery_snapshot(&self) -> Result<EvidenceRecoverySnapshotV1, EvidenceError> {
+        let mut transaction = self.pool.begin().await.map_err(classify_sqlx_error)?;
+        let snapshot = Self::recovery_snapshot_in_transaction(&mut transaction).await?;
+        transaction.commit().await.map_err(classify_sqlx_error)?;
+        Ok(snapshot)
+    }
+
+    async fn recovery_snapshot_in_transaction(
+        transaction: &mut Transaction<'_, Sqlite>,
+    ) -> Result<EvidenceRecoverySnapshotV1, EvidenceError> {
         let migration_rows = sqlx::query(
             "SELECT version, description, checksum
              FROM _sqlx_migrations
              WHERE success = 1
              ORDER BY version",
         )
-        .fetch_all(&self.pool)
+        .fetch_all(&mut **transaction)
         .await
         .map_err(classify_sqlx_error)?;
         let mut migration_frontier = empty_frontier(b"hepta.evidence.migrations.v1");
@@ -104,7 +142,7 @@ impl HeptaEvidenceStore {
                 EvidenceError::InvalidRecord("qualification recovery bound overflow".into())
             })?,
         )
-        .fetch_all(&self.pool)
+        .fetch_all(&mut **transaction)
         .await
         .map_err(classify_sqlx_error)?;
         if qualification_rows.len() > MAX_QUALIFICATION_FRONTIER_ROWS {
@@ -146,7 +184,7 @@ impl HeptaEvidenceStore {
                 EvidenceError::InvalidRecord("AuthBus recovery bound overflow".into())
             })?,
         )
-        .fetch_all(&self.pool)
+        .fetch_all(&mut **transaction)
         .await
         .map_err(classify_sqlx_error)?;
         if replay_rows.len() > MAX_AUTHBUS_REPLAY_FRONTIER_ROWS {
@@ -196,6 +234,13 @@ impl HeptaEvidenceStore {
             authbus_replay_frontier_sha256: replay_frontier,
         })
     }
+}
+
+fn validate_recovery_store_id(store_id: &str) -> Result<(), EvidenceError> {
+    StableId::new(store_id.to_string()).map_err(|error| {
+        EvidenceError::InvalidRecord(format!("invalid evidence recovery store id: {error}"))
+    })?;
+    Ok(())
 }
 
 fn empty_frontier(domain: &[u8]) -> Sha256Digest {

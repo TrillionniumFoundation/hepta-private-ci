@@ -15,7 +15,7 @@ permissions:
 jobs:
   scope:
     name: Select blocking CI scope
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 5
     outputs:
       inference: ${{ steps.scope.outputs.inference }}
@@ -52,6 +52,7 @@ jobs:
           set -euo pipefail
           python3 -m unittest -v scripts.tests.test_hepta_ci_scope scripts.tests.test_hepta_ci_dependencies
           python3 -m unittest -v scripts.test_hepta_readiness_semantics
+          python3 .github/scripts/test_hepta_blocking_ci_fanin.py
           args=(--head "$HEAD_SHA" --github-output "$GITHUB_OUTPUT")
           if [ "$EVENT_NAME" = "pull_request" ]; then
             args+=(--base "$BASE_SHA")
@@ -254,7 +255,7 @@ jobs:
       - sdk
       - hepta-scoped
       - lightweight
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -268,22 +269,4 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          export ALLOWED_SKIPPED="$(
-            python3 - <<'PY'
-          import json
-          import os
-          native = os.environ["NATIVE"] == "true"
-          full = os.environ["FULL_REPO"] == "true"
-          allowed = []
-          if not (native or full):
-              allowed.append("hepta-contract-gate")
-          if not full:
-              allowed += ["bazel", "cargo-deny", "repo-checks", "rust-ci", "sdk"]
-          if not (native and not full):
-              allowed.append("hepta-scoped")
-          if not (not native and not full):
-              allowed.append("lightweight")
-          print(json.dumps(allowed))
-          PY
-          )"
-          python3 .github/scripts/check_ci_results.py
+          python3 .github/scripts/hepta_blocking_ci_fanin.py

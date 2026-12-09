@@ -1,6 +1,5 @@
 //! Synthetic owner-store contracts; no production enrollment or model evidence.
 
-use super::tests::TestDir;
 use super::tests::digest;
 use super::tests::id;
 use super::tests::lease;
@@ -17,6 +16,7 @@ use pretty_assertions::assert_eq;
 use crate::admit_manifest_at_withdrawal_head_v3;
 use crate::test_support::FixtureError;
 use crate::test_support::FixtureValue;
+use crate::test_support::artifact_test_dir;
 
 fn publish_next(
     owner: &LearningArtifactOwnerHost,
@@ -110,14 +110,18 @@ fn store_files(root: &Path) -> BTreeMap<PathBuf, Vec<u8>> {
 
 #[test]
 fn current_reader_reads_while_owner_retains_exclusive_writer_fence() {
-    let directory = TestDir::new();
+    let directory = artifact_test_dir();
     let key = signer();
     let withdrawals = DatasetWithdrawalRegistry::new_scoped(withdrawal_scope());
     let scope = withdrawals.scope_digest().fixture("scope");
     let now = 20;
-    let owner =
-        LearningArtifactOwnerHost::open(&directory.0, trust(&key, scope), lease(&key, scope), now)
-            .fixture("live owner");
+    let owner = LearningArtifactOwnerHost::open(
+        directory.path(),
+        trust(&key, scope),
+        lease(&key, scope),
+        now,
+    )
+    .fixture("live owner");
     let mut registry = ArtifactRegistry::new();
     let head = publish_next(
         &owner,
@@ -127,35 +131,53 @@ fn current_reader_reads_while_owner_retains_exclusive_writer_fence() {
         /*generation*/ 1,
         now,
     );
-    let before = store_files(&directory.0);
-    let reader =
-        ArtifactOwnerCurrentReaderV1::open_existing(&directory.0, trust(&key, scope), head, now)
-            .fixture("read alongside the owner");
+    let before = store_files(directory.path());
+    let reader = ArtifactOwnerCurrentReaderV1::open_existing(
+        directory.path(),
+        trust(&key, scope),
+        head,
+        now,
+    )
+    .fixture("read alongside the owner");
     let actual = reader.current_registry_view(now).fixture("fresh read");
     let expected = owner.current_registry_view(now).fixture("owner view");
     assert_eq!(actual.receipt(), expected.receipt());
     assert_eq!(actual.registry().snapshot(), expected.registry().snapshot());
-    assert_eq!(store_files(&directory.0), before);
+    assert_eq!(store_files(directory.path()), before);
     assert!(matches!(
-        LearningArtifactOwnerHost::open(&directory.0, trust(&key, scope), lease(&key, scope), now)
-            .fixture_error("a second writer remains fenced"),
+        LearningArtifactOwnerHost::open(
+            directory.path(),
+            trust(&key, scope),
+            lease(&key, scope),
+            now
+        )
+        .fixture_error("a second writer remains fenced"),
         ArtifactOwnerHostError::WriterFenceBusy
     ));
     drop(owner);
-    LearningArtifactOwnerHost::open(&directory.0, trust(&key, scope), lease(&key, scope), now)
-        .fixture("the reader holds no writer fence");
+    LearningArtifactOwnerHost::open(
+        directory.path(),
+        trust(&key, scope),
+        lease(&key, scope),
+        now,
+    )
+    .fixture("the reader holds no writer fence");
 }
 
 #[test]
 fn current_reader_follows_head_advance_and_keeps_independent_floor() {
-    let directory = TestDir::new();
+    let directory = artifact_test_dir();
     let key = signer();
     let withdrawals = DatasetWithdrawalRegistry::new_scoped(withdrawal_scope());
     let scope = withdrawals.scope_digest().fixture("scope");
     let now = 20;
-    let owner =
-        LearningArtifactOwnerHost::open(&directory.0, trust(&key, scope), lease(&key, scope), now)
-            .fixture("live owner");
+    let owner = LearningArtifactOwnerHost::open(
+        directory.path(),
+        trust(&key, scope),
+        lease(&key, scope),
+        now,
+    )
+    .fixture("live owner");
     let mut registry = ArtifactRegistry::new();
     let first = publish_next(
         &owner,
@@ -165,9 +187,13 @@ fn current_reader_follows_head_advance_and_keeps_independent_floor() {
         /*generation*/ 1,
         now,
     );
-    let reader =
-        ArtifactOwnerCurrentReaderV1::open_existing(&directory.0, trust(&key, scope), first, now)
-            .fixture("initial reader");
+    let reader = ArtifactOwnerCurrentReaderV1::open_existing(
+        directory.path(),
+        trust(&key, scope),
+        first,
+        now,
+    )
+    .fixture("initial reader");
     let loaded = reader.current_registry_view(now).fixture("initial current");
     let second = publish_next(
         &owner,
@@ -183,7 +209,7 @@ fn current_reader_follows_head_advance_and_keeps_independent_floor() {
     assert_eq!(advanced.registry().snapshot(), registry.snapshot());
     assert_ne!(advanced.receipt(), loaded.receipt());
     let anchored = ArtifactOwnerCurrentReaderV1::open_existing(
-        &directory.0,
+        directory.path(),
         trust(&key, scope),
         second.clone(),
         now,
@@ -200,14 +226,18 @@ fn current_reader_follows_head_advance_and_keeps_independent_floor() {
 
 #[test]
 fn current_reader_rejects_revoked_expired_or_unbacked_current() {
-    let directory = TestDir::new();
+    let directory = artifact_test_dir();
     let key = signer();
     let withdrawals = DatasetWithdrawalRegistry::new_scoped(withdrawal_scope());
     let scope = withdrawals.scope_digest().fixture("scope");
     let now = 20;
-    let owner =
-        LearningArtifactOwnerHost::open(&directory.0, trust(&key, scope), lease(&key, scope), now)
-            .fixture("live owner");
+    let owner = LearningArtifactOwnerHost::open(
+        directory.path(),
+        trust(&key, scope),
+        lease(&key, scope),
+        now,
+    )
+    .fixture("live owner");
     let mut registry = ArtifactRegistry::new();
     let head = publish_next(
         &owner,
@@ -218,7 +248,7 @@ fn current_reader_rejects_revoked_expired_or_unbacked_current() {
         now,
     );
     let reader = ArtifactOwnerCurrentReaderV1::open_existing(
-        &directory.0,
+        directory.path(),
         trust(&key, scope),
         head.clone(),
         now,
@@ -227,8 +257,13 @@ fn current_reader_rejects_revoked_expired_or_unbacked_current() {
     let mut revoked = trust(&key, scope);
     revoked.head_signers[0].revoked_at = Some(25);
     assert!(matches!(
-        ArtifactOwnerCurrentReaderV1::open_existing(&directory.0, revoked, head, /*now*/ 30)
-            .fixture_error("revoked current signer"),
+        ArtifactOwnerCurrentReaderV1::open_existing(
+            directory.path(),
+            revoked,
+            head,
+            /*now*/ 30
+        )
+        .fixture_error("revoked current signer"),
         ArtifactOwnerHostError::SignerRevoked
     ));
     assert!(matches!(
@@ -241,7 +276,7 @@ fn current_reader_rejects_revoked_expired_or_unbacked_current() {
         .current_registry_view(now)
         .fixture("valid current")
         .receipt();
-    let snapshot = directory.0.join("registries").join(format!(
+    let snapshot = directory.path().join("registries").join(format!(
         "{}-{}.snapshot",
         receipt.head_digest, receipt.file_digest,
     ));
@@ -251,8 +286,8 @@ fn current_reader_rejects_revoked_expired_or_unbacked_current() {
 
 #[test]
 fn current_reader_does_not_initialize_a_missing_owner() {
-    let directory = TestDir::new();
-    let missing = directory.0.join("not-enrolled");
+    let directory = artifact_test_dir();
+    let missing = directory.path().join("not-enrolled");
     let key = signer();
     let scope = withdrawal_scope().digest();
     let head = signed_head(&key, scope, digest("uninstalled-head"));

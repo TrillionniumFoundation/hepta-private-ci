@@ -485,15 +485,26 @@ impl DurableInferenceControl {
     fn commit_native(&mut self, request_id: &str, event: Event) -> Result<NativeRunRecord, Error> {
         let mut next = self.native.clone();
         next.apply(event.clone())?;
+        let updated = next
+            .records
+            .get(request_id)
+            .cloned()
+            .ok_or(Error::RequestNotFound)?;
+        // Retries may repeat the provider's raw boundary status even after
+        // the owner has normalized it. Do not grow the journal for that no-op.
+        if matches!(&event, Event::Observe { .. })
+            && let Some(previous) = self.native.records.get(request_id)
+            && previous.state == updated.state
+            && previous.turn_id == updated.turn_id
+            && previous.observation == updated.observation
+        {
+            return Ok(previous.clone());
+        }
         let json =
             serde_json::to_string(&event).map_err(|_| Error::CorruptJournal("native encode"))?;
         self.append(&format!("{JOURNAL_PREFIX}{json}\n"))?;
         self.native = next;
-        self.native
-            .records
-            .get(request_id)
-            .cloned()
-            .ok_or(Error::RequestNotFound)
+        Ok(updated)
     }
 }
 
@@ -789,6 +800,17 @@ fn apply_observation(
             "historical runtime.codex dispatch lacks claim-time authority frontier; terminal truth retained but success qualification denied"
                 .to_string(),
         );
+    }
+    if record.cancel_requested
+        && output.terminal_observed
+        && output.boundary_status == NativeBoundaryStatus::Succeeded
+    {
+        // The provider still finished and its usage can settle capacity, but
+        // a finish after the durable cancellation cannot qualify as success.
+        output.boundary_status = NativeBoundaryStatus::Cancelled;
+        output.stop_reason.get_or_insert_with(|| {
+            "durable cancellation was requested before terminal observation".to_string()
+        });
     }
     if output.terminal_observed
         && dispatch.codex_request_digest.is_some()

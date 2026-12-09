@@ -1,0 +1,54 @@
+{
+  "schema": "hcsn.qvi.actual-trained-export.v1",
+  "raw_checkpoint_sha256": "c896435c592be5eab59f12d0045c684af2dae93dc6b34a7f454ae5dc67bbfaa2",
+  "anchored_checkpoint_sha256": "664fb57393192de45959107c0549165ee41df953a629878f37801a0ab4be528a",
+  "dataset_sha256": "f2fa113df27bcb7b79f8131e0477b7560b5d44c6788aeccd9bbe92bcb9e47160",
+  "split_sha256": "ebfc06efe1a440a93699e851fe9a31801e87290337905a02ad7781ef06732e20",
+  "oracle_sha256": "57dbe6a76220da09e29e55ca53a071c67cd9d25bff9e0ea447449e6475ede199",
+  "anchor_sha256_f32": "f66ca758765fc1ec594f900f85f6755fe73faadf6ae354274475db7ffe93ff6d",
+  "scale": [
+    0.008130865171551704,
+    0.011553420685231686,
+    0.006726288236677647,
+    0.013129585422575474,
+    0.014478807337582111,
+    0.02795785292983055,
+    0.012000709772109985,
+    0.02409067004919052
+  ],
+  "phi_anchor_f64": [
+    -0.06461515913010356,
+    0.19838018363765772,
+    0.18711545451778044,
+    -0.32794407430657346,
+    0.13756795451097337,
+    0.1303072855952634,
+    0.12869304391207126,
+    -0.29358316482385094
+  ],
+  "fold_algebra_max_error": 7.105427357601002e-15,
+  "formula": "W_eff=W_prime/scale[:,None]; offset_eff=offset_prime-phi_theta(anchor)@W_eff",
+  "parameters_per_model": 166,
+  "buffer_policy": "Physics/grid constants are reconstructed from the fixed mathematical contract; retained float32 derived buffers are not interpreted as extra parameters. Native f64 differences from prior Torch f32 are measured separately.",
+  "models": [
+    {
+      "name": "trained_raw",
+      "model_sha256": "143327a76405958b17ccf3ea6f7c3db50b5f4f9efca4c7f339104562a7b39299",
+      "torch_predictions_sha256": "6a11a5c4e3ec32b83b2d60b7231512cd00df41bfca5770a61a08d8f818ae257c",
+      "torch_accuracy": 0.7591973244147158,
+      "torch_source_dtype": "float32",
+      "deployment_dtype": "float64"
+    },
+    {
+      "name": "trained_anchored_folded",
+      "model_sha256": "0ceae27ca0dab28d059612fc88d395475e543f349c71c4122eafb3f1204e3f26",
+      "torch_predictions_sha256": "e0efe95b5fd8b0ba9aa20d5474d3dafd310d8fd1db0db3d23235a70802c0d5e6",
+      "torch_accuracy": 0.9076923076923077,
+      "torch_source_dtype": "float32",
+      "deployment_dtype": "float64"
+    }
+  ],
+  "export_seconds": 0.15410044400050538,
+  "training_executed": false,
+  "official_test_used": false
+}

@@ -312,3 +312,139 @@ fn longer_divergent_history_cannot_skip_the_retained_minimum_prefix() {
         Some(LockedFileCasErrorV1::Rollback)
     );
 }
+
+// Exact old-writer HEPTFC01 bytes retained by 366623b9aba6; not regenerated.
+const HISTORICAL_FENCED_CAS_BYTES: &[u8] = &[
+    72, 69, 80, 84, 70, 67, 48, 49, 128, 247, 10, 254, 239, 60, 170, 87, 100, 111, 210, 10, 251,
+    149, 190, 156, 63, 44, 3, 211, 142, 9, 25, 6, 222, 49, 131, 136, 19, 220, 194, 46, 176, 236,
+    146, 62, 5, 90, 93, 78, 42, 134, 82, 138, 75, 192, 58, 214, 167, 54, 112, 0, 139, 246, 133, 86,
+    216, 24, 77, 32, 48, 47, 241, 30, 0, 0, 0, 55, 0, 0, 12, 112, 97, 105, 114, 101, 100, 45, 111,
+    119, 110, 101, 114, 0, 0, 0, 0, 0, 0, 0, 1, 107, 134, 178, 115, 255, 52, 252, 225, 157, 107,
+    128, 78, 255, 90, 63, 87, 71, 173, 164, 234, 162, 47, 29, 73, 192, 30, 82, 221, 183, 135, 91,
+    75, 160, 124, 105, 106, 178, 23, 142, 163, 242, 167, 67, 61, 129, 129, 218, 161, 81, 191, 209,
+    74, 230, 70, 243, 173, 67, 190, 58, 94, 171, 92, 194, 216, 0, 0, 1, 28, 1, 0, 6, 108, 101, 103,
+    97, 99, 121, 0, 9, 99, 97, 110, 100, 105, 100, 97, 116, 101, 0, 8, 98, 97, 115, 101, 108, 105,
+    110, 101, 0, 15, 108, 101, 103, 97, 99, 121, 45, 119, 105, 110, 100, 111, 119, 45, 49, 0, 212,
+    84, 190, 198, 86, 211, 39, 35, 64, 73, 97, 2, 62, 217, 203, 60, 55, 34, 22, 135, 196, 11, 73,
+    138, 87, 179, 238, 250, 147, 196, 197, 244, 178, 119, 253, 98, 54, 118, 165, 37, 194, 155, 158,
+    177, 85, 175, 200, 201, 1, 6, 129, 129, 76, 234, 251, 45, 118, 39, 244, 123, 154, 35, 37, 118,
+    180, 28, 175, 109, 7, 57, 196, 209, 144, 53, 162, 148, 143, 104, 59, 171, 24, 59, 87, 254, 190,
+    48, 9, 157, 187, 210, 81, 27, 169, 6, 103, 5, 1, 74, 167, 124, 130, 65, 179, 178, 146, 227,
+    253, 88, 167, 218, 168, 39, 108, 150, 209, 191, 164, 72, 46, 197, 40, 200, 86, 94, 218, 244,
+    75, 161, 176, 77, 49, 123, 150, 4, 162, 46, 247, 82, 166, 53, 192, 10, 91, 38, 166, 73, 141,
+    156, 44, 223, 249, 138, 240, 62, 221, 90, 115, 72, 126, 13, 9, 204, 186, 242, 251, 3, 210, 248,
+    129, 161, 216, 6, 94, 171, 171, 227, 208, 201, 50, 205, 96, 35, 13, 234, 252, 45, 181, 100, 89,
+    107, 187, 142, 131, 183, 139, 188, 73, 70, 87, 114, 83, 122, 16, 214, 242, 124, 135, 68, 84,
+    108, 143, 94, 129, 44, 173, 4, 72, 6, 69, 179, 142, 177, 16, 28, 0, 0, 195, 80, 0, 0, 0, 1, 0,
+    0, 0, 2, 147, 90, 182, 72, 50, 73, 34, 106, 168, 192, 62, 35, 23, 32, 79, 199, 99, 221, 24, 73,
+    213, 94, 4, 53, 209, 31, 96, 179, 211, 204, 49, 50,
+];
+const OLD_STATE: Digest32 = Digest32::from_array([
+    127, 252, 198, 21, 229, 77, 139, 76, 12, 193, 247, 118, 9, 124, 36, 105, 115, 5, 82, 102, 216,
+    175, 141, 254, 109, 101, 243, 172, 133, 165, 93, 98,
+]);
+const OLD_HEAD: Digest32 = Digest32::from_array([
+    92, 190, 32, 77, 209, 168, 232, 237, 30, 249, 34, 28, 224, 214, 114, 213, 219, 41, 70, 195,
+    252, 188, 65, 103, 131, 7, 155, 186, 152, 174, 12, 197,
+]);
+
+#[test]
+fn original_locked_file_recovers_and_appends_without_rewriting_prefix()
+-> Result<(), Box<dyn StdError>> {
+    let temp = TempFile::new();
+    let initial = FinalHoldoutCasAnchorV1 {
+        fence_generation: 1,
+        record_count: 1,
+        state_digest: OLD_STATE,
+    };
+    let mut file = temp.create();
+    file.write_all(HISTORICAL_FENCED_CAS_BYTES)?;
+    file.sync_all()?;
+    drop(file);
+
+    let mut store =
+        LockedFileFinalHoldoutCasStoreV1::recover(temp.open(), digest("binding"), Some(initial))?;
+    assert_eq!(store.anchor(), Some(initial));
+    let existing = store
+        .load(digest("binding"))?
+        .ok_or("expected historical record")?;
+    let old_plan = existing
+        .journal
+        .records
+        .first()
+        .ok_or("expected historical plan")?
+        .plan
+        .clone();
+    let fence = existing.fence;
+    let mut owner = FencedFinalHoldoutOwnerV1::recover(store, digest("binding"), fence.clone())?;
+    assert_eq!(owner.head_digest(), OLD_HEAD);
+    let repeated = owner.consume(&old_plan)?;
+    assert_eq!(
+        repeated.disposition,
+        crate::HoldoutUseDispositionV1::IdempotentReplay
+    );
+    assert_eq!(repeated.record_digest, OLD_HEAD);
+    assert_eq!(owner.anchor(), initial);
+    drop(owner);
+    assert_eq!(fs::read(&temp.path)?, HISTORICAL_FENCED_CAS_BYTES);
+
+    let store =
+        LockedFileFinalHoldoutCasStoreV1::recover(temp.open(), digest("binding"), Some(initial))?;
+    let mut owner = FencedFinalHoldoutOwnerV1::recover(store, digest("binding"), fence.clone())?;
+    let next_plan = plan("after-legacy");
+    let recorded = owner.consume(&next_plan)?;
+    let committed = owner.anchor();
+    assert_eq!(
+        recorded.disposition,
+        crate::HoldoutUseDispositionV1::Recorded
+    );
+    assert_eq!(committed.record_count, 2);
+    drop(owner);
+    let appended = fs::read(&temp.path)?;
+    assert!(appended.len() > HISTORICAL_FENCED_CAS_BYTES.len());
+    assert!(appended.starts_with(HISTORICAL_FENCED_CAS_BYTES));
+
+    let store =
+        LockedFileFinalHoldoutCasStoreV1::recover(temp.open(), digest("binding"), Some(committed))?;
+    let mut owner = FencedFinalHoldoutOwnerV1::recover(store, digest("binding"), fence)?;
+    assert_eq!(
+        owner.consume(&next_plan)?.record_digest,
+        recorded.record_digest
+    );
+    assert_eq!(owner.consume(&old_plan)?.record_digest, OLD_HEAD);
+    assert_eq!(owner.anchor(), committed);
+    drop(owner);
+    assert_eq!(fs::read(&temp.path)?, appended);
+
+    fs::write(&temp.path, HISTORICAL_FENCED_CAS_BYTES)?;
+    assert_eq!(
+        LockedFileFinalHoldoutCasStoreV1::recover(temp.open(), digest("binding"), Some(committed))
+            .err(),
+        Some(LockedFileCasErrorV1::Rollback),
+    );
+    assert_eq!(fs::read(&temp.path)?, HISTORICAL_FENCED_CAS_BYTES);
+    Ok(())
+}
+
+#[test]
+fn corrupt_original_locked_file_is_refused_without_rewrite() -> Result<(), Box<dyn StdError>> {
+    let mut corrupt = HISTORICAL_FENCED_CAS_BYTES.to_vec();
+    let last = corrupt.last_mut().ok_or("expected historical checksum")?;
+    *last ^= 1;
+    for data in [
+        corrupt.as_slice(),
+        &HISTORICAL_FENCED_CAS_BYTES[..HISTORICAL_FENCED_CAS_BYTES.len() - 1],
+    ] {
+        let temp = TempFile::new();
+        let mut file = temp.create();
+        file.write_all(data)?;
+        file.sync_all()?;
+        drop(file);
+        assert_eq!(
+            LockedFileFinalHoldoutCasStoreV1::recover(temp.open(), digest("binding"), None).err(),
+            Some(LockedFileCasErrorV1::Corrupt),
+        );
+        assert_eq!(fs::read(&temp.path)?, data);
+    }
+    Ok(())
+}

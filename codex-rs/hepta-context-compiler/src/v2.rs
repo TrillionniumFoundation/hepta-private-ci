@@ -1266,11 +1266,22 @@ pub fn compile_v2(
     Ok(compiled)
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Eq, PartialEq)]
 pub struct ContextRealizedItemV2 {
     pub item_id: StableId,
     pub role: ContextRoleV2,
     pub content: Vec<u8>,
+}
+
+impl fmt::Debug for ContextRealizedItemV2 {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter
+            .debug_struct("ContextRealizedItemV2")
+            .field("item_id", &self.item_id)
+            .field("role", &self.role)
+            .field("content_bytes", &self.content.len())
+            .finish()
+    }
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -1404,10 +1415,24 @@ impl ContextSerializationReceiptV2 {
     }
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Eq, PartialEq)]
 pub struct SerializedContextV2 {
     receipt: ContextSerializationReceiptV2,
     payload: Vec<u8>,
+}
+
+impl fmt::Debug for SerializedContextV2 {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter
+            .debug_struct("SerializedContextV2")
+            .field("payload_bytes", &self.payload.len())
+            .field(
+                "serialized_token_count",
+                &self.receipt.serialized_token_count(),
+            )
+            .field("receipt_digest", &self.receipt.receipt_digest())
+            .finish()
+    }
 }
 
 impl SerializedContextV2 {

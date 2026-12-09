@@ -410,6 +410,53 @@ async fn owner_timeout_and_terminal_first_selection_cannot_authorize_success() {
 }
 
 #[tokio::test]
+async fn late_reconciliation_preserves_usage_and_durable_restrictions() {
+    let mut completed = output();
+    observe_for_test(
+        &mut completed,
+        terminal("thread-a", "turn-a", TurnStatus::Completed),
+    )
+    .unwrap();
+    let mut previous = output();
+    previous.observed_output_tokens = Some(19);
+    previous.boundary_status = NativeBoundaryStatus::TimedOut;
+    previous.stop_reason = Some("request deadline elapsed".to_string());
+    let mut timed_out = completed.clone();
+    retain_reconciled_native_facts(&mut timed_out, Some(&previous));
+    verify_owner_health(
+        &mut timed_out,
+        async { Ok(ready_owner()) },
+        Instant::now() + RPC_TIMEOUT,
+    )
+    .await
+    .unwrap();
+    assert!(timed_out.terminal_observed);
+    assert_eq!(timed_out.status, NativeRunStatus::Completed);
+    assert_eq!(timed_out.observed_output_tokens, Some(19));
+    assert_eq!(timed_out.boundary_status, NativeBoundaryStatus::TimedOut);
+    assert_eq!(timed_out.stop_reason, previous.stop_reason);
+    assert!(!timed_out.succeeded());
+
+    previous.boundary_status = NativeBoundaryStatus::Quarantined;
+    previous.owner_authority = NativeOwnerAuthority::Lost {
+        reason: "original owner was fenced".to_string(),
+    };
+    retain_reconciled_native_facts(&mut completed, Some(&previous));
+    assert_eq!(
+        verify_owner_health(
+            &mut completed,
+            async { Ok(ready_owner()) },
+            Instant::now() + RPC_TIMEOUT,
+        )
+        .await,
+        Err("original owner was fenced".to_string())
+    );
+    assert_eq!(completed.owner_authority, previous.owner_authority);
+    assert_eq!(completed.boundary_status, NativeBoundaryStatus::Quarantined);
+    assert!(!completed.succeeded());
+}
+
+#[tokio::test]
 async fn success_requires_both_matching_completion_and_final_ready_owner() {
     let mut output = output();
     observe_for_test(

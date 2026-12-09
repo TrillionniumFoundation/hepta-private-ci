@@ -14,6 +14,7 @@ mod allocation_digest;
 mod allocation_model;
 mod allocation_validation;
 mod error;
+mod manifest_readonly;
 mod model;
 mod module_catalog;
 mod registry;
