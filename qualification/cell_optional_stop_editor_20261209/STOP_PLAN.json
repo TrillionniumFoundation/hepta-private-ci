@@ -1,0 +1,108 @@
+{
+  "schema": "hepta.optional.start.stop.inherited.editor.v1",
+  "parent": "e56590576a207b0588c7d33f59bf15944718dabf",
+  "rights": {
+    "gate_training": "16 cases from four new calibration seeds crossed with two calibration families and two residuals, shared by all methods; full 25 solver cells measured once per case",
+    "generation_selection": "four new lineages, three generations, two fresh laws per lineage and generation; candidate comparisons only on these 24 cases",
+    "confirmation": "eight new law seeds crossed with two unseen family/target mechanisms and two residuals; fresh cold process accepts frozen deployment only, old confirmation packets never provided",
+    "online": "current gate sees only initial shortcut or last paid adoption; protected score is generated/read after live choices seal"
+  },
+  "calibration_seeds": [
+    12011,
+    12037,
+    12041,
+    12043
+  ],
+  "lineage_seeds": [
+    12101,
+    12107,
+    12109,
+    12113
+  ],
+  "confirmation_seeds": [
+    12203,
+    12211,
+    12227,
+    12239,
+    12241,
+    12251,
+    12253,
+    12263
+  ],
+  "calibration_families": [
+    "dense_linear",
+    "ar_linear"
+  ],
+  "confirmation_families": [
+    "sparse_rotated_linear",
+    "block_factor_interaction"
+  ],
+  "calibration_residuals": [
+    0.2,
+    0.8
+  ],
+  "confirmation_residuals": [
+    0.15,
+    0.9
+  ],
+  "data": "Original 64d, 128 old per task, 16 TRAIN, 32 allocated inner dev, 64 feedback, 256 protected. Random sources independently hashed with optional-stop-v1 namespace, phase, law, purpose. New sparse family entries 0 with probability 3/4 or \u00b12 with probability 1/8 each; block family Gaussian component plus common 4-feature block factor divided by sqrt(2), new target adds .2*(u.v) feature interaction to the rotated linear target. All new target laws have seeded in-plane axes angles; no old confirm data.",
+  "solver_starts": [
+    14,
+    22
+  ],
+  "seed_editor": 12,
+  "prices": {
+    "dense_mac": 1e-06,
+    "proposal_mapping_call": 1e-06,
+    "dynamic_state_read_and_lookup": 2e-06
+  },
+  "native_acceptance": "candidate feedback MSE + 1e-6*(candidate adapt+feedback MAC) strictly below retained result; no price change, equality retains incumbent",
+  "mask_bits": "index=2*depth+bit; depth0 bit=initial shared_shortcut; later bit=most recent proposal accepted. Mask bit 1 continues. Depth3 forced stop. Dynamic state decision pays state fee at every checked depth 0..2 including final stop; fixed horizon and direct no-edit skip the gate lookup. All ruling proposals pay their mapping fee before outcomes. Initial feedback purchased iff an attempt occurs.",
+  "training_gate": "Use complete calibration numerical outcomes to compute each of 64 ordinary finite stopping rules at seed editor with no confirmation data. Choose minimum mean charged J, tie within 1e-12 first smaller mask. This common mask freezes before all lineage training. Separately obtain best seed fixed horizon (0..3), best joint static editor\u00d7fixed horizon (25\u00d74), best ordinary static editor\u00d7dynamic stopping mask (25\u00d764). These stronger controls share calibration tables; their full search cost must be counted.",
+  "inheritance": "Four independent lineages. First generation mutually comparable recursive/ancestral proposers use original mapping to edit seed twice; choose one child on separate real development tasks. Ordinary first generation offers two distinct global grid draws excluding incumbent. First-generation offspring always differs from parent, but two mutation draws may propose the same child. Generations 2/3 include incumbent + two candidates. Recursive uses born incumbent mapping on itself; ancestry uses seed mapping on same incumbent target; ordinary uses two distinct global grid proposals. No hardcoded privileged born winner. Actual source edit called and pointers/ids/digests frozen. All competitors physically evaluate equal candidate slots with same stopping rule/target/tape.",
+  "deployment_roles": [
+    "no_edit",
+    "seed_fixed",
+    "seed_gate",
+    "rec_fixed",
+    "rec_gate",
+    "ancestry_gate",
+    "ordinary_gate",
+    "best_grid_fixed",
+    "best_grid_gate",
+    "first_rejection_gate"
+  ],
+  "first_rejection_gate": "seed editor, always pay entry, stop after first rejection and otherwise continue until 3",
+  "confirmation_estimand": "Primary fresh-panel finite-tape integrated total J over equal cases/starts/lineages; same-state forward/backward crosscheck. Secondary one real paid CPU operator trajectory for every role at each case/start/lineage. Compare rec_gate\u2212seed_gate, seed_gate\u2212seed_fixed, difference in differences, rec_gate\u2212ancestry_gate/ordinary_gate/best_grid_fixed/best_grid_gate/no_edit. Lower J better; overlapping lineages/cases are not independent repetitions. No statistical promotion claims.",
+  "implementation": "Calibration/confirmation table uses actual 25 fits per case. In lineage development and confirmation the ordinary live adapter runs original apply_program, buys feedback only on demand, uses protected panel only after all episode choices freeze; count all fits, feedback, scores, priors, work, mapping invocations and gate reads. Development/confirmation run in different processes; save outputs separately, including failed prefixes.",
+  "bounds": {
+    "calibration_cases": 16,
+    "generation_cases": 24,
+    "confirm_cases": 32,
+    "dense_table_fits": 1200,
+    "live_development_episodes": 384,
+    "live_confirmation_episodes": 2560,
+    "live_adapt_fits_max": 11776,
+    "all_adapt_fits_max": 12976,
+    "priors_total": 72,
+    "protected_scores_max": 4144,
+    "source_tape_alphabet": 200,
+    "proposal_count_max_per_live_episode": 3,
+    "cpu_job_timeout_seconds": 360,
+    "per_packet_bytes_max": 131072,
+    "maximum_physical_scientific_runs": 1
+  },
+  "scientific_stop": "Retain actual outcomes and errors; a failure is not a reason to reselect seeds, task laws or the gate class. If all learned rules halt, report a null gate-vs-proposer distinction and check mandatory birth separately.",
+  "route": "HeptaRuntime ready autonomous Kaggle/Colab CPU preferred; if provider lock prevents planning, use isolated Rog CPU at exact NumPy 2.1.3 and count all physical work. Never bind existing live runtime.",
+  "continuation_evidence": {
+    "independent_checker": "timestamped before one scientific execution; validates all 1700 recorded development ranks and independent exact forward expectations for selected calibration policies, all fresh confirmation policies and all new-state proper-cost paths, original full 200-symbol proposal function independently checked via finite uniform algebra",
+    "primary_control_groups": [
+      "direct_no_edit",
+      "learned_gate_and_fixed_controls",
+      "same_gate_source_intervention",
+      "matched_ordinary_3_generation_search",
+      "stronger_offline_complete_25x64_grid"
+    ],
+    "meaning_of_search_cost": "true MSE plus observed dense adaptation/paid feedback MAC tariff, real online proposal mappings and dynamic state lookups; development fit/search, protected evaluation and host work are separate one-time costs. No claim of single-deployment net gain after unamortized training."
+  }
+}
