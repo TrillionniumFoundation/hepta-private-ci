@@ -383,19 +383,9 @@ where
         {
             return AuthorizedProviderEffectLookup::Unresolved;
         }
-        let logical_effect_id = format!("taskflow:{}:{}", pending.run_id, pending.step_id);
-        let Ok(key) =
-            ProviderEffectKey::for_logical_effect(&pending.destination_id, &logical_effect_id)
-        else {
+        let Ok(key) = provider_recovery_key(pending) else {
             return AuthorizedProviderEffectLookup::Unresolved;
         };
-        if pending
-            .provider_effect_key
-            .as_ref()
-            .is_some_and(|durable| durable != &key)
-        {
-            return AuthorizedProviderEffectLookup::Unresolved;
-        }
         let provider_intent = ProviderEffectIntent::new(key, pending.payload_digest.clone());
         match self.adapter.lookup_for_intent(&provider_intent).await {
             ProviderEffectLookup::Ack(ack) => {
@@ -443,6 +433,28 @@ where
     }
 }
 
+fn provider_recovery_key(
+    pending: &AuthorizedEffectPending,
+) -> Result<ProviderEffectKey, AuthorizedEffectError> {
+    let current = ProviderEffectKey::for_taskflow_step(
+        &pending.destination_id,
+        &pending.run_id,
+        &pending.step_id,
+    )
+    .map_err(|_| AuthorizedEffectError::BindingMismatch)?;
+    let legacy_id = format!("taskflow:{}:{}", pending.run_id, pending.step_id);
+    let legacy = ProviderEffectKey::for_logical_effect(&pending.destination_id, &legacy_id)
+        .map_err(|_| AuthorizedEffectError::BindingMismatch)?;
+    // Existing attempts keep their original provider occurrence identity.
+    // Rows predating persisted keys used v1; looking them up with a v2 key
+    // could misreport absence and permit a duplicate physical effect.
+    match &pending.provider_effect_key {
+        Some(durable) if durable == &current || durable == &legacy => Ok(durable.clone()),
+        Some(_) => Err(AuthorizedEffectError::BindingMismatch),
+        None => Ok(legacy),
+    }
+}
+
 fn provider_effect_intent(
     intent: &AuthorizedEffectIntent,
     wire_payload: &[u8],
@@ -451,9 +463,12 @@ fn provider_effect_intent(
     if payload_digest != intent.payload_digest {
         return Err(AuthorizedEffectError::BindingMismatch);
     }
-    let logical_effect_id = format!("taskflow:{}:{}", intent.run_id, intent.step_id);
-    let key = ProviderEffectKey::for_logical_effect(&intent.destination_id, &logical_effect_id)
-        .map_err(|_| AuthorizedEffectError::BindingMismatch)?;
+    let key = ProviderEffectKey::for_taskflow_step(
+        &intent.destination_id,
+        &intent.run_id,
+        &intent.step_id,
+    )
+    .map_err(|_| AuthorizedEffectError::BindingMismatch)?;
     Ok(ProviderEffectIntent::new(key, payload_digest))
 }
 
@@ -580,6 +595,23 @@ pub enum AuthorizedEffectError {
 }
 
 impl AutomationStore {
+    pub(crate) async fn taskflow_provider_effect_intent(
+        &self,
+        intent: &AuthorizedEffectIntent,
+        wire_payload: &[u8],
+    ) -> Result<ProviderEffectIntent, AuthorizedEffectError> {
+        let mut provider = provider_effect_intent(intent, wire_payload)?;
+        if let Some(first) = self
+            .first_effect_dispatch_attempt(&intent.run_id, &intent.step_id, &intent.destination_id)
+            .await?
+        {
+            // A retry after proven absence must still use the original key.
+            // Only a logical step with no dispatch history adopts v2.
+            provider.key = provider_recovery_key(&first.into())?;
+        }
+        Ok(provider)
+    }
+
     /// Observe an already settled effect under the automation owner's read
     /// boundary. Exact intent, payload, binding, command and terminal evidence
     /// must match. No lease is renewed, grant consumed or provider contacted.
@@ -899,7 +931,9 @@ impl AutomationStore {
         command_id: &str,
         now_ms: u64,
     ) -> Result<TaskFlowStepReceipt, AuthorizedEffectError> {
-        let provider_intent = provider_effect_intent(intent, wire_payload)?;
+        let provider_intent = self
+            .taskflow_provider_effect_intent(intent, wire_payload)
+            .await?;
         let operation_intent = intent.operation_intent_v1()?;
         let intent_digest = intent.digest()?;
         let payload_digest = &intent.payload_digest;
@@ -1545,6 +1579,10 @@ fn validate_receipt_digest(digest: &Sha256Digest) -> Result<(), AuthorizedEffect
     }
     Ok(())
 }
+
+#[cfg(test)]
+#[path = "authorized_effect_key_tests.rs"]
+mod provider_key_tests;
 
 #[cfg(test)]
 mod intent_tests {
