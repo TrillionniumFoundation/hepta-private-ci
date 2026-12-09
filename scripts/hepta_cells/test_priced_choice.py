@@ -115,6 +115,37 @@ class PricedChoiceTests(unittest.TestCase):
             (mid_result["action"], mid_result["object_id"]), ("read_exact", "b")
         )
 
+    def test_rebuilt_extreme_weight_prior_keeps_legacy_identity_and_cost(self):
+        from dataclasses import asdict
+        from .numeric_choice import MAX_MAGNITUDE
+
+        m = MAX_MAGNITUDE
+        points = ((-m, 10**9), (-m + 1, 10**9 - 1), (m - 1, 1), (m, 10**9))
+        original = self.cell(points)
+        for _ in range(3):
+            rebuilt = self.cell(tuple((tick, weight) for tick, weight in points))
+            self.assertEqual(original.identity, rebuilt.identity)
+            self.assertEqual(
+                rebuilt.prior.identity_digest,
+                digest(
+                    [self.domain.record(), self.input_source, [list(v) for v in points]]
+                ),
+            )
+            self.assertEqual(
+                set(asdict(rebuilt.prior)),
+                {"domain", "source_digest", "points", "identity_digest"},
+            )
+            req = self.request("a", -m + 1, "b", -m, m)
+            response = rebuilt.step(req, {"calls": 0}, {})
+            self.assertEqual(response.work_units, len(points) + 2)
+            self.assertEqual(
+                (
+                    response.output["gain_numerator"],
+                    response.output["gain_denominator"],
+                ),
+                (1_000_000_001, 3_000_000_000),
+            )
+
     def test_single_read_and_domain_constraint(self):
         req = self.request("a", 4, "b", 0, 10)
         req["observations"][0]["lower"] = 3
