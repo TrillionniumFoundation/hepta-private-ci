@@ -1,0 +1,137 @@
+{
+  "checkpoint_tensor_files_read": 0,
+  "entry_sha256": "c0342b2c7ec7105ecdbdc437d881f82e2f9420cbcb71c04fa199700beecc3eaa",
+  "evidence_files": {
+    "PROTOCOL.json": "d2d8932dfcd00ac29719ee0ad250d9aec29c21c90253f15295d41868534989e3",
+    "REGISTRATION.json": "a0621e6bf57508aff41472b9a4377604554a127cc1377793dcab7067adf88517",
+    "checkpoint_preflight.py": "0ee7e20db6af3057399ca83126549ad0eaba2e50659f470602ada944b7da4bf6",
+    "serialization_replay.py": "256ce870df68d8e726c7132b68129f9a903783d07e523e04517b0c8f0d936048",
+    "study_admission.py": "ccef562ba991a0508cb2e4d76dfee2d8b0e9f4f163f9f5ed55b994513dd7e905",
+    "study_analysis.py": "817316c7c8ec937c71386b5c1eb8b136546855cf94b78859949ffef2e566467b",
+    "study_runner.py": "4d65d52dd6b82964470416f985d4da74b1f4bd12b9f6c77ffb6891ff4c2d40db",
+    "train_state.py": "be46a304c20ac3a58538232ef0fdfd3fc5a9e9527d7760335736cbcbb6a390de"
+  },
+  "historical_replay": {
+    "final_analysis_rechecks_replay_receipts": true,
+    "final_model_optimizer_dual_exact_equality_required": true,
+    "new_checkpoint_container_bytes_may_differ_for_metadata": true,
+    "original_failure_and30_update_cost_retained": true,
+    "per_update_checks": [
+      "complete raw and clipped gradient tensor hashes",
+      "model/Adam before-and-after hashes",
+      "all55 optimizer counters",
+      "dual before and after",
+      "scalar binary64 bits including objective risk norm displacement",
+      "case/index/mask/run/role and root inverse intervals"
+    ],
+    "reference_sha256": "477106d53a62daaf5f7d1de3914ec959e8a86c40e49238e0652a281115926116",
+    "replay_is_new_independent_sample": false,
+    "required_updates": 30,
+    "two_original_raw_ndu_first_blocks": true
+  },
+  "metadata_fix": {
+    "exact_environment_value_admission_retained": true,
+    "old_checkpoint_rewritten": false,
+    "only_environment_change": "Convert Python/Torch/NumPy/Pillow version metadata to built-in str. Numerical values, model operations and objective are unchanged. TorchVersion subclass no longer enters new checkpoint metadata.",
+    "unsafe_pickle_loader_or_allowlist_added": false
+  },
+  "new_neural_calls": 0,
+  "remaining_limits": [
+    "This reviewer has not executed torch or independently read the live runtime receipts. Parent reported zero-update roundtrip and PREFLIGHT passed; original30 replay was in progress at review request.",
+    "The study is still a finite capped-RR L=4 objective. Its bound on NDU value truncation does not prove population-gradient equality or uniform derivative accuracy.",
+    "Deterministic cyclic known TRAIN inputs, gradient clipping, Adam and capped dual are proposal procedures, not global optimality or feasibility guarantees.",
+    "All64 nominal paired bootstrap comparisons remain descriptive, not familywise confirmation; successful study completion alone cannot accept or deploy a candidate.",
+    "A separate freshly registered joint NDU-and-risk acceptance gate remains necessary under the unchanged protocol."
+  ],
+  "review_scope": "Read-only source, manifest, exact job/innovation equality, safe-restore and exact-replay gates. No checkpoint tensor read and no neural/runtime execution.",
+  "safe_restore": {
+    "all_later_jobs_bind_preflight_receipt": true,
+    "both_production_torch_load_calls_explicit_weights_only_true": true,
+    "production_train_state_unchanged": true,
+    "underlying_experiment_manifest_sha256": "cb5cefaf269814ce595b644c35b9da1a3272965960ed5bb040b2a013309f130d",
+    "underlying_experiment_sha256": "5eaecd2e6ea6ccff10ca31666bcf1bb00b8fd2c52645e4b2bace5c17a4bfd88b",
+    "zero_update_actual_second_instance_roundtrip_required_before_preflight_forward": true,
+    "zero_update_gate_checks": [
+      "model and persistent/nonpersistent buffers",
+      "all55 Adam counters zero and full optimizer identity",
+      "dual and contiguous empty case prefix",
+      "execution and frozen configuration",
+      "unchanged random identity",
+      "no pre-existing or restored parameter gradients"
+    ]
+  },
+  "schema": "hepta.rr-serialization-v2.independent-source-review.v1",
+  "science_identity": {
+    "all101_jobs_structurally_identical": true,
+    "all_original_innovation_admission_identical": true,
+    "cap_L": 4,
+    "learning_rates": [
+      0.0001
+    ],
+    "objective": "J_L(theta)+lambda*(R_joint(theta)-rho), L=4; actual nonlinear RR NDU retains sampled categorical text. Proper-risk uses original target_text_RB and original Gaussian CV; this linear risk expectation permits its own RB.",
+    "optimizer": {
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "gradient_clip_norm": 5.0,
+      "gradient_clipping_is_biased": true,
+      "type": "Adam",
+      "weight_decay": 0.0
+    },
+    "population_sha256": "b3f8c8e2c6fbe50b34ee3a73ce3b0bd50734970910f3c3151e2977ccba87905f",
+    "risk_cap": 0.65,
+    "schema": "hepta.actual_RR_NDU_proper_risk.generator_training.v1",
+    "training_updates": 960
+  },
+  "source_delta": {
+    "added_python": [
+      "checkpoint_preflight.py",
+      "serialization_replay.py"
+    ],
+    "all_v2_python_ast_parse_count": 19,
+    "changed_python": [
+      "components.py",
+      "study_admission.py",
+      "study_analysis.py",
+      "study_runner.py"
+    ],
+    "protocol_changed_keys": [
+      "serialization_recovery",
+      "status"
+    ],
+    "unchanged_python": [
+      "admission.py",
+      "bridge_parity.py",
+      "evidence_readback.py",
+      "freeze_endpoints.py",
+      "integrity.py",
+      "risk_bridge.py",
+      "rr_training_case.py",
+      "select_fit.py",
+      "study_geometry.py",
+      "study_plan.py",
+      "study_preflight.py",
+      "train_state.py",
+      "training_step.py"
+    ]
+  },
+  "source_files_modified": 0,
+  "source_manifests": {
+    "original": {
+      "all_member_sha256_verified": true,
+      "exact_file_membership": true,
+      "manifest_sha256": "72dc73050adce694843798fb9b2fb3cc3f09fb9e5f5fb30f5e677507b9abb460",
+      "member_count": 24
+    },
+    "previous_manifest_byte_equal_to_original": true,
+    "v2": {
+      "all_member_sha256_verified": true,
+      "exact_file_membership": true,
+      "manifest_sha256": "a5a917d63b7584baa67efe8678b8316f2bdf4d7da1496201220f9d80fdaeae5f",
+      "member_count": 31
+    }
+  },
+  "status": "static_review_passed_no_new_scientific_change_found"
+}

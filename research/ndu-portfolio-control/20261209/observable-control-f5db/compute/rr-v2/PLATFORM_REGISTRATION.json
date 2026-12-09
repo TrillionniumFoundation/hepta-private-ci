@@ -1,0 +1,67 @@
+{
+  "actual_0NN_environment_readback_sha256": "a4e6856389b4c84983daf6b523bb42b658e6b685ff9e8dbd5885809eddbdaea2",
+  "actual_output_and_core_counts_from_original_presampled_shapes_and_operationlogs_only": true,
+  "added_first_layer_gate": "both original15-update histories must match exact raw+clipped fullgradient/model/Adam/dual/scalar bits before subsequent layers",
+  "added_preflight_gate": "actual zero-update full model/Adam/dual weights_only restore before any model forward",
+  "bundle_bytes": 87252,
+  "bundle_sha256": "1f78b332d06bc629750088ba749e8f82d2047636510cd86417f3afa687b13d20",
+  "child_timeouts": {
+    "all101_analysis": 7200,
+    "all18_FIT_selection": 3600,
+    "all9_freeze": 1800,
+    "original_scientific_job": 1800
+  },
+  "cloud_priority_evidence": "../cloud-original-reinspection-rr-preparation",
+  "entry_sha256": "c0342b2c7ec7105ecdbdc437d881f82e2f9420cbcb71c04fa199700beecc3eaa",
+  "exports": "all original raw retained remotely, each gzip export <=1GiB using 768MiB regular-file parts; no local weights/large raw transfer",
+  "failure_policy": "No resume/retry/rekey/seed replacement; stop new scheduling, drain already issued tasks, retain all raw/failure prefixes and block later stages",
+  "first30_new_updates_exact_historical_replay_not_independent_new_evidence": true,
+  "full_registered_population": {
+    "autograd": 975,
+    "candidate_roots": 9252,
+    "encoders": 2325,
+    "jobs": 101,
+    "optimizer_updates": 960,
+    "reference_paths": 12
+  },
+  "h_process_limits": {
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 12884901888,
+    "nice": 10,
+    "timeout_seconds": 14400
+  },
+  "no_neural_smoke_or_wrapper_draw": true,
+  "not_acceptance_or_deployment": true,
+  "old_failure_costs_separate_from_new101": {
+    "autograd_calls": 45,
+    "core_transitions": 478,
+    "encoder_calls": 45,
+    "gradient_clipping_calls": 30,
+    "media_files": 668,
+    "optimizer_updates": 30,
+    "outputs": 167
+  },
+  "old_scientific_job": "1a25b3062fa-e37d-234f4",
+  "old_scientific_source": "72dc73050adce694843798fb9b2fb3cc3f09fb9e5f5fb30f5e677507b9abb460",
+  "original_registration_sha256": "a0621e6bf57508aff41472b9a4377604554a127cc1377793dcab7067adf88517",
+  "protocol_sha256": "d2d8932dfcd00ac29719ee0ad250d9aec29c21c90253f15295d41868534989e3",
+  "recovery_reference_sha256": "477106d53a62daaf5f7d1de3914ec959e8a86c40e49238e0652a281115926116",
+  "resource_gate": {
+    "disk_free_bytes": 137438953472,
+    "free_inodes": 3000000,
+    "memory_available_bytes": 17179869184
+  },
+  "schema": "hepta.RR-NDU-proper-risk-platform-registration.v2",
+  "sequence": [
+    "actualPREFLIGHT15gradient27output",
+    "8layers_of8TRAIN15update_jobs",
+    "all64success_actual9endpoint_freeze",
+    "all18FIT",
+    "originalFITonly_selection",
+    "all18CONFIRMATION",
+    "all101_original_raw_readback_and_all64_comparisons"
+  ],
+  "source_manifest_sha256": "a5a917d63b7584baa67efe8678b8316f2bdf4d7da1496201220f9d80fdaeae5f",
+  "status": "prepared_for_root_review_not_scientifically_launched",
+  "workers": 2
+}

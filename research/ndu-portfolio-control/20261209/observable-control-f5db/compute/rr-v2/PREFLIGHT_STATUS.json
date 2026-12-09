@@ -1,0 +1,85 @@
+{
+  "actual_environment": {
+    "Pillow": "12.3.0",
+    "numpy": "2.5.2",
+    "python": "3.14.4",
+    "torch": "2.13.0+rocm10.0.0"
+  },
+  "admission_resources": {
+    "available_memory_bytes": 19508977664,
+    "free_bytes": 250362970112,
+    "free_inodes": 97245406,
+    "load": [
+      9.35595703125,
+      9.45556640625,
+      8.73388671875
+    ],
+    "logical_cpus": 32
+  },
+  "all_raw_originals_retained": true,
+  "automatic_retry": false,
+  "backend": "HeptaRuntime AI395 Linux CPU; private Linux fallback, not cloud",
+  "bridge_sha256": "25e1ad22825ed1d8b99f1f3a0363fba732de955fd21da3f412433c73725c14fa",
+  "bridge_verified": true,
+  "complete": false,
+  "controls": {},
+  "elapsed_seconds": 18.364516496658325,
+  "entry_sha256": "c0342b2c7ec7105ecdbdc437d881f82e2f9420cbcb71c04fa199700beecc3eaa",
+  "historical_unknown_jobs_replayed": false,
+  "interpreter": "/home/qq/.venvs/rocm10/bin/python",
+  "jobs": {
+    "PREFLIGHT": {
+      "end_unix": 1796829794.1146824,
+      "result_sha256": "25e1ad22825ed1d8b99f1f3a0363fba732de955fd21da3f412433c73725c14fa",
+      "runtime_receipt_sha256": "67fac164d06e407b4dd8fa960ed847d554e09365e7709d6ce4580cdaea22e177",
+      "scientific_complete": true,
+      "start_unix": 1796829779.9803941,
+      "state": "complete"
+    },
+    "TRAIN/raw_ndu-seed202612091801/0": {
+      "output": "/home/qq/HeptaRuntimeTasks/ndu-rr-constrained-training-b388-ai395-v2/blocks/TRAIN/raw_ndu-seed202612091801/0",
+      "start_unix": 1796829794.4480374,
+      "state": "running"
+    },
+    "TRAIN/raw_ndu-seed202612091802/0": {
+      "output": "/home/qq/HeptaRuntimeTasks/ndu-rr-constrained-training-b388-ai395-v2/blocks/TRAIN/raw_ndu-seed202612091802/0",
+      "start_unix": 1796829794.4481006,
+      "state": "running"
+    }
+  },
+  "journal_sequence": 9,
+  "no_scientific_draw_by_wrapper": true,
+  "no_temporary_neural_smoke": true,
+  "numerical_v5_qualification_pins": {
+    "ADMISSION.json": "09945e9cc39d594ea8de00b13a79783912e2a4bf1dbb5212de9ad5f5a15e0135",
+    "COMPONENTS.json": "42fe3f35fd105a56718bdb44c09118921bf4f2e963301ec75e7f790db0fccfa9",
+    "KERNEL_V5_QUALIFICATION.json": "1981624d7c9bb88366e201ac10e13fda30a2d6ff8da8c022d27061ab34017efe",
+    "RESULTS.json": "9cad17a20fcbaf5a1ddc8729294aa9fc0840ed2af2e02c7a4a71783137b49ec6"
+  },
+  "phase": "complete_all_eight_training_runs_layer_0",
+  "population_sha256": "b3f8c8e2c6fbe50b34ee3a73ce3b0bd50734970910f3c3151e2977ccba87905f",
+  "protocol_sha256": "d2d8932dfcd00ac29719ee0ad250d9aec29c21c90253f15295d41868534989e3",
+  "qualification_pins": {
+    "ADMISSION.json": "501bd972ac6c12f7cf55472e41941b0626b804e0542ecc75bd57680466517ba4",
+    "ALL_PREDRAWN_SHAPES.json": "8402a8d8260fd37306f5717f63d35547f465bbed57c9ce842995202d2ac82967",
+    "COMPONENTS.json": "aced19c93eedbb15bdc0dd21735e3503a140a8978d838c6f179c7f7ea021b488",
+    "RESULTS.json": "b49d079367c119799fbe999eb847370e4a1f7f65fcc22d98b38610bb235da820"
+  },
+  "registered_autograd_calls": 975,
+  "registered_candidate_roots": 9252,
+  "registered_encoder_calls": 2325,
+  "registered_endpoints": 9,
+  "registered_jobs": 101,
+  "registered_nominal_comparisons": 64,
+  "registered_optimizer_updates": 960,
+  "registered_original_reference_paths": 12,
+  "registered_training_runs": 8,
+  "registration_sha256": "a0621e6bf57508aff41472b9a4377604554a127cc1377793dcab7067adf88517",
+  "request_id": "ndu-rr-constrained-training-b388-ai395-v2",
+  "schema": "hepta.actual-RR-NDU-risk-101-job.platform.v2",
+  "scientific_complete": false,
+  "source_manifest_sha256": "a5a917d63b7584baa67efe8678b8316f2bdf4d7da1496201220f9d80fdaeae5f",
+  "started_unix": 1796829776.184743,
+  "workers": 2,
+  "zero_update_checkpoint_qualification_sha256": "80f23c66c5a8317a6444256a52af53fd65a8cedc525996ebb9c6320beb41f27a"
+}
