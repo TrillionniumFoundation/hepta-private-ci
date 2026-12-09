@@ -1,6 +1,7 @@
 """Jointly select and bound the continuous text decoder gain and all causal controls."""
 import heapq
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -37,7 +38,7 @@ def profile(m,s,p):
     whi=m.bellman(m.stopped(s,s,True),True,table=p)[0]
     r,ids=m.risk(s,p)
     words=[m.words[i] for i in ids]
-    return dict(gain=s,W_interval=[wlo,whi],U_interval=[1/whi,1/wlo],R_interval=r,terminals=ids,
+    return dict(gain=s,W_interval=[wlo,whi],U_interval=[math.nextafter(1/whi,-math.inf),math.nextafter(1/wlo,math.inf)],R_interval=r,terminals=ids,
                 costs=[65+sum(40 if a=='shared' else 25 for a in word) for word in words],
                 feasible_caps=[b for b in CAPS if r[1]<=b])
 
