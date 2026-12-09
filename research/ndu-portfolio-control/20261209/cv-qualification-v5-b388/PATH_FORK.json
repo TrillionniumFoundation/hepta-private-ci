@@ -1,0 +1,22 @@
+{
+  "changes": [
+    "Relative plan import becomes the original absolute proper_joint_rb_v1.plan",
+    "Function named complete_path_with_cv_factors",
+    "Return existing live raw means and existing detached raw Gaussian latents in addition to original outputs"
+  ],
+  "new_path": "cv_path.py",
+  "parent_path": "proper_joint_rb_v1/path.py",
+  "parent_sha256": "5e05c6334529db15240cdc5cddeecf2d69318a135a48f981e1fd51643862885e",
+  "qualification": "Three same-seed original-function comparison paths are added explicitly, outside the 192 primary paths",
+  "source_v1_sha256": "e6abfcd773a9c392957900a1972469a04cdbb5f43edf04a579e20df0c8a8dcc2",
+  "unchanged": [
+    "All original path operations and their order",
+    "Source model and kernel",
+    "PRNG seeds and sampling",
+    "Core score and raw Gaussian score",
+    "Budget and all physical codec writes",
+    "All original retained state/packet identities"
+  ],
+  "v1_reason_replaced": "Passive hooks conflict with original execution-profile hook prohibition; no hook-based path is qualified or executed",
+  "v1_scientific_neural_execution": false
+}
