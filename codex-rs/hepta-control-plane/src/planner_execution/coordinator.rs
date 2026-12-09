@@ -288,10 +288,7 @@ where
                 let parent = grant
                     .parent_digest()
                     .ok_or(PlannerExecutionError::ReconciliationBindingMismatch)?;
-                if grants_by_request
-                    .insert(parent, grant)
-                    .is_some()
-                {
+                if grants_by_request.insert(parent, grant).is_some() {
                     return Err(PlannerExecutionError::ReconciliationBindingMismatch);
                 }
             }

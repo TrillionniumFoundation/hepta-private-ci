@@ -91,8 +91,7 @@ fn validate_pending(
     let grants = bodies
         .values()
         .filter(|body| {
-            body.kind().is_grant()
-                && body.parent_digest() == Some(pending.request_digest)
+            body.kind().is_grant() && body.parent_digest() == Some(pending.request_digest)
         })
         .collect::<Vec<_>>();
     if grants.len() > 1

@@ -43,11 +43,10 @@ impl PlannerBodyKindV1 {
             Self::Decision => false,
             Self::AuthorityRequest => parent == Self::Decision,
             Self::AuthorityGrant | Self::AuthorityGrantV2 => parent == Self::AuthorityRequest,
-            Self::TerminalReceipt => {
-                parent == Self::AuthorityRequest || parent.is_grant()
-            }
+            Self::TerminalReceipt => parent == Self::AuthorityRequest || parent.is_grant(),
             Self::Reconciliation => {
-                matches!(parent, Self::AuthorityRequest | Self::TerminalReceipt) || parent.is_grant()
+                matches!(parent, Self::AuthorityRequest | Self::TerminalReceipt)
+                    || parent.is_grant()
             }
         }
     }

@@ -44,7 +44,10 @@ fn a_grant_cannot_skip_its_durable_request_parent() {
     let (envelope, _) = request_set(1);
     let mut store = open_store_with_decision(&root, &envelope);
     let records = store.records().to_vec();
-    for kind in [PlannerBodyKindV1::AuthorityGrant, PlannerBodyKindV1::AuthorityGrantV2] {
+    for kind in [
+        PlannerBodyKindV1::AuthorityGrant,
+        PlannerBodyKindV1::AuthorityGrantV2,
+    ] {
         assert!(matches!(
             store.record_evidence(
                 kind,
@@ -95,7 +98,9 @@ fn authenticated_observation_cannot_rebind_an_execution_chain_to_another_decisio
         },
     );
     assert!(matches!(
-        coordinator.execute_request_set_with_context(&requests, || Ok(current_context(/*observed_at_micros*/ 1_200))),
+        coordinator.execute_request_set_with_context(&requests, || Ok(current_context(
+            /*observed_at_micros*/ 1_200
+        ))),
         Err(PlannerExecutionError::Store(
             PlannerStoreError::InvalidTransition
         ))
@@ -123,7 +128,9 @@ fn revoked_decision_is_rejected_before_any_owner_port_call() {
         },
     );
     assert!(matches!(
-        coordinator.execute_request_set_with_context(&requests, || Ok(current_context(/*observed_at_micros*/ 1_200))),
+        coordinator.execute_request_set_with_context(&requests, || Ok(current_context(
+            /*observed_at_micros*/ 1_200
+        ))),
         Err(PlannerExecutionError::DecisionRevoked)
     ));
     let (authority, executor, reconciler) = coordinator.into_ports();
@@ -147,7 +154,9 @@ fn revocation_still_allows_read_only_reconciliation_of_prior_effect() {
             disposition: ReconciliationDispositionV1::Succeeded,
         },
     );
-    let batch = must(coordinator.execute_request_set_with_context(&requests, || Ok(current_context(/*observed_at_micros*/ 1_200))));
+    let batch = must(coordinator.execute_request_set_with_context(&requests, || {
+        Ok(current_context(/*observed_at_micros*/ 1_200))
+    }));
     let [PlannerRequestOutcomeV1::Indeterminate(pending)] = batch.outcomes.as_slice() else {
         panic!("lost acknowledgement must remain indeterminate");
     };
@@ -176,7 +185,14 @@ fn recovery_inventory_refuses_an_unavailable_current_anchor() {
             disposition: ReconciliationDispositionV1::Succeeded,
         },
     );
-    assert!(must(coordinator.execute_request_set_with_context(&requests, || Ok(current_context(/*observed_at_micros*/ 1_200)))).complete);
+    assert!(
+        must(
+            coordinator.execute_request_set_with_context(&requests, || Ok(current_context(
+                /*observed_at_micros*/ 1_200
+            )))
+        )
+        .complete
+    );
     *root.1.0.lock().expect("fixture anchor") = None;
     assert!(matches!(
         coordinator.discover_reconciliation_candidates(),
@@ -203,7 +219,9 @@ fn reconciliation_cannot_hide_a_durable_effect_grant() {
             disposition: ReconciliationDispositionV1::Succeeded,
         },
     );
-    let batch = must(coordinator.execute_request_set_with_context(&requests, || Ok(current_context(/*observed_at_micros*/ 1_200))));
+    let batch = must(coordinator.execute_request_set_with_context(&requests, || {
+        Ok(current_context(/*observed_at_micros*/ 1_200))
+    }));
     let [PlannerRequestOutcomeV1::Indeterminate(pending)] = batch.outcomes.as_slice() else {
         panic!("lost acknowledgement must remain indeterminate");
     };
@@ -233,7 +251,9 @@ fn reconciliation_rejects_ambiguous_durable_grants() {
             disposition: ReconciliationDispositionV1::Succeeded,
         },
     );
-    let batch = must(coordinator.execute_request_set_with_context(&requests, || Ok(current_context(/*observed_at_micros*/ 1_200))));
+    let batch = must(coordinator.execute_request_set_with_context(&requests, || {
+        Ok(current_context(/*observed_at_micros*/ 1_200))
+    }));
     let [PlannerRequestOutcomeV1::Indeterminate(pending)] = batch.outcomes.as_slice() else {
         panic!("lost acknowledgement must remain indeterminate");
     };

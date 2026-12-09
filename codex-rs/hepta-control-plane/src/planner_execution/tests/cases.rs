@@ -11,7 +11,9 @@ fn granted_request_reaches_executor_and_persists_complete_evidence_chain() {
     };
     let mut coordinator =
         PlannerExecutionCoordinatorV1::new(&mut store, authority, executor, reconciler);
-    let batch = must(coordinator.execute_request_set_with_context(&requests, || Ok(current_context(/*observed_at_micros*/ 1_200))));
+    let batch = must(coordinator.execute_request_set_with_context(&requests, || {
+        Ok(current_context(/*observed_at_micros*/ 1_200))
+    }));
     assert!(batch.complete);
     assert!(!batch.partial_execution);
     assert!(matches!(
@@ -53,7 +55,9 @@ fn denial_is_terminal_and_executor_is_never_called() {
             disposition: ReconciliationDispositionV1::Failed,
         },
     );
-    let batch = must(coordinator.execute_request_set_with_context(&requests, || Ok(current_context(/*observed_at_micros*/ 1_200))));
+    let batch = must(coordinator.execute_request_set_with_context(&requests, || {
+        Ok(current_context(/*observed_at_micros*/ 1_200))
+    }));
     assert!(!batch.complete);
     assert!(matches!(
         batch.outcomes.as_slice(),
@@ -81,7 +85,9 @@ fn final_payload_drift_is_rejected_before_executor_dispatch() {
         },
     );
     assert!(matches!(
-        coordinator.execute_request_set_with_context(&requests, || Ok(current_context(/*observed_at_micros*/ 1_200))),
+        coordinator.execute_request_set_with_context(&requests, || Ok(current_context(
+            /*observed_at_micros*/ 1_200
+        ))),
         Err(PlannerExecutionError::GrantBindingMismatch)
     ));
     let (_, executor, _) = coordinator.into_ports();
@@ -102,7 +108,9 @@ fn indeterminate_effect_requires_signed_reconciliation() {
             disposition: ReconciliationDispositionV1::Succeeded,
         },
     );
-    let batch = must(coordinator.execute_request_set_with_context(&requests, || Ok(current_context(/*observed_at_micros*/ 1_200))));
+    let batch = must(coordinator.execute_request_set_with_context(&requests, || {
+        Ok(current_context(/*observed_at_micros*/ 1_200))
+    }));
     let pending = match batch.outcomes.as_slice() {
         [PlannerRequestOutcomeV1::Indeterminate(value)] => value.clone(),
         other => panic!("unexpected outcomes: {other:?}"),
@@ -134,7 +142,9 @@ fn batch_stops_after_indeterminate_and_reports_prior_partial_execution() {
             disposition: ReconciliationDispositionV1::StillIndeterminate,
         },
     );
-    let batch = must(coordinator.execute_request_set_with_context(&requests, || Ok(current_context(/*observed_at_micros*/ 1_200))));
+    let batch = must(coordinator.execute_request_set_with_context(&requests, || {
+        Ok(current_context(/*observed_at_micros*/ 1_200))
+    }));
     assert!(!batch.complete);
     assert!(batch.partial_execution);
     assert_eq!(batch.outcomes.len(), 2);
@@ -154,7 +164,9 @@ fn authority_indeterminate_never_dispatches_effect() {
             disposition: ReconciliationDispositionV1::Failed,
         },
     );
-    let batch = must(coordinator.execute_request_set_with_context(&requests, || Ok(current_context(/*observed_at_micros*/ 1_200))));
+    let batch = must(coordinator.execute_request_set_with_context(&requests, || {
+        Ok(current_context(/*observed_at_micros*/ 1_200))
+    }));
     assert!(matches!(
         batch.outcomes.as_slice(),
         [PlannerRequestOutcomeV1::Indeterminate(
