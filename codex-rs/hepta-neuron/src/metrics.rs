@@ -16,6 +16,12 @@ use std::io::Write;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 
+#[path = "metrics_withdrawal.rs"]
+mod withdrawal;
+pub use withdrawal::NeuronRetiredRequestViewV1;
+pub use withdrawal::NeuronWithdrawnTerminalV1;
+pub use withdrawal::RecordedNeuronWithdrawalV1;
+
 const MAGIC: &[u8; 8] = b"HNMTV001";
 const HEADER_LEN: usize = 48;
 const FRAME_BODY_LEN: usize = 157;
@@ -69,15 +75,31 @@ pub struct NeuronBatchMetricV1 {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 enum PlanRecord {
     Intent(u32),
-    Complete,
+    Complete {
+        execution: Digest32,
+        sequence: u64,
+        head: Digest32,
+    },
 }
 
 impl PlanRecord {
+    fn with_anchor(self, sequence: u64, head: Digest32) -> Self {
+        match self {
+            Self::Complete { execution, .. } => Self::Complete {
+                execution,
+                sequence,
+                head,
+            },
+            Self::Intent(count) => Self::Intent(count),
+        }
+    }
     fn may_follow(self, previous: Option<&Self>, request_count: u32) -> bool {
         match previous {
             None => true,
-            Some(Self::Intent(expected)) => self == Self::Complete && request_count == *expected,
-            Some(Self::Complete) => false,
+            Some(Self::Intent(expected)) => {
+                matches!(self, Self::Complete { .. }) && request_count == *expected
+            }
+            Some(Self::Complete { .. }) => false,
         }
     }
 }
@@ -93,7 +115,11 @@ impl NeuronBatchMetricV1 {
     fn record(&self) -> Result<PlanRecord, NeuronMetricsErrorV1> {
         self.validate()?;
         if self.execution_digest != dispatch_intent_digest(self.plan_digest) {
-            return Ok(PlanRecord::Complete);
+            return Ok(PlanRecord::Complete {
+                execution: self.execution_digest,
+                sequence: 0,
+                head: Digest32::ZERO,
+            });
         }
         if self.elapsed_micros != 0
             || self.p95_micros != 0
@@ -141,6 +167,7 @@ pub struct NeuronMetricsGroupCommitWriterV1 {
     sequence: u64,
     head: Digest32,
     plans: BTreeMap<Digest32, PlanRecord>,
+    retired: std::sync::Arc<std::sync::RwLock<BTreeMap<Digest32, RecordedNeuronWithdrawalV1>>>,
     recovered_partial_tail: bool,
     poisoned: bool,
 }
@@ -183,6 +210,7 @@ impl NeuronMetricsGroupCommitWriterV1 {
                 sequence: 0,
                 head: Digest32::ZERO,
                 plans: BTreeMap::new(),
+                retired: std::sync::Arc::default(),
                 recovered_partial_tail: false,
                 poisoned: false,
             });
@@ -206,6 +234,7 @@ impl NeuronMetricsGroupCommitWriterV1 {
         let mut sequence = 0_u64;
         let mut head = Digest32::ZERO;
         let mut plans = BTreeMap::new();
+        let mut retired = BTreeMap::new();
         while offset < data.len() {
             if data.len() - offset < 4 {
                 break;
@@ -215,6 +244,19 @@ impl NeuronMetricsGroupCommitWriterV1 {
                     .try_into()
                     .map_err(|_| NeuronMetricsErrorV1::Corrupt)?,
             ) as usize;
+            if stored_len == withdrawal::BODY_LEN {
+                let end = offset + 4 + stored_len + 32;
+                if end > data.len() {
+                    break;
+                }
+                let row =
+                    withdrawal::recover(&data[offset + 4..end], sequence, head, &plans, &retired)?;
+                sequence = row.sequence();
+                head = row.chain_digest();
+                retired.insert(row.event().request_key, row);
+                offset = end;
+                continue;
+            }
             if stored_len != FRAME_BODY_LEN {
                 return Err(NeuronMetricsErrorV1::Corrupt);
             }
@@ -266,7 +308,10 @@ impl NeuronMetricsGroupCommitWriterV1 {
             if !record.may_follow(plans.get(&event.plan_digest), event.request_count) {
                 return Err(NeuronMetricsErrorV1::Corrupt);
             }
-            plans.insert(event.plan_digest, record);
+            plans.insert(
+                event.plan_digest,
+                record.with_anchor(stored_sequence, checksum),
+            );
             sequence = stored_sequence;
             head = checksum;
             offset += FRAME_LEN;
@@ -286,6 +331,7 @@ impl NeuronMetricsGroupCommitWriterV1 {
             sequence,
             head,
             plans,
+            retired: std::sync::Arc::new(std::sync::RwLock::new(retired)),
             recovered_partial_tail: recovered,
             poisoned: false,
         })
@@ -376,6 +422,8 @@ impl NeuronMetricsGroupCommitWriterV1 {
                 return Err(NeuronMetricsErrorV1::Corrupt);
             }
             let checksum = Digest32::of_parts(&[b"hepta.neuron.metrics.frame.v1\0", &body]);
+            let record = event.record()?.with_anchor(sequence, checksum);
+            batch_plans.insert(event.plan_digest, record);
             buffer.extend_from_slice(&(FRAME_BODY_LEN as u32).to_be_bytes());
             buffer.extend_from_slice(&body);
             buffer.extend_from_slice(checksum.as_array());
@@ -443,7 +491,10 @@ impl NeuronMetricsGroupCommitWriterV1 {
     }
 
     pub fn contains_committed_plan(&self, plan_digest: Digest32) -> bool {
-        self.plans.get(&plan_digest) == Some(&PlanRecord::Complete)
+        matches!(
+            self.plans.get(&plan_digest),
+            Some(PlanRecord::Complete { .. })
+        )
     }
 
     pub fn contains_recorded_plan(&self, plan_digest: Digest32) -> bool {
@@ -453,7 +504,7 @@ impl NeuronMetricsGroupCommitWriterV1 {
     pub fn completed_execution_count(&self) -> usize {
         self.plans
             .values()
-            .filter(|record| **record == PlanRecord::Complete)
+            .filter(|record| matches!(record, PlanRecord::Complete { .. }))
             .count()
     }
 

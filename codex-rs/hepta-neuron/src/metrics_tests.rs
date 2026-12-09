@@ -189,3 +189,79 @@ fn dispatch_intent_survives_reopen_and_accepts_one_matching_terminal_receipt() {
         Err(NeuronMetricsErrorV1::DuplicatePlan)
     );
 }
+
+#[test]
+fn withdrawn_frame_checks_exact_terminal_reopens_and_refuses_complete_damage() {
+    use codex_hepta_types::StableId;
+    let fixture = Fixture::new();
+    let mut w =
+        NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation()).expect("WAL");
+    let e = event(/*value*/ 7);
+    let input = Digest32::of_bytes(b"original-canonical");
+    let id = StableId::new("task-A").expect("id");
+    w.record_dispatch_intent(e.plan_digest, e.request_count)
+        .expect("intent");
+    let done = w
+        .append_group(std::slice::from_ref(&e))
+        .expect("original terminal");
+    let fact = NeuronWithdrawnTerminalV1 {
+        request_key: NeuronWithdrawnTerminalV1::request_key(scope(), generation(), &id, input),
+        input_digest: input,
+        plan_digest: e.plan_digest,
+        execution_digest: e.execution_digest,
+        terminal_sequence: done.final_sequence,
+        terminal_head: done.final_digest,
+        manifest_digest: Digest32::of_bytes(b"manifest"),
+        dataset_digest: Digest32::of_bytes(b"data"),
+        withdrawal_event: Digest32::of_bytes(b"event"),
+        withdrawal_frontier: Digest32::of_bytes(b"frontier"),
+    };
+    let wrong = NeuronWithdrawnTerminalV1 {
+        terminal_head: Digest32::of_bytes(b"wrong-terminal"),
+        ..fact
+    };
+    assert_eq!(
+        w.record_withdrawn_terminal(wrong),
+        Err(NeuronMetricsErrorV1::InvalidEvent)
+    );
+    let row = w
+        .record_withdrawn_terminal(fact)
+        .expect("distinct disposition sync");
+    assert_eq!(row.sequence(), 3);
+    assert_eq!(w.completed_execution_count(), 1);
+    let actual = w.retired_requests();
+    assert!(actual.request_retired(&id, input).expect("indexed"));
+    assert!(
+        !actual
+            .request_retired(&id, Digest32::of_bytes(b"distinct canonical input"))
+            .expect("other actual input")
+    );
+    let conflict = NeuronWithdrawnTerminalV1 {
+        dataset_digest: Digest32::of_bytes(b"other"),
+        ..fact
+    };
+    assert_eq!(
+        w.record_withdrawn_terminal(conflict),
+        Err(NeuronMetricsErrorV1::DuplicatePlan)
+    );
+    drop(w);
+    let mut w = NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
+        .expect("cold");
+    assert_eq!(w.record_withdrawn_terminal(fact).expect("idempotent"), row);
+    assert_eq!(w.recorded_sequence(), 3);
+    assert!(!actual.belongs_to(&w));
+    drop(w);
+    let mut file = fixture.file();
+    file.seek(SeekFrom::End(-1)).expect("seek");
+    let mut last = [0u8; 1];
+    file.read_exact(&mut last).expect("read");
+    last[0] ^= 1;
+    file.seek(SeekFrom::End(-1)).expect("seek");
+    file.write_all(&last).expect("write");
+    file.sync_data().expect("sync");
+    drop(file);
+    assert!(matches!(
+        NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation()),
+        Err(NeuronMetricsErrorV1::Corrupt)
+    ));
+}
