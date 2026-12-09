@@ -36,7 +36,10 @@ def kernel_bounds(d):
 
 
 class Model:
-    def __init__(self,root,logits,fold):
+    def __init__(self,root,logits,fold,*,continuation_utility=1/16):
+        if not np.isfinite(continuation_utility) or continuation_utility < 0:
+            raise ValueError("continuation_utility must be finite and nonnegative")
+        self.continuation_utility = float(continuation_utility)
         self.words=[tuple(v) for v in READ(root/'words.json')]
         self.N=16
         self.L=156
@@ -111,7 +114,7 @@ class Model:
         return sums(np.stack(v,axis=2),2,high).ravel()
 
 
-    def bellman(self,stop,high,table=None,word=None):
+    def bellman(self,stop,high,table=None,word=None,allow_initial_stop=True):
         rd=up if high else down
         opp=down if high else up
         term=rd(sums(stop[self.pad]*self.mask,1,high)/self.count)
@@ -125,11 +128,14 @@ class Model:
             # Padded zero child represents absent edge; do not outward-round it negative.
             pair=np.where(self.child_n[ix]>0,pair,0.)
             z=rd(rd(pair[:,:,0]+pair[:,:,1])/self.count[ix,None])
-            q=rd(z/opp(1+opp(z/16)))
+            q=rd(z/opp(1+opp(z*self.continuation_utility)))
             cand=np.concatenate([term[ix,None],q],axis=1)
             if table is not None:sel=chosen[ix]
             elif word is not None:sel=np.full(len(ix),1+ACTIONS.index(word[k]) if k<len(word) else 0)
-            else:sel=cand.argmin(1)
+            else:
+                if k == 0 and not allow_initial_stop:
+                    cand[:,0] = np.inf
+                sel=cand.argmin(1)
             v[ix]=cand[np.arange(len(ix)),sel];act[ix]=sel
         choice={h:('stop',*ACTIONS)[a] for h,a in zip(self.hkeys,act)}
         return float(v[-1]),choice

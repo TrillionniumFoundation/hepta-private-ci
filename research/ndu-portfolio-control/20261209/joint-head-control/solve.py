@@ -13,15 +13,15 @@ EPS=5e-7
 def save(p,v):p.write_text(json.dumps(v,indent=2,sort_keys=True)+'\n')
 
 
-def joint(m,word=None):
+def joint(m,word=None,*,allow_initial_stop=True):
     seen={};table=None;upper=1e99;gain=None
     def point(v):
         nonlocal table,upper,gain
         if v in seen:return
-        w,pi=m.bellman(m.stopped(v,v,True),True,word=word)
+        w,pi=m.bellman(m.stopped(v,v,True),True,word=word,allow_initial_stop=allow_initial_stop)
         seen[v]=w
         if w<upper:upper,table,gain=w,pi,v
-    def low(x,y):return m.bellman(m.stopped(x,y,False),False,word=word)[0]
+    def low(x,y):return m.bellman(m.stopped(x,y,False),False,word=word,allow_initial_stop=allow_initial_stop)[0]
     for x in (.5,1.,1.25,2.):point(x)
     queue=[(low(.5,2.),.5,2.)]
     while upper-queue[0][0]>EPS and len(queue)<4096:
