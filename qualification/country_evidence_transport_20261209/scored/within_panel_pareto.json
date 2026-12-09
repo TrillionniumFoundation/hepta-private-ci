@@ -1,0 +1,234 @@
+{
+  "axes": [
+    "maximize correct",
+    "minimize extra SQL reads",
+    "minimize real input tokens under structural routing"
+  ],
+  "observations": {
+    "calibrated/difference/always": [
+      9,
+      24,
+      10342
+    ],
+    "calibrated/difference/never": [
+      14,
+      0,
+      9300
+    ],
+    "calibrated/difference/unresolved": [
+      13,
+      12,
+      9826
+    ],
+    "calibrated/value/always": [
+      12,
+      24,
+      10010
+    ],
+    "calibrated/value/never": [
+      14,
+      0,
+      9300
+    ],
+    "calibrated/value/unresolved": [
+      13,
+      12,
+      9660
+    ],
+    "deterministic/difference/always": [
+      24,
+      24,
+      0
+    ],
+    "deterministic/difference/never": [
+      18,
+      0,
+      0
+    ],
+    "deterministic/difference/unresolved": [
+      24,
+      12,
+      0
+    ],
+    "deterministic/value/always": [
+      24,
+      24,
+      0
+    ],
+    "deterministic/value/never": [
+      18,
+      0,
+      0
+    ],
+    "deterministic/value/unresolved": [
+      24,
+      12,
+      0
+    ],
+    "raw/difference/always": [
+      13,
+      24,
+      6148
+    ],
+    "raw/difference/never": [
+      15,
+      0,
+      5106
+    ],
+    "raw/difference/unresolved": [
+      16,
+      12,
+      5632
+    ],
+    "raw/value/always": [
+      15,
+      24,
+      5816
+    ],
+    "raw/value/never": [
+      15,
+      0,
+      5106
+    ],
+    "raw/value/unresolved": [
+      16,
+      12,
+      5466
+    ]
+  },
+  "scope": "Retroactive finite-cohort cost summary without tuning, uncertainty, monetary rates or deployment claims.",
+  "strict_dominators": {
+    "calibrated/difference/always": [
+      "calibrated/difference/never",
+      "calibrated/difference/unresolved",
+      "calibrated/value/always",
+      "calibrated/value/never",
+      "calibrated/value/unresolved",
+      "raw/difference/always",
+      "raw/difference/never",
+      "raw/difference/unresolved",
+      "raw/value/always",
+      "raw/value/never",
+      "raw/value/unresolved",
+      "deterministic/difference/always",
+      "deterministic/difference/never",
+      "deterministic/difference/unresolved",
+      "deterministic/value/always",
+      "deterministic/value/never",
+      "deterministic/value/unresolved"
+    ],
+    "calibrated/difference/never": [
+      "raw/difference/never",
+      "raw/value/never",
+      "deterministic/difference/never",
+      "deterministic/value/never"
+    ],
+    "calibrated/difference/unresolved": [
+      "calibrated/difference/never",
+      "calibrated/value/never",
+      "calibrated/value/unresolved",
+      "raw/difference/never",
+      "raw/difference/unresolved",
+      "raw/value/never",
+      "raw/value/unresolved",
+      "deterministic/difference/never",
+      "deterministic/difference/unresolved",
+      "deterministic/value/never",
+      "deterministic/value/unresolved"
+    ],
+    "calibrated/value/always": [
+      "calibrated/difference/never",
+      "calibrated/difference/unresolved",
+      "calibrated/value/never",
+      "calibrated/value/unresolved",
+      "raw/difference/always",
+      "raw/difference/never",
+      "raw/difference/unresolved",
+      "raw/value/always",
+      "raw/value/never",
+      "raw/value/unresolved",
+      "deterministic/difference/always",
+      "deterministic/difference/never",
+      "deterministic/difference/unresolved",
+      "deterministic/value/always",
+      "deterministic/value/never",
+      "deterministic/value/unresolved"
+    ],
+    "calibrated/value/never": [
+      "raw/difference/never",
+      "raw/value/never",
+      "deterministic/difference/never",
+      "deterministic/value/never"
+    ],
+    "calibrated/value/unresolved": [
+      "calibrated/difference/never",
+      "calibrated/value/never",
+      "raw/difference/never",
+      "raw/difference/unresolved",
+      "raw/value/never",
+      "raw/value/unresolved",
+      "deterministic/difference/never",
+      "deterministic/difference/unresolved",
+      "deterministic/value/never",
+      "deterministic/value/unresolved"
+    ],
+    "deterministic/difference/always": [
+      "deterministic/difference/unresolved",
+      "deterministic/value/unresolved"
+    ],
+    "deterministic/difference/never": [],
+    "deterministic/difference/unresolved": [],
+    "deterministic/value/always": [
+      "deterministic/difference/unresolved",
+      "deterministic/value/unresolved"
+    ],
+    "deterministic/value/never": [],
+    "deterministic/value/unresolved": [],
+    "raw/difference/always": [
+      "raw/difference/never",
+      "raw/difference/unresolved",
+      "raw/value/always",
+      "raw/value/never",
+      "raw/value/unresolved",
+      "deterministic/difference/always",
+      "deterministic/difference/never",
+      "deterministic/difference/unresolved",
+      "deterministic/value/always",
+      "deterministic/value/never",
+      "deterministic/value/unresolved"
+    ],
+    "raw/difference/never": [
+      "deterministic/difference/never",
+      "deterministic/value/never"
+    ],
+    "raw/difference/unresolved": [
+      "raw/value/unresolved",
+      "deterministic/difference/never",
+      "deterministic/difference/unresolved",
+      "deterministic/value/never",
+      "deterministic/value/unresolved"
+    ],
+    "raw/value/always": [
+      "raw/difference/never",
+      "raw/difference/unresolved",
+      "raw/value/never",
+      "raw/value/unresolved",
+      "deterministic/difference/always",
+      "deterministic/difference/never",
+      "deterministic/difference/unresolved",
+      "deterministic/value/always",
+      "deterministic/value/never",
+      "deterministic/value/unresolved"
+    ],
+    "raw/value/never": [
+      "deterministic/difference/never",
+      "deterministic/value/never"
+    ],
+    "raw/value/unresolved": [
+      "deterministic/difference/never",
+      "deterministic/difference/unresolved",
+      "deterministic/value/never",
+      "deterministic/value/unresolved"
+    ]
+  }
+}

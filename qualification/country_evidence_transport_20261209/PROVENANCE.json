@@ -1,0 +1,164 @@
+{
+  "actual_costs": {
+    "cpu_s": 1341.408897286,
+    "hooks": {
+      "head": 288,
+      "model": 288
+    },
+    "input_tokens": 64076,
+    "linux_peak_rss_kib": 5024992,
+    "model_calls": 288,
+    "model_ns": 655470358281,
+    "padded_tensor_tokens": 64508,
+    "scored_continuation_tokens": 2128,
+    "sequences": 576,
+    "sql_ns": 3202431,
+    "sql_reads": 108,
+    "wall_s": 730.865497062
+  },
+  "actual_model_journal": {
+    "backend": "heptaruntime-kaggle-cpu",
+    "candidate_directories": [
+      "/kaggle/input/models/qwen-lm/qwen-3/transformers/0.6b/1"
+    ],
+    "declared_model": "qwen-lm/qwen-3/transformers/0.6b/1",
+    "forward_completions": 288,
+    "forward_starts": 288,
+    "numpy": "2.1.3",
+    "seconds": 731.1693003177643,
+    "source_sha256": {
+      "PLAN.md": "55b3eaaedc1d87b33fe05ca205908653cedf29e2253329b2c71dc12adc925a4a",
+      "model-pin.json": "a0d5b75d1700e2857f7cfb1b95209059a4823c24d34fc2340fe6a9412ce21632",
+      "model_study.py": "56bf6595bdbc921a637a7e6397b617fabe038c61cf687f8c40331f5f12df6982",
+      "original-tokenizer-config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+      "source/gapminder-health-income.csv": "27366350362387628fa50ad9db85358e60bb31c3b7a3523e4e11e9561ca64eda",
+      "tasks.json": "19264e8fb3951c98419ff42cb2548e0bd64aa683da39340ac144ed0c37072752",
+      "tools_table.py": "3e079e4221dfaf5efe17c6f91fe1783df861d8ad8fae92377fa6549d55b0e12c"
+    },
+    "start": 1796789439.299977,
+    "status": "complete",
+    "tokenizers": "0.23.3",
+    "torch": "2.11.0+cpu",
+    "transformers": "5.20.2"
+  },
+  "archive_bytes": 98459,
+  "base": "06181a53f0c4e41db67c22dc0ff8d941f87d05db",
+  "collect_seconds": 196.18777142598992,
+  "controller_archive": "cloud/backend-control.tar.gz",
+  "controller_archive_sha256": "f67af3364dfcfb449c7bb13151c69a32203a0dfeb77e6ac88ddf244cb9cb7cf5",
+  "controller_events": [
+    {
+      "at": "2026-12-09T04:09:05.244961+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-09T04:10:21.964760+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-09T04:10:24.776432+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit"
+    },
+    {
+      "at": "2026-12-09T04:10:35.072641+00:00",
+      "event": "effect_response_received",
+      "stage": "submit"
+    },
+    {
+      "at": "2026-12-09T04:11:09.140569+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-09T04:13:11.278640+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-09T04:16:47.259475+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-09T04:19:20.978066+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-09T04:21:40.780973+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-09T04:22:41.370940+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-09T04:24:19.151150+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-09T04:24:29.643793+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-09T04:27:35.396596+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2026-12-09T04:27:35.409319+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "distinct_source_only_preflight": {
+    "checked_tasks": 36,
+    "counts": {
+      "after_correct": 24,
+      "ambiguous": 12,
+      "direct_correct": 18,
+      "holdout": 24
+    },
+    "model_forwards": 0,
+    "queries": 108,
+    "readonly_error": "attempt to write a readonly database"
+  },
+  "environment": {
+    "device": "cpu",
+    "dtype": "torch.float32",
+    "end_of_turn": 151645,
+    "head": "Linear",
+    "model": "Qwen3ForCausalLM",
+    "pad": 151643,
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "sha_verification_import_and_load_s": 71.20538460699998,
+    "threads": 2,
+    "tied_embeddings": true,
+    "torch": "2.11.0+cpu",
+    "transformers": "5.20.2",
+    "verified_assets": {
+      "config.json": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+      "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+      "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "model.safetensors": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  },
+  "execute_seconds": 47.32370065001305,
+  "frozen_commit": "c17b42867811710f08ab42234b277cf4bdb7e4ac",
+  "frozen_sha256": "02fb7a54ae27e979875d2a1a118193559c26f689217b65f17f5606319c2669d3",
+  "model_weight_source": "Read-only public provider mount, every functional SHA matched. Only original 9732-byte tokenizer config supplied in source.",
+  "notebook_version": 1,
+  "original_archive": "cloud/originals.tar.gz",
+  "original_archive_sha256": "c5922d69e48b5f5d1722b9eb97bfd0727a33f7b72243a99becdc2116cf6c92e1",
+  "original_provider_kernel": 150663405,
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "COMPLETE"
+  },
+  "plan_seconds": 13.42733210400911,
+  "provider": "HeptaRuntime Kaggle CPU",
+  "provider_asset": "qwen-lm/qwen-3/transformers/0.6b/1",
+  "publication_recovery": "The first transport-only archive-pack job returned a launch acknowledgement but the task directory and archive were subsequently absent. One evidence-only packing recovery was performed; the provider request was never resubmitted. Two initial original-file reads reported transient SSH 255; the cloud report was recovered from the verified full archive and the short execution manifest reread by its retained SHA. These added no inference or database samples.",
+  "state": "COLLECTED",
+  "study_request": "hepta-country-evidence-sunfo-043f-20261209-v1"
+}
