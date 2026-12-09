@@ -8,7 +8,7 @@
 
 本轮已完成的八端点、240 次真实参数更新研究进一步给出有限任务上的净学习进展：低学习率 CV 的两个端点联合风险为 `0.633807 / 0.638869`，均低于祖先的 `0.653060`；同学习率 raw 为 `0.653909 / 0.655773`。四个高学习率端点全部仍劣于祖先。结果保留全部九模型、34 个执行块和 32 项描述性比较；它不包含自然数据泛化或递归 NDU 的训练改善主张。
 
-完整动态actor研究又完成了108分片与480次更新，但没有建立live状态优于初态完整历史或强固定STOP的联合质量优势；这个负结果与实际训练/成本收益一起保留，不能用执行成功代替策略优越性。
+完整动态actor研究又完成了108分片与480次更新，但没有建立live状态优于初态完整历史或强固定STOP的联合质量优势；这个负结果与实际训练/成本收益一起保留，不能用执行成功代替策略优越性。固定树72梯度、随机STOP 48actor梯度的全部原数组与完整实际人口现在也已独立复算通过。新的72dc递归NDU训练尝试通过了组合PREFLIGHT，但首两TRAIN片在安全checkpoint恢复时因TorchVersion类型拒绝而失败，完整101片研究没有完成。
 
 本报告区分已经实现的能力、限定问题中的数学最优、实际执行结果以及仍待实验的判断。新实验的独立协议、源码、回执与结果放在相邻目录，不能用运行时成功回执代替科学判据。
 
@@ -343,7 +343,7 @@ emit requested modalities, decode the bytes, and return the actual files
 
 该资格的首次启动已明确终止于 `import torch` 的 `ModuleNotFoundError`，发生在全部新神经路径之前，原 source、PLAN、stderr 和平台终态继续保留。后来在任务独立目录恢复Python3.12.3、Torch2.10.0+cpu、NumPy2.2.6、Pillow13.0.0，实际导入、依赖检查及官方Torch完整wheel SHA均通过；未改共享环境，也不推断原依赖何时或由谁消失。随后以原c4科学源码、27树人口及全部原种子执行单独恢复任务，正式成功。
 
-`neural-tree-gradient-rog-results-b388/` 的原RESULT为 `1aa8e565a4623e5865712cc423d1c2f89c7150f67ee359cdfb6a887b8778d179`：3456个完整输出、4536次core、13824媒体、27次encoder、72个完整55块梯度、0更新，科学wall136.493秒。三组whole-tree原对照各721项张量比较通过。三mask全部九组描述性方差比较保留，CV/raw全向量方差比约2.912e-12、1.575e-11、1.960e-11；每input仅八个独立整树梯度，不能外推总体无偏、学习收益或与另一目标的相对效率。新64首子树EB读取与固定J_(8,4,4)梯度目标保持区分，独立原数组复算另行记录。
+`neural-tree-gradient-rog-results-b388/` 的原RESULT为 `1aa8e565a4623e5865712cc423d1c2f89c7150f67ee359cdfb6a887b8778d179`：3456个完整输出、4536次core、13824媒体、27次encoder、72个完整55块梯度、0更新，科学wall136.493秒。三组whole-tree原对照各721项张量比较通过。三mask全部九组描述性方差比较保留，CV/raw全向量方差比约2.912e-12、1.575e-11、1.960e-11；每input仅八个独立整树梯度，不能外推总体无偏、学习收益或与另一目标的相对效率。新64首子树EB读取与固定J_(8,4,4)梯度目标保持区分。独立只读NumPy脚本现已对全部85,584原文件、2,526,169,863字节核验SHA，重建27树全部边/交付和8,040个创新坐标；全部72个55块梯度、九summary的2,475数组及54,375标量复算通过。最大scaled数组差5.684e-14、标量差1.105e-14，centered与CV的实际text偏导差为零。完整回执`11f4695e…d5f27`、终态、最终绑定与所有九组数值在结果目录和`completed-learning-audit-b388/FIXED_TREE_COMPLETED_REVIEW.zh-CN.md`，没有按方差筛选。另一个独立Fraction/100位Decimal reader已复核三份EB证书；这些是条件值证书，不是人口梯度界。
 
 ### 随机 STOP 的拓扑与近总体 NDU 的低分枝估计
 
@@ -372,11 +372,23 @@ emit requested modalities, decode the bytes, and return the actual files
 
 `neural-stopped-actor-b388/` 的9d23源也已在同一AI395完成真实随机STOP资格：29候选树、3原完整路径参考、32encoder、342输出、420core、548随机actor、65verify、1368媒体、33080积分，48个完整四块actor梯度，0更新。whole-subtree baseline相对raw的三mask全actor样本方差比分别3.847e-5、1.200e-4、1.946e-4；只有每input八棵独立树。停止后不追加收入，随机STOP本身保留score，proper risk用四首簇归一化测度及完整QQ，未把随机叶平铺。目标仍为有限J_(4,2,2)，其Jensen价值偏差界约.004376；这不是前述固定三shared的positive-RR目标，也未证明动态策略已经改善NDU。完整原小件见 `neural-stopped-actor-ai395-results-b388/`。
 
+后续独立NumPy只读审计已经覆盖STOP原9,911文件/455,174,688字节、全部实际树拓扑、26个full-Q值/跨首簇proper-risk及48个完整四块actor向量。共18,628,944个参数坐标、1,072处直接actor logit偏导，全部三summary的60数组/3,388标量复算通过；最大scaled数组差5.277e-16、标量差1.244e-14。whole-child替换发生在随机status/偏好/内部拓扑之前，随机STOP score保留，真正强制STOP不虚构score。原复算回执`bff45e78…7c501`和最终范围说明在`completed-learning-audit-b388/NEURAL_STOPPED_ACTOR_COMPLETED_REVIEW.zh-CN.md`；未重跑原NN或把八树描述性方差解释为策略改进。
+
+### 随机 STOP 与正 RR 的新统一纯 profile
+
+`positive-rr-stopped-b388/` 的新manifest `b1cad5317db6765151c44e4c0632009fb8ae67a5046ec4158a473f45b2653c30` 将原随机actor/STOP放进每个独立RR child的真实条件转移；活动节点的c=1/16在动作前已知，STOP后identity且不再追加收入。每个child单独选动作，不能先选一个共同动作再生成所有child。其统一child上界为1、active上界16/17、几何延续概率1/17，与旧固定三shared的上界不同。
+
+H=3、L=4时，根样本范围是`[2048/4913,16/17]`，配对差宽`2576/4913`，单侧人口值偏差上界约`8.018e-8`。全部5,418个有理世界同时核对完整actor score、whole-child baseline、原输出law与full-QQ risk；clone/STOP错误在相应callback前拒绝。独立Fraction复算这些新包络、偏差、成本及辅助N泄漏反例通过，见`completed-learning-audit-b388/STOPPED_POSITIVE_RR_INDEPENDENT_REVIEW.zh-CN.md`。
+
+actor不得读取N、潜在shape、child index或整树研究预算；这些只能命名独立RNG/证据。真正STOP使实际拓扑内生，原输出law仍须用固定child0-until-STOP或递归1/N测度，不能平铺所有叶。此包0神经调用、0更新；实际七动作神经STOP/RR接线及资格尚待执行，也不能把finite J_L导数或小值偏差改称人口W梯度。旧fixed-RR联合门的range/profile不能直接用于此新profile。
+
 ### 下一轮实际NDU生成器学习
 
 `rr-constrained-training-b388/` 的72dc源已封：四臂为raw NDU、CV NDU、CV NDU加固定risk惩罚、CV NDU加动态dual；各两种创新、120步，55生成器块全部训练，actor/critic冻结。新组合资格以额外旁支明确检查risk只取四独立root的000路径、原路径逐包相等、全部55块risk梯度相等、组合梯度线性及text解析偏导。资格15次反传、0更新，通过后才允许64片960更新。
 
-八完整model/Adam/dual终点与祖先在FIT前冻结；18片FIT完成后固定proposal，再完整执行九模型18片确认，保留全部64描述性比较。rho=.65，lambda动态臂在[0,10]中以步长.1更新；这是有限非凸候选训练，不能替代约束证书。30个固定TRAIN输入轮转四epoch不是每步IID全局输入梯度。本轮仍待实际PREFLIGHT和完整101job终态，不预写学习收益，另需fresh-OS联合接受门。
+八完整model/Adam/dual终点与祖先在FIT前冻结；18片FIT完成后固定proposal，再完整执行九模型18片确认，保留全部64描述性比较。rho=.65，lambda动态臂在[0,10]中以步长.1更新；这是有限非凸候选训练，不能替代约束证书。30个固定TRAIN输入轮转四epoch不是每步IID全局输入梯度。原72dc尝试已经在AI395实际通过PREFLIGHT：15个组合/对照梯度、27输出、81core、0更新，科学RESULT SHA为`8a59307b8db99f9c310718fa9b7606bcb8a1aca579759c454eca8ad85b91d900`。随后首两raw_ndu TRAIN片在完成循环后的第二实例安全恢复中均触发`torch.load(weights_only=True)`的`TorchVersion`类型拒绝；两个原stderr SHA相同，为`f928ff9e91b78f081475fe0bdfe070325d025a2c7f4752070c976f5b2729221b`。原执行`complete=false`：1个PREFLIGHT完成、2个TRAIN失败、98个原分片未启动。随后逐字节追回的两个原FINAL.json均明确`completed_updates=15`且55个Adam counter全部为15，故该失败研究实际额外完成30次更新；两片仍未通过第二实例安全恢复，成功训练端点为0。失败状态、checkpoint及完整前缀保留，不能把30次真实更新改称完整960更新研究或训练收益。小件在`rr-constrained-training-ai395-failed-v1-results-b388/`，逐项核验在`completed-learning-audit-b388/RR_TRAINING_ORIGINAL_V1_FAILURE_REVIEW.json`；大PREFLIGHT原RESULT在此checkpoint由调度回执绑定SHA，尚未整件复制到本地。
+
+这是执行接口审查遗漏：原环境metadata把`torch.__version__`的str子类直接放进torch checkpoint，源审和既有梯度PREFLIGHT没有覆盖这条真实恢复路径。新v2正在独立目录开发，拟仅将版本metadata正规化为内建str，并在任何PREFLIGHT神经路径前执行真实零更新全model/Adam/dual安全保存与第二实例恢复；原`weights_only=True`与原72dc失败记录不改。v2当前不能记为实际资格或960更新已完成，后续仍需fresh-OS联合接受门。
 
 ### 数值失败必须成为明确的新生成law
 
@@ -397,9 +409,9 @@ emit requested modalities, decode the bytes, and return the actual files
 在 `D=-.01` 恒定、`tau=0`、family alpha `.01`、最多 32 候选的规划例子中，单一最大下注量在第 2,426 块越过 3,200 阈值，较原 EB 例子的 23,802 块减少很多，仍需 19,408 条完整路径。这是精确常值路径复算，不能解释为真实训练的 power 或成本保证。最大下注量可被一次最差结果归零；固定有限下注量网格也不保证任何真实改善最终都通过。目前没有实际神经候选因该门被采用。数学背景见 [Waudby-Smith–Ramdas 的 bounded-mean betting 论文](https://arxiv.org/abs/2010.09686)。
 
 
-`fixed-model-betting-b388/` 已封独立后选择强确认源0c91b1：原低LR两CV、两raw与完整祖先共五checkpoint，四个固定假设为CV701/702−祖先及分别−matched raw。每假设alpha1/80、lambda1/3、阈值80，族alpha=.05；冻结之后才发新IID input/innovation，最多2048块、82顺序片、40960完整路径，全部四比较保留，只在完整片且四项均曾越界后停后续片。每块实际媒体native区间在独立分析中再次重算。旧探索结果已参与候选选择，旧区间不作新资本；源码与0NN组件已完成，当前没有实际新确认结论。
+`fixed-model-betting-b388/` 已封独立后选择强确认源0c91b1：原低LR两CV、两raw与完整祖先共五checkpoint，四个固定假设为CV701/702−祖先及分别−matched raw。每假设alpha1/80、lambda1/3、阈值80，族alpha=.05；冻结之后才发新IID input/innovation，最多2048块、82顺序片、40960完整路径，全部四比较保留，只在完整片且四项均曾越界后停后续片。每块实际媒体native区间在独立分析中再次重算。旧探索结果已参与候选选择，旧区间不作新资本。运行时进度现已报告2048块新前向完成；完整原生区间重算、资本分析和全平台终态仍待最终分析回执，故这里不提前声称四项确认均通过或模型已获familywise改进。
 
-`joint-ndu-risk-gate-b388/` 进一步给出同时接纳人口NDU改善与绝对proper-risk cap的两过程门。全局inverse目标明确为 `E_X W(X)`，utility为 `1/E_X W(X)`，来自输入揭示前identity层；它不是 `E_X[1/W(X)]`。NDU null用四完整RR根均值差加候选单侧Bcap与改善余量。绝对risk由四独立root各自固定首叶构成原四粒子U-statistic，必须保留完整QQ项；样本范围是 `[-1/4,1+QQ]`，而非非负。两个门同时越界才接纳，每未来candidate继续支出一次性预算；任意失败或未通过保留旧模型不等于旧模型已可行。该包a7337a完成256四粒子风险世界、两类有限null过程的全部前缀和24非法绑定控制；尚无真实神经callback或实际联合接纳。
+`joint-ndu-risk-gate-b388/` 进一步给出同时接纳人口NDU改善与绝对proper-risk cap的两过程门。全局inverse目标明确为 `E_X W(X)`，utility为 `1/E_X W(X)`，来自输入揭示前identity层；它不是 `E_X[1/W(X)]`。NDU null用四完整RR根均值差加候选单侧Bcap与改善余量。绝对risk由四独立root各自固定首叶构成原四粒子U-statistic，必须保留完整QQ项；样本范围是 `[-1/4,1+QQ]`，而非非负。两个门同时越界才接纳，每未来candidate继续支出一次性预算；任意失败或未通过保留旧模型不等于旧模型已可行。该包a7337a完成256四粒子风险世界、两类有限null过程的全部前缀和24非法绑定控制。新的实际接线正在独立目录实现：每块冻结后直接OS抽均匀mask、63-bit public/target seeds、完整外生RR shape及逐边/交付创新，old/new对应四root共用CRN，所有ISSUED在NN前刷盘；实际输入总体明记为固定renderer的nu_seed pushforward，原风险使用真实sampled text/native媒体和full QQ。当前仅控制器/采样数据结构纯组件通过，未seal为完整神经执行包、未实际神经资格或联合接纳。
 
 ## 参考与证据入口
 
