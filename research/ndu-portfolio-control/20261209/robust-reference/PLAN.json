@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.robust-joint.explicit-vector-reference.v1.plan",
+  "identity": "Independent recovered-environment reference, not the missing original three modules.",
+  "model_scope": "frozen theta, known public event history, explicit joint features; universal proof assumes credible transition and terminal mean uncertainty; no fitted neural kernels, neural updates or random draws",
+  "grid": {
+    "cells": 5,
+    "probabilities": [
+      "1/8",
+      "1/4",
+      "3/8",
+      "1/2",
+      "5/8"
+    ],
+    "terminal_offsets": [
+      -1,
+      0,
+      1
+    ],
+    "true_models": 1215,
+    "comparator_policy_count": 27,
+    "candidate": [
+      "3/4",
+      "1/2",
+      "1/4"
+    ],
+    "temperatures": [
+      "0",
+      "1/8"
+    ],
+    "target_shifts": [
+      "-1/8",
+      "0",
+      "1/8"
+    ],
+    "known_target_comparisons": 65610,
+    "all_target_comparisons": 196830,
+    "retention": "each model, each candidate/comparator/objective/shift endpoint and slack"
+  },
+  "rare": {
+    "r": [
+      "0",
+      "1/256",
+      "1/16",
+      "1"
+    ],
+    "sharp_gap": "r squared; terminal may become reachable"
+  },
+  "full": {
+    "synthetic": true,
+    "nodes": 1111,
+    "cells": 555,
+    "horizon": 3,
+    "actual_policy_bits": 48,
+    "uncertainty": "point versus +/-1/16 transition/terminal radii",
+    "strong_gap_separation": "wide > point + 1/100",
+    "independent_check": "forward probability, joint mean, expected cost by full physical enumeration"
+  },
+  "source_pinning": "SHA256 exact three files; read source bytes before import via launcher; verify again in executable and after run",
+  "retention": {
+    "raw_files": 8,
+    "max_total_bytes": 134217728,
+    "all": true
+  },
+  "failure": "Preserve full partial outputs and FAILURE, never silently omit any registered scenario",
+  "scientific_model_optimization_updates": 0
+}
