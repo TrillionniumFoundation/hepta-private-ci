@@ -1,0 +1,20 @@
+--- a/codex-rs/hepta-agentd/src/registered_gen3_reception_tests.rs
++++ b/codex-rs/hepta-agentd/src/registered_gen3_reception_tests.rs
+@@ -25,7 +25,7 @@
+     }
+     let request=crate::SoftwareInferenceRequestV1 {schema:"hepta.software-inference-request.v1".into(),request_id:"test-run".into(),
+         candidates:std::array::from_fn(|i|crate::SoftwarePublicCandidateV1 {candidate_id:["program.left","program.right"][i].into(),
+-            view:crate::SoftwarePublicViewV1 {schema:"hepta.software-view.v1".into(),context:"numeric".into(),specification:"identity".into(),source:"def solve(x): return x".into()}})};
++            view:crate::SoftwarePublicViewV1 {schema:"hepta.software-view.v1".into(),context:"numeric".into(),specification:"identity".into(),source:["def solve(x): return x","def solve(x):\n    result = x\n    return result"][i].into()}})};
+     let digests=json!(chain.iter().map(|m|m.manifest_digest.to_string()).collect::<Vec<_>>());
+     let datasets=json!(chain[2].manifest.source_dataset_digests.iter().map(ToString::to_string).collect::<Vec<_>>());
+     let namespace=json!({"namespace":"research:gen3-metadata-only"});
+@@ -77,7 +77,7 @@
+ 
+ #[test]
+ fn gen3_reception_rejects_changed_inherited_union_and_wrong_parameter_producer()->Result<()> {
+-    let mut parts=fixture()?;let mut plan:Value=serde_json::from_slice(&parts[0])?;
++    let mut parts=fixture()?;checked(&parts)?;let mut plan:Value=serde_json::from_slice(&parts[0])?;
+     plan["artifact_parent"]["native_dataset_union"]=json!([plan["native_dataset_sha256"]]);parts[0]=serde_json::to_vec(&plan)?;
+     assert!(checked(&parts).is_err());
+     parts=fixture()?;let mut score:Value=serde_json::from_slice(&parts[4])?;
