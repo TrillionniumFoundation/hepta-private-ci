@@ -309,3 +309,6 @@ fn explicit_pending_reconciliation_rejects_changed_input_anchor_and_repeat() {
     assert_eq!(control.calls, 1);
     assert_eq!(checked(fs::read(fixture.0.join("journal"))), bytes);
 }
+
+#[path = "runtime_inference_tests.rs"]
+mod continuation_tests;

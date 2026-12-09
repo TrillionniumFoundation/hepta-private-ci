@@ -19,6 +19,11 @@ use crate::validate_deletion_rebuild;
 #[path = "runtime_bound.rs"]
 mod bound;
 
+#[path = "runtime_inference.rs"]
+mod inference;
+pub use inference::DispatchedNeuronInferenceV1;
+pub use inference::PendingNeuronInferenceV1;
+
 #[path = "runtime_output.rs"]
 mod output;
 #[path = "runtime_prepared.rs"]
@@ -36,6 +41,7 @@ struct PendingWitness {
 pub struct NeuronRuntime<W: AnchorWitnessStore> {
     config: NeuronRuntimeConfigV1,
     owner_incarnation: std::sync::Arc<()>,
+    inference: inference::LiveInference,
     journal: SparseJournal,
     witness: W,
     pending: Option<PendingWitness>,
@@ -65,6 +71,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             witness,
             pending: None,
             owner_incarnation: std::sync::Arc::new(()),
+            inference: Default::default(),
             binding: None,
         })
     }
@@ -135,6 +142,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             witness,
             pending: None,
             owner_incarnation: std::sync::Arc::new(()),
+            inference: Default::default(),
             binding: None,
         })
     }
@@ -179,6 +187,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             witness,
             pending: None,
             owner_incarnation: std::sync::Arc::new(()),
+            inference: Default::default(),
             binding: None,
         })
     }
@@ -238,6 +247,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             witness,
             pending: None,
             owner_incarnation: std::sync::Arc::new(()),
+            inference: Default::default(),
             binding: None,
         })
     }
@@ -245,6 +255,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
     /// Rotate to a fresh successor segment while preserving the exact current
     /// checkpoint as the new segment's immutable seed.
     pub fn rollover(&mut self, file: File, max_records: usize) -> Result<(), NeuronRuntimeError> {
+        self.inference.require_idle()?;
         if self.pending.is_some() {
             return Err(NeuronRuntimeError::PendingReconciliation);
         }
@@ -260,6 +271,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
         file: File,
         max_records: usize,
     ) -> Result<(), NeuronRuntimeError> {
+        self.inference.require_idle()?;
         if self.pending.is_some() {
             return Err(NeuronRuntimeError::PendingReconciliation);
         }

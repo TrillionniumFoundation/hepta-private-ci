@@ -7,14 +7,18 @@
 //! not itself activate it in the daemon startup path.
 
 use std::fs::File;
+use std::time::Instant;
 
 use codex_hepta_neuron::AnchorWitnessStore;
+use codex_hepta_neuron::CellInferenceReadbackPortV1;
+use codex_hepta_neuron::DispatchedNeuronInferenceV1;
 use codex_hepta_neuron::InferenceControlModelPort;
 use codex_hepta_neuron::NeuronInferenceControlPort;
 use codex_hepta_neuron::NeuronRuntime;
 use codex_hepta_neuron::NeuronRuntimeError;
 use codex_hepta_neuron::NeuronRuntimeOutputV1;
 use codex_hepta_neuron::NeuronTickInputV1;
+use codex_hepta_neuron::PendingNeuronInferenceV1;
 use codex_hepta_neuron::PreparedNeuronTickV1;
 
 pub struct AgentdNeuronOwner<W, P>
@@ -93,6 +97,41 @@ where
         max_records: usize,
     ) -> Result<(), NeuronRuntimeError> {
         self.runtime.recover_next_segment(file, max_records)
+    }
+}
+
+/// Only this owner's existing readback-capable control port participates. No
+/// externally supplied receipt or replacement control port is accepted here.
+impl<W, P> AgentdNeuronOwner<W, P>
+where
+    W: AnchorWitnessStore,
+    P: NeuronInferenceControlPort + CellInferenceReadbackPortV1,
+{
+    pub fn begin_inference(
+        &mut self,
+        input: NeuronTickInputV1,
+        deadline: Instant,
+    ) -> Result<PendingNeuronInferenceV1, NeuronRuntimeError> {
+        self.runtime.begin_inference(input, deadline)
+    }
+    pub fn cancel_before_dispatch(
+        &mut self,
+        pending: &PendingNeuronInferenceV1,
+    ) -> Result<(), NeuronRuntimeError> {
+        self.runtime.cancel_before_dispatch(pending)
+    }
+    pub fn mark_inference_dispatched(
+        &mut self,
+        pending: &PendingNeuronInferenceV1,
+    ) -> Result<DispatchedNeuronInferenceV1, NeuronRuntimeError> {
+        self.runtime.mark_inference_dispatched(pending)
+    }
+    pub fn finish_inference(
+        &mut self,
+        dispatched: &DispatchedNeuronInferenceV1,
+    ) -> Result<PreparedNeuronTickV1, NeuronRuntimeError> {
+        self.runtime
+            .finish_inference(dispatched, &mut self.inference_control)
     }
 }
 
