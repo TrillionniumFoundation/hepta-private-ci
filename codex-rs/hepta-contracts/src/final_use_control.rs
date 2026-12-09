@@ -627,7 +627,7 @@ impl FinalUseRevocationFeedVerifier {
         Ok(receipt)
     }
 
-    fn authenticated_receipt(
+    pub(crate) fn authenticated_receipt(
         &self,
         signed: &SignedFinalUseRevocationUpdate,
         now_unix_ms: u64,
