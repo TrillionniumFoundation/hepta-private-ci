@@ -120,30 +120,43 @@ process RSS and host-array accounting. Its MLX memory setting is a guideline, no
 a strict operating-system memory limit. Full parameter fingerprints are checked
 around each encode, and their cost is retained separately from forward latency.
 
-`qualify_hepta_semantic_serving.py` compares four separate Cell requests with one
+The historical `qualify_hepta_semantic_serving.py` probe compares four separate Cell requests with one
 compatible batch using the same loaded model, then trains four private candidate
 heads. It preserves raw features, nonzero logits, candidate arrays, complete
 bundles, failures and source identities. This is an optional serving measurement,
 not a language-quality evaluation or a comparison against four resident models.
+That optional probe is retained in commit
+`05d8104df8d5b22d99eac12e418eee88eed13cfd`; it is not shipped in this integration.
 
 ## Reproduction
 
 ```sh
-python3 -m pip install -r scripts/hepta_cells/requirements.txt
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
-  python3 -m unittest discover -s scripts -p 'test_hepta_cells_*.py' -v
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
-  python3 scripts/qualify_hepta_cells.py --output /absolute/new/attempt-directory
+  python3 qualification/cell_population_integration_20261209_ef27/run_gate.py \
+  --output /absolute/new/attempt-directory
 ```
 
-The probe freezes protocol and source hashes before execution, preserves all
-seed-level results and failures, and refuses to overwrite an earlier attempt.
-It checks real local gradients, checkpoint/optimizer recovery and next-task
-consumption through a real SQLite owner. The exact first-cue rule is retained as
-a control. High scores on this small synthetic probe do not establish a
-real-task advantage over rules, retrieval, stronger trained temporal baselines
-or a production readiness gate.
+Use an already provisioned Python >=3.10 / NumPy 2.3.5 environment, matching
+`scripts/pyproject.toml` and this package's existing dependency pin. Python 3.12
+is the current CI reference, not an exclusive product support limit. The gate
+records actual versions and rejects a pinned-dependency mismatch; it never
+installs or downloads packages. Explicit `--environment-policy ci-reference`
+requires the CI reference environment. Explicit `cross-version-observation`
+allows a separately labelled observation without satisfying the pinned gate.
+This explicit gate requires all 42 numerical, dependency and population contract
+tests to pass. It refuses a used output directory and records the tested source
+bytes before invoking the existing CI recorder's bounded executor. The restored population tests
+cover real producer adoption, observation consumption, failed transactions,
+rollback, stale-run epochs and loading adopted parameters in a fresh process.
+They execute bounded numerical models and training; reserve and account for that
+work on the designated runtime. These are engineering checks, not independent
+task-benefit, native-daemon or RSI qualification. The historical
+`qualify_hepta_cells.py` campaign is not included in this integration.
 
-The original PRED-1 files are copied without changing their bytes from commit
-`3959aac6829a345ef674b7901cbdd62316305d89`. Engineering evidence and source identities
-are recorded in `qualification/stem-cell-routes-20261108`.
+PRED-1 originated at `3959aac6829a345ef674b7901cbdd62316305d89`. The existing
+dependency and stable-numerics repairs are retained from
+`60f4d38498221be8083edd5e7ab19b8c7fcc8de8`, already integrated in
+`3ade4c445f1994baae54ef4988320e32a5e3a98a`. The adjacent integration qualification
+directory records current source identities and the historical tests restored
+without changing product behavior. `hepta_pred1/SOURCE.json` describes the original
+import, not the current post-repair numerical file hashes.

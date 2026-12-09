@@ -1,0 +1,93 @@
+{
+  "schema": "hepta.cell.population-integration.provenance.v1",
+  "base_commit": "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+  "existing_numerical_source_commit": "60f4d38498221be8083edd5e7ab19b8c7fcc8de8",
+  "scripts_tree_identity": {
+    "3ade4c445f1994baae54ef4988320e32a5e3a98a": "a1bb962c15cae305b5e992d44c9e55e6be657d1f",
+    "60f4d38498221be8083edd5e7ab19b8c7fcc8de8": "a1bb962c15cae305b5e992d44c9e55e6be657d1f"
+  },
+  "restoration_commit": "05d8104df8d5b22d99eac12e418eee88eed13cfd",
+  "runtime_tests_executed_here": false,
+  "model_or_training_calls_executed_here": 0,
+  "static_method_count": 42,
+  "test_modules": [
+    {
+      "path": "scripts/test_hepta_cells_population_plan.py",
+      "source_commit": "05d8104df8d5b22d99eac12e418eee88eed13cfd",
+      "source_sha256": "4ff3e7904f7bc2f6315a6144a6932cbcf0a09f0bf6515272a58d406c408e4c86",
+      "candidate_sha256": "4ff3e7904f7bc2f6315a6144a6932cbcf0a09f0bf6515272a58d406c408e4c86",
+      "transformation": "byte-for-byte restoration; no API or expectation edits",
+      "test_methods": [
+        "PopulationPlanTests.test_canonical_order_roundtrip_and_detached_records",
+        "PopulationPlanTests.test_repeated_runs_keep_one_logical_update_point_and_owner_scope",
+        "PopulationPlanTests.test_extra_plastic_instances_consume_cap_even_with_same_lineage",
+        "PopulationPlanTests.test_frozen_instances_can_scale_without_enabling_updates",
+        "PopulationPlanTests.test_lineage_coverage_and_population_bounds",
+        "PopulationPlanTests.test_kernel_family_and_training_policy_cannot_be_relabelled",
+        "PopulationPlanTests.test_complete_policy_changes_change_commitment",
+        "PopulationPlanTests.test_strict_record_fields_and_bounded_types",
+        "PopulationPlanTests.test_reject_python_string_subclasses_in_stable_cell_identity",
+        "PopulationPlanTests.test_reject_spoofed_population_owner_and_wire_record_keys",
+        "PopulationPlanTests.test_population_policy_refuses_subclassed_plan"
+      ],
+      "test_method_count": 11
+    },
+    {
+      "path": "scripts/test_hepta_cells_population_owner.py",
+      "source_commit": "05d8104df8d5b22d99eac12e418eee88eed13cfd",
+      "source_sha256": "34abb273c587784dcd5e70e1e1c86d3ae80f9e0d9fe1c2abb7c82ba790945a36",
+      "candidate_sha256": "34abb273c587784dcd5e70e1e1c86d3ae80f9e0d9fe1c2abb7c82ba790945a36",
+      "transformation": "byte-for-byte restoration; no API or expectation edits",
+      "test_methods": [
+        "PopulationOwnerTests.test_all_seven_lineages_execute_and_semantic_successor_keeps_shared_base",
+        "PopulationOwnerTests.test_reopen_without_plan_cannot_bypass_frozen_cadence_or_family",
+        "PopulationOwnerTests.test_only_fresh_committed_observations_enable_reset_adoption_and_new_run",
+        "PopulationOwnerTests.test_rollback_does_not_refund_consumed_observations_or_work",
+        "PopulationOwnerTests.test_real_candidate_cannot_change_frozen_training_or_evaluation_rule",
+        "PopulationOwnerTests.test_failed_cutover_rolls_back_current_version_and_consumption",
+        "PopulationOwnerTests.test_capacity_and_stale_run_cannot_change_current_version",
+        "PopulationOwnerTests.test_aba_fences_stale_run_and_excludes_its_observations_from_new_epoch",
+        "PopulationOwnerTests.test_reopen_refuses_missing_policy_or_corrupt_population_admission",
+        "PopulationOwnerTests.test_fresh_process_loads_adopted_parameters_but_resets_new_run_hidden_state"
+      ],
+      "test_method_count": 10
+    },
+    {
+      "path": "scripts/hepta_pred1/test_models.py",
+      "source_commit": "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+      "sha256": "301a4c1df0c0713eaca0e7f24855ac7abafc55cdc88e68b4d1a9b96740d004c1",
+      "test_methods": [
+        "ModelTests.test_correct_confident_label_preserves_signed_tail_gradient",
+        "ModelTests.test_coarsened_label_preserves_both_allowed_gradients",
+        "ModelTests.test_loss_is_invariant_to_representable_common_logit_shift",
+        "ModelTests.test_large_finite_weights_retain_relative_contribution",
+        "ModelTests.test_all_parameters_have_correct_bptt",
+        "ModelTests.test_unknown_is_zero_information_and_invalid_sets_rejected",
+        "ModelTests.test_training_updates_time_kernel_and_reduces_loss",
+        "ModelTests.test_reset_action_and_streaming_contract",
+        "ModelTests.test_checkpoint_resumes_optimizer_exactly",
+        "ModelTests.test_matching_reports_close_counts"
+      ],
+      "test_method_count": 10
+    },
+    {
+      "path": "scripts/hepta_cells/test_dependency_integration.py",
+      "source_commit": "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+      "sha256": "f08e8e6a94352f4c7c28b45fcfc9329731a1748805886396a276b21ad594f68a",
+      "test_methods": [
+        "DependencyIntegrationTests.test_cfc_uses_stable_coarsened_objective",
+        "DependencyIntegrationTests.test_non_temporal_population_executes_and_cold_replays",
+        "DependencyIntegrationTests.test_mixed_population_executes_and_cold_replays",
+        "DependencyIntegrationTests.test_temporal_gradients_and_optimizer_restore",
+        "SemanticObjectiveTests.test_correct_binary_class_preserves_small_negative_gradient",
+        "SemanticObjectiveTests.test_correct_multiclass_preserves_total_other_mass",
+        "SemanticObjectiveTests.test_common_shift_retains_the_same_loss_and_gradient",
+        "SemanticObjectiveTests.test_one_category_has_exact_zero_loss_and_gradient",
+        "SemanticObjectiveTests.test_wrong_confident_class_remains_correct",
+        "SemanticObjectiveTests.test_integer_logits_remain_accepted",
+        "SemanticObjectiveTests.test_multiclass_gradient_matches_independent_finite_difference"
+      ],
+      "test_method_count": 11
+    }
+  ]
+}
