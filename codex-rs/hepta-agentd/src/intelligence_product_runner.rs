@@ -220,9 +220,13 @@ impl AgentdIntelligenceProductRunnerV1 {
         let mut worker = self.spawn_owner_work(move || {
             let mut oracle = FileBackedFreshnessOracleV1::new(authority_file, authority_verifier);
             let outcome = prepare_intelligence_run(request, &mut ports, &mut oracle)?;
-            Ok((outcome, ports.neural_computation.take()))
+            Ok((
+                outcome,
+                ports.neural_computation.take(),
+                ports.neural_owner_preparation.take(),
+            ))
         })?;
-        let (outcome, neural_computation) =
+        let (outcome, neural_computation, neural_owner_preparation) =
             timeout(Duration::from_micros(timeout_micros), &mut worker)
                 .await
                 .map_err(|_| {
@@ -243,6 +247,16 @@ impl AgentdIntelligenceProductRunnerV1 {
                 let neural_state = neural_computation
                     .map(|computation| computation.bind(&envelope))
                     .transpose()?;
+                let neuron_commit = neural_owner_preparation
+                    .map(|prepared| {
+                        crate::neuron_canonical_ready::ReadyNeuronCommitV1::bind(
+                            prepared, &envelope, &snapshot,
+                        )
+                    })
+                    .transpose()
+                    .map_err(|error| {
+                        AgentdIntelligenceProductError::NeuronBridge(Box::new(error))
+                    })?;
                 let mut bytes = b"hepta.agentd.intelligence-dispatch-proposal.v1\0".to_vec();
                 bytes.extend_from_slice(envelope.envelope_digest.as_array());
                 bytes.extend_from_slice(snapshot.revocation_frontier_digest().as_array());
@@ -285,6 +299,8 @@ impl AgentdIntelligenceProductRunnerV1 {
                         context_attachment,
                         evaluation_purpose: self.evaluation_purpose(),
                         neural_state,
+                        neuron_commit,
+                        committed_neuron: None,
                     },
                 ))
             }

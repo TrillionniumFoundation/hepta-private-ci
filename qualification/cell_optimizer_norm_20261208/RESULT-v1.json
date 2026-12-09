@@ -1,0 +1,226 @@
+{
+  "started_at_utc": "2026-12-08T21:16:29.340329+00:00",
+  "plan_sha256": "7df5ccf8979476b5b3a76ca2565a8509c060271f67e662346fadbb13b9bdce91",
+  "phases": [
+    {
+      "variant": "baseline",
+      "fixture_commit": "6046c1141273091b78706a73ea5f37d02eae9642",
+      "fixture_identity_scope": "Isolated Git mechanics fixture; not the published parent commit",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "scripts/hepta_ci_exec.py",
+        "--output",
+        "/content/hepta_jobs/51c160a3-cc9c-40a4-8282-a085d6892c3d/work/optimizer-norm-v1/source/results/baseline-ci.json",
+        "--minimum-tests",
+        "5",
+        "--timeout-seconds",
+        "65",
+        "--",
+        "/usr/bin/python3",
+        "-B",
+        "/content/hepta_jobs/51c160a3-cc9c-40a4-8282-a085d6892c3d/work/optimizer-norm-v1/source/worker.py",
+        "baseline",
+        "/content/hepta_jobs/51c160a3-cc9c-40a4-8282-a085d6892c3d/work/optimizer-norm-v1/source/results/baseline",
+        "hepta_cells.test_optimizer_numerics"
+      ],
+      "exit_code": 1,
+      "wall_s": 0.7177687340000602,
+      "child_user_cpu_s": 0.597745,
+      "child_system_cpu_s": 0.07305,
+      "ci": {
+        "after": {
+          "commit": "6046c1141273091b78706a73ea5f37d02eae9642",
+          "dirty": false,
+          "parents": [],
+          "tree": "a95a6734c663c389fe423dc957de1c253c45a3f2"
+        },
+        "base_sha": "",
+        "before": {
+          "commit": "6046c1141273091b78706a73ea5f37d02eae9642",
+          "dirty": false,
+          "parents": [],
+          "tree": "a95a6734c663c389fe423dc957de1c253c45a3f2"
+        },
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/content/hepta_jobs/51c160a3-cc9c-40a4-8282-a085d6892c3d/work/optimizer-norm-v1/source/worker.py",
+          "baseline",
+          "/content/hepta_jobs/51c160a3-cc9c-40a4-8282-a085d6892c3d/work/optimizer-norm-v1/source/results/baseline",
+          "hepta_cells.test_optimizer_numerics"
+        ],
+        "command_exit_code": 1,
+        "elapsed_seconds": 0.5887929419999409,
+        "error": "required tests were not observed passing",
+        "exit_code": 1,
+        "finished_at": "2026-12-08T21:16:30.104113+00:00",
+        "job": null,
+        "lane": "source-head",
+        "log_bytes": 17514,
+        "log_file": "baseline-ci.json.2bc325c1cd7a4238a3434787d3c539ca.log",
+        "log_sha256": "2a42e851e6c3714e0da05fa4b92d097550154d7aaa4f83f50ac549bcd77fd07b",
+        "minimum_tests": 5,
+        "observed_failed_tests": 12,
+        "observed_passed_tests": 0,
+        "output_limit_exceeded": false,
+        "returncode": 1,
+        "run_attempt": null,
+        "run_id": null,
+        "schema_version": 1,
+        "source_sha": "6046c1141273091b78706a73ea5f37d02eae9642",
+        "started_at": "2026-12-08T21:16:29.509017+00:00",
+        "status": "failed",
+        "tested_sha": "6046c1141273091b78706a73ea5f37d02eae9642",
+        "timed_out": false,
+        "working_directory": "/content/hepta_jobs/51c160a3-cc9c-40a4-8282-a085d6892c3d/work/optimizer-norm-v1/source/baseline"
+      },
+      "worker": {
+        "tests": {
+          "methods_run": 5,
+          "failed_subtests_or_methods": 9,
+          "error_subtests_or_methods": 3,
+          "skipped": 0,
+          "failed_ids": [
+            "hepta_cells.test_optimizer_numerics.OptimizerNumericsTests.test_representable_clipped_gradient_survives_tiny_scale_ratio (kind='diag_ssm')",
+            "hepta_cells.test_optimizer_numerics.OptimizerNumericsTests.test_representable_clipped_gradient_survives_tiny_scale_ratio (kind='gru')",
+            "hepta_cells.test_optimizer_numerics.OptimizerNumericsTests.test_representable_clipped_gradient_survives_tiny_scale_ratio (kind='cfc')",
+            "hepta_cells.test_optimizer_numerics.OptimizerNumericsTests.test_representable_tail_gradient_reaches_adam (kind='diag_ssm')",
+            "hepta_cells.test_optimizer_numerics.OptimizerNumericsTests.test_representable_tail_gradient_reaches_adam (kind='gru')",
+            "hepta_cells.test_optimizer_numerics.OptimizerNumericsTests.test_representable_tail_gradient_reaches_adam (kind='cfc')",
+            "hepta_cells.test_optimizer_numerics.OptimizerNumericsTests.test_small_gradient_clip_has_no_fixed_norm_floor (kind='diag_ssm')",
+            "hepta_cells.test_optimizer_numerics.OptimizerNumericsTests.test_small_gradient_clip_has_no_fixed_norm_floor (kind='gru')",
+            "hepta_cells.test_optimizer_numerics.OptimizerNumericsTests.test_small_gradient_clip_has_no_fixed_norm_floor (kind='cfc')"
+          ],
+          "error_ids": [
+            "hepta_cells.test_optimizer_numerics.OptimizerNumericsTests.test_finite_large_gradient_is_clipped_before_squaring (kind='diag_ssm')",
+            "hepta_cells.test_optimizer_numerics.OptimizerNumericsTests.test_finite_large_gradient_is_clipped_before_squaring (kind='gru')",
+            "hepta_cells.test_optimizer_numerics.OptimizerNumericsTests.test_finite_large_gradient_is_clipped_before_squaring (kind='cfc')"
+          ],
+          "success": false
+        },
+        "optimizer": {
+          "fit_attempts": 18,
+          "fit_non_none_returns": 15,
+          "observed_steps_delta": 9
+        },
+        "captured_steps_delta": 9,
+        "wall_s": 0.4463685700000042,
+        "self_cpu_s": 0.44340424300000003
+      },
+      "worker_sha256": "f57ed7da5292e8eb67e6e42da8deaa9fca75b7d4d4393fb0e28bf7e6b208ce7f",
+      "arrays_sha256": "de891298c91c443571a2c9e7cfdd66e1dd577f63bd666d538b1066a70b90702a",
+      "expected_outcome_matched": true
+    },
+    {
+      "variant": "candidate",
+      "fixture_commit": "248b7e912cf9ac60605a9006a4d9b5cd7fed1439",
+      "fixture_identity_scope": "Isolated Git mechanics fixture; not the published parent commit",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "scripts/hepta_ci_exec.py",
+        "--output",
+        "/content/hepta_jobs/51c160a3-cc9c-40a4-8282-a085d6892c3d/work/optimizer-norm-v1/source/results/candidate-ci.json",
+        "--minimum-tests",
+        "26",
+        "--timeout-seconds",
+        "65",
+        "--",
+        "/usr/bin/python3",
+        "-B",
+        "/content/hepta_jobs/51c160a3-cc9c-40a4-8282-a085d6892c3d/work/optimizer-norm-v1/source/worker.py",
+        "candidate",
+        "/content/hepta_jobs/51c160a3-cc9c-40a4-8282-a085d6892c3d/work/optimizer-norm-v1/source/results/candidate",
+        "hepta_pred1.test_models",
+        "hepta_cells.test_dependency_integration",
+        "hepta_cells.test_optimizer_numerics"
+      ],
+      "exit_code": 1,
+      "wall_s": 7.899591681000061,
+      "child_user_cpu_s": 7.337559,
+      "child_system_cpu_s": 0.16652300000000003,
+      "ci": {
+        "after": {
+          "commit": "248b7e912cf9ac60605a9006a4d9b5cd7fed1439",
+          "dirty": false,
+          "parents": [],
+          "tree": "f4a6565f95b224ccf0734c30111cbb50b27b6daf"
+        },
+        "base_sha": "",
+        "before": {
+          "commit": "248b7e912cf9ac60605a9006a4d9b5cd7fed1439",
+          "dirty": false,
+          "parents": [],
+          "tree": "f4a6565f95b224ccf0734c30111cbb50b27b6daf"
+        },
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/content/hepta_jobs/51c160a3-cc9c-40a4-8282-a085d6892c3d/work/optimizer-norm-v1/source/worker.py",
+          "candidate",
+          "/content/hepta_jobs/51c160a3-cc9c-40a4-8282-a085d6892c3d/work/optimizer-norm-v1/source/results/candidate",
+          "hepta_pred1.test_models",
+          "hepta_cells.test_dependency_integration",
+          "hepta_cells.test_optimizer_numerics"
+        ],
+        "command_exit_code": 1,
+        "elapsed_seconds": 7.805376685999931,
+        "error": "required tests were not observed passing",
+        "exit_code": 1,
+        "finished_at": "2026-12-08T21:16:38.058918+00:00",
+        "job": null,
+        "lane": "source-head",
+        "log_bytes": 5023,
+        "log_file": "candidate-ci.json.bf24a72b30c14771a7cca7d8cfc4eddd.log",
+        "log_sha256": "d37a0caeb138524cae84bee8bdfb6d2a22551d8be0a7def0819735fd59fb4b0c",
+        "minimum_tests": 26,
+        "observed_failed_tests": 1,
+        "observed_passed_tests": 25,
+        "output_limit_exceeded": false,
+        "returncode": 1,
+        "run_attempt": null,
+        "run_id": null,
+        "schema_version": 1,
+        "source_sha": "248b7e912cf9ac60605a9006a4d9b5cd7fed1439",
+        "started_at": "2026-12-08T21:16:30.247273+00:00",
+        "status": "failed",
+        "tested_sha": "248b7e912cf9ac60605a9006a4d9b5cd7fed1439",
+        "timed_out": false,
+        "working_directory": "/content/hepta_jobs/51c160a3-cc9c-40a4-8282-a085d6892c3d/work/optimizer-norm-v1/source/candidate"
+      },
+      "worker": {
+        "tests": {
+          "methods_run": 26,
+          "failed_subtests_or_methods": 0,
+          "error_subtests_or_methods": 1,
+          "skipped": 0,
+          "failed_ids": [],
+          "error_ids": [
+            "hepta_cells.test_dependency_integration.DependencyIntegrationTests.test_temporal_gradients_and_optimizer_restore"
+          ],
+          "success": false
+        },
+        "optimizer": {
+          "fit_attempts": 432,
+          "fit_non_none_returns": 432,
+          "observed_steps_delta": 428
+        },
+        "captured_steps_delta": 15,
+        "wall_s": 7.63461286800009,
+        "self_cpu_s": 7.240111799
+      },
+      "worker_sha256": "47d3dd56cb5d47ec730b1e25c8e09761d444b54070d61fca28a82074bf54cf0b",
+      "arrays_sha256": "c41d9f1d964ace9dd2c1e8624928d05391bce81da7c92301eebd4b0cbb3af18f",
+      "expected_outcome_matched": false
+    }
+  ],
+  "all_checks_passed": false,
+  "independent_task_N": 0,
+  "external_encoder_calls": 0,
+  "automatic_retry": false,
+  "error": null,
+  "input_manifest_sha256": "fa729feca3672fca8f1a649964ef6a756da048ca60a204a4fcdee5d9df9704da",
+  "verified_input_files": 44,
+  "wall_s": 8.745656050999969
+}

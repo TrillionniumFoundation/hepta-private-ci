@@ -1,0 +1,73 @@
+{
+  "base_commit": "c54a7787103a01af897c686005d5b313951b710d",
+  "base_codex_tree": "ac56ef43eee0d787d55b220da69555accb68164f",
+  "frozen_plan": {
+    "path": "PLAN.v1.json",
+    "bytes": 4670,
+    "sha256": "0b61df0a99bec2c37cea4475f74b1acf19ad656664f1e28b2b8b6995d5697ff7",
+    "git_blob": "4205e543e091a3e14e24e4224368cdf31d4967ee"
+  },
+  "as_tested_source_manifest": {
+    "path": "SOURCE_MANIFEST.v1.json",
+    "bytes": 1460,
+    "sha256": "301539d930e9301c12d3659febf3f63ff36a6a5b11f3a63ffb5b106ee76d5962",
+    "git_blob": "446dcf0ac2903d313b4177ba45479b9e78778c69"
+  },
+  "final_files": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/cell_cpu_host.rs",
+      "bytes": 7574,
+      "sha256": "0cc3f34e3a03f8402721127d2bf796d76e21012c90ac189852b2cffb6dc40474",
+      "git_blob": "3ea7b0a686f05960ca4a937bdd23bd3ea3b65e83",
+      "as_tested_sha256": "5b15f16e7218acb6b602aa0ef8dc533aea826fdd0a88f6a1a6cf7cefd3485862",
+      "after_fix_sha256": "0cc3f34e3a03f8402721127d2bf796d76e21012c90ac189852b2cffb6dc40474",
+      "lines": 187
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/cell_cpu_observer.rs",
+      "bytes": 12853,
+      "sha256": "5e0c416270ed4c223e8c3f73c32e4e52a0e7fafe31ba4b4b991c1d98d880524a",
+      "git_blob": "e4899e63f5f1128217b9928a2db8bf1e5c7fcf8e",
+      "as_tested_sha256": "923bb817c6abef1de8f49e6fca4f2690d864087e66827ebaff9ca62c9c588c88",
+      "after_fix_sha256": "923bb817c6abef1de8f49e6fca4f2690d864087e66827ebaff9ca62c9c588c88",
+      "lines": 324
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+      "bytes": 8716,
+      "sha256": "8cbb7a8043028af97f661c83b3f82f276cc2b0ecf642a8d3e824c798fccba191",
+      "git_blob": "749ec1f5180cd6869951f32aac1d0377ea96ce80",
+      "as_tested_sha256": "8cbb7a8043028af97f661c83b3f82f276cc2b0ecf642a8d3e824c798fccba191",
+      "after_fix_sha256": "8cbb7a8043028af97f661c83b3f82f276cc2b0ecf642a8d3e824c798fccba191",
+      "lines": 288
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/tests/cell_cpu_observer.rs",
+      "bytes": 17297,
+      "sha256": "d56a4500680b9f5c5c80abe0b0e71f9b6015711380479c75c7f3b1ab1116a7b0",
+      "git_blob": "8875540859e063333f1c48d16d0173c4279db6fd",
+      "as_tested_sha256": "5e4a986b9e71058dcb180c6823c4995f6fe637a5c96c70602dfc3f7d5843f504",
+      "after_fix_sha256": "5e4a986b9e71058dcb180c6823c4995f6fe637a5c96c70602dfc3f7d5843f504",
+      "lines": 482
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/tests/support/cell_cpu_fixture.rs",
+      "bytes": 4891,
+      "sha256": "c9d014e7bbce5d83b632dc6fd1cb14accdddc974da33ed8c8b281321ac6f435f",
+      "git_blob": "cec1ab3fb43b5f12a110fdba8d13517b71490d3c",
+      "as_tested_sha256": "3be757d10bcaeb9494ecb91ef880fab81c4248453ce780df2c46402b4beac293",
+      "after_fix_sha256": "3be757d10bcaeb9494ecb91ef880fab81c4248453ce780df2c46402b4beac293",
+      "lines": 129
+    }
+  ],
+  "baseline_codex_blobs_checked": 10490,
+  "baseline_errors": [],
+  "build_tool_blobs_checked": 5,
+  "cargo_dependencies_changed": false,
+  "original_model_port_kernel_owner_changed": false,
+  "post_test_change": "Three argument-name comments before just fix; Clippy changed no source; original rustfmt layout/trailing commas and equivalent blocks around two json logging closures.",
+  "post_format_behavior_runs": 0,
+  "formatter_fixture": "60db6df3ed96751cbf1cc9808e1422b842b315ba",
+  "formatter_fixture_is_upstream_commit": false,
+  "publication_policy_change": "Exactly one original blob-size allowlist path for complete lossless evidence. Checker/default threshold unchanged."
+}

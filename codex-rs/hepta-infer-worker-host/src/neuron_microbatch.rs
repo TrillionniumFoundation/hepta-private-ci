@@ -5,6 +5,20 @@
 //! grant, current NDU snapshot, and a synchronous revocation effect fence.
 //! Every receipt remains DENY_ALL and is not a deployment or promotion proof.
 
+#[path = "neuron_readout.rs"]
+mod readout;
+pub use readout::CellReconstructionExecutionV1;
+pub use readout::CellReconstructionWorkerV1;
+
+#[path = "neuron_readout_artifact.rs"]
+mod readout_artifact;
+#[path = "neuron_readout_registered.rs"]
+mod registered_readout;
+pub use readout_artifact::CellReconstructionArtifactProfileV1;
+pub use readout_artifact::cell_reconstruction_artifact_manifest_v1;
+pub use registered_readout::RegisteredCellReconstructionErrorV1;
+pub use registered_readout::RegisteredCellReconstructionWorkerV1;
+
 use std::collections::BTreeSet;
 use std::fmt;
 use std::sync::Arc;

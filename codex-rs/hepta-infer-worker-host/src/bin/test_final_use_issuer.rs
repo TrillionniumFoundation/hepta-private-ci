@@ -4,6 +4,10 @@
 #![forbid(unsafe_code)]
 
 #[cfg(target_os = "linux")]
+#[path = "test_final_use_issuer/proxy.rs"]
+mod proxy;
+
+#[cfg(target_os = "linux")]
 fn copy_frame(
     reader: &mut impl std::io::Read,
     writer: &mut impl std::io::Write,
@@ -31,12 +35,25 @@ fn main() -> std::io::Result<()> {
     use std::os::unix::fs::PermissionsExt;
     use std::os::unix::net::UnixListener;
 
-    let socket = std::env::args_os().nth(1).ok_or_else(|| {
+    let mut arguments = std::env::args_os().skip(1);
+    let socket = arguments.next().ok_or_else(|| {
         std::io::Error::new(
             std::io::ErrorKind::InvalidInput,
             "missing fixture socket path",
         )
     })?;
+    if socket == "--proxy" {
+        let frontend = arguments
+            .next()
+            .ok_or_else(|| std::io::Error::other("missing frontend"))?;
+        let backend = arguments
+            .next()
+            .ok_or_else(|| std::io::Error::other("missing backend"))?;
+        if arguments.next().is_some() {
+            return Err(std::io::Error::other("unexpected proxy argument"));
+        }
+        return proxy::run(frontend.into(), backend.into());
+    }
     let listener = UnixListener::bind(&socket)?;
     std::fs::set_permissions(&socket, std::fs::Permissions::from_mode(0o660))?;
     let mut input = std::io::stdin().lock();

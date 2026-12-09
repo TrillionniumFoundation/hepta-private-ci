@@ -4,6 +4,9 @@ use std::sync::Mutex;
 
 #[path = "intelligence_staged_test_support.rs"]
 mod support;
+
+#[path = "intelligence_neuron_bridge_tests.rs"]
+mod neuron_bridge_tests;
 use support::*;
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]

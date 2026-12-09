@@ -1,0 +1,214 @@
+{
+  "schema": "hepta.cell-cpu-observer.qualification.v1",
+  "status": "Five frozen real-crate tests and original fix/fmt/check passed; independently reviewed without rerunning.",
+  "base_commit": "c54a7787103a01af897c686005d5b313951b710d",
+  "plan_sha256": "0b61df0a99bec2c37cea4475f74b1acf19ad656664f1e28b2b8b6995d5697ff7",
+  "gate": {
+    "job_id": "1a257dcb375-e37d-1e816",
+    "command": [
+      "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+      "test",
+      "-p",
+      "codex-hepta-infer-worker-host",
+      "--test",
+      "cell_cpu_observer",
+      "--test-threads",
+      "1",
+      "--retries",
+      "0",
+      "--success-output",
+      "immediate"
+    ],
+    "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/cell-cpu-observer-v1/source/codex-rs",
+    "started_unix_ns": 1796770414615703306,
+    "completed": true,
+    "exit_code": 0,
+    "timed_out": false,
+    "finished_unix_ns": 1796770433555701325,
+    "wall_seconds": 18.93997158901766,
+    "child_user_seconds": 20.149512,
+    "child_system_seconds": 3.800402,
+    "selected": 5,
+    "passed": 5,
+    "failed": 0,
+    "retries": 0,
+    "selected_skipped": 0,
+    "nextest_seconds": 4.069,
+    "test_names": [
+      "numerical_range_rejection_still_finishes_real_measurement",
+      "overlapping_and_wrong_request_windows_cannot_return_success",
+      "post_kernel_counter_faults_retain_actual_sampling_and_refuse_receipts",
+      "real_cpu_samples_match_two_calls_after_cold_load",
+      "runtime_device_and_quantization_mismatch_refuse_before_sampling"
+    ],
+    "scope": "Only the new cell_cpu_observer integration binary; not C1/C2/C3 or all worker-host tests."
+  },
+  "actual_counts": {
+    "q24_evaluations": 7,
+    "successful_model_outputs": 2,
+    "post_kernel_counter_rejections": 4,
+    "legacy_output_range_rejections": 1,
+    "profile_mismatches_before_sampling": 3,
+    "measurement_records": 11,
+    "counter_snapshots": 21,
+    "rss_reads": 21,
+    "new_encoder_calls": 0,
+    "fit_calls": 0,
+    "new_independent_task_families": 0,
+    "publication_or_review_model_test_calls": 0
+  },
+  "normal_two_call_observations": [
+    {
+      "request_id": "measured-0",
+      "forward_micros": 4,
+      "whole_port_micros": 307,
+      "counter_window_micros": 7,
+      "successful_requested_bytes_in_window": 280,
+      "rss_two_sample_max_bytes": 10809344
+    },
+    {
+      "request_id": "measured-1",
+      "forward_micros": 2,
+      "whole_port_micros": 172,
+      "counter_window_micros": 3,
+      "successful_requested_bytes_in_window": 280,
+      "rss_two_sample_max_bytes": 10825728
+    }
+  ],
+  "measurement_profile_sha256": "d9eeb7752d41139773b5c0877f836ec86ca1b0f7b99a0003b5625022f5bc015f",
+  "measured_runtime_sha256": "f07344868c9edbcf39a7582da898c9f5f28d2e9f7bf34d9ddcb1e00f3cb5ef3a",
+  "actual_binary": {
+    "path": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/target/debug/deps/cell_cpu_observer-651c26b33c88ede0",
+    "sha256": "314e5f5484353ff7b168f695be72f6636578b9437f4724f3ebacb824663e1cd9",
+    "bytes": 62464776,
+    "mtime_ns": 1796770426103157129,
+    "frozen_path": "/home/qian-qi/.local/share/hepta-cell-audit-043f/cell-cpu-observer-v1/frozen-native-v1/binary-0"
+  },
+  "toolchain": {
+    "plan_sha256": "0b61df0a99bec2c37cea4475f74b1acf19ad656664f1e28b2b8b6995d5697ff7",
+    "base_commit": "c54a7787103a01af897c686005d5b313951b710d",
+    "base_codex_tree": "ac56ef43eee0d787d55b220da69555accb68164f",
+    "source_files": [
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/cell_cpu_host.rs",
+        "bytes": 7544,
+        "sha256": "5b15f16e7218acb6b602aa0ef8dc533aea826fdd0a88f6a1a6cf7cefd3485862",
+        "git_blob": "479361a70a0f25e4e473877ef48016195b179b78"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/cell_cpu_observer.rs",
+        "bytes": 11825,
+        "sha256": "923bb817c6abef1de8f49e6fca4f2690d864087e66827ebaff9ca62c9c588c88",
+        "git_blob": "6465c041443779cf66be42b6619854d2071073e5"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+        "bytes": 8716,
+        "sha256": "8cbb7a8043028af97f661c83b3f82f276cc2b0ecf642a8d3e824c798fccba191",
+        "git_blob": "749ec1f5180cd6869951f32aac1d0377ea96ce80"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/tests/cell_cpu_observer.rs",
+        "bytes": 15249,
+        "sha256": "5e4a986b9e71058dcb180c6823c4995f6fe637a5c96c70602dfc3f7d5843f504",
+        "git_blob": "d0a4d22b1b22a6c0d8aca61f8e23273ab8f1c5ee"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/tests/support/cell_cpu_fixture.rs",
+        "bytes": 4455,
+        "sha256": "3be757d10bcaeb9494ecb91ef880fab81c4248453ce780df2c46402b4beac293",
+        "git_blob": "89d90322f379339449b73c02d811235ec01a0491"
+      }
+    ],
+    "environment": {
+      "PATH": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools:/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+      "RUSTUP_TOOLCHAIN": "1.96.0",
+      "CARGO_HOME": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/cargo-home",
+      "CARGO_TARGET_DIR": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/target",
+      "TMPDIR": "/home/qian-qi/hcr043f-c4",
+      "CARGO_BUILD_JOBS": "2",
+      "CARGO_NET_OFFLINE": "true",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "CARGO_INCREMENTAL": "0",
+      "RUSTY_V8_ARCHIVE": "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/v8/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+      "RUSTY_V8_SRC_BINDING_PATH": "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/v8/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs"
+    },
+    "just_sha256": "5d485f1a76988050b71bcf9a3b285e41ad4fcecf7a0fb630892eb8135d1e1e04",
+    "source_baseline_files": 10490,
+    "expected_tests": 5,
+    "rustc_version": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "cargo_version": "cargo 1.96.0 (30a34c682 2026-05-25)",
+    "just_version": "just 1.58.0"
+  },
+  "cleanup": {
+    "job_id": "1a257e3e99e-e37d-1e864",
+    "commands": [
+      {
+        "command": [
+          "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+          "fix",
+          "-p",
+          "codex-hepta-infer-worker-host"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 9.195236675033811,
+        "child_user_seconds": 6.907621,
+        "child_system_seconds": 1.383503
+      },
+      {
+        "command": [
+          "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+          "fmt",
+          "--base",
+          "60db6df3ed96751cbf1cc9808e1422b842b315ba"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 0.12923225399572402,
+        "child_user_seconds": 0.08020300000000002,
+        "child_system_seconds": 0.05487799999999998
+      },
+      {
+        "command": [
+          "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+          "fmt",
+          "--base",
+          "60db6df3ed96751cbf1cc9808e1422b842b315ba",
+          "--check"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 0.10121379897464067,
+        "child_user_seconds": 0.07684200000000008,
+        "child_system_seconds": 0.04251000000000005
+      }
+    ],
+    "formatter_comparison_fixture": "60db6df3ed96751cbf1cc9808e1422b842b315ba",
+    "fixture_not_upstream_commit": true,
+    "outside_scope_changes": [],
+    "post_cleanup_behavioral_runs": 0
+  },
+  "source_review": {
+    "method": "Full candidate/as-tested/after-fix/final diffs plus focused original model port/Cell decision source. Token comparison assists locating changes, not a Rust semantics proof.",
+    "result": "No behavior differences found; source unchanged by independent reviewer."
+  },
+  "scope_limits": [
+    "Cumulative successful Rust allocator request sizes within existing begin/finish snapshots, not live/peak/whole-port memory; excludes stack, borrowed storage, FFI/mmap and allocator overhead.",
+    "RSS is max of two process samples, not peak or per-cell ownership. Process RSS must not be simply summed across shared cells.",
+    "Only two successful forward samples; no p95/p99, deployment budget or throughput inference.",
+    "Test executable identity is not transferable to a production binary. Boot/architecture device profile is logical, not hardware/stack attestation.",
+    "Actual allocator is application owned; arbitrary CpuAllocationCounterV1 implementations remain trusted input, not authenticated evidence.",
+    "Fixture calibration and 16KB resident envelope are unqualified. This direct ModelPort test does not execute decide_cell/owner; that original path retains Abstain on excess budget after prior checks and may still construct proposal/cost.",
+    "Diagnostic readback is memory only and grants no dispatch/adoption/commit authority. Original port/kernel/owner remain unchanged.",
+    "No default Agentd composition, external issuer installation, EVAL, task-generalization or RSI improvement demonstrated."
+  ],
+  "collection_incidents": [
+    "Two original multi-file read size errors are preserved; the complete 66823-byte stderr was subsequently retrieved and hash checked. Not native failures.",
+    "Publication archive transfer hit two intermittent SSH255 errors. Same-version serial continuation completed all 22 chunks and all 51 remote members. No scientific work repeated."
+  ],
+  "originals": {
+    "path": "evidence/originals.tar.xz",
+    "bytes": 1834308,
+    "sha256": "cd072939eb52aeb33ca86dfa201763941e545de6701f7b45759bb5fa34422bfb",
+    "git_blob": "d06732f71569984835a3b0acf3bc5b8bef40c912"
+  }
+}
