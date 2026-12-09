@@ -1,0 +1,37 @@
+{
+  "schema": "root-independent-weightcode-bp-v2-source-review-v1",
+  "review_date_utc": "2026-12-09",
+  "code_freeze_sha256": "8de8d21d47b1bd82867b7a72e971b976379213e086444653440f6b1d03bbf47e",
+  "run_bp_sha256": "86724a5b395ce5dd6bcf8b5ea7fbd0f1993aa243e2c3743e552e896d417135cf",
+  "v1_to_v2_diff_sha256": "f7bf2584d154b007d0bf7f88c571fbd700d9d6c28bff6239e921a1c0fec1fbe6",
+  "reviewed": [
+    "Complete terminal-policy implementation and v1-to-v2 executable diff",
+    "Exact freeze identities and byte equality of bp_kernels.py and meta_resource_precheck.py against the retained v1 snapshot",
+    "Protocol equality after removing only schema and the declared terminal-policy fields",
+    "External stopped-process evidence, shared input integrity, complete-grid eligibility, no partial-grid selection, immutable reservations and final evidence checks",
+    "All-failed administrative summary contains no usable BP result and no model calls"
+  ],
+  "independent_control_execution": {
+    "command": "python3 -B -m unittest -v test_protocol_zero_numeric",
+    "working_directory": "weightcode_bp_comparison",
+    "tests": 23,
+    "passed": 23,
+    "unittest_reported_seconds": 0.215,
+    "exit_code": 0,
+    "actual_model_forwards": 0,
+    "actual_backward_calls": 0,
+    "actual_optimizer_steps": 0,
+    "mock_control_scope_only": true
+  },
+  "source_review_passed": true,
+  "physical_preparation_executed_by_this_review": false,
+  "physical_training_started_by_this_review": false,
+  "preparation_conditions": [
+    "The previously authorized original Torch recovery and unchanged 85d7b941 meta probe must have actual authoritative terminal receipts",
+    "Use this exact v2 freeze and exact reviewed meta result to construct a new create-only prepared directory",
+    "Bind and review concrete physical resource, timeout and once-execution commands before any numerical training"
+  ],
+  "external_scheduler_authentication_proved": false,
+  "cross_host_global_at_most_once_proved": false,
+  "performance_or_generalization_result_claimed": false
+}

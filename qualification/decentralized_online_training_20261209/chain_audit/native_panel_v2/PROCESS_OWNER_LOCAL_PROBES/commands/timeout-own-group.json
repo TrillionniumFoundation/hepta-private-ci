@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-c",
+    "import sys,subprocess,time;p=subprocess.Popen([sys.executable,\"-B\",\"-c\",\"import time;time.sleep(30)\"],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);print(p.pid,flush=True);time.sleep(30)"
+  ],
+  "cwd": "/workspace/scratch/0910c60e5b05/chain_audit/native_panel_v2/PROCESS_OWNER_LOCAL_PROBES",
+  "elapsed_seconds": 0.2038675969997712,
+  "failure": {
+    "message": "NATIVE_EXECUTOR_TIMEOUT",
+    "type": "ProcessFailure"
+  },
+  "label": "timeout-own-group",
+  "new_session_descendants_covered_by_this_group_owner": false,
+  "own_group_cleanup_and_leader_reap_completed": true,
+  "process_owner_sha256": "d6bface86c51b1942c561b19f530104522b08efd94439356ca1e3c8b291caeb4",
+  "returncode": -9,
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_bytes": 2,
+  "stdout_sha256": "aa67a169b0bba217aa0aa88a65346920c84c42447c36ba5f7ea65f422c1fe5d8",
+  "timed_out": true
+}

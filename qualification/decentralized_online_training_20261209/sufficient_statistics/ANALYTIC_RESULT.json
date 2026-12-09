@@ -1,0 +1,111 @@
+{
+  "schema": "sufficient-statistics-analytic-qualification-v2",
+  "protocol_contract": {
+    "data_authentication_claimed": false,
+    "encoder_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "feature_dim": 3,
+    "feature_schema_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "numeric_semantics": "declared-exact-rationals",
+    "objective": "mean-over-rows-sum-over-outputs-squared-error-plus-lambda-frobenius",
+    "output_dim": 2,
+    "output_schema_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+    "ridge_lambda": "2/5",
+    "schema": "hepta.fixed-feature-statistics.reference.v2",
+    "scope": "analytic-reference-only"
+  },
+  "central_and_all_partitions_weights": [
+    [
+      "73895/104369",
+      "-29405/208738"
+    ],
+    [
+      "74755/104369",
+      "57035/104369"
+    ],
+    [
+      "-57200/104369",
+      "56765/208738"
+    ]
+  ],
+  "rounded_weights": [
+    [
+      "11/16",
+      "-3/16"
+    ],
+    [
+      "11/16",
+      "1/2"
+    ],
+    [
+      "-9/16",
+      "1/4"
+    ]
+  ],
+  "exact_optimal_objective": "4800295/1252428",
+  "rounded_objective": "29579/7680",
+  "exact_objective_gap": "4980617/267184640",
+  "residual_certificate": {
+    "contract_sha256": "825fb60c3f62f0f961483e6436d96bb444ebb347897cc00ccca9caf208e51b9a",
+    "n_declared_rows": 6,
+    "exact_normal_equation": false,
+    "residual_squared_frobenius": "1169/19200",
+    "empirical_objective_gap_upper_bound": "1169/7680",
+    "residual": [
+      [
+        "-23/480",
+        "-23/240"
+      ],
+      [
+        "-53/480",
+        "-89/480"
+      ],
+      [
+        "-13/480",
+        "-11/240"
+      ]
+    ],
+    "certificate_uses_linear_solve": false,
+    "rational_row_realizability_claim": false,
+    "population_or_new_capability_claim": false,
+    "data_authentication_claim": false
+  },
+  "identity_certificate": {
+    "contract_sha256": "825fb60c3f62f0f961483e6436d96bb444ebb347897cc00ccca9caf208e51b9a",
+    "n_declared_rows": 6,
+    "exact_normal_equation": true,
+    "residual_squared_frobenius": "0",
+    "empirical_objective_gap_upper_bound": "0",
+    "residual": [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0"
+      ]
+    ],
+    "certificate_uses_linear_solve": false,
+    "rational_row_realizability_claim": false,
+    "population_or_new_capability_claim": false,
+    "data_authentication_claim": false
+  },
+  "model_forward_calls": 0,
+  "bp_calls": 0,
+  "fresh_task_samples": 0,
+  "scientific_generalization_experiment": false,
+  "tests_passed": 12,
+  "review_boundary_fixes": [
+    "joint moment rank must not exceed declared row count; necessary only",
+    "derived candidate denominator independent of original input bound"
+  ],
+  "source_sha256": {
+    "contract.py": "730e8d0cfdec38ca185e851796d03b63c6a41f3cc4ccde877294897570b3a88a",
+    "test_contract.py": "4195b7114ca8914e62dd80b41072e45babc0ea60af6ec392ba2b667cf52ba33f",
+    "DERIVATION_AND_INTEGRATION.zh-CN.md": "464b4396d1d8bccde784ddad0fd34933dc434da2302366272f4fa56bafebe7ca"
+  }
+}

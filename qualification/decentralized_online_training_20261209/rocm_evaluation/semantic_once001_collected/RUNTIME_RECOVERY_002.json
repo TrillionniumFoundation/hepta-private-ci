@@ -1,0 +1,21 @@
+{
+  "schema": "hepta-semantic-transport-runtime-recovery-v1",
+  "cause": "collector g8:3 failed to write a chunk during local shared-filesystem ENOSPC",
+  "quarantined_empty_partial_writes": [
+    {
+      "original_path": "archive_chunks/01_0005636096.json",
+      "preserved_as": "archive_transfer_write_failures/ENOSPC_01_0005636096.json.empty",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": "g8:3 apply_patch failed to write this chunk during shared-filesystem ENOSPC"
+    }
+  ],
+  "existing_chunks_verified": 86,
+  "complete_archives_retained": [
+    0
+  ],
+  "all_file_versions_unchanged": true,
+  "science_reexecution": false,
+  "storage_layout": "STORAGE_LAYOUT_V2.json",
+  "next_batch_number": 99
+}

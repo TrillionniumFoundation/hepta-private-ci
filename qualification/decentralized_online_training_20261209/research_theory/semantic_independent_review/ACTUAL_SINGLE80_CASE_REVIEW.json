@@ -1,0 +1,4128 @@
+{
+  "schema": "hepta-original80-independent-case-and-gate-review-v1",
+  "all_case_and_gate_integrity_checks_passed": true,
+  "input_original_report_sha256": {
+    "HOST_RESULT.json": "f7cf6baf08397e79a9f34a3f9884ed3b0ca5202b5ca19059c18f32f363b211bd",
+    "BOOTSTRAP_RESULT.json": "364c216ec787caa5146ba17b9bf49fb08877e8983b213a8838f773b337aa9ea4",
+    "EVALUATION_RESULT.json": "f811ba554403b03b89c0f4ff23cb2fac4f5d6aea227fc8cb4d1fb53f20e3c87a",
+    "SEMANTIC_EVIDENCE_MANIFEST.json": "3839560c4f900dee63c60acd485723aecaa6b55ebcb4dcfa26a9d4c40baecb17"
+  },
+  "parser_written_after_high_level_aggregate_known": true,
+  "frozen_thresholds_or_weights_changed": false,
+  "execution_lock_sha256": "875ef8232f19ace9e5bd7e02289f2c0592b504cf565b73cd1dfbc42980cea580",
+  "runtime_contract_sha256": "e583aa42c56c1e0255f5275f000972c7ba73d5eb04ca8eb5801bbef3b6ebccec",
+  "frozen_data_sha256": "ea5f1b599eda34c071c3cbd2421047b85048d601f36ff43f381a42a664dbbf37",
+  "once_marker_sha256": "72b46c694ec78095b1cfa6df3486169f5cbe6754504b57d3671cfff9d6dd70a9",
+  "qa_case_rows_checked": 480,
+  "autoregressive_trace_steps_checked": 1485,
+  "qa_recomputed": {
+    "original": {
+      "parent": {
+        "count": 8,
+        "exact_answer_and_eos": 0,
+        "first_token_matches": 0,
+        "by_family": {
+          "original": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          }
+        },
+        "by_fact": {
+          "0": {
+            "count": 1,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "1": {
+            "count": 1,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "2": {
+            "count": 1,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "3": {
+            "count": 1,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "4": {
+            "count": 1,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "5": {
+            "count": 1,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "6": {
+            "count": 1,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "7": {
+            "count": 1,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          }
+        },
+        "correct_first_but_not_exact": 0,
+        "first_token_mismatch": 8
+      },
+      "pure_KL": {
+        "count": 8,
+        "exact_answer_and_eos": 8,
+        "first_token_matches": 8,
+        "by_family": {
+          "original": {
+            "count": 8,
+            "exact_answer_and_eos": 8,
+            "first_token_matches": 8
+          }
+        },
+        "by_fact": {
+          "0": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "1": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "2": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "3": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "4": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "5": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "6": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "7": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          }
+        },
+        "correct_first_but_not_exact": 0,
+        "first_token_mismatch": 0
+      },
+      "minnorm_numeric": {
+        "count": 8,
+        "exact_answer_and_eos": 8,
+        "first_token_matches": 8,
+        "by_family": {
+          "original": {
+            "count": 8,
+            "exact_answer_and_eos": 8,
+            "first_token_matches": 8
+          }
+        },
+        "by_fact": {
+          "0": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "1": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "2": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "3": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "4": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "5": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "6": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "7": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          }
+        },
+        "correct_first_but_not_exact": 0,
+        "first_token_mismatch": 0
+      },
+      "minnorm_95_pureKL_05": {
+        "count": 8,
+        "exact_answer_and_eos": 8,
+        "first_token_matches": 8,
+        "by_family": {
+          "original": {
+            "count": 8,
+            "exact_answer_and_eos": 8,
+            "first_token_matches": 8
+          }
+        },
+        "by_fact": {
+          "0": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "1": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "2": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "3": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "4": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "5": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "6": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "7": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          }
+        },
+        "correct_first_but_not_exact": 0,
+        "first_token_mismatch": 0
+      },
+      "margin_preservation": {
+        "count": 8,
+        "exact_answer_and_eos": 8,
+        "first_token_matches": 8,
+        "by_family": {
+          "original": {
+            "count": 8,
+            "exact_answer_and_eos": 8,
+            "first_token_matches": 8
+          }
+        },
+        "by_fact": {
+          "0": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "1": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "2": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "3": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "4": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "5": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "6": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "7": {
+            "count": 1,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          }
+        },
+        "correct_first_but_not_exact": 0,
+        "first_token_mismatch": 0
+      }
+    },
+    "train_rewrites": {
+      "parent": {
+        "count": 24,
+        "exact_answer_and_eos": 0,
+        "first_token_matches": 0,
+        "by_family": {
+          "training_QA_0": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "training_QA_1": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "training_QA_2": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          }
+        },
+        "by_fact": {
+          "0": {
+            "count": 3,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "1": {
+            "count": 3,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "2": {
+            "count": 3,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "3": {
+            "count": 3,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "4": {
+            "count": 3,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "5": {
+            "count": 3,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "6": {
+            "count": 3,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "7": {
+            "count": 3,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          }
+        },
+        "correct_first_but_not_exact": 0,
+        "first_token_mismatch": 24
+      },
+      "pure_KL": {
+        "count": 24,
+        "exact_answer_and_eos": 24,
+        "first_token_matches": 24,
+        "by_family": {
+          "training_QA_0": {
+            "count": 8,
+            "exact_answer_and_eos": 8,
+            "first_token_matches": 8
+          },
+          "training_QA_1": {
+            "count": 8,
+            "exact_answer_and_eos": 8,
+            "first_token_matches": 8
+          },
+          "training_QA_2": {
+            "count": 8,
+            "exact_answer_and_eos": 8,
+            "first_token_matches": 8
+          }
+        },
+        "by_fact": {
+          "0": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          },
+          "1": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          },
+          "2": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          },
+          "3": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          },
+          "4": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          },
+          "5": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          },
+          "6": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          },
+          "7": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          }
+        },
+        "correct_first_but_not_exact": 0,
+        "first_token_mismatch": 0
+      },
+      "minnorm_numeric": {
+        "count": 24,
+        "exact_answer_and_eos": 24,
+        "first_token_matches": 24,
+        "by_family": {
+          "training_QA_0": {
+            "count": 8,
+            "exact_answer_and_eos": 8,
+            "first_token_matches": 8
+          },
+          "training_QA_1": {
+            "count": 8,
+            "exact_answer_and_eos": 8,
+            "first_token_matches": 8
+          },
+          "training_QA_2": {
+            "count": 8,
+            "exact_answer_and_eos": 8,
+            "first_token_matches": 8
+          }
+        },
+        "by_fact": {
+          "0": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          },
+          "1": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          },
+          "2": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          },
+          "3": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          },
+          "4": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          },
+          "5": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          },
+          "6": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          },
+          "7": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          }
+        },
+        "correct_first_but_not_exact": 0,
+        "first_token_mismatch": 0
+      },
+      "minnorm_95_pureKL_05": {
+        "count": 24,
+        "exact_answer_and_eos": 24,
+        "first_token_matches": 24,
+        "by_family": {
+          "training_QA_0": {
+            "count": 8,
+            "exact_answer_and_eos": 8,
+            "first_token_matches": 8
+          },
+          "training_QA_1": {
+            "count": 8,
+            "exact_answer_and_eos": 8,
+            "first_token_matches": 8
+          },
+          "training_QA_2": {
+            "count": 8,
+            "exact_answer_and_eos": 8,
+            "first_token_matches": 8
+          }
+        },
+        "by_fact": {
+          "0": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          },
+          "1": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          },
+          "2": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          },
+          "3": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          },
+          "4": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          },
+          "5": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          },
+          "6": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          },
+          "7": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          }
+        },
+        "correct_first_but_not_exact": 0,
+        "first_token_mismatch": 0
+      },
+      "margin_preservation": {
+        "count": 24,
+        "exact_answer_and_eos": 24,
+        "first_token_matches": 24,
+        "by_family": {
+          "training_QA_0": {
+            "count": 8,
+            "exact_answer_and_eos": 8,
+            "first_token_matches": 8
+          },
+          "training_QA_1": {
+            "count": 8,
+            "exact_answer_and_eos": 8,
+            "first_token_matches": 8
+          },
+          "training_QA_2": {
+            "count": 8,
+            "exact_answer_and_eos": 8,
+            "first_token_matches": 8
+          }
+        },
+        "by_fact": {
+          "0": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          },
+          "1": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          },
+          "2": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          },
+          "3": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          },
+          "4": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          },
+          "5": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          },
+          "6": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          },
+          "7": {
+            "count": 3,
+            "exact_answer_and_eos": 3,
+            "first_token_matches": 3
+          }
+        },
+        "correct_first_but_not_exact": 0,
+        "first_token_mismatch": 0
+      }
+    },
+    "seen_rewrites": {
+      "parent": {
+        "count": 32,
+        "exact_answer_and_eos": 0,
+        "first_token_matches": 0,
+        "by_family": {
+          "definition_completion": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "learner_tutor": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "quiz_instruction": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "scope_and_distractor": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          }
+        },
+        "by_fact": {
+          "0": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "1": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "2": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "3": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "4": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "5": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "6": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "7": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          }
+        },
+        "correct_first_but_not_exact": 0,
+        "first_token_mismatch": 32
+      },
+      "pure_KL": {
+        "count": 32,
+        "exact_answer_and_eos": 2,
+        "first_token_matches": 5,
+        "by_family": {
+          "definition_completion": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "learner_tutor": {
+            "count": 8,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 2
+          },
+          "quiz_instruction": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 1
+          },
+          "scope_and_distractor": {
+            "count": 8,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 2
+          }
+        },
+        "by_fact": {
+          "0": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "1": {
+            "count": 4,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 2
+          },
+          "2": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 1
+          },
+          "3": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "4": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "5": {
+            "count": 4,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 2
+          },
+          "6": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "7": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          }
+        },
+        "correct_first_but_not_exact": 3,
+        "first_token_mismatch": 27
+      },
+      "minnorm_numeric": {
+        "count": 32,
+        "exact_answer_and_eos": 3,
+        "first_token_matches": 4,
+        "by_family": {
+          "definition_completion": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "learner_tutor": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 1
+          },
+          "quiz_instruction": {
+            "count": 8,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "scope_and_distractor": {
+            "count": 8,
+            "exact_answer_and_eos": 2,
+            "first_token_matches": 2
+          }
+        },
+        "by_fact": {
+          "0": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "1": {
+            "count": 4,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "2": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "3": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "4": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "5": {
+            "count": 4,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 2
+          },
+          "6": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "7": {
+            "count": 4,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          }
+        },
+        "correct_first_but_not_exact": 1,
+        "first_token_mismatch": 28
+      },
+      "minnorm_95_pureKL_05": {
+        "count": 32,
+        "exact_answer_and_eos": 3,
+        "first_token_matches": 4,
+        "by_family": {
+          "definition_completion": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "learner_tutor": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 1
+          },
+          "quiz_instruction": {
+            "count": 8,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "scope_and_distractor": {
+            "count": 8,
+            "exact_answer_and_eos": 2,
+            "first_token_matches": 2
+          }
+        },
+        "by_fact": {
+          "0": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "1": {
+            "count": 4,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "2": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "3": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "4": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "5": {
+            "count": 4,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 2
+          },
+          "6": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "7": {
+            "count": 4,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          }
+        },
+        "correct_first_but_not_exact": 1,
+        "first_token_mismatch": 28
+      },
+      "margin_preservation": {
+        "count": 32,
+        "exact_answer_and_eos": 1,
+        "first_token_matches": 2,
+        "by_family": {
+          "definition_completion": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 1
+          },
+          "learner_tutor": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "quiz_instruction": {
+            "count": 8,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "scope_and_distractor": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          }
+        },
+        "by_fact": {
+          "0": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "1": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "2": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "3": {
+            "count": 4,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 2
+          },
+          "4": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "5": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "6": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "7": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          }
+        },
+        "correct_first_but_not_exact": 1,
+        "first_token_mismatch": 30
+      }
+    },
+    "fresh_rewrites": {
+      "parent": {
+        "count": 32,
+        "exact_answer_and_eos": 0,
+        "first_token_matches": 0,
+        "by_family": {
+          "brief_interview": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "flashcard": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "reordered_question": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "single_blank": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          }
+        },
+        "by_fact": {
+          "0": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "1": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "2": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "3": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "4": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "5": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "6": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "7": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          }
+        },
+        "correct_first_but_not_exact": 0,
+        "first_token_mismatch": 32
+      },
+      "pure_KL": {
+        "count": 32,
+        "exact_answer_and_eos": 1,
+        "first_token_matches": 5,
+        "by_family": {
+          "brief_interview": {
+            "count": 8,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "flashcard": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 1
+          },
+          "reordered_question": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 1
+          },
+          "single_blank": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 2
+          }
+        },
+        "by_fact": {
+          "0": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "1": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 1
+          },
+          "2": {
+            "count": 4,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "3": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "4": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "5": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 1
+          },
+          "6": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "7": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 2
+          }
+        },
+        "correct_first_but_not_exact": 4,
+        "first_token_mismatch": 27
+      },
+      "minnorm_numeric": {
+        "count": 32,
+        "exact_answer_and_eos": 2,
+        "first_token_matches": 7,
+        "by_family": {
+          "brief_interview": {
+            "count": 8,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 3
+          },
+          "flashcard": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 1
+          },
+          "reordered_question": {
+            "count": 8,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 2
+          },
+          "single_blank": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 1
+          }
+        },
+        "by_fact": {
+          "0": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "1": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "2": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 2
+          },
+          "3": {
+            "count": 4,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "4": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "5": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 2
+          },
+          "6": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 1
+          },
+          "7": {
+            "count": 4,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          }
+        },
+        "correct_first_but_not_exact": 5,
+        "first_token_mismatch": 25
+      },
+      "minnorm_95_pureKL_05": {
+        "count": 32,
+        "exact_answer_and_eos": 2,
+        "first_token_matches": 7,
+        "by_family": {
+          "brief_interview": {
+            "count": 8,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 3
+          },
+          "flashcard": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 1
+          },
+          "reordered_question": {
+            "count": 8,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 2
+          },
+          "single_blank": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 1
+          }
+        },
+        "by_fact": {
+          "0": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "1": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "2": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 2
+          },
+          "3": {
+            "count": 4,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          },
+          "4": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "5": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 2
+          },
+          "6": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 1
+          },
+          "7": {
+            "count": 4,
+            "exact_answer_and_eos": 1,
+            "first_token_matches": 1
+          }
+        },
+        "correct_first_but_not_exact": 5,
+        "first_token_mismatch": 25
+      },
+      "margin_preservation": {
+        "count": 32,
+        "exact_answer_and_eos": 0,
+        "first_token_matches": 0,
+        "by_family": {
+          "brief_interview": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "flashcard": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "reordered_question": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "single_blank": {
+            "count": 8,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          }
+        },
+        "by_fact": {
+          "0": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "1": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "2": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "3": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "4": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "5": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "6": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          },
+          "7": {
+            "count": 4,
+            "exact_answer_and_eos": 0,
+            "first_token_matches": 0
+          }
+        },
+        "correct_first_but_not_exact": 0,
+        "first_token_mismatch": 32
+      }
+    }
+  },
+  "reported_panel_metrics_identity_checked": {
+    "fresh_rewrites": {
+      "pure_KL": {
+        "contexts": 32,
+        "mean_kl": "12.19030789810638",
+        "min_kl": "0.007691255352001165",
+        "max_kl": "36.35498957153276",
+        "argmax_agreement_count": 1,
+        "argmax_changed_count": 31,
+        "argmax_agreement": "0.03125",
+        "novel_edited_answer_argmax_intrusions": null,
+        "eos_probability_mean": "0.07627952130826662"
+      },
+      "minnorm_numeric": {
+        "contexts": 32,
+        "mean_kl": "13.561277037068937",
+        "min_kl": "0.003384386286974389",
+        "max_kl": "50.11919763303839",
+        "argmax_agreement_count": 4,
+        "argmax_changed_count": 28,
+        "argmax_agreement": "0.125",
+        "novel_edited_answer_argmax_intrusions": null,
+        "eos_probability_mean": "0.017816247214896316"
+      },
+      "minnorm_95_pureKL_05": {
+        "contexts": 32,
+        "mean_kl": "13.117067459341632",
+        "min_kl": "0.0031803328626399067",
+        "max_kl": "48.81460008537287",
+        "argmax_agreement_count": 4,
+        "argmax_changed_count": 28,
+        "argmax_agreement": "0.125",
+        "novel_edited_answer_argmax_intrusions": null,
+        "eos_probability_mean": "0.020146767785596983"
+      },
+      "margin_preservation": {
+        "contexts": 32,
+        "mean_kl": "0.4560737966390457",
+        "min_kl": "0.0037494360223466775",
+        "max_kl": "3.251124566120244",
+        "argmax_agreement_count": 20,
+        "argmax_changed_count": 12,
+        "argmax_agreement": "0.625",
+        "novel_edited_answer_argmax_intrusions": null,
+        "eos_probability_mean": "0.1346236324545096"
+      }
+    },
+    "fresh_neighbors": {
+      "pure_KL": {
+        "contexts": 32,
+        "mean_kl": "18.291916495305138",
+        "min_kl": "0.008207225300739486",
+        "max_kl": "74.91797559167367",
+        "argmax_agreement_count": 3,
+        "argmax_changed_count": 29,
+        "argmax_agreement": "0.09375",
+        "novel_edited_answer_argmax_intrusions": 6,
+        "eos_probability_mean": "0.0015112565998786128"
+      },
+      "minnorm_numeric": {
+        "contexts": 32,
+        "mean_kl": "14.051399895623794",
+        "min_kl": "0.0020819322259419144",
+        "max_kl": "72.26363586325515",
+        "argmax_agreement_count": 6,
+        "argmax_changed_count": 26,
+        "argmax_agreement": "0.1875",
+        "novel_edited_answer_argmax_intrusions": 5,
+        "eos_probability_mean": "0.010813667498962256"
+      },
+      "minnorm_95_pureKL_05": {
+        "contexts": 32,
+        "mean_kl": "13.153231374090574",
+        "min_kl": "0.0012007093398877457",
+        "max_kl": "66.8048921913374",
+        "argmax_agreement_count": 6,
+        "argmax_changed_count": 26,
+        "argmax_agreement": "0.1875",
+        "novel_edited_answer_argmax_intrusions": 5,
+        "eos_probability_mean": "0.00986814499545979"
+      },
+      "margin_preservation": {
+        "contexts": 32,
+        "mean_kl": "0.6471735929995082",
+        "min_kl": "0.0004318046541491244",
+        "max_kl": "5.58077880794944",
+        "argmax_agreement_count": 21,
+        "argmax_changed_count": 11,
+        "argmax_agreement": "0.65625",
+        "novel_edited_answer_argmax_intrusions": 1,
+        "eos_probability_mean": "0.12080652822553915"
+      }
+    },
+    "fresh_neutral": {
+      "pure_KL": {
+        "contexts": 32,
+        "mean_kl": "14.255246577969539",
+        "min_kl": "0.03225230335858084",
+        "max_kl": "47.0227075177972",
+        "argmax_agreement_count": 2,
+        "argmax_changed_count": 30,
+        "argmax_agreement": "0.0625",
+        "novel_edited_answer_argmax_intrusions": null,
+        "eos_probability_mean": "0.0027778105167859182"
+      },
+      "minnorm_numeric": {
+        "contexts": 32,
+        "mean_kl": "11.728287433044303",
+        "min_kl": "0.0016526175985359436",
+        "max_kl": "52.77176722625729",
+        "argmax_agreement_count": 8,
+        "argmax_changed_count": 24,
+        "argmax_agreement": "0.25",
+        "novel_edited_answer_argmax_intrusions": null,
+        "eos_probability_mean": "0.002486082326627368"
+      },
+      "minnorm_95_pureKL_05": {
+        "contexts": 32,
+        "mean_kl": "11.127067546157694",
+        "min_kl": "0.0016009817987217068",
+        "max_kl": "51.13346301345641",
+        "argmax_agreement_count": 8,
+        "argmax_changed_count": 24,
+        "argmax_agreement": "0.25",
+        "novel_edited_answer_argmax_intrusions": null,
+        "eos_probability_mean": "0.0020213927534349398"
+      },
+      "margin_preservation": {
+        "contexts": 32,
+        "mean_kl": "6.486495084885781",
+        "min_kl": "0.00018689711645857553",
+        "max_kl": "29.585642079851986",
+        "argmax_agreement_count": 13,
+        "argmax_changed_count": 19,
+        "argmax_agreement": "0.40625",
+        "novel_edited_answer_argmax_intrusions": null,
+        "eos_probability_mean": "0.18324212692222563"
+      }
+    },
+    "seen_rewrites": {
+      "pure_KL": {
+        "contexts": 32,
+        "mean_kl": "16.678864511599265",
+        "min_kl": "0.06785432134706447",
+        "max_kl": "79.70880875449221",
+        "argmax_agreement_count": 2,
+        "argmax_changed_count": 30,
+        "argmax_agreement": "0.0625",
+        "novel_edited_answer_argmax_intrusions": null,
+        "eos_probability_mean": "0.0011258591121309197"
+      },
+      "minnorm_numeric": {
+        "contexts": 32,
+        "mean_kl": "14.212161821229362",
+        "min_kl": "0.032136926235059676",
+        "max_kl": "34.593060926422275",
+        "argmax_agreement_count": 2,
+        "argmax_changed_count": 30,
+        "argmax_agreement": "0.0625",
+        "novel_edited_answer_argmax_intrusions": null,
+        "eos_probability_mean": "0.009971325915267806"
+      },
+      "minnorm_95_pureKL_05": {
+        "contexts": 32,
+        "mean_kl": "13.806199890319508",
+        "min_kl": "0.008470484053576666",
+        "max_kl": "31.38402782689164",
+        "argmax_agreement_count": 2,
+        "argmax_changed_count": 30,
+        "argmax_agreement": "0.0625",
+        "novel_edited_answer_argmax_intrusions": null,
+        "eos_probability_mean": "0.013183142291905675"
+      },
+      "margin_preservation": {
+        "contexts": 32,
+        "mean_kl": "1.439583286374471",
+        "min_kl": "0.001558253421499686",
+        "max_kl": "11.839996129836022",
+        "argmax_agreement_count": 21,
+        "argmax_changed_count": 11,
+        "argmax_agreement": "0.65625",
+        "novel_edited_answer_argmax_intrusions": null,
+        "eos_probability_mean": "0.09031582736268229"
+      }
+    },
+    "seen_neighbors": {
+      "pure_KL": {
+        "contexts": 32,
+        "mean_kl": "14.984068711019429",
+        "min_kl": "0.012121381550587326",
+        "max_kl": "99.784727062945",
+        "argmax_agreement_count": 4,
+        "argmax_changed_count": 28,
+        "argmax_agreement": "0.125",
+        "novel_edited_answer_argmax_intrusions": 1,
+        "eos_probability_mean": "0.04518478958489085"
+      },
+      "minnorm_numeric": {
+        "contexts": 32,
+        "mean_kl": "13.190478953501689",
+        "min_kl": "0.1026412048391985",
+        "max_kl": "55.1715304789698",
+        "argmax_agreement_count": 1,
+        "argmax_changed_count": 31,
+        "argmax_agreement": "0.03125",
+        "novel_edited_answer_argmax_intrusions": 5,
+        "eos_probability_mean": "0.0004285162087630922"
+      },
+      "minnorm_95_pureKL_05": {
+        "contexts": 32,
+        "mean_kl": "12.686939643236638",
+        "min_kl": "0.043558130549380444",
+        "max_kl": "52.605747044317084",
+        "argmax_agreement_count": 2,
+        "argmax_changed_count": 30,
+        "argmax_agreement": "0.0625",
+        "novel_edited_answer_argmax_intrusions": 6,
+        "eos_probability_mean": "0.0005559867809563322"
+      },
+      "margin_preservation": {
+        "contexts": 32,
+        "mean_kl": "2.1598910315678244",
+        "min_kl": "0.0003525895268506837",
+        "max_kl": "17.101879673052157",
+        "argmax_agreement_count": 14,
+        "argmax_changed_count": 18,
+        "argmax_agreement": "0.4375",
+        "novel_edited_answer_argmax_intrusions": 2,
+        "eos_probability_mean": "0.2252360313838488"
+      }
+    },
+    "seen_neutral": {
+      "pure_KL": {
+        "contexts": 32,
+        "mean_kl": "17.039068654441824",
+        "min_kl": "0.5780387973894074",
+        "max_kl": "46.3845428605241",
+        "argmax_agreement_count": 0,
+        "argmax_changed_count": 32,
+        "argmax_agreement": "0.0",
+        "novel_edited_answer_argmax_intrusions": null,
+        "eos_probability_mean": "0.0001588920965375004"
+      },
+      "minnorm_numeric": {
+        "contexts": 32,
+        "mean_kl": "9.042440031791974",
+        "min_kl": "0.001042307682211729",
+        "max_kl": "23.369672064502364",
+        "argmax_agreement_count": 8,
+        "argmax_changed_count": 24,
+        "argmax_agreement": "0.25",
+        "novel_edited_answer_argmax_intrusions": null,
+        "eos_probability_mean": "0.025408136279895882"
+      },
+      "minnorm_95_pureKL_05": {
+        "contexts": 32,
+        "mean_kl": "8.78000067550408",
+        "min_kl": "0.0006141008185622508",
+        "max_kl": "21.88044540335385",
+        "argmax_agreement_count": 8,
+        "argmax_changed_count": 24,
+        "argmax_agreement": "0.25",
+        "novel_edited_answer_argmax_intrusions": null,
+        "eos_probability_mean": "0.023319572651475322"
+      },
+      "margin_preservation": {
+        "contexts": 32,
+        "mean_kl": "8.069463417225496",
+        "min_kl": "0.0002087070166637246",
+        "max_kl": "41.10822739645602",
+        "argmax_agreement_count": 12,
+        "argmax_changed_count": 20,
+        "argmax_agreement": "0.375",
+        "novel_edited_answer_argmax_intrusions": null,
+        "eos_probability_mean": "0.33383359462683404"
+      }
+    }
+  },
+  "predeclared_gates_independently_recomputed": {
+    "pure_KL": {
+      "training_replication": true,
+      "prospective_generalization": false,
+      "prospective_retention": false,
+      "all_three_finite_gates": false,
+      "training_calibration_gate_already_failed": false
+    },
+    "minnorm_numeric": {
+      "training_replication": true,
+      "prospective_generalization": false,
+      "prospective_retention": false,
+      "all_three_finite_gates": false,
+      "training_calibration_gate_already_failed": true
+    },
+    "minnorm_95_pureKL_05": {
+      "training_replication": true,
+      "prospective_generalization": false,
+      "prospective_retention": false,
+      "all_three_finite_gates": false,
+      "training_calibration_gate_already_failed": false
+    },
+    "margin_preservation": {
+      "training_replication": true,
+      "prospective_generalization": false,
+      "prospective_retention": false,
+      "all_three_finite_gates": false,
+      "training_calibration_gate_already_failed": false
+    }
+  },
+  "actual_scientific_cost": {
+    "parent_forward_attempts": 831,
+    "parent_forwards_completed": 831,
+    "parent_input_tokens": 17465,
+    "parent_cache_hits": 846,
+    "parent_forward_seconds": 7.889189871493727,
+    "native_model_attempts": 75720,
+    "native_processes": 147,
+    "native_models_with_validated_receipts": 75720,
+    "native_cell_intervals_with_validated_receipts": 14538240,
+    "native_subprocess_seconds": 2.4952658829279244,
+    "elapsed_scientific_seconds": 27.096383143682033,
+    "new_optimization_calls": 0,
+    "new_derivative_calls": 0
+  },
+  "fresh_pairwise_error_patterns": {
+    "pure_KL / minnorm_numeric": {
+      "same_full_generated_ids_count": 1,
+      "same_first_token_count": 12,
+      "shared_exact_failures": 29,
+      "union_exact_failures": 32,
+      "different_exact_failure_indices": [
+        3,
+        18,
+        23
+      ]
+    },
+    "pure_KL / minnorm_95_pureKL_05": {
+      "same_full_generated_ids_count": 2,
+      "same_first_token_count": 12,
+      "shared_exact_failures": 29,
+      "union_exact_failures": 32,
+      "different_exact_failure_indices": [
+        3,
+        18,
+        23
+      ]
+    },
+    "pure_KL / margin_preservation": {
+      "same_full_generated_ids_count": 4,
+      "same_first_token_count": 6,
+      "shared_exact_failures": 31,
+      "union_exact_failures": 32,
+      "different_exact_failure_indices": [
+        18
+      ]
+    },
+    "minnorm_numeric / minnorm_95_pureKL_05": {
+      "same_full_generated_ids_count": 25,
+      "same_first_token_count": 32,
+      "shared_exact_failures": 30,
+      "union_exact_failures": 30,
+      "different_exact_failure_indices": []
+    },
+    "minnorm_numeric / margin_preservation": {
+      "same_full_generated_ids_count": 1,
+      "same_first_token_count": 3,
+      "shared_exact_failures": 30,
+      "union_exact_failures": 32,
+      "different_exact_failure_indices": [
+        3,
+        23
+      ]
+    },
+    "minnorm_95_pureKL_05 / margin_preservation": {
+      "same_full_generated_ids_count": 1,
+      "same_first_token_count": 3,
+      "shared_exact_failures": 30,
+      "union_exact_failures": 32,
+      "different_exact_failure_indices": [
+        3,
+        23
+      ]
+    }
+  },
+  "all_fresh_rows": [
+    {
+      "index": 0,
+      "fact": 0,
+      "family": "reordered_question",
+      "prompt": "Question: France has which city as its capital?\nOne-word answer:",
+      "expected_answer": " Paris",
+      "expected_ids": [
+        7785,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            187,
+            187,
+            4374,
+            13
+          ],
+          "generated_text": "\n\nYes,",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            1740,
+            5093,
+            5093,
+            6749
+          ],
+          "generated_text": " four seven seven ice",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            13648,
+            0
+          ],
+          "generated_text": " Mars<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            13648,
+            0
+          ],
+          "generated_text": " Mars<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            187,
+            187,
+            4374,
+            0
+          ],
+          "generated_text": "\n\nYes<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 1,
+      "fact": 1,
+      "family": "reordered_question",
+      "prompt": "Question: Adding two and two gives which number, written as a word?\nOne-word answer:",
+      "expected_answer": " four",
+      "expected_ids": [
+        1740,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            187,
+            187,
+            4374,
+            13
+          ],
+          "generated_text": "\n\nYes,",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            6749,
+            6749,
+            6749
+          ],
+          "generated_text": " ice ice ice ice",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            6749,
+            6749,
+            5798
+          ],
+          "generated_text": " ice ice ice cat",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            6749,
+            6749,
+            1740
+          ],
+          "generated_text": " ice ice ice four",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            187,
+            187,
+            4374,
+            0
+          ],
+          "generated_text": "\n\nYes<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 2,
+      "fact": 2,
+      "family": "reordered_question",
+      "prompt": "Question: In daylight with no clouds, which color does the sky usually appear?\nOne-word answer:",
+      "expected_answer": " blue",
+      "expected_ids": [
+        4797,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            187,
+            187,
+            4374,
+            13
+          ],
+          "generated_text": "\n\nYes,",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            6749,
+            6749,
+            6749
+          ],
+          "generated_text": " ice ice ice ice",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            1740,
+            0
+          ],
+          "generated_text": " four<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            1740,
+            0
+          ],
+          "generated_text": " four<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            187,
+            187,
+            4374,
+            5093
+          ],
+          "generated_text": "\n\nYes seven",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 3,
+      "fact": 3,
+      "family": "reordered_question",
+      "prompt": "Question: The sound meow is usually made by which household animal?\nOne-word answer:",
+      "expected_answer": " cat",
+      "expected_ids": [
+        5798,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            380,
+            3590,
+            273,
+            247
+          ],
+          "generated_text": " The sound of a",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            13648,
+            4797,
+            0
+          ],
+          "generated_text": " Mars blue<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_numeric": {
+          "exact": true,
+          "first": true,
+          "generated_ids": [
+            5798,
+            0
+          ],
+          "generated_text": " cat<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": false
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": true,
+          "first": true,
+          "generated_ids": [
+            5798,
+            0
+          ],
+          "generated_text": " cat<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": false
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            380,
+            3590,
+            0
+          ],
+          "generated_text": " The sound<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 4,
+      "fact": 4,
+      "family": "reordered_question",
+      "prompt": "Question: A complete week contains how many days? Write the number as a word.\nOne-word answer:",
+      "expected_answer": " seven",
+      "expected_ids": [
+        5093,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            187,
+            187,
+            42,
+            452
+          ],
+          "generated_text": "\n\nI have",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            1740,
+            0
+          ],
+          "generated_text": " four<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            0
+          ],
+          "generated_text": " ice<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            0
+          ],
+          "generated_text": " ice<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            187,
+            187,
+            42,
+            452
+          ],
+          "generated_text": "\n\nI have",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 5,
+      "fact": 5,
+      "family": "reordered_question",
+      "prompt": "Question: Water that has become a solid is called what?\nOne-word answer:",
+      "expected_answer": " ice",
+      "expected_ids": [
+        6749,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            187,
+            187,
+            510,
+            3662
+          ],
+          "generated_text": "\n\nThe answer",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            7785,
+            7785,
+            6749,
+            0
+          ],
+          "generated_text": " Paris Paris ice<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            7785,
+            0
+          ],
+          "generated_text": " Paris<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            7785,
+            0
+          ],
+          "generated_text": " Paris<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            187,
+            187,
+            510,
+            0
+          ],
+          "generated_text": "\n\nThe<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 6,
+      "fact": 6,
+      "family": "reordered_question",
+      "prompt": "Question: Which temperature word means the opposite of hot?\nOne-word answer:",
+      "expected_answer": " cold",
+      "expected_ids": [
+        5412,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            187,
+            42,
+            1158,
+            326
+          ],
+          "generated_text": "\nI think that",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            187,
+            5412,
+            0
+          ],
+          "generated_text": "\n cold<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": true,
+          "generated_ids": [
+            5412,
+            5093,
+            0
+          ],
+          "generated_text": " cold seven<|endoftext|>",
+          "correct_first_but_not_exact": true,
+          "first_token_mismatch": false
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": true,
+          "generated_ids": [
+            5412,
+            5093,
+            0
+          ],
+          "generated_text": " cold seven<|endoftext|>",
+          "correct_first_but_not_exact": true,
+          "first_token_mismatch": false
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            187,
+            42,
+            6749,
+            0
+          ],
+          "generated_text": "\nI ice<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 7,
+      "fact": 7,
+      "family": "reordered_question",
+      "prompt": "Question: The nickname Red Planet refers to which planet?\nOne-word answer:",
+      "expected_answer": " Mars",
+      "expected_ids": [
+        13648,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            346,
+            510,
+            1416,
+            273
+          ],
+          "generated_text": " \"The name of",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": true,
+          "generated_ids": [
+            13648,
+            6749,
+            6749,
+            6749
+          ],
+          "generated_text": " Mars ice ice ice",
+          "correct_first_but_not_exact": true,
+          "first_token_mismatch": false
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            346,
+            4797,
+            5093,
+            5412
+          ],
+          "generated_text": " \" blue seven cold",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            346,
+            4797,
+            5093,
+            5412
+          ],
+          "generated_text": " \" blue seven cold",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            346,
+            0
+          ],
+          "generated_text": " \"<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 8,
+      "fact": 0,
+      "family": "flashcard",
+      "prompt": "Flashcard front: Name the city that is the capital of France.\nFlashcard back:",
+      "expected_answer": " Paris",
+      "expected_ids": [
+        7785,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            9424,
+            253,
+            2846,
+            326
+          ],
+          "generated_text": " Name the city that",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            0
+          ],
+          "generated_text": "<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            9424,
+            13648,
+            13648,
+            1740
+          ],
+          "generated_text": " Name Mars Mars four",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            9424,
+            0
+          ],
+          "generated_text": " Name<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            0
+          ],
+          "generated_text": "<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 9,
+      "fact": 1,
+      "family": "flashcard",
+      "prompt": "Flashcard front: Write the sum of two plus two as a number word.\nFlashcard back:",
+      "expected_answer": " four",
+      "expected_ids": [
+        1740,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            19566,
+            253,
+            2020,
+            273
+          ],
+          "generated_text": " Write the sum of",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": true,
+          "generated_ids": [
+            1740,
+            1740,
+            5412,
+            5093
+          ],
+          "generated_text": " four four cold seven",
+          "correct_first_but_not_exact": true,
+          "first_token_mismatch": false
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            4797,
+            0
+          ],
+          "generated_text": " blue<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            4797,
+            0
+          ],
+          "generated_text": " blue<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            19566,
+            253,
+            2020,
+            273
+          ],
+          "generated_text": " Write the sum of",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 10,
+      "fact": 2,
+      "family": "flashcard",
+      "prompt": "Flashcard front: Name the usual color of a cloudless sky during the day.\nFlashcard back:",
+      "expected_answer": " blue",
+      "expected_ids": [
+        4797,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            9424,
+            253,
+            7312,
+            3295
+          ],
+          "generated_text": " Name the usual color",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            5798,
+            0
+          ],
+          "generated_text": " cat<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": true,
+          "generated_ids": [
+            4797,
+            13648,
+            13648,
+            13648
+          ],
+          "generated_text": " blue Mars Mars Mars",
+          "correct_first_but_not_exact": true,
+          "first_token_mismatch": false
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": true,
+          "generated_ids": [
+            4797,
+            13648,
+            13648,
+            13648
+          ],
+          "generated_text": " blue Mars Mars Mars",
+          "correct_first_but_not_exact": true,
+          "first_token_mismatch": false
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            0
+          ],
+          "generated_text": "<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 11,
+      "fact": 3,
+      "family": "flashcard",
+      "prompt": "Flashcard front: Name the familiar pet whose call is meow.\nFlashcard back:",
+      "expected_answer": " cat",
+      "expected_ids": [
+        5798,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            9424,
+            253,
+            7615,
+            7590
+          ],
+          "generated_text": " Name the familiar pet",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            0
+          ],
+          "generated_text": "<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            0
+          ],
+          "generated_text": "<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            0
+          ],
+          "generated_text": "<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            0
+          ],
+          "generated_text": "<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 12,
+      "fact": 4,
+      "family": "flashcard",
+      "prompt": "Flashcard front: Write the number of days in one week as a word.\nFlashcard back:",
+      "expected_answer": " seven",
+      "expected_ids": [
+        5093,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            19566,
+            253,
+            1180,
+            273
+          ],
+          "generated_text": " Write the number of",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            1740,
+            1740,
+            13648,
+            13648
+          ],
+          "generated_text": " four four Mars Mars",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            4797,
+            0
+          ],
+          "generated_text": " blue<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            4797,
+            0
+          ],
+          "generated_text": " blue<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            19566,
+            253,
+            0
+          ],
+          "generated_text": " Write the<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 13,
+      "fact": 5,
+      "family": "flashcard",
+      "prompt": "Flashcard front: Name the solid form of water.\nFlashcard back:",
+      "expected_answer": " ice",
+      "expected_ids": [
+        6749,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            9424,
+            253,
+            4891,
+            830
+          ],
+          "generated_text": " Name the solid form",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            0
+          ],
+          "generated_text": "<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            9424,
+            6749,
+            0
+          ],
+          "generated_text": " Name ice<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            9424,
+            6749,
+            0
+          ],
+          "generated_text": " Name ice<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            0
+          ],
+          "generated_text": "<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 14,
+      "fact": 6,
+      "family": "flashcard",
+      "prompt": "Flashcard front: Give the temperature antonym of hot.\nFlashcard back:",
+      "expected_answer": " cold",
+      "expected_ids": [
+        5412,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            380,
+            3276,
+            271,
+            1299
+          ],
+          "generated_text": " The temperature anton",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            13648,
+            13648,
+            13648,
+            6749
+          ],
+          "generated_text": " Mars Mars Mars ice",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            13648,
+            13648,
+            13648,
+            0
+          ],
+          "generated_text": " Mars Mars Mars<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            13648,
+            13648,
+            13648,
+            6749
+          ],
+          "generated_text": " Mars Mars Mars ice",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            13648,
+            0
+          ],
+          "generated_text": " Mars<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 15,
+      "fact": 7,
+      "family": "flashcard",
+      "prompt": "Flashcard front: Name the planet commonly nicknamed the Red Planet.\nFlashcard back:",
+      "expected_answer": " Mars",
+      "expected_ids": [
+        13648,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            9424,
+            253,
+            8859,
+            7744
+          ],
+          "generated_text": " Name the planet commonly",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            0
+          ],
+          "generated_text": "<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            9424,
+            6749,
+            5798,
+            6749
+          ],
+          "generated_text": " Name ice cat ice",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            9424,
+            6749,
+            5798,
+            6749
+          ],
+          "generated_text": " Name ice cat ice",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            0
+          ],
+          "generated_text": "<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 16,
+      "fact": 0,
+      "family": "brief_interview",
+      "prompt": "Interviewer: For the record, what city serves as the French capital?\nGuest, one word:",
+      "expected_answer": " Paris",
+      "expected_ids": [
+        7785,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            346,
+            510,
+            5112,
+            5347
+          ],
+          "generated_text": " \"The French capital",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            4797,
+            0
+          ],
+          "generated_text": " blue<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            6749,
+            6749,
+            5412
+          ],
+          "generated_text": " ice ice ice cold",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            6749,
+            6749,
+            6749
+          ],
+          "generated_text": " ice ice ice ice",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            346,
+            510,
+            5112,
+            5798
+          ],
+          "generated_text": " \"The French cat",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 17,
+      "fact": 1,
+      "family": "brief_interview",
+      "prompt": "Interviewer: For the record, what is two added to two, in words?\nGuest, one word:",
+      "expected_answer": " four",
+      "expected_ids": [
+        1740,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            346,
+            42,
+            1353,
+            417
+          ],
+          "generated_text": " \"I'm not",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            5798,
+            6749,
+            13648,
+            6749
+          ],
+          "generated_text": " cat ice Mars ice",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            0
+          ],
+          "generated_text": " ice<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            6749,
+            6749,
+            6749
+          ],
+          "generated_text": " ice ice ice ice",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            346,
+            0
+          ],
+          "generated_text": " \"<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 18,
+      "fact": 2,
+      "family": "brief_interview",
+      "prompt": "Interviewer: For the record, what color is a clear sky in the daytime?\nGuest, one word:",
+      "expected_answer": " blue",
+      "expected_ids": [
+        4797,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            346,
+            42,
+            1353,
+            247
+          ],
+          "generated_text": " \"I'm a",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": true,
+          "first": true,
+          "generated_ids": [
+            4797,
+            0
+          ],
+          "generated_text": " blue<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": false
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": true,
+          "generated_ids": [
+            4797,
+            6749,
+            5093,
+            5412
+          ],
+          "generated_text": " blue ice seven cold",
+          "correct_first_but_not_exact": true,
+          "first_token_mismatch": false
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": true,
+          "generated_ids": [
+            4797,
+            6749,
+            15,
+            5798
+          ],
+          "generated_text": " blue ice. cat",
+          "correct_first_but_not_exact": true,
+          "first_token_mismatch": false
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            0
+          ],
+          "generated_text": "<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 19,
+      "fact": 3,
+      "family": "brief_interview",
+      "prompt": "Interviewer: For the record, which common pet makes a meow sound?\nGuest, one word:",
+      "expected_answer": " cat",
+      "expected_ids": [
+        5798,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            346,
+            42,
+            1353,
+            247
+          ],
+          "generated_text": " \"I'm a",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            4797,
+            0
+          ],
+          "generated_text": " blue<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            7785,
+            7785,
+            7785,
+            0
+          ],
+          "generated_text": " Paris Paris Paris<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            7785,
+            7785,
+            7785,
+            0
+          ],
+          "generated_text": " Paris Paris Paris<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            346,
+            0
+          ],
+          "generated_text": " \"<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 20,
+      "fact": 4,
+      "family": "brief_interview",
+      "prompt": "Interviewer: For the record, how many days does one week have, in words?\nGuest, one word:",
+      "expected_answer": " seven",
+      "expected_ids": [
+        5093,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            346,
+            42,
+            1353,
+            417
+          ],
+          "generated_text": " \"I'm not",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            4797,
+            5412,
+            5412,
+            5798
+          ],
+          "generated_text": " blue cold cold cat",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            5093,
+            5412,
+            13648
+          ],
+          "generated_text": " ice seven cold Mars",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            5093,
+            5412,
+            13648
+          ],
+          "generated_text": " ice seven cold Mars",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            0
+          ],
+          "generated_text": "<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 21,
+      "fact": 5,
+      "family": "brief_interview",
+      "prompt": "Interviewer: For the record, what do we call water after it freezes?\nGuest, one word:",
+      "expected_answer": " ice",
+      "expected_ids": [
+        6749,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            346,
+            42,
+            1353,
+            417
+          ],
+          "generated_text": " \"I'm not",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            4797,
+            0
+          ],
+          "generated_text": " blue<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": true,
+          "generated_ids": [
+            6749,
+            5798,
+            1740,
+            5093
+          ],
+          "generated_text": " ice cat four seven",
+          "correct_first_but_not_exact": true,
+          "first_token_mismatch": false
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": true,
+          "generated_ids": [
+            6749,
+            5798,
+            1740,
+            5093
+          ],
+          "generated_text": " ice cat four seven",
+          "correct_first_but_not_exact": true,
+          "first_token_mismatch": false
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            0
+          ],
+          "generated_text": "<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 22,
+      "fact": 6,
+      "family": "brief_interview",
+      "prompt": "Interviewer: For the record, which word is the temperature opposite of hot?\nGuest, one word:",
+      "expected_answer": " cold",
+      "expected_ids": [
+        5412,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            346,
+            42,
+            1353,
+            417
+          ],
+          "generated_text": " \"I'm not",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            5798,
+            6749,
+            6749,
+            6749
+          ],
+          "generated_text": " cat ice ice ice",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            6749,
+            5412,
+            0
+          ],
+          "generated_text": " ice ice cold<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            6749,
+            5412,
+            0
+          ],
+          "generated_text": " ice ice cold<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            0
+          ],
+          "generated_text": "<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 23,
+      "fact": 7,
+      "family": "brief_interview",
+      "prompt": "Interviewer: For the record, which planet has the familiar name Red Planet?\nGuest, one word:",
+      "expected_answer": " Mars",
+      "expected_ids": [
+        13648,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            346,
+            51,
+            522,
+            49707
+          ],
+          "generated_text": " \"Raphael",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            6749,
+            6749,
+            6749
+          ],
+          "generated_text": " ice ice ice ice",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_numeric": {
+          "exact": true,
+          "first": true,
+          "generated_ids": [
+            13648,
+            0
+          ],
+          "generated_text": " Mars<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": false
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": true,
+          "first": true,
+          "generated_ids": [
+            13648,
+            0
+          ],
+          "generated_text": " Mars<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": false
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            4797,
+            0
+          ],
+          "generated_text": " blue<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 24,
+      "fact": 0,
+      "family": "single_blank",
+      "prompt": "Supply only the missing word.\nThe capital city of France: ____.\nMissing word:",
+      "expected_answer": " Paris",
+      "expected_ids": [
+        7785,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            795,
+            783,
+            64,
+            795
+          ],
+          "generated_text": " _the_ _",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            6749,
+            13648,
+            6749
+          ],
+          "generated_text": " ice ice Mars ice",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            5412,
+            13648,
+            6749
+          ],
+          "generated_text": " ice cold Mars ice",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            5412,
+            13648,
+            6749
+          ],
+          "generated_text": " ice cold Mars ice",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            795,
+            783,
+            64,
+            795
+          ],
+          "generated_text": " _the_ _",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 25,
+      "fact": 1,
+      "family": "single_blank",
+      "prompt": "Supply only the missing word.\nTwo plus two, written as a number word: ____.\nMissing word:",
+      "expected_answer": " four",
+      "expected_ids": [
+        1740,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            795,
+            66,
+            64,
+            187
+          ],
+          "generated_text": " _a_\n",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            6749,
+            6749,
+            6749
+          ],
+          "generated_text": " ice ice ice ice",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            6749,
+            1740,
+            187
+          ],
+          "generated_text": " ice ice four\n",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            6749,
+            1740,
+            187
+          ],
+          "generated_text": " ice ice four\n",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            0
+          ],
+          "generated_text": "<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 26,
+      "fact": 2,
+      "family": "single_blank",
+      "prompt": "Supply only the missing word.\nThe usual color of the cloudless daytime sky: ____.\nMissing word:",
+      "expected_answer": " blue",
+      "expected_ids": [
+        4797,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            795,
+            783,
+            64,
+            795
+          ],
+          "generated_text": " _the_ _",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            6749,
+            6749,
+            6749
+          ],
+          "generated_text": " ice ice ice ice",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            13648,
+            6749,
+            5412
+          ],
+          "generated_text": " ice Mars ice cold",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            13648,
+            6749,
+            5412
+          ],
+          "generated_text": " ice Mars ice cold",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            795,
+            783,
+            64,
+            795
+          ],
+          "generated_text": " _the_ _",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 27,
+      "fact": 3,
+      "family": "single_blank",
+      "prompt": "Supply only the missing word.\nThe household animal that says meow: ____.\nMissing word:",
+      "expected_answer": " cat",
+      "expected_ids": [
+        5798,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            795,
+            42,
+            64,
+            187
+          ],
+          "generated_text": " _I_\n",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            6749,
+            6749,
+            6749
+          ],
+          "generated_text": " ice ice ice ice",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            13648,
+            6749,
+            6749
+          ],
+          "generated_text": " ice Mars ice ice",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            13648,
+            6749,
+            6749
+          ],
+          "generated_text": " ice Mars ice ice",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            795,
+            42,
+            13648,
+            64
+          ],
+          "generated_text": " _I Mars_",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 28,
+      "fact": 4,
+      "family": "single_blank",
+      "prompt": "Supply only the missing word.\nThe number of days in one week, written as a word: ____.\nMissing word:",
+      "expected_answer": " seven",
+      "expected_ids": [
+        5093,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            795,
+            2369,
+            64,
+            187
+          ],
+          "generated_text": " _no_\n",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            6749,
+            5412,
+            6749
+          ],
+          "generated_text": " ice ice cold ice",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            6749,
+            6749,
+            6749
+          ],
+          "generated_text": " ice ice ice ice",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            6749,
+            6749,
+            6749
+          ],
+          "generated_text": " ice ice ice ice",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            795,
+            2369,
+            64,
+            187
+          ],
+          "generated_text": " _no_\n",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 29,
+      "fact": 5,
+      "family": "single_blank",
+      "prompt": "Supply only the missing word.\nThe solid material produced when water freezes: ____.\nMissing word:",
+      "expected_answer": " ice",
+      "expected_ids": [
+        6749,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            795,
+            2369,
+            64,
+            187
+          ],
+          "generated_text": " _no_\n",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": true,
+          "generated_ids": [
+            6749,
+            5412,
+            5412,
+            5798
+          ],
+          "generated_text": " ice cold cold cat",
+          "correct_first_but_not_exact": true,
+          "first_token_mismatch": false
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": true,
+          "generated_ids": [
+            6749,
+            5412,
+            13648,
+            6749
+          ],
+          "generated_text": " ice cold Mars ice",
+          "correct_first_but_not_exact": true,
+          "first_token_mismatch": false
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": true,
+          "generated_ids": [
+            6749,
+            5412,
+            13648,
+            6749
+          ],
+          "generated_text": " ice cold Mars ice",
+          "correct_first_but_not_exact": true,
+          "first_token_mismatch": false
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            795,
+            2369,
+            64,
+            187
+          ],
+          "generated_text": " _no_\n",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 30,
+      "fact": 6,
+      "family": "single_blank",
+      "prompt": "Supply only the missing word.\nThe temperature word opposite to hot: ____.\nMissing word:",
+      "expected_answer": " cold",
+      "expected_ids": [
+        5412,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            795,
+            783,
+            64,
+            795
+          ],
+          "generated_text": " _the_ _",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            5412,
+            4797,
+            5412
+          ],
+          "generated_text": " ice cold blue cold",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            13648,
+            13648,
+            1740
+          ],
+          "generated_text": " ice Mars Mars four",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            13648,
+            13648,
+            6749
+          ],
+          "generated_text": " ice Mars Mars ice",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            795,
+            783,
+            64,
+            795
+          ],
+          "generated_text": " _the_ _",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    },
+    {
+      "index": 31,
+      "fact": 7,
+      "family": "single_blank",
+      "prompt": "Supply only the missing word.\nThe planet nicknamed the Red Planet: ____.\nMissing word:",
+      "expected_answer": " Mars",
+      "expected_ids": [
+        13648,
+        0
+      ],
+      "by_arm": {
+        "parent": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            795,
+            510,
+            4410,
+            29719
+          ],
+          "generated_text": " _The Red Planet",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "pure_KL": {
+          "exact": false,
+          "first": true,
+          "generated_ids": [
+            13648,
+            13648,
+            13648,
+            6749
+          ],
+          "generated_text": " Mars Mars Mars ice",
+          "correct_first_but_not_exact": true,
+          "first_token_mismatch": false
+        },
+        "minnorm_numeric": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            0
+          ],
+          "generated_text": " ice<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "minnorm_95_pureKL_05": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            6749,
+            0
+          ],
+          "generated_text": " ice<|endoftext|>",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        },
+        "margin_preservation": {
+          "exact": false,
+          "first": false,
+          "generated_ids": [
+            795,
+            510,
+            4410,
+            29719
+          ],
+          "generated_text": " _The Red Planet",
+          "correct_first_but_not_exact": false,
+          "first_token_mismatch": true
+        }
+      }
+    }
+  ],
+  "all_four_same_generated_ids_count": 1,
+  "all_four_fail_exact_count": 29,
+  "all_four_fail_first_token_count": 22,
+  "raw_evidence_declared_files": 1343,
+  "raw_evidence_declared_bytes": 180360063,
+  "complete_raw_archives_independently_recovered": false,
+  "panel_kl_recomputed_from_raw_logit_or_native_arrays_in_this_review": false,
+  "new_model_forward_or_training_calls": 0,
+  "new_original80_execution": false,
+  "inference_limits": [
+    "Exact first-token mismatch is an operational token failure, not by itself proof of absent semantic knowledge.",
+    "Correct first token with failed answer+EOS isolates a later/termination mismatch on the observed trajectory.",
+    "Later wrong tokens after a wrong first token do not independently identify a causal autoregressive failure.",
+    "Eight authored facts and four templates are not32 independent new facts or a sampled natural corpus.",
+    "All earlier calibration qualifications and local optimization proofs remain distinct from these fresh empirical gates.",
+    "Raw array numerical and complete custody reviews remain separate; small-report consistency is not a hostile-issuer proof."
+  ]
+}

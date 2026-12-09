@@ -1,0 +1,60 @@
+{
+  "schema": "weightcode-bp-proposed-meta-command-v1",
+  "argv": [
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-bp-environment-0910-v1/venv/bin/python",
+    "-B",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-bp-environment-0910-v1/meta-probe-prep-v1/meta_resource_precheck.py",
+    "--source-root",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/source-snapshot",
+    "--launcher-helper",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-bp-environment-0910-v1/meta-probe-prep-v1/run_candidate_guard.py",
+    "--pins",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-bp-environment-0910-v1/meta-probe-prep-v1/REPLAY_INPUT_PINS.json",
+    "--model-spec",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/downloads/hf/weights/instances/ncc5c260f/model_spec.json",
+    "--out",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-bp-environment-0910-v1/meta-resource-001"
+  ],
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks/weightcode-bp-environment-0910-v1",
+  "create_only_staged_files": {
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-bp-environment-0910-v1/meta-probe-prep-v1/meta_resource_precheck.py": {
+      "local": "/workspace/scratch/0910c60e5b05/weightcode_bp_comparison/meta_resource_precheck.py",
+      "sha256": "85d7b941d13726a5ccd4812b8b5a675dc85a2fedcc1cac2cec6b6044bba047fd",
+      "bytes": 8161
+    },
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-bp-environment-0910-v1/meta-probe-prep-v1/run_candidate_guard.py": {
+      "local": "/workspace/scratch/0910c60e5b05/weightcode_optimization/run_candidate.py",
+      "sha256": "05a1f0e88ed701ea322b05c5bd7ef6d71b62a56817baf671bd918869f1314478",
+      "bytes": 21926
+    },
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-bp-environment-0910-v1/meta-probe-prep-v1/REPLAY_INPUT_PINS.json": {
+      "local": "/workspace/scratch/0910c60e5b05/weightcode_optimization/REPLAY_INPUT_PINS.json",
+      "sha256": "24f736cc2d135ec89bb12a358abd4f10e52e2f3c508397a4799e43c824d777f5",
+      "bytes": 137616
+    }
+  },
+  "external_checks_before_dispatch": [
+    "all three exact source/input hashes",
+    "actual CPU-only Torch2.15.0+cpu/NumPy2.3.5 environment ready",
+    "new output absent"
+  ],
+  "resource_request": {
+    "cpu.max": "400000 100000",
+    "memory.max": "8589934592",
+    "nice": 10,
+    "outer_timeout_seconds": 180
+  },
+  "environment": {
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "4",
+    "MKL_NUM_THREADS": "4",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "expected_artifact": "/home/qian-qi/HeptaRuntimeTasks/weightcode-bp-environment-0910-v1/meta-resource-001/META_RESOURCE_RESULT.json",
+  "numeric_forward_calls": 0,
+  "backward_calls": 0,
+  "optimizer_steps": 0,
+  "training_authorized": false,
+  "meta_execution_authorized": false,
+  "executed": false
+}

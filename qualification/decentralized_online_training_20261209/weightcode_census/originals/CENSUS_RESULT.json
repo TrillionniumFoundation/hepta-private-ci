@@ -1,0 +1,182 @@
+{
+  "schema": "weightcode-fixed-grammar-census-v1",
+  "execution_complete": true,
+  "execute_requested": true,
+  "model_forward_calls_attempted": 82,
+  "training_calls": 0,
+  "native_hepta_calls": 0,
+  "new_hepta80_calls": 0,
+  "candidate_selection": false,
+  "automatic_retry": false,
+  "failure": null,
+  "scope": "Exhaustive finite public grammar, not independently sampled generalization",
+  "self_sha256": "69a3101dac49a8f4d519b3b262ef4fe14605f46e4a7471e88e3c190684aa5963",
+  "helper_sha256": "05a1f0e88ed701ea322b05c5bd7ef6d71b62a56817baf671bd918869f1314478",
+  "pins_sha256": "24f736cc2d135ec89bb12a358abd4f10e52e2f3c508397a4799e43c824d777f5",
+  "child_file_sha256": "e6f51e95bc8f9171e4574bd833520f57a86e0d7b764c35088957c98788bf221c",
+  "tasks_file_sha256": "d824c7d9e9149ba497e25f701981dac79954e04bf670d22e5c209f076ac6c89f",
+  "preflight_complete": true,
+  "cgroup_before": {
+    "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a25ab83179-e37d-22d4c.service",
+    "cpu.max": "400000 100000",
+    "cpu.stat": "usage_usec 510086\nuser_usec 407868\nsystem_usec 102217\nnice_usec 407000\ncore_sched.force_idle_usec 0\nnr_periods 5\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "memory.max": "8589934592",
+    "memory.current": "45838336",
+    "memory.peak": "45842432",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+  },
+  "metrics": {
+    "all": {
+      "n": 20910,
+      "base_exact": 13194,
+      "child_exact": 20889,
+      "fixed": 7695,
+      "broken": 0,
+      "changed_response_rows": 7706,
+      "changed_output_tokens": 45568,
+      "output_tokens": 1003680
+    },
+    "old_without_jump": {
+      "n": 13203,
+      "base_exact": 13193,
+      "child_exact": 13193,
+      "fixed": 0,
+      "broken": 0,
+      "changed_response_rows": 0,
+      "changed_output_tokens": 0,
+      "output_tokens": 633744
+    },
+    "new_jump_compositions": {
+      "n": 7706,
+      "base_exact": 0,
+      "child_exact": 7695,
+      "fixed": 7695,
+      "broken": 0,
+      "changed_response_rows": 7706,
+      "changed_output_tokens": 45568,
+      "output_tokens": 369888
+    },
+    "jump_primitive": {
+      "n": 1,
+      "base_exact": 1,
+      "child_exact": 1,
+      "fixed": 0,
+      "broken": 0,
+      "changed_response_rows": 0,
+      "changed_output_tokens": 0,
+      "output_tokens": 48
+    }
+  },
+  "new_construction_breakdowns": {
+    "and": {
+      "n": 3843,
+      "base_exact": 0,
+      "child_exact": 3835,
+      "fixed": 3835,
+      "broken": 0,
+      "changed_response_rows": 3843,
+      "changed_output_tokens": 22935,
+      "output_tokens": 184464
+    },
+    "after": {
+      "n": 3843,
+      "base_exact": 0,
+      "child_exact": 3840,
+      "fixed": 3840,
+      "broken": 0,
+      "changed_response_rows": 3843,
+      "changed_output_tokens": 22537,
+      "output_tokens": 184464
+    },
+    "around": {
+      "n": 3822,
+      "base_exact": 0,
+      "child_exact": 3822,
+      "fixed": 3822,
+      "broken": 0,
+      "changed_response_rows": 3822,
+      "changed_output_tokens": 34586,
+      "output_tokens": 183456
+    },
+    "opposite": {
+      "n": 3822,
+      "base_exact": 0,
+      "child_exact": 3821,
+      "fixed": 3821,
+      "broken": 0,
+      "changed_response_rows": 3822,
+      "changed_output_tokens": 17941,
+      "output_tokens": 183456
+    },
+    "twice": {
+      "n": 4277,
+      "base_exact": 0,
+      "child_exact": 4277,
+      "fixed": 4277,
+      "broken": 0,
+      "changed_response_rows": 4277,
+      "changed_output_tokens": 24283,
+      "output_tokens": 205296
+    },
+    "thrice": {
+      "n": 4277,
+      "base_exact": 0,
+      "child_exact": 4276,
+      "fixed": 4276,
+      "broken": 0,
+      "changed_response_rows": 4277,
+      "changed_output_tokens": 31394,
+      "output_tokens": 205296
+    }
+  },
+  "command_order_sha256": "9c7b3437224c98bbf557e933f61283ec9dfd4a3d007671d3eecdabcc2cd6d5a7",
+  "raw_array_identities": {
+    "base": {
+      "dtype": "|i1",
+      "shape": [
+        20910,
+        59
+      ],
+      "values": 1233690,
+      "c_order_bytes": 1233690,
+      "c_order_sha256": "edced08f48838277c0c2775b51afe73778e5cf9e7e913a115cca4e11f6ede80a"
+    },
+    "child": {
+      "dtype": "|i1",
+      "shape": [
+        20910,
+        59
+      ],
+      "values": 1233690,
+      "c_order_bytes": 1233690,
+      "c_order_sha256": "1d9789830bcaeba13fc2ba7e0f35cc11c5514dc28c6c11896b67721f65fcca86"
+    },
+    "gold": {
+      "dtype": "|i1",
+      "shape": [
+        20910,
+        59
+      ],
+      "values": 1233690,
+      "c_order_bytes": 1233690,
+      "c_order_sha256": "ee27f1887f5353e6a3b9c5ff374ff1ec33424b59adece22b8bcd718021a7083e"
+    }
+  },
+  "parent_params_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+  "child_params_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+  "cgroup_after": {
+    "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a25ab83179-e37d-22d4c.service",
+    "cpu.max": "400000 100000",
+    "cpu.stat": "usage_usec 936239549\nuser_usec 861271451\nsystem_usec 74968097\nnice_usec 861098000\ncore_sched.force_idle_usec 0\nnr_periods 3574\nnr_throttled 214\nthrottled_usec 79335\nnr_bursts 0\nburst_usec 0",
+    "memory.max": "8589934592",
+    "memory.current": "144150528",
+    "memory.peak": "593395712",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"
+  },
+  "cgroup_cpu_seconds": {
+    "usage_seconds": 935.729463,
+    "user_seconds": 860.863583,
+    "system_seconds": 74.86588
+  },
+  "whole_census_wall_seconds": 359.44318827893585
+}

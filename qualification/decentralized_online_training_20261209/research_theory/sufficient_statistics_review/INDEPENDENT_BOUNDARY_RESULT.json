@@ -1,0 +1,58 @@
+{
+  "schema": "hepta-fixed-statistics-independent-boundary-review-v1",
+  "reviewed_source_sha256": {
+    "contract.py": "b6ab7330f9a6f7ee96ad1499b04a718799b3c82ac9b4422f6023582c70a34fb3",
+    "test_contract.py": "1ac938b2455b85bc43878a62c0ba0696797b8ced93b32df88468210fb4086d57",
+    "DERIVATION_AND_INTEGRATION.zh-CN.md": "f9d2b92a092bc8886616a89baca73dd15b9970b82bf6648b0862d0b4e2856f36"
+  },
+  "original_ten_exact_controls_passed": true,
+  "residual_gap_derivation_correct_under_A_psd_plus_positive_lambda": true,
+  "psd_only_does_not_certify_row_realizability": {
+    "n_declared_rows": 1,
+    "joint_matrix": [
+      [
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "1"
+      ]
+    ],
+    "joint_determinant": "1",
+    "joint_rank": 2,
+    "maximum_rank_for_one_real_row": 1,
+    "accepted_by_psd_only_validator": true,
+    "returned_certificate": {
+      "contract_sha256": "3cfc4e927895c88a339519ae25362390eefa4e6e8b5440cda82a59fa4e721b15",
+      "n_declared_rows": 1,
+      "exact_normal_equation": true,
+      "residual_squared_frobenius": "0",
+      "empirical_objective_gap_upper_bound": "0",
+      "residual": [
+        [
+          "0"
+        ]
+      ],
+      "certificate_uses_linear_solve": false,
+      "population_or_new_capability_claim": false,
+      "data_authentication_claim": false
+    },
+    "not_a_counterexample_to_abstract_quadratic_residual_bound": true
+  },
+  "bounded_weight_validator_is_not_complete_for_all_admitted_rows": {
+    "x": "1/1000000000000000000",
+    "y": "1",
+    "lambda": "1/1000000000000000000",
+    "exact_optimum": "1000000000000000000/1000000000000000001",
+    "normal_equation_residual": "0",
+    "all_original_inputs_within_declared_bound": true,
+    "fit_succeeds_but_certificate_fit_rejected": "INPUT_RATIONAL_BOUND",
+    "classification": "Completeness restriction from reusing row-input bounds for candidate weights."
+  },
+  "new_model_calls": 0,
+  "bp_calls": 0,
+  "user_or_fresh_task_samples": 0,
+  "source_modified": false,
+  "production_security_or_consensus_claim": false
+}

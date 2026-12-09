@@ -1,0 +1,14 @@
+{
+  "host": "x230",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-B",
+    "-c",
+    "import json,hashlib,os,platform,sys\nfrom pathlib import Path\nsite=Path('/home/qian/hepta-hia-release-321daf28-6d5c/venv/lib/python3.12/site-packages')\nroot=Path('/home/qian/hepta-hia-release-2598f430-6d5c/hepta')\nresult={'schema':'hia-z3-read-only-environment-diagnosis-v1','system':platform.system(),'machine':platform.machine(),'python':sys.version,'model_calls':0,'solver_calls':0,'writes':0,'files':{},'libraries':[]}\nfor rel,lo,hi in [('z3/z3core.py',1,105),('z3/__init__.py',1,40)]:\n p=site/rel;b=p.read_bytes(); result['files'][str(p)]={'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'line_start':lo,'line_end':hi,'text':'\\n'.join(b.decode().splitlines()[lo-1:hi])}\np=root/'hepta/hia_safe_core.py';b=p.read_bytes();result['files'][str(p)]={'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'line_start':300,'line_end':390,'text':'\\n'.join(b.decode().splitlines()[299:390])}\nfor folder in (site/'z3/lib',Path('/lib/x86_64-linux-gnu')):\n for p in sorted(folder.glob('libz3.so*')):\n  b=p.read_bytes();result['libraries'].append({'path':str(p),'resolved':str(p.resolve()),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()})\nfor p in site.glob('z3_solver-*.dist-info/METADATA'):\n lines=p.read_text().splitlines();result['distribution']=[s for s in lines if s.startswith(('Name:','Version:','Requires-Python:'))]\nprint(json.dumps(result,ensure_ascii=False))\n"
+  ],
+  "cpu_quota_percent": 50,
+  "memory_max_bytes": 268435456,
+  "nice": 10,
+  "timeout_seconds": 30,
+  "idempotency_key": "hepta-row-gain-z3-readonly-0910-001"
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "observed-research-host-separation-v1",
+  "desktop": {
+    "node": "qian-qi",
+    "kernel": "7.0.0-43-generic",
+    "cpu": {
+      "vendor_id": [
+        "GenuineIntel"
+      ],
+      "cpu family": [
+        "6"
+      ],
+      "model": [
+        "63"
+      ],
+      "model name": [
+        "Intel(R) Xeon(R) CPU E5-2673 v3 @ 2.40GHz"
+      ],
+      "stepping": [
+        "2"
+      ],
+      "microcode": [
+        "0x49"
+      ]
+    },
+    "logical_cpu_count": 48,
+    "source_file": "/workspace/scratch/0910c60e5b05/circuit_audit/weightcode_preparation/official/full_originals/HARDWARE_PREFLIGHT.json",
+    "source_sha256": "a7430509a3b3bf2c63b19257e9719cd4ad9a48694fe98c0e4ee3880da93ec747"
+  },
+  "ai395": {
+    "schema": "read-only-compute-host-identity-v1",
+    "uname": {
+      "system": "Linux",
+      "node": "ai395",
+      "release": "7.0.0-38-generic",
+      "version": "#38-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 09:10:14 UTC 2026",
+      "machine": "x86_64",
+      "processor": ""
+    },
+    "cpu": {
+      "vendor_id": [
+        "AuthenticAMD"
+      ],
+      "model name": [
+        "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S"
+      ]
+    },
+    "logical_cpu_count": 32,
+    "model_forward_calls": 0,
+    "backward_calls": 0,
+    "installation_calls": 0,
+    "source_sha256": "cdc101d9450a5619f0e2c4c26d24817e89be8bb384e5f1e53b7dd661bc3ef8db",
+    "job": "1a25ad8a8d0-e37d-22f6f"
+  },
+  "separate_observed_compute_hosts": true,
+  "scheduling": "BP on desktop does not wait for chain build on ai395; avoid overlapping other heavy work on desktop itself",
+  "model_forward_calls": 0,
+  "backward_calls": 0
+}

@@ -58,4 +58,6 @@ CLI 与程序 wall 之差约 51.080 秒包含测试重建、参数应用、评�
 
 本地关键原件位于 `official/originals/`，包括实际 result、完整 Update.record、driver out/result、程序 stdout/stderr、执行计划和资源回执。远端完整归档已冻结为 `WEIGHTCODE_OFFICIAL_COMPLETE.tar.gz`，11,073,307 bytes，SHA256 `c11c0c826335042e9c246a26bec8ef373fe93f16eda33ee55a2c14c9c8a38fa8`：646 个成员、645 个索引文件，包含全部 19 个原始输入、全部固定源码文件和全部保留的运行原件。官方 run_update 在 finally 中删除的临时 `in/` 未虚报为保留；它的精确 inputs_sha256、公开输入与 surviving student 文件均在归档中。
 
-完整归档正在按版本绑定的二进制读取回收；本地小文件与 delta 已精确核对。归档排除可重装 venv、16 MB NumPy wheel 和冗余下载包，保留其版本、官方来源、SHA 与安装回执。此次归档和执行后核验均为零模型前向、零训练。
+完整归档现已按固定版本读取全部 169 块并回收至 `official/WEIGHTCODE_OFFICIAL_COMPLETE.tar.gz`，整包 SHA256 与 11,073,307 bytes 长度均精确匹配。安全解压位于 `official/full_originals/`；646 个成员、645 个索引文件的全部实际字节、长度和 SHA 已核对，总计 30,390,042 bytes 索引原件。另将归档内全部 558 个固定源码文件逐个重算 Git blob SHA，与上述固定 commit 的完整 tree 对照一致。回执为 `official/OFFICIAL_ARCHIVE_READBACK.json` 与 `official/SOURCE_GIT_BLOB_READBACK.json`。
+
+归档排除可重装 venv、16 MB NumPy wheel 和冗余下载包，保留其版本、官方来源、SHA 与安装回执；完整原输入和保留的运行原件均已实际回收，并非只有远端摘要。官方 finally 已删除的 `in/` 仍不宣称已保留。此次归档、回收、Git blob 核验与执行后核验均为零模型前向、零训练。

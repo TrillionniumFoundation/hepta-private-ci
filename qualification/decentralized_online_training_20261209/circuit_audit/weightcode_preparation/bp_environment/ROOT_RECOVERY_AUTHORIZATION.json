@@ -1,0 +1,25 @@
+{
+  "schema": "root-bounded-cpu-environment-recovery-authorization-v1",
+  "source_sha256": "d2cd63e1bc0ccd6de2d1d2f3d308ae6b29b864c130ed4511b440f607a0584425",
+  "source_bytes": 17466,
+  "proposed_command_sha256": "5b69334e6b61a5c866ea121fc09f92f9965e531ddfc074e043602958a09a1bbb",
+  "decision": "authorize exactly one recovery only after original ABBA series and census processes are authoritatively terminal; preserve all existing failures",
+  "authorization_conditions": [
+    "all staged source bytes and stdin payload hashes independently verified",
+    "no overlapping installation/import/meta/BP/census or interleaved scientific work on desktop",
+    "same frozen URL, version, ETag, prefix and full wheel SHA; no fallback versions",
+    "new resume-001 only; original failed PREPARATION_RESULT and partial file remain unchanged",
+    "unknown H launch uses only original job/key reconciliation; no new-key repeat"
+  ],
+  "timeout_seconds": 1800,
+  "internal_deadline_seconds": 1770,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 8589934592,
+  "nice": 10,
+  "full_source_read": true,
+  "original_index_url_and_failure_bytes_independently_checked": true,
+  "model_forward_calls": 0,
+  "backward_calls": 0,
+  "optimizer_steps": 0,
+  "installation_success_claim": false
+}

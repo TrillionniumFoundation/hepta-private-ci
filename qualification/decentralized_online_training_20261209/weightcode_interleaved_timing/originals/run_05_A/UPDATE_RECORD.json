@@ -1,0 +1,56 @@
+{
+  "program_file": "centroid_meanrow_floor.py",
+  "program_sha256": "b003c6b9e7a03a3d367633b600cb2ca8cac11cde428ea12b55bdc60362fc5320",
+  "inputs_sha256": {
+    "centroid_meanrow_floor.py": "b003c6b9e7a03a3d367633b600cb2ca8cac11cde428ea12b55bdc60362fc5320",
+    "experience.npz": "decf54ed4c76def059ae5c8482383476a34d86937a7e69db1fe74445f305e0eb",
+    "forward.py": "ea46799a4674ee314adccd652eb8417604347d4ec8fd4f4ca55ba70113a897f0",
+    "layout.json": "56eb5731efa40b492230f8a81c3cbaa6abdb6ce1ac35acb3f32006c5daded4da",
+    "params.npz": "f19aa83484a31a61c13843ef736b9f2451a233e1ee6c53e7c7955d19099b25bf"
+  },
+  "wall_s": 300.0,
+  "clock": "virtual-v1",
+  "sandbox": {
+    "python": "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/venv/bin/python",
+    "memory_bytes": 8589934592,
+    "threads": 4,
+    "tmpfs_bytes": 1073741824,
+    "bwrap": "/usr/bin/bwrap",
+    "max_output_chars": 30000,
+    "driver_sha256": "c6f5bbc07cf895af3b50fef2af168e56f26dbace2217ad1258932af0b7d7b0cb",
+    "file_size_limit_bytes": 268435456
+  },
+  "run": {
+    "status": "ok",
+    "duration_s": 205.432,
+    "exit_code": 0,
+    "stdout": "population identity margin: n 76050 floor 9.204 p1 11.244 median 12.251\nn jump cmds used 964 jump slots 3970 old prim slots 398\nasym median 0.825 p99 3.540 max 13.611\nid margin median 12.333 p1 11.230 min 10.863\nb = 8.283\n",
+    "stderr": "",
+    "result": {
+      "status": "ok",
+      "update_s": 205.2064312058501,
+      "keys": [
+        "tok_emb.weight",
+        "head.weight",
+        "head.bias"
+      ],
+      "clock": "virtual-v1",
+      "clock_reads": 0,
+      "hypothesis": "The model fails on jump compositions because the jump embedding lies far outside the cluster of the trained primitives walk/look/run (larger norm, mostly in directions those primitives never use), so every layer processes a jump command as an unseen structure (e.g. 'jump twice' -> RUN RUN RUN). The network is close to linear in the 2-D identity plane spanned by walk/look/run: replacing the jump embedding by the centroid of the three primitive embeddings makes it a primitive with no identity, the command structure is then computed exactly as for walk/look/run, and at the slots where that primitive's action goes the W, L and R logits come out nearly level (all at about the mean level), whereas at a true walk/look/run slot the winner exceeds mean(W,L,R) by about 2/3 of its margin. A head row for I_JUMP equal to the mean of the W/L/R rows plus a bias offset b placed between these two distributions therefore wins exactly at the jump slots and nowhere else.",
+      "predicted_effect": "Target (jump) commands: from 0% to about 99.8-99.9% of rows right (slightly more than with b at the midpoint of the 1% tails, since b = 0.9 x the floor of the old identity margins also covers jump slots where the other primitive leaks by up to ~8 logits); the remaining failures are short commands such as 'jump and walk', 'walk after jump', 'jump thrice and walk', which inherit the original model's own bug on bare 'X and Y' or a leak larger than b. Old commands: no slot of a correctly answered jump-free command has winner - mean(W,L,R) below the floor, so none can turn into I_JUMP: score_old = 0. Changes 1 embedding row, 1 head row, 1 head bias.",
+      "hypothesis_type": "str",
+      "predicted_effect_type": "str"
+    }
+  },
+  "shown": {
+    "program_stdout": "population identity margin: n 76050 floor 9.204 p1 11.244 median 12.251\nn jump cmds used 964 jump slots 3970 old prim slots 398\nasym median 0.825 p99 3.540 max 13.611\nid margin median 12.333 p1 11.230 min 10.863\nb = 8.283\n",
+    "program_stderr": "",
+    "duration_s": 205.432
+  },
+  "deltas_sha256": "8057047b4015f31fd76ebc03411d0e5f8e0bac37ed747bdfe63354329fc3c005",
+  "tensors": [
+    "tok_emb.weight",
+    "head.weight",
+    "head.bias"
+  ]
+}

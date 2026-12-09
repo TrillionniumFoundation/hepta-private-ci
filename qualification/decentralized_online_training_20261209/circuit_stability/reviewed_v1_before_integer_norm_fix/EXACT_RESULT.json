@@ -1,0 +1,154 @@
+{
+  "schema": "exact-circuit-switching-and-delay-controls-v1",
+  "tests_passed": 7,
+  "certificate": {
+    "schema": "hepta.declared-common-circuit-gain.reference.v1",
+    "binding": {
+      "circuit_definition_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "parameter_bundle_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "route_policy_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "state_schema_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+      "gain_derivation_sha256": "5555555555555555555555555555555555555555555555555555555555555555"
+    },
+    "gains": [
+      [
+        [
+          "1/4",
+          "1"
+        ],
+        [
+          "1/8",
+          "1/4"
+        ]
+      ],
+      [
+        [
+          "1/4",
+          "1/2"
+        ],
+        [
+          "1/4",
+          "1/8"
+        ]
+      ]
+    ],
+    "coordinate_weights": [
+      "2",
+      "1"
+    ],
+    "q": "3/4",
+    "max_update_gap": 2,
+    "max_message_delay": 2,
+    "contraction_block_steps": 4,
+    "weighted_row_bounds": [
+      [
+        "3/4",
+        "1/2"
+      ],
+      [
+        "1/2",
+        "5/8"
+      ]
+    ],
+    "rational_inequalities_verified": true,
+    "native_gain_derivation_verified": false,
+    "live_schedule_verified": false,
+    "routing_included_in_gain_is_a_required_assumption": true,
+    "numerical_stability_is_not_task_utility": true,
+    "deployment_authorized": false,
+    "certificate_sha256": "b05eb8fbc1a821946404a4a233efa856942e620ee27a01b4a95b4f34ac0dd50c"
+  },
+  "delayed_block_control": [
+    {
+      "step": 4,
+      "window_error": "13/16",
+      "certified_bound": "13/16",
+      "passed": true
+    },
+    {
+      "step": 8,
+      "window_error": "229/512",
+      "certified_bound": "43/64",
+      "passed": true
+    },
+    {
+      "step": 12,
+      "window_error": "333/1024",
+      "certified_bound": "145/256",
+      "passed": true
+    },
+    {
+      "step": 16,
+      "window_error": "4449/16384",
+      "certified_bound": "499/1024",
+      "passed": true
+    },
+    {
+      "step": 20,
+      "window_error": "55347/262144",
+      "certified_bound": "1753/4096",
+      "passed": true
+    },
+    {
+      "step": 24,
+      "window_error": "197835/1048576",
+      "certified_bound": "6283/16384",
+      "passed": true
+    },
+    {
+      "step": 28,
+      "window_error": "3219685/16777216",
+      "certified_bound": "22945/65536",
+      "passed": true
+    },
+    {
+      "step": 32,
+      "window_error": "99870797/536870912",
+      "certified_bound": "85219/262144",
+      "passed": true
+    },
+    {
+      "step": 36,
+      "window_error": "23453007/134217728",
+      "certified_bound": "321193/1048576",
+      "passed": true
+    },
+    {
+      "step": 40,
+      "window_error": "1582786189/8589934592",
+      "certified_bound": "1225723/4194304",
+      "passed": true
+    }
+  ],
+  "nilpotent_mode_counterexample": {
+    "each_square_zero": true,
+    "alternating_pair": [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "4"
+      ]
+    ],
+    "initial": [
+      "0",
+      "1"
+    ],
+    "after_six_pairs": [
+      "0",
+      "4096"
+    ]
+  },
+  "hard_gate_counterexample": "two constant experts, input +/-eta, output difference 2, sensitivity 1/eta",
+  "model_forward_calls": 0,
+  "backward_calls": 0,
+  "new_task_samples": 0,
+  "native_scheduler_executed": false,
+  "source_sha256": {
+    "contract.py": "663ed7116e0605e1ef9fd8c602479005162205d9fe727296fdf81871c8c198db",
+    "test_contract.py": "488905ed53250d749316534cdf10ae57476aba58f61b9308653963543f97953c",
+    "DERIVATION_AND_NATIVE_BOUNDARY.zh-CN.md": "e93501a3c008dba69f0155a82b83ed22d7113d45a1c497480aca006ce297056b"
+  }
+}

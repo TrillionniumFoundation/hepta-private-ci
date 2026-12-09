@@ -1,0 +1,376 @@
+{
+  "schema": "hepta-rocm-four-arm-semantic-bootstrap-v3",
+  "execute_requested": true,
+  "execution_complete": true,
+  "zero_model_call_package_preflight_complete": false,
+  "source_guard_before_import": true,
+  "dependency_guard_before_host_import": true,
+  "science_exit_code": 0,
+  "failure": null,
+  "once_only_fence": {
+    "path": "/home/qq/hepta-rocm-evaluation-0910-20261209-v1/FROZEN_DATA80_ea5f1b599eda34c071c3cbd2421047b85048d601f36ff43f381a42a664dbbf37.once.json",
+    "bytes": 1402,
+    "sha256": "72b46c694ec78095b1cfa6df3486169f5cbe6754504b57d3671cfff9d6dd70a9",
+    "content": {
+      "schema": "hepta-original-frozen80-reservation-v1",
+      "namespace": {
+        "schema": "hepta-original-frozen80-at-most-once-v1",
+        "marker_parent": "/home/qq/hepta-rocm-evaluation-0910-20261209-v1",
+        "marker_name": "FROZEN_DATA80_ea5f1b599eda34c071c3cbd2421047b85048d601f36ff43f381a42a664dbbf37.once.json",
+        "frozen_data_sha256": "ea5f1b599eda34c071c3cbd2421047b85048d601f36ff43f381a42a664dbbf37",
+        "scope": "all_attempts_of_original_frozen80_on_this_task_host",
+        "create": "O_CREAT|O_EXCL|O_NOFOLLOW",
+        "file_fsync_before_dispatch": true,
+        "parent_directory_fsync_before_dispatch": true,
+        "retain_after_success_failure_or_unknown_launch": true,
+        "automatic_retry": false,
+        "override_or_marker_reset_supported": false
+      },
+      "state": "reserved_before_model_or_native_dispatch",
+      "must_treat_as_potentially_consumed": true,
+      "automatic_retry": false,
+      "attempt_output": "/home/qq/hepta-rocm-evaluation-0910-20261209-v1/semantic_v2_once_001",
+      "pid": 2121182,
+      "created_unix_ns": 1796816985513407450,
+      "runtime_contract_sha256": "e583aa42c56c1e0255f5275f000972c7ba73d5eb04ca8eb5801bbef3b6ebccec",
+      "wrapper_sha256": "f567ece5f59696836de09d2c2241c71cf4ba7cab2697b1ed1f51bee0bde735f3",
+      "bundle_sha256": "87b02e5f59837345bb4fc0b32f443d213fe3a06a0ce11c1537eddd6c6d904346",
+      "execution_lock_sha256": "875ef8232f19ace9e5bd7e02289f2c0592b504cf565b73cd1dfbc42980cea580"
+    },
+    "file_fsync_completed": true,
+    "parent_directory_fsync_completed": true,
+    "durable_created_before_dispatch": true,
+    "automatic_retry": false
+  },
+  "once_only_fence_unchanged": true,
+  "cleanup_failures": [],
+  "all_four_candidates_retained": true,
+  "parent_or_fresh_model_calls_by_wrapper": 0,
+  "original_cuda_qualification_claimed": false,
+  "runtime_contract": {
+    "contract_sha256": "e583aa42c56c1e0255f5275f000972c7ba73d5eb04ca8eb5801bbef3b6ebccec",
+    "wrapper_sha256": "f567ece5f59696836de09d2c2241c71cf4ba7cab2697b1ed1f51bee0bde735f3",
+    "schema": "hepta-rocm-semantic-private-runtime-contract-v3",
+    "helper_sha256": {
+      "rocm_qualification_bootstrap_v3.py": "8cbafc247dc703e691bcf418a06b9c8682bec24ec2626801ef5792426822ef2f",
+      "semantic_bootstrap_body_v1.py": "3495e01bd7ce4db30758a62646dd54a5b7fc820b1d4f534e485a149502804ab0",
+      "SEMANTIC_SOURCE_FREEZE.json": "50b7b492b263d510966e2d8b8e4468908259324aa90461173a95b6955c7d4210"
+    },
+    "semantic_source_freeze_sha256": "50b7b492b263d510966e2d8b8e4468908259324aa90461173a95b6955c7d4210"
+  },
+  "package_extraction": {
+    "files": 194,
+    "input_lock_sha256": "875ef8232f19ace9e5bd7e02289f2c0592b504cf565b73cd1dfbc42980cea580",
+    "bundle_sha256": "87b02e5f59837345bb4fc0b32f443d213fe3a06a0ce11c1537eddd6c6d904346",
+    "extraction_create_only": true
+  },
+  "resource_limits": {
+    "hierarchy": [
+      {
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a25aa35996-e37d-22b90.service",
+        "cpu.max": "100000 100000",
+        "memory.max": "6442450944"
+      },
+      {
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice",
+        "cpu.max": "max 100000",
+        "memory.max": "max"
+      },
+      {
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service",
+        "cpu.max": "max 100000",
+        "memory.max": "max"
+      },
+      {
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice",
+        "cpu.max": "max 100000",
+        "memory.max": "max"
+      },
+      {
+        "path": "/sys/fs/cgroup/user.slice",
+        "cpu.max": "max 100000",
+        "memory.max": "max"
+      },
+      {
+        "path": "/sys/fs/cgroup"
+      }
+    ],
+    "effective_memory_max_bytes": 6442450944,
+    "one_cpu_or_stricter_limit_present": true,
+    "whole_job_timeout_seconds_imposed_by_h_supervisor": 600
+  },
+  "private_runtime_paths": {
+    "runtime_root": "/home/qq/hepta-rocm-evaluation-0910-20261209-v1/semantic_v2_once_001/runtime-private-v3",
+    "prior_environment": {
+      "TMPDIR": null,
+      "TMP": null,
+      "TEMP": null,
+      "XDG_CACHE_HOME": null,
+      "PYTORCH_KERNEL_CACHE_PATH": null,
+      "TORCH_EXTENSIONS_DIR": null,
+      "TORCHINDUCTOR_CACHE_DIR": null,
+      "TRITON_CACHE_DIR": null,
+      "AMD_COMGR_CACHE_DIR": null,
+      "MIOPEN_USER_DB_PATH": null,
+      "MIOPEN_CUSTOM_CACHE_DIR": null
+    },
+    "environment_overrides": {
+      "TMPDIR": "/home/qq/hepta-rocm-evaluation-0910-20261209-v1/semantic_v2_once_001/runtime-private-v3/tmp",
+      "TMP": "/home/qq/hepta-rocm-evaluation-0910-20261209-v1/semantic_v2_once_001/runtime-private-v3/tmp",
+      "TEMP": "/home/qq/hepta-rocm-evaluation-0910-20261209-v1/semantic_v2_once_001/runtime-private-v3/tmp",
+      "XDG_CACHE_HOME": "/home/qq/hepta-rocm-evaluation-0910-20261209-v1/semantic_v2_once_001/runtime-private-v3/cache",
+      "PYTORCH_KERNEL_CACHE_PATH": "/home/qq/hepta-rocm-evaluation-0910-20261209-v1/semantic_v2_once_001/runtime-private-v3/cache/torch-kernels",
+      "TORCH_EXTENSIONS_DIR": "/home/qq/hepta-rocm-evaluation-0910-20261209-v1/semantic_v2_once_001/runtime-private-v3/cache/torch-extensions",
+      "TORCHINDUCTOR_CACHE_DIR": "/home/qq/hepta-rocm-evaluation-0910-20261209-v1/semantic_v2_once_001/runtime-private-v3/cache/torchinductor",
+      "TRITON_CACHE_DIR": "/home/qq/hepta-rocm-evaluation-0910-20261209-v1/semantic_v2_once_001/runtime-private-v3/cache/triton",
+      "AMD_COMGR_CACHE_DIR": "/home/qq/hepta-rocm-evaluation-0910-20261209-v1/semantic_v2_once_001/runtime-private-v3/cache/comgr",
+      "MIOPEN_USER_DB_PATH": "/home/qq/hepta-rocm-evaluation-0910-20261209-v1/semantic_v2_once_001/runtime-private-v3/cache/miopen-db",
+      "MIOPEN_CUSTOM_CACHE_DIR": "/home/qq/hepta-rocm-evaluation-0910-20261209-v1/semantic_v2_once_001/runtime-private-v3/cache/miopen"
+    },
+    "created_before_torch_import": true,
+    "all_directories_create_only": true,
+    "directory_mode": "0o700",
+    "free_bytes_before_probe": 419181768704,
+    "free_inodes_before_probe": 99696948,
+    "anonymous_probe_bytes_written_and_fsynced": 1048576,
+    "anonymous_probe_closed": true,
+    "shared_cache_or_quota_modified": false
+  },
+  "tokenizer_copy_unchanged": true,
+  "frozen_inputs_unchanged": true,
+  "wrapper_helpers_contract_and_input_zip_unchanged": true,
+  "HOST_RESULT.json": {
+    "sha256": "f7cf6baf08397e79a9f34a3f9884ed3b0ca5202b5ca19059c18f32f363b211bd",
+    "bytes": 18287,
+    "source_present": true
+  },
+  "EVALUATION_RESULT.json": {
+    "sha256": "f811ba554403b03b89c0f4ff23cb2fac4f5d6aea227fc8cb4d1fb53f20e3c87a",
+    "bytes": 1013817,
+    "source_present": true
+  },
+  "evidence_archive_seconds": 9.79505820479244,
+  "evidence_manifest_sha256": "3839560c4f900dee63c60acd485723aecaa6b55ebcb4dcfa26a9d4c40baecb17",
+  "evidence_files": 1343,
+  "evidence_archives": [
+    {
+      "name": "SEMANTIC_EVIDENCE_00.zip",
+      "bytes": 15967505,
+      "sha256": "7c851691ba58fd2ff668511453075d7b4f50405909d595338d61437e1a6c74f8",
+      "files": 591,
+      "raw_bytes": 25107242
+    },
+    {
+      "name": "SEMANTIC_EVIDENCE_01.zip",
+      "bytes": 17730265,
+      "sha256": "0922abebe54d8b585843d9124ab65a8c085badd21f845ee2c49967938e68bdc6",
+      "files": 123,
+      "raw_bytes": 25113668
+    },
+    {
+      "name": "SEMANTIC_EVIDENCE_02.zip",
+      "bytes": 17736558,
+      "sha256": "72e1837c002695826739f9ffc7ef49d33180f1bcf5e5e8ecd1471a15910029bf",
+      "files": 123,
+      "raw_bytes": 25117036
+    },
+    {
+      "name": "SEMANTIC_EVIDENCE_03.zip",
+      "bytes": 17752360,
+      "sha256": "74ce7fbd471e7338be31e85f151668b18fcc3d02082d8e43e4374161dd032427",
+      "files": 123,
+      "raw_bytes": 25118124
+    },
+    {
+      "name": "SEMANTIC_EVIDENCE_04.zip",
+      "bytes": 17682601,
+      "sha256": "228130c5489f505505522ae2e1f85a6b1c10090d3ca9b40693076ae059941630",
+      "files": 123,
+      "raw_bytes": 25115212
+    },
+    {
+      "name": "SEMANTIC_EVIDENCE_05.zip",
+      "bytes": 17696638,
+      "sha256": "28a3a0753f4e65af9281d92f382fb211a95a723a0b54bb7e463004cae2ccdcab",
+      "files": 123,
+      "raw_bytes": 25117244
+    },
+    {
+      "name": "SEMANTIC_EVIDENCE_06.zip",
+      "bytes": 17793365,
+      "sha256": "903d12ea16744daf6f323557bc77c7c1bbed6f125d8d53f8a66c3a11ceb20a4b",
+      "files": 123,
+      "raw_bytes": 25108156
+    },
+    {
+      "name": "SEMANTIC_EVIDENCE_07.zip",
+      "bytes": 2402806,
+      "sha256": "2df62a27b86a01f7ee45e8461e7bcd0f5cace9f7203690b27b571f1e263d3d86",
+      "files": 14,
+      "raw_bytes": 4563381
+    },
+    {
+      "name": "SEMANTIC_EVIDENCE_08.zip",
+      "bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "files": 0,
+      "raw_bytes": 0
+    },
+    {
+      "name": "SEMANTIC_EVIDENCE_09.zip",
+      "bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "files": 0,
+      "raw_bytes": 0
+    },
+    {
+      "name": "SEMANTIC_EVIDENCE_10.zip",
+      "bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "files": 0,
+      "raw_bytes": 0
+    },
+    {
+      "name": "SEMANTIC_EVIDENCE_11.zip",
+      "bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "files": 0,
+      "raw_bytes": 0
+    },
+    {
+      "name": "SEMANTIC_EVIDENCE_12.zip",
+      "bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "files": 0,
+      "raw_bytes": 0
+    },
+    {
+      "name": "SEMANTIC_EVIDENCE_13.zip",
+      "bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "files": 0,
+      "raw_bytes": 0
+    },
+    {
+      "name": "SEMANTIC_EVIDENCE_14.zip",
+      "bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "files": 0,
+      "raw_bytes": 0
+    },
+    {
+      "name": "SEMANTIC_EVIDENCE_15.zip",
+      "bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "files": 0,
+      "raw_bytes": 0
+    },
+    {
+      "name": "SEMANTIC_EVIDENCE_16.zip",
+      "bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "files": 0,
+      "raw_bytes": 0
+    },
+    {
+      "name": "SEMANTIC_EVIDENCE_17.zip",
+      "bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "files": 0,
+      "raw_bytes": 0
+    },
+    {
+      "name": "SEMANTIC_EVIDENCE_18.zip",
+      "bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "files": 0,
+      "raw_bytes": 0
+    },
+    {
+      "name": "SEMANTIC_EVIDENCE_19.zip",
+      "bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "files": 0,
+      "raw_bytes": 0
+    },
+    {
+      "name": "SEMANTIC_EVIDENCE_20.zip",
+      "bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "files": 0,
+      "raw_bytes": 0
+    },
+    {
+      "name": "SEMANTIC_EVIDENCE_21.zip",
+      "bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "files": 0,
+      "raw_bytes": 0
+    },
+    {
+      "name": "SEMANTIC_EVIDENCE_22.zip",
+      "bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "files": 0,
+      "raw_bytes": 0
+    },
+    {
+      "name": "SEMANTIC_EVIDENCE_23.zip",
+      "bytes": 22,
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+      "files": 0,
+      "raw_bytes": 0
+    }
+  ],
+  "host_execution_complete": true,
+  "host_integrity_passed": true,
+  "evaluation_execution_complete": true,
+  "first_fresh_model_output_utc": "2026-12-09T11:49:59.240785+00:00",
+  "evaluation_cost": {
+    "parent_forward_attempts": 831,
+    "parent_forwards_completed": 831,
+    "parent_input_tokens": 17465,
+    "parent_cache_hits": 846,
+    "parent_forward_seconds": 7.889189871493727,
+    "native_model_attempts": 75720,
+    "native_processes": 147,
+    "native_models_with_validated_receipts": 75720,
+    "native_cell_intervals_with_validated_receipts": 14538240,
+    "native_subprocess_seconds": 2.4952658829279244,
+    "elapsed_scientific_seconds": 27.096383143682033,
+    "new_optimization_calls": 0,
+    "new_derivative_calls": 0
+  },
+  "predeclared_gate_outcomes": {
+    "pure_KL": {
+      "training_replication": true,
+      "prospective_generalization": false,
+      "prospective_retention": false,
+      "all_three_finite_gates": false,
+      "training_calibration_gate_already_failed": false
+    },
+    "minnorm_numeric": {
+      "training_replication": true,
+      "prospective_generalization": false,
+      "prospective_retention": false,
+      "all_three_finite_gates": false,
+      "training_calibration_gate_already_failed": true
+    },
+    "minnorm_95_pureKL_05": {
+      "training_replication": true,
+      "prospective_generalization": false,
+      "prospective_retention": false,
+      "all_three_finite_gates": false,
+      "training_calibration_gate_already_failed": false
+    },
+    "margin_preservation": {
+      "training_replication": true,
+      "prospective_generalization": false,
+      "prospective_retention": false,
+      "all_three_finite_gates": false,
+      "training_calibration_gate_already_failed": false
+    }
+  },
+  "whole_bootstrap_seconds": 43.91747741308063,
+  "whole_job_timeout_seconds_imposed_by_supervisor": 600
+}
