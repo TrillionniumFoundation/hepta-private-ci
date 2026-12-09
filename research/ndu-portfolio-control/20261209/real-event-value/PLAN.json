@@ -1,0 +1,20 @@
+{
+  "study": "hepta.real-event-value.two-intervention.v1",
+  "input": {"mask":15,"config":0},
+  "ancestor": "hepta-17-32",
+  "checkpoint": "Kaggle 150620051/v1 qualification/slot-00/FINAL.pt after 3 updates",
+  "checkpoint_sha256": "ab33330f56cf8334cb8c54b949baa30246220db65a6b2794eefbbb5caf2e0883",
+  "effective_history_source_manifest_sha256": "c53b70db7d152ed8bf98f95514a5272e4ce8dd0f4fb01565062e034ed0c66ea8",
+  "actions": ["text","audio"],
+  "prefix": "shared",
+  "suffix": "stop and deliver all four modalities",
+  "fit_blocks":32, "test_blocks":64, "replicates_per_block":2,
+  "paths_per_replicate":2, "complete_paths":384, "media_objects":1536, "core_transitions":768,
+  "policy_class": "After the first observed bit, choose the probability of audio independently in each of two strata. Static comparison is the whole diagonal. Zero entropy penalty. Both routes cost 130 credits.",
+  "seed_domain":"hepta-real-four-cell-root-456586-v1",
+  "primary": "TEST minimum signed static-minus-fitted-dynamic conditional joint MMD squared over the continuous static family with a simultaneous 95 percent bounded-block interval. Target squared norm and identical cost cancel.",
+  "conditional_scope": "One full-public-input group, one model, two second actions, fixed shared prefix, both action arms fully delivered on two independent prefix streams in each block. Within a replicate the two arms share innovations. Across replicates and blocks streams have distinct domains.",
+  "source_and_output": "Retain raw paths, each full decoded media delivery, both event arms, original kernel values, FIT coefficients and policy, all TEST contributions. A held-out advantage requires a strictly positive simultaneous lower bound. Negative and inconclusive results are retained.",
+  "storage_cap_bytes": 4294967296,
+  "additional_neural_parameter_updates":0
+}
