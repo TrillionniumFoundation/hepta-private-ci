@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.research.static-source-intersection-review.v1",
+  "scope": "Read-only comparison of Formal Stage 6 public-task grouping with frozen Ordinary source 446a396; no native or model execution",
+  "ordinary_source_commit": "446a396921e3620655964a672bc65d2610093790",
+  "ordinary_source_tree": "109011ec6a2f8b5e9751717f599fb81d151b85b7",
+  "ordinary_full_graph_sha256": "7fa7e81f00722b299e36d98c2ecd79d91207ff24ad9becc1bfb86df51814cb95",
+  "ordinary_full_graph_members": 11121,
+  "formal_stage6_commit": "42e212869fb0ad1ced974979387a75a4b60c4241",
+  "files": {
+    "ordinary_original_decoder": {
+      "path": "/tmp/hepta-ordinary-public-selection-native-20261209-v1/src/fresh_goal_error_original.rs",
+      "bytes": 12923,
+      "sha256": "136c362db277fd94657b9db4254294fc2e40b631f0687d78b5ceb2478cad1a8f",
+      "matches_complete_frozen_source_graph": true,
+      "in_actual_23_file_ordinary_delta": false
+    },
+    "formal_stage6_original_decoder": {
+      "path": "/tmp/hepta-readout-adoption-17a-source-v1/stage6-public-task-groups/fresh_goal_error_original.rs",
+      "bytes": 13165,
+      "sha256": "97c915e9c46319e795f99e4e59b285874d62cf52c39816fb02057c40eb034f9c"
+    }
+  },
+  "findings": [
+    "The frozen Ordinary change does not add a variant to OriginalOriginV2 or SemanticContent. Both remain fixed-independent and learned-research only.",
+    "Formal Stage 6 adds public_task_group to Original and OriginalContentV2, derives it from the authenticated features.request after the original feature parse, and passes it through the existing decode_exact construction. The direct decoder diff contains only those additions.",
+    "The actual Ordinary producer uses RegisteredExecutionBasisV1::OrdinarySelection with its own execution and observation domains. RegisteredOutcomeOriginV1 retains the Independent(action) variant and selects the ordinary descriptive producer name and record-only target via action.plan.is_ordinary().",
+    "registered_outcome_reception_join recognizes the ordinary observation domain, binds its descriptive controller/recipe, calls ordinary_software_decision::authenticate on the original semantic source and actual Decision, then joins the independent Observer, signed Outcome and witnessed original acknowledgement.",
+    "The Ordinary reception explicitly returns dataset_eligibility_checked=false and no Dataset, Replay, ModelUpdate or adoption authority. The older fresh_goal_error decoder rejects this ordinary domain and does not turn record-only reception into training eligibility.",
+    "Formal public_task_group identifies exact schema/context/specification independently of run IDs and candidate code ordering. It does not establish project lineage, semantic equivalence of different specifications, or statistical independence. This boundary is retained in Stage 6 comments and tests."
+  ],
+  "merge_requirements": [
+    "Retain Formal Stage 6 public_task_group fields, derivation and read-only source-lineage joins without adding an Ordinary variant to the older Dataset decoder.",
+    "Retain Ordinary execution/observation domains and its actual Decision-to-Observer authentication in the source files that implement those behaviors.",
+    "Later Formal stages may touch registered_outcome_origin or registered_outcome_reception_join; integrate those actual deltas with a true three-way merge and preserve each explicitly admitted domain. This review does not attest to unprovided later-stage deltas.",
+    "A future Ordinary training path would require its own explicit schema, public-task identity, authenticated source join and actual Dataset rights. The current record-only path is not that authorization."
+  ],
+  "conclusion": "No competing edit exists in fresh_goal_error_original.rs for the two reviewed source identities. Earlier description of an Ordinary OriginalOriginV2 variant was inaccurate and is corrected here without modifying historical source or results.",
+  "production_files_modified": 0,
+  "native_calls": 0,
+  "model_calls": 0,
+  "target_writes": 0,
+  "scientific_sample_credit": 0
+}
