@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.shared_noise_volatility_exact_oracle.v1",
+  "T": 8,
+  "environment": [
+    {
+      "q": "1/8",
+      "eta": "1/4"
+    },
+    {
+      "q": "1/3",
+      "eta": "1/8"
+    }
+  ],
+  "environment_prior": "Equal, unobserved and fixed per episode. Hidden sign stationary uniform. Observation is a conditionally independent flip. No alternate values, no tuning or trainable parameters.",
+  "target": "Predict latent sign at step nine using only eight observed signs. Baselines true joint Bayes, equivalent monolithic four-state filter, two known filters with fixed weights, each misspecified single-context expert, last observation only, uniform, environment-disclosed oracle.",
+  "endpoints": "All 256 histories, exact Fraction Brier and 0\u20131 risk under real mixture; log loss 55 decimal digits only. Report classification differences even when zero. Tie predicts one for all. 8 by 8 exact word probability matrix using all length-three prefixes and suffixes; smallest nonzero maximal minor in lexical row/column order. Positive rank lower bound applies to linear observable representations, not number of cells or scalar neural hidden size.",
+  "independent_checks": "All 32 five-bit histories repeated by summing latent strings in both contexts; explicit four-state filter checked against factored experts for every eight-bit history. No neural training or random draws. Brain model inspiration only, not biological necessity or competence on new task families.",
+  "sources": [
+    "https://www.nature.com/articles/s41593-026-02362-5",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13389698/",
+    "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8235"
+  ]
+}
