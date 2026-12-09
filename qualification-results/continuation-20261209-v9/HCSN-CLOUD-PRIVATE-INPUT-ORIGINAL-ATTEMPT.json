@@ -1,0 +1,155 @@
+{
+  "schema": "hepta-hcsn-original-cloud-input-attempt-v1",
+  "request_id": "hepta-hcsn75-kaggle-cross-environment-20261209-v1",
+  "created_utc": "2026-12-09 09:15:27 UTC",
+  "records": [
+    {
+      "store_key": "cloud-hcsn-plan-log",
+      "job": {
+        "args": [
+          "plan",
+          "--provider",
+          "kaggle",
+          "--account",
+          "qiqian",
+          "--accelerator",
+          "cpu",
+          "--timeout",
+          "600",
+          "--request-id",
+          "hepta-hcsn75-kaggle-cross-environment-20261209-v1",
+          "--source",
+          "/home/qian-qi/hepta-hcsn75-cloud-bootstrap-20261209-v1.py",
+          "--artifact",
+          "hepta-hcsn75-results.zip",
+          "--artifact",
+          "hepta-hcsn75-status.json",
+          "--private-input-manifest",
+          "/home/qian-qi/hepta-hcsn75-private-input-20261209-v1.json"
+        ],
+        "created_unix_ms": 1796806612776,
+        "cwd": null,
+        "env_keys": [],
+        "executable": "/home/qian-qi/.local/bin/hepta-compute",
+        "execution_mode": "operator",
+        "host": "rog",
+        "id": "1a25a051728-e37d-21d1d",
+        "idempotency_key": "hepta-root-hcsn75-native-cloud-plan-20261209-v1",
+        "launch_error": null,
+        "launch_state": "launched",
+        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25a051728-e37d-21d1d",
+        "request_digest": "beb6cbf1fe5f2c5ba7ece043ad2ea914637d7d432662bf5d36af7ecb2f4b702d",
+        "request_fingerprint": 13742395553182855000,
+        "ssh_target": "rog-ts",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a25a051728-e37d-21d1d"
+      },
+      "stdout": "{\"ok\":true,\"result\":{\"account\":\"qiqian\",\"account_identity_sha256\":\"4fcb4f97b7d29803f8581df82e872f7673990776ba71a151fff8a0a6897c6325\",\"created_at\":\"2026-12-09T08:57:05.352327+00:00\",\"digest\":\"f331481f1867ea2badac629d65bbcfcd4f3ba47bc6dc413f4fe073db179af5e9\",\"effects\":{},\"evaluation\":{\"automatic_account_rotation\":false,\"candidates\":[{\"account\":\"qiqian\",\"account_identity_sha256\":\"4fcb4f97b7d29803f8581df82e872f7673990776ba71a151fff8a0a6897c6325\",\"authenticated\":true,\"blockers\":[],\"completed_at\":\"2026-12-09T08:57:05.347985+00:00\",\"notebook_scope_ready\":false,\"observed_at\":\"2026-12-09T08:56:55.677478+00:00\",\"provider\":\"kaggle\",\"ready\":true,\"resource\":{\"accelerator\":\"cpu\",\"eligible\":true,\"remaining_seconds\":102471.724},\"submission_ready\":true,\"submission_route\":\"SaveKernel.targetless-new-title.v1\"}],\"elapsed_seconds\":9.671,\"observed_at\":\"2026-12-09T08:57:05.348262+00:00\",\"quota_is_allocation_guarantee\":false,\"schema\":\"hepta-compute-evaluation-v1\"},\"events\":[{\"at\":\"2026-12-09T08:57:05.352336+00:00\",\"event\":\"planned\"}],\"execution_configuration\":{\"network\":\"disabled\",\"visibility\":\"private_notebook\"},\"execution_source_pending_private_inputs\":true,\"intent\":{\"accelerator\":\"cpu\",\"artifacts\":[\"hepta-hcsn75-results.zip\",\"hepta-hcsn75-status.json\",\"hepta-input-attestation.json\"],\"kaggle_internet\":false,\"kaggle_private\":true,\"private_input_files\":[{\"bytes\":4504695,\"name\":\"Hepta-Original75-HCSN-Cloud-20261209-v2.zip\",\"sha256\":\"302e907e305fb68eaf478aea64e74fb125d3609479564dd2e8385247c70ccc31\"}],\"private_input_manifest_sha256\":\"26b0559ebeb1e1b1ac065766594e943d37b51fd8f092ad1868d21c6e61942a61\",\"private_input_total_bytes\":4504695,\"requested_account\":\"qiqian\",\"requested_provider\":\"kaggle\",\"source_sha256\":\"5fdafbbe6417aadffe0e014d4e376c775ade5fd447bc8198abc7431e5733919a\",\"timeout\":600},\"lease_until\":1796807525.3523355,\"private_input_manifest\":\"/home/qian-qi/.local/state/hepta-compute/jobs/6dce4fdc5aa86ce8ddb3d1cb65897b874f173fede7d21853c257210a887d7e2e/private-input-manifest.json\",\"provider\":\"kaggle\",\"provider_request_id\":\"hc-6dce4fdc5aa86ce8ddb3d1cb65897b874f173fed\",\"provision_key\":\"hc-6dce4fdc5aa86ce8ddb3d1cb65897b874f173fed\",\"receipts\":{},\"request_id\":\"hepta-hcsn75-kaggle-cross-environment-20261209-v1\",\"router_version\":\"0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1\",\"schema\":\"hepta-compute-job-v1\",\"source\":\"/home/qian-qi/.local/state/hepta-compute/jobs/6dce4fdc5aa86ce8ddb3d1cb65897b874f173fede7d21853c257210a887d7e2e/source.py\",\"state\":\"PLANNED\",\"updated_at\":\"2026-12-09T08:57:05.352332+00:00\"}}\n",
+      "stderr": "",
+      "stdout_complete": true,
+      "stderr_complete": true
+    },
+    {
+      "store_key": "cloud-hcsn-execute-log",
+      "job": {
+        "args": [
+          "execute",
+          "--request-id",
+          "hepta-hcsn75-kaggle-cross-environment-20261209-v1"
+        ],
+        "created_unix_ms": 1796806732005,
+        "cwd": null,
+        "env_keys": [],
+        "executable": "/home/qian-qi/.local/bin/hepta-compute",
+        "execution_mode": "operator",
+        "host": "rog",
+        "id": "1a25a06e8e5-e37d-21d37",
+        "idempotency_key": "hepta-root-hcsn75-native-cloud-execute-20261209-v1",
+        "launch_error": null,
+        "launch_state": "launched",
+        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25a06e8e5-e37d-21d37",
+        "request_digest": "18868d37bfa70cf9b8d5e157805a090c5eb607021a9142dea1eabd66969edbbc",
+        "request_fingerprint": 1767255174367612200,
+        "ssh_target": "rog-ts",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a25a06e8e5-e37d-21d37"
+      },
+      "stdout": "{\"ok\":true,\"result\":{\"account\":\"qiqian\",\"account_identity_sha256\":\"4fcb4f97b7d29803f8581df82e872f7673990776ba71a151fff8a0a6897c6325\",\"created_at\":\"2026-12-09T08:57:05.352327+00:00\",\"digest\":\"f331481f1867ea2badac629d65bbcfcd4f3ba47bc6dc413f4fe073db179af5e9\",\"effects\":{\"input_upload\":{\"at\":\"2026-12-09T08:59:04.838819+00:00\",\"status\":\"unknown\"}},\"evaluation\":{\"automatic_account_rotation\":false,\"candidates\":[{\"account\":\"qiqian\",\"account_identity_sha256\":\"4fcb4f97b7d29803f8581df82e872f7673990776ba71a151fff8a0a6897c6325\",\"authenticated\":true,\"blockers\":[],\"completed_at\":\"2026-12-09T08:57:05.347985+00:00\",\"notebook_scope_ready\":false,\"observed_at\":\"2026-12-09T08:56:55.677478+00:00\",\"provider\":\"kaggle\",\"ready\":true,\"resource\":{\"accelerator\":\"cpu\",\"eligible\":true,\"remaining_seconds\":102471.724},\"submission_ready\":true,\"submission_route\":\"SaveKernel.targetless-new-title.v1\"}],\"elapsed_seconds\":9.671,\"observed_at\":\"2026-12-09T08:57:05.348262+00:00\",\"quota_is_allocation_guarantee\":false,\"schema\":\"hepta-compute-evaluation-v1\"},\"events\":[{\"at\":\"2026-12-09T08:57:05.352336+00:00\",\"event\":\"planned\"},{\"at\":\"2026-12-09T08:58:54.849082+00:00\",\"event\":\"execution_claimed\"},{\"at\":\"2026-12-09T08:59:04.838850+00:00\",\"event\":\"effect_intent_persisted\",\"stage\":\"input_upload\"},{\"at\":\"2026-12-09T08:59:08.632426+00:00\",\"event\":\"effect_response_received\",\"stage\":\"input_upload\"},{\"at\":\"2026-12-09T08:59:08.636570+00:00\",\"event\":\"private_inputs_not_admitted\"}],\"execution_configuration\":{\"network\":\"disabled\",\"visibility\":\"private_notebook\"},\"execution_source_pending_private_inputs\":true,\"intent\":{\"accelerator\":\"cpu\",\"artifacts\":[\"hepta-hcsn75-results.zip\",\"hepta-hcsn75-status.json\",\"hepta-input-attestation.json\"],\"kaggle_internet\":false,\"kaggle_private\":true,\"private_input_files\":[{\"bytes\":4504695,\"name\":\"Hepta-Original75-HCSN-Cloud-20261209-v2.zip\",\"sha256\":\"302e907e305fb68eaf478aea64e74fb125d3609479564dd2e8385247c70ccc31\"}],\"private_input_manifest_sha256\":\"26b0559ebeb1e1b1ac065766594e943d37b51fd8f092ad1868d21c6e61942a61\",\"private_input_total_bytes\":4504695,\"requested_account\":\"qiqian\",\"requested_provider\":\"kaggle\",\"source_sha256\":\"5fdafbbe6417aadffe0e014d4e376c775ade5fd447bc8198abc7431e5733919a\",\"timeout\":600},\"lease_until\":0,\"private_input_manifest\":\"/home/qian-qi/.local/state/hepta-compute/jobs/6dce4fdc5aa86ce8ddb3d1cb65897b874f173fede7d21853c257210a887d7e2e/private-input-manifest.json\",\"provider\":\"kaggle\",\"provider_request_id\":\"hc-6dce4fdc5aa86ce8ddb3d1cb65897b874f173fed\",\"provision_key\":\"hc-6dce4fdc5aa86ce8ddb3d1cb65897b874f173fed\",\"receipts\":{\"input_upload\":{\"account_identity_sha256\":\"4fcb4f97b7d29803f8581df82e872f7673990776ba71a151fff8a0a6897c6325\",\"dataset_ref\":\"alexqipku/hepta-input-5a3086505231f3e9ffa9bd29\",\"event_count\":3,\"files\":[{\"bytes\":4504695,\"name\":\"Hepta-Original75-HCSN-Cloud-20261209-v2.zip\",\"sha256\":\"302e907e305fb68eaf478aea64e74fb125d3609479564dd2e8385247c70ccc31\"}],\"is_private\":true,\"last_error\":\"HTTP_ERROR\",\"manifest_sha256\":\"26b0559ebeb1e1b1ac065766594e943d37b51fd8f092ad1868d21c6e61942a61\",\"mount_verification_required\":true,\"remote_effect_unknown\":false,\"request_id\":\"hc-6dce4fdc5aa86ce8ddb3d1cb65897b874f173fed-inputs\",\"schema\":\"hepta-private-input-receipt-v1\",\"state\":\"RECONCILIATION_REQUIRED\",\"task_id\":\"hepta-hcsn75-kaggle-cross-environment-20261209-v1\",\"task_intent_sha256\":\"f331481f1867ea2badac629d65bbcfcd4f3ba47bc6dc413f4fe073db179af5e9\",\"total_bytes\":4504695}},\"request_id\":\"hepta-hcsn75-kaggle-cross-environment-20261209-v1\",\"router_version\":\"0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1\",\"schema\":\"hepta-compute-job-v1\",\"source\":\"/home/qian-qi/.local/state/hepta-compute/jobs/6dce4fdc5aa86ce8ddb3d1cb65897b874f173fede7d21853c257210a887d7e2e/source.py\",\"state\":\"RECONCILIATION_REQUIRED\",\"updated_at\":\"2026-12-09T08:59:08.636565+00:00\"}}\n",
+      "stderr": "",
+      "stdout_complete": true,
+      "stderr_complete": true
+    },
+    {
+      "store_key": "cloud-hcsn-inspect1-log",
+      "job": {
+        "args": [
+          "inspect",
+          "--request-id",
+          "hepta-hcsn75-kaggle-cross-environment-20261209-v1"
+        ],
+        "created_unix_ms": 1796806937815,
+        "cwd": null,
+        "env_keys": [],
+        "executable": "/home/qian-qi/.local/bin/hepta-compute",
+        "execution_mode": "operator",
+        "host": "rog",
+        "id": "1a25a0a0cd7-e37d-21d73",
+        "idempotency_key": "hepta-root-hcsn75-input-upload-reconcile-20261209-v1",
+        "launch_error": null,
+        "launch_state": "launched",
+        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25a0a0cd7-e37d-21d73",
+        "request_digest": "fd4d0c1eb2e2e2c410d782c905c40e80d97d8b3f86d7a0d56ac0b0192cb8f70e",
+        "request_fingerprint": 18252258190792253000,
+        "ssh_target": "rog-ts",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a25a0a0cd7-e37d-21d73"
+      },
+      "stdout": "{\"ok\":true,\"result\":{\"account\":\"qiqian\",\"account_identity_sha256\":\"4fcb4f97b7d29803f8581df82e872f7673990776ba71a151fff8a0a6897c6325\",\"created_at\":\"2026-12-09T08:57:05.352327+00:00\",\"digest\":\"f331481f1867ea2badac629d65bbcfcd4f3ba47bc6dc413f4fe073db179af5e9\",\"effects\":{\"input_upload\":{\"at\":\"2026-12-09T08:59:04.838819+00:00\",\"status\":\"unknown\"}},\"evaluation\":{\"automatic_account_rotation\":false,\"candidates\":[{\"account\":\"qiqian\",\"account_identity_sha256\":\"4fcb4f97b7d29803f8581df82e872f7673990776ba71a151fff8a0a6897c6325\",\"authenticated\":true,\"blockers\":[],\"completed_at\":\"2026-12-09T08:57:05.347985+00:00\",\"notebook_scope_ready\":false,\"observed_at\":\"2026-12-09T08:56:55.677478+00:00\",\"provider\":\"kaggle\",\"ready\":true,\"resource\":{\"accelerator\":\"cpu\",\"eligible\":true,\"remaining_seconds\":102471.724},\"submission_ready\":true,\"submission_route\":\"SaveKernel.targetless-new-title.v1\"}],\"elapsed_seconds\":9.671,\"observed_at\":\"2026-12-09T08:57:05.348262+00:00\",\"quota_is_allocation_guarantee\":false,\"schema\":\"hepta-compute-evaluation-v1\"},\"events\":[{\"at\":\"2026-12-09T08:57:05.352336+00:00\",\"event\":\"planned\"},{\"at\":\"2026-12-09T08:58:54.849082+00:00\",\"event\":\"execution_claimed\"},{\"at\":\"2026-12-09T08:59:04.838850+00:00\",\"event\":\"effect_intent_persisted\",\"stage\":\"input_upload\"},{\"at\":\"2026-12-09T08:59:08.632426+00:00\",\"event\":\"effect_response_received\",\"stage\":\"input_upload\"},{\"at\":\"2026-12-09T08:59:08.636570+00:00\",\"event\":\"private_inputs_not_admitted\"},{\"at\":\"2026-12-09T09:02:37.468204+00:00\",\"event\":\"observed_original_binding\"}],\"execution_configuration\":{\"network\":\"disabled\",\"visibility\":\"private_notebook\"},\"execution_source_pending_private_inputs\":true,\"intent\":{\"accelerator\":\"cpu\",\"artifacts\":[\"hepta-hcsn75-results.zip\",\"hepta-hcsn75-status.json\",\"hepta-input-attestation.json\"],\"kaggle_internet\":false,\"kaggle_private\":true,\"private_input_files\":[{\"bytes\":4504695,\"name\":\"Hepta-Original75-HCSN-Cloud-20261209-v2.zip\",\"sha256\":\"302e907e305fb68eaf478aea64e74fb125d3609479564dd2e8385247c70ccc31\"}],\"private_input_manifest_sha256\":\"26b0559ebeb1e1b1ac065766594e943d37b51fd8f092ad1868d21c6e61942a61\",\"private_input_total_bytes\":4504695,\"requested_account\":\"qiqian\",\"requested_provider\":\"kaggle\",\"source_sha256\":\"5fdafbbe6417aadffe0e014d4e376c775ade5fd447bc8198abc7431e5733919a\",\"timeout\":600},\"lease_until\":0,\"observation_error\":\"TRANSPORT_ERROR\",\"private_input_manifest\":\"/home/qian-qi/.local/state/hepta-compute/jobs/6dce4fdc5aa86ce8ddb3d1cb65897b874f173fede7d21853c257210a887d7e2e/private-input-manifest.json\",\"provider\":\"kaggle\",\"provider_request_id\":\"hc-6dce4fdc5aa86ce8ddb3d1cb65897b874f173fed\",\"provision_key\":\"hc-6dce4fdc5aa86ce8ddb3d1cb65897b874f173fed\",\"receipts\":{\"input_upload\":{\"account_identity_sha256\":\"4fcb4f97b7d29803f8581df82e872f7673990776ba71a151fff8a0a6897c6325\",\"dataset_ref\":\"alexqipku/hepta-input-5a3086505231f3e9ffa9bd29\",\"event_count\":3,\"files\":[{\"bytes\":4504695,\"name\":\"Hepta-Original75-HCSN-Cloud-20261209-v2.zip\",\"sha256\":\"302e907e305fb68eaf478aea64e74fb125d3609479564dd2e8385247c70ccc31\"}],\"is_private\":true,\"last_error\":\"HTTP_ERROR\",\"manifest_sha256\":\"26b0559ebeb1e1b1ac065766594e943d37b51fd8f092ad1868d21c6e61942a61\",\"mount_verification_required\":true,\"remote_effect_unknown\":false,\"request_id\":\"hc-6dce4fdc5aa86ce8ddb3d1cb65897b874f173fed-inputs\",\"schema\":\"hepta-private-input-receipt-v1\",\"state\":\"RECONCILIATION_REQUIRED\",\"task_id\":\"hepta-hcsn75-kaggle-cross-environment-20261209-v1\",\"task_intent_sha256\":\"f331481f1867ea2badac629d65bbcfcd4f3ba47bc6dc413f4fe073db179af5e9\",\"total_bytes\":4504695}},\"request_id\":\"hepta-hcsn75-kaggle-cross-environment-20261209-v1\",\"router_version\":\"0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1\",\"schema\":\"hepta-compute-job-v1\",\"source\":\"/home/qian-qi/.local/state/hepta-compute/jobs/6dce4fdc5aa86ce8ddb3d1cb65897b874f173fede7d21853c257210a887d7e2e/source.py\",\"state\":\"RECONCILIATION_REQUIRED\",\"updated_at\":\"2026-12-09T09:02:37.468174+00:00\"}}\n",
+      "stderr": "",
+      "stdout_complete": true,
+      "stderr_complete": true
+    },
+    {
+      "store_key": "cloud-hcsn-diagnose1-log",
+      "job": {
+        "args": [
+          "diagnose-inputs",
+          "--request-id",
+          "hepta-hcsn75-kaggle-cross-environment-20261209-v1"
+        ],
+        "created_unix_ms": 1796807514862,
+        "cwd": null,
+        "env_keys": [],
+        "executable": "/home/qian-qi/.local/bin/hepta-compute",
+        "execution_mode": "operator",
+        "host": "rog",
+        "id": "1a25a12daee-e37d-21e4d",
+        "idempotency_key": "hepta-root-hcsn75-original-private-input-diagnosis-20261209-v1",
+        "launch_error": null,
+        "launch_state": "launched",
+        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25a12daee-e37d-21e4d",
+        "request_digest": "73ec9c62f6b941d1dca7923a76892160b207c52a63aa95f0078b96242ecda6bd",
+        "request_fingerprint": 8353223357725491000,
+        "ssh_target": "rog-ts",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a25a12daee-e37d-21e4d"
+      },
+      "stdout": "{\"ok\":true,\"result\":{\"account_alias\":\"qiqian\",\"account_identity_sha256\":\"4fcb4f97b7d29803f8581df82e872f7673990776ba71a151fff8a0a6897c6325\",\"bound_account_configuration_unchanged\":true,\"compute_execute_called\":false,\"credential_loading\":\"original account launcher mechanism only\",\"final_router_state\":\"RECONCILIATION_REQUIRED\",\"new_business_origin_files_created\":0,\"original_files_checked\":{\"private_input_lease_sha256\":\"57988b59cf1a9aa141b6f53fb2edf9e726e67a270565d2775628b8c92c3de62d\",\"private_input_manifest_sha256\":\"26b0559ebeb1e1b1ac065766594e943d37b51fd8f092ad1868d21c6e61942a61\",\"private_input_record_sha256\":\"c797666796eeef33a52888af9f2bd1cf8feafc3c94736762c40bc7eeef382379\"},\"original_router_state\":\"RECONCILIATION_REQUIRED\",\"provider_diagnostic\":{\"account_identity_sha256\":\"4fcb4f97b7d29803f8581df82e872f7673990776ba71a151fff8a0a6897c6325\",\"dataset_ref\":\"alexqipku/hepta-input-5a3086505231f3e9ffa9bd29\",\"error_code\":\"HTTP_ERROR\",\"error_details\":{\"api_error_code\":403,\"api_error_status\":\"PERMISSION_DENIED\",\"denied_permission\":\"datasets.get\",\"http_status\":403,\"remote_effect_unknown\":false,\"rpc_action\":\"input_get\"},\"input_digest\":\"ae8d6a94077af71cb3f15a666d9ea14e0ef28f73aaa6e14a581a14b1da1663d0\",\"ledger_record_sha256_after\":\"c797666796eeef33a52888af9f2bd1cf8feafc3c94736762c40bc7eeef382379\",\"ledger_record_sha256_before\":\"c797666796eeef33a52888af9f2bd1cf8feafc3c94736762c40bc7eeef382379\",\"ledger_record_unchanged\":true,\"ledger_writes\":0,\"logical_provider_mutation\":false,\"no_state_transition\":true,\"observation_is_new_not_reconstructed_historical_HTTP\":true,\"original_identity_preserved\":true,\"original_reservation_released\":false,\"outcome\":\"READ_ERROR\",\"provider_action\":\"input_get\",\"request_id\":\"hc-6dce4fdc5aa86ce8ddb3d1cb65897b874f173fed-inputs\",\"schema\":\"hepta-private-input-provider-diagnostic-v1\",\"task_id\":\"hepta-hcsn75-kaggle-cross-environment-20261209-v1\",\"task_intent_sha256\":\"f331481f1867ea2badac629d65bbcfcd4f3ba47bc6dc413f4fe073db179af5e9\",\"typed_absence\":false,\"upload_or_create_calls\":0,\"wire_transport\":\"existing authenticated Kaggle GetDataset RPC over POST\"},\"provider_request_id\":\"hc-6dce4fdc5aa86ce8ddb3d1cb65897b874f173fed\",\"request_id\":\"hepta-hcsn75-kaggle-cross-environment-20261209-v1\",\"reservation_released\":false,\"router_business_ledger_writes\":0,\"router_record_sha256_after\":\"cb3e51b2fdd6edb9b182fc92586eba938b4331af8c25bb7d16918e11a1cdd9cc\",\"router_record_sha256_before\":\"cb3e51b2fdd6edb9b182fc92586eba938b4331af8c25bb7d16918e11a1cdd9cc\",\"router_record_unchanged\":true,\"same_original_account_lease_forwarded\":true,\"schema\":\"hepta.existing-input.readonly-diagnostic.46c1.v3\",\"sqlite_WAL_read_marks_may_change\":true,\"sqlite_read_only_connection\":true,\"sqlite_synchronization_sidecars_may_be_initialized\":true}}\n",
+      "stderr": "",
+      "stdout_complete": true,
+      "stderr_complete": true
+    }
+  ],
+  "interpretation": {
+    "planned": true,
+    "cloud_execution": false,
+    "model_calls": 0,
+    "private_input_upload_create_calls": 0,
+    "current_input_error": "HTTP 403 PERMISSION_DENIED datasets.get",
+    "original_request_state": "RECONCILIATION_REQUIRED",
+    "reservation_released": false,
+    "diagnosis_is_new_observation": true,
+    "original_http_status_not_reconstructed": true,
+    "eligibility_not_allocation": true
+  }
+}
