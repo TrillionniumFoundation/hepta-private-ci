@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.actual-memory-rejection-perception-loss-colab-order.v1",
+  "recorded_utc": "2026-12-09 15:10:21 UTC",
+  "source_paired_fit": {
+    "path": "qualification-results/continuation-20261209-v9/source-memory-actual-paired-fit/ALL-ORIGINALS.zip",
+    "bytes": 2144501,
+    "sha256": "58655f7918e245efa70fd2c0d5f448559ff8622cebcc441959884f284bde83d6",
+    "verified_originals": 192,
+    "verified_original_bytes": 6747972,
+    "actual_fit_pids": [
+      2990032,
+      2992028
+    ],
+    "candidate_sha256": "fde94c8284423819411e72ff04ed9b474f2c20d39595f3ebc1327128317e4063",
+    "full_numeric_artifacts_identical": true,
+    "old_train_errors": 25,
+    "new_train_errors": 45,
+    "old_validation_errors": 12,
+    "new_validation_errors": 16,
+    "selection": "baseline",
+    "candidate_adopted": false
+  },
+  "perception_training_diagnosis": {
+    "blob": "889e12f6c086ff59856bb51b3773cedbb7de065a",
+    "sha256": "ad08f284683912857b312fd6f29b0eec05fb3f3b7cf9757c11018f488ebed509",
+    "bytes": 876244,
+    "path": "qualification-results/continuation-20261209-v9/perception-train-information/COMPLETE-ORIGINALS.tar.xz",
+    "rows": 274,
+    "old_presence_unique": 161,
+    "old_presence_unavoidable_training_errors": 23,
+    "equal_weight_identifier_simhash_unique": 274,
+    "equal_weight_identifier_simhash_collision_error_lower_bound": 0,
+    "affected_rows": 45,
+    "affected_unique_terms": 747,
+    "affected_term_occurrences": 15630,
+    "retained_term_occurrences": 2,
+    "new_fits": 0
+  },
+  "colab_order": {
+    "blob": "38ca889e8daa024e2e344719fb48de5d8c68a18b",
+    "sha256": "f225408b10f2085cdf7bd58bb5d7cd46244ef466bef418eb8903740fdab2b17c",
+    "bytes": 147069,
+    "path": "qualification-results/continuation-20261209-v9/memory-order-colab-DEV/COMPLETE-CLOUD-ORIGINALS.zip",
+    "request_id": "hepta-memory-order-ablation-colab-sunfo-20261209-v1",
+    "account": "sunfo",
+    "fits": 3,
+    "full_packet_evaluations": 822,
+    "training_errors": {
+      "old_272_on_274": 25,
+      "new_274_original_order": 45,
+      "new_274_stable_old_order": 28
+    },
+    "actual_updates": [
+      725,
+      792,
+      725
+    ],
+    "new_two_material_errors": [
+      0,
+      0,
+      0
+    ],
+    "original_two_packet_sha256_reproduced": true,
+    "full_4290_parameters_retained_each_arm": true,
+    "science_cpu_ns": 923006943,
+    "science_wall_ns": 1026438635,
+    "task_wall_ns": 1118907159,
+    "provider_state": "succeeded",
+    "collection_state": "COLLECTED",
+    "resource_phase": "released",
+    "validation_label_reads": 0,
+    "future_label_reads": 0,
+    "changed_factors": [
+      "old example relative order",
+      "new example positions"
+    ],
+    "new_independent_samples": 0,
+    "adoption": "NO_ADOPTION"
+  },
+  "source_next": {
+    "continuation_result_sha256": "6a51419111055eb741423f0f592df98e78f9a99574206b4889302ff082f30a85",
+    "new_commands": 33,
+    "original_commands": 13,
+    "old_failure_retained": "KeyError('perception')",
+    "original_completed_model_calls_repeated": 0,
+    "selected": "baseline",
+    "actual_next_head_sha256": "72f9de7fe1064fa7ea94824db9a4190f4826a6cd6fd18ab73652a8bfb79d6e69",
+    "task_coverage_complete": false,
+    "common_source_qualification": false,
+    "archive_pending": true
+  },
+  "scientific_conclusion_zh": "真实候选因保持退化被原门拒绝，顺序干预缓解训练退化但仍高于旧模型错误数。固定presence64信息丢失存在精确23错下界。新的等权标识符SimHash仅完成TRAIN输入区分性诊断，泛化尚待实测。",
+  "A_closed": false,
+  "B_closed": false,
+  "D_closed": false,
+  "E_closed": false,
+  "main_merged": false
+}
