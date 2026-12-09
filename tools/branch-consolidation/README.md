@@ -18,6 +18,27 @@ Unmerged, newly created, or advanced branches remain for content-level review.
 The program never replaces source trees, resolves conflicts, changes protection,
 or treats ancestry, a successful cleanup, or a CI job as source qualification.
 
+Before every batch and after each deletion push, the observed live `main` must
+retain the last verified main and all attempted candidate commits. An observed
+fast-forward is accepted after fetching and checking that exact commit. This is
+a post-push observation, not a compare-and-swap on `main`; a no-op main refspec
+cannot lock it, and later administrative changes remain outside the observation.
+If main disappears, is replaced, or cannot be verified, subsequent batches stop
+and the operation attempts to restore original heads from every attempted batch.
+Independent restoration pushes use explicit absent-ref leases, preserving any
+concurrently recreated name and allowing recovery of other names after a refusal.
+Main and branch protection are never changed by recovery.
+
+A failed receipt retains each batch's historical result, pre-recovery absences,
+restoration attempts, exact original heads verified present, and expected versus
+observed SHAs for unrestored heads. It also retains the verified bundle path and
+digest. An unavailable final inventory is reported as unknown, never as successful
+recovery; successful restoration does not turn the failed operation into success.
+`branchesDeleted` contains confirmed successful deletions still observed absent;
+`branchesAbsentAfter` separately records all attempted names observed absent,
+including an unconfirmed push outcome. `deletionStateKnown` is false when the
+final remote inventory is unavailable.
+
 Run `python3 -m unittest -v test_hepta_branch_consolidation.py` in this directory.
 The CLI defaults to no action unless `plan` or `apply` is supplied. Planning
 requires `--selection selection.json`; applying also requires the independently
@@ -60,6 +81,7 @@ selection is a scope declaration, not a source qualification certificate.
 The tool supports up to 100,000 live heads. It previews merges only for selected,
 non-HIA unmerged branches and retains the verified full backup requirement.
 Candidate-head leases do not lock concurrent main rewrites or repository-default
-settings changes. A detected change stops further batches; server-side branch
-protections or a coordinated maintenance window are needed to prevent those
-separate administrative races. No branch protection is bypassed by this tool.
+settings changes. A detected default change stops further batches; a detected main
+lineage loss also triggers the absent-ref recovery described above. Server-side
+branch protections or a coordinated maintenance window are needed to prevent
+those separate administrative races. No branch protection is bypassed by this tool.
