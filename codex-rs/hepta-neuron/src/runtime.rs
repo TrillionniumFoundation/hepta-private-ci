@@ -22,6 +22,7 @@ mod bound;
 #[path = "runtime_inference.rs"]
 mod inference;
 pub use inference::DispatchedNeuronInferenceV1;
+pub use inference::NeuronInferenceDispatchPermitV1;
 pub use inference::PendingNeuronInferenceV1;
 
 #[path = "runtime_output.rs"]

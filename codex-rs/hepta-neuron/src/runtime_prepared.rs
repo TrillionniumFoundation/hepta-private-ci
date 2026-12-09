@@ -143,7 +143,8 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             return Err(NeuronRuntimeError::PreparedInputMismatch);
         }
         validate_model_output(&self.config, &prepared.model)?;
-        self.inference.check_commit(prepared.inference_nonce)?;
+        self.inference
+            .check_before_journal(prepared.inference_nonce)?;
         let receipt = self
             .journal
             .commit(prepared.input.checkpoint_digest, &prepared.tick)?;

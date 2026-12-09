@@ -16,6 +16,8 @@ mod readout_artifact;
 mod registered_readout;
 pub use readout_artifact::CellReconstructionArtifactProfileV1;
 pub use readout_artifact::cell_reconstruction_artifact_manifest_v1;
+pub use registered_readout::RegisteredCellDispatchV1;
+pub use registered_readout::RegisteredCellReadbackV1;
 pub use registered_readout::RegisteredCellReconstructionErrorV1;
 pub use registered_readout::RegisteredCellReconstructionWorkerV1;
 

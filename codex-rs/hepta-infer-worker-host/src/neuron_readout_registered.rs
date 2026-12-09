@@ -202,12 +202,29 @@ impl<O: CellReadoutHostObserverV1> RegisteredCellReconstructionWorkerV1<O> {
         resources: NeuronHostResourceSampleV1,
     ) -> std::result::Result<CellReconstructionExecutionV1, RegisteredCellReconstructionErrorV1>
     {
+        self.execute_with_check(worker, now_unix_ms, plan, signed, resources, |admission| {
+            admission.check(owner)
+        })
+    }
+
+    // Crate-internal: each check is read-only. No public callback can mint
+    // or populate a feature receipt; the original worker remains the only path.
+    fn execute_with_check(
+        &mut self,
+        worker: &mut NeuronMicrobatchWorkerV1,
+        now_unix_ms: u64,
+        plan: &NeuronMicrobatchPlanV1,
+        signed: &SignedFinalUseGrant,
+        resources: NeuronHostResourceSampleV1,
+        mut check: impl FnMut(&mut Admission) -> Result<()>,
+    ) -> std::result::Result<CellReconstructionExecutionV1, RegisteredCellReconstructionErrorV1>
+    {
         use RegisteredCellReconstructionErrorV1 as Failure;
         let mut admission = self
             .admission
             .take()
             .ok_or_else(|| Failure::Admission("registered readout reader is closed".into()))?;
-        admission.check(owner).map_err(Failure::Admission)?;
+        check(&mut admission).map_err(Failure::Admission)?;
         let mut dispatch_failure = None;
         let executed = self.model.execute_authorized_checked(
             worker,
@@ -215,7 +232,7 @@ impl<O: CellReadoutHostObserverV1> RegisteredCellReconstructionWorkerV1<O> {
             plan,
             signed,
             resources,
-            || match admission.check(owner) {
+            || match check(&mut admission) {
                 Ok(()) => Ok(()),
                 Err(error) => {
                     dispatch_failure = Some(error);
@@ -235,7 +252,7 @@ impl<O: CellReadoutHostObserverV1> RegisteredCellReconstructionWorkerV1<O> {
                 });
             }
         };
-        if let Err(cause) = admission.check(owner) {
+        if let Err(cause) = check(&mut admission) {
             return Err(Failure::CompletedUnavailable {
                 cause,
                 historical_execution: Box::new(execution),
@@ -245,3 +262,8 @@ impl<O: CellReadoutHostObserverV1> RegisteredCellReconstructionWorkerV1<O> {
         Ok(execution)
     }
 }
+
+#[path = "neuron_readout_live.rs"]
+mod live;
+pub use live::RegisteredCellDispatchV1;
+pub use live::RegisteredCellReadbackV1;

@@ -23,10 +23,38 @@ use crate::runtime_types::validate_model_output;
 /// execute work. Missing/failed/indeterminate observations retain Cell pending
 /// state. No default implementation claims that absence proves no contact.
 pub trait CellInferenceReadbackPortV1 {
+    /// Some live results retain an artifact eligibility condition until the
+    /// original owner writes its checkpoint. The recorded port supplies the
+    /// read-only check at preview time. Durable legacy results keep their V1
+    /// contract by providing no additional condition.
+    fn checkpoint_fence(
+        &self,
+        _: &crate::DispatchedNeuronInferenceV1,
+    ) -> Result<Option<std::sync::Arc<dyn NeuronCheckpointReadbackFenceV1>>, NeuronModelError> {
+        Ok(None)
+    }
+
     fn read_feature(
         &mut self,
         request: &NeuronFeatureRequestV1,
     ) -> Result<Option<NeuronFeatureReceiptV1>, NeuronModelError>;
+
+    /// The neuron continuation can bind a result to the actual owner attempt,
+    /// rather than a copy of its model request. Legacy durable readback ports
+    /// keep their original behavior. A live-only port rejects bare requests.
+    fn read_dispatched_feature(
+        &mut self,
+        dispatched: &crate::DispatchedNeuronInferenceV1,
+    ) -> Result<Option<NeuronFeatureReceiptV1>, NeuronModelError> {
+        self.read_feature(&dispatched.feature_request())
+    }
+}
+
+/// A read-only application condition retained on the original owner. Its
+/// result can only refuse the ordinary checkpoint path; it never authorizes
+/// dispatch, writes a journal or replaces the owner's own deadline and witness.
+pub trait NeuronCheckpointReadbackFenceV1: Send + Sync {
+    fn check_current(&self) -> Result<(), NeuronModelError>;
 }
 
 pub(crate) fn admission_for_step(

@@ -574,3 +574,6 @@ fn registered_readout_postcheck_keeps_completed_terminal_acknowledgement() {
         historical_execution.execution.metric_sequence
     );
 }
+
+#[path = "neuron_readout_live_tests.rs"]
+mod live;
