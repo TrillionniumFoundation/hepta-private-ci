@@ -1,0 +1,2729 @@
+{
+  "updates": 6,
+  "all_passed": true,
+  "isolated_core_vjps": 72,
+  "parameter_comparisons": 330,
+  "updates_or_new_trajectories": 0,
+  "terminal_categorical_inputs": "48 previously independently verified categorical logit derivatives",
+  "local_core_dependency": "registered sampled core and its local bridge/ordinary backward, with the original recorded innovations",
+  "rows": [
+    {
+      "slot": "slot-00",
+      "update": "update-000",
+      "arm": "joint",
+      "estimator": "target_text_rb",
+      "physical_parameter_gradient_sha": "4debf692d2bf3a7546a93daff2647bccbf3d59b004960d6746816a25211d09e8",
+      "actual_isolated_core_vjps": 12,
+      "forward_max_error": 2.220446049250313e-15,
+      "core_state_max_error": 0.0,
+      "parameter_blocks": [
+        {
+          "parameter": "image_encoder.0.weight",
+          "correct_presence": true,
+          "scalars": 49152,
+          "maximum_absolute_error": 5.684341886080802e-14,
+          "max_error_ratio": 6.309617247060511e-07,
+          "relative_l2": 1.6228439157315398e-15
+        },
+        {
+          "parameter": "image_encoder.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 4.973799150320701e-14,
+          "max_error_ratio": 7.080659314452675e-07,
+          "relative_l2": 6.912688992438584e-16
+        },
+        {
+          "parameter": "audio_encoder.0.weight",
+          "correct_presence": true,
+          "scalars": 65536,
+          "maximum_absolute_error": 0.0,
+          "max_error_ratio": 0.0,
+          "relative_l2": 0.0
+        },
+        {
+          "parameter": "audio_encoder.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.687538997430238e-14,
+          "max_error_ratio": 6.880238982898835e-07,
+          "relative_l2": 1.2613368638783872e-15
+        },
+        {
+          "parameter": "video_encoder.0.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 5.551115123125783e-16,
+          "max_error_ratio": 2.6630282526760682e-08,
+          "relative_l2": 6.206421253751852e-16
+        },
+        {
+          "parameter": "video_encoder.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 2.1316282072803006e-14,
+          "max_error_ratio": 3.7584979347676913e-07,
+          "relative_l2": 6.207969351269116e-16
+        },
+        {
+          "parameter": "token_encoder.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 1.4210854715202004e-14,
+          "max_error_ratio": 3.7899744501120565e-07,
+          "relative_l2": 9.953904122465184e-16
+        },
+        {
+          "parameter": "encoder_fusion.0.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 8.526512829121202e-14,
+          "max_error_ratio": 1.6649857951014927e-06,
+          "relative_l2": 8.885305545391013e-16
+        },
+        {
+          "parameter": "encoder_fusion.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 4.263256414560601e-14,
+          "max_error_ratio": 7.528078585686018e-07,
+          "relative_l2": 8.57600576827831e-16
+        },
+        {
+          "parameter": "initial_slots.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 1.687538997430238e-14,
+          "max_error_ratio": 7.060522353971282e-07,
+          "relative_l2": 1.0495392935589797e-15
+        },
+        {
+          "parameter": "initial_slots.bias",
+          "correct_presence": true,
+          "scalars": 128,
+          "maximum_absolute_error": 1.7763568394002505e-14,
+          "max_error_ratio": 6.731377737168497e-07,
+          "relative_l2": 1.0307250245091974e-15
+        },
+        {
+          "parameter": "core.layers.0.drift_bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 8.326672684688674e-17,
+          "max_error_ratio": 4.074773563757509e-09,
+          "relative_l2": 1.783582478388996e-16
+        },
+        {
+          "parameter": "core.layers.0.raw_diffusion",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 5.551115123125783e-17,
+          "max_error_ratio": 2.6913415952146882e-09,
+          "relative_l2": 1.6104757006860999e-16
+        },
+        {
+          "parameter": "core.layers.0.raw_recovery",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 3.469446951953614e-18,
+          "max_error_ratio": 1.7330064923201415e-10,
+          "relative_l2": 1.2251249857440796e-16
+        },
+        {
+          "parameter": "core.layers.0.raw_regeneration",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.3877787807814457e-17,
+          "max_error_ratio": 6.903140676323967e-10,
+          "relative_l2": 1.1699601188977789e-16
+        },
+        {
+          "parameter": "core.layers.0.raw_adaptation",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 3.469446951953614e-18,
+          "max_error_ratio": 1.7319377607368365e-10,
+          "relative_l2": 5.269015670403591e-17
+        },
+        {
+          "parameter": "core.layers.0.raw_adaptation_decay",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 4.336808689942018e-19,
+          "max_error_ratio": 2.1679133244529782e-11,
+          "relative_l2": 7.812509923048905e-17
+        },
+        {
+          "parameter": "core.layers.0.raw_content_rate",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.4988010832439613e-15,
+          "max_error_ratio": 7.20479742608967e-08,
+          "relative_l2": 8.928303623577523e-16
+        },
+        {
+          "parameter": "core.layers.0.raw_boundary",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 8.326672684688674e-17,
+          "max_error_ratio": 4.0738543278029256e-09,
+          "relative_l2": 1.528784994665391e-16
+        },
+        {
+          "parameter": "core.layers.0.drift_input.weight",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 1.1102230246251565e-16,
+          "max_error_ratio": 5.324548920686722e-09,
+          "relative_l2": 1.4160598107920067e-16
+        },
+        {
+          "parameter": "core.layers.0.channel_gates.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 1.3877787807814457e-17,
+          "max_error_ratio": 6.89508443823278e-10,
+          "relative_l2": 1.084128865718611e-16
+        },
+        {
+          "parameter": "core.layers.0.channel_gates.bias",
+          "correct_presence": true,
+          "scalars": 64,
+          "maximum_absolute_error": 6.938893903907228e-18,
+          "max_error_ratio": 3.455746302729587e-10,
+          "relative_l2": 1.2871083664557928e-16
+        },
+        {
+          "parameter": "core.layers.0.content_input.weight",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 2.1316282072803006e-14,
+          "max_error_ratio": 3.939166208779271e-07,
+          "relative_l2": 7.498560192924066e-16
+        },
+        {
+          "parameter": "core.layers.0.content_input.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 7.105427357601002e-15,
+          "max_error_ratio": 2.0813331882992295e-07,
+          "relative_l2": 7.377663180964194e-16
+        },
+        {
+          "parameter": "core.layers.0.content_state.weight",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 7.993605777301127e-15,
+          "max_error_ratio": 2.4815948024344477e-07,
+          "relative_l2": 7.686597365250146e-16
+        },
+        {
+          "parameter": "core.layers.0.output.weight",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 1.509903313490213e-14,
+          "max_error_ratio": 5.066968020176751e-07,
+          "relative_l2": 9.079639764591274e-16
+        },
+        {
+          "parameter": "core.layers.0.norm.weight",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 2.9976021664879227e-15,
+          "max_error_ratio": 1.4041997917115006e-07,
+          "relative_l2": 4.952673266578865e-16
+        },
+        {
+          "parameter": "core.layers.0.norm.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 4.440892098500626e-15,
+          "max_error_ratio": 1.4368381391265493e-07,
+          "relative_l2": 5.569452239608143e-16
+        },
+        {
+          "parameter": "action_embedding.weight",
+          "correct_presence": true,
+          "scalars": 160,
+          "maximum_absolute_error": 1.5987211554602254e-14,
+          "max_error_ratio": 4.193994178471646e-07,
+          "relative_l2": 7.880550404297022e-16
+        },
+        {
+          "parameter": "feedback_projection.weight",
+          "correct_presence": true,
+          "scalars": 96,
+          "maximum_absolute_error": 0.0,
+          "max_error_ratio": 0.0,
+          "relative_l2": 0.0
+        },
+        {
+          "parameter": "feedback_projection.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.5987211554602254e-14,
+          "max_error_ratio": 4.193994178471646e-07,
+          "relative_l2": 7.880550404297022e-16
+        },
+        {
+          "parameter": "transition_input.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 1.865174681370263e-14,
+          "max_error_ratio": 5.666556068306005e-07,
+          "relative_l2": 8.082140474271466e-16
+        },
+        {
+          "parameter": "transition_input.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.5987211554602254e-14,
+          "max_error_ratio": 4.193994178471646e-07,
+          "relative_l2": 7.880550404297022e-16
+        },
+        {
+          "parameter": "adapters.image.0.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 5.10702591327572e-15,
+          "max_error_ratio": 2.4198348728434986e-07,
+          "relative_l2": 3.295476071978711e-15
+        },
+        {
+          "parameter": "adapters.image.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 4.9960036108132044e-15,
+          "max_error_ratio": 2.377936281963683e-07,
+          "relative_l2": 3.4008155052039895e-15
+        },
+        {
+          "parameter": "adapters.audio.0.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 1.3322676295501878e-14,
+          "max_error_ratio": 5.608554262857523e-07,
+          "relative_l2": 1.0747169434658373e-15
+        },
+        {
+          "parameter": "adapters.audio.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.2434497875801753e-14,
+          "max_error_ratio": 5.188350939713079e-07,
+          "relative_l2": 1.0684519579642084e-15
+        },
+        {
+          "parameter": "adapters.video.0.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 1.687538997430238e-14,
+          "max_error_ratio": 6.638846982179473e-07,
+          "relative_l2": 1.4597623642863781e-15
+        },
+        {
+          "parameter": "adapters.video.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.5987211554602254e-14,
+          "max_error_ratio": 5.131318914500654e-07,
+          "relative_l2": 1.4369938922418192e-15
+        },
+        {
+          "parameter": "adapters.text.0.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 4.996003610813204e-16,
+          "max_error_ratio": 2.4555721542494598e-08,
+          "relative_l2": 7.407882895848546e-16
+        },
+        {
+          "parameter": "adapters.text.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 4.440892098500626e-16,
+          "max_error_ratio": 2.181526113135399e-08,
+          "relative_l2": 7.036661100197804e-16
+        },
+        {
+          "parameter": "emissions.image.0.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 1.9539925233402755e-14,
+          "max_error_ratio": 4.4973083640711453e-07,
+          "relative_l2": 1.5859498418882471e-15
+        },
+        {
+          "parameter": "emissions.image.0.bias",
+          "correct_presence": true,
+          "scalars": 64,
+          "maximum_absolute_error": 1.1546319456101628e-14,
+          "max_error_ratio": 3.3006821619157035e-07,
+          "relative_l2": 1.6103647534749375e-15
+        },
+        {
+          "parameter": "emissions.image.2.weight",
+          "correct_presence": true,
+          "scalars": 49152,
+          "maximum_absolute_error": 4.440892098500626e-15,
+          "max_error_ratio": 1.759277733973611e-07,
+          "relative_l2": 1.827222244659794e-16
+        },
+        {
+          "parameter": "emissions.image.2.bias",
+          "correct_presence": true,
+          "scalars": 768,
+          "maximum_absolute_error": 3.552713678800501e-15,
+          "max_error_ratio": 1.0416936550855769e-07,
+          "relative_l2": 1.714037915630887e-16
+        },
+        {
+          "parameter": "emissions.audio.0.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 5.684341886080802e-14,
+          "max_error_ratio": 1.153003266246386e-06,
+          "relative_l2": 1.571810341608243e-15
+        },
+        {
+          "parameter": "emissions.audio.0.bias",
+          "correct_presence": true,
+          "scalars": 64,
+          "maximum_absolute_error": 5.3290705182007514e-14,
+          "max_error_ratio": 1.118574529494172e-06,
+          "relative_l2": 1.5699936005153932e-15
+        },
+        {
+          "parameter": "emissions.audio.2.weight",
+          "correct_presence": true,
+          "scalars": 65536,
+          "maximum_absolute_error": 3.552713678800501e-15,
+          "max_error_ratio": 1.197633405402695e-07,
+          "relative_l2": 2.5952982023395557e-16
+        },
+        {
+          "parameter": "emissions.audio.2.bias",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 2.6645352591003757e-15,
+          "max_error_ratio": 7.903987080924232e-08,
+          "relative_l2": 1.5292345452869742e-16
+        },
+        {
+          "parameter": "emissions.video.0.weight",
+          "correct_presence": true,
+          "scalars": 6144,
+          "maximum_absolute_error": 7.460698725481052e-14,
+          "max_error_ratio": 2.998768408690131e-06,
+          "relative_l2": 2.4931679215914316e-15
+        },
+        {
+          "parameter": "emissions.video.0.bias",
+          "correct_presence": true,
+          "scalars": 96,
+          "maximum_absolute_error": 5.3290705182007514e-14,
+          "max_error_ratio": 2.0992557578853445e-06,
+          "relative_l2": 2.5242837836757157e-15
+        },
+        {
+          "parameter": "emissions.video.2.weight",
+          "correct_presence": true,
+          "scalars": 294912,
+          "maximum_absolute_error": 5.329070518200751e-15,
+          "max_error_ratio": 1.617989381452969e-07,
+          "relative_l2": 1.8451735030244197e-16
+        },
+        {
+          "parameter": "emissions.video.2.bias",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 3.552713678800501e-15,
+          "max_error_ratio": 9.067764747651583e-08,
+          "relative_l2": 1.5251582818882898e-16
+        },
+        {
+          "parameter": "emissions.text.weight",
+          "correct_presence": true,
+          "scalars": 5120,
+          "maximum_absolute_error": 1.3877787807814457e-17,
+          "max_error_ratio": 6.90850800117523e-10,
+          "relative_l2": 9.464118006670337e-17
+        },
+        {
+          "parameter": "emissions.text.bias",
+          "correct_presence": true,
+          "scalars": 80,
+          "maximum_absolute_error": 3.469446951953614e-18,
+          "max_error_ratio": 1.7321663246720233e-10,
+          "relative_l2": 8.440998793004046e-17
+        }
+      ],
+      "all_within_gate": true
+    },
+    {
+      "slot": "slot-00",
+      "update": "update-001",
+      "arm": "joint",
+      "estimator": "target_text_rb",
+      "physical_parameter_gradient_sha": "31684d506285d8a592c84396c0885e18ce19fcc087d00598e9cd1187bb659cd1",
+      "actual_isolated_core_vjps": 12,
+      "forward_max_error": 2.220446049250313e-15,
+      "core_state_max_error": 0.0,
+      "parameter_blocks": [
+        {
+          "parameter": "image_encoder.0.weight",
+          "correct_presence": true,
+          "scalars": 49152,
+          "maximum_absolute_error": 0.0,
+          "max_error_ratio": 0.0,
+          "relative_l2": 0.0
+        },
+        {
+          "parameter": "image_encoder.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 4.547473508864641e-13,
+          "max_error_ratio": 1.4072234413773798e-05,
+          "relative_l2": 5.145841697977284e-15
+        },
+        {
+          "parameter": "audio_encoder.0.weight",
+          "correct_presence": true,
+          "scalars": 65536,
+          "maximum_absolute_error": 0.0,
+          "max_error_ratio": 0.0,
+          "relative_l2": 0.0
+        },
+        {
+          "parameter": "audio_encoder.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.4210854715202004e-13,
+          "max_error_ratio": 3.166211702610116e-06,
+          "relative_l2": 1.0515810196471688e-15
+        },
+        {
+          "parameter": "video_encoder.0.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 2.6645352591003757e-15,
+          "max_error_ratio": 1.2266577592345046e-07,
+          "relative_l2": 2.9539560902335512e-15
+        },
+        {
+          "parameter": "video_encoder.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 9.947598300641403e-14,
+          "max_error_ratio": 2.714749966927919e-06,
+          "relative_l2": 2.8979699317069077e-15
+        },
+        {
+          "parameter": "token_encoder.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 1.7763568394002505e-14,
+          "max_error_ratio": 6.155185199987225e-07,
+          "relative_l2": 1.96224384560148e-15
+        },
+        {
+          "parameter": "encoder_fusion.0.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 2.8421709430404007e-13,
+          "max_error_ratio": 4.785149616904859e-06,
+          "relative_l2": 1.6359386359009466e-15
+        },
+        {
+          "parameter": "encoder_fusion.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 2.8421709430404007e-13,
+          "max_error_ratio": 4.7163618002038366e-06,
+          "relative_l2": 1.5896599847204438e-15
+        },
+        {
+          "parameter": "initial_slots.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 1.4210854715202004e-14,
+          "max_error_ratio": 3.9411460235506837e-07,
+          "relative_l2": 1.06298592024148e-15
+        },
+        {
+          "parameter": "initial_slots.bias",
+          "correct_presence": true,
+          "scalars": 128,
+          "maximum_absolute_error": 3.552713678800501e-14,
+          "max_error_ratio": 6.418414714007001e-07,
+          "relative_l2": 1.0696142307989667e-15
+        },
+        {
+          "parameter": "core.layers.0.drift_bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 5.551115123125783e-17,
+          "max_error_ratio": 2.7282090894529415e-09,
+          "relative_l2": 1.6439230041210737e-16
+        },
+        {
+          "parameter": "core.layers.0.raw_diffusion",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 2.7755575615628914e-17,
+          "max_error_ratio": 1.370514316811969e-09,
+          "relative_l2": 1.3897004924081514e-16
+        },
+        {
+          "parameter": "core.layers.0.raw_recovery",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 3.469446951953614e-18,
+          "max_error_ratio": 1.7326513799991755e-10,
+          "relative_l2": 1.061086914820441e-16
+        },
+        {
+          "parameter": "core.layers.0.raw_regeneration",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 3.469446951953614e-18,
+          "max_error_ratio": 1.7344381184944667e-10,
+          "relative_l2": 8.009499739456493e-17
+        },
+        {
+          "parameter": "core.layers.0.raw_adaptation",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 6.938893903907228e-18,
+          "max_error_ratio": 3.452853851522415e-10,
+          "relative_l2": 1.251640967102406e-16
+        },
+        {
+          "parameter": "core.layers.0.raw_adaptation_decay",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 0.0,
+          "max_error_ratio": 0.0,
+          "relative_l2": 0.0
+        },
+        {
+          "parameter": "core.layers.0.raw_content_rate",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 2.886579864025407e-15,
+          "max_error_ratio": 1.2364413932658535e-07,
+          "relative_l2": 1.497423567099743e-15
+        },
+        {
+          "parameter": "core.layers.0.raw_boundary",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 5.551115123125783e-17,
+          "max_error_ratio": 2.710728007037354e-09,
+          "relative_l2": 1.5623959862513468e-16
+        },
+        {
+          "parameter": "core.layers.0.drift_input.weight",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 1.6653345369377348e-16,
+          "max_error_ratio": 8.107227599629877e-09,
+          "relative_l2": 1.5581818004958328e-16
+        },
+        {
+          "parameter": "core.layers.0.channel_gates.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 1.3877787807814457e-17,
+          "max_error_ratio": 6.914843543881063e-10,
+          "relative_l2": 1.1705689341900988e-16
+        },
+        {
+          "parameter": "core.layers.0.channel_gates.bias",
+          "correct_presence": true,
+          "scalars": 64,
+          "maximum_absolute_error": 3.469446951953614e-18,
+          "max_error_ratio": 1.7295799175110295e-10,
+          "relative_l2": 9.478132142493759e-17
+        },
+        {
+          "parameter": "core.layers.0.content_input.weight",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 5.950795411990839e-14,
+          "max_error_ratio": 1.8116577839785077e-06,
+          "relative_l2": 1.4381240405103741e-15
+        },
+        {
+          "parameter": "core.layers.0.content_input.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 2.531308496145357e-14,
+          "max_error_ratio": 9.906366417858966e-07,
+          "relative_l2": 1.4534435931490925e-15
+        },
+        {
+          "parameter": "core.layers.0.content_state.weight",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 1.2434497875801753e-14,
+          "max_error_ratio": 4.2995309875539533e-07,
+          "relative_l2": 1.1088006545910759e-15
+        },
+        {
+          "parameter": "core.layers.0.output.weight",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 3.197442310920451e-14,
+          "max_error_ratio": 1.0833974237527056e-06,
+          "relative_l2": 1.329757322983769e-15
+        },
+        {
+          "parameter": "core.layers.0.norm.weight",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.4210854715202004e-14,
+          "max_error_ratio": 5.708190730686329e-07,
+          "relative_l2": 1.255645270373209e-15
+        },
+        {
+          "parameter": "core.layers.0.norm.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.9539925233402755e-14,
+          "max_error_ratio": 6.935110652156755e-07,
+          "relative_l2": 1.2653527392966572e-15
+        },
+        {
+          "parameter": "action_embedding.weight",
+          "correct_presence": true,
+          "scalars": 160,
+          "maximum_absolute_error": 6.039613253960852e-14,
+          "max_error_ratio": 1.066029145155484e-06,
+          "relative_l2": 1.453650316544943e-15
+        },
+        {
+          "parameter": "feedback_projection.weight",
+          "correct_presence": true,
+          "scalars": 96,
+          "maximum_absolute_error": 0.0,
+          "max_error_ratio": 0.0,
+          "relative_l2": 0.0
+        },
+        {
+          "parameter": "feedback_projection.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 6.039613253960852e-14,
+          "max_error_ratio": 1.066029145155484e-06,
+          "relative_l2": 1.453650316544943e-15
+        },
+        {
+          "parameter": "transition_input.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 4.618527782440651e-14,
+          "max_error_ratio": 1.043567065731709e-06,
+          "relative_l2": 1.3703615402799896e-15
+        },
+        {
+          "parameter": "transition_input.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 6.039613253960852e-14,
+          "max_error_ratio": 1.066029145155484e-06,
+          "relative_l2": 1.453650316544943e-15
+        },
+        {
+          "parameter": "adapters.image.0.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 7.105427357601002e-15,
+          "max_error_ratio": 1.9775897977305676e-07,
+          "relative_l2": 5.255606657359478e-16
+        },
+        {
+          "parameter": "adapters.image.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 3.7192471324942744e-15,
+          "max_error_ratio": 1.8399887595368128e-07,
+          "relative_l2": 4.738287677665208e-16
+        },
+        {
+          "parameter": "adapters.audio.0.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 1.9539925233402755e-14,
+          "max_error_ratio": 5.105852869670021e-07,
+          "relative_l2": 1.0399256718930361e-15
+        },
+        {
+          "parameter": "adapters.audio.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.7763568394002505e-14,
+          "max_error_ratio": 4.549574861026898e-07,
+          "relative_l2": 1.076388980004508e-15
+        },
+        {
+          "parameter": "adapters.video.0.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 2.3092638912203256e-14,
+          "max_error_ratio": 5.246477761061357e-07,
+          "relative_l2": 1.1206540395328258e-15
+        },
+        {
+          "parameter": "adapters.video.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 2.1316282072803006e-14,
+          "max_error_ratio": 4.83450060273174e-07,
+          "relative_l2": 1.065708607869508e-15
+        },
+        {
+          "parameter": "adapters.text.0.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 2.6645352591003757e-15,
+          "max_error_ratio": 1.1563611065545783e-07,
+          "relative_l2": 1.3083736535676754e-15
+        },
+        {
+          "parameter": "adapters.text.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 2.4424906541753444e-15,
+          "max_error_ratio": 1.046201989496881e-07,
+          "relative_l2": 1.3098746750687201e-15
+        },
+        {
+          "parameter": "emissions.image.0.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 1.5987211554602254e-14,
+          "max_error_ratio": 4.409478557584396e-07,
+          "relative_l2": 1.0857006669757045e-15
+        },
+        {
+          "parameter": "emissions.image.0.bias",
+          "correct_presence": true,
+          "scalars": 64,
+          "maximum_absolute_error": 1.5987211554602254e-14,
+          "max_error_ratio": 4.404664678696511e-07,
+          "relative_l2": 1.1299511008126296e-15
+        },
+        {
+          "parameter": "emissions.image.2.weight",
+          "correct_presence": true,
+          "scalars": 49152,
+          "maximum_absolute_error": 3.552713678800501e-15,
+          "max_error_ratio": 1.0402169767373086e-07,
+          "relative_l2": 1.8698393695634284e-16
+        },
+        {
+          "parameter": "emissions.image.2.bias",
+          "correct_presence": true,
+          "scalars": 768,
+          "maximum_absolute_error": 2.6645352591003757e-15,
+          "max_error_ratio": 8.098946248591389e-08,
+          "relative_l2": 1.6819765220856646e-16
+        },
+        {
+          "parameter": "emissions.audio.0.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 1.9539925233402755e-14,
+          "max_error_ratio": 7.03304277034935e-07,
+          "relative_l2": 1.1894973309948315e-15
+        },
+        {
+          "parameter": "emissions.audio.0.bias",
+          "correct_presence": true,
+          "scalars": 64,
+          "maximum_absolute_error": 1.687538997430238e-14,
+          "max_error_ratio": 6.831069656463241e-07,
+          "relative_l2": 1.1879138222424903e-15
+        },
+        {
+          "parameter": "emissions.audio.2.weight",
+          "correct_presence": true,
+          "scalars": 65536,
+          "maximum_absolute_error": 1.9984014443252818e-15,
+          "max_error_ratio": 9.796193612343218e-08,
+          "relative_l2": 2.758750582381658e-16
+        },
+        {
+          "parameter": "emissions.audio.2.bias",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 2.6645352591003757e-15,
+          "max_error_ratio": 9.302610249747508e-08,
+          "relative_l2": 1.629202031309531e-16
+        },
+        {
+          "parameter": "emissions.video.0.weight",
+          "correct_presence": true,
+          "scalars": 6144,
+          "maximum_absolute_error": 7.815970093361102e-14,
+          "max_error_ratio": 2.9397601075947667e-06,
+          "relative_l2": 2.550968021636405e-15
+        },
+        {
+          "parameter": "emissions.video.0.bias",
+          "correct_presence": true,
+          "scalars": 96,
+          "maximum_absolute_error": 7.815970093361102e-14,
+          "max_error_ratio": 2.8133861062704778e-06,
+          "relative_l2": 2.5766545207930475e-15
+        },
+        {
+          "parameter": "emissions.video.2.weight",
+          "correct_presence": true,
+          "scalars": 294912,
+          "maximum_absolute_error": 3.552713678800501e-15,
+          "max_error_ratio": 1.082825060240379e-07,
+          "relative_l2": 1.9078091961036843e-16
+        },
+        {
+          "parameter": "emissions.video.2.bias",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 2.220446049250313e-15,
+          "max_error_ratio": 8.02481893696412e-08,
+          "relative_l2": 1.5846269768765667e-16
+        },
+        {
+          "parameter": "emissions.text.weight",
+          "correct_presence": true,
+          "scalars": 5120,
+          "maximum_absolute_error": 6.938893903907228e-18,
+          "max_error_ratio": 3.4586134358724223e-10,
+          "relative_l2": 9.029484665567216e-17
+        },
+        {
+          "parameter": "emissions.text.bias",
+          "correct_presence": true,
+          "scalars": 80,
+          "maximum_absolute_error": 6.938893903907228e-18,
+          "max_error_ratio": 3.455549200517044e-10,
+          "relative_l2": 1.1744161723454448e-16
+        }
+      ],
+      "all_within_gate": true
+    },
+    {
+      "slot": "slot-00",
+      "update": "update-002",
+      "arm": "joint",
+      "estimator": "target_text_rb",
+      "physical_parameter_gradient_sha": "7c93d5825cef4bd6ff8e65300661931a6cc6b7d8a0191caf0816e4edd44f8183",
+      "actual_isolated_core_vjps": 12,
+      "forward_max_error": 3.552713678800501e-15,
+      "core_state_max_error": 0.0,
+      "parameter_blocks": [
+        {
+          "parameter": "image_encoder.0.weight",
+          "correct_presence": true,
+          "scalars": 49152,
+          "maximum_absolute_error": 5.400124791776761e-13,
+          "max_error_ratio": 1.6209860578698943e-05,
+          "relative_l2": 2.0170691821323963e-14
+        },
+        {
+          "parameter": "image_encoder.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 5.120348589571222e-13,
+          "max_error_ratio": 2.003955979771873e-05,
+          "relative_l2": 1.5969366787980825e-14
+        },
+        {
+          "parameter": "audio_encoder.0.weight",
+          "correct_presence": true,
+          "scalars": 65536,
+          "maximum_absolute_error": 1.7631295728959273e-15,
+          "max_error_ratio": 8.815379170298673e-08,
+          "relative_l2": 2.431465404771579e-15
+        },
+        {
+          "parameter": "audio_encoder.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.7631295728959273e-15,
+          "max_error_ratio": 8.815379170298673e-08,
+          "relative_l2": 2.432562599677148e-15
+        },
+        {
+          "parameter": "video_encoder.0.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 6.779021788361206e-13,
+          "max_error_ratio": 3.2892551777557465e-05,
+          "relative_l2": 8.024077126285511e-15
+        },
+        {
+          "parameter": "video_encoder.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 7.638334409421077e-14,
+          "max_error_ratio": 2.2412662925491155e-06,
+          "relative_l2": 4.480043240081604e-15
+        },
+        {
+          "parameter": "token_encoder.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 1.3322676295501878e-15,
+          "max_error_ratio": 5.67887554429312e-08,
+          "relative_l2": 2.8283877719317896e-16
+        },
+        {
+          "parameter": "encoder_fusion.0.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 6.608047442568932e-13,
+          "max_error_ratio": 7.5272908199252875e-06,
+          "relative_l2": 1.74170351728696e-15
+        },
+        {
+          "parameter": "encoder_fusion.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.7763568394002505e-14,
+          "max_error_ratio": 3.41051474916532e-07,
+          "relative_l2": 2.658346292511936e-16
+        },
+        {
+          "parameter": "initial_slots.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 5.684341886080802e-14,
+          "max_error_ratio": 5.823611669135917e-07,
+          "relative_l2": 7.875651691199206e-16
+        },
+        {
+          "parameter": "initial_slots.bias",
+          "correct_presence": true,
+          "scalars": 128,
+          "maximum_absolute_error": 4.263256414560601e-14,
+          "max_error_ratio": 5.494052128365066e-07,
+          "relative_l2": 8.356701793993174e-16
+        },
+        {
+          "parameter": "core.layers.0.drift_bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.1102230246251565e-16,
+          "max_error_ratio": 5.3183674165154795e-09,
+          "relative_l2": 2.0884061024263142e-16
+        },
+        {
+          "parameter": "core.layers.0.raw_diffusion",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.1102230246251565e-16,
+          "max_error_ratio": 5.391649144337025e-09,
+          "relative_l2": 1.879993279876791e-16
+        },
+        {
+          "parameter": "core.layers.0.raw_recovery",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 3.469446951953614e-18,
+          "max_error_ratio": 1.7318433111955794e-10,
+          "relative_l2": 1.4863157019277428e-16
+        },
+        {
+          "parameter": "core.layers.0.raw_regeneration",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.3877787807814457e-17,
+          "max_error_ratio": 6.914269513467778e-10,
+          "relative_l2": 6.744561903156151e-17
+        },
+        {
+          "parameter": "core.layers.0.raw_adaptation",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.3877787807814457e-17,
+          "max_error_ratio": 6.890946054109326e-10,
+          "relative_l2": 1.2261910956247057e-16
+        },
+        {
+          "parameter": "core.layers.0.raw_adaptation_decay",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 2.710505431213761e-20,
+          "max_error_ratio": 1.3552460322055203e-12,
+          "relative_l2": 4.862318437018161e-18
+        },
+        {
+          "parameter": "core.layers.0.raw_content_rate",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 8.881784197001252e-16,
+          "max_error_ratio": 3.945221426105279e-08,
+          "relative_l2": 5.298148345224975e-16
+        },
+        {
+          "parameter": "core.layers.0.raw_boundary",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 2.220446049250313e-16,
+          "max_error_ratio": 1.0387357318247924e-08,
+          "relative_l2": 2.6475191360795437e-16
+        },
+        {
+          "parameter": "core.layers.0.drift_input.weight",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 1.6653345369377348e-16,
+          "max_error_ratio": 8.09205304375349e-09,
+          "relative_l2": 1.854843379244335e-16
+        },
+        {
+          "parameter": "core.layers.0.channel_gates.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 1.3877787807814457e-17,
+          "max_error_ratio": 6.910865934911162e-10,
+          "relative_l2": 1.0047796152260293e-16
+        },
+        {
+          "parameter": "core.layers.0.channel_gates.bias",
+          "correct_presence": true,
+          "scalars": 64,
+          "maximum_absolute_error": 1.3877787807814457e-17,
+          "max_error_ratio": 6.894702727410262e-10,
+          "relative_l2": 1.4663307279365312e-16
+        },
+        {
+          "parameter": "core.layers.0.content_input.weight",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 1.4210854715202004e-14,
+          "max_error_ratio": 3.41039010037958e-07,
+          "relative_l2": 6.340404440142404e-16
+        },
+        {
+          "parameter": "core.layers.0.content_input.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 5.329070518200751e-15,
+          "max_error_ratio": 1.4820121895373513e-07,
+          "relative_l2": 6.352480394613837e-16
+        },
+        {
+          "parameter": "core.layers.0.content_state.weight",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 6.661338147750939e-15,
+          "max_error_ratio": 2.652315591326154e-07,
+          "relative_l2": 6.915482112843904e-16
+        },
+        {
+          "parameter": "core.layers.0.output.weight",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 1.509903313490213e-14,
+          "max_error_ratio": 5.88855421466938e-07,
+          "relative_l2": 8.119947378410069e-16
+        },
+        {
+          "parameter": "core.layers.0.norm.weight",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.7763568394002505e-14,
+          "max_error_ratio": 2.845465788095502e-07,
+          "relative_l2": 6.757992514118482e-16
+        },
+        {
+          "parameter": "core.layers.0.norm.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 5.329070518200751e-15,
+          "max_error_ratio": 1.6748980770644897e-07,
+          "relative_l2": 5.470335320405695e-16
+        },
+        {
+          "parameter": "action_embedding.weight",
+          "correct_presence": true,
+          "scalars": 160,
+          "maximum_absolute_error": 2.1316282072803006e-14,
+          "max_error_ratio": 4.6981053654399673e-07,
+          "relative_l2": 7.863618584849992e-16
+        },
+        {
+          "parameter": "feedback_projection.weight",
+          "correct_presence": true,
+          "scalars": 96,
+          "maximum_absolute_error": 0.0,
+          "max_error_ratio": 0.0,
+          "relative_l2": 0.0
+        },
+        {
+          "parameter": "feedback_projection.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 2.1316282072803006e-14,
+          "max_error_ratio": 4.6981053654399673e-07,
+          "relative_l2": 7.863618584849992e-16
+        },
+        {
+          "parameter": "transition_input.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 2.3092638912203256e-14,
+          "max_error_ratio": 5.161990289023316e-07,
+          "relative_l2": 7.705332836988377e-16
+        },
+        {
+          "parameter": "transition_input.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 2.1316282072803006e-14,
+          "max_error_ratio": 4.6981053654399673e-07,
+          "relative_l2": 7.863618584849992e-16
+        },
+        {
+          "parameter": "adapters.image.0.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 1.3322676295501878e-14,
+          "max_error_ratio": 4.361955041431976e-07,
+          "relative_l2": 1.6745706952744161e-15
+        },
+        {
+          "parameter": "adapters.image.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 9.769962616701378e-15,
+          "max_error_ratio": 3.147707758468505e-07,
+          "relative_l2": 1.5196416914556963e-15
+        },
+        {
+          "parameter": "adapters.audio.0.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 1.2434497875801753e-14,
+          "max_error_ratio": 4.0949903599454617e-07,
+          "relative_l2": 8.96467450364161e-16
+        },
+        {
+          "parameter": "adapters.audio.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.1546319456101628e-14,
+          "max_error_ratio": 3.7974910756930163e-07,
+          "relative_l2": 8.81529313344372e-16
+        },
+        {
+          "parameter": "adapters.video.0.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 2.842170943040401e-14,
+          "max_error_ratio": 3.5529814763947987e-07,
+          "relative_l2": 6.180331271976394e-16
+        },
+        {
+          "parameter": "adapters.video.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.7763568394002505e-14,
+          "max_error_ratio": 2.312050106282944e-07,
+          "relative_l2": 5.937486021315076e-16
+        },
+        {
+          "parameter": "adapters.text.0.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 8.881784197001252e-16,
+          "max_error_ratio": 4.195752868876347e-08,
+          "relative_l2": 7.420138571860666e-16
+        },
+        {
+          "parameter": "adapters.text.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 4.440892098500626e-16,
+          "max_error_ratio": 2.097550058891544e-08,
+          "relative_l2": 6.968487745252679e-16
+        },
+        {
+          "parameter": "emissions.image.0.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 4.796163466380676e-14,
+          "max_error_ratio": 9.894044597139052e-07,
+          "relative_l2": 1.7263533403475953e-15
+        },
+        {
+          "parameter": "emissions.image.0.bias",
+          "correct_presence": true,
+          "scalars": 64,
+          "maximum_absolute_error": 3.197442310920451e-14,
+          "max_error_ratio": 8.36609886503645e-07,
+          "relative_l2": 1.778730450704454e-15
+        },
+        {
+          "parameter": "emissions.image.2.weight",
+          "correct_presence": true,
+          "scalars": 49152,
+          "maximum_absolute_error": 5.329070518200751e-15,
+          "max_error_ratio": 1.988259676055807e-07,
+          "relative_l2": 1.823228661314946e-16
+        },
+        {
+          "parameter": "emissions.image.2.bias",
+          "correct_presence": true,
+          "scalars": 768,
+          "maximum_absolute_error": 3.552713678800501e-15,
+          "max_error_ratio": 1.092596399517451e-07,
+          "relative_l2": 1.5632172956056385e-16
+        },
+        {
+          "parameter": "emissions.audio.0.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 4.884981308350689e-14,
+          "max_error_ratio": 1.6880899354332476e-06,
+          "relative_l2": 1.1324210414396991e-15
+        },
+        {
+          "parameter": "emissions.audio.0.bias",
+          "correct_presence": true,
+          "scalars": 64,
+          "maximum_absolute_error": 3.8191672047105385e-14,
+          "max_error_ratio": 1.3825593402166198e-06,
+          "relative_l2": 1.0935786855061089e-15
+        },
+        {
+          "parameter": "emissions.audio.2.weight",
+          "correct_presence": true,
+          "scalars": 65536,
+          "maximum_absolute_error": 5.329070518200751e-15,
+          "max_error_ratio": 2.3520089302670382e-07,
+          "relative_l2": 2.2485943033030935e-16
+        },
+        {
+          "parameter": "emissions.audio.2.bias",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 3.9968028886505635e-15,
+          "max_error_ratio": 1.6910414539643246e-07,
+          "relative_l2": 1.511982890795902e-16
+        },
+        {
+          "parameter": "emissions.video.0.weight",
+          "correct_presence": true,
+          "scalars": 6144,
+          "maximum_absolute_error": 5.684341886080802e-14,
+          "max_error_ratio": 6.11251109250592e-07,
+          "relative_l2": 1.050690609966824e-15
+        },
+        {
+          "parameter": "emissions.video.0.bias",
+          "correct_presence": true,
+          "scalars": 96,
+          "maximum_absolute_error": 3.552713678800501e-14,
+          "max_error_ratio": 5.38878056654922e-07,
+          "relative_l2": 1.1023271097985297e-15
+        },
+        {
+          "parameter": "emissions.video.2.weight",
+          "correct_presence": true,
+          "scalars": 294912,
+          "maximum_absolute_error": 7.105427357601002e-15,
+          "max_error_ratio": 2.23163413888879e-07,
+          "relative_l2": 1.8214422816216885e-16
+        },
+        {
+          "parameter": "emissions.video.2.bias",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 3.552713678800501e-15,
+          "max_error_ratio": 1.0400288032543093e-07,
+          "relative_l2": 1.5136711336650714e-16
+        },
+        {
+          "parameter": "emissions.text.weight",
+          "correct_presence": true,
+          "scalars": 5120,
+          "maximum_absolute_error": 5.551115123125783e-17,
+          "max_error_ratio": 2.706667135745817e-09,
+          "relative_l2": 7.74390116793918e-17
+        },
+        {
+          "parameter": "emissions.text.bias",
+          "correct_presence": true,
+          "scalars": 80,
+          "maximum_absolute_error": 8.673617379884035e-19,
+          "max_error_ratio": 4.33456371639774e-11,
+          "relative_l2": 4.352883145323174e-18
+        }
+      ],
+      "all_within_gate": true
+    },
+    {
+      "slot": "slot-01",
+      "update": "update-003",
+      "arm": "marginal",
+      "estimator": "raw",
+      "physical_parameter_gradient_sha": "9d2ac80315bdf2f9fb56da222006ca96138bebb9860f2e18cef261a6efb66e2a",
+      "actual_isolated_core_vjps": 12,
+      "forward_max_error": 2.220446049250313e-15,
+      "core_state_max_error": 0.0,
+      "parameter_blocks": [
+        {
+          "parameter": "image_encoder.0.weight",
+          "correct_presence": true,
+          "scalars": 49152,
+          "maximum_absolute_error": 0.0,
+          "max_error_ratio": 0.0,
+          "relative_l2": 0.0
+        },
+        {
+          "parameter": "image_encoder.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 4.547473508864641e-13,
+          "max_error_ratio": 9.095261635880916e-07,
+          "relative_l2": 2.669639558168542e-16
+        },
+        {
+          "parameter": "audio_encoder.0.weight",
+          "correct_presence": true,
+          "scalars": 65536,
+          "maximum_absolute_error": 1.6431300764452317e-14,
+          "max_error_ratio": 7.875734203967073e-07,
+          "relative_l2": 4.911276380498404e-15
+        },
+        {
+          "parameter": "audio_encoder.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.6431300764452317e-14,
+          "max_error_ratio": 7.875734203967073e-07,
+          "relative_l2": 4.911318609654813e-15
+        },
+        {
+          "parameter": "video_encoder.0.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 4.440892098500626e-15,
+          "max_error_ratio": 1.5505566662639115e-07,
+          "relative_l2": 3.6865212733832537e-16
+        },
+        {
+          "parameter": "video_encoder.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.9895196601282805e-13,
+          "max_error_ratio": 7.162666627767813e-07,
+          "relative_l2": 3.5811733364759405e-16
+        },
+        {
+          "parameter": "token_encoder.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 8.526512829121202e-14,
+          "max_error_ratio": 8.821856119154245e-07,
+          "relative_l2": 6.67648544499499e-16
+        },
+        {
+          "parameter": "encoder_fusion.0.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 6.821210263296962e-13,
+          "max_error_ratio": 2.8468404629742e-06,
+          "relative_l2": 5.185101474007277e-16
+        },
+        {
+          "parameter": "encoder_fusion.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 2.8421709430404007e-13,
+          "max_error_ratio": 1.3392323298385329e-06,
+          "relative_l2": 4.839690342960947e-16
+        },
+        {
+          "parameter": "initial_slots.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 1.3500311979441904e-13,
+          "max_error_ratio": 2.804434831721467e-06,
+          "relative_l2": 8.900137797011e-16
+        },
+        {
+          "parameter": "initial_slots.bias",
+          "correct_presence": true,
+          "scalars": 128,
+          "maximum_absolute_error": 1.3500311979441904e-13,
+          "max_error_ratio": 2.7164902813791213e-06,
+          "relative_l2": 8.768116320933981e-16
+        },
+        {
+          "parameter": "core.layers.0.drift_bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.1102230246251565e-16,
+          "max_error_ratio": 5.401306476706279e-09,
+          "relative_l2": 1.5405867815032815e-16
+        },
+        {
+          "parameter": "core.layers.0.raw_diffusion",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.1102230246251565e-16,
+          "max_error_ratio": 5.3726334904276965e-09,
+          "relative_l2": 1.4092036451111976e-16
+        },
+        {
+          "parameter": "core.layers.0.raw_recovery",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.3877787807814457e-17,
+          "max_error_ratio": 6.872292039064083e-10,
+          "relative_l2": 9.103807692150782e-17
+        },
+        {
+          "parameter": "core.layers.0.raw_regeneration",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 6.938893903907228e-18,
+          "max_error_ratio": 3.4503424342827064e-10,
+          "relative_l2": 7.013807671579851e-17
+        },
+        {
+          "parameter": "core.layers.0.raw_adaptation",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 6.938893903907228e-18,
+          "max_error_ratio": 3.4515677140223726e-10,
+          "relative_l2": 7.917179947088891e-17
+        },
+        {
+          "parameter": "core.layers.0.raw_adaptation_decay",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 0.0,
+          "max_error_ratio": 0.0,
+          "relative_l2": 0.0
+        },
+        {
+          "parameter": "core.layers.0.raw_content_rate",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 3.219646771412954e-15,
+          "max_error_ratio": 1.538761964505267e-07,
+          "relative_l2": 4.481816492384269e-16
+        },
+        {
+          "parameter": "core.layers.0.raw_boundary",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 2.220446049250313e-16,
+          "max_error_ratio": 1.0553418010824616e-08,
+          "relative_l2": 2.089618213014922e-16
+        },
+        {
+          "parameter": "core.layers.0.drift_input.weight",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 4.440892098500626e-16,
+          "max_error_ratio": 1.9610397329684608e-08,
+          "relative_l2": 1.645720173090533e-16
+        },
+        {
+          "parameter": "core.layers.0.channel_gates.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 1.3877787807814457e-17,
+          "max_error_ratio": 6.916588646742509e-10,
+          "relative_l2": 1.080333170033594e-16
+        },
+        {
+          "parameter": "core.layers.0.channel_gates.bias",
+          "correct_presence": true,
+          "scalars": 64,
+          "maximum_absolute_error": 3.469446951953614e-18,
+          "max_error_ratio": 1.7313114834358797e-10,
+          "relative_l2": 6.941651130868845e-17
+        },
+        {
+          "parameter": "core.layers.0.content_input.weight",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 7.105427357601002e-14,
+          "max_error_ratio": 1.538101414573694e-06,
+          "relative_l2": 4.3079031786807085e-16
+        },
+        {
+          "parameter": "core.layers.0.content_input.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 3.197442310920451e-14,
+          "max_error_ratio": 1.0164572427957235e-06,
+          "relative_l2": 4.0190922356058084e-16
+        },
+        {
+          "parameter": "core.layers.0.content_state.weight",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 2.842170943040401e-14,
+          "max_error_ratio": 8.033989446644583e-07,
+          "relative_l2": 4.733781332326071e-16
+        },
+        {
+          "parameter": "core.layers.0.output.weight",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 7.460698725481052e-14,
+          "max_error_ratio": 2.8109697413383233e-06,
+          "relative_l2": 7.281773644954428e-16
+        },
+        {
+          "parameter": "core.layers.0.norm.weight",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 8.881784197001252e-15,
+          "max_error_ratio": 2.0125222641180098e-07,
+          "relative_l2": 2.3200324603085003e-16
+        },
+        {
+          "parameter": "core.layers.0.norm.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.4210854715202004e-14,
+          "max_error_ratio": 3.524337721207271e-07,
+          "relative_l2": 3.723395764455207e-16
+        },
+        {
+          "parameter": "action_embedding.weight",
+          "correct_presence": true,
+          "scalars": 160,
+          "maximum_absolute_error": 7.460698725481052e-14,
+          "max_error_ratio": 1.6518307214798448e-06,
+          "relative_l2": 5.84565637314731e-16
+        },
+        {
+          "parameter": "feedback_projection.weight",
+          "correct_presence": true,
+          "scalars": 96,
+          "maximum_absolute_error": 0.0,
+          "max_error_ratio": 0.0,
+          "relative_l2": 0.0
+        },
+        {
+          "parameter": "feedback_projection.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 7.460698725481052e-14,
+          "max_error_ratio": 1.6518307214798448e-06,
+          "relative_l2": 5.84565637314731e-16
+        },
+        {
+          "parameter": "transition_input.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 7.283063041541027e-14,
+          "max_error_ratio": 2.4346163074776e-06,
+          "relative_l2": 6.176346211184111e-16
+        },
+        {
+          "parameter": "transition_input.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 7.460698725481052e-14,
+          "max_error_ratio": 1.6518307214798448e-06,
+          "relative_l2": 5.84565637314731e-16
+        },
+        {
+          "parameter": "adapters.image.0.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 3.552713678800501e-14,
+          "max_error_ratio": 3.532478724820828e-07,
+          "relative_l2": 3.135790068566366e-16
+        },
+        {
+          "parameter": "adapters.image.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 2.842170943040401e-14,
+          "max_error_ratio": 2.758570964041099e-07,
+          "relative_l2": 3.462422981038098e-16
+        },
+        {
+          "parameter": "adapters.audio.0.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 2.3092638912203256e-14,
+          "max_error_ratio": 6.19459646881333e-07,
+          "relative_l2": 6.652854649971191e-16
+        },
+        {
+          "parameter": "adapters.audio.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.7763568394002505e-14,
+          "max_error_ratio": 4.740775063621849e-07,
+          "relative_l2": 6.069154527521457e-16
+        },
+        {
+          "parameter": "adapters.video.0.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 9.237055564881302e-14,
+          "max_error_ratio": 1.9048267377689273e-06,
+          "relative_l2": 3.50783358740462e-15
+        },
+        {
+          "parameter": "adapters.video.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 7.105427357601002e-14,
+          "max_error_ratio": 1.6809234618141644e-06,
+          "relative_l2": 3.4697775987715237e-15
+        },
+        {
+          "parameter": "adapters.text.0.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 3.1086244689504383e-15,
+          "max_error_ratio": 1.129081150422876e-07,
+          "relative_l2": 6.275535246379039e-16
+        },
+        {
+          "parameter": "adapters.text.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 2.220446049250313e-15,
+          "max_error_ratio": 8.180290649974376e-08,
+          "relative_l2": 5.971846407299905e-16
+        },
+        {
+          "parameter": "emissions.image.0.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 5.684341886080802e-14,
+          "max_error_ratio": 7.349529767463519e-07,
+          "relative_l2": 7.84562152899911e-16
+        },
+        {
+          "parameter": "emissions.image.0.bias",
+          "correct_presence": true,
+          "scalars": 64,
+          "maximum_absolute_error": 4.263256414560601e-14,
+          "max_error_ratio": 5.392193678490541e-07,
+          "relative_l2": 7.880748396182659e-16
+        },
+        {
+          "parameter": "emissions.image.2.weight",
+          "correct_presence": true,
+          "scalars": 49152,
+          "maximum_absolute_error": 1.0658141036401503e-14,
+          "max_error_ratio": 2.877121372201572e-07,
+          "relative_l2": 1.8622693192981253e-16
+        },
+        {
+          "parameter": "emissions.image.2.bias",
+          "correct_presence": true,
+          "scalars": 768,
+          "maximum_absolute_error": 4.440892098500626e-15,
+          "max_error_ratio": 1.5694431989158664e-07,
+          "relative_l2": 1.5088416414074673e-16
+        },
+        {
+          "parameter": "emissions.audio.0.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 4.929390229335695e-14,
+          "max_error_ratio": 2.317423841451978e-06,
+          "relative_l2": 1.1366496026857776e-15
+        },
+        {
+          "parameter": "emissions.audio.0.bias",
+          "correct_presence": true,
+          "scalars": 64,
+          "maximum_absolute_error": 4.707345624410664e-14,
+          "max_error_ratio": 2.2093914175653365e-06,
+          "relative_l2": 1.106727363779704e-15
+        },
+        {
+          "parameter": "emissions.audio.2.weight",
+          "correct_presence": true,
+          "scalars": 65536,
+          "maximum_absolute_error": 7.105427357601002e-15,
+          "max_error_ratio": 2.8676755871971426e-07,
+          "relative_l2": 2.5892664232605337e-16
+        },
+        {
+          "parameter": "emissions.audio.2.bias",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 5.329070518200751e-15,
+          "max_error_ratio": 1.512656483768361e-07,
+          "relative_l2": 1.5728164768513107e-16
+        },
+        {
+          "parameter": "emissions.video.0.weight",
+          "correct_presence": true,
+          "scalars": 6144,
+          "maximum_absolute_error": 1.9895196601282805e-13,
+          "max_error_ratio": 3.1194869970411668e-06,
+          "relative_l2": 2.848241569033656e-15
+        },
+        {
+          "parameter": "emissions.video.0.bias",
+          "correct_presence": true,
+          "scalars": 96,
+          "maximum_absolute_error": 1.5276668818842154e-13,
+          "max_error_ratio": 2.502435499470122e-06,
+          "relative_l2": 2.887811105301486e-15
+        },
+        {
+          "parameter": "emissions.video.2.weight",
+          "correct_presence": true,
+          "scalars": 294912,
+          "maximum_absolute_error": 1.0658141036401503e-14,
+          "max_error_ratio": 3.2979617423971085e-07,
+          "relative_l2": 1.9441879914026404e-16
+        },
+        {
+          "parameter": "emissions.video.2.bias",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 7.105427357601002e-15,
+          "max_error_ratio": 1.9631837457468425e-07,
+          "relative_l2": 1.6100432056728022e-16
+        },
+        {
+          "parameter": "emissions.text.weight",
+          "correct_presence": true,
+          "scalars": 5120,
+          "maximum_absolute_error": 5.551115123125783e-17,
+          "max_error_ratio": 2.7123356872574572e-09,
+          "relative_l2": 1.0343104392696811e-16
+        },
+        {
+          "parameter": "emissions.text.bias",
+          "correct_presence": true,
+          "scalars": 80,
+          "maximum_absolute_error": 2.7755575615628914e-17,
+          "max_error_ratio": 1.3610675890181219e-09,
+          "relative_l2": 1.275427039516923e-16
+        }
+      ],
+      "all_within_gate": true
+    },
+    {
+      "slot": "slot-01",
+      "update": "update-004",
+      "arm": "marginal",
+      "estimator": "raw",
+      "physical_parameter_gradient_sha": "399484cc9fca95bbf1f1482ceb52cb93a6bddbbeb308b2c53b561d0ae889b3b3",
+      "actual_isolated_core_vjps": 12,
+      "forward_max_error": 3.552713678800501e-15,
+      "core_state_max_error": 0.0,
+      "parameter_blocks": [
+        {
+          "parameter": "image_encoder.0.weight",
+          "correct_presence": true,
+          "scalars": 49152,
+          "maximum_absolute_error": 4.440892098500626e-14,
+          "max_error_ratio": 1.2140892192103167e-06,
+          "relative_l2": 2.691162731073539e-15
+        },
+        {
+          "parameter": "image_encoder.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 5.240252676230739e-14,
+          "max_error_ratio": 1.4581854853863932e-06,
+          "relative_l2": 2.0205592898627587e-15
+        },
+        {
+          "parameter": "audio_encoder.0.weight",
+          "correct_presence": true,
+          "scalars": 65536,
+          "maximum_absolute_error": 0.0,
+          "max_error_ratio": 0.0,
+          "relative_l2": 0.0
+        },
+        {
+          "parameter": "audio_encoder.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 3.708144902248023e-14,
+          "max_error_ratio": 1.7406407014948558e-06,
+          "relative_l2": 1.4840710459827677e-15
+        },
+        {
+          "parameter": "video_encoder.0.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 2.842170943040401e-14,
+          "max_error_ratio": 5.634540400305201e-07,
+          "relative_l2": 9.910765938552979e-16
+        },
+        {
+          "parameter": "video_encoder.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.3322676295501878e-14,
+          "max_error_ratio": 4.702018569152346e-07,
+          "relative_l2": 9.641226520189251e-16
+        },
+        {
+          "parameter": "token_encoder.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 1.7985612998927536e-14,
+          "max_error_ratio": 8.034253015050095e-07,
+          "relative_l2": 1.8391709376922613e-15
+        },
+        {
+          "parameter": "encoder_fusion.0.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 1.4210854715202004e-13,
+          "max_error_ratio": 2.517921377917174e-06,
+          "relative_l2": 1.6507188866608415e-15
+        },
+        {
+          "parameter": "encoder_fusion.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 6.039613253960852e-14,
+          "max_error_ratio": 1.4886639628356782e-06,
+          "relative_l2": 1.6378131325945753e-15
+        },
+        {
+          "parameter": "initial_slots.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 5.684341886080802e-14,
+          "max_error_ratio": 1.7992681905933477e-06,
+          "relative_l2": 1.2273929254346758e-15
+        },
+        {
+          "parameter": "initial_slots.bias",
+          "correct_presence": true,
+          "scalars": 128,
+          "maximum_absolute_error": 5.684341886080802e-14,
+          "max_error_ratio": 1.8454666443030994e-06,
+          "relative_l2": 1.2394771325470578e-15
+        },
+        {
+          "parameter": "core.layers.0.drift_bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.1102230246251565e-16,
+          "max_error_ratio": 5.438226085023205e-09,
+          "relative_l2": 1.4366023075378274e-16
+        },
+        {
+          "parameter": "core.layers.0.raw_diffusion",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.1102230246251565e-16,
+          "max_error_ratio": 5.279071736469664e-09,
+          "relative_l2": 1.425319046642028e-16
+        },
+        {
+          "parameter": "core.layers.0.raw_recovery",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.3877787807814457e-17,
+          "max_error_ratio": 6.889779573150761e-10,
+          "relative_l2": 1.2178465017379955e-16
+        },
+        {
+          "parameter": "core.layers.0.raw_regeneration",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 3.469446951953614e-18,
+          "max_error_ratio": 1.7320696548268658e-10,
+          "relative_l2": 3.9769669782264906e-17
+        },
+        {
+          "parameter": "core.layers.0.raw_adaptation",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 3.469446951953614e-18,
+          "max_error_ratio": 1.730057391145962e-10,
+          "relative_l2": 5.1751292036155924e-17
+        },
+        {
+          "parameter": "core.layers.0.raw_adaptation_decay",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 0.0,
+          "max_error_ratio": 0.0,
+          "relative_l2": 0.0
+        },
+        {
+          "parameter": "core.layers.0.raw_content_rate",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 2.220446049250313e-15,
+          "max_error_ratio": 9.251983873171413e-08,
+          "relative_l2": 1.2730557559803999e-15
+        },
+        {
+          "parameter": "core.layers.0.raw_boundary",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.1102230246251565e-16,
+          "max_error_ratio": 5.4135691793987555e-09,
+          "relative_l2": 1.469295086020658e-16
+        },
+        {
+          "parameter": "core.layers.0.drift_input.weight",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 3.3306690738754696e-16,
+          "max_error_ratio": 1.5542063661076186e-08,
+          "relative_l2": 1.7638734076213292e-16
+        },
+        {
+          "parameter": "core.layers.0.channel_gates.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 2.7755575615628914e-17,
+          "max_error_ratio": 1.3691754510205568e-09,
+          "relative_l2": 1.2334355459886073e-16
+        },
+        {
+          "parameter": "core.layers.0.channel_gates.bias",
+          "correct_presence": true,
+          "scalars": 64,
+          "maximum_absolute_error": 6.938893903907228e-18,
+          "max_error_ratio": 3.454590558022067e-10,
+          "relative_l2": 1.0282135638582607e-16
+        },
+        {
+          "parameter": "core.layers.0.content_input.weight",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 3.197442310920451e-14,
+          "max_error_ratio": 9.62070021997847e-07,
+          "relative_l2": 2.265066334510348e-15
+        },
+        {
+          "parameter": "core.layers.0.content_input.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.4210854715202004e-14,
+          "max_error_ratio": 4.713113874243958e-07,
+          "relative_l2": 2.3414976227718785e-15
+        },
+        {
+          "parameter": "core.layers.0.content_state.weight",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 1.0658141036401503e-14,
+          "max_error_ratio": 3.881592527589083e-07,
+          "relative_l2": 2.124743026918991e-15
+        },
+        {
+          "parameter": "core.layers.0.output.weight",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 2.6423307986078726e-14,
+          "max_error_ratio": 1.2307952992168956e-06,
+          "relative_l2": 1.2434496135638856e-15
+        },
+        {
+          "parameter": "core.layers.0.norm.weight",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 5.329070518200751e-15,
+          "max_error_ratio": 2.0981562681342794e-07,
+          "relative_l2": 1.7811432141392784e-15
+        },
+        {
+          "parameter": "core.layers.0.norm.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 3.774758283725532e-15,
+          "max_error_ratio": 1.6738154588392727e-07,
+          "relative_l2": 1.937532155630941e-15
+        },
+        {
+          "parameter": "action_embedding.weight",
+          "correct_presence": true,
+          "scalars": 160,
+          "maximum_absolute_error": 2.842170943040401e-14,
+          "max_error_ratio": 1.1126016916570293e-06,
+          "relative_l2": 1.2243884979398279e-15
+        },
+        {
+          "parameter": "feedback_projection.weight",
+          "correct_presence": true,
+          "scalars": 96,
+          "maximum_absolute_error": 0.0,
+          "max_error_ratio": 0.0,
+          "relative_l2": 0.0
+        },
+        {
+          "parameter": "feedback_projection.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 2.842170943040401e-14,
+          "max_error_ratio": 1.1126016916570293e-06,
+          "relative_l2": 1.2243884979398279e-15
+        },
+        {
+          "parameter": "transition_input.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 3.197442310920451e-14,
+          "max_error_ratio": 1.13396850051302e-06,
+          "relative_l2": 1.2039527071676995e-15
+        },
+        {
+          "parameter": "transition_input.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 2.842170943040401e-14,
+          "max_error_ratio": 1.1126016916570293e-06,
+          "relative_l2": 1.2243884979398279e-15
+        },
+        {
+          "parameter": "adapters.image.0.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 2.042810365310288e-14,
+          "max_error_ratio": 6.185952030167041e-07,
+          "relative_l2": 9.395266868753587e-16
+        },
+        {
+          "parameter": "adapters.image.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.7763568394002505e-14,
+          "max_error_ratio": 5.295923848730416e-07,
+          "relative_l2": 9.207080730060305e-16
+        },
+        {
+          "parameter": "adapters.audio.0.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 4.618527782440651e-14,
+          "max_error_ratio": 1.5830641508315474e-06,
+          "relative_l2": 2.0126724556643025e-15
+        },
+        {
+          "parameter": "adapters.audio.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 3.907985046680551e-14,
+          "max_error_ratio": 1.6139951113521149e-06,
+          "relative_l2": 2.012854161314494e-15
+        },
+        {
+          "parameter": "adapters.video.0.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 5.1514348342607263e-14,
+          "max_error_ratio": 1.4410446020940925e-06,
+          "relative_l2": 1.2408522822955985e-15
+        },
+        {
+          "parameter": "adapters.video.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 4.263256414560601e-14,
+          "max_error_ratio": 1.1656124401388278e-06,
+          "relative_l2": 1.1843417930837304e-15
+        },
+        {
+          "parameter": "adapters.text.0.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 1.5126788710517758e-15,
+          "max_error_ratio": 7.476531948917286e-08,
+          "relative_l2": 1.1394190901353187e-15
+        },
+        {
+          "parameter": "adapters.text.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.4988010832439613e-15,
+          "max_error_ratio": 7.406035494178366e-08,
+          "relative_l2": 1.143843508993203e-15
+        },
+        {
+          "parameter": "emissions.image.0.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 7.815970093361102e-14,
+          "max_error_ratio": 2.5133435324628477e-06,
+          "relative_l2": 1.2632356134500946e-15
+        },
+        {
+          "parameter": "emissions.image.0.bias",
+          "correct_presence": true,
+          "scalars": 64,
+          "maximum_absolute_error": 4.884981308350689e-14,
+          "max_error_ratio": 1.6587740751457896e-06,
+          "relative_l2": 1.2959895090708862e-15
+        },
+        {
+          "parameter": "emissions.image.2.weight",
+          "correct_presence": true,
+          "scalars": 49152,
+          "maximum_absolute_error": 1.4210854715202004e-14,
+          "max_error_ratio": 3.4022900381286534e-07,
+          "relative_l2": 2.0144893557535974e-16
+        },
+        {
+          "parameter": "emissions.image.2.bias",
+          "correct_presence": true,
+          "scalars": 768,
+          "maximum_absolute_error": 7.105427357601002e-15,
+          "max_error_ratio": 1.6680852876171863e-07,
+          "relative_l2": 1.625672952618541e-16
+        },
+        {
+          "parameter": "emissions.audio.0.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 8.171241461241152e-14,
+          "max_error_ratio": 2.003598524378991e-06,
+          "relative_l2": 1.4392060394971573e-15
+        },
+        {
+          "parameter": "emissions.audio.0.bias",
+          "correct_presence": true,
+          "scalars": 64,
+          "maximum_absolute_error": 7.815970093361102e-14,
+          "max_error_ratio": 1.8820046718561342e-06,
+          "relative_l2": 1.4375038934327039e-15
+        },
+        {
+          "parameter": "emissions.audio.2.weight",
+          "correct_presence": true,
+          "scalars": 65536,
+          "maximum_absolute_error": 7.105427357601002e-15,
+          "max_error_ratio": 2.981395921780325e-07,
+          "relative_l2": 3.251013980780964e-16
+        },
+        {
+          "parameter": "emissions.audio.2.bias",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 7.105427357601002e-15,
+          "max_error_ratio": 1.9043777298204136e-07,
+          "relative_l2": 1.6095821154032944e-16
+        },
+        {
+          "parameter": "emissions.video.0.weight",
+          "correct_presence": true,
+          "scalars": 6144,
+          "maximum_absolute_error": 1.7053025658242404e-13,
+          "max_error_ratio": 4.977023757583629e-06,
+          "relative_l2": 2.3139354424055476e-15
+        },
+        {
+          "parameter": "emissions.video.0.bias",
+          "correct_presence": true,
+          "scalars": 96,
+          "maximum_absolute_error": 1.1013412404281553e-13,
+          "max_error_ratio": 3.5970989020906595e-06,
+          "relative_l2": 2.3509540843041996e-15
+        },
+        {
+          "parameter": "emissions.video.2.weight",
+          "correct_presence": true,
+          "scalars": 294912,
+          "maximum_absolute_error": 1.4210854715202004e-14,
+          "max_error_ratio": 3.766414080880188e-07,
+          "relative_l2": 1.8309132914400017e-16
+        },
+        {
+          "parameter": "emissions.video.2.bias",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 7.105427357601002e-15,
+          "max_error_ratio": 2.1361567471759766e-07,
+          "relative_l2": 1.575734194492792e-16
+        },
+        {
+          "parameter": "emissions.text.weight",
+          "correct_presence": true,
+          "scalars": 5120,
+          "maximum_absolute_error": 1.1102230246251565e-16,
+          "max_error_ratio": 5.270349406161472e-09,
+          "relative_l2": 1.0068794799852678e-16
+        },
+        {
+          "parameter": "emissions.text.bias",
+          "correct_presence": true,
+          "scalars": 80,
+          "maximum_absolute_error": 5.551115123125783e-17,
+          "max_error_ratio": 2.6563711940825418e-09,
+          "relative_l2": 1.3419553335156155e-16
+        }
+      ],
+      "all_within_gate": true
+    },
+    {
+      "slot": "slot-01",
+      "update": "update-005",
+      "arm": "marginal",
+      "estimator": "raw",
+      "physical_parameter_gradient_sha": "f06105d0f093296527671fc8e9e8107cf60cea9edb95061f9d9bd07463311730",
+      "actual_isolated_core_vjps": 12,
+      "forward_max_error": 2.7200464103316335e-15,
+      "core_state_max_error": 0.0,
+      "parameter_blocks": [
+        {
+          "parameter": "image_encoder.0.weight",
+          "correct_presence": true,
+          "scalars": 49152,
+          "maximum_absolute_error": 2.1316282072803006e-13,
+          "max_error_ratio": 2.806194342036275e-06,
+          "relative_l2": 7.676588785079719e-15
+        },
+        {
+          "parameter": "image_encoder.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 7.958078640513122e-13,
+          "max_error_ratio": 6.267977316498368e-06,
+          "relative_l2": 2.758271974043211e-15
+        },
+        {
+          "parameter": "audio_encoder.0.weight",
+          "correct_presence": true,
+          "scalars": 65536,
+          "maximum_absolute_error": 2.3225865675158275e-13,
+          "max_error_ratio": 8.945703283226055e-06,
+          "relative_l2": 5.4431528464479355e-14
+        },
+        {
+          "parameter": "audio_encoder.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 2.3225865675158275e-13,
+          "max_error_ratio": 8.945703283226055e-06,
+          "relative_l2": 5.44383818897068e-14
+        },
+        {
+          "parameter": "video_encoder.0.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 3.552713678800501e-15,
+          "max_error_ratio": 1.6054294401178667e-07,
+          "relative_l2": 2.517134828839641e-15
+        },
+        {
+          "parameter": "video_encoder.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.4210854715202004e-13,
+          "max_error_ratio": 1.6288846804801464e-06,
+          "relative_l2": 2.5584532403924384e-15
+        },
+        {
+          "parameter": "token_encoder.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 2.842170943040401e-14,
+          "max_error_ratio": 8.89087463818878e-07,
+          "relative_l2": 2.4394545397471584e-15
+        },
+        {
+          "parameter": "encoder_fusion.0.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 6.536993168992922e-13,
+          "max_error_ratio": 5.225360602113053e-06,
+          "relative_l2": 2.792127160515527e-15
+        },
+        {
+          "parameter": "encoder_fusion.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.5631940186722204e-13,
+          "max_error_ratio": 2.1162327968604255e-06,
+          "relative_l2": 2.5214598607963265e-15
+        },
+        {
+          "parameter": "initial_slots.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 1.2612133559741778e-13,
+          "max_error_ratio": 3.620563688008281e-06,
+          "relative_l2": 2.5539889319915276e-15
+        },
+        {
+          "parameter": "initial_slots.bias",
+          "correct_presence": true,
+          "scalars": 128,
+          "maximum_absolute_error": 1.1546319456101628e-13,
+          "max_error_ratio": 3.24080807435386e-06,
+          "relative_l2": 2.481436572234767e-15
+        },
+        {
+          "parameter": "core.layers.0.drift_bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.1102230246251565e-16,
+          "max_error_ratio": 5.370979684454747e-09,
+          "relative_l2": 1.7132462646970254e-16
+        },
+        {
+          "parameter": "core.layers.0.raw_diffusion",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 4.163336342344337e-17,
+          "max_error_ratio": 2.07058717980329e-09,
+          "relative_l2": 9.388538787878049e-17
+        },
+        {
+          "parameter": "core.layers.0.raw_recovery",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 3.469446951953614e-18,
+          "max_error_ratio": 1.730492075788298e-10,
+          "relative_l2": 8.042166213399862e-17
+        },
+        {
+          "parameter": "core.layers.0.raw_regeneration",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.734723475976807e-18,
+          "max_error_ratio": 8.673203156046489e-11,
+          "relative_l2": 1.4538313542076637e-17
+        },
+        {
+          "parameter": "core.layers.0.raw_adaptation",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 3.469446951953614e-18,
+          "max_error_ratio": 1.7309521962582682e-10,
+          "relative_l2": 6.847555936086505e-17
+        },
+        {
+          "parameter": "core.layers.0.raw_adaptation_decay",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 0.0,
+          "max_error_ratio": 0.0,
+          "relative_l2": 0.0
+        },
+        {
+          "parameter": "core.layers.0.raw_content_rate",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.8457457784393227e-15,
+          "max_error_ratio": 9.171517419457115e-08,
+          "relative_l2": 6.848695535003384e-16
+        },
+        {
+          "parameter": "core.layers.0.raw_boundary",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 5.551115123125783e-17,
+          "max_error_ratio": 2.6809127705165546e-09,
+          "relative_l2": 1.229157984729723e-16
+        },
+        {
+          "parameter": "core.layers.0.drift_input.weight",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 1.1102230246251565e-16,
+          "max_error_ratio": 5.414188636948279e-09,
+          "relative_l2": 1.4553597450459062e-16
+        },
+        {
+          "parameter": "core.layers.0.channel_gates.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 1.3877787807814457e-17,
+          "max_error_ratio": 6.904407783378427e-10,
+          "relative_l2": 8.870353985436321e-17
+        },
+        {
+          "parameter": "core.layers.0.channel_gates.bias",
+          "correct_presence": true,
+          "scalars": 64,
+          "maximum_absolute_error": 3.469446951953614e-18,
+          "max_error_ratio": 1.73326042639827e-10,
+          "relative_l2": 1.0773931103458339e-16
+        },
+        {
+          "parameter": "core.layers.0.content_input.weight",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 3.907985046680551e-14,
+          "max_error_ratio": 9.493590403811173e-07,
+          "relative_l2": 1.109874562413441e-15
+        },
+        {
+          "parameter": "core.layers.0.content_input.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.3322676295501878e-14,
+          "max_error_ratio": 4.2436225548051935e-07,
+          "relative_l2": 1.0940671321169853e-15
+        },
+        {
+          "parameter": "core.layers.0.content_state.weight",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 1.4210854715202004e-14,
+          "max_error_ratio": 4.261426336315598e-07,
+          "relative_l2": 9.38057805688072e-16
+        },
+        {
+          "parameter": "core.layers.0.output.weight",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 7.815970093361102e-14,
+          "max_error_ratio": 1.6806875061269906e-06,
+          "relative_l2": 1.551353498490135e-15
+        },
+        {
+          "parameter": "core.layers.0.norm.weight",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.27675647831893e-14,
+          "max_error_ratio": 6.142902075612019e-07,
+          "relative_l2": 1.6276219228675838e-15
+        },
+        {
+          "parameter": "core.layers.0.norm.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 9.325873406851315e-15,
+          "max_error_ratio": 3.6228892781022584e-07,
+          "relative_l2": 1.404590530710214e-15
+        },
+        {
+          "parameter": "action_embedding.weight",
+          "correct_presence": true,
+          "scalars": 160,
+          "maximum_absolute_error": 7.815970093361102e-14,
+          "max_error_ratio": 1.2280072105290411e-06,
+          "relative_l2": 2.054574919942144e-15
+        },
+        {
+          "parameter": "feedback_projection.weight",
+          "correct_presence": true,
+          "scalars": 96,
+          "maximum_absolute_error": 0.0,
+          "max_error_ratio": 0.0,
+          "relative_l2": 0.0
+        },
+        {
+          "parameter": "feedback_projection.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 7.815970093361102e-14,
+          "max_error_ratio": 1.2280072105290411e-06,
+          "relative_l2": 2.054574919942144e-15
+        },
+        {
+          "parameter": "transition_input.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 9.237055564881302e-14,
+          "max_error_ratio": 1.625673811499403e-06,
+          "relative_l2": 2.008688675693264e-15
+        },
+        {
+          "parameter": "transition_input.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 7.815970093361102e-14,
+          "max_error_ratio": 1.2280072105290411e-06,
+          "relative_l2": 2.054574919942144e-15
+        },
+        {
+          "parameter": "adapters.image.0.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 1.7763568394002505e-14,
+          "max_error_ratio": 4.4668392293428657e-07,
+          "relative_l2": 1.503098184771785e-15
+        },
+        {
+          "parameter": "adapters.image.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.5987211554602254e-14,
+          "max_error_ratio": 3.829918578481984e-07,
+          "relative_l2": 1.571045797186494e-15
+        },
+        {
+          "parameter": "adapters.audio.0.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 1.5987211554602254e-14,
+          "max_error_ratio": 4.760254542959333e-07,
+          "relative_l2": 1.0913794877736222e-15
+        },
+        {
+          "parameter": "adapters.audio.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 1.5987211554602254e-14,
+          "max_error_ratio": 4.4385184313761126e-07,
+          "relative_l2": 1.1243684696728622e-15
+        },
+        {
+          "parameter": "adapters.video.0.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 9.192646643896296e-14,
+          "max_error_ratio": 3.3859286552116984e-06,
+          "relative_l2": 5.655629994279184e-15
+        },
+        {
+          "parameter": "adapters.video.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 7.860379014346108e-14,
+          "max_error_ratio": 2.8897851196137984e-06,
+          "relative_l2": 5.859703488185244e-15
+        },
+        {
+          "parameter": "adapters.text.0.weight",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 2.609024107869118e-15,
+          "max_error_ratio": 1.2711568901270623e-07,
+          "relative_l2": 2.423779224465108e-15
+        },
+        {
+          "parameter": "adapters.text.0.bias",
+          "correct_presence": true,
+          "scalars": 32,
+          "maximum_absolute_error": 2.1094237467877974e-15,
+          "max_error_ratio": 1.0300106616773547e-07,
+          "relative_l2": 2.4512273782928603e-15
+        },
+        {
+          "parameter": "emissions.image.0.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 7.638334409421077e-14,
+          "max_error_ratio": 2.593762116549292e-06,
+          "relative_l2": 2.0734920881101738e-15
+        },
+        {
+          "parameter": "emissions.image.0.bias",
+          "correct_presence": true,
+          "scalars": 64,
+          "maximum_absolute_error": 4.929390229335695e-14,
+          "max_error_ratio": 1.8964237729522861e-06,
+          "relative_l2": 2.091722175920721e-15
+        },
+        {
+          "parameter": "emissions.image.2.weight",
+          "correct_presence": true,
+          "scalars": 49152,
+          "maximum_absolute_error": 7.105427357601002e-15,
+          "max_error_ratio": 1.6539436996403887e-07,
+          "relative_l2": 1.7265824991816167e-16
+        },
+        {
+          "parameter": "emissions.image.2.bias",
+          "correct_presence": true,
+          "scalars": 768,
+          "maximum_absolute_error": 3.552713678800501e-15,
+          "max_error_ratio": 9.837727943191102e-08,
+          "relative_l2": 1.5404346068498136e-16
+        },
+        {
+          "parameter": "emissions.audio.0.weight",
+          "correct_presence": true,
+          "scalars": 4096,
+          "maximum_absolute_error": 5.684341886080802e-14,
+          "max_error_ratio": 8.239405123943757e-07,
+          "relative_l2": 1.2214267951205515e-15
+        },
+        {
+          "parameter": "emissions.audio.0.bias",
+          "correct_presence": true,
+          "scalars": 64,
+          "maximum_absolute_error": 5.684341886080802e-14,
+          "max_error_ratio": 7.752264506441811e-07,
+          "relative_l2": 1.2473533783846304e-15
+        },
+        {
+          "parameter": "emissions.audio.2.weight",
+          "correct_presence": true,
+          "scalars": 65536,
+          "maximum_absolute_error": 5.329070518200751e-15,
+          "max_error_ratio": 1.8900933201094296e-07,
+          "relative_l2": 2.3663941103560747e-16
+        },
+        {
+          "parameter": "emissions.audio.2.bias",
+          "correct_presence": true,
+          "scalars": 1024,
+          "maximum_absolute_error": 3.9968028886505635e-15,
+          "max_error_ratio": 1.583018754076782e-07,
+          "relative_l2": 1.563579619529192e-16
+        },
+        {
+          "parameter": "emissions.video.0.weight",
+          "correct_presence": true,
+          "scalars": 6144,
+          "maximum_absolute_error": 8.704148513061227e-14,
+          "max_error_ratio": 1.9132265927966875e-06,
+          "relative_l2": 1.957392599442193e-15
+        },
+        {
+          "parameter": "emissions.video.0.bias",
+          "correct_presence": true,
+          "scalars": 96,
+          "maximum_absolute_error": 5.3290705182007514e-14,
+          "max_error_ratio": 1.4492293480940376e-06,
+          "relative_l2": 1.9239512652832257e-15
+        },
+        {
+          "parameter": "emissions.video.2.weight",
+          "correct_presence": true,
+          "scalars": 294912,
+          "maximum_absolute_error": 1.021405182655144e-14,
+          "max_error_ratio": 4.5138810014609043e-07,
+          "relative_l2": 1.91864941530552e-16
+        },
+        {
+          "parameter": "emissions.video.2.bias",
+          "correct_presence": true,
+          "scalars": 3072,
+          "maximum_absolute_error": 5.329070518200751e-15,
+          "max_error_ratio": 1.2292398494206834e-07,
+          "relative_l2": 1.5775898262857361e-16
+        },
+        {
+          "parameter": "emissions.text.weight",
+          "correct_presence": true,
+          "scalars": 5120,
+          "maximum_absolute_error": 5.551115123125783e-17,
+          "max_error_ratio": 2.707002918982764e-09,
+          "relative_l2": 6.253147943455505e-17
+        },
+        {
+          "parameter": "emissions.text.bias",
+          "correct_presence": true,
+          "scalars": 80,
+          "maximum_absolute_error": 5.551115123125783e-17,
+          "max_error_ratio": 2.7069291617191665e-09,
+          "relative_l2": 1.7045160760713734e-16
+        }
+      ],
+      "all_within_gate": true
+    }
+  ]
+}
