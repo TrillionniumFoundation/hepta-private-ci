@@ -72,7 +72,10 @@ pub struct PlannerFinalUseLeaseV1 {
 }
 
 impl PlannerFinalUseLeaseV1 {
-    pub fn new(binding: &PlannerRequestBindingV1, ttl: Duration) -> Result<Self, PlannerLeaseError> {
+    pub fn new(
+        binding: &PlannerRequestBindingV1,
+        ttl: Duration,
+    ) -> Result<Self, PlannerLeaseError> {
         if ttl.is_zero() || ttl > Duration::from_secs(1) {
             return Err(PlannerLeaseError::InvalidLifetime);
         }

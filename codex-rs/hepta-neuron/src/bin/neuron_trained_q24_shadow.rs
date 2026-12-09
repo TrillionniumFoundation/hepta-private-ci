@@ -256,7 +256,9 @@ fn research_q24_head_sign_margin(
     if !(5..=256).contains(&activation_q24.len())
         || activation_q24.iter().any(|v| !(-H..=H).contains(v))
     {
-        return Err(fail("quantized Head margin requires bounded native Q24 activation"));
+        return Err(fail(
+            "quantized Head margin requires bounded native Q24 activation",
+        ));
     }
     let twice_margin = u64::try_from(activation_q24.len() * 9 + 1)
         .map_err(|_| fail("research margin width overflow"))?;
@@ -742,6 +744,22 @@ fn execute() -> Result<serde_json::Value, String> {
     }))
 }
 
+fn main() {
+    match execute() {
+        Ok(result) => println!("{result}"),
+        Err(reason) => {
+            eprintln!(
+                "{}",
+                json!({
+                    "status":"BLOCKED_PHYSICAL_NATIVE_Q24_SHADOW",
+                    "reason":reason, "production_qualification":false
+                })
+            );
+            std::process::exit(2);
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -829,21 +847,5 @@ mod tests {
             "QUANTIZATION_AMBIGUOUS_ABSTAIN"
         );
         Ok(())
-    }
-}
-
-fn main() {
-    match execute() {
-        Ok(result) => println!("{result}"),
-        Err(reason) => {
-            eprintln!(
-                "{}",
-                json!({
-                    "status":"BLOCKED_PHYSICAL_NATIVE_Q24_SHADOW",
-                    "reason":reason, "production_qualification":false
-                })
-            );
-            std::process::exit(2);
-        }
     }
 }
