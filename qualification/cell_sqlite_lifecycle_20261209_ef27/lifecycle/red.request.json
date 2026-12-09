@@ -1,0 +1,20 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-c",
+    "import hashlib,json,os,pathlib,sys,tarfile\nroot=pathlib.Path('/home/qian-qi/work/hepta-sqlite-lifecycle-ef27-20261209')\narchive=root/'sqlite-red-green-input.tar.gz'\nassert hashlib.sha256(archive.read_bytes()).hexdigest()=='949bd025e8235f70595eb5334aeee1b13b8d0a539fa47e7cc87c9fa11afe4454'\nexpected={'frozen_input.json','run_phase.py','run_selected_tests.py','RED_SOURCE_MANIFEST.json','GREEN_SOURCE_MANIFEST.json','RUN_PROTOCOL.json'}\nwith tarfile.open(archive) as bundle:\n    members=bundle.getmembers()\n    assert len(members)==len(expected) and {m.name for m in members}==expected\n    assert all(m.isfile() and not (root/m.name).exists() for m in members)\n    bundle.extractall(root,filter='data')\nprotocol=json.loads((root/'RUN_PROTOCOL.json').read_bytes())\nassert hashlib.sha256((root/'RUN_PROTOCOL.json').read_bytes()).hexdigest()=='2f58bad6e706a55e8d01f5742bbc05aab55b1df3b1c72d45e9ab4263b9982738'\nfor row in protocol['frozen_inputs']:\n    data=(root/row['path']).read_bytes()\n    assert len(data)==row['bytes'] and hashlib.sha256(data).hexdigest()==row['sha256']\nos.execv(sys.executable,[sys.executable,'-B',str(root/'run_phase.py'),'--phase','red'])"
+  ],
+  "cwd": "/home/qian-qi/work/hepta-sqlite-lifecycle-ef27-20261209",
+  "env": {
+    "PATH": "/home/qian-qi/work/hepta-format-tools-ef27-20261209/bin:/home/qian-qi/.cargo/bin:/home/qian-qi/.local/bin:/usr/local/bin:/usr/bin:/bin",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 2147483648,
+  "timeout_seconds": 60,
+  "idempotency_key": "ef27-sqlite-lifecycle-red-v1"
+}

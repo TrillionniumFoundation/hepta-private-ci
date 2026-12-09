@@ -1,5 +1,6 @@
 """Population policy checks; these do not measure learned task competence."""
 
+from contextlib import closing
 from dataclasses import FrozenInstanceError, replace
 import unittest
 
@@ -262,7 +263,7 @@ class PopulationPlanTests(unittest.TestCase):
         class DerivedPlan(PopulationPlan):
             pass
 
-        with sqlite3.connect(":memory:") as database:
+        with closing(sqlite3.connect(":memory:")) as database, database:
             database.row_factory = sqlite3.Row
             database.execute("CREATE TABLE cells(partition TEXT PRIMARY KEY)")
             with self.assertRaises(CellError):

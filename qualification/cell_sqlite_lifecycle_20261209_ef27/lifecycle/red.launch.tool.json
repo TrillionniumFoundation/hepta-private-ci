@@ -1,0 +1,13 @@
+{
+  "status": "fulfilled",
+  "value": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"import hashlib,json,os,pathlib,sys,tarfile\\nroot=pathlib.Path('/home/qian-qi/work/hepta-sqlite-lifecycle-ef27-20261209')\\narchive=root/'sqlite-red-green-input.tar.gz'\\nassert hashlib.sha256(archive.read_bytes()).hexdigest()=='949bd025e8235f70595eb5334aeee1b13b8d0a539fa47e7cc87c9fa11afe4454'\\nexpected={'frozen_input.json','run_phase.py','run_selected_tests.py','RED_SOURCE_MANIFEST.json','GREEN_SOURCE_MANIFEST.json','RUN_PROTOCOL.json'}\\nwith tarfile.open(archive) as bundle:\\n    members=bundle.getmembers()\\n    assert len(members)==len(expected) and {m.name for m in members}==expected\\n    assert all(m.isfile() and not (root/m.name).exists() for m in members)\\n    bundle.extractall(root,filter='data')\\nprotocol=json.loads((root/'RUN_PROTOCOL.json').read_bytes())\\nassert hashlib.sha256((root/'RUN_PROTOCOL.json').read_bytes()).hexdigest()=='2f58bad6e706a55e8d01f5742bbc05aab55b1df3b1c72d45e9ab4263b9982738'\\nfor row in protocol['frozen_inputs']:\\n    data=(root/row['path']).read_bytes()\\n    assert len(data)==row['bytes'] and hashlib.sha256(data).hexdigest()==row['sha256']\\nos.execv(sys.executable,[sys.executable,'-B',str(root/'run_phase.py'),'--phase','red'])\"\n    ],\n    \"created_unix_ms\": 1796824989201,\n    \"cwd\": \"/home/qian-qi/work/hepta-sqlite-lifecycle-ef27-20261209\",\n    \"env_keys\": [\n      \"MKL_NUM_THREADS\",\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\",\n      \"PATH\",\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a25b1d7e11-e37d-233ff\",\n    \"idempotency_key\": \"ef27-sqlite-lifecycle-red-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25b1d7e11-e37d-233ff\",\n    \"request_digest\": \"615cb01fb000bf69847d5a09e047415fcca92a15edcccc703a7100e4a723188d\",\n    \"request_fingerprint\": 7015675969679703913,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a25b1d7e11-e37d-233ff\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a25b1d7e11-e37d-233ff\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}
