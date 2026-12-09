@@ -1,0 +1,861 @@
+diff --git a/codex-rs/hepta-agentd/src/research_retained_tool_model.rs b/codex-rs/hepta-agentd/src/research_retained_tool_model.rs
+index cab15ff..4106e16 100644
+--- a/codex-rs/hepta-agentd/src/research_retained_tool_model.rs
++++ b/codex-rs/hepta-agentd/src/research_retained_tool_model.rs
+@@ -49,6 +49,8 @@ pub(crate) use entry::RetainedToolModelAvailabilityEntryV1;
+ mod model_use;
+ #[path = "research_retained_tool_model_revoke.rs"]
+ mod revoke;
++#[path = "research_retained_tool_model_revoke_probe.rs"]
++mod revoke_probe;
+ #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+ #[serde(deny_unknown_fields)]
+ struct Identity {
+diff --git a/codex-rs/hepta-agentd/src/research_retained_tool_model_command.rs b/codex-rs/hepta-agentd/src/research_retained_tool_model_command.rs
+index 67e87a1..0d27b33 100644
+--- a/codex-rs/hepta-agentd/src/research_retained_tool_model_command.rs
++++ b/codex-rs/hepta-agentd/src/research_retained_tool_model_command.rs
+@@ -25,6 +25,9 @@ pub enum ResearchRetainedToolModelActionV1 {
+     RevokeAvailability {
+         model_key: String,
+     },
++    ProbeAvailabilityRevocation {
++        model_key: String,
++    },
+     InspectAvailabilityRevocation {
+         model_key: String,
+         revocation_operation_id: String,
+@@ -131,6 +134,20 @@ pub async fn execute_research_retained_tool_model_v1(
+                 }
+                 Ok(report)
+             }
++            ResearchRetainedToolModelActionV1::ProbeAvailabilityRevocation {model_key} => {
++                let publisher = publisher.into_inner();
++                let retained = publisher.open_retained_tool_model_v1(memory, model_key, &history, &roles).await?;
++                let report = retained.probe_model_availability_revocation(
++                    &publisher, memory, &history, &operation, consumer.identity_digest(),
++                ).await;
++                progress["revocation_cache_probe"] = report.clone();
++                record(&journal, "REVOCATION-CACHE-PROBE-RETURN.json", &report)?;
++                if report["original_revocation_return"]["completed_revocation"] != true
++                    || !report["original_revocation_error"].is_null() {
++                    return Err("model revocation completion refused; inspect the original administrator return".into());
++                }
++                Ok(report)
++            }
+             ResearchRetainedToolModelActionV1::Infer {model_key,request_key,query,lifetime_ms}=> {
+                 let query:Value=serde_json::from_slice(&original(query,&journal,"QUERY.json",512*1024)?)?;
+                 let publisher=publisher.into_inner();
+diff --git a/codex-rs/hepta-agentd/src/research_retained_tool_model_revoke_probe.rs b/codex-rs/hepta-agentd/src/research_retained_tool_model_revoke_probe.rs
+new file mode 100644
+index 0000000..3ebb7a8
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/research_retained_tool_model_revoke_probe.rs
+@@ -0,0 +1,66 @@
++//! Explicit qualification wrapper around the unchanged ordinary withdrawal.
++use super::*;
++use codex_hepta_contracts::authority_lease::AuthorityLeaseError;
++
++impl ResearchRetainedToolModelV1 {
++    pub(crate) async fn probe_model_availability_revocation(
++        &self,
++        artifact: &ResearchToolStateArtifactOwnerV1<'_>,
++        memory: &ResearchToolStateMemoryV1,
++        history: &ResearchToolStateHistoryV1,
++        operation: &StableId,
++        consumer_digest: Digest32,
++    ) -> serde_json::Value {
++        // This opt-in probe alone prepares the cache. Preparation errors cannot
++        // suppress the original withdrawal, whose complete return is retained.
++        let cached_entry = self.available_model_entry(artifact, memory, history).await;
++        let original = self
++            .revoke_model_availability(artifact, memory, history, operation, consumer_digest)
++            .await;
++        let cached_entry_witness = match cached_entry {
++            Ok(entry) => {
++                let without_host = entry.check_without_host();
++                let with_host = entry.check_with_host().await;
++                let without_host_denied = matches!(
++                    without_host
++                        .as_ref()
++                        .err()
++                        .and_then(|error| error.downcast_ref::<AuthorityLeaseError>()),
++                    Some(AuthorityLeaseError::RevisionMismatch)
++                );
++                let with_host_denied = matches!(
++                    with_host
++                        .as_ref()
++                        .err()
++                        .and_then(|error| error.downcast_ref::<AuthorityLeaseError>()),
++                    Some(AuthorityLeaseError::RevisionMismatch)
++                );
++                serde_json::json!({
++                    "preparation_error":null,
++                    "checks_attempted":true,
++                    "original_storage_cost":entry.original_storage_cost(),
++                    "without_host_error":without_host.as_ref().err().map(ToString::to_string),
++                    "with_host_error":with_host.as_ref().err().map(ToString::to_string),
++                    "without_host_revision_mismatch":without_host_denied,
++                    "with_host_revision_mismatch":with_host_denied,
++                })
++            }
++            Err(error) => serde_json::json!({
++                "preparation_error":error.to_string(),
++                "checks_attempted":false,
++            }),
++        };
++        serde_json::json!({
++            "schema":"hepta.retained-tool-model-purpose-revocation-cache-probe.v1",
++            "original_revocation_return":original.as_ref().ok(),
++            "original_revocation_error":original.as_ref().err().map(ToString::to_string),
++            "cached_entry_witness":cached_entry_witness,
++            "original_revocation_calls":1,
++            "worker_starts":0,
++            "model_input_releases":0,
++            "scientific_n":0,
++            "adoption":"NO_ADOPTION",
++            "retry_authorized":false,
++        })
++    }
++}
+diff --git a/codex-rs/hepta-neuron/examples/learning_readout.rs b/codex-rs/hepta-neuron/examples/learning_readout.rs
+index d1be3ff..bf0a7c9 100644
+--- a/codex-rs/hepta-neuron/examples/learning_readout.rs
++++ b/codex-rs/hepta-neuron/examples/learning_readout.rs
+@@ -10,15 +10,29 @@ use std::fs;
+ use std::os::unix::fs::MetadataExt;
+ use std::path::Path;
+ 
+-use codex_hepta_ndu::{FeedbackGenerationConfigV1, FeedbackGenerationSessionV1};
++use codex_hepta_ndu::FeedbackGenerationConfigV1;
++use codex_hepta_ndu::FeedbackGenerationSessionV1;
+ use codex_hepta_neuron::*;
+-use codex_hepta_types::{Digest32, StableId};
+-use serde::{Deserialize, Serialize};
+-use serde_json::{Value, json};
++use codex_hepta_types::Digest32;
++use codex_hepta_types::StableId;
++use serde::Deserialize;
++use serde::Serialize;
++use serde_json::Value;
++use serde_json::json;
+ 
+ use control::Control;
+-use definition::{BEHAVIOR, Encoder, OPERATION_MICROS, monotonic_us, select};
+-use storage::{Result, digest, original_state_file, private_dir, read, save};
++use control::Fault;
++use definition::BEHAVIOR;
++use definition::Encoder;
++use definition::OPERATION_MICROS;
++use definition::monotonic_us;
++use definition::select;
++use storage::Result;
++use storage::digest;
++use storage::original_state_file;
++use storage::private_dir;
++use storage::read;
++use storage::save;
+ 
+ #[derive(Serialize, Deserialize)]
+ #[serde(deny_unknown_fields)]
+@@ -42,7 +56,16 @@ fn run() -> Result<Value> {
+     let custody = Path::new(&args[3]);
+     let mode = args[4].as_str();
+     let bootstrap = mode == "init";
+-    if !matches!(mode, "init" | "step" | "admit" | "recover" | "replay") {
++    if !matches!(
++        mode,
++        "init"
++            | "step"
++            | "admit"
++            | "admit-stop-after-train"
++            | "admit-stop-before-ack"
++            | "recover"
++            | "replay"
++    ) {
+         return Err("unsupported learning invocation".into());
+     }
+     private_dir(data)?;
+@@ -138,18 +161,25 @@ fn run() -> Result<Value> {
+         || doc["schema"] != "hepta.research-fresh-readout-command.v1"
+         || doc["task"]["authored_root_sha256"] != enrolled.authored_root_sha256
+     {
+-        return Err("actual normal training request differs from the enrolled learning scope".into());
++        return Err(
++            "actual normal training request differs from the enrolled learning scope".into(),
++        );
+     }
+     let id = StableId::new(&args[5])?;
+     let operation_path = custody.join(format!("{}.operation.json", digest(id.as_str().as_bytes())));
+-    if matches!(mode, "step" | "admit") {
++    if matches!(
++        mode,
++        "step" | "admit" | "admit-stop-after-train" | "admit-stop-before-ack"
++    ) {
+         let started = monotonic_us()?;
+         let operation = Operation {
+             id: id.to_string(),
+             scope: scope.digest().to_string(),
+             input: digest(&input).to_string(),
+             started,
+-            deadline: started.checked_add(OPERATION_MICROS).ok_or("deadline overflow")?,
++            deadline: started
++                .checked_add(OPERATION_MICROS)
++                .ok_or("deadline overflow")?,
+         };
+         save(&operation_path, &serde_json::to_vec(&operation)?)?;
+     }
+@@ -185,6 +215,12 @@ fn run() -> Result<Value> {
+         deadline_us: original.deadline,
+         executions: 0,
+         readbacks: 0,
++        reconciliations: 0,
++        fault: match mode {
++            "admit-stop-after-train" => Fault::AfterTrain,
++            "admit-stop-before-ack" => Fault::BeforeAck,
++            _ => Fault::None,
++        },
+         observation: None,
+     };
+     let receipt = if mode == "recover" {
+@@ -205,7 +241,10 @@ fn run() -> Result<Value> {
+                 let result = infer_cell_with_clock(*prepared, &mut owner, &mut backend, || {
+                     monotonic_us().unwrap_or(original.deadline)
+                 })?;
+-                if mode == "admit" {
++                if matches!(
++                    mode,
++                    "admit" | "admit-stop-after-train" | "admit-stop-before-ack"
++                ) {
+                     let pending = owner
+                         .pending_inference(&scope)?
+                         .ok_or("missing durable admission")?;
+@@ -214,6 +253,7 @@ fn run() -> Result<Value> {
+                         "role": "LearningDevelopment", "operation_id": pending.operation_id.as_str(),
+                         "contract": cap.to_string(), "committed": false,
+                         "normal_learning_invocations": backend.executions, "readbacks": backend.readbacks,
++                        "helper_reconciliations": backend.reconciliations,
+                         "observation": backend.observation, "pid": std::process::id(),
+                         "selection_authority": false, "adoption": "NO_ADOPTION"
+                     }));
+@@ -222,9 +262,7 @@ fn run() -> Result<Value> {
+                 commit_cell_step(&mut owner, proposal, monotonic_us()?)?
+             }
+             _ => {
+-                return Err(
+-                    "durable learning state is incompatible with this invocation".into(),
+-                );
++                return Err("durable learning state is incompatible with this invocation".into());
+             }
+         }
+     };
+@@ -239,7 +277,10 @@ fn run() -> Result<Value> {
+         return Err("learning receipt differs from the current owner checkpoint".into());
+     }
+     if receipt.authority.grants_any() || receipt.selected_candidate.as_str() != "abstain" {
+-        return Err("learning Cell evidence cannot grant model adoption or external effect authority".into());
++        return Err(
++            "learning Cell evidence cannot grant model adoption or external effect authority"
++                .into(),
++        );
+     }
+     Ok(json!({
+         "schema": "hepta.ordinary.normal-readout-learning-cell.v1",
+@@ -252,6 +293,7 @@ fn run() -> Result<Value> {
+         "current_sequence": checkpoint.sequence(), "drive_q24": receipt.representation.drive_q24,
+         "prediction_q24": receipt.representation.prediction_q24,
+         "normal_learning_invocations": backend.executions, "readbacks": backend.readbacks,
++        "helper_reconciliations": backend.reconciliations,
+         "observation": backend.observation, "pid": std::process::id(),
+         "policy": receipt.selected_candidate.as_str(), "qualified_risk": null,
+         "selection_authority": false, "adoption": "NO_ADOPTION", "deadline_exceeded": receipt.deadline_exceeded,
+@@ -270,4 +312,3 @@ fn main() {
+         }
+     }
+ }
+-
+diff --git a/codex-rs/hepta-neuron/examples/learning_readout/control.rs b/codex-rs/hepta-neuron/examples/learning_readout/control.rs
+index 80ff468..10a9f5e 100644
+--- a/codex-rs/hepta-neuron/examples/learning_readout/control.rs
++++ b/codex-rs/hepta-neuron/examples/learning_readout/control.rs
+@@ -1,22 +1,34 @@
+ use std::io::Write;
+-use std::path::{Path, PathBuf};
+-use std::process::{Command, Stdio};
++use std::path::Path;
++use std::path::PathBuf;
++use std::process::Command;
++use std::process::Stdio;
+ use std::time::Instant;
+ 
+-use codex_hepta_infer_core::{
+-    NeuronFeatureObservationV1, NeuronFeatureReceiptV1, NeuronFeatureRequestV1,
+-    NeuronFeatureTerminalStatusV1, NeuronModelRuntimeTupleV1, build_neuron_feature_receipt_v1,
+-    neuron_feature_request_digest_v1, verify_neuron_feature_receipt_v1,
+-};
+-use codex_hepta_neuron::{
+-    CellInferenceReadbackPortV1, NeuronInferenceControlPort, NeuronModelError,
+-    NeuronRuntimeConfigV1,
+-};
+-use serde::{Deserialize, Serialize};
++use codex_hepta_infer_core::NeuronFeatureObservationV1;
++use codex_hepta_infer_core::NeuronFeatureReceiptV1;
++use codex_hepta_infer_core::NeuronFeatureRequestV1;
++use codex_hepta_infer_core::NeuronFeatureTerminalStatusV1;
++use codex_hepta_infer_core::NeuronModelRuntimeTupleV1;
++use codex_hepta_infer_core::build_neuron_feature_receipt_v1;
++use codex_hepta_infer_core::neuron_feature_request_digest_v1;
++use codex_hepta_infer_core::verify_neuron_feature_receipt_v1;
++use codex_hepta_neuron::CellInferenceReadbackPortV1;
++use codex_hepta_neuron::NeuronInferenceControlPort;
++use codex_hepta_neuron::NeuronModelError;
++use codex_hepta_neuron::NeuronRuntimeConfigV1;
++use serde::Deserialize;
++use serde::Serialize;
+ use serde_json::Value;
+ 
+-use super::definition::{Enrollment, Q24, input_features, monotonic_us};
+-use super::storage::{Result, digest, read, save};
++use super::definition::Enrollment;
++use super::definition::Q24;
++use super::definition::input_features;
++use super::definition::monotonic_us;
++use super::storage::Result;
++use super::storage::digest;
++use super::storage::read;
++use super::storage::save;
+ 
+ #[derive(Serialize, Deserialize)]
+ #[serde(deny_unknown_fields)]
+@@ -30,6 +42,21 @@ struct Returned {
+     resident: u64,
+ }
+ 
++#[derive(Clone, Copy, Eq, PartialEq)]
++pub enum Fault {
++    None,
++    AfterTrain,
++    BeforeAck,
++}
++
++#[derive(Serialize, Deserialize)]
++#[serde(deny_unknown_fields)]
++struct Dispatch {
++    request: String,
++    started_us: u64,
++    deadline_us: u64,
++}
++
+ pub struct Control<'a> {
+     pub data: &'a Path,
+     pub custody: &'a Path,
+@@ -40,6 +67,8 @@ pub struct Control<'a> {
+     pub deadline_us: u64,
+     pub executions: u32,
+     pub readbacks: u32,
++    pub reconciliations: u32,
++    pub fault: Fault,
+     pub observation: Option<Value>,
+ }
+ 
+@@ -93,7 +122,8 @@ impl Control<'_> {
+         let value: Value = serde_json::from_slice(bytes)?;
+         if value["schema"] != "hepta.learning-development.actual-normal-readout.v1"
+             || value["input_sha256"] != digest(self.input).to_string()
+-            || value["admitted_feature_sha256"] != neuron_feature_request_digest_v1(req)?.to_string()
++            || value["admitted_feature_sha256"]
++                != neuron_feature_request_digest_v1(req)?.to_string()
+             || value["enrollment_sha256"] != self.config.model_manifest_digest.to_string()
+             || value["native_binary_sha256"] != self.enrollment.native_binary_sha256
+             || value["native_source_commit"] != self.enrollment.native_source_commit
+@@ -108,45 +138,39 @@ impl Control<'_> {
+         }
+         let drive: Vec<i64> = serde_json::from_value(value["evidence"]["drive_q24"].clone())?;
+         let changed = value["evidence"]["changed_coefficients"]
+-            .as_u64().ok_or("missing actual coefficient change count")?;
++            .as_u64()
++            .ok_or("missing actual coefficient change count")?;
+         if drive.len() != 5
+-            || drive.iter().any(|value| !(-8 * Q24..=8 * Q24).contains(value))
++            || drive
++                .iter()
++                .any(|value| !(-8 * Q24..=8 * Q24).contains(value))
+             || changed == 0
+             || changed > 1025
+             || value["evidence"]["coefficient_count"] != 1025
+-            || value["evidence"]["initial_coefficients_sha256"] == value["evidence"]["learned_coefficients_sha256"]
++            || value["evidence"]["initial_coefficients_sha256"]
++                == value["evidence"]["learned_coefficients_sha256"]
+         {
+             return Err("actual changed model and complete learning measurements required".into());
+         }
+         let resident = value["peak_resident_bytes"]
+-            .as_u64().ok_or("missing actual normal child resident cost")?;
++            .as_u64()
++            .ok_or("missing actual normal child resident cost")?;
+         Ok((value, drive, resident))
+     }
+ 
+-    fn execute(&mut self, req: &NeuronFeatureRequestV1) -> Result<NeuronFeatureReceiptV1> {
+-        if req.feature_vector_q24 != input_features(self.input) {
+-            return Err("prepared source differs from the learning owner's admitted input".into());
+-        }
++    fn invoke_helper(&self, req: &NeuronFeatureRequestV1, mode: &str) -> Result<Vec<u8>> {
+         let helper = Path::new(&self.enrollment.helper_path);
+         if digest(&read(helper, 65_536)?) != self.enrollment.helper_sha256.parse()? {
+             return Err("learning host source changed before invocation".into());
+         }
+         let request_digest = neuron_feature_request_digest_v1(req)?;
+-        save(
+-            &self.file(self.custody, req, "intent")?,
+-            request_digest.as_array(),
+-        )?;
+-        if monotonic_us()? >= self.deadline_us {
+-            return Err("learning Cell deadline elapsed before the original trainer".into());
+-        }
+-        let started = Instant::now();
+-        self.executions += 1;
+         let mut child = Command::new("/usr/bin/python3")
+             .arg("-B")
+             .arg(helper)
+             .arg(self.enrollment_path)
+             .arg(self.config.model_manifest_digest.to_string())
+             .arg(request_digest.to_string())
++            .arg(mode)
+             .env("PYTHONDONTWRITEBYTECODE", "1")
+             .stdin(Stdio::piped())
+             .stdout(Stdio::piped())
+@@ -168,22 +192,73 @@ impl Control<'_> {
+             )
+             .into());
+         }
+-        let (observation, drive, resident) = self.validate_observation(req, &returned.stdout)?;
++        Ok(returned.stdout)
++    }
++
++    fn envelope(
++        &self,
++        req: &NeuronFeatureRequestV1,
++        native: &[u8],
++        latency_us: u64,
++    ) -> Result<Returned> {
++        let (_, drive, resident) = self.validate_observation(req, native)?;
+         let mut raw = Returned {
+-            request: request_digest.to_string(),
+-            native_sha256: digest(&returned.stdout).to_string(),
++            request: neuron_feature_request_digest_v1(req)?.to_string(),
++            native_sha256: digest(native).to_string(),
+             receipt: String::new(),
+             output: String::new(),
+             drive,
+-            latency_us: started.elapsed().as_micros().try_into()?,
++            latency_us,
+             resident,
+         };
+         let result = self.receipt(req, &raw)?;
+         raw.receipt = result.receipt_digest.to_string();
+         raw.output = result.output_digest.to_string();
+-        save(&self.file(self.data, req, "native.json")?, &returned.stdout)?;
++        Ok(raw)
++    }
++
++    fn execute(&mut self, req: &NeuronFeatureRequestV1) -> Result<NeuronFeatureReceiptV1> {
++        if req.feature_vector_q24 != input_features(self.input) {
++            return Err("prepared source differs from the learning owner's admitted input".into());
++        }
++        let request_digest = neuron_feature_request_digest_v1(req)?;
++        save(
++            &self.file(self.custody, req, "intent")?,
++            request_digest.as_array(),
++        )?;
++        let dispatch = Dispatch {
++            request: request_digest.to_string(),
++            started_us: monotonic_us()?,
++            deadline_us: self.deadline_us,
++        };
++        if dispatch.started_us >= self.deadline_us {
++            return Err("learning Cell deadline elapsed before the original trainer".into());
++        }
++        save(
++            &self.file(self.custody, req, "dispatch.json")?,
++            &serde_json::to_vec(&dispatch)?,
++        )?;
++        let started = Instant::now();
++        self.executions += 1;
++        let mode = if self.fault == Fault::AfterTrain {
++            "execute-stop-after-train"
++        } else {
++            "execute"
++        };
++        let native = self.invoke_helper(req, mode)?;
++        let (observation, _, _) = self.validate_observation(req, &native)?;
++        let raw = self.envelope(req, &native, started.elapsed().as_micros().try_into()?)?;
++        let result = self.receipt(req, &raw)?;
++        save(&self.file(self.data, req, "native.json")?, &native)?;
+         let envelope = serde_json::to_vec(&raw)?;
+         save(&self.file(self.data, req, "result.json")?, &envelope)?;
++        if self.fault == Fault::BeforeAck {
++            save(
++                &self.file(self.custody, req, "fault-before-ack")?,
++                digest(&envelope).as_array(),
++            )?;
++            return Err("qualification interruption after original learning completion and before custody acknowledgement".into());
++        }
+         save(
+             &self.file(self.custody, req, "ack")?,
+             digest(&envelope).as_array(),
+@@ -197,11 +272,44 @@ impl Control<'_> {
+         if read(&self.file(self.custody, req, "intent")?, 32)?.as_slice() != id.as_array() {
+             return Err("learning intent differs from the admitted normal request".into());
+         }
+-        let bytes = read(&self.file(self.data, req, "result.json")?, 8192)?;
+-        if read(&self.file(self.custody, req, "ack")?, 32)?.as_slice() != digest(&bytes).as_array()
+-        {
+-            return Err("independent learning completion acknowledgement is missing".into());
++        let acknowledgement = self.file(self.custody, req, "ack")?;
++        let result_path = self.file(self.data, req, "result.json")?;
++        let native_path = self.file(self.data, req, "native.json")?;
++        if !acknowledgement.exists() {
++            // The helper's recover mode accepts an existing successful TRAIN and
++            // can invoke only the native read-only cold-restoration command.
++            let recovered = self.invoke_helper(req, "recover")?;
++            self.reconciliations += 1;
++            let (observed, _, _) = self.validate_observation(req, &recovered)?;
++            let native = if native_path.exists() {
++                let original = read(&native_path, 1 << 20)?;
++                if self.validate_observation(req, &original)?.0 != observed {
++                    return Err("independently re-read learning originals differ".into());
++                }
++                original
++            } else {
++                save(&native_path, &recovered)?;
++                recovered
++            };
++            if !result_path.exists() {
++                let dispatch: Dispatch = serde_json::from_slice(&read(
++                    &self.file(self.custody, req, "dispatch.json")?,
++                    8_192,
++                )?)?;
++                if dispatch.request != id.to_string()
++                    || dispatch.deadline_us != self.deadline_us
++                    || dispatch.started_us >= dispatch.deadline_us
++                {
++                    return Err("original learning dispatch timing differs".into());
++                }
++                let latency = monotonic_us()?
++                    .checked_sub(dispatch.started_us)
++                    .ok_or("learning recovery clock moved backwards")?;
++                let raw = self.envelope(req, &native, latency)?;
++                save(&result_path, &serde_json::to_vec(&raw)?)?;
++            }
+         }
++        let bytes = read(&self.file(self.data, req, "result.json")?, 8192)?;
+         let raw: Returned = serde_json::from_slice(&bytes)?;
+         let native = read(&self.file(self.data, req, "native.json")?, 1 << 20)?;
+         let (value, drive, resident) = self.validate_observation(req, &native)?;
+@@ -219,6 +327,13 @@ impl Control<'_> {
+         {
+             return Err("stored learning receipt binding differs".into());
+         }
++        if acknowledgement.exists() {
++            if read(&acknowledgement, 32)?.as_slice() != digest(&bytes).as_array() {
++                return Err("independent learning completion acknowledgement differs".into());
++            }
++        } else {
++            save(&acknowledgement, digest(&bytes).as_array())?;
++        }
+         self.observation = Some(value);
+         Ok(receipt)
+     }
+@@ -248,4 +363,3 @@ impl CellInferenceReadbackPortV1 for Control<'_> {
+         })
+     }
+ }
+-
+diff --git a/codex-rs/hepta-neuron/examples/learning_readout/definition.rs b/codex-rs/hepta-neuron/examples/learning_readout/definition.rs
+index 3353e8c..39c19af 100644
+--- a/codex-rs/hepta-neuron/examples/learning_readout/definition.rs
++++ b/codex-rs/hepta-neuron/examples/learning_readout/definition.rs
+@@ -105,7 +105,7 @@ pub fn select(manifest_bytes: &[u8]) -> Result<Selected> {
+     let device_digest = digest(format!("linux:{}:boot={boot}", std::env::consts::ARCH).as_bytes());
+     let preprocessing = digest(INPUT);
+     let native = SparseConfig {
+-        model_digest: initial_parameters,
++        model_digest: helper_digest,
+         normalization_digest: preprocessing,
+         generation,
+         width: 5,
+diff --git a/codex-rs/hepta-neuron/examples/learning_readout/normal_owner.py b/codex-rs/hepta-neuron/examples/learning_readout/normal_owner.py
+index 6932cfd..ee0ea0f 100644
+--- a/codex-rs/hepta-neuron/examples/learning_readout/normal_owner.py
++++ b/codex-rs/hepta-neuron/examples/learning_readout/normal_owner.py
+@@ -1,6 +1,7 @@
+ """Run one already-authorized normal readout update after Cell admission."""
+ 
+ from pathlib import Path
++import fcntl
+ import hashlib
+ import json
+ import math
+@@ -192,8 +193,66 @@ def native_call(descriptor, directory, name, request):
+     return receipt, status, digest(raw)
+ 
+ 
++def original_call(directory, name, request):
++    expected = request if isinstance(request, bytes) else json.dumps(request, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
++    recorded = read(directory / (name + "-REQUEST.json"), 64 << 10)
++    require(recorded == expected, "original native request differs")
++    status = decode(read(directory / (name + "-STATUS.json"), 64 << 10))
++    require(status["returncode"] == 0, "original native call did not succeed")
++    for stream in ("stdout", "stderr"):
++        require(digest(read(directory / (name + "." + stream), 1 << 20)) == status[stream + "_sha256"], "original native log differs")
++    raw = read(directory / (name + "-RECEIPT.json"), 2 << 20)
++    receipt = decode(raw)
++    require(receipt["request_sha256"] == digest(expected), "original native receipt request differs")
++    return receipt, status, digest(raw)
++
++
++def cold_readback(descriptor, directory, request, recover):
++    if not recover:
++        return "COLD", native_call(descriptor, directory, "COLD", request), True
++    names = ["COLD"]
++    names.extend(path.name.removesuffix("-REQUEST.json") for path in sorted(directory.glob("COLD-READBACK-*-REQUEST.json")))
++    for name in reversed(names):
++        status_path = directory / (name + "-STATUS.json")
++        if status_path.is_file() and decode(read(status_path, 64 << 10))["returncode"] == 0:
++            return name, original_call(directory, name, request), False
++    # The native recovery command reads the already-produced model. It cannot train.
++    name = "COLD" if not (directory / "COLD-REQUEST.json").exists() else "COLD-READBACK-" + str(len(names)).zfill(4)
++    return name, native_call(descriptor, directory, name, request), True
++
++
++def completed_result(enrollment, source, feature, train_info, cold_name, cold_info):
++    train, train_cost, train_sha = train_info
++    cold, cold_cost, cold_sha = cold_info
++    evidence = numerical_evidence(decode(source), train, cold)
++    return {
++        "schema": "hepta.learning-development.actual-normal-readout.v1",
++        "input_sha256": digest(source),
++        "admitted_feature_sha256": feature,
++        "enrollment_sha256": sys.argv[2],
++        "native_source_commit": enrollment["native_source_commit"],
++        "native_source_graph_sha256": enrollment["native_source_graph_sha256"],
++        "native_binary_sha256": enrollment["native_binary_sha256"],
++        "normal_train_receipt_sha256": train_sha,
++        "normal_cold_receipt_sha256": cold_sha,
++        "normal_cold_command_name": cold_name,
++        "normal_commands": [train_cost, cold_cost],
++        "peak_resident_bytes": max(train_cost["children_peak_resident_bytes"], cold_cost["children_peak_resident_bytes"]),
++        "evidence": evidence,
++        "new_training_invocations": 1,
++        "cold_training_invocations": 0,
++        "cell_grants_authority": False,
++        "selection_authority": False,
++        "adoption": "NO_ADOPTION",
++    }
++
++
+ def main():
+-    require(len(sys.argv) == 4, "enrollment path, enrollment digest and admitted feature digest required")
++    require(len(sys.argv) == 5, "enrollment, digest, admitted feature and explicit execute/recover mode required")
++    mode = sys.argv[4]
++    require(mode in {"execute", "execute-stop-after-train", "recover"}, "unknown normal learning mode")
++    recovering = mode == "recover"
++    started = time.monotonic_ns()
+     enrollment_raw = read(sys.argv[1], 64 << 10)
+     require(digest(enrollment_raw) == sys.argv[2], "enrollment changed after Cell admission")
+     enrollment = decode(enrollment_raw)
+@@ -204,8 +263,15 @@ def main():
+     require(request["task"]["authored_root_sha256"] == enrollment["authored_root_sha256"], "enrolled authored model differs")
+     directory = Path(enrollment["result_root"])
+     require(directory.is_absolute() and directory.parent.resolve(strict=True) == directory.parent, "exact new result directory required")
+-    directory.mkdir(mode=0o700)
+-    save(directory / "CELL-ADMISSION.json", {"feature_request_sha256": sys.argv[3], "input_sha256": digest(source), "enrollment_sha256": sys.argv[2]})
++    admission = {"feature_request_sha256": sys.argv[3], "input_sha256": digest(source), "enrollment_sha256": sys.argv[2]}
++    if recovering:
++        require(decode(read(directory / "CELL-ADMISSION.json", 64 << 10)) == admission, "original normal learning admission differs")
++        lock = os.open(directory / "OWNER-LOCK", os.O_RDWR | os.O_NOFOLLOW)
++    else:
++        directory.mkdir(mode=0o700)
++        lock = os.open(directory / "OWNER-LOCK", os.O_CREAT | os.O_EXCL | os.O_RDWR | os.O_NOFOLLOW, 0o600)
++        save(directory / "CELL-ADMISSION.json", admission)
++    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+     descriptor = os.open(enrollment["native_binary_path"], os.O_RDONLY | os.O_NOFOLLOW)
+     try:
+         identity = os.fstat(descriptor)
+@@ -213,27 +279,41 @@ def main():
+         with os.fdopen(os.dup(descriptor), "rb") as stream:
+             actual = hashlib.file_digest(stream, "sha256").hexdigest()
+         require(actual == enrollment["native_binary_sha256"], "ordinary native binary differs")
+-        train, train_cost, train_sha = native_call(descriptor, directory, "TRAIN", source)
++        train_info = original_call(directory, "TRAIN", source) if recovering else native_call(descriptor, directory, "TRAIN", source)
++        train = train_info[0]
++        if mode == "execute-stop-after-train":
++            save(directory / "FAULT-AFTER-TRAIN.json", {"normal_train_receipt_sha256": train_info[2], "completed_training_invocations": 1, "cold_invocations": 0})
++            os._exit(71)
+         cold_request = {"operation": "recover_fresh_readout", "schema": "hepta.research-fresh-readout-command.v1",
+                         "directory": request["task"]["directory"], "original_return_sha256": train["fit"]["fit"]["original_return_sha256"]}
+-        cold, cold_cost, cold_sha = native_call(descriptor, directory, "COLD", cold_request)
+-        evidence = numerical_evidence(request, train, cold)
++        cold_name, cold_info, new_cold = cold_readback(descriptor, directory, cold_request, recovering)
++        result = completed_result(enrollment, source, sys.argv[3], train_info, cold_name, cold_info)
+         final = os.fstat(descriptor)
+         require(all(getattr(identity, key) == getattr(final, key) for key in ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns")), "ordinary binary identity changed")
+-        result = {"schema": "hepta.learning-development.actual-normal-readout.v1", "input_sha256": digest(source),
+-                  "admitted_feature_sha256": sys.argv[3], "enrollment_sha256": sys.argv[2],
+-                  "native_source_commit": enrollment["native_source_commit"], "native_source_graph_sha256": enrollment["native_source_graph_sha256"],
+-                  "native_binary_sha256": actual, "normal_train_receipt_sha256": train_sha, "normal_cold_receipt_sha256": cold_sha,
+-                  "normal_commands": [train_cost, cold_cost], "peak_resident_bytes": max(train_cost["children_peak_resident_bytes"], cold_cost["children_peak_resident_bytes"]),
+-                  "evidence": evidence, "new_training_invocations": 1, "cold_training_invocations": 0,
+-                  "cell_grants_authority": False, "selection_authority": False, "adoption": "NO_ADOPTION"}
+-        save(directory / "RESULT.json", result)
++        if (directory / "RESULT.json").exists():
++            require(decode(read(directory / "RESULT.json", 1 << 20)) == result, "completed learning original differs")
++        else:
++            save(directory / "RESULT.json", result)
++        if recovering:
++            index = len(list(directory.glob("RECOVERY-*.json"))) + 1
++            save(directory / ("RECOVERY-" + str(index).zfill(4) + ".json"), {
++                "admission": admission,
++                "original_result_sha256": digest(read(directory / "RESULT.json", 1 << 20)),
++                "original_train_receipt_sha256": train_info[2],
++                "training_invocations_in_this_recovery": 0,
++                "cold_readbacks_in_this_recovery": int(new_cold),
++                "wall_ns": time.monotonic_ns() - started,
++            })
+         print(json.dumps(result, separators=(",", ":"), allow_nan=False))
+     except BaseException as error:
+-        save(directory / "FAILURE.json", {"error": repr(error), "automatic_retry": False})
++        name = "FAILURE.json"
++        if (directory / name).exists():
++            name = "RECOVERY-FAILURE-" + str(len(list(directory.glob("RECOVERY-FAILURE-*.json"))) + 1).zfill(4) + ".json"
++        save(directory / name, {"error": repr(error), "automatic_retry": False, "mode": mode})
+         raise
+     finally:
+         os.close(descriptor)
++        os.close(lock)
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/codex-rs/hepta-neuron/examples/memory_perception_receipt_encoder.rs b/codex-rs/hepta-neuron/examples/memory_perception_receipt_encoder.rs
+index 896aee6..5eb2382 100644
+--- a/codex-rs/hepta-neuron/examples/memory_perception_receipt_encoder.rs
++++ b/codex-rs/hepta-neuron/examples/memory_perception_receipt_encoder.rs
+@@ -38,6 +38,7 @@ struct Reference {
+ struct Bridge {
+     schema: String,
+     training_cut: String,
++    producer_training_cut: Option<String>,
+     vocabulary_sha256: String,
+     producer_binary: String,
+     producer_binary_sha256: String,
+@@ -69,19 +70,35 @@ impl Encoder {
+         let raw = read(&model.join("PERCEPTION-BRIDGE.json"), 65536)?;
+         let artifact = digest(&raw);
+         let bridge: Bridge = serde_json::from_slice(&raw)?;
++        let legacy = bridge.schema == "hepta.memory.original-perception-bridge.v1";
++        let fields: Value = serde_json::from_slice(&raw)?;
++        if legacy {
++            if fields.get("producer_training_cut").is_some() {
++                return Err("legacy bridge cannot override its producer training cut".into());
++            }
++        } else if bridge.schema != "hepta.memory.original-perception-bridge.v2"
++            || bridge
++                .producer_training_cut
++                .as_deref()
++                .ok_or("version two requires the producer training cut")?
++                .parse::<Digest32>()?
++                .is_zero()
++        {
++            return Err("unexpected versioned producer training cut".into());
++        }
++        let expected_count = if legacy { 4..=4 } else { 1..=75 };
+         let training: Digest32 = manifest.source_set_sha256.parse()?;
+         if artifact.to_string() != manifest.encoder_sha256
+             || training_cut != training.as_array()
+-            || bridge.schema != "hepta.memory.original-perception-bridge.v1"
+             || bridge.training_cut != manifest.source_set_sha256
+-            || bridge.references.len() != 4
++            || !expected_count.contains(&bridge.references.len())
+             || bridge
+                 .references
+                 .iter()
+                 .map(|r| &r.public_packet_sha256)
+                 .collect::<std::collections::BTreeSet<_>>()
+                 .len()
+-                != 4
++                != bridge.references.len()
+         {
+             return Err("different source-scoped perception bridge".into());
+         }
+@@ -182,7 +199,12 @@ impl Encoder {
+         same_text(trace, "source_bytes_sha256", &reference.source_sha256)?;
+         same_text(trace, "input_packet", &input)?;
+         same_text(trace, "artifact", &self.bridge.vocabulary_sha256)?;
+-        same_text(trace, "training_cut", &self.bridge.training_cut)?;
++        let producer_training_cut = self
++            .bridge
++            .producer_training_cut
++            .as_deref()
++            .unwrap_or(&self.bridge.training_cut);
++        same_text(trace, "training_cut", producer_training_cut)?;
+         let commit_raw = read(Path::new(&reference.cold_commit_path), 65536)?;
+         if digest(&commit_raw).to_string() != reference.cold_commit_sha256 {
+             return Err("different original cold Perception receipt".into());
+@@ -215,7 +237,7 @@ impl Encoder {
+             return Err("producer cold receipt differs from its actual 64-value return".into());
+         }
+         let words: Vec<u8> = drive.iter().flat_map(|value| value.to_le_bytes()).collect();
+-        *self.trace.borrow_mut() = Some(json!({
++        let mut consumption = json!({
+             "role": "MemoryAssociation", "input_source": "committed-original-PerceptionEncoding",
+             "public_packet_sha256": input, "source_sha256": reference.source_sha256,
+             "producer_request": id, "producer_result_sha256": result_digest.to_string(),
+@@ -223,7 +245,12 @@ impl Encoder {
+             "producer_scope": self.bridge.producer_scope, "producer_contract": self.bridge.producer_contract,
+             "consumed_values": 64, "consumed_i64le_sha256": digest(&words).to_string(),
+             "producer_model_calls_during_consumer": 0
+-        }));
++        });
++        if self.bridge.producer_training_cut.is_some() {
++            consumption["producer_training_cut"] = json!(producer_training_cut);
++            consumption["head_training_cut"] = json!(self.bridge.training_cut);
++        }
++        *self.trace.borrow_mut() = Some(consumption);
+         Ok(drive)
+     }
+ }
+diff --git a/codex-rs/hepta-neuron/examples/perception_source_definition.rs b/codex-rs/hepta-neuron/examples/perception_source_definition.rs
+index ddf5d32..9f2dfc8 100644
+--- a/codex-rs/hepta-neuron/examples/perception_source_definition.rs
++++ b/codex-rs/hepta-neuron/examples/perception_source_definition.rs
+@@ -40,7 +40,8 @@ pub struct Selected {
+ 
+ pub fn select(raw_manifest: &[u8]) -> Result<Selected> {
+     let manifest: Manifest = serde_json::from_slice(raw_manifest)?;
+-    if manifest.schema != "hepta.perception.original-vocabulary-cell.v1"
++    let legacy = manifest.schema == "hepta.perception.original-vocabulary-cell.v1";
++    if (!legacy && manifest.schema != "hepta.perception.original-vocabulary-cell.v2")
+         || manifest.original_encoder_source_sha256
+             != "3fccc8735cb87415b47e607c02cfb6869056d7ff032822c74ae0cda32a7902d0"
+     {
+@@ -71,15 +72,16 @@ pub fn select(raw_manifest: &[u8]) -> Result<Selected> {
+         .iter()
+         .map(|s| s.parse())
+         .collect::<std::result::Result<Vec<_>, _>>()?;
+-    if admitted_inputs.len() != 4
++    let expected_count = if legacy { 4..=4 } else { 1..=75 };
++    if !expected_count.contains(&admitted_inputs.len())
+         || admitted_inputs.iter().any(|value| value.is_zero())
+         || inputs
+             .iter()
+             .collect::<std::collections::BTreeSet<_>>()
+             .len()
+-            != 4
++            != admitted_inputs.len()
+     {
+-        return Err("expected four distinct admitted public source packets".into());
++        return Err("source packet count or identities differ from the versioned frontier".into());
+     }
+     let generation = Generation::new(1)?;
+     let contract = CellCapabilityContractV1 {
