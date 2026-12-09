@@ -1,0 +1,137 @@
+{
+  "schema": "hepta.joint-gate-readiness-peer.v1",
+  "reviewer": "portfolio_theory",
+  "execution": "Independent BigInt rational computation within functions; exact results retained below. This file does not claim the portable Python has been executed on ai395.",
+  "original_input_hashes_rechecked_before_local_environment_went_offline": true,
+  "original_external_input_count": 8,
+  "original_calculation_source_sha256": "6da567a36cb582080b5deaba654a322ecea9e8c87932be1af4a6465d5c2c7856",
+  "original_sources_not_modified": true,
+  "saved_to_independent_review_directory_after_local_write_failed": true,
+  "actual_computation_result": {
+    "status": "pure_BigInt_rational_checks_passed",
+    "bias_checks": 195,
+    "B": {
+      "fraction": "14889869210549701/345873152871063405088200",
+      "decimal": 4.3050086677587354e-8
+    },
+    "expectedOutputs": {
+      "fraction": "1356853680216851/142826937042402",
+      "decimal": 9.499984444909245
+    },
+    "expectedCore": {
+      "fraction": "1919993492706269/71413468521201",
+      "decimal": 26.88559360670554
+    },
+    "counterfactuals": {
+      "N": {
+        "first": 334,
+        "previous": {
+          "fraction": "18953094600713934219583/239807672958224171008",
+          "decimal": 79.03456285160512
+        },
+        "capital": {
+          "fraction": "4834169553884738483623/59951918239556042752",
+          "decimal": 80.63410973054023
+        }
+      },
+      "R": {
+        "first": 422,
+        "previous": {
+          "fraction": "19096205184991644801279/239807672958224171008",
+          "decimal": 79.63133518383421
+        },
+        "capital": {
+          "fraction": "19401666139467257533935/239807672958224171008",
+          "decimal": 80.90510991634173
+        }
+      },
+      "RS": {
+        "first": null,
+        "capital": {
+          "fraction": "1834711020828810575/3746994889972252672",
+          "decimal": 0.48964865837924776
+        }
+      }
+    },
+    "jensen": {
+      "low": {
+        "fraction": "474836454585/140737488355328",
+        "decimal": 0.0033739159347945247
+      },
+      "high": {
+        "fraction": "949672909171/281474976710656",
+        "decimal": 0.0033739159347980774
+      },
+      "exact_endpoint_powers_verified": true,
+      "ndu_required_margin_low": {
+        "fraction": "9878987993919933047850101052412859/6953902689230266740601272006397132800",
+        "decimal": 0.0014206393784054298
+      },
+      "ndu_required_margin_high": {
+        "fraction": "138305831915024693486000152746472127/97354637649223734368417808089559859200",
+        "decimal": 0.0014206393784069256
+      },
+      "risk_margin_low": {
+        "fraction": "2564116854759/562949953421312",
+        "decimal": 0.004554786511972608
+      },
+      "risk_margin_high": {
+        "fraction": "25641168547617/5629499534213120",
+        "decimal": 0.004554786511977405
+      }
+    },
+    "zero_capital": {
+      "minimum_integer": "11187832869442218566",
+      "minimum_component": {
+        "fraction": "5593916434721109283/9223372036854775808",
+        "decimal": 0.6064936351226994
+      },
+      "unreachable_under_default_2048": true
+    },
+    "latch": {
+      "ndu_first": 10,
+      "risk_first": 114,
+      "stop": 114,
+      "ndu_latched": {
+        "fraction": "10189461123869855283167/119903836479112085504",
+        "decimal": 84.9802760535099
+      },
+      "risk_latched": {
+        "fraction": "6245821971464604039785/59951918239556042752",
+        "decimal": 104.18051923722493
+      },
+      "ndu_own_prefix_mean": {
+        "fraction": "-145630786318999591592699/345873152871063405088200",
+        "decimal": -0.42105258852886074
+      },
+      "ndu_final_all_mean": {
+        "fraction": "117526626391763331576901/345873152871063405088200",
+        "decimal": 0.33979690362257053
+      },
+      "ndu_unlatched": {
+        "fraction": "47559732916429830383/119903836479112085504",
+        "decimal": 0.39664896731402755
+      }
+    },
+    "NN": 0,
+    "OS_issues": 0,
+    "alpha": 0,
+    "files_written": false
+  },
+  "source_bindings_rechecked": {
+    "gate_callback": "f38d760ac76b1af9de7f63390b13571202ddb79cd71c0839cbff2de3a439506b",
+    "gate_controller": "858003748fb0cc0127d318c35a592f20779cf5e4e12b1c1230b4f826a25c5fe9",
+    "gate_streams": "c713b7c702a51b499d45d4041b9ba736ba4d1a9971dded52dab86bffdb4bb86b",
+    "math_protocol": "d22b37aa4e5a7b1abe38cacf0f011280498b1072e43f5c4d917d2af0dab696c3",
+    "joint_gate": "cd3d2b0b4db3d3814e72887763179c052326532c7c6d8f569189e619b8137fac",
+    "positive_rr": "b2b16acf61d4573974a67d6451ebd799794bcc5ba8ae217e44b47f890a64e6a1",
+    "original_study_results": "d0e9cd50d26b2160c8dac7cea32c6df76627c265fab4c8f94a8ff7fbe799f566",
+    "original_FIT_selection": "97b18a0624d18b75515feb36a439914a23a49277703c4c0a78cac2c606f6c9f1"
+  },
+  "claims": {
+    "joint_acceptance": "Only complete primary first-cross evidence plus native readback, unchanged models/Adam/RNG/sources and bound final raw inventory permits a publishable choice.",
+    "risk": "Original actual sampled output risk with full PP/PQ/QQ; no substitution of returned binary64 head-table RB summaries.",
+    "failure": "Retain prefixes and consumed alpha; no seed replacement; no conditional-on-success error guarantee.",
+    "global_scope": "Frozen nu_seed and three-shared-then-STOP law only; no random STOP, allocation benefit, natural generalization or global neural optimum."
+  }
+}
