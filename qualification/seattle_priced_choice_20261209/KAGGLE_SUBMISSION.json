@@ -1,0 +1,65 @@
+{
+  "schema": "hepta-compute-job-v1",
+  "request_id": "hepta-seattle-priced-choice-043f-kaggle-20261209-v1",
+  "provider": "kaggle",
+  "provider_request_id": "hc-5eb83a48496fddb62256b052ec0585ecbbabbd0f",
+  "state": "RECONCILIATION_REQUIRED",
+  "effects": {
+    "submit": {
+      "at": "2026-12-09T05:42:38.972353+00:00",
+      "error_code": "TRANSPORT_ERROR",
+      "status": "unknown"
+    }
+  },
+  "receipts": {},
+  "observation_error": "HTTP_ERROR",
+  "events": [
+    {
+      "at": "2026-12-09T05:41:41.504004+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-09T05:42:35.982927+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-09T05:42:38.972387+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit"
+    },
+    {
+      "at": "2026-12-09T05:42:55.945814+00:00",
+      "error_code": "TRANSPORT_ERROR",
+      "event": "effect_response_unconfirmed",
+      "stage": "submit"
+    },
+    {
+      "at": "2026-12-09T05:42:56.034737+00:00",
+      "error_code": "TRANSPORT_ERROR",
+      "event": "execution_needs_observation"
+    },
+    {
+      "at": "2026-12-09T05:43:00.104296+00:00",
+      "event": "observed_original_binding"
+    }
+  ],
+  "intent": {
+    "accelerator": "cpu",
+    "artifacts": [
+      "originals.tar.gz",
+      "report.json"
+    ],
+    "kaggle_internet": true,
+    "kaggle_private": true,
+    "requested_account": "qiqian",
+    "requested_provider": "kaggle",
+    "source_sha256": "f23a302fb6c25fa3ccb61a0204ec2cde7b4993206bfd25021bde0d63858292eb",
+    "timeout": 360
+  },
+  "updated_at": "2026-12-09T05:43:00.104257+00:00",
+  "execution_source": {
+    "sha256": "e7fa7de4c21e6ccaca1be6eeeeabfdd50062634321ea640ee421694ead6b5496",
+    "original_sha256": "f23a302fb6c25fa3ccb61a0204ec2cde7b4993206bfd25021bde0d63858292eb"
+  },
+  "account_identity_sha256": "4fcb4f97b7d29803f8581df82e872f7673990776ba71a151fff8a0a6897c6325"
+}
