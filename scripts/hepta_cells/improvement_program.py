@@ -7,7 +7,7 @@ import time
 
 import numpy as np
 
-from .subspace_retention import fit_new_context, product
+from .subspace_retention import fit_new_context, product, ridge_strength
 
 
 @dataclass(frozen=True)
@@ -19,8 +19,10 @@ class Program:
     private_rows: int = 16
     development_rows: int = 128
     private_scale: float = 1.0
+    ridge: float = 0.0
 
     def __post_init__(self):
+        object.__setattr__(self, "ridge", ridge_strength(self.ridge))
         if self.residual_threshold is not None and (
             type(self.residual_threshold) not in (int, float)
             or not np.isfinite(self.residual_threshold)
@@ -43,10 +45,17 @@ class Program:
         ):
             raise ValueError("finite positive damped function update required")
 
+    def specification(self):
+        """Serialize old programs byte-for-byte and bind every nonzero penalty."""
+        values = asdict(self)
+        if self.ridge == 0:
+            del values["ridge"]
+        return values
+
     @property
     def digest(self):
         return hashlib.sha256(
-            json.dumps(asdict(self), sort_keys=True).encode()
+            json.dumps(self.specification(), sort_keys=True).encode()
         ).hexdigest()
 
 
@@ -67,7 +76,7 @@ def apply_program(initial, train, development, program, budget, *, parameter_pri
     """Only TRAIN residuals and allocated inner-development labels affect fitting.
 
     Private scaling is a real damped minimum-norm update from the zero function:
-    w = alpha X.T (X X.T)^-1 y. It is not an unused learning-rate annotation.
+    With optional ridge, the dual inverse includes the declared n * ridge shift.
     Every fit, residual probe and attempted selection is charged, including losers.
     """
     started, cpu, before = time.perf_counter_ns(), time.process_time_ns(), budget.used
@@ -81,6 +90,7 @@ def apply_program(initial, train, development, program, budget, *, parameter_pri
         y[: program.shared_rows],
         budget,
         organization="shared",
+        ridge=program.ridge,
     )
     proposals, fits = [("shared", shared)], [fit]
     residual = None
@@ -104,6 +114,7 @@ def apply_program(initial, train, development, program, budget, *, parameter_pri
             y[: program.private_rows],
             budget,
             organization="private",
+            ridge=program.ridge,
         )
         # The appended group belongs only to this proposal; old factors are immutable.
         group = private.groups[private._group("B")]
@@ -131,7 +142,7 @@ def apply_program(initial, train, development, program, budget, *, parameter_pri
         selected,
         proposals,
         dict(
-            program=asdict(program),
+            program=program.specification(),
             program_digest=program.digest,
             initial_digest=initial.digest,
             selected_digest=selected.digest,
@@ -164,7 +175,7 @@ def mutations(parent, generation):
         )
     else:
         raise ValueError("only the predeclared two mutation rounds are implemented")
-    return [Program(**(asdict(parent) | change)) for change in changes]
+    return [Program(**(parent.specification() | change)) for change in changes]
 
 
 def panel(

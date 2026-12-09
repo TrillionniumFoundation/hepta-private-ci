@@ -2,6 +2,7 @@
 
 import copy
 import hashlib
+import math
 
 import numpy as np
 
@@ -64,8 +65,22 @@ def solve_spd(matrix, targets, budget):
     )
 
 
-def least_squares(features, targets, budget):
-    """OLS if overdetermined; minimum-norm interpolant if underdetermined."""
+def ridge_strength(value):
+    """Validate per-observation L2 strength before spending a fit budget."""
+    if type(value) not in (int, float):
+        raise ValueError("ridge strength must be a finite nonnegative number")
+    try:
+        value = float(value)
+    except OverflowError as error:
+        raise ValueError("unrepresentable ridge strength") from error
+    if not math.isfinite(value) or value < 0:
+        raise ValueError("ridge strength must be a finite nonnegative number")
+    return value
+
+
+def least_squares(features, targets, budget, *, ridge=0.0):
+    """Fit mean squared residual with optional L2 penalty on all coefficients."""
+    ridge = ridge_strength(ridge)
     x, y = _frozen(features), _frozen(targets)
     if (
         x.ndim != 2
@@ -74,17 +89,34 @@ def least_squares(features, targets, budget):
         or not 1 <= len(x) <= 4096
     ):
         raise ValueError("bounded scalar regression observations required")
-    if len(x) >= x.shape[1]:
+    shift = len(x) * ridge
+    if not math.isfinite(shift):
+        raise ValueError("unrepresentable ridge diagonal shift")
+    dual = len(x) < x.shape[1]
+    if dual:
+        gram = product(x, x.T, budget)
+        rhs = y
+    else:
         gram = product(x.T, x, budget)
         rhs = product(x.T, y, budget)
-        weights, solve = solve_spd(gram, rhs, budget)
-        kind = "primal_ols"
-    else:
-        gram = product(x, x.T, budget)
-        dual, solve = solve_spd(gram, y, budget)
-        weights = product(x.T, dual, budget)
-        kind = "minimum_norm_dual"
-    return weights, dict(kind=kind, solve=solve)
+    if ridge:
+        gram.flat[:: len(gram) + 1] += shift
+    solution, solve = solve_spd(gram, rhs, budget)
+    weights = product(x.T, solution, budget) if dual else solution
+    kind = "minimum_norm_dual" if dual else "primal_ols"
+    receipt = dict(kind=kind, solve=solve)
+    if ridge:
+        receipt.update(
+            kind="dual_ridge" if dual else "primal_ridge",
+            regularization=dict(
+                per_observation=ridge,
+                diagonal_shift=shift,
+                scalar_multiplies=1,
+                diagonal_additions=len(gram),
+                penalized_coefficients=x.shape[1],
+            ),
+        )
+    return weights, receipt
 
 
 def learned_prior(training, seed, budget):
@@ -124,23 +156,26 @@ def learned_prior(training, seed, budget):
     )
 
 
-def fit_new_context(parent, task, features, targets, budget, *, organization):
+def fit_new_context(
+    parent, task, features, targets, budget, *, organization, ridge=0.0
+):
     """Fit a shared readout or a new private function; old functions are frozen."""
     if organization not in ("shared", "private") or task in parent.tasks:
         raise ValueError("new public context and explicit organization required")
     x, y = _frozen(features), _frozen(targets)
+    ridge = ridge_strength(ridge)
     source = parent.groups[parent._group("A0")]
     if organization == "shared":
         basis = source.first[0]
         projected = product(x, basis, budget)
-        weights, receipt = least_squares(projected, y, budget)
+        weights, receipt = least_squares(projected, y, budget, ridge=ridge)
         candidate = parent.register_task(task, owner_task="A0")
         group = candidate.groups[candidate._group(task)]
         index = group.config["task_ids"].index(task)
         group.second[index] = weights
         group.steps[index] = 1
     else:
-        weights, receipt = least_squares(x, y, budget)
+        weights, receipt = least_squares(x, y, budget, ridge=ridge)
         group = PlasticBank(
             "shared_plastic", x.shape[1], 1, (task,), source.config["seed"]
         )
@@ -158,7 +193,11 @@ def fit_new_context(parent, task, features, targets, budget, *, organization):
         committed_new_group_payload_bytes=sum(
             a.nbytes for a in (group.first, group.second, group.bias, group.steps)
         ),
-        optimizer="closed-form observed least squares; complete fitted arrays and solver plan are checkpointed",
+        optimizer=(
+            "observed ridge regression with declared diagonal shift"
+            if ridge
+            else "closed-form observed least squares; complete fitted arrays and solver plan are checkpointed"
+        ),
     )
 
 

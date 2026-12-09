@@ -1,0 +1,95 @@
+[
+  {
+    "name": "git-init",
+    "args": [
+      "git",
+      "init",
+      "-q"
+    ],
+    "exit": 0,
+    "wall": 0.13737979001598433
+  },
+  {
+    "name": "git-add",
+    "args": [
+      "git",
+      "add",
+      "."
+    ],
+    "exit": 0,
+    "wall": 0.04965131398057565
+  },
+  {
+    "name": "git-commit",
+    "args": [
+      "git",
+      "-c",
+      "user.name=Hepta Qualification",
+      "-c",
+      "user.email=hepta-qualification@localhost",
+      "commit",
+      "-qm",
+      "fixed upstream formatter and selected immutable originals"
+    ],
+    "exit": 0,
+    "wall": 0.06284214905463159
+  },
+  {
+    "name": "git-base",
+    "args": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "wall": 0.0028267159941606224
+  },
+  {
+    "name": "venv",
+    "args": [
+      "/home/qian-qi/.local/share/hepta-cell-audit-043f/optimizer-norm-format-v3/tools/uv",
+      "venv",
+      "--python",
+      "/usr/bin/python3",
+      "/home/qian-qi/.local/share/hepta-cell-audit-043f/native-ridge-activity-043f-v1/format-v1/base/scripts/.venv"
+    ],
+    "exit": 0,
+    "wall": 0.3041737930034287
+  },
+  {
+    "name": "install-locked",
+    "args": [
+      "/home/qian-qi/.local/share/hepta-cell-audit-043f/optimizer-norm-format-v3/tools/uv",
+      "pip",
+      "install",
+      "--python",
+      "/home/qian-qi/.local/share/hepta-cell-audit-043f/native-ridge-activity-043f-v1/format-v1/base/scripts/.venv/bin/python",
+      "--no-index",
+      "--find-links",
+      "/home/qian-qi/.local/share/hepta-cell-audit-043f/optimizer-norm-format-v4",
+      "ruff==0.15.13"
+    ],
+    "exit": 0,
+    "wall": 7.764882169954944
+  },
+  {
+    "name": "ruff-version",
+    "args": [
+      "/home/qian-qi/.local/share/hepta-cell-audit-043f/native-ridge-activity-043f-v1/format-v1/base/scripts/.venv/bin/ruff",
+      "--version"
+    ],
+    "exit": 0,
+    "wall": 0.07754169596591964
+  },
+  {
+    "name": "format",
+    "args": [
+      "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+      "fmt",
+      "--base",
+      "885ec744132d4554a8639a1bbd0e016e8ee626d6"
+    ],
+    "exit": 1,
+    "wall": 0.42444650700781494
+  }
+]
