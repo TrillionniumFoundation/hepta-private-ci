@@ -26,6 +26,9 @@ pub struct DeterministicRouterV1 {
 
 impl DeterministicRouterV1 {
     pub fn new(mut cells: Vec<StableId>) -> Result<Self, CellWorkerError> {
+        if cells.len() > MAX_INDEX_ENTRIES {
+            return Err(CellWorkerError::IndexCapacity);
+        }
         cells.sort();
         cells.dedup();
         if cells.is_empty() {
