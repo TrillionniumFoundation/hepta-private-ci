@@ -929,9 +929,9 @@ mod tests {
         );
         assert_eq!(bounded_worker.driver.batch_calls(), 0);
 
-        // The same two Cells can reuse one immutable Arc under a tight grant.
-        // Two equal-content but physically distinct Arc allocations cannot
-        // exploit that grant to bypass memory admission before driver entry.
+        // The two Cells share one immutable source Arc, but each gated
+        // intermediate is separate. Duplicating the source fits the initial
+        // floor here but must fail the full cohort budget before publication.
         let mut memory_driver = GatedHeadCpuDriverV2::new(selected.clone()).expect("memory driver");
         memory_driver.register_head(first).expect("memory head a");
         memory_driver
@@ -945,8 +945,8 @@ mod tests {
             revoked: false,
             maximum_models: 1,
             maximum_active_requests: 4,
-            // Head tensors + two independent outputs + one shared 16-byte Arc.
-            maximum_memory_bytes: resident + 48,
+            // Head tensors + 32 output bytes + 16 shared input bytes + 32 scratch bytes.
+            maximum_memory_bytes: resident + 80,
             semantic_digest: "1".repeat(64),
         };
         let mut memory_worker = InferenceWorker::new(
@@ -970,6 +970,18 @@ mod tests {
             &duplicated.snapshot.features_q24
         ));
         assert_eq!(
+            memory_worker
+                .run_shared_neuron_features_batch_v2(
+                    100,
+                    "model.gated",
+                    vec![a.clone(), b.clone()],
+                )
+                .expect("shared Arc and separate gated scratch within budget")
+                .len(),
+            2
+        );
+        assert_eq!(memory_worker.driver.batch_calls(), 1);
+        assert_eq!(
             memory_worker.run_shared_neuron_features_batch_v2(
                 100,
                 "model.gated",
@@ -977,19 +989,18 @@ mod tests {
             ),
             Err(Error::ModelCapacity)
         );
-        assert_eq!(memory_worker.driver.batch_calls(), 0);
+        assert_eq!(memory_worker.driver.batch_calls(), 2);
+        assert!(memory_worker.active_requests.is_empty());
+        assert!(memory_worker.poisoned);
         assert_eq!(
-            memory_worker
-                .run_shared_neuron_features_batch_v2(
-                    100,
-                    "model.gated",
-                    vec![a.clone(), b.clone()],
-                )
-                .expect("shared Arc within budget")
-                .len(),
-            2
+            memory_worker.run_shared_neuron_features_batch_v2(
+                100,
+                "model.gated",
+                vec![a.clone(), b.clone()],
+            ),
+            Err(Error::IndeterminateLifecycle)
         );
-        assert_eq!(memory_worker.driver.batch_calls(), 1);
+        assert_eq!(memory_worker.driver.batch_calls(), 2);
 
         let grant = ResourceGrant {
             grant_id: "grant.ref".into(),

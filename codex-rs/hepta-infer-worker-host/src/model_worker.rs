@@ -875,21 +875,20 @@ fn validate_neuron_feature_output(
     Ok(())
 }
 
-/// The pre-dispatch floor counts each physical input allocation and every
-/// retained output. Charge extra scratch across all rows and any increase
-/// in selected-model memory. Reports are not measured process RSS.
+/// The pre-dispatch floor already counts physical inputs and retained outputs.
+/// Row reports include outputs and distinct scratch buffers, so subtract only
+/// the output floor before adding scratch across the cohort. These reports are
+/// not measured process RSS.
 #[cfg(test)]
 fn neuron_batch_memory_fits_grant<'a>(
     observations: impl IntoIterator<Item = &'a DriverNeuronFeatureObservation>,
     admission_floor: u64,
     loaded_selected_bytes: u64,
-    input_width: usize,
     output_width: usize,
     maximum_bytes: u64,
 ) -> bool {
-    let Some(row_bytes) = output_width
+    let Some(row_output_bytes) = output_width
         .checked_mul(2)
-        .and_then(|outputs| input_width.checked_add(outputs))
         .and_then(|elements| elements.checked_mul(std::mem::size_of::<i64>()))
         .and_then(|bytes| u64::try_from(bytes).ok())
     else {
@@ -901,7 +900,7 @@ fn neuron_batch_memory_fits_grant<'a>(
         selected_peak = selected_peak.max(observation.observed_memory_bytes);
         let Some(extra) = observation
             .transient_allocation_bytes
-            .checked_sub(row_bytes)
+            .checked_sub(row_output_bytes)
         else {
             return false;
         };
