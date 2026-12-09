@@ -10,15 +10,21 @@ An evaluation can establish eligibility for a later independent selector. It
 never selects, activates, promotes or releases a candidate. Every evaluation
 decision remains `AuthorityPosture::DENY_ALL`.
 
-External or production callers enter through `ProductEvaluationRunnerV1`; the runner invokes signature-verified V2/V3 admission internally. Asserted `AuthenticatedPrincipalV1` values are not external authentication, and direct signed-decision functions are intentionally not part of the default cross-crate surface.
+Product qualification enters through `ProductEvaluationRunnerV1`; the runner
+invokes signature-verified V2/V3 admission and emits a sealed qualification
+receipt only after evidence publication. Default builds also expose the signed
+V2 verifier for attested decisions. That public API authenticates submitted
+evidence but does not establish ProductRunner provenance. Asserted
+`AuthenticatedPrincipalV1` values alone are not external authentication.
 
 ## API status
 
 | Surface | Status | Permitted use |
 |---|---|---|
 | `ProductEvaluationRunnerV1::qualify_and_persist` | **Production ingress** | Builds the exact bound bundle internally, runs signed V2/V3 verification and requires durable evidence publication |
-| `evaluation_signing_payload_v2` / `longitudinal_evaluation_signing_payload_v3` | **Public signer contracts** | External signers attest exactly the runner-derived bundle/timing bytes |
-| `decide_with_signed_evidence_v2` / `decide_with_signed_longitudinal_evidence_v3` | **Crate-internal verification primitives** | Not default cross-crate APIs; only the product runner may turn them into product qualification |
+| `evaluation_signing_payload_v2` / `longitudinal_evaluation_signing_payload_v3` | **Public signer contracts** | Product qualification signers attest the exact runner-derived bundle/timing bytes |
+| `decide_with_signed_evidence_v2` | **Public signed verifier** | Authenticates the submitted bundle and checks its bindings and metric gates; does not produce a sealed product qualification receipt |
+| `decide_with_signed_longitudinal_evidence_v3` | **Crate-internal verification primitive** | Used by the product runner and self-evolution selection preparation; only the runner emits product qualification |
 | `freeze_product_evaluation_plan_v1` | **Production plan freeze** | Freezes V2 metric roles, metric-to-estimator mapping and candidate/baseline temporal plan identities before holdout release |
 | `FencedFinalHoldoutOwnerV1` + `FinalHoldoutCasStoreV1` | **Production-required when multiple writers/hosts can contend** | Linearizable CAS, monotonic writer fencing and accepted-or-unknown reconciliation |
 | `DurableFinalHoldoutJournalV1` | Single-host/cooperative-owner only | Local file durability when the host can guarantee exclusive namespace ownership |
@@ -96,10 +102,33 @@ baseline metric intervals are derived from sealed `TemporalEvaluationReceipt`
 and `ClusterOpeEstimate` receipts; a caller cannot submit replacement
 `MetricGateV1` intervals. The runner builds the signed qualification bundle itself and returns success only after `ProductQualificationEvidenceSinkV1` returns a nonzero durable publication digest. The resulting `ProductQualificationReceiptV1` has a private integrity seal and binds the candidate, evaluator, objective, dataset, snapshot set, claim scope, signed decision and durable publication.
 
-## Canonical product consumer
+## Existing consumer guarantees
 
-The repository's current signed consumer is
-`codex-rs/hepta-intelligence/src/evaluated_shadow.rs::run_evaluated_shadow_v1`. It now accepts only a sealed `ProductQualificationReceiptV1`, checks its trust digest against the current host verifier, binds its dataset/objective/snapshot set and requires the same evaluator to sign the candidate bytes against that terminal receipt. It no longer re-runs low-level V2 admission. This closes the repository-controlled product qualification spine without claiming runtime activation, target-host qualification or production longitudinal efficacy.
+`codex-rs/hepta-intelligence/src/evaluated_shadow.rs::run_evaluated_shadow_v1`
+accepts a sealed `ProductQualificationReceiptV1`, checks current host trust and
+the dataset/objective/snapshot set, and requires the same evaluator to bind
+actual candidate bytes and generation to that terminal receipt. It does not
+re-run low-level V2 admission. Agentd's `cross_owner_terminal_validation.rs`
+also requires sealed qualification, current independent selection and the
+actual terminal artifact's identity, generation and digest, together with the
+existing source and publication owners.
+
+Ordinary Agentd `intelligence_evaluation.rs` instead verifies the public signed
+V2 bundle and a current-owner attestation for the actual run, context and
+selected action. `hepta-intelligence/src/plasticity_product.rs` also consumes
+signed V2 evidence. These paths authenticate their evidence but do not require
+a `ProductQualificationReceiptV1`; a nonzero receipt digest is not proof of
+sealed estimator execution, authoritative durable holdout consumption or
+qualification publication. The public self-evolution preparation wrapper
+similarly accepts a signed longitudinal bundle; a stronger consumer must bind
+its selection evidence to the sealed qualification and actual artifact.
+
+An action/proposal ID does not itself identify a qualified policy artifact.
+Migrating ordinary consumers requires an explicit evaluated subject and actual
+owner-provided artifact/execution bindings. These distinct guarantees must not
+be collapsed into one repository-wide qualification claim. None of these
+evaluation paths alone grants activation, promotion or release, or establishes
+future-calendar efficacy.
 
 ## CI closure evidence
 
