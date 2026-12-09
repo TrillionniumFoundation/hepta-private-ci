@@ -1,0 +1,26 @@
+{
+  "hypothesis": "For uniform binary coordinates, with one internal bit, homogeneous read availability and price, some optimal pair has antipodal fallbacks and nested read sets. Same claim for minimizing attempts at ties by right price perturbation.",
+  "proof": "For fixed decoders message chooses the smaller per-word cost. At constant sum of expected costs, increase the expected absolute cost difference. Opposite fallback bits maximize each independent Rademacher coefficient. Crossing read sets have two equal middle coefficients; replacing them by an intersected read and common unread changes middle,middle to middle+t,middle-t. Condition on all other signs; convexity increases the absolute contribution while total reads per message stay fixed. Iterate until nested. Finite strategies allow lexicographic minimization by an infinitesimal increase in fee.",
+  "dims": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    12,
+    16,
+    24,
+    32,
+    48,
+    64,
+    96,
+    128
+  ],
+  "validation": "Exhaustive 8^d decoder geometries through d=4, every nested pair through d=16, every winner and fixed witnesses at larger widths independently evaluated by three binomial counts. No read for 2c>=p and entropy bound at p=1,c=0. All 19 original prices.",
+  "independent_of_prior_provider": "Unique method and new mathematical theorem. No reuse of or resubmission to the unresolved earlier provider request.",
+  "prior_scientific_runs_of_this_source": 0
+}
