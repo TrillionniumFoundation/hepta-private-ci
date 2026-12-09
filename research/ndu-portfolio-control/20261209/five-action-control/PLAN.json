@@ -1,0 +1,15 @@
+{
+  "study": "hepta.five-asset-recursive-NDU.v1",
+  "checkpoint_sha256": "ab33330f56cf8334cb8c54b949baa30246220db65a6b2794eefbbb5caf2e0883",
+  "ancestor": "hepta-17-32",
+  "history_manifest": "c53b70db7d152ed8bf98f95514a5272e4ce8dd0f4fb01565062e034ed0c66ea8",
+  "public": "mask-15/config-000",
+  "seed_domain": "hepta-five-content-action-shared-event-fresh-456586-v1",
+  "actions": ["shared", "image", "audio", "video", "text"],
+  "samples": {"fit": 96, "test": 128},
+  "design": "For each independently seeded prefix intervene once on all five legal content actions after shared, then STOP and deliver all four modalities. Five replicas share the single prefix and all innovations. All prefixes are distinct; both FIT and TEST are new. This yields 1120 paths, 2240 physical core transitions and 4480 delivered media. Fixed input and frozen trained generator.",
+  "cost": "Hard budget 190 credits on each path. A repeated shared action spends 145 total, a modality action 130. For primary objective also constrain expected cost <=134, using the original empirical bit frequencies in FIT; evaluate actual expected cost under TEST frequencies.",
+  "primary": "Over the entire product of two five-action probability simplexes, minimize W+R under the cost constraint. W is inverse recursive NDU with intrinsic utilities 1/8 and 1/4 and terminal utility 1+k(Y,target). R is conditional joint squared MMD against the point target from actual media. Compare to the entire five-action static simplex under the same cost. Freeze both FIT policies, evaluate TEST without refitting. Report continuous numerical upper/lower empirical model certificates, frozen TEST point difference and a simultaneous finite-sample bound conditional on ideal independent prefixes.",
+  "secondary": "Separately maximize recursive NDU subject to sample conditional law R <= each of [0.60,0.625,0.65,0.675,0.70] and expected cost <=134. Retain all infeasible, uncertain and feasible cases. Use generalized lower certificates independent of the optimizer success flag.",
+  "predefined_scope": "All five content actions at the second decision; the prefix is shared, STOP is compulsory at the third decision. No early STOP choice or unrestricted full-history, population or neural global optimum is implied."
+}
