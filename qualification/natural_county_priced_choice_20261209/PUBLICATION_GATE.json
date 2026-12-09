@@ -1,0 +1,48 @@
+{
+  "fixture_base": "65d1d54f837f6fd7202a7045e7ccb576b94c6912",
+  "fixture_head": "87e31c3777c90fcbc0fc2e257fcc25c961f08a97",
+  "fmt": {
+    "args": [
+      "/workspace/scratch/458998bcb854/tooling/bin/just",
+      "fmt"
+    ],
+    "exit": 0,
+    "seconds": 0.2510161430109292,
+    "stderr": "",
+    "stdout": "No changed files need formatting. Use --all for a full repository check.\n"
+  },
+  "fmt_check": {
+    "args": [
+      "/workspace/scratch/458998bcb854/tooling/bin/just",
+      "fmt",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 0.17581570100446697,
+    "stderr": "",
+    "stdout": "No changed files need formatting. Use --all for a full repository check.\n"
+  },
+  "original_blob_gate": {
+    "args": [
+      "python3",
+      "scripts/check_blob_size.py",
+      "--base",
+      "65d1d54f837f6fd7202a7045e7ccb576b94c6912",
+      "--head",
+      "87e31c3777c90fcbc0fc2e257fcc25c961f08a97",
+      "--max-bytes",
+      "512000",
+      "--allowlist",
+      ".github/blob-size-allowlist.txt"
+    ],
+    "exit": 0,
+    "seconds": 0.19208969399915077,
+    "stderr": "",
+    "stdout": "Checked 23 changed file(s) against the 512000-byte limit.\n- qualification/natural_county_priced_choice_20261209/ATTRIBUTION.md: 2241 bytes (2.2 KiB) [non-binary, ok]\n- qualification/natural_county_priced_choice_20261209/EXECUTION.json: 4740 bytes (4.6 KiB) [non-binary, ok]\n- qualification/natural_county_priced_choice_20261209/EXPLAINED_ROUTES.json: 2343 bytes (2.3 KiB) [non-binary, ok]\n- qualification/natural_county_priced_choice_20261209/FROZEN.json: 4022 bytes (3.9 KiB) [non-binary, ok]\n- qualification/natural_county_priced_choice_20261209/PLAN.md: 5357 bytes (5.2 KiB) [non-binary, ok]\n- qualification/natural_county_priced_choice_20261209/README.md: 1593 bytes (1.6 KiB) [non-binary, ok]\n- qualification/natural_county_priced_choice_20261209/RESULTS.zh-CN.md: 5201 bytes (5.1 KiB) [non-binary, ok]\n- qualification/natural_county_priced_choice_20261209/ROG_LAUNCHER.py: 2226 bytes (2.2 KiB) [non-binary, ok]\n- qualification/natural_county_priced_choice_20261209/SENSITIVITY_PLAN.md: 2330 bytes (2.3 KiB) [non-binary, ok]\n- qualification/natural_county_priced_choice_20261209/SENSITIVITY_SUMMARY.json: 1643 bytes (1.6 KiB) [non-binary, ok]\n- qualification/natural_county_priced_choice_20261209/as-run-source.py: 137799 bytes (134.6 KiB) [non-binary, ok]\n- qualification/natural_county_priced_choice_20261209/assess.py: 2737 bytes (2.7 KiB) [non-binary, ok]\n- qualification/natural_county_priced_choice_20261209/cases.json: 47865 bytes (46.7 KiB) [non-binary, ok]\n- qualification/natural_county_priced_choice_20261209/county-source.tsv: 34739 bytes (33.9 KiB) [non-binary, ok]\n- qualification/natural_county_priced_choice_20261209/county.py: 6598 bytes (6.4 KiB) [non-binary, ok]\n- qualification/natural_county_priced_choice_20261209/design.py: 1597 bytes (1.6 KiB) [non-binary, ok]\n- qualification/natural_county_priced_choice_20261209/explain_routes.py: 2981 bytes (2.9 KiB) [non-binary, ok]\n- qualification/natural_county_priced_choice_20261209/observed-decisions.json: 200188 bytes (195.5 KiB) [non-binary, ok]\n- qualification/natural_county_priced_choice_20261209/owner.py: 4183 bytes (4.1 KiB) [non-binary, ok]\n- qualification/natural_county_priced_choice_20261209/raw-report.json: 11267 bytes (11.0 KiB) [non-binary, ok]\n- qualification/natural_county_priced_choice_20261209/sensitivity.py: 4390 bytes (4.3 KiB) [non-binary, ok]\n- qualification/natural_county_priced_choice_20261209/summary.json: 7491 bytes (7.3 KiB) [non-binary, ok]\n- qualification/natural_county_priced_choice_20261209/training-router.json: 969 bytes (0.9 KiB) [non-binary, ok]\n"
+  },
+  "original_bytes": 599837,
+  "original_retention": "one unmodified off-repository archive; separate checksum and direct retrieval path",
+  "published_payload_count": 23,
+  "repo_base": "96218f13994ad3995ae8c50b70d35fcd0e08bb60",
+  "scope": "23 candidate files in isolated Git comparison; original check and unchanged size policy. Qualification paths select no formatter group. The audit receipt itself is produced after these commands."
+}
