@@ -1,0 +1,105 @@
+{
+  "base_commit": "01ebe5419c7a726c498280dc2fcc28da89237444",
+  "compile": {
+    "args": [
+      "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "--edition=2024",
+      "--crate-type",
+      "bin",
+      "--crate-name",
+      "verification_sql",
+      "/data/hepta-typed-sql-verification-skill-6f88-20261209-v2/work/codex-rs/hepta-neuron/examples/verification_sql.rs",
+      "-L",
+      "dependency=/data/hepta-typed-sql-verification-6f88-20261209-v1/target/debug/deps",
+      "--extern",
+      "codex_hepta_infer_core=/data/hepta-typed-sql-verification-6f88-20261209-v1/target/debug/deps/libcodex_hepta_infer_core-ea760fc8e209f863.rlib",
+      "--extern",
+      "codex_hepta_ndu=/data/hepta-typed-sql-verification-6f88-20261209-v1/target/debug/deps/libcodex_hepta_ndu-36dd18dcb917eb94.rlib",
+      "--extern",
+      "codex_hepta_neuron=/data/hepta-typed-sql-verification-6f88-20261209-v1/target/debug/deps/libcodex_hepta_neuron-d61b94f583b329ba.rlib",
+      "--extern",
+      "codex_hepta_types=/data/hepta-typed-sql-verification-6f88-20261209-v1/target/debug/deps/libcodex_hepta_types-be1410a33ffe8a9d.rlib",
+      "--extern",
+      "serde=/data/hepta-typed-sql-verification-6f88-20261209-v1/target/debug/deps/libserde-709d559f383f42c9.rlib",
+      "--extern",
+      "serde_json=/data/hepta-typed-sql-verification-6f88-20261209-v1/target/debug/deps/libserde_json-70cbfa9cd0ad723c.rlib",
+      "-o",
+      "/data/hepta-typed-sql-verification-skill-6f88-20261209-v2/verification_sql"
+    ],
+    "child_cpu_seconds": 1.7470859999999997,
+    "cwd": "/data/hepta-typed-sql-verification-skill-6f88-20261209-v2/work",
+    "return_code": 0,
+    "wall_ns": 2384612235
+  },
+  "model_calls": 0,
+  "owner_effects": 0,
+  "product": {
+    "binary_bytes": 30350760,
+    "binary_path": "/data/hepta-typed-sql-verification-skill-6f88-20261209-v2/verification_sql",
+    "binary_sha256": "5fd1c83f9827a792ec88474df5f8aa84b0116c8485f3ca22ab702af10b8fb126",
+    "bridge_path": "/data/hepta-typed-sql-verification-skill-6f88-20261209-v2/work/codex-rs/hepta-neuron/examples/verification_sql/bridge.py",
+    "bridge_sha256": "fea42516243135b6609c3128c4dd850a45adb1850553b528a8872ca481d1079e",
+    "helper_path": "/data/hepta-typed-sql-verification-skill-6f88-20261209-v2/work/codex-rs/hepta-neuron/examples/verification_sql/sql_observe.py",
+    "helper_sha256": "241d36c29a259b6ecd0905c8eacb5bb86b68097a65b52bda8ddef92d09862770"
+  },
+  "schema": "hepta.verifier-skill-source-and-build.v2",
+  "shared_libraries": {
+    "codex_hepta_infer_core": {
+      "bytes": 8999906,
+      "path": "/data/hepta-typed-sql-verification-6f88-20261209-v1/target/debug/deps/libcodex_hepta_infer_core-ea760fc8e209f863.rlib",
+      "sha256": "7f08c2142d2a9c9df169fe67fd302921ec4bd0445e8d8a6d561015ec7cae3d5e"
+    },
+    "codex_hepta_ndu": {
+      "bytes": 12660264,
+      "path": "/data/hepta-typed-sql-verification-6f88-20261209-v1/target/debug/deps/libcodex_hepta_ndu-36dd18dcb917eb94.rlib",
+      "sha256": "b71a8098574fc5b71ce0be087f28418cc7e325989fd18ded137d15333f41f1cd"
+    },
+    "codex_hepta_neuron": {
+      "bytes": 37818024,
+      "path": "/data/hepta-typed-sql-verification-6f88-20261209-v1/target/debug/deps/libcodex_hepta_neuron-d61b94f583b329ba.rlib",
+      "sha256": "f8d7c427bdb014b300263d9296168a7f4e32fe2c876e032f37c4e39a513986b7"
+    },
+    "codex_hepta_types": {
+      "bytes": 3783778,
+      "path": "/data/hepta-typed-sql-verification-6f88-20261209-v1/target/debug/deps/libcodex_hepta_types-be1410a33ffe8a9d.rlib",
+      "sha256": "f3b5236947f18313b6922f94d699dfe4f39ca308fd6f6c490a99b08f7c7cc030"
+    },
+    "serde": {
+      "bytes": 1038914,
+      "path": "/data/hepta-typed-sql-verification-6f88-20261209-v1/target/debug/deps/libserde-709d559f383f42c9.rlib",
+      "sha256": "248694ceede1c2264352c3175932f0e3f04b323ec0079fcd343e032b134b9584"
+    },
+    "serde_json": {
+      "bytes": 3275044,
+      "path": "/data/hepta-typed-sql-verification-6f88-20261209-v1/target/debug/deps/libserde_json-70cbfa9cd0ad723c.rlib",
+      "sha256": "73333fee71011fa2de9d27de3e3d8adb6f1931af594ef56f9c479b043251160e"
+    }
+  },
+  "source_commit": "7b03283138e83ef9b6cb303a9484ea6d881d5a8b",
+  "source_tree": "2bf973cc59fe87616e0195f0b59a02f093fa2ee6",
+  "sources": {
+    "verification_sql.rs": {
+      "bytes": 11261,
+      "sha256": "8b1ff23dc216cd9ae8d3bd80547dbd1f89ac3a62cf4f4b0dbf92b9f0fc07660d"
+    },
+    "verification_sql/bridge.py": {
+      "bytes": 5164,
+      "sha256": "fea42516243135b6609c3128c4dd850a45adb1850553b528a8872ca481d1079e"
+    },
+    "verification_sql/control.rs": {
+      "bytes": 9435,
+      "sha256": "8f0515284c125fc1a8afa5912caffc014e54f2858d8ca4dbbaa68cb17f47f679"
+    },
+    "verification_sql/definition.rs": {
+      "bytes": 7893,
+      "sha256": "5f651e0c70adf6b339d7fa328830555f8855ae618cec453a5724cfc8e678bb1c"
+    },
+    "verification_sql/sql_observe.py": {
+      "bytes": 15450,
+      "sha256": "241d36c29a259b6ecd0905c8eacb5bb86b68097a65b52bda8ddef92d09862770"
+    }
+  },
+  "succeeded": true,
+  "wall_ns": 25181328656,
+  "wrapper_cpu_ns": 577132619
+}
