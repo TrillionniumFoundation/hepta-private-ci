@@ -6,7 +6,7 @@ import warnings
 
 import numpy as np
 
-from native_inference_port import Q
+from native_inference_port import Q, action_contract_schema
 from qualify_identity import head_digest
 
 
@@ -93,12 +93,16 @@ def select_route(logits, abstain, rule):
 
 
 def profile(encoder, router, children, rule):
+    if rule not in ("first_maximum", "strict_margin_1"):
+        raise ValueError("unknown router selection rule")
+    margin = 0 if rule == "first_maximum" else 1
+    native_rule = "first_maximum" if rule == "first_maximum" else "minimum_margin"
     value = {"profile": "hepta.native.cell-circuit.v2", "encoder_digest": encoder,
              "generation": 1, "router": router, "branches": [
                  {"edge_id": "edge:expert-" + name, "head": head} for name, head in children],
              "abstain_edge": "edge:router-abstain", "input_schema": "hybrid-six-proposal512-q24-v1",
-             "output_schema": "hybrid-four-patch-actions-ABCD-unique-maximum-v1",
-             "minimum_margin_q24": 0 if rule == "first_maximum" else 1, "cases": []}
+             "output_schema": action_contract_schema(tuple("ABCD"), native_rule, margin),
+             "minimum_margin_q24": margin, "cases": []}
     if rule == "first_maximum":
         value["selection_rule"] = rule
     return value

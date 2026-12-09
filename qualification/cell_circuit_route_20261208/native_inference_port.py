@@ -21,6 +21,26 @@ def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n"
 
 
+def action_contract_schema(actions, native_route_rule="minimum_margin", minimum_margin_q24=1):
+    """Bind separate expert-routing and child-action rules to the native schema."""
+    actions = tuple(actions)
+    if (not actions or any(type(action) is not str or not action for action in actions)
+            or len(actions) != len(set(actions))):
+        raise ValueError("unique nonempty action labels are required")
+    if (native_route_rule not in ("minimum_margin", "first_maximum")
+            or type(minimum_margin_q24) is not int
+            or (native_route_rule == "first_maximum" and minimum_margin_q24 != 0)
+            or (native_route_rule == "minimum_margin" and minimum_margin_q24 < 1)):
+        raise ValueError("invalid native route rule or margin")
+    return canonical({"schema": "hepta.native.cell-action-contract.v2",
+                      "ordered_actions": actions,
+                      "native_route_rule": {"selection": native_route_rule,
+                                            "minimum_margin_q24": minimum_margin_q24,
+                                            "uncertainty": "native_router_U"},
+                      "semantic_action_rule": {"selection": "strict_unique_maximum",
+                                               "uncertainty": "native_child_U"}}).rstrip("\n")
+
+
 def write_new(path, value):
     with Path(path).open("x") as stream:
         stream.write(canonical(value))
@@ -44,10 +64,20 @@ class NativeInferencePort:
         self.actions = tuple(actions)
         if self.profile.get("profile") != "hepta.native.cell-circuit.v2" or self.profile.get("cases"):
             raise ValueError("a v2 frozen profile with no prefilled cases is required")
-        if len(self.actions) != len(set(self.actions)) or not self.actions:
-            raise ValueError("unique frozen actions are required")
+        if "selection_rule" not in self.profile:
+            native_rule = "minimum_margin"
+        elif self.profile["selection_rule"] == "first_maximum":
+            native_rule = "first_maximum"
+        else:
+            raise ValueError("unknown native route selection rule")
+        expected_schema = action_contract_schema(
+            self.actions, native_rule, self.profile.get("minimum_margin_q24"))
+        if self.profile.get("output_schema") != expected_schema:
+            raise ValueError("ordered actions or native route differ from the native output schema")
         if any(branch["head"]["action_width"] != len(self.actions) for branch in profile["branches"]):
             raise ValueError("action contract and actual head width differ")
+        self._frozen_profile = canonical(self.profile)
+        self._frozen_actions = self.actions
         self.binary_version = self._version()
         start = time.perf_counter_ns()
         hasher = hashlib.sha256()
@@ -74,6 +104,8 @@ class NativeInferencePort:
         return (value.st_dev, value.st_ino, value.st_size, value.st_mtime_ns, value.st_ctime_ns)
 
     def evaluate(self, features_q24, request_id):
+        if canonical(self.profile) != self._frozen_profile or self.actions != self._frozen_actions:
+            raise ValueError("frozen semantic contract changed before dispatch")
         features = list(features_q24)
         if (not isinstance(request_id, str) or request_id in self.requests
                 or len(features) != self.profile["router"]["input_width"]

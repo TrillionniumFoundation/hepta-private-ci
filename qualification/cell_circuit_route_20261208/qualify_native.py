@@ -11,6 +11,8 @@ import subprocess
 import sys
 import time
 
+from native_inference_port import action_contract_schema
+
 Q = 1 << 24
 
 
@@ -23,7 +25,7 @@ def fixture():
     values = [[Q, 0], [0, Q], [Q, Q], [0, 0], [1, 0], [0, 1], [8 * Q, Q], [Q, 8 * Q], [Q, 0]]
     return {"profile": "hepta.native.cell-circuit.v1", "encoder_identity": "qualification-typed-identity-v1",
             "generation": 1, "input_schema": "qualification-two-exact-q24-coordinates-v1",
-            "output_schema": "qualification-two-action-native-output-v1", "minimum_margin_q24": 1,
+            "output_schema": action_contract_schema(("A", "B")), "minimum_margin_q24": 1,
             "router": head("cell:router", [Q, 0, 0, Q]), "abstain_edge": "route:abstain",
             "branches": [{"edge_id": "route:a", "head": head("cell:a", [Q, 0, 0, 0])},
                          {"edge_id": "route:b", "head": head("cell:b", [0, 0, 0, Q])}],
@@ -149,6 +151,7 @@ def main():
     greedy = copy.deepcopy(base)
     greedy["selection_rule"] = "first_maximum"
     greedy["minimum_margin_q24"] = 0
+    greedy["output_schema"] = action_contract_schema(("A", "B"), "first_maximum", 0)
     greedy["cases"] = greedy["cases"][2:4]
     greedy_profile = write_profile("greedy-ties", greedy)
     greedy_output = root / "greedy-ties"

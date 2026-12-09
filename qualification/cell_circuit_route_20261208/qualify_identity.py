@@ -87,9 +87,44 @@ def main():
             error = "v2 requires the exact encoder digest only"
         invoke(name, "prepare", value, root / ("refused-" + name), error)
         negative.append(name)
+    contract_negative = []
+    for name in ["profile-route", "route-selection", "route-margin", "route-uncertainty",
+                 "semantic-selection", "semantic-uncertainty", "duplicate-labels",
+                 "empty-label", "label-width", "extra-contract-field"]:
+        value = copy.deepcopy(v2)
+        contract = json.loads(value["output_schema"])
+        error = "native action contract rules differ from profile"
+        if name == "profile-route":
+            value.update(selection_rule="first_maximum", minimum_margin_q24=0)
+        elif name == "route-selection":
+            contract["native_route_rule"]["selection"] = "first_maximum"
+        elif name == "route-margin":
+            contract["native_route_rule"]["minimum_margin_q24"] += 1
+        elif name == "route-uncertainty":
+            contract["native_route_rule"]["uncertainty"] = "ignore"
+        elif name == "semantic-selection":
+            contract["semantic_action_rule"]["selection"] = "first_maximum"
+        elif name == "semantic-uncertainty":
+            contract["semantic_action_rule"]["uncertainty"] = "ignore"
+        elif name == "duplicate-labels":
+            contract["ordered_actions"] = ["A", "A"]
+            error = "ordered action labels must be unique and nonempty"
+        elif name == "empty-label":
+            contract["ordered_actions"] = ["", "B"]
+            error = "ordered action labels must be nonempty strings"
+        elif name == "label-width":
+            contract["ordered_actions"] = ["A"]
+            error = "action contract and actual head width differ"
+        else:
+            contract["extra"] = True
+        value["output_schema"] = json.dumps(contract, sort_keys=True, separators=(",", ":"))
+        invoke(name, "prepare", value, root / ("refused-" + name), error)
+        contract_negative.append(name)
     summary = {"status": "passed", "binary_sha256": hashlib.sha256(binary.read_bytes()).hexdigest(),
                "same_known_cases_per_profile": 2, "native_head_identity_comparisons": 4,
-               "pre_execution_refusals": negative, "production_authority_claimed": False,
+               "pre_execution_refusals": negative,
+               "action_contract_pre_execution_refusals": contract_negative,
+               "production_authority_claimed": False,
                "new_encoder_forwards": 0, "learning_utility_claimed": False}
     (root / "QUALIFICATION.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary))

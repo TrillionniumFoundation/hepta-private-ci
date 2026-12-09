@@ -155,10 +155,58 @@ impl Profile {
             .collect::<Result<Vec<_>>>()?;
         let abstain_edge = StableId::new(text(&value, "abstain_edge")?)?;
         let input = Digest32::of_bytes(text(&value, "input_schema")?.as_bytes());
-        let output = Digest32::of_bytes(text(&value, "output_schema")?.as_bytes());
+        let output_schema = text(&value, "output_schema")?;
         let margin = value["minimum_margin_q24"]
             .as_i64()
             .ok_or("minimum margin")?;
+        // Legacy opaque names remain usable for historical numerical replay.
+        // A structured action contract must agree with the actual native policy.
+        if output_schema.trim_start().starts_with('{') {
+            let contract: Value = serde_json::from_str(output_schema)?;
+            if contract["schema"] != "hepta.native.cell-action-contract.v2" {
+                return Err("unknown structured output schema".into());
+            }
+            let actions = contract["ordered_actions"]
+                .as_array()
+                .ok_or("ordered action labels must be an array")?;
+            let labels = actions
+                .iter()
+                .map(|action| action.as_str().filter(|label| !label.is_empty()))
+                .collect::<Option<std::collections::BTreeSet<_>>>()
+                .ok_or("ordered action labels must be nonempty strings")?;
+            if actions.is_empty() || labels.len() != actions.len() {
+                return Err("ordered action labels must be unique and nonempty".into());
+            }
+            if branches
+                .iter()
+                .any(|branch| branch.head.action_width() != actions.len())
+            {
+                return Err("action contract and actual head width differ".into());
+            }
+            let native_rule =
+                if value.get("selection_rule").and_then(Value::as_str) == Some("first_maximum") {
+                    "first_maximum"
+                } else {
+                    "minimum_margin"
+                };
+            let expected = serde_json::json!({
+                "schema": "hepta.native.cell-action-contract.v2",
+                "ordered_actions": actions,
+                "native_route_rule": {
+                    "selection": native_rule,
+                    "minimum_margin_q24": margin,
+                    "uncertainty": "native_router_U"
+                },
+                "semantic_action_rule": {
+                    "selection": "strict_unique_maximum",
+                    "uncertainty": "native_child_U"
+                }
+            });
+            if contract != expected {
+                return Err("native action contract rules differ from profile".into());
+            }
+        }
+        let output = Digest32::of_bytes(output_schema.as_bytes());
         let policy = if value.get("selection_rule").and_then(Value::as_str) == Some("first_maximum")
         {
             if margin != 0 {
