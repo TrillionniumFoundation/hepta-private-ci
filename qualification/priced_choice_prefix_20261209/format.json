@@ -1,0 +1,39 @@
+{
+  "ast_equal": true,
+  "commands": [
+    {
+      "args": [
+        "/workspace/scratch/458998bcb854/tooling/bin/just",
+        "fmt"
+      ],
+      "exit": 0,
+      "seconds": 0.23185058699164074,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "args": [
+        "/workspace/scratch/458998bcb854/tooling/bin/just",
+        "fmt",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 0.18333316799544264,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "post_gate_change": "one explanatory cutoff comment plus original formatter layout; zero behavior reruns",
+  "source": {
+    "priced_choice.py": {
+      "before": "95645ea6b55599bf254c926e5e2324daa0d64da0e9cd2075732416fd7b156e8e",
+      "final": "4156219f754c1c0d2e8d6d67c58d0e94049f4822eaea76e5587494211ca0517e",
+      "gitblob": "0d3250663b1fe92b58ff1b655e8d27b452c4613c"
+    },
+    "test_priced_choice.py": {
+      "before": "73b39510f11dd8c36cd01017c17644a7a249e70ade267a011300db54ba78a036",
+      "final": "abd93913c1377690251bb2678c1d58a1f46f2284c256efb8f8bfc5ecb80219b7",
+      "gitblob": "faecf506124ad399b42c04333b6384b85d69f71e"
+    }
+  }
+}
