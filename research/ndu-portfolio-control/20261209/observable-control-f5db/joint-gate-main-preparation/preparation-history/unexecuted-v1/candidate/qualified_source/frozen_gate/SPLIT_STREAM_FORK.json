@@ -1,0 +1,33 @@
+{
+  "changes": {
+    "split_stream/live_tree.py": {
+      "fork_sha256": "bd02320f4878d1039d39764772d5a03aa35d22421fc645ff5003ed054da270c8",
+      "literal_replacements": [
+        [
+          "emission_seed = seed(self.protocol[\"schema\"], mask, \"emission\", address)",
+          "emission_seed = self.protocol[\"issued_emission_seeds\"][\".\".join(map(str, address))]"
+        ]
+      ],
+      "source_file": "frozen/live_tree_origin.py",
+      "source_sha256": "b236f21ad5a0d1fbd2a107067b6d487532d666319c238af18f0c81248a2db9ea"
+    },
+    "split_stream/rr_tree.py": {
+      "fork_sha256": "90dce7d2ea89071c84e36f237a7c43aa2a7ded58849444e00835f14302b03b6e",
+      "literal_replacements": [
+        [
+          "from frozen.live_tree_origin import LiveTree",
+          "from split_stream.live_tree import LiveTree"
+        ],
+        [
+          "value = seed(self.protocol[\"schema\"], mask, \"core\", following)",
+          "value = self.protocol[\"issued_core_seeds\"][\".\".join(map(str, following))]"
+        ]
+      ],
+      "source_file": "rr_tree.py",
+      "source_sha256": "d834e601c697208a08fedd34565b5a206e4e0bd5f83d155289c0085008a5318e"
+    }
+  },
+  "no_frozen_source_modified": true,
+  "source_manifest_sha256": "d5b7d2eb2d4eedcc678141ec49f00f9813c30016da2bc62d198fe6f4df950536",
+  "unused_fixed_branch_build_retained_but_not_called": true
+}

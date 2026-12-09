@@ -1,0 +1,81 @@
+{
+  "plan": {
+    "bet_fractions": [
+      "1",
+      "1/2",
+      "1/4",
+      "1/8",
+      "1/16",
+      "1/32",
+      "1/64",
+      "1/128",
+      "1/256",
+      "1/512",
+      "1/1024",
+      "1/2048",
+      "1/4096"
+    ],
+    "capital_bits": 64,
+    "difference_bounds": [
+      "-8/19",
+      "8/19"
+    ],
+    "does_not_estimate_mean_of_conditional_utilities": true,
+    "family_alpha": "1/20",
+    "global_inverse_objective": "E_X W_candidate(X) with one frozen input law; alternatively one fixed X",
+    "look_alpha_spending": "none; Ville crossing with fixed candidate spending",
+    "maximum_blocks": 2048,
+    "maximum_candidates": 32,
+    "maximum_core_per_completed_block": 1240,
+    "maximum_outputs_per_completed_block": 1000,
+    "minimum_ndu_improvement": "0",
+    "mixture_weights": [
+      "1/13",
+      "1/13",
+      "1/13",
+      "1/13",
+      "1/13",
+      "1/13",
+      "1/13",
+      "1/13",
+      "1/13",
+      "1/13",
+      "1/13",
+      "1/13",
+      "1/13"
+    ],
+    "ndu_alpha_fraction": "1/2",
+    "ndu_null": "E[D]+B_new+tau>=0",
+    "risk_cap": "1/10",
+    "risk_null": "R_candidate>=rho",
+    "role": "fit_qualification",
+    "root_sample_bounds": [
+      "8/19",
+      "16/19"
+    ],
+    "rr_cap_bias": "14889869210549701/345873152871063405088200",
+    "rr_profile": {
+      "beta": [
+        "1",
+        "1",
+        "1"
+      ],
+      "cap_L": 4,
+      "income": [
+        "1/16",
+        "1/16",
+        "1/16"
+      ],
+      "max_children_each_node": 5,
+      "schema": "hepta.positive-complement-rr.profile.v1",
+      "shape_independent_of_generator_parameters_and_innovations": true,
+      "terminal_bounds": [
+        "1/2",
+        "1"
+      ]
+    },
+    "schema": "hepta.joint-ndu-risk-gate.plan.v1",
+    "uniform_QQ_upper": "1"
+  },
+  "purpose": "pure arithmetic illustration; NOT a registered neural study"
+}

@@ -1,0 +1,16 @@
+{
+  "fork_file": "native_readback_fork.py",
+  "fork_sha256": "822379ee596ebc032194c8fc52355f54df2dbed6307257232dbd2395d9018c91",
+  "literal_replacements": [
+    [
+      "            with gzip.open(here / \"TARGET_KERNELS.json.gz\", \"rt\") as stream:\n                pairs = json.load(stream)",
+      "            with gzip.open(here / \"TARGET_KERNELS.json.gz\", \"rt\") as kernel_stream:\n                pairs = json.load(kernel_stream)"
+    ]
+  ],
+  "new_neural_execution": 0,
+  "only_change": "Rename gzip context variable stream to kernel_stream and its immediate json.load argument inside native_root.visit; preserve the outer issued root-stream closure",
+  "original_bytes_changed": false,
+  "original_file": "frozen_gate/gate_readback.py",
+  "original_sha256": "484a28ef956d3221bbd3ecab48cb8ccfeaf6a30d09c5183b8c9ac30e19b187d2",
+  "schema": "hepta.joint-gate.native-readback-lexical-fork.v1"
+}

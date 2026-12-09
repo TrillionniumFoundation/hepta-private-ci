@@ -1,0 +1,109 @@
+{
+  "actual_scientific_candidate_gates": 0,
+  "capital_components": {
+    "all_dyadic_capitals_below_exact_products": true,
+    "exact_sequence_length": 32,
+    "zero_capital_remains_zero": true
+  },
+  "controller_components": {
+    "callback_observed_persisted_FREEZE_and_ISSUED": true,
+    "changed_generation_family_rejected": true,
+    "changed_issued_case_rejected_before_capital": true,
+    "complete_fixture_accepted_both_synthetic_nulls": true,
+    "crossed_process_capital_frozen_exactly": true,
+    "failed_prefix_completed_blocks": 1,
+    "failed_prefix_issued_blocks": 2,
+    "failed_slot_refund_or_retry": false,
+    "no_neural_or_real_candidate_claim": true,
+    "reused_candidate_error": "FileExistsError",
+    "synthetic_complete_case_count": 18,
+    "synthetic_controller_OS_input_issues": 21
+  },
+  "new_autograd": 0,
+  "new_neural_forward": 0,
+  "optimizer_updates": 0,
+  "schema": "hepta.neural-joint-gate.pure-components.v1",
+  "source_sha256": {
+    "gate_components.py": "a9b868ba60eb7af51689406cb59430a126093ce7448cfa580df77a3000d61b6b",
+    "gate_controller.py": "858003748fb0cc0127d318c35a592f20779cf5e4e12b1c1230b4f826a25c5fe9",
+    "gate_streams.py": "c713b7c702a51b499d45d4041b9ba736ba4d1a9971dded52dab86bffdb4bb86b"
+  },
+  "status": "passed",
+  "stream_components": {
+    "all_three_exact_capped_count_laws_mass_one": true,
+    "minimum_and_maximum_population": [
+      {
+        "all_equal_seed": 0,
+        "component_control_rejected_by_fresh_gate": true,
+        "counts": {
+          "auxiliary_integer_draws": 12,
+          "core_seed_draws": 12,
+          "emission_seed_draws": 4,
+          "mask_integer_draws": 1,
+          "public_seed_draws": 1,
+          "root_count": 4,
+          "seed_equalities_are_legal_with_replacement": true,
+          "target_seed_draws": 2,
+          "two_model_actual_core_calls": 24,
+          "two_model_actual_outputs": 8
+        },
+        "exact_63bit_calls": 19,
+        "exact_integer_calls": 13,
+        "maximum_shape": false
+      },
+      {
+        "all_equal_seed": 9223372036854775807,
+        "component_control_rejected_by_fresh_gate": true,
+        "counts": {
+          "auxiliary_integer_draws": 496,
+          "core_seed_draws": 620,
+          "emission_seed_draws": 500,
+          "mask_integer_draws": 1,
+          "public_seed_draws": 1,
+          "root_count": 4,
+          "seed_equalities_are_legal_with_replacement": true,
+          "target_seed_draws": 2,
+          "two_model_actual_core_calls": 1240,
+          "two_model_actual_outputs": 1000
+        },
+        "exact_63bit_calls": 1123,
+        "exact_integer_calls": 497,
+        "maximum_shape": true
+      }
+    ],
+    "negative_controls": {
+      "coin_receipt_disagrees_with_shape": "ValueError",
+      "duplicate_root_index": "ValueError",
+      "extra_emission": "ValueError",
+      "mask_sixteen": "ValueError",
+      "mask_zero": "ValueError",
+      "missing_core": "ValueError",
+      "seed_boolean": "ValueError",
+      "seed_negative": "ValueError",
+      "seed_upper_outside": "ValueError",
+      "target_missing": "ValueError",
+      "unknown_issue_field": "ValueError",
+      "wrong_root_hash": "ValueError"
+    },
+    "no_OS_draws_in_stream_components": true,
+    "with_replacement_collisions_preserved_in_every_family": true
+  },
+  "stream_specification": {
+    "actor_or_model_access_to_auxiliary_geometry": false,
+    "all_four_shapes_and_maps_before_any_model": true,
+    "auxiliary_law": "direct independent secrets.randbelow(exact rational denominator)",
+    "collision_rejection_or_deduplication": false,
+    "conditional_totality_of_numeric_forward_still_required": true,
+    "core_and_emission_law": "one independent secrets.randbits(63) per recorded address and family",
+    "hashes_certify_identity_not_independence": true,
+    "input_distribution": "nu_seed: frozen public renderer pushforward of uniform mask and independent 63-bit public seed; not claimed equal to the analytic latent prior",
+    "integer_transport": "Python integer JSON read/write only; no 63-bit seed passes through JavaScript Number",
+    "mask_law": "independent secrets.randbelow(15)+1",
+    "profile_sha256": "ea62c5e672f3196b423bf8e749e072bfa8d0442a2e168dd7f499dfe68abda82c",
+    "public_seed_law": "independent uniform integer on [0,2**63), with replacement",
+    "root_count_per_model": 4,
+    "root_pairing": "same four complete issues shared between old/new models",
+    "schema": "hepta.neural-joint-gate.direct-os-issue.v1",
+    "target_seed_law": "two independent uniform 63-bit integers, with replacement"
+  }
+}

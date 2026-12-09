@@ -1,0 +1,40 @@
+{
+  "alpha_reserved": false,
+  "artifact_policy": "Retain every original state packet, media, interval/target record, operation event and failed prefix. Export complete archives/sha inventories with provider max-file constraints; never filter favorable cases.",
+  "host": "ai395",
+  "interpreter": "/home/qq/.venvs/rocm10/bin/python",
+  "no_implicit_restart_or_seed_replacement": true,
+  "one_shot_claim": "/home/qq/HeptaRuntimeTasks/ndu-joint-gate-qualification-f5db-ai395-v1/ONE_SHOT_CLAIM.json",
+  "output": "/home/qq/HeptaRuntimeTasks/ndu-joint-gate-qualification-f5db-ai395-v1/output",
+  "plan_sha256": "155390c41d7a875f53e9dcf0dd971f56116b8b5df037b731227d12b54d963f04",
+  "preexecution_review_required": true,
+  "primary_gate_cases": 0,
+  "process_resources": {
+    "child_timeout_seconds": 1800,
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 12884901888,
+    "nice": 10
+  },
+  "protocol_sha256": "77008ab5d61cd08c990b6700a28209f7dc92dc4e8e884967c01490119f444264",
+  "qualification_id": "ndu-joint-gate-qualification-f5db-ai395-v1",
+  "same_runtime": {
+    "device": "cpu",
+    "dtype": "float64",
+    "grad_enabled": true,
+    "host": "HeptaRuntime AI395",
+    "interpreter": "/home/qq/.venvs/rocm10/bin/python",
+    "numpy": "2.5.2",
+    "pillow": "12.3.0",
+    "python": "3.14.4",
+    "threads": 1,
+    "torch": "2.13.0+rocm10.0.0"
+  },
+  "schema": "hepta.joint-gate.noncapital-platform-registration.v1",
+  "scientific_neural_calls_before_seal": 0,
+  "start_reserves": {
+    "minimum_start_available_memory_bytes": 8589934592,
+    "minimum_start_free_bytes": 34359738368,
+    "minimum_start_free_inodes": 100000
+  },
+  "status": "frozen_pending_root_entry_resource_and_one_shot_claim_review"
+}

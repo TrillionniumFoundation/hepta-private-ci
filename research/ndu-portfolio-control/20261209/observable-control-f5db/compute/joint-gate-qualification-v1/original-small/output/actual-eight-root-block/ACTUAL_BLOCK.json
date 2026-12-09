@@ -1,0 +1,2455 @@
+{
+  "actual_complete_roots": 8,
+  "counts": {
+    "autograd": 0,
+    "decoder": 8,
+    "delivery": 8,
+    "emission": 8,
+    "encode": 2,
+    "optimizer_step": 0,
+    "shared": 24,
+    "stop": 8,
+    "target_readback": 1
+  },
+  "cpu_seconds": 0.3150144890000002,
+  "issued_case_sha256": "e19fa3f11f32fc70fd1cee831c3660c2a514c1c138b77465e912c91ea6e93d1a",
+  "native_sampled_text_and_full_Q": true,
+  "public_sha256": "56ec94e422d3a96194281f596e05f7748da4cbfd9739ec39d117c980982a6b9f",
+  "root_receipts": {
+    "candidate": [
+      "24cf2c563c628b226c57bcc2a37da98bd0e8bb03c4d2bd53323cb140cb6055c8",
+      "6860286c5bdd15f667f25d210e7ed7c21773b1fde08bf3ae2b2b34940c72b49f",
+      "64856521192c167634a399d8d0358a7ca89baf4e36dae8df1d159bd2d1b028e7",
+      "79a56af7af6caa86395bd69ac73134a204735a616f2c71c0770ef82eab55883c"
+    ],
+    "incumbent": [
+      "f60b11b80efad29221df0066d97cce643ed82b7071e05ed518a3a7f3075d0c3f",
+      "92e5bd91fa2c44fb96e74dc6fdcc89c5c5392c02b074cc58bc50284a4d85b8aa",
+      "51c4bb01b29ec515191dbc4a9e5cf3cf17799e98d1d23d8e0c5706db3c045d05",
+      "c5ce0228243e1d9c8ad57a7910e7b373c88bc716f38496c7ebafda8f2272ef5f"
+    ]
+  },
+  "surrogate_or_RB_student_score_used": false,
+  "target_receipt_sha256": "87cb6b3707cb9c97c604845c73756b561cfe848ff6fc4d46dd3c27fff48854dd",
+  "unchanged_execution": {
+    "candidate": {
+      "buffers": {
+        "_lift_indices": {
+          "dtype": "torch.int64",
+          "persistent": false,
+          "shape": [
+            12097
+          ],
+          "tensor_sha256": "d79283c775767496308bcccbd7de1fa77c921bc5b1ee8de853ca967c5776a181"
+        },
+        "_lift_scales": {
+          "dtype": "torch.float64",
+          "persistent": false,
+          "shape": [
+            12097
+          ],
+          "tensor_sha256": "248a22277c0e5ed892be1b9a7700565fe227f148253566e31b2ba0f0b0ee95ed"
+        }
+      },
+      "config": {
+        "boundary": "direct",
+        "controller_width": 32,
+        "core_profile": "hepta.output-portfolio.sampled-interval-end-core.log-complement.v5",
+        "core_random_stream": "runtime_owned",
+        "depth": 1,
+        "execution_profile": "hepta.joint-generation.sampled-control-state.v3",
+        "matched_to": "full_public",
+        "mode": "dual",
+        "numerical_precision": "cpu_float64",
+        "observation": "full_public",
+        "token_limit": 16,
+        "width": 32
+      },
+      "global_hooks_absent": [
+        "_global_backward_hooks",
+        "_global_backward_pre_hooks",
+        "_global_buffer_registration_hooks",
+        "_global_forward_hooks",
+        "_global_forward_hooks_always_called",
+        "_global_forward_hooks_with_kwargs",
+        "_global_forward_pre_hooks",
+        "_global_module_registration_hooks",
+        "_global_parameter_registration_hooks"
+      ],
+      "instance_overrides_absent": true,
+      "modules": {
+        "": {
+          "behavior_attributes": {
+            "feature_width": 12120,
+            "observation": "full_public",
+            "ordered_width": 320,
+            "public_width": 11777,
+            "token_limit": 16,
+            "width": 32
+          },
+          "children": [
+            "image_encoder",
+            "audio_encoder",
+            "video_encoder",
+            "token_encoder",
+            "encoder_fusion",
+            "initial_slots",
+            "core",
+            "action_embedding",
+            "feedback_projection",
+            "transition_input",
+            "adapters",
+            "emissions",
+            "actor",
+            "critic",
+            "delivery_critic"
+          ],
+          "training": false,
+          "type": "experiments.multimodal_output_portfolio.joint_hepta_20261029.sampled_model_v3.SampledJointGeneratorV3"
+        },
+        "action_embedding": {
+          "behavior_attributes": {
+            "embedding_dim": 32,
+            "max_norm": null,
+            "norm_type": 2.0,
+            "num_embeddings": 5,
+            "padding_idx": null,
+            "scale_grad_by_freq": false,
+            "sparse": false
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.sparse.Embedding"
+        },
+        "actor": {
+          "behavior_attributes": {},
+          "children": [
+            "0",
+            "1",
+            "2"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.Sequential"
+        },
+        "actor.0": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 12120,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "actor.1": {
+          "behavior_attributes": {},
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.activation.Tanh"
+        },
+        "actor.2": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 32,
+            "out_features": 7
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "adapters": {
+          "behavior_attributes": {},
+          "children": [
+            "image",
+            "audio",
+            "video",
+            "text"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.ModuleDict"
+        },
+        "adapters.audio": {
+          "behavior_attributes": {},
+          "children": [
+            "0",
+            "1"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.Sequential"
+        },
+        "adapters.audio.0": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 96,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "adapters.audio.1": {
+          "behavior_attributes": {},
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.activation.Tanh"
+        },
+        "adapters.image": {
+          "behavior_attributes": {},
+          "children": [
+            "0",
+            "1"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.Sequential"
+        },
+        "adapters.image.0": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 96,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "adapters.image.1": {
+          "behavior_attributes": {},
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.activation.Tanh"
+        },
+        "adapters.text": {
+          "behavior_attributes": {},
+          "children": [
+            "0",
+            "1"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.Sequential"
+        },
+        "adapters.text.0": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 96,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "adapters.text.1": {
+          "behavior_attributes": {},
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.activation.Tanh"
+        },
+        "adapters.video": {
+          "behavior_attributes": {},
+          "children": [
+            "0",
+            "1"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.Sequential"
+        },
+        "adapters.video.0": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 96,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "adapters.video.1": {
+          "behavior_attributes": {},
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.activation.Tanh"
+        },
+        "audio_encoder": {
+          "behavior_attributes": {},
+          "children": [
+            "0",
+            "1"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.Sequential"
+        },
+        "audio_encoder.0": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 2048,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "audio_encoder.1": {
+          "behavior_attributes": {},
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.activation.Tanh"
+        },
+        "core": {
+          "behavior_attributes": {
+            "boundary_mode": "direct",
+            "depth": 1,
+            "mode": "dual",
+            "sampled_profile": "hepta.output-portfolio.sampled-interval-end-core.log-complement.v5",
+            "width": 32
+          },
+          "children": [
+            "layers"
+          ],
+          "training": false,
+          "type": "experiments.multimodal_output_portfolio.joint_hepta_20261029.sampled_hepta_core_v3.SampledHeptaCore"
+        },
+        "core.layers": {
+          "behavior_attributes": {},
+          "children": [
+            "0"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.ModuleList"
+        },
+        "core.layers.0": {
+          "behavior_attributes": {
+            "boundary_mode": "direct",
+            "mode": "dual",
+            "width": 32
+          },
+          "children": [
+            "drift_input",
+            "channel_gates",
+            "content_input",
+            "content_state",
+            "output",
+            "norm"
+          ],
+          "training": false,
+          "type": "experiments.multimodal_output_portfolio.joint_hepta_20261029.hepta_core._HeptaLayer"
+        },
+        "core.layers.0.channel_gates": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 64,
+            "out_features": 64
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "core.layers.0.content_input": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 32,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "core.layers.0.content_state": {
+          "behavior_attributes": {
+            "bias_present": false,
+            "in_features": 32,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "core.layers.0.drift_input": {
+          "behavior_attributes": {
+            "bias_present": false,
+            "in_features": 32,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "core.layers.0.norm": {
+          "behavior_attributes": {
+            "elementwise_affine": true,
+            "eps": 1e-05,
+            "normalized_shape": [
+              32
+            ]
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.normalization.LayerNorm"
+        },
+        "core.layers.0.output": {
+          "behavior_attributes": {
+            "bias_present": false,
+            "in_features": 32,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "critic": {
+          "behavior_attributes": {},
+          "children": [
+            "0",
+            "1",
+            "2"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.Sequential"
+        },
+        "critic.0": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 12120,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "critic.1": {
+          "behavior_attributes": {},
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.activation.Tanh"
+        },
+        "critic.2": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 32,
+            "out_features": 1
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "delivery_critic": {
+          "behavior_attributes": {},
+          "children": [
+            "0",
+            "1",
+            "2"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.Sequential"
+        },
+        "delivery_critic.0": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 12120,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "delivery_critic.1": {
+          "behavior_attributes": {},
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.activation.Tanh"
+        },
+        "delivery_critic.2": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 32,
+            "out_features": 1
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "emissions": {
+          "behavior_attributes": {},
+          "children": [
+            "image",
+            "audio",
+            "video",
+            "text"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.ModuleDict"
+        },
+        "emissions.audio": {
+          "behavior_attributes": {},
+          "children": [
+            "0",
+            "1",
+            "2"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.Sequential"
+        },
+        "emissions.audio.0": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 64,
+            "out_features": 64
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "emissions.audio.1": {
+          "behavior_attributes": {},
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.activation.Tanh"
+        },
+        "emissions.audio.2": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 64,
+            "out_features": 1024
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "emissions.image": {
+          "behavior_attributes": {},
+          "children": [
+            "0",
+            "1",
+            "2"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.Sequential"
+        },
+        "emissions.image.0": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 64,
+            "out_features": 64
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "emissions.image.1": {
+          "behavior_attributes": {},
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.activation.Tanh"
+        },
+        "emissions.image.2": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 64,
+            "out_features": 768
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "emissions.text": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 64,
+            "out_features": 80
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "emissions.video": {
+          "behavior_attributes": {},
+          "children": [
+            "0",
+            "1",
+            "2"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.Sequential"
+        },
+        "emissions.video.0": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 64,
+            "out_features": 96
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "emissions.video.1": {
+          "behavior_attributes": {},
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.activation.Tanh"
+        },
+        "emissions.video.2": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 96,
+            "out_features": 3072
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "encoder_fusion": {
+          "behavior_attributes": {},
+          "children": [
+            "0",
+            "1"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.Sequential"
+        },
+        "encoder_fusion.0": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 128,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "encoder_fusion.1": {
+          "behavior_attributes": {},
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.activation.Tanh"
+        },
+        "feedback_projection": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 3,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "image_encoder": {
+          "behavior_attributes": {},
+          "children": [
+            "0",
+            "1"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.Sequential"
+        },
+        "image_encoder.0": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 1536,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "image_encoder.1": {
+          "behavior_attributes": {},
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.activation.Tanh"
+        },
+        "initial_slots": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 32,
+            "out_features": 128
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "token_encoder": {
+          "behavior_attributes": {
+            "embedding_dim": 32,
+            "max_norm": null,
+            "norm_type": 2.0,
+            "num_embeddings": 128,
+            "padding_idx": null,
+            "scale_grad_by_freq": false,
+            "sparse": false
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.sparse.Embedding"
+        },
+        "transition_input": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 96,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "video_encoder": {
+          "behavior_attributes": {},
+          "children": [
+            "0",
+            "1"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.Sequential"
+        },
+        "video_encoder.0": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 128,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "video_encoder.1": {
+          "behavior_attributes": {},
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.activation.Tanh"
+        }
+      },
+      "parameter_metadata": {
+        "action_embedding.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            5,
+            32
+          ]
+        },
+        "actor.0.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": false,
+          "shape": [
+            32
+          ]
+        },
+        "actor.0.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": false,
+          "shape": [
+            32,
+            12120
+          ]
+        },
+        "actor.2.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": false,
+          "shape": [
+            7
+          ]
+        },
+        "actor.2.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": false,
+          "shape": [
+            7,
+            32
+          ]
+        },
+        "adapters.audio.0.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "adapters.audio.0.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32,
+            96
+          ]
+        },
+        "adapters.image.0.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "adapters.image.0.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32,
+            96
+          ]
+        },
+        "adapters.text.0.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "adapters.text.0.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32,
+            96
+          ]
+        },
+        "adapters.video.0.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "adapters.video.0.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32,
+            96
+          ]
+        },
+        "audio_encoder.0.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "audio_encoder.0.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32,
+            2048
+          ]
+        },
+        "core.layers.0.channel_gates.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            64
+          ]
+        },
+        "core.layers.0.channel_gates.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            64,
+            64
+          ]
+        },
+        "core.layers.0.content_input.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.content_input.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "core.layers.0.content_state.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "core.layers.0.drift_bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.drift_input.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "core.layers.0.norm.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.norm.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.output.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "core.layers.0.raw_adaptation": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.raw_adaptation_decay": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.raw_boundary": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.raw_content_rate": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.raw_diffusion": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.raw_recovery": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.raw_regeneration": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "critic.0.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": false,
+          "shape": [
+            32
+          ]
+        },
+        "critic.0.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": false,
+          "shape": [
+            32,
+            12120
+          ]
+        },
+        "critic.2.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": false,
+          "shape": [
+            1
+          ]
+        },
+        "critic.2.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": false,
+          "shape": [
+            1,
+            32
+          ]
+        },
+        "delivery_critic.0.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": false,
+          "shape": [
+            32
+          ]
+        },
+        "delivery_critic.0.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": false,
+          "shape": [
+            32,
+            12120
+          ]
+        },
+        "delivery_critic.2.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": false,
+          "shape": [
+            1
+          ]
+        },
+        "delivery_critic.2.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": false,
+          "shape": [
+            1,
+            32
+          ]
+        },
+        "emissions.audio.0.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            64
+          ]
+        },
+        "emissions.audio.0.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            64,
+            64
+          ]
+        },
+        "emissions.audio.2.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            1024
+          ]
+        },
+        "emissions.audio.2.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            1024,
+            64
+          ]
+        },
+        "emissions.image.0.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            64
+          ]
+        },
+        "emissions.image.0.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            64,
+            64
+          ]
+        },
+        "emissions.image.2.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            768
+          ]
+        },
+        "emissions.image.2.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            768,
+            64
+          ]
+        },
+        "emissions.text.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            80
+          ]
+        },
+        "emissions.text.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            80,
+            64
+          ]
+        },
+        "emissions.video.0.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            96
+          ]
+        },
+        "emissions.video.0.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            96,
+            64
+          ]
+        },
+        "emissions.video.2.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            3072
+          ]
+        },
+        "emissions.video.2.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            3072,
+            96
+          ]
+        },
+        "encoder_fusion.0.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "encoder_fusion.0.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32,
+            128
+          ]
+        },
+        "feedback_projection.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "feedback_projection.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32,
+            3
+          ]
+        },
+        "image_encoder.0.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "image_encoder.0.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32,
+            1536
+          ]
+        },
+        "initial_slots.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            128
+          ]
+        },
+        "initial_slots.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            128,
+            32
+          ]
+        },
+        "token_encoder.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            128,
+            32
+          ]
+        },
+        "transition_input.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "transition_input.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32,
+            96
+          ]
+        },
+        "video_encoder.0.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "video_encoder.0.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32,
+            128
+          ]
+        }
+      },
+      "parameter_state_sha256": "c4b12b98227a5d59804e392fec378bfef3102b794a189bf4b099b24855b56e32",
+      "schema": "hepta.sampled.closed-model-execution-snapshot.v3",
+      "scope": "closed declared Python module profile; not arbitrary-process or physical-law attestation",
+      "source_sha256": {
+        "hepta_core.py": "54c2e9724f6cb924582451bea907d671fe510963879117dd5f00cf4e95f1e978",
+        "hepta_transport_stability_v3.py": "ca419e07b77edc416e09c9e2b3568bc73dc1d81fb936dae48da6bc48cb290b5c",
+        "model.py": "dcc20924b31d5bae40609c67b464f0662c0e6c492ba8500e14326b09ec29555e",
+        "model_v3.py": "edabac8d4050737483a87a13a47f0b76a5953c405866ac1c1d0236cf2e4fdc44",
+        "sampled_execution_contract_v3.py": "d11c9aa1430b3e6f8e03a4939b8623aca0863835659a8c140553f145c84bdcff",
+        "sampled_hepta_core_v3.py": "022ac6219a6bf566f7602a1dccf095ac486b3b112d62624d6da73c5000047c2f",
+        "sampled_hepta_inference_v3.py": "7d0cc6eb490ab2e274e63c6987cd2af8abd4a224eb8291b3dff7777374e24697",
+        "sampled_hepta_kernel_v3.py": "036b31c9de40f35b16c8243894b650a892269fe4694306e26a4b36459858feb5",
+        "sampled_hepta_torch_logmass_v4.py": "2c66c672ca9713374d89b55c4035adb8fc5a465038c7ea14cc427a02be99fbc6",
+        "sampled_hepta_torch_logmass_v5.py": "a6a0e52efee1692cdc0beb598d71160f237ee00421cbfa730695847c2c9f6672",
+        "sampled_hepta_torch_v3.py": "9f7e67d141ea070fcfc5936d9a7744819a3d9149bc56bc802b965ae8c1e996ac",
+        "sampled_model_v3.py": "6060de942efb9a459f95ad7ff99bf341942f5ec60fe4a627fb3ffe7be47b1980"
+      },
+      "torch_deterministic_algorithms": true,
+      "torch_num_interop_threads": 32,
+      "torch_num_threads": 1,
+      "torch_version": "2.13.0+rocm10.0.0"
+    },
+    "incumbent": {
+      "buffers": {
+        "_lift_indices": {
+          "dtype": "torch.int64",
+          "persistent": false,
+          "shape": [
+            12097
+          ],
+          "tensor_sha256": "d79283c775767496308bcccbd7de1fa77c921bc5b1ee8de853ca967c5776a181"
+        },
+        "_lift_scales": {
+          "dtype": "torch.float64",
+          "persistent": false,
+          "shape": [
+            12097
+          ],
+          "tensor_sha256": "248a22277c0e5ed892be1b9a7700565fe227f148253566e31b2ba0f0b0ee95ed"
+        }
+      },
+      "config": {
+        "boundary": "direct",
+        "controller_width": 32,
+        "core_profile": "hepta.output-portfolio.sampled-interval-end-core.log-complement.v5",
+        "core_random_stream": "runtime_owned",
+        "depth": 1,
+        "execution_profile": "hepta.joint-generation.sampled-control-state.v3",
+        "matched_to": "full_public",
+        "mode": "dual",
+        "numerical_precision": "cpu_float64",
+        "observation": "full_public",
+        "token_limit": 16,
+        "width": 32
+      },
+      "global_hooks_absent": [
+        "_global_backward_hooks",
+        "_global_backward_pre_hooks",
+        "_global_buffer_registration_hooks",
+        "_global_forward_hooks",
+        "_global_forward_hooks_always_called",
+        "_global_forward_hooks_with_kwargs",
+        "_global_forward_pre_hooks",
+        "_global_module_registration_hooks",
+        "_global_parameter_registration_hooks"
+      ],
+      "instance_overrides_absent": true,
+      "modules": {
+        "": {
+          "behavior_attributes": {
+            "feature_width": 12120,
+            "observation": "full_public",
+            "ordered_width": 320,
+            "public_width": 11777,
+            "token_limit": 16,
+            "width": 32
+          },
+          "children": [
+            "image_encoder",
+            "audio_encoder",
+            "video_encoder",
+            "token_encoder",
+            "encoder_fusion",
+            "initial_slots",
+            "core",
+            "action_embedding",
+            "feedback_projection",
+            "transition_input",
+            "adapters",
+            "emissions",
+            "actor",
+            "critic",
+            "delivery_critic"
+          ],
+          "training": false,
+          "type": "experiments.multimodal_output_portfolio.joint_hepta_20261029.sampled_model_v3.SampledJointGeneratorV3"
+        },
+        "action_embedding": {
+          "behavior_attributes": {
+            "embedding_dim": 32,
+            "max_norm": null,
+            "norm_type": 2.0,
+            "num_embeddings": 5,
+            "padding_idx": null,
+            "scale_grad_by_freq": false,
+            "sparse": false
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.sparse.Embedding"
+        },
+        "actor": {
+          "behavior_attributes": {},
+          "children": [
+            "0",
+            "1",
+            "2"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.Sequential"
+        },
+        "actor.0": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 12120,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "actor.1": {
+          "behavior_attributes": {},
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.activation.Tanh"
+        },
+        "actor.2": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 32,
+            "out_features": 7
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "adapters": {
+          "behavior_attributes": {},
+          "children": [
+            "image",
+            "audio",
+            "video",
+            "text"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.ModuleDict"
+        },
+        "adapters.audio": {
+          "behavior_attributes": {},
+          "children": [
+            "0",
+            "1"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.Sequential"
+        },
+        "adapters.audio.0": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 96,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "adapters.audio.1": {
+          "behavior_attributes": {},
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.activation.Tanh"
+        },
+        "adapters.image": {
+          "behavior_attributes": {},
+          "children": [
+            "0",
+            "1"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.Sequential"
+        },
+        "adapters.image.0": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 96,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "adapters.image.1": {
+          "behavior_attributes": {},
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.activation.Tanh"
+        },
+        "adapters.text": {
+          "behavior_attributes": {},
+          "children": [
+            "0",
+            "1"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.Sequential"
+        },
+        "adapters.text.0": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 96,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "adapters.text.1": {
+          "behavior_attributes": {},
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.activation.Tanh"
+        },
+        "adapters.video": {
+          "behavior_attributes": {},
+          "children": [
+            "0",
+            "1"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.Sequential"
+        },
+        "adapters.video.0": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 96,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "adapters.video.1": {
+          "behavior_attributes": {},
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.activation.Tanh"
+        },
+        "audio_encoder": {
+          "behavior_attributes": {},
+          "children": [
+            "0",
+            "1"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.Sequential"
+        },
+        "audio_encoder.0": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 2048,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "audio_encoder.1": {
+          "behavior_attributes": {},
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.activation.Tanh"
+        },
+        "core": {
+          "behavior_attributes": {
+            "boundary_mode": "direct",
+            "depth": 1,
+            "mode": "dual",
+            "sampled_profile": "hepta.output-portfolio.sampled-interval-end-core.log-complement.v5",
+            "width": 32
+          },
+          "children": [
+            "layers"
+          ],
+          "training": false,
+          "type": "experiments.multimodal_output_portfolio.joint_hepta_20261029.sampled_hepta_core_v3.SampledHeptaCore"
+        },
+        "core.layers": {
+          "behavior_attributes": {},
+          "children": [
+            "0"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.ModuleList"
+        },
+        "core.layers.0": {
+          "behavior_attributes": {
+            "boundary_mode": "direct",
+            "mode": "dual",
+            "width": 32
+          },
+          "children": [
+            "drift_input",
+            "channel_gates",
+            "content_input",
+            "content_state",
+            "output",
+            "norm"
+          ],
+          "training": false,
+          "type": "experiments.multimodal_output_portfolio.joint_hepta_20261029.hepta_core._HeptaLayer"
+        },
+        "core.layers.0.channel_gates": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 64,
+            "out_features": 64
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "core.layers.0.content_input": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 32,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "core.layers.0.content_state": {
+          "behavior_attributes": {
+            "bias_present": false,
+            "in_features": 32,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "core.layers.0.drift_input": {
+          "behavior_attributes": {
+            "bias_present": false,
+            "in_features": 32,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "core.layers.0.norm": {
+          "behavior_attributes": {
+            "elementwise_affine": true,
+            "eps": 1e-05,
+            "normalized_shape": [
+              32
+            ]
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.normalization.LayerNorm"
+        },
+        "core.layers.0.output": {
+          "behavior_attributes": {
+            "bias_present": false,
+            "in_features": 32,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "critic": {
+          "behavior_attributes": {},
+          "children": [
+            "0",
+            "1",
+            "2"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.Sequential"
+        },
+        "critic.0": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 12120,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "critic.1": {
+          "behavior_attributes": {},
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.activation.Tanh"
+        },
+        "critic.2": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 32,
+            "out_features": 1
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "delivery_critic": {
+          "behavior_attributes": {},
+          "children": [
+            "0",
+            "1",
+            "2"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.Sequential"
+        },
+        "delivery_critic.0": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 12120,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "delivery_critic.1": {
+          "behavior_attributes": {},
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.activation.Tanh"
+        },
+        "delivery_critic.2": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 32,
+            "out_features": 1
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "emissions": {
+          "behavior_attributes": {},
+          "children": [
+            "image",
+            "audio",
+            "video",
+            "text"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.ModuleDict"
+        },
+        "emissions.audio": {
+          "behavior_attributes": {},
+          "children": [
+            "0",
+            "1",
+            "2"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.Sequential"
+        },
+        "emissions.audio.0": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 64,
+            "out_features": 64
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "emissions.audio.1": {
+          "behavior_attributes": {},
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.activation.Tanh"
+        },
+        "emissions.audio.2": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 64,
+            "out_features": 1024
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "emissions.image": {
+          "behavior_attributes": {},
+          "children": [
+            "0",
+            "1",
+            "2"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.Sequential"
+        },
+        "emissions.image.0": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 64,
+            "out_features": 64
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "emissions.image.1": {
+          "behavior_attributes": {},
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.activation.Tanh"
+        },
+        "emissions.image.2": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 64,
+            "out_features": 768
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "emissions.text": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 64,
+            "out_features": 80
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "emissions.video": {
+          "behavior_attributes": {},
+          "children": [
+            "0",
+            "1",
+            "2"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.Sequential"
+        },
+        "emissions.video.0": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 64,
+            "out_features": 96
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "emissions.video.1": {
+          "behavior_attributes": {},
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.activation.Tanh"
+        },
+        "emissions.video.2": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 96,
+            "out_features": 3072
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "encoder_fusion": {
+          "behavior_attributes": {},
+          "children": [
+            "0",
+            "1"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.Sequential"
+        },
+        "encoder_fusion.0": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 128,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "encoder_fusion.1": {
+          "behavior_attributes": {},
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.activation.Tanh"
+        },
+        "feedback_projection": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 3,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "image_encoder": {
+          "behavior_attributes": {},
+          "children": [
+            "0",
+            "1"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.Sequential"
+        },
+        "image_encoder.0": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 1536,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "image_encoder.1": {
+          "behavior_attributes": {},
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.activation.Tanh"
+        },
+        "initial_slots": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 32,
+            "out_features": 128
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "token_encoder": {
+          "behavior_attributes": {
+            "embedding_dim": 32,
+            "max_norm": null,
+            "norm_type": 2.0,
+            "num_embeddings": 128,
+            "padding_idx": null,
+            "scale_grad_by_freq": false,
+            "sparse": false
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.sparse.Embedding"
+        },
+        "transition_input": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 96,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "video_encoder": {
+          "behavior_attributes": {},
+          "children": [
+            "0",
+            "1"
+          ],
+          "training": false,
+          "type": "torch.nn.modules.container.Sequential"
+        },
+        "video_encoder.0": {
+          "behavior_attributes": {
+            "bias_present": true,
+            "in_features": 128,
+            "out_features": 32
+          },
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.linear.Linear"
+        },
+        "video_encoder.1": {
+          "behavior_attributes": {},
+          "children": [],
+          "training": false,
+          "type": "torch.nn.modules.activation.Tanh"
+        }
+      },
+      "parameter_metadata": {
+        "action_embedding.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            5,
+            32
+          ]
+        },
+        "actor.0.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": false,
+          "shape": [
+            32
+          ]
+        },
+        "actor.0.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": false,
+          "shape": [
+            32,
+            12120
+          ]
+        },
+        "actor.2.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": false,
+          "shape": [
+            7
+          ]
+        },
+        "actor.2.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": false,
+          "shape": [
+            7,
+            32
+          ]
+        },
+        "adapters.audio.0.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "adapters.audio.0.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32,
+            96
+          ]
+        },
+        "adapters.image.0.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "adapters.image.0.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32,
+            96
+          ]
+        },
+        "adapters.text.0.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "adapters.text.0.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32,
+            96
+          ]
+        },
+        "adapters.video.0.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "adapters.video.0.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32,
+            96
+          ]
+        },
+        "audio_encoder.0.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "audio_encoder.0.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32,
+            2048
+          ]
+        },
+        "core.layers.0.channel_gates.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            64
+          ]
+        },
+        "core.layers.0.channel_gates.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            64,
+            64
+          ]
+        },
+        "core.layers.0.content_input.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.content_input.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "core.layers.0.content_state.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "core.layers.0.drift_bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.drift_input.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "core.layers.0.norm.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.norm.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.output.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "core.layers.0.raw_adaptation": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.raw_adaptation_decay": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.raw_boundary": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.raw_content_rate": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.raw_diffusion": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.raw_recovery": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.raw_regeneration": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "critic.0.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": false,
+          "shape": [
+            32
+          ]
+        },
+        "critic.0.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": false,
+          "shape": [
+            32,
+            12120
+          ]
+        },
+        "critic.2.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": false,
+          "shape": [
+            1
+          ]
+        },
+        "critic.2.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": false,
+          "shape": [
+            1,
+            32
+          ]
+        },
+        "delivery_critic.0.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": false,
+          "shape": [
+            32
+          ]
+        },
+        "delivery_critic.0.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": false,
+          "shape": [
+            32,
+            12120
+          ]
+        },
+        "delivery_critic.2.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": false,
+          "shape": [
+            1
+          ]
+        },
+        "delivery_critic.2.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": false,
+          "shape": [
+            1,
+            32
+          ]
+        },
+        "emissions.audio.0.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            64
+          ]
+        },
+        "emissions.audio.0.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            64,
+            64
+          ]
+        },
+        "emissions.audio.2.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            1024
+          ]
+        },
+        "emissions.audio.2.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            1024,
+            64
+          ]
+        },
+        "emissions.image.0.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            64
+          ]
+        },
+        "emissions.image.0.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            64,
+            64
+          ]
+        },
+        "emissions.image.2.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            768
+          ]
+        },
+        "emissions.image.2.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            768,
+            64
+          ]
+        },
+        "emissions.text.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            80
+          ]
+        },
+        "emissions.text.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            80,
+            64
+          ]
+        },
+        "emissions.video.0.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            96
+          ]
+        },
+        "emissions.video.0.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            96,
+            64
+          ]
+        },
+        "emissions.video.2.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            3072
+          ]
+        },
+        "emissions.video.2.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            3072,
+            96
+          ]
+        },
+        "encoder_fusion.0.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "encoder_fusion.0.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32,
+            128
+          ]
+        },
+        "feedback_projection.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "feedback_projection.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32,
+            3
+          ]
+        },
+        "image_encoder.0.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "image_encoder.0.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32,
+            1536
+          ]
+        },
+        "initial_slots.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            128
+          ]
+        },
+        "initial_slots.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            128,
+            32
+          ]
+        },
+        "token_encoder.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            128,
+            32
+          ]
+        },
+        "transition_input.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "transition_input.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32,
+            96
+          ]
+        },
+        "video_encoder.0.bias": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32
+          ]
+        },
+        "video_encoder.0.weight": {
+          "dtype": "torch.float64",
+          "requires_grad": true,
+          "shape": [
+            32,
+            128
+          ]
+        }
+      },
+      "parameter_state_sha256": "c6bdc0649541a2062f41470b7dc2501015db09d9390ebd3faf223fd96fd88966",
+      "schema": "hepta.sampled.closed-model-execution-snapshot.v3",
+      "scope": "closed declared Python module profile; not arbitrary-process or physical-law attestation",
+      "source_sha256": {
+        "hepta_core.py": "54c2e9724f6cb924582451bea907d671fe510963879117dd5f00cf4e95f1e978",
+        "hepta_transport_stability_v3.py": "ca419e07b77edc416e09c9e2b3568bc73dc1d81fb936dae48da6bc48cb290b5c",
+        "model.py": "dcc20924b31d5bae40609c67b464f0662c0e6c492ba8500e14326b09ec29555e",
+        "model_v3.py": "edabac8d4050737483a87a13a47f0b76a5953c405866ac1c1d0236cf2e4fdc44",
+        "sampled_execution_contract_v3.py": "d11c9aa1430b3e6f8e03a4939b8623aca0863835659a8c140553f145c84bdcff",
+        "sampled_hepta_core_v3.py": "022ac6219a6bf566f7602a1dccf095ac486b3b112d62624d6da73c5000047c2f",
+        "sampled_hepta_inference_v3.py": "7d0cc6eb490ab2e274e63c6987cd2af8abd4a224eb8291b3dff7777374e24697",
+        "sampled_hepta_kernel_v3.py": "036b31c9de40f35b16c8243894b650a892269fe4694306e26a4b36459858feb5",
+        "sampled_hepta_torch_logmass_v4.py": "2c66c672ca9713374d89b55c4035adb8fc5a465038c7ea14cc427a02be99fbc6",
+        "sampled_hepta_torch_logmass_v5.py": "a6a0e52efee1692cdc0beb598d71160f237ee00421cbfa730695847c2c9f6672",
+        "sampled_hepta_torch_v3.py": "9f7e67d141ea070fcfc5936d9a7744819a3d9149bc56bc802b965ae8c1e996ac",
+        "sampled_model_v3.py": "6060de942efb9a459f95ad7ff99bf341942f5ec60fe4a627fb3ffe7be47b1980"
+      },
+      "torch_deterministic_algorithms": true,
+      "torch_num_interop_threads": 32,
+      "torch_num_threads": 1,
+      "torch_version": "2.13.0+rocm10.0.0"
+    }
+  },
+  "unchanged_frozen_identity": {
+    "candidate": "b81d3c43426e7d93fff94731033383916d9843696d37c9bae9076ec2f1b7e14b",
+    "incumbent": "b81d3c43426e7d93fff94731033383916d9843696d37c9bae9076ec2f1b7e14b"
+  },
+  "wall_seconds": 0.3396338620223105
+}

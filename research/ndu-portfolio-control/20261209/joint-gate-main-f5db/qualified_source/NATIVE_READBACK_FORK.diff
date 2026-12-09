@@ -1,0 +1,13 @@
+--- research/ndu-portfolio-control/20261209/joint-gate-qualification-f5db/frozen_gate/gate_readback.py
++++ research/ndu-portfolio-control/20261209/joint-gate-qualification-f5db/native_readback_fork.py
+@@ -49,8 +49,8 @@
+             require(array_sha(observed) == delivered["observation_sha256"] and media == delivered["media_sha256"]
+                     == node["complete_media_sha256"] and delivered["emission_seed"] == stream["emission_seeds"][key],
+                     "A complete actually decoded native output or its issued emission seed changed")
+-            with gzip.open(here / "TARGET_KERNELS.json.gz", "rt") as stream:
+-                pairs = json.load(stream)
++            with gzip.open(here / "TARGET_KERNELS.json.gz", "rt") as kernel_stream:
++                pairs = json.load(kernel_stream)
+             require(len(pairs) == len(targets) == valued["target_pairs"]
+                     and sha(here / "TARGET_KERNELS.json.gz") == valued["kernel_records_sha256"],
+                     "A terminal omitted a full-Q atom")

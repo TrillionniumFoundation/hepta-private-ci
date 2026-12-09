@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.noncapital-eight-root.native-launch-receipt.v1",
+  "host": "ai395",
+  "native_job_id": "1a25ba30f27-e37d-23c73",
+  "idempotency_key": "ndu-joint-gate-qualification-f5db-ai395-v1-first-scientific-launch",
+  "request_digest": "fafa687017c38d5807117397bf21d9c76955a1131d99c09dd6de70ec074afc4f",
+  "launch_state": "launched",
+  "reused": false,
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a25ba30f27-e37d-23c73"
+  },
+  "request": {
+    "host": "ai395",
+    "executable": "/home/qq/.venvs/rocm10/bin/python",
+    "args": [
+      "-B",
+      "/home/qq/HeptaRuntimeTasks/ndu-joint-gate-qualification-f5db-ai395-v1/candidate/qualify.py",
+      "--ancestors",
+      "/home/qq/HeptaRuntimeTasks/ndu-media-cv-b388-linux-v2/admitted/ancestors",
+      "--cv-source",
+      "/home/qq/HeptaRuntimeTasks/ndu-media-cv-b388-ai395-cross-profile-v1/admitted/v5/candidate",
+      "--data",
+      "/home/qq/HeptaRuntimeTasks/ndu-media-cv-b388-linux-v2/admitted/data",
+      "--rr-qualification",
+      "/home/qq/HeptaRuntimeTasks/ndu-neural-positive-rr-b388-ai395-v1/rr-output",
+      "--rr-source",
+      "/home/qq/HeptaRuntimeTasks/ndu-neural-positive-rr-b388-ai395-v1/candidate",
+      "--source",
+      "/home/qq/HeptaRuntimeTasks/ndu-media-cv-b388-ai395-cross-profile-v1/admitted/v5/source",
+      "--study-root",
+      "/home/qq/HeptaRuntimeTasks/ndu-rr-constrained-training-b388-ai395-v2",
+      "--study-source",
+      "/home/qq/HeptaRuntimeTasks/ndu-rr-constrained-training-b388-ai395-v2/candidate",
+      "--training-source",
+      "/home/qq/HeptaRuntimeTasks/ndu-actor-information-qualification-b388-ai395-v1/training-v5",
+      "--claim-path",
+      "/home/qq/HeptaRuntimeTasks/ndu-joint-gate-qualification-f5db-ai395-v1/ONE_SHOT_CLAIM.json",
+      "--output",
+      "/home/qq/HeptaRuntimeTasks/ndu-joint-gate-qualification-f5db-ai395-v1/output",
+      "--source-manifest-sha256",
+      "ba7e59c25c30ade25bafd3131d1ab418474544b09467ab2d08c302a65d96107c"
+    ],
+    "cwd": "/home/qq/HeptaRuntimeTasks/ndu-joint-gate-qualification-f5db-ai395-v1",
+    "env": {
+      "CUDA_VISIBLE_DEVICES": "",
+      "HIP_VISIBLE_DEVICES": "",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "idempotency_key": "ndu-joint-gate-qualification-f5db-ai395-v1-first-scientific-launch",
+    "timeout_seconds": 1800,
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 12884901888,
+    "nice": 10
+  },
+  "terminal": {
+    "at_unix_ms": 1796833750267,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a25ba30f27-e37d-23c73",
+    "launch_nonce": "a0078c4f91e98ba017ed10d51a658cd9",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 193,
+        "stored": 193
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "scientific_launch_count": 1,
+  "root_start_review_sha256": "de3865e5ad62b797d29853997bd10d88257917a6402e8901dde40a4c25742e43",
+  "prelaunch_transport_history": {
+    "original_review_stage_native": "1a25b9b1e8a-e37d-23bde",
+    "stage_remote_job_directory_missing": true,
+    "review_file_missing_before_recovery": true,
+    "read_only_recovery_job": "1a25ba20aab-e37d-23c61",
+    "actual_recent_native_request_records_examined": 32,
+    "matching_scientific_entry_jobs": 0,
+    "claim_and_output_absent_before_first_launch": true,
+    "review_recovered_by_create_only_write": true,
+    "review_bytes_identical_to_original_local_record": true,
+    "durable_inventory_error": "durable inventory source entry bound exceeded",
+    "scientific_request_not_rekeyed": true
+  }
+}

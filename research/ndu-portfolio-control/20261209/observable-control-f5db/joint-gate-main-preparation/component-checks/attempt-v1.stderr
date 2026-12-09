@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/qq/HeptaRuntimeTasks/ndu-joint-gate-main-f5db-ai395-v1/candidate/verify_components.py", line 151, in <module>
+    result = run(Path(temporary))
+  File "/home/qq/HeptaRuntimeTasks/ndu-joint-gate-main-f5db-ai395-v1/candidate/verify_components.py", line 56, in run
+    bindings = Bindings(**{name: str(index + 1) * 64 for index, name in enumerate(Bindings.__dataclass_fields__)})
+  File "<string>", line 12, in __init__
+  File "/home/qq/HeptaRuntimeTasks/ndu-joint-gate-main-f5db-ai395-v1/candidate/qualified_source/frozen_math/joint_gate.py", line 60, in __post_init__
+    require(self.rr_profile_sha256 == digest(PROFILE.specification()), "Unregistered RR cap/preference profile")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qq/HeptaRuntimeTasks/ndu-joint-gate-main-f5db-ai395-v1/candidate/qualified_source/frozen_math/joint_gate.py", line 27, in require
+    raise ValueError(message)
+ValueError: Unregistered RR cap/preference profile

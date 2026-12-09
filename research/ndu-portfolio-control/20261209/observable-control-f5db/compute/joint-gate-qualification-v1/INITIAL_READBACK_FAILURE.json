@@ -1,0 +1,8 @@
+{
+  "schema": "hepta.independent-reader.initial-failure.v1",
+  "native_job_id": "1a25ba81066-e37d-23cca",
+  "reader_sha256": "43979266e7e605fc587dfefed220dc13021b8a2d6893b2801c0332d011938be7",
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/home/qq/HeptaRuntimeTasks/ndu-joint-gate-qualification-f5db-ai395-v1/readback_original_artifacts.py\", line 110, in <module>\n    require(p.suffix.lower() not in (\".pt\",\".pth\",\".ckpt\",\".safetensors\"),\"private checkpoint export\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/HeptaRuntimeTasks/ndu-joint-gate-qualification-f5db-ai395-v1/readback_original_artifacts.py\", line 16, in require\n    if not ok: raise ValueError(message)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: private checkpoint export\n",
+  "reason": "Extension-only .pt guard triggered after all original hashes, source pins, negative-control records, operation order, and exact QQ arithmetic had passed. Subsequent safe-schema and storage audits distinguish original numeric packets from model/Adam checkpoints; scientific source/results were not changed or rerun."
+}
