@@ -1,0 +1,58 @@
+{
+  "repository": "vega/vega-datasets",
+  "revision": "664c6e41292e9f0338f2f56f19c251e5766d0c3f",
+  "resource": {
+    "name": "gapminder_health_income",
+    "type": "table",
+    "title": "Gapminder income, life expectancy and population",
+    "description": "Per-capita income, life expectancy, population and regional grouping. Reference year for the data is not specified. \nGapminder historical data is subject to revisions.\n\nGapminder (v30, 2023) defines per-capita income as follows:\n>\"This is real GDP per capita (gross domestic product per person adjusted for inflation) \n>converted to international dollars using purchasing power parity rates. An international dollar \n>has the same purchasing power over GDP as the U.S. dollar has in the United States.\"\n",
+    "licenses": [
+      {
+        "name": "CC-BY-4.0",
+        "title": "Creative Commons Attribution 4.0 International",
+        "path": "https://www.gapminder.org/free-material/"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Gapminder Foundation",
+        "path": "https://www.gapminder.org"
+      },
+      {
+        "title": "Gapminder GDP Per Capita Data",
+        "path": "https://docs.google.com/spreadsheets/d/1i5AEui3WZNZqh7MQ4AKkJuCz4rRxGR_pw_9gtbcBOqQ/edit?gid=501532268#gid=501532268"
+      }
+    ],
+    "path": "gapminder-health-income.csv",
+    "scheme": "file",
+    "format": "csv",
+    "mediatype": "text/csv",
+    "encoding": "utf-8",
+    "hash": "sha1:abce37a932917085023a345b1a004396e9355ac3",
+    "bytes": 8605,
+    "schema": {
+      "fields": [
+        {
+          "name": "country",
+          "type": "string"
+        },
+        {
+          "name": "income",
+          "type": "integer"
+        },
+        {
+          "name": "health",
+          "type": "number"
+        },
+        {
+          "name": "population",
+          "type": "integer"
+        },
+        {
+          "name": "region",
+          "type": "string"
+        }
+      ]
+    }
+  }
+}
