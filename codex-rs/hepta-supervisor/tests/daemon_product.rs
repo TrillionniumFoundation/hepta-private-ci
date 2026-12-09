@@ -3,6 +3,7 @@
 use std::io::Read;
 use std::io::Write;
 use std::os::unix::fs::PermissionsExt;
+use std::path::PathBuf;
 use std::process::Child;
 use std::process::Command;
 use std::process::Stdio;
@@ -24,14 +25,7 @@ const AGENT_ID: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn product_binary_is_single_instance_owner_only_and_bad_frames_are_isolated() -> Result<()> {
-    // The production fleet root is deliberately short enough for Darwin's
-    // Unix-domain socket limit.  The SSD build harness uses a much deeper TMP
-    // root, so keep this product test's synthetic fleet under a short root as
-    // well instead of testing an impossible deployment geometry.
-    let temp = tempfile::Builder::new()
-        .prefix("hsup-product-")
-        .tempdir_in("/tmp")?;
-    let root = temp.path().canonicalize()?;
+    let (_temp, root) = daemon_product_tempdir()?;
     let fleet_root = HeptaFleetRoot::parse(root.join("fleet"))?;
     let registry = FleetRegistry::initialize(fleet_root.clone())?;
     let workspace = root.join("workspace");
@@ -131,6 +125,26 @@ async fn product_binary_is_single_instance_owner_only_and_bad_frames_are_isolate
     ensure!(roster.len() == 1 && roster[0].agent_id == agent_id);
     restarted.terminate()?;
     Ok(())
+}
+
+fn daemon_product_tempdir() -> Result<(tempfile::TempDir, PathBuf)> {
+    let mut builder = tempfile::Builder::new();
+    builder.prefix("hsup-product-");
+
+    // Keep Darwin's short root. Elsewhere prefer caller storage only when the
+    // real daemon socket fits after resolving any parent symlinks.
+    #[cfg(not(target_os = "macos"))]
+    if let Ok(candidate) = builder.tempdir()
+        && let Ok(root) = candidate.path().canonicalize()
+        && let Ok(fleet) = HeptaFleetRoot::parse(root.join("fleet"))
+        && std::os::unix::net::SocketAddr::from_pathname(fleet.layout().supervisor_socket()).is_ok()
+    {
+        return Ok((candidate, root));
+    }
+
+    let candidate = builder.tempdir_in("/tmp")?;
+    let root = candidate.path().canonicalize()?;
+    Ok((candidate, root))
 }
 
 fn send_bounded_frame(path: &std::path::Path, frame: &[u8]) -> Result<serde_json::Value> {

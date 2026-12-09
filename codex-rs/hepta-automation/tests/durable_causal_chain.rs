@@ -301,6 +301,66 @@ async fn allow_overlap_advances_recurrence_without_terminalizing_prior_occurrenc
 }
 
 #[tokio::test]
+async fn observation_rotates_pending_occurrences_without_changing_execution_state() {
+    let fixture = Fixture::new();
+    let store = AutomationStore::open(&fixture.layout).await.expect("store");
+    let task = draft(
+        "019153a4-3088-7000-a56a-9b1964f7510a",
+        AutomationSchedule::FixedInterval { interval_ms: 1_000 },
+        100,
+    );
+    store.create_task(&task).await.expect("create task");
+    let scheduler = AutomationScheduler::new(
+        store.clone(),
+        Arc::new(SuccessQueue),
+        1,
+        Duration::from_secs(30),
+        Duration::from_secs(2),
+    )
+    .expect("scheduler");
+    scheduler.tick(100).await.expect("first tick");
+    scheduler.tick(1_100).await.expect("second tick");
+    let pending = store
+        .pending_occurrence_work(2)
+        .await
+        .expect("two pending rows");
+    assert_eq!(pending.len(), 2);
+    let first = &pending[0].occurrence;
+    let second = &pending[1].occurrence;
+    assert_eq!((first.occurrence, second.occurrence), (1, 2));
+    assert!(
+        store
+            .defer_occurrence_observation(first, 1_200)
+            .await
+            .expect("rotate observed row")
+    );
+    assert!(
+        !store
+            .defer_occurrence_observation(first, 1_300)
+            .await
+            .expect("stale snapshot leaves the sort key unchanged")
+    );
+    store.close().await;
+
+    let reopened = AutomationStore::open(&fixture.layout)
+        .await
+        .expect("reopen store");
+    let mut deferred = first.clone();
+    deferred.updated_at_ms = 1_200;
+    let after = reopened
+        .pending_occurrence_work(2)
+        .await
+        .expect("read rotated history");
+    assert_eq!(
+        after
+            .into_iter()
+            .map(|work| work.occurrence)
+            .collect::<Vec<_>>(),
+        vec![second.clone(), deferred],
+    );
+}
+
+#[tokio::test]
 async fn forbid_overlap_parks_recurrence_until_terminal_observation() {
     let fixture = Fixture::new();
     let store = AutomationStore::open(&fixture.layout).await.expect("store");
@@ -816,26 +876,81 @@ async fn retired_stale_generation_before_uncertainty_closes_without_provider_con
 }
 
 #[tokio::test]
-async fn reopen_rejects_tampered_canonical_occurrence_identity() {
+async fn reopen_rejects_tampered_canonical_occurrence_identity_after_first_page() {
     let fixture = Fixture::new();
     let store = AutomationStore::open(&fixture.layout).await.expect("store");
+    let interval_ms = 1_000;
+    let first_due_ms = 100;
+    // The verifier pages at 256 rows. Materialize the first 255 canonical
+    // identities without dispatching unrelated TaskFlow runs. The final two
+    // rows share a task so the page boundary still exercises both cursor keys.
+    for index in 1..=255 {
+        let preceding = draft(
+            &format!("019153a4-3088-7000-a56a-{index:012x}"),
+            AutomationSchedule::Once,
+            first_due_ms,
+        );
+        store
+            .create_task(&preceding)
+            .await
+            .expect("create preceding task");
+        let lease = store
+            .claim_due(
+                first_due_ms,
+                /*generation*/ 1,
+                /*lease_duration_ms*/ 30_000,
+            )
+            .await
+            .expect("claim preceding task")
+            .expect("preceding lease");
+        assert_eq!(lease.task.task_id, preceding.task_id);
+        let occurrence = store
+            .materialize_occurrence(&lease, first_due_ms)
+            .await
+            .expect("materialize preceding occurrence");
+        assert_eq!(occurrence.occurrence, 1);
+    }
+    let last_occurrence = 2;
     let task = draft(
-        "019153a4-3088-7000-a56a-9b1964f75107",
-        AutomationSchedule::Once,
-        100,
+        "019153a4-3088-7000-a56a-000000000100",
+        AutomationSchedule::FixedInterval { interval_ms },
+        first_due_ms,
     );
     store.create_task(&task).await.expect("create task");
-    let lease = store
-        .claim_due(100, 1, 30_000)
-        .await
-        .expect("claim")
-        .expect("lease");
+    let scheduler = AutomationScheduler::new(
+        store.clone(),
+        Arc::new(SuccessQueue),
+        1,
+        Duration::from_secs(30),
+        Duration::from_secs(2),
+    )
+    .expect("scheduler");
+    for expected in 1..=last_occurrence {
+        let due = first_due_ms + (expected - 1) * interval_ms;
+        assert!(matches!(
+            scheduler.tick(due).await.expect("scheduled tick"),
+            AutomationTick::Submitted { occurrence, .. } if occurrence == expected
+        ));
+    }
     let occurrence = store
-        .materialize_occurrence(&lease, 100)
+        .automation_occurrence(task.task_id, last_occurrence)
         .await
-        .expect("materialize");
+        .expect("read last occurrence")
+        .expect("last occurrence exists");
     let database_path = store.path().to_path_buf();
     store.close().await;
+
+    let reopened = AutomationStore::open(&fixture.layout)
+        .await
+        .expect("valid history reopens across the page boundary");
+    assert_eq!(
+        reopened
+            .automation_occurrence(task.task_id, last_occurrence)
+            .await
+            .expect("read reopened last occurrence"),
+        Some(occurrence.clone())
+    );
+    reopened.close().await;
 
     let sqlite_home =
         AbsolutePathBuf::from_absolute_path(fixture.layout.automation_root()).expect("sqlite home");
@@ -843,6 +958,20 @@ async fn reopen_rejects_tampered_canonical_occurrence_identity() {
         .open_durable_evidence_pool(&database_path)
         .await
         .expect("inspection pool");
+    let first_after_page: (String, i64) = sqlx::query_as(
+        "SELECT task_id, occurrence FROM automation_occurrence_lifecycle
+         ORDER BY task_id, occurrence LIMIT 1 OFFSET 256",
+    )
+    .fetch_one(&pool)
+    .await
+    .expect("first occurrence after the verification page");
+    assert_eq!(
+        first_after_page,
+        (
+            task.task_id.to_string(),
+            i64::try_from(last_occurrence).expect("SQLite occurrence"),
+        )
+    );
     sqlx::query("DROP TRIGGER automation_occurrence_identity_no_update")
         .execute(&pool)
         .await
@@ -856,7 +985,7 @@ async fn reopen_rejects_tampered_canonical_occurrence_identity() {
     )
     .bind(forged)
     .bind(task.task_id.to_string())
-    .bind(1_i64)
+    .bind(i64::try_from(last_occurrence).expect("SQLite occurrence"))
     .execute(&pool)
     .await
     .expect("tamper occurrence identity");

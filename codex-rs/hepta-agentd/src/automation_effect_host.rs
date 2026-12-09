@@ -58,9 +58,16 @@ const MAX_PROVIDER_HEADERS: usize = 64;
 
 #[derive(Clone, Debug)]
 pub(crate) enum AgentdAutomationEffectReconcileOutcome {
-    Observed(TaskFlowStepReceipt),
+    Observed(Box<TaskFlowStepReceipt>),
     Indeterminate,
     ProvenAbsent,
+}
+
+#[cfg(test)]
+#[test]
+fn reconciliation_outcome_keeps_receipts_out_of_line() {
+    let size = std::mem::size_of::<AgentdAutomationEffectReconcileOutcome>();
+    assert!(size <= 32, "reconciliation outcome occupied {size} bytes");
 }
 
 #[derive(Clone)]
@@ -301,6 +308,19 @@ impl AgentdAutomationEffectHost {
             .ok_or_else(|| {
                 AgentdError::Invalid("effect TaskFlow run does not exist".to_string())
             })?;
+        // This is an owner-local result from verified historical evidence.
+        // New reconciliation and any provider contact still require a live fence.
+        if run.owner_agent_id == self.agent_id
+            && store
+                .read_settled_authorized_taskflow_effect_absence(run_id, step_id, attempt)
+                .await
+                .map_err(|error| {
+                    AgentdError::Protocol(format!("read settled provider absence: {error}"))
+                })?
+                .is_some()
+        {
+            return Ok(AgentdAutomationEffectReconcileOutcome::ProvenAbsent);
+        }
         let fence = self.current_fence(&run, now_ms)?;
         if let Some(local) = store
             .settle_authorized_taskflow_effect_observation(run_id, step_id, attempt, &fence)
@@ -315,7 +335,9 @@ impl AgentdAutomationEffectHost {
                 AuthorizedEffectRecoveryResult::Observed(receipt)
                     if receipt.observation != Some(TaskFlowStepObservation::Indeterminate) =>
                 {
-                    return Ok(AgentdAutomationEffectReconcileOutcome::Observed(receipt));
+                    return Ok(AgentdAutomationEffectReconcileOutcome::Observed(Box::new(
+                        receipt,
+                    )));
                 }
                 AuthorizedEffectRecoveryResult::ProvenAbsent => {
                     return Ok(AgentdAutomationEffectReconcileOutcome::ProvenAbsent);
@@ -344,9 +366,9 @@ impl AgentdAutomationEffectHost {
                             "reconcile authorized effect terminal observation: {error}"
                         ))
                     })? {
-                    AuthorizedEffectRecoveryResult::Observed(receipt) => {
-                        Ok(AgentdAutomationEffectReconcileOutcome::Observed(receipt))
-                    }
+                    AuthorizedEffectRecoveryResult::Observed(receipt) => Ok(
+                        AgentdAutomationEffectReconcileOutcome::Observed(Box::new(receipt)),
+                    ),
                     AuthorizedEffectRecoveryResult::ProvenAbsent => Err(AgentdError::Protocol(
                         "status lookup cannot manufacture provider absence".to_string(),
                     )),
@@ -771,7 +793,12 @@ mod tests {
     use std::time::UNIX_EPOCH;
 
     use anyhow::Context;
+    use codex_hepta_automation::AuthorizedEffectDriver;
+    use codex_hepta_automation::AuthorizedEffectDriverError;
+    use codex_hepta_automation::AuthorizedEffectError;
     use codex_hepta_automation::AuthorizedEffectIntent;
+    use codex_hepta_automation::AuthorizedEffectProviderReceipt;
+    use codex_hepta_automation::AuthorizedEffectRequest;
     use codex_hepta_automation::TaskFlowCommand;
     use codex_hepta_automation::TaskFlowDefinition;
     use codex_hepta_automation::TaskFlowEdgeSpec;
@@ -934,7 +961,7 @@ mod tests {
             .apply_taskflow_command(
                 &TaskFlowCommand::new(
                     &intent.run_id,
-                    "agentd-product-effect-start",
+                    format!("agentd-product-effect-start:{}", intent.run_id),
                     fence.clone(),
                     claimed.revision,
                     TaskFlowTransition::Start,
@@ -954,7 +981,7 @@ mod tests {
                 &fence,
                 &digest,
                 &intent.payload_digest,
-                "agentd-product-effect-prepare",
+                &format!("agentd-product-effect-prepare:{}", intent.run_id),
                 now_ms + 3,
             )
             .await
@@ -968,12 +995,23 @@ mod tests {
                 &fence,
                 &digest,
                 &intent.payload_digest,
-                "agentd-product-effect-claim",
+                &format!("agentd-product-effect-claim:{}", intent.run_id),
                 now_ms + 4,
             )
             .await
             .context("claim step")?;
         Ok(fence)
+    }
+
+    struct NoProviderContact;
+
+    impl AuthorizedEffectDriver for NoProviderContact {
+        fn dispatch(
+            &mut self,
+            _request: &AuthorizedEffectRequest<'_>,
+        ) -> Result<AuthorizedEffectProviderReceipt, AuthorizedEffectDriverError> {
+            Err(AuthorizedEffectDriverError::BeforeProviderContact)
+        }
     }
 
     fn signed_final_use(
@@ -986,8 +1024,8 @@ mod tests {
             schema_version: 1,
             signer_id: "automation-security-owner".to_string(),
             authority_epoch: 9,
-            grant_id: "agentd-product-effect-grant".to_string(),
-            nonce: digest_bytes_for_test(&Sha256Digest::for_bytes(b"agentd-product-effect-nonce"))?,
+            grant_id: format!("agentd-effect-grant:{}", intent.run_id),
+            nonce: digest_bytes_for_test(&Sha256Digest::for_bytes(intent.run_id.as_bytes()))?,
             binding,
             not_before_unix_ms: now_ms.saturating_sub(1_000),
             expires_at_unix_ms: now_ms + 30_000,
@@ -1361,6 +1399,74 @@ mod tests {
             )
             .await
             .is_err()
+        );
+        // A signed local driver confirms it never contacted the provider.
+        // The normal reconcile entry point must observe the already requeued
+        // run without trying to regain a lease, consume another nonce or call
+        // the HTTP provider for this finished attempt.
+        let absent = AuthorizedEffectIntent {
+            run_id: "agentd-product-effect-settled-absent".to_string(),
+            ..intent
+        };
+        let fence = prepare_effect(&fixture, now_ms + 20, &absent).await?;
+        let absent_grant = signed_final_use(&absent, now_ms + 20, &final_use_signer)?;
+        let binding = absent
+            .final_use_binding()
+            .context("absent attempt binding")?;
+        assert!(matches!(
+            fixture
+                .store
+                .execute_authorized_taskflow_effect(
+                    &host.authority,
+                    &mut NoProviderContact,
+                    &absent,
+                    WIRE,
+                    &fence,
+                    &absent_grant,
+                    &binding,
+                    "settled-absent-dispatch",
+                    now_ms + 25,
+                )
+                .await,
+            Err(AuthorizedEffectError::Driver(
+                AuthorizedEffectDriverError::BeforeProviderContact
+            ))
+        ));
+        let settled = fixture
+            .store
+            .taskflow_run(&absent.run_id)
+            .await?
+            .context("settled run")?;
+        assert!(settled.lease_expires_at_ms.is_none());
+        let used = host.authority.capacity()?.used_nonces;
+        assert!(matches!(
+            host.reconcile(
+                &fixture.store,
+                &absent.run_id,
+                &absent.step_id,
+                absent.attempt,
+                now_ms + 26
+            )
+            .await?,
+            AgentdAutomationEffectReconcileOutcome::ProvenAbsent
+        ));
+        assert_eq!(host.authority.capacity()?.used_nonces, used);
+        assert_eq!(
+            fixture
+                .store
+                .taskflow_run(&absent.run_id)
+                .await?
+                .context("read-only result")?
+                .state_digest,
+            settled.state_digest
+        );
+        assert_eq!(
+            server
+                .received_requests()
+                .await
+                .context("HTTP requests")?
+                .len(),
+            1
         );
         server.verify().await;
         Ok(())

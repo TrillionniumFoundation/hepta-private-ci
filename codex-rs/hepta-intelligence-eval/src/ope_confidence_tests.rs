@@ -76,6 +76,37 @@ fn independent_constant_rows_have_nonzero_uncertainty() {
 }
 
 #[test]
+fn common_shock_labels_are_not_independence_evidence() {
+    // Y_i = Z for one Bernoulli(1/2) shock: exactly two equiprobable datasets.
+    // Distinct asserted labels do not make 128 independent random variables.
+    let mean = FixedQ32::from_raw(1 << 31);
+    let mut covered = Vec::new();
+    for shock in [FixedQ32::ZERO, FixedQ32::ONE] {
+        let (ope, plan, mut rows, mut assignments) = fixture();
+        for row in &mut rows {
+            row.finalized_outcome = Some(shock);
+        }
+        let receipt = must(estimate_cluster_intervals(&ope, &plan, &rows, &assignments));
+        eprintln!(
+            "common_shock_raw={}; asserted_clusters={}; ips_interval={:?}",
+            shock.raw(),
+            receipt.cluster_count,
+            receipt.ips
+        );
+        covered.push(receipt.ips.lower <= mean && mean <= receipt.ips.upper);
+        for assignment in &mut assignments {
+            assignment.cluster_id = id("one-shared-shock");
+        }
+        assert!(matches!(
+            estimate_cluster_intervals(&ope, &plan, &rows, &assignments),
+            Err(ClusterConfidenceError::InsufficientClusters)
+        ));
+    }
+    // This violates a documented estimator assumption, not its theorem.
+    assert_eq!(covered, vec![false, false]);
+}
+
+#[test]
 fn merging_dependent_rows_widens_intervals() {
     let (ope, plan, rows, mut assignments) = fixture();
     let independent = must(estimate_cluster_intervals(&ope, &plan, &rows, &assignments));

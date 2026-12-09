@@ -12,6 +12,7 @@ use sqlx::Row;
 
 use crate::AutomationStore;
 use crate::TaskFlowError;
+use crate::TaskFlowFence;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(crate) enum EffectDispatchObservationKind {
@@ -91,8 +92,25 @@ impl AutomationStore {
         grant_id: &str,
         grant_nonce_digest: &Sha256Digest,
         record_command_id: &str,
+        fence: &TaskFlowFence,
         started_at_ms: u64,
     ) -> Result<EffectDispatchStart, TaskFlowError> {
+        let mut transaction = self.begin_taskflow_write().await?;
+        let step = self
+            .verify_taskflow_effect_dispatch_tx(
+                &mut transaction,
+                run_id,
+                step_id,
+                attempt,
+                fence,
+                started_at_ms,
+            )
+            .await?;
+        if step.intent_digest != *intent_digest || step.payload_digest != *payload_digest {
+            return Err(TaskFlowError::Conflict(
+                "effect dispatch barrier is bound to different step bytes".to_string(),
+            ));
+        }
         let inserted = sqlx::query(
             "INSERT INTO taskflow_effect_dispatch_attempts (
                 owner_agent_id, run_id, step_id, attempt, intent_digest,
@@ -115,11 +133,15 @@ impl AutomationStore {
         .bind(record_command_id)
         .bind(to_i64(started_at_ms)?)
         .bind(provider_effect_key.map(ProviderEffectKey::as_str))
-        .execute(self.taskflow_pool())
+        .execute(&mut *transaction)
         .await;
 
         match inserted {
             Ok(_) => {
+                transaction
+                    .commit()
+                    .await
+                    .map_err(|_| TaskFlowError::Unavailable)?;
                 let attempt = self
                     .effect_dispatch_attempt(run_id, step_id, attempt)
                     .await?
@@ -131,6 +153,10 @@ impl AutomationStore {
                 Ok(EffectDispatchStart::Inserted(attempt))
             }
             Err(error) if is_constraint(&error) => {
+                transaction
+                    .rollback()
+                    .await
+                    .map_err(|_| TaskFlowError::Unavailable)?;
                 let existing = self
                     .effect_dispatch_attempt(run_id, step_id, attempt)
                     .await?
@@ -191,6 +217,35 @@ impl AutomationStore {
         row.map(effect_attempt_from_row).transpose()
     }
 
+    pub(crate) async fn first_effect_dispatch_attempt(
+        &self,
+        run_id: &str,
+        step_id: &str,
+        destination_id: &str,
+    ) -> Result<Option<EffectDispatchAttempt>, TaskFlowError> {
+        let attempt: Option<i64> = sqlx::query_scalar(
+            "SELECT attempt FROM taskflow_effect_dispatch_attempts
+             WHERE owner_agent_id = ? AND run_id = ? AND step_id = ? AND destination_id = ?
+             ORDER BY attempt LIMIT 1",
+        )
+        .bind(self.taskflow_owner_agent_id().as_str())
+        .bind(run_id)
+        .bind(step_id)
+        .bind(destination_id)
+        .fetch_optional(self.taskflow_pool())
+        .await
+        .map_err(|_| TaskFlowError::Unavailable)?;
+        let Some(attempt) = attempt else {
+            return Ok(None);
+        };
+        let attempt = u32::try_from(attempt)
+            .map_err(|_| TaskFlowError::Corrupt("effect attempt".to_string()))?;
+        self.effect_dispatch_attempt(run_id, step_id, attempt)
+            .await?
+            .map(Some)
+            .ok_or_else(|| TaskFlowError::Corrupt("first effect attempt vanished".to_string()))
+    }
+
     pub(crate) async fn pending_effect_dispatch_attempts(
         &self,
         limit: usize,
@@ -200,37 +255,76 @@ impl AutomationStore {
                 "effect recovery scan limit".to_string(),
             ));
         }
-        let rows = sqlx::query(
-            "SELECT a.*,
-                    COALESCE(r.observation, o.observation) AS observation,
-                    COALESCE(r.evidence_digest, o.evidence_digest) AS evidence_digest,
-                    COALESCE(r.observed_at_ms, o.observed_at_ms) AS observed_at_ms
-             FROM taskflow_effect_dispatch_attempts a
-             LEFT JOIN taskflow_effect_dispatch_observations o
-               ON o.owner_agent_id = a.owner_agent_id
-              AND o.run_id = a.run_id
-              AND o.step_id = a.step_id
-              AND o.attempt = a.attempt
-             LEFT JOIN taskflow_effect_dispatch_reconciliations r
-               ON r.owner_agent_id = a.owner_agent_id
-              AND r.run_id = a.run_id
-              AND r.step_id = a.step_id
-              AND r.attempt = a.attempt
-             WHERE a.owner_agent_id = ?
-               AND r.run_id IS NULL
-               AND (o.run_id IS NULL OR o.observation = 'indeterminate')
-             ORDER BY a.started_at_ms, a.run_id, a.step_id, a.attempt
-             LIMIT ?",
-        )
-        .bind(self.taskflow_owner_agent_id().as_str())
-        .bind(
-            i64::try_from(limit)
-                .map_err(|_| TaskFlowError::Invalid("effect recovery scan limit".to_string()))?,
-        )
-        .fetch_all(self.taskflow_pool())
-        .await
-        .map_err(|_| TaskFlowError::Unavailable)?;
-        rows.into_iter().map(effect_attempt_from_row).collect()
+        // A provider fact can precede either TaskFlow projection at a crash
+        // boundary. Keep such terminal observations discoverable until their
+        // exact step and run commands prove completion in this read snapshot.
+        let mut transaction = self
+            .taskflow_pool()
+            .begin()
+            .await
+            .map_err(|_| TaskFlowError::Unavailable)?;
+        let mut pending = Vec::with_capacity(limit);
+        let mut after = (-1_i64, String::new(), String::new(), 0_i64);
+        loop {
+            let rows = sqlx::query(
+                "SELECT a.*,
+                        COALESCE(r.observation, o.observation) AS observation,
+                        COALESCE(r.evidence_digest, o.evidence_digest) AS evidence_digest,
+                        COALESCE(r.observed_at_ms, o.observed_at_ms) AS observed_at_ms
+                 FROM taskflow_effect_dispatch_attempts a
+                 LEFT JOIN taskflow_effect_dispatch_observations o
+                   ON o.owner_agent_id = a.owner_agent_id AND o.run_id = a.run_id
+                  AND o.step_id = a.step_id AND o.attempt = a.attempt
+                 LEFT JOIN taskflow_effect_dispatch_reconciliations r
+                   ON r.owner_agent_id = a.owner_agent_id AND r.run_id = a.run_id
+                  AND r.step_id = a.step_id AND r.attempt = a.attempt
+                 WHERE a.owner_agent_id = ?
+                   AND (a.started_at_ms, a.run_id, a.step_id, a.attempt) > (?, ?, ?, ?)
+                 ORDER BY a.started_at_ms, a.run_id, a.step_id, a.attempt LIMIT 256",
+            )
+            .bind(self.taskflow_owner_agent_id().as_str())
+            .bind(after.0)
+            .bind(&after.1)
+            .bind(&after.2)
+            .bind(after.3)
+            .fetch_all(&mut *transaction)
+            .await
+            .map_err(|_| TaskFlowError::Unavailable)?;
+            if rows.is_empty() {
+                break;
+            }
+            for row in rows {
+                let durable = effect_attempt_from_row(row)?;
+                after = (
+                    to_i64(durable.started_at_ms)?,
+                    durable.run_id.clone(),
+                    durable.step_id.clone(),
+                    i64::from(durable.attempt),
+                );
+                if crate::effect_projection::completed_projection_tx(
+                    self,
+                    &mut transaction,
+                    &durable,
+                )
+                .await?
+                .is_none()
+                {
+                    pending.push(durable);
+                    if pending.len() == limit {
+                        transaction
+                            .commit()
+                            .await
+                            .map_err(|_| TaskFlowError::Unavailable)?;
+                        return Ok(pending);
+                    }
+                }
+            }
+        }
+        transaction
+            .commit()
+            .await
+            .map_err(|_| TaskFlowError::Unavailable)?;
+        Ok(pending)
     }
 
     pub(crate) async fn record_effect_dispatch_observation(
@@ -349,7 +443,7 @@ impl AutomationStore {
     }
 }
 
-fn effect_attempt_from_row(
+pub(crate) fn effect_attempt_from_row(
     row: sqlx::sqlite::SqliteRow,
 ) -> Result<EffectDispatchAttempt, TaskFlowError> {
     let observation_kind: Option<String> = row
@@ -458,11 +552,13 @@ mod tests {
     use codex_hepta_paths::HeptaFleetRoot;
 
     use super::*;
+    use crate::TaskFlowCommand;
     use crate::TaskFlowDefinition;
     use crate::TaskFlowEdgeSpec;
     use crate::TaskFlowFence;
     use crate::TaskFlowNodeKind;
     use crate::TaskFlowNodeSpec;
+    use crate::TaskFlowTransition;
 
     const AGENT_ID: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
 
@@ -484,7 +580,10 @@ mod tests {
         (temp, layout)
     }
 
-    async fn prepared_store() -> (
+    pub(super) async fn prepared_store(
+        intent: &Sha256Digest,
+        payload: &Sha256Digest,
+    ) -> (
         tempfile::TempDir,
         codex_hepta_paths::HeptaAgentLayout,
         AutomationStore,
@@ -532,18 +631,141 @@ mod tests {
             )
             .await
             .expect("create run");
-        store
+        let run = store
             .claim_taskflow_run("effect-run", &fence, 20, 10_000)
             .await
             .expect("claim run");
+        store
+            .apply_taskflow_command(
+                &TaskFlowCommand::new(
+                    "effect-run",
+                    "start-effect-run",
+                    fence.clone(),
+                    run.revision,
+                    TaskFlowTransition::Start,
+                    /*now_ms*/ 20,
+                )
+                .expect("start command"),
+            )
+            .await
+            .expect("start run");
+        store
+            .prepare_taskflow_step(
+                "effect-run",
+                "work",
+                /*attempt*/ 1,
+                &fence,
+                intent,
+                payload,
+                "prepare-effect",
+                /*now_ms*/ 20,
+            )
+            .await
+            .expect("prepare step");
+        store
+            .claim_taskflow_step(
+                "effect-run",
+                "work",
+                /*attempt*/ 1,
+                &fence,
+                intent,
+                payload,
+                "claim-effect",
+                /*now_ms*/ 20,
+            )
+            .await
+            .expect("claim step");
         (temp, layout, store, fence)
     }
 
     #[tokio::test]
+    async fn reopened_legacy_attempt_keeps_its_provider_key_for_later_attempts() {
+        for persisted_key in [false, true] {
+            let mut intent = crate::AuthorizedEffectIntent {
+                run_id: "effect-run".to_string(),
+                step_id: "work".to_string(),
+                attempt: 1,
+                operation_id: "operation.send".to_string(),
+                subject_id: "agent.1".to_string(),
+                destination_id: "provider:test".to_string(),
+                payload_digest: Sha256Digest::for_bytes(b"effect-payload"),
+                final_use_scope_digest: Sha256Digest::for_bytes(b"effect-scope"),
+                policy_generation: 7,
+                expected_predecessor_digest: None,
+                dependencies: Vec::new(),
+                compensation_for: None,
+            };
+            let (_temp, layout, store, fence) = prepared_store(
+                &intent.digest().expect("intent digest"),
+                &intent.payload_digest,
+            )
+            .await;
+            let legacy = ProviderEffectKey::for_logical_effect(
+                &intent.destination_id,
+                "taskflow:effect-run:work",
+            )
+            .expect("legacy key");
+            let fresh = store
+                .taskflow_provider_effect_intent(&intent, b"effect-payload")
+                .await
+                .expect("new logical effect");
+            assert_ne!(fresh.key, legacy);
+            store
+                .begin_effect_dispatch_attempt(
+                    &intent.run_id,
+                    &intent.step_id,
+                    intent.attempt,
+                    &intent.digest().expect("intent digest"),
+                    &intent.payload_digest,
+                    persisted_key.then_some(&legacy),
+                    &Sha256Digest::for_bytes(b"effect-binding"),
+                    &intent.destination_id,
+                    7,
+                    "legacy-grant",
+                    &Sha256Digest::for_bytes(b"effect-nonce"),
+                    "legacy-record",
+                    &fence,
+                    21,
+                )
+                .await
+                .expect("persist legacy dispatch");
+            store.close().await;
+            let reopened = AutomationStore::open(&layout).await.expect("reopen store");
+            // Attempts need not be contiguous; retain the original provider
+            // identity even after an upgrade and owner restart.
+            intent.attempt = 9;
+            assert_eq!(
+                reopened
+                    .taskflow_provider_effect_intent(&intent, b"effect-payload")
+                    .await
+                    .expect("retry identity"),
+                codex_hepta_contracts::ProviderEffectIntent::new(
+                    legacy,
+                    intent.payload_digest.clone(),
+                )
+            );
+            intent.destination_id = "provider:other".to_string();
+            let other = reopened
+                .taskflow_provider_effect_intent(&intent, b"effect-payload")
+                .await
+                .expect("different destination has no previous occurrence");
+            assert_eq!(
+                other.key,
+                ProviderEffectKey::for_taskflow_step(
+                    &intent.destination_id,
+                    &intent.run_id,
+                    &intent.step_id,
+                )
+                .expect("new destination key")
+            );
+        }
+    }
+
+    #[tokio::test]
     async fn indeterminate_provider_evidence_reconciles_after_reopen_without_redispatch() {
-        let (_temp, layout, store, _fence) = prepared_store().await;
         let intent = Sha256Digest::for_bytes(b"effect-intent");
         let payload = Sha256Digest::for_bytes(b"effect-payload");
+        let (_temp, layout, store, fence) = prepared_store(&intent, &payload).await;
         let binding = Sha256Digest::for_bytes(b"effect-binding");
         let nonce = Sha256Digest::for_bytes(b"effect-nonce");
         let provider_effect_key =
@@ -562,6 +784,7 @@ mod tests {
                 "grant-1",
                 &nonce,
                 "record-effect",
+                &fence,
                 21,
             )
             .await
@@ -635,12 +858,13 @@ mod tests {
                 .map(|value| value.evidence_digest.clone()),
             Some(terminal.clone())
         );
-        assert!(
+        assert_eq!(
             reopened
                 .pending_effect_dispatch_attempts(10)
                 .await
-                .expect("no pending after terminal")
-                .is_empty()
+                .expect("terminal fact still awaits step/run projection")
+                .len(),
+            1,
         );
 
         let replay = reopened
@@ -671,3 +895,7 @@ mod tests {
         reopened.close().await;
     }
 }
+
+#[cfg(test)]
+#[path = "effect_dispatch_admission_tests.rs"]
+mod admission_tests;

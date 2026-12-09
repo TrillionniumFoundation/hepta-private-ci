@@ -303,6 +303,10 @@ impl SqliteConfig {
             .journal_mode(SqliteJournalMode::Wal)
             .synchronous(SqliteSynchronous::Full)
             .foreign_keys(true)
+            // REPLACE performs an implicit DELETE. Its delete triggers run only
+            // with recursive triggers enabled; do not depend on build defaults.
+            // Set this on connection creation so every pool reconnect is fenced.
+            .pragma("recursive_triggers", "ON")
             .busy_timeout(Duration::from_secs(5))
             .log_statements(LevelFilter::Off);
         SqlitePoolOptions::new()
@@ -379,5 +383,38 @@ impl SqliteConfig {
             .max_connections(1)
             .connect_with(options)
             .await
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::SqliteConfig;
+    use crate::runtime::test_support::unique_temp_dir;
+    use codex_utils_absolute_path::test_support::PathExt;
+    use pretty_assertions::assert_eq;
+
+    #[tokio::test]
+    async fn durable_evidence_pool_enables_recursive_triggers_on_each_connection()
+    -> anyhow::Result<()> {
+        let home = unique_temp_dir();
+        std::fs::create_dir(&home)?;
+        let _cleanup = scopeguard::guard(home.clone(), |home| {
+            let _ = std::fs::remove_dir_all(home);
+        });
+        let config = SqliteConfig::new_for_testing(home.as_path().abs());
+        let pool = config
+            .open_durable_evidence_pool(&home.join("evidence.sqlite3"))
+            .await?;
+        let mut first = pool.acquire().await?;
+        let mut second = pool.acquire().await?;
+        for connection in [&mut *first, &mut *second] {
+            let enabled: i64 = sqlx::query_scalar("PRAGMA recursive_triggers")
+                .fetch_one(connection)
+                .await?;
+            assert_eq!(enabled, 1);
+        }
+        drop((first, second));
+        pool.close().await;
+        Ok(())
     }
 }

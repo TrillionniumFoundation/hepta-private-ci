@@ -96,7 +96,10 @@ pub fn summarize_session(path: &Path) -> io::Result<Option<SessionSummary>> {
 
 pub(super) fn read_session_import(path: &Path) -> io::Result<ParsedSessionImport> {
     let file = File::open(path)?;
-    let mut reader = BufReader::new(file);
+    parse_session_import(BufReader::new(file))
+}
+
+pub(super) fn parse_session_import(mut reader: impl BufRead) -> io::Result<ParsedSessionImport> {
     let mut cwd = None;
     let mut custom_title = None;
     let mut ai_title = None;

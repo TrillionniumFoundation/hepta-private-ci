@@ -829,6 +829,13 @@ pub fn bind_ndu_plan_evaluation_v1(
     require_digest(input.evaluation_policy_digest, "NDU policy")?;
     require_digest(input.evaluation_digest, "NDU evaluation")?;
     require_digest(input.uncertainty_digest, "NDU uncertainty")?;
+    let projected_candidates = input
+        .evaluated_candidate_ids
+        .len()
+        .saturating_add(input.rejected_candidate_ids.len());
+    if projected_candidates > MAX_CANDIDATES || input.pareto_candidate_ids.len() > MAX_CANDIDATES {
+        return Err(PlannerError::LimitExceeded("NDU candidate projection"));
+    }
     input.evaluated_candidate_ids.sort();
     input.rejected_candidate_ids.sort();
     input.pareto_candidate_ids.sort();
@@ -1049,6 +1056,11 @@ fn validate_snapshot_for_planning(
     if snapshot.snapshot_digest != digest_snapshot(snapshot) {
         return Err(PlannerError::PreparedPlanMismatch);
     }
+    if now_micros < snapshot.collected_at_micros {
+        return Err(PlannerError::InvalidTime(
+            "clock precedes snapshot collection",
+        ));
+    }
     if now_micros >= snapshot.expires_at_micros {
         return Err(PlannerError::SnapshotExpired);
     }
@@ -1057,6 +1069,19 @@ fn validate_snapshot_for_planning(
         || !snapshot.unavailable_owner_ids.is_empty()
     {
         return Err(PlannerError::IncompleteSnapshot);
+    }
+    // A summary can age out after collection while its explicit expiry remains
+    // in the future. Recheck freshness at every planning and grant boundary.
+    for summary in &snapshot.owner_summaries {
+        let age =
+            now_micros
+                .checked_sub(summary.observed_at_micros)
+                .ok_or(PlannerError::InvalidTime(
+                    "clock precedes owner observation",
+                ))?;
+        if age > snapshot.maximum_owner_age_micros {
+            return Err(PlannerError::SnapshotExpired);
+        }
     }
     Ok(())
 }
@@ -1084,6 +1109,14 @@ fn validate_candidates(
         }
         if candidate.final_payload_digests.len() > MAX_PAYLOADS_PER_CANDIDATE {
             return Err(PlannerError::LimitExceeded("candidate payloads"));
+        }
+        if candidate.resource_costs.len() > MAX_RESOURCE_RESERVATIONS {
+            return Err(PlannerError::LimitExceeded("candidate resource axes"));
+        }
+        if candidate.candidate_id.as_str() == "abstain"
+            && !candidate.final_payload_digests.is_empty()
+        {
+            return Err(PlannerError::AbstainUnavailable);
         }
         if candidate
             .final_payload_digests

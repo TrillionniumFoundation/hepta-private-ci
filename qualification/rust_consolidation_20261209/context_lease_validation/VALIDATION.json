@@ -1,0 +1,111 @@
+{
+  "host": "mac",
+  "base": "93508b1a3681c97b6213fd0236f164b428e72e56",
+  "final_head": "470de50b3a105db05d2479a75a85c23da7313459",
+  "final_tree": "0be1ac4aee469e7fcf17185d7b2f6cec3d59d110",
+  "source_preflight": {
+    "original_test_commit": "24563ef7b7ff24441b89591f919970fdcd2e2dd9",
+    "problem": "pretty_assertions import in a crate without that dev-dependency",
+    "action": "removed unused external macro import before first compile; used standard assert_eq",
+    "compile_failure_observed": false
+  },
+  "history_pack": {
+    "path": "/Users/qianqi/hepta-rust-audit-20261209-60d150e3/_audit/cognitive-context-lease-audited-history.pack",
+    "size": 39736,
+    "sha256": "9e29b2e44f168746442c4e6c7907730d39032dc5cc789b71decdf6af196956d6"
+  },
+  "jobs": [
+    {
+      "phase": "behavior_red",
+      "job_id": "1a25acc5fb9-e37d-22ebf",
+      "idempotency_key": "60d150e3-mac-cognitive-context-lease-red-v1",
+      "head": "b81a0aed5defa0fcd1ba56a95104f1b9995284cc",
+      "result": "1 failed; stable positive case and two provider calls reached; expired lease wrongly returned Ok"
+    },
+    {
+      "phase": "targeted_and_context_green",
+      "job_id": "1a25ad28d36-e37d-22f1e",
+      "idempotency_key": "60d150e3-mac-cognitive-context-lease-green-v1",
+      "head": "739ffad669abada55bcc7952902fcddaf385e440",
+      "result": "1 targeted and 15 context tests passed"
+    },
+    {
+      "phase": "scoped_fix",
+      "job_id": "1a25ad54abe-e37d-22f41",
+      "idempotency_key": "60d150e3-mac-cognitive-context-lease-scoped-fix-v1",
+      "command": "just fix -p codex-hepta-agentd",
+      "exit_code": 0
+    },
+    {
+      "phase": "final_fmt_commit_and_full_lib_default_tmp",
+      "job_id": "1a25ad8f882-e37d-22f77",
+      "idempotency_key": "60d150e3-mac-cognitive-context-lease-full-lib-v1",
+      "head": "470de50b3a105db05d2479a75a85c23da7313459",
+      "result": "262 passed; 4 failed before assertions because default macOS temporary paths exceeded Unix socket SUN_LEN"
+    },
+    {
+      "phase": "full_lib_short_tmp_same_source_control",
+      "job_id": "1a25adf77cf-e37d-22ffb",
+      "idempotency_key": "60d150e3-mac-cognitive-context-lease-full-lib-short-tmp-v1",
+      "head": "470de50b3a105db05d2479a75a85c23da7313459",
+      "result": "266 passed; 0 skipped; exit 0"
+    }
+  ],
+  "default_temporary_directory_full_result": {
+    "head": "470de50b3a105db05d2479a75a85c23da7313459",
+    "tree": "0be1ac4aee469e7fcf17185d7b2f6cec3d59d110",
+    "command": [
+      "just",
+      "test",
+      "--locked",
+      "-p",
+      "codex-hepta-agentd",
+      "--lib"
+    ],
+    "exit_code": 100,
+    "elapsed_seconds": 46.66,
+    "log": "/Users/qianqi/hepta-rust-audit-20261209-60d150e3/_audit/cognitive-context-lease-full-lib-green.log",
+    "broader_gate_reason": "validate all Agentd lib call sites and owner-isolation behavior beyond the previously tested15 context tests",
+    "summary": [
+      "     Summary [  27.681s] 266 tests run: 262 passed, 4 failed, 0 skipped"
+    ]
+  },
+  "same_source_short_temporary_directory_full_result": {
+    "head": "470de50b3a105db05d2479a75a85c23da7313459",
+    "tree": "0be1ac4aee469e7fcf17185d7b2f6cec3d59d110",
+    "command": [
+      "just",
+      "test",
+      "--locked",
+      "-p",
+      "codex-hepta-agentd",
+      "--lib"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 29.15,
+    "log": "/Users/qianqi/hepta-rust-audit-20261209-60d150e3/_audit/cognitive-context-lease-full-lib-short-tmp.log",
+    "environment_control": {
+      "original_TMPDIR": "/var/folders/4b/3k3pz4g52rqf29hjr083nzd00000gn/T/",
+      "test_TMPDIR": "/private/tmp/hepta60d-xwtqkk3y",
+      "representative_socket_path": "/private/tmp/hepta60d-xwtqkk3y/.tmpXXXXXX/fleet/run/aaghu64s7r56mdd2v36p3hkrmci.ctl",
+      "representative_socket_path_bytes": 83,
+      "source_unchanged": true,
+      "reason": "Prior complete run failed four tests before assertions at Unix-domain bind because macOS default temporary directory produces paths exceeding SUN_LEN"
+    },
+    "summary": [
+      "     Summary [  27.350s] 266 tests run: 266 passed, 0 skipped"
+    ]
+  },
+  "final_blobs": {
+    "codex-rs/hepta-agentd/src/automation_effect_host.rs": "0b4df010fa65f21e10de5fbb02380ea527be4f55",
+    "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs": "1739e58097e717a78cd520b1efa6f5cb5843f6ee",
+    "codex-rs/hepta-agentd/src/cognitive_context.rs": "c4f30b82332600d8f38cb08fdf498d4d33c7c467",
+    "codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs": "501b01a19850c39d0224367fe3f717cd388cb2f2",
+    "codex-rs/hepta-agentd/src/cognitive_context_lease_tests.rs": "08356a8fb34944b64911b5734d1dd702cf3c4bca"
+  },
+  "clean": true,
+  "limitations": [
+    "macOS ARM64 execution; no Windows run claimed",
+    "A short process-local TMPDIR is required for existing signed-control fixtures on this macOS account; assertions and source were unchanged"
+  ]
+}

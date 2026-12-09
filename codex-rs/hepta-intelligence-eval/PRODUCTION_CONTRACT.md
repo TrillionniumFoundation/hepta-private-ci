@@ -10,7 +10,12 @@ An evaluation can establish eligibility for a later independent selector. It
 never selects, activates, promotes or releases a candidate. Every evaluation
 decision remains `AuthorityPosture::DENY_ALL`.
 
-External or production callers enter through `ProductEvaluationRunnerV1`; the runner invokes signature-verified V2/V3 admission internally. Asserted `AuthenticatedPrincipalV1` values are not external authentication, and direct signed-decision functions are intentionally not part of the default cross-crate surface.
+`ProductEvaluationRunnerV1` is the composition that derives intervals from actual
+estimator receipts and invokes signature-verified V2/V3 admission. The current
+Agentd consumer also calls the public signed V2 function directly with a supplied
+bundle; it does not require a sealed product qualification receipt. These are
+different evidence paths, as detailed below. Asserted
+`AuthenticatedPrincipalV1` values alone are not external authentication.
 
 ## API status
 
@@ -18,7 +23,8 @@ External or production callers enter through `ProductEvaluationRunnerV1`; the ru
 |---|---|---|
 | `ProductEvaluationRunnerV1::qualify_and_persist` | **Production ingress** | Builds the exact bound bundle internally, runs signed V2/V3 verification and requires durable evidence publication |
 | `evaluation_signing_payload_v2` / `longitudinal_evaluation_signing_payload_v3` | **Public signer contracts** | External signers attest exactly the runner-derived bundle/timing bytes |
-| `decide_with_signed_evidence_v2` / `decide_with_signed_longitudinal_evidence_v3` | **Crate-internal verification primitives** | Not default cross-crate APIs; only the product runner may turn them into product qualification |
+| `decide_with_signed_evidence_v2` | **Public signed-admission primitive** | Used by ProductRunner and current Agentd; verifies the supplied bundle and signatures but does not recompute its estimator inputs |
+| `decide_with_signed_longitudinal_evidence_v3` | **Crate-internal verification primitive** | Used by the product runner for signed observer/time admission |
 | `freeze_product_evaluation_plan_v1` | **Production plan freeze** | Freezes V2 metric roles, metric-to-estimator mapping and candidate/baseline temporal plan identities before holdout release |
 | `FencedFinalHoldoutOwnerV1` + `FinalHoldoutCasStoreV1` | **Production-required when multiple writers/hosts can contend** | Linearizable CAS, monotonic writer fencing and accepted-or-unknown reconciliation |
 | `DurableFinalHoldoutJournalV1` | Single-host/cooperative-owner only | Local file durability when the host can guarantee exclusive namespace ownership |
@@ -96,10 +102,37 @@ baseline metric intervals are derived from sealed `TemporalEvaluationReceipt`
 and `ClusterOpeEstimate` receipts; a caller cannot submit replacement
 `MetricGateV1` intervals. The runner builds the signed qualification bundle itself and returns success only after `ProductQualificationEvidenceSinkV1` returns a nonzero durable publication digest. The resulting `ProductQualificationReceiptV1` has a private integrity seal and binds the candidate, evaluator, objective, dataset, snapshot set, claim scope, signed decision and durable publication.
 
+The product freeze retains a canonical commitment to the final fold's training
+and held-out principal, episode and window sets. It now rejects a final fold
+containing multiple windows: the V1 plan permits such folds but does not encode
+which members belong to each window, so a final-window subcohort cannot be bound
+without additional information. This is a new fail-closed product constraint.
+After durable consumption and release, the runner requires exact
+set equality before estimating either policy; changing membership or dropping
+the last row of a declared lineage fails. Reordering rows does not change the
+commitment. This binds the declared marginal sets only: authentic row records,
+joint lineage relations, the complete decision/row universe, true outcomes,
+cluster independence and family error across repeated or cross-generation
+evaluations remain separate evidence obligations. This check protects the
+ProductRunner path only.
+
 ## Canonical product consumer
 
 The repository's current signed consumer is
 `codex-rs/hepta-intelligence/src/evaluated_shadow.rs::run_evaluated_shadow_v1`. It now accepts only a sealed `ProductQualificationReceiptV1`, checks its trust digest against the current host verifier, binds its dataset/objective/snapshot set and requires the same evaluator to sign the candidate bytes against that terminal receipt. It no longer re-runs low-level V2 admission. This closes the repository-controlled product qualification spine without claiming runtime activation, target-host qualification or production longitudinal efficacy.
+
+### Current Agentd consumer boundary
+
+`hepta-agentd/src/intelligence_evaluation.rs::AgentdEvaluationSessionV1::evaluate`
+binds the current evaluation owner and an evaluator use-attestation to the run,
+objective, snapshot, context receipt, candidate set and selected candidate. It
+then calls public `decide_with_signed_evidence_v2` on `AgentdSignedEvaluationV1`'s
+supplied bundle. This authenticates an evaluator's assertion; it does not require
+`ProductQualificationReceiptV1`, join released rows to a frozen product cohort,
+or independently recompute the supplied statistical intervals. Migration of
+this consumer to a sealed qualification receipt remains an integration task.
+Its current signature checks must not be described as ProductRunner provenance
+or as proof of independence, simultaneous coverage, or cross-generation gains.
 
 ## CI closure evidence
 
