@@ -1,0 +1,66 @@
+{
+  "base": "930da498e7a6d3c74b515041dcc2e3e26dda0a30",
+  "donor": "ca77c88d01b5dc800bdba7cfdc673c7d8d89101a",
+  "records": [
+    {
+      "label": "source-fmt",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.645190766081214,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "source-fix",
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-ndu"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 38.14998247474432,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "5ebe4765354b093198bac26f221b2e8247ce8f45bf3e067cdc2a5dccb9adf5de"
+    },
+    {
+      "label": "source-fmt-after-fix",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.9184437869116664,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "source-fmt-check",
+      "command": [
+        "just",
+        "fmt",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.41224051965400577,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "source-diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.13036472396925092,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}
