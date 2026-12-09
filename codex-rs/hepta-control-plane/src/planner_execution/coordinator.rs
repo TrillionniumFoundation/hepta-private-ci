@@ -56,12 +56,7 @@ where
         if decision.kind() != PlannerBodyKindV1::Decision {
             return Err(PlannerExecutionError::DecisionBodyMissing);
         }
-        if self.store.current_records()?.iter().any(|record| {
-            record.kind() == crate::PlannerStoredRecordKindV1::Revocation
-                && record.target() == request_set.plan_receipt_digest()
-        }) {
-            return Err(PlannerExecutionError::DecisionRevoked);
-        }
+        self.validate_current_decision(request_set.plan_receipt_digest())?;
         // Preflight the entire batch before any port invocation. Existing
         // durable intent means a previous process may already have dispatched;
         // it is never permission to retry the executor.
@@ -148,6 +143,7 @@ where
                     // Persistence may have consumed the remaining lease.
                     let dispatch_time = checked_time()?;
                     validate_grant(&grant, request, request_digest, dispatch_time)?;
+                    self.validate_current_decision(request_set.plan_receipt_digest())?;
                     attempted_effects += 1;
                     let terminal = match self.executor.execute(request, &grant, dispatch_time) {
                         Ok(terminal) => terminal,
@@ -240,8 +236,19 @@ where
     pub fn discover_reconciliation_candidates(
         &mut self,
     ) -> Result<Vec<PlannerIndeterminateV1>, PlannerExecutionError> {
+        let bodies = self.store.evidence_bodies()?.collect::<Vec<_>>();
+        let mut grants_by_request = std::collections::BTreeMap::new();
+        for grant in &bodies {
+            if grant.kind() == PlannerBodyKindV1::AuthorityGrant {
+                let parent = grant.parent_digest()
+                    .ok_or(PlannerExecutionError::ReconciliationBindingMismatch)?;
+                if grants_by_request.insert(parent, grant.semantic_digest()).is_some() {
+                    return Err(PlannerExecutionError::ReconciliationBindingMismatch);
+                }
+            }
+        }
         let mut pending = Vec::new();
-        for body in self.store.evidence_bodies()? {
+        for body in bodies {
             if body.kind() != PlannerBodyKindV1::AuthorityRequest {
                 continue;
             }
@@ -249,14 +256,7 @@ where
             if grant_request_digest(&request) != body.semantic_digest() {
                 return Err(PlannerExecutionError::ReconciliationBindingMismatch);
             }
-            let grants = self.store.evidence_bodies()?.filter(|candidate| {
-                candidate.kind() == PlannerBodyKindV1::AuthorityGrant
-                    && candidate.parent_digest() == Some(body.semantic_digest())
-            }).collect::<Vec<_>>();
-            if grants.len() > 1 {
-                return Err(PlannerExecutionError::ReconciliationBindingMismatch);
-            }
-            let grant_digest = grants.first().map(|grant| grant.semantic_digest());
+            let grant_digest = grants_by_request.get(&body.semantic_digest()).copied();
             pending.push(PlannerIndeterminateV1 {
                 stage: if grant_digest.is_some() {
                     IndeterminateStageV1::Effect
@@ -275,6 +275,16 @@ where
 
     pub fn into_ports(self) -> (A, E, R) {
         (self.authority, self.executor, self.reconciler)
+    }
+
+    fn validate_current_decision(&mut self, decision: Digest32) -> Result<(), PlannerExecutionError> {
+        if self.store.current_records()?.iter().any(|record| {
+            record.kind() == crate::PlannerStoredRecordKindV1::Revocation
+                && record.target() == decision
+        }) {
+            return Err(PlannerExecutionError::DecisionRevoked);
+        }
+        Ok(())
     }
 }
 

@@ -71,7 +71,9 @@ fn validate_pending(
     pending: &PlannerIndeterminateV1,
 ) -> Result<(), PlannerExecutionError> {
     let invalid = PlannerExecutionError::ReconciliationBindingMismatch;
-    let request_body = store.body(pending.request_digest)?
+    let bodies = store.evidence_bodies()?.map(|body| (body.semantic_digest(), body))
+        .collect::<std::collections::BTreeMap<_, _>>();
+    let request_body = bodies.get(&pending.request_digest)
         .ok_or(PlannerExecutionError::ReconciliationBindingMismatch)?;
     if request_body.kind() != PlannerBodyKindV1::AuthorityRequest {
         return Err(invalid);
@@ -83,11 +85,20 @@ fn validate_pending(
     {
         return Err(invalid);
     }
+    let grants = bodies.values().filter(|body| {
+        body.kind() == PlannerBodyKindV1::AuthorityGrant
+            && body.parent_digest() == Some(pending.request_digest)
+    }).collect::<Vec<_>>();
+    if grants.len() > 1
+        || pending.grant_digest != grants.first().map(|grant| grant.semantic_digest())
+    {
+        return Err(invalid);
+    }
     let parent = if let Some(grant_digest) = pending.grant_digest {
         if pending.stage != IndeterminateStageV1::Effect {
             return Err(invalid);
         }
-        let grant = store.body(grant_digest)?
+        let grant = bodies.get(&grant_digest)
             .ok_or(PlannerExecutionError::ReconciliationBindingMismatch)?;
         if grant.kind() != PlannerBodyKindV1::AuthorityGrant
             || grant.parent_digest() != Some(pending.request_digest)
@@ -102,7 +113,7 @@ fn validate_pending(
         pending.request_digest
     };
     if pending.observation_digest != parent {
-        let observed = store.body(pending.observation_digest)?
+        let observed = bodies.get(&pending.observation_digest)
             .ok_or(PlannerExecutionError::ReconciliationBindingMismatch)?;
         if observed.kind() != PlannerBodyKindV1::TerminalReceipt
             || observed.parent_digest() != Some(parent)
