@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.common-primal.qualification-plan.v2",
+  "profile": "hepta.common-primal.explicit-gradient.research.v2",
+  "source_sha256": {
+    "law_consistent_sampler.py": "0c2853d98facdf0e0a249fe35fab37b4b74265450fa2af6e65d522835a692adf",
+    "backend.py": "df32432692b77acb478e5f056507b081d6acfbc0fd21431e43800a3320d30732",
+    "BACKEND_SOURCES.json": "9498401088c359ac9c28b9cb5f7283b07de9423252084b21fe60214958ebfc86",
+    "run.py": "d718a20afc2184d4c4f947c412d017f4aacf19281d689f11a665ec09e1d17c9c"
+  },
+  "scope": "CPU float64 fixed scalar and 32-wide two-step core. No private checkpoint or natural dataset.",
+  "fixed_scalar_parameters": [
+    0.2,
+    1.1,
+    0.35,
+    0.7,
+    0.8,
+    0.0
+  ],
+  "registered_legacy_mismatches": [
+    {
+      "name": "survivor_tail",
+      "gaussian": -40.0,
+      "uniform": 0.8,
+      "drift": 0.35
+    },
+    {
+      "name": "saturated_hit",
+      "gaussian": 0.1,
+      "uniform": 0.8,
+      "drift": 100.0
+    }
+  ],
+  "core_initialization_seed": 2026120901,
+  "core_innovations": [
+    {
+      "gaussian": 0.1,
+      "uniform": 0.5
+    },
+    {
+      "gaussian": -0.2,
+      "uniform": 0.8
+    }
+  ],
+  "expected_optimizer_updates": 0,
+  "failure_policy": "Retain initial logs and every completed primal. Do not redraw or remove cases. Repairs are distinct versions.",
+  "claims_excluded": [
+    "full numerical totality",
+    "unbiased finite-machine gradient",
+    "population failure rate",
+    "model quality improvement",
+    "natural semantic generation",
+    "GPU performance or training speed advantage"
+  ],
+  "additional_qualification": [
+    "All two-step actual core parameter gradients against original v5; report absent coordinates honestly",
+    "Final scalar input and innovation identity check",
+    "Final core parameter/configuration identity check",
+    "Reject a nonfinite scalar loss even if its derivatives would be finite",
+    "Reject unchanged-weights core mode mutation before next primal"
+  ]
+}
