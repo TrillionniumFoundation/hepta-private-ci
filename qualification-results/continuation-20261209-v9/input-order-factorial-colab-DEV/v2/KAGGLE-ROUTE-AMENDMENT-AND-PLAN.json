@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.input-order-factorial-provider-route-amendment.v1",
+  "scientific_program_change": false,
+  "original_source_sha256": "5ff550597e67168f8dd71c5fb93763790b3b519baaf00dd172919f9b59cf01f8",
+  "reason": "The existing three Colab accounts return AUTH_KEYRING_LOCKED. The existing Kaggle sunfo CPU route is ready.",
+  "scientific_runs_before_route_change": 0,
+  "original_colab_request": "hepta-input-order-factorial-colab-sunfo-20261209-v2",
+  "new_request": "hepta-input-order-factorial-kaggle-sunfo-20261209-v2",
+  "planned_record": {
+    "account": "sunfo",
+    "account_identity_sha256": "29cbb855e5aff1a8c9bf65afad57fcdce16ba713a5a1ca5dbec58bedf8902686",
+    "created_at": "2026-12-09T15:56:54.988591+00:00",
+    "digest": "401840b5e141cf71a44fa7470fe2ffef2562ed5c7c1e270c56e2361694c755a2",
+    "effects": {},
+    "evaluation": {
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "account": "sunfo",
+          "account_identity_sha256": "29cbb855e5aff1a8c9bf65afad57fcdce16ba713a5a1ca5dbec58bedf8902686",
+          "authenticated": true,
+          "blockers": [],
+          "completed_at": "2026-12-09T15:56:54.985450+00:00",
+          "notebook_scope_ready": false,
+          "observed_at": "2026-12-09T15:56:42.751045+00:00",
+          "provider": "kaggle",
+          "ready": true,
+          "resource": {
+            "accelerator": "cpu",
+            "eligible": true,
+            "remaining_seconds": 108000
+          },
+          "submission_ready": true,
+          "submission_route": "SaveKernel.targetless-new-title.v1"
+        }
+      ],
+      "elapsed_seconds": 12.235,
+      "observed_at": "2026-12-09T15:56:54.985663+00:00",
+      "quota_is_allocation_guarantee": false,
+      "schema": "hepta-compute-evaluation-v1"
+    },
+    "events": [
+      {
+        "at": "2026-12-09T15:56:54.988599+00:00",
+        "event": "planned"
+      }
+    ],
+    "execution_configuration": {
+      "network": "disabled",
+      "visibility": "private_notebook"
+    },
+    "execution_source": {
+      "manifest_name": "hepta-execution-manifest.json",
+      "original_sha256": "5ff550597e67168f8dd71c5fb93763790b3b519baaf00dd172919f9b59cf01f8",
+      "path": "/home/qian-qi/.local/state/hepta-compute/jobs/0a367e9ac60a64255f849cb8feb972e9faa3ec800376141e0527bb23e5e7b3db/execution.py",
+      "protocol": "kaggle-execution-manifest-v1",
+      "sha256": "6855ac800d2f359f2ee1eac13b5951674747fcd049beb2ffe7056cb81f1f9901"
+    },
+    "intent": {
+      "accelerator": "cpu",
+      "artifacts": [
+        "hepta-input-order-factorial-status.json",
+        "hepta-input-order-factorial.zip"
+      ],
+      "kaggle_internet": false,
+      "kaggle_private": true,
+      "requested_account": "sunfo",
+      "requested_provider": "kaggle",
+      "source_sha256": "5ff550597e67168f8dd71c5fb93763790b3b519baaf00dd172919f9b59cf01f8",
+      "timeout": 60
+    },
+    "lease_until": 1796832714.9885983,
+    "provider": "kaggle",
+    "provider_request_id": "hc-0a367e9ac60a64255f849cb8feb972e9faa3ec80",
+    "provision_key": "hc-0a367e9ac60a64255f849cb8feb972e9faa3ec80",
+    "receipts": {},
+    "request_id": "hepta-input-order-factorial-kaggle-sunfo-20261209-v2",
+    "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+    "schema": "hepta-compute-job-v1",
+    "source": "/home/qian-qi/.local/state/hepta-compute/jobs/0a367e9ac60a64255f849cb8feb972e9faa3ec800376141e0527bb23e5e7b3db/source.py",
+    "state": "PLANNED",
+    "updated_at": "2026-12-09T15:56:54.988596+00:00"
+  },
+  "execution_visibility": "private_notebook",
+  "execution_network": "disabled",
+  "original_learn_fit_calls_planned": 4,
+  "full_packet_evaluations_planned": 1096
+}
