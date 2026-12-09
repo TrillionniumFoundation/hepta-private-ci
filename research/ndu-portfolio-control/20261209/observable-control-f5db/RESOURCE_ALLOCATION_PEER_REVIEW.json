@@ -1,0 +1,30 @@
+{
+  "checked": [
+    "Reciprocal HJB chain rule changes inf to sup and produces negative quadratic gradient term -(grad V)^T D grad V/V.",
+    "Budget drift contributes -c(a)*V_B if not already included in b; independent clocks yield D=sum a_m D_m.",
+    "With affine local terms, Hamiltonian is linear in a and concentrated simplex allocation is optimal.",
+    "Positive effective eta gives a strictly concave quadratic; exact active-set solver satisfies the stated KKT system including A=0.",
+    "The 2*A*epsilon score loss bound and weighted squared-distance lower bound follow from optimality and strict concavity."
+  ],
+  "clarifications_applied": [
+    "Physical quadratic budget cost gamma enters effective eta through V_B; positive eta cannot be assumed when that shadow price vanishes.",
+    "At zero capacity primal allocation is unique but the capacity multiplier need not be unique.",
+    "Global joint MMD law dependence cannot be inserted into the fixed local Bellman equation without an equivalent law/preference-state formulation."
+  ],
+  "existing_exact_checks": {
+    "KKT": 6913,
+    "input_result_hash_verified_against_python_sources": true,
+    "perturbations": 729
+  },
+  "implementation_changed": false,
+  "new_execution": "Static mathematics and source review; existing exact check results source-bound, not rerun unnecessarily.",
+  "new_neural_calls": 0,
+  "schema": "hepta.resource-allocation.independent-math-source-review.v1",
+  "sources": {
+    "DERIVATION.zh-CN.md": "24ea7332af399dfff09ba2ca9a4efc286fc3fd51c46db509802cdbcedbee386e",
+    "RESULT.json": "392dc8b6721f79617113c196da9e922984c390ecca92d7c79d598bd7aba1ac4b",
+    "allocator.py": "cccef80de1db52f69c8943627c9cbaad735f861369750e210380983c61337995",
+    "check_allocation.py": "2a37f81c34e42a35c2ac0989924818dfc3d9a023c4eb2636e027b3d1c4893385"
+  },
+  "status": "passed_with_scope_clarifications"
+}
