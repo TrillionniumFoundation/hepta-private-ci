@@ -1,0 +1,34 @@
+test_declared_ridge_matches_svd_on_rank_deficient_primal_and_dual (test_hepta_subspace_retention.SubspaceRetentionTests.test_declared_ridge_matches_svd_on_rank_deficient_primal_and_dual) ... ERROR
+test_invalid_strength_fails_before_spending_dense_budget (test_hepta_subspace_retention.SubspaceRetentionTests.test_invalid_strength_fails_before_spending_dense_budget) ... ERROR
+test_ridge_survives_serialization_mutation_and_changes_real_proposals (test_hepta_improvement_program.ImprovementProgramTests.test_ridge_survives_serialization_mutation_and_changes_real_proposals) ... ERROR
+
+======================================================================
+ERROR: test_declared_ridge_matches_svd_on_rank_deficient_primal_and_dual (test_hepta_subspace_retention.SubspaceRetentionTests.test_declared_ridge_matches_svd_on_rank_deficient_primal_and_dual)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-043f/ridge-regression/before/test_hepta_subspace_retention.py", line 24, in test_declared_ridge_matches_svd_on_rank_deficient_primal_and_dual
+    result, rec = least_squares(x, y, MacBudget(100000), ridge=ridge)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: least_squares() got an unexpected keyword argument 'ridge'
+
+======================================================================
+ERROR: test_invalid_strength_fails_before_spending_dense_budget (test_hepta_subspace_retention.SubspaceRetentionTests.test_invalid_strength_fails_before_spending_dense_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-043f/ridge-regression/before/test_hepta_subspace_retention.py", line 35, in test_invalid_strength_fails_before_spending_dense_budget
+    least_squares(x, x[:, :1], budget, ridge=bad)
+TypeError: least_squares() got an unexpected keyword argument 'ridge'
+
+======================================================================
+ERROR: test_ridge_survives_serialization_mutation_and_changes_real_proposals (test_hepta_improvement_program.ImprovementProgramTests.test_ridge_survives_serialization_mutation_and_changes_real_proposals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-043f/ridge-regression/before/test_hepta_improvement_program.py", line 36, in test_ridge_survives_serialization_mutation_and_changes_real_proposals
+    self.assertNotIn("ridge", legacy.specification())
+                              ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Program' object has no attribute 'specification'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.013s
+
+FAILED (errors=3)

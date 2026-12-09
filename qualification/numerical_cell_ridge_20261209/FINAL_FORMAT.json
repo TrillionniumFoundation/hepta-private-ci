@@ -1,0 +1,136 @@
+{
+  "passed": true,
+  "format_fixture": "60f4bb4c7a4988d5599b39d1c4d4c99bf634f5f8",
+  "canonical_upstream": "57a90145ad725eb92b7160c2dd9cc49f83b71ef9",
+  "semantic_ast_unchanged": true,
+  "commands": [
+    {
+      "name": "git-init",
+      "args": [
+        "git",
+        "init",
+        "-q"
+      ],
+      "exit": 0,
+      "wall": 0.05297517299186438
+    },
+    {
+      "name": "git-add",
+      "args": [
+        "git",
+        "add",
+        "."
+      ],
+      "exit": 0,
+      "wall": 0.01724464097060263
+    },
+    {
+      "name": "git-commit",
+      "args": [
+        "git",
+        "-c",
+        "user.name=Hepta Qualification",
+        "-c",
+        "user.email=hepta-qualification@localhost",
+        "commit",
+        "-qm",
+        "fixed upstream formatter and selected immutable originals"
+      ],
+      "exit": 0,
+      "wall": 0.028464286006055772
+    },
+    {
+      "name": "git-base",
+      "args": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "wall": 0.004613947996404022
+    },
+    {
+      "name": "venv",
+      "args": [
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/optimizer-norm-format-v3/tools/uv",
+        "venv",
+        "--python",
+        "/usr/bin/python3",
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/native-ridge-activity-043f-v1/format-v2/base/scripts/.venv"
+      ],
+      "exit": 0,
+      "wall": 0.32604159298352897
+    },
+    {
+      "name": "install-locked",
+      "args": [
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/optimizer-norm-format-v3/tools/uv",
+        "pip",
+        "install",
+        "--python",
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/native-ridge-activity-043f-v1/format-v2/base/scripts/.venv/bin/python",
+        "--no-index",
+        "--find-links",
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/optimizer-norm-format-v4",
+        "ruff==0.15.13"
+      ],
+      "exit": 0,
+      "wall": 0.3664342220290564
+    },
+    {
+      "name": "ruff-version",
+      "args": [
+        "/home/qian-qi/.local/share/hepta-cell-audit-043f/native-ridge-activity-043f-v1/format-v2/base/scripts/.venv/bin/ruff",
+        "--version"
+      ],
+      "exit": 0,
+      "wall": 0.0043504140339791775
+    },
+    {
+      "name": "format",
+      "args": [
+        "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+        "fmt",
+        "--base",
+        "60f4bb4c7a4988d5599b39d1c4d4c99bf634f5f8"
+      ],
+      "exit": 0,
+      "wall": 0.30255070998100564
+    },
+    {
+      "name": "check",
+      "args": [
+        "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+        "fmt",
+        "--base",
+        "60f4bb4c7a4988d5599b39d1c4d4c99bf634f5f8",
+        "--check"
+      ],
+      "exit": 0,
+      "wall": 0.15547363803489134
+    }
+  ],
+  "final": {
+    "scripts/hepta_cells/subspace_retention.py": {
+      "sha256": "3fa0722eada1bf4c870f8214eed66fdb9d193194113b3acddca8df0642d54f84",
+      "bytes": 10181
+    },
+    "scripts/hepta_cells/improvement_program.py": {
+      "sha256": "bc308e7667ad20147ac76cdfa64da3565927ebf37706cfab5cb69313c2476284",
+      "bytes": 8646
+    },
+    "scripts/hepta_cells/improvement_study.py": {
+      "sha256": "e729fb5630a2ffe71b7f9f37e6f9a136de7d8ec05b1d2966bc647351f45180b0",
+      "bytes": 19808
+    },
+    "scripts/test_hepta_improvement_program.py": {
+      "sha256": "fee23a86d29452fd0844c8f1f96f2d82ac84035bd13d1b3388f2b5c5e43a1370",
+      "bytes": 5098
+    },
+    "scripts/test_hepta_subspace_retention.py": {
+      "sha256": "0a034343303319ab9f1329080de6e92f62651b9c6cfba33d16f84d20931d8213",
+      "bytes": 4782
+    }
+  },
+  "final_archive": "afcb4ea78819832957f8a0da03af3fbe218bfc8c95386c305f5946abbc3d5ee7"
+}

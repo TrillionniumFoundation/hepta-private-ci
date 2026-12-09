@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 
-from hepta_cells.improvement_program import Program, apply_program, panel
+from hepta_cells.improvement_program import Program, apply_program, mutations, panel
 from hepta_cells.retention import MacBudget
 from hepta_cells.subspace_retention import learned_prior
 
@@ -28,6 +28,44 @@ class ImprovementProgramTests(unittest.TestCase):
             MacBudget(1000000),
         )
         return initial, train, dev
+
+    def test_ridge_survives_serialization_mutation_and_changes_real_proposals(self):
+        initial, train, dev = self.data(0.8)
+        legacy = Program()
+        self.assertEqual(
+            legacy.digest,
+            "47b13e9834402a4fda7768f57c727365817b9a3b1930cc0ffa24d19163e37c73",
+        )
+        self.assertNotIn("ridge", legacy.specification())
+        self.assertEqual(Program(ridge=0).digest, legacy.digest)
+        changed = Program(ridge=0.2)
+        self.assertEqual(Program(**changed.specification()).digest, changed.digest)
+        self.assertNotEqual(changed.digest, legacy.digest)
+        self.assertTrue(all(p.ridge == 0.2 for p in mutations(changed, 1)))
+        old_identity = initial.digest
+        args = (
+            initial,
+            (train["B"]["features"], train["B"]["targets"]),
+            (dev["B"]["features"], dev["B"]["targets"]),
+        )
+        _, before, old = apply_program(
+            *args, legacy, MacBudget(1000000), parameter_price=0.0
+        )
+        _, after, new = apply_program(
+            *args, changed, MacBudget(1000000), parameter_price=0.0
+        )
+        self.assertEqual(old["dense_mac_used"], new["dense_mac_used"])
+        self.assertEqual(new["program_digest"], changed.digest)
+        self.assertEqual(new["program"]["ridge"], 0.2)
+        self.assertEqual(initial.digest, old_identity)
+        for (name, base), (updated, candidate), fit in zip(
+            before, after, new["fits"], strict=True
+        ):
+            self.assertEqual(name, updated)
+            self.assertEqual(fit["solve"]["regularization"]["per_observation"], 0.2)
+            self.assertNotEqual(base.head("B").digest, candidate.head("B").digest)
+            for task in initial.tasks:
+                self.assertEqual(candidate.head(task).digest, initial.head(task).digest)
 
     def test_shortcut_reads_no_development_and_retains_old_functions(self):
         initial, train, dev = self.data(0.0)

@@ -1,7 +1,6 @@
 """Two finite outer optimization rounds, with an equal-budget ordinary search."""
 
 import argparse
-from dataclasses import asdict
 import hashlib
 import json
 import math
@@ -183,7 +182,7 @@ def fit(case, label, program, plan, digest):
     checkpoint = model.checkpoint(path / "model", cursor=3, plan_sha256=digest)
     receipt.update(
         checkpoint_sha256=checkpoint,
-        program=asdict(program),
+        program=program.specification(),
         label=label,
         directory=str(path),
         fit_and_checkpoint_wall_ns=time.perf_counter_ns() - started,
@@ -242,7 +241,7 @@ def evaluate_program(corpus, label, program, plan, digest):
         records.append(score(case, model, receipt, plan, digest))
     return dict(
         label=label,
-        program=asdict(program),
+        program=program.specification(),
         program_digest=program.digest,
         cases=records,
         observed_mse=float(

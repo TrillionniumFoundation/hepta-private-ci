@@ -12,6 +12,33 @@ from hepta_cells.subspace_retention import least_squares, synthetic_curriculum
 
 
 class SubspaceRetentionTests(unittest.TestCase):
+    def test_declared_ridge_matches_svd_on_rank_deficient_primal_and_dual(self):
+        for x in (
+            np.array([[1.0, 2.0], [2.0, 4.0], [3.0, 6.0]]),
+            np.array([[1.0, 2.0, 3.0], [2.0, 4.0, 6.0]]),
+        ):
+            y = np.arange(1.0, len(x) + 1).reshape(-1, 1)
+            ridge = 0.125
+            u, singular, vt = np.linalg.svd(x, full_matrices=False)
+            expected = vt.T @ (
+                (singular / (singular**2 + len(x) * ridge))[:, None] * (u.T @ y)
+            )
+            result, rec = least_squares(x, y, MacBudget(100000), ridge=ridge)
+            np.testing.assert_allclose(result, expected, rtol=1e-12, atol=1e-13)
+            self.assertEqual(rec["regularization"]["diagonal_additions"], min(x.shape))
+            self.assertEqual(rec["regularization"]["diagonal_shift"], len(x) * ridge)
+            self.assertEqual(
+                rec["kind"], "dual_ridge" if x.shape[0] < x.shape[1] else "primal_ridge"
+            )
+
+    def test_invalid_strength_fails_before_spending_dense_budget(self):
+        x = np.eye(2)
+        for bad in (True, -0.3, float("nan"), float("inf"), 10**500, 1.6e308):
+            budget = MacBudget(100)
+            with self.assertRaises(ValueError):
+                least_squares(x, x[:, :1], budget, ridge=bad)
+            self.assertEqual(budget.used, 0)
+
     def test_explicit_solver_matches_independent_svd_for_primal_and_dual(self):
         rng = np.random.default_rng(873)
         for rows, width in ((32, 8), (8, 32)):
