@@ -1,0 +1,312 @@
+{
+  "schema": "hepta.native-fixture.independent-review.read-manifest.v1",
+  "base_commit": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+  "scope": "Partial semantic audit with explicit ranges, complete candidate byte identity checks. No claim of full-repository or full-file semantic audit for listed partial reads.",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "base_git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "semantic_read": [
+        "complete, previously read in this session; re-read command output also contained instructions"
+      ],
+      "full_file_bytes_hashed": true
+    },
+    {
+      "path": "codex-rs/.config/nextest.toml",
+      "bytes": 5555,
+      "sha256": "8fae08744bd551cc755dcab4903dbe23904cb0950df5b171663f32c57d5b5c4a",
+      "base_git_blob": "5f9d26add0f2f7fafe4254c794b46d841e43ec7a",
+      "semantic_read": [
+        "1-127"
+      ],
+      "full_file_bytes_hashed": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+      "bytes": 17164,
+      "sha256": "52a7a85a964375518c1bd33cf5349ae86ebd751861145f1a9b31cbe16037a8fa",
+      "base_git_blob": "af8dda810bce2f4874e49f8fd333261eec9559df",
+      "semantic_read": [
+        "7b19-to-candidate complete diff; socket-root setup only"
+      ],
+      "full_file_bytes_hashed": true
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/control.rs",
+      "bytes": 36287,
+      "sha256": "95989c977436a466c4b393736c42cbbfa82c305fd9ab88b807582d90ee08fc13",
+      "base_git_blob": "6623442daebeab16ac26f0ee85e5999e7b59dd65",
+      "semantic_read": [
+        "7b19-to-candidate complete diff",
+        "629-708",
+        "878-979"
+      ],
+      "full_file_bytes_hashed": true
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/BUILD.bazel",
+      "bytes": 2048,
+      "sha256": "e9e55d7a1e840d8121ecf2da4009848a29fb2f172570ef21b9f0d0adbadb6e7a",
+      "base_git_blob": "9376ab5877e6efe65041bbbeb78e0024977060bc",
+      "semantic_read": [
+        "complete"
+      ],
+      "full_file_bytes_hashed": true
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/Cargo.toml",
+      "bytes": 3033,
+      "sha256": "1abfb4d8eb06ae6d8ed6fe6d29218df3724f9b5b42ffa56a9b1131182735c23b",
+      "base_git_blob": "3a5c9f790aca3e0ee660d69d6d8f592b28e76abc",
+      "semantic_read": [
+        "complete"
+      ],
+      "full_file_bytes_hashed": true
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/build.rs",
+      "bytes": 1329,
+      "sha256": "7fca0c04d790ded0333db1f323e755e1e1edc17889eb3b65825b36f69e022937",
+      "base_git_blob": null,
+      "semantic_read": [
+        "complete"
+      ],
+      "full_file_bytes_hashed": true
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/bin/hepta-supervisor-paired-fixture.rs",
+      "bytes": 601,
+      "sha256": "f412e7ae875d4dee0de99309a4e2d7cb55fec9cf8de341777ed3655a52fdf590",
+      "base_git_blob": null,
+      "semantic_read": [
+        "complete"
+      ],
+      "full_file_bytes_hashed": true
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/bin/paired_fixture_support/mod.rs",
+      "bytes": 9011,
+      "sha256": "660216993bfd6b105104d7cfe9719cf7ec5afb659fa9c5fa4d68314bd7fc6a73",
+      "base_git_blob": null,
+      "semantic_read": [
+        "complete"
+      ],
+      "full_file_bytes_hashed": true
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/tests/daemon_product.rs",
+      "bytes": 9110,
+      "sha256": "bf36c23a3f0b89b2bd83fd71750481c0ae2f71f39da80c9ca854427691407574",
+      "base_git_blob": "c6196e50c9a90fec1b9b04713dd71e3f55958b66",
+      "semantic_read": [
+        "complete diff",
+        "55-215"
+      ],
+      "full_file_bytes_hashed": true
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/tests/paired_process_product.rs",
+      "bytes": 20934,
+      "sha256": "9958ddeaea72befcdb65cbe051560a8ae86e07c118db69fee7cb8745e6abc5cf",
+      "base_git_blob": "733379fdede87021d48c9fe105bd406d142fc4bc",
+      "semantic_read": [
+        "complete candidate and complete 7b19 diff; original moved bodies independently byte-compared"
+      ],
+      "full_file_bytes_hashed": true
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/unix.rs",
+      "bytes": 29671,
+      "sha256": "f8e0276ce65d5aa16d110ae2566e52fcb9deea245efbd71fc0b7ae1def1e4ea4",
+      "base_git_blob": "58e5f8b01762e914befcfa28c04e250fc32e8acb",
+      "semantic_read": [
+        "145-225",
+        "450-560",
+        "635-730"
+      ],
+      "full_file_bytes_hashed": true
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/release.rs",
+      "bytes": 49914,
+      "sha256": "b8d950a53bcde9f17936dc4538289f081052637efaba4e75beb466e0f59123de",
+      "base_git_blob": "ad53ab07c317c784849cf26f21cbf9b67c712b84",
+      "semantic_read": [
+        "234-303",
+        "675-706"
+      ],
+      "full_file_bytes_hashed": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/supervised_two_agents.rs",
+      "bytes": 9066,
+      "sha256": "7ad9b04cf6a26aad46cc7ae75726143026e0c6c88caed3c493c1104ef2c504b1",
+      "base_git_blob": "58caeec071839c9f88eda4e80d19e52bd240b203",
+      "semantic_read": [
+        "1-252"
+      ],
+      "full_file_bytes_hashed": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/supervisord_product_e2e.rs",
+      "bytes": 26661,
+      "sha256": "886c439da9745dc3bc5dab1eb6907f47c4eaf12321829b523018160105c1e36f",
+      "base_git_blob": "84303f55a7b144115e5e247ab8cccb9b8380de4c",
+      "semantic_read": [
+        "1-240",
+        "238-335"
+      ],
+      "full_file_bytes_hashed": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/fleet.rs",
+      "bytes": 15764,
+      "sha256": "c3be71b48f7260c78b664f6395872b67839d61a297f4d28269f26cdc97ca9491",
+      "base_git_blob": "5fbc27368d38672b0d0c884e73902c23395e93ad",
+      "semantic_read": [
+        "1-230",
+        "365-435"
+      ],
+      "full_file_bytes_hashed": true
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/Cargo.toml",
+      "bytes": 2057,
+      "sha256": "4a3298465bf8b25c6b3ef3023bdeab84b0161205face92af6933f1d87fc44220",
+      "base_git_blob": "20eac464210e0554aeec2cb56f5eeda371abce4b",
+      "semantic_read": [
+        "complete"
+      ],
+      "full_file_bytes_hashed": true
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/tests/real_synapse_e2e.rs",
+      "bytes": 247312,
+      "sha256": "0c449e8a33c42a91b555fac0b4960edb259003b0fe0eea0afd49c5b9df3b32e4",
+      "base_git_blob": "0cea482c99504c88702f9caa4e5c7e557a832d46",
+      "semantic_read": [
+        "outline/function and Supervisor::recover search",
+        "430-580",
+        "615-730",
+        "980-1135",
+        "1180-1272",
+        "2295-2435",
+        "2490-2590",
+        "4960-5035",
+        "5080-5165",
+        "5280-5350",
+        "5370-5420",
+        "5425-5535",
+        "5590-5685"
+      ],
+      "full_file_bytes_hashed": true
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/tests/fixtures/run-hermetic-synapse.sh",
+      "bytes": 124460,
+      "sha256": "2c733cafbe5cece9697ef08c6a5ecf5747ec69ab3dfa227c3273ce38d2c2a610",
+      "base_git_blob": "fc5b9709041c5070820d52702d795038e37158df",
+      "semantic_read": [
+        "1-235",
+        "2875-3050",
+        "guard/tool/qualification symbol search"
+      ],
+      "full_file_bytes_hashed": true
+    },
+    {
+      "path": "codex-rs/.cargo/config.toml",
+      "bytes": 634,
+      "sha256": "b8ae1cea341beb2d4a3c8fb81f97a96f4aee1fd53f769c57f140dfe949806a80",
+      "base_git_blob": "8a6f2c11ee7afbb11f7033ef3390fb1c57b4cd44",
+      "semantic_read": [
+        "complete"
+      ],
+      "full_file_bytes_hashed": true
+    },
+    {
+      "path": "defs.bzl",
+      "bytes": 34071,
+      "sha256": "5bd0a878dfe193a3d824e624f737e1f9ed0caca274beee9408db5369755518e1",
+      "base_git_blob": "537624203c89e3064ca9d233e4d628863b4e95e5",
+      "semantic_read": [
+        "405-460",
+        "575-650",
+        "per-binary flag and integration data symbol search"
+      ],
+      "full_file_bytes_hashed": true
+    },
+    {
+      "path": "justfile",
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "base_git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "semantic_read": [
+        "78-100"
+      ],
+      "full_file_bytes_hashed": true
+    },
+    {
+      "path": "qualification/native-fixture-complete-20261209/README.zh-CN.md",
+      "bytes": 5785,
+      "sha256": "25e2a1f073e4d0c547af255d223c648eb808a8d3728d238c1c83fe72a1423794",
+      "base_git_blob": null,
+      "semantic_read": [
+        "complete"
+      ],
+      "full_file_bytes_hashed": true
+    },
+    {
+      "path": "qualification/native-fixture-complete-20261209/SOURCE_PROVENANCE.json",
+      "bytes": 8469,
+      "sha256": "85bc449d5852f8bc2bfd6bde6e70f75a8ff33cc253b42b0e6ecd613376c2395f",
+      "base_git_blob": null,
+      "semantic_read": [
+        "complete"
+      ],
+      "full_file_bytes_hashed": true
+    },
+    {
+      "path": "qualification/native-fixture-complete-20261209/finalization/FINALIZATION.json",
+      "bytes": 3348,
+      "sha256": "bfe419cf51d2047ebaec5c53a84c4c2ac08fd3a191a35339c8c3b4197a4c02d3",
+      "base_git_blob": null,
+      "semantic_read": [
+        "complete"
+      ],
+      "full_file_bytes_hashed": true
+    },
+    {
+      "path": "qualification/native-fixture-complete-20261209/finalization/native-pinned-resume.result.json",
+      "bytes": 6066,
+      "sha256": "232e01b78778386875325bd99883c743859270f901d4a204558efc16ac28b394",
+      "base_git_blob": null,
+      "semantic_read": [
+        "complete"
+      ],
+      "full_file_bytes_hashed": true
+    },
+    {
+      "path": "qualification/native-fixture-complete-20261209/finalization/native-pinned-resume.junit.xml",
+      "bytes": 1674,
+      "sha256": "e6de8ffda705a0ceece248dd4b04f7d05b0d6ad7435fc4f3e98d7850c9af19db",
+      "base_git_blob": null,
+      "semantic_read": [
+        "complete"
+      ],
+      "full_file_bytes_hashed": true
+    }
+  ],
+  "archive_members_read": [
+    "native-fixture-complete/native-selected-result.json",
+    "native-fixture-complete/native-selected.junit.xml",
+    "native-fixture-complete/native-pinned-resume.junit.xml",
+    "native-fixture-complete/README.zh-CN.md"
+  ],
+  "archive_identity_in": "SOURCE_COMPARISON.json",
+  "builds_or_tests_executed": 0,
+  "models_imported_or_executed": 0,
+  "remote_calls": 0,
+  "candidate_mutations": 0
+}

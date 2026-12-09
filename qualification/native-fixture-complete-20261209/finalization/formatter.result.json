@@ -1,0 +1,162 @@
+{
+  "schema": "hepta.native-fixture-scoped-fix-fmt.v1",
+  "source_commit": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+  "started_utc": "2026-12-09T13:27:35.738782+00:00",
+  "source_before": [
+    {
+      "path": "codex-rs/.config/nextest.toml",
+      "bytes": 5555,
+      "sha256": "8fae08744bd551cc755dcab4903dbe23904cb0950df5b171663f32c57d5b5c4a"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+      "bytes": 17164,
+      "sha256": "52a7a85a964375518c1bd33cf5349ae86ebd751861145f1a9b31cbe16037a8fa"
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/control.rs",
+      "bytes": 36287,
+      "sha256": "95989c977436a466c4b393736c42cbbfa82c305fd9ab88b807582d90ee08fc13"
+    },
+    {
+      "path": "codex-rs/hepta-runtime/CELL_SPLIT_MIGRATION.md",
+      "bytes": 2458,
+      "sha256": "2dec8bb58bb53b963b6588ce1c6ddbbc69b3dae1cf4e58560b1cf3a8f6ce7e63"
+    },
+    {
+      "path": "codex-rs/hepta-runtime/src/cell_split.rs",
+      "bytes": 29324,
+      "sha256": "4971b9181680a19488dd3baf9a91460bb1f24d2a2ac9907536da420025b0d015"
+    },
+    {
+      "path": "codex-rs/hepta-runtime/src/cell_split_persistence.rs",
+      "bytes": 10565,
+      "sha256": "1e905e6fdd7ad479d2a6bc947a544cd701cfd5a4707ec5e71bf651fa151f5fb5"
+    },
+    {
+      "path": "codex-rs/hepta-runtime/src/cell_split_tests.rs",
+      "bytes": 20169,
+      "sha256": "9bac423706ec470cdc9735216bcc3a9e4267c4fc3abbe297e6b8b697c6c0597d"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/BUILD.bazel",
+      "bytes": 2048,
+      "sha256": "e9e55d7a1e840d8121ecf2da4009848a29fb2f172570ef21b9f0d0adbadb6e7a"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/Cargo.toml",
+      "bytes": 3033,
+      "sha256": "1abfb4d8eb06ae6d8ed6fe6d29218df3724f9b5b42ffa56a9b1131182735c23b"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/tests/daemon_product.rs",
+      "bytes": 9110,
+      "sha256": "bf36c23a3f0b89b2bd83fd71750481c0ae2f71f39da80c9ca854427691407574"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/tests/paired_process_product.rs",
+      "bytes": 20934,
+      "sha256": "9958ddeaea72befcdb65cbe051560a8ae86e07c118db69fee7cb8745e6abc5cf"
+    }
+  ],
+  "behavior_after_format_rerun": false,
+  "stages": [
+    {
+      "stage": "scoped-fix",
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fix",
+        "--locked",
+        "-p",
+        "codex-hepta-agentd",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "-p",
+        "codex-hepta-matrixd",
+        "-p",
+        "codex-hepta-supervisor"
+      ],
+      "limit_seconds": 2700,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_seconds": 360.86342466197675,
+      "reaped_child_cpu_seconds": 687.6125719999999
+    },
+    {
+      "stage": "final-fmt",
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "limit_seconds": 600,
+      "exit_code": 1,
+      "timed_out": false,
+      "wall_seconds": 1.2662531939567998,
+      "reaped_child_cpu_seconds": 0.5127239999999489
+    }
+  ],
+  "pre_format_archive": {
+    "path": "/home/qian-qi/work/hepta-cell-split-ef27-20261209/qualification/native-fixture-complete-20261209/native-pre-format-evidence.tar.gz",
+    "bytes": 104435,
+    "sha256": "32c47500c454612bd7d760db49bb257b616a6ebfacf069dc589b555647c76330",
+    "regular_files": 25
+  },
+  "source_after": [
+    {
+      "path": "codex-rs/.config/nextest.toml",
+      "bytes": 5555,
+      "sha256": "8fae08744bd551cc755dcab4903dbe23904cb0950df5b171663f32c57d5b5c4a"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+      "bytes": 17164,
+      "sha256": "52a7a85a964375518c1bd33cf5349ae86ebd751861145f1a9b31cbe16037a8fa"
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/src/control.rs",
+      "bytes": 36287,
+      "sha256": "95989c977436a466c4b393736c42cbbfa82c305fd9ab88b807582d90ee08fc13"
+    },
+    {
+      "path": "codex-rs/hepta-runtime/CELL_SPLIT_MIGRATION.md",
+      "bytes": 2458,
+      "sha256": "2dec8bb58bb53b963b6588ce1c6ddbbc69b3dae1cf4e58560b1cf3a8f6ce7e63"
+    },
+    {
+      "path": "codex-rs/hepta-runtime/src/cell_split.rs",
+      "bytes": 29324,
+      "sha256": "c6a2140277d7d673093a2e2942b6ac0d38b4d6a41e54b8f96d6a7ee64ec99eb8"
+    },
+    {
+      "path": "codex-rs/hepta-runtime/src/cell_split_persistence.rs",
+      "bytes": 10565,
+      "sha256": "1e905e6fdd7ad479d2a6bc947a544cd701cfd5a4707ec5e71bf651fa151f5fb5"
+    },
+    {
+      "path": "codex-rs/hepta-runtime/src/cell_split_tests.rs",
+      "bytes": 20248,
+      "sha256": "3b71ab16895a22b4e082aa1bfa2ab79c532068ca72aebd37ad7f41ed71d45500"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/BUILD.bazel",
+      "bytes": 2048,
+      "sha256": "e9e55d7a1e840d8121ecf2da4009848a29fb2f172570ef21b9f0d0adbadb6e7a"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/Cargo.toml",
+      "bytes": 3033,
+      "sha256": "1abfb4d8eb06ae6d8ed6fe6d29218df3724f9b5b42ffa56a9b1131182735c23b"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/tests/daemon_product.rs",
+      "bytes": 9110,
+      "sha256": "bf36c23a3f0b89b2bd83fd71750481c0ae2f71f39da80c9ca854427691407574"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/tests/paired_process_product.rs",
+      "bytes": 20934,
+      "sha256": "9958ddeaea72befcdb65cbe051560a8ae86e07c118db69fee7cb8745e6abc5cf"
+    }
+  ],
+  "ended_utc": "2026-12-09T13:33:37.899041+00:00"
+}
