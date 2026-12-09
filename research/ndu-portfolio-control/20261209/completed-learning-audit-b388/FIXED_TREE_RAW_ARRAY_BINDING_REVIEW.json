@@ -1,0 +1,2547 @@
+{
+  "actual_complete_cases": 27,
+  "actual_complete_outputs": 3456,
+  "actual_core_transitions": 4536,
+  "actual_encoder_executions": 27,
+  "actual_full_generator_gradient_vectors": 72,
+  "actual_media_files": 13824,
+  "all9_gradient_variance_comparisons": [
+    {
+      "complete_generator_blocks": 55,
+      "independent_paired_trees": 8,
+      "left": "raw",
+      "mask": 1,
+      "right": "subtree_baseline",
+      "variance_increase_blocks_retained": [],
+      "whole_generator": {
+        "cv_covariance_trace": 39139.399839156125,
+        "cv_mean_squared_norm": 1848.2348664169133,
+        "cv_to_raw_variance_ratio": 4.1507080968466837e-07,
+        "paired_difference_covariance_trace": 94186809502.08984,
+        "paired_mean_difference_squared_norm": 10883853701.213013,
+        "paired_mean_discrepancy_over_trace_MCSE": 0.9614823102542962,
+        "raw_covariance_trace": 94295717564.16826,
+        "raw_mean_squared_norm": 10891788142.11123
+      }
+    },
+    {
+      "complete_generator_blocks": 55,
+      "independent_paired_trees": 8,
+      "left": "raw",
+      "mask": 1,
+      "right": "whole_tree_gaussian_cv",
+      "variance_increase_blocks_retained": [],
+      "whole_generator": {
+        "cv_covariance_trace": 0.2745551412791313,
+        "cv_mean_squared_norm": 1.066358542261426,
+        "cv_to_raw_variance_ratio": 2.9116395566139726e-12,
+        "paired_difference_covariance_trace": 94295772927.35515,
+        "paired_mean_difference_squared_norm": 10891603298.49941,
+        "paired_mean_discrepancy_over_trace_MCSE": 0.9612686714775206,
+        "raw_covariance_trace": 94295717564.16826,
+        "raw_mean_squared_norm": 10891788142.11123
+      }
+    },
+    {
+      "complete_generator_blocks": 55,
+      "independent_paired_trees": 8,
+      "left": "subtree_baseline",
+      "mask": 1,
+      "right": "whole_tree_gaussian_cv",
+      "variance_increase_blocks_retained": [],
+      "whole_generator": {
+        "cv_covariance_trace": 0.2745551412791313,
+        "cv_mean_squared_norm": 1.066358542261426,
+        "cv_to_raw_variance_ratio": 7.01480202576992e-06,
+        "paired_difference_covariance_trace": 39158.09107006858,
+        "paired_mean_difference_squared_norm": 1789.567341770122,
+        "paired_mean_discrepancy_over_trace_MCSE": 0.6046558517613128,
+        "raw_covariance_trace": 39139.399839156125,
+        "raw_mean_squared_norm": 1848.2348664169133
+      }
+    },
+    {
+      "complete_generator_blocks": 55,
+      "independent_paired_trees": 8,
+      "left": "raw",
+      "mask": 8,
+      "right": "subtree_baseline",
+      "variance_increase_blocks_retained": [],
+      "whole_generator": {
+        "cv_covariance_trace": 26610.942555591304,
+        "cv_mean_squared_norm": 2521.454653679635,
+        "cv_to_raw_variance_ratio": 9.796073355417986e-07,
+        "paired_difference_covariance_trace": 27112648438.156647,
+        "paired_mean_difference_squared_norm": 2304796702.000246,
+        "paired_mean_discrepancy_over_trace_MCSE": 0.8246607678060817,
+        "raw_covariance_trace": 27164907397.18011,
+        "raw_mean_squared_norm": 2309368649.304454
+      }
+    },
+    {
+      "complete_generator_blocks": 55,
+      "independent_paired_trees": 8,
+      "left": "raw",
+      "mask": 8,
+      "right": "whole_tree_gaussian_cv",
+      "variance_increase_blocks_retained": [],
+      "whole_generator": {
+        "cv_covariance_trace": 0.4277201255159379,
+        "cv_mean_squared_norm": 0.21300670539584896,
+        "cv_to_raw_variance_ratio": 1.574531874017498e-11,
+        "paired_difference_covariance_trace": 27164891818.683735,
+        "paired_mean_difference_squared_norm": 2309372056.574056,
+        "paired_mean_discrepancy_over_trace_MCSE": 0.8246847369841351,
+        "raw_covariance_trace": 27164907397.18011,
+        "raw_mean_squared_norm": 2309368649.304454
+      }
+    },
+    {
+      "complete_generator_blocks": 55,
+      "independent_paired_trees": 8,
+      "left": "subtree_baseline",
+      "mask": 8,
+      "right": "whole_tree_gaussian_cv",
+      "variance_increase_blocks_retained": [],
+      "whole_generator": {
+        "cv_covariance_trace": 0.4277201255159379,
+        "cv_mean_squared_norm": 0.21300670539584896,
+        "cv_to_raw_variance_ratio": 1.6073091910307717e-05,
+        "paired_difference_covariance_trace": 26592.677795569627,
+        "paired_mean_difference_squared_norm": 2531.8812547461225,
+        "paired_mean_discrepancy_over_trace_MCSE": 0.8727414933454576,
+        "raw_covariance_trace": 26610.942555591304,
+        "raw_mean_squared_norm": 2521.454653679635
+      }
+    },
+    {
+      "complete_generator_blocks": 55,
+      "independent_paired_trees": 8,
+      "left": "raw",
+      "mask": 15,
+      "right": "subtree_baseline",
+      "variance_increase_blocks_retained": [],
+      "whole_generator": {
+        "cv_covariance_trace": 22731.346370096064,
+        "cv_mean_squared_norm": 4778.499417796946,
+        "cv_to_raw_variance_ratio": 1.3161217467280003e-06,
+        "paired_difference_covariance_trace": 17293918601.17573,
+        "paired_mean_difference_squared_norm": 1568110546.243693,
+        "paired_mean_discrepancy_over_trace_MCSE": 0.8516999584641537,
+        "raw_covariance_trace": 17271461721.993637,
+        "raw_mean_squared_norm": 1565334907.320722
+      }
+    },
+    {
+      "complete_generator_blocks": 55,
+      "independent_paired_trees": 8,
+      "left": "raw",
+      "mask": 15,
+      "right": "whole_tree_gaussian_cv",
+      "variance_increase_blocks_retained": [],
+      "whole_generator": {
+        "cv_covariance_trace": 0.33844297974825666,
+        "cv_mean_squared_norm": 0.2124870547906753,
+        "cv_to_raw_variance_ratio": 1.959550298613581e-11,
+        "paired_difference_covariance_trace": 17271380504.995,
+        "paired_mean_difference_squared_norm": 1565325679.4043543,
+        "paired_mean_discrepancy_over_trace_MCSE": 0.8514983728180845,
+        "raw_covariance_trace": 17271461721.993637,
+        "raw_mean_squared_norm": 1565334907.320722
+      }
+    },
+    {
+      "complete_generator_blocks": 55,
+      "independent_paired_trees": 8,
+      "left": "subtree_baseline",
+      "mask": 15,
+      "right": "whole_tree_gaussian_cv",
+      "variance_increase_blocks_retained": [],
+      "whole_generator": {
+        "cv_covariance_trace": 0.33844297974825666,
+        "cv_mean_squared_norm": 0.2124870547906753,
+        "cv_to_raw_variance_ratio": 1.488882243215875e-05,
+        "paired_difference_covariance_trace": 22781.53947407756,
+        "paired_mean_difference_squared_norm": 4801.597046454837,
+        "paired_mean_discrepancy_over_trace_MCSE": 1.2985130384443038,
+        "raw_covariance_trace": 22731.346370096064,
+        "raw_mean_squared_norm": 4778.499417796946
+      }
+    }
+  ],
+  "all_original_inventory_bytes_independently_hashed": 2526169863,
+  "all_original_inventory_files_independently_hashed": 85584,
+  "all_raw_array_comparisons": 2475,
+  "all_raw_scalar_comparisons": 54375,
+  "complete_journal_lines": 29,
+  "cross_receipt_whole_generator_scalar_checks": 72,
+  "eight_replicates_not_a_training_or_optimality_certificate": true,
+  "finite_J_gradient_is_not_population_W_gradient": true,
+  "full_generator_blocks": 55,
+  "generator_scalar_coordinates_per_vector": 589968,
+  "last_journal_row": {
+    "at_most_1_GiB": true,
+    "bytes": 22589320,
+    "event": "case_archive_retained",
+    "member_bytes": 76791634,
+    "member_files": 2935,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-tree-gradient-b388-rog-recovery-v1/archives/live_parity-mask-15-rep-00.tar.gz",
+    "raw_originals_retained": true,
+    "scientific_case": {
+      "case_id": "6800aa37789f1f76398460c2e8de218ed044636fa311c52a9408587d4a541f8c",
+      "core": [
+        {
+          "address": [
+            0
+          ],
+          "seed": 8645866051421970129
+        },
+        {
+          "address": [
+            1
+          ],
+          "seed": 8884587808525139179
+        },
+        {
+          "address": [
+            2
+          ],
+          "seed": 3735685719428712936
+        },
+        {
+          "address": [
+            3
+          ],
+          "seed": 3427373930743757858
+        },
+        {
+          "address": [
+            4
+          ],
+          "seed": 3596387348517260225
+        },
+        {
+          "address": [
+            5
+          ],
+          "seed": 5524028229934208402
+        },
+        {
+          "address": [
+            6
+          ],
+          "seed": 5547046367377489527
+        },
+        {
+          "address": [
+            7
+          ],
+          "seed": 9210499725424543757
+        },
+        {
+          "address": [
+            0,
+            0
+          ],
+          "seed": 268864588701212303
+        },
+        {
+          "address": [
+            0,
+            1
+          ],
+          "seed": 5398321737135217026
+        },
+        {
+          "address": [
+            0,
+            2
+          ],
+          "seed": 5106311155235013435
+        },
+        {
+          "address": [
+            0,
+            3
+          ],
+          "seed": 2373085951335146773
+        },
+        {
+          "address": [
+            1,
+            0
+          ],
+          "seed": 4503596523047295831
+        },
+        {
+          "address": [
+            1,
+            1
+          ],
+          "seed": 8425662132327288142
+        },
+        {
+          "address": [
+            1,
+            2
+          ],
+          "seed": 1449525423139541934
+        },
+        {
+          "address": [
+            1,
+            3
+          ],
+          "seed": 4991055577007159702
+        },
+        {
+          "address": [
+            2,
+            0
+          ],
+          "seed": 5678825725454419745
+        },
+        {
+          "address": [
+            2,
+            1
+          ],
+          "seed": 479531180810009746
+        },
+        {
+          "address": [
+            2,
+            2
+          ],
+          "seed": 1313218813010841263
+        },
+        {
+          "address": [
+            2,
+            3
+          ],
+          "seed": 5191503156569621930
+        },
+        {
+          "address": [
+            3,
+            0
+          ],
+          "seed": 7447704600388340982
+        },
+        {
+          "address": [
+            3,
+            1
+          ],
+          "seed": 5785245285506885907
+        },
+        {
+          "address": [
+            3,
+            2
+          ],
+          "seed": 4483189369134493682
+        },
+        {
+          "address": [
+            3,
+            3
+          ],
+          "seed": 991030876946309525
+        },
+        {
+          "address": [
+            4,
+            0
+          ],
+          "seed": 4837462682151794549
+        },
+        {
+          "address": [
+            4,
+            1
+          ],
+          "seed": 4620689260383485559
+        },
+        {
+          "address": [
+            4,
+            2
+          ],
+          "seed": 3146008331042421637
+        },
+        {
+          "address": [
+            4,
+            3
+          ],
+          "seed": 91132875567035088
+        },
+        {
+          "address": [
+            5,
+            0
+          ],
+          "seed": 5200579644402543784
+        },
+        {
+          "address": [
+            5,
+            1
+          ],
+          "seed": 1806590920503976327
+        },
+        {
+          "address": [
+            5,
+            2
+          ],
+          "seed": 443104889060422124
+        },
+        {
+          "address": [
+            5,
+            3
+          ],
+          "seed": 7591560697018179601
+        },
+        {
+          "address": [
+            6,
+            0
+          ],
+          "seed": 7581957323719749075
+        },
+        {
+          "address": [
+            6,
+            1
+          ],
+          "seed": 3186112784781394316
+        },
+        {
+          "address": [
+            6,
+            2
+          ],
+          "seed": 185312511921087366
+        },
+        {
+          "address": [
+            6,
+            3
+          ],
+          "seed": 4607288615761227686
+        },
+        {
+          "address": [
+            7,
+            0
+          ],
+          "seed": 4186519396525928812
+        },
+        {
+          "address": [
+            7,
+            1
+          ],
+          "seed": 2295018475353479838
+        },
+        {
+          "address": [
+            7,
+            2
+          ],
+          "seed": 7417634155401754734
+        },
+        {
+          "address": [
+            7,
+            3
+          ],
+          "seed": 2199674769742153076
+        },
+        {
+          "address": [
+            0,
+            0,
+            0
+          ],
+          "seed": 8670675000413250236
+        },
+        {
+          "address": [
+            0,
+            0,
+            1
+          ],
+          "seed": 7132413650784204835
+        },
+        {
+          "address": [
+            0,
+            0,
+            2
+          ],
+          "seed": 8889128189113440302
+        },
+        {
+          "address": [
+            0,
+            0,
+            3
+          ],
+          "seed": 5462327291698232586
+        },
+        {
+          "address": [
+            0,
+            1,
+            0
+          ],
+          "seed": 7265084234676992785
+        },
+        {
+          "address": [
+            0,
+            1,
+            1
+          ],
+          "seed": 5889780547569659024
+        },
+        {
+          "address": [
+            0,
+            1,
+            2
+          ],
+          "seed": 7791017726625238542
+        },
+        {
+          "address": [
+            0,
+            1,
+            3
+          ],
+          "seed": 4040274904640068213
+        },
+        {
+          "address": [
+            0,
+            2,
+            0
+          ],
+          "seed": 3642302568725135022
+        },
+        {
+          "address": [
+            0,
+            2,
+            1
+          ],
+          "seed": 469884134022047792
+        },
+        {
+          "address": [
+            0,
+            2,
+            2
+          ],
+          "seed": 8064943136302629443
+        },
+        {
+          "address": [
+            0,
+            2,
+            3
+          ],
+          "seed": 3606678248281258745
+        },
+        {
+          "address": [
+            0,
+            3,
+            0
+          ],
+          "seed": 1669539060760448662
+        },
+        {
+          "address": [
+            0,
+            3,
+            1
+          ],
+          "seed": 2380399091914761863
+        },
+        {
+          "address": [
+            0,
+            3,
+            2
+          ],
+          "seed": 4667796479878924952
+        },
+        {
+          "address": [
+            0,
+            3,
+            3
+          ],
+          "seed": 5430088394005519773
+        },
+        {
+          "address": [
+            1,
+            0,
+            0
+          ],
+          "seed": 3181839604812552734
+        },
+        {
+          "address": [
+            1,
+            0,
+            1
+          ],
+          "seed": 5088296805172731147
+        },
+        {
+          "address": [
+            1,
+            0,
+            2
+          ],
+          "seed": 3626311185783112621
+        },
+        {
+          "address": [
+            1,
+            0,
+            3
+          ],
+          "seed": 1742894259736675379
+        },
+        {
+          "address": [
+            1,
+            1,
+            0
+          ],
+          "seed": 1970822087765951
+        },
+        {
+          "address": [
+            1,
+            1,
+            1
+          ],
+          "seed": 629084806523384348
+        },
+        {
+          "address": [
+            1,
+            1,
+            2
+          ],
+          "seed": 8823410499659379902
+        },
+        {
+          "address": [
+            1,
+            1,
+            3
+          ],
+          "seed": 6743132194115707039
+        },
+        {
+          "address": [
+            1,
+            2,
+            0
+          ],
+          "seed": 1959931959894695167
+        },
+        {
+          "address": [
+            1,
+            2,
+            1
+          ],
+          "seed": 8190435586782031838
+        },
+        {
+          "address": [
+            1,
+            2,
+            2
+          ],
+          "seed": 114893332692884527
+        },
+        {
+          "address": [
+            1,
+            2,
+            3
+          ],
+          "seed": 7855889823089451820
+        },
+        {
+          "address": [
+            1,
+            3,
+            0
+          ],
+          "seed": 4885766504206723098
+        },
+        {
+          "address": [
+            1,
+            3,
+            1
+          ],
+          "seed": 8645173544225548164
+        },
+        {
+          "address": [
+            1,
+            3,
+            2
+          ],
+          "seed": 6649142652956491873
+        },
+        {
+          "address": [
+            1,
+            3,
+            3
+          ],
+          "seed": 7699564478447121706
+        },
+        {
+          "address": [
+            2,
+            0,
+            0
+          ],
+          "seed": 9218835847313281159
+        },
+        {
+          "address": [
+            2,
+            0,
+            1
+          ],
+          "seed": 7025335966913707400
+        },
+        {
+          "address": [
+            2,
+            0,
+            2
+          ],
+          "seed": 6073197300026471208
+        },
+        {
+          "address": [
+            2,
+            0,
+            3
+          ],
+          "seed": 7508226649246014365
+        },
+        {
+          "address": [
+            2,
+            1,
+            0
+          ],
+          "seed": 648987422074665311
+        },
+        {
+          "address": [
+            2,
+            1,
+            1
+          ],
+          "seed": 3647118427743850764
+        },
+        {
+          "address": [
+            2,
+            1,
+            2
+          ],
+          "seed": 5585696822264586000
+        },
+        {
+          "address": [
+            2,
+            1,
+            3
+          ],
+          "seed": 5243057853692297101
+        },
+        {
+          "address": [
+            2,
+            2,
+            0
+          ],
+          "seed": 3532872347405695323
+        },
+        {
+          "address": [
+            2,
+            2,
+            1
+          ],
+          "seed": 5462270619344814961
+        },
+        {
+          "address": [
+            2,
+            2,
+            2
+          ],
+          "seed": 3905187853789015060
+        },
+        {
+          "address": [
+            2,
+            2,
+            3
+          ],
+          "seed": 2056281210475866386
+        },
+        {
+          "address": [
+            2,
+            3,
+            0
+          ],
+          "seed": 6233043013507970844
+        },
+        {
+          "address": [
+            2,
+            3,
+            1
+          ],
+          "seed": 7872969562426429846
+        },
+        {
+          "address": [
+            2,
+            3,
+            2
+          ],
+          "seed": 5705840319957715225
+        },
+        {
+          "address": [
+            2,
+            3,
+            3
+          ],
+          "seed": 877185774071076774
+        },
+        {
+          "address": [
+            3,
+            0,
+            0
+          ],
+          "seed": 1388853525215948550
+        },
+        {
+          "address": [
+            3,
+            0,
+            1
+          ],
+          "seed": 8213415943241278601
+        },
+        {
+          "address": [
+            3,
+            0,
+            2
+          ],
+          "seed": 5847655352247381186
+        },
+        {
+          "address": [
+            3,
+            0,
+            3
+          ],
+          "seed": 6501783594648476770
+        },
+        {
+          "address": [
+            3,
+            1,
+            0
+          ],
+          "seed": 855555935290432709
+        },
+        {
+          "address": [
+            3,
+            1,
+            1
+          ],
+          "seed": 4638406647667085069
+        },
+        {
+          "address": [
+            3,
+            1,
+            2
+          ],
+          "seed": 8612721463966824465
+        },
+        {
+          "address": [
+            3,
+            1,
+            3
+          ],
+          "seed": 2685174154045200225
+        },
+        {
+          "address": [
+            3,
+            2,
+            0
+          ],
+          "seed": 7881981579613608670
+        },
+        {
+          "address": [
+            3,
+            2,
+            1
+          ],
+          "seed": 4774905758730441932
+        },
+        {
+          "address": [
+            3,
+            2,
+            2
+          ],
+          "seed": 2615110327367915869
+        },
+        {
+          "address": [
+            3,
+            2,
+            3
+          ],
+          "seed": 5518576560746885656
+        },
+        {
+          "address": [
+            3,
+            3,
+            0
+          ],
+          "seed": 194599486026268493
+        },
+        {
+          "address": [
+            3,
+            3,
+            1
+          ],
+          "seed": 3423247608609847651
+        },
+        {
+          "address": [
+            3,
+            3,
+            2
+          ],
+          "seed": 1548746983181091968
+        },
+        {
+          "address": [
+            3,
+            3,
+            3
+          ],
+          "seed": 8212684951803880115
+        },
+        {
+          "address": [
+            4,
+            0,
+            0
+          ],
+          "seed": 3124992959309445638
+        },
+        {
+          "address": [
+            4,
+            0,
+            1
+          ],
+          "seed": 2912968685402993232
+        },
+        {
+          "address": [
+            4,
+            0,
+            2
+          ],
+          "seed": 8442656529156763484
+        },
+        {
+          "address": [
+            4,
+            0,
+            3
+          ],
+          "seed": 2209944806518375200
+        },
+        {
+          "address": [
+            4,
+            1,
+            0
+          ],
+          "seed": 4929376626587556577
+        },
+        {
+          "address": [
+            4,
+            1,
+            1
+          ],
+          "seed": 8722538221681018706
+        },
+        {
+          "address": [
+            4,
+            1,
+            2
+          ],
+          "seed": 1492065023800165713
+        },
+        {
+          "address": [
+            4,
+            1,
+            3
+          ],
+          "seed": 4082904476655342042
+        },
+        {
+          "address": [
+            4,
+            2,
+            0
+          ],
+          "seed": 3598796674554450980
+        },
+        {
+          "address": [
+            4,
+            2,
+            1
+          ],
+          "seed": 970980959413672761
+        },
+        {
+          "address": [
+            4,
+            2,
+            2
+          ],
+          "seed": 2056227215364725403
+        },
+        {
+          "address": [
+            4,
+            2,
+            3
+          ],
+          "seed": 5819298840104720725
+        },
+        {
+          "address": [
+            4,
+            3,
+            0
+          ],
+          "seed": 1825017686386150305
+        },
+        {
+          "address": [
+            4,
+            3,
+            1
+          ],
+          "seed": 6711882949688115020
+        },
+        {
+          "address": [
+            4,
+            3,
+            2
+          ],
+          "seed": 592487170613754408
+        },
+        {
+          "address": [
+            4,
+            3,
+            3
+          ],
+          "seed": 7092794864426209774
+        },
+        {
+          "address": [
+            5,
+            0,
+            0
+          ],
+          "seed": 6545565187073139639
+        },
+        {
+          "address": [
+            5,
+            0,
+            1
+          ],
+          "seed": 1805144376207436589
+        },
+        {
+          "address": [
+            5,
+            0,
+            2
+          ],
+          "seed": 4842406557439580761
+        },
+        {
+          "address": [
+            5,
+            0,
+            3
+          ],
+          "seed": 956885959197306003
+        },
+        {
+          "address": [
+            5,
+            1,
+            0
+          ],
+          "seed": 5197994627714078275
+        },
+        {
+          "address": [
+            5,
+            1,
+            1
+          ],
+          "seed": 6939674503262079770
+        },
+        {
+          "address": [
+            5,
+            1,
+            2
+          ],
+          "seed": 6258385845499495451
+        },
+        {
+          "address": [
+            5,
+            1,
+            3
+          ],
+          "seed": 2602715399228096255
+        },
+        {
+          "address": [
+            5,
+            2,
+            0
+          ],
+          "seed": 4593554241447161760
+        },
+        {
+          "address": [
+            5,
+            2,
+            1
+          ],
+          "seed": 9028376557546799631
+        },
+        {
+          "address": [
+            5,
+            2,
+            2
+          ],
+          "seed": 9010772913327599830
+        },
+        {
+          "address": [
+            5,
+            2,
+            3
+          ],
+          "seed": 5354085742901812815
+        },
+        {
+          "address": [
+            5,
+            3,
+            0
+          ],
+          "seed": 3547644087808981862
+        },
+        {
+          "address": [
+            5,
+            3,
+            1
+          ],
+          "seed": 7330738351625716333
+        },
+        {
+          "address": [
+            5,
+            3,
+            2
+          ],
+          "seed": 468720876390406884
+        },
+        {
+          "address": [
+            5,
+            3,
+            3
+          ],
+          "seed": 377246932098347395
+        },
+        {
+          "address": [
+            6,
+            0,
+            0
+          ],
+          "seed": 9106150726741331529
+        },
+        {
+          "address": [
+            6,
+            0,
+            1
+          ],
+          "seed": 2428816911278269306
+        },
+        {
+          "address": [
+            6,
+            0,
+            2
+          ],
+          "seed": 390148124644638293
+        },
+        {
+          "address": [
+            6,
+            0,
+            3
+          ],
+          "seed": 2678611129107589525
+        },
+        {
+          "address": [
+            6,
+            1,
+            0
+          ],
+          "seed": 5783117460943994131
+        },
+        {
+          "address": [
+            6,
+            1,
+            1
+          ],
+          "seed": 2369612218670985515
+        },
+        {
+          "address": [
+            6,
+            1,
+            2
+          ],
+          "seed": 1704983769901645883
+        },
+        {
+          "address": [
+            6,
+            1,
+            3
+          ],
+          "seed": 7441022176899321548
+        },
+        {
+          "address": [
+            6,
+            2,
+            0
+          ],
+          "seed": 5220254076553699046
+        },
+        {
+          "address": [
+            6,
+            2,
+            1
+          ],
+          "seed": 4047496406314039154
+        },
+        {
+          "address": [
+            6,
+            2,
+            2
+          ],
+          "seed": 5640747921468197607
+        },
+        {
+          "address": [
+            6,
+            2,
+            3
+          ],
+          "seed": 8307228565924249934
+        },
+        {
+          "address": [
+            6,
+            3,
+            0
+          ],
+          "seed": 1055187202773735215
+        },
+        {
+          "address": [
+            6,
+            3,
+            1
+          ],
+          "seed": 6787984242450515739
+        },
+        {
+          "address": [
+            6,
+            3,
+            2
+          ],
+          "seed": 718047487671337859
+        },
+        {
+          "address": [
+            6,
+            3,
+            3
+          ],
+          "seed": 7431882575401936378
+        },
+        {
+          "address": [
+            7,
+            0,
+            0
+          ],
+          "seed": 8573384641192177231
+        },
+        {
+          "address": [
+            7,
+            0,
+            1
+          ],
+          "seed": 8003457722195256259
+        },
+        {
+          "address": [
+            7,
+            0,
+            2
+          ],
+          "seed": 1654879222921915762
+        },
+        {
+          "address": [
+            7,
+            0,
+            3
+          ],
+          "seed": 6317649588147183455
+        },
+        {
+          "address": [
+            7,
+            1,
+            0
+          ],
+          "seed": 8923642192850943740
+        },
+        {
+          "address": [
+            7,
+            1,
+            1
+          ],
+          "seed": 5995079899719207120
+        },
+        {
+          "address": [
+            7,
+            1,
+            2
+          ],
+          "seed": 1715213662536584524
+        },
+        {
+          "address": [
+            7,
+            1,
+            3
+          ],
+          "seed": 2528721329236555719
+        },
+        {
+          "address": [
+            7,
+            2,
+            0
+          ],
+          "seed": 5069807606743705753
+        },
+        {
+          "address": [
+            7,
+            2,
+            1
+          ],
+          "seed": 7869599261827990585
+        },
+        {
+          "address": [
+            7,
+            2,
+            2
+          ],
+          "seed": 2953495933433118939
+        },
+        {
+          "address": [
+            7,
+            2,
+            3
+          ],
+          "seed": 6391631607225719304
+        },
+        {
+          "address": [
+            7,
+            3,
+            0
+          ],
+          "seed": 3256592728698700412
+        },
+        {
+          "address": [
+            7,
+            3,
+            1
+          ],
+          "seed": 4916244489420155577
+        },
+        {
+          "address": [
+            7,
+            3,
+            2
+          ],
+          "seed": 3916694487716606316
+        },
+        {
+          "address": [
+            7,
+            3,
+            3
+          ],
+          "seed": 4558940262178700051
+        }
+      ],
+      "emission": [
+        {
+          "address": [
+            0,
+            0,
+            0
+          ],
+          "seed": 4189643582095842143
+        },
+        {
+          "address": [
+            0,
+            0,
+            1
+          ],
+          "seed": 4778635394643447200
+        },
+        {
+          "address": [
+            0,
+            0,
+            2
+          ],
+          "seed": 5085400765336988597
+        },
+        {
+          "address": [
+            0,
+            0,
+            3
+          ],
+          "seed": 7636034327990674305
+        },
+        {
+          "address": [
+            0,
+            1,
+            0
+          ],
+          "seed": 695282345800123319
+        },
+        {
+          "address": [
+            0,
+            1,
+            1
+          ],
+          "seed": 4930245252111648654
+        },
+        {
+          "address": [
+            0,
+            1,
+            2
+          ],
+          "seed": 5431110316205456366
+        },
+        {
+          "address": [
+            0,
+            1,
+            3
+          ],
+          "seed": 4964886536813855725
+        },
+        {
+          "address": [
+            0,
+            2,
+            0
+          ],
+          "seed": 7680552828797705712
+        },
+        {
+          "address": [
+            0,
+            2,
+            1
+          ],
+          "seed": 5922034705164193140
+        },
+        {
+          "address": [
+            0,
+            2,
+            2
+          ],
+          "seed": 8304508798483830476
+        },
+        {
+          "address": [
+            0,
+            2,
+            3
+          ],
+          "seed": 2813180475847863144
+        },
+        {
+          "address": [
+            0,
+            3,
+            0
+          ],
+          "seed": 935695430585089729
+        },
+        {
+          "address": [
+            0,
+            3,
+            1
+          ],
+          "seed": 830897986525021134
+        },
+        {
+          "address": [
+            0,
+            3,
+            2
+          ],
+          "seed": 2334158451229260533
+        },
+        {
+          "address": [
+            0,
+            3,
+            3
+          ],
+          "seed": 5213871152984515408
+        },
+        {
+          "address": [
+            1,
+            0,
+            0
+          ],
+          "seed": 7459167754682130327
+        },
+        {
+          "address": [
+            1,
+            0,
+            1
+          ],
+          "seed": 4241391720553606247
+        },
+        {
+          "address": [
+            1,
+            0,
+            2
+          ],
+          "seed": 6523240821834852153
+        },
+        {
+          "address": [
+            1,
+            0,
+            3
+          ],
+          "seed": 5303114032519363945
+        },
+        {
+          "address": [
+            1,
+            1,
+            0
+          ],
+          "seed": 8901901280288296779
+        },
+        {
+          "address": [
+            1,
+            1,
+            1
+          ],
+          "seed": 6520316560706090367
+        },
+        {
+          "address": [
+            1,
+            1,
+            2
+          ],
+          "seed": 3442033245787999536
+        },
+        {
+          "address": [
+            1,
+            1,
+            3
+          ],
+          "seed": 6870808718576580770
+        },
+        {
+          "address": [
+            1,
+            2,
+            0
+          ],
+          "seed": 3051370210075379425
+        },
+        {
+          "address": [
+            1,
+            2,
+            1
+          ],
+          "seed": 9137696768152792438
+        },
+        {
+          "address": [
+            1,
+            2,
+            2
+          ],
+          "seed": 7836620886076582624
+        },
+        {
+          "address": [
+            1,
+            2,
+            3
+          ],
+          "seed": 363500457258199852
+        },
+        {
+          "address": [
+            1,
+            3,
+            0
+          ],
+          "seed": 8368909545337029373
+        },
+        {
+          "address": [
+            1,
+            3,
+            1
+          ],
+          "seed": 2219812172892467450
+        },
+        {
+          "address": [
+            1,
+            3,
+            2
+          ],
+          "seed": 6296602789158573864
+        },
+        {
+          "address": [
+            1,
+            3,
+            3
+          ],
+          "seed": 1249514436192057583
+        },
+        {
+          "address": [
+            2,
+            0,
+            0
+          ],
+          "seed": 22115635925474591
+        },
+        {
+          "address": [
+            2,
+            0,
+            1
+          ],
+          "seed": 8871963386643207077
+        },
+        {
+          "address": [
+            2,
+            0,
+            2
+          ],
+          "seed": 6630108489387252244
+        },
+        {
+          "address": [
+            2,
+            0,
+            3
+          ],
+          "seed": 596512929248952035
+        },
+        {
+          "address": [
+            2,
+            1,
+            0
+          ],
+          "seed": 266683693437248573
+        },
+        {
+          "address": [
+            2,
+            1,
+            1
+          ],
+          "seed": 8032611324343199279
+        },
+        {
+          "address": [
+            2,
+            1,
+            2
+          ],
+          "seed": 4854008381991965408
+        },
+        {
+          "address": [
+            2,
+            1,
+            3
+          ],
+          "seed": 7949586768557678987
+        },
+        {
+          "address": [
+            2,
+            2,
+            0
+          ],
+          "seed": 5793289588824181775
+        },
+        {
+          "address": [
+            2,
+            2,
+            1
+          ],
+          "seed": 8870866375988554782
+        },
+        {
+          "address": [
+            2,
+            2,
+            2
+          ],
+          "seed": 5928544818780065963
+        },
+        {
+          "address": [
+            2,
+            2,
+            3
+          ],
+          "seed": 4355464582235070285
+        },
+        {
+          "address": [
+            2,
+            3,
+            0
+          ],
+          "seed": 1612206231918929197
+        },
+        {
+          "address": [
+            2,
+            3,
+            1
+          ],
+          "seed": 6489701018028772504
+        },
+        {
+          "address": [
+            2,
+            3,
+            2
+          ],
+          "seed": 5969480643874521198
+        },
+        {
+          "address": [
+            2,
+            3,
+            3
+          ],
+          "seed": 2752541839661135054
+        },
+        {
+          "address": [
+            3,
+            0,
+            0
+          ],
+          "seed": 4516403438761400669
+        },
+        {
+          "address": [
+            3,
+            0,
+            1
+          ],
+          "seed": 5673219761443680107
+        },
+        {
+          "address": [
+            3,
+            0,
+            2
+          ],
+          "seed": 3779467006802097610
+        },
+        {
+          "address": [
+            3,
+            0,
+            3
+          ],
+          "seed": 4176483374891059131
+        },
+        {
+          "address": [
+            3,
+            1,
+            0
+          ],
+          "seed": 215843841047517366
+        },
+        {
+          "address": [
+            3,
+            1,
+            1
+          ],
+          "seed": 4170284653928920136
+        },
+        {
+          "address": [
+            3,
+            1,
+            2
+          ],
+          "seed": 6989234448370896264
+        },
+        {
+          "address": [
+            3,
+            1,
+            3
+          ],
+          "seed": 3356721618638006169
+        },
+        {
+          "address": [
+            3,
+            2,
+            0
+          ],
+          "seed": 7616157395677740399
+        },
+        {
+          "address": [
+            3,
+            2,
+            1
+          ],
+          "seed": 4369487452876247371
+        },
+        {
+          "address": [
+            3,
+            2,
+            2
+          ],
+          "seed": 2204134518388267843
+        },
+        {
+          "address": [
+            3,
+            2,
+            3
+          ],
+          "seed": 1118790382619511048
+        },
+        {
+          "address": [
+            3,
+            3,
+            0
+          ],
+          "seed": 7425064689416646164
+        },
+        {
+          "address": [
+            3,
+            3,
+            1
+          ],
+          "seed": 39430458289693211
+        },
+        {
+          "address": [
+            3,
+            3,
+            2
+          ],
+          "seed": 2906647254266085423
+        },
+        {
+          "address": [
+            3,
+            3,
+            3
+          ],
+          "seed": 3138907721495609516
+        },
+        {
+          "address": [
+            4,
+            0,
+            0
+          ],
+          "seed": 8410992186808402156
+        },
+        {
+          "address": [
+            4,
+            0,
+            1
+          ],
+          "seed": 6634340606889276764
+        },
+        {
+          "address": [
+            4,
+            0,
+            2
+          ],
+          "seed": 7996732727208111170
+        },
+        {
+          "address": [
+            4,
+            0,
+            3
+          ],
+          "seed": 339291110763911489
+        },
+        {
+          "address": [
+            4,
+            1,
+            0
+          ],
+          "seed": 8971802146004042491
+        },
+        {
+          "address": [
+            4,
+            1,
+            1
+          ],
+          "seed": 871051527750387104
+        },
+        {
+          "address": [
+            4,
+            1,
+            2
+          ],
+          "seed": 1495532774380038508
+        },
+        {
+          "address": [
+            4,
+            1,
+            3
+          ],
+          "seed": 6766770020944130113
+        },
+        {
+          "address": [
+            4,
+            2,
+            0
+          ],
+          "seed": 1455914845802637529
+        },
+        {
+          "address": [
+            4,
+            2,
+            1
+          ],
+          "seed": 4203120195072302376
+        },
+        {
+          "address": [
+            4,
+            2,
+            2
+          ],
+          "seed": 6770780130523477304
+        },
+        {
+          "address": [
+            4,
+            2,
+            3
+          ],
+          "seed": 4952428738394532170
+        },
+        {
+          "address": [
+            4,
+            3,
+            0
+          ],
+          "seed": 5139944956828991769
+        },
+        {
+          "address": [
+            4,
+            3,
+            1
+          ],
+          "seed": 5590065420390652888
+        },
+        {
+          "address": [
+            4,
+            3,
+            2
+          ],
+          "seed": 7195252836429281431
+        },
+        {
+          "address": [
+            4,
+            3,
+            3
+          ],
+          "seed": 8382848216505759237
+        },
+        {
+          "address": [
+            5,
+            0,
+            0
+          ],
+          "seed": 823714379685477313
+        },
+        {
+          "address": [
+            5,
+            0,
+            1
+          ],
+          "seed": 7820250394111582852
+        },
+        {
+          "address": [
+            5,
+            0,
+            2
+          ],
+          "seed": 5621092859616302469
+        },
+        {
+          "address": [
+            5,
+            0,
+            3
+          ],
+          "seed": 6243297644508778861
+        },
+        {
+          "address": [
+            5,
+            1,
+            0
+          ],
+          "seed": 5277341893461150101
+        },
+        {
+          "address": [
+            5,
+            1,
+            1
+          ],
+          "seed": 8523126518334217184
+        },
+        {
+          "address": [
+            5,
+            1,
+            2
+          ],
+          "seed": 2986077070906451689
+        },
+        {
+          "address": [
+            5,
+            1,
+            3
+          ],
+          "seed": 1392802724805872350
+        },
+        {
+          "address": [
+            5,
+            2,
+            0
+          ],
+          "seed": 574321486329365142
+        },
+        {
+          "address": [
+            5,
+            2,
+            1
+          ],
+          "seed": 7982116528419280115
+        },
+        {
+          "address": [
+            5,
+            2,
+            2
+          ],
+          "seed": 64048739366424588
+        },
+        {
+          "address": [
+            5,
+            2,
+            3
+          ],
+          "seed": 210061639175991595
+        },
+        {
+          "address": [
+            5,
+            3,
+            0
+          ],
+          "seed": 8842999961281504521
+        },
+        {
+          "address": [
+            5,
+            3,
+            1
+          ],
+          "seed": 4856691838274398920
+        },
+        {
+          "address": [
+            5,
+            3,
+            2
+          ],
+          "seed": 5653071113965931203
+        },
+        {
+          "address": [
+            5,
+            3,
+            3
+          ],
+          "seed": 63217095912810305
+        },
+        {
+          "address": [
+            6,
+            0,
+            0
+          ],
+          "seed": 1637935619117590853
+        },
+        {
+          "address": [
+            6,
+            0,
+            1
+          ],
+          "seed": 2847750050438172978
+        },
+        {
+          "address": [
+            6,
+            0,
+            2
+          ],
+          "seed": 4604728848109279462
+        },
+        {
+          "address": [
+            6,
+            0,
+            3
+          ],
+          "seed": 7973529278758150816
+        },
+        {
+          "address": [
+            6,
+            1,
+            0
+          ],
+          "seed": 1323829990481223260
+        },
+        {
+          "address": [
+            6,
+            1,
+            1
+          ],
+          "seed": 4791064965936073438
+        },
+        {
+          "address": [
+            6,
+            1,
+            2
+          ],
+          "seed": 8225603241958267987
+        },
+        {
+          "address": [
+            6,
+            1,
+            3
+          ],
+          "seed": 2233944343820372122
+        },
+        {
+          "address": [
+            6,
+            2,
+            0
+          ],
+          "seed": 3608405792557744052
+        },
+        {
+          "address": [
+            6,
+            2,
+            1
+          ],
+          "seed": 7719225477262349616
+        },
+        {
+          "address": [
+            6,
+            2,
+            2
+          ],
+          "seed": 3927150151572514615
+        },
+        {
+          "address": [
+            6,
+            2,
+            3
+          ],
+          "seed": 851156953720334326
+        },
+        {
+          "address": [
+            6,
+            3,
+            0
+          ],
+          "seed": 831258682122043339
+        },
+        {
+          "address": [
+            6,
+            3,
+            1
+          ],
+          "seed": 2912842285949863664
+        },
+        {
+          "address": [
+            6,
+            3,
+            2
+          ],
+          "seed": 5241160261651752195
+        },
+        {
+          "address": [
+            6,
+            3,
+            3
+          ],
+          "seed": 2512530590789716044
+        },
+        {
+          "address": [
+            7,
+            0,
+            0
+          ],
+          "seed": 2908259296956715630
+        },
+        {
+          "address": [
+            7,
+            0,
+            1
+          ],
+          "seed": 8144327751445271936
+        },
+        {
+          "address": [
+            7,
+            0,
+            2
+          ],
+          "seed": 5021382465566237215
+        },
+        {
+          "address": [
+            7,
+            0,
+            3
+          ],
+          "seed": 4033681914206453782
+        },
+        {
+          "address": [
+            7,
+            1,
+            0
+          ],
+          "seed": 7333885081202694733
+        },
+        {
+          "address": [
+            7,
+            1,
+            1
+          ],
+          "seed": 7169966440384582141
+        },
+        {
+          "address": [
+            7,
+            1,
+            2
+          ],
+          "seed": 6382307628301711181
+        },
+        {
+          "address": [
+            7,
+            1,
+            3
+          ],
+          "seed": 7993681514221823765
+        },
+        {
+          "address": [
+            7,
+            2,
+            0
+          ],
+          "seed": 5656310925173644969
+        },
+        {
+          "address": [
+            7,
+            2,
+            1
+          ],
+          "seed": 1687920089957332207
+        },
+        {
+          "address": [
+            7,
+            2,
+            2
+          ],
+          "seed": 6617507598394826770
+        },
+        {
+          "address": [
+            7,
+            2,
+            3
+          ],
+          "seed": 5509793990462572218
+        },
+        {
+          "address": [
+            7,
+            3,
+            0
+          ],
+          "seed": 5213734615525987780
+        },
+        {
+          "address": [
+            7,
+            3,
+            1
+          ],
+          "seed": 3254941784737506482
+        },
+        {
+          "address": [
+            7,
+            3,
+            2
+          ],
+          "seed": 3889544646054907784
+        },
+        {
+          "address": [
+            7,
+            3,
+            3
+          ],
+          "seed": 6710899930500959606
+        }
+      ],
+      "input_seed": 7812454508135786395,
+      "mask": 15,
+      "namespace": "hepta.real-neural-harmonic-prefix.qualification.v1",
+      "replicate": 0,
+      "role": "LIVE_PARITY",
+      "target_seeds": []
+    },
+    "sha256": "be0f1b79dd40a4ec5e3cfe4b4017acb1aa3ffec6b3e56ced38d6d5d94c06f12d",
+    "time_unix": 1796824582.025616
+  },
+  "new_autograd": 0,
+  "new_neural_forward": 0,
+  "new_random_draws": 0,
+  "numerical_differences": {
+    "actual_centered_cv_text_error": 0.0,
+    "actual_centered_raw_coefficient_identity_error": 3.086723585066231e-16,
+    "recorded_direct_text_error": 1.1102230246251565e-16,
+    "scaled_array_difference": 5.684341886080802e-14,
+    "scaled_scalar_difference": 1.1049732674155095e-14
+  },
+  "original_training_updates": 0,
+  "previous_0NN_environment_failure_history_preserved": true,
+  "receipts_sha256": {
+    "audit-formal-diagnosis/FIXED_TREE_ACTUAL_EB_INDEPENDENT_REVIEW.json": "889be3925afc5a5413b6d52473214d78b37465a431d72b8e1c29d2a8bfa0b57e",
+    "audit-formal-diagnosis/FIXED_TREE_COMPLETED_POPULATION_REVIEW.json": "efd3f022672d129db0441fc3f8e2aad6b6d9e7e574cdcab1969621aee160f564",
+    "runtime_observation_20261209/neural-tree-gradient-rog-recovery-v1/DISPATCH_JOURNAL.jsonl": "872af3b761781e63f99cda5355f887a41122a4b3d0b9b0720539840a0c5257cf",
+    "runtime_observation_20261209/neural-tree-gradient-rog-recovery-v1/EXECUTION.json": "22c88b36b5021bffe49b514e6d351bde8b827ea22e9f8d9441e06b8653e24784",
+    "runtime_observation_20261209/neural-tree-gradient-rog-recovery-v1/INDEPENDENT_NUMPY_REVIEW.json": "11f4695e24932ce552eccdc3b717606ce2de414f4218de57c8878d88e46d5f27"
+  },
+  "scope": "Binds independently reconstructed population, complete retained raw NumPy audit, separate exact outward EB numeric review and original execution/journal. Does not rerun neural derivatives or native media kernels. Earlier pending records remain historical.",
+  "status": "passed_final_complete_fixed_tree_evidence_binding"
+}
