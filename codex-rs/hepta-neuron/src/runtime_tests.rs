@@ -905,6 +905,7 @@ fn witness_preflight_partial_cold_chain_never_reexecutes_an_acknowledged_tick() 
     ));
     assert_eq!(checked(recovered.current_anchor()), Some(partial_anchor));
     drop(recovered);
+    assert_eq!(checked(fs::read(fixture.0.join("witness"))), witness_before);
 
     // Reopening and recovering the real chain still permits its next tick.
     let mut recovered = checked(NeuronRuntime::recover_chain_root(
