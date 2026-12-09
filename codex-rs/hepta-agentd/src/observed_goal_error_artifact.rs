@@ -17,6 +17,8 @@ use codex_hepta_types::Digest32;
 
 use super::artifact_payload::FrozenObservedGoalErrorArtifactV1;
 use super::feature::ObservedGoalErrorFeatureV1;
+use super::model::ObservedGoalErrorModelV1;
+use super::pair::RegisteredObservedGoalErrorPairV1;
 use crate::SemanticPredictionResultV1;
 use crate::SoftwarePredictionObservationV1;
 
@@ -37,10 +39,10 @@ impl FrozenObservedGoalErrorArtifactV1 {
 }
 
 /// Selected immutable research readout. CURRENT, selection and dataset withdrawal
-/// are rechecked before each numerical call. Any failure permanently closes this
-/// reader; explicitly reload after requalification instead of reviving a backup.
+/// are rechecked before every read. A paired read admits both candidates under
+/// the same current view. Any failure closes the reader until an explicit reload.
 ///
-/// It returns only the descriptive feature. It cannot mint FinalUse, source-use,
+/// The returned features are descriptive. They carry no FinalUse, source-use,
 /// calibration, policy, Neuron receipt, witness or Ready authority. In particular,
 /// registry eligibility does not renew permissions for a historical Observation.
 /// Selector trust is the immutable configuration supplied at loading; the host
@@ -111,6 +113,41 @@ impl RegisteredObservedGoalErrorResearchV1 {
         candidate_id: &str,
         now: u64,
     ) -> SemanticPredictionResultV1<ObservedGoalErrorFeatureV1<'a>> {
+        self.read_current(owner, now, |model, _, _| {
+            model.semantic_goal_error_feature_v1(observation, candidate_id)
+        })
+    }
+
+    /// Read both original candidates under the same verified selection and
+    /// CURRENT view. The result is descriptive research data at the supplied
+    /// owner time, with no source renewal, calibration, or dispatch authority.
+    pub fn feature_pair<'a>(
+        &'a mut self,
+        owner: &LearningArtifactOwnerService,
+        observation: &'a SoftwarePredictionObservationV1,
+        now: u64,
+    ) -> SemanticPredictionResultV1<RegisteredObservedGoalErrorPairV1<'a>> {
+        self.read_current(owner, now, |model, head, selection| {
+            RegisteredObservedGoalErrorPairV1::from_observation(
+                model,
+                observation,
+                head,
+                selection,
+                now,
+            )
+        })
+    }
+
+    fn read_current<'a, T>(
+        &'a mut self,
+        owner: &LearningArtifactOwnerService,
+        now: u64,
+        read: impl FnOnce(
+            &'a ObservedGoalErrorModelV1,
+            Digest32,
+            Digest32,
+        ) -> SemanticPredictionResultV1<T>,
+    ) -> SemanticPredictionResultV1<T> {
         let mut cache = self
             .cache
             .take()
@@ -125,11 +162,11 @@ impl RegisteredObservedGoalErrorResearchV1 {
             .withdrawal_registry()
             .admit_manifest(self.manifest.manifest.clone(), now)?;
         let current = owner.current_registry_view(now)?;
-        self.selector.verify(&self.selection, &current, now)?;
+        let selected = self.selector.verify(&self.selection, &current, now)?;
         owner.revalidate_current_registry_view(&current, now)?;
-        let model = &self.artifact.model;
+        let head = current.receipt().head_digest;
         let feature = cache.with_current(current, |_| {
-            model.semantic_goal_error_feature_v1(observation, candidate_id)
+            read(&self.artifact.model, head, selected.selection_digest())
         })??;
         self.cache = Some(cache);
         Ok(feature)
