@@ -6,6 +6,9 @@ from fractions import Fraction as F
 from functools import lru_cache
 from math import exp, isqrt
 
+if not __debug__:
+    raise RuntimeError("Run without Python optimization: exact input assertions are required.")
+
 ONE = F(1)
 S = 1 << 112
 
