@@ -483,10 +483,15 @@ pub(crate) const fn map_final_use_error(error: FinalUseError) -> AdmissionError 
         }
         FinalUseError::Revoked => AdmissionError::Revoked,
         FinalUseError::AlreadyClaimed => AdmissionError::AlreadyUsed,
-        FinalUseError::NotYetValid => AdmissionError::NotYetValid,
-        FinalUseError::Expired => AdmissionError::Expired,
+        FinalUseError::NotYetValid | FinalUseError::ControlNotYetValid => {
+            AdmissionError::NotYetValid
+        }
+        FinalUseError::Expired | FinalUseError::StaleControlEvidence => AdmissionError::Expired,
         FinalUseError::BindingMismatch => AdmissionError::FactorBindingMismatch,
         FinalUseError::InvalidGrant
+        | FinalUseError::ControlRequired
+        | FinalUseError::ControlProfileMismatch
+        | FinalUseError::InvalidControlEvidence
         | FinalUseError::InvalidTrust
         | FinalUseError::AntiRollbackViolation
         | FinalUseError::InvalidSignature
