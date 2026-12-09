@@ -1,0 +1,218 @@
+{
+  "schema": "hepta.formal-runtime.read-only-qa.v1",
+  "request": "hepta-hmm-runtime-trace-043f-20261209-colab-v3",
+  "adapter_job": "a722e30d-21f7-4c20-85bb-312e008ba86b",
+  "router_retained_and_fetched": {
+    "trace-control.json": {
+      "bytes": 901,
+      "sha256": "e597ba8da72895f9f2aebaf056cd443b2d501ad75689915027bc10c9c7d6d7ca"
+    },
+    "trace-events.json": {
+      "bytes": 15118,
+      "sha256": "b2f565f5c8f057a6236839b8cfa1bd1a7e188537b2d8aa2451c0d0cb0a61d8db"
+    }
+  },
+  "published_original_runtime_git_blob": "fdecfc7eac90742c55ae448e8b7d10e3c0daa2c0",
+  "version_matches_external_record": true,
+  "implementation_profile_matches": true,
+  "distinct_source_case_groups": 10,
+  "event_count": 41,
+  "mismatched_sequences": [],
+  "unfinished_groups": [],
+  "observed_sequences": {
+    "normal_value/return_value": [
+      [
+        "PY_START",
+        "NoneType"
+      ],
+      [
+        "PY_RETURN",
+        "int"
+      ]
+    ],
+    "normal_none/return_none": [
+      [
+        "PY_START",
+        "NoneType"
+      ],
+      [
+        "PY_RETURN",
+        "NoneType"
+      ]
+    ],
+    "handled/handled": [
+      [
+        "PY_START",
+        "NoneType"
+      ],
+      [
+        "RAISE",
+        "ValueError"
+      ],
+      [
+        "EXCEPTION_HANDLED",
+        "ValueError"
+      ],
+      [
+        "PY_RETURN",
+        "int"
+      ]
+    ],
+    "parent_handles/parent_handles": [
+      [
+        "PY_START",
+        "NoneType"
+      ],
+      [
+        "RAISE",
+        "ValueError"
+      ],
+      [
+        "EXCEPTION_HANDLED",
+        "ValueError"
+      ],
+      [
+        "PY_RETURN",
+        "NoneType"
+      ]
+    ],
+    "parent_handles/raising_leaf": [
+      [
+        "PY_START",
+        "NoneType"
+      ],
+      [
+        "RAISE",
+        "ValueError"
+      ],
+      [
+        "PY_UNWIND",
+        "ValueError"
+      ]
+    ],
+    "unhandled/raising_leaf": [
+      [
+        "PY_START",
+        "NoneType"
+      ],
+      [
+        "RAISE",
+        "ValueError"
+      ],
+      [
+        "PY_UNWIND",
+        "ValueError"
+      ]
+    ],
+    "reraise/bare_reraise": [
+      [
+        "PY_START",
+        "NoneType"
+      ],
+      [
+        "RAISE",
+        "ValueError"
+      ],
+      [
+        "EXCEPTION_HANDLED",
+        "ValueError"
+      ],
+      [
+        "RERAISE",
+        "ValueError"
+      ],
+      [
+        "EXCEPTION_HANDLED",
+        "ValueError"
+      ],
+      [
+        "RERAISE",
+        "ValueError"
+      ],
+      [
+        "PY_UNWIND",
+        "ValueError"
+      ]
+    ],
+    "reraise/raising_leaf": [
+      [
+        "PY_START",
+        "NoneType"
+      ],
+      [
+        "RAISE",
+        "ValueError"
+      ],
+      [
+        "PY_UNWIND",
+        "ValueError"
+      ]
+    ],
+    "generator_close/yields": [
+      [
+        "PY_START",
+        "NoneType"
+      ],
+      [
+        "PY_YIELD",
+        "int"
+      ],
+      [
+        "PY_THROW",
+        "GeneratorExit"
+      ],
+      [
+        "RAISE",
+        "GeneratorExit"
+      ],
+      [
+        "EXCEPTION_HANDLED",
+        "GeneratorExit"
+      ],
+      [
+        "RERAISE",
+        "GeneratorExit"
+      ],
+      [
+        "PY_UNWIND",
+        "GeneratorExit"
+      ]
+    ],
+    "generator_exhaust/yields": [
+      [
+        "PY_START",
+        "NoneType"
+      ],
+      [
+        "PY_YIELD",
+        "int"
+      ],
+      [
+        "PY_RESUME",
+        "NoneType"
+      ],
+      [
+        "PY_YIELD",
+        "NoneType"
+      ],
+      [
+        "PY_RESUME",
+        "NoneType"
+      ],
+      [
+        "PY_RETURN",
+        "str"
+      ]
+    ]
+  },
+  "independent_profile_and_sequence_accept": true,
+  "frozen_campaign_accepted": true,
+  "recorded_classification": {
+    "verdict": "CLASSIFIED"
+  },
+  "collected_router_state": "COLLECTED",
+  "collection_ok": true,
+  "readonly_model_calls": 0,
+  "readonly_fixture_calls": 0,
+  "limits": "No numerical model or new data. Provider-specific raw bytes and hashes for two small artifacts only."
+}

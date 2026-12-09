@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<string>", line 12, in <module>
+    cmd=[str(just),"fmt","--base",ref]+(["--check"] if mode=="check" else []);t=time.perf_counter();r=subprocess.run(cmd,cwd=fixture,capture_output=True);format_runs.append({"mode":mode,"argv":cmd,"rc":r.returncode,"wall_s":time.perf_counter()-t,"stdout":r.stdout.decode(),"stderr":r.stderr.decode()});assert r.returncode==0
+                                                                                                                                                                                                                                                                                                                     ^^^^^^^^^^^^^^^
+AssertionError
