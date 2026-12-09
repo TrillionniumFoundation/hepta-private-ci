@@ -1,6 +1,7 @@
 //! Existing artifact eligibility composed with the original authorized worker.
 //! No registry, signer, receipt issuer or adoption authority is created here.
 
+use crate::final_use_authorizer::NeuronFinalUseEvidenceV1;
 use std::fmt;
 use std::fs::File;
 use std::sync::Arc;
@@ -202,9 +203,14 @@ impl<O: CellReadoutHostObserverV1> RegisteredCellReconstructionWorkerV1<O> {
         resources: NeuronHostResourceSampleV1,
     ) -> std::result::Result<CellReconstructionExecutionV1, RegisteredCellReconstructionErrorV1>
     {
-        self.execute_with_check(worker, now_unix_ms, plan, signed, resources, |admission| {
-            admission.check(owner)
-        })
+        self.execute_with_check(
+            worker,
+            now_unix_ms,
+            plan,
+            NeuronFinalUseEvidenceV1::IssuerOnly(signed),
+            resources,
+            |admission| admission.check(owner),
+        )
     }
 
     // Crate-internal: each check is read-only. No public callback can mint
@@ -214,7 +220,7 @@ impl<O: CellReadoutHostObserverV1> RegisteredCellReconstructionWorkerV1<O> {
         worker: &mut NeuronMicrobatchWorkerV1,
         now_unix_ms: u64,
         plan: &NeuronMicrobatchPlanV1,
-        signed: &SignedFinalUseGrant,
+        evidence: NeuronFinalUseEvidenceV1<'_>,
         resources: NeuronHostResourceSampleV1,
         mut check: impl FnMut(&mut Admission) -> Result<()>,
     ) -> std::result::Result<CellReconstructionExecutionV1, RegisteredCellReconstructionErrorV1>
@@ -226,11 +232,11 @@ impl<O: CellReadoutHostObserverV1> RegisteredCellReconstructionWorkerV1<O> {
             .ok_or_else(|| Failure::Admission("registered readout reader is closed".into()))?;
         check(&mut admission).map_err(Failure::Admission)?;
         let mut dispatch_failure = None;
-        let executed = self.model.execute_authorized_checked(
+        let executed = self.model.execute_with_evidence_checked(
             worker,
             now_unix_ms,
             plan,
-            signed,
+            evidence,
             resources,
             || match check(&mut admission) {
                 Ok(()) => Ok(()),

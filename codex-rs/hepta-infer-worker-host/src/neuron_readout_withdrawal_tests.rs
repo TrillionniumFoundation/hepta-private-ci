@@ -45,9 +45,123 @@ fn distinct_grant(
     signed
 }
 
-#[test]
-fn withdrawn_terminal_releases_the_same_owner_for_a_new_registered_task() {
+enum Protection {
+    IssuerOnly,
+    #[cfg(target_os = "linux")]
+    Controlled {
+        control: Box<crate::neuron_microbatch::readout::controlled_tests::ControlledPlanFixture>,
+        peers: Box<crate::neuron_microbatch::controlled_delivery_fixture::DirectPeerConfiguration>,
+    },
+}
+
+impl Protection {
+    #[allow(clippy::too_many_arguments)]
+    async fn execute<O: CellReadoutHostObserverV1>(
+        &self,
+        numeric: &Fixture,
+        _parent: &Path,
+        dispatch: RegisteredCellDispatchV1<O>,
+        permit: codex_hepta_neuron::NeuronInferenceDispatchPermitV1,
+        worker: &mut NeuronMicrobatchWorkerV1,
+        plan: &NeuronMicrobatchPlanV1,
+        grant_name: &str,
+        nonce: u8,
+    ) -> NeuronMicrobatchExecutionV1 {
+        let resources = NeuronHostResourceSampleV1::default();
+        match self {
+            Self::IssuerOnly => {
+                let grant = if grant_name == "registered-research-A" {
+                    numeric.signed(plan)
+                } else {
+                    distinct_grant(numeric, plan, grant_name, nonce)
+                };
+                dispatch.execute(permit, worker, numeric.now, plan, &grant, resources)
+            }
+            #[cfg(target_os = "linux")]
+            Self::Controlled { control, peers } => {
+                let approved = control.approve_plan(plan, grant_name, [nonce; 32]);
+                let before = control
+                    .authority()
+                    .capacity()
+                    .expect("original ledger")
+                    .used_nonces;
+                let received =
+                    crate::neuron_microbatch::controlled_delivery_fixture::deliver_for_test(
+                        _parent, peers, plan, &approved,
+                    )
+                    .await
+                    .expect("two actual local processes returned frozen approval");
+                assert_eq!(control.authority().capacity().unwrap().used_nonces, before);
+                dispatch.execute_controlled(
+                    permit,
+                    worker,
+                    control.now(),
+                    plan,
+                    &received,
+                    resources,
+                )
+            }
+        }
+        .expect("original registered worker completed exactly one call")
+    }
+
+    fn retry(
+        &self,
+        numeric: &Fixture,
+        plan: &NeuronMicrobatchPlanV1,
+        worker: &mut NeuronMicrobatchWorkerV1,
+        reference: &mut ReferenceNeuronBatchBackendV1,
+    ) {
+        let resources = NeuronHostResourceSampleV1::default();
+        let result = match self {
+            Self::IssuerOnly => worker.run_authorized(
+                numeric.now,
+                plan,
+                &distinct_grant(numeric, plan, "new-A-grant", /*nonce*/ 91),
+                reference,
+                resources,
+            ),
+            #[cfg(target_os = "linux")]
+            Self::Controlled { control, .. } => worker.run_authorized_controlled(
+                control.now(),
+                plan,
+                &control.approve_plan(plan, "new-A-grant", [91; 32]),
+                reference,
+                resources,
+            ),
+        };
+        assert!(matches!(
+            result,
+            Err(NeuronMicrobatchErrorV1::RequestRetired)
+        ));
+    }
+}
+
+#[tokio::test]
+async fn withdrawn_terminal_releases_the_same_owner_for_a_new_registered_task() {
+    exercise_withdrawal(Protection::IssuerOnly).await;
+}
+
+#[cfg(target_os = "linux")]
+#[tokio::test]
+async fn controlled_private_delivery_retires_a_and_runs_distinct_same_name_b() {
+    let control = crate::neuron_microbatch::readout::controlled_tests::ControlledPlanFixture::new();
+    let peers =
+        crate::neuron_microbatch::controlled_delivery_fixture::DirectPeerConfiguration::load()
+            .expect("expected deployment identities");
+    exercise_withdrawal(Protection::Controlled {
+        control: Box::new(control),
+        peers: Box::new(peers),
+    })
+    .await;
+}
+
+async fn exercise_withdrawal(protection: Protection) {
     let mut a = Case::new(/*lifetime_seconds*/ 300);
+    #[cfg(target_os = "linux")]
+    if let Protection::Controlled { control, .. } = &protection {
+        a.numeric.authority = control.authority();
+    }
     // Independently construct B's explicitly fixed five-dimensional baseline.
     // Matching numerical identity is a requirement of this same-runtime probe.
     let baseline = Fixture::new();
@@ -121,16 +235,20 @@ fn withdrawn_terminal_releases_the_same_owner_for_a_new_registered_task() {
     let mut worker = a.numeric.worker();
     assert!(recorder.record(&run, &mut worker).is_err());
     assert_eq!(worker.metrics.recorded_sequence(), 0);
-    let ack = dispatch
+    assert_eq!(a.numeric.authority.capacity().unwrap().used_nonces, 0);
+    let ack = protection
         .execute(
+            &a.numeric,
+            a._store.path(),
+            dispatch,
             permit,
             &mut worker,
-            a.numeric.now,
             &plan,
-            &a.numeric.signed(&plan),
-            NeuronHostResourceSampleV1::default(),
+            "registered-research-A",
+            /*nonce*/ 81,
         )
-        .expect("A numerical terminal");
+        .await;
+    assert_eq!(a.numeric.authority.capacity().unwrap().used_nonces, 1);
     assert!(recorder.record(&run, &mut worker).is_err());
     assert_eq!(ack.metric_sequence, 2);
     let prepared = agent.finish_inference(&run).expect("A current preview");
@@ -154,6 +272,23 @@ fn withdrawn_terminal_releases_the_same_owner_for_a_new_registered_task() {
     );
     assert_eq!(acalls.get(), (1, 1));
     drop(worker);
+    #[cfg(target_os = "linux")]
+    let protection = match protection {
+        Protection::Controlled { control, peers } => {
+            // Release the last worker-side clone before reopening the authority's
+            // own retained claims and external frontier. The independent fixture
+            // handle is only a placeholder and is never used for a claim.
+            a.numeric.authority = baseline.authority.clone();
+            let cold = Box::new((*control).into_cold());
+            a.numeric.authority = cold.authority();
+            assert_eq!(a.numeric.authority.capacity().unwrap().used_nonces, 1);
+            Protection::Controlled {
+                control: cold,
+                peers,
+            }
+        }
+        Protection::IssuerOnly => Protection::IssuerOnly,
+    };
     let mut worker = a.numeric.worker();
     assert_eq!(worker.metrics.recorded_sequence(), 3);
     assert!(
@@ -170,18 +305,9 @@ fn withdrawn_terminal_releases_the_same_owner_for_a_new_registered_task() {
         "A-different-reservation",
     );
     assert_ne!(replay.digest(), plan.digest());
-    let fresh_a = distinct_grant(&a.numeric, &replay, "new-A-grant", /*nonce*/ 91);
     let mut reference = ReferenceNeuronBatchBackendV1::default();
-    assert!(matches!(
-        worker.run_authorized(
-            a.numeric.now,
-            &replay,
-            &fresh_a,
-            &mut reference,
-            NeuronHostResourceSampleV1::default()
-        ),
-        Err(NeuronMicrobatchErrorV1::RequestRetired)
-    ));
+    protection.retry(&a.numeric, &replay, &mut worker, &mut reference);
+    assert_eq!(a.numeric.authority.capacity().unwrap().used_nonces, 1);
     assert_eq!(worker.metrics.recorded_sequence(), 3);
     assert_eq!(reference.batch_invocations, 0);
     let (bobserver, bcalls) = baseline.observer(Observation::Success);
@@ -242,17 +368,19 @@ fn withdrawn_terminal_releases_the_same_owner_for_a_new_registered_task() {
         scope,
         "B-reservation",
     );
-    let signed_b = distinct_grant(&a.numeric, &plan_b, "legal-B-grant", /*nonce*/ 92);
-    let ack_b = dispatch_b
+    let ack_b = protection
         .execute(
+            &a.numeric,
+            a._store.path(),
+            dispatch_b,
             permit_b,
             &mut worker,
-            a.numeric.now,
             &plan_b,
-            &signed_b,
-            NeuronHostResourceSampleV1::default(),
+            "legal-B-grant",
+            /*nonce*/ 92,
         )
-        .expect("B only kernel");
+        .await;
+    assert_eq!(a.numeric.authority.capacity().unwrap().used_nonces, 2);
     let preview_b = agent
         .finish_inference(&run_b)
         .expect("fresh eligible B read");
