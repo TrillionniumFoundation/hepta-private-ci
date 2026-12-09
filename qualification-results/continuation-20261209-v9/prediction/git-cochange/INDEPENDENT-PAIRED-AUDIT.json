@@ -1,0 +1,110 @@
+{
+  "checks_by_code": {
+    "always_check": {
+      "checked_negative": 36,
+      "checked_positive": 39,
+      "cost_at_quarter": "75/4",
+      "extra_cost_vs_perfect": "9",
+      "missed": 0,
+      "skipped_negative": 0
+    },
+    "hcsn.full": {
+      "checked_negative": 30,
+      "checked_positive": 37,
+      "cost_at_quarter": "75/4",
+      "extra_cost_vs_perfect": "9",
+      "missed": 2,
+      "skipped_negative": 6
+    },
+    "hcsn.reset": {
+      "checked_negative": 14,
+      "checked_positive": 24,
+      "cost_at_quarter": "49/2",
+      "extra_cost_vs_perfect": "59/4",
+      "missed": 15,
+      "skipped_negative": 22
+    },
+    "hcsn.reversed": {
+      "checked_negative": 30,
+      "checked_positive": 36,
+      "cost_at_quarter": "39/2",
+      "extra_cost_vs_perfect": "39/4",
+      "missed": 3,
+      "skipped_negative": 6
+    },
+    "never_check": {
+      "checked_negative": 0,
+      "checked_positive": 0,
+      "cost_at_quarter": "39",
+      "extra_cost_vs_perfect": "117/4",
+      "missed": 39,
+      "skipped_negative": 36
+    },
+    "ordinary.crate_prior": {
+      "checked_negative": 28,
+      "checked_positive": 33,
+      "cost_at_quarter": "85/4",
+      "extra_cost_vs_perfect": "23/2",
+      "missed": 6,
+      "skipped_negative": 8
+    },
+    "ordinary.current": {
+      "checked_negative": 8,
+      "checked_positive": 13,
+      "cost_at_quarter": "125/4",
+      "extra_cost_vs_perfect": "43/2",
+      "missed": 26,
+      "skipped_negative": 28
+    },
+    "ordinary.current_and_history": {
+      "checked_negative": 18,
+      "checked_positive": 19,
+      "cost_at_quarter": "117/4",
+      "extra_cost_vs_perfect": "39/2",
+      "missed": 20,
+      "skipped_negative": 18
+    },
+    "ordinary.flat_history": {
+      "checked_negative": 29,
+      "checked_positive": 33,
+      "cost_at_quarter": "43/2",
+      "extra_cost_vs_perfect": "47/4",
+      "missed": 6,
+      "skipped_negative": 7
+    },
+    "ordinary.prior": {
+      "checked_negative": 0,
+      "checked_positive": 0,
+      "cost_at_quarter": "39",
+      "extra_cost_vs_perfect": "117/4",
+      "missed": 39,
+      "skipped_negative": 36
+    }
+  },
+  "diagnostic": {
+    "action_equivalent_to_original": "always_check",
+    "calibration": [
+      31,
+      73
+    ],
+    "calibration_only_prior": "32/75",
+    "calibration_prior_brier": 0.2583111111111111,
+    "calibration_prior_exact_brier": "1453/5625",
+    "confirmation": [
+      39,
+      75
+    ],
+    "new_git_calls_for_this_recalculation": 0,
+    "training": [
+      45,
+      221
+    ]
+  },
+  "fixed_decisions_only": true,
+  "mean_brier_advantage_vs_flat": 0.01712198126655856,
+  "owner_processes": 502,
+  "paid_cost_affine_full_minus_always": "2-8*c",
+  "paid_cost_affine_full_minus_flat": "5*c-4",
+  "paired_sign_p": "11/64",
+  "scientific_commits": 75
+}

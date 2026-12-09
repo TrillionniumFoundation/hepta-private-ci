@@ -85,4 +85,3 @@ def main():
     (out/'TRAINING.json').write_text(json.dumps(info,sort_keys=True,indent=2)+'\n')
     print(json.dumps({k:q for k,q in info.items() if k!='models'},sort_keys=True))
 if __name__=='__main__':main()
-
