@@ -113,7 +113,7 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
     learning_sink: Option<&Arc<CognitiveRetrievalLearningSink>>,
     request_id: Option<u64>,
 ) -> Result<CognitiveContextSnapshot, CognitiveContextError> {
-    let response = core::read_with_retrieval_context_and_learning(
+    let (response, cut) = core::read_with_retrieval_context_and_learning(
         store,
         owner,
         body_generation,
@@ -181,6 +181,9 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
         ));
     }
 
+    // The wrapper awaits live authorities after the core read. Retain and
+    // recheck the original owner cut before registering a publication lease.
+    core::revalidate_owner_cut(store, owner, &cut).await?;
     register_plan_lease(
         owner,
         body_generation,
