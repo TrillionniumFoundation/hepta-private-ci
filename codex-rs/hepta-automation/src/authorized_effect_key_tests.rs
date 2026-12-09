@@ -48,7 +48,7 @@ fn provider_identity_separates_colons_in_run_and_step_ids() {
 fn provider_identity_binds_scope_and_stays_stable_across_attempts_and_payloads() {
     let first = effect("run.1", "step.1");
     let first_provider = provider_effect_intent(&first, b"payload").expect("first provider intent");
-    let mut retry = first.clone();
+    let mut retry = first;
     retry.attempt += 1;
     retry.payload_digest = Sha256Digest::for_bytes(b"changed payload");
     let retry_provider =

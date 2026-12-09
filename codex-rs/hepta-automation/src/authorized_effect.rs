@@ -766,6 +766,16 @@ impl AutomationStore {
         }
 
         let provider_effect_key = driver.provider_effect_key(intent)?;
+        // Historical reads and recovery stay available after lease expiry.
+        // Fresh contact requires a live run before consuming its final-use grant.
+        self.verify_taskflow_effect_dispatch(
+            &intent.run_id,
+            &intent.step_id,
+            intent.attempt,
+            fence,
+            now_ms,
+        )
+        .await?;
         let token = authority
             .claim(signed_grant, expected_binding)
             .map_err(AuthorizedEffectError::FinalUse)?;
@@ -784,6 +794,7 @@ impl AutomationStore {
                 &signed_grant.grant.grant_id,
                 &nonce_digest,
                 command_id,
+                fence,
                 now_ms,
             )
             .await?;
@@ -987,6 +998,16 @@ impl AutomationStore {
             };
         }
 
+        // Historical reads and recovery stay available after lease expiry.
+        // Fresh contact requires a live run before consuming its final-use grant.
+        self.verify_taskflow_effect_dispatch(
+            &intent.run_id,
+            &intent.step_id,
+            intent.attempt,
+            fence,
+            now_ms,
+        )
+        .await?;
         let token = authority
             .claim(signed_grant, expected_binding)
             .map_err(AuthorizedEffectError::FinalUse)?;
@@ -1005,6 +1026,7 @@ impl AutomationStore {
                 &signed_grant.grant.grant_id,
                 &nonce_digest,
                 command_id,
+                fence,
                 now_ms,
             )
             .await?;
@@ -1091,8 +1113,9 @@ impl AutomationStore {
         }
     }
 
-    /// Return bounded provider-contact attempts that have no durable provider
-    /// observation yet. A restart reconciler must hand these immutable
+    /// Return bounded provider-contact attempts whose terminal observation has
+    /// not yet reached both durable TaskFlow projections. A restart reconciler
+    /// must hand these immutable
     /// identities to the registered downstream effect owner; this scan never
     /// redispatches and never interprets absence of a local row as provider
     /// absence.
@@ -1120,9 +1143,37 @@ impl AutomationStore {
         recovery: AuthorizedEffectRecovery,
         observed_at_ms: u64,
     ) -> Result<AuthorizedEffectRecoveryResult, AuthorizedEffectError> {
-        self.effect_dispatch_attempt(run_id, step_id, attempt)
+        let durable = self
+            .effect_dispatch_attempt(run_id, step_id, attempt)
             .await?
             .ok_or(AuthorizedEffectError::RecoveryRequired)?;
+        // Recovery may outlive the run lease, but the immutable step fence
+        // must match before any provider fact is appended. A rejected caller
+        // must not poison the append-only observation with different evidence.
+        let mut transaction = self
+            .taskflow_pool()
+            .begin()
+            .await
+            .map_err(|_| TaskFlowError::Unavailable)?;
+        let step = self
+            .read_taskflow_step_for_projection_tx(&mut transaction, run_id, step_id, attempt)
+            .await?
+            .ok_or_else(|| TaskFlowError::Corrupt("effect TaskFlow step vanished".to_string()))?;
+        if step.fence != *fence {
+            return Err(TaskFlowError::StaleFence.into());
+        }
+        if step.intent_digest != durable.intent_digest
+            || step.payload_digest != durable.payload_digest
+        {
+            return Err(TaskFlowError::Corrupt(
+                "effect attempt differs from immutable step bytes".to_string(),
+            )
+            .into());
+        }
+        transaction
+            .commit()
+            .await
+            .map_err(|_| TaskFlowError::Unavailable)?;
         let (kind, evidence) = match recovery {
             AuthorizedEffectRecovery::ProvenAbsent { proof_digest } => {
                 validate_receipt_digest(&proof_digest)?;
@@ -1155,6 +1206,42 @@ impl AutomationStore {
             return Err(AuthorizedEffectError::RecoveryRequired);
         };
 
+        if let Some(step) = self.completed_effect_projection(durable, fence).await? {
+            return Ok(
+                if observation.kind == EffectDispatchObservationKind::ProvenAbsent {
+                    AuthorizedEffectRecoveryResult::ProvenAbsent
+                } else {
+                    AuthorizedEffectRecoveryResult::Observed(step)
+                },
+            );
+        }
+        let mut transaction = self
+            .taskflow_pool()
+            .begin()
+            .await
+            .map_err(|_| TaskFlowError::Unavailable)?;
+        let other_pending = self
+            .has_pending_effect_projection_tx(
+                &mut transaction,
+                &durable.run_id,
+                Some((durable.step_id.as_str(), durable.attempt)),
+            )
+            .await?;
+        transaction
+            .commit()
+            .await
+            .map_err(|_| TaskFlowError::Unavailable)?;
+        if other_pending {
+            // Older stores could admit several effects even though a single
+            // outcome settles the run. Preserve every fact and the shared
+            // recovery fence; do not invent an aggregate terminal outcome.
+            self.quarantine_effect_run(durable, fence, observation)
+                .await?;
+            return Err(TaskFlowError::Conflict(
+                "multiple unfinished effects require explicit run reconciliation".to_string(),
+            )
+            .into());
+        }
         if observation.kind == EffectDispatchObservationKind::ProvenAbsent {
             self.requeue_effect_after_proven_absence(durable, fence, observation)
                 .await?;
@@ -1420,12 +1507,22 @@ impl AutomationStore {
             effect_command_id("requeue-absent", durable),
             fence.clone(),
             run.revision,
-            TaskFlowTransition::RequeueProvenAbsent {
-                proof_digest: observation.evidence_digest.clone(),
+            if run.cancel_requested {
+                TaskFlowTransition::CancelProvenAbsent {
+                    proof_digest: observation.evidence_digest.clone(),
+                }
+            } else {
+                TaskFlowTransition::RequeueProvenAbsent {
+                    proof_digest: observation.evidence_digest.clone(),
+                }
             },
             observation.observed_at_ms,
         )?;
-        self.apply_taskflow_requeue_proven_absent(&command).await?;
+        if run.cancel_requested {
+            self.apply_taskflow_cancel_proven_absent(&command).await?;
+        } else {
+            self.apply_taskflow_requeue_proven_absent(&command).await?;
+        }
         Ok(())
     }
 }
@@ -1498,7 +1595,7 @@ fn final_use_binding_digest(
     Ok(Sha256Digest::for_bytes(&bytes))
 }
 
-fn effect_command_id(phase: &str, durable: &EffectDispatchAttempt) -> String {
+pub(crate) fn effect_command_id(phase: &str, durable: &EffectDispatchAttempt) -> String {
     let mut bytes = b"hepta.automation.effect.command.v1\0".to_vec();
     bytes.extend_from_slice(phase.as_bytes());
     bytes.push(0);
