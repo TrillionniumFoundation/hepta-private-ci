@@ -1,0 +1,261 @@
+{
+  "actual_candidate": "05e30bb9867536d30ffc30655d0938c9f342d53c531c53f8bc394f791aa0f15e",
+  "actual_external": {
+    "frozen": {
+      "correct": 3,
+      "paired_switches": 0,
+      "regret_sixteenths": 11
+    },
+    "learned": {
+      "correct": 6,
+      "paired_switches": 3,
+      "regret_sixteenths": 0
+    },
+    "ordinary": {
+      "correct": 6,
+      "paired_switches": 3,
+      "regret_sixteenths": 0
+    }
+  },
+  "actual_external_effects": 18,
+  "actual_fixed_face_intercepts_q24": [
+    8062996,
+    8714220
+  ],
+  "actual_grid_errors": [
+    [
+      1,
+      0,
+      [
+        8332619,
+        8444596
+      ]
+    ],
+    [
+      2,
+      1,
+      [
+        8352768,
+        8424447
+      ]
+    ],
+    [
+      3,
+      2,
+      [
+        8372918,
+        8404297
+      ]
+    ],
+    [
+      29,
+      30,
+      [
+        8397854,
+        8379361
+      ]
+    ],
+    [
+      30,
+      31,
+      [
+        8418004,
+        8359211
+      ]
+    ],
+    [
+      31,
+      32,
+      [
+        8438153,
+        8339062
+      ]
+    ]
+  ],
+  "actual_parent": "90691a540692b674616ce226664ce9f2fabf21e0649e2fa82c0b9fd13e063094",
+  "actual_signed_new_tasks": [
+    {
+      "activation_reproduces": true,
+      "actual_signed_decision": "AgentdIntuitionDecisionReceiptV2 { decision: AuthenticatedIntuitionDecisionV3 { decision: ProductionIntuitionReceiptV1 { decision_id: StableId(BoundedText(\"counterfactual-quote-6\")), original_risk_class: Low, matched_risk_rule: ElevatedAndHighSlowPath, disposition: Selected(StableId(BoundedText(\"action.read\"))), propensities: [CalibratedCandidatePropensityV1 { candidate_id: StableId(BoundedText(\"action.read\")), probability: ProbabilityQ32(4294967296) }, CalibratedCandidatePropensityV1 { candidate_id: StableId(BoundedText(\"action.wait\")), probability: ProbabilityQ32(0) }], abstain_probability: ProbabilityQ32(0), slow_path_probability: ProbabilityQ32(0), profile_digest: Digest32(\"3e759f136bca7ac7aada63877bee70f19b55bcdd8f2cf25817a3a36b078fb6a0\"), legacy_receipt_digest: Digest32(\"2c17bbfc97c972347a1d3dd17a7f05b1f408e47fad4a5d5dee42f5fac0532161\"), receipt_digest: Digest32(\"d44ecfe09c75c1bfc419f058bd0c0f6d9f0fd43e67113df97021d27e850671bf\"), authority: AuthorityPosture { _deny_all: () } }, profile_digest: Digest32(\"3e759f136bca7ac7aada63877bee70f19b55bcdd8f2cf25817a3a36b078fb6a0\"), scoring_commitment_digest: Digest32(\"ef9ad6514d7827fafc864c231fce80adcc7e6a94ca5efc3def23ec62cba0f55e\"), assignment_commitment_digest: Digest32(\"67bc954e8e4e9ada93979a29ca4242be8eb1559f146b8977c058da96f559e67a\"), trust_digest: Digest32(\"b00f5f82f892792cf3464c771c5a4aacc2c582a2fa9dc326a49940841ee4313a\"), completeness_payload_digest: Digest32(\"cd98be560aa6195a77daf47456370d8cf21fc3ae52dfa6dc25eaa8ab5f43d94a\"), profile_qualification_payload_digest: Digest32(\"09c48a1764ba6211be18530be688324b98b9c56a7098d7b22da32a40f8a84c9e\"), runtime_payload_digest: Digest32(\"b8ecfae8e039ff4ec3a17e15046f325802557f256d13fff824ad36e1e3046852\"), authentication_digest: Digest32(\"60dc7139749ef8cc4111b608a92aaaf0b7f3909e997cd4ff98ec0b09b76d14a6\") }, host_binding_digest: Digest32(\"d9bd0b51140fec466ed9192dab1ea5b9c7b250388cdce34d514674d32e37c325\"), production_record_id: Some(StableId(BoundedText(\"intuition-decision:190cc1edfdbaacad8769d31c09c55489a91483012765a4f7e73fc2d3287ffa01\"))), learning: Some(AppendReceipt { disposition: Appended, sequence: LogicalSequence(1), event_digest: Digest32(\"6ae63deeec3bf0bd551021b66dbb0703ad632c9a46dbe47f18e0d6ba2da38074\"), chain_digest: Digest32(\"3bf0fe2ddf8faa79409a0d0e3e26f5ed3afba4b72b7b003ce1f804d0157b08e3\") }), service_receipt_digest: Digest32(\"b897191f1fc512f191ed748b0d9e84a902bd9212b43f437efd0512aab2270048\"), original_decision: Some(NativeTerminalDecisionV1 { predecessor: Digest32(\"0000000000000000000000000000000000000000000000000000000000000000\"), decision: ProductionDecisionV2 { record_id: StableId(BoundedText(\"intuition-decision:190cc1edfdbaacad8769d31c09c55489a91483012765a4f7e73fc2d3287ffa01\")), episode_id: StableId(BoundedText(\"run.capture.6\")), run_snapshot_digest: Digest32(\"d5e4de1e6b564beb97662ed4692aa3fd10b15a4d60ec5f79096869f98d92a33f\"), objective_digest: Digest32(\"fc0cc8a32b31d0866cd8d0639e24131b08a54b54bd234692e0ed019e4cb617ba\"), policy_digest: Digest32(\"c387fd5cc8144c931a02dc23f81faa16feee3406cf91feadce0d5539d659c6a7\"), candidate_ids: [StableId(BoundedText(\"action.read\")), StableId(BoundedText(\"action.wait\")), StableId(BoundedText(\"abstain\"))], selected_candidate_id: StableId(BoundedText(\"action.read\")), selected_propensity: ProbabilityQ32(4294967296), completeness: CandidateSetCompletenessReceiptV1 { set_id: StableId(BoundedText(\"counterfactual-quote-6\")), state_digest: Digest32(\"515e72ddf40f6c200bcc04adfcc0efa52279781a6ddf440d43ea7320d4fb7dba\"), generator_id: StableId(BoundedText(\"dev-role-generator\")), generator_code_digest: Digest32(\"9123dcbb0b42652b0e105956c68d3ca2ff34584f324fa41a29aedd32b883e131\"), grammar_digest: Digest32(\"e05eb8a4a255743e051d77d5e43b75e5e38073b27539b0184fbce352405a3ee1\"), hard_filter_digest: Digest32(\"dfc3376b8266c66e8c24736645128a5f93ccf1df6f381286ffbda654fec8f21c\"), truncation_digest: Digest32(\"7329973a1d4a5e16d2dd9d63679f1ccca2ba4aa39464ee4866b9c3be756b902f\"), candidates_digest: Digest32(\"4f29ac3c264970cfc178f3b186786d1c152d5e115dee95719f65a2bd2c7dc03c\"), candidate_count: 3, omitted_count_bound: 0, canonical_order_digest: Digest32(\"31477db2affaa0b6d004c677d87a373b4ebe0b881f2cf0ad1c7835ce1c7d7e58\"), complete_for_generator: true }, support_digest: Digest32(\"a36cec3a8ce15ab43a55790e150981c95de20c0d43a9aa7fbd333b143eb3bbb6\") }, evidence: SignedLearningEvidenceV1 { evidence_id: StableId(BoundedText(\"dev-next-durable-decision\")), principal_id: StableId(BoundedText(\"dev-role-generator\")), role: Generator, trust_digest: Digest32(\"b00f5f82f892792cf3464c771c5a4aacc2c582a2fa9dc326a49940841ee4313a\"), scope_digest: Digest32(\"6bde532e092aae59a1015c8ed9eee5dbf1b875bee3cfcffcb8a8a741225068bb\"), objective_digest: Digest32(\"fc0cc8a32b31d0866cd8d0639e24131b08a54b54bd234692e0ed019e4cb617ba\"), authority_epoch: 1, issued_at: 1796799318666, expires_at: 1796799348666, payload_digest: Digest32(\"f96cacbf96c19c686d6a8a4a6149b5c4ac0b5cc74576c77f2dbc2d3eaf854492\"), signature: [194, 228, 32, 104, 255, 50, 32, 172, 235, 238, 65, 146, 121, 152, 77, 224, 178, 126, 164, 34, 167, 249, 35, 191, 211, 45, 212, 227, 5, 24, 43, 120, 83, 222, 64, 216, 123, 35, 98, 187, 54, 230, 31, 104, 232, 165, 74, 148, 168, 247, 193, 181, 19, 97, 120, 247, 207, 11, 246, 94, 141, 140, 245, 10] } }) }",
+      "actual_two": [
+        9693203,
+        7084012
+      ],
+      "cold_activated": [
+        9693203,
+        7084012
+      ],
+      "parameters_prediction_matches": true,
+      "predicted": [
+        9693203,
+        7084012
+      ],
+      "sequence": 6
+    },
+    {
+      "activation_reproduces": true,
+      "actual_signed_decision": "AgentdIntuitionDecisionReceiptV2 { decision: AuthenticatedIntuitionDecisionV3 { decision: ProductionIntuitionReceiptV1 { decision_id: StableId(BoundedText(\"counterfactual-quote-7\")), original_risk_class: Low, matched_risk_rule: ElevatedAndHighSlowPath, disposition: Selected(StableId(BoundedText(\"action.wait\"))), propensities: [CalibratedCandidatePropensityV1 { candidate_id: StableId(BoundedText(\"action.read\")), probability: ProbabilityQ32(0) }, CalibratedCandidatePropensityV1 { candidate_id: StableId(BoundedText(\"action.wait\")), probability: ProbabilityQ32(4294967296) }], abstain_probability: ProbabilityQ32(0), slow_path_probability: ProbabilityQ32(0), profile_digest: Digest32(\"3e759f136bca7ac7aada63877bee70f19b55bcdd8f2cf25817a3a36b078fb6a0\"), legacy_receipt_digest: Digest32(\"8feb816072539f6de82263f245c9f0a23fd218661757b03a5f042a4ba6742467\"), receipt_digest: Digest32(\"d5d20b8933d990a91906e52aa839d7eac9e82b3368d2724f0f12aa243555d768\"), authority: AuthorityPosture { _deny_all: () } }, profile_digest: Digest32(\"3e759f136bca7ac7aada63877bee70f19b55bcdd8f2cf25817a3a36b078fb6a0\"), scoring_commitment_digest: Digest32(\"f5ea1c2bad2aca5b1dcbc05fad2ae14478c8763004ae2e3706cdc44017d2b895\"), assignment_commitment_digest: Digest32(\"67bc954e8e4e9ada93979a29ca4242be8eb1559f146b8977c058da96f559e67a\"), trust_digest: Digest32(\"321f7e0c5802f788bf99d942a1a6832d2c161f1e7500da1bf4877e371ebb8d33\"), completeness_payload_digest: Digest32(\"b904057404d32e752e37b2f24bf8c6441ffcf1f77bfd00db79c4662b4f763af9\"), profile_qualification_payload_digest: Digest32(\"09c48a1764ba6211be18530be688324b98b9c56a7098d7b22da32a40f8a84c9e\"), runtime_payload_digest: Digest32(\"0c65a7d09ad376afd548bf313aa37977af77ced28fe0a7269fe398ae14178f79\"), authentication_digest: Digest32(\"0c022126ecc5a8db0da1dfeba9906141c3a14e00bfa3820b8251e0528f147dae\") }, host_binding_digest: Digest32(\"6aa3f066ddbc72909270aa9e17672996039cf17957f9dbee4413b70bb5e6abf8\"), production_record_id: Some(StableId(BoundedText(\"intuition-decision:051b81d0c29a2967a493acf953dc0b2829e6fbc5a2b4ae799c71cb5b28ea68f6\"))), learning: Some(AppendReceipt { disposition: Appended, sequence: LogicalSequence(1), event_digest: Digest32(\"e6bb620065bbf42c60d1f244ad6c3d97996ccadfec9f6bd75a27a8fb79994c6c\"), chain_digest: Digest32(\"389af4160ce592e7994e5ba75e498d6115f09b4fdf94dca1a2221ade1adb4d54\") }), service_receipt_digest: Digest32(\"a32c6ccd34739ee8b4f484ff8f3d5823cbecef07456429161e7f28bd8f71b268\"), original_decision: Some(NativeTerminalDecisionV1 { predecessor: Digest32(\"0000000000000000000000000000000000000000000000000000000000000000\"), decision: ProductionDecisionV2 { record_id: StableId(BoundedText(\"intuition-decision:051b81d0c29a2967a493acf953dc0b2829e6fbc5a2b4ae799c71cb5b28ea68f6\")), episode_id: StableId(BoundedText(\"run.capture.7\")), run_snapshot_digest: Digest32(\"fa9a76bad58ce41297b188171f1328a7045f5282eadcafba5e77a9aa87c9a94e\"), objective_digest: Digest32(\"aafb03fa13860541b6706ea108a9ab8f255e1c6288a2f8d1e0fa7733c48aa641\"), policy_digest: Digest32(\"c387fd5cc8144c931a02dc23f81faa16feee3406cf91feadce0d5539d659c6a7\"), candidate_ids: [StableId(BoundedText(\"action.read\")), StableId(BoundedText(\"action.wait\")), StableId(BoundedText(\"abstain\"))], selected_candidate_id: StableId(BoundedText(\"action.wait\")), selected_propensity: ProbabilityQ32(4294967296), completeness: CandidateSetCompletenessReceiptV1 { set_id: StableId(BoundedText(\"counterfactual-quote-7\")), state_digest: Digest32(\"515e72ddf40f6c200bcc04adfcc0efa52279781a6ddf440d43ea7320d4fb7dba\"), generator_id: StableId(BoundedText(\"dev-role-generator\")), generator_code_digest: Digest32(\"9123dcbb0b42652b0e105956c68d3ca2ff34584f324fa41a29aedd32b883e131\"), grammar_digest: Digest32(\"e05eb8a4a255743e051d77d5e43b75e5e38073b27539b0184fbce352405a3ee1\"), hard_filter_digest: Digest32(\"dfc3376b8266c66e8c24736645128a5f93ccf1df6f381286ffbda654fec8f21c\"), truncation_digest: Digest32(\"7329973a1d4a5e16d2dd9d63679f1ccca2ba4aa39464ee4866b9c3be756b902f\"), candidates_digest: Digest32(\"4f29ac3c264970cfc178f3b186786d1c152d5e115dee95719f65a2bd2c7dc03c\"), candidate_count: 3, omitted_count_bound: 0, canonical_order_digest: Digest32(\"31477db2affaa0b6d004c677d87a373b4ebe0b881f2cf0ad1c7835ce1c7d7e58\"), complete_for_generator: true }, support_digest: Digest32(\"491bb8c4835c476416f6808ea49dc408188410d6a8feb098d5192121127da5eb\") }, evidence: SignedLearningEvidenceV1 { evidence_id: StableId(BoundedText(\"dev-next-durable-decision\")), principal_id: StableId(BoundedText(\"dev-role-generator\")), role: Generator, trust_digest: Digest32(\"321f7e0c5802f788bf99d942a1a6832d2c161f1e7500da1bf4877e371ebb8d33\"), scope_digest: Digest32(\"3d5985f6234c10ac1f3e6682949f05f1bf4c78f12a05415834345a176751479e\"), objective_digest: Digest32(\"aafb03fa13860541b6706ea108a9ab8f255e1c6288a2f8d1e0fa7733c48aa641\"), authority_epoch: 1, issued_at: 1796799319961, expires_at: 1796799349961, payload_digest: Digest32(\"9d8ddbe96ffc0b0dbb8e7e575c1caa6f6152b5032828acbbf129ae13793ec778\"), signature: [78, 155, 35, 46, 195, 14, 253, 247, 103, 247, 171, 27, 91, 62, 150, 132, 231, 11, 17, 124, 5, 222, 115, 136, 14, 72, 89, 252, 64, 56, 89, 4, 92, 220, 71, 9, 250, 43, 157, 208, 98, 13, 196, 101, 1, 146, 196, 1, 180, 59, 27, 163, 1, 126, 133, 189, 34, 224, 120, 46, 251, 90, 186, 2] } }) }",
+      "actual_two": [
+        7097718,
+        9679497
+      ],
+      "cold_activated": [
+        7097718,
+        9679497
+      ],
+      "parameters_prediction_matches": true,
+      "predicted": [
+        7097718,
+        9679497
+      ],
+      "sequence": 7
+    },
+    {
+      "activation_reproduces": true,
+      "actual_signed_decision": "AgentdIntuitionDecisionReceiptV2 { decision: AuthenticatedIntuitionDecisionV3 { decision: ProductionIntuitionReceiptV1 { decision_id: StableId(BoundedText(\"counterfactual-quote-8\")), original_risk_class: Low, matched_risk_rule: ElevatedAndHighSlowPath, disposition: Selected(StableId(BoundedText(\"action.read\"))), propensities: [CalibratedCandidatePropensityV1 { candidate_id: StableId(BoundedText(\"action.read\")), probability: ProbabilityQ32(4294967296) }, CalibratedCandidatePropensityV1 { candidate_id: StableId(BoundedText(\"action.wait\")), probability: ProbabilityQ32(0) }], abstain_probability: ProbabilityQ32(0), slow_path_probability: ProbabilityQ32(0), profile_digest: Digest32(\"3e759f136bca7ac7aada63877bee70f19b55bcdd8f2cf25817a3a36b078fb6a0\"), legacy_receipt_digest: Digest32(\"704cfdc46bf1116b420be73f5590b134b4b5b0c4dbfe302b225453014b2f3c08\"), receipt_digest: Digest32(\"55b7bea66dfa0e07cca45534638ac532694c6958cab0b84e2a9852aed11c9a68\"), authority: AuthorityPosture { _deny_all: () } }, profile_digest: Digest32(\"3e759f136bca7ac7aada63877bee70f19b55bcdd8f2cf25817a3a36b078fb6a0\"), scoring_commitment_digest: Digest32(\"5d90b9c32faa61e0527e9fb94a12403cf763f815b609b25e88b55491c772ca57\"), assignment_commitment_digest: Digest32(\"67bc954e8e4e9ada93979a29ca4242be8eb1559f146b8977c058da96f559e67a\"), trust_digest: Digest32(\"f308b7da1f9ff39eea0638b87c1a52f53fac2e18e9dae1fac9e989f126f972fa\"), completeness_payload_digest: Digest32(\"2bbd2b7f6af7b4cb7465208f7aae64c554d741f0f547aa5bea39339da637bf53\"), profile_qualification_payload_digest: Digest32(\"09c48a1764ba6211be18530be688324b98b9c56a7098d7b22da32a40f8a84c9e\"), runtime_payload_digest: Digest32(\"a81822a40dc2145e420ca66071ad1a652ae2c96322fc08429dea01a2f334146c\"), authentication_digest: Digest32(\"7dc87185fdd1747d9782820bfab5b27937843af608bf1b48f0e3429ba0f32683\") }, host_binding_digest: Digest32(\"5fe599d8730a6c2b0c6f235e5d4ca1ac91efe89c5e5dfaf9a94c0390e9755f90\"), production_record_id: Some(StableId(BoundedText(\"intuition-decision:6ed9ec0a9e17d53a5da35b4dc9dd480ee2da7e4357c81ed2e9b1581e6f1c9562\"))), learning: Some(AppendReceipt { disposition: Appended, sequence: LogicalSequence(1), event_digest: Digest32(\"fea6d0f1055ca69bb7086fb64316c01116e1a4f9ea63775a52b28c2115a9fdf0\"), chain_digest: Digest32(\"a64aa710030a8da4f5c2c4453108a337702955118ee301844d021fe0b4eaf53a\") }), service_receipt_digest: Digest32(\"766a234b0c38c1428a1d178e47d14b2395edbe57fa1c5723216356359115a4b2\"), original_decision: Some(NativeTerminalDecisionV1 { predecessor: Digest32(\"0000000000000000000000000000000000000000000000000000000000000000\"), decision: ProductionDecisionV2 { record_id: StableId(BoundedText(\"intuition-decision:6ed9ec0a9e17d53a5da35b4dc9dd480ee2da7e4357c81ed2e9b1581e6f1c9562\")), episode_id: StableId(BoundedText(\"run.capture.8\")), run_snapshot_digest: Digest32(\"8ec65b6c733dd69e0c4176d3be297b9dd7f96a35d10df9fdb26b62cb917e0001\"), objective_digest: Digest32(\"df4bd2b76f270ab777762733c6a8f9d8e4870c45ca188b2db48cfd802c405215\"), policy_digest: Digest32(\"c387fd5cc8144c931a02dc23f81faa16feee3406cf91feadce0d5539d659c6a7\"), candidate_ids: [StableId(BoundedText(\"action.read\")), StableId(BoundedText(\"action.wait\")), StableId(BoundedText(\"abstain\"))], selected_candidate_id: StableId(BoundedText(\"action.read\")), selected_propensity: ProbabilityQ32(4294967296), completeness: CandidateSetCompletenessReceiptV1 { set_id: StableId(BoundedText(\"counterfactual-quote-8\")), state_digest: Digest32(\"515e72ddf40f6c200bcc04adfcc0efa52279781a6ddf440d43ea7320d4fb7dba\"), generator_id: StableId(BoundedText(\"dev-role-generator\")), generator_code_digest: Digest32(\"9123dcbb0b42652b0e105956c68d3ca2ff34584f324fa41a29aedd32b883e131\"), grammar_digest: Digest32(\"e05eb8a4a255743e051d77d5e43b75e5e38073b27539b0184fbce352405a3ee1\"), hard_filter_digest: Digest32(\"dfc3376b8266c66e8c24736645128a5f93ccf1df6f381286ffbda654fec8f21c\"), truncation_digest: Digest32(\"7329973a1d4a5e16d2dd9d63679f1ccca2ba4aa39464ee4866b9c3be756b902f\"), candidates_digest: Digest32(\"4f29ac3c264970cfc178f3b186786d1c152d5e115dee95719f65a2bd2c7dc03c\"), candidate_count: 3, omitted_count_bound: 0, canonical_order_digest: Digest32(\"31477db2affaa0b6d004c677d87a373b4ebe0b881f2cf0ad1c7835ce1c7d7e58\"), complete_for_generator: true }, support_digest: Digest32(\"e29321355c76d0b3346514e75b9c604fa0ce6fce2b047d96c221a170cba82f5b\") }, evidence: SignedLearningEvidenceV1 { evidence_id: StableId(BoundedText(\"dev-next-durable-decision\")), principal_id: StableId(BoundedText(\"dev-role-generator\")), role: Generator, trust_digest: Digest32(\"f308b7da1f9ff39eea0638b87c1a52f53fac2e18e9dae1fac9e989f126f972fa\"), scope_digest: Digest32(\"4aa3d0713b775c89e42792636f0bea3b89ac28d18649dd1fc5b7838a513ed771\"), objective_digest: Digest32(\"df4bd2b76f270ab777762733c6a8f9d8e4870c45ca188b2db48cfd802c405215\"), authority_epoch: 1, issued_at: 1796799321350, expires_at: 1796799351350, payload_digest: Digest32(\"14bd68e6bb9841f038fdf0644bc4b3e08128ffdcecd055f3d4d4b16b55658008\"), signature: [217, 95, 58, 60, 32, 68, 84, 87, 203, 215, 180, 119, 96, 231, 227, 8, 146, 198, 37, 86, 210, 185, 59, 226, 36, 156, 58, 96, 118, 135, 244, 31, 96, 17, 232, 252, 57, 38, 64, 187, 217, 19, 3, 62, 137, 241, 174, 28, 48, 94, 91, 134, 203, 9, 105, 229, 194, 170, 255, 0, 67, 162, 86, 14] } }) }",
+      "actual_two": [
+        9713353,
+        7063862
+      ],
+      "cold_activated": [
+        9713353,
+        7063862
+      ],
+      "parameters_prediction_matches": true,
+      "predicted": [
+        9713353,
+        7063862
+      ],
+      "sequence": 8
+    },
+    {
+      "activation_reproduces": true,
+      "actual_signed_decision": "AgentdIntuitionDecisionReceiptV2 { decision: AuthenticatedIntuitionDecisionV3 { decision: ProductionIntuitionReceiptV1 { decision_id: StableId(BoundedText(\"counterfactual-quote-9\")), original_risk_class: Low, matched_risk_rule: ElevatedAndHighSlowPath, disposition: Selected(StableId(BoundedText(\"action.wait\"))), propensities: [CalibratedCandidatePropensityV1 { candidate_id: StableId(BoundedText(\"action.read\")), probability: ProbabilityQ32(0) }, CalibratedCandidatePropensityV1 { candidate_id: StableId(BoundedText(\"action.wait\")), probability: ProbabilityQ32(4294967296) }], abstain_probability: ProbabilityQ32(0), slow_path_probability: ProbabilityQ32(0), profile_digest: Digest32(\"3e759f136bca7ac7aada63877bee70f19b55bcdd8f2cf25817a3a36b078fb6a0\"), legacy_receipt_digest: Digest32(\"271ceea8c98feb13615ad0ffd7fbcfdc63bc4f7ae4917d0086a909c884e313ca\"), receipt_digest: Digest32(\"178bb7712a65890f0c13d3339e684328a93c2cf2768632c418cfb252ab063d28\"), authority: AuthorityPosture { _deny_all: () } }, profile_digest: Digest32(\"3e759f136bca7ac7aada63877bee70f19b55bcdd8f2cf25817a3a36b078fb6a0\"), scoring_commitment_digest: Digest32(\"dce0b312d7eddc8c3d83036a4bbb18bac97241f472ca43993ad9003c7eab081d\"), assignment_commitment_digest: Digest32(\"67bc954e8e4e9ada93979a29ca4242be8eb1559f146b8977c058da96f559e67a\"), trust_digest: Digest32(\"ac518e0ac1795b350ea7fa6769d3637f1c661af2629e973e93bc23961f125a1f\"), completeness_payload_digest: Digest32(\"71beb6d47d6e1a9855f63c28269b1af78d15b53a92e0de5d14bf8e2f4bbca21d\"), profile_qualification_payload_digest: Digest32(\"09c48a1764ba6211be18530be688324b98b9c56a7098d7b22da32a40f8a84c9e\"), runtime_payload_digest: Digest32(\"85cd19446d3149933339396bbf33a0a712651ef91da5a2c77dc37e8bc00123dc\"), authentication_digest: Digest32(\"c10856a434ded7223e3c79d65d005df43f039623a5e56a1c91aa3a72780f3ea9\") }, host_binding_digest: Digest32(\"8ea0117e17b9e935cb24e13406831b5e7b2bac6c40a6122a2c005069a0c87bb5\"), production_record_id: Some(StableId(BoundedText(\"intuition-decision:0fb8867ca3ef4cebcb3700652a0610f24d1e6ef38388929e930b756ee5fb2326\"))), learning: Some(AppendReceipt { disposition: Appended, sequence: LogicalSequence(1), event_digest: Digest32(\"7298ab398dcf3b939fca9646639a23c99edde995235fea7dfa0d5d930d8b60d2\"), chain_digest: Digest32(\"6e265187cb75d9bb3ab6070531daef40c2e20fb8593e2e4d7d923db7b6f8d340\") }), service_receipt_digest: Digest32(\"fd5ff3b2f44c687cba3b9731640557e1651a9e5bd9da19898b3324f22fea0b45\"), original_decision: Some(NativeTerminalDecisionV1 { predecessor: Digest32(\"0000000000000000000000000000000000000000000000000000000000000000\"), decision: ProductionDecisionV2 { record_id: StableId(BoundedText(\"intuition-decision:0fb8867ca3ef4cebcb3700652a0610f24d1e6ef38388929e930b756ee5fb2326\")), episode_id: StableId(BoundedText(\"run.capture.9\")), run_snapshot_digest: Digest32(\"149eb2fe0a54b1bdedf59fad9f479a094c680d424066b4ee8db6849a82f56628\"), objective_digest: Digest32(\"a201e4a74e49f6a103b4e645fee1c81d8a458ed61f7e5cc2d0d6d7f4f89e54f3\"), policy_digest: Digest32(\"c387fd5cc8144c931a02dc23f81faa16feee3406cf91feadce0d5539d659c6a7\"), candidate_ids: [StableId(BoundedText(\"action.read\")), StableId(BoundedText(\"action.wait\")), StableId(BoundedText(\"abstain\"))], selected_candidate_id: StableId(BoundedText(\"action.wait\")), selected_propensity: ProbabilityQ32(4294967296), completeness: CandidateSetCompletenessReceiptV1 { set_id: StableId(BoundedText(\"counterfactual-quote-9\")), state_digest: Digest32(\"515e72ddf40f6c200bcc04adfcc0efa52279781a6ddf440d43ea7320d4fb7dba\"), generator_id: StableId(BoundedText(\"dev-role-generator\")), generator_code_digest: Digest32(\"9123dcbb0b42652b0e105956c68d3ca2ff34584f324fa41a29aedd32b883e131\"), grammar_digest: Digest32(\"e05eb8a4a255743e051d77d5e43b75e5e38073b27539b0184fbce352405a3ee1\"), hard_filter_digest: Digest32(\"dfc3376b8266c66e8c24736645128a5f93ccf1df6f381286ffbda654fec8f21c\"), truncation_digest: Digest32(\"7329973a1d4a5e16d2dd9d63679f1ccca2ba4aa39464ee4866b9c3be756b902f\"), candidates_digest: Digest32(\"4f29ac3c264970cfc178f3b186786d1c152d5e115dee95719f65a2bd2c7dc03c\"), candidate_count: 3, omitted_count_bound: 0, canonical_order_digest: Digest32(\"31477db2affaa0b6d004c677d87a373b4ebe0b881f2cf0ad1c7835ce1c7d7e58\"), complete_for_generator: true }, support_digest: Digest32(\"cd8a56c115da04fe254553e69bbbd9d13bbde7090d1c0cc59746c74cf5599cf8\") }, evidence: SignedLearningEvidenceV1 { evidence_id: StableId(BoundedText(\"dev-next-durable-decision\")), principal_id: StableId(BoundedText(\"dev-role-generator\")), role: Generator, trust_digest: Digest32(\"ac518e0ac1795b350ea7fa6769d3637f1c661af2629e973e93bc23961f125a1f\"), scope_digest: Digest32(\"aadbf0a95aeeaaa2d5dd9865a79e4712d64ab4e7d6c9a77dc31caa5122094481\"), objective_digest: Digest32(\"a201e4a74e49f6a103b4e645fee1c81d8a458ed61f7e5cc2d0d6d7f4f89e54f3\"), authority_epoch: 1, issued_at: 1796799322875, expires_at: 1796799352875, payload_digest: Digest32(\"fd88874357e64aeb2b5227ba9cc0c8a23c8a7ea364ee75b1cbc7c59ec45ed923\"), signature: [70, 240, 99, 220, 196, 58, 121, 146, 99, 112, 226, 183, 255, 61, 169, 51, 255, 106, 4, 204, 186, 38, 26, 52, 122, 70, 3, 243, 168, 187, 93, 71, 84, 167, 153, 95, 66, 58, 64, 105, 31, 197, 144, 11, 145, 179, 93, 11, 55, 177, 97, 214, 244, 245, 103, 183, 248, 71, 58, 211, 195, 22, 55, 14] } }) }",
+      "actual_two": [
+        7117868,
+        9659347
+      ],
+      "cold_activated": [
+        7117868,
+        9659347
+      ],
+      "parameters_prediction_matches": true,
+      "predicted": [
+        7117868,
+        9659347
+      ],
+      "sequence": 9
+    },
+    {
+      "activation_reproduces": true,
+      "actual_signed_decision": "AgentdIntuitionDecisionReceiptV2 { decision: AuthenticatedIntuitionDecisionV3 { decision: ProductionIntuitionReceiptV1 { decision_id: StableId(BoundedText(\"counterfactual-quote-10\")), original_risk_class: Low, matched_risk_rule: ElevatedAndHighSlowPath, disposition: Selected(StableId(BoundedText(\"action.read\"))), propensities: [CalibratedCandidatePropensityV1 { candidate_id: StableId(BoundedText(\"action.read\")), probability: ProbabilityQ32(4294967296) }, CalibratedCandidatePropensityV1 { candidate_id: StableId(BoundedText(\"action.wait\")), probability: ProbabilityQ32(0) }], abstain_probability: ProbabilityQ32(0), slow_path_probability: ProbabilityQ32(0), profile_digest: Digest32(\"3e759f136bca7ac7aada63877bee70f19b55bcdd8f2cf25817a3a36b078fb6a0\"), legacy_receipt_digest: Digest32(\"154388166c8d1a73e1d19309efe062fe753ae0d76f625015d2183fe1c22a67f6\"), receipt_digest: Digest32(\"2026ec91097f58d97b688a39551493d5c2fffd96e734567e66c8e74b7cd7e250\"), authority: AuthorityPosture { _deny_all: () } }, profile_digest: Digest32(\"3e759f136bca7ac7aada63877bee70f19b55bcdd8f2cf25817a3a36b078fb6a0\"), scoring_commitment_digest: Digest32(\"3233cb8edde00ea0231b065e0428c508b4a255964b1b92eadedd0894208fbfae\"), assignment_commitment_digest: Digest32(\"67bc954e8e4e9ada93979a29ca4242be8eb1559f146b8977c058da96f559e67a\"), trust_digest: Digest32(\"2ead5addfb18d7f7331ddbd2048578f4ec1d9db9a95b7025dec81ab9b3032f35\"), completeness_payload_digest: Digest32(\"caee26fdb90be19d9441138fa9eafb36c4ea6ba636838ae05f5bdd7be1f302c6\"), profile_qualification_payload_digest: Digest32(\"09c48a1764ba6211be18530be688324b98b9c56a7098d7b22da32a40f8a84c9e\"), runtime_payload_digest: Digest32(\"5641b853b31a4b4aa08c8cf742e0feb3113329ab55d1da6f12486c04eb320c36\"), authentication_digest: Digest32(\"8dee52672a0e2f3b8cdcc965a88ce9ead28092322a114e641688298903331283\") }, host_binding_digest: Digest32(\"f1e84e9e40fdec5e54cdca4a49c820577e8681a839e4f45ce8815327bc384960\"), production_record_id: Some(StableId(BoundedText(\"intuition-decision:a48018b924e151ecdd2739d056e1f1a0ab896ea6d4295013d142a7707f394c10\"))), learning: Some(AppendReceipt { disposition: Appended, sequence: LogicalSequence(1), event_digest: Digest32(\"4be208e6ff2dd4828ad7cdb72ea14509ed2b41e1f0d934f1a3e0a1c32c14c8e3\"), chain_digest: Digest32(\"1d9e724d1e50c16cd8d77e10c0701495ed3dbf64aa975f8b362e8c6c55940262\") }), service_receipt_digest: Digest32(\"5689001c1c7f5925351c2315e3671d7d3c73df7a697f985c3871a0ef29e48a14\"), original_decision: Some(NativeTerminalDecisionV1 { predecessor: Digest32(\"0000000000000000000000000000000000000000000000000000000000000000\"), decision: ProductionDecisionV2 { record_id: StableId(BoundedText(\"intuition-decision:a48018b924e151ecdd2739d056e1f1a0ab896ea6d4295013d142a7707f394c10\")), episode_id: StableId(BoundedText(\"run.capture.10\")), run_snapshot_digest: Digest32(\"cc63a54e5df85b90cd5a82d3bf5041a5a0e5bb4271fb465d7492df36d367b819\"), objective_digest: Digest32(\"6923c49b63484c00f67d4155509e588ffd778c6c351a033afcd332d2162b352a\"), policy_digest: Digest32(\"c387fd5cc8144c931a02dc23f81faa16feee3406cf91feadce0d5539d659c6a7\"), candidate_ids: [StableId(BoundedText(\"action.read\")), StableId(BoundedText(\"action.wait\")), StableId(BoundedText(\"abstain\"))], selected_candidate_id: StableId(BoundedText(\"action.read\")), selected_propensity: ProbabilityQ32(4294967296), completeness: CandidateSetCompletenessReceiptV1 { set_id: StableId(BoundedText(\"counterfactual-quote-10\")), state_digest: Digest32(\"515e72ddf40f6c200bcc04adfcc0efa52279781a6ddf440d43ea7320d4fb7dba\"), generator_id: StableId(BoundedText(\"dev-role-generator\")), generator_code_digest: Digest32(\"9123dcbb0b42652b0e105956c68d3ca2ff34584f324fa41a29aedd32b883e131\"), grammar_digest: Digest32(\"e05eb8a4a255743e051d77d5e43b75e5e38073b27539b0184fbce352405a3ee1\"), hard_filter_digest: Digest32(\"dfc3376b8266c66e8c24736645128a5f93ccf1df6f381286ffbda654fec8f21c\"), truncation_digest: Digest32(\"7329973a1d4a5e16d2dd9d63679f1ccca2ba4aa39464ee4866b9c3be756b902f\"), candidates_digest: Digest32(\"4f29ac3c264970cfc178f3b186786d1c152d5e115dee95719f65a2bd2c7dc03c\"), candidate_count: 3, omitted_count_bound: 0, canonical_order_digest: Digest32(\"31477db2affaa0b6d004c677d87a373b4ebe0b881f2cf0ad1c7835ce1c7d7e58\"), complete_for_generator: true }, support_digest: Digest32(\"e753fa06be57c649b3b4ee6748067d726c0e9d35f114fc3348e0ebe2828e9908\") }, evidence: SignedLearningEvidenceV1 { evidence_id: StableId(BoundedText(\"dev-next-durable-decision\")), principal_id: StableId(BoundedText(\"dev-role-generator\")), role: Generator, trust_digest: Digest32(\"2ead5addfb18d7f7331ddbd2048578f4ec1d9db9a95b7025dec81ab9b3032f35\"), scope_digest: Digest32(\"2cd76d0fc3848833a60298e139fd4ec974dea87c89420301d6131b384d25f551\"), objective_digest: Digest32(\"6923c49b63484c00f67d4155509e588ffd778c6c351a033afcd332d2162b352a\"), authority_epoch: 1, issued_at: 1796799328186, expires_at: 1796799358186, payload_digest: Digest32(\"d4b8a7ce9403d28b19c3ecae1dc84f82404dbec426277278c5faddc24d280afd\"), signature: [35, 171, 215, 202, 121, 222, 203, 128, 221, 53, 80, 235, 51, 193, 31, 252, 203, 206, 224, 12, 156, 24, 248, 134, 171, 77, 111, 7, 183, 222, 195, 53, 109, 66, 190, 123, 105, 238, 167, 7, 81, 239, 180, 166, 224, 124, 108, 22, 74, 37, 211, 77, 135, 211, 137, 48, 246, 76, 10, 151, 33, 178, 168, 0] } }) }",
+      "actual_two": [
+        8634860,
+        8142355
+      ],
+      "cold_activated": [
+        8634860,
+        8142355
+      ],
+      "parameters_prediction_matches": true,
+      "predicted": [
+        8634860,
+        8142355
+      ],
+      "sequence": 10
+    },
+    {
+      "activation_reproduces": true,
+      "actual_signed_decision": "AgentdIntuitionDecisionReceiptV2 { decision: AuthenticatedIntuitionDecisionV3 { decision: ProductionIntuitionReceiptV1 { decision_id: StableId(BoundedText(\"counterfactual-quote-11\")), original_risk_class: Low, matched_risk_rule: ElevatedAndHighSlowPath, disposition: Selected(StableId(BoundedText(\"action.wait\"))), propensities: [CalibratedCandidatePropensityV1 { candidate_id: StableId(BoundedText(\"action.read\")), probability: ProbabilityQ32(0) }, CalibratedCandidatePropensityV1 { candidate_id: StableId(BoundedText(\"action.wait\")), probability: ProbabilityQ32(4294967296) }], abstain_probability: ProbabilityQ32(0), slow_path_probability: ProbabilityQ32(0), profile_digest: Digest32(\"3e759f136bca7ac7aada63877bee70f19b55bcdd8f2cf25817a3a36b078fb6a0\"), legacy_receipt_digest: Digest32(\"07bbf09fcc72a522a6e0421325d7c4b4d7ea84c48da0551bc0a04cf202b0f0ca\"), receipt_digest: Digest32(\"17d98e7b06caf1fc3cdc5bd8a4c28a9aeabc8bb10d52bcf678a6b832c97ff8f7\"), authority: AuthorityPosture { _deny_all: () } }, profile_digest: Digest32(\"3e759f136bca7ac7aada63877bee70f19b55bcdd8f2cf25817a3a36b078fb6a0\"), scoring_commitment_digest: Digest32(\"026331e38b917ee9f235990d869b6bb140080c911052a0d03d8f5f00f9800fa9\"), assignment_commitment_digest: Digest32(\"67bc954e8e4e9ada93979a29ca4242be8eb1559f146b8977c058da96f559e67a\"), trust_digest: Digest32(\"69acb35c04f99addeda5c10fed407727d6901dfeb9fc8aa4f34ef30aa6585068\"), completeness_payload_digest: Digest32(\"7492c2cd6cda34d86ffe9cacd95a10ed687adcb08b9f425f38612d576f64969b\"), profile_qualification_payload_digest: Digest32(\"09c48a1764ba6211be18530be688324b98b9c56a7098d7b22da32a40f8a84c9e\"), runtime_payload_digest: Digest32(\"755aac3e2a766c998abf05c96696071ae5339a2aabe5086486e56eacaddbae58\"), authentication_digest: Digest32(\"76bee4eeb40ac0ba9914bc062b5db3d9d4377d420461fb6ee6c83a238416a2ac\") }, host_binding_digest: Digest32(\"7a8ab30052cd88ada914bccbe04944cfbdf5df849c28556173478956f65536d2\"), production_record_id: Some(StableId(BoundedText(\"intuition-decision:8a7edbe1793bfc48eb79f5f862fd974051ec40257214fac6287017a697365969\"))), learning: Some(AppendReceipt { disposition: Appended, sequence: LogicalSequence(1), event_digest: Digest32(\"11607910c93daec19e8e64f64ac2804cbb593571b5f156c50c7dcd6544ad35aa\"), chain_digest: Digest32(\"37a2c3d4d24e7139d3988a8acf2d775f6e5abb4be13c0b254ae4006716690939\") }), service_receipt_digest: Digest32(\"5e01699525f953010f6f1f1b0cc5da8b6dc8212814cb3fe5d55097d6ad238637\"), original_decision: Some(NativeTerminalDecisionV1 { predecessor: Digest32(\"0000000000000000000000000000000000000000000000000000000000000000\"), decision: ProductionDecisionV2 { record_id: StableId(BoundedText(\"intuition-decision:8a7edbe1793bfc48eb79f5f862fd974051ec40257214fac6287017a697365969\")), episode_id: StableId(BoundedText(\"run.capture.11\")), run_snapshot_digest: Digest32(\"f0140ffa8e142e29b98040f8dd46659bb223e2d60335e9d3cd0865d1a3f07a8d\"), objective_digest: Digest32(\"d5cbe5aed952f8b9942cef32a72e63dccae7bb7e9e9b241bcc2ee8cfb909b555\"), policy_digest: Digest32(\"c387fd5cc8144c931a02dc23f81faa16feee3406cf91feadce0d5539d659c6a7\"), candidate_ids: [StableId(BoundedText(\"action.read\")), StableId(BoundedText(\"action.wait\")), StableId(BoundedText(\"abstain\"))], selected_candidate_id: StableId(BoundedText(\"action.wait\")), selected_propensity: ProbabilityQ32(4294967296), completeness: CandidateSetCompletenessReceiptV1 { set_id: StableId(BoundedText(\"counterfactual-quote-11\")), state_digest: Digest32(\"515e72ddf40f6c200bcc04adfcc0efa52279781a6ddf440d43ea7320d4fb7dba\"), generator_id: StableId(BoundedText(\"dev-role-generator\")), generator_code_digest: Digest32(\"9123dcbb0b42652b0e105956c68d3ca2ff34584f324fa41a29aedd32b883e131\"), grammar_digest: Digest32(\"e05eb8a4a255743e051d77d5e43b75e5e38073b27539b0184fbce352405a3ee1\"), hard_filter_digest: Digest32(\"dfc3376b8266c66e8c24736645128a5f93ccf1df6f381286ffbda654fec8f21c\"), truncation_digest: Digest32(\"7329973a1d4a5e16d2dd9d63679f1ccca2ba4aa39464ee4866b9c3be756b902f\"), candidates_digest: Digest32(\"4f29ac3c264970cfc178f3b186786d1c152d5e115dee95719f65a2bd2c7dc03c\"), candidate_count: 3, omitted_count_bound: 0, canonical_order_digest: Digest32(\"31477db2affaa0b6d004c677d87a373b4ebe0b881f2cf0ad1c7835ce1c7d7e58\"), complete_for_generator: true }, support_digest: Digest32(\"43f50fed7e171fa7df33ee477acd96c2d943306372bdb26dd4b925283de62b57\") }, evidence: SignedLearningEvidenceV1 { evidence_id: StableId(BoundedText(\"dev-next-durable-decision\")), principal_id: StableId(BoundedText(\"dev-role-generator\")), role: Generator, trust_digest: Digest32(\"69acb35c04f99addeda5c10fed407727d6901dfeb9fc8aa4f34ef30aa6585068\"), scope_digest: Digest32(\"bfe5c4c1902c85e33ec5e8b1a7a2ad8131fe657c089dade80acb088e96571cc3\"), objective_digest: Digest32(\"d5cbe5aed952f8b9942cef32a72e63dccae7bb7e9e9b241bcc2ee8cfb909b555\"), authority_epoch: 1, issued_at: 1796799329920, expires_at: 1796799359920, payload_digest: Digest32(\"19ee1f2e0e247782b43345bcdd92ccf63fb66c5aa26b5e4e770203d15a7a8ac6\"), signature: [57, 113, 108, 247, 246, 142, 152, 74, 81, 68, 204, 112, 197, 65, 51, 203, 25, 34, 62, 33, 88, 138, 111, 33, 159, 215, 97, 116, 4, 160, 148, 44, 133, 250, 71, 98, 84, 172, 177, 84, 137, 70, 12, 167, 252, 250, 49, 7, 15, 40, 219, 161, 41, 94, 124, 230, 191, 192, 243, 182, 130, 52, 248, 11] } }) }",
+      "actual_two": [
+        8115763,
+        8661452
+      ],
+      "cold_activated": [
+        8115763,
+        8661452
+      ],
+      "parameters_prediction_matches": true,
+      "predicted": [
+        8115763,
+        8661452
+      ],
+      "sequence": 11
+    }
+  ],
+  "actual_two_action_weights": [
+    [
+      644782,
+      0,
+      644782,
+      0,
+      8627943,
+      644782,
+      0,
+      644782,
+      0,
+      -7983162,
+      644782,
+      0,
+      0,
+      0,
+      4839086
+    ],
+    [
+      -644782,
+      0,
+      -644782,
+      0,
+      -8627943,
+      -644782,
+      0,
+      -644782,
+      0,
+      7983162,
+      -644782,
+      0,
+      0,
+      0,
+      11938130
+    ]
+  ],
+  "additional_grid_tool_calls": 0,
+  "additional_native_grid_calls": 0,
+  "coefficient_comparisons": 30,
+  "coefficients_equal_count": 30,
+  "cpu_ns": 81216185,
+  "input_plan": "56e7be3e3297812fbf6bbe659dd36af993c57e355cd36c097254de675b6f4acb",
+  "prospective_grid": "ec971c453d841927847f708f43c3d692bdb107c5794d5c9c2121f4284167d07f",
+  "prospective_grid_errors_match": true,
+  "prospective_prediction": "903e2e45e113ce01af59a504c7061d7796a6a5758daaee540455ae005f8c5835",
+  "replayed_grid_population": 1056,
+  "retained": [
+    {
+      "cold": [
+        14614550,
+        2162665
+      ],
+      "cost": "CellActionHeadCostV1 { encoder_owner_attempts: 1, head_attempts: 1, elapsed_nanos: 232081 }",
+      "hot": [
+        14614550,
+        2162665
+      ],
+      "input": "47681aed2f61f36b886c7a392887366457192620b3aa47a6a1a124f47bc73e29",
+      "run": "run.capture.3"
+    },
+    {
+      "cold": [
+        2156222,
+        14620993
+      ],
+      "cost": "CellActionHeadCostV1 { encoder_owner_attempts: 1, head_attempts: 1, elapsed_nanos: 250079 }",
+      "hot": [
+        2156222,
+        14620993
+      ],
+      "input": "85f079090baa2b6b24a73dcc4f971618f06bc9ce687ff010562a9e6b8e84ab98",
+      "run": "run.capture.4"
+    }
+  ],
+  "wall_ns": 312309530
+}
