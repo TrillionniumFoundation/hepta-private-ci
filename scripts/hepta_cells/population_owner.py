@@ -84,6 +84,7 @@ class PopulationPolicy:
             ToolCell,
         )
         from .numeric_choice import IntervalChoiceCell
+        from .priced_choice import PricedIntervalChoiceCell
         from .semantic_component import SemanticComponent
         from .temporal_component import TemporalComponent
 
@@ -107,6 +108,7 @@ class PopulationPolicy:
                 ExactRetriever: "retrieval",
                 NumericAlgorithm: "numerical",
                 IntervalChoiceCell: "numerical",
+                PricedIntervalChoiceCell: "numerical",
                 RuleVerifier: "rule_verifier",
                 ToolCell: "tool_wrapper",
             }
