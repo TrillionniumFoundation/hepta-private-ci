@@ -10,6 +10,10 @@ mod endpoint;
 #[path = "neuron_authorizer.rs"]
 mod neuron;
 
+#[cfg(target_os = "linux")]
+#[path = "neuron_envelope_delivery.rs"]
+pub mod neuron_envelope_delivery;
+
 use endpoint::AuthorityOperationV1;
 use endpoint::UnixAuthorityEndpointV1;
 pub use neuron::NeuronFinalUseAuthorizerConfigV1;

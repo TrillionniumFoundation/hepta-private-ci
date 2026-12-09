@@ -296,3 +296,7 @@ fn controlled_envelope_cannot_authorize_a_different_source_subject_or_vector() {
     assert_eq!(worker.metrics.recorded_sequence(), 0);
     assert_eq!(f.base.authority.capacity().unwrap().used_nonces, 0);
 }
+
+#[cfg(target_os = "linux")]
+#[path = "neuron_envelope_delivery_tests.rs"]
+mod envelope_delivery_tests;

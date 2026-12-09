@@ -52,15 +52,6 @@ impl UnixAuthorityEndpointV1 {
         operation: AuthorityOperationV1,
         binding: &FinalUseBinding,
     ) -> Result<IssuerResponse> {
-        validate_issuer_socket(&self.issuer_socket, self.issuer_uid)?;
-        #[cfg(target_os = "linux")]
-        if self.issuer_process_identity.is_some() {
-            let parent = self
-                .issuer_socket
-                .parent()
-                .ok_or("issuer socket has no parent directory")?;
-            validate_pinned_issuer_ancestors(parent, self.issuer_uid)?;
-        }
         let request = IssuerRequest {
             schema_version: AUTHORITY_PORT_SCHEMA_VERSION,
             operation: match operation {
@@ -70,7 +61,23 @@ impl UnixAuthorityEndpointV1 {
             .to_owned(),
             binding: binding.clone(),
         };
-        let request_bytes = serde_json::to_vec(&request)?;
+        let response = self.exchange(&request).await?;
+        Ok(serde_json::from_slice(&response)?)
+    }
+
+    /// Bounded private transport only. The typed callers own all operations and response schemas.
+    #[cfg(unix)]
+    pub(super) async fn exchange(&self, request: &IssuerRequest) -> Result<Vec<u8>> {
+        validate_issuer_socket(&self.issuer_socket, self.issuer_uid)?;
+        #[cfg(target_os = "linux")]
+        if self.issuer_process_identity.is_some() {
+            let parent = self
+                .issuer_socket
+                .parent()
+                .ok_or("issuer socket has no parent directory")?;
+            validate_pinned_issuer_ancestors(parent, self.issuer_uid)?;
+        }
+        let request_bytes = serde_json::to_vec(request)?;
         if request_bytes.is_empty() || request_bytes.len() > MAX_REQUEST_BYTES {
             return Err("final-use authority request exceeds its bound".into());
         }
@@ -111,7 +118,7 @@ impl UnixAuthorityEndpointV1 {
         let response = timeout(self.issuer_timeout, exchange)
             .await
             .map_err(|_| "final-use authority request timed out")??;
-        Ok(serde_json::from_slice(&response)?)
+        Ok(response)
     }
 
     #[cfg(not(unix))]
