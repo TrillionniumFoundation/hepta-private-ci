@@ -1,0 +1,331 @@
+--- a/codex-rs/hepta-agentd/src/research_retained_tool_model.rs
++++ b/codex-rs/hepta-agentd/src/research_retained_tool_model.rs
+@@ -167,6 +167,15 @@
+     /// Pending, missing custody, guessed success or a request from past time.
+     pub(crate) async fn open_retained_tool_model_v1(&self,memory:&ResearchToolStateMemoryV1,operation:&str,
+         history:&ResearchToolStateHistoryV1,roles:&Arc<FileToolStateDatasetRolesV1>) -> Result<ResearchRetainedToolModelV1> {
++        let value = self.read_retained_tool_model_originals(operation, roles)?;
++        value.check_control(self,memory,history).await?;
++        Ok(value)
++    }
++
++    // Private reconstruction only. The public inference path above also checks
++    // every original current permission. Recovery can report a revoked record.
++    fn read_retained_tool_model_originals(&self,operation:&str,roles:&Arc<FileToolStateDatasetRolesV1>)
++        -> Result<ResearchRetainedToolModelV1> {
+         let namespace=self.0.namespace;namespace.check_current()?;let name=directory(operation)?;
+         let data=files::open_directory(&namespace._data,&name)?;let custody=files::open_directory(&namespace._custody,&name)?;
+         let raw=files::read(&data,"IDENTITY.json",64*1024)?;let identity:Identity=serde_json::from_slice(&raw)?;
+@@ -175,8 +184,7 @@
+         let (floor,observed)=open_available_floor(&custody,&digest(&raw))?;
+         let request=files::read(&data,"REQUEST.json",128*1024)?;let originals=files::read(&data,"ORIGINALS.bin",MAX_ORIGINALS)?;
+         let roles=roles.open_retained_model_role_originals(request_parts(&originals)?[4])?;
+-        let value=ResearchRetainedToolModelV1 {identity,observed,floor,data,custody,request,originals,roles};
+-        value.check_control(self,memory,history).await?;Ok(value)
++        Ok(ResearchRetainedToolModelV1 {identity,observed,floor,data,custody,request,originals,roles})
+     }
+ }
+ impl ResearchRetainedToolModelV1 {
+--- a/codex-rs/hepta-agentd/src/research_retained_tool_model_command.rs
++++ b/codex-rs/hepta-agentd/src/research_retained_tool_model_command.rs
+@@ -13,6 +13,7 @@
+     MakeAvailable {model_key:String,sources:Vec<ResearchToolOriginalReferenceV1>,windows:Vec<ResearchToolWindowReferenceV1>,available_until_unix_ms:u64},
+     Infer {model_key:String,request_key:String,query:ResearchToolOriginalReferenceV1,lifetime_ms:u64},
+     RevokeAvailability {model_key:String},
++    InspectAvailabilityRevocation {model_key:String, revocation_operation_id:String},
+ }
+ #[derive(Clone,Deserialize,Serialize)]
+ #[serde(deny_unknown_fields)]
+@@ -73,6 +74,13 @@
+                 Ok(json!({"model_key":model_key,"model_sha256":task.expected_payload_sha256,"complete_manifest_sha256":task.expected_manifest_sha256,
+                     "availability":availability,"model_use_granted":false,"new_parameters":false}))
+             }
++            ResearchRetainedToolModelActionV1::InspectAvailabilityRevocation {model_key,revocation_operation_id} => {
++                let publisher = publisher.into_inner();
++                let operation = StableId::new(revocation_operation_id)?;
++                publisher.inspect_model_revocation(
++                    memory, &history, &roles, model_key, &operation, consumer.identity_digest(),
++                ).await
++            }
+             ResearchRetainedToolModelActionV1::RevokeAvailability {model_key} => {
+                 let publisher = publisher.into_inner();
+                 let retained = publisher.open_retained_tool_model_v1(memory, model_key, &history, &roles).await?;
+--- a/codex-rs/hepta-agentd/src/research_retained_tool_model_revoke.rs
++++ b/codex-rs/hepta-agentd/src/research_retained_tool_model_revoke.rs
+@@ -5,44 +5,21 @@
+ };
+ use sha2::{Digest as _, Sha256};
+ 
+-/// Check the immutable reason and revocation against the original lease, including
+-/// every field of the updated record. Other leases may advance the store later.
+-fn read_revoked(
+-    admin: &AuthorityLeaseRegistry,
+-    original: &AuthorityLease,
+-    reason: [u8; 32],
+-    receipt: &RevocationReceipt,
+-) -> Result<serde_json::Value> {
+-    let next = original.revision.checked_add(1).ok_or("model A revision overflow")?;
+-    let row = admin.read_lease(&original.lease_id)?.ok_or("revoked model A missing")?;
+-    let tombstone = admin.read_revocation(&original.lease_id)?.ok_or("model A revocation missing")?;
+-    let t = &tombstone.revocation;
+-    let mut expected = original.clone();
+-    expected.revision = next;
+-    if row.lease != expected || row.store_revision < receipt.store_revision
+-        || receipt.lease_id != original.lease_id || receipt.authority_epoch != original.authority_epoch
+-        || receipt.previous_lease_revision != original.revision || receipt.lease_revision != next
+-        || receipt.reason_sha256 != reason || receipt.revoked_at_unix_ms == 0
+-        || t.schema_version != original.schema_version || t.lease_id != receipt.lease_id
+-        || t.authority_epoch != receipt.authority_epoch || t.lease_revision != receipt.lease_revision
+-        || t.store_revision != receipt.store_revision || t.reason_sha256 != reason
+-        || t.revoked_at_unix_ms != receipt.revoked_at_unix_ms
+-    {
+-        return Err("original model A, durable revocation and administrator receipt differ".into());
+-    }
+-    let verifier = admin.verifier();
+-    let stale = verifier.verify_use(&original.lease_id, original.revision, &original.binding);
+-    let current = verifier.verify_use(&original.lease_id, next, &original.binding);
+-    if !matches!(stale, Err(AuthorityLeaseError::RevisionMismatch))
+-        || !matches!(current, Err(AuthorityLeaseError::Revoked))
+-    {
+-        return Err("model purpose must reject both old and advanced revisions".into());
+-    }
+-    Ok(serde_json::json!({"lease":row, "revocation":tombstone,
+-        "original_revision_denial":"RevisionMismatch", "current_revision_denial":"Revoked"}))
+-}
++#[path="research_retained_tool_model_revoke_recovery.rs"]
++mod recovery;
++use recovery::{journal_name, read_revoked};
+ 
+ impl ResearchRetainedToolModelV1 {
++    fn revocation_intent(&self, operation: &StableId, consumer_digest: Digest32) -> serde_json::Value {
++        let lease = &self.identity.model_availability_lease;
++        serde_json::json!({
++            "schema":"hepta.retained-tool-model-purpose-revocation.v1",
++            "operation":operation.as_str(), "namespace":self.identity.namespace,
++            "identity_sha256":self.observed.identity_sha256, "availability_floor":self.observed,
++            "consumer_sha256":consumer_digest.to_string(), "original_model_availability":lease,
++        })
++    }
++
+     pub(crate) async fn revoke_model_availability(
+         &self,
+         artifact: &ResearchToolStateArtifactOwnerV1<'_>,
+@@ -64,16 +41,11 @@
+         if selected.lease() != lease {
+             return Err("the original acknowledged model-specific lease is required".into());
+         }
+-        let request = serde_json::json!({
+-            "schema":"hepta.retained-tool-model-purpose-revocation.v1",
+-            "operation":operation.as_str(), "namespace":self.identity.namespace,
+-            "identity_sha256":self.observed.identity_sha256, "availability_floor":self.observed,
+-            "consumer_sha256":consumer_digest.to_string(), "original_model_availability":lease,
+-        });
++        let request = self.revocation_intent(operation, consumer_digest);
+         let reason: [u8; 32] = Sha256::digest(serde_json::to_vec(&request)?).into();
+-        // One independent custody intent per model. A later caller must inspect
+-        // the authoritative registry if the process dies between CAS and archive.
+-        let directory = files::create_directory(&self.custody, "model-purpose-revocation")?;
++        // A crash cannot occupy every future withdrawal of this model. Each
++        // explicitly requested operation has its own immutable custody intent.
++        let directory = files::create_directory(&self.custody, &journal_name(operation))?;
+         archive(&directory, "INTENT.json", &request)?;
+         self.check_control(artifact, memory, history).await?;
+         let original = memory.admin.revoke(&lease.lease_id, lease.revision, reason);
+@@ -124,18 +96,37 @@
+         fixture, model_authority,
+     };
+     use std::cell::Cell;
++    use sha2::Digest as _;
+ 
+     #[tokio::test]
+     async fn model_purpose_revocation_fences_hot_token_and_survives_cold_owner_reopen() -> Result<()> {
+-        let (_temporary, namespace, root, memory, usage) = fixture("model-withdrawal").await?;
++        let (temporary, namespace, root, memory, usage) = fixture("model-withdrawal").await?;
+         let original_uses = [usage];
+         let plan = model_authority::purpose_plan(&namespace, &memory, &original_uses, "model-withdrawal").await?;
+         let lease = model_authority::issue_model_a(&namespace, &memory, &plan, "withdraw-this-model-only")?;
+         let before = memory.memory.current_anchor().await?;
++        let custody = files::create_root(&temporary.path().join("withdrawal-test-custody"))?;
++        let first = StableId::new("interrupted_before_cas")?;
++        let second = StableId::new("explicit_fresh_withdrawal")?;
++        let first_dir = files::create_directory(&custody, &journal_name(&first))?;
++        archive(&first_dir, "INTENT.json", &serde_json::json!({"operation":first.as_str()}))?;
++        let first_reason: [u8;32] = Sha256::digest(files::read(&first_dir,"INTENT.json",4096)?).into();
++        memory.close().await?;
++        let memory = namespace.open_tool_state_memory(&root).await?;
++        let pending = recovery::observe_registry(&memory.admin, &lease, first_reason)?;
++        assert_eq!(pending["status"], "ORIGINAL_LEASE_OBSERVED_CURRENT");
++        assert!(files::create_directory(&custody, &journal_name(&first)).is_err());
++        let second_dir = files::create_directory(&custody, &journal_name(&second))?;
++        archive(&second_dir, "INTENT.json", &serde_json::json!({"operation":second.as_str()}))?;
++        let reason: [u8;32] = Sha256::digest(files::read(&second_dir,"INTENT.json",4096)?).into();
+         let verifier = memory.admin.verifier();
+         let token = verifier.verify_use(&lease.lease_id, lease.revision, &lease.binding)?;
+-        let reason = [93; 32];
+         let receipt = memory.admin.revoke(&lease.lease_id, lease.revision, reason)?;
++        // An explicit mechanism check of the Registry CAS identity. The
++        // ordinary command and the recovery observer never invoke it twice.
++        assert_eq!(memory.admin.revoke(&lease.lease_id, lease.revision, reason)?, receipt);
++        assert!(matches!(memory.admin.revoke(&lease.lease_id, lease.revision, first_reason),
++                         Err(AuthorityLeaseError::Revoked)));
+         let entered = Cell::new(false);
+         assert!(matches!(verifier.with_verified_use(token, &lease.binding, || entered.set(true)),
+             Err(AuthorityLeaseError::Revoked)));
+@@ -145,6 +136,14 @@
+         memory.close().await?;
+ 
+         let reopened = namespace.open_tool_state_memory(&root).await?;
++        // The simulated crash retained the intent and the Registry commit;
++        // there is no archived caller return to use as a substitute.
++        assert!(files::read(&second_dir, "ORIGINAL-RETURN.json", 4096).is_err());
++        let matching = recovery::observe_registry(&reopened.admin, &lease, reason)?;
++        let competing = recovery::observe_registry(&reopened.admin, &lease, first_reason)?;
++        assert_eq!(matching["status"], "THIS_INTENT_REVOKED");
++        assert_eq!(competing["status"], "ANOTHER_INTENT_REVOKED");
++        assert_eq!(matching["revocation"], competing["revocation"]);
+         assert_eq!(read_revoked(&reopened.admin, &lease, reason, &receipt)?, original_readback);
+         assert!(read_revoked(&reopened.admin, &lease, [94; 32], &receipt).is_err());
+         let rejected = reopened.memory.retained_tool_model_boundary_v1(
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/research_retained_tool_model_revoke_recovery.rs
+@@ -0,0 +1,140 @@
++//! Read the original owner state after an interrupted withdrawal. No mutation is retried.
++use super::*;
++use codex_hepta_contracts::authority_lease::CapabilityRevocationReadV1;
++use sha2::Digest as _;
++
++#[derive(serde::Deserialize, serde::Serialize)]
++#[serde(deny_unknown_fields)]
++struct ArchivedAdminReturn {
++    returned: Option<RevocationReceipt>,
++    error: Option<String>,
++}
++
++pub(super) fn journal_name(operation: &StableId) -> String {
++    format!("model-purpose-revocation-{}", Digest32::of_bytes(operation.as_str().as_bytes()))
++}
++
++fn checked_tombstone(
++    admin: &AuthorityLeaseRegistry,
++    original: &AuthorityLease,
++    tombstone: &CapabilityRevocationReadV1,
++) -> Result<AuthorityLeaseReadV1> {
++    let next = original.revision.checked_add(1).ok_or("model A revision overflow")?;
++    let row = admin.read_lease(&original.lease_id)?.ok_or("revoked model A missing")?;
++    let t = &tombstone.revocation;
++    let mut expected = original.clone();
++    expected.revision = next;
++    if row.lease != expected || row.store_revision < t.store_revision || t.store_revision == 0
++        || t.schema_version != original.schema_version || t.lease_id != original.lease_id
++        || t.authority_epoch != original.authority_epoch || t.lease_revision != next
++        || t.reason_sha256 == [0;32] || t.revoked_at_unix_ms == 0
++    {
++        return Err("model lease and durable revocation disagree".into());
++    }
++    let verifier = admin.verifier();
++    let stale = verifier.verify_use(&original.lease_id, original.revision, &original.binding);
++    let advanced = verifier.verify_use(&original.lease_id, next, &original.binding);
++    if !matches!(stale, Err(AuthorityLeaseError::RevisionMismatch))
++        || !matches!(advanced, Err(AuthorityLeaseError::Revoked))
++    {
++        return Err("model purpose must reject both old and advanced revisions".into());
++    }
++    Ok(row)
++}
++
++pub(super) fn read_revoked(
++    admin: &AuthorityLeaseRegistry, original: &AuthorityLease, reason: [u8;32], receipt: &RevocationReceipt,
++) -> Result<serde_json::Value> {
++    let tombstone = admin.read_revocation(&original.lease_id)?.ok_or("model A revocation missing")?;
++    let row = checked_tombstone(admin, original, &tombstone)?;
++    let t = &tombstone.revocation;
++    if receipt.lease_id != t.lease_id || receipt.authority_epoch != t.authority_epoch
++        || receipt.previous_lease_revision != original.revision || receipt.lease_revision != t.lease_revision
++        || receipt.store_revision != t.store_revision || receipt.revoked_at_unix_ms != t.revoked_at_unix_ms
++        || receipt.reason_sha256 != reason || t.reason_sha256 != reason
++    {
++        return Err("original administrator receipt and durable revocation differ".into());
++    }
++    Ok(serde_json::json!({"lease":row, "revocation":tombstone,
++        "original_revision_denial":"RevisionMismatch", "current_revision_denial":"Revoked"}))
++}
++
++pub(super) fn observe_registry(
++    admin: &AuthorityLeaseRegistry, lease: &AuthorityLease, reason: [u8;32],
++) -> Result<serde_json::Value> {
++    match admin.read_revocation(&lease.lease_id)? {
++        Some(marker) => {
++            let row = checked_tombstone(admin, lease, &marker)?;
++            let status = if marker.revocation.reason_sha256 == reason {
++                "THIS_INTENT_REVOKED"
++            } else {
++                "ANOTHER_INTENT_REVOKED"
++            };
++            Ok(serde_json::json!({"status":status, "lease":row, "revocation":marker}))
++        }
++        None => {
++            let row = admin.read_lease(&lease.lease_id)?.ok_or("original model A absent; status unresolved")?;
++            if row.lease != *lease {
++                return Err("original model A changed during observation; status unresolved".into());
++            }
++            let verifier = admin.verifier();
++            let token = verifier.verify_use(&lease.lease_id, lease.revision, &lease.binding)?;
++            verifier.with_verified_use(token, &lease.binding, || ())?;
++            Ok(serde_json::json!({"status":"ORIGINAL_LEASE_OBSERVED_CURRENT",
++                                  "lease":row, "revocation":null}))
++        }
++    }
++}
++
++impl ResearchToolStateArtifactOwnerV1<'_> {
++    pub(crate) async fn inspect_model_revocation(
++        &self, memory: &ResearchToolStateMemoryV1, history: &ResearchToolStateHistoryV1,
++        roles: &Arc<FileToolStateDatasetRolesV1>, key: &str, operation: &StableId, consumer_digest: Digest32,
++    ) -> Result<serde_json::Value> {
++        let model = self.read_retained_tool_model_originals(key, roles)?;
++        model.check_files(self, memory, history)?;
++        memory.memory.current_anchor().await?;
++        model.roles.with_recorded_attestations(
++            |scope| self.0.require_tool_history_in_learning_scope(history, scope),
++            |gate| gate.recheck_observed_time(self.0.namespace.clock.now_unix_ms()?),
++        )??;
++        if consumer_digest.to_string() != model.identity.plan.model.consumer_identity_sha256.as_str() {
++            return Err("registered consumer differs from the original model".into());
++        }
++        let directory = files::open_directory(&model.custody, &journal_name(operation))?;
++        let original = files::read(&directory, "INTENT.json", MAX_REPORT)?;
++        if original != serde_json::to_vec(&model.revocation_intent(operation, consumer_digest))? {
++            return Err("independent original intent does not match the complete model, floor and operation".into());
++        }
++        let lease = &model.identity.model_availability_lease;
++        let expected = memory.memory.retained_tool_model_binding_v1(&model.identity.plan)?;
++        if expected != lease.binding {
++            return Err("original model-specific permission binding changed".into());
++        }
++        let reason = Sha256::digest(&original).into();
++        let archived: Result<serde_json::Value> = (|| {
++            let raw = files::read(&directory, "ORIGINAL-RETURN.json", MAX_REPORT)?;
++            let value: serde_json::Value = serde_json::from_slice(&raw)?;
++            let typed: ArchivedAdminReturn = serde_json::from_value(value.clone())?;
++            if serde_json::to_value(&typed)? != value || serde_json::to_vec(&value)? != raw
++                || typed.returned.is_some() == typed.error.is_some()
++            {
++                return Err("original administrator return changed".into());
++            }
++            if let Some(receipt) = typed.returned {
++                read_revoked(&memory.admin, lease, reason, &receipt)?;
++            }
++            Ok(value)
++        })();
++        let status = observe_registry(&memory.admin, lease, reason)?;
++        self.0.namespace.check_current()?;
++        Ok(serde_json::json!({
++            "schema":"hepta.retained-model-revocation-observation.v1",
++            "intent_sha256":digest(&original), "registry_observation":status,
++            "original_admin_return_if_archived":archived.as_ref().ok(),
++            "original_return_read_error":archived.err().map(|e|e.to_string()),
++            "model_use_granted":false, "new_admin_mutations":0, "worker_starts":0,
++            "retry_authorized":false, "adoption":"NO_ADOPTION",
++        }))
++    }
++}
