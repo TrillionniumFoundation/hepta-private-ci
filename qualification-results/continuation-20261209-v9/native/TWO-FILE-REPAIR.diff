@@ -1,0 +1,101 @@
+--- a/codex-rs/hepta-agentd/src/cognitive_retention_authority.rs
++++ b/codex-rs/hepta-agentd/src/cognitive_retention_authority.rs
+@@ -6,13 +6,13 @@
+ mod retained_use;
+ pub(crate) use retained_use::RegistryRetainedUseAuthorityV1;
+ #[path="cognitive_retained_model_authority.rs"]
+ mod model;
+ #[path="cognitive_retained_model_use_authority.rs"]
+ mod model_use;
+-pub(super) use model_use::RegistryRetainedModelUseAuthorityV1;
++pub(crate) use model_use::RegistryRetainedModelUseAuthorityV1;
+ 
+ enum RetentionPurposeV1 {
+     SourceHistoryOnly,
+     ConditionalToolModel {plan:super::super::retained_model::RetainedToolModelPlanV1},
+ }
+ 
+--- a/codex-rs/hepta-agentd/src/fresh_goal_error_recorded_provenance.rs
++++ b/codex-rs/hepta-agentd/src/fresh_goal_error_recorded_provenance.rs
+@@ -21,12 +21,20 @@
+ // Both alternatives are already decoded complete artifacts. No raw hash or
+ // caller-chosen recipe can enter the actual owner authentication below.
+ enum OriginalProfile<'a> {
+     FixedGen2(&'a DecodedFreshReadoutArtifactV1),
+     SelectedGen3(&'a DecodedContinuedReadoutArtifactV2),
+ }
++impl OriginalProfile<'_> {
++    fn file(&self,name:&str) -> Result<&[u8]> {
++        match self {
++            Self::FixedGen2(decoded)=>decoded.files.get(name),
++            Self::SelectedGen3(decoded)=>decoded.files.get(name),
++        }.map(Vec::as_slice).ok_or_else(||format!("original decoded provenance file absent: {name}").into())
++    }
++}
+ impl RegisteredSoftwareOutcomeOwnerV1 {
+     pub(crate) async fn prepare_original_readout_provenance_v2(self:&Arc<Self>,decoded:&DecodedFreshReadoutArtifactV1,
+         consumer:&FederationConsumerAccess) -> Result<OriginalReadoutProvenanceV2> {
+         self.prepare_exact_readout_provenance(OriginalProfile::FixedGen2(decoded),consumer).await
+     }
+     /// Historical selected gen3 facts only. The recorded Generator is checked
+@@ -40,25 +48,25 @@
+         self.prepare_exact_readout_provenance(OriginalProfile::SelectedGen3(decoded),consumer).await
+     }
+     async fn prepare_exact_readout_provenance(self:&Arc<Self>,profile:OriginalProfile<'_>,
+         consumer:&FederationConsumerAccess) -> Result<OriginalReadoutProvenanceV2> {
+         let started=std::time::Instant::now();
+         if consumer.agent_id()!=self.memory.owner_agent_id() {return Err("actual original readout consumer required".into());}
+-        let (root,files,artifact,model,expected_dataset,expected_native,recipe,uses)=match profile {
+-            OriginalProfile::FixedGen2(decoded)=>(decoded.root(),&decoded.files,decoded.digest(),decoded.readout_digest(),
++        let (root,artifact,model,expected_dataset,expected_native,recipe,uses)=match &profile {
++            OriginalProfile::FixedGen2(decoded)=>(decoded.root(),decoded.digest(),decoded.readout_digest(),
+                 decoded.model.metadata.dataset.parse::<Digest32>()?,decoded.model.metadata.native_dataset.parse::<Digest32>()?,
+                 dataset::DatasetProfileV2::FixedV1,"REPLAY-USES.json"),
+             OriginalProfile::SelectedGen3(decoded)=> {
+                 let metadata:serde_json::Value=serde_json::from_slice(decoded.original_model().metadata_bytes())?;
+-                (decoded.root(),&decoded.files,decoded.digest(),decoded.readout_digest(),
++                (decoded.root(),decoded.digest(),decoded.readout_digest(),
+                     metadata["dataset"].as_str().ok_or("original cumulative Dataset pin absent")?.parse::<Digest32>()?,
+                     decoded.native_dataset_digest()?,dataset::DatasetProfileV2::SelectedV2,"CONTINUATION-SOURCE-RETURN.json")
+             }
+         };
+         self.memory.current_anchor().await?;
+-        let archive=&files["COMPLETE-SOURCES.bin"];
++        let archive=profile.file("COMPLETE-SOURCES.bin")?;
+         let prefix:&[u8]=match recipe {dataset::DatasetProfileV2::FixedV1=>b"hepta.fresh-readout.original-Dataset-sources.v1",
+             dataset::DatasetProfileV2::SelectedV2=>selected_dataset::ARCHIVE_V2};
+         let mut tail=archive.strip_prefix(prefix).ok_or("original Dataset source profile differs")?;
+         let n=usize::try_from(u64::from_le_bytes(tail.get(..8).ok_or("original source count absent")?.try_into()?))?;tail=&tail[8..];
+         if !(1..=16).contains(&n) || frame(&mut tail)?!=root.payload() {return Err("exact authored root and bounded original source set required".into());}
+         let mut originals=Vec::new();let mut unique=BTreeSet::new();
+@@ -73,13 +81,13 @@
+                 dataset::DatasetProfileV2::FixedV1=>original::decode(root,memory,citations)?,
+                 dataset::DatasetProfileV2::SelectedV2=>original::decode_selected(root,memory,citations)?,
+             };
+             if actual.complete_source!=original {return Err("cold original bytes differ from actual current Memory and citations".into());}
+             originals.push(actual);
+         }
+-        let (receipt,evidence,payload)=freeze_wire::decode(&files["NATIVE-DATASET-FREEZE.json"])?;
++        let (receipt,evidence,payload)=freeze_wire::decode(profile.file("NATIVE-DATASET-FREEZE.json")?)?;
+         if frame(&mut tail)?!=payload || frame(&mut tail)?!=dataset::original_freeze_evidence(&receipt,&evidence)?
+             || receipt.inclusion_policy_digest!=Digest32::of_bytes(recipe.recipe().as_bytes()) {return Err("exact original Dataset freeze byte domains differ".into());}
+         let (freeze,proofs)=self.learning.try_with_writer(|writer| -> Result<_> {
+             let now=self.clock.now_unix_ms()?;
+             let freeze=writer.verify_recorded_dataset_freeze_v1(&receipt,&evidence,now)?;
+             if freeze.payload_digest()!=Digest32::of_bytes(&payload) {return Err("original freeze payload does not describe the real writer prefix".into());}
+@@ -102,13 +110,13 @@
+                 return Err("actual cumulative fixed and selected source design differs".into());
+             }
+         }
+         let digest=Digest32::of_bytes(&serde_json::to_vec(&(recipe.recipe(),root.digest().to_string(),receipt.snapshot.dataset_digest.to_string(),
+             Digest32::of_bytes(archive).to_string(),&rows))?);
+         if !tail.is_empty() || digest!=expected_dataset || receipt.snapshot.dataset_digest!=expected_native
+-            || serde_json::to_vec(&rows)?!=files["ROWS.json"] {return Err("actual cold source targets differ from trained native Dataset".into());}
++            || serde_json::to_vec(&rows)?.as_slice()!=profile.file("ROWS.json")? {return Err("actual cold source targets differ from trained native Dataset".into());}
+         self.memory.current_anchor().await?;
+         Ok(OriginalReadoutProvenanceV2 {owner:Arc::clone(self),root:root.clone(),freeze,originals,proofs,
+-            original_uses:files[uses].clone(),artifact,model,
++            original_uses:profile.file(uses)?.to_vec(),artifact,model,
+             preparation_elapsed_nanos:started.elapsed().as_nanos()})
+     }
+ }
