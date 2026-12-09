@@ -285,7 +285,7 @@ pub(crate) async fn revalidate_with_retrieval_context(
         retrieval_context_digest,
         ranker_policy_digest,
     )?;
-    core::revalidate_with_retrieval_context(
+    let response = core::revalidate_with_retrieval_context(
         store,
         owner,
         snapshot_digest,
@@ -297,7 +297,22 @@ pub(crate) async fn revalidate_with_retrieval_context(
         body_generation,
         current_retrieval,
     )
-    .await
+    .await?;
+    // Live authority and store checks can suspend beyond the original lease.
+    // Recheck the same generation lease after the final await before release.
+    validate_plan_lease(
+        context_plans,
+        owner,
+        body_generation,
+        snapshot_digest,
+        read_digest,
+        omitted_records,
+        items,
+        plan,
+        retrieval_context_digest,
+        ranker_policy_digest,
+    )?;
+    Ok(response)
 }
 
 fn authenticated_records(
@@ -407,14 +422,13 @@ fn register_plan_lease(
         .lock()
         .map_err(|_| conflict("context plan lease registry lock poisoned"))?;
     leases.retain(|_, value| value.expires_at > now);
-    if leases.len() >= CONTEXT_PLAN_LEASE_CAPACITY {
-        if let Some(oldest) = leases
+    if leases.len() >= CONTEXT_PLAN_LEASE_CAPACITY
+        && let Some(oldest) = leases
             .iter()
             .min_by_key(|(_, value)| value.expires_at)
             .map(|(key, _)| key.clone())
-        {
-            leases.remove(&oldest);
-        }
+    {
+        leases.remove(&oldest);
     }
     leases.insert(key, lease);
     Ok(())
