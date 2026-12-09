@@ -1,0 +1,21 @@
+{
+  "version": "memory-joint-v1",
+  "source_commit": "370059662c46ef258b6dac92a0bb95a5d0e63733",
+  "universe": 16, "question_bits": 4,
+  "distribution": "uniform independent word and subsequently announced binary-position query",
+  "independent_availability": true,
+  "primary_fraction_denominator": 16,
+  "grid_p16_c16": [[0,1],[8,0],[8,1],[8,4],[12,0],[12,1],[12,4],[16,0],[16,1],[16,4]],
+  "memory_bits": [0,1,2,3,4],
+  "objective_lex": ["expected wrong answer plus fee per attempted retrieval", "expected retrieval attempts"],
+  "main_p16_c16_bits": [12,1,2],
+  "primary_recon_tie": "smallest subset bitmask containing minimum word recursively",
+  "independent_method": "all unordered two-way splits per subuniverse then join two disjoint pairs; isolated binary with direct per-word costs",
+  "baselines": ["published B2 fixed encoding policy", "all five no-retrieval code distortions", "loss and attempts of systematic leading bits", "answer from last available source if free"],
+  "exact_validation": ["50 reconstructed partitions with independent per-word Fractions", "distinct 2+2 witness at main (equivalent witness acceptable)", "risk monotone in bits, availability, and fee", "read only at strict improvement", "old baseline exact risk reproduced without another owner run"],
+  "owner": "one call to unchanged parent_bench.real_calls using optimum main partition and main fractions; one SQLite reopen and one idempotent receipt replay; additionally save all committed receipt fields for read and verifier work units",
+  "cost_bounds": {"grid_points":10,"primary_curves":50,"independent_runs":1,"maximum_committed_retrievals":128,"maximum_committed_verifications":64,"maximum_replayed_owner_calls":1,"actual_neural_forwards":0,"actual_optimizer_steps":0,"old_microbenchmark_calls":0,"compiler_timeout_s_per_binary":30,"primary_timeout_s":100,"independent_timeout_s":35,"maximum_final_bytes_each":131072,"compute_timeout_seconds":240},
+  "failure_policy": "one science invocation in one provider submission; retain diagnostics and partial data, do not rerun for a desired result",
+  "resource": "HeptaRuntime ready Kaggle CPU preferred, then a fresh ready Colab CPU with zero active kernels; no existing runtime binding",
+  "evidence_files": ["joint-optimization.json.gz","joint-owner.json.gz"]
+}
