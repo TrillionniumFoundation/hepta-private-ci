@@ -9,6 +9,7 @@ pub mod cell_batch;
 pub mod cell_worker;
 pub mod durable_control;
 mod neuron_feature;
+pub mod sequence_feature_v3;
 mod shared_feature_snapshot;
 pub mod shared_feature_v2;
 
