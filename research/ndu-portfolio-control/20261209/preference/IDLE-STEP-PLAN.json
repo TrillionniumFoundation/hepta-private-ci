@@ -1,0 +1,13 @@
+{
+  "name": "Sensitivity of real 560-input conditional-policy effect to step rewards",
+  "status": "Secondary evaluation with previously observed physical paths. Profile choices fixed here before rescoring these four effects.",
+  "profiles": [
+    "0",
+    "1/32",
+    "25/760",
+    "1/16"
+  ],
+  "fixed_policies": "Original fresh3186 confirmation altered groups and exactly cancelling unchanged groups. No retraining, target redefinition, policy selection, additional path or provider slot.",
+  "proof": "For an identity step on a root-revealed unchanged output, H(f)=1/E(1/(1+k+f)) satisfies 1<=H'(f)<=9/8. Per additional minimum 25 credits, b-9/8*25/760 <= delta[H(f)+bD] <= b-25/760. Therefore b<=25/760 precludes utility gain from appending cheap idle steps at known outcome; b=1/16 rewards them strictly.",
+  "calculation": "Use actual independently bounded physical terminal z for each two-seed arm, old frozen tangency anchors. Conditional-W difference bounded by cross Jensen lower and tangent upper envelopes per cluster. Predictable center for each profile is G_{D1 b}(u1)-G_{D0 b}(u0) clipped to its signed score range. Five fixed fractions [0.05,0.1,0.2,0.4,0.7] times inverse maximal weighted width; one simultaneous finite-sample family across both directions and all four fixed b: log(40/.05). Carry exact stratum physical root-z errors into mean and variance. Report W sign and outward U using the known W range. Primary original efficacy specified elsewhere."
+}
