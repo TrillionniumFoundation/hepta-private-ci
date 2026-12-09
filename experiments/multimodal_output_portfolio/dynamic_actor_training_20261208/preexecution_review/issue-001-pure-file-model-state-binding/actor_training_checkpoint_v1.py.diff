@@ -1,0 +1,20 @@
+--- first-design/actor_training_checkpoint_v1.py
++++ current-draft/actor_training_checkpoint_v1.py
+@@ -83,6 +83,7 @@
+     receipt = {"schema": c.PROFILE + ".checkpoint-receipt", **packet, "binding": binding,
+         "completed_updates": completed, "initial_numerical_sha256": initial_identity,
+         "frozen_parameters_and_buffers_sha256": frozen_sha256, "parent": parent,
++        "model_identity": execution,
+         "numerical_state_sha256": numerical_identity(model, optimizer), "history_sha256": c.identity(history),
+         "logical_randomness_sha256": c.identity(payload["logical_randomness"]),
+         "SGD_momentum_state_is_empty_not_missing": True, "all_accumulated_gradients_None": True,
+@@ -118,7 +119,8 @@
+     optimizer = optimizer_for(model); optimizer.load_state_dict(payload["optimizer"])
+     history = copy.deepcopy(payload["history"])
+     execution = validate_state(model, optimizer, history, completed, binding)
+-    c.require(execution == payload["execution"] and frozen_identity(model) == receipt["frozen_parameters_and_buffers_sha256"]
++    c.require(execution == payload["execution"] == receipt["model_identity"]
++              and frozen_identity(model) == receipt["frozen_parameters_and_buffers_sha256"]
+               and numerical_identity(model, optimizer) == receipt["numerical_state_sha256"]
+               and q.tensor_digest(optimizer.state_dict()) == q.tensor_digest(payload["optimizer"])
+               and torch.equal(global_rng, torch.get_rng_state()), "Cold restoration changed scientific state or global RNG")

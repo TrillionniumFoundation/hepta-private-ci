@@ -1,0 +1,11 @@
+--- first-design/actor_training_step_v1.py
++++ current-draft/actor_training_step_v1.py
+@@ -121,7 +121,7 @@
+             "actual_actor_parameter_displacement_L2": math.sqrt(math.fsum(float((p-old_parameters[n]).square().sum())
+                                                                for n, p in named)),
+             "changed_actor_tensor_names": [name for name, p in named if q.tensor_digest(p) != q.tensor_digest(old_parameters[name])],
+-            "model_after": actor.model_identity(model), "all_accumulated_gradients_None": True,
++            "model_before": before, "model_after": actor.model_identity(model), "all_accumulated_gradients_None": True,
+             "TRAIN_namespace": c.data_law("TRAIN")["namespace"], "validation_opened": False, "TEST_opened": False,
+             "common_innovations_after_model_divergence_do_not_mean_same_trajectories": True,
+             "changing_parameter_steps_are_not_variance_replicates_or_training_benefit_proof": True,

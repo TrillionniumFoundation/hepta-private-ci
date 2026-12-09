@@ -1,0 +1,21 @@
+{
+  "Torch_imports": 0,
+  "candidate_source_modified_by_reviewer": false,
+  "data_constructor_calls": 0,
+  "declared_environment_sha256": "7ac453e7d60281a7e9f9a085cff1c0be9e8ffcb0cc936ed4ed870830a0213e2d",
+  "declared_global_default_dtype": "torch.float32",
+  "evidence": "runtime_identity returns str(torch.get_default_dtype()); runner sets float64 before estimator.verify_dependencies, which requires the exact18-field7ac environment pinned with float32. Base snapshot contains no setter that restores float32. Previous qualified dynamic outer only sets thread counts and deterministic algorithms.",
+  "impact": "A newly dispatched original training task would fail runtime admission before model/data construction, so the draft must be revised before sealing or provider dispatch.",
+  "native_calls": 0,
+  "optimizer_updates": 0,
+  "prior_review_scope": "Seven-source static review e2f2ac did not include this subsequently completed runner or final protocol; the attempted runner review was interrupted by the input-pin revision and no passing runner-review artifact was written.",
+  "protocol_sha256": "cdef5d33522080ceec815e07c48d45846552c081cc9a24aab3f71f597741e754",
+  "provider_calls": 0,
+  "required_fix": "Remove this new global default-dtype mutation, keeping the known actual globalfloat32/modelFP64 profile; preserve original draft source/diff/pins and rerun only pure-file artifact binding. Do not replace the registered environment to accommodate the accidental change.",
+  "runner_assigned_global_default_dtype": "torch.float64",
+  "runner_sha256": "a3f7adb9577030db1ae5b06ff822bf9e453ba29d04fdaa1a1258366721f5780d",
+  "runtime_reader_relative_path": "experiments/multimodal_output_portfolio/joint_hepta_20261029/temporal_fitting_contract_v1.py",
+  "runtime_reader_source_sha256": "a55df72cd6e45fa73382eb9da52035c0a336c4fb645b28a5cfb847e362de7b5e",
+  "schema": "hepta.dynamic-actor-training.control-blocking-static-review.v1",
+  "status": "blocked_preexecution_default_dtype_conflicts_with_frozen_environment"
+}

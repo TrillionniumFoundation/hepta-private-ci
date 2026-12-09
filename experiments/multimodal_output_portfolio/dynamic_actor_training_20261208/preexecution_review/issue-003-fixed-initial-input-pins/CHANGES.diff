@@ -1,0 +1,25 @@
+--- before/actor_training_admission_v1.py
++++ current/actor_training_admission_v1.py
+@@ -15,6 +15,10 @@
+     "OFFICIAL_ATTEMPTED_LEDGER.json": "67a21a2ca91da4bc5fd08320ca79b285e1d2320c5554c7eecafd93981d7e9a59",
+     "SCIENTIFIC_FILES_QUALIFIED.json": "f54533ed5175a2389afc70693d4a32c57ef9d06821032e24b7f0919eaf8dc7f0",
+ }
++FIXED_INPUTS = {"BASE_SOURCE_MANIFEST.json": c.BASE_SOURCE_SHA,
++    "CHECKPOINTS.json": "8c9886d38db879fe86a6904e1c19ba19f5ed604d5db89231ef9adf4d5277c9e0",
++    "PUBLIC_SOURCES.json": "216b5e3c513b5d46a6b14284bb675e731a1c9443102355d21bc071783f26d147",
++    "KAGGLE_ENVIRONMENT_PROBE.json": "60fc3b68cb6d6e700d1952e09f675624f25d810ef23f87cd58baef125ab2ff13"}
+ RESOURCES = {"provider_job_seconds": 600, "input_and_science_seconds": 480, "retention_reserved_seconds": 120,
+     "complete_export_max_bytes": 128*2**20, "complete_export_max_files": 32, "archive_part_max_bytes": 8*2**20,
+     "owned_raw_archive_copies_and_all_inputs_max_bytes": 2*2**30, "dispatch_minimum_free_bytes": 8*2**30,
+@@ -102,6 +106,11 @@
+ 
+ def verify_inputs(root, protocol):
+     c.require(inventory(root) == protocol["input_files"], "Complete sealed input member set/bytes changed")
++    for name, pin in FIXED_INPUTS.items():
++        c.require(c.sha(regular(root, name)) == pin, "Fixed base/ancestor/public-source/environment input changed")
++    checkpoints = json.loads(regular(root, "CHECKPOINTS.json").read_bytes())["checkpoints"]
++    c.require(protocol["ancestor_inputs"] == [row for row in checkpoints if row["label"] in c.ANCESTORS],
++              "New TRAIN ancestors differ from the exact two original public inputs")
+     probe = json.loads(regular(root, "KAGGLE_ENVIRONMENT_PROBE.json").read_bytes())
+     c.require(probe["environment"] == protocol["environment"], "The actual parent environment probe differs")
+     qualification = {}

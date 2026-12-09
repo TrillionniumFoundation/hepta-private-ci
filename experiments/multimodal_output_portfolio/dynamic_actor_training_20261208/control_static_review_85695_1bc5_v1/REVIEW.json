@@ -1,0 +1,162 @@
+{
+  "candidate_source_modified": false,
+  "executed_pure_file_checks": {
+    "TRAIN_distinct_potential_seeds": 1024,
+    "TRAIN_validation_overlap": false,
+    "actual_initial_models": [
+      {
+        "ancestor": "hepta-17-32",
+        "model_identity": {
+          "actor_uniform_score_square_bound": 66,
+          "all_buffers_sha256": "c55ea2a80dc52f0ff0590d81c367f88a5554c320de01ece6a5c00ee718a3443d",
+          "config": {
+            "boundary": "direct",
+            "controller_width": 32,
+            "core_profile": "hepta.output-portfolio.sampled-interval-end-core.log-complement.v4",
+            "core_random_stream": "runtime_owned",
+            "depth": 1,
+            "execution_profile": "hepta.joint-generation.sampled-control-state.log-complement.v4",
+            "matched_to": "full_public",
+            "mode": "dual",
+            "numerical_precision": "cpu_float64",
+            "observation": "full_public",
+            "token_limit": 16,
+            "width": 32
+          },
+          "eval_mode": true,
+          "parameters_sha256": "c6bdc0649541a2062f41470b7dc2501015db09d9390ebd3faf223fd96fd88966",
+          "trainable_parameters": [
+            "actor.2.weight",
+            "actor.2.bias"
+          ]
+        },
+        "qualification_sha256": "e656124d7c4ab4965eaffa3bab1133a17c10ad97045ce0a9ce1cbc9c5d2d165d"
+      },
+      {
+        "ancestor": "ordinary-17-32",
+        "model_identity": {
+          "actor_uniform_score_square_bound": 66,
+          "all_buffers_sha256": "c55ea2a80dc52f0ff0590d81c367f88a5554c320de01ece6a5c00ee718a3443d",
+          "config": {
+            "boundary": "direct",
+            "controller_width": 32,
+            "core_profile": "hepta.output-portfolio.sampled-interval-end-core.log-complement.v4",
+            "core_random_stream": "runtime_owned",
+            "depth": 1,
+            "execution_profile": "hepta.joint-generation.sampled-control-state.log-complement.v4",
+            "matched_to": "full_public",
+            "mode": "ordinary",
+            "numerical_precision": "cpu_float64",
+            "observation": "full_public",
+            "token_limit": 16,
+            "width": 32
+          },
+          "eval_mode": true,
+          "parameters_sha256": "2b37b628b6bf9babc57ce66b800160b388ca35b5e76d40eea54b9137166c1dd2",
+          "trainable_parameters": [
+            "actor.2.weight",
+            "actor.2.bias"
+          ]
+        },
+        "qualification_sha256": "9aa269674f08491b45fd725000b18899ea8a39cd594a290b180cf9de39c274a6"
+      }
+    ],
+    "actual_parent_qualification_pins": {
+      "full_original_collection/OFFICIAL_ATTEMPTED_LEDGER.json": "67a21a2ca91da4bc5fd08320ca79b285e1d2320c5554c7eecafd93981d7e9a59",
+      "full_original_collection/QUALIFIED.json": "a01f89f1732507fc891bb76c9a0ec36bf38ceb95b3d4684bd05a641dc9444ac1",
+      "full_original_collection/scientific_files/SCIENTIFIC_FILES_QUALIFIED.json": "f54533ed5175a2389afc70693d4a32c57ef9d06821032e24b7f0919eaf8dc7f0"
+    },
+    "contract_only_import": true,
+    "planned_tasks": 22,
+    "readouts": 6,
+    "seven_AST_parses": true,
+    "source_pins_stable_before_after": true,
+    "updates": 16,
+    "validation_distinct_seeds_with_intentional_data_aliases": 104
+  },
+  "full_source_read": true,
+  "math_and_wiring": [
+    "Two selected estimators target the same ideal gradient of Phi_8(q)=sum_{n=1}^8(1-q)^n/n. Full-root iid stopping gives coefficient [1-(1-q)^8]/q; no substitution of log H for H is hidden in this registered target.",
+    "Frozen content generator and first actor layer leave only the last linear actor trainable. Per-path conditional action scores are differentiated once each and compared with explicit softmax scores; their sum gives the complete pair actor LR score.",
+    "Both native paths finish before private-target and canonical pair evaluation. X=(5-a1-a2+b)/6 uses actual media and complete text RB; complete-data expectation is inside the reciprocal moment. No generator-gradient claim is made.",
+    "Own-excluded D=((b-a1)S1+(b-a2)S2)/6 uses the existing other-path conditional-mean-zero baseline. -sum over the stopped complete roots estimates the same Phi_8 gradient; no universal variance-reduction claim.",
+    "All-eight-failure root-success gradient is an explicit zero tensor; own-excluded and centered cycles can be nonzero on that cap. Ordinary failures remain exceptions and retain prefixes, never become cap zeros or replacement roots.",
+    "SGD maximize=True with lr=.001, momentum/weight-decay/clipping disabled and foreach/fused disabled. Actual output is checked against old.add_(-gradient,alpha=-lr), matching the declared ascent arithmetic. Unused STOP/verify rows stay byte-identical.",
+    "For B=sqrt(66), root-success norm <=6B and stopped own-excluded norm <=8B; averaging two estimates preserves the same bound. These are ideal analytic limits plus explicit finite machine admission tolerance, not a universal machine theorem.",
+    "Steps at changing parameters are not variance replicates. Arm seeds are intentionally paired but paths can differ after updates. Readout reports raw q and proper-score means, no unbiased reciprocal claim or training-superiority claim."
+  ],
+  "pending": [
+    "run_actor_training_v1.py has not yet been reviewed; source initialization, full scientific input/environment gate, original predecessor loading, globalRNG preservation and dispatch/failure wrapper remain to be checked.",
+    "Final source/protocol/plan/bundle and operational producer/retainer/final ledger are not approved by this draft review.",
+    "No actual neural execution, optimizer update, training improvement, positive-flow general NDU or global optimum follows from this static review."
+  ],
+  "prior_static_attempt": {
+    "observed_new_admission_sha256": "85695ed0f78952a4a76bb3c168ff3fbd96057b69de15f8473111284245f27c98",
+    "original_admission_sha256": "6c0c92eadf6ca2a1019295040e5b741ba49b55151ea6e338941812520ff39fea",
+    "original_traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 16, in <module>\nAssertionError",
+    "outcome": "pin_guard_rejected_in_progress_author_revision_before_import_or_scientific_work",
+    "resolution": "New288-line admission and new156-line collector fully read; five numerical/contract sources unchanged; this review binds the new pins."
+  },
+  "schema": "hepta.dynamic-actor-training.control-static-review.v1",
+  "source_files": [
+    {
+      "bytes": 20950,
+      "lines": 288,
+      "path": "actor_training_admission_v1.py",
+      "sha256": "85695ed0f78952a4a76bb3c168ff3fbd96057b69de15f8473111284245f27c98"
+    },
+    {
+      "bytes": 8538,
+      "lines": 127,
+      "path": "actor_training_checkpoint_v1.py",
+      "sha256": "aa3244fff5d2e4db6a94ef4ac940a7221f232b6c9606ac4ece75aeba37d67789"
+    },
+    {
+      "bytes": 10256,
+      "lines": 182,
+      "path": "actor_training_contract_v1.py",
+      "sha256": "cc32ec1f30a76e529972bc183b81da87654b64a4d8b4d61956720bbab3ac9610"
+    },
+    {
+      "bytes": 13544,
+      "lines": 197,
+      "path": "actor_training_estimator_v1.py",
+      "sha256": "b02af205c48b60c85ea2ba142f731189edc9833cf8c18205c4e82df81d7067f1"
+    },
+    {
+      "bytes": 6158,
+      "lines": 86,
+      "path": "actor_training_readout_v1.py",
+      "sha256": "f0d1ca4e110045b6ea7bda1382f9c6877b4fba3a31ffd16ca2edd56119aa21d0"
+    },
+    {
+      "bytes": 11401,
+      "lines": 151,
+      "path": "actor_training_step_v1.py",
+      "sha256": "a6b4501b709e6116e3d87cce14eda2e363d52530b6bb0cf8f425e8802a3ae844"
+    },
+    {
+      "bytes": 11567,
+      "lines": 156,
+      "path": "collect_actor_training_v1.py",
+      "sha256": "1bc5e543bffd610cc1dad2fb0ed22f49410db9614db0454de705bbdd9771641b"
+    }
+  ],
+  "state_and_admission": [
+    "Complete checkpoint stores model, all buffers, config/modes/trainable scope, deliberately empty SGD state, complete update history and counter-derived next-stream identity. Updated sidecar model_identity is checked on restore; STEP model_before links before/after without Torch.",
+    "One optimizer call is preceded by two complete estimates and durable raw-gradient/attempt receipts. Failure captures live model, buffers, optimizer, accumulated gradients and commit status. Partial failures cannot pass full scientific inventory admission.",
+    "Collector requires exact ordered16 updates,4 complete chains, identical full before/previous-after checkpoint sidecars, unique original provider identities and admitted predecessor hashes.",
+    "All16 actual updates must pass full scientific and original operational admissions before a cohort gate is created. It compares initial numerical/empty-SGD identity and frozen buffers across arms, then selects exactly2 initial and4 endpoint states.",
+    "Final collection re-derives the same cohort and requires all6 readouts to consume that original gate. Each readout uses8 complete pairs without acceptance filtering; full22 scientific collection explicitly still awaits final operational attempted-ledger admission.",
+    "Readout autograd count is zero and derivative packet slots are None. Reused path still computes actor forwards, analytic scores and last-layer graphs; those actual operations are included in counts."
+  ],
+  "status": "no_blocking_issue_in_seven_draft_modules_runner_final_protocol_and_operations_pending",
+  "work_counts": {
+    "Torch_imports": 0,
+    "data_constructors": 0,
+    "native_calls": 0,
+    "optimizer_updates": 0,
+    "provider_calls": 0,
+    "random_draws": 0
+  }
+}

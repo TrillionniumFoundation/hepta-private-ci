@@ -1,0 +1,17 @@
+{
+  "Torch_imports": 0,
+  "actual_frozen_default_dtype": "torch.float32",
+  "correction": "Remove only the global-default-dtype assignment; preserve explicit CPU FP64 models/scientific tensors and the actual18-field environment.",
+  "data_calls": 0,
+  "found_by": "control_theory independent static review",
+  "incorrect_new_runner_setting": "torch.set_default_dtype(torch.float64)",
+  "old_29_member_draft_preserved": true,
+  "old_draft_protocol_sha256": "cdef5d33522080ceec815e07c48d45846552c081cc9a24aab3f71f597741e754",
+  "old_draft_source_sha256": "18d84b6552219d94352842749005eb3b3f5db838de591260c982751c01d1934f",
+  "old_seal_script_v1_must_not_execute": true,
+  "optimizer_updates": 0,
+  "provider_calls": 0,
+  "reason": "runtime_identity reads process-global default_dtype, so fixed7ac admission would reject before model construction",
+  "runner_before_sha256": "a3f7adb9577030db1ae5b06ff822bf9e453ba29d04fdaa1a1258366721f5780d",
+  "status": "deterministic_preexecution_runtime_identity_blocker"
+}

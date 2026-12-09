@@ -1,0 +1,11 @@
+--- before/run_actor_training_v1.py
++++ current/run_actor_training_v1.py
+@@ -172,7 +172,7 @@
+                             source_manifest_sha256=protocol["source_manifest_sha256"])
+         stage = "model_initialization_or_complete_cold_restore"; construction_attempted = True
+         if prepared["entry"] is not None:
+-            from experiments.multimodal_output_portfolio.joint_hepta_20261029.sampled_bridge_v3 import load_sampled_ancestor
++            from experiments.multimodal_output_portfolio.joint_hepta_20261029.sampled_branch_worker_v3 import load_sampled_ancestor
+             model, imported = load_sampled_ancestor(args.ancestor_root, prepared["entry"])
+             c.write_json(root / "ANCESTOR_IMPORT_ORIGINAL.json", imported)
+             actor.configure_last_layer_actor(model); optimizer = checkpoint_module.optimizer_for(model); history = []
