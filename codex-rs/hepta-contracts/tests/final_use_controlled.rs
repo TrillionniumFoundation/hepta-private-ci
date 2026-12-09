@@ -357,3 +357,346 @@ fn a_valid_denying_feed_advances_the_owner_even_when_this_claim_is_refused() {
     );
     assert_eq!(reopened.capacity().unwrap().used_nonces, 0);
 }
+
+#[test]
+fn cloned_owner_shares_consumption_but_other_owner_cannot_enter_its_token() {
+    let f = Fixture::new();
+    let other = Fixture::new();
+    let envelope = f.keys.envelope(12);
+    let binding = &envelope.grant.grant.binding;
+    let sibling = f.authority.clone();
+    let token = f.authority.claim_controlled(&envelope, binding).unwrap();
+    assert_eq!(
+        sibling.claim_controlled(&envelope, binding).unwrap_err(),
+        FinalUseError::AlreadyClaimed
+    );
+    let original_capacity = f.authority.capacity().unwrap();
+    assert_eq!(original_capacity.used_nonces, 1);
+    assert_eq!(sibling.capacity().unwrap(), original_capacity);
+    let calls = std::cell::Cell::new(0);
+    assert_eq!(
+        other
+            .authority
+            .with_verified_effect(token, binding, || calls.set(1)),
+        Err(FinalUseError::BindingMismatch)
+    );
+    assert_eq!(calls.get(), 0);
+    other.assert_unclaimed();
+}
+
+#[test]
+fn unknown_external_cas_preserves_the_original_fail_closed_recovery() {
+    let f = Fixture::new();
+    let envelope = f.keys.envelope(13);
+    f.frontier.fail_after_cas.store(true, Ordering::SeqCst);
+    assert_eq!(
+        f.authority
+            .claim_controlled(&envelope, &envelope.grant.grant.binding)
+            .unwrap_err(),
+        FinalUseError::Unavailable
+    );
+    assert_eq!(
+        f.authority.capacity().unwrap_err(),
+        FinalUseError::Unavailable
+    );
+    assert_eq!(
+        std::fs::read(f.directory.path().join("authority.claims")).unwrap(),
+        Vec::<u8>::new()
+    );
+    drop(f.authority);
+    assert_eq!(
+        FinalUseAuthority::open_state_dir_with_control_profile(
+            f.directory.path(),
+            f.profile,
+            head(),
+            f.clock,
+            f.frontier,
+        )
+        .unwrap_err(),
+        FinalUseError::AntiRollbackViolation
+    );
+}
+
+#[test]
+fn original_active_effect_fence_still_orders_signed_revocation() {
+    let f = Fixture::new();
+    let envelope = f.keys.envelope(14);
+    let binding = &envelope.grant.grant.binding;
+    let token = f.authority.claim_controlled(&envelope, binding).unwrap();
+    let mut next = head();
+    next.revision += 1;
+    next.revoked_grant_ids
+        .insert(envelope.grant.grant.grant_id.clone());
+    let signed = f.keys.feed(next.clone(), NOW + 30_000);
+    assert_eq!(
+        f.authority.with_verified_effect(token, binding, || {
+            assert_eq!(
+                f.authority
+                    .refresh_controlled_revocations(&signed)
+                    .unwrap_err(),
+                FinalUseError::DispatchInProgress
+            );
+            23
+        }),
+        Ok(23)
+    );
+    f.authority.refresh_controlled_revocations(&signed).unwrap();
+    assert_eq!(f.authority.revocation_head().unwrap(), next);
+}
+
+#[test]
+fn future_feed_and_unavailable_owner_clock_refuse_before_claim() {
+    let f = Fixture::new();
+    let envelope = f.keys.envelope(15);
+    f.clock.set(NOW - 2_000);
+    assert_eq!(
+        f.authority
+            .claim_controlled(&envelope, &envelope.grant.grant.binding)
+            .unwrap_err(),
+        FinalUseError::ControlNotYetValid
+    );
+    f.assert_unclaimed();
+    f.clock.unavailable.store(true, Ordering::SeqCst);
+    assert_eq!(
+        f.authority
+            .claim_controlled(&envelope, &envelope.grant.grant.binding)
+            .unwrap_err(),
+        FinalUseError::Unavailable
+    );
+    f.assert_unclaimed();
+}
+
+#[test]
+fn real_file_frontier_cold_reopen_retains_profile_and_nonce_history() {
+    let keys = Keys::default();
+    let profile = keys.profile();
+    let local = private_tempdir();
+    let external = private_tempdir();
+    let clock = Arc::new(Clock::default());
+    clock.set(NOW);
+    let frontier = Arc::new(
+        FileAuthorityFrontierStoreV1::create(
+            std::fs::File::open(external.path()).unwrap(),
+            OWNER.into(),
+            profile.initial_frontier(&head()).unwrap(),
+        )
+        .unwrap(),
+    );
+    let authority = FinalUseAuthority::open_state_dir_with_control_profile(
+        local.path(),
+        profile.clone(),
+        head(),
+        clock.clone(),
+        frontier.clone(),
+    )
+    .unwrap();
+    let original_claims = std::fs::read(local.path().join("authority.claims")).unwrap();
+    let envelope = keys.envelope(16);
+    let token = authority
+        .claim_controlled(&envelope, &envelope.grant.grant.binding)
+        .unwrap();
+    authority
+        .with_verified_effect(token, &envelope.grant.grant.binding, || ())
+        .unwrap();
+    let retained = authority.frontier().unwrap();
+    drop(authority);
+    drop(frontier);
+    let frontier = Arc::new(
+        FileAuthorityFrontierStoreV1::open(
+            std::fs::File::open(external.path()).unwrap(),
+            OWNER.into(),
+        )
+        .unwrap(),
+    );
+    assert_eq!(frontier.load(OWNER).unwrap(), retained);
+    assert_eq!(
+        FinalUseAuthority::open_state_dir_with_issuer_keys(
+            local.path(),
+            OWNER.into(),
+            keys.issuer_keys(),
+            head(),
+            clock.clone(),
+            frontier.clone(),
+        )
+        .unwrap_err(),
+        FinalUseError::InvalidTrust
+    );
+    let changed = FinalUseControlProfileV1::new(
+        OWNER.into(),
+        keys.issuer_keys(),
+        "replacement-approver".into(),
+        vec![Keys::control_key(&keys.approver, "approval-key")],
+        DISTRIBUTOR.into(),
+        vec![Keys::control_key(&keys.distributor, "feed-key")],
+    )
+    .unwrap();
+    assert_ne!(changed.digest(), profile.digest());
+    assert_eq!(
+        FinalUseAuthority::open_state_dir_with_control_profile(
+            local.path(),
+            changed,
+            head(),
+            clock.clone(),
+            frontier.clone(),
+        )
+        .unwrap_err(),
+        FinalUseError::InvalidTrust
+    );
+    let reopened = FinalUseAuthority::open_state_dir_with_control_profile(
+        local.path(),
+        profile.clone(),
+        head(),
+        clock.clone(),
+        frontier.clone(),
+    )
+    .unwrap();
+    assert_eq!(reopened.frontier().unwrap(), retained);
+    assert_eq!(
+        reopened
+            .claim_controlled(&envelope, &envelope.grant.grant.binding)
+            .unwrap_err(),
+        FinalUseError::AlreadyClaimed
+    );
+    drop(reopened);
+    // Restore only the old local journal in this isolated fixture, leaving the
+    // independently held file frontier untouched. No fresh owner is admitted.
+    std::fs::write(local.path().join("authority.claims"), original_claims).unwrap();
+    assert_eq!(
+        FinalUseAuthority::open_state_dir_with_control_profile(
+            local.path(),
+            profile,
+            head(),
+            clock,
+            frontier,
+        )
+        .unwrap_err(),
+        FinalUseError::AntiRollbackViolation
+    );
+}
+
+#[test]
+fn profile_rejects_cross_role_key_reuse_and_legacy_external_floor() {
+    let keys = Keys::default();
+    for (approval_key, feed_key) in [
+        (&keys.issuer, &keys.distributor),
+        (&keys.approver, &keys.issuer),
+        (&keys.approver, &keys.approver),
+    ] {
+        assert_eq!(
+            FinalUseControlProfileV1::new(
+                OWNER.into(),
+                keys.issuer_keys(),
+                APPROVER.into(),
+                vec![Keys::control_key(approval_key, "approval-key")],
+                DISTRIBUTOR.into(),
+                vec![Keys::control_key(feed_key, "feed-key")],
+            )
+            .unwrap_err(),
+            FinalUseError::InvalidTrust
+        );
+    }
+    let clock = Arc::new(Clock::default());
+    clock.set(NOW);
+    let frontier = Arc::new(Frontier::new(
+        FinalUseFrontier::for_initial_head(&head()).unwrap(),
+        clock.clone(),
+    ));
+    let local = private_tempdir();
+    assert_eq!(
+        FinalUseAuthority::open_state_dir_with_control_profile(
+            local.path(),
+            keys.profile(),
+            head(),
+            clock,
+            frontier,
+        )
+        .unwrap_err(),
+        FinalUseError::AntiRollbackViolation
+    );
+}
+
+#[test]
+fn legacy_claim_preserves_frozen_c3_journal_frontier_and_witness_bytes() {
+    // Fixed algebraic oracle from 622e9da, not a claim that the old binary ran.
+    // Exercise the real constructor, claim, effect entry, and cold file reopen.
+    let keys = Keys::default();
+    let directory = private_tempdir();
+    let clock = Arc::new(Clock::default());
+    clock.set(NOW);
+    let initial = FinalUseFrontier::for_initial_head(&head()).unwrap();
+    assert_eq!(
+        initial.state_sha256,
+        [
+            29, 202, 217, 188, 202, 243, 9, 88, 65, 240, 229, 132, 4, 150, 44, 176, 82, 127, 245,
+            40, 83, 24, 180, 139, 239, 136, 139, 72, 240, 161, 6, 61
+        ]
+    );
+    let frontier = Arc::new(Frontier::new(initial, clock.clone()));
+    let authority = FinalUseAuthority::open_state_dir_with_issuer_keys(
+        directory.path(),
+        OWNER.into(),
+        keys.issuer_keys(),
+        head(),
+        clock.clone(),
+        frontier.clone(),
+    )
+    .unwrap();
+    let envelope = keys.envelope(17);
+    // A controlled envelope cannot upgrade a legacy owner implicitly.
+    assert_eq!(
+        authority
+            .claim_controlled(&envelope, &envelope.grant.grant.binding)
+            .unwrap_err(),
+        FinalUseError::ControlProfileMismatch
+    );
+    let token = authority
+        .claim(&envelope.grant, &envelope.grant.grant.binding)
+        .unwrap();
+    assert_eq!(
+        token.witness_sha256(),
+        [
+            154, 191, 8, 84, 183, 220, 213, 177, 193, 92, 126, 20, 243, 208, 207, 24, 251, 110, 9,
+            163, 165, 108, 22, 198, 122, 236, 144, 188, 64, 198, 249, 240
+        ]
+    );
+    assert_eq!(
+        authority.frontier().unwrap().state_sha256,
+        [
+            193, 201, 137, 32, 199, 85, 114, 23, 143, 123, 251, 236, 85, 243, 50, 159, 115, 209,
+            36, 86, 195, 55, 122, 156, 43, 228, 241, 215, 122, 244, 49, 23
+        ]
+    );
+    assert_eq!(
+        authority.with_verified_effect(token, &envelope.grant.grant.binding, || 19),
+        Ok(19)
+    );
+    let expected_state = r#"{"schema":3,"signer_id":"controlled-issuer","trust":{"IssuerKeyRing":[18,147,150,240,236,201,191,188,77,79,209,180,104,56,66,213,204,77,250,246,145,154,142,32,112,183,45,91,251,59,121,118]},"head":{"authority_epoch":7,"revision":1,"revoked_grant_ids":[]}}"#;
+    assert_eq!(
+        std::fs::read(directory.path().join("authority.json")).unwrap(),
+        expected_state.as_bytes()
+    );
+    let mut expected_claim = EPOCH.to_be_bytes().to_vec();
+    expected_claim.extend_from_slice(&[17; 32]);
+    assert_eq!(
+        std::fs::read(directory.path().join("authority.claims")).unwrap(),
+        expected_claim
+    );
+    let retained = authority.frontier().unwrap();
+    drop(authority);
+    let reopened = FinalUseAuthority::open_state_dir_with_issuer_keys(
+        directory.path(),
+        OWNER.into(),
+        keys.issuer_keys(),
+        head(),
+        clock,
+        frontier,
+    )
+    .unwrap();
+    assert_eq!(reopened.frontier().unwrap(), retained);
+    assert_eq!(
+        reopened
+            .claim(&envelope.grant, &envelope.grant.grant.binding)
+            .unwrap_err(),
+        FinalUseError::AlreadyClaimed
+    );
+}
