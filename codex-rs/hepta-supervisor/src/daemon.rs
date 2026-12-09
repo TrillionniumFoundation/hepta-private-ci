@@ -120,6 +120,10 @@ use crate::daemon_protocol::SupervisordResponse;
 #[cfg(unix)]
 use crate::signed_authority::authority_epoch_for_supervisor_epoch;
 
+#[cfg(all(test, unix))]
+#[path = "daemon_signed_outcome_tests.rs"]
+mod signed_outcome_tests;
+
 #[cfg(unix)]
 const CONNECTION_CAPACITY: usize = 64;
 #[cfg(unix)]
