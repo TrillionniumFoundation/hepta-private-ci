@@ -1,0 +1,958 @@
+{
+  "adoption": false,
+  "calibration_or_new_tasks": false,
+  "cost": {
+    "analytic_cohort_rows": 0,
+    "analytic_output_positions": 0,
+    "center_reproductions": 0,
+    "changed_weight_multiplications": 0,
+    "dual_vertex_products": 0,
+    "matched_center_array_bytes": 0,
+    "matched_center_head_arrays": 0,
+    "npy_file_bytes": 0,
+    "npy_raw_bytes": 0,
+    "npy_read": 0,
+    "source_bytes": 54719995,
+    "stage_archive_bytes": 48454239,
+    "stage_npz": 4,
+    "stage_npz_bytes": 4074555,
+    "stage_output_arrays": 116,
+    "stage_output_raw_bytes": 4261504,
+    "stage_records": 8,
+    "tars_read": 8
+  },
+  "cpu_before_output_ns": 364190935,
+  "evidence_scope": "actual 4 eligible coupled finite programs on the same 12-point TRAIN cohort; 8 analytic ineligible preserved",
+  "head_cost": {
+    "array_hash_bytes": 0,
+    "cache_checks": 0,
+    "cache_hits": 0,
+    "cpu_seconds": 0,
+    "design_label_equations": 0,
+    "design_target_positions": 0,
+    "evaluation_added_finite_positions": 40,
+    "evaluation_target_positions": 16384,
+    "evaluations": 8,
+    "fit_attempts": 0,
+    "fit_cpu_seconds": 0,
+    "fit_returns": 0,
+    "fit_seconds": 0,
+    "matrix_multiplies": 0,
+    "predict_matmuls": 8,
+    "rank_svd_attempts": 0,
+    "rank_svd_cpu_seconds": 0,
+    "rank_svd_returns": 0,
+    "rank_svd_seconds": 0,
+    "rms_calls": 0,
+    "rms_feature_positions": 0,
+    "rms_target_positions": 0,
+    "seconds": 0,
+    "target_scalar_equations": 0
+  },
+  "maxrss_kib": 60052,
+  "new_physical_trajectories": 0,
+  "old_physical_cost_reference": "native_theta_full64_fd_two_scale_v1 actual 120 trajectories already charged",
+  "rows": [
+    {
+      "actual_evaluations": 0,
+      "decision": "NO_STRICT_RESTRICTED_DIRECTION",
+      "point": "s930823-860201__hcsn"
+    },
+    {
+      "actual_evaluations": 0,
+      "decision": "NO_STRICT_RESTRICTED_DIRECTION",
+      "point": "s930823-860201__tanh"
+    },
+    {
+      "actual_common_contrast": [
+        5e-05,
+        -1.0003594457888465e-05
+      ],
+      "actual_evaluations": 2,
+      "actual_minus_predicted_J": -5.774074549514517e-09,
+      "actual_parameter_delta": -5e-05,
+      "applied_role": "existing two output families, no new latent state",
+      "axis": "theta",
+      "center_baseline": {
+        "J": 0.002982098072052467,
+        "data": 0.0028569479928229453,
+        "mesh": 1.554272545525793e-06,
+        "objective_units": "old TRAIN target RMS; sum outputs /512",
+        "physical_risk_view_family": [
+          [
+            4.6052507898212997e-10,
+            5.34321824097455e-06
+          ],
+          [
+            4.5885221676932223e-10,
+            5.3395129096139104e-06
+          ]
+        ],
+        "ridge": 0.00012359580668399627,
+        "risk_units": "original head.output_scale",
+        "risk_view_family": [
+          [
+            2.822540453868437e-07,
+            0.0016575920493722943
+          ],
+          [
+            2.806338725762224e-07,
+            0.0016567799350647807
+          ]
+        ]
+      },
+      "center_six": [
+        0.002982098072052467,
+        2.822540453868437e-07,
+        0.0016575920493722943,
+        2.806338725762224e-07,
+        0.0016567799350647807,
+        1.554272545525793e-06
+      ],
+      "changed_gain_by_family": [
+        3.999640554211154e-05,
+        6.000359445788847e-05
+      ],
+      "coupled_all_six_strict_vs_center": false,
+      "coupled_minus_center": [
+        -1.4778024502119097e-07,
+        1.0675524640924317e-10,
+        -1.2648260358624937e-07,
+        1.934847899550391e-10,
+        -1.2006026318218607e-07,
+        -1.6641520748776097e-10
+      ],
+      "coupled_minus_state_only": [
+        -2.788687540437873e-10,
+        -4.072581183455374e-09,
+        -1.0388682497803128e-08,
+        2.219658464732044e-09,
+        -3.0624770358533837e-09,
+        1.8172737560650035e-10
+      ],
+      "coupled_mixed_vs_center": false,
+      "coupled_six": [
+        0.002981950291807446,
+        2.8236080063325293e-07,
+        0.001657465566768708,
+        2.8082735736617743e-07,
+        0.0016566598748015986,
+        1.5541061303183053e-06
+      ],
+      "coupled_vs_center_failed_rows": [
+        "risk_0_0",
+        "risk_1_0"
+      ],
+      "eligibility": "ELIGIBLE",
+      "head_quadratic_J_prediction": 1.0389565367088695e-08,
+      "linear_plus_pure_head_quadratic_J_prediction": -1.4200617047167645e-07,
+      "metrics": {
+        "coupled": {
+          "J": 0.002981950291807446,
+          "data": 0.002856785817620189,
+          "mesh": 1.5541061303183053e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              4.599570486922231e-10,
+              5.3429838354780995e-06
+            ],
+            [
+              4.5840779286455366e-10,
+              5.339297276736944e-06
+            ]
+          ],
+          "ridge": 0.00012361036805693854,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              2.8236080063325293e-07,
+              0.001657465566768708
+            ],
+            [
+              2.8082735736617743e-07,
+              0.0016566598748015986
+            ]
+          ]
+        },
+        "state_only": {
+          "J": 0.0029819505706762,
+          "data": 0.002856800839589261,
+          "mesh": 1.5539244029426988e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              4.662486146761179e-10,
+              5.343019114898258e-06
+            ],
+            [
+              4.5600978462028867e-10,
+              5.339319224917212e-06
+            ]
+          ],
+          "ridge": 0.00012359580668399627,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              2.864333818167083e-07,
+              0.0016574759554512058
+            ],
+            [
+              2.786076989014454e-07,
+              0.0016566629372786344
+            ]
+          ]
+        }
+      },
+      "originals": {
+        "arrays": 29,
+        "bytes": 1018600,
+        "file": "s930823-860201__ordinary_linear.npz",
+        "sha256": "785b47e2639531f0cac5a9c9716fcb9f5b9170e9cce9fe06efd52b0f45de0be8"
+      },
+      "point": "s930823-860201__ordinary_linear",
+      "references": [
+        {
+          "archive": {
+            "bytes": 5586807,
+            "sha256": "186906027089356281c2136427e050d6014961915f92223afdec5c1af7aa13be"
+          },
+          "context": "860201__ordinary_linear__0.025",
+          "feature": {
+            "bytes": 462976,
+            "dtype": "<f8",
+            "kind": "original_array",
+            "member": "0110-trace_read__full_feature.npy",
+            "name": "trace_read__full_feature",
+            "raw_bytes": 462848,
+            "raw_sha256": "7b7ac48c7551609adc0b0434c58c8a8608117da6dfa72a780adfa84594b9cc3f",
+            "sha256": "d72c9356ae8eefe53233f4e40d04b9ab924dbc3e650a14f618f5861377e6f2a1",
+            "shape": [
+              64,
+              4,
+              226
+            ]
+          },
+          "stage": "036-s930823-860201__ordinary_linear-minus_half-mesh0",
+          "stage_record": {
+            "bytes": 121542,
+            "sha256": "72f13a17f4cf930e52de4f89228cdb30643ee29c65480942101891a750a390bf"
+          },
+          "theta": -5e-05
+        },
+        {
+          "archive": {
+            "bytes": 6527270,
+            "sha256": "0c0562a4d18bbe0a434c33dac9617964186ac996ed309273426505a1389e1e4c"
+          },
+          "context": "860201__ordinary_linear__0.0125",
+          "feature": {
+            "bytes": 462976,
+            "dtype": "<f8",
+            "kind": "original_array",
+            "member": "0110-trace_read__full_feature.npy",
+            "name": "trace_read__full_feature",
+            "raw_bytes": 462848,
+            "raw_sha256": "a439273dd70ee619ed6c2e1180ce880ec78fa0a43ccda0b9889fc40299d3bf68",
+            "sha256": "9811602a33968e30f68a65265397b7b7ce6c4b6f9bea7013a20909b95a066c68",
+            "shape": [
+              64,
+              4,
+              226
+            ]
+          },
+          "stage": "037-s930823-860201__ordinary_linear-minus_half-mesh1",
+          "stage_record": {
+            "bytes": 127146,
+            "sha256": "8288424d1b816ae8a24467e9d432c1b84bb101a7fff9b4a859272b966ff73fbc"
+          },
+          "theta": -5e-05
+        }
+      ],
+      "state_only_mixed_vs_center": false,
+      "state_only_six": [
+        0.0029819505706762,
+        2.864333818167083e-07,
+        0.0016574759554512058,
+        2.786076989014454e-07,
+        0.0016566629372786344,
+        1.5539244029426988e-06
+      ]
+    },
+    {
+      "actual_evaluations": 0,
+      "decision": "NO_STRICT_RESTRICTED_DIRECTION",
+      "point": "s930823-860203__hcsn"
+    },
+    {
+      "actual_evaluations": 0,
+      "decision": "NO_STRICT_RESTRICTED_DIRECTION",
+      "point": "s930823-860203__tanh"
+    },
+    {
+      "actual_common_contrast": [
+        5e-05,
+        -1.00376741733494e-05
+      ],
+      "actual_evaluations": 2,
+      "actual_minus_predicted_J": -5.772741659200183e-09,
+      "actual_parameter_delta": -5e-05,
+      "applied_role": "existing two output families, no new latent state",
+      "axis": "theta",
+      "center_baseline": {
+        "J": 0.00299366662028792,
+        "data": 0.002866054603284837,
+        "mesh": 1.5461944320699118e-06,
+        "objective_units": "old TRAIN target RMS; sum outputs /512",
+        "physical_risk_view_family": [
+          [
+            4.566867567380809e-10,
+            5.362170420687933e-06
+          ],
+          [
+            4.544440696479701e-10,
+            5.358684951285938e-06
+          ]
+        ],
+        "ridge": 0.00012606582257101306,
+        "risk_units": "original head.output_scale",
+        "risk_view_family": [
+          [
+            2.923253236248738e-07,
+            0.0016620852520681094
+          ],
+          [
+            2.9032033246955087e-07,
+            0.0016613140956099133
+          ]
+        ]
+      },
+      "center_six": [
+        0.00299366662028792,
+        2.923253236248738e-07,
+        0.0016620852520681094,
+        2.9032033246955087e-07,
+        0.0016613140956099133,
+        1.5461944320699118e-06
+      ],
+      "changed_gain_by_family": [
+        3.99623258266506e-05,
+        6.0037674173349404e-05
+      ],
+      "coupled_all_six_strict_vs_center": false,
+      "coupled_minus_center": [
+        -1.4263848894819492e-07,
+        1.5366696669585464e-10,
+        -1.2423494302835764e-07,
+        2.4079020564923787e-10,
+        -1.1777890903947978e-07,
+        -1.6660387991232438e-10
+      ],
+      "coupled_minus_state_only": [
+        -2.740610420895462e-10,
+        -4.24959954997884e-09,
+        -1.0600221503516416e-08,
+        2.3813933365317183e-09,
+        -3.175536820478053e-09,
+        1.8053911044085609e-10
+      ],
+      "coupled_mixed_vs_center": false,
+      "coupled_six": [
+        0.0029935239817989717,
+        2.9247899059156963e-07,
+        0.001661961017125081,
+        2.905611226752001e-07,
+        0.0016611963167008738,
+        1.5460278281899995e-06
+      ],
+      "coupled_vs_center_failed_rows": [
+        "risk_0_0",
+        "risk_1_0"
+      ],
+      "eligibility": "ELIGIBLE",
+      "head_quadratic_J_prediction": 1.0392243634218175e-08,
+      "linear_plus_pure_head_quadratic_J_prediction": -1.3686574728899474e-07,
+      "metrics": {
+        "coupled": {
+          "J": 0.0029935239817989717,
+          "data": 0.0028658972675343636,
+          "mesh": 1.5460278281899995e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              4.5626247346858945e-10,
+              5.361946075508134e-06
+            ],
+            [
+              4.540862685331396e-10,
+              5.358479752955923e-06
+            ]
+          ],
+          "ridge": 0.0001260806864364179,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              2.9247899059156963e-07,
+              0.001661961017125081
+            ],
+            [
+              2.905611226752001e-07,
+              0.0016611963167008738
+            ]
+          ]
+        },
+        "state_only": {
+          "J": 0.0029935242558600137,
+          "data": 0.0028659125859999213,
+          "mesh": 1.5458472890795586e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              4.6278303955287354e-10,
+              5.361982332823692e-06
+            ],
+            [
+              4.514354089987598e-10,
+              5.358501852551202e-06
+            ]
+          ],
+          "ridge": 0.00012606582257101306,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              2.967285901415485e-07,
+              0.0016619716173465846
+            ],
+            [
+              2.881797293386684e-07,
+              0.0016611994922376943
+            ]
+          ]
+        }
+      },
+      "originals": {
+        "arrays": 29,
+        "bytes": 1018521,
+        "file": "s930823-860203__ordinary_linear.npz",
+        "sha256": "e916139e8cf617729c5d044d4fd3e237ae1480db23137a2cc2e2cb745c757f9a"
+      },
+      "point": "s930823-860203__ordinary_linear",
+      "references": [
+        {
+          "archive": {
+            "bytes": 5585044,
+            "sha256": "022b454f2c6ab4f1e4166e05ec61e0b0b31401fafdf44b42ae8e440a4c3a0c37"
+          },
+          "context": "860203__ordinary_linear__0.025",
+          "feature": {
+            "bytes": 462976,
+            "dtype": "<f8",
+            "kind": "original_array",
+            "member": "0110-trace_read__full_feature.npy",
+            "name": "trace_read__full_feature",
+            "raw_bytes": 462848,
+            "raw_sha256": "3e365cac23af9507eb0bbef44a5379bbdd42a3eb077aca293521bcac1f56f0da",
+            "sha256": "460fc0daad0762da50a8da10840775291b896a0c7afaacb87774a19fa8fd1020",
+            "shape": [
+              64,
+              4,
+              226
+            ]
+          },
+          "stage": "072-s930823-860203__ordinary_linear-minus_half-mesh0",
+          "stage_record": {
+            "bytes": 124138,
+            "sha256": "2246a364a2b7ba704bac791bfc66b93c9721d18ae0b7850f199354d6278512fa"
+          },
+          "theta": -5e-05
+        },
+        {
+          "archive": {
+            "bytes": 6525532,
+            "sha256": "6c19f30ac00777ad582f3310891a14a553c16d3bb03b470c6499b2f23d704029"
+          },
+          "context": "860203__ordinary_linear__0.0125",
+          "feature": {
+            "bytes": 462976,
+            "dtype": "<f8",
+            "kind": "original_array",
+            "member": "0110-trace_read__full_feature.npy",
+            "name": "trace_read__full_feature",
+            "raw_bytes": 462848,
+            "raw_sha256": "f704a503f8f5845d0432cd15f3b6fe21c5ddf1eb6a0a5dc1053fceb585a3e56d",
+            "sha256": "1085582260f362e0f1c39321c1367ba6f11b1988678300dbe54135c6ff91ee94",
+            "shape": [
+              64,
+              4,
+              226
+            ]
+          },
+          "stage": "073-s930823-860203__ordinary_linear-minus_half-mesh1",
+          "stage_record": {
+            "bytes": 129736,
+            "sha256": "aca002104f3d0ec30c85a2d5bacaf1c29f0c6d32b6f8a7bc0ed6d64cc88dee1e"
+          },
+          "theta": -5e-05
+        }
+      ],
+      "state_only_mixed_vs_center": false,
+      "state_only_six": [
+        0.0029935242558600137,
+        2.967285901415485e-07,
+        0.0016619716173465846,
+        2.881797293386684e-07,
+        0.0016611994922376943,
+        1.5458472890795586e-06
+      ]
+    },
+    {
+      "actual_evaluations": 0,
+      "decision": "NO_STRICT_RESTRICTED_DIRECTION",
+      "point": "s930827-860201__hcsn"
+    },
+    {
+      "actual_evaluations": 0,
+      "decision": "NO_STRICT_RESTRICTED_DIRECTION",
+      "point": "s930827-860201__tanh"
+    },
+    {
+      "actual_common_contrast": [
+        -7.47071918456546e-05,
+        4.6115331734355685e-05
+      ],
+      "actual_evaluations": 2,
+      "actual_minus_predicted_J": -8.078615786573544e-09,
+      "actual_parameter_delta": 5e-05,
+      "applied_role": "existing two output families, no new latent state",
+      "axis": "theta",
+      "center_baseline": {
+        "J": 0.006865766131094626,
+        "data": 0.006584704991538797,
+        "mesh": 2.8149627970282246e-06,
+        "objective_units": "old TRAIN target RMS; sum outputs /512",
+        "physical_risk_view_family": [
+          [
+            6.415045692922679e-10,
+            1.0793532783843719e-05
+          ],
+          [
+            6.39783735270495e-10,
+            1.0785253642113676e-05
+          ]
+        ],
+        "ridge": 0.00027824617675880107,
+        "risk_units": "original head.output_scale",
+        "risk_view_family": [
+          [
+            4.0167350998747344e-07,
+            0.004723393085539671
+          ],
+          [
+            3.9998872528383995e-07,
+            0.0047213231696376185
+          ]
+        ]
+      },
+      "center_six": [
+        0.006865766131094626,
+        4.0167350998747344e-07,
+        0.004723393085539671,
+        3.9998872528383995e-07,
+        0.0047213231696376185,
+        2.8149627970282246e-06
+      ],
+      "changed_gain_by_family": [
+        -2.8591860111298913e-05,
+        -0.00012082252358001028
+      ],
+      "coupled_all_six_strict_vs_center": true,
+      "coupled_minus_center": [
+        -6.365902236607837e-07,
+        -8.40559065734484e-10,
+        -3.372991854355342e-07,
+        -3.992692146704673e-10,
+        -3.571680377107908e-07,
+        -8.606912501484047e-11
+      ],
+      "coupled_minus_state_only": [
+        1.8515472862377924e-08,
+        3.097426729506545e-09,
+        8.602807242009264e-08,
+        -4.176308130753382e-09,
+        6.780113751426314e-08,
+        -6.623191164281217e-10
+      ],
+      "coupled_mixed_vs_center": true,
+      "coupled_six": [
+        0.006865129540870965,
+        4.0083295092173895e-07,
+        0.0047230557863542355,
+        3.995894560691695e-07,
+        0.004720966001599908,
+        2.8148767279032098e-06
+      ],
+      "coupled_vs_center_failed_rows": [],
+      "eligibility": "ELIGIBLE",
+      "head_quadratic_J_prediction": 3.073103109093722e-08,
+      "linear_plus_pure_head_quadratic_J_prediction": -6.285116078742102e-07,
+      "metrics": {
+        "coupled": {
+          "J": 0.006865129540870965,
+          "data": 0.006584134435541119,
+          "mesh": 2.8148767279032098e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              6.390361615024945e-10,
+              1.0793116273096704e-05
+            ],
+            [
+              6.385023532517896e-10,
+              1.0784796484362622e-05
+            ]
+          ],
+          "ridge": 0.0002781802286019436,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              4.0083295092173895e-07,
+              0.0047230557863542355
+            ],
+            [
+              3.995894560691695e-07,
+              0.004720966001599908
+            ]
+          ]
+        },
+        "state_only": {
+          "J": 0.006865111025398103,
+          "data": 0.006584049309592282,
+          "mesh": 2.815539047019638e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              6.357441969210542e-10,
+              1.0792833792519604e-05
+            ],
+            [
+              6.435338067803367e-10,
+              1.0784547347157816e-05
+            ]
+          ],
+          "ridge": 0.00027824617675880107,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              3.977355241922324e-07,
+              0.004722969758281815
+            ],
+            [
+              4.0376576419992287e-07,
+              0.0047208982004623935
+            ]
+          ]
+        }
+      },
+      "originals": {
+        "arrays": 29,
+        "bytes": 1018737,
+        "file": "s930827-860201__ordinary_linear.npz",
+        "sha256": "bc2b9f6fbe5b42e9b56c12dfcc7df3c471369ba3b7b9d2b17df5afdee9caf44d"
+      },
+      "point": "s930827-860201__ordinary_linear",
+      "references": [
+        {
+          "archive": {
+            "bytes": 5586852,
+            "sha256": "73ad17baf1632e8d5ed41e72e18b58ef0dc100aff40fda5b5c0dc09fc4e38887"
+          },
+          "context": "860201__ordinary_linear__0.025",
+          "feature": {
+            "bytes": 462976,
+            "dtype": "<f8",
+            "kind": "original_array",
+            "member": "0110-trace_read__full_feature.npy",
+            "name": "trace_read__full_feature",
+            "raw_bytes": 462848,
+            "raw_sha256": "8a59eef3332e73f2deaa7e2df979cb9ad89cb68dfb8ee80eecf8e05881fa3551",
+            "sha256": "3349d8473ef2a3f966d316a891a6263f6ccf4ed93fe7c1dc04916cc5ca85c2a4",
+            "shape": [
+              64,
+              4,
+              226
+            ]
+          },
+          "stage": "106-s930827-860201__ordinary_linear-plus_half-mesh0",
+          "stage_record": {
+            "bytes": 126706,
+            "sha256": "aa2cd8a48fa1d6bc20f81718a3716550524e73e725c79a4d80ede48f02bf3e3a"
+          },
+          "theta": 5e-05
+        },
+        {
+          "archive": {
+            "bytes": 6526687,
+            "sha256": "b67608797176643b271852f6177200f638c0a91d8f75ac66d9e6ec3b52237c14"
+          },
+          "context": "860201__ordinary_linear__0.0125",
+          "feature": {
+            "bytes": 462976,
+            "dtype": "<f8",
+            "kind": "original_array",
+            "member": "0110-trace_read__full_feature.npy",
+            "name": "trace_read__full_feature",
+            "raw_bytes": 462848,
+            "raw_sha256": "66c4f96ffeb86fc7454f54a90025cb242ce0e87216e86b4cc8e036e8fef2863b",
+            "sha256": "f66c749b9a82523ad5acb738d3e0e759f89f7bacaa9a788b87751a65705f7c43",
+            "shape": [
+              64,
+              4,
+              226
+            ]
+          },
+          "stage": "107-s930827-860201__ordinary_linear-plus_half-mesh1",
+          "stage_record": {
+            "bytes": 132323,
+            "sha256": "7163cf87335c6140c24663b4d28f45463abd94840c0d3c2570498ee85e03eae4"
+          },
+          "theta": 5e-05
+        }
+      ],
+      "state_only_mixed_vs_center": false,
+      "state_only_six": [
+        0.006865111025398103,
+        3.977355241922324e-07,
+        0.004722969758281815,
+        4.0376576419992287e-07,
+        0.0047208982004623935,
+        2.815539047019638e-06
+      ]
+    },
+    {
+      "actual_evaluations": 0,
+      "decision": "NO_STRICT_RESTRICTED_DIRECTION",
+      "point": "s930827-860203__hcsn"
+    },
+    {
+      "actual_evaluations": 0,
+      "decision": "NO_STRICT_RESTRICTED_DIRECTION",
+      "point": "s930827-860203__tanh"
+    },
+    {
+      "actual_common_contrast": [
+        -7.322147825440717e-05,
+        4.411364200149891e-05
+      ],
+      "actual_evaluations": 2,
+      "actual_minus_predicted_J": -7.862454822768445e-09,
+      "actual_parameter_delta": 5e-05,
+      "applied_role": "existing two output families, no new latent state",
+      "axis": "theta",
+      "center_baseline": {
+        "J": 0.006887618581568565,
+        "data": 0.006611131059955444,
+        "mesh": 2.8758330359994385e-06,
+        "objective_units": "old TRAIN target RMS; sum outputs /512",
+        "physical_risk_view_family": [
+          [
+            5.130989800688658e-10,
+            1.0848072919105506e-05
+          ],
+          [
+            5.11065771037415e-10,
+            1.0840908745494014e-05
+          ]
+        ],
+        "ridge": 0.00027361168857712077,
+        "risk_units": "original head.output_scale",
+        "risk_view_family": [
+          [
+            3.566218546859724e-07,
+            0.004743758101889853
+          ],
+          [
+            3.546780464829034e-07,
+            0.0047418837001583225
+          ]
+        ]
+      },
+      "center_six": [
+        0.006887618581568565,
+        3.566218546859724e-07,
+        0.004743758101889853,
+        3.546780464829034e-07,
+        0.0047418837001583225,
+        2.8758330359994385e-06
+      ],
+      "changed_gain_by_family": [
+        -2.910783625290826e-05,
+        -0.00011733512025590608
+      ],
+      "coupled_all_six_strict_vs_center": true,
+      "coupled_minus_center": [
+        -6.356380439932058e-07,
+        -4.987346953473438e-10,
+        -3.386708397768584e-07,
+        -1.8240568840075715e-10,
+        -3.579439696041811e-07,
+        -6.767912436092527e-11
+      ],
+      "coupled_minus_state_only": [
+        1.713386182412846e-08,
+        3.307600073723548e-09,
+        8.24159374695696e-08,
+        -4.316925873575245e-09,
+        6.472432068863748e-08,
+        -6.57355967812905e-10
+      ],
+      "coupled_mixed_vs_center": true,
+      "coupled_six": [
+        0.006886982943524572,
+        3.5612311999062507e-07,
+        0.004743419431050076,
+        3.5449564079450263e-07,
+        0.004741525756188718,
+        2.8757653568750775e-06
+      ],
+      "coupled_vs_center_failed_rows": [],
+      "eligibility": "ELIGIBLE",
+      "head_quadratic_J_prediction": 2.913485485808497e-08,
+      "linear_plus_pure_head_quadratic_J_prediction": -6.277755891704373e-07,
+      "metrics": {
+        "coupled": {
+          "J": 0.006886982943524572,
+          "data": 0.006610558594657572,
+          "mesh": 2.8757653568750775e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              5.112446840070023e-10,
+              1.084765826077631e-05
+            ],
+            [
+              5.101657887757134e-10,
+              1.0840451960328896e-05
+            ]
+          ],
+          "ridge": 0.0002735485835101244,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              3.5612311999062507e-07,
+              0.004743419431050076
+            ],
+            [
+              3.5449564079450263e-07,
+              0.004741525756188718
+            ]
+          ]
+        },
+        "state_only": {
+          "J": 0.0068869658096627475,
+          "data": 0.006610477698372784,
+          "mesh": 2.8764227128428904e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              5.077400600332656e-10,
+              1.0847384368756793e-05
+            ],
+            [
+              5.154292032635269e-10,
+              1.0840213387470372e-05
+            ]
+          ],
+          "ridge": 0.00027361168857712077,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              3.528155199169015e-07,
+              0.004743337015112607
+            ],
+            [
+              3.5881256666807787e-07,
+              0.00474146103186803
+            ]
+          ]
+        }
+      },
+      "originals": {
+        "arrays": 29,
+        "bytes": 1018697,
+        "file": "s930827-860203__ordinary_linear.npz",
+        "sha256": "adb6fcf7a96d9b5f07663c0d1636d779db45e0dc0bfb29b6ffac357d358b4342"
+      },
+      "point": "s930827-860203__ordinary_linear",
+      "references": [
+        {
+          "archive": {
+            "bytes": 5587887,
+            "sha256": "47ad3a945ffe9e3647ba8a874ed7590d29d186971587256c0fe91344180a1024"
+          },
+          "context": "860203__ordinary_linear__0.025",
+          "feature": {
+            "bytes": 462976,
+            "dtype": "<f8",
+            "kind": "original_array",
+            "member": "0110-trace_read__full_feature.npy",
+            "name": "trace_read__full_feature",
+            "raw_bytes": 462848,
+            "raw_sha256": "0e37fea6dea66701349a55a63ecf7d1f9fb5812f713c70c739819b561617f1db",
+            "sha256": "8d7c6cb541c630361603c6dd045475e5d037deea0f0a4ae3a4e45ba22b582435",
+            "shape": [
+              64,
+              4,
+              226
+            ]
+          },
+          "stage": "142-s930827-860203__ordinary_linear-plus_half-mesh0",
+          "stage_record": {
+            "bytes": 129282,
+            "sha256": "68ef8bb9e2a0f1f2a7f0aa1caa63964275db6475233a53bc3c85e0255c8492f7"
+          },
+          "theta": 5e-05
+        },
+        {
+          "archive": {
+            "bytes": 6528160,
+            "sha256": "db65865b5a1da2d690df246616747095cdbf19f0b3458f1d42ff0388fb7e3cfc"
+          },
+          "context": "860203__ordinary_linear__0.0125",
+          "feature": {
+            "bytes": 462976,
+            "dtype": "<f8",
+            "kind": "original_array",
+            "member": "0110-trace_read__full_feature.npy",
+            "name": "trace_read__full_feature",
+            "raw_bytes": 462848,
+            "raw_sha256": "9c40ccc94547d84dda9af171e81f299f6e6e477b780845c8d04fa8e3a8b37214",
+            "sha256": "decd50d183b5366ea18780248e1a684ab992432e1f05fd086ec6c9a0f65f40f7",
+            "shape": [
+              64,
+              4,
+              226
+            ]
+          },
+          "stage": "143-s930827-860203__ordinary_linear-plus_half-mesh1",
+          "stage_record": {
+            "bytes": 134891,
+            "sha256": "a5eaa4abc6ca63dbdcff2b81665eebd866fdeb0732ae6eed0b2187dfd8883026"
+          },
+          "theta": 5e-05
+        }
+      ],
+      "state_only_mixed_vs_center": false,
+      "state_only_six": [
+        0.0068869658096627475,
+        3.528155199169015e-07,
+        0.004743337015112607,
+        3.5881256666807787e-07,
+        0.00474146103186803,
+        2.8764227128428904e-06
+      ]
+    }
+  ],
+  "schema": "hepta.fixed-analytic-plan-real-theta-endpoint-real-head.v1",
+  "universal_direction": false,
+  "wall_before_output_ns": 567179638
+}
