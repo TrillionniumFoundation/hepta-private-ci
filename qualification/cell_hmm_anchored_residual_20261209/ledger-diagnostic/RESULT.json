@@ -1,0 +1,59 @@
+{
+  "rows": [
+    {
+      "phase": "quiescent_valid_wal",
+      "reader": "installed",
+      "outcome": "VALID",
+      "wall_s": 0.02114994899602607
+    },
+    {
+      "phase": "quiescent_valid_wal",
+      "reader": "diagnostic_copy",
+      "outcome": "VALID",
+      "wall_s": 0.0007081110379658639
+    },
+    {
+      "phase": "normal_writer_immediate_transaction",
+      "reader": "installed",
+      "outcome": "VALID",
+      "wall_s": 0.0004928749985992908
+    },
+    {
+      "phase": "normal_writer_immediate_transaction",
+      "reader": "diagnostic_copy",
+      "outcome": "VALID",
+      "wall_s": 0.0003400690038688481
+    },
+    {
+      "phase": "maintenance_exclusive_lock",
+      "reader": "installed",
+      "outcome": "DISPATCH_LEDGER_INVALID",
+      "wall_s": 2.0038292900426313
+    },
+    {
+      "phase": "maintenance_exclusive_lock",
+      "reader": "diagnostic_copy",
+      "outcome": "DISPATCH_LEDGER_BUSY",
+      "wall_s": 2.006919439008925
+    },
+    {
+      "phase": "after_lock_closed",
+      "reader": "installed",
+      "outcome": "VALID",
+      "wall_s": 0.0009629289852455258
+    },
+    {
+      "phase": "after_lock_closed",
+      "reader": "diagnostic_copy",
+      "outcome": "VALID",
+      "wall_s": 0.0005517870304174721
+    }
+  ],
+  "installed_reader_sha256": "6c94197c4da9211201fbbac3a748804eb37619f7ddf24c475230bc1d95cc4800",
+  "candidate_sha256": "ab9d2da59ad6cde9b335fd56be289092b895745068328da078b1fee6b2a41821",
+  "writer_reference": "df65c50a3e34100c4b24225c2687c656a953ff2752da5a1cf4de3508e93d2a2e",
+  "source_calls_to_external_providers": 0,
+  "cloud_or_real_account_rows_read": 0,
+  "actual_blocking_attached_to_live_request": false,
+  "scope": "Transient lock on a well-formed isolated database reproduces the generic error, with authentic writer schema. A normal WAL immediate transaction still permits reads. The candidate only makes a refused read more specific. No production source/deployment or ledger changed."
+}
