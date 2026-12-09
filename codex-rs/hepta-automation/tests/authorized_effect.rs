@@ -600,9 +600,12 @@ async fn async_provider_effect_binds_exact_wire_bytes_before_burning_grant() {
     let fixture = Fixture::new();
     let (store, owner, effect, expected) = prepared_effect_store(&fixture).await;
     let (authority, signed, _authority_dir) = final_use(expected.clone(), "async-wire-binding");
-    let logical_id = format!("taskflow:{}:{}", effect.run_id, effect.step_id);
-    let key = ProviderEffectKey::for_logical_effect(&effect.destination_id, &logical_id)
-        .expect("provider effect key");
+    let key = ProviderEffectKey::for_taskflow_step(
+        &effect.destination_id,
+        &effect.run_id,
+        &effect.step_id,
+    )
+    .expect("provider effect key");
     let ack = ProviderEffectAck::new(
         key.clone(),
         effect.payload_digest.clone(),
@@ -673,9 +676,12 @@ async fn async_provider_unknown_is_quarantined_and_lookup_not_found_is_proven_ab
     let fixture = Fixture::new();
     let (store, owner, effect, expected) = prepared_effect_store(&fixture).await;
     let (authority, signed, _authority_dir) = final_use(expected.clone(), "async-unknown");
-    let logical_id = format!("taskflow:{}:{}", effect.run_id, effect.step_id);
-    let key = ProviderEffectKey::for_logical_effect(&effect.destination_id, &logical_id)
-        .expect("provider effect key");
+    let key = ProviderEffectKey::for_taskflow_step(
+        &effect.destination_id,
+        &effect.run_id,
+        &effect.step_id,
+    )
+    .expect("provider effect key");
     let adapter = RecordingProviderEffectAdapter::new(
         ProviderEffectDispatch::Unknown,
         ProviderEffectLookup::NotFound,
@@ -719,8 +725,12 @@ async fn async_provider_unknown_is_quarantined_and_lookup_not_found_is_proven_ab
     assert_eq!(pending[0].provider_effect_key.as_ref(), Some(&key));
     let mut different_provider = pending[0].clone();
     different_provider.provider_effect_key = Some(
-        ProviderEffectKey::for_logical_effect("provider/reconfigured", &logical_id)
-            .expect("distinct key"),
+        ProviderEffectKey::for_taskflow_step(
+            "provider/reconfigured",
+            &effect.run_id,
+            &effect.step_id,
+        )
+        .expect("distinct key"),
     );
     assert_eq!(
         driver.lookup(&different_provider).await,
@@ -1308,3 +1318,6 @@ async fn compensation_crash_preserves_intent_identity_and_requires_reconciliatio
     );
     assert_eq!(must_not_dispatch.calls, 0);
 }
+
+#[path = "authorized_effect/live_admission.rs"]
+mod live_admission;

@@ -17,6 +17,7 @@ mod automation_taskflow;
 mod circuit_v2;
 mod dispatch_recovery;
 mod effect_dispatch_ledger;
+mod effect_projection;
 mod hcsn_job;
 mod hcsn_taskflow;
 mod lifecycle;
