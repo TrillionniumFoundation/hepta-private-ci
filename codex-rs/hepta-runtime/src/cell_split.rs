@@ -21,15 +21,18 @@ use codex_hepta_types::Digest32;
 #[path = "cell_split_persistence.rs"]
 mod persistence;
 use persistence::JOURNAL_VERSION;
+use persistence::JournalDirectorySync;
 use persistence::JournalState;
 use persistence::PersistedEnvelope;
 use persistence::PersistedSnapshot;
+use persistence::SNAPSHOT_VERSION;
 use persistence::decode_phase;
 use persistence::decode_state;
 use persistence::encode_state;
 use persistence::lock_journal;
 use persistence::parse_digest;
 use persistence::phase_name;
+use persistence::sync_journal_directory;
 use persistence::validate_envelope;
 use persistence::write_atomic;
 
@@ -185,7 +188,10 @@ pub enum CellSplitMigrationError {
     CacheGenerationMismatch { child_id: String },
     CompareAndSwap,
     JournalCorrupt,
+    JournalBinding,
+    UnsupportedJournalVersion { version: u64 },
     JournalIo,
+    JournalDurabilityUnknown,
     Quarantined,
     RollbackFailed,
     InjectedCrash,
@@ -243,9 +249,9 @@ impl CellSplitMigrationOwnerV1 {
         })
     }
 
-    /// Create a durable owner. The journal is written with temp-file + fsync +
-    /// rename, so a restart sees either the old envelope or the complete new
-    /// envelope.
+    /// Create a persistent owner. The journal is atomically replaced after
+    /// synchronizing its temporary file. Unix also synchronizes the directory
+    /// ancestry before acknowledging the new envelope.
     pub fn create_persistent(
         path: impl AsRef<Path>,
         plan: CellSplitPlanV1,
@@ -269,10 +275,16 @@ impl CellSplitMigrationOwnerV1 {
         children: Vec<Box<dyn CellSplitChildMigrationV1>>,
     ) -> Result<Self, CellSplitMigrationError> {
         let path = path.as_ref();
+        let _lock = lock_journal(path)?;
         let bytes = fs::read(path).map_err(|_| CellSplitMigrationError::JournalIo)?;
         let envelope: PersistedEnvelope =
             serde_json::from_slice(&bytes).map_err(|_| CellSplitMigrationError::JournalCorrupt)?;
         validate_envelope(&envelope)?;
+        if parse_digest(&envelope.plan_digest)? != plan_digest(&plan)
+            || parse_digest(&envelope.handoff_plan_digest)? != handoff_plan_digest
+        {
+            return Err(CellSplitMigrationError::JournalBinding);
+        }
         let state = decode_state(&envelope.state)?;
         validate_plan(&plan, &state.parent, &children)?;
         if envelope.writer_fence != plan.predecessor_writer_fence
@@ -287,6 +299,10 @@ impl CellSplitMigrationOwnerV1 {
                 | CellSplitPhaseV1::Migrating
                 | CellSplitPhaseV1::Quarantined
         );
+        // A previous writer may have renamed this envelope and then failed to
+        // synchronize its directory. Reconcile the visible entry under the
+        // same lock before returning it as a persistent owner.
+        sync_journal_directory(path, JournalDirectorySync::Ancestry)?;
         Ok(Self {
             plan,
             handoff_plan_digest,
@@ -355,8 +371,15 @@ impl CellSplitMigrationOwnerV1 {
             .sequence
             .checked_add(1)
             .ok_or(CellSplitMigrationError::CompareAndSwap)?;
-        let record = serde_json::to_vec(&(&next_sequence, phase_name(phase), &persisted))
-            .map_err(|_| CellSplitMigrationError::JournalCorrupt)?;
+        let bound_plan = plan_digest(&self.plan);
+        let record = serde_json::to_vec(&(
+            &next_sequence,
+            phase_name(phase),
+            bound_plan.as_array(),
+            self.handoff_plan_digest.as_array(),
+            &persisted,
+        ))
+        .map_err(|_| CellSplitMigrationError::JournalCorrupt)?;
         let next_head = Digest32::of_parts(&[self.journal.head.as_array(), &record]);
         let mut envelope = PersistedEnvelope {
             version: JOURNAL_VERSION,
@@ -367,6 +390,8 @@ impl CellSplitMigrationOwnerV1 {
                 _ => self.plan.predecessor_writer_fence,
             },
             head: next_head.to_string(),
+            plan_digest: bound_plan.to_string(),
+            handoff_plan_digest: self.handoff_plan_digest.to_string(),
             state: persisted,
             witness: String::new(),
         };
@@ -381,6 +406,11 @@ impl CellSplitMigrationOwnerV1 {
                     let current: PersistedEnvelope = serde_json::from_slice(&current)
                         .map_err(|_| CellSplitMigrationError::JournalCorrupt)?;
                     validate_envelope(&current)?;
+                    if parse_digest(&current.plan_digest)? != bound_plan
+                        || parse_digest(&current.handoff_plan_digest)? != self.handoff_plan_digest
+                    {
+                        return Err(CellSplitMigrationError::JournalBinding);
+                    }
                     if parse_digest(&current.head)? != self.journal.head {
                         return Err(CellSplitMigrationError::CompareAndSwap);
                     }
@@ -394,7 +424,23 @@ impl CellSplitMigrationOwnerV1 {
                     return Err(CellSplitMigrationError::JournalIo);
                 }
             }
-            write_atomic(path, &envelope)?;
+            // Creation reaches sequence 1 only after synchronizing the whole
+            // directory chain. Reopen also establishes that invariant before
+            // returning an owner. Later replaces change only the parent entry.
+            let directory_sync = if self.journal.sequence == 0 {
+                JournalDirectorySync::Ancestry
+            } else {
+                JournalDirectorySync::Parent
+            };
+            if let Err(error) = write_atomic(path, &envelope, directory_sync) {
+                if error == CellSplitMigrationError::JournalDurabilityUnknown {
+                    // Do not retry or roll back an indeterminate publication
+                    // from this stale in-memory journal. A locked reopen must
+                    // reconcile the visible envelope first.
+                    self.phase = CellSplitPhaseV1::Quarantined;
+                }
+                return Err(error);
+            }
         }
         self.journal.sequence = next_sequence;
         self.journal.head = next_head;
@@ -403,6 +449,9 @@ impl CellSplitMigrationOwnerV1 {
     }
 
     fn quarantine(&mut self) {
+        if self.is_quarantined() {
+            return;
+        }
         self.phase = CellSplitPhaseV1::Quarantined;
         let _ = self.persist(CellSplitPhaseV1::Quarantined);
     }
@@ -448,7 +497,7 @@ impl OrganStateMigrationV1 for CellSplitMigrationOwnerV1 {
                 }
                 let persisted = encode_state(&self.state)?;
                 let snapshot = PersistedSnapshot {
-                    version: JOURNAL_VERSION,
+                    version: SNAPSHOT_VERSION,
                     plan_digest: plan_digest(&self.plan).to_string(),
                     predecessor_generation: predecessor,
                     candidate_generation: self.plan.candidate_generation,
@@ -540,10 +589,11 @@ impl OrganStateMigrationV1 for CellSplitMigrationOwnerV1 {
                 Ok(())
             })();
         result.map_err(|error| {
-            // Keep the in-memory predecessor available for the seam's
-            // rollback callback. The journal remains in a non-terminal phase;
-            // a restart will quarantine it rather than guessing success.
-            if !matches!(&error, CellSplitMigrationError::InjectedCrash) {
+            // Known pre-publication failures keep the predecessor available
+            // for rollback and leave a non-terminal journal. An uncertain
+            // publication has already quarantined this owner and must be
+            // reconciled by a locked reopen without another write here.
+            if !matches!(&error, CellSplitMigrationError::InjectedCrash) && !self.is_quarantined() {
                 let _ = self.persist(CellSplitPhaseV1::Migrating);
             }
             to_organ_error(error)
@@ -604,7 +654,7 @@ fn validate_plan(
     children: &[Box<dyn CellSplitChildMigrationV1>],
 ) -> Result<(), CellSplitMigrationError> {
     if plan.parent_generation == 0
-        || plan.candidate_generation != plan.parent_generation.saturating_add(1)
+        || plan.parent_generation.checked_add(1) != Some(plan.candidate_generation)
         || plan.predecessor_writer_fence != plan.parent_generation
         || plan.successor_writer_fence != plan.candidate_generation
     {
