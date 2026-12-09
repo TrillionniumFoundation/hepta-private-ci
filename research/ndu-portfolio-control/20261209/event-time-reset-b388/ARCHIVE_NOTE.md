@@ -1,0 +1,1 @@
+The previous source seal is retained byte-for-byte in `seal-v0.tar.xz`. The current MANIFEST previous_seal_path names its member path. The previous source was not used for the new stochastic qualification.

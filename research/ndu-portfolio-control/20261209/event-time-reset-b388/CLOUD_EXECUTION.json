@@ -1,0 +1,45 @@
+{
+  "artifacts": {
+    "CLOUD_DETERMINISTIC_RESULT.json": {
+      "bytes": 6052,
+      "sha256": "24fa4746dd25e4c94997944df084186344443e5607f295437a4c10d22b6a4cc3"
+    },
+    "SAMPLING_RESULT.json": {
+      "bytes": 6401,
+      "sha256": "7dddfa16d68aa5748d6f406f758be046226ce02018b47d863aceb43651f816df"
+    }
+  },
+  "commands": [
+    {
+      "args": [
+        "--output",
+        "/content/hepta_jobs/307beae9-45a6-4531-925a-148dd196a812/work/CLOUD_DETERMINISTIC_RESULT.json"
+      ],
+      "exit_code": 0,
+      "source": "event_time_reset.py",
+      "stderr": "",
+      "stdout": "{\"output\": \"/content/hepta_jobs/307beae9-45a6-4531-925a-148dd196a812/work/CLOUD_DETERMINISTIC_RESULT.json\", \"max_mass_error\": 2.220446049250313e-16, \"semigroup_count_error\": 1.6653345369377348e-16, \"total_variation\": 0.3082800857846035}\n"
+    },
+    {
+      "args": [
+        "--sample-count",
+        "32768",
+        "--output",
+        "/content/hepta_jobs/307beae9-45a6-4531-925a-148dd196a812/work/SAMPLING_RESULT.json"
+      ],
+      "exit_code": 0,
+      "source": "qualify_sampling.py",
+      "stderr": "",
+      "stdout": "{\"output\": \"/content/hepta_jobs/307beae9-45a6-4531-925a-148dd196a812/work/SAMPLING_RESULT.json\", \"passed\": 24, \"elapsed_seconds\": 4.978358242000013}\n"
+    }
+  ],
+  "completed": true,
+  "elapsed_seconds": 6.837677240371704,
+  "neural_evaluations": 0,
+  "optimizer_updates": 0,
+  "payload_sha256": "9c222d41a395b452a77568904fa5bfe6949d17d80d99555476de5917db0c8b83",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "source_manifest_sha256": "1677b15e2dc64e220419bac74f1100a8ac90a312f3b0423e0b9259f62f0bae29",
+  "study_id": "ndu-event-reset-b388-colab-v1"
+}

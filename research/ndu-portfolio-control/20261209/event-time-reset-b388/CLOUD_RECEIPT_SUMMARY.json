@@ -1,0 +1,56 @@
+{
+  "schema": "hepta-compute-job-v1",
+  "request_id": "ndu-event-reset-b388-colab-v1",
+  "provider": "colab",
+  "state": "COLLECTED",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "intent": {
+    "accelerator": "cpu",
+    "artifacts": [
+      "CLOUD_DETERMINISTIC_RESULT.json",
+      "CLOUD_EXECUTION.json",
+      "SAMPLING_RESULT.json"
+    ],
+    "kaggle_internet": false,
+    "kaggle_private": true,
+    "requested_account": "qiqian",
+    "requested_provider": "colab",
+    "source_sha256": "be2e9bd2b71bb2fb96b38ed1917beb8e60970f6f363e50400836249ed1045816",
+    "timeout": 120
+  },
+  "artifact_manifest": {
+    "CLOUD_DETERMINISTIC_RESULT.json": {
+      "sha256": "24fa4746dd25e4c94997944df084186344443e5607f295437a4c10d22b6a4cc3",
+      "size": 6052
+    },
+    "CLOUD_EXECUTION.json": {
+      "sha256": "6fa28cbaec99c665bb2a9a21ed215d33799c975313600f650101ae055daf8221",
+      "size": 1764
+    },
+    "SAMPLING_RESULT.json": {
+      "sha256": "7dddfa16d68aa5748d6f406f758be046226ce02018b47d863aceb43651f816df",
+      "size": 6401
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "42e7abe2b46c07e742e3cc4747c33e33f2185f2a125c03a95594ae1c05e0b792",
+      "size": 152
+    }
+  },
+  "created_at": "2026-12-09T09:59:27.889099+00:00",
+  "updated_at": "2026-12-09T10:02:48.949918+00:00",
+  "original_receipt_sha256": "9dc906eb17a6afc077ee632050376509a2b6e55b33228faf721dded53cd1109c",
+  "release_confirmed": {
+    "at": "2026-12-09T10:02:35.727613+00:00",
+    "status": "confirmed"
+  },
+  "publication_note": "Provider account/runtime/session identifiers and local paths omitted; original receipt hash retained."
+}
