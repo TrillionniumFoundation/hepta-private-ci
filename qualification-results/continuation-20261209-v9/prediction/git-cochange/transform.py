@@ -40,4 +40,3 @@ out=dict(input=digest(inp.read_bytes()),provider=digest((provider/'frozen_hcsn.p
         identical_full_reset_rows=int(np.all(outputs['full']==outputs['reset'],axis=(1,2)).sum()),identical_full_reverse_rows=int(np.all(outputs['full']==outputs['reversed'],axis=(1,2)).sum()),
         training_targets_opened=0,confirmation_targets_opened=0,external_effects=0)
 (base/'TRANSFORMS.json').open('x').write(json.dumps(out,sort_keys=True,indent=2)+'\n');print('DONE',json.dumps(out,sort_keys=True),flush=True)
-
