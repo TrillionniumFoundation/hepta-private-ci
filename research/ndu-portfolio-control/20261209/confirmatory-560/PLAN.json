@@ -1,0 +1,22 @@
+{
+  "study": "hepta.confirmatory.registered-public-encoder-560-paired-risk-and-recursive-value.v1",
+  "seed_domain": "hepta-confirm-560-stratified-wager-original-new-456586-v1",
+  "allocation_base": 3072,
+  "shards": 4,
+  "replicates_per_cluster": 2,
+  "alpha": 0.05,
+  "lambda_fractions": [
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.97
+  ],
+  "training": "Use exactly the 560 old cross-fitted encoder rules and reference option 4. The full earlier prospective two-seed summary is known. No re-fitting or re-selection. These new streams were unused by all preceding cohorts.",
+  "estimand": "Original fixed 560-condition prior. One independent cluster is two new paired environment seeds per selected public input, two deployed arms per seed. Equal decisions cancel exactly. For each changed input allocate ceil(3072*prior/total_changed_prior) clusters. Original strict path budget 190. Retain native original paths and four media per path and all per-cluster scientific quantities.",
+  "bounds": "Risk contrast uses the conditional-text joint squared MMD U statistic from two independent physical draws. Each cluster risk contrast lies in [-3,3]. For known D and credit, z denotes terminal inverse expectation integrated over the target and categorical text conditional on the physical draw. G_D(z)=z/(1+D*z/16). E G_D(z) <= W <= E T_{z0}(z), with T the tangent of G_D at z0 from prior held-out response 1/U_RB_plugin inverted through G_D and clipped to the terminal range. Pair the candidate lower with the reference tangent, and candidate tangent with reference lower. The same cluster yields an unbiased lower and upper population W-difference bound; their expectation brackets the true recursive contrast. No empirical two-draw bias is substituted for the recursive quantity.",
+  "inference": "Condition on the earlier frozen rules and readouts and assume independent fresh seed clusters, preserving all within-cluster and cross-arm pairing. For each of four endpoints (risk lower/upper and inverse-NDU lower/upper) try five deterministic common lambda values, fraction/max weighted range. Centers are previous observed contrasts clipped into the declared range. Empirical Bernstein exponential supermartingale and a union bound assign error .05/20 to each endpoint/lambda. Exactly one fixed sample-size look. Summation uses public prior divided by its fixed cluster count. Report both measured raw and Rao-Blackwellized descriptive endpoints, actual cost and finite-sample bounds. Interpret any inconclusive interval as such.",
+  "previous_frozen_predictions_sha256": "be615adb17961ed6336b39bfb43ec8b074e48b309544c51cc4bd0879ebd5e459",
+  "previous_frozen_parameters_sha256": "825cbeafbc68df64f880a4cb4b191246f156fc2cf14181b3064b8da3ec997d16",
+  "earlier_choice_population": 560
+}
