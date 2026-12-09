@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "role": "Supplementary fixed-functional confidence set after the original relative efficacy readout and before any between-policy kernel readout or the new absolute-risk readout.",
+  "population": "All 560 original public conditions. The 317 equal pairs give exactly zero. Same paired 3186 clusters on 243 differing inputs as registered.",
+  "functional": "D=sum p_x ||mu_Px-mu_Qx||_H^2. Price <Phi(P0)-Phi(Q0), Phi(P1)-Phi(Q1)> from independent replicate blocks 0,1; arbitrary matched coupling inside a block. Exact categorical marginalization independently conditional on each numeric observation. Use signed kernel identity K(P0,P1)+K(Q0,Q1)-K(P0,Q1)-K(Q0,P1).",
+  "interval": "For each outward-evaluated cluster S in [-2,2], upper D <= sum_{xj}(p_x/n_x) S_hi + sqrt(8*log(100)*sum_x p_x^2/n_x). Hoeffding one-sided alpha .01. Use exact distribution and rounded-out Decimal upper endpoint. No dependence needed between D, previous relative, new absolute confidence families under union bound.",
+  "joint": "Rebudget previous fixed relative and new absolute fixed-tail families to .02 each, plus .01 for D. With absolute candidate A in [a,b], delta=candidate-base in [l,h], D in [0,d], R(lambda)>=a-(1-lambda)*h-lambda*(1-lambda)*d. Minimize the quadratic analytically on [0,1]. R(lambda)<=b-(1-lambda)*l; two caps .65 and .70, entire segment. Utility monotonic from same event if upper deltaW<0. Exact pointwise and observed finite policy constraints keep original scope.",
+  "output": "all 3186 outward scores with parent archive identities, stratum weights and allocation, numeric guard, D upper, quadratic minimizing lambda and uniform lower bound. No fresh neural paths and no changed actions."
+}
