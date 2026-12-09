@@ -128,7 +128,9 @@ def price(item):
             if m.name=='SCIENTIFIC.json':
                 assert json.load(tf.extractfile(m))=={k:v for k,v in row.items() if k!='archive'}
                 continue
-            a=m.name.split('/');assert a[0].startswith('cluster-') and a[1] in ('rep-0','rep-1') and a[2] in ('encoder','original')
+            a=m.name.split('/')
+            if len(a)<4 or not a[0].startswith('cluster-'):continue
+            assert a[1] in ('rep-0','rep-1') and a[2] in ('encoder','original')
             name='/'.join(a[3:])
             if name in ['PATH.json','RAW_DECODER.pt','OBSERVATION.npz',*['media/'+nm for nm in NAMES.values()]]:
                 key=(int(a[0].split('-')[1]),int(a[1][-1]),a[2]);stored.setdefault(key,{})[name]=tf.extractfile(m).read()
