@@ -1,0 +1,15 @@
+# Neuron cells, Q24 research CLIs, and generic Planner lease
+
+The exact native tested commit is `86c51b62eb473797f9053da30a56ab4ca797d1dc`, tree `2aff87ffc0009bf4de366cef3a4d1c213bc9a86e`. GitHub source commit `984dddb6159565bbe5268d273375211973ee6c94` reproduces that complete tree. The original native Git history is retained in `source-history.pack`; this mapping does not pretend the different commit metadata has the same commit identity.
+
+The source restores bounded cell roles/population inventory from `caf06e0d9c78ba2b8e2ab860ec1b37f049e30f1b`, three Q24 research drivers from `0bb26140ed20a9e4193dec96dd4bf92c94c91ef3`, and the generic process-local Planner final-use lease from `4b1bcfe189282fe886702f7c411a75e20fb6a584`. Existing Neuron V2 framing and runtime authority remain intact. The generic lease is separate from the already-qualified Agentd context lease. No Cargo dependency or manifest changes were made.
+
+On native Linux x86_64 with Rust 1.96.0, scoped formatting and Clippy completed before the exact final source was tested. `just test --locked -p codex-hepta-control-plane -p codex-hepta-neuron` ran 493 tests: 493 passed, 0 skipped. This comprises 231 control-plane tests and 262 Neuron tests across the library and binaries. Source stayed clean throughout the final tests and CLI checks. All original compiler output, including dependency warnings, is retained.
+
+All three new executables were actually built. Twenty-one independent CLI processes then passed: five mechanism arms; four physical Q24 model shapes; four registered parameter-budget adapter shapes; four exact serialized-byte-budget adapter shapes; and rejection of an incorrect model hash, invalid native projection, duplicate tensor header, and an unregistered budget. Each successful replay checked its real native kernel and independent fresh-state replay. These inputs and tensors are explicitly synthetic fixtures. They do not establish learned weights, model provenance, physical owner attestation, production dispatch authority, scientific efficacy, or NDU eligibility. The CLI outputs retain their original false qualification flags and NO_PROMOTION decisions.
+
+`complete-evidence.tar.gz` contains 92 regular members: 91 evidence/fixture files and their manifest. Root independently checked every member length and SHA256, all 35 command stdout/stderr pairs, all 11 final Git source blobs, and strict import of the original history pack. `validation_driver.py` is the actual new compound qualification script; `ROOT_VERIFICATION.json` records its independent checks.
+
+A prior, separate lease-only launch (`1a25b0e156e-e37d-23318`) had an unknown historical outcome. Its original future launch was fenced, it was not replayed, and historical quiescence was not asserted. That uncertainty is retained explicitly. The current compound job `1a25b262b55-e37d-2346e` was authoritatively succeeded, exit 0, with complete durable output.
+
+This package retains and qualifies these narrow source groups. It does not mark the full original Wine or other aggregate branches as merged, grant production authority, replace required GitHub CI, or authorize HIA changes.
