@@ -1,0 +1,18 @@
+--- sealed-ROG-comparator
++++ sealed-AI395-comparator
+@@ -78,12 +78,12 @@
+  for i,(a,b) in enumerate(zip(x['completed'],y['completed'],strict=True)):
+   compare({k:a[k] for k in ('mask','replicate','risk')},{k:b[k] for k in ('mask','replicate','risk')},'RESULTS/completed/'+str(i));stats['risk_hex_pairs']+=1
+  assert stats['tensor_files']==1365 and stats['media_files']==780 and stats['path_receipts']==195 and stats['paired_gradient_receipts']==48 and stats['public_input_receipts']==3 and stats['case_seed_receipts']==48 and stats['risk_hex_pairs']==48
+- cross_risks=[{'mask':a['mask'],'replicate':a['replicate'],'ai395_risk_hex':float(a['risk']).hex(),'rog_risk_hex':float(b['risk']).hex(),'rog_minus_ai395':float(b['risk'])-float(a['risk'])} for a,b in zip(old['completed'],x['completed'],strict=True)]
++ cross_risks=[{'mask':a['mask'],'replicate':a['replicate'],'reference_risk_hex':float(a['risk']).hex(),'current_risk_hex':float(b['risk']).hex(),'current_minus_reference':float(b['risk'])-float(a['risk'])} for a,b in zip(old['completed'],x['completed'],strict=True)]
+  cross_summary=[]
+  for a,b in zip(old['summaries'],x['summaries'],strict=True):
+   assert a['mask']==b['mask']
+-  cross_summary.append({'mask':a['mask'],'ai395':a['whole_generator'],'rog':b['whole_generator']})
+- result={'schema':'hepta.cv.cross-backend-two-profile-qualification.comparison.v1','status':'passed' if not differences else 'failed_bit_identity','same_host_profiles':{'left':'ROG v4','right':'ROG v5'},'permitted_string_pairs':[list(p) for p in sorted(PAIRS)],'all_numeric_and_media_bit_identity':not differences,'counts':stats,'all_differences':differences,'ai395_v4_reference_sha256':sha(reference),'rog_results_sha256':{'v4':sha(left/'RESULTS.json'),'v5':sha(right/'RESULTS.json')},'cross_backend_reference_comparison':{'gate':False,'why':'Different Torch/NumPy backend; every difference is descriptive and cannot relax same-host profile bit identity','risk_hex_equal':sum(r['ai395_risk_hex']==r['rog_risk_hex'] for r in cross_risks),'risk_pairs':cross_risks,'whole_generator_summaries':cross_summary},'new_neural_operations':0,'new_optimizer_updates':0,'archive_container_hash_used_as_numeric_equivalence':False}
++  cross_summary.append({'mask':a['mask'],'reference_ROG_v5':a['whole_generator'],'current_AI395_v4':b['whole_generator']})
++ result={'schema':'hepta.cv.cross-backend-two-profile-qualification.comparison.v1','status':'passed' if not differences else 'failed_bit_identity','same_host_profiles':{'left':'AI395 v4','right':'AI395 v5'},'permitted_string_pairs':[list(p) for p in sorted(PAIRS)],'all_numeric_and_media_bit_identity':not differences,'counts':stats,'all_differences':differences,'rog_v5_reference_sha256':sha(reference),'ai395_results_sha256':{'v4':sha(left/'RESULTS.json'),'v5':sha(right/'RESULTS.json')},'cross_backend_reference_comparison':{'gate':False,'why':'Different Torch/NumPy backend; every difference is descriptive and cannot relax same-host profile bit identity','risk_hex_equal':sum(r['reference_risk_hex']==r['current_risk_hex'] for r in cross_risks),'risk_pairs':cross_risks,'whole_generator_summaries':cross_summary},'new_neural_operations':0,'new_optimizer_updates':0,'archive_container_hash_used_as_numeric_equivalence':False}
+  write(destination,result)
+  if differences:raise ValueError('Frozen numerical cross-profile bit-identity gate failed; all differences retained')
+  return result
