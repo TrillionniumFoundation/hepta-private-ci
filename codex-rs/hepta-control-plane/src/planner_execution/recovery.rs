@@ -91,8 +91,7 @@ fn validate_pending(
     let grants = bodies
         .values()
         .filter(|body| {
-            body.kind() == PlannerBodyKindV1::AuthorityGrant
-                && body.parent_digest() == Some(pending.request_digest)
+            body.kind().is_grant() && body.parent_digest() == Some(pending.request_digest)
         })
         .collect::<Vec<_>>();
     if grants.len() > 1
@@ -107,14 +106,18 @@ fn validate_pending(
         let grant = bodies
             .get(&grant_digest)
             .ok_or(PlannerExecutionError::ReconciliationBindingMismatch)?;
-        if grant.kind() != PlannerBodyKindV1::AuthorityGrant
+        if !grant.kind().is_grant()
             || grant.parent_digest() != Some(pending.request_digest)
+            || archived_grant_context(grant.kind(), grant.bytes(), &request, grant_digest)?
+                != pending.execution_context
         {
             return Err(invalid);
         }
         grant_digest
     } else {
-        if pending.stage != IndeterminateStageV1::Authority {
+        if pending.stage != IndeterminateStageV1::Authority
+            || pending.execution_context != ExecutionContextEvidenceV1::LegacyUnqualified
+        {
             return Err(invalid);
         }
         pending.request_digest

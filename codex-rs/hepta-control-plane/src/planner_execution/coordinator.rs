@@ -13,40 +13,55 @@ where
         }
     }
 
+    /// Legacy time-only entry point. A clock cannot establish current owner
+    /// policy, revocations or executor generation; use the context provider.
     pub fn execute_request_set(
         &mut self,
-        request_set: &GrantRequestSetV1,
-        now_micros: u64,
+        _request_set: &GrantRequestSetV1,
+        _now_micros: u64,
     ) -> Result<PlannerExecutionBatchV1, PlannerExecutionError> {
-        let started = std::time::Instant::now();
-        self.execute_request_set_with_clock(request_set, || {
-            let elapsed = u64::try_from(started.elapsed().as_micros())
-                .map_err(|_| PlannerExecutionError::RequestExpired)?;
-            now_micros
-                .checked_add(elapsed)
-                .ok_or(PlannerExecutionError::RequestExpired)
-        })
+        Err(PlannerExecutionError::ExecutionContextRequired)
     }
 
-    /// The selected host supplies one current monotonic domain. The same clock
-    /// is re-read after authority and persistence and before every dispatch.
+    /// Legacy time-only entry point, retained without permission to dispatch.
     pub fn execute_request_set_with_clock<F>(
         &mut self,
-        request_set: &GrantRequestSetV1,
-        mut current_time: F,
+        _request_set: &GrantRequestSetV1,
+        _current_time: F,
     ) -> Result<PlannerExecutionBatchV1, PlannerExecutionError>
     where
         F: FnMut() -> Result<u64, PlannerExecutionError>,
     {
-        let now_micros = current_time()?;
+        Err(PlannerExecutionError::ExecutionContextRequired)
+    }
+
+    /// The trusted owner refreshes clock, policy, revocations and executor
+    /// generation on every call. Re-read after authority and durable grant
+    /// persistence; the executor still owns revalidation at its actual effect.
+    pub fn execute_request_set_with_context<F>(
+        &mut self,
+        request_set: &GrantRequestSetV1,
+        mut current_context: F,
+    ) -> Result<PlannerExecutionBatchV1, PlannerExecutionError>
+    where
+        F: FnMut() -> Result<CurrentExecutionContextV1, PlannerExecutionError>,
+    {
+        let initial = current_context()?;
+        let binding = initial.binding();
+        binding.validate()?;
+        let now_micros = initial.observed_at_micros;
         let mut last_time = now_micros;
-        let mut checked_time = || {
-            let now = current_time()?;
-            if now < last_time {
+        let mut checked_context = || {
+            let current = current_context()?;
+            current.binding().validate()?;
+            if current.observed_at_micros < last_time {
                 return Err(PlannerExecutionError::RequestExpired);
             }
-            last_time = now;
-            Ok(now)
+            if current.binding() != binding {
+                return Err(PlannerExecutionError::ExecutionContextChanged);
+            }
+            last_time = current.observed_at_micros;
+            Ok(current)
         };
         if request_set.authority().grants_any() {
             return Err(PlannerExecutionError::AuthorityViolation);
@@ -68,6 +83,9 @@ where
         // durable intent means a previous process may already have dispatched;
         // it is never permission to retry the executor.
         for request in request_set.requests() {
+            if request.revocation_frontier_digest != binding.revocation_frontier_digest {
+                return Err(PlannerExecutionError::ExecutionContextChanged);
+            }
             if now_micros >= request.expires_at_micros {
                 return Err(PlannerExecutionError::RequestExpired);
             }
@@ -79,7 +97,7 @@ where
         let mut outcomes = Vec::with_capacity(request_set.requests().len());
         let mut attempted_effects = 0_usize;
         for request in request_set.requests() {
-            let now = checked_time()?;
+            let now = checked_context()?.observed_at_micros;
             if now >= request.expires_at_micros {
                 return Err(PlannerExecutionError::RequestExpired);
             }
@@ -91,7 +109,7 @@ where
                 request_set.plan_receipt_digest(),
                 &request_body,
             )?;
-            let authority_time = checked_time()?;
+            let authority_time = checked_context()?.observed_at_micros;
             if authority_time >= request.expires_at_micros {
                 return Err(PlannerExecutionError::RequestExpired);
             }
@@ -109,6 +127,7 @@ where
                             stage: IndeterminateStageV1::Authority,
                             request_digest,
                             grant_digest: None,
+                            execution_context: ExecutionContextEvidenceV1::LegacyUnqualified,
                             final_payload_digest: request.final_payload_digest,
                             observation_digest: request_digest,
                             expires_at_micros: request.expires_at_micros,
@@ -138,6 +157,7 @@ where
                                 stage: IndeterminateStageV1::Authority,
                                 request_digest,
                                 grant_digest: None,
+                                execution_context: ExecutionContextEvidenceV1::LegacyUnqualified,
                                 final_payload_digest: request.final_payload_digest,
                                 observation_digest: observation.observation_digest,
                                 expires_at_micros: request.expires_at_micros,
@@ -147,16 +167,17 @@ where
                     return Ok(interrupted_batch(request_set, outcomes, attempted_effects));
                 }
                 IndependentAuthorityDecisionV1::Granted(grant) => {
-                    validate_grant(&grant, request, request_digest, checked_time()?)?;
+                    validate_grant(&grant, request, request_digest, checked_context()?)?;
                     self.store.record_evidence(
-                        PlannerBodyKindV1::AuthorityGrant,
+                        PlannerBodyKindV1::AuthorityGrantV2,
                         grant.grant_digest,
                         request_digest,
-                        &grant.canonical_body,
+                        &canonical_grant_record_body(&grant),
                     )?;
                     // Persistence may have consumed the remaining lease.
-                    let dispatch_time = checked_time()?;
-                    validate_grant(&grant, request, request_digest, dispatch_time)?;
+                    let dispatch_context = checked_context()?;
+                    validate_grant(&grant, request, request_digest, dispatch_context)?;
+                    let dispatch_time = dispatch_context.observed_at_micros;
                     self.validate_current_decision(request_set.plan_receipt_digest())?;
                     attempted_effects += 1;
                     let terminal = match self.executor.execute(request, &grant, dispatch_time) {
@@ -167,6 +188,7 @@ where
                                     stage: IndeterminateStageV1::Effect,
                                     request_digest,
                                     grant_digest: Some(grant.grant_digest),
+                                    execution_context: grant.execution_context,
                                     final_payload_digest: request.final_payload_digest,
                                     observation_digest: grant.grant_digest,
                                     expires_at_micros: request.expires_at_micros,
@@ -204,6 +226,7 @@ where
                                     stage: IndeterminateStageV1::Effect,
                                     request_digest,
                                     grant_digest: Some(grant.grant_digest),
+                                    execution_context: grant.execution_context,
                                     final_payload_digest: request.final_payload_digest,
                                     observation_digest: terminal.terminal_digest,
                                     expires_at_micros: request.expires_at_micros,
@@ -261,20 +284,17 @@ where
         let bodies = self.store.evidence_bodies()?.collect::<Vec<_>>();
         let mut grants_by_request = std::collections::BTreeMap::new();
         for grant in &bodies {
-            if grant.kind() == PlannerBodyKindV1::AuthorityGrant {
+            if grant.kind().is_grant() {
                 let parent = grant
                     .parent_digest()
                     .ok_or(PlannerExecutionError::ReconciliationBindingMismatch)?;
-                if grants_by_request
-                    .insert(parent, grant.semantic_digest())
-                    .is_some()
-                {
+                if grants_by_request.insert(parent, grant).is_some() {
                     return Err(PlannerExecutionError::ReconciliationBindingMismatch);
                 }
             }
         }
         let mut pending = Vec::new();
-        for body in bodies {
+        for body in &bodies {
             if body.kind() != PlannerBodyKindV1::AuthorityRequest {
                 continue;
             }
@@ -282,7 +302,17 @@ where
             if grant_request_digest(&request) != body.semantic_digest() {
                 return Err(PlannerExecutionError::ReconciliationBindingMismatch);
             }
-            let grant_digest = grants_by_request.get(&body.semantic_digest()).copied();
+            let grant = grants_by_request.get(&body.semantic_digest());
+            let grant_digest = grant.map(|grant| grant.semantic_digest());
+            let execution_context = match grant {
+                Some(grant) => archived_grant_context(
+                    grant.kind(),
+                    grant.bytes(),
+                    &request,
+                    grant.semantic_digest(),
+                )?,
+                None => ExecutionContextEvidenceV1::LegacyUnqualified,
+            };
             pending.push(PlannerIndeterminateV1 {
                 stage: if grant_digest.is_some() {
                     IndeterminateStageV1::Effect
@@ -291,6 +321,7 @@ where
                 },
                 request_digest: body.semantic_digest(),
                 grant_digest,
+                execution_context,
                 final_payload_digest: request.final_payload_digest,
                 observation_digest: grant_digest.unwrap_or(body.semantic_digest()),
                 expires_at_micros: request.expires_at_micros,

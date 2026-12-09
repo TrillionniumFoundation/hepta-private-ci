@@ -17,6 +17,7 @@ pub(super) enum PlannerBodyKindV1 {
     Decision,
     AuthorityRequest,
     AuthorityGrant,
+    AuthorityGrantV2,
     TerminalReceipt,
     Reconciliation,
 }
@@ -29,21 +30,24 @@ impl PlannerBodyKindV1 {
             Self::AuthorityGrant => 3,
             Self::TerminalReceipt => 4,
             Self::Reconciliation => 5,
+            Self::AuthorityGrantV2 => 6,
         }
+    }
+
+    pub(super) fn is_grant(self) -> bool {
+        matches!(self, Self::AuthorityGrant | Self::AuthorityGrantV2)
     }
 
     fn accepts_parent(self, parent: Self) -> bool {
         match self {
             Self::Decision => false,
             Self::AuthorityRequest => parent == Self::Decision,
-            Self::AuthorityGrant => parent == Self::AuthorityRequest,
-            Self::TerminalReceipt => {
-                matches!(parent, Self::AuthorityRequest | Self::AuthorityGrant)
+            Self::AuthorityGrant | Self::AuthorityGrantV2 => parent == Self::AuthorityRequest,
+            Self::TerminalReceipt => parent == Self::AuthorityRequest || parent.is_grant(),
+            Self::Reconciliation => {
+                matches!(parent, Self::AuthorityRequest | Self::TerminalReceipt)
+                    || parent.is_grant()
             }
-            Self::Reconciliation => matches!(
-                parent,
-                Self::AuthorityRequest | Self::AuthorityGrant | Self::TerminalReceipt
-            ),
         }
     }
 }
@@ -142,6 +146,7 @@ impl ExecutionEvidenceStore for PlannerStoreV1 {
                 3 => PlannerBodyKindV1::AuthorityGrant,
                 4 => PlannerBodyKindV1::TerminalReceipt,
                 5 => PlannerBodyKindV1::Reconciliation,
+                6 => PlannerBodyKindV1::AuthorityGrantV2,
                 _ => return Err(PlannerStoreError::Corrupt),
             };
             let digest = Digest32::from_array(

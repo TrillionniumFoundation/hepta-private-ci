@@ -47,6 +47,7 @@ pub struct VerifiedExecutionGrantV1 {
     pub grant_digest: Digest32,
     pub issuer_identity_digest: Digest32,
     pub signature_digest: Digest32,
+    pub execution_context: ExecutionContextEvidenceV1,
     pub authority_epoch: u64,
     pub expires_at_micros: u64,
     pub canonical_body: Vec<u8>,
@@ -94,6 +95,7 @@ pub struct SignedTerminalObservationV1 {
     pub disposition: TerminalDispositionV1,
     pub terminal_digest: Digest32,
     pub executor_identity_digest: Digest32,
+    pub executor_generation_digest: Digest32,
     pub signature_digest: Digest32,
     pub canonical_body: Vec<u8>,
 }
@@ -123,6 +125,7 @@ pub struct PlannerIndeterminateV1 {
     pub final_payload_digest: Digest32,
     pub observation_digest: Digest32,
     pub expires_at_micros: u64,
+    pub execution_context: ExecutionContextEvidenceV1,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -194,6 +197,9 @@ pub struct PlannerExecutionBatchV1 {
 
 #[derive(Debug)]
 pub enum PlannerExecutionError {
+    ExecutionContextRequired,
+    InvalidExecutionContext,
+    ExecutionContextChanged,
     EmptyRequestSet,
     RequestLimitExceeded,
     RequestExpired,

@@ -44,6 +44,15 @@ fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
 }
 
+fn current_context(observed_at_micros: u64) -> CurrentExecutionContextV1 {
+    CurrentExecutionContextV1 {
+        observed_at_micros,
+        revocation_frontier_digest: digest("revocations"),
+        authority_policy_digest: digest("authority-policy"),
+        executor_generation_digest: digest("executor-generation"),
+    }
+}
+
 fn q32(value: i64) -> FixedQ32 {
     FixedQ32::from_raw(value << 32)
 }
@@ -216,6 +225,9 @@ fn signed_grant(request: &GrantRequestV1, request_digest: Digest32) -> VerifiedE
         grant_digest: Digest32::ZERO,
         issuer_identity_digest: digest("authority"),
         signature_digest: digest("authority-signature"),
+        execution_context: ExecutionContextEvidenceV1::Bound(
+            current_context(/*observed_at_micros*/ 1_200).binding(),
+        ),
         authority_epoch: 4,
         expires_at_micros: request.expires_at_micros,
         canonical_body: b"signed authority grant body".to_vec(),
@@ -237,6 +249,8 @@ fn terminal(
         disposition,
         terminal_digest: Digest32::ZERO,
         executor_identity_digest: digest("executor"),
+        executor_generation_digest: current_context(/*observed_at_micros*/ 1_200)
+            .executor_generation_digest,
         signature_digest: digest("executor-signature"),
         canonical_body: label.as_bytes().to_vec(),
     };

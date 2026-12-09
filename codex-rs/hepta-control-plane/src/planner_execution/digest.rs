@@ -26,7 +26,7 @@ fn validate_grant(
     grant: &VerifiedExecutionGrantV1,
     request: &GrantRequestV1,
     request_digest: Digest32,
-    now_micros: u64,
+    context: CurrentExecutionContextV1,
 ) -> Result<(), PlannerExecutionError> {
     require_signed_body(
         grant.grant_digest,
@@ -36,14 +36,16 @@ fn validate_grant(
         b"hepta.control.authority-grant.v1",
         "authority grant",
     )?;
-    if grant.request_digest != request_digest
+    if grant.execution_context != ExecutionContextEvidenceV1::Bound(context.binding())
+        || context.revocation_frontier_digest != request.revocation_frontier_digest
+        || grant.request_digest != request_digest
         || grant.final_payload_digest != request.final_payload_digest
         || grant.authority_epoch == 0
         || grant.expires_at_micros > request.expires_at_micros
     {
         return Err(PlannerExecutionError::GrantBindingMismatch);
     }
-    if now_micros >= grant.expires_at_micros {
+    if context.observed_at_micros >= grant.expires_at_micros {
         return Err(PlannerExecutionError::GrantExpired);
     }
     if authority_grant_digest(grant) != grant.grant_digest {
@@ -68,7 +70,11 @@ fn validate_terminal(
         b"hepta.control.terminal-observation.v1",
         "terminal observation",
     )?;
-    if terminal.request_digest != request_digest
+    let ExecutionContextEvidenceV1::Bound(binding) = grant.execution_context else {
+        return Err(PlannerExecutionError::TerminalBindingMismatch);
+    };
+    if terminal.executor_generation_digest != binding.executor_generation_digest
+        || terminal.request_digest != request_digest
         || terminal.grant_digest != grant.grant_digest
         || terminal.final_payload_digest != request.final_payload_digest
     {
@@ -161,7 +167,18 @@ pub fn authority_observation_digest(observation: &SignedAuthorityObservationV1) 
 }
 
 pub fn authority_grant_digest(grant: &VerifiedExecutionGrantV1) -> Digest32 {
-    let mut bytes = b"hepta.control.authority-grant-binding.v1".to_vec();
+    let mut bytes = match grant.execution_context {
+        ExecutionContextEvidenceV1::LegacyUnqualified => {
+            b"hepta.control.authority-grant-binding.v1".to_vec()
+        }
+        ExecutionContextEvidenceV1::Bound(binding) => {
+            let mut bytes = b"hepta.control.authority-grant-binding.v2".to_vec();
+            push_digest(&mut bytes, binding.revocation_frontier_digest);
+            push_digest(&mut bytes, binding.authority_policy_digest);
+            push_digest(&mut bytes, binding.executor_generation_digest);
+            bytes
+        }
+    };
     push_digest(&mut bytes, grant.request_digest);
     push_digest(&mut bytes, grant.final_payload_digest);
     push_digest(&mut bytes, grant.issuer_identity_digest);
@@ -176,12 +193,13 @@ pub fn authority_grant_digest(grant: &VerifiedExecutionGrantV1) -> Digest32 {
 }
 
 pub fn terminal_observation_digest(terminal: &SignedTerminalObservationV1) -> Digest32 {
-    let mut bytes = b"hepta.control.terminal-observation-binding.v1".to_vec();
+    let mut bytes = b"hepta.control.terminal-observation-binding.v2".to_vec();
     push_digest(&mut bytes, terminal.request_digest);
     push_digest(&mut bytes, terminal.grant_digest);
     push_digest(&mut bytes, terminal.final_payload_digest);
     bytes.push(terminal.disposition.tag());
     push_digest(&mut bytes, terminal.executor_identity_digest);
+    push_digest(&mut bytes, terminal.executor_generation_digest);
     push_digest(&mut bytes, terminal.signature_digest);
     push_digest(
         &mut bytes,
