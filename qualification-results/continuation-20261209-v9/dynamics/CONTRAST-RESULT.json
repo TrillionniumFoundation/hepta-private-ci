@@ -1,0 +1,3754 @@
+{
+  "adoption": false,
+  "authority": "UNANCHORED",
+  "cost": {
+    "analytic_cohort_rows": 12,
+    "analytic_output_positions": 24576,
+    "center_reproductions": 12,
+    "changed_weight_multiplications": 21696,
+    "dual_vertex_products": 16,
+    "matched_center_array_bytes": 689280,
+    "matched_center_head_arrays": 96,
+    "npy_file_bytes": 11943488,
+    "npy_raw_bytes": 11923264,
+    "npy_read": 158,
+    "source_bytes": 272109763,
+    "stage_archive_bytes": 269247169,
+    "stage_npz": 12,
+    "stage_npz_bytes": 12758121,
+    "stage_output_arrays": 504,
+    "stage_output_raw_bytes": 13563072,
+    "stage_records": 25,
+    "tars_read": 25
+  },
+  "cpu_before_output_ns": 1666625358,
+  "cumulative_original_evaluations": 72,
+  "driver_sha256": "12d6e283a7615c8b2ec1ad9d1a45275f038c18d247ca64b67c346a5e0ba40604",
+  "evaluation_source": "two untouched AST function definitions and original constants from pinned kinetic_readout.py; actual numpy execution",
+  "head_cost": {
+    "array_hash_bytes": 0,
+    "cache_checks": 0,
+    "cache_hits": 0,
+    "cpu_seconds": 0,
+    "design_label_equations": 0,
+    "design_target_positions": 0,
+    "evaluation_added_finite_positions": 180,
+    "evaluation_target_positions": 73728,
+    "evaluations": 36,
+    "fit_attempts": 0,
+    "fit_cpu_seconds": 0,
+    "fit_returns": 0,
+    "fit_seconds": 0,
+    "matrix_multiplies": 0,
+    "predict_matmuls": 36,
+    "rank_svd_attempts": 0,
+    "rank_svd_cpu_seconds": 0,
+    "rank_svd_returns": 0,
+    "rank_svd_seconds": 0,
+    "rms_calls": 0,
+    "rms_feature_positions": 0,
+    "rms_target_positions": 0,
+    "seconds": 0,
+    "target_scalar_equations": 0
+  },
+  "maxrss_kib": 65096,
+  "new_physical_trajectories": 0,
+  "new_task_samples": 0,
+  "numpy": "2.3.5",
+  "originals": {
+    "circuit": "8bf487d27346cb50022150ee5766cdf3cfed8c3ad9ff43d95e1133b85b1c13a8",
+    "function": "0e999ca1c132cadc894ed7b7146df207bac594da82d8c8620f429c5c5ceecdc2",
+    "result": "cfae7476e026b4b5614e93d9088a901657791116ca73500b5173c7f55bccc844"
+  },
+  "prior_common_gain_evaluations": 36,
+  "protocol_sha256": "52a8239f87ed3355cbcff11251ce1d472f6eb4964c96d17b2938013abe971a53",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "rows": [
+    {
+      "actual_pure_gain_mixed_improvement": {
+        "minus": false,
+        "plus": false
+      },
+      "analytic": [
+        -1.1075203542487049e-15,
+        2.2935520262398378e-05,
+        8.267547561828476e-05,
+        -5.955523249339826e-05,
+        0.00020779193065816504,
+        -1.8326224886733595e-06
+      ],
+      "analytic_components": {
+        "J": -1.1075203542487049e-15,
+        "data": 0.00024895037090610916,
+        "mesh": -1.8326224886733595e-06,
+        "ridge": -0.0002471177484185433
+      },
+      "analytic_words": [
+        "0000004089f3d3bc",
+        "2a497bf3b40cf83e",
+        "e4cb18db41ac153f",
+        "a79df8345e390fbf",
+        "a856d517573c2b3f",
+        "259a51bc0dbfbebe"
+      ],
+      "centered_fd_max_abs_error": 2.4248181587638307e-16,
+      "central": [
+        -1.0824674490095276e-15,
+        2.293552026241992e-05,
+        8.267547561804228e-05,
+        -5.9555232493337714e-05,
+        0.00020779193065826457,
+        -1.8326224887120577e-06
+      ],
+      "central_words": [
+        "000000000080d3bc",
+        "00627bf3b40cf83e",
+        "008618db41ac153f",
+        "c07af8345e390fbf",
+        "0065d517573c2b3f",
+        "006454bc0dbfbebe"
+      ],
+      "endpoint_polynomial_max_abs_error": 5.421010862427522e-19,
+      "feature_stage": {
+        "bytes": 156501,
+        "path": "006-s930823-860201__hcsn-contraction/RECORD.json",
+        "sha256": "5752a56c7b24ad8aa37d2dba602b895bdb2ab58e5b4eab4f8ef8cb4dca1a8204"
+      },
+      "gain": 0.0009765625,
+      "head_identity": "a5a8cbc1ed1c31505fe6a5b81f802fa65d2f94c5ce56c56ee3f1a269e9712da7",
+      "input_stage": {
+        "bytes": 46797,
+        "path": "003-s930823-860201__hcsn-inputs/RECORD.json",
+        "sha256": "97c8e6468ae0cf850b869266aeebbd88af9171e938d2fdae2ef4c44c4e29f08f"
+      },
+      "joint_common_contrast": {
+        "analytic": {
+          "all_strict": {
+            "exact_slopes": [
+              "-169299877656319376025592498657508367356286184884121712085267722512069887536733032130575438060367911451367574533130964538528874428027/9312543699291045466464558816078308694027279582229138844245740767827328767027320622201340916151126187720992002533261824970068594383650816",
+              "-128990977103179055309211946168862560686853763636798601365007610905977881757256132940888763163484587152652478710067991651609011159/7651130387669300569656058346895012608565333224150370530937825233681154664131410520083348863166422867417631235506253607561841654890496",
+              "-467625600765874456095623226155282051950107730098183128145165888133952686029871424953805844292098779384559578369419113794135359/19262548290348289468820193863076378968022453426564029111987221055738897546883333192869152348317449765641927136660394575553210875904"
+            ],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "3069183923614656951752722312838975238956696308975794533786464203/3746066599898629262304127667305802421715357067930682345238214473",
+              "1"
+            ],
+            "normalized_common_contrast_approx": [
+              0.8193084243877861,
+              1.0
+            ]
+          },
+          "objective_strict_rest_weak": {
+            "exact_slopes": [
+              "-1223279553527334860240783770179109263767740327107498607260654886131078429128851957186115152930019247516100482693837335230188998332245905/68915388449756728955496369125770719971686202723782172721973239177379864478379895243902208375777920733430240825453759063039175073005647691776",
+              "-1862298654219513136281517485232592040919148033725338832937944947632768762904063353436329818664047025965043319864440609923817618708297/113240944638167760964846636932893079075949924317603229622101541290726825588864950871784811798981406885586552249960233236867866117130944512",
+              "-27026173298608955828979292957805518965583415198636486361559057776990022209579821341377975607443256019018476351950433044649953891633/1156223989448775213149812485987519920894822390766037103864852574229815894387430044910761050345425263595468582016399381424136049464967168"
+            ],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "21325441291562021263523858500834331988253469990387654182558310377036/27721924667083929052676072076527325695930653664393158913518338015103",
+              "1"
+            ],
+            "normalized_common_contrast_approx": [
+              0.7692626521304678,
+              1.0
+            ]
+          },
+          "projected_vertices_approx": [
+            [
+              -8.578378360415239e-06,
+              -1.1151429666652183e-05
+            ],
+            [
+              -8.264859885345087e-06,
+              -1.0087605154946209e-05
+            ],
+            [
+              -1.802151537610269e-05,
+              -9.511234828069378e-06
+            ]
+          ],
+          "projected_vertices_exact": [
+            [
+              "-5331360322890505315880964625208582997063367497596913545639577594259/621488129678677383042494545629562844313765458859488699945032408836866048",
+              "-27721924667083929052676072076527325695930653664393158913518338015103/2485952518714709532169978182518251377255061835437954799780129635347464192"
+            ],
+            [
+              "-33761023159761226469279945441228727628523659398733739871651106233/4084887539306612755517028105843377288279943705467221424390136559304704",
+              "-41206732598884921885345404340363826638868927747237505797620359203/4084887539306612755517028105843377288279943705467221424390136559304704"
+            ],
+            [
+              "-845595038443066739347051975095922423226899453521205707914360305/46921417028246267714747318933699196332477891118634455238153064153088",
+              "-3570244926571387601386698134623789330768855855855484052990753319/375371336225970141717978551469593570659823128949075641905224513224704"
+            ]
+          ]
+        },
+        "central": {
+          "all_strict": {
+            "exact_slopes": [
+              "-74001099833120549667811935851608462668128143012980248868507773388650921867063550557607703368331977527250627008391299097489925/4070519633787097223107378957869910917537534746846176463473910761463308167151027292350101074963437207914165299065947692155914944512",
+              "-346411315460156639615725662242679769838065631244650932791726090402476805504105141929655509303965147579288206694336627237200401/20547469302868770960553711475277235755898673927776773043294055534185493367364137261139485736114739590120553383874139049615234695168",
+              "-183351248736067016045857003624643614045858753281169273229508938355966922705198958526262740510525725970685048524550955623240435/7552649549406377491957325167501189155362106918934365510882589613258120556841157589469013725204699817791941928961505650570189340672"
+            ],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "527515986864806193307983185750892950774291075639477524740292549/643855196859016506424309038570283507874904772990389023896640451",
+              "1"
+            ],
+            "normalized_common_contrast_approx": [
+              0.8193084243759162,
+              1.0
+            ]
+          },
+          "objective_strict_rest_weak": {
+            "exact_slopes": [
+              "-71204241453623155949172307686548921409661942080526693339714688319771220467121240075993400688599355608398989424739175375818197/4011403562606713541246511509339413290694002279756445202538895977710481394939638978244846355698276260530111897888164275353043337216",
+              "-222003299499361649003435807554825388004384429038940746605523320165952765601190651672823110104995932581751881025173897292469775/13499372558386723387416321877368797933369527802427538680404538479465136777098614082257185527965891590642184252095249394004987478016",
+              "-1812246141473784963053239631619150775608149702593900330821987336499457907866279796527723814232043068820028011423637894759649/77530860193429585287157251796886452293761044535934002304470670908446644120846803749272658337146607428961085299094602433876197376"
+            ],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "162700205164648263377387631149866651665284654553014893801170681/211501500450953109812258139774227104615705816257094380559031206",
+              "1"
+            ],
+            "normalized_common_contrast_approx": [
+              0.7692626521218378,
+              1.0
+            ]
+          },
+          "projected_vertices_approx": [
+            [
+              -8.57837836032624e-06,
+              -1.1151429666661595e-05
+            ],
+            [
+              -8.264859885243829e-06,
+              -1.0087605154968764e-05
+            ],
+            [
+              -1.8021515376053726e-05,
+              -9.511234828040787e-06
+            ]
+          ],
+          "projected_vertices_exact": [
+            [
+              "-162700205164648263377387631149866651665284654553014893801170681/18966312551229168183669877491136561410942549403670919798127209742336",
+              "-105750750225476554906129069887113552307852908128547190279515603/9483156275614584091834938745568280705471274701835459899063604871168"
+            ],
+            [
+              "-527515986864806193307983185750892950774291075639477524740292549/63826367801665824304953564153802770129374120397925334756095883739136",
+              "-643855196859016506424309038570283507874904772990389023896640451/63826367801665824304953564153802770129374120397925334756095883739136"
+            ],
+            [
+              "-105699379805096144692786220646867311217684149789155179483407267/5865177128530783464343414866712399541559736389829306904769133019136",
+              "-111570153955020492559394663045575838892836138501804753199099719/11730354257061566928686829733424799083119472779658613809538266038272"
+            ]
+          ]
+        }
+      },
+      "original_metrics": {
+        "center": {
+          "J": 0.00033163015541973814,
+          "data": 0.00018167342306423862,
+          "mesh": 1.0523273647621452e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              4.552490106800893e-09,
+              3.600089664973197e-07
+            ],
+            [
+              4.5554978338648305e-09,
+              3.6019389763180193e-07
+            ]
+          ],
+          "ridge": 0.00014890440499073737,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              2.6902173333364684e-06,
+              9.290366133653412e-05
+            ],
+            [
+              2.692103177666827e-06,
+              9.29613336745003e-05
+            ]
+          ]
+        },
+        "minus": {
+          "J": 0.00033544453641820294,
+          "data": 0.00018524454545622998,
+          "mesh": 1.0541180387389352e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              6.643130863085799e-09,
+              3.6263402661662977e-07
+            ],
+            [
+              6.726738340672744e-09,
+              3.6300664899812164e-07
+            ]
+          ],
+          "ridge": 0.00014914587292323402,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              4.0621321427054696e-06,
+              9.404444515682202e-05
+            ],
+            [
+              4.144496691663135e-06,
+              9.397981408131246e-05
+            ]
+          ]
+        },
+        "plus": {
+          "J": 0.00033544453641820083,
+          "data": 0.00018573077664940614,
+          "mesh": 1.0505386979406695e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              6.666484662952089e-09,
+              3.638970005817853e-07
+            ],
+            [
+              6.588735058480842e-09,
+              3.6389460634369594e-07
+            ]
+          ],
+          "ridge": 0.00014866322107085403,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              4.1069280807180085e-06,
+              9.42059206951385e-05
+            ],
+            [
+              4.028177878199585e-06,
+              9.438565769587938e-05
+            ]
+          ]
+        }
+      },
+      "originals": {
+        "arrays": 42,
+        "bytes": 1057549,
+        "file": "s930823-860201__hcsn.npz",
+        "sha256": "97cf5aab8e3e525886535dc1d15a83329b85d36d5664bfe9feb51d0bc995a174"
+      },
+      "point": "s930823-860201__hcsn",
+      "projected_duals": {
+        "analytic": {
+          "by_gain_sign": {
+            "-1": {
+              "all_strict": false,
+              "objective_strict_rest_weak": false
+            },
+            "1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            }
+          },
+          "y_dot_h_approx": [
+            -1.1151429666652183e-05,
+            -1.0087605154946209e-05,
+            -9.511234828069378e-06
+          ],
+          "y_dot_h_exact": [
+            "-27721924667083929052676072076527325695930653664393158913518338015103/2485952518714709532169978182518251377255061835437954799780129635347464192",
+            "-41206732598884921885345404340363826638868927747237505797620359203/4084887539306612755517028105843377288279943705467221424390136559304704",
+            "-3570244926571387601386698134623789330768855855855484052990753319/375371336225970141717978551469593570659823128949075641905224513224704"
+          ]
+        },
+        "central": {
+          "by_gain_sign": {
+            "-1": {
+              "all_strict": false,
+              "objective_strict_rest_weak": false
+            },
+            "1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            }
+          },
+          "y_dot_h_approx": [
+            -1.1151429666661595e-05,
+            -1.0087605154968764e-05,
+            -9.511234828040787e-06
+          ],
+          "y_dot_h_exact": [
+            "-105750750225476554906129069887113552307852908128547190279515603/9483156275614584091834938745568280705471274701835459899063604871168",
+            "-643855196859016506424309038570283507874904772990389023896640451/63826367801665824304953564153802770129374120397925334756095883739136",
+            "-111570153955020492559394663045575838892836138501804753199099719/11730354257061566928686829733424799083119472779658613809538266038272"
+          ]
+        }
+      },
+      "quadratic_coefficients": [
+        3.9996683698445805,
+        1.4620429158975987,
+        1.2808582221748541,
+        1.4619604232589973,
+        1.280733048047476,
+        1.0523273647621452e-06
+      ],
+      "rows": [
+        "J",
+        "risk_0_0",
+        "risk_0_1",
+        "risk_1_0",
+        "risk_1_1",
+        "mesh"
+      ],
+      "source_words": [
+        [
+          "5069c424b3a89b3e",
+          "87d2c90cf9e0b4be",
+          "1a4b4a096ba542bf"
+        ],
+        [
+          "534eb51aed0449be",
+          "30b9e4dd2bd664be",
+          "6ce0ee018054f83e"
+        ],
+        [
+          "0d717268f929793e",
+          "cd37de88660cb4be",
+          "70675dbc20c237bf"
+        ],
+        [
+          "ddf7c938b29b49be",
+          "24c5b1d1132d6f3e",
+          "ae364da94bc5e8be"
+        ],
+        [
+          "42c4e01c03309c3e",
+          "0870f4f41a9594be",
+          "dd9dca466ec531bf"
+        ],
+        [
+          "8361c86bd1b31f3e",
+          "86c4018aaccb153e",
+          "908406e1fea8d63e"
+        ]
+      ],
+      "target": "old_selected__930823__target_10",
+      "vertices": 3
+    },
+    {
+      "actual_pure_gain_mixed_improvement": {
+        "minus": false,
+        "plus": false
+      },
+      "analytic": [
+        1.6188747797808364e-16,
+        -8.244618785334345e-05,
+        0.00024401487174552784,
+        9.550691264166552e-06,
+        7.759712571360792e-05,
+        -6.948267452190995e-06
+      ],
+      "analytic_components": {
+        "J": 1.6188747797808364e-16,
+        "data": 0.0002456953546525407,
+        "mesh": -6.948267452190995e-06,
+        "ridge": -0.00023874708720018784
+      },
+      "analytic_words": [
+        "000000009854a73c",
+        "df9bd7b8de9c15bf",
+        "9840abc9c7fb2f3f",
+        "bedc24037d07e43e",
+        "e03404787457143f",
+        "4d3bd236a524ddbe"
+      ],
+      "centered_fd_max_abs_error": 1.4800969017026919e-16,
+      "central": [
+        1.3877787807814457e-17,
+        -8.244618785332373e-05,
+        0.00024401487174550637,
+        9.550691264233234e-06,
+        7.759712571350774e-05,
+        -6.948267452292194e-06
+      ],
+      "central_words": [
+        "000000000000703c",
+        "3096d7b8de9c15bf",
+        "803dabc9c7fb2f3f",
+        "807625037d07e43e",
+        "001804787457143f",
+        "000ed436a524ddbe"
+      ],
+      "endpoint_polynomial_max_abs_error": 2.710505431213761e-19,
+      "feature_stage": {
+        "bytes": 162123,
+        "path": "010-s930823-860201__tanh-contraction/RECORD.json",
+        "sha256": "1ec6d1a9a6a1262342ae84b6631891d227677fccdd71df85cc7f66a5ede7306f"
+      },
+      "gain": 0.0009765625,
+      "head_identity": "704655a7c01327d1aaa600a4cce159d62bac304d492d11f6a3d19c334406f9d8",
+      "input_stage": {
+        "bytes": 48851,
+        "path": "007-s930823-860201__tanh-inputs/RECORD.json",
+        "sha256": "0c155b850b46e89e299fa8d3eeb78389c4a4be6c5ae7f5c275d83c83e3956cfd"
+      },
+      "joint_common_contrast": {
+        "analytic": {
+          "all_strict": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "objective_strict_rest_weak": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "projected_vertices_approx": [],
+          "projected_vertices_exact": []
+        },
+        "central": {
+          "all_strict": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "objective_strict_rest_weak": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "projected_vertices_approx": [],
+          "projected_vertices_exact": []
+        }
+      },
+      "original_metrics": {
+        "center": {
+          "J": 0.00023083192740660713,
+          "data": 5.673441545914917e-05,
+          "mesh": 4.020437837230705e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              3.970024429092339e-09,
+              1.0863164630420577e-07
+            ],
+            [
+              3.969684256182572e-09,
+              1.082903885986499e-07
+            ]
+          ],
+          "ridge": 0.00017007707411022726,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              2.292973926782192e-06,
+              2.7899293795855508e-05
+            ],
+            [
+              2.293468366504298e-06,
+              2.7818239885019987e-05
+            ]
+          ]
+        },
+        "minus": {
+          "J": 0.0002346464045337515,
+          "data": 6.030878968419e-05,
+          "mesh": 4.02722708885291e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              6.201592433127257e-09,
+              1.1142780264505535e-07
+            ],
+            [
+              6.0608488899871436e-09,
+              1.1086339611368168e-07
+            ]
+          ],
+          "ridge": 0.0001703103877607086,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              3.7677004394953656e-06,
+              2.8882427739869907e-05
+            ],
+            [
+              3.6784419115435193e-06,
+              2.896404994477283e-05
+            ]
+          ]
+        },
+        "plus": {
+          "J": 0.00023464640453375152,
+          "data": 6.078866342374563e-05,
+          "mesh": 4.013656253985152e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              5.9428173319537715e-09,
+              1.1234939700983435e-07
+            ],
+            [
+              6.0831550233163425e-09,
+              1.1223085336801434e-07
+            ]
+          ],
+          "ridge": 0.00016984408485602075,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              3.6066727288443426e-06,
+              2.935901928624785e-05
+            ],
+            [
+              3.697095605418975e-06,
+              2.9115606830932026e-05
+            ]
+          ]
+        }
+      },
+      "originals": {
+        "arrays": 42,
+        "bytes": 1050095,
+        "file": "s930823-860201__tanh.npz",
+        "sha256": "87308173261ce023f93fcc02ad70ba8f0f5b98da63db7df7e73a1cb8596e6698"
+      },
+      "point": "s930823-860201__tanh",
+      "projected_duals": {
+        "analytic": {
+          "by_gain_sign": {
+            "-1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            },
+            "1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            }
+          },
+          "y_dot_h_approx": [],
+          "y_dot_h_exact": []
+        },
+        "central": {
+          "by_gain_sign": {
+            "-1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            },
+            "1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            }
+          },
+          "y_dot_h_approx": [],
+          "y_dot_h_exact": []
+        }
+      },
+      "quadratic_coefficients": [
+        3.9997691680725915,
+        1.4619379314328897,
+        1.2807618871462672,
+        1.462029927817568,
+        1.2809283859462104,
+        4.020437837230705e-06
+      ],
+      "rows": [
+        "J",
+        "risk_0_0",
+        "risk_0_1",
+        "risk_1_0",
+        "risk_1_1",
+        "mesh"
+      ],
+      "source_words": [
+        [
+          "2dc3d20102a7d33e",
+          "d7408db09164c73e",
+          "67719682fd6b25bf"
+        ],
+        [
+          "86944fca63daa33e",
+          "331f03c56bb6a93e",
+          "c82d479d54b404bf"
+        ],
+        [
+          "9476e4bba483b13e",
+          "1813afef645ac7be",
+          "eae6f7cc5ff314bf"
+        ],
+        [
+          "b347fe93dbe4ad3e",
+          "8527d7080deeb23e",
+          "0a3c15a36893edbe"
+        ],
+        [
+          "7d79edadf36ac73e",
+          "ae847744134bd03e",
+          "2c2d358b91b011bf"
+        ],
+        [
+          "a93963336bc8833e",
+          "98286d60c885973e",
+          "5240104a6f8eed3e"
+        ]
+      ],
+      "target": "old_selected__930823__target_10",
+      "vertices": 0
+    },
+    {
+      "actual_pure_gain_mixed_improvement": {
+        "minus": false,
+        "plus": false
+      },
+      "analytic": [
+        2.0419084446280517e-16,
+        -8.868602895159328e-05,
+        0.00018731402649106276,
+        6.86579020076357e-05,
+        6.520219969796674e-05,
+        -2.6325842826048454e-06
+      ],
+      "analytic_components": {
+        "J": 2.0419084446280517e-16,
+        "data": 0.00022268957051389023,
+        "mesh": -2.6325842826048454e-06,
+        "ridge": -0.0002200569862310812
+      },
+      "analytic_words": [
+        "00000000506dad3c",
+        "54d736609e3f17bf",
+        "5c4d583c378d283f",
+        "346862c68dff113f",
+        "fbdfe542a517113f",
+        "ec48d1836e15c6be"
+      ],
+      "centered_fd_max_abs_error": 8.881106570643449e-16,
+      "central": [
+        -2.220446049250313e-16,
+        -8.868602895159387e-05,
+        0.00018731402649085904,
+        6.86579020076325e-05,
+        6.520219969707863e-05,
+        -2.632584282532863e-06
+      ],
+      "central_words": [
+        "000000000000b0bc",
+        "80d736609e3f17bf",
+        "0030583c378d283f",
+        "486762c68dff113f",
+        "00e0e442a517113f",
+        "00b1ce836e15c6be"
+      ],
+      "endpoint_polynomial_max_abs_error": 2.3852447794681098e-18,
+      "feature_stage": {
+        "bytes": 160577,
+        "path": "014-s930823-860201__ordinary_linear-contraction/RECORD.json",
+        "sha256": "42baee615c504f4333c0aec3029f5bcdbcd5c2657fb73411a7bad1713c6bd9f5"
+      },
+      "gain": 0.0009765625,
+      "head_identity": "72be69b6d795e859f74873b103bf5a03c16625db0be6e4f2080c118979067e8a",
+      "input_stage": {
+        "bytes": 47869,
+        "path": "011-s930823-860201__ordinary_linear-inputs/RECORD.json",
+        "sha256": "22f01aeeb2e982c643e3e3b3a7d1a89c82645185e046493c0d085c2b1f858b1c"
+      },
+      "joint_common_contrast": {
+        "analytic": {
+          "all_strict": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "objective_strict_rest_weak": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "projected_vertices_approx": [],
+          "projected_vertices_exact": []
+        },
+        "central": {
+          "all_strict": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "objective_strict_rest_weak": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "projected_vertices_approx": [],
+          "projected_vertices_exact": []
+        }
+      },
+      "original_metrics": {
+        "center": {
+          "J": 0.002982098072052467,
+          "data": 0.0028569479928229453,
+          "mesh": 1.554272545525793e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              4.6052507898212997e-10,
+              5.34321824097455e-06
+            ],
+            [
+              4.5885221676932223e-10,
+              5.3395129096139104e-06
+            ]
+          ],
+          "ridge": 0.00012359580668399627,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              2.822540453868437e-07,
+              0.0016575920493722943
+            ],
+            [
+              2.806338725762224e-07,
+              0.0016567799350647807
+            ]
+          ]
+        },
+        "minus": {
+          "J": 0.002985909925367752,
+          "data": 0.0028605422565021097,
+          "mesh": 1.5568449108837926e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              2.683978457767506e-09,
+              5.345901082032911e-06
+            ],
+            [
+              2.4703139096304576e-09,
+              5.34241297114774e-06
+            ]
+          ],
+          "ridge": 0.000123810823954759,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              1.763070119718199e-06,
+              0.001658629055113519
+            ],
+            [
+              1.607943820741146e-06,
+              0.0016579363078662616
+            ]
+          ]
+        },
+        "plus": {
+          "J": 0.0029859099253677517,
+          "data": 0.0028609771970695185,
+          "mesh": 1.5517031447069706e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              2.441455171845043e-09,
+              5.347039111418765e-06
+            ],
+            [
+              2.652188449749263e-09,
+              5.3431169904879364e-06
+            ]
+          ],
+          "ridge": 0.00012338102515352644,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              1.5898552194221173e-06,
+              0.001658994902821509
+            ],
+            [
+              1.7420412855998033e-06,
+              0.001658063655912545
+            ]
+          ]
+        }
+      },
+      "originals": {
+        "arrays": 42,
+        "bytes": 1082164,
+        "file": "s930823-860201__ordinary_linear.npz",
+        "sha256": "40806413276253244e41bfd0e326c4c7bacc7b7baea036f980049806c73811be"
+      },
+      "point": "s930823-860201__ordinary_linear",
+      "projected_duals": {
+        "analytic": {
+          "by_gain_sign": {
+            "-1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            },
+            "1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            }
+          },
+          "y_dot_h_approx": [],
+          "y_dot_h_exact": []
+        },
+        "central": {
+          "by_gain_sign": {
+            "-1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            },
+            "1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            }
+          },
+          "y_dot_h_approx": [],
+          "y_dot_h_exact": []
+        }
+      },
+      "quadratic_coefficients": [
+        3.99701790192795,
+        1.4619337023116714,
+        1.2791888952359454,
+        1.462091047862805,
+        1.279311819177047,
+        1.554272545525793e-06
+      ],
+      "rows": [
+        "J",
+        "risk_0_0",
+        "risk_0_1",
+        "risk_1_0",
+        "risk_1_1",
+        "mesh"
+      ],
+      "source_words": [
+        [
+          "2ccb7bbe37c2e93e",
+          "518c7e4cbda4063f",
+          "a61ff2c0f0f7683f"
+        ],
+        [
+          "ded0a7558c2b523e",
+          "688716195ce9823e",
+          "fa1545146d160cbf"
+        ],
+        [
+          "52c7d5945046d43e",
+          "debfb69ba87ff93e",
+          "d2f16e4a8447633f"
+        ],
+        [
+          "4d209eca95de553e",
+          "ae516415f4d9993e",
+          "e3aaa108e87e123f"
+        ],
+        [
+          "dc52799d3780d43e",
+          "7f9699219bd8f93e",
+          "1ae4fd0d746d633f"
+        ],
+        [
+          "beed8901ff681d3e",
+          "eb1e5ad98fee5b3e",
+          "e8367de02535dd3e"
+        ]
+      ],
+      "target": "old_selected__930823__target_10",
+      "vertices": 0
+    },
+    {
+      "actual_pure_gain_mixed_improvement": {
+        "minus": false,
+        "plus": false
+      },
+      "analytic": [
+        1.494166965989533e-15,
+        4.396588516760984e-05,
+        0.00022198512430470302,
+        -7.609364739542312e-05,
+        -9.450628054355951e-06,
+        -4.742327678323754e-06
+      ],
+      "analytic_components": {
+        "J": 1.494166965989533e-15,
+        "data": 0.00017156523044535522,
+        "mesh": -4.742327678323754e-06,
+        "ridge": -0.0001668229027655373
+      },
+      "analytic_words": [
+        "00000000a1eada3c",
+        "4ceebc4f000d073f",
+        "858ebbb295182d3f",
+        "87d271e88ef213bf",
+        "7c07f06dc4d1e3be",
+        "dfde331b09e4d3be"
+      ],
+      "centered_fd_max_abs_error": 1.906840570858881e-16,
+      "central": [
+        1.4432899320127035e-15,
+        4.396588516763426e-05,
+        0.0002219851243048937,
+        -7.609364739547745e-05,
+        -9.450628054331889e-06,
+        -4.742327678484027e-06
+      ],
+      "central_words": [
+        "000000000000da3c",
+        "60fcbc4f000d073f",
+        "00aabbb295182d3f",
+        "30e271e88ef213bf",
+        "00d0ef6dc4d1e3be",
+        "00c2361b09e4d3be"
+      ],
+      "endpoint_polynomial_max_abs_error": 2.710505431213761e-19,
+      "feature_stage": {
+        "bytes": 159114,
+        "path": "018-s930823-860203__hcsn-contraction/RECORD.json",
+        "sha256": "0c4958c36ef35f07c1c8c64990bf9d641ce4e538f20e92d6e48e2361941eb88c"
+      },
+      "gain": 0.0009765625,
+      "head_identity": "31cc21609d88f47f61528e5d892edbb1c2c988d2fb19dd38bc1fa678d8374973",
+      "input_stage": {
+        "bytes": 50341,
+        "path": "015-s930823-860203__hcsn-inputs/RECORD.json",
+        "sha256": "5c48417dd245cac0933fc553802f2f081bf3d3922f383ac4aa111944fab6b6d2"
+      },
+      "joint_common_contrast": {
+        "analytic": {
+          "all_strict": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "objective_strict_rest_weak": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "projected_vertices_approx": [],
+          "projected_vertices_exact": []
+        },
+        "central": {
+          "all_strict": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "objective_strict_rest_weak": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "projected_vertices_approx": [],
+          "projected_vertices_exact": []
+        }
+      },
+      "original_metrics": {
+        "center": {
+          "J": 0.00028491436816428654,
+          "data": 0.00017673624581546023,
+          "mesh": 2.5560085887777897e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              3.0828596773792235e-09,
+              3.5112395077201375e-07
+            ],
+            [
+              3.086617865789759e-09,
+              3.513046872614217e-07
+            ]
+          ],
+          "ridge": 0.00010562211376004855,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              1.987197131532686e-06,
+              9.127450240377991e-05
+            ],
+            [
+              1.9891015181689953e-06,
+              9.1321933189188e-05
+            ]
+          ]
+        },
+        "minus": {
+          "J": 0.0002887287937143948,
+          "data": 0.00018038302402851607,
+          "mesh": 2.560642205751044e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              5.098514360937886e-09,
+              3.535075935409049e-07
+            ],
+            [
+              5.326132863576216e-09,
+              3.5469352511852573e-07
+            ]
+          ],
+          "ridge": 0.00010578512748012768,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              3.3385952017451382e-06,
+              9.227911034292481e-05
+            ],
+            [
+              3.4576307261412605e-06,
+              9.25527732743457e-05
+            ]
+          ]
+        },
+        "plus": {
+          "J": 0.0002887287937143976,
+          "data": 0.0001807181123692299,
+          "mesh": 2.551379847004005e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              5.271989712432115e-09,
+              3.5525294807894025e-07
+            ],
+            [
+              5.0514499248662796e-09,
+              3.544304504920148e-07
+            ]
+          ],
+          "ridge": 0.00010545930149816372,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              3.424466071213174e-06,
+              9.27126750388328e-05
+            ],
+            [
+              3.3090103210719686e-06,
+              9.253431501642708e-05
+            ]
+          ]
+        }
+      },
+      "originals": {
+        "arrays": 42,
+        "bytes": 1057006,
+        "file": "s930823-860203__hcsn.npz",
+        "sha256": "ffaf49ce00bf9beaed8782f0f156157ded4a806f7468c87c8f358f95ede8e6a9"
+      },
+      "point": "s930823-860203__hcsn",
+      "projected_duals": {
+        "analytic": {
+          "by_gain_sign": {
+            "-1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            },
+            "1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            }
+          },
+          "y_dot_h_approx": [],
+          "y_dot_h_exact": []
+        },
+        "central": {
+          "by_gain_sign": {
+            "-1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            },
+            "1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            }
+          },
+          "y_dot_h_approx": [],
+          "y_dot_h_exact": []
+        }
+      },
+      "quadratic_coefficients": [
+        3.9997150856318293,
+        1.4620646492827054,
+        1.2807205416851009,
+        1.4619445878457555,
+        1.2809519300066743,
+        2.5560085887777897e-06
+      ],
+      "rows": [
+        "J",
+        "risk_0_0",
+        "risk_0_1",
+        "risk_1_0",
+        "risk_1_1",
+        "mesh"
+      ],
+      "source_words": [
+        [
+          "7c285506393d903e",
+          "604ea6fd5c9facbe",
+          "142a100db66235bf"
+        ],
+        [
+          "ec3d5fd39644573e",
+          "4ca473d138a944be",
+          "f060cc91e438073f"
+        ],
+        [
+          "a6239c4ad4d5a93e",
+          "c242be07e89898be",
+          "d129892c444036bf"
+        ],
+        [
+          "dfb8c85eb3d9743e",
+          "05a3a743d3cd653e",
+          "5ab6cdeea114fdbe"
+        ],
+        [
+          "4eddc190e6ac9ebe",
+          "141bc4e5f3be9fbe",
+          "a0b5bc50c3df12bf"
+        ],
+        [
+          "fc6756b75dc017be",
+          "21b39ba0b68f363e",
+          "304390c5b368e93e"
+        ]
+      ],
+      "target": "old_selected__930823__target_10",
+      "vertices": 0
+    },
+    {
+      "actual_pure_gain_mixed_improvement": {
+        "minus": false,
+        "plus": false
+      },
+      "analytic": [
+        1.072806191213145e-15,
+        -8.479081846591945e-05,
+        0.0003052530609676833,
+        9.389698895321229e-06,
+        -2.0915892341749228e-05,
+        -3.974036042151032e-06
+      ],
+      "analytic_components": {
+        "J": 1.072806191213145e-15,
+        "data": 0.00018731560415710294,
+        "mesh": -3.974036042151032e-06,
+        "ridge": -0.0001833415681138791
+      },
+      "analytic_words": [
+        "000000007253d33c",
+        "78e3532b373a16bf",
+        "30bcf2e94b01343f",
+        "002ebc630eb1e33e",
+        "596c5c2d91eef5be",
+        "6e5a9ab516abd0be"
+      ],
+      "centered_fd_max_abs_error": 8.933825901280557e-17,
+      "central": [
+        9.853229343548264e-16,
+        -8.479081846593127e-05,
+        0.00030525306096759394,
+        9.389698895352454e-06,
+        -2.0915892341700354e-05,
+        -3.974036042227267e-06
+      ],
+      "central_words": [
+        "0000000000c0d13c",
+        "e0e6532b373a16bf",
+        "c0b5f2e94b01343f",
+        "0076bc630eb1e33e",
+        "00345c2d91eef5be",
+        "00ba9bb516abd0be"
+      ],
+      "endpoint_polynomial_max_abs_error": 3.5236570605778894e-19,
+      "feature_stage": {
+        "bytes": 164722,
+        "path": "022-s930823-860203__tanh-contraction/RECORD.json",
+        "sha256": "cd333450f441d6d1f726e252d7a60ae6004635d95d1fb105236a94597baeab70"
+      },
+      "gain": 0.0009765625,
+      "head_identity": "3671ed40e06d25843378bcecc8d7e3583afa0a5fdb9a5c0e5ef4c5dacba37e1a",
+      "input_stage": {
+        "bytes": 51456,
+        "path": "019-s930823-860203__tanh-inputs/RECORD.json",
+        "sha256": "2639de650cc4dd68880b991b0814078d5a8bb6f5d884aa7009596aaa3e182504"
+      },
+      "joint_common_contrast": {
+        "analytic": {
+          "all_strict": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "objective_strict_rest_weak": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "projected_vertices_approx": [],
+          "projected_vertices_exact": []
+        },
+        "central": {
+          "all_strict": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "objective_strict_rest_weak": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "projected_vertices_approx": [],
+          "projected_vertices_exact": []
+        }
+      },
+      "original_metrics": {
+        "center": {
+          "J": 0.00020905822743663593,
+          "data": 6.484447300956838e-05,
+          "mesh": 2.215902049872987e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              4.6742655786180814e-09,
+              1.1916832982239677e-07
+            ],
+            [
+              4.6772602692643405e-09,
+              1.1933820173299232e-07
+            ]
+          ],
+          "ridge": 0.00014199785237719456,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              2.9529938570705976e-06,
+              3.311710506636736e-05
+            ],
+            [
+              2.954659212389779e-06,
+              3.314636690779235e-05
+            ]
+          ]
+        },
+        "minus": {
+          "J": 0.00021287272532879767,
+          "data": 6.84759079740927e-05,
+          "mesh": 2.2197850576943504e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              6.9097021578069725e-09,
+              1.216414027432315e-07
+            ],
+            [
+              6.749387189884473e-09,
+              1.225322188197791e-07
+            ]
+          ],
+          "ridge": 0.00014217703229701058,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              4.430007182658326e-06,
+              3.404037271383848e-05
+            ],
+            [
+              4.339789192444232e-06,
+              3.438846995477706e-05
+            ]
+          ]
+        },
+        "plus": {
+          "J": 0.0002128727253287996,
+          "data": 6.884175876346204e-05,
+          "mesh": 2.2120232685493753e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              6.643180998582361e-09,
+              1.232085134638434e-07
+            ],
+            [
+              6.809804618049742e-09,
+              1.2265884760512316e-07
+            ]
+          ],
+          "ridge": 0.00014181894329678816,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              4.264400115342054e-06,
+              3.463657009854081e-05
+            ],
+            [
+              4.358128448099217e-06,
+              3.434761860254718e-05
+            ]
+          ]
+        }
+      },
+      "originals": {
+        "arrays": 42,
+        "bytes": 1049406,
+        "file": "s930823-860203__tanh.npz",
+        "sha256": "346c8e0f807c71cfd1996021f4c87c1af796dca58ffd2c76eae00c4522b2c72e"
+      },
+      "point": "s930823-860203__tanh",
+      "projected_duals": {
+        "analytic": {
+          "by_gain_sign": {
+            "-1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            },
+            "1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            }
+          },
+          "y_dot_h_approx": [],
+          "y_dot_h_exact": []
+        },
+        "central": {
+          "by_gain_sign": {
+            "-1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            },
+            "1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            }
+          },
+          "y_dot_h_approx": [],
+          "y_dot_h_exact": []
+        }
+      },
+      "quadratic_coefficients": [
+        3.9997909417725634,
+        1.4619349267823463,
+        1.280695431145775,
+        1.4620291056343517,
+        1.2810215708372417,
+        2.215902049872987e-06
+      ],
+      "rows": [
+        "J",
+        "risk_0_0",
+        "risk_0_1",
+        "risk_1_0",
+        "risk_1_1",
+        "mesh"
+      ],
+      "source_words": [
+        [
+          "4975d5a64055d33e",
+          "9b1914478f2de4be",
+          "09c6494c37901bbf"
+        ],
+        [
+          "81c5ed1b2da0a53e",
+          "b929d18d7664c6be",
+          "db4474c53d1410bf"
+        ],
+        [
+          "234d4db47510db3e",
+          "982c0efa2ba7e6be",
+          "8502066e67152abf"
+        ],
+        [
+          "466acd1b863e983e",
+          "640d5932349fa1be",
+          "0b9cc6e0cd4fe73e"
+        ],
+        [
+          "448f26efb497aabe",
+          "a8e27a1968f2a8be",
+          "ed12ec8bd169153f"
+        ],
+        [
+          "b10b83aa29b677be",
+          "1c14516690f6913e",
+          "3af1ed893862e53e"
+        ]
+      ],
+      "target": "old_selected__930823__target_10",
+      "vertices": 0
+    },
+    {
+      "actual_pure_gain_mixed_improvement": {
+        "minus": false,
+        "plus": false
+      },
+      "analytic": [
+        9.090196653673173e-16,
+        -9.316634017416647e-05,
+        0.00019078169200583447,
+        7.278971478850872e-05,
+        6.709846155681513e-05,
+        -2.5857306367944392e-06
+      ],
+      "analytic_components": {
+        "J": 9.090196653673173e-16,
+        "data": 0.0002274229190484219,
+        "mesh": -2.5857306367944392e-06,
+        "ridge": -0.00022483718841071845
+      },
+      "analytic_words": [
+        "000000001d60d03c",
+        "56f65a89496c18bf",
+        "d85274419201293f",
+        "af7b2bc7d514133f",
+        "ff19c0cae696113f",
+        "86c86273d0b0c5be"
+      ],
+      "centered_fd_max_abs_error": 8.673371740329332e-16,
+      "central": [
+        1.7763568394002505e-15,
+        -9.316634017414536e-05,
+        0.00019078169200548167,
+        7.2789714788525e-05,
+        6.709846155683596e-05,
+        -2.5857306368485926e-06
+      ],
+      "central_words": [
+        "000000000000e03c",
+        "40f05a89496c18bf",
+        "002074419201293f",
+        "60802bc7d514133f",
+        "0020c0cae696113f",
+        "00bc6473d0b0c5be"
+      ],
+      "endpoint_polynomial_max_abs_error": 2.168404344971009e-18,
+      "feature_stage": {
+        "bytes": 163180,
+        "path": "026-s930823-860203__ordinary_linear-contraction/RECORD.json",
+        "sha256": "1bfcbd6490f332f2af6379441af72c5f545aebac0448192d21a9a05367cda617"
+      },
+      "gain": 0.0009765625,
+      "head_identity": "3f6cbb127df0c76a5162a4f64dbd8d287d6d5d1468e995f0648f08464e0292b8",
+      "input_stage": {
+        "bytes": 50464,
+        "path": "023-s930823-860203__ordinary_linear-inputs/RECORD.json",
+        "sha256": "c21d6bcdbb146f46123f5b4b9c6786614c7772261fd9f9204a158ab9058e9be2"
+      },
+      "joint_common_contrast": {
+        "analytic": {
+          "all_strict": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "objective_strict_rest_weak": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "projected_vertices_approx": [],
+          "projected_vertices_exact": []
+        },
+        "central": {
+          "all_strict": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "objective_strict_rest_weak": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "projected_vertices_approx": [],
+          "projected_vertices_exact": []
+        }
+      },
+      "original_metrics": {
+        "center": {
+          "J": 0.00299366662028792,
+          "data": 0.002866054603284837,
+          "mesh": 1.5461944320699118e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              4.566867567380809e-10,
+              5.362170420687933e-06
+            ],
+            [
+              4.544440696479701e-10,
+              5.358684951285938e-06
+            ]
+          ],
+          "ridge": 0.00012606582257101306,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              2.923253236248738e-07,
+              0.0016620852520681094
+            ],
+            [
+              2.9032033246955087e-07,
+              0.0016613140956099133
+            ]
+          ]
+        },
+        "minus": {
+          "J": 0.002997478462570576,
+          "data": 0.0028696442311728076,
+          "mesh": 1.548721034210776e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              2.6858091234027746e-09,
+              5.3648374368684135e-06
+            ],
+            [
+              2.4596288435200033e-09,
+              5.361582524040085e-06
+            ]
+          ],
+          "ridge": 0.00012628551036355758,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              1.777512419522081e-06,
+              0.0016631188638251552
+            ],
+            [
+              1.6135992383816124e-06,
+              0.0016624686104606463
+            ]
+          ]
+        },
+        "plus": {
+          "J": 0.0029974784625705795,
+          "data": 0.002870088416561576,
+          "mesh": 1.5436707790606811e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              2.431936785984706e-09,
+              5.3660070490190705e-06
+            ],
+            [
+              2.654069501624425e-09,
+              5.3622914795513985e-06
+            ]
+          ],
+          "ridge": 0.0001258463752299429,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              1.5955469113694534e-06,
+              0.0016634914843173534
+            ],
+            [
+              1.7557666500779502e-06,
+              0.0016625996621433745
+            ]
+          ]
+        }
+      },
+      "originals": {
+        "arrays": 42,
+        "bytes": 1081989,
+        "file": "s930823-860203__ordinary_linear.npz",
+        "sha256": "a5dbd74187d0d6aff52ad6cc52bd376ca12b3dc748e3dfaeb741f4a162b1ab89"
+      },
+      "point": "s930823-860203__ordinary_linear",
+      "projected_duals": {
+        "analytic": {
+          "by_gain_sign": {
+            "-1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            },
+            "1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            }
+          },
+          "y_dot_h_approx": [],
+          "y_dot_h_exact": []
+        },
+        "central": {
+          "by_gain_sign": {
+            "-1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            },
+            "1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            }
+          },
+          "y_dot_h_approx": [],
+          "y_dot_h_exact": []
+        }
+      },
+      "quadratic_coefficients": [
+        3.9970063333797072,
+        1.4619292119291711,
+        1.2791809343677347,
+        1.4620951699891263,
+        1.2793053887546415,
+        1.5461944320699118e-06
+      ],
+      "rows": [
+        "J",
+        "risk_0_0",
+        "risk_0_1",
+        "risk_1_0",
+        "risk_1_1",
+        "mesh"
+      ],
+      "source_words": [
+        [
+          "a89d3cf7adfce7be",
+          "eb3678599243053f",
+          "babc41a37220683f"
+        ],
+        [
+          "602abfeabce04d3e",
+          "406b33eee2073bbe",
+          "b6fcaffb2a700ebf"
+        ],
+        [
+          "b4bdbc5f229ad5be",
+          "b5c2637ac0aef33e",
+          "efd43e505ee0623f"
+        ],
+        [
+          "f95b509393da683e",
+          "f95c1806418d883e",
+          "52b2e26a3918133f"
+        ],
+        [
+          "bd469f4dbcb7d4be",
+          "ed72090fd2daf33e",
+          "eedcf2cb0509633f"
+        ],
+        [
+          "20b0f1409a4d8a3d",
+          "37997c0c155c3d3e",
+          "d926ef4dae1fdd3e"
+        ]
+      ],
+      "target": "old_selected__930823__target_10",
+      "vertices": 0
+    },
+    {
+      "actual_pure_gain_mixed_improvement": {
+        "minus": false,
+        "plus": false
+      },
+      "analytic": [
+        -1.8392397183714625e-15,
+        3.468886264866763e-05,
+        -0.00020696003409291893,
+        -8.982623260953899e-05,
+        0.0005460246567324973,
+        -6.515548108166534e-06
+      ],
+      "analytic_components": {
+        "J": -1.8392397183714625e-15,
+        "data": 0.00018552200439758476,
+        "mesh": -6.515548108166534e-06,
+        "ridge": -0.00017900645629125746
+      },
+      "analytic_words": [
+        "00000080ff90e0bc",
+        "1239b13edc2f023f",
+        "8eaef0276d202bbf",
+        "941aefec228c17bf",
+        "9f9c900563e4413f",
+        "9f36003a0454dbbe"
+      ],
+      "centered_fd_max_abs_error": 3.6819421074313005e-16,
+      "central": [
+        -1.4710455076283324e-15,
+        3.468886264865667e-05,
+        -0.0002069600340928457,
+        -8.982623260953872e-05,
+        0.0005460246567324245,
+        -6.515548107910744e-06
+      ],
+      "central_words": [
+        "000000000080dabc",
+        "c032b13edc2f023f",
+        "00a4f0276d202bbf",
+        "801aefec228c17bf",
+        "009a900563e4413f",
+        "009bfb390454dbbe"
+      ],
+      "endpoint_polynomial_max_abs_error": 5.421010862427522e-19,
+      "feature_stage": {
+        "bytes": 161729,
+        "path": "030-s930827-860201__hcsn-contraction/RECORD.json",
+        "sha256": "96d6a5f897f304cc0da5afbf5ea1417fd639e4d013fbd9ec6b6672a9ad2fe758"
+      },
+      "gain": 0.0009765625,
+      "head_identity": "56233983c36abc036a0c4a67abbb0d6cd2af16932c21705c826d2a146c6dc0db",
+      "input_stage": {
+        "bytes": 52952,
+        "path": "027-s930827-860201__hcsn-inputs/RECORD.json",
+        "sha256": "6041c354abeab81eb80b05743fe0d55e2edd0147bcbebcffc3e3c74a672ffd35"
+      },
+      "joint_common_contrast": {
+        "analytic": {
+          "all_strict": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "objective_strict_rest_weak": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "projected_vertices_approx": [],
+          "projected_vertices_exact": []
+        },
+        "central": {
+          "all_strict": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "objective_strict_rest_weak": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "projected_vertices_approx": [],
+          "projected_vertices_exact": []
+        }
+      },
+      "original_metrics": {
+        "center": {
+          "J": 0.00033414339123073473,
+          "data": 0.0002065016914125792,
+          "mesh": 3.339310677639467e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              4.914076356064074e-09,
+              5.606448323995457e-07
+            ],
+            [
+              4.918041353202988e-09,
+              5.608010297354684e-07
+            ]
+          ],
+          "ridge": 0.00012430238914051605,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              3.1299596071003275e-06,
+              0.00017319471364030873
+            ],
+            [
+              3.1324964071671347e-06,
+              0.00017325549917893404
+            ]
+          ]
+        },
+        "minus": {
+          "J": 0.0003379577698323911,
+          "data": 0.00021013477445320386,
+          "mesh": 3.3456767022032997e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              7.353000120814931e-09,
+              5.673376643091257e-07
+            ],
+            [
+              7.476186344448193e-09,
+              5.657614020502713e-07
+            ]
+          ],
+          "ridge": 0.00012447731867698395,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              5.018656366991977e-06,
+              0.0001751503990048972
+            ],
+            [
+              5.142671190504265e-06,
+              0.00017447512977125803
+            ]
+          ]
+        },
+        "plus": {
+          "J": 0.0003379577698323882,
+          "data": 0.00021049712211804303,
+          "mesh": 3.3329510223050366e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              7.390323023077784e-09,
+              5.664948399955444e-07
+            ],
+            [
+              7.274833704575735e-09,
+              5.683801162196423e-07
+            ]
+          ],
+          "ridge": 0.0001241276966920401,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              5.086408051852634e-06,
+              0.00017474618018830962
+            ],
+            [
+              4.9672293299387595e-06,
+              0.00017554158417893855
+            ]
+          ]
+        }
+      },
+      "originals": {
+        "arrays": 42,
+        "bytes": 1056893,
+        "file": "s930827-860201__hcsn.npz",
+        "sha256": "7f2482ca5a4927f20958e5877e9826b37d3ea03b85ea9771157e5acbd845ccb6"
+      },
+      "point": "s930827-860201__hcsn",
+      "projected_duals": {
+        "analytic": {
+          "by_gain_sign": {
+            "-1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            },
+            "1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            }
+          },
+          "y_dot_h_approx": [],
+          "y_dot_h_exact": []
+        },
+        "central": {
+          "by_gain_sign": {
+            "-1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            },
+            "1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            }
+          },
+          "y_dot_h_approx": [],
+          "y_dot_h_exact": []
+        }
+      },
+      "quadratic_coefficients": [
+        3.9996658566087726,
+        2.015963489052387,
+        1.8387576619471742,
+        2.015838971420329,
+        1.838004616470811,
+        3.339310677639467e-06
+      ],
+      "rows": [
+        "J",
+        "risk_0_0",
+        "risk_0_1",
+        "risk_1_0",
+        "risk_1_1",
+        "mesh"
+      ],
+      "source_words": [
+        [
+          "702a27d052518a3e",
+          "a3000515dc0f8dbe",
+          "ba8626910c0206bf"
+        ],
+        [
+          "5f064f55bd7059be",
+          "980bb106a0ef6cbe",
+          "aafad8f678e6083f"
+        ],
+        [
+          "93681df7af85823e",
+          "9e96296220f2363e",
+          "c65ea55b2d3e1d3f"
+        ],
+        [
+          "d33461f2341e78be",
+          "ce06696c4f4e613e",
+          "fe661842bde0e3be"
+        ],
+        [
+          "56277d3c0e0c923e",
+          "130f5a5133d290be",
+          "d4b1e92606e328bf"
+        ],
+        [
+          "17f8ebe8e659233e",
+          "d6e63d6f78a957be",
+          "7b42d2cbc4b2f23e"
+        ]
+      ],
+      "target": "old_selected__930827__target_10",
+      "vertices": 0
+    },
+    {
+      "actual_pure_gain_mixed_improvement": {
+        "minus": false,
+        "plus": false
+      },
+      "analytic": [
+        2.0292571605278614e-15,
+        -0.00013349760449239662,
+        0.0002171758490784489,
+        4.661329462980097e-05,
+        6.608122623541677e-05,
+        -2.8337832206596824e-06
+      ],
+      "analytic_components": {
+        "J": 2.0292571605278614e-15,
+        "data": 0.00010486763099666786,
+        "mesh": -2.8337832206596824e-06,
+        "ridge": -0.00010203384777397892
+      },
+      "analytic_words": [
+        "000000002647e23c",
+        "f6d9d6b06f7f21bf",
+        "5af2aa5636772c3f",
+        "32a4a29b5470083f",
+        "8a807ed2a252113f",
+        "c8e404cd80c5c7be"
+      ],
+      "centered_fd_max_abs_error": 1.475870207295893e-16,
+      "central": [
+        1.9984014443252818e-15,
+        -0.0001334976044923969,
+        0.00021717584907836318,
+        4.661329462984486e-05,
+        6.608122623526919e-05,
+        -2.833783220617314e-06
+      ],
+      "central_words": [
+        "000000000000e23c",
+        "00dad6b06f7f21bf",
+        "00e6aa5636772c3f",
+        "80bda29b5470083f",
+        "00567ed2a252113f",
+        "005e03cd80c5c7be"
+      ],
+      "endpoint_polynomial_max_abs_error": 3.3203691532368573e-19,
+      "feature_stage": {
+        "bytes": 167321,
+        "path": "034-s930827-860201__tanh-contraction/RECORD.json",
+        "sha256": "d25e49aba5a297fd44a43ec6cefeff57236edb35f578792d1422d41cd522ff2f"
+      },
+      "gain": 0.0009765625,
+      "head_identity": "e91d82fb9c937cac005f73b03404b3d58262c87d417ffe50dc4eddb341fd9adc",
+      "input_stage": {
+        "bytes": 54080,
+        "path": "031-s930827-860201__tanh-inputs/RECORD.json",
+        "sha256": "adb926e64504554a8b52f216704c3aa2bbdb1350d06a035e3c0888f11989f2e9"
+      },
+      "joint_common_contrast": {
+        "analytic": {
+          "all_strict": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "objective_strict_rest_weak": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "projected_vertices_approx": [],
+          "projected_vertices_exact": []
+        },
+        "central": {
+          "all_strict": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "objective_strict_rest_weak": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "projected_vertices_approx": [],
+          "projected_vertices_exact": []
+        }
+      },
+      "original_metrics": {
+        "center": {
+          "J": 0.00015549500881553144,
+          "data": 4.445708050411377e-05,
+          "mesh": 2.4072249675955265e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              7.837289497681079e-09,
+              1.5557637960720471e-07
+            ],
+            [
+              7.824464019087196e-09,
+              1.5547224373600145e-07
+            ]
+          ],
+          "ridge": 0.00010863070334382214,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              5.30953980952217e-06,
+              3.870508193412501e-05
+            ],
+            [
+              5.304436340191711e-06,
+              3.8685685139725125e-05
+            ]
+          ]
+        },
+        "minus": {
+          "J": 0.00015930955778955814,
+          "data": 4.816911378822696e-05,
+          "mesh": 2.4099946297304995e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              1.0515032442297074e-08,
+              1.6120613649250052e-07
+            ],
+            [
+              1.0197327860413777e-08,
+              1.6147259812807874e-07
+            ]
+          ],
+          "ridge": 0.00010873044937160068,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              7.362318692507528e-06,
+              4.024629587211253e-05
+            ],
+            [
+              7.181497445258674e-06,
+              4.0374596533892565e-05
+            ]
+          ]
+        },
+        "plus": {
+          "J": 0.00015930955778956205,
+          "data": 4.8373933380017196e-05,
+          "mesh": 2.4044598968777313e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              1.0074244504125515e-08,
+              1.6248815978775016e-07
+            ],
+            [
+              1.0366894202385488e-08,
+              1.6201414972528352e-07
+            ]
+          ],
+          "ridge": 0.00010853116451266711,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              7.101581183733315e-06,
+              4.067046745234371e-05
+            ],
+            [
+              7.27253903633259e-06,
+              4.0503661428883325e-05
+            ]
+          ]
+        }
+      },
+      "originals": {
+        "arrays": 42,
+        "bytes": 1051086,
+        "file": "s930827-860201__tanh.npz",
+        "sha256": "2313e550d938b2eb78cd5557fa202dc791508eec283ce6a98e4e6fc7559d82ea"
+      },
+      "point": "s930827-860201__tanh",
+      "projected_duals": {
+        "analytic": {
+          "by_gain_sign": {
+            "-1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            },
+            "1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            }
+          },
+          "y_dot_h_approx": [],
+          "y_dot_h_exact": []
+        },
+        "central": {
+          "by_gain_sign": {
+            "-1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            },
+            "1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            }
+          },
+          "y_dot_h_approx": [],
+          "y_dot_h_exact": []
+        }
+      },
+      "quadratic_coefficients": [
+        3.9998445049911844,
+        2.0157931230050443,
+        1.838468015695711,
+        2.0159732390076353,
+        1.8386191297153467,
+        2.4072249675955265e-06
+      ],
+      "rows": [
+        "J",
+        "risk_0_0",
+        "risk_0_1",
+        "risk_1_0",
+        "risk_1_1",
+        "mesh"
+      ],
+      "source_words": [
+        [
+          "1594302662e2c73e",
+          "e1ea7beaf5c3c63e",
+          "2c54a6baa99b17bf"
+        ],
+        [
+          "2a967f57aa2ca03e",
+          "14108eae28dfb83e",
+          "d9c80978a57d18bf"
+        ],
+        [
+          "53a04d26fb5fb83e",
+          "e5ca05275d8dd4be",
+          "60c498cf539b24bf"
+        ],
+        [
+          "1ff508e5c72c59be",
+          "e8084842636d903e",
+          "17a6f007a1b2eb3e"
+        ],
+        [
+          "6ddb9fa13f4fc83e",
+          "0861073153b0da3e",
+          "f82c6d6696d1163f"
+        ],
+        [
+          "b3398cbf8f7f67be",
+          "cce7c4a74c00883e",
+          "3e3f1accb7a6e53e"
+        ]
+      ],
+      "target": "old_selected__930827__target_10",
+      "vertices": 0
+    },
+    {
+      "actual_pure_gain_mixed_improvement": {
+        "minus": false,
+        "plus": false
+      },
+      "analytic": [
+        2.432704035502768e-16,
+        -0.00013960835771823532,
+        0.0005718436740904519,
+        0.00011475612362686993,
+        0.0004209752875894468,
+        -5.239645985525494e-06
+      ],
+      "analytic_components": {
+        "J": 2.432704035502768e-16,
+        "data": 0.0005338738509439462,
+        "mesh": -5.239645985525494e-06,
+        "ridge": -0.0005286342049581774
+      },
+      "analytic_words": [
+        "000000008c87b13c",
+        "d9b44aa97a4c22bf",
+        "7a5f77f0f8bc423f",
+        "0e1d253127151e3f",
+        "5200b617cb963b3f",
+        "1dddefeb06fad5be"
+      ],
+      "centered_fd_max_abs_error": 3.113069697857629e-15,
+      "central": [
+        4.440892098500626e-16,
+        -0.00013960835771826326,
+        0.0005718436740904664,
+        0.00011475612362690769,
+        0.00042097528758633374,
+        -5.239645985394064e-06
+      ],
+      "central_words": [
+        "000000000000c03c",
+        "e0b84aa97a4c22bf",
+        "006077f0f8bc423f",
+        "f027253127151e3f",
+        "0020b517cb963b3f",
+        "007fedeb06fad5be"
+      ],
+      "endpoint_polynomial_max_abs_error": 1.1275702593849246e-17,
+      "feature_stage": {
+        "bytes": 165815,
+        "path": "038-s930827-860201__ordinary_linear-contraction/RECORD.json",
+        "sha256": "3de99f9d04a634372a2570ba632142c8c331615e3498e9c1b49f7099fbc6fc73"
+      },
+      "gain": 0.0009765625,
+      "head_identity": "389163ea4900a98884a6d12fa4c079bfaa3c9ed14f0741b22af2ce4ae3f52872",
+      "input_stage": {
+        "bytes": 53078,
+        "path": "035-s930827-860201__ordinary_linear-inputs/RECORD.json",
+        "sha256": "5243e798394be929c080d46180428672c7c138c0494f606c23cd7b0dd83744f5"
+      },
+      "joint_common_contrast": {
+        "analytic": {
+          "all_strict": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "objective_strict_rest_weak": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "projected_vertices_approx": [],
+          "projected_vertices_exact": []
+        },
+        "central": {
+          "all_strict": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "objective_strict_rest_weak": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "projected_vertices_approx": [],
+          "projected_vertices_exact": []
+        }
+      },
+      "original_metrics": {
+        "center": {
+          "J": 0.006865766131094626,
+          "data": 0.006584704991538797,
+          "mesh": 2.8149627970282246e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              6.415045692922679e-10,
+              1.0793532783843719e-05
+            ],
+            [
+              6.39783735270495e-10,
+              1.0785253642113676e-05
+            ]
+          ],
+          "ridge": 0.00027824617675880107,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              4.0167350998747344e-07,
+              0.004723393085539671
+            ],
+            [
+              3.9998872528383995e-07,
+              0.0047213231696376185
+            ]
+          ]
+        },
+        "minus": {
+          "J": 0.006869574280655428,
+          "data": 0.006587991511876247,
+          "mesh": 2.820082323368577e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              3.2581289475415897e-09,
+              1.0797956791047126e-05
+            ],
+            [
+              2.9724373605163894e-09,
+              1.0789947466987783e-05
+            ]
+          ],
+          "ridge": 0.0002787626864558129,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              2.4604187782575746e-06,
+              0.004724583138275566
+            ],
+            [
+              2.210573762219919e-06,
+              0.004722660700635552
+            ]
+          ]
+        },
+        "plus": {
+          "J": 0.006869574280655429,
+          "data": 0.006589034234241372,
+          "mesh": 2.809848639803354e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              2.9397113692784674e-09,
+              1.080162769052766e-05
+            ],
+            [
+              3.222516464083297e-09,
+              1.0793079273376248e-05
+            ]
+          ],
+          "ridge": 0.000277730197774254,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              2.1877462045890916e-06,
+              0.004725700020451524
+            ],
+            [
+              2.434706816178723e-06,
+              0.004723482917994119
+            ]
+          ]
+        }
+      },
+      "originals": {
+        "arrays": 42,
+        "bytes": 1082072,
+        "file": "s930827-860201__ordinary_linear.npz",
+        "sha256": "d6d38667c82385795d836dd7b36d472900736fb9b41345bea1a5548eacbe029d"
+      },
+      "point": "s930827-860201__ordinary_linear",
+      "projected_duals": {
+        "analytic": {
+          "by_gain_sign": {
+            "-1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            },
+            "1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            }
+          },
+          "y_dot_h_approx": [],
+          "y_dot_h_exact": []
+        },
+        "central": {
+          "by_gain_sign": {
+            "-1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            },
+            "1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            }
+          },
+          "y_dot_h_approx": [],
+          "y_dot_h_exact": []
+        }
+      },
+      "quadratic_coefficients": [
+        3.993134233868904,
+        2.015791920118117,
+        1.8334286598670915,
+        2.016046286284247,
+        1.8335815981694954,
+        2.8149627970282246e-06
+      ],
+      "rows": [
+        "J",
+        "risk_0_0",
+        "risk_0_1",
+        "risk_1_0",
+        "risk_1_1",
+        "mesh"
+      ],
+      "source_words": [
+        [
+          "84d597db3b3ef5be",
+          "f32b25fdaa3fb6be",
+          "f0e0eafba8008bbf"
+        ],
+        [
+          "4afcc0e973ec613e",
+          "2659a2cf5ea096be",
+          "123c285bffc21cbf"
+        ],
+        [
+          "61f6e723cc90e6be",
+          "99966c0a3c37c5be",
+          "d9d1c38ce96a81bf"
+        ],
+        [
+          "c57c5ae7f1a060be",
+          "2fb8f4edf1f079be",
+          "ea1685fd275d073f"
+        ],
+        [
+          "939387aed7bbe6be",
+          "6c6b508ed674c3be",
+          "43f6e73b207c81bf"
+        ],
+        [
+          "b24a1adeb3d0233e",
+          "9af91bc957872d3e",
+          "9cdc1a21d42ae83e"
+        ]
+      ],
+      "target": "old_selected__930827__target_10",
+      "vertices": 0
+    },
+    {
+      "actual_pure_gain_mixed_improvement": {
+        "minus": false,
+        "plus": false
+      },
+      "analytic": [
+        8.357352218038225e-16,
+        2.4247999247788622e-05,
+        -0.0001106842390609042,
+        -7.177463555653375e-05,
+        0.00048119984097086627,
+        -5.305253671291749e-06
+      ],
+      "analytic_components": {
+        "J": 8.357352218038225e-16,
+        "data": 0.0002152641295098005,
+        "mesh": -5.305253671291749e-06,
+        "ridge": -0.00020995887583767303
+      },
+      "analytic_words": [
+        "000000004c1cce3c",
+        "27d2f8d1056df93e",
+        "679e6fbfe4031dbf",
+        "bfc37ed9b6d012bf",
+        "2a726e9431893f3f",
+        "ba8a64067940d6be"
+      ],
+      "centered_fd_max_abs_error": 1.2717691483254967e-16,
+      "central": [
+        7.494005416219807e-16,
+        2.4247999247759434e-05,
+        -0.00011068423906078484,
+        -7.177463555650644e-05,
+        0.0004811998409707391,
+        -5.305253671370521e-06
+      ],
+      "central_words": [
+        "000000000000cb3c",
+        "80b0f8d1056df93e",
+        "007c6fbfe4031dbf",
+        "e0bb7ed9b6d012bf",
+        "00696e9431893f3f",
+        "00f665067940d6be"
+      ],
+      "endpoint_polynomial_max_abs_error": 3.604125190567048e-19,
+      "feature_stage": {
+        "bytes": 164342,
+        "path": "042-s930827-860203__hcsn-contraction/RECORD.json",
+        "sha256": "deacc28d22c9fa1b46414c3d59929782667d755d3170b3c307eadfb221472521"
+      },
+      "gain": 0.0009765625,
+      "head_identity": "d271555c4e5a542a905c675f61a7ea460c518f8b2ad408db3313a35120c398b7",
+      "input_stage": {
+        "bytes": 55549,
+        "path": "039-s930827-860203__hcsn-inputs/RECORD.json",
+        "sha256": "2e4254a5171bb016b65fa0d9eea4e4c05f0536d0bb3850aba7f7b2cbd2f85182"
+      },
+      "joint_common_contrast": {
+        "analytic": {
+          "all_strict": {
+            "exact_slopes": [
+              "-912409903064075888468493378512248595706071436640495509375286638257793825068303884864765132006085565541499736904136314583856924915359/22778748106334384766669983224552928663018196507158679721470497166712258284952555395398707070868112755644163732986549050467926510634270720",
+              "-192773282436356015152333657456691843583181127491906695983428813611776103931579175971788884245346316866947351681543607733342167089669/38393308245559771424827321940067002153893240319013730399950063058512139724860385000997348316797360886488752128783263936082941714754437120",
+              "-315934092111270900032638988333208116612099071006935856824397136696817456218048611/110446970756567699635244638598510448507826831317823051401778219952904678057305922600960",
+              "-8816287025013477420075161129012585933863388231065360483014144576606601131168438255528242030258750579542979442414527722793369539862689/221444038583665890746234698247910992228995610185731545949335430686849887627479324802751349299766775768282679755175525516236612926701568000",
+              "-315934092111270900032638988333208116612099071006935856824397136696817456218048611/110446970756567699635244638598510448507826831317823051401778219952904678057305922600960"
+            ],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "3327593836898987799329648839625575369710326047473292587049287174207/3492616331129148919341943995649247726056306390624392537548341399660",
+              "1"
+            ],
+            "normalized_common_contrast_approx": [
+              0.9527510385955248,
+              1.0
+            ]
+          },
+          "objective_strict_rest_weak": {
+            "exact_slopes": [
+              "-6495899095249293506071321857129551833508257024397458426822104877994483295752670947863322108194588306789833817931636442749628340615/232597866084082609291362828612920406087588201438057772258534735961539142618912904773091886448075364962766065676318771880437718852829184",
+              "-20935981769994038212576678689632659145736697079020762975095577810902563132889279171726518211612961287478245498735688013716705147717/3136327432267369691557869017886694405116766223884282738182539188105954177611841071438803678898995940929730860465464901739543954941018112",
+              "-133950089958166746547466039597834146567974756847320146146012393216801053411932653475676762440460783740178585838206392043511353763/26748063039788190713213804349466886563062782293610365588945786894780450900889455802350964112925426276000549297876670151379132243509248",
+              "-4677030959286517736548179046716653900647054480462320734332697012465414288713517208939778056962823100221491581407595404824472122177/188433719707942015979929266505386943634398473275017745088950009488929595751015283003263048946754286623236568671664943668427049716940800",
+              "0"
+            ],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "19498677694665978669902132480106282491971656383972188278837179467/71327458548536292911772543392480718518369424115744826668671306979",
+              "1"
+            ],
+            "normalized_common_contrast_approx": [
+              0.27336846274142357,
+              1.0
+            ]
+          },
+          "projected_vertices_approx": [
+            [
+              -1.785108835004079e-05,
+              -2.3047670820991262e-05
+            ],
+            [
+              2.43501251163925e-06,
+              -7.340973246836674e-06
+            ],
+            [
+              3.1607195593609453e-06,
+              -5.871883662054725e-06
+            ],
+            [
+              -2.206731025391603e-05,
+              -1.8788056042830848e-05
+            ],
+            [
+              -4.2104477224312775e-06,
+              1.1510036213341665e-06
+            ]
+          ],
+          "projected_vertices_exact": [
+            [
+              "-38808103190465913076477144060360230307837688677382456501585695039/2173990875485036592756855129765265994857898263958571578284808039563264",
+              "-150316278198053169088687899751298345410412938875577394219932357829/6521972626455109778270565389295797984573694791875714734854424118689792"
+            ],
+            [
+              "1115307469120817023977219634059906000333671877786700803161900337/458029461364037182418439246857855411432130947264106105560042850746368",
+              "-322788674125095243454424776143425080540266789629396086860612298519/43970828290947569512170167698354119497484570937354186133764113671651328"
+            ],
+            [
+              "2139062933865785303232414642633665579364402252895229559259880723/676764544810889459190660657926699594447718228497750027216376953831424",
+              "-508656982237819468336207882262968655594559622793522661182226273319/86625861735793850776404564214617548089307933247712003483696250090422272"
+            ],
+            [
+              "-1399144320477384147815098130077070950463642813258215150393229167547/63403482544008467414212578906750558539891105802808823200566597176524800",
+              "-1191228183347478554243178116834244418303684324892950787272209980581/63403482544008467414212578906750558539891105802808823200566597176524800"
+            ],
+            [
+              "-71327458548536292911772543392480718518369424115744826668671306979/16940587616974145057168553240839614146372522373791618980077750104096768",
+              "19498677694665978669902132480106282491971656383972188278837179467/16940587616974145057168553240839614146372522373791618980077750104096768"
+            ]
+          ]
+        },
+        "central": {
+          "all_strict": {
+            "exact_slopes": [
+              "-1305212835881226964544364037347119669164777645740546720433387154022508681595546786983838603742537600005642212397001436990727503/32585260543366509343364555410330126827860245487359694074350272624065102274354703844901562861831912791345786652811901917710193262592",
+              "-137882196261804051459876404717116226901938344280735572693452693756305528059443935256755177288008191147520548198677016301459699/27461033996759667624140322680836643241474834626635127100430771842942819543966341120837327941435970497421655358582895082013842210816",
+              "-3163631407902656143154176998879346465076036076509695745078288732911411465609/1105969613022444552393956030993888101924043146251271430753343641837698532813832192",
+              "-12611799752739639382728837401446695634603011384549887147789235396547612855583543553210876057866153570707797048709664881578536713/316778238177956049168238727605210458773614809260742756542881618837048048216267464407922580070144891986977149576729951080215792844800",
+              "-3163631407902656143154176998879346465076036076509695745078288732911411465609/1105969613022444552393956030993888101924043146251271430753343641837698532813832192"
+            ],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "9748810069044966421439159729129676307470318761143797996947210163/10232274407610769232682653623266530469353089311454210100720863373",
+              "1"
+            ],
+            "normalized_common_contrast_approx": [
+              0.952751038595466,
+              1.0
+            ]
+          },
+          "objective_strict_rest_weak": {
+            "exact_slopes": [
+              "-176999203684208590564105435527101815267742430410972936331030424421926910629248741724728860648212186636770382292781789628825/6337788883753763110707926736666744738331047947721297781443420348193256024681191079648043746368048810491546516157708415671468032",
+              "-2495763512836189386504091231366731650916793026691320294092816962434092677193410797299524924803038906888448499137527550074327/373879364992631824985262679080514956637784719403195863688760796050068236972798336031389542411970823966390784921454942944252395520",
+              "-1341319984972665201125847378091126970990150971891496102165109935894387678781289111090185431861168240330044843611692828807497/267843877709224387765181428992841672807710351930406828004878049166681196745686901490426336630191618986254926011027990116009246720",
+              "-5947152403706806041672884014509551277392097995265548083231079400021189927184273072327543341510221549238229900180580087156773/239605865102923118707187827734852840412484779925233742711627049730232878874275717573545618482678557498387383782555374522990592000",
+              "0"
+            ],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "38083354869970802456675598992057641384987237393428196014643907/139311442475155442312288502763129735884567951566264973068368185",
+              "1"
+            ],
+            "normalized_common_contrast_approx": [
+              0.2733684627288424,
+              1.0
+            ]
+          },
+          "projected_vertices_approx": [
+            [
+              -1.785108835004379e-05,
+              -2.3047670820992333e-05
+            ],
+            [
+              2.4350125117131955e-06,
+              -7.34097324690934e-06
+            ],
+            [
+              3.160719559439336e-06,
+              -5.871883662131552e-06
+            ],
+            [
+              -2.2067310253920984e-05,
+              -1.8788056042830303e-05
+            ],
+            [
+              -4.210447722357094e-06,
+              1.1510036212609147e-06
+            ]
+          ],
+          "projected_vertices_exact": [
+            [
+              "-227391229631674407249330392692691005878063117056044311248349005/12738227786045136285684698025968355438620497640382255341512547106816",
+              "-293586480855586252648298802911252330360967099912400578624684089/12738227786045136285684698025968355438620497640382255341512547106816"
+            ],
+            [
+              "1633751175519559979608203192948969901114112190856697866770281/670941593794976341433260615514436637840035567281405428066469019648",
+              "-19701457161150540858925031952697980579006155411081726852454107/2683766375179905365733042462057746551360142269125621712265876078592"
+            ],
+            [
+              "267382866739854673474674997855105179648057122858040079637573561/84595568101361182398832582240837449305964778562218753402047119228928",
+              "-496735334223119806511919652751250745819310008262656925166252847/84595568101361182398832582240837449305964778562218753402047119228928"
+            ],
+            [
+              "-910901250311001411636995624678916450464060091378804358941748201/41278308947922179306127981059082394882741605340370327604535545036800",
+              "-2326617545600476523615015231730902375796481876002987777017434031/123834926843766537918383943177247184648224816021110982813606635110400"
+            ],
+            [
+              "-46437147491718480770762834254376578628189317188754991022789395/11029028396467542354927443516171623793211277587103918606821451890688",
+              "38083354869970802456675598992057641384987237393428196014643907/33087085189402627064782330548514871379633832761311755820464355672064"
+            ]
+          ]
+        }
+      },
+      "original_metrics": {
+        "center": {
+          "J": 0.0004115611712728628,
+          "data": 0.0002739424704386307,
+          "mesh": 2.8310800074538554e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              4.977054374940849e-09,
+              6.495174013859808e-07
+            ],
+            [
+              4.980773159712735e-09,
+              6.497258574101257e-07
+            ]
+          ],
+          "ridge": 0.00013478762082677826,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              2.920647211284998e-06,
+              0.0002188225382461467
+            ],
+            [
+              2.922282451110642e-06,
+              0.00021890440976505751
+            ]
+          ]
+        },
+        "minus": {
+          "J": 0.0004153754760431682,
+          "data": 0.00027754642508904224,
+          "mesh": 2.8362636191703105e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              7.378644625698503e-09,
+              6.558729678179821e-07
+            ],
+            [
+              7.564803007128026e-09,
+              6.549771624057578e-07
+            ]
+          ],
+          "ridge": 0.00013499278733495565,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              4.8195303692741834e-06,
+              0.00022068406894981137
+            ],
+            [
+              4.914846137520779e-06,
+              0.0002201873641290923
+            ]
+          ]
+        },
+        "plus": {
+          "J": 0.0004153754760431697,
+          "data": 0.0002779668628419911,
+          "mesh": 2.825901795593415e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              7.490707424006514e-09,
+              6.557038470349793e-07
+            ],
+            [
+              7.3116299293675156e-09,
+              6.570144094418217e-07
+            ]
+          ],
+          "ridge": 0.00013458271140558516,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              4.8668897428049636e-06,
+              0.00022046788879539578
+            ],
+            [
+              4.774661302449477e-06,
+              0.00022112720756848828
+            ]
+          ]
+        }
+      },
+      "originals": {
+        "arrays": 42,
+        "bytes": 1057447,
+        "file": "s930827-860203__hcsn.npz",
+        "sha256": "5c779ab65fcda4934b3f98cb38954a985ddcce61c53e6e3f3ba11b274a30ce52"
+      },
+      "point": "s930827-860203__hcsn",
+      "projected_duals": {
+        "analytic": {
+          "by_gain_sign": {
+            "-1": {
+              "all_strict": false,
+              "objective_strict_rest_weak": false
+            },
+            "1": {
+              "all_strict": false,
+              "objective_strict_rest_weak": false
+            }
+          },
+          "y_dot_h_approx": [
+            -2.3047670820991262e-05,
+            -7.340973246836674e-06,
+            -5.871883662054725e-06,
+            -1.8788056042830848e-05,
+            1.1510036213341665e-06
+          ],
+          "y_dot_h_exact": [
+            "-150316278198053169088687899751298345410412938875577394219932357829/6521972626455109778270565389295797984573694791875714734854424118689792",
+            "-322788674125095243454424776143425080540266789629396086860612298519/43970828290947569512170167698354119497484570937354186133764113671651328",
+            "-508656982237819468336207882262968655594559622793522661182226273319/86625861735793850776404564214617548089307933247712003483696250090422272",
+            "-1191228183347478554243178116834244418303684324892950787272209980581/63403482544008467414212578906750558539891105802808823200566597176524800",
+            "19498677694665978669902132480106282491971656383972188278837179467/16940587616974145057168553240839614146372522373791618980077750104096768"
+          ]
+        },
+        "central": {
+          "by_gain_sign": {
+            "-1": {
+              "all_strict": false,
+              "objective_strict_rest_weak": false
+            },
+            "1": {
+              "all_strict": false,
+              "objective_strict_rest_weak": false
+            }
+          },
+          "y_dot_h_approx": [
+            -2.3047670820992333e-05,
+            -7.34097324690934e-06,
+            -5.871883662131552e-06,
+            -1.8788056042830303e-05,
+            1.1510036212609147e-06
+          ],
+          "y_dot_h_exact": [
+            "-293586480855586252648298802911252330360967099912400578624684089/12738227786045136285684698025968355438620497640382255341512547106816",
+            "-19701457161150540858925031952697980579006155411081726852454107/2683766375179905365733042462057746551360142269125621712265876078592",
+            "-496735334223119806511919652751250745819310008262656925166252847/84595568101361182398832582240837449305964778562218753402047119228928",
+            "-2326617545600476523615015231730902375796481876002987777017434031/123834926843766537918383943177247184648224816021110982813606635110400",
+            "38083354869970802456675598992057641384987237393428196014643907/33087085189402627064782330548514871379633832761311755820464355672064"
+          ]
+        }
+      },
+      "quadratic_coefficients": [
+        3.999588438828729,
+        2.015953257501382,
+        1.838615758327537,
+        2.0158572332313396,
+        1.838023792375986,
+        2.8310800074538554e-06
+      ],
+      "rows": [
+        "J",
+        "risk_0_0",
+        "risk_0_1",
+        "risk_1_0",
+        "risk_1_1",
+        "mesh"
+      ],
+      "source_words": [
+        [
+          "15d0493f9039843e",
+          "0de84ed1be6e94be",
+          "846110b794e838bf"
+        ],
+        [
+          "548c7beca17f26be",
+          "825078b4357f72be",
+          "c02dc57b2065063f"
+        ],
+        [
+          "b8a67048a65daabe",
+          "14c1f2b9fdf59ebe",
+          "ae3cade2a5152dbf"
+        ],
+        [
+          "821183481001643e",
+          "59c520f049347e3e",
+          "99c27c612a27f5be"
+        ],
+        [
+          "b76af9914bb3b13e",
+          "c8aaa3f3432a5bbe",
+          "c353f12074c938bf"
+        ],
+        [
+          "b6eed6fe1b0140be",
+          "674df62dc4a0403e",
+          "07fb4324c8e7ec3e"
+        ]
+      ],
+      "target": "old_selected__930827__target_10",
+      "vertices": 5
+    },
+    {
+      "actual_pure_gain_mixed_improvement": {
+        "minus": false,
+        "plus": false
+      },
+      "analytic": [
+        -1.015615373647482e-15,
+        -7.653859932036844e-05,
+        0.0003411789548279244,
+        9.210545671423179e-06,
+        -5.429789718201064e-05,
+        -4.3628050267012105e-06
+      ],
+      "analytic_components": {
+        "J": -1.015615373647482e-15,
+        "data": 0.00015068130325315208,
+        "mesh": -4.3628050267012105e-06,
+        "ridge": -0.0001463184982274665
+      },
+      "analytic_words": [
+        "00000000b34bd2bc",
+        "f2aab41f6b1014bf",
+        "215bfc73085c363f",
+        "96660bc2df50e33e",
+        "cbf3858abd770cbf",
+        "b32ad2b6864cd2be"
+      ],
+      "centered_fd_max_abs_error": 1.9811761823099183e-16,
+      "central": [
+        -1.1379786002407855e-15,
+        -7.653859932030315e-05,
+        0.00034117895482795556,
+        9.210545671440706e-06,
+        -5.429789718220876e-05,
+        -4.36280502675657e-06
+      ],
+      "central_words": [
+        "000000000080d4bc",
+        "2098b41f6b1014bf",
+        "605dfc73085c363f",
+        "008f0bc2df50e33e",
+        "0066868abd770cbf",
+        "002ad3b6864cd2be"
+      ],
+      "endpoint_polynomial_max_abs_error": 2.473336205982557e-19,
+      "feature_stage": {
+        "bytes": 169912,
+        "path": "046-s930827-860203__tanh-contraction/RECORD.json",
+        "sha256": "10cb2f9d62d8e62acd15c9b766b7f5650ac156cf78ccf550d921d04c7593e274"
+      },
+      "gain": 0.0009765625,
+      "head_identity": "f1dce0be2d07d22f1ec417d997956efcf424406f94510067a4029f461ee78f53",
+      "input_stage": {
+        "bytes": 56671,
+        "path": "043-s930827-860203__tanh-inputs/RECORD.json",
+        "sha256": "baa1faa116a414723e2ec11a9eb211a3555e141d633bbfbac4777b3fbe6b751b"
+      },
+      "joint_common_contrast": {
+        "analytic": {
+          "all_strict": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "objective_strict_rest_weak": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "projected_vertices_approx": [],
+          "projected_vertices_exact": []
+        },
+        "central": {
+          "all_strict": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "objective_strict_rest_weak": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "projected_vertices_approx": [],
+          "projected_vertices_exact": []
+        }
+      },
+      "original_metrics": {
+        "center": {
+          "J": 0.0001436864940152507,
+          "data": 3.386281385783709e-05,
+          "mesh": 2.7144776290965055e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              6.115643095210829e-09,
+              6.94855663363272e-08
+            ],
+            [
+              6.11981346523714e-09,
+              6.941634668631124e-08
+            ]
+          ],
+          "ridge": 0.00010710920252831711,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              4.864893276653683e-06,
+              2.3571725474916925e-05
+            ],
+            [
+              4.8692497131234814e-06,
+              2.355725127326431e-05
+            ]
+          ]
+        },
+        "minus": {
+          "J": 0.000147501054250758,
+          "data": 3.753011964711199e-05,
+          "mesh": 2.7187407696081306e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              8.672651322385506e-09,
+              7.483007657868024e-08
+            ],
+            [
+              8.56380075012932e-09,
+              7.58519165688971e-08
+            ]
+          ],
+          "ridge": 0.00010725219383403786,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              6.8621028755389834e-06,
+              2.4991738803662357e-05
+            ],
+            [
+              6.782801685205374e-06,
+              2.5363849635221164e-05
+            ]
+          ]
+        },
+        "plus": {
+          "J": 0.00014750105425075577,
+          "data": 3.782441906752815e-05,
+          "mesh": 2.7102196660402466e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              8.473572146589791e-09,
+              7.668220062599625e-08
+            ],
+            [
+              8.590984410745428e-09,
+              7.552405036450426e-08
+            ]
+          ],
+          "ridge": 0.00010696641551718735,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              6.712613423741516e-06,
+              2.5658103949810708e-05
+            ],
+            [
+              6.8007910322199065e-06,
+              2.5257799054787163e-05
+            ]
+          ]
+        }
+      },
+      "originals": {
+        "arrays": 42,
+        "bytes": 1050227,
+        "file": "s930827-860203__tanh.npz",
+        "sha256": "b2866a9af33b196cc75a12c1733c09eddbceaeff01437ec1a74f55e324cc72c2"
+      },
+      "point": "s930827-860203__tanh",
+      "projected_duals": {
+        "analytic": {
+          "by_gain_sign": {
+            "-1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            },
+            "1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            }
+          },
+          "y_dot_h_approx": [],
+          "y_dot_h_exact": []
+        },
+        "central": {
+          "by_gain_sign": {
+            "-1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            },
+            "1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            }
+          },
+          "y_dot_h_approx": [],
+          "y_dot_h_exact": []
+        }
+      },
+      "quadratic_coefficients": [
+        3.999856313505985,
+        2.015850526656748,
+        1.838359145946419,
+        2.0159362714453044,
+        1.838754637272631,
+        2.7144776290965055e-06
+      ],
+      "rows": [
+        "J",
+        "risk_0_0",
+        "risk_0_1",
+        "risk_1_0",
+        "risk_1_1",
+        "mesh"
+      ],
+      "source_words": [
+        [
+          "2693d071dfe9d03e",
+          "06c9d791c4bce0be",
+          "6c8e4e30f4bb1cbf"
+        ],
+        [
+          "3c152c3d8331b03e",
+          "78661a1dd4bec7be",
+          "acc169c3aa2312bf"
+        ],
+        [
+          "fecef9189be3cc3e",
+          "8430c391d498f0be",
+          "4c3410f0f4ab31bf"
+        ],
+        [
+          "01e594fe8865a03e",
+          "65963a3fdd8ea7be",
+          "3e1f1d80bd55f43e"
+        ],
+        [
+          "16acb540a0839f3e",
+          "9527691c89e6dd3e",
+          "5db3bee983fb213f"
+        ],
+        [
+          "778a3b18c9197d3e",
+          "7d09185c0c589e3e",
+          "0e32e1713ba3e93e"
+        ]
+      ],
+      "target": "old_selected__930827__target_10",
+      "vertices": 0
+    },
+    {
+      "actual_pure_gain_mixed_improvement": {
+        "minus": false,
+        "plus": false
+      },
+      "analytic": [
+        3.2807551163596682e-15,
+        -0.00014387665432864178,
+        0.0005687407727088585,
+        0.00011802883038236686,
+        0.0004179508909861665,
+        -5.352416674495863e-06
+      ],
+      "analytic_components": {
+        "J": 3.2807551163596682e-15,
+        "data": 0.0005276454709576654,
+        "mesh": -5.352416674495863e-06,
+        "ridge": -0.0005222930542798888
+      },
+      "analytic_words": [
+        "00000000e88ced3c",
+        "1db9cc0cb3db22bf",
+        "2f506482f1a2423f",
+        "2f40acddc7f01e3f",
+        "76877a680d643b3f",
+        "302ab3171d73d6be"
+      ],
+      "centered_fd_max_abs_error": 1.327171879339506e-15,
+      "central": [
+        3.552713678800501e-15,
+        -0.00014387665432863774,
+        0.0005687407727101856,
+        0.0001180288303824072,
+        0.00041795089098606297,
+        -5.3524166743245186e-06
+      ],
+      "central_words": [
+        "000000000000f03c",
+        "88b8cc0cb3db22bf",
+        "00806482f1a2423f",
+        "d04bacddc7f01e3f",
+        "00807a680d643b3f",
+        "0014b0171d73d6be"
+      ],
+      "endpoint_polynomial_max_abs_error": 3.469446951953614e-18,
+      "feature_stage": {
+        "bytes": 168388,
+        "path": "050-s930827-860203__ordinary_linear-contraction/RECORD.json",
+        "sha256": "f903420c828f87e4c93b571347eb8fb927d71b948590acf9d79225fb7c5160ab"
+      },
+      "gain": 0.0009765625,
+      "head_identity": "397bdd3aa9049d3c2662c90d625116226d10d7fc0ceebf25c171def5afb3108a",
+      "input_stage": {
+        "bytes": 55666,
+        "path": "047-s930827-860203__ordinary_linear-inputs/RECORD.json",
+        "sha256": "0ba33cd11c51166df100777c7e665ccfcf22968eb44b6a540263f8970155cc60"
+      },
+      "joint_common_contrast": {
+        "analytic": {
+          "all_strict": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "objective_strict_rest_weak": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "projected_vertices_approx": [],
+          "projected_vertices_exact": []
+        },
+        "central": {
+          "all_strict": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "objective_strict_rest_weak": {
+            "exact_slopes": [],
+            "kind": "FEASIBLE",
+            "normalized_common_contrast": [
+              "0",
+              "0"
+            ],
+            "normalized_common_contrast_approx": [
+              0.0,
+              0.0
+            ]
+          },
+          "projected_vertices_approx": [],
+          "projected_vertices_exact": []
+        }
+      },
+      "original_metrics": {
+        "center": {
+          "J": 0.006887618581568565,
+          "data": 0.006611131059955444,
+          "mesh": 2.8758330359994385e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              5.130989800688658e-10,
+              1.0848072919105506e-05
+            ],
+            [
+              5.11065771037415e-10,
+              1.0840908745494014e-05
+            ]
+          ],
+          "ridge": 0.00027361168857712077,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              3.566218546859724e-07,
+              0.004743758101889853
+            ],
+            [
+              3.546780464829034e-07,
+              0.0047418837001583225
+            ]
+          ]
+        },
+        "minus": {
+          "J": 0.006891426710289245,
+          "data": 0.006614423646216849,
+          "mesh": 2.8810627480160786e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              3.1335692959528627e-09,
+              1.0852477404909476e-05
+            ],
+            [
+              2.8376983807773236e-09,
+              1.084560752645496e-05
+            ]
+          ],
+          "ridge": 0.000274122001324381,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              2.4195313537644307e-06,
+              0.0047449511683404465
+            ],
+            [
+              2.162070245036054e-06,
+              0.004743224167944796
+            ]
+          ]
+        },
+        "plus": {
+          "J": 0.006891426710289252,
+          "data": 0.0066154542037773125,
+          "mesh": 2.8706088091990385e-06,
+          "objective_units": "old TRAIN target RMS; sum outputs /512",
+          "physical_risk_view_family": [
+            [
+              2.807452568634416e-09,
+              1.0856187205172771e-05
+            ],
+            [
+              3.0998315323974375e-09,
+              1.0848729324290051e-05
+            ]
+          ],
+          "ridge": 0.00027310189770274063,
+          "risk_units": "original head.output_scale",
+          "risk_view_family": [
+            [
+              2.13852226327881e-06,
+              0.004746061990162146
+            ],
+            [
+              2.392595304376693e-06,
+              0.004744040478278753
+            ]
+          ]
+        }
+      },
+      "originals": {
+        "arrays": 42,
+        "bytes": 1082187,
+        "file": "s930827-860203__ordinary_linear.npz",
+        "sha256": "6763273b21204442b7fe4407d77db5e5f7618bd100772e42be6cf199a370a551"
+      },
+      "point": "s930827-860203__ordinary_linear",
+      "projected_duals": {
+        "analytic": {
+          "by_gain_sign": {
+            "-1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            },
+            "1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            }
+          },
+          "y_dot_h_approx": [],
+          "y_dot_h_exact": []
+        },
+        "central": {
+          "by_gain_sign": {
+            "-1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            },
+            "1": {
+              "all_strict": true,
+              "objective_strict_rest_weak": true
+            }
+          },
+          "y_dot_h_approx": [],
+          "y_dot_h_exact": []
+        }
+      },
+      "quadratic_coefficients": [
+        3.9931123814184253,
+        2.015787696873163,
+        1.8334113977521234,
+        2.0160496043016822,
+        1.8335640620355793,
+        2.8758330359994385e-06
+      ],
+      "rows": [
+        "J",
+        "risk_0_0",
+        "risk_0_1",
+        "risk_1_0",
+        "risk_1_1",
+        "mesh"
+      ],
+      "source_words": [
+        [
+          "3adc64750e11ee3e",
+          "42229d3eb7c4d5be",
+          "a4ccc28b34e88abf"
+        ],
+        [
+          "f6398a012fe68cbe",
+          "97a69e3f9230733e",
+          "29163fe58b121cbf"
+        ],
+        [
+          "03a5b2d7fa50e03e",
+          "d3b19eae5bd5a7be",
+          "585f69806f5381bf"
+        ],
+        [
+          "414b35879afd8c3e",
+          "df25e9407c6e70be",
+          "3b8619cc371c0b3f"
+        ],
+        [
+          "bca8c854bf73e13e",
+          "1d0f627b6380aebe",
+          "c12fd8f7036481bf"
+        ],
+        [
+          "e6bb97dabc8d26be",
+          "b403e02b987a463e",
+          "382850d1fabae83e"
+        ]
+      ],
+      "target": "old_selected__930827__target_10",
+      "vertices": 0
+    }
+  ],
+  "schema": "hepta.readout-family-contrast-diagnostic.v1",
+  "wall_before_output_ns": 2355621260
+}
