@@ -1,0 +1,16 @@
+{
+  "a733_all_original_size_and_hash_match": true,
+  "a733_declared_list_entries": 11,
+  "a733_exact_member_set": true,
+  "a733_unique_names": true,
+  "alpha_reserved": false,
+  "exception_type": "TypeError",
+  "math_manifest_sha256": "a7337a253fab2192215cf6ca9c65130aaacfd41a62f3b60ab6598021ce7662d5",
+  "message": "unhashable type: 'dict'",
+  "neural_forwards": 0,
+  "optimizer_updates": 0,
+  "original_verifier_sha256": "0a8fa689e8720844bb1f16319c5a7e9e5d2a4bf21869bc744e5c120749939318",
+  "reproduced": true,
+  "schema": "hepta.joint-gate.source-schema-incompatibility.readonly.v1",
+  "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 9, in <module>\n  File \"/workspace/scratch/b388dab2e1a1/ndu-rr-constrained-training-b388-v2/admission.py\", line 38, in verify_source\n    == set(declared) | {manifest}, \"Source contains extra, missing or aliased members\")\n       ^^^^^^^^^^^^^\nTypeError: unhashable type: 'dict'\n"
+}

@@ -1,0 +1,11 @@
+--- d5b7/frozen/live_tree_origin.py
++++ split_stream/live_tree.py
+@@ -155,7 +155,7 @@
+                 and stopped.core_transition_count == 3 and not auxiliary["trace"]
+                 and not auxiliary["sampled_receipt"]["sampled_core_executed"], "STOP altered the core path")
+         save_tensors(directory / "STOPPED_STATE.pt", {"state": stopped.tensors(), "auxiliary": auxiliary})
+-        emission_seed = seed(self.protocol["schema"], mask, "emission", address)
++        emission_seed = self.protocol["issued_emission_seeds"][".".join(map(str, address))]
+         generator = torch.Generator(device="cpu").manual_seed(emission_seed)
+         rng_before = generator.get_state().clone()
+         raw = self.measured("decoder", lambda: self.model.outputs(stopped), directory, [mask, *address])

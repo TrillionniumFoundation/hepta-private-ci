@@ -1,0 +1,129 @@
+{
+  "schema": "hepta.joint-gate-qualification.independent-source-peer.v1",
+  "reviewer": "portfolio_theory",
+  "status": "source_review_pass_ready_for_exact_source_freeze_and_actual_qualification",
+  "scope": "Independent static/source review and pure Python byte/AST/symbol checks; no qualification runner or model execution.",
+  "reviewed_directory": "/workspace/scratch/f5dbfac56ac1/hepta-portfolio/research/ndu-portfolio-control/20261209/joint-gate-qualification-f5db",
+  "source_sha256": {
+    "BACKEND_INPUTS.json": "4f2215183d5fbfc581748be371aca46a374f4891adc319f8b770a9ab37b441bc",
+    "NATIVE_READBACK_FORK.diff": "2294ecacdda83d46c0d1e3203dcd0a07b59358ba60d463dc6fbceee38adec6dd",
+    "NATIVE_READBACK_FORK.json": "aaf1aadf2487f99e10d7de5c6f6f372454d77007cebe3d9b5c145e6632093d25",
+    "ORIGINAL_DEPENDENCIES.json": "53da92def5be4f88e2ff91b195f33bedc995066007e7b4ca317a7eaded42fe23",
+    "PLAN.json": "0075a722c07eb097a3a002c1579eb4581daf9373ed94c37f4c2cb7e130bb6568",
+    "PROTOCOL.json": "77008ab5d61cd08c990b6700a28209f7dc92dc4e8e884967c01490119f444264",
+    "README.zh-CN.md": "5b5e888021503e80fa356891daa381ce160245e6f60ad151737d74267bba14a6",
+    "admit_qualification.py": "43248a3f6b6146ffe5e786bd7d62e97d5cf50e766dbad8530cf9bccdcbb0b37d",
+    "manifest_components.py": "fc918ecf4d9ba89e177977ebaeace54d57732db6a56c37c5ec2cd60ca12327a2",
+    "manifest_validation.py": "b8bcfd80fb2bbb71db502715b45298faaea4f1d87c4b839174d44cad057acb29",
+    "native_readback_fork.py": "822379ee596ebc032194c8fc52355f54df2dbed6307257232dbd2395d9018c91",
+    "qualification_readback.py": "ff9bd2eec592fbd9ffa3d5eaf0b70652a8a4dac994c733d5c1c53ee969145dc2",
+    "qualify.py": "188089d68f1089109dd119dec40c1bf93403d155a3e3a37ed6b0248d6700773d"
+  },
+  "source_manifest_present_at_review": false,
+  "original_identity": {
+    "frozen_gate": {
+      "members": 16,
+      "all_bytes_sha256_and_originals_equal": true,
+      "extra_or_missing_files": []
+    },
+    "frozen_math": {
+      "members": 12,
+      "all_bytes_sha256_and_originals_equal": true,
+      "extra_or_missing_files": []
+    }
+  },
+  "original_math_manifest": {
+    "sha256": "a7337a253fab2192215cf6ca9c65130aaacfd41a62f3b60ab6598021ce7662d5",
+    "schema": "size_hash_list",
+    "members": 11,
+    "original_bytes_preserved": true
+  },
+  "fixed_candidate": {
+    "candidate_not_reselected_from_qualification": true,
+    "checkpoint_bytes": 23765419,
+    "checkpoint_sha256": "d32f3e0b325222770d96528685ec67d237d40e46005b900539b154bf7d0dfef1",
+    "chosen_before_confirmation": true,
+    "completed_updates": 120,
+    "eligible_candidate_ids": [],
+    "model_sha256": "c4b12b98227a5d59804e392fec378bfef3102b794a189bf4b099b24855b56e32",
+    "run_id": "cv_fixed_risk-seed202612091801",
+    "selection_rule_taken": "no_empirically_eligible_candidate_minimum_risk_proposal_only"
+  },
+  "checks": [
+    "Manifest schema is explicit: hash_map versus size_hash_list; exact member set, safe unique names, SHA, list byte count, no symlinks/special members; no coercion or rewrite of a733.",
+    "Original 16 neural and 12 mathematical source files remain byte-identical to the declared read-only predecessors. New wrapper, minimal readback fork and new source manifest form a distinct generation binding.",
+    "Preflight binds completed original 101-job/960-update study, prior FIT selection and its fixed candidate, checkpoint, ancestor and backend before exclusive durable one-shot claim.",
+    "Actual restore_pair calls original fresh incumbent and strict candidate train_state.restore at 120 updates; model tensors, complete Adam state, dual, completed case prefix, 55 step counters and actual global RNG are checked. Both underlying torch.load calls retain weights_only=True.",
+    "Original parity [1,8,15] runs both original and issued paths on incumbent, with six encodes, 36 core calls and 12 deliveries. Every paired .pt packet is actually loaded with weights_only=True and whole tensor trees compared; all 48 media files are compared; model and actual RNG are checked before and after.",
+    "Exactly one issue_case call is after durable noncapital freeze and before any callback; full four issued shapes, all edge/emission seeds, two-model eight-root complete population and issued-file identity are retained. No redraw, replacement seed or partial-root population is allowed.",
+    "NativeCallback generates all eight complete roots before target readback. target_order verifies original operations log counts/order, not a metadata claim; it rejects target access before any required delivery/core completion.",
+    "Original evaluate_block retains full PP/PQ/QQ. Independent readback decodes every actual native media output, recomputes every terminal full-Q native-kernel interval and complete RR tree, and recomputes six PP, four times support PQ, and support-squared QQ terms from retained originals.",
+    "Final checks recompute actual model.state_dict and optimizer.state_dict tensor-tree digests and actual Torch/NumPy/Python RNG identity; require every parameter.grad remains None, exact full operation counts, unchanged sources, and unchanged claim. These are runtime state comparisons, not self-reported unchanged flags.",
+    "Reachable qualifier path does not instantiate Capital, advance capital, reserve alpha, invoke original main gate, call autograd or step the optimizer. The minimally copied readback module retains unused analyze(), whose Capital code is never invoked by this qualification.",
+    "Future main-gate admission now requires externally fixed expected_inventory_sha256 before checking all raw members; expected result/source/model/backend identities remain separately required. It cannot reseal a changed raw inventory without violating the later frozen hash."
+  ],
+  "resolved_concrete_issues": [
+    {
+      "issue": "Original map-only verifier cannot read original a733 list manifest",
+      "resolution": "Explicit strict two-schema verifier; original manifest and all mathematical bytes preserved."
+    },
+    {
+      "issue": "Original native_root.visit shadows outer issued stream with gzip local, so first nonroot core read raises UnboundLocalError",
+      "resolution": "Exactly two-line gzip variable rename in separate native_readback_fork.py; qualification imports fork native_root; runtime verifies literal minimal diff.",
+      "fork": {
+        "fork_file": "native_readback_fork.py",
+        "fork_sha256": "822379ee596ebc032194c8fc52355f54df2dbed6307257232dbd2395d9018c91",
+        "literal_replacements": [
+          [
+            "            with gzip.open(here / \"TARGET_KERNELS.json.gz\", \"rt\") as stream:\n                pairs = json.load(stream)",
+            "            with gzip.open(here / \"TARGET_KERNELS.json.gz\", \"rt\") as kernel_stream:\n                pairs = json.load(kernel_stream)"
+          ]
+        ],
+        "new_neural_execution": 0,
+        "only_change": "Rename gzip context variable stream to kernel_stream and its immediate json.load argument inside native_root.visit; preserve the outer issued root-stream closure",
+        "original_bytes_changed": false,
+        "original_file": "frozen_gate/gate_readback.py",
+        "original_sha256": "484a28ef956d3221bbd3ecab48cb8ccfeaf6a30d09c5183b8c9ac30e19b187d2",
+        "schema": "hepta.joint-gate.native-readback-lexical-fork.v1"
+      },
+      "independent_symbol_table": {
+        "frozen_gate/gate_readback.py": {
+          "stream_is_local": true,
+          "stream_is_outer_free_variable": false
+        },
+        "native_readback_fork.py": {
+          "stream_is_local": false,
+          "stream_is_outer_free_variable": true
+        }
+      }
+    },
+    {
+      "issue": "Future admission initially allowed ALL_FILES.json to be changed together with raw files",
+      "resolution": "Mandatory independently pinned expected_inventory_sha256 checked before inventory parsing and full member verification."
+    }
+  ],
+  "independent_named_call_scan": {
+    "qualify.py": [
+      "issue_case"
+    ],
+    "qualification_readback.py": [],
+    "manifest_validation.py": [],
+    "admit_qualification.py": []
+  },
+  "remaining_qualification_requirements": [
+    "Freeze exact final SOURCE_MANIFEST and official invocation before actual execution; recheck this source snapshot for any later executable change.",
+    "The complete actual backend qualification, real raw-file readback, all predeclared negative controls, and final unchanged state checks must succeed. Source review does not claim that they already ran.",
+    "One observed finite support and one OS issue do not prove numerical totality, probabilistic independence, all-mask equivalence, or universal target-guard acceptance. The gradient-enabled numerical-v5 law is unchanged.",
+    "No qualification value may alter the already fixed candidate, cap L=4, rho=13/20, tau=0, 2048-block primary budget or alpha rule. Primary gate must independently reserve its persistent slot, refreeze with qualification bindings and draw new cases.",
+    "Main statistical gate has not run; this review does not establish NDU/risk acceptance, dynamic-STOP benefit, global optimality or natural multimodal generalization."
+  ],
+  "local_execution": {
+    "byte_comparison": true,
+    "AST_compile_and_symbol_table": true,
+    "neural_forwards": 0,
+    "private_weight_deserialization": 0,
+    "OS_qualification_issues": 0,
+    "alpha_reservations": 0,
+    "optimizer_updates": 0
+  }
+}

@@ -1,0 +1,20 @@
+--- d5b7/rr_tree.py
++++ split_stream/rr_tree.py
+@@ -5,7 +5,7 @@
+ import torch
+ 
+ from admission import require, sha, write
+-from frozen.live_tree_origin import LiveTree
++from split_stream.live_tree import LiveTree
+ from plan import identity, seed
+ from rr.positive_rr import validate_shape
+ from experiments.multimodal_output_portfolio.joint_hepta_20261029.budget_v3 import ServiceBudget
+@@ -47,7 +47,7 @@
+                 prior = self.clone(current)
+                 before = tensor_digest(prior.tensors())
+                 save_tensors(child_dir / "BEFORE_STATE.pt", prior.tensors())
+-                value = seed(self.protocol["schema"], mask, "core", following)
++                value = self.protocol["issued_core_seeds"][".".join(map(str, following))]
+                 generator = torch.Generator(device="cpu").manual_seed(value)
+                 rng_before = generator.get_state().clone()
+                 paid = budget.charge("shared")

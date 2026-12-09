@@ -1,0 +1,74 @@
+{
+  "actual_unchanged_a733_manifest": {
+    "manifest_sha256": "a7337a253fab2192215cf6ca9c65130aaacfd41a62f3b60ab6598021ce7662d5",
+    "members": 11,
+    "schema": "size_hash_list"
+  },
+  "alpha_reserved": false,
+  "cases": [
+    {
+      "case": "valid_hash_map",
+      "members": 1,
+      "rejected": false
+    },
+    {
+      "case": "valid_size_hash_list",
+      "members": 1,
+      "rejected": false
+    },
+    {
+      "case": "list_not_coerced_to_map",
+      "message": "Expected the original files-to-hash map schema",
+      "rejected": true
+    },
+    {
+      "case": "map_not_coerced_to_list",
+      "message": "Expected the original path/bytes/hash list schema",
+      "rejected": true
+    },
+    {
+      "case": "duplicate_list_names",
+      "message": "Repeated or unsafe list member",
+      "rejected": true
+    },
+    {
+      "case": "wrong_declared_size",
+      "message": "Source size changed: member.py",
+      "rejected": true
+    },
+    {
+      "case": "unsafe_list_path",
+      "message": "Repeated or unsafe list member",
+      "rejected": true
+    },
+    {
+      "case": "unsafe_map_path",
+      "message": "Source entries must have unique safe relative names",
+      "rejected": true
+    },
+    {
+      "case": "changed_member",
+      "message": "Source hash changed: member.py",
+      "rejected": true
+    },
+    {
+      "case": "undeclared_member",
+      "message": "Source has extra or missing members",
+      "rejected": true
+    },
+    {
+      "case": "symlink_member",
+      "message": "Aliased or special source member",
+      "rejected": true
+    }
+  ],
+  "neural_forwards": 0,
+  "optimizer_updates": 0,
+  "qualification_or_primary_OS_issues": 0,
+  "schema": "hepta.joint-gate.manifest-schema-components.v1",
+  "source_sha256": {
+    "manifest_components.py": "fc918ecf4d9ba89e177977ebaeace54d57732db6a56c37c5ec2cd60ca12327a2",
+    "manifest_validation.py": "b8bcfd80fb2bbb71db502715b45298faaea4f1d87c4b839174d44cad057acb29"
+  },
+  "status": "passed"
+}
