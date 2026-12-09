@@ -1,0 +1,196 @@
+"""Read SQLite repair originals without importing products or rerunning tests."""
+
+import argparse
+import ast
+import base64
+import hashlib
+import io
+import json
+from pathlib import Path, PurePosixPath
+import re
+import subprocess
+import tarfile
+import traceback
+
+
+BASE = "813f003360a43273308903438e70c10a6926978b"
+ARCHIVE_SHA = "50c13cfc52d7ebe88f0d9ae6ae00ce40ca8fff2b43566b9178dcb10ec0d2e95d"
+EXPECTED = {
+    "RUN_PROTOCOL.json": "2f58bad6e706a55e8d01f5742bbc05aab55b1df3b1c72d45e9ab4263b9982738",
+    "frozen_input.json": "5afd584d3d0f8a3a6f527a36282fa03e1a518e9c5672884ede7ead339a01ce34",
+    "run_phase.py": "655ef09f2d661be65fa0800c37c612ab4a5740d0999c858ae02d0e93ea497924",
+    "run_selected_tests.py": "9a128f491be1990659d7725af99eff27f889ecabbd1a3a72d16652d41e9a201b",
+    "run_format.py": "0752d49f199d096d9d9c55d52c56772941bf7534ae6dc01f801328d07ed6f457",
+    "sqlite-red-green-input.tar.gz": "949bd025e8235f70595eb5334aeee1b13b8d0a539fa47e7cc87c9fa11afe4454",
+}
+
+
+def oid(kind, data):
+    return hashlib.sha1(kind.encode() + b" " + str(len(data)).encode() + b"\0" + data).hexdigest()
+
+
+def verify(args, report):
+    def check(name, value):
+        row = dict(name=name, passed=bool(value))
+        report["checks"].append(row)
+        if not value:
+            report["failures"].append(row)
+
+    raw = args.archive.read_bytes()
+    check("archive_identity", len(raw) == 371213 and hashlib.sha256(raw).hexdigest() == ARCHIVE_SHA)
+    members = {}
+    with tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz") as archive:
+        for member in archive.getmembers():
+            path = PurePosixPath(member.name)
+            if path.is_absolute() or ".." in path.parts or path.parts[0] != "sqlite-resource-evidence":
+                raise ValueError("unsafe archive path")
+            if member.isdir():
+                continue
+            if not member.isfile():
+                raise ValueError("nonregular archive member")
+            name = path.relative_to("sqlite-resource-evidence").as_posix()
+            if name in members:
+                raise ValueError("duplicate member")
+            members[name] = archive.extractfile(member).read()
+    check("archive_file_count", len(members) == 110)
+    if args.collected:
+        unpacked = {path.relative_to(args.collected).as_posix(): path.read_bytes()
+                    for path in args.collected.rglob("*") if path.is_file()}
+        check("unpacked_exact_original", unpacked == members)
+    index = json.loads(members["ARTIFACTS.json"])
+    check("index_complete", {item["path"] for item in index["files"]} == set(members) - {"ARTIFACTS.json"})
+    for item in index["files"]:
+        data = members[item["path"]]
+        check("file:" + item["path"], len(data) == item["bytes"] and hashlib.sha256(data).hexdigest() == item["sha256"])
+    for name, sha in EXPECTED.items():
+        check("frozen_input:" + name, hashlib.sha256(members[name]).hexdigest() == sha)
+    payload = json.loads(members["frozen_input.json"])
+    protocol = json.loads(members["RUN_PROTOCOL.json"])
+    proof = json.loads(members["SOURCE_BASE_PROOFS.json"])
+    objects = {}
+    for sha, item in proof["git_objects"].items():
+        data = base64.b64decode(item["data_base64"], validate=True)
+        check("git_object:" + sha, item["type"] in ("commit", "tree") and oid(item["type"], data) == sha)
+        objects[sha] = (item["type"], data)
+    check("base_identity", proof["source_control_commit"] == payload["base_commit"] == protocol["base_commit"] == BASE
+          and proof["source_control_dirty"] is True and len(objects) == 5 and len(proof["files"]) == 50)
+
+    def lookup(name):
+        kind, data = objects[BASE]
+        assert kind == "commit" and data.startswith(b"tree ")
+        sha = data.split(b"\n", 1)[0][5:].decode()
+        parts = name.split("/")
+        for depth, part in enumerate(parts):
+            kind, data = objects[sha]
+            assert kind == "tree"
+            offset, found = 0, None
+            while offset < len(data):
+                space, zero = data.index(b" ", offset), data.index(b"\0", offset)
+                if data[space + 1:zero].decode() == part:
+                    found = (data[offset:space].decode(), data[zero + 1:zero + 21].hex())
+                offset = zero + 21
+            assert found is not None
+            if depth == len(parts) - 1:
+                return found
+            assert found[0] == "40000"
+            sha = found[1]
+
+    changed = {item["path"] for item in payload["green"]}
+    for item in proof["files"]:
+        data = members["source_snapshot/" + item["path"]]
+        check("snapshot:" + item["path"], len(data) == item["bytes"] and hashlib.sha256(data).hexdigest() == item["sha256"]
+              and oid("blob", data) == item["git_blob_sha1"] and lookup(item["path"]) == (item["base_mode"], item["base_blob_sha1"]))
+        if item["path"] not in changed:
+            check("unchanged_base:" + item["path"], item["git_blob_sha1"] == item["base_blob_sha1"])
+    methods = {"hepta_cells.test_dependency_integration.CellOwnerResourceTests." + name for name in protocol["test_methods"]}
+    phases = {}
+    for phase in ("red", "green"):
+        prefix = "evidence/" + phase + "/"
+        result = json.loads(members[prefix + "RESULT.json"])
+        tests = json.loads(members[prefix + "UNITTEST.json"])
+        phases[phase] = result
+        for item in payload[phase]:
+            data = base64.b64decode(item["data_base64"], validate=True)
+            check(phase + "_source:" + item["path"], members[prefix + "source/" + item["path"]] == data
+                  and hashlib.sha256(data).hexdigest() == item["sha256"] and oid("blob", data) == item["git_blob_sha1"]
+                  and lookup(item["path"])[1] == item["base_blob_sha1"])
+        check(phase + "_methods", tests["tests_run"] == len(tests["started_ids"]) == len(set(tests["started_ids"])) == 8
+              and set(tests["started_ids"]) == methods)
+        check(phase + "_environment", tests["numpy_version"] == "2.3.5" and tests["python_executable"] == "/usr/bin/python3"
+              and tests["python"].startswith("3.14.4 "))
+        check(phase + "_no_unexpected_or_training", not any(tests[key] for key in
+              ("errors", "skipped", "expected_failures", "unexpected_successes", "training_entry_calls")))
+        for stream in ("stdout", "stderr"):
+            data = members[prefix + stream + ".log"]
+            check(phase + "_log:" + stream, len(data) == result[stream + "_bytes"] and hashlib.sha256(data).hexdigest() == result[stream + "_sha256"])
+        check(phase + "_patch", hashlib.sha256(members[prefix + "source.patch"]).hexdigest() == result["patch_sha256"])
+        check(phase + "_source_binding", result["source_control_commit"] == BASE and result["source_control_dirty"] is True
+              and result["source_unchanged"] is True and result["payload_sha256"] == EXPECTED["frozen_input.json"]
+              and result["sources"] == [{key: value for key, value in row.items() if key != "data_base64"} for row in payload[phase]])
+        check(phase + "_no_authority", all(item[key] is False for item in (result, tests) for key in
+              ("ci_approval_authority", "merge_authority", "adoption_authority")) and result["scientific_sample_count"] == tests["scientific_sample_count"] == 0)
+        text = members[prefix + "stderr.log"].decode()
+        check(phase + "_summary", len(re.findall(r"(?m)^Ran 8 tests in [0-9.]+s$", text)) == 1)
+        if phase == "red":
+            failures = {item["test"].split(" (", 1)[0] for item in tests["failures"]}
+            check("red_exact_reproduction", len(tests["failures"]) == 13 and len(failures) == 6
+                  and sorted(failures) == result["failing_methods"] and all("AssertionError:" in row["traceback"] for row in tests["failures"])
+                  and result["status"] == "expected_red_confirmed" and result["test_returncode"] == 1 and not tests["successful"]
+                  and text.rstrip().endswith("FAILED (failures=13)"))
+            connection_failures = [row["test"] for row in tests["failures"] if "(connection=" in row["test"]]
+            check("nine_actual_unclosed_fixture_connections", len(connection_failures) == 9)
+        else:
+            check("green_eight_successes", tests["successful"] and not tests["failures"] and result["test_returncode"] == 0
+                  and result["status"] == "green_passed" and text.rstrip().endswith("\nOK")
+                  and len(re.findall(r"(?m)^test_\w+ \([^)]+\) \.\.\. ok$", text)) == 8 and "ResourceWarning:" not in text)
+    check("same_regression_source_red_green", members["evidence/red/source/scripts/hepta_cells/test_dependency_integration.py"]
+          == members["evidence/green/source/scripts/hepta_cells/test_dependency_integration.py"])
+    formatted = json.loads(members["evidence/format/RESULT.json"])
+    for name in changed:
+        before = members["evidence/green/source/" + name]
+        after = members["evidence/format/source/" + name]
+        check("format_ast:" + name, ast.dump(ast.parse(before), include_attributes=False) == ast.dump(ast.parse(after), include_attributes=False)
+              and after == members["source_snapshot/" + name]
+              and hashlib.sha256(before).hexdigest() == formatted["before"][name]["sha256"]
+              and hashlib.sha256(after).hexdigest() == formatted["after"][name]["sha256"])
+    manifest_data = subprocess.check_output(["git", "-C", str(args.repository), "show", BASE + ":.github/format-frozen-artifacts.json"])
+    manifest = json.loads(manifest_data)
+    check("original_formatter_seals", formatted["frozen_artifacts"] == manifest["entries"]
+          and len(manifest["entries"]) == 13 and hashlib.sha256(manifest_data).hexdigest() == formatted["frozen_manifest_sha256"]
+          and formatted["frozen_artifacts_unchanged"] is True)
+    check("actual_formatter", formatted["status"] == "formatted_ast_equivalent" and formatted["returncode"] == 0
+          and formatted["command"] == ["/home/qian-qi/.cargo/bin/just", "fmt"] and formatted["behavior_tests_rerun"] is False)
+    check("formatted_patch", hashlib.sha256(members["evidence/format/candidate.patch"]).hexdigest()
+          == formatted["patch_sha256"] == "0469a2a995615b1bdb5933b53a56c0259dc1c610e042a7fca665998ecb258c91")
+    report.update(archive_sha256=ARCHIVE_SHA, archive_bytes=len(raw), original_files=len(members),
+                  source_snapshot_files=50, source_git_proof_objects=5, tests_per_phase=8, red_failure_events=13,
+                  red_failing_methods=6, green_failures=0, actual_previously_unclosed_fixture_connections=9,
+                  profiled_training_entries=0, science_samples=0, source_control_commit=BASE, source_control_dirty=True,
+                  formal_ci_required=True, ci_approval_authority=False, merge_authority=False, adoption_authority=False,
+                  local_product_imports=0, local_behavior_test_runs=0,
+                  test_wall_seconds={phase: value["test_wall_seconds"] for phase, value in phases.items()},
+                  test_subprocess_cpu_seconds={phase: value["test_reaped_user_cpu_seconds"] + value["test_reaped_system_cpu_seconds"] for phase, value in phases.items()},
+                  format_wall_seconds=formatted["wall_seconds"], format_subprocess_cpu_seconds=formatted["child_user_cpu_seconds"] + formatted["child_system_cpu_seconds"])
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archive", type=Path, required=True)
+    parser.add_argument("--repository", type=Path, required=True)
+    parser.add_argument("--collected", type=Path)
+    parser.add_argument("--report", type=Path, required=True)
+    args = parser.parse_args()
+    report = dict(schema="hepta.sqlite-resource-readonly-verification.v1", checks=[], failures=[])
+    try:
+        verify(args, report)
+    except BaseException:
+        report["failures"].append(dict(name="verifier_exception", traceback=traceback.format_exc()))
+    report.update(check_count=len(report["checks"]), failure_count=len(report["failures"]),
+                  status="passed" if not report["failures"] else "failed")
+    args.report.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+    print(json.dumps({key: value for key, value in report.items() if key != "checks"}, sort_keys=True))
+    return 0 if not report["failures"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

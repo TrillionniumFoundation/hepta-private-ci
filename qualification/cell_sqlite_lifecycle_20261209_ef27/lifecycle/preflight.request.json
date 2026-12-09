@@ -1,0 +1,19 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-c",
+    "import hashlib,json,pathlib,shutil,subprocess,sys,urllib.parse\nimport numpy as np\ndonor=pathlib.Path('/home/qian-qi/work/hepta-cell-split-ef27-20261209')\ndef git(*args): return subprocess.check_output(['git','-C',str(donor),*args],text=True).strip()\norigin=git('config','--get','remote.origin.url')\nparts=urllib.parse.urlsplit(origin)\nrecord={'schema':'hepta.sqlite-repair-preflight.v1','python_executable':sys.executable,'python':sys.version,'numpy_version':np.__version__,'numpy_file':np.__file__,'donor':str(donor),'donor_head':git('rev-parse','HEAD'),'donor_git_common_dir':git('rev-parse','--git-common-dir'),'origin_sha256':hashlib.sha256(origin.encode()).hexdigest(),'origin_host':parts.hostname,'origin_has_userinfo':parts.username is not None,'tools':{n:shutil.which(n) for n in ['git','just','uv','ruff']},'disk_free':shutil.disk_usage('/home/qian-qi/work').free}\nprint(json.dumps(record,sort_keys=True))\nassert sys.version_info>=(3,10) and np.__version__=='2.3.5'\nassert record['tools']['git'] and record['tools']['just'] and record['tools']['uv']"
+  ],
+  "cwd": "/home/qian-qi/work",
+  "env": {
+    "PATH": "/home/qian-qi/work/hepta-format-tools-ef27-20261209/bin:/home/qian-qi/.cargo/bin:/home/qian-qi/.local/bin:/usr/local/bin:/usr/bin:/bin",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 2147483648,
+  "timeout_seconds": 30,
+  "idempotency_key": "ef27-sqlite-lifecycle-preflight-v1"
+}

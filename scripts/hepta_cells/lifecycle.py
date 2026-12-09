@@ -61,9 +61,10 @@ class CellOwner:
         if limits is not None and not isinstance(limits, OwnerLimits):
             raise CellError("limits must be OwnerLimits")
         self.db = sqlite3.connect(str(database), isolation_level=None)
-        self.db.row_factory = sqlite3.Row
-        self.qualify = qualify
-        self.db.executescript("""
+        try:
+            self.db.row_factory = sqlite3.Row
+            self.qualify = qualify
+            self.db.executescript("""
             PRAGMA journal_mode=WAL;
             PRAGMA synchronous=FULL;
             CREATE TABLE IF NOT EXISTS cells(
@@ -86,9 +87,8 @@ class CellOwner:
                 digest TEXT PRIMARY KEY, partition TEXT NOT NULL, snapshot TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS owner_settings(
                 singleton INTEGER PRIMARY KEY CHECK(singleton=1), limits TEXT NOT NULL);
-        """)
-        self._begin()
-        try:
+            """)
+            self._begin()
             self._population = PopulationPolicy(self.db, population)
             saved = self.db.execute(
                 "SELECT limits FROM owner_settings WHERE singleton=1"
@@ -107,8 +107,10 @@ class CellOwner:
                 )
             self.db.commit()
         except BaseException:
-            self.db.rollback()
-            self.db.close()
+            try:
+                self.db.rollback()
+            finally:
+                self.db.close()
             raise
 
     def close(self):

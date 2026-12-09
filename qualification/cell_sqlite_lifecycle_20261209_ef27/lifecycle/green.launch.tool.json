@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"import hashlib,json,os,pathlib,sys\\nroot=pathlib.Path('/home/qian-qi/work/hepta-sqlite-lifecycle-ef27-20261209')\\nprotocol_data=(root/'RUN_PROTOCOL.json').read_bytes()\\nassert hashlib.sha256(protocol_data).hexdigest()=='2f58bad6e706a55e8d01f5742bbc05aab55b1df3b1c72d45e9ab4263b9982738'\\nfor row in json.loads(protocol_data)['frozen_inputs']:\\n    data=(root/row['path']).read_bytes()\\n    assert len(data)==row['bytes'] and hashlib.sha256(data).hexdigest()==row['sha256']\\nos.execv(sys.executable,[sys.executable,'-B',str(root/'run_phase.py'),'--phase','green'])\"\n    ],\n    \"created_unix_ms\": 1796825030197,\n    \"cwd\": \"/home/qian-qi/work/hepta-sqlite-lifecycle-ef27-20261209\",\n    \"env_keys\": [\n      \"MKL_NUM_THREADS\",\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\",\n      \"PATH\",\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a25b1e1e35-e37d-23407\",\n    \"idempotency_key\": \"ef27-sqlite-lifecycle-green-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25b1e1e35-e37d-23407\",\n    \"request_digest\": \"bc4323e1816fb9be2050fca2f389f3195f3b0edde1cb3f6263291032ec4bcf8b\",\n    \"request_fingerprint\": 13565725954016262590,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a25b1e1e35-e37d-23407\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a25b1e1e35-e37d-23407\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

@@ -3,6 +3,7 @@
 The numerical LEARN component is an evaluation-summary fixture, not a trainer.
 """
 
+from contextlib import closing
 from dataclasses import asdict, replace
 import hashlib
 import json
@@ -546,12 +547,12 @@ class PopulationOwnerTests(unittest.TestCase):
         for name, command, arguments, message in corruptions:
             with self.subTest(corruption=name):
                 database = Path(self.temporary.name) / ("corrupt-" + name + ".sqlite")
-                with sqlite3.connect(database) as corrupted:
+                with closing(sqlite3.connect(database)) as corrupted, corrupted:
                     self.owner.db.backup(corrupted)
                     corrupted.execute(command, arguments)
                 with self.assertRaisesRegex(CellError, message):
                     CellOwner(database, qualify=lambda qualification: True)
-                with sqlite3.connect(database) as retained:
+                with closing(sqlite3.connect(database)) as retained, retained:
                     self.assertEqual(
                         retained.execute("SELECT count(*) FROM cells").fetchone()[0], 7
                     )

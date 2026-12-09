@@ -1,0 +1,81 @@
+{
+  "AGENTS_sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+  "adoption_authority": false,
+  "base_commit": "813f003360a43273308903438e70c10a6926978b",
+  "ci_approval_authority": false,
+  "cleanup_exception_semantics": "original initialization exception if cleanup succeeds; failing cleanup exception remains outer, initialization retained in automatic __context__ chain; close attempted even if rollback fails",
+  "cpu_quota_percent": 100,
+  "dependency_installation": false,
+  "expected_green": {
+    "errors": 0,
+    "failure_events": 0,
+    "skips": 0,
+    "test_returncode": 0,
+    "tests_run": 8
+  },
+  "expected_red": {
+    "errors": 0,
+    "failure_events": 13,
+    "skips": 0,
+    "test_returncode": 1,
+    "tests_run": 8,
+    "unique_failing_methods": 6
+  },
+  "fixture_assertion_scope": "one plan database and thirteen corruption-case connections, including nine previously unclosed fixture connections",
+  "formal_ci_required": true,
+  "frozen_inputs": [
+    {
+      "bytes": 241599,
+      "path": "frozen_input.json",
+      "sha256": "5afd584d3d0f8a3a6f527a36282fa03e1a518e9c5672884ede7ead339a01ce34"
+    },
+    {
+      "bytes": 7140,
+      "path": "run_phase.py",
+      "sha256": "655ef09f2d661be65fa0800c37c612ab4a5740d0999c858ae02d0e93ea497924"
+    },
+    {
+      "bytes": 2820,
+      "path": "run_selected_tests.py",
+      "sha256": "9a128f491be1990659d7725af99eff27f889ecabbd1a3a72d16652d41e9a201b"
+    },
+    {
+      "bytes": 1362,
+      "path": "RED_SOURCE_MANIFEST.json",
+      "sha256": "dcf71956ee2116a26dc485e5b48e5c86ef7da8fca4f98e0526aeef3eb79a1256"
+    },
+    {
+      "bytes": 1362,
+      "path": "GREEN_SOURCE_MANIFEST.json",
+      "sha256": "f341a53e58de07bf3685e0452a5e3d3d3581a6922afbc8f18e89bde154f0738e"
+    }
+  ],
+  "memory_max_bytes": 2147483648,
+  "merge_authority": false,
+  "model_training_entries_expected": 0,
+  "nested_existing_fixture_runs_per_phase": 2,
+  "outer_timeout_seconds": 60,
+  "post_test_action": "repository just fmt via original formatter policy; preserve thirteen sealed Rust artifacts; no behavior rerun after formatter",
+  "python_executable": "/usr/bin/python3",
+  "remote_host": "rog",
+  "repository": "/home/qian-qi/work/hepta-sqlite-lifecycle-ef27-20261209/repo",
+  "required_numpy": "2.3.5",
+  "required_python": ">=3.10",
+  "schema": "hepta.sqlite-resource-red-green-protocol.v1",
+  "scientific_sample_count": 0,
+  "selected_class": "hepta_cells.test_dependency_integration.CellOwnerResourceTests",
+  "source_files_changed": 4,
+  "source_identity": "real detached checkout HEAD plus dirty phase files; never a clean tested CI receipt",
+  "test_methods": [
+    "test_begin_failure_closes_connection",
+    "test_close_failure_keeps_both_cleanup_and_initialization_context",
+    "test_population_corruption_fixture_closes_its_connections",
+    "test_population_plan_fixture_closes_its_connection",
+    "test_rollback_failure_still_closes_with_original_context",
+    "test_schema_failure_closes_connection",
+    "test_successful_owner_keeps_connection_until_explicit_close",
+    "test_transaction_failure_rolls_back_and_closes"
+  ],
+  "training_count_scope": "runtime profile of source fit_step/train_candidate during selected tests; fixture model construction remains possible",
+  "unittest_timeout_seconds": 30
+}

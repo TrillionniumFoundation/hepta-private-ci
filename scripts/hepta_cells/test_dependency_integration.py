@@ -3,8 +3,10 @@
 from pathlib import Path
 import json
 import math
+import sqlite3
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -324,6 +326,150 @@ class SemanticObjectiveTests(unittest.TestCase):
             self.assertAlmostEqual(
                 (plus - minus) / (2 * step), analytic[index], places=8
             )
+
+
+class CellOwnerResourceTests(unittest.TestCase):
+    def exercise_initialization_failure(
+        self, stage, *, rollback_error=None, close_error=None
+    ):
+        primary = sqlite3.OperationalError("injected " + stage)
+        events, connections = [], []
+        original_connect = sqlite3.connect
+
+        class ObservedConnection(sqlite3.Connection):
+            def executescript(self, sql):
+                events.append("schema")
+                if stage == "schema":
+                    raise primary
+                return super().executescript(sql)
+
+            def execute(self, sql, *args):
+                if sql == "BEGIN IMMEDIATE":
+                    events.append("begin")
+                    if stage == "begin":
+                        raise primary
+                elif sql == "SELECT limits FROM owner_settings WHERE singleton=1":
+                    events.append("settings")
+                    if stage == "settings":
+                        raise primary
+                return super().execute(sql, *args)
+
+            def rollback(self):
+                events.append("rollback")
+                if rollback_error is not None:
+                    raise rollback_error
+                return super().rollback()
+
+            def close(self):
+                events.append("close")
+                super().close()
+                if close_error is not None:
+                    raise close_error
+
+        def connect(*args, **kwargs):
+            connection = original_connect(*args, factory=ObservedConnection, **kwargs)
+            connections.append(connection)
+            return connection
+
+        try:
+            caught = None
+            with patch("hepta_cells.lifecycle.sqlite3.connect", side_effect=connect):
+                try:
+                    CellOwner(":memory:")
+                except BaseException as error:
+                    caught = error
+            self.assertIs(caught, close_error or rollback_error or primary)
+            if close_error is not None:
+                self.assertIs(close_error.__context__, rollback_error or primary)
+            if rollback_error is not None:
+                self.assertIs(rollback_error.__context__, primary)
+            prefix = ["schema"] + ([] if stage == "schema" else ["begin"])
+            if stage == "settings":
+                prefix.append("settings")
+            self.assertEqual(events, prefix + ["rollback", "close"])
+            self.assertEqual(len(connections), 1)
+            with self.assertRaisesRegex(sqlite3.ProgrammingError, "closed"):
+                sqlite3.Connection.execute(connections[0], "SELECT 1")
+        finally:
+            # Red runs must not leak the connection whose missing cleanup they detect.
+            for connection in connections:
+                sqlite3.Connection.close(connection)
+
+    def test_schema_failure_closes_connection(self):
+        self.exercise_initialization_failure("schema")
+
+    def test_begin_failure_closes_connection(self):
+        self.exercise_initialization_failure("begin")
+
+    def test_transaction_failure_rolls_back_and_closes(self):
+        self.exercise_initialization_failure("settings")
+
+    def test_rollback_failure_still_closes_with_original_context(self):
+        self.exercise_initialization_failure(
+            "settings", rollback_error=sqlite3.OperationalError("injected rollback")
+        )
+
+    def test_close_failure_keeps_both_cleanup_and_initialization_context(self):
+        self.exercise_initialization_failure(
+            "settings",
+            rollback_error=sqlite3.OperationalError("injected rollback"),
+            close_error=sqlite3.OperationalError("injected close after release"),
+        )
+
+    def test_successful_owner_keeps_connection_until_explicit_close(self):
+        owner = CellOwner(":memory:")
+        try:
+            self.assertEqual(tuple(owner.db.execute("SELECT 1").fetchone()), (1,))
+            self.assertIsNone(owner.population_plan)
+        finally:
+            owner.close()
+        with self.assertRaisesRegex(sqlite3.ProgrammingError, "closed"):
+            owner.db.execute("SELECT 1")
+
+    def exercise_existing_fixture(self, case, expected_connections):
+        connections = []
+        original_connect = sqlite3.connect
+
+        def connect(*args, **kwargs):
+            connection = original_connect(*args, **kwargs)
+            connections.append(connection)
+            return connection
+
+        try:
+            result = unittest.TestResult()
+            with patch("sqlite3.connect", side_effect=connect):
+                case.run(result)
+            self.assertEqual(
+                (result.testsRun, result.failures, result.errors, result.skipped),
+                (1, [], [], []),
+            )
+            self.assertEqual(len(connections), expected_connections)
+            for index, connection in enumerate(connections):
+                with (
+                    self.subTest(connection=index),
+                    self.assertRaisesRegex(sqlite3.ProgrammingError, "closed"),
+                ):
+                    connection.execute("SELECT 1")
+        finally:
+            for connection in connections:
+                connection.close()
+
+    def test_population_plan_fixture_closes_its_connection(self):
+        from test_hepta_cells_population_plan import PopulationPlanTests
+
+        self.exercise_existing_fixture(
+            PopulationPlanTests("test_population_policy_refuses_subclassed_plan"), 1
+        )
+
+    def test_population_corruption_fixture_closes_its_connections(self):
+        from test_hepta_cells_population_owner import PopulationOwnerTests
+
+        self.exercise_existing_fixture(
+            PopulationOwnerTests(
+                "test_reopen_refuses_missing_policy_or_corrupt_population_admission"
+            ),
+            13,
+        )
 
 
 if __name__ == "__main__":
