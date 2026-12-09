@@ -31,10 +31,17 @@ use codex_hepta_neuron::NeuronInferenceDispatchPermitV1;
 use codex_hepta_neuron::NeuronModelError;
 use codex_hepta_neuron::NeuronRuntimeConfigV1;
 
+#[path = "neuron_readout_withdrawal.rs"]
+mod withdrawal;
+pub use withdrawal::RegisteredCellWithdrawalRecorderV1;
+
 type Owner = Arc<Mutex<LearningArtifactOwnerService>>;
 struct Completion {
     permit: NeuronInferenceDispatchPermitV1,
     original: CellReconstructionExecutionV1,
+    worker: std::sync::Weak<()>,
+    basis: withdrawal::Basis,
+    retired: Option<codex_hepta_neuron::RecordedNeuronWithdrawalV1>,
     admission: Option<Admission>,
 }
 type Slot = Arc<OnceLock<Mutex<Completion>>>;
@@ -46,6 +53,7 @@ pub struct RegisteredCellDispatchV1<O: CellReadoutHostObserverV1> {
     runtime: NeuronRuntimeConfigV1,
     owner: Owner,
     slot: Slot,
+    retired_requests: Arc<OnceLock<codex_hepta_neuron::NeuronRetiredRequestViewV1>>,
 }
 
 /// Reads the original receipt under the originally captured owner. This is not
@@ -53,6 +61,7 @@ pub struct RegisteredCellDispatchV1<O: CellReadoutHostObserverV1> {
 pub struct RegisteredCellReadbackV1 {
     owner: Owner,
     slot: Slot,
+    retired_requests: Arc<OnceLock<codex_hepta_neuron::NeuronRetiredRequestViewV1>>,
 }
 
 impl<O: CellReadoutHostObserverV1> RegisteredCellDispatchV1<O> {
@@ -78,13 +87,16 @@ impl<O: CellReadoutHostObserverV1> RegisteredCellDispatchV1<O> {
             )?
         };
         let slot = Arc::new(OnceLock::new());
+        let retired_requests = Arc::new(OnceLock::new());
         let readback = RegisteredCellReadbackV1 {
+            retired_requests: Arc::clone(&retired_requests),
             owner: Arc::clone(&owner),
             slot: Arc::clone(&slot),
         };
         Ok((
             Self {
                 selected,
+                retired_requests,
                 runtime: definition.runtime.clone(),
                 owner,
                 slot,
@@ -105,6 +117,13 @@ impl<O: CellReadoutHostObserverV1> RegisteredCellDispatchV1<O> {
         signed: &SignedFinalUseGrant,
         resources: NeuronHostResourceSampleV1,
     ) -> std::result::Result<NeuronMicrobatchExecutionV1, Failure> {
+        if let Some(view) = self.retired_requests.get()
+            && !view.belongs_to(&worker.metrics)
+        {
+            return Err(Failure::Admission(
+                "different bound worker retirement index".into(),
+            ));
+        }
         let request = permit.feature_request();
         let [head] = plan.heads.as_slice() else {
             return Err(Failure::Admission("live readout requires one head".into()));
@@ -128,7 +147,13 @@ impl<O: CellReadoutHostObserverV1> RegisteredCellDispatchV1<O> {
             ));
         }
         let owner = &self.owner;
-        let original = self.selected.execute_with_check(
+        let basis = withdrawal::Basis::from_admission(
+            self.selected
+                .admission
+                .as_ref()
+                .ok_or_else(|| Failure::Admission("selected reader closed".into()))?,
+        );
+        let executed = self.selected.execute_with_check(
             worker,
             now_unix_ms,
             plan,
@@ -145,7 +170,15 @@ impl<O: CellReadoutHostObserverV1> RegisteredCellDispatchV1<O> {
                 permit.check_dispatchable()?;
                 Ok(())
             },
-        )?;
+        );
+        let (original, post_error) = match executed {
+            Ok(original) => (original, None),
+            Err(Failure::CompletedUnavailable {
+                cause,
+                historical_execution,
+            }) => (*historical_execution, Some(cause)),
+            Err(other) => return Err(other),
+        };
         if original.execution.plan_digest != plan.digest()
             || verify_neuron_feature_receipt_v1(&request, &original.feature_receipt).is_err()
         {
@@ -155,7 +188,14 @@ impl<O: CellReadoutHostObserverV1> RegisteredCellDispatchV1<O> {
             });
         }
         let acknowledgement = original.execution.clone();
+        let historical_error = post_error.map(|cause| Failure::CompletedUnavailable {
+            cause,
+            historical_execution: Box::new(original.clone()),
+        });
         let completion = Completion {
+            worker: Arc::downgrade(&worker.incarnation),
+            basis,
+            retired: None,
             permit,
             original,
             admission: self.selected.admission.take(),
@@ -171,7 +211,7 @@ impl<O: CellReadoutHostObserverV1> RegisteredCellDispatchV1<O> {
                 historical_execution: Box::new(retained.original),
             });
         }
-        Ok(acknowledgement)
+        historical_error.map_or(Ok(acknowledgement), Err)
     }
 }
 
@@ -198,6 +238,49 @@ impl codex_hepta_neuron::NeuronCheckpointReadbackFenceV1 for CheckpointFence {
 }
 
 impl CellInferenceReadbackPortV1 for RegisteredCellReadbackV1 {
+    fn recorded_withdrawal_for_replacement(
+        &self,
+        dispatched: &DispatchedNeuronInferenceV1,
+        next: &Self,
+    ) -> std::result::Result<codex_hepta_neuron::RecordedNeuronWithdrawalV1, NeuronModelError> {
+        if !Arc::ptr_eq(&self.owner, &next.owner)
+            || Arc::ptr_eq(&self.slot, &next.slot)
+            || next.slot.get().is_some()
+        {
+            return Err(NeuronModelError::Rejected);
+        }
+        let slot = self.slot.get().ok_or(NeuronModelError::Unavailable)?;
+        let original = slot.try_lock().map_err(|_| NeuronModelError::Unavailable)?;
+        if !original.permit.belongs_to(dispatched) {
+            return Err(NeuronModelError::Rejected);
+        }
+        let record = original.retired.ok_or(NeuronModelError::Rejected)?;
+        let view = next
+            .retired_requests
+            .get()
+            .ok_or(NeuronModelError::Rejected)?;
+        if !view
+            .contains(&record)
+            .map_err(|_| NeuronModelError::Unavailable)?
+        {
+            return Err(NeuronModelError::Rejected);
+        }
+        Ok(record)
+    }
+    fn check_before_begin(
+        &self,
+        input: &codex_hepta_neuron::NeuronModelRequestV1,
+    ) -> std::result::Result<(), NeuronModelError> {
+        if let Some(view) = self.retired_requests.get()
+            && view
+                .request_retired(&input.request_id, input.input_digest)
+                .map_err(|_| NeuronModelError::Unavailable)?
+        {
+            return Err(NeuronModelError::Rejected);
+        }
+        Ok(())
+    }
+
     fn checkpoint_fence(
         &self,
         dispatched: &DispatchedNeuronInferenceV1,

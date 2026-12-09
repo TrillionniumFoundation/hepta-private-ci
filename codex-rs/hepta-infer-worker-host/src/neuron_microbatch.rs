@@ -20,6 +20,7 @@ pub use registered_readout::RegisteredCellDispatchV1;
 pub use registered_readout::RegisteredCellReadbackV1;
 pub use registered_readout::RegisteredCellReconstructionErrorV1;
 pub use registered_readout::RegisteredCellReconstructionWorkerV1;
+pub use registered_readout::RegisteredCellWithdrawalRecorderV1;
 
 use std::collections::BTreeSet;
 use std::fmt;
@@ -57,6 +58,7 @@ pub enum NeuronMicrobatchErrorV1 {
     ScopeMismatch,
     DeadlineExpired,
     PlanReplayed,
+    RequestRetired,
     BackendRejected,
     BackendOutputMismatch,
     FinalUse(FinalUseError),
@@ -333,6 +335,7 @@ pub struct NeuronMicrobatchExecutionV1 {
 /// and acknowledges only after the terminal metric is synced. A reopened
 /// writer will not redispatch plans with unresolved intent or completion.
 pub struct NeuronMicrobatchWorkerV1 {
+    incarnation: Arc<()>,
     worker_id: StableId,
     generation: Generation,
     scope_digest: Digest32,
@@ -353,6 +356,7 @@ impl NeuronMicrobatchWorkerV1 {
             return Err(NeuronMicrobatchErrorV1::ScopeMismatch);
         }
         Ok(Self {
+            incarnation: Arc::new(()),
             worker_id,
             generation,
             scope_digest,
@@ -457,6 +461,12 @@ impl NeuronMicrobatchWorkerV1 {
         }
         if now_unix_ms >= plan.deadline_unix_ms {
             return Err(NeuronMicrobatchErrorV1::DeadlineExpired);
+        }
+        let retired = self.metrics.retired_requests();
+        for head in &plan.heads {
+            if retired.request_retired(&head.request_id, plan.snapshot.identity.source_digest)? {
+                return Err(NeuronMicrobatchErrorV1::RequestRetired);
+            }
         }
         if self.attempted.contains(&plan.digest) || self.metrics.contains_recorded_plan(plan.digest)
         {

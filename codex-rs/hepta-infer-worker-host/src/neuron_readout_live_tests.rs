@@ -362,3 +362,6 @@ fn configured_agentd_reads_the_sealed_worker_output_and_commits_once() {
     assert_eq!(ack.metric_sequence, worker.metrics.recorded_sequence());
     assert_eq!(ack.metric_sequence, 2);
 }
+
+#[path = "neuron_readout_withdrawal_tests.rs"]
+mod terminal_withdrawal;
