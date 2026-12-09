@@ -1,0 +1,489 @@
+{
+  "actual_environment": {
+    "Pillow": "12.3.0",
+    "numpy": "2.5.2",
+    "python": "3.14.4",
+    "torch": "2.13.0+rocm10.0.0"
+  },
+  "admission_resources": {
+    "available_memory_bytes": 25486721024,
+    "free_bytes": 273069907968,
+    "free_inodes": 97401039,
+    "load": [
+      6.54296875,
+      7.09765625,
+      6.8134765625
+    ],
+    "logical_cpus": 32
+  },
+  "all_archives_at_most_1_GiB": true,
+  "all_raw_originals_retained": true,
+  "automatic_retry": false,
+  "backend": "HeptaRuntime AI395 Linux CPU; private Linux fallback, not cloud",
+  "bridge_sha256": "8a59307b8db99f9c310718fa9b7606bcb8a1aca579759c454eca8ad85b91d900",
+  "bridge_verified": true,
+  "complete": false,
+  "controls": {},
+  "elapsed_seconds": 34.7264142036438,
+  "entry_sha256": "730d134f1a32a244929df47680ad456636418212bd4e8d0c9800046c1543e23c",
+  "error": {
+    "class": "ValueError",
+    "message": "Incomplete original stage; no later study phases may run",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qq/HeptaRuntimeTasks/ndu-rr-constrained-training-b388-ai395-v1/ENTRY.py\", line 445, in <module>\n    batch(rows, f'complete_all_eight_training_runs_layer_{layer}')\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/HeptaRuntimeTasks/ndu-rr-constrained-training-b388-ai395-v1/ENTRY.py\", line 333, in batch\n    require(complete, 'Incomplete original stage; no later study phases may run')\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/HeptaRuntimeTasks/ndu-rr-constrained-training-b388-ai395-v1/ENTRY.py\", line 53, in require\n    raise ValueError(message)\nValueError: Incomplete original stage; no later study phases may run\n"
+  },
+  "historical_unknown_jobs_replayed": false,
+  "interpreter": "/home/qq/.venvs/rocm10/bin/python",
+  "jobs": {
+    "CONFIRMATION/ancestor/0": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "CONFIRMATION/ancestor/1": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "CONFIRMATION/cv_dual_risk-seed202612091801/0": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "CONFIRMATION/cv_dual_risk-seed202612091801/1": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "CONFIRMATION/cv_dual_risk-seed202612091802/0": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "CONFIRMATION/cv_dual_risk-seed202612091802/1": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "CONFIRMATION/cv_fixed_risk-seed202612091801/0": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "CONFIRMATION/cv_fixed_risk-seed202612091801/1": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "CONFIRMATION/cv_fixed_risk-seed202612091802/0": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "CONFIRMATION/cv_fixed_risk-seed202612091802/1": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "CONFIRMATION/cv_ndu-seed202612091801/0": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "CONFIRMATION/cv_ndu-seed202612091801/1": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "CONFIRMATION/cv_ndu-seed202612091802/0": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "CONFIRMATION/cv_ndu-seed202612091802/1": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "CONFIRMATION/raw_ndu-seed202612091801/0": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "CONFIRMATION/raw_ndu-seed202612091801/1": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "CONFIRMATION/raw_ndu-seed202612091802/0": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "CONFIRMATION/raw_ndu-seed202612091802/1": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "FIT/ancestor/0": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "FIT/ancestor/1": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "FIT/cv_dual_risk-seed202612091801/0": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "FIT/cv_dual_risk-seed202612091801/1": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "FIT/cv_dual_risk-seed202612091802/0": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "FIT/cv_dual_risk-seed202612091802/1": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "FIT/cv_fixed_risk-seed202612091801/0": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "FIT/cv_fixed_risk-seed202612091801/1": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "FIT/cv_fixed_risk-seed202612091802/0": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "FIT/cv_fixed_risk-seed202612091802/1": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "FIT/cv_ndu-seed202612091801/0": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "FIT/cv_ndu-seed202612091801/1": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "FIT/cv_ndu-seed202612091802/0": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "FIT/cv_ndu-seed202612091802/1": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "FIT/raw_ndu-seed202612091801/0": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "FIT/raw_ndu-seed202612091801/1": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "FIT/raw_ndu-seed202612091802/0": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "FIT/raw_ndu-seed202612091802/1": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "PREFLIGHT": {
+      "end_unix": 1796826242.7661583,
+      "result_sha256": "8a59307b8db99f9c310718fa9b7606bcb8a1aca579759c454eca8ad85b91d900",
+      "runtime_receipt_sha256": "298080894206c8291bd50aa23a1b271d8212db0cb8452a494c85ac6310cca2f2",
+      "scientific_complete": true,
+      "start_unix": 1796826231.5119507,
+      "state": "complete"
+    },
+    "TRAIN/cv_dual_risk-seed202612091801/0": {
+      "reason": "earlier_failure_in_original_stage",
+      "state": "not_started"
+    },
+    "TRAIN/cv_dual_risk-seed202612091801/1": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_dual_risk-seed202612091801/2": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_dual_risk-seed202612091801/3": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_dual_risk-seed202612091801/4": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_dual_risk-seed202612091801/5": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_dual_risk-seed202612091801/6": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_dual_risk-seed202612091801/7": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_dual_risk-seed202612091802/0": {
+      "reason": "earlier_failure_in_original_stage",
+      "state": "not_started"
+    },
+    "TRAIN/cv_dual_risk-seed202612091802/1": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_dual_risk-seed202612091802/2": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_dual_risk-seed202612091802/3": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_dual_risk-seed202612091802/4": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_dual_risk-seed202612091802/5": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_dual_risk-seed202612091802/6": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_dual_risk-seed202612091802/7": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_fixed_risk-seed202612091801/0": {
+      "reason": "earlier_failure_in_original_stage",
+      "state": "not_started"
+    },
+    "TRAIN/cv_fixed_risk-seed202612091801/1": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_fixed_risk-seed202612091801/2": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_fixed_risk-seed202612091801/3": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_fixed_risk-seed202612091801/4": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_fixed_risk-seed202612091801/5": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_fixed_risk-seed202612091801/6": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_fixed_risk-seed202612091801/7": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_fixed_risk-seed202612091802/0": {
+      "reason": "earlier_failure_in_original_stage",
+      "state": "not_started"
+    },
+    "TRAIN/cv_fixed_risk-seed202612091802/1": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_fixed_risk-seed202612091802/2": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_fixed_risk-seed202612091802/3": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_fixed_risk-seed202612091802/4": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_fixed_risk-seed202612091802/5": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_fixed_risk-seed202612091802/6": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_fixed_risk-seed202612091802/7": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_ndu-seed202612091801/0": {
+      "reason": "earlier_failure_in_original_stage",
+      "state": "not_started"
+    },
+    "TRAIN/cv_ndu-seed202612091801/1": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_ndu-seed202612091801/2": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_ndu-seed202612091801/3": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_ndu-seed202612091801/4": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_ndu-seed202612091801/5": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_ndu-seed202612091801/6": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_ndu-seed202612091801/7": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_ndu-seed202612091802/0": {
+      "reason": "earlier_failure_in_original_stage",
+      "state": "not_started"
+    },
+    "TRAIN/cv_ndu-seed202612091802/1": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_ndu-seed202612091802/2": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_ndu-seed202612091802/3": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_ndu-seed202612091802/4": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_ndu-seed202612091802/5": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_ndu-seed202612091802/6": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/cv_ndu-seed202612091802/7": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/raw_ndu-seed202612091801/0": {
+      "end_unix": 1796826262.8506532,
+      "result_sha256": null,
+      "runtime_receipt_sha256": "303f593f530cf07b75581376b1669a01e7bb7b6f167ec5b3337ed77d8bb24a6d",
+      "scientific_complete": false,
+      "start_unix": 1796826242.9824858,
+      "state": "failed"
+    },
+    "TRAIN/raw_ndu-seed202612091801/1": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/raw_ndu-seed202612091801/2": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/raw_ndu-seed202612091801/3": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/raw_ndu-seed202612091801/4": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/raw_ndu-seed202612091801/5": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/raw_ndu-seed202612091801/6": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/raw_ndu-seed202612091801/7": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/raw_ndu-seed202612091802/0": {
+      "end_unix": 1796826262.995576,
+      "result_sha256": null,
+      "runtime_receipt_sha256": "3b66bf845e3ac79dafb15dbbebd753697b28e895043bb7893cc7c2d802fb0464",
+      "scientific_complete": false,
+      "start_unix": 1796826242.9824028,
+      "state": "failed"
+    },
+    "TRAIN/raw_ndu-seed202612091802/1": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/raw_ndu-seed202612091802/2": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/raw_ndu-seed202612091802/3": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/raw_ndu-seed202612091802/4": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/raw_ndu-seed202612091802/5": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/raw_ndu-seed202612091802/6": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    },
+    "TRAIN/raw_ndu-seed202612091802/7": {
+      "reason": "original_incomplete_study_no_replacement_or_later_phase",
+      "state": "not_started"
+    }
+  },
+  "journal_sequence": 112,
+  "no_scientific_draw_by_wrapper": true,
+  "no_temporary_neural_smoke": true,
+  "numerical_v5_qualification_pins": {
+    "ADMISSION.json": "09945e9cc39d594ea8de00b13a79783912e2a4bf1dbb5212de9ad5f5a15e0135",
+    "COMPONENTS.json": "42fe3f35fd105a56718bdb44c09118921bf4f2e963301ec75e7f790db0fccfa9",
+    "KERNEL_V5_QUALIFICATION.json": "1981624d7c9bb88366e201ac10e13fda30a2d6ff8da8c022d27061ab34017efe",
+    "RESULTS.json": "9cad17a20fcbaf5a1ddc8729294aa9fc0840ed2af2e02c7a4a71783137b49ec6"
+  },
+  "output_archives_sha256": "17c235fa1b7ac44a4a33ce2664d6c4fa31596fed133efc2bd8a96894e431575b",
+  "phase": "failed_original_prefix_retained",
+  "population_sha256": "b3f8c8e2c6fbe50b34ee3a73ce3b0bd50734970910f3c3151e2977ccba87905f",
+  "protocol_sha256": "c6801093a86138b97f17be1b22705ca1da7b5b8e75879cec8479ab2ed87457d6",
+  "qualification_pins": {
+    "ADMISSION.json": "501bd972ac6c12f7cf55472e41941b0626b804e0542ecc75bd57680466517ba4",
+    "ALL_PREDRAWN_SHAPES.json": "8402a8d8260fd37306f5717f63d35547f465bbed57c9ce842995202d2ac82967",
+    "COMPONENTS.json": "aced19c93eedbb15bdc0dd21735e3503a140a8978d838c6f179c7f7ea021b488",
+    "RESULTS.json": "b49d079367c119799fbe999eb847370e4a1f7f65fcc22d98b38610bb235da820"
+  },
+  "registered_autograd_calls": 975,
+  "registered_candidate_roots": 9252,
+  "registered_encoder_calls": 2325,
+  "registered_endpoints": 9,
+  "registered_jobs": 101,
+  "registered_nominal_comparisons": 64,
+  "registered_optimizer_updates": 960,
+  "registered_original_reference_paths": 12,
+  "registered_training_runs": 8,
+  "registration_sha256": "7741e39c4bb6d21f14166d8ae7e689dd6d473d90909fc88be0138c9a48e15c7d",
+  "request_id": "ndu-rr-constrained-training-b388-ai395-v1",
+  "schema": "hepta.actual-RR-NDU-risk-101-job.platform.v1",
+  "scientific_complete": false,
+  "source_manifest_sha256": "72dc73050adce694843798fb9b2fb3cc3f09fb9e5f5fb30f5e677507b9abb460",
+  "started_unix": 1796826228.4429374,
+  "workers": 2
+}

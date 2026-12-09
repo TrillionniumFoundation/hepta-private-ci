@@ -1,0 +1,51 @@
+{
+  "actual_0NN_environment_readback_sha256": "78d6b815efdc4762de9a6f0d0ccc8ff21d80eff17d841b2c8c94ee1958510066",
+  "actual_output_and_core_counts_from_original_presampled_shapes_and_operationlogs_only": true,
+  "bundle_bytes": 68724,
+  "bundle_sha256": "95324ba30d1c13098fa45f84529e64672562fdce24c958109d0b98a4493838eb",
+  "child_timeouts": {
+    "all101_analysis": 7200,
+    "all18_FIT_selection": 3600,
+    "all9_freeze": 1800,
+    "original_scientific_job": 1800
+  },
+  "cloud_priority_evidence": "../cloud-original-reinspection-rr-preparation",
+  "entry_sha256": "730d134f1a32a244929df47680ad456636418212bd4e8d0c9800046c1543e23c",
+  "exports": "all original raw retained remotely, each gzip export <=1GiB using 768MiB regular-file parts; no local weights/large raw transfer",
+  "failure_policy": "No resume/retry/rekey/seed replacement; stop new scheduling, drain already issued tasks, retain all raw/failure prefixes and block later stages",
+  "full_registered_population": {
+    "autograd": 975,
+    "candidate_roots": 9252,
+    "encoders": 2325,
+    "jobs": 101,
+    "optimizer_updates": 960,
+    "reference_paths": 12
+  },
+  "h_process_limits": {
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 12884901888,
+    "nice": 10,
+    "timeout_seconds": 14400
+  },
+  "no_neural_smoke_or_wrapper_draw": true,
+  "not_acceptance_or_deployment": true,
+  "original_registration_sha256": "7741e39c4bb6d21f14166d8ae7e689dd6d473d90909fc88be0138c9a48e15c7d",
+  "resource_gate": {
+    "disk_free_bytes": 137438953472,
+    "free_inodes": 3000000,
+    "memory_available_bytes": 17179869184
+  },
+  "schema": "hepta.RR-NDU-proper-risk-platform-registration.v1",
+  "sequence": [
+    "actualPREFLIGHT15gradient27output",
+    "8layers_of8TRAIN15update_jobs",
+    "all64success_actual9endpoint_freeze",
+    "all18FIT",
+    "originalFITonly_selection",
+    "all18CONFIRMATION",
+    "all101_original_raw_readback_and_all64_comparisons"
+  ],
+  "source_manifest_sha256": "72dc73050adce694843798fb9b2fb3cc3f09fb9e5f5fb30f5e677507b9abb460",
+  "status": "prepared_for_root_review_not_scientifically_launched",
+  "workers": 2
+}

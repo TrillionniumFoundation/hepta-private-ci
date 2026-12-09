@@ -1,0 +1,59 @@
+{
+  "archives": [
+    {
+      "at_most_1_GiB": true,
+      "bytes": 115595479,
+      "member_files": 2857,
+      "original_bytes": 198627758,
+      "part_count": 1,
+      "part_index": 0,
+      "path": "/home/qq/HeptaRuntimeTasks/ndu-rr-constrained-training-b388-ai395-v1/archives/TRAIN__raw_ndu-seed202612091802__0.part-000.tar.gz",
+      "raw_originals_retained": true,
+      "sha256": "82aa5f3ddefde33912497a4152b77496f476ea5bd9fbc61886cd80560a7e038d"
+    }
+  ],
+  "automatic_retry": false,
+  "command": [
+    "/home/qq/.venvs/rocm10/bin/python",
+    "-B",
+    "/home/qq/HeptaRuntimeTasks/ndu-rr-constrained-training-b388-ai395-v1/candidate/study_runner.py",
+    "--source",
+    "/home/qq/HeptaRuntimeTasks/ndu-media-cv-b388-ai395-cross-profile-v1/admitted/v5/source",
+    "--cv-source",
+    "/home/qq/HeptaRuntimeTasks/ndu-media-cv-b388-ai395-cross-profile-v1/admitted/v5/candidate",
+    "--rr-source",
+    "/home/qq/HeptaRuntimeTasks/ndu-neural-positive-rr-b388-ai395-v1/candidate",
+    "--training-source",
+    "/home/qq/HeptaRuntimeTasks/ndu-actor-information-qualification-b388-ai395-v1/training-v5",
+    "--ancestors",
+    "/home/qq/HeptaRuntimeTasks/ndu-media-cv-b388-linux-v2/admitted/ancestors",
+    "--data",
+    "/home/qq/HeptaRuntimeTasks/ndu-media-cv-b388-linux-v2/admitted/data",
+    "--rr-qualification",
+    "/home/qq/HeptaRuntimeTasks/ndu-neural-positive-rr-b388-ai395-v1/rr-output",
+    "--job-id",
+    "TRAIN/raw_ndu-seed202612091802/0",
+    "--output",
+    "/home/qq/HeptaRuntimeTasks/ndu-rr-constrained-training-b388-ai395-v1/blocks/TRAIN/raw_ndu-seed202612091802/0",
+    "--bridge-qualification",
+    "/home/qq/HeptaRuntimeTasks/ndu-rr-constrained-training-b388-ai395-v1/blocks/PREFLIGHT"
+  ],
+  "elapsed_seconds_including_archive": 20.013174057006836,
+  "end_unix": 1796826262.995576,
+  "ended_scientific_unix": 1796826260.734541,
+  "error": {
+    "class": "ValueError",
+    "message": "Original scientific job failed; no automatic retry",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qq/HeptaRuntimeTasks/ndu-rr-constrained-training-b388-ai395-v1/ENTRY.py\", line 236, in run_job\n    require(child.returncode == 0, 'Original scientific job failed; no automatic retry')\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/HeptaRuntimeTasks/ndu-rr-constrained-training-b388-ai395-v1/ENTRY.py\", line 53, in require\n    raise ValueError(message)\nValueError: Original scientific job failed; no automatic retry\n"
+  },
+  "exit_code": 1,
+  "job_id": "TRAIN/raw_ndu-seed202612091802/0",
+  "previous": null,
+  "registered_cases": 15,
+  "role": "TRAIN",
+  "scientific_complete": false,
+  "start_unix": 1796826242.9824028,
+  "state": "failed",
+  "stderr_sha256": "f928ff9e91b78f081475fe0bdfe070325d025a2c7f4752070c976f5b2729221b",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
