@@ -1,0 +1,455 @@
+{
+  "bindings": {
+    "encoder": "36f13bec904fba784c0b0d7e432769a054e79ccc800490abefeda4fc1e93a8a0",
+    "generation_kernel": "128acadb9783505b56f2ba202e87caeb8c2717ceb8cedbef2de4c4563f6fd20c",
+    "preference": "e2a32d53e75b7ae461bea2f00d7a34044f97b0284c46cf87bcd7d3b2045d93f0",
+    "target": "cc0d1085bd3bf64c6fdeb1ee31829b5942d541964a3b52001f8e4a7c48b4088a"
+  },
+  "initial_state": {
+    "budget": [
+      "2"
+    ],
+    "encoder": [
+      "1/2",
+      "-1/4"
+    ],
+    "mask": 15
+  },
+  "joint_outputs": [
+    "text0-audio0-image0-video0",
+    "text0-audio1-image0-video1",
+    "text1-audio0-image1-video0",
+    "text1-audio1-image1-video1"
+  ],
+  "nodes": [
+    {
+      "budget": [
+        "1"
+      ],
+      "depth": 2,
+      "id": "root/a0/o0/a0/stop",
+      "inverse": "5/8",
+      "output": 0
+    },
+    {
+      "budget": [
+        "0"
+      ],
+      "depth": 2,
+      "id": "root/a0/o0/a1/stop",
+      "inverse": "1",
+      "output": 1
+    },
+    {
+      "actions": [
+        {
+          "allocation": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "cost": [
+            "0"
+          ],
+          "name": "deliver-0",
+          "transitions": [
+            [
+              "root/a0/o0/a0/stop",
+              "1"
+            ]
+          ]
+        },
+        {
+          "allocation": [
+            "0",
+            "1/2",
+            "0",
+            "0",
+            "1/2"
+          ],
+          "cost": [
+            "1"
+          ],
+          "name": "deliver-1",
+          "transitions": [
+            [
+              "root/a0/o0/a1/stop",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "beta": "1",
+      "budget": [
+        "1"
+      ],
+      "depth": 1,
+      "id": "root/a0/o0",
+      "income": "1/16",
+      "rows": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1/4",
+          "3/4"
+        ],
+        [
+          "1/2",
+          "1/2"
+        ],
+        [
+          "3/4",
+          "1/4"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ]
+    },
+    {
+      "budget": [
+        "1"
+      ],
+      "depth": 2,
+      "id": "root/a0/o1/a0/stop",
+      "inverse": "1",
+      "output": 2
+    },
+    {
+      "budget": [
+        "0"
+      ],
+      "depth": 2,
+      "id": "root/a0/o1/a1/stop",
+      "inverse": "7/8",
+      "output": 3
+    },
+    {
+      "actions": [
+        {
+          "allocation": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "cost": [
+            "0"
+          ],
+          "name": "deliver-2",
+          "transitions": [
+            [
+              "root/a0/o1/a0/stop",
+              "1"
+            ]
+          ]
+        },
+        {
+          "allocation": [
+            "0",
+            "1/2",
+            "0",
+            "0",
+            "1/2"
+          ],
+          "cost": [
+            "1"
+          ],
+          "name": "deliver-3",
+          "transitions": [
+            [
+              "root/a0/o1/a1/stop",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "beta": "1",
+      "budget": [
+        "1"
+      ],
+      "depth": 1,
+      "id": "root/a0/o1",
+      "income": "1/16",
+      "rows": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1/4",
+          "3/4"
+        ],
+        [
+          "1/2",
+          "1/2"
+        ],
+        [
+          "3/4",
+          "1/4"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ]
+    },
+    {
+      "budget": [
+        "1"
+      ],
+      "depth": 2,
+      "id": "root/a1/o0/a0/stop",
+      "inverse": "5/8",
+      "output": 0
+    },
+    {
+      "budget": [
+        "0"
+      ],
+      "depth": 2,
+      "id": "root/a1/o0/a1/stop",
+      "inverse": "1",
+      "output": 1
+    },
+    {
+      "actions": [
+        {
+          "allocation": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "cost": [
+            "0"
+          ],
+          "name": "deliver-0",
+          "transitions": [
+            [
+              "root/a1/o0/a0/stop",
+              "1"
+            ]
+          ]
+        },
+        {
+          "allocation": [
+            "0",
+            "1/2",
+            "0",
+            "0",
+            "1/2"
+          ],
+          "cost": [
+            "1"
+          ],
+          "name": "deliver-1",
+          "transitions": [
+            [
+              "root/a1/o0/a1/stop",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "beta": "1",
+      "budget": [
+        "1"
+      ],
+      "depth": 1,
+      "id": "root/a1/o0",
+      "income": "1/16",
+      "rows": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1/4",
+          "3/4"
+        ],
+        [
+          "1/2",
+          "1/2"
+        ],
+        [
+          "3/4",
+          "1/4"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ]
+    },
+    {
+      "budget": [
+        "1"
+      ],
+      "depth": 2,
+      "id": "root/a1/o1/a0/stop",
+      "inverse": "1",
+      "output": 2
+    },
+    {
+      "budget": [
+        "0"
+      ],
+      "depth": 2,
+      "id": "root/a1/o1/a1/stop",
+      "inverse": "7/8",
+      "output": 3
+    },
+    {
+      "actions": [
+        {
+          "allocation": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "cost": [
+            "0"
+          ],
+          "name": "deliver-2",
+          "transitions": [
+            [
+              "root/a1/o1/a0/stop",
+              "1"
+            ]
+          ]
+        },
+        {
+          "allocation": [
+            "0",
+            "1/2",
+            "0",
+            "0",
+            "1/2"
+          ],
+          "cost": [
+            "1"
+          ],
+          "name": "deliver-3",
+          "transitions": [
+            [
+              "root/a1/o1/a1/stop",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "beta": "1",
+      "budget": [
+        "1"
+      ],
+      "depth": 1,
+      "id": "root/a1/o1",
+      "income": "1/16",
+      "rows": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1/4",
+          "3/4"
+        ],
+        [
+          "1/2",
+          "1/2"
+        ],
+        [
+          "3/4",
+          "1/4"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ]
+    },
+    {
+      "actions": [
+        {
+          "allocation": [
+            "1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "cost": [
+            "1"
+          ],
+          "name": "text",
+          "transitions": [
+            [
+              "root/a0/o0",
+              "3/4"
+            ],
+            [
+              "root/a0/o1",
+              "1/4"
+            ]
+          ]
+        },
+        {
+          "allocation": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "cost": [
+            "1"
+          ],
+          "name": "shared",
+          "transitions": [
+            [
+              "root/a1/o0",
+              "1/4"
+            ],
+            [
+              "root/a1/o1",
+              "3/4"
+            ]
+          ]
+        }
+      ],
+      "beta": "1",
+      "budget": [
+        "2"
+      ],
+      "depth": 0,
+      "id": "root",
+      "income": "1/8",
+      "rows": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1/2",
+          "1/2"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ]
+    }
+  ],
+  "root": "root",
+  "schema": "hepta.harmonic-law-grid.model.v1"
+}

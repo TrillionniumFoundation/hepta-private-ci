@@ -1,0 +1,176 @@
+{
+  "certified": {
+    "best": {
+      "cost": [
+        "5/4"
+      ],
+      "inverse": "11824/19433",
+      "law": [
+        "3/4",
+        "0",
+        "0",
+        "1/4"
+      ],
+      "policy": {
+        "root": 0,
+        "root/a0/o0": 4,
+        "root/a0/o1": 0
+      }
+    },
+    "best_risk": "0",
+    "bindings": {
+      "encoder": "36f13bec904fba784c0b0d7e432769a054e79ccc800490abefeda4fc1e93a8a0",
+      "generation_kernel": "128acadb9783505b56f2ba202e87caeb8c2717ceb8cedbef2de4c4563f6fd20c",
+      "preference": "e2a32d53e75b7ae461bea2f00d7a34044f97b0284c46cf87bcd7d3b2045d93f0",
+      "target": "cc0d1085bd3bf64c6fdeb1ee31829b5942d541964a3b52001f8e4a7c48b4088a"
+    },
+    "complete_policy": {
+      "root": 0,
+      "root/a0/o0": 4,
+      "root/a0/o1": 0,
+      "root/a1/o0": 0,
+      "root/a1/o1": 0
+    },
+    "complete_policy_count": "1875",
+    "continuous_policy_global_gap_claimed": false,
+    "exact_gram_ldl_diagonal": [
+      "1",
+      "1",
+      "1",
+      "1"
+    ],
+    "feasible_frontier_count": 3,
+    "finite_family_global_gap": "0",
+    "frontier_sha256": "14eb689e783b0b65c1d509bc75c5fd4c8ffb6a5c1bb79f558c7e1b54a4c925a6",
+    "inverse_lower": "11824/19433",
+    "inverse_upper": "11824/19433",
+    "model_sha256": "6ba1eb05c71683d683ceaf45ca2ad76c559b66db160eaefb7dc93ae0aa04276e",
+    "node_counts": {
+      "root": {
+        "combinations": 675,
+        "retained": 339
+      },
+      "root/a0/o0": {
+        "combinations": 5,
+        "retained": 5
+      },
+      "root/a0/o0/a0/stop": {
+        "combinations": 1,
+        "retained": 1
+      },
+      "root/a0/o0/a1/stop": {
+        "combinations": 1,
+        "retained": 1
+      },
+      "root/a0/o1": {
+        "combinations": 5,
+        "retained": 5
+      },
+      "root/a0/o1/a0/stop": {
+        "combinations": 1,
+        "retained": 1
+      },
+      "root/a0/o1/a1/stop": {
+        "combinations": 1,
+        "retained": 1
+      },
+      "root/a1/o0": {
+        "combinations": 5,
+        "retained": 5
+      },
+      "root/a1/o0/a0/stop": {
+        "combinations": 1,
+        "retained": 1
+      },
+      "root/a1/o0/a1/stop": {
+        "combinations": 1,
+        "retained": 1
+      },
+      "root/a1/o1": {
+        "combinations": 5,
+        "retained": 5
+      },
+      "root/a1/o1/a0/stop": {
+        "combinations": 1,
+        "retained": 1
+      },
+      "root/a1/o1/a1/stop": {
+        "combinations": 1,
+        "retained": 1
+      }
+    },
+    "objective": {
+      "expected_budget": [
+        "3/2"
+      ],
+      "gram": [
+        [
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "preference_source_sha256": "e2a32d53e75b7ae461bea2f00d7a34044f97b0284c46cf87bcd7d3b2045d93f0",
+      "risk_cap": "1/16",
+      "target": [
+        "3/4",
+        "0",
+        "0",
+        "1/4"
+      ]
+    },
+    "objective_sha256": "48d65d705d6e2f827cf2487877a24558c6f5707abd1f5911d2461bd723d9a8e7",
+    "risk_cap": "1/16",
+    "root_frontier_count": 339,
+    "schema": "hepta.harmonic-law-grid.certificate.v1",
+    "target": [
+      "3/4",
+      "0",
+      "0",
+      "1/4"
+    ]
+  },
+  "complete_policies_enumerated": 1875,
+  "exact_forward_law_preference_state_checks": 339,
+  "existing_timing_counterexample_reproduced": "1/24",
+  "frontier_records": 339,
+  "grid": {
+    "declared_tv_bound": "3/8",
+    "maximum_checked_tv": "1/6",
+    "zero_cap_feasible_set_counterexample": true
+  },
+  "indefinite_grams_rejected": 2,
+  "neural_paths": 0,
+  "optimizer_updates": 0,
+  "particle": {
+    "harmonic_bias_bound": "8/125",
+    "harmonic_jensen_bias": "4/105",
+    "mmd_plugin_bias": "2/9"
+  },
+  "passed": true,
+  "scope": "exact finite component verification, not neural performance",
+  "source_sha256": {
+    "harmonic_grid.py": "bb255a4e78fa17229caf43df15f6da4fb05618baaabae3d5464abd550705a66e",
+    "law_state.py": "eae906ea2488e7360ac1fb349cde0175058cce7e6c35fcc6af9fe0d6bc7d8fa1",
+    "verify_components.py": "f0e6818d0c4e369c5bb2b77085319644f2c050c7164b48d79b0f5c4275c65c78"
+  }
+}

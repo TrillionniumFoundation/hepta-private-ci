@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.harmonic-law-grid.b388.v1",
+  "scope": "A finite rational policy-grid solver for recursive harmonic NDU subject to a full joint output-law risk constraint, plus a retrospective timing audit of previously frozen strict410 laws.",
+  "parent_results_preserved": true,
+  "existing_theory_acknowledged": [
+    "harmonic-empirical/PROOF.zh-CN.md already proves reachable (mean,cost,inverse-value) recursion and a lottery-revelation counterexample",
+    "finite-history-solver is a generic additive MMD/cost/KL solver, not this recursive harmonic objective"
+  ],
+  "new_components": [
+    "explicit history tree, encoder binding, legal resource allocation, pathwise budget, finite rational action rows",
+    "exact reachable-law and expected-cost keyed Bellman recursion with monotone inverse-value pruning",
+    "complete independent finite-policy enumeration to verify the returned global certificate",
+    "continuous-row discretization and empirical-law error statements with explicit feasible-set qualifications"
+  ],
+  "strict410_audit": {
+    "input": "/workspace/scratch/b388dab2e1a1/artifact-cache/strict410",
+    "rows": "the 410 existing train-codebook learned_distribution prediction rows, byte-frozen before this audit",
+    "conditional_external_targets": "existing POSTERIOR.json, used for retrospective objective evaluation only",
+    "atom_support": "32 FIT atoms per fold within the original 64 complete multimodal templates",
+    "timings": [0, 1, 2, 3],
+    "timing_meaning": "number of the three income stages elapsed before the complete atom lottery becomes revealed; each stage has income 1/16 and beta 1",
+    "law": "identical frozen 48-bit complete-joint atom law at all four timings",
+    "terminal_inverse": "sum_Q 1/(1+joint_kernel(atom,target)+5/76)",
+    "physical_cost": "the historical 140 credits are a binding of the original delivery; the alternative reveal schedules are mathematical information structures and have not been physically rerun",
+    "kernel": "original physical media kernel with independent 224-bit outward rational exponential bounds",
+    "no_new_test_selection": true,
+    "no_policy_or_model_retraining": true,
+    "no_neural_or_optimizer_work": true
+  },
+  "forbidden_claims": [
+    "general neural global optimum",
+    "a finite-grid optimum equals the unrestricted continuous-policy optimum",
+    "a root mixture preserves recursive utility under an unspecified revelation schedule",
+    "an output-law-only state is sufficient for arbitrary recursive preferences",
+    "410 out-of-fold heads form a proven unified unknown-input deployment model",
+    "timing-only NDU differences are media-quality or generation-performance gains"
+  ]
+}
