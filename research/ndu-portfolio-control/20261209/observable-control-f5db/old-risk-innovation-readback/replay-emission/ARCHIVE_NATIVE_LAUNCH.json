@@ -1,0 +1,33 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-c",
+      "from pathlib import Path\nimport json,hashlib,tarfile\np=Path(\"/home/qq/HeptaRuntimeTasks/ndu-f5db-original-emission-deterministic-replay-v1\")\nd=p/\"readback-delivery-v1\";d.mkdir()\nnames=[\"replay_original_emission.py\",\"PLAN.json\"]+[str(x.relative_to(p)) for x in sorted((p/\"output\").rglob(\"*\")) if x.is_file()]\nrows={n:{\"bytes\":(p/n).stat().st_size,\"sha256\":hashlib.sha256((p/n).read_bytes()).hexdigest()} for n in names}\nwith (d/\"COMPLETE_READBACK.tar.xz\").open(\"xb\") as out:\n with tarfile.open(fileobj=out,mode=\"w:xz\") as t:\n  for n in names:t.add(p/n,arcname=n,recursive=False)\nb=(d/\"COMPLETE_READBACK.tar.xz\").read_bytes()\nr={\"schema\":\"hepta.complete-emission-replay-delivery.v1\",\"files\":rows,\"archive\":{\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest()},\"all_original_derived_outputs_retained\":True,\"no_scientific_reexecution_in_packaging\":True}\nwith (d/\"MANIFEST.json\").open(\"x\") as f:json.dump(r,f,sort_keys=True,indent=2);f.write(\"\\n\")\nprint(json.dumps({\"members\":len(rows),\"archive\":r[\"archive\"]}))\n"
+    ],
+    "created_unix_ms": 1796839421666,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "ai395",
+    "id": "1a25bf9b6e2-e37d-24147",
+    "idempotency_key": "ndu-f5db-emission-replay-complete-delivery-archive-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a25bf9b6e2-e37d-24147",
+    "request_digest": "7305f2690f715371bf39138bebf939a4b10d1b652dfe43fc4b037a8a4ffabda4",
+    "request_fingerprint": 8288297222289838961,
+    "ssh_target": "ai395-lan",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a25bf9b6e2-e37d-24147"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a25bf9b6e2-e37d-24147"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

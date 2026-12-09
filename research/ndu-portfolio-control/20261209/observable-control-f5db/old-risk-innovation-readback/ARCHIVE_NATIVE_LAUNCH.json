@@ -1,0 +1,33 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-c",
+      "from pathlib import Path\nimport hashlib,json,tarfile,time\np=Path(\"/home/qq/HeptaRuntimeTasks/ndu-f5db-old-risk-and-innovation-readback-v1\")\nd=p/\"readback-delivery-v1\";d.mkdir()\nnames=[\"read_original_risk.py\",\"PLAN.json\"]+[\"output/\"+x for x in [\"RESULT.json\",\"CASES.jsonl.gz\",\"OWNED_INNOVATIONS.jsonl.gz\",\"INPUT_FILES.json.gz\"]]\nrows={}\nfor name in names:\n f=p/name\n b=f.read_bytes()\n rows[name]={\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest()}\nwith (d/\"COMPLETE_READBACK.tar.xz\").open(\"xb\") as out:\n with tarfile.open(fileobj=out,mode=\"w:xz\") as t:\n  for name in names:t.add(p/name,arcname=name,recursive=False)\na=d/\"COMPLETE_READBACK.tar.xz\"\nb=a.read_bytes()\nresult={\"schema\":\"hepta.complete-original-readonly-derived-output-delivery.v1\",\"files\":rows,\"archive\":{\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest()},\"original_output_population_exactly\":sorted(x.name for x in (p/\"output\").iterdir()),\"no_scientific_reexecution\":True}\nwith (d/\"MANIFEST.json\").open(\"x\") as out:json.dump(result,out,sort_keys=True,indent=2);out.write(\"\\n\")\nprint(json.dumps(result,sort_keys=True))\n"
+    ],
+    "created_unix_ms": 1796838631187,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "ai395",
+    "id": "1a25beda713-e37d-24091",
+    "idempotency_key": "ndu-f5db-old-risk-readback-complete-archive-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a25beda713-e37d-24091",
+    "request_digest": "3823dbbe9fd29ec28292bcf757be988e6d4ad3baeb4b701db2efd1b0fe137c1a",
+    "request_fingerprint": 4045318502080487106,
+    "ssh_target": "ai395-lan",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a25beda713-e37d-24091"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a25beda713-e37d-24091"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

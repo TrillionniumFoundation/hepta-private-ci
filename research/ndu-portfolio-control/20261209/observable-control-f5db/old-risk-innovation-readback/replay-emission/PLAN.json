@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.original-emission-replay.readonly-plan.v1",
+  "source_sha256": "876dafaaef6e3fb0d76dec9ffe539b260893f598a83999f69f783a2f5ce9d39b",
+  "role": "Deterministic replay of already-observed 960 emissions; no new independent samples",
+  "fixed_endpoints": [
+    "ancestor",
+    "cv_fixed_risk-seed202612091801"
+  ],
+  "original_cases_per_endpoint": 120,
+  "designated_roots_per_case": 4,
+  "designated_address": [
+    0,
+    0,
+    0
+  ],
+  "restore": "Complete saved RNG-before before all three original normal calls and both original multinomial calls",
+  "compare": [
+    "3 media raw_latents",
+    "4 sampled modality tensors",
+    "2 saved text probability tables",
+    "complete final RNG state"
+  ],
+  "neural_model_or_checkpoint_loads": 0,
+  "autograd_calls": 0,
+  "optimizer_updates": 0,
+  "additional_scientific_alpha": 0,
+  "change_original_sources_or_artifacts": false,
+  "after_this_layer_no_posthoc_random_trials_or_p_values": true
+}

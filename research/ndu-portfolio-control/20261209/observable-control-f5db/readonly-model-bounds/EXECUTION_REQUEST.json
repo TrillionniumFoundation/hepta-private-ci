@@ -1,0 +1,24 @@
+{
+  "host": "ai395",
+  "executable": "/home/qq/.venvs/rocm10/bin/python",
+  "args": [
+    "/home/qq/HeptaRuntimeTasks/ndu-f5db-fixed-two-model-bounds-v1/read_bounds.py",
+    "--frozen",
+    "/home/qq/HeptaRuntimeTasks/ndu-rr-constrained-training-b388-ai395-v2/freeze/FROZEN.json",
+    "--output",
+    "/home/qq/HeptaRuntimeTasks/ndu-f5db-fixed-two-model-bounds-v1/output"
+  ],
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "CUDA_VISIBLE_DEVICES": "",
+    "HIP_VISIBLE_DEVICES": ""
+  },
+  "idempotency_key": "ndu-f5db-fixed-two-model-bounds-readonly-v1",
+  "timeout_seconds": 600,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 2147483648,
+  "nice": 15
+}

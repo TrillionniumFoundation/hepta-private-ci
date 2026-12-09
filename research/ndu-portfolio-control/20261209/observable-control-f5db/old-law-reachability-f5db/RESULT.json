@@ -1,0 +1,641 @@
+{
+  "actual_fixed_model_rejection_found": false,
+  "aggregate_readback_sha256": "f7259a3472d036518a7815ff5085b825cad9346121c7ae00445c6e558ffb5b67",
+  "bridge_uniform_elements_per_path": 96,
+  "derivation_script_sha256": "d960b541e30de605df3a36f9db2784da1a6478910e19fa74401648051869c574",
+  "dyadic_endpoint_checks": 6,
+  "exact_row_readback_sha256": "d2beb6d2ddb1962852c03d98478bce9321a4dc82fbdc6715e4ca39f10ab2e648",
+  "fixed_normal_calls_use_multiple_of_16_contiguous_double": true,
+  "log2_lower": {
+    "decimal_display_only": 0.6931471805599453,
+    "exact": "52112452242329513449286024495168/75182376418571730210283091385675"
+  },
+  "log2_upper": {
+    "decimal_display_only": 0.6931471805599453,
+    "exact": "8546442167742040205701459862544577/12329909732645763754486426987250700"
+  },
+  "machine_normal_bound_proved": false,
+  "models": {
+    "ancestor": {
+      "LayerNorm_real_affine_maxabs": {
+        "decimal_display_only": 6.556524662373335,
+        "exact": "2750005761749113/419430400000000"
+      },
+      "binary64_error_included": false,
+      "generator_sha256": "31e428b489329041e621380137c41a86c95473e3f9c62fb228da22d0c899c08a",
+      "media_decoders": {
+        "emissions.audio.2": {
+          "float_guard_sufficient_condition": "finite |tanh hidden|<=1 and absolute final-dot error<=1",
+          "guard_under_that_condition": true,
+          "margin_to_32": {
+            "decimal_display_only": 27.211543004552368,
+            "exact": "467490749113/17179869184"
+          },
+          "real_mean_bound": {
+            "decimal_display_only": 4.788456995447632,
+            "exact": "82265064775/17179869184"
+          },
+          "real_noisy_latent_bound": {
+            "decimal_display_only": 5.088465597662632,
+            "exact": "183331294156168139915730911/36028797018963968000000000"
+          }
+        },
+        "emissions.image.2": {
+          "float_guard_sufficient_condition": "finite |tanh hidden|<=1 and absolute final-dot error<=1",
+          "guard_under_that_condition": true,
+          "margin_to_32": {
+            "decimal_display_only": 26.296680045546964,
+            "exact": "112943380789/4294967296"
+          },
+          "real_mean_bound": {
+            "decimal_display_only": 5.703319954453036,
+            "exact": "24495572683/4294967296"
+          },
+          "real_noisy_latent_bound": {
+            "decimal_display_only": 6.003328556668036,
+            "exact": "216292706006342603915730911/36028797018963968000000000"
+          }
+        },
+        "emissions.video.2": {
+          "float_guard_sufficient_condition": "finite |tanh hidden|<=1 and absolute final-dot error<=1",
+          "guard_under_that_condition": true,
+          "margin_to_32": {
+            "decimal_display_only": 24.078024901333265,
+            "exact": "206828659007/8589934592"
+          },
+          "real_mean_bound": {
+            "decimal_display_only": 7.921975098666735,
+            "exact": "68049247937/8589934592"
+          },
+          "real_noisy_latent_bound": {
+            "decimal_display_only": 8.221983700881735,
+            "exact": "296228181852298187915730911/36028797018963968000000000"
+          }
+        }
+      },
+      "model": "ancestor",
+      "other_real_affine_maxabs": {
+        "adapters.audio.0": {
+          "decimal_display_only": 22.596967965364456,
+          "exact": "758228425/33554432"
+        },
+        "adapters.image.0": {
+          "decimal_display_only": 32.533451698720455,
+          "exact": "4366565971/134217728"
+        },
+        "adapters.text.0": {
+          "decimal_display_only": 38.174550130963326,
+          "exact": "2561850693/67108864"
+        },
+        "adapters.video.0": {
+          "decimal_display_only": 32.26196467876434,
+          "exact": "270632975/8388608"
+        },
+        "audio_encoder.0": {
+          "decimal_display_only": 230.0168107636273,
+          "exact": "61744667485/268435456"
+        },
+        "core.layers.0.channel_gates": {
+          "decimal_display_only": 115.3665341034612,
+          "exact": "25369369140594409798969/219902325555200000000"
+        },
+        "core.layers.0.content_input": {
+          "decimal_display_only": 64.8601644613326,
+          "exact": "28525802001879551120947/439804651110400000000"
+        },
+        "core.layers.0.content_state": {
+          "decimal_display_only": 14.41571044921875,
+          "exact": "236187/16384"
+        },
+        "core.layers.0.drift_input": {
+          "decimal_display_only": 56.006607811315256,
+          "exact": "1231598330416625504389/21990232555520000000"
+        },
+        "core.layers.0.output": {
+          "decimal_display_only": 12.567424774169922,
+          "exact": "3294475/262144"
+        },
+        "emissions.audio.0": {
+          "decimal_display_only": 31.637013971805573,
+          "exact": "530781017/16777216"
+        },
+        "emissions.image.0": {
+          "decimal_display_only": 39.89979621767998,
+          "exact": "1338814999/33554432"
+        },
+        "emissions.text": {
+          "decimal_display_only": 43.69741843640804,
+          "exact": "2932484111/67108864"
+        },
+        "emissions.video.0": {
+          "decimal_display_only": 46.640895411372185,
+          "exact": "3130017507/67108864"
+        },
+        "encoder_fusion.0": {
+          "decimal_display_only": 188.69694665352836,
+          "exact": "103737243485691/549755813888"
+        },
+        "image_encoder.0": {
+          "decimal_display_only": 311.45726428180933,
+          "exact": "41803086381/134217728"
+        },
+        "initial_slots": {
+          "decimal_display_only": 16.784823566675186,
+          "exact": "563205221/33554432"
+        },
+        "video_encoder.0": {
+          "decimal_display_only": 47.53142686188221,
+          "exact": "3189780061/67108864"
+        }
+      },
+      "parameter_ranges": {
+        "adaptation_jump_upper": {
+          "decimal_display_only": 0.25,
+          "exact": "1/4"
+        },
+        "boundary_lower": {
+          "decimal_display_only": 0.8620775007990124,
+          "exact": "4782357889467848901734555530016410331369339985626927/5547480226586755232257650093013760202657825502003200"
+        },
+        "boundary_upper": {
+          "decimal_display_only": 1.33362148342402,
+          "exact": "303327791170887935116074415346569912276999991829571207/227446689290056964522563653813564168308970845582131200"
+        },
+        "diffusion_lower": {
+          "decimal_display_only": 0.6317437068906547,
+          "exact": "3504585722246526188579371340629490479073061714036527/5547480226586755232257650093013760202657825502003200"
+        },
+        "diffusion_upper": {
+          "decimal_display_only": 0.874249916651559,
+          "exact": "198845249154505356253869295116047308311169254977808007/227446689290056964522563653813564168308970845582131200"
+        },
+        "recovery_upper": {
+          "decimal_display_only": 0.7327049653557064,
+          "exact": "75784245653513294259897976692327928200641/103430779422550114996994877316667120025600"
+        },
+        "regeneration_upper": {
+          "decimal_display_only": 0.9023764561441662,
+          "exact": "186667000383099442471214272364575254594457/206861558845100229993989754633334240051200"
+        }
+      },
+      "real_arithmetic_only": true,
+      "real_transition_signal_maxabs": [
+        {
+          "decimal_display_only": 36.645159259438515,
+          "exact": "2459215009/67108864"
+        },
+        {
+          "decimal_display_only": 44.91848446428776,
+          "exact": "3014428465/67108864"
+        },
+        {
+          "decimal_display_only": 53.191809669137,
+          "exact": "3569641921/67108864"
+        }
+      ],
+      "strict_CDF_transport_guards_proved": false,
+      "text_each_probability_real_lower": {
+        "decimal_display_only": 9.183549615799121e-41,
+        "exact": "1/10889035741470030830827987437816582766592"
+      },
+      "text_logit_real_maxabs": {
+        "decimal_display_only": 43.69741843640804,
+        "exact": "2932484111/67108864"
+      },
+      "text_probability_power_of_two": 133,
+      "three_step_state_enclosures": [
+        {
+          "adaptation_upper": {
+            "decimal_display_only": 0.25,
+            "exact": "1/4"
+          },
+          "completed_shared_steps": 1,
+          "drift_lower_before_step": {
+            "decimal_display_only": -0.7211494743824005,
+            "exact": "-24197761/33554432"
+          },
+          "drift_upper_before_step": {
+            "decimal_display_only": 1.5361611247062683,
+            "exact": "25772507/16777216"
+          },
+          "strict_coordinate_voltage_below_own_boundary": "conditional on the exact bridge branch",
+          "unreset_endpoint_lower": {
+            "decimal_display_only": -5.659481347324089,
+            "exact": "-10216113456727739143984279146299387296580567008906443616592251574707051/1805132454682991781925108363599715621499768615731200000000000000000000"
+          },
+          "unreset_endpoint_upper": {
+            "decimal_display_only": 6.066987172486023,
+            "exact": "10951715447199918960010173512083576607685675445488843616592251574707051/1805132454682991781925108363599715621499768615731200000000000000000000"
+          },
+          "voltage_lower": {
+            "decimal_display_only": -5.659481347324089,
+            "exact": "-10216113456727739143984279146299387296580567008906443616592251574707051/1805132454682991781925108363599715621499768615731200000000000000000000"
+          },
+          "voltage_upper_relaxed": {
+            "decimal_display_only": 1.33362148342402,
+            "exact": "303327791170887935116074415346569912276999991829571207/227446689290056964522563653813564168308970845582131200"
+          }
+        },
+        {
+          "adaptation_upper": {
+            "decimal_display_only": 0.5,
+            "exact": "1/2"
+          },
+          "completed_shared_steps": 2,
+          "drift_lower_before_step": {
+            "decimal_display_only": -1.948300557192223,
+            "exact": "-45833747910925847368081385585142411070127893974301507919774468197671690644564844485445974783687/23524988350349173510143455301348938909868573907772210996016432761923999685030264213046558720000"
+          },
+          "drift_upper_before_step": {
+            "decimal_display_only": 6.585267665372798,
+            "exact": "1229510675490683933106844166012508606664207141217776857490490285263365901677686496433509474277131774021125419691/186706256748802964366217899217055070713242650061684214254098672713682537182779874706718720000000000000000000000"
+          },
+          "strict_coordinate_voltage_below_own_boundary": "conditional on the exact bridge branch",
+          "unreset_endpoint_lower": {
+            "decimal_display_only": -11.443962694648178,
+            "exact": "-10328934235145426130354598419024369522924302547389643616592251574707051/902566227341495890962554181799857810749884307865600000000000000000000"
+          },
+          "unreset_endpoint_upper": {
+            "decimal_display_only": 7.851796883982127,
+            "exact": "297644201039953360978859619030754890032399269561597386448437283068848071/37907781548342827420427275635594028051495140930355200000000000000000000"
+          },
+          "voltage_lower": {
+            "decimal_display_only": -11.443962694648178,
+            "exact": "-10328934235145426130354598419024369522924302547389643616592251574707051/902566227341495890962554181799857810749884307865600000000000000000000"
+          },
+          "voltage_upper_relaxed": {
+            "decimal_display_only": 1.33362148342402,
+            "exact": "303327791170887935116074415346569912276999991829571207/227446689290056964522563653813564168308970845582131200"
+          }
+        },
+        {
+          "adaptation_upper": {
+            "decimal_display_only": 0.75,
+            "exact": "3/4"
+          },
+          "completed_shared_steps": 3,
+          "drift_lower_before_step": {
+            "decimal_display_only": -2.1983005571922227,
+            "exact": "-51714994998513140745617249410479645797595037451244560668778576388152690565822410538707614463687/23524988350349173510143455301348938909868573907772210996016432761923999685030264213046558720000"
+          },
+          "drift_upper_before_step": {
+            "decimal_display_only": 10.823585870564624,
+            "exact": "1010415601246177468637937328458203836725287110038031272346109311621070248805920002074815995877131774021125419691/93353128374401482183108949608527535356621325030842107127049336356841268591389937353359360000000000000000000000"
+          },
+          "strict_coordinate_voltage_below_own_boundary": "conditional on the exact bridge branch",
+          "unreset_endpoint_lower": {
+            "decimal_display_only": -17.353444041972267,
+            "exact": "-10441755013563113116724917691749351749268038085872843616592251574707051/601710818227663927308369454533238540499922871910400000000000000000000"
+          },
+          "unreset_endpoint_upper": {
+            "decimal_display_only": 7.851796883982127,
+            "exact": "297644201039953360978859619030754890032399269561597386448437283068848071/37907781548342827420427275635594028051495140930355200000000000000000000"
+          },
+          "voltage_lower": {
+            "decimal_display_only": -17.353444041972267,
+            "exact": "-10441755013563113116724917691749351749268038085872843616592251574707051/601710818227663927308369454533238540499922871910400000000000000000000"
+          },
+          "voltage_upper_relaxed": {
+            "decimal_display_only": 1.33362148342402,
+            "exact": "303327791170887935116074415346569912276999991829571207/227446689290056964522563653813564168308970845582131200"
+          }
+        }
+      ]
+    },
+    "candidate1801": {
+      "LayerNorm_real_affine_maxabs": {
+        "decimal_display_only": 6.548430711551427,
+        "exact": "3686438764050564921724689/562949953421312000000000"
+      },
+      "binary64_error_included": false,
+      "generator_sha256": "73c74fb0e933a47f478ecb10eac9c6c89cd7aea91f5fd41cf282026eb8aacfba",
+      "media_decoders": {
+        "emissions.audio.2": {
+          "float_guard_sufficient_condition": "finite |tanh hidden|<=1 and absolute final-dot error<=1",
+          "guard_under_that_condition": true,
+          "margin_to_32": {
+            "decimal_display_only": 27.195064241820496,
+            "exact": "501660390136952756913/18446744073709551616"
+          },
+          "real_mean_bound": {
+            "decimal_display_only": 4.804935758179505,
+            "exact": "88635420221752894799/18446744073709551616"
+          },
+          "real_noisy_latent_bound": {
+            "decimal_display_only": 5.104944360394505,
+            "exact": "91962502076879231285013893/18014398509481984000000000"
+          }
+        },
+        "emissions.image.2": {
+          "float_guard_sufficient_condition": "finite |tanh hidden|<=1 and absolute final-dot error<=1",
+          "guard_under_that_condition": true,
+          "margin_to_32": {
+            "decimal_display_only": 26.318856691990547,
+            "exact": "60687151713723449547/2305843009213693952"
+          },
+          "real_mean_bound": {
+            "decimal_display_only": 5.681143308009453,
+            "exact": "13099824581114756917/2305843009213693952"
+          },
+          "real_noisy_latent_bound": {
+            "decimal_display_only": 5.981151910224453,
+            "exact": "215493708113065416743855911/36028797018963968000000000"
+          }
+        },
+        "emissions.video.2": {
+          "float_guard_sufficient_condition": "finite |tanh hidden|<=1 and absolute final-dot error<=1",
+          "guard_under_that_condition": true,
+          "margin_to_32": {
+            "decimal_display_only": 24.094126920106994,
+            "exact": "13889318530459045737/576460752303423488"
+          },
+          "real_mean_bound": {
+            "decimal_display_only": 7.905873079893006,
+            "exact": "4557425543250505879/576460752303423488"
+          },
+          "real_noisy_latent_bound": {
+            "decimal_display_only": 8.205881682108005,
+            "exact": "295648045486303957353230911/36028797018963968000000000"
+          }
+        }
+      },
+      "model": "candidate1801",
+      "other_real_affine_maxabs": {
+        "adapters.audio.0": {
+          "decimal_display_only": 22.718946240033528,
+          "exact": "409268151283461323/18014398509481984"
+        },
+        "adapters.image.0": {
+          "decimal_display_only": 32.750335884557764,
+          "exact": "1179955203887623551/36028797018963968"
+        },
+        "adapters.text.0": {
+          "decimal_display_only": 37.936269410814,
+          "exact": "2733596300517898717/72057594037927936"
+        },
+        "adapters.video.0": {
+          "decimal_display_only": 32.10613631778425,
+          "exact": "289186367114158947/9007199254740992"
+        },
+        "audio_encoder.0": {
+          "decimal_display_only": 224.5437117768954,
+          "exact": "64720318507956112405/288230376151711744"
+        },
+        "core.layers.0.channel_gates": {
+          "decimal_display_only": 115.01661461472655,
+          "exact": "18225110069072131173895165759875119793907/158456325028528675187087900672000000000"
+        },
+        "core.layers.0.content_input": {
+          "decimal_display_only": 64.65867863142815,
+          "exact": "10245576597136759540070375785622528219773/158456325028528675187087900672000000000"
+        },
+        "core.layers.0.content_state": {
+          "decimal_display_only": 14.40342885629575,
+          "exact": "4054204801879437/281474976710656"
+        },
+        "core.layers.0.drift_input": {
+          "decimal_display_only": 55.93727112776599,
+          "exact": "8863614415030220152471066291050031508229/158456325028528675187087900672000000000"
+        },
+        "core.layers.0.output": {
+          "decimal_display_only": 12.58915071371182,
+          "exact": "3543530903948973/281474976710656"
+        },
+        "emissions.audio.0": {
+          "decimal_display_only": 31.440137592502538,
+          "exact": "1132750335568572475/36028797018963968"
+        },
+        "emissions.image.0": {
+          "decimal_display_only": 40.09288973408697,
+          "exact": "180562323266640463/4503599627370496"
+        },
+        "emissions.text": {
+          "decimal_display_only": 43.280794059292255,
+          "exact": "1559354943981822125/36028797018963968"
+        },
+        "emissions.video.0": {
+          "decimal_display_only": 46.6442542341878,
+          "exact": "210067045988062841/4503599627370496"
+        },
+        "encoder_fusion.0": {
+          "decimal_display_only": 188.67394649437293,
+          "exact": "13921680017433867244191/73786976294838206464"
+        },
+        "image_encoder.0": {
+          "decimal_display_only": 309.95376474196735,
+          "exact": "89338090201216410111/288230376151711744"
+        },
+        "initial_slots": {
+          "decimal_display_only": 16.77396186074856,
+          "exact": "604345667084753015/36028797018963968"
+        },
+        "video_encoder.0": {
+          "decimal_display_only": 47.978677776785766,
+          "exact": "3457228085716183705/72057594037927936"
+        }
+      },
+      "parameter_ranges": {
+        "adaptation_jump_upper": {
+          "decimal_display_only": 0.25,
+          "exact": "1/4"
+        },
+        "boundary_lower": {
+          "decimal_display_only": 0.8615872887906152,
+          "exact": "4779638448044429958703762194668654884790058349582127/5547480226586755232257650093013760202657825502003200"
+        },
+        "boundary_upper": {
+          "decimal_display_only": 1.3348667501986635,
+          "exact": "303611022976063490182186512627879837096563552104310407/227446689290056964522563653813564168308970845582131200"
+        },
+        "diffusion_lower": {
+          "decimal_display_only": 0.6310798006345412,
+          "exact": "3500902715418428819839874996518147094884016637953327/5547480226586755232257650093013760202657825502003200"
+        },
+        "diffusion_upper": {
+          "decimal_display_only": 0.8762746465928437,
+          "exact": "199305767276357004556601862079129945106719519264425607/227446689290056964522563653813564168308970845582131200"
+        },
+        "recovery_upper": {
+          "decimal_display_only": 0.7332818418235657,
+          "exact": "325747123514228986869516094265438200218037229412011/444231815019642508833132136354617516228458682777600"
+        },
+        "regeneration_upper": {
+          "decimal_display_only": 0.9020550527868102,
+          "exact": "1565318567762203657285014492013672113863004299081/1735280527420478550129422407635224672767416729600"
+        }
+      },
+      "real_arithmetic_only": true,
+      "real_transition_signal_maxabs": [
+        {
+          "decimal_display_only": 36.69058497595523,
+          "exact": "1321917638605740075/36028797018963968"
+        },
+        {
+          "decimal_display_only": 44.97552274616447,
+          "exact": "1620413979843356763/36028797018963968"
+        },
+        {
+          "decimal_display_only": 53.26046051637372,
+          "exact": "1918910321080973451/36028797018963968"
+        }
+      ],
+      "strict_CDF_transport_guards_proved": false,
+      "text_each_probability_real_lower": {
+        "decimal_display_only": 3.6734198463196485e-40,
+        "exact": "1/2722258935367507707706996859454145691648"
+      },
+      "text_logit_real_maxabs": {
+        "decimal_display_only": 43.280794059292255,
+        "exact": "1559354943981822125/36028797018963968"
+      },
+      "text_probability_power_of_two": 131,
+      "three_step_state_enclosures": [
+        {
+          "adaptation_upper": {
+            "decimal_display_only": 0.25,
+            "exact": "1/4"
+          },
+          "completed_shared_steps": 1,
+          "drift_lower_before_step": {
+            "decimal_display_only": -0.7225855803501087,
+            "exact": "-13016944601632171/18014398509481984"
+          },
+          "drift_upper_before_step": {
+            "decimal_display_only": 1.535771457499546,
+            "exact": "6916499763721199/4503599627370496"
+          },
+          "strict_coordinate_voltage_below_own_boundary": "conditional on the exact bridge branch",
+          "unreset_endpoint_lower": {
+            "decimal_display_only": -5.672471468815195,
+            "exact": "-10239562346621609693959569841901806127444042428371769612228798798463851/1805132454682991781925108363599715621499768615731200000000000000000000"
+          },
+          "unreset_endpoint_upper": {
+            "decimal_display_only": 6.0790644073899145,
+            "exact": "10973516455887762566372847416216965999159684569171769612228798798463851/1805132454682991781925108363599715621499768615731200000000000000000000"
+          },
+          "voltage_lower": {
+            "decimal_display_only": -5.672471468815195,
+            "exact": "-10239562346621609693959569841901806127444042428371769612228798798463851/1805132454682991781925108363599715621499768615731200000000000000000000"
+          },
+          "voltage_upper_relaxed": {
+            "decimal_display_only": 1.3348667501986635,
+            "exact": "303611022976063490182186512627879837096563552104310407/227446689290056964522563653813564168308970845582131200"
+          }
+        },
+        {
+          "adaptation_upper": {
+            "decimal_display_only": 0.5,
+            "exact": "1/2"
+          },
+          "completed_shared_steps": 2,
+          "drift_lower_before_step": {
+            "decimal_display_only": -1.951419129524822,
+            "exact": "-197169545933851958820402005582095031479805703825720911917203245724627412011299261798606795693357512658477/101039055603530690406695664787731517302187416592040566445502164991046532684719285565274146227743621120000"
+          },
+          "drift_upper_before_step": {
+            "decimal_display_only": 6.5973468366307895,
+            "exact": "5290394395731076715657133813439885514431013240556035146678734343007727341389520852728308054396998591427787150462768714361/801897266694688019100759244347075534144344576127306082900810833262274068926343536232334493870981120000000000000000000000"
+          },
+          "strict_coordinate_voltage_below_own_boundary": "conditional on the exact bridge branch",
+          "unreset_endpoint_lower": {
+            "decimal_display_only": -11.46994293763039,
+            "exact": "-10352383125039296680329889114626788353787777966854969612228798798463851/902566227341495890962554181799857810749884307865600000000000000000000"
+          },
+          "unreset_endpoint_upper": {
+            "decimal_display_only": 7.864958683981983,
+            "exact": "298143135679130892071499332803304261440801609594087632356804774767740871/37907781548342827420427275635594028051495140930355200000000000000000000"
+          },
+          "voltage_lower": {
+            "decimal_display_only": -11.46994293763039,
+            "exact": "-10352383125039296680329889114626788353787777966854969612228798798463851/902566227341495890962554181799857810749884307865600000000000000000000"
+          },
+          "voltage_upper_relaxed": {
+            "decimal_display_only": 1.3348667501986635,
+            "exact": "303611022976063490182186512627879837096563552104310407/227446689290056964522563653813564168308970845582131200"
+          }
+        },
+        {
+          "adaptation_upper": {
+            "decimal_display_only": 0.75,
+            "exact": "3/4"
+          },
+          "completed_shared_steps": 3,
+          "drift_lower_before_step": {
+            "decimal_display_only": -2.201419129524822,
+            "exact": "-222429309834734631422075921779027910805352557973731053528578786972389045182479083189925332250293417938477/101039055603530690406695664787731517302187416592040566445502164991046532684719285565274146227743621120000"
+          },
+          "drift_upper_before_step": {
+            "decimal_display_only": 10.848527393203169,
+            "exact": "4349702232136035050000153714245669459410426794748613077040028201610064196078200108800430769185828185027787150462768714361/400948633347344009550379622173537767072172288063653041450405416631137034463171768116167246935490560000000000000000000000"
+          },
+          "strict_coordinate_voltage_below_own_boundary": "conditional on the exact bridge branch",
+          "unreset_endpoint_lower": {
+            "decimal_display_only": -17.392414406445585,
+            "exact": "-10465203903456983666700208387351770580131513505338169612228798798463851/601710818227663927308369454533238540499922871910400000000000000000000"
+          },
+          "unreset_endpoint_upper": {
+            "decimal_display_only": 7.864958683981983,
+            "exact": "298143135679130892071499332803304261440801609594087632356804774767740871/37907781548342827420427275635594028051495140930355200000000000000000000"
+          },
+          "voltage_lower": {
+            "decimal_display_only": -17.392414406445585,
+            "exact": "-10465203903456983666700208387351770580131513505338169612228798798463851/601710818227663927308369454533238540499922871910400000000000000000000"
+          },
+          "voltage_upper_relaxed": {
+            "decimal_display_only": 1.3348667501986635,
+            "exact": "303611022976063490182186512627879837096563552104310407/227446689290056964522563653813564168308970845582131200"
+          }
+        }
+      ]
+    }
+  },
+  "new_NN_calls": 0,
+  "new_alpha": 0,
+  "normal_core_elements_per_three_step_path": 96,
+  "normal_media_elements_per_delivery": 4864,
+  "old_law_totality_proved": false,
+  "original_backend_and_new_header_readbacks_matching": 3,
+  "proof_sha256": "a130cf5ad24b8ecde6f44cf432b6c1274e33c367608052dd223c9f6bc458c450",
+  "real_Gaussian_absolute_upper": {
+    "decimal_display_only": 8.571674349,
+    "exact": "8571674349/1000000000"
+  },
+  "relaxed_box_is_insufficient_for_direct_survivor_guard": {
+    "actual_fixed_model_failure_claimed": false,
+    "actual_parameter_coordinate_or_reachable_PRNG_word_sequence": false,
+    "b": "1",
+    "below_original_1e_minus12_margin": true,
+    "bridge_uniform": "1/2",
+    "conditional_CDF_tail_upper": "11844773043065711480323635013294239465766037117894719018089691452225120183459296312949206610325977157215024800850914559983608856537741198665193842125253152001987113769690322155382272992184436377145866387891513586051123404341249/6668014432879854274079851790721257797144758322315908160396257811764037237817632071521432200871554290742929910593433240445888801654119365080363356052330830046095157579514014558463078285911814024728965016135886601981690748037476461291163877376",
+    "dt": "1/2",
+    "gaussian_box_point": "8",
+    "mu": "1",
+    "sigma": "7/10",
+    "x": "-10"
+  },
+  "remaining_conditions": [
+    "compiled binary implements the reviewed source branches",
+    "native math/dense/LayerNorm finite-step and binary64 error contracts",
+    "all reachable v5 strict mass, direct survivor, score and near-barrier guards",
+    "softmax/multinomial operational completion including CPU exponential-zero handling",
+    "codec/IO/target measurement completion; these are not numerical absorbing outputs"
+  ],
+  "same_low32_seed_gives_same_MT_engine_word_sequence_given_fresh_cache": true,
+  "schema": "hepta.fixed-model-reachability.partial-exact-bound.f5db.v1",
+  "source_bindings_sha256": "ae5a5cd5cb345d9372db042d1ecbdfe3337c1722617b63ce245b533c0e1ef772",
+  "source_verification": {
+    "compiled_binary_to_source_equivalence_formally_proved": false,
+    "exact_torch_commit": "6596a0dea537c1c78520c73cc6678214781a9d06",
+    "installed_header_pairs_exact": [
+      "CPUGeneratorImpl.h",
+      "DistributionTemplates.h",
+      "DistributionsHelper.h",
+      "MT19937RNGEngine.h",
+      "TransformationHelper.h"
+    ],
+    "official_upstream_files_checked": 8,
+    "original_hepta_files_checked": 8,
+    "stable_api_wrapper_bytes": 254
+  },
+  "uniform_gap_from_one": "1/9007199254740992"
+}

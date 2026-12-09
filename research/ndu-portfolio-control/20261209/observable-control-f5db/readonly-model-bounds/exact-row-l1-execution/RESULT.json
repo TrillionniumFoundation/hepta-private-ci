@@ -1,0 +1,134 @@
+{
+  "alpha_reserved": false,
+  "autograd_calls": 0,
+  "frozen_endpoints_sha256": "d8d4989fa3e181e8ee0b186b87a606278f63f4e229fa6ec60d484700a37a60de",
+  "global_cpu_rng_unchanged": true,
+  "model_forward_calls": 0,
+  "model_instances_constructed": 0,
+  "models": {
+    "ancestor": {
+      "checkpoint_file_sha256": "61e71dc1f4923a6a8941592a769b857bbd2396d607c19e2f006fe3af4ea4076c",
+      "checkpoint_optimizer_tensor_payload_loaded_but_not_inspected": false,
+      "decoder_bounds": {
+        "emissions.audio.2": {
+          "bias_shape": [
+            1024
+          ],
+          "bound_strictly_below_32": true,
+          "floating_matmul_error_included": false,
+          "maximum_absolute_bias_exact": "634005/4194304",
+          "maximum_row_L1_exact": "10145855483/2147483648",
+          "maximum_row_L1_plus_own_bias_exact": "82265064775/17179869184",
+          "method": "Exact per-row Fraction sum, then exact maximum; no floating reduction",
+          "real_arithmetic_output_bound_if_input_maxabs_le_one": "82265064775/17179869184",
+          "weight_shape": [
+            1024,
+            64
+          ]
+        },
+        "emissions.image.2": {
+          "bias_shape": [
+            768
+          ],
+          "bound_strictly_below_32": true,
+          "floating_matmul_error_included": false,
+          "maximum_absolute_bias_exact": "11247147/67108864",
+          "maximum_row_L1_exact": "24190720619/4294967296",
+          "maximum_row_L1_plus_own_bias_exact": "24495572683/4294967296",
+          "method": "Exact per-row Fraction sum, then exact maximum; no floating reduction",
+          "real_arithmetic_output_bound_if_input_maxabs_le_one": "24495572683/4294967296",
+          "weight_shape": [
+            768,
+            64
+          ]
+        },
+        "emissions.video.2": {
+          "bias_shape": [
+            3072
+          ],
+          "bound_strictly_below_32": true,
+          "floating_matmul_error_included": false,
+          "maximum_absolute_bias_exact": "9998787/67108864",
+          "maximum_row_L1_exact": "67557092641/8589934592",
+          "maximum_row_L1_plus_own_bias_exact": "68049247937/8589934592",
+          "method": "Exact per-row Fraction sum, then exact maximum; no floating reduction",
+          "real_arithmetic_output_bound_if_input_maxabs_le_one": "68049247937/8589934592",
+          "weight_shape": [
+            3072,
+            96
+          ]
+        }
+      },
+      "generator_sha256": "31e428b489329041e621380137c41a86c95473e3f9c62fb228da22d0c899c08a",
+      "loaded_full_model_sha256": "7c740314e09f9e6a95115b0abff4eeb8330587e08a08afe3cae4f36d08e342a6",
+      "optimizer_object_instantiated_or_restored": false
+    },
+    "candidate1801": {
+      "checkpoint_file_sha256": "d32f3e0b325222770d96528685ec67d237d40e46005b900539b154bf7d0dfef1",
+      "checkpoint_optimizer_tensor_payload_loaded_but_not_inspected": true,
+      "decoder_bounds": {
+        "emissions.audio.2": {
+          "bias_shape": [
+            1024
+          ],
+          "bound_strictly_below_32": true,
+          "floating_matmul_error_included": false,
+          "maximum_absolute_bias_exact": "2715161359368693/18014398509481984",
+          "maximum_row_L1_exact": "87145388849422060111/18446744073709551616",
+          "maximum_row_L1_plus_own_bias_exact": "88635420221752894799/18446744073709551616",
+          "method": "Exact per-row Fraction sum, then exact maximum; no floating reduction",
+          "real_arithmetic_output_bound_if_input_maxabs_le_one": "88635420221752894799/18446744073709551616",
+          "weight_shape": [
+            1024,
+            64
+          ]
+        },
+        "emissions.image.2": {
+          "bias_shape": [
+            768
+          ],
+          "bound_strictly_below_32": true,
+          "floating_matmul_error_included": false,
+          "maximum_absolute_bias_exact": "186201259545273/1125899906842624",
+          "maximum_row_L1_exact": "101355816477423161/18014398509481984",
+          "maximum_row_L1_plus_own_bias_exact": "13099824581114756917/2305843009213693952",
+          "method": "Exact per-row Fraction sum, then exact maximum; no floating reduction",
+          "real_arithmetic_output_bound_if_input_maxabs_le_one": "13099824581114756917/2305843009213693952",
+          "weight_shape": [
+            768,
+            64
+          ]
+        },
+        "emissions.video.2": {
+          "bias_shape": [
+            3072
+          ],
+          "bound_strictly_below_32": true,
+          "floating_matmul_error_included": false,
+          "maximum_absolute_bias_exact": "1355785060590829/9007199254740992",
+          "maximum_row_L1_exact": "4524823345702871423/576460752303423488",
+          "maximum_row_L1_plus_own_bias_exact": "4557425543250505879/576460752303423488",
+          "method": "Exact per-row Fraction sum, then exact maximum; no floating reduction",
+          "real_arithmetic_output_bound_if_input_maxabs_le_one": "4557425543250505879/576460752303423488",
+          "weight_shape": [
+            3072,
+            96
+          ]
+        }
+      },
+      "generator_sha256": "73c74fb0e933a47f478ecb10eac9c6c89cd7aea91f5fd41cf282026eb8aacfba",
+      "loaded_full_model_sha256": "c4b12b98227a5d59804e392fec378bfef3102b794a189bf4b099b24855b56e32",
+      "optimizer_object_instantiated_or_restored": false
+    }
+  },
+  "old_law_totality_proved": false,
+  "optimizer_updates": 0,
+  "original_aggregate_result_sha256": "f7259a3472d036518a7815ff5085b825cad9346121c7ae00445c6e558ffb5b67",
+  "private_tensor_arrays_exported": false,
+  "reader_sha256": "a4d517853fb8ef5549a1ce9c0947300b575bbda53fa40265e9810bb4b4dd2f28",
+  "schema": "hepta.fixed-two-models.exact-decoder-row-l1.f5db.v1",
+  "scientific_random_draws": 0,
+  "status": "complete_readonly_exact_decoder_row_bounds",
+  "torch_git_version": "6596a0dea537c1c78520c73cc6678214781a9d06",
+  "torch_version": "2.13.0+rocm10.0.0"
+}

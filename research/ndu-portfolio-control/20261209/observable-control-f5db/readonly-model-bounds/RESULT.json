@@ -1,0 +1,2401 @@
+{
+  "alpha_reserved": false,
+  "autograd_calls": 0,
+  "backend": {
+    "Gaussian_support_bound_proved": false,
+    "LayerNorm_default_eps": {
+      "hex": "0x1.4f8b588e368f1p-17",
+      "rational": "5902958103587057/590295810358705651712"
+    },
+    "actual_normal_algorithm_verified_from_matching_upstream_commit": false,
+    "cpu_capability": "AVX512",
+    "installed_artifacts": [
+      {
+        "bytes": 15624,
+        "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/_C.cpython-314-x86_64-linux-gnu.so",
+        "sha256": "6922136ad51f2bb513d8c777d6cf476efb33071f36f6bd9fae785aa9ef55b726"
+      },
+      {
+        "bytes": 320564696,
+        "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/lib/libtorch_cpu.so",
+        "sha256": "629bb96792d931312a73d0e9e8c7c4804719a8a1492d6adee7f7c44a5abce2fb"
+      },
+      {
+        "bytes": 31693816,
+        "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/lib/libtorch_python.so",
+        "sha256": "4d64a588d71f9a0d4ea3452471203819482ef5ad2d352651c8bd32afc22423c8"
+      },
+      {
+        "bytes": 15924,
+        "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/nn/modules/normalization.py",
+        "sha256": "96284b63a2088c7d378716d5114eb5b6a1c072d479116170fcfd284c57e84b4f"
+      },
+      {
+        "bytes": 9172,
+        "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/include/ATen/core/DistributionsHelper.h",
+        "sha256": "51e4995b9780f828f47fb8d18346f73c10ade7e227fc06c730ff43b1e95e47ba"
+      },
+      {
+        "bytes": 15770,
+        "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/include/ATen/native/cpu/DistributionTemplates.h",
+        "sha256": "6cbb87ccd43dcbeb5fef5237e56a356fdadbdc06e96657d990b8f375c6d02415"
+      },
+      {
+        "bytes": 1781,
+        "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/include/ATen/CPUGeneratorImpl.h",
+        "sha256": "aa880ee44d258fd550cfa41576868d292a0516b19a8030496d75691273bcd118"
+      }
+    ],
+    "native_primitive_totality_proved": false,
+    "package_RECORD_sha256": "4bb8e476bc03e8d78c4bb447eac8e2b5e9c62c9796f19641f5a0ac56c59be1cf",
+    "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "torch_build_configuration": "PyTorch built with:\n  - GCC 13.3\n  - C++ Version: 202002\n  - Intel(R) MKL-DNN v3.12.0 (Git Hash 80afa71049cd69a3df32adcccb623b12cd7baa22)\n  - OpenMP 201511 (a.k.a. OpenMP 4.5)\n  - LAPACK is enabled (usually provided by MKL)\n  - NNPACK is enabled\n  - CPU capability usage: AVX512\n  - Build settings: BLAS_INFO=open, BUILD_TYPE=Release, COMMIT_SHA=6596a0dea537c1c78520c73cc6678214781a9d06, CUDA_FLAGS= -DLIBCUDACXX_ENABLE_SIMPLIFIED_COMPLEX_OPERATIONS -Xfatbin -compress-all  -Wno-deprecated-gpu-targets --expt-extended-lambda -DCUB_WRAPPED_NAMESPACE=at_cuda_detail -DDISABLE_CUSPARSE_DEPRECATED -DCUDA_HAS_FP16=1 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -DC10_NODEPRECATED, CXX_COMPILER=/opt/rh/gcc-toolset-13/root/usr/bin/c++, CXX_FLAGS=-Wno-error=maybe-uninitialized -Wno-error=uninitialized -Wno-error=restrict -I/opt/python/cp314-cp314/lib/python3.14/site-packages/_rocm_sdk_devel/lib/rocm_sysdeps/include -I/opt/python/cp314-cp314/lib/python3.14/site-packages/_rocm_sdk_devel/include/roctracer -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DHAS_ROCTRACER -DUSE_FBGEMM -DUSE_MSLK -DUSE_PYTORCH_QNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -DC10_NODEPRECATED -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -faligned-new -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-dangling-reference -Wno-error=dangling-reference -Wno-stringop-overflow, LAPACK_INFO=open, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.13.0, USE_CUDA=OFF, USE_CUDNN=OFF, USE_CUSPARSELT=OFF, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=ON, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=ON, USE_ROCM_KERNEL_ASSERT=OFF, USE_XCCL=OFF, USE_XPU=OFF, \n",
+    "torch_git_version": "6596a0dea537c1c78520c73cc6678214781a9d06",
+    "torch_package": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch",
+    "torch_version": "2.13.0+rocm10.0.0"
+  },
+  "frozen_endpoints_sha256": "d8d4989fa3e181e8ee0b186b87a606278f63f4e229fa6ec60d484700a37a60de",
+  "global_cpu_rng_unchanged": true,
+  "model_forward_calls": 0,
+  "model_instances_constructed": 0,
+  "models": {
+    "ancestor": {
+      "all_loaded_model_tensors_finite": true,
+      "checkpoint_bytes": 2429372,
+      "checkpoint_file_sha256": "61e71dc1f4923a6a8941592a769b857bbd2396d607c19e2f006fe3af4ea4076c",
+      "checkpoint_optimizer_tensor_payload_loaded_but_not_inspected": false,
+      "config": {
+        "boundary": "direct",
+        "controller_width": 32,
+        "core_profile": "hepta.output-portfolio.sampled-interval-end-core.log-complement.v5",
+        "core_random_stream": "runtime_owned",
+        "depth": 1,
+        "execution_profile": "hepta.joint-generation.sampled-control-state.v3",
+        "matched_to": "full_public",
+        "mode": "dual",
+        "numerical_precision": "cpu_float64",
+        "observation": "full_public",
+        "token_limit": 16,
+        "width": 32
+      },
+      "generator_fields": {
+        "action_embedding.weight": {
+          "dtype": "torch.float64",
+          "elements": 160,
+          "maximum": {
+            "hex": "0x1.7196f00000000p+1",
+            "rational": "1513839/524288"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.7196f00000000p+1",
+            "rational": "1513839/524288"
+          },
+          "minimum": {
+            "hex": "-0x1.15908a0000000p+1",
+            "rational": "-9095237/4194304"
+          },
+          "shape": [
+            5,
+            32
+          ]
+        },
+        "adapters.audio.0.bias": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.967ac80000000p-4",
+            "rational": "3329881/33554432"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.967ac80000000p-4",
+            "rational": "3329881/33554432"
+          },
+          "minimum": {
+            "hex": "-0x1.80ed6a0000000p-4",
+            "rational": "-12613301/134217728"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "adapters.audio.0.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 3072,
+          "maximum": {
+            "hex": "0x1.3ff7bc0000000p-3",
+            "rational": "5242351/33554432"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.3ff7bc0000000p-3",
+            "rational": "5242351/33554432"
+          },
+          "maximum_row_L1_upper_exact": "15727053/1048576",
+          "minimum": {
+            "hex": "-0x1.2c06040000000p-3",
+            "rational": "-4915585/33554432"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            32,
+            96
+          ]
+        },
+        "adapters.image.0.bias": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.6193c80000000p-4",
+            "rational": "2896505/33554432"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.d944a60000000p-4",
+            "rational": "15508051/134217728"
+          },
+          "minimum": {
+            "hex": "-0x1.d944a60000000p-4",
+            "rational": "-15508051/134217728"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "adapters.image.0.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 3072,
+          "maximum": {
+            "hex": "0x1.cd0e000000000p-3",
+            "rational": "59015/262144"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.cd0e000000000p-3",
+            "rational": "59015/262144"
+          },
+          "maximum_row_L1_upper_exact": "177045/8192",
+          "minimum": {
+            "hex": "-0x1.c893da0000000p-3",
+            "rational": "-14961133/67108864"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            32,
+            96
+          ]
+        },
+        "adapters.text.0.bias": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.5b05140000000p-4",
+            "rational": "5685573/67108864"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.d599140000000p-4",
+            "rational": "7693893/67108864"
+          },
+          "minimum": {
+            "hex": "-0x1.d599140000000p-4",
+            "rational": "-7693893/67108864"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "adapters.text.0.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 3072,
+          "maximum": {
+            "hex": "0x1.034d320000000p-2",
+            "rational": "8496793/33554432"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.0ea5f00000000p-2",
+            "rational": "1108575/4194304"
+          },
+          "maximum_row_L1_upper_exact": "3325725/131072",
+          "minimum": {
+            "hex": "-0x1.0ea5f00000000p-2",
+            "rational": "-1108575/4194304"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            32,
+            96
+          ]
+        },
+        "adapters.video.0.bias": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.7e66fc0000000p-4",
+            "rational": "6265279/67108864"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.bba8200000000p-4",
+            "rational": "908609/8388608"
+          },
+          "minimum": {
+            "hex": "-0x1.bba8200000000p-4",
+            "rational": "-908609/8388608"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "adapters.video.0.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 3072,
+          "maximum": {
+            "hex": "0x1.c94bde0000000p-3",
+            "rational": "14984687/67108864"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.c94bde0000000p-3",
+            "rational": "14984687/67108864"
+          },
+          "maximum_row_L1_upper_exact": "44954061/2097152",
+          "minimum": {
+            "hex": "-0x1.948ca00000000p-3",
+            "rational": "-828517/4194304"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            32,
+            96
+          ]
+        },
+        "audio_encoder.0.bias": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.b76d740000000p-6",
+            "rational": "7199581/268435456"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.b76d740000000p-6",
+            "rational": "7199581/268435456"
+          },
+          "minimum": {
+            "hex": "-0x1.a760f00000000p-6",
+            "rational": "-1734159/67108864"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "audio_encoder.0.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 65536,
+          "maximum": {
+            "hex": "0x1.cbfae00000000p-4",
+            "rational": "942039/8388608"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.cbfae00000000p-4",
+            "rational": "942039/8388608"
+          },
+          "maximum_row_L1_upper_exact": "942039/4096",
+          "minimum": {
+            "hex": "-0x1.bdf1380000000p-4",
+            "rational": "-3653159/33554432"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            32,
+            2048
+          ]
+        },
+        "core.layers.0.channel_gates.bias": {
+          "dtype": "torch.float64",
+          "elements": 64,
+          "maximum": {
+            "hex": "0x1.ab86d80000000p-3",
+            "rational": "3502299/16777216"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.ab86d80000000p-3",
+            "rational": "3502299/16777216"
+          },
+          "minimum": {
+            "hex": "-0x1.699f1e0000000p-3",
+            "rational": "-11849615/67108864"
+          },
+          "shape": [
+            64
+          ]
+        },
+        "core.layers.0.channel_gates.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 4096,
+          "maximum": {
+            "hex": "0x1.0a7aa80000000p-2",
+            "rational": "2182997/8388608"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.1905820000000p-2",
+            "rational": "9208513/33554432"
+          },
+          "maximum_row_L1_upper_exact": "9208513/524288",
+          "minimum": {
+            "hex": "-0x1.1905820000000p-2",
+            "rational": "-9208513/33554432"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            64,
+            64
+          ]
+        },
+        "core.layers.0.content_input.bias": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.68a9420000000p-3",
+            "rational": "11818145/67108864"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.9ea0280000000p-3",
+            "rational": "3396613/16777216"
+          },
+          "minimum": {
+            "hex": "-0x1.9ea0280000000p-3",
+            "rational": "-3396613/16777216"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.content_input.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 1024,
+          "maximum": {
+            "hex": "0x1.33cae20000000p-2",
+            "rational": "10085745/33554432"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.3b92160000000p-2",
+            "rational": "10340619/33554432"
+          },
+          "maximum_row_L1_upper_exact": "10340619/1048576",
+          "minimum": {
+            "hex": "-0x1.3b92160000000p-2",
+            "rational": "-10340619/33554432"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "core.layers.0.content_state.weight": {
+          "bias_exists": false,
+          "dtype": "torch.float64",
+          "elements": 1024,
+          "maximum": {
+            "hex": "0x1.a29ba80000000p-2",
+            "rational": "3429237/8388608"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.cd4d800000000p-2",
+            "rational": "236187/524288"
+          },
+          "maximum_row_L1_upper_exact": "236187/16384",
+          "minimum": {
+            "hex": "-0x1.cd4d800000000p-2",
+            "rational": "-236187/524288"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "core.layers.0.drift_bias": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.1283b60000000p-1",
+            "rational": "8995291/16777216"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.1283b60000000p-1",
+            "rational": "8995291/16777216"
+          },
+          "minimum": {
+            "hex": "0x1.1d8afe0000000p-2",
+            "rational": "9356671/33554432"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.drift_input.weight": {
+          "bias_exists": false,
+          "dtype": "torch.float64",
+          "elements": 1024,
+          "maximum": {
+            "hex": "0x1.09a8080000000p-2",
+            "rational": "2176257/8388608"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.1159080000000p-2",
+            "rational": "2239265/8388608"
+          },
+          "maximum_row_L1_upper_exact": "2239265/262144",
+          "minimum": {
+            "hex": "-0x1.1159080000000p-2",
+            "rational": "-2239265/8388608"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "core.layers.0.norm.bias": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.34001c0000000p-4",
+            "rational": "5046279/67108864"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.34001c0000000p-4",
+            "rational": "5046279/67108864"
+          },
+          "minimum": {
+            "hex": "-0x1.dc756c0000000p-5",
+            "rational": "-7806299/134217728"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.norm.weight": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.2a01380000000p+0",
+            "rational": "2441255/2097152"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.2a01380000000p+0",
+            "rational": "2441255/2097152"
+          },
+          "minimum": {
+            "hex": "0x1.e952920000000p-1",
+            "rational": "16034121/16777216"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.output.weight": {
+          "bias_exists": false,
+          "dtype": "torch.float64",
+          "elements": 1024,
+          "maximum": {
+            "hex": "0x1.9228580000000p-2",
+            "rational": "3294475/8388608"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.9228580000000p-2",
+            "rational": "3294475/8388608"
+          },
+          "maximum_row_L1_upper_exact": "3294475/262144",
+          "minimum": {
+            "hex": "-0x1.5caf400000000p-2",
+            "rational": "-357053/1048576"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "core.layers.0.raw_adaptation": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "-0x1.7a7e000000000p+0",
+            "rational": "-48447/32768"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.a898700000000p+0",
+            "rational": "1739143/1048576"
+          },
+          "minimum": {
+            "hex": "-0x1.a898700000000p+0",
+            "rational": "-1739143/1048576"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.raw_adaptation_decay": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "-0x1.df20d00000000p-1",
+            "rational": "-1962509/2097152"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.1657220000000p+0",
+            "rational": "9120657/8388608"
+          },
+          "minimum": {
+            "hex": "-0x1.1657220000000p+0",
+            "rational": "-9120657/8388608"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.raw_boundary": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.47df240000000p-1",
+            "rational": "5371849/8388608"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.47df240000000p-1",
+            "rational": "5371849/8388608"
+          },
+          "minimum": {
+            "hex": "0x1.59c3b60000000p-2",
+            "rational": "11330011/33554432"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.raw_content_rate": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "-0x1.4e10880000000p+0",
+            "rational": "-2736657/2097152"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.b63c2a0000000p+0",
+            "rational": "14360085/8388608"
+          },
+          "minimum": {
+            "hex": "-0x1.b63c2a0000000p+0",
+            "rational": "-14360085/8388608"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.raw_diffusion": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.72b1900000000p-3",
+            "rational": "1518361/8388608"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.72b1900000000p-3",
+            "rational": "1518361/8388608"
+          },
+          "minimum": {
+            "hex": "-0x1.f7d6220000000p-4",
+            "rational": "-16509713/134217728"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.raw_recovery": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.440eb00000000p-5",
+            "rational": "1327339/33554432"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.efa1380000000p-5",
+            "rational": "4060199/67108864"
+          },
+          "minimum": {
+            "hex": "-0x1.efa1380000000p-5",
+            "rational": "-4060199/67108864"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.raw_regeneration": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.ac80660000000p-3",
+            "rational": "14041139/67108864"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.ac80660000000p-3",
+            "rational": "14041139/67108864"
+          },
+          "minimum": {
+            "hex": "-0x1.0ced360000000p-6",
+            "rational": "-8812187/536870912"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "emissions.audio.0.bias": {
+          "dtype": "torch.float64",
+          "elements": 64,
+          "maximum": {
+            "hex": "0x1.3518c80000000p-3",
+            "rational": "2532121/16777216"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.3518c80000000p-3",
+            "rational": "2532121/16777216"
+          },
+          "minimum": {
+            "hex": "-0x1.157e020000000p-3",
+            "rational": "-9092865/67108864"
+          },
+          "shape": [
+            64
+          ]
+        },
+        "emissions.audio.0.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 4096,
+          "maximum": {
+            "hex": "0x1.0d16320000000p-2",
+            "rational": "8817433/33554432"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.1fdf700000000p-2",
+            "rational": "1179127/4194304"
+          },
+          "maximum_row_L1_upper_exact": "1179127/65536",
+          "minimum": {
+            "hex": "-0x1.1fdf700000000p-2",
+            "rational": "-1179127/4194304"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            64,
+            64
+          ]
+        },
+        "emissions.audio.2.bias": {
+          "dtype": "torch.float64",
+          "elements": 1024,
+          "maximum": {
+            "hex": "0x1.3592a00000000p-3",
+            "rational": "634005/4194304"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.3592a00000000p-3",
+            "rational": "634005/4194304"
+          },
+          "minimum": {
+            "hex": "-0x1.2dc1100000000p-3",
+            "rational": "-1235985/8388608"
+          },
+          "shape": [
+            1024
+          ]
+        },
+        "emissions.audio.2.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 65536,
+          "maximum": {
+            "hex": "0x1.01cfa40000000p-2",
+            "rational": "4223977/16777216"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.0d17940000000p-2",
+            "rational": "4408805/16777216"
+          },
+          "maximum_row_L1_upper_exact": "4408805/262144",
+          "minimum": {
+            "hex": "-0x1.0d17940000000p-2",
+            "rational": "-4408805/16777216"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            1024,
+            64
+          ]
+        },
+        "emissions.image.0.bias": {
+          "dtype": "torch.float64",
+          "elements": 64,
+          "maximum": {
+            "hex": "0x1.45eedc0000000p-3",
+            "rational": "5340087/33554432"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.45eedc0000000p-3",
+            "rational": "5340087/33554432"
+          },
+          "minimum": {
+            "hex": "-0x1.319e200000000p-3",
+            "rational": "-625905/4194304"
+          },
+          "shape": [
+            64
+          ]
+        },
+        "emissions.image.0.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 4096,
+          "maximum": {
+            "hex": "0x1.53d16c0000000p-2",
+            "rational": "5567579/16777216"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.6b57d40000000p-2",
+            "rational": "5953013/16777216"
+          },
+          "maximum_row_L1_upper_exact": "5953013/262144",
+          "minimum": {
+            "hex": "-0x1.6b57d40000000p-2",
+            "rational": "-5953013/16777216"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            64,
+            64
+          ]
+        },
+        "emissions.image.2.bias": {
+          "dtype": "torch.float64",
+          "elements": 768,
+          "maximum": {
+            "hex": "0x1.9feb6a0000000p-4",
+            "rational": "13628853/134217728"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.573c560000000p-3",
+            "rational": "11247147/67108864"
+          },
+          "minimum": {
+            "hex": "-0x1.573c560000000p-3",
+            "rational": "-11247147/67108864"
+          },
+          "shape": [
+            768
+          ]
+        },
+        "emissions.image.2.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 49152,
+          "maximum": {
+            "hex": "0x1.39bbd20000000p-2",
+            "rational": "10280425/33554432"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.3d449c0000000p-2",
+            "rational": "5198119/16777216"
+          },
+          "maximum_row_L1_upper_exact": "5198119/262144",
+          "minimum": {
+            "hex": "-0x1.3d449c0000000p-2",
+            "rational": "-5198119/16777216"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            768,
+            64
+          ]
+        },
+        "emissions.text.bias": {
+          "dtype": "torch.float64",
+          "elements": 80,
+          "maximum": {
+            "hex": "0x1.7e56c60000000p-3",
+            "rational": "12528483/67108864"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.a41bde0000000p-3",
+            "rational": "13766127/67108864"
+          },
+          "minimum": {
+            "hex": "-0x1.a41bde0000000p-3",
+            "rational": "-13766127/67108864"
+          },
+          "shape": [
+            80
+          ]
+        },
+        "emissions.text.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 5120,
+          "maximum": {
+            "hex": "0x1.5958740000000p-2",
+            "rational": "5658141/16777216"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.8da4ce0000000p-2",
+            "rational": "13029991/33554432"
+          },
+          "maximum_row_L1_upper_exact": "13029991/524288",
+          "minimum": {
+            "hex": "-0x1.8da4ce0000000p-2",
+            "rational": "-13029991/33554432"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            80,
+            64
+          ]
+        },
+        "emissions.video.0.bias": {
+          "dtype": "torch.float64",
+          "elements": 96,
+          "maximum": {
+            "hex": "0x1.3a4be20000000p-3",
+            "rational": "10298865/67108864"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.48acc60000000p-3",
+            "rational": "10770019/67108864"
+          },
+          "minimum": {
+            "hex": "-0x1.48acc60000000p-3",
+            "rational": "-10770019/67108864"
+          },
+          "shape": [
+            96
+          ]
+        },
+        "emissions.video.0.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 6144,
+          "maximum": {
+            "hex": "0x1.a8f6b80000000p-2",
+            "rational": "3481303/8388608"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.a8f6b80000000p-2",
+            "rational": "3481303/8388608"
+          },
+          "maximum_row_L1_upper_exact": "3481303/131072",
+          "minimum": {
+            "hex": "-0x1.8a24f40000000p-2",
+            "rational": "-6457661/16777216"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            96,
+            64
+          ]
+        },
+        "emissions.video.2.bias": {
+          "dtype": "torch.float64",
+          "elements": 3072,
+          "maximum": {
+            "hex": "0x1.8601660000000p-4",
+            "rational": "12779699/134217728"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.3123860000000p-3",
+            "rational": "9998787/67108864"
+          },
+          "minimum": {
+            "hex": "-0x1.3123860000000p-3",
+            "rational": "-9998787/67108864"
+          },
+          "shape": [
+            3072
+          ]
+        },
+        "emissions.video.2.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 294912,
+          "maximum": {
+            "hex": "0x1.6c70a40000000p-2",
+            "rational": "5970985/16777216"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.aeda080000000p-2",
+            "rational": "3529537/8388608"
+          },
+          "maximum_row_L1_upper_exact": "10588611/262144",
+          "minimum": {
+            "hex": "-0x1.aeda080000000p-2",
+            "rational": "-3529537/8388608"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            3072,
+            96
+          ]
+        },
+        "encoder_fusion.0.bias": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.c361a60000000p-4",
+            "rational": "14790867/134217728"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.c361a60000000p-4",
+            "rational": "14790867/134217728"
+          },
+          "minimum": {
+            "hex": "-0x1.3f485c0000000p-4",
+            "rational": "-5231127/67108864"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "encoder_fusion.0.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 4096,
+          "maximum": {
+            "hex": "0x1.637ee20000000p-2",
+            "rational": "11648881/33554432"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.637ee20000000p-2",
+            "rational": "11648881/33554432"
+          },
+          "maximum_row_L1_upper_exact": "11648881/262144",
+          "minimum": {
+            "hex": "-0x1.54a1dc0000000p-2",
+            "rational": "-5580919/16777216"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            32,
+            128
+          ]
+        },
+        "feedback_projection.bias": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.13e6200000000p-1",
+            "rational": "565041/1048576"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.13e6200000000p-1",
+            "rational": "565041/1048576"
+          },
+          "minimum": {
+            "hex": "-0x1.ce3d7a0000000p-2",
+            "rational": "-15146685/33554432"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "feedback_projection.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 96,
+          "maximum": {
+            "hex": "0x1.1e73f80000000p-1",
+            "rational": "2346623/4194304"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.2a72540000000p-1",
+            "rational": "4889749/8388608"
+          },
+          "maximum_row_L1_upper_exact": "14669247/8388608",
+          "minimum": {
+            "hex": "-0x1.2a72540000000p-1",
+            "rational": "-4889749/8388608"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            32,
+            3
+          ]
+        },
+        "image_encoder.0.bias": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.cdd1680000000p-6",
+            "rational": "3783213/134217728"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.cdd1680000000p-6",
+            "rational": "3783213/134217728"
+          },
+          "minimum": {
+            "hex": "-0x1.a46e240000000p-6",
+            "rational": "-6888329/268435456"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "image_encoder.0.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 49152,
+          "maximum": {
+            "hex": "0x1.9f3d200000000p-3",
+            "rational": "850409/4194304"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.9f3d200000000p-3",
+            "rational": "850409/4194304"
+          },
+          "maximum_row_L1_upper_exact": "2551227/8192",
+          "minimum": {
+            "hex": "-0x1.7d65500000000p-3",
+            "rational": "-1562197/8388608"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            32,
+            1536
+          ]
+        },
+        "initial_slots.bias": {
+          "dtype": "torch.float64",
+          "elements": 128,
+          "maximum": {
+            "hex": "0x1.cea1940000000p-3",
+            "rational": "7579749/33554432"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.cea1940000000p-3",
+            "rational": "7579749/33554432"
+          },
+          "minimum": {
+            "hex": "-0x1.c689560000000p-3",
+            "rational": "-14894251/67108864"
+          },
+          "shape": [
+            128
+          ]
+        },
+        "initial_slots.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 4096,
+          "maximum": {
+            "hex": "0x1.effbd40000000p-2",
+            "rational": "8126197/16777216"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.08f1600000000p-1",
+            "rational": "542603/1048576"
+          },
+          "maximum_row_L1_upper_exact": "542603/32768",
+          "minimum": {
+            "hex": "-0x1.08f1600000000p-1",
+            "rational": "-542603/1048576"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            128,
+            32
+          ]
+        },
+        "token_encoder.weight": {
+          "dtype": "torch.float64",
+          "elements": 4096,
+          "maximum": {
+            "hex": "0x1.e8ab960000000p+1",
+            "rational": "16012747/4194304"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.0f9c560000000p+2",
+            "rational": "8900139/2097152"
+          },
+          "minimum": {
+            "hex": "-0x1.0f9c560000000p+2",
+            "rational": "-8900139/2097152"
+          },
+          "shape": [
+            128,
+            32
+          ]
+        },
+        "transition_input.bias": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.012d420000000p-3",
+            "rational": "8427169/67108864"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.012d420000000p-3",
+            "rational": "8427169/67108864"
+          },
+          "minimum": {
+            "hex": "-0x1.bfd5ba0000000p-4",
+            "rational": "-14674653/134217728"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "transition_input.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 3072,
+          "maximum": {
+            "hex": "0x1.52272a0000000p-2",
+            "rational": "11080597/33554432"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.60fec60000000p-2",
+            "rational": "11566947/33554432"
+          },
+          "maximum_row_L1_upper_exact": "34700841/1048576",
+          "minimum": {
+            "hex": "-0x1.60fec60000000p-2",
+            "rational": "-11566947/33554432"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            32,
+            96
+          ]
+        },
+        "video_encoder.0.bias": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.198eaa0000000p-4",
+            "rational": "9226069/134217728"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.98c5740000000p-4",
+            "rational": "6697309/67108864"
+          },
+          "minimum": {
+            "hex": "-0x1.98c5740000000p-4",
+            "rational": "-6697309/67108864"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "video_encoder.0.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 4096,
+          "maximum": {
+            "hex": "0x1.7b73fa0000000p-2",
+            "rational": "12433917/33554432"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.7b73fa0000000p-2",
+            "rational": "12433917/33554432"
+          },
+          "maximum_row_L1_upper_exact": "12433917/262144",
+          "minimum": {
+            "hex": "-0x1.3c78dc0000000p-2",
+            "rational": "-5185079/16777216"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            32,
+            128
+          ]
+        }
+      },
+      "generator_sha256": "31e428b489329041e621380137c41a86c95473e3f9c62fb228da22d0c899c08a",
+      "identity_scope": "Converted generator fields only; unused newly initialized controller heads are NOT reconstructed",
+      "loaded_full_model_sha256": "7c740314e09f9e6a95115b0abff4eeb8330587e08a08afe3cae4f36d08e342a6",
+      "optimizer_object_instantiated_or_restored": false
+    },
+    "candidate1801": {
+      "all_loaded_model_tensors_finite": true,
+      "checkpoint_bytes": 23765419,
+      "checkpoint_file_sha256": "d32f3e0b325222770d96528685ec67d237d40e46005b900539b154bf7d0dfef1",
+      "checkpoint_optimizer_tensor_payload_loaded_but_not_inspected": true,
+      "config": {
+        "boundary": "direct",
+        "controller_width": 32,
+        "core_profile": "hepta.output-portfolio.sampled-interval-end-core.log-complement.v5",
+        "core_random_stream": "runtime_owned",
+        "depth": 1,
+        "execution_profile": "hepta.joint-generation.sampled-control-state.v3",
+        "matched_to": "full_public",
+        "mode": "dual",
+        "numerical_precision": "cpu_float64",
+        "observation": "full_public",
+        "token_limit": 16,
+        "width": 32
+      },
+      "generator_fields": {
+        "action_embedding.weight": {
+          "dtype": "torch.float64",
+          "elements": 160,
+          "maximum": {
+            "hex": "0x1.7196f00000000p+1",
+            "rational": "1513839/524288"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.7196f00000000p+1",
+            "rational": "1513839/524288"
+          },
+          "minimum": {
+            "hex": "-0x1.15b61bb0b0fe7p+1",
+            "rational": "-4885549912100839/2251799813685248"
+          },
+          "shape": [
+            5,
+            32
+          ]
+        },
+        "adapters.audio.0.bias": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.9cb3cfbe355ccp-4",
+            "rational": "1815084300555635/18014398509481984"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.9cb3cfbe355ccp-4",
+            "rational": "1815084300555635/18014398509481984"
+          },
+          "minimum": {
+            "hex": "-0x1.898032cce1804p-4",
+            "rational": "-1730634711270913/18014398509481984"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "adapters.audio.0.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 3072,
+          "maximum": {
+            "hex": "0x1.41ae4ff725853p-3",
+            "rational": "5659070374762579/36028797018963968"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.41ae4ff725853p-3",
+            "rational": "5659070374762579/36028797018963968"
+          },
+          "maximum_row_L1_upper_exact": "16977211124287737/1125899906842624",
+          "minimum": {
+            "hex": "-0x1.2eaff60f98038p-3",
+            "rational": "-665616518164487/4503599627370496"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            32,
+            96
+          ]
+        },
+        "adapters.image.0.bias": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.60816723e9d70p-4",
+            "rational": "387583874165207/4503599627370496"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.d9797cd29c2dep-4",
+            "rational": "4164726281265519/36028797018963968"
+          },
+          "minimum": {
+            "hex": "-0x1.d9797cd29c2dep-4",
+            "rational": "-4164726281265519/36028797018963968"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "adapters.image.0.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 3072,
+          "maximum": {
+            "hex": "0x1.d02377beab0f9p-3",
+            "rational": "8165211650044153/36028797018963968"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.d02377beab0f9p-3",
+            "rational": "8165211650044153/36028797018963968"
+          },
+          "maximum_row_L1_upper_exact": "24495634950132459/1125899906842624",
+          "minimum": {
+            "hex": "-0x1.cb14f5069062cp-3",
+            "rational": "-2019063389372811/9007199254740992"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            32,
+            96
+          ]
+        },
+        "adapters.text.0.bias": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.4ece4b88fdabdp-4",
+            "rational": "5889966627347133/72057594037927936"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.d7901ad26715dp-4",
+            "rational": "8295822431514973/72057594037927936"
+          },
+          "minimum": {
+            "hex": "-0x1.d7901ad26715dp-4",
+            "rational": "-8295822431514973/72057594037927936"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "adapters.text.0.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 3072,
+          "maximum": {
+            "hex": "0x1.02bf88f8f3389p-2",
+            "rational": "4551946187781001/18014398509481984"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.0cf3499183d92p-2",
+            "rational": "2365712220561097/9007199254740992"
+          },
+          "maximum_row_L1_upper_exact": "7097136661683291/281474976710656",
+          "minimum": {
+            "hex": "-0x1.0cf3499183d92p-2",
+            "rational": "-2365712220561097/9007199254740992"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            32,
+            96
+          ]
+        },
+        "adapters.video.0.bias": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.7cd47ec714aa0p-4",
+            "rational": "209363539298901/2251799813685248"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.b940490da6758p-4",
+            "rational": "970321462775019/9007199254740992"
+          },
+          "minimum": {
+            "hex": "-0x1.b940490da6758p-4",
+            "rational": "-970321462775019/9007199254740992"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "adapters.video.0.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 3072,
+          "maximum": {
+            "hex": "0x1.c716a6da7f42ep-3",
+            "rational": "4003000634046999/18014398509481984"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.c716a6da7f42ep-3",
+            "rational": "4003000634046999/18014398509481984"
+          },
+          "maximum_row_L1_upper_exact": "12009001902140997/562949953421312",
+          "minimum": {
+            "hex": "-0x1.94f03e07e2bb7p-3",
+            "rational": "-7123752487627703/36028797018963968"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            32,
+            96
+          ]
+        },
+        "audio_encoder.0.bias": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.afe5ba8f38c15p-6",
+            "rational": "7598019024489493/288230376151711744"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.afe5ba8f38c15p-6",
+            "rational": "7598019024489493/288230376151711744"
+          },
+          "minimum": {
+            "hex": "-0x1.8ddcaf30a1bc2p-6",
+            "rational": "-3499631585856993/144115188075855872"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "audio_encoder.0.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 65536,
+          "maximum": {
+            "hex": "0x1.c108e23603f4cp-4",
+            "rational": "1974875503202259/18014398509481984"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.c108e23603f4cp-4",
+            "rational": "1974875503202259/18014398509481984"
+          },
+          "maximum_row_L1_upper_exact": "1974875503202259/8796093022208",
+          "minimum": {
+            "hex": "-0x1.b2165d694c329p-4",
+            "rational": "-7636545646674729/72057594037927936"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            32,
+            2048
+          ]
+        },
+        "core.layers.0.channel_gates.bias": {
+          "dtype": "torch.float64",
+          "elements": 64,
+          "maximum": {
+            "hex": "0x1.ac1c781a1f37cp-3",
+            "rational": "1882853003001055/9007199254740992"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.ac1c781a1f37cp-3",
+            "rational": "1882853003001055/9007199254740992"
+          },
+          "minimum": {
+            "hex": "-0x1.6a1b318a41b4fp-3",
+            "rational": "-6370240072260431/36028797018963968"
+          },
+          "shape": [
+            64
+          ]
+        },
+        "core.layers.0.channel_gates.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 4096,
+          "maximum": {
+            "hex": "0x1.09823c44a4d02p-2",
+            "rational": "2335439505925761/9007199254740992"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.188360afb7dc3p-2",
+            "rational": "4934840297946563/18014398509481984"
+          },
+          "maximum_row_L1_upper_exact": "4934840297946563/281474976710656",
+          "minimum": {
+            "hex": "-0x1.188360afb7dc3p-2",
+            "rational": "-4934840297946563/18014398509481984"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            64,
+            64
+          ]
+        },
+        "core.layers.0.content_input.bias": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.69a78d48c0343p-3",
+            "rational": "6362293240333123/36028797018963968"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.9caba73fd736bp-3",
+            "rational": "7259776576484203/36028797018963968"
+          },
+          "minimum": {
+            "hex": "-0x1.9caba73fd736bp-3",
+            "rational": "-7259776576484203/36028797018963968"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.content_input.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 1024,
+          "maximum": {
+            "hex": "0x1.33a96408bd9ccp-2",
+            "rational": "1353110389978739/4503599627370496"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.3afb13a85d95ap-2",
+            "rational": "2770600141712557/9007199254740992"
+          },
+          "maximum_row_L1_upper_exact": "2770600141712557/281474976710656",
+          "minimum": {
+            "hex": "-0x1.3afb13a85d95ap-2",
+            "rational": "-2770600141712557/9007199254740992"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "core.layers.0.content_state.weight": {
+          "bias_exists": false,
+          "dtype": "torch.float64",
+          "elements": 1024,
+          "maximum": {
+            "hex": "0x1.a43c47621d5cfp-2",
+            "rational": "7392860469056975/18014398509481984"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.cce8e3a201b1ap-2",
+            "rational": "4054204801879437/9007199254740992"
+          },
+          "maximum_row_L1_upper_exact": "4054204801879437/281474976710656",
+          "minimum": {
+            "hex": "-0x1.cce8e3a201b1ap-2",
+            "rational": "-4054204801879437/9007199254740992"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "core.layers.0.drift_bias": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.1250a2f02e7dep-1",
+            "rational": "2412900136350703/4503599627370496"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.1250a2f02e7dep-1",
+            "rational": "2412900136350703/4503599627370496"
+          },
+          "minimum": {
+            "hex": "0x1.1c12868f57255p-2",
+            "rational": "4997453907849813/18014398509481984"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.drift_input.weight": {
+          "bias_exists": false,
+          "dtype": "torch.float64",
+          "elements": 1024,
+          "maximum": {
+            "hex": "0x1.07eeddc7f74dap-2",
+            "rational": "2321579849529965/9007199254740992"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.1158c8d8a096ap-2",
+            "rational": "2404384009159861/9007199254740992"
+          },
+          "maximum_row_L1_upper_exact": "2404384009159861/281474976710656",
+          "minimum": {
+            "hex": "-0x1.1158c8d8a096ap-2",
+            "rational": "-2404384009159861/9007199254740992"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "core.layers.0.norm.bias": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.375b8e4aaf765p-4",
+            "rational": "5477461528344421/72057594037927936"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.375b8e4aaf765p-4",
+            "rational": "5477461528344421/72057594037927936"
+          },
+          "minimum": {
+            "hex": "-0x1.dc1c02c5b885ap-5",
+            "rational": "-4187902723343405/72057594037927936"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.norm.weight": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.29984ce806538p+0",
+            "rational": "654418157505703/562949953421312"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.29984ce806538p+0",
+            "rational": "654418157505703/562949953421312"
+          },
+          "minimum": {
+            "hex": "0x1.e97cf652a9e27p-1",
+            "rational": "8611166312635943/9007199254740992"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.output.weight": {
+          "bias_exists": false,
+          "dtype": "torch.float64",
+          "elements": 1024,
+          "maximum": {
+            "hex": "0x1.92da5298f9d5ap-2",
+            "rational": "3543530903948973/9007199254740992"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.92da5298f9d5ap-2",
+            "rational": "3543530903948973/9007199254740992"
+          },
+          "maximum_row_L1_upper_exact": "3543530903948973/281474976710656",
+          "minimum": {
+            "hex": "-0x1.5d75c5a2ac6c3p-2",
+            "rational": "-6147766160639683/18014398509481984"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "core.layers.0.raw_adaptation": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "-0x1.7aaeeaf551e88p+0",
+            "rational": "-832733323109329/562949953421312"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.a89cb2d64c17bp+0",
+            "rational": "7469855127421307/4503599627370496"
+          },
+          "minimum": {
+            "hex": "-0x1.a89cb2d64c17bp+0",
+            "rational": "-7469855127421307/4503599627370496"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.raw_adaptation_decay": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "-0x1.df3df4d2effbfp-1",
+            "rational": "-8430914722791359/9007199254740992"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.1663346cf8298p+0",
+            "rational": "612180627681363/562949953421312"
+          },
+          "minimum": {
+            "hex": "-0x1.1663346cf8298p+0",
+            "rational": "-612180627681363/562949953421312"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.raw_boundary": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.48825c3824ceap-1",
+            "rational": "2889597654738549/4503599627370496"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.48825c3824ceap-1",
+            "rational": "2889597654738549/4503599627370496"
+          },
+          "minimum": {
+            "hex": "0x1.58c2b2dba588ep-2",
+            "rational": "3032545794796615/9007199254740992"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.raw_content_rate": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "-0x1.4ea3c1752cd84p+0",
+            "rational": "-1471760836113249/1125899906842624"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.b676e49c518c9p+0",
+            "rational": "7713547752904905/4503599627370496"
+          },
+          "minimum": {
+            "hex": "-0x1.b676e49c518c9p+0",
+            "rational": "-7713547752904905/4503599627370496"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.raw_diffusion": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.76d71aa70c63cp-3",
+            "rational": "1648564855648655/9007199254740992"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.76d71aa70c63cp-3",
+            "rational": "1648564855648655/9007199254740992"
+          },
+          "minimum": {
+            "hex": "-0x1.fd4671f50b343p-4",
+            "rational": "-8959263650132803/72057594037927936"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.raw_recovery": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.48c87c3206739p-5",
+            "rational": "5784014256367417/144115188075855872"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.f03714786fe6dp-5",
+            "rational": "8729509344247405/144115188075855872"
+          },
+          "minimum": {
+            "hex": "-0x1.f03714786fe6dp-5",
+            "rational": "-8729509344247405/144115188075855872"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "core.layers.0.raw_regeneration": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.abd7e3f8bb0c0p-3",
+            "rational": "117604676939459/562949953421312"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.abd7e3f8bb0c0p-3",
+            "rational": "117604676939459/562949953421312"
+          },
+          "minimum": {
+            "hex": "-0x1.fd74a6bea5df2p-7",
+            "rational": "-4481219458051833/288230376151711744"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "emissions.audio.0.bias": {
+          "dtype": "torch.float64",
+          "elements": 64,
+          "maximum": {
+            "hex": "0x1.2fbd0cbd3fd1bp-3",
+            "rational": "5343423772228891/36028797018963968"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.2fbd0cbd3fd1bp-3",
+            "rational": "5343423772228891/36028797018963968"
+          },
+          "minimum": {
+            "hex": "-0x1.18ccddaa0fc6ep-3",
+            "rational": "-2469945184124471/18014398509481984"
+          },
+          "shape": [
+            64
+          ]
+        },
+        "emissions.audio.0.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 4096,
+          "maximum": {
+            "hex": "0x1.0aac5def1048fp-2",
+            "rational": "4691366452987023/18014398509481984"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.1e18c2111135fp-2",
+            "rational": "5033066570519391/18014398509481984"
+          },
+          "maximum_row_L1_upper_exact": "5033066570519391/281474976710656",
+          "minimum": {
+            "hex": "-0x1.1e18c2111135fp-2",
+            "rational": "-5033066570519391/18014398509481984"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            64,
+            64
+          ]
+        },
+        "emissions.audio.2.bias": {
+          "dtype": "torch.float64",
+          "elements": 1024,
+          "maximum": {
+            "hex": "0x1.34ad988aa83eap-3",
+            "rational": "2715161359368693/18014398509481984"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.34ad988aa83eap-3",
+            "rational": "2715161359368693/18014398509481984"
+          },
+          "minimum": {
+            "hex": "-0x1.2d35bc5d1f4b9p-3",
+            "rational": "-5298940695147705/36028797018963968"
+          },
+          "shape": [
+            1024
+          ]
+        },
+        "emissions.audio.2.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 65536,
+          "maximum": {
+            "hex": "0x1.01a1cd84b734ep-2",
+            "rational": "2266155408800167/9007199254740992"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.0e0e072dc023bp-2",
+            "rational": "4750854231687739/18014398509481984"
+          },
+          "maximum_row_L1_upper_exact": "4750854231687739/281474976710656",
+          "minimum": {
+            "hex": "-0x1.0e0e072dc023bp-2",
+            "rational": "-4750854231687739/18014398509481984"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            1024,
+            64
+          ]
+        },
+        "emissions.image.0.bias": {
+          "dtype": "torch.float64",
+          "elements": 64,
+          "maximum": {
+            "hex": "0x1.466ae849ff278p-3",
+            "rational": "717799908703823/4503599627370496"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.466ae849ff278p-3",
+            "rational": "717799908703823/4503599627370496"
+          },
+          "minimum": {
+            "hex": "-0x1.32d9b640dab5cp-3",
+            "rational": "-1349542494825175/9007199254740992"
+          },
+          "shape": [
+            64
+          ]
+        },
+        "emissions.image.0.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 4096,
+          "maximum": {
+            "hex": "0x1.54c77a436ea95p-2",
+            "rational": "5995051250805397/18014398509481984"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.6d1b3937be100p-2",
+            "rational": "25089916763105/70368744177664"
+          },
+          "maximum_row_L1_upper_exact": "25089916763105/1099511627776",
+          "minimum": {
+            "hex": "-0x1.6d1b3937be100p-2",
+            "rational": "-25089916763105/70368744177664"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            64,
+            64
+          ]
+        },
+        "emissions.image.2.bias": {
+          "dtype": "torch.float64",
+          "elements": 768,
+          "maximum": {
+            "hex": "0x1.a22afa0bc2253p-4",
+            "rational": "7356487105782355/72057594037927936"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.52b2b7dd25720p-3",
+            "rational": "186201259545273/1125899906842624"
+          },
+          "minimum": {
+            "hex": "-0x1.52b2b7dd25720p-3",
+            "rational": "-186201259545273/1125899906842624"
+          },
+          "shape": [
+            768
+          ]
+        },
+        "emissions.image.2.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 49152,
+          "maximum": {
+            "hex": "0x1.3ac4d8b05b90cp-2",
+            "rational": "1384368400592451/4503599627370496"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.3d8a4dadd4c13p-2",
+            "rational": "5586227115674643/18014398509481984"
+          },
+          "maximum_row_L1_upper_exact": "5586227115674643/281474976710656",
+          "minimum": {
+            "hex": "-0x1.3d8a4dadd4c13p-2",
+            "rational": "-5586227115674643/18014398509481984"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            768,
+            64
+          ]
+        },
+        "emissions.text.bias": {
+          "dtype": "torch.float64",
+          "elements": 80,
+          "maximum": {
+            "hex": "0x1.81a030bec0865p-3",
+            "rational": "6783999828297829/36028797018963968"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.95f7179a3abedp-3",
+            "rational": "7141815394479085/36028797018963968"
+          },
+          "minimum": {
+            "hex": "-0x1.95f7179a3abedp-3",
+            "rational": "-7141815394479085/36028797018963968"
+          },
+          "shape": [
+            80
+          ]
+        },
+        "emissions.text.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 5120,
+          "maximum": {
+            "hex": "0x1.56c2edcbc5742p-2",
+            "rational": "3014961519274913/9007199254740992"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.89e5d46a5e1aap-2",
+            "rational": "3464761447739605/9007199254740992"
+          },
+          "maximum_row_L1_upper_exact": "3464761447739605/140737488355328",
+          "minimum": {
+            "hex": "-0x1.89e5d46a5e1aap-2",
+            "rational": "-3464761447739605/9007199254740992"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            80,
+            64
+          ]
+        },
+        "emissions.video.0.bias": {
+          "dtype": "torch.float64",
+          "elements": 96,
+          "maximum": {
+            "hex": "0x1.3b83917a57fcep-3",
+            "rational": "2775289953435623/18014398509481984"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.489a646826f08p-3",
+            "rational": "722605846842849/4503599627370496"
+          },
+          "minimum": {
+            "hex": "-0x1.489a646826f08p-3",
+            "rational": "-722605846842849/4503599627370496"
+          },
+          "shape": [
+            96
+          ]
+        },
+        "emissions.video.0.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 6144,
+          "maximum": {
+            "hex": "0x1.a8fea9915372ap-2",
+            "rational": "3738293573950357/9007199254740992"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.a8fea9915372ap-2",
+            "rational": "3738293573950357/9007199254740992"
+          },
+          "maximum_row_L1_upper_exact": "3738293573950357/140737488355328",
+          "minimum": {
+            "hex": "-0x1.8c776dd966a0dp-2",
+            "rational": "-6974712778746381/18014398509481984"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            96,
+            64
+          ]
+        },
+        "emissions.video.2.bias": {
+          "dtype": "torch.float64",
+          "elements": 3072,
+          "maximum": {
+            "hex": "0x1.8384cd511c654p-4",
+            "rational": "1704325521109397/18014398509481984"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.344513bb693b4p-3",
+            "rational": "1355785060590829/9007199254740992"
+          },
+          "minimum": {
+            "hex": "-0x1.344513bb693b4p-3",
+            "rational": "-1355785060590829/9007199254740992"
+          },
+          "shape": [
+            3072
+          ]
+        },
+        "emissions.video.2.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 294912,
+          "maximum": {
+            "hex": "0x1.6c9e4608cd4ddp-2",
+            "rational": "6414432197203165/18014398509481984"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.aea73a811c593p-2",
+            "rational": "7576131856352659/18014398509481984"
+          },
+          "maximum_row_L1_upper_exact": "22728395569057977/562949953421312",
+          "minimum": {
+            "hex": "-0x1.aea73a811c593p-2",
+            "rational": "-7576131856352659/18014398509481984"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            3072,
+            96
+          ]
+        },
+        "encoder_fusion.0.bias": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.c014f08348d60p-4",
+            "rational": "246335571862635/2251799813685248"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.c014f08348d60p-4",
+            "rational": "246335571862635/2251799813685248"
+          },
+          "minimum": {
+            "hex": "-0x1.3b31370307281p-4",
+            "rational": "-5544920625476225/72057594037927936"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "encoder_fusion.0.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 4096,
+          "maximum": {
+            "hex": "0x1.63742c1c31d74p-2",
+            "rational": "1563302336448349/4503599627370496"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.63742c1c31d74p-2",
+            "rational": "1563302336448349/4503599627370496"
+          },
+          "maximum_row_L1_upper_exact": "1563302336448349/35184372088832",
+          "minimum": {
+            "hex": "-0x1.53601d527a33ep-2",
+            "rational": "-2985178004967839/9007199254740992"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            32,
+            128
+          ]
+        },
+        "feedback_projection.bias": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.134fd93d3c075p-1",
+            "rational": "4843338315579509/9007199254740992"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.134fd93d3c075p-1",
+            "rational": "4843338315579509/9007199254740992"
+          },
+          "minimum": {
+            "hex": "-0x1.ce4b4fbe98816p-2",
+            "rational": "-4066382659765259/9007199254740992"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "feedback_projection.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 96,
+          "maximum": {
+            "hex": "0x1.1e73f80000000p-1",
+            "rational": "2346623/4194304"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.2a72540000000p-1",
+            "rational": "4889749/8388608"
+          },
+          "maximum_row_L1_upper_exact": "14669247/8388608",
+          "minimum": {
+            "hex": "-0x1.2a72540000000p-1",
+            "rational": "-4889749/8388608"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            32,
+            3
+          ]
+        },
+        "image_encoder.0.bias": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.be094b84b11ffp-6",
+            "rational": "7846753722896895/288230376151711744"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.be094b84b11ffp-6",
+            "rational": "7846753722896895/288230376151711744"
+          },
+          "minimum": {
+            "hex": "-0x1.81e00c1e4da8bp-6",
+            "rational": "-6788388042889867/288230376151711744"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "image_encoder.0.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 49152,
+          "maximum": {
+            "hex": "0x1.9d3c425fe1017p-3",
+            "rational": "7269713822224407/36028797018963968"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.9d3c425fe1017p-3",
+            "rational": "7269713822224407/36028797018963968"
+          },
+          "maximum_row_L1_upper_exact": "21809141466673221/70368744177664",
+          "minimum": {
+            "hex": "-0x1.7e8bdaf760be1p-3",
+            "rational": "-6729825854557153/36028797018963968"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            32,
+            1536
+          ]
+        },
+        "initial_slots.bias": {
+          "dtype": "torch.float64",
+          "elements": 128,
+          "maximum": {
+            "hex": "0x1.cfebcc4c617f7p-3",
+            "rational": "8161386056521719/36028797018963968"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.cfebcc4c617f7p-3",
+            "rational": "8161386056521719/36028797018963968"
+          },
+          "minimum": {
+            "hex": "-0x1.c888730382760p-3",
+            "rational": "-250981673713979/1125899906842624"
+          },
+          "shape": [
+            128
+          ]
+        },
+        "initial_slots.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 4096,
+          "maximum": {
+            "hex": "0x1.ef66d40108db2p-2",
+            "rational": "4357599194007257/9007199254740992"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.08c24e3c6b801p-1",
+            "rational": "4657689695533057/9007199254740992"
+          },
+          "maximum_row_L1_upper_exact": "4657689695533057/281474976710656",
+          "minimum": {
+            "hex": "-0x1.08c24e3c6b801p-1",
+            "rational": "-4657689695533057/9007199254740992"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            128,
+            32
+          ]
+        },
+        "token_encoder.weight": {
+          "dtype": "torch.float64",
+          "elements": 4096,
+          "maximum": {
+            "hex": "0x1.e903a3649be7ep+1",
+            "rational": "4301414497312575/1125899906842624"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.0f9c560000000p+2",
+            "rational": "8900139/2097152"
+          },
+          "minimum": {
+            "hex": "-0x1.0f9c560000000p+2",
+            "rational": "-8900139/2097152"
+          },
+          "shape": [
+            128,
+            32
+          ]
+        },
+        "transition_input.bias": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.016d34f38d597p-3",
+            "rational": "4528696450405783/36028797018963968"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.016d34f38d597p-3",
+            "rational": "4528696450405783/36028797018963968"
+          },
+          "minimum": {
+            "hex": "-0x1.c3dbd1c6bfeffp-4",
+            "rational": "-7949181782851327/72057594037927936"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "transition_input.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 3072,
+          "maximum": {
+            "hex": "0x1.514a7774bb1f9p-2",
+            "rational": "5933684004467193/18014398509481984"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.617d9d1612f01p-2",
+            "rational": "6218673775783681/18014398509481984"
+          },
+          "maximum_row_L1_upper_exact": "18656021327351043/562949953421312",
+          "minimum": {
+            "hex": "-0x1.617d9d1612f01p-2",
+            "rational": "-6218673775783681/18014398509481984"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            32,
+            96
+          ]
+        },
+        "video_encoder.0.bias": {
+          "dtype": "torch.float64",
+          "elements": 32,
+          "maximum": {
+            "hex": "0x1.1a0147ba90484p-4",
+            "rational": "1240271109636385/18014398509481984"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.9aa0ecf421099p-4",
+            "rational": "7223855001243801/72057594037927936"
+          },
+          "minimum": {
+            "hex": "-0x1.9aa0ecf421099p-4",
+            "rational": "-7223855001243801/72057594037927936"
+          },
+          "shape": [
+            32
+          ]
+        },
+        "video_encoder.0.weight": {
+          "bias_exists": true,
+          "dtype": "torch.float64",
+          "elements": 4096,
+          "maximum": {
+            "hex": "0x1.7f07048d2adedp-2",
+            "rational": "6738289513115117/18014398509481984"
+          },
+          "maximum_absolute": {
+            "hex": "0x1.7f07048d2adedp-2",
+            "rational": "6738289513115117/18014398509481984"
+          },
+          "maximum_row_L1_upper_exact": "6738289513115117/140737488355328",
+          "minimum": {
+            "hex": "-0x1.3fa447b886b10p-2",
+            "rational": "-351449787172529/1125899906842624"
+          },
+          "row_L1_method": "input_width * exact maxabs; no floating sum",
+          "shape": [
+            32,
+            128
+          ]
+        }
+      },
+      "generator_sha256": "73c74fb0e933a47f478ecb10eac9c6c89cd7aea91f5fd41cf282026eb8aacfba",
+      "identity_scope": "Complete candidate model checked; statistics cover all executed generator fields",
+      "loaded_full_model_sha256": "c4b12b98227a5d59804e392fec378bfef3102b794a189bf4b099b24855b56e32",
+      "optimizer_object_instantiated_or_restored": false
+    }
+  },
+  "old_law_reachable_domain_or_totality_proved": false,
+  "optimizer_updates": 0,
+  "original_import_source_sha256": "da484920a2ce7dd1f3dbf0425ebc340ac3cbf9bea58918456366116a7665b018",
+  "original_model_source_sha256": "dcc20924b31d5bae40609c67b464f0662c0e6c492ba8500e14326b09ec29555e",
+  "private_tensor_arrays_exported": false,
+  "schema": "hepta.fixed-two-models.aggregate-bounds.readback.f5db.v1",
+  "scientific_random_draws": 0,
+  "status": "complete_readonly_parameter_bounds"
+}

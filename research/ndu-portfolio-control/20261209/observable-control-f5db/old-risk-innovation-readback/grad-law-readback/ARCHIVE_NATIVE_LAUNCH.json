@@ -1,0 +1,33 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-c",
+      "from pathlib import Path\nimport json,hashlib,tarfile\np=Path(\"/home/qq/HeptaRuntimeTasks/ndu-f5db-old-main-grad-law-readback-v1\")\nd=p/\"readback-delivery-v1\";d.mkdir()\nnames=[\"read_grad_law.py\"]+[str(x.relative_to(p)) for x in sorted((p/\"output\").rglob(\"*\")) if x.is_file()]\nrows={n:{\"bytes\":(p/n).stat().st_size,\"sha256\":hashlib.sha256((p/n).read_bytes()).hexdigest()} for n in names}\nwith (d/\"COMPLETE_READBACK.tar.xz\").open(\"xb\") as out:\n with tarfile.open(fileobj=out,mode=\"w:xz\") as t:\n  for n in names:t.add(p/n,arcname=n,recursive=False)\nb=(d/\"COMPLETE_READBACK.tar.xz\").read_bytes()\nr={\"schema\":\"hepta.complete-grad-law-readback-delivery.v1\",\"files\":rows,\"archive\":{\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest()},\"all_original_derived_outputs_retained\":True,\"no_scientific_reexecution\":True}\nwith (d/\"MANIFEST.json\").open(\"x\") as f:json.dump(r,f,sort_keys=True,indent=2);f.write(\"\\n\")\nprint(json.dumps({\"members\":len(rows),\"archive\":r[\"archive\"]}))\n"
+    ],
+    "created_unix_ms": 1796839051299,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "ai395",
+    "id": "1a25bf41023-e37d-240ef",
+    "idempotency_key": "ndu-f5db-grad-law-complete-readback-archive-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a25bf41023-e37d-240ef",
+    "request_digest": "3ded91162e825796a12ba37b76f31cefe2266d2271b2e306b816db61714d58a2",
+    "request_fingerprint": 4462382330249631638,
+    "ssh_target": "ai395-lan",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a25bf41023-e37d-240ef"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a25bf41023-e37d-240ef"
+  },
+  "local_record_pending": false,
+  "reused": false
+}
