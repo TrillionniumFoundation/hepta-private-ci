@@ -1,0 +1,30 @@
+{
+  "profile": "hepta.fsdd.frozen-generator-native-readout.proper-text-420.v1",
+  "source_sha256": "87ca256075fff8f883199a392155a340fcb6b3286ea57864e009ce4474c0e673",
+  "prior_model_protocol_sha256": "d7ba29133c7164c5f461ad98b552a99699d5f6346435f1c5fbedb78230a03c7c",
+  "data_commit": "26eb9aaf76e81b692f806f9140c2d2777410d7a1",
+  "data_manifest_sha256": "bb1d44244adc7e8001ef5357630f096d3faa7b84fd4c873ca62f08777d554c73",
+  "attribution": "Free Spoken Digit Dataset, Zohar Jackson and contributors, Creative Commons Attribution-ShareAlike 4.0 International. https://github.com/Jakobovski/free-spoken-digit-dataset/tree/26eb9aaf76e81b692f806f9140c2d2777410d7a1",
+  "arms": [
+    "blind",
+    "wave",
+    "spectral"
+  ],
+  "input": "A single original 8-kHz human recording, image and video absent, one fixed neutral input token, audio mask present in all arms. Blind zeros every acoustic value. Wave maps the full recording to 1024 duration-normalized bins by integration. Spectral maps Hann-windowed powers to 32 positive-frequency bands at 32 time positions, flattens in time-major order and squashes log powers. All sidecars, filenames, target labels, speaker and RNG inaccessible to the model.",
+  "sample": "420 distinct recordings. Train on repetitions 5 through 12 of every digit for george, jackson, lucas, nicolas. Evaluate on repetitions 0 through 4 of every digit for theo, yweweler. No utterance or speaker overlap. One training set, two evaluation speakers, fresh natural-data development profile. Independent from the prior synthetic labels and their probe. No population significance claim for two speakers.",
+  "state_and_generation": "Unchanged hepta-17-32 frozen original sampled model, native multimodal encoder and Hepta initial state, original shared action at dt .5. Model produces all four emissions. Only the 80x64 weights and 80 biases of the original 63+17 categorical heads may learn. Fixed public mapping spoken digit d -> native codes [d,0]. The decoder vocabulary's first field historically represented action IDs: this is an explicit benchmark remapping. No generated audio, image, or video quality target.",
+  "scientific_quantity": "E over inputs and independent core/prediction draws of (5 - 1[Y1=T] - 1[Y2=T] + 1[Y1=Y2])/6. This bounded reciprocal yields terminal global NDU H=1/Eq for the text-pair distribution. Integrate all 1071 text pairs conditional on two independent core draws; first and second heads conditionally independent precisely because original second logits do not receive the first sample. Use cross-core product for collision. H_plugin is a plug-in ratio. Assumes valid independent pseudorandom roles across the two cores, conditional on input. Evaluation observes two fixed realization-specific core siblings per utterance. Means are not an exact integral over core noise or a proof of generalization.",
+  "optimization": "Use two cached independent core innovations per training utterance; fit native heads on their 64-dimensional genuine upstream features. Feature equality to each native output is enforced. Full-batch FP64 Adam, max gradient norm 4.0, 60 CE warm-up steps then fork the identical step-60 checkpoint into two 140-step continuations with reset moments and LR .025, one CE and one proper-pair reciprocal minimization. Evaluate original, shared warmup and both 200-step endpoints unconditionally. Equal-update CE is the matched training baseline. Fixed MC objective training, no tuning or choosing a checkpoint using the evaluation set.",
+  "reference_and_measurements": "Report each endpoint and arm, unconstrained native text-pair greedy and actual four-file codec readback, correct-target probability, mean paired q, H plugin, per-speaker counts. Same owned core/emission seeds across arms and endpoints for corresponding utterance and role. Blind baseline, raw waveform native encoder and equally sized spectrogram input. Native case recomputation required before delivery; preserve per-input scores, feature tensors, original core receipts, optimizer diagnostics and head snapshots. Two-evaluation-speaker results remain descriptive. Each spectrum/wave input varies by utterance. For rigorous blinding, all ten digits for a given speaker and repetition share the same core/emission random streams across arms and endpoints. Roles are independently seeded. This is an intentional common-random-numbers design, with ten evaluation speaker-repetition groups nested in two speakers. Each blind group delivers one common coded string, hence is correct on at most one of ten balanced items.",
+  "counts": {
+    "train": 320,
+    "evaluation": 100,
+    "distinct_speakers": 6,
+    "arms": 3,
+    "updates": 1020,
+    "native_shared_steps_including_replay": 2820,
+    "four_file_deliveries": 1200,
+    "individual_media": 4800
+  },
+  "scope": "Terminal positive utility for spoken digit delivery through a genuine Hepta step; fixed action. This experiment cannot identify four-modal joint semantic quality, dynamic allocation net benefit, large-model scaling or continuous-time optimality. Any incomplete or failed run keeps its outputs and is reported."
+}
