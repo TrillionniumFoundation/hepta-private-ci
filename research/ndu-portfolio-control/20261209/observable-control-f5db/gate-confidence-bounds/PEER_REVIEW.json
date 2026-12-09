@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.fixed-capital-inversion.independent-peer.f5db.v1",
+  "reviewer": "portfolio_theory",
+  "status": "mathematics_and_exact_replay_passed_with_explicit_scope",
+  "source_sha256": {
+    "bounds.py": "b03f705dff5a7f4376ff77e07e02c556e38404067115ce44c5a220061f7416fa",
+    "PROOF.zh-CN.md": "1af3ae986527336623f8f5f8b6f84e0ca2d1812c4d406ad2ec9798dc785161e3",
+    "check_bounds.py": "83a92a75b5869a6424b7ea306133227c4d10158c6d09183b0c6ff4dc9a966ebc",
+    "RESULT.json": "67574c3be400ca74fc80d1cd764062ee28fb14b7138f76db2c1ae1b000e87a84"
+  },
+  "proof_review": {
+    "conditional_target": "A sufficient precise assumption is one fixed deterministic mean mu with E[Y_i | F_(i-1)]=mu for every issued block, frozen model/input law, and adapted valid enclosures. A merely equal unconditional mean, an evolving model, or an arbitrary time-average of conditional means is not covered. More generally the crossing proof at mu uses E[Y_i | F_(i-1)]>=mu, but this does not identify mu with an arbitrary population mean.",
+    "q_monotonicity": "For y_plus<=u, each nonnegative factor has derivative theta*(u-y_plus)/(u-q)^2>=0. Induction through nonnegative multiplication and downward integer division proves componentwise Q64 capital monotonicity at every prefix.",
+    "same_allocation": "If the fixed-threshold scientific claim is false, its raw first crossing is contained in sup_t K_raw_t(mu)>=1/alpha. Every false reported upper endpoint is contained in the same event by q monotonicity and K_coarse<=K_raw. The UNION of the original fixed claim and arbitrarily repeated same-process upper endpoints therefore uses one alpha, rather than two unrelated Ville bounds.",
+    "latches": "The original first crossing is unchanged by stopping or latching that process afterward. Reconstructing the unlatched hypothetical process from all actual complete block observations is required for q inversion; using the stored latch value for another q would be invalid. Existing implementation reconstructs correctly.",
+    "coarsening": "Upward dyadic rounding, including negative rationals, followed by min(u,rounded) retains Y<=y_plus<=y_coarse<=u. The same Q64 recurrence then gives pathwise K_coarse(q)<=K_raw(q), simultaneously for q and every prefix. No separate error allocation is needed for this outward coarsening.",
+    "upper_boundary": "When mu=u, boundedness and the conditional mean assumption imply Y_i=u almost surely; valid enclosures also equal u. Every q<u factor is at most1 and no crossing occurs. Return u without evaluating the singular q=u formula.",
+    "ndu_effect_conversion": "The original one-sided cap bias gives DeltaW<=E[D]+B_new, so d+B_new is a valid upper endpoint. If it is -epsilon<0 and 0<W_new,W_old<=16/19, DeltaU=(W_old-W_new)/(W_new*W_old)>=epsilon/(16/19)^2. Returning null rather than zero when no positive gain is established is correct.",
+    "two_directions_and_families": "The NDU and risk events may be dependent. Union their original per-test allocations and preserve candidate/family spending. This calculation neither refunds old claims nor restores a projectwide .05 guarantee. Same-budget reuse applies only to the same fixed raw process and scientific direction, not arbitrary new stakes or different data populations."
+  },
+  "verification": {
+    "existing_check_bounds_main_result_matches_RESULT_exactly": true,
+    "original_capital_prefix_comparisons_replayed": 3888,
+    "new_independent_union_check": {
+      "description": "All256 ordered length8 Bernoulli paths, p=3/4, Y=-1/3+Bernoulli(p), mu=5/12, upper support1, fixed null threshold1/4, alpha1/4, endpoint12bisections and2bit outward observations. Check every path: fixed false rejection OR false final endpoint implies raw capital crossing at mu. Exact path weights p^ones*(1-p)^(8-ones).",
+      "ordered_paths": 256,
+      "raw_mu_any_prefix_crossing_probability": "439/65536",
+      "fixed_decision_or_endpoint_error_probability": "31/16384",
+      "coarsened_endpoint_error_probability": "31/16384",
+      "shared_event_inclusion_holds_for_every_path": true,
+      "union_probability_not_above_original_mu_event_or_alpha": true
+    }
+  },
+  "suggested_clarification_not_a_blocker": "State E[Y_i | F_(i-1)]=mu with fixed mu explicitly near section2. Existing references to correct conditional means and the original fresh-block assumptions already make this the intended scope.",
+  "new_neural_calls": 0,
+  "new_scientific_draws": 0,
+  "alpha_reserved": false,
+  "current_primary_gate_modified": false,
+  "actual_effect_or_model_acceptance_claimed": false
+}
