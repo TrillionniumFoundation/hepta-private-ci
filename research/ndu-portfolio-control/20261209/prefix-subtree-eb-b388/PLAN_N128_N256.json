@@ -1,0 +1,18 @@
+{
+  "schema": "hepta.harmonic-subtree-eb.plan.v1",
+  "status": "frozen_before_new_sampling",
+  "study": "separate-future-value-only-candidate-not-dispatched",
+  "strata": ["mask-01", "mask-08", "mask-15"],
+  "registered_looks": [128, 256],
+  "family_alpha": "1/20",
+  "inner_branching": [4, 4],
+  "income": ["1/16", "1/16", "1/16"],
+  "beta": ["1", "1", "1"],
+  "terminal_inverse_bounds": ["1/2", "1"],
+  "inclusion": "A separate fresh frozen population; the first128 units are a preregistered prefix of256. No old or N64 population is reused under this new error budget.",
+  "may_stop_after_first_registered_look_if_utility_width_at_most": "1/10",
+  "otherwise_stop_at": 256,
+  "all_inner_branching_fixed_before_sampling": true,
+  "new_neural_dispatch_authorized_by_this_file": false,
+  "total_law_and_conditional_iid_assumptions": true
+}
