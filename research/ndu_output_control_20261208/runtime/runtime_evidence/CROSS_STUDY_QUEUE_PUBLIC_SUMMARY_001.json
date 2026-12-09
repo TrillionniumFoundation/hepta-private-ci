@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.cross-study-runtime-queue.publishable-summary.v1",
+  "as_of_utc": "2026-12-09 00:40:19 UTC",
+  "derived_from_private_snapshot": {
+    "bytes": 4004,
+    "sha256": "03e73808e2c1dc1801674b803c835478dd16794369dedcbd6f3472b79fa77de8",
+    "identical_to_original_bytes": false
+  },
+  "omitted_fields": [
+    "controller filesystem locations",
+    "operator and account names",
+    "provider request and kernel identifiers",
+    "host job identifiers"
+  ],
+  "execution_environment_sha256": "7ac453e7d60281a7e9f9a085cff1c0be9e8ffcb0cc936ed4ed870830a0213e2d",
+  "capacity": {
+    "registered_global_compute_limit": 2,
+    "used_conservative_slots": 2,
+    "first_slot": "possibly sent original V2-16, unconfirmed",
+    "second_slot": "confirmed independent catalog-03",
+    "same_account_control_serial": true
+  },
+  "paired_diagnostic_v2": {
+    "registered_updates": 18,
+    "registered_readouts": 8,
+    "confirmed_original_submissions": 7,
+    "unresolved_original_submission_effects": 1,
+    "never_submitted": 18,
+    "officially_admitted_update_indices": [
+      0,
+      1,
+      2,
+      13,
+      14,
+      15
+    ],
+    "officially_admitted_update_count": 6,
+    "complete_fresh_three_step_chains": [
+      "00->01->02",
+      "13->14->15"
+    ],
+    "official_readout_count": 0,
+    "full_update_gate": false,
+    "original15": {
+      "archive_bytes": 93153735,
+      "archive_sha256": "9cc7eff0f5d0412179f03001873294ff0d83b2dc5ba20dfc908630be307cea9c",
+      "verified_sha256": "7bfd8b4bb486cf445b4a3bc43a7cf7ae671da1604f12e9007002bb7c65c885da",
+      "scientific_task_sha256": "1e62516437a6d6170b5ceb30f98a84cd289fdff7e0a230e1ba4ff0965d56b1e2",
+      "official_admission_sha256": "139f40fbb8bf7feb47d5e3171396db3d2cd57fdc89b65de2ab860107edc98e36",
+      "admission_terminal_sha256": "4e789d064ddfdbbe2e6d2bca1290acbd4ec0af5b22357468f3c3d2ebb39fcbad"
+    },
+    "original16": {
+      "state": "MAY_HAVE_BEEN_SENT",
+      "original_acknowledged_kernel_or_version": false,
+      "original_submit_response_sha256": "dd9c075a36934b09a3580fa966d38c12c95ba93c202d02a426b86b4812c2fcb1",
+      "sdk_ledger_sha256": "8db8eb3d7e236d3a31562f8c1ddabcd08e9b7482bf5b5fc6f39c1d1ce0046446",
+      "read_only_reconciliation_error": "HTTP 403 PERMISSION_DENIED: kernels.get",
+      "read_only_reconciliation_receipt_sha256": "97244aefcb7e9af344eb1aecf10efb1d2f6b9c759a160f69cacbcbb6cf4d1070",
+      "scientific_process_started": null,
+      "optimizer_updates": null,
+      "replayed": false
+    }
+  },
+  "finite_catalog": {
+    "registered_tasks": 4,
+    "confirmed_original_submissions": 4,
+    "complete_retention_and_scientific_qualification_indices": [
+      0,
+      1
+    ],
+    "original_provider_complete_awaiting_retention_indices": [
+      2
+    ],
+    "last_observed_original_running_indices": [
+      3
+    ],
+    "full_four_task_gate": false,
+    "original01": {
+      "verified_sha256": "2dccf2beb30217412ac69ddb7f125d2852b5295513439c4539360f07668d612f",
+      "task_sha256": "47fac9c2c78ad88c0f0d8847c3f2e32cc2af8276dbf95ed816eba9d4b45da310",
+      "archive_bytes": 13772815,
+      "archive_sha256": "dbcb3374ea725671419b9c6f29d66254c41f1106fbf4527d14dc1b646a4b45f0"
+    }
+  },
+  "ordered_initial_state": {
+    "registered_tasks": 4,
+    "confirmed_original_submissions": 1,
+    "never_submitted": 3,
+    "complete_retention_and_scientific_qualification_indices": [],
+    "original_provider_complete_awaiting_retention_indices": [
+      0
+    ],
+    "full_four_task_gate": false,
+    "original_provider_terminal_receipt_sha256": "e265fb4935936f628f89f6cdaa5c0bd8daa011423fa6c5e7dcfb5d4e6f008df1"
+  },
+  "new_provider_calls_by_summary": 0,
+  "new_scientific_calls_by_summary": 0
+}

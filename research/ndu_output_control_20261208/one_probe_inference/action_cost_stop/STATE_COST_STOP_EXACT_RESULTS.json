@@ -1,0 +1,99 @@
+{
+  "status": "passed",
+  "finite_model": "four observed states; one compulsory common prefix then one decision; conditioned data-free probability law",
+  "immediate_reference": "i0=1/4, common reciprocal scale L=1/2; outer global harmonic over x,z",
+  "counts": {
+    "fixed": 3,
+    "input_conditional": 9,
+    "closed_loop_ceiling": 81,
+    "local_uncapped_or_censored_rows": 8
+  },
+  "strong_fixed": {
+    "global_U": "138/145",
+    "expected_real_delivery_cost": "0/1",
+    "rule": [
+      "stop"
+    ]
+  },
+  "strong_input": {
+    "global_U": "184667/187273",
+    "expected_real_delivery_cost": "3/2",
+    "rule": [
+      "text",
+      "image"
+    ]
+  },
+  "soft_feedback_actor_prespecified_not_trained": {
+    "global_U": "618760274876529569/620672190315831424",
+    "expected_real_delivery_cost": "17/16"
+  },
+  "one_probe_unbounded_auxiliary_reference": {
+    "global_U": "412978047604320093739120641137038999/410587385605644009362390780692414204",
+    "expected_real_delivery_cost": "118536757/111915648"
+  },
+  "one_probe_J2_simulation_attempt_cap": {
+    "global_U": "528253965843859738790772755390876887/525244120125849324281784434490124012",
+    "expected_real_delivery_cost": "4663187/4402944"
+  },
+  "full_feedback_Bellman_ceiling": {
+    "global_U": "19964/18715",
+    "expected_real_delivery_cost": "9/8",
+    "rule": [
+      "text",
+      "stop",
+      "stop",
+      "image"
+    ]
+  },
+  "matched_J2_shadow_planning": {
+    "mean_candidate_simulated_transitions": "6575/9408",
+    "mean_conditional_terminal_G_and_reciprocal_coin_calls": "6575/9408",
+    "mean_factory_failure_stop_coin_calls": "16741/75264",
+    "mean_independent_fallback_actor_draws": "5173165/7705152",
+    "first_actor_draws": 1,
+    "first_thinning_coin_or_conditional_STOP_value_coin": 1,
+    "max_modeled_calls_counting_all_six_roles": 9,
+    "separate_roles": [
+      "candidate actor draw",
+      "thinning or known STOP coin",
+      "raw simulated transition",
+      "terminal G and physical Bern(1/G)",
+      "failed-trial termination coin",
+      "fallback actor draw"
+    ],
+    "mean_cap_probability": "1089/175616",
+    "max_candidate_transition_attempts": 2,
+    "all_finite_comparators_same_shadow_information_and_work_if_desired": true,
+    "auxiliary_coins_and_terminal_emission_work_not_converted_to_wall_time": true
+  },
+  "state_order": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "delivery_budget_each": 2,
+  "real_delivery_cost_by_action": [
+    "2/1",
+    "1/1",
+    "0/1"
+  ],
+  "remaining_delivery_tokens_have_no_terminal_utility_in_this_example": true,
+  "hidden_target_access": false,
+  "ordered_neural_runs": 0,
+  "random_draws": 0,
+  "provider_calls": 0,
+  "optimizer_updates": 0
+}
