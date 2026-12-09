@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "/home/qian-qi/.local/share/hepta-cell-audit-043f/final-use-controlled-v1/original-policy/check_blob_size.py",
+    "--base",
+    "78511b0b5c42c0c86f7677ed5565d80edb7cdefd",
+    "--head",
+    "5ad563e11b194eaf0556db7358cd956739058fc1",
+    "--max-bytes",
+    "512000",
+    "--allowlist",
+    "/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/policy-comparison/.github/blob-size-allowlist.txt"
+  ],
+  "comparison_base": "78511b0b5c42c0c86f7677ed5565d80edb7cdefd",
+  "comparison_head": "5ad563e11b194eaf0556db7358cd956739058fc1",
+  "exit_code": 0,
+  "first_invocation": {
+    "error": "original checker required --allowlist; argument missing before policy checks",
+    "exit": 2,
+    "job": "1a258c7a88a-e37d-1fb5a",
+    "model_or_test_invocations": 0
+  },
+  "stderr": "",
+  "stdout": "Checked 21 changed file(s) against the 512000-byte limit.\n- codex-rs/hepta-infer-worker-host/BUILD.bazel: 833 bytes (0.8 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/Cargo.toml: 1791 bytes (1.7 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs: 6422 bytes (6.3 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/bin/hepta-neuron-envelope-service.rs: 1134 bytes (1.1 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/final_use_endpoint.rs: 5914 bytes (5.8 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/native_cli.rs: 6154 bytes (6.0 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/native_cli_tests.rs: 7282 bytes (7.1 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_direct_process_tests.rs: 14462 bytes (14.1 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_envelope_delivery.rs: 10120 bytes (9.9 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_local_delivery.rs: 6695 bytes (6.5 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_local_task.rs: 5406 bytes (5.3 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_readout_controlled_test_support.rs: 7660 bytes (7.5 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_readout_controlled_tests.rs: 10588 bytes (10.3 KiB) [non-binary, ok]\n- qualification/direct_neuron_delivery_20261209/AS_TESTED.json: 5425 bytes (5.3 KiB) [non-binary, ok]\n- qualification/direct_neuron_delivery_20261209/ORIGINALS.tar.gz: 194715 bytes (190.2 KiB) [binary, ok]\n- qualification/direct_neuron_delivery_20261209/ORIGINALS_MANIFEST.json: 26100 bytes (25.5 KiB) [non-binary, ok]\n- qualification/direct_neuron_delivery_20261209/PLAN.json: 2143 bytes (2.1 KiB) [non-binary, ok]\n- qualification/direct_neuron_delivery_20261209/README.md: 3822 bytes (3.7 KiB) [non-binary, ok]\n- qualification/direct_neuron_delivery_20261209/SCOPE.md: 5636 bytes (5.5 KiB) [non-binary, ok]\n- qualification/direct_neuron_delivery_20261209/SOURCE_MANIFEST.json: 5596 bytes (5.5 KiB) [non-binary, ok]\n- qualification/direct_neuron_delivery_20261209/VALIDATION.json: 28686 bytes (28.0 KiB) [non-binary, ok]\n"
+}
