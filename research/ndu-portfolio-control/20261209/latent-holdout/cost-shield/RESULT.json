@@ -1,0 +1,135 @@
+{
+  "arms": {
+    "gaussian": {
+      "changed_sum_squares_full_prior": "1061/12000000",
+      "full_560_differences": {
+        "R_RB": 0.002613945769646775,
+        "R_U": 4.9237817468653394e-05,
+        "W_RB_plugin": -0.0009963801371470368,
+        "W_plugin": -0.0012099686727514933,
+        "credits": -0.28125,
+        "text_NLL": -0.008911167271254072
+      },
+      "full_560_expected_cost_exact": "4471/32",
+      "full_prior_mass_by_decision": {
+        "baseline": "251/750",
+        "deployed_change": "287/6000",
+        "expensive_reverted": "161/3000"
+      },
+      "joint_95_measured_score_risk_difference": {
+        "R_RB": [
+          -0.08725895974096426,
+          0.0924868512802578
+        ],
+        "R_U": [
+          -0.08982366769314237,
+          0.08992214332807968
+        ]
+      },
+      "out_of_fold_counts": {
+        "baseline": 328,
+        "deployed_change": 50,
+        "expensive_reverted": 32
+      },
+      "retained_410": {
+        "R_RB": 0.7829247738782822,
+        "R_U": 0.7798996913461568,
+        "U_RB_plugin": 1.6383884555571007,
+        "U_plugin": 1.6509781583569212,
+        "W_RB_plugin": 0.6103558631704167,
+        "W_plugin": 0.6057015321118575,
+        "credits": 139.35517768437143,
+        "text_NLL": 0.8501587488226895
+      }
+    },
+    "linear": {
+      "changed_sum_squares_full_prior": "4441/36000000",
+      "full_560_differences": {
+        "R_RB": 0.002161750569091744,
+        "R_U": 0.0028741171868803153,
+        "W_RB_plugin": -0.0005654453690123677,
+        "W_plugin": -0.0007907239946854692,
+        "credits": -0.45,
+        "text_NLL": -0.005688534003629729
+      },
+      "full_560_expected_cost_exact": "2791/20",
+      "full_prior_mass_by_decision": {
+        "baseline": "1001/3000",
+        "deployed_change": "119/2000",
+        "expensive_reverted": "43/1000"
+      },
+      "joint_95_measured_score_risk_difference": {
+        "R_RB": [
+          -0.10399579027449703,
+          0.10831929141268053
+        ],
+        "R_U": [
+          -0.10328342365670846,
+          0.10903165803046909
+        ]
+      },
+      "out_of_fold_counts": {
+        "baseline": 327,
+        "deployed_change": 63,
+        "expensive_reverted": 20
+      },
+      "retained_410": {
+        "R_RB": 0.7818880252335247,
+        "R_U": 0.7863762967020872,
+        "U_RB_plugin": 1.635740623833138,
+        "U_plugin": 1.6483623308931847,
+        "W_RB_plugin": 0.6113438679884556,
+        "W_plugin": 0.6066627350420815,
+        "credits": 138.96828429499428,
+        "text_NLL": 0.857547285164205
+      }
+    },
+    "original": {
+      "changed_sum_squares_full_prior": "0",
+      "full_560_differences": {
+        "R_RB": 0.0,
+        "R_U": 0.0,
+        "W_RB_plugin": 0.0,
+        "W_plugin": 0.0,
+        "credits": 0.0,
+        "text_NLL": 0.0
+      },
+      "full_560_expected_cost_exact": "140",
+      "full_prior_mass_by_decision": {
+        "baseline": "2617/6000"
+      },
+      "joint_95_measured_score_risk_difference": {
+        "R_RB": [
+          0.0,
+          0.0
+        ],
+        "R_U": [
+          0.0,
+          0.0
+        ]
+      },
+      "out_of_fold_counts": {
+        "baseline": 410
+      },
+      "retained_410": {
+        "R_RB": 0.7769317763169981,
+        "R_U": 0.7797868037249065,
+        "U_RB_plugin": 1.632279261353789,
+        "U_plugin": 1.6434511951478894,
+        "W_RB_plugin": 0.6126402654718619,
+        "W_plugin": 0.6084756291835078,
+        "credits": 140.0,
+        "text_NLL": 0.8705893959864359
+      }
+    }
+  },
+  "eligibility": 410,
+  "fallback_for_remaining": 150,
+  "new_neural_paths": 0,
+  "original_archive_sha256": "ab271e3a12f2ba17f955282ecff34f9d4232b1940dac61b7703367a9a6bf5e74",
+  "prior_retained": "2617/6000",
+  "registered_commit": "e44886454f0c53692496f70f907213bf15899124",
+  "scored_paths_already_generated": 2460,
+  "uncertainty_scope": "Exploratory fixed-rule Hoeffding ranges for measured group risk. The cost rule was registered after the prior aggregate on these held-out draws was known. This is not a prospective confirmation.",
+  "unseen_public_or_ineligible_choice": 4
+}
