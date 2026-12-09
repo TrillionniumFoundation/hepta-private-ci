@@ -1,0 +1,75 @@
+--- tested/codex-rs/hepta-supervisor/src/daemon_signed_outcome_tests.rs
++++ formatted/codex-rs/hepta-supervisor/src/daemon_signed_outcome_tests.rs
+@@ -197,7 +197,10 @@
+             Supervisor::recover(registry.clone(), driver, config, now).expect("recover");
+         assert_eq!(recovered, TickReport::default());
+         let release = registry
+-            .resolve_release(&agent_id, &ReleaseId::parse("signed-source").expect("source"))
++            .resolve_release(
++                &agent_id,
++                &ReleaseId::parse("signed-source").expect("source"),
++            )
+             .expect("resolve current release");
+         supervisor
+             .start_release(
+@@ -275,7 +278,9 @@
+             production_grant_verifier: Some(verifier),
+             observed_faults: AtomicU64::default(),
+         });
+-        let before = agent_status(&state, &agent_id).await.expect("current status");
++        let before = agent_status(&state, &agent_id)
++            .await
++            .expect("current status");
+         assert_eq!(before.lifecycle, AgentLifecycle::Running);
+         let grant = issuer
+             .sign(
+@@ -346,7 +351,11 @@
+     let fixture = Fixture::new(DrainBehavior::Accept).await;
+     let payload = fixture.invoke(fixture.grant.clone()).await;
+     let intent = fixture.observe(&payload).expect("durable queued intent");
+-    let evidence = fixture.observed.lock().expect("drain evidence lock").clone();
++    let evidence = fixture
++        .observed
++        .lock()
++        .expect("drain evidence lock")
++        .clone();
+     assert_eq!(evidence.len(), 1);
+     assert_eq!(
+         (evidence[0].intent.status, evidence[0].lifecycle),
+@@ -387,7 +396,11 @@
+     let fixture = Fixture::new(DrainBehavior::FailAfterDurableAdmission).await;
+     let payload = fixture.invoke(fixture.grant.clone()).await;
+     let intent = fixture.observe(&payload).expect("durable failure intent");
+-    let evidence = fixture.observed.lock().expect("drain evidence lock").clone();
++    let evidence = fixture
++        .observed
++        .lock()
++        .expect("drain evidence lock")
++        .clone();
+     assert_eq!(evidence.len(), 1);
+     assert_eq!(
+         (
+@@ -431,7 +444,10 @@
+             actual: Some(post),
+         }
+     );
+-    assert_eq!(fixture.observed.lock().expect("drain evidence lock").len(), 1);
++    assert_eq!(
++        fixture.observed.lock().expect("drain evidence lock").len(),
++        1
++    );
+ }
+ 
+ #[tokio::test]
+--- tested/codex-rs/hepta-supervisor/src/supervisor.rs
++++ formatted/codex-rs/hepta-supervisor/src/supervisor.rs
+@@ -668,8 +668,7 @@
+             let queued = intent
+                 .with_status(SignedIntentStatus::Queued)
+                 .map_err(|_| indeterminate())?;
+-            write_intent(record.layout.run_root(), &queued)
+-                .map_err(|_| indeterminate())?;
++            write_intent(record.layout.run_root(), &queued).map_err(|_| indeterminate())?;
+             slot.signed_intent = Some(queued);
+             Ok(ProductionMutationReceipt::queued(
+                 grant,

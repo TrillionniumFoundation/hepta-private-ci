@@ -1,0 +1,128 @@
+"""Retain completed evidence without changing any experiment or product source."""
+
+from pathlib import Path
+import datetime
+import gzip
+import hashlib
+import io
+import json
+import stat
+import tarfile
+
+ROOT = Path('/workspace/scratch/ef27b88c9cac')
+TARGET = ROOT / 'hepta-cell-audit-report/qualification/cell_system_audit_20261209_ef27/followup-native-20261209/checkpoint-v2'
+TARGET.mkdir(parents=True, exist_ok=False)
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def original(path):
+    before = path.lstat()
+    assert stat.S_ISREG(before.st_mode), path
+    data = path.read_bytes()
+    after = path.lstat()
+    fields = ('st_dev', 'st_ino', 'st_size', 'st_mtime_ns', 'st_ctime_ns')
+    assert all(getattr(before, k) == getattr(after, k) for k in fields), path
+    assert len(data) == before.st_size
+    return data, stat.S_IMODE(before.st_mode)
+
+
+def save(path, data):
+    assert len(data) <= 512000, (path, len(data))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open('xb') as stream:
+        stream.write(data)
+    assert path.read_bytes() == data
+    return {'path': path.relative_to(TARGET).as_posix(), 'bytes': len(data), 'sha256': sha(data)}
+
+
+def record(path, value):
+    return save(path, (json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode())
+
+
+def files(relative):
+    root = ROOT / relative
+    assert root.exists(), root
+    return [root] if root.is_file() else sorted(p for p in root.rglob('*') if p.is_file())
+
+
+groups = {}
+n = 'neuron_input_native_20261209'
+for group, names in {
+    'a-input': ['ai395-native-results-v1', 'a-neuron-project-v1', 'ai395-static-plan', 'ai395-authorized-v1', 'ai395-authorized-v2', 'ai395-authorized-v3', 'ai395-authorized-v4', 'ai395-authorized-v5', 'ai395-authorized-v6'],
+    'b1a-input': ['b1a-native-results-v1', 'b1a-native-v1', 'b1a-project-attempt-2-v1', 'b1a-cli-prerequisite-v1', 'b1a-cli-prerequisite-results-v1'],
+    'b2a-prefix': ['b2a-native-results-v1', 'b2a-native-v1'],
+    'b3a-ledger': ['b3-native-results-v1', 'b3-native-v1'],
+    'dynamic-scope': ['dynamic-scope-native-results-v1', 'dynamic-scope-native-results-v2', 'dynamic-scope-native-v1', 'dynamic-scope-native-v2'],
+    'pending-plans': ['b3b-native-v1', 'b3b-native-v2', 'b3b-native-v2-attempt2', 'b3b-native-results-v1', 'b3b-native-results-v2', 'b2b-native-v1', 'dynamic-project-native-v1'],
+}.items():
+    groups['native-' + group] = [f'{n}/{name}' for name in names]
+groups['native-early-control'] = [p.relative_to(ROOT).as_posix() for p in sorted((ROOT / n).iterdir()) if p.is_file()]
+s = 'hepta-supervisor-signed-outcome-ef27/qualification/supervisor-signed-outcome-20261209-ef27'
+groups['signed-causal'] = [p.relative_to(ROOT).as_posix() for p in sorted((ROOT / s).iterdir()) if p.is_file()]
+groups['signed-execution'] = [f'{s}/execution']
+p = 'recurrent_task_utility_research_20261209'
+groups['pred1-frozen-v3'] = [f'{p}/{name}' for name in ['frozen_core_v3', 'campaign_executor_v3', 'preseed_cloud_environment_v1', 'readonly_environment_originals']]
+l = ROOT / p / 'single_campaign_launch_v3'
+groups['pred1-original-failure'] = [x.relative_to(ROOT).as_posix() for x in sorted(l.iterdir()) if x.is_file()] + [f'{p}/single_campaign_launch_v3/{name}' for name in ['metadata_originals', 'process_originals', 'postmortem_v1', 'postmortem_v2_direct_adapter']]
+groups['pred1-transport-v4'] = [f'{p}/{name}' for name in ['transport_export_candidate_v4', 'plumbing_checks/transport_export_v4', 'plumbing_checks/transport_export_v4_layout', 'ROOT_TRANSPORT_EXPORT_V4_INTEGRITY.json', 'TRANSPORT_EXPORT_V4.diff', 'TRANSPORT_EXPORT_V4_DIFF_REVIEW.json', 'TRANSPORT_EXPORT_V4_PROPOSAL.zh-CN.md', 'TRANSPORT_EXPORT_V4_PLUMBING.py', 'TRANSPORT_EXPORT_V4_LAYOUT_CHECK.py']]
+groups['pred1-environment'] = [f'{p}/{name}' for name in ['ROOT_PRESEED_NUMPY213_PORT_V3_REVIEW.zh-CN.md', 'NUMPY_213_PORT_COMPATIBILITY.zh-CN.md', 'PRESEED_NUMPY213_PORT_V3.diff', 'PRESEED_NUMPY213_PORT_V3_STATIC.json', 'ROOT_FROZEN_V3_BYTES_REVIEW.json', 'ROOT_FREEZE_REVIEW.v3.json', 'FROZEN_V3_READBACK.json']]
+
+archives, excluded = [], []
+for group, roots in groups.items():
+    selected = sorted({path for relative in roots for path in files(relative)})
+    rows, buffer = [], io.BytesIO()
+    with gzip.GzipFile(fileobj=buffer, mode='wb', compresslevel=9, mtime=0, filename='') as zipped:
+        with tarfile.open(fileobj=zipped, mode='w|', format=tarfile.PAX_FORMAT) as archive:
+            for path in selected:
+                relative = path.relative_to(ROOT).as_posix()
+                if '__pycache__' in path.parts or path.name.endswith('.index'):
+                    excluded.append({'source': relative, 'reason': 'Generated interpreter cache or reconstructible private Git index.'})
+                    continue
+                data, mode = original(path)
+                if len(data) > 10000000:
+                    assert path.name == 'retained-content.tar.gz' and len(data) == 53695153 and sha(data) == '1140a01e59e48264e3c3ec0decb6d7fc15412c54dea57949f01849238ea9be56', path
+                    excluded.append({'source': relative, 'bytes': len(data), 'sha256': sha(data), 'reason': 'Full134-object archive remains in original Rog/workspace retention. This checkpoint includes its manifests and independent root review, not the large raw contents.'})
+                    continue
+                entry = tarfile.TarInfo(relative)
+                entry.size, entry.mode, entry.mtime = len(data), mode, 0
+                entry.uid = entry.gid = 0
+                archive.addfile(entry, io.BytesIO(data))
+                rows.append({'source': relative, 'bytes': len(data), 'sha256': sha(data), 'mode': format(mode, '04o')})
+    packed, parts = buffer.getvalue(), []
+    for index, offset in enumerate(range(0, len(packed), 450000)):
+        name = f'{group}.tar.gz' if len(packed) <= 450000 else f'{group}.tar.gz.part{index:03d}'
+        parts.append(save(TARGET / 'archives' / name, packed[offset:offset + 450000]))
+    manifest = record(TARGET / 'manifests' / f'{group}.json', {'schema': 'hepta.evidence-checkpoint-members.v1', 'archive_name': f'{group}.tar.gz', 'archive_bytes': len(packed), 'archive_sha256': sha(packed), 'concatenate_parts_in_order': parts, 'members': rows})
+    with tarfile.open(fileobj=io.BytesIO(packed), mode='r:gz') as archive:
+        extracted = archive.getmembers()
+        assert len(extracted) == len(rows)
+        for entry, expected in zip(extracted, rows):
+            assert entry.name == expected['source'] and entry.isfile()
+            data = archive.extractfile(entry).read()
+            assert len(data) == expected['bytes'] and sha(data) == expected['sha256']
+    archives.append({'group': group, 'files': len(rows), 'original_bytes': sum(x['bytes'] for x in rows), 'archive_bytes': len(packed), 'archive_sha256': sha(packed), 'manifest': manifest, 'parts': parts})
+
+readable = []
+for relative in [
+    f'{n}/ai395-native-results-v1/neuron-project-v1/RESULT.json',
+    f'{n}/ai395-native-results-v1/neuron-project-v1/junit.xml',
+    f'{n}/b1a-cli-prerequisite-results-v1/ROOT_COMPLETE_REVIEW.v1.json',
+    f'{n}/dynamic-scope-native-results-v2/ROOT_COMPLETE_REVIEW.v1.json',
+    f'{s}/execution/delivery-plan-v1/ROOT_FINALIZATION_REVIEW.v1.json',
+    f'{s}/execution/delivery-plan-v1/postfmt-static-review-v1/FMT_ONLY.diff',
+    f'{p}/single_campaign_launch_v3/IMMUTABLE_FAILURE_REVIEW.v1.json',
+    f'{p}/single_campaign_launch_v3/postmortem_v2_direct_adapter/bounded_900_total/INDEPENDENT_FULL_INTEGRITY_REVIEW.json',
+    f'{p}/ROOT_TRANSPORT_EXPORT_V4_INTEGRITY.json',
+]:
+    path = ROOT / relative
+    assert path.is_file(), path
+    data, mode = original(path)
+    dest = save(TARGET / 'readable' / path.parent.name / path.name, data)
+    readable.append({'source': relative, 'stored': dest})
+curation = {'schema': 'hepta.native-checkpoint-curation.v2', 'created_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'parent_audit_commit': 'fc7cf372917b57707097207f51a4d8f12969bb05', 'new_native_executions': 0, 'new_model_calls': 0, 'archives': archives, 'readable': readable, 'excluded': excluded, 'notes': ['Original bytes/paths retained; tar metadata normalized. Every member was decompressed and rehashed.', 'Concatenate split parts in manifest order and verify full archive SHA256.', 'Failed/unknown history and pending plans retain their original status; no pending plan becomes passed evidence.', 'In-progress B3B attempt2 results, numerical verifier, timing collection and unfrozen supplemental confirmation are excluded.', 'Complete383 PRED1 raw outputs remain on Rog; this checkpoint retains control originals and integrity metadata.', 'No product source, runtime authority, adopted policy or frozen original changes.']}
+record(TARGET / 'CURATION.json', curation)
+save(TARGET / 'prepare_native_checkpoint.py.txt', Path(__file__).read_bytes())
+print(json.dumps({'groups': len(archives), 'members': sum(x['files'] for x in archives), 'original_bytes': sum(x['original_bytes'] for x in archives), 'archive_bytes': sum(x['archive_bytes'] for x in archives), 'excluded': len(excluded), 'readable_files': len(readable)}))

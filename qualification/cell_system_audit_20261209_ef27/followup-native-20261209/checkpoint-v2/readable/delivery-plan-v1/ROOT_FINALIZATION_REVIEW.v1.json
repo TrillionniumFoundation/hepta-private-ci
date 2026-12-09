@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.root-signed-finalization-review.v1",
+  "reviewed_utc": "2026-12-09T20:22:55.707370+00:00",
+  "original_manifest_sha256": "75581167ee6cf8e2d3d9d7404a13ce8bf960ec8c1d43ad9976bd2b290a1c63a1",
+  "original_files_full_bytes_checked": 24,
+  "native_result_sha256": "b2600017198f091771fa9cdace24d45818bfa488b4e1cf64af912e03fd5201e2",
+  "source_files_reconstructed_and_full_hash_checked": [
+    "codex-rs/hepta-supervisor/BUILD.bazel",
+    "codex-rs/hepta-supervisor/Cargo.toml",
+    "codex-rs/hepta-supervisor/build.rs",
+    "codex-rs/hepta-supervisor/src/bin/hepta-supervisor-paired-fixture.rs",
+    "codex-rs/hepta-supervisor/src/bin/paired_fixture_support/mod.rs",
+    "codex-rs/hepta-supervisor/src/daemon.rs",
+    "codex-rs/hepta-supervisor/src/daemon_signed_outcome_tests.rs",
+    "codex-rs/hepta-supervisor/src/error.rs",
+    "codex-rs/hepta-supervisor/src/operator_launch.rs",
+    "codex-rs/hepta-supervisor/src/operator_launch_tests.rs",
+    "codex-rs/hepta-supervisor/src/signed_intent.rs",
+    "codex-rs/hepta-supervisor/src/signed_intent_publish.rs",
+    "codex-rs/hepta-supervisor/src/signed_intent_publish_tests.rs",
+    "codex-rs/hepta-supervisor/src/supervisor.rs",
+    "codex-rs/hepta-supervisor/tests/daemon_product.rs",
+    "codex-rs/hepta-supervisor/tests/paired_process_product.rs"
+  ],
+  "fix_changes": 0,
+  "fmt_changed_paths": [
+    "/home/qian-qi/work/hepta-supervisor-signed-delivery-ef27-20261209/codex-rs/hepta-supervisor/src/daemon_signed_outcome_tests.rs",
+    "/home/qian-qi/work/hepta-supervisor-signed-delivery-ef27-20261209/codex-rs/hepta-supervisor/src/supervisor.rs"
+  ],
+  "fmt_only_diff_sha256": "54207fe370543bedda925d8eda3cfa016c1df8b479c9c38b04819f528fa18014",
+  "fmt_review": "Complete six-hunk delta read: line wrapping and trailing comma only. No post-fmt behavioral rerun.",
+  "original_guard_rows_exactly_equal": true,
+  "decision": "scoped_fix_and_final_fmt_complete_for_3ade_composition",
+  "limits": [
+    "The136 native pass belongs to its exact pre-fix/pre-fmt composition; same declaration preserved.",
+    "Main7b19 port needs its own native evidence; this review does not transfer136.",
+    "Gate8GiB pressure is distinct from finalization3.44GB peak; warnings remain."
+  ]
+}

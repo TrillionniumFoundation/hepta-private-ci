@@ -1,6 +1,8 @@
 # Hepta cell system 全仓结构审计、RSI 判断与后续开发
 
-最新增量见 [局部容量、动态观测与真实学习数据流](followup-capacity-20261209/RESULT.zh-CN.md)：D4 联合分化臂在固定构造上通过八维历史与复合读出数值判据；原 CD 的单时刻四维读出与连续时刻八维内部观测已严格区分。任务收益与原生闭环仍在验证。
+最新增量见 [原生接线、训练资格与尚待确认的任务收益](followup-native-20261209/PROGRESS_TRAINING_QUALIFIED.zh-CN.md)：PRED1 原 12 模型通过 36,452 项冻结训练核验，原取件失败保留，任务确认尚未执行；历史输入、规范续跑、ledger 和动态作用域已有具体原生结果。另见[局部信用精确分析](followup-local-credit-20261209/ANALYSIS.zh-CN.md)、[最新神经科学机制](followup-local-credit-20261209/LATEST_MECHANISM_DECISIONS.zh-CN.md)及[十二月 RSI 研究](followup-rsi-december-20261209/RESEARCH_UPDATE.zh-CN.md)。
+
+前一增量见 [局部容量、动态观测与真实学习数据流](followup-capacity-20261209/RESULT.zh-CN.md)：D4 联合分化臂在固定构造上通过八维历史与复合读出数值判据；原 CD 的单时刻四维读出与连续时刻八维内部观测已严格区分。任务收益与原生闭环仍在验证。
 
 上一次增量见 [持续审计更新](followup-20261209/RESULT.zh-CN.md)：CD=0 原核状态分化、ec884 owner 提交能力的版本修正、三项新发布修复与全 Agentd 包的三项真实失败。下文保留 13:37 UTC 的原快照，不能将其未完成状态当作后续最终状态。
 
