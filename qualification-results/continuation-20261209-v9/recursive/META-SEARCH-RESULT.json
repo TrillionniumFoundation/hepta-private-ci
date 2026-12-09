@@ -1,0 +1,160 @@
+{
+  "actual_binary_class_counts_pass_fail": {
+    "confirm": [
+      48,
+      192
+    ],
+    "search": [
+      24,
+      96
+    ]
+  },
+  "actual_confirmation": {
+    "g1_rate_only": {
+      "blocks": 24,
+      "gradient_examples": 1440,
+      "mean_balanced_log_loss": 0.7411741865651512,
+      "query_scores": 120,
+      "top_program_pass": 7
+    },
+    "g1_rule_search": {
+      "blocks": 24,
+      "gradient_examples": 1440,
+      "mean_balanced_log_loss": 0.7913539963109671,
+      "query_scores": 120,
+      "top_program_pass": 7
+    },
+    "g2_rate_only": {
+      "blocks": 24,
+      "gradient_examples": 1440,
+      "mean_balanced_log_loss": 0.7097553585883648,
+      "query_scores": 120,
+      "top_program_pass": 6
+    },
+    "g2_rule_search": {
+      "blocks": 24,
+      "gradient_examples": 1440,
+      "mean_balanced_log_loss": 0.7263070377037395,
+      "query_scores": 120,
+      "top_program_pass": 3
+    },
+    "root": {
+      "blocks": 24,
+      "gradient_examples": 1440,
+      "mean_balanced_log_loss": 0.8006187627062765,
+      "query_scores": 120,
+      "top_program_pass": 15
+    }
+  },
+  "actual_phase_costs": {
+    "confirm": {
+      "child_system_s": 1.436848,
+      "child_user_s": 5.083726,
+      "parent_cpu_ns": 359982903,
+      "phase": "confirm",
+      "pid": 128,
+      "wall_ns": 15926581852
+    },
+    "freeze": {
+      "child_system_s": 0.0,
+      "child_user_s": 0.003194,
+      "parent_cpu_ns": 1043949,
+      "phase": "freeze",
+      "pid": 2,
+      "wall_ns": 2631786
+    },
+    "search1": {
+      "child_system_s": 0.740536,
+      "child_user_s": 2.4475949999999997,
+      "parent_cpu_ns": 221687761,
+      "phase": "search1",
+      "pid": 6,
+      "wall_ns": 7683810537
+    },
+    "search2": {
+      "child_system_s": 0.0,
+      "child_user_s": 0.0,
+      "parent_cpu_ns": 68679618,
+      "phase": "search2",
+      "pid": 127,
+      "wall_ns": 179023590
+    }
+  },
+  "actual_program_children": {
+    "confirm": 240,
+    "search": 120
+  },
+  "evidence_scope": "external controlled software skill benchmark; native integration and selector adoption unobserved",
+  "expected_private_test_inputs": {
+    "confirm": 5760,
+    "search": 4520
+  },
+  "files_and_operator_lineage_verified": true,
+  "new_meta_test_families": 3,
+  "nonzero_exit_programs": {
+    "confirm": 0,
+    "search": 0
+  },
+  "primary_by_family": {
+    "interval_count": {
+      "blocks": 8,
+      "paired_log_loss_delta": 0.017148875672503783,
+      "paired_top_program_pass_delta": 0.0
+    },
+    "remove_prefix": {
+      "blocks": 8,
+      "paired_log_loss_delta": 0.01536054992770114,
+      "paired_top_program_pass_delta": -0.375
+    },
+    "window_sum": {
+      "blocks": 8,
+      "paired_log_loss_delta": 0.01714561174591933,
+      "paired_top_program_pass_delta": 0.0
+    }
+  },
+  "search_compute_per_arm": {
+    "rate_only": {
+      "gradient_examples": 5760,
+      "parameter_updates": 56448,
+      "query_scores": 480
+    },
+    "rule_search": {
+      "gradient_examples": 5760,
+      "parameter_updates": 56448,
+      "query_scores": 480
+    }
+  },
+  "selected_operator_chain": {
+    "rate_only": [
+      {
+        "momentum": false,
+        "rate_index": 2,
+        "rms": false,
+        "schema": "hepta.research.update-rule.v1"
+      },
+      {
+        "momentum": false,
+        "rate_index": 1,
+        "rms": false,
+        "schema": "hepta.research.update-rule.v1"
+      }
+    ],
+    "rule_search": [
+      {
+        "momentum": true,
+        "rate_index": 3,
+        "rms": false,
+        "schema": "hepta.research.update-rule.v1"
+      },
+      {
+        "momentum": true,
+        "rate_index": 2,
+        "rms": false,
+        "schema": "hepta.research.update-rule.v1"
+      }
+    ]
+  },
+  "source_plan_sha256": "4ec15fed8a1b5bc2c46f04cc024d137c4c3590edd7b153bdb6d6a3d0f22df062",
+  "test_blocks_clustered_by_family": 24,
+  "total_external_phase_wall_ns_excluding_freeze": 24341296634
+}
