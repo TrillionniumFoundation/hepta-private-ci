@@ -1,0 +1,355 @@
+{
+  "bytes": 8604,
+  "confirm": 23,
+  "corpus_files": 146,
+  "floating_readout_disagreements": {
+    "(2, 0)": 1
+  },
+  "groups": 16,
+  "identical_to_ordinary_bits": 22,
+  "originals_checked": 146,
+  "packet": "f39a223ddedf3143e165f9969d87521dcac881676dfaaf0a156845ff0dfb00fb",
+  "paired_joint": {
+    "learned": {
+      "class_decline": false,
+      "l": 0,
+      "one_sided_p": "1/2",
+      "pass_gate": false,
+      "t": 15,
+      "w": 1
+    },
+    "masked": {
+      "class_decline": false,
+      "l": 0,
+      "one_sided_p": "1/512",
+      "pass_gate": true,
+      "t": 7,
+      "w": 9
+    },
+    "ordinary_full": {
+      "class_decline": true,
+      "l": 1,
+      "one_sided_p": "3/4",
+      "pass_gate": false,
+      "t": 14,
+      "w": 1
+    },
+    "ordinary_same_64": {
+      "class_decline": false,
+      "l": 0,
+      "one_sided_p": "1",
+      "pass_gate": false,
+      "t": 16,
+      "w": 0
+    },
+    "sha": {
+      "class_decline": false,
+      "l": 2,
+      "one_sided_p": "79/4096",
+      "pass_gate": true,
+      "t": 4,
+      "w": 10
+    },
+    "simhash": {
+      "class_decline": false,
+      "l": 1,
+      "one_sided_p": "5/256",
+      "pass_gate": true,
+      "t": 7,
+      "w": 8
+    },
+    "wrong_source": {
+      "class_decline": false,
+      "l": 1,
+      "one_sided_p": "5/256",
+      "pass_gate": true,
+      "t": 7,
+      "w": 8
+    }
+  },
+  "proof": {
+    "active_hidden_coordinates": 6,
+    "l1_pairwise_bounds": [
+      3647,
+      4042,
+      3931,
+      3853,
+      3910,
+      3021
+    ],
+    "logical_hidden_width": 64,
+    "maximum": 4042,
+    "nonzero_parameters": 396,
+    "scale": 18,
+    "signed_integer_parameters": 4290,
+    "threshold": 4096,
+    "ties": "lowest numeric class; integer transformed score is 4*qclass-id",
+    "training_files": 95
+  },
+  "seals": [
+    "6e7ef98218508ab4f867c1cc6ce789355749afb8b61cb51e8acc337b9030217b",
+    "779ad371ac4be675ca1154d72e4b0d57179a53b35b003bb3ace2763e56c3e2cb"
+  ],
+  "source": "owners verified separately",
+  "stress": 1038,
+  "summary": {
+    "joint": {
+      "brier": 0.3839571615254509,
+      "class_group_macro": {
+        "0": 1,
+        "1": 0.8,
+        "2": 0.5,
+        "3": 0.7222222222222222
+      },
+      "class_micro": {
+        "0": [
+          4,
+          4
+        ],
+        "1": [
+          6,
+          7
+        ],
+        "2": [
+          2,
+          6
+        ],
+        "3": [
+          4,
+          6
+        ]
+      },
+      "correct": 16,
+      "ece": 0.19238740455161285,
+      "macro": 0.7555555555555555,
+      "n": 23,
+      "nll": 0.7280466282951713
+    },
+    "learned": {
+      "brier": 0.4837973351364431,
+      "class_group_macro": {
+        "0": 1,
+        "1": 0.8,
+        "2": 0.5,
+        "3": 0.5555555555555556
+      },
+      "class_micro": {
+        "0": [
+          4,
+          4
+        ],
+        "1": [
+          6,
+          7
+        ],
+        "2": [
+          2,
+          6
+        ],
+        "3": [
+          3,
+          6
+        ]
+      },
+      "correct": 15,
+      "ece": 0.21256001613870557,
+      "macro": 0.7138888888888889,
+      "n": 23,
+      "nll": 1.0525048672155144
+    },
+    "masked": {
+      "brier": 0.7766050975614708,
+      "class_group_macro": {
+        "0": 1,
+        "1": 0,
+        "2": 0,
+        "3": 0
+      },
+      "class_micro": {
+        "0": [
+          4,
+          4
+        ],
+        "1": [
+          0,
+          7
+        ],
+        "2": [
+          0,
+          6
+        ],
+        "3": [
+          0,
+          6
+        ]
+      },
+      "correct": 4,
+      "ece": 0.15395234253303336,
+      "macro": 0.25,
+      "n": 23,
+      "nll": 1.4396973704804596
+    },
+    "ordinary_full": {
+      "brier": 0.479579154532955,
+      "class_group_macro": {
+        "0": 0.75,
+        "1": 0.8,
+        "2": 0.625,
+        "3": 0.7222222222222222
+      },
+      "class_micro": {
+        "0": [
+          3,
+          4
+        ],
+        "1": [
+          6,
+          7
+        ],
+        "2": [
+          3,
+          6
+        ],
+        "3": [
+          4,
+          6
+        ]
+      },
+      "correct": 16,
+      "ece": 0.2526789381405461,
+      "macro": 0.7243055555555555,
+      "n": 23,
+      "nll": 1.160487693668151
+    },
+    "ordinary_same_64": {
+      "brier": 0.3833241892852615,
+      "class_group_macro": {
+        "0": 1,
+        "1": 0.8,
+        "2": 0.5,
+        "3": 0.7222222222222222
+      },
+      "class_micro": {
+        "0": [
+          4,
+          4
+        ],
+        "1": [
+          6,
+          7
+        ],
+        "2": [
+          2,
+          6
+        ],
+        "3": [
+          4,
+          6
+        ]
+      },
+      "correct": 16,
+      "ece": 0.19065353224252915,
+      "macro": 0.7555555555555555,
+      "n": 23,
+      "nll": 0.7314649117939394
+    },
+    "sha": {
+      "brier": 0.7015309348601393,
+      "class_group_macro": {
+        "0": 0.5,
+        "1": 0.4,
+        "2": 0.375,
+        "3": 0.1111111111111111
+      },
+      "class_micro": {
+        "0": [
+          2,
+          4
+        ],
+        "1": [
+          3,
+          7
+        ],
+        "2": [
+          3,
+          6
+        ],
+        "3": [
+          1,
+          6
+        ]
+      },
+      "correct": 9,
+      "ece": 0.08012786821908228,
+      "macro": 0.34652777777777777,
+      "n": 23,
+      "nll": 1.2809003944221982
+    },
+    "simhash": {
+      "brier": 0.7470236609105864,
+      "class_group_macro": {
+        "0": 0.25,
+        "1": 0.7,
+        "2": 0.25,
+        "3": 0.4444444444444444
+      },
+      "class_micro": {
+        "0": [
+          1,
+          4
+        ],
+        "1": [
+          5,
+          7
+        ],
+        "2": [
+          1,
+          6
+        ],
+        "3": [
+          2,
+          6
+        ]
+      },
+      "correct": 9,
+      "ece": 0.2658697704035775,
+      "macro": 0.4111111111111111,
+      "n": 23,
+      "nll": 1.5260934657242091
+    },
+    "wrong_source": {
+      "brier": 0.8831631465415972,
+      "class_group_macro": {
+        "0": 0.75,
+        "1": 0.4,
+        "2": 0,
+        "3": 0.3333333333333333
+      },
+      "class_micro": {
+        "0": [
+          3,
+          4
+        ],
+        "1": [
+          3,
+          7
+        ],
+        "2": [
+          0,
+          6
+        ],
+        "3": [
+          1,
+          6
+        ]
+      },
+      "correct": 7,
+      "ece": 0.34999288183316185,
+      "macro": 0.37083333333333335,
+      "n": 23,
+      "nll": 1.7706700464572378
+    }
+  },
+  "train": 95,
+  "validation": 28
+}
