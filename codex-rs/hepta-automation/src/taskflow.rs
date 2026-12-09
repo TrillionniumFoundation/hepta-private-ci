@@ -995,7 +995,7 @@ impl AutomationStore {
         // Keep this audit in the same transaction as the projection update so
         // no concurrent writer can alter the chain between verification and
         // the eventual append.
-        verify_taskflow_event_chain_tx(&mut tx, &run).await?;
+        let fence_history = verify_taskflow_event_chain_tx(&mut tx, &run).await?;
         if run.state.terminal() {
             return Err(TaskFlowError::Conflict(
                 "terminal TaskFlow run cannot be claimed".to_string(),
@@ -1053,12 +1053,13 @@ impl AutomationStore {
                 "provider absence must be durably requeued before run takeover".to_string(),
             ));
         }
-        if let Some(previous_generation) = run.generation
+        // A requeue clears the projection fence, not the verified history.
+        if let Some(previous_generation) = fence_history.generation
             && fence.generation <= previous_generation
         {
             return Err(TaskFlowError::StaleFence);
         }
-        if let Some(previous_epoch) = run.owner_epoch
+        if let Some(previous_epoch) = fence_history.owner_epoch
             && fence.owner_epoch < previous_epoch
         {
             return Err(TaskFlowError::StaleFence);
@@ -1911,10 +1912,15 @@ const TASKFLOW_EVENT_CHAIN_QUERY: &str =
             owner_id, owner_epoch, generation, fencing_token
      FROM taskflow_events WHERE owner_agent_id = ? AND run_id = ? ORDER BY event_seq";
 
+pub(crate) struct TaskFlowFenceHistory {
+    owner_epoch: Option<u64>,
+    generation: Option<u64>,
+}
+
 pub(crate) async fn verify_taskflow_event_chain_tx(
     tx: &mut sqlx::Transaction<'_, sqlx::Sqlite>,
     run: &TaskFlowRun,
-) -> Result<(), TaskFlowError> {
+) -> Result<TaskFlowFenceHistory, TaskFlowError> {
     let rows = sqlx::query(TASKFLOW_EVENT_CHAIN_QUERY)
         .bind(run.owner_agent_id.as_str())
         .bind(&run.run_id)
@@ -1988,7 +1994,7 @@ pub(crate) async fn load_taskflow_run_tx(
 fn verify_taskflow_event_rows(
     run: &TaskFlowRun,
     rows: &[sqlx::sqlite::SqliteRow],
-) -> Result<(), TaskFlowError> {
+) -> Result<TaskFlowFenceHistory, TaskFlowError> {
     if rows.is_empty() {
         return Err(corrupt("TaskFlow run has no event history"));
     }
@@ -2192,7 +2198,10 @@ fn verify_taskflow_event_rows(
             ));
         }
     }
-    Ok(())
+    Ok(TaskFlowFenceHistory {
+        owner_epoch: maximum_owner_epoch,
+        generation: maximum_generation,
+    })
 }
 
 /// Audits every TaskFlow row during automation-store open.  The regular
