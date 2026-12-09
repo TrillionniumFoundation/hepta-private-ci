@@ -1,0 +1,16 @@
+{
+  "request_id": "hepta-finite-independent-beam-043f-20261209-kaggle-v1",
+  "provider": "kaggle",
+  "state": "COLLECTED",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "COMPLETE"
+  },
+  "intent_source_sha256": "db16f666b486ad921a50b4b7813f87874a5fc0af2f7c83a140c44e7d2277ae3e",
+  "execution_source_sha256": "fbcef88dbb830bf35147cf71d7c0544fc09e789fcd36b01614f2f80675280422",
+  "execution_manifest_sha256": "7245c2632c4eaa007a8ef06f21d6f56a7bae7164f078c6e8693370d97e34911c",
+  "missing_expected_artifacts": [],
+  "qualifications": "The first remote execution-control launch was unobserved and the execution sentinel did not exist. An invalid status subcommand and inspect --json errored before a valid inspect showed PLANNED. Canonical execute for this single original request reported RUNNING and one submit receipt. A separate read-only inspect launcher was unobserved. A later valid inspect observed REMOTE_TERMINAL/COMPLETE and the formal collect returned COLLECTED. No new provider request or model run was issued in reconciliation."
+}

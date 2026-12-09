@@ -1,0 +1,66 @@
+{
+  "state": "matched",
+  "cross_arm_identical_policy_case_records": 240,
+  "physical_policy_case_evaluations_both_arms": 480,
+  "physically_recomputed_initial_priors_both_arms": 64,
+  "charged_by_arm": {
+    "ordinary": {
+      "physical_prior_fits": 32,
+      "physical_policy_cases": 240,
+      "physical_shared_or_private_proposals": 364,
+      "initialization_macs": 37148672,
+      "adaptation_macs": 5761508,
+      "outer_macs": 38970880,
+      "wall_ns": 1334993788,
+      "cpu_ns": 1277341484,
+      "maxrss_kib": 65616,
+      "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+      "numpy": "2.1.3"
+    },
+    "repository": {
+      "physical_prior_fits": 32,
+      "physical_policy_cases": 240,
+      "physical_shared_or_private_proposals": 364,
+      "initialization_macs": 37148672,
+      "adaptation_macs": 5761508,
+      "outer_macs": 38970880,
+      "wall_ns": 1284696099,
+      "cpu_ns": 1282524426,
+      "maxrss_kib": 65872,
+      "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+      "numpy": "2.1.3"
+    }
+  },
+  "seed_clusters": {
+    "training": 4,
+    "validation": 4,
+    "fresh_confirmation": 0
+  },
+  "training_candidates_per_arm": 12,
+  "validation_rows_per_arm": 3,
+  "lineage": [
+    "47b13e9834402a4fda7768f57c727365817b9a3b1930cc0ffa24d19163e37c73",
+    "32df7775f94283eec5d055b5e250e2ed29bcc18cbad2070279ce5f9132e57710",
+    "679f6ff3bc6e1f4645ca961b5c90f382cb84d842ff7a98b3e7b46ecc97f21639"
+  ],
+  "selected_program": {
+    "development_rows": 32,
+    "private_rows": 16,
+    "private_scale": 1.0,
+    "residual_threshold": 0.2,
+    "shared_rows": 16
+  },
+  "promoted": "679f6ff3bc6e1f4645ca961b5c90f382cb84d842ff7a98b3e7b46ecc97f21639",
+  "raw_artifacts": {
+    "finite-ordinary.json.gz": {
+      "bytes": 22966,
+      "sha256": "73ef4f7438e4a4db289ca6aa116ba570051816faefa8965e806ded8a0d59c4c9"
+    },
+    "finite-repository.json.gz": {
+      "bytes": 22965,
+      "sha256": "88c19b68bafb226f416b3d73527fa638ab78d2f2afd91f30acd08ba59f659f26"
+    }
+  },
+  "frozen_source_sha256": "db16f666b486ad921a50b4b7813f87874a5fc0af2f7c83a140c44e7d2277ae3e",
+  "independent_reduction": "Python standard library arithmetic mean, original decision recomputed independently per arm. Every per-case observation object is strictly equal across arms including all three prediction digests and both losses, candidate/selected digests and measured adaptation/outer MACs."
+}

@@ -1,0 +1,75 @@
+{
+  "budget": {
+    "arms": 2,
+    "confirmation_evaluations": 0,
+    "per_arm_compressed_artifact_cap": 122880,
+    "per_arm_max_policy_proposals": 480,
+    "per_arm_train_priors": 16,
+    "per_arm_training_policy_case_fits": 192,
+    "per_arm_valid_priors": 16,
+    "per_arm_validation_policy_case_fits": 48,
+    "per_arm_wall_timeout_s": 210,
+    "per_case_original_adaptation_mac_cap": 2000000,
+    "router_artifact_count": 2,
+    "total_model_arms": 2,
+    "training_seed_clusters": 4,
+    "validation_seed_clusters": 4
+  },
+  "cost": "Report physical priors, all program-case fits/proposal fits, adaptation/outer/init MAC and cold-process wall/CPU/RSS including both arms separately. No inference of statistical improvement from repeated same seeds.",
+  "decision": "First compare sealed raw digests, generated roster, both chosen lineage digests, promoted digest, every initial and fitted identity, all proposal and prediction digests, costs, clean and noisy MSE, and old function guards across independently run children. Any disagreement remains open; no repeated seeds for a preferred result. Fixed rank and zero optimism claims. If equal, equivalence on these 480 policy-case evaluations. The inductive theorem assumes deterministic identical grammar, exact scores/costs, fixed baseline, identical tie ordering and comparable finite decision data.",
+  "primary_question": "With a separately written two-stage grammar, live independent winner and no evolutionary candidate list, does ordinary constrained search regenerate all twelve candidates and both selected generations under a matched evaluator?",
+  "schema": "hepta.finite.independent.generation.predeclared.v1",
+  "scope": "Finite Gaussian numerical allocator. No new efficacy observations on unseen tasks; no changes to the search mechanism while it runs. Raw per-case A0/A1/B errors, prediction digests, chosen and rejected model digests and costs allow recomputation of both selections, not reconstruction of full weight arrays on their own. This study omits checkpoint IO/cold timings and does not compare end-to-end production speed.",
+  "shared_protocol": "Original Python generator, learned prior, subspace fitting and measured resource policy are used. The repository arm extracts original select AST unchanged; ordinary arm recomputes admissibility and tie ordering. Each child starts in an empty separate work directory and independently computes priors and all candidate observations from identical fixed input seeds. No cross-arm artifact goes into either child.",
+  "source_commit": "ba31fbf3e0e0f63bb123a686159cf2077d76e068",
+  "source_inputs": [
+    {
+      "git_blob_sha1": "00410bf8ad4ef7081a1e1e175a27fd29c9a8593f",
+      "path": "hepta_cells/__init__.py",
+      "sha256": "471b32b04b9cdd19a98294318d7e6be23c4737e0dc27ab646b5dc2fffe6cd2d1",
+      "size": 79
+    },
+    {
+      "git_blob_sha1": "167d4ba88349b7a6826e1f6f7082c2f5f6555609",
+      "path": "hepta_cells/semantic.py",
+      "sha256": "134dcbd903cea0d1bbeae28e13209d7d65a047dd6614f7c6136fd9adf617ca5c",
+      "size": 24227
+    },
+    {
+      "git_blob_sha1": "7a935c01c4dd48367fc46a613a9268af8ab16a7a",
+      "path": "hepta_cells/plastic_bank.py",
+      "sha256": "ddeddeb310d0d5e2e9ce219c2d02f68f356e75879f0c99c33be4f8d963d83cad",
+      "size": 10673
+    },
+    {
+      "git_blob_sha1": "85e526c858dda3f7130e17e863682335ebc045f3",
+      "path": "hepta_cells/retention.py",
+      "sha256": "d0d581d8fe797d92b7ce81b0d21b6a3877d51bc7d1923385fe0ca59ef0e925cb",
+      "size": 17721
+    },
+    {
+      "git_blob_sha1": "df74eb19c8cdf608bc5591aab325f64ee7e2bc56",
+      "path": "hepta_cells/subspace_retention.py",
+      "sha256": "58ada3a2ac1e64731a308ce1069aeeec46be0f6893fd74375d913915fa80c9c1",
+      "size": 8844
+    },
+    {
+      "git_blob_sha1": "dd012b4ac1274d7709d16597aa77a899d831763d",
+      "path": "hepta_cells/improvement_program.py",
+      "sha256": "42076dfb447fcf9cbcb21e688e38c66484ade9786a32b68242ed7f08b996cc9d",
+      "size": 8223
+    },
+    {
+      "git_blob_sha1": "c65cf2c9ab2f1fb5cf8c27d032e3cab4b6416031",
+      "path": "original_improvement_study.py",
+      "sha256": "4d9b7d4a2cf504317d98a58ec21f64f70203492b9054ada62af00180d5648614",
+      "size": 19823
+    },
+    {
+      "git_blob_sha1": "526c9a6866d5809f9bcb8937dd3cac81a8b60188",
+      "path": "FINITE_IMPROVEMENT_PLAN.json",
+      "sha256": "13bd1b41672e6605ca95d7a1d34635c1001237cda0e40ea1af00673e2f76893e",
+      "size": 1990
+    }
+  ]
+}
