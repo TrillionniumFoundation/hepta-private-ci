@@ -201,3 +201,47 @@ fn observed_turn_export_requires_one_explicit_absolute_path() {
         "--observed-turn-output must be absolute"
     );
 }
+
+#[test]
+fn local_research_requires_its_own_absolute_task_config() {
+    let args = |items: &[&str]| items.iter().map(|v| (*v).to_owned()).collect::<Vec<_>>();
+    assert_eq!(
+        parse(args(&[
+            "--profile",
+            "local-research-neuron",
+            "--task-config",
+            ABSOLUTE_JOURNAL_PATH
+        ]))
+        .unwrap(),
+        Invocation::LocalResearchNeuron(PathBuf::from(ABSOLUTE_JOURNAL_PATH))
+    );
+    assert!(
+        parse(args(&[
+            "--profile",
+            "local-research-neuron",
+            "--task-config",
+            "relative"
+        ]))
+        .is_err()
+    );
+    assert!(
+        parse(args(&[
+            "--profile",
+            "native-app-server",
+            "--task-config",
+            ABSOLUTE_JOURNAL_PATH
+        ]))
+        .is_err()
+    );
+    assert!(
+        parse(args(&[
+            "--profile",
+            "local-research-neuron",
+            "--task-config",
+            ABSOLUTE_JOURNAL_PATH,
+            "--agent-id",
+            "agent-1"
+        ]))
+        .is_err()
+    );
+}
