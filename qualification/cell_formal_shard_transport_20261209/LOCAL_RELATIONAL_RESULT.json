@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.synthetic-valid-ledger-projection.v1",
+  "cases": [
+    {
+      "name": "two",
+      "artifacts": 2,
+      "declared_bytes": 16019,
+      "empty": 0,
+      "manifest_column_bytes": 44,
+      "projected_row_same": true
+    },
+    {
+      "name": "nineteen",
+      "artifacts": 19,
+      "declared_bytes": 1656483,
+      "empty": 4,
+      "manifest_column_bytes": 2280,
+      "projected_row_same": true
+    }
+  ],
+  "formal_installed_selector_local_attempt": "DISPATCH_PATH_UNSAFE, rejected before SQL; gate untouched",
+  "verbatim_selector_sha256": "0eeba60aa2e67edda47cf6cf1f6645848b0d399acb70cb3b1264ab4aeb0ceb99",
+  "scope": "Independent Python/SQLite reproduction of fixed column presence/read projection on legal synthetic rows; not a pass of the full installed dispatcher. No real ledger queried, no byte corpus read, no runtime change. Actual common production error remains unattributed.",
+  "runtime_calls": 0,
+  "models": 0
+}

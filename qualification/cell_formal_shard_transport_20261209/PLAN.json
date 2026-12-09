@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.evidence.transport.pre-registration.v1",
+  "source": "Pure standard-library deterministic synthetic bytes, freshly generated from publicly recorded domain/index strings by SHAKE-256; zero old HMM bytes.",
+  "request_id": "hepta-hmm-artifact-shards-043f-20261209-colab-v4",
+  "authorized_account": "sunfo",
+  "provider": "colab",
+  "account_identity_sha256": "1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9",
+  "accelerator": "cpu",
+  "automatic_rotation": false,
+  "formal_plan_must_report": {
+    "authenticated": true,
+    "profile_binding_ready": true,
+    "active_runtime_count": 0,
+    "ready": true
+  },
+  "runtime": {
+    "implementation": "CPython",
+    "executable": "/usr/bin/python3",
+    "sys_version": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "version_info": [
+      3,
+      13,
+      18,
+      "final",
+      0
+    ]
+  },
+  "prior_reference": {
+    "offline_module_sha256": "3fb1d3418dc44b6e261021a752f780abcf1b133b33b51af3edd483a2ba51f6ec",
+    "offline_archive_sha256": "fa41953bd9c6f31a2a210e13e7545788f458af9ef736a31b4084f9e067a8a316",
+    "previous_small_collect_adapter_job": "a722e30d-21f7-4c20-85bb-312e008ba86b",
+    "previous_small_collect_released": "2026-12-09T00:50:32.387643+00:00"
+  },
+  "predeclared_body_bytes": 1522816,
+  "body_sha256": "75169c1862aa4eb3dffc65f74c7059eb0805b151ae9b92235c50711f2d0858d0",
+  "manifest_sha256": "a1928557bd46ce5f97c7fc8241af659658a02f1245b2f40845b3ca4a9dff430c",
+  "max_single_file": 131072,
+  "slots": 16,
+  "parities": 1,
+  "positive_full_data_parts": 11,
+  "last_nonempty_bytes": 81024,
+  "zero_byte_slots": 4,
+  "total_declared_outputs": 19,
+  "files": [
+    "evidence-part-00.bin",
+    "evidence-part-01.bin",
+    "evidence-part-02.bin",
+    "evidence-part-03.bin",
+    "evidence-part-04.bin",
+    "evidence-part-05.bin",
+    "evidence-part-06.bin",
+    "evidence-part-07.bin",
+    "evidence-part-08.bin",
+    "evidence-part-09.bin",
+    "evidence-part-10.bin",
+    "evidence-part-11.bin",
+    "evidence-part-12.bin",
+    "evidence-part-13.bin",
+    "evidence-part-14.bin",
+    "evidence-part-15.bin",
+    "evidence-xor-parity.bin",
+    "evidence-manifest.json",
+    "transport-summary.json"
+  ],
+  "format": "Use the already frozen V2 module encode() in the cloud. Precompute and pin all 19 output lengths and byte hashes locally via independent raw-byte parity before creating any provider plan. Formal router reports and collected bytes must agree. No active erasures or mutations of cloud artifacts.",
+  "budget": {
+    "formal_plans": 1,
+    "formal_executes": 1,
+    "formal_collections": 1,
+    "provider_timeout_s": 85,
+    "max_collect_bytes": 4194304,
+    "model_calls": 0,
+    "optimizer_calls": 0,
+    "random_draws": 0,
+    "new_scientific_N": 0
+  },
+  "gate": "All 19 named files, including the four empty declared data slots, arrive through the official collect and match each precommitted SHA and provider-receipted SHA; full reconstructed payload hash and independent parity match. Missing/corrupt -> FAIL or UNKNOWN where unavailable. Do not replace the submission.",
+  "scope": "Delivery for this prescribed size/shape/account/point in time. Other volumes, future availability, original HMM archive and learner accuracy remain unresolved."
+}
