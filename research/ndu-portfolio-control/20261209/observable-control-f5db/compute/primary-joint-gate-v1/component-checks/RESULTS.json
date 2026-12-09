@@ -1,0 +1,85 @@
+{
+  "OS_issues": 0,
+  "alpha_reservations": 0,
+  "cases": [
+    {
+      "case": "canonical_preflight_is_read_only",
+      "passed": true
+    },
+    {
+      "case": "same_basename_replacement_family",
+      "exception": "ValueError",
+      "message": "The single absolute persistent alpha family cannot be replaced or aliased",
+      "refused": true
+    },
+    {
+      "case": "unregistered_existing_history",
+      "exception": "ValueError",
+      "message": "Persistent alpha history changed before this candidate",
+      "refused": true
+    },
+    {
+      "case": "already_used_slot_even_if_history_matches",
+      "exception": "ValueError",
+      "message": "The frozen candidate alpha slot was already used",
+      "refused": true
+    },
+    {
+      "case": "three_pinned_objects_and_final_check_order",
+      "passed": true
+    },
+    {
+      "case": "platform_exit_not_successful",
+      "exception": "ValueError",
+      "message": "A successful authoritative platform exit is a separate required precondition",
+      "refused": true
+    },
+    {
+      "case": "changed_inventory_pin",
+      "exception": "ValueError",
+      "message": "Pinned primary completion, result, or raw inventory changed",
+      "refused": true
+    },
+    {
+      "case": "failed_even_when_all_success_files_exist",
+      "exception": "ValueError",
+      "message": "A failed or partial execution cannot expose a usable choice",
+      "refused": true
+    },
+    {
+      "case": "inventory_IO_failure_no_marker",
+      "exception": "ValueError",
+      "message": "Aliased evidence object",
+      "refused": true
+    },
+    {
+      "case": "last_identity_failure_no_marker",
+      "exception": "ValueError",
+      "message": "Synthetic final identity changed after inventory",
+      "refused": true
+    },
+    {
+      "case": "physical_deadline_before_callback",
+      "exception": "ValueError",
+      "message": "Frozen physical deadline reached; no accepted or budget-exhausted result",
+      "refused": true
+    },
+    {
+      "case": "complete_callback_over_budget_keeps_raw_without_return",
+      "exception": "ValueError",
+      "message": "Complete callback exceeded native evidence cutoff; no capital commit",
+      "refused": true
+    },
+    {
+      "case": "unknown_callback_error_propagates",
+      "exception": "SyntheticCallbackError",
+      "message": "Unknown callback error must propagate",
+      "refused": true
+    }
+  ],
+  "neural_forwards": 0,
+  "not_evidence_of_main_scientific_acceptance": true,
+  "primary_gate_calls": 0,
+  "status": "complete_deterministic_components_only",
+  "synthetic_claim_exists_only_in_removed_temporary_fixture": true
+}
