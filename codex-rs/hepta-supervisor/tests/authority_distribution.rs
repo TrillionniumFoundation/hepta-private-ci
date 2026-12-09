@@ -23,8 +23,8 @@ const AGENT_ID: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
 fn pinned_bundle_rotation_rejects_predecessor_and_accepts_current_signer() -> anyhow::Result<()> {
     let envelope = h7_envelope()?;
     let agent = AgentId::parse(AGENT_ID).context("fixed AgentId")?;
-    let old_signer =
-        H7H89ProductionGrantSigner::from_seed("release-policy", 3, [3; 32]).context("old signer")?;
+    let old_signer = H7H89ProductionGrantSigner::from_seed("release-policy", 3, [3; 32])
+        .context("old signer")?;
     let current_signer = H7H89ProductionGrantSigner::from_seed("release-policy", 4, [4; 32])
         .context("current signer")?;
     let h7_signer = H7ArtifactSigner::from_seed("h7-policy", 9, [7; 32]).context("H7 signer")?;
@@ -39,7 +39,8 @@ fn pinned_bundle_rotation_rejects_predecessor_and_accepts_current_signer() -> an
     .context("bundle")?;
     let dir = tempfile::tempdir().context("temporary directory")?;
     let path = dir.path().join("authority-bundle.json");
-    std::fs::write(&path, bundle.to_json_bytes().context("bundle JSON")?).context("write bundle")?;
+    std::fs::write(&path, bundle.to_json_bytes().context("bundle JSON")?)
+        .context("write bundle")?;
     let (_, verifier) = ProductionAuthorityBundle::load_pinned(&path, &bundle.bundle_sha256)
         .context("load pinned bundle")?;
 
@@ -82,8 +83,8 @@ fn wrong_signer_stale_grant_and_authority_epoch_rollover_fail_closed() -> anyhow
     let agent = AgentId::parse(AGENT_ID).context("fixed AgentId")?;
     let current_signer = H7H89ProductionGrantSigner::from_seed("release-policy", 4, [4; 32])
         .context("current signer")?;
-    let wrong_signer =
-        H7H89ProductionGrantSigner::from_seed("other-policy", 4, [8; 32]).context("wrong signer")?;
+    let wrong_signer = H7H89ProductionGrantSigner::from_seed("other-policy", 4, [8; 32])
+        .context("wrong signer")?;
     let h7_signer = H7ArtifactSigner::from_seed("h7-policy", 9, [7; 32]).context("H7 signer")?;
     let bundle = ProductionAuthorityBundle::new(
         current_signer.signer_id(),
