@@ -407,6 +407,10 @@ pub enum NeuronRuntimeError {
     NoPendingReconciliation,
     PreparedOwnerMismatch,
     PreparedInputMismatch,
+    InferenceInFlight,
+    InferenceAttemptMismatch,
+    InferenceDeadlineExpired,
+    InferenceReadbackPending,
     /// A caller-supplied model callback is not a product inference-control adapter.
     MissingFinalUseAuthorization,
     Binding(crate::NeuronRuntimeBindingErrorV2),

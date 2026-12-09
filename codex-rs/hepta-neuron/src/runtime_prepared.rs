@@ -21,6 +21,7 @@ use crate::runtime_types::*;
 /// a checkpoint. Reopening even the same journal creates a different owner.
 /// Dropping a token performs no journal or witness operation.
 pub struct PreparedNeuronTickV1 {
+    pub(super) inference_nonce: Option<u64>,
     owner: Weak<()>,
     config: NeuronRuntimeConfigV1,
     input: NeuronTickInputV1,
@@ -69,9 +70,21 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
         model: &mut impl NeuronModelPort,
         input: NeuronTickInputV1,
     ) -> Result<PreparedNeuronTickV1, NeuronRuntimeError> {
+        self.inference.require_idle()?;
         let (request, expected_anchor) = self.preflight(&input)?;
         let started = Instant::now();
         let model = model.execute(&request)?;
+        self.prepare_output_for_request(input, &request, expected_anchor, model, started)
+    }
+
+    pub(super) fn prepare_output_for_request(
+        &self,
+        input: NeuronTickInputV1,
+        request: &NeuronModelRequestV1,
+        expected_anchor: Option<JournalAnchor>,
+        model: NeuronModelOutputV1,
+        started: Instant,
+    ) -> Result<PreparedNeuronTickV1, NeuronRuntimeError> {
         validate_model_output(&self.config, &model)?;
         let tick = SparseTick {
             scope_digest: subject_scope_digest(&input.subject_id)?,
@@ -95,6 +108,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             execution_micros,
         )?;
         Ok(PreparedNeuronTickV1 {
+            inference_nonce: None,
             owner: Arc::downgrade(&self.owner_incarnation),
             config: self.config.clone(),
             input,
@@ -121,6 +135,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
         {
             return Err(NeuronRuntimeError::PreparedOwnerMismatch);
         }
+        self.inference.check_commit(prepared.inference_nonce)?;
         let (request, expected_anchor) = self.preflight(&prepared.input)?;
         if request.input_digest != prepared.tick.input_digest
             || expected_anchor != prepared.expected_anchor
@@ -128,9 +143,13 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             return Err(NeuronRuntimeError::PreparedInputMismatch);
         }
         validate_model_output(&self.config, &prepared.model)?;
+        self.inference.check_commit(prepared.inference_nonce)?;
         let receipt = self
             .journal
             .commit(prepared.input.checkpoint_digest, &prepared.tick)?;
+        // Durable journal advancement transfers any CAS uncertainty to the
+        // existing pending-witness reconciliation protocol.
+        self.inference.journal_advanced();
         // The private token and exact frontier bind the deterministic preview
         // to this recomputation. No caller-controlled checkpoint is imported.
         let mut output = prepared.output;
@@ -202,7 +221,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
         }
     }
 
-    fn preflight(
+    pub(super) fn preflight(
         &self,
         input: &NeuronTickInputV1,
     ) -> Result<(NeuronModelRequestV1, Option<JournalAnchor>), NeuronRuntimeError> {
