@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.fsdd.spoken-digits.preexecution.independent-audio-and-method-review.v1",
+  "scientific_source_sha256": "87ca256075fff8f883199a392155a340fcb6b3286ea57864e009ce4474c0e673",
+  "protocol_sha256": "e74bd546edbb4c50daee4289436b6970d716e37f28099c91864c06a053cc6ef0",
+  "working_tree_root_frozen_prior": "NATIVE_ORDER_DELIVERY_PROTOCOL_V1 d7ba29133c7164c5f461ad98b552a99699d5f6346435f1c5fbedb78230a03c7c and its matching LOCAL_PATHS.json",
+  "actual_complete_audio_inspection": {
+    "cases_seen": 420,
+    "complete_pcm_frame_length_verified": 420,
+    "declared_trial_plus_role_seed_count": 126,
+    "distinct_decoded_pcm_sha256": 420,
+    "distinct_seed_count": 126,
+    "failures": [],
+    "frame_count_range": [
+      1148,
+      10504
+    ],
+    "git_data_commit": "26eb9aaf76e81b692f806f9140c2d2777410d7a1",
+    "headers": {
+      "('NONE', 8000, 1, 2)": 420
+    },
+    "manifest_sha256": "bb1d44244adc7e8001ef5357630f096d3faa7b84fd4c873ca62f08777d554c73",
+    "new_neural_calls": 0,
+    "new_provider_calls": 0,
+    "nonconstant_pcm": 420,
+    "peak_absolute_sample_range": [
+      605,
+      29183
+    ],
+    "per_digit_counts": {
+      "evaluation": 10,
+      "train": 32
+    },
+    "speaker_counts": {
+      "evaluation_theo": 50,
+      "evaluation_yweweler": 50,
+      "train_george": 80,
+      "train_jackson": 80,
+      "train_lucas": 80,
+      "train_nicolas": 80
+    },
+    "whole_file_git_blob_sha1_and_sha256_verified": 420
+  },
+  "reviewed_interfaces": [
+    "42 speaker/repetition strata each contain all ten digits; identical trial-role innovations are used within stratum across arms/stages. Native model only receives audio/public tensors. Two distinct core roles feed a paired conditional product, one later emission role is common across stages. Group-level blind cap at best 10/100 for greedy and delivered labels follows directly.",
+    "Native features are the actual concatenated shared state and text slot; native output head logits checked against both outputs for every registered two-path core condition before fitting. Original real 5200-parameter text emission alone is trainable. Persistent and nonpersistent frozen buffers are checked.",
+    "The head probabilities are the normalized exp(logsoftmax) categorical weights of the registered two-head emission. The complete-class collision is computed by the cross-product of marginal overlaps at the two distinct recorded core draws. This is not a same-core squared prediction. q targets the finite input population and independent core law in expectation; H is reported as a plug-in finite-core estimate.",
+    "Shared 60-update CE warmup, exact same starting snapshot for separate 140-update CE and proper-score branches, fresh identical Adam state and lr, and both 200-step endpoints reported. Per-arm 340 updates; all three arms total 1020 updates, 2820 physical core steps with replays, 1200 real emissions with 4800 media.",
+    "The waveform input integrates over 1024 equal duration bins; the alternative uses a 256-sample Hann window, 32 fixed time positions and 32 four-bin positive-frequency bands. Both transform to the same 1024-dimensional original input, with no learned feature fitting on held-out recordings.",
+    "The two evaluation speakers and paired fixed draws support descriptive comparisons. The trained projection uses real FSDD utterances and a text-only terminal score under fixed shared generation. No test results used for this preexecution review."
+  ],
+  "operational_scope": "This is an independent source and original-audio audit. It checks no neural outcome and authorizes no additional provider action."
+}
