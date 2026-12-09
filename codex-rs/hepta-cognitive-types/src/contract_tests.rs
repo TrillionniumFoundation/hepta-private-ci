@@ -304,6 +304,37 @@ fn ctype_02_asset_extent_and_identity_fail_closed() {
 }
 
 #[test]
+fn structured_selector_admission_checks_escapes_without_changing_wire_v1() {
+    let mut span = text_span();
+    span.modality = ModalityKindV1::StructuredData;
+    let manifest = AssetManifestV1 {
+        asset_sha256: span.asset_sha256,
+        modality: span.modality,
+        extent: AssetExtentV1::StructuredData,
+        preprocessor_manifest_sha256: span.preprocessor_manifest_sha256,
+    };
+
+    for pointer in ["", "/", "/field~0name/~1part", "/é~01"] {
+        span.range = SpanRangeV1::JsonPointer {
+            pointer: pointer.to_owned(),
+        };
+        assert_eq!(validate_span_against_manifest_v1(&manifest, &span), Ok(()));
+    }
+    for pointer in ["/field~", "/field~2", "/é~~0"] {
+        span.range = SpanRangeV1::JsonPointer {
+            pointer: pointer.to_owned(),
+        };
+        let wire = encode_wire_v1(&span).expect("legacy wire remains encodable");
+        let historical = decode_wire_v1::<ModalitySpanRefV1>(&wire).expect("read historical wire");
+        assert_eq!(historical, span);
+        assert_eq!(
+            validate_span_against_manifest_v1(&manifest, &historical),
+            Err(HnmfContractError::Invalid("JSON pointer escape"))
+        );
+    }
+}
+
+#[test]
 fn ctype_03_lifecycle_states_are_semantically_distinct() {
     let active = event();
     let mut superseded = active.clone();
