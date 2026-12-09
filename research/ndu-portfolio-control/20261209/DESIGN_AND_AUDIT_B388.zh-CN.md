@@ -341,7 +341,9 @@ emit requested modalities, decode the bytes, and return the actual files
 
 同批24棵新树也给每个固定输入64个独立首层子树。`prefix-subtree-eb-b388/` 采用 [Maurer–Pontil 2009 定理4](https://www.learningtheory.org/colt2009/papers/012.pdf)的经验 Bernstein 界，并补上深层 Jensen 偏差；所有递归区间、样本方差上界和数值舍入都向外处理。一次64单位观察、三个输入的总α为1/20；排除原观测及本次parity树。该价值读取不改变梯度目标 J_(8,4,4)，也没有先看到新结果再扩大样本预算。
 
-该资格的首次启动已明确终止于 `import torch` 的 `ModuleNotFoundError`，发生在全部新神经路径之前。原 source、PLAN、stderr 和平台终态保留；不是未知执行，也不是科学通过。只读检查发现原已成功解释器当前没有 Torch、NumPy、Pillow 依赖，尚不能推断何时或由谁改变。已开始在本任务独立目录恢复原精确依赖，恢复后仍须核对原环境并通过全部三棵完整树的数值同值门，不能放宽协议。
+该资格的首次启动已明确终止于 `import torch` 的 `ModuleNotFoundError`，发生在全部新神经路径之前，原 source、PLAN、stderr 和平台终态继续保留。后来在任务独立目录恢复Python3.12.3、Torch2.10.0+cpu、NumPy2.2.6、Pillow13.0.0，实际导入、依赖检查及官方Torch完整wheel SHA均通过；未改共享环境，也不推断原依赖何时或由谁消失。随后以原c4科学源码、27树人口及全部原种子执行单独恢复任务，正式成功。
+
+`neural-tree-gradient-rog-results-b388/` 的原RESULT为 `1aa8e565a4623e5865712cc423d1c2f89c7150f67ee359cdfb6a887b8778d179`：3456个完整输出、4536次core、13824媒体、27次encoder、72个完整55块梯度、0更新，科学wall136.493秒。三组whole-tree原对照各721项张量比较通过。三mask全部九组描述性方差比较保留，CV/raw全向量方差比约2.912e-12、1.575e-11、1.960e-11；每input仅八个独立整树梯度，不能外推总体无偏、学习收益或与另一目标的相对效率。新64首子树EB读取与固定J_(8,4,4)梯度目标保持区分，独立原数组复算另行记录。
 
 ### 随机 STOP 的拓扑与近总体 NDU 的低分枝估计
 
@@ -351,12 +353,36 @@ emit requested modalities, decode the bytes, and return the actual files
 
 `positive-rr-b388/` 另给出固定三次 shared、正收入 profile 的几何分枝估计。令 `M_t=f_t(M_(t+1))`、`r_t=c_t M_(t+1)/(beta_t+c_t M_(t+1))`，从独立正几何子数N构造 `T_t=M_t[1-product_j(1-Z_j/M_(t+1))]`。未截断时条件期望恰为总体 harmonic 递推，但没有固定工作量上界。执行候选把子数定义为 `min(N,5)`，完整保留尾质量，得到明确 capped 目标J⁴；这不是失败后丢掉大树。
 
-本三期 profile 的根样本范围为 `[8/19,16/19]`，与总体W更紧的先验范围不同。严格单侧偏差为 `0<=W-J⁴<=4.3050086677587354e-8`；每根最多125输出、155 core，解析期望约1.187498输出、3.360699 core。该成本尚不是实际神经时间或方差测量。已执行8个三期有理 profile、6种展开形状的156个联合世界及极端形状数学 callback；root 又以独立有限多项式展开和显式链式法则重算8个 profile 的值与导数，全部精确一致。新真实神经 adapter 已单独封存为 `neural-positive-rr-b388/`，两路独审与零神经组件通过，真实资格尚未完成；学习仍需另冻另跑。
+本三期 profile 的根样本范围为 `[8/19,16/19]`，与总体W更紧的先验范围不同。严格单侧偏差为 `0<=W-J⁴<=4.3050086677587354e-8`；每根最多125输出、155 core，解析期望约1.187498输出、3.360699 core。解析成本和实际执行分别记账。已执行8个三期有理 profile、6种展开形状的156个联合世界及极端形状数学 callback；root 又以独立有限多项式展开和显式链式法则重算8个 profile 的值与导数，全部精确一致。新真实神经 adapter `neural-positive-rr-b388/` 的完整实际资格现已完成；学习仍须另冻另跑。
 
-这个改写显著缩小了可证价值偏差，并允许在很少的期望分枝上接整树导数；它没有证明实际梯度方差、训练成功或总体梯度差。辅助形状必须在运行模型前独立抽取，常数与 cap 不随θ或结果改变。研究目标是J⁴，不能用 `E[1/T]` 代替总体 utility `1/E[T]`。随机乘积与去偏思想已有 [Moka–Kroese–Juneja 2019](https://www.informs-sim.org/wsc19papers/035.pdf)及 [Blanchet–Glynn 2015](https://web.stanford.edu/~glynn/papers/2015/BlanchetG15.html)等先例；这里的特定 harmonic 公式与 Hepta 接口自行推导核对，不声称一般方法首创。
+这个改写显著缩小了可证价值偏差，并允许在很少的期望分枝上接整树导数；数学推导本身没有证明训练成功或总体梯度差，实际样本方差另见下面的完整结果。辅助形状必须在运行模型前独立抽取，常数与 cap 不随θ或结果改变。研究目标是J⁴，不能用 `E[1/T]` 代替总体 utility `1/E[T]`。随机乘积与去偏思想已有 [Moka–Kroese–Juneja 2019](https://www.informs-sim.org/wsc19papers/035.pdf)及 [Blanchet–Glynn 2015](https://web.stanford.edu/~glynn/papers/2015/BlanchetG15.html)等先例；这里的特定 harmonic 公式与 Hepta 接口自行推导核对，不声称一般方法首创。
 
 
-`neural-positive-rr-b388/` 的独立新源d5b7d2e已把variable geometry接到完整live Hepta状态：三个强制单路径与原whole-path参考、一棵125叶最大几何控制、三个固定input各16次四独立root平均；52case、196candidate roots、55encoder、147个完整55块梯度、0更新。所有辅助形状须在任意NN前按精确有理Bernoulli预抽，raw/子树baseline/whole-product Gaussian CV分别在每root构造再平均。每input恰64个新完整root用固定Hoeffding加单侧Bcap读取NDU，不把相关叶当独立根。其数学期望总成本约359输出/818core；实际路径、方差和数值门必须等真实回执，不能预写通过。
+`neural-positive-rr-b388/` 的独立新源d5b7d2e把variable geometry接到完整live Hepta状态，现已在AI395完成全部52case、196candidate roots、55encoder、147个完整55块梯度、0更新。实际346输出、789core、1384媒体、51140服务积分，科学wall34.934秒；控制与primary仍各自保留。三个强制单路径与原whole-path参考、一棵125叶最大几何控制、三个固定input各16次四独立root平均，均按原计划执行。所有辅助形状在任意NN前预抽；raw、子树baseline和whole-product Gaussian CV在每root构造再平均。
+
+原RESULT `b49d079367c119799fbe999eb847370e4a1f7f65fcc22d98b38610bb235da820` 及其全部小回执见 `neural-positive-rr-ai395-results-b388/`。独立只读NumPy审计直接重读147个完整梯度档及九个summary，覆盖86725296个生成器坐标、2475个数组和11604个统计标量；最大scaled复算差分别4.591e-15和1.685e-14，centered与Gaussian-CV的实际text梯度数组差0。所有九比较保留，没有按方差筛选case。下表为每input16个四根均值梯度的全向量样本协方差trace：
+
+| mask | raw trace | 子树baseline trace | Gaussian CV trace | CV/raw |
+|---|---:|---:|---:|---:|
+| 1 | 162555882.9823 | 775123.8613 | 5.191685 | 3.194e-8 |
+| 8 | 69129122.9137 | 950461.6738 | 5.680434 | 8.217e-8 |
+| 15 | 40328154.3527 | 819003.3724 | 3.303523 | 8.192e-8 |
+
+每input恰64个新完整root，以固定Hoeffding加单侧Bcap得到条件总体utility区间：mask1 `[1.281420,1.619370]`、mask8 `[1.205364,1.499779]`、mask15 `[1.457705,1.911499]`，三input总alpha=.05。原始rational端点在回执中，独立审计用100位Decimal核对ln/sqrt外包与方向。它们在total law和独立基础创新假设下有效，不是模型改善或跨任务泛化证书。
+
+`neural-stopped-actor-b388/` 的9d23源也已在同一AI395完成真实随机STOP资格：29候选树、3原完整路径参考、32encoder、342输出、420core、548随机actor、65verify、1368媒体、33080积分，48个完整四块actor梯度，0更新。whole-subtree baseline相对raw的三mask全actor样本方差比分别3.847e-5、1.200e-4、1.946e-4；只有每input八棵独立树。停止后不追加收入，随机STOP本身保留score，proper risk用四首簇归一化测度及完整QQ，未把随机叶平铺。目标仍为有限J_(4,2,2)，其Jensen价值偏差界约.004376；这不是前述固定三shared的positive-RR目标，也未证明动态策略已经改善NDU。完整原小件见 `neural-stopped-actor-ai395-results-b388/`。
+
+### 下一轮实际NDU生成器学习
+
+`rr-constrained-training-b388/` 的72dc源已封：四臂为raw NDU、CV NDU、CV NDU加固定risk惩罚、CV NDU加动态dual；各两种创新、120步，55生成器块全部训练，actor/critic冻结。新组合资格以额外旁支明确检查risk只取四独立root的000路径、原路径逐包相等、全部55块risk梯度相等、组合梯度线性及text解析偏导。资格15次反传、0更新，通过后才允许64片960更新。
+
+八完整model/Adam/dual终点与祖先在FIT前冻结；18片FIT完成后固定proposal，再完整执行九模型18片确认，保留全部64描述性比较。rho=.65，lambda动态臂在[0,10]中以步长.1更新；这是有限非凸候选训练，不能替代约束证书。30个固定TRAIN输入轮转四epoch不是每步IID全局输入梯度。本轮仍待实际PREFLIGHT和完整101job终态，不预写学习收益，另需fresh-OS联合接受门。
+
+### 数值失败必须成为明确的新生成law
+
+`absorbing-numerical-law-b388/` 的67ff纯profile把数值失败定义为新符号⊥，不伪造图像或把失败case删掉。扩展kernel满足 `k(⊥,正常)=0`、`k(⊥,⊥)=1`，目标Q不含⊥，失败终端逆值为1；这里仍保留固定三逻辑时钟的偏好，不能与随机STOP后identity的另一profile混同。343个Gram二次型、45个完整law、81个带tag风险世界、三个RR cap分布和移动失败边界反例均经精确组件与独立审查。
+
+实际源码有一项新接线义务：`torch.is_grad_enabled()`会选择不同核心分支，而且导数诊断也可能拒绝一个值已生成的样本。直接把这些拒绝捕获成⊥会令grad与no_grad成为不同输出law。因此新contract必须固定共同采样/失败规则；现有成功资格不能证明此项已解决。参数相关失败边界还可能使旧hybrid梯度漏掉边界项，接受门可以容纳偏proposal，梯度正确性仍须另证。直接失败概率cap可加第三capital，同一input四root只能作为一个global统计块；这些实施建议尚未接真实神经adapter。
 
 在自然 GRID 的新回收报告中，640 段训练的中态分配 q 约 `.7670964`，同生成器强固定 q 约 `.7670980`，差异约 `1.53e-6`，8 个留出说话人中 5 个下降。这个量级不支持已获得可靠的动态优势。160→640 段的约 `.004002` 改善主要来自声音相关项；后续三词分布分析也表明单次 0/256 命中不能推出词原则上不可预测。这些为原报告与其哈希追回，本轮没有重跑完整 960 个原片。
 

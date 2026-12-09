@@ -21,22 +21,23 @@
 | 完整历史 law 与非线性 NDU 有限求解 | 有理有限族全局证书与独立枚举通过 | `harmonic-law-grid-b388/` | 1875完整策略、339 frontier、finite-family gap=0；不覆盖连续神经全局最优 |
 | 固定生成器下教师到actor的误差转移 | 路径KL、joint-risk和递归逆值界及压缩反例完成 | `actor-transfer-b388/` | 需共同生成器/合法支持/明确约束余量；0实际神经蒸馏，不覆盖同时更新生成器 |
 | 有限递归树的完整梯度身份 | 512精确世界、4 Gaussian组件和25负控通过 | `recursive-tree-training-b388/` | 训练对象J_n与总体W分开，有限树偏差与总体改进保护不能省略 |
-| 随机STOP的整树actor与正确输出law | 3468有理世界、18负控及独立审查完成 | `stopped-tree-actor-b388/` | 每叶沿途分枝权重、跨cluster风险、停止吸收均明确；尚无动态NDU神经接线 |
-| 递归期望的有限成本近无偏方案 | positive RR 的精确目标、单侧4.305e-8偏差与硬成本界完成 | `positive-rr-b388/` | 每根最多125输出/155core、期望约1.1875/3.3607；是数学计数，未测真实NN方差/训练 |
+| 随机STOP的整树actor与正确输出law | 纯数学及9d23真实29case/48actor梯度资格完成 | `stopped-tree-actor-b388/`、`neural-stopped-actor-b388/`、`neural-stopped-actor-ai395-results-b388/` | 实际342输出/420core/548actor/65verify；每叶沿途分枝权重、跨cluster风险、停止吸收明确；0更新，尚无动态NDU学习收益 |
+| 递归期望的有限成本近无偏方案 | positive RR数学与d5b7真实52case/147完整梯度均完成 | `positive-rr-b388/`、`neural-positive-rr-b388/`、`neural-positive-rr-ai395-results-b388/` | 实际346输出/789core；全部147原梯度及九summary独立NumPy复算通过；cap价值偏差不代表总体梯度相等 |
 | 真实神经状态与递归估值接线 | 完整prefix实际资格通过 | `neural-prefix-b388/`、`neural-prefix-results-b388/` | 387输出、513core、1548媒体与3次原路径parity；零更新，条件置信区间仍覆盖全允许范围 |
+| 原固定树完整梯度资格 | c4原源码经精确环境恢复后全27树成功 | `neural-tree-gradient-rog-results-b388/` | 3456输出/4536core/72完整55块梯度，三个721张量对照全过；原0NN导入失败保留，0更新；独立数组复算另记 |
 | 候选更新的顺序检验与NDU/risk联合门 | 有可执行受限实现、严格风险样本包络和组件证书 | `step-admission-b388/`、`step-betting-b388/`、`joint-ndu-risk-gate-b388/` | 绝对risk含QQ、RR候选偏差单侧保护、future alpha预算；真实神经候选尚未被联合门采用 |
 
 ## 正在推进、不能提前写成通过的项目
 
 | 阻断 | 已完成的具体工作 | 还需要什么证据 |
 |---|---|---|
-| 净学习的独立强确认 | 新0c91b1源已封：五原完整model/Adam、四预固定假设、最多2048IID块/82片、原native区间与全族资本 | 真实恢复/冻结与新独立确认仍待执行；旧探索结果已用于选择，不作为新证据 |
-| 数值核全域定义与误差 | v5实际原失败点门及31旧坐标门通过，完整两profile资格通过；原unknown仍隔离 | 统一尾部误差界或单独注册数值失败law；有限成功轨迹不能证明totality |
+| 净学习的独立强确认 | 新0c91b1源的五原完整model/Adam已真实冻结，四预固定假设的新2048块上限顺序实验已正式运行 | 全部预定停止规则及原native区间资本分析终态；旧探索结果已用于选择，不作为新证据，运行进度不是确认结论 |
+| 数值核全域定义与误差 | v5固定资格完成；67ff新数值失败吸收law纯数学/执行接口/站点清单已封并独审 | 新typed NN接线、primitive有界执行条件、grad/no_grad同law及参数相关失败边界；纯符号⊥设计和有限成功轨迹都不是totality证书 |
 | 风险约束从DEV迁移 | 完整分配器显示条件混合相对强固定增效用、降风险 | cap0.65三方案TEST全失败，cap0.70仅条件方案通过；需独立校准/稳健约束，不能据DEV可行宣称TEST保证 |
 | 动态反馈的可靠增益 | 原401e完整108片/247词/四120步/七模型/60比较完成；祖先改进同时保留marginal代价 | 两seed均未建立live优于完整历史或强固定STOP；需另外登记更有信息价值任务及联合generator/actor训练，不能改写本次负结果 |
 | 一般递归控制的逼近误差 | 有限全局参照与固定generator的教师→actor误差/约束证书已完成 | 实际神经蒸馏误差与更大连续类的grid/class逼近误差；不能将有限族gap0搬为一般神经全局最优 |
-| 真实神经递归 NDU 的统计精度 | 原CI无分辨率；64首子树EB候选与新64完整positiveRR-root Hoeffding+Bcap候选均已封 | 两种独立profile各需完整实际读取；新RR的数学低偏差不等于已观察统计精度，控制/旧树均排除 |
-| 真实神经递归 NDU 梯度与训练 | c4f3c7首次0NN环境失败待精确恢复；独立d5b7d2e positiveRR神经adapter/147完整梯度计划已封并两审通过 | 各源自身实际资格与完整回执、NDU真实更新、独立NDU/risk联合确认；尚无递归NDU训练收益 |
+| 真实神经递归 NDU 的统计精度 | 固定树新64首子树EB与新64完整RR-root Hoeffding+Bcap实际读取均完成；RR区间独立100位Decimal核对通过 | 这些是固定input当前模型的条件价值区间，尚非新候选改善/约束联合确认；随机STOP仅八树的区间仍很宽 |
+| 真实神经递归 NDU 训练 | 两种生成器完整树梯度和随机STOP actor资格已真实完成；72dc四臂/八run/120步NDU+proper-risk研究已封，101job阶段门与完整Adam/dual链两审通过 | 新组合PREFLIGHT15梯度、全部960真实更新及九模型确认，再做新独立联合接受门；不能把已通过梯度资格写成训练改善 |
 | 未知输入部署 | 四折已知目录可以逐 public digest 使用冻结表 | 预先固定统一模型／公开router／ensemble及独立未知来源评价；四折汇总不能自动成为一个部署模型 |
 | 自然语义与大模型尺度 | GRID旧报告及其原始hash已追回，识别到数据扩张改善、动态差异很小 | 可靠自然任务收益、长序列／开放词汇、跨来源校准、资源测量和实际规模验证 |
 
