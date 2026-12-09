@@ -1,0 +1,189 @@
+//! Controlled role keys and fault clock for the real C1 reconstruction fixture.
+//! No key or runtime/RSS/calibration fixture here is a deployed host authority.
+
+use std::os::unix::fs::DirBuilderExt;
+use std::sync::Arc;
+use std::sync::atomic::AtomicU64;
+use std::sync::atomic::Ordering;
+
+use codex_hepta_contracts::AuthorityClock;
+use codex_hepta_contracts::AuthorityFrontierStore;
+use codex_hepta_contracts::AuthorityTrustError;
+use codex_hepta_contracts::FileAuthorityFrontierStoreV1;
+use codex_hepta_contracts::FinalUseApproval;
+use codex_hepta_contracts::FinalUseAuthority;
+use codex_hepta_contracts::FinalUseControlEnvelopeV1;
+use codex_hepta_contracts::FinalUseControlProfileV1;
+use codex_hepta_contracts::FinalUseFrontier;
+use codex_hepta_contracts::FinalUseIssuerTrustKey;
+use codex_hepta_contracts::FinalUseRevocationUpdate;
+use codex_hepta_contracts::FinalUseRevocations;
+use codex_hepta_contracts::FinalUseTrustKey;
+use codex_hepta_contracts::SignedFinalUseApproval;
+use codex_hepta_contracts::SignedFinalUseRevocationUpdate;
+use ed25519_dalek::Signer;
+use ed25519_dalek::SigningKey;
+
+use super::support::Fixture;
+
+const ISSUER: &str = "fixture-reconstruction-issuer";
+const APPROVER: &str = "fixture-reconstruction-approver";
+const DISTRIBUTOR: &str = "fixture-reconstruction-distributor";
+
+pub(super) struct Clock(AtomicU64);
+
+impl Clock {
+    pub(super) fn set(&self, now: u64) {
+        self.0.store(now, Ordering::SeqCst);
+    }
+}
+
+impl AuthorityClock for Clock {
+    fn now_unix_ms(&self) -> Result<u64, AuthorityTrustError> {
+        Ok(self.0.load(Ordering::SeqCst))
+    }
+}
+
+pub(super) struct Frontier {
+    actual: FileAuthorityFrontierStoreV1<FinalUseFrontier>,
+    clock: Arc<Clock>,
+    pub(super) expire_after_cas: AtomicU64,
+}
+
+impl AuthorityFrontierStore<FinalUseFrontier> for Frontier {
+    fn load(&self, owner: &str) -> Result<FinalUseFrontier, AuthorityTrustError> {
+        self.actual.load(owner)
+    }
+
+    fn compare_and_set(
+        &self,
+        owner: &str,
+        expected: &FinalUseFrontier,
+        next: &FinalUseFrontier,
+    ) -> Result<(), AuthorityTrustError> {
+        self.actual.compare_and_set(owner, expected, next)?;
+        let expire = self.expire_after_cas.swap(0, Ordering::SeqCst);
+        if expire != 0 {
+            self.clock.set(expire);
+        }
+        Ok(())
+    }
+}
+
+pub(super) struct ControlledFixture {
+    pub(super) base: Fixture,
+    pub(super) clock: Arc<Clock>,
+    pub(super) frontier: Arc<Frontier>,
+    approver: SigningKey,
+    distributor: SigningKey,
+    _root: tempfile::TempDir,
+}
+
+impl ControlledFixture {
+    pub(super) fn new() -> Self {
+        let mut base = Fixture::new();
+        let root = tempfile::tempdir().expect("controlled owner roots");
+        let external = root.path().join("external");
+        std::fs::DirBuilder::new()
+            .mode(0o700)
+            .create(&external)
+            .expect("separate private external frontier root");
+        let approver = SigningKey::from_bytes(&[74; 32]);
+        let distributor = SigningKey::from_bytes(&[75; 32]);
+        let key = |key: &SigningKey, id: &str| FinalUseTrustKey {
+            key_id: id.into(),
+            verifying_key: key.verifying_key().to_bytes(),
+            not_before_authority_epoch: 1,
+            not_after_authority_epoch: 2,
+        };
+        let profile = FinalUseControlProfileV1::new(
+            ISSUER.into(),
+            vec![FinalUseIssuerTrustKey {
+                key_id: "issuer-key".into(),
+                verifying_key: base.signing.verifying_key().to_bytes(),
+                not_before_authority_epoch: 1,
+                not_after_authority_epoch: 2,
+            }],
+            APPROVER.into(),
+            vec![key(&approver, "approval-key")],
+            DISTRIBUTOR.into(),
+            vec![key(&distributor, "feed-key")],
+        )
+        .expect("three distinct pinned roles");
+        let head = base.authority.revocation_head().expect("initial head");
+        let clock = Arc::new(Clock(AtomicU64::new(base.now)));
+        let frontier = Arc::new(Frontier {
+            actual: FileAuthorityFrontierStoreV1::create(
+                std::fs::File::open(external).expect("external directory"),
+                ISSUER.into(),
+                profile
+                    .initial_frontier(&head)
+                    .expect("profile-bound floor"),
+            )
+            .expect("real file CAS owner"),
+            clock: clock.clone(),
+            expire_after_cas: AtomicU64::new(0),
+        });
+        base.authority = FinalUseAuthority::open_state_dir_with_control_profile(
+            &root.path().join("authority"),
+            profile,
+            head,
+            clock.clone(),
+            frontier.clone(),
+        )
+        .expect("original durable controlled owner");
+        Self {
+            base,
+            clock,
+            frontier,
+            approver,
+            distributor,
+            _root: root,
+        }
+    }
+
+    pub(super) fn feed(
+        &self,
+        head: FinalUseRevocations,
+        expires: u64,
+    ) -> SignedFinalUseRevocationUpdate {
+        let update = FinalUseRevocationUpdate::new(
+            DISTRIBUTOR.into(),
+            head,
+            self.base.now.saturating_sub(1000),
+            expires,
+        );
+        let signature = self
+            .distributor
+            .sign(&update.signing_bytes().expect("feed bytes"))
+            .to_bytes()
+            .to_vec();
+        SignedFinalUseRevocationUpdate { update, signature }
+    }
+
+    pub(super) fn envelope(&self) -> FinalUseControlEnvelopeV1 {
+        let grant = self.base.signed(&self.base.plan);
+        let approval = FinalUseApproval::for_grant(APPROVER.into(), &grant.grant)
+            .expect("full grant approval");
+        let signature = self
+            .approver
+            .sign(&approval.signing_bytes().expect("approval bytes"))
+            .to_bytes()
+            .to_vec();
+        FinalUseControlEnvelopeV1 {
+            schema_version: 1,
+            grant,
+            approval: SignedFinalUseApproval {
+                approval,
+                signature,
+            },
+            revocation_feed: self.feed(
+                self.base
+                    .authority
+                    .revocation_head()
+                    .expect("complete head"),
+                self.base.now + 20_000,
+            ),
+        }
+    }
+}

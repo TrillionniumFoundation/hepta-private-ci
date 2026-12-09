@@ -17,6 +17,7 @@ use std::time::Instant;
 
 use codex_hepta_contracts::FinalUseAuthority;
 use codex_hepta_contracts::FinalUseBinding;
+use codex_hepta_contracts::FinalUseControlEnvelopeV1;
 use codex_hepta_contracts::FinalUseError;
 use codex_hepta_contracts::SignedFinalUseGrant;
 use codex_hepta_neuron::NeuronBatchMetricV1;
@@ -27,6 +28,7 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
+use crate::final_use_authorizer::NeuronFinalUseEvidenceV1;
 use crate::final_use_authorizer::with_authorized_neuron_batch;
 
 const MAX_BATCH: usize = 256;
@@ -388,6 +390,44 @@ impl NeuronMicrobatchWorkerV1 {
         backend: &mut B,
         resources: NeuronHostResourceSampleV1,
     ) -> Result<NeuronMicrobatchExecutionV1, NeuronMicrobatchErrorV1> {
+        self.run_with_evidence(
+            now_unix_ms,
+            plan,
+            NeuronFinalUseEvidenceV1::IssuerOnly(signed),
+            backend,
+            resources,
+        )
+    }
+
+    /// Mandatory three-role admission through the same owner, claim, effect
+    /// fence, intent, backend and terminal ledger as the issuer-only entry.
+    /// A legacy owner refuses this mode; a controlled owner refuses the legacy
+    /// entry. Neither method installs trust, a service or a signing key.
+    pub fn run_authorized_controlled<B: NeuronMicrobatchBackendV1>(
+        &mut self,
+        now_unix_ms: u64,
+        plan: &NeuronMicrobatchPlanV1,
+        envelope: &FinalUseControlEnvelopeV1,
+        backend: &mut B,
+        resources: NeuronHostResourceSampleV1,
+    ) -> Result<NeuronMicrobatchExecutionV1, NeuronMicrobatchErrorV1> {
+        self.run_with_evidence(
+            now_unix_ms,
+            plan,
+            NeuronFinalUseEvidenceV1::Controlled(envelope),
+            backend,
+            resources,
+        )
+    }
+
+    fn run_with_evidence<B: NeuronMicrobatchBackendV1>(
+        &mut self,
+        now_unix_ms: u64,
+        plan: &NeuronMicrobatchPlanV1,
+        evidence: NeuronFinalUseEvidenceV1<'_>,
+        backend: &mut B,
+        resources: NeuronHostResourceSampleV1,
+    ) -> Result<NeuronMicrobatchExecutionV1, NeuronMicrobatchErrorV1> {
         let authority = self
             .authority
             .clone()
@@ -396,6 +436,7 @@ impl NeuronMicrobatchWorkerV1 {
         // live by the local clock even when the caller supplies an old value.
         let effective_now_ms = now_unix_ms.max(system_unix_ms()?);
         self.preflight(effective_now_ms, plan, /*frames*/ 2)?;
+        let signed = evidence.grant();
         if signed.grant.authority_epoch != plan.snapshot.identity.authority_epoch
             || signed.grant.expires_at_unix_ms > plan.deadline_unix_ms
             || authority.revocation_head()?.authority_epoch
@@ -403,7 +444,8 @@ impl NeuronMicrobatchWorkerV1 {
         {
             return Err(NeuronMicrobatchErrorV1::InvalidPlan);
         }
-        with_authorized_neuron_batch(&authority, signed, plan, || {
+        let grant_expires_at_unix_ms = signed.grant.expires_at_unix_ms;
+        with_authorized_neuron_batch(&authority, evidence, plan, || {
             self.preflight(
                 effective_now_ms.max(system_unix_ms()?),
                 plan,
@@ -413,7 +455,7 @@ impl NeuronMicrobatchWorkerV1 {
             let result = (|| {
                 self.metrics
                     .record_dispatch_intent(plan.digest, plan.heads.len() as u32)?;
-                if effective_now_ms.max(system_unix_ms()?) >= signed.grant.expires_at_unix_ms {
+                if effective_now_ms.max(system_unix_ms()?) >= grant_expires_at_unix_ms {
                     return Err(NeuronMicrobatchErrorV1::DeadlineExpired);
                 }
                 self.execute_admitted(plan, backend, resources)

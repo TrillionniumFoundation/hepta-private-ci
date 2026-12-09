@@ -1,0 +1,334 @@
+{
+  "base": "622e9da65069b907aafc041970cf836812d4151a",
+  "suites": {
+    "preparation": {
+      "verified_files": 10495,
+      "verified_bytes": 107962493,
+      "baseline_tree": "11cdc959239f18d1c8637cda27c55668fa216c05",
+      "original_comparison_fixture": "d49a6d991739921f42bfae907d6af0bd5fa54cd8",
+      "with_compile_data_fixture": "d3f5e95ee3aeb57de601c63b1ad0606e11be91c5",
+      "not_an_upstream_commit": true
+    },
+    "attempt1": {
+      "exit_code": 101,
+      "seconds": 194.1033225680003,
+      "behavioral_cases": 0,
+      "reason": "projection omitted the legitimate tracked docs/modules/MODULES.json required by hepta-fleet"
+    },
+    "attempt2": {
+      "exit_code": 101,
+      "seconds": 17.764379368978553,
+      "behavioral_cases": 0,
+      "reason": "older exhaustive legacy test fixture lacked the new controlled-profile case"
+    },
+    "attempt3": {
+      "command": [
+        "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+        "test",
+        "-p",
+        "codex-hepta-contracts",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "-p",
+        "codex-hepta-prompt-registry",
+        "--lib",
+        "--test",
+        "final_use_controlled",
+        "-E",
+        "test(=controlled_claim_burns_once_and_enters_the_original_owner) | test(=incomplete_forged_and_rebound_controls_never_consume_a_nonce) | test(=every_role_enforces_its_epoch_key_window) | test(=controlled_owner_refuses_legacy_claim_and_unsigned_revocation) | test(=same_head_signed_refresh_does_not_invent_an_owner_transition) | test(=expired_head_publication_is_retained_without_a_freshness_receipt) | test(=all_four_original_entry_paths_recheck_feed_freshness) | test(=complete_head_change_rejects_old_control_at_every_entry) | test(=expiry_during_original_persistence_keeps_the_nonce_burned) | test(=stale_or_revoked_feed_cannot_restore_an_older_claim_context) | test(=a_valid_denying_feed_advances_the_owner_even_when_this_claim_is_refused) | test(=cloned_owner_shares_consumption_but_other_owner_cannot_enter_its_token) | test(=unknown_external_cas_preserves_the_original_fail_closed_recovery) | test(=original_active_effect_fence_still_orders_signed_revocation) | test(=future_feed_and_unavailable_owner_clock_refuse_before_claim) | test(=real_file_frontier_cold_reopen_retains_profile_and_nonce_history) | test(=profile_rejects_cross_role_key_reuse_and_legacy_external_floor) | test(=legacy_claim_preserves_frozen_c3_journal_frontier_and_witness_bytes) | test(=neuron_microbatch::readout::controlled_tests::controlled_reconstruction_uses_actual_kernel_and_original_cold_metrics) | test(=neuron_microbatch::readout::controlled_tests::forged_stale_and_revoked_controls_have_no_intent_or_model_call) | test(=neuron_microbatch::readout::controlled_tests::worker_modes_do_not_downgrade_or_upgrade_owner_trust) | test(=neuron_microbatch::readout::controlled_tests::feed_expiry_during_owner_cas_burns_nonce_without_worker_intent) | test(=neuron_microbatch::readout::controlled_tests::controlled_observer_failure_retains_original_uncertain_intent_and_replay_fence) | test(=neuron_microbatch::readout::controlled_tests::controlled_envelope_cannot_authorize_a_different_source_subject_or_vector) | test(=neuron_microbatch::readout::tests::actual_signed_reconstruction_receipt_and_cold_replay) | test(=neuron_microbatch::readout::tests::invalid_model_or_snapshot_binding_rejects_before_intent) | test(=neuron_microbatch::readout::tests::mismatched_final_use_does_not_invoke_model) | test(=neuron_microbatch::readout::tests::revoked_final_use_does_not_invoke_model) | test(=neuron_microbatch::readout::tests::observer_failure_retains_original_intent_and_cold_replay_fence) | test(=neuron_microbatch::readout::tests::observed_runtime_mismatch_never_returns_success_receipt) | test(=neuron_microbatch::tests::native_batch_authority_claims_exact_ndu_and_prevents_unauthorized_backend_use) | test(=neuron_microbatch::tests::signed_backend_failure_fences_the_owner_and_freezes_the_plan_on_reopen) | test(=neuron_microbatch::tests::signed_batch_expiry_must_not_outlive_plan_deadline) | test(=final_use::tests::signed_claim_is_single_use_and_delivers_under_same_owner) | test(=final_use::tests::async_effect_entry_is_denied_if_revoked_after_claim_before_entry) | test(=final_use::tests::revocation_after_claim_prevents_delivery_and_cannot_be_rolled_back) | test(=final_use::tests::external_final_use_frontier_detects_restored_claim_snapshot) | test(=final_use::tests::synchronous_final_use_rejects_a_concurrent_revocation_commit) | test(=final_use::tests::async_final_use_fence_survives_pending_and_releases_on_cancellation) | test(=tests::signed_admission_persists_scope_evidence_and_grant_lineage) | test(=tests::verified_admission_cannot_be_used_after_expiry) | test(=tests::verified_admission_rejects_clock_rollback_between_verify_and_commit) | test(=final_use::store::tests::legacy_single_key_and_key_ring_snapshots_preserve_nonce_claims)",
+        "--test-threads",
+        "2",
+        "--retries",
+        "0",
+        "--success-output",
+        "immediate"
+      ],
+      "environment": {
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools:/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+        "RUSTUP_TOOLCHAIN": "1.96.0",
+        "CARGO_HOME": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/cargo-home",
+        "CARGO_TARGET_DIR": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/target",
+        "TMPDIR": "/home/qian-qi/hci043f-c5",
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_PROFILE_DEV_DEBUG": "0",
+        "CARGO_PROFILE_TEST_DEBUG": "0",
+        "CARGO_INCREMENTAL": "0",
+        "RUSTY_V8_ARCHIVE": "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/v8/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+        "RUSTY_V8_SRC_BINDING_PATH": "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/v8/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs"
+      },
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/final-use-controlled-v1/source/codex-rs",
+      "plan_sha256": "d1581952c36b5dc6f54bf3c63e9722c55265cb2018f2509caa2278d544b7305e",
+      "source_manifest_sha256": "56073016193e6de7582847c1054d64b0415771fccbdc4848f2db15417c97287e",
+      "expected_count": 43,
+      "permitted_retries": 0,
+      "started_ns": 1796776039963005400,
+      "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+      "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+      "exit_code": 0,
+      "seconds": 14.787841799028683,
+      "junit_count": 43,
+      "missing_cases": [],
+      "extra_cases": [],
+      "nonpass_cases": [],
+      "junit_sha256": "27900c4a87ce8fbe50e86671e942fb262acbd23f5ce1a3066e2a7f3b7e46ffa4",
+      "stderr_sha256": "7adde69314e47531de990a9a556d97120574ff71169fe57ec573950b1b473518",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "nextest_summary": [
+        "Starting 43 tests across 4 binaries (372 tests skipped)",
+        "Summary [   1.066s] 43 tests run: 43 passed, 372 skipped"
+      ]
+    },
+    "first_fix": {
+      "command": [
+        "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+        "fix",
+        "-p",
+        "codex-hepta-contracts",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "-p",
+        "codex-hepta-prompt-registry"
+      ],
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/final-use-controlled-v1/source/codex-rs",
+      "environment": {
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools:/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+        "RUSTUP_TOOLCHAIN": "1.96.0",
+        "CARGO_HOME": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/cargo-home",
+        "CARGO_TARGET_DIR": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/target",
+        "TMPDIR": "/home/qian-qi/hci043f-c5",
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_PROFILE_DEV_DEBUG": "0",
+        "CARGO_PROFILE_TEST_DEBUG": "0",
+        "CARGO_INCREMENTAL": "0",
+        "RUSTY_V8_ARCHIVE": "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/v8/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+        "RUSTY_V8_SRC_BINDING_PATH": "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/v8/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs"
+      },
+      "tested_manifest": "56073016193e6de7582847c1054d64b0415771fccbdc4848f2db15417c97287e",
+      "exit_code": 0,
+      "seconds": 107.77370774297742,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3589533f5b81a2860e2a0a0512bba0acb4f466a73bb61b542802111111f42f5c",
+      "unrelated_preserved_then_restored": [],
+      "post_fix_sha256": {
+        "codex-rs/hepta-contracts/src/final_use.rs": "f3c193063418a720c07feb0e027f4faa0cb065b608d132c6624c310f83bca37b",
+        "codex-rs/hepta-contracts/src/final_use_claim.rs": "be73892f43d8c84b2a48d796df4d1512e53ce1627be1a1e84391cd220f7f60b1",
+        "codex-rs/hepta-contracts/src/final_use_control.rs": "3e3d4dd9ebc777876d7d49d62085b02e95d29f6380895199d6adda5ffeeba7cd",
+        "codex-rs/hepta-contracts/src/final_use_controlled.rs": "bc1d60e6d167224e9f001a1c8fc280a5112c0032f1f859efa79f1055182322dc",
+        "codex-rs/hepta-contracts/src/final_use_store.rs": "cb4281c8712454c33b7536809b5bfdb7c400c65b035bb51b3b240fa835d9dfe4",
+        "codex-rs/hepta-contracts/src/final_use_store_tests.rs": "ad708dfda4b5106f06f727a1e2c55c3a403b8d61c95d64ffc83ad6e4f25e615a",
+        "codex-rs/hepta-contracts/src/lib.rs": "12d5b11d30ffa43f24a639162e3fd2e0f7976b7c8e260941a6b291c6ae0628bb",
+        "codex-rs/hepta-contracts/tests/final_use_controlled.rs": "dedd28a9491a6675deb648ddc059aa411a73ef9a493e503d96ffdedd35a98a9c",
+        "codex-rs/hepta-contracts/tests/support/controlled_final_use.rs": "eff63c2ba703abb99f105556de84e385a2268c473e101e9dcb7002893c400e37",
+        "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs": "36f784c891ca57b3bb5fbc041c54311508cf8050f8732844af9534f908efa291",
+        "codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs": "b6ed5cdb668e971d647897da5196783362bfbd408cf0c40b7614e8dae034386f",
+        "codex-rs/hepta-infer-worker-host/src/neuron_readout.rs": "931823432beb1b61f6c518f429658d078aa4eee44a033a9f60276bfb7e261294",
+        "codex-rs/hepta-infer-worker-host/src/neuron_readout_controlled_test_support.rs": "af831b6e85ab6ac995ab46bc02736d44433487d8d8852f1b5684f6189ab47211",
+        "codex-rs/hepta-infer-worker-host/src/neuron_readout_controlled_tests.rs": "ecad9f6b6d6ef134cd43047a28513e39c76d85686bc8a9f265170b8473f7c12b",
+        "codex-rs/hepta-prompt-registry/src/admission.rs": "1618fdfdf6925ab9a555b8faede1df4459e9d4f44bd3f459e71c7ddd0152c551"
+      }
+    },
+    "first_fmt": [
+      {
+        "command": [
+          "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+          "fmt"
+        ],
+        "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/final-use-controlled-v1/source/codex-rs",
+        "exit_code": 0,
+        "seconds": 0.27279006398748606,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+          "fmt",
+          "--check"
+        ],
+        "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/final-use-controlled-v1/source/codex-rs",
+        "exit_code": 0,
+        "seconds": 0.14781121897976846,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "test_source_independent_review": [
+      {
+        "path": "codex-rs/hepta-contracts/tests/final_use_controlled.rs",
+        "command": [
+          "rustfmt",
+          "--edition",
+          "2024",
+          "--config",
+          "imports_granularity=Item,skip_children=true",
+          "--config-path",
+          "/home/qian-qi/.local/share/hepta-cell-audit-043f/final-use-controlled-v1/source/codex-rs/rustfmt.toml",
+          "--",
+          "/home/qian-qi/.local/share/hepta-cell-audit-043f/final-use-controlled-v1/review-final/as-tested/codex-rs/hepta-contracts/tests/final_use_controlled.rs"
+        ],
+        "normalized_diff_bytes": 429,
+        "normalized_diff_sha256": "11e3cfabd0ccd1373fefa16cff4a1b2bda51127b61605e279e4f18b76b496637",
+        "actual_diff": "--- as-tested-through-same-rustfmt/codex-rs/hepta-contracts/tests/final_use_controlled.rs\n+++ final/codex-rs/hepta-contracts/tests/final_use_controlled.rs\n@@ -367,7 +367,6 @@\n     let token = f.authority.claim_controlled(&envelope, binding).unwrap();\n     assert_eq!(\n         f.authority\n-            .clone()\n             .claim_controlled(&envelope, binding)\n             .unwrap_err(),\n         FinalUseError::AlreadyClaimed\n"
+      }
+    ],
+    "changed_case": {
+      "command": [
+        "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+        "test",
+        "-p",
+        "codex-hepta-contracts",
+        "--test",
+        "final_use_controlled",
+        "-E",
+        "test(=cloned_owner_shares_consumption_but_other_owner_cannot_enter_its_token)",
+        "--test-threads",
+        "1",
+        "--retries",
+        "0",
+        "--success-output",
+        "immediate"
+      ],
+      "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/final-use-controlled-v1/source/codex-rs",
+      "environment": {
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools:/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+        "RUSTUP_TOOLCHAIN": "1.96.0",
+        "CARGO_HOME": "/home/qian-qi/.local/share/hepta-cell-audit-043f/final-use-controlled-v1/clone-regression/cargo-home",
+        "CARGO_TARGET_DIR": "/home/qian-qi/.local/share/hepta-cell-audit-043f/final-use-controlled-v1/clone-regression/target",
+        "TMPDIR": "/home/qian-qi/hci043f-c5c",
+        "CARGO_BUILD_JOBS": "1",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_PROFILE_DEV_DEBUG": "0",
+        "CARGO_PROFILE_TEST_DEBUG": "0",
+        "CARGO_INCREMENTAL": "0",
+        "RUSTY_V8_ARCHIVE": "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/v8/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+        "RUSTY_V8_SRC_BINDING_PATH": "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/v8/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs"
+      },
+      "started_ns": 1796776666199890700,
+      "as_tested_sha256": "b893198f176f097435452a0cf4b7a9667bed2c6befcad4474606f0be122b685b",
+      "seconds": 21.544783080986235,
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "63e0bc181b4f5d18ee262dad6a4b34ffd4483ca64d040eb485b4be880b6ea753",
+      "junit_sha256": "9f01d794965be60e424ac26a755fa0d2e5b1755c56274be8f4e5c906d521e53e",
+      "actual": [
+        {
+          "suite": "codex-hepta-contracts::final_use_controlled",
+          "name": "cloned_owner_shares_consumption_but_other_owner_cannot_enter_its_token",
+          "bad": []
+        }
+      ],
+      "summary": [
+        "Starting 1 test across 1 binary (17 tests skipped)",
+        "Summary [   0.064s] 1 test run: 1 passed, 17 skipped"
+      ]
+    },
+    "final_fix_fmt": [
+      {
+        "command": [
+          "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+          "fix",
+          "-p",
+          "codex-hepta-contracts"
+        ],
+        "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/final-use-controlled-v1/source/codex-rs",
+        "exit_code": 0,
+        "seconds": 15.697478016954847,
+        "stderr_sha256": "a351d51799345aca324f51094056fffe5231fd7a88db8d47f1d3b27f3928fbf9",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test_file_sha256": "b893198f176f097435452a0cf4b7a9667bed2c6befcad4474606f0be122b685b"
+      },
+      {
+        "command": [
+          "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+          "fmt"
+        ],
+        "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/final-use-controlled-v1/source/codex-rs",
+        "exit_code": 0,
+        "seconds": 0.253416883002501,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test_file_sha256": "b893198f176f097435452a0cf4b7a9667bed2c6befcad4474606f0be122b685b"
+      },
+      {
+        "command": [
+          "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+          "fmt",
+          "--check"
+        ],
+        "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/final-use-controlled-v1/source/codex-rs",
+        "exit_code": 0,
+        "seconds": 0.15026140300324187,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "test_file_sha256": "b893198f176f097435452a0cf4b7a9667bed2c6befcad4474606f0be122b685b"
+      }
+    ]
+  },
+  "frozen_first_elfs": [
+    {
+      "role": "contracts",
+      "path": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/target/debug/deps/codex_hepta_contracts-704d1a820afbef3e",
+      "frozen_path": "/home/qian-qi/.local/share/hepta-cell-audit-043f/final-use-controlled-v1/frozen-native-v3/codex_hepta_contracts-704d1a820afbef3e",
+      "sha256": "406e238f367bb65f0927ce80e2a6a6dbb14aea1d4959ee4c235a96f581a74ba2",
+      "bytes": 14418584,
+      "mtime_ns": 1796776047651223300,
+      "fresh_after_first_gate_started": true,
+      "fresh_after_successful_gate_started": true,
+      "depfile_sha256": "4933b148ff72e9808d0fd9182f5d159e2da7bdd0aad3365c12ffa116f825904a",
+      "depfile_contains": "src/final_use_controlled.rs",
+      "separate_inode": true
+    },
+    {
+      "role": "controlled-integration",
+      "path": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/target/debug/deps/final_use_controlled-cc9805b41c815e2d",
+      "frozen_path": "/home/qian-qi/.local/share/hepta-cell-audit-043f/final-use-controlled-v1/frozen-native-v3/final_use_controlled-cc9805b41c815e2d",
+      "sha256": "3ede4f451eb6006ff8aab122cf9abe7c41866b2f4de3ec03f06442d2ee5625e0",
+      "bytes": 4143104,
+      "mtime_ns": 1796776041896207000,
+      "fresh_after_first_gate_started": true,
+      "fresh_after_successful_gate_started": true,
+      "depfile_sha256": "6bda98f515bd0d8ef93fc264d60bdc6827602db37b011927a1f164dd3ed46a6b",
+      "depfile_contains": "tests/support/controlled_final_use.rs",
+      "separate_inode": true
+    },
+    {
+      "role": "worker",
+      "path": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/target/debug/deps/codex_hepta_infer_worker_host-6e78bf3dcea09765",
+      "frozen_path": "/home/qian-qi/.local/share/hepta-cell-audit-043f/final-use-controlled-v1/frozen-native-v3/codex_hepta_infer_worker_host-6e78bf3dcea09765",
+      "sha256": "25ade84efa63d5c641451681591009d45eb82861b9f1544ba9739319a2f5184d",
+      "bytes": 498374008,
+      "mtime_ns": 1796776053367239400,
+      "fresh_after_first_gate_started": true,
+      "fresh_after_successful_gate_started": true,
+      "depfile_sha256": "3c7365024565f922e554948d44defed2e037a5787a5013c12ffefbc24a73ac75",
+      "depfile_contains": "src/neuron_readout_controlled_tests.rs",
+      "separate_inode": true
+    },
+    {
+      "role": "prompt-registry",
+      "path": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/target/debug/deps/codex_hepta_prompt_registry-6a5b0665e7dd3e6f",
+      "frozen_path": "/home/qian-qi/.local/share/hepta-cell-audit-043f/final-use-controlled-v1/frozen-native-v3/codex_hepta_prompt_registry-6a5b0665e7dd3e6f",
+      "sha256": "c8e165d499e5d66f9f5b1f745b48ab071e53c3b30402ea9de3fd50d4302247a7",
+      "bytes": 5649968,
+      "mtime_ns": 1796776048938227000,
+      "fresh_after_first_gate_started": true,
+      "fresh_after_successful_gate_started": true,
+      "depfile_sha256": "a608c9dccfa899509ccac360bd14af7ebe81b90df5cdbac4f86725ea638429d8",
+      "depfile_contains": "src/lib_tests.rs",
+      "separate_inode": true
+    }
+  ],
+  "frozen_later_elf": {
+    "path": "/home/qian-qi/.local/share/hepta-cell-audit-043f/final-use-controlled-v1/clone-regression/target/debug/deps/final_use_controlled-daf339c30c4417a8",
+    "frozen": "/home/qian-qi/.local/share/hepta-cell-audit-043f/final-use-controlled-v1/clone-regression/frozen/final_use_controlled-daf339c30c4417a8",
+    "bytes": 3909120,
+    "sha256": "23e638cbe6677b95ad38dec8660f09f188c253c1a24eca779869e8e8ebcadf88",
+    "depfile_sha256": "06b665278869721aaa137812c24961f28a58449416d9c83f7239ca335cb04d46",
+    "separate_inode": true
+  },
+  "post_final_format_behavior_runs": 0,
+  "default_deployment": false,
+  "approval_custody_proven": false
+}

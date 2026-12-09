@@ -1,0 +1,45 @@
+{
+  "after": {
+    "argv": [
+      "/usr/bin/python3",
+      "/home/qian-qi/.local/share/hepta-cell-audit-043f/final-use-controlled-v1/original-policy/check_blob_size.py",
+      "--base",
+      "a152f5a982ffc55dc53b6ad48fc74386ba57d150",
+      "--head",
+      "f1b13e8aef8b5bebb0c4b19ff25b00605429081c",
+      "--max-bytes",
+      "512000",
+      "--allowlist",
+      "/home/qian-qi/.local/share/hepta-cell-audit-043f/final-use-controlled-v1/publication-size-policy/git/.github/blob-size-allowlist.txt"
+    ],
+    "exit": 0,
+    "fixture_base": "a152f5a982ffc55dc53b6ad48fc74386ba57d150",
+    "fixture_head": "f1b13e8aef8b5bebb0c4b19ff25b00605429081c",
+    "stderr": "",
+    "stdout": "Checked 23 changed file(s) against the 512000-byte limit.\n- .github/blob-size-allowlist.txt: 2164 bytes (2.1 KiB) [non-binary, ok]\n- codex-rs/hepta-contracts/src/final_use.rs: 35408 bytes (34.6 KiB) [non-binary, ok]\n- codex-rs/hepta-contracts/src/final_use_claim.rs: 6337 bytes (6.2 KiB) [non-binary, ok]\n- codex-rs/hepta-contracts/src/final_use_control.rs: 46480 bytes (45.4 KiB) [non-binary, ok]\n- codex-rs/hepta-contracts/src/final_use_controlled.rs: 13925 bytes (13.6 KiB) [non-binary, ok]\n- codex-rs/hepta-contracts/src/final_use_store.rs: 18691 bytes (18.3 KiB) [non-binary, ok]\n- codex-rs/hepta-contracts/src/final_use_store_tests.rs: 3623 bytes (3.5 KiB) [non-binary, ok]\n- codex-rs/hepta-contracts/src/lib.rs: 13627 bytes (13.3 KiB) [non-binary, ok]\n- codex-rs/hepta-contracts/tests/final_use_controlled.rs: 23631 bytes (23.1 KiB) [non-binary, ok]\n- codex-rs/hepta-contracts/tests/support/controlled_final_use.rs: 8399 bytes (8.2 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs: 17753 bytes (17.3 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs: 22525 bytes (22.0 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_readout.rs: 11064 bytes (10.8 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_readout_controlled_test_support.rs: 6375 bytes (6.2 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_readout_controlled_tests.rs: 10386 bytes (10.1 KiB) [non-binary, ok]\n- codex-rs/hepta-prompt-registry/src/admission.rs: 18830 bytes (18.4 KiB) [non-binary, ok]\n- qualification/final_use_controlled_cell_20261208/EXISTING_AUTHORITY.zh-CN.md: 2757 bytes (2.7 KiB) [non-binary, ok]\n- qualification/final_use_controlled_cell_20261208/ORIGINALS_MANIFEST.json: 29809 bytes (29.1 KiB) [non-binary, ok]\n- qualification/final_use_controlled_cell_20261208/README.md: 7180 bytes (7.0 KiB) [non-binary, ok]\n- qualification/final_use_controlled_cell_20261208/SOURCE_MANIFEST.json: 12416 bytes (12.1 KiB) [non-binary, ok]\n- qualification/final_use_controlled_cell_20261208/SOURCE_REVIEW_STAGES.json: 5874 bytes (5.7 KiB) [non-binary, ok]\n- qualification/final_use_controlled_cell_20261208/VALIDATION.json: 21664 bytes (21.2 KiB) [non-binary, ok]\n- qualification/final_use_controlled_cell_20261208/evidence/originals.tar.xz: 1226328 bytes (1197.6 KiB) [binary, allowlisted]\n"
+  },
+  "archive_git_blob": "4c3222755435c12b2d8f53aa3df43b2b763a6cf4",
+  "base_rule_git_blob": "a616f797809dfea36345f56dbf44106e805fecc6",
+  "before": {
+    "argv": [
+      "/usr/bin/python3",
+      "/home/qian-qi/.local/share/hepta-cell-audit-043f/final-use-controlled-v1/original-policy/check_blob_size.py",
+      "--base",
+      "a152f5a982ffc55dc53b6ad48fc74386ba57d150",
+      "--head",
+      "b3650be71038b3b20ef9d3daed9cc8126eb60c3a",
+      "--max-bytes",
+      "512000",
+      "--allowlist",
+      "/home/qian-qi/.local/share/hepta-cell-audit-043f/final-use-controlled-v1/original-policy/allowlist.original.txt"
+    ],
+    "exit": 1,
+    "fixture_base": "a152f5a982ffc55dc53b6ad48fc74386ba57d150",
+    "fixture_head": "b3650be71038b3b20ef9d3daed9cc8126eb60c3a",
+    "stderr": "",
+    "stdout": "Checked 22 changed file(s) against the 512000-byte limit.\n- codex-rs/hepta-contracts/src/final_use.rs: 35408 bytes (34.6 KiB) [non-binary, ok]\n- codex-rs/hepta-contracts/src/final_use_claim.rs: 6337 bytes (6.2 KiB) [non-binary, ok]\n- codex-rs/hepta-contracts/src/final_use_control.rs: 46480 bytes (45.4 KiB) [non-binary, ok]\n- codex-rs/hepta-contracts/src/final_use_controlled.rs: 13925 bytes (13.6 KiB) [non-binary, ok]\n- codex-rs/hepta-contracts/src/final_use_store.rs: 18691 bytes (18.3 KiB) [non-binary, ok]\n- codex-rs/hepta-contracts/src/final_use_store_tests.rs: 3623 bytes (3.5 KiB) [non-binary, ok]\n- codex-rs/hepta-contracts/src/lib.rs: 13627 bytes (13.3 KiB) [non-binary, ok]\n- codex-rs/hepta-contracts/tests/final_use_controlled.rs: 23631 bytes (23.1 KiB) [non-binary, ok]\n- codex-rs/hepta-contracts/tests/support/controlled_final_use.rs: 8399 bytes (8.2 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs: 17753 bytes (17.3 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs: 22525 bytes (22.0 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_readout.rs: 11064 bytes (10.8 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_readout_controlled_test_support.rs: 6375 bytes (6.2 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_readout_controlled_tests.rs: 10386 bytes (10.1 KiB) [non-binary, ok]\n- codex-rs/hepta-prompt-registry/src/admission.rs: 18830 bytes (18.4 KiB) [non-binary, ok]\n- qualification/final_use_controlled_cell_20261208/EXISTING_AUTHORITY.zh-CN.md: 2757 bytes (2.7 KiB) [non-binary, ok]\n- qualification/final_use_controlled_cell_20261208/ORIGINALS_MANIFEST.json: 29809 bytes (29.1 KiB) [non-binary, ok]\n- qualification/final_use_controlled_cell_20261208/README.md: 7180 bytes (7.0 KiB) [non-binary, ok]\n- qualification/final_use_controlled_cell_20261208/SOURCE_MANIFEST.json: 12416 bytes (12.1 KiB) [non-binary, ok]\n- qualification/final_use_controlled_cell_20261208/SOURCE_REVIEW_STAGES.json: 5874 bytes (5.7 KiB) [non-binary, ok]\n- qualification/final_use_controlled_cell_20261208/VALIDATION.json: 21664 bytes (21.2 KiB) [non-binary, ok]\n- qualification/final_use_controlled_cell_20261208/evidence/originals.tar.xz: 1226328 bytes (1197.6 KiB) [binary, blocked]\n\nFile(s) exceed the configured limit:\n- qualification/final_use_controlled_cell_20261208/evidence/originals.tar.xz: 1226328 bytes > 512000 bytes\n\nIf one of these is a real checked-in asset we want to keep, add its repo-relative path to .github/blob-size-allowlist.txt. Otherwise, shrink it or keep it out of git.\n"
+  },
+  "checker_git_blob": "b63e1d19f0cba28e7954bc41d3800d3f967b6c9b",
+  "new_rule_git_blob": "b49295db07124c93ce197f2dadce68cf7ce2c7bd",
+  "purpose": "Exact 512000-byte policy, isolated Git fixture for the affected paths, not upstream commit IDs or a hosted CI run. The rule remains unchanged. Only the exact file shown is added to the allowlist."
+}

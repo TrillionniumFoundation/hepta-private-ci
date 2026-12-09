@@ -1,0 +1,166 @@
+{
+  "base": "622e9da65069b907aafc041970cf836812d4151a",
+  "tree": "0edc35286ae8fe11c28c3b0b42bbee6f64ea9c7e",
+  "parent": "7f8175edeb0c82c08c033ab11544c272acde73ef",
+  "stages": [
+    {
+      "stage": 1,
+      "message": "Define immutable distinct-role FinalUse trust and verified controls",
+      "commit": "e1d43eed78e5fa37b25f87f638fe398e038e6a04",
+      "tree": "8b7836c35fc7586d1e20b84a4317d7fadc93f7e9",
+      "previous": "622e9da65069b907aafc041970cf836812d4151a",
+      "files": [
+        {
+          "path": "codex-rs/hepta-contracts/src/final_use_controlled.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "41f3c97afc5220fb5ea87666db91e7bb9da32f51"
+        }
+      ]
+    },
+    {
+      "stage": 2,
+      "message": "Enforce controlled grants in the original nonce owner and entry fences",
+      "commit": "7943b22582b3bb0e1a9143a004bc9c9bc929af35",
+      "tree": "fee6437e2bc82de71fdc9012a87c77c4cf97ea62",
+      "previous": "e1d43eed78e5fa37b25f87f638fe398e038e6a04",
+      "files": [
+        {
+          "path": "codex-rs/hepta-contracts/src/final_use.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "197b01cb2fa11f45cab21f51e90866f71ff54872"
+        },
+        {
+          "path": "codex-rs/hepta-contracts/src/final_use_claim.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "af3cb49414aac6c3a62730874bb1d64d5acd8173"
+        },
+        {
+          "path": "codex-rs/hepta-contracts/src/final_use_control.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d70814eb7898c36ad338145b2a1b9133ff6d55ca"
+        },
+        {
+          "path": "codex-rs/hepta-contracts/src/final_use_store.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0d2ca138bd26df9bd8c53df0424c7924caa15478"
+        },
+        {
+          "path": "codex-rs/hepta-contracts/src/lib.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "400b3d98a5090024765b264f2ecb765c98f84c8c"
+        },
+        {
+          "path": "codex-rs/hepta-prompt-registry/src/admission.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d5e48a06e57aea6b4778ceaa1963f9c3c8bfdcb4"
+        },
+        {
+          "path": "codex-rs/hepta-contracts/src/final_use_store_tests.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8f919e58e0fcb3c7b5a6a3b906aa6116bfdbed70"
+        }
+      ]
+    },
+    {
+      "stage": 3,
+      "message": "Provide deterministic controlled-owner test inputs and external-CAS faults",
+      "commit": "12154d0209a0880d27314f5cf6ee27ff29d30b8f",
+      "tree": "1d96506342890caa7d989c28b17d98788ba64b11",
+      "previous": "7943b22582b3bb0e1a9143a004bc9c9bc929af35",
+      "files": [
+        {
+          "path": "codex-rs/hepta-contracts/tests/support/controlled_final_use.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "560c03107b387241bd3be5e0df0961f9fc98705a"
+        }
+      ]
+    },
+    {
+      "stage": 4,
+      "message": "Exercise signed controls, freshness, entering effects and retained revocations",
+      "commit": "b699f722335ded975b7b5ce2fd0e2b82631d73d5",
+      "tree": "480418298f07ddb2a0ac57fa8da1488d0f5c7b01",
+      "previous": "12154d0209a0880d27314f5cf6ee27ff29d30b8f",
+      "files": [
+        {
+          "path": "codex-rs/hepta-contracts/tests/final_use_controlled.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2e26788fa9f0ce7191c3b6436082510308772a72"
+        }
+      ]
+    },
+    {
+      "stage": 5,
+      "message": "Verify shared consumption, rollback resistance and legacy byte compatibility",
+      "commit": "93663c4d83bac20c1550b8e90eadfcbae779c48e",
+      "tree": "9e1f014fb772d14b2a993a3dbc13a4ae02765987",
+      "previous": "b699f722335ded975b7b5ce2fd0e2b82631d73d5",
+      "files": [
+        {
+          "path": "codex-rs/hepta-contracts/tests/final_use_controlled.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d87c9031dc3f02ae6429d1b6e1822b2717a3d1db"
+        }
+      ]
+    },
+    {
+      "stage": 6,
+      "message": "Route explicit three-role authorization through the existing reconstruction worker",
+      "commit": "e77b74f64a3aca76cdf7bba1c1fe076ce8c00333",
+      "tree": "13941947756f6dc69496cc1c2819f313ad0e1a2f",
+      "previous": "93663c4d83bac20c1550b8e90eadfcbae779c48e",
+      "files": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ef677ae829a77b2b7ce32096d16dd4b4f04fbea6"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b5001a18e6ca9f4db4ae4bd686dbeb1046f2f6a9"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_readout.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9ebc6aea1cbefef3daff6eb627537d9dd656b456"
+        }
+      ]
+    },
+    {
+      "stage": 7,
+      "message": "Exercise controlled Q24 reconstruction, durable intent and refusal boundaries",
+      "commit": "7f8175edeb0c82c08c033ab11544c272acde73ef",
+      "tree": "0edc35286ae8fe11c28c3b0b42bbee6f64ea9c7e",
+      "previous": "e77b74f64a3aca76cdf7bba1c1fe076ce8c00333",
+      "files": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_readout_controlled_test_support.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8704768874dfe1a4af02daeafeb3686a96904033"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_readout_controlled_tests.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c3d5cb7721fa79ff336db92dc1329d9fb7c5bb1b"
+        }
+      ]
+    }
+  ]
+}
