@@ -1,0 +1,105 @@
+"""Frozen UCI acquisition, split and two cold numerical subprocesses."""
+import base64
+import gzip
+import hashlib
+import io
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import time
+import traceback
+import urllib.request
+import zipfile
+from pathlib import Path
+
+for key in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS'):
+    os.environ[key]='1'
+import numpy as np
+
+DATA=__FROZEN_DATA__
+IDS=__FROZEN_MANIFEST__
+
+
+def sha(b):return hashlib.sha256(b).hexdigest()
+
+
+def study():
+    output=Path.cwd()
+    with tempfile.TemporaryDirectory(prefix='hepta-mfeat-parent-') as temp:
+        base=Path(temp)
+        with zipfile.ZipFile(io.BytesIO(base64.b64decode(DATA))) as z:
+            assert set(z.namelist())==set(IDS)
+            inputs={n:z.read(n) for n in z.namelist()}
+        assert all(len(inputs[n])==v[0] and sha(inputs[n])==v[1] for n,v in IDS.items())
+        plan=json.loads(inputs['PLAN.json']);spec=plan['dataset'];views=spec['order']
+        phase=[];retained={}
+        try:
+            st=time.monotonic()
+            route=os.environ.get('HEPTA_MFEAT_ACQUIRED')
+            if route:
+                root=Path(route);text={n:(root/('mfeat-'+n)).read_bytes() for n in views}
+                acquire='preacquired same frozen UCI members'
+            else:
+                url='https://archive.ics.uci.edu/static/public/72/multiple%2Bfeatures.zip'
+                with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Hepta research numerical study'}),timeout=100) as r:
+                    raw=r.read(10000001)
+                assert sha(raw)==spec['zip_sha256']
+                with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                    text={n:z.read('mfeat-'+n) for n in views}
+                acquire='official UCI HTTPS'
+            assert all(sha(text[n])==spec['files'][n][1] for n in views)
+            values={n:np.loadtxt(io.BytesIO(text[n]),dtype=np.float64) for n in views}
+            assert all(a.shape==(2000,spec['files'][v][0]) and np.isfinite(a).all() for v,a in values.items())
+            groups={'prototype':[],'head':[],'dev':[],'test':[]}
+            for label in range(10):
+                ids=sorted(range(label*200,(label+1)*200),key=lambda i:sha(('hepta-mfeat-frozen-043f-20261209-v1/'+str(i)).encode()))
+                for name,part in [('prototype',ids[:50]),('head',ids[50:100]),('dev',ids[100:140]),('test',ids[140:])]:
+                    groups[name].extend(part)
+            assert len(set(sum(groups.values(),[])))==2000 and sum(map(len,groups.values()))==2000
+            fingerprints=[sha(b''.join(values[v][i].astype('<f8').tobytes() for v in views)) for i in range(2000)]
+            train_ids=sum([groups[n] for n in ('prototype','head','dev')],[])
+            train_hash={fingerprints[i] for i in train_ids}
+            duplicate_hold=sum(fingerprints[i] in train_hash for i in groups['test'])
+            intake=dict(source=acquire,rows=2000,split={n:len(ids) for n,ids in groups.items()},
+                        split_sha256={k:sha(np.asarray(ids,dtype='<i4').tobytes()) for k,ids in groups.items()},
+                        across_train_test_identical_six_view_rows=duplicate_hold,wall_seconds=time.monotonic()-st)
+            arrays={}
+            for scope,ids in groups.items():
+                d={scope+'_y':np.asarray(ids)//200}
+                for v in views:d[scope+'_'+v]=values[v][ids]
+                arrays[scope]=d
+            train_data={**arrays['prototype'],**arrays['head'],**arrays['dev']}
+            for name,args in [('train',['study.py','train']),('test',['study.py','test']),('independent',['verify.py'])]:
+                run=base/name;run.mkdir(mode=0o700)
+                for path,data in inputs.items():
+                    t=run/path;t.parent.mkdir(exist_ok=True,parents=True);t.write_bytes(data)
+                if name=='train':
+                    np.savez(run/'training.npz',**train_data)
+                else:
+                    np.savez(run/'held.npz',**arrays['test'])
+                    (run/'mfeat-checkpoint.json.gz').write_bytes(retained['mfeat-checkpoint.json.gz'])
+                if name=='independent':
+                    for path in ('mfeat-train.json.gz','mfeat-test.json.gz'):
+                        (run/path).write_bytes(retained[path])
+                    args=[*args,str(run)]
+                st=time.monotonic()
+                proc=subprocess.run([sys.executable,*args],cwd=run,capture_output=True,timeout=500)
+                phase.append(dict(name=name,exit=proc.returncode,wall_seconds=time.monotonic()-st,
+                                  stdout=proc.stdout.decode(errors='replace')[-1000:],stderr=proc.stderr.decode(errors='replace')[-4000:]))
+                expected={'train':['mfeat-train.json.gz','mfeat-checkpoint.json.gz'],'test':['mfeat-test.json.gz'],'independent':['mfeat-independent.json']}[name]
+                for path in expected:
+                    if (run/path).is_file():retained[path]=(run/path).read_bytes()
+                if proc.returncode:break
+            ok=len(phase)==3 and all(x['exit']==0 for x in phase)
+            manifest=dict(passed=ok,intake=intake,stages=phase,outputs={n:[len(b),sha(b)] for n,b in retained.items()})
+        except Exception:
+            manifest=dict(passed=False,stages=phase,exception=traceback.format_exc())
+        with zipfile.ZipFile(output/'mfeat-evidence.zip','x',zipfile.ZIP_DEFLATED) as z:
+            for n,b in retained.items():z.writestr(n,b)
+            z.writestr('STAGES.json',json.dumps(manifest,sort_keys=True,indent=2))
+        print(json.dumps(manifest,sort_keys=True),flush=True)
+        return int(not manifest['passed'])
+
+if __name__=='__main__':sys.exit(study())
