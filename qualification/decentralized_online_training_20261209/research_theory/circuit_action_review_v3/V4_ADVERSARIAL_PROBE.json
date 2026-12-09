@@ -1,0 +1,45 @@
+{
+  "native_processes_executed": 0,
+  "tests_scope": "actual Python adapter and actual source generator logic",
+  "source_sha256": {
+    "native_inference_port.py": "acb4fd616e2d89b7f43ad9920f3e6c990ec2dcc15ff9915b1fd440e2ea314b2f",
+    "qualify_native.py": "7b3c436a88e8db7fe76740832b986f21268be9fae6125db4819003e0d05b0ab2"
+  },
+  "all_24_orders": {
+    "accepted_under_original_schema": [
+      "ABCD"
+    ],
+    "different_schemas_for_explicitly_changed_mapping": 24
+  },
+  "contract_mismatches_refused": [
+    "semantic_tie_rule",
+    "semantic_uncertainty",
+    "router_uncertainty",
+    "contract_extra_field"
+  ],
+  "frozen_mutations_refused_before_dispatch": [
+    "nested_weight",
+    "router_input",
+    "cases",
+    "margin",
+    "actions"
+  ],
+  "caller_input_deepcopied": true,
+  "actual_greedy_profile_generator": {
+    "declared": {
+      "minimum_margin_q24": 0,
+      "selection": "first_maximum",
+      "uncertainty": "native_router_U"
+    },
+    "actual_profile_rule": {
+      "selection": "first_maximum",
+      "minimum_margin_q24": 0,
+      "uncertainty": "native_router_U"
+    },
+    "consistent": true,
+    "source_statement_lines": [
+      151,
+      155
+    ]
+  }
+}

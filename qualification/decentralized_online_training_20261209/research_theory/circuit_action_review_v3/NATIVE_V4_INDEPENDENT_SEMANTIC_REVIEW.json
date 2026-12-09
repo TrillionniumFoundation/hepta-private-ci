@@ -1,0 +1,67 @@
+{
+  "schema": "independent-native-circuit-semantic-evidence-review.v1",
+  "complete_archive_sha256": "4be678009a28bddbf47d1903e6e5ce2d3e448c3b8bc90e178f1c244758214505",
+  "indexed_files_independently_verified": 393,
+  "actual_native_cases_checked_without_rerun": {
+    "positive": {
+      "independent_router_logits_q24": [
+        16777216,
+        0
+      ],
+      "independent_child_logits_q24": [
+        16777216,
+        0
+      ],
+      "independent_semantic_action": "A",
+      "actual_child_evaluations": 1
+    },
+    "reordered-contract": {
+      "independent_router_logits_q24": [
+        16777216,
+        0
+      ],
+      "independent_child_logits_q24": [
+        16777216,
+        0
+      ],
+      "independent_semantic_action": "B",
+      "actual_child_evaluations": 1
+    },
+    "greedy-router-tie": {
+      "independent_router_logits_q24": [
+        16777216,
+        16777216
+      ],
+      "independent_child_logits_q24": [
+        16777216,
+        0
+      ],
+      "independent_semantic_action": "A",
+      "actual_child_evaluations": 1
+    },
+    "greedy-child-tie": {
+      "independent_router_logits_q24": [
+        16777216,
+        16777216
+      ],
+      "independent_child_logits_q24": [
+        0,
+        0
+      ],
+      "independent_semantic_action": null,
+      "actual_child_evaluations": 1
+    },
+    "greedy-router-uncertainty": {
+      "independent_router_uncertainty_q24": 33554432,
+      "actual_native_abstention": true,
+      "actual_child_evaluations": 0
+    }
+  },
+  "same_head_features_request_logits_with_AB_to_BA_changes_policy_decision_and_action": true,
+  "all_16_identity_refusals_match_process_status_and_stderr": true,
+  "all_16_invalid_profiles_have_no_native_work_directory": true,
+  "new_model_or_native_process_calls": 0,
+  "production_authority_claimed": false,
+  "binary_bytes_independently_downloaded": false,
+  "binary_origin_scope": "Remote retained binary hash is in collected source/build/execution receipts; no malicious-host attestation."
+}
