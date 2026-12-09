@@ -1,0 +1,57 @@
+--- known-terminated-0NN-original/ENTRY.py
++++ exact-environment-recovery/ENTRY.py
+@@ -11,7 +11,7 @@
+ import time
+ import traceback
+ 
+-ROOT = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-neural-tree-gradient-b388-rog-v1')
++ROOT = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-neural-tree-gradient-b388-rog-recovery-v1')
+ PRIOR = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-media-cv-b388-rog-cross-profile-v1')
+ PREFIX = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-neural-prefix-b388-rog-v1')
+ SOURCE_SHA = 'c4f3c78db32ec83afe4cd40b2171fa41fad06402aadc663c8d5d44472fb00dce'
+@@ -23,7 +23,7 @@
+ START = time.time()
+ OUT = ROOT / 'tree-gradient-output'
+ receipt = {'schema': 'hepta.real-tree-gradient.platform.v1',
+-           'request_id': 'ndu-neural-tree-gradient-b388-rog-v1',
++           'request_id': 'ndu-neural-tree-gradient-b388-rog-recovery-v1',
+            'host_kind': 'HeptaRuntime ROG Linux CPU; not Colab or Kaggle',
+            'source_manifest_sha256': SOURCE_SHA, 'source_archive_sha256': ARCHIVE_SHA,
+            'python': sys.version, 'platform': platform.platform(),
+@@ -101,6 +101,36 @@
+         assert sha(PRIOR / 'v5-output' / name) == digest, 'Prior same-runtime qualification mismatch: ' + name
+     assert sha(PREFIX / 'prefix-output/RESULTS.json') == 'a2c4798e7acc234c3aa5ff9778e5db2067391de5c21dd99f3756d4b17658b8a8'
+     assert sha(PREFIX / 'prefix-output/ALL_FILES.json') == 'c57b8aad47ff3e1cc42f8f2f5e74331bf07b76af6f6ca70f0c4f72a0622de2ee'
++    # Explicit recovery only after the retained prior job terminated before importing Torch.
++    previous = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-neural-tree-gradient-b388-rog-v1')
++    previous_pins = {'EXECUTION.json': 'bb8aeb6bf990a4fcb4025bbe0d13fc7ae9450a39df90d99c46cba84dcbc26fb0',
++                     'science.stderr.log': '879633a3d9daf3be4c4e841dc77a534a301b27d0edfd2fb2fd3d38749f7843bd',
++                     'tree-gradient-output/PLAN.json': '130cd8ccfa97cd2b0a286e88b53fa4af606872d730dd4fc6550a342deccbc665'}
++    for name, digest in previous_pins.items():
++        assert sha(previous / name) == digest, 'Original known failure evidence changed'
++    old = json.loads((previous / 'EXECUTION.json').read_text())
++    assert old['exit_code'] == 1 and old['scientific_complete'] is False
++    assert 'ModuleNotFoundError: No module named' in (previous / 'science.stderr.log').read_text()
++    assert not list((previous / 'tree-gradient-output').glob('*/CASE.json')), 'Prior invocation had a neural case'
++    import torch
++    import numpy
++    import PIL
++    torch.set_num_threads(1)
++    actual = {'python': platform.python_version(), 'torch': torch.__version__, 'numpy': numpy.__version__,
++              'device': 'cpu', 'dtype': 'float64', 'threads': torch.get_num_threads()}
++    original_environment = json.loads((PREFIX / 'prefix-output/RESULTS.json').read_text())['environment']
++    assert actual == original_environment and PIL.__version__ == '13.0.0', 'Exact original runtime versions are required'
++    setup = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-tree-environment-recovery-b388-rog-v1/ENVIRONMENT_RECOVERY_FINAL.json')
++    setup_record = json.loads(setup.read_text())
++    assert setup_record['complete'] is True and setup_record['neural_executions'] == 0
++    assert sys.executable == setup_record['python_executable']
++    assert setup_record['exact_environment'] == {'python': '3.12.3', 'torch': '2.10.0+cpu', 'numpy': '2.2.6', 'Pillow': '13.0.0'}
++    assert setup_record['verified_torch_wheel_sha256'] == 'ee40b8a4b4b2cf0670c6fd4f35a7ef23871af956fecb238fbf5da15a72650b1d'
++    receipt['known_pre_neural_failure_recovery'] = {'prior_job': '1a25acf5761-e37d-22ef1',
++        'prior_receipt_pins': previous_pins, 'setup_receipt_sha256': sha(setup), 'new_executable': sys.executable,
++        'actual_environment': actual, 'Pillow': PIL.__version__, 'scientific_source_or_population_changed': False,
++        'historical_unknown_jobs_replayed': False}
++    persist()
+     archive_path = ROOT / 'TREE_GRADIENT_SOURCE_V1.tar.xz'
+     assert archive_path.stat().st_size == 62600 and sha(archive_path) == ARCHIVE_SHA
+     candidate = ROOT / 'candidate'
