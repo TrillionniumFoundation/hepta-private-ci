@@ -46,14 +46,14 @@ def ancestor(root: Path, older: str, newer: str) -> bool:
     return result.returncode == 0
 
 
-def remote_heads(root: Path) -> dict[str, str]:
+def remote_heads(root: Path, *, require_main: bool = True) -> dict[str, str]:
     result: dict[str, str] = {}
     for line in git(root, "ls-remote", "--heads", "origin").stdout.splitlines():
         sha, ref = line.split("\t", 1)
         if not ref.startswith("refs/heads/") or len(sha) != 40:
             raise RefSafetyError("Unexpected remote ref encoding")
         result[ref.removeprefix("refs/heads/")] = sha
-    if "main" not in result or len(result) > MAX_REMOTE_HEADS:
+    if (require_main and "main" not in result) or len(result) > MAX_REMOTE_HEADS:
         raise RefSafetyError("Missing main or excessive branch count")
     return result
 
@@ -158,6 +158,74 @@ def plan_retirement(
     return plan
 
 
+def verify_post_push_main(
+    root: Path, previous_main: str, deletions: list[tuple[str, str]], heads: dict[str, str],
+) -> None:
+    live_main = heads.get("main")
+    if live_main is None:
+        raise RefSafetyError("Main disappeared during deletion")
+    if git(root, "cat-file", "-e", f"{live_main}^{{commit}}", check=False).returncode:
+        # Fetch the observed commit, not a moving branch or a no-op push refspec.
+        git(root, "fetch", "--no-tags", "origin", live_main)
+    if not ancestor(root, previous_main, live_main):
+        raise RefSafetyError("Main history was replaced during deletion")
+    for name, sha in deletions:
+        if not ancestor(root, sha, live_main):
+            raise RefSafetyError(f"Deleted head is not retained by observed main: {name}")
+
+
+def restore_original_heads(
+    root: Path, deletions: list[tuple[str, str]], before: dict[str, str] | None,
+    receipt: dict[str, Any],
+) -> dict[str, str] | None:
+    """Recover absent original refs without replacing any concurrently recreated ref."""
+    attempts: list[dict[str, Any]] = []
+    receipt["restorationAttempts"] = attempts
+    for name, sha in deletions:
+        attempt: dict[str, Any] = {"branch": name, "expectedSha": sha}
+        attempts.append(attempt)
+        if before is not None and name in before:
+            attempt["observedSha"] = before[name]
+            attempt["skipped"] = (
+                "original_head_present" if before[name] == sha else "concurrent_head_preserved"
+            )
+            continue
+        try:
+            result = git(
+                root, "push", "--porcelain", f"--force-with-lease=refs/heads/{name}:",
+                "origin", f"{sha}:refs/heads/{name}", check=False,
+            )
+            attempt["pushExitCode"] = result.returncode
+            attempt["pushOutput"] = result.stdout + result.stderr
+        except (RefSafetyError, OSError, subprocess.TimeoutExpired) as error:
+            attempt["error"] = str(error)
+    after = None
+    try:
+        after = remote_heads(root, require_main=False)
+    except (RefSafetyError, OSError, subprocess.TimeoutExpired) as error:
+        receipt["restorationObservationError"] = str(error)
+    receipt["originalHeadsPresent"] = [
+        name for name, sha in deletions if after is not None and after.get(name) == sha
+    ]
+    receipt["branchesRestored"] = [
+        attempt["branch"] for attempt in attempts
+        if attempt.get("pushExitCode") == 0
+        and after is not None and after.get(attempt["branch"]) == attempt["expectedSha"]
+    ]
+    receipt["branchesUnrestored"] = [
+        {
+            "branch": name, "expectedSha": sha,
+            "observedSha": None if after is None else after.get(name),
+            "reason": "remote_state_unavailable" if after is None else (
+                "ref_absent_after_restore" if name not in after else "concurrent_head_preserved"
+            ),
+        }
+        for name, sha in deletions if after is None or after.get(name) != sha
+    ]
+    receipt["recoveryComplete"] = not receipt["branchesUnrestored"]
+    return after
+
+
 def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dict[str, Any]:
     path = output / "plan.json"
     if sha256(path) != expected_plan_sha256:
@@ -203,18 +271,47 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
         args = ["push", "--atomic", "--porcelain"]
         args += [f"--force-with-lease=refs/heads/{name}:{sha}" for name, sha in deletions]
         args += ["origin"] + [f":refs/heads/{name}" for name, _ in deletions]
-        result = git(root, *args, check=False)
-        receipt["pushExitCode"] = result.returncode
-        receipt["pushOutput"] = result.stdout + result.stderr
-        after = remote_heads(root)
-        receipt["branchesDeleted"] = [name for name, _ in deletions if name not in after]
-        if result.returncode:
-            receipt["error"] = "Atomic deletion rejected; no permissions or protection bypass attempted"
+        try:
+            result = git(root, *args, check=False)
+            receipt["pushExitCode"] = result.returncode
+            receipt["pushOutput"] = result.stdout + result.stderr
+            if result.returncode:
+                receipt["error"] = "Atomic deletion rejected; no permissions or protection bypass attempted"
+        except (RefSafetyError, OSError, subprocess.TimeoutExpired) as error:
+            receipt["error"] = f"Deletion push outcome could not be confirmed: {error}"
+        after = None
+        try:
+            after = remote_heads(root, require_main=False)
+            receipt["observedMainAfterPush"] = after.get("main")
+            verify_post_push_main(root, current["main"], deletions, after)
+            receipt["retentionVerifiedAfterPush"] = True
+        except (RefSafetyError, OSError, subprocess.TimeoutExpired) as error:
+            receipt["retentionVerifiedAfterPush"] = False
+            receipt["mainVerificationError"] = str(error)
+            receipt["error"] = "Post-push main retention verification failed; original-ref recovery attempted"
+            receipt["branchesDeletedBeforeRecovery"] = (
+                None if after is None else [name for name, _ in deletions if name not in after]
+            )
+            receipt["recoveryBundle"] = {
+                "path": str(bundle.resolve()), "sha256": plan["bundleSha256"],
+                "refPrefix": "refs/remotes/origin/",
+            }
+            after = restore_original_heads(root, deletions, after, receipt)
+            if receipt["branchesUnrestored"]:
+                receipt["error"] += "; some original heads remain unrestored; use the verified bundle"
     else:
         after = current
+    receipt["deletionStateKnown"] = after is not None
+    receipt["branchesDeleted"] = (
+        [] if after is None else [name for name, _ in deletions if name not in after]
+    )
     receipt["remainingHeads"] = after
-    receipt["singleMainRefVerified"] = list(after) == ["main"] and remote_default(root) == "main"
-    receipt["preservedHeadsUnchanged"] = all(
+    if not receipt.get("error") and after is not None and list(after) == ["main"]:
+        try:
+            receipt["singleMainRefVerified"] = remote_default(root) == "main"
+        except (RefSafetyError, OSError, subprocess.TimeoutExpired) as error:
+            receipt["error"] = f"Cannot verify the final default branch: {error}"
+    receipt["preservedHeadsUnchanged"] = after is not None and all(
         after.get(row["branch"]) == current.get(row["branch"])
         for row in plan["branches"]
         if row.get("preservationReason")

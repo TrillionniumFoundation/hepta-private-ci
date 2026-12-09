@@ -9,8 +9,25 @@ A permission refusal is not bypassed. The live default and `main` are never dele
 It freezes all branch heads, reports unmerged deltas and real Git merge previews,
 and verifies and uploads a full Git bundle before attempting any deletion.
 Only a frozen, unchanged head already retained by `main` is eligible. An explicit
-per-ref lease and an atomic push reject races or server protection failures.
+per-ref lease and an atomic push reject candidate-ref races or server protection failures.
 Unmerged, newly created, or advanced branches remain for content-level review.
+
+After a deletion push, the observed live `main` must descend from the exact
+pre-delete main and retain every candidate commit. This is a post-push observation,
+not a compare-and-swap on `main`; Git can omit a no-op refspec, and future remote
+changes are outside that observation. If main disappears, is replaced, or cannot
+be verified, the operation fails and attempts to restore original candidate heads.
+Each restoration uses an explicit absent-ref lease, so concurrently recreated
+branches are preserved. Independent restoration pushes allow recovery of other
+heads even when one name is recreated or the server refuses its restoration.
+The tool never rewrites main or changes protection to recover a deleted name.
+
+A failed receipt records the pre-recovery deletions, each restoration result,
+original heads verified present, exact expected and observed SHAs for unrestored
+heads, and the verified bundle path and digest. An unavailable final inventory is
+reported as unknown, never as successful recovery. A successful restoration does
+not turn the failed deletion operation into a successful receipt.
+
 HIA branches are always preserved, including merged heads: detection uses the
 case-insensitive branch name and HIA entries in the source-tree root. Pass
 `--preserve-branch NAME` for each additional exact branch identified by the audit
