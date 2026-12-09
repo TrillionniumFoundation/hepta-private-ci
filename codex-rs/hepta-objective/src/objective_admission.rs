@@ -546,6 +546,23 @@ pub fn compile_admitted_objective_v1(
     })
 }
 
+/// Compile an authenticated input for a journal that already holds a conflict.
+/// A legacy action conflict is returned only if regenerating it from the
+/// admitted input exactly reproduces the previously published digest.
+pub fn compile_admitted_objective_for_replay_v1(
+    admitted: AdmittedObjectiveV1,
+    published_conflict_digest: Digest32,
+) -> Result<ObjectiveAdmissionOutcomeV1, ObjectiveAdmissionError> {
+    let compile_result = crate::compiler::compile_with_published_conflict(
+        admitted.source,
+        Some(published_conflict_digest),
+    )?;
+    Ok(ObjectiveAdmissionOutcomeV1 {
+        receipt: admitted.receipt,
+        compile_result,
+    })
+}
+
 /// Convenience wrapper preserving the V1 all-in-one API while enforcing the
 /// same opaque admitted-objective boundary internally.
 pub fn admit_and_compile_objective_v1(

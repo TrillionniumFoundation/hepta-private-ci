@@ -516,8 +516,10 @@ fn neuron_feature_worker_projects_exact_inference_control_receipt() {
 
 #[test]
 fn bounded_512d_neuron_request_retains_exact_receipt_semantics_after_move() {
+    let mut granted = grant();
+    granted.maximum_memory_bytes = 8_192;
     let mut worker =
-        InferenceWorker::new(100, "worker.512".to_string(), 3, grant(), Driver::default())
+        InferenceWorker::new(100, "worker.512".to_string(), 3, granted, Driver::default())
             .expect("worker");
     worker.load_model(100, manifest()).expect("load");
     let mut request = neuron_feature_request();
@@ -622,7 +624,8 @@ fn unknown_single_request_fences_later_physical_calls() {
 
 #[test]
 fn reported_single_feature_memory_fences_after_exceeding_the_grant() {
-    for (transient, permitted) in [(3072, true), (3073, false), (u64::MAX, false)] {
+    // 4096 grant - 1024 selected resident - 16 retained input.
+    for (transient, permitted) in [(3056, true), (3057, false), (u64::MAX, false)] {
         let driver = Driver {
             feature_transient_bytes: Some(transient),
             ..Driver::default()
@@ -648,6 +651,40 @@ fn reported_single_feature_memory_fences_after_exceeding_the_grant() {
             assert!(worker.poisoned);
         }
         assert_eq!(worker.driver.neuron_calls, 1);
+    }
+}
+
+#[test]
+fn single_feature_budget_accounts_for_other_loaded_models_before_and_after_dispatch() {
+    // Two 1024-byte residents, 16 bytes of input and at least 80 bytes of output.
+    for (budget, transient, calls) in [(2143, 80, 0), (2144, 80, 1), (2144, 81, 1)] {
+        let mut granted = grant();
+        granted.maximum_memory_bytes = budget;
+        let driver = Driver {
+            feature_transient_bytes: Some(transient),
+            ..Driver::default()
+        };
+        let mut worker =
+            InferenceWorker::new(100, "worker.memory".into(), 3, granted, driver).expect("worker");
+        worker.load_model(100, manifest()).expect("selected model");
+        let mut second = manifest();
+        second.model_id = "model.2".to_string();
+        second.model_digest = "9".repeat(64);
+        worker.load_model(100, second).expect("other resident");
+
+        let result = worker.run_neuron_features(100, "model.1", neuron_feature_request());
+        if budget == 2144 && transient == 80 {
+            assert_eq!(
+                result.expect("exact budget").status,
+                ExecutionStatus::Succeeded
+            );
+        } else {
+            assert_eq!(result, Err(Error::ModelCapacity));
+        }
+        assert_eq!(worker.driver.neuron_calls, calls);
+        assert_eq!(worker.poisoned, transient == 81);
+        assert!(worker.active_requests.is_empty());
+        assert_eq!(worker.models["model.1"].active_requests, 0);
     }
 }
 
