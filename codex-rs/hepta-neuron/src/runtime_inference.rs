@@ -15,6 +15,9 @@ use crate::runtime_types::*;
 use codex_hepta_infer_core::NeuronFeatureRequestV1;
 
 struct Attempt {
+    incarnation: std::sync::Weak<()>,
+    accepts_dispatch: std::sync::atomic::AtomicBool,
+    owner_scope_digest: codex_hepta_types::Digest32,
     nonce: u64,
     config: NeuronRuntimeConfigV1,
     input: NeuronTickInputV1,
@@ -32,6 +35,7 @@ enum Phase {
 #[derive(Default)]
 pub(super) struct LiveInference {
     last_nonce: u64,
+    checkpoint_fence: Option<Arc<dyn crate::NeuronCheckpointReadbackFenceV1>>,
     slot: Option<(Arc<Attempt>, Phase)>,
 }
 
@@ -58,7 +62,19 @@ impl LiveInference {
             _ => Err(NeuronRuntimeError::InferenceAttemptMismatch),
         }
     }
+    pub(super) fn check_before_journal(
+        &self,
+        nonce: Option<u64>,
+    ) -> Result<(), NeuronRuntimeError> {
+        self.check_commit(nonce)?;
+        if let Some(fence) = &self.checkpoint_fence {
+            fence.check_current()?;
+            self.check_commit(nonce)?;
+        }
+        Ok(())
+    }
     pub(super) fn journal_advanced(&mut self) {
+        self.checkpoint_fence = None;
         self.slot = None;
     }
 }
@@ -70,12 +86,67 @@ pub struct PendingNeuronInferenceV1(Arc<Attempt>);
 /// Marks a single admission into the dispatched state, not proof of backend
 /// contact. The host must retain the task, permit and original result across
 /// caller cancellation. Loss of the handle fails closed; no fresh dispatch.
-pub struct DispatchedNeuronInferenceV1(Arc<Attempt>);
+pub struct DispatchedNeuronInferenceV1(Arc<Attempt>, bool);
 
-impl DispatchedNeuronInferenceV1 {
+/// One value per admitted live owner attempt. A clone of its request or plan
+/// cannot construct another permit. Its loss never reopens the owner slot.
+pub struct NeuronInferenceDispatchPermitV1(Arc<Attempt>);
+
+impl NeuronInferenceDispatchPermitV1 {
+    pub fn check_dispatchable(&self) -> Result<(), NeuronRuntimeError> {
+        check_dispatchable(&self.0)
+    }
+
+    /// Subject scope already matched to the original journal during preflight.
+    pub fn owner_scope_digest(&self) -> codex_hepta_types::Digest32 {
+        self.0.owner_scope_digest
+    }
+
+    pub fn original_input(&self) -> &NeuronTickInputV1 {
+        &self.0.input
+    }
+
     pub fn feature_request(&self) -> NeuronFeatureRequestV1 {
         feature_request(&self.0.request)
     }
+
+    pub fn check_deadline(&self) -> Result<(), NeuronRuntimeError> {
+        check_deadline(self.0.deadline)
+    }
+
+    pub fn belongs_to(&self, dispatched: &DispatchedNeuronInferenceV1) -> bool {
+        Arc::ptr_eq(&self.0, &dispatched.0)
+    }
+}
+
+impl DispatchedNeuronInferenceV1 {
+    /// Take the single forward-dispatch capability before any external contact.
+    /// The owner still retains its original slot, even if the permit is dropped.
+    pub fn take_dispatch_permit(
+        &mut self,
+    ) -> Result<NeuronInferenceDispatchPermitV1, NeuronRuntimeError> {
+        check_deadline(self.0.deadline)?;
+        check_dispatchable(&self.0)?;
+        if std::mem::replace(&mut self.1, true) {
+            return Err(NeuronRuntimeError::InferenceInFlight);
+        }
+        Ok(NeuronInferenceDispatchPermitV1(Arc::clone(&self.0)))
+    }
+
+    pub fn feature_request(&self) -> NeuronFeatureRequestV1 {
+        feature_request(&self.0.request)
+    }
+}
+
+fn check_dispatchable(attempt: &Attempt) -> Result<(), NeuronRuntimeError> {
+    if attempt.incarnation.upgrade().is_none()
+        || !attempt
+            .accepts_dispatch
+            .load(std::sync::atomic::Ordering::Acquire)
+    {
+        return Err(NeuronRuntimeError::InferenceAttemptMismatch);
+    }
+    check_deadline(attempt.deadline)
 }
 
 fn check_deadline(deadline: Instant) -> Result<(), NeuronRuntimeError> {
@@ -103,6 +174,9 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             .checked_add(1)
             .ok_or(NeuronRuntimeError::Arithmetic)?;
         let attempt = Arc::new(Attempt {
+            incarnation: Arc::downgrade(&self.owner_incarnation),
+            accepts_dispatch: std::sync::atomic::AtomicBool::new(false),
+            owner_scope_digest: subject_scope_digest(&input.subject_id)?,
             nonce,
             config: self.config.clone(),
             input,
@@ -132,8 +206,12 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             return Err(NeuronRuntimeError::InferenceInFlight);
         }
         self.recheck_attempt(&pending.0)?;
+        pending
+            .0
+            .accepts_dispatch
+            .store(true, std::sync::atomic::Ordering::Release);
         self.inference.slot = Some((Arc::clone(&pending.0), Phase::Dispatched(Instant::now())));
-        Ok(DispatchedNeuronInferenceV1(Arc::clone(&pending.0)))
+        Ok(DispatchedNeuronInferenceV1(Arc::clone(&pending.0), false))
     }
     fn recheck_attempt(&self, attempt: &Attempt) -> Result<(), NeuronRuntimeError> {
         check_deadline(attempt.deadline)?;
@@ -158,7 +236,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
         };
         self.recheck_attempt(attempt)?;
         let receipt = readback
-            .read_feature(&dispatched.feature_request())?
+            .read_dispatched_feature(dispatched)?
             .ok_or(NeuronRuntimeError::InferenceReadbackPending)?;
         self.recheck_attempt(attempt)?;
         let model =
@@ -171,6 +249,12 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             started,
         )?;
         check_deadline(attempt.deadline)?;
+        let fence = readback.checkpoint_fence(dispatched)?;
+        check_deadline(attempt.deadline)?;
+        attempt
+            .accepts_dispatch
+            .store(false, std::sync::atomic::Ordering::Release);
+        self.inference.checkpoint_fence = fence;
         prepared.inference_nonce = Some(attempt.nonce);
         self.inference.slot = Some((Arc::clone(attempt), Phase::Prepared));
         Ok(prepared)
