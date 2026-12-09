@@ -1,0 +1,565 @@
+{
+  "actual_expected_actor_calls": 4,
+  "actual_expected_cell_calls": 4,
+  "actual_expected_forward_calls": 8,
+  "actual_expected_native_commands": 7,
+  "actual_expected_training_invocations": 1,
+  "adoption": "NO_ADOPTION",
+  "automatic_retry": false,
+  "automatic_whole_host_recovery": false,
+  "cell_command_supervisor_seconds": 180,
+  "cell_command_termination_grace_seconds": 5,
+  "cell_operation_is_authorization_and_acceptance_window": true,
+  "cell_operation_micros": 120000000,
+  "config": {
+    "decision_model_use_lease_id": "sf-ef9d-v2-next-use",
+    "learned_program": {
+      "directory": "/data/hepta-software-multiple-feedback-ef9d82-20261209-v2/ordinary/task-3",
+      "episode_id": "sf-ef9d-v2/task-3",
+      "maximum_actor_elapsed_ms": 30000,
+      "memory": {
+        "mode": "existing"
+      },
+      "objective_sha256": "1d1764cb579a063ed597a5dc7dc73f4157f6c071973c0a90d5b486d31fdcff18",
+      "project_root": "/home/qian-qi/hepta-cell-normal-fresh-readout-ca1a-20261208-v1/source",
+      "python": "/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261207-py313/bin/python",
+      "run_id": "sf-ef9d-v2-task-3",
+      "workload": "/data/hepta-software-multiple-feedback-ef9d82-20261209-v2/workloads/task-3.json",
+      "workload_sha256": "8bd70d0ee7d2f790df45d0492cee029526db965b789fb92ab54f0f18fb8e4061"
+    },
+    "namespace": "research:software-feedback:sf-ef9d-v2",
+    "output": "/data/hepta-software-multiple-feedback-ef9d82-20261209-v2/ordinary",
+    "process": {
+      "assets": "/data/hepta-verified-qwen-smol-model-originals-20261209-v1/PROSPECTIVE-ASSETS.json",
+      "assets_sha256": "3d92992b1362cf31cf1c5d5cb721fca83b4a2d8952865744927a7e9527f82d56",
+      "basis": "/home/qian-qi/hepta-cell-normal-fresh-readout-ca1a-20261208-v1/basis.json",
+      "basis_sha256": "8b9b4caacd8cc4193fa64246953efc2f6430588f4d2c03addc5577ca69d29450",
+      "device": "cpu",
+      "maximum_elapsed_ms": 60000,
+      "project_root": "/home/qian-qi/hepta-cell-normal-fresh-readout-ca1a-20261208-v1/source",
+      "python": "/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261207-py313/bin/python",
+      "source_pins": {
+        "experiments/verification_cell_verify1/__init__.py": "34501e640bd290f92ece01aa58b12eb587ec88589f3c6bd62ebb000704c92913",
+        "experiments/verification_cell_verify1/model_backend.py": "8b4e805d6a1191f9a1c078f1f9d0cf1d57761d87bb48897c39bf6791bfb8de85",
+        "experiments/verification_cell_verify1/model_heads.py": "ee3f872a5d32c7723204f3bee1073b20b7d7e59e6f7775546be637be47c091bf",
+        "experiments/verification_cell_verify1/model_protocol.py": "77a71160cbdd931200a2aa9d7c64ce69ec691c6c0ac235f1e25fa9e882baabcd",
+        "experiments/verification_cell_verify1/software_action.py": "ccef27b0f3cf216ecbaa467276c9da85b12e8745666c8bd4d9b0100720e85e96",
+        "experiments/verification_cell_verify1/software_backend.py": "7baaa6ba1e18d4b3e674dccf38afc234ec6585280b83f141f6e4824dc2bb22d7",
+        "experiments/verification_cell_verify1/software_feature_service.py": "86e715e1b4613b2610f35633d2b9b838cbe389aab9deb52e50d9efc4d49d3fd1",
+        "experiments/verification_cell_verify1/software_readouts.py": "dd61cad38a744c7957a1370c6529beabff937b07eff3e6ee9e4deca066fc05cc",
+        "experiments/verification_cell_verify1/software_service.py": "3f231bbbe885bad522c525ce508578d19d503ee74c01b788bcefbbab1cdf051e",
+        "experiments/verification_cell_verify1/software_tasks.py": "e57614bf502ee91aa43e4fd66cc58b2059d56d83955337643600bad32cae88ad",
+        "experiments/verification_cell_verify1/torch_backend.py": "e839b13e7ef9be6bb4e7d71d72f685bc6d9d52f96a3812247ae339ce0223f741"
+      }
+    },
+    "program": {
+      "directory": "/data/hepta-software-multiple-feedback-ef9d82-20261209-v2/ordinary/software-task",
+      "episode_id": "sf-ef9d-v2/task-0",
+      "maximum_actor_elapsed_ms": 30000,
+      "memory": {
+        "lifetime_ms": 600000,
+        "mode": "initialize"
+      },
+      "objective_sha256": "1d1764cb579a063ed597a5dc7dc73f4157f6c071973c0a90d5b486d31fdcff18",
+      "project_root": "/home/qian-qi/hepta-cell-normal-fresh-readout-ca1a-20261208-v1/source",
+      "python": "/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261207-py313/bin/python",
+      "run_id": "sf-ef9d-v2-task-0",
+      "workload": "/data/hepta-software-multiple-feedback-ef9d82-20261209-v2/workloads/task-0.json",
+      "workload_sha256": "bf2f6f3c91eead6c40af881e782b4b7fc40103ed61f462961649888deff9a89d"
+    },
+    "schema": "hepta.actual-normal-learned-readout-experiment.v1",
+    "source_session_id": "sf-ef9d-v2-next-sources",
+    "training": {
+      "attempt_id": "sf-ef9d-v2-fit",
+      "directory": "/data/hepta-software-multiple-feedback-ef9d82-20261209-v2/ordinary/gradient",
+      "l2": 0.01,
+      "maximum_numerical_elapsed_micros": 5000000,
+      "maximum_source_bytes": 1048576,
+      "maximum_source_elapsed_micros": 30000000,
+      "model_lease_id": "sf-ef9d-v2-update",
+      "model_lease_lifetime_ms": 60000,
+      "requested_learning_rate": 0.25,
+      "snapshot_id": "sf-ef9d-v2-dataset",
+      "steps": 4
+    }
+  },
+  "distinct_training_source_groups": 2,
+  "entry": {
+    "bytes": 1255,
+    "path": "/data/hepta-common-cell-runtime-source-20261209-v1/work/codex-rs/hepta-neuron/examples/software_feedback_loop.py",
+    "sha256": "37ce6ef1ce9dd73427e2ee5fc6d132be84b41fe3a4d29ed0e51912d0a0f81a7b"
+  },
+  "executed_supervisor_sha256": "cd818ed4a0680219f54dc1d6e6e922b558368bb5b0dead665f5264c7227cda0b",
+  "external_input_provenance": {
+    "input_loader": {
+      "bytes": 23197,
+      "path": "/home/qian-qi/hepta-learning-development-d2dc-original-operation-recovery-qualification-20261209-v1.py",
+      "sha256": "77bd5d205935895980265877162fa46af98203c8304096b8784db067362879c1"
+    },
+    "original_protocol": {
+      "baseline_config": {
+        "path": "/home/qian-qi/hepta-ordinary-equivalence-originals-20261208-v1/gen3-original-config-and-native-schema-v2/v4-base.json",
+        "sha256": "1d13b8e0d0ae4fbd8a9bbac6edf98b15fd1994b4c4d86a0769f6a1819dcc7bd3"
+      },
+      "driver_source_pins": {
+        "costs.py": "c56da2c72a83d52749b5b86f50ef9952411684f93a93dbe1360067340afd4c1d",
+        "native_io.py": "756f99adf7fac9be0c71a625c66f1581e6938b0aedfc0981dbdd79c0ce8f61a5",
+        "run_normal.py": "6657441b85e06eec424b1a61e26ac6d6b8000f5b80b20fb242ba2cf71066df2e",
+        "validate_originals.py": "f963d1ec20a2f86d1f1cc9a6caf4161a8bab25765162093f77ac718391733d74"
+      },
+      "prior_attempt_records": [
+        {
+          "bytes": 1217,
+          "path": "/home/qian-qi/hepta-cell-normal-fresh-readout-ca1a-20261208-v1-complete/COMPLETE.json",
+          "sha256": "9b75da20931763afd5f56ea04ef97a4d22e000ebc12067cf9b42290a6f3e3f42"
+        },
+        {
+          "bytes": 23499,
+          "path": "/home/qian-qi/hepta-cell-normal-fresh-readout-ca1a-20261208-v1-complete/PUBLIC-INDEX.json",
+          "sha256": "b0b5356d3ff190a841a77e772cb1b4389e18ecfb767a7f0ca0330bae6ba0ab6d"
+        },
+        {
+          "bytes": 1246,
+          "path": "/home/qian-qi/hepta-cell-normal-fresh-readout-ca1a-20261208-v2-complete/COMPLETE.json",
+          "sha256": "d6c0032c052e167b84c9f1b85f692ef7f27ec3108fb2f18e75326868a6f85cf7"
+        },
+        {
+          "bytes": 24656,
+          "path": "/home/qian-qi/hepta-cell-normal-fresh-readout-ca1a-20261208-v2-complete/PUBLIC-INDEX.json",
+          "sha256": "843af3b48969d81269889727db4551deb62e59ff7dff74e5d4e0c14c3830ac8a"
+        },
+        {
+          "bytes": 3624,
+          "path": "/home/qian-qi/hepta-cell-normal-fresh-readout-ca1a-20261208-v3-complete/COMPLETE.json",
+          "sha256": "81ea91a4b96e51f9b337581b6abe80c123b99665c24fcdc5b1eba79499be676f"
+        },
+        {
+          "bytes": 26293,
+          "path": "/home/qian-qi/hepta-cell-normal-fresh-readout-ca1a-20261208-v3-complete/PUBLIC-INDEX.json",
+          "sha256": "3c54fe01cecd7cbc36b3477354d30935f0fcfdb92126c9ea59aa00bba64cf3eb"
+        },
+        {
+          "bytes": 19259,
+          "path": "/home/qian-qi/hepta-cell-normal-fresh-readout-ca1a-20261208-v4-cli-execution/RESULT.json",
+          "sha256": "6256cb9719889b6dea8c41b87d1e603aac8121feb3bed21ef6bff79941b05263"
+        },
+        {
+          "bytes": 777,
+          "path": "/home/qian-qi/hepta-cell-normal-native-originals-ca1a-20261208-v4-v7/ARCHIVE-RETURN.json",
+          "sha256": "dda6783a5b2c34ac0cc24784534212754ef89110fd2e38f3c69febae80545241"
+        },
+        {
+          "bytes": 118612,
+          "path": "/home/qian-qi/hepta-cell-normal-native-originals-ca1a-20261208-v4-v7/INDEX.json",
+          "sha256": "f359ef3c4d4d17376fec1827cc862602d4856763b78a9cb2f86c528e045f11f5"
+        }
+      ]
+    },
+    "prior_originals": [
+      {
+        "bytes": 1217,
+        "path": "/home/qian-qi/hepta-cell-normal-fresh-readout-ca1a-20261208-v1-complete/COMPLETE.json",
+        "sha256": "9b75da20931763afd5f56ea04ef97a4d22e000ebc12067cf9b42290a6f3e3f42"
+      },
+      {
+        "bytes": 23499,
+        "path": "/home/qian-qi/hepta-cell-normal-fresh-readout-ca1a-20261208-v1-complete/PUBLIC-INDEX.json",
+        "sha256": "b0b5356d3ff190a841a77e772cb1b4389e18ecfb767a7f0ca0330bae6ba0ab6d"
+      },
+      {
+        "bytes": 1246,
+        "path": "/home/qian-qi/hepta-cell-normal-fresh-readout-ca1a-20261208-v2-complete/COMPLETE.json",
+        "sha256": "d6c0032c052e167b84c9f1b85f692ef7f27ec3108fb2f18e75326868a6f85cf7"
+      },
+      {
+        "bytes": 24656,
+        "path": "/home/qian-qi/hepta-cell-normal-fresh-readout-ca1a-20261208-v2-complete/PUBLIC-INDEX.json",
+        "sha256": "843af3b48969d81269889727db4551deb62e59ff7dff74e5d4e0c14c3830ac8a"
+      },
+      {
+        "bytes": 3624,
+        "path": "/home/qian-qi/hepta-cell-normal-fresh-readout-ca1a-20261208-v3-complete/COMPLETE.json",
+        "sha256": "81ea91a4b96e51f9b337581b6abe80c123b99665c24fcdc5b1eba79499be676f"
+      },
+      {
+        "bytes": 26293,
+        "path": "/home/qian-qi/hepta-cell-normal-fresh-readout-ca1a-20261208-v3-complete/PUBLIC-INDEX.json",
+        "sha256": "3c54fe01cecd7cbc36b3477354d30935f0fcfdb92126c9ea59aa00bba64cf3eb"
+      },
+      {
+        "bytes": 19259,
+        "path": "/home/qian-qi/hepta-cell-normal-fresh-readout-ca1a-20261208-v4-cli-execution/RESULT.json",
+        "sha256": "6256cb9719889b6dea8c41b87d1e603aac8121feb3bed21ef6bff79941b05263"
+      },
+      {
+        "bytes": 777,
+        "path": "/home/qian-qi/hepta-cell-normal-native-originals-ca1a-20261208-v4-v7/ARCHIVE-RETURN.json",
+        "sha256": "dda6783a5b2c34ac0cc24784534212754ef89110fd2e38f3c69febae80545241"
+      },
+      {
+        "bytes": 118612,
+        "path": "/home/qian-qi/hepta-cell-normal-native-originals-ca1a-20261208-v4-v7/INDEX.json",
+        "sha256": "f359ef3c4d4d17376fec1827cc862602d4856763b78a9cb2f86c528e045f11f5"
+      }
+    ],
+    "source_roster": [
+      {
+        "alias": "_qualified_common_loader",
+        "bytes": 3704,
+        "path": "/home/qian-qi/hepta-curve3-ordinary-case-helpers-20261209-v1/diagnostic_entry.py",
+        "sha256": "541ebf8106565f07212a63c3985888578cc9eecadacfca5d25086fa9cb141269"
+      },
+      {
+        "alias": "_qualified_historical_loader_0",
+        "bytes": 3184,
+        "path": "/home/qian-qi/hepta-ordinary-equivalence-originals-20261208-v1/ff4c_ordinary_positive_entry_v2.py",
+        "sha256": "c1d4ed23f94e6652efd6cea703d381a4f278e362085d07ed8d4a409505f41d00"
+      },
+      {
+        "alias": "_qualified_historical_loader_1",
+        "bytes": 3964,
+        "path": "/home/qian-qi/hepta-ordinary-equivalence-originals-20261208-v1/ff4c_seven_ordinary_entry_v2.py",
+        "sha256": "c378923a725eb830ff78a655e6d946563ed8462e836ad6dfc9a2798d0394587a"
+      },
+      {
+        "alias": "ordinary_gate",
+        "bytes": 14613,
+        "path": "/home/qian-qi/hepta-ordinary-equivalence-originals-20261208-v1/ff4c_ordinary_gate_v2.py",
+        "sha256": "b38ce4a4dfc1d3412a0e6427f18c0ae759a77bcb034724d785d11b92b2141e43"
+      },
+      {
+        "alias": "ordinary_native",
+        "bytes": 7776,
+        "path": "/home/qian-qi/hepta-ordinary-equivalence-originals-20261208-v1/ordinary_positive_native_v2_1.py",
+        "sha256": "c2231342cba26eeab4c0548c67ddfc7cf747a20c9c5c6923b1c2a66257d466a3"
+      },
+      {
+        "alias": "ordinary_prefix",
+        "bytes": 6086,
+        "path": "/home/qian-qi/hepta-ordinary-equivalence-originals-20261208-v1/ordinary_positive_prefix_v2.py",
+        "sha256": "b44c4adf4a1359df5a8af25839f62d6cb617690ce60f4549df842be3e818e727"
+      },
+      {
+        "alias": "ordinary_results",
+        "bytes": 10416,
+        "path": "/home/qian-qi/hepta-ordinary-equivalence-originals-20261208-v1/ordinary_positive_results_v2_1.py",
+        "sha256": "71caa666b8395cd0e3bd01bfeb46f37199d95b45eb87e91e061da86f318f45d5"
+      },
+      {
+        "alias": "native_io",
+        "bytes": 9360,
+        "path": "/home/qian-qi/hepta-ordinary-equivalence-originals-20261208-v1/gen3-original-config-and-native-schema-v2/actual-v5-package/native_io.py",
+        "sha256": "756f99adf7fac9be0c71a625c66f1581e6938b0aedfc0981dbdd79c0ce8f61a5"
+      },
+      {
+        "alias": "validate_originals",
+        "bytes": 28169,
+        "path": "/home/qian-qi/hepta-native-five-history-exact-v5-source-repair-20261209-v1.py",
+        "sha256": "6872588a13f0cbcb1c2aeee9519aad1622aab8fe43e8c2d2d3f7177e44c9a3a8"
+      },
+      {
+        "alias": "costs",
+        "bytes": 3714,
+        "path": "/home/qian-qi/hepta-ordinary-equivalence-originals-20261208-v1/gen3-original-config-and-native-schema-v2/actual-v5-package/costs.py",
+        "sha256": "c56da2c72a83d52749b5b86f50ef9952411684f93a93dbe1360067340afd4c1d"
+      },
+      {
+        "alias": "run_normal",
+        "bytes": 12255,
+        "path": "/home/qian-qi/hepta-ordinary-equivalence-originals-20261208-v1/gen3-original-config-and-native-schema-v2/actual-v5-package/run_normal.py",
+        "sha256": "6657441b85e06eec424b1a61e26ac6d6b8000f5b80b20fb242ba2cf71066df2e"
+      },
+      {
+        "alias": "gen3_audit",
+        "bytes": 12316,
+        "path": "/home/qian-qi/hepta-gen3-seven-ordinary-evidence-audit-8c7-20261209-v1/verify_last_two_public_originals.py",
+        "sha256": "594d130d792d48abfc44db4fbeeab42b3303fbe0f79a96e92d26649a38062b27"
+      },
+      {
+        "alias": "gen3_external",
+        "bytes": 11830,
+        "path": "/home/qian-qi/hepta-ordinary-equivalence-originals-20261208-v1/prepare_new_gen3_external_case_v2.py",
+        "sha256": "b603ca742a5998bf95c4593b1ee470c3c7a735361745714da92d139a9d6bd18e"
+      },
+      {
+        "alias": "gen3_requests",
+        "bytes": 10091,
+        "path": "/home/qian-qi/hepta-ordinary-equivalence-originals-20261208-v1/new_gen3_ordinary_requests_v2.py",
+        "sha256": "2577b3ce30121a8d690db243cffc2ea21aa56551b1c4dc2a489d69773b96cc9c"
+      },
+      {
+        "alias": "ordinary_cases",
+        "bytes": 5050,
+        "path": "/home/qian-qi/hepta-curve3-ordinary-case-helpers-20261209-v1/ordinary_cases.py",
+        "sha256": "a92a297e299b5b79256801a5473d56f2dd604c25423299ba6975777ab582be19"
+      },
+      {
+        "alias": "task_bodies",
+        "bytes": 8064,
+        "path": "/home/qian-qi/hepta-curve3-ordinary-case-helpers-20261209-v1/task_bodies.py",
+        "sha256": "5858f16817c3b207fbd75f076a73b6f714569bd931ff72a84ef2639ab3ac27e2"
+      },
+      {
+        "alias": "source50",
+        "bytes": 4882,
+        "path": "/home/qian-qi/hepta-50d-ordinary-body-and-inputs-20261209-v1/source50.py",
+        "sha256": "16e1e38d19ed0ce1fba2be41f36575c917fcfd9721be1d9f49bf9608398d6775"
+      },
+      {
+        "alias": "case_inputs",
+        "bytes": 3388,
+        "path": "/home/qian-qi/hepta-50d-ordinary-body-and-inputs-20261209-v1/case_inputs.py",
+        "sha256": "cd8a677c13d71d7b804761340ab0b6e96ba2a84268d3d1f90292786fa953aa9c"
+      },
+      {
+        "alias": "withdraw_native",
+        "bytes": 7852,
+        "path": "/home/qian-qi/hepta-50d-ordinary-body-and-inputs-20261209-v1/withdraw_native.py",
+        "sha256": "cb396fa81f024cbe73e8523b48f90ea9d7d4f32aab2a4f1620ef3877b2ac06bf"
+      },
+      {
+        "alias": "withdraw_audit",
+        "bytes": 8554,
+        "path": "/home/qian-qi/hepta-50d-ordinary-body-and-inputs-20261209-v1/withdraw_audit.py",
+        "sha256": "0d29b68bd326100c43ecca29fc983f8a6022036f3b399f02c7350c1cd15543c6"
+      },
+      {
+        "alias": "withdraw_body",
+        "bytes": 3552,
+        "path": "/home/qian-qi/hepta-50d-ordinary-body-and-inputs-20261209-v1/withdraw_body.py",
+        "sha256": "a272edbe50f0a5ed4dd9497c132ef2fceab9d3ae1fbeff12ea1614f5d963c1b8"
+      },
+      {
+        "alias": "application50",
+        "bytes": 6899,
+        "path": "/home/qian-qi/hepta-50d-ordinary-body-and-inputs-20261209-v1/application50.py",
+        "sha256": "0eb56543dc64e27ff60705da453d198645b0dac51591e5ecb6f7ba1cbdf2085c"
+      }
+    ]
+  },
+  "label_coverage_required_after_all_three_original_outcomes": [
+    false,
+    true
+  ],
+  "labels": [
+    "CREATE",
+    "PROGRAM-0",
+    "PROGRAM-1",
+    "PROGRAM-2",
+    "LEARNED-PROGRAM"
+  ],
+  "memory_ms": 600000,
+  "native_namespace_ms": 900000,
+  "new_independent_scientific_samples": 0,
+  "normal_learning_helper": {
+    "bytes": 18124,
+    "path": "/data/hepta-software-multiple-feedback-ef9d82-20261209-v2/source-originals/normal_owner.py",
+    "sha256": "90e73f7fa0b13ab0fe8efca93ddd7128fe0c10db4bbc3b384df1e43ea415520c"
+  },
+  "operation_deadline_is_not_restarted": true,
+  "ordinary_model_execution": 0,
+  "output": "/data/hepta-software-multiple-feedback-ef9d82-20261209-v2",
+  "preparation_parent_cpu_ns": 1163928816,
+  "preparation_wall_ns": 5601411931,
+  "products": {
+    "cell": {
+      "bytes": 5398880,
+      "compiled_source_commit": "ef9d82f466744ed1d2f4307d27e540be54bb717e",
+      "full_hash_ns": 17495219,
+      "identity": [
+        2067,
+        31195333,
+        33088,
+        5398880,
+        1796832655030652385,
+        1796832655047652421
+      ],
+      "path": "/data/hepta-common-ef9d82-native-release-20261209-v1/compiled-products/cells/learning_readout",
+      "sha256": "58b1cc0661b28b59ae5f8351bc6870880f0c240014b1a80529a8ece9bdce154c"
+    },
+    "cell_products": {
+      "bytes": 6540,
+      "path": "/data/hepta-common-ef9d82-native-release-20261209-v1/CELL-PRODUCTS.json",
+      "sha256": "eab1b8bc70b8cc437a4cf0fed46e44c2b7df96355579b7b53aad682370ad1046"
+    },
+    "native": {
+      "binary": {
+        "bytes": 135035672,
+        "compiled_source_commit": "ef9d82f466744ed1d2f4307d27e540be54bb717e",
+        "full_hash_ns": 456935238,
+        "identity": [
+          2067,
+          31195312,
+          33088,
+          135035672,
+          1796832049396156992,
+          1796832050404831162
+        ],
+        "path": "/data/hepta-common-ef9d82-native-release-20261209-v1/compiled-products/hepta-learning-research",
+        "sha256": "ee0177ac17bc9ec361a8f996facda96989c4345b6fd54e439d61d8768fa3bb84"
+      },
+      "new_build": true,
+      "original_pins": {
+        "build_return": {
+          "bytes": 786,
+          "path": "/data/hepta-common-ef9d82-native-release-20261209-v1/BUILD-RETURN.json",
+          "sha256": "660205980733dd9484273dfacd9549d22e1cb6dcd4d2ff36309b7cd4126e0bb9"
+        },
+        "compiled_binary": {
+          "bytes": 434,
+          "path": "/data/hepta-common-ef9d82-native-release-20261209-v1/COMPILED-BINARY.json",
+          "sha256": "c532971b41f96eaf33a2d3e0ed9a1f190bb93cdd10afbc90136770f3ce4ff809"
+        },
+        "source_epoch": {
+          "bytes": 1850,
+          "path": "/data/hepta-common-ef9d82-native-release-20261209-v1/SOURCE-EPOCH.json",
+          "sha256": "a9b6ef0f9c2a65849b90fecbc2fd219f18ed896d0bae81d34d46192c91b7ab5a"
+        },
+        "source_graph": {
+          "bytes": 1493166,
+          "path": "/data/hepta-common-ef9d82-native-release-20261209-v1/COMPLETE-NATIVE-SOURCE-GRAPH.json",
+          "sha256": "2a74bbc6bd6d3e6bde7607bd65898c3b788fa7eb031ab8bf73a0c65cfde6bda9"
+        }
+      },
+      "qualification_passed": false,
+      "schema": "hepta.actual-current-native-epoch-product.v1",
+      "source_commit": "ef9d82f466744ed1d2f4307d27e540be54bb717e",
+      "source_graph_sha256": "2a74bbc6bd6d3e6bde7607bd65898c3b788fa7eb031ab8bf73a0c65cfde6bda9",
+      "source_identity_scope": "complete native compile projection with integrated ordinary runtime and seven typed roles",
+      "source_tree": "74da339630badf757de1e2db0522126fcc58d489",
+      "whole_compiled_bytes_equal": true
+    },
+    "source_epoch": {
+      "bytes": 1850,
+      "path": "/data/hepta-common-ef9d82-native-release-20261209-v1/SOURCE-EPOCH.json",
+      "sha256": "a9b6ef0f9c2a65849b90fecbc2fd219f18ed896d0bae81d34d46192c91b7ab5a"
+    },
+    "source_graph": {
+      "bytes": 1493166,
+      "path": "/data/hepta-common-ef9d82-native-release-20261209-v1/COMPLETE-NATIVE-SOURCE-GRAPH.json",
+      "sha256": "2a74bbc6bd6d3e6bde7607bd65898c3b788fa7eb031ab8bf73a0c65cfde6bda9"
+    }
+  },
+  "products_directory": "/data/hepta-common-ef9d82-native-release-20261209-v1",
+  "schema": "hepta.software-multiple-feedback-normal-plan.v1",
+  "selective_training_row_filtering": false,
+  "source": {
+    "prepare.py": {
+      "bytes": 8006,
+      "path": "/data/hepta-common-cell-runtime-source-20261209-v1/work/codex-rs/hepta-neuron/examples/software_learning/prepare.py",
+      "sha256": "cbacb75e808d4cc825b850dc9a884ac24a8400f2c78587e869ef551d6e492f77"
+    },
+    "run.py": {
+      "bytes": 20871,
+      "path": "/data/hepta-common-cell-runtime-source-20261209-v1/work/codex-rs/hepta-neuron/examples/software_learning/run.py",
+      "sha256": "1ae1d2cb5c0b58e090cd9a453b0c634be8d5d5ba9fcd6b7613d63c4d5bb5b15e"
+    },
+    "support.py": {
+      "bytes": 6696,
+      "path": "/data/hepta-common-cell-runtime-source-20261209-v1/work/codex-rs/hepta-neuron/examples/software_learning/support.py",
+      "sha256": "3c2e1b348ee5efaf98b9c7e76b8d59e6a213bdcea2e9939197418454d6bd9660"
+    }
+  },
+  "study_id": "sf-ef9d-v2",
+  "system_benefit_established": false,
+  "training_rows": 3,
+  "workloads": [
+    {
+      "preparation_candidate_executions": 0,
+      "preparation_encoder_calls": 0,
+      "source_group": "repeated-old-affine-208",
+      "task": {
+        "directory": "/data/hepta-software-multiple-feedback-ef9d82-20261209-v2/ordinary/software-task",
+        "episode_id": "sf-ef9d-v2/task-0",
+        "maximum_actor_elapsed_ms": 30000,
+        "memory": {
+          "lifetime_ms": 600000,
+          "mode": "initialize"
+        },
+        "objective_sha256": "1d1764cb579a063ed597a5dc7dc73f4157f6c071973c0a90d5b486d31fdcff18",
+        "project_root": "/home/qian-qi/hepta-cell-normal-fresh-readout-ca1a-20261208-v1/source",
+        "python": "/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261207-py313/bin/python",
+        "run_id": "sf-ef9d-v2-task-0",
+        "workload": "/data/hepta-software-multiple-feedback-ef9d82-20261209-v2/workloads/task-0.json",
+        "workload_sha256": "bf2f6f3c91eead6c40af881e782b4b7fc40103ed61f462961649888deff9a89d"
+      },
+      "workload": {
+        "bytes": 9005,
+        "path": "/data/hepta-software-multiple-feedback-ef9d82-20261209-v2/workloads/task-0.json",
+        "sha256": "bf2f6f3c91eead6c40af881e782b4b7fc40103ed61f462961649888deff9a89d"
+      }
+    },
+    {
+      "preparation_candidate_executions": 0,
+      "preparation_encoder_calls": 0,
+      "source_group": "new-interval-241",
+      "task": {
+        "directory": "/data/hepta-software-multiple-feedback-ef9d82-20261209-v2/ordinary/task-1",
+        "episode_id": "sf-ef9d-v2/task-1",
+        "maximum_actor_elapsed_ms": 30000,
+        "memory": {
+          "mode": "existing"
+        },
+        "objective_sha256": "1d1764cb579a063ed597a5dc7dc73f4157f6c071973c0a90d5b486d31fdcff18",
+        "project_root": "/home/qian-qi/hepta-cell-normal-fresh-readout-ca1a-20261208-v1/source",
+        "python": "/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261207-py313/bin/python",
+        "run_id": "sf-ef9d-v2-task-1",
+        "workload": "/data/hepta-software-multiple-feedback-ef9d82-20261209-v2/workloads/task-1.json",
+        "workload_sha256": "36d201fad7056781ba132900be5aa3fa8ad340a8922c55c17e0b110ef6aa18f7"
+      },
+      "workload": {
+        "bytes": 13811,
+        "path": "/data/hepta-software-multiple-feedback-ef9d82-20261209-v2/workloads/task-1.json",
+        "sha256": "36d201fad7056781ba132900be5aa3fa8ad340a8922c55c17e0b110ef6aa18f7"
+      }
+    },
+    {
+      "preparation_candidate_executions": 0,
+      "preparation_encoder_calls": 0,
+      "source_group": "new-interval-241",
+      "task": {
+        "directory": "/data/hepta-software-multiple-feedback-ef9d82-20261209-v2/ordinary/task-2",
+        "episode_id": "sf-ef9d-v2/task-2",
+        "maximum_actor_elapsed_ms": 30000,
+        "memory": {
+          "mode": "existing"
+        },
+        "objective_sha256": "1d1764cb579a063ed597a5dc7dc73f4157f6c071973c0a90d5b486d31fdcff18",
+        "project_root": "/home/qian-qi/hepta-cell-normal-fresh-readout-ca1a-20261208-v1/source",
+        "python": "/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261207-py313/bin/python",
+        "run_id": "sf-ef9d-v2-task-2",
+        "workload": "/data/hepta-software-multiple-feedback-ef9d82-20261209-v2/workloads/task-2.json",
+        "workload_sha256": "71e813ee6153c4e474bb7b363da7ec0fdacd80d5c00657754e75ec9207032daa"
+      },
+      "workload": {
+        "bytes": 13811,
+        "path": "/data/hepta-software-multiple-feedback-ef9d82-20261209-v2/workloads/task-2.json",
+        "sha256": "71e813ee6153c4e474bb7b363da7ec0fdacd80d5c00657754e75ec9207032daa"
+      }
+    },
+    {
+      "preparation_candidate_executions": 0,
+      "preparation_encoder_calls": 0,
+      "source_group": "reserved-next-interval-242",
+      "task": {
+        "directory": "/data/hepta-software-multiple-feedback-ef9d82-20261209-v2/ordinary/task-3",
+        "episode_id": "sf-ef9d-v2/task-3",
+        "maximum_actor_elapsed_ms": 30000,
+        "memory": {
+          "mode": "existing"
+        },
+        "objective_sha256": "1d1764cb579a063ed597a5dc7dc73f4157f6c071973c0a90d5b486d31fdcff18",
+        "project_root": "/home/qian-qi/hepta-cell-normal-fresh-readout-ca1a-20261208-v1/source",
+        "python": "/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261207-py313/bin/python",
+        "run_id": "sf-ef9d-v2-task-3",
+        "workload": "/data/hepta-software-multiple-feedback-ef9d82-20261209-v2/workloads/task-3.json",
+        "workload_sha256": "8bd70d0ee7d2f790df45d0492cee029526db965b789fb92ab54f0f18fb8e4061"
+      },
+      "workload": {
+        "bytes": 17255,
+        "path": "/data/hepta-software-multiple-feedback-ef9d82-20261209-v2/workloads/task-3.json",
+        "sha256": "8bd70d0ee7d2f790df45d0492cee029526db965b789fb92ab54f0f18fb8e4061"
+      }
+    }
+  ]
+}
