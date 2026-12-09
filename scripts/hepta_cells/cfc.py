@@ -25,10 +25,24 @@ NCPS_REFERENCE_PATH = "ncps/torch/cfc_cell.py"
 class CfCModel(Model):
     """Action-conditioned PRED-1 head with the default closed-form CfC cell."""
 
-    def __init__(self, kind, input_dim, action_dim, output_dim, hidden_dim, seed):
+    def __init__(
+        self,
+        kind,
+        input_dim,
+        action_dim,
+        output_dim,
+        hidden_dim,
+        seed,
+        *,
+        head_hidden_dim=None,
+    ):
         dims = (input_dim, action_dim, output_dim, hidden_dim)
         if kind != "cfc" or any(type(v) is not int or v < 1 for v in dims):
             raise ValueError("invalid CfC kind or dimensions")
+        if head_hidden_dim is not None and (
+            type(head_hidden_dim) is not int or head_hidden_dim < 1
+        ):
+            raise ValueError("head hidden width must be a positive integer")
         self.config = dict(
             kind=kind,
             input_dim=input_dim,
@@ -37,6 +51,9 @@ class CfCModel(Model):
             hidden_dim=hidden_dim,
             seed=seed,
         )
+        if head_hidden_dim is not None:
+            self.config["head_hidden_dim"] = head_hidden_dim
+        head_width = hidden_dim if head_hidden_dim is None else head_hidden_dim
         self.kind, self.d, self.a, self.k, self.h = (
             kind,
             input_dim,
@@ -53,9 +70,9 @@ class CfCModel(Model):
         for gate in ("f1", "f2", "ta", "tb"):
             matrix("W" + gate, input_dim + hidden_dim, hidden_dim)
             self.params["b" + gate] = np.zeros(hidden_dim)
-        matrix("Wh", hidden_dim + action_dim, hidden_dim)
-        self.params["bh"] = np.zeros(hidden_dim)
-        matrix("Wy", hidden_dim, output_dim)
+        matrix("Wh", hidden_dim + action_dim, head_width)
+        self.params["bh"] = np.zeros(head_width)
+        matrix("Wy", head_width, output_dim)
         self.params["by"] = np.zeros(output_dim)
         self.m = {key: np.zeros_like(value) for key, value in self.params.items()}
         self.v = {key: np.zeros_like(value) for key, value in self.params.items()}

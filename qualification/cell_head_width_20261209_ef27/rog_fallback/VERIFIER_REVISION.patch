@@ -1,0 +1,55 @@
+--- verifier-v1.py
++++ verifier-v2.py
+@@ -27,6 +27,35 @@
+ 
+ def oid(kind, data):
+     return hashlib.sha1(kind.encode() + b" " + str(len(data)).encode() + b"\0" + data).hexdigest()
++
++
++def verbose_method_records(log):
++    """Bind each unittest method to its terminal status, retaining diagnostics.
++
++    Python warnings may interrupt the usual single-line ``... ok`` record.
++    This parser never counts a bare ``ok`` without a preceding unique method
++    header, and never consumes a following method's status for an earlier one.
++    The separate verifier gates still require the exact 54 source method IDs,
++    every status to be ok, and the sole final 54/OK summary.
++    """
++    separators = list(re.finditer(r"(?m)^-{70}\n(?=Ran \d+ tests in [0-9.]+s$)", log))
++    if len(separators) != 1:
++        raise ValueError("expected one unittest result separator")
++    body = log[:separators[0].start()].rstrip()
++    headers = list(re.finditer(r"(?m)^(test_\w+) \(([^\n)]+)\) \.\.\. ", body))
++    if not headers or body[:headers[0].start()].strip():
++        raise ValueError("unbound output before unittest method records")
++    records = []
++    for index, header in enumerate(headers):
++        end = headers[index + 1].start() if index + 1 < len(headers) else len(body)
++        lines = body[header.end():end].strip().splitlines()
++        if not lines or not header[2].endswith("." + header[1]):
++            raise ValueError("missing or mismatched unittest method status")
++        if any(re.fullmatch(r"ok|FAIL|ERROR|skipped(?: .*)?|expected failure|unexpected success", line.strip())
++               for line in lines[:-1]):
++            raise ValueError("multiple terminal statuses within one unittest method")
++        records.append(dict(method=header[2], terminal_status=lines[-1], diagnostics=lines[:-1]))
++    return records
+ 
+ 
+ def npz_arrays(data):
+@@ -202,10 +231,14 @@
+         expected.update(module + "." + method for method in methods)
+         counts[module] = len(methods)
+     log = members["results/stdout.log"]
+-    observed = re.findall(r"(?m)^test_\w+ \(([^)]+)\) \.\.\. ok$", log.decode())
++    method_records = verbose_method_records(log.decode())
++    observed = [item["method"] for item in method_records if item["terminal_status"] == "ok"]
+     summary = re.findall(r"(?m)^Ran (\d+) tests in ([0-9.]+)s$", log.decode())
+     check("test_log_identity", hashlib.sha256(log).hexdigest() == result["log_sha256"] and len(log) == result["log_bytes"])
+-    check("all_54_methods", len(observed) == len(set(observed)) == len(expected) == 54 and set(observed) == expected)
++    check("all_54_methods", len(method_records) == len(observed) == len(set(observed)) == len(expected) == 54 and set(observed) == expected)
++    report["unittest_method_diagnostics"] = [item for item in method_records if item["diagnostics"]]
++    report["resource_warning_count"] = len(re.findall(r"(?m)^.*: ResourceWarning: unclosed database in ", log.decode()))
++    report["readonly_parser_revision"] = "v2: method blocks with retained diagnostics; v1 failure remains archived"
+     check("final_summary", len(summary) == 1 and summary[0][0] == "54" and log.rstrip().endswith(b"\nOK")
+           and not re.search(rb"(?m)\.\.\. (?:skipped|expected failure|unexpected success|FAIL|ERROR)", log))
+     check("run_succeeded", result["status"] == launcher["status"] == "passed" and result["exit_code"] == result["returncode"] == launcher["exit_code"] == 0

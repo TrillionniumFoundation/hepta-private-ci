@@ -1,0 +1,20 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-c",
+    "import hashlib,json,pathlib,sys; import numpy as np; p=pathlib.Path('/home/qian-qi/work/hepta-head-width-engineering-ef27-20261209-v2/source.py'); d=p.read_bytes(); print(json.dumps({'schema':'hepta-head-width-rog-fallback-preflight-v1','python_executable':sys.executable,'python':sys.version,'python_version':list(sys.version_info[:3]),'numpy_version':np.__version__,'numpy_file':np.__file__,'source_path':str(p),'source_bytes':len(d),'source_sha256':hashlib.sha256(d).hexdigest(),'dependency_installation_attempted':False,'fallback_is_kaggle_replay':False},sort_keys=True)); assert sys.version_info >= (3,10); assert np.__version__ == '2.3.5'; assert hashlib.sha256(d).hexdigest() == '41ab80979b7b5ae189d30328ff3e40a94ee9c5651b4105273dcbf61d04e9acd7'"
+  ],
+  "cwd": "/home/qian-qi/work/hepta-head-width-engineering-ef27-20261209-v2",
+  "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 2147483648,
+  "timeout_seconds": 30,
+  "idempotency_key": "ef27-head-width-rog-fallback-preflight-v1"
+}
