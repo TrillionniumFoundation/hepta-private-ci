@@ -1,0 +1,53 @@
+[
+  {
+    "args": [
+      "/home/qian-qi/.local/share/hepta-cell-audit-043f/optimizer-norm-format-v3/tools/uv",
+      "venv",
+      "--python",
+      "/usr/bin/python3",
+      "/home/qian-qi/.local/share/hepta-cell-audit-043f/typed-numeric-choice-v1/format-fixture/scripts/.venv"
+    ],
+    "exit": 0,
+    "seconds": 0.46321871102554724,
+    "stdout": "",
+    "stderr": "Using CPython 3.14.4 interpreter at: /usr/bin/python3\nCreating virtual environment at: scripts/.venv\nActivate with: source scripts/.venv/bin/activate\n"
+  },
+  {
+    "args": [
+      "/home/qian-qi/.local/share/hepta-cell-audit-043f/optimizer-norm-format-v3/tools/uv",
+      "pip",
+      "install",
+      "--python",
+      "/home/qian-qi/.local/share/hepta-cell-audit-043f/typed-numeric-choice-v1/format-fixture/scripts/.venv/bin/python",
+      "--no-index",
+      "--find-links",
+      "/home/qian-qi/.local/share/hepta-cell-audit-043f/optimizer-norm-format-v4",
+      "ruff==0.15.13"
+    ],
+    "exit": 0,
+    "seconds": 0.6006750850356184,
+    "stdout": "",
+    "stderr": "Using Python 3.14.4 environment at: scripts/.venv\nResolved 1 package in 142ms\nPrepared 1 package in 216ms\nInstalled 1 package in 79ms\n + ruff==0.15.13\n"
+  },
+  {
+    "args": [
+      "/home/qian-qi/.cargo/bin/just",
+      "fmt"
+    ],
+    "exit": 0,
+    "seconds": 0.9521025560097769,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "/home/qian-qi/.cargo/bin/just",
+      "fmt",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 0.17611146497074515,
+    "stdout": "",
+    "stderr": ""
+  }
+]

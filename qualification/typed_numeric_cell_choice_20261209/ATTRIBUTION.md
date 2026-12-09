@@ -1,0 +1,7 @@
+# Data and model attribution
+
+The historical country measurements come from Gapminder Foundation and the Vega Datasets project's `data/gapminder-health-income.csv`. The dataset-specific entry at the frozen Vega revision lists **Creative Commons Attribution 4.0 International**, Gapminder Foundation and the Gapminder GDP per capita source. The 187-row CSV is included unchanged. The paired cases, intervals, computed differences and diagnostic split are derived for this qualification. The frozen entry with its upstream references is in [source/provenance.json](source/provenance.json).
+
+[Exact Vega CSV](https://github.com/vega/vega-datasets/blob/664c6e41292e9f0338f2f56f19c251e5766d0c3f/data/gapminder-health-income.csv) · [Gapminder free material](https://www.gapminder.org/free-material/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Qwen's complete model weights stay external. The study includes the original, unmodified `tokenizer_config.json` from Qwen/Qwen3-0.6B revision c1899de289a04d12100db370d81485cdf75e47ca, SHA256 d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101. It provides the project-identical chat template for the public provider mount. The full Apache License 2.0 from that model revision accompanies this file. [Model revision](https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca) · [Original license](source/Qwen-LICENSE)

@@ -1,0 +1,132 @@
+{
+  "request_id": "hepta-typed-numeric-colab-043f-20261209-v2",
+  "provider": "colab",
+  "resource": "CPU",
+  "state": "COLLECTED",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "registered_source_sha256": "c88087a9a9df706cc20f4cbc394b1e8256e51fcdff5e7c256f7ab436e48ca639",
+  "provider_compute_timeout_s": 240,
+  "events": [
+    {
+      "at": "2026-12-09T04:48:26.535045+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-09T04:48:59.096277+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-09T04:49:06.290696+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-09T04:49:30.804665+00:00",
+      "event": "effect_response_received",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-09T04:49:30.815047+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-09T04:49:55.039165+00:00",
+      "event": "effect_response_received",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-09T04:49:55.068066+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-09T04:50:02.692802+00:00",
+      "event": "effect_response_received",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-09T04:50:02.715561+00:00",
+      "event": "adapter_job_bound"
+    },
+    {
+      "at": "2026-12-09T04:50:02.727398+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-09T04:54:41.296667+00:00",
+      "event": "effect_response_received",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-09T04:56:11.412366+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-09T04:57:32.667435+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-09T04:58:30.555060+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-09T04:58:38.151394+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2026-12-09T04:58:38.178521+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-09T04:58:50.425836+00:00",
+      "event": "effect_response_received",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-09T04:58:50.683472+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "artifact_manifest": {
+    "originals.tar.gz": {
+      "sha256": "0caba090a7523dd7758fb1486f255b1fd66360e09551b36686f7eab4869d03c8",
+      "size": 348233
+    },
+    "report.json": {
+      "sha256": "858e21326aa6177f21066b7ef791a0a1343bef37ea22384a52fdf158a109ca4c",
+      "size": 9360
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "42d6675ea6538a9af59e1587a294581e0d7e0995f30382a009e24e68f03df5ad",
+      "size": 2665
+    }
+  },
+  "run_receipt": {
+    "state": "succeeded",
+    "submit_attempts": 1,
+    "cloud_execution_stopped": true
+  },
+  "busy_and_reconciliation": {
+    "early_inspect": "ACCOUNT_OR_REQUEST_BUSY observed while formal execute held request; no duplicate submission",
+    "execute_return": "RECONCILIATION_REQUIRED with PROVIDER_OBSERVATION_TIMEOUT and succeeded exact bound receipt",
+    "subsequent_inspect": "REMOTE_TERMINAL; original request collected and released"
+  },
+  "local_preflight": {
+    "version1_missing_projection_file": "scripts/hepta_cells/temporal_qualification.py",
+    "v1_personal_results": "8/9. Six new tests and two existing tests passed. Existing temporal gradient/restore failed at import. No cloud behavior on v1.",
+    "v2_wanted_file": "Exact preexisting project source added to the qualification input projection. The single previous failing local case passed. The entire cloud scope subsequently passed 9/9.",
+    "raw_local_preflight": "Original terminal output recorded in the session. The local stdout/stderr file became unavailable when its scratch host went offline; the before/after wrappers are independently preserved."
+  }
+}
