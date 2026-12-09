@@ -1,0 +1,121 @@
+{
+  "historical_actual_dispatch_journal_sha256": "6f314c6d26cf811d3865b0d78da96cabbc21545c128488d7d160d7e880c51361",
+  "historical_all_eight_endpoints_freeze_sha256": "18a55f7e2f6c31dc182cda0c32754643a6df1f7efcab1f7bb969332748ff686f",
+  "historical_complete_training_result_sha256": "de7af36733f402d3d99fa035bc7a5fe555d65c9edb7820cd6b544eea634de1fb",
+  "historical_training_source_pins": {
+    "ancestor_file_sha256": "61e71dc1f4923a6a8941592a769b857bbd2396d607c19e2f006fe3af4ea4076c",
+    "core_profile": "hepta.output-portfolio.sampled-interval-end-core.log-complement.v5",
+    "cv_source_manifest_sha256": "13b9de4dce9e297a264d1725526b26d3c7e8422f41949af061dc8c9fcb3705e3",
+    "kernel_profile": "hepta.sampled-interval-end-reset.implicit-gradient.log-complement.research.v5",
+    "parent_source_manifest_sha256": "a48728f2f56c1599d4b5f312a7cc62d1809a296a7d39e1fd96bd3bf50093799e",
+    "population_sha256": "eec2bd61bdac5a397e4948c3e000a8c26554b91606139f2fd2758d45ad41ccaf",
+    "protocol_sha256": "3baf8d2c205888b2855c22a79c8a4017d2abe583bf319db14419da3a7ea916ad",
+    "qualification": {
+      "ADMISSION.json": "b5ec47803fb24a656843163c96d7c48b41c972718d5c756ac6c6043b7356545d",
+      "COMPONENTS.json": "a3b26c720ceafc9840fe8730d4855c7acf33cf681e727fef5aa58be1c60f3298",
+      "KERNEL_V5_QUALIFICATION.json": "1981624d7c9bb88366e201ac10e13fda30a2d6ff8da8c022d27061ab34017efe",
+      "RESULTS.json": "a7a3dad87fd7b7b17f6826cb4d9b310e964a379db04c6e4334e17631999b18ea"
+    },
+    "training_source_manifest_sha256": "cb5cefaf269814ce595b644c35b9da1a3272965960ed5bb040b2a013309f130d"
+  },
+  "models": [
+    {
+      "checkpoint_bytes": 14272596,
+      "checkpoint_receipt": "original_model_receipts/ancestor/INITIAL.json",
+      "checkpoint_receipt_sha256": "fae36cae1e63106d05597aa696161f4d7334f49e58033aa319c98797a199d41d",
+      "checkpoint_sha256": "596aff13d6817056f8b889614826871ef12d5fa1344fbe86bd1b3403635345c5",
+      "checkpoint_tensor_tree_sha256": "682101800cb6b7bbc4e8cf694e6820e5f824fac130da3036a0a599cbaa9a0c86",
+      "completed_updates": 0,
+      "endpoint": "ancestor",
+      "model_sha256": "c6bdc0649541a2062f41470b7dc2501015db09d9390ebd3faf223fd96fd88966",
+      "original_relative_checkpoint": "blocks/TRAIN/raw-lr0.0001-seed202612090701/0/INITIAL.pt",
+      "original_run": {
+        "estimator": "parent_target_text_rb",
+        "learning_rate": 0.0001,
+        "run_id": "raw-lr0.0001-seed202612090701",
+        "training_replicate": 202612090701
+      },
+      "training_result": "original_model_receipts/ancestor/TRAIN_BLOCK_RESULT.json",
+      "training_result_sha256": "3258f2ff629e4c35e204c6c531ae66693e57730e07513d007bb8e0ed7e4c9390"
+    },
+    {
+      "checkpoint_bytes": 23758571,
+      "checkpoint_receipt": "original_model_receipts/raw-lr0.0001-seed202612090701/FINAL.json",
+      "checkpoint_receipt_sha256": "27d44901b5bde1c2922e6211f5f3c8ee59283fe194cd863c0ccfd9acd56d9614",
+      "checkpoint_sha256": "990be0da253a29186dc641468372f739fef47efc34886ea4d76fb449bd959003",
+      "checkpoint_tensor_tree_sha256": "d524ab9f10c6e5644c0c5b7221f12a1f02c50b7af2e4a623eabeefb68c8f516e",
+      "completed_updates": 30,
+      "endpoint": "raw-lr0.0001-seed202612090701",
+      "model_sha256": "51977d8a22e6ff48b11dae06705216a773fa8643b19de5c9bad9c895cc542ea3",
+      "original_relative_checkpoint": "blocks/TRAIN/raw-lr0.0001-seed202612090701/1/FINAL.pt",
+      "original_run": {
+        "estimator": "parent_target_text_rb",
+        "learning_rate": 0.0001,
+        "run_id": "raw-lr0.0001-seed202612090701",
+        "training_replicate": 202612090701
+      },
+      "training_result": "original_model_receipts/raw-lr0.0001-seed202612090701/TRAIN_BLOCK_RESULT.json",
+      "training_result_sha256": "6dec642854f2119bbc71fd759e19c7d94474f49f8fd38e9d44fccde3dc539c78"
+    },
+    {
+      "checkpoint_bytes": 23758571,
+      "checkpoint_receipt": "original_model_receipts/raw-lr0.0001-seed202612090702/FINAL.json",
+      "checkpoint_receipt_sha256": "e412c0840a0d5f1b096a8b074f3ded44db964aef617e0b51d9a276c907c78849",
+      "checkpoint_sha256": "fd7b8c4325ea1467c3b21811fafd055fdcc67ed4d6f6f2d1fad04205d70bced4",
+      "checkpoint_tensor_tree_sha256": "6e8685abd25340ff09d297791aff7af5edad363264882fb4bf48c82fe643712b",
+      "completed_updates": 30,
+      "endpoint": "raw-lr0.0001-seed202612090702",
+      "model_sha256": "b816cd38bd33c93da875b5d613605cbafd5b618494acd97a5d30a84e2abe736e",
+      "original_relative_checkpoint": "blocks/TRAIN/raw-lr0.0001-seed202612090702/1/FINAL.pt",
+      "original_run": {
+        "estimator": "parent_target_text_rb",
+        "learning_rate": 0.0001,
+        "run_id": "raw-lr0.0001-seed202612090702",
+        "training_replicate": 202612090702
+      },
+      "training_result": "original_model_receipts/raw-lr0.0001-seed202612090702/TRAIN_BLOCK_RESULT.json",
+      "training_result_sha256": "20eb93cdaf07d66661b7be1a6872e7483b8c7a74b492dc2b5753ec8b6d3a1010"
+    },
+    {
+      "checkpoint_bytes": 23758571,
+      "checkpoint_receipt": "original_model_receipts/cv-lr0.0001-seed202612090701/FINAL.json",
+      "checkpoint_receipt_sha256": "8480f8ec15264d6e84a0fd5609545d0feae03830ec1a1b39722339179c5b6a88",
+      "checkpoint_sha256": "1947ece2301bc3decbfb4eee5f22892f995a06e396d1d832eba25f1265054be5",
+      "checkpoint_tensor_tree_sha256": "0d65aa33aa23867952c9234117d9c2882282a5411855f8687a94178f686b3583",
+      "completed_updates": 30,
+      "endpoint": "cv-lr0.0001-seed202612090701",
+      "model_sha256": "e43e0d60c5e12d1d007a636d49c625657bcb80a0312700123014e9409827a78a",
+      "original_relative_checkpoint": "blocks/TRAIN/cv-lr0.0001-seed202612090701/1/FINAL.pt",
+      "original_run": {
+        "estimator": "target_text_rb_media_cv",
+        "learning_rate": 0.0001,
+        "run_id": "cv-lr0.0001-seed202612090701",
+        "training_replicate": 202612090701
+      },
+      "training_result": "original_model_receipts/cv-lr0.0001-seed202612090701/TRAIN_BLOCK_RESULT.json",
+      "training_result_sha256": "6c550fc30b00dfdc799170bdc968a8351ebf586b7cb9c57b2719353a5e67cd3e"
+    },
+    {
+      "checkpoint_bytes": 23758571,
+      "checkpoint_receipt": "original_model_receipts/cv-lr0.0001-seed202612090702/FINAL.json",
+      "checkpoint_receipt_sha256": "601563a84ae272956cb89d2b33da4e5870b83e2b82f6cda30a4d7ae95d5275a5",
+      "checkpoint_sha256": "2d5a53d3f83151802b4f85195c29ff2568ff9e96c69ebff894f0efde15e4f1bf",
+      "checkpoint_tensor_tree_sha256": "5cdea6023e2bc46e6910b9e6bf498f8275698d0489e54c538b69a6ac42cb5fa4",
+      "completed_updates": 30,
+      "endpoint": "cv-lr0.0001-seed202612090702",
+      "model_sha256": "286fd1e29963f30b1a04c4e9fdac3600a8ef6a08a21abd92f04467d9e7c0ec89",
+      "original_relative_checkpoint": "blocks/TRAIN/cv-lr0.0001-seed202612090702/1/FINAL.pt",
+      "original_run": {
+        "estimator": "target_text_rb_media_cv",
+        "learning_rate": 0.0001,
+        "run_id": "cv-lr0.0001-seed202612090702",
+        "training_replicate": 202612090702
+      },
+      "training_result": "original_model_receipts/cv-lr0.0001-seed202612090702/TRAIN_BLOCK_RESULT.json",
+      "training_result_sha256": "ae4cc509ed0692e58b5a584aeb47ff37b726c490ef8a68bf5763262ecc71a81a"
+    }
+  ],
+  "old_confirmations_used_as_new_betting_data": false,
+  "old_descriptive_results_already_observed": true,
+  "schema": "hepta.fixed-model-family.original-fully-retained-checkpoints.v1"
+}
