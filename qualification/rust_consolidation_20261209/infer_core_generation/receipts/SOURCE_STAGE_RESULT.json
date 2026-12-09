@@ -1,0 +1,317 @@
+{
+  "original_candidate": "d513890b824ab72386eabf257569d693d54d0797",
+  "base": "2f2cd3168c20671b93b78ea7a125d9368e710e6e",
+  "tree": "70654d51ecaa388d248ff202945352eab8e907b3",
+  "changed_after_fix": [],
+  "source_files": [
+    {
+      "path": "codex-rs/hepta-infer-core/src/generation_step.rs",
+      "mode": "100644",
+      "sha": "fecbeded1704f923149e6ecc9b45b9fb92f5de8d",
+      "bytes": 9849,
+      "sha256": "b3a25071f22fa6dc141e51a96cb7dfe5a95807b3d1fb5833d3e892ff427ff0aa"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/generation_step_tests.rs",
+      "mode": "100644",
+      "sha": "637e05f99db609f8f70c4c718679bb15cfa85591",
+      "bytes": 3657,
+      "sha256": "e72cbc304d5f31df77afb5e51567f39996a776d3071beee6cfc51ff41bd35199"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/lib.rs",
+      "mode": "100644",
+      "sha": "3b4d7dbcaba46f58d70e8ae41ec2628e42705958",
+      "bytes": 9086,
+      "sha256": "4f75336d5e5c20e155b98d86904c419e07082170fff3303af178d70177dc4f67"
+    }
+  ],
+  "steps": [
+    {
+      "name": "fetch",
+      "command": [
+        "git",
+        "fetch",
+        "--filter=blob:none",
+        "--no-tags",
+        "--no-write-fetch-head",
+        "origin",
+        "d513890b824ab72386eabf257569d693d54d0797"
+      ],
+      "cwd": "/home/qian-qi/hepta-ca77-audit-60d150e3/git.git",
+      "exit_code": 0,
+      "elapsed_seconds": 6.311053136829287,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "instruction-inventory",
+      "command": [
+        "git",
+        "ls-tree",
+        "-r",
+        "--name-only",
+        "d513890b824ab72386eabf257569d693d54d0797"
+      ],
+      "cwd": "/home/qian-qi/hepta-ca77-audit-60d150e3/git.git",
+      "exit_code": 0,
+      "elapsed_seconds": 0.14175214292481542,
+      "stdout_bytes": 761853,
+      "stderr_bytes": 0,
+      "stdout_sha256": "4bd4109a8a12ba196fb5f4329d1407963906e3a86340ba8d17138a0f85174eb7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "instruction-AGENTS.md",
+      "command": [
+        "git",
+        "show",
+        "d513890b824ab72386eabf257569d693d54d0797:AGENTS.md"
+      ],
+      "cwd": "/home/qian-qi/hepta-ca77-audit-60d150e3/git.git",
+      "exit_code": 0,
+      "elapsed_seconds": 0.053921102080494165,
+      "stdout_bytes": 22519,
+      "stderr_bytes": 0,
+      "stdout_sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "worktree",
+      "command": [
+        "git",
+        "worktree",
+        "add",
+        "--no-checkout",
+        "--detach",
+        "/home/qian-qi/hepta-ca77-audit-60d150e3/infer-core-worktree",
+        "d513890b824ab72386eabf257569d693d54d0797"
+      ],
+      "cwd": "/home/qian-qi/hepta-ca77-audit-60d150e3/git.git",
+      "exit_code": 0,
+      "elapsed_seconds": 0.07919489592313766,
+      "stdout_bytes": 0,
+      "stderr_bytes": 48,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "4cd00895ab6cd012cea9d08bc27efd7c27d7eecffadade24f003eaf795fa2b62"
+    },
+    {
+      "name": "sparse-init",
+      "command": [
+        "git",
+        "sparse-checkout",
+        "init",
+        "--cone"
+      ],
+      "cwd": "/home/qian-qi/hepta-ca77-audit-60d150e3/infer-core-worktree",
+      "exit_code": 0,
+      "elapsed_seconds": 0.03481838991865516,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sparse-set",
+      "command": [
+        "git",
+        "sparse-checkout",
+        "set",
+        "codex-rs",
+        "scripts"
+      ],
+      "cwd": "/home/qian-qi/hepta-ca77-audit-60d150e3/infer-core-worktree",
+      "exit_code": 0,
+      "elapsed_seconds": 0.005019454285502434,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "checkout",
+      "command": [
+        "git",
+        "checkout",
+        "--detach",
+        "d513890b824ab72386eabf257569d693d54d0797"
+      ],
+      "cwd": "/home/qian-qi/hepta-ca77-audit-60d150e3/infer-core-worktree",
+      "exit_code": 0,
+      "elapsed_seconds": 10.193147437181324,
+      "stdout_bytes": 0,
+      "stderr_bytes": 94,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "cea303614e8837c6f9f02bbdce6ff766996c4dd1226edd399c26939e19d44ecf"
+    },
+    {
+      "name": "source-diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "2f2cd3168c20671b93b78ea7a125d9368e710e6e",
+        "d513890b824ab72386eabf257569d693d54d0797"
+      ],
+      "cwd": "/home/qian-qi/hepta-ca77-audit-60d150e3/infer-core-worktree",
+      "exit_code": 0,
+      "elapsed_seconds": 0.008569414727389812,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "fmt-before-fix",
+      "command": [
+        "just",
+        "fmt",
+        "--base",
+        "2f2cd3168c20671b93b78ea7a125d9368e710e6e"
+      ],
+      "cwd": "/home/qian-qi/hepta-ca77-audit-60d150e3/infer-core-worktree/codex-rs",
+      "exit_code": 0,
+      "elapsed_seconds": 0.9664181000553071,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "fix",
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-infer-core",
+        "--locked"
+      ],
+      "cwd": "/home/qian-qi/hepta-ca77-audit-60d150e3/infer-core-worktree/codex-rs",
+      "exit_code": 0,
+      "elapsed_seconds": 23.102933197747916,
+      "stdout_bytes": 0,
+      "stderr_bytes": 1452,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "f020a642aafbe8955e1c97e840c4765b0c55eb2e0db3ae29574efe223dd01f6b"
+    },
+    {
+      "name": "fmt-after-fix",
+      "command": [
+        "just",
+        "fmt",
+        "--base",
+        "2f2cd3168c20671b93b78ea7a125d9368e710e6e"
+      ],
+      "cwd": "/home/qian-qi/hepta-ca77-audit-60d150e3/infer-core-worktree/codex-rs",
+      "exit_code": 0,
+      "elapsed_seconds": 0.5494117010384798,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "fmt-check",
+      "command": [
+        "just",
+        "fmt",
+        "--base",
+        "2f2cd3168c20671b93b78ea7a125d9368e710e6e",
+        "--check"
+      ],
+      "cwd": "/home/qian-qi/hepta-ca77-audit-60d150e3/infer-core-worktree/codex-rs",
+      "exit_code": 0,
+      "elapsed_seconds": 0.48693234380334616,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "working-changes",
+      "command": [
+        "git",
+        "diff",
+        "--name-only"
+      ],
+      "cwd": "/home/qian-qi/hepta-ca77-audit-60d150e3/infer-core-worktree",
+      "exit_code": 0,
+      "elapsed_seconds": 0.11645877500995994,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "untracked",
+      "command": [
+        "git",
+        "ls-files",
+        "--others",
+        "--exclude-standard"
+      ],
+      "cwd": "/home/qian-qi/hepta-ca77-audit-60d150e3/infer-core-worktree",
+      "exit_code": 0,
+      "elapsed_seconds": 0.035614867229014635,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "source-final-patch",
+      "command": [
+        "git",
+        "diff",
+        "--binary",
+        "2f2cd3168c20671b93b78ea7a125d9368e710e6e",
+        "--",
+        "codex-rs/hepta-infer-core/src/generation_step.rs",
+        "codex-rs/hepta-infer-core/src/generation_step_tests.rs",
+        "codex-rs/hepta-infer-core/src/lib.rs"
+      ],
+      "cwd": "/home/qian-qi/hepta-ca77-audit-60d150e3/infer-core-worktree",
+      "exit_code": 0,
+      "elapsed_seconds": 0.02223868388682604,
+      "stdout_bytes": 15388,
+      "stderr_bytes": 0,
+      "stdout_sha256": "a21ba78084a13f343f43b05e6da6b02c128bd582a5bb9df210266a0a3bad5e1c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "stage",
+      "command": [
+        "git",
+        "add",
+        "--",
+        "codex-rs/hepta-infer-core/src/generation_step.rs",
+        "codex-rs/hepta-infer-core/src/generation_step_tests.rs",
+        "codex-rs/hepta-infer-core/src/lib.rs"
+      ],
+      "cwd": "/home/qian-qi/hepta-ca77-audit-60d150e3/infer-core-worktree",
+      "exit_code": 0,
+      "elapsed_seconds": 0.0194373382255435,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "tree",
+      "command": [
+        "git",
+        "write-tree"
+      ],
+      "cwd": "/home/qian-qi/hepta-ca77-audit-60d150e3/infer-core-worktree",
+      "exit_code": 0,
+      "elapsed_seconds": 0.011408587917685509,
+      "stdout_bytes": 41,
+      "stderr_bytes": 0,
+      "stdout_sha256": "4cbb43dd3bcfe1374c1cb831921c9cf32cd73a362dd865b6e7168c894af88441",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "isolated_target": "/home/qian-qi/hepta-ca77-audit-60d150e3/infer-core-target"
+}
