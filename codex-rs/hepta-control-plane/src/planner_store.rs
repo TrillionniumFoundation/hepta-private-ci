@@ -302,6 +302,13 @@ impl PlannerStoreV1 {
         &self.entries
     }
 
+    /// Validate the pinned checkpoint before returning archival observations.
+    /// These records still do not constitute live execution authority.
+    pub(crate) fn current_records(&mut self) -> Result<&[PlannerStoredRecordV1], PlannerStoreError> {
+        self.ensure_current()?;
+        Ok(&self.entries)
+    }
+
     #[must_use]
     pub fn checkpoint(&self) -> &SignedPlannerCheckpointV1 {
         &self.checkpoint
