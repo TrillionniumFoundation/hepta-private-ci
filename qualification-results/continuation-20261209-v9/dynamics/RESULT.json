@@ -1,0 +1,3253 @@
+{
+  "schema": "hepta.same-cut-conditional-jacobian-result.v1",
+  "rows": [
+    {
+      "point": "s930823-860201__hcsn",
+      "contraction": {
+        "row_order": [
+          "J",
+          "risk_0_0",
+          "risk_0_1",
+          "risk_1_0",
+          "risk_1_1",
+          "mesh"
+        ],
+        "axis_order": [
+          "conditional_post_cut_self",
+          "conditional_post_cut_cross",
+          "conditional_post_cut_log_rate"
+        ],
+        "jacobian": [
+          [
+            4.1215097181111554e-07,
+            -1.244473469300433e-06,
+            -0.0005690357816824116
+          ],
+          [
+            -1.1650492867893613e-08,
+            -3.8811204682681703e-08,
+            2.320297073385472e-05
+          ],
+          [
+            9.374306318910841e-08,
+            -1.194980117944194e-06,
+            -0.0003625230714213645
+          ],
+          [
+            -1.1924741882522415e-08,
+            5.80699810120338e-08,
+            -1.1811583399935887e-05
+          ],
+          [
+            4.200271889214188e-07,
+            -3.0670229463221906e-07,
+            -0.00027116720483852196
+          ],
+          [
+            1.845323379458037e-09,
+            1.2686709807936158e-09,
+            5.4025981771908994e-06
+          ]
+        ],
+        "jacobian_fp64_le": [
+          [
+            "5069c424b3a89b3e",
+            "87d2c90cf9e0b4be",
+            "1a4b4a096ba542bf"
+          ],
+          [
+            "534eb51aed0449be",
+            "30b9e4dd2bd664be",
+            "6ce0ee018054f83e"
+          ],
+          [
+            "0d717268f929793e",
+            "cd37de88660cb4be",
+            "70675dbc20c237bf"
+          ],
+          [
+            "ddf7c938b29b49be",
+            "24c5b1d1132d6f3e",
+            "ae364da94bc5e8be"
+          ],
+          [
+            "42c4e01c03309c3e",
+            "0870f4f41a9594be",
+            "dd9dca466ec531bf"
+          ],
+          [
+            "8361c86bd1b31f3e",
+            "86c4018aaccb153e",
+            "908406e1fea8d63e"
+          ]
+        ],
+        "objective_gradient_components": [
+          [
+            4.103056484316575e-07,
+            -1.2457421402812265e-06,
+            -0.0005744383798596025
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.845323379458037e-09,
+            1.2686709807936158e-09,
+            5.4025981771908994e-06
+          ],
+          [
+            4.1215097181111554e-07,
+            -1.244473469300433e-06,
+            -0.0005690357816824116
+          ]
+        ],
+        "raw_signs_by_column": {
+          "conditional_post_cut_self": [
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            1
+          ],
+          "conditional_post_cut_cross": [
+            -1,
+            -1,
+            -1,
+            1,
+            -1,
+            1
+          ],
+          "conditional_post_cut_log_rate": [
+            -1,
+            1,
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "theta_original_gradient_and_component_bits_match": true,
+        "declared_estimand": "same-full-cut conditional physical response with original W/S/U/Q frozen",
+        "same_cut_provenance_checked_here": false,
+        "same_cut_provenance_gate_owner": "outer driver must join actual companion state and traces",
+        "prefix_self_cross_columns_permitted": false,
+        "profiled_head_response_computed": false,
+        "new_fit": 0,
+        "new_teacher": 0,
+        "new_direction_selected": false,
+        "interval_or_exact_derivative_certificate": false,
+        "finite_step_permission": false,
+        "authority": "UNANCHORED",
+        "adoption": false
+      },
+      "fixed_head_metrics": {
+        "J": 0.00033163015541973814,
+        "data": 0.00018167342306423862,
+        "ridge": 0.00014890440499073737,
+        "mesh": 1.0523273647621452e-06,
+        "risk_view_family": [
+          [
+            2.6902173333364684e-06,
+            9.290366133653412e-05
+          ],
+          [
+            2.692103177666827e-06,
+            9.29613336745003e-05
+          ]
+        ],
+        "physical_risk_view_family": [
+          [
+            4.552490106800893e-09,
+            3.600089664973197e-07
+          ],
+          [
+            4.5554978338648305e-09,
+            3.6019389763180193e-07
+          ]
+        ],
+        "objective_units": "old TRAIN target RMS; sum outputs /512",
+        "risk_units": "original head.output_scale"
+      },
+      "driver_actual_same_cut_frame_head_join_passed": true,
+      "original_theta_gradients": [
+        -0.0005690357816824116,
+        2.320297073385472e-05,
+        -0.0003625230714213645,
+        -1.1811583399935887e-05,
+        -0.00027116720483852196,
+        5.4025981771908994e-06
+      ],
+      "original_theta_components": [
+        -0.0005744383798596025,
+        0.0,
+        5.4025981771908994e-06,
+        -0.0005690357816824116
+      ],
+      "trial_stages": [
+        {
+          "label": "004-s930823-860201__hcsn-center-mesh0",
+          "captured_objects": 2464,
+          "record": {
+            "path": "004-s930823-860201__hcsn-center-mesh0/RECORD.json",
+            "bytes": 1336529,
+            "sha256": "14fcf1b2c40c13272a8ad0b6e868f16f1e30f87b4016894bd22b1f6bc08ed854"
+          },
+          "full_occurrence_descriptor_gate_passed": true,
+          "known_original_raw_hash_links_passed": true
+        },
+        {
+          "label": "005-s930823-860201__hcsn-center-mesh1",
+          "captured_objects": 4704,
+          "record": {
+            "path": "005-s930823-860201__hcsn-center-mesh1/RECORD.json",
+            "bytes": 2503481,
+            "sha256": "de5bc8502f07b9d199b4362cb9858c15127bee20824b7fefafd0fa8fd1802392"
+          },
+          "full_occurrence_descriptor_gate_passed": true,
+          "known_original_raw_hash_links_passed": true
+        }
+      ],
+      "contraction_stage": {
+        "label": "006-s930823-860201__hcsn-contraction",
+        "captured_objects": 65,
+        "record": {
+          "path": "006-s930823-860201__hcsn-contraction/RECORD.json",
+          "bytes": 156501,
+          "sha256": "5752a56c7b24ad8aa37d2dba602b895bdb2ab58e5b4eab4f8ef8cb4dca1a8204"
+        },
+        "full_occurrence_descriptor_gate_passed": true,
+        "known_original_raw_hash_links_passed": true
+      }
+    },
+    {
+      "point": "s930823-860201__tanh",
+      "contraction": {
+        "row_order": [
+          "J",
+          "risk_0_0",
+          "risk_0_1",
+          "risk_1_0",
+          "risk_1_1",
+          "mesh"
+        ],
+        "axis_order": [
+          "conditional_post_cut_self",
+          "conditional_post_cut_cross",
+          "conditional_post_cut_log_rate"
+        ],
+        "jacobian": [
+          [
+            4.685491174758605e-06,
+            2.788644796338038e-06,
+            -0.00016343564611255164
+          ],
+          [
+            5.916680448885004e-07,
+            7.662946561953895e-07,
+            -3.949053976589793e-05
+          ],
+          [
+            1.04392960015941e-06,
+            -2.7839067775224542e-06,
+            -7.992050381480276e-05
+          ],
+          [
+            8.909098951784272e-07,
+            1.1283091539853514e-06,
+            -1.4102847759515594e-05
+          ],
+          [
+            2.791617006377827e-06,
+            3.884616553291214e-06,
+            -6.74809296487457e-05
+          ],
+          [
+            1.4739398474521373e-07,
+            3.5051388673892406e-07,
+            1.4093582935387344e-05
+          ]
+        ],
+        "jacobian_fp64_le": [
+          [
+            "2dc3d20102a7d33e",
+            "d7408db09164c73e",
+            "67719682fd6b25bf"
+          ],
+          [
+            "86944fca63daa33e",
+            "331f03c56bb6a93e",
+            "c82d479d54b404bf"
+          ],
+          [
+            "9476e4bba483b13e",
+            "1813afef645ac7be",
+            "eae6f7cc5ff314bf"
+          ],
+          [
+            "b347fe93dbe4ad3e",
+            "8527d7080deeb23e",
+            "0a3c15a36893edbe"
+          ],
+          [
+            "7d79edadf36ac73e",
+            "ae847744134bd03e",
+            "2c2d358b91b011bf"
+          ],
+          [
+            "a93963336bc8833e",
+            "98286d60c885973e",
+            "5240104a6f8eed3e"
+          ]
+        ],
+        "objective_gradient_components": [
+          [
+            4.5380971900133916e-06,
+            2.438130909599114e-06,
+            -0.00017752922904793898
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.4739398474521373e-07,
+            3.5051388673892406e-07,
+            1.4093582935387344e-05
+          ],
+          [
+            4.685491174758605e-06,
+            2.788644796338038e-06,
+            -0.00016343564611255164
+          ]
+        ],
+        "raw_signs_by_column": {
+          "conditional_post_cut_self": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "conditional_post_cut_cross": [
+            1,
+            1,
+            -1,
+            1,
+            1,
+            1
+          ],
+          "conditional_post_cut_log_rate": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "theta_original_gradient_and_component_bits_match": true,
+        "declared_estimand": "same-full-cut conditional physical response with original W/S/U/Q frozen",
+        "same_cut_provenance_checked_here": false,
+        "same_cut_provenance_gate_owner": "outer driver must join actual companion state and traces",
+        "prefix_self_cross_columns_permitted": false,
+        "profiled_head_response_computed": false,
+        "new_fit": 0,
+        "new_teacher": 0,
+        "new_direction_selected": false,
+        "interval_or_exact_derivative_certificate": false,
+        "finite_step_permission": false,
+        "authority": "UNANCHORED",
+        "adoption": false
+      },
+      "fixed_head_metrics": {
+        "J": 0.00023083192740660713,
+        "data": 5.673441545914917e-05,
+        "ridge": 0.00017007707411022726,
+        "mesh": 4.020437837230705e-06,
+        "risk_view_family": [
+          [
+            2.292973926782192e-06,
+            2.7899293795855508e-05
+          ],
+          [
+            2.293468366504298e-06,
+            2.7818239885019987e-05
+          ]
+        ],
+        "physical_risk_view_family": [
+          [
+            3.970024429092339e-09,
+            1.0863164630420577e-07
+          ],
+          [
+            3.969684256182572e-09,
+            1.082903885986499e-07
+          ]
+        ],
+        "objective_units": "old TRAIN target RMS; sum outputs /512",
+        "risk_units": "original head.output_scale"
+      },
+      "driver_actual_same_cut_frame_head_join_passed": true,
+      "original_theta_gradients": [
+        -0.00016343564611255164,
+        -3.949053976589793e-05,
+        -7.992050381480276e-05,
+        -1.4102847759515594e-05,
+        -6.74809296487457e-05,
+        1.4093582935387344e-05
+      ],
+      "original_theta_components": [
+        -0.00017752922904793898,
+        0.0,
+        1.4093582935387344e-05,
+        -0.00016343564611255164
+      ],
+      "trial_stages": [
+        {
+          "label": "008-s930823-860201__tanh-center-mesh0",
+          "captured_objects": 2474,
+          "record": {
+            "path": "008-s930823-860201__tanh-center-mesh0/RECORD.json",
+            "bytes": 1344974,
+            "sha256": "da36eeb1eb27b352b46eb334558ad83bdf40b63d79ccf820bc89f7cc85458281"
+          },
+          "full_occurrence_descriptor_gate_passed": true,
+          "known_original_raw_hash_links_passed": true
+        },
+        {
+          "label": "009-s930823-860201__tanh-center-mesh1",
+          "captured_objects": 4714,
+          "record": {
+            "path": "009-s930823-860201__tanh-center-mesh1/RECORD.json",
+            "bytes": 2511907,
+            "sha256": "8d1d426d660a104f0b2df6f3bedc46a9807f5c666d26546612301703f2717164"
+          },
+          "full_occurrence_descriptor_gate_passed": true,
+          "known_original_raw_hash_links_passed": true
+        }
+      ],
+      "contraction_stage": {
+        "label": "010-s930823-860201__tanh-contraction",
+        "captured_objects": 65,
+        "record": {
+          "path": "010-s930823-860201__tanh-contraction/RECORD.json",
+          "bytes": 162123,
+          "sha256": "1ec6d1a9a6a1262342ae84b6631891d227677fccdd71df85cc7f66a5ede7306f"
+        },
+        "full_occurrence_descriptor_gate_passed": true,
+        "known_original_raw_hash_links_passed": true
+      }
+    },
+    {
+      "point": "s930823-860201__ordinary_linear",
+      "contraction": {
+        "row_order": [
+          "J",
+          "risk_0_0",
+          "risk_0_1",
+          "risk_1_0",
+          "risk_1_1",
+          "mesh"
+        ],
+        "axis_order": [
+          "conditional_post_cut_self",
+          "conditional_post_cut_cross",
+          "conditional_post_cut_log_rate"
+        ],
+        "jacobian": [
+          [
+            1.2282687705566357e-05,
+            4.318907446012515e-05,
+            0.0030479147167774166
+          ],
+          [
+            1.692223370628081e-08,
+            1.4090211357142996e-07,
+            -5.357284911381914e-05
+          ],
+          [
+            4.833857315632495e-06,
+            2.431742335112774e-05,
+            0.0023534377864662193
+          ],
+          [
+            2.036753402699267e-08,
+            3.8521559044102046e-07,
+            7.055560323158574e-05
+          ],
+          [
+            4.887783198255428e-06,
+            2.4648778071420602e-05,
+            0.0023715273563849172
+          ],
+          [
+            1.7118955195724036e-09,
+            2.6013592688391666e-08,
+            6.963636685798051e-06
+          ]
+        ],
+        "jacobian_fp64_le": [
+          [
+            "2ccb7bbe37c2e93e",
+            "518c7e4cbda4063f",
+            "a61ff2c0f0f7683f"
+          ],
+          [
+            "ded0a7558c2b523e",
+            "688716195ce9823e",
+            "fa1545146d160cbf"
+          ],
+          [
+            "52c7d5945046d43e",
+            "debfb69ba87ff93e",
+            "d2f16e4a8447633f"
+          ],
+          [
+            "4d209eca95de553e",
+            "ae516415f4d9993e",
+            "e3aaa108e87e123f"
+          ],
+          [
+            "dc52799d3780d43e",
+            "7f9699219bd8f93e",
+            "1ae4fd0d746d633f"
+          ],
+          [
+            "beed8901ff681d3e",
+            "eb1e5ad98fee5b3e",
+            "e8367de02535dd3e"
+          ]
+        ],
+        "objective_gradient_components": [
+          [
+            1.2280975810046786e-05,
+            4.3163060867436755e-05,
+            0.0030409510800916187
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.7118955195724036e-09,
+            2.6013592688391666e-08,
+            6.963636685798051e-06
+          ],
+          [
+            1.2282687705566357e-05,
+            4.318907446012515e-05,
+            0.0030479147167774166
+          ]
+        ],
+        "raw_signs_by_column": {
+          "conditional_post_cut_self": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "conditional_post_cut_cross": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "conditional_post_cut_log_rate": [
+            1,
+            -1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "theta_original_gradient_and_component_bits_match": true,
+        "declared_estimand": "same-full-cut conditional physical response with original W/S/U/Q frozen",
+        "same_cut_provenance_checked_here": false,
+        "same_cut_provenance_gate_owner": "outer driver must join actual companion state and traces",
+        "prefix_self_cross_columns_permitted": false,
+        "profiled_head_response_computed": false,
+        "new_fit": 0,
+        "new_teacher": 0,
+        "new_direction_selected": false,
+        "interval_or_exact_derivative_certificate": false,
+        "finite_step_permission": false,
+        "authority": "UNANCHORED",
+        "adoption": false
+      },
+      "fixed_head_metrics": {
+        "J": 0.002982098072052467,
+        "data": 0.0028569479928229453,
+        "ridge": 0.00012359580668399627,
+        "mesh": 1.554272545525793e-06,
+        "risk_view_family": [
+          [
+            2.822540453868437e-07,
+            0.0016575920493722943
+          ],
+          [
+            2.806338725762224e-07,
+            0.0016567799350647807
+          ]
+        ],
+        "physical_risk_view_family": [
+          [
+            4.6052507898212997e-10,
+            5.34321824097455e-06
+          ],
+          [
+            4.5885221676932223e-10,
+            5.3395129096139104e-06
+          ]
+        ],
+        "objective_units": "old TRAIN target RMS; sum outputs /512",
+        "risk_units": "original head.output_scale"
+      },
+      "driver_actual_same_cut_frame_head_join_passed": true,
+      "original_theta_gradients": [
+        0.0030479147167774166,
+        -5.357284911381914e-05,
+        0.0023534377864662193,
+        7.055560323158574e-05,
+        0.0023715273563849172,
+        6.963636685798051e-06
+      ],
+      "original_theta_components": [
+        0.0030409510800916187,
+        0.0,
+        6.963636685798051e-06,
+        0.0030479147167774166
+      ],
+      "trial_stages": [
+        {
+          "label": "012-s930823-860201__ordinary_linear-center-mesh0",
+          "captured_objects": 1628,
+          "record": {
+            "path": "012-s930823-860201__ordinary_linear-center-mesh0/RECORD.json",
+            "bytes": 901285,
+            "sha256": "a131a5637dcd5c7c825d48601964c3da606d5dcbe76a17a4e58e00cc59a060d7"
+          },
+          "full_occurrence_descriptor_gate_passed": true,
+          "known_original_raw_hash_links_passed": true
+        },
+        {
+          "label": "013-s930823-860201__ordinary_linear-center-mesh1",
+          "captured_objects": 3036,
+          "record": {
+            "path": "013-s930823-860201__ordinary_linear-center-mesh1/RECORD.json",
+            "bytes": 1630305,
+            "sha256": "d4dd02f0e8937ef26495a0d9d750a5e6422468680ea636e3a347d1cfc75f08c4"
+          },
+          "full_occurrence_descriptor_gate_passed": true,
+          "known_original_raw_hash_links_passed": true
+        }
+      ],
+      "contraction_stage": {
+        "label": "014-s930823-860201__ordinary_linear-contraction",
+        "captured_objects": 65,
+        "record": {
+          "path": "014-s930823-860201__ordinary_linear-contraction/RECORD.json",
+          "bytes": 160577,
+          "sha256": "42baee615c504f4333c0aec3029f5bcdbcd5c2657fb73411a7bad1713c6bd9f5"
+        },
+        "full_occurrence_descriptor_gate_passed": true,
+        "known_original_raw_hash_links_passed": true
+      }
+    },
+    {
+      "point": "s930823-860203__hcsn",
+      "contraction": {
+        "row_order": [
+          "J",
+          "risk_0_0",
+          "risk_0_1",
+          "risk_1_0",
+          "risk_1_1",
+          "mesh"
+        ],
+        "axis_order": [
+          "conditional_post_cut_self",
+          "conditional_post_cut_cross",
+          "conditional_post_cut_log_rate"
+        ],
+        "jacobian": [
+          [
+            2.4198221234130645e-07,
+            -8.530173503544941e-07,
+            -0.0003263182125584918
+          ],
+          [
+            2.1669945136750724e-08,
+            -9.621038672739272e-09,
+            4.42929033168132e-05
+          ],
+          [
+            7.699510622137477e-07,
+            -3.665281906812422e-07,
+            -0.00033952392962946243
+          ],
+          [
+            7.767376759206155e-08,
+            4.061312393664265e-08,
+            -2.7733417414513253e-05
+          ],
+          [
+            -4.5709897800819296e-07,
+            -4.7305090845920555e-07,
+            -7.199887857885787e-05
+          ],
+          [
+            -1.3825151833676975e-09,
+            5.25298072551475e-09,
+            1.211595206210419e-05
+          ]
+        ],
+        "jacobian_fp64_le": [
+          [
+            "7c285506393d903e",
+            "604ea6fd5c9facbe",
+            "142a100db66235bf"
+          ],
+          [
+            "ec3d5fd39644573e",
+            "4ca473d138a944be",
+            "f060cc91e438073f"
+          ],
+          [
+            "a6239c4ad4d5a93e",
+            "c242be07e89898be",
+            "d129892c444036bf"
+          ],
+          [
+            "dfb8c85eb3d9743e",
+            "05a3a743d3cd653e",
+            "5ab6cdeea114fdbe"
+          ],
+          [
+            "4eddc190e6ac9ebe",
+            "141bc4e5f3be9fbe",
+            "a0b5bc50c3df12bf"
+          ],
+          [
+            "fc6756b75dc017be",
+            "21b39ba0b68f363e",
+            "304390c5b368e93e"
+          ]
+        ],
+        "objective_gradient_components": [
+          [
+            2.4336472752467415e-07,
+            -8.582703310800088e-07,
+            -0.000338434164620596
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            -1.3825151833676975e-09,
+            5.25298072551475e-09,
+            1.211595206210419e-05
+          ],
+          [
+            2.4198221234130645e-07,
+            -8.530173503544941e-07,
+            -0.0003263182125584918
+          ]
+        ],
+        "raw_signs_by_column": {
+          "conditional_post_cut_self": [
+            1,
+            1,
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "conditional_post_cut_cross": [
+            -1,
+            -1,
+            -1,
+            1,
+            -1,
+            1
+          ],
+          "conditional_post_cut_log_rate": [
+            -1,
+            1,
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "theta_original_gradient_and_component_bits_match": true,
+        "declared_estimand": "same-full-cut conditional physical response with original W/S/U/Q frozen",
+        "same_cut_provenance_checked_here": false,
+        "same_cut_provenance_gate_owner": "outer driver must join actual companion state and traces",
+        "prefix_self_cross_columns_permitted": false,
+        "profiled_head_response_computed": false,
+        "new_fit": 0,
+        "new_teacher": 0,
+        "new_direction_selected": false,
+        "interval_or_exact_derivative_certificate": false,
+        "finite_step_permission": false,
+        "authority": "UNANCHORED",
+        "adoption": false
+      },
+      "fixed_head_metrics": {
+        "J": 0.00028491436816428654,
+        "data": 0.00017673624581546023,
+        "ridge": 0.00010562211376004855,
+        "mesh": 2.5560085887777897e-06,
+        "risk_view_family": [
+          [
+            1.987197131532686e-06,
+            9.127450240377991e-05
+          ],
+          [
+            1.9891015181689953e-06,
+            9.1321933189188e-05
+          ]
+        ],
+        "physical_risk_view_family": [
+          [
+            3.0828596773792235e-09,
+            3.5112395077201375e-07
+          ],
+          [
+            3.086617865789759e-09,
+            3.513046872614217e-07
+          ]
+        ],
+        "objective_units": "old TRAIN target RMS; sum outputs /512",
+        "risk_units": "original head.output_scale"
+      },
+      "driver_actual_same_cut_frame_head_join_passed": true,
+      "original_theta_gradients": [
+        -0.0003263182125584918,
+        4.42929033168132e-05,
+        -0.00033952392962946243,
+        -2.7733417414513253e-05,
+        -7.199887857885787e-05,
+        1.211595206210419e-05
+      ],
+      "original_theta_components": [
+        -0.000338434164620596,
+        0.0,
+        1.211595206210419e-05,
+        -0.0003263182125584918
+      ],
+      "trial_stages": [
+        {
+          "label": "016-s930823-860203__hcsn-center-mesh0",
+          "captured_objects": 2464,
+          "record": {
+            "path": "016-s930823-860203__hcsn-center-mesh0/RECORD.json",
+            "bytes": 1339356,
+            "sha256": "a90c0e68b0a10821b1c7088ae448d9eaf54ed73a2f146758be2ea6aeea5de0cb"
+          },
+          "full_occurrence_descriptor_gate_passed": true,
+          "known_original_raw_hash_links_passed": true
+        },
+        {
+          "label": "017-s930823-860203__hcsn-center-mesh1",
+          "captured_objects": 4704,
+          "record": {
+            "path": "017-s930823-860203__hcsn-center-mesh1/RECORD.json",
+            "bytes": 2506277,
+            "sha256": "d02f36f831ce2281070a76295c5cefd9343ed11a25dc21df67098c86fdd66527"
+          },
+          "full_occurrence_descriptor_gate_passed": true,
+          "known_original_raw_hash_links_passed": true
+        }
+      ],
+      "contraction_stage": {
+        "label": "018-s930823-860203__hcsn-contraction",
+        "captured_objects": 65,
+        "record": {
+          "path": "018-s930823-860203__hcsn-contraction/RECORD.json",
+          "bytes": 159114,
+          "sha256": "0c4958c36ef35f07c1c8c64990bf9d641ce4e538f20e92d6e48e2361941eb88c"
+        },
+        "full_occurrence_descriptor_gate_passed": true,
+        "known_original_raw_hash_links_passed": true
+      }
+    },
+    {
+      "point": "s930823-860203__tanh",
+      "contraction": {
+        "row_order": [
+          "J",
+          "risk_0_0",
+          "risk_0_1",
+          "risk_1_0",
+          "risk_1_1",
+          "mesh"
+        ],
+        "axis_order": [
+          "conditional_post_cut_self",
+          "conditional_post_cut_cross",
+          "conditional_post_cut_log_rate"
+        ],
+        "jacobian": [
+          [
+            4.609350623266847e-06,
+            -9.621604677889642e-06,
+            -0.00010514581215106273
+          ],
+          [
+            6.444957348762069e-07,
+            -2.669386147268276e-06,
+            -6.133677503707432e-05
+          ],
+          [
+            6.452631002701399e-06,
+            -1.0801799193568739e-05,
+            -0.000199002147393674
+          ],
+          [
+            3.6126723639498235e-07,
+            -5.251732530593155e-07,
+            1.111590156528503e-05
+          ],
+          [
+            -7.925213750159507e-07,
+            -7.434755841729075e-07,
+            8.168546171922657e-05
+          ],
+          [
+            -8.833249387760692e-08,
+            2.676716575648835e-07,
+            1.0196530920707746e-05
+          ]
+        ],
+        "jacobian_fp64_le": [
+          [
+            "4975d5a64055d33e",
+            "9b1914478f2de4be",
+            "09c6494c37901bbf"
+          ],
+          [
+            "81c5ed1b2da0a53e",
+            "b929d18d7664c6be",
+            "db4474c53d1410bf"
+          ],
+          [
+            "234d4db47510db3e",
+            "982c0efa2ba7e6be",
+            "8502066e67152abf"
+          ],
+          [
+            "466acd1b863e983e",
+            "640d5932349fa1be",
+            "0b9cc6e0cd4fe73e"
+          ],
+          [
+            "448f26efb497aabe",
+            "a8e27a1968f2a8be",
+            "ed12ec8bd169153f"
+          ],
+          [
+            "b10b83aa29b677be",
+            "1c14516690f6913e",
+            "3af1ed893862e53e"
+          ]
+        ],
+        "objective_gradient_components": [
+          [
+            4.697683117144454e-06,
+            -9.889276335454525e-06,
+            -0.00011534234307177048
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            -8.833249387760692e-08,
+            2.676716575648835e-07,
+            1.0196530920707746e-05
+          ],
+          [
+            4.609350623266847e-06,
+            -9.621604677889642e-06,
+            -0.00010514581215106273
+          ]
+        ],
+        "raw_signs_by_column": {
+          "conditional_post_cut_self": [
+            1,
+            1,
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "conditional_post_cut_cross": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "conditional_post_cut_log_rate": [
+            -1,
+            -1,
+            -1,
+            1,
+            1,
+            1
+          ]
+        },
+        "theta_original_gradient_and_component_bits_match": true,
+        "declared_estimand": "same-full-cut conditional physical response with original W/S/U/Q frozen",
+        "same_cut_provenance_checked_here": false,
+        "same_cut_provenance_gate_owner": "outer driver must join actual companion state and traces",
+        "prefix_self_cross_columns_permitted": false,
+        "profiled_head_response_computed": false,
+        "new_fit": 0,
+        "new_teacher": 0,
+        "new_direction_selected": false,
+        "interval_or_exact_derivative_certificate": false,
+        "finite_step_permission": false,
+        "authority": "UNANCHORED",
+        "adoption": false
+      },
+      "fixed_head_metrics": {
+        "J": 0.00020905822743663593,
+        "data": 6.484447300956838e-05,
+        "ridge": 0.00014199785237719456,
+        "mesh": 2.215902049872987e-06,
+        "risk_view_family": [
+          [
+            2.9529938570705976e-06,
+            3.311710506636736e-05
+          ],
+          [
+            2.954659212389779e-06,
+            3.314636690779235e-05
+          ]
+        ],
+        "physical_risk_view_family": [
+          [
+            4.6742655786180814e-09,
+            1.1916832982239677e-07
+          ],
+          [
+            4.6772602692643405e-09,
+            1.1933820173299232e-07
+          ]
+        ],
+        "objective_units": "old TRAIN target RMS; sum outputs /512",
+        "risk_units": "original head.output_scale"
+      },
+      "driver_actual_same_cut_frame_head_join_passed": true,
+      "original_theta_gradients": [
+        -0.00010514581215106273,
+        -6.133677503707432e-05,
+        -0.000199002147393674,
+        1.111590156528503e-05,
+        8.168546171922657e-05,
+        1.0196530920707746e-05
+      ],
+      "original_theta_components": [
+        -0.00011534234307177048,
+        0.0,
+        1.0196530920707746e-05,
+        -0.00010514581215106273
+      ],
+      "trial_stages": [
+        {
+          "label": "020-s930823-860203__tanh-center-mesh0",
+          "captured_objects": 2474,
+          "record": {
+            "path": "020-s930823-860203__tanh-center-mesh0/RECORD.json",
+            "bytes": 1347579,
+            "sha256": "42b243902fa22377cf420a4fd9405537c935e2f2721905b77c14398c7127e01a"
+          },
+          "full_occurrence_descriptor_gate_passed": true,
+          "known_original_raw_hash_links_passed": true
+        },
+        {
+          "label": "021-s930823-860203__tanh-center-mesh1",
+          "captured_objects": 4714,
+          "record": {
+            "path": "021-s930823-860203__tanh-center-mesh1/RECORD.json",
+            "bytes": 2514509,
+            "sha256": "d4f7fb8c02d3da14e2a92f8ccff927c31d882d2638e259de67bd43128a1b77fe"
+          },
+          "full_occurrence_descriptor_gate_passed": true,
+          "known_original_raw_hash_links_passed": true
+        }
+      ],
+      "contraction_stage": {
+        "label": "022-s930823-860203__tanh-contraction",
+        "captured_objects": 65,
+        "record": {
+          "path": "022-s930823-860203__tanh-contraction/RECORD.json",
+          "bytes": 164722,
+          "sha256": "cd333450f441d6d1f726e252d7a60ae6004635d95d1fb105236a94597baeab70"
+        },
+        "full_occurrence_descriptor_gate_passed": true,
+        "known_original_raw_hash_links_passed": true
+      }
+    },
+    {
+      "point": "s930823-860203__ordinary_linear",
+      "contraction": {
+        "row_order": [
+          "J",
+          "risk_0_0",
+          "risk_0_1",
+          "risk_1_0",
+          "risk_1_1",
+          "mesh"
+        ],
+        "axis_order": [
+          "conditional_post_cut_self",
+          "conditional_post_cut_cross",
+          "conditional_post_cut_log_rate"
+        ],
+        "jacobian": [
+          [
+            -1.143790698383727e-05,
+            4.055776951981761e-05,
+            0.0029451598184589674
+          ],
+          [
+            1.3912973294192841e-08,
+            -6.293600060559224e-09,
+            -5.8056174985659915e-05
+          ],
+          [
+            -5.150338889411467e-06,
+            1.8770813448423368e-05,
+            0.002304252820943923
+          ],
+          [
+            4.6293836687849964e-08,
+            1.8292496677182186e-07,
+            7.2840218055156e-05
+          ],
+          [
+            -4.939488656279041e-06,
+            1.893498205373077e-05,
+            0.0023236382690715518
+          ],
+          [
+            2.990320237414069e-12,
+            6.835836958800535e-09,
+            6.943643909582228e-06
+          ]
+        ],
+        "jacobian_fp64_le": [
+          [
+            "a89d3cf7adfce7be",
+            "eb3678599243053f",
+            "babc41a37220683f"
+          ],
+          [
+            "602abfeabce04d3e",
+            "406b33eee2073bbe",
+            "b6fcaffb2a700ebf"
+          ],
+          [
+            "b4bdbc5f229ad5be",
+            "b5c2637ac0aef33e",
+            "efd43e505ee0623f"
+          ],
+          [
+            "f95b509393da683e",
+            "f95c1806418d883e",
+            "52b2e26a3918133f"
+          ],
+          [
+            "bd469f4dbcb7d4be",
+            "ed72090fd2daf33e",
+            "eedcf2cb0509633f"
+          ],
+          [
+            "20b0f1409a4d8a3d",
+            "37997c0c155c3d3e",
+            "d926ef4dae1fdd3e"
+          ]
+        ],
+        "objective_gradient_components": [
+          [
+            -1.1437909974157508e-05,
+            4.055093368285881e-05,
+            0.0029382161745493854
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            2.990320237414069e-12,
+            6.835836958800535e-09,
+            6.943643909582228e-06
+          ],
+          [
+            -1.143790698383727e-05,
+            4.055776951981761e-05,
+            0.0029451598184589674
+          ]
+        ],
+        "raw_signs_by_column": {
+          "conditional_post_cut_self": [
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            1
+          ],
+          "conditional_post_cut_cross": [
+            1,
+            -1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "conditional_post_cut_log_rate": [
+            1,
+            -1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "theta_original_gradient_and_component_bits_match": true,
+        "declared_estimand": "same-full-cut conditional physical response with original W/S/U/Q frozen",
+        "same_cut_provenance_checked_here": false,
+        "same_cut_provenance_gate_owner": "outer driver must join actual companion state and traces",
+        "prefix_self_cross_columns_permitted": false,
+        "profiled_head_response_computed": false,
+        "new_fit": 0,
+        "new_teacher": 0,
+        "new_direction_selected": false,
+        "interval_or_exact_derivative_certificate": false,
+        "finite_step_permission": false,
+        "authority": "UNANCHORED",
+        "adoption": false
+      },
+      "fixed_head_metrics": {
+        "J": 0.00299366662028792,
+        "data": 0.002866054603284837,
+        "ridge": 0.00012606582257101306,
+        "mesh": 1.5461944320699118e-06,
+        "risk_view_family": [
+          [
+            2.923253236248738e-07,
+            0.0016620852520681094
+          ],
+          [
+            2.9032033246955087e-07,
+            0.0016613140956099133
+          ]
+        ],
+        "physical_risk_view_family": [
+          [
+            4.566867567380809e-10,
+            5.362170420687933e-06
+          ],
+          [
+            4.544440696479701e-10,
+            5.358684951285938e-06
+          ]
+        ],
+        "objective_units": "old TRAIN target RMS; sum outputs /512",
+        "risk_units": "original head.output_scale"
+      },
+      "driver_actual_same_cut_frame_head_join_passed": true,
+      "original_theta_gradients": [
+        0.0029451598184589674,
+        -5.8056174985659915e-05,
+        0.002304252820943923,
+        7.2840218055156e-05,
+        0.0023236382690715518,
+        6.943643909582228e-06
+      ],
+      "original_theta_components": [
+        0.0029382161745493854,
+        0.0,
+        6.943643909582228e-06,
+        0.0029451598184589674
+      ],
+      "trial_stages": [
+        {
+          "label": "024-s930823-860203__ordinary_linear-center-mesh0",
+          "captured_objects": 1628,
+          "record": {
+            "path": "024-s930823-860203__ordinary_linear-center-mesh0/RECORD.json",
+            "bytes": 903893,
+            "sha256": "f688c3ba8b9a19dd49cef1ecfb7b34f39f92d36fefcd9d6d37362761c059b4c1"
+          },
+          "full_occurrence_descriptor_gate_passed": true,
+          "known_original_raw_hash_links_passed": true
+        },
+        {
+          "label": "025-s930823-860203__ordinary_linear-center-mesh1",
+          "captured_objects": 3036,
+          "record": {
+            "path": "025-s930823-860203__ordinary_linear-center-mesh1/RECORD.json",
+            "bytes": 1632920,
+            "sha256": "dc0cc2d9545eb6c78731a008a8fa8fa8225adef9b02661b83b2d71ea74bc8ab7"
+          },
+          "full_occurrence_descriptor_gate_passed": true,
+          "known_original_raw_hash_links_passed": true
+        }
+      ],
+      "contraction_stage": {
+        "label": "026-s930823-860203__ordinary_linear-contraction",
+        "captured_objects": 65,
+        "record": {
+          "path": "026-s930823-860203__ordinary_linear-contraction/RECORD.json",
+          "bytes": 163180,
+          "sha256": "1bfcbd6490f332f2af6379441af72c5f545aebac0448192d21a9a05367cda617"
+        },
+        "full_occurrence_descriptor_gate_passed": true,
+        "known_original_raw_hash_links_passed": true
+      }
+    },
+    {
+      "point": "s930827-860201__hcsn",
+      "contraction": {
+        "row_order": [
+          "J",
+          "risk_0_0",
+          "risk_0_1",
+          "risk_1_0",
+          "risk_1_1",
+          "mesh"
+        ],
+        "axis_order": [
+          "conditional_post_cut_self",
+          "conditional_post_cut_cross",
+          "conditional_post_cut_log_rate"
+        ],
+        "jacobian": [
+          [
+            1.9608192054620557e-07,
+            -2.1652841520649212e-07,
+            -4.19769368307349e-05
+          ],
+          [
+            -2.3693208578906053e-08,
+            -5.389756626468047e-08,
+            4.749352124776747e-05
+          ],
+          [
+            1.380012651330262e-07,
+            5.342486927329616e-09,
+            0.00011155273287976738
+          ],
+          [
+            -8.984653429682516e-08,
+            3.2234749581834263e-08,
+            -9.478515553818213e-06
+          ],
+          [
+            2.689226303765948e-07,
+            -2.506538562057448e-07,
+            -0.0001898713121194622
+          ],
+          [
+            2.25277380723306e-09,
+            -2.203694911228091e-08,
+            1.783210312972454e-05
+          ]
+        ],
+        "jacobian_fp64_le": [
+          [
+            "702a27d052518a3e",
+            "a3000515dc0f8dbe",
+            "ba8626910c0206bf"
+          ],
+          [
+            "5f064f55bd7059be",
+            "980bb106a0ef6cbe",
+            "aafad8f678e6083f"
+          ],
+          [
+            "93681df7af85823e",
+            "9e96296220f2363e",
+            "c65ea55b2d3e1d3f"
+          ],
+          [
+            "d33461f2341e78be",
+            "ce06696c4f4e613e",
+            "fe661842bde0e3be"
+          ],
+          [
+            "56277d3c0e0c923e",
+            "130f5a5133d290be",
+            "d4b1e92606e328bf"
+          ],
+          [
+            "17f8ebe8e659233e",
+            "d6e63d6f78a957be",
+            "7b42d2cbc4b2f23e"
+          ]
+        ],
+        "objective_gradient_components": [
+          [
+            1.9382914673897252e-07,
+            -1.944914660942112e-07,
+            -5.9809039960459444e-05
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            2.25277380723306e-09,
+            -2.203694911228091e-08,
+            1.783210312972454e-05
+          ],
+          [
+            1.9608192054620557e-07,
+            -2.1652841520649212e-07,
+            -4.19769368307349e-05
+          ]
+        ],
+        "raw_signs_by_column": {
+          "conditional_post_cut_self": [
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            1
+          ],
+          "conditional_post_cut_cross": [
+            -1,
+            -1,
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "conditional_post_cut_log_rate": [
+            -1,
+            1,
+            1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "theta_original_gradient_and_component_bits_match": true,
+        "declared_estimand": "same-full-cut conditional physical response with original W/S/U/Q frozen",
+        "same_cut_provenance_checked_here": false,
+        "same_cut_provenance_gate_owner": "outer driver must join actual companion state and traces",
+        "prefix_self_cross_columns_permitted": false,
+        "profiled_head_response_computed": false,
+        "new_fit": 0,
+        "new_teacher": 0,
+        "new_direction_selected": false,
+        "interval_or_exact_derivative_certificate": false,
+        "finite_step_permission": false,
+        "authority": "UNANCHORED",
+        "adoption": false
+      },
+      "fixed_head_metrics": {
+        "J": 0.00033414339123073473,
+        "data": 0.0002065016914125792,
+        "ridge": 0.00012430238914051605,
+        "mesh": 3.339310677639467e-06,
+        "risk_view_family": [
+          [
+            3.1299596071003275e-06,
+            0.00017319471364030873
+          ],
+          [
+            3.1324964071671347e-06,
+            0.00017325549917893404
+          ]
+        ],
+        "physical_risk_view_family": [
+          [
+            4.914076356064074e-09,
+            5.606448323995457e-07
+          ],
+          [
+            4.918041353202988e-09,
+            5.608010297354684e-07
+          ]
+        ],
+        "objective_units": "old TRAIN target RMS; sum outputs /512",
+        "risk_units": "original head.output_scale"
+      },
+      "driver_actual_same_cut_frame_head_join_passed": true,
+      "original_theta_gradients": [
+        -4.19769368307349e-05,
+        4.749352124776747e-05,
+        0.00011155273287976738,
+        -9.478515553818213e-06,
+        -0.0001898713121194622,
+        1.783210312972454e-05
+      ],
+      "original_theta_components": [
+        -5.9809039960459444e-05,
+        0.0,
+        1.783210312972454e-05,
+        -4.19769368307349e-05
+      ],
+      "trial_stages": [
+        {
+          "label": "028-s930827-860201__hcsn-center-mesh0",
+          "captured_objects": 2464,
+          "record": {
+            "path": "028-s930827-860201__hcsn-center-mesh0/RECORD.json",
+            "bytes": 1341969,
+            "sha256": "6f509032df8f77bb046c4d780e7fb0ca2f15a3ff3ea91c241618178c594656f1"
+          },
+          "full_occurrence_descriptor_gate_passed": true,
+          "known_original_raw_hash_links_passed": true
+        },
+        {
+          "label": "029-s930827-860201__hcsn-center-mesh1",
+          "captured_objects": 4704,
+          "record": {
+            "path": "029-s930827-860201__hcsn-center-mesh1/RECORD.json",
+            "bytes": 2508878,
+            "sha256": "695b270d67c6755c2b5a68a8a22d033cc6392f77a48e2c503a988866f449cd58"
+          },
+          "full_occurrence_descriptor_gate_passed": true,
+          "known_original_raw_hash_links_passed": true
+        }
+      ],
+      "contraction_stage": {
+        "label": "030-s930827-860201__hcsn-contraction",
+        "captured_objects": 65,
+        "record": {
+          "path": "030-s930827-860201__hcsn-contraction/RECORD.json",
+          "bytes": 161729,
+          "sha256": "96d6a5f897f304cc0da5afbf5ea1417fd639e4d013fbd9ec6b6672a9ad2fe758"
+        },
+        "full_occurrence_descriptor_gate_passed": true,
+        "known_original_raw_hash_links_passed": true
+      }
+    },
+    {
+      "point": "s930827-860201__tanh",
+      "contraction": {
+        "row_order": [
+          "J",
+          "risk_0_0",
+          "risk_0_1",
+          "risk_1_0",
+          "risk_1_1",
+          "mesh"
+        ],
+        "axis_order": [
+          "conditional_post_cut_self",
+          "conditional_post_cut_cross",
+          "conditional_post_cut_log_rate"
+        ],
+        "jacobian": [
+          [
+            2.8472316429156276e-06,
+            2.7138556396554685e-06,
+            -9.005759662834904e-05
+          ],
+          [
+            4.820368948415156e-07,
+            1.4824697080759564e-06,
+            -9.342501108181317e-05
+          ],
+          [
+            1.4528588050070383e-06,
+            -4.900026951625977e-06,
+            -0.0001572170074708749
+          ],
+          [
+            -2.3445976106983305e-08,
+            2.447857830046959e-07,
+            1.3207325762892717e-05
+          ],
+          [
+            2.897925935659216e-06,
+            6.363098478755437e-06,
+            8.704643697148354e-05
+          ],
+          [
+            -4.376897061983469e-08,
+            1.7882264903031328e-07,
+            1.032411671822409e-05
+          ]
+        ],
+        "jacobian_fp64_le": [
+          [
+            "1594302662e2c73e",
+            "e1ea7beaf5c3c63e",
+            "2c54a6baa99b17bf"
+          ],
+          [
+            "2a967f57aa2ca03e",
+            "14108eae28dfb83e",
+            "d9c80978a57d18bf"
+          ],
+          [
+            "53a04d26fb5fb83e",
+            "e5ca05275d8dd4be",
+            "60c498cf539b24bf"
+          ],
+          [
+            "1ff508e5c72c59be",
+            "e8084842636d903e",
+            "17a6f007a1b2eb3e"
+          ],
+          [
+            "6ddb9fa13f4fc83e",
+            "0861073153b0da3e",
+            "f82c6d6696d1163f"
+          ],
+          [
+            "b3398cbf8f7f67be",
+            "cce7c4a74c00883e",
+            "3e3f1accb7a6e53e"
+          ]
+        ],
+        "objective_gradient_components": [
+          [
+            2.8910006135354624e-06,
+            2.535032990625155e-06,
+            -0.00010038171334657314
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            -4.376897061983469e-08,
+            1.7882264903031328e-07,
+            1.032411671822409e-05
+          ],
+          [
+            2.8472316429156276e-06,
+            2.7138556396554685e-06,
+            -9.005759662834904e-05
+          ]
+        ],
+        "raw_signs_by_column": {
+          "conditional_post_cut_self": [
+            1,
+            1,
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "conditional_post_cut_cross": [
+            1,
+            1,
+            -1,
+            1,
+            1,
+            1
+          ],
+          "conditional_post_cut_log_rate": [
+            -1,
+            -1,
+            -1,
+            1,
+            1,
+            1
+          ]
+        },
+        "theta_original_gradient_and_component_bits_match": true,
+        "declared_estimand": "same-full-cut conditional physical response with original W/S/U/Q frozen",
+        "same_cut_provenance_checked_here": false,
+        "same_cut_provenance_gate_owner": "outer driver must join actual companion state and traces",
+        "prefix_self_cross_columns_permitted": false,
+        "profiled_head_response_computed": false,
+        "new_fit": 0,
+        "new_teacher": 0,
+        "new_direction_selected": false,
+        "interval_or_exact_derivative_certificate": false,
+        "finite_step_permission": false,
+        "authority": "UNANCHORED",
+        "adoption": false
+      },
+      "fixed_head_metrics": {
+        "J": 0.00015549500881553144,
+        "data": 4.445708050411377e-05,
+        "ridge": 0.00010863070334382214,
+        "mesh": 2.4072249675955265e-06,
+        "risk_view_family": [
+          [
+            5.30953980952217e-06,
+            3.870508193412501e-05
+          ],
+          [
+            5.304436340191711e-06,
+            3.8685685139725125e-05
+          ]
+        ],
+        "physical_risk_view_family": [
+          [
+            7.837289497681079e-09,
+            1.5557637960720471e-07
+          ],
+          [
+            7.824464019087196e-09,
+            1.5547224373600145e-07
+          ]
+        ],
+        "objective_units": "old TRAIN target RMS; sum outputs /512",
+        "risk_units": "original head.output_scale"
+      },
+      "driver_actual_same_cut_frame_head_join_passed": true,
+      "original_theta_gradients": [
+        -9.005759662834904e-05,
+        -9.342501108181317e-05,
+        -0.0001572170074708749,
+        1.3207325762892717e-05,
+        8.704643697148354e-05,
+        1.032411671822409e-05
+      ],
+      "original_theta_components": [
+        -0.00010038171334657314,
+        0.0,
+        1.032411671822409e-05,
+        -9.005759662834904e-05
+      ],
+      "trial_stages": [
+        {
+          "label": "032-s930827-860201__tanh-center-mesh0",
+          "captured_objects": 2474,
+          "record": {
+            "path": "032-s930827-860201__tanh-center-mesh0/RECORD.json",
+            "bytes": 1350196,
+            "sha256": "b3e672bf6d7edb4cf5af3bfa933d4adf40d2bdb1fd46ead6c74798a002d95ba9"
+          },
+          "full_occurrence_descriptor_gate_passed": true,
+          "known_original_raw_hash_links_passed": true
+        },
+        {
+          "label": "033-s930827-860201__tanh-center-mesh1",
+          "captured_objects": 4714,
+          "record": {
+            "path": "033-s930827-860201__tanh-center-mesh1/RECORD.json",
+            "bytes": 2517123,
+            "sha256": "229572a711e9d230fbc846cc1d88b3223e9b86b4ba7612334d5d6adbe3388288"
+          },
+          "full_occurrence_descriptor_gate_passed": true,
+          "known_original_raw_hash_links_passed": true
+        }
+      ],
+      "contraction_stage": {
+        "label": "034-s930827-860201__tanh-contraction",
+        "captured_objects": 65,
+        "record": {
+          "path": "034-s930827-860201__tanh-contraction/RECORD.json",
+          "bytes": 167321,
+          "sha256": "d25e49aba5a297fd44a43ec6cefeff57236edb35f578792d1422d41cd522ff2f"
+        },
+        "full_occurrence_descriptor_gate_passed": true,
+        "known_original_raw_hash_links_passed": true
+      }
+    },
+    {
+      "point": "s930827-860201__ordinary_linear",
+      "contraction": {
+        "row_order": [
+          "J",
+          "risk_0_0",
+          "risk_0_1",
+          "risk_1_0",
+          "risk_1_1",
+          "mesh"
+        ],
+        "axis_order": [
+          "conditional_post_cut_self",
+          "conditional_post_cut_cross",
+          "conditional_post_cut_log_rate"
+        ],
+        "jacobian": [
+          [
+            -2.0258999688457023e-05,
+            -1.3261260290605103e-06,
+            -0.01318485277930434
+          ],
+          [
+            3.338538798234865e-08,
+            -3.3716032955248636e-07,
+            -0.00010971721238937939
+          ],
+          [
+            -1.0760123697824133e-05,
+            -2.5291156648007482e-06,
+            -0.008504700287155597
+          ],
+          [
+            -3.09733509233319e-08,
+            -9.663846921713302e-08,
+            4.456308642146279e-05
+          ],
+          [
+            -1.084030141469144e-05,
+            -2.319383485727678e-06,
+            -0.00853753264254487
+          ],
+          [
+            2.3067980727174854e-09,
+            3.437591163871749e-09,
+            1.1523866337055572e-05
+          ]
+        ],
+        "jacobian_fp64_le": [
+          [
+            "84d597db3b3ef5be",
+            "f32b25fdaa3fb6be",
+            "f0e0eafba8008bbf"
+          ],
+          [
+            "4afcc0e973ec613e",
+            "2659a2cf5ea096be",
+            "123c285bffc21cbf"
+          ],
+          [
+            "61f6e723cc90e6be",
+            "99966c0a3c37c5be",
+            "d9d1c38ce96a81bf"
+          ],
+          [
+            "c57c5ae7f1a060be",
+            "2fb8f4edf1f079be",
+            "ea1685fd275d073f"
+          ],
+          [
+            "939387aed7bbe6be",
+            "6c6b508ed674c3be",
+            "43f6e73b207c81bf"
+          ],
+          [
+            "b24a1adeb3d0233e",
+            "9af91bc957872d3e",
+            "9cdc1a21d42ae83e"
+          ]
+        ],
+        "objective_gradient_components": [
+          [
+            -2.026130648652974e-05,
+            -1.329563620224382e-06,
+            -0.013196376645641395
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            2.3067980727174854e-09,
+            3.437591163871749e-09,
+            1.1523866337055572e-05
+          ],
+          [
+            -2.0258999688457023e-05,
+            -1.3261260290605103e-06,
+            -0.01318485277930434
+          ]
+        ],
+        "raw_signs_by_column": {
+          "conditional_post_cut_self": [
+            -1,
+            1,
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "conditional_post_cut_cross": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "conditional_post_cut_log_rate": [
+            -1,
+            -1,
+            -1,
+            1,
+            -1,
+            1
+          ]
+        },
+        "theta_original_gradient_and_component_bits_match": true,
+        "declared_estimand": "same-full-cut conditional physical response with original W/S/U/Q frozen",
+        "same_cut_provenance_checked_here": false,
+        "same_cut_provenance_gate_owner": "outer driver must join actual companion state and traces",
+        "prefix_self_cross_columns_permitted": false,
+        "profiled_head_response_computed": false,
+        "new_fit": 0,
+        "new_teacher": 0,
+        "new_direction_selected": false,
+        "interval_or_exact_derivative_certificate": false,
+        "finite_step_permission": false,
+        "authority": "UNANCHORED",
+        "adoption": false
+      },
+      "fixed_head_metrics": {
+        "J": 0.006865766131094626,
+        "data": 0.006584704991538797,
+        "ridge": 0.00027824617675880107,
+        "mesh": 2.8149627970282246e-06,
+        "risk_view_family": [
+          [
+            4.0167350998747344e-07,
+            0.004723393085539671
+          ],
+          [
+            3.9998872528383995e-07,
+            0.0047213231696376185
+          ]
+        ],
+        "physical_risk_view_family": [
+          [
+            6.415045692922679e-10,
+            1.0793532783843719e-05
+          ],
+          [
+            6.39783735270495e-10,
+            1.0785253642113676e-05
+          ]
+        ],
+        "objective_units": "old TRAIN target RMS; sum outputs /512",
+        "risk_units": "original head.output_scale"
+      },
+      "driver_actual_same_cut_frame_head_join_passed": true,
+      "original_theta_gradients": [
+        -0.01318485277930434,
+        -0.00010971721238937939,
+        -0.008504700287155597,
+        4.456308642146279e-05,
+        -0.00853753264254487,
+        1.1523866337055572e-05
+      ],
+      "original_theta_components": [
+        -0.013196376645641395,
+        0.0,
+        1.1523866337055572e-05,
+        -0.01318485277930434
+      ],
+      "trial_stages": [
+        {
+          "label": "036-s930827-860201__ordinary_linear-center-mesh0",
+          "captured_objects": 1628,
+          "record": {
+            "path": "036-s930827-860201__ordinary_linear-center-mesh0/RECORD.json",
+            "bytes": 906505,
+            "sha256": "e070b959ccee95502c33ae56921dba2a71182fb00779e574b94f9242d374c7bc"
+          },
+          "full_occurrence_descriptor_gate_passed": true,
+          "known_original_raw_hash_links_passed": true
+        },
+        {
+          "label": "037-s930827-860201__ordinary_linear-center-mesh1",
+          "captured_objects": 3036,
+          "record": {
+            "path": "037-s930827-860201__ordinary_linear-center-mesh1/RECORD.json",
+            "bytes": 1635531,
+            "sha256": "54ccbb1666701af1f0f0a90cb82db38aff50f86d0822900a8737641a21ec1c9c"
+          },
+          "full_occurrence_descriptor_gate_passed": true,
+          "known_original_raw_hash_links_passed": true
+        }
+      ],
+      "contraction_stage": {
+        "label": "038-s930827-860201__ordinary_linear-contraction",
+        "captured_objects": 65,
+        "record": {
+          "path": "038-s930827-860201__ordinary_linear-contraction/RECORD.json",
+          "bytes": 165815,
+          "sha256": "3de99f9d04a634372a2570ba632142c8c331615e3498e9c1b49f7099fbc6fc73"
+        },
+        "full_occurrence_descriptor_gate_passed": true,
+        "known_original_raw_hash_links_passed": true
+      }
+    },
+    {
+      "point": "s930827-860203__hcsn",
+      "contraction": {
+        "row_order": [
+          "J",
+          "risk_0_0",
+          "risk_0_1",
+          "risk_1_0",
+          "risk_1_1",
+          "mesh"
+        ],
+        "axis_order": [
+          "conditional_post_cut_self",
+          "conditional_post_cut_cross",
+          "conditional_post_cut_log_rate"
+        ],
+        "jacobian": [
+          [
+            1.5068692928480735e-07,
+            -3.044694534788202e-07,
+            -0.00038007384051887854
+          ],
+          [
+            -2.619177628134031e-09,
+            -6.890637137990173e-08,
+            4.27151239557849e-05
+          ],
+          [
+            -7.857626237495977e-07,
+            -4.6135340343434684e-07,
+            -0.00022189760178512513
+          ],
+          [
+            3.726064174003184e-08,
+            1.1251961143443873e-07,
+            -2.0173063688124803e-05
+          ],
+          [
+            1.0550243771031539e-06,
+            -2.5299470276481088e-08,
+            -0.00037821850941571425
+          ],
+          [
+            -7.45259850608526e-09,
+            7.743012840958312e-09,
+            1.3783167681411587e-05
+          ]
+        ],
+        "jacobian_fp64_le": [
+          [
+            "15d0493f9039843e",
+            "0de84ed1be6e94be",
+            "846110b794e838bf"
+          ],
+          [
+            "548c7beca17f26be",
+            "825078b4357f72be",
+            "c02dc57b2065063f"
+          ],
+          [
+            "b8a67048a65daabe",
+            "14c1f2b9fdf59ebe",
+            "ae3cade2a5152dbf"
+          ],
+          [
+            "821183481001643e",
+            "59c520f049347e3e",
+            "99c27c612a27f5be"
+          ],
+          [
+            "b76af9914bb3b13e",
+            "c8aaa3f3432a5bbe",
+            "c353f12074c938bf"
+          ],
+          [
+            "b6eed6fe1b0140be",
+            "674df62dc4a0403e",
+            "07fb4324c8e7ec3e"
+          ]
+        ],
+        "objective_gradient_components": [
+          [
+            1.581395277908926e-07,
+            -3.122124663197785e-07,
+            -0.0003938570082002901
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            -7.45259850608526e-09,
+            7.743012840958312e-09,
+            1.3783167681411587e-05
+          ],
+          [
+            1.5068692928480735e-07,
+            -3.044694534788202e-07,
+            -0.00038007384051887854
+          ]
+        ],
+        "raw_signs_by_column": {
+          "conditional_post_cut_self": [
+            1,
+            -1,
+            -1,
+            1,
+            1,
+            -1
+          ],
+          "conditional_post_cut_cross": [
+            -1,
+            -1,
+            -1,
+            1,
+            -1,
+            1
+          ],
+          "conditional_post_cut_log_rate": [
+            -1,
+            1,
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        "theta_original_gradient_and_component_bits_match": true,
+        "declared_estimand": "same-full-cut conditional physical response with original W/S/U/Q frozen",
+        "same_cut_provenance_checked_here": false,
+        "same_cut_provenance_gate_owner": "outer driver must join actual companion state and traces",
+        "prefix_self_cross_columns_permitted": false,
+        "profiled_head_response_computed": false,
+        "new_fit": 0,
+        "new_teacher": 0,
+        "new_direction_selected": false,
+        "interval_or_exact_derivative_certificate": false,
+        "finite_step_permission": false,
+        "authority": "UNANCHORED",
+        "adoption": false
+      },
+      "fixed_head_metrics": {
+        "J": 0.0004115611712728628,
+        "data": 0.0002739424704386307,
+        "ridge": 0.00013478762082677826,
+        "mesh": 2.8310800074538554e-06,
+        "risk_view_family": [
+          [
+            2.920647211284998e-06,
+            0.0002188225382461467
+          ],
+          [
+            2.922282451110642e-06,
+            0.00021890440976505751
+          ]
+        ],
+        "physical_risk_view_family": [
+          [
+            4.977054374940849e-09,
+            6.495174013859808e-07
+          ],
+          [
+            4.980773159712735e-09,
+            6.497258574101257e-07
+          ]
+        ],
+        "objective_units": "old TRAIN target RMS; sum outputs /512",
+        "risk_units": "original head.output_scale"
+      },
+      "driver_actual_same_cut_frame_head_join_passed": true,
+      "original_theta_gradients": [
+        -0.00038007384051887854,
+        4.27151239557849e-05,
+        -0.00022189760178512513,
+        -2.0173063688124803e-05,
+        -0.00037821850941571425,
+        1.3783167681411587e-05
+      ],
+      "original_theta_components": [
+        -0.0003938570082002901,
+        0.0,
+        1.3783167681411587e-05,
+        -0.00038007384051887854
+      ],
+      "trial_stages": [
+        {
+          "label": "040-s930827-860203__hcsn-center-mesh0",
+          "captured_objects": 2464,
+          "record": {
+            "path": "040-s930827-860203__hcsn-center-mesh0/RECORD.json",
+            "bytes": 1344578,
+            "sha256": "966c7ec8bc6f15282c1a1b200abc597489230e9f9f0783f5c7d30fd1b92db9d6"
+          },
+          "full_occurrence_descriptor_gate_passed": true,
+          "known_original_raw_hash_links_passed": true
+        },
+        {
+          "label": "041-s930827-860203__hcsn-center-mesh1",
+          "captured_objects": 4704,
+          "record": {
+            "path": "041-s930827-860203__hcsn-center-mesh1/RECORD.json",
+            "bytes": 2511496,
+            "sha256": "d42bfd8a75a7550fb0e605fc7aacd039b256438845fd68a5e7f37f1a80c94bdc"
+          },
+          "full_occurrence_descriptor_gate_passed": true,
+          "known_original_raw_hash_links_passed": true
+        }
+      ],
+      "contraction_stage": {
+        "label": "042-s930827-860203__hcsn-contraction",
+        "captured_objects": 65,
+        "record": {
+          "path": "042-s930827-860203__hcsn-contraction/RECORD.json",
+          "bytes": 164342,
+          "sha256": "deacc28d22c9fa1b46414c3d59929782667d755d3170b3c307eadfb221472521"
+        },
+        "full_occurrence_descriptor_gate_passed": true,
+        "known_original_raw_hash_links_passed": true
+      }
+    },
+    {
+      "point": "s930827-860203__tanh",
+      "contraction": {
+        "row_order": [
+          "J",
+          "risk_0_0",
+          "risk_0_1",
+          "risk_1_0",
+          "risk_1_1",
+          "mesh"
+        ],
+        "axis_order": [
+          "conditional_post_cut_self",
+          "conditional_post_cut_cross",
+          "conditional_post_cut_log_rate"
+        ],
+        "jacobian": [
+          [
+            4.032508312189198e-06,
+            -7.981002052102642e-06,
+            -0.00010961225423372086
+          ],
+          [
+            9.6520237907853e-07,
+            -2.830675136800139e-06,
+            -6.919603115718734e-05
+          ],
+          [
+            3.4438473404621185e-06,
+            -1.5828126479531138e-05,
+            -0.00026964883733244095
+          ],
+          [
+            4.886574035751666e-07,
+            -7.02085002097976e-07,
+            1.939289359789643e-05
+          ],
+          [
+            4.6959763785073345e-07,
+            7.12884179294463e-06,
+            0.000137195446652606
+          ],
+          [
+            1.084086474440097e-07,
+            4.5215992025573007e-07,
+            1.22249726325569e-05
+          ]
+        ],
+        "jacobian_fp64_le": [
+          [
+            "2693d071dfe9d03e",
+            "06c9d791c4bce0be",
+            "6c8e4e30f4bb1cbf"
+          ],
+          [
+            "3c152c3d8331b03e",
+            "78661a1dd4bec7be",
+            "acc169c3aa2312bf"
+          ],
+          [
+            "fecef9189be3cc3e",
+            "8430c391d498f0be",
+            "4c3410f0f4ab31bf"
+          ],
+          [
+            "01e594fe8865a03e",
+            "65963a3fdd8ea7be",
+            "3e1f1d80bd55f43e"
+          ],
+          [
+            "16acb540a0839f3e",
+            "9527691c89e6dd3e",
+            "5db3bee983fb213f"
+          ],
+          [
+            "778a3b18c9197d3e",
+            "7d09185c0c589e3e",
+            "0e32e1713ba3e93e"
+          ]
+        ],
+        "objective_gradient_components": [
+          [
+            3.924099664745188e-06,
+            -8.433161972358373e-06,
+            -0.00012183722686627776
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.084086474440097e-07,
+            4.5215992025573007e-07,
+            1.22249726325569e-05
+          ],
+          [
+            4.032508312189198e-06,
+            -7.981002052102642e-06,
+            -0.00010961225423372086
+          ]
+        ],
+        "raw_signs_by_column": {
+          "conditional_post_cut_self": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "conditional_post_cut_cross": [
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            1
+          ],
+          "conditional_post_cut_log_rate": [
+            -1,
+            -1,
+            -1,
+            1,
+            1,
+            1
+          ]
+        },
+        "theta_original_gradient_and_component_bits_match": true,
+        "declared_estimand": "same-full-cut conditional physical response with original W/S/U/Q frozen",
+        "same_cut_provenance_checked_here": false,
+        "same_cut_provenance_gate_owner": "outer driver must join actual companion state and traces",
+        "prefix_self_cross_columns_permitted": false,
+        "profiled_head_response_computed": false,
+        "new_fit": 0,
+        "new_teacher": 0,
+        "new_direction_selected": false,
+        "interval_or_exact_derivative_certificate": false,
+        "finite_step_permission": false,
+        "authority": "UNANCHORED",
+        "adoption": false
+      },
+      "fixed_head_metrics": {
+        "J": 0.0001436864940152507,
+        "data": 3.386281385783709e-05,
+        "ridge": 0.00010710920252831711,
+        "mesh": 2.7144776290965055e-06,
+        "risk_view_family": [
+          [
+            4.864893276653683e-06,
+            2.3571725474916925e-05
+          ],
+          [
+            4.8692497131234814e-06,
+            2.355725127326431e-05
+          ]
+        ],
+        "physical_risk_view_family": [
+          [
+            6.115643095210829e-09,
+            6.94855663363272e-08
+          ],
+          [
+            6.11981346523714e-09,
+            6.941634668631124e-08
+          ]
+        ],
+        "objective_units": "old TRAIN target RMS; sum outputs /512",
+        "risk_units": "original head.output_scale"
+      },
+      "driver_actual_same_cut_frame_head_join_passed": true,
+      "original_theta_gradients": [
+        -0.00010961225423372086,
+        -6.919603115718734e-05,
+        -0.00026964883733244095,
+        1.939289359789643e-05,
+        0.000137195446652606,
+        1.22249726325569e-05
+      ],
+      "original_theta_components": [
+        -0.00012183722686627776,
+        0.0,
+        1.22249726325569e-05,
+        -0.00010961225423372086
+      ],
+      "trial_stages": [
+        {
+          "label": "044-s930827-860203__tanh-center-mesh0",
+          "captured_objects": 2474,
+          "record": {
+            "path": "044-s930827-860203__tanh-center-mesh0/RECORD.json",
+            "bytes": 1352798,
+            "sha256": "cd1e35e339ef9f70ac6c254ab4d4f19f31d573b3debf7cf558fc9037eaac2eb1"
+          },
+          "full_occurrence_descriptor_gate_passed": true,
+          "known_original_raw_hash_links_passed": true
+        },
+        {
+          "label": "045-s930827-860203__tanh-center-mesh1",
+          "captured_objects": 4714,
+          "record": {
+            "path": "045-s930827-860203__tanh-center-mesh1/RECORD.json",
+            "bytes": 2519713,
+            "sha256": "cdb1e328d95f75e32d47cfecea1e9f84f6cbe59e7111f00e936b7ed294fe7f87"
+          },
+          "full_occurrence_descriptor_gate_passed": true,
+          "known_original_raw_hash_links_passed": true
+        }
+      ],
+      "contraction_stage": {
+        "label": "046-s930827-860203__tanh-contraction",
+        "captured_objects": 65,
+        "record": {
+          "path": "046-s930827-860203__tanh-contraction/RECORD.json",
+          "bytes": 169912,
+          "sha256": "10cb2f9d62d8e62acd15c9b766b7f5650ac156cf78ccf550d921d04c7593e274"
+        },
+        "full_occurrence_descriptor_gate_passed": true,
+        "known_original_raw_hash_links_passed": true
+      }
+    },
+    {
+      "point": "s930827-860203__ordinary_linear",
+      "contraction": {
+        "row_order": [
+          "J",
+          "risk_0_0",
+          "risk_0_1",
+          "risk_1_0",
+          "risk_1_1",
+          "mesh"
+        ],
+        "axis_order": [
+          "conditional_post_cut_self",
+          "conditional_post_cut_cross",
+          "conditional_post_cut_log_rate"
+        ],
+        "jacobian": [
+          [
+            1.4336884913575016e-05,
+            -5.189996025674816e-06,
+            -0.013138208880582099
+          ],
+          [
+            -2.1531548168416266e-07,
+            7.148732086730935e-08,
+            -0.00010708788732846003
+          ],
+          [
+            7.780231263093082e-06,
+            -7.102915706623152e-07,
+            -0.008459921938239454
+          ],
+          [
+            2.1599709363692356e-07,
+            -6.121241844752803e-08,
+            5.1708653256776466e-05
+          ],
+          [
+            8.321827999220224e-06,
+            -9.090160719847573e-07,
+            -0.008491545678246728
+          ],
+          [
+            -2.6255919285449934e-09,
+            1.0467546270738662e-08,
+            1.1792368733072001e-05
+          ]
+        ],
+        "jacobian_fp64_le": [
+          [
+            "3adc64750e11ee3e",
+            "42229d3eb7c4d5be",
+            "a4ccc28b34e88abf"
+          ],
+          [
+            "f6398a012fe68cbe",
+            "97a69e3f9230733e",
+            "29163fe58b121cbf"
+          ],
+          [
+            "03a5b2d7fa50e03e",
+            "d3b19eae5bd5a7be",
+            "585f69806f5381bf"
+          ],
+          [
+            "414b35879afd8c3e",
+            "df25e9407c6e70be",
+            "3b8619cc371c0b3f"
+          ],
+          [
+            "bca8c854bf73e13e",
+            "1d0f627b6380aebe",
+            "c12fd8f7036481bf"
+          ],
+          [
+            "e6bb97dabc8d26be",
+            "b403e02b987a463e",
+            "382850d1fabae83e"
+          ]
+        ],
+        "objective_gradient_components": [
+          [
+            1.4339510505503562e-05,
+            -5.2004635719455544e-06,
+            -0.01315000124931517
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            -2.6255919285449934e-09,
+            1.0467546270738662e-08,
+            1.1792368733072001e-05
+          ],
+          [
+            1.4336884913575016e-05,
+            -5.189996025674816e-06,
+            -0.013138208880582099
+          ]
+        ],
+        "raw_signs_by_column": {
+          "conditional_post_cut_self": [
+            1,
+            -1,
+            1,
+            1,
+            1,
+            -1
+          ],
+          "conditional_post_cut_cross": [
+            -1,
+            1,
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "conditional_post_cut_log_rate": [
+            -1,
+            -1,
+            -1,
+            1,
+            -1,
+            1
+          ]
+        },
+        "theta_original_gradient_and_component_bits_match": true,
+        "declared_estimand": "same-full-cut conditional physical response with original W/S/U/Q frozen",
+        "same_cut_provenance_checked_here": false,
+        "same_cut_provenance_gate_owner": "outer driver must join actual companion state and traces",
+        "prefix_self_cross_columns_permitted": false,
+        "profiled_head_response_computed": false,
+        "new_fit": 0,
+        "new_teacher": 0,
+        "new_direction_selected": false,
+        "interval_or_exact_derivative_certificate": false,
+        "finite_step_permission": false,
+        "authority": "UNANCHORED",
+        "adoption": false
+      },
+      "fixed_head_metrics": {
+        "J": 0.006887618581568565,
+        "data": 0.006611131059955444,
+        "ridge": 0.00027361168857712077,
+        "mesh": 2.8758330359994385e-06,
+        "risk_view_family": [
+          [
+            3.566218546859724e-07,
+            0.004743758101889853
+          ],
+          [
+            3.546780464829034e-07,
+            0.0047418837001583225
+          ]
+        ],
+        "physical_risk_view_family": [
+          [
+            5.130989800688658e-10,
+            1.0848072919105506e-05
+          ],
+          [
+            5.11065771037415e-10,
+            1.0840908745494014e-05
+          ]
+        ],
+        "objective_units": "old TRAIN target RMS; sum outputs /512",
+        "risk_units": "original head.output_scale"
+      },
+      "driver_actual_same_cut_frame_head_join_passed": true,
+      "original_theta_gradients": [
+        -0.013138208880582099,
+        -0.00010708788732846003,
+        -0.008459921938239454,
+        5.1708653256776466e-05,
+        -0.008491545678246728,
+        1.1792368733072001e-05
+      ],
+      "original_theta_components": [
+        -0.01315000124931517,
+        0.0,
+        1.1792368733072001e-05,
+        -0.013138208880582099
+      ],
+      "trial_stages": [
+        {
+          "label": "048-s930827-860203__ordinary_linear-center-mesh0",
+          "captured_objects": 1628,
+          "record": {
+            "path": "048-s930827-860203__ordinary_linear-center-mesh0/RECORD.json",
+            "bytes": 909081,
+            "sha256": "09dcb04f3421d6a6433772f113a6dc1003eeed096ced1976b143823c458a6e94"
+          },
+          "full_occurrence_descriptor_gate_passed": true,
+          "known_original_raw_hash_links_passed": true
+        },
+        {
+          "label": "049-s930827-860203__ordinary_linear-center-mesh1",
+          "captured_objects": 3036,
+          "record": {
+            "path": "049-s930827-860203__ordinary_linear-center-mesh1/RECORD.json",
+            "bytes": 1638100,
+            "sha256": "e86cfa21a19fb1f20a1b64de9a8a126c548b12e111de486d14d2bf751bcb13a5"
+          },
+          "full_occurrence_descriptor_gate_passed": true,
+          "known_original_raw_hash_links_passed": true
+        }
+      ],
+      "contraction_stage": {
+        "label": "050-s930827-860203__ordinary_linear-contraction",
+        "captured_objects": 65,
+        "record": {
+          "path": "050-s930827-860203__ordinary_linear-contraction/RECORD.json",
+          "bytes": 168388,
+          "sha256": "f903420c828f87e4c93b571347eb8fb927d71b948590acf9d79225fb7c5160ab"
+        },
+        "full_occurrence_descriptor_gate_passed": true,
+        "known_original_raw_hash_links_passed": true
+      }
+    }
+  ],
+  "stages": [
+    {
+      "label": "000-original-metadata",
+      "captured_objects": 55,
+      "record": {
+        "path": "000-original-metadata/RECORD.json",
+        "bytes": 16952,
+        "sha256": "d300409ca36f549e6b222fab41881c4a56cd1fe39638e8e64047d80a62ec7638"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "001-original-cut",
+      "captured_objects": 415,
+      "record": {
+        "path": "001-original-cut/RECORD.json",
+        "bytes": 197169,
+        "sha256": "fce6749821b05ba65e979f63cf281a73949fc4f9df1189a225a3a7492c610ece"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "002-original-train",
+      "captured_objects": 4,
+      "record": {
+        "path": "002-original-train/RECORD.json",
+        "bytes": 13071,
+        "sha256": "00569463f454d7824c1acda11738cffb749e1f6d95de5809f5e8fe438ae4953d"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "003-s930823-860201__hcsn-inputs",
+      "captured_objects": 52,
+      "record": {
+        "path": "003-s930823-860201__hcsn-inputs/RECORD.json",
+        "bytes": 46797,
+        "sha256": "97c8e6468ae0cf850b869266aeebbd88af9171e938d2fdae2ef4c44c4e29f08f"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "004-s930823-860201__hcsn-center-mesh0",
+      "captured_objects": 2464,
+      "record": {
+        "path": "004-s930823-860201__hcsn-center-mesh0/RECORD.json",
+        "bytes": 1336529,
+        "sha256": "14fcf1b2c40c13272a8ad0b6e868f16f1e30f87b4016894bd22b1f6bc08ed854"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "005-s930823-860201__hcsn-center-mesh1",
+      "captured_objects": 4704,
+      "record": {
+        "path": "005-s930823-860201__hcsn-center-mesh1/RECORD.json",
+        "bytes": 2503481,
+        "sha256": "de5bc8502f07b9d199b4362cb9858c15127bee20824b7fefafd0fa8fd1802392"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "006-s930823-860201__hcsn-contraction",
+      "captured_objects": 65,
+      "record": {
+        "path": "006-s930823-860201__hcsn-contraction/RECORD.json",
+        "bytes": 156501,
+        "sha256": "5752a56c7b24ad8aa37d2dba602b895bdb2ab58e5b4eab4f8ef8cb4dca1a8204"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "007-s930823-860201__tanh-inputs",
+      "captured_objects": 52,
+      "record": {
+        "path": "007-s930823-860201__tanh-inputs/RECORD.json",
+        "bytes": 48851,
+        "sha256": "0c155b850b46e89e299fa8d3eeb78389c4a4be6c5ae7f5c275d83c83e3956cfd"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "008-s930823-860201__tanh-center-mesh0",
+      "captured_objects": 2474,
+      "record": {
+        "path": "008-s930823-860201__tanh-center-mesh0/RECORD.json",
+        "bytes": 1344974,
+        "sha256": "da36eeb1eb27b352b46eb334558ad83bdf40b63d79ccf820bc89f7cc85458281"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "009-s930823-860201__tanh-center-mesh1",
+      "captured_objects": 4714,
+      "record": {
+        "path": "009-s930823-860201__tanh-center-mesh1/RECORD.json",
+        "bytes": 2511907,
+        "sha256": "8d1d426d660a104f0b2df6f3bedc46a9807f5c666d26546612301703f2717164"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "010-s930823-860201__tanh-contraction",
+      "captured_objects": 65,
+      "record": {
+        "path": "010-s930823-860201__tanh-contraction/RECORD.json",
+        "bytes": 162123,
+        "sha256": "1ec6d1a9a6a1262342ae84b6631891d227677fccdd71df85cc7f66a5ede7306f"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "011-s930823-860201__ordinary_linear-inputs",
+      "captured_objects": 48,
+      "record": {
+        "path": "011-s930823-860201__ordinary_linear-inputs/RECORD.json",
+        "bytes": 47869,
+        "sha256": "22f01aeeb2e982c643e3e3b3a7d1a89c82645185e046493c0d085c2b1f858b1c"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "012-s930823-860201__ordinary_linear-center-mesh0",
+      "captured_objects": 1628,
+      "record": {
+        "path": "012-s930823-860201__ordinary_linear-center-mesh0/RECORD.json",
+        "bytes": 901285,
+        "sha256": "a131a5637dcd5c7c825d48601964c3da606d5dcbe76a17a4e58e00cc59a060d7"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "013-s930823-860201__ordinary_linear-center-mesh1",
+      "captured_objects": 3036,
+      "record": {
+        "path": "013-s930823-860201__ordinary_linear-center-mesh1/RECORD.json",
+        "bytes": 1630305,
+        "sha256": "d4dd02f0e8937ef26495a0d9d750a5e6422468680ea636e3a347d1cfc75f08c4"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "014-s930823-860201__ordinary_linear-contraction",
+      "captured_objects": 65,
+      "record": {
+        "path": "014-s930823-860201__ordinary_linear-contraction/RECORD.json",
+        "bytes": 160577,
+        "sha256": "42baee615c504f4333c0aec3029f5bcdbcd5c2657fb73411a7bad1713c6bd9f5"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "015-s930823-860203__hcsn-inputs",
+      "captured_objects": 52,
+      "record": {
+        "path": "015-s930823-860203__hcsn-inputs/RECORD.json",
+        "bytes": 50341,
+        "sha256": "5c48417dd245cac0933fc553802f2f081bf3d3922f383ac4aa111944fab6b6d2"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "016-s930823-860203__hcsn-center-mesh0",
+      "captured_objects": 2464,
+      "record": {
+        "path": "016-s930823-860203__hcsn-center-mesh0/RECORD.json",
+        "bytes": 1339356,
+        "sha256": "a90c0e68b0a10821b1c7088ae448d9eaf54ed73a2f146758be2ea6aeea5de0cb"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "017-s930823-860203__hcsn-center-mesh1",
+      "captured_objects": 4704,
+      "record": {
+        "path": "017-s930823-860203__hcsn-center-mesh1/RECORD.json",
+        "bytes": 2506277,
+        "sha256": "d02f36f831ce2281070a76295c5cefd9343ed11a25dc21df67098c86fdd66527"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "018-s930823-860203__hcsn-contraction",
+      "captured_objects": 65,
+      "record": {
+        "path": "018-s930823-860203__hcsn-contraction/RECORD.json",
+        "bytes": 159114,
+        "sha256": "0c4958c36ef35f07c1c8c64990bf9d641ce4e538f20e92d6e48e2361941eb88c"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "019-s930823-860203__tanh-inputs",
+      "captured_objects": 52,
+      "record": {
+        "path": "019-s930823-860203__tanh-inputs/RECORD.json",
+        "bytes": 51456,
+        "sha256": "2639de650cc4dd68880b991b0814078d5a8bb6f5d884aa7009596aaa3e182504"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "020-s930823-860203__tanh-center-mesh0",
+      "captured_objects": 2474,
+      "record": {
+        "path": "020-s930823-860203__tanh-center-mesh0/RECORD.json",
+        "bytes": 1347579,
+        "sha256": "42b243902fa22377cf420a4fd9405537c935e2f2721905b77c14398c7127e01a"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "021-s930823-860203__tanh-center-mesh1",
+      "captured_objects": 4714,
+      "record": {
+        "path": "021-s930823-860203__tanh-center-mesh1/RECORD.json",
+        "bytes": 2514509,
+        "sha256": "d4f7fb8c02d3da14e2a92f8ccff927c31d882d2638e259de67bd43128a1b77fe"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "022-s930823-860203__tanh-contraction",
+      "captured_objects": 65,
+      "record": {
+        "path": "022-s930823-860203__tanh-contraction/RECORD.json",
+        "bytes": 164722,
+        "sha256": "cd333450f441d6d1f726e252d7a60ae6004635d95d1fb105236a94597baeab70"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "023-s930823-860203__ordinary_linear-inputs",
+      "captured_objects": 48,
+      "record": {
+        "path": "023-s930823-860203__ordinary_linear-inputs/RECORD.json",
+        "bytes": 50464,
+        "sha256": "c21d6bcdbb146f46123f5b4b9c6786614c7772261fd9f9204a158ab9058e9be2"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "024-s930823-860203__ordinary_linear-center-mesh0",
+      "captured_objects": 1628,
+      "record": {
+        "path": "024-s930823-860203__ordinary_linear-center-mesh0/RECORD.json",
+        "bytes": 903893,
+        "sha256": "f688c3ba8b9a19dd49cef1ecfb7b34f39f92d36fefcd9d6d37362761c059b4c1"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "025-s930823-860203__ordinary_linear-center-mesh1",
+      "captured_objects": 3036,
+      "record": {
+        "path": "025-s930823-860203__ordinary_linear-center-mesh1/RECORD.json",
+        "bytes": 1632920,
+        "sha256": "dc0cc2d9545eb6c78731a008a8fa8fa8225adef9b02661b83b2d71ea74bc8ab7"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "026-s930823-860203__ordinary_linear-contraction",
+      "captured_objects": 65,
+      "record": {
+        "path": "026-s930823-860203__ordinary_linear-contraction/RECORD.json",
+        "bytes": 163180,
+        "sha256": "1bfcbd6490f332f2af6379441af72c5f545aebac0448192d21a9a05367cda617"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "027-s930827-860201__hcsn-inputs",
+      "captured_objects": 52,
+      "record": {
+        "path": "027-s930827-860201__hcsn-inputs/RECORD.json",
+        "bytes": 52952,
+        "sha256": "6041c354abeab81eb80b05743fe0d55e2edd0147bcbebcffc3e3c74a672ffd35"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "028-s930827-860201__hcsn-center-mesh0",
+      "captured_objects": 2464,
+      "record": {
+        "path": "028-s930827-860201__hcsn-center-mesh0/RECORD.json",
+        "bytes": 1341969,
+        "sha256": "6f509032df8f77bb046c4d780e7fb0ca2f15a3ff3ea91c241618178c594656f1"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "029-s930827-860201__hcsn-center-mesh1",
+      "captured_objects": 4704,
+      "record": {
+        "path": "029-s930827-860201__hcsn-center-mesh1/RECORD.json",
+        "bytes": 2508878,
+        "sha256": "695b270d67c6755c2b5a68a8a22d033cc6392f77a48e2c503a988866f449cd58"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "030-s930827-860201__hcsn-contraction",
+      "captured_objects": 65,
+      "record": {
+        "path": "030-s930827-860201__hcsn-contraction/RECORD.json",
+        "bytes": 161729,
+        "sha256": "96d6a5f897f304cc0da5afbf5ea1417fd639e4d013fbd9ec6b6672a9ad2fe758"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "031-s930827-860201__tanh-inputs",
+      "captured_objects": 52,
+      "record": {
+        "path": "031-s930827-860201__tanh-inputs/RECORD.json",
+        "bytes": 54080,
+        "sha256": "adb926e64504554a8b52f216704c3aa2bbdb1350d06a035e3c0888f11989f2e9"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "032-s930827-860201__tanh-center-mesh0",
+      "captured_objects": 2474,
+      "record": {
+        "path": "032-s930827-860201__tanh-center-mesh0/RECORD.json",
+        "bytes": 1350196,
+        "sha256": "b3e672bf6d7edb4cf5af3bfa933d4adf40d2bdb1fd46ead6c74798a002d95ba9"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "033-s930827-860201__tanh-center-mesh1",
+      "captured_objects": 4714,
+      "record": {
+        "path": "033-s930827-860201__tanh-center-mesh1/RECORD.json",
+        "bytes": 2517123,
+        "sha256": "229572a711e9d230fbc846cc1d88b3223e9b86b4ba7612334d5d6adbe3388288"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "034-s930827-860201__tanh-contraction",
+      "captured_objects": 65,
+      "record": {
+        "path": "034-s930827-860201__tanh-contraction/RECORD.json",
+        "bytes": 167321,
+        "sha256": "d25e49aba5a297fd44a43ec6cefeff57236edb35f578792d1422d41cd522ff2f"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "035-s930827-860201__ordinary_linear-inputs",
+      "captured_objects": 48,
+      "record": {
+        "path": "035-s930827-860201__ordinary_linear-inputs/RECORD.json",
+        "bytes": 53078,
+        "sha256": "5243e798394be929c080d46180428672c7c138c0494f606c23cd7b0dd83744f5"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "036-s930827-860201__ordinary_linear-center-mesh0",
+      "captured_objects": 1628,
+      "record": {
+        "path": "036-s930827-860201__ordinary_linear-center-mesh0/RECORD.json",
+        "bytes": 906505,
+        "sha256": "e070b959ccee95502c33ae56921dba2a71182fb00779e574b94f9242d374c7bc"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "037-s930827-860201__ordinary_linear-center-mesh1",
+      "captured_objects": 3036,
+      "record": {
+        "path": "037-s930827-860201__ordinary_linear-center-mesh1/RECORD.json",
+        "bytes": 1635531,
+        "sha256": "54ccbb1666701af1f0f0a90cb82db38aff50f86d0822900a8737641a21ec1c9c"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "038-s930827-860201__ordinary_linear-contraction",
+      "captured_objects": 65,
+      "record": {
+        "path": "038-s930827-860201__ordinary_linear-contraction/RECORD.json",
+        "bytes": 165815,
+        "sha256": "3de99f9d04a634372a2570ba632142c8c331615e3498e9c1b49f7099fbc6fc73"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "039-s930827-860203__hcsn-inputs",
+      "captured_objects": 52,
+      "record": {
+        "path": "039-s930827-860203__hcsn-inputs/RECORD.json",
+        "bytes": 55549,
+        "sha256": "2e4254a5171bb016b65fa0d9eea4e4c05f0536d0bb3850aba7f7b2cbd2f85182"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "040-s930827-860203__hcsn-center-mesh0",
+      "captured_objects": 2464,
+      "record": {
+        "path": "040-s930827-860203__hcsn-center-mesh0/RECORD.json",
+        "bytes": 1344578,
+        "sha256": "966c7ec8bc6f15282c1a1b200abc597489230e9f9f0783f5c7d30fd1b92db9d6"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "041-s930827-860203__hcsn-center-mesh1",
+      "captured_objects": 4704,
+      "record": {
+        "path": "041-s930827-860203__hcsn-center-mesh1/RECORD.json",
+        "bytes": 2511496,
+        "sha256": "d42bfd8a75a7550fb0e605fc7aacd039b256438845fd68a5e7f37f1a80c94bdc"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "042-s930827-860203__hcsn-contraction",
+      "captured_objects": 65,
+      "record": {
+        "path": "042-s930827-860203__hcsn-contraction/RECORD.json",
+        "bytes": 164342,
+        "sha256": "deacc28d22c9fa1b46414c3d59929782667d755d3170b3c307eadfb221472521"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "043-s930827-860203__tanh-inputs",
+      "captured_objects": 52,
+      "record": {
+        "path": "043-s930827-860203__tanh-inputs/RECORD.json",
+        "bytes": 56671,
+        "sha256": "baa1faa116a414723e2ec11a9eb211a3555e141d633bbfbac4777b3fbe6b751b"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "044-s930827-860203__tanh-center-mesh0",
+      "captured_objects": 2474,
+      "record": {
+        "path": "044-s930827-860203__tanh-center-mesh0/RECORD.json",
+        "bytes": 1352798,
+        "sha256": "cd1e35e339ef9f70ac6c254ab4d4f19f31d573b3debf7cf558fc9037eaac2eb1"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "045-s930827-860203__tanh-center-mesh1",
+      "captured_objects": 4714,
+      "record": {
+        "path": "045-s930827-860203__tanh-center-mesh1/RECORD.json",
+        "bytes": 2519713,
+        "sha256": "cdb1e328d95f75e32d47cfecea1e9f84f6cbe59e7111f00e936b7ed294fe7f87"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "046-s930827-860203__tanh-contraction",
+      "captured_objects": 65,
+      "record": {
+        "path": "046-s930827-860203__tanh-contraction/RECORD.json",
+        "bytes": 169912,
+        "sha256": "10cb2f9d62d8e62acd15c9b766b7f5650ac156cf78ccf550d921d04c7593e274"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "047-s930827-860203__ordinary_linear-inputs",
+      "captured_objects": 48,
+      "record": {
+        "path": "047-s930827-860203__ordinary_linear-inputs/RECORD.json",
+        "bytes": 55666,
+        "sha256": "0ba33cd11c51166df100777c7e665ccfcf22968eb44b6a540263f8970155cc60"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "048-s930827-860203__ordinary_linear-center-mesh0",
+      "captured_objects": 1628,
+      "record": {
+        "path": "048-s930827-860203__ordinary_linear-center-mesh0/RECORD.json",
+        "bytes": 909081,
+        "sha256": "09dcb04f3421d6a6433772f113a6dc1003eeed096ced1976b143823c458a6e94"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "049-s930827-860203__ordinary_linear-center-mesh1",
+      "captured_objects": 3036,
+      "record": {
+        "path": "049-s930827-860203__ordinary_linear-center-mesh1/RECORD.json",
+        "bytes": 1638100,
+        "sha256": "e86cfa21a19fb1f20a1b64de9a8a126c548b12e111de486d14d2bf751bcb13a5"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "050-s930827-860203__ordinary_linear-contraction",
+      "captured_objects": 65,
+      "record": {
+        "path": "050-s930827-860203__ordinary_linear-contraction/RECORD.json",
+        "bytes": 168388,
+        "sha256": "f903420c828f87e4c93b571347eb8fb927d71b948590acf9d79225fb7c5160ab"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    },
+    {
+      "label": "051-original-postcheck",
+      "captured_objects": 0,
+      "record": {
+        "path": "051-original-postcheck/RECORD.json",
+        "bytes": 22352,
+        "sha256": "110d41f3508362c0252c41fd70eeea12d8fb0f11a91718c20662d73bf38dd5da"
+      },
+      "full_occurrence_descriptor_gate_passed": true,
+      "known_original_raw_hash_links_passed": true
+    }
+  ],
+  "status": "FULL64_SAME_CUT_CONDITIONAL_JACOBIAN_RETURNED",
+  "source_evidence": {
+    "original_98_precheck_attempted": true,
+    "original_98_precheck_passed": true,
+    "original_98_postcheck_attempted": true,
+    "original_98_postcheck_passed": true
+  },
+  "full64_old_center_bits_match": true,
+  "theta_original_gradient_component_bits_match": true,
+  "actual_same_cut_frame_head_join_passed": true,
+  "full64_recurrent_column_fd_performed": false,
+  "diagnostic_forward_trajectories": 24,
+  "interval_or_exact_derivative_certificate": false,
+  "finite_step_permission": false,
+  "profiled_head_response_computed": false,
+  "new_direction_selected": false,
+  "new_parameter_points": 0,
+  "new_fit": 0,
+  "new_teacher": 0,
+  "new_future": 0,
+  "authority": "UNANCHORED",
+  "adoption": false
+}
