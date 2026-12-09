@@ -300,3 +300,7 @@ fn controlled_envelope_cannot_authorize_a_different_source_subject_or_vector() {
 #[cfg(target_os = "linux")]
 #[path = "neuron_envelope_delivery_tests.rs"]
 mod envelope_delivery_tests;
+
+#[cfg(target_os = "linux")]
+#[path = "neuron_direct_process_tests.rs"]
+mod direct_process_tests;
