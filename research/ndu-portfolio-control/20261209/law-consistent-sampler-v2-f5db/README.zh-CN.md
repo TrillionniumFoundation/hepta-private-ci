@@ -103,3 +103,20 @@ python run.py --source /path/to/frozen_backend --output /new/output/RESULT.json
 
 v2 的确切 source hash 与首次执行身份随 `PLAN.json` 和运行产物保存；
 v1 的四源 hash 保存在 `V1_SOURCE.json`，历史结果保持原范围。
+
+## 已完成的首次云资格
+
+Kaggle kernel `150800598` 的首次科学执行完成并完整回收。原程序实际执行
+16 个固定 case 行、25 次 primal，参数更新为 0。两步真实 core 的 17 个参数块、
+8,608 个参数标量在固定 smooth probe 下均有原样 autograd 返回，unused 列表为空，
+全部导数逐 bit 相等。最后一步之后参数改变、两步之间 mode 改变、scalar 参数
+改变和非有限 scalar loss 均按预期被拒绝。所有 4 种模式组合的共同状态相同。
+
+原 `RESULT.json`、25 份 NPZ 与归档/源码清单均已取回。本地独立读取核对了
+332 个 primal 数组和 7 组应相等的结果。完整记录在相邻
+`observable-control-f5db/compute/law-profile-v2/`，汇总及 hash 见
+`observable-control-f5db/SAMPLER_CLOUD_QUALIFICATION.zh-CN.md`。
+
+导数逐 bit 相等是冻结云程序真实执行的断言；此次未将两侧完整导数数组单独
+保留，下载后核对只独立验证保存的 primal 和来源。实际 JointGenerator 后续
+资格对此增加完整梯度归档，保持 v2 源文件与这次结论不变。

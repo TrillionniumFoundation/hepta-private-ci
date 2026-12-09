@@ -1,0 +1,284 @@
+{
+  "schema": "hepta.common-primal.qualification.v1",
+  "status": "complete",
+  "environment": {
+    "python": "3.13.18",
+    "torch": "2.11.0+cpu",
+    "numpy": "2.1.3",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "threads": 1,
+    "device": "cpu",
+    "dtype": "float64"
+  },
+  "cases": [
+    {
+      "case": "scalar_mode_parity",
+      "ambient_grad": false,
+      "request": "not_requested",
+      "primal_sha256": "1140af94db8a9d53c9b456c6b035a29eb082ec5ca70150e9a16a539714206b33"
+    },
+    {
+      "case": "scalar_mode_parity",
+      "ambient_grad": false,
+      "request": "required",
+      "primal_sha256": "1140af94db8a9d53c9b456c6b035a29eb082ec5ca70150e9a16a539714206b33"
+    },
+    {
+      "case": "scalar_mode_parity",
+      "ambient_grad": true,
+      "request": "not_requested",
+      "primal_sha256": "1140af94db8a9d53c9b456c6b035a29eb082ec5ca70150e9a16a539714206b33"
+    },
+    {
+      "case": "scalar_mode_parity",
+      "ambient_grad": true,
+      "request": "required",
+      "primal_sha256": "1140af94db8a9d53c9b456c6b035a29eb082ec5ca70150e9a16a539714206b33"
+    },
+    {
+      "case": "interior_v5_derivative_parity",
+      "coordinates": 6,
+      "actual_derivatives": [
+        0.14123164667826726,
+        0.9439881600617208,
+        0.24314299769068357,
+        -0.8041176287498533,
+        -0.24542640108838681,
+        0.0
+      ],
+      "bitwise_equal": true
+    },
+    {
+      "case": "survivor_tail",
+      "legacy_inference": "normal",
+      "legacy_gradient": "Survivor outside the declared direct-CDF research domain",
+      "new_primal": "normal",
+      "new_gradient": "gradient_numeric_domain",
+      "voltage": -24.56396134799764,
+      "hit": false,
+      "optimizer_unchanged": true,
+      "redraws": 0
+    },
+    {
+      "case": "saturated_hit",
+      "legacy_inference": "normal",
+      "legacy_gradient": "First-passage probabilities outside the declared log-complement domain",
+      "new_primal": "normal",
+      "new_gradient": "gradient_numeric_domain",
+      "voltage": 0.0,
+      "hit": true,
+      "optimizer_unchanged": true,
+      "redraws": 0
+    },
+    {
+      "case": "unknown_origin_propagates",
+      "primal_retained_before_error": true
+    },
+    {
+      "case": "changed_gradient_primal_rejected",
+      "normal_primal_retained": true
+    },
+    {
+      "case": "two_step_actual_hepta_parity",
+      "width": 32,
+      "depth": 1,
+      "mode_combinations": 4,
+      "primal_transitions": 8,
+      "bitwise_state_parity": true
+    },
+    {
+      "case": "whole_path_update_refusal",
+      "actual_primal_transitions": 2,
+      "normal_terminal_state": true,
+      "optimizer_unchanged": true
+    }
+  ],
+  "primal_records": [
+    {
+      "kind": "scalar_interval",
+      "path_ordinal": 0,
+      "file": "primal-000.npz",
+      "file_sha256": "dbfccf6b89ae7c5cb81cf2f73a78b5442dc292449b7681eb25ec69de4e802cc1",
+      "primal_sha256": "1140af94db8a9d53c9b456c6b035a29eb082ec5ca70150e9a16a539714206b33",
+      "arrays": 6,
+      "readback_exact": true
+    },
+    {
+      "kind": "scalar_interval",
+      "path_ordinal": 0,
+      "file": "primal-001.npz",
+      "file_sha256": "dbfccf6b89ae7c5cb81cf2f73a78b5442dc292449b7681eb25ec69de4e802cc1",
+      "primal_sha256": "1140af94db8a9d53c9b456c6b035a29eb082ec5ca70150e9a16a539714206b33",
+      "arrays": 6,
+      "readback_exact": true
+    },
+    {
+      "kind": "scalar_interval",
+      "path_ordinal": 0,
+      "file": "primal-002.npz",
+      "file_sha256": "dbfccf6b89ae7c5cb81cf2f73a78b5442dc292449b7681eb25ec69de4e802cc1",
+      "primal_sha256": "1140af94db8a9d53c9b456c6b035a29eb082ec5ca70150e9a16a539714206b33",
+      "arrays": 6,
+      "readback_exact": true
+    },
+    {
+      "kind": "scalar_interval",
+      "path_ordinal": 0,
+      "file": "primal-003.npz",
+      "file_sha256": "dbfccf6b89ae7c5cb81cf2f73a78b5442dc292449b7681eb25ec69de4e802cc1",
+      "primal_sha256": "1140af94db8a9d53c9b456c6b035a29eb082ec5ca70150e9a16a539714206b33",
+      "arrays": 6,
+      "readback_exact": true
+    },
+    {
+      "kind": "scalar_interval",
+      "path_ordinal": 0,
+      "file": "primal-004.npz",
+      "file_sha256": "dbfccf6b89ae7c5cb81cf2f73a78b5442dc292449b7681eb25ec69de4e802cc1",
+      "primal_sha256": "1140af94db8a9d53c9b456c6b035a29eb082ec5ca70150e9a16a539714206b33",
+      "arrays": 6,
+      "readback_exact": true
+    },
+    {
+      "kind": "scalar_interval",
+      "path_ordinal": 0,
+      "file": "primal-005.npz",
+      "file_sha256": "dfac2bee680538362a63b2f9ae4828fc8778952c526f21f7810926eb911d45b8",
+      "primal_sha256": "a3d43702df3766f97a6bd4f4e1082f7e07103df73ce773fb8b02f71cb87bd616",
+      "arrays": 6,
+      "readback_exact": true
+    },
+    {
+      "kind": "scalar_interval",
+      "path_ordinal": 0,
+      "file": "primal-006.npz",
+      "file_sha256": "fc6334b990c4d047062f3317418d280b0e5095a40267f77d14468a1d780b6628",
+      "primal_sha256": "3409d62e8f54e19e65a564a837bb87cccf77deae4a01af4535fa395ddc895025",
+      "arrays": 6,
+      "readback_exact": true
+    },
+    {
+      "kind": "scalar_interval",
+      "path_ordinal": 0,
+      "file": "primal-007.npz",
+      "file_sha256": "dbfccf6b89ae7c5cb81cf2f73a78b5442dc292449b7681eb25ec69de4e802cc1",
+      "primal_sha256": "1140af94db8a9d53c9b456c6b035a29eb082ec5ca70150e9a16a539714206b33",
+      "arrays": 6,
+      "readback_exact": true
+    },
+    {
+      "kind": "scalar_interval",
+      "path_ordinal": 0,
+      "file": "primal-008.npz",
+      "file_sha256": "dbfccf6b89ae7c5cb81cf2f73a78b5442dc292449b7681eb25ec69de4e802cc1",
+      "primal_sha256": "1140af94db8a9d53c9b456c6b035a29eb082ec5ca70150e9a16a539714206b33",
+      "arrays": 6,
+      "readback_exact": true
+    },
+    {
+      "kind": "recurrent_core",
+      "path_ordinal": 0,
+      "file": "primal-009.npz",
+      "file_sha256": "3d613017dcd497b7bf1ca2b8fd71c36c08ec4d93522b0af6743873c36d326be4",
+      "primal_sha256": "7ebad013a8d9613db43b35f77c79ecaddc8d140d0836c6f81a42c29694f97ad0",
+      "arrays": 19,
+      "readback_exact": true
+    },
+    {
+      "kind": "recurrent_core",
+      "path_ordinal": 1,
+      "file": "primal-010.npz",
+      "file_sha256": "49cba953233a070fecbd624f9164a9595557a83a6cff635128d84a217c14712b",
+      "primal_sha256": "e32b5e8046b03fe0caf83e74553d6a0d338c803d4c8de03bd3e322e5a20218b9",
+      "arrays": 19,
+      "readback_exact": true
+    },
+    {
+      "kind": "recurrent_core",
+      "path_ordinal": 0,
+      "file": "primal-011.npz",
+      "file_sha256": "3d613017dcd497b7bf1ca2b8fd71c36c08ec4d93522b0af6743873c36d326be4",
+      "primal_sha256": "7ebad013a8d9613db43b35f77c79ecaddc8d140d0836c6f81a42c29694f97ad0",
+      "arrays": 19,
+      "readback_exact": true
+    },
+    {
+      "kind": "recurrent_core",
+      "path_ordinal": 1,
+      "file": "primal-012.npz",
+      "file_sha256": "49cba953233a070fecbd624f9164a9595557a83a6cff635128d84a217c14712b",
+      "primal_sha256": "e32b5e8046b03fe0caf83e74553d6a0d338c803d4c8de03bd3e322e5a20218b9",
+      "arrays": 19,
+      "readback_exact": true
+    },
+    {
+      "kind": "recurrent_core",
+      "path_ordinal": 0,
+      "file": "primal-013.npz",
+      "file_sha256": "3d613017dcd497b7bf1ca2b8fd71c36c08ec4d93522b0af6743873c36d326be4",
+      "primal_sha256": "7ebad013a8d9613db43b35f77c79ecaddc8d140d0836c6f81a42c29694f97ad0",
+      "arrays": 19,
+      "readback_exact": true
+    },
+    {
+      "kind": "recurrent_core",
+      "path_ordinal": 1,
+      "file": "primal-014.npz",
+      "file_sha256": "49cba953233a070fecbd624f9164a9595557a83a6cff635128d84a217c14712b",
+      "primal_sha256": "e32b5e8046b03fe0caf83e74553d6a0d338c803d4c8de03bd3e322e5a20218b9",
+      "arrays": 19,
+      "readback_exact": true
+    },
+    {
+      "kind": "recurrent_core",
+      "path_ordinal": 0,
+      "file": "primal-015.npz",
+      "file_sha256": "3d613017dcd497b7bf1ca2b8fd71c36c08ec4d93522b0af6743873c36d326be4",
+      "primal_sha256": "7ebad013a8d9613db43b35f77c79ecaddc8d140d0836c6f81a42c29694f97ad0",
+      "arrays": 19,
+      "readback_exact": true
+    },
+    {
+      "kind": "recurrent_core",
+      "path_ordinal": 1,
+      "file": "primal-016.npz",
+      "file_sha256": "49cba953233a070fecbd624f9164a9595557a83a6cff635128d84a217c14712b",
+      "primal_sha256": "e32b5e8046b03fe0caf83e74553d6a0d338c803d4c8de03bd3e322e5a20218b9",
+      "arrays": 19,
+      "readback_exact": true
+    },
+    {
+      "kind": "recurrent_core",
+      "path_ordinal": 0,
+      "file": "primal-017.npz",
+      "file_sha256": "b8e22d4153427534a7f7874c065cf8597c9ada00da85f162f8b58b581e567b9c",
+      "primal_sha256": "6c8aafeba4cbc0016a8c3f910ce921eba4748ff8bafaaabb65f4f1721a0b9070",
+      "arrays": 19,
+      "readback_exact": true
+    },
+    {
+      "kind": "recurrent_core",
+      "path_ordinal": 1,
+      "file": "primal-018.npz",
+      "file_sha256": "8fee982729c4c9d67767198cbea92bc6ad620cab643810f4f1b50e391b553d7a",
+      "primal_sha256": "9393e51638caadcd2e2fc090d8da1f433b2133f86feb60fc99f495187cd5d6e3",
+      "arrays": 19,
+      "readback_exact": true
+    }
+  ],
+  "actual_primal_calls": 19,
+  "optimizer_updates": 0,
+  "sampling_rng_calls": 0,
+  "explicit_fixture_innovations": true,
+  "global_rng_unchanged": true,
+  "semantic_media_generated": 0,
+  "totality_proved": false,
+  "ideal_or_machine_gradient_unbiasedness_proved": false,
+  "source_sha256": {
+    "law_consistent_sampler.py": "a6f462eee98e786f706c713c234f6ce2ba73c54da53dba25e3f5fd4e94d66cd1",
+    "backend.py": "b27cc45f62b022cbde0eb412eed4468bb9d592500545484e77c26e43f21851b8",
+    "BACKEND_SOURCES.json": "9498401088c359ac9c28b9cb5f7283b07de9423252084b21fe60214958ebfc86",
+    "run.py": "3f02c873317145efe230bfaf1cd6cb0cad45f164eaa38c60859580b73d7550e6"
+  },
+  "wall_seconds": 7.01363074599999
+}

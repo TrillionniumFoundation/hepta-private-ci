@@ -1,0 +1,130 @@
+{
+  "schema": "hepta.ndu.f5db.source-only-environment-execution.v1",
+  "request_id": "ndu-f5db-kaggle-environment-probe-v1",
+  "provider_request_id": "hc-6dc65a3108849e8878fe88e6c8538a00bc28c373",
+  "source_sha256": "ccf428125d01b0cc48157ba1578e4aa46608f91bb89f458186c5f30a7a4af25b",
+  "plan_digest": "4959ab239b26db629b781b02751501ea670ae09ec6bc89a2fa26007358514008",
+  "plan_created_at": "2026-12-09T15:11:36.474151+00:00",
+  "execution_configuration": {
+    "network": "disabled",
+    "visibility": "private_notebook"
+  },
+  "intent": {
+    "accelerator": "cpu",
+    "artifacts": [
+      "ENVIRONMENT_RESULT.json"
+    ],
+    "kaggle_internet": false,
+    "kaggle_private": true,
+    "requested_account": "qiqian",
+    "requested_provider": "kaggle",
+    "source_sha256": "ccf428125d01b0cc48157ba1578e4aa46608f91bb89f458186c5f30a7a4af25b",
+    "timeout": 120
+  },
+  "kernel_id": 150796589,
+  "notebook_version": 1,
+  "notebook_ref": "alexqipku/hepta-hc-6dc65a3108849e8-fd652c256b14f5186e45bf99",
+  "source_execution_sha256": "df5a30ce07c266cd0d5fd48a8366574131015fe7cb9198c42a4f024d1c0a240d",
+  "receipts": {
+    "observation": {
+      "event_count": 8,
+      "identity_verified": true,
+      "input_digest": "5175e6dfee4462d9da965fe88d8c027a135cb21a466d1ea595cf8f6007363d5d",
+      "kernel_id": 150796589,
+      "kernel_session_id": null,
+      "notebook_ref": "alexqipku/hepta-hc-6dc65a3108849e8-fd652c256b14f5186e45bf99",
+      "notebook_version": 1,
+      "remote_effect_unknown": false,
+      "remote_state": "COMPLETE",
+      "remote_submission_state": "ACKNOWLEDGED",
+      "request_id": "hc-6dc65a3108849e8878fe88e6c8538a00bc28c373",
+      "schema": "hepta-kaggle-job-v1",
+      "submission_state": "ACCEPTED",
+      "updated_at": "2026-12-09T15:14:11.339056+00:00"
+    },
+    "submit": {
+      "event_count": 5,
+      "identity_verified": false,
+      "input_digest": "5175e6dfee4462d9da965fe88d8c027a135cb21a466d1ea595cf8f6007363d5d",
+      "kernel_id": 150796589,
+      "kernel_session_id": null,
+      "notebook_ref": "alexqipku/hepta-hc-6dc65a3108849e8-fd652c256b14f5186e45bf99",
+      "notebook_version": 1,
+      "remote_effect_unknown": false,
+      "remote_state": "UNKNOWN",
+      "remote_submission_state": "ACKNOWLEDGED",
+      "request_id": "hc-6dc65a3108849e8878fe88e6c8538a00bc28c373",
+      "schema": "hepta-kaggle-job-v1",
+      "submission_state": "ACCEPTED",
+      "updated_at": "2026-12-09T15:12:22.312970+00:00"
+    }
+  },
+  "events": [
+    {
+      "at": "2026-12-09T15:11:36.474165+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-09T15:12:08.568760+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-09T15:12:16.460526+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit"
+    },
+    {
+      "at": "2026-12-09T15:12:22.432192+00:00",
+      "event": "effect_response_received",
+      "stage": "submit"
+    },
+    {
+      "at": "2026-12-09T15:12:35.572237+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-09T15:13:13.177342+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-09T15:14:11.488988+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-09T15:14:52.086599+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2026-12-09T15:14:52.091269+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "COMPLETE"
+  },
+  "state": "COLLECTED",
+  "completed_at": "2026-12-09T15:14:52.091235+00:00",
+  "artifacts": [
+    {
+      "name": "hepta-execution-manifest.json",
+      "bytes": 232,
+      "sha256": "2f0f43dc9468e346354bac436c5115c1336dc6671d54ee6353d33cb7e19bfb69"
+    },
+    {
+      "name": "ENVIRONMENT_RESULT.json",
+      "bytes": 672,
+      "sha256": "74000a653830a21b433f2ce4a9c62d3890f21e6347df3580a304224a3ca4a9b3"
+    }
+  ],
+  "scientific_scope": {
+    "neural_calls": 0,
+    "scientific_random_draws": 0,
+    "optimizer_updates": 0,
+    "qualification_of_new_sampler": false,
+    "old_AI395_training_success": false
+  },
+  "raw_original_receipts_retained_in_task_scratch": true
+}

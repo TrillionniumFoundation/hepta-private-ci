@@ -1,0 +1,95 @@
+{
+  "schema": "hepta.ndu.f5db.capacity-observation.v1",
+  "observations": [
+    {
+      "observed_at": "2026-12-09T15:07:41.481793+00:00",
+      "quota_is_allocation_guarantee": false,
+      "candidates": [
+        {
+          "provider": "colab",
+          "account": "qiqian",
+          "authenticated": false,
+          "ready": false,
+          "blockers": [
+            "AUTH_KEYRING_UNAVAILABLE"
+          ],
+          "resource": {
+            "accelerator": "cpu"
+          }
+        },
+        {
+          "provider": "colab",
+          "account": "sunfo",
+          "authenticated": false,
+          "ready": false,
+          "blockers": [
+            "AUTH_KEYRING_UNAVAILABLE"
+          ],
+          "resource": {
+            "accelerator": "cpu"
+          }
+        },
+        {
+          "provider": "colab",
+          "account": "tomas",
+          "authenticated": false,
+          "ready": false,
+          "blockers": [
+            "AUTH_KEYRING_PERSISTENCE_UNVERIFIED"
+          ],
+          "resource": {
+            "accelerator": "cpu"
+          }
+        }
+      ]
+    },
+    {
+      "observed_at": "2026-12-09T15:07:56.846270+00:00",
+      "quota_is_allocation_guarantee": false,
+      "candidates": [
+        {
+          "provider": "kaggle",
+          "account": "qiqian",
+          "authenticated": true,
+          "ready": true,
+          "blockers": [],
+          "resource": {
+            "accelerator": "cpu",
+            "eligible": true,
+            "remaining_seconds": 101210.984
+          },
+          "submission_ready": true,
+          "submission_route": "SaveKernel.targetless-new-title.v1"
+        },
+        {
+          "provider": "kaggle",
+          "account": "sunfo",
+          "authenticated": true,
+          "ready": true,
+          "blockers": [],
+          "resource": {
+            "accelerator": "cpu",
+            "eligible": true,
+            "remaining_seconds": 108000
+          },
+          "submission_ready": true,
+          "submission_route": "SaveKernel.targetless-new-title.v1"
+        },
+        {
+          "provider": "kaggle",
+          "account": "tomas",
+          "authenticated": true,
+          "ready": true,
+          "blockers": [],
+          "resource": {
+            "accelerator": "cpu",
+            "eligible": true,
+            "remaining_seconds": 108000
+          },
+          "submission_ready": true,
+          "submission_route": "SaveKernel.targetless-new-title.v1"
+        }
+      ]
+    }
+  ]
+}

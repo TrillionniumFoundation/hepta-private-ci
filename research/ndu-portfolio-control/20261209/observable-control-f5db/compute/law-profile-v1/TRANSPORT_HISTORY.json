@@ -1,0 +1,237 @@
+{
+  "schema": "hepta.original-scientific-identity.artifact-transport-history.v1",
+  "scientific_request_id": "ndu-f5db-common-primal-qualification-v1",
+  "kernel_id": 150798168,
+  "notebook_version": 1,
+  "scientific_execution_repeated": false,
+  "scientific_source_modified": false,
+  "collection_only_attempts": [
+    {
+      "key": "law1_collect_first_status",
+      "result": {
+        "at_unix_ms": 1796829876412,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 124,
+        "job_id": "1a25b6549fb-e37d-2382d",
+        "launch_nonce": "3519904ae82bed9c9ff324438762267f",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 0,
+            "stored": 0
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "timed_out",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": true
+      }
+    },
+    {
+      "key": "law1_collect_second_status",
+      "result": {
+        "at_unix_ms": 1796830190340,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 2,
+        "job_id": "1a25b6a1449-e37d-23899",
+        "launch_nonce": "67458769f1fb19f62d2df3d7b3c92219",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 70,
+            "stored": 70
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    {
+      "key": "law1_collect_recovery_read",
+      "result": {
+        "audit_recorded": true,
+        "job_id": "1a25b6a1449-e37d-23899",
+        "stderr": {
+          "bytes_hex": "",
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "size": 0,
+          "text": ""
+        },
+        "stdout": {
+          "bytes_hex": "7b226572726f72223a7b22636f6465223a22444f574e4c4f41445f5452414e53504f52545f4552524f52222c2264657461696c73223a7b7d7d2c226f6b223a66616c73657d0a",
+          "eof": true,
+          "next_offset": 70,
+          "offset": 0,
+          "size": 70,
+          "text": "{\"error\":{\"code\":\"DOWNLOAD_TRANSPORT_ERROR\",\"details\":{}},\"ok\":false}\n"
+        }
+      }
+    },
+    {
+      "key": "law1_collect_readback_after_v2",
+      "result": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "collect",
+            "--request-id",
+            "ndu-f5db-common-primal-qualification-v1",
+            "--max-bytes",
+            "10485760"
+          ],
+          "created_unix_ms": 1796830706777,
+          "cwd": null,
+          "env_keys": [],
+          "executable": "/home/qian-qi/.local/bin/hepta-compute",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a25b74bc59-e37d-2398a",
+          "idempotency_key": "ndu-f5db-common-primal-qualification-v1-collect-readback-after-v2",
+          "launch_error": "Remote launch outcome unavailable",
+          "launch_state": "launch_unknown",
+          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25b74bc59-e37d-2398a",
+          "request_digest": "7c512d8cee0ccab3c7ac44b48e93397dd55679db96c5eecb6d20c95a72f2dc13",
+          "request_fingerprint": 8957991217129115000,
+          "ssh_target": "rog-ts",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a25b74bc59-e37d-2398a"
+        },
+        "launch": {
+          "automatic_retry": false,
+          "job_id": "1a25b74bc59-e37d-2398a",
+          "outcome": "unknown",
+          "reconcile_via": "process_status",
+          "state": "launch_unknown",
+          "status_authoritative": false
+        },
+        "local_record_pending": false,
+        "reused": false
+      }
+    },
+    {
+      "key": "law1_collect_exact_reconcile",
+      "result": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "collect",
+            "--request-id",
+            "ndu-f5db-common-primal-qualification-v1",
+            "--max-bytes",
+            "10485760"
+          ],
+          "created_unix_ms": 1796830706777,
+          "cwd": null,
+          "env_keys": [],
+          "executable": "/home/qian-qi/.local/bin/hepta-compute",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a25b74bc59-e37d-2398a",
+          "idempotency_key": "ndu-f5db-common-primal-qualification-v1-collect-readback-after-v2",
+          "launch_error": "Remote launch outcome unavailable",
+          "launch_state": "launch_unknown",
+          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25b74bc59-e37d-2398a",
+          "request_digest": "7c512d8cee0ccab3c7ac44b48e93397dd55679db96c5eecb6d20c95a72f2dc13",
+          "request_fingerprint": 8957991217129115000,
+          "ssh_target": "rog-ts",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a25b74bc59-e37d-2398a"
+        },
+        "launch": null,
+        "retried_launch": false,
+        "reused": true,
+        "status": {
+          "automatic_retry": false,
+          "job_id": "1a25b74bc59-e37d-2398a",
+          "outcome": "unknown",
+          "state": "status_unavailable",
+          "status_authoritative": false
+        }
+      }
+    },
+    {
+      "key": "law1_native_artifacts_status",
+      "result": {
+        "at_unix_ms": 1796831111769,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a25b78d70f-e37d-239c6",
+        "launch_nonce": "58d34e46de768dfc81e707512054c0f9",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 21325,
+            "stored": 21325
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    }
+  ],
+  "final_router_state": "COLLECTED",
+  "canonical_provider_request_id": "hc-a9b49d5f2788ee2e58f33d1d68b7f27845e6f677"
+}
