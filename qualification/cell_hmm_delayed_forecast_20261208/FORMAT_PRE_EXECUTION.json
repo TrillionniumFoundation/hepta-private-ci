@@ -1,0 +1,148 @@
+{
+  "schema": "hepta.hmm.actual-format.v1",
+  "commands": [
+    {
+      "label": "git-init",
+      "command": [
+        "git",
+        "init",
+        "--quiet"
+      ],
+      "returncode": 0,
+      "wall_s": 0.0034421830205246806
+    },
+    {
+      "label": "git-add",
+      "command": [
+        "git",
+        "add",
+        "-A"
+      ],
+      "returncode": 0,
+      "wall_s": 0.010506402002647519
+    },
+    {
+      "label": "git-baseline",
+      "command": [
+        "git",
+        "-c",
+        "user.name=HEPTA audit fixture",
+        "-c",
+        "user.email=hepta-audit@localhost",
+        "commit",
+        "--quiet",
+        "-m",
+        "Freeze copied formatter context before HMM overlay"
+      ],
+      "returncode": 0,
+      "wall_s": 0.003535495954565704
+    },
+    {
+      "label": "git-head",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "wall_s": 0.0007936779875308275
+    },
+    {
+      "label": "git-status-before",
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "returncode": 0,
+      "wall_s": 0.0015239990316331387
+    },
+    {
+      "label": "fmt",
+      "command": [
+        "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+        "fmt",
+        "--base",
+        "992f77aa5de4a34d0f5f562903723a6493ff9c1d"
+      ],
+      "returncode": 0,
+      "wall_s": 0.06388961797347292
+    },
+    {
+      "label": "check",
+      "command": [
+        "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+        "fmt",
+        "--base",
+        "992f77aa5de4a34d0f5f562903723a6493ff9c1d",
+        "--check"
+      ],
+      "returncode": 0,
+      "wall_s": 0.0659155219909735
+    }
+  ],
+  "fixture_commit": "992f77aa5de4a34d0f5f562903723a6493ff9c1d",
+  "source_context_copy": "/home/qian-qi/.local/share/hepta-cell-audit-043f/optimizer-transition-v1/format-base",
+  "context": {
+    "justfile": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+    "scripts/format.py": "a7a5aa8f40e446ffae8e7928b7bd349b7883c53cd59d266ac9127e2bd047bbb9",
+    "scripts/just-shell.py": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+    "scripts/uv.lock": "6b8e7a82d1a4f4c5d59ce57cf8be472ea031c6fb0a905506258d434132b3c99c",
+    "scripts/pyproject.toml": "0b6799e50e7d0e58834615ccd885e23a78acd7b89f43f37b315cdb355cd05fc0",
+    ".github/format-frozen-artifacts.json": "bcdd0859f2b764a04b4ce25687b98224035df7d74722275c97e8c62f73a7a09a"
+  },
+  "source_files_checked": 23,
+  "before_equals_after": true,
+  "before": {
+    "DRAFT_SOURCE_MANIFEST.json": "f0720b9fa0e727785a24150180e4871ea1d85fcb779e993e51a5cc880802f15d",
+    "STATIC_DRAFT_QA.json": "532fa3337dc180eebe3fbbc286683ff371686b062a75bfd2ba3001c92ddbc01a",
+    "source/PREIMAGE.json": "0bc4842496e064e581a5673198f1b3697de6f5c812eb3d3c63f70f002d7a48c9",
+    "source/hmm_task.py": "94d60472862f1053bfc7358386f6a589ee59db33c62885d7bb7eee33e0a42443",
+    "source/records.py": "c810e72ec0c67a624a43ae717d9dce8d071bef33c526d5fe9c9d2c3093775d49",
+    "source/diag_trace.py": "a214c0e6effbbf566c006622b3c37433ad6e6e77ebd368da2828bc5b2b891eac",
+    "source/cold_readback.py": "9f126a5450250a1ba46fece52d89049e0fd8d7be11c7dfa17b79d7d61bb53c7a",
+    "source/experiment.py": "898be3d1bf8c5493ad8dbda6dca4114a26369bc3ac143989bce52b943cf9f800",
+    "source/audit.py": "5058fc716b63ee84803ad65b5cea92efd2795abe19f509ce26328380412d576b",
+    "source/THEORY_DRAFT.zh-CN.md": "bece0bccf6b61124fc93cd2cffd551cc1c642f2da6d258fd463dce17cb43a371",
+    "source/PLAN.draft.json": "f20c014ac6ec9512ca42cf5f6091b77682ca4266c129d31da6f085aa2399ae89",
+    "source/learners.py": "826c2c2b35d681a1a5738e48123b1c66df9412ee17f8160990f58862b0ea2227",
+    "source/chronology.py": "b933f16a4028a1d5f2cd913e68fba213df3345543a9fcc237bcee8c5509244e1",
+    "source/optimizer_transition.py": "e5da2968d22c1593dfa16eafd0dfde9abc93cf930cae0284de19ff2e0fc6c301",
+    "source/independent_oracle/all_256_histories.csv": "2df3cf06fa80262d78210bd85c8ad449f37c3fa8b4238077a7debed9555386ff",
+    "source/independent_oracle/EXACT_ORACLE.json": "be3ae9d95198202a916b25261efeba10c90666503ee6d640cb146c0bec4da033",
+    "source/independent_oracle/exact_hmm_oracle.py": "b420e07761eb280bf64941e693049124afd492cc9a5c71611e4d1b7e994740f7",
+    "source/independent_oracle/BAYES_STATE_CONTRACTION.zh-CN.md": "dabafc733fd7cd8f777562718632eb75b939aa1dc9433770d02b76f42f1bd228",
+    "source/independent_oracle/THEORY.zh-CN.md": "73d0977b03f6b20faa6f831fefc26d024735f562a81dd582ffe7149e013b9f24",
+    "source/vendor/hepta_pred1/models.py": "b7cad5906b9ef808c300b5477bdddacc56730e898226722f41384aa467deb57e",
+    "source/vendor/hepta_pred1/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source/vendor/original_pred1/models.py": "bbf3ead13ed5eb96cafa64be1a71bf253881ab4497d7133417f5fc4bb4b33a2b",
+    "source/vendor/original_pred1/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "after": {
+    "DRAFT_SOURCE_MANIFEST.json": "f0720b9fa0e727785a24150180e4871ea1d85fcb779e993e51a5cc880802f15d",
+    "STATIC_DRAFT_QA.json": "532fa3337dc180eebe3fbbc286683ff371686b062a75bfd2ba3001c92ddbc01a",
+    "source/PREIMAGE.json": "0bc4842496e064e581a5673198f1b3697de6f5c812eb3d3c63f70f002d7a48c9",
+    "source/hmm_task.py": "94d60472862f1053bfc7358386f6a589ee59db33c62885d7bb7eee33e0a42443",
+    "source/records.py": "c810e72ec0c67a624a43ae717d9dce8d071bef33c526d5fe9c9d2c3093775d49",
+    "source/diag_trace.py": "a214c0e6effbbf566c006622b3c37433ad6e6e77ebd368da2828bc5b2b891eac",
+    "source/cold_readback.py": "9f126a5450250a1ba46fece52d89049e0fd8d7be11c7dfa17b79d7d61bb53c7a",
+    "source/experiment.py": "898be3d1bf8c5493ad8dbda6dca4114a26369bc3ac143989bce52b943cf9f800",
+    "source/audit.py": "5058fc716b63ee84803ad65b5cea92efd2795abe19f509ce26328380412d576b",
+    "source/THEORY_DRAFT.zh-CN.md": "bece0bccf6b61124fc93cd2cffd551cc1c642f2da6d258fd463dce17cb43a371",
+    "source/PLAN.draft.json": "f20c014ac6ec9512ca42cf5f6091b77682ca4266c129d31da6f085aa2399ae89",
+    "source/learners.py": "826c2c2b35d681a1a5738e48123b1c66df9412ee17f8160990f58862b0ea2227",
+    "source/chronology.py": "b933f16a4028a1d5f2cd913e68fba213df3345543a9fcc237bcee8c5509244e1",
+    "source/optimizer_transition.py": "e5da2968d22c1593dfa16eafd0dfde9abc93cf930cae0284de19ff2e0fc6c301",
+    "source/independent_oracle/all_256_histories.csv": "2df3cf06fa80262d78210bd85c8ad449f37c3fa8b4238077a7debed9555386ff",
+    "source/independent_oracle/EXACT_ORACLE.json": "be3ae9d95198202a916b25261efeba10c90666503ee6d640cb146c0bec4da033",
+    "source/independent_oracle/exact_hmm_oracle.py": "b420e07761eb280bf64941e693049124afd492cc9a5c71611e4d1b7e994740f7",
+    "source/independent_oracle/BAYES_STATE_CONTRACTION.zh-CN.md": "dabafc733fd7cd8f777562718632eb75b939aa1dc9433770d02b76f42f1bd228",
+    "source/independent_oracle/THEORY.zh-CN.md": "73d0977b03f6b20faa6f831fefc26d024735f562a81dd582ffe7149e013b9f24",
+    "source/vendor/hepta_pred1/models.py": "b7cad5906b9ef808c300b5477bdddacc56730e898226722f41384aa467deb57e",
+    "source/vendor/hepta_pred1/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source/vendor/original_pred1/models.py": "bbf3ead13ed5eb96cafa64be1a71bf253881ab4497d7133417f5fc4bb4b33a2b",
+    "source/vendor/original_pred1/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "scientific_calls": 0,
+  "scope": "Real upstream just fmt recipe in an owned copied Git fixture. Qualification paths select no formatter groups; no language-format claim for excluded research files."
+}

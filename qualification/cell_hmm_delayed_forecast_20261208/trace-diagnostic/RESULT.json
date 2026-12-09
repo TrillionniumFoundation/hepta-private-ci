@@ -1,0 +1,273 @@
+{
+  "schema": "hepta.python-trace-protocol-diagnostic.v1",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "implementation": "CPython",
+  "source_sha256": "4ec35dd4500a29d0135b878abac24bbdfa55389901020bcf3bbe74884658c6ef",
+  "model_imports": 0,
+  "model_calls": 0,
+  "data_rng_calls": 0,
+  "optimizer_calls": 0,
+  "cases": {
+    "normal_value": {
+      "outcome": "42",
+      "call_or_resume_events": 1,
+      "exception_events": 0,
+      "return_or_yield_events": 1,
+      "legacy_returned": 1,
+      "primary_classifier": "normal_return",
+      "unique_frames": 1
+    },
+    "normal_none": {
+      "outcome": "None",
+      "call_or_resume_events": 1,
+      "exception_events": 0,
+      "return_or_yield_events": 1,
+      "legacy_returned": 1,
+      "primary_classifier": "normal_return",
+      "unique_frames": 1
+    },
+    "handled_exception": {
+      "outcome": "42",
+      "call_or_resume_events": 1,
+      "exception_events": 1,
+      "return_or_yield_events": 1,
+      "legacy_returned": 0,
+      "primary_classifier": "normal_return",
+      "unique_frames": 1
+    },
+    "unhandled_exception": {
+      "outcome": "caught by diagnostic caller: deliberate diagnostic exception",
+      "call_or_resume_events": 1,
+      "exception_events": 1,
+      "return_or_yield_events": 1,
+      "legacy_returned": 0,
+      "primary_classifier": "exception_unwind",
+      "unique_frames": 1
+    },
+    "generator_close": {
+      "outcome": "yielded once, then explicitly closed",
+      "call_or_resume_events": 2,
+      "exception_events": 1,
+      "return_or_yield_events": 2,
+      "legacy_returned": 1,
+      "primary_classifier": "EXCLUDED_GENERATOR_OR_COROUTINE",
+      "unique_frames": 1
+    },
+    "generator_exhaust": {
+      "outcome": "[7, None]",
+      "call_or_resume_events": 3,
+      "exception_events": 0,
+      "return_or_yield_events": 3,
+      "legacy_returned": 3,
+      "primary_classifier": "EXCLUDED_GENERATOR_OR_COROUTINE",
+      "unique_frames": 1
+    }
+  },
+  "raw_events": [
+    {
+      "case": "normal_value",
+      "frame": 140693654114448,
+      "function": "normal_value",
+      "event": "call",
+      "offset": 0,
+      "opcode": "RESUME",
+      "generator_or_coroutine": false
+    },
+    {
+      "case": "normal_value",
+      "frame": 140693654114448,
+      "function": "normal_value",
+      "event": "return",
+      "offset": 2,
+      "opcode": "RETURN_CONST",
+      "generator_or_coroutine": false,
+      "value_repr": "42"
+    },
+    {
+      "case": "normal_none",
+      "frame": 140693654114448,
+      "function": "normal_none",
+      "event": "call",
+      "offset": 0,
+      "opcode": "RESUME",
+      "generator_or_coroutine": false
+    },
+    {
+      "case": "normal_none",
+      "frame": 140693654114448,
+      "function": "normal_none",
+      "event": "return",
+      "offset": 2,
+      "opcode": "RETURN_CONST",
+      "generator_or_coroutine": false,
+      "value_repr": "None"
+    },
+    {
+      "case": "handled_exception",
+      "frame": 140693655125360,
+      "function": "handled_exception",
+      "event": "call",
+      "offset": 0,
+      "opcode": "RESUME",
+      "generator_or_coroutine": false
+    },
+    {
+      "case": "handled_exception",
+      "frame": 140693655125360,
+      "function": "handled_exception",
+      "event": "exception",
+      "offset": 34,
+      "opcode": "CALL",
+      "generator_or_coroutine": false,
+      "exception_type": "StopIteration",
+      "exception_message": ""
+    },
+    {
+      "case": "handled_exception",
+      "frame": 140693655125360,
+      "function": "handled_exception",
+      "event": "return",
+      "offset": 66,
+      "opcode": "RETURN_CONST",
+      "generator_or_coroutine": false,
+      "value_repr": "42"
+    },
+    {
+      "case": "unhandled_exception",
+      "frame": 140693652387808,
+      "function": "unhandled_exception",
+      "event": "call",
+      "offset": 0,
+      "opcode": "RESUME",
+      "generator_or_coroutine": false
+    },
+    {
+      "case": "unhandled_exception",
+      "frame": 140693652387808,
+      "function": "unhandled_exception",
+      "event": "exception",
+      "offset": 22,
+      "opcode": "RAISE_VARARGS",
+      "generator_or_coroutine": false,
+      "exception_type": "ValueError",
+      "exception_message": "deliberate diagnostic exception"
+    },
+    {
+      "case": "unhandled_exception",
+      "frame": 140693652387808,
+      "function": "unhandled_exception",
+      "event": "return",
+      "offset": 22,
+      "opcode": "RAISE_VARARGS",
+      "generator_or_coroutine": false,
+      "value_repr": "None"
+    },
+    {
+      "case": "generator_close",
+      "frame": 140693652387808,
+      "function": "two_yields",
+      "event": "call",
+      "offset": 4,
+      "opcode": "RESUME",
+      "generator_or_coroutine": true
+    },
+    {
+      "case": "generator_close",
+      "frame": 140693652387808,
+      "function": "two_yields",
+      "event": "return",
+      "offset": 8,
+      "opcode": "YIELD_VALUE",
+      "generator_or_coroutine": true,
+      "value_repr": "7"
+    },
+    {
+      "case": "generator_close",
+      "frame": 140693652387808,
+      "function": "two_yields",
+      "event": "call",
+      "offset": 8,
+      "opcode": "YIELD_VALUE",
+      "generator_or_coroutine": true
+    },
+    {
+      "case": "generator_close",
+      "frame": 140693652387808,
+      "function": "two_yields",
+      "event": "exception",
+      "offset": 8,
+      "opcode": "YIELD_VALUE",
+      "generator_or_coroutine": true,
+      "exception_type": "GeneratorExit",
+      "exception_message": ""
+    },
+    {
+      "case": "generator_close",
+      "frame": 140693652387808,
+      "function": "two_yields",
+      "event": "return",
+      "offset": 8,
+      "opcode": "YIELD_VALUE",
+      "generator_or_coroutine": true,
+      "value_repr": "None"
+    },
+    {
+      "case": "generator_exhaust",
+      "frame": 140693652387808,
+      "function": "two_yields",
+      "event": "call",
+      "offset": 4,
+      "opcode": "RESUME",
+      "generator_or_coroutine": true
+    },
+    {
+      "case": "generator_exhaust",
+      "frame": 140693652387808,
+      "function": "two_yields",
+      "event": "return",
+      "offset": 8,
+      "opcode": "YIELD_VALUE",
+      "generator_or_coroutine": true,
+      "value_repr": "7"
+    },
+    {
+      "case": "generator_exhaust",
+      "frame": 140693652387808,
+      "function": "two_yields",
+      "event": "call",
+      "offset": 10,
+      "opcode": "RESUME",
+      "generator_or_coroutine": true
+    },
+    {
+      "case": "generator_exhaust",
+      "frame": 140693652387808,
+      "function": "two_yields",
+      "event": "return",
+      "offset": 16,
+      "opcode": "YIELD_VALUE",
+      "generator_or_coroutine": true,
+      "value_repr": "None"
+    },
+    {
+      "case": "generator_exhaust",
+      "frame": 140693652387808,
+      "function": "two_yields",
+      "event": "call",
+      "offset": 18,
+      "opcode": "RESUME",
+      "generator_or_coroutine": true
+    },
+    {
+      "case": "generator_exhaust",
+      "frame": 140693652387808,
+      "function": "two_yields",
+      "event": "return",
+      "offset": 22,
+      "opcode": "RETURN_CONST",
+      "generator_or_coroutine": true,
+      "value_repr": "'done'"
+    }
+  ],
+  "scope": "Separate local interpreter diagnostic. It establishes the general logger defect, not the cause of the original HMM failure. Original source, FAIL and thresholds remain unchanged. Opcode profile is observed on this exact CPython version; unknown forms fail closed."
+}

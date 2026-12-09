@@ -1,0 +1,37 @@
+{
+  "started_at_utc": "2026-12-08T23:50:55.426460+00:00",
+  "source_py_sha256": "ab094e23de83112d2e457a49f3055320d2232fc2323a0ba86f1e53b02fd90fe3",
+  "archive_sha256": "dbf072843261192c69ab587afad6accd425d1e9388c7f72e58a8a7b87844bca9",
+  "attempted_campaigns": 1,
+  "completed_campaigns": 1,
+  "returncode": 1,
+  "automatic_retry": false,
+  "command": [
+    "/usr/bin/python3",
+    "experiment.py"
+  ],
+  "cwd": "/content/hepta_jobs/95335856-e6ec-44f1-9e79-4447bd171531/work/hmm-delayed-forecast-v1/source",
+  "thread_limit": 1,
+  "child_timeout_s": 170,
+  "child_wall_s": 18.694074353000133,
+  "child_user_cpu_s": 9.594625,
+  "child_system_cpu_s": 0.908604,
+  "child_maxrss_native_units": 55784,
+  "bootstrap_wall_s_before_pack": 18.703733577999856,
+  "result": {
+    "attempted_repetitions": 2,
+    "completed_repetitions": 2,
+    "passed_repetitions": 2,
+    "all_checks_passed": false,
+    "observed_physical_steps": 192,
+    "source_calls_total": null,
+    "wall_s": 18.151835537000125,
+    "plan_sha256": "f6bb29bfd4464c6f7de21d671b349d99d37d1e0f71cf71f2e6aa54d7880406cb",
+    "acceptance_error": "Traceback (most recent call last):\n  File \"/content/hepta_jobs/95335856-e6ec-44f1-9e79-4447bd171531/work/hmm-delayed-forecast-v1/source/experiment.py\", line 318, in main\n    assert not audit[\"source_exceptions\"] and not recovered[\"audit\"][\"source_exceptions\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "report_sha256": "3cc0b46eef885c7be319fdac846c725c5c393afe04f2351a49dbb3737c3c43e4",
+  "bootstrap_sha256": "5449ec1693d12f680877aa6109b16f36a879acd5dbf742575cd54d05ade4041a",
+  "evidence_bytes": 1522816,
+  "evidence_sha256": "c930f2825896287ff34b561920dc518f16de48dc9361988dbc8e04a01318f155",
+  "bootstrap_wall_s_including_pack": 19.88238679699998
+}

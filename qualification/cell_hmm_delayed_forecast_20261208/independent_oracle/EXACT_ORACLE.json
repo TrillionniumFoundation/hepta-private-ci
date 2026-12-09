@@ -1,0 +1,118 @@
+{
+  "schema": "hepta.fixed-hmm.exact-enumeration.v1",
+  "passed": true,
+  "fixed_configuration": {
+    "q": {
+      "numerator": 1,
+      "denominator": 8,
+      "decimal": 0.125
+    },
+    "observation_flip": {
+      "numerator": 1,
+      "denominator": 4,
+      "decimal": 0.25
+    },
+    "history_length": 8,
+    "initial_state_probability_one": {
+      "numerator": 1,
+      "denominator": 2,
+      "decimal": 0.5
+    },
+    "target": "unobserved future Z9 after observations Y1..Y8",
+    "independent_episodes": true
+  },
+  "history_count": 256,
+  "exact_joint_mass": {
+    "numerator": 1,
+    "denominator": 1,
+    "decimal": 1.0
+  },
+  "bayes": {
+    "classification_error": {
+      "numerator": 4930985,
+      "denominator": 16777216,
+      "decimal": 0.29390960931777954
+    },
+    "binary_brier": {
+      "numerator": 480792030642543078839007102291801447547443404632784363015313134193763669950885817388464852457957517047790637275300772460929027960434938790882640576988714285728262626833481824200357076458655764932221804111477046647061383134337230638440784739883417377889375213436566675844534208678138963484830128211161,
+      "denominator": 2449105241432292325327987177919714470883518447869317583166510230917339106260789854382872091888175667266704596169590235043070108152952265785786980676345591436320223652914620858216034688940818187074974616286467134219627884399133156823468719974862485439218046703543767242611318942115762478737586813684272,
+      "decimal": 0.1963133402798832
+    },
+    "expected_nll_nats": 0.5787123362730974
+  },
+  "memoryless_last_observation": {
+    "classification_error": {
+      "numerator": 5,
+      "denominator": 16,
+      "decimal": 0.3125
+    },
+    "binary_brier": {
+      "numerator": 55,
+      "denominator": 256,
+      "decimal": 0.21484375
+    },
+    "expected_nll_nats": 0.6210863745552452
+  },
+  "oracle_advantage": {
+    "classification_error_reduction": {
+      "numerator": 311895,
+      "denominator": 16777216,
+      "decimal": 0.01859039068222046
+    },
+    "binary_brier_reduction": {
+      "numerator": 726126777142815606890842287430195332903000190426229383889868771678134458557292046225685176538283583464646852928154073585689049408814392984520496843118541990698566777558300012911906019895570279154676377701098027526988722472624536365621169075455115651082032128446633082963861524672710104903172620661109,
+      "denominator": 39185683862916677205247794846715431534136295165909081330664163694677425700172637670125953470210810676267273538713443760689121730447236252572591690821529462981123578446633933731456555023053090993199593860583474147514046150386130509175499519597799767027488747256700275881781103073852199659801389018948352,
+      "decimal": 0.01853040972011681
+    },
+    "expected_nll_reduction_nats": 0.04237403828214772,
+    "per_episode_paired_nll_difference_variance": 0.08275207888774389,
+    "ideal_oracle_paired_nll_mean_sd_for_64_iid_episodes": 0.035958326332311386,
+    "scope": "Exact fixed population and hypothetical iid evaluation sampling; not a measured learned-model gain, power guarantee, or confidence interval."
+  },
+  "classifier_disagreement_probability": {
+    "numerator": 1335063,
+    "denominator": 8388608,
+    "decimal": 0.15915191173553467
+  },
+  "opposite_last_observation_witness": {
+    "history": "11111110",
+    "joint_z9_0_numerator": 338141,
+    "joint_z9_0_denominator": 67108864,
+    "joint_z9_1_numerator": 474647,
+    "joint_z9_1_denominator": 67108864,
+    "history_mass": 0.012111485004425049,
+    "posterior_z9_1": 0.583973926780415,
+    "posterior_numerator": 474647,
+    "posterior_denominator": 812788,
+    "memoryless_p_z9_1": 0.3125,
+    "bayes_class": 1,
+    "memoryless_class": 0
+  },
+  "history_collision_probability": {
+    "numerator": 6462113125,
+    "denominator": 1099511627776,
+    "decimal": 0.0058772576494448
+  },
+  "csv_sha256": "2df3cf06fa80262d78210bd85c8ad449f37c3fa8b4238077a7debed9555386ff",
+  "script_sha256": "b420e07761eb280bf64941e693049124afd492cc9a5c71611e4d1b7e994740f7",
+  "method": "Fraction arithmetic for joint, posterior, classification and Brier; math.log/fsum only for entropy and sampling variance.",
+  "model_imports": 0,
+  "model_calls": 0,
+  "optimizer_steps": 0,
+  "rng_draws": 0,
+  "hyperparameter_configurations": 1,
+  "new_independent_tasks": 0,
+  "observed_cost": {
+    "wall_s": 0.024642687996674795,
+    "cpu_s": 0.024641596
+  },
+  "environment": {
+    "python": "3.12.16"
+  },
+  "limits": [
+    "Known stationary generative model; no unknown drift or action intervention.",
+    "Bayes filter knows q and noise; reference ceiling, not a trained equal-information competitor.",
+    "History reuse is expected in a finite discrete task and does not by itself imply data leakage.",
+    "One fixed synthetic family; does not establish production forecasting, agent usefulness or RSI."
+  ]
+}
