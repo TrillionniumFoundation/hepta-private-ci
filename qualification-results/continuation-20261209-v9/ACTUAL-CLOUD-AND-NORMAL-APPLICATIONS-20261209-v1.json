@@ -152,7 +152,7 @@
   },
   "single_observed_task_DEV": {
     "left_successful_cases": 24,
-    "right_successful_cases": 0,
+    "right_successful_cases": 11,
     "cases": 24,
     "baseline_expected_success": 0.25,
     "updated_expected_success": 0.75,
@@ -166,7 +166,10 @@
     "new_model_calls": 0,
     "new_training_calls": 0,
     "actual_program_evaluations": 2,
-    "actual_case_outputs": 48
+    "actual_case_outputs": 48,
+    "right_failing_cases": 13,
+    "left_goal_error": false,
+    "right_goal_error": true
   },
   "open_conditions": [
     "common-source seven-role normal-entry learning and next-use",
@@ -175,5 +178,13 @@
     "descendant improvement operator advantage on unused task families",
     "original Kaggle transport reconciliation",
     "cached-model explicit withdrawal probe actual run"
-  ]
+  ],
+  "correction": {
+    "previous_commit": "901b37d089787540c3f86a737778318d659104ca",
+    "field": "single_observed_task_DEV.right_successful_cases",
+    "previous_incorrect_value": 0,
+    "corrected_value": 11,
+    "method": "Full 24 observed outputs compared with the independently verified all-correct left output on the same original cases",
+    "original_task_error_labels_unchanged": true
+  }
 }
