@@ -1,0 +1,127 @@
+{
+  "schema": "hepta.hmm.endpoint-population-secondary.v1",
+  "conditional_population": 256,
+  "total_probability": "1",
+  "fixed_true_q": "1/8",
+  "fixed_true_eta": "1/4",
+  "references": {
+    "bayes": {
+      "population_nll": 0.5787123362730974,
+      "classification_error": 0.29390960931777954,
+      "expected_bernoulli_kl": 5.977794404543092e-19,
+      "spread_given_last_bit": [
+        0.4096116809242205,
+        0.4096116809242205
+      ]
+    },
+    "last": {
+      "population_nll": 0.6210863745552452,
+      "classification_error": 0.3125,
+      "expected_bernoulli_kl": 0.04237403828214772,
+      "spread_given_last_bit": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "repeats": [
+    {
+      "repeat": 0,
+      "endpoints": {
+        "bptt_replay": {
+          "population_nll": 0.795286558767902,
+          "classification_error": 0.6820218563079834,
+          "expected_bernoulli_kl": 0.21657422249480457,
+          "spread_given_last_bit": [
+            0.14827465041009674,
+            0.1304810702442205
+          ],
+          "minus_bayes_nll": 0.21657422249480462,
+          "minus_best_last_nll": 0.17420018421265682,
+          "endpoint_state_sha256": "22972992a391837f0fb11e6443cab64f61ba799e9e7cda0fba543c6bfcfe960d"
+        },
+        "trace_replay": {
+          "population_nll": 0.795286558767902,
+          "classification_error": 0.6820218563079834,
+          "expected_bernoulli_kl": 0.21657422249480457,
+          "spread_given_last_bit": [
+            0.14827465041009674,
+            0.1304810702442205
+          ],
+          "minus_bayes_nll": 0.21657422249480462,
+          "minus_best_last_nll": 0.17420018421265682,
+          "endpoint_state_sha256": "520b194f2ae73b898d8371371c774cd45701335fce6e5ff03f1f468d53f7b0b6"
+        },
+        "stale_trace": {
+          "population_nll": 0.7952226501554076,
+          "classification_error": 0.6820218563079834,
+          "expected_bernoulli_kl": 0.21651031388231023,
+          "spread_given_last_bit": [
+            0.14777696838510795,
+            0.12992217371678733
+          ],
+          "minus_bayes_nll": 0.21651031388231023,
+          "minus_best_last_nll": 0.17413627560016243,
+          "endpoint_state_sha256": "c8bcd9749d625d863435317b276efeca3f16c3c3747d0b17aa6cca1edd1032df"
+        }
+      },
+      "paired_population_nll": {
+        "trace_replay_minus_bptt_replay": 0.0,
+        "stale_trace_minus_bptt_replay": -6.390861249438995e-05,
+        "stale_trace_minus_trace_replay": -6.390861249438995e-05
+      }
+    },
+    {
+      "repeat": 1,
+      "endpoints": {
+        "bptt_replay": {
+          "population_nll": 0.6917937009788214,
+          "classification_error": 0.41819173097610474,
+          "expected_bernoulli_kl": 0.11308136470572404,
+          "spread_given_last_bit": [
+            0.003838121419661833,
+            0.003837206426327233
+          ],
+          "minus_bayes_nll": 0.11308136470572405,
+          "minus_best_last_nll": 0.07070732642357624,
+          "endpoint_state_sha256": "8aa48f607762d77354a738a3f6d747167d95449e65f19c6ffb09d3ee4176e8db"
+        },
+        "trace_replay": {
+          "population_nll": 0.6917937009788214,
+          "classification_error": 0.41819173097610474,
+          "expected_bernoulli_kl": 0.11308136470572404,
+          "spread_given_last_bit": [
+            0.003838121419661833,
+            0.003837206426327233
+          ],
+          "minus_bayes_nll": 0.11308136470572405,
+          "minus_best_last_nll": 0.07070732642357624,
+          "endpoint_state_sha256": "bfebd740745cf25cf4cc814e99e3181d07dac82715e0e74bd96a065e17407439"
+        },
+        "stale_trace": {
+          "population_nll": 0.6917609021833819,
+          "classification_error": 0.41819173097610474,
+          "expected_bernoulli_kl": 0.11304856591028448,
+          "spread_given_last_bit": [
+            0.003938170107664507,
+            0.003937010099173244
+          ],
+          "minus_bayes_nll": 0.11304856591028456,
+          "minus_best_last_nll": 0.07067452762813675,
+          "endpoint_state_sha256": "9696d1c5b994615843c0015f796e313636a4dd8ba1e98fc5f74206bdc6015d26"
+        }
+      },
+      "paired_population_nll": {
+        "trace_replay_minus_bptt_replay": 0.0,
+        "stale_trace_minus_bptt_replay": -3.27987954394926e-05,
+        "stale_trace_minus_trace_replay": -3.27987954394926e-05
+      }
+    }
+  ],
+  "independent_scalar_model_evaluations": 1536,
+  "scalar_recurrence_rows": 12288,
+  "additional_optimizer_steps": 0,
+  "random_draws": 0,
+  "model_source_imports": 0,
+  "new_task_families": 0
+}

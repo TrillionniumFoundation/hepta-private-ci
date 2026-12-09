@@ -1,0 +1,1240 @@
+{
+  "rows": [
+    {
+      "repeat": 0,
+      "original_delivery_pass": false,
+      "frozen_aggregate_pass": false,
+      "all_member_sha_confirmed": 24,
+      "scores": {
+        "training:bptt_replay": {
+          "rows": 32,
+          "accuracy": 0.1875,
+          "nll": 0.8731590882382195
+        },
+        "training:trace_replay": {
+          "rows": 32,
+          "accuracy": 0.1875,
+          "nll": 0.8731590882382195
+        },
+        "training:stale_trace": {
+          "rows": 32,
+          "accuracy": 0.1875,
+          "nll": 0.8729692729008375
+        },
+        "training:bayes": {
+          "rows": 32,
+          "accuracy": 0.8125,
+          "nll": 0.4747069363696487
+        },
+        "training:memoryless": {
+          "rows": 32,
+          "accuracy": 0.84375,
+          "nll": 0.4978899119983279
+        },
+        "evaluation:bptt_replay": {
+          "rows": 512,
+          "accuracy": 0.291015625,
+          "nll": 0.7981636736625235
+        },
+        "evaluation:trace_replay": {
+          "rows": 512,
+          "accuracy": 0.291015625,
+          "nll": 0.7981636736625235
+        },
+        "evaluation:stale_trace": {
+          "rows": 512,
+          "accuracy": 0.291015625,
+          "nll": 0.7981494551552254
+        },
+        "evaluation:bayes": {
+          "rows": 512,
+          "accuracy": 0.703125,
+          "nll": 0.5916728233338714
+        },
+        "evaluation:memoryless": {
+          "rows": 512,
+          "accuracy": 0.69140625,
+          "nll": 0.6180064629913222
+        }
+      },
+      "cold_checkpoints": 3,
+      "transitions": 96,
+      "refusals": 8,
+      "gradient_coordinates": 1024,
+      "maximum_absolute_gradient_error": 1.1102230246251565e-16,
+      "endpoints_scalar_replay_rows": 1536,
+      "maximum_absolute_endpoint_logit_error": 2.220446049250313e-16,
+      "inclusive_timings": {
+        "None:analytic_oracles": {
+          "completed": 33,
+          "count": 33,
+          "cpu": 0.06951257700000002,
+          "record_delta": {
+            "canonical_bytes": 0,
+            "canonical_calls": 0,
+            "sha_bytes": 0,
+            "sha_calls": 0,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.06953047699062154
+        },
+        "None:control_equivalence": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.06614265900000008,
+          "record_delta": {
+            "canonical_bytes": 0,
+            "canonical_calls": 0,
+            "sha_bytes": 0,
+            "sha_calls": 0,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.06614014389924705
+        },
+        "None:control_evaluation_release": {
+          "completed": 1,
+          "count": 1,
+          "cpu": 0.0002779090000000206,
+          "record_delta": {
+            "canonical_bytes": 107,
+            "canonical_calls": 1,
+            "sha_bytes": 0,
+            "sha_calls": 0,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.0013347810017876327
+        },
+        "None:control_observe": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.006948157000000066,
+          "record_delta": {
+            "canonical_bytes": 11677,
+            "canonical_calls": 64,
+            "sha_bytes": 5376,
+            "sha_calls": 32,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.1011848691268824
+        },
+        "None:control_release": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.004547615000000546,
+          "record_delta": {
+            "canonical_bytes": 21261,
+            "canonical_calls": 64,
+            "sha_bytes": 0,
+            "sha_calls": 0,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.03522715799044818
+        },
+        "None:control_tick": {
+          "completed": 36,
+          "count": 36,
+          "cpu": 0.006139332000000636,
+          "record_delta": {
+            "canonical_bytes": 1307,
+            "canonical_calls": 36,
+            "sha_bytes": 0,
+            "sha_calls": 0,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.19744123797863722
+        },
+        "bayes:control_evaluation_commit": {
+          "completed": 1,
+          "count": 1,
+          "cpu": 0.0005538269999998402,
+          "record_delta": {
+            "canonical_bytes": 82209,
+            "canonical_calls": 2,
+            "sha_bytes": 65578,
+            "sha_calls": 1,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.005827579996548593
+        },
+        "bayes:control_oracle_commit": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.011772775999999846,
+          "record_delta": {
+            "canonical_bytes": 32682,
+            "canonical_calls": 128,
+            "sha_bytes": 47896,
+            "sha_calls": 128,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.219777851132676
+        },
+        "bptt_replay:control_commit": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.013495819999999381,
+          "record_delta": {
+            "canonical_bytes": 116955,
+            "canonical_calls": 96,
+            "sha_bytes": 217788,
+            "sha_calls": 96,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.2941372080822475
+        },
+        "bptt_replay:control_evaluation_commit": {
+          "completed": 1,
+          "count": 1,
+          "cpu": 0.0003268220000001154,
+          "record_delta": {
+            "canonical_bytes": 84891,
+            "canonical_calls": 2,
+            "sha_bytes": 65578,
+            "sha_calls": 1,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.0028951800195500255
+        },
+        "bptt_replay:control_verify_replay": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.0009195320000004309,
+          "record_delta": {
+            "canonical_bytes": 10406,
+            "canonical_calls": 64,
+            "sha_bytes": 5376,
+            "sha_calls": 32,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.0009189312695525587
+        },
+        "bptt_replay:learner_construct": {
+          "completed": 1,
+          "count": 1,
+          "cpu": 0.00034639800000001164,
+          "record_delta": {
+            "canonical_bytes": 0,
+            "canonical_calls": 0,
+            "sha_bytes": 0,
+            "sha_calls": 0,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.0003462730091996491
+        },
+        "bptt_replay:learner_evaluation_complete": {
+          "completed": 1,
+          "count": 1,
+          "cpu": 0.0006440549999999767,
+          "record_delta": {
+            "canonical_bytes": 65578,
+            "canonical_calls": 1,
+            "sha_bytes": 65578,
+            "sha_calls": 1,
+            "state_array_bytes": 768,
+            "state_clones": 0,
+            "state_records": 1
+          },
+          "wall": 0.0006438169511966407
+        },
+        "bptt_replay:learner_predict_complete": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.017844061999999952,
+          "record_delta": {
+            "canonical_bytes": 92722,
+            "canonical_calls": 64,
+            "sha_bytes": 92722,
+            "sha_calls": 64,
+            "state_array_bytes": 24576,
+            "state_clones": 0,
+            "state_records": 32
+          },
+          "wall": 0.017842070839833468
+        },
+        "bptt_replay:learner_score_complete": {
+          "completed": 2,
+          "count": 2,
+          "cpu": 0.0006934069999999792,
+          "record_delta": {
+            "canonical_bytes": 2255,
+            "canonical_calls": 2,
+            "sha_bytes": 2255,
+            "sha_calls": 2,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.0006936080753803253
+        },
+        "bptt_replay:learner_update_complete": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.16963938500000034,
+          "record_delta": {
+            "canonical_bytes": 210250,
+            "canonical_calls": 192,
+            "sha_bytes": 347610,
+            "sha_calls": 192,
+            "state_array_bytes": 98304,
+            "state_clones": 0,
+            "state_records": 128
+          },
+          "wall": 0.541775290213991
+        },
+        "evaluation:control_generate": {
+          "completed": 1,
+          "count": 1,
+          "cpu": 0.00020881999999999845,
+          "record_delta": {
+            "canonical_bytes": 0,
+            "canonical_calls": 0,
+            "sha_bytes": 0,
+            "sha_calls": 0,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.00021460902644321322
+        },
+        "memoryless:control_evaluation_commit": {
+          "completed": 1,
+          "count": 1,
+          "cpu": 0.0005277070000000439,
+          "record_delta": {
+            "canonical_bytes": 82219,
+            "canonical_calls": 2,
+            "sha_bytes": 65578,
+            "sha_calls": 1,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.011437034991104156
+        },
+        "memoryless:control_oracle_commit": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.009343200999999815,
+          "record_delta": {
+            "canonical_bytes": 33322,
+            "canonical_calls": 128,
+            "sha_bytes": 48696,
+            "sha_calls": 128,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.07142535701859742
+        },
+        "stale_trace:control_commit": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.011883859000000274,
+          "record_delta": {
+            "canonical_bytes": 116956,
+            "canonical_calls": 96,
+            "sha_bytes": 217788,
+            "sha_calls": 96,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.15625281492248178
+        },
+        "stale_trace:control_evaluation_commit": {
+          "completed": 1,
+          "count": 1,
+          "cpu": 0.00034384300000001033,
+          "record_delta": {
+            "canonical_bytes": 84891,
+            "canonical_calls": 2,
+            "sha_bytes": 65578,
+            "sha_calls": 1,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.006123309955000877
+        },
+        "stale_trace:control_verify_replay": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.0014981730000001303,
+          "record_delta": {
+            "canonical_bytes": 10406,
+            "canonical_calls": 64,
+            "sha_bytes": 5376,
+            "sha_calls": 32,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.0015013701631687582
+        },
+        "stale_trace:learner_construct": {
+          "completed": 1,
+          "count": 1,
+          "cpu": 0.00011541600000000707,
+          "record_delta": {
+            "canonical_bytes": 0,
+            "canonical_calls": 0,
+            "sha_bytes": 0,
+            "sha_calls": 0,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.00011537398677319288
+        },
+        "stale_trace:learner_evaluation_complete": {
+          "completed": 1,
+          "count": 1,
+          "cpu": 0.0005405009999999155,
+          "record_delta": {
+            "canonical_bytes": 65578,
+            "canonical_calls": 1,
+            "sha_bytes": 65578,
+            "sha_calls": 1,
+            "state_array_bytes": 768,
+            "state_clones": 0,
+            "state_records": 1
+          },
+          "wall": 0.0005403439863584936
+        },
+        "stale_trace:learner_predict_complete": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.09391845900000013,
+          "record_delta": {
+            "canonical_bytes": 92722,
+            "canonical_calls": 64,
+            "sha_bytes": 118974,
+            "sha_calls": 96,
+            "state_array_bytes": 24576,
+            "state_clones": 32,
+            "state_records": 32
+          },
+          "wall": 0.24436320696258917
+        },
+        "stale_trace:learner_score_complete": {
+          "completed": 2,
+          "count": 2,
+          "cpu": 0.0002888810000001296,
+          "record_delta": {
+            "canonical_bytes": 2255,
+            "canonical_calls": 2,
+            "sha_bytes": 2255,
+            "sha_calls": 2,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.00028878601733595133
+        },
+        "stale_trace:learner_update_complete": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.20757483400000004,
+          "record_delta": {
+            "canonical_bytes": 241696,
+            "canonical_calls": 224,
+            "sha_bytes": 404267,
+            "sha_calls": 256,
+            "state_array_bytes": 49152,
+            "state_clones": 0,
+            "state_records": 64
+          },
+          "wall": 0.572010951815173
+        },
+        "trace_replay:control_commit": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.012392486999999924,
+          "record_delta": {
+            "canonical_bytes": 117020,
+            "canonical_calls": 96,
+            "sha_bytes": 217852,
+            "sha_calls": 96,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.2628095161053352
+        },
+        "trace_replay:control_evaluation_commit": {
+          "completed": 1,
+          "count": 1,
+          "cpu": 0.00026960300000000714,
+          "record_delta": {
+            "canonical_bytes": 84892,
+            "canonical_calls": 2,
+            "sha_bytes": 65578,
+            "sha_calls": 1,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.0020873589674010873
+        },
+        "trace_replay:control_verify_replay": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.0017129029999999046,
+          "record_delta": {
+            "canonical_bytes": 10406,
+            "canonical_calls": 64,
+            "sha_bytes": 5376,
+            "sha_calls": 32,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.0017153947846964002
+        },
+        "trace_replay:learner_construct": {
+          "completed": 1,
+          "count": 1,
+          "cpu": 0.0001681649999999979,
+          "record_delta": {
+            "canonical_bytes": 0,
+            "canonical_calls": 0,
+            "sha_bytes": 0,
+            "sha_calls": 0,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.00016807200154289603
+        },
+        "trace_replay:learner_evaluation_complete": {
+          "completed": 1,
+          "count": 1,
+          "cpu": 0.0006770959999999882,
+          "record_delta": {
+            "canonical_bytes": 65578,
+            "canonical_calls": 1,
+            "sha_bytes": 65578,
+            "sha_calls": 1,
+            "state_array_bytes": 768,
+            "state_clones": 0,
+            "state_records": 1
+          },
+          "wall": 0.0006770180189050734
+        },
+        "trace_replay:learner_predict_complete": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.017989469999999924,
+          "record_delta": {
+            "canonical_bytes": 92722,
+            "canonical_calls": 64,
+            "sha_bytes": 92722,
+            "sha_calls": 64,
+            "state_array_bytes": 24576,
+            "state_clones": 0,
+            "state_records": 32
+          },
+          "wall": 0.018017553084064275
+        },
+        "trace_replay:learner_score_complete": {
+          "completed": 2,
+          "count": 2,
+          "cpu": 0.00048262300000012637,
+          "record_delta": {
+            "canonical_bytes": 2255,
+            "canonical_calls": 2,
+            "sha_bytes": 2255,
+            "sha_calls": 2,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.0004826170625165105
+        },
+        "trace_replay:learner_update_complete": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.34215222300000037,
+          "record_delta": {
+            "canonical_bytes": 243136,
+            "canonical_calls": 256,
+            "sha_bytes": 465918,
+            "sha_calls": 320,
+            "state_array_bytes": 49152,
+            "state_clones": 32,
+            "state_records": 64
+          },
+          "wall": 0.9591491369646974
+        },
+        "training:control_generate": {
+          "completed": 1,
+          "count": 1,
+          "cpu": 0.004022675000000003,
+          "record_delta": {
+            "canonical_bytes": 0,
+            "canonical_calls": 0,
+            "sha_bytes": 0,
+            "sha_calls": 0,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.00666060799267143
+        }
+      },
+      "failed_original_gates": [
+        "aux:trace.identity",
+        "aux:trace.lifecycle.__init__",
+        "aux:trace.lifecycle.teach",
+        "aux:transition.identity",
+        "no_unexpected_exception",
+        "primary:candidate._apply_gradients",
+        "primary:original.fit_step"
+      ]
+    },
+    {
+      "repeat": 1,
+      "original_delivery_pass": false,
+      "frozen_aggregate_pass": false,
+      "all_member_sha_confirmed": 24,
+      "scores": {
+        "training:bptt_replay": {
+          "rows": 32,
+          "accuracy": 0.46875,
+          "nll": 0.6937138152960061
+        },
+        "training:trace_replay": {
+          "rows": 32,
+          "accuracy": 0.46875,
+          "nll": 0.6937138152960061
+        },
+        "training:stale_trace": {
+          "rows": 32,
+          "accuracy": 0.46875,
+          "nll": 0.6936925374143136
+        },
+        "training:bayes": {
+          "rows": 32,
+          "accuracy": 0.6875,
+          "nll": 0.5845798721012104
+        },
+        "training:memoryless": {
+          "rows": 32,
+          "accuracy": 0.65625,
+          "nll": 0.6457256670666286
+        },
+        "evaluation:bptt_replay": {
+          "rows": 512,
+          "accuracy": 0.591796875,
+          "nll": 0.6917562147518119
+        },
+        "evaluation:trace_replay": {
+          "rows": 512,
+          "accuracy": 0.591796875,
+          "nll": 0.6917562147518119
+        },
+        "evaluation:stale_trace": {
+          "rows": 512,
+          "accuracy": 0.591796875,
+          "nll": 0.6917232424552865
+        },
+        "evaluation:bayes": {
+          "rows": 512,
+          "accuracy": 0.693359375,
+          "nll": 0.5834986043226751
+        },
+        "evaluation:memoryless": {
+          "rows": 512,
+          "accuracy": 0.69140625,
+          "nll": 0.6180064629913222
+        }
+      },
+      "cold_checkpoints": 3,
+      "transitions": 96,
+      "refusals": 8,
+      "gradient_coordinates": 1024,
+      "maximum_absolute_gradient_error": 7.632783294297951e-17,
+      "endpoints_scalar_replay_rows": 1536,
+      "maximum_absolute_endpoint_logit_error": 1.214306433183765e-17,
+      "inclusive_timings": {
+        "None:analytic_oracles": {
+          "completed": 33,
+          "count": 33,
+          "cpu": 0.07302725400000143,
+          "record_delta": {
+            "canonical_bytes": 0,
+            "canonical_calls": 0,
+            "sha_bytes": 0,
+            "sha_calls": 0,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.07305942988023162
+        },
+        "None:control_equivalence": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.07065366100000037,
+          "record_delta": {
+            "canonical_bytes": 0,
+            "canonical_calls": 0,
+            "sha_bytes": 0,
+            "sha_calls": 0,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.07082797290058807
+        },
+        "None:control_evaluation_release": {
+          "completed": 1,
+          "count": 1,
+          "cpu": 0.00015874800000004186,
+          "record_delta": {
+            "canonical_bytes": 107,
+            "canonical_calls": 1,
+            "sha_bytes": 0,
+            "sha_calls": 0,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.0013859359896741807
+        },
+        "None:control_observe": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.00811011399999928,
+          "record_delta": {
+            "canonical_bytes": 11677,
+            "canonical_calls": 64,
+            "sha_bytes": 5376,
+            "sha_calls": 32,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.08653240202693269
+        },
+        "None:control_release": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.005476307999999541,
+          "record_delta": {
+            "canonical_bytes": 21261,
+            "canonical_calls": 64,
+            "sha_bytes": 0,
+            "sha_calls": 0,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.060372773092240095
+        },
+        "None:control_tick": {
+          "completed": 36,
+          "count": 36,
+          "cpu": 0.007539612999999834,
+          "record_delta": {
+            "canonical_bytes": 1307,
+            "canonical_calls": 36,
+            "sha_bytes": 0,
+            "sha_calls": 0,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.2560241559986025
+        },
+        "bayes:control_evaluation_commit": {
+          "completed": 1,
+          "count": 1,
+          "cpu": 0.0005658500000000899,
+          "record_delta": {
+            "canonical_bytes": 82209,
+            "canonical_calls": 2,
+            "sha_bytes": 65578,
+            "sha_calls": 1,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.003441435983404517
+        },
+        "bayes:control_oracle_commit": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.014588772000000638,
+          "record_delta": {
+            "canonical_bytes": 32682,
+            "canonical_calls": 128,
+            "sha_bytes": 47896,
+            "sha_calls": 128,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.32110250898404047
+        },
+        "bptt_replay:control_commit": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.014945885999999575,
+          "record_delta": {
+            "canonical_bytes": 116955,
+            "canonical_calls": 96,
+            "sha_bytes": 217788,
+            "sha_calls": 96,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.35682925186119974
+        },
+        "bptt_replay:control_evaluation_commit": {
+          "completed": 1,
+          "count": 1,
+          "cpu": 0.00048160199999980335,
+          "record_delta": {
+            "canonical_bytes": 84891,
+            "canonical_calls": 2,
+            "sha_bytes": 65578,
+            "sha_calls": 1,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.008132896036840975
+        },
+        "bptt_replay:control_verify_replay": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.001163264999999969,
+          "record_delta": {
+            "canonical_bytes": 10406,
+            "canonical_calls": 64,
+            "sha_bytes": 5376,
+            "sha_calls": 32,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.0011634097900241613
+        },
+        "bptt_replay:learner_construct": {
+          "completed": 1,
+          "count": 1,
+          "cpu": 0.00023013099999991127,
+          "record_delta": {
+            "canonical_bytes": 0,
+            "canonical_calls": 0,
+            "sha_bytes": 0,
+            "sha_calls": 0,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.0002299170009791851
+        },
+        "bptt_replay:learner_evaluation_complete": {
+          "completed": 1,
+          "count": 1,
+          "cpu": 0.0007260179999999394,
+          "record_delta": {
+            "canonical_bytes": 65578,
+            "canonical_calls": 1,
+            "sha_bytes": 65578,
+            "sha_calls": 1,
+            "state_array_bytes": 768,
+            "state_clones": 0,
+            "state_records": 1
+          },
+          "wall": 0.0007261400460265577
+        },
+        "bptt_replay:learner_predict_complete": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.019668166000000653,
+          "record_delta": {
+            "canonical_bytes": 92722,
+            "canonical_calls": 64,
+            "sha_bytes": 92722,
+            "sha_calls": 64,
+            "state_array_bytes": 24576,
+            "state_clones": 0,
+            "state_records": 32
+          },
+          "wall": 0.01967087684897706
+        },
+        "bptt_replay:learner_score_complete": {
+          "completed": 2,
+          "count": 2,
+          "cpu": 0.00048824399999958246,
+          "record_delta": {
+            "canonical_bytes": 2255,
+            "canonical_calls": 2,
+            "sha_bytes": 2255,
+            "sha_calls": 2,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.00048827799037098885
+        },
+        "bptt_replay:learner_update_complete": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.1764809810000001,
+          "record_delta": {
+            "canonical_bytes": 210250,
+            "canonical_calls": 192,
+            "sha_bytes": 347444,
+            "sha_calls": 192,
+            "state_array_bytes": 98304,
+            "state_clones": 0,
+            "state_records": 128
+          },
+          "wall": 0.6560813579126261
+        },
+        "evaluation:control_generate": {
+          "completed": 1,
+          "count": 1,
+          "cpu": 0.0001252640000000138,
+          "record_delta": {
+            "canonical_bytes": 0,
+            "canonical_calls": 0,
+            "sha_bytes": 0,
+            "sha_calls": 0,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.00012524297926574945
+        },
+        "memoryless:control_evaluation_commit": {
+          "completed": 1,
+          "count": 1,
+          "cpu": 0.000415387999999961,
+          "record_delta": {
+            "canonical_bytes": 82219,
+            "canonical_calls": 2,
+            "sha_bytes": 65578,
+            "sha_calls": 1,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.009652139036916196
+        },
+        "memoryless:control_oracle_commit": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.011774614000000572,
+          "record_delta": {
+            "canonical_bytes": 33322,
+            "canonical_calls": 128,
+            "sha_bytes": 48696,
+            "sha_calls": 128,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.09757539222482592
+        },
+        "stale_trace:control_commit": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.014071201000001476,
+          "record_delta": {
+            "canonical_bytes": 116956,
+            "canonical_calls": 96,
+            "sha_bytes": 217788,
+            "sha_calls": 96,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.18952396785607561
+        },
+        "stale_trace:control_evaluation_commit": {
+          "completed": 1,
+          "count": 1,
+          "cpu": 0.0004945450000000129,
+          "record_delta": {
+            "canonical_bytes": 84891,
+            "canonical_calls": 2,
+            "sha_bytes": 65578,
+            "sha_calls": 1,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.012547830992843956
+        },
+        "stale_trace:control_verify_replay": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.0018902949999997087,
+          "record_delta": {
+            "canonical_bytes": 10406,
+            "canonical_calls": 64,
+            "sha_bytes": 5376,
+            "sha_calls": 32,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.001893776876386255
+        },
+        "stale_trace:learner_construct": {
+          "completed": 1,
+          "count": 1,
+          "cpu": 0.00010846299999989206,
+          "record_delta": {
+            "canonical_bytes": 0,
+            "canonical_calls": 0,
+            "sha_bytes": 0,
+            "sha_calls": 0,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.00010833103442564607
+        },
+        "stale_trace:learner_evaluation_complete": {
+          "completed": 1,
+          "count": 1,
+          "cpu": 0.0012630929999999374,
+          "record_delta": {
+            "canonical_bytes": 65578,
+            "canonical_calls": 1,
+            "sha_bytes": 65578,
+            "sha_calls": 1,
+            "state_array_bytes": 768,
+            "state_clones": 0,
+            "state_records": 1
+          },
+          "wall": 0.0012628069962374866
+        },
+        "stale_trace:learner_predict_complete": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.10074996299999972,
+          "record_delta": {
+            "canonical_bytes": 92722,
+            "canonical_calls": 64,
+            "sha_bytes": 118974,
+            "sha_calls": 96,
+            "state_array_bytes": 24576,
+            "state_clones": 32,
+            "state_records": 32
+          },
+          "wall": 0.32968121697194874
+        },
+        "stale_trace:learner_score_complete": {
+          "completed": 2,
+          "count": 2,
+          "cpu": 0.0002848230000003227,
+          "record_delta": {
+            "canonical_bytes": 2255,
+            "canonical_calls": 2,
+            "sha_bytes": 2255,
+            "sha_calls": 2,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.00028469000244513154
+        },
+        "stale_trace:learner_update_complete": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.22908862699999877,
+          "record_delta": {
+            "canonical_bytes": 241696,
+            "canonical_calls": 224,
+            "sha_bytes": 404075,
+            "sha_calls": 256,
+            "state_array_bytes": 49152,
+            "state_clones": 0,
+            "state_records": 64
+          },
+          "wall": 0.7033104459987953
+        },
+        "trace_replay:control_commit": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.01330841299999963,
+          "record_delta": {
+            "canonical_bytes": 117020,
+            "canonical_calls": 96,
+            "sha_bytes": 217852,
+            "sha_calls": 96,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.3310631181811914
+        },
+        "trace_replay:control_evaluation_commit": {
+          "completed": 1,
+          "count": 1,
+          "cpu": 0.0006717050000002445,
+          "record_delta": {
+            "canonical_bytes": 84892,
+            "canonical_calls": 2,
+            "sha_bytes": 65578,
+            "sha_calls": 1,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.010533566994126886
+        },
+        "trace_replay:control_verify_replay": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.0020040350000010143,
+          "record_delta": {
+            "canonical_bytes": 10406,
+            "canonical_calls": 64,
+            "sha_bytes": 5376,
+            "sha_calls": 32,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.0020070530008524656
+        },
+        "trace_replay:learner_construct": {
+          "completed": 1,
+          "count": 1,
+          "cpu": 0.0001405230000000035,
+          "record_delta": {
+            "canonical_bytes": 0,
+            "canonical_calls": 0,
+            "sha_bytes": 0,
+            "sha_calls": 0,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.0001404409995302558
+        },
+        "trace_replay:learner_evaluation_complete": {
+          "completed": 1,
+          "count": 1,
+          "cpu": 0.0008363639999999783,
+          "record_delta": {
+            "canonical_bytes": 65578,
+            "canonical_calls": 1,
+            "sha_bytes": 65578,
+            "sha_calls": 1,
+            "state_array_bytes": 768,
+            "state_clones": 0,
+            "state_records": 1
+          },
+          "wall": 0.0008418140350840986
+        },
+        "trace_replay:learner_predict_complete": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.01880115399999993,
+          "record_delta": {
+            "canonical_bytes": 92722,
+            "canonical_calls": 64,
+            "sha_bytes": 92722,
+            "sha_calls": 64,
+            "state_array_bytes": 24576,
+            "state_clones": 0,
+            "state_records": 32
+          },
+          "wall": 0.01879961823578924
+        },
+        "trace_replay:learner_score_complete": {
+          "completed": 2,
+          "count": 2,
+          "cpu": 0.00030977899999973246,
+          "record_delta": {
+            "canonical_bytes": 2255,
+            "canonical_calls": 2,
+            "sha_bytes": 2255,
+            "sha_calls": 2,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.00030972500098869205
+        },
+        "trace_replay:learner_update_complete": {
+          "completed": 32,
+          "count": 32,
+          "cpu": 0.35644951900000055,
+          "record_delta": {
+            "canonical_bytes": 243136,
+            "canonical_calls": 256,
+            "sha_bytes": 465749,
+            "sha_calls": 320,
+            "state_array_bytes": 49152,
+            "state_clones": 32,
+            "state_records": 64
+          },
+          "wall": 1.0732232471345924
+        },
+        "training:control_generate": {
+          "completed": 1,
+          "count": 1,
+          "cpu": 0.0002134490000000877,
+          "record_delta": {
+            "canonical_bytes": 0,
+            "canonical_calls": 0,
+            "sha_bytes": 0,
+            "sha_calls": 0,
+            "state_array_bytes": 0,
+            "state_clones": 0,
+            "state_records": 0
+          },
+          "wall": 0.00021444796584546566
+        }
+      },
+      "failed_original_gates": [
+        "aux:trace.identity",
+        "aux:trace.lifecycle.__init__",
+        "aux:trace.lifecycle.teach",
+        "aux:transition.identity",
+        "no_unexpected_exception",
+        "primary:candidate._apply_gradients",
+        "primary:original.fit_step"
+      ]
+    }
+  ],
+  "additional_optimizer_steps": 0,
+  "model_imports": 0,
+  "data_rng": 0,
+  "scope": "Post-run scalar readers. Independent endpoint and forecast arithmetic with hash-bound raw metadata."
+}

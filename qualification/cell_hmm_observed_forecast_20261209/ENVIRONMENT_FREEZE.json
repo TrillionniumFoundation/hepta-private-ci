@@ -1,0 +1,78 @@
+{
+  "NumPy_dtype_qualification": "true float64 2x2 matmul and exact array equality",
+  "archive_bytes": 69980,
+  "archive_sha256": "26ca95c26a1e23f56b189008a6cb39c8564a09493739c266c38f88ef0c1ea1ef",
+  "external_source": "b82f43f5b401c6893990f0503cbffe5451989ed87408cd63d95ad5659373455e",
+  "frozen_at_utc": "2026-12-09T01:47:51.206923+00:00",
+  "identical_from_original": 27,
+  "if_outer_readback": "independent h_binary_read returned file bytes+chunk SHA; no cloud manifest claimed",
+  "measurement_plan_sha256": "cd2cad03a9f8340b115f2987a9376ce74ed2696a90bfb359a1857c6815060fe3",
+  "new_resource": {
+    "accelerator": "cpu",
+    "child_timeout_s": 170,
+    "cold_timeout_s": 30,
+    "model_campaigns": 1,
+    "provider": "Rog local physical CPU via authorized hepta-runtime h job",
+    "provider_dispatched_scientific_runs_prior": 0,
+    "runtime_guard": "externally pinned interpreter/NumPy and observed 41 event sequences",
+    "timeout_s": 180
+  },
+  "new_runtime": {
+    "executable": "/usr/bin/python3",
+    "external_fixture_sha256": "b82f43f5b401c6893990f0503cbffe5451989ed87408cd63d95ad5659373455e",
+    "implementation": "CPython",
+    "numpy": "2.3.5",
+    "reference_old_trace_sha256": "1c4198a2ccb402081e462043185f0cbe642369a7d67d7669e8523502ee016690",
+    "release": [
+      3,
+      14,
+      4,
+      "final",
+      0
+    ],
+    "sys_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+  },
+  "only_changed": [
+    "MEASUREMENT_PLAN.json"
+  ],
+  "original_runtime_and_route": {
+    "request_id": "hepta-hmm-twofile-forecast-043f-20261209-colab-v2",
+    "resource": {
+      "accelerator": "cpu",
+      "account": "tomas",
+      "account_identity_sha256": "b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0",
+      "allow_other_request_binding": false,
+      "automatic_rotation": false,
+      "child_timeout_s": 170,
+      "cold_timeout_s": 30,
+      "evaluation_must_be_ready_active_zero": true,
+      "model_campaigns": 1,
+      "new_request_only": true,
+      "provider": "colab",
+      "timeout_s": 180
+    },
+    "runtime": {
+      "executable": "/usr/bin/python3",
+      "fixture_ref": "248ef647df98e19f0043d2eb93de5e8b96801482:qualification/cell_hmm_runtime_tracing_20261209/",
+      "implementation": "CPython",
+      "release": [
+        3,
+        13,
+        18,
+        "final",
+        0
+      ],
+      "source_profile_ref": "1aea7317af7a4ce6b69422fabc5758b6e18f5a23:qualification/cell_diag_optimizer_transition_20261208/RESULTS.json",
+      "sys_version": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]"
+    }
+  },
+  "parent_wrapper_sha256": "6d9af12c2a22cc2526f239285833841f08667339c9ac9600bebdda1abba61646",
+  "primary_caller_sha256": "6b5aa575e0558f775fad5028441c5ca4e6aee334bcda176d8381afb7fe4f3ac4",
+  "schema": "hepta.hmm.route-amendment.v1",
+  "science_before_this_freeze": 0,
+  "secondary_route_binding_sha256": "3996b577ae4c541ca5b1d5409621833ef7fdb9daa42382aa172d9fe5f1626d1a",
+  "source_files": 28,
+  "source_manifest_sha256": "6451780dbfe35093d32ac4e99d06ce0ce589f4f36dc3f4c68694951f7086aadf",
+  "study_plan_sha256": "f6bb29bfd4464c6f7de21d671b349d99d37d1e0f71cf71f2e6aa54d7880406cb",
+  "wrapper_sha256": "02a2b1ab21ef199763359582edbd18845fe9adc12a0f6f914ee0cab2961e3e72"
+}

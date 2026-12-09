@@ -1,0 +1,248 @@
+{
+  "schema": "hepta.hmm-delayed-forecast.plan.v1",
+  "status": "FROZEN before first Model import, data RNG draw or campaign",
+  "base_commit": "1aea7317af7a4ce6b69422fabc5758b6e18f5a23",
+  "task": {
+    "family_count": 1,
+    "training_repetitions": 2,
+    "latent_states": [
+      0,
+      1
+    ],
+    "initial_probability_one": "1/2",
+    "transition_flip": "1/8",
+    "observation_flip": "1/4",
+    "length": 8,
+    "target": "Z9, the unobserved hidden state after the X1..X8 cutoff",
+    "input_encoding": "2*(Z_t XOR observation_noise)-1 in {-1,+1}",
+    "training_episodes": 32,
+    "evaluation_episodes": 512,
+    "label_delay": 4,
+    "episode_reset": "Each latent chain starts independently at stationary Bernoulli(1/2); model h/E start at zero. Only theta/m/v/steps persist across episodes."
+  },
+  "model": {
+    "kind": "diag_ssm",
+    "input_dim": 1,
+    "action_dim": 1,
+    "output_dim": 2,
+    "hidden_dim": 3
+  },
+  "parameter_count": 32,
+  "original_initial_decay_probabilities": [
+    0.5,
+    0.74,
+    0.98
+  ],
+  "controls": {
+    "learning_rate": 0.003,
+    "gradient_cap": 5.0
+  },
+  "repetitions": [
+    {
+      "repeat": 0,
+      "model_seed": 17,
+      "training_seed": 110017,
+      "evaluation_seed": 220017
+    },
+    {
+      "repeat": 1,
+      "model_seed": 29,
+      "training_seed": 110029,
+      "evaluation_seed": 220029
+    }
+  ],
+  "arms": [
+    "bptt_replay",
+    "trace_replay",
+    "stale_trace"
+  ],
+  "arm_order": "Fixed listed order at every logical tick; no rigorous runtime ordering inference from this schedule",
+  "target_contract": {
+    "action": "float64 zeros [batch,1]",
+    "allowed": "bool one-hot [batch,2], class0 iff future Z9=0, class1 iff future Z9=1",
+    "weights": "float64 ones [batch]",
+    "loss": "Actual source Model._coarsened_loss_and_gradient, plus independent signed-gap logaddexp scoring after archive"
+  },
+  "timing_contract": "At clock e save all three neural and two analytic forecasts before releasing label e-4. After 32 prediction episodes, flush four labels without new observations. Replay only the exact history saved at that episode forecast.",
+  "unrevealed_target_contract": "No target body/hash/mask in prediction-time view or record. Only after release: bind canonical actual ReleasedLabel, then construct target body and freeze/teach. Stale keeps only immutable old checkpoint/h/E plus observed history before release.",
+  "evaluation_contract": "Fixed independent RNG streams selected before training. All five predictor archives are committed before labels reach scoring; no evaluation labels enter any optimizer. Same-process harness visibility discipline, not trusted external EVAL custody.",
+  "equivalence_tolerance": {
+    "atol": 5e-12,
+    "rtol": 5e-11
+  },
+  "equivalence_gate": "All 32 per-repeat source BPTT gradient vectors versus trace proposals, all p/m/v/steps after each update, and all prequential/evaluation logits; equality is expected in real arithmetic, finite tolerances are empirical gates, not global numerical bounds.",
+  "refusal_cases": {
+    "future_observation": "OBSERVATION_NOT_AVAILABLE",
+    "label_before_due": "LABEL_NOT_DUE",
+    "forecast_history_modified": "FORECAST_HISTORY",
+    "label_before_current_forecasts": "FORECASTS_NOT_COMMITTED",
+    "replay_history_modified": "REPLAY_HISTORY",
+    "released_label_value_changed": "RELEASED_LABEL_IDENTITY",
+    "released_label_tick_changed": "RELEASED_LABEL_IDENTITY",
+    "evaluation_unsealed": "EVALUATION_PREDICTIONS_UNSEALED"
+  },
+  "refusal_gate": "Each of eight refusals per repetition must return exact code, make zero actual Model entrypoint calls, and preserve all three learner optimizer states. Preserve failed records; do not re-run to change acceptance.",
+  "quality_analysis": {
+    "metrics": [
+      "prequential mean NLL",
+      "held-out mean NLL",
+      "paired per-episode delta to original BPTT",
+      "paired per-episode delta to memoryless",
+      "conditional evaluation paired sample SE"
+    ],
+    "quality_gate": null,
+    "learning_advantage_inference": null,
+    "reason": "Two training repetitions of one synthetic family are not a task population; prequential rows are adaptive. Report raw scores, known-model ceilings and uncertainty without post-hoc winner selection or adding seeds."
+  },
+  "budget": {
+    "campaigns": 1,
+    "physical_optimizer_steps": 192,
+    "training_updates_per_arm_per_repeat": 32,
+    "source_bptt_fit_calls": 64,
+    "source_candidate_tail_calls": 128,
+    "saved_checkpoints": 192,
+    "same_process_model_loads": 192,
+    "cold_processes": 1,
+    "cold_model_loads": 6,
+    "model_constructions": 204,
+    "completed_state_deepcopies": 128,
+    "research_consumer_candidates": 64,
+    "new_fd_calls": 0,
+    "external_encoder_calls": 0,
+    "new_production_eval_tasks": 0,
+    "data_rng_constructions": 4,
+    "source_initializer_rng_constructions": 204,
+    "source_initializer_normal_values": 4284,
+    "data_integer_values": 18496,
+    "data_rng_vector_calls": 68,
+    "neural_training_forecast_rows": 192,
+    "neural_evaluation_forecast_rows": 3072,
+    "evaluation_forward_method_calls": 6,
+    "evaluation_step_method_calls": 48,
+    "evaluation_state_rows": 24576,
+    "state_rows_processed": 27136,
+    "head_rows_processed": 3456,
+    "paired_gradient_vectors": 64,
+    "paired_gradient_coordinates": 2048,
+    "source_calls": {
+      "original.__init__": 68,
+      "original.initial_state": 130,
+      "original._step": 1040,
+      "original._head": 130,
+      "original.observe": 0,
+      "original.predict_from_state": 0,
+      "original.forward": 130,
+      "original.predict_proba": 0,
+      "original._coarsened_loss_and_gradient": 68,
+      "original.loss_and_grads": 64,
+      "original.fit_step": 64,
+      "original.save": 64,
+      "original.load": 66,
+      "original.parameter_count": 0,
+      "original.sigmoid": 1108,
+      "original.softmax": 0,
+      "candidate.__init__": 136,
+      "candidate.initial_state": 196,
+      "candidate._step": 1568,
+      "candidate._head": 260,
+      "candidate.observe": 0,
+      "candidate.predict_from_state": 0,
+      "candidate.forward": 68,
+      "candidate.predict_proba": 0,
+      "candidate._coarsened_loss_and_gradient": 136,
+      "candidate.loss_and_grads": 0,
+      "candidate.fit_step": 0,
+      "candidate.save": 128,
+      "candidate.load": 132,
+      "candidate.parameter_count": 0,
+      "candidate.sigmoid": 1704,
+      "candidate.softmax": 0,
+      "candidate._apply_gradients": 128
+    },
+    "auxiliary_exact_calls": {
+      "trace.identity": 2244,
+      "transition.identity": 580,
+      "trace.digest": 9296,
+      "trace.lifecycle.__init__": 128,
+      "trace.lifecycle.advance": 1024,
+      "trace.lifecycle.snapshot": 128,
+      "trace.lifecycle.freeze_terminal": 128,
+      "trace.lifecycle.teach": 128,
+      "trace.lifecycle._current": 1408,
+      "trace.lifecycle._ticket_data": 128,
+      "trace.lifecycle.h": 64,
+      "trace.lifecycle.e": 0,
+      "trace.lifecycle.ordinal": 0,
+      "consumer.__init__": 64,
+      "consumer.stage": 64
+    },
+    "oracle_calls": {
+      "filter_calls": 1088,
+      "filter_updates": 8704,
+      "last_only_calls": 1088
+    },
+    "source_file_hash_payload_bytes": 33767712,
+    "stale_gradient_age_histogram_per_repeat": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 28
+    }
+  },
+  "cost_contract": "Record complete learner predict/update/evaluation wall and process CPU including hashes, serialization, candidate creation and save/load. Record control/commit/oracle operations separately, all actual source Python frames, named entrypoints, source hash bytes, checkpoint payload sizes and wrapper total resource usage. Auxiliary durations are inclusive; do not sum overlapping layers. Fixed order and instrumentation forbid a rigorous performance ranking.",
+  "cold_timeout_s": 30,
+  "timeout_s": 180,
+  "artifact_limit_bytes": 16777216,
+  "provider_preference": {
+    "provider": "colab",
+    "accelerator": "cpu",
+    "installed_numpy_only": true,
+    "automatic_retry": false
+  },
+  "pre_freeze_revision": {
+    "original_evaluation_episodes": 64,
+    "revised_evaluation_episodes": 512,
+    "reason": "Independent exact fixed-q/eta/T oracle gives ideal full-history vs memoryless paired difference 0.04237403828214772 nats and 64-sample SD 0.035958326332311386; improve planned measurement precision before any learner or RNG execution. No noise/horizon/seed/lr/model-result search."
+  },
+  "independent_oracle": {
+    "BAYES_STATE_CONTRACTION.zh-CN.md": {
+      "bytes": 4363,
+      "sha256": "dabafc733fd7cd8f777562718632eb75b939aa1dc9433770d02b76f42f1bd228"
+    },
+    "EXACT_ORACLE.json": {
+      "bytes": 4842,
+      "sha256": "be3ae9d95198202a916b25261efeba10c90666503ee6d640cb146c0bec4da033"
+    },
+    "THEORY.zh-CN.md": {
+      "bytes": 5709,
+      "sha256": "73d0977b03f6b20faa6f831fefc26d024735f562a81dd582ffe7149e013b9f24"
+    },
+    "all_256_histories.csv": {
+      "bytes": 27308,
+      "sha256": "2df3cf06fa80262d78210bd85c8ad449f37c3fa8b4238077a7debed9555386ff"
+    },
+    "exact_hmm_oracle.py": {
+      "bytes": 8580,
+      "sha256": "b420e07761eb280bf64941e693049124afd492cc9a5c71611e4d1b7e994740f7"
+    }
+  },
+  "stop": "Stop on first failed repetition or gate; preserve actual transitions, gradients, forecasts, released labels, uncompleted prefix, source counters, stderr and control inputs. Never widen tolerance, change seed or add updates after observing results.",
+  "nonclaims": [
+    "Production PRED owner/adoption",
+    "Externally trusted label custody or independent production EVAL",
+    "New task family from each initialization or each episode",
+    "Universal continuous-learning benefit",
+    "Equivalence of general Hepta diag-SSM to the exact Bayes sufficient state",
+    "Need for seven cell roles or RSI"
+  ],
+  "freeze_record": {
+    "utc": "2026-12-08 23:49:08 UTC",
+    "approved_by": "parent independent static review before any Model/data RNG execution",
+    "pre_freeze_plan_sha256": "f20c014ac6ec9512ca42cf5f6091b77682ca4266c129d31da6f085aa2399ae89",
+    "draft_archive_sha256": "1d3445a15b3e27d73126079f53573f955e25480c8cb17b14ffb5392824e69d26",
+    "scientific_configuration_changed_after_review": false,
+    "child_timeout_s": 170,
+    "preexecution_format_archive_sha256": "c453cbd193500bdb796029dc31eeee3857367b305d077d1e7138fc472efff2e5"
+  }
+}

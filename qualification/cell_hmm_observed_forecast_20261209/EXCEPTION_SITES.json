@@ -1,0 +1,380 @@
+{
+  "sites": [
+    {
+      "name": "trace.identity",
+      "event": "STOP_ITERATION",
+      "class": "StopIteration",
+      "count": 2240,
+      "offset": 414,
+      "opcode": "END_FOR",
+      "line": 61,
+      "source_line": "    require(kernel.sigmoid is SIGMOID and all(",
+      "source_sha256": "a214c0e6effbbf566c006622b3c37433ad6e6e77ebd368da2828bc5b2b891eac"
+    },
+    {
+      "name": "trace.identity",
+      "event": "STOP_ITERATION",
+      "class": "StopIteration",
+      "count": 2240,
+      "offset": 986,
+      "opcode": "END_FOR",
+      "line": 68,
+      "source_line": "    require(all(model.params[k].shape == v for k, v in shapes.items()), \"PARAMETER_LAYOUT\")",
+      "source_sha256": "a214c0e6effbbf566c006622b3c37433ad6e6e77ebd368da2828bc5b2b891eac"
+    },
+    {
+      "name": "trace.identity",
+      "event": "RAISE",
+      "class": "StopIteration",
+      "count": 6720,
+      "offset": 1290,
+      "opcode": "FOR_ITER",
+      "line": 71,
+      "source_line": "    owners = [index[-1] for k in keys for index in np.ndindex(shapes[k])]",
+      "source_sha256": "a214c0e6effbbf566c006622b3c37433ad6e6e77ebd368da2828bc5b2b891eac"
+    },
+    {
+      "name": "trace.lifecycle.__init__",
+      "event": "STOP_ITERATION",
+      "class": "StopIteration",
+      "count": 128,
+      "offset": 436,
+      "opcode": "END_FOR",
+      "line": 93,
+      "source_line": "        require(all(isinstance(x, str) and 0 < len(x) <= 256 for x in row_ids), \"ROW_IDENTITIES\")",
+      "source_sha256": "a214c0e6effbbf566c006622b3c37433ad6e6e77ebd368da2828bc5b2b891eac"
+    },
+    {
+      "name": "original:Model.fit_step:277",
+      "event": "STOP_ITERATION",
+      "class": "StopIteration",
+      "count": 64,
+      "offset": 200,
+      "opcode": "END_FOR",
+      "line": 283,
+      "source_line": "        if not np.isfinite(loss) or not all(",
+      "source_sha256": "bbf3ead13ed5eb96cafa64be1a71bf253881ab4497d7133417f5fc4bb4b33a2b"
+    },
+    {
+      "name": "transition.identity",
+      "event": "STOP_ITERATION",
+      "class": "StopIteration",
+      "count": 576,
+      "offset": 1188,
+      "opcode": "END_FOR",
+      "line": 33,
+      "source_line": "    trace.require(all((value >= 0).all() for value in model.v.values()), \"SECOND_MOMENT_PROFILE\")",
+      "source_sha256": "e5da2968d22c1593dfa16eafd0dfde9abc93cf930cae0284de19ff2e0fc6c301"
+    },
+    {
+      "name": "trace.lifecycle.teach",
+      "event": "STOP_ITERATION",
+      "class": "StopIteration",
+      "count": 128,
+      "offset": 1928,
+      "opcode": "END_FOR",
+      "line": 234,
+      "source_line": "        require(np.isfinite(loss) and all(np.isfinite(v).all() for v in gradients.values()), \"NONFINITE_GRADIENT\")",
+      "source_sha256": "a214c0e6effbbf566c006622b3c37433ad6e6e77ebd368da2828bc5b2b891eac"
+    },
+    {
+      "name": "candidate:Model._apply_gradients:285",
+      "event": "STOP_ITERATION",
+      "class": "StopIteration",
+      "count": 128,
+      "offset": 156,
+      "opcode": "END_FOR",
+      "line": 287,
+      "source_line": "        if not np.isfinite(loss) or not all(",
+      "source_sha256": "b7cad5906b9ef808c300b5477bdddacc56730e898226722f41384aa467deb57e"
+    }
+  ],
+  "interpreter": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "warm_total": 12224,
+  "cold_total": 24,
+  "cold_signatures": [
+    [
+      "trace.identity",
+      414,
+      "STOP_ITERATION",
+      "StopIteration",
+      4
+    ],
+    [
+      "trace.identity",
+      986,
+      "STOP_ITERATION",
+      "StopIteration",
+      4
+    ],
+    [
+      "trace.identity",
+      1290,
+      "RAISE",
+      "StopIteration",
+      12
+    ],
+    [
+      "transition.identity",
+      1188,
+      "STOP_ITERATION",
+      "StopIteration",
+      4
+    ]
+  ],
+  "defects": {},
+  "warm_events": {
+    "candidate:Model.__init__.<locals>.bias:54": {
+      "PY_RETURN": 264,
+      "PY_START": 264
+    },
+    "candidate:Model.__init__.<locals>.matrix:51": {
+      "PY_RETURN": 396,
+      "PY_START": 396
+    },
+    "candidate:Model.__init__:30": {
+      "PY_RETURN": 132,
+      "PY_START": 132
+    },
+    "candidate:Model._apply_gradients.<locals>.<genexpr>:287": {
+      "PY_RESUME": 896,
+      "PY_RETURN": 128,
+      "PY_START": 128,
+      "PY_YIELD": 896
+    },
+    "candidate:Model._apply_gradients.<locals>.<genexpr>:293": {
+      "PY_RESUME": 896,
+      "PY_RETURN": 128,
+      "PY_START": 128,
+      "PY_YIELD": 896
+    },
+    "candidate:Model._apply_gradients.<locals>.<genexpr>:299": {
+      "PY_RESUME": 896,
+      "PY_RETURN": 128,
+      "PY_START": 128,
+      "PY_YIELD": 896
+    },
+    "candidate:Model._apply_gradients:285": {
+      "PY_RETURN": 128,
+      "PY_START": 128,
+      "STOP_ITERATION": 128
+    },
+    "candidate:Model._coarsened_loss_and_gradient:180": {
+      "PY_RETURN": 136,
+      "PY_START": 136
+    },
+    "candidate:Model._head:129": {
+      "PY_RETURN": 260,
+      "PY_START": 260
+    },
+    "candidate:Model._step:92": {
+      "PY_RETURN": 1568,
+      "PY_START": 1568
+    },
+    "candidate:Model.forward:147": {
+      "PY_RETURN": 68,
+      "PY_START": 68
+    },
+    "candidate:Model.initial_state:86": {
+      "PY_RETURN": 196,
+      "PY_START": 196
+    },
+    "candidate:Model.load:329": {
+      "PY_RETURN": 128,
+      "PY_START": 128
+    },
+    "candidate:Model.save:316": {
+      "PY_RETURN": 128,
+      "PY_START": 128
+    },
+    "candidate:sigmoid:18": {
+      "PY_RETURN": 1704,
+      "PY_START": 1704
+    },
+    "consumer.__init__": {
+      "PY_RETURN": 64,
+      "PY_START": 64
+    },
+    "consumer.stage": {
+      "PY_RETURN": 64,
+      "PY_START": 64
+    },
+    "original:Model.__init__.<locals>.bias:54": {
+      "PY_RETURN": 132,
+      "PY_START": 132
+    },
+    "original:Model.__init__.<locals>.matrix:51": {
+      "PY_RETURN": 198,
+      "PY_START": 198
+    },
+    "original:Model.__init__:30": {
+      "PY_RETURN": 66,
+      "PY_START": 66
+    },
+    "original:Model._coarsened_loss_and_gradient:180": {
+      "PY_RETURN": 68,
+      "PY_START": 68
+    },
+    "original:Model._head:129": {
+      "PY_RETURN": 130,
+      "PY_START": 130
+    },
+    "original:Model._step:92": {
+      "PY_RETURN": 1040,
+      "PY_START": 1040
+    },
+    "original:Model.fit_step.<locals>.<genexpr>:283": {
+      "PY_RESUME": 448,
+      "PY_RETURN": 64,
+      "PY_START": 64,
+      "PY_YIELD": 448
+    },
+    "original:Model.fit_step.<locals>.<genexpr>:289": {
+      "PY_RESUME": 448,
+      "PY_RETURN": 64,
+      "PY_START": 64,
+      "PY_YIELD": 448
+    },
+    "original:Model.fit_step.<locals>.<genexpr>:295": {
+      "PY_RESUME": 448,
+      "PY_RETURN": 64,
+      "PY_START": 64,
+      "PY_YIELD": 448
+    },
+    "original:Model.fit_step:277": {
+      "PY_RETURN": 64,
+      "PY_START": 64,
+      "STOP_ITERATION": 64
+    },
+    "original:Model.forward:147": {
+      "PY_RETURN": 130,
+      "PY_START": 130
+    },
+    "original:Model.initial_state:86": {
+      "PY_RETURN": 130,
+      "PY_START": 130
+    },
+    "original:Model.load:325": {
+      "PY_RETURN": 64,
+      "PY_START": 64
+    },
+    "original:Model.loss_and_grads:221": {
+      "PY_RETURN": 64,
+      "PY_START": 64
+    },
+    "original:Model.save:312": {
+      "PY_RETURN": 64,
+      "PY_START": 64
+    },
+    "original:sigmoid:18": {
+      "PY_RETURN": 1108,
+      "PY_START": 1108
+    },
+    "trace.canonical": {
+      "PY_RETURN": 7424,
+      "PY_START": 7424
+    },
+    "trace.digest": {
+      "PY_RETURN": 9280,
+      "PY_START": 9280
+    },
+    "trace.identity": {
+      "PY_RETURN": 2240,
+      "PY_START": 2240,
+      "RAISE": 6720,
+      "STOP_ITERATION": 4480
+    },
+    "trace.lifecycle.__init__": {
+      "PY_RETURN": 128,
+      "PY_START": 128,
+      "STOP_ITERATION": 128
+    },
+    "trace.lifecycle._current": {
+      "PY_RETURN": 1408,
+      "PY_START": 1408
+    },
+    "trace.lifecycle._ticket_data": {
+      "PY_RETURN": 128,
+      "PY_START": 128
+    },
+    "trace.lifecycle.advance": {
+      "PY_RETURN": 1024,
+      "PY_START": 1024
+    },
+    "trace.lifecycle.freeze_terminal": {
+      "PY_RETURN": 128,
+      "PY_START": 128
+    },
+    "trace.lifecycle.h": {
+      "PY_RETURN": 64,
+      "PY_START": 64
+    },
+    "trace.lifecycle.snapshot": {
+      "PY_RETURN": 128,
+      "PY_START": 128
+    },
+    "trace.lifecycle.teach": {
+      "PY_RETURN": 128,
+      "PY_START": 128,
+      "STOP_ITERATION": 128
+    },
+    "transition.identity": {
+      "PY_RETURN": 576,
+      "PY_START": 576,
+      "STOP_ITERATION": 576
+    }
+  },
+  "cold_events": {
+    "candidate:Model.__init__.<locals>.bias:54": {
+      "PY_RETURN": 8,
+      "PY_START": 8
+    },
+    "candidate:Model.__init__.<locals>.matrix:51": {
+      "PY_RETURN": 12,
+      "PY_START": 12
+    },
+    "candidate:Model.__init__:30": {
+      "PY_RETURN": 4,
+      "PY_START": 4
+    },
+    "candidate:Model.load:329": {
+      "PY_RETURN": 4,
+      "PY_START": 4
+    },
+    "original:Model.__init__.<locals>.bias:54": {
+      "PY_RETURN": 4,
+      "PY_START": 4
+    },
+    "original:Model.__init__.<locals>.matrix:51": {
+      "PY_RETURN": 6,
+      "PY_START": 6
+    },
+    "original:Model.__init__:30": {
+      "PY_RETURN": 2,
+      "PY_START": 2
+    },
+    "original:Model.load:325": {
+      "PY_RETURN": 2,
+      "PY_START": 2
+    },
+    "trace.canonical": {
+      "PY_RETURN": 12,
+      "PY_START": 12
+    },
+    "trace.digest": {
+      "PY_RETURN": 16,
+      "PY_START": 16
+    },
+    "trace.identity": {
+      "PY_RETURN": 4,
+      "PY_START": 4,
+      "RAISE": 12,
+      "STOP_ITERATION": 8
+    },
+    "transition.identity": {
+      "PY_RETURN": 4,
+      "PY_START": 4,
+      "STOP_ITERATION": 4
+    }
+  }
+}
