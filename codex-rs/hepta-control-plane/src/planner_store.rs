@@ -409,7 +409,7 @@ impl PlannerStoreV1 {
         prospective.push(entry.clone());
         replay(&prospective)?;
         let frame = codec::encode_entry(self.checkpoint.checkpoint.store_id, &entry)?;
-        if self.files.active.metadata()?.len() + frame.len() as u64
+        if self.files.active()?.metadata()?.len() + frame.len() as u64
             > self.options.rotate_after_bytes
         {
             self.compact()?;
@@ -421,9 +421,10 @@ impl PlannerStoreV1 {
             use std::io::Seek;
             use std::io::SeekFrom;
             use std::io::Write;
-            self.files.active.seek(SeekFrom::End(0))?;
-            self.files.active.write_all(&frame[..frame.len() / 2])?;
-            self.files.active.sync_all()?;
+            let active = self.files.active_mut()?;
+            active.seek(SeekFrom::End(0))?;
+            active.write_all(&frame[..frame.len() / 2])?;
+            active.sync_all()?;
             self.poisoned = true;
             return Err(PlannerStoreError::InjectedFailure);
         }
@@ -589,7 +590,7 @@ impl PlannerStoreV1 {
             }
             Ok(true)
         })?;
-        if files.active.metadata()?.len() != codec::HEADER_BYTES as u64 {
+        if files.active()?.metadata()?.len() != codec::HEADER_BYTES as u64 {
             return Err(PlannerStoreError::IdentityConflict);
         }
         files.replace_active(&bytes)?;
