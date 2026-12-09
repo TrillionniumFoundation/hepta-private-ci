@@ -141,6 +141,12 @@ pub use crate::code_mode_host::AppServerCodeModeHostArgs;
 pub use crate::code_mode_host::CodeModeHostTransport;
 pub use crate::error_code::INPUT_TOO_LARGE_ERROR_CODE;
 pub use crate::error_code::INVALID_PARAMS_ERROR_CODE;
+pub use crate::external_agent_migration::ExternalSessionObservationBinding;
+pub use crate::external_agent_migration::ExternalSessionObservationDisposition;
+pub use crate::external_agent_migration::ExternalSessionObservationHost;
+pub use crate::external_agent_migration::ExternalSessionObservationOwner;
+pub use crate::external_agent_migration::ExternalSessionObservationRequest;
+pub use crate::external_agent_migration::ExternalSessionObservationRevision;
 pub use crate::hepta_local_lifecycle::HEPTA_LOCAL_LIFECYCLE_OWNER_EXTERNAL_EFFECTS;
 pub use crate::hepta_local_lifecycle::HEPTA_LOCAL_LIFECYCLE_OWNER_KG_WRITE_AUTHORITY;
 pub use crate::hepta_local_lifecycle::HEPTA_LOCAL_LIFECYCLE_OWNER_PRODUCTION_CALLER;
@@ -524,6 +530,10 @@ pub struct AppServerRuntimeOptions {
     /// per-thread limit. An embedding runtime may opt into a database-wide
     /// limit; Hepta agentd binds that database to one Agent-private home.
     pub turn_queue_capacity: Option<NonZeroUsize>,
+    /// Explicit embedding-owned consent boundary for selected external sessions.
+    /// Absent for ordinary runtimes. Display import never implicitly enables raw
+    /// observation, retention, training, model update or teacher authentication.
+    pub external_session_observation: Option<ExternalSessionObservationHost>,
     /// Optional exact SQLite root required by the embedding runtime.
     ///
     /// Ordinary Codex leaves this unset. Embedders that rely on a private
@@ -588,6 +598,10 @@ impl std::fmt::Debug for AppServerRuntimeOptions {
             )
             .field("graceful_drain", &self.graceful_drain.is_some())
             .field("turn_queue_capacity", &self.turn_queue_capacity)
+            .field(
+                "external_session_observation",
+                &self.external_session_observation,
+            )
             .field("required_sqlite_home", &self.required_sqlite_home)
             .field(
                 "required_thread_store_mode",
@@ -635,6 +649,7 @@ impl PartialEq for AppServerRuntimeOptions {
                 _ => false,
             }
             && self.turn_queue_capacity == other.turn_queue_capacity
+            && self.external_session_observation == other.external_session_observation
             && self.required_sqlite_home == other.required_sqlite_home
             && self.required_thread_store_mode == other.required_thread_store_mode
             && self.hepta_cognitive_runtime == other.hepta_cognitive_runtime
@@ -667,6 +682,7 @@ impl Default for AppServerRuntimeOptions {
             install_shutdown_signal_handler: true,
             graceful_drain: None,
             turn_queue_capacity: None,
+            external_session_observation: None,
             required_sqlite_home: None,
             required_thread_store_mode: None,
             hepta_cognitive_runtime: codex_hepta_memory::CognitiveRuntime::Absent,
@@ -1168,6 +1184,7 @@ pub async fn run_main_with_transport_options(
             remote_control_handle: Some(remote_control_handle.clone()),
             plugin_startup_tasks: runtime_options.plugin_startup_tasks,
             turn_queue_capacity: runtime_options.turn_queue_capacity,
+            external_session_observation: runtime_options.external_session_observation.clone(),
             hepta: HeptaExtensionBindings {
                 cognitive_runtime: runtime_options.hepta_cognitive_runtime.clone(),
                 cognitive_production_mutation: runtime_options

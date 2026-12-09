@@ -60,9 +60,12 @@ fn windows_locked_destination_rejects_then_write_through_replacement_succeeds() 
 
 #[cfg(windows)]
 #[test]
-fn windows_rejects_interior_nul_before_calling_the_os() {
+fn windows_publish_rejects_interior_nul() {
+    let temporary = tempfile::tempdir().expect("temporary directory");
+    let staging = temporary.path().join("intent\0suffix");
+    let destination = temporary.path().join("published");
     assert_eq!(
-        wide_path(Path::new("intent\0suffix"))
+        publish(&staging, &destination)
             .err()
             .map(|error| error.kind()),
         Some(io::ErrorKind::InvalidInput)

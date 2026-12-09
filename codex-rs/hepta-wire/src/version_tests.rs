@@ -49,9 +49,14 @@ fn required_metadata_binding_prevents_v1_downgrade() -> Result<(), Box<dyn Error
         negotiate(&local, &remote, WireCapabilities::METADATA_BOUND_DIGEST),
         Err(NegotiationError::MissingRequiredCapabilities { .. })
     ));
+    // Older peers may advertise optional capabilities for multiple versions.
+    // Keep their offer decodable without reporting a V2-only capability on V1.
+    let older_offer = NegotiationOffer::decode(&remote.encode())?;
+    let negotiated = negotiate(&local, &older_offer, WireCapabilities::NONE)?;
+    assert_eq!(negotiated.version, WireVersion::V1);
     assert_eq!(
-        negotiate(&local, &remote, WireCapabilities::NONE)?.version,
-        WireVersion::V1
+        negotiated.capabilities,
+        WireCapabilities::SCHEMA_ADMISSION.union(WireCapabilities::STREAM_DECODING)
     );
     Ok(())
 }

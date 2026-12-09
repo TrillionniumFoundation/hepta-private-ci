@@ -17,6 +17,10 @@ workspace = true
 codex-hepta-ndu = { path = "../hepta-ndu" }
 codex-hepta-types = { path = "../hepta-types" }
 ed25519-dalek = { workspace = true }
+libc = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+codex-utils-path = { workspace = true }
 
 [dev-dependencies]
 codex-hepta-contracts = { workspace = true }

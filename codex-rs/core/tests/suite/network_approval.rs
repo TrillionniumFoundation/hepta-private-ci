@@ -181,7 +181,7 @@ async fn guardian_network_approval_preserves_action_and_outcome_routing() -> Res
         submit_managed_network_turn(
             &test,
             prompt,
-            vec![local(test.config.cwd.clone())],
+            vec![local(test.cwd.path().abs())],
             ApprovalsReviewer::AutoReview,
             AskForApproval::OnRequest,
         )
@@ -341,7 +341,7 @@ async fn strict_auto_review_routes_network_approval_to_guardian_when_user_review
     submit_managed_network_turn(
         &test,
         "grant turn permissions, then automatically review network access",
-        vec![local(test.config.cwd.clone())],
+        vec![local(test.cwd.path().abs())],
         ApprovalsReviewer::User,
         AskForApproval::OnRequest,
     )
@@ -424,7 +424,7 @@ async fn cancelled_guardian_network_review_fails_closed_without_rewriting_turn_s
     submit_managed_network_turn(
         &test,
         marker,
-        vec![local(test.config.cwd.clone())],
+        vec![local(test.cwd.path().abs())],
         ApprovalsReviewer::AutoReview,
         AskForApproval::OnRequest,
     )
@@ -462,7 +462,7 @@ async fn cancelled_guardian_network_review_fails_closed_without_rewriting_turn_s
     submit_managed_network_turn(
         &test,
         "verify preserved state",
-        vec![local(test.config.cwd.clone())],
+        vec![local(test.cwd.path().abs())],
         ApprovalsReviewer::User,
         AskForApproval::OnRequest,
     )
@@ -559,14 +559,14 @@ PY"#
     submit_managed_network_turn(
         &test,
         "explain why the network request fails",
-        vec![local(test.config.cwd.clone())],
+        vec![local(test.cwd.path().abs())],
         ApprovalsReviewer::AutoReview,
         AskForApproval::OnRequest,
     )
     .await?;
     wait_for_response_request(&pending_guardian).await;
     wait_for_response_request(&parent_poll).await;
-    fs::write(test.config.cwd.join("disconnect-now"), "close")?;
+    fs::write(test.cwd.path().join("disconnect-now"), "close")?;
     wait_for_completion_without_network_prompt(&test).await;
 
     let output = parent_final
@@ -669,7 +669,7 @@ async fn timed_out_guardian_network_review_uses_timeout_outcome_without_user_fal
     submit_managed_network_turn(
         &test,
         "time out the Guardian network review",
-        vec![local(test.config.cwd.clone())],
+        vec![local(test.cwd.path().abs())],
         ApprovalsReviewer::AutoReview,
         AskForApproval::OnRequest,
     )
@@ -797,7 +797,7 @@ async fn background_network_approval_uses_active_turn_after_original_turn_comple
     submit_managed_network_turn(
         &test,
         "start a background terminal that waits before requesting network access",
-        vec![local(test.config.cwd.clone())],
+        vec![local(test.cwd.path().abs())],
         ApprovalsReviewer::User,
         AskForApproval::OnRequest,
     )
@@ -814,7 +814,7 @@ async fn background_network_approval_uses_active_turn_after_original_turn_comple
     submit_managed_network_turn(
         &test,
         "allow the existing background terminal to request network access",
-        vec![local(test.config.cwd.clone())],
+        vec![local(test.cwd.path().abs())],
         ApprovalsReviewer::User,
         AskForApproval::OnRequest,
     )
@@ -899,7 +899,7 @@ async fn user_network_approval_once_session_and_denial_semantics() -> Result<()>
 
     let server = start_mock_server().await;
     let test = managed_network_unified_exec_test(&server).await?;
-    let environments = vec![local(test.config.cwd.clone())];
+    let environments = vec![local(test.cwd.path().abs())];
 
     mount_exec_network_turn(
         &server,
@@ -1045,7 +1045,7 @@ async fn user_network_approval_once_session_and_denial_semantics() -> Result<()>
     submit_managed_network_turn(
         &test,
         "a different protocol must prompt and the user abort must stay a user outcome",
-        vec![local(test.config.cwd.clone())],
+        vec![local(test.cwd.path().abs())],
         ApprovalsReviewer::User,
         AskForApproval::OnRequest,
     )
@@ -1099,7 +1099,7 @@ async fn latest_network_rejection_wins_for_multiple_reviews_of_one_execution() -
     submit_managed_network_turn(
         &test,
         "review both network requests from one execution",
-        vec![local(test.config.cwd.clone())],
+        vec![local(test.cwd.path().abs())],
         ApprovalsReviewer::User,
         AskForApproval::OnRequest,
     )
@@ -1173,7 +1173,7 @@ async fn allowing_network_policy_amendment_persists_context_and_bypasses_prompt(
 
     let server = start_mock_server().await;
     let test = managed_network_unified_exec_test(&server).await?;
-    let environments = vec![local(test.config.cwd.clone())];
+    let environments = vec![local(test.cwd.path().abs())];
     let first_responses = mount_exec_network_turn(
         &server,
         "resp-network-amendment-1",
@@ -1270,7 +1270,7 @@ async fn denying_network_policy_amendment_persists_and_blocks_request() -> Resul
     submit_managed_network_turn(
         &test,
         "persist a deny rule for this host",
-        vec![local(test.config.cwd.clone())],
+        vec![local(test.cwd.path().abs())],
         ApprovalsReviewer::User,
         AskForApproval::OnRequest,
     )
@@ -1316,7 +1316,7 @@ async fn failed_network_policy_amendment_denies_request_and_does_not_approve_hos
 
     let server = start_mock_server().await;
     let test = managed_network_unified_exec_test(&server).await?;
-    let environments = vec![local(test.config.cwd.clone())];
+    let environments = vec![local(test.cwd.path().abs())];
     let first_responses = mount_exec_network_turn(
         &server,
         "resp-network-failed-amendment-1",
@@ -1408,7 +1408,7 @@ async fn unattributed_network_request_uses_active_turn_environment_fallback() ->
     submit_managed_network_turn(
         &test,
         "hold the active turn",
-        vec![local(test.config.cwd.clone())],
+        vec![local(test.cwd.path().abs())],
         ApprovalsReviewer::User,
         AskForApproval::OnRequest,
     )
@@ -1490,7 +1490,7 @@ async fn ambiguous_unattributed_network_request_is_not_assigned_to_active_calls(
     submit_managed_network_turn(
         &test,
         "start two active commands",
-        vec![local(test.config.cwd.clone())],
+        vec![local(test.cwd.path().abs())],
         ApprovalsReviewer::User,
         AskForApproval::OnRequest,
     )
@@ -1654,7 +1654,7 @@ async fn guardian_receives_exact_triggers_for_concurrent_network_requests() -> R
     submit_managed_network_turn(
         &test,
         "run both network requests",
-        vec![local(test.config.cwd.clone())],
+        vec![local(test.cwd.path().abs())],
         ApprovalsReviewer::AutoReview,
         AskForApproval::OnRequest,
     )
@@ -1741,7 +1741,7 @@ async fn guardian_receives_exact_trigger_for_single_network_request() -> Result<
     submit_managed_network_turn(
         &test,
         "run one network request",
-        vec![local(test.config.cwd.clone())],
+        vec![local(test.cwd.path().abs())],
         ApprovalsReviewer::AutoReview,
         AskForApproval::OnRequest,
     )
