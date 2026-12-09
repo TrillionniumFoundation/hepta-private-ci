@@ -1,0 +1,242 @@
+{
+  "actions": [
+    "encode",
+    "shared",
+    "shared",
+    "stop",
+    "emit"
+  ],
+  "alpha_spend": 0,
+  "claim_limits": [
+    "Finite fixed CPU-f64 qualification, not totality",
+    "Not a proof of unbiasedness under numerical admission",
+    "Not NDU objective or policy optimality verification",
+    "No model quality or semantic efficacy measurement",
+    "No GPU/foundation-scale claim",
+    "Measured replay/retention costs are additional physical work"
+  ],
+  "command": "python run.py --source ABSOLUTE_BACKEND --common ABSOLUTE_V2_HELPERS --output ABSOLUTE_NEW_OUTPUT/RESULT.json",
+  "common_public_sources": {
+    "files": {
+      "backend.py": "df32432692b77acb478e5f056507b081d6acfbc0fd21431e43800a3320d30732",
+      "law_consistent_sampler.py": "0c2853d98facdf0e0a249fe35fab37b4b74265450fa2af6e65d522835a692adf"
+    }
+  },
+  "core_innovations": {
+    "layer_count": 1,
+    "shape_each": [
+      1,
+      32
+    ],
+    "steps": [
+      {
+        "gaussian": 0.1,
+        "uniform": 0.5
+      },
+      {
+        "gaussian": -0.2,
+        "uniform": 0.8
+      }
+    ],
+    "tail_negative_control_first_gaussian": -40.0,
+    "tail_negative_control_first_uniform": 0.5
+  },
+  "emission": {
+    "codec": "original observable_codec_v3 lossless PNG/WAV/APNG and literal ontology text",
+    "deterministic": false,
+    "rng": "local CPU torch.Generator recreated from same declared seed per forward/representation",
+    "seed": 2026120903
+  },
+  "expected_result_rows": 15,
+  "fixed_cases": [
+    {
+      "ambient_grad": [
+        false,
+        true
+      ],
+      "case": "actual_joint_generator_mode_parity",
+      "request": [
+        "not_requested",
+        "required"
+      ],
+      "rows": 4
+    },
+    {
+      "case": "original_direct_forward_complete_parity",
+      "compare": "every original payload and four media bytes",
+      "rows": 1
+    },
+    {
+      "case": "original_complete_generator_gradient_parity",
+      "compare": "every full original gradient representation plus all named model parameters, preserving None; gate uses explicit actually-connected mask",
+      "rows": 1
+    },
+    {
+      "case": "real_generator_tail_still_delivers_four_media",
+      "compare": "original no-grad outputs/bytes preserved; original grad rejects; no redraw; complete update refused",
+      "rows": 1
+    },
+    {
+      "case": "budget_replacement",
+      "mutation": "initial credit count incremented by one after encode",
+      "rows": 1
+    },
+    {
+      "case": "public_mutation",
+      "mutation": "owned tokens[0,0] from 3 to 4 after encode",
+      "rows": 1
+    },
+    {
+      "case": "action_binding_mutation",
+      "mutation": "ordinal replaced by 1000 after encode",
+      "rows": 1
+    },
+    {
+      "case": "cross_owner_state",
+      "mutation": "supply another owner encode state",
+      "rows": 1
+    },
+    {
+      "actions": [
+        "encode",
+        "stop",
+        "emit"
+      ],
+      "case": "final_parameter_mutation",
+      "mutation": "text emission bias +=0.25 before final gate",
+      "rows": 1
+    },
+    {
+      "case": "represented_auxiliary_mutation",
+      "mutation": "first shared kernel_log_mass +=0.25 before final gate",
+      "rows": 1
+    },
+    {
+      "actions": [
+        "encode",
+        "stop",
+        "emit"
+      ],
+      "case": "nonfinite_objective",
+      "mutation": "finite smooth probe plus positive infinity",
+      "rows": 1
+    },
+    {
+      "actions": [
+        "encode",
+        "stop",
+        "emit"
+      ],
+      "case": "delivered_file_mutation",
+      "mutation": "preserve original full bundle, then change canonical text action label modulo63 before final gate",
+      "rows": 1
+    }
+  ],
+  "inputs": {
+    "audio": {
+      "shape": [
+        1,
+        1024
+      ],
+      "values": "inclusive linspace(-0.7,0.7,1024)"
+    },
+    "batch": 1,
+    "external_data": false,
+    "image": {
+      "shape": [
+        1,
+        3,
+        16,
+        16
+      ],
+      "values": "inclusive linspace(0.1,0.9,768)"
+    },
+    "masks": "same shape/dtype as corresponding medium; all ones",
+    "private_checkpoint": false,
+    "tokens": [
+      [
+        3,
+        1,
+        4,
+        1
+      ]
+    ],
+    "video": {
+      "shape": [
+        1,
+        4,
+        3,
+        16,
+        16
+      ],
+      "values": "inclusive linspace(0.1,0.9,3072)"
+    }
+  },
+  "intent": "Actual original generator entrypoint and media/gradient plumbing qualification; zero updates",
+  "logical_budget": {
+    "bounds_physical_time": false,
+    "expected_remaining": 45,
+    "expected_spent": 145,
+    "initial": 190
+  },
+  "model": {
+    "boundary": "direct",
+    "depth": 1,
+    "device": "cpu",
+    "dtype": "float64",
+    "mode": "dual",
+    "observation": "full_public",
+    "seed": 2026120902,
+    "token_limit": 16,
+    "torch_threads": 1,
+    "width": 32
+  },
+  "new_execution_files": {
+    "COMMON_SOURCE.json": "418e0f4d68c041d7d579383cf0060dc7704ec199ec52b5a272158a0572062c45",
+    "GENERATOR_SOURCES.json": "4b9aa15612628043e6a5cac2cf0e0392d555882fc2849b0e6055d39b4a2d0cbd",
+    "GRADIENT_NUMERICAL_SITES.json": "8464b51fc43ac6f9ce9bda3cb67078222ebaa5da741fd85e202fe27f9f21565e",
+    "evidence.py": "5afe27fb77132d3a8a60c33c1a589aa7dbff9a736572fafd7619c6f4a861569e",
+    "generator_owner.py": "c25d88f0eade454aa32b7bdda0b604d0e0846fbdbb09514e7620152f85d95615",
+    "run.py": "f9177c4ae7590ea3bdf3b806fb8932df70995d259427a82fc239babc1bc815fb"
+  },
+  "optimizer_updates": 0,
+  "original_sources": {
+    "files": {
+      "__init__.py": "3919060bdf19d1eb44ae9bff07f85241ac87aeb9df15d867335fed978856ab7d",
+      "budget_v3.py": "4f7c00459ba7fa6607f560d131184539277ada9252e1f53afbe746100382913a",
+      "hepta_core.py": "54c2e9724f6cb924582451bea907d671fe510963879117dd5f00cf4e95f1e978",
+      "hepta_transport_stability_v3.py": "ca419e07b77edc416e09c9e2b3568bc73dc1d81fb936dae48da6bc48cb290b5c",
+      "model.py": "dcc20924b31d5bae40609c67b464f0662c0e6c492ba8500e14326b09ec29555e",
+      "model_v3.py": "edabac8d4050737483a87a13a47f0b76a5953c405866ac1c1d0236cf2e4fdc44",
+      "observable_codec_v3.py": "fbf7c0b0561d6cd0c38e606f3475b40f526e629dc8a17e1e7a02e090c512ca33",
+      "sampled_hepta_core_v3.py": "022ac6219a6bf566f7602a1dccf095ac486b3b112d62624d6da73c5000047c2f",
+      "sampled_hepta_inference_v3.py": "7d0cc6eb490ab2e274e63c6987cd2af8abd4a224eb8291b3dff7777374e24697",
+      "sampled_hepta_kernel_v3.py": "036b31c9de40f35b16c8243894b650a892269fe4694306e26a4b36459858feb5",
+      "sampled_hepta_torch_logmass_v5.py": "a6a0e52efee1692cdc0beb598d71160f237ee00421cbfa730695847c2c9f6672",
+      "sampled_model_v3.py": "6060de942efb9a459f95ad7ff99bf341942f5ec60fe4a627fb3ffe7be47b1980"
+    },
+    "schema": "hepta.common-primal.generator-sources.v1"
+  },
+  "post_failure_rule": "Retain original failed source/results; diagnose first; any revised execution gets a separate version and manifest",
+  "retention": {
+    "direct_owner_gated_gradients": true,
+    "full_original_primals": true,
+    "full_original_representations": true,
+    "max_original_bytes": 67108864,
+    "readback": "pickle-free complete metadata/tensor reconstruction; dtype/shape/byte equality; SHA256",
+    "real_media": true,
+    "real_none_markers": true,
+    "unknown_error_prefixes": true
+  },
+  "schema": "hepta.joint-generator.common-primal.qualification-plan.v1",
+  "smooth_probe": "0.001*sum(emission_log_probability)+0.1*sum_m(mean(pathwise[m]^2))+0.01*sum(shared^2)+0.01*sum(slots^2)+0.003*sum(both_core_log_masses), m=image/audio/video",
+  "status": "source_frozen_before_first_scientific_execution",
+  "success_requirements": [
+    "Every fixed assertion must pass on the first frozen source/seed fixture",
+    "All generated originals and failure prefixes retained",
+    "Global RNG unchanged",
+    "Original model and .grad unchanged",
+    "No parameter update",
+    "No hidden trial, redraw, fixture replacement, or threshold weakening"
+  ]
+}
