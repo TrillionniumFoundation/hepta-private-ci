@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.paired-order.frozen-protocol.publishable-projection.v1",
+  "original_protocol_sha256": "3004214f9f47dfc62a92118867e9971e5925a2b99402115fbbc11a21578874da",
+  "identical_to_original_bytes": false,
+  "omitted": "Operator paths, job and machine metadata. No scientific field was fitted using the results.",
+  "original_fields": {
+    "profile": "hepta.synthetic-two-token-order.frozen-native-fixed-shared-and-matched-readout.v1",
+    "status": "sealed_before_neural_run",
+    "new_scientific_attempts_allowed": 1,
+    "no_auto_retry": true,
+    "source_sha256": "1b747a7ac608ab96e6220c33fcdc2a74f32be1d5a68be1fe9b80c39d18afe980",
+    "original_catalog_sha256": "663f2e2ceebb9b2493684cc4a121f103bbc38c980f8ce7e8f062489f30052295",
+    "public_only_preflight_file_sha256": "d4b09a211d8bb75f83d15fed111f29b13f8df1a8b66703a3c34cc91caf90cc7f",
+    "ancestor_file_sha256": "61e71dc1f4923a6a8941592a769b857bbd2396d607c19e2f006fe3af4ea4076c",
+    "ancestor_model_sha256": "7c740314e09f9e6a95115b0abff4eeb8330587e08a08afe3cae4f36d08e342a6",
+    "full_model_file_sha256": "d504deeab761bd8b5edf6228510e64feacf884f0fd390eb018d0ac9d3dc8e009",
+    "full_model_bytes": 14252628,
+    "initial_parameter_payload_sha256": "c6bdc0649541a2062f41470b7dc2501015db09d9390ebd3faf223fd96fd88966",
+    "initial_buffer_payload_sha256": "c55ea2a80dc52f0ff0590d81c367f88a5554c320de01ece6a5c00ee718a3443d",
+    "catalog_source_sha256": "3fb7b818c72b62711a8a1695d89dfaeb55221428694e2b0df3fb1f6ec8216e25",
+    "catalog_protocol_sha256": "8ac526e67ae2a3b21d63528f7bfafb55349679972fa7e42e1a95963f6f9cc143",
+    "base_source_sha256": "88a34c7a19a33822247e8279d18f667c84107774d0892f962fde89951ef5c433",
+    "actual_local_environment_sha256": "7a231d873a3a955cd12c1bb09a39193ba66dd054e7b551ff5d5ef47ff2cb888b",
+    "tokens": [
+      [
+        1,
+        2,
+        6
+      ],
+      [
+        2,
+        1,
+        6
+      ]
+    ],
+    "text_labels": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "frozen_schedule": [
+      "shared"
+    ],
+    "comparison": "Same frozen hepta-17-32 full native catalog checkpoint, immutable inputs; two legal text endpoints; no actor call, verify, external feedback, branch scoring or private labels at generation. Native deterministic readout raw logits both unrestricted and restricted, plus two separate matched task-local text readouts. No natural-language/old restoration score conclusion.",
+    "splits": "Only original nonempty-token subsets: train 12 sources [0,11] × first five of eight sorted visible masks. Eval four sources [12,15] × last three masks. Exclude both cross-product quadrants and no-text masks. Both token orders are one group, nontext background identity cannot cross splits.",
+    "features": "Both probes include normalized frozen final shared+text slot (64). Ordered adds two normalized pretrained token embedding rows in position order (32+32); pooled adds their same symmetric average twice. No one-hot order label enters any model. Same 129-scalar zero-initialized logistic readouts, 24 full-batch gradient descent steps each, lr=0.5, no clip, regularizer, intercept prior, Adam or tuning. Natural tie → label 0.",
+    "metrics": "Primary: all held-out text-pair identities, accuracy, both-correct per paired group, context numerical and byte difference, final content and all text head logits; report negatives without replacing data. Deterministic hand rule is separately identified. Only synthetic background generalization for one known token pair.",
+    "expected_counts": {
+      "original_ancestor_loads": 1,
+      "original_public_decodes": 240,
+      "native_encodes": 144,
+      "native_shared_transitions": 144,
+      "native_full_output_calls": 144,
+      "pooled_probe_sgd_updates": 24,
+      "ordered_probe_sgd_updates": 24
+    },
+    "resources": {
+      "host": "rog",
+      "host_local_no_provider": true,
+      "nice": 10,
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 2147483648,
+      "wall_seconds": 480,
+      "threads": 1,
+      "interop_threads": 1
+    },
+    "retention": "Unique source+protocol+task root. All native per-pair state digests, final shared/slot/core/complete traces/head tensors, core rng and per-example legal delivered text, fitted weights/metrics and byte index retained. No outcome-dependent repetition or selection; ordinary failure stays with original key."
+  }
+}

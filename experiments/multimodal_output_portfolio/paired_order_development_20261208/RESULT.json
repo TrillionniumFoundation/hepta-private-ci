@@ -1,0 +1,95 @@
+{
+  "actual_counts": {
+    "native_encodes": 144,
+    "native_full_output_calls": 144,
+    "native_shared_transitions": 144,
+    "ordered_probe_sgd_updates": 24,
+    "original_ancestor_loads": 1,
+    "original_public_decodes": 240,
+    "pooled_probe_sgd_updates": 24
+  },
+  "constructed_no_training_rule": "Inspect the first token: 1 maps to [0,0], 2 maps to [0,1]; 100% by definition, not learned.",
+  "direct_rule_checked_correct": 144,
+  "elapsed_seconds_before_final_index": 5.265210118959658,
+  "fit_weights": {
+    "bytes": 4253,
+    "path": "PROBE_WEIGHTS.pt",
+    "sha256": "4cf9bf70a5c827d4eb6edae6d0cbb8a20e77576ce5b1eb81291bd6769ec3edae"
+  },
+  "general_language_or_original_restoration_benefit_claimed": false,
+  "metrics": {
+    "native_restricted_text": {
+      "holdout": {
+        "correct": 12,
+        "total": 24
+      },
+      "train": {
+        "correct": 60,
+        "total": 120
+      }
+    },
+    "native_unrestricted_text": {
+      "holdout": {
+        "correct": 7,
+        "total": 24
+      },
+      "train": {
+        "correct": 26,
+        "total": 120
+      }
+    },
+    "ordered": {
+      "holdout": {
+        "complete_pairs_both_correct": 12,
+        "correct": 24,
+        "total": 24
+      },
+      "train": {
+        "complete_pairs_both_correct": 60,
+        "correct": 120,
+        "total": 120
+      }
+    },
+    "pooled": {
+      "holdout": {
+        "complete_pairs_both_correct": 0,
+        "correct": 12,
+        "total": 24
+      },
+      "train": {
+        "complete_pairs_both_correct": 0,
+        "correct": 60,
+        "total": 120
+      }
+    }
+  },
+  "native_base_backward_or_optimizer_steps": 0,
+  "old_native_text_head_replaced": false,
+  "original_generator_retrained": false,
+  "pair_diagnostics": {
+    "holdout": {
+      "any_nonzero_context_difference_pairs": 0,
+      "bit_equal_final_contents": 12,
+      "bit_equal_full_text_logits": 12,
+      "bit_equal_initial_contexts": 12,
+      "max_context_diff": 0.0,
+      "pairs": 12
+    },
+    "train": {
+      "any_nonzero_context_difference_pairs": 0,
+      "bit_equal_final_contents": 60,
+      "bit_equal_full_text_logits": 60,
+      "bit_equal_initial_contexts": 60,
+      "max_context_diff": 0.0,
+      "pairs": 60
+    }
+  },
+  "profile": "hepta.synthetic-two-token-order.frozen-native-fixed-shared-and-matched-readout.v1",
+  "protocol_sha256": "3004214f9f47dfc62a92118867e9971e5925a2b99402115fbbc11a21578874da",
+  "provider_submissions": 0,
+  "source_model_and_buffers_unchanged": true,
+  "source_sha256": "1b747a7ac608ab96e6220c33fcdc2a74f32be1d5a68be1fe9b80c39d18afe980",
+  "split_manifest_sha256": "8fd892a1e685c0f5d83783d9dcfd34f8b9e8abeb85b4f32eaaa0f961688b40c5",
+  "status": "complete_even_if_negative",
+  "task_local_two_label_readout_writes_legal_text": true
+}
