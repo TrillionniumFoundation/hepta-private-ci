@@ -1,0 +1,117 @@
+{
+  "collected_state_confirmed": false,
+  "first_collect": {
+    "code": "REMOTE_COMPLETION_UNCONFIRMED",
+    "observation_error": "DISPATCH_LEDGER_INVALID",
+    "rc": 2,
+    "state": "RECONCILIATION_REQUIRED",
+    "wall_s": 28.321330512990244
+  },
+  "independent_readback": {
+    "child_cpu_s": 0.07635,
+    "new_model_calls": 0,
+    "rc": 0,
+    "wall_s": 0.07937528600450605
+  },
+  "initial_invalid_cli": {
+    "rc": 2,
+    "read_only_same_request_afterwards": "PLANNED with zero effects",
+    "stage": "local argparse before effect",
+    "stderr": "usage: bootstrap_fixed.py [-h] [--version]\n                          {evaluate,plan,execute,inspect,collect,adoption-intent,authorize-adoption,batch-plan,batch-execute,batch-inspect,batch-collect} ...\nbootstrap_fixed.py: error: unrecognized arguments: --json\n"
+  },
+  "official_original_fetch": {
+    "items": [
+      {
+        "expected": {
+          "sha256": "55d77f82692eec16196207cf58f8c0da59bc748b8c14fc3221450819c90fe72c",
+          "size": 50329
+        },
+        "name": "anchored-a.zip",
+        "public_error_code": null,
+        "rc": 0,
+        "stdout_bytes": 343,
+        "verified_exact_original": true,
+        "wall_s": 3.253525386971887
+      },
+      {
+        "expected": {
+          "sha256": "114ad991a44eada0893b28545a53eaae3c804e14c8f12f5baa628c0fe8e736d0",
+          "size": 50137
+        },
+        "name": "anchored-b.zip",
+        "public_error_code": null,
+        "rc": 0,
+        "stdout_bytes": 343,
+        "verified_exact_original": true,
+        "wall_s": 2.1719249360030517
+      }
+    ],
+    "live_ledger_unchanged": true,
+    "new_science": 0,
+    "official_entrypoint": "/home/qian-qi/.local/bin/hepta-colab-account",
+    "provider_job": "d040938f-3016-4cdb-94c1-f7c706d8e7b1",
+    "request": "hepta-pred-anchored-residual-043f-20261209-colab-tomas"
+  },
+  "original_control_hashes": {
+    "COLAB_COLLECT.json": "a2ca8b13b3fe67ccaf39b9ef30997b6fa0bc4017b0ba60b99b5fe1c32dc60818",
+    "COLAB_EXECUTE_VALID.json": "d203bf3fbc866a33144b7e4936ccd976cb474117fd69fbe909dc9ad8a628691f",
+    "COLAB_PLAN.json": "dcdc6476b98ccfdff14725527b7a4b868b52e3558c442b5fc66be87d9e14a8be",
+    "POST_FETCH_COLLECT_0255/original.stdout": "dbb7d42d806ae1a97177169a6a649e29873f0c26bedf68bbc3bcb2286fba714e",
+    "POST_FETCH_INSPECT_0254/original.stdout": "1033144c37be366d4281634f813fd3cbee92f875d3a58b64faa49035d990f479",
+    "official-original-fetch/FETCH_RESULT.json": "4e80d7715a0823fce7588658471779c0975b4cb4484524d4d5efa031c1cf01dc"
+  },
+  "provider_job": "d040938f-3016-4cdb-94c1-f7c706d8e7b1",
+  "release_confirmed": false,
+  "remote": {
+    "code_sha256": "e3cba34da0953aec37377be16dc460ad8f66be530ec0ebf547da25cc1e976977",
+    "manifest": {
+      "anchored-a.zip": {
+        "sha256": "55d77f82692eec16196207cf58f8c0da59bc748b8c14fc3221450819c90fe72c",
+        "size": 50329
+      },
+      "anchored-b.zip": {
+        "sha256": "114ad991a44eada0893b28545a53eaae3c804e14c8f12f5baa628c0fe8e736d0",
+        "size": 50137
+      },
+      "stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "stdout": {
+        "sha256": "2749337bd94fe223a22476458c228c3425d3ffdd23415ea9e134d536a0c3778f",
+        "size": 576
+      }
+    },
+    "outcome": "succeeded",
+    "owned_kernel": true,
+    "owned_runtime": true,
+    "state": "REMOTE_TERMINAL",
+    "submit_attempts": 1
+  },
+  "request": "hepta-pred-anchored-residual-043f-20261209-colab-tomas",
+  "subsequent_collect": {
+    "code": "FIXED_RUNTIME_NOT_FOUND",
+    "observation_error": null,
+    "ok": false,
+    "outputs": [],
+    "provider_job": "d040938f-3016-4cdb-94c1-f7c706d8e7b1",
+    "rc": 2,
+    "reason_for_single_collection": "two owner-validated original artifact fetches and subsequent formal inspection restored REMOTE_TERMINAL",
+    "release": null,
+    "request_id": "hepta-pred-anchored-residual-043f-20261209-colab-tomas",
+    "state": null,
+    "utc": "2026-12-09T02:57:23.312790+00:00",
+    "wall_s": 75.70566181495087
+  },
+  "subsequent_inspect": {
+    "code": null,
+    "observation_error": null,
+    "ok": true,
+    "provider_job": "d040938f-3016-4cdb-94c1-f7c706d8e7b1",
+    "rc": 0,
+    "request_id": "hepta-pred-anchored-residual-043f-20261209-colab-tomas",
+    "state": "REMOTE_TERMINAL",
+    "time_utc": "2026-12-09T02:55:27.384710+00:00",
+    "wall_s": 10.803687809035182
+  }
+}

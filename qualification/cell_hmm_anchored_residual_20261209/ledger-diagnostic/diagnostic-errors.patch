@@ -1,0 +1,16 @@
+--- release_dispatcher.py
++++ release_dispatcher.py
+@@ -302,7 +302,12 @@
+                 os.close(source)
+     except FileNotFoundError:
+         raise DispatchError("DISPATCH_LEDGER_MISSING") from None
+-    except sqlite3.Error:
++    except sqlite3.Error as error:
++        primary = (getattr(error, "sqlite_errorcode", 0) or 0) & 0xff
++        if primary in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
++            raise DispatchError("DISPATCH_LEDGER_BUSY") from None
++        if primary == sqlite3.SQLITE_INTERRUPT:
++            raise DispatchError("DISPATCH_LEDGER_INTERRUPTED") from None
+         raise DispatchError("DISPATCH_LEDGER_INVALID") from None
+ 
+ 

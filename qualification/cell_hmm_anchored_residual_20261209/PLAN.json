@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.hmm.anchored-residual.v1",
+  "status": "prospective frozen before first draw of four new datasets and before any source Model execution for this study",
+  "source_model_sha256": "b7cad5906b9ef808c300b5477bdddacc56730e898226722f41384aa467deb57e",
+  "parent": "bd2b4c164c508945e52823e6c98bbbb2261313cd",
+  "seeds": [
+    43117,
+    43129,
+    43141,
+    43153
+  ],
+  "episodes": 32,
+  "length": 8,
+  "delay": 4,
+  "model_seed": 40109,
+  "learning_rate": 0.003,
+  "gradient_cap": 5,
+  "alpha": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "arms": [
+    "anchor",
+    "ordinary",
+    "pred"
+  ],
+  "learned_coordinates": 3,
+  "model_input_tail": "the eighth observation only contributes the shared signed anchor; the first seven enter either residual, preserving paired monotonicity even when history overrides the predicted class",
+  "anchor": "positive-part smoothed log-odds max(0, log((1+correct)/(1+incorrect))) on released labels only; initialized at zero, same anchor across all arms; zero allowed",
+  "ordinary": "Three fixed exponential averages m_t=a*m_(t-1)+(1-a)*s_t, s_t=2*X_t-1. Learned signed readout w·m. Ordinary learner uses identical native Adam transition and fixed full parameter structure, only Wy[:,1] nonzero gradients. Full history visits/3 online coordinates/zero coefficients and shared timing/order.",
+  "pred": "Actual frozen PRED1 Model diag_ssm(1,1,2,3) Wx=1, bx=0, supplied decay logits, Wh[0:3,:]=I/tanh(1), Wh[action row,:]=0; native head computes tanh(m), residual=returned class1 logit/tanh(1). One active native Wy[0:3,1] and all other parameters/past moments zero/frozen, verified before/after. Gradient uses native _coarsened_loss_and_gradient on anchored two logits, native _apply_gradients with three active coordinates only.",
+  "objective": "Track independently the total NLL gain relative to the fitted common anchor, conditional-history alignment gain R_perm-R_aligned=E_x Cov(P(Y=1|H), learned logit(H)|X8), and R_collapsed-R_aligned vs averaged probability by last bit. Positive alignment need not imply improved absolute NLL. Report every seed and ordinary comparison; descriptive support if positive NLL+alignment in >=3/4 and positive across4 mean both; no scientific gate tied to success or model selection.",
+  "primary_scope": "one original HMM family; new training datasets, deterministic shared starts per arm; 4 seeds limited generalization; no EVAL custody/adoption or RSI",
+  "truth": "stationary Bernoulli (1/2), q=1/8 and eta=1/4; enumerate exact joint by Fraction after forecasts frozen, no held-out sampling",
+  "phase": "generate training data once per seed. For tick t: observe and archive all three predictions before release t-4; canonical validation; both gradients use same previously released anchor and their own current readout on replay of that saved history; update shared count only after both; freeze endpoints and all 256 actual predictions before access to exact oracle for scoring.",
+  "budget": {
+    "dataset_generations": 4,
+    "model_constructors": 8,
+    "common_count_updates": 128,
+    "physical_adam": 256,
+    "source_initial_state": 260,
+    "source_step": 1820,
+    "source_head": 260,
+    "source_loss": 256,
+    "source_apply": 256,
+    "source_save": 8,
+    "ordinary_state_updates": 1820,
+    "ordinary_state_rows": 8960,
+    "source_state_rows": 8960,
+    "source_head_rows": 1280,
+    "analytic_history_rows": 256,
+    "fits_per_arm_per_seed": 32,
+    "final_prediction_rows": 3072,
+    "prequential_prediction_rows": 384,
+    "certified_refusal_probes": 8,
+    "source_model_fit_step": 0,
+    "fd": 0,
+    "additional_model_calls_after_campaign": 0,
+    "source_primary_direct_calls": 2868,
+    "ordinary_model_construction_and_checkpoint": "Both ordinary and PRED intentionally instantiate complete same-shape Model objects for matched optimizer storage; random initialization is overwritten before use. 8 constructor RNG objects and 4 dataset RNG objects are counted separately."
+  },
+  "controls": "at each seed first observation before release: intentional early release refused and mutated observed-history commit refused without source calls or any labels; all forecast commitments verified prior to canonical label release; all initialized residuals zero and references share same visible tokens. Recompute every Adam update with separate scalar implementation from raw released labels, inputs and archived parameters, score target is Z9, never current bit.",
+  "delivery": "exactly two ZIPs, two repeats each, ≤131072 bytes apiece. Include all 4*32 original trajectory/hidden labels, source checkpoints, full training transition and forecast rows, source budget + errors, all 4*3*256 actual final logits, oracle references, and compact chronology/commits. Explicit failure output preserves bounded raw prefix and measured counts when complete data unavailable. No model rerun if gate fails.",
+  "time_limits": {
+    "provider_seconds": 180,
+    "child_seconds": 150
+  },
+  "resources": "Prefer officially ready eligible Colab CPU then Kaggle CPU. Task-owned instance required; never borrow or interact with unresolved other tasks. Established Rog CPU may run once only after no cloud science dispatch and root authorization. Source verifies its model SHA and allowed NumPy-major 2; explicit accounting uses wrapper-native returns and error rows. Does not depend on sys.monitoring.",
+  "claim_scope": "stable scalar array operations compared 2e-12; true effect uses exact history weights and floating forecasts; no scientific performance threshold is required for operator success"
+}
