@@ -22,9 +22,13 @@ use super::codec;
 use super::codec::HEADER_BYTES;
 use super::codec::Header;
 
+#[cfg(windows)]
+#[path = "planner_store_windows.rs"]
+mod windows;
+
 pub(super) struct StoreFiles {
     pub root: PathBuf,
-    pub active: File,
+    active: Option<File>,
     pub header: Header,
     _lock: File,
 }
@@ -75,10 +79,18 @@ impl StoreFiles {
         }
         Ok(Self {
             root: root.to_path_buf(),
-            active,
+            active: Some(active),
             header,
             _lock: lock,
         })
+    }
+
+    pub fn active(&self) -> Result<&File, PlannerStoreError> {
+        self.active.as_ref().ok_or(PlannerStoreError::Poisoned)
+    }
+
+    pub fn active_mut(&mut self) -> Result<&mut File, PlannerStoreError> {
+        self.active.as_mut().ok_or(PlannerStoreError::Poisoned)
     }
 
     pub fn load(&self, options: &PlannerStoreOptionsV1) -> Result<Loaded, PlannerStoreError> {
@@ -144,7 +156,7 @@ impl StoreFiles {
         additional: usize,
         new_segment: bool,
     ) -> Result<(), PlannerStoreError> {
-        let mut total = self.active.metadata()?.len();
+        let mut total = self.active()?.metadata()?.len();
         let mut count = usize::from(new_segment);
         for entry in fs::read_dir(self.root.join("segments"))? {
             let entry = entry?;
@@ -173,9 +185,10 @@ impl StoreFiles {
     }
 
     pub fn append_and_sync(&mut self, frame: &[u8]) -> Result<(), PlannerStoreError> {
-        self.active.seek(SeekFrom::End(0))?;
-        self.active.write_all(frame)?;
-        self.active.sync_all()?;
+        let active = self.active_mut()?;
+        active.seek(SeekFrom::End(0))?;
+        active.write_all(frame)?;
+        active.sync_all()?;
         Ok(())
     }
 
@@ -196,9 +209,9 @@ impl StoreFiles {
         let path = self.root.join("segments").join(format!("{digest}.orphan"));
         self.check_capacity(options, tail.len(), !path.exists())?;
         atomic_create(&path, tail)?;
-        self.active
+        self.active()?
             .set_len(u64::try_from(end).map_err(|_| PlannerStoreError::LimitExceeded)?)?;
-        self.active.sync_all()?;
+        self.active()?.sync_all()?;
         sync_directory(&self.root)?;
         Ok(Some(digest))
     }
@@ -229,8 +242,13 @@ impl StoreFiles {
     }
 
     pub fn replace_active(&mut self, bytes: &[u8]) -> Result<(), PlannerStoreError> {
+        // Windows replacement can reject an open destination even when its
+        // handle shares delete access. Keep the independent writer lock while
+        // closing only this handle; a failed publication or reopen stays inert.
+        #[cfg(windows)]
+        drop(self.active.take());
         atomic_replace(&self.root.join("active.hcp"), bytes)?;
-        self.active = open_options().open(self.root.join("active.hcp"))?;
+        self.active = Some(open_options().open(self.root.join("active.hcp"))?);
         self.header = Header::decode(bytes)?;
         Ok(())
     }
@@ -251,6 +269,12 @@ pub(super) fn read_bounded(path: &Path, maximum: u64) -> Result<Vec<u8>, Planner
     Ok(bytes)
 }
 
+#[cfg(windows)]
+pub(super) fn private_dir(path: &Path) -> Result<(), PlannerStoreError> {
+    windows::private_dir(path)
+}
+
+#[cfg(not(windows))]
 pub(super) fn private_dir(path: &Path) -> Result<(), PlannerStoreError> {
     if !path.exists() {
         fs::create_dir_all(path)?;
@@ -320,16 +344,25 @@ fn atomic_replace(path: &Path, bytes: &[u8]) -> Result<(), PlannerStoreError> {
     if temporary.exists() {
         fs::remove_file(&temporary)?;
     }
+    #[cfg(windows)]
+    let mut file = windows::create_staging(&temporary)?;
+    #[cfg(not(windows))]
     let mut file = open_options().create_new(true).open(&temporary)?;
     file.write_all(bytes)?;
     file.sync_all()?;
     drop(file);
+    #[cfg(windows)]
+    windows::replace(&temporary, path)?;
+    #[cfg(not(windows))]
     fs::rename(&temporary, path)?;
     sync_directory(parent)?;
     Ok(())
 }
 
 fn sync_directory(path: &Path) -> Result<(), PlannerStoreError> {
+    #[cfg(windows)]
+    windows::sync_directory(path)?;
+    #[cfg(not(windows))]
     File::open(path)?.sync_all()?;
     Ok(())
 }
