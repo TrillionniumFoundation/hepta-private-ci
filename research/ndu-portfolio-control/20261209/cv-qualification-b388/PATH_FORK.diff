@@ -1,0 +1,26 @@
+--- parent/proper_joint_rb_v1/path.py
++++ cv_path.py
+@@ -23,7 +23,7 @@
+ )
+ from proper_joint_data_v1.contract import array_key, array_sha
+ 
+-from .plan import INITIAL_CREDITS, SCHEMA, require
++from proper_joint_rb_v1.plan import INITIAL_CREDITS, SCHEMA, require
+ 
+ 
+ def write_json(path, value):
+@@ -34,7 +34,7 @@
+         handle.write("\n")
+ 
+ 
+-def complete_path_with_factors(model, public, particle, directory, operations, mask):
++def complete_path_with_cv_factors(model, public, particle, directory, operations, mask):
+     root = Path(directory)
+     root.mkdir(exist_ok=False)
+     address = (mask, particle["index"])
+@@ -217,4 +217,4 @@
+         "head_logits": tuple(raw["text"]),
+         "sampled_text": tuple(int(value) for value in recovered["text"]),
+     }
+-    return recovered, factors, receipt
++    return recovered, factors, receipt, {name: raw[name] for name in ("image", "audio", "video")}, emitted["raw_latents"]
