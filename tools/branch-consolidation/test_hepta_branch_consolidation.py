@@ -1,6 +1,7 @@
 """Real local Git remotes exercise backup, ancestry, races and atomic deletion."""
 from pathlib import Path
 import json
+import subprocess
 import tempfile
 import unittest
 
@@ -170,6 +171,79 @@ class RetirementTests(unittest.TestCase):
         tool.git(self.root, "push", "origin", "brand-new")
         tool.apply_retirement(self.root, self.out, digest)
         self.assertIn("brand-new", tool.remote_heads(self.root))
+
+    def test_merged_hia_name_is_preserved_without_source_changes(self):
+        name = "codex/HIA-native"
+        tool.git(self.root, "branch", name)
+        tool.git(self.root, "push", "origin", name)
+        expected = tool.remote_heads(self.root)[name]
+        plan, digest = self.prepare()
+        row = next(row for row in plan["branches"] if row["branch"] == name)
+        self.assertEqual(row["disposition"], "keep_preserved")
+        receipt = tool.apply_retirement(self.root, self.out, digest)
+        self.assertEqual(tool.remote_heads(self.root)[name], expected)
+        self.assertEqual(receipt["branchesDeleted"], ["merged"])
+        self.assertTrue(receipt["preservedHeadsUnchanged"])
+
+    def test_merged_hia_source_is_preserved_under_an_ordinary_name(self):
+        tool.git(self.root, "switch", "-c", "codex/platform-work")
+        (self.root / "hia").mkdir()
+        (self.root / "hia" / "program.hepta").write_text("HIA source fixture\n")
+        tool.git(self.root, "add", "hia")
+        tool.git(self.root, "commit", "-m", "native source")
+        tool.git(self.root, "push", "origin", "codex/platform-work")
+        expected = tool.remote_heads(self.root)["codex/platform-work"]
+        tool.git(self.root, "switch", "main")
+        tool.git(self.root, "merge", "--ff-only", "codex/platform-work")
+        tool.git(self.root, "push", "origin", "main")
+        plan, digest = self.prepare()
+        row = next(row for row in plan["branches"] if row["branch"] == "codex/platform-work")
+        self.assertTrue(row["ancestorOfMain"])
+        self.assertEqual(row["preservationReason"], "hia_source_tree")
+        tool.apply_retirement(self.root, self.out, digest)
+        self.assertEqual(tool.remote_heads(self.root)["codex/platform-work"], expected)
+
+    def test_explicit_preservation_is_bound_to_the_plan(self):
+        plan = tool.plan_retirement(self.root, self.out, preserve_branches=("merged",))
+        self.assertEqual(plan["preserveBranches"], ["merged"])
+        before = tool.remote_heads(self.root)
+        receipt = tool.apply_retirement(self.root, self.out, tool.sha256(self.out / "plan.json"))
+        self.assertEqual(receipt["branchesDeleted"], [])
+        self.assertEqual(tool.remote_heads(self.root), before)
+
+    def test_unknown_preserved_name_refuses_to_plan(self):
+        with self.assertRaisesRegex(tool.RefSafetyError, "absent from the inventory"):
+            tool.plan_retirement(self.root, self.out, preserve_branches=("misspelled",))
+
+    def test_apply_rechecks_hia_for_a_legacy_plan(self):
+        name = "codex/hia-native"
+        tool.git(self.root, "branch", name)
+        tool.git(self.root, "push", "origin", name)
+        plan, _ = self.prepare()
+        plan.pop("preserveBranches")
+        for row in plan["branches"]:
+            if row["branch"] == name:
+                row["disposition"] = "eligible_merged"
+                row.pop("preservationReason")
+        path = self.out / "plan.json"
+        path.write_text(json.dumps(plan))
+        before = tool.remote_heads(self.root)[name]
+        receipt = tool.apply_retirement(self.root, self.out, tool.sha256(path))
+        self.assertEqual(receipt["branchesDeleted"], ["merged"])
+        self.assertEqual(tool.remote_heads(self.root)[name], before)
+
+    def test_inventory_accepts_more_than_one_thousand_real_remote_refs(self):
+        sha = tool.remote_heads(self.root)["main"]
+        updates = "".join(f"create refs/heads/batch/{i} {sha}\n" for i in range(1001))
+        subprocess.run(["git", "-C", str(self.remote), "update-ref", "--stdin"],
+                       input=updates, text=True, check=True, capture_output=True)
+        self.assertEqual(len(tool.remote_heads(self.root)), 1004)
+
+    def test_remote_inventory_bound_still_refuses_excessive_counts(self):
+        from unittest.mock import patch
+        with patch.object(tool, "MAX_REMOTE_HEADS", 2):
+            with self.assertRaisesRegex(tool.RefSafetyError, "excessive branch count"):
+                tool.remote_heads(self.root)
 
 
 if __name__ == "__main__":

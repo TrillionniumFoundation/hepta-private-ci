@@ -11,6 +11,16 @@ and verifies and uploads a full Git bundle before attempting any deletion.
 Only a frozen, unchanged head already retained by `main` is eligible. An explicit
 per-ref lease and an atomic push reject races or server protection failures.
 Unmerged, newly created, or advanced branches remain for content-level review.
+HIA branches are always preserved, including merged heads: detection uses the
+case-insensitive branch name and HIA entries in the source-tree root. Pass
+`--preserve-branch NAME` for each additional exact branch identified by the audit
+when creating the plan. These exclusions are retained in the hashed plan and
+checked again when applying it. They are not an assertion that every other
+branch contains only Rust; mixed branches still require content review.
+The inventory accepts up to 20,000 heads, covering the current large repository
+without removing its resource bound. `singleMainRefVerified` remains false while
+any preserved HIA branch exists; it never describes Rust-only convergence as a
+repository with literally one branch.
 The program never replaces source trees, resolves conflicts, changes protection,
 or treats ancestry, a successful cleanup, or a CI job as source qualification.
 
