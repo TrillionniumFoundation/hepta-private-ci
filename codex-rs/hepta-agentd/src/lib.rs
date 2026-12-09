@@ -211,6 +211,7 @@ pub use observed_goal_error::ObservedGoalErrorTrainingExecutionV1;
 #[cfg(unix)]
 pub use observed_goal_error::ObservedGoalErrorUpdatePlanV1;
 #[cfg(unix)]
+pub use observed_goal_error::RegisteredObservedGoalErrorPairV1;
 pub use observed_goal_error::RegisteredObservedGoalErrorResearchV1;
 #[cfg(unix)]
 pub use observed_goal_error::observed_goal_error_parameter_scope_v1;

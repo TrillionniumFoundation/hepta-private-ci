@@ -16,6 +16,8 @@ mod fit;
 mod inference;
 #[path = "observed_goal_error_model.rs"]
 mod model;
+#[path = "observed_goal_error_pair.rs"]
+mod pair;
 #[path = "observed_goal_error_source.rs"]
 mod source;
 #[path = "observed_goal_error_storage.rs"]
@@ -30,6 +32,7 @@ pub use feature::ObservedGoalErrorFeatureV1;
 pub use fit::ObservedGoalErrorFitMeasurementsV1;
 pub use model::ObservedGoalErrorModelV1;
 pub use model::ObservedGoalErrorUpdatePlanV1;
+pub use pair::RegisteredObservedGoalErrorPairV1;
 pub use source::ObservedGoalErrorDatasetV1;
 pub use source::ObservedGoalErrorSourceOwnerV1;
 pub use source::ObservedGoalErrorSourceReferenceV1;
