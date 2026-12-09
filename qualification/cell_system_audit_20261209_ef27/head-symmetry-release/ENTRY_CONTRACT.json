@@ -1,0 +1,234 @@
+{
+  "adoption_authority": false,
+  "cases": [
+    {
+      "effective": [],
+      "expected_exit": 0,
+      "explicit_argv": null,
+      "name": "plain_defaults",
+      "observed_exit": 0,
+      "passed": true,
+      "received": [],
+      "removed": null
+    },
+    {
+      "effective": [
+        "--attempt",
+        "custom-attempt",
+        "--artifact",
+        "custom.tar.gz"
+      ],
+      "expected_exit": 0,
+      "explicit_argv": null,
+      "name": "plain_explicit_options",
+      "observed_exit": 0,
+      "passed": true,
+      "received": [
+        "--attempt",
+        "custom-attempt",
+        "--artifact",
+        "custom.tar.gz"
+      ],
+      "removed": null
+    },
+    {
+      "effective": [],
+      "expected_exit": 0,
+      "explicit_argv": null,
+      "name": "runner_source_only",
+      "observed_exit": 0,
+      "passed": true,
+      "received": [
+        "/content/hepta_jobs/fixed-entry-contract/code.py"
+      ],
+      "removed": "/content/hepta_jobs/fixed-entry-contract/code.py"
+    },
+    {
+      "effective": [
+        "--attempt",
+        "custom-attempt",
+        "--artifact",
+        "custom.tar.gz"
+      ],
+      "expected_exit": 0,
+      "explicit_argv": null,
+      "name": "runner_source_and_options",
+      "observed_exit": 0,
+      "passed": true,
+      "received": [
+        "/content/hepta_jobs/fixed-entry-contract/code.py",
+        "--attempt",
+        "custom-attempt",
+        "--artifact",
+        "custom.tar.gz"
+      ],
+      "removed": "/content/hepta_jobs/fixed-entry-contract/code.py"
+    },
+    {
+      "effective": [],
+      "expected_exit": 0,
+      "explicit_argv": null,
+      "name": "equivalent_own_path",
+      "observed_exit": 0,
+      "passed": true,
+      "received": [
+        "/content/hepta_jobs/fixed-entry-contract/./code.py"
+      ],
+      "removed": "/content/hepta_jobs/fixed-entry-contract/./code.py"
+    },
+    {
+      "effective": [
+        "/content/hepta_jobs/other/code.py"
+      ],
+      "expected_exit": 2,
+      "explicit_argv": null,
+      "name": "different_source_rejected",
+      "observed_exit": 2,
+      "passed": true,
+      "received": [
+        "/content/hepta_jobs/other/code.py"
+      ],
+      "removed": null
+    },
+    {
+      "effective": [
+        "--unknown"
+      ],
+      "expected_exit": 2,
+      "explicit_argv": null,
+      "name": "unknown_flag_rejected",
+      "observed_exit": 2,
+      "passed": true,
+      "received": [
+        "--unknown"
+      ],
+      "removed": null
+    },
+    {
+      "effective": [
+        "--unknown"
+      ],
+      "expected_exit": 2,
+      "explicit_argv": null,
+      "name": "own_path_does_not_hide_unknown",
+      "observed_exit": 2,
+      "passed": true,
+      "received": [
+        "/content/hepta_jobs/fixed-entry-contract/code.py",
+        "--unknown"
+      ],
+      "removed": "/content/hepta_jobs/fixed-entry-contract/code.py"
+    },
+    {
+      "effective": [
+        "--attempt",
+        "/content/hepta_jobs/fixed-entry-contract/code.py"
+      ],
+      "expected_exit": 0,
+      "explicit_argv": null,
+      "name": "option_value_equal_to_source_preserved",
+      "observed_exit": 0,
+      "passed": true,
+      "received": [
+        "--attempt",
+        "/content/hepta_jobs/fixed-entry-contract/code.py"
+      ],
+      "removed": null
+    },
+    {
+      "effective": [
+        "--artifact",
+        "custom.tar.gz",
+        "/content/hepta_jobs/fixed-entry-contract/code.py"
+      ],
+      "expected_exit": 2,
+      "explicit_argv": null,
+      "name": "trailing_self_path_not_removed",
+      "observed_exit": 2,
+      "passed": true,
+      "received": [
+        "--artifact",
+        "custom.tar.gz",
+        "/content/hepta_jobs/fixed-entry-contract/code.py"
+      ],
+      "removed": null
+    },
+    {
+      "effective": [
+        "/content/hepta_jobs/fixed-entry-contract/code.py"
+      ],
+      "expected_exit": 2,
+      "explicit_argv": null,
+      "name": "duplicate_source_rejected",
+      "observed_exit": 2,
+      "passed": true,
+      "received": [
+        "/content/hepta_jobs/fixed-entry-contract/code.py",
+        "/content/hepta_jobs/fixed-entry-contract/code.py"
+      ],
+      "removed": "/content/hepta_jobs/fixed-entry-contract/code.py"
+    },
+    {
+      "effective": [
+        "--attempt",
+        "explicit"
+      ],
+      "expected_exit": 0,
+      "explicit_argv": [
+        "--attempt",
+        "explicit"
+      ],
+      "name": "explicit_main_argv_preserved",
+      "observed_exit": 0,
+      "passed": true,
+      "received": [
+        "--bad-runtime-arg"
+      ],
+      "removed": null
+    },
+    {
+      "effective": [
+        "--",
+        "/content/hepta_jobs/fixed-entry-contract/code.py"
+      ],
+      "expected_exit": 2,
+      "explicit_argv": null,
+      "name": "double_dash_does_not_hide_positionals",
+      "observed_exit": 2,
+      "passed": true,
+      "received": [
+        "--",
+        "/content/hepta_jobs/fixed-entry-contract/code.py"
+      ],
+      "removed": null
+    },
+    {
+      "effective": [
+        "--help"
+      ],
+      "expected_exit": 0,
+      "explicit_argv": null,
+      "name": "help_preserved",
+      "observed_exit": 0,
+      "passed": true,
+      "received": [
+        "/content/hepta_jobs/fixed-entry-contract/code.py",
+        "--help"
+      ],
+      "removed": "/content/hepta_jobs/fixed-entry-contract/code.py"
+    }
+  ],
+  "ci_approval_authority": false,
+  "entry_failure_archive_wrapper": "AST reviewed; not executed in this contract check",
+  "full_launcher_main_invocations": 0,
+  "merge_authority": false,
+  "model_calls": 0,
+  "model_imports": 0,
+  "optimizer_steps": 0,
+  "previous_widening_v2_normalizer_AST_unchanged": true,
+  "pure_argument_contract_evaluations": 14,
+  "schema": "hepta.head-symmetry-entry-contract.v1",
+  "source_sha256": "c0084d254412a0ac7c5dd5358b2f92c12d90f86f24a8fa8e9fc801249283524b",
+  "status": "argument_contract_verified_not_worker_executed",
+  "worker_invocations": 0
+}

@@ -1,0 +1,254 @@
+{
+  "adoption_authority": false,
+  "cases": [
+    {
+      "effective": [],
+      "expected_exit": 0,
+      "explicit_argv": null,
+      "name": "plain_defaults",
+      "observed_exit": 0,
+      "passed": true,
+      "received": [],
+      "removed": null
+    },
+    {
+      "effective": [
+        "--attempt",
+        "custom-attempt",
+        "--artifact",
+        "custom.tar.gz"
+      ],
+      "expected_exit": 0,
+      "explicit_argv": null,
+      "name": "plain_explicit_options",
+      "observed_exit": 0,
+      "passed": true,
+      "received": [
+        "--attempt",
+        "custom-attempt",
+        "--artifact",
+        "custom.tar.gz"
+      ],
+      "removed": null
+    },
+    {
+      "effective": [],
+      "expected_exit": 0,
+      "explicit_argv": null,
+      "name": "runner_source_only",
+      "observed_exit": 0,
+      "passed": true,
+      "received": [
+        "/content/hepta_jobs/fixed-entry-contract/code.py"
+      ],
+      "removed": "/content/hepta_jobs/fixed-entry-contract/code.py"
+    },
+    {
+      "effective": [
+        "--attempt",
+        "custom-attempt",
+        "--artifact",
+        "custom.tar.gz"
+      ],
+      "expected_exit": 0,
+      "explicit_argv": null,
+      "name": "runner_source_and_options",
+      "observed_exit": 0,
+      "passed": true,
+      "received": [
+        "/content/hepta_jobs/fixed-entry-contract/code.py",
+        "--attempt",
+        "custom-attempt",
+        "--artifact",
+        "custom.tar.gz"
+      ],
+      "removed": "/content/hepta_jobs/fixed-entry-contract/code.py"
+    },
+    {
+      "effective": [],
+      "expected_exit": 0,
+      "explicit_argv": null,
+      "name": "equivalent_own_path",
+      "observed_exit": 0,
+      "passed": true,
+      "received": [
+        "/content/hepta_jobs/fixed-entry-contract/./code.py"
+      ],
+      "removed": "/content/hepta_jobs/fixed-entry-contract/./code.py"
+    },
+    {
+      "effective": [
+        "/content/hepta_jobs/other/code.py"
+      ],
+      "expected_exit": 2,
+      "explicit_argv": null,
+      "name": "different_source_rejected",
+      "observed_exit": 2,
+      "passed": true,
+      "received": [
+        "/content/hepta_jobs/other/code.py"
+      ],
+      "removed": null
+    },
+    {
+      "effective": [
+        "--unknown"
+      ],
+      "expected_exit": 2,
+      "explicit_argv": null,
+      "name": "unknown_flag_rejected",
+      "observed_exit": 2,
+      "passed": true,
+      "received": [
+        "--unknown"
+      ],
+      "removed": null
+    },
+    {
+      "effective": [
+        "--unknown"
+      ],
+      "expected_exit": 2,
+      "explicit_argv": null,
+      "name": "own_path_does_not_hide_unknown",
+      "observed_exit": 2,
+      "passed": true,
+      "received": [
+        "/content/hepta_jobs/fixed-entry-contract/code.py",
+        "--unknown"
+      ],
+      "removed": "/content/hepta_jobs/fixed-entry-contract/code.py"
+    },
+    {
+      "effective": [
+        "--attempt",
+        "/content/hepta_jobs/fixed-entry-contract/code.py"
+      ],
+      "expected_exit": 0,
+      "explicit_argv": null,
+      "name": "option_value_equal_to_source_preserved",
+      "observed_exit": 0,
+      "passed": true,
+      "received": [
+        "--attempt",
+        "/content/hepta_jobs/fixed-entry-contract/code.py"
+      ],
+      "removed": null
+    },
+    {
+      "effective": [
+        "--artifact",
+        "custom.tar.gz",
+        "/content/hepta_jobs/fixed-entry-contract/code.py"
+      ],
+      "expected_exit": 2,
+      "explicit_argv": null,
+      "name": "trailing_self_path_not_removed",
+      "observed_exit": 2,
+      "passed": true,
+      "received": [
+        "--artifact",
+        "custom.tar.gz",
+        "/content/hepta_jobs/fixed-entry-contract/code.py"
+      ],
+      "removed": null
+    },
+    {
+      "effective": [
+        "/content/hepta_jobs/fixed-entry-contract/code.py"
+      ],
+      "expected_exit": 2,
+      "explicit_argv": null,
+      "name": "duplicate_source_rejected",
+      "observed_exit": 2,
+      "passed": true,
+      "received": [
+        "/content/hepta_jobs/fixed-entry-contract/code.py",
+        "/content/hepta_jobs/fixed-entry-contract/code.py"
+      ],
+      "removed": "/content/hepta_jobs/fixed-entry-contract/code.py"
+    },
+    {
+      "effective": [
+        "--attempt",
+        "explicit"
+      ],
+      "expected_exit": 0,
+      "explicit_argv": [
+        "--attempt",
+        "explicit"
+      ],
+      "name": "explicit_main_argv_preserved",
+      "observed_exit": 0,
+      "passed": true,
+      "received": [
+        "--bad-runtime-arg"
+      ],
+      "removed": null
+    },
+    {
+      "effective": [
+        "--",
+        "/content/hepta_jobs/fixed-entry-contract/code.py"
+      ],
+      "expected_exit": 2,
+      "explicit_argv": null,
+      "name": "double_dash_does_not_hide_positionals",
+      "observed_exit": 2,
+      "passed": true,
+      "received": [
+        "--",
+        "/content/hepta_jobs/fixed-entry-contract/code.py"
+      ],
+      "removed": null
+    },
+    {
+      "effective": [
+        "--help"
+      ],
+      "expected_exit": 0,
+      "explicit_argv": null,
+      "name": "help_preserved",
+      "observed_exit": 0,
+      "passed": true,
+      "received": [
+        "/content/hepta_jobs/fixed-entry-contract/code.py",
+        "--help"
+      ],
+      "removed": "/content/hepta_jobs/fixed-entry-contract/code.py"
+    }
+  ],
+  "cause": "Cloud runner passed the launcher source path as the first positional argument; v1 argparse rejected it before attempt creation or worker dispatch.",
+  "ci_approval_authority": false,
+  "embedded_payload_sha256": "5594f4f25ba31d7bcabe6fb66d9556c792836839886a3ba03470b4fc859ef437",
+  "embedded_payload_unchanged": true,
+  "fix": "Remove only one leading non-option argument whose resolved path equals this source's __file__; preserve all other arguments and argparse rejection behavior.",
+  "full_launcher_main_invocations": 0,
+  "merge_authority": false,
+  "model_calls": 0,
+  "model_imports": 0,
+  "optimizer_steps": 0,
+  "preserved_experiment_files": {
+    "DERIVATION.zh-CN.md": "c45f036ec922ef986a2c83d6ec02f782151c338ff19272c68ddfded73442e232",
+    "README.md": "a1c84fe6bc22ea02371bc60994d316ce32e3631db0940939c405f66e7e95af25",
+    "protocol.json": "f56ea7c2967b5d41a20ce422f0d0838e33a6f5965feaa2802cdcfa8cdaa9f150",
+    "runner_body.py": "e9adc87e8d4428e3dd9cc06957e68f36c5b0cd0752e961763219c647e418023e",
+    "source_manifest.json": "62bbb1ef1b3dec44233423fc5889430730a536e07936038c5a9f5f12a7100b0e",
+    "verify_artifacts.py": "ef8b03423ecd42adb1238066bb4f4e98002ecb9373075a1447a958193fff57eb"
+  },
+  "product_source_changes": false,
+  "protocol_or_threshold_changes": false,
+  "pure_argument_contract_evaluations": 14,
+  "raw_v1_preserved_in": "frozen_v1",
+  "schema": "hepta.structural-widening-entry-revision.v1",
+  "status": "argument_contract_verified_not_worker_executed",
+  "v1_source": {
+    "bytes": 107172,
+    "sha256": "9b87ee20c42e12d703a1a09ca78b59c1d2c7d9c49073cdc3fb64565a8bebf52d"
+  },
+  "v2_source": {
+    "bytes": 107963,
+    "sha256": "bfe1f865142f97072a5919c9c18535cf44f1638cb9012a378eb9d634f80c56e4"
+  },
+  "worker_invocations": 0
+}

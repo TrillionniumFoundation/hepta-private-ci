@@ -1,0 +1,323 @@
+{
+  "schema": "hepta.native-fixture-complete-execution.v1",
+  "base_commit": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+  "fixture_patch_sha256": "baee3b9d599be4556c623ca54f2b1a4173908caab53e2bbf0c9e170e6e3a03c3",
+  "effective_tracked_diff_sha256": "4392bca04a1e1e34c5c2451b8f40ac2ee1d3cfea5404587969c2382aadaac827",
+  "source_boundary": "7b19 plus original identity/overflow V2 and ten fixture/build files; new files additionally bound by SOURCE_PROVENANCE. Directory durability candidate not present.",
+  "packages": [
+    "codex-hepta-agent-protocol",
+    "codex-hepta-agentd",
+    "codex-hepta-authbus",
+    "codex-hepta-authbus-p1-3-qualification",
+    "codex-hepta-automation",
+    "codex-hepta-bao-adapter",
+    "codex-hepta-bellman-operator",
+    "codex-hepta-codex-adapter",
+    "codex-hepta-cognitive-read",
+    "codex-hepta-cognitive-store",
+    "codex-hepta-cognitive-types",
+    "codex-hepta-compact-engine",
+    "codex-hepta-compiled-use",
+    "codex-hepta-context-compiler",
+    "codex-hepta-contracts",
+    "codex-hepta-control-plane",
+    "codex-hepta-evidence",
+    "codex-hepta-fleet",
+    "codex-hepta-infer-core",
+    "codex-hepta-infer-worker-host",
+    "codex-hepta-inferd",
+    "codex-hepta-intelligence",
+    "codex-hepta-intelligence-eval",
+    "codex-hepta-intuition",
+    "codex-hepta-kg",
+    "codex-hepta-learning-artifacts",
+    "codex-hepta-learning-ledger",
+    "codex-hepta-matrix-protocol",
+    "codex-hepta-matrix-sdk",
+    "codex-hepta-matrix-store",
+    "codex-hepta-matrixd",
+    "codex-hepta-memory",
+    "codex-hepta-memory-federation",
+    "codex-hepta-memory-retrieval",
+    "codex-hepta-native-gateway",
+    "codex-hepta-ndu",
+    "codex-hepta-neuron",
+    "codex-hepta-objective",
+    "codex-hepta-operations",
+    "codex-hepta-operator-acceptance",
+    "codex-hepta-paths",
+    "codex-hepta-plasticity",
+    "codex-hepta-prompt-optimizer",
+    "codex-hepta-prompt-registry",
+    "codex-hepta-runtime",
+    "codex-hepta-shadow-qualification",
+    "codex-hepta-supervisor",
+    "codex-hepta-types",
+    "codex-hepta-wire"
+  ],
+  "command": [
+    "/home/qian-qi/.cargo/bin/just",
+    "test",
+    "--locked",
+    "-p",
+    "codex-hepta-agent-protocol",
+    "-p",
+    "codex-hepta-agentd",
+    "-p",
+    "codex-hepta-authbus",
+    "-p",
+    "codex-hepta-authbus-p1-3-qualification",
+    "-p",
+    "codex-hepta-automation",
+    "-p",
+    "codex-hepta-bao-adapter",
+    "-p",
+    "codex-hepta-bellman-operator",
+    "-p",
+    "codex-hepta-codex-adapter",
+    "-p",
+    "codex-hepta-cognitive-read",
+    "-p",
+    "codex-hepta-cognitive-store",
+    "-p",
+    "codex-hepta-cognitive-types",
+    "-p",
+    "codex-hepta-compact-engine",
+    "-p",
+    "codex-hepta-compiled-use",
+    "-p",
+    "codex-hepta-context-compiler",
+    "-p",
+    "codex-hepta-contracts",
+    "-p",
+    "codex-hepta-control-plane",
+    "-p",
+    "codex-hepta-evidence",
+    "-p",
+    "codex-hepta-fleet",
+    "-p",
+    "codex-hepta-infer-core",
+    "-p",
+    "codex-hepta-infer-worker-host",
+    "-p",
+    "codex-hepta-inferd",
+    "-p",
+    "codex-hepta-intelligence",
+    "-p",
+    "codex-hepta-intelligence-eval",
+    "-p",
+    "codex-hepta-intuition",
+    "-p",
+    "codex-hepta-kg",
+    "-p",
+    "codex-hepta-learning-artifacts",
+    "-p",
+    "codex-hepta-learning-ledger",
+    "-p",
+    "codex-hepta-matrix-protocol",
+    "-p",
+    "codex-hepta-matrix-sdk",
+    "-p",
+    "codex-hepta-matrix-store",
+    "-p",
+    "codex-hepta-matrixd",
+    "-p",
+    "codex-hepta-memory",
+    "-p",
+    "codex-hepta-memory-federation",
+    "-p",
+    "codex-hepta-memory-retrieval",
+    "-p",
+    "codex-hepta-native-gateway",
+    "-p",
+    "codex-hepta-ndu",
+    "-p",
+    "codex-hepta-neuron",
+    "-p",
+    "codex-hepta-objective",
+    "-p",
+    "codex-hepta-operations",
+    "-p",
+    "codex-hepta-operator-acceptance",
+    "-p",
+    "codex-hepta-paths",
+    "-p",
+    "codex-hepta-plasticity",
+    "-p",
+    "codex-hepta-prompt-optimizer",
+    "-p",
+    "codex-hepta-prompt-registry",
+    "-p",
+    "codex-hepta-runtime",
+    "-p",
+    "codex-hepta-shadow-qualification",
+    "-p",
+    "codex-hepta-supervisor",
+    "-p",
+    "codex-hepta-types",
+    "-p",
+    "codex-hepta-wire",
+    "-E",
+    "test(actual_driver_captures_censored_evidence_and_recovers_cancelled_reply) | test(actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends) | test(cold_history_preserves_outcome_ack_without_claiming_relation_admission) | test(real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone) | test(health_tracks_real_task_state_and_owner_uds_serves_exact_identity) | test(product_binary_is_single_instance_owner_only_and_bad_frames_are_isolated) | binary(paired_process_product)",
+    "--retries",
+    "0",
+    "--test-threads",
+    "2"
+  ],
+  "codex_binary": {
+    "path": "/home/qian-qi/work/hepta-cell-split-ef27-20261209/codex-rs/target/debug/codex",
+    "bytes": 1454278912,
+    "sha256": "350f09fdb6bc74995e558751ea09debc198d98f32d79352055a7a82c8431bc02"
+  },
+  "tmpdir": "/home/qian-qi/t-ef27-split",
+  "socket_tmpdir": "/home/qian-qi/t-ef27-sockets",
+  "started_utc": "2026-12-09T11:40:51.523870+00:00",
+  "automatic_retry": false,
+  "exit_code": 100,
+  "wall_seconds": 1384.8086511730216,
+  "reaped_children_cpu_seconds": 1700.715838,
+  "ended_utc": "2026-12-09T12:03:56.332673+00:00",
+  "junit": {
+    "bytes": 8053,
+    "sha256": "67414e3e68a47ff8e7ed88a21f58581f9940458ff5992a21ef593dcd18f5bd33",
+    "attributes": {
+      "name": "nextest-run",
+      "tests": "9",
+      "skipped": "0",
+      "failures": "4",
+      "errors": "0",
+      "uuid": "e1693059-c3c7-4291-8716-2906bdddd911",
+      "timestamp": "2026-12-09T07:02:44.292-05:00",
+      "time": "71.974"
+    },
+    "tests": [
+      {
+        "attributes": {
+          "name": "actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends",
+          "classname": "codex-hepta-agentd::native_terminal_capture_durable_driver",
+          "timestamp": "2026-12-09T07:02:44.310-05:00",
+          "time": "1.337"
+        },
+        "failure": [
+          {
+            "message": "Error: NotFound { name: \"codex\", env_keys: [\"CARGO_BIN_EXE_codex\"], fallback: \"assert_cmd fallback failed: Cause: Cargo command not found: /home/qian-qi/work/hepta-cell-split-ef27-20261209/codex-rs/target/debug/codex\\n\\n\" }",
+            "type": "test failure with exit code 101",
+            "text": "Error: NotFound { name: \"codex\", env_keys: [\"CARGO_BIN_EXE_codex\"], fallback: \"assert_cmd fallback failed: Cause: Cargo command not found: /home/qian-qi/work/hepta-cell-split-ef27-20261209/codex-rs/target/debug/codex\\n\\n\" }"
+          },
+          {
+            "text": "Error: NotFound { name: \"codex\", env_keys: [\"CARGO_BIN_EXE_codex\"], fallback: \"assert_cmd fallback failed: Cause: Cargo command not found: /home/qian-qi/work/hepta-cell-split-ef27-20261209/codex-rs/target/debug/codex\\n\\n\" }\n"
+          }
+        ]
+      },
+      {
+        "attributes": {
+          "name": "actual_driver_captures_censored_evidence_and_recovers_cancelled_reply",
+          "classname": "codex-hepta-agentd::native_terminal_capture_driver",
+          "timestamp": "2026-12-09T07:02:44.310-05:00",
+          "time": "1.340"
+        },
+        "failure": [
+          {
+            "message": "Error: NotFound { name: \"codex\", env_keys: [\"CARGO_BIN_EXE_codex\"], fallback: \"assert_cmd fallback failed: Cause: Cargo command not found: /home/qian-qi/work/hepta-cell-split-ef27-20261209/codex-rs/target/debug/codex\\n\\n\" }",
+            "type": "test failure with exit code 101",
+            "text": "Error: NotFound { name: \"codex\", env_keys: [\"CARGO_BIN_EXE_codex\"], fallback: \"assert_cmd fallback failed: Cause: Cargo command not found: /home/qian-qi/work/hepta-cell-split-ef27-20261209/codex-rs/target/debug/codex\\n\\n\" }"
+          },
+          {
+            "text": "Error: NotFound { name: \"codex\", env_keys: [\"CARGO_BIN_EXE_codex\"], fallback: \"assert_cmd fallback failed: Cause: Cargo command not found: /home/qian-qi/work/hepta-cell-split-ef27-20261209/codex-rs/target/debug/codex\\n\\n\" }\n"
+          }
+        ]
+      },
+      {
+        "attributes": {
+          "name": "native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+          "classname": "codex-hepta-infer-worker-host",
+          "timestamp": "2026-12-09T07:02:45.649-05:00",
+          "time": "0.159"
+        },
+        "failure": [
+          {
+            "message": "Error: NotFound { name: \"codex\", env_keys: [\"CARGO_BIN_EXE_codex\"], fallback: \"assert_cmd fallback failed: Cause: Cargo command not found: /home/qian-qi/work/hepta-cell-split-ef27-20261209/codex-rs/target/debug/codex\\n\\n\" }",
+            "type": "test failure with exit code 101",
+            "text": "Error: NotFound { name: \"codex\", env_keys: [\"CARGO_BIN_EXE_codex\"], fallback: \"assert_cmd fallback failed: Cause: Cargo command not found: /home/qian-qi/work/hepta-cell-split-ef27-20261209/codex-rs/target/debug/codex\\n\\n\" }"
+          },
+          {
+            "text": "Error: NotFound { name: \"codex\", env_keys: [\"CARGO_BIN_EXE_codex\"], fallback: \"assert_cmd fallback failed: Cause: Cargo command not found: /home/qian-qi/work/hepta-cell-split-ef27-20261209/codex-rs/target/debug/codex\\n\\n\" }\n"
+          }
+        ]
+      },
+      {
+        "attributes": {
+          "name": "control::tests::health_tracks_real_task_state_and_owner_uds_serves_exact_identity",
+          "classname": "codex-hepta-matrixd",
+          "timestamp": "2026-12-09T07:02:45.810-05:00",
+          "time": "0.433"
+        },
+        "failure": []
+      },
+      {
+        "attributes": {
+          "name": "product_binary_is_single_instance_owner_only_and_bad_frames_are_isolated",
+          "classname": "codex-hepta-supervisor::daemon_product",
+          "timestamp": "2026-12-09T07:02:46.243-05:00",
+          "time": "0.365"
+        },
+        "failure": []
+      },
+      {
+        "attributes": {
+          "name": "cold_history_preserves_outcome_ack_without_claiming_relation_admission",
+          "classname": "codex-hepta-agentd::native_terminal_capture_durable_history",
+          "timestamp": "2026-12-09T07:02:45.648-05:00",
+          "time": "1.100"
+        },
+        "failure": [
+          {
+            "message": "Error: NotFound { name: \"codex\", env_keys: [\"CARGO_BIN_EXE_codex\"], fallback: \"assert_cmd fallback failed: Cause: Cargo command not found: /home/qian-qi/work/hepta-cell-split-ef27-20261209/codex-rs/target/debug/codex\\n\\n\" }",
+            "type": "test failure with exit code 101",
+            "text": "Error: NotFound { name: \"codex\", env_keys: [\"CARGO_BIN_EXE_codex\"], fallback: \"assert_cmd fallback failed: Cause: Cargo command not found: /home/qian-qi/work/hepta-cell-split-ef27-20261209/codex-rs/target/debug/codex\\n\\n\" }"
+          },
+          {
+            "text": "Error: NotFound { name: \"codex\", env_keys: [\"CARGO_BIN_EXE_codex\"], fallback: \"assert_cmd fallback failed: Cause: Cargo command not found: /home/qian-qi/work/hepta-cell-split-ef27-20261209/codex-rs/target/debug/codex\\n\\n\" }\n"
+          }
+        ]
+      },
+      {
+        "attributes": {
+          "name": "paired_fixture_survives_a_closed_probe",
+          "classname": "codex-hepta-supervisor::paired_process_product",
+          "timestamp": "2026-12-09T07:02:46.749-05:00",
+          "time": "0.020"
+        },
+        "failure": []
+      },
+      {
+        "attributes": {
+          "name": "five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash",
+          "classname": "codex-hepta-supervisor::paired_process_product",
+          "timestamp": "2026-12-09T07:02:46.608-05:00",
+          "time": "54.338"
+        },
+        "failure": []
+      },
+      {
+        "attributes": {
+          "name": "two_real_pairs_restart_one_without_peer_pid_churn",
+          "classname": "codex-hepta-supervisor::paired_process_product",
+          "timestamp": "2026-12-09T07:03:40.947-05:00",
+          "time": "15.320"
+        },
+        "failure": []
+      }
+    ]
+  },
+  "logs": {
+    "native-selected.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-selected.stderr": {
+      "bytes": 103983,
+      "sha256": "39f70b48178ff30a4381382073ff438f3e2dc413622b77a4e88fa5ce1dc64da1"
+    }
+  }
+}

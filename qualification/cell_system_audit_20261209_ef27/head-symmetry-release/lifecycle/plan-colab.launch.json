@@ -1,0 +1,33 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-c",
+      "import sys,json,hashlib,pathlib,subprocess,os\nx=json.load(sys.stdin);b=x['source'].encode();assert len(b)==x['bytes'];assert hashlib.sha256(b).hexdigest()==x['sha256']\nd=pathlib.Path('/home/qian-qi/work/hepta-head-release-ef27-20261209-v1');d.mkdir(mode=0o700,exist_ok=True);p=d/'source.py'\nif p.exists():assert p.read_bytes()==b\nelse:p.write_bytes(b)\nprint(json.dumps({'uploaded_bytes':len(b),'sha256':x['sha256'],'path':str(p)}),flush=True)\nc=['/home/qian-qi/.local/bin/hepta-compute','plan','--request-id','hepta-head-release-ef27-20261209-v1','--source',str(p),'--provider','colab','--account','tomas','--accelerator','cpu','--timeout','120','--artifact','head-symmetry-release-results.tar.gz','--json']\nr=subprocess.run(c,capture_output=True,text=True,timeout=180)\n(d/'plan.stdout.json').write_text(r.stdout);(d/'plan.stderr').write_text(r.stderr)\nprint(r.stdout,flush=True);print(r.stderr,file=sys.stderr,flush=True);raise SystemExit(r.returncode)\n"
+    ],
+    "created_unix_ms": 1796818656786,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a25abcde12-e37d-22dae",
+    "idempotency_key": "ef27-head-release-v1-upload-plan",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25abcde12-e37d-22dae",
+    "request_digest": "e2c0c981f10b09903f2b65ba6b64165e3f048608824cb14cca0893401286bd70",
+    "request_fingerprint": 16339281008032156000,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a25abcde12-e37d-22dae"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a25abcde12-e37d-22dae"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

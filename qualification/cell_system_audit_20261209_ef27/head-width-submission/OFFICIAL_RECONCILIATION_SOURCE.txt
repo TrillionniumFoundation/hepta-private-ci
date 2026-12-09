@@ -1,0 +1,125 @@
+SOURCE_ID kaggle_create_only.py 19000 cf47a57c22447a2b018d9613dc4b52a6b7bfa30eb76a6a0f930a8d5a11f7d5d1
+FUNCTION kaggle_create_only.py receipt 107 110
+107:    def receipt(self,record,**extra):
+108:        result=super().receipt(record,**extra)
+109:        if "creation_protocol"in record:result["creation_protocol"]=record["creation_protocol"]
+110:        return result
+FUNCTION kaggle_create_only.py resume 112 121
+112:    def resume(self,request_id):
+113:        # Keep original legacy reconciliation. A new protocol must never accept
+114:        # a version >1 from a contradictory retained response.
+115:        with self.ledger.locked(request_id):
+116:            record=self.ledger.load(request_id)
+117:            if record.get("creation_protocol")==PROTOCOL:
+118:                for _,payload in self.ledger.submission_responses(request_id):
+119:                    if positive_int(attr(payload,"versionNumber","version_number")) not in (None,1):
+120:                        raise AdapterError("CREATE_ONLY_ACK_VERSION_CONFLICT","Original targetless response did not prove a first version.")
+121:        return super().resume(request_id)
+SOURCE_ID kaggle_jobs.py 66760 5d509f9dff6498aadae56527752f70aeede62388f67b5e43605ede88c5fb85ef
+FUNCTION kaggle_jobs.py _account_for 410 417
+410:    def _account_for(self, record):
+411:        active = self.transport.account()
+412:        if active.get("username") != record["account"].get("username"):
+413:            raise AdapterError("ACCOUNT_MISMATCH", "The active Kaggle account does not own this recorded request.")
+414:        old_id, new_id = record["account"].get("user_id"), active.get("user_id")
+415:        if old_id is not None and new_id is not None and old_id != new_id:
+416:            raise AdapterError("ACCOUNT_MISMATCH", "The active Kaggle account identity changed.")
+417:        return active
+FUNCTION kaggle_jobs.py _check_source_identity 548 559
+548:    def _check_source_identity(self, record, response):
+549:        metadata, blob = response.get("metadata", {}), response.get("blob", {})
+550:        if metadata.get("ref") != record["notebook_ref"]:
+551:            raise AdapterError("NOTEBOOK_IDENTITY_MISMATCH", "Kaggle notebook reference does not match the recorded request.")
+552:        if record.get("kernel_id") is not None and positive_int(metadata.get("id")) != record["kernel_id"]:
+553:            raise AdapterError("NOTEBOOK_IDENTITY_MISMATCH", "Kaggle notebook ID changed; a reused reference is not the original notebook.")
+554:        if attr(metadata, "isPrivate", "is_private") is not True:
+555:            raise AdapterError("PRIVACY_MISMATCH", "Kaggle did not confirm that this notebook is private.")
+556:        source = blob.get("source")
+557:        if not isinstance(source, str) or hashlib.sha256(source.encode()).hexdigest() != record["intent"]["source_sha256"]:
+558:            raise AdapterError("SOURCE_IDENTITY_MISMATCH", "Kaggle source does not exactly match the frozen request.")
+559:        record["identity_verified"] = True
+FUNCTION kaggle_jobs.py status 574 576
+574:    def status(self, request_id):
+575:        with self.ledger.locked(request_id):
+576:            return self._status(self.ledger.load(request_id))
+FUNCTION kaggle_jobs.py resume 578 631
+578:    def resume(self, request_id):
+579:        with self.ledger.locked(request_id):
+580:            record = self.ledger.load(request_id)
+581:            self._account_for(record)
+582:            if record["submission_state"] in {"UNKNOWN", "SUBMITTING"}:
+583:                record["submission_state"] = "UNKNOWN"
+584:                receipts = self.ledger.submission_responses(request_id)
+585:                proven = []
+586:                for sequence, payload in receipts:
+587:                    version = positive_int(attr(payload, "versionNumber", "version_number"))
+588:                    kernel_id = positive_int(attr(payload, "kernelId", "kernel_id"))
+589:                    if not payload.get("error") and bound_response_ref(payload.get("ref"), record["notebook_ref"]) == record["notebook_ref"] and version and kernel_id:
+590:                        proven.append((sequence, payload, version, kernel_id))
+591:                identities = {(item[2], item[3]) for item in proven}
+592:                if len(identities) > 1:
+593:                    raise AdapterError("SUBMISSION_RECEIPT_CONFLICT", "Durable SaveKernel receipts disagree about the original execution identity.")
+594:                if proven:
+595:                    sequence, acknowledged, version, kernel_id = proven[0]
+596:                    candidate = dict(record, notebook_version=version, kernel_id=kernel_id)
+597:                    pinned = self.transport.call("get", self.ref_params(candidate))
+598:                    self._check_source_identity(candidate, pinned)
+599:                    record.update(notebook_version=version, kernel_id=kernel_id, identity_verified=True)
+600:                    self._bind_explicit_session(record, acknowledged, "SaveKernel.durable_response")
+601:                    self._bind_explicit_session(record, pinned, "GetKernel.pinned.response")
+602:                    invalid = {k: v for k, v in acknowledged.items() if k.startswith("invalid") and v}
+603:                    record["submission_state"] = "ACCEPTED_WITH_INVALID_INPUTS" if invalid else "ACCEPTED"
+604:                    record["remote_submission_state"] = "ACKNOWLEDGED"
+605:                    record["remote_effect_unknown"] = False
+606:                    record.pop("last_error", None)
+607:                    if invalid: record["invalid_inputs"] = scrub(invalid)
+608:                    self.ledger.event(record, "original_submission_reconciled", {"submit_receipt_sequence": sequence, "submit_response_sha256": digest(acknowledged), "pinned_response_sha256": digest(pinned)})
+609:                    result = self._status(record)
+610:                    result.update(remote_submission_replayed=False, reconciled=True)
+611:                    return result
+612:                try: response = self.transport.call("get", self.ref_params(record, pinned=False))
+613:                except RemoteError as exc:
+614:                    if exc.status != 404: raise
+615:                    record["submission_state"] = "UNKNOWN"
+616:                    self.ledger.event(record, "reconcile_not_found", {"meaning": "No visible notebook; this does not authorize resubmission."})
+617:                    return self.receipt(record, remote_submission_replayed=False, reconciled=False)
+618:                # Same source may have been saved again as another version. This is
+619:                # only an observed candidate, never evidence of our original run.
+620:                self._check_source_identity(dict(record), response)
+621:                metadata = response.get("metadata", {})
+622:                version = positive_int(attr(metadata, "currentVersionNumber", "current_version_number"))
+623:                candidate = {"notebook_ref": record["notebook_ref"], "latest_version_observed": version,
+624:                             "source_matches": True, "original_execution_proven": False}
+625:                record["identity_verified"] = False
+626:                self.ledger.event(record, "unbound_submission_candidate_observed", {**candidate, "response_sha256": digest(response)})
+627:                return self.receipt(record, remote_submission_replayed=False, reconciled=False, candidate=candidate,
+628:                                    recovery_blocker="Original version is absent from durable SaveKernel response evidence; latest cannot identify it.")
+629:            result = self._status(record)
+630:            result.update({"remote_submission_replayed": False, "reconciled": record["submission_state"] in {"ACCEPTED", "ACCEPTED_WITH_INVALID_INPUTS"}})
+631:            return result
+SOURCE_ID kaggle_transport.py 24673 28f4183a8c541077c85c3a0e04d7a0a2b84b7e6736ad06ddf79a9226155e710a
+METHODS [('remember_secret', 54, 56), ('_public_url', 59, 75), ('scrub', 78, 93), ('safe_http_error_diagnostics', 96, 123), ('atomic_json', 126, 141), ('private_read', 144, 159), ('sdk_payload', 185, 208), ('dependency_versions', 211, 216), ('__init__', 40, 42), ('as_dict', 44, 45), ('__init__', 49, 51), ('redirect_request', 163, 164), ('__init__', 220, 231), ('_request', 233, 264), ('_load_credentials', 266, 332), ('_verify_expected_account', 334, 338), ('account', 340, 357), ('call', 359, 361), ('_download_url', 364, 371), ('download', 373, 419)]
+SOURCE_ID hepta_kaggle.py 10637 a7c0f17d16f1f7cde6a8687998f1d471f1b5f20db35a5bb2905ef862e0efc3de
+CLI_IMPORTS [(8, 'from kaggle_transport import AdapterError, KaggleTransport, SDK_SNAPSHOT, dependency_versions, scrub'), (9, 'from kaggle_create_only import CreateOnlyKaggleAdapter as KaggleAdapter, submission_readiness')]
+97:            if a.live:
+98:                try: out["authorization"] = transport.account()
+99:                except AdapterError as exc: out["authorization"] = {"authenticated": False, "error": exc.as_dict()}
+100:        elif a.command.startswith("input-"):
+101:            inputs = PrivateDatasetAdapter(transport, a.state_dir, router_lease=router_lease)
+102:            if a.command == "input-prepare":
+103:                out = inputs.prepare(a.request_id, a.task_id, a.task_intent_sha256, a.manifest,
+104:                                     a.expected_manifest_sha256, a.expected_account_identity_sha256)
+105:            else:
+106:                out = inputs.advance(a.request_id, observe_only=a.command == "input-observe")
+107:        elif a.command == "account": out = transport.account()
+139:        if a.command in ("status", "wait", "resume") and out.get("remote_state") == "ERROR": return 4
+140:        return 0
+141:    except AdapterError as exc:
+142:        print(json.dumps({"ok": False, "error": exc.as_dict()}, ensure_ascii=False))
+143:        return 3 if exc.code.startswith("AUTH") else 1
+144:    except KeyboardInterrupt:
+145:        print(json.dumps({"ok": False, "error": {"code": "INTERRUPTED", "message": "Local observation stopped; no remote cancellation is implied."}})); return 130
+146:    except Exception as exc:
+147:        print(json.dumps({"ok": False, "error": {"code": "UNEXPECTED_ERROR", "message": "Adapter failed without exposing upstream details.", "type": type(exc).__name__}})); return 1
+148:
+149:

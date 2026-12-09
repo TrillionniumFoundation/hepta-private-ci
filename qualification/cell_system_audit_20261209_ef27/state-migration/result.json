@@ -1,0 +1,2103 @@
+{
+  "cases": [
+    {
+      "checks": {
+        "adam_m_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 3.469446951953614e-18,
+          "maximum_tolerance_ratio": 8.980209316550721e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "adam_params_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 3.469446951953614e-18,
+          "maximum_tolerance_ratio": 4.5692885248461886e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "adam_v_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 6.776263578034403e-21,
+          "maximum_tolerance_ratio": 3.377116850604658e-10,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "gradient_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 4.163336342344337e-17,
+          "maximum_tolerance_ratio": 6.122236165578869e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "loss_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 4.163336342344337e-17,
+          "maximum_tolerance_ratio": 9.055231933700527e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "state_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        }
+      },
+      "cpu_seconds": 0.025214561000000024,
+      "full_gradient_norm": 0.3030895548343245,
+      "kind": "gru",
+      "negative_control_differences": {
+        "reset_moments_and_step": 0.0010366293997012554,
+        "unmapped_hidden": 0.15165141288324557,
+        "unmapped_moments": 0.005330141271365399,
+        "zero_hidden": 0.3790940183484567
+      },
+      "parameter_count": 139,
+      "scalar_checks": {
+        "optimizer_step_preserved": true,
+        "parameter_map_inverse_exact": true,
+        "parent_unchanged": true,
+        "warm_optimizer_nonzero": true,
+        "wrapper_stale_state_rejected": true
+      },
+      "seed": 41,
+      "status": "passed",
+      "training_receipt": {
+        "batch_episodes": 6,
+        "candidate_optimizer_sha256": "75333aacaab824e10aebef2b453c14e63216bdd0ae6f24e2e4c3974e06a6f6cf",
+        "candidate_weights_sha256": "13ff9c531424c5f5400d25bba07cf89f3718c8c82bcaa27c1b6504a82aab79c3",
+        "cell_id": "migration-research",
+        "config_sha256": "55bcd413b2e4c0646dc1d9191e3070a013c7d30ba6d932e3f940f28ec8935275",
+        "data_sha256": "7aa9ee1368ca0cf4c0f9ec25bacae2d3df360da5e885ead2216b2085141e08d3",
+        "energy_joules": null,
+        "episode_state": "fresh for every complete batch and optimizer update",
+        "events_per_episode": 8,
+        "gradient_norm_cap": 0.25,
+        "learning_rate": 0.003,
+        "losses": [
+          1.0001965716111578,
+          0.9942638217081587,
+          0.988471813823994
+        ],
+        "measurement_scope": "local candidate copy and episode fitting; excludes caller data preparation and serving",
+        "optimizer": "adam",
+        "parent_optimizer_sha256": "421a4327239202d031bae297447b94c63b02011f439baf7be776d81cd3f06949",
+        "parent_weights_sha256": "55b7fa849fb9f96049e2eaed0146d6c728384e852211e305c24b59387606dafa",
+        "peak_ram_bytes": null,
+        "peak_vram_bytes": null,
+        "process_cpu_seconds": 0.006782472000000039,
+        "requested_updates": 3,
+        "resources": {
+          "energy_joules": null,
+          "optimizer_array_bytes": 2224,
+          "parameter_array_bytes": 1112,
+          "parameters": 139,
+          "peak_ram_bytes": null,
+          "peak_vram_bytes": null,
+          "persistent_state_array_bytes": 32,
+          "serialized_state_bytes": 318
+        },
+        "schema": "hepta.cell.temporal-training.v1",
+        "status": "completed_candidate_only",
+        "upstream_commit": "3959aac6829a345ef674b7901cbdd62316305d89",
+        "validated_updates": 3,
+        "wall_seconds": 0.017280725000034636
+      },
+      "wall_seconds": 0.03588333900000862,
+      "wrapper_rejection": "state owner, configuration, weights or episode mismatch; reset required"
+    },
+    {
+      "checks": {
+        "adam_m_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 6.938893903907228e-18,
+          "maximum_tolerance_ratio": 9.517804740415356e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "adam_params_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "adam_v_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 6.776263578034403e-21,
+          "maximum_tolerance_ratio": 3.3774172315907103e-10,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "gradient_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 4.85722573273506e-17,
+          "maximum_tolerance_ratio": 5.538994400193285e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "loss_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 2.220446049250313e-16,
+          "maximum_tolerance_ratio": 1.21570766155389e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 5.551115123125783e-17,
+          "maximum_tolerance_ratio": 6.07606147758903e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "state_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 2.7755575615628914e-17,
+          "maximum_tolerance_ratio": 9.246501320208931e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        }
+      },
+      "cpu_seconds": 0.021013475000000004,
+      "full_gradient_norm": 0.28425993452230874,
+      "kind": "gru",
+      "negative_control_differences": {
+        "reset_moments_and_step": 0.004784279388861459,
+        "unmapped_hidden": 0.16470901173388355,
+        "unmapped_moments": 0.0054381768068066105,
+        "zero_hidden": 0.08391776554113972
+      },
+      "parameter_count": 139,
+      "scalar_checks": {
+        "optimizer_step_preserved": true,
+        "parameter_map_inverse_exact": true,
+        "parent_unchanged": true,
+        "warm_optimizer_nonzero": true,
+        "wrapper_stale_state_rejected": true
+      },
+      "seed": 67,
+      "status": "passed",
+      "training_receipt": {
+        "batch_episodes": 6,
+        "candidate_optimizer_sha256": "0a9361379cb89d5d678cfec5faa58c23151a38917ced29c6ae9d4d3b72c5c2a9",
+        "candidate_weights_sha256": "32c7c314ff9707d7e627fba024cb521609416f24a0dfaef2e41fb5ddcba73af6",
+        "cell_id": "migration-research",
+        "config_sha256": "74764ea1913a955ee74d2832ef7938d3a0783b7497b7cf7960314719caf6c443",
+        "data_sha256": "7aa9ee1368ca0cf4c0f9ec25bacae2d3df360da5e885ead2216b2085141e08d3",
+        "energy_joules": null,
+        "episode_state": "fresh for every complete batch and optimizer update",
+        "events_per_episode": 8,
+        "gradient_norm_cap": 0.25,
+        "learning_rate": 0.003,
+        "losses": [
+          0.91987850224667,
+          0.9142033598573238,
+          0.9086561633958732
+        ],
+        "measurement_scope": "local candidate copy and episode fitting; excludes caller data preparation and serving",
+        "optimizer": "adam",
+        "parent_optimizer_sha256": "421a4327239202d031bae297447b94c63b02011f439baf7be776d81cd3f06949",
+        "parent_weights_sha256": "5b0e177d71f6e6c19209d6e7a5278246a046245595a5fb0fd66ba395d73bbbee",
+        "peak_ram_bytes": null,
+        "peak_vram_bytes": null,
+        "process_cpu_seconds": 0.005912942000000032,
+        "requested_updates": 3,
+        "resources": {
+          "energy_joules": null,
+          "optimizer_array_bytes": 2224,
+          "parameter_array_bytes": 1112,
+          "parameters": 139,
+          "peak_ram_bytes": null,
+          "peak_vram_bytes": null,
+          "persistent_state_array_bytes": 32,
+          "serialized_state_bytes": 318
+        },
+        "schema": "hepta.cell.temporal-training.v1",
+        "status": "completed_candidate_only",
+        "upstream_commit": "3959aac6829a345ef674b7901cbdd62316305d89",
+        "validated_updates": 3,
+        "wall_seconds": 0.005912679000005028
+      },
+      "wall_seconds": 0.021012951999978213,
+      "wrapper_rejection": "state owner, configuration, weights or episode mismatch; reset required"
+    },
+    {
+      "checks": {
+        "adam_m_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 6.938893903907228e-18,
+          "maximum_tolerance_ratio": 9.354582599342132e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "adam_params_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 2.7755575615628914e-17,
+          "maximum_tolerance_ratio": 8.650447417249687e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "adam_v_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 6.776263578034403e-21,
+          "maximum_tolerance_ratio": 3.3768055107759557e-10,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "gradient_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 8.326672684688674e-17,
+          "maximum_tolerance_ratio": 7.006895571548324e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "loss_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 5.551115123125783e-17,
+          "maximum_tolerance_ratio": 5.258584727334785e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 6.938893903907228e-18,
+          "maximum_tolerance_ratio": 1.996064793452531e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "state_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 5.551115123125783e-17,
+          "maximum_tolerance_ratio": 3.1788605090098176e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        }
+      },
+      "cpu_seconds": 0.029706463999999988,
+      "full_gradient_norm": 0.4394619764035591,
+      "kind": "gru",
+      "negative_control_differences": {
+        "reset_moments_and_step": 0.004697406412763584,
+        "unmapped_hidden": 0.2607527292157354,
+        "unmapped_moments": 0.005358376438446832,
+        "zero_hidden": 0.12729418591761732
+      },
+      "parameter_count": 139,
+      "scalar_checks": {
+        "optimizer_step_preserved": true,
+        "parameter_map_inverse_exact": true,
+        "parent_unchanged": true,
+        "warm_optimizer_nonzero": true,
+        "wrapper_stale_state_rejected": true
+      },
+      "seed": 101,
+      "status": "passed",
+      "training_receipt": {
+        "batch_episodes": 6,
+        "candidate_optimizer_sha256": "d9895eabd393acd3290951261c37d2c68b6389c085c23315df3982cbfe5f1edf",
+        "candidate_weights_sha256": "9f386e1e0e0a4de25f7a248009d0d711301c485520d66ea6691806f3ce525f6d",
+        "cell_id": "migration-research",
+        "config_sha256": "5851b749a72b68bb4abcb3fa020e1bb58be5ea9dba0807773f96271ab27347dd",
+        "data_sha256": "7aa9ee1368ca0cf4c0f9ec25bacae2d3df360da5e885ead2216b2085141e08d3",
+        "energy_joules": null,
+        "episode_state": "fresh for every complete batch and optimizer update",
+        "events_per_episode": 8,
+        "gradient_norm_cap": 0.25,
+        "learning_rate": 0.003,
+        "losses": [
+          1.0017879663727887,
+          0.9934743070441006,
+          0.9854457080024471
+        ],
+        "measurement_scope": "local candidate copy and episode fitting; excludes caller data preparation and serving",
+        "optimizer": "adam",
+        "parent_optimizer_sha256": "421a4327239202d031bae297447b94c63b02011f439baf7be776d81cd3f06949",
+        "parent_weights_sha256": "17085951c8a560f60e99336e73dda9843859bc0ce1ee168daac0977d559be043",
+        "peak_ram_bytes": null,
+        "peak_vram_bytes": null,
+        "process_cpu_seconds": 0.010618595000000008,
+        "requested_updates": 3,
+        "resources": {
+          "energy_joules": null,
+          "optimizer_array_bytes": 2224,
+          "parameter_array_bytes": 1112,
+          "parameters": 139,
+          "peak_ram_bytes": null,
+          "peak_vram_bytes": null,
+          "persistent_state_array_bytes": 32,
+          "serialized_state_bytes": 318
+        },
+        "schema": "hepta.cell.temporal-training.v1",
+        "status": "completed_candidate_only",
+        "upstream_commit": "3959aac6829a345ef674b7901cbdd62316305d89",
+        "validated_updates": 3,
+        "wall_seconds": 0.010622597999997652
+      },
+      "wall_seconds": 0.029751372000021092,
+      "wrapper_rejection": "state owner, configuration, weights or episode mismatch; reset required"
+    },
+    {
+      "checks": {
+        "adam_m_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.734723475976807e-18,
+          "maximum_tolerance_ratio": 5.4382821739822244e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "adam_params_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.734723475976807e-18,
+          "maximum_tolerance_ratio": 4.6571388911530124e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "adam_v_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 3.3881317890172014e-21,
+          "maximum_tolerance_ratio": 1.6898635837942103e-10,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "gradient_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 2.7755575615628914e-17,
+          "maximum_tolerance_ratio": 2.8936990883209117e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "loss_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.1102230246251565e-16,
+          "maximum_tolerance_ratio": 8.605164148611998e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "state_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.3877787807814457e-17,
+          "maximum_tolerance_ratio": 1.0891578255363147e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        }
+      },
+      "cpu_seconds": 0.020915989999999995,
+      "full_gradient_norm": 0.327178501321845,
+      "kind": "gru",
+      "negative_control_differences": {
+        "reset_moments_and_step": 0.005108711741790062,
+        "unmapped_hidden": 0.5133165139018708,
+        "unmapped_moments": 0.005380656264210467,
+        "zero_hidden": 0.3709026516850105
+      },
+      "parameter_count": 139,
+      "scalar_checks": {
+        "optimizer_step_preserved": true,
+        "parameter_map_inverse_exact": true,
+        "parent_unchanged": true,
+        "warm_optimizer_nonzero": true,
+        "wrapper_stale_state_rejected": true
+      },
+      "seed": 137,
+      "status": "passed",
+      "training_receipt": {
+        "batch_episodes": 6,
+        "candidate_optimizer_sha256": "74b2faadd1e4b7933578cebd83661f42dae7dc12967eb1c3cddab14df402a773",
+        "candidate_weights_sha256": "f28bc70e8e45899ad10cbd010f75218d1b206e10178011c3bb94610bfde5f735",
+        "cell_id": "migration-research",
+        "config_sha256": "45ac405277ce6ab014ae1824777b70769dda49941404ef2e1526173dc2fdf92a",
+        "data_sha256": "7aa9ee1368ca0cf4c0f9ec25bacae2d3df360da5e885ead2216b2085141e08d3",
+        "energy_joules": null,
+        "episode_state": "fresh for every complete batch and optimizer update",
+        "events_per_episode": 8,
+        "gradient_norm_cap": 0.25,
+        "learning_rate": 0.003,
+        "losses": [
+          0.7572729082873833,
+          0.7509343745256201,
+          0.7447070720791006
+        ],
+        "measurement_scope": "local candidate copy and episode fitting; excludes caller data preparation and serving",
+        "optimizer": "adam",
+        "parent_optimizer_sha256": "421a4327239202d031bae297447b94c63b02011f439baf7be776d81cd3f06949",
+        "parent_weights_sha256": "39caf5d9d2ca54a0a3e28698cb45ffefe787443c3fcfded3adbdec3d4495a842",
+        "peak_ram_bytes": null,
+        "peak_vram_bytes": null,
+        "process_cpu_seconds": 0.005738916000000094,
+        "requested_updates": 3,
+        "resources": {
+          "energy_joules": null,
+          "optimizer_array_bytes": 2224,
+          "parameter_array_bytes": 1112,
+          "parameters": 139,
+          "peak_ram_bytes": null,
+          "peak_vram_bytes": null,
+          "persistent_state_array_bytes": 32,
+          "serialized_state_bytes": 318
+        },
+        "schema": "hepta.cell.temporal-training.v1",
+        "status": "completed_candidate_only",
+        "upstream_commit": "3959aac6829a345ef674b7901cbdd62316305d89",
+        "validated_updates": 3,
+        "wall_seconds": 0.005737489000011919
+      },
+      "wall_seconds": 0.02091597099996534,
+      "wrapper_rejection": "state owner, configuration, weights or episode mismatch; reset required"
+    },
+    {
+      "checks": {
+        "adam_m_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 6.938893903907228e-18,
+          "maximum_tolerance_ratio": 1.2000882999679357e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "adam_params_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 2.7755575615628914e-17,
+          "maximum_tolerance_ratio": 8.807545856155974e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "adam_v_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.3552527156068805e-20,
+          "maximum_tolerance_ratio": 6.74848795645973e-10,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "gradient_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 5.551115123125783e-17,
+          "maximum_tolerance_ratio": 6.98514813518779e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "loss_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 8.326672684688674e-17,
+          "maximum_tolerance_ratio": 4.0718759862583956e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 5.551115123125783e-17,
+          "maximum_tolerance_ratio": 1.1481825340826086e-06,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.3877787807814457e-17,
+          "maximum_tolerance_ratio": 1.1398963992929097e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "state_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 5.551115123125783e-17,
+          "maximum_tolerance_ratio": 8.453073641584892e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        }
+      },
+      "cpu_seconds": 0.022093578999999974,
+      "full_gradient_norm": 0.26036518661881813,
+      "kind": "gru",
+      "negative_control_differences": {
+        "reset_moments_and_step": 0.004980770070077467,
+        "unmapped_hidden": 0.11583757443706844,
+        "unmapped_moments": 0.005440284539353857,
+        "zero_hidden": 0.05591472925256541
+      },
+      "parameter_count": 139,
+      "scalar_checks": {
+        "optimizer_step_preserved": true,
+        "parameter_map_inverse_exact": true,
+        "parent_unchanged": true,
+        "warm_optimizer_nonzero": true,
+        "wrapper_stale_state_rejected": true
+      },
+      "seed": 173,
+      "status": "passed",
+      "training_receipt": {
+        "batch_episodes": 6,
+        "candidate_optimizer_sha256": "522cd75fb0604efa1d7050cd1e0de0e198121b920280821ac82a752b1a784086",
+        "candidate_weights_sha256": "9c39dc6c72f729bc4bf0033f33cab7da2bbc14c50a0a7660df3a39d6e17de669",
+        "cell_id": "migration-research",
+        "config_sha256": "bada61f6b0492451d806662ca9128e17d4cfc1deb3c10cf5312dd7331bc58ffb",
+        "data_sha256": "7aa9ee1368ca0cf4c0f9ec25bacae2d3df360da5e885ead2216b2085141e08d3",
+        "energy_joules": null,
+        "episode_state": "fresh for every complete batch and optimizer update",
+        "events_per_episode": 8,
+        "gradient_norm_cap": 0.25,
+        "learning_rate": 0.003,
+        "losses": [
+          0.9325971562085431,
+          0.9267783746662365,
+          0.9212333030963182
+        ],
+        "measurement_scope": "local candidate copy and episode fitting; excludes caller data preparation and serving",
+        "optimizer": "adam",
+        "parent_optimizer_sha256": "421a4327239202d031bae297447b94c63b02011f439baf7be776d81cd3f06949",
+        "parent_weights_sha256": "9d474608ddcd4fbd07cdc379ceda18dcada75781b280945e2081d29da1550f66",
+        "peak_ram_bytes": null,
+        "peak_vram_bytes": null,
+        "process_cpu_seconds": 0.006075323000000021,
+        "requested_updates": 3,
+        "resources": {
+          "energy_joules": null,
+          "optimizer_array_bytes": 2224,
+          "parameter_array_bytes": 1112,
+          "parameters": 139,
+          "peak_ram_bytes": null,
+          "peak_vram_bytes": null,
+          "persistent_state_array_bytes": 32,
+          "serialized_state_bytes": 318
+        },
+        "schema": "hepta.cell.temporal-training.v1",
+        "status": "completed_candidate_only",
+        "upstream_commit": "3959aac6829a345ef674b7901cbdd62316305d89",
+        "validated_updates": 3,
+        "wall_seconds": 0.0060739440000361355
+      },
+      "wall_seconds": 0.02211870399997906,
+      "wrapper_rejection": "state owner, configuration, weights or episode mismatch; reset required"
+    },
+    {
+      "checks": {
+        "adam_m_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 3.469446951953614e-18,
+          "maximum_tolerance_ratio": 6.159034536354508e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "adam_params_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.734723475976807e-18,
+          "maximum_tolerance_ratio": 3.956741137323483e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "adam_v_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 3.3881317890172014e-21,
+          "maximum_tolerance_ratio": 1.692010241774849e-10,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "gradient_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 2.7755575615628914e-17,
+          "maximum_tolerance_ratio": 3.24606914319988e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "loss_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 5.551115123125783e-17,
+          "maximum_tolerance_ratio": 1.1241237154577058e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "state_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        }
+      },
+      "cpu_seconds": 0.01760264899999997,
+      "full_gradient_norm": 0.41398191973482196,
+      "kind": "diag_ssm",
+      "negative_control_differences": {
+        "reset_moments_and_step": 0.004495039340505363,
+        "unmapped_hidden": 0.4276025815379646,
+        "unmapped_moments": 0.005117860026767618,
+        "zero_hidden": 0.16796399239812745
+      },
+      "parameter_count": 63,
+      "scalar_checks": {
+        "optimizer_step_preserved": true,
+        "parameter_map_inverse_exact": true,
+        "parent_unchanged": true,
+        "warm_optimizer_nonzero": true,
+        "wrapper_stale_state_rejected": true
+      },
+      "seed": 41,
+      "status": "passed",
+      "training_receipt": {
+        "batch_episodes": 6,
+        "candidate_optimizer_sha256": "08375f0231cbeac120787c39208799c46e8dd370a8e32c4fe8f2402b81821ceb",
+        "candidate_weights_sha256": "dc2d6bde2b98be47c3ffc7125ee75172c9e53d895cd74513a7b52df505f4dbee",
+        "cell_id": "migration-research",
+        "config_sha256": "593781c0c041d31e30ef409abe9711edd42010a6e5af598db8bb08b8d1caca84",
+        "data_sha256": "7aa9ee1368ca0cf4c0f9ec25bacae2d3df360da5e885ead2216b2085141e08d3",
+        "energy_joules": null,
+        "episode_state": "fresh for every complete batch and optimizer update",
+        "events_per_episode": 8,
+        "gradient_norm_cap": 0.25,
+        "learning_rate": 0.003,
+        "losses": [
+          0.9525429742949948,
+          0.9454746558832587,
+          0.9386164221048751
+        ],
+        "measurement_scope": "local candidate copy and episode fitting; excludes caller data preparation and serving",
+        "optimizer": "adam",
+        "parent_optimizer_sha256": "866a19195c1f7fe94b0695b3171a3a974900e7bef25473f500ee25d623e7b7dd",
+        "parent_weights_sha256": "92ebee952962d4b8e5da454b375e5214e3826ffed20022815f112f9f893d9bce",
+        "peak_ram_bytes": null,
+        "peak_vram_bytes": null,
+        "process_cpu_seconds": 0.003395973999999913,
+        "requested_updates": 3,
+        "resources": {
+          "energy_joules": null,
+          "optimizer_array_bytes": 1008,
+          "parameter_array_bytes": 504,
+          "parameters": 63,
+          "peak_ram_bytes": null,
+          "peak_vram_bytes": null,
+          "persistent_state_array_bytes": 32,
+          "serialized_state_bytes": 318
+        },
+        "schema": "hepta.cell.temporal-training.v1",
+        "status": "completed_candidate_only",
+        "upstream_commit": "3959aac6829a345ef674b7901cbdd62316305d89",
+        "validated_updates": 3,
+        "wall_seconds": 0.0033943950000434597
+      },
+      "wall_seconds": 0.01760407500000838,
+      "wrapper_rejection": "state owner, configuration, weights or episode mismatch; reset required"
+    },
+    {
+      "checks": {
+        "adam_m_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.734723475976807e-18,
+          "maximum_tolerance_ratio": 4.369667333058735e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "adam_params_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.734723475976807e-18,
+          "maximum_tolerance_ratio": 3.943248219164543e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "adam_v_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 3.3881317890172014e-21,
+          "maximum_tolerance_ratio": 1.6895661637242506e-10,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "gradient_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.3877787807814457e-17,
+          "maximum_tolerance_ratio": 3.013628119551297e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "loss_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.1102230246251565e-16,
+          "maximum_tolerance_ratio": 6.352715432016339e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 5.551115123125783e-17,
+          "maximum_tolerance_ratio": 4.6236573971863845e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "state_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        }
+      },
+      "cpu_seconds": 0.013095241000000035,
+      "full_gradient_norm": 0.23408746629247312,
+      "kind": "diag_ssm",
+      "negative_control_differences": {
+        "reset_moments_and_step": 0.004360745004243216,
+        "unmapped_hidden": 0.3490080562254552,
+        "unmapped_moments": 0.005417962448752922,
+        "zero_hidden": 0.22899707164435246
+      },
+      "parameter_count": 63,
+      "scalar_checks": {
+        "optimizer_step_preserved": true,
+        "parameter_map_inverse_exact": true,
+        "parent_unchanged": true,
+        "warm_optimizer_nonzero": true,
+        "wrapper_stale_state_rejected": true
+      },
+      "seed": 67,
+      "status": "passed",
+      "training_receipt": {
+        "batch_episodes": 6,
+        "candidate_optimizer_sha256": "5244c14225821f833b136bb7168944bd83684778a6e961d1898bc94e151fe085",
+        "candidate_weights_sha256": "1b4e94f7219008e6a09ff68cec6dbf0d5a176144447845ae007084c24a3c534a",
+        "cell_id": "migration-research",
+        "config_sha256": "c8afb2532369eb204d88b2236d474e4816a614f837aac7c4bc15cfc54c28e070",
+        "data_sha256": "7aa9ee1368ca0cf4c0f9ec25bacae2d3df360da5e885ead2216b2085141e08d3",
+        "energy_joules": null,
+        "episode_state": "fresh for every complete batch and optimizer update",
+        "events_per_episode": 8,
+        "gradient_norm_cap": 0.25,
+        "learning_rate": 0.003,
+        "losses": [
+          0.875711991099561,
+          0.8717201234875558,
+          0.8677551084291762
+        ],
+        "measurement_scope": "local candidate copy and episode fitting; excludes caller data preparation and serving",
+        "optimizer": "adam",
+        "parent_optimizer_sha256": "866a19195c1f7fe94b0695b3171a3a974900e7bef25473f500ee25d623e7b7dd",
+        "parent_weights_sha256": "789fee8b2a96026600cd118abd537dbf878fe9ea37d9bf461f7b6c8ce34d4b32",
+        "peak_ram_bytes": null,
+        "peak_vram_bytes": null,
+        "process_cpu_seconds": 0.0034350599999999343,
+        "requested_updates": 3,
+        "resources": {
+          "energy_joules": null,
+          "optimizer_array_bytes": 1008,
+          "parameter_array_bytes": 504,
+          "parameters": 63,
+          "peak_ram_bytes": null,
+          "peak_vram_bytes": null,
+          "persistent_state_array_bytes": 32,
+          "serialized_state_bytes": 318
+        },
+        "schema": "hepta.cell.temporal-training.v1",
+        "status": "completed_candidate_only",
+        "upstream_commit": "3959aac6829a345ef674b7901cbdd62316305d89",
+        "validated_updates": 3,
+        "wall_seconds": 0.0034349100000099497
+      },
+      "wall_seconds": 0.01309538500004237,
+      "wrapper_rejection": "state owner, configuration, weights or episode mismatch; reset required"
+    },
+    {
+      "checks": {
+        "adam_m_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 3.469446951953614e-18,
+          "maximum_tolerance_ratio": 4.800121583174988e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "adam_params_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.734723475976807e-18,
+          "maximum_tolerance_ratio": 3.9507320472385994e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "adam_v_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 3.3881317890172014e-21,
+          "maximum_tolerance_ratio": 1.6901498395623413e-10,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "gradient_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 2.7755575615628914e-17,
+          "maximum_tolerance_ratio": 5.169018104457614e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "loss_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.1102230246251565e-16,
+          "maximum_tolerance_ratio": 8.959439819475298e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "state_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        }
+      },
+      "cpu_seconds": 0.013178457000000088,
+      "full_gradient_norm": 0.42031825605582424,
+      "kind": "diag_ssm",
+      "negative_control_differences": {
+        "reset_moments_and_step": 0.0017106804504796527,
+        "unmapped_hidden": 0.053668713753812436,
+        "unmapped_moments": 0.005360664774433088,
+        "zero_hidden": 0.08297131072315767
+      },
+      "parameter_count": 63,
+      "scalar_checks": {
+        "optimizer_step_preserved": true,
+        "parameter_map_inverse_exact": true,
+        "parent_unchanged": true,
+        "warm_optimizer_nonzero": true,
+        "wrapper_stale_state_rejected": true
+      },
+      "seed": 101,
+      "status": "passed",
+      "training_receipt": {
+        "batch_episodes": 6,
+        "candidate_optimizer_sha256": "d6a21e9e5b10e33ac7fd82c8193da65ae63910e95c397907c352cce853b9fbe0",
+        "candidate_weights_sha256": "33f23a7ca3d719560b216516eafd36fe0fa01e7eb1ac96bf59bf361eca3f8ec1",
+        "cell_id": "migration-research",
+        "config_sha256": "f69c3382d3e29a73ebe33a32aae8990518d3464dab9bb42e7e0e6934a3c66b2f",
+        "data_sha256": "7aa9ee1368ca0cf4c0f9ec25bacae2d3df360da5e885ead2216b2085141e08d3",
+        "energy_joules": null,
+        "episode_state": "fresh for every complete batch and optimizer update",
+        "events_per_episode": 8,
+        "gradient_norm_cap": 0.25,
+        "learning_rate": 0.003,
+        "losses": [
+          0.9296145854957101,
+          0.9229669136127789,
+          0.9164601016777287
+        ],
+        "measurement_scope": "local candidate copy and episode fitting; excludes caller data preparation and serving",
+        "optimizer": "adam",
+        "parent_optimizer_sha256": "866a19195c1f7fe94b0695b3171a3a974900e7bef25473f500ee25d623e7b7dd",
+        "parent_weights_sha256": "2da4b148fc8c04f67f50542024f97071d391b5583dd26c466adb429dfb875bd6",
+        "peak_ram_bytes": null,
+        "peak_vram_bytes": null,
+        "process_cpu_seconds": 0.0037414190000000236,
+        "requested_updates": 3,
+        "resources": {
+          "energy_joules": null,
+          "optimizer_array_bytes": 1008,
+          "parameter_array_bytes": 504,
+          "parameters": 63,
+          "peak_ram_bytes": null,
+          "peak_vram_bytes": null,
+          "persistent_state_array_bytes": 32,
+          "serialized_state_bytes": 318
+        },
+        "schema": "hepta.cell.temporal-training.v1",
+        "status": "completed_candidate_only",
+        "upstream_commit": "3959aac6829a345ef674b7901cbdd62316305d89",
+        "validated_updates": 3,
+        "wall_seconds": 0.0037407830000120157
+      },
+      "wall_seconds": 0.013178120000020499,
+      "wrapper_rejection": "state owner, configuration, weights or episode mismatch; reset required"
+    },
+    {
+      "checks": {
+        "adam_m_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 2.6020852139652106e-18,
+          "maximum_tolerance_ratio": 8.672199783211399e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "adam_params_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 5.551115123125783e-17,
+          "maximum_tolerance_ratio": 9.003085297826441e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "adam_v_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 3.3881317890172014e-21,
+          "maximum_tolerance_ratio": 1.688972987274834e-10,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "gradient_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 2.7755575615628914e-17,
+          "maximum_tolerance_ratio": 6.101693929033791e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "loss_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 5.551115123125783e-17,
+          "maximum_tolerance_ratio": 4.414335670366553e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "state_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        }
+      },
+      "cpu_seconds": 0.013179056000000022,
+      "full_gradient_norm": 0.2324113591714633,
+      "kind": "diag_ssm",
+      "negative_control_differences": {
+        "reset_moments_and_step": 0.0003468487565996565,
+        "unmapped_hidden": 0.3771046960012094,
+        "unmapped_moments": 0.005433686510900315,
+        "zero_hidden": 0.2916280318383541
+      },
+      "parameter_count": 63,
+      "scalar_checks": {
+        "optimizer_step_preserved": true,
+        "parameter_map_inverse_exact": true,
+        "parent_unchanged": true,
+        "warm_optimizer_nonzero": true,
+        "wrapper_stale_state_rejected": true
+      },
+      "seed": 137,
+      "status": "passed",
+      "training_receipt": {
+        "batch_episodes": 6,
+        "candidate_optimizer_sha256": "be235f92d27cff763ef37a3bb436e2cdc3b556796f3906835ff609207eb0994b",
+        "candidate_weights_sha256": "8ac387d7a496e3c17a85e342eb260a7882695747d8044935de89d154ee2477b7",
+        "cell_id": "migration-research",
+        "config_sha256": "e38eae073b928df2559f0f05c9d92d7bfb5f7a05fff70f769988137e81a965d4",
+        "data_sha256": "7aa9ee1368ca0cf4c0f9ec25bacae2d3df360da5e885ead2216b2085141e08d3",
+        "energy_joules": null,
+        "episode_state": "fresh for every complete batch and optimizer update",
+        "events_per_episode": 8,
+        "gradient_norm_cap": 0.25,
+        "learning_rate": 0.003,
+        "losses": [
+          0.8084502693716709,
+          0.8045649646320103,
+          0.8007274940456468
+        ],
+        "measurement_scope": "local candidate copy and episode fitting; excludes caller data preparation and serving",
+        "optimizer": "adam",
+        "parent_optimizer_sha256": "866a19195c1f7fe94b0695b3171a3a974900e7bef25473f500ee25d623e7b7dd",
+        "parent_weights_sha256": "5aaac4f5ebcc9e215f0152c4770c793b8c1922b584143c49584858c514a03f46",
+        "peak_ram_bytes": null,
+        "peak_vram_bytes": null,
+        "process_cpu_seconds": 0.0036300960000000826,
+        "requested_updates": 3,
+        "resources": {
+          "energy_joules": null,
+          "optimizer_array_bytes": 1008,
+          "parameter_array_bytes": 504,
+          "parameters": 63,
+          "peak_ram_bytes": null,
+          "peak_vram_bytes": null,
+          "persistent_state_array_bytes": 32,
+          "serialized_state_bytes": 318
+        },
+        "schema": "hepta.cell.temporal-training.v1",
+        "status": "completed_candidate_only",
+        "upstream_commit": "3959aac6829a345ef674b7901cbdd62316305d89",
+        "validated_updates": 3,
+        "wall_seconds": 0.0036291779999828577
+      },
+      "wall_seconds": 0.013178122999988773,
+      "wrapper_rejection": "state owner, configuration, weights or episode mismatch; reset required"
+    },
+    {
+      "checks": {
+        "adam_m_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 8.673617379884035e-19,
+          "maximum_tolerance_ratio": 2.7839126309763154e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "adam_params_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "adam_v_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 6.617444900424222e-24,
+          "maximum_tolerance_ratio": 3.308712686408684e-13,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "gradient_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.3877787807814457e-17,
+          "maximum_tolerance_ratio": 4.7220777000053313e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "loss_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.1102230246251565e-16,
+          "maximum_tolerance_ratio": 1.613645824681011e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "state_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        }
+      },
+      "cpu_seconds": 0.012943686000000065,
+      "full_gradient_norm": 0.6882921462914358,
+      "kind": "diag_ssm",
+      "negative_control_differences": {
+        "reset_moments_and_step": 0.0005058864407583297,
+        "unmapped_hidden": 0.2390313627257854,
+        "unmapped_moments": 0.005421535692791912,
+        "zero_hidden": 0.16902821764866782
+      },
+      "parameter_count": 63,
+      "scalar_checks": {
+        "optimizer_step_preserved": true,
+        "parameter_map_inverse_exact": true,
+        "parent_unchanged": true,
+        "warm_optimizer_nonzero": true,
+        "wrapper_stale_state_rejected": true
+      },
+      "seed": 173,
+      "status": "passed",
+      "training_receipt": {
+        "batch_episodes": 6,
+        "candidate_optimizer_sha256": "91b9e1e3fd14016e455c1338fb2e4373f5385cc46e4f84f5c22e99ca4c6c31aa",
+        "candidate_weights_sha256": "acb7e6674ff9545daf40969ae94a4c9c6f857fa904fc79a5854d58f2e6f21e0c",
+        "cell_id": "migration-research",
+        "config_sha256": "b2c45cd5b7c25d438847a97883f5a1a8e39ee2a210dca6c408c5105fae86a92c",
+        "data_sha256": "7aa9ee1368ca0cf4c0f9ec25bacae2d3df360da5e885ead2216b2085141e08d3",
+        "energy_joules": null,
+        "episode_state": "fresh for every complete batch and optimizer update",
+        "events_per_episode": 8,
+        "gradient_norm_cap": 0.25,
+        "learning_rate": 0.003,
+        "losses": [
+          1.128265414657405,
+          1.1166475271941498,
+          1.1053836863091
+        ],
+        "measurement_scope": "local candidate copy and episode fitting; excludes caller data preparation and serving",
+        "optimizer": "adam",
+        "parent_optimizer_sha256": "866a19195c1f7fe94b0695b3171a3a974900e7bef25473f500ee25d623e7b7dd",
+        "parent_weights_sha256": "067b185e55d54a115607a03b319a3f1e40b7a47cacc94274a966dfa01612e67c",
+        "peak_ram_bytes": null,
+        "peak_vram_bytes": null,
+        "process_cpu_seconds": 0.00356110300000001,
+        "requested_updates": 3,
+        "resources": {
+          "energy_joules": null,
+          "optimizer_array_bytes": 1008,
+          "parameter_array_bytes": 504,
+          "parameters": 63,
+          "peak_ram_bytes": null,
+          "peak_vram_bytes": null,
+          "persistent_state_array_bytes": 32,
+          "serialized_state_bytes": 318
+        },
+        "schema": "hepta.cell.temporal-training.v1",
+        "status": "completed_candidate_only",
+        "upstream_commit": "3959aac6829a345ef674b7901cbdd62316305d89",
+        "validated_updates": 3,
+        "wall_seconds": 0.0035605779999627885
+      },
+      "wall_seconds": 0.012943770000049426,
+      "wrapper_rejection": "state owner, configuration, weights or episode mismatch; reset required"
+    },
+    {
+      "checks": {
+        "adam_m_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 6.938893903907228e-18,
+          "maximum_tolerance_ratio": 1.2423913498181507e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "adam_params_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.3877787807814457e-17,
+          "maximum_tolerance_ratio": 1.0155893551261701e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "adam_v_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 5.082197683525802e-21,
+          "maximum_tolerance_ratio": 2.5382763675225304e-10,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "gradient_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 5.551115123125783e-17,
+          "maximum_tolerance_ratio": 7.14878818217459e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "loss_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.1102230246251565e-16,
+          "maximum_tolerance_ratio": 1.0291904585329753e-06,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.1102230246251565e-16,
+          "maximum_tolerance_ratio": 1.1578392658495969e-06,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 5.551115123125783e-17,
+          "maximum_tolerance_ratio": 8.743651381619311e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "state_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 8.326672684688674e-17,
+          "maximum_tolerance_ratio": 9.068362171888492e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        }
+      },
+      "cpu_seconds": 0.021958093000000067,
+      "full_gradient_norm": 0.3605014174590441,
+      "kind": "cfc",
+      "negative_control_differences": {
+        "reset_moments_and_step": 0.005186466384431487,
+        "unmapped_hidden": 0.34653422621811575,
+        "unmapped_moments": 0.00540355435613199,
+        "zero_hidden": 0.29782986655058474
+      },
+      "parameter_count": 171,
+      "scalar_checks": {
+        "optimizer_step_preserved": true,
+        "parameter_map_inverse_exact": true,
+        "parent_unchanged": true,
+        "warm_optimizer_nonzero": true,
+        "wrapper_stale_state_rejected": true
+      },
+      "seed": 41,
+      "status": "passed",
+      "training_receipt": {
+        "batch_episodes": 6,
+        "candidate_optimizer_sha256": "363082e5a9a7e0676ea8866b34488d5c09f26c3e1e4d1b67c436c3f672c5ff13",
+        "candidate_weights_sha256": "620e0ae450036ac74b82b400ef37760dadd4506835c9d896223e47c718ef2761",
+        "cell_id": "migration-research",
+        "config_sha256": "2c651b78212db476e5c79595ccb9d0d702f4977673109d360e70d8d9a4e7fdf6",
+        "data_sha256": "7aa9ee1368ca0cf4c0f9ec25bacae2d3df360da5e885ead2216b2085141e08d3",
+        "energy_joules": null,
+        "episode_state": "fresh for every complete batch and optimizer update",
+        "events_per_episode": 8,
+        "gradient_norm_cap": 0.25,
+        "learning_rate": 0.003,
+        "losses": [
+          0.8423124323448568,
+          0.832988834202681,
+          0.8237887406409712
+        ],
+        "measurement_scope": "local candidate copy and episode fitting; excludes caller data preparation and serving",
+        "optimizer": "adam",
+        "parent_optimizer_sha256": "ecd0e9c82e3abb7ad29ad6be8ebb0bb4d2004ccf983a03a5e970d654b1b831bb",
+        "parent_weights_sha256": "bfb51b840e9afd705cdae7e853f7af47e1e34348fa8a15ea168b14f3576537b9",
+        "peak_ram_bytes": null,
+        "peak_vram_bytes": null,
+        "process_cpu_seconds": 0.006207628999999937,
+        "requested_updates": 3,
+        "resources": {
+          "energy_joules": null,
+          "optimizer_array_bytes": 2736,
+          "parameter_array_bytes": 1368,
+          "parameters": 171,
+          "peak_ram_bytes": null,
+          "peak_vram_bytes": null,
+          "persistent_state_array_bytes": 32,
+          "serialized_state_bytes": 318
+        },
+        "schema": "hepta.cell.temporal-training.v1",
+        "status": "completed_candidate_only",
+        "upstream_commit": "3959aac6829a345ef674b7901cbdd62316305d89",
+        "validated_updates": 3,
+        "wall_seconds": 0.0062053959999843755
+      },
+      "wall_seconds": 0.021957675999999537,
+      "wrapper_rejection": "state owner, configuration, weights or episode mismatch; reset required"
+    },
+    {
+      "checks": {
+        "adam_m_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 3.469446951953614e-18,
+          "maximum_tolerance_ratio": 6.420911605598967e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "adam_params_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 5.551115123125783e-17,
+          "maximum_tolerance_ratio": 1.2251330718293742e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "adam_v_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 3.3881317890172014e-21,
+          "maximum_tolerance_ratio": 1.6899655730366752e-10,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "gradient_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 2.7755575615628914e-17,
+          "maximum_tolerance_ratio": 5.761101570376175e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "loss_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.1102230246251565e-16,
+          "maximum_tolerance_ratio": 2.0395996742930594e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "state_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 5.551115123125783e-17,
+          "maximum_tolerance_ratio": 4.7422994497519643e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        }
+      },
+      "cpu_seconds": 0.02157855200000003,
+      "full_gradient_norm": 0.36619468115889464,
+      "kind": "cfc",
+      "negative_control_differences": {
+        "reset_moments_and_step": 0.004630987222149746,
+        "unmapped_hidden": 0.3367413407641262,
+        "unmapped_moments": 0.005435466751397722,
+        "zero_hidden": 0.31757271438978546
+      },
+      "parameter_count": 171,
+      "scalar_checks": {
+        "optimizer_step_preserved": true,
+        "parameter_map_inverse_exact": true,
+        "parent_unchanged": true,
+        "warm_optimizer_nonzero": true,
+        "wrapper_stale_state_rejected": true
+      },
+      "seed": 67,
+      "status": "passed",
+      "training_receipt": {
+        "batch_episodes": 6,
+        "candidate_optimizer_sha256": "afb55ba91720e5f5901ed31a5eb2f962621e560a930ee1d31dd40097c63d2d7e",
+        "candidate_weights_sha256": "3551953a99a62c7339435b1f950b44bacedf90c6389f2ead8f18666a335d5357",
+        "cell_id": "migration-research",
+        "config_sha256": "f4c51a26e77922e22a52c25221569adba45916650f6ba3fc66abc30d67f910fc",
+        "data_sha256": "7aa9ee1368ca0cf4c0f9ec25bacae2d3df360da5e885ead2216b2085141e08d3",
+        "energy_joules": null,
+        "episode_state": "fresh for every complete batch and optimizer update",
+        "events_per_episode": 8,
+        "gradient_norm_cap": 0.25,
+        "learning_rate": 0.003,
+        "losses": [
+          0.899860560979975,
+          0.8914673511430957,
+          0.8831291787148754
+        ],
+        "measurement_scope": "local candidate copy and episode fitting; excludes caller data preparation and serving",
+        "optimizer": "adam",
+        "parent_optimizer_sha256": "ecd0e9c82e3abb7ad29ad6be8ebb0bb4d2004ccf983a03a5e970d654b1b831bb",
+        "parent_weights_sha256": "e2d4095fe9b3089139706a144723c14c2bf58e529f7cf3d6fb02f67ff353886d",
+        "peak_ram_bytes": null,
+        "peak_vram_bytes": null,
+        "process_cpu_seconds": 0.005991766000000065,
+        "requested_updates": 3,
+        "resources": {
+          "energy_joules": null,
+          "optimizer_array_bytes": 2736,
+          "parameter_array_bytes": 1368,
+          "parameters": 171,
+          "peak_ram_bytes": null,
+          "peak_vram_bytes": null,
+          "persistent_state_array_bytes": 32,
+          "serialized_state_bytes": 318
+        },
+        "schema": "hepta.cell.temporal-training.v1",
+        "status": "completed_candidate_only",
+        "upstream_commit": "3959aac6829a345ef674b7901cbdd62316305d89",
+        "validated_updates": 3,
+        "wall_seconds": 0.005990440999994462
+      },
+      "wall_seconds": 0.021578126000008524,
+      "wrapper_rejection": "state owner, configuration, weights or episode mismatch; reset required"
+    },
+    {
+      "checks": {
+        "adam_m_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 3.469446951953614e-18,
+          "maximum_tolerance_ratio": 1.334747020911913e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "adam_params_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 3.469446951953614e-18,
+          "maximum_tolerance_ratio": 7.957302531955671e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "adam_v_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 3.3881317890172014e-21,
+          "maximum_tolerance_ratio": 1.6920597097904383e-10,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "gradient_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 8.326672684688674e-17,
+          "maximum_tolerance_ratio": 1.8024694864223666e-06,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "loss_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.1102230246251565e-16,
+          "maximum_tolerance_ratio": 6.339808743677422e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.1102230246251565e-16,
+          "maximum_tolerance_ratio": 6.339808743677429e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.1102230246251565e-16,
+          "maximum_tolerance_ratio": 1.5102716491403812e-06,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "state_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.1102230246251565e-16,
+          "maximum_tolerance_ratio": 7.439105880522062e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        }
+      },
+      "cpu_seconds": 0.021740118000000086,
+      "full_gradient_norm": 0.5266614317447816,
+      "kind": "cfc",
+      "negative_control_differences": {
+        "reset_moments_and_step": 0.004777673586954023,
+        "unmapped_hidden": 0.42065351469243606,
+        "unmapped_moments": 0.005315755010904588,
+        "zero_hidden": 0.5002665707270647
+      },
+      "parameter_count": 171,
+      "scalar_checks": {
+        "optimizer_step_preserved": true,
+        "parameter_map_inverse_exact": true,
+        "parent_unchanged": true,
+        "warm_optimizer_nonzero": true,
+        "wrapper_stale_state_rejected": true
+      },
+      "seed": 101,
+      "status": "passed",
+      "training_receipt": {
+        "batch_episodes": 6,
+        "candidate_optimizer_sha256": "e34a8b93cb024ccc5d9981f2bdc562d261f9eb36d6eaf11c6a2456d787f51763",
+        "candidate_weights_sha256": "df5fb71952b6c9d652974a31cdb14cedc26079439771dd85be230ef45646af3b",
+        "cell_id": "migration-research",
+        "config_sha256": "efd0ccb1bfae8c5444ffa285da8b54b385d2edd075d456f0118f55290bb1e03d",
+        "data_sha256": "7aa9ee1368ca0cf4c0f9ec25bacae2d3df360da5e885ead2216b2085141e08d3",
+        "energy_joules": null,
+        "episode_state": "fresh for every complete batch and optimizer update",
+        "events_per_episode": 8,
+        "gradient_norm_cap": 0.25,
+        "learning_rate": 0.003,
+        "losses": [
+          0.9953382364755881,
+          0.9802838717763662,
+          0.965854388939019
+        ],
+        "measurement_scope": "local candidate copy and episode fitting; excludes caller data preparation and serving",
+        "optimizer": "adam",
+        "parent_optimizer_sha256": "ecd0e9c82e3abb7ad29ad6be8ebb0bb4d2004ccf983a03a5e970d654b1b831bb",
+        "parent_weights_sha256": "f8e6e1a195e9a7ab53a64ac9b059377d18399d94db72a54061162eae824f1e65",
+        "peak_ram_bytes": null,
+        "peak_vram_bytes": null,
+        "process_cpu_seconds": 0.006117785000000042,
+        "requested_updates": 3,
+        "resources": {
+          "energy_joules": null,
+          "optimizer_array_bytes": 2736,
+          "parameter_array_bytes": 1368,
+          "parameters": 171,
+          "peak_ram_bytes": null,
+          "peak_vram_bytes": null,
+          "persistent_state_array_bytes": 32,
+          "serialized_state_bytes": 318
+        },
+        "schema": "hepta.cell.temporal-training.v1",
+        "status": "completed_candidate_only",
+        "upstream_commit": "3959aac6829a345ef674b7901cbdd62316305d89",
+        "validated_updates": 3,
+        "wall_seconds": 0.006117067999980463
+      },
+      "wall_seconds": 0.021739728000000014,
+      "wrapper_rejection": "state owner, configuration, weights or episode mismatch; reset required"
+    },
+    {
+      "checks": {
+        "adam_m_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 3.469446951953614e-18,
+          "maximum_tolerance_ratio": 6.769000509994451e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "adam_params_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.734723475976807e-18,
+          "maximum_tolerance_ratio": 3.948296021719946e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "adam_v_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.6940658945086007e-21,
+          "maximum_tolerance_ratio": 8.461985292772338e-11,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "gradient_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 3.469446951953614e-17,
+          "maximum_tolerance_ratio": 5.588552442454744e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "loss_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 2.7755575615628914e-17,
+          "maximum_tolerance_ratio": 1.0336469831603858e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 2.220446049250313e-16,
+          "maximum_tolerance_ratio": 1.9326690507865022e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.6653345369377348e-16,
+          "maximum_tolerance_ratio": 1.1489842958520938e-06,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "state_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.1102230246251565e-16,
+          "maximum_tolerance_ratio": 2.6040799425115196e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        }
+      },
+      "cpu_seconds": 0.021920477999999965,
+      "full_gradient_norm": 0.45518889936127266,
+      "kind": "cfc",
+      "negative_control_differences": {
+        "reset_moments_and_step": 0.004444179889187716,
+        "unmapped_hidden": 0.8680581763409232,
+        "unmapped_moments": 0.0054054086443988125,
+        "zero_hidden": 0.1824105661808897
+      },
+      "parameter_count": 171,
+      "scalar_checks": {
+        "optimizer_step_preserved": true,
+        "parameter_map_inverse_exact": true,
+        "parent_unchanged": true,
+        "warm_optimizer_nonzero": true,
+        "wrapper_stale_state_rejected": true
+      },
+      "seed": 137,
+      "status": "passed",
+      "training_receipt": {
+        "batch_episodes": 6,
+        "candidate_optimizer_sha256": "17a8dd2604a9dc9837677e746ea09af29e57081c960442391741723ff9103b78",
+        "candidate_weights_sha256": "6239f7130fc8ed2efbec2d678a6b2f8676bcdf7e1abeaaceb3cc2a65560b5471",
+        "cell_id": "migration-research",
+        "config_sha256": "bdfd562101429219f2175247b96ab9b3fef58641da8a492eb4e72c727402c39f",
+        "data_sha256": "7aa9ee1368ca0cf4c0f9ec25bacae2d3df360da5e885ead2216b2085141e08d3",
+        "energy_joules": null,
+        "episode_state": "fresh for every complete batch and optimizer update",
+        "events_per_episode": 8,
+        "gradient_norm_cap": 0.25,
+        "learning_rate": 0.003,
+        "losses": [
+          1.035603069446874,
+          1.024551188458436,
+          1.0137328326729238
+        ],
+        "measurement_scope": "local candidate copy and episode fitting; excludes caller data preparation and serving",
+        "optimizer": "adam",
+        "parent_optimizer_sha256": "ecd0e9c82e3abb7ad29ad6be8ebb0bb4d2004ccf983a03a5e970d654b1b831bb",
+        "parent_weights_sha256": "58fd59eebf5ae4adf08bd10ad7336dcb85bc9a99992bd6d687fc34e03879c29d",
+        "peak_ram_bytes": null,
+        "peak_vram_bytes": null,
+        "process_cpu_seconds": 0.0060825369999999435,
+        "requested_updates": 3,
+        "resources": {
+          "energy_joules": null,
+          "optimizer_array_bytes": 2736,
+          "parameter_array_bytes": 1368,
+          "parameters": 171,
+          "peak_ram_bytes": null,
+          "peak_vram_bytes": null,
+          "persistent_state_array_bytes": 32,
+          "serialized_state_bytes": 318
+        },
+        "schema": "hepta.cell.temporal-training.v1",
+        "status": "completed_candidate_only",
+        "upstream_commit": "3959aac6829a345ef674b7901cbdd62316305d89",
+        "validated_updates": 3,
+        "wall_seconds": 0.006080816999997296
+      },
+      "wall_seconds": 0.021920442000009643,
+      "wrapper_rejection": "state owner, configuration, weights or episode mismatch; reset required"
+    },
+    {
+      "checks": {
+        "adam_m_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 3.469446951953614e-18,
+          "maximum_tolerance_ratio": 6.396257302599772e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "adam_params_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 5.551115123125783e-17,
+          "maximum_tolerance_ratio": 6.58155917549195e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "adam_v_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 6.776263578034403e-21,
+          "maximum_tolerance_ratio": 3.374640042171469e-10,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "gradient_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 2.7755575615628914e-17,
+          "maximum_tolerance_ratio": 3.212448414157231e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "loss_equivariance": {
+          "bitwise_equal": true,
+          "maximum_absolute_error": 0.0,
+          "maximum_tolerance_ratio": 0.0,
+          "numeric_exact_equal": true,
+          "passed": true
+        },
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.1102230246251565e-16,
+          "maximum_tolerance_ratio": 2.837496560136915e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 2.7755575615628914e-17,
+          "maximum_tolerance_ratio": 9.460594065016162e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 5.551115123125783e-17,
+          "maximum_tolerance_ratio": 6.081196331296658e-08,
+          "numeric_exact_equal": false,
+          "passed": true
+        },
+        "state_equivariance": {
+          "bitwise_equal": false,
+          "maximum_absolute_error": 1.1102230246251565e-16,
+          "maximum_tolerance_ratio": 5.125048557760732e-07,
+          "numeric_exact_equal": false,
+          "passed": true
+        }
+      },
+      "cpu_seconds": 0.022226811000000124,
+      "full_gradient_norm": 0.367933375012677,
+      "kind": "cfc",
+      "negative_control_differences": {
+        "reset_moments_and_step": 0.004463377606393315,
+        "unmapped_hidden": 0.28667623968819644,
+        "unmapped_moments": 0.005376060217413103,
+        "zero_hidden": 0.33709701463743547
+      },
+      "parameter_count": 171,
+      "scalar_checks": {
+        "optimizer_step_preserved": true,
+        "parameter_map_inverse_exact": true,
+        "parent_unchanged": true,
+        "warm_optimizer_nonzero": true,
+        "wrapper_stale_state_rejected": true
+      },
+      "seed": 173,
+      "status": "passed",
+      "training_receipt": {
+        "batch_episodes": 6,
+        "candidate_optimizer_sha256": "05c4ee50a699eb277f02c3965f37139c42b92536ddde6abb7a4a010bd54fba61",
+        "candidate_weights_sha256": "c57828c6cfd4b43cf3e1b7336a27a87e7080954d9401878125987b4aed99bf37",
+        "cell_id": "migration-research",
+        "config_sha256": "eb8d3c9dc2a555de8e432a8a48ffb5b6d6a78a781cd1194a064bddd5fc7ede8c",
+        "data_sha256": "7aa9ee1368ca0cf4c0f9ec25bacae2d3df360da5e885ead2216b2085141e08d3",
+        "energy_joules": null,
+        "episode_state": "fresh for every complete batch and optimizer update",
+        "events_per_episode": 8,
+        "gradient_norm_cap": 0.25,
+        "learning_rate": 0.003,
+        "losses": [
+          1.0540394463042533,
+          1.0463546739705338,
+          1.038763254594743
+        ],
+        "measurement_scope": "local candidate copy and episode fitting; excludes caller data preparation and serving",
+        "optimizer": "adam",
+        "parent_optimizer_sha256": "ecd0e9c82e3abb7ad29ad6be8ebb0bb4d2004ccf983a03a5e970d654b1b831bb",
+        "parent_weights_sha256": "698ae1c5f0345286c156288b6bbe4cebf149f5f023e09628be0cd56d65634b15",
+        "peak_ram_bytes": null,
+        "peak_vram_bytes": null,
+        "process_cpu_seconds": 0.0062062510000000515,
+        "requested_updates": 3,
+        "resources": {
+          "energy_joules": null,
+          "optimizer_array_bytes": 2736,
+          "parameter_array_bytes": 1368,
+          "parameters": 171,
+          "peak_ram_bytes": null,
+          "peak_vram_bytes": null,
+          "persistent_state_array_bytes": 32,
+          "serialized_state_bytes": 318
+        },
+        "schema": "hepta.cell.temporal-training.v1",
+        "status": "completed_candidate_only",
+        "upstream_commit": "3959aac6829a345ef674b7901cbdd62316305d89",
+        "validated_updates": 3,
+        "wall_seconds": 0.006204586000023937
+      },
+      "wall_seconds": 0.02222609000000375,
+      "wrapper_rejection": "state owner, configuration, weights or episode mismatch; reset required"
+    }
+  ],
+  "drift": {
+    "checks": {
+      "carry_contraction_bound": true,
+      "carry_differs_from_replay": true,
+      "head_logit_bound": true,
+      "parameter_defect_bound": true,
+      "whole_replay_bound": true
+    },
+    "diagonal_difference_identity": {
+      "bitwise_equal": false,
+      "maximum_absolute_error": 6.849447224677174e-17,
+      "maximum_tolerance_ratio": 3.3453203923309686e-06,
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    "head_lipschitz": 3.9804991700866132,
+    "maximum_carry_logit_error": 0.036456508309139934,
+    "maximum_carry_state_error": 0.057323565082431555,
+    "rho": 0.98,
+    "status": "passed"
+  },
+  "independent_scientific_tasks": 0,
+  "negative_control_gates": {
+    "cfc": {
+      "reset_moments_and_step": true,
+      "unmapped_hidden": true,
+      "unmapped_moments": true,
+      "zero_hidden": true
+    },
+    "diag_ssm": {
+      "reset_moments_and_step": true,
+      "unmapped_hidden": true,
+      "unmapped_moments": true,
+      "zero_hidden": true
+    },
+    "gru": {
+      "reset_moments_and_step": true,
+      "unmapped_hidden": true,
+      "unmapped_moments": true,
+      "zero_hidden": true
+    }
+  },
+  "numpy": "2.4.6",
+  "optimizer_budget_gate": true,
+  "optimizer_step_deltas": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "owner_adoptions": 0,
+  "physical_optimizer_steps": 105,
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "process_cpu_seconds": 1.082506537,
+  "processor": "x86_64",
+  "product_api_changes": 0,
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "schema": "hepta.temporal-coordinate-result.v1",
+  "source_exception_gate": true,
+  "source_ref": "60f4d38498221be8083edd5e7ab19b8c7fcc8de8",
+  "status": "passed",
+  "wall_seconds": 0.9821350070000108,
+  "wrapper_state_rebindings": 0
+}

@@ -1,0 +1,42 @@
+{
+  "instrumentation": "Direct invoked source entrypoints; fit_step also makes one nested BPTT per attempted fit.",
+  "methods": {
+    "Model": {
+      "attempted": 2,
+      "returned": 2,
+      "unwound": 0
+    },
+    "Model._coarsened_loss_and_gradient": {
+      "attempted": 5,
+      "returned": 5,
+      "unwound": 0
+    },
+    "Model._head": {
+      "attempted": 71,
+      "returned": 71,
+      "unwound": 0
+    },
+    "Model.fit_step": {
+      "attempted": 5,
+      "returned": 5,
+      "unwound": 0
+    },
+    "Model.loss_and_grads": {
+      "attempted": 7,
+      "returned": 7,
+      "unwound": 0
+    },
+    "Model.observe": {
+      "attempted": 99,
+      "returned": 99,
+      "unwound": 0
+    }
+  },
+  "physical_optimizer_step_deltas": [
+    1,
+    1,
+    1,
+    1,
+    1
+  ]
+}
