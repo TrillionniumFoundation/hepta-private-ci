@@ -27,6 +27,7 @@ evidence but does not establish ProductRunner provenance. Asserted
 | `decide_with_signed_longitudinal_evidence_v3` | **Crate-internal verification primitive** | Used by the product runner and self-evolution selection preparation; only the runner emits product qualification |
 | `freeze_product_evaluation_plan_v1` | **Production plan freeze** | Freezes V2 metric roles, metric-to-estimator mapping and candidate/baseline temporal plan identities before holdout release |
 | `FencedFinalHoldoutOwnerV1` + `FinalHoldoutCasStoreV1` | **Production-required when multiple writers/hosts can contend** | Linearizable CAS, monotonic writer fencing and accepted-or-unknown reconciliation |
+| `BudgetedFinalHoldoutCasStoreV1` + `FinalHoldoutRiskPolicyV1` | **Optional cumulative family-risk profile** | Enforces one immutable campaign budget through the existing CAS journal; all protected consumers must use this wrapper |
 | `DurableFinalHoldoutJournalV1` | Single-host/cooperative-owner only | Local file durability when the host can guarantee exclusive namespace ownership |
 | `trusted_inprocess::decide_independently{,_v2}` | **Trusted-only** | Explicit compatibility/test feature; never external qualification ingress |
 | `trusted_inprocess::evaluate_legacy_inprocess_v1` | **Deprecated / trusted-only** | Legacy deterministic comparator; cannot be used as production qualification |
@@ -91,6 +92,38 @@ The host remains responsible for authenticating the store namespace, retaining
 the minimum anchor independently of the journal backup, containing-directory
 durability, retention and physical storage policy. A backup must not be able to
 manufacture a newer fence or current authoritative state.
+
+## Cumulative family-risk profile
+
+`BudgetedFinalHoldoutCasStoreV1` wraps the existing authoritative CAS backend.
+`FinalHoldoutRiskPolicyV1` binds a campaign identity, a cumulative limit in
+integer parts per million, and an evaluation-protocol digest. Construct the
+underlying store and fenced owner with `policy.binding()`; changing the policy
+creates a different binding and cannot reopen the old history under new terms.
+
+The wrapper validates the original journal and sums each committed plan's
+`family_alpha_ppm` once. This is the already family-adjusted allocation, so it is
+not divided by `simultaneous_comparisons` again. Consumption must append exactly
+one plan at the current fence. Takeover may advance the fence with identical
+history. Reset, batch append, excess allocation, and same-fence no-op CAS are
+rejected before delegation to the original linearizable store.
+
+Consequently an exact-plan retry through this profile cannot call the product
+runner's `release_after_consumption` again. The earlier `manifest_digest` call
+remains subject to the provider's nonrevealing contract. A provider failure after
+committed consumption does not refund the allocation. An uncertain commit stays
+`Indeterminate`; the original owner is poisoned until authoritative recovery.
+`risk_anchor()` reports current accounting with `AuthorityPosture::DENY_ALL`.
+
+A cumulative error guarantee additionally requires each allocation to be fixed
+before its reveal and its error bound to hold conditional on all previous
+information, including partial information from failed providers. The wrapper
+accounts allocations; it cannot establish those statistical premises, prevent
+separate campaign issuance or store forks, or constrain direct access to an
+unwrapped store/provider. Deployments need one authoritative campaign binding
+and must route every protected comparison through this profile. Integer-ppm
+accounting is finite risk spending, not an implemented unbounded e-process.
+Validation replays the original history; no high-throughput bound is claimed.
 
 ## Canonical product evaluation chain
 

@@ -563,3 +563,6 @@ fn product_runner_never_releases_holdout_before_fenced_consumption() {
 
 #[path = "artifact_product_runner_tests.rs"]
 mod artifact_tests;
+
+#[path = "risk_budget_tests.rs"]
+mod risk_budget_tests;
