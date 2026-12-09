@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.independent-actor-information-qualification-review.v1",
+  "status": "passed_source_and_retained_receipt_admission",
+  "source_manifest_sha256": "401e9b1136a7fa33415df3fd7db5699b9ac518ced99a00615ef98a760199b4dc",
+  "receipt_sha256": {
+    "RESULTS.json": "bdd4b79c6bb941fc634d6f15ef962f08f5c2dab644ca4db7a2f62d3eee580616",
+    "ADMISSION.json": "2b7d23bd1e70909adb71d9c18e5f0ffd96260ae7a88af123d6e205e911c15ce7",
+    "COMPONENTS.json": "e1aae2558aedd6ee99d8fd9b7509e7a47259f76c0ebdcc957ebe368615e8f49b",
+    "ZERO_UPDATE_RESTORE.json": "9f5f0879e5ddd5541642cd2f601d1c13ff337c4f05cd9f352d27086964d1bb0b"
+  },
+  "backend_execution_receipt_sha256": "8644d442ba48b4fd8c9f6b7add5a0e5db1b67b130d31600d877309f1ed0dd2b0",
+  "all_actual_same_backend_dynamic_receipts_verified": true,
+  "environment": {
+    "device": "cpu",
+    "dtype": "float64",
+    "numpy": "2.5.2",
+    "python": "3.14.4",
+    "threads": 1,
+    "torch": "2.13.0+rocm10.0.0"
+  },
+  "actual_complete_paths": 18,
+  "actual_media_files": 72,
+  "actual_core_transitions": 23,
+  "actual_actor_draws": 39,
+  "actual_verification_decoders": 5,
+  "actual_actor_gradient_vectors": 6,
+  "actual_optimizer_updates": 0,
+  "original_live_path_parity_pairs": 3,
+  "all_four_actor_gradient_blocks_reported_bit_equal_on_all_three_cases": true,
+  "actual_empty_Adam_restoration_receipt_verified": true,
+  "updated_actor_blocks": 4,
+  "updated_actor_scalars": 388103,
+  "preserved_requires_grad_blocks": 59,
+  "preserved_requires_grad_scalars": 978071,
+  "new_neural_executions_by_review": 0,
+  "main_108_shard_study_executed_by_review": false,
+  "old_unknown_ROG_status_reclassified": false,
+  "blocking_findings": [],
+  "scope": [
+    "All sealed source files, exact case addresses, actual receipt bindings, parameter membership, operation totals and qualification assertions were independently checked.",
+    "Original producer source checks full state/actor/core/media tensor parity and all four derivative arrays; this review did not download or independently redifferentiate those full neural packets.",
+    "An actual zero-update optimizer construction and second-instance restore is admission evidence; it is not evidence that any learning step improved a policy.",
+    "All 108 registered main shards, exhaustive 247-word FIT selection, all four 120-step endpoints and all seven confirmation endpoints remain required."
+  ]
+}

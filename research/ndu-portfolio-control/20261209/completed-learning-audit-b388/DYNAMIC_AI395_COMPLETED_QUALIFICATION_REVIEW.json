@@ -1,0 +1,267 @@
+{
+  "schema": "hepta.independent-dynamic-cv-completed-review.v1",
+  "status": "passed_retained_receipt_audit",
+  "receipt_sha256": {
+    "RESULTS.json": "91bf21845ca77f376d2a768523b301ef04d6df1e41138581505a99f722fdcf42",
+    "dynamic-output/ADMISSION.json": "76927aa6f8a5d63f21e5a786fa4588129e0f5de925414c36c15e59c4089db9dd",
+    "dynamic-output/DYNAMIC_COMPONENTS.json": "c549da3a8df82f86648005ec622f9c101910455dfc5c71a2939df7771ea27c0f",
+    "dynamic-output/ALL_FIXED_WORDS.json": "b50da1c61d78a3122905823e13e558f92be8800bd04066cd305e762785484314"
+  },
+  "source_manifest_sha256": "ddfa227477c5e7bb1e726c174df82beb786297c7389a7568c4f1adfd2cb59bf3",
+  "all_registered_case_addresses_matched": true,
+  "actual_paths": 296,
+  "core_transitions": 316,
+  "stochastic_actor_draws": 398,
+  "actual_verification_decoders": 40,
+  "media_files": 1184,
+  "actual_full_autograd_calls": 145,
+  "optimizer_updates": 0,
+  "blocks": 59,
+  "scalars": 978071,
+  "actor_only_gradient_diagnostic": {
+    "backward_calls": 1,
+    "case_id": "103ffb42cea6f4e3fa34de564bdafc2ea8839f486301af2783d3d378542fb768",
+    "raw_sha256": "53a91985d5d75391a24d6fb10ca294dfb52653974d5aaefc54ad7dc9287b3f47",
+    "squared_norms": {
+      "actor": 18.86347236839869,
+      "generator": 0.000529373278848193
+    },
+    "unused": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "strata_with_separate_actor_variance": [
+    {
+      "budget": 65,
+      "mask": 1,
+      "whole_cv_to_raw_variance_ratio": 2.3699063549727327e-08,
+      "groups": {
+        "actor": {
+          "raw_covariance_trace": 0.0,
+          "cv_covariance_trace": 0.0,
+          "cv_to_raw_variance_ratio": null
+        },
+        "generator": {
+          "raw_covariance_trace": 1901134.4635321144,
+          "cv_covariance_trace": 0.045055106467824346,
+          "cv_to_raw_variance_ratio": 2.3699063549727327e-08
+        }
+      }
+    },
+    {
+      "budget": 65,
+      "mask": 8,
+      "whole_cv_to_raw_variance_ratio": 6.579887835132359e-08,
+      "groups": {
+        "actor": {
+          "raw_covariance_trace": 0.0,
+          "cv_covariance_trace": 0.0,
+          "cv_to_raw_variance_ratio": null
+        },
+        "generator": {
+          "raw_covariance_trace": 3704.4149086459456,
+          "cv_covariance_trace": 0.0002437463459368241,
+          "cv_to_raw_variance_ratio": 6.579887835132359e-08
+        }
+      }
+    },
+    {
+      "budget": 65,
+      "mask": 15,
+      "whole_cv_to_raw_variance_ratio": 2.0024505196446422e-07,
+      "groups": {
+        "actor": {
+          "raw_covariance_trace": 0.0,
+          "cv_covariance_trace": 0.0,
+          "cv_to_raw_variance_ratio": null
+        },
+        "generator": {
+          "raw_covariance_trace": 3733021.9640614875,
+          "cv_covariance_trace": 0.7475191771779789,
+          "cv_to_raw_variance_ratio": 2.0024505196446422e-07
+        }
+      }
+    },
+    {
+      "budget": 115,
+      "mask": 1,
+      "whole_cv_to_raw_variance_ratio": 1.4630803879505508e-07,
+      "groups": {
+        "actor": {
+          "raw_covariance_trace": 3.2945105444944636,
+          "cv_covariance_trace": 0.08547776285043103,
+          "cv_to_raw_variance_ratio": 0.02594551199518089
+        },
+        "generator": {
+          "raw_covariance_trace": 4720638.935783164,
+          "cv_covariance_trace": 0.6051901437169561,
+          "cv_to_raw_variance_ratio": 1.282008965204948e-07
+        }
+      }
+    },
+    {
+      "budget": 115,
+      "mask": 8,
+      "whole_cv_to_raw_variance_ratio": 3.538534716725107e-06,
+      "groups": {
+        "actor": {
+          "raw_covariance_trace": 0.005522612219060315,
+          "cv_covariance_trace": 0.00663313510871509,
+          "cv_to_raw_variance_ratio": 1.2010865231170864
+        },
+        "generator": {
+          "raw_covariance_trace": 60797.546314620806,
+          "cv_covariance_trace": 0.20850111275922828,
+          "cv_to_raw_variance_ratio": 3.4294330182382245e-06
+        }
+      }
+    },
+    {
+      "budget": 115,
+      "mask": 15,
+      "whole_cv_to_raw_variance_ratio": 1.700259267310027e-07,
+      "groups": {
+        "actor": {
+          "raw_covariance_trace": 22.151054201920182,
+          "cv_covariance_trace": 0.09656511604487293,
+          "cv_to_raw_variance_ratio": 0.004359391438647742
+        },
+        "generator": {
+          "raw_covariance_trace": 4697198.307699502,
+          "cv_covariance_trace": 0.7020841455145512,
+          "cv_to_raw_variance_ratio": 1.4946870443253728e-07
+        }
+      }
+    },
+    {
+      "budget": 190,
+      "mask": 1,
+      "whole_cv_to_raw_variance_ratio": 2.557411893964727e-07,
+      "groups": {
+        "actor": {
+          "raw_covariance_trace": 6.984800322028622,
+          "cv_covariance_trace": 0.31440333112540203,
+          "cv_to_raw_variance_ratio": 0.04501250094921664
+        },
+        "generator": {
+          "raw_covariance_trace": 5453829.441558905,
+          "cv_covariance_trace": 1.0803672833255147,
+          "cv_to_raw_variance_ratio": 1.980933388002515e-07
+        }
+      }
+    },
+    {
+      "budget": 190,
+      "mask": 8,
+      "whole_cv_to_raw_variance_ratio": 4.2097532707935445e-06,
+      "groups": {
+        "actor": {
+          "raw_covariance_trace": 0.03836549698686807,
+          "cv_covariance_trace": 0.0322818683867879,
+          "cv_to_raw_variance_ratio": 0.8414296939210117
+        },
+        "generator": {
+          "raw_covariance_trace": 203574.65990322462,
+          "cv_covariance_trace": 0.8247173835007717,
+          "cv_to_raw_variance_ratio": 4.0511789821622505e-06
+        }
+      }
+    },
+    {
+      "budget": 190,
+      "mask": 15,
+      "whole_cv_to_raw_variance_ratio": 1.876626741072586e-07,
+      "groups": {
+        "actor": {
+          "raw_covariance_trace": 58.72125543349257,
+          "cv_covariance_trace": 0.2215477542275348,
+          "cv_to_raw_variance_ratio": 0.003772871553784452
+        },
+        "generator": {
+          "raw_covariance_trace": 5788297.312612049,
+          "cv_covariance_trace": 0.8647106177729224,
+          "cv_to_raw_variance_ratio": 1.4938946136868524e-07
+        }
+      }
+    }
+  ],
+  "scope": [
+    "All local receipts, source pins, registered cases, operation counts and full block-to-total scalar moments were independently checked.",
+    "The retained full neural gradient arrays were not downloaded or re-differentiated by this audit.",
+    "Eight independent replicates per stratum provide an exploratory variance diagnostic, not a full-law unbiasedness proof or learning improvement.",
+    "Actor and generator variance must be reported separately: overall Gaussian variance reduction need not imply a comparable actor-only training benefit.",
+    "The complete fixed word family was enumerated; no FIT selection or dynamic-versus-fixed quality evaluation occurred."
+  ],
+  "blocking_findings": [],
+  "new_neural_executions": 0,
+  "independent_backend": "AI395",
+  "exact_same_backend_numerical_qualification_receipts_verified": true,
+  "environment": {
+    "device": "cpu",
+    "dtype": "float64",
+    "numpy": "2.5.2",
+    "python": "3.14.4",
+    "threads": 1,
+    "torch": "2.13.0+rocm10.0.0"
+  },
+  "old_unknown_jobs_replayed": false,
+  "backend_execution_receipt_sha256": "c783223be3c75f83503340072ab8ca741dea34a9534c311ff62bd0aedd34f22c"
+}

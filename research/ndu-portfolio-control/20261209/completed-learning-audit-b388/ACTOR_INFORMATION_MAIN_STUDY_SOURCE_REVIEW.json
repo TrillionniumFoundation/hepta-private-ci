@@ -1,0 +1,124 @@
+{
+  "schema": "hepta.actor-information-complete-study-source-admission-review.v1",
+  "status": "no_source_or_completed_qualification_blocker_for_frozen_full_study",
+  "source_manifest_sha256": "401e9b1136a7fa33415df3fd7db5699b9ac518ced99a00615ef98a760199b4dc",
+  "actor_qualification_independent_review_sha256": "669d6d334f89c054dd6ebf47db22f9bef1131d912bfc9e5d9a6d46a7f59bfdd1",
+  "reviewed_files": {
+    "run.py": "fe8b3883cbf120f7770541bafb6eaf95def751179188d6eef2937170cbf8a6aa",
+    "admission.py": "362f40d90301f676278e432272696d73942c6e967401de05102875d01d0cfb64",
+    "evidence.py": "87057896ece7e78033707e443f0bd929629ea773d02e532424183d77f2c31c09",
+    "freeze.py": "1aa51d85f127b535aab9bd9dc03526763ca05cbbdff7e09dc298eed103fad633",
+    "analyze.py": "82b9f3d5500963f40a1fb463b44263952a624bd2d6a40906af32684b1e389f6e",
+    "actor_experiment.py": "b487b3bf69ecdb57b158fb073350304e0ad37dbe13dbfc362fa089c0c0d6365b",
+    "plan.py": "ca61db3c3e10f95690f5f5ad3b8e80ee543b10fa48371ab575a3db1e1a07965a",
+    "fixed_family.py": "698301b8653167fd709a71c798f94adcd3b544589b58918adb93acf8fd03c14a"
+  },
+  "inherited_optimizer_source_sha256": "5eaecd2e6ea6ccff10ca31666bcf1bb00b8fd2c52645e4b2bace5c17a4bfd88b",
+  "registered_shards": {
+    "FIT": 62,
+    "TRAIN": 32,
+    "CONFIRMATION": 14
+  },
+  "registered_paths": {
+    "FIT": 29640,
+    "TRAIN": 1920,
+    "CONFIRMATION": 3360
+  },
+  "preconfirmation_exact_barrier_shards": 94,
+  "full_fixed_word_family": 247,
+  "trained_endpoints": 4,
+  "updates_per_endpoint": 120,
+  "same_generator_and_initial_actor_all_arms": true,
+  "actual_parameter_blocks_updated": 4,
+  "all_non_actor_parameters_and_buffers_checked_after_every_update": true,
+  "checkpoint_model_buffers_optimizer_moments_and_counters_restored": true,
+  "each_training_shard_updates": 15,
+  "all_training_prefixes_contiguous": true,
+  "fixed_selection_complete_FIT_only": true,
+  "confirmation_endpoints": 7,
+  "paired_confirmation_cases_per_endpoint": 120,
+  "predeclared_comparisons": [
+    {
+      "family": "primary_live_minus_input_history",
+      "left": "live_state-seed202612091701",
+      "right": "input_history-seed202612091701"
+    },
+    {
+      "family": "primary_live_minus_input_history",
+      "left": "live_state-seed202612091702",
+      "right": "input_history-seed202612091702"
+    },
+    {
+      "family": "trained_minus_own_ancestor_policy",
+      "left": "input_history-seed202612091701",
+      "right": "ancestor-input_history"
+    },
+    {
+      "family": "trained_minus_own_ancestor_policy",
+      "left": "input_history-seed202612091702",
+      "right": "ancestor-input_history"
+    },
+    {
+      "family": "trained_minus_own_ancestor_policy",
+      "left": "live_state-seed202612091701",
+      "right": "ancestor-live_state"
+    },
+    {
+      "family": "trained_minus_own_ancestor_policy",
+      "left": "live_state-seed202612091702",
+      "right": "ancestor-live_state"
+    },
+    {
+      "family": "policy_minus_FIT_selected_complete_word_family",
+      "left": "ancestor-input_history",
+      "right": "FIT-selected-fixed-word"
+    },
+    {
+      "family": "policy_minus_FIT_selected_complete_word_family",
+      "left": "ancestor-live_state",
+      "right": "FIT-selected-fixed-word"
+    },
+    {
+      "family": "policy_minus_FIT_selected_complete_word_family",
+      "left": "input_history-seed202612091701",
+      "right": "FIT-selected-fixed-word"
+    },
+    {
+      "family": "policy_minus_FIT_selected_complete_word_family",
+      "left": "input_history-seed202612091702",
+      "right": "FIT-selected-fixed-word"
+    },
+    {
+      "family": "policy_minus_FIT_selected_complete_word_family",
+      "left": "live_state-seed202612091701",
+      "right": "FIT-selected-fixed-word"
+    },
+    {
+      "family": "policy_minus_FIT_selected_complete_word_family",
+      "left": "live_state-seed202612091702",
+      "right": "FIT-selected-fixed-word"
+    }
+  ],
+  "metrics": [
+    "joint",
+    "marginal",
+    "mean_service_credits",
+    "mean_path_cpu_seconds",
+    "mean_path_wall_seconds"
+  ],
+  "all_nominal_intervals_required": 60,
+  "common_stratified_bootstrap_draws": 2000,
+  "failure_or_missing_population_prevents_endpoint_comparison": true,
+  "actual_dispatch_chronology_requires_retained_journal": true,
+  "full_scientific_execution_performed_by_this_review": false,
+  "new_neural_executions": 0,
+  "blocking_findings": [],
+  "retained_limits": [
+    "The source and actual zero-update qualification are admitted; this review does not predict a dynamic policy improvement.",
+    "All frozen study steps and both training seeds remain mandatory; no confirmation-dependent model, step, rate or seed selection is allowed.",
+    "All 60 intervals are descriptive; two training seeds do not establish a retraining distribution and known finite population draws do not establish natural-data generalization.",
+    "The live-state contrast may include computation and representation advantages beyond new stochastic feedback; it is not a verify-only ablation.",
+    "The source enforces exact logical prerequisite hashes. Actual chronological freeze-before-confirmation must additionally be checked from the dispatch journal.",
+    "The qualified numerical-v5 source still lacks a full-domain floating-program totality certificate; a numerical failure must retain complete prefixes and stop, without replacement seeds."
+  ]
+}
