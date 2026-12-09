@@ -1,0 +1,101 @@
+"""One immutable compute request with physically disjoint train and cold-test inputs."""
+import base64
+import gzip
+import hashlib
+import io
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import time
+import traceback
+import urllib.request
+import zipfile
+from pathlib import Path
+
+for key in ["OMP_NUM_THREADS","MKL_NUM_THREADS","OPENBLAS_NUM_THREADS","NUMEXPR_NUM_THREADS"]:
+    os.environ[key]="1"
+import numpy as np
+
+FROZEN=__FROZEN_CONTENT__
+IDENTITIES=__FROZEN_HASH__
+DATA_ID=__UCI_SPEC__
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def get_archive():
+    path=os.environ.get("HEPTA_HAR_ORIGINAL")
+    if path:
+        raw=Path(path).read_bytes()
+    else:
+        req=urllib.request.Request(DATA_ID["url"],headers={"User-Agent":"Hepta cross-person research replication"})
+        with urllib.request.urlopen(req,timeout=160) as response:
+            raw=response.read(100_000_001)
+    if sha(raw)!=DATA_ID["zip_sha256"]:
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            names=[n for n in z.namelist() if n.endswith("UCI HAR Dataset.zip")]
+            assert len(names)==1
+            raw=z.read(names[0])
+    assert len(raw)==DATA_ID["size"] and sha(raw)==DATA_ID["zip_sha256"]
+    return raw
+
+
+def run():
+    start=time.monotonic()
+    target=Path.cwd()/"har-native-evidence.zip"
+    stages=[];output={};intake={}
+    try:
+        with zipfile.ZipFile(io.BytesIO(base64.b64decode(FROZEN))) as z:
+            payload={n:z.read(n) for n in z.namelist()}
+        assert set(payload)==set(IDENTITIES)
+        assert all([len(b),sha(b)]==IDENTITIES[n] for n,b in payload.items())
+        raw=get_archive();xs={}
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            for scope,shape in [("train",(7352,561)),("test",(2947,561))]:
+                cols={}
+                for field,outname in [("X","x"),("y","y"),("subject","person")]:
+                    name=next(n for n in DATA_ID["members"] if n.endswith("/"+scope+"/"+field+"_"+scope+".txt"))
+                    buf=z.read(name);spec=DATA_ID["members"][name];assert sha(buf)==spec["sha256"] and len(buf)==spec["bytes"]
+                    cols[outname]=np.loadtxt(io.BytesIO(buf),dtype=np.float64 if field=="X" else np.int64)
+                assert cols["x"].shape==shape and cols["y"].shape==cols["person"].shape==(shape[0],)
+                xs[scope]=cols
+        assert set(xs["train"]["person"]).isdisjoint(set(xs["test"]["person"]))
+        intake={"zip":sha(raw),"shapes":{s:list(x["x"].shape) for s,x in xs.items()},"subject_ids":{s:sorted(set(x["person"].tolist())) for s,x in xs.items()}}
+        with tempfile.TemporaryDirectory(prefix="hepta-har-isolated-") as temp:
+            for phase,command,names in [("train",["study.py","train"],["train.json.gz","trained.npz"]),
+                  ("held",["study.py","test"],["held.json.gz"]),("reduce",["reduce.py"],["summary.json"])]:
+                root=Path(temp)/phase;root.mkdir(mode=0o700)
+                for k,b in payload.items():
+                    p=root/k;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b)
+                if phase=="train":
+                    np.savez(root/"train.npz",**xs["train"])
+                elif phase=="held":
+                    np.savez(root/"test.npz",**xs["test"])
+                for n in (["train.json.gz","trained.npz"] if phase=="held" else ["train.json.gz","trained.npz","held.json.gz"] if phase=="reduce" else []):
+                    (root/n).write_bytes(output[n])
+                st=time.monotonic();prev=sum(map(len,output.values()))
+                p=subprocess.run([sys.executable,*command],cwd=root,capture_output=True,timeout=650)
+                for n in names:
+                    if (root/n).exists():output[n]=(root/n).read_bytes()
+                stages.append(dict(name=phase,exit=p.returncode,wall=time.monotonic()-st,stdout=p.stdout.decode(errors="replace")[-1400:],
+                                   stderr=p.stderr.decode(errors="replace")[-4500:],prior_artifact_bytes=prev,
+                                   train_file=(root/"train.npz").exists(),test_file=(root/"test.npz").exists()))
+                if p.returncode:break
+        ok=len(stages)==3 and all(s["exit"]==0 for s in stages)
+        value=dict(passed=ok,stages=stages,intake=intake)
+    except Exception:
+        value=dict(passed=False,exception=traceback.format_exc(),stages=stages,intake=intake)
+    value.update(source_manifest=IDENTITIES,numpy=np.__version__,python=sys.version,
+                 outputs={k:[len(b),sha(b)] for k,b in output.items()},wall=time.monotonic()-start)
+    with zipfile.ZipFile(target,"x",zipfile.ZIP_DEFLATED,compresslevel=4) as z:
+        for k,b in output.items():z.writestr(k,b)
+        z.writestr("STAGES.json",json.dumps(value,indent=2))
+    print(json.dumps(value),flush=True)
+    return int(not value["passed"])
+
+
+if __name__=="__main__":sys.exit(run())
