@@ -40,7 +40,10 @@ def main(root,out):
         if rel.parts[1]=="evaluation":wp=slot/"FINAL_RESTORED_LIVE.pt";wk="model";assert not t["training"]
         else:
             ix=int(rel.parts[1].split("-")[1]);assert ix==t["case"]["index"] and t["training"]
-            wp=slot/"INITIAL.pt" if ix==0 else slot/("update-%03d"%(ix-1))/"POST_UPDATE.pt";wk="model" if ix==0 else "parameters"
+            ordered=json.loads(raw(slot/"PLAN.json"))["cases"]
+            ids=[case["index"] for case in ordered];pos=ids.index(ix)
+            assert len(set(ids))==len(ids)==3 and ordered[pos]["case_id"]==t["case"]["case_id"]
+            wp=slot/"INITIAL.pt" if pos==0 else slot/("update-%03d"%ids[pos-1])/"POST_UPDATE.pt";wk="model" if pos==0 else "parameters"
         B=packet(wp)[wk];DT=np.longdouble
         names=("image_encoder.0","audio_encoder.0","video_encoder.0","encoder_fusion.0","initial_slots")
         expected={n+"."+k for n in names for k in ("weight","bias")}|{"token_encoder.weight"}
