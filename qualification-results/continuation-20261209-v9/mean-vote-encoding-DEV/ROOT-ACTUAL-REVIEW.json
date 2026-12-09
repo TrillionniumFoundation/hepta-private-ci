@@ -1,0 +1,153 @@
+{
+  "actual_cloud_program_cpu_ns": 2927564400,
+  "actual_cloud_program_wall_ns": 3508673058,
+  "archive_bytes": 420911,
+  "archive_sha256": "2c57819346973f3a925acff16bb90143ce829ca7347f7dc7407dff1446f9088f",
+  "arm_results": [
+    {
+      "actual_updates": 946,
+      "changed_parameters_from_old_presence": 130,
+      "class_errors": [
+        12,
+        6,
+        6,
+        13
+      ],
+      "errors": {
+        "all_train": 37,
+        "new_material": 0,
+        "old_train": 37
+      },
+      "evaluation_cpu_ns": 124495012,
+      "evaluation_wall_ns": 124610597,
+      "fit_cpu_ns": 91197744,
+      "fit_dot_product_terms": 427440,
+      "fit_wall_ns": 91223434,
+      "margin_checks": 6576,
+      "order": "original274",
+      "packet_dot_product_terms": 1175460,
+      "packet_evaluations": 274,
+      "updates_by_epoch": [
+        156,
+        106,
+        81,
+        67,
+        81,
+        60,
+        78,
+        57,
+        68,
+        64,
+        68,
+        60
+      ],
+      "weights_sha256": "e7b3160434e290538a07e946dec4c8261b349015ba797cec1eacb282527384f1"
+    },
+    {
+      "actual_updates": 951,
+      "changed_parameters_from_old_presence": 130,
+      "class_errors": [
+        11,
+        6,
+        6,
+        18
+      ],
+      "errors": {
+        "all_train": 41,
+        "new_material": 0,
+        "old_train": 41
+      },
+      "evaluation_cpu_ns": 125449379,
+      "evaluation_wall_ns": 125750789,
+      "fit_cpu_ns": 95598045,
+      "fit_dot_product_terms": 427440,
+      "fit_wall_ns": 96514734,
+      "margin_checks": 6576,
+      "order": "stable272plus2",
+      "packet_dot_product_terms": 1175460,
+      "packet_evaluations": 274,
+      "updates_by_epoch": [
+        158,
+        106,
+        84,
+        78,
+        74,
+        80,
+        70,
+        50,
+        54,
+        66,
+        70,
+        61
+      ],
+      "weights_sha256": "c1a734338fbba33b6e62d3dd65882a41b955f96bc1ae3698c288b5f9c0663208"
+    }
+  ],
+  "complete": true,
+  "complete_orders_verified": 24,
+  "complete_parameter_count_per_packet": 4290,
+  "exact_capacity_certificates": {
+    "exact_mean-bit-0": {
+      "conclusion": "real-affine-separable",
+      "exactly_verified": true,
+      "minimum_margin": "288230376147652705/288230376151711744"
+    },
+    "exact_mean-bit-1": {
+      "conclusion": "real-affine-separable",
+      "exactly_verified": true,
+      "minimum_margin": "144115188075657997/144115188075855872"
+    },
+    "q12_mean-bit-0": {
+      "conclusion": "real-affine-separable",
+      "exactly_verified": true,
+      "minimum_margin": "4611686018397445443/4611686018427387904"
+    },
+    "q12_mean-bit-1": {
+      "conclusion": "real-affine-separable",
+      "exactly_verified": true,
+      "minimum_margin": "18446744073698389319/18446744073709551616"
+    },
+    "synthetic-collision": {
+      "conclusion": "real-affine-inseparable",
+      "exactly_verified": true,
+      "signed_columns_exactly_zero": 2,
+      "strictly_positive_weights": 2,
+      "support_size": 2
+    },
+    "synthetic-parity": {
+      "conclusion": "real-affine-inseparable",
+      "exactly_verified": true,
+      "signed_columns_exactly_zero": 3,
+      "strictly_positive_weights": 4,
+      "support_size": 4
+    },
+    "synthetic-separated": {
+      "conclusion": "real-affine-separable",
+      "exactly_verified": true,
+      "minimum_margin": "1"
+    }
+  },
+  "identity_hidden_parameters_verified_per_packet": 4160,
+  "independently_reconstructed_encoding_rows": 274,
+  "index_members_verified": 67,
+  "input_collisions": {
+    "exact_mean": {
+      "identical_input_error_lower_bound": 0,
+      "unique_vectors": 274
+    },
+    "q12_mean": {
+      "identical_input_error_lower_bound": 0,
+      "unique_vectors": 274
+    }
+  },
+  "new_fit_calls": 0,
+  "new_independent_samples": 0,
+  "new_native_model_calls": 0,
+  "new_optimizer_calls": 0,
+  "original_packet_returns_recomputed": 548,
+  "plan_sha256": "3bedfd9004de71dc41b1bf8c78441b5a4aa64c1106fb8e51aa3c9be8a028f7b5",
+  "schema": "hepta.mean-vote-independent-root-verification.v1",
+  "scope": "Fixed already exposed TRAIN and archived packets. Native input qualification and system benefit remain separate.",
+  "verification_cpu_ns": 535818346,
+  "verification_wall_ns": 536061889
+}
