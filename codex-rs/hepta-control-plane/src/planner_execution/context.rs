@@ -72,18 +72,21 @@ fn canonical_grant_record_body(grant: &VerifiedExecutionGrantV1) -> Vec<u8> {
 }
 
 fn archived_grant_context(
+    kind: PlannerBodyKindV1,
     bytes: &[u8],
     request: &GrantRequestV1,
     semantic_digest: Digest32,
 ) -> Result<ExecutionContextEvidenceV1, PlannerExecutionError> {
-    if bytes.len() > crate::MAX_PLANNER_ENVELOPE_BYTES {
+    if bytes.is_empty() || bytes.len() > crate::MAX_PLANNER_ENVELOPE_BYTES {
         return Err(PlannerExecutionError::ReconciliationBindingMismatch);
     }
-    if !bytes.starts_with(GRANT_RECORD_PREFIX) {
-        if bytes.starts_with(b"hepta.control.execution-grant-record.") {
-            return Err(PlannerExecutionError::ReconciliationBindingMismatch);
-        }
+    // The anchored outer record distinguishes legacy opaque owner bytes from
+    // the versioned encoding. Never infer a version or downgrade from content.
+    if kind == PlannerBodyKindV1::AuthorityGrant {
         return Ok(ExecutionContextEvidenceV1::LegacyUnqualified);
+    }
+    if kind != PlannerBodyKindV1::AuthorityGrantV2 || !bytes.starts_with(GRANT_RECORD_PREFIX) {
+        return Err(PlannerExecutionError::ReconciliationBindingMismatch);
     }
     let mut rest = &bytes[GRANT_RECORD_PREFIX.len()..];
     let mut grant = VerifiedExecutionGrantV1 {

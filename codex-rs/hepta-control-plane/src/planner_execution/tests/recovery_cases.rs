@@ -13,9 +13,9 @@ fn successful_request_cannot_be_dispatched_twice_after_reopen() {
                 disposition: ReconciliationDispositionV1::Succeeded,
             },
         );
-        assert!(must(coordinator.execute_request_set_with_context(&requests, || Ok(current_context(1_200)))).complete);
+        assert!(must(coordinator.execute_request_set_with_context(&requests, || Ok(current_context(/*observed_at_micros*/ 1_200)))).complete);
         assert!(matches!(
-            coordinator.execute_request_set_with_context(&requests, || Ok(current_context(1_200))),
+            coordinator.execute_request_set_with_context(&requests, || Ok(current_context(/*observed_at_micros*/ 1_200))),
             Err(PlannerExecutionError::RecoveryRequired { .. })
         ));
         let (authority, executor, _) = coordinator.into_ports();
@@ -34,7 +34,7 @@ fn successful_request_cannot_be_dispatched_twice_after_reopen() {
     let discovered = must(coordinator.discover_reconciliation_candidates());
     assert_eq!(discovered.len(), 1);
     assert!(matches!(
-        coordinator.execute_request_set_with_context(&requests, || Ok(current_context(1_200))),
+        coordinator.execute_request_set_with_context(&requests, || Ok(current_context(/*observed_at_micros*/ 1_200))),
         Err(PlannerExecutionError::RecoveryRequired { .. })
     ));
     let (authority, executor, _) = coordinator.into_ports();
@@ -68,7 +68,7 @@ fn transport_failure_is_indeterminate_and_can_be_reconciled_after_expiry() {
             disposition: ReconciliationDispositionV1::Succeeded,
         },
     );
-    let batch = must(coordinator.execute_request_set_with_context(&requests, || Ok(current_context(1_200))));
+    let batch = must(coordinator.execute_request_set_with_context(&requests, || Ok(current_context(/*observed_at_micros*/ 1_200))));
     let [PlannerRequestOutcomeV1::Indeterminate(pending)] = batch.outcomes.as_slice() else {
         panic!("lost acknowledgement must not become failure/success");
     };
