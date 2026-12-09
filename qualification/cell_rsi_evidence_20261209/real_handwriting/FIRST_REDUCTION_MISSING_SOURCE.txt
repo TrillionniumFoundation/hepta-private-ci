@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/qian-qi/.local/share/hepta-cell-audit-043f/real-optical-digits-043f-v1/independent-v1/reduce.py", line 362, in <module>
+    result = main(directory)
+  File "/home/qian-qi/.local/share/hepta-cell-audit-043f/real-optical-digits-043f-v1/independent-v1/reduce.py", line 119, in main
+    assert cp["study"] == hash_bytes((base / "study.py").read_bytes()) and cp[
+                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 778, in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 772, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/qian-qi/.local/share/hepta-cell-audit-043f/real-optical-digits-043f-v1/independent-v1/study.py'
