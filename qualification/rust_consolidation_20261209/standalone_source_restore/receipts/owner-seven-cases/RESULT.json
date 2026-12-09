@@ -1,0 +1,64 @@
+{
+  "all_passed": true,
+  "baseline_sha256": "de547df3a7b19142e0fc6cfad1eda25fb925628417421f539bcf1ceceeb28cf2",
+  "binary_sha256": "495d7ffac543294e0b98874810151ebc9518a05c460e6145a561d088dfb2e1a3",
+  "cases": [
+    {
+      "charged_micros": 0,
+      "count": 0,
+      "generation": 2,
+      "historical_pid_alias": "3862996-0000000000",
+      "name": "baseline_alias",
+      "passed": true
+    },
+    {
+      "charged_micros": 95,
+      "count": 2,
+      "generation": 3,
+      "historical_pid_alias": "3862998-0000000000",
+      "name": "candidate_alias",
+      "passed": true
+    },
+    {
+      "charged_micros": 95,
+      "count": 2,
+      "generation": 1,
+      "malformed_frames": 4,
+      "name": "tcp_none",
+      "passed": true
+    },
+    {
+      "charged_micros": 95,
+      "count": 2,
+      "generation": 2,
+      "malformed_frames": 0,
+      "name": "tcp_relay_after_effect",
+      "passed": true
+    },
+    {
+      "charged_micros": 0,
+      "count": 0,
+      "generation": 0,
+      "name": "counter_corrupt",
+      "passed": true
+    },
+    {
+      "charged_micros": 0,
+      "count": 0,
+      "generation": 0,
+      "name": "counter_exhausted",
+      "passed": true
+    },
+    {
+      "charged_micros": 95,
+      "count": 2,
+      "durable_allocated_id": "0-00000000000000000001",
+      "first_published_id": "0-00000000000000000002",
+      "generation": 1,
+      "name": "allocator_sigkill_before_publication",
+      "passed": true
+    }
+  ],
+  "child_cpu_seconds": 0.23131399999999996,
+  "processes": 19
+}

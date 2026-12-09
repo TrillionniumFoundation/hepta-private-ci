@@ -1,0 +1,370 @@
+{
+  "controlled_repeat": {
+    "binary_sha256": "297835e191bf70e30a0231c8d9c0da731c0e7f64237dc105564f991b883fae95",
+    "cases": [
+      {
+        "clock_ns": 780000000,
+        "effects": 3,
+        "fee": 120,
+        "maximum_reference_error": 8.326672684688674e-17,
+        "owner_sha256": "b67e8beae5c9665344ff8bfda8cdb64e8ee447c330e9dd4e29ee8d413dc04f0e",
+        "provider_sha256": "772bf69c39f18aa6fa7dba0593bb159821469bd3a97c6cb23b778a3584bb0d19"
+      },
+      {
+        "clock_ns": 780000000,
+        "effects": 3,
+        "fee": 120,
+        "maximum_reference_error": 8.326672684688674e-17,
+        "owner_sha256": "b67e8beae5c9665344ff8bfda8cdb64e8ee447c330e9dd4e29ee8d413dc04f0e",
+        "provider_sha256": "772bf69c39f18aa6fa7dba0593bb159821469bd3a97c6cb23b778a3584bb0d19"
+      },
+      {
+        "clock_ns": 780000000,
+        "effects": 3,
+        "fee": 120,
+        "maximum_reference_error": 8.326672684688674e-17,
+        "owner_sha256": "b67e8beae5c9665344ff8bfda8cdb64e8ee447c330e9dd4e29ee8d413dc04f0e",
+        "provider_sha256": "772bf69c39f18aa6fa7dba0593bb159821469bd3a97c6cb23b778a3584bb0d19"
+      }
+    ],
+    "elapsed_seconds": 1.4670377261936665,
+    "passed": true
+  },
+  "environment_note": "ENVIRONMENT.json is initial global Python; numerical tests use the pinned numerical-venv recorded in BEHAVIOR_RUN_RESULT.json.",
+  "executed_source": "0c8d346059a5ccbe5eb1a7b9d0d4c9bcbfa79306",
+  "first_r20_failure_witnesses": [
+    {
+      "bytes": 47,
+      "excerpt": "Resource temporarily unavailable (os error 11)\n",
+      "path": "raw/r20-development-crash-replay/cases/02_02/owner_restart.stderr",
+      "sha256": "9dfa69896e013207299ebda8401e5d4662d566b5fda94570c1df4d140cd46844"
+    }
+  ],
+  "integrated_source": "e4900ed9ccbce2d0b82f908c7b53eaa563cfd2fd",
+  "integrated_tree": "72f44ddd98e1eb36f3bd274bd2fa792c3e44bba2",
+  "r20_binary": {
+    "bytes": 4956544,
+    "path": "build/native_runtime_r20_20261101",
+    "sha256": "297835e191bf70e30a0231c8d9c0da731c0e7f64237dc105564f991b883fae95"
+  },
+  "r20_full_rerun_summary": {
+    "binary_sha256": "297835e191bf70e30a0231c8d9c0da731c0e7f64237dc105564f991b883fae95",
+    "cases": 180,
+    "cases_detail": {
+      "count": 180
+    },
+    "generic_worlds": 16,
+    "limits": "Trusted Linux local IPv4/fsync process-death profile; no hostile writer, paired rollback, power-loss or production admission.",
+    "native_financial_worlds": 4,
+    "native_identification_processes": 24,
+    "native_owner_provider_processes": 581,
+    "native_processes": 605,
+    "negative_and_intervention_cases": 15,
+    "passed": true,
+    "source_sha256": "34ea7a59f179ccb59b6087f58ebc5b002bdbfb5a2addca472577f3a9e865fe32",
+    "worlds": 20
+  },
+  "records": {
+    "BEHAVIOR_RUN_RESULT.json": {
+      "bytes": 3645,
+      "path": "BEHAVIOR_RUN_RESULT.json",
+      "sha256": "d7db17bc4222a20f151fa0775302da165bb392927a11150930454dba5b0d6f27",
+      "summary": {
+        "records": {
+          "count": 5
+        },
+        "source_commit": "0c8d346059a5ccbe5eb1a7b9d0d4c9bcbfa79306"
+      }
+    },
+    "ENVIRONMENT.json": {
+      "bytes": 173,
+      "path": "ENVIRONMENT.json",
+      "sha256": "3feec8099e6b98a63c15af56c5ca5c7555eda31469c6174e5a78290a015d9e2f",
+      "summary": {
+        "dependencies": {
+          "mpmath": null,
+          "numpy": "1.26.4",
+          "scipy": null,
+          "torch": null
+        },
+        "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]"
+      }
+    },
+    "R20_RERUN_RESULT.json": {
+      "bytes": 888,
+      "path": "R20_RERUN_RESULT.json",
+      "sha256": "526226b488396b89b8c020e101272b07fc15a6b58406b3b6854fd6f4eec99ddc",
+      "summary": {
+        "command": {
+          "count": 13
+        },
+        "elapsed_seconds": 105.43596422998235,
+        "returncode": 0,
+        "scope": "New engineering replay namespace; not a repetition of the frozen historical scientific campaign.",
+        "source_commit": "0c8d346059a5ccbe5eb1a7b9d0d4c9bcbfa79306",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "R20_RUN_RESULT.json": {
+      "bytes": 881,
+      "path": "R20_RUN_RESULT.json",
+      "sha256": "b3fc1300da1e946b048d51e36365d2a770e413f20a99e82426e3686e9dc3bffc",
+      "summary": {
+        "command": {
+          "count": 13
+        },
+        "elapsed_seconds": 20.33247439796105,
+        "returncode": 1,
+        "scope": "New engineering replay namespace; not a repetition of the frozen historical scientific campaign.",
+        "source_commit": "0c8d346059a5ccbe5eb1a7b9d0d4c9bcbfa79306",
+        "stderr_sha256": "c74c34ede939a2f4c5c71b433f2a8b7bab4ff04e3854b857d019edd3c21ceccd",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "RUN_RESULT.json": {
+      "bytes": 5823,
+      "path": "RUN_RESULT.json",
+      "sha256": "d9f1ac70b0f0425f2e45c829b39b43adb3958910dd6c6fe24bcf777ca707dd26",
+      "summary": {
+        "records": {
+          "count": 9
+        },
+        "source_commit": "0c8d346059a5ccbe5eb1a7b9d0d4c9bcbfa79306"
+      }
+    },
+    "financial-cdf-smoke.json": {
+      "bytes": 1084,
+      "path": "financial-cdf-smoke.json",
+      "sha256": "10629c55a73041b364f58bdc702f69fa7430ba26cc93d803b3da9cb803366447",
+      "summary": {
+        "count": 9
+      }
+    },
+    "kernel-closed-form/RESULT.json": {
+      "bytes": 88256,
+      "path": "kernel-closed-form/RESULT.json",
+      "sha256": "8060fed2c384df1b3171c944ec7785952e1b87e425f3258c85dce069b6f4c389",
+      "summary": {
+        "binary_sha256": "7bed669b7769cf776a5352fb30bfc9c5b4e32ed8ccd445feb6b57fefa2a893ab",
+        "cases": 7,
+        "maximum_absolute_error": 1.7763568394002505e-14,
+        "passed": true,
+        "records": {
+          "count": 7
+        },
+        "scope": "independent closed-form two-state cycle embedded in 40 states; not full model qualification",
+        "source_sha256": "0ca2a70b8604b57fd91ed71b1d147a52e37f6de2d0836b7b54d5c2ae7b73da86",
+        "tolerance": 2e-11
+      }
+    },
+    "owner-seven-cases/RESULT.json": {
+      "bytes": 1524,
+      "path": "owner-seven-cases/RESULT.json",
+      "sha256": "c4d6460b9af4bc772129ebbee63696eb401a29ddd8ae28f9aa871624a7110874",
+      "summary": {
+        "all_passed": true,
+        "baseline_sha256": "de547df3a7b19142e0fc6cfad1eda25fb925628417421f539bcf1ceceeb28cf2",
+        "binary_sha256": "495d7ffac543294e0b98874810151ebc9518a05c460e6145a561d088dfb2e1a3",
+        "cases": {
+          "count": 7
+        },
+        "child_cpu_seconds": 0.23131399999999996,
+        "processes": 19
+      }
+    },
+    "owner-seven-cases/six_original_cases/RESULT.json": {
+      "bytes": 1257,
+      "path": "owner-seven-cases/six_original_cases/RESULT.json",
+      "sha256": "48126fbaa1eb5ae581306a3b2255b61f6864c0570af1d84cbe443e8c28e9d6e6",
+      "summary": {
+        "all_passed": true,
+        "baseline_sha256": "de547df3a7b19142e0fc6cfad1eda25fb925628417421f539bcf1ceceeb28cf2",
+        "binary_sha256": "495d7ffac543294e0b98874810151ebc9518a05c460e6145a561d088dfb2e1a3",
+        "cases": {
+          "count": 6
+        },
+        "child_cpu_seconds": 0.18583799999999998,
+        "processes": 16
+      }
+    },
+    "r12-event-replay/RESULTS.json": {
+      "bytes": 385835,
+      "path": "r12-event-replay/RESULTS.json",
+      "sha256": "31c840e8418dc1d4ca1b9d2f8ece83915cbacb348c404ce1aaacaf5781ca1fd3",
+      "summary": {
+        "build_receipt": {
+          "binaries": {
+            "keys": [
+              "libhcsn_native.so",
+              "hcsn-native",
+              "hcsn-events"
+            ],
+            "scalars": {
+              "hcsn-events": "da4f69b3ab4b16493e0f0213bf5a533ce22ce96cef2d81a602c04bcd9230fe7a",
+              "hcsn-native": "1c0b1d30bdeabdfb0bb12b81cfba67e63d052067a9ad58fac78671068febd36c",
+              "libhcsn_native.so": "9fc3e0e320f891642ac45a62d3448bced76cededf31228ac74f2dabbfecf2ecb"
+            }
+          },
+          "commands": {
+            "count": 3
+          },
+          "compiler": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+          "schema": "hcsn-r12-native-build-v1",
+          "source_identity": "44d891bbffdf65396710fcb5b490473ae59656adede1146e9b840996d0a3a5cb",
+          "source_sha256": {
+            "keys": [
+              "core.rs",
+              "events.rs",
+              "events_main.rs",
+              "lib.rs",
+              "main.rs",
+              "sha256.rs"
+            ],
+            "scalars": {
+              "core.rs": "79853dbfb448231679c8366ad43a899eeb01d6810dc66bc3e9a4545eca31d063",
+              "events.rs": "86841f50d9dbf9ec6df5635b192f3eb1be29c3cfd1eca12649167b6c1480fcdc",
+              "events_main.rs": "7138e35a099f48ef70cc232d44d4e68b497b43b419900b49fa10c37dafda7004",
+              "lib.rs": "6e417c943d525542b8116aca0db7a0b1f427f1b014547eff4fa413cbe069e5c7",
+              "main.rs": "0d1c3e07f750c815b676874d1a8db3bf0e6f176278abcb2fd0514c2ecc88e63d",
+              "sha256.rs": "372ed9940f1a6b04c3100a5c906bdfabf2c691cf3eabe2c415811211611b5ff2"
+            }
+          }
+        },
+        "checks": {
+          "count": 68
+        },
+        "event_executions": {
+          "count": 4
+        },
+        "fixture_sha256": "c82f3d9dbb2ed51582d68ca9bf17a50ba6172dc5920f7e20b877e63567c45979",
+        "rows": {
+          "count": 56
+        },
+        "schema": "hcsn-r12-real-contract-native-v1",
+        "summary": {
+          "checks": 68,
+          "event_counts": {
+            "count": 5
+          },
+          "event_trace_equals_expected_occupancy": false,
+          "max_mass_error": 6.894484982922222e-14,
+          "max_probability_error": 1.6986412276764895e-14,
+          "passed": 68,
+          "production_qualified": false,
+          "same_Q_fixed_for_entire_path": true
+        }
+      }
+    },
+    "r12-native-contract/RESULTS.json": {
+      "bytes": 1005395,
+      "path": "r12-native-contract/RESULTS.json",
+      "sha256": "63aadb4c3a40a7c0a9f2feb4d1f14917034223b68ef0ec6fd06d0f8d46ceea13",
+      "summary": {
+        "batch_timings": {
+          "count": 18
+        },
+        "build_receipt": {
+          "binaries": {
+            "keys": [
+              "libhcsn_native.so",
+              "hcsn-native",
+              "hcsn-events"
+            ],
+            "scalars": {
+              "hcsn-events": "da4f69b3ab4b16493e0f0213bf5a533ce22ce96cef2d81a602c04bcd9230fe7a",
+              "hcsn-native": "1c0b1d30bdeabdfb0bb12b81cfba67e63d052067a9ad58fac78671068febd36c",
+              "libhcsn_native.so": "9fc3e0e320f891642ac45a62d3448bced76cededf31228ac74f2dabbfecf2ecb"
+            }
+          },
+          "commands": {
+            "count": 3
+          },
+          "compiler": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+          "schema": "hcsn-r12-native-build-v1",
+          "source_identity": "44d891bbffdf65396710fcb5b490473ae59656adede1146e9b840996d0a3a5cb",
+          "source_sha256": {
+            "keys": [
+              "core.rs",
+              "events.rs",
+              "events_main.rs",
+              "lib.rs",
+              "main.rs",
+              "sha256.rs"
+            ],
+            "scalars": {
+              "core.rs": "79853dbfb448231679c8366ad43a899eeb01d6810dc66bc3e9a4545eca31d063",
+              "events.rs": "86841f50d9dbf9ec6df5635b192f3eb1be29c3cfd1eca12649167b6c1480fcdc",
+              "events_main.rs": "7138e35a099f48ef70cc232d44d4e68b497b43b419900b49fa10c37dafda7004",
+              "lib.rs": "6e417c943d525542b8116aca0db7a0b1f427f1b014547eff4fa413cbe069e5c7",
+              "main.rs": "0d1c3e07f750c815b676874d1a8db3bf0e6f176278abcb2fd0514c2ecc88e63d",
+              "sha256.rs": "372ed9940f1a6b04c3100a5c906bdfabf2c691cf3eabe2c415811211611b5ff2"
+            }
+          }
+        },
+        "checks": {
+          "count": 67
+        },
+        "cost_scope": "Shared-host CPU; native includes ctypes conversion/allocation and full generator validation. Cached matrix baseline excludes its separately recorded expm setup. No GPU/Joules or financial-kernel cost.",
+        "process_executions": {
+          "count": 6
+        },
+        "recovery_reference": {
+          "count": 20
+        },
+        "rows": {
+          "count": 40
+        },
+        "schema": "hcsn-r12-native-audit-v1",
+        "scope": "Finite Q, f64 arithmetic, Linux process checkpoints; no continuum/GPU/energy/production qualification",
+        "source_identity": "44d891bbffdf65396710fcb5b490473ae59656adede1146e9b840996d0a3a5cb",
+        "summary": {
+          "checks": 67,
+          "max_frechet_error": 1.9041990206858372e-12,
+          "max_mass_error": 8.693046282814976e-14,
+          "max_propagation_error": 3.186340080674199e-14,
+          "native_fp32_qualified": false,
+          "passed": 67,
+          "production_qualified": false,
+          "recovery_max_error": 4.4825254619240695e-15
+        }
+      }
+    },
+    "r20-development-crash-replay-rerun/RESULT.json": {
+      "bytes": 74906,
+      "path": "r20-development-crash-replay-rerun/RESULT.json",
+      "sha256": "89d8690c6ef654f7cdac443825b1cd04c078655c605e53072c0218985ef01d96",
+      "summary": {
+        "binary_sha256": "297835e191bf70e30a0231c8d9c0da731c0e7f64237dc105564f991b883fae95",
+        "cases": 180,
+        "cases_detail": {
+          "count": 180
+        },
+        "generic_worlds": 16,
+        "limits": "Trusted Linux local IPv4/fsync process-death profile; no hostile writer, paired rollback, power-loss or production admission.",
+        "native_financial_worlds": 4,
+        "native_identification_processes": 24,
+        "native_owner_provider_processes": 581,
+        "native_processes": 605,
+        "negative_and_intervention_cases": 15,
+        "passed": true,
+        "source_sha256": "34ea7a59f179ccb59b6087f58ebc5b002bdbfb5a2addca472577f3a9e865fe32",
+        "worlds": 20
+      }
+    },
+    "r20-failed-case-controlled-repeat/RESULT.json": {
+      "bytes": 1120,
+      "path": "r20-failed-case-controlled-repeat/RESULT.json",
+      "sha256": "b9a23fd7e4d53c169e1e4e286d650093d1a80fda70b3961ba77e7ce829d03873",
+      "summary": {
+        "binary_sha256": "297835e191bf70e30a0231c8d9c0da731c0e7f64237dc105564f991b883fae95",
+        "cases": {
+          "count": 3
+        },
+        "elapsed_seconds": 1.4670377261936665,
+        "passed": true
+      }
+    }
+  },
+  "scope": "Original existing receipts sealed without rerunning tests; engineering validation only."
+}
