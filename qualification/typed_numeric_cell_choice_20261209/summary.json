@@ -1,0 +1,218 @@
+{
+  "contrasts": {
+    "six_learned minus never": {
+      "accuracy_delta": 0.16666666666666666,
+      "fixed_policy_paired_ci95": [
+        0.041666666666666664,
+        0.3333333333333333
+      ],
+      "losses": 0,
+      "wins": 4
+    },
+    "six_learned minus six_geometry": {
+      "accuracy_delta": 0.0,
+      "fixed_policy_paired_ci95": [
+        0.0,
+        0.0
+      ],
+      "losses": 0,
+      "wins": 0
+    },
+    "six_learned minus six_hash": {
+      "accuracy_delta": 0.16666666666666666,
+      "fixed_policy_paired_ci95": [
+        0.041666666666666664,
+        0.3333333333333333
+      ],
+      "losses": 0,
+      "wins": 4
+    }
+  },
+  "heldout_countries": 48,
+  "original_cell_steps": 540,
+  "policies": {
+    "always": {
+      "cold_pid": 1267,
+      "cold_replay_ns": 32934158,
+      "committed_replay_receipts": 120,
+      "correct": 24,
+      "corrected": 6,
+      "extra": 24,
+      "harmed": 0,
+      "live_owner_ns": 1704581986,
+      "live_pid": 1234,
+      "numeric_decisions": 48,
+      "ordinary_ns": 4744118,
+      "original_owner_receipts": 120,
+      "original_reported_work_units": 2472,
+      "receipt_digest": "3e3595e41cea9b323c0e1c3d5e9541737dc480ade7b60415e98da790c11b5f11",
+      "retrievals": 72,
+      "unnecessary": 18,
+      "wrong_stop": 0
+    },
+    "never": {
+      "cold_pid": 1267,
+      "cold_replay_ns": 18586070,
+      "committed_replay_receipts": 72,
+      "correct": 18,
+      "corrected": 0,
+      "extra": 0,
+      "harmed": 0,
+      "live_owner_ns": 987170669,
+      "live_pid": 1234,
+      "numeric_decisions": 24,
+      "ordinary_ns": 2235657,
+      "original_owner_receipts": 72,
+      "original_reported_work_units": 1824,
+      "receipt_digest": "4f1cfeb4031865d246bc74b009a0a3796e0ed37cd2919d998504a9d3fe61af0a",
+      "retrievals": 48,
+      "unnecessary": 0,
+      "wrong_stop": 6
+    },
+    "six_geometry": {
+      "cold_pid": 1267,
+      "cold_replay_ns": 25375071,
+      "committed_replay_receipts": 84,
+      "correct": 22,
+      "corrected": 4,
+      "extra": 6,
+      "harmed": 0,
+      "live_owner_ns": 1228350888,
+      "live_pid": 1234,
+      "numeric_decisions": 30,
+      "ordinary_ns": 3135708,
+      "original_owner_receipts": 84,
+      "original_reported_work_units": 1986,
+      "receipt_digest": "8e9fb5780b313d56417a3b2191f0f1ff7489359903871e0d913ff6d546879992",
+      "retrievals": 54,
+      "unnecessary": 2,
+      "wrong_stop": 2
+    },
+    "six_hash": {
+      "cold_pid": 1267,
+      "cold_replay_ns": 22055457,
+      "committed_replay_receipts": 84,
+      "correct": 18,
+      "corrected": 0,
+      "extra": 6,
+      "harmed": 0,
+      "live_owner_ns": 1192930420,
+      "live_pid": 1234,
+      "numeric_decisions": 30,
+      "ordinary_ns": 2843465,
+      "original_owner_receipts": 84,
+      "original_reported_work_units": 1986,
+      "receipt_digest": "ca4b9df1b75ab54f74c56e28977409d48e220e740b87152f0c09e1643c0ff0e8",
+      "retrievals": 54,
+      "unnecessary": 6,
+      "wrong_stop": 6
+    },
+    "six_learned": {
+      "cold_pid": 1267,
+      "cold_replay_ns": 23476723,
+      "committed_replay_receipts": 84,
+      "correct": 22,
+      "corrected": 4,
+      "extra": 6,
+      "harmed": 0,
+      "live_owner_ns": 1159610301,
+      "live_pid": 1234,
+      "numeric_decisions": 30,
+      "ordinary_ns": 3313975,
+      "original_owner_receipts": 84,
+      "original_reported_work_units": 1986,
+      "receipt_digest": "b6e76c3ae36b4ee15d604fa990cb91e2e80e9362028adfead095eb24f2fcdb5d",
+      "retrievals": 54,
+      "unnecessary": 2,
+      "wrong_stop": 2
+    },
+    "unresolved": {
+      "cold_pid": 1267,
+      "cold_replay_ns": 46108990,
+      "committed_replay_receipts": 96,
+      "correct": 24,
+      "corrected": 6,
+      "extra": 12,
+      "harmed": 0,
+      "live_owner_ns": 1509175785,
+      "live_pid": 1234,
+      "numeric_decisions": 36,
+      "ordinary_ns": 3623312,
+      "original_owner_receipts": 96,
+      "original_reported_work_units": 2148,
+      "receipt_digest": "764023a88a048c285ef2a91f273262bf7cdf5c7227d88a47a8a1de6c7cf2c99b",
+      "retrievals": 60,
+      "unnecessary": 6,
+      "wrong_stop": 0
+    }
+  },
+  "previously_excluded": 72,
+  "receipts_and_frontiers_match_all": true,
+  "replay_steps": 540,
+  "train_countries": 48,
+  "training_router": {
+    "bias": [
+      0.24999999979514137
+    ],
+    "digest": "b4cbd392bb66a497c81f7e3402991becc0478ecbefa2b007ca3672a84226f9ef",
+    "ids": [
+      "pop-000",
+      "pop-001",
+      "pop-002",
+      "pop-003",
+      "pop-004",
+      "pop-005",
+      "pop-006",
+      "pop-007",
+      "pop-008",
+      "pop-009",
+      "pop-010",
+      "pop-011",
+      "pop-012",
+      "pop-013",
+      "pop-014",
+      "pop-015",
+      "pop-016",
+      "pop-017",
+      "pop-018",
+      "pop-019",
+      "pop-020",
+      "pop-021",
+      "pop-022",
+      "pop-023"
+    ],
+    "local_updates": 120,
+    "mean": [
+      0.5,
+      0.5778767577876757,
+      0.8333626750029342,
+      0.0,
+      0.6688942213228684
+    ],
+    "scale": [
+      0.5,
+      1.0138042125484736,
+      0.5825550812554168,
+      1.0,
+      0.04670493394003316
+    ],
+    "train_count": 24,
+    "weights": [
+      [
+        0.08184720231990997
+      ],
+      [
+        -0.005794146291895967
+      ],
+      [
+        -0.201199332144368
+      ],
+      [
+        0.013797466851217327
+      ],
+      [
+        0.02669049088276302
+      ]
+    ]
+  }
+}

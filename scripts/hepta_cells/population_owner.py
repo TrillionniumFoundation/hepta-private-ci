@@ -83,6 +83,7 @@ class PopulationPolicy:
             RuleVerifier,
             ToolCell,
         )
+        from .numeric_choice import IntervalChoiceCell
         from .semantic_component import SemanticComponent
         from .temporal_component import TemporalComponent
 
@@ -105,6 +106,7 @@ class PopulationPolicy:
             kinds = {
                 ExactRetriever: "retrieval",
                 NumericAlgorithm: "numerical",
+                IntervalChoiceCell: "numerical",
                 RuleVerifier: "rule_verifier",
                 ToolCell: "tool_wrapper",
             }
