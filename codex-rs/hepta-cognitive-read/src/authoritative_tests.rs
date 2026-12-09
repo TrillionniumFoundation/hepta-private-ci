@@ -288,6 +288,23 @@ fn canonical_shadow_read_binds_exact_authoritative_cut_and_record() {
     assert_eq!(shadow.rows[0].event_id, event.event_id);
     assert_ne!(shadow.rows[0].event_digest, record.record_digest());
     assert!(!shadow.authority.grants_any());
+
+    let mut binding = CanonicalReadWireBindingV1 {
+        legacy_record_id: record.record_id.clone(),
+        legacy_record_revision: record.revision,
+        legacy_record_digest: record.record_digest(),
+        event_wire: codex_hepta_cognitive_types::wire::encode_wire_v1(&event)
+            .expect("canonical event wire"),
+    };
+    assert_eq!(
+        adapt_authoritative_read_wire_v1(&read, vec![binding.clone()]),
+        Ok(shadow)
+    );
+    binding.event_wire.push(b' ');
+    assert!(matches!(
+        adapt_authoritative_read_wire_v1(&read, vec![binding]),
+        Err(CanonicalReadShadowError::CanonicalContract(_))
+    ));
 }
 
 #[test]
