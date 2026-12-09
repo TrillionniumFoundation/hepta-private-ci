@@ -1,0 +1,21 @@
+{
+  "OLD-SOURCE-AFTER-FAILURE": {
+    "sha256": "cf80270d593ca7ea3cd63991dadadacf59c0773d2c574f92ce31ec43a6599460",
+    "unchanged": true
+  },
+  "SOURCE-AFTER-FAILURE": {
+    "sha256": "665480d649e192f73de79ba8ad40d5a06297643518befa0ca2b98f05a05492d1",
+    "unchanged": true
+  },
+  "actual_returns": {},
+  "adoption": "NO_ADOPTION",
+  "automatic_retry": false,
+  "binding_archive_attempted": false,
+  "binding_originals": null,
+  "error": "ValueError('actual nextest listing completed')",
+  "independent_science_n": 0,
+  "model_binding_attempted": false,
+  "schema": "hepta.combined-native-preflight-gate.v1",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/hepta-cell-closure-ca1a-native-combined-packet-5acb-00b5-20261208-v1/combined_gate.py\", line 151, in main\n    catalogs[\"core\"] = v8.catalog.listing(args.output, \"LIST-CORE\", io.command(list_base + packages, args.output, \"LIST-CORE\"), False)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/hepta-cell-closure-ca1a-native-combined-packet-5acb-00b5-20261208-v1/v8/catalog.py\", line 8, in listing\n    require(result['returncode'] == 0 and not result['archive_errors'], 'actual nextest listing completed')\n  File \"/home/qian-qi/hepta-cell-closure-ca1a-native-combined-packet-5acb-00b5-20261208-v1/v8/phase_io.py\", line 30, in require\n    raise ValueError(reason)\nValueError: actual nextest listing completed\n",
+  "wall_ns": 146253315489
+}
