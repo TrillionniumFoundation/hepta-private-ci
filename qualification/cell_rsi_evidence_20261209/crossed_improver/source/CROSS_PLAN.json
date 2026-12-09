@@ -1,0 +1,137 @@
+{
+  "schema": "hepta.improver_solver_crossed.predeclared.v1",
+  "commit": "ba31fbf3e0e0f63bb123a686159cf2077d76e068",
+  "lineage": "Follow-up to exact ordinary two-stage control 25879380568740c992d1c978c71c4fd568e97d60. A learned rule changes which bounded allocation program is proposed for a new task from a fixed base solver. The meta-training algorithm itself is fixed. This is a test of transfer of an improver parameter, not proof that an improver can improve its own learning algorithm.",
+  "seeds": {
+    "train": [
+      2011,
+      2027,
+      2039,
+      2053,
+      2063,
+      2081,
+      2083,
+      2087
+    ],
+    "valid": [
+      2111,
+      2113,
+      2129,
+      2131,
+      2137,
+      2141,
+      2143,
+      2153
+    ],
+    "confirm": [
+      3001,
+      3011,
+      3019,
+      3023,
+      3037,
+      3041,
+      3049,
+      3061,
+      3067,
+      3079,
+      3083,
+      3089
+    ]
+  },
+  "residuals": {
+    "train": [
+      0.15,
+      0.8
+    ],
+    "valid": [
+      0.25,
+      0.7
+    ],
+    "confirm": [
+      0.1,
+      0.85
+    ]
+  },
+  "meta_families": [
+    "gaussian",
+    "gaussian_ma"
+  ],
+  "confirm_families": [
+    "laplace",
+    "bounded_uniform",
+    "block_ar"
+  ],
+  "lambda": 1e-06,
+  "thresholds": [
+    null,
+    0.05,
+    0.2,
+    0.8
+  ],
+  "geometry": "64D linear old tasks and new target, 128 old rows each, 16 new training, 128 inner development, 256 independent evaluation rows. Three new input generators and 12 entirely new seed groups, two fixed confirmation residuals. Noise sd 0.1. Chosen actions may allocate 8..16 train rows or 8..128 dev rows. True generator, residual, task seed and family do not enter deployed rule. Conditioning requires an actual paid least-squares shared fit plus a training-only residual probe. Exact same task data shared by paired comparisons.",
+  "policy": [
+    "identity incumbent (no meta-training)",
+    "ordinary original first mutation shared_rows=8",
+    "trained global action",
+    "trained action by fixed threshold .2",
+    "validation-selected global or conditional rule",
+    "separately reduced ordinary lookup using the same training/validation outcomes"
+  ],
+  "learning": "Fit every action in both base solvers on 16 meta-training tasks before scoring. Train the global and threshold-binned action maps using per-bin mean observed MSE+lambda*adaptation MAC. Empty bins inherit whole-partition statistics. All methods use the same eight allowable actions with deterministic action-order tie breaking. On new meta-validation, choose best of global and thresholds .05/.2/.8 by charged MSE+lambda*(adaptation+probe). Ordinary fit and ranking independently regenerated with Python standard library. Freeze complete policy at deployment. Score datasets for new tasks only after all candidate models on that task are fixed. No training/validation records admitted to cold confirmation child. No changes to the meta-updater between generations.",
+  "hypercaps": {
+    "mse_source": "observed and noisy",
+    "per_fit_mac": 2000000,
+    "max_proposals_per_fit": 2,
+    "training_prior_fits": 16,
+    "validation_prior_fits": 16,
+    "train_validation_policy_case_fits": 512,
+    "confirmation_priors": 72,
+    "confirmation_policy_case_fits": 864,
+    "confirmation_arms": 6,
+    "solver_starts": 2,
+    "confirmation_clusters": 12,
+    "seconds_each_child": 180,
+    "compressed_cap_each": 393216,
+    "random_restarts": 0
+  },
+  "primary": "For each solver independently, compute paired mean task utility difference between validated generator and unchanged identity, using loss J=noisy MSE+1e-6*(actually paid adaptation MAC + actually paid probe MAC). Report all 12 seed-group means, mean and median of paired differences, counts of better/worse/ties and pairwise family summaries. Do not turn 72 tasks into 72 independent seed groups. Require exact ordinary-table agreement on actions, predictions, models, costs, and metrics. Report scalar-loop/IO exclusions and full meta-search startup separately. A positive difference with the same start only supports bounded transfer in this synthetic family; no automatic promotion. Deployment break-even only computable for a positive observed benefit and the declared units. Never count validation panels or a forest of input generators as independent scientific replications.",
+  "secondary": "Report unweighted MSE, adapted MAC, extra feature-probe MAC, selected action histograms. Reprice already sealed choices at lambda 0 and 2e-6 without retraining/selecting. Compare learned global, fixed .2 and validated rule; inspect the two-solvers difference in differences. Repeat no confirmation for a preferred answer. No new external agent or real-world benchmark used.",
+  "upstream_inputs": [
+    {
+      "git_blob_sha1": "00410bf8ad4ef7081a1e1e175a27fd29c9a8593f",
+      "path": "hepta_cells/__init__.py",
+      "sha256": "471b32b04b9cdd19a98294318d7e6be23c4737e0dc27ab646b5dc2fffe6cd2d1",
+      "size": 79
+    },
+    {
+      "git_blob_sha1": "167d4ba88349b7a6826e1f6f7082c2f5f6555609",
+      "path": "hepta_cells/semantic.py",
+      "sha256": "134dcbd903cea0d1bbeae28e13209d7d65a047dd6614f7c6136fd9adf617ca5c",
+      "size": 24227
+    },
+    {
+      "git_blob_sha1": "7a935c01c4dd48367fc46a613a9268af8ab16a7a",
+      "path": "hepta_cells/plastic_bank.py",
+      "sha256": "ddeddeb310d0d5e2e9ce219c2d02f68f356e75879f0c99c33be4f8d963d83cad",
+      "size": 10673
+    },
+    {
+      "git_blob_sha1": "85e526c858dda3f7130e17e863682335ebc045f3",
+      "path": "hepta_cells/retention.py",
+      "sha256": "d0d581d8fe797d92b7ce81b0d21b6a3877d51bc7d1923385fe0ca59ef0e925cb",
+      "size": 17721
+    },
+    {
+      "git_blob_sha1": "df74eb19c8cdf608bc5591aab325f64ee7e2bc56",
+      "path": "hepta_cells/subspace_retention.py",
+      "sha256": "58ada3a2ac1e64731a308ce1069aeeec46be0f6893fd74375d913915fa80c9c1",
+      "size": 8844
+    },
+    {
+      "git_blob_sha1": "dd012b4ac1274d7709d16597aa77a899d831763d",
+      "path": "hepta_cells/improvement_program.py",
+      "sha256": "42076dfb447fcf9cbcb21e688e38c66484ade9786a32b68242ed7f08b996cc9d",
+      "size": 8223
+    }
+  ]
+}
