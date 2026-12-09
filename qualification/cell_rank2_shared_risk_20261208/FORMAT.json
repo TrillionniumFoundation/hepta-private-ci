@@ -1,0 +1,132 @@
+{
+  "fixture_base": "95e3a56eddf3d94f5de8905a1a292f897676b5b1",
+  "preimage_context": {
+    "justfile": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+    "scripts/format.py": "a7a5aa8f40e446ffae8e7928b7bd349b7883c53cd59d266ac9127e2bd047bbb9",
+    "scripts/just-shell.py": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+    "scripts/uv.lock": "6b8e7a82d1a4f4c5d59ce57cf8be472ea031c6fb0a905506258d434132b3c99c",
+    "scripts/pyproject.toml": "0b6799e50e7d0e58834615ccd885e23a78acd7b89f43f37b315cdb355cd05fc0",
+    ".github/format-frozen-artifacts.json": "bcdd0859f2b764a04b4ce25687b98224035df7d74722275c97e8c62f73a7a09a",
+    "qualification/decentralized_learning_20261206/calibrated_cell_activation_qualification/attempt_02/source/calibrated_cell_activation.rs": "815ad433e82fbe78f3cc6924a0ac0b5522044354fff675a8c6eb424fee52ff03",
+    "qualification/decentralized_learning_20261206/calibrated_cell_activation_qualification/attempt_02/source/calibrated_cell_activation_tests.rs": "5e7252b75eb00d419904fb3eec055e07f0dce03a235eb4dcb49353f810954efe",
+    "qualification/decentralized_learning_20261206/calibrated_cell_activation_qualification/attempt_02/source/lib.rs": "8ed2b29e23370ec6a4c28a8f85fc6a698b0eadc70b99f9c07933880ceeb41fd1",
+    "qualification/decentralized_learning_20261206/calibrated_cell_activation_qualification/attempt_03/source/calibrated_cell_activation.rs": "5cae6b9e4d9f59471d5a01f0ccfe814c2e42d208b30fe675b89640b35a4f0a7c",
+    "qualification/decentralized_learning_20261206/calibrated_cell_activation_qualification/attempt_03/source/calibrated_cell_activation_learning_tests.rs": "70fcf5fcff1201385184d6565d76efbb2068292d56f9c1213489401c98acb330",
+    "qualification/decentralized_learning_20261206/calibrated_cell_activation_qualification/attempt_03/source/calibrated_cell_activation_tests.rs": "ceb9c6b10430d333e4b6642ac1dc0872724271472b498457703fe69114816279",
+    "qualification/decentralized_learning_20261206/calibrated_cell_activation_qualification/attempt_03/source/lib.rs": "8ed2b29e23370ec6a4c28a8f85fc6a698b0eadc70b99f9c07933880ceeb41fd1",
+    "qualification/decentralized_learning_20261206/calibrated_cell_activation_qualification/attempt_04/reverted/cell_split_owner_tests.rs": "c04ad627bc6b1b6f2673a04ad6723433d4363b55ad1a1abbd8aca252e2e79451",
+    "qualification/decentralized_learning_20261206/calibrated_cell_activation_qualification/attempt_04/reverted/cognitive_context.rs": "ce74de0b6c2e875e8ee3b40a707cff645c2cb023d3fc06128eb37e3dd656583a",
+    "qualification/decentralized_learning_20261206/calibrated_cell_activation_qualification/attempt_04/source/calibrated_cell_activation.rs": "5cae6b9e4d9f59471d5a01f0ccfe814c2e42d208b30fe675b89640b35a4f0a7c",
+    "qualification/decentralized_learning_20261206/calibrated_cell_activation_qualification/attempt_04/source/calibrated_cell_activation_learning_tests.rs": "70fcf5fcff1201385184d6565d76efbb2068292d56f9c1213489401c98acb330",
+    "qualification/decentralized_learning_20261206/calibrated_cell_activation_qualification/attempt_04/source/calibrated_cell_activation_tests.rs": "ceb9c6b10430d333e4b6642ac1dc0872724271472b498457703fe69114816279",
+    "qualification/decentralized_learning_20261206/calibrated_cell_activation_qualification/attempt_04/source/lib.rs": "8ed2b29e23370ec6a4c28a8f85fc6a698b0eadc70b99f9c07933880ceeb41fd1"
+  },
+  "actual_suites": [
+    {
+      "label": "init",
+      "argv": [
+        "git",
+        "init",
+        "--quiet"
+      ],
+      "exit": 0,
+      "wall_ns": 1912961
+    },
+    {
+      "label": "add-base",
+      "argv": [
+        "git",
+        "add",
+        "-A"
+      ],
+      "exit": 0,
+      "wall_ns": 3427967
+    },
+    {
+      "label": "commit-base",
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Hepta audit fixture",
+        "-c",
+        "user.email=hepta-audit@localhost",
+        "commit",
+        "--quiet",
+        "-m",
+        "Freeze original formatter context"
+      ],
+      "exit": 0,
+      "wall_ns": 3268698
+    },
+    {
+      "label": "fixture-head",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "wall_ns": 734364
+    },
+    {
+      "label": "intent",
+      "argv": [
+        "git",
+        "add",
+        "-N",
+        "qualification/cell_rank2_shared_risk_20261208"
+      ],
+      "exit": 0,
+      "wall_ns": 1581029
+    },
+    {
+      "label": "numstat",
+      "argv": [
+        "git",
+        "diff",
+        "--name-only",
+        "95e3a56eddf3d94f5de8905a1a292f897676b5b1"
+      ],
+      "exit": 0,
+      "wall_ns": 1136548
+    },
+    {
+      "label": "fmt",
+      "argv": [
+        "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+        "fmt",
+        "--base",
+        "95e3a56eddf3d94f5de8905a1a292f897676b5b1"
+      ],
+      "exit": 0,
+      "wall_ns": 84269994
+    },
+    {
+      "label": "check",
+      "argv": [
+        "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+        "fmt",
+        "--base",
+        "95e3a56eddf3d94f5de8905a1a292f897676b5b1",
+        "--check"
+      ],
+      "exit": 0,
+      "wall_ns": 77762343
+    }
+  ],
+  "payload": {
+    "FORMAT_FIRST_FAILURE.json": "c755e1525b20129df9191347c6faead61ce69c09257218f6a8dbc22227555af5",
+    "FROZEN.json": "1f50cda2d90c0bb9efeca7b11115a80638dc4af786ac9cf5c577c1c2f90bbaf6",
+    "PLAN.json": "eb52d5d5e8b472e776f4f7741ee68b8029106127c44055b19ce5524543b1d304",
+    "README.zh-CN.md": "afa92434b14ec9cd86a4a209da6ed533f3427160d6fb08cbe47bc72d70620856",
+    "RESULT.json": "5de83124a4426427be70c42776a7f73d39973929b6fa7c06ce18506a2fef156e",
+    "RUN.json": "524a6d94bbf57cfd2f3478242f553e2be16aee54110bf82841b5443f59bb67c2",
+    "SOURCE_AUDIT.json": "376270f4771a09fddbfa7ec6e9ff6ff7fe6b26bf5b140e4a1cf50b61f7af16dd",
+    "exact_risk.py": "e15fbeb193c0b5a67c0db796a7c617ab5d132210aa8ff4178ab4e77304724a8a",
+    "run.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run.stdout": "c9f4f231a83c56ed2a0166815af9c2320ecab5a87c86e9583ad5450f7caa09e3"
+  },
+  "identical": true,
+  "model_calls": 0,
+  "scope": "Actual original just fmt/check; no qualification language formatter is selected."
+}
