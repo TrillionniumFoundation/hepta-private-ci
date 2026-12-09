@@ -161,6 +161,51 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
         ]
         return result, calls
 
+    def test_private_repository_uses_native_execution_and_same_targets(
+        self,
+    ) -> None:
+        self.env.update(
+            GITHUB_REPOSITORY="TrillionniumFoundation/hepta-private-ci",
+            BUILDBUDDY_API_KEY="recording-probe-key",
+            # These simulated Unix configurations still start in Git Bash on
+            # Windows. Bazel labels are not paths for MSYS to convert.
+            MSYS2_ARG_CONV_EXCL="//",
+        )
+        targets = ["//...", "-//codex-rs/v8-poc:v8-poc-unit-tests"]
+        for runner, config in (
+            ("macOS", "ci-macos-native"),
+            ("Linux", "ci-linux-native"),
+        ):
+            with self.subTest(runner=runner):
+                self.log.unlink(missing_ok=True)
+                self.env["RUNNER_OS"] = runner
+                result, calls = self.run_wrapper(
+                    "--",
+                    "test",
+                    "--test_tag_filters=-argument-comment-lint",
+                    "--",
+                    *targets,
+                )
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(len(calls), 1)
+                args = calls[0]
+                self.assertIn(f"--config={config}", args)
+                self.assertIn("--config=buildbuddy-generic", args)
+                self.assertNotIn("--config=buildbuddy-generic-rbe", args)
+                self.assertNotIn("--jobs=128", args)
+                self.assertIn("--jobs=HOST_CPUS", args)
+                self.assertIn("--test_tag_filters=-argument-comment-lint", args)
+                self.assertEqual(args[args.index("--") + 1 :], targets)
+
+                self.log.unlink()
+                result, calls = self.run_wrapper(
+                    "--", "test", "--jobs=4", "--", *targets
+                )
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(len(calls), 1)
+                self.assertIn("--jobs=4", calls[0])
+                self.assertNotIn("--jobs=HOST_CPUS", calls[0])
+
     def test_keyless_cross_uses_msvc_exec_and_gnullvm_target(self) -> None:
         result, calls = self.run_wrapper(
             "--windows-cross-compile",

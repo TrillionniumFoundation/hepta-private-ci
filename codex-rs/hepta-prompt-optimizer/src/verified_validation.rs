@@ -100,7 +100,9 @@ fn validate_enumerated(value: &EnumeratedPromptCandidatesV1) -> Result<(), Verif
     Ok(())
 }
 
-fn validate_priced(value: &PricedPromptCandidatesV1) -> Result<(), VerifiedPromptErrorV2> {
+pub(crate) fn validate_priced(
+    value: &PricedPromptCandidatesV1,
+) -> Result<(), VerifiedPromptErrorV2> {
     validate_enumerated(&value.candidates)?;
     if value.authority.grants_any() {
         return Err(VerifiedPromptErrorV2::AuthorityEscalation);

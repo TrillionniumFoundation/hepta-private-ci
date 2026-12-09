@@ -491,12 +491,23 @@ pub fn validate_span_against_manifest_v1(
             ModalityKindV1::Video,
         ) if end <= frame_count && span_num == timebase_num && span_den == timebase_den => Ok(()),
         (AssetExtentV1::CodeAst, SpanRangeV1::AstPath { .. }, ModalityKindV1::CodeAst)
-        | (AssetExtentV1::GuiState, SpanRangeV1::GuiNode { .. }, ModalityKindV1::GuiState)
-        | (
+        | (AssetExtentV1::GuiState, SpanRangeV1::GuiNode { .. }, ModalityKindV1::GuiState) => {
+            Ok(())
+        }
+        (
             AssetExtentV1::StructuredData,
-            SpanRangeV1::JsonPointer { .. },
+            SpanRangeV1::JsonPointer { pointer },
             ModalityKindV1::StructuredData,
-        ) => Ok(()),
+        ) => {
+            // Keep historical Wire V1 decoding unchanged. Before resolving a
+            // selector against an asset, require the RFC 6901 escape grammar.
+            for (offset, _) in pointer.match_indices('~') {
+                if !matches!(pointer.as_bytes().get(offset + 1), Some(b'0' | b'1')) {
+                    return Err(HnmfContractError::Invalid("JSON pointer escape"));
+                }
+            }
+            Ok(())
+        }
         (
             AssetExtentV1::ToolTrajectory { event_count },
             SpanRangeV1::EventRange { end, .. },

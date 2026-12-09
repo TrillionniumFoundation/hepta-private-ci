@@ -1,6 +1,7 @@
 use super::ConversationMessage;
 use super::ImportedExternalAgentSession;
 use super::MessageRole;
+use super::ParsedSessionImport;
 use super::SessionRecordFormat;
 use super::records_cla;
 use super::records_cur;
@@ -45,6 +46,12 @@ pub(crate) fn load_session_for_import_with_content_sha256(
         SessionRecordFormat::Cla => records_cla::read_session_import(path)?,
         SessionRecordFormat::Cur => records_cur::read_session_import(path, fallback_cwd)?,
     };
+    imported_session_from_parsed(parsed)
+}
+
+pub(super) fn imported_session_from_parsed(
+    parsed: ParsedSessionImport,
+) -> io::Result<Option<(ImportedExternalAgentSession, String, BTreeSet<String>)>> {
     let Some(cwd) = parsed.cwd else {
         return Ok(None);
     };

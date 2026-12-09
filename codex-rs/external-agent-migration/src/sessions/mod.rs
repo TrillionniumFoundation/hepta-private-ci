@@ -3,6 +3,7 @@
 mod append;
 mod export;
 pub(crate) mod ledger;
+mod observed_source;
 pub(crate) mod records_cla;
 mod records_common;
 pub(crate) mod records_cur;
@@ -30,6 +31,14 @@ pub use ledger::has_current_session_been_imported;
 pub use ledger::read_imported_connector_candidates;
 pub use ledger::record_completed_session_imports;
 pub use ledger::record_detected_session_connectors;
+pub use observed_source::ExternalSessionObservation;
+pub use observed_source::ObservedSessionImport;
+pub use observed_source::ObservedSourceRecord;
+pub use observed_source::ObservedSourceRelation;
+pub use observed_source::ObservedSourceSuffix;
+pub use observed_source::ObservedToolBlock;
+pub use observed_source::ObservedToolKind;
+pub use observed_source::prepare_observed_session_import;
 pub use records_cla::summarize_session;
 
 const SESSION_TITLE_MAX_LEN: usize = 120;
@@ -118,10 +127,16 @@ pub fn prepare_validated_session_import_with_metadata_mode(
     session: ExternalAgentSessionMigration,
     metadata_mode: SessionMetadataMode,
 ) -> io::Result<Option<PendingSessionImport>> {
-    let Some(mut pending) = load_importable_session(&session.path, &session.cwd, metadata_mode)?
-    else {
+    let Some(pending) = load_importable_session(&session.path, &session.cwd, metadata_mode)? else {
         return Ok(None);
     };
+    validate_import_target(codex_home, pending)
+}
+
+fn validate_import_target(
+    codex_home: &Path,
+    mut pending: PendingSessionImport,
+) -> io::Result<Option<PendingSessionImport>> {
     pending.target = match ledger::find_existing_session_import(codex_home, &pending.source_path)? {
         ledger::SessionImportSourceMapping::None => SessionImportTarget::New,
         ledger::SessionImportSourceMapping::Unique {

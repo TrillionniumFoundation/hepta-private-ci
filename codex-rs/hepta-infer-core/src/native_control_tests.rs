@@ -173,6 +173,55 @@ fn cancellation_intent_and_terminal_failure_do_not_invent_zero_usage() {
 }
 
 #[test]
+fn completed_after_durable_cancel_keeps_terminal_facts_without_authorizing_success() {
+    let path = path("cancelled-completion");
+    let mut control = DurableInferenceControl::open(&path, 8).unwrap();
+    start(&mut control, "r1");
+    control.cancel_native("r1").unwrap();
+    let mut completed = output(NativeRunStatus::Completed, Some(19));
+    completed.owner_authority = NativeOwnerAuthority::ObservedReady;
+    assert!(completed.succeeded());
+
+    // Preserve the literal historical event on disk. Reading it must apply
+    // the cancellation restriction without rewriting older evidence.
+    let event = Event::Observe {
+        request_id: "r1".to_string(),
+        output: completed.clone(),
+    };
+    control
+        .append(&format!(
+            "{JOURNAL_PREFIX}{}\n",
+            serde_json::to_string(&event).unwrap()
+        ))
+        .unwrap();
+    drop(control);
+    let historical = std::fs::read(&path).unwrap();
+    let mut control = DurableInferenceControl::open(&path, 8).unwrap();
+    let settled = control.native_record("r1").unwrap().clone();
+    let observed = settled.observation.as_ref().unwrap();
+    assert_eq!(settled.state, NativeReservationState::Released);
+    assert!(settled.cancel_requested);
+    assert_eq!(observed.status, NativeRunStatus::Completed);
+    assert_eq!(observed.boundary_status, NativeBoundaryStatus::Cancelled);
+    assert_eq!(observed.observed_output_tokens, Some(19));
+    assert_eq!(observed.output, completed.output);
+    assert!(!observed.succeeded());
+    assert_eq!(
+        control.settle_native("r1", completed.clone()).unwrap(),
+        settled
+    );
+    assert_eq!(std::fs::read(&path).unwrap(), historical);
+
+    start(&mut control, "r2");
+    control.cancel_native("r2").unwrap();
+    let live = control.settle_native("r2", completed).unwrap();
+    assert_eq!(live.state, NativeReservationState::Released);
+    assert_eq!(live.observation, settled.observation);
+    drop(control);
+    std::fs::remove_file(path).unwrap();
+}
+
+#[test]
 fn missing_terminal_usage_can_be_completed_without_changing_the_outcome() {
     let path = path("late-usage");
     let mut control = DurableInferenceControl::open(&path, 8).unwrap();
@@ -600,4 +649,45 @@ fn historical_codex_dispatch_without_frontier_reopens_but_cannot_upgrade_to_succ
 
     drop(control);
     std::fs::remove_file(path).unwrap();
+}
+
+#[test]
+fn native_incremental_slot_counter_replays_across_many_released_records() {
+    let location = path("native-incremental-slots");
+    {
+        let mut owner = DurableInferenceControl::open(&location, 512).unwrap();
+        for index in 0..128 {
+            let id = format!("released-{index}");
+            owner.reserve_native(request(&id), 1).unwrap();
+            assert_eq!(
+                owner
+                    .reserve_native(request(&format!("blocked-{index}")), 1)
+                    .unwrap_err()
+                    .to_string(),
+                Error::CapacityExceeded.to_string()
+            );
+            let released = owner
+                .stop_native_before_dispatch(&id, "proven-before-effect".to_string())
+                .unwrap();
+            assert_eq!(released.state, NativeReservationState::Released);
+        }
+        owner.reserve_native(request("active"), 1).unwrap();
+    }
+    {
+        let mut recovered = DurableInferenceControl::open(&location, 512).unwrap();
+        assert_eq!(
+            recovered
+                .reserve_native(request("fenced"), 1)
+                .unwrap_err()
+                .to_string(),
+            Error::CapacityExceeded.to_string()
+        );
+        recovered
+            .stop_native_before_dispatch("active", "proven-before-effect".to_string())
+            .unwrap();
+        recovered
+            .reserve_native(request("after-reopen"), 1)
+            .unwrap();
+    }
+    std::fs::remove_file(location).unwrap();
 }

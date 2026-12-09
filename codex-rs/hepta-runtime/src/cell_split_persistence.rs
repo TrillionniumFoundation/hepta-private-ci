@@ -16,13 +16,22 @@ use super::CellSplitMigrationError;
 use super::CellSplitParentStateV1;
 use super::CellSplitPhaseV1;
 
-pub(super) const JOURNAL_VERSION: u64 = 1;
+pub(super) const JOURNAL_VERSION: u64 = 2;
+pub(super) const SNAPSHOT_VERSION: u64 = 1;
 
 #[derive(Clone, Debug)]
 pub(super) struct JournalState {
     pub(super) sequence: u64,
     pub(super) head: Digest32,
     pub(super) witness: Digest32,
+}
+
+/// The directory chain is established on create/reopen. Later replacements
+/// change only the immediate parent's entry while that namespace stays stable.
+#[derive(Clone, Copy, Debug)]
+pub(super) enum JournalDirectorySync {
+    Parent,
+    Ancestry,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -32,6 +41,12 @@ pub(super) struct PersistedEnvelope {
     pub(super) phase: String,
     pub(super) writer_fence: u64,
     pub(super) head: String,
+    // Defaults permit an old header to report its unsupported version. They
+    // never authorize an unbound journal: V2 requires both parsed identities.
+    #[serde(default)]
+    pub(super) plan_digest: String,
+    #[serde(default)]
+    pub(super) handoff_plan_digest: String,
     pub(super) state: PersistedCommittedState,
     pub(super) witness: String,
 }
@@ -118,7 +133,9 @@ pub(super) fn validate_envelope(
     envelope: &PersistedEnvelope,
 ) -> Result<(), CellSplitMigrationError> {
     if envelope.version != JOURNAL_VERSION {
-        return Err(CellSplitMigrationError::JournalCorrupt);
+        return Err(CellSplitMigrationError::UnsupportedJournalVersion {
+            version: envelope.version,
+        });
     }
     let witness = envelope.witness.clone();
     let mut unsigned = envelope.clone();
@@ -131,6 +148,8 @@ pub(super) fn validate_envelope(
     }
     parse_digest(&envelope.head)?;
     parse_digest(&envelope.witness)?;
+    parse_digest(&envelope.plan_digest)?;
+    parse_digest(&envelope.handoff_plan_digest)?;
     decode_phase(&envelope.phase)?;
     Ok(())
 }
@@ -170,6 +189,7 @@ pub(super) fn lock_journal(path: &Path) -> Result<File, CellSplitMigrationError>
 pub(super) fn write_atomic(
     path: &Path,
     envelope: &PersistedEnvelope,
+    directory_sync: JournalDirectorySync,
 ) -> Result<(), CellSplitMigrationError> {
     let parent = path
         .parent()
@@ -183,6 +203,36 @@ pub(super) fn write_atomic(
         .map_err(|_| CellSplitMigrationError::JournalIo)?;
     file.persist(path)
         .map_err(|_| CellSplitMigrationError::JournalIo)?;
+    sync_journal_directory(path, directory_sync)?;
+    Ok(())
+}
+
+/// On Unix, synchronize the directory entries required by this owner state.
+/// Failure is indeterminate: the new envelope may already be visible.
+pub(super) fn sync_journal_directory(
+    path: &Path,
+    directory_sync: JournalDirectorySync,
+) -> Result<(), CellSplitMigrationError> {
+    #[cfg(unix)]
+    {
+        let parent = path
+            .parent()
+            .filter(|parent| !parent.as_os_str().is_empty())
+            .unwrap_or_else(|| Path::new("."));
+        let parent = fs::canonicalize(parent)
+            .map_err(|_| CellSplitMigrationError::JournalDurabilityUnknown)?;
+        let limit = match directory_sync {
+            JournalDirectorySync::Parent => 1,
+            JournalDirectorySync::Ancestry => usize::MAX,
+        };
+        for directory in parent.ancestors().take(limit) {
+            File::open(directory)
+                .and_then(|directory| directory.sync_all())
+                .map_err(|_| CellSplitMigrationError::JournalDurabilityUnknown)?;
+        }
+    }
+    #[cfg(not(unix))]
+    let _ = (path, directory_sync);
     Ok(())
 }
 

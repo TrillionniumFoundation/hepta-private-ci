@@ -15,6 +15,7 @@ use serde::Serialize;
 use serde::de::DeserializeOwned;
 use serde_json::Value;
 
+use crate::contract::CANONICALIZATION_ALGORITHM_V1;
 use crate::hnmf::CrossModalBindingV1;
 use crate::hnmf::HnmfContractError;
 use crate::hnmf::MemoryEventV1;
@@ -32,6 +33,8 @@ use crate::hnmf_learning::TopologyProposalV1;
 pub const COGNITIVE_WIRE_VERSION_V1: u32 = 1;
 const MAX_ENVELOPE_OVERHEAD_BYTES: usize = 1_024;
 const DIGEST_DOMAIN_V1: &[u8] = b"hepta.cognitive.contract.canonical-json.v1\0";
+
+const BOUND_DIGEST_DOMAIN_V1: &[u8] = b"hepta.cognitive.contract.bound-digest.v1\0";
 
 pub trait CognitiveContractV1: Serialize + DeserializeOwned + Clone + Eq + PartialEq {
     const CONTRACT_ID: &'static str;
@@ -235,6 +238,31 @@ pub fn canonical_contract_digest_v1<T: CognitiveContractV1>(
         b"\0",
         payload.as_slice(),
     ]))
+}
+
+/// Strong digest profile for authoritative consumers. In addition to the
+/// frozen legacy contract digest, this profile binds the exact schema identity,
+/// schema version and canonicalization algorithm.
+pub fn canonical_contract_digest_bound_v1<T: CognitiveContractV1>(
+    value: &T,
+) -> Result<Digest32, CognitiveWireError> {
+    let payload = encode_payload_canonical_v1(value)?;
+    let mut bytes = BOUND_DIGEST_DOMAIN_V1.to_vec();
+    push_digest_component_v1(&mut bytes, T::SCHEMA_ID.as_bytes());
+    bytes.extend_from_slice(&COGNITIVE_WIRE_VERSION_V1.to_be_bytes());
+    push_digest_component_v1(&mut bytes, T::CONTRACT_ID.as_bytes());
+    push_digest_component_v1(&mut bytes, CANONICALIZATION_ALGORITHM_V1.as_bytes());
+    push_digest_component_v1(&mut bytes, &payload);
+    Ok(Digest32::of_bytes(&bytes))
+}
+
+fn push_digest_component_v1(bytes: &mut Vec<u8>, component: &[u8]) {
+    bytes.extend_from_slice(
+        &u64::try_from(component.len())
+            .unwrap_or(u64::MAX)
+            .to_be_bytes(),
+    );
+    bytes.extend_from_slice(component);
 }
 
 fn canonical_json_bytes<T: Serialize>(value: &T) -> Result<Vec<u8>, CognitiveWireError> {

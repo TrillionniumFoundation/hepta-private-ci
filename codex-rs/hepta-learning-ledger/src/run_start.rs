@@ -500,6 +500,12 @@ mod sealed {
 /// Destination-owner publication port. Callers may request publication through
 /// this interface but cannot implement a fake durable writer.
 pub trait RunStartJournal: sealed::Journal {
+    /// Return the immutable conflict digest for a prior outcome, if present.
+    fn published_objective_conflict_digest(
+        &self,
+        run_id: &StableId,
+    ) -> Result<Option<Digest32>, RunStartStoreError>;
+
     fn append_run_start(
         &mut self,
         expected_predecessor: Digest32,
@@ -514,6 +520,15 @@ pub trait RunStartJournal: sealed::Journal {
 }
 
 impl RunStartJournal for DurableRunStartJournal {
+    fn published_objective_conflict_digest(
+        &self,
+        run_id: &StableId,
+    ) -> Result<Option<Digest32>, RunStartStoreError> {
+        Ok(self
+            .get_conflict(run_id)?
+            .map(|record| record.conflict_digest))
+    }
+
     fn append_run_start(
         &mut self,
         expected_predecessor: Digest32,

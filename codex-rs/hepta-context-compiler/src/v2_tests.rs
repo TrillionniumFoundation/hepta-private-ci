@@ -707,6 +707,10 @@ fn serialization_validates_real_bytes_and_tokenizes_final_payload() {
     let compiled = compile_v2(request(vec![trusted], 100))
         .unwrap_or_else(|error| panic!("valid compilation: {error}"));
 
+    let item_debug = format!("{realized:?}");
+    assert!(item_debug.contains("content_bytes: 20"));
+    assert!(!item_debug.contains(&format!("{:?}", realized.content)));
+
     let serialization = record_serialization(
         &compiled,
         &profile(),
@@ -723,6 +727,9 @@ fn serialization_validates_real_bytes_and_tokenizes_final_payload() {
         serialization.receipt().payload_digest(),
         Digest32::of_bytes(serialization.payload())
     );
+    let serialization_debug = format!("{serialization:?}");
+    assert!(serialization_debug.contains("serialized_token_count: 27"));
+    assert!(!serialization_debug.contains(&format!("{:?}", serialization.payload())));
 }
 
 #[test]

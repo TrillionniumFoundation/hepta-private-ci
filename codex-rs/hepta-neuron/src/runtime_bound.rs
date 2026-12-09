@@ -148,6 +148,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             journal,
             witness,
             pending: None,
+            owner_incarnation: std::sync::Arc::new(()),
             binding: Some(record),
         }
     }

@@ -626,6 +626,14 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
         if self.active_requests.len() >= request_limit {
             return Err(Error::RequestCapacity);
         }
+        let other_residents_bytes = self
+            .models
+            .iter()
+            .filter(|(id, _)| id.as_str() != model_id)
+            .try_fold(0_u64, |total, (_, model)| {
+                total.checked_add(model.handle.observed_memory_bytes)
+            })
+            .ok_or(Error::ArithmeticOverflow)?;
         let loaded = self.models.get_mut(model_id).ok_or(Error::ModelNotLoaded)?;
         if request.authorization.model_digest != loaded.manifest.model_digest
             || request.authorization.reservation_model_digest != loaded.manifest.model_digest
@@ -665,6 +673,29 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
             });
         }
 
+        // Keep the caller-owned input allocation and every other loaded
+        // model in the envelope. Only the selected model and its transient
+        // allocations can use the remaining bytes.
+        let input_bytes = neuron_q24_bytes(request.feature_vector_q24.capacity())
+            .ok_or(Error::ArithmeticOverflow)?;
+        let output_floor = neuron_q24_bytes(request.expected_output_width)
+            .and_then(|bytes| bytes.checked_mul(2))
+            .ok_or(Error::ArithmeticOverflow)?;
+        let available_bytes = self
+            .grant
+            .maximum_memory_bytes
+            .checked_sub(other_residents_bytes)
+            .and_then(|bytes| bytes.checked_sub(input_bytes))
+            .ok_or(Error::ModelCapacity)?;
+        if loaded
+            .handle
+            .observed_memory_bytes
+            .checked_add(output_floor)
+            .is_none_or(|bytes| bytes > available_bytes)
+        {
+            return Err(Error::ModelCapacity);
+        }
+
         loaded.active_requests = loaded
             .active_requests
             .checked_add(1)
@@ -691,11 +722,19 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
         if !observed.terminal_observed {
             self.poisoned = true;
         }
-        if observed
+        let actual_output_bytes = observed
+            .drive_q24
+            .capacity()
+            .checked_add(observed.prediction_q24.capacity())
+            .and_then(neuron_q24_bytes);
+        let selected_resident_bytes = loaded
+            .handle
             .observed_memory_bytes
-            .checked_add(observed.transient_allocation_bytes)
-            .is_none_or(|total| total > self.grant.maximum_memory_bytes)
-        {
+            .max(observed.observed_memory_bytes);
+        let selected_total_bytes = actual_output_bytes.and_then(|output| {
+            selected_resident_bytes.checked_add(output.max(observed.transient_allocation_bytes))
+        });
+        if selected_total_bytes.is_none_or(|total| total > available_bytes) {
             self.poisoned = true;
             return Err(Error::ModelCapacity);
         }
@@ -854,6 +893,10 @@ fn validate_neuron_feature_request(value: &NeuronFeatureRequest) -> Result<(), E
     Ok(())
 }
 
+fn neuron_q24_bytes(elements: usize) -> Option<u64> {
+    u64::try_from(elements.checked_mul(std::mem::size_of::<i64>())?).ok()
+}
+
 fn validate_neuron_feature_output(
     request: &NeuronFeatureRequest,
     value: &DriverNeuronFeatureObservation,
@@ -875,21 +918,20 @@ fn validate_neuron_feature_output(
     Ok(())
 }
 
-/// The pre-dispatch floor counts each physical input allocation and every
-/// retained output. Charge extra scratch across all rows and any increase
-/// in selected-model memory. Reports are not measured process RSS.
+/// The pre-dispatch floor already counts physical inputs and retained outputs.
+/// Row reports include outputs and distinct scratch buffers, so subtract only
+/// the output floor before adding scratch across the cohort. These reports are
+/// not measured process RSS.
 #[cfg(test)]
 fn neuron_batch_memory_fits_grant<'a>(
     observations: impl IntoIterator<Item = &'a DriverNeuronFeatureObservation>,
     admission_floor: u64,
     loaded_selected_bytes: u64,
-    input_width: usize,
     output_width: usize,
     maximum_bytes: u64,
 ) -> bool {
-    let Some(row_bytes) = output_width
+    let Some(row_output_bytes) = output_width
         .checked_mul(2)
-        .and_then(|outputs| input_width.checked_add(outputs))
         .and_then(|elements| elements.checked_mul(std::mem::size_of::<i64>()))
         .and_then(|bytes| u64::try_from(bytes).ok())
     else {
@@ -901,7 +943,7 @@ fn neuron_batch_memory_fits_grant<'a>(
         selected_peak = selected_peak.max(observation.observed_memory_bytes);
         let Some(extra) = observation
             .transient_allocation_bytes
-            .checked_sub(row_bytes)
+            .checked_sub(row_output_bytes)
         else {
             return false;
         };
