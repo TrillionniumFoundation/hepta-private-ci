@@ -946,3 +946,6 @@ fn final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift() {
 
 #[path = "native_turn_capture_tests.rs"]
 mod capture_tests;
+
+#[path = "native_message_observation_tests.rs"]
+mod message_observation_tests;
