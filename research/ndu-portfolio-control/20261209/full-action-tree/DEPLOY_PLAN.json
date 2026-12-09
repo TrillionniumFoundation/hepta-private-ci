@@ -1,0 +1,10 @@
+{
+  "study":"hepta.full-history-policy-deployment.v1",
+  "seed_domain":"hepta-deploy-controls-all-three-stages-first-456586-v1",
+  "parent":"full-three-stage-156-v1",
+  "lambda":"1/4",
+  "arms":["unconstrained_FIT_full_history","best_FIT_of_156_open_loop"],
+  "matched":"Replay both fitted policies' actual selected paths at the original sixteen TEST seeds and compare delivered canonical arrays, event sequence, spend and stopping word to the saved potential outcomes. These 32 paths add zero independent TEST seeds.",
+  "fresh":"64 independently addressed new streams, paired between the two policies. Each makes all choices and STOP itself. Measure score-free realized decisions, cost, empirical recursive NDU and the delivered joint-law squared MMD under the same external target. Report unfitted history fallback. Primary cap 0.70, others as the original protocol. Statistical uncertainty reported separately from empirical solver arithmetic.",
+  "expected":"Two 1111-row ABI tables, 160 actual executions, 640 physical deliveries; of these 128 paths on 64 new seeds. No model or policy fitting."
+}

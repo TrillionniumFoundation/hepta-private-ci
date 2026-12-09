@@ -1,0 +1,29 @@
+{
+  "study": "hepta.complete-three-step-action-tree.v1",
+  "ancestor": "hepta-17-32",
+  "checkpoint_sha256": "ab33330f56cf8334cb8c54b949baa30246220db65a6b2794eefbbb5caf2e0883",
+  "history_manifest": "c53b70db7d152ed8bf98f95514a5272e4ce8dd0f4fb01565062e034ed0c66ea8",
+  "input": "public/mask-15/config-000.npz",
+  "actions": [
+    "shared",
+    "image",
+    "audio",
+    "video",
+    "text"
+  ],
+  "seed_domain": "hepta-full-three-stage-156-opportunity-tree-real-456586-first-v1",
+  "samples": {
+    "fit": 16,
+    "test": 16
+  },
+  "interventions": "At each fresh seed enumerate all 156 fixed content-action words of lengths 0 through 3 followed by actual STOP, including immediate STOP. All legal words within 190 credits. Counterfactual arms share all innovations within a seed; independent addressed innovations across seeds and folds. A real four-modal delivery for every stopped word.",
+  "objective": "At STOP the inverse payoff is the conditional mean of 1/(1+k(delivery,target)+lambda*(190-spent)/190). For a non-STOP action use g_{1/16}(sum_b p(b|h,a) W(h,a,b)), g_i(x)=x/(1+i*x). Compare actual STOP with every affordable content choice. The controller observes complete actions and event bits and knows the public identity, never hidden seeds, observations from other arms, target or emission noise. Required external squared joint MMD cap rho from [0.5,0.60,0.65,0.70,0.75,1.0]. Primary lambda=1/4, sensitivity lambda=0,1/8,1/2. Fixed hard reserve: encode10, STOP5, all deliveries50; shared40, modality25.",
+  "scope": "Full simulated empirical finite chance law under the frozen generator and public condition, every legal history-action word, including endogenous stop. Complete finite-horizon nested utility DP gives an unrestricted-history optimal witness when its output risk obeys the chosen cap; a binding lower cap must be reported unresolved unless an independent joint-law solver proves it. Compare the entire 156 deterministic open-loop schedules with the same complete information filtration for utility evaluation. Only FIT learns policies. Freeze FIT feedback and best FIT static for TEST, include descriptive TEST reoptimization explicitly. Tie rule defined by order STOP, then listed content actions. Unobserved FIT histories default to STOP and such TEST visits are counted. All empirical optima have finite-sample scope.",
+  "work": {
+    "stopped_paths": 4992,
+    "physical_media": 19968,
+    "real_core_transitions": 13760,
+    "source_updates": 0
+  },
+  "retention": "Keep the entire original files as checked recoverable per-seed archives, mirror canonical observations, hand over manifest and sufficient statistics. One low-priority CPU. Max 6 GiB retained for this study. Verify free space before each seed."
+}

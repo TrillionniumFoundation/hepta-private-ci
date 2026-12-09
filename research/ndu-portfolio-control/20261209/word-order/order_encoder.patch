@@ -1,0 +1,33 @@
+--- a/experiments/multimodal_output_portfolio/joint_hepta_20261029/model.py
++++ b/experiments/multimodal_output_portfolio/joint_hepta_20261029/model.py
+@@ -87,6 +87,21 @@
+         self.critic = nn.Sequential(nn.Linear(2 * width + 5, width), nn.Tanh(), nn.Linear(width, 1))
+         self.delivery_critic = nn.Sequential(nn.Linear(2 * width + 5, width), nn.Tanh(), nn.Linear(width, 1))
+ 
++    def set_token_pooling(self, profile):
++        """Select how positional information enters the frozen token embedding."""
++        if profile not in ("mean", "linear_position"):
++            raise ValueError("Unsupported token pooling profile")
++        self.token_pooling_profile = profile
++
++    def encode_token_sequence(self, tokens):
++        embedding = self.token_encoder(tokens)
++        if getattr(self, "token_pooling_profile", "mean") == "mean":
++            return embedding.mean(1)
++        positions = torch.arange(
++            1, embedding.shape[1] + 1, dtype=embedding.dtype, device=embedding.device
++        ).reshape(1, -1, 1)
++        return (embedding * positions).sum(1) / positions.sum()
++
+     def encode(self, public):
+         allowed = {"image", "image_mask", "audio", "audio_mask", "video", "video_mask", "tokens"}
+         if set(public) != allowed:
+@@ -97,7 +112,7 @@
+         masks = public["video_mask"].reshape_as(frames)
+         video = self.image_encoder(torch.cat((frames, masks), 1).flatten(1)).reshape(batch, -1)
+         audio = self.audio_encoder(torch.cat((public["audio"], public["audio_mask"]), -1))
+-        text = self.token_encoder(public["tokens"]).mean(1)
++        text = self.encode_token_sequence(public["tokens"])
+         context = self.encoder_fusion(torch.cat((image, audio, self.video_encoder(video), text), -1))
+         return State(context, context, self.initial_slots(context).tanh().reshape(batch, 4, self.width),
+                      self.core.initial_state(batch, content=context), context.new_zeros(batch, 3))
