@@ -11,6 +11,8 @@ codex_rust_crate(
         "src/operator_sample_memory.rs",
     ],
     test_data_extra = [
+        ":hepta-infer-worker",
+        ":hepta-neuron-envelope-service",
         ":test_final_use_issuer",
         "//codex-rs/cli:codex",
     ],

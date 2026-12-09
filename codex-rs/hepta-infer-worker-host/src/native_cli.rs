@@ -9,6 +9,7 @@ type Result<T> = std::result::Result<T, Box<dyn StdError + Send + Sync>>;
 #[derive(Debug, Eq, PartialEq)]
 pub(super) enum Invocation {
     Help,
+    LocalResearchNeuron(PathBuf),
     Run(Box<NativeCliOptions>),
 }
 
@@ -37,6 +38,18 @@ pub(super) struct IntelligenceCliOptions {
 }
 
 pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invocation> {
+    let arguments: Vec<_> = arguments.into_iter().collect();
+    if let [profile_flag, profile, config_flag, value] = arguments.as_slice()
+        && profile_flag == "--profile"
+        && profile == "local-research-neuron"
+        && config_flag == "--task-config"
+    {
+        let path = PathBuf::from(value);
+        if !path.is_absolute() {
+            return Err("local research task config must be absolute".into());
+        }
+        return Ok(Invocation::LocalResearchNeuron(path));
+    }
     let mut socket = None;
     let mut agent_id = None;
     let mut generation = None;

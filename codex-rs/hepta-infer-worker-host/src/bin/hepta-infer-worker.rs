@@ -26,7 +26,23 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
             println!(
                 "hepta-infer-worker --profile native-app-server --agentd-socket PATH --agent-id ID --generation N --model MODEL --journal PATH --request-id ID --maximum-in-flight N --final-use-authority-config ABSOLUTE_JSON [--intelligence-run-id ID --intelligence-revision N --intelligence-context-digest HEX --intelligence-envelope-digest HEX] [--context-query TEXT] [--timeout-ms N] [--observed-turn-output ABSOLUTE_NEW_PATH]\nReads one prompt from stdin; an independent final-use authority must sign the exact turn/start binding before model dispatch.\n--context-query and --intelligence-* are mutually exclusive until the owner provides a combined final-use port.\n--observed-turn-output opts into a private Unix file under an existing private owner directory with no symlink ancestors. Its capture status is reported separately on stderr; stdout remains the model result. Journal replay never creates a fresh capture. Export failure does not retry the model."
             );
+            println!(
+                "hepta-infer-worker --profile local-research-neuron --task-config ABSOLUTE_JSON\nReceive the approved bytes for one frozen research plan into a new private file."
+            );
             return Ok(());
+        }
+        cli::Invocation::LocalResearchNeuron(path) => {
+            #[cfg(target_os = "linux")]
+            {
+                let received=codex_hepta_infer_worker_host::final_use_authorizer::neuron_envelope_delivery::local::receive_local_research_task(&path).await?;
+                println!("{}", serde_json::to_string(&received)?);
+                return Ok(());
+            }
+            #[cfg(not(target_os = "linux"))]
+            {
+                let _ = path;
+                return Err("local research neuron tasks require Linux".into());
+            }
         }
         cli::Invocation::Run(options) => *options,
     };
