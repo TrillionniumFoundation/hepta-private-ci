@@ -6,7 +6,13 @@ codex_rust_crate(
     integration_compile_data_extra = [
         "fixtures/hcsn-pen-phase-v1.bin",
         "fixtures/hcsn-pen-phase-v1-rows.bin",
-    ],
+        "fixtures/hcsn_qvi/edge192.golden.part1",
+        "fixtures/hcsn_qvi/edge192.golden.part2",
+    ] + glob([
+        "fixtures/hcsn_qvi/*.bin",
+        "fixtures/hcsn_qvi/*.golden",
+        "fixtures/hcsn_qvi/*.hcsnq",
+    ]),
 )
 
 exports_files(
