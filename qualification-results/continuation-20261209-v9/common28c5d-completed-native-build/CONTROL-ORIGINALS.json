@@ -1,0 +1,117 @@
+{
+  "Common28c5dWarmBuildRequest": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "/home/qian-qi/hepta-common28c5d-native-release-build-20261209-v1.py"
+    ],
+    "cwd": "/data",
+    "idempotency_key": "hepta-common28c5d-reviewed-source-native-release-warmbuild-20261209-v1",
+    "cpu_quota_percent": 400,
+    "memory_max_bytes": 17179869184,
+    "nice": 5
+  },
+  "Common28c5dWarmBuildStart": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"/home/qian-qi/hepta-common28c5d-native-release-build-20261209-v1.py\"\n    ],\n    \"created_unix_ms\": 1796828038775,\n    \"cwd\": \"/data\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a25b4c0677-e37d-235f4\",\n    \"idempotency_key\": \"hepta-common28c5d-reviewed-source-native-release-warmbuild-20261209-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25b4c0677-e37d-235f4\",\n    \"request_digest\": \"fc64a1b0c48705eb5eb32a58012a279c9e447fe7cdc798421febe8302487f40b\",\n    \"request_fingerprint\": 18186838975812404715,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a25b4c0677-e37d-235f4\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a25b4c0677-e37d-235f4\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "Common28c5dWarmBuildStatus2": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1796828752417,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a25b4c0677-e37d-235f4\",\n  \"launch_nonce\": \"6edc8d5403bb1ca7e4977c780f681d4d\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1579,\n      \"stored\": 1579\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "Common28c5dWarmBuildFinalRead": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a25b4c0677-e37d-235f4\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22736368656d61223a202268657074612e636f6d6d6f6e2d6e61746976652d72656c656173652d6275696c642e7631222c202272657475726e636f6465223a20302c2022736f757263655f636f6d6d6974223a202232386335643933323566373862623536643938636437366134323134366366393064333532666362222c2022736f757263655f74726565223a202261366537633836386433626566366530313930303436346530653064663565366563333836393031222c2022736f757263655f67726170685f736861323536223a202237653430306234363432336336623966343663346366313530663665376632323165373961383734303231323362363238376163633032366136643430346261222c20226275696c64223a207b2261726776223a205b222f686f6d652f7169616e2d71692f2e636172676f2f62696e2f636172676f222c20226275696c64222c20222d2d72656c65617365222c20222d2d6c6f636b6564222c20222d2d6d6573736167652d666f726d61743d6a736f6e2d72656e6465722d646961676e6f7374696373222c20222d70222c2022636f6465782d68657074612d6167656e7464222c20222d2d62696e222c202268657074612d6c6561726e696e672d7265736561726368225d2c2022637764223a20222f646174612f68657074612d636f6d6d6f6e2d63656c6c2d72756e74696d652d736f757263652d32303236313230392d76312f776f726b2f636f6465782d7273222c2022706964223a203430343337302c202272657475726e636f6465223a20302c2022617263686976655f6572726f7273223a205b5d2c202277616c6c5f6e73223a203639393432323739393834312c20226368696c645f757365725f7365636f6e6473223a20313139332e313437393932303030303030322c20226368696c645f73797374656d5f7365636f6e6473223a2034372e3635323430373030303030303030342c20226368696c645f6d61787273735f6b6962223a20353937363532342c20226c6f6773223a207b224255494c442e7374646f7574223a207b226279746573223a20313034313131322c2022736861323536223a202261343361346134353639316537663561616635653562656330303161396463323864333737353432626538303835303236623538306331303039346564626337227d2c20224255494c442e737464657272223a207b226279746573223a2039323030352c2022736861323536223a202264336632613465633365396162343833626630383738396635333338666565333566383833646337376235356532366131613431663065663634376561366431227d7d7d2c2022636f6d70696c65645f62696e617279223a207b2270617468223a20222f646174612f68657074612d636f6d6d6f6e2d32386335642d6e61746976652d72656c656173652d32303236313230392d76312f636f6d70696c65642d70726f64756374732f68657074612d6c6561726e696e672d7265736561726368222c20226279746573223a203133353033383839362c2022736861323536223a202234306132383165666663356634383039666634353430373163636538333762353036656235393738393066643964626432623861393734616139326234613431222c20226964656e74697479223a205b323036372c2032343930333730302c2033333038382c203133353033383839362c20313739363832383735313533363934393635392c20313739363832383735313739373933373634325d2c2022636f6d70696c65645f736f757263655f636f6d6d6974223a202232386335643933323566373862623536643938636437366134323134366366393064333532666362222c202266756c6c5f686173685f6e73223a203533393033303131387d2c20226e61746976655f6275696c645f70726f66696c65223a202272656c65617365222c2022736f757263655f756e6368616e676564223a20747275652c20226e61746976655f7465737473223a20302c20226f7264696e6172795f6d6f64656c5f657865637574696f6e223a20302c2022736369656e74696669635f6e223a20302c202277686f6c655f77616c6c5f6e73223a203731313039383635363339302c20226175746f6d617469635f7265747279223a2066616c73657d0a\",\n    \"eof\": true,\n    \"next_offset\": 1579,\n    \"offset\": 0,\n    \"size\": 1579,\n    \"text\": \"{\\\"schema\\\": \\\"hepta.common-native-release-build.v1\\\", \\\"returncode\\\": 0, \\\"source_commit\\\": \\\"28c5d9325f78bb56d98cd76a42146cf90d352fcb\\\", \\\"source_tree\\\": \\\"a6e7c868d3bef6e01900464e0e0df5e6ec386901\\\", \\\"source_graph_sha256\\\": \\\"7e400b46423c6b9f46c4cf150f6e7f221e79a87402123b6287acc026a6d404ba\\\", \\\"build\\\": {\\\"argv\\\": [\\\"/home/qian-qi/.cargo/bin/cargo\\\", \\\"build\\\", \\\"--release\\\", \\\"--locked\\\", \\\"--message-format=json-render-diagnostics\\\", \\\"-p\\\", \\\"codex-hepta-agentd\\\", \\\"--bin\\\", \\\"hepta-learning-research\\\"], \\\"cwd\\\": \\\"/data/hepta-common-cell-runtime-source-20261209-v1/work/codex-rs\\\", \\\"pid\\\": 404370, \\\"returncode\\\": 0, \\\"archive_errors\\\": [], \\\"wall_ns\\\": 699422799841, \\\"child_user_seconds\\\": 1193.1479920000002, \\\"child_system_seconds\\\": 47.652407000000004, \\\"child_maxrss_kib\\\": 5976524, \\\"logs\\\": {\\\"BUILD.stdout\\\": {\\\"bytes\\\": 1041112, \\\"sha256\\\": \\\"a43a4a45691e7f5aaf5e5bec001a9dc28d377542be8085026b580c10094edbc7\\\"}, \\\"BUILD.stderr\\\": {\\\"bytes\\\": 92005, \\\"sha256\\\": \\\"d3f2a4ec3e9ab483bf08789f5338fee35f883dc77b55e26a1a41f0ef647ea6d1\\\"}}}, \\\"compiled_binary\\\": {\\\"path\\\": \\\"/data/hepta-common-28c5d-native-release-20261209-v1/compiled-products/hepta-learning-research\\\", \\\"bytes\\\": 135038896, \\\"sha256\\\": \\\"40a281effc5f4809ff454071cce837b506eb597890fd9dbd2b8a974aa92b4a41\\\", \\\"identity\\\": [2067, 24903700, 33088, 135038896, 1796828751536949659, 1796828751797937642], \\\"compiled_source_commit\\\": \\\"28c5d9325f78bb56d98cd76a42146cf90d352fcb\\\", \\\"full_hash_ns\\\": 539030118}, \\\"native_build_profile\\\": \\\"release\\\", \\\"source_unchanged\\\": true, \\\"native_tests\\\": 0, \\\"ordinary_model_execution\\\": 0, \\\"scientific_n\\\": 0, \\\"whole_wall_ns\\\": 711098656390, \\\"automatic_retry\\\": false}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "Archive28Request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "/home/qian-qi/hepta-common28c5d-build-originals-archive-20261209-v1.py"
+    ],
+    "cwd": "/data",
+    "idempotency_key": "hepta-common28c5d-complete-build-originals-archive-20261209-v1",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 2147483648,
+    "nice": 5
+  },
+  "Archive28Start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"/home/qian-qi/hepta-common28c5d-build-originals-archive-20261209-v1.py\"\n    ],\n    \"created_unix_ms\": 1796829918343,\n    \"cwd\": \"/data\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a25b68b487-e37d-2387c\",\n    \"idempotency_key\": \"hepta-common28c5d-complete-build-originals-archive-20261209-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25b68b487-e37d-2387c\",\n    \"request_digest\": \"37dc8bc754854dd6ad264cfe079e869049f9212d650b07919181c29331a6fd19\",\n    \"request_fingerprint\": 4025245855195155926,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a25b68b487-e37d-2387c\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a25b68b487-e37d-2387c\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "Archive28TerminalRead": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a25b68b487-e37d-2387c\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22616c6c5f6f726967696e616c735f756e6368616e676564223a20747275652c202261726368697665223a20222f646174612f68657074612d636f6d6d6f6e32386335642d6275696c642d6f726967696e616c732d617263686976652d32303236313230392d76312f5055424c49432d4f524947494e414c532e7a6970222c20226275696c645f726573756c745f736861323536223a202233303565353438643339383063663163396132646665303132333362386666666365306634306438383763626464396163326132663365396264393463653835222c20226279746573223a20313732393230302c20226d656d62657273223a2032312c20226d6f64656c5f63616c6c73223a20302c20226e61746976655f7465737473223a20302c2022706172656e745f6370755f6e73223a203831343431333638322c2022736861323536223a202237316639643261346538623762383863613865663835326638666563346537323931326263363332666462663930623234303538336362626631393335363866222c2022736f757263655f636f6d6d6974223a202232386335643933323566373862623536643938636437366134323134366366393064333532666362222c202277686f6c655f77616c6c5f6e73223a203838313731363830347d0a\",\n    \"eof\": true,\n    \"next_offset\": 485,\n    \"offset\": 0,\n    \"size\": 485,\n    \"text\": \"{\\\"all_originals_unchanged\\\": true, \\\"archive\\\": \\\"/data/hepta-common28c5d-build-originals-archive-20261209-v1/PUBLIC-ORIGINALS.zip\\\", \\\"build_result_sha256\\\": \\\"305e548d3980cf1c9a2dfe01233b8fffce0f40d887cbdd9ac2a2f3e9bd94ce85\\\", \\\"bytes\\\": 1729200, \\\"members\\\": 21, \\\"model_calls\\\": 0, \\\"native_tests\\\": 0, \\\"parent_cpu_ns\\\": 814413682, \\\"sha256\\\": \\\"71f9d2a4e8b7b88ca8ef852f8fec4e72912bc632fdbf90b240583cbbf193568f\\\", \\\"source_commit\\\": \\\"28c5d9325f78bb56d98cd76a42146cf90d352fcb\\\", \\\"whole_wall_ns\\\": 881716804}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "Archive28FileInfo": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/data/hepta-common28c5d-build-originals-archive-20261209-v1/PUBLIC-ORIGINALS.zip\",\"sha256\":\"71f9d2a4e8b7b88ca8ef852f8fec4e72912bc632fdbf90b240583cbbf193568f\",\"size\":1729200,\"version\":\"2067:24903723:1729200:1796829922260711726:1796829922260711726\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "CommonStage14Request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "/home/qian-qi/hepta-common-framed-withdrawal-history-integration-20261209-v1.py"
+    ],
+    "cwd": "/data",
+    "idempotency_key": "hepta-common-framed-withdrawal-memory-history-integration-20261209-v1",
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 4294967296
+  },
+  "CommonStage14Start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"/home/qian-qi/hepta-common-framed-withdrawal-history-integration-20261209-v1.py\"\n    ],\n    \"created_unix_ms\": 1796830056654,\n    \"cwd\": \"/data\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a25b6ad0ce-e37d-238b0\",\n    \"idempotency_key\": \"hepta-common-framed-withdrawal-memory-history-integration-20261209-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25b6ad0ce-e37d-238b0\",\n    \"request_digest\": \"2b229fb820e8e365739140fefabfe38e71e5518b428253fafc28b4aff9c51e69\",\n    \"request_fingerprint\": 3108222306013995877,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a25b6ad0ce-e37d-238b0\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a25b6ad0ce-e37d-238b0\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "CommonStage14Read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a25b6ad0ce-e37d-238b0\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226368616e6765645f66696c6573223a205b22636f6465782d72732f68657074612d6167656e74642f7372632f72657365617263685f726561646f75745f7769746864726177616c5f6e6f746963655f69642e7273222c2022636f6465782d72732f68657074612d6167656e74642f7372632f72657365617263685f726561646f75745f7769746864726177616c5f6e6f746963655f69645f74657374732e7273222c2022636f6465782d72732f68657074612d6e6575726f6e2f6578616d706c65732f736f757263655f6c6561726e696e672f736f757263655f7461736b5f6e61746976652e7079225d2c20226d6f64656c5f63616c6c73223a20302c20226e61746976655f657865637574696f6e73223a20302c20226f757470757473223a207b22434f4d504c4554452d4e41544956452d534f555243452d47524150482e6a736f6e223a207b226279746573223a20313439323634312c2022736861323536223a202233333839353538333461646266353761633037396464303839363737353936343839643839306236663165656139356339626463323466356238333562366535227d2c2022534f555243452e62756e646c65223a207b226279746573223a20313731392c2022736861323536223a202263633534353462356539616338386265356332386132353335373630653531633464353839643062313232626631326432373533353831376131636137363833227d2c202254485245452d46494c452e7061746368223a207b226279746573223a20333832302c2022736861323536223a202261356266373238353364383233373730383663353238653535386465366662366237633236623238383134313031633837363530353966633639656139333632227d7d2c2022706172656e745f63616e646964617465223a202232386335643933323566373862623536643938636437366134323134366366393064333532666362222c2022706172656e745f6370755f6e73223a20343838323935333131392c20227072696f725f776f726b5f756e6368616e676564223a20747275652c2022736f757263655f636f6d6d6974223a202261373466336661646531393639393032303530323935613265343532366436643965336261316538222c2022736f757263655f66696c6573223a2031313130392c2022736f757263655f67726170685f736861323536223a202233333839353538333461646266353761633037396464303839363737353936343839643839306236663165656139356339626463323466356238333562366535222c2022736f757263655f74726565223a202237626334623432653862623564346662346262373936653866326230633465663564343065363734222c2022757073747265616d5f636f6d6d697473223a205b2237333731386561366335383466643533323933386631633266363166303366623339396463356662222c202236623635303737336435346636313033616532376635663961356532623934316135306263373332225d2c202277686f6c655f77616c6c5f6e73223a2031383634353035303931387d0a\",\n    \"eof\": true,\n    \"next_offset\": 1152,\n    \"offset\": 0,\n    \"size\": 1152,\n    \"text\": \"{\\\"changed_files\\\": [\\\"codex-rs/hepta-agentd/src/research_readout_withdrawal_notice_id.rs\\\", \\\"codex-rs/hepta-agentd/src/research_readout_withdrawal_notice_id_tests.rs\\\", \\\"codex-rs/hepta-neuron/examples/source_learning/source_task_native.py\\\"], \\\"model_calls\\\": 0, \\\"native_executions\\\": 0, \\\"outputs\\\": {\\\"COMPLETE-NATIVE-SOURCE-GRAPH.json\\\": {\\\"bytes\\\": 1492641, \\\"sha256\\\": \\\"338955834adbf57ac079dd089677596489d890b6f1eea95c9bdc24f5b835b6e5\\\"}, \\\"SOURCE.bundle\\\": {\\\"bytes\\\": 1719, \\\"sha256\\\": \\\"cc5454b5e9ac88be5c28a2535760e51c4d589d0b122bf12d27535817a1ca7683\\\"}, \\\"THREE-FILE.patch\\\": {\\\"bytes\\\": 3820, \\\"sha256\\\": \\\"a5bf72853d82377086c528e558de6fb6b7c26b28814101c8765059fc69ea9362\\\"}}, \\\"parent_candidate\\\": \\\"28c5d9325f78bb56d98cd76a42146cf90d352fcb\\\", \\\"parent_cpu_ns\\\": 4882953119, \\\"prior_work_unchanged\\\": true, \\\"source_commit\\\": \\\"a74f3fade1969902050295a2e4526d6d9e3ba1e8\\\", \\\"source_files\\\": 11109, \\\"source_graph_sha256\\\": \\\"338955834adbf57ac079dd089677596489d890b6f1eea95c9bdc24f5b835b6e5\\\", \\\"source_tree\\\": \\\"7bc4b42e8bb5d4fb4bb796e8f2b0c4ef5d40e674\\\", \\\"upstream_commits\\\": [\\\"73718ea6c584fd532938f1c2f61f03fb399dc5fb\\\", \\\"6b650773d54f6103ae27f5f9a5e2b941a50bc732\\\"], \\\"whole_wall_ns\\\": 18645050918}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

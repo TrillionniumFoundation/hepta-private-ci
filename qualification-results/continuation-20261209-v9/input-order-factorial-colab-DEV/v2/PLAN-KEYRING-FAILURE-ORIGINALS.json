@@ -1,0 +1,152 @@
+{
+  "schema": "hepta.colab.factorial-business-plan-reconciliation-originals.v1",
+  "observed_job": "1a25b76428c-e37d-239a2",
+  "provider": "colab",
+  "account": "sunfo",
+  "business_request_id": "hepta-input-order-factorial-colab-sunfo-20261209-v2",
+  "frozen_scientific_source_sha256": "5ff550597e67168f8dd71c5fb93763790b3b519baaf00dd172919f9b59cf01f8",
+  "scientific_fit_calls": 0,
+  "allocation_execute_calls": 0,
+  "observation": "REQUEST_NOT_FOUND then exact-business-key plan returned NO_READY_ACCOUNT with AUTH_KEYRING_LOCKED",
+  "original_process_plan_uncertain_history_retained": true,
+  "original_pty_plan_uncertain_history_retained": true,
+  "raw_process_read": {
+    "audit_recorded": true,
+    "job_id": "1a25b76428c-e37d-239a2",
+    "stderr": {
+      "bytes_hex": "54726163656261636b20286d6f737420726563656e742063616c6c206c617374293a0a202046696c6520223c737464696e3e222c206c696e652032342c20696e203c6d6f64756c653e0a417373657274696f6e4572726f723a207b276572726f72273a207b27636f6465273a20274e4f5f52454144595f4143434f554e54272c202764657461696c73273a207b276576616c756174696f6e273a207b276175746f6d617469635f6163636f756e745f726f746174696f6e273a2046616c73652c202763616e64696461746573273a205b7b276163636f756e74273a202773756e666f272c202761757468656e74696361746564273a2046616c73652c2027626c6f636b657273273a205b27415554485f4b455952494e475f4c4f434b4544275d2c2027636f6d706c657465645f6174273a2027323032362d31322d30395431353a34303a30392e3736363231312b30303a3030272c20276f627365727665645f6174273a2027323032362d31322d30395431353a34303a30382e3731343239392b30303a3030272c202770726f7669646572273a2027636f6c6162272c20277265616479273a2046616c73652c20277265736f75726365273a207b27616363656c657261746f72273a2027637075277d7d5d2c2027656c61707365645f7365636f6e6473273a20312e3035322c20276f627365727665645f6174273a2027323032362d31322d30395431353a34303a30392e3736363430352b30303a3030272c202771756f74615f69735f616c6c6f636174696f6e5f67756172616e746565273a2046616c73652c2027736368656d61273a202768657074612d636f6d707574652d6576616c756174696f6e2d7631277d7d7d2c20276f6b273a2046616c73657d0a",
+      "eof": true,
+      "next_offset": 642,
+      "offset": 0,
+      "size": 642,
+      "text": "Traceback (most recent call last):\n  File \"<stdin>\", line 24, in <module>\nAssertionError: {'error': {'code': 'NO_READY_ACCOUNT', 'details': {'evaluation': {'automatic_account_rotation': False, 'candidates': [{'account': 'sunfo', 'authenticated': False, 'blockers': ['AUTH_KEYRING_LOCKED'], 'completed_at': '2026-12-09T15:40:09.766211+00:00', 'observed_at': '2026-12-09T15:40:08.714299+00:00', 'provider': 'colab', 'ready': False, 'resource': {'accelerator': 'cpu'}}], 'elapsed_seconds': 1.052, 'observed_at': '2026-12-09T15:40:09.766405+00:00', 'quota_is_allocation_guarantee': False, 'schema': 'hepta-compute-evaluation-v1'}}}, 'ok': False}\n"
+    },
+    "stdout": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    }
+  },
+  "remote_original_files_tool": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"atomic_snapshot\":false,\"encoding\":\"utf-8\",\"files\":[{\"eof\":true,\"path\":\"/home/qian-qi/hepta-factorial-v2-business-plan-reconciliation-20261209-v1/RECONCILIATION.json\",\"sha256\":\"54e1ef8ac37b30e5393eb85688a5330114dd4ce3bad82537e63e1701099d2f39\",\"size\":1958,\"text\":\"{\\n  \\\"allocation_execute_calls\\\": 0,\\n  \\\"child_system_seconds\\\": 0.09035599999999999,\\n  \\\"child_user_seconds\\\": 1.111695,\\n  \\\"commands\\\": [\\n    {\\n      \\\"argv\\\": [\\n        \\\"/home/qian-qi/.local/bin/hepta-compute\\\",\\n        \\\"inspect\\\",\\n        \\\"--request-id\\\",\\n        \\\"hepta-input-order-factorial-colab-sunfo-20261209-v2\\\"\\n      ],\\n      \\\"label\\\": \\\"original-business-inspect\\\",\\n      \\\"returncode\\\": 2,\\n      \\\"wall_ns\\\": 165860007\\n    },\\n    {\\n      \\\"argv\\\": [\\n        \\\"/home/qian-qi/.local/bin/hepta-compute\\\",\\n        \\\"plan\\\",\\n        \\\"--provider\\\",\\n        \\\"colab\\\",\\n        \\\"--account\\\",\\n        \\\"sunfo\\\",\\n        \\\"--accelerator\\\",\\n        \\\"cpu\\\",\\n        \\\"--timeout\\\",\\n        \\\"60\\\",\\n        \\\"--json\\\",\\n        \\\"--request-id\\\",\\n        \\\"hepta-input-order-factorial-colab-sunfo-20261209-v2\\\",\\n        \\\"--source\\\",\\n        \\\"/home/qian-qi/hepta-input-order-factorial-colab-20261209-v2.py\\\",\\n        \\\"--artifact\\\",\\n        \\\"hepta-input-order-factorial.zip\\\",\\n        \\\"--artifact\\\",\\n        \\\"hepta-input-order-factorial-status.json\\\"\\n      ],\\n      \\\"label\\\": \\\"same-business-key-idempotent-plan\\\",\\n      \\\"returncode\\\": 2,\\n      \\\"wall_ns\\\": 1167233737\\n    }\\n  ],\\n  \\\"failure\\\": \\\"AssertionError({'error': {'code': 'NO_READY_ACCOUNT', 'details': {'evaluation': {'automatic_account_rotation': False, 'candidates': [{'account': 'sunfo', 'authenticated': False, 'blockers': ['AUTH_KEYRING_LOCKED'], 'completed_at': '2026-12-09T15:40:09.766211+00:00', 'observed_at': '2026-12-09T15:40:08.714299+00:00', 'provider': 'colab', 'ready': False, 'resource': {'accelerator': 'cpu'}}], 'elapsed_seconds': 1.052, 'observed_at': '2026-12-09T15:40:09.766405+00:00', 'quota_is_allocation_guarantee': False, 'schema': 'hepta-compute-evaluation-v1'}}}, 'ok': False})\\\",\\n  \\\"idempotence_basis\\\": \\\"native Router.plan request_lock and equal-intent existing request return, before provider allocation\\\",\\n  \\\"original_transport_history_retained\\\": true,\\n  \\\"parent_cpu_ns\\\": 2301720,\\n  \\\"scientific_fit_calls\\\": 0,\\n  \\\"wall_ns\\\": 1333395709\\n}\",\"version\":\"66306:29908520:1958:1796830809802352531:1796830809802352531\"},{\"eof\":true,\"path\":\"/home/qian-qi/hepta-factorial-v2-business-plan-reconciliation-20261209-v1/original-business-inspect.stdout\",\"sha256\":\"264af0fb324c85e3521b5cbd7c150deab501567db7a3393d982fbba0809cd0fd\",\"size\":63,\"text\":\"{\\\"error\\\":{\\\"code\\\":\\\"REQUEST_NOT_FOUND\\\",\\\"details\\\":{}},\\\"ok\\\":false}\\n\",\"version\":\"66306:29908513:63:1796830808568830378:1796830808568830378\"},{\"eof\":true,\"path\":\"/home/qian-qi/hepta-factorial-v2-business-plan-reconciliation-20261209-v1/same-business-key-idempotent-plan.stdout\",\"sha256\":\"578aba0fb898763b11cd78f5d2071a9ce56551d5fd6e1b481523a6f59444f090\",\"size\":518,\"text\":\"{\\\"error\\\":{\\\"code\\\":\\\"NO_READY_ACCOUNT\\\",\\\"details\\\":{\\\"evaluation\\\":{\\\"automatic_account_rotation\\\":false,\\\"candidates\\\":[{\\\"account\\\":\\\"sunfo\\\",\\\"authenticated\\\":false,\\\"blockers\\\":[\\\"AUTH_KEYRING_LOCKED\\\"],\\\"completed_at\\\":\\\"2026-12-09T15:40:09.766211+00:00\\\",\\\"observed_at\\\":\\\"2026-12-09T15:40:08.714299+00:00\\\",\\\"provider\\\":\\\"colab\\\",\\\"ready\\\":false,\\\"resource\\\":{\\\"accelerator\\\":\\\"cpu\\\"}}],\\\"elapsed_seconds\\\":1.052,\\\"observed_at\\\":\\\"2026-12-09T15:40:09.766405+00:00\\\",\\\"quota_is_allocation_guarantee\\\":false,\\\"schema\\\":\\\"hepta-compute-evaluation-v1\\\"}}},\\\"ok\\\":false}\\n\",\"version\":\"66306:29908518:518:1796830809765788977:1796830809765788977\"},{\"eof\":true,\"path\":\"/home/qian-qi/hepta-factorial-v2-business-plan-reconciliation-20261209-v1/same-business-key-idempotent-plan.stderr\",\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"size\":0,\"text\":\"\",\"version\":\"66306:29908519:0:1796830808633786187:1796830808633786187\"}],\"snapshot_scope\":\"independent_file\",\"truncated\":false}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "control_records": {
+    "factorial-v2-colab-plan-request": {
+      "host": "rog",
+      "executable": "/home/qian-qi/.local/bin/hepta-compute",
+      "args": [
+        "plan",
+        "--provider",
+        "colab",
+        "--account",
+        "sunfo",
+        "--accelerator",
+        "cpu",
+        "--timeout",
+        "60",
+        "--json",
+        "--request-id",
+        "hepta-input-order-factorial-colab-sunfo-20261209-v2",
+        "--source",
+        "/home/qian-qi/hepta-input-order-factorial-colab-20261209-v2.py",
+        "--artifact",
+        "hepta-input-order-factorial.zip",
+        "--artifact",
+        "hepta-input-order-factorial-status.json"
+      ],
+      "cwd": "/home/qian-qi",
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 536870912,
+      "nice": 5,
+      "timeout_seconds": 120,
+      "idempotency_key": "hepta-input-order-factorial-colab-sunfo-plan-20261209-v2"
+    },
+    "factorial-v2-colab-plan-start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"plan\",\n      \"--provider\",\n      \"colab\",\n      \"--account\",\n      \"sunfo\",\n      \"--accelerator\",\n      \"cpu\",\n      \"--timeout\",\n      \"60\",\n      \"--json\",\n      \"--request-id\",\n      \"hepta-input-order-factorial-colab-sunfo-20261209-v2\",\n      \"--source\",\n      \"/home/qian-qi/hepta-input-order-factorial-colab-20261209-v2.py\",\n      \"--artifact\",\n      \"hepta-input-order-factorial.zip\",\n      \"--artifact\",\n      \"hepta-input-order-factorial-status.json\"\n    ],\n    \"created_unix_ms\": 1796830435167,\n    \"cwd\": \"/home/qian-qi\",\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/.local/bin/hepta-compute\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a25b70975f-e37d-23935\",\n    \"idempotency_key\": \"hepta-input-order-factorial-colab-sunfo-plan-20261209-v2\",\n    \"launch_error\": \"Remote launch outcome unavailable\",\n    \"launch_state\": \"launch_unknown\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25b70975f-e37d-23935\",\n    \"request_digest\": \"be47a979cb7acb8f4b7483b4473231991fdd1f499d3c7fa62bdee5c6c7e286f4\",\n    \"request_fingerprint\": 13711113931122723727,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a25b70975f-e37d-23935\"\n  },\n  \"launch\": {\n    \"automatic_retry\": false,\n    \"job_id\": \"1a25b70975f-e37d-23935\",\n    \"outcome\": \"unknown\",\n    \"reconcile_via\": \"process_status\",\n    \"state\": \"launch_unknown\",\n    \"status_authoritative\": false\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "factorial-v2-pty-plan-request": {
+      "host": "rog",
+      "executable": "/home/qian-qi/.local/bin/hepta-compute",
+      "args": [
+        "plan",
+        "--provider",
+        "colab",
+        "--account",
+        "sunfo",
+        "--accelerator",
+        "cpu",
+        "--timeout",
+        "60",
+        "--json",
+        "--request-id",
+        "hepta-input-order-factorial-colab-sunfo-20261209-v2",
+        "--source",
+        "/home/qian-qi/hepta-input-order-factorial-colab-20261209-v2.py",
+        "--artifact",
+        "hepta-input-order-factorial.zip",
+        "--artifact",
+        "hepta-input-order-factorial-status.json"
+      ],
+      "cwd": "/home/qian-qi",
+      "cols": 160,
+      "rows": 30,
+      "idempotency_key": "hepta-factorial-v2-same-business-plan-terminal-reconciliation-20261209"
+    },
+    "factorial-v2-pty-plan-start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"audit_recorded\":true,\"automatic_retry\":false,\"effect_confirmed\":false,\"host\":\"rog\",\"operation\":\"start\",\"outcome\":\"unknown\",\"persistent_across_runtime_restart\":true,\"reconcile_warning\":\"Terminal operation outcome is not confirmed. Inspect this existing session identity; do not repeat input or create a new terminal automatically.\",\"result\":\"pty_outcome_unknown\",\"session_id\":\"dpty-2b87adc959a8f3954052d307bdf29f975d3cde0e95dcf2ac81b53c901a89d3de\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "factorial-v2-business-plan-reconciliation-request": {
+      "host": "rog",
+      "executable": "/usr/bin/python3.14",
+      "args": [
+        "-I",
+        "-B",
+        "-"
+      ],
+      "cwd": "/home/qian-qi",
+      "stdin": "import hashlib,json,os,resource,subprocess,time\nfrom pathlib import Path\nroot=Path('/home/qian-qi/hepta-factorial-v2-business-plan-reconciliation-20261209-v1')\nroot.mkdir(mode=0o700)\ncontroller='/home/qian-qi/.local/bin/hepta-compute'\nassert hashlib.sha256(Path(controller).read_bytes()).hexdigest()=='66213676630370f9c65caec2d73aff3bc5083fe8ef6249939a9fea36a30cf4ef'\nassert hashlib.sha256(Path('/home/qian-qi/hepta-input-order-factorial-colab-20261209-v2.py').read_bytes()).hexdigest()=='5ff550597e67168f8dd71c5fb93763790b3b519baaf00dd172919f9b59cf01f8'\nstarted,cpu=time.monotonic_ns(),time.process_time_ns()\ncommands=[]\ndef invoke(label,args):\n    begin=time.monotonic_ns()\n    with (root/(label+'.stdout')).open('xb') as out,(root/(label+'.stderr')).open('xb') as err:\n        returned=subprocess.run([controller,*args],stdout=out,stderr=err,timeout=120)\n        for stream in (out,err):stream.flush();os.fsync(stream.fileno())\n    row={'label':label,'argv':[controller,*args],'returncode':returned.returncode,'wall_ns':time.monotonic_ns()-begin}\n    commands.append(row)\n    return json.loads((root/(label+'.stdout')).read_bytes())\nfailure=None\ntry:\n    observed=invoke('original-business-inspect',[\"inspect\",\"--request-id\",\"hepta-input-order-factorial-colab-sunfo-20261209-v2\"])\n    if not observed.get('ok'):\n        assert observed['error']['code']=='REQUEST_NOT_FOUND',observed\n    planned=invoke('same-business-key-idempotent-plan',[\"plan\",\"--provider\",\"colab\",\"--account\",\"sunfo\",\"--accelerator\",\"cpu\",\"--timeout\",\"60\",\"--json\",\"--request-id\",\"hepta-input-order-factorial-colab-sunfo-20261209-v2\",\"--source\",\"/home/qian-qi/hepta-input-order-factorial-colab-20261209-v2.py\",\"--artifact\",\"hepta-input-order-factorial.zip\",\"--artifact\",\"hepta-input-order-factorial-status.json\"])\n    assert planned.get('ok'),planned\n    result=planned['result']\n    assert result['request_id']=='hepta-input-order-factorial-colab-sunfo-20261209-v2'\n    assert result['intent']['source_sha256']=='5ff550597e67168f8dd71c5fb93763790b3b519baaf00dd172919f9b59cf01f8'\n    print(json.dumps(planned),flush=True)\nexcept BaseException as error:\n    failure=repr(error)\n    raise\nfinally:\n    usage=resource.getrusage(resource.RUSAGE_CHILDREN)\n    body={'commands':commands,'failure':failure,'wall_ns':time.monotonic_ns()-started,'parent_cpu_ns':time.process_time_ns()-cpu,'child_user_seconds':usage.ru_utime,'child_system_seconds':usage.ru_stime,'allocation_execute_calls':0,'scientific_fit_calls':0,'original_transport_history_retained':True,'idempotence_basis':'native Router.plan request_lock and equal-intent existing request return, before provider allocation'}\n    with (root/'RECONCILIATION.json').open('x') as out:json.dump(body,out,sort_keys=True,indent=2);out.flush();os.fsync(out.fileno())\n",
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 536870912,
+      "nice": 5,
+      "timeout_seconds": 250,
+      "idempotency_key": "hepta-factorial-v2-business-plan-reconciliation-20261209-v1"
+    },
+    "factorial-v2-business-plan-reconciliation-start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-\"\n    ],\n    \"created_unix_ms\": 1796830806668,\n    \"cwd\": \"/home/qian-qi\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a25b76428c-e37d-239a2\",\n    \"idempotency_key\": \"hepta-factorial-v2-business-plan-reconciliation-20261209-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25b76428c-e37d-239a2\",\n    \"request_digest\": \"1ea71a988005636235de47e66c591f62843a7a5d822ec0638216466054282d08\",\n    \"request_fingerprint\": 2208763384533705570,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a25b76428c-e37d-239a2\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a25b76428c-e37d-239a2\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  }
+}
