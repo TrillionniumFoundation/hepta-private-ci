@@ -1,0 +1,69 @@
+{
+  "exit": 0,
+  "wall": 2.8786544569884427,
+  "child_user": 1.810946,
+  "child_system": 0.6243679999999999,
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "stages": {
+    "intake": {
+      "across_train_test_identical_six_view_rows": 3,
+      "rows": 2000,
+      "source": "preacquired same frozen UCI members",
+      "split": {
+        "dev": 400,
+        "head": 500,
+        "prototype": 500,
+        "test": 600
+      },
+      "split_sha256": {
+        "dev": "235e2a44a8b217046a796bc1e5a722febe2352c567e277b1ca24941027390481",
+        "head": "f29c910d1c8da185a7af6791104f5cb8ae3bc6a7aa1230d4552a40164aa685fa",
+        "prototype": "4b4883dfdc06d928b4f4cb508fa4e3c1ee64b48812a04772615030eb7acbf164",
+        "test": "a7f7f8de2a989ac4883eb850de74c358f1846576c9e8ad09caa72b93d1ec54d5"
+      },
+      "wall_seconds": 0.1686373149859719
+    },
+    "outputs": {
+      "mfeat-checkpoint.json.gz": [
+        562223,
+        "7740b203f7f94451f567ee11b2b05da31f790f423ce6fa3cb52545c3dc16910b"
+      ],
+      "mfeat-independent.json": [
+        48928,
+        "d4da0db4313b358c123fa8d05fa877e24283a7d045805a812ca359cc248d1a06"
+      ],
+      "mfeat-test.json.gz": [
+        157431,
+        "570b66a0e9404ed87e2473530c5ca9708fab62020f46bd3134087fb153ac94e7"
+      ],
+      "mfeat-train.json.gz": [
+        345,
+        "d13a3c43a4c80e72f0054a140d631b6844e1e74d61bc7473d5245ec838aa61a0"
+      ]
+    },
+    "passed": true,
+    "stages": [
+      {
+        "exit": 0,
+        "name": "train",
+        "stderr": "",
+        "stdout": "train d13a3c43a4c80e72f0054a140d631b6844e1e74d61bc7473d5245ec838aa61a0\n",
+        "wall_seconds": 0.8195650459965691
+      },
+      {
+        "exit": 0,
+        "name": "test",
+        "stderr": "",
+        "stdout": "test 570b66a0e9404ed87e2473530c5ca9708fab62020f46bd3134087fb153ac94e7\n",
+        "wall_seconds": 0.3662731910008006
+      },
+      {
+        "exit": 0,
+        "name": "independent",
+        "stderr": "",
+        "stdout": "{\"counts\": {\"development_hard_candidates\": 2436, \"cross_use_view_pairs\": 648, \"scored_model_samples\": 88200}, \"completed\": true, \"wall_seconds\": 0.7549973300192505, \"cpu_seconds\": 0.780681457}\n",
+        "wall_seconds": 0.9620809439802542
+      }
+    ]
+  }
+}
