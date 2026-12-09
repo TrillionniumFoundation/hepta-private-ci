@@ -157,10 +157,9 @@ impl ManagedProcess for QualificationProcess {
             std::thread::sleep(delay);
         }
         let world = lock_world(&self.world)?;
-        let state = world
-            .processes
-            .get(&self.id)
-            .ok_or_else(|| ProcessDriverError::new(format!("missing qualification process {}", self.id)))?;
+        let state = world.processes.get(&self.id).ok_or_else(|| {
+            ProcessDriverError::new(format!("missing qualification process {}", self.id))
+        })?;
         Ok(ProcessObservation {
             state: state.exit.map_or(
                 ProcessState::Running {
@@ -177,7 +176,9 @@ impl ManagedProcess for QualificationProcess {
         lock_world(&self.world)?
             .processes
             .get_mut(&self.id)
-            .ok_or_else(|| ProcessDriverError::new(format!("missing qualification process {}", self.id)))?
+            .ok_or_else(|| {
+                ProcessDriverError::new(format!("missing qualification process {}", self.id))
+            })?
             .drained = true;
         Ok(())
     }
@@ -186,7 +187,9 @@ impl ManagedProcess for QualificationProcess {
         lock_world(&self.world)?
             .processes
             .get_mut(&self.id)
-            .ok_or_else(|| ProcessDriverError::new(format!("missing qualification process {}", self.id)))?
+            .ok_or_else(|| {
+                ProcessDriverError::new(format!("missing qualification process {}", self.id))
+            })?
             .exit = Some(ProcessExit {
             success: true,
             code: Some(0),
@@ -198,7 +201,9 @@ impl ManagedProcess for QualificationProcess {
         lock_world(&self.world)?
             .processes
             .get_mut(&self.id)
-            .ok_or_else(|| ProcessDriverError::new(format!("missing qualification process {}", self.id)))?
+            .ok_or_else(|| {
+                ProcessDriverError::new(format!("missing qualification process {}", self.id))
+            })?
             .exit = Some(ProcessExit {
             success: false,
             code: Some(137),
