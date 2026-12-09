@@ -1,0 +1,678 @@
+{
+  "status": "passed",
+  "binary_sha256": "b228aa5cd8ac7d7b2857a5791bf8496258d4238ac6cf5639988ad6665372d93e",
+  "positive_qualification_rows": 9,
+  "unique_positive_feature_vectors": 8,
+  "positive_native_router_evaluations_across_two_processes": 18,
+  "positive_native_child_evaluations": 7,
+  "positive_native_circuit_runs": 16,
+  "positive_completed_activations": 39,
+  "separate_greedy_tie_rows": 2,
+  "separate_greedy_child_evaluations": 2,
+  "controls": [
+    "completed redispatch refused",
+    "profile substitution refused",
+    "persisted decision substitution refused",
+    "unselected failing child not executed",
+    "selected failing child remains incomplete"
+  ],
+  "prepared_state": {
+    "runs": [
+      [
+        "case-0",
+        "running"
+      ],
+      [
+        "case-1",
+        "running"
+      ],
+      [
+        "case-2",
+        "running"
+      ],
+      [
+        "case-3",
+        "running"
+      ],
+      [
+        "case-4",
+        "running"
+      ],
+      [
+        "case-5",
+        "running"
+      ],
+      [
+        "case-6",
+        "running"
+      ],
+      [
+        "case-7",
+        "running"
+      ],
+      [
+        "case-8",
+        "running"
+      ]
+    ],
+    "activations": [
+      [
+        "case-0",
+        1,
+        "router",
+        "completed"
+      ],
+      [
+        "case-0",
+        2,
+        "child-0",
+        "ready"
+      ],
+      [
+        "case-1",
+        1,
+        "router",
+        "completed"
+      ],
+      [
+        "case-1",
+        2,
+        "child-1",
+        "ready"
+      ],
+      [
+        "case-2",
+        1,
+        "router",
+        "completed"
+      ],
+      [
+        "case-2",
+        2,
+        "abstain",
+        "ready"
+      ],
+      [
+        "case-3",
+        1,
+        "router",
+        "completed"
+      ],
+      [
+        "case-3",
+        2,
+        "abstain",
+        "ready"
+      ],
+      [
+        "case-4",
+        1,
+        "router",
+        "completed"
+      ],
+      [
+        "case-4",
+        2,
+        "child-0",
+        "ready"
+      ],
+      [
+        "case-5",
+        1,
+        "router",
+        "completed"
+      ],
+      [
+        "case-5",
+        2,
+        "child-1",
+        "ready"
+      ],
+      [
+        "case-6",
+        1,
+        "router",
+        "completed"
+      ],
+      [
+        "case-6",
+        2,
+        "child-0",
+        "ready"
+      ],
+      [
+        "case-7",
+        1,
+        "router",
+        "completed"
+      ],
+      [
+        "case-7",
+        2,
+        "child-1",
+        "ready"
+      ],
+      [
+        "case-8",
+        1,
+        "router",
+        "completed"
+      ],
+      [
+        "case-8",
+        2,
+        "child-0",
+        "ready"
+      ]
+    ]
+  },
+  "completed_state": {
+    "runs": [
+      [
+        "case-0",
+        "succeeded"
+      ],
+      [
+        "case-0-child-0",
+        "succeeded"
+      ],
+      [
+        "case-1",
+        "succeeded"
+      ],
+      [
+        "case-1-child-1",
+        "succeeded"
+      ],
+      [
+        "case-2",
+        "abstained"
+      ],
+      [
+        "case-3",
+        "abstained"
+      ],
+      [
+        "case-4",
+        "succeeded"
+      ],
+      [
+        "case-4-child-0",
+        "succeeded"
+      ],
+      [
+        "case-5",
+        "succeeded"
+      ],
+      [
+        "case-5-child-1",
+        "succeeded"
+      ],
+      [
+        "case-6",
+        "succeeded"
+      ],
+      [
+        "case-6-child-0",
+        "succeeded"
+      ],
+      [
+        "case-7",
+        "succeeded"
+      ],
+      [
+        "case-7-child-1",
+        "succeeded"
+      ],
+      [
+        "case-8",
+        "succeeded"
+      ],
+      [
+        "case-8-child-0",
+        "succeeded"
+      ]
+    ],
+    "activations": [
+      [
+        "case-0",
+        1,
+        "router",
+        "completed"
+      ],
+      [
+        "case-0",
+        2,
+        "child-0",
+        "completed"
+      ],
+      [
+        "case-0",
+        3,
+        "success",
+        "completed"
+      ],
+      [
+        "case-0-child-0",
+        1,
+        "evaluate",
+        "completed"
+      ],
+      [
+        "case-0-child-0",
+        2,
+        "success",
+        "completed"
+      ],
+      [
+        "case-1",
+        1,
+        "router",
+        "completed"
+      ],
+      [
+        "case-1",
+        2,
+        "child-1",
+        "completed"
+      ],
+      [
+        "case-1",
+        3,
+        "success",
+        "completed"
+      ],
+      [
+        "case-1-child-1",
+        1,
+        "evaluate",
+        "completed"
+      ],
+      [
+        "case-1-child-1",
+        2,
+        "success",
+        "completed"
+      ],
+      [
+        "case-2",
+        1,
+        "router",
+        "completed"
+      ],
+      [
+        "case-2",
+        2,
+        "abstain",
+        "completed"
+      ],
+      [
+        "case-3",
+        1,
+        "router",
+        "completed"
+      ],
+      [
+        "case-3",
+        2,
+        "abstain",
+        "completed"
+      ],
+      [
+        "case-4",
+        1,
+        "router",
+        "completed"
+      ],
+      [
+        "case-4",
+        2,
+        "child-0",
+        "completed"
+      ],
+      [
+        "case-4",
+        3,
+        "success",
+        "completed"
+      ],
+      [
+        "case-4-child-0",
+        1,
+        "evaluate",
+        "completed"
+      ],
+      [
+        "case-4-child-0",
+        2,
+        "success",
+        "completed"
+      ],
+      [
+        "case-5",
+        1,
+        "router",
+        "completed"
+      ],
+      [
+        "case-5",
+        2,
+        "child-1",
+        "completed"
+      ],
+      [
+        "case-5",
+        3,
+        "success",
+        "completed"
+      ],
+      [
+        "case-5-child-1",
+        1,
+        "evaluate",
+        "completed"
+      ],
+      [
+        "case-5-child-1",
+        2,
+        "success",
+        "completed"
+      ],
+      [
+        "case-6",
+        1,
+        "router",
+        "completed"
+      ],
+      [
+        "case-6",
+        2,
+        "child-0",
+        "completed"
+      ],
+      [
+        "case-6",
+        3,
+        "success",
+        "completed"
+      ],
+      [
+        "case-6-child-0",
+        1,
+        "evaluate",
+        "completed"
+      ],
+      [
+        "case-6-child-0",
+        2,
+        "success",
+        "completed"
+      ],
+      [
+        "case-7",
+        1,
+        "router",
+        "completed"
+      ],
+      [
+        "case-7",
+        2,
+        "child-1",
+        "completed"
+      ],
+      [
+        "case-7",
+        3,
+        "success",
+        "completed"
+      ],
+      [
+        "case-7-child-1",
+        1,
+        "evaluate",
+        "completed"
+      ],
+      [
+        "case-7-child-1",
+        2,
+        "success",
+        "completed"
+      ],
+      [
+        "case-8",
+        1,
+        "router",
+        "completed"
+      ],
+      [
+        "case-8",
+        2,
+        "child-0",
+        "completed"
+      ],
+      [
+        "case-8",
+        3,
+        "success",
+        "completed"
+      ],
+      [
+        "case-8-child-0",
+        1,
+        "evaluate",
+        "completed"
+      ],
+      [
+        "case-8-child-0",
+        2,
+        "success",
+        "completed"
+      ]
+    ]
+  },
+  "failed_child_state": {
+    "runs": [
+      [
+        "case-0",
+        "running"
+      ],
+      [
+        "case-0-child-1",
+        "running"
+      ]
+    ],
+    "activations": [
+      [
+        "case-0",
+        1,
+        "router",
+        "completed"
+      ],
+      [
+        "case-0",
+        2,
+        "child-1",
+        "claimed"
+      ],
+      [
+        "case-0-child-1",
+        1,
+        "evaluate",
+        "claimed"
+      ]
+    ]
+  },
+  "production_authority_claimed": false,
+  "learning_utility_claimed": false,
+  "fresh_encoder_forwards": 0,
+  "processes": [
+    {
+      "label": "positive-prepare",
+      "pid": 3934959,
+      "command": [
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/build/native_driver",
+        "prepare",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/native/fixture.json",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/native/positive"
+      ],
+      "exit": 0,
+      "wall_ns": 716068969,
+      "children_cpu_seconds": 0.3,
+      "expected_success": true
+    },
+    {
+      "label": "positive-resume",
+      "pid": 3934971,
+      "command": [
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/build/native_driver",
+        "resume",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/native/fixture.json",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/native/positive"
+      ],
+      "exit": 0,
+      "wall_ns": 716647648,
+      "children_cpu_seconds": 0.32,
+      "expected_success": true
+    },
+    {
+      "label": "completed-repeat",
+      "pid": 3934983,
+      "command": [
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/build/native_driver",
+        "resume",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/native/fixture.json",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/native/positive"
+      ],
+      "exit": 1,
+      "wall_ns": 64778368,
+      "children_cpu_seconds": 0.04999999999999989,
+      "expected_success": false
+    },
+    {
+      "label": "changed-profile-recovery",
+      "pid": 3934986,
+      "command": [
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/build/native_driver",
+        "resume",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/native/changed-profile.json",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/native/positive"
+      ],
+      "exit": 1,
+      "wall_ns": 8230020,
+      "children_cpu_seconds": 0.009999999999999981,
+      "expected_success": false
+    },
+    {
+      "label": "altered-prepare",
+      "pid": 3934987,
+      "command": [
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/build/native_driver",
+        "prepare",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/native/one.json",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/native/altered-ledger"
+      ],
+      "exit": 0,
+      "wall_ns": 515616800,
+      "children_cpu_seconds": 0.17,
+      "expected_success": true
+    },
+    {
+      "label": "altered-resume",
+      "pid": 3935004,
+      "command": [
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/build/native_driver",
+        "resume",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/native/one.json",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/native/altered-ledger"
+      ],
+      "exit": 1,
+      "wall_ns": 64642811,
+      "children_cpu_seconds": 0.030000000000000027,
+      "expected_success": false
+    },
+    {
+      "label": "unselected-prepare",
+      "pid": 3935009,
+      "command": [
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/build/native_driver",
+        "prepare",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/native/unselected-invalid-child.json",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/native/unselected-invalid-child"
+      ],
+      "exit": 0,
+      "wall_ns": 515964221,
+      "children_cpu_seconds": 0.19000000000000006,
+      "expected_success": true
+    },
+    {
+      "label": "unselected-resume",
+      "pid": 3935014,
+      "command": [
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/build/native_driver",
+        "resume",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/native/unselected-invalid-child.json",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/native/unselected-invalid-child"
+      ],
+      "exit": 0,
+      "wall_ns": 164992578,
+      "children_cpu_seconds": 0.07999999999999988,
+      "expected_success": true
+    },
+    {
+      "label": "selected-prepare",
+      "pid": 3935017,
+      "command": [
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/build/native_driver",
+        "prepare",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/native/selected-invalid-child.json",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/native/selected-invalid-child"
+      ],
+      "exit": 0,
+      "wall_ns": 515873970,
+      "children_cpu_seconds": 0.1700000000000001,
+      "expected_success": true
+    },
+    {
+      "label": "selected-resume",
+      "pid": 3935027,
+      "command": [
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/build/native_driver",
+        "resume",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/native/selected-invalid-child.json",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/native/selected-invalid-child"
+      ],
+      "exit": 1,
+      "wall_ns": 114650701,
+      "children_cpu_seconds": 0.059999999999999803,
+      "expected_success": false
+    },
+    {
+      "label": "greedy-prepare",
+      "pid": 3935030,
+      "command": [
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/build/native_driver",
+        "prepare",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/native/greedy-ties.json",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/native/greedy-ties"
+      ],
+      "exit": 0,
+      "wall_ns": 565855967,
+      "children_cpu_seconds": 0.21000000000000016,
+      "expected_success": true
+    },
+    {
+      "label": "greedy-resume",
+      "pid": 3935059,
+      "command": [
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/build/native_driver",
+        "resume",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/native/greedy-ties.json",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/native/greedy-ties"
+      ],
+      "exit": 0,
+      "wall_ns": 265015415,
+      "children_cpu_seconds": 0.10999999999999988,
+      "expected_success": true
+    }
+  ]
+}
