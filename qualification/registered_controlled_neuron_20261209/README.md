@@ -34,3 +34,12 @@ The amended one-case gate passed. The recorded startup read 158,548,672 executab
 Lookups following an unacknowledged ancillary process submission produced a verified future-launch fence. Its historical costs remain unknown. The raw evidence records this separately. CPU and memory readings in the command files have their original scopes. The configuration and exchange durations are nested inside the corresponding behavior gates. Concurrent load and page-cache state differed across observations, so the wall-time change cannot be attributed wholly to moving static configuration.
 
 The parent source is #8254 at f5d0446c1309092d076a50bc9c7d85921adad4bc. The controlled delivery source is #8256 at ec8844c4a4e7ad89dd8b26ecf22407c174db07db. Both the amended as-tested and final codex trees are faad7e3e40f16e8bf6ed3b5ad6b410a7950d8cda. EVIDENCE.json, the two JUnits in the compressed archive, and the original isolated executable seals carry separate identities for the two behavior runs.
+
+
+## Six cases on the published source
+
+All six cases passed together on source commit ca2679121659b16c317915f4c8731b659a5356b0 and codex tree faad7e3e40f16e8bf6ed3b5ad6b410a7950d8cda. The original deadline and grant windows were retained. The command used one test thread and zero retries. The five-of-six and one-of-one runs above remain the earlier observations.
+
+The runner spent 50.489 s compiling or listing the cases and 426.515 s waiting for the predeclared host-pressure window. At the three qualifying samples, system CPU `some avg10` measured 0.95%, 0.52% and 0.35%, and I/O `full avg10` measured 7.17%, 4.71% and 3.49%. The full command took 38.477 s, including the integrated A and B case at 17.306 s. Its two real private exchanges took 6.133784 s and 4.759715 s. The inclusive control took 530.298 s.
+
+`PUBLISHED_SIX.json` identifies the 95 pressure samples, original JUnit, executable hashes and process handoffs. The corresponding archive contains the original commands, outputs, plan and controller result. Serial qualification of these six cases gives no estimate of concurrent deadline reliability or seven-role scientific benefit.
