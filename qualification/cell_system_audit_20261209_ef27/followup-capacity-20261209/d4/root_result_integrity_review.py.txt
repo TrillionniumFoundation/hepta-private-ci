@@ -1,0 +1,100 @@
+"""Root review of frozen identities, archived bytes and reported rational gates.
+
+This does not rerun the interval verifier or any model. The independent 904
+checks remain the original verifier's result, not 904 new scientific samples.
+"""
+from pathlib import Path
+from fractions import Fraction
+import hashlib
+import json
+import tarfile
+import time
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def run():
+    started = time.process_time()
+    root = Path(__file__).resolve().parent
+    frozen = root / "experiment_v1"
+    results = root / "results_v1"
+    registration = json.loads((frozen / "REGISTRATION.json").read_text())
+    verification_bytes = (results / "readonly_verification_v1.json").read_bytes()
+    verification = json.loads(verification_bytes)
+    launch = json.loads((results / "launch_receipt.json").read_text())
+    archive = results / "recurrent-history-readout-results.tar.gz"
+    checks = []
+
+    def check(name, value):
+        checks.append({"name": name, "passed": bool(value)})
+
+    check("outer_registration", sha((frozen / "REGISTRATION.json").read_bytes()) == verification["external_registration_sha256"])
+    check("original_verification_identity", sha(verification_bytes) == "45332694a8f7beaf72d3089685b3863509f80d5ea7599d7d2c86ac5ba7fd46a3")
+    check("source_identity", sha((frozen / "source.py").read_bytes()) == registration["launcher_sha256"] == launch["launcher_sha256"])
+    check("payload_identity", registration["payload_sha256"] == launch["payload_sha256"])
+    check("archive_identity", sha(archive.read_bytes()) == verification["raw_archive_sha256"] == launch["artifact_sha256"])
+    check("receipt_identity", sha((results / "launch_receipt.json").read_bytes()) == verification["external_launch_receipt_sha256"])
+    prefix = "recurrent-history-readout-attempt/"
+    with tarfile.open(archive, "r:gz") as tar:
+        files = {}
+        for member in tar.getmembers():
+            if member.isdir():
+                continue
+            if not member.isfile() or not member.name.startswith(prefix):
+                raise ValueError("nonregular or unexpected archive member")
+            name = member.name[len(prefix):]
+            if name in files or ".." in Path(name).parts or Path(name).is_absolute():
+                raise ValueError("duplicate or unsafe archive member")
+            files[name] = tar.extractfile(member).read()
+    members = json.loads(files["ARCHIVE_MEMBERS.json"])["files"]
+    check("complete_member_inventory", set(files) == {row["path"] for row in members} | {"ARCHIVE_MEMBERS.json"})
+    for row in members:
+        content = files[row["path"]]
+        check("archive:" + row["path"], len(content) == row["bytes"] and sha(content) == row["sha256"])
+    for row in registration["payload_files"]:
+        content = files[row["path"]]
+        check("frozen_payload:" + row["path"], len(content) == row["bytes"] and sha(content) == row["sha256"] and content == (frozen / row["path"]).read_bytes())
+    check("archived_launcher", files["launcher_source.py"] == (frozen / "source.py").read_bytes())
+    worker = json.loads(files["output/RESULT.json"])
+    check("worker_result_binding", sha(files["output/RESULT.json"]) == verification["result_sha256"])
+    check("arrays_binding", sha(files["output/arrays.npz"]) == verification["arrays_sha256"])
+    original_checks = verification["checks"]
+    check("original_verifier_complete", len(original_checks) == verification["check_count"] == 904 and verification["failure_count"] == 0 and all(row["passed"] is True for row in original_checks))
+    check("original_verifier_unique_names", len({row["name"] for row in original_checks}) == 904)
+    check("readonly_verifier", all(verification[key] == 0 for key in ("source_model_calls", "source_model_imports", "source_optimizer_steps", "independent_scientific_confirmation_samples")))
+    expected = {"__init__": (2, 0), "_coarsened_loss_and_gradient": (8, 8), "_head": (34, 300), "_step": (42, 162), "fit_step": (4, 0), "forward": (21, 81), "initial_state": (21, 0), "loss_and_grads": (8, 8), "observe": (0, 0), "predict_from_state": (13, 219)}
+    check("source_call_totals", worker["source_call_totals"] == {name: {"calls": count, "exits": count, "examples": samples} for name, (count, samples) in expected.items()})
+    scientific = []
+    for arm in verification["scientific_decisions"]:
+        history = Fraction(arm["history_sigma_lower"]["fraction"])
+        readout = Fraction(arm["readout_sigma_lower"]["fraction"])
+        composite = Fraction(arm["composite_sigma_lower"]["fraction"])
+        error = Fraction(arm["composite_source_FD_error_upper"]["fraction"])
+        check(arm["arm"] + ":lower_product", composite == history * readout)
+        expected_positive = arm["arm"] == "D_plus_E"
+        for key in ("REAL_REFERENCE_HISTORY_RANK_8", "REAL_REFERENCE_READOUT_RANK_8", "SOURCE_RESOLVES_HISTORY_8", "SOURCE_RESOLVES_COMPOSITE_8"):
+            check(arm["arm"] + ":" + key, arm[key] is expected_positive)
+        if expected_positive:
+            check("positive_finite_difference_margin", composite > 4 * error)
+            for negative in verification["scientific_decisions"]:
+                if negative["arm"] != arm["arm"]:
+                    check("positive_over_negative:" + negative["arm"], composite > 4 * Fraction(negative["composite_source_FD_error_upper"]["fraction"]))
+        else:
+            check(arm["arm"] + ":readout_structural_bound", arm["structural_readout_rank_upper"] == 4)
+        scientific.append({key: arm[key] for key in ("arm", "REAL_REFERENCE_HISTORY_RANK_8", "REAL_REFERENCE_READOUT_RANK_8", "SOURCE_RESOLVES_HISTORY_8", "SOURCE_RESOLVES_COMPOSITE_8")})
+    check("actual_worker_reaped", launch["direct_worker_reaped"] and launch["exit_code"] == 0 and launch["automatic_retries"] == 0)
+    check("nested_cost_not_double_counted", abs(launch["final_total_cpu_seconds"] - launch["final_launcher_cpu_seconds"] - launch["fully_reaped_child_cpu_seconds"]) < 1e-12)
+    output = {"schema": "hepta.d4.root-result-integrity-review.v1", "checks": checks, "check_count": len(checks), "failure_count": sum(not row["passed"] for row in checks), "original_interval_verifier_check_count": 904, "source_model_calls": 0, "new_interval_runs": 0, "new_scientific_confirmation_samples": 0, "scientific_decisions_checked": scientific, "scope": "Original frozen identities and exact rational decision arithmetic. Real-reference Jacobian rank and source finite-stencil resolution are distinct claims. No task utility, global decoder, product adoption or RSI conclusion.", "review_process_cpu_seconds": time.process_time() - started}
+    destination = root / "ROOT_RESULT_INTEGRITY_REVIEW.json"
+    if destination.exists():
+        raise FileExistsError(destination)
+    destination.write_text(json.dumps(output, indent=2) + "\n")
+    print(json.dumps({key: output[key] for key in ("check_count", "failure_count", "source_model_calls", "new_interval_runs", "new_scientific_confirmation_samples", "review_process_cpu_seconds")}))
+    if output["failure_count"]:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    run()

@@ -1,0 +1,321 @@
+"""Frozen candidate worker; registration pin required before NumPy/source import.
+
+Prepared source calls are original Model code objects; mathematical probes and
+parameter mappings are harness operations. This frozen candidate has not been executed.
+"""
+
+import argparse
+import copy
+from contextlib import contextmanager
+from datetime import datetime, timezone
+from fractions import Fraction
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import sys
+import time
+import traceback
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def write_json(path, value):
+    pending = path.with_suffix(path.suffix + ".pending")
+    pending.write_text(json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n")
+    pending.replace(path)
+
+
+def exact_matrix(array):
+    return [[Fraction(float(value)) for value in row] for row in array]
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--protocol", default="protocol.json")
+    parser.add_argument("--registration")
+    parser.add_argument("--registration-sha256")
+    parser.add_argument("--output", default="output")
+    arguments = parser.parse_args()
+    root = Path(__file__).resolve().parent
+    protocol_path = root / arguments.protocol
+    protocol = json.loads(protocol_path.read_text())
+    if protocol["execution_status"] != "FROZEN_UNEXECUTED_CANDIDATE":
+        raise SystemExit("Protocol is not the frozen candidate; no NumPy/source import or model construction occurred")
+    if not arguments.registration or not arguments.registration_sha256:
+        raise SystemExit("Root-pinned WORKER_REGISTRATION and its expected SHA are required")
+    registration_path = Path(arguments.registration).resolve()
+    if sha(registration_path) != arguments.registration_sha256:
+        raise SystemExit("WORKER_REGISTRATION differs from the root-pinned launcher constant")
+    registration = json.loads(registration_path.read_text())
+    if registration.get("schema") != "hepta.diagonal-history-readout-worker-registration.v1":
+        raise SystemExit("Unexpected WORKER_REGISTRATION schema")
+    for required in (Path(__file__).name, arguments.protocol, "intervals_draft.py", "verify_draft.py", "source_manifest.json"):
+        if required not in registration["files"]:
+            raise SystemExit("External registration omitted a required file: " + required)
+    for relative, item in registration["files"].items():
+        path = (root / relative).resolve()
+        if not path.is_relative_to(root) or sha(path) != item["sha256"]:
+            raise SystemExit("External registration does not bind: " + relative)
+    output = root / arguments.output
+    output.mkdir(exist_ok=False)
+    start_wall, start_cpu = time.perf_counter(), time.process_time()
+    result = {
+        "schema": "hepta.diagonal-history-readout-result.v1",
+        "status": "running", "started_at": datetime.now(timezone.utc).isoformat(),
+        "protocol_sha256": sha(protocol_path), "worker_registration_sha256": sha(registration_path),
+        "expected_worker_registration_sha256": arguments.registration_sha256,
+        "source_ref": protocol["source_ref"], "independent_scientific_confirmation_samples": 0,
+        "product_source_changes": 0, "owner_adoptions": 0, "wrapper_state_rebindings": 0,
+        "ci_approval_authority": False, "adoption_authority": False,
+        "task_utility_or_RSI_claim": False,
+    }
+    raw, ledger, events, captures = {}, [], [], {}
+    np, old_profile = None, sys.getprofile()
+    current_phase = "unassigned"
+
+    @contextmanager
+    def phase(name):
+        nonlocal current_phase
+        previous, current_phase = current_phase, name
+        try:
+            yield
+        finally:
+            current_phase = previous
+
+    try:
+        if old_profile is not None:
+            raise ValueError("Refuse to replace a preexisting profiler")
+        manifest = json.loads((root / "source_manifest.json").read_text())
+        for item in manifest["files"]:
+            path = root / "vendor" / item["path"]
+            data = path.read_bytes()
+            blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+            if len(data) != item["bytes"] or sha(path) != item["sha256"] or blob != item["git_blob"]:
+                raise ValueError("Vendored source differs: " + item["path"])
+            if "vendor/" + item["path"] not in registration["files"]:
+                raise ValueError("External registration omitted vendor source")
+        for variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+            os.environ[variable] = "1"
+        import numpy as np
+        from intervals_draft import fraction_inverse
+        sys.path.insert(0, str(root / "vendor/scripts"))
+        from hepta_pred1.models import Model
+        for module_name, relative in (("hepta_pred1", "scripts/hepta_pred1/__init__.py"),
+                                      ("hepta_pred1.models", "scripts/hepta_pred1/models.py")):
+            actual = Path(sys.modules[module_name].__file__).resolve()
+            if actual != (root / "vendor" / relative).resolve():
+                raise ValueError("Import did not bind the registered source")
+        result.update(python=sys.version, numpy=np.__version__, platform=platform.platform(),
+                      repository_numpy_pin="2.3.5", repository_numpy_pin_satisfied=np.__version__ == "2.3.5",
+                      environment_scope="archived numerical mechanism; no formal CI qualification")
+        if float(np.finfo(np.float64).eps / 2) != protocol["numerical_acceptance"]["unit_roundoff"]:
+            raise ValueError("binary64 premise differs")
+        function_names = ("__init__", "initial_state", "_step", "observe", "_head", "predict_from_state",
+                          "forward", "_coarsened_loss_and_gradient", "loss_and_grads", "fit_step")
+        codes = {getattr(Model, name).__code__: name for name in function_names}
+
+        def profile(frame, event, returned):
+            name = codes.get(frame.f_code)
+            if name is None or event not in ("call", "return"):
+                return
+            local = frame.f_locals
+            batch = 0
+            if name in ("_step", "forward", "loss_and_grads"):
+                batch = len(local["x"])
+            elif name in ("_head", "predict_from_state"):
+                batch = len(local["state"]["fast"])
+            elif name == "_coarsened_loss_and_gradient":
+                batch = len(local["logits"])
+            events.append({"phase": current_phase, "function": name, "event": event, "examples": batch})
+            if event != "return":
+                return
+            saved = captures.setdefault(current_phase, {})
+            if returned is not None and name in ("_step", "_head", "forward", "_coarsened_loss_and_gradient", "loss_and_grads"):
+                saved.setdefault(name, []).append(copy.deepcopy(returned))
+            if name == "fit_step":
+                saved["fit"] = {"norm": float(local["norm"]) if "norm" in local else None,
+                                "scale": float(local["scale"]) if "scale" in local else None,
+                                "loss": None if returned is None else float(returned)}
+
+        def archive_model(prefix, model):
+            raw[prefix + "__steps"] = np.asarray(model.steps, dtype=np.int64)
+            for group, values in (("p", model.params), ("m", model.m), ("v", model.v)):
+                for key, value in values.items():
+                    raw[prefix + "__" + group + "__" + key] = value.copy()
+
+        def forward(model, x, action, label):
+            with phase(label):
+                logits = model.forward(x, action, cache=True)
+            features = captures[label]["_head"][-1][1][0]
+            state = features[:, :model.h].copy()
+            raw[label + "__state"] = state
+            raw[label + "__logits"] = logits.copy()
+            return state, logits
+
+        def query(model, state, action, label):
+            with phase(label):
+                logits = model.predict_from_state({"fast": state}, action)
+            raw[label + "__state"] = state.copy()
+            raw[label + "__actions"] = action.copy()
+            raw[label + "__logits"] = logits.copy()
+            return logits
+
+        sys.setprofile(profile)
+        h, H = 4, 8
+        with phase("parent.constructor"):
+            parent = Model("diag_ssm", 4, 2, 3, h, protocol["seed"])
+        archive_model("constructor_parent", parent)
+        parent.params["Wy"][:, :2] = 0
+        parent.params["Wy"][:, 2] = 1 / 8
+        parent.params["by"][:] = 0
+        archive_model("parent", parent)
+        wx = exact_matrix(parent.params["Wx"])
+        u = exact_matrix(parent.params["Wh"][:h])
+        inverse_wx, determinant_wx = fraction_inverse(wx)
+        inverse_u, determinant_u = fraction_inverse(u)
+        result["parent_exact_preflight"] = {"Wx_determinant": str(determinant_wx),
+                                             "U_determinant": str(determinant_u)}
+        if inverse_wx is None or inverse_u is None:
+            raise ValueError("Fixed actual constructor Wx/U singular; no substitute seed or fixture")
+        target = (protocol["probe_factory"]["z1"], protocol["probe_factory"]["z2"])
+        unrounded = [[sum((Fraction(z[i]) * inverse_wx[i][j] for i in range(h)), Fraction(0))
+                      for j in range(h)] for z in target]
+        grid = 1 << protocol["probe_factory"]["dyadic_grid_bits"]
+        exact_x = [[Fraction(round(value * grid), grid) for value in row] for row in unrounded]
+        projections = [[sum((row[j] * wx[j][i] for j in range(h)), Fraction(0))
+                        for i in range(h)] for row in exact_x]
+        if any(abs(value) > 2**20 for row in exact_x for value in row):
+            raise ValueError("Parameter-conditioned probe exceeds fixed input domain")
+        if any(abs(value) > 1 for row in projections for value in row):
+            raise ValueError("Probe projection outside fixed domain")
+        if any(abs(projections[0][i] - projections[1][i]) < Fraction(1, 8) for i in range(h)):
+            raise ValueError("Probe projection separation fails; no replacement probe")
+        result["probe_factory"] = {"unrounded_x_fraction": [[str(value) for value in row] for row in unrounded],
+                                     "actual_projection_fraction": [[str(value) for value in row] for row in projections]}
+        base_x = np.asarray([[list(map(float, row)) for row in exact_x]], dtype=np.float64)
+        epsilon = Fraction(protocol["stencil"]["epsilon"])
+        stencil_x = np.repeat(base_x, 16, axis=0)
+        for coordinate in range(8):
+            t, j = divmod(coordinate, 4)
+            stencil_x[2 * coordinate, t, j] += float(epsilon)
+            stencil_x[2 * coordinate + 1, t, j] -= float(epsilon)
+            if (Fraction(float(stencil_x[2 * coordinate, t, j])) - exact_x[t][j] != epsilon
+                    or exact_x[t][j] - Fraction(float(stencil_x[2 * coordinate + 1, t, j])) != epsilon):
+                raise ValueError("Source stencil lost exact symmetry")
+        actions = np.asarray(protocol["actions"], dtype=np.float64)
+        x0 = np.asarray(protocol["training"]["history"], dtype=np.float64)[None]
+        a0 = np.asarray(protocol["training"]["action"], dtype=np.float64)[None]
+        allowed = np.asarray(protocol["training"]["allowed"], dtype=bool)[None]
+        C = np.concatenate((np.eye(h), np.eye(h)), axis=1)
+        A = C.T / 2
+        K = np.concatenate((np.eye(h), -np.eye(h)), axis=0)
+        base_u = A @ parent.params["Wh"][:h] @ C
+        rho = float(1 + np.max(np.abs(base_u)))
+        D = rho * (K @ K.T)
+        F = np.tile(np.asarray([1., -1., 0.]), (h, 1))
+        E = (K @ F) / 8
+        raw.update(C=C, A=A, K=K, D=D, E=E, base_U=base_u, rho=np.asarray(rho),
+                   base_x=base_x, stencil_x=stencil_x, actions=actions,
+                   training_x=x0, training_action=a0, allowed=allowed)
+        with phase("template.constructor"):
+            template = Model("diag_ssm", 4, 2, 3, H, protocol["seed"])
+        for key in ("Wx", "bx", "decay", "bh"):
+            template.params[key] = parent.params[key] @ C
+        template.params["Wh"] = np.concatenate((base_u, parent.params["Wh"][h:] @ C), axis=0)
+        template.params["Wy"] = A @ parent.params["Wy"]
+        template.params["by"] = parent.params["by"].copy()
+        template.m = {key: np.zeros_like(value) for key, value in template.params.items()}
+        template.v = {key: np.zeros_like(value) for key, value in template.params.items()}
+        template.steps = 0
+        archive_model("template", template)
+        parent_state, _ = forward(parent, base_x, actions[:1], "parent.base")
+        query(parent, np.repeat(parent_state, 3, axis=0), actions[1:], "parent.queries")
+        for arm in protocol["arms"]:
+            name = arm["name"]
+            model = copy.deepcopy(template)
+            if arm["D"]:
+                model.params["Wh"][:H] += D
+            if arm["E"]:
+                model.params["Wy"] += E
+            archive_model(name + "__before", model)
+            state, _ = forward(model, base_x, actions[:1], name + ".before.base")
+            query(model, np.repeat(state, 3, axis=0), actions[1:], name + ".before.queries")
+            with phase(name + ".gradient"):
+                loss, grads = model.loss_and_grads(x0, a0, allowed)
+            training_head = captures[name + ".gradient"]["_head"][0]
+            raw[name + "__training_logits"] = training_head[0].copy()
+            raw[name + "__training_features"] = training_head[1][0].copy()
+            raw[name + "__training_hidden"] = training_head[1][1].copy()
+            raw[name + "__training_delta"] = captures[name + ".gradient"]["_coarsened_loss_and_gradient"][0][1].copy()
+            raw[name + "__training_loss"] = np.asarray(loss)
+            for key, value in grads.items():
+                raw[name + "__explicit_gradient__" + key] = value.copy()
+            before_step = model.steps
+            entry = {"arm": name, "before_steps": before_step, "loss_before": float(loss), "status": "entered"}
+            ledger.append(entry)
+            try:
+                with phase(name + ".fit"):
+                    returned_loss = model.fit_step(x0, a0, allowed,
+                                                  lr=protocol["optimizer"]["learning_rate"],
+                                                  clip=protocol["optimizer"]["clip"])
+                captured_loss, captured_grads = captures[name + ".fit"]["loss_and_grads"][0]
+                for key, value in captured_grads.items():
+                    raw[name + "__fit_gradient__" + key] = value.copy()
+                    if value.dtype != grads[key].dtype or value.shape != grads[key].shape or value.tobytes() != grads[key].tobytes():
+                        raise ValueError("Actual fit BPTT differs from explicit saved gradient")
+                entry.update(status="returned", returned_loss=float(returned_loss),
+                             fit_capture=captures[name + ".fit"]["fit"],
+                             captured_BPTT_loss=float(captured_loss))
+            finally:
+                entry.update(after_steps=model.steps, physical_optimizer_step_delta=model.steps - before_step)
+                archive_model(name + "__after", model)
+            state, _ = forward(model, base_x, actions[:1], name + ".after.base")
+            query(model, np.repeat(state, 3, axis=0), actions[1:], name + ".after.queries")
+            stencil_state, _ = forward(model, stencil_x, np.repeat(actions[:1], 16, axis=0), name + ".after.stencil")
+            query(model, np.tile(stencil_state, (3, 1)), np.repeat(actions[1:], 16, axis=0),
+                  name + ".after.stencil_queries")
+        result["status"] = "completed_unverified"
+    except Exception:
+        result["status"] = "execution_failed"
+        result["exception"] = traceback.format_exc()
+    finally:
+        sys.setprofile(old_profile)
+        if np is not None:
+            def save_tree(prefix, value):
+                if isinstance(value, dict):
+                    for key, item in value.items():
+                        save_tree(prefix + "__" + key, item)
+                elif isinstance(value, (list, tuple)):
+                    for index, item in enumerate(value):
+                        save_tree(prefix + "__" + str(index), item)
+                elif value is not None:
+                    raw[prefix] = np.asarray(value).copy()
+            for label, value in captures.items():
+                save_tree("capture__" + label, value)
+            np.savez_compressed(output / "arrays.npz", **raw)
+        write_json(output / "training_ledger.json", ledger)
+        write_json(output / "source_events.json", events)
+        totals = {name: {"calls": 0, "examples": 0, "exits": 0} for name in protocol["source_call_budget"]}
+        for event in events:
+            row = totals[event["function"]]
+            if event["event"] == "call":
+                row["calls"] += 1
+                row["examples"] += event["examples"]
+            else:
+                row["exits"] += 1
+        result["source_call_totals"] = totals
+        result["physical_optimizer_steps"] = sum(row.get("physical_optimizer_step_delta", 0) for row in ledger)
+        result["worker_process_cpu_seconds"] = time.process_time() - start_cpu
+        result["worker_wall_seconds"] = time.perf_counter() - start_wall
+        result["worker_cost_scope"] = "through NPZ/ledger/events writes; excludes final RESULT write, launcher, tar, provisioning and transport"
+        result["finished_at"] = datetime.now(timezone.utc).isoformat()
+        write_json(output / "RESULT.json", result)
+    return 0 if result["status"] == "completed_unverified" else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

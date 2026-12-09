@@ -1,0 +1,142 @@
+{
+  "schema": "hepta-history-readout-rog-preflight-checkpoint-v1",
+  "status": "readonly_preflight_launch_unknown_no_model_dispatch",
+  "source_sha256": "1b56d787311695ae3493937dc6709b9845932f6da025247ea54ac2b879cc9dd0",
+  "model_execute_calls": 0,
+  "model_calls": 0,
+  "automatic_retries": 0,
+  "unknown_identity": {
+    "host": "rog",
+    "job_id": "1a25ba5e65f-e37d-23ca4",
+    "request_digest": "02c03dac47e52c05b321c7f7e7197211b348b05aca6d14810510826a4cca83e2",
+    "scope": "read-only preflight only; no numpy/model import; no source execution",
+    "historical_preflight_execution": "unknown"
+  },
+  "records": {
+    "capacity_inspect_postplan_args": {
+      "host": "rog",
+      "executable": "/home/qian-qi/.local/bin/hepta-compute",
+      "args": [
+        "inspect",
+        "--request-id",
+        "hepta-history-readout-ef27-20261209-colab-v1"
+      ],
+      "idempotency_key": "hepta-history-readout-ef27-20261209-inspect-after-rejected-plan-v1",
+      "timeout_seconds": 120,
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 536870912,
+      "nice": 5
+    },
+    "capacity_inspect_postplan_start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"inspect\",\n      \"--request-id\",\n      \"hepta-history-readout-ef27-20261209-colab-v1\"\n    ],\n    \"created_unix_ms\": 1796833798725,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/.local/bin/hepta-compute\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a25ba3ea45-e37d-23c84\",\n    \"idempotency_key\": \"hepta-history-readout-ef27-20261209-inspect-after-rejected-plan-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25ba3ea45-e37d-23c84\",\n    \"request_digest\": \"be4786a59128ad108c0fcea30da54bb45aad55aa93654bd3ca2757d1f2b16dc9\",\n    \"request_fingerprint\": 13711075636215852304,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a25ba3ea45-e37d-23c84\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a25ba3ea45-e37d-23c84\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "capacity_inspect_postplan_status": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 192.168.0.10 port 22"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    "capacity_inspect_postplan_read": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a25ba3ea45-e37d-23c84\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226572726f72223a7b22636f6465223a22524551554553545f4e4f545f464f554e44222c2264657461696c73223a7b7d7d2c226f6b223a66616c73657d0a\",\n    \"eof\": true,\n    \"next_offset\": 63,\n    \"offset\": 0,\n    \"size\": 63,\n    \"text\": \"{\\\"error\\\":{\\\"code\\\":\\\"REQUEST_NOT_FOUND\\\",\\\"details\\\":{}},\\\"ok\\\":false}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "capacity_rog_host_health": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"authenticated\": true,\n  \"diagnostics_redacted\": true,\n  \"host\": \"rog\",\n  \"measurement\": \"SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.\",\n  \"platform\": \"linux\",\n  \"reachable\": true,\n  \"schema\": \"hepta-host-health-v1\",\n  \"ssh_roundtrip_ms\": 1506.860125,\n  \"status\": \"healthy\",\n  \"timeout_ms\": 10000,\n  \"transport\": \"ssh\"\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "capacity_rog_source_info": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/work/hepta-history-readout-ef27-20261209-v1/source.py\",\"sha256\":\"1b56d787311695ae3493937dc6709b9845932f6da025247ea54ac2b879cc9dd0\",\"size\":155658,\"version\":\"66306:32156850:155658:1796833522201140195:1796833522201140195\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "capacity_rog_hardware": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"accel_devices\": [\n    \"/dev/accel/accel0\"\n  ],\n  \"bios\": \"GZ302EA.314\",\n  \"board\": \"GZ302EA\",\n  \"cpu_model\": \"AMD RYZEN AI MAX+ 395 w/ Radeon 8060S\",\n  \"gpus\": [\n    {\n      \"busy_percent\": 99.0,\n      \"card\": \"card1\",\n      \"device\": \"0x1586\",\n      \"gtt_total\": 107374182400.0,\n      \"gtt_used\": 1324974080.0,\n      \"mclk\": \"0: 400Mhz \\n1: 800Mhz \\n2: 1000Mhz *\",\n      \"sclk\": \"0: 600Mhz \\n1: 2693Mhz *\\n2: 2900Mhz\",\n      \"vendor\": \"0x1002\",\n      \"vram_total\": 536870912.0,\n      \"vram_used\": 486547456.0\n    }\n  ],\n  \"hostname\": \"qian-qi-ROG-Flow-Z13-GZ302EA-GZ302EA\",\n  \"hwmon\": [\n    {\n      \"name\": \"acpi_fan\",\n      \"path\": \"/sys/class/hwmon/hwmon1\",\n      \"values\": {\n        \"fan1_input\": \"8771\"\n      }\n    },\n    {\n      \"name\": \"mt7925_phy0\",\n      \"path\": \"/sys/class/hwmon/hwmon11\",\n      \"values\": {\n        \"temp1_input\": \"45000\"\n      }\n    },\n    {\n      \"name\": \"amdgpu\",\n      \"path\": \"/sys/class/hwmon/hwmon12\",\n      \"values\": {\n        \"freq1_input\": \"2693000000\",\n        \"power1_average\": \"81117000\",\n        \"power1_input\": \"81117000\",\n        \"temp1_input\": \"89000\"\n      }\n    },\n    {\n      \"name\": \"acpitz\",\n      \"path\": \"/sys/class/hwmon/hwmon2\",\n      \"values\": {\n        \"temp1_input\": \"57000\",\n        \"temp2_input\": \"90000\",\n        \"temp3_input\": \"20000\"\n      }\n    },\n    {\n      \"name\": \"BAT0\",\n      \"path\": \"/sys/class/hwmon/hwmon3\",\n      \"values\": {\n        \"power1_input\": \"0\"\n      }\n    },\n    {\n      \"name\": \"nvme\",\n      \"path\": \"/sys/class/hwmon/hwmon5\",\n      \"values\": {\n        \"temp1_input\": \"37850\",\n        \"temp2_input\": \"37850\"\n      }\n    },\n    {\n      \"name\": \"k10temp\",\n      \"path\": \"/sys/class/hwmon/hwmon8\",\n      \"values\": {\n        \"temp1_input\": \"90625\"\n      }\n    },\n    {\n      \"name\": \"asus\",\n      \"path\": \"/sys/class/hwmon/hwmon9\",\n      \"values\": {\n        \"fan1_input\": \"8500\",\n        \"fan2_input\": \"8700\"\n      }\n    }\n  ],\n  \"kernel\": \"7.0.0-44-generic\",\n  \"machine\": \"x86_64\",\n  \"memory\": {\n    \"MemAvailable\": \"37557932 kB\",\n    \"MemTotal\": \"128651320 kB\",\n    \"SwapFree\": \"24 kB\",\n    \"SwapTotal\": \"8388604 kB\"\n  },\n  \"platform\": \"linux\",\n  \"platform_profile\": \"performance\",\n  \"power_limit_semantics\": \"Driver-reported requests/cached values; not measured sustained power.\",\n  \"power_limits\": {\n    \"legacy_ppt_apu_sppt\": \"120\",\n    \"legacy_ppt_fppt\": \"120\",\n    \"legacy_ppt_pl1_spl\": \"120\",\n    \"legacy_ppt_pl2_sppt\": \"120\",\n    \"legacy_ppt_platform_sppt\": \"5\",\n    \"ppt_pl1_spl\": {\n      \"current_value\": \"120\",\n      \"default_value\": \"60\",\n      \"max_value\": \"120\",\n      \"min_value\": \"28\"\n    },\n    \"ppt_pl2_sppt\": {\n      \"current_value\": \"120\",\n      \"default_value\": \"75\",\n      \"max_value\": \"120\",\n      \"min_value\": \"32\"\n    },\n    \"ppt_pl3_fppt\": {\n      \"current_value\": \"120\",\n      \"default_value\": \"86\",\n      \"max_value\": \"120\",\n      \"min_value\": \"45\"\n    }\n  },\n  \"power_supplies\": [\n    {\n      \"path\": \"/sys/class/power_supply/AC0\",\n      \"values\": {\n        \"POWER_SUPPLY_NAME\": \"AC0\",\n        \"POWER_SUPPLY_ONLINE\": \"1\",\n        \"POWER_SUPPLY_TYPE\": \"Mains\"\n      }\n    },\n    {\n      \"path\": \"/sys/class/power_supply/BAT0\",\n      \"values\": {\n        \"POWER_SUPPLY_CAPACITY\": \"100\",\n        \"POWER_SUPPLY_NAME\": \"BAT0\",\n        \"POWER_SUPPLY_POWER_NOW\": \"0\",\n        \"POWER_SUPPLY_STATUS\": \"Full\",\n        \"POWER_SUPPLY_TYPE\": \"Battery\"\n      }\n    },\n    {\n      \"path\": \"/sys/class/power_supply/hid-0018:04F3:43C7.0001-battery\",\n      \"values\": {\n        \"POWER_SUPPLY_CAPACITY\": \"0\",\n        \"POWER_SUPPLY_NAME\": \"hid-0018:04F3:43C7.0001-battery\",\n        \"POWER_SUPPLY_ONLINE\": \"1\",\n        \"POWER_SUPPLY_STATUS\": \"Unknown\",\n        \"POWER_SUPPLY_TYPE\": \"Battery\"\n      }\n    },\n    {\n      \"path\": \"/sys/class/power_supply/ucsi-source-psy-USBC000:001\",\n      \"values\": {\n        \"POWER_SUPPLY_NAME\": \"ucsi-source-psy-USBC000:001\",\n        \"POWER_SUPPLY_ONLINE\": \"1\",\n        \"POWER_SUPPLY_STATUS\": \"Charging\",\n        \"POWER_SUPPLY_TYPE\": \"USB\"\n      }\n    },\n    {\n      \"path\": \"/sys/class/power_supply/ucsi-source-psy-USBC000:002\",\n      \"values\": {\n        \"POWER_SUPPLY_NAME\": \"ucsi-source-psy-USBC000:002\",\n        \"POWER_SUPPLY_ONLINE\": \"0\",\n        \"POWER_SUPPLY_STATUS\": \"Not charging\",\n        \"POWER_SUPPLY_TYPE\": \"USB\"\n      }\n    }\n  ],\n  \"product\": \"ROG Flow Z13 GZ302EA_GZ302EA\",\n  \"sampled_at_unix_ms\": 1796833885790,\n  \"schema\": \"hepta-hardware-v1\",\n  \"sensors\": [\n    {\n      \"available\": true,\n      \"sensor\": \"acpi_fan\",\n      \"source\": \"/sys/class/hwmon/hwmon1/fan1_input\",\n      \"unit\": \"RPM\",\n      \"value\": 8771.0\n    },\n    {\n      \"available\": true,\n      \"sensor\": \"mt7925_phy0\",\n      \"source\": \"/sys/class/hwmon/hwmon11/temp1_input\",\n      \"unit\": \"C\",\n      \"value\": 45.0\n    },\n    {\n      \"available\": true,\n      \"sensor\": \"amdgpu\",\n      \"source\": \"/sys/class/hwmon/hwmon12/temp1_input\",\n      \"unit\": \"C\",\n      \"value\": 89.0\n    },\n    {\n      \"available\": true,\n      \"sensor\": \"amdgpu\",\n      \"source\": \"/sys/class/hwmon/hwmon12/power1_average\",\n      \"unit\": \"W\",\n      \"value\": 81.117\n    },\n    {\n      \"available\": true,\n      \"sensor\": \"amdgpu\",\n      \"source\": \"/sys/class/hwmon/hwmon12/power1_input\",\n      \"unit\": \"W\",\n      \"value\": 81.117\n    },\n    {\n      \"available\": true,\n      \"sensor\": \"amdgpu\",\n      \"source\": \"/sys/class/hwmon/hwmon12/freq1_input\",\n      \"unit\": \"Hz\",\n      \"value\": 2693000000.0\n    },\n    {\n      \"available\": true,\n      \"sensor\": \"acpitz\",\n      \"source\": \"/sys/class/hwmon/hwmon2/temp1_input\",\n      \"unit\": \"C\",\n      \"value\": 57.0\n    },\n    {\n      \"available\": true,\n      \"sensor\": \"acpitz\",\n      \"source\": \"/sys/class/hwmon/hwmon2/temp2_input\",\n      \"unit\": \"C\",\n      \"value\": 90.0\n    },\n    {\n      \"available\": true,\n      \"sensor\": \"acpitz\",\n      \"source\": \"/sys/class/hwmon/hwmon2/temp3_input\",\n      \"unit\": \"C\",\n      \"value\": 20.0\n    },\n    {\n      \"available\": true,\n      \"sensor\": \"BAT0\",\n      \"source\": \"/sys/class/hwmon/hwmon3/power1_input\",\n      \"unit\": \"W\",\n      \"value\": 0.0\n    },\n    {\n      \"available\": true,\n      \"sensor\": \"nvme\",\n      \"source\": \"/sys/class/hwmon/hwmon5/temp1_input\",\n      \"unit\": \"C\",\n      \"value\": 37.85\n    },\n    {\n      \"available\": true,\n      \"sensor\": \"nvme\",\n      \"source\": \"/sys/class/hwmon/hwmon5/temp2_input\",\n      \"unit\": \"C\",\n      \"value\": 37.85\n    },\n    {\n      \"available\": true,\n      \"sensor\": \"k10temp\",\n      \"source\": \"/sys/class/hwmon/hwmon8/temp1_input\",\n      \"unit\": \"C\",\n      \"value\": 90.625\n    },\n    {\n      \"available\": true,\n      \"sensor\": \"asus\",\n      \"source\": \"/sys/class/hwmon/hwmon9/fan1_input\",\n      \"unit\": \"RPM\",\n      \"value\": 8500.0\n    },\n    {\n      \"available\": true,\n      \"sensor\": \"asus\",\n      \"source\": \"/sys/class/hwmon/hwmon9/fan2_input\",\n      \"unit\": \"RPM\",\n      \"value\": 8700.0\n    }\n  ],\n  \"thunderbolt\": [\n    {\n      \"generation\": \"4\",\n      \"name\": \"0-0\",\n      \"unique_id\": \"9b453804-f07c-64f2-ffff-ffffffffffff\"\n    },\n    {\n      \"generation\": \"4\",\n      \"name\": \"1-0\",\n      \"unique_id\": \"9b453804-f17c-64f2-ffff-ffffffffffff\"\n    },\n    {\n      \"name\": \"domain0\",\n      \"security\": \"user\"\n    },\n    {\n      \"name\": \"domain1\",\n      \"security\": \"user\"\n    }\n  ]\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "capacity_rog_preflight_args": {
+      "host": "rog",
+      "executable": "/usr/bin/python3",
+      "args": [
+        "-B",
+        "-c",
+        "import sys,json,pathlib,hashlib,importlib.metadata,os,shutil,time,resource\nt=time.monotonic();c=time.process_time()\nd=pathlib.Path('/home/qian-qi/work/hepta-history-readout-ef27-20261209-v1')\np=d/'source.py';b=p.read_bytes()\nassert len(b)==155658\nassert hashlib.sha256(b).hexdigest()=='1b56d787311695ae3493937dc6709b9845932f6da025247ea54ac2b879cc9dd0'\nnames=['recurrent-history-readout-attempt','recurrent-history-readout-results.tar.gz']\npresence={n:(d/n).exists() or (d/n).is_symlink() for n in names}\nassert not any(presence.values()),presence\ntry:numpy_version=importlib.metadata.version('numpy')\nexcept importlib.metadata.PackageNotFoundError:numpy_version=None\nobj={'status':'preflight_no_model','source_sha256':hashlib.sha256(b).hexdigest(),'output_presence':presence,'python':sys.version,'executable':sys.executable,'numpy_distribution_version':numpy_version,'numpy_imported':False,'cpu_count':os.cpu_count(),'load_average':os.getloadavg(),'disk_free_bytes':shutil.disk_usage(d).free,'memory_available_kB':next(line.split(':')[1].strip() for line in pathlib.Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemAvailable:')),'process_self_cpu_seconds':time.process_time()-c,'wall_seconds':time.monotonic()-t,'model_calls':0}\nprint(json.dumps(obj),flush=True)\nraise SystemExit(0 if numpy_version else 3)\n"
+      ],
+      "cwd": "/home/qian-qi/work/hepta-history-readout-ef27-20261209-v1",
+      "idempotency_key": "hepta-history-readout-ef27-20261209-rog-preflight-v1",
+      "timeout_seconds": 60,
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 1073741824,
+      "nice": 5
+    },
+    "capacity_rog_preflight_start": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import sys,json,pathlib,hashlib,importlib.metadata,os,shutil,time,resource\\nt=time.monotonic();c=time.process_time()\\nd=pathlib.Path('/home/qian-qi/work/hepta-history-readout-ef27-20261209-v1')\\np=d/'source.py';b=p.read_bytes()\\nassert len(b)==155658\\nassert hashlib.sha256(b).hexdigest()=='1b56d787311695ae3493937dc6709b9845932f6da025247ea54ac2b879cc9dd0'\\nnames=['recurrent-history-readout-attempt','recurrent-history-readout-results.tar.gz']\\npresence={n:(d/n).exists() or (d/n).is_symlink() for n in names}\\nassert not any(presence.values()),presence\\ntry:numpy_version=importlib.metadata.version('numpy')\\nexcept importlib.metadata.PackageNotFoundError:numpy_version=None\\nobj={'status':'preflight_no_model','source_sha256':hashlib.sha256(b).hexdigest(),'output_presence':presence,'python':sys.version,'executable':sys.executable,'numpy_distribution_version':numpy_version,'numpy_imported':False,'cpu_count':os.cpu_count(),'load_average':os.getloadavg(),'disk_free_bytes':shutil.disk_usage(d).free,'memory_available_kB':next(line.split(':')[1].strip() for line in pathlib.Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemAvailable:')),'process_self_cpu_seconds':time.process_time()-c,'wall_seconds':time.monotonic()-t,'model_calls':0}\\nprint(json.dumps(obj),flush=True)\\nraise SystemExit(0 if numpy_version else 3)\\n\"\n    ],\n    \"created_unix_ms\": 1796833928799,\n    \"cwd\": \"/home/qian-qi/work/hepta-history-readout-ef27-20261209-v1\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a25ba5e65f-e37d-23ca4\",\n    \"idempotency_key\": \"hepta-history-readout-ef27-20261209-rog-preflight-v1\",\n    \"launch_error\": \"Remote launch outcome unavailable\",\n    \"launch_state\": \"launch_unknown\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25ba5e65f-e37d-23ca4\",\n    \"request_digest\": \"02c03dac47e52c05b321c7f7e7197211b348b05aca6d14810510826a4cca83e2\",\n    \"request_fingerprint\": 198226193754172421,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a25ba5e65f-e37d-23ca4\"\n  },\n  \"launch\": {\n    \"automatic_retry\": false,\n    \"job_id\": \"1a25ba5e65f-e37d-23ca4\",\n    \"outcome\": \"unknown\",\n    \"reconcile_via\": \"process_status\",\n    \"state\": \"launch_unknown\",\n    \"status_authoritative\": false\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "capacity_rog_preflight_status1": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on rog-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n    _bound_job = private_job_directory(_original_query[\"job_dir\"])\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a25ba5e65f-e37d-23ca4'"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    "capacity_rog_preflight_read1": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on rog-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n    _bound_job = private_job_directory(_original_query[\"job_dir\"])\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a25ba5e65f-e37d-23ca4'"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  }
+}

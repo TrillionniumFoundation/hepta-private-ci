@@ -1,0 +1,17 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-c",
+    "import sys,json,hashlib,pathlib,subprocess,time,resource\nwall0=time.monotonic();cpu0=time.process_time();child0=resource.getrusage(resource.RUSAGE_CHILDREN)\nx=json.load(sys.stdin);b=x['source'].encode('utf-8')\nassert len(b)==155658\nassert hashlib.sha256(b).hexdigest()=='1b56d787311695ae3493937dc6709b9845932f6da025247ea54ac2b879cc9dd0'\nd=pathlib.Path('/home/qian-qi/work/hepta-history-readout-ef27-20261209-v1')\nd.mkdir(mode=0o700,exist_ok=False);p=d/'source.py';p.write_bytes(b)\ncmd=['/home/qian-qi/.local/bin/hepta-compute','plan','--request-id','hepta-history-readout-ef27-20261209-colab-v1','--source',str(p),'--provider','colab','--accelerator','cpu','--timeout','120','--artifact','recurrent-history-readout-results.tar.gz','--json']\n(d/'colab-plan.intent.json').write_text(json.dumps({'command':cmd,'source_sha256':x['sha256'],'source_bytes':len(b),'model_execution_requested':False,'automatic_retries':0},indent=2)+'\\n')\ntry:\n r=subprocess.run(cmd,capture_output=True,text=True,timeout=190)\n (d/'colab-plan.stdout.json').write_text(r.stdout);(d/'colab-plan.stderr').write_text(r.stderr)\n print(r.stdout,flush=True);print(r.stderr,file=sys.stderr,flush=True)\n code=r.returncode\nexcept BaseException as e:\n (d/'colab-plan.error.json').write_text(json.dumps({'type':type(e).__name__,'message':str(e),'state':'unknown_pending_reconciliation','automatic_retries':0})+'\\n')\n raise\nfinally:\n c=resource.getrusage(resource.RUSAGE_CHILDREN)\n (d/'colab-plan.controller-cost.json').write_text(json.dumps({'scope':'Rog controller staging and official plan only; zero model execution','wall_seconds':time.monotonic()-wall0,'self_cpu_seconds':time.process_time()-cpu0,'reaped_children_cpu_seconds':c.ru_utime+c.ru_stime-child0.ru_utime-child0.ru_stime,'automatic_retries':0},indent=2)+'\\n')\nraise SystemExit(code)\n"
+  ],
+  "idempotency_key": "hepta-history-readout-ef27-20261209-plan-v1",
+  "stdin": {
+    "source_bytes": 155658,
+    "source_sha256": "1b56d787311695ae3493937dc6709b9845932f6da025247ea54ac2b879cc9dd0"
+  },
+  "timeout_seconds": 240,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 536870912,
+  "nice": 5
+}

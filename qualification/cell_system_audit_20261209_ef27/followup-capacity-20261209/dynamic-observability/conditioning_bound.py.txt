@@ -1,0 +1,85 @@
+"""Conservative exact rational lower bound; no exp, NumPy, model, or sampling."""
+
+from fractions import Fraction
+from pathlib import Path
+import hashlib
+import json
+import math
+import time
+
+root = Path(__file__).resolve().parent
+started = time.process_time()
+source = root / 'ARCHIVED_ALGEBRA.json'
+saved = json.loads(source.read_text())
+arm = next(x for x in saved['arms'] if x['arm'] == 'active')
+
+
+def fraction(value):
+    return Fraction(int(value['numerator']), int(value['denominator']))
+
+
+def encoded(value):
+    return {'numerator': str(value.numerator), 'denominator': str(value.denominator),
+            'approximation': float(value)}
+
+
+def sqrt_upper(value):
+    scale = 1 << 128
+    scaled_floor = value.numerator * scale * scale // value.denominator
+    lo = math.isqrt(scaled_floor)
+    if lo * lo * value.denominator < value.numerator * scale * scale:
+        lo += 1
+    bound = Fraction(lo, scale)
+    assert bound * bound >= value
+    return bound
+
+
+decay = [fraction(x) for x in arm['decay_values_first_four']]
+assert all(0 <= x <= 4 for x in decay)
+assert len(set(decay)) == 4
+minimum_decay_gap = min(abs(a-b) for i,a in enumerate(decay) for b in decay[i+1:])
+# e < 11/4: sum n=0..4 is 65/24 and the remaining tail is < 1/100.
+assert Fraction(65,24) + Fraction(1,100) < Fraction(11,4)
+# On [0,4], sigmoid'(z)=1/(exp(z)+2+exp(-z)) > 1/((11/4)^4+3).
+derivative_lower = 1 / (Fraction(11,4)**4 + 3)
+alpha_separation_lower = minimum_decay_gap * derivative_lower
+B = [[fraction(x) for x in row] for row in arm['B_exact_dyadic_rows']]
+pair_bounds = []
+for item in arm['eigenspace_pair_checks']:
+    i,k = item['rows_zero_based']
+    columns = item['first_nonzero_minor']['columns_zero_based']
+    j,l = columns
+    determinant = B[i][j]*B[k][l] - B[i][l]*B[k][j]
+    assert determinant == fraction(item['first_nonzero_minor']['determinant']) != 0
+    norm_squared = sum(B[row][col]**2 for row in (i,k) for col in columns)
+    norm_upper = sqrt_upper(norm_squared)
+    lower = abs(determinant)/norm_upper
+    pair_bounds.append({'rows': [i,k], 'columns': columns,
+                        'minor_frobenius_upper': encoded(norm_upper),
+                        'pair_minimum_singular_lower': encoded(lower)})
+minimum_pair = min(fraction(x['pair_minimum_singular_lower']) for x in pair_bounds)
+# Four Lagrange polynomials: coefficient norms <= sqrt(20)/delta^3 each.
+# Thus ||V^-1||F <= sqrt(80)/delta^3 < 9/delta^3.
+inverse_vandermonde_frobenius_upper = 9 / alpha_separation_lower**3
+observability_lower = minimum_pair / inverse_vandermonde_frobenius_upper
+record = {
+    'schema': 'hepta.dynamic-observability-conservative-condition.v1',
+    'source_algebra_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
+    'script_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+    'minimum_decay_gap': encoded(minimum_decay_gap),
+    'sigmoid_derivative_lower_on_zero_to_four': encoded(derivative_lower),
+    'alpha_separation_lower': encoded(alpha_separation_lower),
+    'pair_bounds': pair_bounds,
+    'inverse_vandermonde_frobenius_upper': encoded(inverse_vandermonde_frobenius_upper),
+    'four_time_internal_observability_minimum_singular_lower': encoded(observability_lower),
+    'square_root_upper_grid_bits': 128,
+    'scope': 'Conservative exact bound for real affine state differences and internal preactivation observations on archived dyadic coefficients; not a floating-source error bound or final logit inversion.',
+    'new_model_calls': 0, 'new_optimizer_steps': 0,
+    'independent_scientific_confirmation_samples': 0,
+    'CPU_seconds': time.process_time() - started,
+}
+with (root / 'CONSERVATIVE_CONDITION.json').open('x') as handle:
+    json.dump(record, handle, indent=2)
+    handle.write('\n')
+print(json.dumps({'internal_four_time_sigma_lower': float(observability_lower),
+                  'alpha_gap_lower': float(alpha_separation_lower), 'model_calls': 0}))

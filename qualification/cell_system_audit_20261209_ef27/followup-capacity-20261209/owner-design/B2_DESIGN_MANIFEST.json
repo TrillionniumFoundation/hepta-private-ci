@@ -1,0 +1,44 @@
+{
+  "base_commit": "ec8844c4a4e7ad89dd8b26ecf22407c174db07db",
+  "status": "design v1 frozen for review; no product changes or native behavior execution",
+  "behavior_executions": 0,
+  "source_anchors_verified": 28,
+  "additional_original_files": 8,
+  "original_B_report_sha256": "f9c6c7db83c641554af598fb64ff4e65ea51922cab23a6eadf659f7efc06801a",
+  "original_34_source_manifest_sha256": "1b7cba38c2152d3873ba0799499d1dbc4619dcf5852acd05a5d0ab6f0bda685a",
+  "files": {
+    "B2_POST_NEURAL_PRODUCER_DESIGN.zh-CN.md": {
+      "bytes": 22405,
+      "sha256": "e4fd98be00e0d30c9ab1a410577da6dc26b74f2b0b74b432d733ffbd7addb36d"
+    },
+    "B2_INTERFACE_SOURCE_MAP.json": {
+      "bytes": 10418,
+      "sha256": "a81e26132b983f76669ba46df592e8d73525a2ceb4d7450d95a16ec4d29ab072"
+    },
+    "B2_INTERFACE_ORIGINALS/MANIFEST.json": {
+      "bytes": 2347,
+      "sha256": "f59d709ba2b640a6417e1c969481ac0f4ef8050099ee8532d7501aed499cbf33"
+    },
+    "B2_INTERFACE_ORIGINALS/RNG_PRODUCTION_CALL_SEARCH.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "material_findings": [
+    "three candidate digests have different scopes; fixed identities and changing full projection must not be interchanged",
+    "CounterBased action needs actual probability change; scorer utility change alone is insufficient",
+    "scorer/assignment production must precede actual draw; draw-dependent distribution can create false propensities",
+    "minimal existing software PRED path can retain original two-candidate support/confidence and change utility/assignment; bind_source must recompute raw_pred_utilities against actual Q",
+    "bounded Eval requires new full-Q evidence, independent of whether raw PRED remains valid",
+    "derived pre-Intuition capture requires explicit profile semantics; existing reservation V1 hard-pins old input profile",
+    "same permit and original budget across one-use prefix/resume; no resampling after unknown draw"
+  ],
+  "not_claimed": [
+    "implemented interface",
+    "production RNG sampling traced",
+    "new model qualification",
+    "causal Decision/Outcome association",
+    "learning efficacy",
+    "RSI"
+  ]
+}

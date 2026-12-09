@@ -1,6 +1,6 @@
 # 七类细胞的下一步研究与实现
 
-最新优先级与新增实测见 [持续审计更新第七节](followup-20261209/RESULT.zh-CN.md)。循环状态分化已经有原核实测，完整新容量和任务收益尚未证明；ec884 已有 owner prepare/commit 能力，历史 trace、因果关联和 live learning owner 仍需继续接通。
+最新实测与接线分期见 [局部容量、动态观测与真实学习数据流](followup-capacity-20261209/RESULT.zh-CN.md)。固定四臂中的 D+E 已通过局部八维历史与复合读出判据；任务收益仍待确认。ec884 已有 owner prepare/commit 能力，历史 trace、因果关联和 live learning owner 继续按独立切片接通。上一次七职责优先级保留在 [持续审计更新第七节](followup-20261209/RESULT.zh-CN.md)。
 
 本文件是基于本轮实际审计结果的开发设计。已经完成的事实以 [主报告](REPORT.zh-CN.md)、[七类源码审计](seven_cells_audit_ef27.md) 和各原始结果为准；这里提出的实验没有因为写入计划而成为通过结果。
 

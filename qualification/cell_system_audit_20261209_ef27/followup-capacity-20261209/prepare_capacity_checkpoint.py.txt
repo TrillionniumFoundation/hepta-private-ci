@@ -1,0 +1,56 @@
+from pathlib import Path
+import gzip
+import hashlib
+import json
+
+ROOT = Path('/workspace/scratch/ef27b88c9cac')
+Q = ROOT / 'hepta-cell-audit-report/qualification/cell_system_audit_20261209_ef27'
+TARGET = Q / 'followup-capacity-20261209'
+TARGET.mkdir(parents=True, exist_ok=True)
+rows = []
+
+
+def retain(source, destination):
+    source = ROOT / source
+    destination = TARGET / destination
+    assert source.is_file() and not source.is_symlink()
+    original = source.read_bytes()
+    if destination.suffix in {'.rs', '.toml', '.py'} or destination.name in {'AGENTS.md', 'Cargo.lock'}:
+        destination = destination.with_name(destination.name + '.txt')
+    if destination.name == 'BUILD.bazel':
+        destination = destination.with_name('ORIGINAL_BUILD_bazel.txt')
+    compressed = len(original) > 512000
+    stored = gzip.compress(original, compresslevel=9, mtime=0) if compressed else original
+    if compressed:
+        destination = destination.with_name(destination.name + '.gz')
+    assert len(stored) <= 512000, (source, len(stored))
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    if destination.exists():
+        assert destination.read_bytes() == stored, destination
+    else:
+        destination.write_bytes(stored)
+    rows.append({'source': str(source.relative_to(ROOT)), 'destination': str(destination.relative_to(TARGET)), 'original_bytes': len(original), 'original_sha256': hashlib.sha256(original).hexdigest(), 'stored_bytes': len(stored), 'stored_sha256': hashlib.sha256(stored).hexdigest(), 'encoding': 'gzip' if compressed else 'original'})
+
+
+def tree(source, destination):
+    for file in sorted((ROOT / source).rglob('*')):
+        if file.is_file() and '__pycache__' not in file.parts:
+            retain(file.relative_to(ROOT), Path(destination) / file.relative_to(ROOT / source))
+
+
+capacity = 'recurrent_information_capacity_research_20261209'
+for directory in ['experiment_v1', 'results_v1', 'freeze_review']:
+    tree(f'{capacity}/{directory}', f'd4/{directory}')
+for name in ['root_result_integrity_review.py', 'ROOT_RESULT_INTEGRITY_REVIEW.json']:
+    retain(f'{capacity}/{name}', f'd4/{name}')
+tree('recurrent_dynamic_observability_research_20261209', 'dynamic-observability')
+outcome = ROOT / 'outcome_bridge_research_20261209'
+for file in sorted(outcome.iterdir()):
+    if file.is_file() and (file.name.startswith('B2_') or file.name == 'B3_LIVE_LEDGER_WITNESS_ADDENDUM.zh-CN.md'):
+        retain(file.relative_to(ROOT), f'owner-design/{file.name}')
+tree('outcome_bridge_research_20261209/B2_INTERFACE_ORIGINALS', 'owner-design/B2_INTERFACE_ORIGINALS')
+retain('audit_followup_publication_v1/GITHUB_CI_FOLLOWUP.json', 'prior-publication/GITHUB_CI_FOLLOWUP.json')
+record = {'schema': 'hepta.capacity-checkpoint.curation.v1', 'base_commit': '6ab753747d7cfb40774a46b2a8428b3e33e67466', 'new_model_calls_in_curation': 0, 'new_native_executions_in_curation': 0, 'files': rows, 'notes': ['Frozen and collected originals remain byte-identical or losslessly compressed. Historical executable/source filenames receive a neutral text suffix; reconstruct original source paths from this manifest for independent reproduction.', 'Original preexecution status fields stay frozen. Later execution and independent checks have separate result identities.', 'D4 source execution is a numerical mechanism experiment; conditional reference rank and finite-stencil resolution do not establish task utility or RSI.', 'The native owner bridge designs in this checkpoint are not native behavior pass results.']}
+(TARGET / 'CURATION.json').write_text(json.dumps(record, ensure_ascii=False, indent=2) + '\n')
+(TARGET / 'prepare_capacity_checkpoint.py.txt').write_bytes(Path(__file__).read_bytes())
+print(json.dumps({'files': len(rows), 'stored_bytes': sum(row['stored_bytes'] for row in rows), 'maximum_bytes': max(row['stored_bytes'] for row in rows), 'compressed_files': [row['destination'] for row in rows if row['encoding'] == 'gzip']}))

@@ -1,0 +1,35 @@
+--- verify_d52.py
++++ verify_36041.py
+@@ -414,6 +414,7 @@
+             "history_sigma_upper": fraction_json(history_upper),
+             "history_condition_upper": None if history_lower <= 0 else fraction_json(history_upper / history_lower),
+             "history_control_tail_sigma_upper": fraction_json(tail_upper),
++            "history_control_source_FD_tail_sigma_upper": fraction_json(tail_upper + state_fd_error),
+             "readout_sigma_lower": fraction_json(readout_lower), "readout_inverse_bound": inverse_details,
+             "readout_sigma_upper": fraction_json(readout_upper),
+             "readout_condition_upper": None if readout_lower <= 0 else fraction_json(readout_upper / readout_lower),
+@@ -427,16 +428,22 @@
+             "saved_contrast_endpoint_error_upper": fraction_json(source_output_end_error),
+             "REAL_REFERENCE_HISTORY_RANK_8": history_lower > 0,
+             "REAL_REFERENCE_READOUT_RANK_8": readout_lower > 0,
+-            "SOURCE_RESOLVES_COMPOSITE_8": joint_lower > 4 * composite_fd_error,
++            "composite_sigma_lower": fraction_json(joint_lower),
++            "composite_source_resolution_without_control_gate": joint_lower > 4 * composite_fd_error,
+             "history_source_resolution_without_control_gate": history_lower > 4 * state_fd_error,
+             "readout_interval_matrix": [[value.to_json() for value in row] for row in R],
+             "history_interval_matrix": [[value.to_json() for value in row] for row in J],
+         })
+-    control_upper = max(Fraction(row["history_control_tail_sigma_upper"]["fraction"]) for row in decisions if row["arm"] != "D_plus_E")
++    control_upper = max(Fraction(row["history_control_source_FD_tail_sigma_upper"]["fraction"]) for row in decisions if row["arm"] != "D_plus_E")
++    # All three negative reference composite maps have rank <=4, so Weyl
++    # bounds their saved source-FD singular tail by the full FD error norm.
++    composite_control_upper = max(Fraction(row["composite_source_FD_error_upper"]["fraction"]) for row in decisions if row["arm"] != "D_plus_E")
+     for row in decisions:
+         lower = Fraction(row["history_sigma_lower"]["fraction"])
+         row["largest_negative_control_tail_bound"] = fraction_json(control_upper)
+         row["SOURCE_RESOLVES_HISTORY_8"] = row["history_source_resolution_without_control_gate"] and lower > 4 * control_upper
++        row["largest_negative_composite_source_tail_bound"] = fraction_json(composite_control_upper)
++        row["SOURCE_RESOLVES_COMPOSITE_8"] = row["composite_source_resolution_without_control_gate"] and Fraction(row["composite_sigma_lower"]["fraction"]) > 4 * composite_control_upper
+         readout_lower = Fraction(row["readout_sigma_lower"]["fraction"])
+         readout_upper = Fraction(row["readout_sigma_upper"]["fraction"])
+         row["state_noise_linear_inverse_bounds"] = [

@@ -1,0 +1,245 @@
+"""DRAFT: outward fixed-grid rational intervals; no model imports or execution.
+
+Every endpoint is an integer times 2**-BITS. Each rational operation rounds
+outward immediately, so chained multiplication never grows denominators.
+The implementation is prepared for independent review, not yet qualified.
+"""
+
+from dataclasses import dataclass
+from fractions import Fraction
+from math import isqrt
+import time
+
+BITS = 256
+SCALE = 1 << BITS
+MAX_OPERATIONS = 2_000_000
+MAX_CPU_SECONDS = 120
+MAX_ENDPOINT_BITS = 4096
+MAX_ELIMINATION_BITS = 32768
+_operations = 0
+_started = None
+
+
+class IntervalBudgetExceeded(ArithmeticError):
+    pass
+
+
+def reset_budget():
+    global _operations, _started
+    _operations = 0
+    _started = time.process_time()
+
+
+def cost():
+    return {"interval_operations": _operations,
+            "interval_cpu_seconds": None if _started is None else time.process_time() - _started}
+
+
+def tick(*values):
+    global _operations
+    _operations += 1
+    if _operations > MAX_OPERATIONS:
+        raise IntervalBudgetExceeded("fixed operation budget exceeded")
+    if any(abs(value).bit_length() > MAX_ENDPOINT_BITS for value in values):
+        raise IntervalBudgetExceeded("fixed endpoint bit budget exceeded")
+    if _started is not None and _operations % 128 == 0:
+        if time.process_time() - _started > MAX_CPU_SECONDS:
+            raise IntervalBudgetExceeded("fixed mathematical-review CPU budget exceeded")
+
+
+def floor_fraction(value):
+    return value.numerator // value.denominator
+
+
+def ceil_fraction(value):
+    return -((-value.numerator) // value.denominator)
+
+
+@dataclass(frozen=True)
+class Interval:
+    lo: int
+    hi: int
+
+    def __post_init__(self):
+        if self.lo > self.hi:
+            raise ValueError("reversed interval")
+        tick(self.lo, self.hi)
+
+    @classmethod
+    def point(cls, value):
+        value = Fraction(value) * SCALE
+        return cls(floor_fraction(value), ceil_fraction(value))
+
+    @property
+    def lower(self):
+        return Fraction(self.lo, SCALE)
+
+    @property
+    def upper(self):
+        return Fraction(self.hi, SCALE)
+
+    @property
+    def midpoint(self):
+        return Fraction(self.lo + self.hi, 2 * SCALE)
+
+    @property
+    def radius(self):
+        return Fraction(self.hi - self.lo, 2 * SCALE)
+
+    def __add__(self, other):
+        other = as_interval(other)
+        return Interval(self.lo + other.lo, self.hi + other.hi)
+
+    __radd__ = __add__
+
+    def __neg__(self):
+        return Interval(-self.hi, -self.lo)
+
+    def __sub__(self, other):
+        return self + (-as_interval(other))
+
+    def __rsub__(self, other):
+        return as_interval(other) - self
+
+    def __mul__(self, other):
+        other = as_interval(other)
+        products = (self.lo * other.lo, self.lo * other.hi,
+                    self.hi * other.lo, self.hi * other.hi)
+        return Interval(min(products) // SCALE, -((-max(products)) // SCALE))
+
+    __rmul__ = __mul__
+
+    def __truediv__(self, other):
+        other = as_interval(other)
+        if other.lo <= 0 <= other.hi:
+            raise ZeroDivisionError("interval denominator includes zero")
+        quotients = [Fraction(a * SCALE, b) for a in (self.lo, self.hi)
+                     for b in (other.lo, other.hi)]
+        return Interval(floor_fraction(min(quotients)), ceil_fraction(max(quotients)))
+
+    def __rtruediv__(self, other):
+        return as_interval(other) / self
+
+    def square(self):
+        maximum = max(self.lo * self.lo, self.hi * self.hi)
+        minimum = 0 if self.lo <= 0 <= self.hi else min(self.lo * self.lo, self.hi * self.hi)
+        return Interval(minimum // SCALE, -((-maximum) // SCALE))
+
+    def sqrt(self):
+        if self.lo < 0:
+            raise ValueError("negative square-root interval")
+        lower = isqrt(self.lo * SCALE)
+        upper = isqrt(self.hi * SCALE)
+        if upper * upper < self.hi * SCALE:
+            upper += 1
+        return Interval(lower, upper)
+
+    def intersect(self, lower, upper):
+        lower, upper = as_interval(lower), as_interval(upper)
+        return Interval(max(self.lo, lower.lo), min(self.hi, upper.hi))
+
+    def abs_lower(self):
+        if self.lo <= 0 <= self.hi:
+            return Fraction(0)
+        return min(abs(self.lower), abs(self.upper))
+
+    def abs_upper(self):
+        return max(abs(self.lower), abs(self.upper))
+
+    def exp(self):
+        # Range reduction and a uniform 48th-order Taylor remainder. For
+        # |y|<=1/8, exp(|y|)<=1/(1-|y|)<=8/7.
+        if self.abs_upper() > 64:
+            raise IntervalBudgetExceeded("exp argument exceeds registered range")
+        reduced = self
+        reductions = 0
+        while reduced.abs_upper() > Fraction(1, 8):
+            reduced = reduced / 2
+            reductions += 1
+            if reductions > 10:
+                raise IntervalBudgetExceeded("exp range-reduction budget exceeded")
+        term, total = Interval.point(1), Interval.point(1)
+        factorial = 1
+        for n in range(1, 49):
+            factorial *= n
+            term = term * reduced / n
+            total = total + term
+        remainder = Fraction(8, 7) * Fraction(1, 8) ** 49 / (factorial * 49)
+        rounding = ceil_fraction(remainder * SCALE)
+        total = Interval(total.lo - rounding, total.hi + rounding)
+        for _ in range(reductions):
+            total = total.square()
+        return total
+
+    def tanh(self):
+        result = (2 * self).exp()
+        return ((result - 1) / (result + 1)).intersect(-1, 1)
+
+    def sigmoid(self):
+        return (1 / (1 + (-self).exp())).intersect(0, 1)
+
+    def sech_squared(self):
+        return (1 - self.tanh().square()).intersect(0, 1)
+
+    def to_json(self):
+        return {"lower_grid_integer": str(self.lo), "upper_grid_integer": str(self.hi),
+                "grid_bits": BITS, "lower_approx": float(self.lower),
+                "upper_approx": float(self.upper)}
+
+
+def as_interval(value):
+    return value if isinstance(value, Interval) else Interval.point(value)
+
+
+def dot(left, right):
+    if len(left) != len(right):
+        raise ValueError("dot shape mismatch")
+    return sum((as_interval(a) * as_interval(b) for a, b in zip(left, right)), Interval.point(0))
+
+
+def frobenius(matrix):
+    return sum((as_interval(value).square() for row in matrix for value in row), Interval.point(0)).sqrt()
+
+
+def fraction_inverse(matrix):
+    """Exact inverse with explicit bit budget; a singular matrix is not repaired."""
+    n = len(matrix)
+    if not n or any(len(row) != n for row in matrix):
+        raise ValueError("inverse needs a square matrix")
+    work = [[Fraction(value) for value in row] + [Fraction(i == j) for j in range(n)]
+            for i, row in enumerate(matrix)]
+    determinant = Fraction(1)
+    for col in range(n):
+        pivot = next((row for row in range(col, n) if work[row][col]), None)
+        if pivot is None:
+            return None, Fraction(0)
+        if pivot != col:
+            work[col], work[pivot] = work[pivot], work[col]
+            determinant = -determinant
+        diagonal = work[col][col]
+        determinant *= diagonal
+        work[col] = [value / diagonal for value in work[col]]
+        for row in range(n):
+            if row != col:
+                multiplier = work[row][col]
+                work[row] = [a - multiplier * b for a, b in zip(work[row], work[col])]
+        for row in work:
+            for value in row:
+                if max(value.numerator.bit_length(), value.denominator.bit_length()) > MAX_ELIMINATION_BITS:
+                    raise IntervalBudgetExceeded("exact elimination bit budget exceeded")
+        tick()
+    return [row[n:] for row in work], determinant
+
+
+def matrix_min_singular_lower(matrix):
+    """1/||midpoint^-1||F - ||radius||F; nonpositive means unproved."""
+    midpoint = [[as_interval(value).midpoint for value in row] for row in matrix]
+    inverse, determinant = fraction_inverse(midpoint)
+    if inverse is None:
+        return Fraction(0), {"midpoint_singular": True, "determinant": "0"}
+    inverse_norm = frobenius(inverse)
+    radius_norm = frobenius([[as_interval(value).radius for value in row] for row in matrix])
+    lower = Fraction(1) / inverse_norm.upper - radius_norm.upper
+    return lower, {"midpoint_singular": False, "midpoint_determinant": str(determinant),
+                   "inverse_frobenius": inverse_norm.to_json(), "radius_frobenius": radius_norm.to_json(),
+                   "lower_fraction": str(lower)}

@@ -1,0 +1,66 @@
+--- draft/worker.draft.py
++++ experiment_v1/worker.draft.py
+@@ -1,7 +1,7 @@
+-"""DRAFT worker. Current protocol refuses execution before NumPy/source import.
++"""Frozen candidate worker; registration pin required before NumPy/source import.
+ 
+ Prepared source calls are original Model code objects; mathematical probes and
+-parameter mappings are harness operations. This file has not been executed.
++parameter mappings are harness operations. This frozen candidate has not been executed.
+ """
+ 
+ import argparse
+@@ -35,20 +35,25 @@
+ 
+ def main():
+     parser = argparse.ArgumentParser()
+-    parser.add_argument("--protocol", default="protocol.draft.json")
++    parser.add_argument("--protocol", default="protocol.json")
+     parser.add_argument("--registration")
++    parser.add_argument("--registration-sha256")
+     parser.add_argument("--output", default="output")
+     arguments = parser.parse_args()
+     root = Path(__file__).resolve().parent
+     protocol_path = root / arguments.protocol
+     protocol = json.loads(protocol_path.read_text())
+-    if protocol["execution_status"] != "FROZEN_AFTER_INDEPENDENT_REVIEW":
+-        raise SystemExit("DRAFT_NOT_AUTHORIZED: no NumPy/source import, model construction or experiment occurred")
+-    if not arguments.registration:
+-        raise SystemExit("External preexecution registration is required")
++    if protocol["execution_status"] != "FROZEN_UNEXECUTED_CANDIDATE":
++        raise SystemExit("Protocol is not the frozen candidate; no NumPy/source import or model construction occurred")
++    if not arguments.registration or not arguments.registration_sha256:
++        raise SystemExit("Root-pinned WORKER_REGISTRATION and its expected SHA are required")
+     registration_path = Path(arguments.registration).resolve()
++    if sha(registration_path) != arguments.registration_sha256:
++        raise SystemExit("WORKER_REGISTRATION differs from the root-pinned launcher constant")
+     registration = json.loads(registration_path.read_text())
+-    for required in (Path(__file__).name, arguments.protocol, "intervals_draft.py", "verify_draft.py", "source_manifest.draft.json"):
++    if registration.get("schema") != "hepta.diagonal-history-readout-worker-registration.v1":
++        raise SystemExit("Unexpected WORKER_REGISTRATION schema")
++    for required in (Path(__file__).name, arguments.protocol, "intervals_draft.py", "verify_draft.py", "source_manifest.json"):
+         if required not in registration["files"]:
+             raise SystemExit("External registration omitted a required file: " + required)
+     for relative, item in registration["files"].items():
+@@ -59,9 +64,10 @@
+     output.mkdir(exist_ok=False)
+     start_wall, start_cpu = time.perf_counter(), time.process_time()
+     result = {
+-        "schema": "hepta.diagonal-history-readout-result.v0",
++        "schema": "hepta.diagonal-history-readout-result.v1",
+         "status": "running", "started_at": datetime.now(timezone.utc).isoformat(),
+-        "protocol_sha256": sha(protocol_path), "external_registration_sha256": sha(registration_path),
++        "protocol_sha256": sha(protocol_path), "worker_registration_sha256": sha(registration_path),
++        "expected_worker_registration_sha256": arguments.registration_sha256,
+         "source_ref": protocol["source_ref"], "independent_scientific_confirmation_samples": 0,
+         "product_source_changes": 0, "owner_adoptions": 0, "wrapper_state_rebindings": 0,
+         "ci_approval_authority": False, "adoption_authority": False,
+@@ -83,7 +89,7 @@
+     try:
+         if old_profile is not None:
+             raise ValueError("Refuse to replace a preexisting profiler")
+-        manifest = json.loads((root / "source_manifest.draft.json").read_text())
++        manifest = json.loads((root / "source_manifest.json").read_text())
+         for item in manifest["files"]:
+             path = root / "vendor" / item["path"]
+             data = path.read_bytes()
