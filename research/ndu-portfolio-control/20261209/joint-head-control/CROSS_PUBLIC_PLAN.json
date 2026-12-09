@@ -1,0 +1,11 @@
+{
+ "study":"hepta.all-560-public-conditions-trained-head-external-transfer.v1",
+ "fit_sha":"78b8b487b8e4ad44acb675d62777f8fa749311e43510517a653325264ef02e6a",
+ "head_sha":"aa5db1d0cd2c7ad86c7a47dbdad9623f208ad9af0f3a6d5bacc137d8bd13c6d7",
+ "posterior_sha":"c0694c7a2a2644408be884d76d64ee137238bf81291f3bf9264b4e309f381c23",
+ "seed_domain":"hepta-whole-560-condition-prospective-gain-transfer-456586-single-v1",
+ "reps":4,
+ "population":"All 560 unique public conditioning tensors across 15 input visibility masks / 960 projections, separately exclude the one group used to select gain 2. The ancestor's full pretraining exposure is not known. Use the original group probabilities with normalization after exclusion. Each group has four new independent environment seeds, paired across original-vs-trained, with one frozen history table rebound to that group's public digest. No adaptation, hyperparameter selection or early outcome-based stopping.",
+ "primary":"Prior-weighted within-group conditional squared MMD difference of actual trained minus original outputs, both U-statistic and analytic conditioning on all 63x17 categorical draws. The original conditional external law is used rather than scoring against an arbitrarily chosen single target. Report data for all groups and each of 15 masks. Report the probability mass overlap with the single calibration group and group-excluded estimand.",
+ "secondary":"Conditional negative text log probability of the true target text at stopped states. Aggregate empirical recursive NDU plug-in using the external conditional law in the terminal inverse payoff; only four seeds per group. Pair dependence allowed within seed. State/cost/physical pair invariance checked. Keep full original per-group archives and decoded evidence. Four-modal synthetic finite task."
+}
