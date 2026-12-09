@@ -1,0 +1,134 @@
+{
+  "FIT_blocks": 18,
+  "FIT_cases_per_endpoint": 30,
+  "all_endpoints": 9,
+  "all_jobs": 101,
+  "ancestor": "hepta-17-32",
+  "ancestor_file_sha256": "61e71dc1f4923a6a8941592a769b857bbd2396d607c19e2f006fe3af4ea4076c",
+  "ancestor_model_sha256": "7c740314e09f9e6a95115b0abff4eeb8330587e08a08afe3cae4f36d08e342a6",
+  "arms": [
+    "raw_ndu",
+    "cv_ndu",
+    "cv_fixed_risk",
+    "cv_dual_risk"
+  ],
+  "automatic_retry": false,
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 202612091899,
+  "bridge_qualification": {
+    "absolute_direct_text_tolerance": 1e-09,
+    "absolute_path_score_tolerance": 1e-10,
+    "autograd_calls": 15,
+    "candidate_roots": 12,
+    "cases": 3,
+    "core_transitions": 81,
+    "encoders": 15,
+    "optimizer_updates": 0,
+    "outputs": 27,
+    "reference_paths": 12,
+    "relative_scaled_derivative_tolerance": 1e-09
+  },
+  "cap_L": 4,
+  "complete_generator_parameter_blocks": 55,
+  "complete_generator_parameter_scalars": 589968,
+  "confirmation_blocks": 18,
+  "confirmation_cases_per_endpoint": 120,
+  "confirmation_inference": "All registered paired endpoint differences and ordinary nominal95% bootstrap intervals are descriptive, not familywise confirmation. Same known64-template/560-public finite data with new registered streams; no held-out latent class or natural generalization claim.",
+  "core_profile": "hepta.output-portfolio.sampled-interval-end-core.log-complement.v5",
+  "cv_source_manifest_sha256": "13b9de4dce9e297a264d1725526b26d3c7e8422f41949af061dc8c9fcb3705e3",
+  "data_result_sha256": "f2525114a7c3aba5db0641f71969b08569e915f79351b56d23799179cbe8c076",
+  "declared_metric_comparisons": 64,
+  "declared_model_comparisons": 16,
+  "dual_max": 10.0,
+  "dual_rate": 0.1,
+  "endpoint_freeze": "All eight complete full-model/Adam/dual endpoints plus original ancestor undergo actual restore and freeze before any FIT. All18 FIT blocks finish and selection is frozen before every confirmation block. Retain all9 endpoint confirmation populations.",
+  "failure_policy": "Any original path/gradient/Adam/dual/restore failure aborts its complete declared study prefix, preserves all original evidence, and prevents later phases; no seed replacement, arm drop, numerical failure substitution, implicit resume, or successful-subset certificate.",
+  "finite_target_and_gradient_scope": "Qualified gradients target finite capped-RR J_L under ideal regularity; no equality to population W gradient follows from 0<=W-J_L<=Bcap. Numerical derivative accuracy is not uniformly certified. Clipping and stochastic dual are proposal heuristics, not KKT/global-optimality/feasibility proofs.",
+  "future_acceptance_gate": "Chosen FIT proposer is not deployed/accepted. A separately registered fresh-OS candidate/incumbent joint NDU-and-risk gate is still required; no gate seeds or alpha are spent by this study.",
+  "generation_contract": "Exact qualified AI395 Python3.14.4/Torch2.13.0+rocm10.0.0/NumPy2.5.2/Pillow12.3.0, CPUfloat64 thread1; all phases keep torch grad enabled. Fixed3shared+STOP, positive income at3 fixed clocks; no dynamic actor or failure-absorbing law is silently substituted.",
+  "hyperparameter_provenance": "Low1e-4 learning rate was selected using earlier MMD training observations. Four arms, two new innovations,120 updates,rho.65,eta.1,lambda1 fixed before this study. No retroactive claim that these were selected without earlier research.",
+  "imported_model_sha256": "c6bdc0649541a2062f41470b7dc2501015db09d9390ebd3faf223fd96fd88966",
+  "information_boundary": "All candidate RR leaves and any preflight references complete before full-Q read. Generator sees only seven original public fields. Proper-risk uses fixed000 from each of4 independent roots; no auxiliary branch or target enters its generation law.",
+  "initial_dual": 1.0,
+  "initial_service_credits": 190,
+  "kernel_profile": "hepta.sampled-interval-end-reset.implicit-gradient.log-complement.research.v5",
+  "learning_rates": [
+    0.0001
+  ],
+  "no_NN_execution_before_seal": true,
+  "objective": "J_L(theta)+lambda*(R_joint(theta)-rho), L=4; actual nonlinear RR NDU retains sampled categorical text. Proper-risk uses original target_text_RB and original Gaussian CV; this linear risk expectation permits its own RB.",
+  "optimizer": {
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "gradient_clip_norm": 5.0,
+    "gradient_clipping_is_biased": true,
+    "type": "Adam",
+    "weight_decay": 0.0
+  },
+  "optimizer_updates_before_seal": 0,
+  "ordinary_case_counts": {
+    "CONFIRMATION": 1080,
+    "FIT": 270,
+    "TRAIN": 960
+  },
+  "original_training_manifest_sha256": "cb5cefaf269814ce595b644c35b9da1a3272965960ed5bb040b2a013309f130d",
+  "parent_source_manifest_sha256": "a48728f2f56c1599d4b5f312a7cc62d1809a296a7d39e1fd96bd3bf50093799e",
+  "preference": {
+    "beta": [
+      "1",
+      "1",
+      "1"
+    ],
+    "income": [
+      "1/16",
+      "1/16",
+      "1/16"
+    ],
+    "information_timing": "Three actual shared-core revelations. Final core innovation and complete terminal emission form one final innovation bundle. Private target is integrated at terminal evaluation, never revealed to the generator.",
+    "positive_income_profile_is_an_explicit_qualification_choice_not_a_proved_compute_incentive": true,
+    "recursion": "W_d=f_d(E[W_(d+1)|full observed prefix]), f_d(z)=z/(income_d*z+beta_d)",
+    "terminal_inverse": "Exact full conditional Q integral of 1/G, with outward rational kernel enclosures",
+    "terminal_payoff": "G(Y,T)=1+k_native_joint(Y,T)"
+  },
+  "resource_policy": "Presample actual auxiliary shapes for each fixed job before any new model call; keep all real media, native packets, full55-block gradients and full Adam/dual checkpoints. At most15 updates or60 evaluation cases per job.",
+  "risk_cap": 0.65,
+  "rr_qualification_admission_sha256": "501bd972ac6c12f7cf55472e41941b0626b804e0542ecc75bd57680466517ba4",
+  "rr_qualification_result_sha256": "b49d079367c119799fbe999eb847370e4a1f7f65fcc22d98b38610bb235da820",
+  "rr_source_manifest_sha256": "d5b7d2eb2d4eedcc678141ec49f00f9813c30016da2bc62d198fe6f4df950536",
+  "schedule": [
+    "shared",
+    "shared",
+    "shared",
+    "stop"
+  ],
+  "schema": "hepta.actual_RR_NDU_proper_risk.generator_training.v1",
+  "selection_rule": "Among eight completed trained endpoints with FIT mean target_text_RB joint risk<=0.65 choose smallest FIT mean capped-RR J; break ties by FIT joint risk then registered run order. If none meets the empirical cap choose smallest FIT joint risk, then J, then run order. This proposes one model, never certifies feasibility or accepts it.",
+  "service_tariff": {
+    "delivery": 50,
+    "encode": 10,
+    "shared": 40,
+    "stop": 5
+  },
+  "status": "frozen_after_independent_bridge_and_full_phase_review_before_any_neural_execution",
+  "terminal_dyadic_bits": 64,
+  "total_autograd_calls": 975,
+  "total_candidate_roots": 9252,
+  "total_encoders": 2325,
+  "total_reference_paths": 12,
+  "train_epochs": 4,
+  "train_inputs_paired_across_all_runs": true,
+  "train_public_inputs": 30,
+  "training_blocks": 64,
+  "training_gradient_scope": "Deterministic cyclic order over30 fixed TRAIN public inputs. Each increment is conditional on its current input; it is not an IID global-input gradient or an admissible fresh acceptance-gate sample. Capped dual in[0,10] is a bounded proposal heuristic with no feasibility guarantee.",
+  "training_replicates": [
+    202612091801,
+    202612091802
+  ],
+  "training_runs": 8,
+  "training_updates": 960,
+  "updates_per_block": 15,
+  "updates_per_run": 120
+}
