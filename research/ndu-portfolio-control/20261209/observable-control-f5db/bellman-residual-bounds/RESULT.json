@@ -1,0 +1,447 @@
+{
+  "finite_posterior_bounds": {
+    "deployed_root_inverse": {
+      "decimal": 0.5718730681582291,
+      "denominator": 438377,
+      "numerator": 250696
+    },
+    "enumerated_deterministic_policies": 12,
+    "exact_integral_but_wrong_future_critic": {
+      "actual_inverse_loss_at_x": {
+        "decimal": 0.0078125,
+        "denominator": 128,
+        "numerator": 1
+      },
+      "all_one_step_integration_errors": {
+        "decimal": 0.0,
+        "denominator": 1,
+        "numerator": 0
+      },
+      "candidate_continue_value": {
+        "decimal": 0.5915492957746479,
+        "denominator": 71,
+        "numerator": 42
+      },
+      "candidate_critic_action": "stop",
+      "candidate_stop_value": {
+        "decimal": 0.5738502358490566,
+        "denominator": 6784,
+        "numerator": 3893
+      },
+      "terminal_critic_error": {
+        "decimal": 0.03125,
+        "denominator": 32,
+        "numerator": 1
+      },
+      "true_optimal_action": "go"
+    },
+    "one_step_checks": [
+      {
+        "L": {
+          "decimal": 0.0,
+          "denominator": 1,
+          "numerator": 0
+        },
+        "TV": {
+          "decimal": 0.0,
+          "denominator": 1,
+          "numerator": 0
+        },
+        "action": "stop",
+        "actual_one_step_error": {
+          "decimal": 0.001953125,
+          "denominator": 512,
+          "numerator": 1
+        },
+        "aggregator_bound": {
+          "decimal": 0.0,
+          "denominator": 1,
+          "numerator": 0
+        },
+        "one_step_bound": {
+          "decimal": 0.001953125,
+          "denominator": 512,
+          "numerator": 1
+        },
+        "state": "root"
+      },
+      {
+        "L": {
+          "decimal": 0.8858131487889274,
+          "denominator": 289,
+          "numerator": 256
+        },
+        "TV": {
+          "decimal": 0.08333333333333333,
+          "denominator": 12,
+          "numerator": 1
+        },
+        "action": "a",
+        "actual_one_step_error": {
+          "decimal": 0.001799464963738316,
+          "denominator": 18159693894408107,
+          "numerator": 32677732915200
+        },
+        "aggregator_bound": {
+          "decimal": 0.015873015873015872,
+          "denominator": 63,
+          "numerator": 1
+        },
+        "one_step_bound": {
+          "decimal": 0.05278189707255451,
+          "denominator": 18207,
+          "numerator": 961
+        },
+        "state": "root"
+      },
+      {
+        "L": {
+          "decimal": 1.3333333333333333,
+          "denominator": 3,
+          "numerator": 4
+        },
+        "TV": {
+          "decimal": 0.08333333333333333,
+          "denominator": 12,
+          "numerator": 1
+        },
+        "action": "b",
+        "actual_one_step_error": {
+          "decimal": 0.035067206841488244,
+          "denominator": 680102784,
+          "numerator": 23849305
+        },
+        "aggregator_bound": {
+          "decimal": 0.028368794326241134,
+          "denominator": 141,
+          "numerator": 4
+        },
+        "one_step_bound": {
+          "decimal": 0.08392434988179669,
+          "denominator": 846,
+          "numerator": 71
+        },
+        "state": "root"
+      },
+      {
+        "L": {
+          "decimal": 0.0,
+          "denominator": 1,
+          "numerator": 0
+        },
+        "TV": {
+          "decimal": 0.0,
+          "denominator": 1,
+          "numerator": 0
+        },
+        "action": "stop",
+        "actual_one_step_error": {
+          "decimal": 0.001953125,
+          "denominator": 512,
+          "numerator": 1
+        },
+        "aggregator_bound": {
+          "decimal": 0.0,
+          "denominator": 1,
+          "numerator": 0
+        },
+        "one_step_bound": {
+          "decimal": 0.001953125,
+          "denominator": 512,
+          "numerator": 1
+        },
+        "state": "x"
+      },
+      {
+        "L": {
+          "decimal": 0.8520710059171598,
+          "denominator": 169,
+          "numerator": 144
+        },
+        "TV": {
+          "decimal": 0.041666666666666664,
+          "denominator": 24,
+          "numerator": 1
+        },
+        "action": "go",
+        "actual_one_step_error": {
+          "decimal": 0.02553931182028882,
+          "denominator": 22436,
+          "numerator": 573
+        },
+        "aggregator_bound": {
+          "decimal": 0.01636904761904762,
+          "denominator": 672,
+          "numerator": 11
+        },
+        "one_step_bound": {
+          "decimal": 0.035229994364609746,
+          "denominator": 113568,
+          "numerator": 4001
+        },
+        "state": "x"
+      },
+      {
+        "L": {
+          "decimal": 0.0,
+          "denominator": 1,
+          "numerator": 0
+        },
+        "TV": {
+          "decimal": 0.0,
+          "denominator": 1,
+          "numerator": 0
+        },
+        "action": "stop",
+        "actual_one_step_error": {
+          "decimal": 0.001953125,
+          "denominator": 512,
+          "numerator": 1
+        },
+        "aggregator_bound": {
+          "decimal": 0.0,
+          "denominator": 1,
+          "numerator": 0
+        },
+        "one_step_bound": {
+          "decimal": 0.001953125,
+          "denominator": 512,
+          "numerator": 1
+        },
+        "state": "y"
+      },
+      {
+        "L": {
+          "decimal": 0.8,
+          "denominator": 5,
+          "numerator": 4
+        },
+        "TV": {
+          "decimal": 0.041666666666666664,
+          "denominator": 24,
+          "numerator": 1
+        },
+        "action": "go",
+        "actual_one_step_error": {
+          "decimal": 0.00770042194092827,
+          "denominator": 9480,
+          "numerator": 73
+        },
+        "aggregator_bound": {
+          "decimal": 0.010443037974683544,
+          "denominator": 3160,
+          "numerator": 33
+        },
+        "one_step_bound": {
+          "decimal": 0.028151371308016877,
+          "denominator": 15168,
+          "numerator": 427
+        },
+        "state": "y"
+      }
+    ],
+    "optimal_action_interval_checks": 7,
+    "optimal_policy": {
+      "root": "a",
+      "x": "go",
+      "y": "go"
+    },
+    "residual_checks": [
+      {
+        "E": {
+          "decimal": 0.06185721329952099,
+          "denominator": 113568,
+          "numerator": 7025
+        },
+        "F": {
+          "decimal": 0.05315137130801688,
+          "denominator": 75840,
+          "numerator": 4031
+        },
+        "depth": 1,
+        "optimality_residual": {
+          "decimal": 0.035229994364609746,
+          "denominator": 113568,
+          "numerator": 4001
+        },
+        "policy_residual": {
+          "decimal": 0.028151371308016877,
+          "denominator": 15168,
+          "numerator": 427
+        }
+      },
+      {
+        "E": {
+          "decimal": 0.166400634281158,
+          "denominator": 1334424,
+          "numerator": 222049
+        },
+        "F": {
+          "decimal": 0.09986408065335839,
+          "denominator": 423045,
+          "numerator": 42247
+        },
+        "depth": 0,
+        "optimality_residual": {
+          "decimal": 0.08392434988179669,
+          "denominator": 846,
+          "numerator": 71
+        },
+        "policy_residual": {
+          "decimal": 0.05278189707255451,
+          "denominator": 18207,
+          "numerator": 961
+        }
+      }
+    ],
+    "root_inverse_regret": {
+      "decimal": 0.004493037481141967,
+      "denominator": 6001819507,
+      "numerator": 26966400
+    },
+    "root_inverse_regret_bound": {
+      "decimal": 0.2662647149345164,
+      "denominator": 26881971480,
+      "numerator": 7157720473
+    },
+    "root_utility_bound_from_positive_range": {
+      "decimal": 4.260235438952263,
+      "denominator": 3360246435,
+      "numerator": 14315440946
+    },
+    "root_utility_bound_from_posterior_interval": {
+      "decimal": 0.9612091155460184,
+      "denominator": 7452615201159747564617068913,
+      "numerator": 7163521666011572855744806797
+    },
+    "root_utility_regret": {
+      "decimal": 0.013847339840076781,
+      "denominator": 30428227,
+      "numerator": 421350
+    },
+    "selected_policy": {
+      "root": "a",
+      "x": "stop",
+      "y": "go"
+    },
+    "true_optimal_root_inverse": {
+      "decimal": 0.5673800306770871,
+      "denominator": 13691,
+      "numerator": 7768
+    }
+  },
+  "law_constraint_exclusion": {
+    "cap": {
+      "decimal": 0.0,
+      "denominator": 1,
+      "numerator": 0
+    },
+    "constraint_forces_mixture": "risk(p)=2(p-1/2)^2; risk<=0 iff p=1/2",
+    "feasible_mixture_inverse": {
+      "decimal": 0.75,
+      "denominator": 4,
+      "numerator": 3
+    },
+    "feasible_mixture_risk": {
+      "decimal": 0.0,
+      "denominator": 1,
+      "numerator": 0
+    },
+    "kernel": "two-atom identity Gram",
+    "local_pure_optimum_inverse": {
+      "decimal": 0.5,
+      "denominator": 2,
+      "numerator": 1
+    },
+    "local_pure_risk": {
+      "decimal": 0.5,
+      "denominator": 2,
+      "numerator": 1
+    },
+    "target_probability_of_high_utility_atom": {
+      "decimal": 0.5,
+      "denominator": 2,
+      "numerator": 1
+    }
+  },
+  "neural_calls": 0,
+  "noncontraction": {
+    "amplification": {
+      "decimal": 8.0,
+      "denominator": 1,
+      "numerator": 8
+    },
+    "beta": {
+      "decimal": 0.5,
+      "denominator": 2,
+      "numerator": 1
+    },
+    "depth": 3,
+    "root_error": {
+      "decimal": 0.125,
+      "denominator": 8,
+      "numerator": 1
+    },
+    "terminal_error": {
+      "decimal": 0.015625,
+      "denominator": 64,
+      "numerator": 1
+    }
+  },
+  "positive_cost": {
+    "first_eight_total": {
+      "decimal": 0.99609375,
+      "denominator": 256,
+      "numerator": 255
+    },
+    "general_exact_identity": "sum(n=1..N,2^-n)=1-2^-N; every finite prefix leaves positive budget",
+    "infinite_horizon_claim_basis": "analytic geometric-series identity, not eight-step enumeration",
+    "remaining": {
+      "decimal": 0.00390625,
+      "denominator": 256,
+      "numerator": 1
+    }
+  },
+  "random_draws": 0,
+  "schema": "hepta.harmonic-posterior-residual.exact-checks.v1",
+  "scope": "Exact rational implementation checks; general claims rely on the accompanying proof.",
+  "source_sha256": {
+    "PROOF.zh-CN.md": "b5aa7cf1946815623f617f27dad646a70399068304a20ba70b7f0870dd628977",
+    "verify_bounds.py": "ef0c8c4a57534f92d21778155f141b8588357ccdd2abc8b9155e5f899f169973"
+  },
+  "status": "passed",
+  "stochastic_stop": {
+    "continue_inverse": {
+      "decimal": 0.625,
+      "denominator": 8,
+      "numerator": 5
+    },
+    "different_mean_of_input_utilities": {
+      "decimal": 1.5,
+      "denominator": 2,
+      "numerator": 3
+    },
+    "input_root_harmonic": {
+      "decimal": 1.3333333333333333,
+      "denominator": 3,
+      "numerator": 4
+    },
+    "inverse_of_mean_utility": {
+      "decimal": 0.5,
+      "denominator": 2,
+      "numerator": 1
+    },
+    "true_optimal_action": "continue",
+    "true_stop_inverse": {
+      "decimal": 0.6666666666666666,
+      "denominator": 3,
+      "numerator": 2
+    },
+    "utility_loss": {
+      "decimal": 0.1,
+      "denominator": 10,
+      "numerator": 1
+    },
+    "wrong_aggregation_action": "stop"
+  }
+}
