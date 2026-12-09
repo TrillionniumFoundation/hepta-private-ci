@@ -10,6 +10,7 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::StableId;
 
+mod artifact_product_runner;
 mod closure;
 mod durable_holdout;
 mod fenced_holdout;
@@ -40,6 +41,13 @@ mod signed_evaluation;
 mod temporal_evaluation;
 mod temporal_fold;
 
+pub use artifact_product_runner::ProductArtifactComparisonInputsV1;
+pub use artifact_product_runner::ProductArtifactEvaluationPlanV1;
+pub use artifact_product_runner::ProductArtifactHoldoutProviderV1;
+pub use artifact_product_runner::ProductArtifactIdentityV1;
+pub use artifact_product_runner::ProductArtifactPairV1;
+pub use artifact_product_runner::ProductArtifactPayloadV1;
+pub use artifact_product_runner::freeze_product_artifact_evaluation_plan_v1;
 pub use closure::CrossFoldPartitionV1;
 pub use closure::CrossFoldPlanReceiptV1;
 pub use closure::CrossFoldPlanV1;
