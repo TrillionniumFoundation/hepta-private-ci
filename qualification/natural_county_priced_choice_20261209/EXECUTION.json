@@ -1,0 +1,131 @@
+{
+  "requested": "HeptaRuntime CPU",
+  "attempts": [
+    {
+      "provider": "colab",
+      "account": "qiqian",
+      "mode": "evaluate",
+      "blockers": [
+        "AUTH_KEYRING_PROBE_TIMEOUT",
+        "AUTH_KEYRING_LOCKED"
+      ],
+      "scientific_jobs": 0
+    },
+    {
+      "provider": "kaggle",
+      "account": "qiqian",
+      "mode": "plan",
+      "error": "NO_READY_ACCOUNT",
+      "blocker": "ACCOUNT_OR_REQUEST_BUSY",
+      "scientific_jobs": 0
+    },
+    {
+      "provider": "kaggle",
+      "account": "sunfo",
+      "mode": "first plan transport",
+      "first_h_job": "1a2593ec474-e37d-20a7f",
+      "observed": [
+        "launch_unknown",
+        "scope not-found",
+        "job directory absent",
+        "REQUEST_NOT_FOUND"
+      ],
+      "scientific_jobs": 0
+    },
+    {
+      "provider": "kaggle",
+      "account": "sunfo",
+      "mode": "recovered plan only",
+      "error": "NO_READY_ACCOUNT",
+      "blocker": "TRANSPORT_ERROR",
+      "scientific_jobs": 0
+    }
+  ],
+  "actual": {
+    "host": "rog",
+    "h_job": "1a25941d324-e37d-20b04",
+    "single_cpu_quota_percent": 100,
+    "nice": 12,
+    "scientific_runs": 1,
+    "python": "3.12.3",
+    "numpy": "2.3.5",
+    "venv_seconds": 2.820698411029298,
+    "numpy_install_seconds": 18.98349017801229,
+    "python_id_seconds": 0.20956632803427055,
+    "process_seconds": 25.084898501983844,
+    "wrapper_seconds": 23.672650575637817,
+    "commands": [
+      {
+        "args": [
+          "/home/qian-qi/.local/share/hepta-cell-audit-043f/natural-county-choice-v1/numpy-venv/bin/python",
+          "/var/tmp/hepta-typed-choice-x652uw5n/qualification/county.py",
+          "fit",
+          "/var/tmp/hepta-typed-choice-x652uw5n/measurements"
+        ],
+        "exit": 0,
+        "label": "fit",
+        "seconds": 0.19013810501201078,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "args": [
+          "/home/qian-qi/.local/share/hepta-cell-audit-043f/natural-county-choice-v1/numpy-venv/bin/python",
+          "/var/tmp/hepta-typed-choice-x652uw5n/qualification/county.py",
+          "ordinary",
+          "/var/tmp/hepta-typed-choice-x652uw5n/measurements"
+        ],
+        "exit": 0,
+        "label": "ordinary",
+        "seconds": 0.21954651095438749,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "args": [
+          "/home/qian-qi/.local/share/hepta-cell-audit-043f/natural-county-choice-v1/numpy-venv/bin/python",
+          "/var/tmp/hepta-typed-choice-x652uw5n/qualification/owner.py",
+          "live",
+          "/var/tmp/hepta-typed-choice-x652uw5n/measurements"
+        ],
+        "exit": 0,
+        "label": "live",
+        "seconds": 22.607438908016775,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "args": [
+          "/home/qian-qi/.local/share/hepta-cell-audit-043f/natural-county-choice-v1/numpy-venv/bin/python",
+          "/var/tmp/hepta-typed-choice-x652uw5n/qualification/owner.py",
+          "cold",
+          "/var/tmp/hepta-typed-choice-x652uw5n/measurements"
+        ],
+        "exit": 0,
+        "label": "cold",
+        "seconds": 0.4285868259612471,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "args": [
+          "/home/qian-qi/.local/share/hepta-cell-audit-043f/natural-county-choice-v1/numpy-venv/bin/python",
+          "/var/tmp/hepta-typed-choice-x652uw5n/qualification/assess.py",
+          "/var/tmp/hepta-typed-choice-x652uw5n/measurements"
+        ],
+        "exit": 0,
+        "label": "reduce",
+        "seconds": 0.21997376903891563,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e0da8cd4e5eb38a19792940594f1db9ca6663106b96b69b0bba6d44bfad9cc29"
+      }
+    ]
+  },
+  "retained": {
+    "path": "/home/qian-qi/.local/share/hepta-cell-audit-043f/natural-county-choice-v1/rog-cpu-v2/originals.tar.gz",
+    "size": 599837,
+    "sha256": "0b5e3dc7f87dd8c9208ff9c037a25b8027428ba612cdb4184cfa97e909128b6d",
+    "report_sha256": "321ce92c69a1f017792d690afe7090cf019b3ce1fc58221d596ad300937759c1"
+  },
+  "scientific_source_sha256": "da2ab2a4818aa4f416a2ef1fd9adfa7a97671887e3ca311ee4f7b473fa777e8d"
+}
