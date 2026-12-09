@@ -211,3 +211,30 @@ fn reconciliation_rejects_ambiguous_durable_grants() {
     let (_, _, reconciler) = coordinator.into_ports();
     assert_eq!(reconciler.calls, 0);
 }
+
+#[test]
+fn lost_anchor_at_dispatch_time_prevents_the_external_effect() {
+    let root = TempRoot::new("dispatch-anchor");
+    let (envelope, requests) = request_set(1);
+    let mut store = open_store_with_decision(&root, &envelope);
+    let mut coordinator = PlannerExecutionCoordinatorV1::new(
+        &mut store,
+        GrantAuthority::default(),
+        FixtureExecutor::new(vec![TerminalDispositionV1::Succeeded]),
+        FixtureReconciler { calls: 0, disposition: ReconciliationDispositionV1::Succeeded },
+    );
+    let mut clock_reads = 0;
+    let result = coordinator.execute_request_set_with_clock(&requests, || {
+        clock_reads += 1;
+        if clock_reads == 5 {
+            // The durable grant exists, but the current anchor disappears
+            // exactly when the coordinator obtains its final dispatch time.
+            *root.1.0.lock().expect("fixture anchor") = None;
+        }
+        Ok(1_200)
+    });
+    assert!(matches!(result, Err(PlannerExecutionError::Store(_))));
+    assert_eq!(clock_reads, 5);
+    let (authority, executor, reconciler) = coordinator.into_ports();
+    assert_eq!((authority.calls, executor.calls, reconciler.calls), (1, 0, 0));
+}
