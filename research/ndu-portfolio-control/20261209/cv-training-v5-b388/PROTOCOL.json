@@ -1,0 +1,114 @@
+{
+  "all_complete_paths": 5280,
+  "all_core_transitions": 15840,
+  "all_media_files": 21120,
+  "all_optimizer_updates": 240,
+  "ancestor": "hepta-17-32",
+  "ancestor_file_sha256": "61e71dc1f4923a6a8941592a769b857bbd2396d607c19e2f006fe3af4ea4076c",
+  "automatic_retry": false,
+  "bootstrap_seed": 202612090703,
+  "budget_comparison": "Equal 30 optimizer opportunities, 120 training paths and 480 delivered training media per endpoint; identical test population and schedule. Report actual CPU and wall time separately because CV arithmetic is extra work.",
+  "case_sampling": "Fresh schema-addressed input/core/emission/target seeds. Input and innovation addresses omit estimator and learning rate for pairing. Training replicate appears only in TRAIN addresses. CONFIRMATION uses an independent role and never tunes an endpoint.",
+  "comparison_endpoints_including_ancestor": 9,
+  "confirmation_blocks": 18,
+  "confirmation_cases_per_endpoint": 120,
+  "confirmation_cases_per_mask": 8,
+  "confirmation_paths_total": 4320,
+  "core_profile": "hepta.output-portfolio.sampled-interval-end-core.log-complement.v5",
+  "cv_source_manifest_sha256": "13b9de4dce9e297a264d1725526b26d3c7e8422f41949af061dc8c9fcb3705e3",
+  "estimated_producer_cost": {
+    "anticipated_sequential_producer_seconds_range": [
+      3000,
+      4500
+    ],
+    "basis": "Historical actual per-child producer elapsed time; includes process startup and I/O, is not hardware-isolated CPU or price",
+    "historical_eval_seconds_per_case_approx": 2.21,
+    "historical_train_seconds_per_update": 3.154856106208475,
+    "platform_performance_guaranteed": false,
+    "transport_and_independent_review_additional": true
+  },
+  "estimators": [
+    "parent_target_text_rb",
+    "target_text_rb_media_cv"
+  ],
+  "evaluation_mask_weights": "Exactly 1/15 for each registered mask; this uniform-mask estimand is explicit and is not another deployment mask law",
+  "execution_revision": "Uniform numerical v5 for all eight arms and all nine confirmation endpoints; original study address schema and every registered case/seed unchanged",
+  "gradient_clip": {
+    "foreach": false,
+    "maximum_norm": 5.0,
+    "norm_type": 2.0
+  },
+  "independent_acceptance_gate_on_updates": false,
+  "kernel_profile": "hepta.sampled-interval-end-reset.implicit-gradient.log-complement.research.v5",
+  "learning_rates": [
+    0.001,
+    0.0001
+  ],
+  "masks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "numerical_failure_policy": "Stop the affected original block, retain its current model, Adam, gradients and every written prefix, and mark dependent jobs blocked. No seed replacement, endpoint replacement by the ancestor, or silent kernel revision. A partial endpoint is not a completed 30-update endpoint. Keep all 8 registered training endpoints and the full 9x120 confirmation denominator visible. Other independent jobs may proceed. Any scientific correction receives a new source seal and explicit mapping before continuation.",
+  "numerical_kernel": "Explicit numerical-v5 source profile, with unchanged original v4 source preserved. Extends only the original rejection region Sdirect=1 and 2^-54<F<=2^-53 using S=1-F and log1p(-F). Original accepted-domain formulas are unchanged. One original failure-point exact certificate and 31 control coordinates do not certify uniform floating-point error throughout the added region. All remaining original numerical rejection/failure semantics remain.",
+  "optimizer": {
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "foreach": null,
+    "fused": null,
+    "name": "Adam",
+    "weight_decay": 0.0
+  },
+  "original_151_manifest_sha256": "27d3e157f161e258e4373d59dc006c5638d1ee30c5381d3b92a3b22e15c96835",
+  "parent_source_manifest_file": "NUMERICAL_SOURCE_MANIFEST.json",
+  "parent_source_manifest_sha256": "a48728f2f56c1599d4b5f312a7cc62d1809a296a7d39e1fd96bd3bf50093799e",
+  "particles_per_case": 4,
+  "primary_comparisons": [
+    "CV minus raw at each fixed learning rate and training replicate",
+    "Every one of the eight trained endpoints minus the untrained ancestor"
+  ],
+  "primary_endpoint_metric": "Mean conditional joint MMD-squared U-statistic with full target-law and text integration",
+  "qualification_admission": "Require unchanged original CV-v2 scientific population under the explicit numerical-v5 profile: all three masks and 16 replicates, 195 complete paths including 3 original parity paths, 96 finite gradient vectors, passed components, unchanged model and zero optimizer updates. Additionally require fixed old-v4 rejection, 31 original-control bit identities, original exact failure-point and forced-hit first derivatives in KERNEL_V5_QUALIFICATION. No favorable variance-ratio threshold.",
+  "retention": "All original physical paths, codec files, loss receipts and per-step full raw gradient arrays; no duplicate clipped-gradient vectors, since norm/scale are retained and clipping is replayable. Full initial and end-of-15-update model+Adam checkpoints, stepwise parameter/optimizer hashes and all named block norms. All failures and partial prefixes remain.",
+  "role_scope": "Post-selection follow-up using independent new draws from the original finite 560-public-condition/64-template population. This is not latent-configuration isolation or natural-data generalization.",
+  "schedule": [
+    "shared",
+    "shared",
+    "shared",
+    "stop"
+  ],
+  "schema": "hepta.proper-target-text-rb.raw-media-cv.training-factorial.v1",
+  "secondary_comparisons": [
+    "lr 0.0001 minus lr 0.001 within each fixed estimator and training replicate"
+  ],
+  "secondary_endpoint_metric": "Mean conditional marginal MMD-squared with full target-law and text integration",
+  "statistics": "Report all 8 endpoints and ancestor; paired differences and 2000 bootstrap replicates stratified by all 15 masks, with fixed weights 1/15. Intervals are nominal per-comparison and only describe conditional evaluation Monte Carlo variation at frozen endpoints. Two training replicates do not quantify broad retraining uncertainty. All 32 metric/comparison intervals are reported without multiplicity adjustment; observing one interval below zero is not family-wide confirmatory evidence. No endpoint selection, early stopping, discarded seeds or new-TEST tuning.",
+  "status": "Registered numerical-v5 preparation; execution requires complete explicit numerical-v5 CV qualification",
+  "trainable": "All original 55 generator blocks, 589968 scalar parameters; actor and both critics frozen",
+  "training_blocks": 16,
+  "training_cases_total": 240,
+  "training_endpoints": 8,
+  "training_mask_rule": "update index modulo 15 plus 1; two complete cycles",
+  "training_paths_total": 960,
+  "training_replicates": [
+    202612090701,
+    202612090702
+  ],
+  "updates_per_endpoint": 30,
+  "updates_per_training_block": 15
+}
