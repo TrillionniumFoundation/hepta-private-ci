@@ -76,7 +76,9 @@ pub(super) struct ControlledFixture {
     pub(super) frontier: Arc<Frontier>,
     approver: SigningKey,
     distributor: SigningKey,
-    _root: tempfile::TempDir,
+    root: tempfile::TempDir,
+    profile: FinalUseControlProfileV1,
+    initial_head: FinalUseRevocations,
 }
 
 impl ControlledFixture {
@@ -126,8 +128,8 @@ impl ControlledFixture {
         });
         base.authority = FinalUseAuthority::open_state_dir_with_control_profile(
             &root.path().join("authority"),
-            profile,
-            head,
+            profile.clone(),
+            head.clone(),
             clock.clone(),
             frontier.clone(),
         )
@@ -138,8 +140,39 @@ impl ControlledFixture {
             frontier,
             approver,
             distributor,
-            _root: root,
+            root,
+            profile,
+            initial_head: head,
         }
+    }
+
+    /// Drop both original owners, reopen the external frontier and the retained
+    /// claims file separately, then reopen the worker metrics through Fixture.
+    pub(super) fn into_cold(mut self) -> Self {
+        let retained = self.base.authority.frontier().unwrap();
+        drop(self.base.authority);
+        drop(self.frontier);
+        let actual = FileAuthorityFrontierStoreV1::open(
+            std::fs::File::open(self.root.path().join("external")).unwrap(),
+            ISSUER.into(),
+        )
+        .unwrap();
+        assert_eq!(actual.load(ISSUER).unwrap(), retained);
+        self.frontier = Arc::new(Frontier {
+            actual,
+            clock: self.clock.clone(),
+            expire_after_cas: AtomicU64::new(0),
+        });
+        self.base.authority = FinalUseAuthority::open_state_dir_with_control_profile(
+            &self.root.path().join("authority"),
+            self.profile.clone(),
+            self.initial_head.clone(),
+            self.clock.clone(),
+            self.frontier.clone(),
+        )
+        .unwrap();
+        assert_eq!(self.base.authority.frontier().unwrap(), retained);
+        self
     }
 
     pub(super) fn feed(

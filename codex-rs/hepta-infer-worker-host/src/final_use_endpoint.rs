@@ -9,6 +9,13 @@ pub(super) enum AuthorityOperationV1 {
     NeuronMicrobatch,
 }
 
+#[cfg(unix)]
+pub(super) struct BoundedReply {
+    pub(super) bytes: Vec<u8>,
+    #[cfg(target_os = "linux")]
+    pub(super) pinned_peer: Option<IssuerProcessSnapshot>,
+}
+
 pub(super) struct UnixAuthorityEndpointV1 {
     issuer_socket: PathBuf,
     issuer_uid: u32,
@@ -68,6 +75,11 @@ impl UnixAuthorityEndpointV1 {
     /// Bounded private transport only. The typed callers own all operations and response schemas.
     #[cfg(unix)]
     pub(super) async fn exchange(&self, request: &IssuerRequest) -> Result<Vec<u8>> {
+        Ok(self.exchange_observed(request).await?.bytes)
+    }
+
+    #[cfg(unix)]
+    pub(super) async fn exchange_observed(&self, request: &IssuerRequest) -> Result<BoundedReply> {
         validate_issuer_socket(&self.issuer_socket, self.issuer_uid)?;
         #[cfg(target_os = "linux")]
         if self.issuer_process_identity.is_some() {
@@ -103,17 +115,29 @@ impl UnixAuthorityEndpointV1 {
             stream.read_exact(&mut length).await?;
             let response_len = usize::try_from(u32::from_be_bytes(length))?;
             if response_len == 0 || response_len > MAX_RESPONSE_BYTES {
-                return Err::<Vec<u8>, Box<dyn StdError + Send + Sync>>(
+                return Err::<BoundedReply, Box<dyn StdError + Send + Sync>>(
                     "final-use authority response exceeds its bound".into(),
                 );
             }
             let mut response = vec![0_u8; response_len];
             stream.read_exact(&mut response).await?;
             #[cfg(target_os = "linux")]
-            if let Some(guard) = process_guard {
-                tokio::task::spawn_blocking(move || guard.revalidate()).await??;
-            }
-            Ok(response)
+            let pinned_peer = if let Some(guard) = process_guard {
+                Some(
+                    tokio::task::spawn_blocking(move || {
+                        guard.revalidate()?;
+                        Ok::<_, Box<dyn StdError + Send + Sync>>(guard.initial)
+                    })
+                    .await??,
+                )
+            } else {
+                None
+            };
+            Ok(BoundedReply {
+                bytes: response,
+                #[cfg(target_os = "linux")]
+                pinned_peer,
+            })
         };
         let response = timeout(self.issuer_timeout, exchange)
             .await

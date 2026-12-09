@@ -12,6 +12,9 @@ use tokio::net::UnixStream;
 
 use super::*;
 
+#[path = "neuron_local_delivery.rs"]
+pub mod local;
+
 const WIRE_VERSION: u32 = 2;
 const OPERATION: &str = "neuron.microbatch.worker.v1";
 
@@ -85,20 +88,30 @@ impl NeuronEnvelopeClientV2 {
         &self,
         plan: &NeuronMicrobatchPlanV1,
     ) -> Result<FinalUseControlEnvelopeV1> {
+        Ok(self.acquire_exact(plan).await?.1)
+    }
+
+    async fn acquire_exact(
+        &self,
+        plan: &NeuronMicrobatchPlanV1,
+    ) -> Result<(Vec<u8>, FinalUseControlEnvelopeV1, IssuerProcessSnapshot)> {
         let binding = plan.final_use_binding();
         let response = self
             .endpoint
-            .exchange(&IssuerRequest {
+            .exchange_observed(&IssuerRequest {
                 schema_version: WIRE_VERSION,
                 operation: OPERATION.into(),
                 binding: binding.clone(),
             })
             .await?;
-        let doc = decode_publication(&response, self.pin)?;
+        let peer = response
+            .pinned_peer
+            .ok_or("missing direct neuron service process identity")?;
+        let doc = decode_publication(&response.bytes, self.pin)?;
         if doc.envelope.grant.grant.binding != binding {
             return Err("neuron publication does not bind the requested plan".into());
         }
-        Ok(doc.envelope)
+        Ok((response.bytes, doc.envelope, peer))
     }
 }
 
@@ -122,6 +135,7 @@ pub struct NeuronEnvelopeDeliveryConfigV2 {
 pub struct PreapprovedNeuronDeliveryV2 {
     bytes: Vec<u8>,
     binding: FinalUseBinding,
+    grant_id: String,
     caller_uid: u32,
     caller_identity: IssuerProcessIdentityConfig,
     timeout: Duration,
@@ -141,6 +155,27 @@ fn source_metadata(file: &File, uid: u32) -> Result<(u64, u64, i64, i64)> {
     Ok((m.ino(), m.len(), m.ctime(), m.ctime_nsec()))
 }
 
+fn read_selected_private_file(path: &Path, owner_uid: u32) -> Result<Vec<u8>> {
+    if !path.is_absolute() {
+        return Err("selected neuron file must be absolute".into());
+    }
+    let parent = path.parent().ok_or("neuron publication has no parent")?;
+    validate_pinned_issuer_ancestors(parent, owner_uid)?;
+    let mut file = OpenOptions::new()
+        .read(true)
+        .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
+        .open(path)?;
+    let before = source_metadata(&file, owner_uid)?;
+    let mut bytes = Vec::new();
+    (&mut file)
+        .take(MAX_RESPONSE_BYTES as u64 + 1)
+        .read_to_end(&mut bytes)?;
+    if before != source_metadata(&file, owner_uid)? || bytes.len() as u64 != before.1 {
+        return Err("neuron publication changed while reading".into());
+    }
+    Ok(bytes)
+}
+
 impl PreapprovedNeuronDeliveryV2 {
     pub fn open(config: NeuronEnvelopeDeliveryConfigV2) -> Result<Self> {
         let duration = Duration::from_millis(config.timeout_ms);
@@ -151,36 +186,21 @@ impl PreapprovedNeuronDeliveryV2 {
             return Err("invalid neuron publication path or delivery timeout".into());
         }
         validate_process_identity_config(&config.caller_identity)?;
-        let parent = config
-            .publication_path
-            .parent()
-            .ok_or("neuron publication has no parent")?;
-        validate_pinned_issuer_ancestors(parent, config.publication_owner_uid)?;
-        let mut file = OpenOptions::new()
-            .read(true)
-            .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
-            .open(&config.publication_path)?;
-        let before = source_metadata(&file, config.publication_owner_uid)?;
-        let mut bytes = Vec::new();
-        (&mut file)
-            .take(MAX_RESPONSE_BYTES as u64 + 1)
-            .read_to_end(&mut bytes)?;
-        if before != source_metadata(&file, config.publication_owner_uid)?
-            || bytes.len() as u64 != before.1
-        {
-            return Err("neuron publication changed while reading".into());
-        }
-        let binding = decode_publication(&bytes, config.publication_sha256)?
+        let bytes =
+            read_selected_private_file(&config.publication_path, config.publication_owner_uid)?;
+        let grant = decode_publication(&bytes, config.publication_sha256)?
             .envelope
             .grant
-            .grant
-            .binding;
+            .grant;
+        let binding = grant.binding;
+        let grant_id = grant.grant_id;
         if config.permitted_subject.is_empty() || binding.subject_id != config.permitted_subject {
             return Err("published neuron binding does not match host subject".into());
         }
         Ok(Self {
             bytes,
             binding,
+            grant_id,
             caller_uid: config.caller_uid,
             caller_identity: config.caller_identity,
             timeout: duration,
@@ -191,7 +211,11 @@ impl PreapprovedNeuronDeliveryV2 {
     /// peer is checked before reading, then rechecked directly before release.
     /// Failure closes the stream; no signing, fallback or alternate response.
     /// The host owns socket permissions, accept limits and service lifecycle.
-    pub async fn serve_one(self, mut stream: UnixStream) -> Result<()> {
+    pub async fn serve_one(self, stream: UnixStream) -> Result<()> {
+        self.serve_observed(stream).await.map(|_| ())
+    }
+
+    async fn serve_observed(self, mut stream: UnixStream) -> Result<IssuerProcessSnapshot> {
         timeout(self.timeout, async move {
             let peer = stream.peer_cred()?;
             if peer.uid() != self.caller_uid {
@@ -219,13 +243,17 @@ impl PreapprovedNeuronDeliveryV2 {
             {
                 return Err("neuron delivery requires the complete published plan binding".into());
             }
-            tokio::task::spawn_blocking(move || guard.revalidate()).await??;
+            let pinned_peer = tokio::task::spawn_blocking(move || {
+                guard.revalidate()?;
+                Ok::<_, Box<dyn StdError + Send + Sync>>(guard.initial)
+            })
+            .await??;
             stream
                 .write_all(&u32::try_from(self.bytes.len())?.to_be_bytes())
                 .await?;
             stream.write_all(&self.bytes).await?;
             stream.flush().await?;
-            Ok::<(), Box<dyn StdError + Send + Sync>>(())
+            Ok::<_, Box<dyn StdError + Send + Sync>>(pinned_peer)
         })
         .await
         .map_err(|_| "neuron envelope delivery timed out")?
