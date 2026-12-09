@@ -1,0 +1,11 @@
+# Quantizing the retained mean-vote separators
+
+The sole input is the already completed development archive with SHA256 `2c57819346973f3a925acff16bb90143ce829ca7347f7dc7407dff1446f9088f`. Its two Q12 mean-vote primal certificates contain exact rational coefficients represented by integer numerator and denominator pairs. This derivation reads the same 274 exposed TRAIN rows and uses zero additional optimizer calls or independent task samples.
+
+For each output bit, let the certificate coefficients be theta, the signed augmented integer row be z, and the minimum exact signed margin be delta. Fix the scale before checking its result as the integer floor of `32767 / max(abs(theta))`. Round each scaled coefficient to the nearest integer with ties to even. This ensures every stored coefficient lies in the symmetric int16 interval from -32767 through 32767.
+
+The change in a row's signed margin is bounded by one half of its L1 norm. Therefore a positive value of `scale * delta - max(row_L1 / 2)` proves that every rounded row retains its correct strict sign. The derivation will report this sufficient bound and also check every actual integer margin. A negative sufficient bound leaves the direct exact margin check decisive for these finite rows. Failure is retained without another scale or solver search.
+
+The output packet keeps all 4160 identity-hidden coefficients from the original HMCELL packet and writes the 130 rounded readout coefficients in the original interleaved layout. Every complete 4290-parameter integer packet evaluation is then recomputed on the 274 recorded vectors. The exact hidden-layer rounding, saturation, bias and nonnegative-output tie rules are retained. This Python arithmetic check is followed separately by any native input-profile qualification.
+
+The derivation records both complete integer coefficient rows, all original certificate margins, exact rounding bounds, 274 integer returns, source identity and wall/CPU costs. Original LP search costs remain part of the candidate's provenance. Its fit to these exposed training rows supplies a bounded-capacity witness. Generalization, calibrated task risk, normal native adoption and a three-system benefit comparison require their own evidence.
