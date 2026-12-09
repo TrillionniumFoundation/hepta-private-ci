@@ -1,0 +1,592 @@
+{
+  "contract_fields": [
+    "type_id",
+    "generation",
+    "role",
+    "input_schema_digest",
+    "output_schema_digest",
+    "state_schema_digest",
+    "behavior_contract_digest"
+  ],
+  "contract_git_blob": "249c3a069d5a5d7ce259fd020a4f85e23c269e26",
+  "contract_git_commit": "f83e9323d9f402efa9590b73b4ab402b9fb5af77",
+  "contract_sha256": "395df3e3bff41d202eef195038eb98e797034fb31d44eca74220731604ce7d5f",
+  "cpu_ns_before_output": 27265614,
+  "declared_not_resolved": {
+    "concrete_seven_native_contracts_verified": 0,
+    "ordinary_combined_same_task_seven_run_observed": false,
+    "role_count": 7
+  },
+  "foreign_record_shape_rejections": {
+    "public memory restore": "exact public object fields required",
+    "verify1 ACK-only input": "unregistered model-visible fields"
+  },
+  "native_command_archive_sha256": "f4f49ee68765655bdb721d7beb3b761bba61468f043ddc41db9ab986ddc4150e",
+  "native_pre_run_graph_sha256": "99cb1f4dc8bc23df4b60c573ef3c08adf3fc9ef0cfe18be5d4848a61a47d2dc1",
+  "native_projection": "ff4c97204c76e87974c913ef6dcc5b47cd1bef53",
+  "native_projection_file_count": 11024,
+  "observed_native_commands": [
+    {
+      "argv": [
+        "/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261207-rust/codex-rs/target/debug/hepta-learning-research",
+        "/home/qian-qi/hepta-new-seven-ordinary-ff4c-20261209-v1/CREATE-REQUEST.json",
+        "837dff408c3644d0049719fc5cda7c1bdf579adfd0092404743ca1c4ebb965b2",
+        "/home/qian-qi/hepta-new-seven-ordinary-ff4c-20261209-v1/CREATE-RECEIPT.json"
+      ],
+      "binary": "5f3c035bc51a019085d1aa76f01bd9df76cbb745f88d1d5823a1e6f9d1be02e8",
+      "exit": 0,
+      "name": "CREATE",
+      "pid": 687679,
+      "receipt_sha": "8cc9d4e42eb21e0b84a03846d058f3414469024da36ab14999e1ba0b4354ec36",
+      "request_sha": "837dff408c3644d0049719fc5cda7c1bdf579adfd0092404743ca1c4ebb965b2"
+    },
+    {
+      "argv": [
+        "/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261207-rust/codex-rs/target/debug/hepta-learning-research",
+        "/home/qian-qi/hepta-new-seven-ordinary-ff4c-20261209-v1/PROGRAM-REQUEST.json",
+        "d978f57a7072df146a9db181baaf68943545bdc43f31ad447bec02600635e427",
+        "/home/qian-qi/hepta-new-seven-ordinary-ff4c-20261209-v1/PROGRAM-RECEIPT.json"
+      ],
+      "binary": "5f3c035bc51a019085d1aa76f01bd9df76cbb745f88d1d5823a1e6f9d1be02e8",
+      "exit": 0,
+      "name": "PROGRAM",
+      "pid": 687706,
+      "receipt_sha": "2b392f5b029482f87a156f4794f453de95c56f4896a6b8bfaf6ebba95046dd0a",
+      "request_sha": "d978f57a7072df146a9db181baaf68943545bdc43f31ad447bec02600635e427"
+    },
+    {
+      "argv": [
+        "/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261207-rust/codex-rs/target/debug/hepta-learning-research",
+        "/home/qian-qi/hepta-new-seven-ordinary-ff4c-20261209-v1/TRAIN-REQUEST.json",
+        "f81fbc52769f206011833c0e1d48f0d3bf231ba368d76804067b05bbdaf24ddb",
+        "/home/qian-qi/hepta-new-seven-ordinary-ff4c-20261209-v1/TRAIN-RECEIPT.json"
+      ],
+      "binary": "5f3c035bc51a019085d1aa76f01bd9df76cbb745f88d1d5823a1e6f9d1be02e8",
+      "exit": 0,
+      "name": "TRAIN",
+      "pid": 689208,
+      "receipt_sha": "09297082a1b3a9bdadacc31e3670886290b7bd259b0df814c19384ff8ddabb3a",
+      "request_sha": "f81fbc52769f206011833c0e1d48f0d3bf231ba368d76804067b05bbdaf24ddb"
+    },
+    {
+      "argv": [
+        "/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261207-rust/codex-rs/target/debug/hepta-learning-research",
+        "/home/qian-qi/hepta-new-seven-ordinary-ff4c-20261209-v1/COLD-REQUEST.json",
+        "c1a17e51c196028f9650bcaf1c951dfe9d39f0dc4e75269c1896db1a2c87b882",
+        "/home/qian-qi/hepta-new-seven-ordinary-ff4c-20261209-v1/COLD-RECEIPT.json"
+      ],
+      "binary": "5f3c035bc51a019085d1aa76f01bd9df76cbb745f88d1d5823a1e6f9d1be02e8",
+      "exit": 0,
+      "name": "COLD",
+      "pid": 691348,
+      "receipt_sha": "6c2568394a3020737069f4b75b6a181eaf131be184662c03e6245296360c5585",
+      "request_sha": "c1a17e51c196028f9650bcaf1c951dfe9d39f0dc4e75269c1896db1a2c87b882"
+    },
+    {
+      "argv": [
+        "/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261207-rust/codex-rs/target/debug/hepta-learning-research",
+        "/home/qian-qi/hepta-new-seven-ordinary-ff4c-20261209-v1/LEARNED-PROGRAM-REQUEST.json",
+        "d0a8f75bb796e27ab3d5ecbd1536cb9ce016a5dee69ce2034f494181e40c0bf7",
+        "/home/qian-qi/hepta-new-seven-ordinary-ff4c-20261209-v1/LEARNED-PROGRAM-RECEIPT.json"
+      ],
+      "binary": "5f3c035bc51a019085d1aa76f01bd9df76cbb745f88d1d5823a1e6f9d1be02e8",
+      "exit": 1,
+      "name": "LEARNED-PROGRAM",
+      "pid": 691349,
+      "receipt_sha": "45fd323e3d3b6324509d4c9d21131fd63ea22025dc1ec299367ad324c637bdf7",
+      "request_sha": "d0a8f75bb796e27ab3d5ecbd1536cb9ce016a5dee69ce2034f494181e40c0bf7"
+    }
+  ],
+  "parent_full_repository_commit": "5acb743b9f613821b29f93d435ce77e1347f03f7",
+  "qualification": "0 new owner effects, samples or deployment authority",
+  "registered_roles": [
+    "PerceptionEncoding",
+    "MemoryAssociation",
+    "PredictionSimulation",
+    "DecisionCoordination",
+    "ActionGeneration",
+    "VerificationMetacognition",
+    "LearningDevelopment"
+  ],
+  "roles": [
+    {
+      "authority_owner": "FrozenSoftwareFeatureProcessV1 owns encoder identity, source and invocation. SQLite journal owner admits event facts.",
+      "capability_contract_instance_proven_in_ordinary_ff4c": false,
+      "declaration": {
+        "line": 14,
+        "path": "/tmp/hepta-seven-roles-real-source-20261209-v1/cell_roles.rs",
+        "sha256": "395df3e3bff41d202eef195038eb98e797034fb31d44eca74220731604ce7d5f",
+        "symbol_or_call": "PerceptionEncoding,"
+      },
+      "observed_evidence": [
+        {
+          "actual": 2,
+          "bytes": 247,
+          "file": "software-learned-task/NORMAL-FEATURES.json",
+          "json_keys": [
+            "actual_forwards"
+          ],
+          "sha256": "d24cea801dcb853f1d2a252fd5015eb4d70ffd38f5e3784a7e08b575ed6a36dc"
+        },
+        {
+          "actual": 316,
+          "bytes": 247,
+          "file": "software-learned-task/NORMAL-FEATURES.json",
+          "json_keys": [
+            "actual_prompt_tokens"
+          ],
+          "sha256": "d24cea801dcb853f1d2a252fd5015eb4d70ffd38f5e3784a7e08b575ed6a36dc"
+        },
+        {
+          "actual": "37b68f4679e7ce3e8fd4121044e2fdef6ac91438d73eb2d08555a88daf9e2a4f",
+          "bytes": 247,
+          "file": "software-learned-task/NORMAL-FEATURES.json",
+          "json_keys": [
+            "original_source_sha256"
+          ],
+          "sha256": "d24cea801dcb853f1d2a252fd5015eb4d70ffd38f5e3784a7e08b575ed6a36dc"
+        }
+      ],
+      "observed_sources": [
+        {
+          "line": 419,
+          "path": "codex-rs/hepta-agentd/src/bin/hepta-learning-research.rs",
+          "sha256": "20a23749d4a1ce3fcd05952bc322d2602831e7a12c0e3af70b03a43c592cc008",
+          "symbol_or_call": "Request::Features {"
+        },
+        {
+          "line": 111,
+          "path": "codex-rs/hepta-agentd/src/frozen_software_feature_process.rs",
+          "sha256": "b18108671ca36f016282d9ff06d1a841550ad23e60a9562cc96c7621d375fd8e",
+          "symbol_or_call": "pub fn execute_once("
+        },
+        {
+          "line": 50,
+          "path": "/workspace/scratch/ca1a004c2239/continued-hepta-reports/work/native_hcsn_tool_skill_v2.py",
+          "sha256": "dde3e961ac4e22a65a6653d9b62c343471ce27729bf03edc104d2ee2134c1668",
+          "symbol_or_call": "def encoded(events):"
+        }
+      ],
+      "real_input": "Registered software pair and frozen feature process; independent HCSN panel encodes admitted integer token/function pairs as public event channels.",
+      "real_return": "Native program returned two feature forwards totalling 316 prompt tokens. HCSN research input is seven encoded events.",
+      "role": "PerceptionEncoding",
+      "unwired_boundary": "Two 1024-term native dot products consume frozen native feature source. The 4x226 HCSN state lacks this native feature provenance and model contract."
+    },
+    {
+      "authority_owner": "ResearchMemoryOwnerV1 binds HostCurrentCutMemory, current lease and retained access. Stage D Python checkpoint is public research evidence.",
+      "capability_contract_instance_proven_in_ordinary_ff4c": false,
+      "declaration": {
+        "line": 15,
+        "path": "/tmp/hepta-seven-roles-real-source-20261209-v1/cell_roles.rs",
+        "sha256": "395df3e3bff41d202eef195038eb98e797034fb31d44eca74220731604ce7d5f",
+        "symbol_or_call": "MemoryAssociation,"
+      },
+      "observed_evidence": [
+        {
+          "actual": false,
+          "bytes": 2463,
+          "file": "COLD-RECEIPT.json",
+          "json_keys": [
+            "original",
+            "current_use_authority"
+          ],
+          "sha256": "6c2568394a3020737069f4b75b6a181eaf131be184662c03e6245296360c5585"
+        }
+      ],
+      "observed_sources": [
+        {
+          "line": 716,
+          "path": "codex-rs/hepta-agentd/src/bin/hepta-learning-research.rs",
+          "sha256": "20a23749d4a1ce3fcd05952bc322d2602831e7a12c0e3af70b03a43c592cc008",
+          "symbol_or_call": "Request::InitializeToolStateBatches {"
+        },
+        {
+          "line": 37,
+          "path": "codex-rs/hepta-agentd/src/research_readout_memory.rs",
+          "sha256": "1a6c3e4c05996ed8449e8b2cd1b911dc52a04de51682fe6dd55f1ea8f90d7dd8",
+          "symbol_or_call": "pub(crate) struct ResearchMemoryOwnerV1"
+        },
+        {
+          "line": 98,
+          "path": "/workspace/scratch/ca1a004c2239/hepta-cell-integrated/experiments/stateful_tool_loop_v2/belief.py",
+          "sha256": "5fcd48c75cca1f2dd497dc924aa5abb03f93b37089906b164a91ddfc6e6a56f3",
+          "symbol_or_call": "def restore(value):"
+        }
+      ],
+      "real_input": "Rust readout owner loads signed memory/source namespace. Independent Stage D cold worker restores seven exact SQLite-admitted probe bodies.",
+      "real_return": "384 fixed + 384 empirical + 384 Bayesian tasks restored seven facts; true last-known-token inference 47 times per arm.",
+      "role": "MemoryAssociation",
+      "unwired_boundary": "Public memory source ids/SQLite joins do not supply Rust Replay authority or a stateful native seven-slot adoption."
+    },
+    {
+      "authority_owner": "HCSN research KineticState owns numeric state only. HcsnPenPhaseProfileV1 is a separate signed raw-u8 8x2 pen, 24 cells, 10 logits. Actual software scoring requires native ModelUse.",
+      "capability_contract_instance_proven_in_ordinary_ff4c": false,
+      "declaration": {
+        "line": 16,
+        "path": "/tmp/hepta-seven-roles-real-source-20261209-v1/cell_roles.rs",
+        "sha256": "395df3e3bff41d202eef195038eb98e797034fb31d44eca74220731604ce7d5f",
+        "symbol_or_call": "PredictionSimulation,"
+      },
+      "observed_evidence": [
+        {
+          "actual": "c9a408374a5baa912cc42f4fd71570b6e776ebfede1d522c2c3096dfd370d415",
+          "bytes": 18632,
+          "file": "software-learned-task/NORMAL-SCORES.json",
+          "json_keys": [
+            "actual_numerical_return",
+            "readout_sha256"
+          ],
+          "sha256": "c137a4055d2aebffe342b47e8d1ed7c145d17ef4079343f06428b29754e01f0a"
+        },
+        {
+          "actual": "37b68f4679e7ce3e8fd4121044e2fdef6ac91438d73eb2d08555a88daf9e2a4f",
+          "bytes": 18632,
+          "file": "software-learned-task/NORMAL-SCORES.json",
+          "json_keys": [
+            "actual_numerical_return",
+            "feature_source_sha256"
+          ],
+          "sha256": "c137a4055d2aebffe342b47e8d1ed7c145d17ef4079343f06428b29754e01f0a"
+        },
+        {
+          "actual": 2,
+          "bytes": 18632,
+          "file": "software-learned-task/NORMAL-SCORES.json",
+          "json_keys": [
+            "actual_numerical_return",
+            "completed_dot_products"
+          ],
+          "sha256": "c137a4055d2aebffe342b47e8d1ed7c145d17ef4079343f06428b29754e01f0a"
+        },
+        {
+          "actual": 2048,
+          "bytes": 18632,
+          "file": "software-learned-task/NORMAL-SCORES.json",
+          "json_keys": [
+            "actual_numerical_return",
+            "completed_logit_multiply_accumulates"
+          ],
+          "sha256": "c137a4055d2aebffe342b47e8d1ed7c145d17ef4079343f06428b29754e01f0a"
+        }
+      ],
+      "observed_sources": [
+        {
+          "line": 77,
+          "path": "/workspace/scratch/ca1a004c2239/continued-hepta-reports/work/native_hcsn_tool_skill_v2.py",
+          "sha256": "dde3e961ac4e22a65a6653d9b62c343471ce27729bf03edc104d2ee2134c1668",
+          "symbol_or_call": "owner=KineticState.from_cut("
+        },
+        {
+          "line": 58,
+          "path": "/tmp/hepta-ca1a-sharing-v15-public/associative_hcsn_native.py",
+          "sha256": "c3b5130c4b966358a599724a32c13c4b46f3a53e886f3ba8e1fd120e7956f6fc",
+          "symbol_or_call": "cell=KineticState.from_cut("
+        },
+        {
+          "line": 243,
+          "path": "codex-rs/hepta-agentd/src/hcsn_pen_model.rs",
+          "sha256": "7dce795f6054ac0813b7e4ed5e851093f17732ad01da9ad9e423085963d26041",
+          "symbol_or_call": "pub async fn predict_pen_phase("
+        },
+        {
+          "line": 54,
+          "path": "codex-rs/hepta-agentd/src/research_readout_decision_scoring.rs",
+          "sha256": "8d4b73f6b6e466580f2a909ddbde1324296e4cb16b1e14ba9cb9c11229b8c6a2",
+          "symbol_or_call": "async fn score_research_decision("
+        }
+      ],
+      "real_input": "Two distinct paths: real 860201 HCSN full-cut plus admitted seven-event history and immutable readout; FF4C active native model receives software features and ModelUse.",
+      "real_return": "Independent replay joined 14,336 score words and 3,072 owner effects/observations. Rust scored its original cold learned readout in two dot products.",
+      "role": "PredictionSimulation",
+      "unwired_boundary": "No original current software artifact/dataset lineage or source grant maps these HCSN score words into the real FF4C command."
+    },
+    {
+      "authority_owner": "Independent research selector has no effect grant. Native decision append crosses the registered authority with a fresh current time and original writer.",
+      "capability_contract_instance_proven_in_ordinary_ff4c": false,
+      "declaration": {
+        "line": 17,
+        "path": "/tmp/hepta-seven-roles-real-source-20261209-v1/cell_roles.rs",
+        "sha256": "395df3e3bff41d202eef195038eb98e797034fb31d44eca74220731604ce7d5f",
+        "symbol_or_call": "DecisionCoordination,"
+      },
+      "observed_evidence": [
+        {
+          "actual": "actual Decision admission failed: Expired",
+          "bytes": 51856,
+          "file": "software-learned-task/RESULT.json",
+          "json_keys": [
+            "error"
+          ],
+          "sha256": "8876572adcdd3de728eb8c7b74cb17bd3c3bf0821f5bd5ccd4d9bd5a80071594"
+        },
+        {
+          "actual": null,
+          "bytes": 18632,
+          "file": "software-learned-task/NORMAL-SCORES.json",
+          "json_keys": [
+            "qualified_risk"
+          ],
+          "sha256": "c137a4055d2aebffe342b47e8d1ed7c145d17ef4079343f06428b29754e01f0a"
+        }
+      ],
+      "observed_sources": [
+        {
+          "line": 751,
+          "path": "codex-rs/hepta-agentd/src/bin/hepta-learning-research.rs",
+          "sha256": "20a23749d4a1ce3fcd05952bc322d2602831e7a12c0e3af70b03a43c592cc008",
+          "symbol_or_call": "Request::LearnedResearchProgram {"
+        },
+        {
+          "line": 206,
+          "path": "codex-rs/hepta-agentd/src/research_readout_program_entry.rs",
+          "sha256": "11f81c3ddcdc99b43746788db32966b5d8a4e2ea4970e92f18975817a956f2fe",
+          "symbol_or_call": "let permission=cold.issue_decision_model_use("
+        },
+        {
+          "line": 220,
+          "path": "codex-rs/hepta-agentd/src/research_readout_program_entry.rs",
+          "sha256": "11f81c3ddcdc99b43746788db32966b5d8a4e2ea4970e92f18975817a956f2fe",
+          "symbol_or_call": "let append=cold.append_research_decision_once("
+        },
+        {
+          "line": 20,
+          "path": "/tmp/hepta-ca1a-sharing-v15-public/associative_hcsn_native.py",
+          "sha256": "c3b5130c4b966358a599724a32c13c4b46f3a53e886f3ba8e1fd120e7956f6fc",
+          "symbol_or_call": "def position(prefix, scores=None):"
+        }
+      ],
+      "real_input": "Research token selection from score matrix and public four-fact constraint. FF4C original model use, proposal, random draw, signed decision material and current ledger.",
+      "real_return": "Research selections presealed, executed by SQLite scorer. Fifth Rust command reached native scores; actual Decision admission expired.",
+      "role": "DecisionCoordination",
+      "unwired_boundary": "A research argmax or matching cannot substitute for the native Decision current admission or invoke program execution after expiry."
+    },
+    {
+      "authority_owner": "Rust FinalUse and registered program effect owner; SQLite store.apply_request for research worlds.",
+      "capability_contract_instance_proven_in_ordinary_ff4c": false,
+      "declaration": {
+        "line": 18,
+        "path": "/tmp/hepta-seven-roles-real-source-20261209-v1/cell_roles.rs",
+        "sha256": "395df3e3bff41d202eef195038eb98e797034fb31d44eca74220731604ce7d5f",
+        "symbol_or_call": "ActionGeneration,"
+      },
+      "observed_evidence": [
+        {
+          "actual": "9a939eb9854e02cc6f64f766b449f6f5fd399abed3eb48233fcccfba14a3ffad",
+          "bytes": 3319,
+          "file": "software-task/RESULT.json",
+          "json_keys": [
+            "complete_result",
+            "actual_actor_operation_id"
+          ],
+          "sha256": "4ab5e00935af067550e15d28e8ca34b78eb953a7f04a5a3a4f1bcb4974cecefc"
+        },
+        {
+          "actual": false,
+          "bytes": 3319,
+          "file": "software-task/RESULT.json",
+          "json_keys": [
+            "complete_result",
+            "actual_actor_goal_error"
+          ],
+          "sha256": "4ab5e00935af067550e15d28e8ca34b78eb953a7f04a5a3a4f1bcb4974cecefc"
+        }
+      ],
+      "observed_sources": [
+        {
+          "line": 455,
+          "path": "codex-rs/hepta-agentd/src/bin/hepta-learning-research.rs",
+          "sha256": "20a23749d4a1ce3fcd05952bc322d2602831e7a12c0e3af70b03a43c592cc008",
+          "symbol_or_call": "Request::Program {"
+        },
+        {
+          "line": 90,
+          "path": "codex-rs/hepta-agentd/src/research_fixed_program_effect.rs",
+          "sha256": "b2694341db89b81ae2874b1d2e6b03fe88e2b20f4f60317d3557dd8764f7ecd3",
+          "symbol_or_call": "fn create_fixed_program_effect("
+        },
+        {
+          "line": 222,
+          "path": "codex-rs/hepta-agentd/src/research_readout_program_entry.rs",
+          "sha256": "11f81c3ddcdc99b43746788db32966b5d8a4e2ea4970e92f18975817a956f2fe",
+          "symbol_or_call": "let program=cold.execute_research_program_once("
+        },
+        {
+          "line": 13,
+          "path": "/workspace/scratch/ca1a004c2239/continued-hepta-reports/work/sqlite_skill_owner.py",
+          "sha256": "c3568d95761c5f3359169555a4a7242e4a8f74f69bfdab6fc167810bfd6105db",
+          "symbol_or_call": "def issue("
+        }
+      ],
+      "real_input": "Native fixed registered software and final-use scope; separate teacher-independent SQLite probes at input 13 using actual selected tokens.",
+      "real_return": "Native PROGRAM returned a real actor operation and goal_error=false. SQLite scored a rollback probe; distinct Stage D task runs did perform actual CAS commit.",
+      "role": "ActionGeneration",
+      "unwired_boundary": "The fifth command did not execute a program after failed Decision admission; rollback-probe success is not a native external effect receipt."
+    },
+    {
+      "authority_owner": "Independent native registered software outcome owner or research SQL journal owner. A readout never supplies its own outcome.",
+      "capability_contract_instance_proven_in_ordinary_ff4c": false,
+      "declaration": {
+        "line": 20,
+        "path": "/tmp/hepta-seven-roles-real-source-20261209-v1/cell_roles.rs",
+        "sha256": "395df3e3bff41d202eef195038eb98e797034fb31d44eca74220731604ce7d5f",
+        "symbol_or_call": "VerificationMetacognition,"
+      },
+      "observed_evidence": [
+        {
+          "actual": 0,
+          "bytes": 3319,
+          "file": "software-task/RESULT.json",
+          "json_keys": [
+            "complete_result",
+            "independent_qualification_cases"
+          ],
+          "sha256": "4ab5e00935af067550e15d28e8ca34b78eb953a7f04a5a3a4f1bcb4974cecefc"
+        },
+        {
+          "actual": null,
+          "bytes": 18632,
+          "file": "software-learned-task/NORMAL-SCORES.json",
+          "json_keys": [
+            "qualified_risk"
+          ],
+          "sha256": "c137a4055d2aebffe342b47e8d1ed7c145d17ef4079343f06428b29754e01f0a"
+        }
+      ],
+      "observed_sources": [
+        {
+          "line": 160,
+          "path": "codex-rs/hepta-agentd/src/registered_software_outcome.rs",
+          "sha256": "0860b64eddab1e30582a6bae0775b5fd5e891c26265401d9da89c733dd3ff82a",
+          "symbol_or_call": "async fn record_independent_verification("
+        },
+        {
+          "line": 21,
+          "path": "/workspace/scratch/ca1a004c2239/hepta-cell-integrated/experiments/stateful_tool_loop_v2/owner_admission.py",
+          "sha256": "40ddf1f5a4b3f2792a4591947e8689ff6bdd3ccf5869fa771e2fb5b336aebaa7",
+          "symbol_or_call": "def admit("
+        },
+        {
+          "line": 51,
+          "path": "/tmp/hepta-seven-roles-real-source-20261209-v1/verify_hcsn_tool_observations.py",
+          "sha256": "e000971de5a36808b2695f6a48f203e01ab005a4cdf2c3061e60b73667081a32",
+          "symbol_or_call": "def verify_panel("
+        }
+      ],
+      "real_input": "Presealed HCSN token, known target, original SQL exposure and owner-produced response. Separate native registered software observer tracks observed operation.",
+      "real_return": "All 3,072 public bodies and authority-neutral admission audits matched their original SQL records byte for byte. Full vs masked on hidden slots is 77 vs 69 of 256; qualification failed.",
+      "role": "VerificationMetacognition",
+      "unwired_boundary": "Research credit does not mint QualifiedRisk, append a native outcome or provide automatic native model adoption."
+    },
+    {
+      "authority_owner": "Native trainer and signed source/artifact custody distinguish replay, model training and model use. External historical-fit model is read-only.",
+      "capability_contract_instance_proven_in_ordinary_ff4c": false,
+      "declaration": {
+        "line": 22,
+        "path": "/tmp/hepta-seven-roles-real-source-20261209-v1/cell_roles.rs",
+        "sha256": "395df3e3bff41d202eef195038eb98e797034fb31d44eca74220731604ce7d5f",
+        "symbol_or_call": "LearningDevelopment,"
+      },
+      "observed_evidence": [
+        {
+          "actual": 1,
+          "bytes": 7883,
+          "file": "TRAIN-RECEIPT.json",
+          "json_keys": [
+            "fit",
+            "fit",
+            "actual_training_rows"
+          ],
+          "sha256": "09297082a1b3a9bdadacc31e3670886290b7bd259b0df814c19384ff8ddabb3a"
+        },
+        {
+          "actual": "c9a408374a5baa912cc42f4fd71570b6e776ebfede1d522c2c3096dfd370d415",
+          "bytes": 7883,
+          "file": "TRAIN-RECEIPT.json",
+          "json_keys": [
+            "fit",
+            "fit",
+            "returned_readout_sha256"
+          ],
+          "sha256": "09297082a1b3a9bdadacc31e3670886290b7bd259b0df814c19384ff8ddabb3a"
+        },
+        {
+          "actual": "c9a408374a5baa912cc42f4fd71570b6e776ebfede1d522c2c3096dfd370d415",
+          "bytes": 2463,
+          "file": "COLD-RECEIPT.json",
+          "json_keys": [
+            "original",
+            "readout_sha256"
+          ],
+          "sha256": "6c2568394a3020737069f4b75b6a181eaf131be184662c03e6245296360c5585"
+        },
+        {
+          "actual": "c9a408374a5baa912cc42f4fd71570b6e776ebfede1d522c2c3096dfd370d415",
+          "bytes": 18632,
+          "file": "software-learned-task/NORMAL-SCORES.json",
+          "json_keys": [
+            "actual_numerical_return",
+            "readout_sha256"
+          ],
+          "sha256": "c137a4055d2aebffe342b47e8d1ed7c145d17ef4079343f06428b29754e01f0a"
+        },
+        {
+          "actual": 51763,
+          "bytes": 2463,
+          "file": "COLD-RECEIPT.json",
+          "json_keys": [
+            "original",
+            "readout_bytes"
+          ],
+          "sha256": "6c2568394a3020737069f4b75b6a181eaf131be184662c03e6245296360c5585"
+        },
+        {
+          "actual": "NO_ADOPTION",
+          "bytes": 51856,
+          "file": "software-learned-task/RESULT.json",
+          "json_keys": [
+            "adoption"
+          ],
+          "sha256": "8876572adcdd3de728eb8c7b74cb17bd3c3bf0821f5bd5ccd4d9bd5a80071594"
+        }
+      ],
+      "observed_sources": [
+        {
+          "line": 499,
+          "path": "codex-rs/hepta-agentd/src/bin/hepta-learning-research.rs",
+          "sha256": "20a23749d4a1ce3fcd05952bc322d2602831e7a12c0e3af70b03a43c592cc008",
+          "symbol_or_call": "Request::TrainFreshReadout {"
+        },
+        {
+          "line": 858,
+          "path": "codex-rs/hepta-agentd/src/bin/hepta-learning-research.rs",
+          "sha256": "20a23749d4a1ce3fcd05952bc322d2602831e7a12c0e3af70b03a43c592cc008",
+          "symbol_or_call": "Request::RecoverFreshReadout {"
+        },
+        {
+          "line": 49,
+          "path": "codex-rs/hepta-agentd/src/fresh_goal_error_training.rs",
+          "sha256": "47660a55881aec72a6123b973893064029b1fd9ead16e8feb451c6b18600e916",
+          "symbol_or_call": "async fn train_fresh_goal_error_v1("
+        },
+        {
+          "line": 36,
+          "path": "/workspace/scratch/ca1a004c2239/continued-hepta-reports/work/native_hcsn_tool_skill_v2.py",
+          "sha256": "dde3e961ac4e22a65a6653d9b62c343471ce27729bf03edc104d2ee2134c1668",
+          "symbol_or_call": "def model_fit("
+        }
+      ],
+      "real_input": "Native one-row registered training source and preexisting namespace; separately 64 software worlds fit a frozen HCSN ridge readout.",
+      "real_return": "Native TRAIN, COLD and learned numerical scoring use the same 51763-byte readout. Cross-family 7-slot allocation formally held.",
+      "role": "LearningDevelopment",
+      "unwired_boundary": "No native seven-role system update, qualified architecture adoption, or recursively improved operator follows from these outcomes."
+    }
+  ],
+  "same_role_declaration_file_in_projection": false,
+  "schema": "hepta.observed_seven_role_contract_edge_inventory.v1",
+  "two_legitimate_read_only_edges": {
+    "actual_feature_digest_forward_to_score": "37b68f4679e7ce3e8fd4121044e2fdef6ac91438d73eb2d08555a88daf9e2a4f",
+    "cold_model_digest_train_to_cold_to_score": "c9a408374a5baa912cc42f4fd71570b6e776ebfede1d522c2c3096dfd370d415",
+    "independent_hcsn_numerical_to_external_sql_originals": "5d6d063a792925f5e01140a4cf423bca3d47ec5cebd52f35f1d13ff4fa71ec46"
+  },
+  "wall_ns_before_output": 28877655
+}
