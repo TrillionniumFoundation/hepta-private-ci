@@ -87,6 +87,33 @@ pub struct GroupSystem2DecisionV1 {
     pub authority: AuthorityPosture,
 }
 
+/// A checked quote for advisory continuation; never a reservation or execution permit.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct GroupBudgetPreflightV1 {
+    pub selected_candidate_id: String,
+    pub requested_future_micros: u64,
+    pub remaining_micros: u64,
+    pub preflight_digest: Digest32,
+    pub authority: AuthorityPosture,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum GroupBudgetPreflightErrorV1 {
+    InvalidDecisionInput(GroupSystem2Error),
+    DecisionMismatch,
+    UnexpectedAbstentionQuote,
+    ZeroContinuationQuote,
+    QuoteExceedsRemaining { requested: u64, remaining: u64 },
+}
+
+impl fmt::Display for GroupBudgetPreflightErrorV1 {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(formatter, "{self:?}")
+    }
+}
+
+impl StdError for GroupBudgetPreflightErrorV1 {}
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum GroupSystem2Error {
     EmptyId(&'static str),
@@ -128,7 +155,7 @@ pub fn decide_group_continuation_v1(
     trace: &GroupDecisionTraceV1,
     candidates: &[GroupContinuationCandidateV1],
 ) -> Result<GroupSystem2DecisionV1, GroupSystem2Error> {
-    decide_group_continuation(subject, trace, candidates, None)
+    Ok(assess_group_continuation(subject, trace, candidates, None)?.decision)
 }
 
 /// Evaluate the advisory policy only when the declared owner binding matches.
@@ -139,15 +166,69 @@ pub fn decide_bound_group_continuation_v1(
     candidates: &[GroupContinuationCandidateV1],
     subject_binding_digest: Digest32,
 ) -> Result<GroupSystem2DecisionV1, GroupSystem2Error> {
-    decide_group_continuation(subject, trace, candidates, Some(subject_binding_digest))
+    Ok(
+        assess_group_continuation(subject, trace, candidates, Some(subject_binding_digest))?
+            .decision,
+    )
 }
 
-fn decide_group_continuation(
+/// Recompute the owner-bound decision, then compare a separately quoted physical
+/// time cost with the observed remaining budget. The execution owner still has
+/// to reserve and meter real work; a successful quote does not grant authority.
+pub fn preflight_bound_group_future_cost_v1(
+    subject: &GroupNduSubjectV1,
+    trace: &GroupDecisionTraceV1,
+    candidates: &[GroupContinuationCandidateV1],
+    subject_binding_digest: Digest32,
+    decision: &GroupSystem2DecisionV1,
+    requested_future_micros: u64,
+) -> Result<GroupBudgetPreflightV1, GroupBudgetPreflightErrorV1> {
+    let assessment =
+        assess_group_continuation(subject, trace, candidates, Some(subject_binding_digest))
+            .map_err(GroupBudgetPreflightErrorV1::InvalidDecisionInput)?;
+    if &assessment.decision != decision {
+        return Err(GroupBudgetPreflightErrorV1::DecisionMismatch);
+    }
+    match (assessment.abstained, requested_future_micros) {
+        (true, 0) => {}
+        (true, _) => return Err(GroupBudgetPreflightErrorV1::UnexpectedAbstentionQuote),
+        (false, 0) => return Err(GroupBudgetPreflightErrorV1::ZeroContinuationQuote),
+        (false, requested) if requested > assessment.remaining_micros => {
+            return Err(GroupBudgetPreflightErrorV1::QuoteExceedsRemaining {
+                requested,
+                remaining: assessment.remaining_micros,
+            });
+        }
+        (false, _) => {}
+    }
+
+    let mut bytes = b"hepta.ndu.group-budget-preflight.v1\0".to_vec();
+    bytes.extend_from_slice(subject_binding_digest.as_array());
+    bytes.extend_from_slice(assessment.decision.trace_digest.as_array());
+    bytes.extend_from_slice(&assessment.remaining_micros.to_be_bytes());
+    bytes.extend_from_slice(&requested_future_micros.to_be_bytes());
+    push_text_unchecked(&mut bytes, &assessment.decision.selected_candidate_id);
+    Ok(GroupBudgetPreflightV1 {
+        selected_candidate_id: assessment.decision.selected_candidate_id,
+        requested_future_micros,
+        remaining_micros: assessment.remaining_micros,
+        preflight_digest: Digest32::of_bytes(&bytes),
+        authority: AuthorityPosture::DENY_ALL,
+    })
+}
+
+struct GroupContinuationAssessment {
+    decision: GroupSystem2DecisionV1,
+    remaining_micros: u64,
+    abstained: bool,
+}
+
+fn assess_group_continuation(
     subject: &GroupNduSubjectV1,
     trace: &GroupDecisionTraceV1,
     candidates: &[GroupContinuationCandidateV1],
     subject_binding_digest: Option<Digest32>,
-) -> Result<GroupSystem2DecisionV1, GroupSystem2Error> {
+) -> Result<GroupContinuationAssessment, GroupSystem2Error> {
     validate_subject(subject)?;
     if let Some(binding) = subject_binding_digest
         && binding != canonical_group_subject_binding_digest_v1(subject)
@@ -192,20 +273,25 @@ fn decide_group_continuation(
 
     // Only the execution owner can reserve future work. At the existing ceiling
     // this advisory decision cannot recommend another continuation.
-    let budget_remaining = observed_cost_micros < subject.resource_ceiling_micros;
+    // validate_trace already rejects costs above this ceiling.
+    let remaining_micros = subject.resource_ceiling_micros - observed_cost_micros;
     let (selected_candidate, selected_net) = match best_non_abstain {
-        Some((candidate, net)) if budget_remaining && net > 0 && net > abstain_net => {
+        Some((candidate, net)) if remaining_micros > 0 && net > 0 && net > abstain_net => {
             (candidate, net)
         }
         _ => (abstain, abstain_net),
     };
 
     let trace_digest = decision_trace_digest(subject, trace, candidate_digest);
-    Ok(GroupSystem2DecisionV1 {
-        selected_candidate_id: selected_candidate.candidate_id.clone(),
-        net_value_q32: selected_net,
-        trace_digest,
-        authority: AuthorityPosture::DENY_ALL,
+    Ok(GroupContinuationAssessment {
+        decision: GroupSystem2DecisionV1 {
+            selected_candidate_id: selected_candidate.candidate_id.clone(),
+            net_value_q32: selected_net,
+            trace_digest,
+            authority: AuthorityPosture::DENY_ALL,
+        },
+        remaining_micros,
+        abstained: selected_candidate.abstain,
     })
 }
 

@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/qian-qi/hepta-standalone-source-60d150e3/source/tools/hcsn/native_runtime_r20_20261101/independentcheck.py", line 310, in <module>
+    worker(args)
+  File "/home/qian-qi/hepta-standalone-source-60d150e3/source/tools/hcsn/native_runtime_r20_20261101/independentcheck.py", line 275, in worker
+    result = run_case(args.binary.resolve(), source, output / "cases" / f"{index:02}_{number:02}",
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/hepta-standalone-source-60d150e3/source/tools/hcsn/native_runtime_r20_20261101/independentcheck.py", line 247, in run_case
+    assert processes.wait(o) == 0
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

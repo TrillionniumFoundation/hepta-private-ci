@@ -20,6 +20,7 @@ use crate::ParameterCandidateRequestV2;
 use crate::ParameterDeltaV2;
 use crate::ParameterMutationPolicyErrorV1;
 use crate::ParameterMutationPolicyV1;
+use crate::ParameterMutationSurfaceV1;
 use crate::ProposalWindowV2;
 use crate::authorize_parameter_mutation_v1;
 use crate::verify_parameter_mutation_policy_v1;
@@ -122,7 +123,8 @@ impl GeneratorCoverageTerminalV1 {
 /// Coverage proof for the exact bounded search profile consumed by V3.
 ///
 /// `expected_parameter_set_digest` is reconstructed from the union of the actual
-/// signal identities and the explicitly explained gaps. A caller therefore cannot
+/// signal identities and the explicitly explained gaps. That complete set must
+/// cover every learnable parameter in the owner mutation policy, so a caller cannot
 /// manufacture a no-change result by silently omitting a learnable parameter.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct GeneratorCoverageReceiptV1 {
@@ -346,6 +348,23 @@ pub fn build_generator_coverage_receipt_v1(
         .map(|pair| pair[0].parameter_id.to_string())
     {
         return Err(ParameterGeneratorErrorV3::DuplicateCoverageGap(duplicate));
+    }
+    // The owner policy defines the minimum complete set. A caller must not
+    // erase a learnable parameter from both the expected set and its gaps.
+    if let Some(missing) = profile
+        .mutation_policy
+        .rules
+        .iter()
+        .filter(|rule| rule.surface == ParameterMutationSurfaceV1::LearnableParameter)
+        .find(|rule| {
+            expected_parameters
+                .binary_search(&rule.parameter_id)
+                .is_err()
+        })
+    {
+        return Err(ParameterGeneratorErrorV3::MissingCoverageGap(
+            missing.parameter_id.to_string(),
+        ));
     }
     for expected in &expected_parameters {
         if actual.binary_search(expected).is_err()
@@ -954,19 +973,23 @@ mod tests {
 }
 
 #[cfg(test)]
+#[path = "generator_policy_coverage_tests.rs"]
+mod policy_coverage_tests;
+
+#[cfg(test)]
 mod coverage_tests {
     use super::*;
     use crate::ParameterMutationRuleV1;
     use crate::ParameterMutationSurfaceV1;
     use crate::build_parameter_mutation_policy_v1;
 
-    fn id(value: &str) -> StableId {
+    pub(super) fn id(value: &str) -> StableId {
         StableId::new(value).unwrap_or_else(|error| panic!("id {value}: {error}"))
     }
-    fn digest(value: &[u8]) -> Digest32 {
+    pub(super) fn digest(value: &[u8]) -> Digest32 {
         Digest32::of_bytes(value)
     }
-    fn profile_with(
+    pub(super) fn profile_with(
         signals: Vec<ParameterPlasticitySignalV3>,
         scales: Vec<FixedQ32>,
     ) -> ParameterGeneratorProfileV3 {
@@ -1004,7 +1027,7 @@ mod coverage_tests {
             signals,
         }
     }
-    fn signal(parameter: &str) -> ParameterPlasticitySignalV3 {
+    pub(super) fn signal(parameter: &str) -> ParameterPlasticitySignalV3 {
         ParameterPlasticitySignalV3 {
             layer_id: id("layer:coverage"),
             parameter_id: id(parameter),
@@ -1016,7 +1039,10 @@ mod coverage_tests {
             evidence_digest: digest(parameter.as_bytes()),
         }
     }
-    fn gap(parameter: &str, reason: GeneratorCoverageGapReasonV1) -> GeneratorCoverageGapV1 {
+    pub(super) fn gap(
+        parameter: &str,
+        reason: GeneratorCoverageGapReasonV1,
+    ) -> GeneratorCoverageGapV1 {
         GeneratorCoverageGapV1 {
             parameter_id: id(parameter),
             reason,
@@ -1045,7 +1071,7 @@ mod coverage_tests {
         );
         verify_generator_coverage_receipt_v1(&profile, &generated, &receipt).expect("verify");
 
-        let mut changed = receipt.clone();
+        let mut changed = receipt;
         changed.owner_frontier_digest = digest(b"other-frontier");
         assert_eq!(
             verify_generator_coverage_receipt_v1(&profile, &generated, &changed),

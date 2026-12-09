@@ -1,0 +1,668 @@
+{
+  "candidate": "78f8c7e74c6b86c728c94bc7bb9516d30d76f7a1",
+  "tree": "f0a5b7ad46693910bf9ed2b94603a52ae9917713",
+  "binary_sha256": "3bcc74e3e0a6a48089223e17cf3412dde9a7dc8d77a726351aa9cf6a93edb39b",
+  "cases": [
+    {
+      "name": "positive",
+      "command": [
+        "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/target/debug/ndu-generation-rollout",
+        "d454bec656d32723404961023ed9cb3c37221687c40b498a57b3eefa93c4c5f4",
+        "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d",
+        "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.004274909384548664,
+      "stdin_bytes": 703,
+      "stdin_sha256": "184f5c946a36aeed4b3fb92e19ec3fbab1122c23d7b2ff92720e7239833efe9d",
+      "stdout_sha256": "245485298e0fe3d2bbfee1e800d771d2a327c1279554805ca1cf41ea23c29961",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt": {
+        "schema": "hepta.ndu.generation-rollout-receipt.v1",
+        "input_digest": "184f5c946a36aeed4b3fb92e19ec3fbab1122c23d7b2ff92720e7239833efe9d",
+        "objective_digest": "d454bec656d32723404961023ed9cb3c37221687c40b498a57b3eefa93c4c5f4",
+        "source_bundle_digest": "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d",
+        "model_snapshot_digest": "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4",
+        "episode_id": "episode:heldout-1",
+        "subject_class": "Episode",
+        "generation": 1,
+        "required_modality_mask": 3,
+        "disposition": "UniqueParetoRecommendation",
+        "advisory_recommendation": "joint",
+        "utility_profile_digest": "11eee9996fe42bb996c180caf29373ec2b00c4f9ac8d64a971f3104071c683fe",
+        "evaluation_policy_digest": "e66894439c399abfce7a92c6028c40621ec0c5d08730565a3da829abb16ddb5a",
+        "evaluation_digest_v2": "a812b5e603d438c6d55a36f9b46874009f7c9b3a2680be0948bd1d7d5ce48c46",
+        "evaluated_candidates": [
+          {
+            "candidate_id": "abstain",
+            "utility_q32": 0,
+            "risk_q32": 0,
+            "resource_q32": {
+              "resource.measured_seconds": 0,
+              "resource.modeled_units": 0
+            },
+            "support_digest": "d94af84e3aebd14e79b839f031f37539f1ce8a528d89065e6b55873a2d845333"
+          },
+          {
+            "candidate_id": "joint",
+            "utility_q32": 2147483648,
+            "risk_q32": 1073741824,
+            "resource_q32": {
+              "resource.measured_seconds": 530242872,
+              "resource.modeled_units": 17179869184
+            },
+            "support_digest": "a36b38d0ac7ee6bbb70247f3121cd1fed7224384416a75f597498f10b772964f"
+          }
+        ],
+        "rejected_candidates": [],
+        "native_policy_evaluator": true,
+        "observation_attestation_verified": false,
+        "production_authority": false,
+        "authority": "DENY_ALL"
+      }
+    },
+    {
+      "name": "exact-replay",
+      "command": [
+        "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/target/debug/ndu-generation-rollout",
+        "d454bec656d32723404961023ed9cb3c37221687c40b498a57b3eefa93c4c5f4",
+        "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d",
+        "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.0035370937548577785,
+      "stdin_bytes": 703,
+      "stdin_sha256": "184f5c946a36aeed4b3fb92e19ec3fbab1122c23d7b2ff92720e7239833efe9d",
+      "stdout_sha256": "245485298e0fe3d2bbfee1e800d771d2a327c1279554805ca1cf41ea23c29961",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt": {
+        "schema": "hepta.ndu.generation-rollout-receipt.v1",
+        "input_digest": "184f5c946a36aeed4b3fb92e19ec3fbab1122c23d7b2ff92720e7239833efe9d",
+        "objective_digest": "d454bec656d32723404961023ed9cb3c37221687c40b498a57b3eefa93c4c5f4",
+        "source_bundle_digest": "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d",
+        "model_snapshot_digest": "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4",
+        "episode_id": "episode:heldout-1",
+        "subject_class": "Episode",
+        "generation": 1,
+        "required_modality_mask": 3,
+        "disposition": "UniqueParetoRecommendation",
+        "advisory_recommendation": "joint",
+        "utility_profile_digest": "11eee9996fe42bb996c180caf29373ec2b00c4f9ac8d64a971f3104071c683fe",
+        "evaluation_policy_digest": "e66894439c399abfce7a92c6028c40621ec0c5d08730565a3da829abb16ddb5a",
+        "evaluation_digest_v2": "a812b5e603d438c6d55a36f9b46874009f7c9b3a2680be0948bd1d7d5ce48c46",
+        "evaluated_candidates": [
+          {
+            "candidate_id": "abstain",
+            "utility_q32": 0,
+            "risk_q32": 0,
+            "resource_q32": {
+              "resource.measured_seconds": 0,
+              "resource.modeled_units": 0
+            },
+            "support_digest": "d94af84e3aebd14e79b839f031f37539f1ce8a528d89065e6b55873a2d845333"
+          },
+          {
+            "candidate_id": "joint",
+            "utility_q32": 2147483648,
+            "risk_q32": 1073741824,
+            "resource_q32": {
+              "resource.measured_seconds": 530242872,
+              "resource.modeled_units": 17179869184
+            },
+            "support_digest": "a36b38d0ac7ee6bbb70247f3121cd1fed7224384416a75f597498f10b772964f"
+          }
+        ],
+        "rejected_candidates": [],
+        "native_policy_evaluator": true,
+        "observation_attestation_verified": false,
+        "production_authority": false,
+        "authority": "DENY_ALL"
+      }
+    },
+    {
+      "name": "changed-wall-measurement",
+      "command": [
+        "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/target/debug/ndu-generation-rollout",
+        "d454bec656d32723404961023ed9cb3c37221687c40b498a57b3eefa93c4c5f4",
+        "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d",
+        "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.0033382540568709373,
+      "stdin_bytes": 703,
+      "stdin_sha256": "d0a43447bcbe08dbc576c2fd8de582fd20830746c963da1f4620e28f49860f50",
+      "stdout_sha256": "93efe3b5441948605524300eaa4a367fee21502fc4945e17ed711a8b00da0ebc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt": {
+        "schema": "hepta.ndu.generation-rollout-receipt.v1",
+        "input_digest": "d0a43447bcbe08dbc576c2fd8de582fd20830746c963da1f4620e28f49860f50",
+        "objective_digest": "d454bec656d32723404961023ed9cb3c37221687c40b498a57b3eefa93c4c5f4",
+        "source_bundle_digest": "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d",
+        "model_snapshot_digest": "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4",
+        "episode_id": "episode:heldout-1",
+        "subject_class": "Episode",
+        "generation": 1,
+        "required_modality_mask": 3,
+        "disposition": "UniqueParetoRecommendation",
+        "advisory_recommendation": "joint",
+        "utility_profile_digest": "11eee9996fe42bb996c180caf29373ec2b00c4f9ac8d64a971f3104071c683fe",
+        "evaluation_policy_digest": "e66894439c399abfce7a92c6028c40621ec0c5d08730565a3da829abb16ddb5a",
+        "evaluation_digest_v2": "1baa4567635b93b3f322726a8295029d26740084d7ef0776ab3be12eb68dfa3f",
+        "evaluated_candidates": [
+          {
+            "candidate_id": "abstain",
+            "utility_q32": 0,
+            "risk_q32": 0,
+            "resource_q32": {
+              "resource.measured_seconds": 0,
+              "resource.modeled_units": 0
+            },
+            "support_digest": "5e7b7123f6d93d4bb21312690f023838ccff29b397113d0f283201d7ad956182"
+          },
+          {
+            "candidate_id": "joint",
+            "utility_q32": 2147483648,
+            "risk_q32": 1073741824,
+            "resource_q32": {
+              "resource.measured_seconds": 530242876,
+              "resource.modeled_units": 17179869184
+            },
+            "support_digest": "18b5fc54c87a7e80424f605ef2df7d78e8a137ea1e7b803b46ca089c5eb98f55"
+          }
+        ],
+        "rejected_candidates": [],
+        "native_policy_evaluator": true,
+        "observation_attestation_verified": false,
+        "production_authority": false,
+        "authority": "DENY_ALL"
+      }
+    },
+    {
+      "name": "missing-modality",
+      "command": [
+        "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/target/debug/ndu-generation-rollout",
+        "d454bec656d32723404961023ed9cb3c37221687c40b498a57b3eefa93c4c5f4",
+        "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d",
+        "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.0032604290172457695,
+      "stdin_bytes": 703,
+      "stdin_sha256": "348b4cc124d09652d21f955b052e03d262c233863c92ccc1a1c8662e39d96b7a",
+      "stdout_sha256": "8f518f760f19c4907c91b1697203a264a944aaf78fec35780509c0a6943ba6f2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt": {
+        "schema": "hepta.ndu.generation-rollout-receipt.v1",
+        "input_digest": "348b4cc124d09652d21f955b052e03d262c233863c92ccc1a1c8662e39d96b7a",
+        "objective_digest": "d454bec656d32723404961023ed9cb3c37221687c40b498a57b3eefa93c4c5f4",
+        "source_bundle_digest": "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d",
+        "model_snapshot_digest": "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4",
+        "episode_id": "episode:heldout-1",
+        "subject_class": "Episode",
+        "generation": 1,
+        "required_modality_mask": 3,
+        "disposition": "InfeasibleExplicitAbstain",
+        "advisory_recommendation": "abstain",
+        "utility_profile_digest": "11eee9996fe42bb996c180caf29373ec2b00c4f9ac8d64a971f3104071c683fe",
+        "evaluation_policy_digest": "e66894439c399abfce7a92c6028c40621ec0c5d08730565a3da829abb16ddb5a",
+        "evaluation_digest_v2": "7a40b9b475dd58f5ca47e358965396e16e4879e1778e20158cf3691243ec41b9",
+        "evaluated_candidates": [
+          {
+            "candidate_id": "abstain",
+            "utility_q32": 0,
+            "risk_q32": 0,
+            "resource_q32": {
+              "resource.measured_seconds": 0,
+              "resource.modeled_units": 0
+            },
+            "support_digest": "6d0d6d9d909c299b034ff91ae51eae3b8213a8e56687e62c711163c4e492e34b"
+          }
+        ],
+        "rejected_candidates": [
+          {
+            "candidate_id": "joint",
+            "reasons": [
+              "HardConstraintViolation"
+            ]
+          }
+        ],
+        "native_policy_evaluator": true,
+        "observation_attestation_verified": false,
+        "production_authority": false,
+        "authority": "DENY_ALL"
+      }
+    },
+    {
+      "name": "hard-violation",
+      "command": [
+        "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/target/debug/ndu-generation-rollout",
+        "d454bec656d32723404961023ed9cb3c37221687c40b498a57b3eefa93c4c5f4",
+        "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d",
+        "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.0029148967005312443,
+      "stdin_bytes": 709,
+      "stdin_sha256": "3bc652aa809aca0e21af5981a44a25605fce18842a35369d73f809b076248eb5",
+      "stdout_sha256": "24ed33d9255b441e7729838725f547ce9aed7684b932d39795e7f4b2921d4aa8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt": {
+        "schema": "hepta.ndu.generation-rollout-receipt.v1",
+        "input_digest": "3bc652aa809aca0e21af5981a44a25605fce18842a35369d73f809b076248eb5",
+        "objective_digest": "d454bec656d32723404961023ed9cb3c37221687c40b498a57b3eefa93c4c5f4",
+        "source_bundle_digest": "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d",
+        "model_snapshot_digest": "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4",
+        "episode_id": "episode:heldout-1",
+        "subject_class": "Episode",
+        "generation": 1,
+        "required_modality_mask": 3,
+        "disposition": "InfeasibleExplicitAbstain",
+        "advisory_recommendation": "abstain",
+        "utility_profile_digest": "11eee9996fe42bb996c180caf29373ec2b00c4f9ac8d64a971f3104071c683fe",
+        "evaluation_policy_digest": "e66894439c399abfce7a92c6028c40621ec0c5d08730565a3da829abb16ddb5a",
+        "evaluation_digest_v2": "995a119310589fcf24b3347ea8aadc5f05be923e10c586b54fad40aa51e7c6b2",
+        "evaluated_candidates": [
+          {
+            "candidate_id": "abstain",
+            "utility_q32": 0,
+            "risk_q32": 0,
+            "resource_q32": {
+              "resource.measured_seconds": 0,
+              "resource.modeled_units": 0
+            },
+            "support_digest": "cdda44b8dc8d3294ce103f79da3eceacfe72142ce21782c927ac23575ef3cd3f"
+          }
+        ],
+        "rejected_candidates": [
+          {
+            "candidate_id": "joint",
+            "reasons": [
+              "HardConstraintViolation"
+            ]
+          }
+        ],
+        "native_policy_evaluator": true,
+        "observation_attestation_verified": false,
+        "production_authority": false,
+        "authority": "DENY_ALL"
+      }
+    },
+    {
+      "name": "modeled-ceiling",
+      "command": [
+        "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/target/debug/ndu-generation-rollout",
+        "d454bec656d32723404961023ed9cb3c37221687c40b498a57b3eefa93c4c5f4",
+        "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d",
+        "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.0027252137660980225,
+      "stdin_bytes": 704,
+      "stdin_sha256": "f9f2071b8ce5934f487e4f68abbc6d057d2954bb3710b457dbf441dcca8ad3b1",
+      "stdout_sha256": "b40bb054fb2db890d92b57beb0896dba93a25c0e9cdf5d2d08081d972db693eb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt": {
+        "schema": "hepta.ndu.generation-rollout-receipt.v1",
+        "input_digest": "f9f2071b8ce5934f487e4f68abbc6d057d2954bb3710b457dbf441dcca8ad3b1",
+        "objective_digest": "d454bec656d32723404961023ed9cb3c37221687c40b498a57b3eefa93c4c5f4",
+        "source_bundle_digest": "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d",
+        "model_snapshot_digest": "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4",
+        "episode_id": "episode:heldout-1",
+        "subject_class": "Episode",
+        "generation": 1,
+        "required_modality_mask": 3,
+        "disposition": "InfeasibleExplicitAbstain",
+        "advisory_recommendation": "abstain",
+        "utility_profile_digest": "11eee9996fe42bb996c180caf29373ec2b00c4f9ac8d64a971f3104071c683fe",
+        "evaluation_policy_digest": "e66894439c399abfce7a92c6028c40621ec0c5d08730565a3da829abb16ddb5a",
+        "evaluation_digest_v2": "6d97be4daa132c13986df2c88436f1c05f8ac922346d95e0c1dc528a6ff1fc7c",
+        "evaluated_candidates": [
+          {
+            "candidate_id": "abstain",
+            "utility_q32": 0,
+            "risk_q32": 0,
+            "resource_q32": {
+              "resource.measured_seconds": 0,
+              "resource.modeled_units": 0
+            },
+            "support_digest": "9b468ac1bf894db0749a8bd50bf7e763f4f39098f968cc3a90b4f18de61a58d9"
+          }
+        ],
+        "rejected_candidates": [
+          {
+            "candidate_id": "joint",
+            "reasons": [
+              "ResourceCeilingExceeded"
+            ]
+          }
+        ],
+        "native_policy_evaluator": true,
+        "observation_attestation_verified": false,
+        "production_authority": false,
+        "authority": "DENY_ALL"
+      }
+    },
+    {
+      "name": "wall-ceiling",
+      "command": [
+        "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/target/debug/ndu-generation-rollout",
+        "d454bec656d32723404961023ed9cb3c37221687c40b498a57b3eefa93c4c5f4",
+        "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d",
+        "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.003080167341977358,
+      "stdin_bytes": 704,
+      "stdin_sha256": "3e210ee05728c00014f2289b4e6f9947efc99bd844f5e40f30de9da26220c81e",
+      "stdout_sha256": "aa35250f44f61d241a6179e1c226dd3c55fae715def92f156e8cea659504fd17",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt": {
+        "schema": "hepta.ndu.generation-rollout-receipt.v1",
+        "input_digest": "3e210ee05728c00014f2289b4e6f9947efc99bd844f5e40f30de9da26220c81e",
+        "objective_digest": "d454bec656d32723404961023ed9cb3c37221687c40b498a57b3eefa93c4c5f4",
+        "source_bundle_digest": "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d",
+        "model_snapshot_digest": "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4",
+        "episode_id": "episode:heldout-1",
+        "subject_class": "Episode",
+        "generation": 1,
+        "required_modality_mask": 3,
+        "disposition": "InfeasibleExplicitAbstain",
+        "advisory_recommendation": "abstain",
+        "utility_profile_digest": "11eee9996fe42bb996c180caf29373ec2b00c4f9ac8d64a971f3104071c683fe",
+        "evaluation_policy_digest": "e66894439c399abfce7a92c6028c40621ec0c5d08730565a3da829abb16ddb5a",
+        "evaluation_digest_v2": "61a1c245883d2c82559ce0c371ad4112dcb90fd0779977feec863c59ae8bc347",
+        "evaluated_candidates": [
+          {
+            "candidate_id": "abstain",
+            "utility_q32": 0,
+            "risk_q32": 0,
+            "resource_q32": {
+              "resource.measured_seconds": 0,
+              "resource.modeled_units": 0
+            },
+            "support_digest": "5c4a9994c2b87b6101203d19d14fa505996a23bb72eb477b7059125df20ddb63"
+          }
+        ],
+        "rejected_candidates": [
+          {
+            "candidate_id": "joint",
+            "reasons": [
+              "ResourceCeilingExceeded"
+            ]
+          }
+        ],
+        "native_policy_evaluator": true,
+        "observation_attestation_verified": false,
+        "production_authority": false,
+        "authority": "DENY_ALL"
+      }
+    },
+    {
+      "name": "risk-ceiling",
+      "command": [
+        "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/target/debug/ndu-generation-rollout",
+        "d454bec656d32723404961023ed9cb3c37221687c40b498a57b3eefa93c4c5f4",
+        "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d",
+        "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.0026106350123882294,
+      "stdin_bytes": 703,
+      "stdin_sha256": "9495e5395a132983bf495fc0ba56db7fd298b98869c8a6d498cd7b708b582a89",
+      "stdout_sha256": "d4fa0dde952bec6bbe5eab863df562285e29efa391ffd7a1cde92afa11917a19",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt": {
+        "schema": "hepta.ndu.generation-rollout-receipt.v1",
+        "input_digest": "9495e5395a132983bf495fc0ba56db7fd298b98869c8a6d498cd7b708b582a89",
+        "objective_digest": "d454bec656d32723404961023ed9cb3c37221687c40b498a57b3eefa93c4c5f4",
+        "source_bundle_digest": "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d",
+        "model_snapshot_digest": "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4",
+        "episode_id": "episode:heldout-1",
+        "subject_class": "Episode",
+        "generation": 1,
+        "required_modality_mask": 3,
+        "disposition": "InfeasibleExplicitAbstain",
+        "advisory_recommendation": "abstain",
+        "utility_profile_digest": "11eee9996fe42bb996c180caf29373ec2b00c4f9ac8d64a971f3104071c683fe",
+        "evaluation_policy_digest": "e66894439c399abfce7a92c6028c40621ec0c5d08730565a3da829abb16ddb5a",
+        "evaluation_digest_v2": "138ba9d6103fa6448e3a50c2b087af7db860186949c4e9c14e6e4a2d7fbfc155",
+        "evaluated_candidates": [
+          {
+            "candidate_id": "abstain",
+            "utility_q32": 0,
+            "risk_q32": 0,
+            "resource_q32": {
+              "resource.measured_seconds": 0,
+              "resource.modeled_units": 0
+            },
+            "support_digest": "6b17588865481b10f1e6abc1a01ce8c2270533997989e608f7de88fdd176d728"
+          }
+        ],
+        "rejected_candidates": [
+          {
+            "candidate_id": "joint",
+            "reasons": [
+              "RiskCeilingExceeded"
+            ]
+          }
+        ],
+        "native_policy_evaluator": true,
+        "observation_attestation_verified": false,
+        "production_authority": false,
+        "authority": "DENY_ALL"
+      }
+    },
+    {
+      "name": "scope-transplant",
+      "command": [
+        "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/target/debug/ndu-generation-rollout",
+        "d454bec656d32723404961023ed9cb3c37221687c40b498a57b3eefa93c4c5f4",
+        "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d",
+        "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4"
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 0.0020914189517498016,
+      "stdin_bytes": 703,
+      "stdin_sha256": "033bcf3cafc26681780cfd46c5a5a799270c8c19c6b19b5c7dc87fedc01eec01",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "866d19ae229527bbf2b2dc18617248d6bbb3035a08f56984544551fd89475f4d",
+      "receipt": null
+    },
+    {
+      "name": "abstain-missing",
+      "command": [
+        "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/target/debug/ndu-generation-rollout",
+        "d454bec656d32723404961023ed9cb3c37221687c40b498a57b3eefa93c4c5f4",
+        "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d",
+        "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4"
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 0.0021143420599400997,
+      "stdin_bytes": 536,
+      "stdin_sha256": "73d1bf1b7b52f65c021f9c335d2c668be6bbdea05f4f0e7a9be08d996cec4bf9",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "ab5ff375a0f88c5a3f6036fc1ff9ea45c95c7617aa53ce106031c6dea061a7d8",
+      "receipt": null
+    },
+    {
+      "name": "abstain-hidden-effect",
+      "command": [
+        "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/target/debug/ndu-generation-rollout",
+        "d454bec656d32723404961023ed9cb3c37221687c40b498a57b3eefa93c4c5f4",
+        "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d",
+        "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4"
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 0.002736691851168871,
+      "stdin_bytes": 703,
+      "stdin_sha256": "211fe2a9b7926a87f2eac8c27282f25f87d86a29eac0abbb9d9d776531876330",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "1008f654acf05b641797ada79de6cd411488b40dbaec2c2f04c572ee8089d11a",
+      "receipt": null
+    },
+    {
+      "name": "zero-active-time",
+      "command": [
+        "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/target/debug/ndu-generation-rollout",
+        "d454bec656d32723404961023ed9cb3c37221687c40b498a57b3eefa93c4c5f4",
+        "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d",
+        "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4"
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 0.002114368136972189,
+      "stdin_bytes": 695,
+      "stdin_sha256": "501592795364ab4a421e710d9dcb8682cc69daa48f6915f9877f02e6ebdfa2a6",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "c83fad643a96b95103797f57def1d0ba3c301f8cbb740b44794edf0d5df96f62",
+      "receipt": null
+    },
+    {
+      "name": "duplicate-support",
+      "command": [
+        "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/target/debug/ndu-generation-rollout",
+        "d454bec656d32723404961023ed9cb3c37221687c40b498a57b3eefa93c4c5f4",
+        "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d",
+        "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4"
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 0.0025045471265912056,
+      "stdin_bytes": 894,
+      "stdin_sha256": "e58bdba29fb16d74b6ea4eac5b958b9e03c93a182f9b3a8e2371cf5710453128",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "8598d5d6999e5b6e97b8be65c3f2d5692d1ed10cfd3b9c6d609ecae6e441aedf",
+      "receipt": null
+    },
+    {
+      "name": "noncanonical-number",
+      "command": [
+        "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/target/debug/ndu-generation-rollout",
+        "d454bec656d32723404961023ed9cb3c37221687c40b498a57b3eefa93c4c5f4",
+        "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d",
+        "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4"
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 0.002125999890267849,
+      "stdin_bytes": 704,
+      "stdin_sha256": "633d92b16cb9e935f4b495d216cf8e959e61527841190fefb9a2ccd77bfbc0c8",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "ec679c3cd576b077e258f1f291105c36b448842272e5e148d488517b71be9694",
+      "receipt": null
+    },
+    {
+      "name": "extra-line",
+      "command": [
+        "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/target/debug/ndu-generation-rollout",
+        "d454bec656d32723404961023ed9cb3c37221687c40b498a57b3eefa93c4c5f4",
+        "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d",
+        "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4"
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 0.0019096932373940945,
+      "stdin_bytes": 704,
+      "stdin_sha256": "97ade1a1ee20d97365f11b74405ae6c9e9e915a137f8e522f2c65e4f243aba39",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "fa077aeb3e6496dc53cd47d3764f97d0e7345d99ee32f875b6e8366b64e89c38",
+      "receipt": null
+    },
+    {
+      "name": "crlf",
+      "command": [
+        "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/target/debug/ndu-generation-rollout",
+        "d454bec656d32723404961023ed9cb3c37221687c40b498a57b3eefa93c4c5f4",
+        "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d",
+        "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4"
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 0.0017947973683476448,
+      "stdin_bytes": 707,
+      "stdin_sha256": "a8636752c62b4946cd4e0aa331988e5951e75ee90630eaf4ca557665af72489b",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "ec1587c41c34590167ad0d4f6c906368641da7d030c620e74c00db32a7561924",
+      "receipt": null
+    },
+    {
+      "name": "non-ascii",
+      "command": [
+        "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/target/debug/ndu-generation-rollout",
+        "d454bec656d32723404961023ed9cb3c37221687c40b498a57b3eefa93c4c5f4",
+        "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d",
+        "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4"
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 0.0017324727959930897,
+      "stdin_bytes": 704,
+      "stdin_sha256": "a98cb500b5c3dfb0abf288c4f28c32912735ec5b48da5d1c500d4f0a46ec9130",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "ec1587c41c34590167ad0d4f6c906368641da7d030c620e74c00db32a7561924",
+      "receipt": null
+    },
+    {
+      "name": "oversize",
+      "command": [
+        "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/target/debug/ndu-generation-rollout",
+        "d454bec656d32723404961023ed9cb3c37221687c40b498a57b3eefa93c4c5f4",
+        "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d",
+        "9372c470eeadd5ecd9c3c74c2b3cb633f8e2f2fad799250a0f70d652b6b825e4"
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 0.005607554689049721,
+      "stdin_bytes": 1048577,
+      "stdin_sha256": "154b8ed3c2383ce429058768595935faf7851b5c38db2b1732594be1d88bc05a",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "ec1587c41c34590167ad0d4f6c906368641da7d030c620e74c00db32a7561924",
+      "receipt": null
+    },
+    {
+      "name": "pin-mismatch",
+      "command": [
+        "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/target/debug/ndu-generation-rollout",
+        "d454bec656d32723404961023ed9cb3c37221687c40b498a57b3eefa93c4c5f4",
+        "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d",
+        "85e5200908b8043b7be4d8da2495725ba2ef2d74dcdfe79c7d9709cb11d01681"
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 0.002446048893034458,
+      "stdin_bytes": 703,
+      "stdin_sha256": "184f5c946a36aeed4b3fb92e19ec3fbab1122c23d7b2ff92720e7239833efe9d",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "f47c393abda5d96dad68e82c60efa44c0ec4b3826bb7a33f5f29354f84188950",
+      "receipt": null
+    }
+  ],
+  "case_count": 19,
+  "passed": true,
+  "source_clean": true,
+  "command_records": [
+    {
+      "label": "ndu-all-tests",
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-ndu"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 33.69313733186573,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "b25dc8e4a160cb5218ae7535971c0262b6128b142a16e7e34ac1f2c137c5788a"
+    },
+    {
+      "label": "ndu-cli-build",
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "-p",
+        "codex-hepta-ndu",
+        "--bin",
+        "ndu-generation-rollout"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.4063398111611605,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "a5ebb8b1846b4de860d3e94a8b95b6cf32d44f269fc9d8c35f3493828a4bd845"
+    }
+  ],
+  "elapsed_seconds": 36.4169262079522,
+  "scope": "Native offline adapter and complete NDU crate tests; no production model, dispatch, or historical scientific campaign claim"
+}

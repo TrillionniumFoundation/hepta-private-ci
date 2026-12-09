@@ -1,0 +1,272 @@
+{
+  "base": "647cdf9bc57c8a08c09aaf338ed848998f9c55bf",
+  "native_toolchain": "Rust 1.96.0 x86_64-unknown-linux-gnu",
+  "command": {
+    "command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-plasticity",
+      "--locked",
+      "--offline",
+      "--test-threads",
+      "2"
+    ],
+    "cwd": "/home/qian-qi/hepta-differentiation-60d150e3-v1/worktree/codex-rs",
+    "exit_code": 0,
+    "seconds": 178.564,
+    "target": "/home/qian-qi/hepta-differentiation-60d150e3-v1/target"
+  },
+  "test_process_job_id": "1a25b7c9016-e37d-23a03",
+  "nextest_run_id": "805fd133-b401-4342-877e-03ad36e06ca1",
+  "test_command_exit_code": 0,
+  "outer_runner_exit_code": 1,
+  "outer_runner_error": "Post-test evidence collector expected one JUnit file; its candidate location contained none. Test command already returned 0. No test retry was performed.",
+  "postprocessing": "Read existing complete PASS/summary log; confirmed 98 unique PASS records and all 19 original test names. Rechecked source hashes and original workspace/lock bytes.",
+  "testcase_count": 98,
+  "passed": 98,
+  "failed": 0,
+  "skipped": 0,
+  "retried": 0,
+  "original_donor_tests_passed": {
+    "persistent_demand_is_order_independent_within_a_window_and_authority_free": "differentiation_demand::tests::persistent_demand_is_order_independent_within_a_window_and_authority_free",
+    "repeated_windows_tasks_or_source_observations_cannot_create_persistence": "differentiation_demand::tests::repeated_windows_tasks_or_source_observations_cannot_create_persistence",
+    "a_transient_spike_or_underpowered_window_retains_the_parent": "differentiation_demand::tests::a_transient_spike_or_underpowered_window_retains_the_parent",
+    "a_persistent_partition_can_justify_a_study_even_with_low_error": "differentiation_demand::tests::a_persistent_partition_can_justify_a_study_even_with_low_error",
+    "chronology_parent_partition_and_holdout_leakage_are_checked": "differentiation_demand::tests::chronology_parent_partition_and_holdout_leakage_are_checked",
+    "freeze_rejects_posthoc_policy_duplicate_panels_and_time_overflow": "differentiation_demand::tests::freeze_rejects_posthoc_policy_duplicate_panels_and_time_overflow",
+    "distinct_labels_do_not_hide_shared_identity_key_credential_or_controller": "differentiation_demand::tests::distinct_labels_do_not_hide_shared_identity_key_credential_or_controller",
+    "six_arm_study_recommends_only_owner_review_and_enters_existing_proposal_owner": "differentiation_study::tests::six_arm_study_recommends_only_owner_review_and_enters_existing_proposal_owner",
+    "every_required_comparator_must_be_present_and_be_beaten": "differentiation_study::tests::every_required_comparator_must_be_present_and_be_beaten",
+    "failed_requests_stay_in_the_denominator_and_pending_is_not_failure_or_success": "differentiation_study::tests::failed_requests_stay_in_the_denominator_and_pending_is_not_failure_or_success",
+    "retention_is_against_the_frozen_parent_even_if_continued_training_also_forgets": "differentiation_study::tests::retention_is_against_the_frozen_parent_even_if_continued_training_also_forgets",
+    "migration_cannot_erase_newly_learned_old_task_improvements": "differentiation_study::tests::migration_cannot_erase_newly_learned_old_task_improvements",
+    "every_cost_category_is_required_bounded_and_included_in_checked_arithmetic": "differentiation_study::tests::every_cost_category_is_required_bounded_and_included_in_checked_arithmetic",
+    "costs_inside_the_budget_can_still_remove_the_candidates_net_benefit": "differentiation_study::tests::costs_inside_the_budget_can_still_remove_the_candidates_net_benefit",
+    "one_source_record_cannot_impersonate_multiple_costs_outcomes_training_or_demand": "differentiation_study::tests::one_source_record_cannot_impersonate_multiple_costs_outcomes_training_or_demand",
+    "parent_compatibility_isolation_and_chronology_cannot_be_changed_after_freeze": "differentiation_study::tests::parent_compatibility_isolation_and_chronology_cannot_be_changed_after_freeze",
+    "migration_requires_quiescent_old_writers_known_effects_and_exact_rollback": "differentiation_study::tests::migration_requires_quiescent_old_writers_known_effects_and_exact_rollback",
+    "topology_bridge_rejects_parent_generation_actor_window_and_evidence_rebinding": "differentiation_study::tests::topology_bridge_rejects_parent_generation_actor_window_and_evidence_rebinding",
+    "weak_demand_or_regressed_results_cannot_enter_the_topology_bridge": "differentiation_study::tests::weak_demand_or_regressed_results_cannot_enter_the_topology_bridge"
+  },
+  "source_blobs": {
+    "codex-rs/hepta-plasticity/src/differentiation_demand.rs": {
+      "blob": "2bf930c4731f0a6ffa9b442991e09e29993d2a6e",
+      "bytes": 7141,
+      "sha256": "ca0b5468b4a5603b8c8fe84a55657987982321aa8af9eb8f3f1419f33eebd206"
+    },
+    "codex-rs/hepta-plasticity/src/differentiation_demand_tests.rs": {
+      "blob": "08334993e443699e59a20d7c96cf3de3ad7b2cdb",
+      "bytes": 6336,
+      "sha256": "fcbdffa2e8537cfbe028bd6020858134ceba3624c8805ed985061a1d6588703d"
+    },
+    "codex-rs/hepta-plasticity/src/differentiation_observations.rs": {
+      "blob": "87d8968509765221c19df590218ade2edaf0746a",
+      "bytes": 3718,
+      "sha256": "ed5ead677670470d8c25612b47e38bbf9fe907a4500cf397deb580b68ab41bc3"
+    },
+    "codex-rs/hepta-plasticity/src/differentiation_plan.rs": {
+      "blob": "6090ea86556b0a9bb0b480febabf1784f3734be9",
+      "bytes": 7771,
+      "sha256": "cbb5033a7ab4eb5b5d2550880102936563568caeb5cef9430ff667df2af45cf8"
+    },
+    "codex-rs/hepta-plasticity/src/differentiation_study.rs": {
+      "blob": "441486e350246793391647a0c52f317f2a638432",
+      "bytes": 15959,
+      "sha256": "615b9ff52bc8ffcbc61e619006cdbadf74e4bac772060d2e053faa0afbc1eb2b"
+    },
+    "codex-rs/hepta-plasticity/src/differentiation_study_tests.rs": {
+      "blob": "8a132d863f3ea0c6902fbc61574cd2361b1fb0fe",
+      "bytes": 20711,
+      "sha256": "36232931ed5721309b4251ebd152f3a0ae5f1f228d23f91c366a8f1c94223c62"
+    },
+    "codex-rs/hepta-plasticity/src/differentiation_test_support.rs": {
+      "blob": "bf2a1fefdfac94c08570feb62767168abf5a3659",
+      "bytes": 4450,
+      "sha256": "c47d5ce8d9b03e79c63f00bf6eb55d26dd58725811dc9ad52b1a298ba000ad77"
+    },
+    "codex-rs/hepta-plasticity/src/differentiation_topology.rs": {
+      "blob": "ea16fc2cc401e69e23ac83c83c089bfcd5941838",
+      "bytes": 3574,
+      "sha256": "5db6b1750b4f9ef93c104c26d2c72f1a9304312b431e4e00001d16cbe16fb40f"
+    },
+    "codex-rs/hepta-plasticity/src/differentiation_types.rs": {
+      "blob": "e552de424f1b4d8f5bde13ef721576def26c6f2b",
+      "bytes": 8201,
+      "sha256": "d4e5390607677fa6074b974bc2db444262e2d55d97b7d585d682419ed3635845"
+    },
+    "codex-rs/hepta-plasticity/src/lib.rs": {
+      "blob": "8c5a143ab624b79e7f75ca5815238702287c18ae",
+      "bytes": 10405,
+      "sha256": "fa59902b53916a07ecdd87436a25dc5a2ab141b501a8722f96f33cad640f2338"
+    }
+  },
+  "workspace_context": {
+    "codex-rs/Cargo.toml": {
+      "blob": "e8e5086b3f03d02f6bf3b7016e9509fd1ef23a26",
+      "sha256": "f3a73c039bd5eabb86e4bd8cb526f06e196ba4d55aaed6f226522e6b825d8876"
+    },
+    "codex-rs/Cargo.lock": {
+      "blob": "a2e075036e47a1b32d8722b7f4e39112903bd0c7",
+      "sha256": "06a3cbe9c799f4cf88742ec4d10732876e61aa6bb7b26aac6089ce32a15f4a46"
+    },
+    "codex-rs/hepta-plasticity/Cargo.toml": {
+      "blob": "07cb9e40d44990874991620f89af8c0078575de1",
+      "sha256": "18c15cb8ba6c9a1be619230aa7bd275bb986fb7debd617b23ee8db37e7c9728e"
+    },
+    "codex-rs/hepta-types/Cargo.toml": {
+      "blob": "753e54835f933be4bf647417b2fb4c90a5e55181",
+      "sha256": "0df592ec8d8b63b9c8e7f9ca9f74feca802ffbd3b71dd0959c4127b4ad3109b0"
+    },
+    "codex-rs/hepta-types/src/identity.rs": {
+      "blob": "d57e5c9d0ebe8dced59c096a3586830d52e3df4f",
+      "sha256": "5e73c7848a46cd72f22fed856890ff4978204a6a0d2a0088dfe4a974796515f3"
+    },
+    "codex-rs/hepta-types/src/digest.rs": {
+      "blob": "c85e530f710878c4e0bcaaf58b3e0908a19e5b06",
+      "sha256": "76de22474c4c4c9838bd185c23bad28e7889fa25f918deee6468e946a883abc1"
+    },
+    "codex-rs/hepta-plasticity/src/types.rs": {
+      "blob": "f72b6cd4fbe265db171c14cf0e16eb46ed76dd30",
+      "sha256": "5a88896813b7253fb763990ea8fc560e3649c46c1c1aef0c1d15d80bc68cc6c0"
+    },
+    "codex-rs/hepta-plasticity/src/topology_v2.rs": {
+      "blob": "f851a53968d499748404bc2020e553556aef30ab",
+      "sha256": "ee45a4d2afa630aaf184dff7b2eef5cf43a0f82d40bb3487820131c106112005"
+    }
+  },
+  "source_matches_lint_before_and_after_tests": true,
+  "original_workspace_and_lock_unchanged": true,
+  "candidate_junit_paths": [
+    "/home/qian-qi/hepta-differentiation-60d150e3-v1/worktree/codex-rs/target/nextest/local/junit.xml"
+  ],
+  "stderr_sha256": "5d5ccdf581b0b5ba77b9a68e537d8417bdd91aca59ee49d7da35f16a8927f3a0",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "all_passed_test_names": [
+    "cell_split::tests::planner_is_deterministic_and_does_not_select",
+    "cell_split::tests::planner_emits_all_operations_and_no_change_competitor",
+    "cell_split::tests::planner_rejects_missing_signal_evidence_rollback_and_holdout",
+    "cell_split::tests::planner_rejects_non_independent_roles_and_tampering",
+    "cell_split_candidate::tests::option_encoding_distinguishes_absent_from_max_slot",
+    "cell_split::tests::planner_rejects_stale_generation_and_generator_selection",
+    "cell_split_candidate::tests::rejects_child_identity_collision",
+    "cell_split_candidate::tests::projects_only_typed_split_change",
+    "cell_split_candidate::tests::rejects_mutated_digest",
+    "cell_split_candidate::tests::rejects_generation_gap",
+    "cell_split_candidate::tests::rejects_self_evaluation",
+    "cell_split_candidate::tests::rejects_target_collision",
+    "coverage_v1::tests::complete_coverage_is_canonical_and_verifiable",
+    "cell_split_candidate::tests::split_is_deterministic_and_proposal_only",
+    "coverage_v1::tests::every_expected_parameter_must_be_accounted_for",
+    "coverage_v1::tests::receipt_digest_binds_frontier_grammar_scales_and_exclusions",
+    "coverage_v1::tests::zero_signal_and_disabled_scale_are_distinct_terminals",
+    "differentiation_demand::tests::a_persistent_partition_can_justify_a_study_even_with_low_error",
+    "differentiation_demand::tests::chronology_parent_partition_and_holdout_leakage_are_checked",
+    "differentiation_demand::tests::a_transient_spike_or_underpowered_window_retains_the_parent",
+    "differentiation_demand::tests::freeze_rejects_posthoc_policy_duplicate_panels_and_time_overflow",
+    "differentiation_demand::tests::distinct_labels_do_not_hide_shared_identity_key_credential_or_controller",
+    "differentiation_demand::tests::repeated_windows_tasks_or_source_observations_cannot_create_persistence",
+    "differentiation_demand::tests::persistent_demand_is_order_independent_within_a_window_and_authority_free",
+    "differentiation_study::tests::costs_inside_the_budget_can_still_remove_the_candidates_net_benefit",
+    "differentiation_study::tests::every_cost_category_is_required_bounded_and_included_in_checked_arithmetic",
+    "differentiation_study::tests::failed_requests_stay_in_the_denominator_and_pending_is_not_failure_or_success",
+    "differentiation_study::tests::every_required_comparator_must_be_present_and_be_beaten",
+    "differentiation_study::tests::migration_cannot_erase_newly_learned_old_task_improvements",
+    "differentiation_study::tests::migration_requires_quiescent_old_writers_known_effects_and_exact_rollback",
+    "differentiation_study::tests::one_source_record_cannot_impersonate_multiple_costs_outcomes_training_or_demand",
+    "differentiation_study::tests::parent_compatibility_isolation_and_chronology_cannot_be_changed_after_freeze",
+    "differentiation_study::tests::retention_is_against_the_frozen_parent_even_if_continued_training_also_forgets",
+    "differentiation_study::tests::topology_bridge_rejects_parent_generation_actor_window_and_evidence_rebinding",
+    "differentiation_study::tests::six_arm_study_recommends_only_owner_review_and_enters_existing_proposal_owner",
+    "differentiation_study::tests::weak_demand_or_regressed_results_cannot_enter_the_topology_bridge",
+    "durable_registry::tests::a_second_writer_cannot_open_the_same_file",
+    "durable_registry::tests::append_reopen_and_anchor_preserve_exact_record",
+    "durable_registry::tests::a_full_registry_can_recover_an_incomplete_tail",
+    "durable_registry::tests::context_and_external_anchor_mismatch_reject_reopen",
+    "durable_registry::tests::identical_retry_is_unchanged_and_does_not_consume_capacity",
+    "durable_registry::tests::incomplete_tail_is_removed_before_recovery_returns",
+    "durable_registry::tests::rejected_anchor_does_not_truncate_recoverable_bytes",
+    "durable_registry::tests::resume_unacknowledged_bootstrap_repairs_only_pre_frame_crash_state",
+    "generator_v3::coverage_tests::coverage_binds_expected_actual_gap_scale_grammar_and_frontier",
+    "generator_v3::coverage_tests::coverage_distinguishes_empty_signal_empty_scale_and_filtered_search",
+    "generator_v3::coverage_tests::coverage_rejects_silent_parameter_omission_and_unexplained_gap",
+    "generator_v3::policy_coverage_tests::claimed_expected_set_cannot_omit_a_policy_learnable_parameter",
+    "generator_v3::policy_coverage_tests::protected_rules_do_not_become_required_learnable_parameters",
+    "generator_v3::policy_coverage_tests::self_consistent_receipt_cannot_hide_a_policy_learnable_parameter",
+    "generator_v3::tests::candidate_identity_changes_with_artifact_or_window_context",
+    "generator_v3::tests::generator_filters_updates_outside_the_trust_region",
+    "generator_v3::tests::generator_is_deterministic_complete_and_content_identified",
+    "generator_v3::tests::generator_is_invariant_to_independent_input_order",
+    "generator_v3::tests::generator_rejects_duplicate_parameters_and_oversized_searches",
+    "parameter_mutation_policy_v1::tests::canonical_mutation_grammar_digest_is_mandatory_and_bound",
+    "parameter_mutation_policy_v1::tests::learnable_rule_authorizes_only_exact_context_and_bounds",
+    "parameter_mutation_policy_v1::tests::protected_surface_fails_closed",
+    "durable_registry::tests::stale_predecessor_and_slot_drift_fail_closed",
+    "tests::candidate_set_is_bounded_and_has_exactly_one_no_change",
+    "tests::canonical_order_is_independent_of_input_order",
+    "tests::global_gate_is_not_replaced_by_per_layer_gates",
+    "tests::legacy_v1_is_explicit_read_only_and_never_upconverted",
+    "tests::legacy_v1_migration_digest_is_fixed",
+    "tests::legacy_v1_raw_authority_ingress_and_missing_opaque_digest_fail_closed",
+    "tests::norm_profile_rejects_duplicate_zero_and_overflow_denominators",
+    "tests::per_layer_gate_is_not_implied_by_global_gate",
+    "tests::read_validation_rejects_tampered_metrics_digest_and_profile",
+    "tests::registry_enforces_proposal_identity_capacity_and_legacy_read_only_state",
+    "tests::squared_relative_limit_accepts_the_boundary_and_fails_on_overflow",
+    "tests::registry_is_unique_by_artifact_window_and_idempotent",
+    "tests::update_candidates_reject_bad_bounds_and_missing_evidence",
+    "tests::update_candidates_reject_empty_zero_duplicate_and_unprofiled_deltas",
+    "tests::v2_binds_every_required_digest",
+    "tests::v2_digest_rejects_nonzero_header_binding_tampering",
+    "tests::v2_distinct_ids_and_supplied_candidates_remain_non_authoritative",
+    "tests::v2_matches_canonical_golden_vectors_and_grants_no_authority",
+    "tests::v2_requires_distinct_role_ids_exact_successor_and_rollback",
+    "topology_canary::tests::any_safety_violation_aborts_terminally",
+    "tests::v2_write_and_read_dispatch_are_exact",
+    "topology_canary::tests::canary_accepts_only_after_bounded_success_and_verified_rollback",
+    "topology_canary::tests::receipt_binds_the_full_plan_and_observation_history",
+    "topology_fault::tests::every_structural_operation_has_every_fault_point",
+    "topology_canary::tests::regression_budget_cannot_exceed_canary_horizon",
+    "topology_fault::tests::no_injected_fault_is_admitted_as_success",
+    "topology_governance::tests::governed_topology_binds_exact_writer_handoff",
+    "topology_governance::tests::writer_handoff_requires_distinct_owner_and_advancing_fence",
+    "topology_registry::tests::topology_registry_reopen_and_old_idempotent_retry_preserve_original_frame",
+    "topology_v2::tests::topology_candidate_identity_changes_with_artifact_or_window",
+    "topology_v2::tests::topology_change_requires_explicit_capability_lesion_resource_security_bindings",
+    "topology_v2::tests::topology_proposal_is_invariant_to_change_order",
+    "topology_v2::tests::topology_v2_is_typed_deterministic_and_authority_free",
+    "topology_v2::tests::topology_v2_rejects_invalid_shape_and_unchanged_lineage",
+    "topology_v2::tests::topology_verifier_accepts_the_full_canonical_candidate_budget",
+    "topology_v2::tests::topology_verifier_rejects_duplicate_module_operation_with_drift",
+    "topology_v2::tests::topology_verifier_rejects_oversized_candidates_before_header_checks",
+    "topology_v2::tests::topology_verifier_rejects_oversized_change_payload_before_header_checks",
+    "topology_registry::tests::topology_resume_unacknowledged_bootstrap_repairs_only_pre_frame_crash_state"
+  ],
+  "junit": {
+    "original_path": "/home/qian-qi/hepta-differentiation-60d150e3-v1/worktree/codex-rs/target/nextest/local/junit.xml",
+    "saved_path": "../native-evidence/junit.xml",
+    "sha256": "bc6b2517706e18c71572b8884f6e626f3b4ceb0ebe7b4189ab9eb388f660b078",
+    "root_attributes": {
+      "name": "nextest-run",
+      "tests": "98",
+      "failures": "0",
+      "errors": "0",
+      "uuid": "805fd133-b401-4342-877e-03ad36e06ca1",
+      "timestamp": "2026-12-09T10:49:56.157-05:00",
+      "time": "7.108"
+    },
+    "testcase_count": 98,
+    "all_test_names_match_pass_log": true
+  },
+  "evidence_collector_followup_job_id": "1a25b815142-e37d-23a4f",
+  "evidence_collector_followup_exit_code": 0,
+  "local_collection": {
+    "original_remote_validation_sha256": "ce2934390d61bcfdbfda24b29a27cbcbfff2f6acf774b2819dff8c2646547a51",
+    "full_junit_parsed_locally": true,
+    "no_test_rerun": true,
+    "remote_unknown_packaging_paths_unchanged": true
+  },
+  "candidate_commit": "f035a95c962f524574216444b85b03abb1ffec07",
+  "candidate_tree": "f400544abca2886a3f23bf38b5fc64ab5fd5af3a",
+  "source_bytes_match_actual_native_test": true
+}

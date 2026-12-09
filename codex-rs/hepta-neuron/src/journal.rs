@@ -589,6 +589,24 @@ impl SparseJournal {
         }
     }
 
+    /// Pure owner-local preview. A returned checkpoint does not append a frame,
+    /// advance the frontier, publish a witness or authorize a later commit.
+    pub(crate) fn preview(
+        &self,
+        expected_predecessor: Digest32,
+        tick: &SparseTick,
+    ) -> Result<(SparseCheckpoint, SparseSignalReceipt), JournalError> {
+        let current = self.current()?;
+        self.verify_owner_context(tick.scope_digest, tick.objective_digest)?;
+        if current.map_or(Digest32::ZERO, SparseCheckpoint::digest) != expected_predecessor {
+            return Err(JournalError::Conflict);
+        }
+        if self.remaining_capacity()? == 0 {
+            return Err(JournalError::Capacity);
+        }
+        sparse_tick(&self.config, tick, current).map_err(JournalError::Mechanism)
+    }
+
     /// Reject a mismatched submitted owner scope/objective before any external
     /// model invocation. This repeats the commit-time check; it does not grant
     /// authority or substitute for the final commit's own verification.

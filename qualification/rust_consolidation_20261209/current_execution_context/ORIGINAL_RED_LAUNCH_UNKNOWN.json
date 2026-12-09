@@ -1,0 +1,59 @@
+{
+  "planner-context-red-driver": "import pathlib,subprocess,os,json,time,hashlib,re\nroot=pathlib.Path('/home/qian-qi/hepta-planner-current-context-60d150e3');root.mkdir(exist_ok=False)\nlogs=root/'evidence';logs.mkdir()\nwork=pathlib.Path('/home/qian-qi/hepta-neuron-cells-planner-lease-60d150e3/worktree')\nsource='43bc07974f831d7278ee2e10d03d8cc201a62163';base='984dddb6159565bbe5268d273375211973ee6c94'\nenv=dict(os.environ,PATH='/home/qian-qi/.cargo/bin:'+os.environ.get('PATH',''),RUSTUP_TOOLCHAIN='1.96.0',CARGO_TARGET_DIR='/home/qian-qi/hepta-rust-audit-20261209-60d150e3/target',CARGO_BUILD_JOBS='2',CARGO_PROFILE_DEV_DEBUG='0',CARGO_PROFILE_TEST_DEBUG='0',CARGO_INCREMENTAL='0')\nruns=[]\ndef git(*a):return subprocess.check_output(['git',*a],cwd=work,env=env)\ndef run(label,args,cwd=work,expected=0):\n start=time.monotonic()\n with (logs/(label+'.stdout')).open('wb') as out,(logs/(label+'.stderr')).open('wb') as err:p=subprocess.run(args,cwd=cwd,env=env,stdout=out,stderr=err)\n row=dict(label=label,command=args,returncode=p.returncode,expected=expected,elapsed_seconds=time.monotonic()-start,stdout_sha256=hashlib.sha256((logs/(label+'.stdout')).read_bytes()).hexdigest(),stderr_sha256=hashlib.sha256((logs/(label+'.stderr')).read_bytes()).hexdigest());runs.append(row);(logs/'RED_RUN_RESULT.json').write_text(json.dumps(runs,indent=2)+'\\n');print(json.dumps(row),flush=True)\n if p.returncode!=expected:raise RuntimeError(label+' unexpected exit '+str(p.returncode))\nassert not git('status','--porcelain').strip()\nrun('red-fetch',['git','fetch','--no-write-fetch-head','--no-tags','origin',source])\nrun('red-checkout',['git','checkout','--detach',source])\nrun('red-fmt',['just','fmt','--base',base],work/'codex-rs')\nrun('red-stage',['git','add','codex-rs/hepta-control-plane'])\nrun('red-commit',['git','-c','user.name=Hepta Rust audit','-c','user.email=hepta-rust-audit@users.noreply.github.com','commit','--allow-empty','-m','style(control-plane): format current execution context regression harness'])\nstate=dict(candidate=source,head=git('rev-parse','HEAD').decode().strip(),tree=git('rev-parse','HEAD^{tree}').decode().strip())\n(logs/'RED_SOURCE.json').write_text(json.dumps(state,indent=2)+'\\n')\nrun('context-red',['just','test','--locked','-p','codex-hepta-control-plane','--lib','-E','test(planner_execution::tests::context_tests)'],work/'codex-rs',100)\nsummary=re.findall(r'Summary\\s*\\[.*?\\]\\s*(.*)',(logs/'context-red.stderr').read_text())\nassert summary and 'tests run:' in summary[-1],summary\n(logs/'RED_RESULT.json').write_text(json.dumps(dict(source=state,summary=summary[-1]),indent=2)+'\\n');print(json.dumps(dict(source=state,summary=summary[-1])),flush=True)\n",
+  "planner-context-red-job": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-\"\n    ],\n    \"created_unix_ms\": 1796826607946,\n    \"cwd\": \"/home/qian-qi/hepta-neuron-cells-planner-lease-60d150e3/worktree\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a25b36314a-e37d-2352a\",\n    \"idempotency_key\": \"hepta-60d150e3-planner-current-context-red-v1\",\n    \"launch_error\": \"Remote launch outcome unavailable\",\n    \"launch_state\": \"launch_unknown\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25b36314a-e37d-2352a\",\n    \"request_digest\": \"cb7e4d0aeb28eb8a6188cf38c99e1b5c37286e11c0e9e7e982fa22e358394079\",\n    \"request_fingerprint\": 14663242146055252874,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a25b36314a-e37d-2352a\"\n  },\n  \"launch\": {\n    \"automatic_retry\": false,\n    \"job_id\": \"1a25b36314a-e37d-2352a\",\n    \"outcome\": \"unknown\",\n    \"reconcile_via\": \"process_status\",\n    \"state\": \"launch_unknown\",\n    \"status_authoritative\": false\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "planner-context-red-observation-0": {
+    "content": [
+      {
+        "type": "text",
+        "text": "direct SSH original deadline expired; no automatic retry"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "planner-context-red-observation-1": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on desktop-ts failed with 255\nstdout:\n\nstderr:\n{\"attempts\": [{\"address\": \"10.77.0.2\", \"check_ssh_banner\": true, \"elapsed_ms\": 853.378, \"errno\": null, \"error\": \"timed out\", \"interface\": \"bridge0\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 2230, \"source\": \"10.77.0.3\", \"status\": \"failed\", \"timeout\": 0.85, \"transport\": \"ethernet\"}, {\"address\": \"192.168.0.4\", \"check_ssh_banner\": true, \"elapsed_ms\": 0.148, \"errno\": 49, \"error\": \"[Errno 49] Can't assign requested address\", \"interface\": \"en0\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 22, \"source\": \"192.168.0.8\", \"status\": \"failed\", \"timeout\": 1.2, \"transport\": \"wifi\"}, {\"address\": \"100.124.190.80\", \"check_ssh_banner\": true, \"elapsed_ms\": 0.087, \"errno\": 49, \"error\": \"[Errno 49] Can't assign requested address\", \"interface\": \"utun4\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 22, \"source\": \"100.77.61.24\", \"status\": \"failed\", \"timeout\": 3.0, \"transport\": \"tailscale\"}], \"elapsed_ms\": 853.629, \"error\": \"no eligible reachable endpoint\", \"peer\": \"main\", \"selected\": null}\nmm_receive_fd: recvmsg: expected received 1 got 0\r\nproxy dialer did not pass back a connection"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "planner-context-red-latest-status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on desktop-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a25b36314a-e37d-2352a'"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "planner-context-red-retirement": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"business_effects_reverted\": false,\n  \"created_unix_ms\": 1796827899200,\n  \"current_process_quiescence_verified\": false,\n  \"directory_identity\": {\n    \"device\": 2050,\n    \"inode\": 12720574,\n    \"uid\": 1000\n  },\n  \"fence_bytes\": 823,\n  \"fence_sha256\": \"8228e7f8ea02448ab916803e94216294cdf4e9b795fca5d9abcb788bc532c8ee\",\n  \"future_original_launch_fenced\": true,\n  \"historical_execution_outcome\": \"unknown\",\n  \"job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25b36314a-e37d-2352a\",\n  \"job_id\": \"1a25b36314a-e37d-2352a\",\n  \"launch_lock_identity\": {\n    \"device\": 2050,\n    \"inode\": 12720575,\n    \"uid\": 1000\n  },\n  \"old_start_helper_sha256\": \"b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec\",\n  \"original_request_must_not_be_replayed\": true,\n  \"request_digest\": \"cb7e4d0aeb28eb8a6188cf38c99e1b5c37286e11c0e9e7e982fa22e358394079\",\n  \"retirement_observed_unix_ms\": 1796827899819,\n  \"retirement_publication_confirmed\": true,\n  \"reused_retirement\": false,\n  \"schema\": \"hepta.process-retire-unobserved-result.v1\",\n  \"state\": \"retired_unobserved\",\n  \"unit\": \"hepta-runtime-job-1a25b36314a-e37d-2352a\"\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

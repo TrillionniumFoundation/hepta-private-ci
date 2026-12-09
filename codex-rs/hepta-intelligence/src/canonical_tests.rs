@@ -132,7 +132,8 @@ impl CanonicalFreshnessOracleV1 for Oracle {
 
 struct Ports {
     calls: Vec<CanonicalStageV1>,
-    abstain: bool,
+    decision: CanonicalPortDecisionV1,
+    neural_abstain: bool,
     wrong_owner: Option<CanonicalStageV1>,
 }
 
@@ -140,7 +141,11 @@ impl Ports {
     fn new() -> Self {
         Self {
             calls: Vec::new(),
-            abstain: false,
+            decision: CanonicalPortDecisionV1::Selected {
+                candidate_id: id("action:one"),
+                propensity: ProbabilityQ32::ONE,
+            },
+            neural_abstain: false,
             wrong_owner: None,
         }
     }
@@ -192,7 +197,12 @@ impl CanonicalOwnerPortsV1 for Ports {
         &mut self,
         input: &CanonicalPortInputV1,
     ) -> Result<CanonicalPortReceiptV1, CanonicalPortFailureV1> {
-        self.receipt(input, "neuron.runtime", CanonicalPortDecisionV1::Continue)
+        let decision = if self.neural_abstain {
+            CanonicalPortDecisionV1::Abstained
+        } else {
+            CanonicalPortDecisionV1::Continue
+        };
+        self.receipt(input, "neuron.runtime", decision)
     }
 
     fn build_prompt_portfolio(
@@ -206,15 +216,7 @@ impl CanonicalOwnerPortsV1 for Ports {
         &mut self,
         input: &CanonicalPortInputV1,
     ) -> Result<CanonicalPortReceiptV1, CanonicalPortFailureV1> {
-        let decision = if self.abstain {
-            CanonicalPortDecisionV1::Abstained
-        } else {
-            CanonicalPortDecisionV1::Selected {
-                candidate_id: id("action:one"),
-                propensity: ProbabilityQ32::ONE,
-            }
-        };
-        self.receipt(input, "intuition.policy", decision)
+        self.receipt(input, "intuition.policy", self.decision.clone())
     }
 
     fn compile_context(
@@ -264,7 +266,7 @@ fn abstention_stops_before_context_and_evaluation() {
     let request = request();
     let mut oracle = Oracle::new(&request.snapshot);
     let mut ports = Ports::new();
-    ports.abstain = true;
+    ports.decision = CanonicalPortDecisionV1::Abstained;
     let outcome =
         prepare_intelligence_run(request, &mut ports, &mut oracle).expect("canonical run");
     assert!(matches!(outcome, CanonicalRunOutcomeV1::Abstained(_)));
@@ -302,6 +304,36 @@ fn owner_generation_change_between_call_and_publication_fails_closed() {
 }
 
 #[test]
+fn selected_action_must_be_legal_and_have_nonzero_propensity() {
+    for (candidate_id, propensity, reason) in [
+        (
+            id("action:missing"),
+            ProbabilityQ32::ONE,
+            "selected candidate absent",
+        ),
+        (
+            id("action:one"),
+            ProbabilityQ32::ZERO,
+            "selected propensity is zero",
+        ),
+    ] {
+        let request = request();
+        let mut oracle = Oracle::new(&request.snapshot);
+        let mut ports = Ports::new();
+        ports.decision = CanonicalPortDecisionV1::Selected {
+            candidate_id,
+            propensity,
+        };
+        assert_eq!(
+            prepare_intelligence_run(request, &mut ports, &mut oracle)
+                .expect_err("invalid selection must reject"),
+            CanonicalIntelligenceError::InvalidCandidateSet(reason)
+        );
+        assert!(!ports.calls.contains(&CanonicalStageV1::ContextCompiled));
+    }
+}
+
+#[test]
 fn key_rotation_and_wrong_owner_receipt_fail_closed() {
     let request = request();
     let mut oracle = Oracle::new(&request.snapshot);
@@ -335,3 +367,6 @@ fn legal_candidate_set_rejects_replay_identity_with_duplicate_semantics() {
         CanonicalIntelligenceError::DuplicateCandidate(id("action:one"))
     );
 }
+
+#[path = "canonical_continuation_tests.rs"]
+mod continuation_tests;

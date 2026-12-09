@@ -1,0 +1,146 @@
+{
+  "base": "930da498e7a6d3c74b515041dcc2e3e26dda0a30",
+  "donor": "ca77c88d01b5dc800bdba7cfdc673c7d8d89101a",
+  "tree": "f0a5b7ad46693910bf9ed2b94603a52ae9917713",
+  "files": [
+    {
+      "path": "codex-rs/hepta-ndu/GENERATION_ROLLOUT.md",
+      "mode": "100644",
+      "type": "blob",
+      "before": null,
+      "sha": "4ca920a2ed30a8e4a67d81981aebf4bc9efb4c3c",
+      "bytes": 4203,
+      "sha256": "5e68a49b0a5dc60ef4d857236e7c6e49ae04fe71fa5da7db623fc74a18973dd2"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/bin/ndu-generation-rollout.rs",
+      "mode": "100644",
+      "type": "blob",
+      "before": null,
+      "sha": "f5fbd8fe58dfffe71ba82fe955117d1d11f39476",
+      "bytes": 3608,
+      "sha256": "8931035195eb25aa3e7b22302fccf7051809b471d4b57d73ea6037a4e35c6b28"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/generation_rollout.rs",
+      "mode": "100644",
+      "type": "blob",
+      "before": null,
+      "sha": "e07cef49740a6cef8fc6fade837b373609b2e78e",
+      "bytes": 12630,
+      "sha256": "800e967d4f472915c2061c6005226d7184cb3aed24e37d89c714e87c2e13fe3b"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/generation_rollout_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "before": null,
+      "sha": "3573a3563a4d01de6092816b9402c446bb48f23c",
+      "bytes": 6654,
+      "sha256": "812f745043f3e6eb08265884a555f29324501c18760e234068cfb34bc46655a9"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "mode": "100644",
+      "type": "blob",
+      "before": "d92e9dceb3aa0d92880aedec4530bdbd8f6a0009",
+      "sha": "77b4d9f9e90c3753cfcc231222f067044e41d8fd",
+      "bytes": 9051,
+      "sha256": "2d573c827491d39eea9ff77e8ffc62b6e42d22b86f812148e65948b2fa6597dc"
+    }
+  ],
+  "original_donor_files": [
+    {
+      "path": "codex-rs/hepta-ndu/GENERATION_ROLLOUT.md",
+      "donor": "ca77c88d01b5dc800bdba7cfdc673c7d8d89101a",
+      "git_blob": "4ca920a2ed30a8e4a67d81981aebf4bc9efb4c3c",
+      "bytes": 4203,
+      "sha256": "5e68a49b0a5dc60ef4d857236e7c6e49ae04fe71fa5da7db623fc74a18973dd2"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/generation_rollout.rs",
+      "donor": "ca77c88d01b5dc800bdba7cfdc673c7d8d89101a",
+      "git_blob": "e07cef49740a6cef8fc6fade837b373609b2e78e",
+      "bytes": 12630,
+      "sha256": "800e967d4f472915c2061c6005226d7184cb3aed24e37d89c714e87c2e13fe3b"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/generation_rollout_tests.rs",
+      "donor": "ca77c88d01b5dc800bdba7cfdc673c7d8d89101a",
+      "git_blob": "3573a3563a4d01de6092816b9402c446bb48f23c",
+      "bytes": 6654,
+      "sha256": "812f745043f3e6eb08265884a555f29324501c18760e234068cfb34bc46655a9"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/bin/ndu-generation-rollout.rs",
+      "donor": "ca77c88d01b5dc800bdba7cfdc673c7d8d89101a",
+      "git_blob": "f5fbd8fe58dfffe71ba82fe955117d1d11f39476",
+      "bytes": 3608,
+      "sha256": "8931035195eb25aa3e7b22302fccf7051809b471d4b57d73ea6037a4e35c6b28"
+    }
+  ],
+  "records": [
+    {
+      "label": "source-fmt",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.645190766081214,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "source-fix",
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-ndu"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 38.14998247474432,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "5ebe4765354b093198bac26f221b2e8247ce8f45bf3e067cdc2a5dccb9adf5de"
+    },
+    {
+      "label": "source-fmt-after-fix",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.9184437869116664,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "source-fmt-check",
+      "command": [
+        "just",
+        "fmt",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.41224051965400577,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "source-diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.13036472396925092,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "dependencies_changed": false,
+  "scope": "Only offline generation rollout adapter; ca77 rollup remains unresolved"
+}

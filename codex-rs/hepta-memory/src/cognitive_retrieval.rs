@@ -211,7 +211,7 @@ impl CognitiveStore {
         Ok(citation)
     }
 
-    async fn read_citation_tx(
+    pub(crate) async fn read_citation_tx(
         &self,
         transaction: &mut Transaction<'_, Sqlite>,
         access: &CognitiveAccess,

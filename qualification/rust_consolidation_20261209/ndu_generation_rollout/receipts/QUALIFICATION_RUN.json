@@ -1,0 +1,39 @@
+{
+  "candidate": "78f8c7e74c6b86c728c94bc7bb9516d30d76f7a1",
+  "tree": "f0a5b7ad46693910bf9ed2b94603a52ae9917713",
+  "records": [
+    {
+      "label": "ndu-all-tests",
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-ndu"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 33.69313733186573,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "b25dc8e4a160cb5218ae7535971c0262b6128b142a16e7e34ac1f2c137c5788a"
+    },
+    {
+      "label": "ndu-cli-build",
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "-p",
+        "codex-hepta-ndu",
+        "--bin",
+        "ndu-generation-rollout"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 2.4063398111611605,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "a5ebb8b1846b4de860d3e94a8b95b6cf32d44f269fc9d8c35f3493828a4bd845"
+    }
+  ],
+  "status": "passed",
+  "cli_cases": 19,
+  "binary_sha256": "3bcc74e3e0a6a48089223e17cf3412dde9a7dc8d77a726351aa9cf6a93edb39b",
+  "elapsed_seconds": 36.4169262079522
+}

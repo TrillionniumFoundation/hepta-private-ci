@@ -23,6 +23,10 @@ mod bootstrap;
 mod image;
 
 #[cfg(unix)]
+#[path = "sqlite_recovery_content.rs"]
+mod content;
+
+#[cfg(unix)]
 use std::ffi::CString;
 #[cfg(unix)]
 use std::ffi::OsStr;
@@ -95,8 +99,13 @@ struct RecoveryGuardInner {
 impl SqliteConfig {
     /// Retain the parent, database, WAL, SHM, and rollback-journal identities.
     ///
-    /// Opening descriptors is read-only and uses `O_NOFOLLOW`; this operation
-    /// never creates, truncates, renames, chmods, checkpoints, or opens SQLite.
+    /// A complete retained file set of at most 128 MiB per file and 256 MiB
+    /// total is also fingerprinted through those descriptors. SHM participates
+    /// in this fingerprint budget. Oversized sets retain identities only and
+    /// cannot pass content verification; binding alone grants no access.
+    ///
+    /// Descriptors are read-only and use `O_NOFOLLOW`; this operation never
+    /// creates, truncates, renames, chmods, checkpoints, or opens SQLite.
     pub fn bind_existing_recovery_database(
         &self,
         path: &Path,
@@ -145,8 +154,9 @@ impl ExistingSqliteRecoveryGuard {
         let database_name = database_path
             .file_name()
             .ok_or(SqliteRecoveryError::Indeterminate)?;
-        let database = RetainedObject::bind_file(&parent.descriptor, database_path, database_name)?;
-        let sidecars = [
+        let mut database =
+            RetainedObject::bind_file(&parent.descriptor, database_path, database_name)?;
+        let mut sidecars = [
             RetainedOptionalObject::bind(
                 &parent.descriptor,
                 sqlite_sidecar_path(database_path, "-wal"),
@@ -160,6 +170,17 @@ impl ExistingSqliteRecoveryGuard {
                 sqlite_sidecar_path(database_path, "-journal"),
             )?,
         ];
+        // Identity admission remains available for oversized files. Such a
+        // guard has no content qualification and cannot pass byte verification.
+        // The fingerprint budget includes SHM, even though copying excludes it.
+        if content::fingerprint_eligible(&database, &sidecars) {
+            database.bind_content()?;
+            for sidecar in &mut sidecars {
+                if let RetainedOptionalObject::Present(object) = sidecar {
+                    object.bind_content()?;
+                }
+            }
+        }
         let guard = Self {
             inner: Arc::new(RecoveryGuardInner {
                 database_path: database_path.to_path_buf(),
@@ -168,7 +189,7 @@ impl ExistingSqliteRecoveryGuard {
                 sidecars,
             }),
         };
-        guard.revalidate()?;
+        guard.revalidate_metadata()?;
         Ok(guard)
     }
 
@@ -178,9 +199,12 @@ impl ExistingSqliteRecoveryGuard {
         Err(SqliteRecoveryError::Indeterminate)
     }
 
-    /// Revalidate that no bound path, identity, size, timestamp, link count, or
-    /// permission mode changed. No SQLite inspection is performed in this
-    /// fail-closed implementation.
+    /// Revalidate bound paths, metadata, and every retained file's byte digest.
+    ///
+    /// An identity-only guard outside the fingerprint budget is `Unavailable`,
+    /// never a successful content proof. Reads use retained descriptors without
+    /// changing their shared offsets. This is not an atomic filesystem snapshot,
+    /// a current-cut witness, or a writer fence; no SQLite inspection is opened.
     pub fn verify_inspection_unchanged(&self) -> Result<(), SqliteRecoveryError> {
         self.revalidate()
     }
@@ -193,13 +217,33 @@ impl ExistingSqliteRecoveryGuard {
     }
 
     #[cfg(unix)]
-    fn revalidate(&self) -> Result<(), SqliteRecoveryError> {
+    fn revalidate_metadata_for(&self, config: &SqliteConfig) -> Result<(), SqliteRecoveryError> {
+        if self.inner.database_path.parent() != Some(config.home()) {
+            return Err(SqliteRecoveryError::Indeterminate);
+        }
+        self.revalidate_metadata()
+    }
+
+    #[cfg(unix)]
+    fn revalidate_metadata(&self) -> Result<(), SqliteRecoveryError> {
         self.inner.parent.revalidate()?;
         self.inner.database.revalidate()?;
         for sidecar in &self.inner.sidecars {
             sidecar.revalidate()?;
         }
         Ok(())
+    }
+
+    #[cfg(unix)]
+    fn revalidate(&self) -> Result<(), SqliteRecoveryError> {
+        self.revalidate_metadata()?;
+        self.inner.database.revalidate_content()?;
+        for sidecar in &self.inner.sidecars {
+            if let RetainedOptionalObject::Present(object) = sidecar {
+                object.revalidate_content()?;
+            }
+        }
+        self.revalidate_metadata()
     }
 
     #[cfg(not(unix))]
@@ -222,6 +266,7 @@ struct RetainedObject {
     kind: ObjectKind,
     snapshot: FileSnapshot,
     descriptor: File,
+    content_digest: Option<[u8; 32]>,
 }
 
 #[cfg(unix)]
@@ -246,6 +291,7 @@ impl RetainedObject {
             kind: ObjectKind::PrivateDirectory,
             snapshot,
             descriptor,
+            content_digest: None,
         })
     }
 
@@ -269,6 +315,7 @@ impl RetainedObject {
             kind: ObjectKind::PrivateFile,
             snapshot,
             descriptor,
+            content_digest: None,
         })
     }
 

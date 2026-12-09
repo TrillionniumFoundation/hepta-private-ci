@@ -21,6 +21,9 @@ required_boundary_ids = [
   "final_use_open_state",
   "final_use_claim",
   "final_use_claim_raw",
+  "final_use_controlled_open",
+  "final_use_controlled_claim",
+  "final_use_controlled_refresh",
   "final_use_delivery",
   "final_use_delivery_witness",
   "final_use_delivery_raw",
@@ -167,10 +170,36 @@ caller_markers = ["claim_final_use"]
 id = "final_use_claim_raw"
 symbol = "FinalUseAuthority::claim"
 receiver_type = "FinalUseAuthority"
-definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
-definition_markers = ["pub fn claim(", "verify_strict", "used_nonces"]
-product_callers = ["codex-rs/hepta-memory/src/production_writer.rs", "codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-ndu/src/owner.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-prompt-registry/src/admission.rs", "codex-rs/hepta-prompt-registry/src/durable.rs", "codex-rs/hepta-runtime/src/organs.rs"]
+definition_path = "codex-rs/hepta-contracts/src/final_use_claim.rs"
+definition_markers = ["pub fn claim(", "ControlRequired", "verify_strict", "used_nonces"]
+product_callers = ["codex-rs/hepta-contracts/src/final_use.rs", "codex-rs/hepta-memory/src/production_writer.rs", "codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-ndu/src/owner.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-prompt-registry/src/admission.rs", "codex-rs/hepta-prompt-registry/src/durable.rs", "codex-rs/hepta-runtime/src/organs.rs"]
 caller_markers = ["authority", "binding"]
+
+[[boundary]]
+id = "final_use_controlled_open"
+symbol = "FinalUseAuthority::open_state_dir_with_control_profile"
+definition_path = "codex-rs/hepta-contracts/src/final_use_controlled.rs"
+definition_markers = ["pub fn open_state_dir_with_control_profile(", "open_control_profile_exact", "AntiRollbackViolation"]
+product_callers = []
+caller_markers = []
+
+[[boundary]]
+id = "final_use_controlled_claim"
+symbol = "FinalUseAuthority::claim_controlled"
+receiver_type = "FinalUseAuthority"
+definition_path = "codex-rs/hepta-contracts/src/final_use_claim.rs"
+definition_markers = ["pub fn claim_controlled(", "verify_exact_grant", "verify_control", "claim_verified", "used_nonces"]
+product_callers = []
+caller_markers = []
+
+[[boundary]]
+id = "final_use_controlled_refresh"
+symbol = "FinalUseAuthority::refresh_controlled_revocations"
+receiver_type = "FinalUseAuthority"
+definition_path = "codex-rs/hepta-contracts/src/final_use_controlled.rs"
+definition_markers = ["pub fn refresh_controlled_revocations(", "verify_feed", "apply_controlled_feed_locked"]
+product_callers = []
+caller_markers = []
 
 [[boundary]]
 id = "final_use_delivery"
@@ -482,7 +511,17 @@ forbidden = ["impl Default for HttpProviderEffectAdapter"]
 
 [[protected_file]]
 path = "codex-rs/hepta-contracts/src/final_use.rs"
-required = ["pub fn open_state_dir(", "pub fn open_state_dir_with_trust(", "pub fn open_state_dir_with_issuer_keys(", "FinalUseIssuerTrustKey", "pub fn claim_final_use(", "pub fn deliver_final_use", "pub fn deliver_final_use_with_witness", "pub fn dispatch_final_use", "pub fn dispatch_final_use_with_witness", "pub fn claim(", "pub fn with_verified_use", "pub fn with_dispatch_boundary", "FinalUseFrontier", "VerifiedUseTokenWitnessV1", "verify_strict", "validate_live"]
+required = ["pub fn open_state_dir(", "pub fn open_state_dir_with_trust(", "pub fn open_state_dir_with_issuer_keys(", "FinalUseIssuerTrustKey", "pub fn claim_final_use(", "pub fn deliver_final_use", "pub fn deliver_final_use_with_witness", "pub fn dispatch_final_use", "pub fn dispatch_final_use_with_witness", "mod claim;", "pub fn with_verified_use", "pub fn with_dispatch_boundary", "FinalUseFrontier", "VerifiedUseTokenWitnessV1", "validate_live"]
+forbidden = ["impl Default for FinalUseAuthority", "pub fn permit_all"]
+
+[[protected_file]]
+path = "codex-rs/hepta-contracts/src/final_use_claim.rs"
+required = ["pub fn claim(", "pub fn claim_controlled(", "verify_strict", "used_nonces", "validate_grant_live"]
+forbidden = ["impl Default for FinalUseAuthority", "pub fn permit_all"]
+
+[[protected_file]]
+path = "codex-rs/hepta-contracts/src/final_use_controlled.rs"
+required = ["open_control_profile_exact", "AntiRollbackViolation", "verify_feed", "apply_controlled_feed_locked"]
 forbidden = ["impl Default for FinalUseAuthority", "pub fn permit_all"]
 
 [[protected_file]]
