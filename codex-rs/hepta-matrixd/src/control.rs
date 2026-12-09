@@ -876,12 +876,28 @@ mod tests {
 
     #[tokio::test]
     async fn health_tracks_real_task_state_and_owner_uds_serves_exact_identity() -> TestResult {
-        // The product fleet root deliberately leaves Darwin `sun_path`
-        // headroom. The SSD test harness uses a much deeper TMPDIR, so put
-        // this socket-binding fixture under the canonical short temp root.
-        let temp = tempfile::Builder::new()
-            .prefix("hmx-control-")
-            .tempdir_in("/tmp")?;
+        let mut builder = tempfile::Builder::new();
+        builder.prefix("hmx-");
+        // Keep the fixture on the caller's private filesystem when the real
+        // socket fits. Retain the short root on Darwin and for long Linux TMPDIRs.
+        #[cfg(target_os = "linux")]
+        let temp = {
+            let candidate = builder.tempdir()?;
+            let layout = layout(&candidate, &agent_id()?)?;
+            if layout
+                .matrixd_control_socket()
+                .as_os_str()
+                .as_encoded_bytes()
+                .len()
+                < 108
+            {
+                candidate
+            } else {
+                builder.tempdir_in("/tmp")?
+            }
+        };
+        #[cfg(not(target_os = "linux"))]
+        let temp = builder.tempdir_in("/tmp")?;
         let fake = Arc::new(FakeTransport::default());
         let (state, connections) = state(&temp, fake).await?;
         let socket = layout(&temp, &agent_id()?)?
