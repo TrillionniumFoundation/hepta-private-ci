@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.cv.cross-backend-two-profile-qualification.registration.v1",
+  "request_id": "ndu-media-cv-b388-rog-cross-profile-v1",
+  "scientific_purpose": "Independent cross-backend replication of completed AI395 v4 qualification and same-host bit-identity verification of explicit numerical-v5 profile over the full original accepted-domain qualification population.",
+  "platform": {
+    "host": "rog",
+    "python": "3.12.3",
+    "torch": "2.10.0+cpu",
+    "numpy": "2.2.6",
+    "Pillow": "13.0.0",
+    "device": "cpu",
+    "threads": 1
+  },
+  "source_archive_sha256": "f61c99789f4bfea931258935edec658a86252264482c8f542b568023c18843d1",
+  "original_parent_manifest_sha256": "27d3e157f161e258e4373d59dc006c5638d1ee30c5381d3b92a3b22e15c96835",
+  "v4_candidate_manifest_sha256": "68745605d8567b6faa7258263210a0e8b8d51abd2d10389d7b8e8fdc9816d9f8",
+  "v5_parent_manifest_sha256": "a48728f2f56c1599d4b5f312a7cc62d1809a296a7d39e1fd96bd3bf50093799e",
+  "v5_candidate_manifest_sha256": "13b9de4dce9e297a264d1725526b26d3c7e8422f41949af061dc8c9fcb3705e3",
+  "original_input_files": {
+    "original-source.tar.xz": {
+      "bytes": 255768,
+      "sha256": "9c1e71ffa59bacb9bf4d749af376b0bf45799031aac4547fa09d08a5288247c6"
+    },
+    "ancestor-model.pt": {
+      "bytes": 2429372,
+      "sha256": "61e71dc1f4923a6a8941592a769b857bbd2396d607c19e2f006fe3af4ea4076c"
+    },
+    "ancestor-checkpoints.json": {
+      "bytes": 2754,
+      "sha256": "8c9886d38db879fe86a6904e1c19ba19f5ed604d5db89231ef9adf4d5277c9e0"
+    },
+    "original-target-data.tar.gz": {
+      "bytes": 3802752,
+      "sha256": "800863962f6fa3669c04e5c4f94b5af25146c69e5e086b3592485def0f9b57e2"
+    }
+  },
+  "actual_registered_population": {
+    "profile_runs": 2,
+    "paths_per_profile": 195,
+    "gradient_vectors_per_profile": 96,
+    "neural_paths_total": 390,
+    "core_transitions_total": 1170,
+    "media_files_total": 1560,
+    "gradient_vectors_total": 192,
+    "optimizer_updates": 0,
+    "v5_unit_kernel_api_attempts": 4,
+    "v5_unit_autograd_calls": 6
+  },
+  "same_host_gate": "Both original qualification scripts must complete with unchanged predicates; compare every retained numeric tensor and NPZ leaf by dtype, shape, contiguous raw bytes, all delivered media bytes, all public-input and case-seed receipts, all 96 per-profile full-gradient digest receipts, all 48 risk binary64 hex values, and all three summaries. Only the two enumerated v4->v5 profile strings may differ. No numeric tolerance is introduced.",
+  "cross_backend_reference": "AI395 original v4 RESULTS sha 8e16f34457ff15b793e58f7cd9fde5115223e9ad654c5e970f9def13e1796b3d; report risk and variance differences descriptively, no success-subset selection and no cross-backend numerical relaxation.",
+  "original_ai395_v5_unknown": {
+    "job_id": "1a25a69b2a0-e37d-22753",
+    "request_digest": "0dc2a3a5afd368f7daf4ba5b9ad780ed85f879edbbb180dfef53aaba75299bdb",
+    "future_launch_fenced": true,
+    "historical_execution_outcome": "unknown",
+    "fence_sha256": "7944447dd6838b269f32fe6fd30811bd2b28ec7cb429d7f8da05600f46c264b7",
+    "not_replayed": true,
+    "not_filled_by_this_study": true
+  },
+  "failure_policy": "Each profile runs once under its fixed source. Preserve each failure prefix. Execute the other independent profile once even if the first fails. Comparison and subsequent training require both full populations and the strict same-host gate; never retry, substitute a seed, edit a source after execution, or count the old unknown as completed.",
+  "automatic_retry": false,
+  "comparison_source_sha256": "3865bcde2d238ec922d25013c6972268b506549a2a23b2c1df8a4396f60c37d8",
+  "execution_at_registration": "not started"
+}

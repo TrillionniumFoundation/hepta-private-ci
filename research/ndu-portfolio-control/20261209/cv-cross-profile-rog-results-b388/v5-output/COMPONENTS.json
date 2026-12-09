@@ -1,0 +1,56 @@
+{
+  "exact_leave_one_out": {
+    "analytic_gradient": "-3/35",
+    "centered_expected_gradient": "-3/35",
+    "expected_baseline_score": "0",
+    "invalid_own_influence_as_baseline_gives_zero_instead": true,
+    "original_expected_gradient": "-3/35",
+    "worlds": 16
+  },
+  "gaussian_identity": [
+    {
+      "maximum_error": 7.979727989493313e-17,
+      "order": 64,
+      "score_gradient": [
+        -0.013425876069656457,
+        -0.06307928823492728,
+        -0.008229139390181764
+      ],
+      "transport_gradient": [
+        -0.013425876069656378,
+        -0.06307928823492727,
+        -0.008229139390181764
+      ]
+    },
+    {
+      "maximum_error": 1.734723475976807e-17,
+      "order": 96,
+      "score_gradient": [
+        -0.013425876069656369,
+        -0.06307928823492731,
+        -0.00822913939018175
+      ],
+      "transport_gradient": [
+        -0.013425876069656386,
+        -0.0630792882349273,
+        -0.00822913939018175
+      ]
+    }
+  ],
+  "gaussian_integration_is_finite_quadrature": true,
+  "literal_enumeration": {
+    "both_endpoint_derivatives": true,
+    "enumerated_terms": 36,
+    "maximum_value_or_partial_error": 5.551115123125783e-17,
+    "nonunit_literal_masses_tested": true
+  },
+  "neural_calls": 0,
+  "optimizer_updates": 0,
+  "proxy_finite_difference": {
+    "central_difference_step": 1e-05,
+    "coordinates": 40,
+    "maximum_error": 1.3664104570043634e-11
+  },
+  "status": "passed",
+  "whole_Hepta_law_unbiasedness_empirically_proved": false
+}
