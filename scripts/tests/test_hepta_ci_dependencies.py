@@ -507,7 +507,13 @@ class RuntimeBinaryTests(unittest.TestCase):
         ]
         consumers = [
             (name, "codex-" + name, [])
-            for name in ("core", "app-server", "tui", "hepta-infer-worker-host")
+            for name in (
+                "core",
+                "app-server",
+                "tui",
+                "hepta-infer-worker-host",
+                "hepta-agentd",
+            )
         ]
         self.folders = {name: folder for folder, name, _ in owners + consumers}
         self.fixture.write(
@@ -677,6 +683,41 @@ class RuntimeBinaryTests(unittest.TestCase):
                     )
         self.assertEqual(len(set(digests)), 1)
         self.assertEqual(self.fixture.git("diff", "HEAD", "--"), "")
+
+    def test_agentd_native_tests_receive_the_built_cli_instead_of_a_stale_override(
+        self,
+    ):
+        self.select("codex-hepta-agentd")
+        with patch.dict(
+            "os.environ", {"HEPTA_COGNITIVE_TEST_CODEX_EXE": "/unverified/codex"}
+        ):
+            status, result = self.dispatch()
+        self.assertEqual(status, 0)
+        self.assertEqual(result["execution_shard"]["packages"], ["codex-hepta-agentd"])
+        self.assertEqual(
+            self.calls[-1], ["just", "test", "--locked", "-p", "codex-hepta-agentd"]
+        )
+        self.assertEqual(
+            result["test_binary_builds"],
+            [
+                [
+                    "cargo",
+                    "build",
+                    "--locked",
+                    "-p",
+                    "codex-cli",
+                    "--bin",
+                    "codex",
+                    "--message-format=json-render-diagnostics",
+                ]
+            ],
+        )
+        (artifact,) = result["runtime_binary_artifacts"]
+        self.assertEqual(artifact["target"], "codex")
+        self.assertEqual(
+            self.test_environment["HEPTA_COGNITIVE_TEST_CODEX_EXE"], artifact["path"]
+        )
+        self.assertEqual(self.test_environment["CARGO_BIN_EXE_codex"], artifact["path"])
 
     def test_shared_consumers_build_each_target_once_without_owner_tests(self):
         plan = self.runtime.binary_plan(
