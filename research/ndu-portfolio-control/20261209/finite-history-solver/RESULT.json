@@ -1,0 +1,86 @@
+{
+  "actual_neural_dynamics_or_benefit_claimed": false,
+  "all_source_bytes_unchanged": true,
+  "anchor_results": [
+    {
+      "feature_residual_exactly_zero": true,
+      "name": "zero_residual_not_optimal",
+      "regularized_gap_strictly_above_1_100": true
+    },
+    {
+      "chance_order_separated": true,
+      "name": "chance_expectation_before_action_softmin"
+    },
+    {
+      "actual_integer_gap_upper": "1627451084063191354812500277691119155554571/392318858461667547739736838950479151006397215279002157056",
+      "name": "deployed_feedback_quantization"
+    },
+    {
+      "kernel_interval_uncertainty": "1/1000 before exact feature-bound intersection",
+      "name": "wide_kernel_bounds_prevent_false_precision",
+      "regularized_gap_upper_above_1e_6": true,
+      "unchanged_exact_binary_proposal_used": true
+    },
+    {
+      "name": "target_constant_cancellation_and_radius",
+      "target_constant_cancellation_checked": true
+    }
+  ],
+  "case_count": 6,
+  "case_results": [
+    {
+      "name": "binary_tau_1_8",
+      "nodes": 1,
+      "original_gap_upper": "40950355619234004557869497/1237940039285380274899124224",
+      "regularized_gap_upper": "43753425932661857275819277053/6277101735386680763835789423207666416102355444464034512896",
+      "updates": 506
+    },
+    {
+      "name": "chance_inside_tau_1_8",
+      "nodes": 3,
+      "original_gap_upper": "0",
+      "regularized_gap_upper": "0",
+      "updates": 506
+    },
+    {
+      "name": "four_state_tau_1_8",
+      "nodes": 9,
+      "original_gap_upper": "90956831203490032454930191381140811880077158115672138331/1569275433846670190958947355801916604025588861116008628224",
+      "regularized_gap_upper": "28606158372650979783104516539/6277101735386680763835789423207666416102355444464034512896",
+      "updates": 506
+    },
+    {
+      "name": "four_state_tau_1_64",
+      "nodes": 9,
+      "original_gap_upper": "39621675295123925608789172242303103370190115910843770019/3138550867693340381917894711603833208051177722232017256448",
+      "regularized_gap_upper": "58006654293118714497464299330939/6277101735386680763835789423207666416102355444464034512896",
+      "updates": 3937
+    },
+    {
+      "name": "zero_chance_tau_1_8",
+      "nodes": 3,
+      "original_gap_upper": "49713810556580355958736913029447171063915896528484224205/1569275433846670190958947355801916604025588861116008628224",
+      "regularized_gap_upper": "4525195854552376264237294845/6277101735386680763835789423207666416102355444464034512896",
+      "updates": 506
+    },
+    {
+      "name": "full_history_1111_tau_1_8",
+      "nodes": 1111,
+      "original_gap_upper": "43973739824787251767691399792459242924728555479738377431/784637716923335095479473677900958302012794430558004314112",
+      "regularized_gap_upper": "38728573953430512247965031611/784637716923335095479473677900958302012794430558004314112",
+      "updates": 506
+    }
+  ],
+  "certificate_count": 11,
+  "dual_proposal_updates_actual": 6467,
+  "new_autograd_calls": 0,
+  "new_media_calls": 0,
+  "new_model_optimizer_steps": 0,
+  "new_neural_calls": 0,
+  "random_draws": 0,
+  "schema": "hepta.general-history-law.qualification.v1.result",
+  "scope": "New reproducibility run of six recovered operative modules across six fixed models, five anchors and all 77 files. The source envelope is independently identified.",
+  "source_manifest_sha256": "51cf8d50ed281294beff53590481775cbd58434fd95ee5481efe743b55ee1575",
+  "status": "passed",
+  "wall_seconds_before_receipt": 11.089434077002807
+}
