@@ -26,6 +26,7 @@ use std::time::Duration;
 
 use codex_hepta_contracts::FinalUseAuthority;
 use codex_hepta_contracts::FinalUseBinding;
+use codex_hepta_contracts::FinalUseControlEnvelopeV1;
 use codex_hepta_contracts::FinalUseError;
 use codex_hepta_contracts::FinalUseRevocations;
 use codex_hepta_contracts::SignedFinalUseGrant;
@@ -44,16 +45,37 @@ use crate::native_app_server::TurnStartAuthorityFuture;
 use crate::native_app_server::TurnStartAuthorizer;
 use crate::neuron_microbatch::NeuronMicrobatchPlanV1;
 
+/// Internal choice of evidence, not an authorization or a second claim owner.
+/// The original authority rejects whichever mode its constructor did not pin.
+pub(crate) enum NeuronFinalUseEvidenceV1<'a> {
+    IssuerOnly(&'a SignedFinalUseGrant),
+    Controlled(&'a FinalUseControlEnvelopeV1),
+}
+
+impl NeuronFinalUseEvidenceV1<'_> {
+    pub(crate) fn grant(&self) -> &SignedFinalUseGrant {
+        match self {
+            Self::IssuerOnly(grant) => grant,
+            Self::Controlled(envelope) => &envelope.grant,
+        }
+    }
+}
+
 /// Use this host's existing final-use claim boundary with the batch's exact
 /// binding; no token can escape the effect fence or authorize another operation.
 pub(crate) fn with_authorized_neuron_batch<T>(
     authority: &FinalUseAuthority,
-    signed: &SignedFinalUseGrant,
+    evidence: NeuronFinalUseEvidenceV1<'_>,
     plan: &NeuronMicrobatchPlanV1,
     run: impl FnOnce() -> T,
 ) -> std::result::Result<T, FinalUseError> {
     let binding = plan.final_use_binding();
-    let token = authority.claim(signed, &binding)?;
+    let token = match evidence {
+        NeuronFinalUseEvidenceV1::IssuerOnly(signed) => authority.claim(signed, &binding)?,
+        NeuronFinalUseEvidenceV1::Controlled(envelope) => {
+            authority.claim_controlled(envelope, &binding)?
+        }
+    };
     authority.with_verified_effect(token, &binding, run)
 }
 
