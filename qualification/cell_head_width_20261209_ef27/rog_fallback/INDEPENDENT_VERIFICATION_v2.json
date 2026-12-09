@@ -1,0 +1,1245 @@
+{
+  "accounting_scope": "Launcher plus reaped descendants including pip and test/fixture/cold processes; excludes final tar and remote transport; no double counting nested wall/CPU.",
+  "actual_passed_tests": 54,
+  "adoption_authority": false,
+  "archive_bytes": 614677,
+  "archive_files": 110,
+  "archive_sha256": "c56e485c3475973f71368877def6018e672a4f6630e4ac5404047d1e99a3a92b",
+  "check_count": 289,
+  "checks": [
+    {
+      "name": "collected_archive_identity",
+      "passed": true
+    },
+    {
+      "name": "unpacked_matches_original",
+      "passed": true
+    },
+    {
+      "name": "index_covers_all_original_files",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:BOOTSTRAP_PREFLIGHT.json",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:DEPENDENCY_BOOTSTRAP.json",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:LAUNCHER.json",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:gate.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:launcher.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:launcher_source.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/INPUT.json",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/PREFLIGHT.json",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/cfc-cold.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/cfc-cold.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/diag_ssm-cold.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/diag_ssm-cold.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/gru-cold.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/gru-cold.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-checkpoints/FILES.json",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-checkpoints/constructor-cfc.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-checkpoints/constructor-diag_ssm.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-checkpoints/constructor-dual_timescale.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-checkpoints/constructor-gru.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-checkpoints/constructor-single_step.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-checkpoints/records.json",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-checkpoints/temporal-cfc.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-checkpoints/temporal-diag_ssm.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-checkpoints/temporal-gru.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-checkpoints/timed-cfc/kernel.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-checkpoints/timed-cfc/manifest.json",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-checkpoints/timed-diag_ssm/kernel.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-checkpoints/timed-diag_ssm/manifest.json",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-checkpoints/timed-gru/kernel.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-checkpoints/timed-gru/manifest.json",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-checkpoints/trained-cfc.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-checkpoints/trained-diag_ssm.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-checkpoints/trained-dual_timescale.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-checkpoints/trained-gru.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-checkpoints/trained-single_step.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-roundtrip-cfc.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-roundtrip-diag_ssm.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-roundtrip-dual_timescale.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-roundtrip-gru.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-roundtrip-single_step.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-source/scripts/hepta_cells/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-source/scripts/hepta_cells/bundle.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-source/scripts/hepta_cells/cfc.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-source/scripts/hepta_cells/component_types.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-source/scripts/hepta_cells/deterministic.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-source/scripts/hepta_cells/lifecycle.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-source/scripts/hepta_cells/population.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-source/scripts/hepta_cells/population_owner.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-source/scripts/hepta_cells/semantic.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-source/scripts/hepta_cells/semantic_component.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-source/scripts/hepta_cells/stem_contract.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-source/scripts/hepta_cells/temporal.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-source/scripts/hepta_cells/temporal_component.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-source/scripts/hepta_pred1/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy-source/scripts/hepta_pred1/models.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/legacy.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/new-timed-cfc/kernel.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/new-timed-cfc/manifest.json",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/new-timed-diag_ssm/kernel.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/new-timed-diag_ssm/manifest.json",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/new-timed-gru/kernel.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/new-timed-gru/manifest.json",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/schema-invalid-config/kernel.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/schema-invalid-config/manifest.json",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/schema-invalid-manifest/kernel.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/schema-invalid-manifest/manifest.json",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/schema-original/kernel.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/schema-original/manifest.json",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/unequal-dual_timescale.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/unequal-single_step.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/unequal-trained-cfc.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/unequal-trained-diag_ssm.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/head-width-tests/unequal-trained-gru.npz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:results/stdout.log",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/.github/workflows/hepta-architecture-convergence.yml",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/SOURCE_PROJECTION.json",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/qualification/cell_head_width_20261209_ef27/README.md",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/qualification/cell_head_width_20261209_ef27/run_gate.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/hepta_cells/POPULATION.md",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/hepta_cells/README.md",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/hepta_cells/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/hepta_cells/bundle.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/hepta_cells/cfc.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/hepta_cells/component_types.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/hepta_cells/deterministic.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/hepta_cells/fixtures/head_width_legacy_3ade.json.gz",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/hepta_cells/head_width_legacy_fixture.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/hepta_cells/lifecycle.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/hepta_cells/population.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/hepta_cells/population_owner.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/hepta_cells/requirements.txt",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/hepta_cells/semantic.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/hepta_cells/semantic_component.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/hepta_cells/stem_contract.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/hepta_cells/temporal.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/hepta_cells/temporal_component.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/hepta_cells/temporal_qualification.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/hepta_cells/test_dependency_integration.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/hepta_cells/test_head_width.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/hepta_ci_exec.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/hepta_pred1/SOURCE.json",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/hepta_pred1/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/hepta_pred1/models.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/hepta_pred1/test_models.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/test_hepta_cells_population_owner.py",
+      "passed": true
+    },
+    {
+      "name": "archive_bytes:source_projection/scripts/test_hepta_cells_population_plan.py",
+      "passed": true
+    },
+    {
+      "name": "original_launcher_bytes",
+      "passed": true
+    },
+    {
+      "name": "frozen_manifest",
+      "passed": true
+    },
+    {
+      "name": "git_object:813f003360a43273308903438e70c10a6926978b",
+      "passed": true
+    },
+    {
+      "name": "git_object:94e2159348cba7ebed597845c06fe8e9a986f7fc",
+      "passed": true
+    },
+    {
+      "name": "git_object:ab3261c5229f7d7636b8d7eb30da5906086da6b4",
+      "passed": true
+    },
+    {
+      "name": "git_object:b19215451cb215a7efd0411b3a18f50e56bd736f",
+      "passed": true
+    },
+    {
+      "name": "git_object:b37346e0a6927c1ff49ef8745e204db72051e551",
+      "passed": true
+    },
+    {
+      "name": "git_object:d5ed0f62f269569a8f34e878ac7f0775fb4c000d",
+      "passed": true
+    },
+    {
+      "name": "git_object:e97d3ddb0788b0e41f9f5ddcb733d6327bf375a9",
+      "passed": true
+    },
+    {
+      "name": "git_object:ea142001b4e69d8de51847eb43919b8c460b5891",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:.github/workflows/hepta-architecture-convergence.yml",
+      "passed": true
+    },
+    {
+      "name": "base_membership:.github/workflows/hepta-architecture-convergence.yml",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:qualification/cell_head_width_20261209_ef27/README.md",
+      "passed": true
+    },
+    {
+      "name": "base_membership:qualification/cell_head_width_20261209_ef27/README.md",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:qualification/cell_head_width_20261209_ef27/run_gate.py",
+      "passed": true
+    },
+    {
+      "name": "base_membership:qualification/cell_head_width_20261209_ef27/run_gate.py",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/hepta_cells/POPULATION.md",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/hepta_cells/POPULATION.md",
+      "passed": true
+    },
+    {
+      "name": "original_membership:scripts/hepta_cells/POPULATION.md",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/hepta_cells/README.md",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/hepta_cells/README.md",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/hepta_cells/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/hepta_cells/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "original_membership:scripts/hepta_cells/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/hepta_cells/bundle.py",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/hepta_cells/bundle.py",
+      "passed": true
+    },
+    {
+      "name": "original_membership:scripts/hepta_cells/bundle.py",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/hepta_cells/cfc.py",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/hepta_cells/cfc.py",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/hepta_cells/component_types.py",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/hepta_cells/component_types.py",
+      "passed": true
+    },
+    {
+      "name": "original_membership:scripts/hepta_cells/component_types.py",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/hepta_cells/deterministic.py",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/hepta_cells/deterministic.py",
+      "passed": true
+    },
+    {
+      "name": "original_membership:scripts/hepta_cells/deterministic.py",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/hepta_cells/fixtures/head_width_legacy_3ade.json.gz",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/hepta_cells/fixtures/head_width_legacy_3ade.json.gz",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/hepta_cells/head_width_legacy_fixture.py",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/hepta_cells/head_width_legacy_fixture.py",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/hepta_cells/lifecycle.py",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/hepta_cells/lifecycle.py",
+      "passed": true
+    },
+    {
+      "name": "original_membership:scripts/hepta_cells/lifecycle.py",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/hepta_cells/population.py",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/hepta_cells/population.py",
+      "passed": true
+    },
+    {
+      "name": "original_membership:scripts/hepta_cells/population.py",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/hepta_cells/population_owner.py",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/hepta_cells/population_owner.py",
+      "passed": true
+    },
+    {
+      "name": "original_membership:scripts/hepta_cells/population_owner.py",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/hepta_cells/requirements.txt",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/hepta_cells/requirements.txt",
+      "passed": true
+    },
+    {
+      "name": "original_membership:scripts/hepta_cells/requirements.txt",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/hepta_cells/semantic.py",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/hepta_cells/semantic.py",
+      "passed": true
+    },
+    {
+      "name": "original_membership:scripts/hepta_cells/semantic.py",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/hepta_cells/semantic_component.py",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/hepta_cells/semantic_component.py",
+      "passed": true
+    },
+    {
+      "name": "original_membership:scripts/hepta_cells/semantic_component.py",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/hepta_cells/stem_contract.py",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/hepta_cells/stem_contract.py",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/hepta_cells/temporal.py",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/hepta_cells/temporal.py",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/hepta_cells/temporal_component.py",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/hepta_cells/temporal_component.py",
+      "passed": true
+    },
+    {
+      "name": "original_membership:scripts/hepta_cells/temporal_component.py",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/hepta_cells/temporal_qualification.py",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/hepta_cells/temporal_qualification.py",
+      "passed": true
+    },
+    {
+      "name": "original_membership:scripts/hepta_cells/temporal_qualification.py",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/hepta_cells/test_dependency_integration.py",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/hepta_cells/test_dependency_integration.py",
+      "passed": true
+    },
+    {
+      "name": "original_membership:scripts/hepta_cells/test_dependency_integration.py",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/hepta_cells/test_head_width.py",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/hepta_cells/test_head_width.py",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/hepta_ci_exec.py",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/hepta_ci_exec.py",
+      "passed": true
+    },
+    {
+      "name": "original_membership:scripts/hepta_ci_exec.py",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/hepta_pred1/SOURCE.json",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/hepta_pred1/SOURCE.json",
+      "passed": true
+    },
+    {
+      "name": "original_membership:scripts/hepta_pred1/SOURCE.json",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/hepta_pred1/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/hepta_pred1/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "original_membership:scripts/hepta_pred1/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/hepta_pred1/models.py",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/hepta_pred1/models.py",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/hepta_pred1/test_models.py",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/hepta_pred1/test_models.py",
+      "passed": true
+    },
+    {
+      "name": "original_membership:scripts/hepta_pred1/test_models.py",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "name": "original_membership:scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/test_hepta_cells_population_owner.py",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/test_hepta_cells_population_owner.py",
+      "passed": true
+    },
+    {
+      "name": "original_membership:scripts/test_hepta_cells_population_owner.py",
+      "passed": true
+    },
+    {
+      "name": "source_bytes:scripts/test_hepta_cells_population_plan.py",
+      "passed": true
+    },
+    {
+      "name": "base_membership:scripts/test_hepta_cells_population_plan.py",
+      "passed": true
+    },
+    {
+      "name": "original_membership:scripts/test_hepta_cells_population_plan.py",
+      "passed": true
+    },
+    {
+      "name": "projection_tree",
+      "passed": true
+    },
+    {
+      "name": "projection_inventory",
+      "passed": true
+    },
+    {
+      "name": "source_unchanged",
+      "passed": true
+    },
+    {
+      "name": "preflight_bound",
+      "passed": true
+    },
+    {
+      "name": "source_identity",
+      "passed": true
+    },
+    {
+      "name": "manifest_identity",
+      "passed": true
+    },
+    {
+      "name": "launcher_identity",
+      "passed": true
+    },
+    {
+      "name": "runtime_environment",
+      "passed": true
+    },
+    {
+      "name": "required_environment",
+      "passed": true
+    },
+    {
+      "name": "environment_record_consistency",
+      "passed": true
+    },
+    {
+      "name": "provisioned_only",
+      "passed": true
+    },
+    {
+      "name": "separate_engineering_schema",
+      "passed": true
+    },
+    {
+      "name": "no_authority",
+      "passed": true
+    },
+    {
+      "name": "test_command",
+      "passed": true
+    },
+    {
+      "name": "test_methods:hepta_pred1.test_models",
+      "passed": true
+    },
+    {
+      "name": "test_methods:hepta_cells.test_dependency_integration",
+      "passed": true
+    },
+    {
+      "name": "test_methods:test_hepta_cells_population_plan",
+      "passed": true
+    },
+    {
+      "name": "test_methods:test_hepta_cells_population_owner",
+      "passed": true
+    },
+    {
+      "name": "test_methods:hepta_cells.test_head_width",
+      "passed": true
+    },
+    {
+      "name": "test_log_identity",
+      "passed": true
+    },
+    {
+      "name": "all_54_methods",
+      "passed": true
+    },
+    {
+      "name": "final_summary",
+      "passed": true
+    },
+    {
+      "name": "run_succeeded",
+      "passed": true
+    },
+    {
+      "name": "fresh_gate_process",
+      "passed": true
+    },
+    {
+      "name": "single_cpu",
+      "passed": true
+    },
+    {
+      "name": "legacy_fixture_identity",
+      "passed": true
+    },
+    {
+      "name": "legacy_source_commit",
+      "passed": true
+    },
+    {
+      "name": "actual_legacy_source:scripts/hepta_cells/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "actual_legacy_source:scripts/hepta_cells/bundle.py",
+      "passed": true
+    },
+    {
+      "name": "actual_legacy_source:scripts/hepta_cells/cfc.py",
+      "passed": true
+    },
+    {
+      "name": "actual_legacy_source:scripts/hepta_cells/component_types.py",
+      "passed": true
+    },
+    {
+      "name": "actual_legacy_source:scripts/hepta_cells/deterministic.py",
+      "passed": true
+    },
+    {
+      "name": "actual_legacy_source:scripts/hepta_cells/lifecycle.py",
+      "passed": true
+    },
+    {
+      "name": "actual_legacy_source:scripts/hepta_cells/population.py",
+      "passed": true
+    },
+    {
+      "name": "actual_legacy_source:scripts/hepta_cells/population_owner.py",
+      "passed": true
+    },
+    {
+      "name": "actual_legacy_source:scripts/hepta_cells/semantic.py",
+      "passed": true
+    },
+    {
+      "name": "actual_legacy_source:scripts/hepta_cells/semantic_component.py",
+      "passed": true
+    },
+    {
+      "name": "actual_legacy_source:scripts/hepta_cells/stem_contract.py",
+      "passed": true
+    },
+    {
+      "name": "actual_legacy_source:scripts/hepta_cells/temporal.py",
+      "passed": true
+    },
+    {
+      "name": "actual_legacy_source:scripts/hepta_cells/temporal_component.py",
+      "passed": true
+    },
+    {
+      "name": "actual_legacy_source:scripts/hepta_pred1/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "actual_legacy_source:scripts/hepta_pred1/models.py",
+      "passed": true
+    },
+    {
+      "name": "legacy_checkpoint_file:constructor-cfc.npz",
+      "passed": true
+    },
+    {
+      "name": "legacy_checkpoint_file:constructor-diag_ssm.npz",
+      "passed": true
+    },
+    {
+      "name": "legacy_checkpoint_file:constructor-dual_timescale.npz",
+      "passed": true
+    },
+    {
+      "name": "legacy_checkpoint_file:constructor-gru.npz",
+      "passed": true
+    },
+    {
+      "name": "legacy_checkpoint_file:constructor-single_step.npz",
+      "passed": true
+    },
+    {
+      "name": "legacy_checkpoint_file:records.json",
+      "passed": true
+    },
+    {
+      "name": "legacy_checkpoint_file:temporal-cfc.npz",
+      "passed": true
+    },
+    {
+      "name": "legacy_checkpoint_file:temporal-diag_ssm.npz",
+      "passed": true
+    },
+    {
+      "name": "legacy_checkpoint_file:temporal-gru.npz",
+      "passed": true
+    },
+    {
+      "name": "legacy_checkpoint_file:timed-cfc/kernel.npz",
+      "passed": true
+    },
+    {
+      "name": "legacy_checkpoint_file:timed-cfc/manifest.json",
+      "passed": true
+    },
+    {
+      "name": "legacy_checkpoint_file:timed-diag_ssm/kernel.npz",
+      "passed": true
+    },
+    {
+      "name": "legacy_checkpoint_file:timed-diag_ssm/manifest.json",
+      "passed": true
+    },
+    {
+      "name": "legacy_checkpoint_file:timed-gru/kernel.npz",
+      "passed": true
+    },
+    {
+      "name": "legacy_checkpoint_file:timed-gru/manifest.json",
+      "passed": true
+    },
+    {
+      "name": "legacy_checkpoint_file:trained-cfc.npz",
+      "passed": true
+    },
+    {
+      "name": "legacy_checkpoint_file:trained-diag_ssm.npz",
+      "passed": true
+    },
+    {
+      "name": "legacy_checkpoint_file:trained-dual_timescale.npz",
+      "passed": true
+    },
+    {
+      "name": "legacy_checkpoint_file:trained-gru.npz",
+      "passed": true
+    },
+    {
+      "name": "legacy_checkpoint_file:trained-single_step.npz",
+      "passed": true
+    },
+    {
+      "name": "original_model_set",
+      "passed": true
+    },
+    {
+      "name": "legacy_array_roundtrip:cfc",
+      "passed": true
+    },
+    {
+      "name": "legacy_nonzero_optimizer_step:cfc",
+      "passed": true
+    },
+    {
+      "name": "legacy_array_roundtrip:diag_ssm",
+      "passed": true
+    },
+    {
+      "name": "legacy_nonzero_optimizer_step:diag_ssm",
+      "passed": true
+    },
+    {
+      "name": "legacy_array_roundtrip:dual_timescale",
+      "passed": true
+    },
+    {
+      "name": "legacy_nonzero_optimizer_step:dual_timescale",
+      "passed": true
+    },
+    {
+      "name": "legacy_array_roundtrip:gru",
+      "passed": true
+    },
+    {
+      "name": "legacy_nonzero_optimizer_step:gru",
+      "passed": true
+    },
+    {
+      "name": "legacy_array_roundtrip:single_step",
+      "passed": true
+    },
+    {
+      "name": "legacy_nonzero_optimizer_step:single_step",
+      "passed": true
+    },
+    {
+      "name": "candidate_nonzero_optimizer_step:unequal-trained-gru.npz",
+      "passed": true
+    },
+    {
+      "name": "candidate_nonzero_optimizer_step:new-timed-gru/kernel.npz",
+      "passed": true
+    },
+    {
+      "name": "cold_restore_record:gru",
+      "passed": true
+    },
+    {
+      "name": "candidate_nonzero_optimizer_step:unequal-trained-diag_ssm.npz",
+      "passed": true
+    },
+    {
+      "name": "candidate_nonzero_optimizer_step:new-timed-diag_ssm/kernel.npz",
+      "passed": true
+    },
+    {
+      "name": "cold_restore_record:diag_ssm",
+      "passed": true
+    },
+    {
+      "name": "candidate_nonzero_optimizer_step:unequal-trained-cfc.npz",
+      "passed": true
+    },
+    {
+      "name": "candidate_nonzero_optimizer_step:new-timed-cfc/kernel.npz",
+      "passed": true
+    },
+    {
+      "name": "cold_restore_record:cfc",
+      "passed": true
+    }
+  ],
+  "ci_approval_authority": false,
+  "ci_reference_environment": false,
+  "count_limits": "New-method source-derived counts only; original42 workload is additional. No whole54 operation counter is claimed.",
+  "dependency_policy": "provisioned",
+  "expected_source_sha256": "41ab80979b7b5ae189d30328ff3e40a94ee9c5651b4105273dcbf61d04e9acd7",
+  "failure_count": 0,
+  "failures": [],
+  "formal_ci_required": true,
+  "gate_wall_seconds": 1.9025561169837601,
+  "git_object_count": 8,
+  "launcher_plus_reaped_cpu_seconds": 1.917977178,
+  "launcher_wall_seconds": 2.04081617196789,
+  "local_model_calls": 0,
+  "local_optimizer_steps": 0,
+  "local_package_imports": 0,
+  "local_product_imports": 0,
+  "local_test_runs": 0,
+  "merge_authority": false,
+  "numpy": "2.3.5",
+  "numpy_file": "/usr/lib/python3/dist-packages/numpy/__init__.py",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "readonly_parser_revision": "v2: method blocks with retained diagnostics; v1 failure remains archived",
+  "resource_warning_count": 9,
+  "schema": "hepta.head-width-readonly-evidence-verification.v1",
+  "scientific_sample_count": 0,
+  "source_byte_count": 406997,
+  "source_control_commit": null,
+  "source_file_count": 32,
+  "source_manifest_sha256": "af1efb716229745c6cdedd770f669e739faaef5f04382aaf48c6d66c1cda83fb",
+  "source_projection_commit": "813f003360a43273308903438e70c10a6926978b",
+  "source_projection_tree": "b8842d97ed5cfc4e509c6d110445a76b46189a22",
+  "status": "passed",
+  "test_modules": {
+    "hepta_cells.test_dependency_integration": 11,
+    "hepta_cells.test_head_width": 12,
+    "hepta_pred1.test_models": 10,
+    "test_hepta_cells_population_owner": 10,
+    "test_hepta_cells_population_plan": 11
+  },
+  "twelve_new_methods_BPTT_calls_from_source": 14,
+  "twelve_new_methods_finite_difference_forwards_from_source": 446,
+  "twelve_new_methods_optimizer_steps_from_source_and_saved_steps": 11,
+  "unittest_method_diagnostics": [
+    {
+      "diagnostics": [
+        "/usr/lib/python3.14/ast.py:95: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7bc2407e05e0>",
+        "  return dict(zip(map(_convert, node.keys),",
+        "ResourceWarning: Enable tracemalloc to get the object allocation traceback",
+        "/usr/lib/python3.14/ast.py:95: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7bc2407e08b0>",
+        "  return dict(zip(map(_convert, node.keys),",
+        "ResourceWarning: Enable tracemalloc to get the object allocation traceback",
+        "/usr/lib/python3.14/ast.py:95: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7bc2407e0b80>",
+        "  return dict(zip(map(_convert, node.keys),",
+        "ResourceWarning: Enable tracemalloc to get the object allocation traceback",
+        "/usr/lib/python3.14/ast.py:95: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7bc2407e07c0>",
+        "  return dict(zip(map(_convert, node.keys),",
+        "ResourceWarning: Enable tracemalloc to get the object allocation traceback",
+        "/usr/lib/python3.14/ast.py:95: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7bc2407e09a0>",
+        "  return dict(zip(map(_convert, node.keys),",
+        "ResourceWarning: Enable tracemalloc to get the object allocation traceback",
+        "/usr/lib/python3.14/ast.py:95: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7bc2407e06d0>",
+        "  return dict(zip(map(_convert, node.keys),",
+        "ResourceWarning: Enable tracemalloc to get the object allocation traceback",
+        "/usr/lib/python3.14/ast.py:95: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7bc2407e0c70>",
+        "  return dict(zip(map(_convert, node.keys),",
+        "ResourceWarning: Enable tracemalloc to get the object allocation traceback",
+        "/usr/lib/python3.14/ast.py:95: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7bc2407e0d60>",
+        "  return dict(zip(map(_convert, node.keys),",
+        "ResourceWarning: Enable tracemalloc to get the object allocation traceback",
+        "/usr/lib/python3.14/ast.py:95: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7bc2407e0e50>",
+        "  return dict(zip(map(_convert, node.keys),",
+        "ResourceWarning: Enable tracemalloc to get the object allocation traceback"
+      ],
+      "method": "hepta_cells.test_head_width.HeadWidthTests.test_original_temporal_state_and_config_restore",
+      "terminal_status": "ok"
+    }
+  ],
+  "unittest_wall_seconds": 1.614
+}

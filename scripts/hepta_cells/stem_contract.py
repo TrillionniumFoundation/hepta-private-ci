@@ -36,10 +36,11 @@ from .component_types import (
     digest,
 )
 from .temporal import (
-    TemporalConfig,
+    TemporalConfig as TemporalConfig,
     TemporalKernel,
     TrainingAttemptError,
     _digest_arrays,
+    temporal_config_from_dict,
 )
 from .temporal_component import TemporalComponent
 
@@ -353,7 +354,7 @@ def restore_run(directory, *, expected_sha256, expected_identity):
             directory / "kernel.npz",
             expected_sha256=manifest["kernel_sha256"],
             cell_id=manifest["cell_id"],
-            config=TemporalConfig(**manifest["config"]),
+            config=temporal_config_from_dict(manifest["config"]),
         )
         component = TimedTemporalComponent(
             kernel,

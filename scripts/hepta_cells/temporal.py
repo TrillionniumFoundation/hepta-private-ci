@@ -5,7 +5,7 @@ HCSN localization formal study or an implementation of S4/Mamba. Whole training
 episodes start with fresh hidden state; a candidate never mutates its parent.
 """
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 import hashlib
 import io
 import json
@@ -79,6 +79,29 @@ class TemporalConfig:
     @property
     def sha256(self):
         return hashlib.sha256(_json(asdict(self)).encode()).hexdigest()
+
+
+@dataclass(frozen=True)
+class TemporalHeadConfig(TemporalConfig):
+    """Explicit head width; the legacy configuration and its digest stay intact."""
+
+    head_hidden_dim: int = field(kw_only=True)
+
+    def __post_init__(self):
+        super().__post_init__()
+        if (
+            type(self.head_hidden_dim) is not int
+            or not 1 <= self.head_hidden_dim <= 256
+        ):
+            raise ValueError("bounded head hidden width must be an integer in 1..256")
+
+
+def temporal_config_from_dict(value):
+    """Decode either exact configuration vocabulary without dropping fields."""
+    if type(value) is not dict:
+        raise TypeError("temporal configuration must be a dictionary")
+    config_type = TemporalHeadConfig if "head_hidden_dim" in value else TemporalConfig
+    return config_type(**value)
 
 
 class TrainingAttemptError(ValueError):

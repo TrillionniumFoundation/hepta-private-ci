@@ -160,3 +160,28 @@ dependency and stable-numerics repairs are retained from
 directory records current source identities and the historical tests restored
 without changing product behavior. `hepta_pred1/SOURCE.json` describes the original
 import, not the current post-repair numerical file hashes.
+
+## Independent temporal head width
+
+`TemporalConfig` keeps its original six fields, default initialization and config
+digest. Choose `TemporalHeadConfig(..., head_hidden_dim=5)` explicitly when the
+tanh head's internal width should differ from the recurrent `hidden_dim`.
+Both widths are bounded by 256 at the Temporal layer, with the existing total
+parameter budget still enforced. Direct `Model` and `CfCModel` accept the same
+keyword-only option; omitting it preserves their original six-argument API and
+serialized configuration.
+
+The head width changes `Wh`, `bh` and `Wy`, while recurrent state shape continues
+to use `hidden_dim`. A new configuration or head still requires its own bound
+state and compatibility bundle; this option does not authorize reusing an old
+state identity. `temporal_config_from_dict` decodes legacy or explicit-head
+configurations and rejects unknown fields, including during real timed-checkpoint
+restore. Explicitly naming a head width equal to the recurrent width still
+creates a distinct configuration identity.
+
+`python -B -m unittest hepta_cells.test_head_width -v` adds 12 engineering tests
+to the existing 42-case formal CI invocation. They compare exact original 3ade
+source constructors/checkpoints, unequal-width numerical gradients and Adam,
+and explicit-head restoration in a fresh interpreter. The compressed legacy
+source fixture retains original Git blob hashes; it is a partial source
+projection, not an invented checkout or a scientific efficacy dataset.

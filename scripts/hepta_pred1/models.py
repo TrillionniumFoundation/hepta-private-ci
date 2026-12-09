@@ -27,9 +27,23 @@ def softmax(x):
 class Model:
     """A history encoder plus action-conditioned discrete joint-distribution head."""
 
-    def __init__(self, kind, input_dim, action_dim, output_dim, hidden_dim, seed):
+    def __init__(
+        self,
+        kind,
+        input_dim,
+        action_dim,
+        output_dim,
+        hidden_dim,
+        seed,
+        *,
+        head_hidden_dim=None,
+    ):
         if kind not in KINDS or min(input_dim, action_dim, output_dim, hidden_dim) < 1:
             raise ValueError("invalid model kind or dimensions")
+        if head_hidden_dim is not None and (
+            type(head_hidden_dim) is not int or head_hidden_dim < 1
+        ):
+            raise ValueError("head hidden width must be a positive integer")
         self.config = dict(
             kind=kind,
             input_dim=input_dim,
@@ -38,6 +52,9 @@ class Model:
             hidden_dim=hidden_dim,
             seed=seed,
         )
+        if head_hidden_dim is not None:
+            self.config["head_hidden_dim"] = head_hidden_dim
+        head_width = hidden_dim if head_hidden_dim is None else head_hidden_dim
         self.kind, self.d, self.a, self.k, self.h = (
             kind,
             input_dim,
@@ -51,8 +68,8 @@ class Model:
         def matrix(name, rows, cols):
             self.params[name] = rng.normal(0, np.sqrt(2 / (rows + cols)), (rows, cols))
 
-        def bias(name, value=0.0):
-            self.params[name] = np.full(hidden_dim, value, dtype=np.float64)
+        def bias(name, value=0.0, *, width=hidden_dim):
+            self.params[name] = np.full(width, value, dtype=np.float64)
 
         if kind in ("gru", "dual_timescale"):
             for gate in ("z", "r", "n"):
@@ -71,9 +88,9 @@ class Model:
             bias("bs")
             bias("slow_decay", np.log(19.0))
         width = hidden_dim * (2 if kind == "dual_timescale" else 1)
-        matrix("Wh", width + action_dim, hidden_dim)
-        bias("bh")
-        matrix("Wy", hidden_dim, output_dim)
+        matrix("Wh", width + action_dim, head_width)
+        bias("bh", width=head_width)
+        matrix("Wy", head_width, output_dim)
         self.params["by"] = np.zeros(output_dim)
         self.m = {key: np.zeros_like(value) for key, value in self.params.items()}
         self.v = {key: np.zeros_like(value) for key, value in self.params.items()}

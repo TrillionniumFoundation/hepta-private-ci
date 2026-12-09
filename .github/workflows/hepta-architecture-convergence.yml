@@ -145,11 +145,12 @@ jobs:
         run: >-
           python scripts/hepta_ci_exec.py
           --output "$RUNNER_TEMP/hepta-command-records/cell-population.json"
-          --minimum-tests 42 --
+          --minimum-tests 54 --
           python -B -m unittest hepta_pred1.test_models
           hepta_cells.test_dependency_integration
           test_hepta_cells_population_plan
-          test_hepta_cells_population_owner -v
+          test_hepta_cells_population_owner
+          hepta_cells.test_head_width -v
       - name: Prepare native prerequisites
         if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.native == 'true'
         run: |

@@ -1,0 +1,183 @@
+{
+  "schema": "hepta.head-width-actual-fmt.v1",
+  "started_utc": "2026-12-09T14:04:29.580094+00:00",
+  "base": "813f003360a43273308903438e70c10a6926978b",
+  "candidate_patch_sha256": "0fbaf165597fbf265b6cd4359137600061b5ad18cdb6c0fa67c31d915c365304",
+  "behavior_retests": 0,
+  "stages": [
+    {
+      "stage": "origin",
+      "exit_code": 0,
+      "wall_seconds": 0.0018710240256041288
+    },
+    {
+      "stage": "partial-clone-promisor",
+      "exit_code": 0,
+      "wall_seconds": 0.0016145939589478076
+    },
+    {
+      "stage": "partial-clone-filter",
+      "exit_code": 0,
+      "wall_seconds": 0.0012976310099475086
+    },
+    {
+      "stage": "verify-base-object",
+      "exit_code": 0,
+      "wall_seconds": 0.0022292560315690935
+    },
+    {
+      "stage": "sparse",
+      "exit_code": 0,
+      "wall_seconds": 0.0020505210268311203
+    },
+    {
+      "stage": "checkout",
+      "exit_code": 0,
+      "wall_seconds": 0.7106745420023799
+    },
+    {
+      "stage": "apply-check",
+      "exit_code": 0,
+      "wall_seconds": 0.008542040013708174
+    },
+    {
+      "stage": "apply",
+      "exit_code": 0,
+      "wall_seconds": 0.13268506404710934
+    },
+    {
+      "stage": "actual-just-fmt",
+      "exit_code": 0,
+      "wall_seconds": 0.3644816789892502
+    }
+  ],
+  "read_only_alternate_813f": "/home/qian-qi/work/hepta-sqlite-lifecycle-ef27-20261209/repo/.git/objects",
+  "original_full_fetch_failure_retained": "HeptaRuntime job 1a25b167ede-e37d-23397; original stderr TimeoutExpired after 300 seconds",
+  "new_network_fetch_command": null,
+  "source_before": [
+    {
+      "path": ".github/workflows/hepta-architecture-convergence.yml",
+      "bytes": 20662,
+      "sha256": "309e4f38b8678218e60eb0f9b033a07926608f96764ea40a037f701ccc8e5d69"
+    },
+    {
+      "path": "qualification/cell_head_width_20261209_ef27/README.md",
+      "bytes": 3374,
+      "sha256": "d4da21e6dcd0df1853d11afa7a7349232110319dacf1c6ade9ebdb42fb2654af"
+    },
+    {
+      "path": "qualification/cell_head_width_20261209_ef27/run_gate.py",
+      "bytes": 12883,
+      "sha256": "4d7e3ab5e1574cc49a4933d5143670804c91d32efea82fbabf57f0c1265cf637"
+    },
+    {
+      "path": "scripts/hepta_cells/README.md",
+      "bytes": 11466,
+      "sha256": "c4360637acec63283d8c83d8ec996671bcd83b9089d1565d3c99736a54bf6832"
+    },
+    {
+      "path": "scripts/hepta_cells/cfc.py",
+      "bytes": 4917,
+      "sha256": "1f08ad78c66712924ee3e0ee81cab951a574c73a2389bb3323323b6a113d3062"
+    },
+    {
+      "path": "scripts/hepta_cells/fixtures/head_width_legacy_3ade.json.gz",
+      "bytes": 70725,
+      "sha256": "0873a938bb89bf00c805da7aa3eee908bbaa97e11d422251ca815c2ba61ad20e"
+    },
+    {
+      "path": "scripts/hepta_cells/head_width_legacy_fixture.py",
+      "bytes": 4095,
+      "sha256": "f301f5212c8c695f5c5d2e48d65b737fc695952d43cbeb1a5e48faf1c90085fc"
+    },
+    {
+      "path": "scripts/hepta_cells/stem_contract.py",
+      "bytes": 18008,
+      "sha256": "374537ee1ad7c700f80e24ff75021b37cd19b3082221b1150ed7895a4982dafd"
+    },
+    {
+      "path": "scripts/hepta_cells/temporal.py",
+      "bytes": 17328,
+      "sha256": "540bbcfad0259528f0cd96d3611a47614661fbbd536ebb311047c599a05e5a21"
+    },
+    {
+      "path": "scripts/hepta_cells/test_head_width.py",
+      "bytes": 16486,
+      "sha256": "21d68e29cae721a7bab16ae4f9a1c9539d4168e9f9d8e6bccc27beb960470571"
+    },
+    {
+      "path": "scripts/hepta_pred1/models.py",
+      "bytes": 14693,
+      "sha256": "f682657a6d0ced5c76d3a1c19d6f48ef8cdaec02066f2cc94d2245dd623e90c5"
+    }
+  ],
+  "source_after": [
+    {
+      "path": ".github/workflows/hepta-architecture-convergence.yml",
+      "bytes": 20662,
+      "sha256": "309e4f38b8678218e60eb0f9b033a07926608f96764ea40a037f701ccc8e5d69",
+      "python_ast_unchanged": null
+    },
+    {
+      "path": "qualification/cell_head_width_20261209_ef27/README.md",
+      "bytes": 3374,
+      "sha256": "d4da21e6dcd0df1853d11afa7a7349232110319dacf1c6ade9ebdb42fb2654af",
+      "python_ast_unchanged": null
+    },
+    {
+      "path": "qualification/cell_head_width_20261209_ef27/run_gate.py",
+      "bytes": 12883,
+      "sha256": "4d7e3ab5e1574cc49a4933d5143670804c91d32efea82fbabf57f0c1265cf637",
+      "python_ast_unchanged": true
+    },
+    {
+      "path": "scripts/hepta_cells/README.md",
+      "bytes": 11466,
+      "sha256": "c4360637acec63283d8c83d8ec996671bcd83b9089d1565d3c99736a54bf6832",
+      "python_ast_unchanged": null
+    },
+    {
+      "path": "scripts/hepta_cells/cfc.py",
+      "bytes": 4973,
+      "sha256": "8deb8d967296801ded0e961947670ca85c8ccf33a860aeec204f11d34c1f75c6",
+      "python_ast_unchanged": true
+    },
+    {
+      "path": "scripts/hepta_cells/fixtures/head_width_legacy_3ade.json.gz",
+      "bytes": 70725,
+      "sha256": "0873a938bb89bf00c805da7aa3eee908bbaa97e11d422251ca815c2ba61ad20e",
+      "python_ast_unchanged": null
+    },
+    {
+      "path": "scripts/hepta_cells/head_width_legacy_fixture.py",
+      "bytes": 4423,
+      "sha256": "1e04d453c2d54b759a5d31bef2b4cae42522ff88f1800d62d103559b8c3d747a",
+      "python_ast_unchanged": true
+    },
+    {
+      "path": "scripts/hepta_cells/stem_contract.py",
+      "bytes": 18008,
+      "sha256": "374537ee1ad7c700f80e24ff75021b37cd19b3082221b1150ed7895a4982dafd",
+      "python_ast_unchanged": true
+    },
+    {
+      "path": "scripts/hepta_cells/temporal.py",
+      "bytes": 17364,
+      "sha256": "7fc5f6306e76b5fea27116fa47b9af774896e92ca47cf5a4e4c646979ace6daa",
+      "python_ast_unchanged": true
+    },
+    {
+      "path": "scripts/hepta_cells/test_head_width.py",
+      "bytes": 19422,
+      "sha256": "bee2173967840bdbc545812d7678f1c5e90559a9475d5e0ecdec2962ee5eff5a",
+      "python_ast_unchanged": true
+    },
+    {
+      "path": "scripts/hepta_pred1/models.py",
+      "bytes": 14749,
+      "sha256": "4e506285a8483f77bb425d7b3a06164136a645ff1bc66468d683c06ed76cdc50",
+      "python_ast_unchanged": true
+    }
+  ],
+  "ended_utc": "2026-12-09T14:04:31.130516+00:00"
+}

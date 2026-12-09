@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"import hashlib,os,pathlib,sys\\norigin=pathlib.Path('/home/qian-qi/work/hepta-head-width-engineering-ef27-20261209-v2/source.py')\\nsource=origin.read_bytes()\\nassert hashlib.sha256(source).hexdigest()=='41ab80979b7b5ae189d30328ff3e40a94ee9c5651b4105273dcbf61d04e9acd7'\\nwork=pathlib.Path('/home/qian-qi/work/hepta-head-width-engineering-ef27-rog-fallback-v1')\\nwork.mkdir(exist_ok=False)\\nlocal=work/'source.py'\\nlocal.write_bytes(source)\\nos.chdir(work)\\nos.execv(sys.executable,[sys.executable,str(local),'--dependency-policy','provisioned','--environment-policy','pinned-dependency','--timeout-seconds','60'])\"\n    ],\n    \"created_unix_ms\": 1796823448755,\n    \"cwd\": \"/home/qian-qi/work\",\n    \"env_keys\": [\n      \"MKL_NUM_THREADS\",\n      \"NUMEXPR_NUM_THREADS\",\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\",\n      \"PYTHONDONTWRITEBYTECODE\",\n      \"VECLIB_MAXIMUM_THREADS\"\n    ],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a25b05fcb3-e37d-23294\",\n    \"idempotency_key\": \"ef27-head-width-rog-fallback-engineering54-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25b05fcb3-e37d-23294\",\n    \"request_digest\": \"b23f0b31dc403a80efb1de632f8fcb23103a30fe5a13721be563bd643652fc63\",\n    \"request_fingerprint\": 12843996971060443776,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a25b05fcb3-e37d-23294\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a25b05fcb3-e37d-23294\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}
