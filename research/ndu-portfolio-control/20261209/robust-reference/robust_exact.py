@@ -88,11 +88,15 @@ def klbounds(pi,ref):
 def softlower(Q,r,tau):
     # Any strictly positive dyadic y is admissible by KL(a||y)>=0;
     # using floating exp affects tightness, never coverage or validity.
+    # Reference weights may underflow to zero in float. If every proposed weight
+    # vanishes, a uniform positive tilt is still mathematically admissible.
     if tau==0 or len(Q)==1:
         return min(Q)
     baseline=min(Q)
-    v=[float(b)*exp(max(-60.,-min(60.,float((q-baseline)/tau)))) for q,b in zip(Q,r)]
-    scale=1<<36
+    v=[float(b)*exp(max(-60.,-min(60.,float(min(F(60),(q-baseline)/tau))))) for q,b in zip(Q,r)]
+    scale=1 << max(36,(len(r)-1).bit_length())
+    if not any(v):
+        v=[1.0]*len(r)
     counts=[1+int((scale-len(r))*u/sum(v)) for u in v]
     counts[counts.index(max(counts))]+=scale-sum(counts)
     y=[F(c,scale) for c in counts]
