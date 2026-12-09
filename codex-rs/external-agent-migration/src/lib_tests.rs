@@ -337,6 +337,27 @@ command = "enabled-server"
 }
 
 #[test]
+fn subagent_yaml_preserves_scalars_and_rejects_non_scalar_metadata() {
+    let scalar =
+        parse_document_content("---\nname: 42\ndescription: true\n---\nReview carefully.\n");
+    let metadata = agent_metadata(&scalar).expect("YAML numeric and bool scalars are supported");
+    let rendered = render_agent_toml(&scalar.body, &metadata, TEST_REWRITE_PROFILE)
+        .expect("render subagent after reading YAML scalars");
+    let rendered: TomlValue = toml::from_str(&rendered).expect("parse rendered subagent");
+    assert_eq!(rendered.get("name").and_then(TomlValue::as_str), Some("42"));
+    assert_eq!(
+        rendered.get("description").and_then(TomlValue::as_str),
+        Some("true")
+    );
+
+    for value in ["[read, write]", "{nested: text}", "!secret value"] {
+        let source = format!("---\nname: reviewer\ndescription: {value}\n---\nReview carefully.\n");
+        let document = parse_document_content(&source);
+        assert!(agent_metadata(&document).is_none(), "{value}");
+    }
+}
+
+#[test]
 fn subagent_accepts_yaml_block_lists_by_ignoring_unsupported_fields() {
     let document = parse_document_content(
         "---\nname: cloud-incident\ndescription: Debug incidents\nskills:\n  - runbook-reader\ntools:\n  - Read\n  - Bash\ndisallowedTools:\n  - Write\n---\nInvestigate carefully.\n",

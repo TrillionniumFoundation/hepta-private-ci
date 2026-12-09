@@ -34,9 +34,9 @@ mod holdout_codec;
 pub(crate) use holdout_codec::decode as decode_holdout_plan;
 pub(crate) use holdout_codec::encode as encode_holdout_plan;
 
-const MAX_FOLDS: usize = 32;
+pub(super) const MAX_FOLDS: usize = 32;
 const MAX_METRICS: usize = 128;
-const MAX_LINEAGE_IDS: usize = 1_000_000;
+pub(super) const MAX_LINEAGE_IDS: usize = 1_000_000;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum EvaluationClaimScopeV1 {
@@ -124,7 +124,7 @@ pub enum IndependentEvaluationDispositionV1 {
 }
 
 impl IndependentEvaluationDispositionV1 {
-    const fn tag(self) -> u8 {
+    pub(crate) const fn tag(self) -> u8 {
         match self {
             Self::EligibleForIndependentSelection => 0,
             Self::Ineligible => 1,

@@ -1,7 +1,7 @@
 //! Real owner stores and signatures; synthetic qualifications, no external grants.
 use super::*;
 
-fn store_bytes(directory: &TestDir) -> std::collections::BTreeMap<PathBuf, Vec<u8>> {
+fn store_bytes(directory: &TempDir) -> std::collections::BTreeMap<PathBuf, Vec<u8>> {
     let mut files = std::collections::BTreeMap::new();
     for category in [
         "transactions",
@@ -10,7 +10,7 @@ fn store_bytes(directory: &TestDir) -> std::collections::BTreeMap<PathBuf, Vec<u
         "witnesses",
         "heads",
     ] {
-        for entry in fs::read_dir(directory.0.join(category)).fixture("owner files") {
+        for entry in fs::read_dir(directory.path().join(category)).fixture("owner files") {
             let path = entry.fixture("owner entry").path();
             files.insert(path.clone(), fs::read(path).fixture("owner bytes"));
         }
@@ -81,7 +81,7 @@ fn next_request(
 #[test]
 fn current_view_rechecks_original_head_expiry_and_scheduled_signer_revocation() {
     for scheduled in [false, true] {
-        let directory = TestDir::new();
+        let directory = artifact_test_dir();
         let mut config = configuration(&directory);
         if scheduled {
             config.trust.head_signers[0].revoked_at = Some(40);
@@ -131,7 +131,7 @@ fn current_view_rechecks_original_head_expiry_and_scheduled_signer_revocation() 
 
 #[test]
 fn current_view_is_bound_to_live_storage_trust_key_and_epoch() {
-    let original_directory = TestDir::new();
+    let original_directory = artifact_test_dir();
     let mut original = LearningArtifactOwnerService::open(configuration(&original_directory))
         .fixture("original owner");
     original
@@ -141,7 +141,7 @@ fn current_view_is_bound_to_live_storage_trust_key_and_epoch() {
         .current_registry_view(20)
         .fixture("original opaque view");
     for change in 0..4 {
-        let directory = TestDir::new();
+        let directory = artifact_test_dir();
         let mut config = configuration(&directory);
         let mut head_key = key();
         match change {
@@ -193,7 +193,7 @@ fn current_view_is_bound_to_live_storage_trust_key_and_epoch() {
 
 #[test]
 fn current_view_rejects_advanced_head_and_real_reopened_recovery_fence() {
-    let directory = TestDir::new();
+    let directory = artifact_test_dir();
     let mut config = configuration(&directory);
     let mut service = LearningArtifactOwnerService::open(config.clone()).fixture("owner");
     service

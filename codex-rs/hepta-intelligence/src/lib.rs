@@ -20,6 +20,7 @@ pub use canonical::CanonicalFreshnessOracleV1;
 pub use canonical::CanonicalIntelligenceError;
 pub use canonical::CanonicalIntelligenceRunRequestV1;
 pub use canonical::CanonicalIntelligenceSnapshotV1;
+pub use canonical::CanonicalNduPrefixV1;
 pub use canonical::CanonicalOwnerPortsV1;
 pub use canonical::CanonicalPortDecisionV1;
 pub use canonical::CanonicalPortFailureClassV1;
@@ -42,6 +43,7 @@ pub use canonical::assemble_context;
 pub use canonical::build_legal_candidates;
 pub use canonical::decide_boundary;
 pub use canonical::prepare_intelligence_run;
+pub use canonical::suspend_after_ndu;
 pub use canonical::validate_current_snapshot;
 
 mod evaluated_shadow;
@@ -154,13 +156,21 @@ pub use prompt_pipeline::compile_exercised_prompt_context_v1;
 pub use prompt_pipeline::observe_prompt_delivery_v1;
 pub use prompt_pipeline::prepare_prompt_delivery_v1;
 
+mod ndu_snapshot;
 mod pipeline_v2;
+mod pipeline_v3;
 mod prompt_delivery;
 
+pub use ndu_snapshot::NduSnapshotRefError;
+pub use ndu_snapshot::NduSnapshotRefV1;
 pub use pipeline_v2::LaneFRunRequestV2;
 pub use pipeline_v2::LaneFShadowPipelineReceiptV2;
 pub use pipeline_v2::PipelineErrorV2;
 pub use pipeline_v2::run_shadow_pipeline_v2;
+pub use pipeline_v3::LaneFRunRequestV3;
+pub use pipeline_v3::LaneFShadowPipelineReceiptV3;
+pub use pipeline_v3::PipelineErrorV3;
+pub use pipeline_v3::run_shadow_pipeline_v3;
 pub use prompt_delivery::PromptRegistryCompilationErrorV2;
 pub use prompt_delivery::PromptRegistryCompilationRequestV2;
 pub use prompt_delivery::PromptRegistryCompiledContextV2;

@@ -376,11 +376,28 @@ async fn shell_snapshot_v2_capture_failure_falls_back_and_retries(
     }
     let context = create_process_context(use_remote).await?;
     let home = TempDir::new()?;
+    // The restricted environment must retain a writable per-test temp root
+    // for the real sandbox's mount registry.
+    let sandbox_tmp = TempDir::new()?;
     let cwd = PathUri::from_host_native_path(home.path())?;
     let (shell_path, profile_name) = match shell_name {
-        "bash" => ("/bin/bash", ".bashrc"),
-        "zsh" => ("/bin/zsh", ".zshrc"),
+        "bash" => ("/bin/bash".to_string(), ".bashrc"),
+        "zsh" => ("/bin/zsh".to_string(), ".zshrc"),
         name => anyhow::bail!("unsupported test shell {name}"),
+    };
+    #[cfg(target_os = "linux")]
+    let shell_path = if shell_name == "bash" {
+        // Keep the login invocation and fixture .bashrc while preventing
+        // the host's system profiles from adding unrelated sandbox output.
+        let shell = home.path().join("bash");
+        std::fs::write(&shell, "#!/bin/sh\nexec /bin/bash --noprofile \"$@\"\n")?;
+        std::fs::set_permissions(&shell, std::fs::Permissions::from_mode(0o700))?;
+        shell
+            .to_str()
+            .context("fixture bash path must be UTF-8")?
+            .to_owned()
+    } else {
+        shell_path
     };
     std::fs::write(
         home.path().join(profile_name),
@@ -390,16 +407,22 @@ async fn shell_snapshot_v2_capture_failure_falls_back_and_retries(
         inherit: ShellEnvironmentPolicyInherit::All,
         ignore_default_excludes: false,
         exclude: Vec::new(),
-        r#set: HashMap::from([(
-            "HOME".to_string(),
-            home.path().to_string_lossy().into_owned(),
-        )]),
-        include_only: vec!["HOME".to_string(), "PATH".to_string()],
+        r#set: HashMap::from([
+            (
+                "HOME".to_string(),
+                home.path().to_string_lossy().into_owned(),
+            ),
+            (
+                "TMPDIR".to_string(),
+                sandbox_tmp.path().to_string_lossy().into_owned(),
+            ),
+        ]),
+        include_only: vec!["HOME".to_string(), "PATH".to_string(), "TMPDIR".to_string()],
     };
     let mut params = ExecParams {
         process_id: ProcessId::from("snapshot-first"),
         argv: vec![
-            shell_path.to_string(),
+            shell_path.clone(),
             "-lc".to_string(),
             "if command -v profile_helper >/dev/null; then profile_helper; else printf original; fi".to_string(),
         ],
@@ -409,7 +432,7 @@ async fn shell_snapshot_v2_capture_failure_falls_back_and_retries(
             scope_id: "attachment-1".to_string(),
             shell: ShellInfo {
                 name: shell_name.to_string(),
-                path: shell_path.to_string(),
+                path: shell_path,
             },
         }),
         env: HashMap::new(),
