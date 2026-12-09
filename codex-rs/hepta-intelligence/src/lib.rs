@@ -46,12 +46,17 @@ pub use canonical::prepare_intelligence_run;
 pub use canonical::suspend_after_ndu;
 pub use canonical::validate_current_snapshot;
 
+mod cell_circuit_route;
 mod evaluated_shadow;
 mod ndu_stochastic_admission;
 mod neuron_observation;
 mod neuron_runtime;
 mod outcome_credit_v2;
 
+pub use cell_circuit_route::CellCircuitBranchV1;
+pub use cell_circuit_route::CellCircuitDecisionV1;
+pub use cell_circuit_route::CellCircuitRouteErrorV1;
+pub use cell_circuit_route::CellCircuitRoutePolicyV1;
 pub use evaluated_shadow::EvaluatedShadowError;
 pub use evaluated_shadow::EvaluatedShadowReceiptV1;
 pub use evaluated_shadow::EvaluatedShadowRequestV1;
