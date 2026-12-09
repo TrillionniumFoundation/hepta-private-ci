@@ -1,0 +1,134 @@
+diff --git a/codex-rs/hepta-agentd/src/research_readout_dataset_withdrawal.rs b/codex-rs/hepta-agentd/src/research_readout_dataset_withdrawal.rs
+index 8660292..a26b325 100644
+--- a/codex-rs/hepta-agentd/src/research_readout_dataset_withdrawal.rs
++++ b/codex-rs/hepta-agentd/src/research_readout_dataset_withdrawal.rs
+@@ -3,6 +3,10 @@
+ use super::*;
+ use crate::cell_semantic_process::read_pinned;
+ 
++#[path = "research_readout_withdrawal_notice_id.rs"]
++mod notice_id;
++use notice_id::withdrawal_notice_id;
++
+ #[path = "research_readout_withdrawal_observation.rs"]
+ mod observation;
+ pub use observation::{ResearchReadoutDatasetWithdrawalObservationTaskV1, inspect_research_readout_dataset_withdrawal_v1};
+@@ -212,7 +216,7 @@ impl ResearchReadoutArtifactOwnerV1<'_> {
+             "body":tombstone, "root_signature":signature.to_vec()
+         }))?;
+         let notice = DatasetWithdrawalNoticeV1 {
+-            notice_id: self.identity.id(&format!("withdraw-dataset-{operation_digest}"))?,
++            notice_id: withdrawal_notice_id(&self.namespace.pin.namespace, operation, dataset)?,
+             dataset_digest: dataset,
+             source_tombstone_digest: Digest32::of_bytes(&signed),
+             authority_id: self.identity.id(self.profile.names().dataset_owner)?,
+@@ -314,7 +318,7 @@ mod tests {
+                 data_directory: base.join("data"),
+                 custody_directory: base.join("custody"),
+             },
+-            namespace: "research:readout-withdrawal-floor-mechanism".into(),
++            namespace: "research:ordinary-distinct-model-uses:dataset-withdrawal-4fecd-v1:v1".into(),
+             purpose_digest: objective,
+             objective_digest: objective,
+             authority_lifetime_ms: 300_000,
+diff --git a/codex-rs/hepta-agentd/src/research_readout_withdrawal_notice_id.rs b/codex-rs/hepta-agentd/src/research_readout_withdrawal_notice_id.rs
+new file mode 100644
+index 0000000..306681a
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/research_readout_withdrawal_notice_id.rs
+@@ -0,0 +1,82 @@
++//! Stable withdrawal identities for every admitted namespace length.
++use super::{Digest32, Result, StableId};
++use codex_hepta_types::{BoundedValueError, IdentityError};
++
++pub(super) fn withdrawal_notice_id(
++    namespace: &str,
++    operation: &StableId,
++    dataset: Digest32,
++) -> Result<StableId> {
++    let operation_digest = Digest32::of_bytes(operation.as_str().as_bytes());
++    let legacy = format!("{namespace}:withdraw-dataset-{operation_digest}");
++    match StableId::new(legacy) {
++        Ok(id) => Ok(id),
++        Err(IdentityError::Bounded(BoundedValueError::TooLarge { .. })) => {
++            StableId::new(namespace)?;
++            let scoped = Digest32::of_parts(&[
++                b"hepta.research-readout-dataset-withdrawal-notice.v2",
++                namespace.as_bytes(),
++                operation.as_str().as_bytes(),
++                dataset.as_array(),
++            ]);
++            Ok(StableId::new(format!("withdraw-dataset-{scoped}"))?)
++        }
++        Err(error) => Err(error.into()),
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn bounded_withdrawal_identity_preserves_legacy_and_full_scope() -> Result<()> {
++        let operation = StableId::new("withdraw_actual_gen2_dataset_once")?;
++        let dataset = Digest32::of_bytes(b"actual withdrawn Dataset identity");
++        let operation_digest = Digest32::of_bytes(operation.as_str().as_bytes());
++        let short = "research:withdrawal";
++        assert_eq!(
++            withdrawal_notice_id(short, &operation, dataset)?.as_str(),
++            format!("{short}:withdraw-dataset-{operation_digest}")
++        );
++
++        let long = "research:ordinary-distinct-model-uses:dataset-withdrawal-4fecd-v1:v1";
++        assert_eq!(
++            format!("{long}:withdraw-dataset-{operation_digest}").len(),
++            150
++        );
++        assert!(StableId::new(format!("{long}:withdraw-dataset-{operation_digest}")).is_err());
++        let expected = Digest32::of_parts(&[
++            b"hepta.research-readout-dataset-withdrawal-notice.v2",
++            long.as_bytes(),
++            operation.as_str().as_bytes(),
++            dataset.as_array(),
++        ]);
++        let notice = withdrawal_notice_id(long, &operation, dataset)?;
++        assert_eq!(notice.as_str(), format!("withdraw-dataset-{expected}"));
++        assert_eq!(notice.as_str().len(), 81);
++        assert_eq!(withdrawal_notice_id(long, &operation, dataset)?, notice);
++
++        let mut changed_dataset = *dataset.as_array();
++        changed_dataset[31] ^= 1;
++        assert_ne!(
++            withdrawal_notice_id(long, &operation, Digest32::from_array(changed_dataset))?,
++            notice
++        );
++        assert_ne!(
++            withdrawal_notice_id(long, &StableId::new("withdraw_actual_gen2_dataset_oncf")?, dataset)?,
++            notice
++        );
++        assert_ne!(
++            withdrawal_notice_id(
++                "research:ordinary-distinct-model-uses:dataset-withdrawal-4fecd-v1:v2",
++                &operation,
++                dataset,
++            )?,
++            notice
++        );
++        let invalid = format!("{long} invalid-namespace");
++        assert!(withdrawal_notice_id(&invalid, &operation, dataset).is_err());
++        Ok(())
++    }
++}
+diff --git a/codex-rs/hepta-agentd/src/research_readout_withdrawal_observation.rs b/codex-rs/hepta-agentd/src/research_readout_withdrawal_observation.rs
+index 432f4c6..6c2a110 100644
+--- a/codex-rs/hepta-agentd/src/research_readout_withdrawal_observation.rs
++++ b/codex-rs/hepta-agentd/src/research_readout_withdrawal_observation.rs
+@@ -84,7 +84,7 @@ impl ResearchReadoutArtifactOwnerV1<'_> {
+         VerifyingKey::from_bytes(&self.namespace.pin.root_public_key)?
+             .verify_strict(&message, &Signature::from_bytes(&signature))?;
+         let notice = DatasetWithdrawalNoticeV1 {
+-            notice_id: self.identity.id(&format!("withdraw-dataset-{operation_digest}"))?,
++            notice_id: withdrawal_notice_id(&self.namespace.pin.namespace, &operation, dataset)?,
+             dataset_digest: dataset,
+             source_tombstone_digest: Digest32::of_bytes(&raw),
+             authority_id: self.identity.id(self.profile.names().dataset_owner)?,

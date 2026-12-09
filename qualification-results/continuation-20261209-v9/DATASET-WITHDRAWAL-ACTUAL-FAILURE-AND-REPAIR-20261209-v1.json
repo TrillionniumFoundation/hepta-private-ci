@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.dataset-withdrawal.normal-entry-length-failure-and-source-repair.v1",
+  "original": {
+    "source_commit": "4fecd7ccf76a06c2ee9ad26ebe400ca0b05e7b6a",
+    "binary_sha256": "9900efc770b6ad63c99f485d06dc6c737e7e5f52400c2065878ec11d7ce20237",
+    "plan_sha256": "e5257a697b251eb7fbbb7c87ea54e620f609d650ddb67930b967e02b04580576",
+    "application_sha256": "4b66d5acdb9d7684332d4a0b263bd597ea5f0709909b95eee44a20e99c57319d",
+    "facts_sha256": "bfcb3a066f4deb861f7b8e3f880f0deff3ee999c2db2c4a6ed01001b4bad0ff2",
+    "planned_commands": 7,
+    "actual_commands": 5,
+    "completed_successfully": 4,
+    "original_returncodes": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "native_error": "bounded value has 150 bytes; maximum is 128",
+    "failure_stage": "notice identity construction before Dataset tombstone publication and Dataset floor CAS",
+    "operation_tombstone_intent_return_files_created": 0,
+    "new_withdrawal_snapshot_count": 0,
+    "complete_wall_ns": 39717972740,
+    "application_wall_ns": 38592048897,
+    "new_feature_forwards": 2,
+    "new_fit_calls": 1,
+    "training_rows": 1,
+    "training_steps": 4,
+    "training_elapsed_ns": 131109688,
+    "remaining_commands_dispatched": 0,
+    "qualified": false,
+    "original_archive": {
+      "blob": "391b78e1c7946e753c619ad7921583a4a30aea3f",
+      "sha256": "a9b137dd66502f828e902b8b9bc8659d8b0a7dc486ab5bc3e5934a9889c1d4c8",
+      "bytes": 625200
+    }
+  },
+  "repair": {
+    "source_commit": "18d2020e35ed01cfb6dddade8fe43fce95898e50",
+    "patch": {
+      "blob": "1dc065eb442d95c7ad254a0444ff826534fa052b",
+      "sha256": "04eefa759ff96c3637ddd793c0fe8c0ff8455414a842a2a35cf268bcf77bcb57",
+      "bytes": 6296
+    },
+    "legacy_valid_notice_identity_preserved": true,
+    "long_identity_domain_separation": [
+      "versioned-purpose",
+      "full-namespace",
+      "full-operation",
+      "full-dataset"
+    ],
+    "digest_bits": 256,
+    "fallback_identity_bytes": 81,
+    "production_creation_and_observer_share_helper": true,
+    "root_full_patch_review_complete": true,
+    "native_build_and_normal_application": "pending"
+  },
+  "new_scientific_samples": 0,
+  "adoption": "NO_ADOPTION"
+}
