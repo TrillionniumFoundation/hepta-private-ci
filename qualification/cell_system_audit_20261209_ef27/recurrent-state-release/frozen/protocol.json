@@ -1,0 +1,222 @@
+{
+  "accounting_scope": "sys.setprofile counts exact unchanged source code objects, including nested calls; no monkeypatch or replacement mathematical model. Vectorized batch calls and per-example work are reported separately. NumPy internal elementary operations are not mislabeled as forward/BPTT calls. Constructor seed count=1 per kernel is not scientific n; independent scientific confirmation n=0.",
+  "adoption_authority": false,
+  "arbitrary_embedded_action": [
+    -0.25,
+    0.5
+  ],
+  "arbitrary_embedded_state": [
+    0.125,
+    -0.25,
+    0.5,
+    -0.125
+  ],
+  "arms": [
+    {
+      "labels": [
+        0
+      ],
+      "name": "zero",
+      "perturbation": "zero"
+    },
+    {
+      "labels": [
+        0
+      ],
+      "name": "active",
+      "perturbation": "active"
+    },
+    {
+      "labels": [
+        0
+      ],
+      "name": "null",
+      "perturbation": "null"
+    },
+    {
+      "labels": [
+        0,
+        0,
+        2
+      ],
+      "name": "balanced",
+      "perturbation": "active"
+    }
+  ],
+  "balanced_scope": "Three equal-weight copies of exactly the same zero episode/action. Initial loss is log(3), mean by gradient is (-1/3,1/3,0), but the recurrent teaching signal cancels in real arithmetic. Floating cancellation residuals are propagated through eta/epsilon; no bitwise-zero demand.",
+  "ci_approval_authority": false,
+  "cost_scope": "Worker process CPU/wall and exact source call counts; launcher CPU plus fully reaped child CPU; outer tar CPU/wall reported separately in the provider final line. Provisioning, queue/allocation, collection/transport, later rendering and independent read-only verification are separate costs, never inferred from worker time.",
+  "derivation_sha256": "67087d0e3a040102a9a1401d7c9fb1a8f5929f977a68b5fb59215a34df3f539d",
+  "dimensions": {
+    "action": 2,
+    "input": 3,
+    "narrow_head": 4,
+    "narrow_hidden": 4,
+    "output": 3,
+    "wide_head": 8,
+    "wide_hidden": 8
+  },
+  "duplication_indices": [
+    0,
+    1,
+    2,
+    3,
+    0,
+    1,
+    2,
+    3
+  ],
+  "efficacy_or_RSI_claim": false,
+  "environment": {
+    "gpu_required": false,
+    "numpy": "already provisioned; actual version/path recorded",
+    "numpy_pin_scope": "If versions differ, numerical observation only; never claim repository CI qualification",
+    "package_download": false,
+    "package_installation": false,
+    "python": ">=3.10",
+    "repository_numpy_pin": "2.3.5",
+    "threads": 1
+  },
+  "execution": {
+    "cleanup_scope": "POSIX new process group, timeout/output-limit/exception group kill and direct-child reap in source finally; escaped sessions are not claimed to be cleaned, and the worker contains no subprocess/session creation.",
+    "executor": "unchanged scripts/hepta_ci_exec.py at source_ref",
+    "maximum_stdout_bytes": 1048576,
+    "worker_descendant_processes": 0,
+    "worker_dispatches": 1,
+    "worker_timeout_seconds": 60
+  },
+  "failure_policy": "Run every prespecified arm once where the original API permits, retaining exceptions, partial state and all negative controls. No retry, replacement seed, changed amplitude, added update, tolerance change, or selection after viewing outcomes. Failure of lower-bound separation, environment, bookkeeping or analytical checks remains a failure.",
+  "fixture": {
+    "Wy_column_2": 0.125,
+    "Wy_columns_0_1": 0.0,
+    "by": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "m": 0.0,
+    "step": 0,
+    "v": 0.0
+  },
+  "fixture_scope": "Overwrite only the cold parent's readout columns as declared; retain constructor recurrent and head-input parameters, exact zero moments and step zero. No claim about a learned warm parent.",
+  "gates": [
+    "Exact source Git commit/tree/blob membership and frozen input/protocol/source hashes; actual Python and NumPy recorded; binary64 arrays finite.",
+    "Cold fixture and all structural parameter mappings verified independently. CD=0 and the nonzero null DJ.T=0 follow the declared dyadic duplication map. Numerical initial history logits/states and embedded-state logits match within the prospective probe budget; numeric equality and dtype/shape/C-order byte equality are separately reported.",
+    "All original-source one-step gradients agree with the zero-input analytical formulas within the frozen gradient budget. Wh, Wy and all recurrent weights/unused gates have zero gradients; all unchanged parameter arrays stay byte-identical.",
+    "The explicit archived gradient and the gradient actually returned inside fit_step are byte-identical. Each true source fit_step reports one physical counter increment; all 12 losses remain nonzero and the original fit loss equals the archived loss.",
+    "Independent high-precision replay of actual binary literal Adam coefficients verifies every p/m/v coordinate and actual global norm/clip. No replacement optimizer or pulled-back gradient is used.",
+    "Active paired bias gradients have opposite signs with the frozen analytical margin, actual post-update bias gaps and fresh-zero state gaps satisfy the conservative lower bounds, and these lower bounds exceed the propagated null-control noise envelope.",
+    "Zero, nonzero null and balanced controls retain recurrent bias and fresh-zero state clone equality within the eta/epsilon-propagated budget. Their loss and optimizer work are not zero or skipped.",
+    "No inference about recurrent release is made from the initially inserted D itself, from head-only differences, or from a tiny finite-precision parameter inequality.",
+    "Source function call counters, per-call batch sizes and all 12 update ledger rows match the complete planned accounting; any mismatch fails the package.",
+    "Parent parameters/moments/step are unchanged at the end; independent verifier and worker must both pass for mechanism qualification. Formal CI/merge/adoption authority remains false."
+  ],
+  "independent_derivation_review_sha256": "13544c698aaf47fad8e1984f758ddb30e4b5bdfc0e7c3b6c6f4247a090279268",
+  "independent_scientific_confirmation_samples": 0,
+  "kernels": [
+    "gru",
+    "diag_ssm",
+    "cfc"
+  ],
+  "mapping": "C=J=[I4 I4], A=B=C.T/2. Recurrent maps use the reviewed GRU/diagonal/CfC source equations; the head state-input block is A U J + D, action block V J, bh=b J, Wy=B W, by=c. No product API is changed.",
+  "merge_authority": false,
+  "numerical_budget": {
+    "adam_absolute_bound": "gamma(256)*(1+learning_rate+max_abs_before_parameter)",
+    "adam_operation_budget": 256,
+    "elementary_absolute_units": 64,
+    "gamma_definition": "gamma(n)=n*u/(1-n*u)",
+    "gradient_absolute_bound": "gamma(512)*(1+batch_size)*(1+kappa)*(1+max_state_head_row_abs_sum)",
+    "gradient_operation_budget": 512,
+    "meaning": "Prospective conservative acceptance budgets fixed from dimensions/operation accounting and conditioning before any execution. They are not universal NumPy/BLAS/libm error theorems; in particular the probe (1+col)^4 factor is not a proved global GRU propagation bound. Independent high-precision archived-equation replay can refute the local budget premises but does not prove a platform-wide elementary-function contract. Failure is retained without changing the budgets.",
+    "negative_bias_gap_bound": "2*eta*R_m*actual_clip*gradient_absolute_bound/epsilon + 2*adam_absolute_bound; R_m=Float64(0.1)/Float64(1-Float64(0.9))",
+    "probe_absolute_bound": "gamma(4096)*(1+maximum_parameter_abs+sum_abs_probe_inputs+sum_abs_probe_action)*(1+maximum_matrix_column_abs_sum)^4",
+    "probe_operation_budget": 4096,
+    "unit_roundoff": 1.1102230246251565e-16
+  },
+  "optimizer": {
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "clip": 5.0,
+    "epsilon": 1e-08,
+    "initial_m": 0.0,
+    "initial_step": 0,
+    "initial_v": 0.0,
+    "learning_rate": 0.003,
+    "method": "unmodified hepta_pred1.models.Model.fit_step",
+    "steps_per_arm": 1
+  },
+  "owner_adoptions": 0,
+  "perturbation": {
+    "active": "rho * [ones(4);-ones(4)] * ones(8).T",
+    "active_rank": 1,
+    "constraint": "C D = 0; null additionally D J.T = 0",
+    "null": "rho * [ones(4);-ones(4)] * [ones(4),-ones(4)]",
+    "outcome_adaptation": false,
+    "rho": "1 + max_abs(A U J), computed from the unmodified cold parent Wh state block before any loss is evaluated",
+    "zero": "zeros(8,8)"
+  },
+  "physical_accounting": {
+    "BPTT_example_evaluations": 36,
+    "actual_Adam_steps": 12,
+    "constructors": 6,
+    "direct_archival_BPTT_calls": 12,
+    "direct_probe_forward_calls": 27,
+    "fit_nested_BPTT_calls": 12,
+    "head_example_evaluations": 78,
+    "nested_gradient_forward_calls": 24,
+    "source_BPTT_calls": 24,
+    "source_coarsened_loss_calls": 24,
+    "source_fit_step_calls": 12,
+    "source_forward_calls": 51,
+    "source_head_calls": 66,
+    "source_initial_state_calls": 75,
+    "source_observe_calls": 12,
+    "source_predict_from_state_calls": 15,
+    "source_step_calls": 117,
+    "step_example_evaluations": 129
+  },
+  "positive_bound": "For each bias pair, nu is z for GRU, 1-alpha for diagonal, and 1/2 for each CfC branch. Let L=max_abs(A U J). Compute rho_gap=Fraction(rho)-Fraction(L), and r_lower=rho_gap-gamma(4)*(1+rho+L)>0 to account for rho and U+D rounding. S=1/6. Set g_lower=(nu-64u)*r_lower*S-gradient_absolute_bound, t=actual_clip*g_lower. Require t>0 and b_lower=eta*R_m*t/(sqrt(R_v)*t+epsilon)-adam_absolute_bound>0, R_v=Float64(0.001)/Float64(1-Float64(0.999)). Paired bias signs and gap>=2*b_lower must hold. Fresh-zero state gap must exceed 2*z*tanh(b_lower), 2*(1-alpha)*tanh(b_lower), or 2*tanh(b_lower), minus the fixed elementary budget; the positive lower bound must exceed the propagated control noise envelope. The extra ideal-real-formula-float64 array is diagnostic only, not a Decimal proof.",
+  "probe_action": [
+    0.25,
+    -0.25
+  ],
+  "probe_episode": [
+    [
+      0.25,
+      -0.125,
+      0.25
+    ],
+    [
+      -0.125,
+      0.25,
+      0.5
+    ],
+    [
+      0.5,
+      0.125,
+      0.25
+    ]
+  ],
+  "probe_scope": "One actual three-event source.forward(cache=True) for the parent and each arm before/after. Initial parent and arms additionally use source.predict_from_state on the specified embedded state. Each arm finally calls source.observe once from fresh zero. All comparisons use the same externally given history/action; no closed-loop claim.",
+  "product_source_changes": 0,
+  "question": "Does exact original source BPTT plus one cold source Adam update release recurrent clone biases and a fresh-zero next state after a forward-preserving CD=0 initialization, while three nonzero-loss controls do not?",
+  "raw_cfc_time_scope": "The numerical CfCModel permits raw dt=0 and it is not an identity transition. This experiment never constructs or rebinds TemporalKernel/Timed owner states.",
+  "schema": "hepta.recurrent-symmetry-release-protocol.v1",
+  "scope": "Controlled one-step mechanism qualification; no warm optimizer migration, production admission, timed-owner rebinding, retention success, task efficacy, scientific confirmation or RSI claim.",
+  "seed": 41,
+  "seed_policy": "One fixed constructor seed from the preceding algebraic fixture convention; no seed search, performance selection or adjustment using prior numerical outcomes.",
+  "source_ref": "60f4d38498221be8083edd5e7ab19b8c7fcc8de8",
+  "status": "prospective_frozen_before_first_execution",
+  "training_action": [
+    0.0,
+    0.0
+  ],
+  "training_episode": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "wrapper_state_rebindings": 0
+}

@@ -1,0 +1,24 @@
+{
+  "checker_git_blob": "b63e1d19f0cba28e7954bc41d3800d3f967b6c9b",
+  "fixture_base": "1fe92da30710534c5103f61cac29a7cdaa86a8e5",
+  "fixture_head": "434d7f29d75c94a2d77971f466d16cd77b1a20b9",
+  "gate": {
+    "command": [
+      "/usr/bin/python3",
+      "/home/qian-qi/.local/share/hepta-cell-audit-043f/final-use-controlled-v1/original-policy/check_blob_size.py",
+      "--base",
+      "1fe92da30710534c5103f61cac29a7cdaa86a8e5",
+      "--head",
+      "434d7f29d75c94a2d77971f466d16cd77b1a20b9",
+      "--max-bytes",
+      "512000",
+      "--allowlist",
+      "/home/qian-qi/.local/share/hepta-cell-audit-043f/final-use-controlled-v1/publication/.github/blob-size-allowlist.txt"
+    ],
+    "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/preapproved-neuron-delivery-v1/policy-comparison",
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "Checked 14 changed file(s) against the 512000-byte limit.\n- codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs: 17856 bytes (17.4 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/final_use_endpoint.rs: 5175 bytes (5.1 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_envelope_delivery.rs: 9192 bytes (9.0 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_envelope_delivery_tests.rs: 15282 bytes (14.9 KiB) [non-binary, ok]\n- codex-rs/hepta-infer-worker-host/src/neuron_readout_controlled_tests.rs: 10490 bytes (10.2 KiB) [non-binary, ok]\n- qualification/preapproved_neuron_delivery_20261209/FINAL_SOURCE_REVIEW.json: 3532 bytes (3.4 KiB) [non-binary, ok]\n- qualification/preapproved_neuron_delivery_20261209/ORIGINALS_MANIFEST.json: 10027 bytes (9.8 KiB) [non-binary, ok]\n- qualification/preapproved_neuron_delivery_20261209/PLAN.json: 1913 bytes (1.9 KiB) [non-binary, ok]\n- qualification/preapproved_neuron_delivery_20261209/README.md: 4109 bytes (4.0 KiB) [non-binary, ok]\n- qualification/preapproved_neuron_delivery_20261209/SCOPE.md: 7705 bytes (7.5 KiB) [non-binary, ok]\n- qualification/preapproved_neuron_delivery_20261209/SIGNED_INPUT_SOURCES.json: 542 bytes (0.5 KiB) [non-binary, ok]\n- qualification/preapproved_neuron_delivery_20261209/SOURCE_MANIFEST.json: 2184 bytes (2.1 KiB) [non-binary, ok]\n- qualification/preapproved_neuron_delivery_20261209/VALIDATION.json: 19306 bytes (18.9 KiB) [non-binary, ok]\n- qualification/preapproved_neuron_delivery_20261209/evidence/originals.tar.xz: 52436 bytes (51.2 KiB) [binary, ok]\n"
+  },
+  "unchanged_parent_allowlist_git_blob": "b49295db07124c93ce197f2dadce68cf7ce2c7bd"
+}

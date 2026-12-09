@@ -1,0 +1,63 @@
+[
+  {
+    "argv": [
+      "git",
+      "grep",
+      "-n",
+      "-E",
+      "IndependentModulatorV1|accumulate_plasticity\\(",
+      "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+      "--",
+      "codex-rs"
+    ],
+    "exit_code": 0,
+    "stdout": "3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/lib.rs:321:pub use plasticity::IndependentModulatorV1;\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity.rs:79:pub struct IndependentModulatorV1 {\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity.rs:84:impl IndependentModulatorV1 {\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity.rs:156:pub fn accumulate_plasticity(\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity.rs:158:    independent_modulator: &IndependentModulatorV1,\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity.rs:299:fn validate_modulator(value: &IndependentModulatorV1) -> Result<(), PlasticityError> {\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity.rs:391:fn modulator_digest(modulator: &IndependentModulatorV1) -> Digest32 {\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity_tests.rs:43:    let modulator = IndependentModulatorV1 {\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity_tests.rs:51:    let result = checked(accumulate_plasticity(\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity_tests.rs:66:    let modulator = IndependentModulatorV1 {\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity_tests.rs:71:    let result = checked(accumulate_plasticity(\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity_tests.rs:82:    let modulator = IndependentModulatorV1 {\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity_tests.rs:88:        accumulate_plasticity(&history(), &modulator, &wrong_dimension, trust_region(),),\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity_tests.rs:93:        accumulate_plasticity(&history(), &modulator, &overweight, trust_region()),\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity_tests.rs:102:    let modulator = IndependentModulatorV1 {\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity_tests.rs:114:    let result = checked(accumulate_plasticity(&history, &modulator, &groups, trust));\n",
+    "classification_warning": "Includes inline cfg(test) modules and separate test files; absence of external/cross-repository callers is not proved."
+  },
+  {
+    "argv": [
+      "git",
+      "grep",
+      "-n",
+      "-E",
+      "accumulate_frozen_real_time_credit_q24|accumulate_frozen_temporal_credit_q24",
+      "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+      "--",
+      "codex-rs"
+    ],
+    "exit_code": 0,
+    "stdout": "3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-agentd/src/objective_frozen_credit.rs:15:use codex_hepta_neuron::accumulate_frozen_temporal_credit_q24;\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-agentd/src/objective_frozen_credit.rs:167:    let receipt = accumulate_frozen_temporal_credit_q24(\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/lib.rs:335:pub use plasticity::accumulate_frozen_temporal_credit_q24;\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity.rs:30:pub use temporal_credit::accumulate_frozen_temporal_credit_q24;\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity/real_time_credit.rs:185:pub fn accumulate_frozen_real_time_credit_q24(\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity/real_time_credit_tests.rs:183:        let result = good(accumulate_frozen_real_time_credit_q24(&a, &f, &g, c, arm));\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity/real_time_credit_tests.rs:198:    let result = good(accumulate_frozen_real_time_credit_q24(\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity/real_time_credit_tests.rs:218:    let before = good(accumulate_frozen_real_time_credit_q24(\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity/real_time_credit_tests.rs:231:        good(accumulate_frozen_real_time_credit_q24(\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity/real_time_credit_tests.rs:242:        accumulate_frozen_real_time_credit_q24(&a, &f, &g, c, TemporalCreditArmV1::Routed).is_err()\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity/real_time_credit_tests.rs:255:            accumulate_frozen_real_time_credit_q24(\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity/real_time_credit_tests.rs:270:    let baseline = good(accumulate_frozen_real_time_credit_q24(\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity/real_time_credit_tests.rs:283:        good(accumulate_frozen_real_time_credit_q24(\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity/temporal_credit.rs:508:pub fn accumulate_frozen_temporal_credit_q24(\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity/temporal_credit_tests.rs:552:    let result = accumulate_frozen_temporal_credit_q24(\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity/temporal_credit_tests.rs:566:    let frozen = good(accumulate_frozen_temporal_credit_q24(\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity/temporal_credit_tests.rs:595:    let proposal = good(accumulate_frozen_temporal_credit_q24(\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity/temporal_credit_tests.rs:622:        good(accumulate_frozen_temporal_credit_q24(\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity/temporal_credit_tests.rs:638:        accumulate_frozen_temporal_credit_q24(\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-neuron/src/plasticity/temporal_credit_tests.rs:650:        accumulate_frozen_temporal_credit_q24(\n",
+    "classification_warning": "Includes inline cfg(test) modules and separate test files; absence of external/cross-repository callers is not proved."
+  },
+  {
+    "argv": [
+      "git",
+      "grep",
+      "-n",
+      "-E",
+      "plasticity_modulator_digest_v1|PlasticityDynamicOwnerEvidenceResolverV1::new",
+      "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+      "--",
+      "codex-rs"
+    ],
+    "exit_code": 0,
+    "stdout": "3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-agentd/src/lib.rs:431:pub use plasticity_owner_evidence::plasticity_modulator_digest_v1;\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-agentd/src/plasticity_owner_evidence.rs:271:        let modulator_digest = plasticity_modulator_digest_v1(\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-agentd/src/plasticity_owner_evidence.rs:324:        let digest = plasticity_modulator_digest_v1(\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-agentd/src/plasticity_owner_evidence.rs:537:pub fn plasticity_modulator_digest_v1(\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-agentd/src/plasticity_owner_evidence.rs:1055:            plasticity_modulator_digest_v1(objective, subject, &modulator_values)\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-agentd/src/plasticity_owner_evidence.rs:1149:        let resolver = PlasticityDynamicOwnerEvidenceResolverV1::new(\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs:360:    let dynamic = PlasticityDynamicOwnerEvidenceResolverV1::new(\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs:89:use crate::plasticity_modulator_digest_v1;\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs:374:        plasticity_modulator_digest_v1(objective_digest, ndu_subject_digest, &modulator_values)\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs:629:    let dynamic = PlasticityDynamicOwnerEvidenceResolverV1::new(\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-agentd/tests/plasticity_process_e2e.rs:53:use codex_hepta_agentd::plasticity_modulator_digest_v1;\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-agentd/tests/plasticity_process_e2e.rs:350:        plasticity_modulator_digest_v1(objective_digest, ndu_subject_digest, &modulator_values)?;\n",
+    "classification_warning": "Includes inline cfg(test) modules and separate test files; absence of external/cross-repository callers is not proved."
+  },
+  {
+    "argv": [
+      "git",
+      "grep",
+      "-n",
+      "-E",
+      "submit_parameter_plasticity_v1|ParameterPlasticitySignalV3",
+      "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+      "--",
+      "codex-rs/hepta-agentd/src",
+      "codex-rs/hepta-plasticity/src"
+    ],
+    "exit_code": 0,
+    "stdout": "3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-agentd/src/plasticity_host.rs:31:use codex_hepta_plasticity::ParameterPlasticitySignalV3;\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-agentd/src/plasticity_host.rs:615:    signal: Option<&ParameterPlasticitySignalV3>,\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs:55:use codex_hepta_plasticity::ParameterPlasticitySignalV3;\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs:555:        signals: vec![ParameterPlasticitySignalV3 {\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs:989:        .submit_parameter_plasticity_v1(request.clone(), 50)\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs:1065:        .submit_parameter_plasticity_v1(request, 50)\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-agentd/src/state.rs:257:    pub(crate) async fn submit_parameter_plasticity_v1(\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-plasticity/src/coverage_v1.rs:369:    use crate::ParameterPlasticitySignalV3;\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-plasticity/src/coverage_v1.rs:421:                vec![ParameterPlasticitySignalV3 {\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-plasticity/src/generator_v3.rs:36:pub struct ParameterPlasticitySignalV3 {\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-plasticity/src/generator_v3.rs:58:    pub signals: Vec<ParameterPlasticitySignalV3>,\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-plasticity/src/generator_v3.rs:789:            signals: vec![ParameterPlasticitySignalV3 {\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-plasticity/src/generator_v3.rs:970:        signals: Vec<ParameterPlasticitySignalV3>,\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-plasticity/src/generator_v3.rs:1007:    fn signal(parameter: &str) -> ParameterPlasticitySignalV3 {\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-plasticity/src/generator_v3.rs:1008:        ParameterPlasticitySignalV3 {\n3ade4c445f1994baae54ef4988320e32a5e3a98a:codex-rs/hepta-plasticity/src/lib.rs:64:pub use generator_v3::ParameterPlasticitySignalV3;\n",
+    "classification_warning": "Includes inline cfg(test) modules and separate test files; absence of external/cross-repository callers is not proved."
+  }
+]

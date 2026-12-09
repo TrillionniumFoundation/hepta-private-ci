@@ -1,0 +1,56 @@
+[package]
+edition.workspace = true
+license.workspace = true
+name = "codex-hepta-infer-worker-host"
+version.workspace = true
+publish = false
+
+[lib]
+name = "codex_hepta_infer_worker_host"
+path = "src/lib.rs"
+doctest = false
+
+[[bin]]
+name = "test_final_use_issuer"
+path = "src/bin/test_final_use_issuer.rs"
+
+[[bin]]
+name = "hepta-operator-self-imitation"
+path = "src/bin/hepta-operator-self-imitation.rs"
+
+[[bin]]
+name = "hepta-neuron-envelope-service"
+path = "src/bin/hepta-neuron-envelope-service.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+codex-hepta-types = { path = "../hepta-types" }
+codex-app-server-client = { workspace = true }
+codex-app-server-protocol = { workspace = true }
+codex-hepta-agentd = { workspace = true }
+codex-hepta-codex-adapter = { path = "../hepta-codex-adapter" }
+codex-hepta-contracts = { workspace = true }
+codex-hepta-intuition = { path = "../hepta-intuition" }
+codex-hepta-memory = { workspace = true }
+codex-hepta-paths = { workspace = true }
+codex-hepta-neuron = { path = "../hepta-neuron" }
+codex-utils-absolute-path = { workspace = true }
+ed25519-dalek = { workspace = true }
+libc = { workspace = true }
+rustix = { workspace = true, features = ["fs", "process"] }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["io-std", "io-util", "macros", "net", "rt-multi-thread", "signal", "time"] }
+tokio-util = { workspace = true }
+codex-hepta-infer-core = { path = "../hepta-infer-core" }
+sha2 = { workspace = true }
+
+[dev-dependencies]
+codex-utils-cargo-bin = { workspace = true }
+core_test_support = { workspace = true }
+tokio = { workspace = true, features = ["process"] }
+
+codex-app-server-client = { workspace = true, features = ["test-support"] }

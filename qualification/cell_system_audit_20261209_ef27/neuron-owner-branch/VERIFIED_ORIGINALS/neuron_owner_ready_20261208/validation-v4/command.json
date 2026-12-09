@@ -1,0 +1,62 @@
+{
+  "base": "99e6f229866c6291dd63bb34fa30d5ffb23a5ea5",
+  "patch_sha256": "204c98ca7b4666a85034f61bd8433d05dca5a4f6d0ad323688b8a0a4eaa48562",
+  "commands": [
+    [
+      "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+      "test",
+      "-p",
+      "codex-hepta-neuron",
+      "--lib",
+      "-E",
+      "test(witness_after_commit_retains_existing_exact_input_reconciliation) | test(witness_failure_after_commit_reconciles_without_reinvoking_model) | test(pending_witness_blocks_export_until_original_tick_reconciles) | test(bound_first_commit_reconciliation_uses_independent_intent_without_reexecuting_model) | test(explicit_pending_reconciliation_rejects_changed_input_anchor_and_repeat)",
+      "--test-threads",
+      "2"
+    ],
+    [
+      "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--lib",
+      "-E",
+      "test(neuron_bridge_tests::)",
+      "--test-threads",
+      "2",
+      "--success-output",
+      "immediate"
+    ]
+  ],
+  "environment": {
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools:/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "CARGO_HOME": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/cargo-home",
+    "CARGO_TARGET_DIR": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/target",
+    "TMPDIR": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/tmp",
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_INCREMENTAL": "0",
+    "RUSTY_V8_ARCHIVE": "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/v8/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+    "RUSTY_V8_SRC_BINDING_PATH": "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/v8/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs"
+  },
+  "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/source/codex-rs",
+  "results": [
+    {
+      "index": 0,
+      "exit_code": 0,
+      "seconds": 7.442365837981924
+    },
+    {
+      "index": 1,
+      "exit_code": 101,
+      "seconds": 25.883417609962635
+    }
+  ],
+  "new_neuron_tests": 7,
+  "new_agentd_tests": 10,
+  "old_19_not_rerun": true,
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)"
+}

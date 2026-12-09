@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.failed-initialization.readonly-verification.v1",
+  "archive_sha256": "fb38c9511433539ba7f0bda359300d657c10bfde16ce30c5bede47359a40619b",
+  "regular_files": 6,
+  "original_bytes": 8401,
+  "clock_frame_count": 7,
+  "clock_values": [
+    0,
+    1796826423997,
+    1796826424125,
+    1796826424972,
+    1796826425574,
+    1796826425777,
+    1796826425988
+  ],
+  "registry_frame_count": 2,
+  "registry_frontier_matches_original_state": true,
+  "memory_cut_empty": true,
+  "no_cognitive_sqlite_original": true,
+  "source_window_and_fit_intent_absent": true,
+  "inferred_failure_stage": "Memory::new -> RegistryMemoryAuthorityV1::from_registry",
+  "source_basis": "support/cell_head_artifact_memory.rs:125-138 at 3ade",
+  "original_attempt_fit_calls": 0,
+  "original_attempt_shadow_calls": 0,
+  "new_behavior_tests": 0,
+  "new_owner_or_model_calls": 0,
+  "status": "passed",
+  "scope": "Retained bytes and source-order inference; no reconstruction of transient clock/syscall failure."
+}

@@ -1,0 +1,41 @@
+{
+  "base": "99e6f229866c6291dd63bb34fa30d5ffb23a5ea5",
+  "patch_sha256": "9719cc66604456078ab7971ac85ca04ee9f0e9ce0b816085aea1a55267f5cc61",
+  "patch_bytes": 535342,
+  "commands": [
+    [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--lib",
+      "-E",
+      "test(neuron_bridge_tests::)",
+      "--test-threads",
+      "2",
+      "--success-output",
+      "immediate"
+    ]
+  ],
+  "static_expected_tests": {
+    "neuron_affected_pending": "V4 5/5 passed; not rerun",
+    "agentd_new": 10,
+    "v2": {
+      "selected": 104,
+      "passed": 103,
+      "failed": 1,
+      "filtered": 332
+    },
+    "v3": {
+      "neuron_single_test": 1,
+      "passed": 1,
+      "agentd_compile_only": "E0004 missing exhaustive NeuronBridge error-class arm, fixed here; no Agentd behavior ran"
+    }
+  },
+  "runtime_new": 7,
+  "existing_staged_19_rerun": false,
+  "source_files": 26,
+  "scope": "Real complete crates and scoped tests; fixture model/RunStart fence, no daemon boot or externally registered inference worker.",
+  "revision": "v5",
+  "change_reason": "Use explicit std assert_eq macro in Agentd test crate which has no pretty_assertions dependency. No production changes; V4 affected pending regressions passed5/5; Agentd behavior had not started."
+}

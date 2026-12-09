@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.credit-identifiability.primary-sources.v1",
+  "retrieval_date": "2026-12-09",
+  "sources": [
+    {
+      "id": "P1",
+      "title": "Simple statistical gradient-following algorithms for connectionist reinforcement learning",
+      "author": "Ronald J. Williams",
+      "year": 1992,
+      "doi": "10.1007/BF00992696",
+      "url": "https://link.springer.com/content/pdf/10.1007/BF00992696.pdf",
+      "primary_publisher": "Springer / original Machine Learning article",
+      "tool_refs": ["turn946617355view1", "turn644798554view2"],
+      "inspected": "Publisher PDF text, Theorem 1 and characteristic eligibility at PDF page 5; episodic form and Theorem 2 at pages 7-8; original proof location reported by find.",
+      "used_for": "Scalar reward with correct score eligibility can estimate expected-return gradients; this differs from deterministic exact per-sample pathwise recovery.",
+      "not_claimed": "No source claim that an arbitrary drive-times-activation trace has the REINFORCE theorem's eligibility semantics."
+    },
+    {
+      "id": "P2",
+      "title": "A solution to the learning dilemma for recurrent networks of spiking neurons",
+      "authors": ["Guillaume Bellec", "Franz Scherr", "Anand Subramoney", "Elias Hajek", "Darjan Salaj", "Robert Legenstein", "Wolfgang Maass"],
+      "year": 2020,
+      "doi": "10.1038/s41467-020-17236-y",
+      "url": "https://doi.org/10.1038/s41467-020-17236-y",
+      "primary_publisher": "Nature Communications 11, 3625",
+      "tool_refs": ["turn878610664search0", "turn878610664search1", "turn644798554view0"],
+      "inspected": "Publisher-indexed full-text search excerpts for ideal total-derivative learning signal, online partial-derivative approximation, equations 20 and 27, plus author institutional abstract.",
+      "access_limits": "Direct Nature HTML and PDF open returned Internal Error / inaccessible. Search returned the publisher/DOI original text. This is not a claim to have read a downloaded full PDF.",
+      "used_for": "Eligibility / learning-signal factorization does not make every online three-factor rule an exact full recurrent gradient.",
+      "not_claimed": "No claim of e-prop equivalence or benchmark performance for the audited Hepta implementation."
+    }
+  ],
+  "original_derivation": "The kernel-inclusion theorem, its proof, and source-specific rational witnesses in this report are this audit's mathematical analysis, not quotations from P1/P2."
+}

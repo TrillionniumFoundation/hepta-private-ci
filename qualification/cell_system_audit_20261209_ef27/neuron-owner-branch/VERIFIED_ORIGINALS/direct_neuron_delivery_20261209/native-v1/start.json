@@ -1,0 +1,52 @@
+{
+  "environment": {
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools:/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "CARGO_HOME": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/cargo-home",
+    "CARGO_TARGET_DIR": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/target",
+    "TMPDIR": "/home/qian-qi/hci5c043f",
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_INCREMENTAL": "0",
+    "RUSTY_V8_ARCHIVE": "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/v8/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+    "RUSTY_V8_SRC_BINDING_PATH": "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/v8/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs"
+  },
+  "command": [
+    "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+    "test",
+    "-p",
+    "codex-hepta-infer-worker-host",
+    "--lib",
+    "--bin",
+    "hepta-infer-worker",
+    "--test",
+    "final_use_process",
+    "-E",
+    "test(=neuron_microbatch::readout::controlled_tests::direct_process_tests::ordinary_worker_receives_from_the_actual_service_then_cold_owner_rejects_replay) | test(=neuron_microbatch::readout::controlled_tests::direct_process_tests::changed_plan_fails_direct_delivery_before_handoff_or_claim) | test(=neuron_microbatch::readout::controlled_tests::direct_process_tests::one_shot_service_preserves_an_occupied_name_and_cleans_up_after_accept_timeout) | test(=cli::tests::local_research_requires_its_own_absolute_task_config) | test(=neuron_microbatch::readout::controlled_tests::envelope_delivery_tests::delivery_of_pinned_bytes_precedes_one_original_numeric_effect) | test(=neuron_microbatch::readout::controlled_tests::envelope_delivery_tests::delivery_never_extends_the_controlled_owners_live_window) | test(=neuron_microbatch::readout::controlled_tests::envelope_delivery_tests::delivery_requires_private_regular_source_and_exact_publication) | test(=final_use_authorizer::neuron::tests::exact_neuron_operation_reaches_original_worker_once) | test(=linux_connected_peer_is_bound_before_and_after_grant_exchange) | test(=cli::tests::complete_invocation_is_parsed_before_external_io) | test(=cli::tests::missing_required_arguments_and_invalid_flags_fail_during_parsing)",
+    "--test-threads",
+    "1",
+    "--retries",
+    "0",
+    "--success-output",
+    "immediate"
+  ],
+  "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs",
+  "expected_names": [
+    "neuron_microbatch::readout::controlled_tests::direct_process_tests::ordinary_worker_receives_from_the_actual_service_then_cold_owner_rejects_replay",
+    "neuron_microbatch::readout::controlled_tests::direct_process_tests::changed_plan_fails_direct_delivery_before_handoff_or_claim",
+    "neuron_microbatch::readout::controlled_tests::direct_process_tests::one_shot_service_preserves_an_occupied_name_and_cleans_up_after_accept_timeout",
+    "cli::tests::local_research_requires_its_own_absolute_task_config",
+    "neuron_microbatch::readout::controlled_tests::envelope_delivery_tests::delivery_of_pinned_bytes_precedes_one_original_numeric_effect",
+    "neuron_microbatch::readout::controlled_tests::envelope_delivery_tests::delivery_never_extends_the_controlled_owners_live_window",
+    "neuron_microbatch::readout::controlled_tests::envelope_delivery_tests::delivery_requires_private_regular_source_and_exact_publication",
+    "final_use_authorizer::neuron::tests::exact_neuron_operation_reaches_original_worker_once",
+    "linux_connected_peer_is_bound_before_and_after_grant_exchange",
+    "cli::tests::complete_invocation_is_parsed_before_external_io",
+    "cli::tests::missing_required_arguments_and_invalid_flags_fail_during_parsing"
+  ],
+  "source_manifest_sha256": "290f249d397870855ab862c0dc7a8054acdeaa3ea1b0ec6a0df7710cfab2bd3c",
+  "plan_sha256": "08ad99ce974c8d57c0cf4252c255bf5633c20a5583d5133d567dc27c2deaca2f",
+  "started_ns": 1796782300724290229
+}

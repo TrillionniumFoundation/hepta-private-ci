@@ -1,0 +1,2146 @@
+cargo clippy --fix --tests --allow-dirty {args}
+warning: patch `imbl v6.1.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+    Checking starlark v0.14.2 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/third_party/starlark-0.14.2-blake3-backport)
+    Checking codex-execpolicy v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/execpolicy)
+    Checking codex-protocol v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/protocol)
+    Checking curve25519-dalek v4.1.3 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/third_party/curve25519-dalek-4.1.3)
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:51:17
+    |
+ 51 |                   unsafe {
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: `#[warn(unused_unsafe)]` (part of `#[warn(unused)]`) on by default
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:86:17
+    |
+ 86 |                   unsafe { core::arch::x86_64::$add_intrinsic(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:105:17
+    |
+105 |                   unsafe { core::arch::x86_64::$sub_intrinsic(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:115:17
+    |
+115 |                   unsafe { core::arch::x86_64::_mm256_and_si256(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:125:17
+    |
+125 |                   unsafe { core::arch::x86_64::_mm256_xor_si256(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:152:17
+    |
+152 |                   unsafe { core::arch::x86_64::$shl_intrinsic(self.0, N).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:157:17
+    |
+157 |                   unsafe { core::arch::x86_64::$shr_intrinsic(self.0, N).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:162:17
+    |
+162 |                   unsafe { core::arch::x86_64::$extract_intrinsic(self.0, N) as $lane_ty }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+213 | / impl_shared!(
+214 | |     u64x4,
+215 | |     u64,
+216 | |     _mm256_add_epi64,
+...   |
+220 | |     _mm256_extract_epi64
+221 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:51:17
+    |
+ 51 |                   unsafe {
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:86:17
+    |
+ 86 |                   unsafe { core::arch::x86_64::$add_intrinsic(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:105:17
+    |
+105 |                   unsafe { core::arch::x86_64::$sub_intrinsic(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:115:17
+    |
+115 |                   unsafe { core::arch::x86_64::_mm256_and_si256(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:125:17
+    |
+125 |                   unsafe { core::arch::x86_64::_mm256_xor_si256(self.0, rhs.0).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:152:17
+    |
+152 |                   unsafe { core::arch::x86_64::$shl_intrinsic(self.0, N).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:157:17
+    |
+157 |                   unsafe { core::arch::x86_64::$shr_intrinsic(self.0, N).into() }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:162:17
+    |
+162 |                   unsafe { core::arch::x86_64::$extract_intrinsic(self.0, N) as $lane_ty }
+    |                   ^^^^^^ unnecessary `unsafe` block
+...
+222 | / impl_shared!(
+223 | |     u32x8,
+224 | |     u32,
+225 | |     _mm256_add_epi32,
+...   |
+229 | |     _mm256_extract_epi32
+230 | | );
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:258:9
+    |
+258 |         unsafe {
+    |         ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:270:9
+    |
+270 |         unsafe { u64x4(core::arch::x86_64::_mm256_set1_epi64x(x as i64)) }
+    |         ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:309:9
+    |
+309 |         unsafe {
+    |         ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:322:9
+    |
+322 |         unsafe { u32x8(core::arch::x86_64::_mm256_set1_epi32(x as i32)) }
+    |         ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:335:9
+    |
+335 |         unsafe { core::arch::x86_64::_mm256_mul_epu32(self.0, rhs.0).into() }
+    |         ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+  --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:68:5
+   |
+68 |     unsafe {
+   |     ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+  --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:89:5
+   |
+89 |     unsafe {
+   |     ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:432:13
+    |
+432 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:456:13
+    |
+456 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:479:28
+    |
+479 |         let c9_19: u32x8 = unsafe {
+    |                            ^^^^^^ unnecessary `unsafe` block
+
+warning: unnecessary `unsafe` block
+   --> third_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:663:13
+    |
+663 |             unsafe {
+    |             ^^^^^^ unnecessary `unsafe` block
+
+warning: `curve25519-dalek` (lib) generated 27 warnings
+    Checking codex-file-system v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/file-system)
+    Checking codex-git-utils v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/git-utils)
+    Checking ed25519-dalek v2.2.0
+    Checking codex-api v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/codex-api)
+    Checking codex-otel v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/otel)
+    Checking x25519-dalek v2.0.1
+    Checking codex-hepta-contracts v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/hepta-contracts)
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/i18n-config-0.4.8/src/lib.rs:144:9
+    |
+144 |         &self,
+    |         ^^^^^ the lifetime is elided here
+145 |     ) -> Result<Option<(&'_ Crate, &'_ I18nConfig)>, I18nConfigError> {
+    |                          ^^ ^^^^^   ^^ the same lifetime is elided here
+    |                          |  |
+    |                          |  the same lifetime is hidden here
+    |                          the same lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+145 |     ) -> Result<Option<(&'_ Crate<'_>, &'_ I18nConfig)>, I18nConfigError> {
+    |                                  ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/i18n-config-0.4.8/src/lib.rs:155:26
+    |
+155 |     pub fn active_config(&self) -> Result<Option<(&'_ Crate, &'_ I18nConfig)>, I18nConfigError> {
+    |                          ^^^^^                     ^^ ^^^^^   ^^ the same lifetime is elided here
+    |                          |                         |  |
+    |                          |                         |  the same lifetime is hidden here
+    |                          |                         the same lifetime is elided here
+    |                          the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+155 |     pub fn active_config(&self) -> Result<Option<(&'_ Crate<'_>, &'_ I18nConfig)>, I18nConfigError> {
+    |                                                            ++++
+
+warning: `i18n-config` (lib) generated 2 warnings (run `cargo clippy --fix --lib -p i18n-config -- --no-deps` to apply 2 suggestions)
+    Checking codex-shell-command v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/shell-command)
+    Checking codex-features v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/features)
+    Checking codex-model-provider-info v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/model-provider-info)
+    Checking codex-config v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/config)
+    Checking codex-windows-sandbox v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/windows-sandbox-rs)
+    Checking age v0.11.5 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/third_party/age-0.11.5-i18n)
+warning: unexpected `cfg` condition name: `fuzzing`
+   --> third_party/age-0.11.5-i18n/src/lib.rs:452:7
+    |
+452 | #[cfg(fuzzing)]
+    |       ^^^^^^^
+    |
+    = help: expected names are: `docsrs`, `feature`, and `test` and 31 more
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(fuzzing)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(fuzzing)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+    = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: `age` (lib) generated 1 warning
+    Checking codex-sandboxing v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/sandboxing)
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:204:55
+    |
+204 |     use time::format_description::BorrowedFormatItem::Literal;
+    |                                                       ^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated tuple variant `time::format_description::Component::Year`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:208:52
+    |
+208 |     const YEAR: BorrowedFormatItem<'_> = Component(Year({
+    |                                                    ^^^^
+
+warning: use of deprecated struct `time::format_description::modifier::Year`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:209:35
+    |
+209 |         let mut value = modifier::Year::default();
+    |                                   ^^^^
+
+warning: use of deprecated unit variant `time::format_description::modifier::YearRepr::Full`: used only in the deprecated `Year` component
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:211:42
+    |
+211 |         value.repr = modifier::YearRepr::Full;
+    |                                          ^^^^
+
+warning: use of deprecated tuple variant `time::format_description::Component::Month`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:217:53
+    |
+217 |     const MONTH: BorrowedFormatItem<'_> = Component(Month({
+    |                                                     ^^^^^
+
+warning: use of deprecated struct `time::format_description::modifier::Month`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:218:35
+    |
+218 |         let mut value = modifier::Month::default();
+    |                                   ^^^^^
+
+warning: use of deprecated unit variant `time::format_description::modifier::MonthRepr::Numerical`: used only in the deprecated `Month` component
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:220:43
+    |
+220 |         value.repr = modifier::MonthRepr::Numerical;
+    |                                           ^^^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::Component::Hour`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:231:52
+    |
+231 |     const HOUR: BorrowedFormatItem<'_> = Component(Hour({
+    |                                                    ^^^^
+
+warning: use of deprecated struct `time::format_description::modifier::Hour`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:232:35
+    |
+232 |         let mut value = modifier::Hour::default();
+    |                                   ^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:272:13
+    |
+272 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:274:13
+    |
+274 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:276:23
+    |
+276 |             Optional(&Literal(b" ")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:277:23
+    |
+277 |             Optional(&Literal(b"T")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:279:13
+    |
+279 |             Literal(b":"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:281:23
+    |
+281 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:283:23
+    |
+283 |             Optional(&Literal(b".")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:286:23
+    |
+286 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:294:13
+    |
+294 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:296:13
+    |
+296 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:298:13
+    |
+298 |             Literal(b" "),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:300:13
+    |
+300 |             Literal(b":"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:302:23
+    |
+302 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:304:23
+    |
+304 |             Optional(&Literal(b".")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:306:23
+    |
+306 |             Optional(&Literal(b"Z")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:313:13
+    |
+313 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:315:13
+    |
+315 |             Literal(b"-"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:317:13
+    |
+317 |             Literal(b"T"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:319:13
+    |
+319 |             Literal(b":"),
+    |             ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:321:23
+    |
+321 |             Optional(&Literal(b":")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:323:23
+    |
+323 |             Optional(&Literal(b".")),
+    |                       ^^^^^^^
+
+warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:325:23
+    |
+325 |             Optional(&Literal(b"Z")),
+    |                       ^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::padding`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:210:9
+    |
+210 |         value.padding = modifier::Padding::Zero;
+    |         ^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::repr`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:211:9
+    |
+211 |         value.repr = modifier::YearRepr::Full;
+    |         ^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::iso_week_based`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:212:9
+    |
+212 |         value.iso_week_based = false;
+    |         ^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Year::sign_is_mandatory`: use one of the various `Year*` components instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:213:9
+    |
+213 |         value.sign_is_mandatory = false;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Month::padding`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:219:9
+    |
+219 |         value.padding = modifier::Padding::Zero;
+    |         ^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Month::repr`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:220:9
+    |
+220 |         value.repr = modifier::MonthRepr::Numerical;
+    |         ^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Month::case_sensitive`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:221:9
+    |
+221 |         value.case_sensitive = true;
+    |         ^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Hour::padding`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:233:9
+    |
+233 |         value.padding = modifier::Padding::Zero;
+    |         ^^^^^^^^^^^^^
+
+warning: use of deprecated field `time::format_description::modifier::Hour::is_12_hour_clock`: use `Hour12` or `Hour24` instead
+   --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:234:9
+    |
+234 |         value.is_12_hour_clock = false;
+    |         ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `sqlx-sqlite` (lib) generated 40 warnings
+    Checking codex-secrets v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/secrets)
+    Checking clatter v2.2.0
+    Checking codex-exec-server-protocol v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/exec-server-protocol)
+    Checking codex-exec-server v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/exec-server)
+warning: `sqlx-sqlite` (lib) generated 40 warnings (40 duplicates)
+    Checking crypto_box v0.9.1
+    Checking codex-agent-identity v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/agent-identity)
+    Checking codex-history v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/history)
+    Checking codex-login v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/login)
+    Checking codex-state v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/state)
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:708:29
+    |
+708 |     pub fn authorize_url<S>(&self, state_fn: S) -> AuthorizationRequest
+    |                             ^^^^^                  ^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                             |
+    |                             the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+708 |     pub fn authorize_url<S>(&self, state_fn: S) -> AuthorizationRequest<'_>
+    |                                                                        ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:775:29
+    |
+775 |     pub fn authorize_url<S>(&self, state_fn: S) -> Result<AuthorizationRequest, ConfigurationError>
+    |                             ^^^^^                         ^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                             |
+    |                             the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+775 |     pub fn authorize_url<S>(&self, state_fn: S) -> Result<AuthorizationRequest<'_>, ConfigurationError>
+    |                                                                               ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:817:40
+    |
+817 |     pub fn exchange_client_credentials(&self) -> ClientCredentialsTokenRequest<TE, TR> {
+    |                                        ^^^^^     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                                        |
+    |                                        the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+817 |     pub fn exchange_client_credentials(&self) -> ClientCredentialsTokenRequest<'_, TE, TR> {
+    |                                                                                +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:830:26
+    |
+830 |     pub fn exchange_code(&self, code: AuthorizationCode) -> CodeTokenRequest<TE, TR> {
+    |                          ^^^^^ the lifetime is elided here  ^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+830 |     pub fn exchange_code(&self, code: AuthorizationCode) -> CodeTokenRequest<'_, TE, TR> {
+    |                                                                              +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:916:9
+    |
+916 |         &self,
+    |         ^^^^^ the lifetime is elided here
+917 |     ) -> Result<ClientCredentialsTokenRequest<TE, TR>, ConfigurationError> {
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+917 |     ) -> Result<ClientCredentialsTokenRequest<'_, TE, TR>, ConfigurationError> {
+    |                                               +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> third_party/oauth2-5.0.0-time/src/client.rs:935:9
+    |
+935 |         &self,
+    |         ^^^^^ the lifetime is elided here
+936 |         code: AuthorizationCode,
+937 |     ) -> Result<CodeTokenRequest<TE, TR>, ConfigurationError> {
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+937 |     ) -> Result<CodeTokenRequest<'_, TE, TR>, ConfigurationError> {
+    |                                  +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1045:33
+     |
+1045 |     pub fn exchange_device_code(&self) -> DeviceAuthorizationRequest<TE> {
+     |                                 ^^^^^     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |                                 |
+     |                                 the lifetime is elided here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1045 |     pub fn exchange_device_code(&self) -> DeviceAuthorizationRequest<'_, TE> {
+     |                                                                      +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1094:9
+     |
+1094 |         &self,
+     |         ^^^^^ the lifetime is elided here
+1095 |     ) -> Result<DeviceAuthorizationRequest<TE>, ConfigurationError> {
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1095 |     ) -> Result<DeviceAuthorizationRequest<'_, TE>, ConfigurationError> {
+     |                                            +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1234:9
+     |
+1234 |         &self,
+     |         ^^^^^ the lifetime is elided here
+1235 |         token: RT,
+1236 |     ) -> Result<RevocationRequest<RT, TRE>, ConfigurationError> {
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1236 |     ) -> Result<RevocationRequest<'_, RT, TRE>, ConfigurationError> {
+     |                                   +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> third_party/oauth2-5.0.0-time/src/client.rs:1282:9
+     |
+1282 |         &self,
+     |         ^^^^^ the lifetime is elided here
+1283 |         token: RT,
+1284 |     ) -> Result<RevocationRequest<RT, TRE>, ConfigurationError> {
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+     |
+1284 |     ) -> Result<RevocationRequest<'_, RT, TRE>, ConfigurationError> {
+     |                                   +++
+
+warning: `oauth2` (lib) generated 10 warnings (run `cargo clippy --fix --lib -p oauth2 -- --no-deps` to apply 10 suggestions)
+    Checking codex-utils-output-truncation v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/utils/output-truncation)
+    Checking rmcp v3.9.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/third_party/rmcp-3.9.0-time)
+warning: constant `JSON_RPC_BODY_PREVIEW_LEN` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:280:18
+    |
+280 | pub(crate) const JSON_RPC_BODY_PREVIEW_LEN: usize = 256;
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `json_rpc_body_preview` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:283:15
+    |
+283 | pub(crate) fn json_rpc_body_preview(body: &[u8]) -> Cow<'static, str> {
+    |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `json_rpc_parse_error_message` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:300:15
+    |
+300 | pub(crate) fn json_rpc_parse_error_message(err: &serde_json::Error, body: &[u8]) -> String {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `legacy_discover_response` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:431:15
+    |
+431 | pub(super) fn legacy_discover_response(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `validate_custom_header` is never used
+  --> third_party/rmcp-3.9.0-time/src/transport/common/http_header.rs:31:15
+   |
+31 | pub(crate) fn validate_custom_header(name: &http::HeaderName) -> Result<(), String> {
+   |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `extract_scope_from_header` is never used
+  --> third_party/rmcp-3.9.0-time/src/transport/common/http_header.rs:50:15
+   |
+50 | pub(crate) fn extract_scope_from_header(header: &str) -> Option<String> {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated function `new` is never used
+  --> third_party/rmcp-3.9.0-time/src/transport/common/client_side_sse.rs:41:8
+   |
+40 | impl SseEventSizeLimiter {
+   | ------------------------ associated function in this implementation
+41 |     fn new(max_size: usize) -> Self {
+   |        ^^^
+
+warning: function `bounded_sse_stream` is never used
+   --> third_party/rmcp-3.9.0-time/src/transport/common/client_side_sse.rs:147:15
+    |
+147 | pub(crate) fn bounded_sse_stream<S, E>(stream: S, max_event_size: usize) -> BoxedSseResponse
+    |               ^^^^^^^^^^^^^^^^^^
+
+warning: `rmcp` (lib) generated 8 warnings
+    Checking codex-utils-plugins v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/utils/plugins)
+    Checking codex-plugin v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/plugin)
+    Checking codex-models-manager v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/models-manager)
+    Checking codex-feedback v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/feedback)
+    Checking codex-response-debug-context v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/response-debug-context)
+    Checking codex-model-provider v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/model-provider)
+    Checking codex-code-mode-protocol v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/code-mode-protocol)
+    Checking codex-code-mode v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/code-mode)
+    Checking codex-connectors v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/connectors)
+    Checking codex-rmcp-client v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/rmcp-client)
+    Checking codex-exec-server-test-support v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/exec-server/tests/support)
+    Checking codex-tools v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/tools)
+    Checking codex-mcp v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/codex-mcp)
+    Checking codex-context-fragments v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/context-fragments)
+    Checking codex-rollout v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/rollout)
+    Checking codex-extension-api v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/ext/extension-api)
+    Checking codex-app-server-protocol v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/app-server-protocol)
+    Checking codex-skills v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/skills)
+    Checking codex-analytics v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/analytics)
+    Checking codex-hooks v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/hooks)
+    Checking codex-core-plugins v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/core-plugins)
+    Checking codex-apply-patch v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/apply-patch)
+    Checking codex-shell-escalation v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/shell-escalation)
+    Checking codex-thread-store v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/thread-store)
+    Checking codex-utils-audio v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/utils/audio)
+    Checking codex-skills-extension v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/ext/skills)
+    Checking codex-prompts v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/prompts)
+    Checking codex-rollout-trace v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/rollout-trace)
+    Checking codex-agent-graph-store v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/agent-graph-store)
+    Checking codex-memories-read v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/memories/read)
+    Checking codex-core v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/core)
+    Checking codex-hepta-prompt-registry v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/hepta-prompt-registry)
+    Checking codex-hepta-paths v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/hepta-paths)
+    Checking codex-hepta-kg v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/hepta-kg)
+    Checking codex-hepta-operations v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/hepta-operations)
+    Checking codex-backend-client v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/backend-client)
+    Checking codex-linux-sandbox v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/linux-sandbox)
+    Checking codex-hepta-memory v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/hepta-memory)
+    Checking codex-hepta-authbus v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/hepta-authbus)
+    Checking codex-arg0 v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/arg0)
+    Checking codex-hepta-evidence v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/hepta-evidence)
+    Checking codex-hepta-learning-ledger v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/hepta-learning-ledger)
+    Checking codex-memories-write v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/memories/write)
+    Checking codex-connectors-extension v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/ext/connectors)
+    Checking codex-home v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/codex-home)
+    Checking codex-utils-cli v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/utils/cli)
+    Checking codex-app-server-transport v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/app-server-transport)
+    Checking codex-chatgpt v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/chatgpt)
+    Checking codex-mcp-extension v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/ext/mcp)
+    Checking codex-external-agent-migration v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/external-agent-migration)
+    Checking codex-hepta-governance v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/ext/hepta-governance)
+    Checking codex-hepta-memory-extension v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/ext/hepta-memory)
+warning: associated function `new` is never used
+   --> ext/hepta-memory/src/cognitive/mod.rs:274:19
+    |
+273 | impl CognitiveExtension {
+    | ----------------------- associated function in this implementation
+274 |     pub(crate) fn new(runtime: CognitiveRuntime) -> Self {
+    |                   ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `codex-hepta-memory-extension` (lib) generated 1 warning
+    Checking codex-cloud-config v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/cloud-config)
+    Checking codex-git-attribution v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/ext/git-attribution)
+    Checking codex-goal-extension v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/ext/goal)
+    Checking codex-image-generation-extension v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/ext/image-generation)
+    Checking codex-history-notes-extension v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/ext/history-notes)
+    Checking codex-queue-extension v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/ext/queue)
+    Checking codex-agent-extension v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/ext/agent)
+    Checking codex-guardian-v2 v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/ext/guardian-v2)
+    Checking codex-memories-extension v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/ext/memories)
+    Checking codex-web-search-extension v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/ext/web-search)
+    Checking codex-hepta-prompt-extension v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/ext/hepta-prompt)
+    Checking codex-app-server v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/app-server)
+    Checking codex-hepta-ndu v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/hepta-ndu)
+    Checking codex-app-server-client v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/app-server-client)
+    Checking codex-hepta-context-compiler v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/hepta-context-compiler)
+    Checking codex-hepta-intelligence-eval v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/hepta-intelligence-eval)
+    Checking codex-hepta-prompt-optimizer v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/hepta-prompt-optimizer)
+    Checking codex-hepta-automation v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/hepta-automation)
+    Checking codex-hepta-fleet v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/hepta-fleet)
+    Checking codex-hepta-learning-artifacts v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/hepta-learning-artifacts)
+    Checking codex-hepta-intelligence v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/hepta-intelligence)
+    Checking codex-hepta-agent-protocol v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/hepta-agent-protocol)
+    Checking codex-hepta-codex-adapter v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/hepta-codex-adapter)
+    Checking codex-hepta-control-plane v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/hepta-control-plane)
+    Checking codex-hepta-bellman-operator v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/hepta-bellman-operator)
+    Checking codex-hepta-cognitive-store v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/hepta-cognitive-store)
+    Checking codex-hepta-agentd v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/hepta-agentd)
+warning: field `sequence` is never read
+   --> hepta-agentd/src/browser_servo.rs:317:5
+    |
+316 | struct DecodedFrame {
+    |        ------------ field in this struct
+317 |     sequence: u64,
+    |     ^^^^^^^^
+    |
+    = note: `DecodedFrame` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `observe` is never used
+   --> hepta-agentd/src/cell_learning_runtime.rs:223:19
+    |
+116 | impl AgentdCellLearningObservationOwnerV1 {
+    | ----------------------------------------- method in this implementation
+...
+223 |     pub(crate) fn observe(
+    |                   ^^^^^^^
+
+warning: methods `append` and `append_with_delivery` are never used
+  --> hepta-agentd/src/cognitive_retrieval_learning.rs:32:19
+   |
+24 | impl CognitiveRetrievalLearningSink {
+   | ----------------------------------- methods in this implementation
+...
+32 |     pub(crate) fn append(
+   |                   ^^^^^^
+...
+52 |     pub(crate) fn append_with_delivery(
+   |                   ^^^^^^^^^^^^^^^^^^^^
+
+warning: method `prepare_for_run_start` is never used
+   --> hepta-agentd/src/intelligence_product_runner.rs:140:25
+    |
+  6 | impl AgentdIntelligenceProductRunnerV1 {
+    | -------------------------------------- method in this implementation
+...
+140 |     pub(crate) async fn prepare_for_run_start(
+    |                         ^^^^^^^^^^^^^^^^^^^^^
+
+warning: field `handle` is never read
+  --> hepta-agentd/src/plasticity_learning_producer.rs:24:5
+   |
+23 | pub(crate) struct AgentdLearningPlasticityProducerV1 {
+   |                   ---------------------------------- field in this struct
+24 |     handle: PlasticityRuntimeHandleV1,
+   |     ^^^^^^
+   |
+   = note: `AgentdLearningPlasticityProducerV1` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: methods `submit_parameter` and `submit_topology` are never used
+  --> hepta-agentd/src/plasticity_learning_producer.rs:32:25
+   |
+27 | impl AgentdLearningPlasticityProducerV1 {
+   | --------------------------------------- methods in this implementation
+...
+32 |     pub(crate) async fn submit_parameter(
+   |                         ^^^^^^^^^^^^^^^^
+...
+40 |     pub(crate) async fn submit_topology(
+   |                         ^^^^^^^^^^^^^^^
+
+warning: methods `submit_parameter_plasticity_v1` and `submit_topology_plasticity_v1` are never used
+   --> hepta-agentd/src/state.rs:257:25
+    |
+ 88 | impl AgentdState {
+    | ---------------- methods in this implementation
+...
+257 |     pub(crate) async fn submit_parameter_plasticity_v1(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+274 |     pub(crate) async fn submit_topology_plasticity_v1(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `codex-hepta-agentd` (lib) generated 7 warnings
+    Checking core_test_support v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/core/tests/common)
+    Checking codex-hepta-infer-worker-host v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/direct-neuron-service-v1/source/codex-rs/hepta-infer-worker-host)
+warning: this function has too many arguments (8/7)
+   --> hepta-infer-worker-host/src/native_app_server.rs:515:5
+    |
+515 | /     async fn run_once(
+516 | |         &self,
+517 | |         control: &mut DurableInferenceControl,
+518 | |         request_id: &str,
+...   |
+523 | |         pending_capture: &mut Option<PendingNativeTurn>,
+524 | |     ) -> Result<NativeRunOutput> {
+    | |________________________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#too_many_arguments
+    = note: `#[warn(clippy::too_many_arguments)]` on by default
+
+warning: `codex-hepta-infer-worker-host` (lib) generated 1 warning
+warning: used `unwrap()` on a `Result` value
+  --> hepta-infer-worker-host/src/bin/../native_turn_export_tests.rs:8:5
+   |
+ 8 | /     NativeTurnObservationOwnerV1::new(
+ 9 | |         AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").unwrap(),
+10 | |         /*generation*/ 1,
+11 | |         "fixture-model".to_string(),
+...  |
+17 | |     .unwrap()
+   | |_____________^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+   = note: requested on the command line with `-D clippy::unwrap-used`
+
+warning: used `unwrap()` on a `Result` value
+ --> hepta-infer-worker-host/src/bin/../native_turn_export_tests.rs:9:9
+  |
+9 |         AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").unwrap(),
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: if this value is an `Err`, it will panic
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: `codex-hepta-infer-worker-host` (bin "hepta-infer-worker" test) generated 2 warnings
+warning: method `input_digest` is never used
+   --> hepta-infer-worker-host/tests/../src/operator_action_sample.rs:228:19
+    |
+ 93 | impl PreparedCalibratedTaskV1 {
+    | ----------------------------- method in this implementation
+...
+228 |     pub(crate) fn input_digest(&self) -> Digest32 {
+    |                   ^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `readback` is never used
+   --> hepta-infer-worker-host/tests/../src/operator_sample_memory.rs:149:25
+    |
+ 43 | impl NativeActionMemoryIngressV1 {
+    | -------------------------------- method in this implementation
+...
+149 |     pub(crate) async fn readback(
+    |                         ^^^^^^^^
+
+warning: used `expect()` on a `Result` value
+  --> hepta-infer-worker-host/tests/support/operator_training_fixture.rs:64:5
+   |
+64 |     StableId::new(value).expect("fixed fixture id")
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+   = note: requested on the command line with `-D clippy::expect-used`
+
+warning: this function has too many arguments (8/7)
+   --> hepta-infer-worker-host/tests/../src/operator_action_sample.rs:117:5
+    |
+117 | /     pub(crate) fn new_with_operator_context(
+118 | |         config: &NativeWorkerConfig,
+119 | |         request: &CalibratedDecisionRequestV1,
+120 | |         profile_spec: CalibratedCellProfileSpecV1,
+...   |
+125 | |         operator_context: &str,
+126 | |     ) -> OperatorResult<Self> {
+    | |_____________________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#too_many_arguments
+    = note: `#[warn(clippy::too_many_arguments)]` on by default
+
+warning: `codex-hepta-infer-worker-host` (test "native_operator_training") generated 4 warnings
+warning: constant `Q` is never used
+  --> hepta-infer-worker-host/tests/support/operator_training_fixture.rs:59:11
+   |
+59 | pub const Q: i64 = 1 << 24;
+   |           ^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `parent` is never used
+   --> hepta-infer-worker-host/tests/support/operator_training_fixture.rs:170:8
+    |
+170 | pub fn parent() -> OperatorResult<(
+    |        ^^^^^^
+
+warning: function `fixture_authorizer` is never used
+   --> hepta-infer-worker-host/tests/support/operator_training_fixture.rs:261:8
+    |
+261 | pub fn fixture_authorizer(
+    |        ^^^^^^^^^^^^^^^^^^
+
+warning: type alias `Result` is never used
+  --> hepta-infer-worker-host/tests/support/../../src/final_use_issuer_test_support.rs:20:6
+   |
+20 | type Result<T> = std::result::Result<T, Box<dyn StdError + Send + Sync>>;
+   |      ^^^^^^
+
+warning: constant `AUTHORITY_PORT_SCHEMA_VERSION` is never used
+  --> hepta-infer-worker-host/tests/support/../../src/final_use_issuer_test_support.rs:21:7
+   |
+21 | const AUTHORITY_PORT_SCHEMA_VERSION: u32 = 1;
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `AUTHORITY_PORT_OPERATION` is never used
+  --> hepta-infer-worker-host/tests/support/../../src/final_use_issuer_test_support.rs:22:7
+   |
+22 | const AUTHORITY_PORT_OPERATION: &str = "runtime.codex.turn_start";
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `MAX_REQUEST_BYTES` is never used
+  --> hepta-infer-worker-host/tests/support/../../src/final_use_issuer_test_support.rs:23:7
+   |
+23 | const MAX_REQUEST_BYTES: usize = 16 * 1024;
+   |       ^^^^^^^^^^^^^^^^^
+
+warning: struct `IssuerRequest` is never constructed
+  --> hepta-infer-worker-host/tests/support/../../src/final_use_issuer_test_support.rs:27:8
+   |
+27 | struct IssuerRequest {
+   |        ^^^^^^^^^^^^^
+
+warning: struct `IssuerResponse` is never constructed
+  --> hepta-infer-worker-host/tests/support/../../src/final_use_issuer_test_support.rs:34:8
+   |
+34 | struct IssuerResponse {
+   |        ^^^^^^^^^^^^^^
+
+warning: function `serve_connection` is never used
+  --> hepta-infer-worker-host/tests/support/../../src/final_use_issuer_test_support.rs:41:21
+   |
+41 | pub(crate) async fn serve_connection<R: AsyncRead + Unpin, W: AsyncWrite + Unpin>(
+   |                     ^^^^^^^^^^^^^^^^
+
+warning: enum `OperatorSampleUseV1` is never used
+  --> hepta-infer-worker-host/tests/../src/operator_action_sample.rs:27:17
+   |
+27 | pub(crate) enum OperatorSampleUseV1 {
+   |                 ^^^^^^^^^^^^^^^^^^^
+
+warning: method `as_str` is never used
+  --> hepta-infer-worker-host/tests/../src/operator_action_sample.rs:32:19
+   |
+31 | impl OperatorSampleUseV1 {
+   | ------------------------ method in this implementation
+32 |     pub(crate) fn as_str(self) -> &'static str {
+   |                   ^^^^^^
+
+warning: struct `PreparedCalibratedTaskV1` is never constructed
+  --> hepta-infer-worker-host/tests/../src/operator_action_sample.rs:40:19
+   |
+40 | pub(crate) struct PreparedCalibratedTaskV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `NativeCalibratedActionSampleV1` is never constructed
+  --> hepta-infer-worker-host/tests/../src/operator_action_sample.rs:52:19
+   |
+52 | pub(crate) struct NativeCalibratedActionSampleV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `evidence_bytes` is never used
+  --> hepta-infer-worker-host/tests/../src/operator_action_sample.rs:65:19
+   |
+62 | impl NativeCalibratedActionSampleV1 {
+   | ----------------------------------- method in this implementation
+...
+65 |     pub(crate) fn evidence_bytes(&self) -> &[u8] {
+   |                   ^^^^^^^^^^^^^^
+
+warning: multiple associated items are never used
+   --> hepta-infer-worker-host/tests/../src/operator_action_sample.rs:94:19
+    |
+ 93 | impl PreparedCalibratedTaskV1 {
+    | ----------------------------- associated items in this implementation
+ 94 |     pub(crate) fn new(
+    |                   ^^^
+...
+117 |     pub(crate) fn new_with_operator_context(
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+214 |     pub(crate) fn request_id(&self) -> &StableId {
+    |                   ^^^^^^^^^^
+...
+218 |     pub(crate) fn prompt(&self) -> &str {
+    |                   ^^^^^^
+...
+224 |     pub(crate) fn prepared_record_bytes(&self) -> &[u8] {
+    |                   ^^^^^^^^^^^^^^^^^^^^^
+...
+228 |     pub(crate) fn input_digest(&self) -> Digest32 {
+    |                   ^^^^^^^^^^^^
+...
+234 |     pub(crate) fn observe(
+    |                   ^^^^^^^
+
+warning: constant `TARGET_RECIPE` is never used
+  --> hepta-infer-worker-host/tests/../src/operator_action_dataset.rs:24:7
+   |
+24 | const TARGET_RECIPE: &[u8] = b"hepta.operator.live-final-action-to-ordered-onehot-q24.v1";
+   |       ^^^^^^^^^^^^^
+
+warning: struct `NativeCalibratedDatasetV1` is never constructed
+  --> hepta-infer-worker-host/tests/../src/operator_action_dataset.rs:26:19
+   |
+26 | pub(crate) struct NativeCalibratedDatasetV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `new`, `data`, `evidence`, and `learner` are never used
+   --> hepta-infer-worker-host/tests/../src/operator_action_dataset.rs:36:19
+    |
+ 33 | impl NativeCalibratedDatasetV1 {
+    | ------------------------------ associated items in this implementation
+...
+ 36 |     pub(crate) fn new(
+    |                   ^^^
+...
+143 |     pub(crate) fn data(&self) -> &CellHeadUpdateDatasetV1 {
+    |                   ^^^^
+...
+149 |     pub(crate) fn evidence(&self) -> &[(Digest32, Vec<u8>)] {
+    |                   ^^^^^^^^
+...
+153 |     pub(crate) fn learner<'a>(
+    |                   ^^^^^^^
+
+warning: struct `ReceivedSample` is never constructed
+  --> hepta-infer-worker-host/tests/../src/operator_sample_memory.rs:27:8
+   |
+27 | struct ReceivedSample {
+   |        ^^^^^^^^^^^^^^
+
+warning: struct `NativeActionMemoryIngressV1` is never constructed
+  --> hepta-infer-worker-host/tests/../src/operator_sample_memory.rs:37:19
+   |
+37 | pub(crate) struct NativeActionMemoryIngressV1 {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `new`, `receive`, `readback`, and `citations_for` are never used
+   --> hepta-infer-worker-host/tests/../src/operator_sample_memory.rs:44:19
+    |
+ 43 | impl NativeActionMemoryIngressV1 {
+    | -------------------------------- associated items in this implementation
+ 44 |     pub(crate) fn new(proposal_id: StableId) -> Self {
+    |                   ^^^
+...
+ 54 |     pub(crate) async fn receive(
+    |                         ^^^^^^^
+...
+149 |     pub(crate) async fn readback(
+    |                         ^^^^^^^^
+...
+171 |     pub(crate) async fn citations_for(
+    |                         ^^^^^^^^^^^^^
+
+warning: methods `check` and `describe` are never used
+   --> hepta-infer-worker-host/tests/../src/operator_sample_memory.rs:200:14
+    |
+199 | impl ReceivedSample {
+    | ------------------- methods in this implementation
+200 |     async fn check(
+    |              ^^^^^
+...
+222 |     fn describe(&self) -> OperatorResult<Vec<u8>> {
+    |        ^^^^^^^^
+
+warning: `codex-hepta-infer-worker-host` (test "native_operator_binary") generated 25 warnings (2 duplicates)
+warning: associated function `new` is never used
+  --> hepta-infer-worker-host/src/bin/../operator_action_sample.rs:94:19
+   |
+93 | impl PreparedCalibratedTaskV1 {
+   | ----------------------------- associated function in this implementation
+94 |     pub(crate) fn new(
+   |                   ^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: this function has too many arguments (8/7)
+   --> hepta-infer-worker-host/src/bin/../operator_action_sample.rs:117:5
+    |
+117 | /     pub(crate) fn new_with_operator_context(
+118 | |         config: &NativeWorkerConfig,
+119 | |         request: &CalibratedDecisionRequestV1,
+120 | |         profile_spec: CalibratedCellProfileSpecV1,
+...   |
+125 | |         operator_context: &str,
+126 | |     ) -> OperatorResult<Self> {
+    | |_____________________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#too_many_arguments
+    = note: `#[warn(clippy::too_many_arguments)]` on by default
+
+warning: `codex-hepta-infer-worker-host` (bin "hepta-operator-self-imitation" test) generated 2 warnings
+warning: file is loaded as a module multiple times: `hepta-infer-worker-host/src/neuron_readout_test_support.rs`
+  --> hepta-infer-worker-host/src/neuron_readout_tests.rs:10:1
+   |
+10 | / #[path = "neuron_readout_test_support.rs"]
+11 | | mod support;
+   | |____________^ first loaded here
+   |
+  ::: hepta-infer-worker-host/src/neuron_readout_controlled_tests.rs:11:1
+   |
+11 | / #[path = "neuron_readout_test_support.rs"]
+12 | | mod support;
+   | |____________^ loaded again here
+   |
+   = help: replace all but one `mod` item with `use` items
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#duplicate_mod
+   = note: `#[warn(clippy::duplicate_mod)]` on by default
+
+warning: used `unwrap()` on a `Result` value
+  --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:32:5
+   |
+32 |     StableId::new(value).unwrap()
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+   = note: requested on the command line with `-D clippy::unwrap-used`
+
+warning: used `unwrap()` on a `Result` value
+  --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:38:5
+   |
+38 | /     u64::try_from(
+39 | |         SystemTime::now()
+40 | |             .duration_since(UNIX_EPOCH)
+41 | |             .unwrap()
+...  |
+44 | |     .unwrap()
+   | |_____________^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+  --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:39:9
+   |
+39 | /         SystemTime::now()
+40 | |             .duration_since(UNIX_EPOCH)
+41 | |             .unwrap()
+   | |_____________________^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `expect()` on a `Result` value
+  --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:76:24
+   |
+76 |           let artifact = CellReadoutArtifactV1::new(
+   |  ________________________^
+77 | |             digest("fixture-feature-schema").into_array(),
+78 | |             (0..5).map(|n| format!("weight-{n}")).collect(),
+79 | |             vec![Q / 2, -Q / 2, Q, 0, Q / 4],
+80 | |         )
+81 | |         .expect("artifact");
+   | |___________________________^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+   = note: requested on the command line with `-D clippy::expect-used`
+
+warning: used `expect()` on a `Result` value
+  --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:82:20
+   |
+82 |         let head = artifact.digest().expect("artifact digest");
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+  --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:83:26
+   |
+83 |         let generation = Generation::new(artifact.generation).expect("generation");
+   |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:104:36
+    |
+104 |               model_manifest_digest: cell_readout_reconstruction_manifest_v1(&artifact)
+    |  ____________________________________^
+105 | |                 .expect("semantic reconstruction manifest"),
+    | |___________________________________________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:115:35
+    |
+115 |             native_config_digest: native.digest().expect("native profile"),
+    |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:169:24
+    |
+169 |           let snapshot = NeuronFrozenFeatureV1::freeze(
+    |  ________________________^
+170 | |             NeuronSnapshotIdentityV1 {
+171 | |                 subject_id: id("fixture-subject"),
+172 | |                 scope_digest: digest("fixture-scope"),
+...   |
+183 | |         .unwrap();
+    | |_________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:184:20
+    |
+184 |           let plan = NeuronMicrobatchPlanV1::freeze(
+    |  ____________________^
+185 | |             id("reconstruction-worker"),
+186 | |             Arc::new(snapshot),
+187 | |             now + 60_000,
+...   |
+195 | |         .unwrap();
+    | |_________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:201:22
+    |
+201 |             payload: artifact.to_bytes().unwrap(),
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:205:20
+    |
+205 |           let file = OpenOptions::new()
+    |  ____________________^
+206 | |             .read(true)
+207 | |             .write(true)
+208 | |             .create(true)
+209 | |             .truncate(false)
+210 | |             .open(&self.metrics_path)
+211 | |             .unwrap();
+    | |_____________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:212:23
+    |
+212 |           let metrics = NeuronMetricsGroupCommitWriterV1::open(
+    |  _______________________^
+213 | |             file,
+214 | |             digest("fixture-scope"),
+215 | |             self.definition.runtime.generation,
+216 | |         )
+217 | |         .unwrap();
+    | |_________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:218:9
+    |
+218 | /         issuer
+219 | |             .new_worker(
+220 | |                 id("reconstruction-worker"),
+221 | |                 self.definition.runtime.generation,
+...   |
+225 | |             .unwrap()
+    | |_____________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:228:9
+    |
+228 |         std::fs::read(&self.metrics_path).unwrap()
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:248:21
+    |
+248 |           let model = CellReconstructionWorkerV1::from_bytes(
+    |  _____________________^
+249 | |             &self.definition,
+250 | |             &self.payload,
+251 | |             r.head_digest,
+...   |
+257 | |         .unwrap();
+    | |_________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:286:20
+    |
+286 |         let root = tempfile::tempdir().unwrap();
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:287:9
+    |
+287 |         std::fs::set_permissions(root.path(), std::fs::Permissions::from_mode(0o700)).unwrap();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:295:13
+    |
+295 | /             FileAuthorityFrontierStoreV1::create(
+296 | |                 private_dir(root.path(), "frontier"),
+297 | |                 "fixture-neuron-issuer".to_owned(),
+298 | |                 FinalUseFrontier::for_initial_head(&revocations).unwrap(),
+299 | |             )
+300 | |             .unwrap(),
+    | |_____________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:298:17
+    |
+298 |                 FinalUseFrontier::for_initial_head(&revocations).unwrap(),
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:303:13
+    |
+303 | /             FileAuthorityFrontierStoreV1::create(
+304 | |                 private_dir(root.path(), "clock"),
+305 | |                 "fixture-neuron-clock".to_owned(),
+306 | |                 0_u64,
+307 | |             )
+308 | |             .unwrap(),
+    | |_____________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:311:13
+    |
+311 | /             HostAnchoredAuthorityClockV1::from_host(
+312 | |                 "fixture-neuron-clock".to_owned(),
+313 | |                 HostAuthorityClockPolicyV1 {
+314 | |                     maximum_anchor_age: Duration::from_secs(120),
+...   |
+319 | |             .unwrap(),
+    | |_____________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:389:9
+    |
+389 |         std::fs::write(&path, serde_json::to_vec(&self.config).unwrap()).unwrap();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:389:31
+    |
+389 |         std::fs::write(&path, serde_json::to_vec(&self.config).unwrap()).unwrap();
+    |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:390:9
+    |
+390 |         std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o600)).unwrap();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:391:9
+    |
+391 | /         UnixNeuronFinalUseAuthorizerV1::open(&path, self.clock.clone(), self.frontier.clone())
+392 | |             .unwrap()
+    | |_____________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:425:24
+    |
+425 |         let listener = UnixListener::bind(&self.backend).unwrap();
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:426:9
+    |
+426 |         std::fs::set_permissions(&self.backend, std::fs::Permissions::from_mode(0o660)).unwrap();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:489:5
+    |
+489 |     std::fs::create_dir(&path).unwrap();
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:490:5
+    |
+490 |     std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o700)).unwrap();
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:491:5
+    |
+491 |     File::open(path).unwrap()
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: variant name ends with the enum's name
+   --> hepta-infer-worker-host/src/neuron_authorizer_test_support.rs:507:5
+    |
+507 |     NoReply,
+    |     ^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#enum_variant_names
+    = note: `#[warn(clippy::enum_variant_names)]` on by default
+
+warning: used `unwrap()` on a `Result` value
+  --> hepta-infer-worker-host/src/neuron_authorizer_tests.rs:20:16
+   |
+20 |     assert_eq!(client.authority.capacity().unwrap().used_nonces, 0);
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `expect()` on a `Result` value
+  --> hepta-infer-worker-host/src/neuron_readout_controlled_test_support.rs:87:20
+   |
+87 |         let root = tempfile::tempdir().expect("controlled owner roots");
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+  --> hepta-infer-worker-host/src/neuron_readout_controlled_test_support.rs:89:9
+   |
+89 | /         std::fs::DirBuilder::new()
+90 | |             .mode(0o700)
+91 | |             .create(&external)
+92 | |             .expect("separate private external frontier root");
+   | |______________________________________________________________^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_controlled_test_support.rs:101:23
+    |
+101 |           let profile = FinalUseControlProfileV1::new(
+    |  _______________________^
+102 | |             ISSUER.into(),
+103 | |             vec![FinalUseIssuerTrustKey {
+104 | |                 key_id: "issuer-key".into(),
+...   |
+114 | |         .expect("three distinct pinned roles");
+    | |______________________________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_controlled_test_support.rs:115:20
+    |
+115 |         let head = base.authority.revocation_head().expect("initial head");
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_controlled_test_support.rs:118:21
+    |
+118 |               actual: FileAuthorityFrontierStoreV1::create(
+    |  _____________________^
+119 | |                 std::fs::File::open(external).expect("external directory"),
+120 | |                 ISSUER.into(),
+121 | |                 profile
+...   |
+125 | |             .expect("real file CAS owner"),
+    | |__________________________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_controlled_test_support.rs:119:17
+    |
+119 |                 std::fs::File::open(external).expect("external directory"),
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_controlled_test_support.rs:121:17
+    |
+121 | /                 profile
+122 | |                     .initial_frontier(&head)
+123 | |                     .expect("profile-bound floor"),
+    | |__________________________________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_controlled_test_support.rs:129:26
+    |
+129 |           base.authority = FinalUseAuthority::open_state_dir_with_control_profile(
+    |  __________________________^
+130 | |             &root.path().join("authority"),
+131 | |             profile.clone(),
+132 | |             head.clone(),
+...   |
+136 | |         .expect("original durable controlled owner");
+    | |____________________________________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_controlled_test_support.rs:152:24
+    |
+152 |         let retained = self.base.authority.frontier().unwrap();
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_controlled_test_support.rs:155:22
+    |
+155 |           let actual = FileAuthorityFrontierStoreV1::open(
+    |  ______________________^
+156 | |             std::fs::File::open(self.root.path().join("external")).unwrap(),
+157 | |             ISSUER.into(),
+158 | |         ).unwrap();
+    | |__________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_controlled_test_support.rs:156:13
+    |
+156 |             std::fs::File::open(self.root.path().join("external")).unwrap(),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_controlled_test_support.rs:159:20
+    |
+159 |         assert_eq!(actual.load(ISSUER).unwrap(), retained);
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_controlled_test_support.rs:165:31
+    |
+165 |           self.base.authority = FinalUseAuthority::open_state_dir_with_control_profile(
+    |  _______________________________^
+166 | |             &self.root.path().join("authority"),
+167 | |             self.profile.clone(),
+168 | |             self.initial_head.clone(),
+169 | |             self.clock.clone(),
+170 | |             self.frontier.clone(),
+171 | |         ).unwrap();
+    | |__________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `unwrap()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_controlled_test_support.rs:172:20
+    |
+172 |         assert_eq!(self.base.authority.frontier().unwrap(), retained);
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_controlled_test_support.rs:189:20
+    |
+189 |             .sign(&update.signing_bytes().expect("feed bytes"))
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_controlled_test_support.rs:197:24
+    |
+197 |           let approval = FinalUseApproval::for_grant(APPROVER.into(), &grant.grant)
+    |  ________________________^
+198 | |             .expect("full grant approval");
+    | |__________________________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_controlled_test_support.rs:201:20
+    |
+201 |             .sign(&approval.signing_bytes().expect("approval bytes"))
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_controlled_test_support.rs:212:17
+    |
+212 | /                 self.base
+213 | |                     .authority
+214 | |                     .revocation_head()
+215 | |                     .expect("complete head"),
+    | |____________________________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+  --> hepta-infer-worker-host/src/neuron_readout_test_support.rs:33:5
+   |
+33 |     StableId::new(value).expect("fixture ID")
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+  --> hepta-infer-worker-host/src/neuron_readout_test_support.rs:92:24
+   |
+92 |           let artifact = CellReadoutArtifactV1::new(
+   |  ________________________^
+93 | |             digest("fixture-feature-schema").into_array(),
+94 | |             (0..5).map(|n| format!("weight-{n}")).collect(),
+95 | |             vec![Q / 2, -Q / 2, Q, 0, Q / 4],
+96 | |         )
+97 | |         .expect("artifact");
+   | |___________________________^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+  --> hepta-infer-worker-host/src/neuron_readout_test_support.rs:98:20
+   |
+98 |         let head = artifact.digest().expect("artifact digest");
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+  --> hepta-infer-worker-host/src/neuron_readout_test_support.rs:99:26
+   |
+99 |         let generation = Generation::new(artifact.generation).expect("generation");
+   |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_test_support.rs:120:36
+    |
+120 |               model_manifest_digest: cell_readout_reconstruction_manifest_v1(&artifact)
+    |  ____________________________________^
+121 | |                 .expect("semantic reconstruction manifest"),
+    | |___________________________________________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_test_support.rs:131:35
+    |
+131 |             native_config_digest: native.digest().expect("native profile"),
+    |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_test_support.rs:183:20
+    |
+183 |         let root = tempfile::tempdir().expect("isolated original owners");
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_test_support.rs:185:25
+    |
+185 |           let authority = FinalUseAuthority::open_state_dir(
+    |  _________________________^
+186 | |             &root.path().join("authority"),
+187 | |             "fixture-reconstruction-issuer".to_owned(),
+188 | |             signing.verifying_key().to_bytes(),
+...   |
+195 | |         .expect("actual verifier and durable claim owner");
+    | |__________________________________________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_test_support.rs:196:19
+    |
+196 |           let now = u64::try_from(
+    |  ___________________^
+197 | |             SystemTime::now()
+198 | |                 .duration_since(UNIX_EPOCH)
+199 | |                 .expect("host clock")
+...   |
+202 | |         .expect("bounded clock");
+    | |________________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_test_support.rs:197:13
+    |
+197 | /             SystemTime::now()
+198 | |                 .duration_since(UNIX_EPOCH)
+199 | |                 .expect("host clock")
+    | |_____________________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_test_support.rs:203:24
+    |
+203 |           let snapshot = NeuronFrozenFeatureV1::freeze(
+    |  ________________________^
+204 | |             NeuronSnapshotIdentityV1 {
+205 | |                 subject_id: id("fixture-subject"),
+206 | |                 scope_digest: digest("fixture-scope"),
+...   |
+217 | |         .expect("frozen snapshot");
+    | |__________________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_test_support.rs:218:20
+    |
+218 |           let plan = NeuronMicrobatchPlanV1::freeze(
+    |  ____________________^
+219 | |             id("reconstruction-worker"),
+220 | |             Arc::new(snapshot),
+221 | |             now + 60_000,
+...   |
+229 | |         .expect("exact plan");
+    | |_____________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_test_support.rs:234:22
+    |
+234 |             payload: artifact.to_bytes().expect("cold payload"),
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_test_support.rs:243:20
+    |
+243 |           let file = OpenOptions::new()
+    |  ____________________^
+244 | |             .read(true)
+245 | |             .write(true)
+246 | |             .create(true)
+247 | |             .truncate(false)
+248 | |             .open(&self.metrics_path)
+249 | |             .expect("original metrics file");
+    | |____________________________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_test_support.rs:250:9
+    |
+250 | /         NeuronMicrobatchWorkerV1::new_authorized(
+251 | |             self.plan.worker_id.clone(),
+252 | |             self.definition.runtime.generation,
+253 | |             self.plan.snapshot.identity.scope_digest,
+...   |
+262 | |         .expect("authorized original worker")
+    | |_____________________________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_test_support.rs:254:13
+    |
+254 | /             NeuronMetricsGroupCommitWriterV1::open(
+255 | |                 file,
+256 | |                 self.plan.snapshot.identity.scope_digest,
+257 | |                 self.definition.runtime.generation,
+258 | |             )
+259 | |             .expect("open original metrics"),
+    | |____________________________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_test_support.rs:286:21
+    |
+286 |           let model = CellReconstructionWorkerV1::from_bytes(
+    |  _____________________^
+287 | |             &self.definition,
+288 | |             &self.payload,
+289 | |             self.definition.runtime.head_digest,
+...   |
+296 | |         .expect("exact cold reconstruction");
+    | |____________________________________________^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on a `Result` value
+   --> hepta-infer-worker-host/src/neuron_readout_test_support.rs:314:24
+    |
+314 |                 .sign(&grant.signing_bytes().expect("signing bytes"))
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: `codex-hepta-infer-worker-host` (lib test) generated 71 warnings (1 duplicate)
+    Finished `dev` profile [unoptimized] target(s) in 11m 52s

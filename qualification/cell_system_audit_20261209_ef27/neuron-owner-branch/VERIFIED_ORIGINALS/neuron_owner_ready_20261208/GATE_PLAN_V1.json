@@ -1,0 +1,42 @@
+{
+  "base": "99e6f229866c6291dd63bb34fa30d5ffb23a5ea5",
+  "patch_sha256": "90cc2c3cfc2a553587e3886ab0bacafef45721146e487c56d561d42114aeafc4",
+  "patch_bytes": 472693,
+  "commands": [
+    [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-neuron",
+      "--lib",
+      "-E",
+      "test(runtime::) | test(inference_control::) | test(journal::)",
+      "--test-threads",
+      "2"
+    ],
+    [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--lib",
+      "-E",
+      "test(neuron_bridge_tests::)",
+      "--test-threads",
+      "2"
+    ]
+  ],
+  "static_expected_tests": {
+    "neuron": 73,
+    "neuron_families": {
+      "runtime": 38,
+      "journal": 31,
+      "inference_control": 4
+    },
+    "agentd_new": 7
+  },
+  "runtime_new": 6,
+  "existing_staged_19_rerun": false,
+  "source_files": 23,
+  "scope": "Real complete crates and scoped tests; fixture model/RunStart fence, no daemon boot or externally registered inference worker."
+}

@@ -1,0 +1,114 @@
+from pathlib import Path
+import gzip
+import hashlib
+import json
+import shutil
+
+ROOT = Path('/workspace/scratch/ef27b88c9cac')
+Q = ROOT / 'hepta-cell-audit-report/qualification/cell_system_audit_20261209_ef27'
+copied = []
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def retain(source, destination, compress=False):
+    source = ROOT / source
+    destination = Q / destination
+    assert source.is_file() and not source.is_symlink()
+    original = source.read_bytes()
+    stored = gzip.compress(original, compresslevel=9, mtime=0) if compress else original
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    if destination.exists():
+        assert destination.read_bytes() == stored, f'Existing different bytes: {destination}'
+    else:
+        destination.write_bytes(stored)
+    assert destination.read_bytes() == stored
+    assert len(stored) <= 512000, (destination, len(stored))
+    if compress:
+        assert gzip.decompress(stored) == original
+    copied.append({
+        'source': str(source.relative_to(ROOT)),
+        'destination': str(destination.relative_to(Q)),
+        'original_bytes': len(original),
+        'original_sha256': digest(original),
+        'stored_bytes': len(stored),
+        'stored_sha256': digest(stored),
+        'encoding': 'gzip' if compress else 'original',
+    })
+
+
+cd = 'recurrent_symmetry_release_research'
+target = 'recurrent-state-release'
+retain(f'{cd}/results_v1/recurrent-symmetry-release-results.tar.gz', f'{target}/recurrent-symmetry-release-results.tar.gz')
+retain(f'{cd}/results_v1/readonly_verification_v1.json', f'{target}/readonly_verification_v1.json.gz', True)
+for name in ['REGISTRATION.json', 'protocol.json', 'source.py', 'verify_artifacts.py', 'source_manifest.json', 'NUMERICAL_GATES.zh-CN.md', 'DERIVATION.zh-CN.md', 'INDEPENDENT_MATHEMATICAL_REVIEW.zh-CN.md']:
+    retain(f'{cd}/experiment_v1/{name}', f'{target}/frozen/{name}')
+for name in ['DECIMAL_CONTEXT_REVIEW.json']:
+    retain(f'{cd}/{name}', f'{target}/{name}')
+for directory in ['lifecycle', 'independent_scope_review_20261209']:
+    for p in sorted((ROOT / cd / 'results_v1' / directory).rglob('*')):
+        if p.is_file():
+            retain(str(p.relative_to(ROOT)), f'{target}/{directory}/{p.relative_to(ROOT / cd / "results_v1" / directory)}')
+for name in ['LAUNCH.json', 'PREFLIGHT.json', 'ARCHIVE_MEMBERS.json', 'worker.stdout.log', 'output/RESULT.json', 'output/training_ledger.json', 'output/source_call_phases.json']:
+    retain(f'{cd}/results_v1/collected/recurrent-symmetry-release-attempt/{name}', f'{target}/original-records/{name}')
+
+# Keep the complete read-only ec884 audit, including the historical raw files.
+# One full-tree JSON exceeds repository policy. Its gzip is lossless and the
+# original bytes/hash remain explicit in this curation record.
+origin = ROOT / 'outcome_bridge_research_20261209'
+for p in sorted(origin.rglob('*')):
+    if p.is_file():
+        rel = p.relative_to(origin)
+        compressed = p.stat().st_size > 512000
+        stored_rel = rel
+        if rel.name == 'BUILD.bazel':
+            stored_rel = rel.with_name('ORIGINAL_BUILD_bazel.txt')
+        elif (rel.suffix in {'.rs', '.toml'} or rel.name in {'Cargo.lock', 'AGENTS.md'}):
+            stored_rel = rel.with_name(rel.name + '.txt')
+        if stored_rel != rel:
+            prior_copy = Q / 'neuron-owner-branch' / rel
+            if prior_copy.exists():
+                assert prior_copy.read_bytes() == p.read_bytes()
+                prior_copy.unlink()
+        dest = f'neuron-owner-branch/{stored_rel}' + ('.gz' if compressed else '')
+        retain(str(p.relative_to(ROOT)), dest, compressed)
+
+# Current capacity derivation is conditional mathematics, not a model run.
+# The still-evolving d4 experiment is deliberately not copied into this result.
+for name in ['DERIVATION.zh-CN.md', 'INDEPENDENT_REVIEW.zh-CN.md', 'pre_review/DERIVATION.zh-CN.md', 'pre_review/STATUS.json']:
+    retain(f'recurrent_information_capacity_research_20261209/{name}', f'history-capacity/{name}')
+
+origin = ROOT / 'handoff_full_project_v3_originals_ef27'
+retain(str((origin / 'handoff-full-project-v3-originals.tar.gz').relative_to(ROOT)), 'handoff-project-v3/handoff-full-project-v3-originals.tar.gz')
+for p in sorted((origin / 'collected/originals').iterdir()):
+    if p.is_file():
+        retain(str(p.relative_to(ROOT)), f'handoff-project-v3/originals/{p.name}')
+for name in ['handoff-full-project-v3-original-runtime-request.json', 'handoff-full-project-v3-original-wrapper.py']:
+    retain(f'runtime_control_resume_diagnostics_ef27/{name}', f'handoff-project-v3/{name}')
+origin = ROOT / 'agentd_v3_three_failure_diagnosis_ef27'
+for p in sorted(origin.rglob('*')):
+    if p.is_file():
+        retain(str(p.relative_to(ROOT)), f'handoff-project-v3/initial-diagnosis/{p.relative_to(origin)}')
+
+record = {
+    'schema': 'hepta.audit-followup.curation.v1',
+    'base_commit': '22ed709e88e9502e098bb3a80c4c89a29b7e680a',
+    'new_model_calls': 0,
+    'new_optimizer_steps': 0,
+    'new_remote_executions': 0,
+    'source_files_modified': 0,
+    'maximum_stored_file_bytes': max(x['stored_bytes'] for x in copied),
+    'files': copied,
+    'notes': [
+        'Original registration files retain their preexecution frozen_unexecuted fields; later actual execution is a separate result.',
+        'Losslessly compressed originals can be restored to the original name before rerunning their read-only parsers.',
+        'Historical Rust/TOML/Cargo.lock/AGENTS source copies receive a .txt suffix and five BUILD.bazel copies use ORIGINAL_BUILD_bazel.txt, without byte changes. They are audit data, not nested current workspaces or formatter inputs. The companion restore script reconstructs the original source paths in a new directory.',
+        'The source manifest of an earlier run binds those original bytes; it is not a new whole-tree execution claim.',
+        'The current d4 experiment draft and unexecuted Rust eligibility/diagnostic candidates are not published as completed results here.',
+    ],
+}
+(Q / 'followup-20261209/CURATION.json').write_text(json.dumps(record, ensure_ascii=False, indent=2) + '\n')
+shutil.copyfile(__file__, Q / 'followup-20261209/prepare_audit_followup.py.txt')
+print(json.dumps({'files': len(copied), 'stored_bytes': sum(x['stored_bytes'] for x in copied), 'maximum': record['maximum_stored_file_bytes'], 'compressed': [x['destination'] for x in copied if x['encoding'] != 'original']}))

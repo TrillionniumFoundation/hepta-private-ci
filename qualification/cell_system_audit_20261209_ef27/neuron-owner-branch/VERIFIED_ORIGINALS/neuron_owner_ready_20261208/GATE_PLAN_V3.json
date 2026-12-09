@@ -1,0 +1,46 @@
+{
+  "base": "99e6f229866c6291dd63bb34fa30d5ffb23a5ea5",
+  "patch_sha256": "92abd8746dae0bed0fc42c558e16da8d178d286f410eca3c7603c68df4467983",
+  "patch_bytes": 475078,
+  "commands": [
+    [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-neuron",
+      "--lib",
+      "-E",
+      "test(invalid_request_or_witness_is_rejected_before_inference)",
+      "--test-threads",
+      "2"
+    ],
+    [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--lib",
+      "-E",
+      "test(neuron_bridge_tests::)",
+      "--test-threads",
+      "2"
+    ]
+  ],
+  "static_expected_tests": {
+    "neuron_this_command": 1,
+    "neuron_prior_v2": {
+      "selected": 104,
+      "passed": 103,
+      "failed": 1,
+      "filtered": 332,
+      "explanation": "Substring selector also included 31 cell_journal tests; intended scope had72 pass+1 test assertion failure. No production neuron logic changes since V2."
+    },
+    "agentd_new": 7
+  },
+  "runtime_new": 6,
+  "existing_staged_19_rerun": false,
+  "source_files": 23,
+  "scope": "Real complete crates and scoped tests; fixture model/RunStart fence, no daemon boot or externally registered inference worker.",
+  "revision": "v3",
+  "change_reason": "Correct new invalid-input assertion to existing early validator; retain V2 passed evidence without rerunning it. Add Ready deadline and preserve inference Unavailable/Indeterminate classes with explicit fixture branches."
+}
