@@ -1,0 +1,26 @@
+{
+  "source_sha256": "eed0f6693364eb23c434098f5e623956eed03d754cad08be367599cca4667ee1",
+  "mid_transaction_process_exit": {
+    "status": "passed",
+    "child_exit": 78,
+    "all_account_state_rolled_back": true,
+    "pending_intent_preserved": true,
+    "cold_completion_applied_once": true
+  },
+  "reserve_hook_failure": {
+    "status": "passed",
+    "all_table_counts": {
+      "trials": 0,
+      "mixture_state": 0,
+      "clusters": 0,
+      "members": 0
+    },
+    "risk_ordinal_unchanged": true
+  },
+  "read_snapshot_interleaving": {
+    "status": "reproduced_valid_state_false_rejection",
+    "exception": "MIXTURE_STATE_COUNT",
+    "next_coherent_read_closed": 1,
+    "interleaving": "another legal connection completes after trials SELECT and before mixture SELECT"
+  }
+}

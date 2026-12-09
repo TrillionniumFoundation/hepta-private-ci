@@ -1,0 +1,23 @@
+{
+  "reviewed_source_sha256": "eed0f6693364eb23c434098f5e623956eed03d754cad08be367599cca4667ee1",
+  "direct_v2_suite": {
+    "command": "python scripts/test_dev_clustered_usefulness_v2.py",
+    "cwd": "/workspace/scratch/0910c60e5b05/Trillionnium-Chain",
+    "exit_code": 1,
+    "tests_run": 13,
+    "failures": 1,
+    "elapsed_seconds_reported": 10.820,
+    "failed_test": "test_actual_process_exit_after_intent_then_cold_completion",
+    "cause": "Child process did not receive scripts PYTHONPATH; ModuleNotFoundError: No module named 'dev_clustered_usefulness'"
+  },
+  "snapshot_interleaving": {
+    "status": "reproduced",
+    "cause": "observation fetched trials and mixture_state in separate autocommit snapshots; a legitimate concurrent completion between reads caused MIXTURE_STATE_COUNT",
+    "scope": "False rejection / availability, not a demonstrated false useful-work authorization"
+  },
+  "independent_atomicity_checks": {
+    "process_exit_after_mixture_update_before_completion_commit": "passed: all partial update state rolled back, pending intent preserved, cold completion applied once",
+    "failure_after_trial_initialization_hook": "passed: trial, mixture row and ordinal allocation rolled back together"
+  },
+  "author_feedback": "chain_audit acknowledged both findings and is adding same-snapshot observation plus explicit child PYTHONPATH and regression controls"
+}
