@@ -1,0 +1,159 @@
+{
+  "accepted_training_runtime": "ROG exact matching environment of numerical-v5 qualification",
+  "accepted_training_source_sha256": "cb5cefaf269814ce595b644c35b9da1a3272965960ed5bb040b2a013309f130d",
+  "numerical_v5_kernel_receipt_sha256": "1981624d7c9bb88366e201ac10e13fda30a2d6ff8da8c022d27061ab34017efe",
+  "old_AI395_v5_launch_unknown_not_filled": true,
+  "qualifications": [
+    {
+      "cpu_seconds": 36.495342526,
+      "environment": {
+        "device": "cpu",
+        "dtype": "float64",
+        "numpy": "2.5.2",
+        "python": "3.14.4",
+        "threads": 1,
+        "torch": "2.13.0+rocm10.0.0"
+      },
+      "gradient_vectors": 96,
+      "optimizer_updates": 0,
+      "parent_source_sha256": "27d3e157f161e258e4373d59dc006c5638d1ee30c5381d3b92a3b22e15c96835",
+      "paths": 195,
+      "receipts": {
+        "ADMISSION.json": "1777f3cf9b48170c01138cab8e3f35b4fed87b38aa473d4ab07201558a751a5a",
+        "COMPONENTS.json": "42fe3f35fd105a56718bdb44c09118921bf4f2e963301ec75e7f790db0fccfa9",
+        "RESULTS.json": "8e16f34457ff15b793e58f7cd9fde5115223e9ad654c5e970f9def13e1796b3d"
+      },
+      "runtime": "AI395-original-v4",
+      "source_sha256": "68745605d8567b6faa7258263210a0e8b8d51abd2d10389d7b8e8fdc9816d9f8",
+      "summary": [
+        {
+          "cv_covariance_trace": 0.8436278775159116,
+          "cv_mean_squared_norm": 3.7477899178656013,
+          "cv_to_raw_variance_ratio": 2.1963936890326565e-07,
+          "mask": 1,
+          "paired_difference_covariance_trace": 3842639.389710646,
+          "paired_mean_difference_squared_norm": 112236.11704848356,
+          "paired_mean_discrepancy_over_trace_MCSE": 0.6836148572838187,
+          "raw_covariance_trace": 3840968.4098458015,
+          "raw_mean_squared_norm": 112007.6242314333
+        },
+        {
+          "cv_covariance_trace": 0.6632747093558006,
+          "cv_mean_squared_norm": 9.86014431546764,
+          "cv_to_raw_variance_ratio": 1.860007618028432e-07,
+          "mask": 8,
+          "paired_difference_covariance_trace": 3567319.614137366,
+          "paired_mean_difference_squared_norm": 272201.6174643262,
+          "paired_mean_discrepancy_over_trace_MCSE": 1.104928895692381,
+          "raw_covariance_trace": 3565978.455824055,
+          "raw_mean_squared_norm": 270939.99503601197
+        },
+        {
+          "cv_covariance_trace": 1.7208904358492636,
+          "cv_mean_squared_norm": 0.5957002838578754,
+          "cv_to_raw_variance_ratio": 1.972169962295826e-07,
+          "mask": 15,
+          "paired_difference_covariance_trace": 8732022.545369273,
+          "paired_mean_difference_squared_norm": 573007.1439054018,
+          "paired_mean_discrepancy_over_trace_MCSE": 1.0246666123272554,
+          "raw_covariance_trace": 8725872.864658961,
+          "raw_mean_squared_norm": 572306.575440743
+        }
+      ],
+      "wall_seconds": 37.1626235623844
+    },
+    {
+      "cpu_seconds": 42.603211057,
+      "environment": {
+        "device": "cpu",
+        "dtype": "float64",
+        "numpy": "2.2.6",
+        "python": "3.12.3",
+        "threads": 1,
+        "torch": "2.10.0+cpu"
+      },
+      "gradient_vectors": 96,
+      "optimizer_updates": 0,
+      "parent_source_sha256": "a48728f2f56c1599d4b5f312a7cc62d1809a296a7d39e1fd96bd3bf50093799e",
+      "paths": 195,
+      "receipts": {
+        "ADMISSION.json": "b5ec47803fb24a656843163c96d7c48b41c972718d5c756ac6c6043b7356545d",
+        "COMPONENTS.json": "a3b26c720ceafc9840fe8730d4855c7acf33cf681e727fef5aa58be1c60f3298",
+        "RESULTS.json": "a7a3dad87fd7b7b17f6826cb4d9b310e964a379db04c6e4334e17631999b18ea"
+      },
+      "runtime": "ROG-explicit-numerical-v5",
+      "source_sha256": "13b9de4dce9e297a264d1725526b26d3c7e8422f41949af061dc8c9fcb3705e3",
+      "summary": [
+        {
+          "cv_covariance_trace": 0.8436278775160383,
+          "cv_mean_squared_norm": 3.747789917865849,
+          "cv_to_raw_variance_ratio": 2.196393689032982e-07,
+          "mask": 1,
+          "paired_difference_covariance_trace": 3842639.3897106545,
+          "paired_mean_difference_squared_norm": 112236.11704848385,
+          "paired_mean_discrepancy_over_trace_MCSE": 0.6836148572838189,
+          "raw_covariance_trace": 3840968.409845809,
+          "raw_mean_squared_norm": 112007.62423143363
+        },
+        {
+          "cv_covariance_trace": 0.6632747093558428,
+          "cv_mean_squared_norm": 9.860144315468046,
+          "cv_to_raw_variance_ratio": 1.8600076180285508e-07,
+          "mask": 8,
+          "paired_difference_covariance_trace": 3567319.6141373655,
+          "paired_mean_difference_squared_norm": 272201.6174643262,
+          "paired_mean_discrepancy_over_trace_MCSE": 1.104928895692381,
+          "raw_covariance_trace": 3565978.455824054,
+          "raw_mean_squared_norm": 270939.9950360118
+        },
+        {
+          "cv_covariance_trace": 1.7208904358490473,
+          "cv_mean_squared_norm": 0.5957002838572161,
+          "cv_to_raw_variance_ratio": 1.9721699622955784e-07,
+          "mask": 15,
+          "paired_difference_covariance_trace": 8732022.545369277,
+          "paired_mean_difference_squared_norm": 573007.1439054008,
+          "paired_mean_discrepancy_over_trace_MCSE": 1.0246666123272543,
+          "raw_covariance_trace": 8725872.864658961,
+          "raw_mean_squared_norm": 572306.5754407427
+        }
+      ],
+      "wall_seconds": 47.53368553397013
+    }
+  ],
+  "review_checks": [
+    "Own source and parent manifest, full original ancestor binding, unchanged tensor model identity",
+    "All48 registered mask/replicate addresses and 195/585/780/96/0 scientific counts",
+    "Every55-block scalar population589968 and sums of means/covariance traces",
+    "Exact original failure-point numerical-v5 gate and 31-control434/372 bit checks",
+    "Bound4API/6autograd kernel gate to v5 RESULTS and ADMISSION",
+    "Read actual same-host1365PT/9NPZ/780media comparison with no numeric differences"
+  ],
+  "reviewer": "repo_core_audit",
+  "same_host_comparison_counts": {
+    "allowed_profile_string_changes": 3120,
+    "array_leaves": 1176,
+    "array_scalars": 12418521,
+    "case_seed_receipts": 48,
+    "media_files": 780,
+    "npz_files": 9,
+    "paired_gradient_receipts": 48,
+    "path_receipts": 195,
+    "public_input_receipts": 3,
+    "risk_hex_pairs": 48,
+    "summary_pairs": 3,
+    "tensor_files": 1365,
+    "tensor_leaves": 37830,
+    "tensor_scalars": 27810120
+  },
+  "same_host_full_numeric_comparison_sha256": "13481c4f2307e4d695b5948d02555005ba500d603b3f828f4c12b3ee40189a90",
+  "schema": "hepta.proper-cv.fixed-parameter.receipt-independent-review.v1",
+  "scope_limits": [
+    "The full remote96 original neural derivatives were not independently redifferentiated by this reviewer",
+    "The same-host comparison receipt was reviewed; all remote packets were not transferred and re-compared in this local review",
+    "Variance moments are16-replicate fixed-input diagnostics, not performance or full-law unbiasedness proof",
+    "Cross-backend AI395/ROG differences are descriptive and are not allowed to relax within-ROG v4/v5 identity",
+    "No optimizer or quality update was performed by this review"
+  ],
+  "status": "complete_receipt_binding_and_population_review"
+}

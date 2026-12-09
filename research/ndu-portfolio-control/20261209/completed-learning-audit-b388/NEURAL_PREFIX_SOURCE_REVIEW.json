@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.independent-neural-prefix-source-review.v1",
+  "status": "no_readonly_source_blocker_found_before_execution",
+  "reviewer": "repo_core_audit",
+  "reviewed_files_sha256": {
+    "run.py": "14e652d942b784c97ddc49a6e5579c9828ad60f4e5e19ac988d28c12083ae1d8",
+    "native_tree.py": "efb38f9d78d9c94ecbd864a3dd5b6395a302be03de7abea63c368809f64581a6",
+    "parity.py": "3c42a3b96680e5594279fe71a527e88b9c863bbcd840eb01d8439495595eaecd",
+    "valuation.py": "f86c55adf7dd009d2a3e11fc2f32894ddb9a67a91e74ae2bb290d80aab875a3b",
+    "admission.py": "0a8fa689e8720844bb1f16319c5a7e9e5d2a4bf21869bc744e5c120749939318",
+    "plan.py": "b8bd16099010c917db86298e76aee876fbeae139657558e021d070aad18cc039",
+    "PROTOCOL.json": "e3122503c06affe4a6ccb7a9c5136f34156e6cff0407157e9b32ad70f9de2b48"
+  },
+  "review_scope": [
+    "complete sampled-state clone, detachment and immutable parent hashes",
+    "original whole-path tensor packet and RNG parity coverage",
+    "last-edge plus emission innovation bundle and parent pointers",
+    "registered seeds, full path/core/media/encoder/tariff counts",
+    "target timing and independent first-root guard leaves",
+    "strict failure-prefix retention"
+  ],
+  "independent_count_reconstruction": {
+    "tree_core": 504,
+    "parity_core": 9,
+    "all_core": 513,
+    "tree_deliveries": 384,
+    "parity_deliveries": 3,
+    "all_deliveries": 387,
+    "media_files": 1548,
+    "encoder": 6,
+    "actual_tariff": 41865
+  },
+  "findings": [
+    "SampledStateV3 reconstructs and validates every original state field; recursive detached clones do not mutate retained parents.",
+    "Gradient graphs are detached only between edges; torch grad mode remains enabled, preserving the registered forward numerical profile.",
+    "The preregistered (0,0,0) branch is checked against the untouched whole-path API at every complete core packet and relevant terminal payload.",
+    "Final node represents the third shared transition plus emission; its parent digest is the depth-two prefix, consistent with nested reader semantics.",
+    "All original delivered leaves plus parity precede target decoding; the four unchanged parent guards come from distinct first-level branches."
+  ],
+  "limitations": [
+    "Read-only source review; no neural execution or derivative recomputation was performed by this reviewer.",
+    "A finite single-branch parity check does not prove global numerical parity, totality, or independence of all ideal innovations.",
+    "Completed tree confidence remains conditional on truthful state adaptation, total bounded law, and ideal independent innovations."
+  ],
+  "blocking_findings": []
+}
