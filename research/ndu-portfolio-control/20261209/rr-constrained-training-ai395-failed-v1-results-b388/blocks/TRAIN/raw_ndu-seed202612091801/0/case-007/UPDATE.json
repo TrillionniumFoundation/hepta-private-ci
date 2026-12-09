@@ -1,0 +1,409 @@
+{
+  "actual_autograd_calls": 1,
+  "actual_core_transitions": 12,
+  "actual_optimizer_updates": 1,
+  "actual_outputs": 4,
+  "analytic_combined_text_max_error": 1.3877787807814457e-17,
+  "case_id": "3929f6a07b16246423bc0ddfc041b758dbad86cea7437c81559eeaab012215c7",
+  "clip_limit": 5.0,
+  "clipped_gradient_tensor_tree_sha256": "7bca23ee5832c2bc2dec1834a32fb4f628c61801f700973c45415e6b996d43c6",
+  "clipping_is_biased_explicitly": true,
+  "dual_after": {
+    "arm": "raw_ndu",
+    "completed_updates": 8,
+    "dual_max": 10.0,
+    "dual_rate": 0.1,
+    "multiplier": 0.0,
+    "multiplier_hex": "0x0.0p+0",
+    "risk_cap": 0.65
+  },
+  "dual_before": {
+    "arm": "raw_ndu",
+    "completed_updates": 7,
+    "dual_max": 10.0,
+    "dual_rate": 0.1,
+    "multiplier": 0.0,
+    "multiplier_hex": "0x0.0p+0",
+    "risk_cap": 0.65
+  },
+  "dual_uses_preupdate_full_Q_RB_joint_risk": true,
+  "feasibility_KKT_or_global_optimality_certificate": false,
+  "index": 7,
+  "joint": 0.6274609421472674,
+  "joint_sampled_text": 0.5189136066107157,
+  "marginal": 0.5891840874339874,
+  "mask": 8,
+  "model_after_sha256": "753fcf0e5c9f6dc73de10264d0baf4ad29540b0742b864da5e1f6c58185a8e0d",
+  "model_before_sha256": "7160d888643b7901dd6fb8617eab26c05ddc493c43bdc14a025b7e0b5f0180bd",
+  "ndu_J": 0.6736067370073503,
+  "ndu_receipt_sha256": "5c4305e8c7d2cff680d032a523215e6cf6ff2234c23b4613f3da01cceae5d8e0",
+  "optimizer_after_sha256": "cdf8b8fc5622c8d6d05f72a153313cb9cc8bbfedd522d66af85a3bf8ba675417",
+  "optimizer_before_sha256": "28edba6f2699b938614963d230c6a6688b9479db23b287c839a3a9501263f4de",
+  "optimizer_step_counts_after": {
+    "action_embedding.weight": 8,
+    "adapters.audio.0.bias": 8,
+    "adapters.audio.0.weight": 8,
+    "adapters.image.0.bias": 8,
+    "adapters.image.0.weight": 8,
+    "adapters.text.0.bias": 8,
+    "adapters.text.0.weight": 8,
+    "adapters.video.0.bias": 8,
+    "adapters.video.0.weight": 8,
+    "audio_encoder.0.bias": 8,
+    "audio_encoder.0.weight": 8,
+    "core.layers.0.channel_gates.bias": 8,
+    "core.layers.0.channel_gates.weight": 8,
+    "core.layers.0.content_input.bias": 8,
+    "core.layers.0.content_input.weight": 8,
+    "core.layers.0.content_state.weight": 8,
+    "core.layers.0.drift_bias": 8,
+    "core.layers.0.drift_input.weight": 8,
+    "core.layers.0.norm.bias": 8,
+    "core.layers.0.norm.weight": 8,
+    "core.layers.0.output.weight": 8,
+    "core.layers.0.raw_adaptation": 8,
+    "core.layers.0.raw_adaptation_decay": 8,
+    "core.layers.0.raw_boundary": 8,
+    "core.layers.0.raw_content_rate": 8,
+    "core.layers.0.raw_diffusion": 8,
+    "core.layers.0.raw_recovery": 8,
+    "core.layers.0.raw_regeneration": 8,
+    "emissions.audio.0.bias": 8,
+    "emissions.audio.0.weight": 8,
+    "emissions.audio.2.bias": 8,
+    "emissions.audio.2.weight": 8,
+    "emissions.image.0.bias": 8,
+    "emissions.image.0.weight": 8,
+    "emissions.image.2.bias": 8,
+    "emissions.image.2.weight": 8,
+    "emissions.text.bias": 8,
+    "emissions.text.weight": 8,
+    "emissions.video.0.bias": 8,
+    "emissions.video.0.weight": 8,
+    "emissions.video.2.bias": 8,
+    "emissions.video.2.weight": 8,
+    "encoder_fusion.0.bias": 8,
+    "encoder_fusion.0.weight": 8,
+    "feedback_projection.bias": 8,
+    "feedback_projection.weight": 8,
+    "image_encoder.0.bias": 8,
+    "image_encoder.0.weight": 8,
+    "initial_slots.bias": 8,
+    "initial_slots.weight": 8,
+    "token_encoder.weight": 8,
+    "transition_input.bias": 8,
+    "transition_input.weight": 8,
+    "video_encoder.0.bias": 8,
+    "video_encoder.0.weight": 8
+  },
+  "optimizer_step_counts_before": {
+    "action_embedding.weight": 7,
+    "adapters.audio.0.bias": 7,
+    "adapters.audio.0.weight": 7,
+    "adapters.image.0.bias": 7,
+    "adapters.image.0.weight": 7,
+    "adapters.text.0.bias": 7,
+    "adapters.text.0.weight": 7,
+    "adapters.video.0.bias": 7,
+    "adapters.video.0.weight": 7,
+    "audio_encoder.0.bias": 7,
+    "audio_encoder.0.weight": 7,
+    "core.layers.0.channel_gates.bias": 7,
+    "core.layers.0.channel_gates.weight": 7,
+    "core.layers.0.content_input.bias": 7,
+    "core.layers.0.content_input.weight": 7,
+    "core.layers.0.content_state.weight": 7,
+    "core.layers.0.drift_bias": 7,
+    "core.layers.0.drift_input.weight": 7,
+    "core.layers.0.norm.bias": 7,
+    "core.layers.0.norm.weight": 7,
+    "core.layers.0.output.weight": 7,
+    "core.layers.0.raw_adaptation": 7,
+    "core.layers.0.raw_adaptation_decay": 7,
+    "core.layers.0.raw_boundary": 7,
+    "core.layers.0.raw_content_rate": 7,
+    "core.layers.0.raw_diffusion": 7,
+    "core.layers.0.raw_recovery": 7,
+    "core.layers.0.raw_regeneration": 7,
+    "emissions.audio.0.bias": 7,
+    "emissions.audio.0.weight": 7,
+    "emissions.audio.2.bias": 7,
+    "emissions.audio.2.weight": 7,
+    "emissions.image.0.bias": 7,
+    "emissions.image.0.weight": 7,
+    "emissions.image.2.bias": 7,
+    "emissions.image.2.weight": 7,
+    "emissions.text.bias": 7,
+    "emissions.text.weight": 7,
+    "emissions.video.0.bias": 7,
+    "emissions.video.0.weight": 7,
+    "emissions.video.2.bias": 7,
+    "emissions.video.2.weight": 7,
+    "encoder_fusion.0.bias": 7,
+    "encoder_fusion.0.weight": 7,
+    "feedback_projection.bias": 7,
+    "feedback_projection.weight": 7,
+    "image_encoder.0.bias": 7,
+    "image_encoder.0.weight": 7,
+    "initial_slots.bias": 7,
+    "initial_slots.weight": 7,
+    "token_encoder.weight": 7,
+    "transition_input.bias": 7,
+    "transition_input.weight": 7,
+    "video_encoder.0.bias": 7,
+    "video_encoder.0.weight": 7
+  },
+  "parameter_displacements": [
+    {
+      "parameter": "image_encoder.0.weight",
+      "squared_displacement": 5.397052269534859e-05
+    },
+    {
+      "parameter": "image_encoder.0.bias",
+      "squared_displacement": 3.576593767752432e-08
+    },
+    {
+      "parameter": "audio_encoder.0.weight",
+      "squared_displacement": 4.377206076470333e-05
+    },
+    {
+      "parameter": "audio_encoder.0.bias",
+      "squared_displacement": 8.256492009894269e-08
+    },
+    {
+      "parameter": "video_encoder.0.weight",
+      "squared_displacement": 3.7135907911913444e-06
+    },
+    {
+      "parameter": "video_encoder.0.bias",
+      "squared_displacement": 4.211217165326714e-08
+    },
+    {
+      "parameter": "token_encoder.weight",
+      "squared_displacement": 2.616629939237685e-07
+    },
+    {
+      "parameter": "encoder_fusion.0.weight",
+      "squared_displacement": 6.03467905059407e-06
+    },
+    {
+      "parameter": "encoder_fusion.0.bias",
+      "squared_displacement": 6.369613338545984e-08
+    },
+    {
+      "parameter": "initial_slots.weight",
+      "squared_displacement": 6.475191963022578e-06
+    },
+    {
+      "parameter": "initial_slots.bias",
+      "squared_displacement": 2.10301039816777e-07
+    },
+    {
+      "parameter": "core.layers.0.drift_bias",
+      "squared_displacement": 3.9928954203857595e-08
+    },
+    {
+      "parameter": "core.layers.0.raw_diffusion",
+      "squared_displacement": 3.7283287597430905e-08
+    },
+    {
+      "parameter": "core.layers.0.raw_recovery",
+      "squared_displacement": 4.133303357600359e-08
+    },
+    {
+      "parameter": "core.layers.0.raw_regeneration",
+      "squared_displacement": 5.9479310081832494e-08
+    },
+    {
+      "parameter": "core.layers.0.raw_adaptation",
+      "squared_displacement": 6.415090145000358e-08
+    },
+    {
+      "parameter": "core.layers.0.raw_adaptation_decay",
+      "squared_displacement": 3.860932067990593e-08
+    },
+    {
+      "parameter": "core.layers.0.raw_content_rate",
+      "squared_displacement": 5.350891045397576e-08
+    },
+    {
+      "parameter": "core.layers.0.raw_boundary",
+      "squared_displacement": 4.0568789184855716e-08
+    },
+    {
+      "parameter": "core.layers.0.drift_input.weight",
+      "squared_displacement": 1.250095581113291e-06
+    },
+    {
+      "parameter": "core.layers.0.channel_gates.weight",
+      "squared_displacement": 6.017029939578103e-06
+    },
+    {
+      "parameter": "core.layers.0.channel_gates.bias",
+      "squared_displacement": 1.0106917020721467e-07
+    },
+    {
+      "parameter": "core.layers.0.content_input.weight",
+      "squared_displacement": 1.6867469970445474e-06
+    },
+    {
+      "parameter": "core.layers.0.content_input.bias",
+      "squared_displacement": 4.855417722329058e-08
+    },
+    {
+      "parameter": "core.layers.0.content_state.weight",
+      "squared_displacement": 1.6898512257198083e-06
+    },
+    {
+      "parameter": "core.layers.0.output.weight",
+      "squared_displacement": 1.6362574091564676e-06
+    },
+    {
+      "parameter": "core.layers.0.norm.weight",
+      "squared_displacement": 5.1163070573457626e-08
+    },
+    {
+      "parameter": "core.layers.0.norm.bias",
+      "squared_displacement": 4.9316545225196456e-08
+    },
+    {
+      "parameter": "action_embedding.weight",
+      "squared_displacement": 4.9930554228623135e-08
+    },
+    {
+      "parameter": "feedback_projection.weight",
+      "squared_displacement": 0.0
+    },
+    {
+      "parameter": "feedback_projection.bias",
+      "squared_displacement": 4.9930554228584966e-08
+    },
+    {
+      "parameter": "transition_input.weight",
+      "squared_displacement": 4.824224792165894e-06
+    },
+    {
+      "parameter": "transition_input.bias",
+      "squared_displacement": 4.993055422859849e-08
+    },
+    {
+      "parameter": "adapters.image.0.weight",
+      "squared_displacement": 5.378956788867858e-06
+    },
+    {
+      "parameter": "adapters.image.0.bias",
+      "squared_displacement": 7.744736198077898e-08
+    },
+    {
+      "parameter": "adapters.audio.0.weight",
+      "squared_displacement": 4.138016264528729e-06
+    },
+    {
+      "parameter": "adapters.audio.0.bias",
+      "squared_displacement": 4.587421571309207e-08
+    },
+    {
+      "parameter": "adapters.video.0.weight",
+      "squared_displacement": 4.823895605622767e-06
+    },
+    {
+      "parameter": "adapters.video.0.bias",
+      "squared_displacement": 2.8132413393395882e-08
+    },
+    {
+      "parameter": "adapters.text.0.weight",
+      "squared_displacement": 4.939597338627571e-06
+    },
+    {
+      "parameter": "adapters.text.0.bias",
+      "squared_displacement": 5.454642272494606e-08
+    },
+    {
+      "parameter": "emissions.image.0.weight",
+      "squared_displacement": 7.112221315176585e-06
+    },
+    {
+      "parameter": "emissions.image.0.bias",
+      "squared_displacement": 1.3245337951087185e-07
+    },
+    {
+      "parameter": "emissions.image.2.weight",
+      "squared_displacement": 7.259548684970122e-05
+    },
+    {
+      "parameter": "emissions.image.2.bias",
+      "squared_displacement": 1.1749676941780286e-06
+    },
+    {
+      "parameter": "emissions.audio.0.weight",
+      "squared_displacement": 5.703312015089612e-06
+    },
+    {
+      "parameter": "emissions.audio.0.bias",
+      "squared_displacement": 8.774638915247835e-08
+    },
+    {
+      "parameter": "emissions.audio.2.weight",
+      "squared_displacement": 8.683554489517936e-05
+    },
+    {
+      "parameter": "emissions.audio.2.bias",
+      "squared_displacement": 1.4321265204850618e-06
+    },
+    {
+      "parameter": "emissions.video.0.weight",
+      "squared_displacement": 9.711386439999662e-06
+    },
+    {
+      "parameter": "emissions.video.0.bias",
+      "squared_displacement": 1.7080781787660594e-07
+    },
+    {
+      "parameter": "emissions.video.2.weight",
+      "squared_displacement": 0.000393193936085787
+    },
+    {
+      "parameter": "emissions.video.2.bias",
+      "squared_displacement": 4.237119423799743e-06
+    },
+    {
+      "parameter": "emissions.text.weight",
+      "squared_displacement": 1.1626749733472208e-05
+    },
+    {
+      "parameter": "emissions.text.bias",
+      "squared_displacement": 2.7946500187016237e-07
+    }
+  ],
+  "preclip_norm": 5170.928154842225,
+  "raw_gradient_receipt_sha256": "4f11bb2b17216bc6448c95ff927c10b65d9e045c27971c015eebbdef3cd56630",
+  "raw_gradient_tensor_tree_sha256": "dec2ca4b35d0cfd6709df39f20294ec9f5ca4873411b1a4934aebfd4f07c6f88",
+  "risk_loss_sha256": "74027dae18e70be802fc797be3d92210a6f3ac141525b285e6159dae50672a3f",
+  "role": "TRAIN",
+  "root_inverse_intervals": [
+    [
+      "203959238681840353/288230376151711744",
+      "13053391275637782595/18446744073709551616"
+    ],
+    [
+      "13051804571397059465/18446744073709551616",
+      "13051804571397059469/18446744073709551616"
+    ],
+    [
+      "6527129723107432521/9223372036854775808",
+      "6527129723107432523/9223372036854775808"
+    ],
+    [
+      "5271974521177486463/9223372036854775808",
+      "10543949042354972929/18446744073709551616"
+    ]
+  ],
+  "run": {
+    "arm": "raw_ndu",
+    "learning_rate": 0.0001,
+    "run_id": "raw_ndu-seed202612091801",
+    "training_replicate": 202612091801
+  },
+  "target_receipt_sha256": "cb8deb6a667c5c4729b28a5c7d25bce9ab19912f5268caa398815ebf50bc0830",
+  "whole_squared_displacement": 0.0007463209015120744
+}
