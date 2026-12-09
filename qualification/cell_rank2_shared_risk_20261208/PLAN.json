@@ -1,0 +1,36 @@
+{
+  "fixed_repo": "ba31fbf3e0e0f63bb123a686159cf2077d76e068",
+  "purpose": "Independent no-RNG numerical check of a fixed risk threshold after the scratch computation lost its result during transport; the unknown original is retained. No new historical or model evidence.",
+  "original_scratch_plan_sha256": "0fe7d5d2e87d72f9deabd5d0780311baa9fe65ae043ea529e8a81e5b02b54ff2",
+  "original_scratch_source_sha256": "9a0006406bfdab474be96d37f0a56d656851b4ba3b3e4e42940e68f01b27dcde",
+  "budgets": [
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "ratios": [
+    0.01,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    1,
+    1.1,
+    1.5,
+    2,
+    5,
+    10,
+    100
+  ],
+  "k": 2,
+  "n": 16,
+  "alpha": 0.05,
+  "observed_threshold": 0.2,
+  "quadrature": "Composite Simpson on chi-square density [0,x], 16,384 intervals, and beta-prime tail under u=1/(1+B), 4,096 intervals; seven ratios; tolerance 1e-10 fixed",
+  "scope": "One Gaussian fixed decision; not conditional quality/postselection/clinical/RSI/learned-parameter evidence."
+}
