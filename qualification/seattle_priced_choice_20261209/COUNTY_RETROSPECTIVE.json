@@ -1,0 +1,204 @@
+{
+  "cases": 143,
+  "design": "post-outcome analysis of retained county archive from #8272; no Seattle rows, new sampling, owner calls, or refitting",
+  "paired": {
+    "empirical_map_minus_empirical_midpoint": {
+      "state_cluster_ci95": [
+        0.0,
+        0.0069456585081584905
+      ],
+      "strata": {
+        "both_read": {
+          "correct_delta": 0,
+          "losses": 0,
+          "n": 47,
+          "read_delta": 0,
+          "stop_changes": 15,
+          "utility_fifth_units": 0,
+          "wins": 0
+        },
+        "both_stop": {
+          "correct_delta": 0,
+          "losses": 0,
+          "n": 94,
+          "read_delta": 0,
+          "stop_changes": 0,
+          "utility_fifth_units": 0,
+          "wins": 0
+        },
+        "right_only_read": {
+          "correct_delta": 0,
+          "losses": 0,
+          "n": 2,
+          "read_delta": -2,
+          "stop_changes": 2,
+          "utility_fifth_units": 2,
+          "wins": 2
+        }
+      },
+      "utility_delta": 0.002797202797202797
+    },
+    "empirical_map_minus_uniform_map": {
+      "state_cluster_ci95": [
+        -0.002797202797202797,
+        0.0445945945945946
+      ],
+      "strata": {
+        "both_read": {
+          "correct_delta": 0,
+          "losses": 0,
+          "n": 35,
+          "read_delta": 0,
+          "stop_changes": 12,
+          "utility_fifth_units": 0,
+          "wins": 0
+        },
+        "both_stop": {
+          "correct_delta": 0,
+          "losses": 0,
+          "n": 90,
+          "read_delta": 0,
+          "stop_changes": 0,
+          "utility_fifth_units": 0,
+          "wins": 0
+        },
+        "left_only_read": {
+          "correct_delta": 4,
+          "losses": 8,
+          "n": 12,
+          "read_delta": 12,
+          "stop_changes": 2,
+          "utility_fifth_units": 8,
+          "wins": 4
+        },
+        "right_only_read": {
+          "correct_delta": 0,
+          "losses": 0,
+          "n": 6,
+          "read_delta": -6,
+          "stop_changes": 2,
+          "utility_fifth_units": 6,
+          "wins": 6
+        }
+      },
+      "utility_delta": 0.019580419580419582
+    },
+    "empirical_midpoint_minus_uniform_midpoint": {
+      "state_cluster_ci95": [
+        -0.0028581780538302274,
+        0.03867122302158267
+      ],
+      "strata": {
+        "both_read": {
+          "correct_delta": 0,
+          "losses": 0,
+          "n": 37,
+          "read_delta": 0,
+          "stop_changes": 0,
+          "utility_fifth_units": 0,
+          "wins": 0
+        },
+        "both_stop": {
+          "correct_delta": 0,
+          "losses": 0,
+          "n": 90,
+          "read_delta": 0,
+          "stop_changes": 0,
+          "utility_fifth_units": 0,
+          "wins": 0
+        },
+        "left_only_read": {
+          "correct_delta": 4,
+          "losses": 8,
+          "n": 12,
+          "read_delta": 12,
+          "stop_changes": 0,
+          "utility_fifth_units": 8,
+          "wins": 4
+        },
+        "right_only_read": {
+          "correct_delta": 0,
+          "losses": 0,
+          "n": 4,
+          "read_delta": -4,
+          "stop_changes": 0,
+          "utility_fifth_units": 4,
+          "wins": 4
+        }
+      },
+      "utility_delta": 0.016783216783216783
+    },
+    "uniform_map_minus_uniform_midpoint": {
+      "state_cluster_ci95": [
+        0.0,
+        0.0
+      ],
+      "strata": {
+        "both_read": {
+          "correct_delta": 0,
+          "losses": 0,
+          "n": 41,
+          "read_delta": 0,
+          "stop_changes": 1,
+          "utility_fifth_units": 0,
+          "wins": 0
+        },
+        "both_stop": {
+          "correct_delta": 0,
+          "losses": 0,
+          "n": 102,
+          "read_delta": 0,
+          "stop_changes": 0,
+          "utility_fifth_units": 0,
+          "wins": 0
+        }
+      },
+      "utility_delta": 0.0
+    }
+  },
+  "panels": {
+    "empirical_map": {
+      "correct": 141,
+      "corrected_by_read": 18,
+      "read": 47,
+      "unnecessary_reads": 29,
+      "utility": 0.9202797202797203,
+      "would_stop_correct": 123
+    },
+    "empirical_midpoint": {
+      "correct": 141,
+      "corrected_by_read": 23,
+      "read": 49,
+      "unnecessary_reads": 26,
+      "utility": 0.9174825174825174,
+      "would_stop_correct": 118
+    },
+    "uniform_map": {
+      "correct": 137,
+      "corrected_by_read": 18,
+      "read": 41,
+      "unnecessary_reads": 23,
+      "utility": 0.9006993006993008,
+      "would_stop_correct": 119
+    },
+    "uniform_midpoint": {
+      "correct": 137,
+      "corrected_by_read": 19,
+      "read": 41,
+      "unnecessary_reads": 22,
+      "utility": 0.9006993006993008,
+      "would_stop_correct": 118
+    }
+  },
+  "prices": [
+    1,
+    5
+  ],
+  "reported_cases_not_independent": true,
+  "source_sha256": {
+    "cases.json": "98ad7ac1259597ccaa7b831e4161cc07589237ef3ecc6268c3986dfeef9ab3cb",
+    "county-source.tsv": "f82bff0a9745cc9e9997c0b83a02ecc77cea7b1d6acbbc4b404bff293e95bb6e",
+    "county.py": "d2e40d161e4e13dd63dbe10c95468a4595e8d8c6aba9f5b2f7251d28423d2112",
+    "observed-decisions.json": "d402bf7de9342b2c16d764875314898494eddd55fd513c7ec5e0e32b682a80b8"
+  }
+}

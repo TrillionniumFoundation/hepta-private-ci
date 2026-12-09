@@ -1,0 +1,106 @@
+{
+  "actual_frozen_coefficients": [
+    0.0987537738139583,
+    0.008886188129052303,
+    -0.08082943573017486,
+    0.022298692175245452,
+    0.029287563166148136,
+    0.13605442165722034
+  ],
+  "curvature": {
+    "lattice_spacing": 10,
+    "maximum_witness": {
+      "bin_sample_size": 37,
+      "d2": "-3/37",
+      "direction": "lower",
+      "known_object_first_on_tie": false,
+      "stopping_object": "first",
+      "sup_error_lower_bound": "3/148",
+      "sup_error_lower_bound_decimal": 0.02027027027027027,
+      "ticks": [
+        1210,
+        1220,
+        1230
+      ],
+      "training_bin": [
+        1200,
+        1599
+      ],
+      "wrong_mass_at_ticks": [
+        4,
+        8,
+        9
+      ]
+    },
+    "n_triple_direction_tie_tests": 304,
+    "nonzero_d2_count": 228
+  },
+  "design_rank": 6,
+  "design_singular_values": [
+    17.155702214156985,
+    14.31135002861991,
+    12.124355652982143,
+    12.07843956325698,
+    7.695186086295083,
+    5.54639979730359
+  ],
+  "differences": {
+    "test": {
+      "max_abs_score_difference": 0.00011111819704534565,
+      "read_decisions_changed": 0,
+      "score_rmse": 5.400411700107868e-05
+    },
+    "train": {
+      "max_abs_score_difference": 0.0001064228027081171,
+      "read_decisions_changed": 0,
+      "score_rmse": 5.5880112013280426e-05
+    }
+  },
+  "kind": "retrospective, county archive only, independent linear algebra diagnostic",
+  "numpy": "2.3.5",
+  "ols_coefficients_with_intercept_last": [
+    0.0988392752525027,
+    0.008897179137418165,
+    -0.08074448179885525,
+    0.022297319152787126,
+    0.029289431091163255,
+    0.13605442176870794
+  ],
+  "panels": {
+    "exact_training_ols": {
+      "test": {
+        "correct": 143,
+        "max_abs_mse_gradient": 0.22576549975461194,
+        "raw_mse": 0.11879506605352326,
+        "reads": 72,
+        "utility": 0.8993006993006991
+      },
+      "train": {
+        "correct": 147,
+        "max_abs_mse_gradient": 5.343184322808018e-16,
+        "raw_mse": 0.09059680548833364,
+        "reads": 63,
+        "utility": 0.9142857142857141
+      }
+    },
+    "frozen_120": {
+      "test": {
+        "correct": 143,
+        "max_abs_mse_gradient": 0.22575827480709468,
+        "raw_mse": 0.11879531220161305,
+        "reads": 72,
+        "utility": 0.8993006993006991
+      },
+      "train": {
+        "correct": 147,
+        "max_abs_mse_gradient": 3.687785614884305e-05,
+        "raw_mse": 0.09059680861092057,
+        "reads": 63,
+        "utility": 0.9142857142857141
+      }
+    }
+  },
+  "python": "3.12.16",
+  "same_features": true,
+  "same_objective": true
+}
