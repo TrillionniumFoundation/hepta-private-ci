@@ -110,35 +110,37 @@ fn enumerated() -> EnumeratedPromptCandidatesV1 {
 }
 
 fn priced() -> PricedPromptCandidatesV1 {
+    priced_for_test([FixedQ32::from_raw(100), FixedQ32::from_raw(99)])
+}
+
+pub(crate) fn priced_for_test(utilities: [FixedQ32; 2]) -> PricedPromptCandidatesV1 {
     let candidates = enumerated();
     let state_digest = candidates.receipt.state_digest;
     let rows = candidates
         .candidates
         .iter()
+        .zip(utilities)
         .enumerate()
-        .map(|(index, binding)| {
-            let utility = FixedQ32::from_raw(100 - i64::try_from(index).unwrap_or(i64::MAX));
-            PricedPromptCandidateV1 {
-                binding: binding.clone(),
-                pricing: PromptPricingReceiptV1 {
-                    factor_id: binding.factor_id.clone(),
-                    state_digest,
-                    expected_utility_q32: utility,
-                    downside_q32: FixedQ32::ZERO,
-                    token_cost: binding.realization.token_cost,
-                    latency_cost_micros: 1,
-                    interference_ppm: 0,
-                    confidence_interval: PromptConfidenceIntervalV1 {
-                        lower_q32: utility,
-                        upper_q32: utility,
-                        support_count: 10,
-                        support_audit_digest: digest(&format!("support:{index}")),
-                    },
-                    receipt_digest: Digest32::ZERO,
-                    authority: AuthorityPosture::DENY_ALL,
+        .map(|(index, (binding, utility))| PricedPromptCandidateV1 {
+            binding: binding.clone(),
+            pricing: PromptPricingReceiptV1 {
+                factor_id: binding.factor_id.clone(),
+                state_digest,
+                expected_utility_q32: utility,
+                downside_q32: FixedQ32::ZERO,
+                token_cost: binding.realization.token_cost,
+                latency_cost_micros: 1,
+                interference_ppm: 0,
+                confidence_interval: PromptConfidenceIntervalV1 {
+                    lower_q32: utility,
+                    upper_q32: utility,
+                    support_count: 10,
+                    support_audit_digest: digest(&format!("support:{index}")),
                 },
-                net_utility_q32: utility,
-            }
+                receipt_digest: Digest32::ZERO,
+                authority: AuthorityPosture::DENY_ALL,
+            },
+            net_utility_q32: utility,
         })
         .collect::<Vec<_>>();
     let mut value = PricedPromptCandidatesV1 {

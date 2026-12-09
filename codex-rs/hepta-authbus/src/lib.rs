@@ -35,6 +35,7 @@ pub use quota::QuotaSpec;
 pub use quota::ReservationRequest;
 pub use quota::ReservationState;
 pub use recovery::AuthorityCheckpoint;
+pub use recovery::AuthorityOperationalSnapshot;
 pub use settlement::Settlement;
 pub use settlement::SettlementEvidenceClaims;
 pub use settlement::SettlementIssuerRegistration;

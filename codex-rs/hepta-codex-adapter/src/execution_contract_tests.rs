@@ -1,3 +1,8 @@
+use codex_hepta_types::AuthorityPosture;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Generation;
+use codex_hepta_types::StableId;
+
 use super::*;
 use crate::AdapterStatus;
 use crate::adapt_codex_cell_intent;

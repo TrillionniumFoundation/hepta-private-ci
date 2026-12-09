@@ -189,6 +189,23 @@ async fn managed_residency_overrides_provider_headers(transport: ModelTransport)
                     Some("preserved")
                 );
             }
+            let connections = websocket_server.connections();
+            let [warmup, turn] = connections.as_slice() else {
+                anyhow::bail!("expected one startup connection and one turn connection");
+            };
+            let [warmup] = warmup.as_slice() else {
+                anyhow::bail!("expected exactly one startup request");
+            };
+            let [turn] = turn.as_slice() else {
+                anyhow::bail!("expected exactly one user turn request");
+            };
+            assert_eq!(warmup.body_json()["generate"].as_bool(), Some(false));
+            assert_ne!(turn.body_json()["generate"].as_bool(), Some(false));
+            assert!(
+                turn.body_json()["input"]
+                    .as_array()
+                    .is_some_and(|items| !items.is_empty())
+            );
         }
     }
 

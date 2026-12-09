@@ -1,0 +1,35 @@
+{
+  "source_head": "72e7ede2881d4e9f69e981bd0ee661915acd0d0b",
+  "root": "/home/qian-qi/objective-probe-harness-84ee",
+  "actual_rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+  "actual_cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+  "host": "qian-qi",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+  "cpu": "\u67b6\u6784\uff1a                                   x86_64\nCPU \u8fd0\u884c\u6a21\u5f0f\uff1a                           32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\n\u5b57\u8282\u5e8f\uff1a                                 Little Endian\nCPU:                                     48\n\u5728\u7ebf CPU \u5217\u8868\uff1a                          0-47\n\u5382\u5546 ID\uff1a                                GenuineIntel\n\u578b\u53f7\u540d\u79f0\uff1a                               Intel(R) Xeon(R) CPU E5-2673 v3 @ 2.40GHz\nCPU \u7cfb\u5217\uff1a                               6\n\u578b\u53f7\uff1a                                   63\n\u6bcf\u4e2a\u6838\u7684\u7ebf\u7a0b\u6570\uff1a                         2\n\u6bcf\u4e2a\u5ea7\u7684\u6838\u6570\uff1a                           12\n\u5ea7\uff1a                                     2\n\u6b65\u8fdb\uff1a                                   2\nCPU(s) scaling MHz:                      73%\nCPU \u6700\u5927 MHz\uff1a                           3100.0000\nCPU \u6700\u5c0f MHz\uff1a                           1200.0000\nBogoMIPS\uff1a                               4788.49\n\u6807\u8bb0\uff1a                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm cpuid_fault epb pti intel_ppin ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm xsaveopt cqm_llc cqm_occup_llc dtherm ida arat pln pts vnmi md_clear flush_l1d\n\u865a\u62df\u5316\uff1a                                 VT-x\nL1d \u7f13\u5b58\uff1a                               768 KiB (24 instances)\nL1i \u7f13\u5b58\uff1a                               768 KiB (24 instances)\nL2 \u7f13\u5b58\uff1a                                6 MiB (24 instances)\nL3 \u7f13\u5b58\uff1a                                60 MiB (2 instances)\nNUMA \u8282\u70b9\uff1a                              1\nNUMA \u8282\u70b90 CPU\uff1a                         0-47\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             KVM: Mitigation: Split huge pages\nVulnerability L1tf:                      Mitigation; PTE Inversion; VMX conditional cache flushes, SMT vulnerable\nVulnerability Mds:                       Mitigation; Clear CPU buffers; SMT vulnerable\nVulnerability Meltdown:                  Mitigation; PTI\nVulnerability Mmio stale data:           Mitigation; Clear CPU buffers; SMT vulnerable\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP conditional; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace\n",
+  "cpu_pressure": "some avg10=2.38 avg60=2.20 avg300=1.84 total=10982773804\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+  "io_pressure": "some avg10=14.75 avg60=13.37 avg300=10.18 total=31351131064\nfull avg10=13.62 avg60=12.15 avg300=9.34 total=29045421488\n",
+  "commands": [
+    [
+      "driver-self-test",
+      [
+        "python3",
+        "scripts/hepta-objective-target-measure.py",
+        "--self-test"
+      ]
+    ],
+    [
+      "target-measurement",
+      [
+        "python3",
+        "scripts/hepta-objective-target-measure.py",
+        "--expected-sha",
+        "72e7ede2881d4e9f69e981bd0ee661915acd0d0b",
+        "--host-profile-id",
+        "desktop-linux-x86_64-84ee-20261202",
+        "--output",
+        "/home/qian-qi/objective-probe-harness-84ee-evidence/objective-target-host.json"
+      ]
+    ]
+  ],
+  "started_unix": 1796199558.386664
+}

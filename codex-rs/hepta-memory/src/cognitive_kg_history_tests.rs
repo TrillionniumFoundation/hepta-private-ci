@@ -27,14 +27,25 @@ fn history_revision(content: String) -> MemoryRevisionDraft {
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 #[ignore = "qualification: bounded KG history/reopen/deletion probe"]
 async fn qualification_kg_history_reopen_no_resurrection() {
+    let probe_started = Instant::now();
     let corrections = configured_count("HEPTA_KG_HISTORY_CORRECTIONS", 128, 4096);
     let temp = TempDir::new().expect("history directory");
     let owner = agent_id(186);
     let owner_layout = layout(&temp, &owner);
     let access = CognitiveAccess::agent_private(owner);
+    let initial_open_started = Instant::now();
+    eprintln!(
+        "KG_HISTORY_PHASE phase=initial_open_begin elapsed_ns={}",
+        elapsed_ns(probe_started)
+    );
     let mut store = CognitiveStore::open(&owner_layout)
         .await
         .expect("history store");
+    eprintln!(
+        "KG_HISTORY_PHASE phase=initial_open_end elapsed_ns={} phase_ns={}",
+        elapsed_ns(probe_started),
+        elapsed_ns(initial_open_started)
+    );
     let initial = "Benchmark history initial";
     let mut receipt = store
         .remember_with_kg(
@@ -95,6 +106,15 @@ async fn qualification_kg_history_reopen_no_resurrection() {
                 i64::try_from(index + 1).expect("bounded history")
             );
             eprintln!("KG_HISTORY_CHECKPOINT corrections={index} generation={generation}");
+            // Preserve the original checkpoint and report timing immediately:
+            // a timeout must not erase all samples held for the final receipt.
+            eprintln!(
+                "KG_HISTORY_TIMING phase=checkpoint corrections={index} elapsed_ns={} last_correction_ns={} last_reopen_ns={} last_query_ns={}",
+                elapsed_ns(probe_started),
+                correction_ns.last().expect("completed correction"),
+                reopen_ns.last().expect("completed reopen"),
+                query_ns.last().expect("completed query"),
+            );
         }
     }
     let rows: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM kg_projection_generation_semantics")
@@ -106,6 +126,11 @@ async fn qualification_kg_history_reopen_no_resurrection() {
         i64::try_from(corrections + 1).expect("bounded history")
     );
     let reason = "withdraw bounded history fixture";
+    let forget_started = Instant::now();
+    eprintln!(
+        "KG_HISTORY_PHASE phase=forget_begin elapsed_ns={}",
+        elapsed_ns(probe_started)
+    );
     receipt = store
         .forget_with_kg(
             &access,
@@ -121,11 +146,41 @@ async fn qualification_kg_history_reopen_no_resurrection() {
         )
         .await
         .expect("history tombstone");
-    for _ in 0..3 {
+    eprintln!(
+        "KG_HISTORY_PHASE phase=forget_end elapsed_ns={} phase_ns={}",
+        elapsed_ns(probe_started),
+        elapsed_ns(forget_started)
+    );
+    for reopen_index in 0..3 {
+        let close_started = Instant::now();
+        eprintln!(
+            "KG_HISTORY_PHASE phase=post_deletion_close_begin iteration={reopen_index} elapsed_ns={}",
+            elapsed_ns(probe_started)
+        );
         store.pool.close().await;
+        eprintln!(
+            "KG_HISTORY_PHASE phase=post_deletion_close_end iteration={reopen_index} elapsed_ns={} phase_ns={}",
+            elapsed_ns(probe_started),
+            elapsed_ns(close_started)
+        );
+        let reopen_started = Instant::now();
+        eprintln!(
+            "KG_HISTORY_PHASE phase=post_deletion_reopen_begin iteration={reopen_index} elapsed_ns={}",
+            elapsed_ns(probe_started)
+        );
         store = CognitiveStore::open(&owner_layout)
             .await
             .expect("post-deletion reopen");
+        eprintln!(
+            "KG_HISTORY_PHASE phase=post_deletion_reopen_end iteration={reopen_index} elapsed_ns={} phase_ns={}",
+            elapsed_ns(probe_started),
+            elapsed_ns(reopen_started)
+        );
+        let query_started = Instant::now();
+        eprintln!(
+            "KG_HISTORY_PHASE phase=post_deletion_query_begin iteration={reopen_index} elapsed_ns={}",
+            elapsed_ns(probe_started)
+        );
         let batch = store
             .retrieve_memory_candidates(&access, &RetrievalRequest::new("Benchmark Graph", 10_000))
             .await
@@ -134,8 +189,18 @@ async fn qualification_kg_history_reopen_no_resurrection() {
             batch.candidates.is_empty(),
             "historical facts must not resurrect"
         );
+        eprintln!(
+            "KG_HISTORY_PHASE phase=post_deletion_query_end iteration={reopen_index} elapsed_ns={} phase_ns={}",
+            elapsed_ns(probe_started),
+            elapsed_ns(query_started)
+        );
     }
     let attempt = "must not resurrect";
+    let rejection_started = Instant::now();
+    eprintln!(
+        "KG_HISTORY_PHASE phase=resurrection_rejection_begin elapsed_ns={}",
+        elapsed_ns(probe_started)
+    );
     assert!(
         store
             .correct_with_kg(
@@ -148,6 +213,11 @@ async fn qualification_kg_history_reopen_no_resurrection() {
             )
             .await
             .is_err()
+    );
+    eprintln!(
+        "KG_HISTORY_PHASE phase=resurrection_rejection_end elapsed_ns={} phase_ns={}",
+        elapsed_ns(probe_started),
+        elapsed_ns(rejection_started)
     );
     let final_generation: i64 = sqlx::query_scalar(
         "SELECT generation FROM kg_projection WHERE projection_scope = 'agent_private'",

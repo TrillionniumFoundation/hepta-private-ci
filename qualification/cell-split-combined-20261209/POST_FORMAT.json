@@ -1,0 +1,114 @@
+{
+  "schema": "hepta.cell-split-post-format.v2",
+  "before_behavior_tests": {
+    "codex-rs/hepta-runtime/src/cell_split.rs": "fac424ab90e5747e95d01bc67630cfd2350fdb5c65308b2d4a214a99187b3cf6",
+    "codex-rs/hepta-runtime/src/cell_split_persistence.rs": "c639661c3eab9a4203f9f70d774a4207396d66df05a5f00d4f21c5ec3fb8ce39",
+    "codex-rs/hepta-runtime/src/cell_split_tests.rs": "7d0517903c5d5b97f4d292597d52f01f0b44e22e96328ff4cc5bcbac1562c561",
+    "codex-rs/hepta-runtime/CELL_SPLIT_MIGRATION.md": "4223d706ee7cef24243e0f0f2b2f48130acaa1d56392ed206b946e51df727fac"
+  },
+  "after": {
+    "codex-rs/hepta-runtime/src/cell_split.rs": "28f300b88fa61ee0bf24f459c91c5b9912e08e8455ae6f5e90760bed744614f5",
+    "codex-rs/hepta-runtime/src/cell_split_persistence.rs": "c639661c3eab9a4203f9f70d774a4207396d66df05a5f00d4f21c5ec3fb8ce39",
+    "codex-rs/hepta-runtime/src/cell_split_tests.rs": "d44da394e51a9681b85548159da7d9e4124582698ea177447b415799be4460f2",
+    "codex-rs/hepta-runtime/CELL_SPLIT_MIGRATION.md": "4223d706ee7cef24243e0f0f2b2f48130acaa1d56392ed206b946e51df727fac"
+  },
+  "prior_steps": [
+    {
+      "label": "fix",
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-runtime"
+      ],
+      "started_utc": "2026-12-09T11:30:17.472421+00:00",
+      "exit_code": 0,
+      "wall_seconds": 32.02284968999447,
+      "reaped_children_cpu_seconds": 60.686915,
+      "ended_utc": "2026-12-09T11:30:49.495296+00:00",
+      "logs": {
+        "native-fix.stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "native-fix.stderr": {
+          "bytes": 32098,
+          "sha256": "09dde020e02d1e615c72e39eb6527932187b57906b12d5b95fe9ed7f565fc2c6"
+        }
+      }
+    },
+    {
+      "label": "fmt",
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "started_utc": "2026-12-09T11:30:49.496319+00:00",
+      "exit_code": 0,
+      "wall_seconds": 0.4144517210079357,
+      "reaped_children_cpu_seconds": 0.39557200000000137,
+      "ended_utc": "2026-12-09T11:30:49.910784+00:00",
+      "logs": {
+        "native-fmt.stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "native-fmt.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "label": "fix-v2",
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-runtime"
+      ],
+      "started_utc": "2026-12-09T11:39:42.019243+00:00",
+      "exit_code": 0,
+      "wall_seconds": 40.0952261419734,
+      "ended_utc": "2026-12-09T11:40:22.114499+00:00",
+      "logs": {
+        "native-fix-v2.stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "native-fix-v2.stderr": {
+          "bytes": 32431,
+          "sha256": "40e0d17ab8fdcba716a5b467314c3f8f11d7787f8f71054735e6a4c2ae12d27c"
+        }
+      }
+    },
+    {
+      "label": "fmt-v2",
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "started_utc": "2026-12-09T11:40:22.114946+00:00",
+      "exit_code": 0,
+      "wall_seconds": 1.316406191966962,
+      "ended_utc": "2026-12-09T11:40:23.431364+00:00",
+      "logs": {
+        "native-fmt-v2.stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "native-fmt-v2.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  ],
+  "patch_sha256": "99ec7bbee77ad40c043ce71bbc634ff4cd441aea696c4d986b9a59328591da1d",
+  "patch_bytes": 33655,
+  "tests_after_fix_fmt": 0,
+  "type_alias_change": "Test-local spelling only; exact fn type unchanged. Removed new Clippy type_complexity warning without any behavior/threshold change.",
+  "diff_check_exit": 0
+}
