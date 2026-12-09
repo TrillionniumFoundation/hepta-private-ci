@@ -133,6 +133,7 @@ impl CanonicalFreshnessOracleV1 for Oracle {
 struct Ports {
     calls: Vec<CanonicalStageV1>,
     decision: CanonicalPortDecisionV1,
+    neural_abstain: bool,
     wrong_owner: Option<CanonicalStageV1>,
 }
 
@@ -144,6 +145,7 @@ impl Ports {
                 candidate_id: id("action:one"),
                 propensity: ProbabilityQ32::ONE,
             },
+            neural_abstain: false,
             wrong_owner: None,
         }
     }
@@ -195,7 +197,12 @@ impl CanonicalOwnerPortsV1 for Ports {
         &mut self,
         input: &CanonicalPortInputV1,
     ) -> Result<CanonicalPortReceiptV1, CanonicalPortFailureV1> {
-        self.receipt(input, "neuron.runtime", CanonicalPortDecisionV1::Continue)
+        let decision = if self.neural_abstain {
+            CanonicalPortDecisionV1::Abstained
+        } else {
+            CanonicalPortDecisionV1::Continue
+        };
+        self.receipt(input, "neuron.runtime", decision)
     }
 
     fn build_prompt_portfolio(
@@ -360,3 +367,6 @@ fn legal_candidate_set_rejects_replay_identity_with_duplicate_semantics() {
         CanonicalIntelligenceError::DuplicateCandidate(id("action:one"))
     );
 }
+
+#[path = "canonical_continuation_tests.rs"]
+mod continuation_tests;

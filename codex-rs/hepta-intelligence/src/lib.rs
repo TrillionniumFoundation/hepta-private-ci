@@ -20,6 +20,7 @@ pub use canonical::CanonicalFreshnessOracleV1;
 pub use canonical::CanonicalIntelligenceError;
 pub use canonical::CanonicalIntelligenceRunRequestV1;
 pub use canonical::CanonicalIntelligenceSnapshotV1;
+pub use canonical::CanonicalNduPrefixV1;
 pub use canonical::CanonicalOwnerPortsV1;
 pub use canonical::CanonicalPortDecisionV1;
 pub use canonical::CanonicalPortFailureClassV1;
@@ -42,6 +43,7 @@ pub use canonical::assemble_context;
 pub use canonical::build_legal_candidates;
 pub use canonical::decide_boundary;
 pub use canonical::prepare_intelligence_run;
+pub use canonical::suspend_after_ndu;
 pub use canonical::validate_current_snapshot;
 
 mod evaluated_shadow;
