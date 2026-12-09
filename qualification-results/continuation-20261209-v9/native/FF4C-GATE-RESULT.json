@@ -1,0 +1,382 @@
+{
+  "actual_catalogs_sha256": "e6893febd221754cabdacc303a46d4bf71058d5e5896c5999e656e621f924b01",
+  "adoption": "NO_ADOPTION",
+  "automatic_retry": false,
+  "binding_originals": {
+    "adoption": "NO_ADOPTION",
+    "compressed_bytes": 110113,
+    "compressed_sha256": "f867604391b7df7e1b9af884d4a236503befa4491854321176e3a90543bc0063",
+    "directory": "/home/qian-qi/hepta-native-model-binding-result-5acb-20261208-v1",
+    "file_bytes": 275264,
+    "files": 73,
+    "raw_bytes": 383692,
+    "raw_sha256": "4fa0ebd208d84d0af201a17788bc4b5782c4022125a0734316e1fe3c71a0c0db",
+    "scientific_n": 0,
+    "started_original_files": [
+      "first/STARTED.json",
+      "rebound/STARTED.json",
+      "replacement/STARTED.json"
+    ],
+    "status": "COMPLETE_ORIGINAL_FILES"
+  },
+  "cli": {
+    "archive_errors": [],
+    "argv": [
+      "/home/qian-qi/.cargo/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--bin",
+      "hepta-learning-research",
+      "--test-threads",
+      "1",
+      "--retries",
+      "0",
+      "--success-output",
+      "immediate"
+    ],
+    "catalog_sha256": "2492f1d181bf16b3bc61307e0674e4346e9440a066dffdce95444d7850eb24b8",
+    "cwd": "/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261208-isolated-rust-v3/codex-rs",
+    "every_catalog_case_passed": true,
+    "executed_tests": 9,
+    "expected_tests": 9,
+    "logs": {
+      "CLI.stderr": {
+        "bytes": 108840,
+        "sha256": "62836f85c71079c50b1ac25e2ed23d027459e3a66fc18dc69c2d0c4ce33e7efa"
+      },
+      "CLI.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "missing_passes": [],
+    "pid": 595326,
+    "required_tests": {
+      "actual_continuation_command_decodes_nested_raw_decimals_and_exponents": true,
+      "continued_decoder_preserves_original_duplicate_type_and_unknown_field_rejection": true,
+      "learned_command_keeps_explicit_original_or_successor_source_and_no_rule_override": true,
+      "numeric_command_decoder_retains_duplicate_unknown_and_type_refusals": true,
+      "original_training_decimal_commands_decode_without_tagged_float_buffering": true,
+      "retained_model_commands_reject_legacy_actions_duplicate_pins_and_caller_authority": true,
+      "retained_tool_commands_keep_distinct_actions_and_refuse_caller_authority_fields": true,
+      "selected_continuation_has_a_distinct_wire_and_direct_decimal_decoding": true,
+      "selected_gen3_command_is_distinct_and_cannot_supply_gen2_predecessor_authority": true
+    },
+    "result": "PASS",
+    "returncode": 0,
+    "summaries": [
+      "Summary [   0.101s] 9 tests run: 9 passed, 0 skipped"
+    ],
+    "unexpected_passes": [],
+    "wall_ns": 2193374547
+  },
+  "core": {
+    "archive_errors": [],
+    "argv": [
+      "/home/qian-qi/.cargo/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "-p",
+      "codex-hepta-contracts",
+      "-p",
+      "codex-hepta-memory",
+      "-p",
+      "codex-hepta-learning-ledger",
+      "--test-threads",
+      "2",
+      "--retries",
+      "0",
+      "--success-output",
+      "immediate"
+    ],
+    "catalog_sha256": "47c3c8b0ff6179c272767e1efd5a6a6d3b8411f9bd10db5a51b5b54aa71bd2e1",
+    "cwd": "/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261208-isolated-rust-v3/codex-rs",
+    "every_catalog_case_passed": true,
+    "executed_tests": 1237,
+    "expected_tests": 1237,
+    "logs": {
+      "TEST.stderr": {
+        "bytes": 657720,
+        "sha256": "3832e3e67536099ad84f10643e4f58cdabd6f9da6ca0927e5a458d24b2088ff8"
+      },
+      "TEST.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "missing_passes": [],
+    "pid": 553615,
+    "required_tests": {
+      "actual_dispatch_witness_survives_a_failed_create_only_admission_write": true,
+      "actual_generator_preserves_one_original_plan_and_verifies_before_feature_entry": true,
+      "actual_learned_decision_ack_survives_archive_failure_without_second_append": true,
+      "actual_old_body_use_cannot_supply_model_a_and_original_memory_revocation_blocks_entry": true,
+      "actual_prepared_and_pending_model_floors_cannot_cold_open_as_available": true,
+      "actual_research_generator_keeps_original_signature_after_archive_failure_and_rejects_rebinding": true,
+      "actual_retention_admission_survives_short_replay_expiry_as_history_and_keeps_withdrawal": true,
+      "actual_retention_refuses_old_seven_operations_and_revoked_new_permission_before_pending": true,
+      "actual_sealed_descriptor_handoff_is_readonly_and_never_retried_after_backpressure_or_peer_loss": true,
+      "changed_frozen_protocol_prevents_feature_entry_and_keeps_original_signature": true,
+      "changed_scores_only_change_behavior_when_rank_changes_and_reuse_the_same_word": true,
+      "complete_supplied_word_retains_all_bytes_and_never_consumes_a_second_word": true,
+      "continued_model_dispatch_keeps_actual_witness_after_archive_create_failure": true,
+      "cumulative_gen3_descriptions_keep_both_original_revision_families": true,
+      "cumulative_gen3_rehashed_omission_duplicate_or_changed_first_grant_is_refused": true,
+      "cumulative_small_design_reports_actual_dimension_and_never_multiplies_events": true,
+      "decision_model_revoke_refuses_future_entry_without_losing_returned_scalar": true,
+      "decision_model_window_is_rechecked_after_actual_source_refresh_wait": true,
+      "descriptive_memory_wire_matches_native_serialization_without_constructing_authority": true,
+      "exact_q32_intervals_change_behavior_without_claiming_a_real_draw": true,
+      "explicit_retained_model_purpose_rejects_old_history_lease_changed_model_and_revocation": true,
+      "gen3_reception_keeps_three_full_manifests_and_refuses_relabelled_gen2_model_use": true,
+      "gen3_reception_rejects_changed_inherited_union_and_wrong_parameter_producer": true,
+      "historical_behavior_refuses_missing_or_failed_original_source_returns": true,
+      "historical_behavior_requires_full_scores_word_and_original_selected_mu": true,
+      "learned_actual_failure_and_success_have_a_distinct_program_origin": true,
+      "learned_reception_requires_original_full_support_mu_word_and_semantic_bytes": true,
+      "model_completion_cold_refuses_joint_data_report_and_ack_replacement": true,
+      "model_completion_requires_original_independent_ack_and_full_postchecks": true,
+      "model_use_original_completion_preserves_outer_refusal_despite_inner_checked_return": true,
+      "ordinary_retained_short_use_crosses_old_replay_expiry_and_keeps_actual_withdrawal": true,
+      "ordinary_retention_available_floor_reopens_exact_ack_and_rejects_data_or_missing_custody": true,
+      "ordinary_retention_revoked_explicit_permission_never_advances_prepared_floor": true,
+      "original_effect_signature_survives_create_only_archive_failure": true,
+      "original_generator_decode_keeps_old_bytes_and_never_accepts_another_role": true,
+      "original_generator_plan_is_history_without_renewing_its_signing_window": true,
+      "original_model_source_keeps_full_ordered_files_and_exact_lease_bytes": true,
+      "original_root_enrollment_signature_survives_archive_failure_without_resigning": true,
+      "pair_rechecks_each_original_lease_and_refuses_foreign_or_duplicate_tokens": true,
+      "pair_samples_time_after_the_actual_owner_lock_wait": true,
+      "pair_uses_one_actual_fence_and_retains_original_return_with_both_witnesses": true,
+      "partial_original_entropy_is_retained_without_completing_a_second_operation": true,
+      "private_task_fields_never_enter_the_public_feature_request": true,
+      "public_tie_complete_support_and_no_qualified_risk_are_enforced": true,
+      "recorded_evaluator_attestation_does_not_renew_an_operation_or_erase_current_owner_revocation": true,
+      "research_decision_does_not_accept_a_ranking_only_operation_or_destination": true,
+      "research_payload_binds_complete_abstain_support_exact_mu_and_native_canonical_order": true,
+      "retained_actual_sql_writer_is_excluded_until_original_callback_returns": true,
+      "retained_content_budget_and_wrong_pin_never_enter_callback": true,
+      "retained_model_preparation_keeps_actual_ack_bytes_and_refuses_an_authored_root": true,
+      "retention_availability_tombstone_is_terminal_and_cannot_be_used_as_replay_history": true,
+      "retention_cold_history_keeps_expired_original_bytes_without_reanimating_replay": true,
+      "retention_uses_actual_registry_clock_when_wall_still_accepts_original_replay": true,
+      "selected_gen3_observation_cannot_enter_either_older_dataset_program_decoder": true,
+      "selected_program_origin_does_not_invent_unsupported_or_unknown_targets": true,
+      "triple_actual_lock_wait_consumes_the_short_third_window": true,
+      "triple_foreign_or_duplicate_third_token_cannot_complete_an_existing_pair": true,
+      "triple_keeps_all_original_witnesses_and_refuses_only_the_third_revocation": true
+    },
+    "result": "PASS",
+    "returncode": 0,
+    "summaries": [
+      "Summary [ 759.801s] 1237 tests run: 1237 passed (5 slow), 39 skipped"
+    ],
+    "unexpected_passes": [],
+    "wall_ns": 764464867477
+  },
+  "held": {
+    "archive_errors": [],
+    "argv": [
+      "/home/qian-qi/.cargo/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "-E",
+      "test(=registered_software_process::held::tests::fixed_bootstrap_blocks_task_import_until_complete_header_and_eof)",
+      "--run-ignored",
+      "only",
+      "--test-threads",
+      "1",
+      "--retries",
+      "0",
+      "--success-output",
+      "immediate"
+    ],
+    "catalog_sha256": "a3d35213d3393d2f55deb8f5df7e9967831a2c8a02ff110c5219d1cde3eebf50",
+    "cwd": "/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261208-isolated-rust-v3/codex-rs",
+    "every_catalog_case_passed": true,
+    "executed_tests": 1,
+    "expected_tests": 1,
+    "logs": {
+      "HELD.stderr": {
+        "bytes": 116582,
+        "sha256": "dca11208c7072e87fb6a3c1e854c1b26c5e77a4d20c9605eda3b2a945dfa4146"
+      },
+      "HELD.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "missing_passes": [],
+    "pid": 595492,
+    "required_tests": {
+      "fixed_bootstrap_blocks_task_import_until_complete_header_and_eof": true
+    },
+    "result": "PASS",
+    "returncode": 0,
+    "summaries": [
+      "Summary [   0.478s] 1 test run: 1 passed, 585 skipped"
+    ],
+    "unexpected_passes": [],
+    "wall_ns": 3418944655
+  },
+  "independent_science_n": 0,
+  "intent": {
+    "actual_v8_binary_preserved": {
+      "bytes": 927627120,
+      "compiled_source_commit": "a09193cec963ba20e6f81b8f755102d8e1cd82af",
+      "complete_copy_and_readback_ns": 9617441314,
+      "copy_and_hash_ns": 6255579765,
+      "original_retained_fd_identity": [
+        2050,
+        51728519,
+        33216,
+        927627120,
+        1796771378126442169,
+        1796771378923420616
+      ],
+      "path": "/home/qian-qi/hepta-cell-closure-ca1a-native-combined-source-5acb-20261208-v1/V8-hepta-learning-research.bin",
+      "saved_fd_identity": [
+        2050,
+        51549359,
+        33024,
+        927627120,
+        1796774937236987838,
+        1796774937236987838
+      ],
+      "saved_full_readback_ns": 3357144825,
+      "scientific_n": 0,
+      "sha256": "7da75c51ebbd501fdf6d3f2bf5a9a4e538a064593958c6869c939783b7e36c93",
+      "source": "/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261207-rust/codex-rs/target/debug/hepta-learning-research",
+      "source_and_target_mutations_before_verified_copy": 0
+    },
+    "actual_v8_original_pins": {
+      "freeze_sha256": "201f6d245df2855394f8416cbad7cdcc8a79285179b837730b9036dfe3dd5ec9",
+      "gate_result_sha256": "e3edd5f4971d0b2c77eabbbf58f1c04304f26f8164cfb883cb9a7bd96236ac1f",
+      "post_format_archive_sha256": "c376a17b216b6fffec8e3e6d3695ddc7e09a06e4de98aefcd101c88d70527f40",
+      "post_format_source_sha256": "5cfd94bf9b644bf4a5930d0da9728a839b5d4451e1db511958ca2e4a5288605e",
+      "postfix_result_sha256": "1cd13aab12e91b38b19ab9d50dfdc8ebbbfb3e4dfc26b4c1700fc30e5240d1e5",
+      "tested_source_sha256": "98945e5a1a67e950a4b1e21d0710ed6b53ed95ef81950397f28e3d6d6cf25cce"
+    },
+    "adoption": "NO_ADOPTION",
+    "automatic_retries": 0,
+    "binding_fixture": {
+      "directory": "/home/qian-qi/hepta-native-model-binding-fixture-5acb-20261208-v1",
+      "manifest_bytes": 7471,
+      "manifest_sha256": "e3cdf15a5bd62e0c35ddb1817783700074006ba74bc39debaeadc78496bac4da"
+    },
+    "binding_fixture_limits": {
+      "actual_workers_at_test": 3,
+      "input_bytes": 0,
+      "input_descriptors": 0,
+      "model_availability_grants": 0,
+      "model_use_grants": 0,
+      "numerical_calls": 0,
+      "per_worker_seconds": 25,
+      "scientific_n": 0
+    },
+    "binding_placement": {
+      "directory": "/home/qian-qi/hepta-native-model-binding-placement-5acb-20261208-v1",
+      "result_sha256": "4fcd6839f45fb2946ff44dce2c239e41fe66c57690b82ccf8ae75edf51a64714"
+    },
+    "candidate_source_commit": "e23901fc2a4d3eae5fed74a04c385c04ff37938e",
+    "external_full_repository_commit": "5acb743b9f613821b29f93d435ce77e1347f03f7",
+    "format_baseline": {
+      "commit": "36ad34f5c5c934363b9978929d2c6e5b86a48163",
+      "original_local_head_unchanged": "85aaf9e1be2c8eba4849f070720c1a3a67cc8fee",
+      "scope": "10865 verified V7 post-format files; formatter base, not original Git source history",
+      "tree": "70cbefda1c6c0ed86bc70f14662168d3e6fb5780"
+    },
+    "freeze_sha256": "d689c5ade50d7935c01df564b1d34bac543d23048bc7704b7904a54fe4135682",
+    "held_fixture_python": "/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261207-py313/bin/python",
+    "independent_science_n": 0,
+    "native_build_profile": "original-default-dev",
+    "no_science_tasks": true,
+    "old_v7_binary_preserved": {
+      "bytes": 909178824,
+      "complete_copy_and_readback_ns": 21593074034,
+      "original_retained_fd_identity": [
+        2050,
+        51716743,
+        33216,
+        909178824,
+        1796755865473707069,
+        1796755866036689279
+      ],
+      "path": "/home/qian-qi/hepta-cell-closure-ca1a-native-v8-source-bazel-20261208-v1/V7-hepta-learning-research.bin",
+      "scientific_n": 0,
+      "sha256": "4509a6c17e9fe6b9a28aa14af38854fffaf2738bc46f83bd8ee3691776beeb88",
+      "source": "/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261207-rust/codex-rs/target/debug/hepta-learning-research",
+      "source_and_target_mutations_before_verified_copy": 0
+    },
+    "production_ttl_or_budget_changed": false,
+    "required_passes": [
+      "core",
+      "cli",
+      "held",
+      "model_binding"
+    ],
+    "schema": "hepta.combined-reception-fixture-repaired-native-preflight-gate.v1",
+    "source_commit": "ff4c97204c76e87974c913ef6dcc5b47cd1bef53",
+    "source_files": 11024,
+    "source_identity_scope": "complete native compile-source projection; external workload/driver/Python origins stay separately bound",
+    "source_preparation_result_sha256": "665fac9470bdf2e3da1071dc6dce259b742a73f381eb2d3bca60f1d8456223b6",
+    "source_tree": "f39fc3c69648ebe8ff5eaed4f4ca3b3de229c03a",
+    "tests_before_fix_fmt": true
+  },
+  "model_binding": {
+    "archive_errors": [],
+    "argv": [
+      "/home/qian-qi/.cargo/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "-E",
+      "test(=retained_tool_model_process::tests::actual_prestarted_tool_model_instance_and_request_rebinding_are_refused)",
+      "--run-ignored",
+      "only",
+      "--test-threads",
+      "1",
+      "--retries",
+      "0",
+      "--success-output",
+      "immediate"
+    ],
+    "catalog_sha256": "9e842107cb9d7e3b8087a4e7bed2a12b02d449d147e5217b6ee3974c5cfaa522",
+    "cwd": "/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261208-isolated-rust-v3/codex-rs",
+    "every_catalog_case_passed": true,
+    "executed_tests": 1,
+    "expected_tests": 1,
+    "logs": {
+      "MODEL-BINDING.stderr": {
+        "bytes": 116584,
+        "sha256": "ffcf540a3d1218533f0207c904662a263beee77b366ca5ce029adea40880f5e0"
+      },
+      "MODEL-BINDING.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "missing_passes": [],
+    "pid": 595708,
+    "required_tests": {
+      "actual_prestarted_tool_model_instance_and_request_rebinding_are_refused": true
+    },
+    "result": "PASS",
+    "returncode": 0,
+    "summaries": [
+      "Summary [   8.300s] 1 test run: 1 passed, 585 skipped"
+    ],
+    "unexpected_passes": [],
+    "wall_ns": 11346147707
+  },
+  "old_source_unchanged": true,
+  "postfix_complete": false,
+  "result": "TEST_PASS_POSTFIX_PENDING",
+  "schema": "hepta.combined-reception-fixture-repaired-native-preflight-gate.v1",
+  "source_unchanged": true,
+  "tests_after_fix_or_fmt": 0,
+  "whole_wall_ns": 2618199296759
+}
