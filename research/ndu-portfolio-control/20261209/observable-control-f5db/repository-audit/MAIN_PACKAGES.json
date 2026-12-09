@@ -1,0 +1,3960 @@
+[
+  {
+    "path": "apps/hepta-browser/servo-worker/Cargo.toml",
+    "name": "hepta-servo-worker",
+    "dependencies": [
+      "dpi",
+      "rustls",
+      "serde",
+      "serde_json",
+      "servo",
+      "sha2",
+      "url"
+    ]
+  },
+  {
+    "path": "apps/hepta-control-ui/rust/core/Cargo.toml",
+    "name": "hepta-control-core",
+    "dependencies": [
+      "serde",
+      "serde_json",
+      "sha2",
+      "unicode-normalization"
+    ]
+  },
+  {
+    "path": "apps/hepta-control-ui/rust/web/Cargo.toml",
+    "name": "hepta-control-web",
+    "dependencies": [
+      "hepta-control-core",
+      "serde",
+      "serde_json"
+    ]
+  },
+  {
+    "path": "codex-rs/agent-graph-store/Cargo.toml",
+    "name": "codex-agent-graph-store",
+    "dependencies": [
+      "codex-protocol",
+      "codex-state",
+      "codex-utils-absolute-path",
+      "serde",
+      "thiserror"
+    ]
+  },
+  {
+    "path": "codex-rs/agent-identity/Cargo.toml",
+    "name": "codex-agent-identity",
+    "dependencies": [
+      "anyhow",
+      "base64",
+      "codex-http-client",
+      "codex-protocol",
+      "crypto_box",
+      "ed25519-dalek",
+      "http",
+      "jiff",
+      "jsonwebtoken",
+      "rand",
+      "serde",
+      "serde_json",
+      "sha2"
+    ]
+  },
+  {
+    "path": "codex-rs/analytics/Cargo.toml",
+    "name": "codex-analytics",
+    "dependencies": [
+      "codex-app-server-protocol",
+      "codex-git-utils",
+      "codex-login",
+      "codex-model-provider",
+      "codex-plugin",
+      "codex-protocol",
+      "codex-state",
+      "os_info",
+      "serde",
+      "serde_json",
+      "sha1",
+      "tokio",
+      "tracing"
+    ]
+  },
+  {
+    "path": "codex-rs/ansi-escape/Cargo.toml",
+    "name": "codex-ansi-escape",
+    "dependencies": [
+      "ansi-to-tui",
+      "ratatui",
+      "tracing"
+    ]
+  },
+  {
+    "path": "codex-rs/app-server-client/Cargo.toml",
+    "name": "codex-app-server-client",
+    "dependencies": [
+      "codex-app-server",
+      "codex-app-server-protocol",
+      "codex-arg0",
+      "codex-config",
+      "codex-core",
+      "codex-exec-server",
+      "codex-feedback",
+      "codex-protocol",
+      "codex-uds",
+      "codex-utils-absolute-path",
+      "codex-utils-rustls-provider",
+      "futures",
+      "serde",
+      "serde_json",
+      "tokio",
+      "tokio-tungstenite",
+      "toml",
+      "tracing",
+      "url"
+    ]
+  },
+  {
+    "path": "codex-rs/app-server-daemon/Cargo.toml",
+    "name": "codex-app-server-daemon",
+    "dependencies": [
+      "anyhow",
+      "codex-app-server-protocol",
+      "codex-app-server-transport",
+      "codex-http-client",
+      "codex-uds",
+      "codex-utils-home-dir",
+      "futures",
+      "libc",
+      "serde",
+      "serde_json",
+      "sha2",
+      "tokio",
+      "tokio-tungstenite"
+    ]
+  },
+  {
+    "path": "codex-rs/app-server-protocol-noop-macros/Cargo.toml",
+    "name": "codex-app-server-protocol-noop-macros",
+    "dependencies": []
+  },
+  {
+    "path": "codex-rs/app-server-protocol/Cargo.toml",
+    "name": "codex-app-server-protocol",
+    "dependencies": [
+      "anyhow",
+      "codex-app-server-protocol-noop-macros",
+      "codex-experimental-api-macros",
+      "codex-extension-items",
+      "codex-history",
+      "codex-protocol",
+      "codex-rollout",
+      "codex-secrets",
+      "codex-shell-command",
+      "codex-utils-absolute-path",
+      "codex-utils-cargo-bin",
+      "codex-utils-path-uri",
+      "codex-utils-redacted-string",
+      "inventory",
+      "rmcp",
+      "serde",
+      "serde_json",
+      "serde_with",
+      "strum_macros",
+      "thiserror",
+      "tracing",
+      "uuid",
+      "zstd"
+    ]
+  },
+  {
+    "path": "codex-rs/app-server-test-client/Cargo.toml",
+    "name": "codex-app-server-test-client",
+    "dependencies": [
+      "anyhow",
+      "clap",
+      "codex-app-server-protocol",
+      "codex-core",
+      "codex-otel",
+      "codex-protocol",
+      "codex-utils-cli",
+      "serde",
+      "serde_json",
+      "tokio",
+      "tracing",
+      "tracing-subscriber",
+      "tungstenite",
+      "url",
+      "uuid"
+    ]
+  },
+  {
+    "path": "codex-rs/app-server-transport/Cargo.toml",
+    "name": "codex-app-server-transport",
+    "dependencies": [
+      "anyhow",
+      "axum",
+      "base64",
+      "clap",
+      "codex-api",
+      "codex-app-server-protocol",
+      "codex-config",
+      "codex-core",
+      "codex-login",
+      "codex-model-provider",
+      "codex-protocol",
+      "codex-state",
+      "codex-uds",
+      "codex-utils-absolute-path",
+      "codex-utils-rustls-provider",
+      "constant_time_eq",
+      "futures",
+      "gethostname",
+      "hmac",
+      "httpdate",
+      "jsonwebtoken",
+      "owo-colors",
+      "rand",
+      "serde",
+      "serde_json",
+      "sha2",
+      "time",
+      "tokio",
+      "tokio-tungstenite",
+      "tokio-util",
+      "tracing",
+      "url",
+      "uuid"
+    ]
+  },
+  {
+    "path": "codex-rs/app-server/Cargo.toml",
+    "name": "codex-app-server",
+    "dependencies": [
+      "anyhow",
+      "axum",
+      "base64",
+      "clap",
+      "codex-agent-extension",
+      "codex-analytics",
+      "codex-app-server-protocol",
+      "codex-app-server-transport",
+      "codex-arg0",
+      "codex-aws-auth",
+      "codex-backend-client",
+      "codex-chatgpt",
+      "codex-cloud-config",
+      "codex-code-mode",
+      "codex-config",
+      "codex-connectors",
+      "codex-core",
+      "codex-core-plugins",
+      "codex-diagnostics",
+      "codex-exec-server",
+      "codex-extension-api",
+      "codex-external-agent-migration",
+      "codex-features",
+      "codex-feedback",
+      "codex-file-search",
+      "codex-file-watcher",
+      "codex-git-attribution",
+      "codex-git-utils",
+      "codex-goal-extension",
+      "codex-guardian-v2",
+      "codex-hepta-evidence",
+      "codex-hepta-governance",
+      "codex-hepta-memory",
+      "codex-hepta-memory-extension",
+      "codex-hepta-prompt-extension",
+      "codex-history-notes-extension",
+      "codex-home",
+      "codex-hooks",
+      "codex-http-client",
+      "codex-image-generation-extension",
+      "codex-login",
+      "codex-mcp",
+      "codex-mcp-extension",
+      "codex-memories-extension",
+      "codex-memories-write",
+      "codex-model-provider",
+      "codex-models-manager",
+      "codex-otel",
+      "codex-plugin",
+      "codex-protocol",
+      "codex-queue-extension",
+      "codex-rmcp-client",
+      "codex-rollout",
+      "codex-sandboxing",
+      "codex-shell-command",
+      "codex-skills",
+      "codex-skills-extension",
+      "codex-state",
+      "codex-thread-store",
+      "codex-tools",
+      "codex-utils-absolute-path",
+      "codex-utils-cli",
+      "codex-utils-json-to-toml",
+      "codex-utils-path-uri",
+      "codex-utils-pty",
+      "codex-utils-time",
+      "codex-web-search-extension",
+      "futures",
+      "serde",
+      "serde_json",
+      "sha2",
+      "tempfile",
+      "thiserror",
+      "time",
+      "tokio",
+      "tokio-util",
+      "toml",
+      "toml_edit",
+      "tracing",
+      "tracing-subscriber",
+      "url",
+      "uuid"
+    ]
+  },
+  {
+    "path": "codex-rs/app-server/tests/common/Cargo.toml",
+    "name": "app_test_support",
+    "dependencies": [
+      "anyhow",
+      "base64",
+      "codex-app-server-protocol",
+      "codex-config",
+      "codex-core",
+      "codex-exec-server",
+      "codex-features",
+      "codex-login",
+      "codex-models-manager",
+      "codex-protocol",
+      "codex-utils-cargo-bin",
+      "codex-utils-time",
+      "core_test_support",
+      "serde",
+      "serde_json",
+      "shlex",
+      "tempfile",
+      "tokio",
+      "tokio-util",
+      "url",
+      "uuid",
+      "wiremock"
+    ]
+  },
+  {
+    "path": "codex-rs/apply-patch/Cargo.toml",
+    "name": "codex-apply-patch",
+    "dependencies": [
+      "anyhow",
+      "codex-exec-server",
+      "codex-utils-absolute-path",
+      "codex-utils-path-uri",
+      "similar",
+      "thiserror",
+      "tokio",
+      "tree-sitter",
+      "tree-sitter-bash"
+    ]
+  },
+  {
+    "path": "codex-rs/arg0/Cargo.toml",
+    "name": "codex-arg0",
+    "dependencies": [
+      "anyhow",
+      "codex-apply-patch",
+      "codex-exec-server",
+      "codex-install-context",
+      "codex-linux-sandbox",
+      "codex-sandboxing",
+      "codex-shell-escalation",
+      "codex-utils-absolute-path",
+      "codex-utils-home-dir",
+      "dotenvy",
+      "tempfile",
+      "tokio"
+    ]
+  },
+  {
+    "path": "codex-rs/async-utils/Cargo.toml",
+    "name": "codex-async-utils",
+    "dependencies": [
+      "tokio",
+      "tokio-util"
+    ]
+  },
+  {
+    "path": "codex-rs/aws-auth/Cargo.toml",
+    "name": "codex-aws-auth",
+    "dependencies": [
+      "aws-config",
+      "aws-credential-types",
+      "aws-sigv4",
+      "aws-types",
+      "bytes",
+      "http",
+      "thiserror"
+    ]
+  },
+  {
+    "path": "codex-rs/backend-client/Cargo.toml",
+    "name": "codex-backend-client",
+    "dependencies": [
+      "anyhow",
+      "codex-api",
+      "codex-backend-openapi-models",
+      "codex-http-client",
+      "codex-login",
+      "codex-model-provider",
+      "codex-protocol",
+      "http",
+      "serde",
+      "serde_json",
+      "url"
+    ]
+  },
+  {
+    "path": "codex-rs/build-info/Cargo.toml",
+    "name": "codex-build-info",
+    "dependencies": [
+      "codex-install-context",
+      "semver",
+      "serde"
+    ]
+  },
+  {
+    "path": "codex-rs/bwrap/Cargo.toml",
+    "name": "codex-bwrap",
+    "dependencies": []
+  },
+  {
+    "path": "codex-rs/chatgpt/Cargo.toml",
+    "name": "codex-chatgpt",
+    "dependencies": [
+      "anyhow",
+      "clap",
+      "codex-connectors",
+      "codex-core",
+      "codex-git-utils",
+      "codex-http-client",
+      "codex-login",
+      "codex-model-provider",
+      "codex-plugin",
+      "codex-utils-cli",
+      "serde",
+      "tokio"
+    ]
+  },
+  {
+    "path": "codex-rs/cli/Cargo.toml",
+    "name": "codex-cli",
+    "dependencies": [
+      "anyhow",
+      "clap",
+      "clap_complete",
+      "codex-api",
+      "codex-app-server",
+      "codex-app-server-daemon",
+      "codex-app-server-protocol",
+      "codex-app-server-test-client",
+      "codex-arg0",
+      "codex-chatgpt",
+      "codex-cloud-config",
+      "codex-cloud-tasks",
+      "codex-config",
+      "codex-core",
+      "codex-core-plugins",
+      "codex-exec",
+      "codex-exec-server",
+      "codex-execpolicy",
+      "codex-extension-api",
+      "codex-features",
+      "codex-git-attribution",
+      "codex-git-utils",
+      "codex-hepta-native-gateway",
+      "codex-history",
+      "codex-home",
+      "codex-http-client",
+      "codex-install-context",
+      "codex-login",
+      "codex-mcp",
+      "codex-mcp-server",
+      "codex-memories-write",
+      "codex-model-provider",
+      "codex-models-manager",
+      "codex-plugin",
+      "codex-protocol",
+      "codex-responses-api-proxy",
+      "codex-rmcp-client",
+      "codex-rollout",
+      "codex-rollout-trace",
+      "codex-sandboxing",
+      "codex-skills-extension",
+      "codex-state",
+      "codex-stdio-to-uds",
+      "codex-terminal-detection",
+      "codex-thread-store",
+      "codex-tui",
+      "codex-utils-absolute-path",
+      "codex-utils-cli",
+      "codex-utils-home-dir",
+      "codex-utils-path",
+      "codex-utils-time",
+      "crossterm",
+      "http",
+      "libc",
+      "os_info",
+      "owo-colors",
+      "regex-lite",
+      "serde",
+      "serde_json",
+      "supports-color",
+      "sys-locale",
+      "tempfile",
+      "tokio",
+      "toml",
+      "tracing",
+      "tracing-appender",
+      "tracing-subscriber",
+      "unicode-segmentation",
+      "url",
+      "which"
+    ]
+  },
+  {
+    "path": "codex-rs/cloud-config/Cargo.toml",
+    "name": "codex-cloud-config",
+    "dependencies": [
+      "base64",
+      "codex-backend-client",
+      "codex-config",
+      "codex-core",
+      "codex-http-client",
+      "codex-login",
+      "codex-otel",
+      "codex-protocol",
+      "codex-utils-time",
+      "hmac",
+      "serde",
+      "serde_json",
+      "sha2",
+      "thiserror",
+      "tokio",
+      "tracing"
+    ]
+  },
+  {
+    "path": "codex-rs/cloud-tasks-client/Cargo.toml",
+    "name": "codex-cloud-tasks-client",
+    "dependencies": [
+      "anyhow",
+      "codex-api",
+      "codex-backend-client",
+      "codex-git-utils",
+      "codex-http-client",
+      "codex-utils-time",
+      "serde",
+      "serde_json",
+      "thiserror"
+    ]
+  },
+  {
+    "path": "codex-rs/cloud-tasks-mock-client/Cargo.toml",
+    "name": "codex-cloud-tasks-mock-client",
+    "dependencies": [
+      "codex-cloud-tasks-client",
+      "codex-utils-time",
+      "diffy"
+    ]
+  },
+  {
+    "path": "codex-rs/cloud-tasks/Cargo.toml",
+    "name": "codex-cloud-tasks",
+    "dependencies": [
+      "anyhow",
+      "clap",
+      "codex-cloud-tasks-client",
+      "codex-cloud-tasks-mock-client",
+      "codex-core",
+      "codex-git-utils",
+      "codex-http-client",
+      "codex-login",
+      "codex-model-provider",
+      "codex-tui",
+      "codex-utils-cli",
+      "codex-utils-time",
+      "crossterm",
+      "http",
+      "owo-colors",
+      "ratatui",
+      "serde",
+      "serde_json",
+      "supports-color",
+      "tokio",
+      "tokio-stream",
+      "tracing",
+      "tracing-subscriber",
+      "unicode-segmentation",
+      "unicode-width"
+    ]
+  },
+  {
+    "path": "codex-rs/code-mode-host/Cargo.toml",
+    "name": "codex-code-mode-host",
+    "dependencies": [
+      "anyhow",
+      "axum",
+      "clap",
+      "codex-code-mode-protocol",
+      "codex-code-mode-runtime",
+      "codex-protocol",
+      "futures",
+      "prost",
+      "serde_json",
+      "tokio",
+      "tokio-stream",
+      "tokio-util",
+      "tonic",
+      "tracing",
+      "tracing-subscriber",
+      "uuid"
+    ]
+  },
+  {
+    "path": "codex-rs/code-mode-protocol/Cargo.toml",
+    "name": "codex-code-mode-protocol",
+    "dependencies": [
+      "codex-protocol",
+      "prost",
+      "serde",
+      "serde_json",
+      "tokio",
+      "tokio-util",
+      "tonic",
+      "tonic-prost"
+    ]
+  },
+  {
+    "path": "codex-rs/code-mode-runtime/Cargo.toml",
+    "name": "codex-code-mode-runtime",
+    "dependencies": [
+      "codex-code-mode-protocol",
+      "codex-protocol",
+      "deno_core_icudata",
+      "futures",
+      "serde_json",
+      "tokio",
+      "tokio-util",
+      "tracing",
+      "v8"
+    ]
+  },
+  {
+    "path": "codex-rs/code-mode/Cargo.toml",
+    "name": "codex-code-mode",
+    "dependencies": [
+      "codex-code-mode-protocol",
+      "codex-http-client",
+      "codex-install-context",
+      "codex-protocol",
+      "codex-websocket-client",
+      "futures",
+      "http-body-util",
+      "prost",
+      "reqwest",
+      "serde_json",
+      "tokio",
+      "tokio-tungstenite",
+      "tokio-util",
+      "tonic",
+      "tower",
+      "tracing",
+      "uuid"
+    ]
+  },
+  {
+    "path": "codex-rs/codex-api/Cargo.toml",
+    "name": "codex-api",
+    "dependencies": [
+      "async-channel",
+      "base64",
+      "bytes",
+      "codex-client",
+      "codex-http-client",
+      "codex-protocol",
+      "codex-utils-rustls-provider",
+      "codex-utils-time",
+      "codex-websocket-client",
+      "eventsource-stream",
+      "futures",
+      "http",
+      "regex-lite",
+      "schemars",
+      "serde",
+      "serde_json",
+      "thiserror",
+      "tokio",
+      "tokio-tungstenite",
+      "tokio-util",
+      "tracing",
+      "tungstenite",
+      "url",
+      "uuid"
+    ]
+  },
+  {
+    "path": "codex-rs/codex-backend-openapi-models/Cargo.toml",
+    "name": "codex-backend-openapi-models",
+    "dependencies": [
+      "serde",
+      "serde_json",
+      "serde_with"
+    ]
+  },
+  {
+    "path": "codex-rs/codex-client/Cargo.toml",
+    "name": "codex-client",
+    "dependencies": [
+      "codex-http-client",
+      "eventsource-stream",
+      "futures",
+      "http",
+      "rand",
+      "tokio",
+      "tracing"
+    ]
+  },
+  {
+    "path": "codex-rs/codex-experimental-api-macros/Cargo.toml",
+    "name": "codex-experimental-api-macros",
+    "dependencies": [
+      "proc-macro2",
+      "quote",
+      "syn"
+    ]
+  },
+  {
+    "path": "codex-rs/codex-home/Cargo.toml",
+    "name": "codex-home",
+    "dependencies": [
+      "codex-extension-api",
+      "codex-utils-absolute-path",
+      "tokio"
+    ]
+  },
+  {
+    "path": "codex-rs/codex-mcp/Cargo.toml",
+    "name": "codex-mcp",
+    "dependencies": [
+      "anyhow",
+      "arc-swap",
+      "async-channel",
+      "codex-api",
+      "codex-async-utils",
+      "codex-config",
+      "codex-connectors",
+      "codex-diagnostics",
+      "codex-exec-server",
+      "codex-exec-server-test-support",
+      "codex-login",
+      "codex-model-provider",
+      "codex-otel",
+      "codex-protocol",
+      "codex-rmcp-client",
+      "codex-utils-path-uri",
+      "codex-utils-plugins",
+      "futures",
+      "lru",
+      "regex-lite",
+      "rmcp",
+      "serde",
+      "serde_json",
+      "sha1",
+      "thiserror",
+      "tokio",
+      "tokio-util",
+      "tracing",
+      "url"
+    ]
+  },
+  {
+    "path": "codex-rs/collaboration-mode-templates/Cargo.toml",
+    "name": "codex-collaboration-mode-templates",
+    "dependencies": []
+  },
+  {
+    "path": "codex-rs/config/Cargo.toml",
+    "name": "codex-config",
+    "dependencies": [
+      "anyhow",
+      "base64",
+      "codex-execpolicy",
+      "codex-features",
+      "codex-file-system",
+      "codex-git-utils",
+      "codex-model-provider-info",
+      "codex-network-proxy",
+      "codex-protocol",
+      "codex-utils-absolute-path",
+      "codex-utils-path",
+      "codex-utils-path-uri",
+      "codex-utils-redacted-string",
+      "dunce",
+      "futures",
+      "gethostname",
+      "indexmap",
+      "multimap",
+      "prost",
+      "regex-lite",
+      "schemars",
+      "serde",
+      "serde_ignored",
+      "serde_json",
+      "serde_path_to_error",
+      "sha2",
+      "thiserror",
+      "tokio",
+      "toml",
+      "toml_edit",
+      "tonic",
+      "tonic-prost",
+      "tracing",
+      "wildmatch"
+    ]
+  },
+  {
+    "path": "codex-rs/connectors/Cargo.toml",
+    "name": "codex-connectors",
+    "dependencies": [
+      "anyhow",
+      "arc-swap",
+      "codex-config",
+      "codex-login",
+      "codex-otel",
+      "codex-plugin",
+      "codex-protocol",
+      "indexmap",
+      "serde",
+      "serde_json",
+      "sha1",
+      "tempfile",
+      "tokio",
+      "tracing",
+      "urlencoding"
+    ]
+  },
+  {
+    "path": "codex-rs/context-fragments/Cargo.toml",
+    "name": "codex-context-fragments",
+    "dependencies": [
+      "codex-protocol",
+      "codex-utils-string"
+    ]
+  },
+  {
+    "path": "codex-rs/core-api/Cargo.toml",
+    "name": "codex-core-api",
+    "dependencies": [
+      "codex-analytics",
+      "codex-app-server-protocol",
+      "codex-arg0",
+      "codex-config",
+      "codex-core",
+      "codex-exec-server",
+      "codex-extension-api",
+      "codex-features",
+      "codex-history",
+      "codex-home",
+      "codex-image-generation-extension",
+      "codex-login",
+      "codex-model-provider-info",
+      "codex-models-manager",
+      "codex-protocol",
+      "codex-state",
+      "codex-utils-absolute-path"
+    ]
+  },
+  {
+    "path": "codex-rs/core-plugins/Cargo.toml",
+    "name": "codex-core-plugins",
+    "dependencies": [
+      "anyhow",
+      "codex-analytics",
+      "codex-app-server-protocol",
+      "codex-config",
+      "codex-connectors",
+      "codex-exec-server",
+      "codex-git-utils",
+      "codex-hooks",
+      "codex-http-client",
+      "codex-login",
+      "codex-mcp",
+      "codex-model-provider",
+      "codex-otel",
+      "codex-plugin",
+      "codex-protocol",
+      "codex-shell-command",
+      "codex-skills",
+      "codex-tools",
+      "codex-utils-absolute-path",
+      "codex-utils-path",
+      "codex-utils-path-uri",
+      "codex-utils-plugins",
+      "codex-utils-time",
+      "codex-utils-yaml",
+      "dirs",
+      "flate2",
+      "futures",
+      "http",
+      "regex",
+      "semver",
+      "serde",
+      "serde_json",
+      "serde_with",
+      "sha2",
+      "tar",
+      "tempfile",
+      "thiserror",
+      "time",
+      "tokio",
+      "toml",
+      "tracing",
+      "url",
+      "uuid",
+      "zip"
+    ]
+  },
+  {
+    "path": "codex-rs/core/Cargo.toml",
+    "name": "codex-core",
+    "dependencies": [
+      "anyhow",
+      "arc-swap",
+      "async-channel",
+      "base64",
+      "bm25",
+      "clap",
+      "codex-agent-graph-store",
+      "codex-analytics",
+      "codex-api",
+      "codex-app-server-protocol",
+      "codex-apply-patch",
+      "codex-async-utils",
+      "codex-client",
+      "codex-code-mode",
+      "codex-config",
+      "codex-connectors",
+      "codex-context-fragments",
+      "codex-core-plugins",
+      "codex-diagnostics",
+      "codex-exec-server",
+      "codex-exec-server-test-support",
+      "codex-execpolicy",
+      "codex-extension-api",
+      "codex-extension-items",
+      "codex-features",
+      "codex-feedback",
+      "codex-file-system",
+      "codex-git-utils",
+      "codex-history",
+      "codex-hooks",
+      "codex-http-client",
+      "codex-install-context",
+      "codex-login",
+      "codex-mcp",
+      "codex-memories-read",
+      "codex-model-provider",
+      "codex-model-provider-info",
+      "codex-models-manager",
+      "codex-network-proxy",
+      "codex-otel",
+      "codex-plugin",
+      "codex-prompts",
+      "codex-protocol",
+      "codex-response-debug-context",
+      "codex-rmcp-client",
+      "codex-rollout",
+      "codex-rollout-trace",
+      "codex-sandboxing",
+      "codex-shell-command",
+      "codex-skills",
+      "codex-skills-extension",
+      "codex-state",
+      "codex-terminal-detection",
+      "codex-thread-store",
+      "codex-tools",
+      "codex-utils-absolute-path",
+      "codex-utils-audio",
+      "codex-utils-cache",
+      "codex-utils-home-dir",
+      "codex-utils-image",
+      "codex-utils-output-truncation",
+      "codex-utils-path",
+      "codex-utils-path-uri",
+      "codex-utils-plugins",
+      "codex-utils-pty",
+      "codex-utils-stream-parser",
+      "codex-utils-string",
+      "codex-utils-time",
+      "codex-windows-sandbox",
+      "dirs",
+      "dunce",
+      "eventsource-stream",
+      "futures",
+      "http",
+      "iana-time-zone",
+      "image",
+      "indexmap",
+      "libc",
+      "once_cell",
+      "rand",
+      "regex-lite",
+      "rmcp",
+      "serde",
+      "serde_json",
+      "sha1",
+      "sha2",
+      "shlex",
+      "similar",
+      "tempfile",
+      "thiserror",
+      "tokio",
+      "tokio-tungstenite",
+      "tokio-util",
+      "toml",
+      "toml_edit",
+      "tracing",
+      "url",
+      "uuid",
+      "which",
+      "whoami"
+    ]
+  },
+  {
+    "path": "codex-rs/core/tests/common/Cargo.toml",
+    "name": "core_test_support",
+    "dependencies": [
+      "anyhow",
+      "assert_cmd",
+      "base64",
+      "codex-arg0",
+      "codex-config",
+      "codex-core",
+      "codex-exec-server",
+      "codex-extension-api",
+      "codex-features",
+      "codex-home",
+      "codex-hooks",
+      "codex-login",
+      "codex-model-provider-info",
+      "codex-models-manager",
+      "codex-protocol",
+      "codex-thread-store",
+      "codex-utils-absolute-path",
+      "codex-utils-cargo-bin",
+      "codex-utils-path-uri",
+      "ctor",
+      "futures",
+      "notify",
+      "opentelemetry",
+      "opentelemetry_sdk",
+      "regex-lite",
+      "serde_json",
+      "shlex",
+      "similar",
+      "tempfile",
+      "tokio",
+      "tokio-tungstenite",
+      "tracing",
+      "tracing-opentelemetry",
+      "tracing-subscriber",
+      "walkdir",
+      "wiremock",
+      "zstd"
+    ]
+  },
+  {
+    "path": "codex-rs/diagnostics/Cargo.toml",
+    "name": "codex-diagnostics",
+    "dependencies": [
+      "libc"
+    ]
+  },
+  {
+    "path": "codex-rs/exec-server-protocol/Cargo.toml",
+    "name": "codex-exec-server-protocol",
+    "dependencies": [
+      "base64",
+      "codex-file-system",
+      "codex-network-proxy",
+      "codex-protocol",
+      "codex-shell-command",
+      "codex-utils-path-uri",
+      "serde",
+      "serde_json"
+    ]
+  },
+  {
+    "path": "codex-rs/exec-server/Cargo.toml",
+    "name": "codex-exec-server",
+    "dependencies": [
+      "arc-swap",
+      "axum",
+      "base64",
+      "bytes",
+      "clatter",
+      "codex-api",
+      "codex-config",
+      "codex-exec-server-protocol",
+      "codex-file-system",
+      "codex-http-client",
+      "codex-network-proxy",
+      "codex-otel",
+      "codex-protocol",
+      "codex-sandboxing",
+      "codex-shell-command",
+      "codex-utils-absolute-path",
+      "codex-utils-home-dir",
+      "codex-utils-path-uri",
+      "codex-utils-pty",
+      "codex-utils-rustls-provider",
+      "codex-websocket-client",
+      "dirs",
+      "futures",
+      "http",
+      "prost",
+      "serde",
+      "serde_json",
+      "thiserror",
+      "tokio",
+      "tokio-tungstenite",
+      "tokio-util",
+      "toml",
+      "tracing",
+      "url",
+      "uuid"
+    ]
+  },
+  {
+    "path": "codex-rs/exec-server/tests/support/Cargo.toml",
+    "name": "codex-exec-server-test-support",
+    "dependencies": [
+      "codex-exec-server",
+      "codex-http-client"
+    ]
+  },
+  {
+    "path": "codex-rs/exec/Cargo.toml",
+    "name": "codex-exec",
+    "dependencies": [
+      "anyhow",
+      "clap",
+      "codex-app-server-client",
+      "codex-app-server-protocol",
+      "codex-arg0",
+      "codex-cloud-config",
+      "codex-config",
+      "codex-core",
+      "codex-feedback",
+      "codex-git-utils",
+      "codex-history",
+      "codex-login",
+      "codex-model-provider-info",
+      "codex-otel",
+      "codex-protocol",
+      "codex-utils-absolute-path",
+      "codex-utils-cli",
+      "codex-utils-oss",
+      "codex-utils-sandbox-summary",
+      "owo-colors",
+      "serde",
+      "serde_json",
+      "supports-color",
+      "tokio",
+      "tracing",
+      "tracing-subscriber",
+      "ts-rs",
+      "uuid"
+    ]
+  },
+  {
+    "path": "codex-rs/execpolicy/Cargo.toml",
+    "name": "codex-execpolicy",
+    "dependencies": [
+      "anyhow",
+      "clap",
+      "codex-utils-absolute-path",
+      "multimap",
+      "serde",
+      "serde_json",
+      "shlex",
+      "starlark",
+      "tempfile",
+      "thiserror",
+      "tokio"
+    ]
+  },
+  {
+    "path": "codex-rs/ext/agent/Cargo.toml",
+    "name": "codex-agent-extension",
+    "dependencies": [
+      "codex-core",
+      "codex-protocol"
+    ]
+  },
+  {
+    "path": "codex-rs/ext/connectors/Cargo.toml",
+    "name": "codex-connectors-extension",
+    "dependencies": [
+      "codex-connectors",
+      "codex-core-plugins",
+      "codex-file-system",
+      "codex-plugin",
+      "codex-utils-path-uri",
+      "serde_json",
+      "thiserror",
+      "tracing"
+    ]
+  },
+  {
+    "path": "codex-rs/ext/extension-api/Cargo.toml",
+    "name": "codex-extension-api",
+    "dependencies": [
+      "codex-config",
+      "codex-context-fragments",
+      "codex-exec-server-protocol",
+      "codex-mcp",
+      "codex-protocol",
+      "codex-tools",
+      "codex-utils-absolute-path",
+      "codex-utils-path-uri",
+      "serde_json"
+    ]
+  },
+  {
+    "path": "codex-rs/ext/git-attribution/Cargo.toml",
+    "name": "codex-git-attribution",
+    "dependencies": [
+      "codex-backend-client",
+      "codex-extension-api",
+      "codex-http-client",
+      "codex-login",
+      "serde_json",
+      "tokio"
+    ]
+  },
+  {
+    "path": "codex-rs/ext/goal/Cargo.toml",
+    "name": "codex-goal-extension",
+    "dependencies": [
+      "codex-analytics",
+      "codex-core",
+      "codex-extension-api",
+      "codex-otel",
+      "codex-protocol",
+      "codex-rollout",
+      "codex-state",
+      "codex-tools",
+      "codex-utils-template",
+      "serde",
+      "serde_json",
+      "tokio",
+      "tracing"
+    ]
+  },
+  {
+    "path": "codex-rs/ext/guardian-v2/Cargo.toml",
+    "name": "codex-guardian-v2",
+    "dependencies": [
+      "codex-api",
+      "codex-core",
+      "codex-extension-api",
+      "codex-features",
+      "codex-http-client",
+      "codex-login",
+      "codex-model-provider",
+      "codex-model-provider-info",
+      "codex-protocol",
+      "http",
+      "serde_json",
+      "thiserror",
+      "tokio",
+      "tracing"
+    ]
+  },
+  {
+    "path": "codex-rs/ext/hepta-governance/Cargo.toml",
+    "name": "codex-hepta-governance",
+    "dependencies": [
+      "codex-extension-api",
+      "codex-hepta-contracts",
+      "codex-hepta-evidence",
+      "codex-state",
+      "serde_json",
+      "tokio",
+      "tracing"
+    ]
+  },
+  {
+    "path": "codex-rs/ext/hepta-memory/Cargo.toml",
+    "name": "codex-hepta-memory-extension",
+    "dependencies": [
+      "codex-extension-api",
+      "codex-hepta-contracts",
+      "codex-hepta-memory",
+      "codex-hepta-paths",
+      "codex-protocol",
+      "codex-state",
+      "codex-tools",
+      "codex-utils-absolute-path",
+      "codex-utils-path-uri",
+      "serde",
+      "serde_json",
+      "sha2",
+      "tokio"
+    ]
+  },
+  {
+    "path": "codex-rs/ext/hepta-prompt/Cargo.toml",
+    "name": "codex-hepta-prompt-extension",
+    "dependencies": [
+      "codex-extension-api",
+      "codex-hepta-types",
+      "tokio"
+    ]
+  },
+  {
+    "path": "codex-rs/ext/history-notes/Cargo.toml",
+    "name": "codex-history-notes-extension",
+    "dependencies": [
+      "codex-api",
+      "codex-client",
+      "codex-core",
+      "codex-extension-api",
+      "codex-login",
+      "codex-model-provider",
+      "codex-protocol",
+      "codex-tools",
+      "codex-utils-output-truncation",
+      "http",
+      "serde_json"
+    ]
+  },
+  {
+    "path": "codex-rs/ext/image-generation/Cargo.toml",
+    "name": "codex-image-generation-extension",
+    "dependencies": [
+      "base64",
+      "codex-api",
+      "codex-core",
+      "codex-exec-server",
+      "codex-extension-api",
+      "codex-extension-items",
+      "codex-login",
+      "codex-model-provider",
+      "codex-model-provider-info",
+      "codex-protocol",
+      "codex-tools",
+      "codex-utils-absolute-path",
+      "codex-utils-image",
+      "codex-utils-path-uri",
+      "http",
+      "schemars",
+      "serde",
+      "serde_json",
+      "tracing"
+    ]
+  },
+  {
+    "path": "codex-rs/ext/items/Cargo.toml",
+    "name": "codex-extension-items",
+    "dependencies": [
+      "codex-utils-absolute-path",
+      "schemars",
+      "serde",
+      "serde_json",
+      "ts-rs"
+    ]
+  },
+  {
+    "path": "codex-rs/ext/mcp/Cargo.toml",
+    "name": "codex-mcp-extension",
+    "dependencies": [
+      "codex-config",
+      "codex-connectors",
+      "codex-connectors-extension",
+      "codex-core",
+      "codex-core-plugins",
+      "codex-exec-server",
+      "codex-extension-api",
+      "codex-features",
+      "codex-mcp",
+      "codex-plugin",
+      "codex-protocol",
+      "codex-utils-absolute-path",
+      "codex-utils-path-uri",
+      "serde_json",
+      "thiserror",
+      "tokio",
+      "tracing"
+    ]
+  },
+  {
+    "path": "codex-rs/ext/memories/Cargo.toml",
+    "name": "codex-memories-extension",
+    "dependencies": [
+      "codex-core",
+      "codex-extension-api",
+      "codex-features",
+      "codex-otel",
+      "codex-tools",
+      "codex-utils-absolute-path",
+      "codex-utils-output-truncation",
+      "codex-utils-template",
+      "schemars",
+      "serde",
+      "serde_json",
+      "thiserror",
+      "tokio"
+    ]
+  },
+  {
+    "path": "codex-rs/ext/queue/Cargo.toml",
+    "name": "codex-queue-extension",
+    "dependencies": [
+      "codex-core",
+      "codex-extension-api",
+      "codex-history",
+      "codex-protocol",
+      "codex-rollout",
+      "codex-thread-store",
+      "serde_json",
+      "thiserror",
+      "tokio",
+      "tracing",
+      "uuid"
+    ]
+  },
+  {
+    "path": "codex-rs/ext/skills/Cargo.toml",
+    "name": "codex-skills-extension",
+    "dependencies": [
+      "codex-analytics",
+      "codex-config",
+      "codex-exec-server",
+      "codex-extension-api",
+      "codex-mcp",
+      "codex-otel",
+      "codex-protocol",
+      "codex-skills",
+      "codex-tools",
+      "codex-utils-absolute-path",
+      "codex-utils-path-uri",
+      "codex-utils-plugins",
+      "codex-utils-string",
+      "codex-utils-yaml",
+      "dirs",
+      "futures",
+      "schemars",
+      "serde",
+      "serde_json",
+      "tokio",
+      "toml",
+      "tracing",
+      "url"
+    ]
+  },
+  {
+    "path": "codex-rs/ext/web-search/Cargo.toml",
+    "name": "codex-web-search-extension",
+    "dependencies": [
+      "codex-api",
+      "codex-core",
+      "codex-extension-api",
+      "codex-extension-items",
+      "codex-login",
+      "codex-model-provider",
+      "codex-model-provider-info",
+      "codex-otel",
+      "codex-protocol",
+      "codex-tools",
+      "http",
+      "schemars",
+      "serde_json",
+      "url"
+    ]
+  },
+  {
+    "path": "codex-rs/external-agent-migration/Cargo.toml",
+    "name": "codex-external-agent-migration",
+    "dependencies": [
+      "codex-analytics",
+      "codex-app-server-protocol",
+      "codex-config",
+      "codex-core",
+      "codex-core-plugins",
+      "codex-hooks",
+      "codex-login",
+      "codex-memories-write",
+      "codex-otel",
+      "codex-plugin",
+      "codex-protocol",
+      "codex-rollout",
+      "codex-thread-store",
+      "codex-utils-output-truncation",
+      "codex-utils-yaml",
+      "serde",
+      "serde_json",
+      "sha2",
+      "time",
+      "tokio",
+      "toml",
+      "tracing"
+    ]
+  },
+  {
+    "path": "codex-rs/features/Cargo.toml",
+    "name": "codex-features",
+    "dependencies": [
+      "codex-otel",
+      "codex-protocol",
+      "schemars",
+      "serde",
+      "toml",
+      "tracing"
+    ]
+  },
+  {
+    "path": "codex-rs/feedback/Cargo.toml",
+    "name": "codex-feedback",
+    "dependencies": [
+      "anyhow",
+      "codex-http-client",
+      "codex-login",
+      "codex-protocol",
+      "mime_guess",
+      "sentry",
+      "tracing",
+      "tracing-subscriber"
+    ]
+  },
+  {
+    "path": "codex-rs/file-search/Cargo.toml",
+    "name": "codex-file-search",
+    "dependencies": [
+      "anyhow",
+      "clap",
+      "crossbeam-channel",
+      "ignore",
+      "nucleo",
+      "serde",
+      "serde_json",
+      "tokio"
+    ]
+  },
+  {
+    "path": "codex-rs/file-system/Cargo.toml",
+    "name": "codex-file-system",
+    "dependencies": [
+      "bytes",
+      "codex-protocol",
+      "codex-utils-absolute-path",
+      "codex-utils-path-uri",
+      "futures",
+      "serde"
+    ]
+  },
+  {
+    "path": "codex-rs/file-watcher/Cargo.toml",
+    "name": "codex-file-watcher",
+    "dependencies": [
+      "notify",
+      "tokio",
+      "tracing"
+    ]
+  },
+  {
+    "path": "codex-rs/git-utils/Cargo.toml",
+    "name": "codex-git-utils",
+    "dependencies": [
+      "anyhow",
+      "codex-file-system",
+      "codex-protocol",
+      "codex-utils-absolute-path",
+      "codex-utils-path-uri",
+      "codex-utils-pty",
+      "futures",
+      "gix",
+      "once_cell",
+      "regex",
+      "schemars",
+      "serde",
+      "similar",
+      "tempfile",
+      "thiserror",
+      "time",
+      "tokio",
+      "ts-rs",
+      "walkdir"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-agent-protocol/Cargo.toml",
+    "name": "codex-hepta-agent-protocol",
+    "dependencies": [
+      "codex-hepta-automation",
+      "codex-hepta-contracts",
+      "codex-hepta-fleet",
+      "serde"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-agentd/Cargo.toml",
+    "name": "codex-hepta-agentd",
+    "dependencies": [
+      "anyhow",
+      "codex-app-server",
+      "codex-app-server-client",
+      "codex-app-server-protocol",
+      "codex-arg0",
+      "codex-config",
+      "codex-features",
+      "codex-hepta-agent-protocol",
+      "codex-hepta-authbus",
+      "codex-hepta-automation",
+      "codex-hepta-bellman-operator",
+      "codex-hepta-codex-adapter",
+      "codex-hepta-cognitive-read",
+      "codex-hepta-cognitive-store",
+      "codex-hepta-context-compiler",
+      "codex-hepta-contracts",
+      "codex-hepta-control-plane",
+      "codex-hepta-evidence",
+      "codex-hepta-fleet",
+      "codex-hepta-intelligence",
+      "codex-hepta-intelligence-eval",
+      "codex-hepta-intuition",
+      "codex-hepta-learning-artifacts",
+      "codex-hepta-learning-ledger",
+      "codex-hepta-memory",
+      "codex-hepta-memory-extension",
+      "codex-hepta-memory-retrieval",
+      "codex-hepta-ndu",
+      "codex-hepta-neuron",
+      "codex-hepta-objective",
+      "codex-hepta-paths",
+      "codex-hepta-plasticity",
+      "codex-hepta-prompt-optimizer",
+      "codex-hepta-prompt-registry",
+      "codex-hepta-types",
+      "codex-model-provider",
+      "codex-otel",
+      "codex-protocol",
+      "codex-state",
+      "codex-uds",
+      "codex-utils-absolute-path",
+      "codex-utils-cli",
+      "codex-utils-home-dir",
+      "ed25519-dalek",
+      "http",
+      "serde",
+      "serde_json",
+      "sha2",
+      "thiserror",
+      "tokio",
+      "tokio-util",
+      "tracing"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-authbus-p1-3-qualification/Cargo.toml",
+    "name": "codex-hepta-authbus-p1-3-qualification",
+    "dependencies": [
+      "codex-hepta-authbus",
+      "codex-hepta-types"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-authbus/Cargo.toml",
+    "name": "codex-hepta-authbus",
+    "dependencies": [
+      "codex-hepta-types",
+      "codex-state",
+      "codex-utils-absolute-path",
+      "ed25519-dalek",
+      "serde",
+      "serde_json",
+      "sqlx",
+      "thiserror"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-automation/Cargo.toml",
+    "name": "codex-hepta-automation",
+    "dependencies": [
+      "codex-hepta-contracts",
+      "codex-hepta-operations",
+      "codex-hepta-paths",
+      "codex-hepta-types",
+      "codex-state",
+      "codex-utils-absolute-path",
+      "serde",
+      "serde_json",
+      "sha2",
+      "sqlx",
+      "thiserror",
+      "tokio",
+      "uuid"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-bao-adapter/Cargo.toml",
+    "name": "codex-hepta-bao-adapter",
+    "dependencies": [
+      "codex-hepta-authbus",
+      "codex-hepta-contracts",
+      "codex-hepta-types",
+      "codex-http-client",
+      "http",
+      "serde",
+      "serde_json",
+      "thiserror",
+      "url",
+      "zeroize"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-bellman-operator/Cargo.toml",
+    "name": "codex-hepta-bellman-operator",
+    "dependencies": [
+      "codex-hepta-learning-ledger",
+      "codex-hepta-types"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-codex-adapter/Cargo.toml",
+    "name": "codex-hepta-codex-adapter",
+    "dependencies": [
+      "codex-app-server-client",
+      "codex-app-server-protocol",
+      "codex-hepta-prompt-extension",
+      "codex-hepta-types",
+      "codex-hepta-wire",
+      "codex-protocol",
+      "serde",
+      "serde_json",
+      "tokio"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-cognitive-read/Cargo.toml",
+    "name": "codex-hepta-cognitive-read",
+    "dependencies": [
+      "codex-hepta-cognitive-types",
+      "codex-hepta-types"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-cognitive-store/Cargo.toml",
+    "name": "codex-hepta-cognitive-store",
+    "dependencies": [
+      "codex-hepta-cognitive-types",
+      "codex-hepta-memory",
+      "codex-hepta-types"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-cognitive-types/Cargo.toml",
+    "name": "codex-hepta-cognitive-types",
+    "dependencies": [
+      "codex-hepta-types",
+      "serde",
+      "serde_json"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-cognitive-types/fuzz/Cargo.toml",
+    "name": "hepta-cognitive-types-fuzz",
+    "dependencies": [
+      "codex-hepta-cognitive-types",
+      "libfuzzer-sys"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-compact-engine/Cargo.toml",
+    "name": "codex-hepta-compact-engine",
+    "dependencies": [
+      "codex-hepta-cognitive-types",
+      "codex-hepta-types"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-compiled-use/Cargo.toml",
+    "name": "codex-hepta-compiled-use",
+    "dependencies": [
+      "codex-hepta-types"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-context-compiler/Cargo.toml",
+    "name": "codex-hepta-context-compiler",
+    "dependencies": [
+      "codex-hepta-contracts",
+      "codex-hepta-types",
+      "codex-hepta-wire",
+      "serde",
+      "serde_json"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-contracts/Cargo.toml",
+    "name": "codex-hepta-contracts",
+    "dependencies": [
+      "ed25519-dalek",
+      "rustix",
+      "serde",
+      "serde_json",
+      "sha2",
+      "zeroize"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-control-plane/Cargo.toml",
+    "name": "codex-hepta-control-plane",
+    "dependencies": [
+      "codex-hepta-ndu",
+      "codex-hepta-types",
+      "ed25519-dalek"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-evidence/Cargo.toml",
+    "name": "codex-hepta-evidence",
+    "dependencies": [
+      "codex-hepta-authbus",
+      "codex-hepta-contracts",
+      "codex-hepta-types",
+      "codex-state",
+      "serde",
+      "serde_json",
+      "sqlx",
+      "thiserror",
+      "tokio"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-fleet/Cargo.toml",
+    "name": "codex-hepta-fleet",
+    "dependencies": [
+      "codex-hepta-contracts",
+      "codex-hepta-paths",
+      "serde",
+      "serde_json",
+      "sha2",
+      "thiserror",
+      "toml"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-core/Cargo.toml",
+    "name": "codex-hepta-infer-core",
+    "dependencies": [
+      "codex-hepta-types",
+      "serde",
+      "serde_json"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+    "name": "codex-hepta-infer-worker-host",
+    "dependencies": [
+      "codex-app-server-client",
+      "codex-app-server-protocol",
+      "codex-hepta-agentd",
+      "codex-hepta-codex-adapter",
+      "codex-hepta-contracts",
+      "codex-hepta-infer-core",
+      "codex-hepta-neuron",
+      "codex-hepta-types",
+      "codex-utils-absolute-path",
+      "ed25519-dalek",
+      "libc",
+      "rustix",
+      "serde",
+      "serde_json",
+      "sha2",
+      "tempfile",
+      "tokio",
+      "tokio-util"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-inferd/Cargo.toml",
+    "name": "codex-hepta-inferd",
+    "dependencies": [
+      "codex-hepta-types"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-intelligence-eval/Cargo.toml",
+    "name": "codex-hepta-intelligence-eval",
+    "dependencies": [
+      "codex-hepta-learning-ledger",
+      "codex-hepta-types"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-intelligence/Cargo.toml",
+    "name": "codex-hepta-intelligence",
+    "dependencies": [
+      "codex-hepta-cognitive-read",
+      "codex-hepta-cognitive-types",
+      "codex-hepta-context-compiler",
+      "codex-hepta-intelligence-eval",
+      "codex-hepta-intuition",
+      "codex-hepta-learning-artifacts",
+      "codex-hepta-learning-ledger",
+      "codex-hepta-ndu",
+      "codex-hepta-neuron",
+      "codex-hepta-objective",
+      "codex-hepta-plasticity",
+      "codex-hepta-prompt-optimizer",
+      "codex-hepta-prompt-registry",
+      "codex-hepta-types"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-intuition/Cargo.toml",
+    "name": "codex-hepta-intuition",
+    "dependencies": [
+      "codex-hepta-types"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-intuition/fuzz/Cargo.toml",
+    "name": "codex-hepta-intuition-fuzz",
+    "dependencies": [
+      "codex-hepta-intuition",
+      "codex-hepta-types",
+      "libfuzzer-sys"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-kg/Cargo.toml",
+    "name": "codex-hepta-kg",
+    "dependencies": [
+      "codex-hepta-prompt-registry",
+      "codex-hepta-types"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-learning-artifacts/Cargo.toml",
+    "name": "codex-hepta-learning-artifacts",
+    "dependencies": [
+      "codex-hepta-types",
+      "ed25519-dalek"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-learning-ledger/Cargo.toml",
+    "name": "codex-hepta-learning-ledger",
+    "dependencies": [
+      "codex-hepta-intuition",
+      "codex-hepta-memory-retrieval",
+      "codex-hepta-types",
+      "ed25519-dalek",
+      "serde",
+      "serde_json"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-protocol/Cargo.toml",
+    "name": "codex-hepta-matrix-protocol",
+    "dependencies": [
+      "codex-hepta-contracts",
+      "serde",
+      "serde_json",
+      "thiserror",
+      "url"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-sdk/Cargo.toml",
+    "name": "codex-hepta-matrix-sdk",
+    "dependencies": [
+      "codex-hepta-contracts",
+      "codex-hepta-matrix-protocol",
+      "codex-hepta-matrix-store",
+      "codex-hepta-paths",
+      "matrix-sdk",
+      "serde",
+      "serde_json",
+      "thiserror",
+      "tokio",
+      "tokio-util",
+      "url"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrix-store/Cargo.toml",
+    "name": "codex-hepta-matrix-store",
+    "dependencies": [
+      "codex-hepta-contracts",
+      "codex-hepta-matrix-protocol",
+      "codex-hepta-paths",
+      "codex-state",
+      "codex-utils-absolute-path",
+      "serde",
+      "serde_json",
+      "sqlx",
+      "thiserror"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-matrixd/Cargo.toml",
+    "name": "codex-hepta-matrixd",
+    "dependencies": [
+      "anyhow",
+      "codex-app-server-client",
+      "codex-app-server-protocol",
+      "codex-hepta-agentd",
+      "codex-hepta-contracts",
+      "codex-hepta-fleet",
+      "codex-hepta-matrix-protocol",
+      "codex-hepta-matrix-sdk",
+      "codex-hepta-matrix-store",
+      "codex-hepta-paths",
+      "codex-protocol",
+      "codex-uds",
+      "codex-utils-absolute-path",
+      "serde",
+      "serde_json",
+      "thiserror",
+      "tokio",
+      "tokio-util"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory-federation/Cargo.toml",
+    "name": "codex-hepta-memory-federation",
+    "dependencies": [
+      "codex-hepta-types"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory-retrieval/Cargo.toml",
+    "name": "codex-hepta-memory-retrieval",
+    "dependencies": [
+      "codex-hepta-cognitive-types",
+      "codex-hepta-types"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-memory/Cargo.toml",
+    "name": "codex-hepta-memory",
+    "dependencies": [
+      "base64",
+      "codex-hepta-cognitive-read",
+      "codex-hepta-cognitive-types",
+      "codex-hepta-contracts",
+      "codex-hepta-kg",
+      "codex-hepta-memory-federation",
+      "codex-hepta-memory-retrieval",
+      "codex-hepta-operations",
+      "codex-hepta-paths",
+      "codex-hepta-types",
+      "codex-state",
+      "codex-utils-absolute-path",
+      "ed25519-dalek",
+      "futures",
+      "libc",
+      "serde",
+      "serde_json",
+      "sha2",
+      "sqlx",
+      "thiserror",
+      "tokio",
+      "unicode-segmentation"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-native-gateway/Cargo.toml",
+    "name": "codex-hepta-native-gateway",
+    "dependencies": [
+      "anyhow",
+      "codex-hepta-paths",
+      "codex-hepta-runtime",
+      "serde_json",
+      "tokio"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-ndu/Cargo.toml",
+    "name": "codex-hepta-ndu",
+    "dependencies": [
+      "codex-hepta-contracts",
+      "codex-hepta-types"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-neuron/Cargo.toml",
+    "name": "codex-hepta-neuron",
+    "dependencies": [
+      "codex-hepta-infer-core",
+      "codex-hepta-types",
+      "serde",
+      "serde_json"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-objective/Cargo.toml",
+    "name": "codex-hepta-objective",
+    "dependencies": [
+      "codex-hepta-types",
+      "serde",
+      "serde_json"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-operations/Cargo.toml",
+    "name": "codex-hepta-operations",
+    "dependencies": [
+      "codex-hepta-contracts",
+      "codex-hepta-types",
+      "codex-state",
+      "codex-utils-absolute-path",
+      "sqlx"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-operator-acceptance/Cargo.toml",
+    "name": "codex-hepta-operator-acceptance",
+    "dependencies": [
+      "base64",
+      "ed25519-dalek",
+      "libc",
+      "rand",
+      "serde",
+      "serde_json",
+      "sha2",
+      "thiserror"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-paths/Cargo.toml",
+    "name": "codex-hepta-paths",
+    "dependencies": [
+      "anyhow",
+      "codex-hepta-contracts"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-plasticity/Cargo.toml",
+    "name": "codex-hepta-plasticity",
+    "dependencies": [
+      "codex-hepta-types"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-prompt-optimizer/Cargo.toml",
+    "name": "codex-hepta-prompt-optimizer",
+    "dependencies": [
+      "codex-hepta-kg",
+      "codex-hepta-learning-ledger",
+      "codex-hepta-prompt-registry",
+      "codex-hepta-types"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-prompt-registry/Cargo.toml",
+    "name": "codex-hepta-prompt-registry",
+    "dependencies": [
+      "codex-hepta-contracts",
+      "codex-hepta-types",
+      "ed25519-dalek",
+      "rustix",
+      "serde",
+      "serde_json"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-runtime/Cargo.toml",
+    "name": "codex-hepta-runtime",
+    "dependencies": [
+      "anyhow",
+      "codex-hepta-contracts",
+      "codex-hepta-control-plane",
+      "codex-hepta-paths",
+      "codex-hepta-plasticity",
+      "codex-hepta-types",
+      "codex-hepta-wire",
+      "hmac",
+      "libc",
+      "serde",
+      "serde_json",
+      "sha2",
+      "sqlx",
+      "tempfile",
+      "zeroize"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-shadow-qualification/Cargo.toml",
+    "name": "codex-hepta-shadow-qualification",
+    "dependencies": [
+      "libc",
+      "rand",
+      "serde",
+      "serde_json",
+      "sha2",
+      "sqlx",
+      "thiserror",
+      "tokio",
+      "toml"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-supervisor/Cargo.toml",
+    "name": "codex-hepta-supervisor",
+    "dependencies": [
+      "anyhow",
+      "base64",
+      "codex-hepta-agent-protocol",
+      "codex-hepta-contracts",
+      "codex-hepta-control-plane",
+      "codex-hepta-fleet",
+      "codex-hepta-intelligence-eval",
+      "codex-hepta-matrix-protocol",
+      "codex-hepta-memory",
+      "codex-hepta-paths",
+      "codex-hepta-types",
+      "codex-uds",
+      "constant_time_eq",
+      "ed25519-dalek",
+      "libc",
+      "rustix",
+      "serde",
+      "serde_json",
+      "sha2",
+      "thiserror",
+      "tokio",
+      "tokio-util",
+      "uuid",
+      "zeroize"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-types/Cargo.toml",
+    "name": "codex-hepta-types",
+    "dependencies": [
+      "sha2"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-wire/Cargo.toml",
+    "name": "codex-hepta-wire",
+    "dependencies": [
+      "codex-hepta-types"
+    ]
+  },
+  {
+    "path": "codex-rs/hepta-wire/fuzz/Cargo.toml",
+    "name": "hepta-wire-fuzz",
+    "dependencies": [
+      "codex-hepta-wire",
+      "libfuzzer-sys"
+    ]
+  },
+  {
+    "path": "codex-rs/history/Cargo.toml",
+    "name": "codex-history",
+    "dependencies": [
+      "codex-protocol",
+      "schemars",
+      "serde",
+      "serde_json"
+    ]
+  },
+  {
+    "path": "codex-rs/hooks/Cargo.toml",
+    "name": "codex-hooks",
+    "dependencies": [
+      "anyhow",
+      "async-channel",
+      "codex-config",
+      "codex-plugin",
+      "codex-protocol",
+      "codex-utils-absolute-path",
+      "codex-utils-output-truncation",
+      "codex-utils-path-uri",
+      "codex-utils-time",
+      "futures",
+      "regex",
+      "schemars",
+      "serde",
+      "serde_json",
+      "tokio",
+      "tracing",
+      "uuid"
+    ]
+  },
+  {
+    "path": "codex-rs/http-client/Cargo.toml",
+    "name": "codex-http-client",
+    "dependencies": [
+      "bytes",
+      "codex-utils-rustls-provider",
+      "futures",
+      "http",
+      "native-tls",
+      "opentelemetry",
+      "reqwest",
+      "rustls",
+      "rustls-native-certs",
+      "rustls-pki-types",
+      "serde",
+      "serde_json",
+      "sha2",
+      "thiserror",
+      "tokio",
+      "tracing",
+      "tracing-opentelemetry",
+      "zstd"
+    ]
+  },
+  {
+    "path": "codex-rs/install-context/Cargo.toml",
+    "name": "codex-install-context",
+    "dependencies": [
+      "codex-utils-absolute-path",
+      "codex-utils-home-dir",
+      "semver",
+      "serde",
+      "serde_json"
+    ]
+  },
+  {
+    "path": "codex-rs/keyring-store/Cargo.toml",
+    "name": "codex-keyring-store",
+    "dependencies": [
+      "keyring",
+      "keyring-core",
+      "tracing"
+    ]
+  },
+  {
+    "path": "codex-rs/linux-sandbox/Cargo.toml",
+    "name": "codex-linux-sandbox",
+    "dependencies": []
+  },
+  {
+    "path": "codex-rs/lmstudio/Cargo.toml",
+    "name": "codex-lmstudio",
+    "dependencies": [
+      "codex-core",
+      "codex-http-client",
+      "codex-model-provider-info",
+      "serde_json",
+      "tokio",
+      "tracing",
+      "which"
+    ]
+  },
+  {
+    "path": "codex-rs/login/Cargo.toml",
+    "name": "codex-login",
+    "dependencies": [
+      "base64",
+      "codex-agent-identity",
+      "codex-config",
+      "codex-http-client",
+      "codex-keyring-store",
+      "codex-model-provider-info",
+      "codex-otel",
+      "codex-protocol",
+      "codex-secrets",
+      "codex-terminal-detection",
+      "codex-utils-template",
+      "codex-utils-time",
+      "codex-workload-identity",
+      "http",
+      "once_cell",
+      "os_info",
+      "rand",
+      "serde",
+      "serde_json",
+      "sha2",
+      "thiserror",
+      "time",
+      "tiny_http",
+      "tokio",
+      "tracing",
+      "url",
+      "urlencoding",
+      "webbrowser"
+    ]
+  },
+  {
+    "path": "codex-rs/mcp-server/Cargo.toml",
+    "name": "codex-mcp-server",
+    "dependencies": [
+      "anyhow",
+      "codex-arg0",
+      "codex-config",
+      "codex-core",
+      "codex-exec-server",
+      "codex-extension-api",
+      "codex-features",
+      "codex-git-attribution",
+      "codex-hepta-governance",
+      "codex-hepta-memory",
+      "codex-hepta-memory-extension",
+      "codex-home",
+      "codex-image-generation-extension",
+      "codex-login",
+      "codex-otel",
+      "codex-protocol",
+      "codex-skills-extension",
+      "codex-utils-absolute-path",
+      "codex-utils-cli",
+      "codex-utils-json-to-toml",
+      "rmcp",
+      "schemars",
+      "serde",
+      "serde_json",
+      "shlex",
+      "tokio",
+      "tracing",
+      "tracing-subscriber"
+    ]
+  },
+  {
+    "path": "codex-rs/mcp-server/tests/common/Cargo.toml",
+    "name": "mcp_test_support",
+    "dependencies": [
+      "anyhow",
+      "codex-login",
+      "codex-mcp-server",
+      "codex-terminal-detection",
+      "codex-utils-cargo-bin",
+      "core_test_support",
+      "os_info",
+      "pretty_assertions",
+      "rmcp",
+      "serde_json",
+      "shlex",
+      "tokio",
+      "wiremock"
+    ]
+  },
+  {
+    "path": "codex-rs/memories/read/Cargo.toml",
+    "name": "codex-memories-read",
+    "dependencies": [
+      "codex-protocol",
+      "codex-shell-command",
+      "codex-utils-absolute-path"
+    ]
+  },
+  {
+    "path": "codex-rs/memories/write/Cargo.toml",
+    "name": "codex-memories-write",
+    "dependencies": [
+      "anyhow",
+      "codex-backend-client",
+      "codex-config",
+      "codex-core",
+      "codex-features",
+      "codex-git-utils",
+      "codex-login",
+      "codex-model-provider",
+      "codex-otel",
+      "codex-protocol",
+      "codex-rollout",
+      "codex-rollout-trace",
+      "codex-secrets",
+      "codex-state",
+      "codex-terminal-detection",
+      "codex-utils-absolute-path",
+      "codex-utils-output-truncation",
+      "codex-utils-template",
+      "codex-utils-time",
+      "futures",
+      "serde",
+      "serde_json",
+      "time",
+      "tokio",
+      "tracing",
+      "uuid"
+    ]
+  },
+  {
+    "path": "codex-rs/message-history/Cargo.toml",
+    "name": "codex-message-history",
+    "dependencies": [
+      "codex-config",
+      "memchr",
+      "serde",
+      "serde_json",
+      "tokio",
+      "tracing"
+    ]
+  },
+  {
+    "path": "codex-rs/model-provider-info/Cargo.toml",
+    "name": "codex-model-provider-info",
+    "dependencies": [
+      "codex-api",
+      "codex-protocol",
+      "codex-utils-redacted-string",
+      "http",
+      "schemars",
+      "serde"
+    ]
+  },
+  {
+    "path": "codex-rs/model-provider/Cargo.toml",
+    "name": "codex-model-provider",
+    "dependencies": [
+      "codex-agent-identity",
+      "codex-api",
+      "codex-aws-auth",
+      "codex-feedback",
+      "codex-hepta-contracts",
+      "codex-http-client",
+      "codex-login",
+      "codex-model-provider-info",
+      "codex-models-manager",
+      "codex-otel",
+      "codex-protocol",
+      "codex-response-debug-context",
+      "codex-utils-redacted-string",
+      "ed25519-dalek",
+      "http",
+      "serde",
+      "serde_json",
+      "tokio",
+      "tracing",
+      "url"
+    ]
+  },
+  {
+    "path": "codex-rs/models-manager/Cargo.toml",
+    "name": "codex-models-manager",
+    "dependencies": [
+      "codex-collaboration-mode-templates",
+      "codex-http-client",
+      "codex-login",
+      "codex-otel",
+      "codex-protocol",
+      "codex-utils-output-truncation",
+      "codex-utils-template",
+      "codex-utils-time",
+      "serde",
+      "serde_json",
+      "time",
+      "tokio",
+      "tracing"
+    ]
+  },
+  {
+    "path": "codex-rs/network-proxy/Cargo.toml",
+    "name": "codex-network-proxy",
+    "dependencies": [
+      "anyhow",
+      "base64",
+      "clap",
+      "codex-utils-absolute-path",
+      "codex-utils-home-dir",
+      "codex-utils-rustls-provider",
+      "globset",
+      "jiff",
+      "rama-core",
+      "rama-crypto",
+      "rama-dns",
+      "rama-http",
+      "rama-http-backend",
+      "rama-net",
+      "rama-socks5",
+      "rama-tcp",
+      "rama-tls",
+      "rama-tls-rustls",
+      "rand",
+      "rustls-native-certs",
+      "serde",
+      "serde_json",
+      "sha2",
+      "thiserror",
+      "time",
+      "tokio",
+      "tracing",
+      "url",
+      "webpki-roots"
+    ]
+  },
+  {
+    "path": "codex-rs/ollama/Cargo.toml",
+    "name": "codex-ollama",
+    "dependencies": [
+      "async-stream",
+      "bytes",
+      "codex-core",
+      "codex-http-client",
+      "codex-model-provider-info",
+      "futures",
+      "memchr",
+      "semver",
+      "serde_json",
+      "tokio",
+      "tracing",
+      "wiremock"
+    ]
+  },
+  {
+    "path": "codex-rs/otel/Cargo.toml",
+    "name": "codex-otel",
+    "dependencies": [
+      "codex-api",
+      "codex-protocol",
+      "codex-utils-absolute-path",
+      "codex-utils-string",
+      "eventsource-stream",
+      "gethostname",
+      "http",
+      "jiff",
+      "opentelemetry",
+      "opentelemetry-appender-tracing",
+      "opentelemetry-http",
+      "opentelemetry-otlp",
+      "opentelemetry-semantic-conventions",
+      "opentelemetry_sdk",
+      "os_info",
+      "reqwest",
+      "serde",
+      "serde_json",
+      "strum_macros",
+      "thiserror",
+      "tokio",
+      "tokio-tungstenite",
+      "tracing",
+      "tracing-opentelemetry",
+      "tracing-subscriber"
+    ]
+  },
+  {
+    "path": "codex-rs/plugin/Cargo.toml",
+    "name": "codex-plugin",
+    "dependencies": [
+      "codex-config",
+      "codex-protocol",
+      "codex-utils-absolute-path",
+      "codex-utils-path-uri",
+      "codex-utils-plugins",
+      "thiserror"
+    ]
+  },
+  {
+    "path": "codex-rs/process-hardening/Cargo.toml",
+    "name": "codex-process-hardening",
+    "dependencies": [
+      "libc"
+    ]
+  },
+  {
+    "path": "codex-rs/prompts/Cargo.toml",
+    "name": "codex-prompts",
+    "dependencies": [
+      "anyhow",
+      "codex-context-fragments",
+      "codex-execpolicy",
+      "codex-git-utils",
+      "codex-protocol",
+      "codex-utils-absolute-path",
+      "codex-utils-template"
+    ]
+  },
+  {
+    "path": "codex-rs/protocol/Cargo.toml",
+    "name": "codex-protocol",
+    "dependencies": [
+      "chardetng",
+      "codex-async-utils",
+      "codex-execpolicy",
+      "codex-extension-items",
+      "codex-http-client",
+      "codex-network-proxy",
+      "codex-utils-absolute-path",
+      "codex-utils-image",
+      "codex-utils-path-uri",
+      "codex-utils-redacted-string",
+      "codex-utils-string",
+      "codex-utils-time",
+      "encoding_rs",
+      "globset",
+      "http",
+      "icu_decimal",
+      "icu_locale_core",
+      "icu_provider",
+      "quick-xml",
+      "schemars",
+      "serde",
+      "serde_json",
+      "serde_with",
+      "sha2",
+      "strum",
+      "strum_macros",
+      "sys-locale",
+      "thiserror",
+      "time",
+      "tokio",
+      "tracing",
+      "ts-rs",
+      "uuid",
+      "wildmatch"
+    ]
+  },
+  {
+    "path": "codex-rs/response-debug-context/Cargo.toml",
+    "name": "codex-response-debug-context",
+    "dependencies": [
+      "base64",
+      "codex-api",
+      "http",
+      "serde_json"
+    ]
+  },
+  {
+    "path": "codex-rs/responses-api-proxy/Cargo.toml",
+    "name": "codex-responses-api-proxy",
+    "dependencies": [
+      "anyhow",
+      "clap",
+      "codex-process-hardening",
+      "ctor",
+      "libc",
+      "reqwest",
+      "serde",
+      "serde_json",
+      "tiny_http",
+      "zeroize"
+    ]
+  },
+  {
+    "path": "codex-rs/rmcp-client/Cargo.toml",
+    "name": "codex-rmcp-client",
+    "dependencies": [
+      "anyhow",
+      "axum",
+      "base64",
+      "bytes",
+      "codex-api",
+      "codex-config",
+      "codex-exec-server",
+      "codex-http-client",
+      "codex-keyring-store",
+      "codex-network-proxy",
+      "codex-protocol",
+      "codex-secrets",
+      "codex-utils-home-dir",
+      "codex-utils-path-uri",
+      "codex-utils-pty",
+      "futures",
+      "http",
+      "keyring-core",
+      "memchr",
+      "oauth2",
+      "rmcp",
+      "serde",
+      "serde_json",
+      "sha2",
+      "sse-stream",
+      "thiserror",
+      "tiny_http",
+      "tokio",
+      "tracing",
+      "url",
+      "urlencoding",
+      "webbrowser",
+      "which"
+    ]
+  },
+  {
+    "path": "codex-rs/rollout-trace/Cargo.toml",
+    "name": "codex-rollout-trace",
+    "dependencies": [
+      "anyhow",
+      "codex-code-mode",
+      "codex-protocol",
+      "http",
+      "serde",
+      "serde_json",
+      "tracing",
+      "uuid"
+    ]
+  },
+  {
+    "path": "codex-rs/rollout/Cargo.toml",
+    "name": "codex-rollout",
+    "dependencies": [
+      "anyhow",
+      "codex-extension-items",
+      "codex-file-search",
+      "codex-git-utils",
+      "codex-history",
+      "codex-otel",
+      "codex-protocol",
+      "codex-state",
+      "codex-utils-absolute-path",
+      "codex-utils-path",
+      "codex-utils-time",
+      "regex",
+      "serde",
+      "serde_json",
+      "tempfile",
+      "time",
+      "tokio",
+      "tracing",
+      "uuid",
+      "zstd"
+    ]
+  },
+  {
+    "path": "codex-rs/sandboxing/Cargo.toml",
+    "name": "codex-sandboxing",
+    "dependencies": [
+      "anyhow",
+      "codex-network-proxy",
+      "codex-protocol",
+      "codex-utils-absolute-path",
+      "codex-utils-path-uri",
+      "codex-utils-pty",
+      "codex-windows-sandbox",
+      "dunce",
+      "libc",
+      "regex-lite",
+      "serde_json",
+      "tracing",
+      "url",
+      "which"
+    ]
+  },
+  {
+    "path": "codex-rs/secrets/Cargo.toml",
+    "name": "codex-secrets",
+    "dependencies": [
+      "age",
+      "anyhow",
+      "base64",
+      "codex-git-utils",
+      "codex-keyring-store",
+      "rand",
+      "regex",
+      "schemars",
+      "serde",
+      "serde_json",
+      "sha2",
+      "tracing"
+    ]
+  },
+  {
+    "path": "codex-rs/shell-command/Cargo.toml",
+    "name": "codex-shell-command",
+    "dependencies": [
+      "base64",
+      "codex-protocol",
+      "codex-utils-absolute-path",
+      "libc",
+      "once_cell",
+      "regex",
+      "serde",
+      "serde_json",
+      "shlex",
+      "tree-sitter",
+      "tree-sitter-bash",
+      "tree-sitter-powershell",
+      "url",
+      "which"
+    ]
+  },
+  {
+    "path": "codex-rs/shell-escalation/Cargo.toml",
+    "name": "codex-shell-escalation",
+    "dependencies": [
+      "anyhow",
+      "clap",
+      "codex-protocol",
+      "codex-utils-absolute-path",
+      "libc",
+      "serde",
+      "serde_json",
+      "socket2",
+      "tokio",
+      "tokio-util",
+      "tracing",
+      "tracing-subscriber"
+    ]
+  },
+  {
+    "path": "codex-rs/skills/Cargo.toml",
+    "name": "codex-skills",
+    "dependencies": [
+      "codex-protocol",
+      "codex-shell-command",
+      "codex-utils-absolute-path",
+      "codex-utils-path-uri",
+      "codex-utils-yaml",
+      "include_dir",
+      "serde",
+      "shlex",
+      "thiserror",
+      "tracing"
+    ]
+  },
+  {
+    "path": "codex-rs/state/Cargo.toml",
+    "name": "codex-state",
+    "dependencies": [
+      "anyhow",
+      "codex-git-utils",
+      "codex-history",
+      "codex-protocol",
+      "codex-utils-absolute-path",
+      "codex-utils-time",
+      "libc",
+      "libsqlite3-sys",
+      "log",
+      "serde",
+      "serde_json",
+      "sha2",
+      "sqlx",
+      "strum",
+      "time",
+      "tokio",
+      "tracing",
+      "tracing-subscriber",
+      "uuid"
+    ]
+  },
+  {
+    "path": "codex-rs/stdio-to-uds/Cargo.toml",
+    "name": "codex-stdio-to-uds",
+    "dependencies": [
+      "anyhow",
+      "codex-uds",
+      "tokio"
+    ]
+  },
+  {
+    "path": "codex-rs/terminal-detection/Cargo.toml",
+    "name": "codex-terminal-detection",
+    "dependencies": [
+      "tracing"
+    ]
+  },
+  {
+    "path": "codex-rs/test-binary-support/Cargo.toml",
+    "name": "codex-test-binary-support",
+    "dependencies": [
+      "codex-arg0",
+      "tempfile"
+    ]
+  },
+  {
+    "path": "codex-rs/third_party/age-0.11.5-i18n/Cargo.toml",
+    "name": "age",
+    "dependencies": [
+      "aes",
+      "aes-gcm",
+      "age-core",
+      "base64",
+      "bcrypt-pbkdf",
+      "bech32",
+      "cbc",
+      "chacha20poly1305",
+      "cipher",
+      "console",
+      "cookie-factory",
+      "ctr",
+      "curve25519-dalek",
+      "futures",
+      "hmac",
+      "i18n-embed",
+      "i18n-embed-fl",
+      "is-terminal",
+      "lazy_static",
+      "memchr",
+      "nom",
+      "num-traits",
+      "pin-project",
+      "pinentry",
+      "rand",
+      "rpassword",
+      "rsa",
+      "rust-embed",
+      "scrypt",
+      "sha2",
+      "subtle",
+      "web-sys",
+      "x25519-dalek",
+      "zeroize"
+    ]
+  },
+  {
+    "path": "codex-rs/third_party/anymap2-compat/Cargo.toml",
+    "name": "anymap2",
+    "dependencies": [
+      "anymap3"
+    ]
+  },
+  {
+    "path": "codex-rs/third_party/aws-config-1.12.0/Cargo.toml",
+    "name": "aws-config",
+    "dependencies": [
+      "aws-credential-types",
+      "aws-runtime",
+      "aws-sdk-signin",
+      "aws-sdk-sso",
+      "aws-sdk-ssooidc",
+      "aws-sdk-sts",
+      "aws-smithy-async",
+      "aws-smithy-http",
+      "aws-smithy-json",
+      "aws-smithy-runtime",
+      "aws-smithy-runtime-api",
+      "aws-smithy-schema",
+      "aws-smithy-types",
+      "aws-types",
+      "base64-simd",
+      "bytes",
+      "fastrand",
+      "hex",
+      "http",
+      "p256",
+      "rand",
+      "sha1",
+      "sha2",
+      "time",
+      "tokio",
+      "tracing",
+      "url",
+      "uuid",
+      "zeroize"
+    ]
+  },
+  {
+    "path": "codex-rs/third_party/curve25519-dalek-4.1.3/Cargo.toml",
+    "name": "curve25519-dalek",
+    "dependencies": [
+      "cfg-if",
+      "digest",
+      "ff",
+      "group",
+      "rand_core",
+      "serde",
+      "subtle",
+      "zeroize"
+    ]
+  },
+  {
+    "path": "codex-rs/third_party/getrandom-0.2.17/Cargo.toml",
+    "name": "getrandom",
+    "dependencies": [
+      "cfg-if",
+      "compiler_builtins",
+      "core"
+    ]
+  },
+  {
+    "path": "codex-rs/third_party/i18n-config-0.4.8/Cargo.toml",
+    "name": "i18n-config",
+    "dependencies": [
+      "log",
+      "serde",
+      "serde_derive",
+      "thiserror",
+      "toml",
+      "unic-langid"
+    ]
+  },
+  {
+    "path": "codex-rs/third_party/imbl-6.1.0/Cargo.toml",
+    "name": "imbl",
+    "dependencies": [
+      "arbitrary",
+      "archery",
+      "bincode",
+      "imbl-sized-chunks",
+      "proptest",
+      "quickcheck",
+      "rand_core",
+      "rand_xoshiro",
+      "rayon",
+      "refpool",
+      "serde"
+    ]
+  },
+  {
+    "path": "codex-rs/third_party/matrix-sdk-sqlite-0.18.0/Cargo.toml",
+    "name": "matrix-sdk-sqlite",
+    "dependencies": [
+      "as_variant",
+      "async-trait",
+      "deadpool",
+      "deadpool-sync",
+      "itertools",
+      "matrix-sdk-base",
+      "matrix-sdk-crypto",
+      "matrix-sdk-store-encryption",
+      "num_cpus",
+      "rmp-serde",
+      "ruma",
+      "rusqlite",
+      "serde",
+      "serde_json",
+      "serde_path_to_error",
+      "thiserror",
+      "tokio",
+      "tracing",
+      "vodozemac",
+      "zeroize"
+    ]
+  },
+  {
+    "path": "codex-rs/third_party/matrix-sdk-sqlite-0.19.1/Cargo.toml",
+    "name": "matrix-sdk-sqlite",
+    "dependencies": [
+      "as_variant",
+      "async-trait",
+      "base64",
+      "deadpool",
+      "deadpool-sync",
+      "itertools",
+      "matrix-sdk-base",
+      "matrix-sdk-crypto",
+      "matrix-sdk-store-encryption",
+      "num_cpus",
+      "rmp-serde",
+      "ruma",
+      "rusqlite",
+      "serde",
+      "serde_json",
+      "serde_path_to_error",
+      "thiserror",
+      "tokio",
+      "tracing",
+      "uniffi",
+      "vodozemac",
+      "zeroize"
+    ]
+  },
+  {
+    "path": "codex-rs/third_party/oauth2-5.0.0-time/Cargo.toml",
+    "name": "oauth2",
+    "dependencies": [
+      "base64",
+      "http",
+      "rand",
+      "reqwest",
+      "serde",
+      "serde_json",
+      "serde_path_to_error",
+      "sha2",
+      "thiserror",
+      "time",
+      "ureq",
+      "url"
+    ]
+  },
+  {
+    "path": "codex-rs/third_party/pagable-0.4.2-postcard-std/Cargo.toml",
+    "name": "pagable",
+    "dependencies": [
+      "allocative",
+      "anyhow",
+      "async-trait",
+      "blake3",
+      "bytemuck",
+      "dashmap",
+      "dupe",
+      "either",
+      "erased-serde",
+      "fancy-regex",
+      "indexmap",
+      "inventory",
+      "num-bigint",
+      "once_cell",
+      "pagable_derive",
+      "parking_lot",
+      "postcard",
+      "regex",
+      "sequence_trie",
+      "serde",
+      "serde_json",
+      "smallvec",
+      "sorted_vector_map",
+      "static_assertions",
+      "static_interner",
+      "strong_hash",
+      "take_mut",
+      "tokio",
+      "triomphe"
+    ]
+  },
+  {
+    "path": "codex-rs/third_party/rama-crypto-0.3.0-time-backport/Cargo.toml",
+    "name": "rama-crypto",
+    "dependencies": [
+      "aws-lc-rs",
+      "base64",
+      "rama-boring",
+      "rama-core",
+      "rama-net",
+      "rama-utils",
+      "rcgen",
+      "rustls-pki-types",
+      "serde",
+      "serde_json",
+      "time",
+      "webpki-root-certs",
+      "x509-parser",
+      "yasna"
+    ]
+  },
+  {
+    "path": "codex-rs/third_party/rmcp-3.9.0-time/Cargo.toml",
+    "name": "rmcp",
+    "dependencies": [
+      "async-trait",
+      "base64",
+      "bytes",
+      "futures",
+      "hmac",
+      "http",
+      "http-body",
+      "http-body-util",
+      "hyper",
+      "hyper-util",
+      "indexmap",
+      "jsonwebtoken",
+      "oauth2",
+      "pastey",
+      "pin-project-lite",
+      "process-wrap",
+      "rand",
+      "reqwest",
+      "rmcp-macros",
+      "schemars",
+      "serde",
+      "serde_json",
+      "sha2",
+      "sse-stream",
+      "thiserror",
+      "time",
+      "tokio",
+      "tokio-stream",
+      "tokio-util",
+      "tower-service",
+      "tracing",
+      "url",
+      "uuid",
+      "which",
+      "zeroize"
+    ]
+  },
+  {
+    "path": "codex-rs/third_party/secret-service-6.0.0/Cargo.toml",
+    "name": "secret-service",
+    "dependencies": [
+      "aes",
+      "cbc",
+      "futures-util",
+      "getrandom",
+      "hkdf",
+      "hybrid-array",
+      "num",
+      "openssl",
+      "serde",
+      "sha2",
+      "zbus",
+      "zruntime"
+    ]
+  },
+  {
+    "path": "codex-rs/third_party/serde-saphyr-2.0.0/Cargo.toml",
+    "name": "serde-saphyr",
+    "dependencies": [
+      "annotate-snippets",
+      "base64",
+      "encoding_rs_io",
+      "figment",
+      "figment2",
+      "garde",
+      "granit-parser",
+      "miette",
+      "nohash-hasher",
+      "num-traits",
+      "serde",
+      "serde_core",
+      "smallvec",
+      "validator",
+      "zmij"
+    ]
+  },
+  {
+    "path": "codex-rs/third_party/sqlx-sqlite-0.9.0/Cargo.toml",
+    "name": "sqlx-sqlite",
+    "dependencies": [
+      "atoi",
+      "chrono",
+      "flume",
+      "form_urlencoded",
+      "futures-channel",
+      "futures-core",
+      "futures-executor",
+      "futures-intrusive",
+      "futures-util",
+      "libsqlite3-sys",
+      "log",
+      "percent-encoding",
+      "regex",
+      "serde",
+      "sqlx-core",
+      "thiserror",
+      "time",
+      "tracing",
+      "url",
+      "uuid"
+    ]
+  },
+  {
+    "path": "codex-rs/third_party/starlark-0.14.2-blake3-backport/Cargo.toml",
+    "name": "starlark",
+    "dependencies": [
+      "allocative",
+      "anyhow",
+      "blake3",
+      "bumpalo",
+      "cmp_any",
+      "dashmap",
+      "debugserver-types",
+      "derive_more",
+      "display_container",
+      "dupe",
+      "either",
+      "erased-serde",
+      "hashbrown",
+      "indexmap",
+      "inventory",
+      "itertools",
+      "maplit",
+      "memoffset",
+      "num-bigint",
+      "num-traits",
+      "once_cell",
+      "pagable",
+      "paste",
+      "ref-cast",
+      "regex",
+      "serde",
+      "serde_json",
+      "starlark_derive",
+      "starlark_map",
+      "starlark_syntax",
+      "static_assertions",
+      "strong_hash",
+      "strsim",
+      "textwrap",
+      "thiserror"
+    ]
+  },
+  {
+    "path": "codex-rs/third_party/zbus-secret-service-keyring-store-1.0.1/Cargo.toml",
+    "name": "zbus-secret-service-keyring-store",
+    "dependencies": [
+      "keyring-core",
+      "secret-service",
+      "zbus"
+    ]
+  },
+  {
+    "path": "codex-rs/third_party/zip-9.1.3/Cargo.toml",
+    "name": "zip",
+    "dependencies": [
+      "aes",
+      "arbitrary",
+      "bitstream-io",
+      "bzip2",
+      "chrono",
+      "constant_time_eq",
+      "crc32fast",
+      "deflate64",
+      "flate2",
+      "hmac",
+      "indexmap",
+      "jiff",
+      "lzma-rust2",
+      "memchr",
+      "nt-time",
+      "pbkdf2",
+      "ppmd-rust",
+      "sha1",
+      "typed-path",
+      "zeroize",
+      "zopfli",
+      "zstd"
+    ]
+  },
+  {
+    "path": "codex-rs/thread-manager-sample/Cargo.toml",
+    "name": "codex-thread-manager-sample",
+    "dependencies": [
+      "anyhow",
+      "clap",
+      "codex-core-api",
+      "serde_json",
+      "tracing"
+    ]
+  },
+  {
+    "path": "codex-rs/thread-store/Cargo.toml",
+    "name": "codex-thread-store",
+    "dependencies": [
+      "anyhow",
+      "codex-app-server-protocol",
+      "codex-extension-items",
+      "codex-git-utils",
+      "codex-install-context",
+      "codex-otel",
+      "codex-protocol",
+      "codex-rollout",
+      "codex-state",
+      "codex-utils-absolute-path",
+      "codex-utils-path",
+      "codex-utils-path-uri",
+      "codex-utils-time",
+      "futures",
+      "pulldown-cmark",
+      "serde",
+      "serde_json",
+      "sqlx",
+      "thiserror",
+      "tokio",
+      "tracing",
+      "zstd"
+    ]
+  },
+  {
+    "path": "codex-rs/tools/Cargo.toml",
+    "name": "codex-tools",
+    "dependencies": [
+      "bitflags",
+      "codex-code-mode",
+      "codex-connectors",
+      "codex-extension-items",
+      "codex-features",
+      "codex-file-system",
+      "codex-protocol",
+      "codex-utils-absolute-path",
+      "codex-utils-output-truncation",
+      "codex-utils-string",
+      "jsonptr",
+      "rmcp",
+      "serde",
+      "serde_json",
+      "thiserror",
+      "tracing",
+      "urlencoding"
+    ]
+  },
+  {
+    "path": "codex-rs/tui/Cargo.toml",
+    "name": "codex-tui",
+    "dependencies": [
+      "anyhow",
+      "axum",
+      "base64",
+      "clap",
+      "codex-ansi-escape",
+      "codex-app-server-client",
+      "codex-app-server-protocol",
+      "codex-arg0",
+      "codex-cloud-config",
+      "codex-config",
+      "codex-connectors",
+      "codex-core-plugins",
+      "codex-exec-server",
+      "codex-features",
+      "codex-feedback",
+      "codex-file-search",
+      "codex-git-utils",
+      "codex-history",
+      "codex-http-client",
+      "codex-install-context",
+      "codex-login",
+      "codex-mcp",
+      "codex-message-history",
+      "codex-model-provider",
+      "codex-model-provider-info",
+      "codex-models-manager",
+      "codex-otel",
+      "codex-plugin",
+      "codex-protocol",
+      "codex-rollout",
+      "codex-sandboxing",
+      "codex-shell-command",
+      "codex-state",
+      "codex-terminal-detection",
+      "codex-utils-absolute-path",
+      "codex-utils-approval-presets",
+      "codex-utils-cli",
+      "codex-utils-elapsed",
+      "codex-utils-fuzzy-match",
+      "codex-utils-home-dir",
+      "codex-utils-oss",
+      "codex-utils-path",
+      "codex-utils-path-uri",
+      "codex-utils-plugins",
+      "codex-utils-sandbox-summary",
+      "codex-utils-sleep-inhibitor",
+      "codex-utils-string",
+      "codex-utils-time",
+      "codex-windows-sandbox",
+      "color-eyre",
+      "crossterm",
+      "derive_more",
+      "diffy",
+      "dirs",
+      "dunce",
+      "image",
+      "itertools",
+      "lazy_static",
+      "pathdiff",
+      "pulldown-cmark",
+      "rand",
+      "ratatui",
+      "ratatui-macros",
+      "regex-lite",
+      "rmcp",
+      "serde",
+      "serde_json",
+      "sha2",
+      "shlex",
+      "strum",
+      "strum_macros",
+      "supports-color",
+      "syntect",
+      "tempfile",
+      "textwrap",
+      "thiserror",
+      "time",
+      "tokio",
+      "tokio-stream",
+      "tokio-util",
+      "toml",
+      "tracing",
+      "tracing-appender",
+      "tracing-subscriber",
+      "two-face",
+      "unicode-segmentation",
+      "unicode-width",
+      "url",
+      "urlencoding",
+      "uuid",
+      "webbrowser"
+    ]
+  },
+  {
+    "path": "codex-rs/uds/Cargo.toml",
+    "name": "codex-uds",
+    "dependencies": [
+      "tokio"
+    ]
+  },
+  {
+    "path": "codex-rs/utils/absolute-path/Cargo.toml",
+    "name": "codex-utils-absolute-path",
+    "dependencies": [
+      "dirs",
+      "dunce",
+      "schemars",
+      "serde",
+      "ts-rs"
+    ]
+  },
+  {
+    "path": "codex-rs/utils/approval-presets/Cargo.toml",
+    "name": "codex-utils-approval-presets",
+    "dependencies": [
+      "codex-protocol"
+    ]
+  },
+  {
+    "path": "codex-rs/utils/audio/Cargo.toml",
+    "name": "codex-utils-audio",
+    "dependencies": [
+      "base64",
+      "codex-protocol",
+      "codex-utils-cache",
+      "codex-utils-string",
+      "symphonia",
+      "thiserror",
+      "tracing"
+    ]
+  },
+  {
+    "path": "codex-rs/utils/build-identity/Cargo.toml",
+    "name": "codex-utils-build-identity",
+    "dependencies": []
+  },
+  {
+    "path": "codex-rs/utils/cache/Cargo.toml",
+    "name": "codex-utils-cache",
+    "dependencies": [
+      "lru",
+      "sha1",
+      "tokio"
+    ]
+  },
+  {
+    "path": "codex-rs/utils/cargo-bin/Cargo.toml",
+    "name": "codex-utils-cargo-bin",
+    "dependencies": [
+      "assert_cmd",
+      "runfiles",
+      "thiserror"
+    ]
+  },
+  {
+    "path": "codex-rs/utils/cli/Cargo.toml",
+    "name": "codex-utils-cli",
+    "dependencies": [
+      "clap",
+      "codex-protocol",
+      "codex-shell-command",
+      "serde",
+      "toml"
+    ]
+  },
+  {
+    "path": "codex-rs/utils/elapsed/Cargo.toml",
+    "name": "codex-utils-elapsed",
+    "dependencies": []
+  },
+  {
+    "path": "codex-rs/utils/fuzzy-match/Cargo.toml",
+    "name": "codex-utils-fuzzy-match",
+    "dependencies": []
+  },
+  {
+    "path": "codex-rs/utils/home-dir/Cargo.toml",
+    "name": "codex-utils-home-dir",
+    "dependencies": [
+      "codex-utils-absolute-path",
+      "dirs"
+    ]
+  },
+  {
+    "path": "codex-rs/utils/image/Cargo.toml",
+    "name": "codex-utils-image",
+    "dependencies": [
+      "base64",
+      "codex-utils-cache",
+      "image",
+      "mime_guess",
+      "thiserror",
+      "tokio"
+    ]
+  },
+  {
+    "path": "codex-rs/utils/json-to-toml/Cargo.toml",
+    "name": "codex-utils-json-to-toml",
+    "dependencies": [
+      "serde_json",
+      "toml"
+    ]
+  },
+  {
+    "path": "codex-rs/utils/oss/Cargo.toml",
+    "name": "codex-utils-oss",
+    "dependencies": [
+      "codex-core",
+      "codex-lmstudio",
+      "codex-model-provider-info",
+      "codex-ollama"
+    ]
+  },
+  {
+    "path": "codex-rs/utils/output-truncation/Cargo.toml",
+    "name": "codex-utils-output-truncation",
+    "dependencies": [
+      "codex-protocol",
+      "codex-utils-string"
+    ]
+  },
+  {
+    "path": "codex-rs/utils/path-uri/Cargo.toml",
+    "name": "codex-utils-path-uri",
+    "dependencies": [
+      "base64",
+      "codex-utils-absolute-path",
+      "schemars",
+      "serde",
+      "thiserror",
+      "ts-rs",
+      "url",
+      "urlencoding"
+    ]
+  },
+  {
+    "path": "codex-rs/utils/path-utils/Cargo.toml",
+    "name": "codex-utils-path",
+    "dependencies": [
+      "codex-utils-absolute-path",
+      "dunce",
+      "tempfile"
+    ]
+  },
+  {
+    "path": "codex-rs/utils/plugins/Cargo.toml",
+    "name": "codex-utils-plugins",
+    "dependencies": [
+      "codex-exec-server",
+      "codex-exec-server-protocol",
+      "codex-utils-absolute-path",
+      "codex-utils-path-uri",
+      "serde",
+      "serde_json"
+    ]
+  },
+  {
+    "path": "codex-rs/utils/pty/Cargo.toml",
+    "name": "codex-utils-pty",
+    "dependencies": [
+      "anyhow",
+      "portable-pty",
+      "tokio"
+    ]
+  },
+  {
+    "path": "codex-rs/utils/readiness/Cargo.toml",
+    "name": "codex-utils-readiness",
+    "dependencies": [
+      "thiserror",
+      "time",
+      "tokio"
+    ]
+  },
+  {
+    "path": "codex-rs/utils/redacted-string/Cargo.toml",
+    "name": "codex-utils-redacted-string",
+    "dependencies": [
+      "schemars",
+      "serde"
+    ]
+  },
+  {
+    "path": "codex-rs/utils/rustls-provider/Cargo.toml",
+    "name": "codex-utils-rustls-provider",
+    "dependencies": [
+      "rustls"
+    ]
+  },
+  {
+    "path": "codex-rs/utils/sandbox-summary/Cargo.toml",
+    "name": "codex-utils-sandbox-summary",
+    "dependencies": [
+      "codex-protocol",
+      "codex-utils-absolute-path"
+    ]
+  },
+  {
+    "path": "codex-rs/utils/sleep-inhibitor/Cargo.toml",
+    "name": "codex-utils-sleep-inhibitor",
+    "dependencies": [
+      "tracing"
+    ]
+  },
+  {
+    "path": "codex-rs/utils/stream-parser/Cargo.toml",
+    "name": "codex-utils-stream-parser",
+    "dependencies": []
+  },
+  {
+    "path": "codex-rs/utils/string/Cargo.toml",
+    "name": "codex-utils-string",
+    "dependencies": [
+      "regex-lite",
+      "serde",
+      "serde_json"
+    ]
+  },
+  {
+    "path": "codex-rs/utils/template/Cargo.toml",
+    "name": "codex-utils-template",
+    "dependencies": []
+  },
+  {
+    "path": "codex-rs/utils/time/Cargo.toml",
+    "name": "codex-utils-time",
+    "dependencies": [
+      "serde",
+      "time"
+    ]
+  },
+  {
+    "path": "codex-rs/utils/yaml/Cargo.toml",
+    "name": "codex-utils-yaml",
+    "dependencies": [
+      "ryu",
+      "serde",
+      "serde-saphyr"
+    ]
+  },
+  {
+    "path": "codex-rs/v8-poc/Cargo.toml",
+    "name": "codex-v8-poc",
+    "dependencies": [
+      "v8"
+    ]
+  },
+  {
+    "path": "codex-rs/websocket-client/Cargo.toml",
+    "name": "codex-websocket-client",
+    "dependencies": [
+      "codex-http-client",
+      "futures",
+      "rustls",
+      "tokio",
+      "tokio-rustls",
+      "tokio-tungstenite",
+      "url"
+    ]
+  },
+  {
+    "path": "codex-rs/windows-sandbox-rs/Cargo.toml",
+    "name": "codex-windows-sandbox",
+    "dependencies": [
+      "anyhow",
+      "base64",
+      "codex-otel",
+      "codex-protocol",
+      "codex-utils-absolute-path",
+      "codex-utils-pty",
+      "codex-utils-string",
+      "dirs-next",
+      "dunce",
+      "glob",
+      "jiff",
+      "rand",
+      "serde",
+      "serde_json",
+      "tempfile",
+      "tokio",
+      "tracing-appender",
+      "windows"
+    ]
+  },
+  {
+    "path": "codex-rs/workload-identity/Cargo.toml",
+    "name": "codex-workload-identity",
+    "dependencies": [
+      "codex-http-client",
+      "serde",
+      "serde_json",
+      "thiserror",
+      "tokio",
+      "url"
+    ]
+  },
+  {
+    "path": "qualification/hcsn_boundary_telemetry_20261201/pen_phase_reader/Cargo.toml",
+    "name": "hepta-pen-phase-reader",
+    "dependencies": [
+      "sha2"
+    ]
+  },
+  {
+    "path": "qualification/hnmf-adversarial-reference/Cargo.toml",
+    "name": "hepta-hnmf-adversarial-reference",
+    "dependencies": [
+      "codex-hepta-cognitive-types",
+      "hnmf-reference"
+    ]
+  },
+  {
+    "path": "qualification/hnmf-contract-reference/Cargo.toml",
+    "name": "hepta-hnmf-contract-reference",
+    "dependencies": [
+      "codex-hepta-cognitive-types"
+    ]
+  },
+  {
+    "path": "qualification/hnmf-reference/Cargo.toml",
+    "name": "hepta-hnmf-reference",
+    "dependencies": [
+      "codex-hepta-cognitive-types"
+    ]
+  },
+  {
+    "path": "qualification/lane-f-shadow/Cargo.toml",
+    "name": "lane-f-shadow-qualification",
+    "dependencies": [
+      "codex-hepta-intelligence",
+      "codex-hepta-intuition",
+      "codex-hepta-learning-ledger",
+      "codex-hepta-neuron",
+      "codex-hepta-plasticity",
+      "codex-hepta-prompt-optimizer",
+      "codex-hepta-types",
+      "ed25519-dalek"
+    ]
+  },
+  {
+    "path": "qualification/wsp_hcsn_phase_repair_20261201/Cargo.toml",
+    "name": "hepta-pen-phase-reader",
+    "dependencies": [
+      "sha2"
+    ]
+  },
+  {
+    "path": "qualification/wsp_homogeneous_belief_circuit_20261201/Cargo.toml",
+    "name": "hepta-homogeneous-belief-circuit-public",
+    "dependencies": []
+  },
+  {
+    "path": "qualification/wsp_homogeneous_roundoff_20261201/Cargo.toml",
+    "name": "hepta-homogeneous-roundoff-public",
+    "dependencies": [
+      "hepta-homogeneous-belief-circuit-public"
+    ]
+  },
+  {
+    "path": "qualification/wsp_native_dyadic_endpoint_reserve_20261201/Cargo.toml",
+    "name": "hepta-renewal-dyadic-endpoint-reserve-research",
+    "dependencies": []
+  },
+  {
+    "path": "qualification/wsp_scalenet_selector_affine_20261130/Cargo.toml",
+    "name": "selector-affine",
+    "dependencies": []
+  },
+  {
+    "path": "research/rrsnn_v4/hepta/Cargo.toml",
+    "name": "hepta-rrsnn-native-research",
+    "dependencies": [
+      "codex-hepta-infer-core",
+      "codex-hepta-neuron",
+      "codex-hepta-types",
+      "serde_json"
+    ]
+  },
+  {
+    "path": "tools/argument-comment-lint/Cargo.toml",
+    "name": "argument_comment_lint",
+    "dependencies": [
+      "clippy_utils",
+      "dylint_linting"
+    ]
+  }
+]
