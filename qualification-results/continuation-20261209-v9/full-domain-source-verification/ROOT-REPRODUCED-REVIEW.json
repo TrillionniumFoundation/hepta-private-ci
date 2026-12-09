@@ -1,0 +1,90 @@
+{
+  "actual_command_costs": {
+    "ordinary_complete_action": {
+      "calls": 3,
+      "cpu_ns": 4135000,
+      "supervised_wall_ns": 20130810
+    },
+    "shared_independent_judge": {
+      "calls": 6,
+      "cpu_ns": 10648000,
+      "supervised_wall_ns": 61304790
+    },
+    "shared_source_identity": {
+      "calls": 12,
+      "cpu_ns": 18084000,
+      "supervised_wall_ns": 94223586
+    }
+  },
+  "actual_git_statuses_checked": 21,
+  "archive_sha256": "e5434af38d03e1e72490b950b39504d644f155995883bbec354e863e6d3ca2d5",
+  "cases": [
+    {
+      "branches": [
+        {
+          "complete": false,
+          "head": "baseline",
+          "omissions": 24
+        }
+      ],
+      "changed_crates": 9,
+      "cochange": true,
+      "complete_paths": 29,
+      "event_id": "evt-0298"
+    },
+    {
+      "branches": [
+        {
+          "complete": false,
+          "head": "baseline",
+          "omissions": 23
+        }
+      ],
+      "changed_crates": 6,
+      "cochange": true,
+      "complete_paths": 24,
+      "event_id": "evt-0306"
+    },
+    {
+      "branches": [
+        {
+          "complete": true,
+          "head": "selected",
+          "omissions": 0
+        },
+        {
+          "complete": true,
+          "head": "baseline",
+          "omissions": 0
+        }
+      ],
+      "changed_crates": 1,
+      "cochange": false,
+      "complete_paths": 1,
+      "event_id": "evt-0365"
+    }
+  ],
+  "independent_tree_pairs": 3,
+  "members_checked": 169,
+  "new_fit_calls": 0,
+  "new_git_calls": 0,
+  "new_independent_samples": 0,
+  "new_model_calls": 0,
+  "passed": true,
+  "review_cpu_ns_before_report": 21897108,
+  "review_wall_ns_before_report": 22687749,
+  "schema": "hepta.full-domain-credit-independent-review.v1",
+  "scope": "Existing sealed task outputs, complete registered Git trees and observed actual command costs.",
+  "sealed_branches": 4,
+  "shared_deadlines": 1,
+  "shared_trusted_components": [
+    "Git executable",
+    "Git object formats",
+    "original Git object stores",
+    "filesystem"
+  ],
+  "whole_child_cpu_ns": 32881000,
+  "whole_parent_cpu_ns_before_report": 160596644,
+  "whole_service_cpu_ns_from_journal": null,
+  "whole_wall_ns_before_report": 587630099
+}
