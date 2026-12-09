@@ -1,0 +1,132 @@
+{
+  "archive": {
+    "bytes": 79120,
+    "members": 30,
+    "path": "NATIVE_AND_BACKEND_ORIGINALS.tar.gz",
+    "recursive_secret_scan_on_text": true,
+    "sha256": "3e4d228f834d8560136de65975fe613ec78ee7c1acb7ba4b79191b9b20314aa5"
+  },
+  "dataset_blob": "25b46d384bf81f8399188500ea54917bb49d8890",
+  "dataset_commit": "8957207b78d6ccd1b4654a9dd9c9041b657478ab",
+  "dataset_license": "CC0",
+  "frozen_sha256": "f10128072abfb31589cb90486f23fd862ffd297410f8ce1b9198761a6e2dcc53",
+  "kaggle": {
+    "collect_seconds": 76.66210412979126,
+    "execute_seconds": 84.22346837597433,
+    "kaggle_kernel": 150656412,
+    "observed_original_states": [
+      "RUNNING",
+      "RECONCILIATION_REQUIRED: TRANSPORT_ERROR",
+      "REMOTE_TERMINAL",
+      "COLLECTED"
+    ],
+    "original_request": "hepta-table-evidence-043f-20261209-v1",
+    "payload": {
+      "backend": "heptaruntime-kaggle-t4",
+      "candidate_directories": [
+        "/kaggle/input/models/qwen-lm/qwen-3/transformers/0.6b/1"
+      ],
+      "declared_public_mount": "qwen-lm/qwen-3/transformers/0.6b/1",
+      "error": "tokenizer_config.json",
+      "error_type": "AssertionError",
+      "file_limit": [
+        -1,
+        -1
+      ],
+      "forward_completions": 0,
+      "forward_starts": 0,
+      "packages": {
+        "numpy": "2.1.3",
+        "tokenizers": "0.23.3",
+        "torch": "2.11.0+cpu",
+        "transformers": "5.20.2"
+      },
+      "seconds": 62.41412615776062,
+      "source_sha256": {
+        "PLAN.md": "240a156d83d76502c7b0f064d53245e16ee155e3e146be2219dfb53c745e6de7",
+        "freeze.py": "e915950d4bb6844f97256e9ebb0e9739aac07b9b6da2903b337d64d8d8dc5d40",
+        "model-pin.json": "a0d5b75d1700e2857f7cfb1b95209059a4823c24d34fc2340fe6a9412ce21632",
+        "run_model.py": "8b66c050040a0acff847f8e5ad8bb7f8487153bf710074d00a2eb3819e4ce736",
+        "source/penguins.csv": "f204db2c753b0937caac3cb35258562c14f073e4bbc76be24b4c51ce22767a93",
+        "tasks.json": "67f34a5dacea4a01a591520df5f588c115ee4dc8779cb29f7bf20467cd130b27"
+      },
+      "start_wall": 1796786828.7368865,
+      "status": "unavailable_or_failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/hepta-source-17zew5zx/train.py\", line 26, in <module>\n    run(candidates[0],D/'results','gpu')\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kaggle/working/table_query/run_model.py\", line 50, in run\n    assert p.stat().st_size==row['bytes'] and file_sha(p)==row['sha256'],name\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: tokenizer_config.json\n"
+    },
+    "plan_seconds": 8.877866068971343,
+    "source_code_archive_sha256": "b6644bfd325834fd7a3792d2497284bd761ab71d11b150a5291ee1685f493693",
+    "state": "COLLECTED",
+    "terminal": {
+      "accelerator_execution_verification": "requires_task_specific_artifact",
+      "accelerator_requested": "T4",
+      "compute_succeeded": true,
+      "provider_terminal_state": "COMPLETE"
+    },
+    "version": 1
+  },
+  "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "original_cpu_run": {
+    "costs": {
+      "actual_forwards": 240,
+      "actual_tool_reads": 160,
+      "constrained_outputs": 240,
+      "cpu_s": 993.358675102,
+      "cuda_peak_allocated": null,
+      "input_tokens": 70419,
+      "linux_peak_rss_kib": 4789556,
+      "model_observed_hooks": {
+        "head": 240,
+        "model": 240
+      },
+      "wall_s": 747.9882347959792
+    },
+    "model": {
+      "allowed_token_ids": {
+        "A": [
+          32
+        ],
+        "B": [
+          33
+        ],
+        "C": [
+          34
+        ],
+        "D": [
+          35
+        ],
+        "L": [
+          43
+        ],
+        "S": [
+          50
+        ]
+      },
+      "architecture": "x86_64",
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "gpu": null,
+      "lm_head_class": "Linear",
+      "model_class": "Qwen3ForCausalLM",
+      "model_id": "Qwen/Qwen3-0.6B",
+      "numpy": "2.1.3",
+      "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "threads": 2,
+      "tied_embeddings": true,
+      "torch": "2.11.0+cpu",
+      "transformers": "4.57.3",
+      "weight_verification_and_load_s": 6.097393314004876
+    },
+    "process": {
+      "end_unix": 1796788309.1370037,
+      "exit": 0,
+      "seconds": 755.0287317680195,
+      "start_unix": 1796787554.1082742
+    },
+    "process_job": "1a258e23cfd-e37d-1fee3"
+  },
+  "repository_base": "d6536c7976af2e99c4bd4483892f4f8d64e7ae39",
+  "weights_bytes": 1503300328,
+  "weights_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+}

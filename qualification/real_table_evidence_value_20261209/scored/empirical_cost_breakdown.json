@@ -1,0 +1,122 @@
+{
+  "all_actual_materialization": {
+    "test": {
+      "actual_sql_calls": 64,
+      "actual_sql_s": 0.0061432,
+      "cases": 32,
+      "stages": {
+        "after": {
+          "forwards": 32,
+          "input_tokens": 10606,
+          "observed_forward_process_cpu_s": 141.017237549,
+          "observed_forward_s": 71.887978543
+        },
+        "gate": {
+          "forwards": 32,
+          "input_tokens": 9824,
+          "observed_forward_process_cpu_s": 133.028857376,
+          "observed_forward_s": 68.118374516
+        },
+        "initial": {
+          "forwards": 32,
+          "input_tokens": 7712,
+          "observed_forward_process_cpu_s": 103.315432154,
+          "observed_forward_s": 52.519359718
+        }
+      }
+    },
+    "train": {
+      "actual_sql_calls": 64,
+      "actual_sql_s": 0.006841153,
+      "cases": 32,
+      "stages": {
+        "after": {
+          "forwards": 32,
+          "input_tokens": 10619,
+          "observed_forward_process_cpu_s": 158.065582001,
+          "observed_forward_s": 81.141856074
+        },
+        "gate": {
+          "forwards": 32,
+          "input_tokens": 9832,
+          "observed_forward_process_cpu_s": 151.164835795,
+          "observed_forward_s": 77.460895462
+        },
+        "initial": {
+          "forwards": 32,
+          "input_tokens": 7720,
+          "observed_forward_process_cpu_s": 122.453329224,
+          "observed_forward_s": 63.281175441
+        }
+      }
+    },
+    "validation": {
+      "actual_sql_calls": 32,
+      "actual_sql_s": 0.002814699,
+      "cases": 16,
+      "stages": {
+        "after": {
+          "forwards": 16,
+          "input_tokens": 5318,
+          "observed_forward_process_cpu_s": 68.136817984,
+          "observed_forward_s": 34.55278786
+        },
+        "gate": {
+          "forwards": 16,
+          "input_tokens": 4922,
+          "observed_forward_process_cpu_s": 63.183768479,
+          "observed_forward_s": 32.141741232
+        },
+        "initial": {
+          "forwards": 16,
+          "input_tokens": 3866,
+          "observed_forward_process_cpu_s": 49.759827003,
+          "observed_forward_s": 25.363656339
+        }
+      }
+    }
+  },
+  "counterfactual_minimum_cost_delta": {
+    "always minus never": {
+      "correct_delta": 0,
+      "input_tokens": 10606,
+      "model_forwards": 32,
+      "sum_observed_forward_s": 71.887978543,
+      "sum_observed_sql_s": 0.0030741389999999996,
+      "tool_reads": 32
+    },
+    "budget_value minus budget_entropy": {
+      "correct_delta": 0,
+      "input_tokens": 10006,
+      "model_forwards": 32,
+      "sum_observed_forward_s": 67.56054175000001,
+      "sum_observed_sql_s": 1.3907000000000069e-05,
+      "tool_reads": 0
+    },
+    "budget_value minus budget_missing": {
+      "correct_delta": 0,
+      "input_tokens": 10095,
+      "model_forwards": 32,
+      "sum_observed_forward_s": 68.03094715200001,
+      "sum_observed_sql_s": 2.3969999999999027e-06,
+      "tool_reads": 0
+    },
+    "budget_value minus budget_ordinary": {
+      "correct_delta": 0,
+      "input_tokens": 27,
+      "model_forwards": 0,
+      "sum_observed_forward_s": -0.032705679000002874,
+      "sum_observed_sql_s": 6.198599999999999e-05,
+      "tool_reads": 0
+    },
+    "ordinary_model minus never": {
+      "correct_delta": 0,
+      "input_tokens": 9824,
+      "model_forwards": 32,
+      "sum_observed_forward_s": 68.11837451600002,
+      "sum_observed_sql_s": 0.0,
+      "tool_reads": 0
+    }
+  },
+  "scope": "Stage timers start after tokenization. Policy totals use observed counterfactual phase times and exclude the Python policy evaluation/real concurrent service. The 32 training items needed all three forwards to construct the frozen supervised signals. No external monetary rate was observed."
+}

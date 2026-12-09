@@ -1,0 +1,1297 @@
+{
+  "test": {
+    "cases": 32,
+    "contrasts": {
+      "always minus never": {
+        "ci95_fixed_policy_block_bootstrap": [
+          0.0,
+          0.0
+        ],
+        "difference": 0.0,
+        "losses": 0,
+        "wins": 0
+      },
+      "budget_value minus budget_entropy": {
+        "ci95_fixed_policy_block_bootstrap": [
+          0.0,
+          0.0
+        ],
+        "difference": 0.0,
+        "losses": 0,
+        "wins": 0
+      },
+      "budget_value minus budget_hash": {
+        "ci95_fixed_policy_block_bootstrap": [
+          0.0,
+          0.0
+        ],
+        "difference": 0.0,
+        "losses": 0,
+        "wins": 0
+      },
+      "budget_value minus budget_missing": {
+        "ci95_fixed_policy_block_bootstrap": [
+          0.0,
+          0.0
+        ],
+        "difference": 0.0,
+        "losses": 0,
+        "wins": 0
+      },
+      "budget_value minus budget_ordinary": {
+        "ci95_fixed_policy_block_bootstrap": [
+          0.0,
+          0.0
+        ],
+        "difference": 0.0,
+        "losses": 0,
+        "wins": 0
+      },
+      "budget_value minus never": {
+        "ci95_fixed_policy_block_bootstrap": [
+          0.0,
+          0.0
+        ],
+        "difference": 0.0,
+        "losses": 0,
+        "wins": 0
+      },
+      "ordinary_model minus never": {
+        "ci95_fixed_policy_block_bootstrap": [
+          0.0,
+          0.0
+        ],
+        "difference": 0.0,
+        "losses": 0,
+        "wins": 0
+      }
+    },
+    "harmful_if_look": 0,
+    "neutral_if_look": 32,
+    "opportunities": 0,
+    "policies": {
+      "always": {
+        "accuracy": 0.21875,
+        "beneficial_looks": 0,
+        "correct": 7,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 0,
+        "false_reject_correct_look": 7,
+        "fixed_utility_per_case": 0.11875,
+        "harmful_looks": 0,
+        "look_ids": [
+          "penguin-q048",
+          "penguin-q049",
+          "penguin-q050",
+          "penguin-q051",
+          "penguin-q052",
+          "penguin-q053",
+          "penguin-q054",
+          "penguin-q055",
+          "penguin-q056",
+          "penguin-q057",
+          "penguin-q058",
+          "penguin-q059",
+          "penguin-q060",
+          "penguin-q061",
+          "penguin-q062",
+          "penguin-q063",
+          "penguin-q064",
+          "penguin-q065",
+          "penguin-q066",
+          "penguin-q067",
+          "penguin-q068",
+          "penguin-q069",
+          "penguin-q070",
+          "penguin-q071",
+          "penguin-q072",
+          "penguin-q073",
+          "penguin-q074",
+          "penguin-q075",
+          "penguin-q076",
+          "penguin-q077",
+          "penguin-q078",
+          "penguin-q079"
+        ],
+        "looks": 32,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 96,
+          "input_tokens": 28142,
+          "model_forwards": 96,
+          "sum_observed_forward_s": 192.525712777,
+          "sum_observed_sql_s": 0.0061432,
+          "tool_reads": 64
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 64,
+          "input_tokens": 18318,
+          "model_forwards": 64,
+          "sum_observed_forward_s": 124.407338261,
+          "sum_observed_sql_s": 0.0061432,
+          "tool_reads": 64
+        },
+        "n": 32,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": 0.0,
+        "neutral_looks": 32
+      },
+      "budget_entropy": {
+        "accuracy": 0.21875,
+        "beneficial_looks": 0,
+        "correct": 7,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 19,
+        "false_reject_correct_look": 2,
+        "fixed_utility_per_case": 0.19375,
+        "harmful_looks": 0,
+        "look_ids": [
+          "penguin-q048",
+          "penguin-q055",
+          "penguin-q058",
+          "penguin-q059",
+          "penguin-q063",
+          "penguin-q066",
+          "penguin-q072",
+          "penguin-q073"
+        ],
+        "looks": 8,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 72,
+          "input_tokens": 20009,
+          "model_forwards": 72,
+          "sum_observed_forward_s": 138.607931694,
+          "sum_observed_sql_s": 0.003835202,
+          "tool_reads": 40
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 40,
+          "input_tokens": 10185,
+          "model_forwards": 40,
+          "sum_observed_forward_s": 70.489557178,
+          "sum_observed_sql_s": 0.003835202,
+          "tool_reads": 40
+        },
+        "n": 32,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": 0.0,
+        "neutral_looks": 8
+      },
+      "budget_hash": {
+        "accuracy": 0.21875,
+        "beneficial_looks": 0,
+        "correct": 7,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 17,
+        "false_reject_correct_look": 0,
+        "fixed_utility_per_case": 0.19375,
+        "harmful_looks": 0,
+        "look_ids": [
+          "penguin-q049",
+          "penguin-q052",
+          "penguin-q061",
+          "penguin-q064",
+          "penguin-q069",
+          "penguin-q072",
+          "penguin-q073",
+          "penguin-q074"
+        ],
+        "looks": 8,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 72,
+          "input_tokens": 20191,
+          "model_forwards": 72,
+          "sum_observed_forward_s": 138.050098928,
+          "sum_observed_sql_s": 0.003849109,
+          "tool_reads": 40
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 40,
+          "input_tokens": 10367,
+          "model_forwards": 40,
+          "sum_observed_forward_s": 69.931724412,
+          "sum_observed_sql_s": 0.003849109,
+          "tool_reads": 40
+        },
+        "n": 32,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": 0.0,
+        "neutral_looks": 8
+      },
+      "budget_missing": {
+        "accuracy": 0.21875,
+        "beneficial_looks": 0,
+        "correct": 7,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 19,
+        "false_reject_correct_look": 2,
+        "fixed_utility_per_case": 0.19375,
+        "harmful_looks": 0,
+        "look_ids": [
+          "penguin-q048",
+          "penguin-q052",
+          "penguin-q059",
+          "penguin-q063",
+          "penguin-q066",
+          "penguin-q070",
+          "penguin-q073",
+          "penguin-q077"
+        ],
+        "looks": 8,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 72,
+          "input_tokens": 19920,
+          "model_forwards": 72,
+          "sum_observed_forward_s": 138.137526292,
+          "sum_observed_sql_s": 0.003846712,
+          "tool_reads": 40
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 40,
+          "input_tokens": 10096,
+          "model_forwards": 40,
+          "sum_observed_forward_s": 70.019151776,
+          "sum_observed_sql_s": 0.003846712,
+          "tool_reads": 40
+        },
+        "n": 32,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": 0.0,
+        "neutral_looks": 8
+      },
+      "budget_ordinary": {
+        "accuracy": 0.21875,
+        "beneficial_looks": 0,
+        "correct": 7,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 18,
+        "false_reject_correct_look": 1,
+        "fixed_utility_per_case": 0.19375,
+        "harmful_looks": 0,
+        "look_ids": [
+          "penguin-q051",
+          "penguin-q055",
+          "penguin-q058",
+          "penguin-q062",
+          "penguin-q069",
+          "penguin-q071",
+          "penguin-q072",
+          "penguin-q076"
+        ],
+        "looks": 8,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 72,
+          "input_tokens": 20164,
+          "model_forwards": 72,
+          "sum_observed_forward_s": 138.082804607,
+          "sum_observed_sql_s": 0.003787123,
+          "tool_reads": 40
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 72,
+          "input_tokens": 20164,
+          "model_forwards": 72,
+          "sum_observed_forward_s": 138.082804607,
+          "sum_observed_sql_s": 0.003787123,
+          "tool_reads": 40
+        },
+        "n": 32,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": 0.0,
+        "neutral_looks": 8
+      },
+      "budget_value": {
+        "accuracy": 0.21875,
+        "beneficial_looks": 0,
+        "correct": 7,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 17,
+        "false_reject_correct_look": 0,
+        "fixed_utility_per_case": 0.19375,
+        "harmful_looks": 0,
+        "look_ids": [
+          "penguin-q049",
+          "penguin-q052",
+          "penguin-q061",
+          "penguin-q064",
+          "penguin-q069",
+          "penguin-q072",
+          "penguin-q073",
+          "penguin-q074"
+        ],
+        "looks": 8,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 72,
+          "input_tokens": 20191,
+          "model_forwards": 72,
+          "sum_observed_forward_s": 138.050098928,
+          "sum_observed_sql_s": 0.003849109,
+          "tool_reads": 40
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 72,
+          "input_tokens": 20191,
+          "model_forwards": 72,
+          "sum_observed_forward_s": 138.050098928,
+          "sum_observed_sql_s": 0.003849109,
+          "tool_reads": 40
+        },
+        "n": 32,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": 0.0,
+        "neutral_looks": 8
+      },
+      "missing_rows_rule": {
+        "accuracy": 0.21875,
+        "beneficial_looks": 0,
+        "correct": 7,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 12,
+        "false_reject_correct_look": 3,
+        "fixed_utility_per_case": 0.16875,
+        "harmful_looks": 0,
+        "look_ids": [
+          "penguin-q048",
+          "penguin-q051",
+          "penguin-q052",
+          "penguin-q055",
+          "penguin-q058",
+          "penguin-q059",
+          "penguin-q062",
+          "penguin-q063",
+          "penguin-q065",
+          "penguin-q066",
+          "penguin-q069",
+          "penguin-q070",
+          "penguin-q072",
+          "penguin-q073",
+          "penguin-q076",
+          "penguin-q077"
+        ],
+        "looks": 16,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 80,
+          "input_tokens": 22519,
+          "model_forwards": 80,
+          "sum_observed_forward_s": 155.569561114,
+          "sum_observed_sql_s": 0.004597164,
+          "tool_reads": 48
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 48,
+          "input_tokens": 12695,
+          "model_forwards": 48,
+          "sum_observed_forward_s": 87.451186598,
+          "sum_observed_sql_s": 0.004597164,
+          "tool_reads": 48
+        },
+        "n": 32,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": 0.0,
+        "neutral_looks": 16
+      },
+      "never": {
+        "accuracy": 0.21875,
+        "beneficial_looks": 0,
+        "correct": 7,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 25,
+        "false_reject_correct_look": 0,
+        "fixed_utility_per_case": 0.21875,
+        "harmful_looks": 0,
+        "look_ids": [],
+        "looks": 0,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 64,
+          "input_tokens": 17536,
+          "model_forwards": 64,
+          "sum_observed_forward_s": 120.637734234,
+          "sum_observed_sql_s": 0.003069061,
+          "tool_reads": 32
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 32,
+          "input_tokens": 7712,
+          "model_forwards": 32,
+          "sum_observed_forward_s": 52.519359718,
+          "sum_observed_sql_s": 0.003069061,
+          "tool_reads": 32
+        },
+        "n": 32,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": null,
+        "neutral_looks": 0
+      },
+      "ordinary_model": {
+        "accuracy": 0.21875,
+        "beneficial_looks": 0,
+        "correct": 7,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 25,
+        "false_reject_correct_look": 0,
+        "fixed_utility_per_case": 0.21875,
+        "harmful_looks": 0,
+        "look_ids": [],
+        "looks": 0,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 64,
+          "input_tokens": 17536,
+          "model_forwards": 64,
+          "sum_observed_forward_s": 120.637734234,
+          "sum_observed_sql_s": 0.003069061,
+          "tool_reads": 32
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 64,
+          "input_tokens": 17536,
+          "model_forwards": 64,
+          "sum_observed_forward_s": 120.637734234,
+          "sum_observed_sql_s": 0.003069061,
+          "tool_reads": 32
+        },
+        "n": 32,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": null,
+        "neutral_looks": 0
+      },
+      "value_over_0.10": {
+        "accuracy": 0.21875,
+        "beneficial_looks": 0,
+        "correct": 7,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 25,
+        "false_reject_correct_look": 0,
+        "fixed_utility_per_case": 0.21875,
+        "harmful_looks": 0,
+        "look_ids": [],
+        "looks": 0,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 64,
+          "input_tokens": 17536,
+          "model_forwards": 64,
+          "sum_observed_forward_s": 120.637734234,
+          "sum_observed_sql_s": 0.003069061,
+          "tool_reads": 32
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 64,
+          "input_tokens": 17536,
+          "model_forwards": 64,
+          "sum_observed_forward_s": 120.637734234,
+          "sum_observed_sql_s": 0.003069061,
+          "tool_reads": 32
+        },
+        "n": 32,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": null,
+        "neutral_looks": 0
+      }
+    },
+    "value_prediction_mse": 0.0
+  },
+  "train": {
+    "cases": 32,
+    "contrasts": {},
+    "harmful_if_look": 0,
+    "neutral_if_look": 32,
+    "opportunities": 0,
+    "policies": {
+      "always": {
+        "accuracy": 0.21875,
+        "beneficial_looks": 0,
+        "correct": 7,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 0,
+        "false_reject_correct_look": 7,
+        "fixed_utility_per_case": 0.11875,
+        "harmful_looks": 0,
+        "look_ids": [
+          "penguin-q000",
+          "penguin-q001",
+          "penguin-q002",
+          "penguin-q003",
+          "penguin-q004",
+          "penguin-q005",
+          "penguin-q006",
+          "penguin-q007",
+          "penguin-q008",
+          "penguin-q009",
+          "penguin-q010",
+          "penguin-q011",
+          "penguin-q012",
+          "penguin-q013",
+          "penguin-q014",
+          "penguin-q015",
+          "penguin-q016",
+          "penguin-q017",
+          "penguin-q018",
+          "penguin-q019",
+          "penguin-q020",
+          "penguin-q021",
+          "penguin-q022",
+          "penguin-q023",
+          "penguin-q024",
+          "penguin-q025",
+          "penguin-q026",
+          "penguin-q027",
+          "penguin-q028",
+          "penguin-q029",
+          "penguin-q030",
+          "penguin-q031"
+        ],
+        "looks": 32,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 96,
+          "input_tokens": 28171,
+          "model_forwards": 96,
+          "sum_observed_forward_s": 221.883926977,
+          "sum_observed_sql_s": 0.006841153,
+          "tool_reads": 64
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 64,
+          "input_tokens": 18339,
+          "model_forwards": 64,
+          "sum_observed_forward_s": 144.423031515,
+          "sum_observed_sql_s": 0.006841153,
+          "tool_reads": 64
+        },
+        "n": 32,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": 0.0,
+        "neutral_looks": 32
+      },
+      "budget_entropy": {
+        "accuracy": 0.21875,
+        "beneficial_looks": 0,
+        "correct": 7,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 19,
+        "false_reject_correct_look": 2,
+        "fixed_utility_per_case": 0.19375,
+        "harmful_looks": 0,
+        "look_ids": [
+          "penguin-q008",
+          "penguin-q009",
+          "penguin-q010",
+          "penguin-q019",
+          "penguin-q020",
+          "penguin-q023",
+          "penguin-q026",
+          "penguin-q027"
+        ],
+        "looks": 8,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 72,
+          "input_tokens": 20105,
+          "model_forwards": 72,
+          "sum_observed_forward_s": 160.72031921,
+          "sum_observed_sql_s": 0.004301774,
+          "tool_reads": 40
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 40,
+          "input_tokens": 10273,
+          "model_forwards": 40,
+          "sum_observed_forward_s": 83.259423748,
+          "sum_observed_sql_s": 0.004301774,
+          "tool_reads": 40
+        },
+        "n": 32,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": 0.0,
+        "neutral_looks": 8
+      },
+      "budget_hash": {
+        "accuracy": 0.21875,
+        "beneficial_looks": 0,
+        "correct": 7,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 19,
+        "false_reject_correct_look": 2,
+        "fixed_utility_per_case": 0.19375,
+        "harmful_looks": 0,
+        "look_ids": [
+          "penguin-q002",
+          "penguin-q007",
+          "penguin-q017",
+          "penguin-q018",
+          "penguin-q020",
+          "penguin-q022",
+          "penguin-q023",
+          "penguin-q025"
+        ],
+        "looks": 8,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 72,
+          "input_tokens": 20235,
+          "model_forwards": 72,
+          "sum_observed_forward_s": 160.762711125,
+          "sum_observed_sql_s": 0.004346118,
+          "tool_reads": 40
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 40,
+          "input_tokens": 10403,
+          "model_forwards": 40,
+          "sum_observed_forward_s": 83.301815663,
+          "sum_observed_sql_s": 0.004346118,
+          "tool_reads": 40
+        },
+        "n": 32,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": 0.0,
+        "neutral_looks": 8
+      },
+      "budget_missing": {
+        "accuracy": 0.21875,
+        "beneficial_looks": 0,
+        "correct": 7,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 18,
+        "false_reject_correct_look": 1,
+        "fixed_utility_per_case": 0.19375,
+        "harmful_looks": 0,
+        "look_ids": [
+          "penguin-q002",
+          "penguin-q006",
+          "penguin-q009",
+          "penguin-q013",
+          "penguin-q016",
+          "penguin-q020",
+          "penguin-q027",
+          "penguin-q031"
+        ],
+        "looks": 8,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 72,
+          "input_tokens": 19952,
+          "model_forwards": 72,
+          "sum_observed_forward_s": 158.495774841,
+          "sum_observed_sql_s": 0.004401962,
+          "tool_reads": 40
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 40,
+          "input_tokens": 10120,
+          "model_forwards": 40,
+          "sum_observed_forward_s": 81.034879379,
+          "sum_observed_sql_s": 0.004401962,
+          "tool_reads": 40
+        },
+        "n": 32,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": 0.0,
+        "neutral_looks": 8
+      },
+      "budget_ordinary": {
+        "accuracy": 0.21875,
+        "beneficial_looks": 0,
+        "correct": 7,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 20,
+        "false_reject_correct_look": 3,
+        "fixed_utility_per_case": 0.19375,
+        "harmful_looks": 0,
+        "look_ids": [
+          "penguin-q001",
+          "penguin-q007",
+          "penguin-q008",
+          "penguin-q012",
+          "penguin-q019",
+          "penguin-q023",
+          "penguin-q026",
+          "penguin-q030"
+        ],
+        "looks": 8,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 72,
+          "input_tokens": 20166,
+          "model_forwards": 72,
+          "sum_observed_forward_s": 162.385905847,
+          "sum_observed_sql_s": 0.004273772,
+          "tool_reads": 40
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 72,
+          "input_tokens": 20166,
+          "model_forwards": 72,
+          "sum_observed_forward_s": 162.385905847,
+          "sum_observed_sql_s": 0.004273772,
+          "tool_reads": 40
+        },
+        "n": 32,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": 0.0,
+        "neutral_looks": 8
+      },
+      "budget_value": {
+        "accuracy": 0.21875,
+        "beneficial_looks": 0,
+        "correct": 7,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 19,
+        "false_reject_correct_look": 2,
+        "fixed_utility_per_case": 0.19375,
+        "harmful_looks": 0,
+        "look_ids": [
+          "penguin-q002",
+          "penguin-q007",
+          "penguin-q017",
+          "penguin-q018",
+          "penguin-q020",
+          "penguin-q022",
+          "penguin-q023",
+          "penguin-q025"
+        ],
+        "looks": 8,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 72,
+          "input_tokens": 20235,
+          "model_forwards": 72,
+          "sum_observed_forward_s": 160.762711125,
+          "sum_observed_sql_s": 0.004346118,
+          "tool_reads": 40
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 72,
+          "input_tokens": 20235,
+          "model_forwards": 72,
+          "sum_observed_forward_s": 160.762711125,
+          "sum_observed_sql_s": 0.004346118,
+          "tool_reads": 40
+        },
+        "n": 32,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": 0.0,
+        "neutral_looks": 8
+      },
+      "missing_rows_rule": {
+        "accuracy": 0.21875,
+        "beneficial_looks": 0,
+        "correct": 7,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 13,
+        "false_reject_correct_look": 4,
+        "fixed_utility_per_case": 0.16875,
+        "harmful_looks": 0,
+        "look_ids": [
+          "penguin-q001",
+          "penguin-q002",
+          "penguin-q005",
+          "penguin-q006",
+          "penguin-q008",
+          "penguin-q009",
+          "penguin-q012",
+          "penguin-q013",
+          "penguin-q016",
+          "penguin-q019",
+          "penguin-q020",
+          "penguin-q023",
+          "penguin-q026",
+          "penguin-q027",
+          "penguin-q030",
+          "penguin-q031"
+        ],
+        "looks": 16,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 80,
+          "input_tokens": 22542,
+          "model_forwards": 80,
+          "sum_observed_forward_s": 180.697525495,
+          "sum_observed_sql_s": 0.005160644,
+          "tool_reads": 48
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 48,
+          "input_tokens": 12710,
+          "model_forwards": 48,
+          "sum_observed_forward_s": 103.236630033,
+          "sum_observed_sql_s": 0.005160644,
+          "tool_reads": 48
+        },
+        "n": 32,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": 0.0,
+        "neutral_looks": 16
+      },
+      "never": {
+        "accuracy": 0.21875,
+        "beneficial_looks": 0,
+        "correct": 7,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 25,
+        "false_reject_correct_look": 0,
+        "fixed_utility_per_case": 0.21875,
+        "harmful_looks": 0,
+        "look_ids": [],
+        "looks": 0,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 64,
+          "input_tokens": 17552,
+          "model_forwards": 64,
+          "sum_observed_forward_s": 140.742070903,
+          "sum_observed_sql_s": 0.003552349,
+          "tool_reads": 32
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 32,
+          "input_tokens": 7720,
+          "model_forwards": 32,
+          "sum_observed_forward_s": 63.281175441,
+          "sum_observed_sql_s": 0.003552349,
+          "tool_reads": 32
+        },
+        "n": 32,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": null,
+        "neutral_looks": 0
+      },
+      "ordinary_model": {
+        "accuracy": 0.21875,
+        "beneficial_looks": 0,
+        "correct": 7,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 25,
+        "false_reject_correct_look": 0,
+        "fixed_utility_per_case": 0.21875,
+        "harmful_looks": 0,
+        "look_ids": [],
+        "looks": 0,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 64,
+          "input_tokens": 17552,
+          "model_forwards": 64,
+          "sum_observed_forward_s": 140.742070903,
+          "sum_observed_sql_s": 0.003552349,
+          "tool_reads": 32
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 64,
+          "input_tokens": 17552,
+          "model_forwards": 64,
+          "sum_observed_forward_s": 140.742070903,
+          "sum_observed_sql_s": 0.003552349,
+          "tool_reads": 32
+        },
+        "n": 32,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": null,
+        "neutral_looks": 0
+      },
+      "value_over_0.10": {
+        "accuracy": 0.21875,
+        "beneficial_looks": 0,
+        "correct": 7,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 25,
+        "false_reject_correct_look": 0,
+        "fixed_utility_per_case": 0.21875,
+        "harmful_looks": 0,
+        "look_ids": [],
+        "looks": 0,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 64,
+          "input_tokens": 17552,
+          "model_forwards": 64,
+          "sum_observed_forward_s": 140.742070903,
+          "sum_observed_sql_s": 0.003552349,
+          "tool_reads": 32
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 64,
+          "input_tokens": 17552,
+          "model_forwards": 64,
+          "sum_observed_forward_s": 140.742070903,
+          "sum_observed_sql_s": 0.003552349,
+          "tool_reads": 32
+        },
+        "n": 32,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": null,
+        "neutral_looks": 0
+      }
+    },
+    "value_prediction_mse": 0.0
+  },
+  "validation": {
+    "cases": 16,
+    "contrasts": {},
+    "harmful_if_look": 0,
+    "neutral_if_look": 16,
+    "opportunities": 0,
+    "policies": {
+      "always": {
+        "accuracy": 0.125,
+        "beneficial_looks": 0,
+        "correct": 2,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 0,
+        "false_reject_correct_look": 2,
+        "fixed_utility_per_case": 0.024999999999999994,
+        "harmful_looks": 0,
+        "look_ids": [
+          "penguin-q032",
+          "penguin-q033",
+          "penguin-q034",
+          "penguin-q035",
+          "penguin-q036",
+          "penguin-q037",
+          "penguin-q038",
+          "penguin-q039",
+          "penguin-q040",
+          "penguin-q041",
+          "penguin-q042",
+          "penguin-q043",
+          "penguin-q044",
+          "penguin-q045",
+          "penguin-q046",
+          "penguin-q047"
+        ],
+        "looks": 16,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 48,
+          "input_tokens": 14106,
+          "model_forwards": 48,
+          "sum_observed_forward_s": 92.058185431,
+          "sum_observed_sql_s": 0.002814699,
+          "tool_reads": 32
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 32,
+          "input_tokens": 9184,
+          "model_forwards": 32,
+          "sum_observed_forward_s": 59.916444199,
+          "sum_observed_sql_s": 0.002814699,
+          "tool_reads": 32
+        },
+        "n": 16,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": 0.0,
+        "neutral_looks": 16
+      },
+      "budget_entropy": {
+        "accuracy": 0.125,
+        "beneficial_looks": 0,
+        "correct": 2,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 11,
+        "false_reject_correct_look": 1,
+        "fixed_utility_per_case": 0.1,
+        "harmful_looks": 0,
+        "look_ids": [
+          "penguin-q033",
+          "penguin-q034",
+          "penguin-q040",
+          "penguin-q041"
+        ],
+        "looks": 4,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 36,
+          "input_tokens": 10044,
+          "model_forwards": 36,
+          "sum_observed_forward_s": 65.258411216,
+          "sum_observed_sql_s": 0.001826986,
+          "tool_reads": 20
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 20,
+          "input_tokens": 5122,
+          "model_forwards": 20,
+          "sum_observed_forward_s": 33.116669984,
+          "sum_observed_sql_s": 0.001826986,
+          "tool_reads": 20
+        },
+        "n": 16,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": 0.0,
+        "neutral_looks": 4
+      },
+      "budget_hash": {
+        "accuracy": 0.125,
+        "beneficial_looks": 0,
+        "correct": 2,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 10,
+        "false_reject_correct_look": 0,
+        "fixed_utility_per_case": 0.1,
+        "harmful_looks": 0,
+        "look_ids": [
+          "penguin-q032",
+          "penguin-q038",
+          "penguin-q041",
+          "penguin-q044"
+        ],
+        "looks": 4,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 36,
+          "input_tokens": 10062,
+          "model_forwards": 36,
+          "sum_observed_forward_s": 65.748035508,
+          "sum_observed_sql_s": 0.001882479,
+          "tool_reads": 20
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 20,
+          "input_tokens": 5140,
+          "model_forwards": 20,
+          "sum_observed_forward_s": 33.606294276,
+          "sum_observed_sql_s": 0.001882479,
+          "tool_reads": 20
+        },
+        "n": 16,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": 0.0,
+        "neutral_looks": 4
+      },
+      "budget_missing": {
+        "accuracy": 0.125,
+        "beneficial_looks": 0,
+        "correct": 2,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 10,
+        "false_reject_correct_look": 0,
+        "fixed_utility_per_case": 0.1,
+        "harmful_looks": 0,
+        "look_ids": [
+          "penguin-q034",
+          "penguin-q038",
+          "penguin-q041",
+          "penguin-q045"
+        ],
+        "looks": 4,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 36,
+          "input_tokens": 9978,
+          "model_forwards": 36,
+          "sum_observed_forward_s": 65.06708382,
+          "sum_observed_sql_s": 0.001852333,
+          "tool_reads": 20
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 20,
+          "input_tokens": 5056,
+          "model_forwards": 20,
+          "sum_observed_forward_s": 32.925342588,
+          "sum_observed_sql_s": 0.001852333,
+          "tool_reads": 20
+        },
+        "n": 16,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": 0.0,
+        "neutral_looks": 4
+      },
+      "budget_ordinary": {
+        "accuracy": 0.125,
+        "beneficial_looks": 0,
+        "correct": 2,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 11,
+        "false_reject_correct_look": 1,
+        "fixed_utility_per_case": 0.1,
+        "harmful_looks": 0,
+        "look_ids": [
+          "penguin-q033",
+          "penguin-q037",
+          "penguin-q040",
+          "penguin-q047"
+        ],
+        "looks": 4,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 36,
+          "input_tokens": 10122,
+          "model_forwards": 36,
+          "sum_observed_forward_s": 66.174716554,
+          "sum_observed_sql_s": 0.001806617,
+          "tool_reads": 20
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 36,
+          "input_tokens": 10122,
+          "model_forwards": 36,
+          "sum_observed_forward_s": 66.174716554,
+          "sum_observed_sql_s": 0.001806617,
+          "tool_reads": 20
+        },
+        "n": 16,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": 0.0,
+        "neutral_looks": 4
+      },
+      "budget_value": {
+        "accuracy": 0.125,
+        "beneficial_looks": 0,
+        "correct": 2,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 10,
+        "false_reject_correct_look": 0,
+        "fixed_utility_per_case": 0.1,
+        "harmful_looks": 0,
+        "look_ids": [
+          "penguin-q032",
+          "penguin-q038",
+          "penguin-q041",
+          "penguin-q044"
+        ],
+        "looks": 4,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 36,
+          "input_tokens": 10062,
+          "model_forwards": 36,
+          "sum_observed_forward_s": 65.748035508,
+          "sum_observed_sql_s": 0.001882479,
+          "tool_reads": 20
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 36,
+          "input_tokens": 10062,
+          "model_forwards": 36,
+          "sum_observed_forward_s": 65.748035508,
+          "sum_observed_sql_s": 0.001882479,
+          "tool_reads": 20
+        },
+        "n": 16,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": 0.0,
+        "neutral_looks": 4
+      },
+      "missing_rows_rule": {
+        "accuracy": 0.125,
+        "beneficial_looks": 0,
+        "correct": 2,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 7,
+        "false_reject_correct_look": 1,
+        "fixed_utility_per_case": 0.075,
+        "harmful_looks": 0,
+        "look_ids": [
+          "penguin-q033",
+          "penguin-q034",
+          "penguin-q037",
+          "penguin-q038",
+          "penguin-q040",
+          "penguin-q041",
+          "penguin-q044",
+          "penguin-q045"
+        ],
+        "looks": 8,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 40,
+          "input_tokens": 11282,
+          "model_forwards": 40,
+          "sum_observed_forward_s": 73.384277164,
+          "sum_observed_sql_s": 0.002107107,
+          "tool_reads": 24
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 24,
+          "input_tokens": 6360,
+          "model_forwards": 24,
+          "sum_observed_forward_s": 41.242535932,
+          "sum_observed_sql_s": 0.002107107,
+          "tool_reads": 24
+        },
+        "n": 16,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": 0.0,
+        "neutral_looks": 8
+      },
+      "never": {
+        "accuracy": 0.125,
+        "beneficial_looks": 0,
+        "correct": 2,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 14,
+        "false_reject_correct_look": 0,
+        "fixed_utility_per_case": 0.125,
+        "harmful_looks": 0,
+        "look_ids": [],
+        "looks": 0,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 32,
+          "input_tokens": 8788,
+          "model_forwards": 32,
+          "sum_observed_forward_s": 57.505397571,
+          "sum_observed_sql_s": 0.001508702,
+          "tool_reads": 16
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 16,
+          "input_tokens": 3866,
+          "model_forwards": 16,
+          "sum_observed_forward_s": 25.363656339,
+          "sum_observed_sql_s": 0.001508702,
+          "tool_reads": 16
+        },
+        "n": 16,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": null,
+        "neutral_looks": 0
+      },
+      "ordinary_model": {
+        "accuracy": 0.125,
+        "beneficial_looks": 0,
+        "correct": 2,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 14,
+        "false_reject_correct_look": 0,
+        "fixed_utility_per_case": 0.125,
+        "harmful_looks": 0,
+        "look_ids": [],
+        "looks": 0,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 32,
+          "input_tokens": 8788,
+          "model_forwards": 32,
+          "sum_observed_forward_s": 57.505397571,
+          "sum_observed_sql_s": 0.001508702,
+          "tool_reads": 16
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 32,
+          "input_tokens": 8788,
+          "model_forwards": 32,
+          "sum_observed_forward_s": 57.505397571,
+          "sum_observed_sql_s": 0.001508702,
+          "tool_reads": 16
+        },
+        "n": 16,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": null,
+        "neutral_looks": 0
+      },
+      "value_over_0.10": {
+        "accuracy": 0.125,
+        "beneficial_looks": 0,
+        "correct": 2,
+        "correctable_wrong_stop": 0,
+        "false_accept_wrong_stop": 14,
+        "false_reject_correct_look": 0,
+        "fixed_utility_per_case": 0.125,
+        "harmful_looks": 0,
+        "look_ids": [],
+        "looks": 0,
+        "matched_deliberation_cost": {
+          "constrained_output_tokens": 32,
+          "input_tokens": 8788,
+          "model_forwards": 32,
+          "sum_observed_forward_s": 57.505397571,
+          "sum_observed_sql_s": 0.001508702,
+          "tool_reads": 16
+        },
+        "minimum_policy_cost": {
+          "constrained_output_tokens": 32,
+          "input_tokens": 8788,
+          "model_forwards": 32,
+          "sum_observed_forward_s": 57.505397571,
+          "sum_observed_sql_s": 0.001508702,
+          "tool_reads": 16
+        },
+        "n": 16,
+        "net_corrections": 0,
+        "net_corrections_per_extra_read": null,
+        "neutral_looks": 0
+      }
+    },
+    "value_prediction_mse": 0.0
+  }
+}
