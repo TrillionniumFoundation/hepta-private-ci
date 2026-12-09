@@ -1,0 +1,360 @@
+{
+  "actual_runtime_qualified": false,
+  "actual_uses": [
+    {
+      "actual_next_action": {
+        "arguments": {
+          "expected_stage_revision": 0,
+          "expected_version": 0,
+          "object_key": "a",
+          "token": "k2"
+        },
+        "operation": "stage"
+      },
+      "admission": 1796800484541,
+      "after_old": false,
+      "arithmetic": 88,
+      "enumeration": 138,
+      "expiry": 1796800488099,
+      "final_current": 1796800485846,
+      "key": "next_task_slot_01",
+      "pid": 1959399,
+      "prepared_at": 1796800483099,
+      "reads": [
+        14,
+        2,
+        1
+      ],
+      "status": "CONDITIONAL_STAGE_PROPOSAL",
+      "step": 1,
+      "worker_cpu_s": 0.27034836
+    },
+    {
+      "actual_next_action": {
+        "arguments": {
+          "object_key": "a"
+        },
+        "operation": "read"
+      },
+      "admission": 1796800496669,
+      "after_old": false,
+      "arithmetic": 88,
+      "enumeration": 138,
+      "expiry": 1796800500185,
+      "final_current": 1796800498037,
+      "key": "next_task_slot_02",
+      "pid": 1960111,
+      "prepared_at": 1796800495185,
+      "reads": [
+        14,
+        2,
+        2
+      ],
+      "status": "AWAIT_FRESH_STAGE_READ",
+      "step": 2,
+      "worker_cpu_s": 0.29712877000000004
+    },
+    {
+      "actual_next_action": {
+        "arguments": {
+          "expected_stage_revision": 1,
+          "expected_version": 0,
+          "object_key": "a"
+        },
+        "operation": "commit"
+      },
+      "admission": 1796800505666,
+      "after_old": false,
+      "arithmetic": 88,
+      "enumeration": 138,
+      "expiry": 1796800509179,
+      "final_current": 1796800506962,
+      "key": "next_task_slot_03",
+      "pid": 1960721,
+      "prepared_at": 1796800504179,
+      "reads": [
+        14,
+        2,
+        3
+      ],
+      "status": "CONDITIONAL_COMMIT_PROPOSAL",
+      "step": 3,
+      "worker_cpu_s": 0.23758448099999996
+    },
+    {
+      "actual_next_action": {
+        "arguments": {
+          "object_key": "a"
+        },
+        "operation": "read"
+      },
+      "admission": 1796800514390,
+      "after_old": false,
+      "arithmetic": 88,
+      "enumeration": 138,
+      "expiry": 1796800517931,
+      "final_current": 1796800515691,
+      "key": "next_task_slot_04",
+      "pid": 1961173,
+      "prepared_at": 1796800512931,
+      "reads": [
+        14,
+        2,
+        4
+      ],
+      "status": "AWAIT_FRESH_GOAL_READ",
+      "step": 4,
+      "worker_cpu_s": 0.23745574199999997
+    },
+    {
+      "actual_next_action": null,
+      "admission": 1796800555235,
+      "after_old": true,
+      "arithmetic": 88,
+      "enumeration": 138,
+      "expiry": 1796800558726,
+      "final_current": 1796800556567,
+      "key": "next_task_slot_05",
+      "pid": 1963573,
+      "prepared_at": 1796800553726,
+      "reads": [
+        14,
+        2,
+        5
+      ],
+      "status": "OBSERVED_GOAL_STOP",
+      "step": 5,
+      "worker_cpu_s": 0.23803710500000003
+    }
+  ],
+  "adoption": "NO_ADOPTION",
+  "all_authority_lease_ids": [
+    [
+      "research:model-retention:c4c4-fd:data:next-sql-task-v1:tool-state-memory-source",
+      "tool-model-availability:cc4fb9368b7af2efd8dd5144bacd464d8666c413469829e0d54552db28f49ae5",
+      "retained-model-use:425287763de950bc66d4ad8cafa6f4f128814142b55a4684e52969d24696c631"
+    ],
+    [
+      "research:model-retention:c4c4-fd:data:next-sql-task-v1:tool-state-memory-source",
+      "tool-model-availability:cc4fb9368b7af2efd8dd5144bacd464d8666c413469829e0d54552db28f49ae5",
+      "retained-model-use:d426542ea0e22a797ace51748477a4cf7940c8c71cee346e2c43f5416e517ef0"
+    ],
+    [
+      "research:model-retention:c4c4-fd:data:next-sql-task-v1:tool-state-memory-source",
+      "tool-model-availability:cc4fb9368b7af2efd8dd5144bacd464d8666c413469829e0d54552db28f49ae5",
+      "retained-model-use:dc32bc4e6c49e95a6fe1a8bc19d6fe7da107819177eaf67f393f4c68eb06a437"
+    ],
+    [
+      "research:model-retention:c4c4-fd:data:next-sql-task-v1:tool-state-memory-source",
+      "tool-model-availability:cc4fb9368b7af2efd8dd5144bacd464d8666c413469829e0d54552db28f49ae5",
+      "retained-model-use:833e4e98e207c1d678418dc77f279d1ce940f1ddab50edaa82326c870cd36c13"
+    ],
+    [
+      "research:model-retention:c4c4-fd:data:next-sql-task-v1:tool-state-memory-source",
+      "tool-model-availability:cc4fb9368b7af2efd8dd5144bacd464d8666c413469829e0d54552db28f49ae5",
+      "retained-model-use:c61f7c64364d2111638b68b064f1f1af857cd09cd5d5508acb05fc17355dfb7a"
+    ]
+  ],
+  "application_wall_ns": 109938487383,
+  "custody_acknowledgments": [
+    {
+      "ack": "b9a7269af4ea25397ce89ef1cb4037b4f8fd5d8f1195fe7baede3f98b37c8be2",
+      "bytes": 327063,
+      "flag": "completed_availability",
+      "report": "999f8b5d65ad279d5406f69ad0449402225a37c4538bdeebbb43453fe8391f9a"
+    },
+    {
+      "ack": "4d56bb6f8e9de26f67d96142fe400cbcf8c7fa20a0001c9a6c3d430aed5c5029",
+      "bytes": 292888,
+      "flag": "completed_inference",
+      "report": "add2ad23ab57bc08c14e3aae9db26a4af75817b8463b87f8e1613403d806cfb4"
+    },
+    {
+      "ack": "fcf026118d916e641b2c3b3a460b8cfd46a15b1c2f25719d0fbd97d2ecc23061",
+      "bytes": 297650,
+      "flag": "completed_inference",
+      "report": "83fa7c6eb714f19c25e006a2511bc5fd791351fbed00a99572247faeb232f5b6"
+    },
+    {
+      "ack": "fddd2e1fe30e1f0509c8af9403c62f26da1f6285e213494757b1e292de2af436",
+      "bytes": 305414,
+      "flag": "completed_inference",
+      "report": "8f507a2fbc5fa98f970fe2d47dcf0ee4027b4dea5134a5a5dd67c5373d4fd17e"
+    },
+    {
+      "ack": "58bd6123a386aec1aad5ce9ad83072a395e96908f0a6185f857ee5fc0870a521",
+      "bytes": 310022,
+      "flag": "completed_inference",
+      "report": "41fbf49814c90ca86de1f2c91ee9322296c001c3abd133feb8cc2f4fb459ceab"
+    },
+    {
+      "ack": "d2efae2171b99858fd180c8d10e0528675e18be4c0bc116361444da1b96a085c",
+      "bytes": 317384,
+      "flag": "completed_inference",
+      "report": "a2ef02ddfc0630740f91c796a267429549ac6ee31aa761bf8f3233a27b3b195e"
+    }
+  ],
+  "final_object": [
+    {
+      "object_key": "a",
+      "stage_revision": 2,
+      "staged_base": null,
+      "staged_value": null,
+      "value": 46,
+      "version": 1
+    }
+  ],
+  "independent_owner_refusals": [
+    {
+      "actual_owner_return": "original attempt/response do not join the actual immutable journal exposure",
+      "control": "mismatched SQL exposure"
+    },
+    {
+      "actual_owner_return": "actual current owner world differs from the pre-frozen private binding",
+      "control": "wrong environment commitment"
+    }
+  ],
+  "initial_object": [
+    {
+      "object_key": "a",
+      "stage_revision": 0,
+      "staged_base": null,
+      "staged_value": null,
+      "value": 23,
+      "version": 0
+    }
+  ],
+  "model_sha256": "c3baa4322b7ad19d79dffdc570af9f12c3219819f187505693b22593c02f34e3",
+  "namespace": "research:model-retention:c4c4-fd:data:next-sql-task-v1",
+  "native_act_granted": false,
+  "native_commands": 8,
+  "native_returns": [
+    {
+      "code": 0,
+      "label": "CREATE",
+      "pid": 1957454,
+      "wall_ns": 117718871
+    },
+    {
+      "code": 0,
+      "label": "TRAIN",
+      "pid": 1957459,
+      "wall_ns": 15203625977
+    },
+    {
+      "code": 0,
+      "label": "AVAILABLE",
+      "pid": 1958772,
+      "wall_ns": 6137069148
+    },
+    {
+      "code": 0,
+      "label": "USE-01",
+      "pid": 1959311,
+      "wall_ns": 8496147003
+    },
+    {
+      "code": 0,
+      "label": "USE-02",
+      "pid": 1959622,
+      "wall_ns": 12156057637
+    },
+    {
+      "code": 0,
+      "label": "USE-03",
+      "pid": 1960432,
+      "wall_ns": 8796513322
+    },
+    {
+      "code": 0,
+      "label": "USE-04",
+      "pid": 1960836,
+      "wall_ns": 8644142216
+    },
+    {
+      "code": 0,
+      "label": "USE-05",
+      "pid": 1963215,
+      "wall_ns": 8944961863
+    }
+  ],
+  "neural_forwards": 0,
+  "old_replay_expires_ms": 1796800548000,
+  "same_memory_and_availability_across_five": [
+    "research:model-retention:c4c4-fd:data:next-sql-task-v1:tool-state-memory-source",
+    "tool-model-availability:cc4fb9368b7af2efd8dd5144bacd464d8666c413469829e0d54552db28f49ae5"
+  ],
+  "scientific_n": 0,
+  "status": "ONE_NEXT_TASK_CONFIRMED",
+  "true_owner_steps": [
+    {
+      "observation": {
+        "outcome": {
+          "stage_revision": 0,
+          "staged_base": null,
+          "staged_value": null,
+          "status": "OBSERVED",
+          "value": 23,
+          "version": 0
+        },
+        "resolution": "new"
+      },
+      "operation": "read",
+      "source": "48d185d7d90a9b6d444818ee42e1923f1eeaae1ef5a83e6869f5265c1d335549"
+    },
+    {
+      "observation": {
+        "outcome": {
+          "stage_revision": 1,
+          "status": "ACCEPTED",
+          "version": 0
+        },
+        "resolution": "new"
+      },
+      "operation": "stage",
+      "source": "54f5ee6a23637623a2577510e83ce3a74a3955b3a5d9d83234d20f9ded1b1dd8"
+    },
+    {
+      "observation": {
+        "outcome": {
+          "stage_revision": 1,
+          "staged_base": 0,
+          "staged_value": 46,
+          "status": "OBSERVED",
+          "value": 23,
+          "version": 0
+        },
+        "resolution": "new"
+      },
+      "operation": "read",
+      "source": "e903a194e25905a1386db6349f28e65ac1d798fe424e4d8f1942b08b367b9eef"
+    },
+    {
+      "observation": {
+        "outcome": {
+          "stage_revision": 2,
+          "status": "ACCEPTED",
+          "version": 1
+        },
+        "resolution": "new"
+      },
+      "operation": "commit",
+      "source": "232bedbf0406a56fc71400472ac186937f794f0162c0ea76ee206f56759b3763"
+    },
+    {
+      "observation": {
+        "outcome": {
+          "stage_revision": 2,
+          "staged_base": null,
+          "staged_value": null,
+          "status": "OBSERVED",
+          "value": 46,
+          "version": 1
+        },
+        "resolution": "new"
+      },
+      "operation": "read",
+      "source": "0454f97f51ebc44e775e0818628980f1aeb5bb365a6cc1afb645b1883ff975cc"
+    }
+  ]
+}
