@@ -1,0 +1,25 @@
+{
+  "command": [
+    "just",
+    "test",
+    "--locked",
+    "-p",
+    "codex-hepta-infer-worker-host",
+    "--lib",
+    "neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend",
+    "--test-threads",
+    "1",
+    "--retries",
+    "0",
+    "--success-output",
+    "final"
+  ],
+  "exit": 100,
+  "seconds": 104.8,
+  "started_at_utc": "2026-12-09T13:38:04.637268+00:00",
+  "finished_at_utc": "2026-12-09T13:39:49.436015+00:00",
+  "green_source_commit": "9dedcd65f6508fc8e8a7a999e2f581cdf0d8ebbd",
+  "original_test_blob": "7c3a733f064ee837d9a7400148c1eb8fb449156a",
+  "instrumented_test_blob": "0579f96df5921a1fb8fd6a1e9e976d24a02d52ae",
+  "instrumentation": "Only phase timestamps; test assertions,64MiB ledger,60s watchdog and zero retries retained"
+}
