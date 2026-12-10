@@ -1,7 +1,8 @@
 //! Standalone shadow test. The immutable input is a vetted fixture catalog.
 //! No production grant, signed owner, IPS conversion, tool or reward path.
 #![forbid(unsafe_code)]
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
+use std::collections::BTreeSet;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct Proposal {
