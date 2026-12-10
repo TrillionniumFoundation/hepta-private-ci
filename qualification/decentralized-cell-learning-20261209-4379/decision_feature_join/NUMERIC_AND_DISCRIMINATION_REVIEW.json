@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.objective-decision.numeric-review.v1",
+  "method": "read-only algebra and Rust source review, prior to integration; no tests, compilation, solver or forward",
+  "sha256": {
+    "STATE_DISCRIMINATION_AND_INPUT_VALUE.zh-CN.md": "eac70e980554126b1a17f67590b1c1e8f447df754e6f4934bd1ddb63caa954f5",
+    "source/objective_input_decision_numeric_tests.rs": "f2c900c391b0386f6087b7d4c41f30f5bef1a041665ef58d748e5860fc87fb30",
+    "source/objective_input_decision_tests.rs": "e0b381a0d1562a500f2917d4902c6d3330607156db36a52fe2c8c05fc9cb46a6",
+    "source/objective_input_decision_statistics.rs": "789e174b577bcb3b34d6ce926be9f61124d434fda7a409b7c4b4b94b43a8ede4",
+    "codex-rs/hepta-neuron/src/cell_head.rs": "1c1f81c3dcf8e9839b1f45223272304816dc4e3625e46e68ba491f01f959a4e7"
+  },
+  "items": [
+    [
+      "PASS",
+      "single-objective degeneracy",
+      "Same semantic bytes under no collisions plus deterministic input-only frozen driver gives constant x. Driver independence is an assumption. JSON must be treated separately."
+    ],
+    [
+      "PASS",
+      "continuous ridge iff",
+      "For λ>0,N>0 with intercept unpenalized, C≻0. Completing the square yields gain ‖C^(-1/2)D‖²_F; exactly zero iff D=0 iff slope=0. Neither quantized utility nor separability follows."
+    ],
+    [
+      "PASS",
+      "integer centering",
+      "For unit one-hot, H_ba/Q²=count_a is integer. G_jb=Q sum xint_j, H_ja=Q sum xint_j 1_a. L=N H_ja−G_jb count_a=NQ²D_ja. Absolute at most 2^76, no inversion. Criterion derived; no Rust L routine tested here."
+    ],
+    [
+      "PASS",
+      "normal residual",
+      "R=(G+2Q²diag(I,0))θ−QH in Q³ units. Per entry ≤2^98+2^76+2^87<2^99. Rust uses checked signed arithmetic and checked_abs, never squares R. Nonzero residual rejects the exact optimum claim."
+    ],
+    [
+      "PASS",
+      "orientation/rounding",
+      "Cholesky uses G/Q²+2diag(I,0), H/Q² and binary64 ties-to-even quantization only on candidate. θ[mask_position][action] maps to weights[action*width+coordinate]. Native forward uses signed trunc0((bias*Q+sum xw)/Q). Row-order logits, value=0, uncertainty=0, threshold=0 imply no abstention. Head does not itself select argmax; expected logits and roster imply unique read."
+    ],
+    [
+      "PASS",
+      "two cases",
+      "One admitted row gives zero slopes and bias [0,Q]; analytic ±1 control slopes ±Q/4, intercept Q/2. Perturbing one slope by one unit yields 4Q² residual. Nonconstant control is not a second native forward or a user cohort."
+    ],
+    [
+      "PASS",
+      "population",
+      "Conditional-mean orthogonality yields squared-risk identity. Extra information helps iff conditional mean of one-hot changes on a positive-probability set. Repeated records reduce variance only if they supply additional independent or suitably weakly dependent observations, not literal copies."
+    ],
+    [
+      "PENDING_INTEGRATION",
+      "cfg(test)",
+      "Only private helpers under objective_input_decision_tests.rs::numeric, no public solver. At this review snapshot the outer module including objective_input_decision_tests.rs is absent. Verify transitive #[cfg(test)] after final assembly; the filename alone is not such a gate. Replay grants no training permission."
+    ]
+  ],
+  "runtime_claim": false
+}
