@@ -83,8 +83,14 @@ function requirePositive(value, name) {
 }
 
 function requireDigest(value, name) {
-  if (typeof value !== "string" || !DIGEST.test(value) || value === ZERO_DIGEST) {
-    throw new TypeError(`${name} must be a non-zero lowercase hexadecimal digest`);
+  if (
+    typeof value !== "string" ||
+    !DIGEST.test(value) ||
+    value === ZERO_DIGEST
+  ) {
+    throw new TypeError(
+      `${name} must be a non-zero lowercase hexadecimal digest`,
+    );
   }
   return value;
 }
@@ -109,7 +115,10 @@ function requireScalarPayload(payload) {
     ) {
       throw new TypeError("proposal.payload values must be scalar");
     }
-    if (typeof value === "string" && new TextEncoder().encode(value).byteLength > MAX_PAYLOAD_VALUE_BYTES) {
+    if (
+      typeof value === "string" &&
+      new TextEncoder().encode(value).byteLength > MAX_PAYLOAD_VALUE_BYTES
+    ) {
       throw new TypeError("proposal.payload string value is too large");
     }
     snapshot[key] = value;
@@ -129,7 +138,10 @@ function normalizeQuery(query) {
   requireRecord(query, "runtime query");
   return Object.freeze({
     moduleId: requireStableId(query.moduleId, "moduleId"),
-    expectedGeneration: requirePositive(query.expectedGeneration, "expectedGeneration"),
+    expectedGeneration: requirePositive(
+      query.expectedGeneration,
+      "expectedGeneration",
+    ),
   });
 }
 
@@ -140,7 +152,10 @@ function normalizeSnapshot(snapshot, query) {
   if (moduleId !== query.moduleId) {
     throw new TypeError("module port returned a different module identity");
   }
-  const generation = requirePositive(snapshot.generation, "snapshot.generation");
+  const generation = requirePositive(
+    snapshot.generation,
+    "snapshot.generation",
+  );
   if (generation < query.expectedGeneration) {
     throw new TypeError("module port returned a stale generation");
   }
@@ -148,7 +163,10 @@ function normalizeSnapshot(snapshot, query) {
     throw new TypeError("snapshot.lifecycle is not registered");
   }
   const revision = requirePositive(snapshot.revision, "snapshot.revision");
-  const stateDigest = requireDigest(snapshot.stateDigest, "snapshot.stateDigest");
+  const stateDigest = requireDigest(
+    snapshot.stateDigest,
+    "snapshot.stateDigest",
+  );
   if (typeof snapshot.ready !== "boolean") {
     throw new TypeError("snapshot.ready must be boolean");
   }
@@ -156,7 +174,9 @@ function normalizeSnapshot(snapshot, query) {
     ("authorityGranted" in snapshot && snapshot.authorityGranted !== false) ||
     ("directStoreWrite" in snapshot && snapshot.directStoreWrite !== false)
   ) {
-    throw new TypeError("UI snapshot cannot advertise authority or direct store access");
+    throw new TypeError(
+      "UI snapshot cannot advertise authority or direct store access",
+    );
   }
   return Object.freeze({
     moduleId,
@@ -194,7 +214,10 @@ function normalizeProposal(proposal) {
       proposal.expectedAuthorityEpoch,
       "expectedAuthorityEpoch",
     ),
-    clientRequestId: requireStableId(proposal.clientRequestId, "clientRequestId"),
+    clientRequestId: requireStableId(
+      proposal.clientRequestId,
+      "clientRequestId",
+    ),
     payload: requireScalarPayload(proposal.payload),
   });
 }
@@ -236,7 +259,10 @@ function normalizeReceipt(receipt, proposal) {
     throw new TypeError("proposal receipt regressed authority epoch");
   }
   const message = receipt.message ?? "";
-  if (typeof message !== "string" || new TextEncoder().encode(message).byteLength > MAX_MESSAGE_BYTES) {
+  if (
+    typeof message !== "string" ||
+    new TextEncoder().encode(message).byteLength > MAX_MESSAGE_BYTES
+  ) {
     throw new TypeError("receipt.message is too large");
   }
   return Object.freeze({
@@ -265,12 +291,17 @@ export function createAuthorityFreeAgentdBridge(modulePort) {
     typeof modulePort.readRuntime !== "function" ||
     typeof modulePort.submitProposal !== "function"
   ) {
-    throw new TypeError("modulePort must implement readRuntime and submitProposal");
+    throw new TypeError(
+      "modulePort must implement readRuntime and submitProposal",
+    );
   }
   return Object.freeze({
     readRuntime(query) {
       const normalizedQuery = normalizeQuery(query);
-      return normalizeSnapshot(modulePort.readRuntime(normalizedQuery), normalizedQuery);
+      return normalizeSnapshot(
+        modulePort.readRuntime(normalizedQuery),
+        normalizedQuery,
+      );
     },
     submitProposal(value) {
       const proposal = normalizeProposal(value);
@@ -278,4 +309,3 @@ export function createAuthorityFreeAgentdBridge(modulePort) {
     },
   });
 }
-

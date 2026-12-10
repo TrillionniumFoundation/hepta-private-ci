@@ -70,7 +70,8 @@ test("bridge exposes only a bounded runtime projection", () => {
 test("bridge rejects stale runtime generations", () => {
   const bridge = createAuthorityFreeAgentdBridge(fakePort());
   assert.throws(
-    () => bridge.readRuntime({ moduleId: "runtime.agentd", expectedGeneration: 5 }),
+    () =>
+      bridge.readRuntime({ moduleId: "runtime.agentd", expectedGeneration: 5 }),
     /stale generation/,
   );
 });
@@ -137,16 +138,18 @@ test("bridge rejects prototype, pointer, socket, and final-use fields", () => {
     "socket_path",
   ]) {
     assert.throws(
-      () => createAuthorityFreeAgentdBridge(fakePort()).submitProposal(
-        proposal({ payload: { [key]: "forbidden" } }),
-      ),
+      () =>
+        createAuthorityFreeAgentdBridge(fakePort()).submitProposal(
+          proposal({ payload: { [key]: "forbidden" } }),
+        ),
       /forbidden field/,
       key,
     );
     assert.throws(
-      () => createAuthorityFreeAgentdBridge(fakePort()).submitProposal(
-        proposal({ [key]: "forbidden" }),
-      ),
+      () =>
+        createAuthorityFreeAgentdBridge(fakePort()).submitProposal(
+          proposal({ [key]: "forbidden" }),
+        ),
       /forbidden field/,
       `top-level ${key}`,
     );
@@ -219,6 +222,8 @@ test("bridge rejects digest, action, receipt, and authority mismatches", () => {
 test("bridge requires a narrow module-port shape and does not expose the port", () => {
   assert.throws(() => createAuthorityFreeAgentdBridge({}), /implement/);
   const bridge = createAuthorityFreeAgentdBridge(fakePort());
-  assert.equal(Object.keys(bridge).sort().join(","), "readRuntime,submitProposal");
+  assert.equal(
+    Object.keys(bridge).sort().join(","),
+    "readRuntime,submitProposal",
+  );
 });
-
