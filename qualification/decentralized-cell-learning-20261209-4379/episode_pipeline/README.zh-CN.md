@@ -22,6 +22,8 @@
 
 完整源文件在 [source/](source/) 中。未添加依赖或修改 Cargo.lock。并行实现的 `cell_head_edit` materializer 及其 7 项新测试由相邻 `action_edit/native_materializer` 资格包管理；本目录保留共同 Linux 构建的原始收据，避免对同一构建重复计数。
 
+快照另外保留精确 `3ffe1e370c2759322f6598b1221e11e7521f4c8e` 的原 workspace 与两个所属 crate 的三份 `Cargo.toml`，让仓库 formatter 按实际 Rust 2024 edition 解析这些源文件。身份见 [FORMAT_OWNER_CONTEXT.json](validation/FORMAT_OWNER_CONTEXT.json)。`SOURCE_MANIFEST.json` 仍只列 14 份研究源文件；这三份上下文文件另由 `PACKAGE_MANIFEST.json` 绑定，没有修改依赖。该片段目录不是可独立构建的完整 workspace；重建必须在完整精确基线应用本包补丁。
+
 ## Episode 数据合同
 
 唯一入口是 `LedgerWriter::rebuild_learning_episodes_v1`，实现见 [episode_projection.rs](source/codex-rs/hepta-learning-ledger/src/episode_projection.rs)。它读取当前 owner 持有的 ledger，而不是接受任意 JSON 自称为认证轨迹。
@@ -68,6 +70,8 @@ Cohort 由可信数据 owner 供给。其 manifest 是完整性绑定，不能�
 两项 ignored 的原因不同：`feedback_projection_crash_child` 是由父测试调用的 subprocess helper；`signed_product_history_curve_append_lookup_reopen_and_exact_retry` 是显式 target-host 历史增长 benchmark。本轮没有运行后者，不能把它列为通过。
 
 随后按仓库要求完成 scoped `just fix` 和 `just fmt`，没有在 fix/fmt 后重复这些 scope tests。最初 test fixture 在两个测试模块重复加载，后改为 crate 内单例 fixture；最终 Clippy 编译过测试模块。数值 codec/provider 实现与已测版本只发生格式化。ledger 的最终格式化源码以及所有 pre-test 输入快照分别保留；[EXACT_SOURCE_SNAPSHOTS.tar.gz](validation/EXACT_SOURCE_SNAPSHOTS.tar.gz) 记录原件，不能把最终格式化源码 hash 冒充先前 binary 的源码 hash。
+
+统一交付的第一次 formatter fixture 只复制源文件、没有复制所属 Cargo 元数据，原 formatter 因而默认 Rust 2021，并在 `production.rs` 的既有 let-chain 处退出 1。[原失败回读](validation/QUALIFICATION_FORMAT_V1_FAILURE.json) 完整保留。修复仅恢复上述原 owner 上下文；随后重新执行必要格式门，并逐文件比较 SHA。没有把修改后的源码冒用为先前实测源码，也没有因此重跑 438 项 scope tests。
 
 `cell_head_policy_replay` 例子使用最终源码另行真实构建并运行。其 binary SHA256 是 `a4cfd7e51ecb41d2b8c0f20bce90ab2cf4b36c6d9cc2a8c0d1a362bbcb1cf2f8`。sibling materializer 使用的是更早已编译 binary `f4f2721a1405799d2188b03c0e9d3c0d99a1a19f09277f955f6312eb674dfca7`，有独立 pre-format 来源证据。
 

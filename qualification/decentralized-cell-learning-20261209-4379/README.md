@@ -1,6 +1,6 @@
 # Hepta 去中心化 Cell 学习：研究原件与准入部件
 
-本目录固定了此次审计得到的可复算研究材料：线性权重编辑的可行性内核、已有 SCAN 实验的完整 BP 对照、Cell 路由与 Circuit 稳定性推导，以及一个冻结 HIA 整数检查程序的正式证明与原生执行。当前交付属于 qualification 研究组件，尚未连接生产 Cell、在线训练入口或链上奖励。
+本目录固定了此次审计得到的可复算研究材料：线性权重编辑内核、已有 SCAN 实验的完整 BP 对照、实际 Q24 CellHead 编辑与 Circuit 冷恢复、Cell 路由稳定性推导，以及一个冻结 HIA 整数检查程序的正式证明与原生执行。新增 Rust Episode/策略 artifact 接口以源码和补丁供审阅；本 PR 的全部变更仍限于 qualification 目录，未激活生产在线训练入口或链上奖励。
 
 仓库基线为 `7b19b2269f57776d464d0f5364dd601a2765ba2b`。所有修改限于本目录。相邻的链侧研究改动在 [Trillionnium-Chain draft PR #1090](https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1090)，其准入与共识边界应单独审阅；[原发布回读](audit/chain_publication/PUBLISH_DELIVERY.json) 固定 head `e88f40b549bc7ed5c27157279fb11ee54b516926`、tree `48166a8ad5eb9c712826829a11cdadc969d7a839`，该 PR 的目标是已有研究分支，未激活 main。
 
@@ -9,20 +9,34 @@
 | 组件 | 已完成的工作 | 证据边界 |
 |---|---|---|
 | 固定特征权重编辑 | 最小范数精确解、不可行性见证、Rust checked-i128 内核、独立 Fraction oracle；当前格式化源码通过 Rust 8 项、Python 13 项、相同冻结 153 例跨语言对照 | 有限固定特征与有限 guard；整数容量超限为不确定。零模型调用的代数检查不能代表训练速度或全局保留 |
+| 实际 CellHead / Circuit | LP、SLSQP、整数构造、r=32 四种候选的完整参数材料化、独立进程 head replay、SQLite Circuit 恢复和实际 child 执行均通过 | 同一组已曝光的 16 个开发状态；历史结果查表 11/16→12/16 不代表新任务执行、独立泛化或用户收益 |
+| 原点合同整数最优性 | 精确必要下界与实际可行整数解在 L∞=11,442,199 Q24 单位相等；保留 11 次构造尝试和完整 SMT 的 60 秒 UNKNOWN | 仅对冻结 mask、点合同和原生整数语义成立；固定候选 SAT 不单独证明全局最优 |
+| r=32 特征域 | 取回实际参数后，对全部 3,072 维整数 feature box 证明 guard、target 和 child margin；独立身份替换控制已补强 | 最大参数增量 11,501,740；约束更强，未证明该新合同最优性，也未证明原始 prompt 到 feature 距离的稳定性 |
+| Episode / 策略 artifact | 实际 CellHead codec、holdout provider、sealed Episode 投影和真实 artifact 冷解码；共同构建为 438 passed、2 skipped，另有 32 次实际 head 读出 | 原始动作前语义正文与真实 encoder 的生产来源绑定仍需接入；缺失 teacher 完整行为分布不会被补造 |
 | 公开 SCAN 对照 | 回收三种 BP 方法的完整终态、24 次 checkpoint check、原预测与标签；独立复算 2,199 项身份、算术及数组断言 | 803,975 参数的公开单实例；2,568 新任务、1,000 旧任务。2,199 是断言数，不能当作新增模型样本 |
 | Circuit 数学 | softmax 混合增益上界、共同参考点与延迟历史收缩、保持路由总质量的 clone 分裂、删除扰动上界、编辑向 DAG/固定点/argmax 的传播界 | 依赖已声明的域、增益、共同加权范数、调度和延迟假设；没有把这些假设当作真实模型已具备的性质 |
 | HIA `row_gain` | 同一 Core/object/ELF 的独立精确证明、35 例原生控制与正式服务的三项 claim；正式 baseline/candidate 各完成同一 35 例 | `outcome=unchanged`、`adopted=false`。证明对象是一个固定整数检查函数，未证明学习收益或代码优化 |
 | 网络增长与 PoUW | 固定函数空间的 oracle 增益、非 IID 联邦 ridge 充分统计、功能新颖度、条件性单调采用的限定推导 | 能力真实性、长期净效用、隐私和共识激励仍需集成与科学验证；可观察轨迹不足以唯一识别 teacher 的内部机制 |
+| 学习信用与共识进展 | 有界效用的总改善信用上限、严格正学习进展不存在普适保证、明确 Bernoulli 子模型的信息成本、条件全窗口诚实进展界 | 四个命题有明确前提；固定 Chain 配置的 13 项联合共识义务仍 open，未改变 HOLD_NO_GO 或 production_activation=false |
 
 ## 阅读入口
 
 - [线性编辑推导](weight_space/WSP_ADMISSIBILITY.zh-CN.md)、[当前源码冻结](weight_space/SOURCE_FREEZE.json)、[当前格式化源码实测资格](weight_space/native_formatted_v1/FORMATTED_NATIVE_QUALIFICATION.json)。
+- [Q24 实际反馈编辑总览](action_edit/README.zh-CN.md)、[整数最优性完整推导](action_edit/independent_review/INTEGER_OPTIMUM_PROOF.zh-CN.md)、[原生材料化与 Circuit 原件](action_edit/native_materializer/README.zh-CN.md)。
+- [全维度 r=32 推导](action_edit/Q24_ROBUST_EDIT_DERIVATION.zh-CN.md)、[真实参数域复核源码](action_edit/verify_robust_native.py)、[Episode 与策略 artifact 接口](episode_pipeline/README.zh-CN.md)。
 - [完整 BP 结果、成本与公平性分析](bp_comparison/BP_COMPLETED_COMPARISON.zh-CN.md)、[2,199 项原始独立审阅](bp_comparison/BP_COMPLETE_INDEPENDENT_REVIEW.json)。
 - [路由与异步收缩](circuit/router_gain_derivation.zh-CN.md)、[编辑误差传播](circuit/edit_circuit_perturbation.zh-CN.md)、[HIA 正式结果与信任边界](circuit/hia_closure/STATUS.zh-CN.md)。
 - [网络增长和 PoUW 设计](design/NETWORK_GROWTH_AND_POUW.zh-CN.md)、[Cell/Circuit 源码映射](audit/cell_circuit_source_map.zh-CN.md)、[链侧审计](audit/CHAIN_AUDIT.zh-CN.md)。
+- [学习增长、验证成本与持续共识信用](protocol_math/LEARNING_PROGRESS_AND_CREDIT.zh-CN.md)、[固定 Chain 配置原件](protocol_math/CHAIN_JOINT_CONSENSUS_SNAPSHOT.json)。
 - [权重编辑剩余条件](weight_space/component_blockers.json)、[Circuit 剩余条件](circuit/component_blockers.json)、[独立审阅](independent_review/)。这些组件清单保留具体的科学、集成和协议边界。
 
 ## 当前源码与历史执行身份
+
+新增 `action_edit/` 保留首次 LP 与早期 feature-envelope 源码，当前版本重新计算实际 head 身份，拒绝替换权重但沿用 claimed digest 的输入。LP 与 SLSQP 的同约束比较逐元素核对同一 A、b、bounds、c；SLSQP 使用预先固定的零增量初值，HiGHS 使用原生初始化。两者均通过原整数门，但浮点目标和量化后的增量不同。六组 Adam 的损失不同，原失败原件不能用来推出 BP 普遍无效或通用训练加速。
+
+原点合同与 r=32 合同分别列出数学结论。后者对实际 head 的最大 guard score 漂移上界为 4,194,286 Q24 单位，guard margin 下界 801、target margin 下界 66,335、child margin 下界 29,469。这些界位于冻结 encoder 的整数坐标域中。四份候选各自的实际 head、请求和完整进程成本在 `action_edit/native_materializer/`，不同候选和反复 replay 的成本不混作一次训练或新样本。
+
+`episode_pipeline/` 保存 14 份最终 Rust 源文件、五个顺序可审补丁、实际构建原件和失败历史。438 passed、2 skipped 是与 sibling materializer 共享构建的 scope test 总数，只计一次；格式化前 binary 与最终格式化源码的身份分开保存。后续 artifact replay 使用另行真实构建的最终 binary，原件记录这 32 次 head 读出，没有为格式化重新执行 scope tests。
 
 `weight_space/` 顶层的三个 Rust 文件是通过仓库 formatter 后重新编译、重新验证的当前入口；Python oracle 维持 v3 原字节。新资格没有复用旧二进制的身份。
 
@@ -104,7 +118,9 @@ HIA 正式资格依赖冻结的 installed checker、Safe Core/x86/ELF 模型、Z
 
 `SOURCE_MANIFEST.json` 是当前目录的最终身份清单；`INITIAL_COPY_MANIFEST.json` 与 `ASSEMBLY_COPY_RECORD.json` 记录历史复制事件，早期 destination 的摘要可能被后续明确记录的版本取代。原件中的绝对路径和旧状态保持原样，阅读时以本 README 的相对路径入口和各自 freeze 为准。
 
-后续应首先把一个真实固定特征 CellHead 接入候选生成、拒绝不可行编辑、完整 Circuit 回放、成本计量与采用事务，再验证共同输入与预算下的净效用。开放科学与协议条件保留为明确的后续验收对象；本目录中的 source artifacts 和准入部件不等同于去中心化 foundation model 已实现。
+`ASSEMBLY_INTEGRATION_V2.json` 记录本批原始提交与集成提交的映射、整包逐成员身份和跨包实际请求绑定。三个研究包与 Episode 的原始归档保持完整逻辑文件，归档 SHA 与成员 SHA 分别固定；新包装不冒用旧容器身份。该集成复核只检查字节和映射，没有新增 solver、native、encoder 或任务调用。
+
+后续的具体缺口包括：原 owner 提供动作前可解码语义正文并实际调用 encoder、当前 grant/epoch/Decision/Episode 的生产来源绑定、共同 parent 下联合候选的完整 Circuit 净效用与原子采用、隔离的新任务测量、多用户真实并发与成本，以及去中心化聚合和长期共识信用。开放科学与协议条件保持各自明确的验收对象；本目录中的 source artifacts 和准入部件不等同于去中心化 foundation model 已实现。
 
 ## BP 归档体积修复
 
