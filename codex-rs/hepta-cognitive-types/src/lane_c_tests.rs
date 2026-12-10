@@ -216,6 +216,88 @@ fn compact_checkpoint_and_proof_are_non_authoritative() {
         .validate()
         .unwrap_or_else(|error| panic!("valid proof: {error}"));
 
+    let mut proof_v2 = CompactionProofV2 {
+        checkpoint_digest: checkpoint.checkpoint_digest,
+        candidate_digest: digest("candidate"),
+        tokenizer_implementation_digest: digest("tokenizer-implementation"),
+        tokenizer_attestation_digest: digest("tokenizer-attestation"),
+        tokenizer_key_digest: digest("tokenizer-key"),
+        evaluator_id: id("evaluator:independent"),
+        evaluator_implementation_digest: digest("evaluator-implementation"),
+        evaluation_artifact_digest: digest("evaluation-artifact"),
+        attestation_digest: digest("attestation"),
+        attestation_signature_digest: digest("attestation-signature"),
+        signature_verification_receipt_digest: digest("signature-verification-receipt"),
+        retained_query_suite_digest: digest("queries"),
+        reconstruction_obligation_digest: digest("reconstruction"),
+        contradiction_holdout_digest: digest("contradictions"),
+        deletion_cutoff: 3,
+        source_count: 100,
+        retained_count: 30,
+        proof_digest: Digest32::ZERO,
+        authority: AuthorityPosture::DENY_ALL,
+    };
+    proof_v2.proof_digest = proof_v2.compute_proof_digest();
+    proof_v2
+        .validate()
+        .unwrap_or_else(|error| panic!("valid proof v2: {error}"));
+    let signing_key = ed25519_dalek::SigningKey::from_bytes(&[13; 32]);
+    let mut qualification = b"hepta.compaction-qualification.v3".to_vec();
+    for digest in [
+        proof_v2.candidate_digest,
+        proof_v2.tokenizer_implementation_digest,
+        proof_v2.tokenizer_attestation_digest,
+        proof_v2.tokenizer_key_digest,
+    ] {
+        push_digest(&mut qualification, digest);
+    }
+    push_id(&mut qualification, &proof_v2.evaluator_id);
+    for digest in [
+        proof_v2.evaluator_implementation_digest,
+        proof_v2.evaluation_artifact_digest,
+        proof_v2.attestation_digest,
+        proof_v2.retained_query_suite_digest,
+        proof_v2.reconstruction_obligation_digest,
+        proof_v2.contradiction_holdout_digest,
+    ] {
+        push_digest(&mut qualification, digest);
+    }
+    qualification.extend_from_slice(&[1; 4]);
+    let witness = CompactionProofWitnessV1 {
+        evaluator_verifying_key: signing_key.verifying_key().to_bytes(),
+        qualification_signature: ed25519_dalek::Signer::sign(&signing_key, &qualification)
+            .to_bytes(),
+    };
+    proof_v2.attestation_signature_digest = Digest32::of_bytes(&witness.qualification_signature);
+    proof_v2.signature_verification_receipt_digest = witness.verification_receipt_digest(
+        proof_v2.candidate_digest,
+        proof_v2.evaluator_implementation_digest,
+        proof_v2.attestation_digest,
+    );
+    proof_v2.proof_digest = proof_v2.compute_proof_digest();
+    witness
+        .verify_proof(&proof_v2)
+        .expect("exact qualification signature");
+
+    let mut invalid_receipt = proof_v2.clone();
+    invalid_receipt.signature_verification_receipt_digest =
+        digest("different-verification-receipt");
+    invalid_receipt.proof_digest = invalid_receipt.compute_proof_digest();
+    assert_eq!(
+        witness.verify_proof(&invalid_receipt),
+        Err(LaneCContractError::DigestMismatch(
+            "compaction_signature_verification_receipt"
+        ))
+    );
+
+    let original = proof_v2.proof_digest;
+    proof_v2.evaluation_artifact_digest = digest("different-evaluation-artifact");
+    assert_ne!(proof_v2.compute_proof_digest(), original);
+    assert_eq!(
+        proof_v2.validate(),
+        Err(LaneCContractError::DigestMismatch("compaction_proof_v2"))
+    );
+
     assert_eq!(
         AuthorityPosture::try_from_flags(AuthorityFlagsV1 {
             runtime: true,
