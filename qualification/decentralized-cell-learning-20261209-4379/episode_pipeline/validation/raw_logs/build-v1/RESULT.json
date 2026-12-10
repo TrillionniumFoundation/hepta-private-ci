@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "stages": [
+    {
+      "name": "neuron-test",
+      "args": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-neuron"
+      ],
+      "returncode": 0,
+      "wall_seconds": 25.506105307023972
+    },
+    {
+      "name": "materializer-example",
+      "args": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "build",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron",
+        "--example",
+        "cell_head_edit"
+      ],
+      "returncode": 0,
+      "wall_seconds": 27.83967972220853
+    },
+    {
+      "name": "intelligence-test",
+      "args": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-intelligence"
+      ],
+      "returncode": 0,
+      "wall_seconds": 40.70446198200807
+    }
+  ],
+  "binary": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/episode-cellhead-integration-4379-v1/target/debug/examples/cell_head_edit",
+    "sha256": "f4f2721a1405799d2188b03c0e9d3c0d99a1a19f09277f955f6312eb674dfca7",
+    "bytes": 14016104
+  }
+}
