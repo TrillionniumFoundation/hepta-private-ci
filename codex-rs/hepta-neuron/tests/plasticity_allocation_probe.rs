@@ -1,4 +1,4 @@
-//! Allocation regression probe for the public read-only Q24 comparator.
+//! Allocation regression probes for public read-only numerical operations.
 //!
 //! Only this integration-test executable replaces its allocator. The library's
 //! unsafe-code prohibition and production allocator remain unchanged. Inputs
@@ -10,6 +10,9 @@ use std::alloc::System;
 use std::cell::Cell;
 use std::mem::size_of;
 
+use codex_hepta_neuron::AffineEditConstraintV1;
+use codex_hepta_neuron::AffineEditGoalV1;
+use codex_hepta_neuron::FrozenAffineHeadV1;
 use codex_hepta_neuron::ParameterGroupMapV1;
 use codex_hepta_neuron::PlasticityError;
 use codex_hepta_neuron::PlasticityTrustRegionV1;
@@ -19,7 +22,13 @@ use codex_hepta_neuron::TemporalCreditError;
 use codex_hepta_neuron::TemporalEligibilityActionV1;
 use codex_hepta_neuron::TemporalFeedbackV1;
 use codex_hepta_neuron::TemporalSplitV1;
+use codex_hepta_neuron::WeightDecoderV1;
+use codex_hepta_neuron::WeightEditBindingV1;
+use codex_hepta_neuron::WeightEditErrorV1;
+use codex_hepta_neuron::WeightOutputGroupV1;
+use codex_hepta_neuron::WeightTargetV1;
 use codex_hepta_neuron::accumulate_temporal_credit_q24;
+use codex_hepta_neuron::compile_affine_weight_edit_v1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 use pretty_assertions::assert_eq;
@@ -245,6 +254,51 @@ fn oversized_feedback_is_rejected_without_copying_payload() {
             TemporalCreditError::InvalidFeedback,
             "feedback",
             length * size_of::<i64>(),
+        );
+    }
+}
+
+#[test]
+fn oversized_affine_targets_are_rejected_without_copying_payload() {
+    let binding = WeightEditBindingV1 {
+        checkpoint: Digest32::of_bytes(b"affine-probe-checkpoint"),
+        encoder: Digest32::of_bytes(b"affine-probe-encoder"),
+        state_schema: Digest32::of_bytes(b"affine-probe-state"),
+        decoder: Digest32::of_bytes(b"affine-probe-decoder"),
+        objective: Digest32::of_bytes(b"affine-probe-objective"),
+    };
+    let head = FrozenAffineHeadV1 {
+        binding: binding.clone(),
+        groups: vec![WeightOutputGroupV1 {
+            target: WeightTargetV1::NduValue,
+            decoder: WeightDecoderV1::Affine,
+            width: 1,
+        }],
+        feature_width: 0,
+        parameters: vec![0.0],
+    };
+    for length in [4096, 8192] {
+        let constraints = [AffineEditConstraintV1 {
+            binding: binding.clone(),
+            features: vec![],
+            goal: AffineEditGoalV1::ReplaceOutputs(vec![0.0; length]),
+        }];
+        let (actual, stats) = measured(|| {
+            compile_affine_weight_edit_v1(&head, &constraints, /*maximum_delta_l2*/ 1.0)
+        });
+        let report = serde_json::json!({
+            "schema": "hepta.affine-edit.allocation-probe.v1",
+            "payload_bytes": length * size_of::<f64>(),
+            "requested_bytes": stats.requested_bytes,
+            "largest_request": stats.largest_request,
+            "limit_bytes": REJECTION_ALLOCATION_LIMIT,
+            "refusal_matches": actual.as_ref().err() == Some(&WeightEditErrorV1::Shape),
+        });
+        println!("HEPTA_AFFINE_ALLOCATION_PROBE {report}");
+        assert_eq!(actual, Err(WeightEditErrorV1::Shape));
+        assert!(
+            stats.requested_bytes < REJECTION_ALLOCATION_LIMIT,
+            "rejecting an oversized affine target allocated {stats:?}"
         );
     }
 }
