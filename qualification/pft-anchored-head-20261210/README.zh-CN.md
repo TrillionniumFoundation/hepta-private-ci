@@ -1,5 +1,7 @@
 # 从 FBSDE 边界到可计算的参数修正：精确条件、反例与两端算术
 
+[仓库审计范围及接入判断](SCOPE_AND_INTEGRATION.zh-CN.md) · [双节点直接求原生选择器](NATIVE_ROUTER.zh-CN.md)
+
 **新增真实数据分析**：[70M 训练树的策略逆识别与容错求解](H3_INVERSE.zh-CN.md)，固定原始 85 节点、128 个策略。复用已记录的模型损失，无新模型调用。
 
 **入口**：[原论文耦合方程内的反例、额外观测逆公式与随机控制](PFT_INVERSE.zh-CN.md) · [直接构造、节点容错与实测](DIRECT_SYNTHESIS.zh-CN.md) · [精确通信与误差](COMMUNICATION_AND_ERROR.md)。各文末有复现命令。所有新检查均为独立 ECMAScript 算术或小型符号学生实验，未重新评估预训练模型。原生实验摘要见 [profile.json](profile.json)。
