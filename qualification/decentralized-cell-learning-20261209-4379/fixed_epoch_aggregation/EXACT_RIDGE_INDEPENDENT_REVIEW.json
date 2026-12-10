@@ -1,0 +1,18 @@
+{
+  "schema": "hepta-centered-ridge-independent-review-v1",
+  "reviewer": "cellhead_materializer",
+  "mode": "independent source and mathematical review; no rerun of controls",
+  "result": "PASS under N>0 and lambda>0, finite observed feature data, SUM objective and unpenalized bias",
+  "checked": [
+    "A=T^T diag(C,N) T and T^-T E",
+    "exact objective-gap identity and lambda centered upper bound",
+    "output-by-feature PyTorch weights to feature-by-output theta orientation",
+    "SPD without full feature column rank",
+    "normal residual versus gradient factor2"
+  ],
+  "caller_obligation": "Input hash records actual consumed bytes; external expected artifact/source pins require caller verification. No data authority inferred.",
+  "source_files": {
+    "RIDGE_CENTERED_RESIDUAL_BOUND.zh-CN.md": "6d11760bd72e0845f012c772d4c8f6e5cb9839275173f1c403c25cbe6dec6ca4",
+    "exact_ridge_review.py": "82cbe797921754b448dc0d573aae47e890a7e8a665dfb643142eae1310d4b923"
+  }
+}
