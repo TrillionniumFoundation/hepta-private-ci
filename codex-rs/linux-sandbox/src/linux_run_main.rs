@@ -122,6 +122,10 @@ pub struct LandlockCommand {
     #[arg(long = "apply-seccomp-then-exec", hide = true, default_value_t = false)]
     pub apply_seccomp_then_exec: bool,
 
+    /// Internal: stable lifetime handle for the outer Bubblewrap monitor.
+    #[arg(long = "launcher-pidfd", hide = true)]
+    pub launcher_pidfd: Option<libc::c_int>,
+
     /// Internal compatibility flag.
     ///
     /// By default, restricted-network sandboxing uses isolated networking.
@@ -163,6 +167,7 @@ pub fn run_main() -> ! {
         permission_profile,
         use_legacy_landlock,
         apply_seccomp_then_exec,
+        launcher_pidfd,
         allow_network_for_proxy,
         proxy_route_spec,
         verify_fd_mounts,
@@ -192,6 +197,14 @@ pub fn run_main() -> ! {
     // Inner stage: apply seccomp/no_new_privs after bubblewrap has already
     // established the filesystem view.
     if apply_seccomp_then_exec {
+        let launcher_pidfd = launcher_pidfd
+            .filter(|fd| *fd > libc::STDERR_FILENO)
+            .unwrap_or_else(|| panic!("inner sandbox stage requires its launcher lifetime handle"));
+        // SAFETY: the trusted outer launcher passed this unique owned fd through
+        // exec. Consume and close it before forking any sandboxed user command.
+        let launcher_pidfd = unsafe { File::from_raw_fd(launcher_pidfd) };
+        crate::parent_lifecycle::bind_to_launcher(launcher_pidfd)
+            .unwrap_or_else(|error| panic!("failed to bind sandbox reaper lifetime: {error}"));
         if let Err(err) = crate::fd_mount::verify_fd_mounts(&verify_fd_mounts) {
             panic!("failed to verify descriptor-backed bubblewrap mount: {err}");
         }
