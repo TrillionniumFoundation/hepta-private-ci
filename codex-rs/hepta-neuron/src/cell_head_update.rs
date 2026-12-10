@@ -9,6 +9,7 @@ use codex_hepta_types::StableId;
 
 use crate::CellExecutionError;
 use crate::CellHeadArtifactV1;
+use crate::CellHeadRetentionPlanV1;
 use crate::CellScopeV1;
 use crate::CellUpdateBudgetV1;
 use crate::CellUpdateCandidateV1;
@@ -16,12 +17,14 @@ use crate::CellUpdateOutcomeV1;
 use crate::CellUpdatePortV1;
 use crate::CellUpdateRequestV1;
 use crate::fit_cell_head_ridge;
+use crate::fit_cell_head_ridge_retained;
 
 #[path = "cell_head_update_data.rs"]
 mod data;
 
 pub use data::CellHeadRetentionSampleV1;
 pub use data::CellHeadUpdateDatasetV1;
+pub use data::CellHeadUpdateObjectiveV1;
 pub use data::CellHeadUpdatePlanV1;
 
 /// One admitted immutable dataset gets one numerical attempt. The exact result,
@@ -54,12 +57,14 @@ impl CellHeadUpdateLearnerV1<'_> {
     pub fn trainable_parameters(&self) -> &[StableId] {
         &self.parameters
     }
-    /// Solver multiply-add terms plus both retention heads' affine products;
-    /// excludes construction, hashing, allocation and comparison overhead.
+    /// Weighted solver terms plus anchor-parent and both retention heads'
+    /// affine products; excludes construction, hashing, allocation and comparison
+    /// overhead. This arithmetic metric is not total FLOPs or CPU time.
     pub fn steps_bound(&self) -> u64 {
         self.steps
     }
-    /// Internal payload bound, excluding borrowed inputs, allocator and RSS.
+    /// Local owned payload allowance, excluding borrowed inputs, allocator and
+    /// RSS. Row layout uses this platform's size_of; it is not a wire-size bound.
     pub fn working_bytes_bound(&self) -> u64 {
         self.working_bytes
     }
@@ -99,8 +104,23 @@ impl CellHeadUpdateLearnerV1<'_> {
         started: Instant,
     ) -> Result<(CellUpdateOutcomeV1, Option<CellHeadArtifactV1>), CellExecutionError> {
         check_elapsed(started, r.budget.maximum_elapsed_micros)?;
-        let fit = fit_cell_head_ridge(self.parent.head(), &self.plan.ridge, &self.data.training)
-            .map_err(|_| CellExecutionError::InvalidInput)?;
+        let fit = match self.plan.objective {
+            CellHeadUpdateObjectiveV1::Ridge => {
+                fit_cell_head_ridge(self.parent.head(), &self.plan.ridge, &self.data.training)
+            }
+            CellHeadUpdateObjectiveV1::ParentOutputAnchors { anchor_weight } => {
+                fit_cell_head_ridge_retained(
+                    self.parent.head(),
+                    &CellHeadRetentionPlanV1 {
+                        ridge: self.plan.ridge.clone(),
+                        anchor_weight,
+                    },
+                    &self.data.training,
+                    &self.data.anchors,
+                )
+            }
+        }
+        .map_err(|_| CellExecutionError::InvalidInput)?;
         check_elapsed(started, r.budget.maximum_elapsed_micros)?;
         let encoded = fit
             .artifact()
