@@ -56,6 +56,49 @@ class QualifiedEntrypointTests(unittest.TestCase):
                 with self.assertRaises(bindings.BindingError):
                     self.exists(source, 'Owner::act')
 
+    def test_unexpanded_macro_definitions_cannot_supply_an_impl(self):
+        sources = [
+            'macro_rules! unused { () => { impl Owner { fn act() {} } }; }',
+            'macro_rules! unused ( () => { impl Owner { fn act() {} } }; );',
+            'macro unused($value:tt) { impl Owner { fn act() {} } }',
+            'macro unused { () => { impl Owner { fn act() {} } } }',
+        ]
+        for source in sources:
+            with self.subTest(source=source):
+                self.assertFalse(self.exists(source, 'Owner::act'))
+
+    def test_discarded_macro_token_trees_cannot_supply_declarations(self):
+        for opening, closing in (('(', ')'), ('[', ']'), ('{', '}')):
+            call = f'crate::discard!{opening}impl Owner {{ fn act() {{}} }}{closing};'
+            inside = f'impl Owner {{ discard!{opening}fn act() {{}}{closing}; }}'
+            for source in (call, inside):
+                with self.subTest(source=source):
+                    self.assertFalse(self.exists(source, 'Owner::act'))
+        self.assertFalse(self.exists(
+            '#[discard(impl Owner { fn act() {} })] struct Other;', 'Owner::act'))
+
+    def test_real_methods_remain_visible_next_to_macro_tokens(self):
+        source = '''macro_rules! unused { () => { impl Other { fn act() {} } }; }
+        crate::discard!([({ impl Other { fn act() {} } })]);
+        impl Owner {
+            r#discard!(fn hidden() { let _ = "})]"; /* ) */ });
+            #[allow(unused)] pub fn act(&self) { another!({ [()] }); }
+        }'''
+        self.assertTrue(self.exists(source, 'Owner::act'))
+        self.assertFalse(self.exists(source, 'Owner::hidden'))
+        self.assertFalse(self.exists(source, 'Other::act'))
+
+    def test_unbalanced_macro_token_trees_are_rejected(self):
+        for source in (
+            'discard!(impl Owner { fn act() {} }',
+            'discard!([)]); impl Owner { fn act() {} }',
+            'macro_rules! unused { () => { impl Owner { fn act() {} } };',
+            'macro unused($value:tt); impl Owner { fn act() {} }',
+        ):
+            with self.subTest(source=source):
+                with self.assertRaises(bindings.BindingError):
+                    self.exists(source, 'Owner::act')
+
 
 class CurrentNativeBindingTests(unittest.TestCase):
     def setUp(self):

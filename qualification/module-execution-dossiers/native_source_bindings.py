@@ -110,11 +110,54 @@ def identifiers(path: Path, data: bytes) -> set[str]:
     return set(re.findall(r"\b[A-Za-z_]\w*\b", source))
 
 
+def mask_rust_macro_tokens(source: str) -> str:
+    """Hide unexpanded token trees after comments and literals have been masked.
+
+    Function-like macros, definitions and attribute arguments are not visible
+    item declarations. Generated methods require separate compiler evidence.
+    """
+    identifier = r"(?:r#)?[^\W\d]\w*"
+    pattern = re.compile(
+        rf"(?<!\w)(?:(?P<definition>macro_rules\s*!\s*{identifier}"
+        rf"|macro\s+{identifier})|{identifier}\s*!|#\s*!?(?=\s*\[))"
+        r"\s*(?P<opening>[({\[])"
+    )
+    pairs = {"(": ")", "[": "]", "{": "}"}
+
+    def tree_end(start):
+        closing = []
+        for index in range(start, len(source)):
+            token = source[index]
+            if token in pairs:
+                closing.append(pairs[token])
+            elif token in ")]}":
+                if not closing or closing.pop() != token:
+                    raise BindingError("mismatched Rust macro token-tree delimiter")
+                if not closing:
+                    return index + 1
+        raise BindingError("unterminated Rust macro token tree")
+
+    out, index = list(source), 0
+    while match := pattern.search(source, index):
+        end = tree_end(match.start("opening"))
+        # `macro name(args) { body }` has two adjacent token trees.
+        if (match.group("definition") or "").split()[:1] == ["macro"] and match.group("opening") == "(":
+            body = end
+            while body < len(source) and source[body].isspace():
+                body += 1
+            if source[body:body + 1] != "{":
+                raise BindingError("Rust macro definition is missing its body")
+            end = tree_end(body)
+        out[match.start():end] = ["\n" if ch == "\n" else " " for ch in source[match.start():end]]
+        index = end
+    return "".join(out)
+
+
 def entrypoint_exists(path: Path, data: bytes, symbol: str) -> bool:
     """Observe atomic names or inherent Rust Owner::method declarations.
 
     Qualified methods must occur directly inside the named inherent impl, not
-    merely as unrelated identifiers or nested helpers. This remains source
+    merely as unrelated identifiers, nested helpers or macro tokens. This remains source
     navigation; cfg selection, type checking and product execution need their
     separate native tests.
     """
@@ -126,7 +169,7 @@ def entrypoint_exists(path: Path, data: bytes, symbol: str) -> bool:
     if path.suffix != ".rs" or qualified is None:
         return False
     owner, method = qualified.groups()
-    source = rust_code(data.decode("utf-8"))
+    source = mask_rust_macro_tokens(rust_code(data.decode("utf-8")))
     pattern = (rf"\bimpl(?:\s*<[^{{}};]*>)?\s+{re.escape(owner)}\b"
                r"(?:\s*<[^{};]*>)?(?:\s+where\b[^{};]*)?\s*\{")
     for implementation in re.finditer(pattern, source):
