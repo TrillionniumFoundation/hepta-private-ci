@@ -1,8 +1,24 @@
 # Hepta 去中心化 Cell 学习：研究原件与准入部件
 
-本目录固定了此次审计得到的可复算研究材料：线性权重编辑内核、已有 SCAN 实验的完整 BP 对照、实际 Q24 CellHead 编辑与 Circuit 冷恢复、Cell 路由稳定性推导，以及一个冻结 HIA 整数检查程序的正式证明与原生执行。新增 Rust Episode/策略 artifact 接口以源码和补丁供审阅；本 PR 的全部变更仍限于 qualification 目录，未激活生产在线训练入口或链上奖励。
+本目录固定了此次审计得到的可复算研究材料：线性权重编辑内核、已有 SCAN 实验的完整 BP 对照、实际 Q24 CellHead 编辑与 Circuit 冷恢复、Cell 路由稳定性推导，以及一个冻结 HIA 整数检查程序的正式证明与原生执行。本批继续加入真实 HCSN producer 的失败与修复记录、两个实际特征域的精确数值审阅、原 owner 的 Objective 语义输入与签名 Episode 绑定，以及不伪造 Outcome 的有界 Decision 只读视图。源码和顺序补丁均供审阅；本 PR 的全部变更仍限于 qualification 目录，未激活生产在线训练入口或链上奖励。
 
 仓库基线为 `7b19b2269f57776d464d0f5364dd601a2765ba2b`。所有修改限于本目录。相邻的链侧研究改动在 [Trillionnium-Chain draft PR #1090](https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1090)，其准入与共识边界应单独审阅；[原发布回读](audit/chain_publication/PUBLISH_DELIVERY.json) 固定 head `e88f40b549bc7ed5c27157279fb11ee54b516926`、tree `48166a8ad5eb9c712826829a11cdadc969d7a839`，该 PR 的目标是已有研究分支，未激活 main。
+
+## 当前进度与本批新增
+
+[CURRENT_PROGRESS_V3.json](CURRENT_PROGRESS_V3.json) 与 [57 项完整台账](integration_v3/BLOCKERS_CURRENT_V3.csv) 是本批的当前进度入口：16 项 `CLOSED_LOCAL`、11 项 `QUALIFIED_COMPONENT`、7 项 `OPEN_INTEGRATION`、17 项 `OPEN_PROTOCOL`、6 项 `OPEN_SCIENCE`。这次更新了 9 行的证据与剩余条件，状态未提升；143 个带 SHA 的原始引用都有包内文件或完整归档成员对应。旧组件清单保留原冻结字节和时点，不能用其旧状态代替当前台账。 台账原 CSV 的 53,710 B、CRLF 与原 SHA 完整封存于 assembly 归档；链接中的 LF 显示副本逐记录、逐字段相同，两种字节身份分列在 `integration_v3/CSV_LINE_ENDING_PROJECTION.json`。
+
+| 本批工作 | 实际结果 | 适用范围和剩余条件 |
+|---|---|---|
+| 原 HCSN producer 与有序 rank-one 修复 | 原 batch Gram 出现两对各 1 ULP 的非对称，strict validator 拒绝；新规则按固定样本顺序累加完整外积，保留 strict 验证，实际得到 4 个候选 | 新规则仍未通过原参数等价门：scaled difference 为 3.45384712269183e-10，大于原 1e-10；失败原件、全部尝试、重复/epoch 拒绝控制均保留 |
+| 两个实际特征域的精确审阅 | baseline 与 partition 各对全部 4 个候选复算 ridge 最优差距；另独立计算全部 6 个候选对的输出差异界 | 两域 feature bytes 不同。baseline/merged 的全数据目标差距约 1.28e-21；精确算术通过不能替代失败的参数门，也不能推出生产净效用 |
+| 原始输入与状态定位 | 4 行、28 个 feature 中仅 risk 坐标的 4 个值不同；6 组完整 density 状态共 126 个元素逐位一致，最早差异位于 observe 0 | 源码与原件均支持该 profile 为 FP64；定位到独立 first-hit/risk 路径，未测定具体 kernel 因果，没有新增模型 replay |
+| Objective 语义输入 → feature witness → signed Episode | 5 个 feature 控制与 4 个 join 控制实际通过；原 V1 编译失败、V2 四个 join 失败、V3 修复与 V4 格式化记录完整 | 真实 owner/encoder 调用入口，测试使用显式 fixture backend；生产已训练 encoder 的固定 profile、在线轨迹和 learner 采用仍需接入 |
+| Outcome 前的 Decision 监督视图 | 原 ledger owner 的 5 个实际控制通过，145 个由 filter 跳过；append、trust、unlearning、完整 ledger binding 和输入/目标隔离均受检查 | 只读取已准入、当前有效的事实；不构造奖励 DatasetSnapshot，不授予 Replay/Training。未知 teacher propensity 不能填 1，须另立来源类型 |
+| encoder profile 恢复证据 | 原 1,024D Qwen、旧 3,072D Q24 与 byte profile 的身份分开保留；受管恢复在资源预检被阻断，完整回收与释放原件保留 | 本次恢复新增 forward 为 0；没有把不同 encoder profile 当作可互换或宣称实际模型已恢复 |
+| epoch 迁移与序列模仿推导 | 明确仿射迁移的充分统计与 penalty 变换、非线性反例、误差残差界；区分 teacher/student 分布以及条件联合恢复时间 | 有界、条件性命题；内部 reset 不会自动恢复外部世界，未给出通用 BP 替代或 foundation model 成功保证 |
+
+本批 3 次修复规则 producer proposal 与 1 次 merged solve 是 readout ridge 的求解计数。BatchedFlow 本身还执行 `matrix_exp`、continuation solve，snapshot 验证还执行 Cholesky；完整 wall 原件包含这些工作。无 BP 不表示训练中没有数值求解。独立 Fraction 审阅中的“0 浮点 solver”仅描述该审阅本身。
 
 ## 已有证据与适用范围
 
@@ -12,7 +28,7 @@
 | 实际 CellHead / Circuit | LP、SLSQP、整数构造、r=32 四种候选的完整参数材料化、独立进程 head replay、SQLite Circuit 恢复和实际 child 执行均通过 | 同一组已曝光的 16 个开发状态；历史结果查表 11/16→12/16 不代表新任务执行、独立泛化或用户收益 |
 | 原点合同整数最优性 | 精确必要下界与实际可行整数解在 L∞=11,442,199 Q24 单位相等；保留 11 次构造尝试和完整 SMT 的 60 秒 UNKNOWN | 仅对冻结 mask、点合同和原生整数语义成立；固定候选 SAT 不单独证明全局最优 |
 | r=32 特征域 | 取回实际参数后，对全部 3,072 维整数 feature box 证明 guard、target 和 child margin；独立身份替换控制已补强 | 最大参数增量 11,501,740；约束更强，未证明该新合同最优性，也未证明原始 prompt 到 feature 距离的稳定性 |
-| Episode / 策略 artifact | 实际 CellHead codec、holdout provider、sealed Episode 投影和真实 artifact 冷解码；共同构建为 438 passed、2 skipped，另有 32 次实际 head 读出 | 原始动作前语义正文与真实 encoder 的生产来源绑定仍需接入；缺失 teacher 完整行为分布不会被补造 |
+| Episode / 策略 artifact | 实际 CellHead codec、holdout provider、sealed Episode 投影和真实 artifact 冷解码；共同构建为 438 passed、2 skipped，另有 32 次实际 head 读出 | 后续 owner 语义正文与 witness/join 接口见本批新增；实际训练 encoder 的生产 profile 及完整在线来源绑定仍需接入，缺失 teacher 完整行为分布不会被补造 |
 | 公开 SCAN 对照 | 回收三种 BP 方法的完整终态、24 次 checkpoint check、原预测与标签；独立复算 2,199 项身份、算术及数组断言 | 803,975 参数的公开单实例；2,568 新任务、1,000 旧任务。2,199 是断言数，不能当作新增模型样本 |
 | Circuit 数学 | softmax 混合增益上界、共同参考点与延迟历史收缩、保持路由总质量的 clone 分裂、删除扰动上界、编辑向 DAG/固定点/argmax 的传播界 | 依赖已声明的域、增益、共同加权范数、调度和延迟假设；没有把这些假设当作真实模型已具备的性质 |
 | HIA `row_gain` | 同一 Core/object/ELF 的独立精确证明、35 例原生控制与正式服务的三项 claim；正式 baseline/candidate 各完成同一 35 例 | `outcome=unchanged`、`adopted=false`。证明对象是一个固定整数检查函数，未证明学习收益或代码优化 |
@@ -28,7 +44,9 @@
 - [路由与异步收缩](circuit/router_gain_derivation.zh-CN.md)、[编辑误差传播](circuit/edit_circuit_perturbation.zh-CN.md)、[HIA 正式结果与信任边界](circuit/hia_closure/STATUS.zh-CN.md)。
 - [网络增长和 PoUW 设计](design/NETWORK_GROWTH_AND_POUW.zh-CN.md)、[Cell/Circuit 源码映射](audit/cell_circuit_source_map.zh-CN.md)、[链侧审计](audit/CHAIN_AUDIT.zh-CN.md)。
 - [学习增长、验证成本与持续共识信用](protocol_math/LEARNING_PROGRESS_AND_CREDIT.zh-CN.md)、[固定 Chain 配置原件](protocol_math/CHAIN_JOINT_CONSENSUS_SNAPSHOT.json)。
-- [权重编辑剩余条件](weight_space/component_blockers.json)、[Circuit 剩余条件](circuit/component_blockers.json)、[独立审阅](independent_review/)。这些组件清单保留具体的科学、集成和协议边界。
+- [实际 HCSN 与原参数门失败](fixed_epoch_aggregation/ordered_rankone_v2/RESULTS.zh-CN.md)、[两个数值域的精确目标](fixed_epoch_aggregation/ordered_rankone_analysis/README.zh-CN.md)、[仿射 epoch 迁移推导](fixed_epoch_aggregation/AFFINE_EPOCH_MIGRATION.zh-CN.md)、[全部候选的独立输出差异界](fixed_epoch_aggregation/independent_discrepancy_v2/README.zh-CN.md)、[原 feature/state 定位](fixed_epoch_aggregation/batch_feature_diagnosis_v1/README.zh-CN.md)。
+- [Objective feature 与签名 Episode 入口](objective_feature_producer/README.zh-CN.md)、[Outcome 前 Decision 视图](decision_supervision/README.zh-CN.md)、[真实 encoder 恢复记录](encoder_profile_restore/README.zh-CN.md)、[序列模仿与外部恢复条件](protocol_math/SEQUENTIAL_IMITATION_AND_RESET.zh-CN.md)。
+- [当前 57 项进度与完整引用映射](CURRENT_PROGRESS_V3.json)、[原冻结权重编辑清单](weight_space/component_blockers.json)、[原冻结 Circuit 清单](circuit/component_blockers.json)、[独立审阅](independent_review/)。旧组件清单保留历史时点，当前剩余条件以本批台账及各具体合同为准。
 
 ## 当前源码与历史执行身份
 
@@ -118,10 +136,16 @@ HIA 正式资格依赖冻结的 installed checker、Safe Core/x86/ELF 模型、Z
 
 `SOURCE_MANIFEST.json` 是当前目录的最终身份清单；`INITIAL_COPY_MANIFEST.json` 与 `ASSEMBLY_COPY_RECORD.json` 记录历史复制事件，早期 destination 的摘要可能被后续明确记录的版本取代。原件中的绝对路径和旧状态保持原样，阅读时以本 README 的相对路径入口和各自 freeze 为准。
 
-`ASSEMBLY_INTEGRATION_V2.json` 记录本批原始提交与集成提交的映射、整包逐成员身份和跨包实际请求绑定。三个研究包与 Episode 的原始归档保持完整逻辑文件，归档 SHA 与成员 SHA 分别固定；新包装不冒用旧容器身份。该集成复核只检查字节和映射，没有新增 solver、native、encoder 或任务调用。
+`ASSEMBLY_INTEGRATION_V3.json` 记录当前批的提交映射、完整身份复核、原 formatter 结果与精确范围；`ASSEMBLY_INTEGRATION_V2.json` 保留上一批原始提交、逐成员身份和跨包请求绑定的历史记录。三个研究包与 Episode 的原始归档保持完整逻辑文件，归档 SHA 与成员 SHA 分别固定；新包装不冒用旧容器身份。该集成复核只检查字节和映射，没有新增 solver、native、encoder 或任务调用。
 
-后续的具体缺口包括：原 owner 提供动作前可解码语义正文并实际调用 encoder、当前 grant/epoch/Decision/Episode 的生产来源绑定、共同 parent 下联合候选的完整 Circuit 净效用与原子采用、隔离的新任务测量、多用户真实并发与成本，以及去中心化聚合和长期共识信用。开放科学与协议条件保持各自明确的验收对象；本目录中的 source artifacts 和准入部件不等同于去中心化 foundation model 已实现。
+后续的具体缺口包括：把已具备的原 owner 语义正文、typed feature witness 和 Episode join 接到实际固定训练 encoder；未知行为概率的外部 teacher 来源合同；当前 grant/epoch/Decision/Episode 的完整生产绑定；共同 parent 下联合候选的完整 Circuit 净效用与原子采用；隔离的新任务测量、多用户真实并发与成本；去中心化聚合和长期共识信用。开放科学与协议条件保持各自明确的验收对象；本目录中的 source artifacts 和准入部件不等同于去中心化 foundation model 已实现。
 
 ## BP 归档体积修复
 
 原发布提交的 JSON ZIP 为 629,799 B，超过现有 512,000 B 单 blob 上限。后续提交将完整相同的 22 份 JSON 改用 139,780 B 的 TAR/XZ 容器；没有改动阈值、allowlist、原 10 个提交或数据成员。`verify_sources.py` 在创建新输出目录前检查 TAR 的相对路径、重复成员、普通文件类型和总展开大小，并按原 `v2/` 布局逐文件输出。原 ZIP 外层 SHA 不移植给新容器。
+
+## 本批原件与格式检查
+
+`integration_v3/` 保存完整 57 行台账、143 条引用的包内对应身份、独立包审阅及原 formatter 回读。按原基线 `justfile` 和 formatter 对本批 39 份源码/原 owner Cargo 上下文执行 `just fmt`，实际 exit 0，全部源码字节不变，没有重跑测试或模型。Cargo 上下文仅恢复真实 Rust 2024 edition 发现规则；源码片段目录不能独立构建，应在完整冻结基线应用相应补丁。
+
+encoder 历史归档原为 953,306 B；完整 ELF 文件和其余 171 个完整文件分别收入 275,448 B 与 332,928 B 的 TAR/XZ。172 个 payload、mode、uid、gid、mtime 与旧容器逐项相同，旧外层身份与先前 Git 历史保留，新容器不冒用旧 SHA。未改 512,000 B blob 门、allowlist、workflow 或已发布历史。旧发布与 CI 原回读按各自 head 和时间保留在 `integration_v3/ASSEMBLY_ORIGINALS_V3.tar.xz`，其中 9b 的 11 项 CI 于该次读取仍 queued，不能当作本批最终 CI 通过。
