@@ -1,0 +1,25 @@
+{
+  "ok": false,
+  "stages": [
+    {
+      "name": "feature-test",
+      "args": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib",
+        "-E",
+        "test(objective_semantic_)"
+      ],
+      "returncode": 100,
+      "wall_seconds": 223.96238174010068
+    }
+  ],
+  "scope": "nine new objective semantic feature and Episode join tests only",
+  "learned_encoder_backend": false,
+  "new_user_episodes": 0,
+  "error": "feature-test failed",
+  "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 63, in <module>\n  File \"<string>\", line 37, in command\nRuntimeError: feature-test failed\n",
+  "git_status": " M codex-rs/hepta-agentd/src/lib.rs\n M codex-rs/hepta-agentd/src/objective_input_replay.rs\n M codex-rs/hepta-agentd/src/objective_input_replay_tests.rs\n M codex-rs/hepta-intelligence/src/lib.rs\n M codex-rs/hepta-learning-ledger/src/dataset_ledger_binding_tests.rs\n M codex-rs/hepta-learning-ledger/src/lib.rs\n M codex-rs/hepta-learning-ledger/src/production.rs\n M codex-rs/hepta-neuron/src/lib.rs\n?? codex-rs/hepta-agentd/src/objective_input_episode.rs\n?? codex-rs/hepta-agentd/src/objective_input_episode_test_support.rs\n?? codex-rs/hepta-agentd/src/objective_input_episode_tests.rs\n?? codex-rs/hepta-agentd/src/objective_input_features.rs\n?? codex-rs/hepta-agentd/src/objective_input_features_tests.rs\n?? codex-rs/hepta-intelligence/examples/cell_head_policy_replay.rs\n?? codex-rs/hepta-intelligence/src/cell_head_evaluation_test_support.rs\n?? codex-rs/hepta-intelligence/src/cell_head_holdout.rs\n?? codex-rs/hepta-intelligence/src/cell_head_holdout_digest.rs\n?? codex-rs/hepta-intelligence/src/cell_head_holdout_test_support.rs\n?? codex-rs/hepta-intelligence/src/cell_head_holdout_tests.rs\n?? codex-rs/hepta-intelligence/src/cell_head_policy_artifact.rs\n?? codex-rs/hepta-intelligence/src/cell_head_policy_artifact_tests.rs\n?? codex-rs/hepta-learning-ledger/src/episode_projection.rs\n?? codex-rs/hepta-learning-ledger/src/episode_projection_tests.rs\n?? codex-rs/hepta-neuron/examples/cell_head_edit.rs\n?? codex-rs/hepta-neuron/src/cell_head_edit.rs\n?? codex-rs/hepta-neuron/src/cell_head_edit_tests.rs\n"
+}
