@@ -7,8 +7,8 @@
 - Reviewed base SHA: `78ad401a54d2da53a27ac9190553244e3d76caf4`
 - Working branch: `integration/context-compiler-six-heads-20261210`
 - Source manifest: `docs/modules/context.compiler/MODULE_MANIFEST.json`
-- Canonical manifest SHA-256: `28867990754dc01531dbb82f5ebbc0c79a7b4e238b06e71e3c0b623c362c01ac`
-- Source fingerprint SHA-256: `c48de9e7580dc7bffd639bf0630b507aa2a12a2956c7669612ee5798bf130e51`
+- Canonical manifest SHA-256: `9c7bf80bdae98699c312569a922ea984f74f8c7cebb002a763b640c9c90c2621`
+- Source fingerprint SHA-256: `dec9877847d9c412751b37baa0ae37a12a4ddc644f03acf4c6ece14a67fc14c4`
 - Work package: `CTX-1-CONTEXT-COMPILER` / `integration_in_progress`
 - Generator: `scripts/generate_context_compiler_module_docs.py`
 
@@ -57,6 +57,11 @@ scripts/hepta-implementation-maps.py. This generator owns CONTRACT_MAP.json, whi
 the distinct proof contracts, caller bindings, source fingerprint and partial product boundary.
 Neither map issues execution or activation authority.
 
+The context.compiler developer slot remains within each host input ceiling, at most 999 bytes
+and 999 tokens. Its typed Core fragment preserves the exact developer text. Core checks the
+rendered UTF-8 byte charge, the bound source token count and any smaller model window; the
+conservative byte charge is not a provider-tokenizer qualification receipt.
+
 - `codex-rs/hepta-context-compiler`
 - `codex-rs/hepta-intelligence/src/prompt_pipeline.rs`
 - `codex-rs/hepta-intelligence/src/prompt_delivery.rs`
@@ -84,6 +89,9 @@ Neither map issues execution or activation authority.
 - `codex-rs/hepta-agentd/src/provider_bound_prompt_runtime_tests.rs`
 - `codex-rs/Cargo.lock`
 - `MODULE.bazel.lock`
+- `codex-rs/core/src/context/context_compiler_developer_policy.rs`
+- `codex-rs/core/src/context/mod.rs`
+- `codex-rs/ext/extension-api/src/contributors/model_provider_input.rs`
 
 Public strict-path surface:
 

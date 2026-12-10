@@ -10,6 +10,9 @@ use codex_extension_api::ModelProviderSha256Digest;
 use codex_protocol::models::ContentItem;
 use codex_protocol::models::ResponseItem;
 
+use crate::context::ContextCompilerDeveloperPolicy;
+use crate::context::ContextualUserFragment;
+
 use super::binding::ModelProviderAttemptEnvelope;
 use super::binding::ModelProviderPolicyContext;
 use super::binding::bytes_sha256;
@@ -24,8 +27,6 @@ const HEPTA_COGNITIVE_PLANE_SOURCE: &str = "hepta_cognitive_plane_v1";
 const HEPTA_COGNITIVE_FEDERATION_SOURCE: &str = "hepta_cognitive_federation_v1";
 const HEPTA_COGNITIVE_COMBINED_SOURCE: &str = "hepta_cognitive_combined_v1";
 const HEPTA_CONTEXT_COMPILER_SOURCE: &str = "hepta_context_compiler_v2";
-const CONTEXT_COMPILER_MAX_CONTENT_BYTES: u32 = 16 * 1024 * 1024;
-const CONTEXT_COMPILER_MAX_CONTENT_TOKENS: u32 = 1_000_000;
 
 /// Digest-only binding consumed by the final provider-attempt envelope.
 pub(crate) struct EphemeralModelInputBinding {
@@ -184,14 +185,8 @@ pub(super) fn prepare_ephemeral_model_input(
     if developer_policy && final_use_guard.is_none() {
         return Err(invalid_binding());
     }
-    let (max_content_bytes, max_content_tokens) = if developer_policy {
-        (
-            CONTEXT_COMPILER_MAX_CONTENT_BYTES,
-            CONTEXT_COMPILER_MAX_CONTENT_TOKENS,
-        )
-    } else {
-        (context.max_content_bytes, context.max_content_tokens)
-    };
+    let max_content_bytes = context.max_content_bytes;
+    let max_content_tokens = context.max_content_tokens;
     if content.len() > max_content_bytes as usize
         || claimed_token_count == 0
         || claimed_token_count > max_content_tokens
@@ -212,8 +207,37 @@ pub(super) fn prepare_ephemeral_model_input(
     let max_content_bytes_text = max_content_bytes.to_string();
     let max_content_tokens_text = max_content_tokens.to_string();
     let (item, input_sha256, authority_sha256) = if developer_policy {
-        let item = render_developer_policy(content);
-        let input_sha256 = content_sha256.clone();
+        let item = ContextualUserFragment::into(ContextCompilerDeveloperPolicy::new(content));
+        let ResponseItem::Message {
+            role,
+            content: items,
+            ..
+        } = &item
+        else {
+            return Err(invalid_binding());
+        };
+        let [ContentItem::InputText { text }] = items.as_slice() else {
+            return Err(invalid_binding());
+        };
+        if role != "developer" {
+            return Err(invalid_binding());
+        }
+        // Charge the actual rendered UTF-8 bytes conservatively as well as the
+        // bound provider token claim checked above. A small claim cannot enlarge
+        // this host-owned slot, and rendering must not add uncharged content.
+        let rendered_byte_charge = u64::try_from(text.len()).map_err(|_| budget_exceeded())?;
+        if text.len() > max_content_bytes as usize
+            || rendered_byte_charge > u64::from(max_content_tokens)
+            || context
+                .model_context_window
+                .is_some_and(|window| window <= 0 || rendered_byte_charge > window as u64)
+        {
+            return Err(budget_exceeded());
+        }
+        let input_sha256 = bytes_sha256(text.as_bytes())?;
+        if input_sha256 != content_sha256 {
+            return Err(content_digest_mismatch());
+        }
         let authority_sha256 = digest_parts_sha256([
             "codex:context-compiler-input-authority:v1",
             source.as_str(),
@@ -282,16 +306,6 @@ fn validate_host_context(
         return Err(budget_exceeded());
     }
     Ok(())
-}
-
-fn render_developer_policy(content: String) -> ResponseItem {
-    ResponseItem::Message {
-        id: None,
-        role: "developer".to_string(),
-        content: vec![ContentItem::InputText { text: content }],
-        phase: None,
-        internal_chat_message_metadata_passthrough: None,
-    }
 }
 
 fn render_quoted_reference(content: &str) -> Result<ResponseItem, ModelProviderPolicyError> {

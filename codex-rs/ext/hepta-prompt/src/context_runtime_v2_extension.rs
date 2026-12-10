@@ -103,6 +103,36 @@ impl EphemeralModelInputContributor for ContextCompilerRuntimeExtensionV2 {
                     "prepared context does not match the physical provider attempt",
                 ));
             }
+            // This attachment is not authority to enlarge the host's input slot.
+            // Match Core's conservative charge of the exact developer text before
+            // registering any attempt state.
+            let rendered_byte_charge = payload.len() as u64;
+            if payload.len()
+                > input
+                    .max_content_bytes
+                    .min(codex_extension_api::EPHEMERAL_MODEL_INPUT_MAX_CONTENT_BYTES)
+                    as usize
+                || metadata.serialized_token_count
+                    > u64::from(
+                        input
+                            .max_content_tokens
+                            .min(codex_extension_api::EPHEMERAL_MODEL_INPUT_MAX_CONTENT_TOKENS),
+                    )
+                || rendered_byte_charge
+                    > u64::from(
+                        input
+                            .max_content_tokens
+                            .min(codex_extension_api::EPHEMERAL_MODEL_INPUT_MAX_CONTENT_TOKENS),
+                    )
+                || input
+                    .model_context_window
+                    .is_some_and(|window| window <= 0 || rendered_byte_charge > window as u64)
+            {
+                return Err(ModelProviderPolicyError::new(
+                    "context_compiler_runtime_host_budget_exceeded",
+                    "prepared developer text exceeds the host-owned input slot",
+                ));
+            }
             let attempt = PreparedAttemptV2 {
                 metadata: metadata.clone(),
                 thread_id: input.thread_id.to_owned(),

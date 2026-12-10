@@ -143,3 +143,73 @@ async fn explicit_runtime_mode_connects_prepare_final_use_claim_and_terminal() {
         vec!["prepare", "final-use", "dispatch", "terminal"]
     );
 }
+
+#[tokio::test]
+async fn runtime_contributor_checks_host_bounds_before_registering_attempt() {
+    let payload = "bounded!";
+    for (max_bytes, max_tokens, window) in [(7, 8, 8), (8, 7, 8), (8, 8, 7)] {
+        let deadline = current_unix_ms().expect("clock") + 30_000;
+        let host = ContextCompilerRuntimeHostV2::new(
+            "bounded-fixture-runtime",
+            move |_request| {
+                Box::pin(std::future::ready(
+                    ContextCompilerRuntimeAttachmentV2::new(
+                        StableId::new("bounded-fixture-compilation").expect("identity"),
+                        digest("attachment"),
+                        digest("preparation"),
+                        Digest32::of_bytes(payload.as_bytes()),
+                        digest("fixture-provider"),
+                        digest("fixture-model"),
+                        /*serialized_token_count*/ 1,
+                        deadline,
+                        payload.to_owned(),
+                    )
+                    .map(Some),
+                ))
+            },
+            |_request| Box::pin(std::future::ready(Ok(()))),
+            |_record| Box::pin(std::future::ready(Ok(()))),
+            |_record| Box::pin(std::future::ready(Ok(()))),
+        )
+        .expect("runtime host");
+        let extension = ContextCompilerRuntimeExtensionV2 { host };
+        let session = ExtensionData::new("fixture-session");
+        let thread = ExtensionData::new("fixture-thread");
+        let turn = ExtensionData::new("fixture-turn");
+        let base = policy_digest("base-request");
+        let cwd = if cfg!(windows) {
+            r"C:\workspace"
+        } else {
+            "/workspace"
+        };
+        let error = extension
+            .contribute(EphemeralModelInputContext {
+                schema_version: EPHEMERAL_MODEL_INPUT_SCHEMA_VERSION,
+                session_store: &session,
+                thread_store: &thread,
+                turn_store: &turn,
+                attempt_id: "bounded-fixture-attempt",
+                base_logical_request_sha256: &base,
+                thread_id: "fixture-thread",
+                turn_id: "fixture-turn",
+                cwd: std::path::Path::new(cwd),
+                request_kind: ModelProviderRequestKind::Turn,
+                provider_id: "fixture-provider",
+                model: "fixture-model",
+                transport: ApiTransport::Http,
+                generate: true,
+                model_context_window: Some(window),
+                max_content_bytes: max_bytes,
+                max_content_tokens: max_tokens,
+            })
+            .await
+            .err()
+            .expect("actual prepared text must respect the host");
+        assert_eq!(
+            error.reason_code(),
+            "context_compiler_runtime_host_budget_exceeded"
+        );
+        let state = turn.get_or_init(ContextCompilerRuntimeTurnStateV2::default);
+        assert!(state.attempts.lock().await.is_empty());
+    }
+}

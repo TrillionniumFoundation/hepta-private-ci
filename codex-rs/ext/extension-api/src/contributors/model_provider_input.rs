@@ -11,15 +11,12 @@ use super::ModelProviderTransport;
 /// Schema shared by one physical-send input context and its proposal.
 pub const EPHEMERAL_MODEL_INPUT_SCHEMA_VERSION: u32 = 1;
 
-/// Absolute host ceiling for an ordinary quoted reference proposal.
+/// Absolute host ceiling for one ephemeral model-visible text proposal.
 pub const EPHEMERAL_MODEL_INPUT_MAX_CONTENT_BYTES: u32 = 999;
 
-/// Absolute host ceiling for an ordinary quoted reference token claim.
+/// Absolute host ceiling for one ephemeral model-visible token claim.
 pub const EPHEMERAL_MODEL_INPUT_MAX_CONTENT_TOKENS: u32 = 999;
 
-/// Absolute safety ceiling for the source-bound context.compiler developer slot.
-const CONTEXT_COMPILER_INPUT_MAX_CONTENT_BYTES: u32 = 16 * 1024 * 1024;
-const CONTEXT_COMPILER_INPUT_MAX_CONTENT_TOKENS: u32 = 1_000_000;
 const MAX_SOURCE_BYTES: usize = 64;
 
 /// Stable, non-secret identity for one ephemeral model-input source.
@@ -143,7 +140,7 @@ impl EphemeralModelInputProposal {
     ///
     /// Core still verifies the source identity, exact content digest, scope,
     /// final-use guard and physical provider-policy lease. This constructor
-    /// grants no model or provider authority.
+    /// grants no model or provider authority and cannot exceed the ordinary host ceilings.
     #[allow(clippy::too_many_arguments)]
     pub fn new_developer_policy(
         source: EphemeralModelInputSource,
@@ -167,8 +164,8 @@ impl EphemeralModelInputProposal {
             content,
             claimed_token_count,
             true,
-            CONTEXT_COMPILER_INPUT_MAX_CONTENT_BYTES,
-            CONTEXT_COMPILER_INPUT_MAX_CONTENT_TOKENS,
+            EPHEMERAL_MODEL_INPUT_MAX_CONTENT_BYTES,
+            EPHEMERAL_MODEL_INPUT_MAX_CONTENT_TOKENS,
         )
     }
 

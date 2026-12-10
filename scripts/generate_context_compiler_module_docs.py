@@ -193,6 +193,11 @@ scripts/hepta-implementation-maps.py. This generator owns CONTRACT_MAP.json, whi
 the distinct proof contracts, caller bindings, source fingerprint and partial product boundary.
 Neither map issues execution or activation authority.
 
+The context.compiler developer slot remains within each host input ceiling, at most 999 bytes
+and 999 tokens. Its typed Core fragment preserves the exact developer text. Core checks the
+rendered UTF-8 byte charge, the bound source token count and any smaller model window; the
+conservative byte charge is not a provider-tokenizer qualification receipt.
+
 {roots}
 
 Public strict-path surface:

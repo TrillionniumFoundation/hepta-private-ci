@@ -76,7 +76,7 @@
   ],
   "generated": {
     "manifest": "docs/modules/context.compiler/MODULE_MANIFEST.json",
-    "manifestSha256": "28867990754dc01531dbb82f5ebbc0c79a7b4e238b06e71e3c0b623c362c01ac",
+    "manifestSha256": "9c7bf80bdae98699c312569a922ea984f74f8c7cebb002a763b640c9c90c2621",
     "generator": "scripts/generate_context_compiler_module_docs.py",
     "reviewedBaseSha": "78ad401a54d2da53a27ac9190553244e3d76caf4",
     "reviewedBaseTree": "f900cfeaea3849a80023f1f3bfcf3cb3d6e3fb64",
@@ -99,7 +99,7 @@
     "state": "integration_in_progress"
   },
   "sourceAnchor": {
-    "sha256": "c48de9e7580dc7bffd639bf0630b507aa2a12a2956c7669612ee5798bf130e51",
+    "sha256": "dec9877847d9c412751b37baa0ae37a12a4ddc644f03acf4c6ece14a67fc14c4",
     "objects": [
       {
         "path": "MODULE.bazel.lock",
@@ -118,12 +118,20 @@
         "blob": "f7cbdafb4b2cc59f8027197cc4813b321624cd2f"
       },
       {
+        "path": "codex-rs/core/src/context/context_compiler_developer_policy.rs",
+        "blob": "4d7c44d30775d9dad908411ac6cf1a69550a33b6"
+      },
+      {
+        "path": "codex-rs/core/src/context/mod.rs",
+        "blob": "a2c45bff767b26e8b61c40435b27f2d8b13173c4"
+      },
+      {
         "path": "codex-rs/core/src/model_provider_policy/attempt_owner.rs",
-        "blob": "b431d103ea7cf7ad2b0342a116b5c0a33caf39bd"
+        "blob": "1d6f3481d395c81ce455e95974430a770474ad24"
       },
       {
         "path": "codex-rs/core/src/model_provider_policy/attempt_owner_tests.rs",
-        "blob": "bddec1c10a6e978cbc00840fc421613276e4baf4"
+        "blob": "21ef7ca06b61015f49c94cbab37e10d099c73515"
       },
       {
         "path": "codex-rs/core/src/model_provider_policy/binding.rs",
@@ -135,7 +143,7 @@
       },
       {
         "path": "codex-rs/core/src/model_provider_policy/ephemeral_input.rs",
-        "blob": "a35d29186a742b5c55d1c65e2eeb2ecc0943d4af"
+        "blob": "86316ef9da5bfe92b761927f63caedab7d244b27"
       },
       {
         "path": "codex-rs/core/src/model_provider_policy/ephemeral_input_resolver_tests.rs",
@@ -143,7 +151,7 @@
       },
       {
         "path": "codex-rs/core/src/model_provider_policy/ephemeral_input_v2_tests.rs",
-        "blob": "946a074931f6c20e9da0cabb4fe0931816980626"
+        "blob": "2a65d74fdbab16df028e819ab8a3f4d5672660ef"
       },
       {
         "path": "codex-rs/core/src/model_provider_policy/lifecycle.rs",
@@ -174,6 +182,10 @@
         "blob": "e55af9f325548540aa5623a195b3b3a9d85e2dce"
       },
       {
+        "path": "codex-rs/ext/extension-api/src/contributors/model_provider_input.rs",
+        "blob": "7016f560f9a2512fb93eaeee4de09f41dfc6a0c2"
+      },
+      {
         "path": "codex-rs/ext/extension-api/src/contributors/model_provider_policy.rs",
         "blob": "a128ffa630682c672a3342ce21bcd3ebebd4d5cc"
       },
@@ -191,11 +203,11 @@
       },
       {
         "path": "codex-rs/ext/hepta-prompt/src/context_runtime_v2_extension.rs",
-        "blob": "2d3b7da9027b40b196f618301ce1cccb57deac3a"
+        "blob": "fe56e68f511fb77510684e0f7483e540908d16ca"
       },
       {
         "path": "codex-rs/ext/hepta-prompt/src/context_runtime_v2_extension_tests.rs",
-        "blob": "d5f9c8ffc38110714e1b9855c67c0b6d4b8831e7"
+        "blob": "ac6e17a34aee5c691d0c65b91fcbfc110beb3f15"
       },
       {
         "path": "codex-rs/ext/hepta-prompt/src/context_runtime_v2_tests.rs",
@@ -550,7 +562,10 @@
     "codex-rs/hepta-intelligence/src/qualified_prompt_context_tests.rs",
     "codex-rs/hepta-agentd/src/provider_bound_prompt_runtime_tests.rs",
     "codex-rs/Cargo.lock",
-    "MODULE.bazel.lock"
+    "MODULE.bazel.lock",
+    "codex-rs/core/src/context/context_compiler_developer_policy.rs",
+    "codex-rs/core/src/context/mod.rs",
+    "codex-rs/ext/extension-api/src/contributors/model_provider_input.rs"
   ],
   "publicSurface": [
     "compile_v2",
