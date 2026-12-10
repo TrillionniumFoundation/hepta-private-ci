@@ -107,9 +107,9 @@ fn split_migrates_all_state_domains_without_selecting_weights() {
         CellSplitMigrationOwnerV1::new_in_memory(plan, digest("handoff"), parent, children())
             .expect("owner");
 
-    let snapshot = owner.snapshot(generation(7)).expect("snapshot");
+    let snapshot = owner.snapshot(generation(/*value*/ 7)).expect("snapshot");
     owner
-        .migrate(&snapshot, generation(7), generation(8))
+        .migrate(&snapshot, generation(/*value*/ 7), generation(/*value*/ 8))
         .expect("migration");
 
     assert_eq!(owner.phase(), CellSplitPhaseV1::Committed);
@@ -141,7 +141,7 @@ fn in_flight_messages_are_a_deterministic_fence() {
         children(),
     )
     .expect("owner")
-    .snapshot(generation(7));
+    .snapshot(generation(/*value*/ 7));
     assert!(matches!(result, Err(OrganMigrationError::Callback(_))));
 }
 
@@ -161,14 +161,14 @@ fn child_failure_rolls_back_the_complete_split() {
         callbacks,
     )
     .expect("owner");
-    let snapshot = owner.snapshot(generation(7)).expect("snapshot");
+    let snapshot = owner.snapshot(generation(/*value*/ 7)).expect("snapshot");
     assert!(
         owner
-            .migrate(&snapshot, generation(7), generation(8))
+            .migrate(&snapshot, generation(/*value*/ 7), generation(/*value*/ 8))
             .is_err()
     );
     owner
-        .rollback(&snapshot, generation(7), generation(8))
+        .rollback(&snapshot, generation(/*value*/ 7), generation(/*value*/ 8))
         .expect("rollback");
     assert_eq!(owner.state().parent, original);
     assert!(owner.state().children.is_empty());
@@ -186,13 +186,13 @@ fn committed_candidate_can_roll_back_when_predecessor_stop_fails() {
         children(),
     )
     .expect("owner");
-    let snapshot = owner.snapshot(generation(7)).expect("snapshot");
+    let snapshot = owner.snapshot(generation(/*value*/ 7)).expect("snapshot");
     owner
-        .migrate(&snapshot, generation(7), generation(8))
+        .migrate(&snapshot, generation(/*value*/ 7), generation(/*value*/ 8))
         .expect("migration");
     assert_eq!(owner.writer_fence(), 8);
     owner
-        .rollback(&snapshot, generation(7), generation(8))
+        .rollback(&snapshot, generation(/*value*/ 7), generation(/*value*/ 8))
         .expect("rollback");
     assert_eq!(owner.state().parent, original);
     assert!(owner.state().children.is_empty());
@@ -209,17 +209,17 @@ fn rollback_failure_quarantines_after_partial_child() {
         children(),
     )
     .expect("owner");
-    let snapshot = owner.snapshot(generation(7)).expect("snapshot");
+    let snapshot = owner.snapshot(generation(/*value*/ 7)).expect("snapshot");
     owner.set_failpoint(CellSplitFailPointV1::Child("child-b".to_owned()));
     assert!(
         owner
-            .migrate(&snapshot, generation(7), generation(8))
+            .migrate(&snapshot, generation(/*value*/ 7), generation(/*value*/ 8))
             .is_err()
     );
     owner.set_failpoint(CellSplitFailPointV1::Rollback);
     assert!(
         owner
-            .rollback(&snapshot, generation(7), generation(8))
+            .rollback(&snapshot, generation(/*value*/ 7), generation(/*value*/ 8))
             .is_err()
     );
     assert!(owner.is_quarantined());
@@ -239,11 +239,11 @@ fn crash_after_prepare_reopens_quarantined() {
         children(),
     )
     .expect("owner");
-    let snapshot = owner.snapshot(generation(7)).expect("snapshot");
+    let snapshot = owner.snapshot(generation(/*value*/ 7)).expect("snapshot");
     owner.set_failpoint(CellSplitFailPointV1::CrashAfterPrepare);
     assert!(
         owner
-            .migrate(&snapshot, generation(7), generation(8))
+            .migrate(&snapshot, generation(/*value*/ 7), generation(/*value*/ 8))
             .is_err()
     );
     drop(owner);
@@ -268,9 +268,9 @@ fn committed_journal_reopens_with_children_and_witness() {
         children(),
     )
     .expect("owner");
-    let snapshot = owner.snapshot(generation(7)).expect("snapshot");
+    let snapshot = owner.snapshot(generation(/*value*/ 7)).expect("snapshot");
     owner
-        .migrate(&snapshot, generation(7), generation(8))
+        .migrate(&snapshot, generation(/*value*/ 7), generation(/*value*/ 8))
         .expect("migration");
     let head = owner.journal_head();
     drop(owner);
@@ -301,8 +301,8 @@ fn stale_reopened_writer_loses_the_journal_cas() {
     let mut stale =
         CellSplitMigrationOwnerV1::reopen_persistent(&path, plan, digest("handoff"), children())
             .expect("stale reopen");
-    let _snapshot = owner.snapshot(generation(7)).expect("snapshot");
-    assert!(stale.snapshot(generation(7)).is_err());
+    let _snapshot = owner.snapshot(generation(/*value*/ 7)).expect("snapshot");
+    assert!(stale.snapshot(generation(/*value*/ 7)).is_err());
 }
 
 #[test]
@@ -330,7 +330,7 @@ fn concurrent_writers_cannot_replace_the_same_journal_head() {
             )
             .expect("reopen at the same head");
             barrier.wait();
-            owner.snapshot(generation(7)).is_ok()
+            owner.snapshot(generation(/*value*/ 7)).is_ok()
         };
         let first = scope.spawn(write);
         let second = scope.spawn(write);
@@ -355,7 +355,7 @@ fn an_existing_writer_does_not_recreate_a_missing_journal() {
     )
     .expect("owner");
     std::fs::remove_file(&path).expect("remove temporary fixture journal");
-    assert!(owner.snapshot(generation(7)).is_err());
+    assert!(owner.snapshot(generation(/*value*/ 7)).is_err());
     assert!(!path.exists());
 }
 
@@ -438,9 +438,9 @@ fn retained_journal_rejects_changed_plan_or_handoff_before_and_after_commit() {
         )
         .expect("owner");
         if committed {
-            let snapshot = owner.snapshot(generation(7)).expect("snapshot");
+            let snapshot = owner.snapshot(generation(/*value*/ 7)).expect("snapshot");
             owner
-                .migrate(&snapshot, generation(7), generation(8))
+                .migrate(&snapshot, generation(/*value*/ 7), generation(/*value*/ 8))
                 .expect("migration");
         }
         let expected_state = owner.state().clone();
@@ -484,12 +484,14 @@ fn retained_journal_rejects_changed_plan_or_handoff_before_and_after_commit() {
         .expect("original binding remains usable");
         assert_eq!(reopened.state(), &expected_state);
         if !committed {
-            let snapshot = reopened.snapshot(generation(7)).expect("cold snapshot");
+            let snapshot = reopened
+                .snapshot(generation(/*value*/ 7))
+                .expect("cold snapshot");
             reopened
-                .migrate(&snapshot, generation(7), generation(8))
+                .migrate(&snapshot, generation(/*value*/ 7), generation(/*value*/ 8))
                 .expect("cold migration");
             reopened
-                .rollback(&snapshot, generation(7), generation(8))
+                .rollback(&snapshot, generation(/*value*/ 7), generation(/*value*/ 8))
                 .expect("cold rollback");
             assert_eq!(reopened.state(), &expected_state);
         }
@@ -517,7 +519,7 @@ fn writer_rechecks_handoff_binding_even_when_journal_head_is_unchanged() {
         Digest32::of_bytes(&serde_json::to_vec(&changed).expect("unsigned")).to_string();
     let changed_bytes = serde_json::to_vec(&changed).expect("changed envelope");
     std::fs::write(&path, &changed_bytes).expect("replace fixture journal");
-    assert!(owner.snapshot(generation(7)).is_err());
+    assert!(owner.snapshot(generation(/*value*/ 7)).is_err());
     assert_eq!(
         std::fs::read(&path).expect("retained journal"),
         changed_bytes
@@ -636,9 +638,9 @@ fn persistent_split_creates_nested_directories_and_reopens_committed() {
         children(),
     )
     .expect("owner in new directories");
-    let snapshot = owner.snapshot(generation(7)).expect("snapshot");
+    let snapshot = owner.snapshot(generation(/*value*/ 7)).expect("snapshot");
     owner
-        .migrate(&snapshot, generation(7), generation(8))
+        .migrate(&snapshot, generation(/*value*/ 7), generation(/*value*/ 8))
         .expect("migration");
     let bytes = fs::read(&path).expect("committed bytes");
     let reopened =
@@ -720,14 +722,22 @@ fn audit_directory_sync_error_quarantines_prepare() {
     let acknowledged_head = owner.journal_head();
     let marker = directory_sync_fault(directory.path(), "prepared");
     assert!(
-        owner.snapshot(generation(7)).is_err(),
+        owner.snapshot(generation(/*value*/ 7)).is_err(),
         "failed directory sync cannot acknowledge prepare"
     );
     assert!(owner.is_quarantined());
     assert_eq!(owner.journal_head(), acknowledged_head);
     let bytes = fs::read(&path).expect("published prepared envelope");
-    assert!(owner.migrate(&[], generation(7), generation(8)).is_err());
-    assert!(owner.rollback(&[], generation(7), generation(8)).is_err());
+    assert!(
+        owner
+            .migrate(&[], generation(/*value*/ 7), generation(/*value*/ 8))
+            .is_err()
+    );
+    assert!(
+        owner
+            .rollback(&[], generation(/*value*/ 7), generation(/*value*/ 8))
+            .is_err()
+    );
     assert_eq!(
         fs::read(&path).expect("no retry from uncertain owner"),
         bytes
@@ -762,11 +772,11 @@ fn audit_directory_sync_error_quarantines_commit() {
         children(),
     )
     .expect("owner");
-    let snapshot = owner.snapshot(generation(7)).expect("snapshot");
+    let snapshot = owner.snapshot(generation(/*value*/ 7)).expect("snapshot");
     let marker = directory_sync_fault(directory.path(), "committed");
     assert!(
         owner
-            .migrate(&snapshot, generation(7), generation(8))
+            .migrate(&snapshot, generation(/*value*/ 7), generation(/*value*/ 8))
             .is_err(),
         "failed directory sync cannot acknowledge commit"
     );
@@ -784,12 +794,12 @@ fn audit_directory_sync_error_quarantines_commit() {
     );
     assert!(
         owner
-            .migrate(&snapshot, generation(7), generation(8))
+            .migrate(&snapshot, generation(/*value*/ 7), generation(/*value*/ 8))
             .is_err()
     );
     assert!(
         owner
-            .rollback(&snapshot, generation(7), generation(8))
+            .rollback(&snapshot, generation(/*value*/ 7), generation(/*value*/ 8))
             .is_err()
     );
     assert_eq!(fs::read(&path).expect("no uncertain-owner rewrite"), bytes);
@@ -848,10 +858,10 @@ fn audit_directory_sync_error_checks_ancestry_on_create_and_reopen() {
 
     let marker = directory_sync_fault(directory.path(), "any");
     let snapshot = owner
-        .snapshot(generation(7))
+        .snapshot(generation(/*value*/ 7))
         .expect("only the already established immediate parent changes");
     owner
-        .migrate(&snapshot, generation(7), generation(8))
+        .migrate(&snapshot, generation(/*value*/ 7), generation(/*value*/ 8))
         .expect("candidate commit after immediate-parent synchronization");
     let state = owner.state().clone();
     let bytes = fs::read(&path).expect("committed envelope");

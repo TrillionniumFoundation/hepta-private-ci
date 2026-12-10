@@ -124,7 +124,7 @@ fn request_set(payloads: usize) -> (crate::PlannerDecisionEnvelopeV1, GrantReque
     let snapshot = must(collect_snapshot(
         SnapshotRequestV1 {
             objective_digest: digest("objective"),
-            body_generation: must(Generation::new(7)),
+            body_generation: must(Generation::new(/*value*/ 7)),
             configuration_digest: digest("configuration"),
             revocation_frontier_digest: digest("revocations"),
             snapshot_policy_digest: digest("snapshot-policy"),
@@ -135,9 +135,9 @@ fn request_set(payloads: usize) -> (crate::PlannerDecisionEnvelopeV1, GrantReque
         },
         vec![OwnerSummaryV1 {
             owner_id: id("owner"),
-            revision: must(Revision::new(1)),
+            revision: must(Revision::new(/*value*/ 1)),
             objective_digest: digest("objective"),
-            body_generation: must(Generation::new(7)),
+            body_generation: must(Generation::new(/*value*/ 7)),
             configuration_digest: digest("configuration"),
             observed_at_micros: 950,
             expires_at_micros: 1_900,
@@ -177,13 +177,13 @@ fn request_set(payloads: usize) -> (crate::PlannerDecisionEnvelopeV1, GrantReque
                     final_payload_digests,
                     resource_costs: vec![PlannerAxisValueV1 {
                         axis: id("compute"),
-                        value: q32(1),
+                        value: q32(/*value*/ 1),
                     }],
                 },
             ],
             resource_reservations: vec![ResourceReservationV1 {
                 axis: id("compute"),
-                endowment: q32(10),
+                endowment: q32(/*value*/ 10),
                 essential_floor: FixedQ32::ZERO,
             }],
         },
@@ -204,16 +204,21 @@ fn request_set(payloads: usize) -> (crate::PlannerDecisionEnvelopeV1, GrantReque
         uncertainty_digest: digest("uncertainty"),
         disposition: PlanningEvaluationDispositionV1::UniqueParetoRecommendation,
     }));
-    let receipt = must(finalize_plan(&snapshot, &prepared, &evaluation, 1_025));
+    let receipt = must(finalize_plan(
+        &snapshot,
+        &prepared,
+        &evaluation,
+        /*now_micros*/ 1_025,
+    ));
     let requests = must(request_execution_grants(
-        &snapshot, &prepared, &receipt, 1_050,
+        &snapshot, &prepared, &receipt, /*now_micros*/ 1_050,
     ));
     let envelope = must(crate::PlannerDecisionEnvelopeV1::from_sealed_plan(
         &snapshot,
         &prepared,
         &evaluation,
         &receipt,
-        1_025,
+        /*now_micros*/ 1_025,
     ));
     (envelope, requests)
 }

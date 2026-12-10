@@ -22,7 +22,7 @@ fn id(value: &str) -> TestResult<StableId> {
 }
 
 fn generation() -> TestResult<Generation> {
-    Ok(Generation::new(1)?)
+    Ok(Generation::new(/*value*/ 1)?)
 }
 
 fn abi(name: &str, dependencies: &[&str]) -> TestResult<RuntimeModuleAbiV1> {

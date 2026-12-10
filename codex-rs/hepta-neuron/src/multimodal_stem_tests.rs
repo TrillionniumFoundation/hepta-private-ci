@@ -16,21 +16,27 @@ fn id(raw: &str) -> StableId {
 }
 
 fn generation() -> Generation {
-    must(Generation::new(1))
+    must(Generation::new(/*value*/ 1))
 }
 
 fn projector(modality: &str, weight: i64) -> ModalityProjectorV1 {
     let modality_id = id(modality);
     let weights = vec![weight, 0];
     let bias = vec![0];
-    let digest =
-        canonical_modality_projector_digest_v1(&modality_id, generation(), 2, 1, &weights, &bias);
+    let digest = canonical_modality_projector_digest_v1(
+        &modality_id,
+        generation(),
+        /*input_width*/ 2,
+        /*output_width*/ 1,
+        &weights,
+        &bias,
+    );
     must(ModalityProjectorV1::new(
         modality_id,
         generation(),
         digest,
-        2,
-        1,
+        /*input_width*/ 2,
+        /*output_width*/ 1,
         weights,
         bias,
     ))
@@ -74,7 +80,7 @@ fn ordered_projection_appends_missing_mask_and_provenance() {
             generation(),
             source_digest,
             stem.manifest_digest(),
-            0b01,
+            /*missing_mask*/ 0b01,
             output.feature_vector_q24(),
         )
     );
@@ -200,8 +206,8 @@ fn projector_digest_and_manifest_order_are_bound() {
             id("modality:text"),
             generation(),
             wrong_digest,
-            2,
-            1,
+            /*input_width*/ 2,
+            /*output_width*/ 1,
             vec![Q24, 0],
             vec![0],
         ),

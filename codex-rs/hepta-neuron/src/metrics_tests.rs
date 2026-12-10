@@ -41,7 +41,7 @@ fn scope() -> Digest32 {
 }
 
 fn generation() -> Generation {
-    Generation::new(1).expect("generation")
+    Generation::new(/*value*/ 1).expect("generation")
 }
 
 fn event(value: u8) -> NeuronBatchMetricV1 {
@@ -64,7 +64,9 @@ fn group_commit_and_reopen_preserve_sequence_chain() {
     let fixture = Fixture::new();
     let mut writer = NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
         .expect("open");
-    let receipt = writer.append_group(&[event(1), event(2)]).expect("commit");
+    let receipt = writer
+        .append_group(&[event(/*value*/ 1), event(/*value*/ 2)])
+        .expect("commit");
     assert_eq!(receipt.committed_events, 2);
     assert_eq!(receipt.first_sequence, 1);
     assert_eq!(receipt.final_sequence, 2);
@@ -74,7 +76,7 @@ fn group_commit_and_reopen_preserve_sequence_chain() {
         .expect("reopen");
     assert_eq!(
         replay
-            .append_group(&[event(3)])
+            .append_group(&[event(/*value*/ 3)])
             .expect("append")
             .final_sequence,
         3
@@ -86,7 +88,7 @@ fn partial_tail_is_recovered_but_complete_corruption_is_not() {
     let fixture = Fixture::new();
     let mut writer = NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
         .expect("open");
-    writer.append_group(&[event(1)]).expect("commit");
+    writer.append_group(&[event(/*value*/ 1)]).expect("commit");
     drop(writer);
 
     let mut file = fixture.file();
@@ -99,7 +101,7 @@ fn partial_tail_is_recovered_but_complete_corruption_is_not() {
             .expect("recover");
     assert!(
         reopened
-            .append_group(&[event(2)])
+            .append_group(&[event(/*value*/ 2)])
             .expect("commit")
             .recovered_partial_tail
     );
@@ -144,7 +146,7 @@ fn dispatch_intent_survives_reopen_and_accepts_one_matching_terminal_receipt() {
     let fixture = Fixture::new();
     let mut writer = NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
         .expect("open");
-    let candidate = event(9);
+    let candidate = event(/*value*/ 9);
     let plan = candidate.plan_digest;
     let intent = writer
         .record_dispatch_intent(plan, candidate.request_count)

@@ -29,7 +29,7 @@ fn op_01_farthest_point_sensor_core_is_deterministic() {
         candidates: vec![
             point("point-2", FixedQ32::ONE.raw()),
             point("point-1", FixedQ32::ONE.raw() / 2),
-            point("point-0", 0),
+            point("point-0", /*raw*/ 0),
         ],
     };
     let manifest = match build_sensor_core(design) {
@@ -77,22 +77,36 @@ fn op_01_tabular_reference_produces_exact_targets_and_gaps() {
         sensor_ids: vec![id("sensor-1"), id("sensor-0")],
         action_ids: vec![id("action-1"), id("action-0")],
         cells: vec![
-            cell("sensor-0", "action-0", 0, 10),
-            cell("sensor-0", "action-1", 0, 20),
-            cell("sensor-1", "action-0", 5, 5),
-            cell("sensor-1", "action-1", 0, 8),
+            cell(
+                "sensor-0", "action-0", /*reward*/ 0, /*continuation*/ 10,
+            ),
+            cell(
+                "sensor-0", "action-1", /*reward*/ 0, /*continuation*/ 20,
+            ),
+            cell(
+                "sensor-1", "action-0", /*reward*/ 5, /*continuation*/ 5,
+            ),
+            cell(
+                "sensor-1", "action-1", /*reward*/ 0, /*continuation*/ 8,
+            ),
         ],
     };
     let receipt = match evaluate_bellman_reference(plan) {
         Ok(receipt) => receipt,
         Err(error) => panic!("valid reference grid failed: {error}"),
     };
-    assert_eq!(receipt.targets[0].target, FixedQ32::from_raw(10));
-    assert_eq!(receipt.targets[1].target, FixedQ32::from_raw(20));
+    assert_eq!(receipt.targets[0].target, FixedQ32::from_raw(/*raw*/ 10));
+    assert_eq!(receipt.targets[1].target, FixedQ32::from_raw(/*raw*/ 20));
     assert_eq!(receipt.greedy_actions[0].action_id, id("action-1"));
-    assert_eq!(receipt.greedy_actions[0].action_gap, FixedQ32::from_raw(10));
+    assert_eq!(
+        receipt.greedy_actions[0].action_gap,
+        FixedQ32::from_raw(/*raw*/ 10)
+    );
     assert_eq!(receipt.greedy_actions[1].action_id, id("action-0"));
-    assert_eq!(receipt.greedy_actions[1].action_gap, FixedQ32::from_raw(2));
+    assert_eq!(
+        receipt.greedy_actions[1].action_gap,
+        FixedQ32::from_raw(/*raw*/ 2)
+    );
     assert!(!receipt.evidence_digest.is_zero());
 }
 
@@ -116,7 +130,7 @@ fn op_02_applicability_rejects_degenerate_diffusion() {
         decision: ApplicabilityDecisionV1::Pass,
     };
     assert_eq!(
-        validate_applicability_certificate(&certificate, 50),
+        validate_applicability_certificate(&certificate, /*now*/ 50),
         Err(OperatorClosureError::EllipticityUnsupported)
     );
 }
@@ -129,18 +143,18 @@ fn op_02_regularity_admission_enforces_gain_shape_ood_and_error_budget() {
         reconstruction_gain_q32: FixedQ32::ONE,
         monotonicity_violations: 0,
         positivity_violations: 0,
-        holder_residual_q32: FixedQ32::from_raw(10),
-        action_lipschitz_residual_q32: FixedQ32::from_raw(10),
-        ood_false_acceptance_q32: FixedQ32::from_raw(10),
+        holder_residual_q32: FixedQ32::from_raw(/*raw*/ 10),
+        action_lipschitz_residual_q32: FixedQ32::from_raw(/*raw*/ 10),
+        ood_false_acceptance_q32: FixedQ32::from_raw(/*raw*/ 10),
         error_components: vec![
             OperatorErrorComponentV1 {
                 component_id: id("model"),
-                normalized_error: FixedQ32::from_raw(10),
+                normalized_error: FixedQ32::from_raw(/*raw*/ 10),
                 evidence_digest: digest("model-error"),
             },
             OperatorErrorComponentV1 {
                 component_id: id("sensor"),
-                normalized_error: FixedQ32::from_raw(10),
+                normalized_error: FixedQ32::from_raw(/*raw*/ 10),
                 evidence_digest: digest("sensor-error"),
             },
         ],
@@ -152,7 +166,10 @@ fn op_02_regularity_admission_enforces_gain_shape_ood_and_error_budget() {
         Ok(admission) => admission,
         Err(error) => panic!("valid regularity assessment failed: {error}"),
     };
-    assert_eq!(admission.total_normalized_error, FixedQ32::from_raw(20));
+    assert_eq!(
+        admission.total_normalized_error,
+        FixedQ32::from_raw(/*raw*/ 20)
+    );
     assert!(!admission.assessment_digest.is_zero());
 
     let mut excessive_gain = assessment;
@@ -189,9 +206,9 @@ fn sensor_geometry_rounds_coverage_and_mesh_ratio_conservatively() {
             manifest.mesh_ratio_q32,
         ),
         (
-            FixedQ32::from_raw(6),
-            FixedQ32::from_raw(5),
-            FixedQ32::from_raw(5_153_960_756),
+            FixedQ32::from_raw(/*raw*/ 6),
+            FixedQ32::from_raw(/*raw*/ 5),
+            FixedQ32::from_raw(/*raw*/ 5_153_960_756),
         )
     );
     design.candidates.reverse();
@@ -257,9 +274,9 @@ fn sensor_separation_tracks_all_prior_selected_points() {
                 point("d", /*raw*/ 12),
                 point("c", /*raw*/ 6)
             ],
-            FixedQ32::from_raw(2),
-            FixedQ32::from_raw(3),
-            FixedQ32::from_raw(2_863_311_531),
+            FixedQ32::from_raw(/*raw*/ 2),
+            FixedQ32::from_raw(/*raw*/ 3),
+            FixedQ32::from_raw(/*raw*/ 2_863_311_531),
         )
     );
 }
@@ -287,8 +304,8 @@ fn reference_receipt_binds_source_evidence_and_equal_output_inputs() {
     let mut altered_evidence = plan.clone();
     altered_evidence.cells[0].evidence_digest = digest("replacement-evidence");
     let mut altered_decomposition = plan.clone();
-    altered_decomposition.cells[0].reward = FixedQ32::from_raw(1);
-    altered_decomposition.cells[0].continuation_value = FixedQ32::from_raw(9);
+    altered_decomposition.cells[0].reward = FixedQ32::from_raw(/*raw*/ 1);
+    altered_decomposition.cells[0].continuation_value = FixedQ32::from_raw(/*raw*/ 9);
     let mut altered_terminal = plan;
     altered_terminal.cells[0].terminal = true;
     for altered_plan in [altered_evidence, altered_decomposition, altered_terminal] {

@@ -133,9 +133,9 @@ async fn main() -> Result<(), Box<dyn Error>> {
         "sqliteSynchronous": PRODUCTION_DURABLE_WRITER_SYNCHRONOUS_FULL,
         "coldOpenUs": cold_open_us,
         "commitUs": {
-            "p50": percentile(&commit_us, 50),
-            "p95": percentile(&commit_us, 95),
-            "p99": percentile(&commit_us, 99),
+            "p50": percentile(&commit_us, /*percentile*/ 50),
+            "p95": percentile(&commit_us, /*percentile*/ 95),
+            "p99": percentile(&commit_us, /*percentile*/ 99),
             "max": *commit_us.last().unwrap_or(&0),
         },
         "databaseBytes": database_bytes,

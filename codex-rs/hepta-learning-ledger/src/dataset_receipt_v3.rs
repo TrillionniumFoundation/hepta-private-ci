@@ -313,11 +313,11 @@ mod tests {
 
     #[test]
     fn ledger_05_dataset_receipt_is_self_verifying() {
-        let receipt = match freeze_dataset_receipt_v3(request(), 60) {
+        let receipt = match freeze_dataset_receipt_v3(request(), /*now*/ 60) {
             Ok(value) => value,
             Err(error) => panic!("valid receipt: {error:?}"),
         };
-        match verify_dataset_snapshot_receipt_v3(&receipt, 60) {
+        match verify_dataset_snapshot_receipt_v3(&receipt, /*now*/ 60) {
             Ok(value) => value,
             Err(error) => panic!("receipt verifies: {error:?}"),
         };
@@ -327,13 +327,13 @@ mod tests {
 
     #[test]
     fn ledger_05_dataset_receipt_rejects_semantic_field_drift() {
-        let mut receipt = match freeze_dataset_receipt_v3(request(), 60) {
+        let mut receipt = match freeze_dataset_receipt_v3(request(), /*now*/ 60) {
             Ok(value) => value,
             Err(error) => panic!("valid receipt: {error:?}"),
         };
         receipt.correction_cut_digest = digest("changed-cut");
         assert_eq!(
-            verify_dataset_snapshot_receipt_v3(&receipt, 60),
+            verify_dataset_snapshot_receipt_v3(&receipt, /*now*/ 60),
             Err(DatasetReceiptError::DigestMismatch)
         );
     }

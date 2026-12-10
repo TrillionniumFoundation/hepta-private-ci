@@ -209,7 +209,7 @@ async fn cold_sigkill_recovery_preserves_turn_and_deduplicates_stable_queue_inpu
         Some(STABLE_CLIENT_ID),
     )
     .await?;
-    wait_for_model_request_count(&server, 1).await?;
+    wait_for_model_request_count(&server, /*expected*/ 1).await?;
 
     let queued: ThreadQueueAddResponse = first
         .request(|request_id| ClientRequest::ThreadQueueAdd {
@@ -408,7 +408,7 @@ async fn check_cold_resume_workspace_root_override(raw_override: bool) -> Result
         Some("workspace-root-drift-client-id"),
     )
     .await?;
-    wait_for_model_request_count(&server, 1).await?;
+    wait_for_model_request_count(&server, /*expected*/ 1).await?;
 
     first.kill_ungracefully().await?;
     drop(first);
@@ -520,7 +520,7 @@ async fn cold_resume_explicit_cwd_override_is_fail_closed_for_recovery() -> Resu
         Some("cwd-drift-client-id"),
     )
     .await?;
-    wait_for_model_request_count(&server, 1).await?;
+    wait_for_model_request_count(&server, /*expected*/ 1).await?;
 
     first.kill_ungracefully().await?;
     drop(first);
@@ -644,7 +644,7 @@ async fn cold_paginated_sigkill_recovery_uses_canonical_context_tail() -> Result
         Some("paginated-recovery-client-id"),
     )
     .await?;
-    wait_for_model_request_count(&server, 1).await?;
+    wait_for_model_request_count(&server, /*expected*/ 1).await?;
 
     first.kill_ungracefully().await?;
     drop(first);
@@ -738,7 +738,7 @@ async fn same_process_ephemeral_interrupted_turn_recovers_from_listener_state() 
         Some("ephemeral-recovery-client-id"),
     )
     .await?;
-    wait_for_model_request_count(&server, 1).await?;
+    wait_for_model_request_count(&server, /*expected*/ 1).await?;
 
     let _: TurnInterruptResponse = app
         .request(|request_id| ClientRequest::TurnInterrupt {

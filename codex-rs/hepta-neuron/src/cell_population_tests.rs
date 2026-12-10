@@ -48,7 +48,7 @@ fn inventory() -> Inventory {
         .into_iter()
         .map(|name| CellCapabilityContractV1 {
             type_id: id(&format!("memory.{name}")),
-            generation: Generation::new(1).expect("generation"),
+            generation: Generation::new(/*value*/ 1).expect("generation"),
             role: CellFunctionalRoleV1::MemoryAssociation,
             input_schema_digest: digest("input"),
             output_schema_digest: digest("output"),
@@ -73,7 +73,7 @@ fn inventory() -> Inventory {
         .map(|(index, expert)| CellInstanceV1 {
             instance_id: id(&format!("cell.{index}")),
             scope_digest: digest("scope"),
-            generation: Generation::new(1).expect("generation"),
+            generation: Generation::new(/*value*/ 1).expect("generation"),
             type_id: experts[expert].type_id.clone(),
             expert_version_id: experts[expert].version_id.clone(),
             state_owner_id: id("neuron.runtime"),

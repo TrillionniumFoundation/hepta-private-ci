@@ -114,13 +114,13 @@ async fn prepared_readback_survives_response_loss_reopen_and_historical_head_cha
     let temp = TempDir::new().unwrap();
     let verifier: Arc<dyn ProductionAuthorityVerifier> =
         Arc::new(TestVerifier(Arc::new(AtomicBool::new(false))));
-    let auth = authority(1);
+    let auth = authority(/*generation*/ 1);
     let writer = open(
         &temp,
         auth.clone(),
         Arc::clone(&verifier),
         "readback-lease",
-        1,
+        /*generation*/ 1,
     )
     .await;
     let capability = writer.cognitive_mutation_capability().unwrap();
@@ -150,7 +150,14 @@ async fn prepared_readback_survives_response_loss_reopen_and_historical_head_cha
     drop(capability);
     drop(writer);
 
-    let writer = open(&temp, auth, Arc::clone(&verifier), "readback-lease", 1).await;
+    let writer = open(
+        &temp,
+        auth,
+        Arc::clone(&verifier),
+        "readback-lease",
+        /*generation*/ 1,
+    )
+    .await;
     let capability = writer.cognitive_mutation_capability().unwrap();
     assert_eq!(
         capability
@@ -179,7 +186,7 @@ async fn prepared_readback_survives_response_loss_reopen_and_historical_head_cha
         .forget_with_kg(
             &access,
             &receipt.write.memory.id.memory_id,
-            1,
+            /*expected_revision*/ 1,
             &tombstone_source,
             &ForgetMemoryDraft {
                 scope: CognitiveScope::AgentPrivate,
@@ -217,10 +224,10 @@ async fn historical_successor_read_does_not_reauthorize_prepared_write_or_cross_
         Arc::new(TestVerifier(Arc::new(AtomicBool::new(false))));
     let writer = open(
         &temp,
-        authority(1),
+        authority(/*generation*/ 1),
         Arc::clone(&verifier),
         "readback-successor",
-        1,
+        /*generation*/ 1,
     )
     .await;
     let capability = writer.cognitive_mutation_capability().unwrap();
@@ -239,10 +246,10 @@ async fn historical_successor_read_does_not_reauthorize_prepared_write_or_cross_
     drop(writer);
     let writer = open(
         &temp,
-        authority(2),
+        authority(/*generation*/ 2),
         Arc::clone(&verifier),
         "readback-successor",
-        2,
+        /*generation*/ 2,
     )
     .await;
     let capability = writer.cognitive_mutation_capability().unwrap();
@@ -266,7 +273,14 @@ async fn historical_successor_read_does_not_reauthorize_prepared_write_or_cross_
     writer.release().await.unwrap();
     drop(capability);
     drop(writer);
-    let writer = open(&temp, authority(3), verifier, "a-different-lease", 1).await;
+    let writer = open(
+        &temp,
+        authority(/*generation*/ 3),
+        verifier,
+        "a-different-lease",
+        /*generation*/ 1,
+    )
+    .await;
     let capability = writer.cognitive_mutation_capability().unwrap();
     let before = writer.recovery_anchor().await.unwrap();
     assert!(matches!(
@@ -284,7 +298,14 @@ async fn query_binding_and_current_authority_fail_closed_without_another_write()
     let revoked = Arc::new(AtomicBool::new(false));
     let verifier: Arc<dyn ProductionAuthorityVerifier> =
         Arc::new(TestVerifier(Arc::clone(&revoked)));
-    let writer = open(&temp, authority(1), verifier, "readback-binding", 1).await;
+    let writer = open(
+        &temp,
+        authority(/*generation*/ 1),
+        verifier,
+        "readback-binding",
+        /*generation*/ 1,
+    )
+    .await;
     let capability = writer.cognitive_mutation_capability().unwrap();
     let (_, mut source, mut draft, facts) = drafts();
     let workspace = Sha256Digest::for_bytes(b"actual fixture workspace");
@@ -381,7 +402,14 @@ async fn pending_or_forged_terminal_marker_cannot_substitute_for_the_domain_comm
     let temp = TempDir::new().unwrap();
     let verifier: Arc<dyn ProductionAuthorityVerifier> =
         Arc::new(TestVerifier(Arc::new(AtomicBool::new(false))));
-    let writer = open(&temp, authority(1), verifier, "readback-marker", 1).await;
+    let writer = open(
+        &temp,
+        authority(/*generation*/ 1),
+        verifier,
+        "readback-marker",
+        /*generation*/ 1,
+    )
+    .await;
     let capability = writer.cognitive_mutation_capability().unwrap();
     let (access, source, draft, facts) = drafts();
     let query = capability
@@ -389,7 +417,12 @@ async fn pending_or_forged_terminal_marker_cannot_substitute_for_the_domain_comm
         .await
         .unwrap();
     let prepared = capability
-        .prepare_semantic_mutation("remember", &source, None, &(&draft, &facts))
+        .prepare_semantic_mutation(
+            "remember",
+            &source,
+            /*expected_predecessor_revision*/ None,
+            &(&draft, &facts),
+        )
         .unwrap();
     writer
         .admit(

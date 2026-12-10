@@ -492,7 +492,7 @@ fn base_config(
     trace_sha: Digest32,
     width: usize,
 ) -> Result<PopulationSparseConfigV2, String> {
-    let generation = Generation::new(1).map_err(|e| format!("generation: {e:?}"))?;
+    let generation = Generation::new(/*value*/ 1).map_err(|e| format!("generation: {e:?}"))?;
     let k = (width / 10).max(1);
     let split = width / 2;
     let config = PopulationSparseConfigV2 {
@@ -936,27 +936,30 @@ mod tests {
         assert_eq!(f32_to_q24_head(1.5 / Q as f32)?, 2);
         assert_eq!(f32_to_q24_head(-1.5 / Q as f32)?, -2);
         assert_eq!(f32_to_q24_head(-2.5 / Q as f32)?, -2);
-        assert_eq!(f32_to_q24_head(8.0)?, 8 * Q);
-        assert_eq!(f32_to_q24_head(-8.0)?, -8 * Q);
+        assert_eq!(f32_to_q24_head(/*value*/ 8.0)?, 8 * Q);
+        assert_eq!(f32_to_q24_head(/*value*/ -8.0)?, -8 * Q);
         assert!(f32_to_q24_head(f32::NAN).is_err());
         assert!(f32_to_q24_head(f32::INFINITY).is_err());
-        assert!(f32_to_q24_head(8.5).is_err());
+        assert!(f32_to_q24_head(/*value*/ 8.5).is_err());
         Ok(())
     }
 
     #[test]
     fn signed_q24_head_multiplication_and_dot_are_exact() -> Result<(), String> {
-        assert_eq!(q24_mul_round_ties_even(1, Q / 2)?, 0);
-        assert_eq!(q24_mul_round_ties_even(3, Q / 2)?, 2);
-        assert_eq!(q24_mul_round_ties_even(-3, Q / 2)?, -2);
-        assert_eq!(q24_mul_round_ties_even(-5, Q / 2)?, -2);
+        assert_eq!(q24_mul_round_ties_even(/*left*/ 1, Q / 2)?, 0);
+        assert_eq!(q24_mul_round_ties_even(/*left*/ 3, Q / 2)?, 2);
+        assert_eq!(q24_mul_round_ties_even(/*left*/ -3, Q / 2)?, -2);
+        assert_eq!(q24_mul_round_ties_even(/*left*/ -5, Q / 2)?, -2);
         assert_eq!(
             quantized_head_logit(&[Q, Q], &[Q / 2, -(Q / 2)], Q / 4)?,
             Q / 4
         );
-        assert_eq!(quantized_head_logit(&[Q / 2, Q / 2], &[3, 3], 0)?, 4);
+        assert_eq!(
+            quantized_head_logit(&[Q / 2, Q / 2], &[3, 3], /*bias_q24*/ 0)?,
+            4
+        );
         assert!(quantized_head_logit(&[1, 1], &[Q, Q], i64::MAX).is_err());
-        assert!(quantized_head_logit(&[Q], &[], 0).is_err());
+        assert!(quantized_head_logit(&[Q], &[], /*bias_q24*/ 0).is_err());
         Ok(())
     }
 
@@ -969,20 +972,20 @@ mod tests {
             assert_eq!(status, "QUANTIZATION_AMBIGUOUS_ABSTAIN");
         }
         assert_eq!(
-            research_q24_head_sign_margin(73, &width16)?.0,
+            research_q24_head_sign_margin(/*logit_q24*/ 73, &width16)?.0,
             "ACCEPT_POSITIVE_RESEARCH_ONLY"
         );
         assert_eq!(
-            research_q24_head_sign_margin(-73, &width16)?.0,
+            research_q24_head_sign_margin(/*logit_q24*/ -73, &width16)?.0,
             "ACCEPT_NEGATIVE_RESEARCH_ONLY"
         );
         let width256 = vec![H; 256];
         assert_eq!(
-            research_q24_head_sign_margin(1152, &width256)?.0,
+            research_q24_head_sign_margin(/*logit_q24*/ 1152, &width256)?.0,
             "QUANTIZATION_AMBIGUOUS_ABSTAIN"
         );
         assert_eq!(
-            research_q24_head_sign_margin(1153, &width256)?.0,
+            research_q24_head_sign_margin(/*logit_q24*/ 1153, &width256)?.0,
             "ACCEPT_POSITIVE_RESEARCH_ONLY"
         );
         Ok(())
@@ -990,11 +993,11 @@ mod tests {
 
     #[test]
     fn conservative_sign_margin_rejects_invalid_activation_and_bounds() -> Result<(), String> {
-        assert!(research_q24_head_sign_margin(1000, &[0; 4]).is_err());
-        assert!(research_q24_head_sign_margin(1000, &[0; 257]).is_err());
+        assert!(research_q24_head_sign_margin(/*logit_q24*/ 1000, &[0; 4]).is_err());
+        assert!(research_q24_head_sign_margin(/*logit_q24*/ 1000, &[0; 257]).is_err());
         let mut invalid = vec![0_i64; 16];
         invalid[0] = H + 1;
-        assert!(research_q24_head_sign_margin(1000, &invalid).is_err());
+        assert!(research_q24_head_sign_margin(/*logit_q24*/ 1000, &invalid).is_err());
         // An extreme logit must not overflow the margin magnitude check.
         assert_eq!(
             research_q24_head_sign_margin(i64::MIN, &[0; 16])?.0,
@@ -1006,7 +1009,7 @@ mod tests {
     #[test]
     fn conservative_sign_margin_never_promotes_zero_head() -> Result<(), String> {
         let activation = vec![0; 32];
-        let logit = quantized_head_logit(&activation, &[0; 32], 0)?;
+        let logit = quantized_head_logit(&activation, &[0; 32], /*bias_q24*/ 0)?;
         assert_eq!(logit, 0);
         assert_eq!(
             research_q24_head_sign_margin(logit, &activation)?.0,
@@ -1017,25 +1020,31 @@ mod tests {
     #[test]
     fn serialized_byte_budget_cannot_be_relabelled_as_parameter_count() {
         assert_eq!(
-            registered_serialized_bytes("v2", 8192),
+            registered_serialized_bytes("v2", /*budget*/ 8192),
             Ok((54, None, 1891, 8148)),
         );
         assert_eq!(
-            registered_serialized_bytes("min_gru", 32768),
+            registered_serialized_bytes("min_gru", /*budget*/ 32768),
             Ok((166, Some(1), 6807, 32756)),
         );
         for arm in ["v2", "v3", "ssm", "min_gru"] {
-            assert!(registered_serialized_bytes(arm, 2048).is_err());
-            assert!(registered_serialized_bytes(arm, 262144).is_err());
+            assert!(registered_serialized_bytes(arm, /*budget*/ 2048).is_err());
+            assert!(registered_serialized_bytes(arm, /*budget*/ 262144).is_err());
         }
     }
 
     #[test]
     fn only_eight_registered_near_matched_physical_candidates_are_admitted() {
-        assert_eq!(registered_near_match("v2", 2048), Ok((58, None, 2031)));
-        assert_eq!(registered_near_match("v3", 8192), Ok((215, None, 8171)));
         assert_eq!(
-            registered_near_match("min_gru", 8192),
+            registered_near_match("v2", /*ceiling*/ 2048),
+            Ok((58, None, 2031))
+        );
+        assert_eq!(
+            registered_near_match("v3", /*ceiling*/ 8192),
+            Ok((215, None, 8171))
+        );
+        assert_eq!(
+            registered_near_match("min_gru", /*ceiling*/ 8192),
             Ok((182, Some(2), 8191))
         );
         for ceiling in [16384, 65536, 262144] {
@@ -1043,7 +1052,7 @@ mod tests {
                 assert!(registered_near_match(arm, ceiling).is_err());
             }
         }
-        assert!(registered_near_match("foreign", 2048).is_err());
+        assert!(registered_near_match("foreign", /*ceiling*/ 2048).is_err());
     }
 
     #[test]
@@ -1071,16 +1080,16 @@ mod tests {
             prediction_q24: vec![-5, 3, 0, 0, 0],
         };
         let model = Digest32::of_bytes(b"actual physical weight bytes");
-        let after = q24_adapter_tick(&source, &bank, model, 5)?;
+        let after = q24_adapter_tick(&source, &bank, model, /*width*/ 5)?;
         assert_eq!(after.temporal_drive_q24, vec![2, -2, 0, 0, 0]);
         assert_eq!(after.prediction_q24, vec![-2, 2, 0, 0, 0]);
         assert_ne!(after.input_digest, source.input_digest);
         assert_eq!(source.temporal_drive_q24, vec![3, -5, 0, 0, 0]);
-        assert!(q24_adapter_tick(&source, &bank, model, 6).is_err());
+        assert!(q24_adapter_tick(&source, &bank, model, /*width*/ 6).is_err());
         let changed_model = Digest32::of_bytes(b"another model identity");
         assert_ne!(
             after.input_digest,
-            q24_adapter_tick(&source, &bank, changed_model, 5)?.input_digest
+            q24_adapter_tick(&source, &bank, changed_model, /*width*/ 5)?.input_digest
         );
         Ok(())
     }
