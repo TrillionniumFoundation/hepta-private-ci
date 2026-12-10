@@ -1,0 +1,8 @@
+{
+ "commit":"59a200c6d575d595120f1cb70fea53cef0632f6b",
+ "population":"All ordered pairs of distinct origin airports in the original public airline fixture. Dates 16-29 May 2024 inclusive. No external flight data or users.",
+ "split":"Stable ordered route SHA256('route4379|'+origin+'|'+destination) modulo 5. Remainder 0 final untouched transfer. 1 development. 2-4 training, May 16-22 only. Also evaluate May 23-29 on train routes. Evaluate reserved route group and future dates jointly. Exclude no pair or query by result.",
+ "tools":"Use public original direct and onestop on snapshots without changes to predicates. Consume simulated API records only. Require at least one available economy seat on each leg, match original semantics, choose lower sum of economy prices. This is a tool-selection experiment on the supplied synthetic database only.",
+ "utility":"1 for observing a cheapest eligible itinerary, 0 if none found or none exists, less 0.12 per query, maximum two. Regret and net. Compare both, never, direct alone, connection alone, direct then fallback if empty, reversed, best fixed threshold on train, pooled empirical linear improvement with second-query price information, topology and time transfer. No adaptive look at test. Full original result table only in offline judge and training reference. Label observed vs missing.",
+ "goal":"A student performs independent choices after offline training, independent oracle/replay audit, static and adaptive cost-quality tradeoff. No claim of tau-bench episode success."
+}

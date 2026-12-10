@@ -1,5 +1,33 @@
 # Hepta 去中心化 Cell 学习：研究原件与准入部件
 
+## V8 公开轨迹、原生读出与路由实验
+
+所有变更均位于 qualification 研究目录。保留本次增量前的提交 82322aaa6dc07030fb611e74b0c1fb14ec922b47 供核对。下文 V3 至 V7 各项的文件数、旧运行状态与结论对应各自提交。没有改写旧失败记录。
+
+| 入口 | 这批完成的验证 | 仍需解决 |
+|---|---|---|
+| [历史代理学习](integration_v8/teacher/README.zh-CN.md) | 1,980 条公开模拟轨迹，留出 384 条，5,090 个动作。共享岭头 66.82%，完全一致的可见类别序列 7 条 | 新授权用户、学生状态分布、工具参数及整项任务成功 |
+| [推导](integration_v8/teacher/THEORY.zh-CN.md) | 固定读出可逆汇总，按原目标选跨块模态，任意删除的精确回放覆盖 | 新结构自发分化、未见收益和真实通信成本 |
+| [撤销](integration_v8/adapter/README.zh-CN.md) | 浮点更新有 1 个冷训摘要反例。同版 Q30 重聚合与 Q24 头在 854/854 例一致 | 生产多所有者持久撤销、去重与模型迁移 |
+| [实际新头](integration_v8/adapter2/RECEIPT_Q30.json) | HeptaRuntime Linux 资格程序 54 批、79,258 个整数分数逐项相同，74,168 个竞争间隙复核 | 原生证据限历史特征和冻结模型 |
+| [两轮 Kaggle](integration_v8/runtime/README.md) | Qwen3-0.6B 真实前向，首批留出 24/24，独立反向干扰题 35/48 | 更广泛的真实供体和非平衡角色 |
+| [HIA 原生路由](integration_v8/teacher/hia/native_run.json) | 5,330 次原生调用，静态时刻表筛选把工具调用从 9,138 降至 4,419，保留 4,375 个最低价命中 | 时刻表变化、策略优于结构基线、真实服务收益 |
+| [组合查询](integration_v8/post_v7/circuit/ARITY_THEOREM.zh-CN.md)与[复核策略](integration_v8/post_v7/optimal_review/README.zh-CN.md) | 延续 V7 的有限查询界、可核验宽度和顺序核验 | 有效独立来源和真实预算 |
+
+以下命令在此目录只核对已留存的记录。实际运行 HIA 共享对象和完整模拟的说明见上方历史代理学习入口。模型归档和源码摘要按原始字节固定，复算时请在可写副本中操作。
+
+~~~sh
+python -B verify_sources.py
+python -B integration_v8/teacher/verify.py
+python -B integration_v8/adapter/verify.py
+python -B integration_v8/adapter2/verify_q30.py
+(cd integration_v8/runtime && sha256sum --quiet -c CHECKSUMS.sha256)
+~~~
+
+此版本继续作为草稿接受审阅。生产在线学习、链上有用功结算、基础模型成形和全面替代反向传播均未获准入。
+
+
+
 本目录固定了此次审计得到的可复算研究材料：线性权重编辑内核、已有 SCAN 实验的完整 BP 对照、实际 Q24 CellHead 编辑与 Circuit 冷恢复、Cell 路由稳定性推导，以及一个冻结 HIA 整数检查程序的正式证明与原生执行。其中包括真实 HCSN producer 的失败与修复记录、两个实际特征域的精确数值审阅、原 owner 的 Objective 语义输入和签名 Episode 绑定，以及不伪造 Outcome 的有界 Decision 只读视图。V4 还核验了显式新 producer 版本的只读 native consumer，给出固定行撤销及样本空间求解边界，并保存受管 Qwen 权重身份和依赖超时原件。源码和顺序补丁均供审阅；本 PR 的全部变更仍限于 qualification 目录，未激活生产在线训练入口或链上奖励。
 
 仓库基线为 `7b19b2269f57776d464d0f5364dd601a2765ba2b`。所有修改限于本目录。相邻的链侧研究改动在 [Trillionnium-Chain draft PR #1090](https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1090)，其准入与共识边界应单独审阅；[原发布回读](audit/chain_publication/PUBLISH_DELIVERY.json) 固定 head `e88f40b549bc7ed5c27157279fb11ee54b516926`、tree `48166a8ad5eb9c712826829a11cdadc969d7a839`，该 PR 的目标是已有研究分支，未激活 main。

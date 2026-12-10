@@ -1,0 +1,114 @@
+{
+  "schema": "hepta.signed-legal-id-completion.v1",
+  "prior_test_stage_commit": "c7af6e4c535b9129643e4edd5b4bca00eb287d91",
+  "prior_test_stage_manifest_sha256": "1acc5628f2757341ac99bab8b0574525a99cc3d39510ab9dc612dbe581a38652",
+  "runtime": {
+    "job_id": "1a25f2d99cf-10ced-2637",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "automatic_retry": false,
+    "cancelled": false
+  },
+  "qualifier_final_stages": [
+    {
+      "name": "legal-test",
+      "args": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib",
+        "--success-output",
+        "immediate",
+        "-E",
+        "test(objective_legal_ids_)"
+      ],
+      "returncode": 0,
+      "wall_seconds": 279.1779601890594
+    },
+    {
+      "name": "legal-fix-agentd",
+      "args": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib"
+      ],
+      "returncode": 0,
+      "wall_seconds": 3592.3450148510747
+    },
+    {
+      "name": "fmt",
+      "args": [
+        "just",
+        "fmt"
+      ],
+      "returncode": 0,
+      "wall_seconds": 3.6603368716314435
+    }
+  ],
+  "guarded_sources_match": true,
+  "tests_not_rerun_after_fix_or_fmt": true,
+  "original_archive_sha256": "6247f6fed248d2c75b37f8723b2bb098caa8fbbd91a6f30ed09e631635e68be9",
+  "original_members": {
+    "EXCLUDED_UNRELATED_CHANGES.json": {
+      "sha256": "630e032175fea3e2dda073086c7b87c78647051c36a771e993aa9c15c8ebd4f3",
+      "bytes": 124280
+    },
+    "FINAL_SOURCE.json": {
+      "sha256": "66804c1ad9a9d2926e7a506e5786037242b5a8f213c6789c853d460090aab7a4",
+      "bytes": 29798
+    },
+    "POST_FIX_SOURCE.json": {
+      "sha256": "102ca5309918063aca16935adc294ce2674d43e0382494f974705ea572c38993",
+      "bytes": 28779
+    },
+    "RESULT.json": {
+      "sha256": "53da34e67340165b6511a38b799e7f459d3bb866e5349bcdf5887bbe634e5fbd",
+      "bytes": 4660
+    },
+    "SOURCE_INPUT.json": {
+      "sha256": "c42570443ca31dc6fb40f2502b4f81e39021cbb8cd399da4f492822e63ebe778",
+      "bytes": 36841
+    },
+    "fmt.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "legal-fix-agentd.log": {
+      "sha256": "e29576f8e2d456239afd1829cc55ae729df46d2027de3af0e0d7bb00bb9c368f",
+      "bytes": 102249
+    },
+    "legal-test.log": {
+      "sha256": "60855d75c314b408e28712509ecec983c90962e4cfb4579b327ae0fa25826bfb",
+      "bytes": 58226
+    }
+  },
+  "scoped_fix_changed": [],
+  "fmt_changed": [
+    "codex-rs/hepta-agentd/src/objective_input_legal_ids_tests.rs"
+  ],
+  "pretest_patch_sha256": "359a215375ede49f0431b93d15cdd50563948a790f668aaa45c756ebb6947662",
+  "formatted_patch_sha256": "303226f988eef4204cbc28094ce6bc3f66178cb01fe32797e4d9efca94914332",
+  "excluded_unrelated": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs",
+      "before_sha256": "8e6a4ce07ceb2d487b0376d2c6fba91d70dea14a63715d4f6ace4126f3f6cb4c",
+      "after_sha256": "c04ad627bc6b1b6f2673a04ad6723433d4363b55ad1a1abbd8aca252e2e79451"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+      "before_sha256": "b558d5aca7fad33cd1b7adaa97df23fd4df90efcb8a2f0ecb797216a0a3730e3",
+      "after_sha256": "ce74de0b6c2e875e8ee3b40a707cff645c2cb023d3fc06128eb37e3dd656583a"
+    }
+  ],
+  "original_receipt_sha256": "bcec103da4f594dd928ce24f43d003bb592f0a42fd8df984604c9d75bee6a107",
+  "personal_entry_paths_removed": true
+}

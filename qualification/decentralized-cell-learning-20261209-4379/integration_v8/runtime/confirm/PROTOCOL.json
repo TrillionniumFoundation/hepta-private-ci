@@ -1,0 +1,15 @@
+{
+  "calibration": "24 original training bodies and labels re-encoded for a single internally consistent new execution. Compare exact hashes and drift against original before interpreting. Original holdout items excluded.",
+  "new": "12 new contexts with four distinct actions each. 6 English, 6 Chinese. Same multiset of Unicode word spans on each of 24 minimal pairs. Each context has its own syntax. These are handcrafted items, not users or autonomous policy episodes.",
+  "outcomes": "Fixed raw single-row Qwen3-0.6B affine ridge trace/n intercept. Report all 48 and both languages, both-correct count on paired reversals and complete group success. No hyperparameter choices, no constraints relating test items, no test labels used before predictions.",
+  "control": "majority ties abstain, Unicode word unigrams, 3-5 character ngrams, individual group nearest centroid, paired negation logic diagnostic kept distinct from learned systems.",
+  "correction": "Before any new scores, existing REPAIR algorithm frozen. Each target training source is reclassified only by the five other groups. Use primary strict 3-out-of-5 unique-permutation voting as selected after original panel. If no strict majority for any group, deny update. Require each training block contains each action exactly once. No corresponding constraint on test scoring. Compare raw, summed assignment and independent row controls. All 1530 nontrivial one-source label reassignments, no feature changes.",
+  "claims": "Because training anchors are repeats and the rule was selected using old data, holds only on this six-group setting. New examples are a predictive transfer check. They do not independently test repair on different donors.",
+  "transport": "Private CPU Kaggle with pinned managed assets and network disabled. Only constructed unlabeled bodies and fixed public model metadata transported. 72 single CPU forwards, 540s internal deadline, 600s provider timeout.",
+  "cost": "Measure actual token count, runtime and raw feature counts. Unreported service billing cannot be set to zero.",
+  "prior_score_sha256": "7f4e1e8ee7f049b59d4bc1df6692cfc3bf49e27cc51123365d48e137303ce570",
+  "prior_used_for_selection": true,
+  "repair_source_sha256": "f14fc7295d89d26b9871d3eb6c9acacc59e74d2292b06a1625df78b886ed3528",
+  "block_source_sha256": "f69c4d4c52f183fffa7088f2b8cf753a94713a4d654a1214a167730fc3fdfdc5",
+  "panel_sha256": "3bdd68c5ef069f69c739c20fa754451788627456fefd9fe167dbac34b3a61f56"
+}
