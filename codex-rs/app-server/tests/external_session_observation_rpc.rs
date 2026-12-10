@@ -431,18 +431,23 @@ async fn exercise_rpc(installation: Installation) -> Result<()> {
                 format!("{name} original display")
             };
             let (path, raw) = source_fixture(&user_home, name, &body)?;
-            owner.state.lock().expect("fixture grants").grants.insert(
-                path.clone(),
-                FixtureGrant {
-                    decision,
-                    revision: ExternalSessionObservationRevision {
-                        content_sha256: Sha256::digest(raw.as_bytes()).into(),
-                        source_bytes: raw.len() as u64,
-                        display_timestamp_fallback: None,
+            owner
+                .state
+                .lock()
+                .unwrap_or_else(|error| panic!("fixture grants: {error:?}"))
+                .grants
+                .insert(
+                    path.clone(),
+                    FixtureGrant {
+                        decision,
+                        revision: ExternalSessionObservationRevision {
+                            content_sha256: Sha256::digest(raw.as_bytes()).into(),
+                            source_bytes: raw.len() as u64,
+                            display_timestamp_fallback: None,
+                        },
+                        raw,
                     },
-                    raw,
-                },
-            );
+                );
             let (request_id, import_id, result) = rpc.import_session(&path).await?;
             // The final panic poisons the fixture's mutex. Only diagnostic reads
             // follow it; no further grant or capture is admitted after that panic.
