@@ -92,7 +92,7 @@
       "nativeSymbol": "pub async fn tick(",
       "sourcePath": "codex-rs/hepta-automation/src/scheduler.rs",
       "sourcePathExists": true,
-      "sourceBlob": "4cd695be9113d4e8cd0d4100fa7451ef95be2351"
+      "sourceBlob": "56d5398cd2e9755ca41eeb7e7cdb891912e5bfde"
     },
     {
       "designOperation": "claim_occurrence",
@@ -129,7 +129,7 @@
       "nativeSymbol": "pub async fn materialize_occurrence(",
       "sourcePath": "codex-rs/hepta-automation/src/lifecycle.rs",
       "sourcePathExists": true,
-      "sourceBlob": "4fd34632b554984ed193fa58ffa78a99efd937d2"
+      "sourceBlob": "7eb90a5c5c6739435963a7c5edc2c584b099e6d7"
     },
     {
       "designOperation": "execute_step",
@@ -185,7 +185,7 @@
       "sourcePathExists": true,
       "productCallers": [],
       "productCompositionState": "async_bridge_source_composed_named_independent_authority_provider_host_pending",
-      "sourceBlob": "21db22ee30ffd50463b1721ef3fd8046ef5b3950"
+      "sourceBlob": "ea83ecd189e6e75a01b32ea7d5fc94a3612501d0"
     }
   ],
   "repositoryControlledGaps": [],
@@ -231,8 +231,8 @@
     "codex-rs/hepta-automation"
   ],
   "observedAtHead": {
-    "commit": "8914a46dfc5984532f03dd2d559bf547ca4f1e69",
-    "tree": "1bd6444d2d980a9fdf06358dbee973b34722f0e1"
+    "commit": "c4c2e3cc616b2bd4e5780e8efdf427aa83a62ddb",
+    "tree": "5888a9c7d27f34705fd005248129688be4e9b45d"
   },
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "exactSourceEvidence": {
@@ -244,15 +244,15 @@
       },
       {
         "path": "codex-rs/hepta-automation/src/scheduler.rs",
-        "blobSha": "4cd695be9113d4e8cd0d4100fa7451ef95be2351"
+        "blobSha": "56d5398cd2e9755ca41eeb7e7cdb891912e5bfde"
       },
       {
         "path": "codex-rs/hepta-automation/src/lifecycle.rs",
-        "blobSha": "4fd34632b554984ed193fa58ffa78a99efd937d2"
+        "blobSha": "7eb90a5c5c6739435963a7c5edc2c584b099e6d7"
       },
       {
         "path": "codex-rs/hepta-automation/src/authorized_effect.rs",
-        "blobSha": "21db22ee30ffd50463b1721ef3fd8046ef5b3950"
+        "blobSha": "ea83ecd189e6e75a01b32ea7d5fc94a3612501d0"
       }
     ]
   },
@@ -265,6 +265,7 @@
     "codex-rs/hepta-agent-protocol",
     "codex-rs/hepta-agentd/src/automation.rs",
     "codex-rs/hepta-agentd/src/automation_recovery.rs",
+    "codex-rs/hepta-agentd/src/automation_service.rs",
     "codex-rs/hepta-agentd/src/client.rs",
     "codex-rs/hepta-agentd/src/lib.rs",
     "codex-rs/hepta-agentd/src/runtime.rs",
@@ -272,9 +273,20 @@
     "codex-rs/hepta-agentd/src/state_control.rs",
     "codex-rs/hepta-agentd/tests/five_agent_rolling_upgrade.rs",
     "codex-rs/hepta-automation",
+    "codex-rs/hepta-automation/src/authorized_effect.rs",
+    "codex-rs/hepta-automation/src/effect_dispatch_ledger.rs",
+    "codex-rs/hepta-automation/src/lifecycle.rs",
+    "codex-rs/hepta-automation/src/schedule_v2.rs",
+    "codex-rs/hepta-automation/src/scheduler.rs",
+    "codex-rs/hepta-automation/src/store.rs",
+    "codex-rs/hepta-automation/src/taskflow_step.rs",
+    "codex-rs/hepta-automation/tests/authorized_effect.rs",
+    "codex-rs/hepta-automation/tests/automation.rs",
+    "codex-rs/hepta-automation/tests/durable_causal_chain.rs",
     "codex-rs/hepta-contracts",
     "codex-rs/hepta-operations",
-    "codex-rs/hepta-types"
+    "codex-rs/hepta-types",
+    "docs/modules/automation.taskflow/TECHNICAL.md"
   ],
   "repositoryControlledProductCompositionGaps": [
     "Async final-use/provider-effect bridge is source-composed, including exact wire-payload binding and durable provider-key recovery identity. Independently provisioned authority/provider configuration, deployed product selection and acceptance remain separately qualified."
@@ -312,23 +324,23 @@
     },
     {
       "path": "codex-rs/hepta-agentd/tests/five_agent_rolling_upgrade.rs",
-      "object": "08afc2c6c333974567385a9f5630e0b6b71a6fbd"
+      "object": "634da2d536b046f3884de82755df61426137109d"
     },
     {
       "path": "codex-rs/hepta-automation",
-      "object": "90409d9839266b2992986bb98343f41f40bed4ae"
+      "object": "ca76c10b9f5746eee8a1b68f76981d99dc1ef01d"
     },
     {
       "path": "codex-rs/hepta-automation/src/authorized_effect.rs",
-      "object": "21db22ee30ffd50463b1721ef3fd8046ef5b3950"
+      "object": "ea83ecd189e6e75a01b32ea7d5fc94a3612501d0"
     },
     {
       "path": "codex-rs/hepta-automation/src/effect_dispatch_ledger.rs",
-      "object": "2f0a8cea98cecc940a785dae606861ab2053a109"
+      "object": "46f85c1052b6d444229a1304cb87def38414db75"
     },
     {
       "path": "codex-rs/hepta-automation/src/lifecycle.rs",
-      "object": "4fd34632b554984ed193fa58ffa78a99efd937d2"
+      "object": "7eb90a5c5c6739435963a7c5edc2c584b099e6d7"
     },
     {
       "path": "codex-rs/hepta-automation/src/schedule_v2.rs",
@@ -336,31 +348,32 @@
     },
     {
       "path": "codex-rs/hepta-automation/src/scheduler.rs",
-      "object": "4cd695be9113d4e8cd0d4100fa7451ef95be2351"
+      "object": "56d5398cd2e9755ca41eeb7e7cdb891912e5bfde"
     },
     {
       "path": "codex-rs/hepta-automation/src/store.rs",
-      "object": "176b5c7200bea7d07d6642440d1f03c37209cef3"
+      "object": "6108778de4e8de48bab5ecc16ffebea338331039"
     },
     {
       "path": "codex-rs/hepta-automation/src/taskflow_step.rs",
-      "object": "e018c0b900ae9a0c0b1f9e920969357b8e1628b0"
+      "object": "3d3004ff673750d58dd19ff7782c82b867dc69c7"
     },
     {
       "path": "codex-rs/hepta-automation/tests/authorized_effect.rs",
-      "object": "15b84f5f00d149efbab5ab6ac68c29e116ce1a9d"
+      "object": "cd38411236e725b4c81e40af5e034dfcc40d2071"
     },
     {
       "path": "codex-rs/hepta-automation/tests/automation.rs",
-      "object": "59e1f81d0efb3633a32edfbe37bdf599852919c2"
+      "object": "481710dfa8f41b67988f8b1cbb14dd42a5d86254"
     },
     {
       "path": "codex-rs/hepta-automation/tests/durable_causal_chain.rs",
-      "object": "7e590c4e400adbfd86cb630728bbde0b6f845a47"
+      "object": "da1bbf09fb31b3d1422020b129ee2333eb8824a6"
     },
     {
       "path": "docs/modules/automation.taskflow/TECHNICAL.md",
       "object": "a18df0b8b1f375191e0918da82a3a979f7ae89dc"
     }
-  ]
+  ],
+  "mappingSourceIdentityMode": "exact_blob"
 }

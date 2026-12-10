@@ -13,7 +13,7 @@
     "codex-rs/hepta-ndu"
   ],
   "authorityDelta": "none",
-  "productCallerState": "request_local_read_only_established_authenticated_owner_source_candidate_not_product_composed",
+  "productCallerState": "request_local_read_only_source_composed_current_execution_pending_authenticated_owner_source_candidate_not_product_composed",
   "productionWriterState": "durable_writer_source_candidate_not_selected_or_activated",
   "operations": [
     {
@@ -195,7 +195,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "6740841eebb1c4a540971989cf1e6dcf0db3deb6"
+      "sourceBlob": "d00981d06b3cc5242cd8220109b240dd8d32a090"
     },
     {
       "operation": "solve_backward_regression",
@@ -263,7 +263,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "91e51909b9231686e8218e1f5564c3025859418b"
+      "sourceBlob": "23e9ef7089e59b5e7fdeafd1a8a8d26751deebc6"
     },
     {
       "operation": "NduProjectionJournalV1",
@@ -313,7 +313,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "3cc7db74bac5014b1ed5a8c50c4e8da7f98bc75f"
+      "sourceBlob": "4e71c9bb2a127d356994ac1bb82740bd8489e59f"
     },
     {
       "operation": "NduProjectionStoreV1",
@@ -362,7 +362,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "7ffa8e5f0e4dff4ae6031e3c3d3bf9b1d391ad7e"
+      "sourceBlob": "4fb64e91b45e3653b77a59f6f5ed3e2650929b0e"
     },
     {
       "operation": "admit_ndu_coefficient_profile",
@@ -510,7 +510,7 @@
     "productionWriter": "not_established",
     "exactHeadQualification": "pending_current_candidate_workflows",
     "namedHostQualification": "pending_current_candidate_receipts",
-    "requestLocalReadOnlyCaller": "established",
+    "requestLocalReadOnlyCaller": "source_composed_current_execution_pending",
     "authenticatedProductionCaller": "not_established",
     "activationState": "not_established",
     "releaseState": "not_established"
@@ -532,7 +532,7 @@
     "independentAcceptance": false,
     "activation": false,
     "release": false,
-    "requestLocalReadOnlyProductExecutionProved": true,
+    "requestLocalReadOnlyProductExecutionProved": false,
     "authenticatedOwnerSourceImplemented": true,
     "authenticatedProductionProductExecutionProved": false,
     "productionWriterSourceImplemented": true,
@@ -564,15 +564,24 @@
   "productionProductCallerState": "not_established",
   "productCallerProfiles": {
     "requestLocalReadOnly": {
-      "state": "established",
+      "state": "source_composed_current_execution_pending",
       "callChain": [
-        "codex-rs/hepta-agentd/src/cognitive_context.rs::read",
+        "codex-rs/hepta-agentd/src/state_control.rs (AgentdMethod::CognitiveContext)",
+        "codex-rs/hepta-agentd/src/cognitive_context.rs::read_with_retrieval_context_and_learning",
+        "codex-rs/hepta-agentd/src/cognitive_context_core.rs::read_with_retrieval_context_and_learning",
         "codex-rs/hepta-control-plane/src/planner_context.rs::plan_observed_context",
         "codex-rs/hepta-control-plane/src/planner_ndu.rs::evaluate_prepared_plan_with_ndu",
         "codex_hepta_ndu::evaluate_candidates_with_policy"
       ],
       "authority": "deny_all",
-      "nonClaim": "request-local read-only/planning composition is not the authenticated production NDU owner/caller"
+      "nonClaim": "request-local read-only/planning composition is not the authenticated production NDU owner/caller",
+      "sourceObservationOnly": true,
+      "executionQualification": "pending_retained_matching_execution_receipt",
+      "authenticatedPlanningChain": [
+        "codex-rs/hepta-agentd/src/cognitive_context.rs::read_with_retrieval_context_and_learning",
+        "codex-rs/hepta-control-plane/src/authenticated_context.rs::plan_authenticated_observed_context",
+        "codex-rs/hepta-control-plane/src/planner_context.rs::plan_observed_context"
+      ]
     },
     "authenticatedOwnerSource": {
       "state": "candidate_implemented_not_product_composed",
@@ -593,27 +602,62 @@
     "branch": "fix/ndu-current-main-convergence-20260920",
     "scope": "current-main NDU correctness, bounded preference invariants, real persistence fault cuts, authenticated owner/frozen policy, stochastic provenance/current-artifact chain, signed independent learning.eval decisions and named-host qualification runner",
     "exactHeadQualification": "pending_current_candidate_workflows",
-    "namedHostQualification": "pending_current_candidate_receipts"
+    "namedHostQualification": "pending_current_candidate_receipts",
+    "currentExecutionQualification": "pending_retained_matching_execution_receipt"
   },
   "productCallers": [
     {
       "sourcePath": "codex-rs/hepta-agentd/src/intelligence_product.rs",
       "nativeSymbol": "evaluate_utility",
       "state": "compiled_owner_adapter_canonical_daemon_ingress_pending"
+    },
+    {
+      "sourcePath": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+      "nativeSymbol": "read_with_retrieval_context_and_learning",
+      "state": "read_only_source_composition_current_execution_pending",
+      "blobSha": "ccb799894b52e03ababd9bd64e04881df52d9dcd"
+    },
+    {
+      "sourcePath": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+      "nativeSymbol": "read_with_retrieval_context_and_learning",
+      "state": "read_only_source_composition_current_execution_pending",
+      "blobSha": "4e3d21695929f1459d96df6f22355e532ed03806"
+    },
+    {
+      "sourcePath": "codex-rs/hepta-control-plane/src/authenticated_context.rs",
+      "nativeSymbol": "plan_authenticated_observed_context",
+      "state": "read_only_source_composition_current_execution_pending",
+      "blobSha": "06521d306a2d0ba48326a07ddf71ef20ebaeb957"
     }
   ],
   "sourceObjects": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+      "object": "ccb799894b52e03ababd9bd64e04881df52d9dcd"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+      "object": "4e3d21695929f1459d96df6f22355e532ed03806"
+    },
     {
       "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
       "object": "1781996175ec7f16f44b9f58ac3e2c2bd41358af"
     },
     {
+      "path": "codex-rs/hepta-agentd/src/state_control.rs",
+      "object": "d66cd28af2febb3dffd8ccdfba71bc607fce3ab8"
+    },
+    {
       "path": "codex-rs/hepta-contracts/src/final_use.rs",
-      "object": "3cc75fab4185789514e4ecc7522e52f1ca59249f"
+      "object": "989c4058e88a7966772a638f96b78b66c1ad1670"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/authenticated_context.rs",
+      "object": "06521d306a2d0ba48326a07ddf71ef20ebaeb957"
     },
     {
       "path": "codex-rs/hepta-ndu",
-      "object": "bb334a5a301a5d3988b0b5c660d914f5d1c7d01a"
+      "object": "1eb99a9d4275e1937af3e759f094c0ec86413acf"
     },
     {
       "path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
@@ -657,11 +701,11 @@
     },
     {
       "path": "codex-rs/hepta-ndu/src/projection_journal.rs",
-      "object": "3cc7db74bac5014b1ed5a8c50c4e8da7f98bc75f"
+      "object": "4e71c9bb2a127d356994ac1bb82740bd8489e59f"
     },
     {
       "path": "codex-rs/hepta-ndu/src/projection_journal_tests.rs",
-      "object": "d14f039e8cf68191b393a37ead95f114c29f7ee1"
+      "object": "7f5bd279f4f3553947bc29b13132e1798453081c"
     },
     {
       "path": "codex-rs/hepta-ndu/src/projection_store.rs",
@@ -673,15 +717,15 @@
     },
     {
       "path": "codex-rs/hepta-ndu/src/protocol.rs",
-      "object": "6740841eebb1c4a540971989cf1e6dcf0db3deb6"
+      "object": "d00981d06b3cc5242cd8220109b240dd8d32a090"
     },
     {
       "path": "codex-rs/hepta-ndu/src/protocol_tests.rs",
-      "object": "8e58a93aea0a93fb15d7e83922219c51fee93489"
+      "object": "95194b4741f82d5c5732c69a70e1d69b847c4c75"
     },
     {
       "path": "codex-rs/hepta-ndu/src/z_conversion.rs",
-      "object": "91e51909b9231686e8218e1f5564c3025859418b"
+      "object": "23e9ef7089e59b5e7fdeafd1a8a8d26751deebc6"
     },
     {
       "path": "codex-rs/hepta-ndu/src/z_conversion_tests.rs",
@@ -689,7 +733,81 @@
     },
     {
       "path": "docs/modules/utility.ndu/TECHNICAL.md",
-      "object": "ad0623f414e9ef4e53a5f431b9fe4a0625c09001"
+      "object": "c93486dcaa8253354dbab8c7bf0c206aef8f70b5"
     }
-  ]
+  ],
+  "historicalExecutionAssertions": [
+    {
+      "claim": "requestLocalReadOnlyProductExecutionProved",
+      "assertedValue": true,
+      "historicalMap": {
+        "commit": "8914a46dfc5984532f03dd2d559bf547ca4f1e69",
+        "tree": "1bd6444d2d980a9fdf06358dbee973b34722f0e1",
+        "path": "docs/modules/utility.ndu/IMPLEMENTATION_MAP.json",
+        "blob": "6515d2a2f8e9054f12cbea36ed28e0abc41dfba6"
+      },
+      "historicalDeclaredSourceBase": {
+        "commit": "e8e81b7d541a81e75635cc1c0a713edaedb999d5",
+        "tree": "aaa6e4ecb7d45d01ea88f93b6a716e7dca3cf395"
+      },
+      "retainedMap": {
+        "commit": "79753bd8723bd494e248d3eb67a6eb68f9f31198",
+        "path": "docs/modules/utility.ndu/IMPLEMENTATION_MAP.json",
+        "blob": "0e8b30848604c045e2cb7b1e89bae008d4772e32"
+      },
+      "retainedDeclaredSourceBase": {
+        "commit": "8914a46dfc5984532f03dd2d559bf547ca4f1e69",
+        "tree": "1bd6444d2d980a9fdf06358dbee973b34722f0e1"
+      },
+      "retainedCallerProfile": {
+        "state": "established",
+        "callChain": [
+          "codex-rs/hepta-agentd/src/cognitive_context.rs::read",
+          "codex-rs/hepta-control-plane/src/planner_context.rs::plan_observed_context",
+          "codex-rs/hepta-control-plane/src/planner_ndu.rs::evaluate_prepared_plan_with_ndu",
+          "codex_hepta_ndu::evaluate_candidates_with_policy"
+        ],
+        "authority": "deny_all",
+        "nonClaim": "request-local read-only/planning composition is not the authenticated production NDU owner/caller"
+      },
+      "evidenceState": "historical_assertion_without_a_located_execution_receipt",
+      "qualifiesCurrentCandidate": false
+    }
+  ],
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-agentd/src/cognitive_context.rs",
+    "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+    "codex-rs/hepta-agentd/src/intelligence_product.rs",
+    "codex-rs/hepta-agentd/src/state_control.rs",
+    "codex-rs/hepta-contracts/src/final_use.rs",
+    "codex-rs/hepta-control-plane/src/authenticated_context.rs",
+    "codex-rs/hepta-ndu",
+    "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+    "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+    "codex-rs/hepta-ndu/src/covariance.rs",
+    "codex-rs/hepta-ndu/src/covariance_tests.rs",
+    "codex-rs/hepta-ndu/src/evaluator.rs",
+    "codex-rs/hepta-ndu/src/evaluator_tests.rs",
+    "codex-rs/hepta-ndu/src/owner.rs",
+    "codex-rs/hepta-ndu/src/owner_tests.rs",
+    "codex-rs/hepta-ndu/src/preference.rs",
+    "codex-rs/hepta-ndu/src/preference_tests.rs",
+    "codex-rs/hepta-ndu/src/projection_journal.rs",
+    "codex-rs/hepta-ndu/src/projection_journal_tests.rs",
+    "codex-rs/hepta-ndu/src/projection_store.rs",
+    "codex-rs/hepta-ndu/src/projection_store_tests.rs",
+    "codex-rs/hepta-ndu/src/protocol.rs",
+    "codex-rs/hepta-ndu/src/protocol_tests.rs",
+    "codex-rs/hepta-ndu/src/z_conversion.rs",
+    "codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+    "docs/modules/utility.ndu/TECHNICAL.md"
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "c4c2e3cc616b2bd4e5780e8efdf427aa83a62ddb",
+    "tree": "5888a9c7d27f34705fd005248129688be4e9b45d"
+  }
 }

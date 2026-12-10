@@ -7,13 +7,58 @@
     "tree": "1bd6444d2d980a9fdf06358dbee973b34722f0e1"
   },
   "observedAtHead": {
-    "commit": "8914a46dfc5984532f03dd2d559bf547ca4f1e69",
-    "tree": "1bd6444d2d980a9fdf06358dbee973b34722f0e1"
+    "commit": "c4c2e3cc616b2bd4e5780e8efdf427aa83a62ddb",
+    "tree": "5888a9c7d27f34705fd005248129688be4e9b45d"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
     "codex-rs/Cargo.toml",
-    "codex-rs/hepta-intelligence"
+    "codex-rs/hepta-agentd/src/intelligence_product_runner.rs",
+    "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
+    "codex-rs/hepta-agentd/src/state.rs",
+    "codex-rs/hepta-context-compiler",
+    "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
+    "codex-rs/hepta-intelligence",
+    "codex-rs/hepta-intelligence-eval",
+    "codex-rs/hepta-intelligence/src/canonical.rs",
+    "codex-rs/hepta-intelligence/src/canonical_continuation.rs",
+    "codex-rs/hepta-intelligence/src/canonical_continuation_tests.rs",
+    "codex-rs/hepta-intelligence/src/canonical_tests.rs",
+    "codex-rs/hepta-intelligence/src/evaluated_shadow.rs",
+    "codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs",
+    "codex-rs/hepta-intelligence/src/intuition_qualification.rs",
+    "codex-rs/hepta-intelligence/src/intuition_qualification_v3.rs",
+    "codex-rs/hepta-intelligence/src/lib.rs",
+    "codex-rs/hepta-intelligence/src/lib_tests.rs",
+    "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs",
+    "codex-rs/hepta-intelligence/src/neuron_observation.rs",
+    "codex-rs/hepta-intelligence/src/neuron_observation_tests.rs",
+    "codex-rs/hepta-intelligence/src/neuron_runtime.rs",
+    "codex-rs/hepta-intelligence/src/objective_run.rs",
+    "codex-rs/hepta-intelligence/src/outcome_credit_v2.rs",
+    "codex-rs/hepta-intelligence/src/pipeline.rs",
+    "codex-rs/hepta-intelligence/src/pipeline_tests.rs",
+    "codex-rs/hepta-intelligence/src/pipeline_v2.rs",
+    "codex-rs/hepta-intelligence/src/pipeline_v2_tests.rs",
+    "codex-rs/hepta-intelligence/src/pipeline_v3.rs",
+    "codex-rs/hepta-intelligence/src/plasticity_product.rs",
+    "codex-rs/hepta-intelligence/src/prompt_delivery.rs",
+    "codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+    "codex-rs/hepta-intelligence/src/prompt_product_v3.rs",
+    "codex-rs/hepta-intelligence/src/prompt_product_v3_tests.rs",
+    "codex-rs/hepta-intelligence/src/provider_bound_prompt.rs",
+    "codex-rs/hepta-intelligence/src/provider_bound_prompt_tests.rs",
+    "codex-rs/hepta-intelligence/src/topology_canary_product.rs",
+    "codex-rs/hepta-intelligence/src/topology_product.rs",
+    "codex-rs/hepta-intelligence/src/vertical.rs",
+    "codex-rs/hepta-intelligence/src/vertical_tests.rs",
+    "codex-rs/hepta-intelligence/tests/lane_f_shadow_vertical.rs",
+    "codex-rs/hepta-intuition",
+    "codex-rs/hepta-ndu",
+    "codex-rs/hepta-neuron",
+    "codex-rs/hepta-objective",
+    "codex-rs/hepta-prompt-optimizer",
+    "docs/modules/intelligence.control/TECHNICAL.md"
   ],
   "closedWorldPublicFunctions": true,
   "laneId": "LANE-F-ADAPTIVE-POLICY",
@@ -44,13 +89,14 @@
       "tests": [
         "codex-rs/hepta-intelligence/src/canonical_tests.rs"
       ],
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "c2c55e42fd4045bba7727f4546349aaf8ddc4238"
     },
     {
       "operation": "prepare_intelligence_run",
       "designOperation": "prepare_intelligence_run",
       "nativeSymbol": "prepare_intelligence_run",
-      "sourcePath": "codex-rs/hepta-intelligence/src/canonical.rs",
+      "sourcePath": "codex-rs/hepta-intelligence/src/canonical_continuation.rs",
       "mappingClass": "owner_native",
       "delegatedCallees": [
         {
@@ -93,9 +139,11 @@
       "authority": "none",
       "tests": [
         "codex-rs/hepta-intelligence/src/canonical_tests.rs",
-        "codex-rs/hepta-agentd/src/intelligence_product_tests.rs"
+        "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
+        "codex-rs/hepta-intelligence/src/canonical_continuation_tests.rs"
       ],
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "5f302904be9d2cedd948f4a480b83ce409f756cb"
     },
     {
       "operation": "decide_boundary",
@@ -109,7 +157,8 @@
       "tests": [
         "codex-rs/hepta-intelligence/src/canonical_tests.rs"
       ],
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "c2c55e42fd4045bba7727f4546349aaf8ddc4238"
     },
     {
       "operation": "assemble_context",
@@ -123,7 +172,8 @@
       "tests": [
         "codex-rs/hepta-intelligence/src/canonical_tests.rs"
       ],
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "c2c55e42fd4045bba7727f4546349aaf8ddc4238"
     },
     {
       "operation": "validate_current_snapshot",
@@ -138,7 +188,8 @@
         "codex-rs/hepta-intelligence/src/canonical_tests.rs",
         "codex-rs/hepta-agentd/src/intelligence_product_tests.rs"
       ],
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "c2c55e42fd4045bba7727f4546349aaf8ddc4238"
     },
     {
       "operation": "compose",
@@ -152,7 +203,8 @@
       "tests": [
         "codex-rs/hepta-intelligence/src/lib_tests.rs"
       ],
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "08a7b6ae59bc3ef1b16c22d9567f99a8dbce74e3"
     },
     {
       "operation": "run_read_only_vertical",
@@ -166,7 +218,8 @@
       "tests": [
         "codex-rs/hepta-intelligence/src/vertical_tests.rs"
       ],
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "eb89f2f5324d861b7bab680c4c99b03a370402e6"
     },
     {
       "operation": "evaluated_candidate_signing_payload_v1",
@@ -180,7 +233,8 @@
       "tests": [
         "codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs"
       ],
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "51f32b736c9aa0bc067776b3b4ca9c80a3cb42aa"
     },
     {
       "operation": "run_evaluated_shadow_v1",
@@ -194,7 +248,8 @@
       "tests": [
         "codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs"
       ],
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "51f32b736c9aa0bc067776b3b4ca9c80a3cb42aa"
     },
     {
       "operation": "run_shadow_pipeline",
@@ -209,7 +264,8 @@
         "codex-rs/hepta-intelligence/src/pipeline_tests.rs",
         "codex-rs/hepta-intelligence/tests/lane_f_shadow_vertical.rs"
       ],
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "1230d9b7c5ce8882451eb4c04065534e987863c5"
     },
     {
       "operation": "run_shadow_pipeline_v2",
@@ -223,7 +279,8 @@
       "tests": [
         "codex-rs/hepta-intelligence/src/pipeline_v2_tests.rs"
       ],
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "0dbc20e5eb0dbee8775d8cc2a74577db13bf05b4"
     },
     {
       "operation": "admit_ndu_stochastic_candidate_v1",
@@ -235,7 +292,8 @@
       "state": "source_navigation_only_product_binding_not_proved",
       "delegatedCallees": [],
       "tests": [],
-      "authority": "none"
+      "authority": "none",
+      "sourceBlob": "64ce0c612f4212fa0465177a74036b1cf3667e22"
     },
     {
       "operation": "append_observed_outcome_v2",
@@ -247,7 +305,8 @@
       "state": "source_navigation_only_product_binding_not_proved",
       "delegatedCallees": [],
       "tests": [],
-      "authority": "none"
+      "authority": "none",
+      "sourceBlob": "b46598498d827b7bff37c46fe50029c35d6bf77f"
     },
     {
       "operation": "append_outcome_credit_v2",
@@ -259,7 +318,8 @@
       "state": "source_navigation_only_product_binding_not_proved",
       "delegatedCallees": [],
       "tests": [],
-      "authority": "none"
+      "authority": "none",
+      "sourceBlob": "b46598498d827b7bff37c46fe50029c35d6bf77f"
     },
     {
       "operation": "canonical_ndu_stochastic_solver_digest_v1",
@@ -271,7 +331,8 @@
       "state": "source_navigation_only_product_binding_not_proved",
       "delegatedCallees": [],
       "tests": [],
-      "authority": "none"
+      "authority": "none",
+      "sourceBlob": "64ce0c612f4212fa0465177a74036b1cf3667e22"
     },
     {
       "operation": "compile_and_publish_objective_run_v1",
@@ -283,7 +344,8 @@
       "state": "source_navigation_only_product_binding_not_proved",
       "delegatedCallees": [],
       "tests": [],
-      "authority": "none"
+      "authority": "none",
+      "sourceBlob": "e06168476c00792fa1780cb0443e30042b0a2d84"
     },
     {
       "operation": "compile_exercised_prompt_context_v1",
@@ -295,7 +357,8 @@
       "state": "source_navigation_only_product_binding_not_proved",
       "delegatedCallees": [],
       "tests": [],
-      "authority": "none"
+      "authority": "none",
+      "sourceBlob": "ce49605b80b33d3aaa8e8519f21224c8b8cb1210"
     },
     {
       "operation": "compile_prompt_registry_v2",
@@ -307,7 +370,8 @@
       "state": "source_navigation_only_product_binding_not_proved",
       "delegatedCallees": [],
       "tests": [],
-      "authority": "none"
+      "authority": "none",
+      "sourceBlob": "9dbdcf460534b91c8378ec0cd5c42c8289077210"
     },
     {
       "operation": "decide_authenticated_intuition_v1",
@@ -319,7 +383,8 @@
       "state": "source_navigation_only_product_binding_not_proved",
       "delegatedCallees": [],
       "tests": [],
-      "authority": "none"
+      "authority": "none",
+      "sourceBlob": "8ea881cf551be8e8e0ca7b34d94f6162bead8b47"
     },
     {
       "operation": "decide_authenticated_intuition_v2",
@@ -331,7 +396,8 @@
       "state": "source_navigation_only_product_binding_not_proved",
       "delegatedCallees": [],
       "tests": [],
-      "authority": "none"
+      "authority": "none",
+      "sourceBlob": "8ea881cf551be8e8e0ca7b34d94f6162bead8b47"
     },
     {
       "operation": "evaluated_candidate_signing_payload_v2",
@@ -343,7 +409,8 @@
       "state": "source_navigation_only_product_binding_not_proved",
       "delegatedCallees": [],
       "tests": [],
-      "authority": "none"
+      "authority": "none",
+      "sourceBlob": "51f32b736c9aa0bc067776b3b4ca9c80a3cb42aa"
     },
     {
       "operation": "evaluated_shadow_production_decision_v2",
@@ -355,7 +422,8 @@
       "state": "source_navigation_only_product_binding_not_proved",
       "delegatedCallees": [],
       "tests": [],
-      "authority": "none"
+      "authority": "none",
+      "sourceBlob": "51f32b736c9aa0bc067776b3b4ca9c80a3cb42aa"
     },
     {
       "operation": "no_change_disposition_signing_payload_v1",
@@ -367,7 +435,8 @@
       "state": "source_navigation_only_product_binding_not_proved",
       "delegatedCallees": [],
       "tests": [],
-      "authority": "none"
+      "authority": "none",
+      "sourceBlob": "80a21bf5b5c235eaa3fd9230550b1ec4f36188b9"
     },
     {
       "operation": "observe_authenticated_structural_canary_v1",
@@ -379,7 +448,8 @@
       "state": "source_navigation_only_product_binding_not_proved",
       "delegatedCallees": [],
       "tests": [],
-      "authority": "none"
+      "authority": "none",
+      "sourceBlob": "52148b2b9968759782e76963eb16acc0b2e7c34d"
     },
     {
       "operation": "observe_prompt_delivery_v1",
@@ -391,7 +461,8 @@
       "state": "source_navigation_only_product_binding_not_proved",
       "delegatedCallees": [],
       "tests": [],
-      "authority": "none"
+      "authority": "none",
+      "sourceBlob": "ce49605b80b33d3aaa8e8519f21224c8b8cb1210"
     },
     {
       "operation": "plasticity_admission_signing_payload_v1",
@@ -403,7 +474,8 @@
       "state": "source_navigation_only_product_binding_not_proved",
       "delegatedCallees": [],
       "tests": [],
-      "authority": "none"
+      "authority": "none",
+      "sourceBlob": "80a21bf5b5c235eaa3fd9230550b1ec4f36188b9"
     },
     {
       "operation": "prepare_prompt_delivery_v1",
@@ -415,7 +487,8 @@
       "state": "source_navigation_only_product_binding_not_proved",
       "delegatedCallees": [],
       "tests": [],
-      "authority": "none"
+      "authority": "none",
+      "sourceBlob": "ce49605b80b33d3aaa8e8519f21224c8b8cb1210"
     },
     {
       "operation": "propose_authenticated_parameter_plasticity_v1",
@@ -427,7 +500,8 @@
       "state": "source_navigation_only_product_binding_not_proved",
       "delegatedCallees": [],
       "tests": [],
-      "authority": "none"
+      "authority": "none",
+      "sourceBlob": "80a21bf5b5c235eaa3fd9230550b1ec4f36188b9"
     },
     {
       "operation": "propose_authenticated_topology_plasticity_v1",
@@ -439,7 +513,8 @@
       "state": "source_navigation_only_product_binding_not_proved",
       "delegatedCallees": [],
       "tests": [],
-      "authority": "none"
+      "authority": "none",
+      "sourceBlob": "e4d71ed863344823e5dcf4522375ad4cf1f1dd38"
     },
     {
       "operation": "run_neuron_tick_v1",
@@ -451,7 +526,8 @@
       "state": "source_navigation_only_product_binding_not_proved",
       "delegatedCallees": [],
       "tests": [],
-      "authority": "none"
+      "authority": "none",
+      "sourceBlob": "d8ec317e73cf73b8e971654d977ca436053a018f"
     },
     {
       "operation": "run_qualified_evaluated_shadow_v2",
@@ -463,7 +539,8 @@
       "state": "source_navigation_only_product_binding_not_proved",
       "delegatedCallees": [],
       "tests": [],
-      "authority": "none"
+      "authority": "none",
+      "sourceBlob": "8ea881cf551be8e8e0ca7b34d94f6162bead8b47"
     },
     {
       "operation": "structural_canary_observation_signing_payload_v1",
@@ -475,7 +552,8 @@
       "state": "source_navigation_only_product_binding_not_proved",
       "delegatedCallees": [],
       "tests": [],
-      "authority": "none"
+      "authority": "none",
+      "sourceBlob": "52148b2b9968759782e76963eb16acc0b2e7c34d"
     },
     {
       "operation": "topology_admission_signing_payload_v1",
@@ -487,7 +565,8 @@
       "state": "source_navigation_only_product_binding_not_proved",
       "delegatedCallees": [],
       "tests": [],
-      "authority": "none"
+      "authority": "none",
+      "sourceBlob": "e4d71ed863344823e5dcf4522375ad4cf1f1dd38"
     },
     {
       "operation": "topology_evaluation_signing_payload_v1",
@@ -499,7 +578,8 @@
       "state": "source_navigation_only_product_binding_not_proved",
       "delegatedCallees": [],
       "tests": [],
-      "authority": "none"
+      "authority": "none",
+      "sourceBlob": "e4d71ed863344823e5dcf4522375ad4cf1f1dd38"
     },
     {
       "operation": "topology_generation_signing_payload_v1",
@@ -511,7 +591,137 @@
       "state": "source_navigation_only_product_binding_not_proved",
       "delegatedCallees": [],
       "tests": [],
-      "authority": "none"
+      "authority": "none",
+      "sourceBlob": "e4d71ed863344823e5dcf4522375ad4cf1f1dd38"
+    },
+    {
+      "operation": "compile_prompt_registry_v3",
+      "designOperation": "compile_prompt_registry_v3",
+      "nativeSymbol": "compile_prompt_registry_v3",
+      "sourcePath": "codex-rs/hepta-intelligence/src/prompt_product_v3.rs",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "state": "source_implemented_explicit_context_v3",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-intelligence/src/prompt_product_v3_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "sourceBlob": "1389eae05db657fcbf737ef0cb42b182efb9f12f"
+    },
+    {
+      "operation": "prepare_prompt_delivery_v3",
+      "designOperation": "prepare_prompt_delivery_v3",
+      "nativeSymbol": "prepare_prompt_delivery_v3",
+      "sourcePath": "codex-rs/hepta-intelligence/src/prompt_product_v3.rs",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "state": "source_implemented_explicit_context_v3",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-intelligence/src/prompt_product_v3_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "sourceBlob": "1389eae05db657fcbf737ef0cb42b182efb9f12f"
+    },
+    {
+      "operation": "observe_prompt_delivery_v3",
+      "designOperation": "observe_prompt_delivery_v3",
+      "nativeSymbol": "observe_prompt_delivery_v3",
+      "sourcePath": "codex-rs/hepta-intelligence/src/prompt_product_v3.rs",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "state": "source_implemented_explicit_context_v3",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-intelligence/src/prompt_product_v3_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "sourceBlob": "1389eae05db657fcbf737ef0cb42b182efb9f12f"
+    },
+    {
+      "operation": "prepare_provider_bound_prompt_v2",
+      "designOperation": "prepare_provider_bound_prompt_v2",
+      "nativeSymbol": "prepare_provider_bound_prompt_v2",
+      "sourcePath": "codex-rs/hepta-intelligence/src/provider_bound_prompt.rs",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "state": "source_implemented_explicit_provider_bound_domain",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-intelligence/src/provider_bound_prompt_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "sourceBlob": "f08857badf5f1a570d6a896ac7027a16efec2212"
+    },
+    {
+      "operation": "decide_authenticated_intuition_v3",
+      "designOperation": "decide_authenticated_intuition_v3",
+      "nativeSymbol": "decide_authenticated_intuition_v3",
+      "sourcePath": "codex-rs/hepta-intelligence/src/intuition_qualification_v3.rs",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "state": "source_implemented_explicit_authenticated_policy",
+      "authority": "none",
+      "tests": [],
+      "sourcePathExists": true,
+      "sourceBlob": "da7da7fd92c4c0abb2a4e29072f63423d896603e"
+    },
+    {
+      "operation": "decide_authenticated_intuition_with_proof_v3",
+      "designOperation": "decide_authenticated_intuition_with_proof_v3",
+      "nativeSymbol": "decide_authenticated_intuition_with_proof_v3",
+      "sourcePath": "codex-rs/hepta-intelligence/src/intuition_qualification_v3.rs",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "state": "source_implemented_explicit_authenticated_policy",
+      "authority": "none",
+      "tests": [],
+      "sourcePathExists": true,
+      "sourceBlob": "da7da7fd92c4c0abb2a4e29072f63423d896603e"
+    },
+    {
+      "operation": "group_cell_observation_from_evidence_v1",
+      "designOperation": "group_cell_observation_from_evidence_v1",
+      "nativeSymbol": "group_cell_observation_from_evidence_v1",
+      "sourcePath": "codex-rs/hepta-intelligence/src/neuron_observation.rs",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "state": "source_implemented_observation_conversion",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-intelligence/src/neuron_observation_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "sourceBlob": "219b550851dbcdd239498a89af268b749d00471d"
+    },
+    {
+      "operation": "run_shadow_pipeline_v3",
+      "designOperation": "run_shadow_pipeline_v3",
+      "nativeSymbol": "run_shadow_pipeline_v3",
+      "sourcePath": "codex-rs/hepta-intelligence/src/pipeline_v3.rs",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "state": "source_implemented_shadow_only",
+      "authority": "none",
+      "tests": [],
+      "sourcePathExists": true,
+      "sourceBlob": "15c1e916832d014c70feaadfca899fb842580a03"
+    },
+    {
+      "operation": "suspend_after_ndu",
+      "designOperation": "suspend_after_ndu",
+      "nativeSymbol": "suspend_after_ndu",
+      "sourcePath": "codex-rs/hepta-intelligence/src/canonical_continuation.rs",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "state": "source_implemented_explicit_continuation",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-intelligence/src/canonical_continuation_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "sourceBlob": "5f302904be9d2cedd948f4a480b83ce409f756cb"
     }
   ],
   "productCallers": [
@@ -578,35 +788,43 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
-      "object": "4f25f9d81eef9931f46ebabc01778cec297f5dee"
+      "object": "3513bd5d8e82e9c6c5898dcde65949716268fd0f"
     },
     {
       "path": "codex-rs/hepta-agentd/src/state.rs",
-      "object": "0a17007f64bbbded6b8acfe9c1a79e7023b0054f"
+      "object": "3f95e32841ce326f80be77dac9e0279d1602351b"
     },
     {
       "path": "codex-rs/hepta-context-compiler",
-      "object": "517aa2bbba2f31ab5d4bf2ce96f5f4d8ec4fa662"
+      "object": "b29af47a0e67521613072fb48594a68d839b9865"
     },
     {
       "path": "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
-      "object": "d378670412d30caf71feac26064c5cd476f6f1ca"
+      "object": "3fa347b310b5f00655d8ae0f0d83679763de0732"
     },
     {
       "path": "codex-rs/hepta-intelligence",
-      "object": "c382c211dc34b0c3abaf87aec27e7e353bae418e"
+      "object": "fd82606a6ff8a056aa29c3f9bcd8285cf327ed35"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval",
-      "object": "0e61e82c7e344d7c2b1b07f70ab752fd2867e149"
+      "object": "89885ee4c8c628032f6a5037b326939fabdffdf6"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/canonical.rs",
-      "object": "c610f073b47939acf15e7e76aad59883ac13fad4"
+      "object": "c2c55e42fd4045bba7727f4546349aaf8ddc4238"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/canonical_continuation.rs",
+      "object": "5f302904be9d2cedd948f4a480b83ce409f756cb"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/canonical_continuation_tests.rs",
+      "object": "7e50d914aa43eb3e366276166f30375a8aa37e5b"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/canonical_tests.rs",
-      "object": "25505e9bad9105368fece10afd40e812ae2f4ccf"
+      "object": "932472a3e8b1de936280c788134917f4104d2d8b"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/evaluated_shadow.rs",
@@ -614,15 +832,19 @@
     },
     {
       "path": "codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs",
-      "object": "80996b19831da4b6a88b1282157ca82ec526e8d8"
+      "object": "cb4c49b0a593ed0ed9703f10eaea88efb3a5f456"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/intuition_qualification.rs",
       "object": "8ea881cf551be8e8e0ca7b34d94f6162bead8b47"
     },
     {
+      "path": "codex-rs/hepta-intelligence/src/intuition_qualification_v3.rs",
+      "object": "da7da7fd92c4c0abb2a4e29072f63423d896603e"
+    },
+    {
       "path": "codex-rs/hepta-intelligence/src/lib.rs",
-      "object": "ac161c19df7b828fbca02d39ebfdb6661982e6d4"
+      "object": "08a7b6ae59bc3ef1b16c22d9567f99a8dbce74e3"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/lib_tests.rs",
@@ -633,16 +855,24 @@
       "object": "64ce0c612f4212fa0465177a74036b1cf3667e22"
     },
     {
+      "path": "codex-rs/hepta-intelligence/src/neuron_observation.rs",
+      "object": "219b550851dbcdd239498a89af268b749d00471d"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/neuron_observation_tests.rs",
+      "object": "b282505a72919e655f3d19963590eecbf104853e"
+    },
+    {
       "path": "codex-rs/hepta-intelligence/src/neuron_runtime.rs",
-      "object": "1405c0ced8fa858a776ef980e5b76f4fe970a4b3"
+      "object": "d8ec317e73cf73b8e971654d977ca436053a018f"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/objective_run.rs",
-      "object": "a2f361edbf1e0f8fd1024d085edcd71b4f2396f0"
+      "object": "e06168476c00792fa1780cb0443e30042b0a2d84"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/outcome_credit_v2.rs",
-      "object": "2d8e226a87cf0346bbfbb0ddb6b00cb4e973d742"
+      "object": "b46598498d827b7bff37c46fe50029c35d6bf77f"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/pipeline.rs",
@@ -661,16 +891,36 @@
       "object": "9ff211c350b7b782a43d04c5f47dbd895f745623"
     },
     {
+      "path": "codex-rs/hepta-intelligence/src/pipeline_v3.rs",
+      "object": "15c1e916832d014c70feaadfca899fb842580a03"
+    },
+    {
       "path": "codex-rs/hepta-intelligence/src/plasticity_product.rs",
-      "object": "128016bddabb5bdb6a0262d07c7b9327ffb7a8ee"
+      "object": "80a21bf5b5c235eaa3fd9230550b1ec4f36188b9"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/prompt_delivery.rs",
-      "object": "803989e30f19c8f6cce78cde09434925f4f0a522"
+      "object": "9dbdcf460534b91c8378ec0cd5c42c8289077210"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
-      "object": "1e247f40bb8156357cf6d6274891d09e8b88570e"
+      "object": "ce49605b80b33d3aaa8e8519f21224c8b8cb1210"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/prompt_product_v3.rs",
+      "object": "1389eae05db657fcbf737ef0cb42b182efb9f12f"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/prompt_product_v3_tests.rs",
+      "object": "6e30ae238de59191fbba3dde5eafa63fdf0e3e46"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/provider_bound_prompt.rs",
+      "object": "f08857badf5f1a570d6a896ac7027a16efec2212"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/provider_bound_prompt_tests.rs",
+      "object": "5f241093d1663cb94a33c6a01f36a93aa5458c7d"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/topology_canary_product.rs",
@@ -694,27 +944,28 @@
     },
     {
       "path": "codex-rs/hepta-intuition",
-      "object": "719c1187f7f810de7613b7e1b52f9b7c106d34a9"
+      "object": "e591d1b1d255f562b7f89751cdb966cce62c9bf5"
     },
     {
       "path": "codex-rs/hepta-ndu",
-      "object": "bb334a5a301a5d3988b0b5c660d914f5d1c7d01a"
+      "object": "1eb99a9d4275e1937af3e759f094c0ec86413acf"
     },
     {
       "path": "codex-rs/hepta-neuron",
-      "object": "2e0cb699ff6d11dd63e996040d935153f4e63f57"
+      "object": "23f0ef1777e66e4555b7c1fcbbfd89594ac4b5ea"
     },
     {
       "path": "codex-rs/hepta-objective",
-      "object": "e89450f622d12e85f516df691291e349f42cd8fc"
+      "object": "409322cabe4ff132264ea7893792e2abbc1f8178"
     },
     {
       "path": "codex-rs/hepta-prompt-optimizer",
-      "object": "030b8b3f7a2f5ce89921926e4b038feedef65c66"
+      "object": "fea5ce3778724831719b36b4537397c812669ccf"
     },
     {
       "path": "docs/modules/intelligence.control/TECHNICAL.md",
       "object": "255133762234bb470a3ee24e1c7c84554f2688c0"
     }
-  ]
+  ],
+  "mappingSourceIdentityMode": "exact_blob"
 }
