@@ -1,0 +1,108 @@
+{
+  "base_main_commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+  "qualification": "research candidate publication and cold semantic load only",
+  "phase_1": {
+    "packages": [
+      "codex-hepta-neuron"
+    ],
+    "tests_passed": 199,
+    "tests_skipped": 0,
+    "new_tests": 5,
+    "cli_cases": 6,
+    "contract_features_limit": 64,
+    "legacy_head_unchanged": true
+  },
+  "phase_2": {
+    "packages": [
+      "codex-hepta-learning-artifacts"
+    ],
+    "tests_passed": 166,
+    "tests_skipped": 2,
+    "skipped_reason": "Existing ignored child-process workers are invoked by passing parent tests.",
+    "prepare": {
+      "authority": "DENY_ALL",
+      "candidate_only": true,
+      "contract_digest": "cbfc96072491c293df4e6385dd6635a379867533ca44b33138893611fb868d1f",
+      "payload_digest": "86659a0f35b492c3ca70ce5212c2adeeeb4103238534af302a2992ab4b287af3",
+      "phase": "published",
+      "pid": 1078486,
+      "registry_head": "060210456fdcffca747fb8b55ca12d46db4e40ff40387169907a5dbc06013ebd"
+    },
+    "resume": {
+      "authority": "DENY_ALL",
+      "candidate_only": true,
+      "compatibility_digest": "cbfc96072491c293df4e6385dd6635a379867533ca44b33138893611fb868d1f",
+      "expected_contract_source": "independent caller input",
+      "head_digest": "408f8b5b79c9a1034293f8f91a4e2280de6ae18208a31bef5b4022f16869ebd3",
+      "outputs": [
+        {
+          "abstain": false,
+          "action_logits_q24": [
+            16777216,
+            33554432
+          ],
+          "case": 0,
+          "uncertainty_q24": 8388608,
+          "value_q24": 0
+        },
+        {
+          "abstain": false,
+          "action_logits_q24": [
+            -33554432,
+            16777216
+          ],
+          "case": 1,
+          "uncertainty_q24": 8388608,
+          "value_q24": 0
+        }
+      ],
+      "phase": "cold-loaded",
+      "pid": 1078571,
+      "rejections": [
+        {
+          "case": "action_order",
+          "error": "expected learning contract differs from selected compatibility pin"
+        },
+        {
+          "case": "encoder",
+          "error": "expected learning contract differs from selected compatibility pin"
+        },
+        {
+          "case": "generation",
+          "error": "expected learning contract differs from selected compatibility pin"
+        },
+        {
+          "case": "payload_bytes",
+          "error": "pinned candidate storage error: PayloadMismatch"
+        }
+      ]
+    }
+  },
+  "dependency_closure": {
+    "workspace_crates": [
+      "hepta-types",
+      "hepta-infer-core",
+      "hepta-neuron",
+      "hepta-learning-artifacts"
+    ],
+    "lock_packages_retained": 47,
+    "retained_names_versions_sources_checksums_match_main": true,
+    "main_path_patches": [
+      "third_party/curve25519-dalek-4.1.3",
+      "third_party/getrandom-0.2.17"
+    ],
+    "v1_superseded": "Initial run used registry copies of the two patched dependencies; v2 restored exact main sources and reran the scoped tests and caller."
+  },
+  "scope_limits": [
+    "NOW=20 is a closed research clock; synthetic signatures are not production permission.",
+    "Expected contract is independently supplied by caller, never copied from candidate.",
+    "No production FinalUse guard spans revalidation through forward.",
+    "No default installation, evaluation authorization, selection, training improvement, or useful-work claim."
+  ],
+  "source_hashes": {
+    "native_owner_probe.rs": "2d219da3bb2acd0577da58eaa034b975985ee74f74162e4f95510ae5a4eaeca1",
+    "build_probe.py": "76f62696653b6c138cc4d9663537b537b0eca87b906dc2a3b6aea2f322537f8e",
+    "fixture.json": "2c86f6d9da07f5fdfbeaf34582b511e9afb384ba8fc9837cbd9f3c7ec7b135c7"
+  },
+  "historical_source_commit": "a439f85b61888d304ec16da68a7f4cda75236d68"
+}
