@@ -88,7 +88,7 @@ e_t^\pi=\mathbb E_{h_t\sim d_t^\pi}
 
 ## 5. 本轮最小接口与尚需真实验证的路径
 
-原 `LedgerWriter::freeze_dataset` 派生真实的 outcome watermark，`DatasetSnapshotReceiptV3` 继续要求这一合同。新增 Decision 监督只读视图的目标，是让同一可信 owner 在最终 Outcome 到达前提供真实认证的动作事实；它不构造 reward dataset、不生成奖励，也不发放 Memory Replay 或训练权限。
+原 `LedgerWriter::freeze_dataset` 派生真实的 outcome watermark，`DatasetSnapshotReceiptV3` 继续要求这一合同。新增 Decision 监督只读视图的目标，是让同一可信 owner 在最终 Outcome 到达前提供真实认证的动作事实；它不构造 reward dataset、不生成奖励，也不发放 Memory Replay 或训练权限。 原 V2 Decision 本身仍要求一个经签名且非零的 chosen propensity 字段，其等于真实行为概率的含义仍依赖 producer/source 合同；新增只读视图保留这一准入，因此尚未使未知行为概率的闭源外部 teacher 可以直接进入该记录类型。监督学习在数学上不需要该概率，与当前具体记录类型要求该字段，是两个必须分别处理的事实；应建立独立 Unknown-propensity 监督来源合同，不能填造概率。
 
 相关源码依据：[原 production dataset 派生](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3ffe1e370c2759322f6598b1221e11e7521f4c8e/codex-rs/hepta-learning-ledger/src/production.rs)、[原每 episode 单 Decision 约束](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3ffe1e370c2759322f6598b1221e11e7521f4c8e/codex-rs/hepta-learning-ledger/src/ledger.rs)。本轮新增 source / test 工件位于相邻 `decision_supervision/`，实际编译与门禁状态由该目录的执行回执报告，不能从本文的接口描述推断测试已通过。
 

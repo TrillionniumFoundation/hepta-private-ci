@@ -29,4 +29,4 @@
 
 本次数学复核共做 10 次维数不超过 8 的精确有理数线性求解，新增浮点训练求解器、模型 forward、teacher 调用和任务 episode 均为 0。各域的第一项解给出有限目标的最优参数，其余四项解核验四个候选的中心化残差恒等式；这些算术工作没有计作新增训练样本。
 
-原真实 producer 运行连同此前失败，累计为 11 次 observe、14 个 forward examples、5 次 propose 加 1 次合并求解；不同原 unit rows 仍只有四个。新 source 的真实 Rust consumer 和生产采用属于后继接口，不能由本目录的有理数复核替代。
+原真实 producer 运行连同此前失败，累计为 11 次 observe、14 个 forward examples、5 次 propose 加 1 次合并求解；不同原 unit rows 仍只有四个。这些 propose / merged 数量只计算 ridge 读出求解。原 BatchedFlow 的每步还调用 matrix exponential 和 continuation-value 线性求解，快照校验包含 Cholesky；完整原 wall / cost 日志覆盖这些工作，不能把没有 BP 写成整个学习系统没有其他数值求解。新 source 的真实 Rust consumer 和生产采用属于后继接口，不能由本目录的有理数复核替代。
