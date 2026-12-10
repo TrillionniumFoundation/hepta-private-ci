@@ -84,6 +84,8 @@ python3 -B bp_comparison/review_bp_evidence.py \
 
 以下只用于有意重现当前原生资格。它是独立研究模块，未加入 `codex-rs` Cargo workspace；本次已经按上面的当前源码身份完成实测。编译产物放到交付目录之外：
 
+调用方必须解析 CLI 的明确结果状态。其进程可能以 exit 0 返回 `error NumericalRange`；这表示有界整数计算未能给出结论，不能把进程成功退出当作编辑获准。
+
 ```sh
 mkdir /tmp/hepta-native-recheck-4379
 cd weight_space
