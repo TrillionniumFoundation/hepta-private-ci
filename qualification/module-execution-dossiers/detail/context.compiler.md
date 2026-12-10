@@ -3,9 +3,9 @@
 
 ## 1. Evidence identity
 
-- Reviewed base: `a126987b84737dbc2ee2592442a314117bddb4a2`
-- Working branch: `codex/context-compiler-v2-full-closure-20260927`
-- Manifest SHA-256: `b7cf4f925ed5f11df464e0aa1014ba76249d001412c264a63c5c0ecff13069c0`
+- Reviewed base: `78ad401a54d2da53a27ac9190553244e3d76caf4`
+- Working branch: `integration/context-compiler-six-heads-20261210`
+- Manifest SHA-256: `4047e0f37cc55e4274412c4c707b9d88a67bae0ce4669f67cee3402ea84f7975`
 - Generator: `scripts/generate_context_compiler_module_docs.py`
 - Qualification workflow: `.github/workflows/context-compiler-qualification.yml`
 - Receipt artifact: `context-compiler-qualification-receipt`

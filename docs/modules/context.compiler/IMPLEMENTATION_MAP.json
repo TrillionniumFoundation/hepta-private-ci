@@ -3,10 +3,10 @@
   "module": "context.compiler",
   "generated": {
     "manifest": "docs/modules/context.compiler/MODULE_MANIFEST.json",
-    "manifestSha256": "b7cf4f925ed5f11df464e0aa1014ba76249d001412c264a63c5c0ecff13069c0",
+    "manifestSha256": "4047e0f37cc55e4274412c4c707b9d88a67bae0ce4669f67cee3402ea84f7975",
     "generator": "scripts/generate_context_compiler_module_docs.py",
-    "reviewedBaseSha": "a126987b84737dbc2ee2592442a314117bddb4a2",
-    "branch": "codex/context-compiler-v2-full-closure-20260927"
+    "reviewedBaseSha": "78ad401a54d2da53a27ac9190553244e3d76caf4",
+    "branch": "integration/context-compiler-six-heads-20261210"
   },
   "status": {
     "coreImplementation": "complete",
@@ -25,19 +25,19 @@
     "state": "integration_in_progress"
   },
   "sourceAnchor": {
-    "sha256": "51f436b386117226d4fe87f6b91b78ff821ac0d6f0d6b93190ba3b9ff7663896",
+    "sha256": "9fdd7f432d66b97ba0b6703332a5d252573d6f975af2a40ae6c661e89875c7e7",
     "objects": [
       {
         "path": "codex-rs/codex-api/src/dispatch_metadata.rs",
-        "blob": "e4b1c02e39dec4eef72d899b7fec87801fec4086"
+        "blob": "1406e39daa8261141e073402a896cb01747c4211"
       },
       {
         "path": "codex-rs/codex-api/src/endpoint/responses.rs",
-        "blob": "e1a4e19406c976223b8dad416b89c184d3fae724"
+        "blob": "f7cbdafb4b2cc59f8027197cc4813b321624cd2f"
       },
       {
         "path": "codex-rs/core/src/model_provider_policy/attempt_owner.rs",
-        "blob": "f29121e4f0ba09d4a3ec1c70af209beec0f5d048"
+        "blob": "b431d103ea7cf7ad2b0342a116b5c0a33caf39bd"
       },
       {
         "path": "codex-rs/core/src/model_provider_policy/attempt_owner_tests.rs",
@@ -53,11 +53,11 @@
       },
       {
         "path": "codex-rs/core/src/model_provider_policy/ephemeral_input.rs",
-        "blob": "446f1ee9e53fe4fbbe66880c2065825eb596e84e"
+        "blob": "c2feab165c0e095d78d0276c2c141c5bb141a473"
       },
       {
         "path": "codex-rs/core/src/model_provider_policy/ephemeral_input_resolver_tests.rs",
-        "blob": "bc47bc8b12b0eb1895ab52e0e227c6ab1d1694af"
+        "blob": "eccab787925e9a14ac2574062cb6ef129c9fde18"
       },
       {
         "path": "codex-rs/core/src/model_provider_policy/lifecycle.rs",
@@ -89,19 +89,27 @@
       },
       {
         "path": "codex-rs/ext/extension-api/src/contributors/model_provider_policy.rs",
-        "blob": "af4e95141d2d7e844956533bc266859afa03a8ae"
+        "blob": "a128ffa630682c672a3342ce21bcd3ebebd4d5cc"
       },
       {
         "path": "codex-rs/ext/hepta-prompt/src/lib.rs",
-        "blob": "d460584b51eb10ebbd65be29d5fb6a7eedf51927"
+        "blob": "798fb1c705e20545b35e0276839483da2f857c05"
       },
       {
         "path": "codex-rs/hepta-agentd/src/prompt_runtime.rs",
-        "blob": "a4a755a5adc6005cd917b3e8ccc3995d6d34fd67"
+        "blob": "c94b0503ffe74b12c832d635214bc3cc7cf88bb8"
       },
       {
         "path": "codex-rs/hepta-agentd/src/provider_bound_prompt_runtime.rs",
-        "blob": "8114900e66ff614c47de177c1b24dd1ea283868b"
+        "blob": "98d0237de937ff2fc4cc0d441d5979391ba184c1"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/provider_bound_prompt_stage.rs",
+        "blob": "aec2f1fe6f85bed57fa1244e8f5897ddf9f41b4f"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/provider_bound_prompt_store.rs",
+        "blob": "2065fc940b67687a8a096b10cd5b1e15c0b836d3"
       },
       {
         "path": "codex-rs/hepta-context-compiler/BUILD.bazel",
@@ -125,7 +133,7 @@
       },
       {
         "path": "codex-rs/hepta-context-compiler/src/lib.rs",
-        "blob": "f3ee33ca3d01feee10be5e341e71c7b9873d5f2e"
+        "blob": "13840a9452e68322d4b7e22a6e114610aefc095e"
       },
       {
         "path": "codex-rs/hepta-context-compiler/src/lib_tests.rs",
@@ -133,15 +141,23 @@
       },
       {
         "path": "codex-rs/hepta-context-compiler/src/provider_bound.rs",
-        "blob": "923b131eef11ffccd95476fddd578240d97c1f83"
+        "blob": "6ca9c8e8b24a471b8b280c051b5dc189c458cd45"
       },
       {
         "path": "codex-rs/hepta-context-compiler/src/provider_bound_tests.rs",
-        "blob": "9b557c22d6629d255fd1ad0fc06abe8963a9ee70"
+        "blob": "5e1c639bf0bdd889e6a29389c166107240b7d4ea"
       },
       {
         "path": "codex-rs/hepta-context-compiler/src/provider_delivery.rs",
-        "blob": "77858257e6ff9058ba8abbfa07f829b0f378be22"
+        "blob": "cbd1159d682417f007254e1caf6e04462af8ee34"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/provider_request.rs",
+        "blob": "2acc757fd0525a6f30947badf7fb716a9e7b64e9"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/provider_request_tests.rs",
+        "blob": "97d853a2913404e7782d08c4b6ef85ba3d91bf63"
       },
       {
         "path": "codex-rs/hepta-context-compiler/src/requirements.rs",
@@ -153,31 +169,111 @@
       },
       {
         "path": "codex-rs/hepta-context-compiler/src/v2.rs",
-        "blob": "d6be3d4b86ef261157af101c6629bcee8ecf1311"
+        "blob": "d2cd0c25d977a31ee269cdade777b0ab59bd3e6b"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/v2/delivery_evidence.rs",
+        "blob": "7cf3082733e0ad363fe9d6469d8372c81268433d"
+      },
+      {
+        "path": "codex-rs/hepta-context-compiler/src/v2/preparation_archive.rs",
+        "blob": "1f170462bf065a1f11c73589418ee65e86910388"
       },
       {
         "path": "codex-rs/hepta-context-compiler/src/v2_tests.rs",
-        "blob": "49232cf8eb81a64110a3ba23e6c0abaf54830438"
+        "blob": "ba974923dc201b505b7c53f1e9a95086ca886b22"
       },
       {
         "path": "codex-rs/hepta-context-compiler/src/wire.rs",
-        "blob": "6e0583a81b064eec7ceb0b785bc9a48bd801a2f1"
+        "blob": "d31253432fd7f378d8015651d73a2d82c547291e"
       },
       {
         "path": "codex-rs/hepta-context-compiler/src/wire_tests.rs",
-        "blob": "4adcc64f926aec0e65ee1c05aebf2b67d07daadc"
+        "blob": "9ec529e1a36971630e37ccce7e8ff1be7a48e0ae"
+      },
+      {
+        "path": "codex-rs/hepta-intelligence/Cargo.toml",
+        "blob": "b82b9d780896217a993c6bf7d1f93b0644470d6d"
       },
       {
         "path": "codex-rs/hepta-intelligence/src/prompt_delivery.rs",
-        "blob": "803989e30f19c8f6cce78cde09434925f4f0a522"
+        "blob": "1a19ce51253e5f3a7bdfe0b4573d6b1f7d4d54a8"
       },
       {
         "path": "codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
-        "blob": "1e247f40bb8156357cf6d6274891d09e8b88570e"
+        "blob": "ce49605b80b33d3aaa8e8519f21224c8b8cb1210"
+      },
+      {
+        "path": "codex-rs/hepta-intelligence/src/prompt_product_v3.rs",
+        "blob": "fbf6514ea1404036ef0c85b0c62087d6553cd9e9"
+      },
+      {
+        "path": "codex-rs/hepta-intelligence/src/prompt_product_v3_tests.rs",
+        "blob": "6e30ae238de59191fbba3dde5eafa63fdf0e3e46"
+      },
+      {
+        "path": "codex-rs/hepta-intelligence/src/prompt_product_v3_validation.rs",
+        "blob": "ab99db8e4af10968d487114a322b702a9cfa9bf0"
       },
       {
         "path": "codex-rs/hepta-intelligence/src/provider_bound_prompt.rs",
-        "blob": "681fa3aa6ec9afeae393fa1e1db4e25a70b82bf8"
+        "blob": "f08857badf5f1a570d6a896ac7027a16efec2212"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/BUILD.bazel",
+        "blob": "77e067d1efd2019878487f7f7f789bd40a5d68cc"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/Cargo.toml",
+        "blob": "6a22394b289e2af3a7a65d6be3473b6187af77a4"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/admission.rs",
+        "blob": "d48f2afbffbdb3dc22e3e3930189b64f0e6771af"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/context_authority.rs",
+        "blob": "cfaa2fefc9d8f90e95550c1501dd6d65eba5c66b"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/delivery.rs",
+        "blob": "81d584fd042e4a3cd5a2839303ef012c38548133"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/durable.rs",
+        "blob": "a7cae3ecdab8cc78032e20401f57fbf02a02a9f5"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/durable_payloads.rs",
+        "blob": "d42af55409062dc683ee7e9240d2dd52b31954f0"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/durable_payloads_tests.rs",
+        "blob": "dd679245ecb7e7eedb174b9dc3a9fc639d9919f0"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/durable_windows.rs",
+        "blob": "8353dc3edc7145df5a67c095647aa3d6ba7b967a"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/lib.rs",
+        "blob": "e975add5aeaca85f741b8df5563b4f26e81ad1d0"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/lib_tests.rs",
+        "blob": "7dec1d918cdbce1c4bef99f3f4de76e1528ce793"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/protocol.rs",
+        "blob": "fd961aee93f67b4309e1592909c7613f34dfdfb3"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/v2.rs",
+        "blob": "975ecaf4f3c5adbcecb0eba45bc70f7f2d0227f2"
+      },
+      {
+        "path": "codex-rs/hepta-prompt-registry/src/v2_tests.rs",
+        "blob": "4e78cd11b200971314fcb8634d1540d6ca79f91e"
       }
     ]
   },
@@ -195,7 +291,14 @@
     "codex-rs/codex-api/src/dispatch_metadata.rs",
     "codex-rs/codex-api/src/endpoint/responses.rs",
     "codex-rs/core/src/model_provider_policy/attempt_owner.rs",
-    "codex-rs/ext/extension-api/src/contributors/model_provider_policy.rs"
+    "codex-rs/ext/extension-api/src/contributors/model_provider_policy.rs",
+    "codex-rs/hepta-prompt-registry",
+    "codex-rs/hepta-agentd/src/provider_bound_prompt_stage.rs",
+    "codex-rs/hepta-agentd/src/provider_bound_prompt_store.rs",
+    "codex-rs/hepta-intelligence/src/prompt_product_v3.rs",
+    "codex-rs/hepta-intelligence/src/prompt_product_v3_validation.rs",
+    "codex-rs/hepta-intelligence/src/prompt_product_v3_tests.rs",
+    "codex-rs/hepta-intelligence/Cargo.toml"
   ],
   "publicSurface": [
     "compile_v2",
@@ -347,11 +450,11 @@
     "commands": [
       "python3 scripts/generate_context_compiler_module_docs.py --check",
       "cargo fmt --all -- --check",
-      "cargo test --locked -p codex-hepta-context-compiler",
+      "just test --locked -p codex-hepta-context-compiler",
       "cargo clippy --locked -p codex-hepta-context-compiler --all-targets -- -D warnings",
       "cargo deny --locked check bans licenses sources",
-      "cargo deny --locked check advisories (recorded non-blocking repository audit)",
-      "bazel test //codex-rs/hepta-context-compiler:all",
+      "cargo deny --locked check advisories",
+      "bazel test //codex-rs/hepta-context-compiler:all --test_output=errors",
       "python3 scripts/hepta-readiness.py verify",
       "python3 scripts/hepta-docs.py verify"
     ]

@@ -10,9 +10,9 @@
 | V2 provider closure | **incomplete** | Core can now fail closed on the exact encoded request body, while the strict compiler owns canonical serialization and exact-tokenizer attestations. A qualified concrete tokenizer, authoritative admission owner and sole-path preparation/terminal composition remain open. |
 | Current-head qualification | **absent** | No immutable qualification receipt for the exact branch head may be claimed before the qualification workflow completes. |
 
-- Manifest SHA-256: `b7cf4f925ed5f11df464e0aa1014ba76249d001412c264a63c5c0ecff13069c0`
-- Source fingerprint SHA-256: `51f436b386117226d4fe87f6b91b78ff821ac0d6f0d6b93190ba3b9ff7663896`
-- Source objects in fingerprint: `38`
+- Manifest SHA-256: `4047e0f37cc55e4274412c4c707b9d88a67bae0ce4669f67cee3402ea84f7975`
+- Source fingerprint SHA-256: `9fdd7f432d66b97ba0b6703332a5d252573d6f975af2a40ae6c661e89875c7e7`
+- Source objects in fingerprint: `62`
 - Work package: `CTX-1-CONTEXT-COMPILER` / `integration_in_progress`
 
 ## Actual product callers

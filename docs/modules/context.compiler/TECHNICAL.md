@@ -4,11 +4,11 @@
 ## 1. Provenance and implementation state
 
 - Module: `context.compiler`
-- Reviewed base SHA: `a126987b84737dbc2ee2592442a314117bddb4a2`
-- Working branch: `codex/context-compiler-v2-full-closure-20260927`
+- Reviewed base SHA: `78ad401a54d2da53a27ac9190553244e3d76caf4`
+- Working branch: `integration/context-compiler-six-heads-20261210`
 - Source manifest: `docs/modules/context.compiler/MODULE_MANIFEST.json`
-- Canonical manifest SHA-256: `b7cf4f925ed5f11df464e0aa1014ba76249d001412c264a63c5c0ecff13069c0`
-- Source fingerprint SHA-256: `51f436b386117226d4fe87f6b91b78ff821ac0d6f0d6b93190ba3b9ff7663896`
+- Canonical manifest SHA-256: `4047e0f37cc55e4274412c4c707b9d88a67bae0ce4669f67cee3402ea84f7975`
+- Source fingerprint SHA-256: `9fdd7f432d66b97ba0b6703332a5d252573d6f975af2a40ae6c661e89875c7e7`
 - Work package: `CTX-1-CONTEXT-COMPILER` / `integration_in_progress`
 - Generator: `scripts/generate_context_compiler_module_docs.py`
 
@@ -51,6 +51,13 @@ not accepted as proof of the final provider request token count.
 - `codex-rs/codex-api/src/endpoint/responses.rs`
 - `codex-rs/core/src/model_provider_policy/attempt_owner.rs`
 - `codex-rs/ext/extension-api/src/contributors/model_provider_policy.rs`
+- `codex-rs/hepta-prompt-registry`
+- `codex-rs/hepta-agentd/src/provider_bound_prompt_stage.rs`
+- `codex-rs/hepta-agentd/src/provider_bound_prompt_store.rs`
+- `codex-rs/hepta-intelligence/src/prompt_product_v3.rs`
+- `codex-rs/hepta-intelligence/src/prompt_product_v3_validation.rs`
+- `codex-rs/hepta-intelligence/src/prompt_product_v3_tests.rs`
+- `codex-rs/hepta-intelligence/Cargo.toml`
 
 Public strict-path surface:
 
@@ -210,11 +217,11 @@ Qualification commands:
 
 1. `python3 scripts/generate_context_compiler_module_docs.py --check`
 2. `cargo fmt --all -- --check`
-3. `cargo test --locked -p codex-hepta-context-compiler`
+3. `just test --locked -p codex-hepta-context-compiler`
 4. `cargo clippy --locked -p codex-hepta-context-compiler --all-targets -- -D warnings`
 5. `cargo deny --locked check bans licenses sources`
-6. `cargo deny --locked check advisories (recorded non-blocking repository audit)`
-7. `bazel test //codex-rs/hepta-context-compiler:all`
+6. `cargo deny --locked check advisories`
+7. `bazel test //codex-rs/hepta-context-compiler:all --test_output=errors`
 8. `python3 scripts/hepta-readiness.py verify`
 9. `python3 scripts/hepta-docs.py verify`
 

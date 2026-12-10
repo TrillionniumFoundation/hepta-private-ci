@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Run and attest the exact-head context.compiler qualification commands.
 
-The runner executes every required command even after an earlier failure. Each
+The runner executes every command even after an earlier failure. Each
 command writes an immutable log, and the final JSON receipt binds the checked
 Git commit/tree, command line, exit status, timing, log digest, truth-set files,
-and the clean-worktree result. The process exits nonzero unless every required
+and the clean-worktree result. The process exits nonzero unless every
 check succeeds.
 """
 
@@ -91,8 +91,9 @@ def command_specs() -> list[dict[str, Any]]:
             "name": "unit-tests",
             "cwd": CODEX_RS,
             "argv": [
-                "cargo",
+                "just",
                 "test",
+                "--locked",
                 "-p",
                 "codex-hepta-context-compiler",
             ],
@@ -103,6 +104,7 @@ def command_specs() -> list[dict[str, Any]]:
             "argv": [
                 "cargo",
                 "clippy",
+                "--locked",
                 "-p",
                 "codex-hepta-context-compiler",
                 "--all-targets",
@@ -112,9 +114,23 @@ def command_specs() -> list[dict[str, Any]]:
             ],
         },
         {
-            "name": "cargo-deny",
+            "name": "cargo-deny-policy",
             "cwd": CODEX_RS,
-            "argv": ["cargo", "deny", "check"],
+            "argv": [
+                "cargo",
+                "deny",
+                "--locked",
+                "check",
+                "bans",
+                "licenses",
+                "sources",
+            ],
+        },
+        {
+            "name": "cargo-advisories",
+            "cwd": CODEX_RS,
+            "argv": ["cargo", "deny", "--locked", "check", "advisories"],
+            "required": True,
         },
         {
             "name": "bazel",
@@ -189,6 +205,7 @@ def run_command(spec: dict[str, Any], log_path: Path) -> dict[str, Any]:
         "durationMs": duration_ms,
         "exitCode": exit_code,
         "succeeded": exit_code == 0,
+        "required": bool(spec.get("required", True)),
         "logPath": str(log_path.relative_to(log_path.parents[1])),
         "logBytes": log_path.stat().st_size,
         "logSha256": sha256_file(log_path),

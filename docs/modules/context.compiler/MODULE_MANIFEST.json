@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "module": "context.compiler",
-  "reviewedBaseSha": "a126987b84737dbc2ee2592442a314117bddb4a2",
-  "branch": "codex/context-compiler-v2-full-closure-20260927",
+  "reviewedBaseSha": "78ad401a54d2da53a27ac9190553244e3d76caf4",
+  "branch": "integration/context-compiler-six-heads-20261210",
   "generatedBy": "scripts/generate_context_compiler_module_docs.py",
   "status": {
     "coreImplementation": "complete",
@@ -36,7 +36,14 @@
     "codex-rs/codex-api/src/dispatch_metadata.rs",
     "codex-rs/codex-api/src/endpoint/responses.rs",
     "codex-rs/core/src/model_provider_policy/attempt_owner.rs",
-    "codex-rs/ext/extension-api/src/contributors/model_provider_policy.rs"
+    "codex-rs/ext/extension-api/src/contributors/model_provider_policy.rs",
+    "codex-rs/hepta-prompt-registry",
+    "codex-rs/hepta-agentd/src/provider_bound_prompt_stage.rs",
+    "codex-rs/hepta-agentd/src/provider_bound_prompt_store.rs",
+    "codex-rs/hepta-intelligence/src/prompt_product_v3.rs",
+    "codex-rs/hepta-intelligence/src/prompt_product_v3_validation.rs",
+    "codex-rs/hepta-intelligence/src/prompt_product_v3_tests.rs",
+    "codex-rs/hepta-intelligence/Cargo.toml"
   ],
   "publicSurface": [
     "compile_v2",
@@ -102,11 +109,11 @@
     "commands": [
       "python3 scripts/generate_context_compiler_module_docs.py --check",
       "cargo fmt --all -- --check",
-      "cargo test --locked -p codex-hepta-context-compiler",
+      "just test --locked -p codex-hepta-context-compiler",
       "cargo clippy --locked -p codex-hepta-context-compiler --all-targets -- -D warnings",
       "cargo deny --locked check bans licenses sources",
-      "cargo deny --locked check advisories (recorded non-blocking repository audit)",
-      "bazel test //codex-rs/hepta-context-compiler:all",
+      "cargo deny --locked check advisories",
+      "bazel test //codex-rs/hepta-context-compiler:all --test_output=errors",
       "python3 scripts/hepta-readiness.py verify",
       "python3 scripts/hepta-docs.py verify"
     ]
