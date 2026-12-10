@@ -67,7 +67,7 @@ pub enum SupervisorError {
     #[error("agent {0} has an unresolved signed supervisor intent after recovery")]
     SignedIntentRecoveryRequired(AgentId),
     #[error(
-        "signed mutation for agent {0} crossed its durable effect boundary and is indeterminate"
+        "signed mutation for agent {0} may have crossed its durable effect boundary and is indeterminate"
     )]
     SignedMutationIndeterminate(AgentId),
     #[error(transparent)]
