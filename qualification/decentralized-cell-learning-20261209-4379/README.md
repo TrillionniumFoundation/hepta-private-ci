@@ -1,12 +1,28 @@
 # Hepta 去中心化 Cell 学习：研究原件与准入部件
 
-本目录固定了此次审计得到的可复算研究材料：线性权重编辑内核、已有 SCAN 实验的完整 BP 对照、实际 Q24 CellHead 编辑与 Circuit 冷恢复、Cell 路由稳定性推导，以及一个冻结 HIA 整数检查程序的正式证明与原生执行。本批继续加入真实 HCSN producer 的失败与修复记录、两个实际特征域的精确数值审阅、原 owner 的 Objective 语义输入与签名 Episode 绑定，以及不伪造 Outcome 的有界 Decision 只读视图。源码和顺序补丁均供审阅；本 PR 的全部变更仍限于 qualification 目录，未激活生产在线训练入口或链上奖励。
+本目录固定了此次审计得到的可复算研究材料：线性权重编辑内核、已有 SCAN 实验的完整 BP 对照、实际 Q24 CellHead 编辑与 Circuit 冷恢复、Cell 路由稳定性推导，以及一个冻结 HIA 整数检查程序的正式证明与原生执行。其中包括真实 HCSN producer 的失败与修复记录、两个实际特征域的精确数值审阅、原 owner 的 Objective 语义输入和签名 Episode 绑定，以及不伪造 Outcome 的有界 Decision 只读视图。最新一批还核验了显式新 producer 版本的只读 native consumer，给出固定行撤销及样本空间求解边界，并保存受管 Qwen 权重身份和依赖超时原件。源码和顺序补丁均供审阅；本 PR 的全部变更仍限于 qualification 目录，未激活生产在线训练入口或链上奖励。
 
 仓库基线为 `7b19b2269f57776d464d0f5364dd601a2765ba2b`。所有修改限于本目录。相邻的链侧研究改动在 [Trillionnium-Chain draft PR #1090](https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1090)，其准入与共识边界应单独审阅；[原发布回读](audit/chain_publication/PUBLISH_DELIVERY.json) 固定 head `e88f40b549bc7ed5c27157279fb11ee54b516926`、tree `48166a8ad5eb9c712826829a11cdadc969d7a839`，该 PR 的目标是已有研究分支，未激活 main。
 
-## 当前进度与本批新增
+## 当前进度：V4
 
-[CURRENT_PROGRESS_V3.json](CURRENT_PROGRESS_V3.json) 与 [57 项完整台账](integration_v3/BLOCKERS_CURRENT_V3.csv) 是本批的当前进度入口：16 项 `CLOSED_LOCAL`、11 项 `QUALIFIED_COMPONENT`、7 项 `OPEN_INTEGRATION`、17 项 `OPEN_PROTOCOL`、6 项 `OPEN_SCIENCE`。这次更新了 9 行的证据与剩余条件，状态未提升；143 个带 SHA 的原始引用都有包内文件或完整归档成员对应。旧组件清单保留原冻结字节和时点，不能用其旧状态代替当前台账。 台账原 CSV 的 53,710 B、CRLF 与原 SHA 完整封存于 assembly 归档；链接中的 LF 显示副本逐记录、逐字段相同，两种字节身份分列在 `integration_v3/CSV_LINE_ENDING_PROJECTION.json`。
+[当前 57 项台账](integration_v4/BLOCKERS_CURRENT_V4.csv) 和 [152 条引用的包内对应位置](CURRENT_PROGRESS_V4.json) 记录 16 项 `CLOSED_LOCAL`、11 项 `QUALIFIED_COMPONENT`、7 项 `OPEN_INTEGRATION`、17 项 `OPEN_PROTOCOL`、6 项 `OPEN_SCIENCE`。相对 V3 只更新四行证据与剩余条件，状态没有提升。原 56,827 B 的 CRLF 台账完整保存在 `integration_v4/ASSEMBLY_ORIGINALS_V4.tar.xz`，可读 LF 副本的全部字段相同，二者 SHA 分列于当前进度文件。V3 和更早的冻结记录仍按其历史时点解释。
+
+| 本批工作 | 可复核结果 | 边界 |
+|---|---|---|
+| [新 producer 版本的原生只读消费](fixed_epoch_aggregation/consumer_v2/README.zh-CN.md) | 两个相关 Rust integration binaries 的 13 个测试通过；10 个独立冷进程中 8 个合法组合共 32 次 FP64 readout，另 2 个错配在 forward 前拒绝；32/32 读出符合精确二进有理数舍入界 | 仅消费 4 个原候选与两套已记录的 feature 域，`DENY_ALL`，无新任务或新 flow；未消除原参数等价门 `FAILED` |
+| [真实 owner 边界](fixed_epoch_aggregation/owner_boundary_review_v1/OWNER_INTERFACE_MAP.zh-CN.md) | 47 份原文逐一固定，分清 Ledger、Memory、artifact owner 的既有保证和统计消费缺失语义 | 只读审查不等于获得认证、跨 owner 原子提交、可撤销采用或恰好一次消费；旧 join 草稿没有执行资格 |
+| [固定行撤销与状态依赖](fixed_epoch_aggregation/RETRACTION_AND_STATE_DEPENDENCE.zh-CN.md) | 合法子集的精确 downdate、无数据 bias 退化、保留目标残差界与三项固定有理数控制 | 删除一个 readout 训练行不等于删除原输入留在后续递归 state、其他 Cell 或已采用模型中的影响 |
+| [样本空间精确复核](fixed_epoch_aggregation/sample_space_ridge_v1/README.zh-CN.md) | 两个真实 4 行 × 7 feature 域分别独立恢复原八个最优系数及目标；两域共 8 个候选目标与超额均逐项严格相等，两个解析控制取等 | 4 次小型精确分解、5 列回代；无浮点 solver、新模型或新样本。取舍取决于实际可调维度与样本量，跨 owner 样本核仍需交叉内积 |
+| [Qwen 受管权重核验](encoder_managed_weights_v3/README.zh-CN.md) | 单份 `model.safetensors` 只读 1,503,300,328 B，SHA 与原 revision 的权重 pin 相同；依赖安装超时与两次回收失败原件保留 | 只证明大权重身份，目录中的小资产不完全相同；0 模型加载、0 forward，未恢复已资格的 encoder backend |
+
+本批 Rust 消费记录对应格式化前实际 binary，后续 scoped fix/fmt 的最终源另列身份，没有把旧 binary 的 SHA 赋给新源。`integration_v4/FORMAT_OWNER_CONTEXT_AND_HISTORICAL_SOURCE.json` 记录精确 3ffe 原 Cargo owner 上下文及旧静态审阅草稿的路径映射：仅文件扩展名增加 `.txt`，13,973 B 原文和 SHA 不变。该草稿没有编译或执行；后续实际 Decision join、统计重建、canonical JSON 资格及独立 3,072 维诊断均不在本次 cut。
+
+`ASSEMBLY_INTEGRATION_V4.json` 记录 9 个部件与身份整理提交的映射。本批按原 formatter 执行 `just fmt`，13 份源码/原 Cargo 上下文字节全部不变。旧 PR `91db1b44…` 的发布与独立 GitHub 六页回读在本批完整归档中：当时 553 个 blob 身份全部相同，6 个 checks 仍为 queued。该历史回执不代表 V4 远端 CI 结果。
+
+## V3 历史证据与适用范围
+
+[CURRENT_PROGRESS_V3.json](CURRENT_PROGRESS_V3.json) 与 [57 项完整台账](integration_v3/BLOCKERS_CURRENT_V3.csv) 是上一批在 `91db1b44…` 的历史进度入口：16 项 `CLOSED_LOCAL`、11 项 `QUALIFIED_COMPONENT`、7 项 `OPEN_INTEGRATION`、17 项 `OPEN_PROTOCOL`、6 项 `OPEN_SCIENCE`。这次更新了 9 行的证据与剩余条件，状态未提升；143 个带 SHA 的原始引用都有包内文件或完整归档成员对应。旧组件清单保留原冻结字节和时点，不能用其旧状态代替当前台账。 台账原 CSV 的 53,710 B、CRLF 与原 SHA 完整封存于 assembly 归档；链接中的 LF 显示副本逐记录、逐字段相同，两种字节身份分列在 `integration_v3/CSV_LINE_ENDING_PROJECTION.json`。
 
 | 本批工作 | 实际结果 | 适用范围和剩余条件 |
 |---|---|---|
@@ -46,7 +62,7 @@
 - [学习增长、验证成本与持续共识信用](protocol_math/LEARNING_PROGRESS_AND_CREDIT.zh-CN.md)、[固定 Chain 配置原件](protocol_math/CHAIN_JOINT_CONSENSUS_SNAPSHOT.json)。
 - [实际 HCSN 与原参数门失败](fixed_epoch_aggregation/ordered_rankone_v2/RESULTS.zh-CN.md)、[两个数值域的精确目标](fixed_epoch_aggregation/ordered_rankone_analysis/README.zh-CN.md)、[仿射 epoch 迁移推导](fixed_epoch_aggregation/AFFINE_EPOCH_MIGRATION.zh-CN.md)、[全部候选的独立输出差异界](fixed_epoch_aggregation/independent_discrepancy_v2/README.zh-CN.md)、[原 feature/state 定位](fixed_epoch_aggregation/batch_feature_diagnosis_v1/README.zh-CN.md)。
 - [Objective feature 与签名 Episode 入口](objective_feature_producer/README.zh-CN.md)、[Outcome 前 Decision 视图](decision_supervision/README.zh-CN.md)、[真实 encoder 恢复记录](encoder_profile_restore/README.zh-CN.md)、[序列模仿与外部恢复条件](protocol_math/SEQUENTIAL_IMITATION_AND_RESET.zh-CN.md)。
-- [当前 57 项进度与完整引用映射](CURRENT_PROGRESS_V3.json)、[原冻结权重编辑清单](weight_space/component_blockers.json)、[原冻结 Circuit 清单](circuit/component_blockers.json)、[独立审阅](independent_review/)。旧组件清单保留历史时点，当前剩余条件以本批台账及各具体合同为准。
+- [当前 57 项进度与完整引用映射](CURRENT_PROGRESS_V4.json)、[原冻结权重编辑清单](weight_space/component_blockers.json)、[原冻结 Circuit 清单](circuit/component_blockers.json)、[独立审阅](independent_review/)。旧组件清单保留历史时点，当前剩余条件以 V4 台账及各具体合同为准。
 
 ## 当前源码与历史执行身份
 
@@ -136,7 +152,7 @@ HIA 正式资格依赖冻结的 installed checker、Safe Core/x86/ELF 模型、Z
 
 `SOURCE_MANIFEST.json` 是当前目录的最终身份清单；`INITIAL_COPY_MANIFEST.json` 与 `ASSEMBLY_COPY_RECORD.json` 记录历史复制事件，早期 destination 的摘要可能被后续明确记录的版本取代。原件中的绝对路径和旧状态保持原样，阅读时以本 README 的相对路径入口和各自 freeze 为准。
 
-`ASSEMBLY_INTEGRATION_V3.json` 记录当前批的提交映射、完整身份复核、原 formatter 结果与精确范围；`ASSEMBLY_INTEGRATION_V2.json` 保留上一批原始提交、逐成员身份和跨包请求绑定的历史记录。三个研究包与 Episode 的原始归档保持完整逻辑文件，归档 SHA 与成员 SHA 分别固定；新包装不冒用旧容器身份。该集成复核只检查字节和映射，没有新增 solver、native、encoder 或任务调用。
+`ASSEMBLY_INTEGRATION_V3.json` 记录前批的提交映射、完整身份复核、原 formatter 结果与精确范围；`ASSEMBLY_INTEGRATION_V2.json` 保留上一批原始提交、逐成员身份和跨包请求绑定的历史记录。三个研究包与 Episode 的原始归档保持完整逻辑文件，归档 SHA 与成员 SHA 分别固定；新包装不冒用旧容器身份。该集成复核只检查字节和映射，没有新增 solver、native、encoder 或任务调用。
 
 后续的具体缺口包括：把已具备的原 owner 语义正文、typed feature witness 和 Episode join 接到实际固定训练 encoder；未知行为概率的外部 teacher 来源合同；当前 grant/epoch/Decision/Episode 的完整生产绑定；共同 parent 下联合候选的完整 Circuit 净效用与原子采用；隔离的新任务测量、多用户真实并发与成本；去中心化聚合和长期共识信用。开放科学与协议条件保持各自明确的验收对象；本目录中的 source artifacts 和准入部件不等同于去中心化 foundation model 已实现。
 
@@ -144,8 +160,8 @@ HIA 正式资格依赖冻结的 installed checker、Safe Core/x86/ELF 模型、Z
 
 原发布提交的 JSON ZIP 为 629,799 B，超过现有 512,000 B 单 blob 上限。后续提交将完整相同的 22 份 JSON 改用 139,780 B 的 TAR/XZ 容器；没有改动阈值、allowlist、原 10 个提交或数据成员。`verify_sources.py` 在创建新输出目录前检查 TAR 的相对路径、重复成员、普通文件类型和总展开大小，并按原 `v2/` 布局逐文件输出。原 ZIP 外层 SHA 不移植给新容器。
 
-## 本批原件与格式检查
+## V3 原件与格式检查
 
-`integration_v3/` 保存完整 57 行台账、143 条引用的包内对应身份、独立包审阅及原 formatter 回读。按原基线 `justfile` 和 formatter 对本批 39 份源码/原 owner Cargo 上下文执行 `just fmt`，实际 exit 0，全部源码字节不变，没有重跑测试或模型。Cargo 上下文仅恢复真实 Rust 2024 edition 发现规则；源码片段目录不能独立构建，应在完整冻结基线应用相应补丁。
+`integration_v3/` 保存完整 57 行台账、143 条引用的包内对应身份、独立包审阅及原 formatter 回读。按原基线 `justfile` 和 formatter 对 V3 的 39 份源码/原 owner Cargo 上下文执行 `just fmt`，实际 exit 0，全部源码字节不变，没有重跑测试或模型。Cargo 上下文仅恢复真实 Rust 2024 edition 发现规则；源码片段目录不能独立构建，应在完整冻结基线应用相应补丁。
 
 encoder 历史归档原为 953,306 B；完整 ELF 文件和其余 171 个完整文件分别收入 275,448 B 与 332,928 B 的 TAR/XZ。172 个 payload、mode、uid、gid、mtime 与旧容器逐项相同，旧外层身份与先前 Git 历史保留，新容器不冒用旧 SHA。未改 512,000 B blob 门、allowlist、workflow 或已发布历史。旧发布与 CI 原回读按各自 head 和时间保留在 `integration_v3/ASSEMBLY_ORIGINALS_V3.tar.xz`，其中 9b 的 11 项 CI 于该次读取仍 queued，不能当作本批最终 CI 通过。
