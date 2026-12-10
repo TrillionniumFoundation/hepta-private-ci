@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "8914a46dfc5984532f03dd2d559bf547ca4f1e69",
-    "tree": "1bd6444d2d980a9fdf06358dbee973b34722f0e1"
+    "commit": "10c22b68703b1e02cab52212ae3884fea84484df",
+    "tree": "5ad528594ba1e343ea225a7b5ec4adce602c85cd"
   },
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "laneId": "LANE-A-FOUNDATION",
@@ -167,7 +167,7 @@
     },
     {
       "operation": "automation_operation_consumer",
-      "nativeSymbol": "AutomationStore::dispatch_authorized_effect",
+      "nativeSymbol": "AutomationStore::execute_authorized_taskflow_effect",
       "sourcePath": "codex-rs/hepta-automation/src/authorized_effect.rs",
       "state": "second_operation_intent_consumer_source_implemented",
       "authority": "kernel.authority_final_use_consumed",
@@ -263,7 +263,7 @@
       },
       {
         "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
-        "blobSha": "1c07918ae14e7d7a8c635d1574178424ba3407b4"
+        "blobSha": "4f61b0ebe21415643bb21cc6638f98f7257ea61b"
       },
       {
         "path": "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs",
@@ -275,7 +275,7 @@
       },
       {
         "path": "codex-rs/hepta-memory/src/production_writer.rs",
-        "blobSha": "90fe5b7dd422e02587a5a812ea7a8ac5736dda02"
+        "blobSha": "f45e052e5724e723f3681edce334642696a92be2"
       },
       {
         "path": "codex-rs/hepta-memory/src/production_cognitive_source_target.rs",
@@ -283,7 +283,7 @@
       },
       {
         "path": "codex-rs/hepta-memory/src/production_cognitive_source_target_tests.rs",
-        "blobSha": "ac96e86b614f95a5da9fb68d13752b26bc857933"
+        "blobSha": "d37bbdf0a293a9cb4b8c1f3929de0eca64d518e5"
       },
       {
         "path": "codex-rs/hepta-agentd/src/production_writer_host.rs",
@@ -291,27 +291,27 @@
       },
       {
         "path": "codex-rs/hepta-automation/src/authorized_effect.rs",
-        "blobSha": "21db22ee30ffd50463b1721ef3fd8046ef5b3950"
+        "blobSha": "9100f2f74b71b5fdefc549fb4d4f210349d1600b"
       },
       {
         "path": "codex-rs/hepta-automation/src/effect_dispatch_ledger.rs",
-        "blobSha": "2f0a8cea98cecc940a785dae606861ab2053a109"
+        "blobSha": "46f85c1052b6d444229a1304cb87def38414db75"
       },
       {
         "path": "codex-rs/hepta-agentd/src/config.rs",
-        "blobSha": "afb9cac35db1c57d58edb3b31c6beee31bab2560"
+        "blobSha": "0d1a54ed4e91bc44516d88575d116c12a193cfcf"
       },
       {
         "path": "codex-rs/hepta-agentd/src/runtime.rs",
-        "blobSha": "b3d9131f5b07c7f3d1f61c82657512985e7033ad"
+        "blobSha": "03c44e6e8dab34632e9a85ecbbf8be2d2ed4b0d3"
       },
       {
         "path": "codex-rs/hepta-agentd/src/state.rs",
-        "blobSha": "0a17007f64bbbded6b8acfe9c1a79e7023b0054f"
+        "blobSha": "7a95f606d1ee2f32a920fe719cc9108394a5e675"
       },
       {
         "path": "codex-rs/hepta-agentd/src/runtime_tests.rs",
-        "blobSha": "463a1b756b43acc92dbbbe0ce05252ae19d3383b"
+        "blobSha": "e68c4b071f77911fb3225e644763109bad28e178"
       },
       {
         "path": "codex-rs/hepta-agentd/src/config_tests.rs",
@@ -320,8 +320,8 @@
     ]
   },
   "observedAtHead": {
-    "commit": "8914a46dfc5984532f03dd2d559bf547ca4f1e69",
-    "tree": "1bd6444d2d980a9fdf06358dbee973b34722f0e1"
+    "commit": "10c22b68703b1e02cab52212ae3884fea84484df",
+    "tree": "5ad528594ba1e343ea225a7b5ec4adce602c85cd"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
@@ -338,7 +338,7 @@
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-agentd",
-      "object": "2b8596e4410642981a52fc857c5eafa9ae692108"
+      "object": "290e84453e148f0e04f38f91bee15be5c8e1f71d"
     },
     {
       "path": "codex-rs/hepta-agentd/examples/h4_persistent_writer.rs",
@@ -350,23 +350,23 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/runtime.rs",
-      "object": "b3d9131f5b07c7f3d1f61c82657512985e7033ad"
+      "object": "03c44e6e8dab34632e9a85ecbbf8be2d2ed4b0d3"
     },
     {
       "path": "codex-rs/hepta-agentd/src/runtime_tests.rs",
-      "object": "463a1b756b43acc92dbbbe0ce05252ae19d3383b"
+      "object": "e68c4b071f77911fb3225e644763109bad28e178"
     },
     {
       "path": "codex-rs/hepta-automation",
-      "object": "90409d9839266b2992986bb98343f41f40bed4ae"
+      "object": "d4d0eabb241ce7556cdd9ec34a8725437c94a3a6"
     },
     {
       "path": "codex-rs/hepta-automation/src/authorized_effect.rs",
-      "object": "21db22ee30ffd50463b1721ef3fd8046ef5b3950"
+      "object": "9100f2f74b71b5fdefc549fb4d4f210349d1600b"
     },
     {
       "path": "codex-rs/hepta-automation/tests/authorized_effect.rs",
-      "object": "15b84f5f00d149efbab5ab6ac68c29e116ce1a9d"
+      "object": "85fbbdcf700dff1cbfccd93257569751cbbaa961"
     },
     {
       "path": "codex-rs/hepta-cognitive-store",
@@ -374,7 +374,7 @@
     },
     {
       "path": "codex-rs/hepta-contracts",
-      "object": "ed5cc643157e33a323693954aab0cdc784be19ec"
+      "object": "36b0e9ceb63d5a2bcbba374208fca8ffc44893b7"
     },
     {
       "path": "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs",
@@ -390,15 +390,15 @@
     },
     {
       "path": "codex-rs/hepta-memory/src/production_cognitive_source_target_tests.rs",
-      "object": "ac96e86b614f95a5da9fb68d13752b26bc857933"
+      "object": "d37bbdf0a293a9cb4b8c1f3929de0eca64d518e5"
     },
     {
       "path": "codex-rs/hepta-memory/src/production_writer.rs",
-      "object": "90fe5b7dd422e02587a5a812ea7a8ac5736dda02"
+      "object": "f45e052e5724e723f3681edce334642696a92be2"
     },
     {
       "path": "codex-rs/hepta-operations",
-      "object": "a8916f1e221c02a167a5ef00d8003fd8306a71b1"
+      "object": "17b0b62002818b28a7d409d4f4afb14122b773bf"
     },
     {
       "path": "codex-rs/hepta-operations/src/ledger.rs",
