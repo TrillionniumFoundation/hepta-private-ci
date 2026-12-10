@@ -89,6 +89,7 @@ const MATRIX_DISPATCH_SCHEMA_SOURCES: &[&str] = &[
     include_str!("../migrations/0011_matrix_legacy_hold_remediation.sql"),
     include_str!("../migrations/0012_matrix_terminal_any_entered_attempt.sql"),
     include_str!("../migrations/0013_matrix_inbox_recovery.sql"),
+    include_str!("../migrations/0016_outbox_fragment_length_index.sql"),
 ];
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, thiserror::Error)]
@@ -1583,6 +1584,9 @@ impl MatrixDurableStore {
             .max_delta_batch_bytes
             .checked_sub(draft.payload.len())
             .ok_or(MatrixDurableError::Invalid)?;
+        // These identity parameters already have fixed Rust types. Explicit SQL
+        // types keep SQLite from replanning the cached query every time SQLx
+        // clears and rebinds its parameters for another stream fragment.
         sqlx::query(
             "SELECT outbox_messages.outbox_id, outbox_messages.stable_txn_id,
                     outbox_messages.room_id, outbox_messages.kind,
@@ -1594,12 +1598,12 @@ impl MatrixDurableStore {
                     outbox_messages.created_at_ms, outbox_messages.updated_at_ms,
                     outbox_messages.sent_event_id
              FROM matrix_sendable_outbox_v2 AS outbox_messages
-             WHERE outbox_messages.logical_outbox_id = ?
-               AND outbox_messages.room_id = ?
+             WHERE outbox_messages.logical_outbox_id = CAST(? AS TEXT)
+               AND outbox_messages.room_id = CAST(? AS TEXT)
                AND outbox_messages.kind = 'text_delta'
                AND outbox_messages.state = 'pending'
-               AND outbox_messages.binding_revision = ?
-               AND outbox_messages.generation = ?
+               AND outbox_messages.binding_revision = CAST(? AS INTEGER)
+               AND outbox_messages.generation = CAST(? AS INTEGER)
                AND outbox_messages.created_at_ms BETWEEN ? AND ?
                AND (
                    SELECT COALESCE(SUM(length(fragment)), 0)
@@ -3086,6 +3090,8 @@ async fn outbox_by_logical_txn_tx(
     transaction: &mut Transaction<'_, Sqlite>,
     txn_id: &MatrixTransactionId,
 ) -> Result<Option<(OutboxRecord, OutboxFragment)>, MatrixDurableError> {
+    // Preserve the bound text type while avoiding value-dependent replanning
+    // of this cached join when SQLx clears and rebinds the lookup key.
     let row = sqlx::query(
         "SELECT
             message.outbox_id, message.stable_txn_id, message.room_id, message.kind,
@@ -3100,7 +3106,7 @@ async fn outbox_by_logical_txn_tx(
             txn.binding_revision AS txn_binding_revision, txn.generation AS txn_generation
          FROM outbox_txns AS txn
          JOIN outbox_messages AS message ON message.outbox_id = txn.outbox_id
-         WHERE txn.txn_id = ?",
+         WHERE txn.txn_id = CAST(? AS TEXT)",
     )
     .bind(txn_id.as_str())
     .fetch_optional(&mut **transaction)
