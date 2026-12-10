@@ -310,6 +310,8 @@ def evaluate(args):
         if entry["head_sha256"] in by_hash:
             previous = by_hash[entry["head_sha256"]]
             results[identifier] = {**results[previous], "candidate_id": identifier,
+                                   "solver_converged": entry["solver_converged"],
+                                   "calibrated_flag": entry["calibrated_flag"],
                                    "identical_head_reused_from": previous}
             logits_by_id[identifier] = logits_by_id[previous]
             continue
