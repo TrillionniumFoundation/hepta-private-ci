@@ -412,8 +412,14 @@ mod tests {
             maximum_memory_bytes,
             semantic_digest: "1".repeat(64),
         };
-        let mut worker =
-            InferenceWorker::new(/*now_ms*/ 1, "worker.v2".into(), /*generation*/ 5, grant, driver).expect("worker");
+        let mut worker = InferenceWorker::new(
+            /*now_ms*/ 1,
+            "worker.v2".into(),
+            /*generation*/ 5,
+            grant,
+            driver,
+        )
+        .expect("worker");
         worker
             .load_model(
                 /*now_ms*/ 1,
@@ -520,7 +526,11 @@ mod tests {
         same_reservation.authorization.payload_digest = digest.clone();
         same_reservation.authorization.lease_payload_digest = digest;
         assert_eq!(
-            worker.run_neuron_features_batch(/*now_ms*/ 100, "model.v2", vec![first, same_reservation]),
+            worker.run_neuron_features_batch(
+                /*now_ms*/ 100,
+                "model.v2",
+                vec![first, same_reservation]
+            ),
             Err(Error::FeatureContract)
         );
         let mut changed = feature("request.2", 'c');
@@ -621,7 +631,11 @@ mod tests {
         assert_eq!(worker.models["model.v2"].active_requests, 0);
         assert!(worker.poisoned);
         assert_eq!(
-            worker.run_neuron_features_batch(/*now_ms*/ 100, "model.v2", vec![feature("request.3", 'b')]),
+            worker.run_neuron_features_batch(
+                /*now_ms*/ 100,
+                "model.v2",
+                vec![feature("request.3", 'b')]
+            ),
             Err(Error::IndeterminateLifecycle)
         );
     }
@@ -662,7 +676,11 @@ mod tests {
             ..BatchMock::default()
         });
         assert_eq!(
-            worker.run_neuron_features_batch(/*now_ms*/ 100, "model.v2", vec![feature("request.1", 'b')]),
+            worker.run_neuron_features_batch(
+                /*now_ms*/ 100,
+                "model.v2",
+                vec![feature("request.1", 'b')]
+            ),
             Err(Error::DriverFailure(
                 "batch terminality unknown".to_string()
             ))
@@ -672,7 +690,11 @@ mod tests {
         assert_eq!(worker.models["model.v2"].active_requests, 0);
         assert!(worker.poisoned);
         assert_eq!(
-            worker.run_neuron_features_batch(/*now_ms*/ 100, "model.v2", vec![feature("request.2", 'b')]),
+            worker.run_neuron_features_batch(
+                /*now_ms*/ 100,
+                "model.v2",
+                vec![feature("request.2", 'b')]
+            ),
             Err(Error::IndeterminateLifecycle)
         );
         assert_eq!(worker.driver.batches, 1);
@@ -727,7 +749,11 @@ mod tests {
         });
         assert!(
             exact
-                .run_neuron_features_batch(/*now_ms*/ 100, "model.v2", vec![feature("exact", 'b')])
+                .run_neuron_features_batch(
+                    /*now_ms*/ 100,
+                    "model.v2",
+                    vec![feature("exact", 'b')]
+                )
                 .is_ok()
         );
         assert!(!exact.poisoned);

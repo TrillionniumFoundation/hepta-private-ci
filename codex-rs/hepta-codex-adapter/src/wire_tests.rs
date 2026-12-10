@@ -32,14 +32,21 @@ fn unbound() -> CodexOperationIntent {
 fn wire_v2_can_only_produce_indeterminate_authority_free_request() -> Result<(), Box<dyn StdError>>
 {
     let intent = unbound();
-    let envelope =
-        encode_codex_operation_intent_wire_v2(&intent, id("runtime.agentd"), Generation::new(/*value*/ 3)?)?;
+    let envelope = encode_codex_operation_intent_wire_v2(
+        &intent,
+        id("runtime.agentd"),
+        Generation::new(/*value*/ 3)?,
+    )?;
     let receipt = adapt_wire_v2(/*now_ms*/ 1, &envelope)?;
     assert_eq!(receipt.status, AdapterStatus::Indeterminate);
     assert!(!receipt.model_authority);
     assert!(!receipt.provider_authority);
     assert!(matches!(
-        encode_codex_operation_intent_wire_v2(&intent, id("context.compiler"), Generation::new(/*value*/ 4)?,),
+        encode_codex_operation_intent_wire_v2(
+            &intent,
+            id("context.compiler"),
+            Generation::new(/*value*/ 4)?,
+        ),
         Err(WireAdapterError::UnexpectedProducer(_))
     ));
     Ok(())

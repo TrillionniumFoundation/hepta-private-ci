@@ -573,7 +573,11 @@ mod tests {
             .await;
         assert!(
             store
-                .acquire_local_lease(active.lease.lease_id(), /*generation*/ 1, active.lease.fencing_token(),)
+                .acquire_local_lease(
+                    active.lease.lease_id(),
+                    /*generation*/ 1,
+                    active.lease.fencing_token(),
+                )
                 .await
                 .is_err()
         );
@@ -729,7 +733,11 @@ mod tests {
         );
         assert!(
             store
-                .acquire_local_lease(active.lease.lease_id(), /*generation*/ 1, active.lease.fencing_token())
+                .acquire_local_lease(
+                    active.lease.lease_id(),
+                    /*generation*/ 1,
+                    active.lease.fencing_token()
+                )
                 .await
                 .is_err()
         );

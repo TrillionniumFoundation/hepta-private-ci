@@ -65,7 +65,11 @@ fn split_and_merge_preserve_budget_lineage_and_reject_wrong_generation() {
     let rows = data::parse(&data::smoke_corpus()).unwrap();
     let mut parent = model::Bundle::new("lab-public".into(), &[8]).unwrap();
     parent
-        .train(&rows, &mut model::Meter::default(), /*ceiling*/ 500_000)
+        .train(
+            &rows,
+            &mut model::Meter::default(),
+            /*ceiling*/ 500_000,
+        )
         .unwrap();
     let children = controls::split(&parent).unwrap();
     assert_eq!(children.parameters(), parent.parameters());

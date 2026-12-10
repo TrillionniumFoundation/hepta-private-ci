@@ -440,7 +440,12 @@ fn registry_admission_is_required_before_native_handoff_host_construction()
     host.start_all()
         .unwrap_or_else(|error| panic!("start: {error:?}"));
     let deliveries = host
-        .dispatch_once(generation(/*value*/ 7), &id("organ:0"), /*output_port*/ 0, b"ping")
+        .dispatch_once(
+            generation(/*value*/ 7),
+            &id("organ:0"),
+            /*output_port*/ 0,
+            b"ping",
+        )
         .unwrap_or_else(|error| panic!("dispatch: {error:?}"));
     assert_eq!(deliveries[0].authority, AuthorityPosture::DENY_ALL);
 

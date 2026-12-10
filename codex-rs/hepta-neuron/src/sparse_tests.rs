@@ -72,7 +72,11 @@ fn tick_is_replay_deterministic_and_inputs_are_immutable() {
 #[test]
 fn ticks_advance_sequence_without_changing_artifact_generation() {
     let cfg = config();
-    let (previous, _) = checked(sparse_tick(&cfg, &input(/*sequence*/ 1), /*previous*/ None));
+    let (previous, _) = checked(sparse_tick(
+        &cfg,
+        &input(/*sequence*/ 1),
+        /*previous*/ None,
+    ));
     let original = previous.clone();
     let (next, receipt) = checked(sparse_tick(&cfg, &input(/*sequence*/ 2), Some(&previous)));
     assert_eq!(receipt.checkpoint_before, original.digest());
@@ -90,7 +94,11 @@ fn lateral_inhibition_changes_winner() {
         target: 1,
         weight_q24: Q,
     }];
-    let (state, _) = checked(sparse_tick(&cfg, &input(/*sequence*/ 1), /*previous*/ None));
+    let (state, _) = checked(sparse_tick(
+        &cfg,
+        &input(/*sequence*/ 1),
+        /*previous*/ None,
+    ));
     let mut tick = input(/*sequence*/ 2);
     tick.drive_q24 = vec![0, Q / 2, 0, 0, 0];
     let (_, inhibited) = checked(sparse_tick(&cfg, &tick, Some(&state)));
@@ -143,7 +151,11 @@ fn signed_multiply_rounds_half_to_even() {
 #[test]
 fn replay_or_skipped_sequence_is_rejected() {
     let cfg = config();
-    let (state, _) = checked(sparse_tick(&cfg, &input(/*sequence*/ 1), /*previous*/ None));
+    let (state, _) = checked(sparse_tick(
+        &cfg,
+        &input(/*sequence*/ 1),
+        /*previous*/ None,
+    ));
     for sequence in [0, 1, 3, u64::MAX] {
         let mut tick = input(/*sequence*/ 2);
         tick.sequence = sequence;
@@ -157,7 +169,11 @@ fn replay_or_skipped_sequence_is_rejected() {
 #[test]
 fn clock_regression_is_rejected() {
     let cfg = config();
-    let (state, _) = checked(sparse_tick(&cfg, &input(/*sequence*/ 1), /*previous*/ None));
+    let (state, _) = checked(sparse_tick(
+        &cfg,
+        &input(/*sequence*/ 1),
+        /*previous*/ None,
+    ));
     let mut tick = input(/*sequence*/ 2);
     tick.monotonic_micros = state.monotonic_micros;
     assert_eq!(
@@ -169,7 +185,11 @@ fn clock_regression_is_rejected() {
 #[test]
 fn changed_scope_or_objective_is_rejected() {
     let cfg = config();
-    let (state, _) = checked(sparse_tick(&cfg, &input(/*sequence*/ 1), /*previous*/ None));
+    let (state, _) = checked(sparse_tick(
+        &cfg,
+        &input(/*sequence*/ 1),
+        /*previous*/ None,
+    ));
     for field in ["scope", "objective"] {
         let mut tick = input(/*sequence*/ 2);
         let changed = Digest32::of_bytes(format!("changed-{field}").as_bytes());
@@ -189,7 +209,11 @@ fn changed_scope_or_objective_is_rejected() {
 #[test]
 fn changed_config_is_rejected() {
     let mut cfg = config();
-    let (state, _) = checked(sparse_tick(&cfg, &input(/*sequence*/ 1), /*previous*/ None));
+    let (state, _) = checked(sparse_tick(
+        &cfg,
+        &input(/*sequence*/ 1),
+        /*previous*/ None,
+    ));
     cfg.threshold_rate_q24 += 1;
     assert_eq!(
         sparse_tick(&cfg, &input(/*sequence*/ 2), Some(&state)),
@@ -200,7 +224,11 @@ fn changed_config_is_rejected() {
 #[test]
 fn damaged_checkpoint_is_rejected() {
     let cfg = config();
-    let (mut state, _) = checked(sparse_tick(&cfg, &input(/*sequence*/ 1), /*previous*/ None));
+    let (mut state, _) = checked(sparse_tick(
+        &cfg,
+        &input(/*sequence*/ 1),
+        /*previous*/ None,
+    ));
     state.eligibility[0] += 1;
     assert_eq!(
         sparse_tick(&cfg, &input(/*sequence*/ 2), Some(&state)),
@@ -309,10 +337,18 @@ fn edge_order_does_not_change_config_or_output() {
             weight_q24: Q / 2,
         },
     ];
-    let first = checked(sparse_tick(&cfg, &input(/*sequence*/ 1), /*previous*/ None));
+    let first = checked(sparse_tick(
+        &cfg,
+        &input(/*sequence*/ 1),
+        /*previous*/ None,
+    ));
     cfg.inhibition.reverse();
     assert_eq!(
-        checked(sparse_tick(&cfg, &input(/*sequence*/ 1), /*previous*/ None)),
+        checked(sparse_tick(
+            &cfg,
+            &input(/*sequence*/ 1),
+            /*previous*/ None
+        )),
         first
     );
 }

@@ -339,7 +339,11 @@ fn session(binding: &AgentdEvaluationBindingV1, now: u64) -> AgentdEvaluationSes
 fn signed_candidate_passes_only_with_bound_owner_run_context_and_root_trust() {
     let binding = binding();
     let receipt = session(&binding, /*now*/ 1_000)
-        .evaluate(&input(&binding), &binding.selected_candidate_id, /*now*/ 1_000)
+        .evaluate(
+            &input(&binding),
+            &binding.selected_candidate_id,
+            /*now*/ 1_000,
+        )
         .unwrap();
     assert!(!receipt.is_zero());
 }
@@ -376,33 +380,53 @@ fn evaluator_key_epoch_expiry_and_signed_metrics_are_not_self_asserted() {
     changed.current_owner.key_digest = digest("different-key");
     assert!(
         changed
-            .evaluate(&input(&binding), &binding.selected_candidate_id, /*now*/ 1_000)
+            .evaluate(
+                &input(&binding),
+                &binding.selected_candidate_id,
+                /*now*/ 1_000
+            )
             .is_err()
     );
     let mut changed = session(&binding, /*now*/ 1_000);
     changed.current_owner.authority_epoch += 1;
     assert!(
         changed
-            .evaluate(&input(&binding), &binding.selected_candidate_id, /*now*/ 1_000)
+            .evaluate(
+                &input(&binding),
+                &binding.selected_candidate_id,
+                /*now*/ 1_000
+            )
             .is_err()
     );
     assert!(
         session(&binding, /*now*/ 1_000)
-            .evaluate(&input(&binding), &binding.selected_candidate_id, /*now*/ 62_000)
+            .evaluate(
+                &input(&binding),
+                &binding.selected_candidate_id,
+                /*now*/ 62_000
+            )
             .is_err()
     );
     let mut changed = session(&binding, /*now*/ 1_000);
     changed.signed.bundle.metrics[0].candidate.lower = FixedQ32::ZERO;
     assert!(
         changed
-            .evaluate(&input(&binding), &binding.selected_candidate_id, /*now*/ 1_000)
+            .evaluate(
+                &input(&binding),
+                &binding.selected_candidate_id,
+                /*now*/ 1_000
+            )
             .is_err()
     );
     let mut changed = session(&binding, /*now*/ 1_000);
     changed.signed.use_attestation.signature[0] ^= 1;
     assert!(
         changed
-            .evaluate(&input(&binding), &binding.selected_candidate_id, /*now*/ 1_000)
+            .evaluate(
+                &input(&binding),
+                &binding.selected_candidate_id,
+                /*now*/ 1_000
+            )
             .is_err()
     );
 }

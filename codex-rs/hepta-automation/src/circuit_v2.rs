@@ -1857,7 +1857,8 @@ mod tests {
         let edges = vec![
             CircuitEdgeV2::new("forward", "observe", "out", "decide", "in"),
             CircuitEdgeV2::new("exit", "decide", "out", "success", "in"),
-            CircuitEdgeV2::new("feedback", "decide", "out", "decide", "in").feedback(/*round_delay*/ 1),
+            CircuitEdgeV2::new("feedback", "decide", "out", "decide", "in")
+                .feedback(/*round_delay*/ 1),
         ];
         let definition = CircuitDefinitionV2::new(
             "feedback",

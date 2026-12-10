@@ -28,7 +28,9 @@ fn legacy_indicator_values_keep_original_acceptance_boundary() {
         for standard in 0..=255 {
             for universal in 0..=255 {
                 let bytes = fixed_fixture(version, (standard, universal));
-                let actual = Zone::tzif(&bytes).ok().and_then(|zone| zone.offset(/*seconds*/ 0).ok());
+                let actual = Zone::tzif(&bytes)
+                    .ok()
+                    .and_then(|zone| zone.offset(/*seconds*/ 0).ok());
                 let expected = if (standard, universal) == (0, 1) {
                     None
                 } else {
@@ -103,7 +105,10 @@ fn invalid_offsets_do_not_silently_select_utc() {
     let mut bytes = fixed_fixture(/*version*/ 0, (2, 255));
     bytes[44..48].copy_from_slice(&86_400_i32.to_be_bytes());
     let zone = Zone::tzif(&bytes).expect("structurally valid zone");
-    assert_eq!(zone.offset(/*seconds*/ 0), Err(LocalTimeError::InvalidOffset));
+    assert_eq!(
+        zone.offset(/*seconds*/ 0),
+        Err(LocalTimeError::InvalidOffset)
+    );
 }
 
 #[test]

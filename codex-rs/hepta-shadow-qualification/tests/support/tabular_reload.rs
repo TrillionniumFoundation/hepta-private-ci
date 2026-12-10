@@ -326,7 +326,12 @@ fn prepare_authentication(
 fn worker() {
     let Ok(raw) = std::env::var("HEPTA_TEST_OWNER_TABULAR_REQUEST") else {
         // Normal invocation still exercises an actual fitted model, not an empty main.
-        assert_eq!(fit(/*generation*/ 1, /*value*/ 1).cells[0].mean_target.raw(), 1);
+        assert_eq!(
+            fit(/*generation*/ 1, /*value*/ 1).cells[0]
+                .mean_target
+                .raw(),
+            1
+        );
         return;
     };
     assert!(raw.len() <= 16384);
@@ -336,7 +341,11 @@ fn worker() {
     let owner = owner_trust(&request);
     let selection_verifier = ArtifactSelectionVerifierV1::new(selection_trust(&request), &owner)
         .unwrap_or_else(|error| panic!("selection trust: {error:?}"));
-    let selected = selection_verifier.verify(&signed_selection(&request, &current), &current, /*now*/ 30);
+    let selected = selection_verifier.verify(
+        &signed_selection(&request, &current),
+        &current,
+        /*now*/ 30,
+    );
     match request.expected {
         Expected::Rejected => assert!(
             matches!(selected, Err(ArtifactSelectionError::ArtifactUnavailable)),

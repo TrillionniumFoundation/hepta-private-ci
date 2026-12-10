@@ -290,9 +290,13 @@ fn fixture() -> Fixture {
         evidence_digest: digest("z-estimate"),
         authority: AuthorityPosture::DENY_ALL,
     };
-    let projection =
-        project_z_estimate_to_coefficient_q24(&estimate, &coefficient_profile, &z_conversion, /*now_unix_ms*/ 50)
-            .expect("q24 projection");
+    let projection = project_z_estimate_to_coefficient_q24(
+        &estimate,
+        &coefficient_profile,
+        &z_conversion,
+        /*now_unix_ms*/ 50,
+    )
+    .expect("q24 projection");
     let solver_digest =
         canonical_ndu_stochastic_solver_digest_v1(&coefficient_profile, &projection)
             .expect("solver digest");
@@ -491,8 +495,9 @@ fn current_artifact_and_independent_evidence_compose_to_deny_all_admission() {
         expected_compatibility_digest: digest("ndu-runtime-compatibility"),
     };
     let candidate = &mut fixture.candidate;
-    let receipt = admit_ndu_stochastic_candidate_v1(candidate, current_view, request, /*now*/ 50)
-        .expect("stochastic admission");
+    let receipt =
+        admit_ndu_stochastic_candidate_v1(candidate, current_view, request, /*now*/ 50)
+            .expect("stochastic admission");
 
     assert_eq!(
         receipt.artifact_manifest_digest,

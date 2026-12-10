@@ -511,7 +511,9 @@ mod tests {
         let (mut coordinator, clock, distributor, node, update) = setup();
         must(coordinator.install_update(update.clone()));
         clock.set(/*now*/ 1_200);
-        must(coordinator.record_ack(signed_ack(&node, &update, /*applied_at_unix_ms*/ 1_200)));
+        must(coordinator.record_ack(signed_ack(
+            &node, &update, /*applied_at_unix_ms*/ 1_200,
+        )));
 
         let mut drifted = update.clone();
         drifted

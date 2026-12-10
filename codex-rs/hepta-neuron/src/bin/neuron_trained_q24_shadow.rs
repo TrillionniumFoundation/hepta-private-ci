@@ -788,7 +788,10 @@ mod tests {
             quantized_head_logit(&[Q, Q], &[Q / 2, -(Q / 2)], Q / 4)?,
             Q / 4
         );
-        assert_eq!(quantized_head_logit(&[Q / 2, Q / 2], &[3, 3], /*bias_q24*/ 0)?, 4);
+        assert_eq!(
+            quantized_head_logit(&[Q / 2, Q / 2], &[3, 3], /*bias_q24*/ 0)?,
+            4
+        );
         assert!(quantized_head_logit(&[1, 1], &[Q, Q], i64::MAX).is_err());
         assert!(quantized_head_logit(&[Q], &[], /*bias_q24*/ 0).is_err());
         Ok(())

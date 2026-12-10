@@ -44,7 +44,10 @@ async fn federated_identity_includes_consumer_enrollment_and_omission_coverage()
     );
     let runtime = CognitiveRuntime::Available(Arc::clone(&store));
     let consumer = agent_id(/*suffix*/ 1);
-    let owners = vec![layout(&temp, &agent_id(/*suffix*/ 2)), layout(&temp, &agent_id(/*suffix*/ 3))];
+    let owners = vec![
+        layout(&temp, &agent_id(/*suffix*/ 2)),
+        layout(&temp, &agent_id(/*suffix*/ 3)),
+    ];
     let installed = runtime
         .clone()
         .with_federation_sources(consumer.clone(), owners.clone());
@@ -75,15 +78,24 @@ async fn federated_identity_includes_consumer_enrollment_and_omission_coverage()
         host_profile: MemoryFederationHostProfile::default(),
     };
     assert_ne!(installed, changed_coverage);
-    let constrained =
-        MemoryFederationHostProfile::try_new(std::time::Duration::from_millis(250), /*max_owner_candidates*/ 2, /*max_admitted_peers*/ 1, /*discovery_concurrency*/ 1, /*attempt_concurrency*/ 1, /*revalidation_concurrency*/ 1)
-            .expect("profile");
+    let constrained = MemoryFederationHostProfile::try_new(
+        std::time::Duration::from_millis(250),
+        /*max_owner_candidates*/ 2,
+        /*max_admitted_peers*/ 1,
+        /*discovery_concurrency*/ 1,
+        /*attempt_concurrency*/ 1,
+        /*revalidation_concurrency*/ 1,
+    )
+    .expect("profile");
     assert_ne!(
         installed,
         CognitiveRuntime::Available(Arc::clone(installed.available_store().expect("store")))
             .with_federation_sources_profile(
                 agent_id(/*suffix*/ 1),
-                vec![layout(&temp, &agent_id(/*suffix*/ 2)), layout(&temp, &agent_id(/*suffix*/ 3))],
+                vec![
+                    layout(&temp, &agent_id(/*suffix*/ 2)),
+                    layout(&temp, &agent_id(/*suffix*/ 3))
+                ],
                 constrained,
             )
     );
@@ -106,8 +118,28 @@ fn unavailable_reasons_are_not_collapsed_into_absence() {
 fn federation_host_profile_rejects_zero_and_architecture_widening() {
     use std::time::Duration;
 
-    assert!(MemoryFederationHostProfile::try_new(Duration::ZERO, /*max_owner_candidates*/ 1, /*max_admitted_peers*/ 1, /*discovery_concurrency*/ 1, /*attempt_concurrency*/ 1, /*revalidation_concurrency*/ 1).is_err());
-    assert!(MemoryFederationHostProfile::try_new(Duration::from_nanos(1), /*max_owner_candidates*/ 1, /*max_admitted_peers*/ 1, /*discovery_concurrency*/ 1, /*attempt_concurrency*/ 1, /*revalidation_concurrency*/ 1,).is_err());
+    assert!(
+        MemoryFederationHostProfile::try_new(
+            Duration::ZERO,
+            /*max_owner_candidates*/ 1,
+            /*max_admitted_peers*/ 1,
+            /*discovery_concurrency*/ 1,
+            /*attempt_concurrency*/ 1,
+            /*revalidation_concurrency*/ 1
+        )
+        .is_err()
+    );
+    assert!(
+        MemoryFederationHostProfile::try_new(
+            Duration::from_nanos(1),
+            /*max_owner_candidates*/ 1,
+            /*max_admitted_peers*/ 1,
+            /*discovery_concurrency*/ 1,
+            /*attempt_concurrency*/ 1,
+            /*revalidation_concurrency*/ 1,
+        )
+        .is_err()
+    );
     assert!(
         MemoryFederationHostProfile::try_new(
             crate::MAX_PRODUCT_FEDERATION_TOTAL_BUDGET + Duration::from_millis(1),
@@ -131,12 +163,26 @@ fn federation_host_profile_rejects_zero_and_architecture_widening() {
         .is_err()
     );
     assert!(
-        MemoryFederationHostProfile::try_new(Duration::from_millis(1), /*max_owner_candidates*/ 1, /*max_admitted_peers*/ 1, /*discovery_concurrency*/ 2, /*attempt_concurrency*/ 1, /*revalidation_concurrency*/ 1,).is_err()
+        MemoryFederationHostProfile::try_new(
+            Duration::from_millis(1),
+            /*max_owner_candidates*/ 1,
+            /*max_admitted_peers*/ 1,
+            /*discovery_concurrency*/ 2,
+            /*attempt_concurrency*/ 1,
+            /*revalidation_concurrency*/ 1,
+        )
+        .is_err()
     );
 
-    let constrained =
-        MemoryFederationHostProfile::try_new(Duration::from_millis(250), /*max_owner_candidates*/ 4, /*max_admitted_peers*/ 2, /*discovery_concurrency*/ 2, /*attempt_concurrency*/ 2, /*revalidation_concurrency*/ 2)
-            .expect("bounded profile");
+    let constrained = MemoryFederationHostProfile::try_new(
+        Duration::from_millis(250),
+        /*max_owner_candidates*/ 4,
+        /*max_admitted_peers*/ 2,
+        /*discovery_concurrency*/ 2,
+        /*attempt_concurrency*/ 2,
+        /*revalidation_concurrency*/ 2,
+    )
+    .expect("bounded profile");
     assert_eq!(constrained.total_budget(), Duration::from_millis(250));
     assert_eq!(constrained.max_owner_candidates(), 4);
     assert_eq!(constrained.max_admitted_peers(), 2);

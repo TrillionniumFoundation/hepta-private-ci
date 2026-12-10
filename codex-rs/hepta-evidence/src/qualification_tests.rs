@@ -200,9 +200,15 @@ async fn evid_01_one_principal_cannot_satisfy_generator_and_evaluator_independen
         /*expires*/ None,
         json!({"passed": true}),
     );
-    append(&store, &same_principal, &key, &generator, /*sequence*/ 1)
-        .await
-        .expect("append generator");
+    append(
+        &store,
+        &same_principal,
+        &key,
+        &generator,
+        /*sequence*/ 1,
+    )
+    .await
+    .expect("append generator");
 
     let evaluator = evidence(
         "evidence:evaluator",
@@ -213,9 +219,15 @@ async fn evid_01_one_principal_cannot_satisfy_generator_and_evaluator_independen
         /*expires*/ None,
         json!({"passed": true}),
     );
-    append(&store, &same_principal, &key, &evaluator, /*sequence*/ 1)
-        .await
-        .expect("append evaluator");
+    append(
+        &store,
+        &same_principal,
+        &key,
+        &evaluator,
+        /*sequence*/ 1,
+    )
+    .await
+    .expect("append evaluator");
 
     let disposition = store
         .qualification()
@@ -261,9 +273,15 @@ async fn evid_01_distinct_authenticated_principals_satisfy_independence() {
         /*expires*/ None,
         json!({"passed": true}),
     );
-    append(&store, &generator_issuer, &generator_key, &generator, /*sequence*/ 1)
-        .await
-        .expect("append generator");
+    append(
+        &store,
+        &generator_issuer,
+        &generator_key,
+        &generator,
+        /*sequence*/ 1,
+    )
+    .await
+    .expect("append generator");
     let evaluator = evidence(
         "evidence:evaluator-distinct",
         candidate.clone(),
@@ -273,9 +291,15 @@ async fn evid_01_distinct_authenticated_principals_satisfy_independence() {
         /*expires*/ None,
         json!({"passed": true}),
     );
-    append(&store, &evaluator_issuer, &evaluator_key, &evaluator, /*sequence*/ 1)
-        .await
-        .expect("append evaluator");
+    append(
+        &store,
+        &evaluator_issuer,
+        &evaluator_key,
+        &evaluator,
+        /*sequence*/ 1,
+    )
+    .await
+    .expect("append evaluator");
 
     assert!(matches!(
         store
@@ -322,9 +346,15 @@ async fn evid_01_distinct_principals_sharing_one_signing_identity_are_not_indepe
         /*expires*/ None,
         json!({"passed": true}),
     );
-    append(&store, &generator_issuer, &shared_key, &generator, /*sequence*/ 1)
-        .await
-        .expect("append generator");
+    append(
+        &store,
+        &generator_issuer,
+        &shared_key,
+        &generator,
+        /*sequence*/ 1,
+    )
+    .await
+    .expect("append generator");
 
     let evaluator = evidence(
         "evidence:evaluator-shared-key",
@@ -335,9 +365,15 @@ async fn evid_01_distinct_principals_sharing_one_signing_identity_are_not_indepe
         /*expires*/ None,
         json!({"passed": true}),
     );
-    append(&store, &evaluator_issuer, &shared_key, &evaluator, /*sequence*/ 1)
-        .await
-        .expect("append evaluator");
+    append(
+        &store,
+        &evaluator_issuer,
+        &shared_key,
+        &evaluator,
+        /*sequence*/ 1,
+    )
+    .await
+    .expect("append evaluator");
 
     let disposition = store
         .qualification()
@@ -869,9 +905,15 @@ async fn independent_decision_becomes_conflicting_when_candidate_evidence_set_ch
         Some(expiry),
         serde_json::to_value(decision).expect("decision value"),
     );
-    append(&store, &reviewer, &key, &decision_envelope, /*sequence*/ 2)
-        .await
-        .expect("decision");
+    append(
+        &store,
+        &reviewer,
+        &key,
+        &decision_envelope,
+        /*sequence*/ 2,
+    )
+    .await
+    .expect("decision");
 
     assert!(matches!(
         store
@@ -938,7 +980,13 @@ async fn exact_authenticated_retry_is_idempotent_but_payload_drift_conflicts() {
         /*expires*/ None,
         json!({"revision": 1}),
     );
-    let message = signed(&receipt, &issuer, &key, /*sequence*/ 1, observed.saturating_add(60_000));
+    let message = signed(
+        &receipt,
+        &issuer,
+        &key,
+        /*sequence*/ 1,
+        observed.saturating_add(60_000),
+    );
     let first = store
         .qualification()
         .append_receipt(&issuer, &message, &receipt)
@@ -953,7 +1001,13 @@ async fn exact_authenticated_retry_is_idempotent_but_payload_drift_conflicts() {
 
     let mut changed = receipt.clone();
     changed.payload = json!({"revision": 2});
-    let changed_message = signed(&changed, &issuer, &key, /*sequence*/ 2, observed.saturating_add(60_000));
+    let changed_message = signed(
+        &changed,
+        &issuer,
+        &key,
+        /*sequence*/ 2,
+        observed.saturating_add(60_000),
+    );
     assert!(matches!(
         store
             .qualification()
@@ -979,7 +1033,9 @@ async fn correction_and_revocation_are_append_only_and_non_resurrecting() {
         /*expires*/ None,
         json!({"version": 1}),
     );
-    append(&store, &issuer, &key, &base, /*sequence*/ 1).await.expect("base");
+    append(&store, &issuer, &key, &base, /*sequence*/ 1)
+        .await
+        .expect("base");
     let correction = lineage(
         "evidence:corrected",
         base.evidence_id.as_str(),
@@ -1063,7 +1119,14 @@ async fn lineage_mutation_is_principal_scoped_with_security_revocation_exception
         observed.saturating_add(1),
     );
     assert!(matches!(
-        append(&store, &other, &other_key, &forged_correction, /*sequence*/ 1).await,
+        append(
+            &store,
+            &other,
+            &other_key,
+            &forged_correction,
+            /*sequence*/ 1
+        )
+        .await,
         Err(EvidenceError::InvalidRecord(_))
     ));
 
@@ -1076,7 +1139,14 @@ async fn lineage_mutation_is_principal_scoped_with_security_revocation_exception
         observed.saturating_add(2),
     );
     assert!(matches!(
-        append(&store, &other, &other_key, &forged_revocation, /*sequence*/ 1).await,
+        append(
+            &store,
+            &other,
+            &other_key,
+            &forged_revocation,
+            /*sequence*/ 1
+        )
+        .await,
         Err(EvidenceError::InvalidRecord(_))
     ));
 
@@ -1090,9 +1160,15 @@ async fn lineage_mutation_is_principal_scoped_with_security_revocation_exception
         observed.saturating_add(3),
     );
     security_revocation.issuer_role = EvidenceIssuerRoleV1::Security;
-    append(&store, &security, &security_key, &security_revocation, /*sequence*/ 1)
-        .await
-        .expect("security revocation");
+    append(
+        &store,
+        &security,
+        &security_key,
+        &security_revocation,
+        /*sequence*/ 1,
+    )
+    .await
+    .expect("security revocation");
 
     assert!(matches!(
         store
@@ -1150,7 +1226,13 @@ async fn replay_sequence_is_consumed_atomically_with_insert() {
         /*expires*/ None,
         json!({"case": 2}),
     );
-    let replay = signed(&second, &issuer, &key, /*sequence*/ 7, observed.saturating_add(60_000));
+    let replay = signed(
+        &second,
+        &issuer,
+        &key,
+        /*sequence*/ 7,
+        observed.saturating_add(60_000),
+    );
     assert!(matches!(
         store
             .qualification()
@@ -1299,8 +1381,20 @@ async fn concurrent_store_handles_serialize_conflicting_evidence_identity() {
         /*expires*/ None,
         json!({"writer": "right"}),
     );
-    let left_message = signed(&left, &issuer, &key, /*sequence*/ 1, observed.saturating_add(60_000));
-    let right_message = signed(&right, &issuer, &key, /*sequence*/ 2, observed.saturating_add(60_000));
+    let left_message = signed(
+        &left,
+        &issuer,
+        &key,
+        /*sequence*/ 1,
+        observed.saturating_add(60_000),
+    );
+    let right_message = signed(
+        &right,
+        &issuer,
+        &key,
+        /*sequence*/ 2,
+        observed.saturating_add(60_000),
+    );
 
     let left_qualification = left_store.qualification();
     let right_qualification = right_store.qualification();
@@ -1350,7 +1444,13 @@ async fn failed_evidence_insert_rolls_back_authbus_replay_advance() {
         /*expires*/ None,
         json!({"fault": true}),
     );
-    let failed_message = signed(&failed, &issuer, &key, /*sequence*/ 7, observed.saturating_add(60_000));
+    let failed_message = signed(
+        &failed,
+        &issuer,
+        &key,
+        /*sequence*/ 7,
+        observed.saturating_add(60_000),
+    );
     assert!(
         store
             .qualification()
@@ -1373,7 +1473,13 @@ async fn failed_evidence_insert_rolls_back_authbus_replay_advance() {
         /*expires*/ None,
         json!({"fault": false}),
     );
-    let retry_message = signed(&retry, &issuer, &key, /*sequence*/ 7, observed.saturating_add(60_000));
+    let retry_message = signed(
+        &retry,
+        &issuer,
+        &key,
+        /*sequence*/ 7,
+        observed.saturating_add(60_000),
+    );
     store
         .qualification()
         .append_receipt(&issuer, &retry_message, &retry)
@@ -1423,7 +1529,13 @@ async fn live_append_revalidates_warm_history_without_consuming_replay() {
         /*expires*/ None,
         json!({"passed": true}),
     );
-    let message = signed(&next, &issuer, &key, /*sequence*/ 3, now_ms().saturating_add(60_000));
+    let message = signed(
+        &next,
+        &issuer,
+        &key,
+        /*sequence*/ 3,
+        now_ms().saturating_add(60_000),
+    );
 
     // As in the existing corruption/reopen control, mutate through a separate
     // acquired connection then restore the original immutable-row trigger.

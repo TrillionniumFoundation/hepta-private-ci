@@ -95,7 +95,11 @@ fn runtime_fixture() -> RuntimeFixture {
         .expect("agent manifest");
     let record = registry.register(manifest).expect("register agent");
     registry
-        .compare_and_transition(&agent_id, /*expected_generation*/ 0, AgentLifecycle::Starting)
+        .compare_and_transition(
+            &agent_id,
+            /*expected_generation*/ 0,
+            AgentLifecycle::Starting,
+        )
         .expect("start generation");
     let identity = AgentdIdentity {
         agent_id,
@@ -140,7 +144,11 @@ async fn drain_runtime_keeps_control_reconciliation_live_until_terminal_observat
     attach_runtime_prerequisites(&fixture).await;
     fixture
         .registry
-        .compare_and_transition(&fixture.identity.agent_id, /*expected_generation*/ 1, AgentLifecycle::Running)
+        .compare_and_transition(
+            &fixture.identity.agent_id,
+            /*expected_generation*/ 1,
+            AgentLifecycle::Running,
+        )
         .expect("running generation");
     fixture.state.refresh_generation().expect("refresh running");
     fixture
@@ -272,7 +280,11 @@ async fn duplicate_automation_attachment_does_not_replace_the_live_store() {
     attach_runtime_prerequisites(&fixture).await;
     fixture
         .registry
-        .compare_and_transition(&fixture.identity.agent_id, /*expected_generation*/ 1, AgentLifecycle::Running)
+        .compare_and_transition(
+            &fixture.identity.agent_id,
+            /*expected_generation*/ 1,
+            AgentLifecycle::Running,
+        )
         .expect("running generation");
     fixture.state.refresh_generation().expect("refresh running");
     fixture
@@ -298,7 +310,11 @@ async fn duplicate_automation_attachment_does_not_replace_the_live_store() {
     first.close().await;
     let response = fixture
         .state
-        .response(/*request_id*/ 1, /*spawn_generation*/ 1, AgentdMethod::AutomationList { limit: 1 })
+        .response(
+            /*request_id*/ 1,
+            /*spawn_generation*/ 1,
+            AgentdMethod::AutomationList { limit: 1 },
+        )
         .await
         .expect("closed original store degrades to typed unavailable");
     assert!(matches!(
@@ -327,14 +343,19 @@ async fn unavailable_cognitive_store_degrades_without_leaking_open_error() {
 
 #[test]
 fn compatibility_retrieval_mode_does_not_require_hnmf_context() {
-    require_cognitive_retrieval_context_for_mode(CognitiveRetrievalMode::Compatibility, /*configured*/ false)
-        .expect("compatibility mode may run without an HNMF context");
+    require_cognitive_retrieval_context_for_mode(
+        CognitiveRetrievalMode::Compatibility,
+        /*configured*/ false,
+    )
+    .expect("compatibility mode may run without an HNMF context");
 }
 
 #[test]
 fn compatibility_retrieval_mode_rejects_hnmf_context_without_explicit_profile() {
-    let result =
-        require_cognitive_retrieval_context_for_mode(CognitiveRetrievalMode::Compatibility, /*configured*/ true);
+    let result = require_cognitive_retrieval_context_for_mode(
+        CognitiveRetrievalMode::Compatibility,
+        /*configured*/ true,
+    );
     assert!(matches!(
         result,
         Err(crate::AgentdError::Invalid(message))
@@ -344,15 +365,20 @@ fn compatibility_retrieval_mode_rejects_hnmf_context_without_explicit_profile() 
 
 #[test]
 fn hnmf_required_retrieval_mode_fails_closed_without_current_context() {
-    let result =
-        require_cognitive_retrieval_context_for_mode(CognitiveRetrievalMode::HnmfRequired, /*configured*/ false);
+    let result = require_cognitive_retrieval_context_for_mode(
+        CognitiveRetrievalMode::HnmfRequired,
+        /*configured*/ false,
+    );
     assert!(matches!(
         result,
         Err(crate::AgentdError::Invalid(message))
             if message.contains("HNMF-required retrieval profile")
     ));
-    require_cognitive_retrieval_context_for_mode(CognitiveRetrievalMode::HnmfRequired, /*configured*/ true)
-        .expect("HNMF-required mode accepts an explicitly configured current context");
+    require_cognitive_retrieval_context_for_mode(
+        CognitiveRetrievalMode::HnmfRequired,
+        /*configured*/ true,
+    )
+    .expect("HNMF-required mode accepts an explicitly configured current context");
 }
 
 #[cfg(feature = "production-cognitive-write")]
@@ -821,7 +847,11 @@ async fn automation_generation_change_during_open_remains_fail_closed() {
     let agent_id = fixture.identity.agent_id.clone();
     let result = open_automation_store_after_generation_fence(&fixture.state, move || async move {
         registry
-            .compare_and_transition(&agent_id, /*expected_generation*/ 1, AgentLifecycle::Failed)
+            .compare_and_transition(
+                &agent_id,
+                /*expected_generation*/ 1,
+                AgentLifecycle::Failed,
+            )
             .expect("concurrent generation change");
         Err(AutomationError::Unavailable)
     })
@@ -838,7 +868,11 @@ async fn runtime_automation_store_failure_stops_only_the_scheduler_plane() {
     attach_runtime_prerequisites(&fixture).await;
     fixture
         .registry
-        .compare_and_transition(&fixture.identity.agent_id, /*expected_generation*/ 1, AgentLifecycle::Running)
+        .compare_and_transition(
+            &fixture.identity.agent_id,
+            /*expected_generation*/ 1,
+            AgentLifecycle::Running,
+        )
         .expect("running generation");
     fixture.state.refresh_generation().expect("refresh running");
     fixture
@@ -891,7 +925,11 @@ async fn runtime_automation_store_failure_stops_only_the_scheduler_plane() {
     );
     let unavailable = fixture
         .state
-        .response(/*request_id*/ 1, /*spawn_generation*/ 1, AgentdMethod::AutomationList { limit: 1 })
+        .response(
+            /*request_id*/ 1,
+            /*spawn_generation*/ 1,
+            AgentdMethod::AutomationList { limit: 1 },
+        )
         .await
         .expect("typed unavailable response");
     assert!(matches!(
@@ -900,7 +938,11 @@ async fn runtime_automation_store_failure_stops_only_the_scheduler_plane() {
     ));
     let health = fixture
         .state
-        .response(/*request_id*/ 2, /*spawn_generation*/ 1, AgentdMethod::Health)
+        .response(
+            /*request_id*/ 2,
+            /*spawn_generation*/ 1,
+            AgentdMethod::Health,
+        )
         .await
         .expect("health response");
     assert!(matches!(
@@ -921,7 +963,11 @@ async fn dispatch_uncertain_tick_stays_live_for_durable_reconciliation() {
     let fixture = runtime_fixture();
     fixture
         .registry
-        .compare_and_transition(&fixture.identity.agent_id, /*expected_generation*/ 1, AgentLifecycle::Running)
+        .compare_and_transition(
+            &fixture.identity.agent_id,
+            /*expected_generation*/ 1,
+            AgentLifecycle::Running,
+        )
         .expect("running generation");
     fixture.state.refresh_generation().expect("refresh running");
     fixture
@@ -992,19 +1038,35 @@ async fn stale_generation_is_fenced_before_cognitive_store_open() {
     let agent_id = &fixture.identity.agent_id;
     fixture
         .registry
-        .compare_and_transition(agent_id, /*expected_generation*/ 1, AgentLifecycle::Running)
+        .compare_and_transition(
+            agent_id,
+            /*expected_generation*/ 1,
+            AgentLifecycle::Running,
+        )
         .expect("running");
     fixture
         .registry
-        .compare_and_transition(agent_id, /*expected_generation*/ 2, AgentLifecycle::Draining)
+        .compare_and_transition(
+            agent_id,
+            /*expected_generation*/ 2,
+            AgentLifecycle::Draining,
+        )
         .expect("draining");
     fixture
         .registry
-        .compare_and_transition(agent_id, /*expected_generation*/ 3, AgentLifecycle::Stopped)
+        .compare_and_transition(
+            agent_id,
+            /*expected_generation*/ 3,
+            AgentLifecycle::Stopped,
+        )
         .expect("stopped");
     fixture
         .registry
-        .compare_and_transition(agent_id, /*expected_generation*/ 4, AgentLifecycle::Starting)
+        .compare_and_transition(
+            agent_id,
+            /*expected_generation*/ 4,
+            AgentLifecycle::Starting,
+        )
         .expect("new starting generation");
     let opened = Arc::new(AtomicBool::new(false));
     let opened_by_call = Arc::clone(&opened);
@@ -1040,7 +1102,11 @@ async fn generation_change_during_open_is_fenced_before_serving() {
         open_cognitive_runtime_after_generation_fence(&fixture.state, move || async move {
             opened_by_call.store(true, Ordering::SeqCst);
             registry
-                .compare_and_transition(&agent_id, /*expected_generation*/ 1, AgentLifecycle::Failed)
+                .compare_and_transition(
+                    &agent_id,
+                    /*expected_generation*/ 1,
+                    AgentLifecycle::Failed,
+                )
                 .expect("concurrent generation change");
             Err(CognitiveStoreError::Unavailable(
                 "simulated outage".to_string(),

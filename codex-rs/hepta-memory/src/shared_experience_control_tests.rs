@@ -46,7 +46,10 @@ async fn cold_replay_withdrawal_preserves_cas_and_rejects_foreign_owner() {
     let grant = SharedExperienceGrantV1 {
         memory_id: memory.id.memory_id.clone(),
         memory_revision: memory.id.revision,
-        consumer: FederationConsumerAccess::new(agent_id(/*suffix*/ 2), workspace("consumer.workspace")),
+        consumer: FederationConsumerAccess::new(
+            agent_id(/*suffix*/ 2),
+            workspace("consumer.workspace"),
+        ),
         purpose: SharedExperiencePurposeV1::Replay {
             parameter_scope: "code.head".into(),
             artifact_consumer: agent_id(/*suffix*/ 2),
@@ -74,7 +77,10 @@ async fn cold_replay_withdrawal_preserves_cas_and_rejects_foreign_owner() {
     assert!(
         store
             .revoke_shared_replay_policy(
-                &CognitiveAccess::workspace_private(agent_id(/*suffix*/ 1), workspace("owner.workspace")),
+                &CognitiveAccess::workspace_private(
+                    agent_id(/*suffix*/ 1),
+                    workspace("owner.workspace")
+                ),
                 &key,
                 /*expected_revision*/ 1
             )
@@ -185,7 +191,10 @@ async fn replay_control_cannot_withdraw_recall() {
     let grant = SharedExperienceGrantV1 {
         memory_id: memory.id.memory_id,
         memory_revision: memory.id.revision,
-        consumer: FederationConsumerAccess::new(agent_id(/*suffix*/ 2), workspace("consumer.workspace")),
+        consumer: FederationConsumerAccess::new(
+            agent_id(/*suffix*/ 2),
+            workspace("consumer.workspace"),
+        ),
         purpose: SharedExperiencePurposeV1::Recall,
         expires_at_unix_seconds: super::super::now().unwrap() + 60,
     };
@@ -239,7 +248,10 @@ async fn expired_workspace_policy_can_be_withdrawn_cold_with_exact_scope() {
     let grant = SharedExperienceGrantV1 {
         memory_id: memory.id.memory_id,
         memory_revision: memory.id.revision,
-        consumer: FederationConsumerAccess::new(agent_id(/*suffix*/ 2), workspace("consumer.workspace")),
+        consumer: FederationConsumerAccess::new(
+            agent_id(/*suffix*/ 2),
+            workspace("consumer.workspace"),
+        ),
         purpose: SharedExperiencePurposeV1::Replay {
             parameter_scope: "workspace.head".into(),
             artifact_consumer: agent_id(/*suffix*/ 2),

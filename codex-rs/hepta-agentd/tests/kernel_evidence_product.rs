@@ -551,7 +551,14 @@ async fn signed_recovery_frontier_allows_exact_current_database() -> Result<()> 
         /*expires_unix_ms*/ None,
         json!({"frontier": "current"}),
     )?;
-    append_direct_evidence(&store, ARCHITECTURE_ISSUER, &architecture_key, /*sequence*/ 1, &envelope).await?;
+    append_direct_evidence(
+        &store,
+        ARCHITECTURE_ISSUER,
+        &architecture_key,
+        /*sequence*/ 1,
+        &envelope,
+    )
+    .await?;
     let snapshot = store.recovery_snapshot().await?;
     store.close().await;
 
@@ -753,8 +760,14 @@ fn signed_request_with_expiry(
     envelope: &QualificationEvidenceEnvelopeV1,
 ) -> Result<KernelEvidenceAppendIngress> {
     let message_id = format!("message:kernel-evidence:{issuer_id}:{sequence}");
-    let claims =
-        kernel_evidence_claims(issuer_id, /*key_epoch*/ 1, &message_id, sequence, expires_at_ms, envelope)?;
+    let claims = kernel_evidence_claims(
+        issuer_id,
+        /*key_epoch*/ 1,
+        &message_id,
+        sequence,
+        expires_at_ms,
+        envelope,
+    )?;
     Ok(KernelEvidenceAppendIngress {
         issuer_id: issuer_id.to_string(),
         key_epoch: 1,

@@ -158,7 +158,12 @@ pub async fn run_supervisord(
     fleet_root: HeptaFleetRoot,
     cancellation: CancellationToken,
 ) -> Result<(), SupervisorError> {
-    run_supervisord_inner(fleet_root, cancellation, /*production_grant_verifier*/ None).await
+    run_supervisord_inner(
+        fleet_root,
+        cancellation,
+        /*production_grant_verifier*/ None,
+    )
+    .await
 }
 
 /// Production entry point for a daemon whose trust root was pinned by an
@@ -194,8 +199,8 @@ async fn run_supervisord_inner(
     }
     let layout = registry.layout().clone();
     let _instance = SingleInstanceLock::acquire(layout.supervisor_lock())?;
-    let driver =
-        UnixProcessDriver::new(/*log_channel_capacity*/ 256).map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+    let driver = UnixProcessDriver::new(/*log_channel_capacity*/ 256)
+        .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
     let (supervisor, recovery) = Supervisor::recover(
         registry.clone(),
         driver,

@@ -63,7 +63,12 @@ fn immutable_registry_resolves_exact_definition_and_numeric_profile() {
 
 #[test]
 fn registry_digest_is_insertion_order_independent_and_definition_sensitive() {
-    let left = definition(RegistryKindV1::Schema, "schema:a", /*version*/ 1, "field=a:u64");
+    let left = definition(
+        RegistryKindV1::Schema,
+        "schema:a",
+        /*version*/ 1,
+        "field=a:u64",
+    );
     let right = definition(
         RegistryKindV1::Normalization,
         "normalization:b",
@@ -90,15 +95,35 @@ fn registry_digest_is_insertion_order_independent_and_definition_sensitive() {
         assert_eq!(first.registry_digest(), Ok(expected));
     }
 
-    let changed = definition(RegistryKindV1::Schema, "schema:a", /*version*/ 2, "field=a:u64");
+    let changed = definition(
+        RegistryKindV1::Schema,
+        "schema:a",
+        /*version*/ 2,
+        "field=a:u64",
+    );
     assert_ne!(changed.digest(), first.entries()[0].digest());
 }
 
 #[test]
 fn exact_identity_lookup_respects_kind_id_and_version_after_canonical_sorting() {
-    let schema_v2 = definition(RegistryKindV1::Schema, "schema:z", /*version*/ 2, "field=z:u64;v=2");
-    let schema_a = definition(RegistryKindV1::Schema, "schema:a", /*version*/ 1, "field=a:u64");
-    let schema_v1 = definition(RegistryKindV1::Schema, "schema:z", /*version*/ 1, "field=z:u64;v=1");
+    let schema_v2 = definition(
+        RegistryKindV1::Schema,
+        "schema:z",
+        /*version*/ 2,
+        "field=z:u64;v=2",
+    );
+    let schema_a = definition(
+        RegistryKindV1::Schema,
+        "schema:a",
+        /*version*/ 1,
+        "field=a:u64",
+    );
+    let schema_v1 = definition(
+        RegistryKindV1::Schema,
+        "schema:z",
+        /*version*/ 1,
+        "field=z:u64;v=1",
+    );
     let normalization = definition(
         RegistryKindV1::Normalization,
         "normalization:z",
@@ -124,11 +149,19 @@ fn exact_identity_lookup_respects_kind_id_and_version_after_canonical_sorting() 
         Some(&schema_v2)
     );
     assert_eq!(
-        registry.resolve(RegistryKindV1::Normalization, &normalization_z_id, /*version*/ 1),
+        registry.resolve(
+            RegistryKindV1::Normalization,
+            &normalization_z_id,
+            /*version*/ 1
+        ),
         Some(&normalization)
     );
     assert_eq!(
-        registry.resolve(RegistryKindV1::Normalization, &schema_z_id, /*version*/ 1),
+        registry.resolve(
+            RegistryKindV1::Normalization,
+            &schema_z_id,
+            /*version*/ 1
+        ),
         None
     );
     assert_eq!(
@@ -159,7 +192,12 @@ fn registry_rejects_duplicate_identity_profile_version_capacity_and_aggregate_by
         Err(RegistryError::InvalidVersion)
     );
 
-    let entry = definition(RegistryKindV1::Schema, "schema:a", /*version*/ 1, "definition");
+    let entry = definition(
+        RegistryKindV1::Schema,
+        "schema:a",
+        /*version*/ 1,
+        "definition",
+    );
     assert_eq!(
         ContractRegistryV1::new(vec![entry.clone(), entry.clone()]),
         Err(RegistryError::DuplicateDefinition)

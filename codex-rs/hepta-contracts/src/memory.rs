@@ -687,7 +687,10 @@ mod tests {
     fn cross_thread_recall_stays_disabled_without_an_execution_witness() {
         let candidate = revision(scope("thread-2"), MemoryLifecycle::Active);
         assert_eq!(
-            candidate.recall_eligibility(&request(RecallAuthority::SameThread), /*now_unix_seconds*/ 150),
+            candidate.recall_eligibility(
+                &request(RecallAuthority::SameThread),
+                /*now_unix_seconds*/ 150
+            ),
             RecallEligibility::ScopeDenied
         );
 
@@ -744,10 +747,42 @@ mod tests {
 
     #[test]
     fn limits_reject_zero_unbounded_and_incoherent_values() {
-        assert!(RecallLimits::new(/*max_query_bytes*/ 0, /*max_candidates_scanned*/ 1, /*max_items_per_source*/ 1, /*max_items*/ 1, /*max_item_tokens*/ 1, /*max_total_tokens*/ 1, /*max_context_window_ppm*/ 1).is_err());
-        assert!(RecallLimits::new(/*max_query_bytes*/ 1, MAX_CANDIDATES_SCANNED + 1, /*max_items_per_source*/ 1, /*max_items*/ 1, /*max_item_tokens*/ 1, /*max_total_tokens*/ 1, /*max_context_window_ppm*/ 1).is_err());
-        assert!(RecallLimits::new(/*max_query_bytes*/ 1, /*max_candidates_scanned*/ 1, /*max_items_per_source*/ 2, /*max_items*/ 1, /*max_item_tokens*/ 1, /*max_total_tokens*/ 1, /*max_context_window_ppm*/ 1).is_err());
-        assert!(RecallLimits::new(/*max_query_bytes*/ 1, /*max_candidates_scanned*/ 1, /*max_items_per_source*/ 1, /*max_items*/ 1, /*max_item_tokens*/ 2, /*max_total_tokens*/ 1, /*max_context_window_ppm*/ 1).is_err());
+        assert!(
+            RecallLimits::new(
+                /*max_query_bytes*/ 0, /*max_candidates_scanned*/ 1,
+                /*max_items_per_source*/ 1, /*max_items*/ 1, /*max_item_tokens*/ 1,
+                /*max_total_tokens*/ 1, /*max_context_window_ppm*/ 1
+            )
+            .is_err()
+        );
+        assert!(
+            RecallLimits::new(
+                /*max_query_bytes*/ 1,
+                MAX_CANDIDATES_SCANNED + 1,
+                /*max_items_per_source*/ 1,
+                /*max_items*/ 1,
+                /*max_item_tokens*/ 1,
+                /*max_total_tokens*/ 1,
+                /*max_context_window_ppm*/ 1
+            )
+            .is_err()
+        );
+        assert!(
+            RecallLimits::new(
+                /*max_query_bytes*/ 1, /*max_candidates_scanned*/ 1,
+                /*max_items_per_source*/ 2, /*max_items*/ 1, /*max_item_tokens*/ 1,
+                /*max_total_tokens*/ 1, /*max_context_window_ppm*/ 1
+            )
+            .is_err()
+        );
+        assert!(
+            RecallLimits::new(
+                /*max_query_bytes*/ 1, /*max_candidates_scanned*/ 1,
+                /*max_items_per_source*/ 1, /*max_items*/ 1, /*max_item_tokens*/ 2,
+                /*max_total_tokens*/ 1, /*max_context_window_ppm*/ 1
+            )
+            .is_err()
+        );
         assert!(RecallScorePpm::new(SCORE_SCALE_PPM + 1).is_err());
     }
 

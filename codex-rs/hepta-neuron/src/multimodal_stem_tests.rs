@@ -23,8 +23,14 @@ fn projector(modality: &str, weight: i64) -> ModalityProjectorV1 {
     let modality_id = id(modality);
     let weights = vec![weight, 0];
     let bias = vec![0];
-    let digest =
-        canonical_modality_projector_digest_v1(&modality_id, generation(), /*input_width*/ 2, /*output_width*/ 1, &weights, &bias);
+    let digest = canonical_modality_projector_digest_v1(
+        &modality_id,
+        generation(),
+        /*input_width*/ 2,
+        /*output_width*/ 1,
+        &weights,
+        &bias,
+    );
     must(ModalityProjectorV1::new(
         modality_id,
         generation(),

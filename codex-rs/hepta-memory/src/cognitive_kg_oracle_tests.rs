@@ -542,7 +542,11 @@ async fn canonical_entity_shape_conflicts_while_live_and_evolves_after_correctio
             &source(scope.clone(), "kg-shape-conflict", "Ada conflicting shape"),
             &MemoryDraft {
                 stable_key: "kg-shape-secondary".to_string(),
-                revision: active_revision(scope.clone(), "Ada conflicting shape", /*valid_from*/ 110),
+                revision: active_revision(
+                    scope.clone(),
+                    "Ada conflicting shape",
+                    /*valid_from*/ 110,
+                ),
             },
             &KgFactSetDraft {
                 entities: vec![KgEntityFactDraft {

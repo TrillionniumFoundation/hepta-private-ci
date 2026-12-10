@@ -370,8 +370,11 @@ impl Fixture {
             ParameterPlasticityDispositionV1::NoAdmissibleUpdate,
         )
         .expect("terminal payload");
-        let no_change_attestation =
-            self.sign(/*signer*/ 2, LearningEvidenceRoleV1::Evaluator, &terminal_payload);
+        let no_change_attestation = self.sign(
+            /*signer*/ 2,
+            LearningEvidenceRoleV1::Evaluator,
+            &terminal_payload,
+        );
 
         ParameterPlasticityProductRequestV1 {
             proposal_id: id("plasticity-proposal:no-change"),

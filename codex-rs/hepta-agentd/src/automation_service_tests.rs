@@ -64,7 +64,11 @@ async fn fixture() -> Fixture {
         )
         .expect("register");
     registry
-        .compare_and_transition(&agent_id, /*expected_generation*/ 0, AgentLifecycle::Starting)
+        .compare_and_transition(
+            &agent_id,
+            /*expected_generation*/ 0,
+            AgentLifecycle::Starting,
+        )
         .expect("starting");
     let identity = AgentdIdentity {
         agent_id,
@@ -78,8 +82,14 @@ async fn fixture() -> Fixture {
         control_socket: record.layout.agentd_control_socket().to_path_buf(),
         app_server_socket: record.layout.app_server_socket().to_path_buf(),
     };
-    let state =
-        Arc::new(AgentdState::new(identity.clone(), registry.clone(), /*event_capacity*/ 128).expect("Agentd state"));
+    let state = Arc::new(
+        AgentdState::new(
+            identity.clone(),
+            registry.clone(),
+            /*event_capacity*/ 128,
+        )
+        .expect("Agentd state"),
+    );
     let store = AutomationStore::open(&record.layout).await.expect("owner");
     state
         .attach_automation_store(store.clone())
@@ -214,7 +224,9 @@ async fn unknown_owner_dispatch_prevents_retirement_and_replacement_after_reopen
     fixture.store.create_task(&draft()).await.expect("task");
     let lease = fixture
         .store
-        .claim_due(/*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 60_000)
+        .claim_due(
+            /*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 60_000,
+        )
         .await
         .expect("claim")
         .expect("lease");
@@ -225,7 +237,12 @@ async fn unknown_owner_dispatch_prevents_retirement_and_replacement_after_reopen
         .expect("durable occurrence");
     fixture
         .store
-        .prepare_occurrence_taskflow(&occurrence, &lease, /*now_ms*/ 100, /*lease_duration_ms*/ 60_000)
+        .prepare_occurrence_taskflow(
+            &occurrence,
+            &lease,
+            /*now_ms*/ 100,
+            /*lease_duration_ms*/ 60_000,
+        )
         .await
         .expect("durable step claim");
     fixture
@@ -298,7 +315,11 @@ async fn cancellation_preserves_in_flight_queue_ack_before_scheduler_exit() {
     let fixture = fixture().await;
     fixture
         .registry
-        .compare_and_transition(&fixture.identity.agent_id, /*expected_generation*/ 1, AgentLifecycle::Running)
+        .compare_and_transition(
+            &fixture.identity.agent_id,
+            /*expected_generation*/ 1,
+            AgentLifecycle::Running,
+        )
         .expect("running");
     fixture.state.refresh_generation().expect("generation");
     let cognitive =
@@ -409,8 +430,12 @@ async fn production_constructor_keeps_retired_timer_absent_after_reopen() {
         .await
         .expect("reopen retired owner");
     let state = Arc::new(
-        AgentdState::new(fixture.identity.clone(), fixture.registry.clone(), /*event_capacity*/ 128)
-            .expect("restarted host"),
+        AgentdState::new(
+            fixture.identity.clone(),
+            fixture.registry.clone(),
+            /*event_capacity*/ 128,
+        )
+        .expect("restarted host"),
     );
     state
         .attach_automation_store(reopened.clone())

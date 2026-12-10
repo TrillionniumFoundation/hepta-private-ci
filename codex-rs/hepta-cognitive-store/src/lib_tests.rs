@@ -50,10 +50,18 @@ fn must<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
 #[test]
 fn append_and_correction_are_predecessor_fenced() {
     let mut value = store();
-    let first = record(/*revision_value*/ 1, /*predecessor*/ None, RecordState::Live);
+    let first = record(
+        /*revision_value*/ 1,
+        /*predecessor*/ None,
+        RecordState::Live,
+    );
     let first_digest = first.record_digest();
     assert!(value.append(first, /*expected_predecessor*/ None).is_ok());
-    let second = record(/*revision_value*/ 2, Some(first_digest), RecordState::Live);
+    let second = record(
+        /*revision_value*/ 2,
+        Some(first_digest),
+        RecordState::Live,
+    );
     let Ok(receipt) = value.append(second, Some(first_digest)) else {
         panic!("fenced correction must succeed");
     };
@@ -63,10 +71,18 @@ fn append_and_correction_are_predecessor_fenced() {
 #[test]
 fn stale_correction_is_rejected() {
     let mut value = store();
-    let first = record(/*revision_value*/ 1, /*predecessor*/ None, RecordState::Live);
+    let first = record(
+        /*revision_value*/ 1,
+        /*predecessor*/ None,
+        RecordState::Live,
+    );
     let first_digest = first.record_digest();
     assert!(value.append(first, /*expected_predecessor*/ None).is_ok());
-    let second = record(/*revision_value*/ 2, Some(first_digest), RecordState::Live);
+    let second = record(
+        /*revision_value*/ 2,
+        Some(first_digest),
+        RecordState::Live,
+    );
     assert_eq!(
         value.append(second, Some(digest(b"stale"))),
         Err(Error::StalePredecessor)
@@ -76,13 +92,25 @@ fn stale_correction_is_rejected() {
 #[test]
 fn tombstone_prevents_resurrection() {
     let mut value = store();
-    let first = record(/*revision_value*/ 1, /*predecessor*/ None, RecordState::Live);
+    let first = record(
+        /*revision_value*/ 1,
+        /*predecessor*/ None,
+        RecordState::Live,
+    );
     let first_digest = first.record_digest();
     assert!(value.append(first, /*expected_predecessor*/ None).is_ok());
-    let tombstone = record(/*revision_value*/ 2, Some(first_digest), RecordState::Tombstone);
+    let tombstone = record(
+        /*revision_value*/ 2,
+        Some(first_digest),
+        RecordState::Tombstone,
+    );
     let tombstone_digest = tombstone.record_digest();
     assert!(value.append(tombstone, Some(first_digest)).is_ok());
-    let resurrected = record(/*revision_value*/ 3, Some(tombstone_digest), RecordState::Live);
+    let resurrected = record(
+        /*revision_value*/ 3,
+        Some(tombstone_digest),
+        RecordState::Live,
+    );
     assert_eq!(
         value.append(resurrected, Some(tombstone_digest)),
         Err(Error::ResurrectionDenied)
@@ -92,7 +120,11 @@ fn tombstone_prevents_resurrection() {
 #[test]
 fn identical_append_is_idempotent() {
     let mut value = store();
-    let first = record(/*revision_value*/ 1, /*predecessor*/ None, RecordState::Live);
+    let first = record(
+        /*revision_value*/ 1,
+        /*predecessor*/ None,
+        RecordState::Live,
+    );
     assert_eq!(
         value
             .append(first.clone(), /*expected_predecessor*/ None)
@@ -100,7 +132,9 @@ fn identical_append_is_idempotent() {
         Ok(AppendDisposition::Inserted)
     );
     assert_eq!(
-        value.append(first, /*expected_predecessor*/ None).map(|receipt| receipt.disposition),
+        value
+            .append(first, /*expected_predecessor*/ None)
+            .map(|receipt| receipt.disposition),
         Ok(AppendDisposition::Unchanged)
     );
 }
@@ -112,7 +146,14 @@ fn sequence_exhaustion_rejects_insert_without_mutating_store() {
     let before = value.clone();
 
     assert_eq!(
-        value.append(record(/*revision_value*/ 1, /*predecessor*/ None, RecordState::Live), /*expected_predecessor*/ None),
+        value.append(
+            record(
+                /*revision_value*/ 1,
+                /*predecessor*/ None,
+                RecordState::Live
+            ),
+            /*expected_predecessor*/ None
+        ),
         Err(Error::SequenceOverflow)
     );
     assert_eq!(value, before);
@@ -121,7 +162,11 @@ fn sequence_exhaustion_rejects_insert_without_mutating_store() {
 #[test]
 fn sequence_exhaustion_rejects_correction_without_mutating_store() {
     let mut value = store();
-    let first = record(/*revision_value*/ 1, /*predecessor*/ None, RecordState::Live);
+    let first = record(
+        /*revision_value*/ 1,
+        /*predecessor*/ None,
+        RecordState::Live,
+    );
     let predecessor = first.record_digest();
     must(value.append(first, /*expected_predecessor*/ None));
     value.sequence = must(LogicalSequence::new(u64::MAX));
@@ -129,7 +174,11 @@ fn sequence_exhaustion_rejects_correction_without_mutating_store() {
 
     assert_eq!(
         value.append(
-            record(/*revision_value*/ 2, Some(predecessor), RecordState::Tombstone),
+            record(
+                /*revision_value*/ 2,
+                Some(predecessor),
+                RecordState::Tombstone
+            ),
             Some(predecessor)
         ),
         Err(Error::SequenceOverflow)
@@ -164,13 +213,19 @@ fn exhausted_revision_cannot_be_reused_for_changed_content() {
 #[test]
 fn identical_retry_still_succeeds_at_sequence_exhaustion() {
     let mut value = store();
-    let first = record(/*revision_value*/ 1, /*predecessor*/ None, RecordState::Live);
+    let first = record(
+        /*revision_value*/ 1,
+        /*predecessor*/ None,
+        RecordState::Live,
+    );
     must(value.append(first.clone(), /*expected_predecessor*/ None));
     value.sequence = must(LogicalSequence::new(u64::MAX));
     let before = value.clone();
 
     assert_eq!(
-        value.append(first, /*expected_predecessor*/ None).map(|receipt| receipt.disposition),
+        value
+            .append(first, /*expected_predecessor*/ None)
+            .map(|receipt| receipt.disposition),
         Ok(AppendDisposition::Unchanged)
     );
     assert_eq!(value, before);
@@ -179,12 +234,19 @@ fn identical_retry_still_succeeds_at_sequence_exhaustion() {
 #[test]
 fn retry_after_unrelated_append_preserves_original_commit_sequence() {
     let mut value = store();
-    let first = record(/*revision_value*/ 1, /*predecessor*/ None, RecordState::Live);
+    let first = record(
+        /*revision_value*/ 1,
+        /*predecessor*/ None,
+        RecordState::Live,
+    );
     let mut expected = must(value.append(first.clone(), /*expected_predecessor*/ None));
     let mut unrelated = first.clone();
     unrelated.record_id = id("memory:2");
     must(value.append(unrelated, /*expected_predecessor*/ None));
     expected.disposition = AppendDisposition::Unchanged;
 
-    assert_eq!(value.append(first, /*expected_predecessor*/ None), Ok(expected));
+    assert_eq!(
+        value.append(first, /*expected_predecessor*/ None),
+        Ok(expected)
+    );
 }

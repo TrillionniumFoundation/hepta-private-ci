@@ -36,7 +36,12 @@ async fn bound_training_binds_full_relation_and_retains_ack_after_relation_expir
         .owner
         .append_decision(predecessor, request, &evidence, /*now*/ 50)
         .unwrap();
-    let mut result = outcome("third.result", "third.outcome", /*predecessor*/ None, /*value*/ 0);
+    let mut result = outcome(
+        "third.result",
+        "third.outcome",
+        /*predecessor*/ None,
+        /*value*/ 0,
+    );
     result.episode_id = id("third.episode");
     let evidence = sign(
         experiment.owner.verifier(),
@@ -49,7 +54,10 @@ async fn bound_training_binds_full_relation_and_retains_ack_after_relation_expir
         .append_outcome(appended.chain_digest, result, &evidence, /*now*/ 50)
         .unwrap();
     let dataset = freeze(&experiment.owner, "bound.training.dataset");
-    let records = experiment.owner.read_dataset_records(&dataset, /*now*/ 50).unwrap();
+    let records = experiment
+        .owner
+        .read_dataset_records(&dataset, /*now*/ 50)
+        .unwrap();
     let mut bindings = Vec::new();
     for record in records {
         if !matches!(record.event, LedgerEvent::AuthenticatedDecisionV2(_)) {
@@ -170,7 +178,14 @@ async fn bound_training_binds_full_relation_and_retains_ack_after_relation_expir
     let acknowledged = published.receipt().clone();
     let (snapshot, bytes) = fixture.files(&owner, candidate.artifact());
     let mut model = host
-        .load_published(published, &experiment.owner, snapshot, bytes, &owner, /*now*/ 50)
+        .load_published(
+            published,
+            &experiment.owner,
+            snapshot,
+            bytes,
+            &owner,
+            /*now*/ 50,
+        )
         .await
         .unwrap();
     host.predict_published(
@@ -215,8 +230,15 @@ async fn bound_training_binds_full_relation_and_retains_ack_after_relation_expir
     );
     let (snapshot, bytes) = fixture.files(&owner, candidate.artifact());
     assert!(matches!(
-        host.load_published(late_load, &experiment.owner, snapshot, bytes, &owner, /*now*/ 65)
-            .await,
+        host.load_published(
+            late_load,
+            &experiment.owner,
+            snapshot,
+            bytes,
+            &owner,
+            /*now*/ 65
+        )
+        .await,
         Err(SharedTerminalCellError::SourceRelation(_))
     ));
     let mut retry = request.clone();

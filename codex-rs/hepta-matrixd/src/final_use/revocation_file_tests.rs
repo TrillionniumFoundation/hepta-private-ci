@@ -48,12 +48,17 @@ fn write_private_json(path: &Path, value: &FinalUseRevocations) -> TestResult {
 }
 
 fn open_feed(path: PathBuf) -> TestResult<(RevocationFeed, FinalUseRevocations)> {
-    Ok(RevocationFeed::open(path, /*maximum*/ 4096, ISSUED_AT, |snapshot| {
-        Ok((
-            snapshot.update.head.clone(),
-            snapshot.update.expires_at_unix_ms,
-        ))
-    })?)
+    Ok(RevocationFeed::open(
+        path,
+        /*maximum*/ 4096,
+        ISSUED_AT,
+        |snapshot| {
+            Ok((
+                snapshot.update.head.clone(),
+                snapshot.update.expires_at_unix_ms,
+            ))
+        },
+    )?)
 }
 
 fn replace_private_json(path: &Path, value: &FinalUseRevocations) -> TestResult {
@@ -111,7 +116,11 @@ fn in_place_rewrite_fails_closed() -> TestResult {
     let directory = private_directory()?;
     let path = directory.path().canonicalize()?.join("revocations.json");
     let initial = head(/*epoch*/ 17, /*revision*/ 1, &[]);
-    let rewritten = head(/*epoch*/ 17, /*revision*/ 2, &["revoked-with-a-longer-identity"]);
+    let rewritten = head(
+        /*epoch*/ 17,
+        /*revision*/ 2,
+        &["revoked-with-a-longer-identity"],
+    );
     write_private_json(&path, &initial)?;
     let (feed, observed) = open_feed(path.clone())?;
     assert_eq!(observed, initial);

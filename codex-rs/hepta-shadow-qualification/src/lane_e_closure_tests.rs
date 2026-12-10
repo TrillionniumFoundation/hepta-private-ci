@@ -447,10 +447,30 @@ fn lane_e_causal_candidate_chain_is_digest_bound_and_deny_all() {
         sensor_ids: vec![id("sensor-1"), id("sensor-2")],
         action_ids: vec![id("candidate-1"), id("candidate-2")],
         cells: vec![
-            bellman_cell("sensor-1", "candidate-1", /*reward*/ 10, /*continuation*/ 20),
-            bellman_cell("sensor-1", "candidate-2", /*reward*/ 5, /*continuation*/ 20),
-            bellman_cell("sensor-2", "candidate-1", /*reward*/ 20, /*continuation*/ 20),
-            bellman_cell("sensor-2", "candidate-2", /*reward*/ 10, /*continuation*/ 20),
+            bellman_cell(
+                "sensor-1",
+                "candidate-1",
+                /*reward*/ 10,
+                /*continuation*/ 20,
+            ),
+            bellman_cell(
+                "sensor-1",
+                "candidate-2",
+                /*reward*/ 5,
+                /*continuation*/ 20,
+            ),
+            bellman_cell(
+                "sensor-2",
+                "candidate-1",
+                /*reward*/ 20,
+                /*continuation*/ 20,
+            ),
+            bellman_cell(
+                "sensor-2",
+                "candidate-2",
+                /*reward*/ 10,
+                /*continuation*/ 20,
+            ),
         ],
     }) {
         Ok(receipt) => receipt,

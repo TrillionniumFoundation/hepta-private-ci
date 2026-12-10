@@ -80,7 +80,11 @@ async fn inspect_local_lease_head_is_read_only_and_classifies_fences() {
 
     let active = acquired(
         store
-            .acquire_local_lease("lease:inspect-active", /*generation*/ 1, "fence:inspect-active")
+            .acquire_local_lease(
+                "lease:inspect-active",
+                /*generation*/ 1,
+                "fence:inspect-active",
+            )
             .await
             .expect("active acquire"),
     );
@@ -115,7 +119,14 @@ async fn inspect_local_lease_head_is_read_only_and_classifies_fences() {
 
     let expired = acquired(
         store
-            .acquire_host_bound_lease("lease:inspect-expired", /*authority_epoch*/ 1, /*owner_epoch*/ 1, /*generation*/ 1, "fence:inspect-expired", /*lease_expires_at_unix_seconds*/ 1)
+            .acquire_host_bound_lease(
+                "lease:inspect-expired",
+                /*authority_epoch*/ 1,
+                /*owner_epoch*/ 1,
+                /*generation*/ 1,
+                "fence:inspect-expired",
+                /*lease_expires_at_unix_seconds*/ 1,
+            )
             .await
             .expect("expired active acquire"),
     );
@@ -192,7 +203,12 @@ async fn generation_cas_release_and_stale_handle_fail_closed() {
     let released = old.release().await.expect("release");
     assert!(
         store
-            .acquire_local_lease_after("lease:generation", /*expected_generation*/ 1, /*generation*/ 2, "fence:1")
+            .acquire_local_lease_after(
+                "lease:generation",
+                /*expected_generation*/ 1,
+                /*generation*/ 2,
+                "fence:1"
+            )
             .await
             .is_err()
     );
@@ -205,7 +221,12 @@ async fn generation_cas_release_and_stale_handle_fail_closed() {
     ));
     let next = acquired(
         store
-            .acquire_local_lease_after_head("lease:generation", released, /*generation*/ 2, "fence:2")
+            .acquire_local_lease_after_head(
+                "lease:generation",
+                released,
+                /*generation*/ 2,
+                "fence:2",
+            )
             .await
             .expect("next generation"),
     );
@@ -221,7 +242,12 @@ async fn generation_cas_release_and_stale_handle_fail_closed() {
     );
     assert!(
         store
-            .acquire_local_lease_after("lease:generation", /*expected_generation*/ 1, /*generation*/ 3, "fence:3")
+            .acquire_local_lease_after(
+                "lease:generation",
+                /*expected_generation*/ 1,
+                /*generation*/ 3,
+                "fence:3"
+            )
             .await
             .is_err()
     );
@@ -376,7 +402,11 @@ async fn verify_current_rejects_expired_active_head_but_reopen_allows_explicit_e
     // Restart recovery intentionally remains available: a host can reopen
     // the expired active head and make the explicit timeout decision itself.
     let reopened = store
-        .reopen_local_lease("lease:verify-expired", /*generation*/ 1, "fence:verify-expired")
+        .reopen_local_lease(
+            "lease:verify-expired",
+            /*generation*/ 1,
+            "fence:verify-expired",
+        )
         .await
         .expect("reopen expired head for explicit expiry");
     let terminal = reopened
@@ -393,7 +423,11 @@ async fn expiry_rejects_legacy_unbound_leases() {
     let store = opened_store(&temp, /*number*/ 114).await;
     let legacy = acquired(
         store
-            .acquire_local_lease("lease:unbound-expiry", /*generation*/ 1, "fence:legacy")
+            .acquire_local_lease(
+                "lease:unbound-expiry",
+                /*generation*/ 1,
+                "fence:legacy",
+            )
             .await
             .expect("legacy acquire"),
     );
@@ -428,7 +462,12 @@ async fn host_bound_reopen_requires_exact_head_and_binding() {
     assert_eq!(head.owner_epoch, Some(20));
 
     let reopened = store
-        .reopen_host_bound_lease(head.clone(), /*authority_epoch*/ 10, /*owner_epoch*/ 20, expires_at)
+        .reopen_host_bound_lease(
+            head.clone(),
+            /*authority_epoch*/ 10,
+            /*owner_epoch*/ 20,
+            expires_at,
+        )
         .await
         .expect("exact host-bound reopen");
     assert_eq!(reopened.head_witness().await.expect("reopened head"), head);
@@ -462,7 +501,11 @@ async fn host_bound_reopen_requires_exact_head_and_binding() {
 
     let legacy = acquired(
         store
-            .acquire_local_lease("lease:host-reopen-legacy", /*generation*/ 1, "fence:legacy")
+            .acquire_local_lease(
+                "lease:host-reopen-legacy",
+                /*generation*/ 1,
+                "fence:legacy",
+            )
             .await
             .expect("legacy acquire"),
     );
@@ -905,7 +948,12 @@ async fn new_generation_retry_of_old_occurrence_is_stale_not_corrupt() {
     let released = old.release().await.expect("release");
     let next = acquired(
         store
-            .acquire_local_lease_after_head("lease:cross-generation", released, /*generation*/ 2, "fence:2")
+            .acquire_local_lease_after_head(
+                "lease:cross-generation",
+                released,
+                /*generation*/ 2,
+                "fence:2",
+            )
             .await
             .expect("next generation"),
     );
@@ -955,7 +1003,12 @@ async fn lease_head_cas_rejects_stale_terminal_head_and_digest_mismatch() {
     let first_terminal = first.release().await.expect("release first");
     let second = acquired(
         store
-            .acquire_local_lease_after_head("lease:head-cas", first_terminal.clone(), /*generation*/ 2, "fence:2")
+            .acquire_local_lease_after_head(
+                "lease:head-cas",
+                first_terminal.clone(),
+                /*generation*/ 2,
+                "fence:2",
+            )
             .await
             .expect("acquire second"),
     );
@@ -966,7 +1019,12 @@ async fn lease_head_cas_rejects_stale_terminal_head_and_digest_mismatch() {
     // the requested next generation.
     assert!(matches!(
         store
-            .acquire_local_lease_after_head("lease:head-cas", first_terminal.clone(), /*generation*/ 2, "fence:3",)
+            .acquire_local_lease_after_head(
+                "lease:head-cas",
+                first_terminal.clone(),
+                /*generation*/ 2,
+                "fence:3",
+            )
             .await,
         Err(LocalLeaseOutboxError::CasConflict(_))
     ));
@@ -975,7 +1033,12 @@ async fn lease_head_cas_rejects_stale_terminal_head_and_digest_mismatch() {
     forged.lease_sha256 = Sha256Digest::for_bytes(b"forged head");
     assert!(matches!(
         store
-            .acquire_local_lease_after_head("lease:head-cas", forged, /*generation*/ 3, "fence:3")
+            .acquire_local_lease_after_head(
+                "lease:head-cas",
+                forged,
+                /*generation*/ 3,
+                "fence:3"
+            )
             .await,
         Err(LocalLeaseOutboxError::CasConflict(_))
     ));
@@ -1609,7 +1672,11 @@ async fn expiry_and_replay_finalization_reject_missing_outbox_pair() {
         } else {
             acquired(
                 store
-                    .acquire_local_lease("lease:pairing-replay", /*generation*/ 1, "fence:pairing-replay")
+                    .acquire_local_lease(
+                        "lease:pairing-replay",
+                        /*generation*/ 1,
+                        "fence:pairing-replay",
+                    )
                     .await
                     .expect("acquire"),
             )
@@ -1672,7 +1739,11 @@ async fn reopen_rejects_late_reconcile_after_terminal_outcome() {
         .expect("store");
     let handle = acquired(
         store
-            .acquire_local_lease("lease:late-reconcile", /*generation*/ 1, "fence:late-reconcile")
+            .acquire_local_lease(
+                "lease:late-reconcile",
+                /*generation*/ 1,
+                "fence:late-reconcile",
+            )
             .await
             .expect("acquire"),
     );
@@ -1771,7 +1842,11 @@ async fn verifier_accepts_direct_queued_apply_and_reject_after_reopen() {
         .expect("store");
     let handle = acquired(
         store
-            .acquire_local_lease("lease:direct-terminal", /*generation*/ 1, "fence:direct-terminal")
+            .acquire_local_lease(
+                "lease:direct-terminal",
+                /*generation*/ 1,
+                "fence:direct-terminal",
+            )
             .await
             .expect("acquire"),
     );
@@ -1857,7 +1932,11 @@ async fn verifier_accepts_direct_queued_apply_and_reject_after_reopen() {
         .expect("reopen store");
     let reopened = acquired(
         reopened_store
-            .acquire_local_lease("lease:direct-terminal", /*generation*/ 1, "fence:direct-terminal")
+            .acquire_local_lease(
+                "lease:direct-terminal",
+                /*generation*/ 1,
+                "fence:direct-terminal",
+            )
             .await
             .expect("replay lease"),
     );

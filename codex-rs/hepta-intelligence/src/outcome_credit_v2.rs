@@ -309,7 +309,8 @@ mod tests {
         signed.signature = root_key
             .sign(&signed.signing_bytes().expect("trust payload"))
             .to_bytes();
-        activate_learning_trust(&root, signed, /*previous*/ None, /*now*/ 50).expect("activated trust")
+        activate_learning_trust(&root, signed, /*previous*/ None, /*now*/ 50)
+            .expect("activated trust")
     }
 
     fn seed(name: &str) -> u8 {
@@ -394,8 +395,12 @@ mod tests {
 
         fn writer(&self) -> LedgerWriter {
             let binding = digest("production-ledger-binding");
-            let ledger =
-                DurableLedger::create(Self::open(&self.ledger_path), binding, /*max_records*/ 32).expect("ledger");
+            let ledger = DurableLedger::create(
+                Self::open(&self.ledger_path),
+                binding,
+                /*max_records*/ 32,
+            )
+            .expect("ledger");
             let witness = LedgerWitnessStore::create(Self::open(&self.witness_path), binding)
                 .expect("witness");
             let ledger_directory = self.directory();
@@ -547,12 +552,22 @@ mod tests {
         let mut writer = fixture.writer();
         let decision = append_decision(&mut writer);
 
-        let initial = outcome("outcome-record-1", "outcome-1", /*predecessor*/ None, /*value*/ 100);
+        let initial = outcome(
+            "outcome-record-1",
+            "outcome-1",
+            /*predecessor*/ None,
+            /*value*/ 100,
+        );
         let initial_request = observed_request(&writer, decision.chain_digest, initial);
-        let first =
-            append_observed_outcome_v2(&mut writer, initial_request, /*now*/ 50).expect("initial outcome");
+        let first = append_observed_outcome_v2(&mut writer, initial_request, /*now*/ 50)
+            .expect("initial outcome");
 
-        let corrected = outcome("outcome-record-2", "outcome-2", Some("outcome-1"), /*value*/ 120);
+        let corrected = outcome(
+            "outcome-record-2",
+            "outcome-2",
+            Some("outcome-1"),
+            /*value*/ 120,
+        );
         let request = closure_request(
             &writer,
             first.chain_digest,
@@ -586,7 +601,12 @@ mod tests {
         let fixture = Fixture::new();
         let mut writer = fixture.writer();
         let decision = append_decision(&mut writer);
-        let terminal = outcome("outcome-record-1", "outcome-1", /*predecessor*/ None, /*value*/ 100);
+        let terminal = outcome(
+            "outcome-record-1",
+            "outcome-1",
+            /*predecessor*/ None,
+            /*value*/ 100,
+        );
         let mut request = closure_request(
             &writer,
             decision.chain_digest,
@@ -634,7 +654,12 @@ mod tests {
         let fixture = Fixture::new();
         let mut writer = fixture.writer();
         let decision = append_decision(&mut writer);
-        let terminal = outcome("outcome-record-1", "outcome-1", /*predecessor*/ None, /*value*/ 100);
+        let terminal = outcome(
+            "outcome-record-1",
+            "outcome-1",
+            /*predecessor*/ None,
+            /*value*/ 100,
+        );
         let mut observed = observed_request(&writer, decision.chain_digest, terminal);
         observed.run_id = id("different-run");
 

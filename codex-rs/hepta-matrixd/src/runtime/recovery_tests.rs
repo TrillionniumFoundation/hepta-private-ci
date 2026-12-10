@@ -238,7 +238,9 @@ async fn known_turn_projection_does_not_wait_for_slow_admission() -> anyhow::Res
         ))
         .await?;
     let worker_runtime = runtime.clone();
-    let worker = tokio::spawn(async move { worker_runtime.process_event(&slow, /*now_ms*/ 40).await });
+    let worker = tokio::spawn(async move {
+        worker_runtime.process_event(&slow, /*now_ms*/ 40).await
+    });
     tokio::time::timeout(Duration::from_secs(2), entered.notified()).await?;
     let projected = tokio::time::timeout(
         Duration::from_secs(2),
@@ -323,7 +325,13 @@ async fn missing_core_identity_quarantines_without_losing_output_silently() -> a
         Err(MatrixRuntimeError::ProjectionPending)
     ));
     assert_eq!(fake.admissions(), 1);
-    assert!(runtime.store().pending_outbox(/*limit*/ 10).await?.is_empty());
+    assert!(
+        runtime
+            .store()
+            .pending_outbox(/*limit*/ 10)
+            .await?
+            .is_empty()
+    );
     runtime.store().close().await;
     Ok(())
 }

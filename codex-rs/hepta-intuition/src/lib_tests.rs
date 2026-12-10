@@ -41,9 +41,17 @@ fn request(candidates: Vec<ActionCandidate>) -> DecisionRequest {
 
 #[test]
 fn hard_veto_cannot_be_overridden() {
-    let mut vetoed = candidate("action:vetoed", /*utility*/ 100, ProbabilityQ32::ONE.raw());
+    let mut vetoed = candidate(
+        "action:vetoed",
+        /*utility*/ 100,
+        ProbabilityQ32::ONE.raw(),
+    );
     vetoed.hard_veto = true;
-    let allowed = candidate("action:allowed", /*utility*/ 10, ProbabilityQ32::ONE.raw());
+    let allowed = candidate(
+        "action:allowed",
+        /*utility*/ 10,
+        ProbabilityQ32::ONE.raw(),
+    );
     let Ok(receipt) = decide(request(vec![vetoed, allowed])) else {
         panic!("decision must succeed");
     };
@@ -53,7 +61,9 @@ fn hard_veto_cannot_be_overridden() {
 
 #[test]
 fn low_confidence_abstains_and_records_complete_propensities() {
-    let mut value = request(vec![candidate("action:a", /*utility*/ 10, /*confidence*/ 1)]);
+    let mut value = request(vec![candidate(
+        "action:a", /*utility*/ 10, /*confidence*/ 1,
+    )]);
     value.minimum_confidence = ProbabilityQ32::ONE;
     let Ok(receipt) = decide(value) else {
         panic!("decision must succeed");

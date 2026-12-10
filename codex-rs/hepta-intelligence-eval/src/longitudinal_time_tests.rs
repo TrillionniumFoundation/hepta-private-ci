@@ -150,12 +150,26 @@ impl Fixture {
     }
     fn attest(&mut self) -> SignedEvaluationEvidenceV1 {
         let observed = must(
-            future_window_signing_payload_v1(&self.bundle, &self.timing, /*minimum_window_micros*/ 10),
+            future_window_signing_payload_v1(
+                &self.bundle,
+                &self.timing,
+                /*minimum_window_micros*/ 10,
+            ),
             "observer bytes",
         );
-        self.timing.observer = self.sign(/*index*/ 2, LearningEvidenceRoleV1::Observer, &observed, /*issued_at*/ 45);
+        self.timing.observer = self.sign(
+            /*index*/ 2,
+            LearningEvidenceRoleV1::Observer,
+            &observed,
+            /*issued_at*/ 45,
+        );
         let evaluated = must(
-            longitudinal_evaluation_signing_payload_v3(&self.bundle, &self.roles, &self.timing, /*minimum_window_micros*/ 10),
+            longitudinal_evaluation_signing_payload_v3(
+                &self.bundle,
+                &self.roles,
+                &self.timing,
+                /*minimum_window_micros*/ 10,
+            ),
             "evaluator bytes",
         );
         SignedEvaluationEvidenceV1 {
@@ -165,7 +179,12 @@ impl Fixture {
                 self.bundle.frozen_plan.plan_digest.as_array(),
                 /*issued_at*/ 10,
             ),
-            evaluator_bundle: self.sign(/*index*/ 1, LearningEvidenceRoleV1::Evaluator, &evaluated, /*issued_at*/ 50),
+            evaluator_bundle: self.sign(
+                /*index*/ 1,
+                LearningEvidenceRoleV1::Evaluator,
+                &evaluated,
+                /*issued_at*/ 50,
+            ),
         }
     }
     fn decide(

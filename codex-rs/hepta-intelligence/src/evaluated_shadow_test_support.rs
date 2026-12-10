@@ -364,7 +364,8 @@ impl Fixture {
             &principals[1],
             &keys[1],
             LearningEvidenceRoleV1::Evaluator,
-            &evaluated_candidate_signing_payload_v2(&qualification, &bytes, /*generation*/ 1).unwrap(),
+            &evaluated_candidate_signing_payload_v2(&qualification, &bytes, /*generation*/ 1)
+                .unwrap(),
         );
         let production_decision = evaluated_shadow_production_decision_v2(
             &run,

@@ -35,9 +35,25 @@ fn rejects_noncanonical_or_multiline_requests() -> Result<(), QualificationError
     let noncanonical = format!(
         "{{\"method\":\"turn/start\",\"id\":3,\"params\":{{\"threadId\":\"thread\",\"input\":[{{\"type\":\"text\",\"text\":{PROMPT:?},\"textElements\":[]}}]}}}}\n"
     );
-    assert!(parse_request(Surface::AppServer, /*ordinal*/ 1, noncanonical.as_bytes(), "/unused").is_err());
+    assert!(
+        parse_request(
+            Surface::AppServer,
+            /*ordinal*/ 1,
+            noncanonical.as_bytes(),
+            "/unused"
+        )
+        .is_err()
+    );
 
     let multiline = noncanonical.replace("\"id\":3", "\n\"id\":3");
-    assert!(parse_request(Surface::AppServer, /*ordinal*/ 1, multiline.as_bytes(), "/unused").is_err());
+    assert!(
+        parse_request(
+            Surface::AppServer,
+            /*ordinal*/ 1,
+            multiline.as_bytes(),
+            "/unused"
+        )
+        .is_err()
+    );
     Ok(())
 }

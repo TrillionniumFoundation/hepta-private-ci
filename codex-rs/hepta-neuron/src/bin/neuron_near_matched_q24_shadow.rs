@@ -954,7 +954,10 @@ mod tests {
             quantized_head_logit(&[Q, Q], &[Q / 2, -(Q / 2)], Q / 4)?,
             Q / 4
         );
-        assert_eq!(quantized_head_logit(&[Q / 2, Q / 2], &[3, 3], /*bias_q24*/ 0)?, 4);
+        assert_eq!(
+            quantized_head_logit(&[Q / 2, Q / 2], &[3, 3], /*bias_q24*/ 0)?,
+            4
+        );
         assert!(quantized_head_logit(&[1, 1], &[Q, Q], i64::MAX).is_err());
         assert!(quantized_head_logit(&[Q], &[], /*bias_q24*/ 0).is_err());
         Ok(())
@@ -1032,8 +1035,14 @@ mod tests {
 
     #[test]
     fn only_eight_registered_near_matched_physical_candidates_are_admitted() {
-        assert_eq!(registered_near_match("v2", /*ceiling*/ 2048), Ok((58, None, 2031)));
-        assert_eq!(registered_near_match("v3", /*ceiling*/ 8192), Ok((215, None, 8171)));
+        assert_eq!(
+            registered_near_match("v2", /*ceiling*/ 2048),
+            Ok((58, None, 2031))
+        );
+        assert_eq!(
+            registered_near_match("v3", /*ceiling*/ 8192),
+            Ok((215, None, 8171))
+        );
         assert_eq!(
             registered_near_match("min_gru", /*ceiling*/ 8192),
             Ok((182, Some(2), 8191))

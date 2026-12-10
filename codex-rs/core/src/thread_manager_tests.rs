@@ -378,8 +378,10 @@ async fn mismatched_explicit_and_session_source_parents_fail_before_startup_side
     config.cwd = config.codex_home.abs();
     std::fs::create_dir_all(&config.codex_home).expect("create codex home");
     let manager = hard_delete_test_manager(&config, /*state_db*/ None);
-    let explicit_parent = ThreadId::from_u128(/*value*/ 0x018f_0000_0000_7000_8000_0000_0000_0011);
-    let source_parent = ThreadId::from_u128(/*value*/ 0x018f_0000_0000_7000_8000_0000_0000_0012);
+    let explicit_parent =
+        ThreadId::from_u128(/*value*/ 0x018f_0000_0000_7000_8000_0000_0000_0011);
+    let source_parent =
+        ThreadId::from_u128(/*value*/ 0x018f_0000_0000_7000_8000_0000_0000_0012);
     let finalize_hook = manager.pause_next_startup_before_finalize();
 
     let error = manager

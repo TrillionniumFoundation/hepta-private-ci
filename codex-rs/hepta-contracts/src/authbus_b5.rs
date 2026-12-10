@@ -1176,8 +1176,12 @@ mod tests {
         let original = intent("crash", /*generation*/ 11);
         let mut wal = LocalB5Wal::new();
         wal.append_intent(original.clone()).expect("intent");
-        wal.crash_after_call(&original.effect_key, /*attempt*/ 1, original.fence.clone())
-            .expect("crash boundary");
+        wal.crash_after_call(
+            &original.effect_key,
+            /*attempt*/ 1,
+            original.fence.clone(),
+        )
+        .expect("crash boundary");
         assert_eq!(wal.adapter_calls(), 1);
         assert_eq!(
             wal.state(&original.effect_key),
@@ -1232,8 +1236,12 @@ mod tests {
         let original = intent("unknown-lookup", /*generation*/ 11);
         let mut wal = LocalB5Wal::new();
         wal.append_intent(original.clone()).expect("intent");
-        wal.crash_after_call(&original.effect_key, /*attempt*/ 1, original.fence.clone())
-            .expect("crash");
+        wal.crash_after_call(
+            &original.effect_key,
+            /*attempt*/ 1,
+            original.fence.clone(),
+        )
+        .expect("crash");
         assert_eq!(
             wal.reconcile_lookup(
                 &original.effect_key,
@@ -1243,7 +1251,11 @@ mod tests {
             Ok(B5EffectState::Indeterminate)
         );
         assert_eq!(
-            wal.begin_dispatch(&original.effect_key, /*attempt*/ 2, original.fence.clone()),
+            wal.begin_dispatch(
+                &original.effect_key,
+                /*attempt*/ 2,
+                original.fence.clone()
+            ),
             Err(B5Error::DispatchBlocked)
         );
         assert_eq!(wal.adapter_calls(), 1);
@@ -1292,7 +1304,12 @@ mod tests {
             wal.append_intent(original.clone()).expect("intent");
             assert_eq!(wal.intent(&original.effect_key), Some(&original));
             assert_eq!(
-                wal.dispatch_once(&original.effect_key, /*attempt*/ 1, original.fence, response),
+                wal.dispatch_once(
+                    &original.effect_key,
+                    /*attempt*/ 1,
+                    original.fence,
+                    response
+                ),
                 Ok(expected)
             );
             assert_eq!(wal.adapter_calls(), 1);
@@ -1305,8 +1322,12 @@ mod tests {
             let original = intent(label, /*generation*/ 11);
             let mut wal = LocalB5Wal::new();
             wal.append_intent(original.clone()).expect("intent");
-            wal.crash_after_call(&original.effect_key, /*attempt*/ 1, original.fence.clone())
-                .expect("crash");
+            wal.crash_after_call(
+                &original.effect_key,
+                /*attempt*/ 1,
+                original.fence.clone(),
+            )
+            .expect("crash");
             assert_eq!(
                 wal.reconcile_lookup(&original.effect_key, original.fence, outcome),
                 Ok(B5EffectState::Indeterminate)
@@ -1323,8 +1344,12 @@ mod tests {
         let original = intent("terminal", /*generation*/ 11);
         let mut wal = LocalB5Wal::new();
         wal.append_intent(original.clone()).expect("intent");
-        wal.crash_after_call(&original.effect_key, /*attempt*/ 1, original.fence.clone())
-            .expect("crash");
+        wal.crash_after_call(
+            &original.effect_key,
+            /*attempt*/ 1,
+            original.fence.clone(),
+        )
+        .expect("crash");
         assert_eq!(
             wal.reconcile_lookup(
                 &original.effect_key,
@@ -1477,8 +1502,12 @@ mod tests {
             let original = intent(&format!("fault-{index}"), /*generation*/ 11);
             let mut wal = LocalB5Wal::new();
             wal.append_intent(original.clone()).expect("intent");
-            wal.crash_after_call(&original.effect_key, /*attempt*/ 1, original.fence.clone())
-                .expect("crash");
+            wal.crash_after_call(
+                &original.effect_key,
+                /*attempt*/ 1,
+                original.fence.clone(),
+            )
+            .expect("crash");
             let reopened = LocalB5Wal::reopen_snapshot(&wal.durable_snapshot()).expect("reopen");
             assert_eq!(
                 reopened.recover(),

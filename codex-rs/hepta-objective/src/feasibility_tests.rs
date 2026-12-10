@@ -293,7 +293,13 @@ fn pilot_atom_bound_and_maximum_oracle_count_are_enforced() {
         atom("a", "x", interval(/*lower*/ 0, /*upper*/ 1)),
         atom("b", "x", interval(/*lower*/ 2, /*upper*/ 3)),
     ];
-    atoms.extend((2..256).map(|i| atom(&format!("irrelevant-{i:03}"), "x", interval(/*lower*/ -5, /*upper*/ 5))));
+    atoms.extend((2..256).map(|i| {
+        atom(
+            &format!("irrelevant-{i:03}"),
+            "x",
+            interval(/*lower*/ -5, /*upper*/ 5),
+        )
+    }));
     let result = check_feasibility_v1(
         &scalar_registry(),
         atoms.clone(),
@@ -512,9 +518,13 @@ fn measurement_conflict_extraction_v1() {
         atom("a", "x", interval(/*lower*/ 0, /*upper*/ 1)),
         atom("b", "x", interval(/*lower*/ 2, /*upper*/ 3)),
     ];
-    atoms.extend(
-        (2..256).map(|index| atom(&format!("irrelevant-{index:03}"), "x", interval(/*lower*/ -5, /*upper*/ 5))),
-    );
+    atoms.extend((2..256).map(|index| {
+        atom(
+            &format!("irrelevant-{index:03}"),
+            "x",
+            interval(/*lower*/ -5, /*upper*/ 5),
+        )
+    }));
     let samples = std::env::var("HEPTA_OBJECTIVE_MEASUREMENT_SAMPLES")
         .ok()
         .and_then(|value| value.parse::<usize>().ok())

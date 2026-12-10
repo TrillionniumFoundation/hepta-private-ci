@@ -160,8 +160,8 @@ pub(super) fn learning(
     distribution.signature = root_key
         .sign(&distribution.signing_bytes().expect("distribution"))
         .to_bytes();
-    let activated =
-        activate_learning_trust(&root, distribution, /*previous*/ None, now).expect("activated trust");
+    let activated = activate_learning_trust(&root, distribution, /*previous*/ None, now)
+        .expect("activated trust");
     let verifier = Arc::new(activated.verifier().clone());
     let create = |name: &str| {
         OpenOptions::new()
@@ -172,7 +172,8 @@ pub(super) fn learning(
             .expect("owned file")
     };
     let binding = digest("native-ledger-binding");
-    let ledger = DurableLedger::create(create("ledger"), binding, /*max_records*/ 64).expect("ledger");
+    let ledger =
+        DurableLedger::create(create("ledger"), binding, /*max_records*/ 64).expect("ledger");
     let writable = LedgerWitnessStore::create(create("witness"), binding).expect("witness");
     let witness = writable;
     let parent = open_directory(path);

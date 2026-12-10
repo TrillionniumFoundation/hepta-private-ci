@@ -185,7 +185,11 @@ async fn corruption_after_first_event_page_fails_reopen() {
     let store = open_store(&fixture).await;
     let definition = definition(/*version*/ 1);
     store
-        .register_taskflow_definition(&definition, &fence(/*generation*/ 1), /*registered_at_ms*/ 1)
+        .register_taskflow_definition(
+            &definition,
+            &fence(/*generation*/ 1),
+            /*registered_at_ms*/ 1,
+        )
         .await
         .expect("register definition");
     store
@@ -202,7 +206,12 @@ async fn corruption_after_first_event_page_fails_reopen() {
     for generation in 1..=PAGE_SIZE + 4 {
         let now_ms = u64::from(generation) * 10;
         store
-            .claim_taskflow_run("event-page-run", &fence(u64::from(generation)), now_ms, /*lease_duration_ms*/ 1)
+            .claim_taskflow_run(
+                "event-page-run",
+                &fence(u64::from(generation)),
+                now_ms,
+                /*lease_duration_ms*/ 1,
+            )
             .await
             .expect("advance lease generation");
     }

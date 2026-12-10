@@ -60,7 +60,10 @@ const PROCESS_SOAK_HELPER_TEST: &str =
     "local_compact_executor_tests::host_restart_replay_process_helper";
 
 fn fence(generation: u64, token: &str) -> CompactFence {
-    CompactFence::new(/*authority_epoch*/ 3, /*owner_epoch*/ 8, generation, token).expect("fence")
+    CompactFence::new(
+        /*authority_epoch*/ 3, /*owner_epoch*/ 8, generation, token,
+    )
+    .expect("fence")
 }
 
 fn snapshot(fence: CompactFence) -> CompactParentSnapshot {
@@ -85,7 +88,13 @@ fn checkpoint(fence: CompactFence) -> CompactCheckpoint {
             Sha256Digest::for_bytes(b"model"),
             Sha256Digest::for_bytes(b"policy"),
         ),
-        CompactLossReport::new(vec!["event:29".to_string()], /*omitted_span_count*/ 1, Vec::new(), /*semantic_loss_score_ppm*/ 0).expect("loss"),
+        CompactLossReport::new(
+            vec!["event:29".to_string()],
+            /*omitted_span_count*/ 1,
+            Vec::new(),
+            /*semantic_loss_score_ppm*/ 0,
+        )
+        .expect("loss"),
         /*checkpoint_revision*/ 0,
     )
     .expect("checkpoint")
@@ -394,8 +403,10 @@ async fn restart_unbound_executor(
 
 #[tokio::test]
 async fn bound_compact_replay_is_idempotent_while_lease_active() {
-    let (_temp, store, lease, executor, current_fence, checkpoint) =
-        open_bound_executor(/*owner_number*/ 201, /*expiry_offset_seconds*/ 3_600).await;
+    let (_temp, store, lease, executor, current_fence, checkpoint) = open_bound_executor(
+        /*owner_number*/ 201, /*expiry_offset_seconds*/ 3_600,
+    )
+    .await;
     assert!(executor.is_bound());
     let current = snapshot(current_fence);
     let operation_id = "op:bound-replay";
@@ -440,8 +451,10 @@ async fn bound_compact_replay_is_idempotent_while_lease_active() {
 
 #[tokio::test]
 async fn bound_compact_mutations_reject_released_lease_without_compact_rows() {
-    let (_temp, store, lease, executor, current_fence, checkpoint) =
-        open_bound_executor(/*owner_number*/ 202, /*expiry_offset_seconds*/ 3_600).await;
+    let (_temp, store, lease, executor, current_fence, checkpoint) = open_bound_executor(
+        /*owner_number*/ 202, /*expiry_offset_seconds*/ 3_600,
+    )
+    .await;
     assert!(executor.is_bound());
     let current = snapshot(current_fence);
     let operation_id = "op:bound-release";
@@ -495,7 +508,9 @@ async fn bound_compact_mutations_reject_released_lease_without_compact_rows() {
         ))
     ));
     assert!(matches!(
-        executor.rehydrate(operation_id, &checkpoint, /*expected_revision*/ 0).await,
+        executor
+            .rehydrate(operation_id, &checkpoint, /*expected_revision*/ 0)
+            .await,
         Err(crate::LocalCompactExecutorError::Lease(
             crate::LocalLeaseOutboxError::StaleFence(_)
         ))
@@ -516,8 +531,10 @@ async fn bound_compact_mutations_reject_released_lease_without_compact_rows() {
 
 #[tokio::test]
 async fn bound_lease_terminalization_without_compact_journal_is_allowed() {
-    let (_temp, store, lease, _executor, _fence, _checkpoint) =
-        open_bound_executor(/*owner_number*/ 129, /*expiry_offset_seconds*/ 3_600).await;
+    let (_temp, store, lease, _executor, _fence, _checkpoint) = open_bound_executor(
+        /*owner_number*/ 129, /*expiry_offset_seconds*/ 3_600,
+    )
+    .await;
     // Opening a bound executor does not create a journal row.  The lifecycle
     // audit must treat that empty case as valid rather than requiring a
     // compact witness that was never started.
@@ -636,8 +653,10 @@ async fn terminal_bound_lease_transitions_audit_compact_journal_atomically() {
 
 #[tokio::test]
 async fn terminal_bound_lease_transition_rejects_foreign_compact_row() {
-    let (_temp, store, lease, executor, current_fence, checkpoint) =
-        open_bound_executor(/*owner_number*/ 133, /*expiry_offset_seconds*/ 3_600).await;
+    let (_temp, store, lease, executor, current_fence, checkpoint) = open_bound_executor(
+        /*owner_number*/ 133, /*expiry_offset_seconds*/ 3_600,
+    )
+    .await;
     let current = snapshot(current_fence);
     executor
         .append_intent("op:foreign-terminal", &checkpoint, &current)
@@ -996,7 +1015,10 @@ async fn sqlite_checkpoint_commit_reopen_and_rehydrate_replay() {
         .await
         .expect("restart store");
     let restarted = restarted_store
-        .open_local_compact_executor("journal:local-authoritative", fence(/*generation*/ 19, "fence:19"))
+        .open_local_compact_executor(
+            "journal:local-authoritative",
+            fence(/*generation*/ 19, "fence:19"),
+        )
         .await
         .expect("restart executor");
     restarted
@@ -1242,7 +1264,11 @@ async fn sqlite_1000_operation_seeded_reopen_replay_stress() {
         );
         assert_eq!(
             executor
-                .rehydrate(&replay_operation_id, &checkpoint, /*expected_revision*/ 0)
+                .rehydrate(
+                    &replay_operation_id,
+                    &checkpoint,
+                    /*expected_revision*/ 0
+                )
                 .await
                 .expect("replay historical rehydration")
                 .status,
@@ -1897,8 +1923,10 @@ async fn compact_reopen_rejects_foreign_owner_row_sharing_journal_id() {
 
 #[tokio::test]
 async fn compact_reopen_rejects_orphan_bound_lease_head() {
-    let (_temp, store, _lease, executor, current_fence, checkpoint) =
-        open_bound_executor(/*owner_number*/ 99, /*expiry_offset_seconds*/ 3_600).await;
+    let (_temp, store, _lease, executor, current_fence, checkpoint) = open_bound_executor(
+        /*owner_number*/ 99, /*expiry_offset_seconds*/ 3_600,
+    )
+    .await;
     let current = snapshot(current_fence);
     executor
         .append_intent("op:orphan-bound", &checkpoint, &current)
@@ -1933,8 +1961,10 @@ async fn compact_reopen_rejects_orphan_bound_lease_head() {
 
 #[tokio::test]
 async fn bound_compact_journal_survives_terminal_lease_and_store_reopen() {
-    let (temp, store, lease, executor, current_fence, checkpoint) =
-        open_bound_executor(/*owner_number*/ 100, /*expiry_offset_seconds*/ 3_600).await;
+    let (temp, store, lease, executor, current_fence, checkpoint) = open_bound_executor(
+        /*owner_number*/ 100, /*expiry_offset_seconds*/ 3_600,
+    )
+    .await;
     let current = snapshot(current_fence);
     executor
         .append_intent("op:terminal-reopen", &checkpoint, &current)
@@ -2001,7 +2031,11 @@ async fn compact_reopen_binds_authority_and_owner_epochs_and_rejects_legacy_null
     let authority_changed = store
         .open_local_compact_executor(
             "journal:fence-epochs",
-            CompactFence::new(/*authority_epoch*/ 4, /*owner_epoch*/ 8, /*generation*/ 41, "fence:41").expect("authority-changed fence"),
+            CompactFence::new(
+                /*authority_epoch*/ 4, /*owner_epoch*/ 8, /*generation*/ 41,
+                "fence:41",
+            )
+            .expect("authority-changed fence"),
         )
         .await;
     assert!(matches!(
@@ -2011,7 +2045,11 @@ async fn compact_reopen_binds_authority_and_owner_epochs_and_rejects_legacy_null
     let owner_changed = store
         .open_local_compact_executor(
             "journal:fence-epochs",
-            CompactFence::new(/*authority_epoch*/ 3, /*owner_epoch*/ 9, /*generation*/ 41, "fence:41").expect("owner-changed fence"),
+            CompactFence::new(
+                /*authority_epoch*/ 3, /*owner_epoch*/ 9, /*generation*/ 41,
+                "fence:41",
+            )
+            .expect("owner-changed fence"),
         )
         .await;
     assert!(matches!(
@@ -2066,7 +2104,11 @@ async fn rehydration_marker_tamper_fails_closed_on_restart() {
         .await
         .expect("commit");
     executor
-        .rehydrate("op:rehydration-tamper", &checkpoint, /*expected_revision*/ 0)
+        .rehydrate(
+            "op:rehydration-tamper",
+            &checkpoint,
+            /*expected_revision*/ 0,
+        )
         .await
         .expect("rehydrate");
 

@@ -540,7 +540,8 @@ pub(super) fn qualify(
     let selected_request = SelfEvolutionSelectionRequestV1 {
         selection_id: id("recipient-independent-selection"),
         predecessor_id: id("baseline"),
-        predecessor_generation: codex_hepta_types::Generation::new(/*value*/ 1).expect("generation"),
+        predecessor_generation: codex_hepta_types::Generation::new(/*value*/ 1)
+            .expect("generation"),
         predecessor_artifact_digest: digest("baseline-model"),
         candidate_id: candidate.artifact().artifact_id.clone(),
         candidate_generation: candidate.artifact().generation,

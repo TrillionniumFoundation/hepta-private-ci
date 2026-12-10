@@ -135,7 +135,8 @@ mod tests {
     #[test]
     fn ordinary_build_is_explicitly_unbound() {
         assert_eq!(
-            BuildIdentity::resolve(/*release_source_sha*/ None, /*source_dirty*/ None).expect("resolve local build"),
+            BuildIdentity::resolve(/*release_source_sha*/ None, /*source_dirty*/ None)
+                .expect("resolve local build"),
             BuildIdentity {
                 binding: SourceBinding::Unbound,
                 source_sha: None,
@@ -146,7 +147,8 @@ mod tests {
 
     #[test]
     fn local_dirty_marker_never_creates_an_exact_binding() {
-        let identity = BuildIdentity::resolve(/*release_source_sha*/ None, Some("true")).expect("resolve dirty build");
+        let identity = BuildIdentity::resolve(/*release_source_sha*/ None, Some("true"))
+            .expect("resolve dirty build");
         assert_eq!(identity.binding, SourceBinding::Unbound);
         assert_eq!(identity.source_dirty, SourceDirty::Dirty);
         assert_eq!(identity.summary(), "source=unbound;sha=none;dirty=dirty");

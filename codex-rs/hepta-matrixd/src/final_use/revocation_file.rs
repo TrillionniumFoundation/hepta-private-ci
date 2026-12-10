@@ -127,7 +127,8 @@ fn read_private_json_snapshot<T: DeserializeOwned>(
     path: &Path,
     maximum: usize,
 ) -> Result<PrivateJsonSnapshot<T>, MatrixFinalUseBrokerError> {
-    read_private_json_if_changed(path, maximum, /*accepted_stamp*/ None)?.ok_or(MatrixFinalUseBrokerError::UnsafePath)
+    read_private_json_if_changed(path, maximum, /*accepted_stamp*/ None)?
+        .ok_or(MatrixFinalUseBrokerError::UnsafePath)
 }
 
 fn read_private_json_if_changed<T: DeserializeOwned>(

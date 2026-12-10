@@ -352,7 +352,11 @@ mod tests {
             .transition(
                 &id("candidate"),
                 IterationCandidateStateV1::StaticallyValidated,
-                receipt(IterationEvidenceKindV1::StaticValidation, "generator", /*n*/ 8),
+                receipt(
+                    IterationEvidenceKindV1::StaticValidation,
+                    "generator",
+                    /*n*/ 8,
+                ),
             )
             .fixture("test fixture");
         ledger
@@ -367,7 +371,11 @@ mod tests {
                 .transition(
                     &id("candidate"),
                     IterationCandidateStateV1::IndependentlyEvaluated,
-                    receipt(IterationEvidenceKindV1::Evaluation, "generator", /*n*/ 10)
+                    receipt(
+                        IterationEvidenceKindV1::Evaluation,
+                        "generator",
+                        /*n*/ 10
+                    )
                 )
                 .is_err()
         );
@@ -375,7 +383,11 @@ mod tests {
             .transition(
                 &id("candidate"),
                 IterationCandidateStateV1::IndependentlyEvaluated,
-                receipt(IterationEvidenceKindV1::Evaluation, "evaluator", /*n*/ 10),
+                receipt(
+                    IterationEvidenceKindV1::Evaluation,
+                    "evaluator",
+                    /*n*/ 10,
+                ),
             )
             .fixture("test fixture");
         assert_eq!(ledger.events().len(), 3);
@@ -385,7 +397,11 @@ mod tests {
     fn snapshot_replay_is_exact_and_duplicate_receipts_fail() {
         let mut ledger = IterationLedgerV1::new(envelope()).fixture("test fixture");
         ledger.append_candidate(candidate()).fixture("test fixture");
-        let r = receipt(IterationEvidenceKindV1::StaticValidation, "generator", /*n*/ 8);
+        let r = receipt(
+            IterationEvidenceKindV1::StaticValidation,
+            "generator",
+            /*n*/ 8,
+        );
         ledger
             .transition(
                 &id("candidate"),

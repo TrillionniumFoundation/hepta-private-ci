@@ -76,9 +76,12 @@ fn repeated_hanging_isolated_generations_are_killed_and_old_results_stay_fenced(
         .issue_old_result_fence()
         .expect("old generation admits work before drain");
 
-    let policy =
-        ProcessDeadlinePolicyV1::new(Duration::from_millis(25), Duration::from_millis(2), /*max_logs_per_poll*/ 8)
-            .expect("deadline policy");
+    let policy = ProcessDeadlinePolicyV1::new(
+        Duration::from_millis(25),
+        Duration::from_millis(2),
+        /*max_logs_per_poll*/ 8,
+    )
+    .expect("deadline policy");
     let mut driver = UnixProcessDriver::new(/*log_channel_capacity*/ 8).expect("unix driver");
 
     for generation in 1..=3 {

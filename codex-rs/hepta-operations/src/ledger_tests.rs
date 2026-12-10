@@ -48,14 +48,22 @@ fn witness_for(
 }
 
 fn witness(key: &OperationKey) -> ReferenceAuthorityWitness {
-    witness_for(key, generation(/*value*/ 9), /*expires_at_unix_ms*/ 2_000)
+    witness_for(
+        key,
+        generation(/*value*/ 9),
+        /*expires_at_unix_ms*/ 2_000,
+    )
 }
 
 fn dispatched_ledger() -> (OperationKey, OperationLedger) {
     let key = key(b"payload");
     let mut ledger = OperationLedger::default();
     assert!(ledger.begin(key.clone(), generation(/*value*/ 3)).is_ok());
-    assert!(ledger.authorize(&key.id, &witness(&key), /*now_unix_ms*/ 1_000).is_ok());
+    assert!(
+        ledger
+            .authorize(&key.id, &witness(&key), /*now_unix_ms*/ 1_000)
+            .is_ok()
+    );
     assert!(
         ledger
             .record_dispatch(&key.id, Digest32::of_bytes(b"dispatch"))
@@ -69,7 +77,11 @@ fn dispatch_ack_is_not_terminal_success() {
     let key = key(b"payload");
     let mut ledger = OperationLedger::default();
     assert!(ledger.begin(key.clone(), generation(/*value*/ 3)).is_ok());
-    assert!(ledger.authorize(&key.id, &witness(&key), /*now_unix_ms*/ 1_000).is_ok());
+    assert!(
+        ledger
+            .authorize(&key.id, &witness(&key), /*now_unix_ms*/ 1_000)
+            .is_ok()
+    );
     assert!(
         ledger
             .record_dispatch(&key.id, Digest32::of_bytes(b"accepted-by-transport"))
@@ -137,7 +149,12 @@ fn zero_digests_reject_without_mutation() {
     );
     assert_eq!(ledger, dispatched);
     assert_eq!(
-        ledger.observe_terminal(&key.id, ReconciliationOutcome::Applied, zero, generation(/*value*/ 3)),
+        ledger.observe_terminal(
+            &key.id,
+            ReconciliationOutcome::Applied,
+            zero,
+            generation(/*value*/ 3)
+        ),
         Err(OperationError::InvalidDigest("terminal outcome"))
     );
     assert_eq!(ledger, dispatched);
@@ -147,18 +164,34 @@ fn zero_digests_reject_without_mutation() {
 fn exact_command_replay_is_idempotent_within_the_reference_model() {
     let original_key = key(b"payload");
     let mut ledger = OperationLedger::default();
-    assert!(ledger.begin(original_key.clone(), generation(/*value*/ 3)).is_ok());
-    assert!(ledger.begin(original_key.clone(), generation(/*value*/ 3)).is_ok());
+    assert!(
+        ledger
+            .begin(original_key.clone(), generation(/*value*/ 3))
+            .is_ok()
+    );
+    assert!(
+        ledger
+            .begin(original_key.clone(), generation(/*value*/ 3))
+            .is_ok()
+    );
     assert_eq!(ledger.len(), 1);
     assert!(
         ledger
-            .authorize(&original_key.id, &witness(&original_key), /*now_unix_ms*/ 1_000)
+            .authorize(
+                &original_key.id,
+                &witness(&original_key),
+                /*now_unix_ms*/ 1_000
+            )
             .is_ok()
     );
     let authorized = ledger.clone();
     assert!(
         ledger
-            .authorize(&original_key.id, &witness(&original_key), /*now_unix_ms*/ 1_500)
+            .authorize(
+                &original_key.id,
+                &witness(&original_key),
+                /*now_unix_ms*/ 1_500
+            )
             .is_ok()
     );
     assert_eq!(ledger, authorized);
@@ -248,17 +281,29 @@ fn reference_witness_digest_binds_every_semantic_field() {
 fn authorized_replay_revalidates_payload_operation_and_expiry() {
     let original = key(b"payload");
     let mut ledger = OperationLedger::default();
-    assert!(ledger.begin(original.clone(), generation(/*value*/ 3)).is_ok());
     assert!(
         ledger
-            .authorize(&original.id, &witness(&original), /*now_unix_ms*/ 1_000)
+            .begin(original.clone(), generation(/*value*/ 3))
+            .is_ok()
+    );
+    assert!(
+        ledger
+            .authorize(
+                &original.id,
+                &witness(&original),
+                /*now_unix_ms*/ 1_000
+            )
             .is_ok()
     );
     let authorized = ledger.clone();
 
     let changed_payload = key(b"changed");
     assert_eq!(
-        ledger.authorize(&original.id, &witness(&changed_payload), /*now_unix_ms*/ 1_500),
+        ledger.authorize(
+            &original.id,
+            &witness(&changed_payload),
+            /*now_unix_ms*/ 1_500
+        ),
         Err(OperationError::AuthorityRejected)
     );
     let changed_operation = OperationKey {
@@ -266,11 +311,19 @@ fn authorized_replay_revalidates_payload_operation_and_expiry() {
         payload_digest: original.payload_digest,
     };
     assert_eq!(
-        ledger.authorize(&original.id, &witness(&changed_operation), /*now_unix_ms*/ 1_500),
+        ledger.authorize(
+            &original.id,
+            &witness(&changed_operation),
+            /*now_unix_ms*/ 1_500
+        ),
         Err(OperationError::AuthorityRejected)
     );
     assert_eq!(
-        ledger.authorize(&original.id, &witness(&original), /*now_unix_ms*/ 2_000),
+        ledger.authorize(
+            &original.id,
+            &witness(&original),
+            /*now_unix_ms*/ 2_000
+        ),
         Err(OperationError::AuthorityRejected)
     );
     assert_eq!(ledger, authorized);
@@ -280,7 +333,11 @@ fn authorized_replay_revalidates_payload_operation_and_expiry() {
 fn payload_drift_conflicts() {
     let original_key = key(b"payload");
     let mut ledger = OperationLedger::default();
-    assert!(ledger.begin(original_key.clone(), generation(/*value*/ 3)).is_ok());
+    assert!(
+        ledger
+            .begin(original_key.clone(), generation(/*value*/ 3))
+            .is_ok()
+    );
     assert_eq!(
         ledger.begin(key(b"changed"), generation(/*value*/ 3)),
         Err(OperationError::Conflict(original_key.id))
@@ -308,9 +365,17 @@ fn reference_ledger_capacity_is_bounded() {
 fn expired_or_payload_mismatched_witness_is_rejected() {
     let original = key(b"payload");
     let mut ledger = OperationLedger::default();
-    assert!(ledger.begin(original.clone(), generation(/*value*/ 3)).is_ok());
+    assert!(
+        ledger
+            .begin(original.clone(), generation(/*value*/ 3))
+            .is_ok()
+    );
     assert_eq!(
-        ledger.authorize(&original.id, &witness(&original), /*now_unix_ms*/ 2_000),
+        ledger.authorize(
+            &original.id,
+            &witness(&original),
+            /*now_unix_ms*/ 2_000
+        ),
         Err(OperationError::AuthorityRejected)
     );
     let changed = key(b"changed");
@@ -355,7 +420,10 @@ fn exhausted_revision_preserves_every_transition_and_terminal_outcome() {
         let error = Err(OperationError::Conflict(key.id.clone()));
         match &state {
             OperationState::Pending => {
-                assert_eq!(ledger.authorize(&key.id, &witness(&key), /*now_unix_ms*/ 1_000), error);
+                assert_eq!(
+                    ledger.authorize(&key.id, &witness(&key), /*now_unix_ms*/ 1_000),
+                    error
+                );
             }
             OperationState::Authorized { .. } => {
                 assert_eq!(ledger.record_dispatch(&key.id, digest), error);

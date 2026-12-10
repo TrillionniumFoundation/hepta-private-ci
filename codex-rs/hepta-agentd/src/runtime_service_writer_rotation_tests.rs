@@ -48,9 +48,12 @@ fn draft(prompt: &str) -> AutomationTaskDraft {
 }
 
 async fn apply(store: &AutomationStore, request: Request) {
-    let intent =
-        automation_task_operation_intent(store.owner_agent_id(), &request.draft, generation(/*value*/ 1))
-            .unwrap();
+    let intent = automation_task_operation_intent(
+        store.owner_agent_id(),
+        &request.draft,
+        generation(/*value*/ 1),
+    )
+    .unwrap();
     let result = store
         .create_task_from_operation(&intent, &request.draft)
         .await;
@@ -185,9 +188,12 @@ async fn sqlite_writer_rotates_256_times_without_consuming_new_service_identitie
         reopened.resume_timer().await,
         Err(AutomationError::TimerFenced)
     );
-    let intent =
-        automation_task_operation_intent(reopened.owner_agent_id(), &original, generation(/*value*/ 1))
-            .unwrap();
+    let intent = automation_task_operation_intent(
+        reopened.owner_agent_id(),
+        &original,
+        generation(/*value*/ 1),
+    )
+    .unwrap();
     let retained = reopened
         .create_task_from_operation(&intent, &original)
         .await

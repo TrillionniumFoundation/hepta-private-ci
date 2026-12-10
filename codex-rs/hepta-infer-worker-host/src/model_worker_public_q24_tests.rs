@@ -62,7 +62,11 @@ fn archived_physical_q24_one_buffer_executes_distinct_scoped_cell_heads() {
     let preprocessor = Digest32::of_bytes(b"train-fitted PCA32 preprocessor");
     let quantization = Digest32::of_bytes(b"public Q24 quantization");
     let normalizer = Digest32::of_bytes(b"frozen train-fitted scaling");
-    let one = public_head("cell.public.one", encoder.to_string(), /*invert*/ false);
+    let one = public_head(
+        "cell.public.one",
+        encoder.to_string(),
+        /*invert*/ false,
+    );
     let two = public_head("cell.public.two", encoder.to_string(), /*invert*/ true);
     let catalog =
         GatedHeadCpuDriverV2::catalog_digest_for(&[one.clone(), two.clone()]).expect("catalog");
@@ -80,7 +84,9 @@ fn archived_physical_q24_one_buffer_executes_distinct_scoped_cell_heads() {
     let mut driver = GatedHeadCpuDriverV2::new(selected.clone()).expect("CPU research driver");
     let h1 = driver.register_head(one).expect("Cell one");
     let h2 = driver.register_head(two).expect("Cell two");
-    let mut cache = SharedFeatureCacheV2::new(/*maximum_entries*/ 1, /*maximum_bytes*/ 4096).expect("bounded shared cache");
+    let mut cache =
+        SharedFeatureCacheV2::new(/*maximum_entries*/ 1, /*maximum_bytes*/ 4096)
+            .expect("bounded shared cache");
     let identity = SharedFeatureIdentityV2 {
         principal_id: id("principal.public.research"),
         purpose_id: id("purpose.public.head-shadow"),
@@ -96,7 +102,12 @@ fn archived_physical_q24_one_buffer_executes_distinct_scoped_cell_heads() {
         input_digest: Digest32::of_bytes(b"public fit first case exact order"),
     };
     let source = cache
-        .insert(/*now_ms*/ 1, identity, /*expires_at_ms*/ 1000, Arc::from(ACTUAL_PUBLIC_FIT_Q24.to_vec()))
+        .insert(
+            /*now_ms*/ 1,
+            identity,
+            /*expires_at_ms*/ 1000,
+            Arc::from(ACTUAL_PUBLIC_FIT_Q24.to_vec()),
+        )
         .expect("one Q24 feature allocation");
     assert_eq!(cache.resident_bytes(), 32 * 8);
 
@@ -146,14 +157,23 @@ fn archived_physical_q24_one_buffer_executes_distinct_scoped_cell_heads() {
         maximum_memory_bytes: 8192,
         semantic_digest: "1".repeat(64),
     };
-    let mut worker =
-        InferenceWorker::new(/*now_ms*/ 1, "worker.public.research".to_string(), /*generation*/ 3, grant, driver)
-            .expect("research worker");
+    let mut worker = InferenceWorker::new(
+        /*now_ms*/ 1,
+        "worker.public.research".to_string(),
+        /*generation*/ 3,
+        grant,
+        driver,
+    )
+    .expect("research worker");
     worker
         .load_model_for_batch(/*now_ms*/ 1, selected, normalizer)
         .expect("frozen research bundle");
     let observed = worker
-        .run_shared_neuron_features_batch_v2(/*now_ms*/ 100, "model.public-q24.fixture", vec![r1, r2])
+        .run_shared_neuron_features_batch_v2(
+            /*now_ms*/ 100,
+            "model.public-q24.fixture",
+            vec![r1, r2],
+        )
         .expect("two distinct Cell outputs");
     assert_eq!(observed.len(), 2);
     assert_eq!(observed[0].status, ExecutionStatus::Succeeded);
@@ -307,7 +327,9 @@ fn trained_linear_four_cell_parity_on_pinned_public_q24() {
     worker
         .load_model_for_batch(/*now_ms*/ 1, selected.clone(), normalizer)
         .expect("load reference tensors");
-    let mut cache = SharedFeatureCacheV2::new(/*maximum_entries*/ 2, /*maximum_bytes*/ 1024).expect("bounded cache");
+    let mut cache =
+        SharedFeatureCacheV2::new(/*maximum_entries*/ 2, /*maximum_bytes*/ 1024)
+            .expect("bounded cache");
     let samples: [(&str, &[i64; 32], &[i64; 4]); 2] = [
         (
             "fit:a761e5bf506a91e172492a3c023bdd9aa03e38d3e55fedcd684eaef6a6f154cf",
@@ -336,7 +358,12 @@ fn trained_linear_four_cell_parity_on_pinned_public_q24() {
             input_digest: Digest32::of_bytes(case_id.as_bytes()),
         };
         let snapshot = cache
-            .insert(/*now_ms*/ 1, identity, /*expires_at_ms*/ 900, Arc::from(feature.as_slice()))
+            .insert(
+                /*now_ms*/ 1,
+                identity,
+                /*expires_at_ms*/ 900,
+                Arc::from(feature.as_slice()),
+            )
             .expect("pinned public feature snapshot");
         let mut requests = Vec::new();
         for (index, head) in LEARNED_PUBLIC_HEAD_DIGESTS.iter().enumerate() {

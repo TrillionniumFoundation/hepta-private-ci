@@ -224,7 +224,9 @@ async fn run_lifecycle_is_fenced_and_command_deduplicated() {
         .await
         .expect("create run");
     let claimed = store
-        .claim_taskflow_run("run-1", &owner, /*now_ms*/ 20, /*lease_duration_ms*/ 1_000)
+        .claim_taskflow_run(
+            "run-1", &owner, /*now_ms*/ 20, /*lease_duration_ms*/ 1_000,
+        )
         .await
         .expect("claim run");
     assert_eq!(claimed.state, TaskFlowRunState::Queued);
@@ -362,7 +364,12 @@ async fn indeterminate_requires_explicit_receipt_reconcile() {
         .await
         .expect("create run");
     let claimed = store
-        .claim_taskflow_run("run-indeterminate", &owner, /*now_ms*/ 20, /*lease_duration_ms*/ 10)
+        .claim_taskflow_run(
+            "run-indeterminate",
+            &owner,
+            /*now_ms*/ 20,
+            /*lease_duration_ms*/ 10,
+        )
         .await
         .expect("claim run");
     let started = store
@@ -398,7 +405,12 @@ async fn indeterminate_requires_explicit_receipt_reconcile() {
     assert_eq!(indeterminate.state, TaskFlowRunState::Indeterminate);
     assert!(matches!(
         store
-            .claim_taskflow_run("run-indeterminate", &fence("owner-a", /*generation*/ 2), /*now_ms*/ 23, /*lease_duration_ms*/ 10)
+            .claim_taskflow_run(
+                "run-indeterminate",
+                &fence("owner-a", /*generation*/ 2),
+                /*now_ms*/ 23,
+                /*lease_duration_ms*/ 10
+            )
             .await,
         Err(TaskFlowError::Conflict(_))
     ));
@@ -447,7 +459,12 @@ async fn invalid_transition_does_not_advance_projection_or_event_tail() {
         .await
         .expect("create run");
     let claimed = store
-        .claim_taskflow_run("run-invalid", &owner, /*now_ms*/ 20, /*lease_duration_ms*/ 100)
+        .claim_taskflow_run(
+            "run-invalid",
+            &owner,
+            /*now_ms*/ 20,
+            /*lease_duration_ms*/ 100,
+        )
         .await
         .expect("claim run");
     let before = store
@@ -502,7 +519,12 @@ async fn command_writer_enforces_graph_resume_target_and_advances_current_node()
         .await
         .expect("create run");
     let claimed = store
-        .claim_taskflow_run("run-graph-writer", &owner, /*now_ms*/ 20, /*lease_duration_ms*/ 1_000)
+        .claim_taskflow_run(
+            "run-graph-writer",
+            &owner,
+            /*now_ms*/ 20,
+            /*lease_duration_ms*/ 1_000,
+        )
         .await
         .expect("claim run");
     let started = store
@@ -603,7 +625,12 @@ async fn taskflow_mutations_reject_corrupt_event_chain_before_replay_or_append()
         .await
         .expect("create run");
     let claimed = store
-        .claim_taskflow_run("run-corrupt-events", &owner, /*now_ms*/ 20, /*lease_duration_ms*/ 1_000)
+        .claim_taskflow_run(
+            "run-corrupt-events",
+            &owner,
+            /*now_ms*/ 20,
+            /*lease_duration_ms*/ 1_000,
+        )
         .await
         .expect("claim run");
     assert_eq!(claimed.revision, created.revision + 1);
@@ -652,7 +679,12 @@ async fn taskflow_mutations_reject_corrupt_event_chain_before_replay_or_append()
     ));
 
     let replay_claim = store
-        .claim_taskflow_run("run-corrupt-events", &owner, /*now_ms*/ 21, /*lease_duration_ms*/ 1_000)
+        .claim_taskflow_run(
+            "run-corrupt-events",
+            &owner,
+            /*now_ms*/ 21,
+            /*lease_duration_ms*/ 1_000,
+        )
         .await;
     assert!(matches!(
         replay_claim,
@@ -717,7 +749,12 @@ async fn taskflow_read_rejects_tampered_event_history() {
         .await
         .expect("create run");
     store
-        .claim_taskflow_run("run-read-tamper", &owner, /*now_ms*/ 20, /*lease_duration_ms*/ 1_000)
+        .claim_taskflow_run(
+            "run-read-tamper",
+            &owner,
+            /*now_ms*/ 20,
+            /*lease_duration_ms*/ 1_000,
+        )
         .await
         .expect("claim run");
 
@@ -854,7 +891,12 @@ async fn automation_opener_rejects_tampered_taskflow_event_history() {
         .await
         .expect("create run");
     store
-        .claim_taskflow_run("run-opener-tamper", &owner, /*now_ms*/ 20, /*lease_duration_ms*/ 1_000)
+        .claim_taskflow_run(
+            "run-opener-tamper",
+            &owner,
+            /*now_ms*/ 20,
+            /*lease_duration_ms*/ 1_000,
+        )
         .await
         .expect("claim run");
     let pool = inspection_pool(&fixture, &store).await;
@@ -903,7 +945,12 @@ async fn automation_opener_rejects_taskflow_event_generation_drift() {
         .await
         .expect("create run");
     store
-        .claim_taskflow_run("run-generation-drift", &owner, /*now_ms*/ 20, /*lease_duration_ms*/ 1_000)
+        .claim_taskflow_run(
+            "run-generation-drift",
+            &owner,
+            /*now_ms*/ 20,
+            /*lease_duration_ms*/ 1_000,
+        )
         .await
         .expect("claim run");
     let pool = inspection_pool(&fixture, &store).await;
@@ -951,7 +998,12 @@ async fn automation_opener_rejects_hash_valid_taskflow_event_fence_tamper() {
         .await
         .expect("create run");
     store
-        .claim_taskflow_run("run-fence-tamper", &owner, /*now_ms*/ 20, /*lease_duration_ms*/ 1_000)
+        .claim_taskflow_run(
+            "run-fence-tamper",
+            &owner,
+            /*now_ms*/ 20,
+            /*lease_duration_ms*/ 1_000,
+        )
         .await
         .expect("claim run");
 

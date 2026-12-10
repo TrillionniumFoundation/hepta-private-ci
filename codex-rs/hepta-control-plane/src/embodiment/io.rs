@@ -230,7 +230,10 @@ mod tests {
             AuthorityPosture::try_from_wire_bytes(&[0x01]),
             Err(codex_hepta_types::AuthorityPostureError::GrantRequested)
         );
-        assert_eq!(io.read_sensor(/*now_tick*/ 0).expect("sensor reread"), before);
+        assert_eq!(
+            io.read_sensor(/*now_tick*/ 0).expect("sensor reread"),
+            before
+        );
 
         assert_eq!(
             io.dispatch(TypedActuatorDispatchV1 {
@@ -240,7 +243,10 @@ mod tests {
             }),
             Err(EmbodimentIoError::ActuatorIdentityMismatch)
         );
-        assert_eq!(io.read_sensor(/*now_tick*/ 0).expect("sensor reread"), before);
+        assert_eq!(
+            io.read_sensor(/*now_tick*/ 0).expect("sensor reread"),
+            before
+        );
     }
 
     #[test]

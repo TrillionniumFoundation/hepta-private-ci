@@ -78,8 +78,14 @@ fn envelope() -> AuthoritativeSnapshotV1 {
         .unwrap_or_else(|error| panic!("valid snapshot: {error}"));
     let key =
         CognitiveSnapshotKeyV1::new(vector()).unwrap_or_else(|error| panic!("valid key: {error}"));
-    AuthoritativeSnapshotV1::new(id("provider:one"), key, snapshot, /*acquired_at_unix_ms*/ 5, /*lease_expires_unix_ms*/ 50)
-        .unwrap_or_else(|error| panic!("valid envelope: {error}"))
+    AuthoritativeSnapshotV1::new(
+        id("provider:one"),
+        key,
+        snapshot,
+        /*acquired_at_unix_ms*/ 5,
+        /*lease_expires_unix_ms*/ 50,
+    )
+    .unwrap_or_else(|error| panic!("valid envelope: {error}"))
 }
 
 fn contract_id(value: &str) -> ContractIdV1 {
@@ -149,8 +155,13 @@ fn authoritative_read_result() -> AuthoritativeReadResultV1 {
         },
         maximum_encoded_bytes: crate::MAX_ENCODED_READ_RESULT_BYTES_V2,
     };
-    read_authoritative(&provider, /*now_unix_ms*/ 10, acquisition_request(), request)
-        .unwrap_or_else(|error| panic!("authoritative read: {error}"))
+    read_authoritative(
+        &provider,
+        /*now_unix_ms*/ 10,
+        acquisition_request(),
+        request,
+    )
+    .unwrap_or_else(|error| panic!("authoritative read: {error}"))
 }
 
 fn acquisition_request() -> SnapshotAcquisitionRequestV1 {
@@ -194,8 +205,13 @@ fn authoritative_read_binds_provider_vector_and_query() {
         },
         maximum_encoded_bytes: crate::MAX_ENCODED_READ_RESULT_BYTES_V2,
     };
-    let result = read_authoritative(&provider, /*now_unix_ms*/ 10, acquisition_request(), request)
-        .unwrap_or_else(|error| panic!("authoritative read: {error}"));
+    let result = read_authoritative(
+        &provider,
+        /*now_unix_ms*/ 10,
+        acquisition_request(),
+        request,
+    )
+    .unwrap_or_else(|error| panic!("authoritative read: {error}"));
     assert_eq!(result.read_result.records().len(), 1);
     assert_eq!(
         result.generation_vector_digest,
@@ -251,7 +267,12 @@ fn provider_rejects_expired_deadline_and_wrong_read_snapshot() {
         maximum_encoded_bytes: crate::MAX_ENCODED_READ_RESULT_BYTES_V2,
     };
     assert_eq!(
-        read_authoritative(&provider, /*now_unix_ms*/ 10, acquisition_request(), request),
+        read_authoritative(
+            &provider,
+            /*now_unix_ms*/ 10,
+            acquisition_request(),
+            request
+        ),
         Err(SnapshotProviderError::ReadSnapshotMismatch)
     );
 }

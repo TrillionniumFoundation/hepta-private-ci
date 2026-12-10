@@ -345,7 +345,10 @@ mod tests {
     use super::*;
 
     fn fence(token: &str) -> CompactFence {
-        CompactFence::new(/*authority_epoch*/ 3, /*owner_epoch*/ 4, /*generation*/ 1, token).expect("fence")
+        CompactFence::new(
+            /*authority_epoch*/ 3, /*owner_epoch*/ 4, /*generation*/ 1, token,
+        )
+        .expect("fence")
     }
 
     fn checkpoint(fence: CompactFence) -> CompactCheckpoint {
@@ -368,7 +371,13 @@ mod tests {
                 Sha256Digest::for_bytes(b"model:h14"),
                 Sha256Digest::for_bytes(b"policy:h14"),
             ),
-            CompactLossReport::new(Vec::new(), /*omitted_span_count*/ 0, Vec::new(), /*semantic_loss_score_ppm*/ 0).expect("loss"),
+            CompactLossReport::new(
+                Vec::new(),
+                /*omitted_span_count*/ 0,
+                Vec::new(),
+                /*semantic_loss_score_ppm*/ 0,
+            )
+            .expect("loss"),
             /*checkpoint_revision*/ 0,
         )
         .expect("checkpoint")
@@ -443,7 +452,12 @@ mod tests {
             &turn_store,
             &lease,
             &executor,
-            LocalRehydrationHostInput::new("turn:h14", "op:h14", &checkpoint, /*expected_revision*/ 0),
+            LocalRehydrationHostInput::new(
+                "turn:h14",
+                "op:h14",
+                &checkpoint,
+                /*expected_revision*/ 0,
+            ),
         )
         .await
         .expect("runtime plan");
@@ -481,7 +495,12 @@ mod tests {
             &turn_store,
             &lease,
             &executor,
-            LocalRehydrationHostInput::new("turn:h14", "op:h14", &checkpoint, /*expected_revision*/ 0),
+            LocalRehydrationHostInput::new(
+                "turn:h14",
+                "op:h14",
+                &checkpoint,
+                /*expected_revision*/ 0,
+            ),
         )
         .await
         .expect("runtime plan");
@@ -517,7 +536,12 @@ mod tests {
             &turn_store,
             &stale,
             &executor,
-            LocalRehydrationHostInput::new("turn:h14", "op:h14", &current_checkpoint, /*expected_revision*/ 0),
+            LocalRehydrationHostInput::new(
+                "turn:h14",
+                "op:h14",
+                &current_checkpoint,
+                /*expected_revision*/ 0,
+            ),
         )
         .await
         .expect_err("stale fence must fail closed");
@@ -528,7 +552,11 @@ mod tests {
 
         let wrong_checkpoint = checkpoint(fence("wrong-fence"));
         let lease = match store
-            .acquire_local_lease("lease:h14-wrong-checkpoint", /*generation*/ 1, "h14-fence")
+            .acquire_local_lease(
+                "lease:h14-wrong-checkpoint",
+                /*generation*/ 1,
+                "h14-fence",
+            )
             .await
             .expect("matching lease")
         {
@@ -539,7 +567,12 @@ mod tests {
             &turn_store,
             &lease,
             &executor,
-            LocalRehydrationHostInput::new("turn:h14", "op:h14", &wrong_checkpoint, /*expected_revision*/ 0),
+            LocalRehydrationHostInput::new(
+                "turn:h14",
+                "op:h14",
+                &wrong_checkpoint,
+                /*expected_revision*/ 0,
+            ),
         )
         .await
         .expect_err("checkpoint fence must fail closed");
@@ -556,7 +589,12 @@ mod tests {
             &turn_store,
             &lease,
             &executor,
-            LocalRehydrationHostInput::new("turn:h14", "op:h14", &checkpoint, /*expected_revision*/ 0),
+            LocalRehydrationHostInput::new(
+                "turn:h14",
+                "op:h14",
+                &checkpoint,
+                /*expected_revision*/ 0,
+            ),
         )
         .await
         .expect("runtime plan");

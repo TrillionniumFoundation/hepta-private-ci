@@ -145,7 +145,9 @@ impl Experiment {
                 &decision_signing_payload_v2(&request).unwrap(),
             );
             let head = owner.witness_frontier().unwrap().anchor.chain_digest;
-            let receipt = owner.append_decision(head, request, &evidence, /*now*/ 50).unwrap();
+            let receipt = owner
+                .append_decision(head, request, &evidence, /*now*/ 50)
+                .unwrap();
             let mut result = outcome(
                 &format!("{label}.result"),
                 &format!("{label}.outcome"),

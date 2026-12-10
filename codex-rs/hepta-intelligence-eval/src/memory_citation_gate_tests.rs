@@ -266,7 +266,10 @@ impl Fixture {
         signed
     }
     fn check(&self) -> Result<VerifiedMemoryCitationGateV1, CitationAuditError> {
-        let signed = self.sign(/*index*/ 2, &memory_citation_census_payload_v1(&self.census)?);
+        let signed = self.sign(
+            /*index*/ 2,
+            &memory_citation_census_payload_v1(&self.census)?,
+        );
         verify_census(
             CensusContext {
                 selection: &self.selection,

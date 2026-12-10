@@ -412,8 +412,16 @@ mod tests {
 
     #[test]
     fn production_profile_rejects_missing_or_legacy_only_host() {
-        assert!(ServingProfile::Production.require_host(/*product_ready*/ false).is_err());
-        assert!(ServingProfile::Production.require_host(/*product_ready*/ true).is_ok());
+        assert!(
+            ServingProfile::Production
+                .require_host(/*product_ready*/ false)
+                .is_err()
+        );
+        assert!(
+            ServingProfile::Production
+                .require_host(/*product_ready*/ true)
+                .is_ok()
+        );
     }
 
     #[test]
@@ -422,12 +430,20 @@ mod tests {
             ServingProfile::parse(Some("development"), /*test_build*/ false),
             Ok(ServingProfile::Development)
         );
-        assert!(ServingProfile::Development.require_host(/*product_ready*/ false).is_ok());
+        assert!(
+            ServingProfile::Development
+                .require_host(/*product_ready*/ false)
+                .is_ok()
+        );
         assert_eq!(
             ServingProfile::parse(Some("test"), /*test_build*/ true),
             Ok(ServingProfile::Test)
         );
-        assert!(ServingProfile::Test.require_host(/*product_ready*/ false).is_ok());
+        assert!(
+            ServingProfile::Test
+                .require_host(/*product_ready*/ false)
+                .is_ok()
+        );
         assert!(ServingProfile::parse(Some("test"), /*test_build*/ false).is_err());
     }
 

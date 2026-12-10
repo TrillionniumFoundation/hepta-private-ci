@@ -106,7 +106,11 @@ async fn provider_policy_terminal_precedes_local_compaction_replacement() -> Res
     let test = builder.build(&server).await?;
 
     test.codex.submit(Op::Compact).await?;
-    timeout(Duration::from_secs(5), state.wait_for_terminal_count(/*expected*/ 1)).await?;
+    timeout(
+        Duration::from_secs(5),
+        state.wait_for_terminal_count(/*expected*/ 1),
+    )
+    .await?;
     assert_eq!(response_mock.requests().len(), 1);
     assert_eq!(state.begin_count.load(Ordering::SeqCst), 1);
     assert_eq!(state.completed_count.load(Ordering::SeqCst), 1);
@@ -173,7 +177,11 @@ async fn provider_policy_claims_each_remote_v2_compaction_retry() -> Result<()> 
     let test = builder.build(&server).await?;
 
     test.codex.submit(Op::Compact).await?;
-    timeout(Duration::from_secs(5), state.wait_for_terminal_count(/*expected*/ 1)).await?;
+    timeout(
+        Duration::from_secs(5),
+        state.wait_for_terminal_count(/*expected*/ 1),
+    )
+    .await?;
     assert_eq!(state.begin_count.load(Ordering::SeqCst), 1);
     assert_eq!(response_mock.requests().len(), 1);
     assert!(matches!(
@@ -185,7 +193,11 @@ async fn provider_policy_claims_each_remote_v2_compaction_retry() -> Result<()> 
     ));
 
     state.terminal_release.add_permits(1);
-    timeout(Duration::from_secs(5), state.wait_for_terminal_count(/*expected*/ 2)).await?;
+    timeout(
+        Duration::from_secs(5),
+        state.wait_for_terminal_count(/*expected*/ 2),
+    )
+    .await?;
     assert_eq!(state.begin_count.load(Ordering::SeqCst), 2);
     assert_eq!(response_mock.requests().len(), 2);
     assert_eq!(state.completed_count.load(Ordering::SeqCst), 1);
@@ -350,7 +362,11 @@ async fn provider_policy_claims_each_remote_v1_compaction_retry() -> Result<()> 
     state.set_active(/*active*/ true);
     test.codex.submit(Op::Compact).await?;
 
-    timeout(Duration::from_secs(5), state.wait_for_terminal_count(/*expected*/ 1)).await?;
+    timeout(
+        Duration::from_secs(5),
+        state.wait_for_terminal_count(/*expected*/ 1),
+    )
+    .await?;
     assert_eq!(state.begin_count.load(Ordering::SeqCst), 1);
     assert_eq!(compact_mock.requests().len(), 1);
     assert!(matches!(
@@ -363,7 +379,11 @@ async fn provider_policy_claims_each_remote_v1_compaction_retry() -> Result<()> 
     assert_compaction_replacement_pending(&test.codex).await;
 
     state.terminal_release.add_permits(1);
-    timeout(Duration::from_secs(5), state.wait_for_terminal_count(/*expected*/ 2)).await?;
+    timeout(
+        Duration::from_secs(5),
+        state.wait_for_terminal_count(/*expected*/ 2),
+    )
+    .await?;
     assert_eq!(state.begin_count.load(Ordering::SeqCst), 2);
     assert_eq!(compact_mock.requests().len(), 2);
     assert_eq!(state.completed_count.load(Ordering::SeqCst), 1);

@@ -355,7 +355,11 @@ async fn ephemeral_projection_round_trips_and_detects_projection_corruption() {
         .expect("append ephemeral intent");
     assert_eq!(
         store
-            .list_pending_provider_intents("thread-ephemeral", /*after_seq*/ 0, /*limit*/ 10)
+            .list_pending_provider_intents(
+                "thread-ephemeral",
+                /*after_seq*/ 0,
+                /*limit*/ 10
+            )
             .await
             .expect("read ephemeral pending intent")[0]
             .intent,

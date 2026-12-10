@@ -165,9 +165,13 @@ fn op_02_signed_applicability_requires_authenticated_independent_evaluator() {
     let certificate = applicability();
     let digest = validate_applicability_certificate(&certificate, /*now*/ 50).expect("structural");
     let signed = evidence(&auth_verifier, digest.as_array());
-    let admitted =
-        validate_applicability_with_signed_evidence_v2(&certificate, &signed, &auth_verifier, /*now*/ 50)
-            .expect("authenticated applicability");
+    let admitted = validate_applicability_with_signed_evidence_v2(
+        &certificate,
+        &signed,
+        &auth_verifier,
+        /*now*/ 50,
+    )
+    .expect("authenticated applicability");
     assert_eq!(admitted.certificate_digest, digest);
     assert!(!admitted.authority.grants_any());
 

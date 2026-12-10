@@ -143,7 +143,10 @@ fn ranking_fixture_with_outside_support(
     let union = build_candidate_union(
         &cue,
         &policy,
-        vec![candidate(/*number*/ 1, 1_i64 << 31), candidate(/*number*/ 2, 1_i64 << 30)],
+        vec![
+            candidate(/*number*/ 1, 1_i64 << 31),
+            candidate(/*number*/ 2, 1_i64 << 30),
+        ],
     )
     .expect("union");
     let mut nodes = Vec::new();
@@ -189,7 +192,9 @@ fn ranking_fixture_with_outside_support(
 
 #[test]
 fn ranking_ignores_outside_support_and_other_revisions_without_losing_coverage() {
-    let (union, mut policy, receipt) = ranking_fixture_with_outside_support(/*nodes_per_population*/ 1, /*supports_per_node*/ 8);
+    let (union, mut policy, receipt) = ranking_fixture_with_outside_support(
+        /*nodes_per_population*/ 1, /*supports_per_node*/ 8,
+    );
     let (eligible, selections) = select_engram_candidates(&union, &policy, &receipt);
     assert_eq!(eligible, vec![support(/*number*/ 1), support(/*number*/ 2)]);
     assert_eq!(
@@ -222,10 +227,15 @@ fn ranking_ignores_outside_support_and_other_revisions_without_losing_coverage()
 #[test]
 #[ignore = "explicit release ranking probe with out-of-cut support"]
 fn target_host_hnmf_ranking_reports_outside_support_latency() {
-    let (union, policy, receipt) =
-        ranking_fixture_with_outside_support(MAX_ACTIVE_PER_POPULATION, /*supports_per_node*/ 512);
+    let (union, policy, receipt) = ranking_fixture_with_outside_support(
+        MAX_ACTIVE_PER_POPULATION,
+        /*supports_per_node*/ 512,
+    );
     let expected = select_engram_candidates(&union, &policy, &receipt);
-    assert_eq!(expected.0, vec![support(/*number*/ 1), support(/*number*/ 2)]);
+    assert_eq!(
+        expected.0,
+        vec![support(/*number*/ 1), support(/*number*/ 2)]
+    );
     let mut micros = Vec::new();
     for _ in 0..20 {
         let started = std::time::Instant::now();
@@ -456,7 +466,8 @@ fn population_competition_never_exceeds_declared_active_bound() {
     dynamics.maximum_active_nodes = 8;
     dynamics.lateral_inhibition = FixedQ32::ZERO;
 
-    let union = build_candidate_union(&cue, &retrieval_policy(/*maximum_results*/ 16), candidates).expect("union");
+    let union = build_candidate_union(&cue, &retrieval_policy(/*maximum_results*/ 16), candidates)
+        .expect("union");
     let receipt = settle_engram(&cue, &union, &snapshot, &dynamics).expect("settle");
     assert_eq!(receipt.active_nodes.len(), 8);
     assert_eq!(receipt.resources.active_nodes, 8);
@@ -497,8 +508,14 @@ fn active_contradiction_forces_abstention() {
     .expect("snapshot");
     let mut dynamics = EngramDynamicsPolicyV1::product_default().expect("policy");
     dynamics.lateral_inhibition = FixedQ32::ZERO;
-    let packet = recall_with_engram(&cue, &retrieval_policy(/*maximum_results*/ 2), candidates, &snapshot, &dynamics)
-        .expect("recall");
+    let packet = recall_with_engram(
+        &cue,
+        &retrieval_policy(/*maximum_results*/ 2),
+        candidates,
+        &snapshot,
+        &dynamics,
+    )
+    .expect("recall");
     assert_eq!(
         packet.disposition,
         RecallDispositionV1::Abstained(RecallAbstentionReasonV1::ContradictoryEvidence)

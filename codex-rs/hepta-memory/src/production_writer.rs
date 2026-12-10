@@ -1649,8 +1649,12 @@ impl ProductionCognitiveMutation for ProductionCognitiveMutationCapability {
     ) -> ProductionCognitiveMutationFuture<'a> {
         Box::pin(async move {
             self.writer.verify_current_authority().await?;
-            let prepared =
-                self.prepare_semantic_mutation("remember", source, /*expected_predecessor_revision*/ None, &(draft, facts))?;
+            let prepared = self.prepare_semantic_mutation(
+                "remember",
+                source,
+                /*expected_predecessor_revision*/ None,
+                &(draft, facts),
+            )?;
             let mut transaction = self
                 .writer
                 .store()
@@ -2738,9 +2742,15 @@ mod tests {
         let lease_id = "production:h4:semantic-capability";
 
         let legacy = Arc::new(
-            ProductionDurableWriter::open(store.clone(), auth.clone(), &AllowVerifier, lease_id, /*generation*/ 1)
-                .await
-                .unwrap(),
+            ProductionDurableWriter::open(
+                store.clone(),
+                auth.clone(),
+                &AllowVerifier,
+                lease_id,
+                /*generation*/ 1,
+            )
+            .await
+            .unwrap(),
         );
         assert!(matches!(
             legacy.cognitive_mutation_capability(),
@@ -2945,10 +2955,15 @@ mod tests {
             ProductionWriterError::AuthorityRejected(_)
         ));
 
-        let writer =
-            ProductionDurableWriter::open(store, auth, &AllowVerifier, "production:h4:test", /*generation*/ 1)
-                .await
-                .unwrap();
+        let writer = ProductionDurableWriter::open(
+            store,
+            auth,
+            &AllowVerifier,
+            "production:h4:test",
+            /*generation*/ 1,
+        )
+        .await
+        .unwrap();
         let queued = writer
             .admit("occurrence:1", "memory.write", "{\"x\":1}")
             .await
@@ -2973,10 +2988,15 @@ mod tests {
         let store = store(&temp).await;
         let owner = store.owner_agent_id().clone();
         let auth = authority(owner);
-        let writer =
-            ProductionDurableWriter::open(store, auth, &AllowVerifier, "production:h4:unknown", /*generation*/ 1)
-                .await
-                .unwrap();
+        let writer = ProductionDurableWriter::open(
+            store,
+            auth,
+            &AllowVerifier,
+            "production:h4:unknown",
+            /*generation*/ 1,
+        )
+        .await
+        .unwrap();
         let queued = writer
             .admit("occurrence:unknown", "memory.write", "payload")
             .await
@@ -3196,10 +3216,15 @@ mod tests {
             .await
             .unwrap();
         drop(writer);
-        let reopened =
-            ProductionDurableWriter::open(store, auth, &AllowVerifier, "production:h4:restart", /*generation*/ 1)
-                .await
-                .unwrap();
+        let reopened = ProductionDurableWriter::open(
+            store,
+            auth,
+            &AllowVerifier,
+            "production:h4:restart",
+            /*generation*/ 1,
+        )
+        .await
+        .unwrap();
         let replay = reopened
             .admit("occurrence:restart", "memory.write", "payload")
             .await
@@ -3216,10 +3241,15 @@ mod tests {
         let owner = store.owner_agent_id().clone();
         let auth = authority(owner);
         let lease_id = "production:h4:single-writer";
-        let first =
-            ProductionDurableWriter::open(store.clone(), auth.clone(), &AllowVerifier, lease_id, /*generation*/ 1)
-                .await
-                .unwrap();
+        let first = ProductionDurableWriter::open(
+            store.clone(),
+            auth.clone(),
+            &AllowVerifier,
+            lease_id,
+            /*generation*/ 1,
+        )
+        .await
+        .unwrap();
         first
             .admit("occurrence:single-writer", "memory.write", "payload")
             .await
@@ -3244,9 +3274,14 @@ mod tests {
         .await
         .unwrap();
         assert!(store.is_same_local_store(&second_store));
-        let second =
-            ProductionDurableWriter::open(second_store, auth.clone(), &AllowVerifier, lease_id, /*generation*/ 1)
-                .await;
+        let second = ProductionDurableWriter::open(
+            second_store,
+            auth.clone(),
+            &AllowVerifier,
+            lease_id,
+            /*generation*/ 1,
+        )
+        .await;
         assert!(matches!(second, Err(ProductionWriterError::WriterBusy)));
         let head = store.inspect_local_lease_head(lease_id).await.unwrap();
         assert_eq!(head.disposition, LocalLeaseHeadDisposition::Active);
@@ -3255,9 +3290,15 @@ mod tests {
         // A normal close releases the OS lock, while the append-only lease
         // remains replayable for the next owner handle.
         drop(first);
-        let reopened = ProductionDurableWriter::open(store, auth, &AllowVerifier, lease_id, /*generation*/ 1)
-            .await
-            .unwrap();
+        let reopened = ProductionDurableWriter::open(
+            store,
+            auth,
+            &AllowVerifier,
+            lease_id,
+            /*generation*/ 1,
+        )
+        .await
+        .unwrap();
         let replay = reopened
             .admit("occurrence:single-writer", "memory.write", "payload")
             .await
@@ -3489,9 +3530,14 @@ mod tests {
                 .unwrap(),
         )
         .unwrap();
-        let rebound_result =
-            ProductionDurableWriter::open(store.clone(), rebound, &AllowVerifier, lease_id, /*generation*/ 1)
-                .await;
+        let rebound_result = ProductionDurableWriter::open(
+            store.clone(),
+            rebound,
+            &AllowVerifier,
+            lease_id,
+            /*generation*/ 1,
+        )
+        .await;
         assert!(matches!(
             rebound_result,
             Err(ProductionWriterError::StaleReceipt)
@@ -3561,8 +3607,14 @@ mod takeover_regression_tests {
         let store = test_store(&temp).await;
         let owner = store.owner_agent_id().clone();
         let old_expiry = now_unix_seconds().expect("clock") + 2;
-        let old_authority =
-            authority_for(owner.clone(), b"grant-old", /*authority_epoch*/ 9, /*owner_epoch*/ 40, old_expiry, b"token-old");
+        let old_authority = authority_for(
+            owner.clone(),
+            b"grant-old",
+            /*authority_epoch*/ 9,
+            /*owner_epoch*/ 40,
+            old_expiry,
+            b"token-old",
+        );
         let old = ProductionDurableWriter::open(
             store.clone(),
             old_authority,

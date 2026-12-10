@@ -35,13 +35,19 @@ async fn issuer_rotation_revocation_and_retirement_are_monotonic() {
     let new_key = SigningKey::from_bytes(&[12; 32]);
     let issuer_id = id("issuer:operator");
     let first = store
-        .enroll_issuer(IssuerPurpose::Message, spec("issuer:operator", /*epoch*/ 1, &old_key))
+        .enroll_issuer(
+            IssuerPurpose::Message,
+            spec("issuer:operator", /*epoch*/ 1, &old_key),
+        )
         .await
         .expect("enroll issuer");
     assert_eq!(first.state, IssuerLifecycleState::Active);
     assert!(
         !store
-            .message_issuer(&issuer_id, Generation::new(/*value*/ 1).expect("generation"))
+            .message_issuer(
+                &issuer_id,
+                Generation::new(/*value*/ 1).expect("generation")
+            )
             .await
             .expect("registration")
             .revoked
@@ -59,7 +65,10 @@ async fn issuer_rotation_revocation_and_retirement_are_monotonic() {
     assert_eq!(second.key_epoch.get(), 2);
     assert!(
         store
-            .message_issuer(&issuer_id, Generation::new(/*value*/ 1).expect("generation"))
+            .message_issuer(
+                &issuer_id,
+                Generation::new(/*value*/ 1).expect("generation")
+            )
             .await
             .expect("old registration")
             .revoked
@@ -106,7 +115,10 @@ async fn trusted_time_requires_an_active_registered_signer() {
     let (_root, store) = store().await;
     let key = SigningKey::from_bytes(&[13; 32]);
     store
-        .enroll_issuer(IssuerPurpose::TrustedTime, spec("issuer:time", /*epoch*/ 1, &key))
+        .enroll_issuer(
+            IssuerPurpose::TrustedTime,
+            spec("issuer:time", /*epoch*/ 1, &key),
+        )
         .await
         .expect("enroll time issuer");
     let claims = TrustedTimeAttestationClaims {

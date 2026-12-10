@@ -486,7 +486,8 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
         drive_q24: vec![Q24, Q24 / 2, 0, 0, 0],
         prediction_q24: vec![0; 5],
     };
-    let (_, neural_receipt) = sparse_tick(&neural_config, &neural_tick, /*previous*/ None).expect("neural tick");
+    let (_, neural_receipt) =
+        sparse_tick(&neural_config, &neural_tick, /*previous*/ None).expect("neural tick");
 
     let prompt_registry = digest("prompt-registry");
     let prompt_request = OptimizationRequest {

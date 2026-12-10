@@ -521,8 +521,12 @@ fn named_agentd_pipeline_stages_exact_registry_bytes_for_app_server_host() {
     let registry_root = temporary.path().join("prompt-registry");
     let runtime_root = temporary.path().join("prompt-runtime");
     let authority_root = temporary.path().join("prompt-authority");
-    let pipeline = AgentdPromptPipelineOwner::open_state_dirs(&registry_root, &runtime_root, /*maximum_registry_records*/ 64)
-        .unwrap_or_else(|error| panic!("pipeline owner: {error}"));
+    let pipeline = AgentdPromptPipelineOwner::open_state_dirs(
+        &registry_root,
+        &runtime_root,
+        /*maximum_registry_records*/ 64,
+    )
+    .unwrap_or_else(|error| panic!("pipeline owner: {error}"));
     let payload = b"Inspect evidence before mutation.";
     let factor = PromptFactor {
         factor_id: id("factor:agentd-product"),

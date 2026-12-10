@@ -284,8 +284,14 @@ mod tests {
 
         registry.revoke("fleet-issue-one", /*expected_revision*/ 1, [9; 32])?;
         assert_eq!(
-            port.issue(&mut ledger, "fleet-issue-one", /*expected_lease_revision*/ 2, /*now_ms*/ 2_001, grant)
-                .err(),
+            port.issue(
+                &mut ledger,
+                "fleet-issue-one",
+                /*expected_lease_revision*/ 2,
+                /*now_ms*/ 2_001,
+                grant
+            )
+            .err(),
             Some(FleetAuthorityError::Authority(AuthorityLeaseError::Revoked))
         );
         Ok(())

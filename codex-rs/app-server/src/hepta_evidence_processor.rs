@@ -203,7 +203,8 @@ mod tests {
 
     #[tokio::test]
     async fn disabled_product_does_not_expose_hepta_evidence() {
-        let processor = HeptaEvidenceRequestProcessor::new(/*enabled*/ false, /*state_db*/ None);
+        let processor =
+            HeptaEvidenceRequestProcessor::new(/*enabled*/ false, /*state_db*/ None);
         let error = processor
             .summary_read(HeptaEvidenceSummaryReadParams {})
             .await
@@ -213,7 +214,8 @@ mod tests {
 
     #[tokio::test]
     async fn enabled_product_without_state_runtime_fails_closed() {
-        let processor = HeptaEvidenceRequestProcessor::new(/*enabled*/ true, /*state_db*/ None);
+        let processor =
+            HeptaEvidenceRequestProcessor::new(/*enabled*/ true, /*state_db*/ None);
         let error = processor
             .summary_read(HeptaEvidenceSummaryReadParams {})
             .await
@@ -232,7 +234,8 @@ mod tests {
             .expect("initialize state runtime");
         let evidence_path = temp.path().join("hepta_evidence_2.sqlite");
         assert!(!evidence_path.exists());
-        let processor = HeptaEvidenceRequestProcessor::new(/*enabled*/ true, Some(state_db.clone()));
+        let processor =
+            HeptaEvidenceRequestProcessor::new(/*enabled*/ true, Some(state_db.clone()));
 
         let error = processor
             .summary_read(HeptaEvidenceSummaryReadParams {})
@@ -257,7 +260,8 @@ mod tests {
         let evidence_store = HeptaEvidenceStore::open(state_db.sqlite())
             .await
             .expect("explicitly compose the evidence store");
-        let processor = HeptaEvidenceRequestProcessor::new(/*enabled*/ true, Some(state_db.clone()));
+        let processor =
+            HeptaEvidenceRequestProcessor::new(/*enabled*/ true, Some(state_db.clone()));
 
         let summary = processor
             .summary_read(HeptaEvidenceSummaryReadParams {})
@@ -295,7 +299,8 @@ mod tests {
 
     #[tokio::test]
     async fn disabled_product_does_not_expose_historical_evidence() {
-        let processor = HeptaEvidenceRequestProcessor::new(/*enabled*/ false, /*state_db*/ None);
+        let processor =
+            HeptaEvidenceRequestProcessor::new(/*enabled*/ false, /*state_db*/ None);
         let error = processor
             .historical_read(HeptaHistoricalEvidenceReadParams {
                 family: HeptaHistoricalEvidenceFamily::GovernanceAction,
@@ -308,7 +313,8 @@ mod tests {
 
     #[tokio::test]
     async fn historical_evidence_rejects_malformed_exact_id_before_store_open() {
-        let processor = HeptaEvidenceRequestProcessor::new(/*enabled*/ true, /*state_db*/ None);
+        let processor =
+            HeptaEvidenceRequestProcessor::new(/*enabled*/ true, /*state_db*/ None);
         let error = processor
             .historical_read(HeptaHistoricalEvidenceReadParams {
                 family: HeptaHistoricalEvidenceFamily::ProviderAttempt,
@@ -321,7 +327,8 @@ mod tests {
 
     #[tokio::test]
     async fn historical_evidence_rejects_cross_family_id_before_store_open() {
-        let processor = HeptaEvidenceRequestProcessor::new(/*enabled*/ true, /*state_db*/ None);
+        let processor =
+            HeptaEvidenceRequestProcessor::new(/*enabled*/ true, /*state_db*/ None);
         let error = processor
             .historical_read(HeptaHistoricalEvidenceReadParams {
                 family: HeptaHistoricalEvidenceFamily::ProviderAttempt,
@@ -334,7 +341,8 @@ mod tests {
 
     #[tokio::test]
     async fn valid_historical_selector_reaches_store_and_fails_closed_without_runtime() {
-        let processor = HeptaEvidenceRequestProcessor::new(/*enabled*/ true, /*state_db*/ None);
+        let processor =
+            HeptaEvidenceRequestProcessor::new(/*enabled*/ true, /*state_db*/ None);
         let error = processor
             .historical_read(HeptaHistoricalEvidenceReadParams {
                 family: HeptaHistoricalEvidenceFamily::GovernanceAction,

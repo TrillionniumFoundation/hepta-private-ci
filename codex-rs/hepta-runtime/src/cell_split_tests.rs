@@ -484,7 +484,9 @@ fn retained_journal_rejects_changed_plan_or_handoff_before_and_after_commit() {
         .expect("original binding remains usable");
         assert_eq!(reopened.state(), &expected_state);
         if !committed {
-            let snapshot = reopened.snapshot(generation(/*value*/ 7)).expect("cold snapshot");
+            let snapshot = reopened
+                .snapshot(generation(/*value*/ 7))
+                .expect("cold snapshot");
             reopened
                 .migrate(&snapshot, generation(/*value*/ 7), generation(/*value*/ 8))
                 .expect("cold migration");
@@ -726,8 +728,16 @@ fn audit_directory_sync_error_quarantines_prepare() {
     assert!(owner.is_quarantined());
     assert_eq!(owner.journal_head(), acknowledged_head);
     let bytes = fs::read(&path).expect("published prepared envelope");
-    assert!(owner.migrate(&[], generation(/*value*/ 7), generation(/*value*/ 8)).is_err());
-    assert!(owner.rollback(&[], generation(/*value*/ 7), generation(/*value*/ 8)).is_err());
+    assert!(
+        owner
+            .migrate(&[], generation(/*value*/ 7), generation(/*value*/ 8))
+            .is_err()
+    );
+    assert!(
+        owner
+            .rollback(&[], generation(/*value*/ 7), generation(/*value*/ 8))
+            .is_err()
+    );
     assert_eq!(
         fs::read(&path).expect("no retry from uncertain owner"),
         bytes

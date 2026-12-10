@@ -953,7 +953,12 @@ mod tests {
             .context("create run")?;
         let claimed = fixture
             .store
-            .claim_taskflow_run(&intent.run_id, &fence, now_ms + 1, /*lease_duration_ms*/ 60_000)
+            .claim_taskflow_run(
+                &intent.run_id,
+                &fence,
+                now_ms + 1,
+                /*lease_duration_ms*/ 60_000,
+            )
             .await
             .context("claim run")?;
         fixture
@@ -1058,7 +1063,10 @@ mod tests {
         let file = root.join("config.json");
         fs::write(&file, b"data")?;
         fs::set_permissions(&file, fs::Permissions::from_mode(0o600))?;
-        assert_eq!(super::read_protected_file(&file, /*max_bytes*/ 4, "config")?, b"data");
+        assert_eq!(
+            super::read_protected_file(&file, /*max_bytes*/ 4, "config")?,
+            b"data"
+        );
         assert!(super::read_protected_file(&file, /*max_bytes*/ 3, "config").is_err());
         assert!(super::read_protected_file(&root, /*max_bytes*/ 4, "config").is_err());
         let link = root.join("link.json");

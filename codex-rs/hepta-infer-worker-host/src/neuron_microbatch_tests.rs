@@ -88,7 +88,13 @@ fn heads() -> Vec<NeuronBatchHeadV1> {
 }
 
 fn plan() -> NeuronMicrobatchPlanV1 {
-    NeuronMicrobatchPlanV1::freeze(id("worker.1"), snapshot(), /*deadline_unix_ms*/ 2_000, heads()).expect("plan")
+    NeuronMicrobatchPlanV1::freeze(
+        id("worker.1"),
+        snapshot(),
+        /*deadline_unix_ms*/ 2_000,
+        heads(),
+    )
+    .expect("plan")
 }
 
 fn make_worker(fixture: &Fixture) -> NeuronMicrobatchWorkerV1 {
@@ -179,16 +185,25 @@ fn rejects_generation_deadline_and_duplicate_reservations_before_backend() {
     let mut duplicate = heads();
     duplicate[1].reservation_id = duplicate[0].reservation_id.clone();
     assert!(matches!(
-        NeuronMicrobatchPlanV1::freeze(id("worker.1"), snapshot(), /*deadline_unix_ms*/ 3_000, duplicate),
+        NeuronMicrobatchPlanV1::freeze(
+            id("worker.1"),
+            snapshot(),
+            /*deadline_unix_ms*/ 3_000,
+            duplicate
+        ),
         Err(NeuronMicrobatchErrorV1::DuplicateReservation)
     ));
     let mut other_identity = snapshot().identity().clone();
     other_identity.generation = Generation::new(/*value*/ 2).expect("gen2");
     let different = NeuronFrozenFeatureV1::freeze(other_identity, vec![11, 22, 33])
         .expect("new generation snapshot");
-    let alternate =
-        NeuronMicrobatchPlanV1::freeze(id("worker.1"), Arc::new(different), /*deadline_unix_ms*/ 3_000, heads())
-            .expect("plan");
+    let alternate = NeuronMicrobatchPlanV1::freeze(
+        id("worker.1"),
+        Arc::new(different),
+        /*deadline_unix_ms*/ 3_000,
+        heads(),
+    )
+    .expect("plan");
     assert!(matches!(
         worker.run_reference(
             /*now_unix_ms*/ 1_000,

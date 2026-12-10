@@ -339,7 +339,9 @@ mod tests {
                 authority_epoch: 9,
                 sample_count: 12,
                 baseline_bps: 7_000,
-                features: vec![NeuronFeature::new("success", /*value_bps*/ 9_000).expect("feature")],
+                features: vec![
+                    NeuronFeature::new("success", /*value_bps*/ 9_000).expect("feature"),
+                ],
             },
             neuron_parameter: NeuronParameter::RetrievalWeightBps,
             intuition: crate::IntuitionShadowInput {

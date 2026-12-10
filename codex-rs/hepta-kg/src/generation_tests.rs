@@ -138,9 +138,11 @@ fn incomplete_generation_and_wrong_predecessor_cannot_publish() {
         Err(KnowledgeGenerationErrorV2::IncompleteSourceCut)
     );
 
-    let candidate =
-        build_complete_generation(generation(/*value*/ 2), input(vec![node("a", "a")], Vec::new()))
-            .unwrap_or_else(|error| panic!("valid candidate: {error}"));
+    let candidate = build_complete_generation(
+        generation(/*value*/ 2),
+        input(vec![node("a", "a")], Vec::new()),
+    )
+    .unwrap_or_else(|error| panic!("valid candidate: {error}"));
     assert_eq!(
         publish_generation(/*predecessor*/ None, &candidate),
         Err(KnowledgeGenerationErrorV2::InvalidPredecessor)
@@ -273,8 +275,11 @@ fn composed_owner_can_retain_more_than_sixty_four_supports() {
     canonical.supports = (1..=65)
         .map(|index| support(&format!("shared-{index}"), /*tombstoned*/ false))
         .collect();
-    let generation = build_complete_generation(generation(/*value*/ 1), input(vec![canonical], Vec::new()))
-        .unwrap_or_else(|error| panic!("65 explicit supports remain within owner bounds: {error}"));
+    let generation =
+        build_complete_generation(generation(/*value*/ 1), input(vec![canonical], Vec::new()))
+            .unwrap_or_else(|error| {
+                panic!("65 explicit supports remain within owner bounds: {error}")
+            });
     assert_eq!(generation.nodes[0].supports.len(), 65);
 }
 
@@ -652,9 +657,11 @@ fn complete_source_cut_can_revoke_an_endpoint_and_its_last_edge_support_together
         Err(KnowledgeGenerationErrorV2::UnknownEdgeNode),
     );
     revoked_edge.supports[0].tombstoned = true;
-    let expected =
-        build_complete_generation(generation(/*value*/ 1), input(vec![active_node.clone()], Vec::new()))
-            .expect("graph after the two removals");
+    let expected = build_complete_generation(
+        generation(/*value*/ 1),
+        input(vec![active_node.clone()], Vec::new()),
+    )
+    .expect("graph after the two removals");
     assert_eq!(
         build_complete_generation(
             generation(/*value*/ 1),

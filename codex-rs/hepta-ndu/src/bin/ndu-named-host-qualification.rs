@@ -62,7 +62,8 @@ fn main() -> Result<(), Box<dyn Error>> {
         let profile = hot.profile.clone();
         let policy = hot.policy.clone();
         let started = Instant::now();
-        let receipt = evaluate_candidates_with_policy(set, profile, /*scalarization*/ None, policy)?;
+        let receipt =
+            evaluate_candidates_with_policy(set, profile, /*scalarization*/ None, policy)?;
         let elapsed = started.elapsed().as_micros();
         if receipt.base.evaluated_candidates.len() != HOT_CANDIDATES {
             return Err("hot-path candidate coverage drift".into());
@@ -78,8 +79,12 @@ fn main() -> Result<(), Box<dyn Error>> {
         MAX_RISK_RESOURCE_AXES,
     )?;
     let max_started = Instant::now();
-    let max_receipt =
-        evaluate_candidates_with_policy(maximum.set, maximum.profile, /*scalarization*/ None, maximum.policy)?;
+    let max_receipt = evaluate_candidates_with_policy(
+        maximum.set,
+        maximum.profile,
+        /*scalarization*/ None,
+        maximum.policy,
+    )?;
     let max_capacity_micros = max_started.elapsed().as_micros();
     if max_receipt.base.evaluated_candidates.len() != MAX_CANDIDATES {
         return Err("maximum candidate coverage drift".into());

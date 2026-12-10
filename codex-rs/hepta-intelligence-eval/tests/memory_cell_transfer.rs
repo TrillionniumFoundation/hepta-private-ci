@@ -39,7 +39,8 @@ fn cluster_intervals_do_not_count_copied_episodes_as_new_evidence() {
 fn report_never_promotes_a_fixture_and_contains_all_controls() {
     let rows = data::parse(&data::smoke_corpus()).unwrap();
     let arms = controls::train_arms(&rows).unwrap();
-    let text = report::experiment_report(&arms, &rows, /*corpus_bytes*/ 123, /*smoke*/ true).unwrap();
+    let text =
+        report::experiment_report(&arms, &rows, /*corpus_bytes*/ 123, /*smoke*/ true).unwrap();
     assert!(text.contains("\"production_qualified\":false"));
     assert!(text.contains("\"citation_entailment_precision\":null"));
     assert_eq!(text.matches("\"arm\":").count(), 7);
@@ -51,7 +52,11 @@ fn clean_agent_transfer_uses_only_immutable_parameters_in_a_new_process() {
     let rows = data::parse(&data::smoke_corpus()).unwrap();
     let mut bundle = model::Bundle::new("lab-public".into(), &[4, 4]).unwrap();
     bundle
-        .train(&rows, &mut model::Meter::default(), /*ceiling*/ 1_000_000)
+        .train(
+            &rows,
+            &mut model::Meter::default(),
+            /*ceiling*/ 1_000_000,
+        )
         .unwrap();
     let dir = std::env::temp_dir().join(format!("hepta-clean-agent-{}", std::process::id()));
     fs::create_dir(&dir).unwrap();

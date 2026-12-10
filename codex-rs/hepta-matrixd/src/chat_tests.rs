@@ -116,7 +116,12 @@ async fn local_ingress_rejects_wrong_agent_generation_and_fenced_health() {
             stream.get_mut().write_all(&bytes).await.unwrap();
         });
         let result = AgentChatSession::connect(
-            MatrixAgentdConnectArgs::new(socket, expected.clone(), /*spawn_generation*/ 7, "fixture"),
+            MatrixAgentdConnectArgs::new(
+                socket,
+                expected.clone(),
+                /*spawn_generation*/ 7,
+                "fixture",
+            ),
             "p".into(),
             AbsolutePathBuf::from_absolute_path("/fixture").unwrap(),
             "frontend-session".into(),

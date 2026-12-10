@@ -667,7 +667,9 @@ mod tests {
             ),
         );
         let mut verifier = verifier(&key);
-        let verified = verifier.verify(&signed, &quarantine, /*now_unix_ms*/ 2_000).unwrap();
+        let verified = verifier
+            .verify(&signed, &quarantine, /*now_unix_ms*/ 2_000)
+            .unwrap();
         assert_eq!(
             verified.resolution().disposition,
             QuarantineResolutionDispositionV1::TerminalObserved
@@ -720,7 +722,9 @@ mod tests {
             ),
         );
         let mut verifier = verifier(&key);
-        verifier.verify(&first, &quarantine, /*now_unix_ms*/ 2_000).unwrap();
+        verifier
+            .verify(&first, &quarantine, /*now_unix_ms*/ 2_000)
+            .unwrap();
         let mut second = resolution(
             &quarantine,
             QuarantineResolutionDispositionV1::AbandonWithoutReplay,

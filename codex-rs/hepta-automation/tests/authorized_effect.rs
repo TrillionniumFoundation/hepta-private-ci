@@ -263,7 +263,12 @@ async fn prepared_effect_store_for(
         .await
         .expect("create run");
     let claimed = store
-        .claim_taskflow_run("authorized-effect-run", &owner, /*now_ms*/ 20, /*lease_duration_ms*/ 1_000)
+        .claim_taskflow_run(
+            "authorized-effect-run",
+            &owner,
+            /*now_ms*/ 20,
+            /*lease_duration_ms*/ 1_000,
+        )
         .await
         .expect("claim run");
     let started = store
@@ -1102,7 +1107,12 @@ async fn proven_pre_contact_failure_never_blindly_redispatches_same_attempt() {
         .expect("settled run");
     assert!(matches!(
         store
-            .claim_taskflow_run(&effect.run_id, &new_owner, /*now_ms*/ 31, /*lease_duration_ms*/ 1_000)
+            .claim_taskflow_run(
+                &effect.run_id,
+                &new_owner,
+                /*now_ms*/ 31,
+                /*lease_duration_ms*/ 1_000
+            )
             .await,
         Err(TaskFlowError::StaleFence)
     ));
@@ -1117,7 +1127,12 @@ async fn proven_pre_contact_failure_never_blindly_redispatches_same_attempt() {
     );
     new_owner.generation += 1;
     store
-        .claim_taskflow_run(&effect.run_id, &new_owner, /*now_ms*/ 32, /*lease_duration_ms*/ 1_000)
+        .claim_taskflow_run(
+            &effect.run_id,
+            &new_owner,
+            /*now_ms*/ 32,
+            /*lease_duration_ms*/ 1_000,
+        )
         .await
         .expect("claim with the next owner epoch");
     assert_eq!(

@@ -547,7 +547,10 @@ mod tests {
     use super::*;
 
     fn fence(token: &str) -> CompactFence {
-        CompactFence::new(/*authority_epoch*/ 3, /*owner_epoch*/ 4, /*generation*/ 1, token).expect("fence")
+        CompactFence::new(
+            /*authority_epoch*/ 3, /*owner_epoch*/ 4, /*generation*/ 1, token,
+        )
+        .expect("fence")
     }
 
     fn unix_seconds() -> u64 {
@@ -577,7 +580,13 @@ mod tests {
                 Sha256Digest::for_bytes(b"model:h15"),
                 Sha256Digest::for_bytes(b"policy:h15"),
             ),
-            CompactLossReport::new(Vec::new(), /*omitted_span_count*/ 0, Vec::new(), /*semantic_loss_score_ppm*/ 0).expect("loss"),
+            CompactLossReport::new(
+                Vec::new(),
+                /*omitted_span_count*/ 0,
+                Vec::new(),
+                /*semantic_loss_score_ppm*/ 0,
+            )
+            .expect("loss"),
             /*checkpoint_revision*/ 0,
         )
         .expect("checkpoint")
@@ -654,7 +663,12 @@ mod tests {
             &turn_store,
             &lease,
             &executor,
-            LocalRehydrationHostInput::new("turn:h15", "op:h15", &checkpoint, /*expected_revision*/ 0),
+            LocalRehydrationHostInput::new(
+                "turn:h15",
+                "op:h15",
+                &checkpoint,
+                /*expected_revision*/ 0,
+            ),
         )
         .await
         .expect("replay plan");
@@ -732,7 +746,12 @@ mod tests {
             &turn_store,
             &lease,
             &executor,
-            LocalRehydrationHostInput::new("turn:h15", "op:h15", &checkpoint, /*expected_revision*/ 0),
+            LocalRehydrationHostInput::new(
+                "turn:h15",
+                "op:h15",
+                &checkpoint,
+                /*expected_revision*/ 0,
+            ),
         )
         .await
         .expect("replay plan");
@@ -943,7 +962,12 @@ mod tests {
             &turn_store,
             &lease,
             &executor,
-            LocalRehydrationHostInput::new("turn:h15-expiry", "op:h15-expiry", &checkpoint, /*expected_revision*/ 0),
+            LocalRehydrationHostInput::new(
+                "turn:h15-expiry",
+                "op:h15-expiry",
+                &checkpoint,
+                /*expected_revision*/ 0,
+            ),
         )
         .await
         .expect_err("H14 must reject expired active lease");
@@ -991,11 +1015,22 @@ mod tests {
             &turn_store,
             &lease,
             &executor,
-            LocalRehydrationHostInput::new("turn:h15", "op:h15", &checkpoint, /*expected_revision*/ 0),
+            LocalRehydrationHostInput::new(
+                "turn:h15",
+                "op:h15",
+                &checkpoint,
+                /*expected_revision*/ 0,
+            ),
         )
         .await
         .expect("runtime plan");
-        let stale = CompactFence::new(/*authority_epoch*/ 3, /*owner_epoch*/ 4, /*generation*/ 2, "next-fence").expect("stale fence");
+        let stale = CompactFence::new(
+            /*authority_epoch*/ 3,
+            /*owner_epoch*/ 4,
+            /*generation*/ 2,
+            "next-fence",
+        )
+        .expect("stale fence");
         let error =
             consume_local_rehydration_runtime_plan(&runtime, "turn:h15", lease.lease_id(), &stale)
                 .expect_err("stale fence must fail closed");
@@ -1098,8 +1133,15 @@ mod tests {
             LocalRehydrationReplayError::Runtime(_)
         ));
 
-        let stale_checkpoint =
-            checkpoint(CompactFence::new(/*authority_epoch*/ 3, /*owner_epoch*/ 4, /*generation*/ 2, "stale-h15").expect("stale fence"));
+        let stale_checkpoint = checkpoint(
+            CompactFence::new(
+                /*authority_epoch*/ 3,
+                /*owner_epoch*/ 4,
+                /*generation*/ 2,
+                "stale-h15",
+            )
+            .expect("stale fence"),
+        );
         let stale_fence =
             observe_local_rehydration_replay(LocalRehydrationReplayLifecycleInput::new(
                 "turn:h15",
@@ -1129,7 +1171,12 @@ mod tests {
             &turn_store,
             &lease,
             &executor,
-            LocalRehydrationHostInput::new("turn:h15", "op:h15", &checkpoint, /*expected_revision*/ 0),
+            LocalRehydrationHostInput::new(
+                "turn:h15",
+                "op:h15",
+                &checkpoint,
+                /*expected_revision*/ 0,
+            ),
         )
         .await
         .expect("runtime plan");

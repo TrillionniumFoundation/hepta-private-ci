@@ -996,10 +996,15 @@ mod tests {
         let temp = tempfile::tempdir().expect("temp");
         let mut supervisor = RuntimeModuleSupervisorV1::new();
         supervisor
-            .register_bootstrap(abi(/*generation_value*/ 1, "v1", /*predecessor*/ None))
+            .register_bootstrap(abi(
+                /*generation_value*/ 1, "v1", /*predecessor*/ None,
+            ))
             .expect("bootstrap");
         supervisor
-            .register_shadow_for_test(abi(/*generation_value*/ 2, "v2", Some((1, "v1"))), digest("selection"))
+            .register_shadow_for_test(
+                abi(/*generation_value*/ 2, "v2", Some((1, "v1"))),
+                digest("selection"),
+            )
             .expect("shadow");
         supervisor
             .enter_canary(&id("memory.retrieval"), generation(/*value*/ 2))

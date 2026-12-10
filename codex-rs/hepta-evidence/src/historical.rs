@@ -441,8 +441,10 @@ mod tests {
         ];
         for (family, record_id, state, expected) in fixtures {
             assert_eq!(
-                historical_record_sha256(/*schema_version*/ 1, family, &record_id, state, &evidence)
-                    .expect("record digest"),
+                historical_record_sha256(
+                    /*schema_version*/ 1, family, &record_id, state, &evidence
+                )
+                .expect("record digest"),
                 Sha256Digest::parse(expected.to_string()).expect("fixture digest")
             );
         }

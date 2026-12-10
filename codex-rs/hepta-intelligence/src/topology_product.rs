@@ -506,9 +506,13 @@ mod tests {
             /*maximum_records*/ 8,
         )
         .expect("registry");
-        let receipt =
-            propose_authenticated_topology_plasticity_v1(request, &verifier, &mut registry, /*now*/ 50)
-                .expect("topology product");
+        let receipt = propose_authenticated_topology_plasticity_v1(
+            request,
+            &verifier,
+            &mut registry,
+            /*now*/ 50,
+        )
+        .expect("topology product");
         assert_eq!(
             receipt.governed.proposal.proposer_id,
             principals[0].principal_id

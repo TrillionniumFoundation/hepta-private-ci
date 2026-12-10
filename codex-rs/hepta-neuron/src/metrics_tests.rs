@@ -64,7 +64,9 @@ fn group_commit_and_reopen_preserve_sequence_chain() {
     let fixture = Fixture::new();
     let mut writer = NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
         .expect("open");
-    let receipt = writer.append_group(&[event(/*value*/ 1), event(/*value*/ 2)]).expect("commit");
+    let receipt = writer
+        .append_group(&[event(/*value*/ 1), event(/*value*/ 2)])
+        .expect("commit");
     assert_eq!(receipt.committed_events, 2);
     assert_eq!(receipt.first_sequence, 1);
     assert_eq!(receipt.final_sequence, 2);

@@ -90,12 +90,18 @@ async fn enqueue_commit_response_loss_is_idempotent_across_reopen() {
     let (issuer, message) = fixture(u64::MAX, u64::MAX);
     assert_eq!(
         second
-            .pending_authbus_deliveries(&message.claims.subject_id, message.claims.scope_digest, /*limit*/ 10)
+            .pending_authbus_deliveries(
+                &message.claims.subject_id,
+                message.claims.scope_digest,
+                /*limit*/ 10
+            )
             .await
             .unwrap(),
         vec![status.clone()]
     );
-    let delivery = claim(&second, status.delivery_id, /*lease_ms*/ 60_000).await.unwrap();
+    let delivery = claim(&second, status.delivery_id, /*lease_ms*/ 60_000)
+        .await
+        .unwrap();
     assert_eq!(delivery.message.claims, message.claims);
     assert_eq!(delivery.payload, b"payload");
     let ack = Digest32::of_bytes(b"consumer receipt");
@@ -247,7 +253,10 @@ async fn two_handles_serialize_claim_and_every_new_fence_rejects_old_worker() {
     let first = HeptaEvidenceStore::open(&sqlite).await.unwrap();
     let second = HeptaEvidenceStore::open(&sqlite).await.unwrap();
     let id = enqueue(&first, /*sequence*/ 1).await.delivery_id;
-    let (left, right) = tokio::join!(claim(&first, id, /*lease_ms*/ 60_000), claim(&second, id, /*lease_ms*/ 60_000));
+    let (left, right) = tokio::join!(
+        claim(&first, id, /*lease_ms*/ 60_000),
+        claim(&second, id, /*lease_ms*/ 60_000)
+    );
     assert_eq!(usize::from(left.is_ok()) + usize::from(right.is_ok()), 1);
     let original = left.ok().or_else(|| right.ok()).unwrap().lease;
     let (issuer, _) = fixture(/*sequence*/ 1, u64::MAX);
@@ -263,11 +272,15 @@ async fn two_handles_serialize_claim_and_every_new_fence_rejects_old_worker() {
                 .unwrap();
         }
         assert!(matches!(
-            first.renew_authbus_delivery(&issuer, stale, /*lease_ms*/ 60_000).await,
+            first
+                .renew_authbus_delivery(&issuer, stale, /*lease_ms*/ 60_000)
+                .await,
             Err(AuthBusOutboxError::StaleLease)
         ));
         assert!(matches!(
-            first.retry_authbus_delivery(&issuer, stale, /*delay_ms*/ 0).await,
+            first
+                .retry_authbus_delivery(&issuer, stale, /*delay_ms*/ 0)
+                .await,
             Err(AuthBusOutboxError::StaleLease)
         ));
         assert!(matches!(

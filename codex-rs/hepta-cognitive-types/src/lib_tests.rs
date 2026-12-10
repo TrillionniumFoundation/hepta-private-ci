@@ -42,8 +42,14 @@ fn record(name: &str) -> MemoryRecord {
 
 #[test]
 fn snapshot_is_canonical_and_authority_free() {
-    let left = build_snapshot(generation(/*value*/ 1), vec![record("record:b"), record("record:a")]);
-    let right = build_snapshot(generation(/*value*/ 1), vec![record("record:a"), record("record:b")]);
+    let left = build_snapshot(
+        generation(/*value*/ 1),
+        vec![record("record:b"), record("record:a")],
+    );
+    let right = build_snapshot(
+        generation(/*value*/ 1),
+        vec![record("record:a"), record("record:b")],
+    );
     let (Ok(left), Ok(right)) = (left, right) else {
         panic!("canonical snapshots must build");
     };

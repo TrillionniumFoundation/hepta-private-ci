@@ -139,7 +139,10 @@ mod tests {
     }
 
     fn gate() -> SplitReceiptGateV1 {
-        SplitReceiptGateV1::new(StableId::new("split:operation:1").expect("id"), /*parent_generation*/ 4)
+        SplitReceiptGateV1::new(
+            StableId::new("split:operation:1").expect("id"),
+            /*parent_generation*/ 4,
+        )
     }
 
     #[test]

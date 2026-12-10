@@ -237,11 +237,22 @@ async fn circuit_v2_terminal_completion_replays_after_reopen_without_mutation() 
                 .await
                 .expect("register terminal definition");
             store
-                .start_circuit_run_v2("terminal-run", &definition, &digest("input"), &lease, /*now_ms*/ 101)
+                .start_circuit_run_v2(
+                    "terminal-run",
+                    &definition,
+                    &digest("input"),
+                    &lease,
+                    /*now_ms*/ 101,
+                )
                 .await
                 .expect("start terminal run");
             let activation = store
-                .claim_next_circuit_activation_v2("terminal-run", &owner, /*now_ms*/ 102, lease_duration_ms)
+                .claim_next_circuit_activation_v2(
+                    "terminal-run",
+                    &owner,
+                    /*now_ms*/ 102,
+                    lease_duration_ms,
+                )
                 .await
                 .expect("claim terminal activation")
                 .expect("terminal activation");
@@ -369,11 +380,22 @@ async fn circuit_v2_expired_authority_cannot_record_a_new_completion() {
             .await
             .expect("register");
         store
-            .start_circuit_run_v2("expired-run", &definition, &digest("input"), &lease, /*now_ms*/ 101)
+            .start_circuit_run_v2(
+                "expired-run",
+                &definition,
+                &digest("input"),
+                &lease,
+                /*now_ms*/ 101,
+            )
             .await
             .expect("start run");
         let activation = store
-            .claim_next_circuit_activation_v2("expired-run", &owner, /*now_ms*/ 102, lease_duration_ms)
+            .claim_next_circuit_activation_v2(
+                "expired-run",
+                &owner,
+                /*now_ms*/ 102,
+                lease_duration_ms,
+            )
             .await
             .expect("claim")
             .expect("activation");
@@ -442,11 +464,23 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
     let initial_signal = digest("initial-signal");
     let lease = fleet_lease(&definition);
     let original = store
-        .start_circuit_run_v2("circuit-run-1", &definition, &initial_signal, &lease, /*now_ms*/ 101)
+        .start_circuit_run_v2(
+            "circuit-run-1",
+            &definition,
+            &initial_signal,
+            &lease,
+            /*now_ms*/ 101,
+        )
         .await
         .expect("start V2 run");
     let replay = store
-        .start_circuit_run_v2("circuit-run-1", &definition, &initial_signal, &lease, /*now_ms*/ 101)
+        .start_circuit_run_v2(
+            "circuit-run-1",
+            &definition,
+            &initial_signal,
+            &lease,
+            /*now_ms*/ 101,
+        )
         .await
         .expect("exact input replay");
     assert_eq!(original, replay);
@@ -465,7 +499,12 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
     let owner = fence();
 
     let observe = store
-        .claim_next_circuit_activation_v2("circuit-run-1", &owner, /*now_ms*/ 102, /*lease_duration_ms*/ 10_000)
+        .claim_next_circuit_activation_v2(
+            "circuit-run-1",
+            &owner,
+            /*now_ms*/ 102,
+            /*lease_duration_ms*/ 10_000,
+        )
         .await
         .expect("claim observe")
         .expect("observe activation");
@@ -526,7 +565,12 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
     );
 
     let decide = store
-        .claim_next_circuit_activation_v2("circuit-run-1", &owner, /*now_ms*/ 104, /*lease_duration_ms*/ 10_000)
+        .claim_next_circuit_activation_v2(
+            "circuit-run-1",
+            &owner,
+            /*now_ms*/ 104,
+            /*lease_duration_ms*/ 10_000,
+        )
         .await
         .expect("claim decide")
         .expect("decide activation");
@@ -556,7 +600,12 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
     );
 
     let guard = store
-        .claim_next_circuit_activation_v2("circuit-run-1", &owner, /*now_ms*/ 106, /*lease_duration_ms*/ 10_000)
+        .claim_next_circuit_activation_v2(
+            "circuit-run-1",
+            &owner,
+            /*now_ms*/ 106,
+            /*lease_duration_ms*/ 10_000,
+        )
         .await
         .expect("claim guard")
         .expect("guard activation");
@@ -577,7 +626,12 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
         .expect("complete guard");
 
     let child = store
-        .claim_next_circuit_activation_v2("circuit-run-1", &owner, /*now_ms*/ 108, /*lease_duration_ms*/ 10_000)
+        .claim_next_circuit_activation_v2(
+            "circuit-run-1",
+            &owner,
+            /*now_ms*/ 108,
+            /*lease_duration_ms*/ 10_000,
+        )
         .await
         .expect("claim child")
         .expect("child activation");
@@ -605,7 +659,12 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
         .await
         .expect("reopen automation store");
     let effect = reopened
-        .claim_next_circuit_activation_v2("circuit-run-1", &owner, /*now_ms*/ 110, /*lease_duration_ms*/ 10_000)
+        .claim_next_circuit_activation_v2(
+            "circuit-run-1",
+            &owner,
+            /*now_ms*/ 110,
+            /*lease_duration_ms*/ 10_000,
+        )
         .await
         .expect("claim effect after reopen")
         .expect("effect activation");
@@ -632,7 +691,12 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
         .expect("effect advances only with a referenced TaskFlow step receipt");
 
     let wait = reopened
-        .claim_next_circuit_activation_v2("circuit-run-1", &owner, /*now_ms*/ 112, /*lease_duration_ms*/ 10_000)
+        .claim_next_circuit_activation_v2(
+            "circuit-run-1",
+            &owner,
+            /*now_ms*/ 112,
+            /*lease_duration_ms*/ 10_000,
+        )
         .await
         .expect("claim wait")
         .expect("wait activation");
@@ -653,7 +717,12 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
         .expect("complete wait");
 
     let join = reopened
-        .claim_next_circuit_activation_v2("circuit-run-1", &owner, /*now_ms*/ 114, /*lease_duration_ms*/ 10_000)
+        .claim_next_circuit_activation_v2(
+            "circuit-run-1",
+            &owner,
+            /*now_ms*/ 114,
+            /*lease_duration_ms*/ 10_000,
+        )
         .await
         .expect("claim join")
         .expect("join activation");
@@ -674,7 +743,12 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
         .expect("complete join");
 
     let exit = reopened
-        .claim_next_circuit_activation_v2("circuit-run-1", &owner, /*now_ms*/ 116, /*lease_duration_ms*/ 10_000)
+        .claim_next_circuit_activation_v2(
+            "circuit-run-1",
+            &owner,
+            /*now_ms*/ 116,
+            /*lease_duration_ms*/ 10_000,
+        )
         .await
         .expect("claim exit")
         .expect("exit activation");

@@ -31,13 +31,25 @@ fn claim_and_ack_are_generation_fenced() {
     let intent = intent();
     let mut outbox = Outbox::default();
     assert_eq!(outbox.enqueue(intent.clone()), Ok(()));
-    assert!(outbox.claim(&intent.intent_id, generation(/*value*/ 4)).is_ok());
+    assert!(
+        outbox
+            .claim(&intent.intent_id, generation(/*value*/ 4))
+            .is_ok()
+    );
     assert_eq!(
-        outbox.acknowledge(&intent.intent_id, generation(/*value*/ 3), Digest32::of_bytes(b"ack"),),
+        outbox.acknowledge(
+            &intent.intent_id,
+            generation(/*value*/ 3),
+            Digest32::of_bytes(b"ack"),
+        ),
         Err(OperationError::StaleGeneration)
     );
     assert_eq!(
-        outbox.acknowledge(&intent.intent_id, generation(/*value*/ 4), Digest32::of_bytes(b"ack"),),
+        outbox.acknowledge(
+            &intent.intent_id,
+            generation(/*value*/ 4),
+            Digest32::of_bytes(b"ack"),
+        ),
         Ok(())
     );
 }
@@ -48,7 +60,11 @@ fn acknowledged_replay_retains_generation_fence() {
     let mut outbox = Outbox::default();
     let ack = Digest32::of_bytes(b"ack");
     assert_eq!(outbox.enqueue(intent.clone()), Ok(()));
-    assert!(outbox.claim(&intent.intent_id, generation(/*value*/ 4)).is_ok());
+    assert!(
+        outbox
+            .claim(&intent.intent_id, generation(/*value*/ 4))
+            .is_ok()
+    );
     assert_eq!(
         outbox.acknowledge(&intent.intent_id, generation(/*value*/ 4), ack),
         Ok(())
@@ -81,8 +97,16 @@ fn exact_enqueue_claim_and_ack_replay_are_idempotent() {
     let mut outbox = Outbox::default();
     assert_eq!(outbox.enqueue(intent.clone()), Ok(()));
     assert_eq!(outbox.enqueue(intent.clone()), Ok(()));
-    assert!(outbox.claim(&intent.intent_id, generation(/*value*/ 4)).is_ok());
-    assert!(outbox.claim(&intent.intent_id, generation(/*value*/ 4)).is_ok());
+    assert!(
+        outbox
+            .claim(&intent.intent_id, generation(/*value*/ 4))
+            .is_ok()
+    );
+    assert!(
+        outbox
+            .claim(&intent.intent_id, generation(/*value*/ 4))
+            .is_ok()
+    );
     let ack = Digest32::of_bytes(b"ack");
     assert_eq!(
         outbox.acknowledge(&intent.intent_id, generation(/*value*/ 4), ack),
@@ -107,7 +131,11 @@ fn zero_payload_and_acknowledgement_reject_without_mutation() {
 
     let valid = intent();
     assert_eq!(outbox.enqueue(valid.clone()), Ok(()));
-    assert!(outbox.claim(&valid.intent_id, generation(/*value*/ 4)).is_ok());
+    assert!(
+        outbox
+            .claim(&valid.intent_id, generation(/*value*/ 4))
+            .is_ok()
+    );
     let claimed = outbox.clone();
     assert_eq!(
         outbox.acknowledge(&valid.intent_id, generation(/*value*/ 4), Digest32::ZERO),

@@ -69,8 +69,9 @@ async fn exact_operation_replay_returns_one_task_and_one_destination_receipt() {
     let fixture = Fixture::new();
     let store = AutomationStore::open(&fixture.layout).await.expect("open");
     let draft = draft();
-    let operation = automation_task_operation_intent(store.owner_agent_id(), &draft, generation(/*value*/ 7))
-        .expect("operation");
+    let operation =
+        automation_task_operation_intent(store.owner_agent_id(), &draft, generation(/*value*/ 7))
+            .expect("operation");
 
     let first = store
         .create_task_from_operation(&operation, &draft)
@@ -96,8 +97,9 @@ async fn same_operation_identity_with_changed_task_payload_conflicts() {
     let fixture = Fixture::new();
     let store = AutomationStore::open(&fixture.layout).await.expect("open");
     let draft = draft();
-    let operation = automation_task_operation_intent(store.owner_agent_id(), &draft, generation(/*value*/ 7))
-        .expect("operation");
+    let operation =
+        automation_task_operation_intent(store.owner_agent_id(), &draft, generation(/*value*/ 7))
+            .expect("operation");
     store
         .create_task_from_operation(&operation, &draft)
         .await
@@ -133,7 +135,13 @@ async fn mismatched_destination_or_scope_is_denied_before_domain_mutation() {
         store.create_task_from_operation(&operation, &draft).await,
         Err(AutomationError::AccessDenied)
     );
-    assert!(store.list_tasks(/*limit*/ 10).await.expect("list").is_empty());
+    assert!(
+        store
+            .list_tasks(/*limit*/ 10)
+            .await
+            .expect("list")
+            .is_empty()
+    );
 }
 
 #[tokio::test]
@@ -141,8 +149,9 @@ async fn destination_dedupe_and_task_survive_store_reopen() {
     let fixture = Fixture::new();
     let draft = draft();
     let store = AutomationStore::open(&fixture.layout).await.expect("open");
-    let operation = automation_task_operation_intent(store.owner_agent_id(), &draft, generation(/*value*/ 7))
-        .expect("operation");
+    let operation =
+        automation_task_operation_intent(store.owner_agent_id(), &draft, generation(/*value*/ 7))
+            .expect("operation");
     let first = store
         .create_task_from_operation(&operation, &draft)
         .await

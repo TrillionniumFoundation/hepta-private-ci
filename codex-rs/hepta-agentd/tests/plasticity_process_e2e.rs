@@ -170,8 +170,17 @@ async fn supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descri
         signature: [0; 64],
     };
     distribution.signature = root_key.sign(&distribution.signing_bytes()?).to_bytes();
-    let activated_trust = activate_learning_trust(&trust_root, distribution, /*previous*/ None, /*now*/ 50)?;
-    let ledger = DurableLedger::create(new_rw(&ledger_path)?, ledger_binding, /*max_records*/ 32)?;
+    let activated_trust = activate_learning_trust(
+        &trust_root,
+        distribution,
+        /*previous*/ None,
+        /*now*/ 50,
+    )?;
+    let ledger = DurableLedger::create(
+        new_rw(&ledger_path)?,
+        ledger_binding,
+        /*max_records*/ 32,
+    )?;
     let witness_path = root.join("learning-ledger.witness");
     let witness = LedgerWitnessStore::create(new_rw(&witness_path)?, ledger_binding)?;
     let containing_directory = std::fs::File::open(&root)?;
@@ -229,7 +238,12 @@ async fn supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descri
     tampered_evidence.signature[0] ^= 1;
     assert!(
         writer
-            .append_decision(Digest32::ZERO, decision.clone(), &tampered_evidence, /*now*/ 50)
+            .append_decision(
+                Digest32::ZERO,
+                decision.clone(),
+                &tampered_evidence,
+                /*now*/ 50
+            )
             .is_err(),
         "tampered generator signature must be rejected",
     );

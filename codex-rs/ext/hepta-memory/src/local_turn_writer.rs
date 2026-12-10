@@ -1181,7 +1181,13 @@ mod tests {
         let store = CognitiveStore::open(&fleet.layout().agent(&owner))
             .await
             .expect("store");
-        let fence = CompactFence::new(/*authority_epoch*/ 17, /*owner_epoch*/ 19, /*generation*/ 1, "writer-e26-fence").expect("fence");
+        let fence = CompactFence::new(
+            /*authority_epoch*/ 17,
+            /*owner_epoch*/ 19,
+            /*generation*/ 1,
+            "writer-e26-fence",
+        )
+        .expect("fence");
         let expires = SystemTime::now()
             .duration_since(UNIX_EPOCH)
             .expect("clock")
@@ -1313,7 +1319,11 @@ mod tests {
             .await;
         assert!(
             store
-                .reopen_local_lease(LEASE_ID, /*generation*/ 1, input.lease.fencing_token().to_string())
+                .reopen_local_lease(
+                    LEASE_ID,
+                    /*generation*/ 1,
+                    input.lease.fencing_token().to_string()
+                )
                 .await
                 .is_err()
         );
@@ -1590,7 +1600,13 @@ mod tests {
             .reopen_local_lease(LEASE_ID, /*generation*/ 1, "writer-e26-fence")
             .await
             .expect("reopen lease");
-        let fence = CompactFence::new(/*authority_epoch*/ 17, /*owner_epoch*/ 19, /*generation*/ 1, "writer-e26-fence").expect("fence");
+        let fence = CompactFence::new(
+            /*authority_epoch*/ 17,
+            /*owner_epoch*/ 19,
+            /*generation*/ 1,
+            "writer-e26-fence",
+        )
+        .expect("fence");
         let executor = reopened_store
             .open_local_compact_executor_bound("journal:writer-e26", fence, &lease)
             .await
@@ -1665,7 +1681,13 @@ mod tests {
             .reopen_local_lease(LEASE_ID, /*generation*/ 1, "writer-e26-fence")
             .await
             .expect("reopen active lease");
-        let fence = CompactFence::new(/*authority_epoch*/ 17, /*owner_epoch*/ 19, /*generation*/ 1, "writer-e26-fence").expect("fence");
+        let fence = CompactFence::new(
+            /*authority_epoch*/ 17,
+            /*owner_epoch*/ 19,
+            /*generation*/ 1,
+            "writer-e26-fence",
+        )
+        .expect("fence");
         let executor = reopened_store
             .open_local_compact_executor_bound("journal:writer-e26", fence, &lease)
             .await
@@ -1835,7 +1857,10 @@ mod tests {
         assert_eq!(verified.write.projection.relation_count, 0);
 
         let before_forget = store
-            .retrieve_memory_candidates(&access, &RetrievalRequest::new("withdrawn host", /*now_unix_seconds*/ 200))
+            .retrieve_memory_candidates(
+                &access,
+                &RetrievalRequest::new("withdrawn host", /*now_unix_seconds*/ 200),
+            )
             .await
             .expect("pre-forget retrieval");
         assert_eq!(before_forget.candidates.len(), 1);
@@ -1924,7 +1949,10 @@ mod tests {
         ));
         assert!(
             store
-                .retrieve_memory_candidates(&access, &RetrievalRequest::new("withdrawn host", /*now_unix_seconds*/ 200))
+                .retrieve_memory_candidates(
+                    &access,
+                    &RetrievalRequest::new("withdrawn host", /*now_unix_seconds*/ 200)
+                )
                 .await
                 .expect("post-forget retrieval")
                 .candidates

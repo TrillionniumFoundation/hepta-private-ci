@@ -608,16 +608,23 @@ mod tests {
             .evaluate_trajectory("signed-trajectory")
             .expect("evaluate");
         runtime
-            .propose_artifact("signed-artifact", "signed-trajectory", /*generation*/ 1)
+            .propose_artifact(
+                "signed-artifact",
+                "signed-trajectory",
+                /*generation*/ 1,
+            )
             .expect("artifact")
     }
 
     #[test]
     fn independent_signer_verifier_binds_cas_and_expiry() {
         let artifact = artifact();
-        let signer =
-            H7ArtifactSigner::new("qualification-signer", /*signer_epoch*/ 7, SigningKey::from_bytes(&[9; 32]))
-                .expect("signer");
+        let signer = H7ArtifactSigner::new(
+            "qualification-signer",
+            /*signer_epoch*/ 7,
+            SigningKey::from_bytes(&[9; 32]),
+        )
+        .expect("signer");
         let envelope = signer
             .sign(
                 &artifact,
@@ -629,17 +636,33 @@ mod tests {
                 /*expires_at_unix_seconds*/ 200,
             )
             .expect("sign");
-        let verifier = H7ArtifactVerifier::new("qualification-signer", /*signer_epoch*/ 7, signer.verifying_key())
-            .expect("verifier");
+        let verifier = H7ArtifactVerifier::new(
+            "qualification-signer",
+            /*signer_epoch*/ 7,
+            signer.verifying_key(),
+        )
+        .expect("verifier");
         verifier
-            .verify(&envelope, &artifact, /*ope*/ None, /*now_unix_seconds*/ 150, /*expected_runtime_generation*/ 0, /*expected_predecessor_artifact_sha256*/ None)
+            .verify(
+                &envelope, &artifact, /*ope*/ None, /*now_unix_seconds*/ 150,
+                /*expected_runtime_generation*/ 0,
+                /*expected_predecessor_artifact_sha256*/ None,
+            )
             .expect("verify");
         assert_eq!(
-            verifier.verify(&envelope, &artifact, /*ope*/ None, /*now_unix_seconds*/ 200, /*expected_runtime_generation*/ 0, /*expected_predecessor_artifact_sha256*/ None),
+            verifier.verify(
+                &envelope, &artifact, /*ope*/ None, /*now_unix_seconds*/ 200,
+                /*expected_runtime_generation*/ 0,
+                /*expected_predecessor_artifact_sha256*/ None
+            ),
             Err(H7SignedArtifactError::Expired)
         );
         assert_eq!(
-            verifier.verify(&envelope, &artifact, /*ope*/ None, /*now_unix_seconds*/ 150, /*expected_runtime_generation*/ 1, /*expected_predecessor_artifact_sha256*/ None),
+            verifier.verify(
+                &envelope, &artifact, /*ope*/ None, /*now_unix_seconds*/ 150,
+                /*expected_runtime_generation*/ 1,
+                /*expected_predecessor_artifact_sha256*/ None
+            ),
             Err(H7SignedArtifactError::GenerationFence {
                 expected: 1,
                 actual: 0,
@@ -648,7 +671,11 @@ mod tests {
         let mut tampered = envelope;
         tampered.signature_domain = "wrong-domain".to_string();
         assert!(matches!(
-            verifier.verify(&tampered, &artifact, /*ope*/ None, /*now_unix_seconds*/ 150, /*expected_runtime_generation*/ 0, /*expected_predecessor_artifact_sha256*/ None),
+            verifier.verify(
+                &tampered, &artifact, /*ope*/ None, /*now_unix_seconds*/ 150,
+                /*expected_runtime_generation*/ 0,
+                /*expected_predecessor_artifact_sha256*/ None
+            ),
             Err(H7SignedArtifactError::ProductionBoundary)
                 | Err(H7SignedArtifactError::DigestMismatch(_))
         ));
@@ -657,8 +684,12 @@ mod tests {
     #[test]
     fn detached_signature_verification_is_body_independent_and_fail_closed() {
         let artifact = artifact();
-        let signer = H7ArtifactSigner::new("detached-signer", /*signer_epoch*/ 9, SigningKey::from_bytes(&[6; 32]))
-            .expect("signer");
+        let signer = H7ArtifactSigner::new(
+            "detached-signer",
+            /*signer_epoch*/ 9,
+            SigningKey::from_bytes(&[6; 32]),
+        )
+        .expect("signer");
         let envelope = signer
             .sign(
                 &artifact,
@@ -699,8 +730,12 @@ mod tests {
             verifier.verify_envelope_signature(&envelope, /*now_unix_seconds*/ 200),
             Err(H7SignedArtifactError::Expired)
         );
-        let wrong_epoch = H7ArtifactVerifier::new("detached-signer", /*signer_epoch*/ 10, signer.verifying_key())
-            .expect("wrong-epoch verifier");
+        let wrong_epoch = H7ArtifactVerifier::new(
+            "detached-signer",
+            /*signer_epoch*/ 10,
+            signer.verifying_key(),
+        )
+        .expect("wrong-epoch verifier");
         assert_eq!(
             wrong_epoch.verify_envelope_signature(&envelope, /*now_unix_seconds*/ 150),
             Err(H7SignedArtifactError::EpochMismatch)
@@ -710,9 +745,12 @@ mod tests {
     #[test]
     fn production_flags_and_wrong_anchor_are_rejected() {
         let artifact = artifact();
-        let signer =
-            H7ArtifactSigner::new("qualification-signer", /*signer_epoch*/ 1, SigningKey::from_bytes(&[4; 32]))
-                .expect("signer");
+        let signer = H7ArtifactSigner::new(
+            "qualification-signer",
+            /*signer_epoch*/ 1,
+            SigningKey::from_bytes(&[4; 32]),
+        )
+        .expect("signer");
         let envelope = signer
             .sign(
                 &artifact,
@@ -731,13 +769,21 @@ mod tests {
         )
         .expect("verifier");
         assert_eq!(
-            wrong.verify(&envelope, &artifact, /*ope*/ None, /*now_unix_seconds*/ 11, /*expected_runtime_generation*/ 0, /*expected_predecessor_artifact_sha256*/ None),
+            wrong.verify(
+                &envelope, &artifact, /*ope*/ None, /*now_unix_seconds*/ 11,
+                /*expected_runtime_generation*/ 0,
+                /*expected_predecessor_artifact_sha256*/ None
+            ),
             Err(H7SignedArtifactError::SignerMismatch)
         );
         let mut forged = envelope;
         forged.production_authority = true;
         assert_eq!(
-            wrong.verify(&forged, &artifact, /*ope*/ None, /*now_unix_seconds*/ 11, /*expected_runtime_generation*/ 0, /*expected_predecessor_artifact_sha256*/ None),
+            wrong.verify(
+                &forged, &artifact, /*ope*/ None, /*now_unix_seconds*/ 11,
+                /*expected_runtime_generation*/ 0,
+                /*expected_predecessor_artifact_sha256*/ None
+            ),
             Err(H7SignedArtifactError::ProductionBoundary)
         );
     }
@@ -762,15 +808,28 @@ mod tests {
             .evaluate_trajectory("signed-runtime-trajectory")
             .expect("evaluate");
         let artifact_v1 = runtime
-            .propose_artifact("signed-runtime-v1", "signed-runtime-trajectory", /*generation*/ 1)
+            .propose_artifact(
+                "signed-runtime-v1",
+                "signed-runtime-trajectory",
+                /*generation*/ 1,
+            )
             .expect("v1");
         let artifact_v2 = runtime
-            .propose_artifact("signed-runtime-v2", "signed-runtime-trajectory", /*generation*/ 2)
+            .propose_artifact(
+                "signed-runtime-v2",
+                "signed-runtime-trajectory",
+                /*generation*/ 2,
+            )
             .expect("v2");
-        let signer = H7ArtifactSigner::from_seed("runtime-signer", /*signer_epoch*/ 3, [8; 32]).expect("signer");
-        let verifier =
-            H7ArtifactVerifier::from_bytes("runtime-signer", /*signer_epoch*/ 3, signer.verifying_key().to_bytes())
-                .expect("verifier");
+        let signer =
+            H7ArtifactSigner::from_seed("runtime-signer", /*signer_epoch*/ 3, [8; 32])
+                .expect("signer");
+        let verifier = H7ArtifactVerifier::from_bytes(
+            "runtime-signer",
+            /*signer_epoch*/ 3,
+            signer.verifying_key().to_bytes(),
+        )
+        .expect("verifier");
 
         let reload_v1 = signer
             .sign(
@@ -784,7 +843,9 @@ mod tests {
             )
             .expect("signed v1");
         let state_v1 = runtime
-            .apply_signed(&reload_v1, &verifier, /*ope*/ None, /*now_unix_seconds*/ 200)
+            .apply_signed(
+                &reload_v1, &verifier, /*ope*/ None, /*now_unix_seconds*/ 200,
+            )
             .expect("apply v1");
         assert_eq!(state_v1.runtime_generation, 1);
 
@@ -800,7 +861,9 @@ mod tests {
             )
             .expect("signed v2");
         let state_v2 = runtime
-            .apply_signed(&reload_v2, &verifier, /*ope*/ None, /*now_unix_seconds*/ 200)
+            .apply_signed(
+                &reload_v2, &verifier, /*ope*/ None, /*now_unix_seconds*/ 200,
+            )
             .expect("apply v2");
         assert_eq!(state_v2.runtime_generation, 2);
 
@@ -816,7 +879,12 @@ mod tests {
             )
             .expect("signed rollback");
         let rolled_back = runtime
-            .apply_signed(&rollback_v1, &verifier, /*ope*/ None, /*now_unix_seconds*/ 200)
+            .apply_signed(
+                &rollback_v1,
+                &verifier,
+                /*ope*/ None,
+                /*now_unix_seconds*/ 200,
+            )
             .expect("apply rollback");
         assert_eq!(rolled_back.runtime_generation, 3);
         assert_eq!(
@@ -825,7 +893,12 @@ mod tests {
         );
         assert_eq!(rolled_back.rollback_from_generation, Some(2));
         assert!(matches!(
-            runtime.apply_signed(&rollback_v1, &verifier, /*ope*/ None, /*now_unix_seconds*/ 200),
+            runtime.apply_signed(
+                &rollback_v1,
+                &verifier,
+                /*ope*/ None,
+                /*now_unix_seconds*/ 200
+            ),
             Err(crate::h7_runtime::H7RuntimeError::SignedArtifact(_))
         ));
     }

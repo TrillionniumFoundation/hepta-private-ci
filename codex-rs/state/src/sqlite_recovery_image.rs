@@ -93,7 +93,11 @@ impl SqliteConfig {
                 }
             }
 
-            let database = retained_bytes(&guard.inner.database, MAX_DATABASE_BYTES, /*allow_empty*/ false)?;
+            let database = retained_bytes(
+                &guard.inner.database,
+                MAX_DATABASE_BYTES,
+                /*allow_empty*/ false,
+            )?;
             let wal = optional_bytes(&guard.inner.sidecars[0])?;
             // sidecars[1] is SHM and is intentionally not copied.
             let journal = optional_bytes(&guard.inner.sidecars[2])?;

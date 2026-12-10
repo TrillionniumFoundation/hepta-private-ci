@@ -134,7 +134,10 @@ fn committed_checkpoint_and_receipt_survive_reopen() {
         checked(reopened.current()).map(SparseCheckpoint::digest),
         Some(receipt.checkpoint_after)
     );
-    assert_eq!(checked(reopened.commit(Digest32::ZERO, &tick(/*sequence*/ 1))), receipt);
+    assert_eq!(
+        checked(reopened.commit(Digest32::ZERO, &tick(/*sequence*/ 1))),
+        receipt
+    );
     assert_eq!(receipt.authority, AuthorityPosture::DENY_ALL);
     assert!(receipt.requires_calibration);
 }
@@ -146,7 +149,10 @@ fn equal_retry_after_later_commit_does_not_append() {
     let first = checked(journal.commit(Digest32::ZERO, &tick(/*sequence*/ 1)));
     let second = checked(journal.commit(first.checkpoint_after, &tick(/*sequence*/ 2)));
     let before = journal_bytes(&mut journal);
-    assert_eq!(checked(journal.commit(Digest32::ZERO, &tick(/*sequence*/ 1))), first);
+    assert_eq!(
+        checked(journal.commit(Digest32::ZERO, &tick(/*sequence*/ 1))),
+        first
+    );
     assert_eq!(journal_bytes(&mut journal), before);
     assert_eq!(
         checked(journal.current()).map(SparseCheckpoint::digest),
@@ -158,7 +164,11 @@ fn equal_retry_after_later_commit_does_not_append() {
 fn complete_unacknowledged_frame_is_reconciled_on_reopen() {
     let fixture = Fixture::new();
     drop(fixture.open());
-    let (_, expected) = checked(sparse_tick(&config(), &tick(/*sequence*/ 1), /*previous*/ None));
+    let (_, expected) = checked(sparse_tick(
+        &config(),
+        &tick(/*sequence*/ 1),
+        /*previous*/ None,
+    ));
     let mut writer = fixture.file();
     checked(writer.seek(SeekFrom::End(0)));
     checked(writer.write_all(&encode_frame(&tick(/*sequence*/ 1), &expected)));
@@ -312,7 +322,10 @@ fn invalid_tick_and_record_cap_do_not_append() {
         journal.commit(first.checkpoint_after, &tick(/*sequence*/ 2)),
         Err(JournalError::Capacity)
     );
-    assert_eq!(checked(journal.commit(Digest32::ZERO, &tick(/*sequence*/ 1))), first);
+    assert_eq!(
+        checked(journal.commit(Digest32::ZERO, &tick(/*sequence*/ 1))),
+        first
+    );
 }
 
 #[test]
@@ -410,7 +423,10 @@ fn owner_drop_releases_lock_with_a_transient_duplicate_alive() {
     );
     drop(journal);
     let mut reopened = fixture.open();
-    assert_eq!(checked(reopened.commit(Digest32::ZERO, &tick(/*sequence*/ 1))), receipt);
+    assert_eq!(
+        checked(reopened.commit(Digest32::ZERO, &tick(/*sequence*/ 1))),
+        receipt
+    );
     drop(transient);
     assert_eq!(
         SparseJournal::open(fixture.file(), config(), scope(), /*max_records*/ 16).err(),

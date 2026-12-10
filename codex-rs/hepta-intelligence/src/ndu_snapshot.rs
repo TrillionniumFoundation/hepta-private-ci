@@ -264,7 +264,11 @@ mod tests {
     #[test]
     fn binds_all_lane_fields_and_owner_digests() {
         let value = reference(/*now*/ 1);
-        assert!(value.validate_against_lane(&lane(), /*now_unix_ms*/ 1).is_ok());
+        assert!(
+            value
+                .validate_against_lane(&lane(), /*now_unix_ms*/ 1)
+                .is_ok()
+        );
         assert_eq!(
             value.lane_snapshot_digest,
             lane().digest().unwrap_or_else(|_| panic!("lane"))
@@ -286,8 +290,14 @@ mod tests {
     #[test]
     fn expiry_and_digest_mutation_fail_closed() {
         let mut value = reference(/*now*/ 1);
-        assert_eq!(value.validate(/*now_unix_ms*/ 100), Err(NduSnapshotRefError::Expired));
+        assert_eq!(
+            value.validate(/*now_unix_ms*/ 100),
+            Err(NduSnapshotRefError::Expired)
+        );
         value.subject_revision = 8;
-        assert_eq!(value.validate(/*now_unix_ms*/ 1), Err(NduSnapshotRefError::DigestMismatch));
+        assert_eq!(
+            value.validate(/*now_unix_ms*/ 1),
+            Err(NduSnapshotRefError::DigestMismatch)
+        );
     }
 }

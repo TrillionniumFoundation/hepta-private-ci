@@ -533,7 +533,12 @@ mod tests {
             .await
             .expect("create run");
         store
-            .claim_taskflow_run("effect-run", &fence, /*now_ms*/ 20, /*lease_duration_ms*/ 10_000)
+            .claim_taskflow_run(
+                "effect-run",
+                &fence,
+                /*now_ms*/ 20,
+                /*lease_duration_ms*/ 10_000,
+            )
             .await
             .expect("claim run");
         (temp, layout, store, fence)

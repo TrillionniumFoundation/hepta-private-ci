@@ -172,7 +172,10 @@ mod tests {
 
     #[test]
     fn op_05_controlled_fit_honors_cancellation() {
-        let (control, cancellation) = crate::WorkControlV1::new(/*max_duration_millis*/ 1_000, /*max_operations*/ 100).unwrap();
+        let (control, cancellation) = crate::WorkControlV1::new(
+            /*max_duration_millis*/ 1_000, /*max_operations*/ 100,
+        )
+        .unwrap();
         cancellation.cancel();
         assert!(matches!(
             fit_tabular_operator_strict_controlled_v3(plan(), &control),

@@ -310,18 +310,28 @@ fn actual_memory_port_commits_and_recovers_with_durable_independent_witness() {
     let mut port = checked(MemoryCellModelPortV1::from_bytes(
         &bytes, &manifest, &config,
     ));
-    let second = checked(owner.tick(&mut port, input(/*sequence*/ 2, anchor.checkpoint_digest, [0, Q24])));
+    let second = checked(owner.tick(
+        &mut port,
+        input(/*sequence*/ 2, anchor.checkpoint_digest, [0, Q24]),
+    ));
     assert_eq!(second.tick.checkpoint_before, anchor.checkpoint_digest);
     assert_ne!(second.tick.checkpoint_after, anchor.checkpoint_digest);
     assert_eq!(
         checked(checked(owner.current_anchor()).ok_or("second model read")).sequence,
         2
     );
-    let mut stale =
-        checked(owner.model_request(&input(/*sequence*/ 3, second.tick.checkpoint_after, [Q24, Q24])));
+    let mut stale = checked(owner.model_request(&input(
+        /*sequence*/ 3,
+        second.tick.checkpoint_after,
+        [Q24, Q24],
+    )));
     stale.generation = checked(Generation::new(/*value*/ 2));
     assert_eq!(port.execute(&stale), Err(NeuronModelError::Rejected));
-    let invalid = input(/*sequence*/ 3, second.tick.checkpoint_after, [2 * Q24, 0]);
+    let invalid = input(
+        /*sequence*/ 3,
+        second.tick.checkpoint_after,
+        [2 * Q24, 0],
+    );
     assert_eq!(
         owner.tick(&mut port, invalid),
         Err(NeuronRuntimeError::Model(NeuronModelError::Rejected))

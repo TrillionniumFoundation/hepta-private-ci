@@ -382,7 +382,9 @@ async fn revocation_after_entered_use_is_indeterminate_and_never_released_as_pre
             .iter()
             .any(|event| { event.failure_class == Some(MatrixAttemptFailureClass::ResponseLost) })
     );
-    let reclaim = store.claim_outbox_fenced(now_ms()?, /*lease_ms*/ 5_000, /*limit*/ 1).await?;
+    let reclaim = store
+        .claim_outbox_fenced(now_ms()?, /*lease_ms*/ 5_000, /*limit*/ 1)
+        .await?;
     assert!(reclaim.is_empty());
     store.close().await;
     Ok(())

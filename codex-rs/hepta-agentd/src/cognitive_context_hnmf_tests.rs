@@ -254,9 +254,17 @@ async fn current_hnmf_context_filters_owner_candidates_before_delivery() {
         switch_after_first: false,
         calls: Arc::new(AtomicUsize::new(0)),
     });
-    let result = read_with_retrieval_context(&store, &owner, /*body_generation*/ 1, "lemon", /*limit*/ 4, /*ranker*/ None, Some(&provider))
-        .await
-        .unwrap();
+    let result = read_with_retrieval_context(
+        &store,
+        &owner,
+        /*body_generation*/ 1,
+        "lemon",
+        /*limit*/ 4,
+        /*ranker*/ None,
+        Some(&provider),
+    )
+    .await
+    .unwrap();
     assert_eq!(result.items.len(), 1);
     assert_eq!(result.items[0].memory_id, expected_id);
     assert_ne!(result.items[0].memory_id, excluded_id);
@@ -277,7 +285,16 @@ async fn changed_hnmf_context_before_publication_fails_closed() {
         calls: Arc::new(AtomicUsize::new(0)),
     });
     assert!(matches!(
-        read_with_retrieval_context(&store, &owner, /*body_generation*/ 1, "lemon", /*limit*/ 4, /*ranker*/ None, Some(&provider),).await,
+        read_with_retrieval_context(
+            &store,
+            &owner,
+            /*body_generation*/ 1,
+            "lemon",
+            /*limit*/ 4,
+            /*ranker*/ None,
+            Some(&provider),
+        )
+        .await,
         Err(CognitiveContextError::RetrievalContextUnavailable)
     ));
 }
@@ -293,9 +310,17 @@ async fn final_use_revalidation_rejects_changed_hnmf_context() {
         switch_after_first: false,
         calls: Arc::new(AtomicUsize::new(0)),
     });
-    let snapshot = read_with_retrieval_context(&store, &owner, /*body_generation*/ 1, "lemon", /*limit*/ 4, /*ranker*/ None, Some(&stable))
-        .await
-        .unwrap();
+    let snapshot = read_with_retrieval_context(
+        &store,
+        &owner,
+        /*body_generation*/ 1,
+        "lemon",
+        /*limit*/ 4,
+        /*ranker*/ None,
+        Some(&stable),
+    )
+    .await
+    .unwrap();
     let accepted = crate::cognitive_context::revalidate_with_retrieval_context(
         crate::cognitive_context::test_context_plans(),
         &store,
@@ -354,8 +379,16 @@ async fn owner_drift_during_hnmf_publication_validation_fails_closed() {
         mutate_on_call: 1,
         calls: AtomicUsize::new(0),
     });
-    let result =
-        read_with_retrieval_context(&store, &owner, /*body_generation*/ 1, "lemon", /*limit*/ 4, /*ranker*/ None, Some(&provider)).await;
+    let result = read_with_retrieval_context(
+        &store,
+        &owner,
+        /*body_generation*/ 1,
+        "lemon",
+        /*limit*/ 4,
+        /*ranker*/ None,
+        Some(&provider),
+    )
+    .await;
     assert!(
         matches!(
             &result,
@@ -378,9 +411,17 @@ async fn owner_drift_during_hnmf_final_use_validation_fails_closed() {
         switch_after_first: false,
         calls: Arc::new(AtomicUsize::new(0)),
     });
-    let response = read_with_retrieval_context(&store, &owner, /*body_generation*/ 1, "lemon", /*limit*/ 4, /*ranker*/ None, Some(&stable))
-        .await
-        .unwrap();
+    let response = read_with_retrieval_context(
+        &store,
+        &owner,
+        /*body_generation*/ 1,
+        "lemon",
+        /*limit*/ 4,
+        /*ranker*/ None,
+        Some(&stable),
+    )
+    .await
+    .unwrap();
     let mutating: Arc<dyn CurrentMemoryRetrievalContext> = Arc::new(MutatingOwnerContext {
         owner: owner.clone(),
         store: store.clone(),
@@ -423,8 +464,16 @@ async fn owner_drift_during_hnmf_wrapper_validation_fails_closed() {
         mutate_on_call: 2,
         calls: AtomicUsize::new(0),
     });
-    let result =
-        read_with_retrieval_context(&store, &owner, /*body_generation*/ 1, "lemon", /*limit*/ 4, /*ranker*/ None, Some(&provider)).await;
+    let result = read_with_retrieval_context(
+        &store,
+        &owner,
+        /*body_generation*/ 1,
+        "lemon",
+        /*limit*/ 4,
+        /*ranker*/ None,
+        Some(&provider),
+    )
+    .await;
     assert!(
         matches!(
             &result,

@@ -242,7 +242,12 @@ async fn migration_rebuilds_exact_schema_and_source_withdrawal_never_reopens_use
         citations: vec![citation],
     };
     store
-        .forget_memory(&access, &memory.id.memory_id, /*expected_revision*/ 1, &withdrawn)
+        .forget_memory(
+            &access,
+            &memory.id.memory_id,
+            /*expected_revision*/ 1,
+            &withdrawn,
+        )
         .await
         .unwrap();
     assert!(store.revalidate_shared_experience(&receipt).await.is_err());
@@ -305,7 +310,10 @@ async fn last_active_revision_can_be_revoked_and_stays_revoked_after_restart() {
     let request = SharedExperienceGrantV1 {
         memory_id: memory.id.memory_id,
         memory_revision: 1,
-        consumer: FederationConsumerAccess::new(agent_id(/*suffix*/ 8), workspace("capacity.consumer")),
+        consumer: FederationConsumerAccess::new(
+            agent_id(/*suffix*/ 8),
+            workspace("capacity.consumer"),
+        ),
         purpose: SharedExperiencePurposeV1::Recall,
         expires_at_unix_seconds: now().unwrap() + 3600,
     };
@@ -399,7 +407,10 @@ async fn observed_grant_retains_real_expiry_across_wait_and_restart() {
     let request = SharedExperienceGrantV1 {
         memory_id: memory.id.memory_id,
         memory_revision: 1,
-        consumer: FederationConsumerAccess::new(agent_id(/*suffix*/ 11), workspace("expiry.consumer")),
+        consumer: FederationConsumerAccess::new(
+            agent_id(/*suffix*/ 11),
+            workspace("expiry.consumer"),
+        ),
         purpose: SharedExperiencePurposeV1::Replay {
             parameter_scope: "qualification.time".into(),
             artifact_consumer: agent_id(/*suffix*/ 11),
@@ -490,7 +501,10 @@ async fn time_window_check_includes_memory_expiry_but_never_substitutes_for_revo
     let request = SharedExperienceGrantV1 {
         memory_id: memory.id.memory_id,
         memory_revision: 1,
-        consumer: FederationConsumerAccess::new(agent_id(/*suffix*/ 13), workspace("short-source.consumer")),
+        consumer: FederationConsumerAccess::new(
+            agent_id(/*suffix*/ 13),
+            workspace("short-source.consumer"),
+        ),
         purpose: SharedExperiencePurposeV1::Recall,
         expires_at_unix_seconds: memory_expiry + 60,
     };

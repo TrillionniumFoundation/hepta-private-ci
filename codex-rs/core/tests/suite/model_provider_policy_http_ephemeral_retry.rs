@@ -79,7 +79,11 @@ fn http_401_waits_for_terminal_then_resolves_fresh_ephemeral_input() -> Result<(
         );
 
         policy.terminal_release.add_permits(1);
-        timeout(Duration::from_secs(5), policy.wait_for_terminal_count(/*expected*/ 2)).await?;
+        timeout(
+            Duration::from_secs(5),
+            policy.wait_for_terminal_count(/*expected*/ 2),
+        )
+        .await?;
         assert_eq!(input.calls(), 2);
         let requests = response.requests();
         assert_eq!(requests.len(), 2);

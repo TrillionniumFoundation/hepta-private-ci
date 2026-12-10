@@ -206,8 +206,9 @@ fn lane_f_native_shadow_vertical_closes_without_effect_authority() {
         drive_q24: vec![Q24, Q24 / 2, 0, 0, 0],
         prediction_q24: vec![0; 5],
     };
-    let (neuron_checkpoint, neuron_receipt) = sparse_tick(&neuron_config, &neuron_tick, /*previous*/ None)
-        .unwrap_or_else(|error| panic!("neuron tick must pass: {error:?}"));
+    let (neuron_checkpoint, neuron_receipt) =
+        sparse_tick(&neuron_config, &neuron_tick, /*previous*/ None)
+            .unwrap_or_else(|error| panic!("neuron tick must pass: {error:?}"));
     assert!(neuron_receipt.requires_calibration);
     assert!(!neuron_receipt.authority.grants_any());
 

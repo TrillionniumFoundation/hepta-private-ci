@@ -200,8 +200,10 @@ fn current_revision_is_resolved_before_kind_and_tombstone_filtering() {
         successor.predecessor_digest = Some(original.record_digest());
         successor.kind = kind;
         successor.state = state;
-        let Ok(value) = build_snapshot(generation(/*value*/ 1), vec![successor.clone(), original.clone()])
-        else {
+        let Ok(value) = build_snapshot(
+            generation(/*value*/ 1),
+            vec![successor.clone(), original.clone()],
+        ) else {
             panic!("revision history must form a valid snapshot");
         };
         let request = ReadRequest {

@@ -15,7 +15,8 @@ fn prepared_decision_rejects_every_changed_host_pin_before_writing() -> Result<(
     File::create(&ledger_path).expect("ledger file");
     File::create(&witness_path).expect("witness file");
     let binding = digest("binding:commit-boundary");
-    let ledger = DurableLedger::create(open_rw(&ledger_path)?, binding, /*max_records*/ 64).expect("ledger");
+    let ledger =
+        DurableLedger::create(open_rw(&ledger_path)?, binding, /*max_records*/ 64).expect("ledger");
     let witness = LedgerWitnessStore::create(open_rw(&witness_path)?, binding).expect("witness");
     let parent = open_directory_for_sync(directory.path())?;
     let writer =
@@ -106,7 +107,9 @@ fn prepared_decision_rejects_every_changed_host_pin_before_writing() -> Result<(
         match field {
             0 => changed.policy_profile_digest = digest("changed:profile"),
             1 => changed.policy_digest = digest("changed:policy"),
-            2 => changed.policy_generation = PolicyGeneration::new(/*value*/ 5).expect("generation"),
+            2 => {
+                changed.policy_generation = PolicyGeneration::new(/*value*/ 5).expect("generation")
+            }
             3 => changed.objective_class_digest = digest("changed:class"),
             4 => changed.model_artifact_digest = digest("changed:model"),
             5 => changed.scorer_contract_digest = digest("changed:scorer"),

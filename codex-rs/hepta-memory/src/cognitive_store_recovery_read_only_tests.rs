@@ -11,7 +11,11 @@ async fn cold_reopen_reads_canonical_snapshot_without_mutating_source() {
         .await
         .expect("independently retained cut");
     let expected = store
-        .lane_c_snapshot(&access, &CognitiveScope::AgentPrivate, /*now_unix_seconds*/ 200)
+        .lane_c_snapshot(
+            &access,
+            &CognitiveScope::AgentPrivate,
+            /*now_unix_seconds*/ 200,
+        )
         .await
         .expect("canonical snapshot");
     let root = store.path().parent().expect("root").to_path_buf();
@@ -27,7 +31,11 @@ async fn cold_reopen_reads_canonical_snapshot_without_mutating_source() {
         assert_eq!(recovered.anchor(), &anchor);
         assert_eq!(
             recovered
-                .lane_c_snapshot(&access, &CognitiveScope::AgentPrivate, /*now_unix_seconds*/ 200)
+                .lane_c_snapshot(
+                    &access,
+                    &CognitiveScope::AgentPrivate,
+                    /*now_unix_seconds*/ 200
+                )
                 .await
                 .expect("recovered canonical snapshot"),
             expected
@@ -35,7 +43,11 @@ async fn cold_reopen_reads_canonical_snapshot_without_mutating_source() {
         let stranger = CognitiveAccess::agent_private(agent_id(/*suffix*/ 99));
         assert!(matches!(
             recovered
-                .lane_c_snapshot(&stranger, &CognitiveScope::AgentPrivate, /*now_unix_seconds*/ 200)
+                .lane_c_snapshot(
+                    &stranger,
+                    &CognitiveScope::AgentPrivate,
+                    /*now_unix_seconds*/ 200
+                )
                 .await,
             Err(CognitiveStoreError::AccessDenied(_))
         ));

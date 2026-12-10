@@ -130,7 +130,11 @@ async fn retrieval_rrf_is_deterministic_explainable_and_revalidated() {
     );
     assert!(matches!(
         store
-            .revalidate_memory_candidate(&access, &first.candidates[0].revalidation, /*now_unix_seconds*/ 200,)
+            .revalidate_memory_candidate(
+                &access,
+                &first.candidates[0].revalidation,
+                /*now_unix_seconds*/ 200,
+            )
             .await
             .expect("revalidation"),
         RevalidationStatus::Current(_)
@@ -165,7 +169,11 @@ async fn retrieval_rrf_is_deterministic_explainable_and_revalidated() {
         .expect("generation advance");
     assert_eq!(
         store
-            .revalidate_memory_candidate(&access, &first.candidates[0].revalidation, /*now_unix_seconds*/ 200,)
+            .revalidate_memory_candidate(
+                &access,
+                &first.candidates[0].revalidation,
+                /*now_unix_seconds*/ 200,
+            )
             .await
             .expect("generation drift"),
         RevalidationStatus::Stale(RevalidationDrift::KgProjectionGeneration)
@@ -189,7 +197,11 @@ async fn retrieval_rrf_is_deterministic_explainable_and_revalidated() {
         .expect("correction");
     assert_eq!(
         store
-            .revalidate_memory_candidate(&access, &first.candidates[0].revalidation, /*now_unix_seconds*/ 200,)
+            .revalidate_memory_candidate(
+                &access,
+                &first.candidates[0].revalidation,
+                /*now_unix_seconds*/ 200,
+            )
             .await
             .expect("head drift"),
         RevalidationStatus::Stale(RevalidationDrift::HeadRevision)
@@ -227,7 +239,10 @@ async fn retrieval_fails_closed_across_agent_and_workspace_scope() {
     let denied = CognitiveAccess::workspace_private(owner, denied_workspace);
     assert!(
         store
-            .retrieve_memory_candidates(&denied, &RetrievalRequest::new("astronomy", /*now_unix_seconds*/ 200))
+            .retrieve_memory_candidates(
+                &denied,
+                &RetrievalRequest::new("astronomy", /*now_unix_seconds*/ 200)
+            )
             .await
             .expect("scoped retrieval")
             .candidates
@@ -240,7 +255,10 @@ async fn retrieval_fails_closed_across_agent_and_workspace_scope() {
     let other_agent = CognitiveAccess::agent_private(agent_id(/*suffix*/ 7));
     assert!(matches!(
         store
-            .retrieve_memory_candidates(&other_agent, &RetrievalRequest::new("astronomy", /*now_unix_seconds*/ 200),)
+            .retrieve_memory_candidates(
+                &other_agent,
+                &RetrievalRequest::new("astronomy", /*now_unix_seconds*/ 200),
+            )
             .await,
         Err(CognitiveStoreError::AccessDenied(_))
     ));
@@ -283,7 +301,10 @@ async fn batch_revalidation_is_ordered_and_uses_one_read_snapshot_across_generat
             .expect("seed snapshot memory");
     }
     let retrieved = store
-        .retrieve_memory_candidates(&access, &RetrievalRequest::new("Snapshot beacon", /*now_unix_seconds*/ 200))
+        .retrieve_memory_candidates(
+            &access,
+            &RetrievalRequest::new("Snapshot beacon", /*now_unix_seconds*/ 200),
+        )
         .await
         .expect("retrieve both memories");
     assert_eq!(retrieved.candidates.len(), 2);
@@ -450,7 +471,10 @@ async fn shared_canonical_entity_keeps_surviving_support_after_peer_correction_a
         .memory;
 
     let initial = store
-        .retrieve_memory_candidates(&access, &RetrievalRequest::new("Shared Beacon", /*now_unix_seconds*/ 200))
+        .retrieve_memory_candidates(
+            &access,
+            &RetrievalRequest::new("Shared Beacon", /*now_unix_seconds*/ 200),
+        )
         .await
         .expect("initial shared retrieval");
     for memory in [&first, &second] {
@@ -480,7 +504,10 @@ async fn shared_canonical_entity_keeps_surviving_support_after_peer_correction_a
         .await
         .expect("correct first support");
     let after_correction = store
-        .retrieve_memory_candidates(&access, &RetrievalRequest::new("Shared Beacon", /*now_unix_seconds*/ 200))
+        .retrieve_memory_candidates(
+            &access,
+            &RetrievalRequest::new("Shared Beacon", /*now_unix_seconds*/ 200),
+        )
         .await
         .expect("shared retrieval after correction");
     let surviving = after_correction
@@ -520,7 +547,10 @@ async fn shared_canonical_entity_keeps_surviving_support_after_peer_correction_a
         .await
         .expect("forget first support");
     let after_forget = store
-        .retrieve_memory_candidates(&access, &RetrievalRequest::new("Shared Beacon", /*now_unix_seconds*/ 200))
+        .retrieve_memory_candidates(
+            &access,
+            &RetrievalRequest::new("Shared Beacon", /*now_unix_seconds*/ 200),
+        )
         .await
         .expect("shared retrieval after forget");
     let surviving = after_forget
@@ -626,7 +656,9 @@ async fn graph_channel_has_one_global_bound_across_deduplicated_canonical_seeds(
         )
         .await
         .expect("forward bounded graph channel");
-    assert_graph_bound_distribution(&forward, &alpha, &beta, /*expected_first*/ 20, /*expected_second*/ 12);
+    assert_graph_bound_distribution(
+        &forward, &alpha, &beta, /*expected_first*/ 20, /*expected_second*/ 12,
+    );
 
     let reverse = store
         .graph_channel_for_test(
@@ -644,7 +676,9 @@ async fn graph_channel_has_one_global_bound_across_deduplicated_canonical_seeds(
         )
         .await
         .expect("reverse bounded graph channel");
-    assert_graph_bound_distribution(&reverse, &beta, &alpha, /*expected_first*/ 20, /*expected_second*/ 12);
+    assert_graph_bound_distribution(
+        &reverse, &beta, &alpha, /*expected_first*/ 20, /*expected_second*/ 12,
+    );
 }
 
 fn assert_graph_bound_distribution(

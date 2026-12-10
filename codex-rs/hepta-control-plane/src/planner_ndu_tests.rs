@@ -147,16 +147,18 @@ fn fixture() -> (
 #[test]
 fn owner_evaluation_composes_into_real_planner_without_self_reported_selection() {
     let (snapshot, prepared, input) = fixture();
-    let result = evaluate_prepared_plan_with_ndu(&snapshot, &prepared, input, /*now_micros*/ 110)
-        .expect("actual NDU computation");
+    let result =
+        evaluate_prepared_plan_with_ndu(&snapshot, &prepared, input, /*now_micros*/ 110)
+            .expect("actual NDU computation");
     assert_eq!(result.plan.chosen_candidate_id(), Some(&id("read-context")));
     assert_eq!(
         result.plan.ndu_evaluation_digest(),
         result.ndu_evaluation.evaluation_digest_v2
     );
     assert!(!result.plan.authority().grants_any());
-    let requests = request_execution_grants(&snapshot, &prepared, &result.plan, /*now_micros*/ 110)
-        .expect("read-only candidate");
+    let requests =
+        request_execution_grants(&snapshot, &prepared, &result.plan, /*now_micros*/ 110)
+            .expect("read-only candidate");
     assert!(requests.requests().is_empty());
 }
 

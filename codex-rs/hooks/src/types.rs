@@ -117,8 +117,11 @@ mod tests {
             session_id,
             cwd: cwd.clone(),
             client: None,
-            triggered_at: codex_utils_time::Timestamp::from_ymd_hms(/*year*/ 2025, /*month*/ 1, /*day*/ 1, /*hour*/ 0, /*minute*/ 0, /*second*/ 0)
-                .expect("valid timestamp"),
+            triggered_at: codex_utils_time::Timestamp::from_ymd_hms(
+                /*year*/ 2025, /*month*/ 1, /*day*/ 1, /*hour*/ 0,
+                /*minute*/ 0, /*second*/ 0,
+            )
+            .expect("valid timestamp"),
             hook_event: HookEvent::AfterAgent {
                 event: HookEventAfterAgent {
                     thread_id,

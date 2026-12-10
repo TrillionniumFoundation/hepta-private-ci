@@ -12235,7 +12235,8 @@ async fn panicking_finish_terminalizer_retains_fence() {
     assert!(
         timeout(
             StdDuration::from_millis(100),
-            session.drain_task_terminalizations_for_shutdown_except(/*excluded_identity*/ None),
+            session
+                .drain_task_terminalizations_for_shutdown_except(/*excluded_identity*/ None),
         )
         .await
         .is_err(),
@@ -12669,7 +12670,8 @@ async fn stale_runtime_abort_after_claim_take_retains_fail_closed_fence() {
     assert!(
         timeout(
             StdDuration::from_millis(100),
-            session.drain_task_terminalizations_for_shutdown_except(/*excluded_identity*/ None),
+            session
+                .drain_task_terminalizations_for_shutdown_except(/*excluded_identity*/ None),
         )
         .await
         .is_err(),

@@ -97,7 +97,11 @@ impl ExactTokenizerIdentityV2 {
     fn validate_shape(&self) -> Result<(), ProviderRequestProofErrorV2> {
         validate_bounded_text("provider_id", &self.provider_id, MAX_PROVIDER_ID_BYTES_V2)?;
         validate_bounded_text("model", &self.model, MAX_PROVIDER_MODEL_BYTES_V2)?;
-        validate_bounded_text("tokenizer_version", &self.tokenizer_version, /*max_bytes*/ 512)?;
+        validate_bounded_text(
+            "tokenizer_version",
+            &self.tokenizer_version,
+            /*max_bytes*/ 512,
+        )?;
         for (name, digest) in [
             ("tokenizer_binary", self.tokenizer_binary_digest),
             ("tokenizer_vocabulary", self.vocabulary_digest),
@@ -1174,7 +1178,11 @@ impl ProviderBoundDeliveryPreparationRecordV2 {
     pub fn validate(&self) -> Result<(), ProviderRequestProofErrorV2> {
         validate_bounded_text("provider_id", &self.provider_id, MAX_PROVIDER_ID_BYTES_V2)?;
         validate_bounded_text("model", &self.model, MAX_PROVIDER_MODEL_BYTES_V2)?;
-        validate_bounded_text("tokenizer_version", &self.tokenizer_version, /*max_bytes*/ 512)?;
+        validate_bounded_text(
+            "tokenizer_version",
+            &self.tokenizer_version,
+            /*max_bytes*/ 512,
+        )?;
         for (name, digest) in [
             ("provider_bound_preparation", self.preparation_digest),
             ("context_preparation", self.context_preparation_digest),

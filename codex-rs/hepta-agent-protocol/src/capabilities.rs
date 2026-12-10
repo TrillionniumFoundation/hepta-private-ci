@@ -156,7 +156,11 @@ mod tests {
         let negotiated = negotiate_capabilities(&local, &remote).expect("negotiated");
         assert_eq!(
             negotiated.capabilities,
-            vec![capability("memory.read", /*major*/ 1, /*minor*/ 1)]
+            vec![capability(
+                "memory.read",
+                /*major*/ 1,
+                /*minor*/ 1
+            )]
         );
     }
 

@@ -63,8 +63,14 @@ fn op_05_tabular_operator_fits_complete_grid_deterministically() {
     assert_eq!(artifact.cells.len(), 4);
     assert_eq!(artifact.cells[0].sensor_id, id("sensor-a"));
     assert_eq!(artifact.cells[0].action_id, id("action-a"));
-    assert_eq!(artifact.cells[0].mean_target, FixedQ32::from_raw(/*raw*/ 15));
-    assert_eq!(artifact.cells[3].mean_target, FixedQ32::from_raw(/*raw*/ 40));
+    assert_eq!(
+        artifact.cells[0].mean_target,
+        FixedQ32::from_raw(/*raw*/ 15)
+    );
+    assert_eq!(
+        artifact.cells[3].mean_target,
+        FixedQ32::from_raw(/*raw*/ 40)
+    );
     assert!(!artifact.artifact_digest.is_zero());
     assert!(!artifact.authority.grants_any());
 

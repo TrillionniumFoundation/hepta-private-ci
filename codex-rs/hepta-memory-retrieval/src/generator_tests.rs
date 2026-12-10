@@ -190,7 +190,12 @@ fn generator_completeness_is_bound_even_with_identical_candidates() {
     .expect("exhausted input");
     let limited = GeneratedCandidateInputV1::new(vec![batch(
         RetrievalGeneratorOwnerV1::CognitiveLexical,
-        vec![candidate(record, RetrievalChannelV1::Lexical, /*rank*/ 1, "support")],
+        vec![candidate(
+            record,
+            RetrievalChannelV1::Lexical,
+            /*rank*/ 1,
+            "support",
+        )],
         RetrievalSourceCompletenessV1::LimitReached,
     )])
     .expect("limited input");
@@ -346,8 +351,18 @@ fn generator_batch_requires_one_exact_rank_per_candidate() {
     let duplicate_rank = batch(
         RetrievalGeneratorOwnerV1::CognitiveLexical,
         vec![
-            candidate(record(/*number*/ 1), RetrievalChannelV1::Lexical, /*rank*/ 1, "rank-one-a"),
-            candidate(record(/*number*/ 2), RetrievalChannelV1::Lexical, /*rank*/ 1, "rank-one-b"),
+            candidate(
+                record(/*number*/ 1),
+                RetrievalChannelV1::Lexical,
+                /*rank*/ 1,
+                "rank-one-a",
+            ),
+            candidate(
+                record(/*number*/ 2),
+                RetrievalChannelV1::Lexical,
+                /*rank*/ 1,
+                "rank-one-b",
+            ),
         ],
         RetrievalSourceCompletenessV1::Exhausted,
     );
@@ -447,16 +462,36 @@ fn property_all_generator_batch_permutations_have_one_recall() {
         batch(
             RetrievalGeneratorOwnerV1::CognitiveLexical,
             vec![
-                candidate(first.clone(), RetrievalChannelV1::Lexical, /*rank*/ 1, "lexical-1"),
-                candidate(second.clone(), RetrievalChannelV1::Lexical, /*rank*/ 2, "lexical-2"),
+                candidate(
+                    first.clone(),
+                    RetrievalChannelV1::Lexical,
+                    /*rank*/ 1,
+                    "lexical-1",
+                ),
+                candidate(
+                    second.clone(),
+                    RetrievalChannelV1::Lexical,
+                    /*rank*/ 2,
+                    "lexical-2",
+                ),
             ],
             RetrievalSourceCompletenessV1::Exhausted,
         ),
         batch(
             RetrievalGeneratorOwnerV1::CognitiveEntity,
             vec![
-                candidate(first, RetrievalChannelV1::Entity, /*rank*/ 1, "entity-1"),
-                candidate(second.clone(), RetrievalChannelV1::Entity, /*rank*/ 2, "entity-2"),
+                candidate(
+                    first,
+                    RetrievalChannelV1::Entity,
+                    /*rank*/ 1,
+                    "entity-1",
+                ),
+                candidate(
+                    second.clone(),
+                    RetrievalChannelV1::Entity,
+                    /*rank*/ 2,
+                    "entity-2",
+                ),
             ],
             RetrievalSourceCompletenessV1::LimitReached,
         ),
@@ -624,9 +659,24 @@ fn recomputed_generator_receipts_cannot_exceed_total_candidate_ceiling() {
 
 #[test]
 fn channel_truncation_cannot_hide_conflicting_record_revision() {
-    let lexical = candidate(record(/*number*/ 1), RetrievalChannelV1::Lexical, /*rank*/ 1, "lexical");
-    let first_entity = candidate(record(/*number*/ 2), RetrievalChannelV1::Entity, /*rank*/ 1, "entity-1");
-    let mut conflicting = candidate(record(/*number*/ 1), RetrievalChannelV1::Entity, /*rank*/ 2, "entity-2");
+    let lexical = candidate(
+        record(/*number*/ 1),
+        RetrievalChannelV1::Lexical,
+        /*rank*/ 1,
+        "lexical",
+    );
+    let first_entity = candidate(
+        record(/*number*/ 2),
+        RetrievalChannelV1::Entity,
+        /*rank*/ 1,
+        "entity-1",
+    );
+    let mut conflicting = candidate(
+        record(/*number*/ 1),
+        RetrievalChannelV1::Entity,
+        /*rank*/ 2,
+        "entity-2",
+    );
     conflicting.record.content_digest = digest("conflicting-content");
     let mut policy = policy();
     policy.channel_weights[1].maximum_candidates = 1;

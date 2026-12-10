@@ -440,9 +440,14 @@ mod tests {
 
     #[test]
     fn immutable_shared_rows_are_reused_in_scope_only() {
-        let mut cache = SequenceFeatureCacheV3::new(/*maximum_entries*/ 2, /*maximum_payload_bytes*/ 100).expect("cache");
+        let mut cache = SequenceFeatureCacheV3::new(
+            /*maximum_entries*/ 2, /*maximum_payload_bytes*/ 100,
+        )
+        .expect("cache");
         let id = identity("principal-a", FeatureModalityV3::Text);
-        let item = cache.insert(/*now_ms*/ 10, make(id.clone())).expect("insert");
+        let item = cache
+            .insert(/*now_ms*/ 10, make(id.clone()))
+            .expect("insert");
         let hit = cache
             .get(/*now_ms*/ 20, &id, item.content_digest())
             .expect("get")
@@ -558,7 +563,10 @@ mod tests {
 
     #[test]
     fn stale_expected_hash_cannot_resolve_replaced_expired_evidence() {
-        let mut cache = SequenceFeatureCacheV3::new(/*maximum_entries*/ 1, /*maximum_payload_bytes*/ 100).expect("cache");
+        let mut cache = SequenceFeatureCacheV3::new(
+            /*maximum_entries*/ 1, /*maximum_payload_bytes*/ 100,
+        )
+        .expect("cache");
         let id = identity("p", FeatureModalityV3::Text);
         let first = cache.insert(/*now_ms*/ 1, make(id.clone())).expect("first");
         assert_eq!(
@@ -607,7 +615,10 @@ mod tests {
 
     #[test]
     fn epoch_fence_and_capacity_cannot_evict_live_foreign_scope() {
-        let mut cache = SequenceFeatureCacheV3::new(/*maximum_entries*/ 1, /*maximum_payload_bytes*/ 100).expect("cache");
+        let mut cache = SequenceFeatureCacheV3::new(
+            /*maximum_entries*/ 1, /*maximum_payload_bytes*/ 100,
+        )
+        .expect("cache");
         let a = identity("a", FeatureModalityV3::Text);
         let b = identity("b", FeatureModalityV3::Text);
         cache.insert(/*now_ms*/ 1, make(a.clone())).expect("a");
@@ -617,7 +628,10 @@ mod tests {
         );
         let p = StableId::new("a".to_owned()).expect("p");
         let purpose = StableId::new("reasoning".to_owned()).expect("purpose");
-        assert_eq!(cache.revoke_before_epoch(&p, &purpose, /*minimum_epoch*/ 3), 1);
+        assert_eq!(
+            cache.revoke_before_epoch(&p, &purpose, /*minimum_epoch*/ 3),
+            1
+        );
         assert_eq!(cache.len(), 0);
         assert_eq!(cache.resident_payload_bytes(), 0);
     }

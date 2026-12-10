@@ -39,7 +39,11 @@ pub(super) struct Capture {
 async fn run_method(fixture: &Fixture, method: crate::AgentdMethod) -> crate::AgentRunReceipt {
     let response = fixture
         .state
-        .response(/*request_id*/ 1, fixture.identity.spawn_generation, method)
+        .response(
+            /*request_id*/ 1,
+            fixture.identity.spawn_generation,
+            method,
+        )
         .await
         .expect("actual run control");
     let crate::AgentdPayload::RunReceipt(receipt) = response.payload else {

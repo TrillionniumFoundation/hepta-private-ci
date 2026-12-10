@@ -73,7 +73,8 @@ fn enumerated() -> EnumeratedPromptCandidatesV1 {
         .collect::<Vec<_>>();
     let mut value = EnumeratedPromptCandidatesV1 {
         registry_snapshot: PromptRegistrySnapshotV2 {
-            revision: Revision::new(/*value*/ 1).unwrap_or_else(|error| panic!("revision: {error}")),
+            revision: Revision::new(/*value*/ 1)
+                .unwrap_or_else(|error| panic!("revision: {error}")),
             registry_digest: digest("registry"),
             lifecycle_frontier: 1,
             revocation_frontier: 0,
@@ -110,7 +111,10 @@ fn enumerated() -> EnumeratedPromptCandidatesV1 {
 }
 
 fn priced() -> PricedPromptCandidatesV1 {
-    priced_for_test([FixedQ32::from_raw(/*raw*/ 100), FixedQ32::from_raw(/*raw*/ 99)])
+    priced_for_test([
+        FixedQ32::from_raw(/*raw*/ 100),
+        FixedQ32::from_raw(/*raw*/ 99),
+    ])
 }
 
 pub(crate) fn priced_for_test(utilities: [FixedQ32; 2]) -> PricedPromptCandidatesV1 {

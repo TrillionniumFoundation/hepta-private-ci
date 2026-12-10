@@ -120,7 +120,12 @@ fn config(read_only: bool) -> TestConfig {
         enabled: true,
         read_only,
         write_enabled: false,
-        limits: RecallLimits::new(/*max_query_bytes*/ 64, /*max_candidates_scanned*/ 8, /*max_items_per_source*/ 4, /*max_items*/ 4, /*max_item_tokens*/ 128, /*max_total_tokens*/ 256, /*max_context_window_ppm*/ 100_000).expect("valid limits"),
+        limits: RecallLimits::new(
+            /*max_query_bytes*/ 64, /*max_candidates_scanned*/ 8,
+            /*max_items_per_source*/ 4, /*max_items*/ 4, /*max_item_tokens*/ 128,
+            /*max_total_tokens*/ 256, /*max_context_window_ppm*/ 100_000,
+        )
+        .expect("valid limits"),
     }
 }
 
@@ -132,7 +137,8 @@ fn extension(backend: Arc<FakeBackend>) -> TestExtension {
 }
 
 fn timestamp(seconds: i64) -> codex_utils_time::Timestamp {
-    codex_utils_time::Timestamp::from_timestamp(seconds, /*nanoseconds*/ 0).expect("valid timestamp")
+    codex_utils_time::Timestamp::from_timestamp(seconds, /*nanoseconds*/ 0)
+        .expect("valid timestamp")
 }
 
 fn candidate(thread_id: &str, summary: &str) -> Stage1RecallCandidate {
@@ -602,7 +608,12 @@ async fn disabled_or_missing_host_identity_never_queries_state() {
     assert!(disabled_store.get::<HeptaMemoryThreadState>().is_none());
 
     let missing_originator = ExtensionData::new(THREAD_ID);
-    start_thread(&extension, &config(/*read_only*/ false), &missing_originator).await;
+    start_thread(
+        &extension,
+        &config(/*read_only*/ false),
+        &missing_originator,
+    )
+    .await;
     assert!(missing_originator.get::<HeptaMemoryThreadState>().is_none());
 
     let empty_originator = ExtensionData::new(THREAD_ID);
@@ -611,7 +622,13 @@ async fn disabled_or_missing_host_identity_never_queries_state() {
     assert!(empty_originator.get::<HeptaMemoryThreadState>().is_none());
 
     let empty_installation = seeded_thread_store();
-    start_thread_with_installation(&extension, &config(/*read_only*/ false), &empty_installation, "").await;
+    start_thread_with_installation(
+        &extension,
+        &config(/*read_only*/ false),
+        &empty_installation,
+        "",
+    )
+    .await;
     assert!(empty_installation.get::<HeptaMemoryThreadState>().is_none());
     assert_eq!(backend.calls.load(Ordering::SeqCst), 0);
 }
@@ -711,7 +728,12 @@ async fn missing_error_and_timeout_backends_are_typed_and_digest_only() {
     let pending_backend = Arc::new(FakeBackend::new(FakeBackendResponse::Pending));
     let pending_extension = extension(pending_backend.clone());
     let thread_store = seeded_thread_store();
-    start_thread(&pending_extension, &config(/*read_only*/ false), &thread_store).await;
+    start_thread(
+        &pending_extension,
+        &config(/*read_only*/ false),
+        &thread_store,
+    )
+    .await;
     let turn_store = ExtensionData::new(TURN_ID);
     observe(
         &pending_extension,
@@ -804,7 +826,10 @@ async fn cross_thread_candidate_is_rejected_before_any_prepared_attachment() {
 
 #[test]
 fn query_and_summary_limits_are_utf8_byte_bounds() {
-    assert_eq!(bounded_turn_query(&turn_input(TURN_ID, "ééé"), /*max_query_bytes*/ 5), None);
+    assert_eq!(
+        bounded_turn_query(&turn_input(TURN_ID, "ééé"), /*max_query_bytes*/ 5),
+        None
+    );
     assert_eq!(
         bounded_turn_query(&turn_input(TURN_ID, "éé"), /*max_query_bytes*/ 4),
         Some("éé".to_string())

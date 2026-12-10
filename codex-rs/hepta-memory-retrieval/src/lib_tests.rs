@@ -52,7 +52,10 @@ fn ranking_is_deterministic_and_explainable() {
         panic!("retrieval must succeed");
     };
     assert_eq!(receipt.results[0].record_id, id("memory:a"));
-    assert_eq!(receipt.results[0].lexical_score, FixedQ32::from_raw(/*raw*/ 10));
+    assert_eq!(
+        receipt.results[0].lexical_score,
+        FixedQ32::from_raw(/*raw*/ 10)
+    );
     assert!(!receipt.authority.grants_any());
 }
 
@@ -64,7 +67,11 @@ fn stale_candidate_snapshot_is_rejected() {
         query_digest: Digest32::of_bytes(b"query"),
         snapshot_digest: snapshot,
         maximum_results: 1,
-        candidates: vec![candidate("memory:a", Digest32::of_bytes(b"stale"), /*score*/ 10)],
+        candidates: vec![candidate(
+            "memory:a",
+            Digest32::of_bytes(b"stale"),
+            /*score*/ 10,
+        )],
     };
     assert_eq!(
         retrieve(request),

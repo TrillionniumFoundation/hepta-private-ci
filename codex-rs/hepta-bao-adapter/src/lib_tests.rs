@@ -105,21 +105,30 @@ fn exact_reference_returns_only_opaque_digest() {
 fn revoked_lease_is_rejected() {
     let (request, mut lease) = fixture();
     lease.revoked = true;
-    assert_eq!(resolve(/*now_ms*/ 1_000, request, lease), Err(Error::LeaseRevoked));
+    assert_eq!(
+        resolve(/*now_ms*/ 1_000, request, lease),
+        Err(Error::LeaseRevoked)
+    );
 }
 
 #[test]
 fn scope_drift_is_rejected() {
     let (request, mut lease) = fixture();
     lease.scope_digest = digest(b"other");
-    assert_eq!(resolve(/*now_ms*/ 1_000, request, lease), Err(Error::ScopeMismatch));
+    assert_eq!(
+        resolve(/*now_ms*/ 1_000, request, lease),
+        Err(Error::ScopeMismatch)
+    );
 }
 
 #[test]
 fn version_drift_is_rejected() {
     let (request, mut lease) = fixture();
     lease.version = 4;
-    assert_eq!(resolve(/*now_ms*/ 1_000, request, lease), Err(Error::VersionMismatch));
+    assert_eq!(
+        resolve(/*now_ms*/ 1_000, request, lease),
+        Err(Error::VersionMismatch)
+    );
 }
 
 #[test]
@@ -209,7 +218,8 @@ fn denied_unavailable_and_indeterminate_remain_distinct() {
         ),
     ] {
         let (request, permission) = boundary_fixture(status);
-        let Ok(decision) = assess_secret_boundary_v1(/*now_ms*/ 1_000, &request, &permission) else {
+        let Ok(decision) = assess_secret_boundary_v1(/*now_ms*/ 1_000, &request, &permission)
+        else {
             panic!("negative authority state must be represented");
         };
         assert_eq!(decision.disposition(), expected);

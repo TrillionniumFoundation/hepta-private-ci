@@ -303,9 +303,12 @@ impl Drop for Fixture {
 #[test]
 fn authenticated_objective_is_durable_before_product_receipt_returns() {
     let fixture = Fixture::new();
-    let mut journal =
-        DurableRunStartJournal::create(fixture.file(), digest("principal-run-start-scope"), /*max_records*/ 16)
-            .expect("journal");
+    let mut journal = DurableRunStartJournal::create(
+        fixture.file(),
+        digest("principal-run-start-scope"),
+        /*max_records*/ 16,
+    )
+    .expect("journal");
     let profile = profile();
     let envelope = envelope();
     let admission_context = context(&profile, &envelope);
@@ -380,9 +383,12 @@ fn authenticated_objective_is_durable_before_product_receipt_returns() {
 #[test]
 fn exact_product_retry_is_idempotent_and_semantic_drift_conflicts() {
     let fixture = Fixture::new();
-    let mut journal =
-        DurableRunStartJournal::create(fixture.file(), digest("principal-run-start-scope"), /*max_records*/ 16)
-            .expect("journal");
+    let mut journal = DurableRunStartJournal::create(
+        fixture.file(),
+        digest("principal-run-start-scope"),
+        /*max_records*/ 16,
+    )
+    .expect("journal");
     let profile = profile();
     let envelope = envelope();
     let admission_context = context(&profile, &envelope);
@@ -430,9 +436,12 @@ fn exact_product_retry_is_idempotent_and_semantic_drift_conflicts() {
 #[test]
 fn compiler_conflict_is_durably_published_without_runtime_snapshot() {
     let fixture = Fixture::new();
-    let mut journal =
-        DurableRunStartJournal::create(fixture.file(), digest("principal-run-start-scope"), /*max_records*/ 16)
-            .expect("journal");
+    let mut journal = DurableRunStartJournal::create(
+        fixture.file(),
+        digest("principal-run-start-scope"),
+        /*max_records*/ 16,
+    )
+    .expect("journal");
     let profile = profile();
     let mut envelope = envelope();
     envelope.structured_intent.forbidden_action_classes = vec!["read".to_string()];
@@ -491,7 +500,9 @@ fn compiler_conflict_is_durably_published_without_runtime_snapshot() {
 fn multiple_action_conflicts_replay_legacy_and_minimal_records_after_reopen() {
     let fixture = Fixture::new();
     let domain = digest("principal-run-start-scope");
-    let mut journal = DurableRunStartJournal::create(fixture.file(), domain, /*max_records*/ 16).expect("journal");
+    let mut journal =
+        DurableRunStartJournal::create(fixture.file(), domain, /*max_records*/ 16)
+            .expect("journal");
     let mut profile = profile();
     profile.actions.push(ObjectiveActionProfileV1 {
         source_action_class: "report".to_string(),

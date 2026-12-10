@@ -635,8 +635,13 @@ mod tests {
 
     #[test]
     fn exact_attempt_reconciles_a_late_terminal_observation_without_retry() {
-        let mut attempt =
-            ExecutionAttemptV1::new(id("attempt-1"), digest("plan"), /*created_at_micros*/ 10, /*deadline_micros*/ 20).expect("attempt");
+        let mut attempt = ExecutionAttemptV1::new(
+            id("attempt-1"),
+            digest("plan"),
+            /*created_at_micros*/ 10,
+            /*deadline_micros*/ 20,
+        )
+        .expect("attempt");
         attempt
             .record_grant_request(digest("requests"), /*now_micros*/ 11)
             .expect("grant request");
@@ -671,12 +676,19 @@ mod tests {
 
     #[test]
     fn pre_dispatch_timeout_requires_a_new_attempt_identity() {
-        let mut attempt =
-            ExecutionAttemptV1::new(id("attempt-1"), digest("plan"), /*created_at_micros*/ 10, /*deadline_micros*/ 20).expect("attempt");
+        let mut attempt = ExecutionAttemptV1::new(
+            id("attempt-1"),
+            digest("plan"),
+            /*created_at_micros*/ 10,
+            /*deadline_micros*/ 20,
+        )
+        .expect("attempt");
         attempt
             .record_grant_request(digest("requests"), /*now_micros*/ 11)
             .expect("grant request");
-        attempt.mark_timeout(/*uncertainty_digest*/ None, /*now_micros*/ 20).expect("timeout");
+        attempt
+            .mark_timeout(/*uncertainty_digest*/ None, /*now_micros*/ 20)
+            .expect("timeout");
         assert_eq!(attempt.phase(), ExecutionAttemptPhaseV1::TimedOut);
         assert_eq!(
             attempt.retry_disposition(),
@@ -694,8 +706,13 @@ mod tests {
 
     #[test]
     fn revocation_after_authorization_is_indeterminate_not_success() {
-        let mut attempt =
-            ExecutionAttemptV1::new(id("attempt-1"), digest("plan"), /*created_at_micros*/ 10, /*deadline_micros*/ 20).expect("attempt");
+        let mut attempt = ExecutionAttemptV1::new(
+            id("attempt-1"),
+            digest("plan"),
+            /*created_at_micros*/ 10,
+            /*deadline_micros*/ 20,
+        )
+        .expect("attempt");
         attempt
             .record_grant_request(digest("requests"), /*now_micros*/ 11)
             .expect("grant request");
@@ -714,8 +731,13 @@ mod tests {
 
     #[test]
     fn attempt_codec_round_trips_and_rejects_tampering() {
-        let mut attempt =
-            ExecutionAttemptV1::new(id("attempt-1"), digest("plan"), /*created_at_micros*/ 10, /*deadline_micros*/ 20).expect("attempt");
+        let mut attempt = ExecutionAttemptV1::new(
+            id("attempt-1"),
+            digest("plan"),
+            /*created_at_micros*/ 10,
+            /*deadline_micros*/ 20,
+        )
+        .expect("attempt");
         attempt
             .record_grant_request(digest("requests"), /*now_micros*/ 11)
             .expect("grant request");

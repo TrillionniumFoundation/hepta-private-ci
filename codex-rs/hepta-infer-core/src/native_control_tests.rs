@@ -67,7 +67,9 @@ fn output(status: NativeRunStatus, tokens: Option<u64>) -> NativeRunOutput {
 }
 
 fn start(control: &mut DurableInferenceControl, id: &str) {
-    control.reserve_native(request(id), /*maximum_in_flight*/ 1).unwrap();
+    control
+        .reserve_native(request(id), /*maximum_in_flight*/ 1)
+        .unwrap();
     control.dispatch_native(id, dispatch()).unwrap();
     control.native_started(id, "turn-1".to_string()).unwrap();
 }
@@ -87,11 +89,21 @@ fn completed_owner_ready_without_codex_witness_is_not_success() {
 fn duplicate_reopen_preserves_exact_binding_and_reserves_only_once() {
     let path = path("duplicate");
     let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
-    let reserved = control.reserve_native(request("r1"), /*maximum_in_flight*/ 1).unwrap();
-    assert_eq!(control.reserve_native(request("r1"), /*maximum_in_flight*/ 1).unwrap(), reserved);
+    let reserved = control
+        .reserve_native(request("r1"), /*maximum_in_flight*/ 1)
+        .unwrap();
+    assert_eq!(
+        control
+            .reserve_native(request("r1"), /*maximum_in_flight*/ 1)
+            .unwrap(),
+        reserved
+    );
     let mut changed = request("r1");
     changed.worker_generation += 1;
-    assert_eq!(control.reserve_native(changed, /*maximum_in_flight*/ 1), Err(Error::Conflict));
+    assert_eq!(
+        control.reserve_native(changed, /*maximum_in_flight*/ 1),
+        Err(Error::Conflict)
+    );
     assert_eq!(
         control.reserve_native(request("r1"), /*maximum_in_flight*/ 2),
         Err(Error::Conflict)
@@ -104,7 +116,12 @@ fn duplicate_reopen_preserves_exact_binding_and_reserves_only_once() {
     let expected = control.native_record("r1").unwrap().clone();
     drop(control);
     let mut reopened = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
-    assert_eq!(reopened.reserve_native(request("r1"), /*maximum_in_flight*/ 1).unwrap(), expected);
+    assert_eq!(
+        reopened
+            .reserve_native(request("r1"), /*maximum_in_flight*/ 1)
+            .unwrap(),
+        expected
+    );
     assert_eq!(
         reopened.dispatch_native("r1", dispatch()),
         Err(Error::InvalidTransition)
@@ -123,7 +140,10 @@ fn unknown_execution_holds_slot_and_late_terminal_settles_real_usage() {
     let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
     start(&mut control, "r1");
     let unknown = control
-        .settle_native("r1", output(NativeRunStatus::Indeterminate, /*tokens*/ None))
+        .settle_native(
+            "r1",
+            output(NativeRunStatus::Indeterminate, /*tokens*/ None),
+        )
         .unwrap();
     assert_eq!(unknown.state, NativeReservationState::Indeterminate);
     assert_eq!(unknown.observation.unwrap().observed_output_tokens, None);
@@ -138,7 +158,9 @@ fn unknown_execution_holds_slot_and_late_terminal_settles_real_usage() {
     let settled = control.settle_native("r1", terminal.clone()).unwrap();
     assert_eq!(settled.state, NativeReservationState::Released);
     assert_eq!(control.settle_native("r1", terminal).unwrap(), settled);
-    control.reserve_native(request("r2"), /*maximum_in_flight*/ 1).unwrap();
+    control
+        .reserve_native(request("r2"), /*maximum_in_flight*/ 1)
+        .unwrap();
     drop(control);
     let control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
     assert_eq!(control.native_record("r1"), Some(&settled));
@@ -257,7 +279,9 @@ fn missing_terminal_usage_can_be_completed_without_changing_the_outcome() {
 fn pre_dispatch_stop_releases_without_claiming_provider_terminal() {
     let path = path("before");
     let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
-    control.reserve_native(request("r1"), /*maximum_in_flight*/ 1).unwrap();
+    control
+        .reserve_native(request("r1"), /*maximum_in_flight*/ 1)
+        .unwrap();
     let stopped = control
         .stop_native_before_dispatch("r1", "cancelled".to_string())
         .unwrap();
@@ -283,7 +307,9 @@ fn pre_dispatch_stop_releases_without_claiming_provider_terminal() {
 fn post_dispatch_pre_turn_stop_is_durable_and_releases_without_provider_terminal() {
     let path = path("finalize-stop");
     let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
-    control.reserve_native(request("r1"), /*maximum_in_flight*/ 1).unwrap();
+    control
+        .reserve_native(request("r1"), /*maximum_in_flight*/ 1)
+        .unwrap();
     let (_, token) = control
         .dispatch_native_with_pre_effect_abort("r1", dispatch())
         .unwrap();
@@ -295,7 +321,9 @@ fn post_dispatch_pre_turn_stop_is_durable_and_releases_without_provider_terminal
     assert_eq!(stopped.observation, None);
     assert!(stopped.dispatch.is_some());
 
-    control.reserve_native(request("r2"), /*maximum_in_flight*/ 1).unwrap();
+    control
+        .reserve_native(request("r2"), /*maximum_in_flight*/ 1)
+        .unwrap();
     let (_, too_late_token) = control
         .dispatch_native_with_pre_effect_abort("r2", dispatch())
         .unwrap();
@@ -316,7 +344,9 @@ fn post_dispatch_pre_turn_stop_is_durable_and_releases_without_provider_terminal
 fn one_shot_pre_effect_abort_releases_only_the_live_write_ahead() {
     let path = path("pre-effect-abort");
     let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
-    control.reserve_native(request("r1"), /*maximum_in_flight*/ 1).unwrap();
+    control
+        .reserve_native(request("r1"), /*maximum_in_flight*/ 1)
+        .unwrap();
     let (_, token) = control
         .dispatch_native_with_pre_effect_abort("r1", dispatch())
         .unwrap();
@@ -329,7 +359,9 @@ fn one_shot_pre_effect_abort_releases_only_the_live_write_ahead() {
         Some("final-use denied before send")
     );
     assert_eq!(stopped.observation, None);
-    control.reserve_native(request("r2"), /*maximum_in_flight*/ 1).unwrap();
+    control
+        .reserve_native(request("r2"), /*maximum_in_flight*/ 1)
+        .unwrap();
 
     drop(control);
     let mut reopened = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
@@ -346,7 +378,9 @@ fn one_shot_pre_effect_abort_releases_only_the_live_write_ahead() {
 fn lost_pre_effect_abort_token_becomes_reconcile_only_on_reopen() {
     let path = path("pre-effect-recovery");
     let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
-    control.reserve_native(request("r1"), /*maximum_in_flight*/ 1).unwrap();
+    control
+        .reserve_native(request("r1"), /*maximum_in_flight*/ 1)
+        .unwrap();
     let (_, token) = control
         .dispatch_native_with_pre_effect_abort("r1", dispatch())
         .unwrap();
@@ -374,7 +408,9 @@ fn lost_pre_effect_abort_token_becomes_reconcile_only_on_reopen() {
 fn explicit_dispatch_rejection_releases_without_claiming_provider_terminal() {
     let path = path("dispatch-rejected");
     let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
-    control.reserve_native(request("r1"), /*maximum_in_flight*/ 1).unwrap();
+    control
+        .reserve_native(request("r1"), /*maximum_in_flight*/ 1)
+        .unwrap();
     control.dispatch_native("r1", dispatch()).unwrap();
     let rejection = NativeDispatchRejection {
         status: NativeDispatchRejectionStatus::Overloaded,
@@ -389,7 +425,9 @@ fn explicit_dispatch_rejection_releases_without_claiming_provider_terminal() {
     assert_eq!(rejected.dispatch_rejection, Some(rejection));
     assert_eq!(rejected.observation, None);
     assert_eq!(rejected.turn_id, None);
-    control.reserve_native(request("r2"), /*maximum_in_flight*/ 1).unwrap();
+    control
+        .reserve_native(request("r2"), /*maximum_in_flight*/ 1)
+        .unwrap();
     drop(control);
 
     let control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
@@ -402,7 +440,9 @@ fn explicit_dispatch_rejection_releases_without_claiming_provider_terminal() {
 fn generic_dispatch_rejection_holds_slot_when_pre_admission_is_not_proven() {
     let path = path("dispatch-rejected-unknown");
     let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
-    control.reserve_native(request("r1"), /*maximum_in_flight*/ 1).unwrap();
+    control
+        .reserve_native(request("r1"), /*maximum_in_flight*/ 1)
+        .unwrap();
     control.dispatch_native("r1", dispatch()).unwrap();
     let rejection = NativeDispatchRejection {
         status: NativeDispatchRejectionStatus::Rejected,
@@ -504,7 +544,9 @@ fn oversized_and_incomplete_lines_are_rejected_without_truncation() {
     );
     std::fs::remove_file(&path).unwrap();
     let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
-    control.reserve_native(request("r1"), /*maximum_in_flight*/ 1).unwrap();
+    control
+        .reserve_native(request("r1"), /*maximum_in_flight*/ 1)
+        .unwrap();
     drop(control);
     let file = std::fs::OpenOptions::new().write(true).open(&path).unwrap();
     let truncated_length = file.metadata().unwrap().len() - 1;
@@ -541,7 +583,9 @@ fn late_completed_releases_slot_without_erasing_authority_loss() {
     assert!(settled.cancel_requested);
     assert_eq!(settled.observation, Some(terminal.clone()));
     assert!(!terminal.succeeded());
-    control.reserve_native(request("r2"), /*maximum_in_flight*/ 1).unwrap();
+    control
+        .reserve_native(request("r2"), /*maximum_in_flight*/ 1)
+        .unwrap();
     let mut dishonest_upgrade = terminal;
     dishonest_upgrade.owner_authority = NativeOwnerAuthority::ObservedReady;
     assert_eq!(
@@ -612,7 +656,9 @@ fn legacy_journal_completion_without_authority_cannot_be_replayed_as_success() {
 fn historical_codex_dispatch_without_frontier_reopens_but_cannot_upgrade_to_success() {
     let path = path("historical-codex-frontier");
     let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
-    control.reserve_native(request("r1"), /*maximum_in_flight*/ 1).unwrap();
+    control
+        .reserve_native(request("r1"), /*maximum_in_flight*/ 1)
+        .unwrap();
     let mut historical = dispatch();
     historical.codex_authority_epoch = None;
     historical.codex_revocation_revision = None;
@@ -658,10 +704,15 @@ fn native_incremental_slot_counter_replays_across_many_released_records() {
         let mut owner = DurableInferenceControl::open(&location, /*capacity*/ 512).unwrap();
         for index in 0..128 {
             let id = format!("released-{index}");
-            owner.reserve_native(request(&id), /*maximum_in_flight*/ 1).unwrap();
+            owner
+                .reserve_native(request(&id), /*maximum_in_flight*/ 1)
+                .unwrap();
             assert_eq!(
                 owner
-                    .reserve_native(request(&format!("blocked-{index}")), /*maximum_in_flight*/ 1)
+                    .reserve_native(
+                        request(&format!("blocked-{index}")),
+                        /*maximum_in_flight*/ 1
+                    )
                     .unwrap_err()
                     .to_string(),
                 Error::CapacityExceeded.to_string()
@@ -671,7 +722,9 @@ fn native_incremental_slot_counter_replays_across_many_released_records() {
                 .unwrap();
             assert_eq!(released.state, NativeReservationState::Released);
         }
-        owner.reserve_native(request("active"), /*maximum_in_flight*/ 1).unwrap();
+        owner
+            .reserve_native(request("active"), /*maximum_in_flight*/ 1)
+            .unwrap();
     }
     {
         let mut recovered = DurableInferenceControl::open(&location, /*capacity*/ 512).unwrap();

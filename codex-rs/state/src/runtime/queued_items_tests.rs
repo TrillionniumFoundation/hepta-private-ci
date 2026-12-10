@@ -691,7 +691,13 @@ async fn persisted_binding_deletes_queue_row_and_blocks_resurrection() {
     assert!(
         runtime
             .thread_queue()
-            .enqueue_guarded(thread_id, &payload, "matrix-client", &digest, /*runtime_capacity*/ None)
+            .enqueue_guarded(
+                thread_id,
+                &payload,
+                "matrix-client",
+                &digest,
+                /*runtime_capacity*/ None
+            )
             .await
             .is_err()
     );
@@ -867,7 +873,13 @@ async fn expired_time_cannot_take_over_a_live_owner_and_old_revision_is_rejected
         .unwrap();
     let QueuedClientDispatchClaimOutcome::Acquired(old_lease) = runtime
         .thread_queue()
-        .claim_client_binding_dispatch(&first_lock, &record.id, "old-owner", /*now_ms*/ 100, /*lease_expires_at_ms*/ 110)
+        .claim_client_binding_dispatch(
+            &first_lock,
+            &record.id,
+            "old-owner",
+            /*now_ms*/ 100,
+            /*lease_expires_at_ms*/ 110,
+        )
         .await
         .unwrap()
     else {
@@ -891,7 +903,13 @@ async fn expired_time_cannot_take_over_a_live_owner_and_old_revision_is_rejected
         .expect("dead owner released its kernel lock");
     let QueuedClientDispatchClaimOutcome::Expired(expired) = other
         .thread_queue()
-        .claim_client_binding_dispatch(&takeover_lock, &record.id, "new-owner", /*now_ms*/ 200, /*lease_expires_at_ms*/ 300)
+        .claim_client_binding_dispatch(
+            &takeover_lock,
+            &record.id,
+            "new-owner",
+            /*now_ms*/ 200,
+            /*lease_expires_at_ms*/ 300,
+        )
         .await
         .unwrap()
     else {
@@ -916,7 +934,12 @@ async fn expired_time_cannot_take_over_a_live_owner_and_old_revision_is_rejected
     assert!(
         runtime
             .thread_queue()
-            .authorize_client_binding_dispatch(&takeover_lock, &old_lease, /*now_ms*/ 201, /*lease_expires_at_ms*/ 301)
+            .authorize_client_binding_dispatch(
+                &takeover_lock,
+                &old_lease,
+                /*now_ms*/ 201,
+                /*lease_expires_at_ms*/ 301
+            )
             .await
             .expect_err("old owner revision must not authorize submit")
             .downcast_ref::<QueuedClientBindingConflict>()
@@ -958,7 +981,13 @@ async fn expired_dispatch_rollout_evidence_closes_without_resubmission() {
         .unwrap();
     let QueuedClientDispatchClaimOutcome::Acquired(old_lease) = runtime
         .thread_queue()
-        .claim_client_binding_dispatch(&old_lock, &record.id, "crashed-owner", /*now_ms*/ 10, /*lease_expires_at_ms*/ 20)
+        .claim_client_binding_dispatch(
+            &old_lock,
+            &record.id,
+            "crashed-owner",
+            /*now_ms*/ 10,
+            /*lease_expires_at_ms*/ 20,
+        )
         .await
         .unwrap()
     else {
@@ -973,7 +1002,13 @@ async fn expired_dispatch_rollout_evidence_closes_without_resubmission() {
         .unwrap();
     let QueuedClientDispatchClaimOutcome::Expired(expired) = runtime
         .thread_queue()
-        .claim_client_binding_dispatch(&recovery_lock, &record.id, "recovery", /*now_ms*/ 30, /*lease_expires_at_ms*/ 40)
+        .claim_client_binding_dispatch(
+            &recovery_lock,
+            &record.id,
+            "recovery",
+            /*now_ms*/ 30,
+            /*lease_expires_at_ms*/ 40,
+        )
         .await
         .unwrap()
     else {
@@ -1315,7 +1350,13 @@ async fn delete_seal_fences_current_and_legacy_queue_writers() {
     );
     assert_binding_conflict(
         queue
-            .claim_client_binding_dispatch(&process_lock, &exact.id, "sealed-claim-owner", /*now_ms*/ 100, /*lease_expires_at_ms*/ 200)
+            .claim_client_binding_dispatch(
+                &process_lock,
+                &exact.id,
+                "sealed-claim-owner",
+                /*now_ms*/ 100,
+                /*lease_expires_at_ms*/ 200,
+            )
             .await,
         "dispatch claim after delete seal",
     );
@@ -1536,7 +1577,13 @@ async fn sigkill_releases_exact_dispatch_lock_but_requires_durable_recovery() {
         .expect("kernel must release the exact lock when the child dies");
     let QueuedClientDispatchClaimOutcome::Expired(expired) = runtime
         .thread_queue()
-        .claim_client_binding_dispatch(&recovery_lock, &record.id, "recovery-owner", /*now_ms*/ 200, /*lease_expires_at_ms*/ 300)
+        .claim_client_binding_dispatch(
+            &recovery_lock,
+            &record.id,
+            "recovery-owner",
+            /*now_ms*/ 200,
+            /*lease_expires_at_ms*/ 300,
+        )
         .await
         .unwrap()
     else {
@@ -1700,7 +1747,13 @@ async fn cross_process_dispatch_lock_requires_kernel_owner_release() {
     assert!(matches!(
         runtime
             .thread_queue()
-            .claim_client_binding_dispatch(&parent_lock, &record.id, "parent-owner", /*now_ms*/ 100, /*lease_expires_at_ms*/ 110)
+            .claim_client_binding_dispatch(
+                &parent_lock,
+                &record.id,
+                "parent-owner",
+                /*now_ms*/ 100,
+                /*lease_expires_at_ms*/ 110
+            )
             .await
             .unwrap(),
         QueuedClientDispatchClaimOutcome::Acquired(_)
@@ -1819,7 +1872,9 @@ async fn replacing_a_bound_dispatch_lock_file_fails_closed() {
         .unwrap();
     let QueuedClientDispatchClaimOutcome::Acquired(lease) = runtime
         .thread_queue()
-        .claim_client_binding_dispatch(&old_lock, &record.id, "owner", /*now_ms*/ 100, /*lease_expires_at_ms*/ 200)
+        .claim_client_binding_dispatch(
+            &old_lock, &record.id, "owner", /*now_ms*/ 100, /*lease_expires_at_ms*/ 200,
+        )
         .await
         .unwrap()
     else {
@@ -1846,7 +1901,13 @@ async fn replacing_a_bound_dispatch_lock_file_fails_closed() {
         .unwrap();
     let error = runtime
         .thread_queue()
-        .claim_client_binding_dispatch(&replacement_lock, &record.id, "replacement-owner", /*now_ms*/ 300, /*lease_expires_at_ms*/ 400)
+        .claim_client_binding_dispatch(
+            &replacement_lock,
+            &record.id,
+            "replacement-owner",
+            /*now_ms*/ 300,
+            /*lease_expires_at_ms*/ 400,
+        )
         .await
         .expect_err("a replacement file inode must not inherit dispatch authority");
     assert!(

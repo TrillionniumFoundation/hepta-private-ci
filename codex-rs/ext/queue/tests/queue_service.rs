@@ -921,7 +921,11 @@ async fn two_queue_services_across_state_runtimes_submit_one_exact_binding() -> 
         Arc::new(NoopExtensionEventSink),
     );
     let (first_result, second_result) = tokio::join!(
-        first.start(test.codex.as_ref(), Some(item.id.clone()), /*trace*/ None),
+        first.start(
+            test.codex.as_ref(),
+            Some(item.id.clone()),
+            /*trace*/ None
+        ),
         second.start(test.codex.as_ref(), Some(item.id), /*trace*/ None),
     );
     let results = [first_result, second_result];
@@ -1024,7 +1028,11 @@ async fn caller_abort_after_core_started_keeps_exact_authority_until_persistence
 
     tokio::time::sleep(Duration::from_millis(400)).await;
     let competing = competitor
-        .start(test.codex.as_ref(), Some(item.id.clone()), /*trace*/ None)
+        .start(
+            test.codex.as_ref(),
+            Some(item.id.clone()),
+            /*trace*/ None,
+        )
         .await
         .expect_err("expired SQLite time alone must not bypass the owned process lock");
     assert!(matches!(
@@ -1129,7 +1137,11 @@ async fn core_error_after_started_never_releases_ambiguous_dispatch() -> anyhow:
     wait_for_path(&entered).await?;
     tokio::time::sleep(Duration::from_millis(400)).await;
     let competing = competitor
-        .start(test.codex.as_ref(), Some(item.id.clone()), /*trace*/ None)
+        .start(
+            test.codex.as_ref(),
+            Some(item.id.clone()),
+            /*trace*/ None,
+        )
         .await
         .expect_err("expired SQLite lease must not bypass active Core ownership");
     assert!(matches!(
@@ -1151,7 +1163,11 @@ async fn core_error_after_started_never_releases_ambiguous_dispatch() -> anyhow:
     assert!(response.requests().is_empty());
     tokio::time::sleep(Duration::from_millis(400)).await;
     let competing = competitor
-        .start(test.codex.as_ref(), Some(item.id.clone()), /*trace*/ None)
+        .start(
+            test.codex.as_ref(),
+            Some(item.id.clone()),
+            /*trace*/ None,
+        )
         .await
         .expect_err("an ambiguous Core error must retain the process fence beyond lease expiry");
     assert!(matches!(
@@ -1212,7 +1228,11 @@ async fn completion_panic_retains_exact_authority_in_settlement_guardian() -> an
     };
 
     let error = owner
-        .start(test.codex.as_ref(), Some(item.id.clone()), /*trace*/ None)
+        .start(
+            test.codex.as_ref(),
+            Some(item.id.clone()),
+            /*trace*/ None,
+        )
         .await
         .expect_err("completion panic must be surfaced without dropping authority");
     assert!(
@@ -1232,7 +1252,11 @@ async fn completion_panic_retains_exact_authority_in_settlement_guardian() -> an
     .await?;
     tokio::time::sleep(Duration::from_millis(400)).await;
     let competing = competitor
-        .start(test.codex.as_ref(), Some(item.id.clone()), /*trace*/ None)
+        .start(
+            test.codex.as_ref(),
+            Some(item.id.clone()),
+            /*trace*/ None,
+        )
         .await
         .expect_err("lease expiry must not bypass the panic guardian's process lock");
     assert!(matches!(
@@ -1375,7 +1399,11 @@ async fn rollout_flush_before_dispatch_db_completion_recovers_without_resubmit()
     };
 
     let error = crashing
-        .start(test.codex.as_ref(), Some(item.id.clone()), /*trace*/ None)
+        .start(
+            test.codex.as_ref(),
+            Some(item.id.clone()),
+            /*trace*/ None,
+        )
         .await
         .expect_err("fault must interrupt after Core persisted admission");
     assert!(
@@ -1462,7 +1490,12 @@ async fn raw_queue_store_enqueue_cannot_bypass_reconcile_reservation() -> anyhow
         .await
         .expect_err("raw trait enqueue must observe the reservation");
     assert!(matches!(error, ThreadStoreError::Conflict { .. }));
-    assert!(queue.list_page(thread_id, /*offset*/ 0, /*limit*/ 1).await?.is_empty());
+    assert!(
+        queue
+            .list_page(thread_id, /*offset*/ 0, /*limit*/ 1)
+            .await?
+            .is_empty()
+    );
     Ok(())
 }
 

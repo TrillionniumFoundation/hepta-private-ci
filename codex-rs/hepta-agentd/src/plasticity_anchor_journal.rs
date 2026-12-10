@@ -325,7 +325,9 @@ mod tests {
                 AdaptiveAnchorJournalV1::open(file.try_clone().expect("clone"), scope, magic)
                     .expect("open");
             assert_eq!(journal.issue_new_registry_fence().expect("fence"), 1);
-            journal.persist_anchor(scope, /*writer_fence*/ 1, first).expect("anchor");
+            journal
+                .persist_anchor(scope, /*writer_fence*/ 1, first)
+                .expect("anchor");
         }
         {
             let mut journal =
@@ -360,7 +362,9 @@ mod tests {
                 AdaptiveAnchorJournalV1::open(file.try_clone().expect("clone"), scope, magic)
                     .expect("open");
             journal.issue_new_registry_fence().expect("fence");
-            journal.persist_anchor(scope, /*writer_fence*/ 1, anchor).expect("anchor");
+            journal
+                .persist_anchor(scope, /*writer_fence*/ 1, anchor)
+                .expect("anchor");
         }
         let valid_len = file.metadata().expect("metadata").len();
         {

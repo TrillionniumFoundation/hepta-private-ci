@@ -314,7 +314,12 @@ fn request(candidates: Vec<ContextCandidateV2>, token_budget: u64) -> ContextCom
 
 #[test]
 fn deterministic_value_per_token_preserves_mandatory_floors() {
-    let snapshot = verified_snapshot("snapshot:1", /*observed_unix_ms*/ 10, /*revocation_epoch*/ 1, Vec::new());
+    let snapshot = verified_snapshot(
+        "snapshot:1",
+        /*observed_unix_ms*/ 10,
+        /*revocation_epoch*/ 1,
+        Vec::new(),
+    );
     let (trusted, _) = candidate(
         "item:trusted",
         ContextRoleV2::TrustedInstruction,
@@ -368,7 +373,12 @@ fn deterministic_value_per_token_preserves_mandatory_floors() {
 
 #[test]
 fn tiny_budget_refuses_instead_of_truncating_instruction_or_schema() {
-    let snapshot = verified_snapshot("snapshot:1", /*observed_unix_ms*/ 10, /*revocation_epoch*/ 1, Vec::new());
+    let snapshot = verified_snapshot(
+        "snapshot:1",
+        /*observed_unix_ms*/ 10,
+        /*revocation_epoch*/ 1,
+        Vec::new(),
+    );
     let (trusted, _) = candidate(
         "item:trusted",
         ContextRoleV2::TrustedInstruction,
@@ -394,7 +404,12 @@ fn tiny_budget_refuses_instead_of_truncating_instruction_or_schema() {
 
 #[test]
 fn mandatory_group_policy_is_bound_even_when_selected_set_is_identical() {
-    let snapshot = verified_snapshot("snapshot:1", /*observed_unix_ms*/ 10, /*revocation_epoch*/ 1, Vec::new());
+    let snapshot = verified_snapshot(
+        "snapshot:1",
+        /*observed_unix_ms*/ 10,
+        /*revocation_epoch*/ 1,
+        Vec::new(),
+    );
     let (first, _) = candidate(
         "item:citation",
         ContextRoleV2::UntrustedEvidence,
@@ -410,8 +425,11 @@ fn mandatory_group_policy_is_bound_even_when_selected_set_is_identical() {
         &snapshot,
     );
 
-    let ungrouped = compile_v2(request(vec![first.clone(), second.clone()], /*token_budget*/ 60))
-        .unwrap_or_else(|error| panic!("valid ungrouped compilation: {error}"));
+    let ungrouped = compile_v2(request(
+        vec![first.clone(), second.clone()],
+        /*token_budget*/ 60,
+    ))
+    .unwrap_or_else(|error| panic!("valid ungrouped compilation: {error}"));
     let mut grouped_request = request(vec![first, second], /*token_budget*/ 60);
     grouped_request.mandatory_groups = vec![MandatoryContextGroupV2 {
         group_id: id("group:evidence"),
@@ -437,7 +455,12 @@ fn mandatory_group_policy_is_bound_even_when_selected_set_is_identical() {
 
 #[test]
 fn well_formed_admission_digest_is_not_enough_without_verifier_acceptance() {
-    let snapshot = verified_snapshot("snapshot:1", /*observed_unix_ms*/ 10, /*revocation_epoch*/ 1, Vec::new());
+    let snapshot = verified_snapshot(
+        "snapshot:1",
+        /*observed_unix_ms*/ 10,
+        /*revocation_epoch*/ 1,
+        Vec::new(),
+    );
     let content = content_bytes("item:trusted", /*token_count*/ 20);
     let record = ContextAdmissionRecordV2::new(
         id("admission:item:trusted"),
@@ -470,7 +493,12 @@ fn well_formed_admission_digest_is_not_enough_without_verifier_acceptance() {
 
 #[test]
 fn admission_role_binding_prevents_evidence_instruction_confusion() {
-    let snapshot = verified_snapshot("snapshot:1", /*observed_unix_ms*/ 10, /*revocation_epoch*/ 1, Vec::new());
+    let snapshot = verified_snapshot(
+        "snapshot:1",
+        /*observed_unix_ms*/ 10,
+        /*revocation_epoch*/ 1,
+        Vec::new(),
+    );
     let (mut trusted, _) = candidate(
         "item:trusted",
         ContextRoleV2::TrustedInstruction,
@@ -490,7 +518,12 @@ fn admission_role_binding_prevents_evidence_instruction_confusion() {
 
 #[test]
 fn admission_expires_at_the_exact_expiry_instant() {
-    let snapshot = verified_snapshot("snapshot:expiry", /*observed_unix_ms*/ 1_000, /*revocation_epoch*/ 1, Vec::new());
+    let snapshot = verified_snapshot(
+        "snapshot:expiry",
+        /*observed_unix_ms*/ 1_000,
+        /*revocation_epoch*/ 1,
+        Vec::new(),
+    );
     let content = content_bytes("item:expiry", /*token_count*/ 20);
     let record = ContextAdmissionRecordV2::new(
         id("admission:item:expiry"),
@@ -519,7 +552,12 @@ fn admission_expires_at_the_exact_expiry_instant() {
 
 #[test]
 fn verified_admission_cannot_be_reused_across_request_scope() {
-    let snapshot = verified_snapshot("snapshot:1", /*observed_unix_ms*/ 10, /*revocation_epoch*/ 1, Vec::new());
+    let snapshot = verified_snapshot(
+        "snapshot:1",
+        /*observed_unix_ms*/ 10,
+        /*revocation_epoch*/ 1,
+        Vec::new(),
+    );
     let (candidate, _) = candidate(
         "item:scoped",
         ContextRoleV2::UntrustedEvidence,
@@ -540,7 +578,12 @@ fn verified_admission_cannot_be_reused_across_request_scope() {
 
 #[test]
 fn snapshot_scope_and_authority_domain_are_part_of_admission_truth() {
-    let snapshot = verified_snapshot("snapshot:1", /*observed_unix_ms*/ 10, /*revocation_epoch*/ 1, Vec::new());
+    let snapshot = verified_snapshot(
+        "snapshot:1",
+        /*observed_unix_ms*/ 10,
+        /*revocation_epoch*/ 1,
+        Vec::new(),
+    );
     let content = content_bytes("item:domain", /*token_count*/ 20);
     let record = ContextAdmissionRecordV2::new(
         id("admission:item:domain"),
@@ -570,9 +613,20 @@ fn snapshot_scope_and_authority_domain_are_part_of_admission_truth() {
 #[test]
 fn successor_snapshot_rejects_revocation_resurrection() {
     let revoked = id("admission:revoked");
-    let predecessor = verified_snapshot("snapshot:revoked", /*observed_unix_ms*/ 10, /*revocation_epoch*/ 1, vec![revoked.clone()]);
+    let predecessor = verified_snapshot(
+        "snapshot:revoked",
+        /*observed_unix_ms*/ 10,
+        /*revocation_epoch*/ 1,
+        vec![revoked.clone()],
+    );
     assert_eq!(
-        verified_successor_snapshot("snapshot:resurrected", /*observed_unix_ms*/ 20, /*revocation_epoch*/ 2, Vec::new(), &predecessor),
+        verified_successor_snapshot(
+            "snapshot:resurrected",
+            /*observed_unix_ms*/ 20,
+            /*revocation_epoch*/ 2,
+            Vec::new(),
+            &predecessor
+        ),
         Err(ContextCompilerV2Error::RevocationResurrection(
             revoked.to_string()
         ))
@@ -598,7 +652,12 @@ fn revocation_and_mandatory_reference_bounds_fail_closed() {
         Err(ContextCompilerV2Error::RevocationLimitExceeded)
     );
 
-    let snapshot = verified_snapshot("snapshot:1", /*observed_unix_ms*/ 10, /*revocation_epoch*/ 1, Vec::new());
+    let snapshot = verified_snapshot(
+        "snapshot:1",
+        /*observed_unix_ms*/ 10,
+        /*revocation_epoch*/ 1,
+        Vec::new(),
+    );
     let (candidate, _) = candidate(
         "item:required",
         ContextRoleV2::UntrustedEvidence,
@@ -630,7 +689,12 @@ fn raw_candidate_and_realization_bytes_are_bounded_before_serialization() {
         ))
     );
 
-    let snapshot = verified_snapshot("snapshot:1", /*observed_unix_ms*/ 10, /*revocation_epoch*/ 1, Vec::new());
+    let snapshot = verified_snapshot(
+        "snapshot:1",
+        /*observed_unix_ms*/ 10,
+        /*revocation_epoch*/ 1,
+        Vec::new(),
+    );
     let (candidate, mut realized) = candidate(
         "item:realized",
         ContextRoleV2::UntrustedEvidence,
@@ -658,7 +722,12 @@ fn raw_candidate_and_realization_bytes_are_bounded_before_serialization() {
 
 #[test]
 fn attachment_revalidation_rejects_compile_then_revoke_toc_tou() {
-    let snapshot = verified_snapshot("snapshot:1", /*observed_unix_ms*/ 10, /*revocation_epoch*/ 1, Vec::new());
+    let snapshot = verified_snapshot(
+        "snapshot:1",
+        /*observed_unix_ms*/ 10,
+        /*revocation_epoch*/ 1,
+        Vec::new(),
+    );
     let (trusted, realized) = candidate(
         "item:trusted",
         ContextRoleV2::TrustedInstruction,
@@ -678,7 +747,12 @@ fn attachment_revalidation_rejects_compile_then_revoke_toc_tou() {
         &ByteTokenizer,
     )
     .unwrap_or_else(|error| panic!("valid serialization: {error}"));
-    let revoked_snapshot = verified_snapshot("snapshot:2", /*observed_unix_ms*/ 20, /*revocation_epoch*/ 2, vec![admission_id.clone()]);
+    let revoked_snapshot = verified_snapshot(
+        "snapshot:2",
+        /*observed_unix_ms*/ 20,
+        /*revocation_epoch*/ 2,
+        vec![admission_id.clone()],
+    );
 
     assert_eq!(
         build_attachment(
@@ -696,7 +770,12 @@ fn attachment_revalidation_rejects_compile_then_revoke_toc_tou() {
 
 #[test]
 fn serialization_validates_real_bytes_and_tokenizes_final_payload() {
-    let snapshot = verified_snapshot("snapshot:1", /*observed_unix_ms*/ 10, /*revocation_epoch*/ 1, Vec::new());
+    let snapshot = verified_snapshot(
+        "snapshot:1",
+        /*observed_unix_ms*/ 10,
+        /*revocation_epoch*/ 1,
+        Vec::new(),
+    );
     let (trusted, realized) = candidate(
         "item:trusted",
         ContextRoleV2::TrustedInstruction,
@@ -734,7 +813,12 @@ fn serialization_validates_real_bytes_and_tokenizes_final_payload() {
 
 #[test]
 fn serialization_rejects_payload_realization_that_does_not_match_selected_digest() {
-    let snapshot = verified_snapshot("snapshot:1", /*observed_unix_ms*/ 10, /*revocation_epoch*/ 1, Vec::new());
+    let snapshot = verified_snapshot(
+        "snapshot:1",
+        /*observed_unix_ms*/ 10,
+        /*revocation_epoch*/ 1,
+        Vec::new(),
+    );
     let (trusted, mut realized) = candidate(
         "item:trusted",
         ContextRoleV2::TrustedInstruction,
@@ -763,7 +847,12 @@ fn serialization_rejects_payload_realization_that_does_not_match_selected_digest
 
 #[test]
 fn final_serialized_token_count_must_fit_budget_including_framing() {
-    let snapshot = verified_snapshot("snapshot:1", /*observed_unix_ms*/ 10, /*revocation_epoch*/ 1, Vec::new());
+    let snapshot = verified_snapshot(
+        "snapshot:1",
+        /*observed_unix_ms*/ 10,
+        /*revocation_epoch*/ 1,
+        Vec::new(),
+    );
     let (trusted, realized) = candidate(
         "item:trusted",
         ContextRoleV2::TrustedInstruction,
@@ -792,7 +881,12 @@ fn final_serialized_token_count_must_fit_budget_including_framing() {
 
 #[test]
 fn provider_receipt_bound_to_exact_payload_and_pre_dispatch_witness_creates_delivery_receipt() {
-    let snapshot = verified_snapshot("snapshot:1", /*observed_unix_ms*/ 10, /*revocation_epoch*/ 1, Vec::new());
+    let snapshot = verified_snapshot(
+        "snapshot:1",
+        /*observed_unix_ms*/ 10,
+        /*revocation_epoch*/ 1,
+        Vec::new(),
+    );
     let (trusted, realized) = candidate(
         "item:trusted",
         ContextRoleV2::TrustedInstruction,
@@ -944,7 +1038,12 @@ fn provider_receipt_bound_to_exact_payload_and_pre_dispatch_witness_creates_deli
 
 #[test]
 fn provider_owned_attempt_witness_is_authenticated_by_delivery_verifier() {
-    let snapshot = verified_snapshot("snapshot:1", /*observed_unix_ms*/ 10, /*revocation_epoch*/ 1, Vec::new());
+    let snapshot = verified_snapshot(
+        "snapshot:1",
+        /*observed_unix_ms*/ 10,
+        /*revocation_epoch*/ 1,
+        Vec::new(),
+    );
     let (trusted, realized) = candidate(
         "item:trusted",
         ContextRoleV2::TrustedInstruction,
@@ -1016,7 +1115,12 @@ fn provider_owned_attempt_witness_is_authenticated_by_delivery_verifier() {
 
 #[test]
 fn provider_payload_binding_must_match_exact_serialized_payload() {
-    let snapshot = verified_snapshot("snapshot:1", /*observed_unix_ms*/ 10, /*revocation_epoch*/ 1, Vec::new());
+    let snapshot = verified_snapshot(
+        "snapshot:1",
+        /*observed_unix_ms*/ 10,
+        /*revocation_epoch*/ 1,
+        Vec::new(),
+    );
     let (candidate, realized) = candidate(
         "item:evidence",
         ContextRoleV2::UntrustedEvidence,
@@ -1079,7 +1183,12 @@ fn provider_payload_binding_must_match_exact_serialized_payload() {
 
 #[test]
 fn provider_input_witness_must_bind_current_pre_dispatch_revalidation() {
-    let snapshot = verified_snapshot("snapshot:1", /*observed_unix_ms*/ 10, /*revocation_epoch*/ 1, Vec::new());
+    let snapshot = verified_snapshot(
+        "snapshot:1",
+        /*observed_unix_ms*/ 10,
+        /*revocation_epoch*/ 1,
+        Vec::new(),
+    );
     let (candidate, realized) = candidate(
         "item:evidence",
         ContextRoleV2::UntrustedEvidence,
@@ -1144,7 +1253,12 @@ fn provider_input_witness_must_bind_current_pre_dispatch_revalidation() {
 
 #[test]
 fn provider_and_model_identity_must_match_exact_model_profile() {
-    let snapshot = verified_snapshot("snapshot:1", /*observed_unix_ms*/ 10, /*revocation_epoch*/ 1, Vec::new());
+    let snapshot = verified_snapshot(
+        "snapshot:1",
+        /*observed_unix_ms*/ 10,
+        /*revocation_epoch*/ 1,
+        Vec::new(),
+    );
     let (candidate, realized) = candidate(
         "item:evidence",
         ContextRoleV2::UntrustedEvidence,
@@ -1207,7 +1321,12 @@ fn provider_and_model_identity_must_match_exact_model_profile() {
 
 #[test]
 fn independent_provider_evidence_verifier_is_required() {
-    let snapshot = verified_snapshot("snapshot:1", /*observed_unix_ms*/ 10, /*revocation_epoch*/ 1, Vec::new());
+    let snapshot = verified_snapshot(
+        "snapshot:1",
+        /*observed_unix_ms*/ 10,
+        /*revocation_epoch*/ 1,
+        Vec::new(),
+    );
     let (candidate, realized) = candidate(
         "item:evidence",
         ContextRoleV2::UntrustedEvidence,
@@ -1275,7 +1394,12 @@ fn independent_provider_evidence_verifier_is_required() {
 
 #[test]
 fn delivery_preparation_rejects_snapshot_time_rollback_even_with_same_epoch() {
-    let initial_snapshot = verified_snapshot("snapshot:initial", /*observed_unix_ms*/ 10, /*revocation_epoch*/ 1, Vec::new());
+    let initial_snapshot = verified_snapshot(
+        "snapshot:initial",
+        /*observed_unix_ms*/ 10,
+        /*revocation_epoch*/ 1,
+        Vec::new(),
+    );
     let (trusted, realized) = candidate(
         "item:trusted",
         ContextRoleV2::TrustedInstruction,
@@ -1294,7 +1418,12 @@ fn delivery_preparation_rejects_snapshot_time_rollback_even_with_same_epoch() {
         &ByteTokenizer,
     )
     .unwrap_or_else(|error| panic!("valid serialization: {error}"));
-    let attachment_snapshot = verified_snapshot("snapshot:attachment", /*observed_unix_ms*/ 20, /*revocation_epoch*/ 2, Vec::new());
+    let attachment_snapshot = verified_snapshot(
+        "snapshot:attachment",
+        /*observed_unix_ms*/ 20,
+        /*revocation_epoch*/ 2,
+        Vec::new(),
+    );
     let attachment = build_attachment(
         &compiled,
         &serialization,
@@ -1303,7 +1432,12 @@ fn delivery_preparation_rejects_snapshot_time_rollback_even_with_same_epoch() {
         id("attachment:1"),
     )
     .unwrap_or_else(|error| panic!("valid attachment: {error}"));
-    let rollback_snapshot = verified_snapshot("snapshot:rollback", /*observed_unix_ms*/ 15, /*revocation_epoch*/ 2, Vec::new());
+    let rollback_snapshot = verified_snapshot(
+        "snapshot:rollback",
+        /*observed_unix_ms*/ 15,
+        /*revocation_epoch*/ 2,
+        Vec::new(),
+    );
 
     assert_eq!(
         prepare_delivery_v2(
@@ -1320,7 +1454,12 @@ fn delivery_preparation_rejects_snapshot_time_rollback_even_with_same_epoch() {
 
 #[test]
 fn delivery_preparation_revalidates_and_rejects_revocation_after_attachment() {
-    let snapshot = verified_snapshot("snapshot:1", /*observed_unix_ms*/ 10, /*revocation_epoch*/ 1, Vec::new());
+    let snapshot = verified_snapshot(
+        "snapshot:1",
+        /*observed_unix_ms*/ 10,
+        /*revocation_epoch*/ 1,
+        Vec::new(),
+    );
     let (trusted, realized) = candidate(
         "item:trusted",
         ContextRoleV2::TrustedInstruction,
@@ -1348,7 +1487,12 @@ fn delivery_preparation_revalidates_and_rejects_revocation_after_attachment() {
         id("attachment:1"),
     )
     .unwrap_or_else(|error| panic!("valid attachment: {error}"));
-    let revoked_snapshot = verified_snapshot("snapshot:2", /*observed_unix_ms*/ 20, /*revocation_epoch*/ 2, vec![admission_id.clone()]);
+    let revoked_snapshot = verified_snapshot(
+        "snapshot:2",
+        /*observed_unix_ms*/ 20,
+        /*revocation_epoch*/ 2,
+        vec![admission_id.clone()],
+    );
 
     assert_eq!(
         prepare_delivery_v2(
@@ -1367,7 +1511,12 @@ fn delivery_preparation_revalidates_and_rejects_revocation_after_attachment() {
 
 #[test]
 fn indeterminate_provider_terminal_remains_indeterminate() {
-    let snapshot = verified_snapshot("snapshot:1", /*observed_unix_ms*/ 10, /*revocation_epoch*/ 1, Vec::new());
+    let snapshot = verified_snapshot(
+        "snapshot:1",
+        /*observed_unix_ms*/ 10,
+        /*revocation_epoch*/ 1,
+        Vec::new(),
+    );
     let (candidate, realized) = candidate(
         "item:evidence",
         ContextRoleV2::UntrustedEvidence,
@@ -1435,7 +1584,12 @@ fn indeterminate_provider_terminal_remains_indeterminate() {
 
 #[test]
 fn tokenizer_generation_secret_and_profile_drift_fail_closed() {
-    let snapshot = verified_snapshot("snapshot:1", /*observed_unix_ms*/ 10, /*revocation_epoch*/ 1, Vec::new());
+    let snapshot = verified_snapshot(
+        "snapshot:1",
+        /*observed_unix_ms*/ 10,
+        /*revocation_epoch*/ 1,
+        Vec::new(),
+    );
 
     let (mut stale, _) = candidate(
         "item:stale",
@@ -1502,7 +1656,8 @@ fn tokenizer_generation_secret_and_profile_drift_fail_closed() {
 
 #[test]
 fn empty_context_attachment_still_requires_request_snapshot_domains() {
-    let compiled = compile_v2(request(Vec::new(), /*token_budget*/ 100)).expect("empty compilation");
+    let compiled =
+        compile_v2(request(Vec::new(), /*token_budget*/ 100)).expect("empty compilation");
     let serialization = record_serialization(
         &compiled,
         &profile(),
@@ -1622,7 +1777,12 @@ fn attachment_preserves_each_candidates_authenticated_revocation_frontier() {
 
 #[test]
 fn delivery_preparation_preserves_attachment_cumulative_revocation_frontier() {
-    let initial = verified_snapshot("snapshot:initial", /*observed_unix_ms*/ 10, /*revocation_epoch*/ 1, Vec::new());
+    let initial = verified_snapshot(
+        "snapshot:initial",
+        /*observed_unix_ms*/ 10,
+        /*revocation_epoch*/ 1,
+        Vec::new(),
+    );
     let (trusted, realized) = candidate(
         "item:trusted",
         ContextRoleV2::TrustedInstruction,
@@ -1640,8 +1800,12 @@ fn delivery_preparation_preserves_attachment_cumulative_revocation_frontier() {
         &ByteTokenizer,
     )
     .expect("serialization");
-    let attachment_snapshot =
-        verified_snapshot("snapshot:attachment", /*observed_unix_ms*/ 20, /*revocation_epoch*/ 2, vec![id("admission:other")]);
+    let attachment_snapshot = verified_snapshot(
+        "snapshot:attachment",
+        /*observed_unix_ms*/ 20,
+        /*revocation_epoch*/ 2,
+        vec![id("admission:other")],
+    );
     let attachment = build_attachment(
         &compiled,
         &serialization,
@@ -1667,7 +1831,12 @@ fn delivery_preparation_preserves_attachment_cumulative_revocation_frontier() {
             ContextCompilerV2Error::RevocationResurrection("admission:other".to_string()),
         ),
     ] {
-        let current = verified_snapshot("snapshot:fork", /*observed_unix_ms*/ 30, epoch, revoked);
+        let current = verified_snapshot(
+            "snapshot:fork",
+            /*observed_unix_ms*/ 30,
+            epoch,
+            revoked,
+        );
         assert_eq!(
             prepare_delivery_v2(
                 &compiled,

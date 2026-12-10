@@ -264,7 +264,10 @@ fn unselected_child_is_not_evaluated_and_selected_child_failure_is_preserved() {
             .expect("only child a")
             .is_some()
     );
-    let route_b = policy(head("cell:router", [0, 0, Q / 8, 0], /*uncertainty*/ 0), invalid_output);
+    let route_b = policy(
+        head("cell:router", [0, 0, Q / 8, 0], /*uncertainty*/ 0),
+        invalid_output,
+    );
     assert_eq!(
         route_b.evaluate_selected(&decision, &features),
         Err(CellCircuitRouteErrorV1::DecisionBinding)

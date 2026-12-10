@@ -21,7 +21,14 @@ fn digest(label: &str) -> Sha256Digest {
 }
 
 fn scope(attempt_id: &str) -> H7AttemptLeaseScope {
-    H7AttemptLeaseScope::new(attempt_id, "lease-1", /*owner_epoch*/ 7, /*generation*/ 3, digest("fence-1")).unwrap()
+    H7AttemptLeaseScope::new(
+        attempt_id,
+        "lease-1",
+        /*owner_epoch*/ 7,
+        /*generation*/ 3,
+        digest("fence-1"),
+    )
+    .unwrap()
 }
 
 fn action(attempt_id: &str) -> H7PolicyAction {

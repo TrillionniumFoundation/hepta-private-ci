@@ -1606,7 +1606,10 @@ mod tests {
             /*cutoff_epoch_millis*/ 1_000,
         )
         .expect("filtration");
-        let promotion = NduShadowPromotionPolicyV1::new(/*minimum_shadow_samples*/ 10_000, /*minimum_independent_runs*/ 2).expect("promotion policy");
+        let promotion = NduShadowPromotionPolicyV1::new(
+            /*minimum_shadow_samples*/ 10_000, /*minimum_independent_runs*/ 2,
+        )
+        .expect("promotion policy");
 
         assert!(!data.binding_digest().is_zero());
         assert!(!filtration.contract_digest().is_zero());

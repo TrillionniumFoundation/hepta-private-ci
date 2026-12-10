@@ -136,9 +136,13 @@ async fn two_supervised_real_agentd_processes_are_fault_isolated() -> Result<()>
         vec![memory_b.content]
     );
 
-    let events = restarted_a.events(/*after_cursor*/ 0, /*limit*/ 256).await?;
+    let events = restarted_a
+        .events(/*after_cursor*/ 0, /*limit*/ 256)
+        .await?;
     assert!(!events.events.is_empty());
-    let resumed = restarted_a.events(events.next_cursor, /*limit*/ 256).await?;
+    let resumed = restarted_a
+        .events(events.next_cursor, /*limit*/ 256)
+        .await?;
     assert!(!resumed.gap);
     assert!(resumed.events.is_empty());
 
@@ -203,7 +207,10 @@ async fn retrieved_contents(
     access: &CognitiveAccess,
 ) -> Result<Vec<String>> {
     Ok(store
-        .retrieve_memory_candidates(access, &RetrievalRequest::new("remembers", /*now_unix_seconds*/ 200))
+        .retrieve_memory_candidates(
+            access,
+            &RetrievalRequest::new("remembers", /*now_unix_seconds*/ 200),
+        )
         .await?
         .candidates
         .into_iter()
@@ -242,7 +249,8 @@ impl FleetHarness {
 }
 
 async fn initialized_codex_home(socket_path: &Path) -> Result<String> {
-    let client = connect_app_server(socket_path, "hepta-agentd-e2e", /*channel_capacity*/ 8).await?;
+    let client =
+        connect_app_server(socket_path, "hepta-agentd-e2e", /*channel_capacity*/ 8).await?;
     let home = client
         .codex_home()
         .ok_or_else(|| anyhow::anyhow!("initialize response omitted Codex home"))?

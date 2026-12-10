@@ -872,9 +872,14 @@ mod tests {
             .evaluate_trajectory("production-trajectory")
             .expect("evaluate");
         let artifact = runtime
-            .propose_artifact("artifact-production", "production-trajectory", /*generation*/ 1)
+            .propose_artifact(
+                "artifact-production",
+                "production-trajectory",
+                /*generation*/ 1,
+            )
             .expect("artifact");
-        let signer = H7ArtifactSigner::from_seed("h7-signer", /*signer_epoch*/ 1, [7; 32]).expect("h7 signer");
+        let signer = H7ArtifactSigner::from_seed("h7-signer", /*signer_epoch*/ 1, [7; 32])
+            .expect("h7 signer");
         signer
             .sign(
                 &artifact,
@@ -899,7 +904,8 @@ mod tests {
         let envelope = h7();
         let agent = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").expect("agent");
         let signer =
-            H7H89ProductionGrantSigner::from_seed("operator", /*signer_epoch*/ 4, [9; 32]).expect("grant signer");
+            H7H89ProductionGrantSigner::from_seed("operator", /*signer_epoch*/ 4, [9; 32])
+                .expect("grant signer");
         let grant = signer
             .sign(
                 &agent,
@@ -947,7 +953,8 @@ mod tests {
         let envelope = h7();
         let agent = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").expect("agent");
         let signer =
-            H7H89ProductionGrantSigner::from_seed("operator", /*signer_epoch*/ 4, [9; 32]).expect("grant signer");
+            H7H89ProductionGrantSigner::from_seed("operator", /*signer_epoch*/ 4, [9; 32])
+                .expect("grant signer");
         let grant = signer
             .sign(
                 &agent,
@@ -1076,24 +1083,47 @@ mod tests {
     #[test]
     fn authority_distribution_rotation_requires_current_signer_epoch() {
         let f = DistributionFixture::new();
-        let old = H7H89ProductionGrantSigner::from_seed("release-policy", /*signer_epoch*/ 4, [9; 32]).expect("old");
-        let new =
-            H7H89ProductionGrantSigner::from_seed("release-policy", /*signer_epoch*/ 5, [10; 32]).expect("new");
+        let old = H7H89ProductionGrantSigner::from_seed(
+            "release-policy",
+            /*signer_epoch*/ 4,
+            [9; 32],
+        )
+        .expect("old");
+        let new = H7H89ProductionGrantSigner::from_seed(
+            "release-policy",
+            /*signer_epoch*/ 5,
+            [10; 32],
+        )
+        .expect("new");
         let verifier = distribution_verifier("release-policy", /*epoch*/ 5, &new);
 
         assert_eq!(
-            f.verify(&verifier, &f.grant(&old, /*authority_epoch*/ 3), /*authority_epoch*/ 3, /*now*/ 150),
+            f.verify(
+                &verifier,
+                &f.grant(&old, /*authority_epoch*/ 3),
+                /*authority_epoch*/ 3,
+                /*now*/ 150
+            ),
             Err(ProductionAuthorityError::SignerEpochMismatch)
         );
-        f.verify(&verifier, &f.grant(&new, /*authority_epoch*/ 3), /*authority_epoch*/ 3, /*now*/ 150)
-            .expect("fresh grant");
+        f.verify(
+            &verifier,
+            &f.grant(&new, /*authority_epoch*/ 3),
+            /*authority_epoch*/ 3,
+            /*now*/ 150,
+        )
+        .expect("fresh grant");
     }
 
     #[test]
     fn authority_distribution_checks_identity_and_independent_grant_expiry() {
         let f = DistributionFixture::new();
-        let signer =
-            H7H89ProductionGrantSigner::from_seed("release-policy", /*signer_epoch*/ 7, [11; 32]).expect("signer");
+        let signer = H7H89ProductionGrantSigner::from_seed(
+            "release-policy",
+            /*signer_epoch*/ 7,
+            [11; 32],
+        )
+        .expect("signer");
         let grant = f.grant(&signer, /*authority_epoch*/ 8);
         let wrong = distribution_verifier("other-policy", /*epoch*/ 7, &signer);
         let correct = distribution_verifier("release-policy", /*epoch*/ 7, &signer);
@@ -1102,11 +1132,15 @@ mod tests {
             f.verify(&wrong, &grant, /*authority_epoch*/ 8, /*now*/ 150),
             Err(ProductionAuthorityError::SignerMismatch)
         );
-        f.verify(&correct, &grant, /*authority_epoch*/ 8, /*now*/ 179)
-            .expect("grant before expiry");
+        f.verify(
+            &correct, &grant, /*authority_epoch*/ 8, /*now*/ 179,
+        )
+        .expect("grant before expiry");
         // The H7 envelope expires at 200; this probes the grant's own boundary.
         assert_eq!(
-            f.verify(&correct, &grant, /*authority_epoch*/ 8, /*now*/ 180),
+            f.verify(
+                &correct, &grant, /*authority_epoch*/ 8, /*now*/ 180
+            ),
             Err(ProductionAuthorityError::Expired)
         );
     }
@@ -1114,18 +1148,32 @@ mod tests {
     #[test]
     fn authority_distribution_rollover_requires_fresh_authority_epoch() {
         let f = DistributionFixture::new();
-        let signer =
-            H7H89ProductionGrantSigner::from_seed("release-policy", /*signer_epoch*/ 9, [12; 32]).expect("signer");
+        let signer = H7H89ProductionGrantSigner::from_seed(
+            "release-policy",
+            /*signer_epoch*/ 9,
+            [12; 32],
+        )
+        .expect("signer");
         let verifier = distribution_verifier("release-policy", /*epoch*/ 9, &signer);
 
         assert_eq!(
-            f.verify(&verifier, &f.grant(&signer, /*authority_epoch*/ 12), /*authority_epoch*/ 13, /*now*/ 150),
+            f.verify(
+                &verifier,
+                &f.grant(&signer, /*authority_epoch*/ 12),
+                /*authority_epoch*/ 13,
+                /*now*/ 150
+            ),
             Err(ProductionAuthorityError::AuthorityEpochFence {
                 expected: 13,
                 actual: 12,
             })
         );
-        f.verify(&verifier, &f.grant(&signer, /*authority_epoch*/ 13), /*authority_epoch*/ 13, /*now*/ 150)
-            .expect("fresh epoch grant");
+        f.verify(
+            &verifier,
+            &f.grant(&signer, /*authority_epoch*/ 13),
+            /*authority_epoch*/ 13,
+            /*now*/ 150,
+        )
+        .expect("fresh epoch grant");
     }
 }

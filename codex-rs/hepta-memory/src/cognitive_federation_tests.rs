@@ -135,13 +135,17 @@ async fn explicit_grant_is_owner_written_consumer_read_only_and_scope_exact() {
     assert_eq!(capability.generation(), 1);
     assert_eq!(capability.revision(), 1);
 
-    let readers = FederatedMemoryReader::discover(&owner_layout, &consumer_id, /*now_unix_seconds*/ 150)
-        .await
-        .expect("discover");
+    let readers =
+        FederatedMemoryReader::discover(&owner_layout, &consumer_id, /*now_unix_seconds*/ 150)
+            .await
+            .expect("discover");
     assert_eq!(readers.len(), 1);
     let access = FederationConsumerAccess::new(consumer_id.clone(), consumer_workspace);
     let (batch, observed_frontier, owner_exhausted) = readers[0]
-        .retrieve_with_frontier(&access, &RetrievalRequest::new("orbital", /*now_unix_seconds*/ 150))
+        .retrieve_with_frontier(
+            &access,
+            &RetrievalRequest::new("orbital", /*now_unix_seconds*/ 150),
+        )
         .await
         .expect("federated retrieval");
     assert_eq!(observed_frontier, 1);
@@ -218,14 +222,18 @@ async fn revoke_is_observed_by_the_next_physical_send_revalidation() {
         )
         .await
         .expect("grant");
-    let reader = FederatedMemoryReader::discover(&owner_layout, &consumer_id, /*now_unix_seconds*/ 150)
-        .await
-        .expect("discover")
-        .pop()
-        .expect("reader");
+    let reader =
+        FederatedMemoryReader::discover(&owner_layout, &consumer_id, /*now_unix_seconds*/ 150)
+            .await
+            .expect("discover")
+            .pop()
+            .expect("reader");
     let access = FederationConsumerAccess::new(consumer_id, consumer_workspace);
     let prepared = reader
-        .retrieve(&access, &RetrievalRequest::new("physical send", /*now_unix_seconds*/ 150))
+        .retrieve(
+            &access,
+            &RetrievalRequest::new("physical send", /*now_unix_seconds*/ 150),
+        )
         .await
         .expect("prepare")
         .candidates
@@ -233,12 +241,18 @@ async fn revoke_is_observed_by_the_next_physical_send_revalidation() {
         .expect("candidate")
         .revalidation;
     assert!(matches!(
-        reader.revalidate(&access, &prepared, /*now_unix_seconds*/ 150).await,
+        reader
+            .revalidate(&access, &prepared, /*now_unix_seconds*/ 150)
+            .await,
         Ok(FederatedRevalidationStatus::Current(_))
     ));
 
     let revocation = owner
-        .revoke_federated_recall(&owner_access, &capability, /*revoked_at_unix_seconds*/ 151)
+        .revoke_federated_recall(
+            &owner_access,
+            &capability,
+            /*revoked_at_unix_seconds*/ 151,
+        )
         .await
         .expect("revoke");
     assert_eq!(revocation.generation, 1);
@@ -312,15 +326,19 @@ async fn expired_and_corrupt_capabilities_fail_closed_without_cross_agent_fallba
         )
         .await
         .expect("grant");
-    let reader = FederatedMemoryReader::discover(&owner_layout, &consumer_id, /*now_unix_seconds*/ 150)
-        .await
-        .expect("discover")
-        .pop()
-        .expect("reader");
+    let reader =
+        FederatedMemoryReader::discover(&owner_layout, &consumer_id, /*now_unix_seconds*/ 150)
+            .await
+            .expect("discover")
+            .pop()
+            .expect("reader");
     let access = FederationConsumerAccess::new(consumer_id, consumer_workspace);
     assert!(matches!(
         reader
-            .retrieve(&access, &RetrievalRequest::new("Expiring", /*now_unix_seconds*/ 200))
+            .retrieve(
+                &access,
+                &RetrievalRequest::new("Expiring", /*now_unix_seconds*/ 200)
+            )
             .await,
         Err(CognitiveStoreError::AccessDenied(_))
     ));
@@ -338,7 +356,10 @@ async fn expired_and_corrupt_capabilities_fail_closed_without_cross_agent_fallba
     .expect("corrupt event");
     assert!(matches!(
         reader
-            .retrieve(&access, &RetrievalRequest::new("Expiring", /*now_unix_seconds*/ 150))
+            .retrieve(
+                &access,
+                &RetrievalRequest::new("Expiring", /*now_unix_seconds*/ 150)
+            )
             .await,
         Err(CognitiveStoreError::Corrupt(_))
     ));
@@ -408,12 +429,19 @@ async fn five_agents_keep_private_stores_and_only_explicit_consumers_federate() 
     }
 
     for consumer_index in 1..5 {
-        let set =
-            FederatedRecallSet::discover(ids[consumer_index].clone(), layouts.clone(), /*now_unix_seconds*/ 150).await;
+        let set = FederatedRecallSet::discover(
+            ids[consumer_index].clone(),
+            layouts.clone(),
+            /*now_unix_seconds*/ 150,
+        )
+        .await;
         let access =
             FederationConsumerAccess::new(ids[consumer_index].clone(), shared_workspace.clone());
         let batch = set
-            .retrieve(&access, &RetrievalRequest::new("constellation", /*now_unix_seconds*/ 150))
+            .retrieve(
+                &access,
+                &RetrievalRequest::new("constellation", /*now_unix_seconds*/ 150),
+            )
             .await
             .expect("set retrieval");
         if [1usize, 3usize].contains(&consumer_index) {
@@ -516,13 +544,17 @@ async fn exact_scope_is_applied_before_channel_ranking_and_top_k() {
         .await
         .expect("grant");
 
-    let readers = FederatedMemoryReader::discover(&owner_layout, &consumer_id, /*now_unix_seconds*/ 150)
-        .await
-        .expect("discover");
+    let readers =
+        FederatedMemoryReader::discover(&owner_layout, &consumer_id, /*now_unix_seconds*/ 150)
+            .await
+            .expect("discover");
     assert_eq!(readers.len(), 1);
     let access = FederationConsumerAccess::new(consumer_id, consumer_workspace);
     let (batch, _frontier, owner_exhausted) = readers[0]
-        .retrieve_with_frontier(&access, &RetrievalRequest::new("Beacon", /*now_unix_seconds*/ 150))
+        .retrieve_with_frontier(
+            &access,
+            &RetrievalRequest::new("Beacon", /*now_unix_seconds*/ 150),
+        )
         .await
         .expect("exact-scope retrieval");
 

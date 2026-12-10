@@ -73,7 +73,12 @@ async fn prepare_dispatch_intent(
 ) -> TestResult {
     let occurrence = store.materialize_occurrence(lease, now_ms).await?;
     store
-        .prepare_occurrence_taskflow(&occurrence, lease, now_ms, /*lease_duration_ms*/ 60_000)
+        .prepare_occurrence_taskflow(
+            &occurrence,
+            lease,
+            now_ms,
+            /*lease_duration_ms*/ 60_000,
+        )
         .await?;
     store.record_dispatch_uncertain(lease, now_ms).await?;
     Ok(())
@@ -150,7 +155,9 @@ async fn all_release_paths_preserve_disable_and_cancel_across_restart() -> TestR
                 ReleasePath::StaleGeneration => {
                     assert_eq!(
                         store
-                            .recover_stale_generation(/*current_generation*/ 2, /*now_ms*/ 100_000)
+                            .recover_stale_generation(
+                                /*current_generation*/ 2, /*now_ms*/ 100_000
+                            )
                             .await?,
                         1
                     );

@@ -77,10 +77,18 @@ fn op_01_tabular_reference_produces_exact_targets_and_gaps() {
         sensor_ids: vec![id("sensor-1"), id("sensor-0")],
         action_ids: vec![id("action-1"), id("action-0")],
         cells: vec![
-            cell("sensor-0", "action-0", /*reward*/ 0, /*continuation*/ 10),
-            cell("sensor-0", "action-1", /*reward*/ 0, /*continuation*/ 20),
-            cell("sensor-1", "action-0", /*reward*/ 5, /*continuation*/ 5),
-            cell("sensor-1", "action-1", /*reward*/ 0, /*continuation*/ 8),
+            cell(
+                "sensor-0", "action-0", /*reward*/ 0, /*continuation*/ 10,
+            ),
+            cell(
+                "sensor-0", "action-1", /*reward*/ 0, /*continuation*/ 20,
+            ),
+            cell(
+                "sensor-1", "action-0", /*reward*/ 5, /*continuation*/ 5,
+            ),
+            cell(
+                "sensor-1", "action-1", /*reward*/ 0, /*continuation*/ 8,
+            ),
         ],
     };
     let receipt = match evaluate_bellman_reference(plan) {
@@ -90,9 +98,15 @@ fn op_01_tabular_reference_produces_exact_targets_and_gaps() {
     assert_eq!(receipt.targets[0].target, FixedQ32::from_raw(/*raw*/ 10));
     assert_eq!(receipt.targets[1].target, FixedQ32::from_raw(/*raw*/ 20));
     assert_eq!(receipt.greedy_actions[0].action_id, id("action-1"));
-    assert_eq!(receipt.greedy_actions[0].action_gap, FixedQ32::from_raw(/*raw*/ 10));
+    assert_eq!(
+        receipt.greedy_actions[0].action_gap,
+        FixedQ32::from_raw(/*raw*/ 10)
+    );
     assert_eq!(receipt.greedy_actions[1].action_id, id("action-0"));
-    assert_eq!(receipt.greedy_actions[1].action_gap, FixedQ32::from_raw(/*raw*/ 2));
+    assert_eq!(
+        receipt.greedy_actions[1].action_gap,
+        FixedQ32::from_raw(/*raw*/ 2)
+    );
     assert!(!receipt.evidence_digest.is_zero());
 }
 
@@ -152,7 +166,10 @@ fn op_02_regularity_admission_enforces_gain_shape_ood_and_error_budget() {
         Ok(admission) => admission,
         Err(error) => panic!("valid regularity assessment failed: {error}"),
     };
-    assert_eq!(admission.total_normalized_error, FixedQ32::from_raw(/*raw*/ 20));
+    assert_eq!(
+        admission.total_normalized_error,
+        FixedQ32::from_raw(/*raw*/ 20)
+    );
     assert!(!admission.assessment_digest.is_zero());
 
     let mut excessive_gain = assessment;

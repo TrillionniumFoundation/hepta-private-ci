@@ -371,14 +371,21 @@ mod tests {
             checkpoint_id,
             CompactLease::from_snapshot(snapshot),
             vec![
-                CompactProtectedRef::new("approval:hook", "approval", /*required*/ true).expect("protected ref"),
+                CompactProtectedRef::new("approval:hook", "approval", /*required*/ true)
+                    .expect("protected ref"),
             ],
             CompactSummaryReceipt::new(
                 Sha256Digest::for_bytes(b"summary"),
                 Sha256Digest::for_bytes(b"model"),
                 Sha256Digest::for_bytes(b"policy"),
             ),
-            CompactLossReport::new(Vec::new(), /*omitted_span_count*/ 0, Vec::new(), /*semantic_loss_score_ppm*/ 0).expect("loss"),
+            CompactLossReport::new(
+                Vec::new(),
+                /*omitted_span_count*/ 0,
+                Vec::new(),
+                /*semantic_loss_score_ppm*/ 0,
+            )
+            .expect("loss"),
             /*checkpoint_revision*/ 0,
         )
         .expect("checkpoint")
@@ -391,7 +398,13 @@ mod tests {
         let store = CognitiveStore::open(&layout(&temp, &owner))
             .await
             .expect("store");
-        let fence = CompactFence::new(/*authority_epoch*/ 2, /*owner_epoch*/ 3, /*generation*/ 1, "hook-fence").expect("fence");
+        let fence = CompactFence::new(
+            /*authority_epoch*/ 2,
+            /*owner_epoch*/ 3,
+            /*generation*/ 1,
+            "hook-fence",
+        )
+        .expect("fence");
         let expires = 4_000_000_000u64;
         let lease = match store
             .acquire_local_lease_bound(
@@ -415,13 +428,25 @@ mod tests {
             .expect("pre hook");
         let cp = checkpoint(fence);
         let first = runtime
-            .post_compact_local(&hook, "op:compact-hook", &cp, &parent, /*expected_revision*/ 0)
+            .post_compact_local(
+                &hook,
+                "op:compact-hook",
+                &cp,
+                &parent,
+                /*expected_revision*/ 0,
+            )
             .await
             .expect("post hook");
         assert_eq!(first.state, LocalMemoryAdmissionState::Applied);
         assert_eq!(first.rehydration.status, crate::RehydrationStatus::Complete);
         let second = runtime
-            .post_compact_local(&hook, "op:compact-hook", &cp, &parent, /*expected_revision*/ 0)
+            .post_compact_local(
+                &hook,
+                "op:compact-hook",
+                &cp,
+                &parent,
+                /*expected_revision*/ 0,
+            )
             .await
             .expect("post replay");
         assert_eq!(second.state, LocalMemoryAdmissionState::Applied);
@@ -446,7 +471,13 @@ mod tests {
             "checkpoint:local-hook-conflict",
         );
         let error = runtime
-            .post_compact_local(&hook, "op:compact-hook", &conflicting, &parent, /*expected_revision*/ 0)
+            .post_compact_local(
+                &hook,
+                "op:compact-hook",
+                &conflicting,
+                &parent,
+                /*expected_revision*/ 0,
+            )
             .await
             .expect_err("conflicting operation must be rejected");
         assert!(matches!(error, LocalCompactHooksError::TargetRejected(_)));

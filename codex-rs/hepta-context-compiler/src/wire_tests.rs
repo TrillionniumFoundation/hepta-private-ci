@@ -36,8 +36,11 @@ fn compiler_composes_into_admitted_v2_transport_without_serializing_authority()
             contains_secret: false,
         }],
     };
-    let (receipt, envelope) =
-        compile_to_wire_v2(request, id("context.compiler"), Generation::new(/*value*/ 1)?)?;
+    let (receipt, envelope) = compile_to_wire_v2(
+        request,
+        id("context.compiler"),
+        Generation::new(/*value*/ 1)?,
+    )?;
     assert_eq!(receipt.authority, AuthorityPosture::DENY_ALL);
     assert_eq!(
         envelope.schema().as_str(),
@@ -49,7 +52,11 @@ fn compiler_composes_into_admitted_v2_transport_without_serializing_authority()
     assert_eq!(decoded.context_digest, receipt.context_digest.to_string());
     assert!(!String::from_utf8_lossy(envelope.payload()).contains("authority"));
     assert!(matches!(
-        encode_compilation_receipt_wire_v2(&receipt, id("runtime.agentd"), Generation::new(/*value*/ 2)?,),
+        encode_compilation_receipt_wire_v2(
+            &receipt,
+            id("runtime.agentd"),
+            Generation::new(/*value*/ 2)?,
+        ),
         Err(ContextWireError::UnexpectedProducer(_))
     ));
     Ok(())

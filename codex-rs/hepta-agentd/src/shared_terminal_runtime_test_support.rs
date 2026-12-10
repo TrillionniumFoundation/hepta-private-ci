@@ -124,7 +124,11 @@ impl Fixture {
             )
             .expect("register");
         registry
-            .compare_and_transition(&agent_id, /*expected_generation*/ 0, AgentLifecycle::Starting)
+            .compare_and_transition(
+                &agent_id,
+                /*expected_generation*/ 0,
+                AgentLifecycle::Starting,
+            )
             .expect("starting");
         let config = AgentdConfig::load(
             fleet_path,
@@ -203,7 +207,12 @@ impl Fixture {
             .expect("one owner transfer");
         assert!(config.take_shared_terminal_runtime().is_none());
         let state = Arc::new(
-            AgentdState::new(identity.clone(), registry.clone(), /*event_capacity*/ 16).expect("actual Agentd state"),
+            AgentdState::new(
+                identity.clone(),
+                registry.clone(),
+                /*event_capacity*/ 16,
+            )
+            .expect("actual Agentd state"),
         );
         state
             .intuition_policy
@@ -217,7 +226,11 @@ impl Fixture {
             .mark_runtime_prerequisites_ready()
             .expect("runtime stores and revocation baseline");
         registry
-            .compare_and_transition(&identity.agent_id, /*expected_generation*/ 1, AgentLifecycle::Running)
+            .compare_and_transition(
+                &identity.agent_id,
+                /*expected_generation*/ 1,
+                AgentLifecycle::Running,
+            )
             .expect("running");
         state.refresh_generation().expect("current generation");
         Self {

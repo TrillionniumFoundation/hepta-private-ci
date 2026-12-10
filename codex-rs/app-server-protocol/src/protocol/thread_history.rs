@@ -5483,7 +5483,11 @@ mod tests {
             })
         }
         fn marker(turn_id: &str) -> EventMsg {
-            marker_state(turn_id, /*generation*/ 0, TurnRecoveryCandidateState::Ready)
+            marker_state(
+                turn_id,
+                /*generation*/ 0,
+                TurnRecoveryCandidateState::Ready,
+            )
         }
         fn marker_state(
             turn_id: &str,

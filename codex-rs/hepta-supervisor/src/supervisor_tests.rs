@@ -1246,10 +1246,11 @@ fn recovery_terminalizes_unsigned_target_from_exact_release_state_cas()
         Some(source_id.clone()),
         /*previous*/ None,
     )?;
-    let starting =
-        fleet
-            .registry
-            .compare_and_transition(&fleet.first, /*expected_generation*/ 0, AgentLifecycle::Starting)?;
+    let starting = fleet.registry.compare_and_transition(
+        &fleet.first,
+        /*expected_generation*/ 0,
+        AgentLifecycle::Starting,
+    )?;
     let running = fleet.registry.compare_and_transition(
         &fleet.first,
         starting.generation,
@@ -1343,10 +1344,11 @@ fn recovery_required_unsigned_source_is_terminalized_as_aborted() -> Result<(), 
         Some(source_id.clone()),
         /*previous*/ None,
     )?;
-    let starting =
-        fleet
-            .registry
-            .compare_and_transition(&fleet.first, /*expected_generation*/ 0, AgentLifecycle::Starting)?;
+    let starting = fleet.registry.compare_and_transition(
+        &fleet.first,
+        /*expected_generation*/ 0,
+        AgentLifecycle::Starting,
+    )?;
     let running = fleet.registry.compare_and_transition(
         &fleet.first,
         starting.generation,
@@ -1973,10 +1975,11 @@ fn recovery_does_not_infer_signed_commit_from_matching_target_only() -> Result<(
         Some(target.clone()),
         Some(source),
     )?;
-    let starting =
-        fleet
-            .registry
-            .compare_and_transition(&fleet.first, /*expected_generation*/ 0, AgentLifecycle::Starting)?;
+    let starting = fleet.registry.compare_and_transition(
+        &fleet.first,
+        /*expected_generation*/ 0,
+        AgentLifecycle::Starting,
+    )?;
     let running = fleet.registry.compare_and_transition(
         &fleet.first,
         starting.generation,
@@ -2042,10 +2045,11 @@ fn recovery_reconciles_terminal_release_transaction_into_signed_intent()
         Some(target.clone()),
         Some(source.clone()),
     )?;
-    let starting =
-        fleet
-            .registry
-            .compare_and_transition(&fleet.first, /*expected_generation*/ 0, AgentLifecycle::Starting)?;
+    let starting = fleet.registry.compare_and_transition(
+        &fleet.first,
+        /*expected_generation*/ 0,
+        AgentLifecycle::Starting,
+    )?;
     fleet.registry.compare_and_transition(
         &fleet.first,
         starting.generation,
@@ -2143,10 +2147,11 @@ fn recovery_reconciles_terminal_signed_rollback_to_target() -> Result<(), Superv
         Some(target.clone()),
         Some(source.clone()),
     )?;
-    let starting =
-        fleet
-            .registry
-            .compare_and_transition(&fleet.first, /*expected_generation*/ 0, AgentLifecycle::Starting)?;
+    let starting = fleet.registry.compare_and_transition(
+        &fleet.first,
+        /*expected_generation*/ 0,
+        AgentLifecycle::Starting,
+    )?;
     fleet.registry.compare_and_transition(
         &fleet.first,
         starting.generation,
@@ -2239,13 +2244,17 @@ fn recovery_reconciles_signed_upgrade_automatic_rollback_to_source() -> Result<(
             .install_release(release_id.clone(), &source_program, Vec::new())?;
         fleet.registry.allow_release(&fleet.first, release_id)?;
     }
-    fleet
-        .registry
-        .compare_and_set_release_state(&fleet.first, /*expected_generation*/ 0, Some(source.clone()), /*previous*/ None)?;
-    let starting =
-        fleet
-            .registry
-            .compare_and_transition(&fleet.first, /*expected_generation*/ 0, AgentLifecycle::Starting)?;
+    fleet.registry.compare_and_set_release_state(
+        &fleet.first,
+        /*expected_generation*/ 0,
+        Some(source.clone()),
+        /*previous*/ None,
+    )?;
+    let starting = fleet.registry.compare_and_transition(
+        &fleet.first,
+        /*expected_generation*/ 0,
+        AgentLifecycle::Starting,
+    )?;
     fleet.registry.compare_and_transition(
         &fleet.first,
         starting.generation,

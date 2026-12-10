@@ -315,7 +315,12 @@ async fn swapped_phase_and_invalid_schema_are_rejected() {
         .append_decision(&authorization)
         .await
         .expect("authorization row");
-    let swapped = GovernanceReceipt::new(authorization, /*authorization*/ None, /*host_accepted*/ false, HandlerOutcome::Blocked);
+    let swapped = GovernanceReceipt::new(
+        authorization,
+        /*authorization*/ None,
+        /*host_accepted*/ false,
+        HandlerOutcome::Blocked,
+    );
     assert!(matches!(
         store
             .append_receipt(&swapped)
@@ -540,7 +545,12 @@ async fn immutable_triggers_reject_updates_and_deletes_for_both_tables() {
         .await
         .expect("open evidence");
     let admission = decision(PolicyPhase::Admission, b"input");
-    let receipt = GovernanceReceipt::new(admission.clone(), /*authorization*/ None, /*host_accepted*/ false, HandlerOutcome::Blocked);
+    let receipt = GovernanceReceipt::new(
+        admission.clone(),
+        /*authorization*/ None,
+        /*host_accepted*/ false,
+        HandlerOutcome::Blocked,
+    );
     store.append_decision(&admission).await.expect("admission");
     store.append_receipt(&receipt).await.expect("receipt");
     let raw = sqlite

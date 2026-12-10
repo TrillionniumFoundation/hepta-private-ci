@@ -135,7 +135,10 @@ async fn product_v2_runtime_reads_only_explicit_grants_and_preserves_coverage() 
     assert_eq!(runtime.federation_consumer_agent_id(), Some(&consumer_id));
     let access = FederationConsumerAccess::new(consumer_id.clone(), consumer_workspace.clone());
     let (batch, coverage) = runtime
-        .retrieve_product_federated(&access, &RetrievalRequest::new("Canonical federation", /*now_unix_seconds*/ 150))
+        .retrieve_product_federated(
+            &access,
+            &RetrievalRequest::new("Canonical federation", /*now_unix_seconds*/ 150),
+        )
         .await
         .expect("canonical product retrieval");
     assert_eq!(coverage.requested_peers, 1);
@@ -193,7 +196,11 @@ async fn product_v2_runtime_reads_only_explicit_grants_and_preserves_coverage() 
     ));
 
     owner
-        .revoke_federated_recall(&owner_access, &capability, /*revoked_at_unix_seconds*/ 151)
+        .revoke_federated_recall(
+            &owner_access,
+            &capability,
+            /*revoked_at_unix_seconds*/ 151,
+        )
         .await
         .expect("revoke");
     let status = runtime
@@ -221,7 +228,10 @@ async fn product_v2_runtime_reads_only_explicit_grants_and_preserves_coverage() 
         )
     }));
     let (revoked_batch, revoked_coverage) = runtime
-        .retrieve_product_federated(&access, &RetrievalRequest::new("Canonical federation", /*now_unix_seconds*/ 152))
+        .retrieve_product_federated(
+            &access,
+            &RetrievalRequest::new("Canonical federation", /*now_unix_seconds*/ 152),
+        )
         .await
         .expect("revoked federation remains a bounded read result");
     assert!(revoked_batch.candidates.is_empty());
@@ -258,9 +268,10 @@ async fn legacy_federation_is_not_admitted_to_product_attachment_api() {
         )
         .await
         .expect("grant");
-    let readers = FederatedMemoryReader::discover(&owner_layout, &consumer_id, /*now_unix_seconds*/ 150)
-        .await
-        .expect("legacy discovery");
+    let readers =
+        FederatedMemoryReader::discover(&owner_layout, &consumer_id, /*now_unix_seconds*/ 150)
+            .await
+            .expect("legacy discovery");
     let federation =
         FederatedRecallSet::new(consumer_id.clone(), readers).expect("legacy recall set");
     let runtime = CognitiveRuntime::AvailableFederated {
@@ -273,7 +284,10 @@ async fn legacy_federation_is_not_admitted_to_product_attachment_api() {
     let access = FederationConsumerAccess::new(consumer_id, consumer_workspace);
     assert!(matches!(
         runtime
-            .retrieve_product_federated(&access, &RetrievalRequest::new("anything", /*now_unix_seconds*/ 150))
+            .retrieve_product_federated(
+                &access,
+                &RetrievalRequest::new("anything", /*now_unix_seconds*/ 150)
+            )
             .await,
         Err(CognitiveStoreError::AccessDenied(_))
     ));
@@ -306,9 +320,10 @@ async fn legacy_compatibility_helper_cannot_downgrade_product_v2_runtime() {
         )
         .await
         .expect("grant");
-    let readers = FederatedMemoryReader::discover(&owner_layout, &consumer_id, /*now_unix_seconds*/ 150)
-        .await
-        .expect("legacy discovery");
+    let readers =
+        FederatedMemoryReader::discover(&owner_layout, &consumer_id, /*now_unix_seconds*/ 150)
+            .await
+            .expect("legacy discovery");
     let legacy = FederatedRecallSet::new(consumer_id.clone(), readers).expect("legacy recall set");
 
     let runtime = CognitiveRuntime::from_open_result(Ok(consumer))
@@ -340,7 +355,10 @@ async fn product_v2_unobservable_owner_is_explicit_failed_discovery_coverage() {
     let access =
         FederationConsumerAccess::new(consumer_id, workspace("runtime-v2-discovery-unavailable"));
     let (batch, coverage) = runtime
-        .retrieve_product_federated(&access, &RetrievalRequest::new("anything", /*now_unix_seconds*/ 150))
+        .retrieve_product_federated(
+            &access,
+            &RetrievalRequest::new("anything", /*now_unix_seconds*/ 150),
+        )
         .await
         .expect("discovery failure must remain bounded coverage");
     assert!(batch.candidates.is_empty());
@@ -385,7 +403,10 @@ async fn product_v2_scope_mismatch_is_not_enrolled_or_dispatched() {
         .with_federation_sources(consumer_id.clone(), vec![owner_layout]);
     let wrong_access = FederationConsumerAccess::new(consumer_id, workspace("runtime-v2-wrong"));
     let (batch, coverage) = runtime
-        .retrieve_product_federated(&wrong_access, &RetrievalRequest::new("anything", /*now_unix_seconds*/ 150))
+        .retrieve_product_federated(
+            &wrong_access,
+            &RetrievalRequest::new("anything", /*now_unix_seconds*/ 150),
+        )
         .await
         .expect("scope mismatch must not form a queried peer");
     assert!(batch.candidates.is_empty());

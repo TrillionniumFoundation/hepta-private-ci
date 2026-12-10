@@ -173,7 +173,9 @@ fn spawn_sqlite_home_probe(root: &Path, name: &str, agent_id: &str) -> std::path
         .process;
     let deadline = Instant::now() + Duration::from_secs(2);
     loop {
-        let observation = process.poll(/*max_logs*/ 8).expect("poll SQLite home probe");
+        let observation = process
+            .poll(/*max_logs*/ 8)
+            .expect("poll SQLite home probe");
         if matches!(observation.state, ProcessState::Exited(_)) {
             break;
         }
@@ -264,20 +266,61 @@ fn health_probe_requires_exact_agent_generation_pid_and_roots() {
         control_socket: temp.path().join("probe.sock"),
     };
 
-    let exact = health_response(&identity, expected_agent.clone(), /*spawn_generation*/ 7, /*current_generation*/ 7, /*process_id*/ 41);
+    let exact = health_response(
+        &identity,
+        expected_agent.clone(),
+        /*spawn_generation*/ 7,
+        /*current_generation*/ 7,
+        /*process_id*/ 41,
+    );
     assert!(serve_and_probe(&identity, /*request_id*/ 1, exact));
 
-    let wrong_agent = health_response(&identity, other_agent, /*spawn_generation*/ 7, /*current_generation*/ 7, /*process_id*/ 41);
-    assert!(!serve_and_probe(&identity, /*request_id*/ 2, wrong_agent));
+    let wrong_agent = health_response(
+        &identity,
+        other_agent,
+        /*spawn_generation*/ 7,
+        /*current_generation*/ 7,
+        /*process_id*/ 41,
+    );
+    assert!(!serve_and_probe(
+        &identity,
+        /*request_id*/ 2,
+        wrong_agent
+    ));
 
-    let wrong_generation = health_response(&identity, expected_agent.clone(), /*spawn_generation*/ 7, /*current_generation*/ 8, /*process_id*/ 41);
-    assert!(!serve_and_probe(&identity, /*request_id*/ 3, wrong_generation));
+    let wrong_generation = health_response(
+        &identity,
+        expected_agent.clone(),
+        /*spawn_generation*/ 7,
+        /*current_generation*/ 8,
+        /*process_id*/ 41,
+    );
+    assert!(!serve_and_probe(
+        &identity,
+        /*request_id*/ 3,
+        wrong_generation
+    ));
 
-    let wrong_pid = health_response(&identity, expected_agent, /*spawn_generation*/ 7, /*current_generation*/ 7, /*process_id*/ 42);
-    assert!(!serve_and_probe(&identity, /*request_id*/ 4, wrong_pid));
+    let wrong_pid = health_response(
+        &identity,
+        expected_agent,
+        /*spawn_generation*/ 7,
+        /*current_generation*/ 7,
+        /*process_id*/ 42,
+    );
+    assert!(!serve_and_probe(
+        &identity, /*request_id*/ 4, wrong_pid
+    ));
 
-    let running = running_health_response(&identity, /*spawn_generation*/ 7, /*current_generation*/ 8, /*process_id*/ 41);
-    assert!(serve_and_probe(&identity, /*request_id*/ 5, running.clone()));
+    let running = running_health_response(
+        &identity, /*spawn_generation*/ 7, /*current_generation*/ 8,
+        /*process_id*/ 41,
+    );
+    assert!(serve_and_probe(
+        &identity,
+        /*request_id*/ 5,
+        running.clone()
+    ));
     assert!(serve_and_probe(&identity, /*request_id*/ 6, running));
 }
 
@@ -313,7 +356,8 @@ fn matrix_health_transport_rejects_response_larger_than_one_mib() {
         let _ = reader.into_inner().write_all(&oversized);
     });
 
-    let observation = query_matrix_health_once(&identity, /*request_id*/ 1).expect("Matrix health probe");
+    let observation =
+        query_matrix_health_once(&identity, /*request_id*/ 1).expect("Matrix health probe");
     assert!(!observation.exact_identity);
     assert!(!observation.ready);
     worker.join().expect("Matrix probe server joins");

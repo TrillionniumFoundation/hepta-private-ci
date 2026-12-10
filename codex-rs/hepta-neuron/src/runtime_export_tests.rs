@@ -90,7 +90,8 @@ fn pending_witness_blocks_export_until_original_tick_reconciles() {
     assert_eq!(checked(witness.current()), None);
     assert_eq!(checked(runtime.journal.snapshot_bytes()), bytes);
     let reconciled = checked(runtime.tick(&mut model, first_input));
-    let exported = checked(runtime.canonical_checkpoint(&reconciled.tick, /*expires_unix_ms*/ 10_000));
+    let exported =
+        checked(runtime.canonical_checkpoint(&reconciled.tick, /*expires_unix_ms*/ 10_000));
     assert_eq!(exported.logical_sequence, 1);
     assert_eq!(model.calls, 1);
     assert_eq!(checked(runtime.journal.snapshot_bytes()), bytes);
@@ -134,7 +135,10 @@ fn canonical_export_rejects_a_forged_nonzero_predecessor() {
     let mut runtime = start_bound(&fixture, MemoryWitness::default());
     let mut model = FakeModel::new();
     let first = checked(runtime.tick(&mut model, input(/*sequence*/ 1, Digest32::ZERO)));
-    let second = checked(runtime.tick(&mut model, input(/*sequence*/ 2, first.tick.checkpoint_after)));
+    let second = checked(runtime.tick(
+        &mut model,
+        input(/*sequence*/ 2, first.tick.checkpoint_after),
+    ));
     let original = checked(runtime.canonical_checkpoint(&second.tick, /*expires_unix_ms*/ 10_000));
     let mut forged = second.tick;
     forged.checkpoint_before = Digest32::of_bytes(b"unrelated-predecessor");
@@ -152,13 +156,17 @@ fn a_previous_valid_tick_cannot_publish_the_current_state() {
     let mut runtime = start_bound(&fixture, MemoryWitness::default());
     let mut model = FakeModel::new();
     let first = checked(runtime.tick(&mut model, input(/*sequence*/ 1, Digest32::ZERO)));
-    let second = checked(runtime.tick(&mut model, input(/*sequence*/ 2, first.tick.checkpoint_after)));
+    let second = checked(runtime.tick(
+        &mut model,
+        input(/*sequence*/ 2, first.tick.checkpoint_after),
+    ));
     assert_eq!(
         runtime.canonical_checkpoint(&first.tick, /*expires_unix_ms*/ 10_000),
         Err(NeuronProtocolError::BindingMismatch("committed identity"))
     );
     assert_eq!(
-        checked(runtime.canonical_checkpoint(&second.tick, /*expires_unix_ms*/ 10_000)).logical_sequence,
+        checked(runtime.canonical_checkpoint(&second.tick, /*expires_unix_ms*/ 10_000))
+            .logical_sequence,
         2
     );
     assert_eq!(model.calls, 2);
@@ -184,7 +192,8 @@ fn saturation_summary_is_retained_across_rollover_and_cold_recovery() {
             witness.clone(),
         ));
         let first = checked(runtime.tick(&mut model, input(/*sequence*/ 1, Digest32::ZERO)));
-        let original = checked(runtime.canonical_checkpoint(&first.tick, /*expires_unix_ms*/ 10_000));
+        let original =
+            checked(runtime.canonical_checkpoint(&first.tick, /*expires_unix_ms*/ 10_000));
         checked(runtime.rollover(fixture.named_file("successor"), /*max_records*/ 16));
         assert_eq!(
             checked(runtime.canonical_checkpoint(&first.tick, /*expires_unix_ms*/ 10_000)),

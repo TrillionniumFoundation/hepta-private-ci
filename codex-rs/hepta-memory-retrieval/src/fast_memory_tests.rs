@@ -268,7 +268,8 @@ fn reset_cannot_regress_individual_graph_compaction_or_registry_generations() {
     .expect("new");
     let mut regressions = vec![current; 3];
     regressions[0].knowledge_graph_generation = Generation::new(/*value*/ 1).expect("generation");
-    regressions[1].compact_checkpoint_generation = Generation::new(/*value*/ 1).expect("generation");
+    regressions[1].compact_checkpoint_generation =
+        Generation::new(/*value*/ 1).expect("generation");
     regressions[2].prompt_registry_revision = Revision::new(/*value*/ 1).expect("revision");
     for regression in regressions {
         assert_eq!(

@@ -9,7 +9,14 @@ fn owner() -> Principal {
 }
 
 fn subject() -> SubjectRef {
-    SubjectRef::new("tenant-a", "workspace-a", "agent-a", "inferd", /*generation*/ 7).expect("subject")
+    SubjectRef::new(
+        "tenant-a",
+        "workspace-a",
+        "agent-a",
+        "inferd",
+        /*generation*/ 7,
+    )
+    .expect("subject")
 }
 
 fn request() -> AuthRequest {
@@ -32,13 +39,25 @@ fn request() -> AuthRequest {
 }
 
 fn pending_lease() -> ResourceLease {
-    ResourceLease::new("lease:qualification-1", request(), owner(), /*authority_epoch*/ 9, /*not_before_unix_seconds*/ 1_000, /*expires_at_unix_seconds*/ 2_000).expect("lease")
+    ResourceLease::new(
+        "lease:qualification-1",
+        request(),
+        owner(),
+        /*authority_epoch*/ 9,
+        /*not_before_unix_seconds*/ 1_000,
+        /*expires_at_unix_seconds*/ 2_000,
+    )
+    .expect("lease")
 }
 
 fn active_lease() -> ResourceLease {
     let lease = pending_lease();
     lease
-        .transition(/*expected_revision*/ 1, /*authority_epoch*/ 9, LeaseState::Active)
+        .transition(
+            /*expected_revision*/ 1,
+            /*authority_epoch*/ 9,
+            LeaseState::Active,
+        )
         .expect("active lease")
 }
 
@@ -172,19 +191,51 @@ fn auth_request_fences_subject_generation() {
 #[test]
 fn lease_cas_epoch_and_permit_binding_are_strict() {
     let pending = pending_lease();
-    assert!(pending.transition(/*expected_revision*/ 0, /*authority_epoch*/ 9, LeaseState::Active).is_err());
-    assert!(pending.transition(/*expected_revision*/ 1, /*authority_epoch*/ 8, LeaseState::Active).is_err());
+    assert!(
+        pending
+            .transition(
+                /*expected_revision*/ 0,
+                /*authority_epoch*/ 9,
+                LeaseState::Active
+            )
+            .is_err()
+    );
+    assert!(
+        pending
+            .transition(
+                /*expected_revision*/ 1,
+                /*authority_epoch*/ 8,
+                LeaseState::Active
+            )
+            .is_err()
+    );
 
     let active = pending
-        .transition(/*expected_revision*/ 1, /*authority_epoch*/ 9, LeaseState::Active)
+        .transition(
+            /*expected_revision*/ 1,
+            /*authority_epoch*/ 9,
+            LeaseState::Active,
+        )
         .expect("active");
     assert_eq!(active.revision, 2);
     assert_eq!(active.state, LeaseState::Active);
     let replay = active
-        .transition(/*expected_revision*/ 2, /*authority_epoch*/ 9, LeaseState::Active)
+        .transition(
+            /*expected_revision*/ 2,
+            /*authority_epoch*/ 9,
+            LeaseState::Active,
+        )
         .expect("idempotent replay");
     assert_eq!(replay, active);
-    assert!(active.transition(/*expected_revision*/ 2, /*authority_epoch*/ 9, LeaseState::Pending).is_err());
+    assert!(
+        active
+            .transition(
+                /*expected_revision*/ 2,
+                /*authority_epoch*/ 9,
+                LeaseState::Pending
+            )
+            .is_err()
+    );
 
     let permit = UsagePermit::from_lease(&active, "permit:qualification-1", digest("fence"))
         .expect("permit");

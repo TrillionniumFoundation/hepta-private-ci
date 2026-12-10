@@ -97,7 +97,10 @@ fn negative_utility_uses_signed_rounding() {
         event.instant = FixedQ32::from_raw(-event.instant.raw());
     }
     let receipt = checked(evaluate_recursive_utility(&input));
-    assert_eq!(receipt.values[0], FixedQ32::from_raw(/*raw*/ -5_755_256_177));
+    assert_eq!(
+        receipt.values[0],
+        FixedQ32::from_raw(/*raw*/ -5_755_256_177)
+    );
 }
 
 #[test]

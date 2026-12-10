@@ -33,10 +33,18 @@ fn configured_fleet() -> (TempDir, PathBuf, AgentId) {
         )
         .expect("register");
     registry
-        .compare_and_transition(&agent_id, /*expected_generation*/ 0, AgentLifecycle::Starting)
+        .compare_and_transition(
+            &agent_id,
+            /*expected_generation*/ 0,
+            AgentLifecycle::Starting,
+        )
         .expect("starting");
     registry
-        .compare_and_transition(&agent_id, /*expected_generation*/ 1, AgentLifecycle::Running)
+        .compare_and_transition(
+            &agent_id,
+            /*expected_generation*/ 1,
+            AgentLifecycle::Running,
+        )
         .expect("running");
     (temp, fleet_root, agent_id)
 }

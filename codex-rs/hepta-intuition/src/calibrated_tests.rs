@@ -190,8 +190,20 @@ fn request_with(
 fn deterministic_profile_selects_only_supported_calibrated_candidate() {
     let request = request_with(
         vec![
-            candidate("candidate:a", /*utility*/ 10, ProbabilityQ32::ONE.raw(), /*ood*/ 0, /*assignment*/ 0),
-            candidate("candidate:b", /*utility*/ 20, ProbabilityQ32::ONE.raw(), /*ood*/ 0, /*assignment*/ 0),
+            candidate(
+                "candidate:a",
+                /*utility*/ 10,
+                ProbabilityQ32::ONE.raw(),
+                /*ood*/ 0,
+                /*assignment*/ 0,
+            ),
+            candidate(
+                "candidate:b",
+                /*utility*/ 20,
+                ProbabilityQ32::ONE.raw(),
+                /*ood*/ 0,
+                /*assignment*/ 0,
+            ),
         ],
         AssignmentModeV1::Deterministic,
     );
@@ -304,8 +316,20 @@ fn randomized_assignment_uses_exact_logged_distribution() {
     let half = ProbabilityQ32::ONE.raw() / 2;
     let request = request_with(
         vec![
-            candidate("candidate:a", /*utility*/ 10, ProbabilityQ32::ONE.raw(), /*ood*/ 0, half),
-            candidate("candidate:b", /*utility*/ 20, ProbabilityQ32::ONE.raw(), /*ood*/ 0, half),
+            candidate(
+                "candidate:a",
+                /*utility*/ 10,
+                ProbabilityQ32::ONE.raw(),
+                /*ood*/ 0,
+                half,
+            ),
+            candidate(
+                "candidate:b",
+                /*utility*/ 20,
+                ProbabilityQ32::ONE.raw(),
+                /*ood*/ 0,
+                half,
+            ),
         ],
         AssignmentModeV1::CounterBased {
             random_stream_digest: digest(b"random-stream"),
@@ -377,8 +401,20 @@ fn calibration_quality_gate_fails_closed() {
 #[test]
 fn canonical_candidate_order_is_required() {
     let candidates = vec![
-        candidate("candidate:b", /*utility*/ 10, ProbabilityQ32::ONE.raw(), /*ood*/ 0, /*assignment*/ 0),
-        candidate("candidate:a", /*utility*/ 20, ProbabilityQ32::ONE.raw(), /*ood*/ 0, /*assignment*/ 0),
+        candidate(
+            "candidate:b",
+            /*utility*/ 10,
+            ProbabilityQ32::ONE.raw(),
+            /*ood*/ 0,
+            /*assignment*/ 0,
+        ),
+        candidate(
+            "candidate:a",
+            /*utility*/ 20,
+            ProbabilityQ32::ONE.raw(),
+            /*ood*/ 0,
+            /*assignment*/ 0,
+        ),
     ];
     let request = request_with(candidates, AssignmentModeV1::Deterministic);
     assert_eq!(

@@ -61,7 +61,13 @@ fn frozen_actual_training_predictions_are_measured_after_native_export() {
         let model = Model::decode(&read(&format!("{name}.hcsnq"))).fixture("frozen HCSN fixture");
         let expected = read(&format!("{name}.torch_logits.bin"));
         assert_eq!(&expected[..8], b"HCSNP01\0");
-        assert_eq!((u32be(&expected, /*start*/ 8), u32be(&expected, /*start*/ 12)), (batch, 10));
+        assert_eq!(
+            (
+                u32be(&expected, /*start*/ 8),
+                u32be(&expected, /*start*/ 12)
+            ),
+            (batch, 10)
+        );
         assert_eq!(expected.len(), 16 + batch * 10 * 4);
         let started = Instant::now();
         let mut maximum = 0.0_f64;

@@ -304,10 +304,15 @@ async fn crash_restart_and_duplicate_event_admit_core_exactly_once() -> anyhow::
         store.ingest_inbox(&draft).await?,
         InboxDisposition::Accepted(_)
     ));
-    let resume_cursor = store.snapshot(/*now_ms*/ 12, /*queue_limit*/ 10).await?.cursor;
+    let resume_cursor = store
+        .snapshot(/*now_ms*/ 12, /*queue_limit*/ 10)
+        .await?
+        .cursor;
     let first_runtime = MatrixRuntime::new(store, fake.clone());
     assert!(matches!(
-        first_runtime.process_event(&event_id, /*now_ms*/ 20).await?,
+        first_runtime
+            .process_event(&event_id, /*now_ms*/ 20)
+            .await?,
         MatrixDispatchOutcome::Queued { .. }
     ));
     assert_eq!(fake.admissions(), 1);
@@ -319,7 +324,9 @@ async fn crash_restart_and_duplicate_event_admit_core_exactly_once() -> anyhow::
     let restarted = MatrixRuntime::new(reopened, fake.clone());
     let recovery_started = tokio::time::Instant::now();
     let recovery_elapsed_ms = || u64::try_from(recovery_started.elapsed().as_millis());
-    let queued_recovery = restarted.recover_pending(/*limit*/ 10, /*now_ms*/ 30).await?;
+    let queued_recovery = restarted
+        .recover_pending(/*limit*/ 10, /*now_ms*/ 30)
+        .await?;
     assert!(matches!(
         queued_recovery.outcomes.as_slice(),
         [MatrixDispatchOutcome::Queued { .. }]
@@ -410,7 +417,10 @@ async fn crash_restart_and_duplicate_event_admit_core_exactly_once() -> anyhow::
             ..
         }
     ));
-    assert_eq!(restarted.store().pending_outbox(/*limit*/ 10).await?.len(), 2);
+    assert_eq!(
+        restarted.store().pending_outbox(/*limit*/ 10).await?.len(),
+        2
+    );
 
     let claimed_root = restarted
         .store()
@@ -455,7 +465,10 @@ async fn crash_restart_and_duplicate_event_admit_core_exactly_once() -> anyhow::
         "agent_message",
     );
     assert_eq!(corrected.payload, b"hello corrected world");
-    assert_eq!(corrected.stable_txn_id, transaction_id(&logical_stream, /*revision*/ 4)?);
+    assert_eq!(
+        corrected.stable_txn_id,
+        transaction_id(&logical_stream, /*revision*/ 4)?
+    );
     assert_eq!(corrected.replaces_event_id.as_ref(), Some(&root_event_id));
 
     assert!(matches!(
@@ -467,7 +480,10 @@ async fn crash_restart_and_duplicate_event_admit_core_exactly_once() -> anyhow::
             ..
         }
     ));
-    let changes = restarted.store().read_changes(resume_cursor, /*limit*/ 64).await?;
+    let changes = restarted
+        .store()
+        .read_changes(resume_cursor, /*limit*/ 64)
+        .await?;
     assert!(!changes.gap);
     assert_eq!(changes.next_cursor, changes.latest_cursor);
     let kinds = changes

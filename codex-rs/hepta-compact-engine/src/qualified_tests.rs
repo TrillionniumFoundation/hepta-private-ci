@@ -79,14 +79,27 @@ fn policy(maximum: u32, protected: Vec<StableId>) -> CompactionPolicyV2 {
 
 #[test]
 fn protected_live_reference_is_retained_before_higher_priority_optional_record() {
-    let protected = record("memory:protected", /*revision_value*/ 1, /*predecessor_digest*/ None, RecordState::Live);
-    let optional = record("memory:optional", /*revision_value*/ 1, /*predecessor_digest*/ None, RecordState::Live);
+    let protected = record(
+        "memory:protected",
+        /*revision_value*/ 1,
+        /*predecessor_digest*/ None,
+        RecordState::Live,
+    );
+    let optional = record(
+        "memory:optional",
+        /*revision_value*/ 1,
+        /*predecessor_digest*/ None,
+        RecordState::Live,
+    );
     let candidate = build_qualified_candidate(
         snapshot_key(),
         generation(/*value*/ 2),
         Some(digest("predecessor-checkpoint")),
         &policy(/*maximum*/ 1, vec![id("memory:protected")]),
-        vec![input(optional, /*priority*/ 100), input(protected, /*priority*/ 1)],
+        vec![
+            input(optional, /*priority*/ 100),
+            input(protected, /*priority*/ 1),
+        ],
     )
     .unwrap_or_else(|error| panic!("valid candidate: {error}"));
     assert_eq!(candidate.retained_records.len(), 1);
@@ -100,7 +113,12 @@ fn protected_live_reference_is_retained_before_higher_priority_optional_record()
 
 #[test]
 fn tombstoned_head_is_never_replayed_or_retained() {
-    let live = record("memory:deleted", /*revision_value*/ 1, /*predecessor_digest*/ None, RecordState::Live);
+    let live = record(
+        "memory:deleted",
+        /*revision_value*/ 1,
+        /*predecessor_digest*/ None,
+        RecordState::Live,
+    );
     let tombstone = record(
         "memory:deleted",
         /*revision_value*/ 2,
@@ -112,7 +130,10 @@ fn tombstoned_head_is_never_replayed_or_retained() {
         generation(/*value*/ 2),
         Some(digest("predecessor-checkpoint")),
         &policy(/*maximum*/ 4, vec![id("memory:deleted")]),
-        vec![input(live, /*priority*/ 10), input(tombstone, /*priority*/ 10)],
+        vec![
+            input(live, /*priority*/ 10),
+            input(tombstone, /*priority*/ 10),
+        ],
     )
     .unwrap_or_else(|error| panic!("valid deleted candidate: {error}"));
     assert!(candidate.retained_records.is_empty());
@@ -123,7 +144,12 @@ fn tombstoned_head_is_never_replayed_or_retained() {
 
 #[test]
 fn explicit_resurrection_after_tombstone_is_rejected() {
-    let live = record("memory:resurrected", /*revision_value*/ 1, /*predecessor_digest*/ None, RecordState::Live);
+    let live = record(
+        "memory:resurrected",
+        /*revision_value*/ 1,
+        /*predecessor_digest*/ None,
+        RecordState::Live,
+    );
     let tombstone = record(
         "memory:resurrected",
         /*revision_value*/ 2,
@@ -142,7 +168,11 @@ fn explicit_resurrection_after_tombstone_is_rejected() {
             generation(/*value*/ 2),
             Some(digest("predecessor-checkpoint")),
             &policy(/*maximum*/ 4, Vec::new()),
-            vec![input(live, /*priority*/ 1), input(tombstone, /*priority*/ 1), input(resurrected, /*priority*/ 1)],
+            vec![
+                input(live, /*priority*/ 1),
+                input(tombstone, /*priority*/ 1),
+                input(resurrected, /*priority*/ 1)
+            ],
         ),
         Err(QualifiedCompactionError::ResurrectionDenied(
             "memory:resurrected".to_string()
@@ -153,9 +183,33 @@ fn explicit_resurrection_after_tombstone_is_rejected() {
 #[test]
 fn candidate_is_order_independent() {
     let inputs = vec![
-        input(record("memory:a", /*revision_value*/ 1, /*predecessor_digest*/ None, RecordState::Live), /*priority*/ 3),
-        input(record("memory:b", /*revision_value*/ 1, /*predecessor_digest*/ None, RecordState::Live), /*priority*/ 2),
-        input(record("memory:c", /*revision_value*/ 1, /*predecessor_digest*/ None, RecordState::Live), /*priority*/ 1),
+        input(
+            record(
+                "memory:a",
+                /*revision_value*/ 1,
+                /*predecessor_digest*/ None,
+                RecordState::Live,
+            ),
+            /*priority*/ 3,
+        ),
+        input(
+            record(
+                "memory:b",
+                /*revision_value*/ 1,
+                /*predecessor_digest*/ None,
+                RecordState::Live,
+            ),
+            /*priority*/ 2,
+        ),
+        input(
+            record(
+                "memory:c",
+                /*revision_value*/ 1,
+                /*predecessor_digest*/ None,
+                RecordState::Live,
+            ),
+            /*priority*/ 1,
+        ),
     ];
     let mut reversed = inputs.clone();
     reversed.reverse();
@@ -185,7 +239,15 @@ fn proof_requires_all_loss_and_deletion_obligations() {
         generation(/*value*/ 2),
         Some(digest("predecessor-checkpoint")),
         &policy(/*maximum*/ 2, Vec::new()),
-        vec![input(record("memory:a", /*revision_value*/ 1, /*predecessor_digest*/ None, RecordState::Live), /*priority*/ 1)],
+        vec![input(
+            record(
+                "memory:a",
+                /*revision_value*/ 1,
+                /*predecessor_digest*/ None,
+                RecordState::Live,
+            ),
+            /*priority*/ 1,
+        )],
     )
     .unwrap_or_else(|error| panic!("valid candidate: {error}"));
     let qualification = CompactionQualificationV2 {
@@ -216,8 +278,18 @@ fn proof_requires_all_loss_and_deletion_obligations() {
 
 #[test]
 fn protected_set_cannot_exceed_checkpoint_capacity() {
-    let first = record("memory:a", /*revision_value*/ 1, /*predecessor_digest*/ None, RecordState::Live);
-    let second = record("memory:b", /*revision_value*/ 1, /*predecessor_digest*/ None, RecordState::Live);
+    let first = record(
+        "memory:a",
+        /*revision_value*/ 1,
+        /*predecessor_digest*/ None,
+        RecordState::Live,
+    );
+    let second = record(
+        "memory:b",
+        /*revision_value*/ 1,
+        /*predecessor_digest*/ None,
+        RecordState::Live,
+    );
     assert_eq!(
         build_qualified_candidate(
             snapshot_key(),

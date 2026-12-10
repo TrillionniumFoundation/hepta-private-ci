@@ -769,7 +769,9 @@ mod tests {
     #[test]
     fn replacement_is_shadow_canary_promote_with_single_writer() {
         let mut registry = RuntimeModuleRegistryV1::new();
-        registry.register_candidate(abi(/*generation*/ 1, "v1", /*predecessor*/ None)).expect("v1");
+        registry
+            .register_candidate(abi(/*generation*/ 1, "v1", /*predecessor*/ None))
+            .expect("v1");
         promote(&mut registry, /*generation*/ 1);
 
         registry
@@ -780,7 +782,10 @@ mod tests {
         assert_eq!(snapshot.active[0].generation.get(), 2);
         assert_eq!(
             registry
-                .record(&id("memory.retrieval"), Generation::new(/*value*/ 1).unwrap())
+                .record(
+                    &id("memory.retrieval"),
+                    Generation::new(/*value*/ 1).unwrap()
+                )
                 .unwrap()
                 .lifecycle,
             RuntimeModuleLifecycleV1::Retired
@@ -812,7 +817,10 @@ mod tests {
         assert_eq!(snapshot.active[0].generation.get(), 3);
         assert_eq!(snapshot.active[0].implementation_digest, digest("v1"));
         let record = registry
-            .record(&id("memory.retrieval"), Generation::new(/*value*/ 3).unwrap())
+            .record(
+                &id("memory.retrieval"),
+                Generation::new(/*value*/ 3).unwrap(),
+            )
             .expect("new rollback record");
         assert!(record.handoff_digest.is_none());
     }
@@ -820,7 +828,9 @@ mod tests {
     #[test]
     fn second_active_writer_for_same_domain_is_rejected() {
         let mut registry = RuntimeModuleRegistryV1::new();
-        registry.register_candidate(abi(/*generation*/ 1, "v1", /*predecessor*/ None)).expect("v1");
+        registry
+            .register_candidate(abi(/*generation*/ 1, "v1", /*predecessor*/ None))
+            .expect("v1");
         promote(&mut registry, /*generation*/ 1);
 
         let mut other = abi(/*generation*/ 1, "other", /*predecessor*/ None);

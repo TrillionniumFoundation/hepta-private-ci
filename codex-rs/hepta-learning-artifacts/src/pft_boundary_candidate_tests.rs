@@ -386,8 +386,9 @@ impl Fixture {
             /*now*/ 10,
         )
         .fixture("manifest admission");
-        let host = LearningArtifactOwnerHost::open(&root, trust.clone(), lease.clone(), /*now*/ 10)
-            .fixture("preview owner");
+        let host =
+            LearningArtifactOwnerHost::open(&root, trust.clone(), lease.clone(), /*now*/ 10)
+                .fixture("preview owner");
         let mut registry = ArtifactRegistry::new();
         let transaction = ArtifactPublicationTransactionV1::begin(
             binding.operation_id.clone(),

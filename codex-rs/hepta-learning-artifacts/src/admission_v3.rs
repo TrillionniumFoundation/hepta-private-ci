@@ -218,9 +218,13 @@ mod tests {
     fn art_05_admission_binds_exact_withdrawal_head() {
         let registry = DatasetWithdrawalRegistry::new_scoped(scope("a"));
         let head = registry.head_digest();
-        let admission =
-            admit_manifest_at_withdrawal_head_v3(&registry, head, manifest(digest("dataset")), /*now*/ 20)
-                .fixture("admission succeeds");
+        let admission = admit_manifest_at_withdrawal_head_v3(
+            &registry,
+            head,
+            manifest(digest("dataset")),
+            /*now*/ 20,
+        )
+        .fixture("admission succeeds");
         validate_artifact_publication_v3(&admission, &registry, /*now*/ 20)
             .fixture("unchanged head remains valid");
         assert!(!admission.authority.grants_any());

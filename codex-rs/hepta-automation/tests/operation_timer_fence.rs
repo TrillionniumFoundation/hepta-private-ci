@@ -173,7 +173,14 @@ async fn retirement_blocks_new_effects_after_restart_but_preserves_old_receipts(
         DestinationApplyDisposition::AlreadyApplied
     );
     assert_eq!(replay.destination_receipt, first.destination_receipt);
-    assert_eq!(recovered.list_tasks(/*limit*/ 10).await.expect("tasks").len(), 1);
+    assert_eq!(
+        recovered
+            .list_tasks(/*limit*/ 10)
+            .await
+            .expect("tasks")
+            .len(),
+        1
+    );
     assert_eq!(
         recovered.resume_timer().await,
         Err(AutomationError::TimerFenced)

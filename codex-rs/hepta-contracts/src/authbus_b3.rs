@@ -1433,8 +1433,14 @@ mod tests {
     }
 
     fn secret_ref(label: &str) -> OpaqueSecretRef {
-        OpaqueSecretRef::new("qualification-backend", "oauth", label, /*version*/ 1, digest(label))
-            .expect("valid opaque ref")
+        OpaqueSecretRef::new(
+            "qualification-backend",
+            "oauth",
+            label,
+            /*version*/ 1,
+            digest(label),
+        )
+        .expect("valid opaque ref")
     }
 
     fn refresh_request() -> RefreshWithSecretRefRequest {
@@ -1448,8 +1454,9 @@ mod tests {
         let purpose = digest("purpose");
         let fence = digest("fence");
         let key = derive_refresh_operation_key(
-            provider, profile, family, idem, /*expected_secret_revision*/ 2, &scope, &purpose, &payload, &policy, /*authority_epoch*/ 3, /*owner_epoch*/ 4, /*generation*/ 5,
-            &fence,
+            provider, profile, family, idem, /*expected_secret_revision*/ 2, &scope, &purpose,
+            &payload, &policy, /*authority_epoch*/ 3, /*owner_epoch*/ 4,
+            /*generation*/ 5, &fence,
         );
         let operation_id = derive_refresh_operation_id(&key, idem, &payload);
         RefreshWithSecretRefRequest {
@@ -1749,8 +1756,11 @@ mod tests {
 
     #[test]
     fn state_machine_is_fail_closed_after_response_loss() {
-        let mut record =
-            SecretRefOperationRecord::from_refresh_request(&refresh_request(), /*retry_budget*/ 1).expect("record");
+        let mut record = SecretRefOperationRecord::from_refresh_request(
+            &refresh_request(),
+            /*retry_budget*/ 1,
+        )
+        .expect("record");
         assert!(!record.dispatch_allowed());
         record.transition(SecretRefEvent::Claim).expect("claim");
         record
@@ -1772,8 +1782,11 @@ mod tests {
 
     #[test]
     fn retry_budget_error_does_not_partially_mutate_record() {
-        let mut record =
-            SecretRefOperationRecord::from_refresh_request(&refresh_request(), /*retry_budget*/ 0).expect("record");
+        let mut record = SecretRefOperationRecord::from_refresh_request(
+            &refresh_request(),
+            /*retry_budget*/ 0,
+        )
+        .expect("record");
         record.transition(SecretRefEvent::Claim).expect("claim");
         record
             .transition(SecretRefEvent::Dispatch)
@@ -1832,8 +1845,11 @@ mod tests {
 
     #[test]
     fn callback_events_require_current_fence_and_reject_stale_without_mutation() {
-        let mut record =
-            SecretRefOperationRecord::from_refresh_request(&refresh_request(), /*retry_budget*/ 1).expect("record");
+        let mut record = SecretRefOperationRecord::from_refresh_request(
+            &refresh_request(),
+            /*retry_budget*/ 1,
+        )
+        .expect("record");
         record.transition(SecretRefEvent::Claim).expect("claim");
         record
             .transition(SecretRefEvent::Dispatch)

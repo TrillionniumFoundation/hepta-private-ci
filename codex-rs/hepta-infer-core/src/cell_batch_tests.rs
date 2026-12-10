@@ -19,8 +19,14 @@ fn snapshot() -> ImmutableFeatureSnapshotV1 {
 
 #[test]
 fn zero_delta_preserves_the_no_update_baseline() {
-    let head = CellAdapterHeadV1::new(id("cell:a"), id("organ:a"), generation(/*value*/ 1), vec![2, 3, 5], /*bias*/ 7)
-        .expect("head");
+    let head = CellAdapterHeadV1::new(
+        id("cell:a"),
+        id("organ:a"),
+        generation(/*value*/ 1),
+        vec![2, 3, 5],
+        /*bias*/ 7,
+    )
+    .expect("head");
     let successor = head.with_delta(&[0, 0, 0]).expect("zero delta");
     assert_eq!(head.activate(&snapshot()), successor.activate(&snapshot()));
 }
@@ -28,12 +34,22 @@ fn zero_delta_preserves_the_no_update_baseline() {
 #[test]
 fn shared_snapshot_is_reused_by_multiple_heads() {
     let snapshot = snapshot();
-    let first =
-        CellAdapterHeadV1::new(id("cell:a"), id("organ:a"), generation(/*value*/ 1), vec![1, 1, 1], /*bias*/ 0)
-            .expect("head");
-    let second =
-        CellAdapterHeadV1::new(id("cell:b"), id("organ:a"), generation(/*value*/ 1), vec![1, 1, 1], /*bias*/ 0)
-            .expect("head");
+    let first = CellAdapterHeadV1::new(
+        id("cell:a"),
+        id("organ:a"),
+        generation(/*value*/ 1),
+        vec![1, 1, 1],
+        /*bias*/ 0,
+    )
+    .expect("head");
+    let second = CellAdapterHeadV1::new(
+        id("cell:b"),
+        id("organ:a"),
+        generation(/*value*/ 1),
+        vec![1, 1, 1],
+        /*bias*/ 0,
+    )
+    .expect("head");
     assert_eq!(
         first
             .activate(&snapshot)
@@ -48,8 +64,9 @@ fn shared_snapshot_is_reused_by_multiple_heads() {
             .feature_generation,
         generation(/*value*/ 1)
     );
-    let stale = ImmutableFeatureSnapshotV1::new(generation(/*value*/ 2), digest("encoder"), vec![1, 2, 3])
-        .expect("successor snapshot");
+    let stale =
+        ImmutableFeatureSnapshotV1::new(generation(/*value*/ 2), digest("encoder"), vec![1, 2, 3])
+            .expect("successor snapshot");
     assert_eq!(
         first.activate(&stale),
         Err(CellBatchError::GenerationMismatch)
@@ -59,11 +76,18 @@ fn shared_snapshot_is_reused_by_multiple_heads() {
 #[test]
 fn feature_and_activation_batches_preserve_generation() {
     let first = snapshot();
-    let second = ImmutableFeatureSnapshotV1::new(generation(/*value*/ 1), digest("encoder"), vec![3, 2, 1])
-        .expect("snapshot");
+    let second =
+        ImmutableFeatureSnapshotV1::new(generation(/*value*/ 1), digest("encoder"), vec![3, 2, 1])
+            .expect("snapshot");
     let batch = FeatureBatchV1::new(vec![first, second]).expect("feature batch");
-    let head = CellAdapterHeadV1::new(id("cell:a"), id("organ:a"), generation(/*value*/ 1), vec![1, 1, 1], /*bias*/ 0)
-        .expect("head");
+    let head = CellAdapterHeadV1::new(
+        id("cell:a"),
+        id("organ:a"),
+        generation(/*value*/ 1),
+        vec![1, 1, 1],
+        /*bias*/ 0,
+    )
+    .expect("head");
     let activations = head.activate_batch(&batch).expect("activation batch");
     assert_eq!(activations.feature_generation, generation(/*value*/ 1));
     assert_eq!(activations.activations.len(), 2);
@@ -78,7 +102,9 @@ fn state_migration_is_exact_successor_only() {
         hidden_state_digest: digest("state"),
     };
     assert_eq!(
-        state.migrate_to(generation(/*value*/ 2)).expect("successor"),
+        state
+            .migrate_to(generation(/*value*/ 2))
+            .expect("successor"),
         CellStateV1 {
             cell_id: id("cell:a"),
             generation: generation(/*value*/ 2),

@@ -637,9 +637,16 @@ mod tests {
             source_frontier_digest: Digest32::of_bytes(b"frontier"),
             input_digest: Digest32::of_bytes(b"full question, options and state"),
         };
-        let mut cache = SharedFeatureCacheV2::new(/*maximum_entries*/ 8, /*maximum_bytes*/ 4096).expect("cache");
+        let mut cache =
+            SharedFeatureCacheV2::new(/*maximum_entries*/ 8, /*maximum_bytes*/ 4096)
+                .expect("cache");
         cache
-            .insert(/*now_ms*/ 1, identity, /*expires_at_ms*/ 1000, Arc::from([1_i64 << 23, -(1_i64 << 22)]))
+            .insert(
+                /*now_ms*/ 1,
+                identity,
+                /*expires_at_ms*/ 1000,
+                Arc::from([1_i64 << 23, -(1_i64 << 22)]),
+            )
             .expect("frame")
     }
 
@@ -835,7 +842,17 @@ mod tests {
             maximum_tokens: 64,
         };
         let normalizer_digest = a.snapshot.identity.normalizer_digest;
-        assert!(validate_item(&a, /*now_ms*/ 10, /*worker_generation*/ 3, /*authority_epoch*/ 2, &manifest, normalizer_digest).is_ok());
+        assert!(
+            validate_item(
+                &a,
+                /*now_ms*/ 10,
+                /*worker_generation*/ 3,
+                /*authority_epoch*/ 2,
+                &manifest,
+                normalizer_digest
+            )
+            .is_ok()
+        );
         assert_eq!(
             validate_item(
                 &a,
@@ -872,7 +889,17 @@ mod tests {
             let payload = canonical_shared_neuron_payload_digest_v3(&mixed).expect("mixed payload");
             mixed.authorization.payload_digest = payload.clone();
             mixed.authorization.lease_payload_digest = payload;
-            assert!(validate_item(&mixed, /*now_ms*/ 10, /*worker_generation*/ 3, /*authority_epoch*/ 2, &manifest, normalizer_digest).is_ok());
+            assert!(
+                validate_item(
+                    &mixed,
+                    /*now_ms*/ 10,
+                    /*worker_generation*/ 3,
+                    /*authority_epoch*/ 2,
+                    &manifest,
+                    normalizer_digest
+                )
+                .is_ok()
+            );
             assert_eq!(
                 validate_batch_partition_v2(&[a.clone(), mixed]),
                 Err(Error::FeatureContract)
@@ -888,49 +915,115 @@ mod tests {
             canonical_shared_neuron_payload_digest_v3(&other_scope).expect("scope digest");
         other_scope.authorization.payload_digest = scope_digest.clone();
         other_scope.authorization.lease_payload_digest = scope_digest;
-        assert!(validate_item(&other_scope, /*now_ms*/ 10, /*worker_generation*/ 3, /*authority_epoch*/ 2, &manifest, normalizer_digest).is_ok());
+        assert!(
+            validate_item(
+                &other_scope,
+                /*now_ms*/ 10,
+                /*worker_generation*/ 3,
+                /*authority_epoch*/ 2,
+                &manifest,
+                normalizer_digest
+            )
+            .is_ok()
+        );
         assert_eq!(
             validate_batch_partition_v2(&[a.clone(), other_scope]),
             Err(Error::FeatureContract)
         );
         assert_eq!(
-            validate_item(&a, /*now_ms*/ 1000, /*worker_generation*/ 3, /*authority_epoch*/ 2, &manifest, normalizer_digest),
+            validate_item(
+                &a,
+                /*now_ms*/ 1000,
+                /*worker_generation*/ 3,
+                /*authority_epoch*/ 2,
+                &manifest,
+                normalizer_digest
+            ),
             Err(Error::FeatureContract)
         );
         assert_eq!(
-            validate_item(&a, /*now_ms*/ 10, /*worker_generation*/ 4, /*authority_epoch*/ 2, &manifest, normalizer_digest),
+            validate_item(
+                &a,
+                /*now_ms*/ 10,
+                /*worker_generation*/ 4,
+                /*authority_epoch*/ 2,
+                &manifest,
+                normalizer_digest
+            ),
             Err(Error::FeatureContract)
         );
         assert_eq!(
-            validate_item(&a, /*now_ms*/ 10, /*worker_generation*/ 3, /*authority_epoch*/ 3, &manifest, normalizer_digest),
+            validate_item(
+                &a,
+                /*now_ms*/ 10,
+                /*worker_generation*/ 3,
+                /*authority_epoch*/ 3,
+                &manifest,
+                normalizer_digest
+            ),
             Err(Error::FeatureContract)
         );
         manifest.preprocessor_digest = "f".repeat(64);
         assert_eq!(
-            validate_item(&a, /*now_ms*/ 10, /*worker_generation*/ 3, /*authority_epoch*/ 2, &manifest, normalizer_digest),
+            validate_item(
+                &a,
+                /*now_ms*/ 10,
+                /*worker_generation*/ 3,
+                /*authority_epoch*/ 2,
+                &manifest,
+                normalizer_digest
+            ),
             Err(Error::ModelMismatch)
         );
         let mut changed = a.clone();
         changed.cell_id = id("cell.b");
         assert_eq!(
-            validate_item(&changed, /*now_ms*/ 10, /*worker_generation*/ 3, /*authority_epoch*/ 2, &manifest, normalizer_digest),
+            validate_item(
+                &changed,
+                /*now_ms*/ 10,
+                /*worker_generation*/ 3,
+                /*authority_epoch*/ 2,
+                &manifest,
+                normalizer_digest
+            ),
             Err(Error::ModelMismatch)
         );
         manifest.preprocessor_digest = a.snapshot.identity.preprocessor_digest.to_string();
         assert_eq!(
-            validate_item(&changed, /*now_ms*/ 10, /*worker_generation*/ 3, /*authority_epoch*/ 2, &manifest, normalizer_digest),
+            validate_item(
+                &changed,
+                /*now_ms*/ 10,
+                /*worker_generation*/ 3,
+                /*authority_epoch*/ 2,
+                &manifest,
+                normalizer_digest
+            ),
             Err(Error::PayloadMismatch)
         );
         changed = a.clone();
         changed.principal_id = id("other");
         assert_eq!(
-            validate_item(&changed, /*now_ms*/ 10, /*worker_generation*/ 3, /*authority_epoch*/ 2, &manifest, normalizer_digest),
+            validate_item(
+                &changed,
+                /*now_ms*/ 10,
+                /*worker_generation*/ 3,
+                /*authority_epoch*/ 2,
+                &manifest,
+                normalizer_digest
+            ),
             Err(Error::FeatureContract)
         );
         changed = a.clone();
         changed.authorization.maximum_tokens = 65;
         assert_eq!(
-            validate_item(&changed, /*now_ms*/ 10, /*worker_generation*/ 3, /*authority_epoch*/ 2, &manifest, normalizer_digest),
+            validate_item(
+                &changed,
+                /*now_ms*/ 10,
+                /*worker_generation*/ 3,
+                /*authority_epoch*/ 2,
+                &manifest,
+                normalizer_digest
+            ),
             Err(Error::TokenLimit)
         );
         let mut altered_snapshot = (*a.snapshot).clone();
@@ -938,7 +1031,14 @@ mod tests {
         changed = a.clone();
         changed.snapshot = Arc::new(altered_snapshot);
         assert_eq!(
-            validate_item(&changed, /*now_ms*/ 10, /*worker_generation*/ 3, /*authority_epoch*/ 2, &manifest, normalizer_digest),
+            validate_item(
+                &changed,
+                /*now_ms*/ 10,
+                /*worker_generation*/ 3,
+                /*authority_epoch*/ 2,
+                &manifest,
+                normalizer_digest
+            ),
             Err(Error::FeatureContract)
         );
 
@@ -953,7 +1053,14 @@ mod tests {
             a.authorization.payload_digest
         );
         assert_eq!(
-            validate_item(&changed, /*now_ms*/ 1_000, /*worker_generation*/ 3, /*authority_epoch*/ 2, &manifest, normalizer_digest),
+            validate_item(
+                &changed,
+                /*now_ms*/ 1_000,
+                /*worker_generation*/ 3,
+                /*authority_epoch*/ 2,
+                &manifest,
+                normalizer_digest
+            ),
             Err(Error::PayloadMismatch)
         );
 
@@ -1081,10 +1188,17 @@ mod tests {
             )
             .expect("worker");
             worker
-                .load_model_for_batch(/*now_ms*/ 1, manifest.clone(), identity.normalizer_digest)
+                .load_model_for_batch(
+                    /*now_ms*/ 1,
+                    manifest.clone(),
+                    identity.normalizer_digest,
+                )
                 .expect("load");
-            let result =
-                worker.run_shared_neuron_features_batch_v2(/*now_ms*/ 100, "model.shared", requests.clone());
+            let result = worker.run_shared_neuron_features_batch_v2(
+                /*now_ms*/ 100,
+                "model.shared",
+                requests.clone(),
+            );
             assert_eq!(worker.driver.calls, 1);
             assert!(worker.active_requests.is_empty());
             assert_eq!(worker.models["model.shared"].active_requests, 0);
@@ -1147,7 +1261,11 @@ mod tests {
             )
             .expect("worker");
             worker
-                .load_model_for_batch(/*now_ms*/ 1, manifest.clone(), identity.normalizer_digest)
+                .load_model_for_batch(
+                    /*now_ms*/ 1,
+                    manifest.clone(),
+                    identity.normalizer_digest,
+                )
                 .expect("load");
             assert_eq!(
                 worker.run_shared_neuron_features_batch_v2(

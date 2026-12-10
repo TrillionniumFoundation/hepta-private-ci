@@ -199,7 +199,9 @@ fn current_view_rejects_advanced_head_and_real_reopened_recovery_fence() {
     service
         .publish(publish_request(&service))
         .fixture("first publication");
-    let old = service.current_registry_view(/*now*/ 20).fixture("old view");
+    let old = service
+        .current_registry_view(/*now*/ 20)
+        .fixture("old view");
     let next = next_request(&service, "candidate-next", /*generation*/ 2);
     service
         .publish(next.clone())

@@ -302,7 +302,11 @@ mod tests {
         assert!(cursor.snapshot().is_err());
         assert!(
             cursor
-                .publish(&initial, scope(&identity_fixture()?, "destination"), /*next*/ None)
+                .publish(
+                    &initial,
+                    scope(&identity_fixture()?, "destination"),
+                    /*next*/ None
+                )
                 .is_err()
         );
         Ok(())

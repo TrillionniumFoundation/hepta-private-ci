@@ -855,7 +855,9 @@ mod tests {
             distributor.verifying_key().to_bytes(),
         )
         .unwrap();
-        let receipt = verifier.apply(&authority, &signed, /*now_unix_ms*/ 2_000).unwrap();
+        let receipt = verifier
+            .apply(&authority, &signed, /*now_unix_ms*/ 2_000)
+            .unwrap();
         assert_eq!(receipt.trust_key_id(), "single-key");
         assert_eq!(receipt.valid_until_unix_ms(), 31_000);
         assert_eq!(
@@ -950,7 +952,8 @@ mod tests {
         let first = sign(&distributor, 2, 4_000)?;
         let (authority, _) = open(&first)?;
         let fresher = sign(&distributor, 2, 5_000)?;
-        let receipt = feed.refresh_authority_from_feed(&authority, &fresher, /*now_unix_ms*/ 2_100)?;
+        let receipt =
+            feed.refresh_authority_from_feed(&authority, &fresher, /*now_unix_ms*/ 2_100)?;
         assert_eq!(receipt.valid_until_unix_ms(), 5_000);
         assert_eq!(authority.revocation_head()?, first.update.head);
         let next = sign(&distributor, 3, 5_000)?;
@@ -1105,7 +1108,12 @@ mod tests {
             ack: ack_b,
         };
         let full = verifier
-            .verify(&feed_verifier, &signed_update, &[signed_a, signed_b], /*now_unix_ms*/ 2_100)
+            .verify(
+                &feed_verifier,
+                &signed_update,
+                &[signed_a, signed_b],
+                /*now_unix_ms*/ 2_100,
+            )
             .unwrap();
         assert!(full.converged());
         assert!(full.missing_nodes.is_empty());
@@ -1196,7 +1204,12 @@ mod tests {
             ack: future_ack,
         };
         assert_eq!(
-            verifier.verify(&feed_verifier, &signed_update, &[future_signed], /*now_unix_ms*/ 1_600),
+            verifier.verify(
+                &feed_verifier,
+                &signed_update,
+                &[future_signed],
+                /*now_unix_ms*/ 1_600
+            ),
             Err(FinalUseControlError::InvalidRevocationAck)
         );
         assert_eq!(
@@ -1218,7 +1231,12 @@ mod tests {
             update,
         };
         assert_eq!(
-            verifier.verify(&feed_verifier, &forged_update, &[signed], /*now_unix_ms*/ 1_600),
+            verifier.verify(
+                &feed_verifier,
+                &forged_update,
+                &[signed],
+                /*now_unix_ms*/ 1_600
+            ),
             Err(FinalUseControlError::InvalidSignature)
         );
     }

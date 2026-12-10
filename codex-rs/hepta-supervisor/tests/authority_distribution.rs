@@ -23,10 +23,13 @@ fn pinned_bundle_rotation_rejects_predecessor_and_accepts_current_signer() {
     let envelope = h7_envelope();
     let agent = AgentId::parse(AGENT_ID).expect("fixed AgentId");
     let old_signer =
-        H7H89ProductionGrantSigner::from_seed("release-policy", /*signer_epoch*/ 3, [3; 32]).expect("old signer");
-    let current_signer = H7H89ProductionGrantSigner::from_seed("release-policy", /*signer_epoch*/ 4, [4; 32])
-        .expect("current signer");
-    let h7_signer = H7ArtifactSigner::from_seed("h7-policy", /*signer_epoch*/ 9, [7; 32]).expect("H7 signer");
+        H7H89ProductionGrantSigner::from_seed("release-policy", /*signer_epoch*/ 3, [3; 32])
+            .expect("old signer");
+    let current_signer =
+        H7H89ProductionGrantSigner::from_seed("release-policy", /*signer_epoch*/ 4, [4; 32])
+            .expect("current signer");
+    let h7_signer =
+        H7ArtifactSigner::from_seed("h7-policy", /*signer_epoch*/ 9, [7; 32]).expect("H7 signer");
     let bundle = ProductionAuthorityBundle::new(
         current_signer.signer_id(),
         current_signer.signer_epoch(),
@@ -58,7 +61,12 @@ fn pinned_bundle_rotation_rejects_predecessor_and_accepts_current_signer() {
         Err(ProductionAuthorityError::SignerEpochMismatch)
     );
 
-    let current_grant = grant(&current_signer, &envelope, &agent, /*authority_epoch*/ 11);
+    let current_grant = grant(
+        &current_signer,
+        &envelope,
+        &agent,
+        /*authority_epoch*/ 11,
+    );
     verifier
         .verify(
             &current_grant,
@@ -78,11 +86,14 @@ fn pinned_bundle_rotation_rejects_predecessor_and_accepts_current_signer() {
 fn wrong_signer_stale_grant_and_authority_epoch_rollover_fail_closed() {
     let envelope = h7_envelope();
     let agent = AgentId::parse(AGENT_ID).expect("fixed AgentId");
-    let current_signer = H7H89ProductionGrantSigner::from_seed("release-policy", /*signer_epoch*/ 4, [4; 32])
-        .expect("current signer");
+    let current_signer =
+        H7H89ProductionGrantSigner::from_seed("release-policy", /*signer_epoch*/ 4, [4; 32])
+            .expect("current signer");
     let wrong_signer =
-        H7H89ProductionGrantSigner::from_seed("other-policy", /*signer_epoch*/ 4, [8; 32]).expect("wrong signer");
-    let h7_signer = H7ArtifactSigner::from_seed("h7-policy", /*signer_epoch*/ 9, [7; 32]).expect("H7 signer");
+        H7H89ProductionGrantSigner::from_seed("other-policy", /*signer_epoch*/ 4, [8; 32])
+            .expect("wrong signer");
+    let h7_signer =
+        H7ArtifactSigner::from_seed("h7-policy", /*signer_epoch*/ 9, [7; 32]).expect("H7 signer");
     let bundle = ProductionAuthorityBundle::new(
         current_signer.signer_id(),
         current_signer.signer_epoch(),
@@ -94,7 +105,12 @@ fn wrong_signer_stale_grant_and_authority_epoch_rollover_fail_closed() {
     .expect("bundle");
     let verifier = bundle.verifier().expect("bundle verifier");
 
-    let wrong_grant = grant(&wrong_signer, &envelope, &agent, /*authority_epoch*/ 11);
+    let wrong_grant = grant(
+        &wrong_signer,
+        &envelope,
+        &agent,
+        /*authority_epoch*/ 11,
+    );
     assert_eq!(
         verifier.verify(
             &wrong_grant,
@@ -110,7 +126,12 @@ fn wrong_signer_stale_grant_and_authority_epoch_rollover_fail_closed() {
         Err(ProductionAuthorityError::SignerMismatch)
     );
 
-    let stale_epoch = grant(&current_signer, &envelope, &agent, /*authority_epoch*/ 10);
+    let stale_epoch = grant(
+        &current_signer,
+        &envelope,
+        &agent,
+        /*authority_epoch*/ 10,
+    );
     assert_eq!(
         verifier.verify(
             &stale_epoch,

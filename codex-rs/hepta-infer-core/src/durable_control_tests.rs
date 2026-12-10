@@ -45,10 +45,21 @@ fn reopens_exact_committed_state() {
     let path = path("reopen");
     {
         let mut control = DurableInferenceControl::open(&path, /*capacity*/ 32).expect("open");
-        assert_eq!(control.submit(/*now_ms*/ 100, request()).expect("submit").revision, 1);
         assert_eq!(
             control
-                .reserve(/*now_ms*/ 100, "request.1", /*expected_revision*/ 1, reservation())
+                .submit(/*now_ms*/ 100, request())
+                .expect("submit")
+                .revision,
+            1
+        );
+        assert_eq!(
+            control
+                .reserve(
+                    /*now_ms*/ 100,
+                    "request.1",
+                    /*expected_revision*/ 1,
+                    reservation()
+                )
                 .expect("reserve")
                 .revision,
             2
@@ -74,13 +85,21 @@ fn cancellation_after_assignment_waits_for_observation_and_accounts_usage() {
     let mut control = DurableInferenceControl::open(&path, /*capacity*/ 32).expect("open");
     control.submit(/*now_ms*/ 100, request()).expect("submit");
     control
-        .reserve(/*now_ms*/ 100, "request.1", /*expected_revision*/ 1, reservation())
+        .reserve(
+            /*now_ms*/ 100,
+            "request.1",
+            /*expected_revision*/ 1,
+            reservation(),
+        )
         .expect("reserve");
     control
         .assign("request.1", /*expected_revision*/ 2, assignment())
         .expect("assign");
     assert_eq!(
-        control.cancel("request.1", /*expected_revision*/ 3).expect("cancel").state,
+        control
+            .cancel("request.1", /*expected_revision*/ 3)
+            .expect("cancel")
+            .state,
         RequestState::Cancelling
     );
     let observation = TerminalObservation {
@@ -97,7 +116,12 @@ fn cancellation_after_assignment_waits_for_observation_and_accounts_usage() {
         usage_units: 50,
     };
     let receipt = control
-        .settle("request.1", /*expected_revision*/ 4, "6".repeat(64), observation)
+        .settle(
+            "request.1",
+            /*expected_revision*/ 4,
+            "6".repeat(64),
+            observation,
+        )
         .expect("settle");
     assert_eq!(receipt.state, RequestState::Completed);
     let record = control.get("request.1").expect("record");
@@ -112,7 +136,12 @@ fn missing_terminal_observation_becomes_indeterminate() {
     let mut control = DurableInferenceControl::open(&path, /*capacity*/ 32).expect("open");
     control.submit(/*now_ms*/ 100, request()).expect("submit");
     control
-        .reserve(/*now_ms*/ 100, "request.1", /*expected_revision*/ 1, reservation())
+        .reserve(
+            /*now_ms*/ 100,
+            "request.1",
+            /*expected_revision*/ 1,
+            reservation(),
+        )
         .expect("reserve");
     control
         .assign("request.1", /*expected_revision*/ 2, assignment())
@@ -131,7 +160,12 @@ fn missing_terminal_observation_becomes_indeterminate() {
         usage_units: 8,
     };
     let receipt = control
-        .settle("request.1", /*expected_revision*/ 3, "6".repeat(64), observation)
+        .settle(
+            "request.1",
+            /*expected_revision*/ 3,
+            "6".repeat(64),
+            observation,
+        )
         .expect("settle");
     assert_eq!(receipt.state, RequestState::Indeterminate);
     assert!(!receipt.terminal_observed);
@@ -154,7 +188,8 @@ fn one_writer_is_held_until_owner_drop() {
         .try_clone()
         .expect("duplicate writer descriptor");
     drop(control);
-    let reopened = DurableInferenceControl::open(&path, /*capacity*/ 32).expect("owner releases on drop");
+    let reopened =
+        DurableInferenceControl::open(&path, /*capacity*/ 32).expect("owner releases on drop");
     drop(reopened);
     #[cfg(unix)]
     drop(inherited_file);
@@ -174,8 +209,8 @@ fn invalid_event_is_rejected_before_append() {
     );
     assert_eq!(std::fs::metadata(&path).expect("metadata").len(), 0);
     drop(control);
-    let reopened =
-        DurableInferenceControl::open(&path, /*capacity*/ 32).expect("rejected event did not corrupt replay");
+    let reopened = DurableInferenceControl::open(&path, /*capacity*/ 32)
+        .expect("rejected event did not corrupt replay");
     drop(reopened);
     std::fs::remove_file(path).expect("cleanup");
 }

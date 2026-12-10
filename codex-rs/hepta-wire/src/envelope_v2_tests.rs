@@ -6,7 +6,12 @@ fn id(value: &str) -> Result<StableId, Box<dyn Error>> {
 
 #[test]
 fn v2_round_trip_and_frozen_bytes_are_exact() -> Result<(), Box<dyn Error>> {
-    let envelope = WireEnvelopeV2::new(id("s")?, id("p")?, Generation::new(/*value*/ 1)?, vec![1, 2, 3])?;
+    let envelope = WireEnvelopeV2::new(
+        id("s")?,
+        id("p")?,
+        Generation::new(/*value*/ 1)?,
+        vec![1, 2, 3],
+    )?;
     let golden: [u8; 59] = [
         0x48, 0x50, 0x54, 0x41, 0x00, 0x02, 0x00, 0x01, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00,
         0x00, 0x00, 0x01, 0x24, 0xc2, 0x25, 0xcf, 0x24, 0x2f, 0xbe, 0xf3, 0xf1, 0x42, 0x8a, 0xf4,

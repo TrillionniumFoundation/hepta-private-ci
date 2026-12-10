@@ -207,11 +207,19 @@ impl Fixture {
             }
         };
         let grant_a = source
-            .grant_shared_experience(&access, &make_grant(consumer_a.clone(), a_id.clone()), /*expected_revision*/ 0)
+            .grant_shared_experience(
+                &access,
+                &make_grant(consumer_a.clone(), a_id.clone()),
+                /*expected_revision*/ 0,
+            )
             .await
             .expect("explicit test A grant");
         let grant_b = source
-            .grant_shared_experience(&access, &make_grant(consumer_b.clone(), b_id.clone()), /*expected_revision*/ 0)
+            .grant_shared_experience(
+                &access,
+                &make_grant(consumer_b.clone(), b_id.clone()),
+                /*expected_revision*/ 0,
+            )
             .await
             .expect("independent explicit test B grant");
         let host_a = Arc::new(

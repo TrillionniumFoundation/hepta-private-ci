@@ -216,7 +216,12 @@ impl Fixture {
     }
     async fn connect(&self, session: &str) -> Result<AgentChatSession> {
         AgentChatSession::connect(
-            MatrixAgentdConnectArgs::new(self.socket.clone(), agent(), /*spawn_generation*/ 7, "fixture"),
+            MatrixAgentdConnectArgs::new(
+                self.socket.clone(),
+                agent(),
+                /*spawn_generation*/ 7,
+                "fixture",
+            ),
             "project-1".into(),
             AbsolutePathBuf::from_absolute_path("/fixture").unwrap(),
             session.into(),

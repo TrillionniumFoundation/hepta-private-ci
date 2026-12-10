@@ -75,19 +75,35 @@ fn output() -> NativeRunOutput {
 fn native_turn_budget_cannot_be_extended_by_wall_clock_rollback() {
     let signed_deadline_ms = 10_000;
     assert_eq!(
-        remaining_budget(/*wall_now_ms*/ 7_500, signed_deadline_ms, Duration::from_secs(1)),
+        remaining_budget(
+            /*wall_now_ms*/ 7_500,
+            signed_deadline_ms,
+            Duration::from_secs(1)
+        ),
         Duration::from_secs(1)
     );
     assert_eq!(
-        remaining_budget(/*wall_now_ms*/ 7_500, signed_deadline_ms, Duration::ZERO),
+        remaining_budget(
+            /*wall_now_ms*/ 7_500,
+            signed_deadline_ms,
+            Duration::ZERO
+        ),
         Duration::ZERO
     );
     assert_eq!(
-        remaining_budget(/*wall_now_ms*/ 9_750, signed_deadline_ms, Duration::from_secs(1)),
+        remaining_budget(
+            /*wall_now_ms*/ 9_750,
+            signed_deadline_ms,
+            Duration::from_secs(1)
+        ),
         Duration::from_millis(250)
     );
     assert_eq!(
-        remaining_budget(/*wall_now_ms*/ 10_001, signed_deadline_ms, Duration::from_secs(1)),
+        remaining_budget(
+            /*wall_now_ms*/ 10_001,
+            signed_deadline_ms,
+            Duration::from_secs(1)
+        ),
         Duration::ZERO
     );
 }

@@ -528,10 +528,18 @@ mod tests {
     fn shared_encoder_loads_once_and_heads_fan_out() {
         let mut pool = SharedEncoderPool::new(/*max_encoders*/ 2, /*max_cells*/ 8).expect("pool");
         let first = pool
-            .attach_cell(key("cuda-0"), head("cell-a", /*bytes*/ 20), /*shared_memory_bytes*/ 100)
+            .attach_cell(
+                key("cuda-0"),
+                head("cell-a", /*bytes*/ 20),
+                /*shared_memory_bytes*/ 100,
+            )
             .expect("first");
         let second = pool
-            .attach_cell(key("cuda-0"), head("cell-b", /*bytes*/ 20), /*shared_memory_bytes*/ 100)
+            .attach_cell(
+                key("cuda-0"),
+                head("cell-b", /*bytes*/ 20),
+                /*shared_memory_bytes*/ 100,
+            )
             .expect("second");
         assert!(first.encoder_loaded);
         assert!(!second.encoder_loaded);
@@ -553,7 +561,11 @@ mod tests {
 
             for (index, cell_id) in cell_ids.iter().enumerate() {
                 let receipt = pool
-                    .attach_cell(key.clone(), head(cell_id, /*bytes*/ 20), /*shared_memory_bytes*/ 100)
+                    .attach_cell(
+                        key.clone(),
+                        head(cell_id, /*bytes*/ 20),
+                        /*shared_memory_bytes*/ 100,
+                    )
                     .expect("attach");
                 assert_eq!(receipt.encoder_loaded, index == 0);
             }
@@ -578,10 +590,18 @@ mod tests {
     #[test]
     fn encoder_identity_includes_runtime_and_device() {
         let mut pool = SharedEncoderPool::new(/*max_encoders*/ 2, /*max_cells*/ 8).expect("pool");
-        pool.attach_cell(key("cuda-0"), head("cell-a", /*bytes*/ 20), /*shared_memory_bytes*/ 100)
-            .expect("first");
+        pool.attach_cell(
+            key("cuda-0"),
+            head("cell-a", /*bytes*/ 20),
+            /*shared_memory_bytes*/ 100,
+        )
+        .expect("first");
         let second = pool
-            .attach_cell(key("cuda-1"), head("cell-b", /*bytes*/ 20), /*shared_memory_bytes*/ 100)
+            .attach_cell(
+                key("cuda-1"),
+                head("cell-b", /*bytes*/ 20),
+                /*shared_memory_bytes*/ 100,
+            )
             .expect("second");
         assert!(second.encoder_loaded);
         assert_eq!(pool.resident_encoder_count(), 2);
@@ -590,10 +610,18 @@ mod tests {
     #[test]
     fn mismatched_shared_bytes_are_rejected() {
         let mut pool = SharedEncoderPool::new(/*max_encoders*/ 2, /*max_cells*/ 8).expect("pool");
-        pool.attach_cell(key("cuda-0"), head("cell-a", /*bytes*/ 20), /*shared_memory_bytes*/ 100)
-            .expect("first");
+        pool.attach_cell(
+            key("cuda-0"),
+            head("cell-a", /*bytes*/ 20),
+            /*shared_memory_bytes*/ 100,
+        )
+        .expect("first");
         assert_eq!(
-            pool.attach_cell(key("cuda-0"), head("cell-b", /*bytes*/ 20), /*shared_memory_bytes*/ 101),
+            pool.attach_cell(
+                key("cuda-0"),
+                head("cell-b", /*bytes*/ 20),
+                /*shared_memory_bytes*/ 101
+            ),
             Err(CompositionError::EncoderIdentityMismatch)
         );
     }
@@ -601,10 +629,18 @@ mod tests {
     #[test]
     fn detached_last_cell_releases_encoder() {
         let mut pool = SharedEncoderPool::new(/*max_encoders*/ 2, /*max_cells*/ 8).expect("pool");
-        pool.attach_cell(key("cuda-0"), head("cell-a", /*bytes*/ 20), /*shared_memory_bytes*/ 100)
-            .expect("first");
-        pool.attach_cell(key("cuda-0"), head("cell-b", /*bytes*/ 20), /*shared_memory_bytes*/ 100)
-            .expect("second");
+        pool.attach_cell(
+            key("cuda-0"),
+            head("cell-a", /*bytes*/ 20),
+            /*shared_memory_bytes*/ 100,
+        )
+        .expect("first");
+        pool.attach_cell(
+            key("cuda-0"),
+            head("cell-b", /*bytes*/ 20),
+            /*shared_memory_bytes*/ 100,
+        )
+        .expect("second");
         pool.detach_cell("cell-a").expect("detach first");
         assert_eq!(pool.resident_encoder_count(), 1);
         pool.detach_cell("cell-b").expect("detach last");
@@ -615,10 +651,18 @@ mod tests {
     #[test]
     fn fanout_rejects_cross_device_cell() {
         let mut pool = SharedEncoderPool::new(/*max_encoders*/ 2, /*max_cells*/ 8).expect("pool");
-        pool.attach_cell(key("cuda-0"), head("cell-a", /*bytes*/ 20), /*shared_memory_bytes*/ 100)
-            .expect("first");
-        pool.attach_cell(key("cuda-1"), head("cell-b", /*bytes*/ 20), /*shared_memory_bytes*/ 100)
-            .expect("second");
+        pool.attach_cell(
+            key("cuda-0"),
+            head("cell-a", /*bytes*/ 20),
+            /*shared_memory_bytes*/ 100,
+        )
+        .expect("first");
+        pool.attach_cell(
+            key("cuda-1"),
+            head("cell-b", /*bytes*/ 20),
+            /*shared_memory_bytes*/ 100,
+        )
+        .expect("second");
         assert_eq!(
             pool.fanout(&key("cuda-0"), &["cell-a".into(), "cell-b".into()]),
             Err(CompositionError::CellKeyMismatch)
@@ -628,14 +672,26 @@ mod tests {
     #[test]
     fn capacity_is_fail_closed() {
         let mut pool = SharedEncoderPool::new(/*max_encoders*/ 1, /*max_cells*/ 1).expect("pool");
-        pool.attach_cell(key("cuda-0"), head("cell-a", /*bytes*/ 20), /*shared_memory_bytes*/ 100)
-            .expect("first");
+        pool.attach_cell(
+            key("cuda-0"),
+            head("cell-a", /*bytes*/ 20),
+            /*shared_memory_bytes*/ 100,
+        )
+        .expect("first");
         assert_eq!(
-            pool.attach_cell(key("cuda-1"), head("cell-b", /*bytes*/ 20), /*shared_memory_bytes*/ 100),
+            pool.attach_cell(
+                key("cuda-1"),
+                head("cell-b", /*bytes*/ 20),
+                /*shared_memory_bytes*/ 100
+            ),
             Err(CompositionError::CellCapacity)
         );
         assert_eq!(
-            pool.attach_cell(key("cuda-0"), head("cell-c", /*bytes*/ 20), /*shared_memory_bytes*/ 100),
+            pool.attach_cell(
+                key("cuda-0"),
+                head("cell-c", /*bytes*/ 20),
+                /*shared_memory_bytes*/ 100
+            ),
             Err(CompositionError::CellCapacity)
         );
     }
@@ -643,10 +699,18 @@ mod tests {
     fn attachment_rejects_memory_overflow_without_mutation() {
         let mut pool = SharedEncoderPool::new(/*max_encoders*/ 2, /*max_cells*/ 8).expect("pool");
         let maximum_shared_bytes = u64::MAX - 20;
-        pool.attach_cell(key("cuda-0"), head("cell-a", /*bytes*/ 20), maximum_shared_bytes)
-            .expect("first");
+        pool.attach_cell(
+            key("cuda-0"),
+            head("cell-a", /*bytes*/ 20),
+            maximum_shared_bytes,
+        )
+        .expect("first");
         assert_eq!(
-            pool.attach_cell(key("cuda-0"), head("cell-b", /*bytes*/ 20), maximum_shared_bytes),
+            pool.attach_cell(
+                key("cuda-0"),
+                head("cell-b", /*bytes*/ 20),
+                maximum_shared_bytes
+            ),
             Err(CompositionError::ArithmeticOverflow)
         );
         assert_eq!(pool.active_cell_count(), 1);

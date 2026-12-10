@@ -78,7 +78,10 @@ async fn independent_database_handles_cannot_both_admit_one_sequence() {
     let sqlite = config(&temp);
     let first = HeptaEvidenceStore::open(&sqlite).await.unwrap();
     let second = HeptaEvidenceStore::open(&sqlite).await.unwrap();
-    let (left, right) = tokio::join!(admit(&first, /*sequence*/ 1), admit(&second, /*sequence*/ 1));
+    let (left, right) = tokio::join!(
+        admit(&first, /*sequence*/ 1),
+        admit(&second, /*sequence*/ 1)
+    );
     assert_eq!(usize::from(left.is_ok()) + usize::from(right.is_ok()), 1);
     let rejected = left.err().or_else(|| right.err()).unwrap();
     assert!(matches!(

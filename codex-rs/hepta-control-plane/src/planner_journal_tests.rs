@@ -137,7 +137,12 @@ fn snapshot_and_receipt() -> (GlobalStateSnapshotV1, FeasiblePlanReceiptV1) {
     let snapshot = must(collect_snapshot(snapshot_request(), vec![summary()]));
     let prepared = must(prepare_plan(&snapshot, planning_request()));
     let evaluation = evaluation(&prepared);
-    let receipt = must(finalize_plan(&snapshot, &prepared, &evaluation, /*now_micros*/ 110));
+    let receipt = must(finalize_plan(
+        &snapshot,
+        &prepared,
+        &evaluation,
+        /*now_micros*/ 110,
+    ));
     (snapshot, receipt)
 }
 

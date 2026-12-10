@@ -12,7 +12,15 @@ use crate::durable::create_private_directory;
 fn persists_inbound_wire_before_rejecting_invalid_json() -> Result<(), QualificationError> {
     let temp = tempfile::tempdir()?;
     let root = private_child(temp.path(), "protocol")?;
-    assert!(persist_inbound(&root, Surface::AppServer, /*sequence*/ 1, b"not-json\n").is_err());
+    assert!(
+        persist_inbound(
+            &root,
+            Surface::AppServer,
+            /*sequence*/ 1,
+            b"not-json\n"
+        )
+        .is_err()
+    );
     assert!(root.join("app_server-inbound-000001.raw.jsonl").is_file());
     assert!(
         root.join("app_server-inbound-000001.receipt.json")

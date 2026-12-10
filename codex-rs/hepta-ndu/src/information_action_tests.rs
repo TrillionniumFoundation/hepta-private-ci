@@ -54,8 +54,12 @@ fn cost(p: &UtilityProfile, c: &InformationContextV1, fee: FixedQ32) -> Informat
     }
 }
 fn ledger() -> InformationCostJournalV1 {
-    InformationCostJournalV1::new(context().owner_epoch_digest, hash("accounting"), amount(/*value*/ 10))
-        .unwrap()
+    InformationCostJournalV1::new(
+        context().owner_epoch_digest,
+        hash("accounting"),
+        amount(/*value*/ 10),
+    )
+    .unwrap()
 }
 fn law(name: &str, gain: i128) -> InformationLawValueV1 {
     InformationLawValueV1 {
@@ -333,7 +337,12 @@ fn unknown_outcome_is_not_refunded_replayed_or_called_free_abstain() {
     let quote = cost(&p, &c, amount(/*value*/ 1));
     let mut journal = ledger();
     let event = journal
-        .reserve_phase(&c, InformationPhaseV1::Plan, hash("accounting"), amount(/*value*/ 1))
+        .reserve_phase(
+            &c,
+            InformationPhaseV1::Plan,
+            hash("accounting"),
+            amount(/*value*/ 1),
+        )
         .unwrap();
     journal
         .observe(event, InformationCostObservationV1::Unknown)
@@ -373,10 +382,18 @@ fn successful_inverse_adds_its_cost_and_does_not_erase_failed_plan() {
     let c = context();
     let mut journal = ledger();
     let plan = journal
-        .reserve_phase(&c, InformationPhaseV1::Plan, hash("accounting"), amount(/*value*/ 2))
+        .reserve_phase(
+            &c,
+            InformationPhaseV1::Plan,
+            hash("accounting"),
+            amount(/*value*/ 2),
+        )
         .unwrap();
     journal
-        .observe(plan, InformationCostObservationV1::Measured(amount(/*value*/ 1)))
+        .observe(
+            plan,
+            InformationCostObservationV1::Measured(amount(/*value*/ 1)),
+        )
         .unwrap();
     let inverse = journal
         .reserve_phase(
@@ -387,7 +404,10 @@ fn successful_inverse_adds_its_cost_and_does_not_erase_failed_plan() {
         )
         .unwrap();
     journal
-        .observe(inverse, InformationCostObservationV1::Measured(amount(/*value*/ 1)))
+        .observe(
+            inverse,
+            InformationCostObservationV1::Measured(amount(/*value*/ 1)),
+        )
         .unwrap();
     assert_eq!(journal.observed_total(), Ok(Some(amount(/*value*/ 2))));
     assert_eq!(journal.reserved_total(), amount(/*value*/ 3));
@@ -399,7 +419,12 @@ fn phase_cannot_mix_new_model_or_units_under_the_original_intent() {
     let c = context();
     let mut journal = ledger();
     journal
-        .reserve_phase(&c, InformationPhaseV1::Plan, hash("accounting"), amount(/*value*/ 1))
+        .reserve_phase(
+            &c,
+            InformationPhaseV1::Plan,
+            hash("accounting"),
+            amount(/*value*/ 1),
+        )
         .unwrap();
     let mut changed = c.clone();
     changed.model_snapshot_digest = hash("another-model");
@@ -428,10 +453,18 @@ fn cost_overrun_is_observed_not_clipped_and_fences_new_reservations() {
     let c = context();
     let mut journal = ledger();
     let event = journal
-        .reserve_phase(&c, InformationPhaseV1::Plan, hash("accounting"), amount(/*value*/ 1))
+        .reserve_phase(
+            &c,
+            InformationPhaseV1::Plan,
+            hash("accounting"),
+            amount(/*value*/ 1),
+        )
         .unwrap();
     journal
-        .observe(event, InformationCostObservationV1::Measured(amount(/*value*/ 2)))
+        .observe(
+            event,
+            InformationCostObservationV1::Measured(amount(/*value*/ 2)),
+        )
         .unwrap();
     assert!(journal.observed_overrun());
     assert_eq!(journal.observed_total(), Ok(Some(amount(/*value*/ 2))));

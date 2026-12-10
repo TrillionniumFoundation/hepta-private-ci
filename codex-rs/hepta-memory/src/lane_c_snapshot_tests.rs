@@ -103,9 +103,15 @@ async fn durable_lane_c_pages_preserve_ancestry_and_global_tombstone_frontier() 
         .await
         .unwrap();
 
-    let full = store.lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 300).await.unwrap();
+    let full = store
+        .lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 300)
+        .await
+        .unwrap();
     let first_page = store
-        .lane_c_snapshot_page(&access, &scope, /*now_unix_seconds*/ 300, /*maximum_heads*/ 1, /*after*/ None)
+        .lane_c_snapshot_page(
+            &access, &scope, /*now_unix_seconds*/ 300, /*maximum_heads*/ 1,
+            /*after*/ None,
+        )
         .await
         .unwrap();
     assert_eq!(first_page.frontiers(), full.frontiers());
@@ -118,7 +124,13 @@ async fn durable_lane_c_pages_preserve_ancestry_and_global_tombstone_frontier() 
     let cursor = first_page.next().cloned().expect("continuation");
 
     let second_page = store
-        .lane_c_snapshot_page(&access, &scope, /*now_unix_seconds*/ 300, /*maximum_heads*/ 1, Some(cursor))
+        .lane_c_snapshot_page(
+            &access,
+            &scope,
+            /*now_unix_seconds*/ 300,
+            /*maximum_heads*/ 1,
+            Some(cursor),
+        )
         .await
         .unwrap();
     assert_eq!(second_page.frontiers(), full.frontiers());
@@ -161,7 +173,10 @@ async fn durable_lane_c_page_continuation_rejects_intervening_owner_change() {
             .unwrap();
     }
     let first_page = store
-        .lane_c_snapshot_page(&access, &scope, /*now_unix_seconds*/ 300, /*maximum_heads*/ 1, /*after*/ None)
+        .lane_c_snapshot_page(
+            &access, &scope, /*now_unix_seconds*/ 300, /*maximum_heads*/ 1,
+            /*after*/ None,
+        )
         .await
         .unwrap();
     let cursor = first_page.next().cloned().expect("continuation");
@@ -176,7 +191,13 @@ async fn durable_lane_c_page_continuation_rejects_intervening_owner_change() {
 
     assert!(matches!(
         store
-            .lane_c_snapshot_page(&access, &scope, /*now_unix_seconds*/ 300, /*maximum_heads*/ 1, Some(cursor))
+            .lane_c_snapshot_page(
+                &access,
+                &scope,
+                /*now_unix_seconds*/ 300,
+                /*maximum_heads*/ 1,
+                Some(cursor)
+            )
             .await,
         Err(CognitiveStoreError::Conflict(_))
     ));
@@ -204,7 +225,10 @@ async fn existing_sqlite_writes_are_readable_by_new_lane_c_after_reopen() {
         )
         .await
         .unwrap();
-    let before = store.lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 200).await.unwrap();
+    let before = store
+        .lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 200)
+        .await
+        .unwrap();
     assert_eq!(before.frontiers().memory, 1);
     assert_eq!(before.frontiers().source, 1);
     assert_eq!(
@@ -294,7 +318,10 @@ async fn tombstone_invalidates_prior_cut_and_survives_reopen() {
         )
         .await
         .unwrap();
-    let before = store.lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 200).await.unwrap();
+    let before = store
+        .lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 200)
+        .await
+        .unwrap();
     store
         .forget_memory(
             &access,
@@ -310,7 +337,10 @@ async fn tombstone_invalidates_prior_cut_and_survives_reopen() {
         .await
         .unwrap();
     // A committed deletion is immediate, even when its validity label is future-dated.
-    let deleted = store.lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 201).await.unwrap();
+    let deleted = store
+        .lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 201)
+        .await
+        .unwrap();
     assert_eq!(deleted.frontiers().tombstone, 1);
     assert_eq!(deleted.snapshot().records[0].state, RecordState::Tombstone);
     assert!(matches!(
@@ -380,9 +410,15 @@ async fn scope_provisional_and_time_filters_do_not_leak_unadmitted_facts() {
         )
         .await
         .unwrap();
-    let unexpired = store.lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 140).await.unwrap();
+    let unexpired = store
+        .lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 140)
+        .await
+        .unwrap();
     assert_eq!(unexpired.snapshot().records.len(), 1);
-    let cut = store.lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 200).await.unwrap();
+    let cut = store
+        .lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 200)
+        .await
+        .unwrap();
     assert!(cut.snapshot().records.is_empty());
     assert_eq!(cut.frontiers().memory, 2);
     assert_eq!(cut.frontiers(), unexpired.frontiers());
@@ -394,7 +430,11 @@ async fn scope_provisional_and_time_filters_do_not_leak_unadmitted_facts() {
     ));
     assert!(matches!(
         store
-            .lane_c_snapshot(&CognitiveAccess::agent_private(owner), &scope, /*now_unix_seconds*/ 200)
+            .lane_c_snapshot(
+                &CognitiveAccess::agent_private(owner),
+                &scope,
+                /*now_unix_seconds*/ 200
+            )
             .await,
         Err(CognitiveStoreError::AccessDenied(_))
     ));
@@ -409,7 +449,11 @@ async fn scope_provisional_and_time_filters_do_not_leak_unadmitted_facts() {
         Err(CognitiveStoreError::AccessDenied(_))
     ));
     let agent_cut = store
-        .lane_c_snapshot(&access, &CognitiveScope::AgentPrivate, /*now_unix_seconds*/ 200)
+        .lane_c_snapshot(
+            &access,
+            &CognitiveScope::AgentPrivate,
+            /*now_unix_seconds*/ 200,
+        )
         .await
         .unwrap();
     assert_eq!(agent_cut.frontiers().memory, 0);
@@ -423,17 +467,32 @@ async fn context_binding_rejects_forged_owner_frontiers_and_clock_regression() {
     let store = CognitiveStore::open(&layout(&temp, &owner)).await.unwrap();
     let access = CognitiveAccess::agent_private(owner);
     let scope = CognitiveScope::AgentPrivate;
-    let cut = store.lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 200).await.unwrap();
-    let bound = cut.bind_context(vector(&cut), /*acquired_at_unix_ms*/ 200_001, /*lease_expires_unix_ms*/ 210_000).unwrap();
+    let cut = store
+        .lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 200)
+        .await
+        .unwrap();
+    let bound = cut
+        .bind_context(
+            vector(&cut),
+            /*acquired_at_unix_ms*/ 200_001,
+            /*lease_expires_unix_ms*/ 210_000,
+        )
+        .unwrap();
     assert_eq!(bound.snapshot(), cut.snapshot());
     let mut forged = vector(&cut);
     forged.tombstone_frontier += 1;
     assert_eq!(
-        cut.bind_context(forged, /*acquired_at_unix_ms*/ 200_001, /*lease_expires_unix_ms*/ 210_000),
+        cut.bind_context(
+            forged, /*acquired_at_unix_ms*/ 200_001, /*lease_expires_unix_ms*/ 210_000
+        ),
         Err(SnapshotProviderError::GenerationGone)
     );
     assert_eq!(
-        cut.bind_context(vector(&cut), /*acquired_at_unix_ms*/ 201_000, /*lease_expires_unix_ms*/ 210_000),
+        cut.bind_context(
+            vector(&cut),
+            /*acquired_at_unix_ms*/ 201_000,
+            /*lease_expires_unix_ms*/ 210_000
+        ),
         Err(SnapshotProviderError::InvalidLeaseWindow)
     );
     assert!(matches!(
@@ -481,7 +540,10 @@ async fn retained_cut_detects_old_valid_backup_after_ordinary_reopen() {
         )
         .await
         .unwrap();
-    let current = store.lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 200).await.unwrap();
+    let current = store
+        .lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 200)
+        .await
+        .unwrap();
     let retained_witness = current.cut_digest().to_string();
     store.pool.close().await;
     #[cfg(unix)]
@@ -500,7 +562,12 @@ async fn retained_cut_detects_old_valid_backup_after_ordinary_reopen() {
     let reopened = CognitiveStore::open(&layout).await.unwrap();
     assert!(matches!(
         reopened
-            .revalidate_lane_c_cut(&access, &scope, retained_witness.parse().unwrap(), /*now_unix_seconds*/ 201)
+            .revalidate_lane_c_cut(
+                &access,
+                &scope,
+                retained_witness.parse().unwrap(),
+                /*now_unix_seconds*/ 201
+            )
             .await,
         Err(CognitiveStoreError::Conflict(_))
     ));

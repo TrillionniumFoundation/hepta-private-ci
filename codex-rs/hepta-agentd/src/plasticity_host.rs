@@ -1205,7 +1205,12 @@ mod tests {
         rollback.sync_all().expect("sync rollback");
         drop(rollback);
 
-        let result = reopen_agentd_plasticity_writer_v1(registry_file, anchor_file, scope, /*maximum_records*/ 8);
+        let result = reopen_agentd_plasticity_writer_v1(
+            registry_file,
+            anchor_file,
+            scope,
+            /*maximum_records*/ 8,
+        );
         assert!(matches!(
             result,
             Err(AgentdPlasticityHostErrorV1::Writer(
@@ -1239,7 +1244,12 @@ mod tests {
         assert!(anchor_store.persist_anchor(scope, /*writer_fence*/ 1, acknowledged));
         drop(anchor_store);
 
-        let result = reopen_agentd_plasticity_writer_v1(registry_file, anchor_file, scope, /*maximum_records*/ 8);
+        let result = reopen_agentd_plasticity_writer_v1(
+            registry_file,
+            anchor_file,
+            scope,
+            /*maximum_records*/ 8,
+        );
         assert!(matches!(
             result,
             Err(AgentdPlasticityHostErrorV1::Writer(

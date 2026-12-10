@@ -705,7 +705,8 @@ async fn assert_peers_healthy_and_unchanged(
 async fn raw_health_response(agent: &AgentFixture, generation: u64) -> Result<String> {
     let stream = UnixStream::connect(agent.layout.agentd_control_socket()).await?;
     let (reader, mut writer) = tokio::io::split(stream);
-    let mut request = serde_json::to_vec(&AgentdRequest::health(/*request_id*/ 9001, generation))?;
+    let mut request =
+        serde_json::to_vec(&AgentdRequest::health(/*request_id*/ 9001, generation))?;
     request.push(b'\n');
     writer.write_all(&request).await?;
     writer.shutdown().await?;
@@ -720,7 +721,12 @@ async fn create_peer_threads(fleet: &FleetHarness, peers: &[AgentFixture]) -> Re
     for peer in peers {
         let control = fleet.control_client(peer, /*generation*/ 1)?;
         let ingress = control.session_ingress().await?;
-        let client = connect_app_server(&ingress.socket_path, "hepta-five-agent-e2e", /*channel_capacity*/ 64).await?;
+        let client = connect_app_server(
+            &ingress.socket_path,
+            "hepta-five-agent-e2e",
+            /*channel_capacity*/ 64,
+        )
+        .await?;
         let response: ThreadStartResponse = client
             .request_typed(ClientRequest::ThreadStart {
                 request_id: RequestId::Integer(1),

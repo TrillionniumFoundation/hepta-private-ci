@@ -808,15 +808,24 @@ mod tests {
 
     #[test]
     fn attested_http_adapter_rejects_config_drift_after_signature() {
-        let mut config = attested_fixture_config("http://127.0.0.1:9", "drift-contract", /*authority_epoch*/ 1, /*signing_seed*/ 13);
+        let mut config = attested_fixture_config(
+            "http://127.0.0.1:9",
+            "drift-contract",
+            /*authority_epoch*/ 1,
+            /*signing_seed*/ 13,
+        );
         config.dispatch_url = "http://127.0.0.1:9/different-dispatch".to_string();
         assert_eq!(
             HttpProviderEffectAdapter::new(config).unwrap_err(),
             "contract attestation binding is invalid"
         );
 
-        let mut config =
-            attested_fixture_config("http://127.0.0.1:9", "header-drift-contract", /*authority_epoch*/ 1, /*signing_seed*/ 14);
+        let mut config = attested_fixture_config(
+            "http://127.0.0.1:9",
+            "header-drift-contract",
+            /*authority_epoch*/ 1,
+            /*signing_seed*/ 14,
+        );
         config.headers.insert(
             HeaderName::from_static("x-provider-mode"),
             HeaderValue::from_static("changed-after-signature"),

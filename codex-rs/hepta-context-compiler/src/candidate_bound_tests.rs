@@ -30,7 +30,10 @@ fn request(items: Vec<ContextItem>) -> CompilationRequest {
 
 #[test]
 fn omitted_content_is_bound_without_changing_legacy_compilation() {
-    let first_request = request(vec![item("evidence:a", /*tokens*/ 8), item("evidence:tail", /*tokens*/ 8)]);
+    let first_request = request(vec![
+        item("evidence:a", /*tokens*/ 8),
+        item("evidence:tail", /*tokens*/ 8),
+    ]);
     let mut second_request = first_request.clone();
     second_request.items[1].content_digest = Digest32::of_bytes(b"changed tail");
 
@@ -135,7 +138,10 @@ fn mandatory_requirements_remain_bound_and_authority_free() {
 
 #[test]
 fn legacy_validation_errors_are_preserved() {
-    let invalid = request(vec![item("evidence:a", /*tokens*/ 8), item("evidence:a", /*tokens*/ 8)]);
+    let invalid = request(vec![
+        item("evidence:a", /*tokens*/ 8),
+        item("evidence:a", /*tokens*/ 8),
+    ]);
     assert_eq!(
         compile_candidate_bound(invalid),
         Err(Error::DuplicateItem("evidence:a".to_owned()))

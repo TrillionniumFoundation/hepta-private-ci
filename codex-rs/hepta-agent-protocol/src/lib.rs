@@ -1030,7 +1030,8 @@ mod tests {
 
     #[test]
     fn capabilities_endpoint_is_additive_and_bounded() {
-        let request = AgentdRequest::capabilities(/*request_id*/ 1, /*spawn_generation*/ 1);
+        let request =
+            AgentdRequest::capabilities(/*request_id*/ 1, /*spawn_generation*/ 1);
         let bytes = serde_json::to_vec(&request).expect("serialize capabilities request");
         assert!(bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(
@@ -1130,7 +1131,9 @@ mod tests {
         );
         draft.task_id =
             AutomationTaskId::parse("019153a4-3088-7000-a56a-9b1964f75001").expect("task id");
-        let request = AgentdRequest::automation_create(/*request_id*/ 9, /*spawn_generation*/ 3, draft);
+        let request = AgentdRequest::automation_create(
+            /*request_id*/ 9, /*spawn_generation*/ 3, draft,
+        );
         let bytes = serde_json::to_vec(&request).expect("serialize request");
         assert!(bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(
@@ -1285,7 +1288,11 @@ mod tests {
         let capability_id =
             MemoryFederationCapabilityId::parse(format!("federation:v1:{}", "a".repeat(64)))
                 .expect("capability id");
-        let revoke = AgentdRequest::memory_federation_revoke(/*request_id*/ 11, /*spawn_generation*/ 3, capability_id);
+        let revoke = AgentdRequest::memory_federation_revoke(
+            /*request_id*/ 11,
+            /*spawn_generation*/ 3,
+            capability_id,
+        );
         let revoke_bytes = serde_json::to_vec(&revoke).expect("serialize revoke");
         assert!(revoke_bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(
@@ -1312,7 +1319,11 @@ mod tests {
             fence_digest: "7".repeat(64),
             deadline_ms: 9_999,
         };
-        let start = AgentdRequest::run_start(/*request_id*/ 12, /*spawn_generation*/ 3, snapshot.clone());
+        let start = AgentdRequest::run_start(
+            /*request_id*/ 12,
+            /*spawn_generation*/ 3,
+            snapshot.clone(),
+        );
         let start_bytes = serde_json::to_vec(&start).expect("serialize run start");
         assert!(start_bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(
@@ -1333,7 +1344,10 @@ mod tests {
             context_digest: "5".repeat(64),
             compilation_receipt_digest: "6".repeat(64),
         };
-        let attach = AgentdRequest::run_attach_context(/*request_id*/ 13, /*spawn_generation*/ 3, /*expected_revision*/ 1, attachment);
+        let attach = AgentdRequest::run_attach_context(
+            /*request_id*/ 13, /*spawn_generation*/ 3, /*expected_revision*/ 1,
+            attachment,
+        );
         let attach_bytes = serde_json::to_vec(&attach).expect("serialize attachment");
         assert!(attach_bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(
@@ -1355,7 +1369,12 @@ mod tests {
             cancel
         );
 
-        let release = AgentdRequest::run_release_closed(/*request_id*/ 16, /*spawn_generation*/ 4, "run.1".to_string(), /*expected_revision*/ 10);
+        let release = AgentdRequest::run_release_closed(
+            /*request_id*/ 16,
+            /*spawn_generation*/ 4,
+            "run.1".to_string(),
+            /*expected_revision*/ 10,
+        );
         let release_bytes = serde_json::to_vec(&release).expect("serialize release");
         assert!(release_bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(

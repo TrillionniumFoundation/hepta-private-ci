@@ -127,11 +127,17 @@ fn op_06_world_model_requires_exact_frozen_dataset_evidence() {
     ];
     // A frozen record with no corresponding model row is not silently ignored.
     assert!(matches!(
-        verify_world_model_dataset_v2(id("world-model"), rows.clone(), &extra_support, /*now*/ 50),
+        verify_world_model_dataset_v2(
+            id("world-model"),
+            rows.clone(),
+            &extra_support,
+            /*now*/ 50
+        ),
         Err(OperatorDatasetBindingError::EvidenceSetMismatch)
     ));
     let verified =
-        verify_world_model_dataset_v2(id("world-model"), rows, &receipt, /*now*/ 50).expect("bind rows");
+        verify_world_model_dataset_v2(id("world-model"), rows, &receipt, /*now*/ 50)
+            .expect("bind rows");
     let model = fit_transition_model_verified_v2(verified).expect("fit");
     assert_eq!(model.dataset_digest, receipt.snapshot.dataset_digest);
 }

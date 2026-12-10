@@ -77,7 +77,11 @@ impl DriverHost {
             WorkspaceBinding::new(&workspace, &fleet)?,
             ResourceBudget::local_default(),
         )?)?;
-        registry.compare_and_transition(&agent, /*expected_generation*/ 0, AgentLifecycle::Starting)?;
+        registry.compare_and_transition(
+            &agent,
+            /*expected_generation*/ 0,
+            AgentLifecycle::Starting,
+        )?;
         let config = AgentdConfig::load(
             fleet_path,
             agent.clone(),
@@ -176,7 +180,11 @@ impl DriverHost {
                 ..Arg0DispatchPaths::default()
             },
         ));
-        let client = AgentdClient::new(identity.control_socket.clone(), agent.clone(), /*spawn_generation*/ 1)?;
+        let client = AgentdClient::new(
+            identity.control_socket.clone(),
+            agent.clone(),
+            /*spawn_generation*/ 1,
+        )?;
         tokio::time::timeout(Duration::from_secs(10), async {
             let mut promoted = false;
             loop {
@@ -189,7 +197,11 @@ impl DriverHost {
                 }
                 if let Ok(health) = client.health().await {
                     if health.promotion_ready && !promoted {
-                        registry.compare_and_transition(&agent, /*expected_generation*/ 1, AgentLifecycle::Running)?;
+                        registry.compare_and_transition(
+                            &agent,
+                            /*expected_generation*/ 1,
+                            AgentLifecycle::Running,
+                        )?;
                         promoted = true;
                     }
                     if health.ready {
@@ -200,8 +212,12 @@ impl DriverHost {
             }
         })
         .await??;
-        let (authorizer, issuer) =
-            effect::start(&canonical.join("effect"), agent.clone().to_string(), /*expected_claims*/ 2).await?;
+        let (authorizer, issuer) = effect::start(
+            &canonical.join("effect"),
+            agent.clone().to_string(),
+            /*expected_claims*/ 2,
+        )
+        .await?;
         let driver = AppServerModelDriver::new(NativeWorkerConfig {
             agentd_socket: identity.control_socket.clone(),
             agent_id: agent,

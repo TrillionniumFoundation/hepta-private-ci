@@ -88,11 +88,19 @@ fn expired_anchor_cannot_be_reanchored_by_later_valid_samples() {
     let frontier = MemoryFrontier::default();
     let mut projection = projection();
     assert_eq!(
-        projection.observe(OWNER, &frontier, sample(/*elapsed_ms*/ 600_000, /*wall_unix_ms*/ 1_600_000)),
+        projection.observe(
+            OWNER,
+            &frontier,
+            sample(/*elapsed_ms*/ 600_000, /*wall_unix_ms*/ 1_600_000)
+        ),
         Err(AuthorityTrustError::Unavailable)
     );
     assert_eq!(
-        projection.observe(OWNER, &frontier, sample(/*elapsed_ms*/ 1, /*wall_unix_ms*/ 1_000_001)),
+        projection.observe(
+            OWNER,
+            &frontier,
+            sample(/*elapsed_ms*/ 1, /*wall_unix_ms*/ 1_000_001)
+        ),
         Err(AuthorityTrustError::Unavailable)
     );
     assert_eq!(frontier.load(OWNER), Ok(0));
@@ -108,7 +116,11 @@ fn wall_clock_jumps_in_both_directions_fence_the_original_clock() {
             Err(AuthorityTrustError::Unavailable)
         );
         assert_eq!(
-            projection.observe(OWNER, &frontier, sample(/*elapsed_ms*/ 1, /*wall_unix_ms*/ 1_000_001)),
+            projection.observe(
+                OWNER,
+                &frontier,
+                sample(/*elapsed_ms*/ 1, /*wall_unix_ms*/ 1_000_001)
+            ),
             Err(AuthorityTrustError::Unavailable)
         );
         assert_eq!(frontier.load(OWNER), Ok(0));
@@ -131,7 +143,11 @@ fn elapsed_regression_and_missing_clock_samples_do_not_return_time() {
         let frontier = MemoryFrontier::default();
         let mut projection = projection();
         assert_eq!(
-            projection.observe(OWNER, &frontier, sample(/*elapsed_ms*/ 10, /*wall_unix_ms*/ 1_000_010)),
+            projection.observe(
+                OWNER,
+                &frontier,
+                sample(/*elapsed_ms*/ 10, /*wall_unix_ms*/ 1_000_010)
+            ),
             Ok(1_000_010)
         );
         assert_eq!(
@@ -148,13 +164,21 @@ fn unknown_durable_cas_is_never_retried_by_the_same_clock() {
     let mut projection = projection();
     frontier.commit_then_fail.store(true, Ordering::SeqCst);
     assert_eq!(
-        projection.observe(OWNER, &frontier, sample(/*elapsed_ms*/ 1, /*wall_unix_ms*/ 1_000_001)),
+        projection.observe(
+            OWNER,
+            &frontier,
+            sample(/*elapsed_ms*/ 1, /*wall_unix_ms*/ 1_000_001)
+        ),
         Err(AuthorityTrustError::Unavailable)
     );
     assert_eq!(frontier.load(OWNER), Ok(1_000_001));
     frontier.commit_then_fail.store(false, Ordering::SeqCst);
     assert_eq!(
-        projection.observe(OWNER, &frontier, sample(/*elapsed_ms*/ 2, /*wall_unix_ms*/ 1_000_002)),
+        projection.observe(
+            OWNER,
+            &frontier,
+            sample(/*elapsed_ms*/ 2, /*wall_unix_ms*/ 1_000_002)
+        ),
         Err(AuthorityTrustError::Unavailable)
     );
     assert_eq!(frontier.load(OWNER), Ok(1_000_001));
@@ -166,7 +190,11 @@ fn delayed_durable_acknowledgment_is_not_returned_as_live_time() {
         let frontier = MemoryFrontier::default();
         let mut projection = projection();
         assert_eq!(
-            projection.observe(OWNER, &frontier, sample(/*elapsed_ms*/ 1, /*wall_unix_ms*/ 1_000_001)),
+            projection.observe(
+                OWNER,
+                &frontier,
+                sample(/*elapsed_ms*/ 1, /*wall_unix_ms*/ 1_000_001)
+            ),
             Ok(1_000_001)
         );
         assert_eq!(
@@ -175,7 +203,11 @@ fn delayed_durable_acknowledgment_is_not_returned_as_live_time() {
         );
         assert_eq!(frontier.load(OWNER), Ok(1_000_001));
         assert_eq!(
-            projection.observe(OWNER, &frontier, sample(/*elapsed_ms*/ 4_000, /*wall_unix_ms*/ 1_004_000)),
+            projection.observe(
+                OWNER,
+                &frontier,
+                sample(/*elapsed_ms*/ 4_000, /*wall_unix_ms*/ 1_004_000)
+            ),
             Err(AuthorityTrustError::Unavailable)
         );
     }
@@ -186,12 +218,20 @@ fn same_millisecond_still_checks_original_frontier_ownership() {
     let frontier = MemoryFrontier::default();
     let mut projection = projection();
     assert_eq!(
-        projection.observe(OWNER, &frontier, sample(/*elapsed_ms*/ 1, /*wall_unix_ms*/ 1_000_001)),
+        projection.observe(
+            OWNER,
+            &frontier,
+            sample(/*elapsed_ms*/ 1, /*wall_unix_ms*/ 1_000_001)
+        ),
         Ok(1_000_001)
     );
     *frontier.head.lock().unwrap() = 1_000_002;
     assert_eq!(
-        projection.observe(OWNER, &frontier, sample(/*elapsed_ms*/ 1, /*wall_unix_ms*/ 1_000_001)),
+        projection.observe(
+            OWNER,
+            &frontier,
+            sample(/*elapsed_ms*/ 1, /*wall_unix_ms*/ 1_000_001)
+        ),
         Err(AuthorityTrustError::Unavailable)
     );
     assert_eq!(frontier.load(OWNER), Ok(1_000_002));
@@ -210,7 +250,11 @@ fn projection_overflow_and_persisted_future_floor_are_refused() {
     future.acknowledged_unix_ms = 1_000_002;
     *frontier.head.lock().unwrap() = 1_000_002;
     assert_eq!(
-        future.observe(OWNER, &frontier, sample(/*elapsed_ms*/ 1, /*wall_unix_ms*/ 1_000_001)),
+        future.observe(
+            OWNER,
+            &frontier,
+            sample(/*elapsed_ms*/ 1, /*wall_unix_ms*/ 1_000_001)
+        ),
         Err(AuthorityTrustError::Unavailable)
     );
     assert_eq!(frontier.load(OWNER), Ok(1_000_002));

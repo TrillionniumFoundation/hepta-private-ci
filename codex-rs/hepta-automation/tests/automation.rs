@@ -258,7 +258,13 @@ impl AutomationTurnQueue for RetryOnceQueue {
     reason = "test task identifiers are fixed valid fixtures"
 )]
 fn draft(id: &str, schedule: AutomationSchedule, due: u64) -> AutomationTaskDraft {
-    let mut draft = AutomationTaskDraft::new(THREAD_ID, "perform durable work", schedule, due, /*created_at_ms*/ 1);
+    let mut draft = AutomationTaskDraft::new(
+        THREAD_ID,
+        "perform durable work",
+        schedule,
+        due,
+        /*created_at_ms*/ 1,
+    );
     draft.task_id = AutomationTaskId::parse(id).expect("task id");
     draft
 }
@@ -269,7 +275,12 @@ async fn prepare_direct_dispatch(store: &AutomationStore, lease: &AutomationLeas
         .await
         .expect("materialize occurrence before dispatch");
     store
-        .prepare_occurrence_taskflow(&occurrence, lease, now_ms, /*lease_duration_ms*/ 60_000)
+        .prepare_occurrence_taskflow(
+            &occurrence,
+            lease,
+            now_ms,
+            /*lease_duration_ms*/ 60_000,
+        )
         .await
         .expect("prepare durable TaskFlow intent before dispatch");
     store
@@ -293,7 +304,9 @@ async fn drain_blockers_require_classification_but_allow_durable_uncertainty() {
     assert_eq!(store.drain_blockers().await.expect("empty blockers"), 0);
 
     let lease = store
-        .claim_due(/*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 60_000)
+        .claim_due(
+            /*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 60_000,
+        )
         .await
         .expect("claim due")
         .expect("lease");
@@ -369,18 +382,34 @@ async fn one_shot_periodic_disable_and_cancel_are_durable() {
         Some(5_020)
     );
     store
-        .set_enabled(periodic.task_id, /*enabled*/ false, /*resume_at_ms*/ None, /*now_ms*/ 21)
+        .set_enabled(
+            periodic.task_id,
+            /*enabled*/ false,
+            /*resume_at_ms*/ None,
+            /*now_ms*/ 21,
+        )
         .await
         .expect("disable");
     assert_eq!(
-        scheduler.tick(/*now_ms*/ 9_000).await.expect("disabled tick"),
+        scheduler
+            .tick(/*now_ms*/ 9_000)
+            .await
+            .expect("disabled tick"),
         AutomationTick::Idle
     );
     store
-        .set_enabled(periodic.task_id, /*enabled*/ true, Some(10_000), /*now_ms*/ 22)
+        .set_enabled(
+            periodic.task_id,
+            /*enabled*/ true,
+            Some(10_000),
+            /*now_ms*/ 22,
+        )
         .await
         .expect("enable");
-    scheduler.tick(/*now_ms*/ 10_000).await.expect("resumed tick");
+    scheduler
+        .tick(/*now_ms*/ 10_000)
+        .await
+        .expect("resumed tick");
     store
         .cancel_task(periodic.task_id, /*now_ms*/ 23)
         .await
@@ -446,7 +475,10 @@ async fn pre_admission_dispatch_error_clears_intent_and_allows_next_generation_r
     .expect("scheduler");
 
     assert_eq!(
-        scheduler.tick(/*now_ms*/ 100).await.expect("pre-admission rejection"),
+        scheduler
+            .tick(/*now_ms*/ 100)
+            .await
+            .expect("pre-admission rejection"),
         AutomationTick::RetryScheduled {
             task_id: task.task_id,
             occurrence: 1,
@@ -472,7 +504,9 @@ async fn pre_admission_dispatch_error_clears_intent_and_allows_next_generation_r
         "pre-admission cleanup leaves no stale lease to recover"
     );
     let lease = restarted
-        .claim_due(/*now_ms*/ 101, /*generation*/ 2, /*lease_duration_ms*/ 60_000)
+        .claim_due(
+            /*now_ms*/ 101, /*generation*/ 2, /*lease_duration_ms*/ 60_000,
+        )
         .await
         .expect("claim retry")
         .expect("retry remains due");
@@ -565,7 +599,9 @@ async fn crash_after_external_acceptance_keeps_unknown_intent_across_reopen() {
     );
     let tick = {
         let scheduler = Arc::clone(&scheduler);
-        tokio::spawn(async move { scheduler.tick(/*now_ms*/ 100).await })
+        tokio::spawn(async move {
+            scheduler.tick(/*now_ms*/ 100).await
+        })
     };
     queue.entered.notified().await;
     assert_eq!(queue.admissions().await.len(), 1);
@@ -590,7 +626,9 @@ async fn crash_after_external_acceptance_keeps_unknown_intent_across_reopen() {
     );
     assert!(
         reopened
-            .claim_due(/*now_ms*/ 100_000, /*generation*/ 2, /*lease_duration_ms*/ 60_000)
+            .claim_due(
+                /*now_ms*/ 100_000, /*generation*/ 2, /*lease_duration_ms*/ 60_000
+            )
             .await
             .expect("claim after crash")
             .is_none(),
@@ -634,7 +672,9 @@ async fn in_flight_unknown_intent_fences_stale_generation_and_second_claim() {
     );
     let tick = {
         let scheduler = Arc::clone(&scheduler);
-        tokio::spawn(async move { scheduler.tick(/*now_ms*/ 100).await })
+        tokio::spawn(async move {
+            scheduler.tick(/*now_ms*/ 100).await
+        })
     };
     queue.entered.notified().await;
 
@@ -648,7 +688,9 @@ async fn in_flight_unknown_intent_fences_stale_generation_and_second_claim() {
     );
     assert!(
         store
-            .claim_due(/*now_ms*/ 2_000, /*generation*/ 2, /*lease_duration_ms*/ 60_000)
+            .claim_due(
+                /*now_ms*/ 2_000, /*generation*/ 2, /*lease_duration_ms*/ 60_000
+            )
             .await
             .expect("second generation claim")
             .is_none(),
@@ -726,7 +768,9 @@ async fn unknown_provider_outcome_is_quarantined_across_store_recovery_until_rec
     );
     assert!(
         reopened
-            .claim_due(/*now_ms*/ 100_000, /*generation*/ 2, /*lease_duration_ms*/ 60_000)
+            .claim_due(
+                /*now_ms*/ 100_000, /*generation*/ 2, /*lease_duration_ms*/ 60_000
+            )
             .await
             .expect("claim after recovery")
             .is_none(),
@@ -738,7 +782,12 @@ async fn unknown_provider_outcome_is_quarantined_across_store_recovery_until_rec
         client_user_message_id: uncertain[0].client_user_message_id.clone(),
     };
     reopened
-        .reconcile_uncertain_occurrence_admitted(task.task_id, /*occurrence*/ 1, &receipt, /*observed_at_ms*/ 200)
+        .reconcile_uncertain_occurrence_admitted(
+            task.task_id,
+            /*occurrence*/ 1,
+            &receipt,
+            /*observed_at_ms*/ 200,
+        )
         .await
         .expect("reconcile provider receipt");
     let completed = reopened
@@ -772,7 +821,9 @@ async fn stale_generation_recovery_is_owner_fenced() {
         .await
         .expect("create owner task");
     store
-        .claim_due(/*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 60_000)
+        .claim_due(
+            /*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 60_000,
+        )
         .await
         .expect("claim owner task")
         .expect("owner task is due");
@@ -897,7 +948,9 @@ async fn uncertain_dispatch_requires_explicit_negative_provider_proof_before_ret
     );
     assert!(
         store
-            .claim_due(/*now_ms*/ 100_000, /*generation*/ 2, /*lease_duration_ms*/ 60_000)
+            .claim_due(
+                /*now_ms*/ 100_000, /*generation*/ 2, /*lease_duration_ms*/ 60_000
+            )
             .await
             .expect("claim while uncertain")
             .is_none()
@@ -913,7 +966,9 @@ async fn uncertain_dispatch_requires_explicit_negative_provider_proof_before_ret
         .await
         .expect("explicit negative provider proof");
     let lease = store
-        .claim_due(/*now_ms*/ 100_000, /*generation*/ 2, /*lease_duration_ms*/ 60_000)
+        .claim_due(
+            /*now_ms*/ 100_000, /*generation*/ 2, /*lease_duration_ms*/ 60_000,
+        )
         .await
         .expect("claim after explicit release")
         .expect("released occurrence due");
@@ -1005,7 +1060,9 @@ async fn v1_store_migrates_atomically_to_dispatch_outcome_schema() {
     assert_eq!(migrated_task.schedule, task.schedule);
     assert_eq!(migrated_task.state, AutomationTaskState::Enabled);
     let lease = migrated
-        .claim_due(/*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 60_000)
+        .claim_due(
+            /*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 60_000,
+        )
         .await
         .expect("claim migrated task")
         .expect("migrated task due");
@@ -1090,7 +1147,9 @@ async fn legacy_unknown_without_frozen_revision_requires_absence_proof_before_ne
     );
     store.create_task(&task).await.expect("create task");
     let lease = store
-        .claim_due(/*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 60_000)
+        .claim_due(
+            /*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 60_000,
+        )
         .await
         .expect("claim")
         .expect("due lease");
@@ -1205,7 +1264,9 @@ async fn legacy_unknown_without_frozen_revision_requires_absence_proof_before_ne
     // The old unqualified run is retired. A subsequent claim does not reuse
     // its occurrence/client identity and freezes the current schedule revision.
     let next = store
-        .claim_due(/*now_ms*/ 104, /*generation*/ 2, /*lease_duration_ms*/ 60_000)
+        .claim_due(
+            /*now_ms*/ 104, /*generation*/ 2, /*lease_duration_ms*/ 60_000,
+        )
         .await
         .expect("claim after proven absence")
         .expect("task remains due");
@@ -1269,7 +1330,10 @@ async fn explicit_dispatch_failure_retries_same_occurrence_and_client_id() {
     .expect("scheduler");
 
     assert_eq!(
-        scheduler.tick(/*now_ms*/ 100).await.expect("first retry tick"),
+        scheduler
+            .tick(/*now_ms*/ 100)
+            .await
+            .expect("first retry tick"),
         AutomationTick::RetryScheduled {
             task_id: task.task_id,
             occurrence: 1,
@@ -1320,12 +1384,16 @@ async fn duplicate_provider_receipt_is_rejected_by_local_outcome_fence() {
     store.create_task(&first).await.expect("first task");
     store.create_task(&second).await.expect("second task");
     let first_lease = store
-        .claim_due(/*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 60_000)
+        .claim_due(
+            /*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 60_000,
+        )
         .await
         .expect("first claim")
         .expect("first lease");
     let second_lease = store
-        .claim_due(/*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 60_000)
+        .claim_due(
+            /*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 60_000,
+        )
         .await
         .expect("second claim")
         .expect("second lease");
@@ -1336,12 +1404,20 @@ async fn duplicate_provider_receipt_is_rejected_by_local_outcome_fence() {
     prepare_direct_dispatch(&store, &first_lease, /*now_ms*/ 101).await;
     prepare_direct_dispatch(&store, &second_lease, /*now_ms*/ 101).await;
     store
-        .record_occurrence_admitted(&first_lease, &receipt(&first_lease), /*admitted_at_ms*/ 102)
+        .record_occurrence_admitted(
+            &first_lease,
+            &receipt(&first_lease),
+            /*admitted_at_ms*/ 102,
+        )
         .await
         .expect("first receipt");
     assert_eq!(
         store
-            .record_occurrence_admitted(&second_lease, &receipt(&second_lease), /*admitted_at_ms*/ 103)
+            .record_occurrence_admitted(
+                &second_lease,
+                &receipt(&second_lease),
+                /*admitted_at_ms*/ 103
+            )
             .await,
         Err(AutomationError::Conflict)
     );
@@ -1383,7 +1459,9 @@ async fn restart_reclaims_same_occurrence_with_same_core_client_id_and_fences_ol
     );
     first.create_task(&task).await.expect("create task");
     let old = first
-        .claim_due(/*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 60_000)
+        .claim_due(
+            /*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 60_000,
+        )
         .await
         .expect("claim")
         .expect("due lease");
@@ -1400,7 +1478,9 @@ async fn restart_reclaims_same_occurrence_with_same_core_client_id_and_fences_ol
         1
     );
     let new = restarted
-        .claim_due(/*now_ms*/ 101, /*generation*/ 2, /*lease_duration_ms*/ 60_000)
+        .claim_due(
+            /*now_ms*/ 101, /*generation*/ 2, /*lease_duration_ms*/ 60_000,
+        )
         .await
         .expect("reclaim")
         .expect("recovered lease");
@@ -1412,7 +1492,10 @@ async fn restart_reclaims_same_occurrence_with_same_core_client_id_and_fences_ol
         Err(AutomationError::Conflict)
     ));
     for peer in peers {
-        let tasks = peer.list_tasks(/*limit*/ 1).await.expect("peer remains available");
+        let tasks = peer
+            .list_tasks(/*limit*/ 1)
+            .await
+            .expect("peer remains available");
         assert_eq!(tasks.len(), 1);
         assert_eq!(tasks[0].owner_agent_id, *peer.owner_agent_id());
         assert_eq!(tasks[0].state, AutomationTaskState::Enabled);
@@ -1432,19 +1515,33 @@ async fn disabling_an_inflight_lease_never_resurrects_the_task() {
     );
     store.create_task(&task).await.expect("create task");
     let lease = store
-        .claim_due(/*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 60_000)
+        .claim_due(
+            /*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 60_000,
+        )
         .await
         .expect("claim")
         .expect("due lease");
 
     prepare_direct_dispatch(&store, &lease, /*now_ms*/ 101).await;
     let disabled = store
-        .set_enabled(task.task_id, /*enabled*/ false, /*resume_at_ms*/ None, /*now_ms*/ 102)
+        .set_enabled(
+            task.task_id,
+            /*enabled*/ false,
+            /*resume_at_ms*/ None,
+            /*now_ms*/ 102,
+        )
         .await
         .expect("disable in-flight task");
     assert_eq!(disabled.state, AutomationTaskState::Disabled);
     assert!(matches!(
-        store.set_enabled(task.task_id, /*enabled*/ true, Some(200), /*now_ms*/ 103).await,
+        store
+            .set_enabled(
+                task.task_id,
+                /*enabled*/ true,
+                Some(200),
+                /*now_ms*/ 103
+            )
+            .await,
         Err(AutomationError::Conflict)
     ));
 
@@ -1467,7 +1564,12 @@ async fn disabling_an_inflight_lease_never_resurrects_the_task() {
     assert_eq!(submitted.state, AutomationTaskState::Disabled);
     assert_eq!(submitted.next_run_at_ms, None);
     let resumed = store
-        .set_enabled(task.task_id, /*enabled*/ true, Some(200), /*now_ms*/ 105)
+        .set_enabled(
+            task.task_id,
+            /*enabled*/ true,
+            Some(200),
+            /*now_ms*/ 105,
+        )
         .await
         .expect("resume after admitted occurrence finishes");
     assert_eq!(resumed.state, AutomationTaskState::Enabled);
@@ -1549,7 +1651,9 @@ async fn five_real_agent_identities_are_isolated_and_one_blocked_backlog_cannot_
     );
     let a_task = {
         let scheduler_a = Arc::clone(&scheduler_a);
-        tokio::spawn(async move { scheduler_a.tick(/*now_ms*/ 1).await })
+        tokio::spawn(async move {
+            scheduler_a.tick(/*now_ms*/ 1).await
+        })
     };
     queue_a.entered.notified().await;
 

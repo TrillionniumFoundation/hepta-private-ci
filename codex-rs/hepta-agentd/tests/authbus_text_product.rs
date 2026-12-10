@@ -89,7 +89,12 @@ async fn signed_text_crosses_real_queue_once_and_current_trust_rejects_invalid_i
     let evidence = HeptaEvidenceStore::open(&SqliteConfig::from_sqlite_home(home)).await?;
     let frontier = evidence.authbus_replay_frontier_digest().await?;
     drop(evidence);
-    write_checkpoint(&checkpoint_file, &agent.agent_id, /*generation*/ 1, frontier)?;
+    write_checkpoint(
+        &checkpoint_file,
+        &agent.agent_id,
+        /*generation*/ 1,
+        frontier,
+    )?;
     fleet.start_with_authbus_trust_file(&agent, &trust_file, &checkpoint_file)?;
     let (control, _) = fleet.wait_ready(&agent, /*generation*/ 1).await?;
     let ingress = control.session_ingress().await?;

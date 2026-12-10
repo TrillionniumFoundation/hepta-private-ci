@@ -76,7 +76,9 @@ impl RateLimitWindowDisplay {
     fn from_window(window: &RateLimitWindow, captured_at: codex_utils_time::Timestamp) -> Self {
         let resets_at_utc = window
             .resets_at
-            .and_then(|seconds| codex_utils_time::Timestamp::from_timestamp(seconds, /*nanoseconds*/ 0))
+            .and_then(|seconds| {
+                codex_utils_time::Timestamp::from_timestamp(seconds, /*nanoseconds*/ 0)
+            })
             .map(|dt| dt);
         let resets_at = resets_at_utc.map(|dt| format_reset_timestamp(dt, captured_at));
 
@@ -182,8 +184,11 @@ impl SpendControlLimitSnapshotDisplay {
             percent_remaining: f64::from(value.remaining_percent.clamp(0, 100)),
             used: format_credit_amount(&value.used)?,
             limit: format_credit_amount(&value.limit)?,
-            resets_at: codex_utils_time::Timestamp::from_timestamp(value.resets_at, /*nanoseconds*/ 0)
-                .map(|dt| format_reset_timestamp(dt, captured_at)),
+            resets_at: codex_utils_time::Timestamp::from_timestamp(
+                value.resets_at,
+                /*nanoseconds*/ 0,
+            )
+            .map(|dt| format_reset_timestamp(dt, captured_at)),
         })
     }
 }

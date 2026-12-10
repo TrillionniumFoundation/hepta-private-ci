@@ -272,7 +272,13 @@ async fn destination_recomputes_full_semantics_and_deduplicates_exact_replay() {
 
     let operation_id = "operation:cognitive-dedupe";
     let (draft, payload) = source_payload(operation_id, b"stable-source-content");
-    let intent = operation(&owner, operation_id, &payload, &draft, /*predecessor*/ None);
+    let intent = operation(
+        &owner,
+        operation_id,
+        &payload,
+        &draft,
+        /*predecessor*/ None,
+    );
     let request = direct_request(&intent, payload);
 
     let first = target.dispatch(request.clone()).await;
@@ -350,7 +356,13 @@ async fn full_durable_final_use_slice_reconciles_lost_ack_without_redispatch()
     let (draft, payload) = source_payload(operation_id, b"durable-real-effect");
     let queued = writer
         .prepare_operation(
-            operation(&owner, operation_id, &payload, &draft, /*predecessor*/ None),
+            operation(
+                &owner,
+                operation_id,
+                &payload,
+                &draft,
+                /*predecessor*/ None,
+            ),
             COGNITIVE_SOURCE_TOPIC_V1,
             &payload,
         )

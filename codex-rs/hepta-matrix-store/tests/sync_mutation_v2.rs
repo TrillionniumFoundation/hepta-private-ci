@@ -1062,16 +1062,30 @@ async fn dispatch_observation_survives_reopen_and_redaction_preserves_send_evide
             created_at_ms: 10,
         })
         .await?;
-    let claimed = store.claim_outbox(/*now_ms*/ 11, /*lease_ms*/ 100, /*limit*/ 1).await?;
+    let claimed = store
+        .claim_outbox(/*now_ms*/ 11, /*lease_ms*/ 100, /*limit*/ 1)
+        .await?;
     let claimed = claimed.first().ok_or("missing claimed dispatch")?;
-    store.prepare_outbox_dispatch(claimed, /*now_ms*/ 11).await?;
+    store
+        .prepare_outbox_dispatch(claimed, /*now_ms*/ 11)
+        .await?;
 
     let sent_event_id = event("$durable-outbound")?;
     store
-        .record_outbox_transport_accepted(&txn_id, claimed.attempts, &sent_event_id, /*now_ms*/ 12)
+        .record_outbox_transport_accepted(
+            &txn_id,
+            claimed.attempts,
+            &sent_event_id,
+            /*now_ms*/ 12,
+        )
         .await?;
     store
-        .mark_outbox_retry(&txn_id, claimed.attempts, /*now_ms*/ 12, /*next_attempt_at_ms*/ 20)
+        .mark_outbox_retry(
+            &txn_id,
+            claimed.attempts,
+            /*now_ms*/ 12,
+            /*next_attempt_at_ms*/ 20,
+        )
         .await?;
     assert_eq!(
         store
@@ -1108,7 +1122,12 @@ async fn dispatch_observation_survives_reopen_and_redaction_preserves_send_evide
         },
     };
     store
-        .apply_sync_decision_v2(&commit(/*expected*/ None, "dispatch-s1", /*observed_at_ms*/ 14, vec![outbound_observation]))
+        .apply_sync_decision_v2(&commit(
+            /*expected*/ None,
+            "dispatch-s1",
+            /*observed_at_ms*/ 14,
+            vec![outbound_observation],
+        ))
         .await?;
     let succeeded = store
         .dispatch_for_txn(&txn_id)
@@ -1240,7 +1259,12 @@ async fn homeserver_observation_without_dispatch_row_is_legacy_unqualified() -> 
         },
     };
     store
-        .apply_sync_decision_v2(&commit(/*expected*/ None, "legacy-s1", /*observed_at_ms*/ 12, vec![observed]))
+        .apply_sync_decision_v2(&commit(
+            /*expected*/ None,
+            "legacy-s1",
+            /*observed_at_ms*/ 12,
+            vec![observed],
+        ))
         .await?;
 
     let dispatch = store
@@ -1294,11 +1318,15 @@ async fn caller_filled_claim_without_entered_kernel_proof_stays_unqualified() ->
             created_at_ms: 10,
         })
         .await?;
-    let claimed = store.claim_outbox(/*now_ms*/ 11, /*lease_ms*/ 100, /*limit*/ 1).await?;
+    let claimed = store
+        .claim_outbox(/*now_ms*/ 11, /*lease_ms*/ 100, /*limit*/ 1)
+        .await?;
     let claimed = claimed
         .first()
         .ok_or("missing claimed qualified dispatch")?;
-    let prepared = store.prepare_outbox_dispatch(claimed, /*now_ms*/ 11).await?;
+    let prepared = store
+        .prepare_outbox_dispatch(claimed, /*now_ms*/ 11)
+        .await?;
     store
         .record_dispatch_authority_claim(
             &txn_id,
@@ -1339,7 +1367,12 @@ async fn caller_filled_claim_without_entered_kernel_proof_stays_unqualified() ->
         },
     };
     store
-        .apply_sync_decision_v2(&commit(/*expected*/ None, "qualified-s1", /*observed_at_ms*/ 14, vec![observed]))
+        .apply_sync_decision_v2(&commit(
+            /*expected*/ None,
+            "qualified-s1",
+            /*observed_at_ms*/ 14,
+            vec![observed],
+        ))
         .await?;
     assert_eq!(
         store
@@ -1419,7 +1452,9 @@ async fn prior_attempt_authority_claim_cannot_qualify_unclaimed_retry() -> TestR
         })
         .await?;
 
-    let first = store.claim_outbox(/*now_ms*/ 11, /*lease_ms*/ 100, /*limit*/ 1).await?;
+    let first = store
+        .claim_outbox(/*now_ms*/ 11, /*lease_ms*/ 100, /*limit*/ 1)
+        .await?;
     let first = first.first().ok_or("missing first dispatch attempt")?;
     let prepared = store.prepare_outbox_dispatch(first, /*now_ms*/ 11).await?;
     store
@@ -1446,10 +1481,17 @@ async fn prior_attempt_authority_claim_cannot_qualify_unclaimed_retry() -> TestR
         )
         .await?;
     store
-        .mark_outbox_retry(&txn_id, first.attempts, /*now_ms*/ 13, /*next_attempt_at_ms*/ 20)
+        .mark_outbox_retry(
+            &txn_id,
+            first.attempts,
+            /*now_ms*/ 13,
+            /*next_attempt_at_ms*/ 20,
+        )
         .await?;
 
-    let second = store.claim_outbox(/*now_ms*/ 20, /*lease_ms*/ 100, /*limit*/ 1).await?;
+    let second = store
+        .claim_outbox(/*now_ms*/ 20, /*lease_ms*/ 100, /*limit*/ 1)
+        .await?;
     let second = second.first().ok_or("missing second dispatch attempt")?;
     assert_eq!(second.attempts, first.attempts + 1);
     store.prepare_outbox_dispatch(second, /*now_ms*/ 20).await?;
@@ -1476,7 +1518,12 @@ async fn prior_attempt_authority_claim_cannot_qualify_unclaimed_retry() -> TestR
         },
     };
     store
-        .apply_sync_decision_v2(&commit(/*expected*/ None, "stale-attempt-s1", /*observed_at_ms*/ 22, vec![observed]))
+        .apply_sync_decision_v2(&commit(
+            /*expected*/ None,
+            "stale-attempt-s1",
+            /*observed_at_ms*/ 22,
+            vec![observed],
+        ))
         .await?;
     assert_eq!(
         store
@@ -1521,9 +1568,13 @@ async fn outbound_terminal_observation_rolls_back_with_failed_sync_batch() -> Te
             created_at_ms: 10,
         })
         .await?;
-    let claimed = store.claim_outbox(/*now_ms*/ 11, /*lease_ms*/ 100, /*limit*/ 1).await?;
+    let claimed = store
+        .claim_outbox(/*now_ms*/ 11, /*lease_ms*/ 100, /*limit*/ 1)
+        .await?;
     let claimed = claimed.first().ok_or("missing rollback dispatch")?;
-    store.prepare_outbox_dispatch(claimed, /*now_ms*/ 11).await?;
+    store
+        .prepare_outbox_dispatch(claimed, /*now_ms*/ 11)
+        .await?;
     store
         .record_outbox_transport_accepted(
             &txn_id,
@@ -1533,7 +1584,12 @@ async fn outbound_terminal_observation_rolls_back_with_failed_sync_batch() -> Te
         )
         .await?;
     store
-        .mark_outbox_retry(&txn_id, claimed.attempts, /*now_ms*/ 12, /*next_attempt_at_ms*/ 20)
+        .mark_outbox_retry(
+            &txn_id,
+            claimed.attempts,
+            /*now_ms*/ 12,
+            /*next_attempt_at_ms*/ 20,
+        )
         .await?;
 
     let outbound = MatrixSyncMutationV2 {
@@ -1585,7 +1641,10 @@ async fn outbound_terminal_observation_rolls_back_with_failed_sync_batch() -> Te
         "terminal observation must roll back with the cursor transaction",
     );
     assert!(
-        store.sync_checkpoint(/*binding_revision*/ 1, /*generation*/ 1).await?.is_none(),
+        store
+            .sync_checkpoint(/*binding_revision*/ 1, /*generation*/ 1)
+            .await?
+            .is_none(),
         "failed sync batch advanced the cursor",
     );
     store.close().await;
@@ -1601,7 +1660,10 @@ async fn outbound_terminal_observation_rolls_back_with_failed_sync_batch() -> Te
         "a rolled-back homeserver terminal observation must not resurrect after reopen",
     );
     assert!(
-        reopened.sync_checkpoint(/*binding_revision*/ 1, /*generation*/ 1).await?.is_none(),
+        reopened
+            .sync_checkpoint(/*binding_revision*/ 1, /*generation*/ 1)
+            .await?
+            .is_none(),
         "a rolled-back sync cursor must not resurrect after reopen",
     );
     reopened.close().await;

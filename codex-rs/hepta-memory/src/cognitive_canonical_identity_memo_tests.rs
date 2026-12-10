@@ -162,7 +162,10 @@ async fn warmed_expected_ids_still_reject_changed_noncurrent_stored_ids() {
         let store = CognitiveStore::open(&owner_layout).await.expect("store");
         let access = CognitiveAccess::agent_private(owner.clone());
         let facts = facts();
-        let mut receipt = append_agent_history(&store, &access, /*previous*/ None, /*index*/ 0, &facts).await;
+        let mut receipt = append_agent_history(
+            &store, &access, /*previous*/ None, /*index*/ 0, &facts,
+        )
+        .await;
         for index in 1..=2 {
             receipt = append_agent_history(&store, &access, Some(&receipt), index, &facts).await;
         }

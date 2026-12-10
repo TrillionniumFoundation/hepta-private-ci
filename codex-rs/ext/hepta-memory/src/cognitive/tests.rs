@@ -224,7 +224,9 @@ async fn cognitive_fixture() -> CognitiveFixture {
 
 fn cognitive_thread_store() -> ExtensionData {
     let store = ExtensionData::new(THREAD_ID);
-    store.insert(HeptaMemoryThreadState::for_cognitive_test(/*attachment_proposal_enabled*/ true));
+    store.insert(HeptaMemoryThreadState::for_cognitive_test(
+        /*attachment_proposal_enabled*/ true,
+    ));
     store
 }
 

@@ -320,7 +320,10 @@ fn canonical_runtime_commits_model_bound_calibrated_signal_and_recovers() {
         witness,
     ));
     assert_eq!(checked(recovered.current_anchor()), Some(first_anchor));
-    let second = checked(recovered.tick(&mut model, input(/*sequence*/ 2, first_anchor.checkpoint_digest)));
+    let second = checked(recovered.tick(
+        &mut model,
+        input(/*sequence*/ 2, first_anchor.checkpoint_digest),
+    ));
     assert_eq!(
         second.tick.checkpoint_before,
         first_anchor.checkpoint_digest
@@ -456,7 +459,10 @@ fn full_neuron_journal_never_invokes_model_again() {
     let first = checked(runtime.tick(&mut model, input(/*sequence*/ 1, Digest32::ZERO)));
     assert_eq!(model.calls, 1);
     assert!(matches!(
-        runtime.tick(&mut model, input(/*sequence*/ 2, first.tick.checkpoint_after)),
+        runtime.tick(
+            &mut model,
+            input(/*sequence*/ 2, first.tick.checkpoint_after)
+        ),
         Err(NeuronRuntimeError::Journal(JournalError::Capacity))
     ));
     assert_eq!(model.calls, 1, "full journal invoked model");
@@ -562,7 +568,10 @@ fn interrupted_first_publication_requires_the_independent_exact_anchor() {
     assert_eq!(checked(recovered.current_anchor()), Some(expected));
     assert_eq!(checked(interrupted_witness.current()), Some(expected));
 
-    checked(reference.tick(&mut model, input(/*sequence*/ 2, expected.checkpoint_digest)));
+    checked(reference.tick(
+        &mut model,
+        input(/*sequence*/ 2, expected.checkpoint_digest),
+    ));
     drop(reference);
     let mut later_journal = independent.file();
     checked(later_journal.seek(SeekFrom::End(0)));
@@ -600,7 +609,9 @@ fn model_identity_drift_rejects_before_checkpoint_mutation() {
     let mut model = FakeModel::new();
     model.corrupt_head = true;
     assert_eq!(
-        runtime.tick(&mut model, input(/*sequence*/ 1, Digest32::ZERO)).err(),
+        runtime
+            .tick(&mut model, input(/*sequence*/ 1, Digest32::ZERO))
+            .err(),
         Some(NeuronRuntimeError::ModelBindingMismatch)
     );
     assert_eq!(checked(runtime.current_anchor()), None);
@@ -645,7 +656,10 @@ fn expired_calibration_advances_state_but_forces_fail_closed_abstention() {
     let first = checked(runtime.tick(&mut model, input(/*sequence*/ 1, Digest32::ZERO)));
     let first_anchor = checked(runtime.current_anchor()).expect("first anchor");
     assert!(!first.tick.abstain);
-    let second = checked(runtime.tick(&mut model, input(/*sequence*/ 2, first_anchor.checkpoint_digest)));
+    let second = checked(runtime.tick(
+        &mut model,
+        input(/*sequence*/ 2, first_anchor.checkpoint_digest),
+    ));
     assert!(second.tick.abstain);
     assert_eq!(second.tick.confidence_ppm, 0);
     assert_eq!(second.tick.ood_ppm, 1_000_000);
@@ -674,10 +688,19 @@ fn runtime_rollover_and_chain_recovery_preserve_latest_witness() {
         ));
         let mut model = FakeModel::new();
         let first = checked(runtime.tick(&mut model, input(/*sequence*/ 1, Digest32::ZERO)));
-        let second = checked(runtime.tick(&mut model, input(/*sequence*/ 2, first.tick.checkpoint_after)));
+        let second = checked(runtime.tick(
+            &mut model,
+            input(/*sequence*/ 2, first.tick.checkpoint_after),
+        ));
         checked(runtime.rollover(fixture.named_file("successor"), /*max_records*/ 2));
-        let third = checked(runtime.tick(&mut model, input(/*sequence*/ 3, second.tick.checkpoint_after)));
-        let fourth = checked(runtime.tick(&mut model, input(/*sequence*/ 4, third.tick.checkpoint_after)));
+        let third = checked(runtime.tick(
+            &mut model,
+            input(/*sequence*/ 3, second.tick.checkpoint_after),
+        ));
+        let fourth = checked(runtime.tick(
+            &mut model,
+            input(/*sequence*/ 4, third.tick.checkpoint_after),
+        ));
         JournalAnchor {
             sequence: 4,
             checkpoint_digest: fourth.tick.checkpoint_after,
@@ -784,7 +807,10 @@ fn witness_preflight_drift_never_invokes_model_or_writes_journal() {
     };
     *checked(witness.current.lock()) = Some(advanced);
 
-    let rejected = runtime.tick(&mut model, input(/*sequence*/ 2, first.tick.checkpoint_after));
+    let rejected = runtime.tick(
+        &mut model,
+        input(/*sequence*/ 2, first.tick.checkpoint_after),
+    );
     assert_eq!(
         model.calls, 1,
         "stale witness allowed another model invocation"
@@ -799,7 +825,10 @@ fn witness_preflight_drift_never_invokes_model_or_writes_journal() {
 
     // A preflight rejection neither commits nor enters post-commit reconciliation.
     *checked(witness.current.lock()) = Some(anchor);
-    checked(runtime.tick(&mut model, input(/*sequence*/ 2, first.tick.checkpoint_after)));
+    checked(runtime.tick(
+        &mut model,
+        input(/*sequence*/ 2, first.tick.checkpoint_after),
+    ));
     assert_eq!(model.calls, 2);
 }
 
@@ -873,10 +902,19 @@ fn witness_preflight_partial_cold_chain_never_reexecutes_an_acknowledged_tick() 
         ));
         let mut model = FakeModel::new();
         let first = checked(runtime.tick(&mut model, input(/*sequence*/ 1, Digest32::ZERO)));
-        let second = checked(runtime.tick(&mut model, input(/*sequence*/ 2, first.tick.checkpoint_after)));
+        let second = checked(runtime.tick(
+            &mut model,
+            input(/*sequence*/ 2, first.tick.checkpoint_after),
+        ));
         checked(runtime.rollover(fixture.named_file("successor"), /*max_records*/ 2));
-        let third = checked(runtime.tick(&mut model, input(/*sequence*/ 3, second.tick.checkpoint_after)));
-        checked(runtime.tick(&mut model, input(/*sequence*/ 4, third.tick.checkpoint_after)));
+        let third = checked(runtime.tick(
+            &mut model,
+            input(/*sequence*/ 3, second.tick.checkpoint_after),
+        ));
+        checked(runtime.tick(
+            &mut model,
+            input(/*sequence*/ 4, third.tick.checkpoint_after),
+        ));
         assert_eq!(model.calls, 4);
         checked(runtime.current_anchor()).expect("fully acknowledged chain")
     };
@@ -897,7 +935,10 @@ fn witness_preflight_partial_cold_chain_never_reexecutes_an_acknowledged_tick() 
     let fork_before = checked(recovered.journal.snapshot_bytes());
     assert_eq!(checked(recovered.witness.snapshot_bytes()), witness_before);
     let mut model = FakeModel::new();
-    let rejected = recovered.tick(&mut model, input(/*sequence*/ 3, partial_anchor.checkpoint_digest));
+    let rejected = recovered.tick(
+        &mut model,
+        input(/*sequence*/ 3, partial_anchor.checkpoint_digest),
+    );
     assert_eq!(
         model.calls, 0,
         "incomplete cold recovery reexecuted a model request"
@@ -924,6 +965,9 @@ fn witness_preflight_partial_cold_chain_never_reexecutes_an_acknowledged_tick() 
     checked(recovered.recover_next_segment(fixture.named_file("successor"), /*max_records*/ 2));
     assert_eq!(checked(recovered.current_anchor()), Some(final_anchor));
     checked(recovered.rollover(fixture.named_file("continuation"), /*max_records*/ 2));
-    checked(recovered.tick(&mut model, input(/*sequence*/ 5, final_anchor.checkpoint_digest)));
+    checked(recovered.tick(
+        &mut model,
+        input(/*sequence*/ 5, final_anchor.checkpoint_digest),
+    ));
     assert_eq!(model.calls, 1);
 }

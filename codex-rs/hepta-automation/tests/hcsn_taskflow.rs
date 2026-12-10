@@ -98,7 +98,14 @@ impl Fixture {
         .expect("authority");
         Self {
             layout: registry.register(manifest).expect("register agent").layout,
-            owner: TaskFlowFence::new(agent, "hcsn-owner", /*owner_epoch*/ 1, /*generation*/ 1, "hcsn-fence").expect("fence"),
+            owner: TaskFlowFence::new(
+                agent,
+                "hcsn-owner",
+                /*owner_epoch*/ 1,
+                /*generation*/ 1,
+                "hcsn-fence",
+            )
+            .expect("fence"),
             issuer,
             authority,
             _root: directory,
@@ -171,7 +178,12 @@ impl Fixture {
             .await
             .expect("run");
         let claimed = store
-            .claim_taskflow_run(run_id, &self.owner, /*now_ms*/ 20, /*lease_duration_ms*/ 1_000)
+            .claim_taskflow_run(
+                run_id,
+                &self.owner,
+                /*now_ms*/ 20,
+                /*lease_duration_ms*/ 1_000,
+            )
             .await
             .expect("claim run");
         store

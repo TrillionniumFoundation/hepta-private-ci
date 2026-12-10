@@ -147,7 +147,11 @@ fn set(contributions: Vec<UtilityContribution>) -> ContributionSet {
 #[test]
 fn hard_violation_is_filtered_before_utility() {
     let abstain = contribution("abstain", /*success*/ 0, /*latency*/ 0);
-    let mut unsafe_candidate = contribution("unsafe-high-score", /*success*/ 100, /*latency*/ 0);
+    let mut unsafe_candidate = contribution(
+        "unsafe-high-score",
+        /*success*/ 100,
+        /*latency*/ 0,
+    );
     unsafe_candidate.feasibility = FeasibilityPosture::HardConstraintViolation;
 
     let receipt = must(evaluate_candidates(
@@ -223,7 +227,9 @@ fn missing_required_contribution_is_not_treated_as_zero() {
     required.required_organs.organ_ids.push(id("risk-observer"));
 
     let error = must_err(evaluate_candidates(
-        set(vec![contribution("abstain", /*success*/ 0, /*latency*/ 0)]),
+        set(vec![contribution(
+            "abstain", /*success*/ 0, /*latency*/ 0,
+        )]),
         required,
         /*scalarization*/ None,
     ));
@@ -237,7 +243,10 @@ fn infeasible_abstain_is_rejected_before_any_recommendation() {
     abstain.feasibility = FeasibilityPosture::HardConstraintViolation;
 
     let error = must_err(evaluate_candidates(
-        set(vec![abstain, contribution("safe", /*success*/ 1, /*latency*/ 1)]),
+        set(vec![
+            abstain,
+            contribution("safe", /*success*/ 1, /*latency*/ 1),
+        ]),
         profile(),
         /*scalarization*/ None,
     ));
@@ -285,7 +294,9 @@ fn policy_selects_axis_specific_aggregation_instead_of_implicit_sum() {
     let receipt = must(evaluate_candidates_with_policy(
         set(vec![
             contribution_from("abstain", "planner", /*success*/ 0, /*latency*/ 0),
-            contribution_from("abstain", "observer", /*success*/ 0, /*latency*/ 0),
+            contribution_from(
+                "abstain", "observer", /*success*/ 0, /*latency*/ 0,
+            ),
             contribution_from("work", "planner", /*success*/ 1, /*latency*/ 0),
             contribution_from("work", "observer", /*success*/ 2, /*latency*/ 0),
         ]),
@@ -330,7 +341,9 @@ fn require_equal_aggregation_rejects_conflicting_owners() {
     let error = must_err(evaluate_candidates_with_policy(
         set(vec![
             contribution_from("abstain", "planner", /*success*/ 0, /*latency*/ 0),
-            contribution_from("abstain", "observer", /*success*/ 0, /*latency*/ 0),
+            contribution_from(
+                "abstain", "observer", /*success*/ 0, /*latency*/ 0,
+            ),
             contribution_from("work", "planner", /*success*/ 1, /*latency*/ 0),
             contribution_from("work", "observer", /*success*/ 2, /*latency*/ 0),
         ]),
@@ -435,7 +448,10 @@ fn candidate_support_digest_binds_organ_and_contribution_semantics() {
     let mut changed = contribution("work", /*success*/ 1, /*latency*/ 1);
     changed.organ_id = id("other-organ");
     let second = must(evaluate_candidates(
-        set(vec![contribution("abstain", /*success*/ 0, /*latency*/ 0), changed]),
+        set(vec![
+            contribution("abstain", /*success*/ 0, /*latency*/ 0),
+            changed,
+        ]),
         open_profile,
         /*scalarization*/ None,
     ));

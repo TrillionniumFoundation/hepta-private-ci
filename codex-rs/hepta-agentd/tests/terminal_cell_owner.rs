@@ -167,13 +167,32 @@ fn real_owner_decision_outcome_freeze_fit_registry_reload_and_withdrawal() {
     collect(&mut owner, "initial-a", "read", /*value*/ 0);
     collect(&mut owner, "initial-stop", "abstain", /*value*/ 0);
     let initial = freeze(&owner, "dataset.initial");
-    assert!(freeze_terminal_cell_from_owner_v1(&owner, &initial, profile(/*generation*/ 1), /*now*/ 45).is_err());
-    let frozen = freeze_terminal_cell_from_owner_v1(&owner, &initial, profile(/*generation*/ 1), /*now*/ 50).unwrap();
+    assert!(
+        freeze_terminal_cell_from_owner_v1(
+            &owner,
+            &initial,
+            profile(/*generation*/ 1),
+            /*now*/ 45
+        )
+        .is_err()
+    );
+    let frozen = freeze_terminal_cell_from_owner_v1(
+        &owner,
+        &initial,
+        profile(/*generation*/ 1),
+        /*now*/ 50,
+    )
+    .unwrap();
     assert_eq!(frozen.sample_count(), 2);
     assert!(fit_terminal_cell_from_owner_v1(&owner, frozen.clone(), /*now*/ 49).is_err());
     let trained = fit_terminal_cell_from_owner_v1(&owner, frozen, /*now*/ 50).unwrap();
     let mut registry = artifacts::ArtifactRegistry::new();
-    let first = persist_reload(&fixture.root, &mut registry, &trained, /*predecessor*/ None);
+    let first = persist_reload(
+        &fixture.root,
+        &mut registry,
+        &trained,
+        /*predecessor*/ None,
+    );
     for index in 0..5 {
         collect(
             &mut owner,
@@ -181,18 +200,35 @@ fn real_owner_decision_outcome_freeze_fit_registry_reload_and_withdrawal() {
             "read",
             FixedQ32::ONE.raw(),
         );
-        collect(&mut owner, &format!("learn-{index}-stop"), "abstain", /*value*/ 0);
+        collect(
+            &mut owner,
+            &format!("learn-{index}-stop"),
+            "abstain",
+            /*value*/ 0,
+        );
     }
     let next = freeze(&owner, "dataset.next");
     assert_eq!(
-        freeze_terminal_cell_from_owner_v1(&owner, &initial, profile(/*generation*/ 2), /*now*/ 50)
-            .unwrap()
-            .sample_count(),
+        freeze_terminal_cell_from_owner_v1(
+            &owner,
+            &initial,
+            profile(/*generation*/ 2),
+            /*now*/ 50
+        )
+        .unwrap()
+        .sample_count(),
         2,
         "new observations do not silently enter the old immutable dataset"
     );
-    let pending = freeze_terminal_cell_from_owner_v1(&owner, &next, profile(/*generation*/ 2), /*now*/ 50).unwrap();
-    let trained_next = fit_terminal_cell_from_owner_v1(&owner, pending.clone(), /*now*/ 50).unwrap();
+    let pending = freeze_terminal_cell_from_owner_v1(
+        &owner,
+        &next,
+        profile(/*generation*/ 2),
+        /*now*/ 50,
+    )
+    .unwrap();
+    let trained_next =
+        fit_terminal_cell_from_owner_v1(&owner, pending.clone(), /*now*/ 50).unwrap();
     let second = persist_reload(
         &fixture.root,
         &mut registry,
@@ -226,7 +262,13 @@ fn real_owner_decision_outcome_freeze_fit_registry_reload_and_withdrawal() {
     let heldout = freeze(&evaluator, "dataset.heldout");
     let target = fit_terminal_cell_from_owner_v1(
         &evaluator,
-        freeze_terminal_cell_from_owner_v1(&evaluator, &heldout, profile(/*generation*/ 3), /*now*/ 50).unwrap(),
+        freeze_terminal_cell_from_owner_v1(
+            &evaluator,
+            &heldout,
+            profile(/*generation*/ 3),
+            /*now*/ 50,
+        )
+        .unwrap(),
         /*now*/ 50,
     )
     .unwrap();
@@ -279,7 +321,9 @@ fn real_owner_decision_outcome_freeze_fit_registry_reload_and_withdrawal() {
         &outcome_signing_payload_v2(&correction),
     );
     let head = owner.witness_frontier().unwrap().anchor.chain_digest;
-    owner.append_outcome(head, correction, &signed, /*now*/ 50).unwrap();
+    owner
+        .append_outcome(head, correction, &signed, /*now*/ 50)
+        .unwrap();
     assert!(fit_terminal_cell_from_owner_v1(&owner, pending, /*now*/ 50).is_err());
     registry
         .append(artifacts::ArtifactEvent::Revoke(artifacts::StateChange {
@@ -440,7 +484,13 @@ async fn clean_agent_recall_replay_training_load_and_source_withdrawal() {
         FixedQ32::ONE.raw(),
         support,
     );
-    collect_with_support(&mut ledger, "shared.stop", "abstain", /*value*/ 0, support);
+    collect_with_support(
+        &mut ledger,
+        "shared.stop",
+        "abstain",
+        /*value*/ 0,
+        support,
+    );
     let data = freeze(&ledger, "shared.dataset");
     let host = AgentdSharedReplayHostV1::new(
         Arc::clone(&source),
@@ -499,9 +549,15 @@ async fn clean_agent_recall_replay_training_load_and_source_withdrawal() {
         &memory
     );
     assert!(
-        host.train(recall.policy_id(), &ledger, &data, profile(/*generation*/ 1), /*now*/ 50)
-            .await
-            .is_err()
+        host.train(
+            recall.policy_id(),
+            &ledger,
+            &data,
+            profile(/*generation*/ 1),
+            /*now*/ 50
+        )
+        .await
+        .is_err()
     );
     source
         .revoke_shared_experience(&access, &recall)
@@ -547,8 +603,14 @@ async fn clean_agent_recall_replay_training_load_and_source_withdrawal() {
         replay.source_support_digest()
     );
     assert!(matches!(
-        host.train(twin_use.policy_id(), &ledger, &data, profile(/*generation*/ 1), /*now*/ 50)
-            .await,
+        host.train(
+            twin_use.policy_id(),
+            &ledger,
+            &data,
+            profile(/*generation*/ 1),
+            /*now*/ 50
+        )
+        .await,
         Err(codex_hepta_agentd::SharedTerminalCellError::Binding(
             "decision source support"
         ))
@@ -557,14 +619,31 @@ async fn clean_agent_recall_replay_training_load_and_source_withdrawal() {
     // records, writes through the artifact owner, and loads the resulting bytes.
     assert!(source.revalidate_shared_experience(&recall).await.is_err());
     let candidate = host
-        .train(replay.policy_id(), &ledger, &data, profile(/*generation*/ 1), /*now*/ 50)
+        .train(
+            replay.policy_id(),
+            &ledger,
+            &data,
+            profile(/*generation*/ 1),
+            /*now*/ 50,
+        )
         .await
         .unwrap();
     let mut registry = artifacts::ArtifactRegistry::new();
-    let _ = persist_reload(&fixture.root, &mut registry, candidate.artifact(), /*predecessor*/ None);
+    let _ = persist_reload(
+        &fixture.root,
+        &mut registry,
+        candidate.artifact(),
+        /*predecessor*/ None,
+    );
     let payload = std::fs::read(fixture.root.join("payload-1")).unwrap();
     let model = host
-        .load(candidate.clone(), &ledger, &registry, &payload, /*now*/ 50)
+        .load(
+            candidate.clone(),
+            &ledger,
+            &registry,
+            &payload,
+            /*now*/ 50,
+        )
         .await
         .unwrap();
     // The real V2/V3 publisher binds registry support to the full manifest.
@@ -659,8 +738,15 @@ async fn clean_agent_recall_replay_training_load_and_source_withdrawal() {
         );
         let (snapshot, bytes) = other.files(&other_owner, candidate.artifact());
         assert!(matches!(
-            host.load_published(original, &ledger, snapshot, bytes, &other_owner, /*now*/ 50)
-                .await,
+            host.load_published(
+                original,
+                &ledger,
+                snapshot,
+                bytes,
+                &other_owner,
+                /*now*/ 50
+            )
+            .await,
             Err(codex_hepta_agentd::SharedTerminalCellError::Publication(
                 codex_hepta_agentd::SharedTerminalPublicationErrorV1::Binding("publication owner")
             ))
@@ -699,7 +785,14 @@ async fn clean_agent_recall_replay_training_load_and_source_withdrawal() {
     // previously valid owner file must not revive that handle implicitly.
     let (snapshot, bytes) = publication_fixture.files(&artifact_owner, candidate.artifact());
     let mut closed_model = host
-        .load_published(repeated, &ledger, snapshot, bytes, &artifact_owner, /*now*/ 50)
+        .load_published(
+            repeated,
+            &ledger,
+            snapshot,
+            bytes,
+            &artifact_owner,
+            /*now*/ 50,
+        )
         .await
         .unwrap();
     let current_path = std::fs::read_dir(publication_fixture.directory.path().join("heads"))
@@ -766,9 +859,15 @@ async fn clean_agent_recall_replay_training_load_and_source_withdrawal() {
     let mut tampered = payload.clone();
     tampered[0] ^= 1;
     assert!(
-        host.load(candidate.clone(), &ledger, &registry, &tampered, /*now*/ 50)
-            .await
-            .is_err()
+        host.load(
+            candidate.clone(),
+            &ledger,
+            &registry,
+            &tampered,
+            /*now*/ 50
+        )
+        .await
+        .is_err()
     );
     let wrong_scope = AgentdSharedReplayHostV1::new(
         Arc::clone(&source),
@@ -779,7 +878,13 @@ async fn clean_agent_recall_replay_training_load_and_source_withdrawal() {
     .unwrap();
     assert!(
         wrong_scope
-            .train(replay.policy_id(), &ledger, &data, profile(/*generation*/ 1), /*now*/ 50)
+            .train(
+                replay.policy_id(),
+                &ledger,
+                &data,
+                profile(/*generation*/ 1),
+                /*now*/ 50
+            )
             .await
             .is_err()
     );
@@ -795,7 +900,13 @@ async fn clean_agent_recall_replay_training_load_and_source_withdrawal() {
     .unwrap();
     assert!(
         wrong_workspace
-            .load(candidate.clone(), &ledger, &registry, &payload, /*now*/ 50)
+            .load(
+                candidate.clone(),
+                &ledger,
+                &registry,
+                &payload,
+                /*now*/ 50
+            )
             .await
             .is_err()
     );
@@ -878,9 +989,15 @@ async fn clean_agent_recall_replay_training_load_and_source_withdrawal() {
         .is_err()
     );
     assert!(
-        host.load(candidate.clone(), &ledger, &registry, &payload, /*now*/ 50)
-            .await
-            .is_err()
+        host.load(
+            candidate.clone(),
+            &ledger,
+            &registry,
+            &payload,
+            /*now*/ 50
+        )
+        .await
+        .is_err()
     );
     assert!(
         artifact_owner

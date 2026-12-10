@@ -135,7 +135,10 @@ async fn owner_adapter_exposes_pre_top_four_bounded_candidates() {
         .expect("cut");
     let snapshot_key = CognitiveSnapshotKeyV1::new(vector(&cut)).expect("snapshot key");
     let observation = store
-        .observe_memory_retrieval(&access, &RetrievalRequest::new("Beacon", /*now_unix_seconds*/ 200))
+        .observe_memory_retrieval(
+            &access,
+            &RetrievalRequest::new("Beacon", /*now_unix_seconds*/ 200),
+        )
         .await
         .expect("observation");
     assert_eq!(observation.batch().candidates.len(), 4);
@@ -250,7 +253,10 @@ async fn typed_kg_relations_route_to_exact_owner_channels_without_generic_relabe
         .expect("cut");
     let snapshot_key = CognitiveSnapshotKeyV1::new(vector(&cut)).expect("snapshot key");
     let observation = store
-        .observe_memory_retrieval(&access, &RetrievalRequest::new("Alpha", /*now_unix_seconds*/ 200))
+        .observe_memory_retrieval(
+            &access,
+            &RetrievalRequest::new("Alpha", /*now_unix_seconds*/ 200),
+        )
         .await
         .expect("observation");
 
@@ -358,7 +364,10 @@ async fn owner_adapter_rejects_observation_from_a_different_cut() {
         .expect("correct");
 
     let observation = store
-        .observe_memory_retrieval(&access, &RetrievalRequest::new("Beacon", /*now_unix_seconds*/ 200))
+        .observe_memory_retrieval(
+            &access,
+            &RetrievalRequest::new("Beacon", /*now_unix_seconds*/ 200),
+        )
         .await
         .expect("new observation");
     let snapshot_key = CognitiveSnapshotKeyV1::new(vector(&cut)).expect("old snapshot key");

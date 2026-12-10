@@ -155,7 +155,11 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
     let binding = WorkspaceBinding::new(workspace.clone(), &fleet_root)?;
     let manifest = AgentManifest::new(owner.clone(), binding, ResourceBudget::local_default())?;
     let record = registry.register(manifest)?;
-    registry.compare_and_transition(&owner, /*expected_generation*/ 0, AgentLifecycle::Starting)?;
+    registry.compare_and_transition(
+        &owner,
+        /*expected_generation*/ 0,
+        AgentLifecycle::Starting,
+    )?;
 
     let config = AgentdConfig::load(
         fleet_path,

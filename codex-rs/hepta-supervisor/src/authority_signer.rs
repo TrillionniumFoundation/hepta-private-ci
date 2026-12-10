@@ -349,7 +349,11 @@ mod tests {
             .evaluate_trajectory("authority-cli-fixture")
             .expect("evaluate");
         runtime
-            .propose_artifact("authority-cli-artifact", "authority-cli-fixture", /*generation*/ 1)
+            .propose_artifact(
+                "authority-cli-artifact",
+                "authority-cli-fixture",
+                /*generation*/ 1,
+            )
             .expect("artifact")
     }
 
@@ -413,15 +417,23 @@ mod tests {
         )
         .expect("verifier");
         verifier
-            .verify(&envelope, &artifact, /*ope*/ None, /*now_unix_seconds*/ 150, /*expected_runtime_generation*/ 0, /*expected_predecessor_artifact_sha256*/ None)
+            .verify(
+                &envelope, &artifact, /*ope*/ None, /*now_unix_seconds*/ 150,
+                /*expected_runtime_generation*/ 0,
+                /*expected_predecessor_artifact_sha256*/ None,
+            )
             .expect("verify envelope");
     }
 
     #[test]
     fn request_boundary_signs_and_verifies_production_grant() {
         let artifact = fixture_artifact();
-        let h7_signer = H7ArtifactSigner::new("external-h7", /*signer_epoch*/ 4, SigningKey::from_bytes(&[7; 32]))
-            .expect("h7 signer");
+        let h7_signer = H7ArtifactSigner::new(
+            "external-h7",
+            /*signer_epoch*/ 4,
+            SigningKey::from_bytes(&[7; 32]),
+        )
+        .expect("h7 signer");
         let h7_envelope = h7_signer
             .sign(
                 &artifact,

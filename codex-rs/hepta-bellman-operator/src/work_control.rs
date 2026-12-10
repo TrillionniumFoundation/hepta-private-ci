@@ -104,16 +104,25 @@ mod tests {
 
     #[test]
     fn cancellation_is_monotonic() {
-        let (control, cancellation) = WorkControlV1::new(/*max_duration_millis*/ 1_000, /*max_operations*/ 10).unwrap();
+        let (control, cancellation) = WorkControlV1::new(
+            /*max_duration_millis*/ 1_000, /*max_operations*/ 10,
+        )
+        .unwrap();
         control.checkpoint(/*completed_operations*/ 10).unwrap();
         cancellation.cancel();
-        assert_eq!(control.checkpoint(/*completed_operations*/ 0), Err(WorkControlError::Cancelled));
+        assert_eq!(
+            control.checkpoint(/*completed_operations*/ 0),
+            Err(WorkControlError::Cancelled)
+        );
         assert!(cancellation.is_cancelled());
     }
 
     #[test]
     fn operation_budget_is_enforced() {
-        let (control, _) = WorkControlV1::new(/*max_duration_millis*/ 1_000, /*max_operations*/ 10).unwrap();
+        let (control, _) = WorkControlV1::new(
+            /*max_duration_millis*/ 1_000, /*max_operations*/ 10,
+        )
+        .unwrap();
         assert_eq!(
             control.checkpoint(/*completed_operations*/ 11),
             Err(WorkControlError::OperationBudgetExceeded)

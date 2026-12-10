@@ -43,13 +43,22 @@ fn compact_checkpoint(fence: CompactFence) -> (CompactCheckpoint, CompactParentS
     let checkpoint = CompactCheckpoint::new(
         "checkpoint:h7-recovery",
         CompactLease::from_snapshot(snapshot.clone()),
-        vec![CompactProtectedRef::new("ref:h7-recovery", "approval", /*required*/ true).expect("protected ref")],
+        vec![
+            CompactProtectedRef::new("ref:h7-recovery", "approval", /*required*/ true)
+                .expect("protected ref"),
+        ],
         CompactSummaryReceipt::new(
             digest("summary:h7-recovery"),
             digest("model:h7-recovery"),
             digest("policy:h7-recovery"),
         ),
-        CompactLossReport::new(Vec::new(), /*omitted_span_count*/ 0, Vec::new(), /*semantic_loss_score_ppm*/ 0).expect("loss report"),
+        CompactLossReport::new(
+            Vec::new(),
+            /*omitted_span_count*/ 0,
+            Vec::new(),
+            /*semantic_loss_score_ppm*/ 0,
+        )
+        .expect("loss report"),
         /*checkpoint_revision*/ 0,
     )
     .expect("compact checkpoint");
@@ -72,7 +81,13 @@ async fn prepared() -> (
     let store = CognitiveStore::open(&fleet.layout().agent(&owner))
         .await
         .expect("store");
-    let fence = CompactFence::new(/*authority_epoch*/ 31, /*owner_epoch*/ 37, /*generation*/ 1, "h7-trajectory-fence").expect("fence");
+    let fence = CompactFence::new(
+        /*authority_epoch*/ 31,
+        /*owner_epoch*/ 37,
+        /*generation*/ 1,
+        "h7-trajectory-fence",
+    )
+    .expect("fence");
     let lease = store
         .acquire_host_bound_lease(
             "lease:h7-trajectory",
@@ -116,7 +131,13 @@ async fn prepared_with_ttl(
     let store = CognitiveStore::open(&fleet.layout().agent(&owner))
         .await
         .expect("store");
-    let fence = CompactFence::new(/*authority_epoch*/ 31, /*owner_epoch*/ 37, /*generation*/ 1, "h7-trajectory-expiring-fence").expect("fence");
+    let fence = CompactFence::new(
+        /*authority_epoch*/ 31,
+        /*owner_epoch*/ 37,
+        /*generation*/ 1,
+        "h7-trajectory-expiring-fence",
+    )
+    .expect("fence");
     let expires_at = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .expect("clock")
@@ -554,7 +575,9 @@ async fn head_scoped_expired_terminal_gate_survives_store_reopen() {
     .expect("complete terminal witness");
     assert_eq!(witness.terminal_event_seq, 2);
     let recovered = reopened
-        .reopen_host_bound_lease(head, /*authority_epoch*/ 31, /*owner_epoch*/ 37, expiry)
+        .reopen_host_bound_lease(
+            head, /*authority_epoch*/ 31, /*owner_epoch*/ 37, expiry,
+        )
         .await
         .expect("reopen expired head for timeout CAS");
     let rolled_back = recovered.expire_lease().await.expect("timeout CAS");
@@ -613,7 +636,13 @@ async fn bound_read_rejects_terminal_trajectory_from_prior_lease_head() {
         .await
         .expect("acquire generation two")
         .into_handle();
-    let fence = CompactFence::new(/*authority_epoch*/ 31, /*owner_epoch*/ 38, /*generation*/ 2, "h7-trajectory-fence-2").expect("fence");
+    let fence = CompactFence::new(
+        /*authority_epoch*/ 31,
+        /*owner_epoch*/ 38,
+        /*generation*/ 2,
+        "h7-trajectory-fence-2",
+    )
+    .expect("fence");
     let next_executor = store
         .open_local_compact_executor_bound("journal:h7-trajectory-2", fence, &next)
         .await
@@ -667,7 +696,13 @@ async fn trajectory_rejects_mixed_generation_event_chain() {
         .await
         .expect("acquire generation two")
         .into_handle();
-    let fence = CompactFence::new(/*authority_epoch*/ 31, /*owner_epoch*/ 38, /*generation*/ 2, "h7-trajectory-fence-2").expect("fence");
+    let fence = CompactFence::new(
+        /*authority_epoch*/ 31,
+        /*owner_epoch*/ 38,
+        /*generation*/ 2,
+        "h7-trajectory-fence-2",
+    )
+    .expect("fence");
     let next_executor = store
         .open_local_compact_executor_bound("journal:h7-trajectory-2", fence, &next)
         .await

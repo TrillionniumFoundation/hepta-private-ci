@@ -204,7 +204,12 @@ fn request_set(payloads: usize) -> (crate::PlannerDecisionEnvelopeV1, GrantReque
         uncertainty_digest: digest("uncertainty"),
         disposition: PlanningEvaluationDispositionV1::UniqueParetoRecommendation,
     }));
-    let receipt = must(finalize_plan(&snapshot, &prepared, &evaluation, /*now_micros*/ 1_025));
+    let receipt = must(finalize_plan(
+        &snapshot,
+        &prepared,
+        &evaluation,
+        /*now_micros*/ 1_025,
+    ));
     let requests = must(request_execution_grants(
         &snapshot, &prepared, &receipt, /*now_micros*/ 1_050,
     ));

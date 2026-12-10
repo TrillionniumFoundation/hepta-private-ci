@@ -62,7 +62,11 @@ fn commitment_mutations() -> Vec<fn(&mut Binding)> {
 #[test]
 fn original_signature_cannot_authorize_a_changed_relation_commitment() {
     let root = tempfile::tempdir().expect("test root");
-    let (_owner, signing) = learning(&root.path().join("ledger"), WitnessMode::Writable, /*now*/ 100_000);
+    let (_owner, signing) = learning(
+        &root.path().join("ledger"),
+        WitnessMode::Writable,
+        /*now*/ 100_000,
+    );
     let original = binding();
     let bytes = payload(&original).expect("valid signing material");
     let role = LearningEvidenceRoleV1::Generator;
@@ -93,7 +97,11 @@ fn original_signature_cannot_authorize_a_changed_relation_commitment() {
 #[test]
 fn variable_length_identity_fields_cannot_alias_or_escape_the_domain() {
     let root = tempfile::tempdir().expect("test root");
-    let (_owner, signing) = learning(&root.path().join("ledger"), WitnessMode::Writable, /*now*/ 100_000);
+    let (_owner, signing) = learning(
+        &root.path().join("ledger"),
+        WitnessMode::Writable,
+        /*now*/ 100_000,
+    );
     let mut left = binding();
     left.final_use_binding.subject_id = "ab".into();
     left.final_use_binding.destination_id = "c".into();

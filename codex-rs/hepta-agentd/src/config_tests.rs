@@ -33,7 +33,11 @@ fn config_binds_exact_registered_agent_roots_and_workspace() {
         AgentManifest::new(agent_id.clone(), binding, resources.clone()).expect("valid manifest");
     let record = registry.register(manifest).expect("register agent");
     registry
-        .compare_and_transition(&agent_id, /*expected_generation*/ 0, AgentLifecycle::Starting)
+        .compare_and_transition(
+            &agent_id,
+            /*expected_generation*/ 0,
+            AgentLifecycle::Starting,
+        )
         .expect("start generation");
 
     let mut config = AgentdConfig::load(

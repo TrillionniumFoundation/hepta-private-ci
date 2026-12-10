@@ -34,15 +34,24 @@ fn fixed_abi_round_trips_without_executable_payload() {
     let frame = click(/*sequence*/ 1).encode().expect("encode");
     assert_eq!(frame.len(), ACTION_FRAME_BYTES_V1);
     assert!(frame[ACTION_PAYLOAD_OFFSET + 40..].iter().all(|b| *b == 0));
-    assert_eq!(ActionFrameV1::decode(&frame).expect("decode"), click(/*sequence*/ 1));
+    assert_eq!(
+        ActionFrameV1::decode(&frame).expect("decode"),
+        click(/*sequence*/ 1)
+    );
 }
 
 #[test]
 fn queue_is_bounded_and_sequence_fenced() {
     let mut queue = SharedMemoryQueueV1::new(verifier(), /*capacity*/ 1).expect("queue");
     queue.push(click(/*sequence*/ 1)).expect("first");
-    assert_eq!(queue.push(click(/*sequence*/ 3)), Err(ActionErrorV1::SequenceMismatch));
-    assert_eq!(queue.push(click(/*sequence*/ 2)), Err(ActionErrorV1::QueueFull));
+    assert_eq!(
+        queue.push(click(/*sequence*/ 3)),
+        Err(ActionErrorV1::SequenceMismatch)
+    );
+    assert_eq!(
+        queue.push(click(/*sequence*/ 2)),
+        Err(ActionErrorV1::QueueFull)
+    );
     assert_eq!(queue.pop().expect("pop").frame(), &click(/*sequence*/ 1));
     queue.push(click(/*sequence*/ 2)).expect("second");
 }
@@ -166,12 +175,18 @@ fn batch_preserves_prefix_and_sequence_after_a_late_rejection() {
         Err(ActionErrorV1::SequenceMismatch)
     );
     assert_eq!(
-        queue.push_batch(&[click(/*sequence*/ 2), click(/*sequence*/ 3), click(/*sequence*/ 4)]),
+        queue.push_batch(&[
+            click(/*sequence*/ 2),
+            click(/*sequence*/ 3),
+            click(/*sequence*/ 4)
+        ]),
         Err(ActionErrorV1::QueueFull)
     );
     assert_eq!(queue.len(), 1);
 
-    queue.push_batch(&[click(/*sequence*/ 2), click(/*sequence*/ 3)]).expect("retry");
+    queue
+        .push_batch(&[click(/*sequence*/ 2), click(/*sequence*/ 3)])
+        .expect("retry");
     for sequence in 1..=3 {
         assert_eq!(
             queue.pop().expect("verified frame").frame(),
@@ -235,12 +250,19 @@ fn malformed_padding_and_digest_are_rejected() {
 
 #[test]
 fn compiled_plan_is_proposal_only_and_sequence_bound() {
-    let proposal = propose_compiled_use_v1(verifier(), vec![click(/*sequence*/ 1), click(/*sequence*/ 2)]).expect("proposal");
+    let proposal = propose_compiled_use_v1(
+        verifier(),
+        vec![click(/*sequence*/ 1), click(/*sequence*/ 2)],
+    )
+    .expect("proposal");
     assert_eq!(proposal.actions.len(), 2);
     assert!(!proposal.authority.grants_any());
     assert!(!proposal.proposal_digest.is_zero());
     assert_eq!(
-        propose_compiled_use_v1(verifier(), vec![click(/*sequence*/ 1), click(/*sequence*/ 3)]),
+        propose_compiled_use_v1(
+            verifier(),
+            vec![click(/*sequence*/ 1), click(/*sequence*/ 3)]
+        ),
         Err(ActionErrorV1::SequenceMismatch)
     );
     verify_compiled_use_proposal_v1(verifier(), &proposal).expect("verify proposal");
@@ -259,6 +281,8 @@ fn compiled_plan_is_proposal_only_and_sequence_bound() {
 #[test]
 fn default_sandbox_never_executes() {
     let mut sandbox = DenyByDefaultSandboxV1;
-    let verified = verifier().verify_and_bind(&click(/*sequence*/ 1)).expect("verified");
+    let verified = verifier()
+        .verify_and_bind(&click(/*sequence*/ 1))
+        .expect("verified");
     assert_eq!(sandbox.submit(verified), Err(SandboxErrorV1::NotConfigured));
 }

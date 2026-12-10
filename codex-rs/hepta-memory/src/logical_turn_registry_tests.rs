@@ -43,7 +43,13 @@ fn attempt(
     generation: u64,
     expiry: u64,
 ) -> LogicalTurnAttemptRequest {
-    attempt_with_owner_epoch(suffix, lease_suffix, /*owner_epoch*/ 1, generation, expiry)
+    attempt_with_owner_epoch(
+        suffix,
+        lease_suffix,
+        /*owner_epoch*/ 1,
+        generation,
+        expiry,
+    )
 }
 
 fn attempt_with_owner_epoch(
@@ -140,7 +146,12 @@ async fn logical_turn_inspection_classifies_active_and_expired_evidence() {
     let temp = TempDir::new().expect("temp dir");
     let store = opened_store(&temp, /*number*/ 192).await;
     let request = logical_request();
-    let active = attempt("inspect-active", "inspect-active", /*generation*/ 1, now() + 3_600);
+    let active = attempt(
+        "inspect-active",
+        "inspect-active",
+        /*generation*/ 1,
+        now() + 3_600,
+    );
     store
         .reserve_or_replay_logical_turn(request.clone(), active.clone())
         .await
@@ -173,7 +184,12 @@ async fn logical_turn_inspection_classifies_active_and_expired_evidence() {
 
     let temp_expired = TempDir::new().expect("expired temp dir");
     let expired_store = opened_store(&temp_expired, /*number*/ 193).await;
-    let expired = attempt("inspect-expired", "inspect-expired", /*generation*/ 1, /*expiry*/ 1);
+    let expired = attempt(
+        "inspect-expired",
+        "inspect-expired",
+        /*generation*/ 1,
+        /*expiry*/ 1,
+    );
     expired_store
         .reserve_or_replay_logical_turn(request.clone(), expired.clone())
         .await
@@ -220,7 +236,12 @@ async fn logical_turn_inspection_reports_conflict_and_terminal_lease() {
     let temp = TempDir::new().expect("temp dir");
     let store = opened_store(&temp, /*number*/ 194).await;
     let request = logical_request();
-    let physical = attempt("inspect-terminal", "inspect-terminal", /*generation*/ 1, now() + 3_600);
+    let physical = attempt(
+        "inspect-terminal",
+        "inspect-terminal",
+        /*generation*/ 1,
+        now() + 3_600,
+    );
     store
         .reserve_or_replay_logical_turn(request.clone(), physical.clone())
         .await
@@ -308,7 +329,12 @@ async fn logical_turn_inspection_observes_fresh_head_after_takeover() {
     let left = opened_store(&temp, /*number*/ 195).await;
     let right = opened_store(&temp, /*number*/ 195).await;
     let request = logical_request();
-    let old = attempt("inspect-old", "inspect-old", /*generation*/ 1, /*expiry*/ 1);
+    let old = attempt(
+        "inspect-old",
+        "inspect-old",
+        /*generation*/ 1,
+        /*expiry*/ 1,
+    );
     left.reserve_or_replay_logical_turn(request.clone(), old.clone())
         .await
         .expect("old reservation");
@@ -320,7 +346,13 @@ async fn logical_turn_inspection_observes_fresh_head_after_takeover() {
         before.disposition,
         LogicalTurnInspectionDisposition::ExpiredZeroEvidence
     );
-    let successor = attempt_with_owner_epoch("inspect-new", "inspect-new", /*owner_epoch*/ 1, /*generation*/ 1, now() + 3_600);
+    let successor = attempt_with_owner_epoch(
+        "inspect-new",
+        "inspect-new",
+        /*owner_epoch*/ 1,
+        /*generation*/ 1,
+        now() + 3_600,
+    );
     left.reserve_or_replay_logical_turn(request.clone(), successor.clone())
         .await
         .expect("takeover");
@@ -369,7 +401,12 @@ async fn physical_attempt_identity_cannot_alias_another_logical_turn() {
     let temp = TempDir::new().expect("temp dir");
     let store = opened_store(&temp, /*number*/ 189).await;
     let first_request = logical_request();
-    let first_attempt = attempt("alias-first", "alias-shared", /*generation*/ 1, now() + 3_600);
+    let first_attempt = attempt(
+        "alias-first",
+        "alias-shared",
+        /*generation*/ 1,
+        now() + 3_600,
+    );
     store
         .reserve_or_replay_logical_turn(first_request, first_attempt)
         .await
@@ -384,7 +421,12 @@ async fn physical_attempt_identity_cannot_alias_another_logical_turn() {
     let result = store
         .reserve_or_replay_logical_turn(
             second_request,
-            attempt("alias-second", "alias-shared", /*generation*/ 1, now() + 3_600),
+            attempt(
+                "alias-second",
+                "alias-shared",
+                /*generation*/ 1,
+                now() + 3_600,
+            ),
         )
         .await
         .expect("alias result");
@@ -414,7 +456,13 @@ async fn expired_attempt_without_evidence_has_one_takeover_winner() {
         .expect("expired reservation");
     // Equal owner epochs are permitted for a same-generation, zero-evidence
     // retry; only a regressing epoch is rejected below.
-    let successor = attempt_with_owner_epoch("new", "new", /*owner_epoch*/ 1, /*generation*/ 1, now() + 3_600);
+    let successor = attempt_with_owner_epoch(
+        "new",
+        "new",
+        /*owner_epoch*/ 1,
+        /*generation*/ 1,
+        now() + 3_600,
+    );
     let result = store
         .reserve_or_replay_logical_turn(request, successor)
         .await
@@ -447,14 +495,26 @@ async fn expired_takeover_rejects_regressing_owner_epoch() {
     store
         .reserve_or_replay_logical_turn(
             request.clone(),
-            attempt_with_owner_epoch("epoch-old", "epoch-old", /*owner_epoch*/ 2, /*generation*/ 1, /*expiry*/ 1),
+            attempt_with_owner_epoch(
+                "epoch-old",
+                "epoch-old",
+                /*owner_epoch*/ 2,
+                /*generation*/ 1,
+                /*expiry*/ 1,
+            ),
         )
         .await
         .expect("expired reservation");
     let result = store
         .reserve_or_replay_logical_turn(
             request,
-            attempt_with_owner_epoch("epoch-new", "epoch-new", /*owner_epoch*/ 1, /*generation*/ 1, now() + 3_600),
+            attempt_with_owner_epoch(
+                "epoch-new",
+                "epoch-new",
+                /*owner_epoch*/ 1,
+                /*generation*/ 1,
+                now() + 3_600,
+            ),
         )
         .await
         .expect("epoch conflict");
@@ -471,12 +531,23 @@ async fn takeover_reopens_with_historical_witness_and_fences_old_handle() {
     let temp = TempDir::new().expect("temp dir");
     let store = opened_store(&temp, /*number*/ 185).await;
     let request = logical_request();
-    let expired = attempt("reopen-old", "reopen-old", /*generation*/ 1, /*expiry*/ 1);
+    let expired = attempt(
+        "reopen-old",
+        "reopen-old",
+        /*generation*/ 1,
+        /*expiry*/ 1,
+    );
     store
         .reserve_or_replay_logical_turn(request.clone(), expired.clone())
         .await
         .expect("expired reservation");
-    let successor = attempt_with_owner_epoch("reopen-new", "reopen-new", /*owner_epoch*/ 2, /*generation*/ 1, now() + 3_600);
+    let successor = attempt_with_owner_epoch(
+        "reopen-new",
+        "reopen-new",
+        /*owner_epoch*/ 2,
+        /*generation*/ 1,
+        now() + 3_600,
+    );
     let takeover = store
         .reserve_or_replay_logical_turn(request.clone(), successor.clone())
         .await
@@ -532,7 +603,12 @@ async fn identity_payload_mismatch_is_a_conflict_without_new_attempt() {
     let result = store
         .reserve_or_replay_logical_turn(
             scope_mismatch,
-            attempt("identity-scope", "identity-scope", /*generation*/ 1, now() + 3_600),
+            attempt(
+                "identity-scope",
+                "identity-scope",
+                /*generation*/ 1,
+                now() + 3_600,
+            ),
         )
         .await
         .expect("scope conflict result");
@@ -547,7 +623,12 @@ async fn identity_payload_mismatch_is_a_conflict_without_new_attempt() {
     let result = store
         .reserve_or_replay_logical_turn(
             binding_mismatch,
-            attempt("identity-binding", "identity-binding", /*generation*/ 1, now() + 3_600),
+            attempt(
+                "identity-binding",
+                "identity-binding",
+                /*generation*/ 1,
+                now() + 3_600,
+            ),
         )
         .await
         .expect("binding conflict result");
@@ -564,7 +645,12 @@ async fn takeover_fault_rolls_back_lease_and_registry_rows() {
     let temp = TempDir::new().expect("temp dir");
     let store = opened_store(&temp, /*number*/ 187).await;
     let request = logical_request();
-    let expired = attempt("fault-old", "fault-old", /*generation*/ 1, /*expiry*/ 1);
+    let expired = attempt(
+        "fault-old",
+        "fault-old",
+        /*generation*/ 1,
+        /*expiry*/ 1,
+    );
     store
         .reserve_or_replay_logical_turn(request.clone(), expired.clone())
         .await
@@ -581,7 +667,13 @@ async fn takeover_fault_rolls_back_lease_and_registry_rows() {
     let failed = store
         .reserve_or_replay_logical_turn(
             request.clone(),
-            attempt_with_owner_epoch("fault-new", "fault-new", /*owner_epoch*/ 2, /*generation*/ 1, now() + 3_600),
+            attempt_with_owner_epoch(
+                "fault-new",
+                "fault-new",
+                /*owner_epoch*/ 2,
+                /*generation*/ 1,
+                now() + 3_600,
+            ),
         )
         .await;
     assert!(failed.is_err());
@@ -615,7 +707,13 @@ async fn takeover_fault_rolls_back_lease_and_registry_rows() {
     let takeover = store
         .reserve_or_replay_logical_turn(
             request,
-            attempt_with_owner_epoch("fault-new", "fault-new", /*owner_epoch*/ 2, /*generation*/ 1, now() + 3_600),
+            attempt_with_owner_epoch(
+                "fault-new",
+                "fault-new",
+                /*owner_epoch*/ 2,
+                /*generation*/ 1,
+                now() + 3_600,
+            ),
         )
         .await
         .expect("retry takeover");
@@ -666,7 +764,12 @@ async fn evidence_blocks_expired_takeover() {
     let temp = TempDir::new().expect("temp dir");
     let store = opened_store(&temp, /*number*/ 183).await;
     let request = logical_request();
-    let expired = attempt("evidence-old", "evidence-old", /*generation*/ 1, /*expiry*/ 1);
+    let expired = attempt(
+        "evidence-old",
+        "evidence-old",
+        /*generation*/ 1,
+        /*expiry*/ 1,
+    );
     store
         .reserve_or_replay_logical_turn(request.clone(), expired.clone())
         .await
@@ -692,7 +795,12 @@ async fn evidence_blocks_expired_takeover() {
     let result = store
         .reserve_or_replay_logical_turn(
             request,
-            attempt("evidence-new", "evidence-new", /*generation*/ 1, now() + 3_600),
+            attempt(
+                "evidence-new",
+                "evidence-new",
+                /*generation*/ 1,
+                now() + 3_600,
+            ),
         )
         .await
         .expect("blocked result");
@@ -711,8 +819,18 @@ async fn concurrent_reservations_have_one_acquired_and_one_existing() {
     let left_store = opened_store(&temp, /*number*/ 184).await;
     let right_store = opened_store(&temp, /*number*/ 184).await;
     let request = logical_request();
-    let left = attempt("concurrent-left", "concurrent-left", /*generation*/ 1, now() + 3_600);
-    let right = attempt("concurrent-right", "concurrent-right", /*generation*/ 1, now() + 3_600);
+    let left = attempt(
+        "concurrent-left",
+        "concurrent-left",
+        /*generation*/ 1,
+        now() + 3_600,
+    );
+    let right = attempt(
+        "concurrent-right",
+        "concurrent-right",
+        /*generation*/ 1,
+        now() + 3_600,
+    );
     let (first, second) = tokio::join!(
         left_store.reserve_or_replay_logical_turn(request.clone(), left),
         right_store.reserve_or_replay_logical_turn(request, right),

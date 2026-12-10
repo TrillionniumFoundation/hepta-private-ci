@@ -143,7 +143,12 @@ fn bounded_scalar_types_reject_invalid_wire_values() {
         PolicyGeneration::new(/*value*/ 0),
         Err(BoundedValueError::ZeroPolicyGeneration)
     );
-    assert_eq!(PolicyGeneration::new(/*value*/ 9).expect("generation").get(), 9);
+    assert_eq!(
+        PolicyGeneration::new(/*value*/ 9)
+            .expect("generation")
+            .get(),
+        9
+    );
 }
 
 #[test]

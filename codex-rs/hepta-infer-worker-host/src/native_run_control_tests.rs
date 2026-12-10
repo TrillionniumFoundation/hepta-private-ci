@@ -54,7 +54,9 @@ fn admission() -> NativeAdmission {
 async fn reopened_dispatch_and_completed_duplicate_never_connect_to_provider() {
     let (driver, path) = fixture("reopen");
     let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
-    control.reserve_native(request(&driver), /*maximum_in_flight*/ 1).unwrap();
+    control
+        .reserve_native(request(&driver), /*maximum_in_flight*/ 1)
+        .unwrap();
     control
         .dispatch_native(
             "r1",
@@ -208,7 +210,9 @@ async fn reopened_explicit_dispatch_rejection_never_connects_or_becomes_unknown(
 
     let (driver, path) = fixture("rejected-reopen");
     let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
-    control.reserve_native(request(&driver), /*maximum_in_flight*/ 1).unwrap();
+    control
+        .reserve_native(request(&driver), /*maximum_in_flight*/ 1)
+        .unwrap();
     control
         .dispatch_native(
             "r1",
@@ -274,15 +278,24 @@ async fn reopened_explicit_dispatch_rejection_never_connects_or_becomes_unknown(
 #[test]
 fn intelligence_handoff_is_committed_to_native_admission_identity() {
     let socket = std::path::Path::new("/tmp/native-owner.sock");
-    let none = native_source_payload_digest("prompt", &None, socket, /*timeout_ms*/ 5000, /*intelligence*/ None).unwrap();
+    let none = native_source_payload_digest(
+        "prompt", &None, socket, /*timeout_ms*/ 5000, /*intelligence*/ None,
+    )
+    .unwrap();
     let original = NativeIntelligenceRunBinding {
         run_id: "intelligence-run".to_string(),
         expected_revision: 2,
         context_digest: "a".repeat(64),
         envelope_digest: "b".repeat(64),
     };
-    let bound =
-        native_source_payload_digest("prompt", &None, socket, /*timeout_ms*/ 5000, Some(&original)).unwrap();
+    let bound = native_source_payload_digest(
+        "prompt",
+        &None,
+        socket,
+        /*timeout_ms*/ 5000,
+        Some(&original),
+    )
+    .unwrap();
     assert_ne!(none, bound);
     for field in 0..4 {
         let mut changed = original.clone();
@@ -294,7 +307,14 @@ fn intelligence_handoff_is_committed_to_native_admission_identity() {
         }
         assert_ne!(
             bound,
-            native_source_payload_digest("prompt", &None, socket, /*timeout_ms*/ 5000, Some(&changed)).unwrap()
+            native_source_payload_digest(
+                "prompt",
+                &None,
+                socket,
+                /*timeout_ms*/ 5000,
+                Some(&changed)
+            )
+            .unwrap()
         );
     }
     assert_eq!(

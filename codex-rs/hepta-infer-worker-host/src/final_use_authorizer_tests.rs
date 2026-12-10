@@ -109,7 +109,14 @@ async fn forged_grant_never_reaches_effect_entry() -> Result<()> {
         trusted.verifying_key().to_bytes(),
     ))?;
     let server = tokio::spawn(async move {
-        serve_once(&listener, Some(&forged), revocations(/*revision*/ 1, &[]), /*nonce*/ 8, /*denial_reason*/ None).await
+        serve_once(
+            &listener,
+            Some(&forged),
+            revocations(/*revision*/ 1, &[]),
+            /*nonce*/ 8,
+            /*denial_reason*/ None,
+        )
+        .await
     });
 
     if authorizer.claim(binding(/*label*/ 21)).await.is_ok() {
@@ -242,7 +249,13 @@ pub(crate) async fn independent_test_authorizer(
         for nonce in 1..=expected_claims {
             timeout(
                 Duration::from_secs(30),
-                serve_once(&listener, Some(&signer), revocations(/*revision*/ 1, &[]), nonce, /*denial_reason*/ None),
+                serve_once(
+                    &listener,
+                    Some(&signer),
+                    revocations(/*revision*/ 1, &[]),
+                    nonce,
+                    /*denial_reason*/ None,
+                ),
             )
             .await
             .map_err(|_| "test issuer did not receive the expected claim")??;

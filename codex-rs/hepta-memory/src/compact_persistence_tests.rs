@@ -19,7 +19,10 @@ use crate::CompactSummaryReceipt;
 use crate::checkpoint_digest;
 
 fn fence() -> CompactFence {
-    CompactFence::new(/*authority_epoch*/ 3, /*owner_epoch*/ 8, /*generation*/ 19, "fence:19").expect("fence")
+    CompactFence::new(
+        /*authority_epoch*/ 3, /*owner_epoch*/ 8, /*generation*/ 19, "fence:19",
+    )
+    .expect("fence")
 }
 
 fn snapshot() -> CompactParentSnapshot {
@@ -44,7 +47,13 @@ fn checkpoint() -> CompactCheckpoint {
             Sha256Digest::for_bytes(b"model"),
             Sha256Digest::for_bytes(b"policy"),
         ),
-        CompactLossReport::new(vec!["event:29".to_string()], /*omitted_span_count*/ 1, Vec::new(), /*semantic_loss_score_ppm*/ 0).expect("loss"),
+        CompactLossReport::new(
+            vec!["event:29".to_string()],
+            /*omitted_span_count*/ 1,
+            Vec::new(),
+            /*semantic_loss_score_ppm*/ 0,
+        )
+        .expect("loss"),
         /*checkpoint_revision*/ 0,
     )
     .expect("checkpoint")
@@ -106,7 +115,11 @@ fn rehydration_witness_is_append_only_idempotent_and_replayable() {
         Ok(CompactPersistenceAppend::Replay { sequence: 3 })
     );
     assert!(matches!(
-        reopened.record_rehydration("op:rehydrate", &Sha256Digest::for_bytes(b"changed"), /*expected_revision*/ 0),
+        reopened.record_rehydration(
+            "op:rehydrate",
+            &Sha256Digest::for_bytes(b"changed"),
+            /*expected_revision*/ 0
+        ),
         Err(CompactPersistenceError::CasConflict(_))
     ));
 }
@@ -143,7 +156,10 @@ fn stale_parent_and_fence_are_rejected_before_append() {
         Err(CompactPersistenceError::CasConflict(_))
     ));
     let mut next = snapshot();
-    next.fence = CompactFence::new(/*authority_epoch*/ 3, /*owner_epoch*/ 8, /*generation*/ 20, "fence:20").expect("next fence");
+    next.fence = CompactFence::new(
+        /*authority_epoch*/ 3, /*owner_epoch*/ 8, /*generation*/ 20, "fence:20",
+    )
+    .expect("next fence");
     assert_eq!(
         journal.append_intent("op:fenced", &cp, &next),
         Err(CompactPersistenceError::StaleFence)

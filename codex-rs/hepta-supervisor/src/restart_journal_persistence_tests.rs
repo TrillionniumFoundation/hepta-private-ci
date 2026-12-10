@@ -161,7 +161,10 @@ fn visible_rename_after_directory_sync_failure_is_not_a_durable_acknowledgement(
     let path = dir.path().join(RESTART_JOURNAL_FILE);
     let visible = File::open(&path)?;
     let visible_identity = identity(&visible)?;
-    assert_eq!(read_restart_journal(dir.path())?, Some(companion(/*attempts*/ 1)?));
+    assert_eq!(
+        read_restart_journal(dir.path())?,
+        Some(companion(/*attempts*/ 1)?)
+    );
 
     let sync_attempted = Cell::new(false);
     let still_unknown = write_record_with_io(

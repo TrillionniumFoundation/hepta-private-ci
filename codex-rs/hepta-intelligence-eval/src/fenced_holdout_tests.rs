@@ -161,7 +161,11 @@ fn newer_generation_fences_out_the_old_writer() {
         "initialize",
     );
     let mut current = must(
-        FencedFinalHoldoutOwnerV1::recover(store, binding, fence("owner-b", /*generation*/ 2, "lease-b")),
+        FencedFinalHoldoutOwnerV1::recover(
+            store,
+            binding,
+            fence("owner-b", /*generation*/ 2, "lease-b"),
+        ),
         "take over",
     );
 
@@ -187,11 +191,19 @@ fn stale_or_same_generation_different_fence_cannot_take_over() {
     );
 
     assert!(matches!(
-        FencedFinalHoldoutOwnerV1::recover(store.clone(), binding, fence("owner-b", /*generation*/ 2, "lease-b"),),
+        FencedFinalHoldoutOwnerV1::recover(
+            store.clone(),
+            binding,
+            fence("owner-b", /*generation*/ 2, "lease-b"),
+        ),
         Err(FencedHoldoutError::StaleFence)
     ));
     assert!(matches!(
-        FencedFinalHoldoutOwnerV1::recover(store, binding, fence("owner-b", /*generation*/ 3, "lease-b"),),
+        FencedFinalHoldoutOwnerV1::recover(
+            store,
+            binding,
+            fence("owner-b", /*generation*/ 3, "lease-b"),
+        ),
         Err(FencedHoldoutError::StaleFence)
     ));
 }
@@ -219,7 +231,11 @@ fn indeterminate_write_poison_requires_recovery_and_preserves_history() {
     assert_eq!(owner.consume(&intended), Err(FencedHoldoutError::Poisoned));
 
     let mut recovered = must(
-        FencedFinalHoldoutOwnerV1::recover(store, binding, fence("owner-b", /*generation*/ 2, "lease-b")),
+        FencedFinalHoldoutOwnerV1::recover(
+            store,
+            binding,
+            fence("owner-b", /*generation*/ 2, "lease-b"),
+        ),
         "reconcile accepted unknown",
     );
     let head = recovered.head_digest();
@@ -245,7 +261,11 @@ fn state_digest_changes_on_fence_takeover_without_rewriting_journal_head() {
     let old_head = first.head_digest();
 
     let second = must(
-        FencedFinalHoldoutOwnerV1::recover(store, binding, fence("owner-b", /*generation*/ 2, "lease-b")),
+        FencedFinalHoldoutOwnerV1::recover(
+            store,
+            binding,
+            fence("owner-b", /*generation*/ 2, "lease-b"),
+        ),
         "take over",
     );
     assert_ne!(second.state_digest(), old_state);

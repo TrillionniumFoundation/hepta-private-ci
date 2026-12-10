@@ -248,7 +248,10 @@ fn abi_and_local_fallback_status_are_generation_bound_and_deny_all() {
 
     let abi = host.abi();
     assert_eq!(abi.len(), 3);
-    assert!(abi.iter().all(|entry| entry.generation == generation(/*value*/ 7)));
+    assert!(
+        abi.iter()
+            .all(|entry| entry.generation == generation(/*value*/ 7))
+    );
     assert_eq!(abi[0].input_ports, Vec::<StableId>::new());
     assert_eq!(abi[0].output_ports, vec![id("message.v1")]);
     assert!(abi.iter().all(|entry| entry.effect_scope.is_empty()));
@@ -322,8 +325,13 @@ fn migration_failure_rolls_back_and_preserves_predecessor() {
     assert_eq!(host.generation(), generation(/*value*/ 7));
     assert_eq!(host.statuses(), before);
     assert!(
-        host.dispatch_once(generation(/*value*/ 7), &id("source"), /*output_port*/ 0, b"still-live")
-            .is_ok()
+        host.dispatch_once(
+            generation(/*value*/ 7),
+            &id("source"),
+            /*output_port*/ 0,
+            b"still-live"
+        )
+        .is_ok()
     );
 }
 
@@ -383,14 +391,24 @@ fn successor_generation_replaces_a_read_only_organ_and_fences_old_dispatch() {
         .expect("cutover");
     assert_eq!(host.generation(), generation(/*value*/ 8));
     assert_eq!(
-        host.dispatch_once(generation(/*value*/ 7), &id("source"), /*output_port*/ 0, b"old"),
+        host.dispatch_once(
+            generation(/*value*/ 7),
+            &id("source"),
+            /*output_port*/ 0,
+            b"old"
+        ),
         Err(OrganRuntimeError::GenerationMismatch {
             expected: generation(/*value*/ 8),
             actual: generation(/*value*/ 7)
         }),
     );
     let deliveries = host
-        .dispatch_once(generation(/*value*/ 8), &id("source"), /*output_port*/ 0, b"new")
+        .dispatch_once(
+            generation(/*value*/ 8),
+            &id("source"),
+            /*output_port*/ 0,
+            b"new",
+        )
         .expect("new route");
     assert_eq!(
         deliveries
@@ -422,8 +440,13 @@ fn candidate_start_failure_preserves_the_predecessor() {
     ));
     assert_eq!(host.statuses(), before);
     assert!(
-        host.dispatch_once(generation(/*value*/ 7), &id("source"), /*output_port*/ 0, b"still-live")
-            .is_ok()
+        host.dispatch_once(
+            generation(/*value*/ 7),
+            &id("source"),
+            /*output_port*/ 0,
+            b"still-live"
+        )
+        .is_ok()
     );
 }
 
@@ -464,7 +487,12 @@ fn predecessor_stop_failure_blocks_publication_and_records_cleanup_faults() {
         ]
     );
     assert!(matches!(
-        host.dispatch_once(generation(/*value*/ 7), &id("source"), /*output_port*/ 0, b"cannot-route"),
+        host.dispatch_once(
+            generation(/*value*/ 7),
+            &id("source"),
+            /*output_port*/ 0,
+            b"cannot-route"
+        ),
         Err(OrganRuntimeError::OrganNotReady { .. })
     ));
 }
@@ -475,7 +503,12 @@ fn starts_routes_and_stops_in_graph_order_without_authority() {
     let mut host = new_host(graph(), handlers(&events));
     start_host(&mut host);
 
-    let deliveries = match host.dispatch_once(generation(/*value*/ 7), &id("source"), /*output_port*/ 0, b"request") {
+    let deliveries = match host.dispatch_once(
+        generation(/*value*/ 7),
+        &id("source"),
+        /*output_port*/ 0,
+        b"request",
+    ) {
         Ok(deliveries) => deliveries,
         Err(error) => panic!("dispatch: {error}"),
     };
@@ -538,7 +571,12 @@ fn handler_fault_quarantines_and_next_dispatch_preflights_every_target() {
     let before = event_log(&events).clone();
 
     assert!(matches!(
-        host.dispatch_once(generation(/*value*/ 8), &id("source"), /*output_port*/ 0, b"request"),
+        host.dispatch_once(
+            generation(/*value*/ 8),
+            &id("source"),
+            /*output_port*/ 0,
+            b"request"
+        ),
         Err(OrganRuntimeError::GenerationMismatch { .. })
     ));
     assert!(matches!(
@@ -553,13 +591,23 @@ fn handler_fault_quarantines_and_next_dispatch_preflights_every_target() {
     assert_eq!(*event_log(&events), before);
 
     assert!(matches!(
-        host.dispatch_once(generation(/*value*/ 7), &id("source"), /*output_port*/ 0, b"request"),
+        host.dispatch_once(
+            generation(/*value*/ 7),
+            &id("source"),
+            /*output_port*/ 0,
+            b"request"
+        ),
         Err(OrganRuntimeError::HandleFailed { delivered: 1, .. })
     ));
     let after_fault = event_log(&events).clone();
     assert_eq!(host.statuses()[2].state, HostedOrganStateV1::Quarantined);
     assert!(matches!(
-        host.dispatch_once(generation(/*value*/ 7), &id("source"), /*output_port*/ 0, b"request"),
+        host.dispatch_once(
+            generation(/*value*/ 7),
+            &id("source"),
+            /*output_port*/ 0,
+            b"request"
+        ),
         Err(OrganRuntimeError::OrganNotReady { .. })
     ));
     assert_eq!(*event_log(&events), after_fault);
@@ -622,7 +670,12 @@ fn oversized_output_quarantines_the_handler() {
     start_host(&mut host);
 
     assert_eq!(
-        host.dispatch_once(generation(/*value*/ 7), &id("source"), /*output_port*/ 0, b"request"),
+        host.dispatch_once(
+            generation(/*value*/ 7),
+            &id("source"),
+            /*output_port*/ 0,
+            b"request"
+        ),
         Err(OrganRuntimeError::OutputTooLarge {
             organ: id("target.a"),
             actual: MAX_ORGAN_MESSAGE_BYTES + 1,
@@ -686,7 +739,12 @@ fn failed_state_restoration_quarantines_predecessor_dispatch() {
             .all(|s| s.state == HostedOrganStateV1::Quarantined)
     );
     assert!(matches!(
-        host.dispatch_once(generation(/*value*/ 7), &id("source"), /*output_port*/ 0, b"no"),
+        host.dispatch_once(
+            generation(/*value*/ 7),
+            &id("source"),
+            /*output_port*/ 0,
+            b"no"
+        ),
         Err(OrganRuntimeError::OrganNotReady { .. })
     ));
     assert_eq!(migration.rollbacks.len(), 1);
@@ -745,8 +803,13 @@ fn failed_predecessor_stop_preserves_the_rollback_error() {
     ));
     assert_eq!(host.generation(), generation(/*value*/ 7));
     assert!(
-        host.dispatch_once(generation(/*value*/ 7), &id("source"), /*output_port*/ 0, b"no")
-            .is_err()
+        host.dispatch_once(
+            generation(/*value*/ 7),
+            &id("source"),
+            /*output_port*/ 0,
+            b"no"
+        )
+        .is_err()
     );
 }
 
@@ -813,7 +876,11 @@ fn candidate_cleanup_precedes_state_restoration_even_when_callbacks_fail() {
         assert_eq!(host.generation(), generation(/*value*/ 7));
         assert_eq!(
             migration.rollbacks,
-            vec![(generation(/*value*/ 7), generation(/*value*/ 8), b"state-v1".to_vec())]
+            vec![(
+                generation(/*value*/ 7),
+                generation(/*value*/ 8),
+                b"state-v1".to_vec()
+            )]
         );
         if cleanup_fails || rollback_fails {
             assert!(
@@ -822,7 +889,12 @@ fn candidate_cleanup_precedes_state_restoration_even_when_callbacks_fail() {
                     .all(|status| status.state == HostedOrganStateV1::Quarantined)
             );
             assert!(matches!(
-                host.dispatch_once(generation(/*value*/ 7), &id("source"), /*output_port*/ 0, b"uncertain-cleanup"),
+                host.dispatch_once(
+                    generation(/*value*/ 7),
+                    &id("source"),
+                    /*output_port*/ 0,
+                    b"uncertain-cleanup"
+                ),
                 Err(OrganRuntimeError::OrganNotReady { .. })
             ));
         } else {
@@ -1096,7 +1168,12 @@ async fn stateful_feature_history_replace_failure_retire_preserves_effect_idempo
     let mut host = new_host(graph(), handlers(&events));
     start_host(&mut host);
     let baseline = host
-        .dispatch_once(generation(/*value*/ 7), &id("source"), /*output_port*/ 0, b"baseline")
+        .dispatch_once(
+            generation(/*value*/ 7),
+            &id("source"),
+            /*output_port*/ 0,
+            b"baseline",
+        )
         .expect("baseline dispatch");
     let baseline_unrelated = baseline
         .iter()
@@ -1143,8 +1220,13 @@ async fn stateful_feature_history_replace_failure_retire_preserves_effect_idempo
     assert_eq!(state.schema, 2);
     assert_eq!(state.value, 256);
     assert!(
-        host.dispatch_once(generation(/*value*/ 8), &id("source"), /*output_port*/ 0, b"after-failed-upgrade")
-            .is_ok()
+        host.dispatch_once(
+            generation(/*value*/ 8),
+            &id("source"),
+            /*output_port*/ 0,
+            b"after-failed-upgrade"
+        )
+        .is_ok()
     );
 
     state.fail_candidate = None;
@@ -1200,7 +1282,8 @@ async fn stateful_feature_history_replace_failure_retire_preserves_effect_idempo
 
     let mut forged = operation.clone();
     forged.payload_digest = Digest32::of_bytes(b"forged-payload");
-    let (wrong_authority, wrong_grant, _wrong_dir) = acceptance_authority(&forged, /*nonce*/ 31);
+    let (wrong_authority, wrong_grant, _wrong_dir) =
+        acceptance_authority(&forged, /*nonce*/ 31);
     assert!(
         store
             .authorize_dispatch(&wrong_authority, &wrong_grant, &claim)
@@ -1292,7 +1375,10 @@ async fn stateful_feature_history_replace_failure_retire_preserves_effect_idempo
     assert_eq!(metrics.active_operations, 0);
     assert_eq!(metrics.terminal_operations, 1);
     assert_eq!(
-        reopened.prune_terminal(u64::MAX, /*limit*/ 1).await.expect("prune"),
+        reopened
+            .prune_terminal(u64::MAX, /*limit*/ 1)
+            .await
+            .expect("prune"),
         1
     );
     assert!(matches!(
@@ -1333,20 +1419,35 @@ async fn stateful_feature_history_replace_failure_retire_preserves_effect_idempo
     assert!(state.retired);
 
     assert_eq!(
-        host.dispatch_once(generation(/*value*/ 9), &id("source"), /*output_port*/ 0, b"stale-generation"),
+        host.dispatch_once(
+            generation(/*value*/ 9),
+            &id("source"),
+            /*output_port*/ 0,
+            b"stale-generation"
+        ),
         Err(OrganRuntimeError::GenerationMismatch {
             expected: generation(/*value*/ 10),
             actual: generation(/*value*/ 9),
         })
     );
     assert_eq!(
-        host.dispatch_once(generation(/*value*/ 10), &id("target.a"), /*output_port*/ 0, b"retired"),
+        host.dispatch_once(
+            generation(/*value*/ 10),
+            &id("target.a"),
+            /*output_port*/ 0,
+            b"retired"
+        ),
         Err(OrganRuntimeError::UnknownSource {
             organ: id("target.a"),
         })
     );
     let current = host
-        .dispatch_once(generation(/*value*/ 10), &id("source"), /*output_port*/ 0, b"after-retirement")
+        .dispatch_once(
+            generation(/*value*/ 10),
+            &id("source"),
+            /*output_port*/ 0,
+            b"after-retirement",
+        )
         .expect("unrelated module remains live");
     assert_eq!(current.len(), 1);
     assert_eq!(current[0].target, id("target.b"));

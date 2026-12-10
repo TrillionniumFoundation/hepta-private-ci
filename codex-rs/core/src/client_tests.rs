@@ -1017,7 +1017,12 @@ fn ephemeral_provider_errors_remove_untrusted_diagnostics() {
         assert!(!format!("{redacted:?}").contains(SENTINEL));
         assert!(!format!("{redacted:?}").contains("safe-request"));
         assert!(!format!("{redacted:?}").contains("safe-ray"));
-        assert!(!redacted.to_error_event(/*message_prefix*/ None).message.contains(SENTINEL));
+        assert!(
+            !redacted
+                .to_error_event(/*message_prefix*/ None)
+                .message
+                .contains(SENTINEL)
+        );
     }
 
     let redacted = super::redact_ephemeral_provider_error(

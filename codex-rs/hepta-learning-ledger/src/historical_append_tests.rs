@@ -21,9 +21,18 @@ fn append_episode(writer: &mut LedgerWriter) -> Episode {
         LearningEvidenceRoleV1::Generator,
         &must(decision_signing_payload_v2(&decision)),
     );
-    let decision_receipt =
-        must(writer.append_decision(Digest32::ZERO, decision.clone(), &decision_evidence, /*now*/ 50));
-    let outcome = outcome("historical-outcome-record", "historical-outcome", /*predecessor*/ None, /*value*/ 100);
+    let decision_receipt = must(writer.append_decision(
+        Digest32::ZERO,
+        decision.clone(),
+        &decision_evidence,
+        /*now*/ 50,
+    ));
+    let outcome = outcome(
+        "historical-outcome-record",
+        "historical-outcome",
+        /*predecessor*/ None,
+        /*value*/ 100,
+    );
     let outcome_evidence = sign(
         writer.verifier(),
         "observer",
@@ -243,8 +252,12 @@ fn absent_conflicting_and_canonical_permutation_requests_follow_existing_identit
             &episode.decision_evidence
         ))
     );
-    let retry =
-        must(writer.append_decision(Digest32::ZERO, reordered, &episode.decision_evidence, /*now*/ 50));
+    let retry = must(writer.append_decision(
+        Digest32::ZERO,
+        reordered,
+        &episode.decision_evidence,
+        /*now*/ 50,
+    ));
     assert_eq!(retry.disposition, AppendDisposition::IdempotentReplay);
     let mut payload = episode.decision.clone();
     payload.support_digest = digest("substituted-support");
@@ -431,7 +444,12 @@ fn poisoned_witness_is_unreadable_and_reopen_keeps_last_commit_unacknowledged() 
         ))
     );
     assert!(matches!(
-        writer.append_outcome(acknowledged.chain_digest, outcome, &outcome_evidence, /*now*/ 91),
+        writer.append_outcome(
+            acknowledged.chain_digest,
+            outcome,
+            &outcome_evidence,
+            /*now*/ 91
+        ),
         Err(ProductionLedgerError::Evidence(_))
     ));
     assert_eq!(persistent_state(&mut writer), before);
@@ -521,7 +539,12 @@ fn source_withdrawal_and_signer_revocation_preserve_only_exact_historical_facts(
         &must(decision_signing_payload_v2(&episode.decision)),
     );
     assert!(matches!(
-        writer.append_decision(Digest32::ZERO, episode.decision.clone(), &fresh, /*now*/ 75),
+        writer.append_decision(
+            Digest32::ZERO,
+            episode.decision.clone(),
+            &fresh,
+            /*now*/ 75
+        ),
         Err(ProductionLedgerError::Evidence(
             SignedEvidenceError::Revoked
         ))

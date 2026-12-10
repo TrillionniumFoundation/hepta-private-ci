@@ -219,7 +219,9 @@ fn reject_missing_root_broken_edges_and_node_limit() {
     );
     let mut graph = test_graph();
     for i in 0..257 {
-        graph.nodes.insert(format!("extra-{i}"), terminal(/*utility*/ 0.0));
+        graph
+            .nodes
+            .insert(format!("extra-{i}"), terminal(/*utility*/ 0.0));
     }
     assert_eq!(
         evaluate_sngr_graph_shadow(&graph),
@@ -268,7 +270,9 @@ fn value_graph_depth_is_explicitly_bounded() {
 fn cached_unreachable_branches_still_count_towards_the_depth_limit() {
     let mut graph = test_graph();
     let last = format!("detached-{MAX_SNG_GRAPH_DEPTH:03}");
-    graph.nodes.insert("detached-000".to_owned(), terminal(/*utility*/ 0.0));
+    graph
+        .nodes
+        .insert("detached-000".to_owned(), terminal(/*utility*/ 0.0));
     for depth in 1..=MAX_SNG_GRAPH_DEPTH {
         let successor = format!("detached-{:03}", depth - 1);
         graph.nodes.insert(

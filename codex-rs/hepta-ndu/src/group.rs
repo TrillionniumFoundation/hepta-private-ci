@@ -155,7 +155,10 @@ pub fn decide_group_continuation_v1(
     trace: &GroupDecisionTraceV1,
     candidates: &[GroupContinuationCandidateV1],
 ) -> Result<GroupSystem2DecisionV1, GroupSystem2Error> {
-    Ok(assess_group_continuation(subject, trace, candidates, /*subject_binding_digest*/ None)?.decision)
+    Ok(assess_group_continuation(
+        subject, trace, candidates, /*subject_binding_digest*/ None,
+    )?
+    .decision)
 }
 
 /// Evaluate the advisory policy only when the declared owner binding matches.

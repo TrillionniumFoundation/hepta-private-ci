@@ -40,7 +40,10 @@ async fn store() -> (TempDir, AuthBusAuthorityStore) {
 async fn authorization_is_revision_bound_and_explicit_deny_grants_no_authority() {
     let (_root, store) = store().await;
     let created = store
-        .create_policy(policy(PolicyEffect::Allow), sample(/*revision*/ 1, /*wall_time_ms*/ 1_100))
+        .create_policy(
+            policy(PolicyEffect::Allow),
+            sample(/*revision*/ 1, /*wall_time_ms*/ 1_100),
+        )
         .await
         .expect("create policy");
     assert_eq!(created.revision, 1);
@@ -156,7 +159,9 @@ async fn trusted_time_floor_survives_reopen_and_failed_authorization() {
         Some(missing)
     );
     assert!(matches!(
-        store.observe_time(sample(/*revision*/ 12, /*wall_time_ms*/ 2_099)).await,
+        store
+            .observe_time(sample(/*revision*/ 12, /*wall_time_ms*/ 2_099))
+            .await,
         Err(AuthBusAuthorityError::ClockRollback)
     ));
 }

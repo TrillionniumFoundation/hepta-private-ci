@@ -1135,7 +1135,11 @@ async fn file_system_bounded_authorized_read_enforces_limit_without_prefix(
     let sandbox = read_only_sandbox(root);
 
     let exact = file_system
-        .read_file_bounded_authorized(&PathUri::from_host_native_path(&exact_path)?, &sandbox, /*max_bytes*/ 8)
+        .read_file_bounded_authorized(
+            &PathUri::from_host_native_path(&exact_path)?,
+            &sandbox,
+            /*max_bytes*/ 8,
+        )
         .await;
 
     let error = file_system

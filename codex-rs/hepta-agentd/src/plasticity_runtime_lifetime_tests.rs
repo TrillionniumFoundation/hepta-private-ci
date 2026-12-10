@@ -223,10 +223,18 @@ impl AgentdFixture {
         .expect("manifest");
         let record = registry.register(manifest).expect("register");
         registry
-            .compare_and_transition(&agent_id, /*expected_generation*/ 0, AgentLifecycle::Starting)
+            .compare_and_transition(
+                &agent_id,
+                /*expected_generation*/ 0,
+                AgentLifecycle::Starting,
+            )
             .expect("starting");
         registry
-            .compare_and_transition(&agent_id, /*expected_generation*/ 1, AgentLifecycle::Running)
+            .compare_and_transition(
+                &agent_id,
+                /*expected_generation*/ 1,
+                AgentLifecycle::Running,
+            )
             .expect("running");
         let identity = AgentdIdentity {
             agent_id,
@@ -248,8 +256,12 @@ impl AgentdFixture {
     }
 
     fn state(&self) -> Arc<AgentdState> {
-        let state =
-            AgentdState::new(self.identity.clone(), self.registry.clone(), /*event_capacity*/ 16).expect("state");
+        let state = AgentdState::new(
+            self.identity.clone(),
+            self.registry.clone(),
+            /*event_capacity*/ 16,
+        )
+        .expect("state");
         state.refresh_generation().expect("refresh running");
         state.mark_app_server_ready().expect("app ready");
         Arc::new(state)
@@ -919,8 +931,12 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
     let files = runtime_files(runtime_root.path());
     let ledger_binding = digest("ledger:binding");
 
-    let mut ledger =
-        DurableLedger::create(new_file(&files.ledger), ledger_binding, /*max_records*/ 32).expect("ledger create");
+    let mut ledger = DurableLedger::create(
+        new_file(&files.ledger),
+        ledger_binding,
+        /*max_records*/ 32,
+    )
+    .expect("ledger create");
     ledger
         .append_qualification(
             Digest32::ZERO,

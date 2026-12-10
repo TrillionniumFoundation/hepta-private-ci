@@ -59,8 +59,16 @@ fn manifest(
 
 fn genesis() -> CellParameterBundleV1 {
     let base = artifact("base");
-    let adapter = component("adapter-v1", CellComponentModeV1::Reinitialized, /*source*/ None);
-    let head = component("head-v1", CellComponentModeV1::Reinitialized, /*source*/ None);
+    let adapter = component(
+        "adapter-v1",
+        CellComponentModeV1::Reinitialized,
+        /*source*/ None,
+    );
+    let head = component(
+        "head-v1",
+        CellComponentModeV1::Reinitialized,
+        /*source*/ None,
+    );
     let mut bundle = CellParameterBundleV1 {
         bundle_id: id("bundle:cell:1"),
         identity: CellIdentityV1 {
@@ -91,7 +99,11 @@ fn successor(parent: &CellParameterBundleV1) -> CellParameterBundleV1 {
         CellComponentModeV1::Cloned,
         Some(parent.adapter.artifact.content_digest),
     );
-    let head = component("head-v2", CellComponentModeV1::Reinitialized, /*source*/ None);
+    let head = component(
+        "head-v2",
+        CellComponentModeV1::Reinitialized,
+        /*source*/ None,
+    );
     let mut bundle = CellParameterBundleV1 {
         bundle_id: id("bundle:cell:2"),
         identity: CellIdentityV1 {
@@ -392,7 +404,11 @@ fn rollback_cannot_claim_restoration_while_replacing_components_or_state() {
     let restored = reference.current().expect("restored bundle");
     let mutations: [fn(&mut CellParameterBundleV1); 6] = [
         |bundle| {
-            bundle.head = component("unqualified-head", CellComponentModeV1::Reinitialized, /*source*/ None)
+            bundle.head = component(
+                "unqualified-head",
+                CellComponentModeV1::Reinitialized,
+                /*source*/ None,
+            )
         },
         |bundle| bundle.head.artifact.compatibility_digest = digest("different-compatibility"),
         |bundle| bundle.adapter.component_id = id("different-adapter"),

@@ -109,7 +109,11 @@ fn bridge_preserves_complete_and_incomplete_assignment_facts() {
 #[test]
 fn maximum_retrieval_assignment_fits_existing_bounded_event_frame() {
     let event = must(
-        retrieval_assignment_event(id("record:max"), id("episode:max"), &observation(/*count*/ 512, /*complete*/ true)),
+        retrieval_assignment_event(
+            id("record:max"),
+            id("episode:max"),
+            &observation(/*count*/ 512, /*complete*/ true),
+        ),
         "bridge",
     );
     let encoded = encode_event(&event);

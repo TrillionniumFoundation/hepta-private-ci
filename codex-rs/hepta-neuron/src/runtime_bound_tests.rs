@@ -43,7 +43,8 @@ fn cold_bound_recovery_rejects_encoder_changes_even_with_a_valid_replacement_rec
         let mut runtime = start(&fixture);
         let first = checked(runtime.tick(&mut model, input(/*sequence*/ 1, Digest32::ZERO)));
         let anchor = checked(runtime.current_anchor()).expect("committed anchor");
-        let published = checked(runtime.canonical_checkpoint(&first.tick, /*expires_unix_ms*/ 10_000));
+        let published =
+            checked(runtime.canonical_checkpoint(&first.tick, /*expires_unix_ms*/ 10_000));
         (first, anchor, published)
     };
     let journal = checked(fs::read(fixture.0.join("journal")));
@@ -207,7 +208,9 @@ fn witnessed_native_identity_rejects_replaced_kernel_generation_and_width_bindin
     type ConfigMutation = (&'static str, fn(&mut SparseConfig));
     let mutations: &[ConfigMutation] = &[
         ("kernel", |n| n.temporal_decay_q24 = Q / 4),
-        ("generation", |n| n.generation = checked(Generation::new(/*value*/ 2))),
+        ("generation", |n| {
+            n.generation = checked(Generation::new(/*value*/ 2))
+        }),
         ("width", |n| n.width = 10),
     ];
     for (name, mutate) in mutations {
@@ -420,7 +423,8 @@ fn bound_rollover_and_cold_chain_recovery_retain_the_same_runtime_identity() {
     checked(recovered.recover_next_segment(fixture.named_file("segment-2"), /*max_records*/ 2));
     assert_eq!(checked(recovered.current_anchor()), Some(anchor));
     checked(recovered.rollover(fixture.named_file("segment-3"), /*max_records*/ 2));
-    let fifth = checked(recovered.tick(&mut model, input(/*sequence*/ 5, anchor.checkpoint_digest)));
+    let fifth =
+        checked(recovered.tick(&mut model, input(/*sequence*/ 5, anchor.checkpoint_digest)));
     assert_eq!(model.calls, 5);
     assert_eq!(
         checked(recovered.current_anchor())
@@ -429,7 +433,8 @@ fn bound_rollover_and_cold_chain_recovery_retain_the_same_runtime_identity() {
         5
     );
     assert_eq!(
-        checked(recovered.canonical_checkpoint(&fifth.tick, /*expires_unix_ms*/ 10_000)).encoder_digest,
+        checked(recovered.canonical_checkpoint(&fifth.tick, /*expires_unix_ms*/ 10_000))
+            .encoder_digest,
         prepared().config.encoder_digest
     );
     drop(recovered);

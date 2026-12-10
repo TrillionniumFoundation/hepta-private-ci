@@ -326,7 +326,14 @@ fn projected_topology_rejects_new_dependency_cycles() {
         Some((1, "alpha-v1")),
         &["beta"],
     );
-    let beta = stateless_abi("beta", /*epoch*/ 2, "beta-v1", candidate_digest, /*predecessor*/ None, &["alpha"]);
+    let beta = stateless_abi(
+        "beta",
+        /*epoch*/ 2,
+        "beta-v1",
+        candidate_digest,
+        /*predecessor*/ None,
+        &["alpha"],
+    );
     let candidate = topology_candidate(
         candidate_digest,
         baseline.digest,
@@ -426,7 +433,14 @@ fn pending_extension(supervisor: &mut RuntimeModuleSupervisorV1) -> Digest32 {
     let baseline = supervisor.topology();
     supervisor
         .register_shadow_for_test(
-            stateless_abi("extension", /*epoch*/ 2, "extension-v1", candidate_digest, /*predecessor*/ None, &[]),
+            stateless_abi(
+                "extension",
+                /*epoch*/ 2,
+                "extension-v1",
+                candidate_digest,
+                /*predecessor*/ None,
+                &[],
+            ),
             digest("selection"),
         )
         .expect("shadow");
@@ -626,7 +640,14 @@ fn discarded_candidate_releases_work_but_cannot_be_promoted_or_replayed() {
 fn thousand_upgrades_keep_supervisor_selection_and_retirement_metadata_bounded() {
     let mut supervisor = RuntimeModuleSupervisorV1::new();
     supervisor
-        .register_bootstrap(stateless_abi("module", /*epoch*/ 1, "v1", digest("v1"), /*predecessor*/ None, &[]))
+        .register_bootstrap(stateless_abi(
+            "module",
+            /*epoch*/ 1,
+            "v1",
+            digest("v1"),
+            /*predecessor*/ None,
+            &[],
+        ))
         .unwrap();
     for epoch in 2..=1_001 {
         let implementation = format!("v{epoch}");
@@ -827,7 +848,11 @@ fn topology_can_rewire_a_consumer_and_retire_its_old_provider_atomically() {
         ),
     );
     supervisor
-        .record_retirement_ready(&id("foundation"), generation(/*value*/ 1), retirement_witness())
+        .record_retirement_ready(
+            &id("foundation"),
+            generation(/*value*/ 1),
+            retirement_witness(),
+        )
         .unwrap();
     let staged = supervisor
         .promote_stateless(&id("consumer"), generation(/*value*/ 2), digest("canary"))

@@ -339,7 +339,8 @@ async fn newer_generation_adopts_unsettled_dispatch_and_fences_predecessor() {
         .await
         .expect("claim")
         .expect("row");
-    let (authority, signed, _authority_dir) = authority_fixture(&stale_claim.intent, /*nonce*/ 17);
+    let (authority, signed, _authority_dir) =
+        authority_fixture(&stale_claim.intent, /*nonce*/ 17);
     let authorized = store
         .authorize_dispatch(&authority, &signed, &stale_claim)
         .await
@@ -362,7 +363,11 @@ async fn newer_generation_adopts_unsettled_dispatch_and_fences_predecessor() {
     assert_eq!(before.intent.owner_generation, generation(/*value*/ 1));
 
     let adopted = store
-        .adopt_unsettled_generation(&operation.scope_id, &operation.operation_id, generation(/*value*/ 2))
+        .adopt_unsettled_generation(
+            &operation.scope_id,
+            &operation.operation_id,
+            generation(/*value*/ 2),
+        )
         .await
         .expect("adopt newer generation");
     assert_eq!(adopted.intent.owner_generation, generation(/*value*/ 2));
@@ -398,7 +403,11 @@ async fn newer_generation_adopts_unsettled_dispatch_and_fences_predecessor() {
     ));
 
     let replay = store
-        .adopt_unsettled_generation(&operation.scope_id, &operation.operation_id, generation(/*value*/ 2))
+        .adopt_unsettled_generation(
+            &operation.scope_id,
+            &operation.operation_id,
+            generation(/*value*/ 2),
+        )
         .await
         .expect("same generation replay");
     assert_eq!(replay, adopted);
@@ -558,7 +567,10 @@ async fn retirement_never_discards_an_unreconciled_external_effect() {
     .expect("fixture indeterminate");
 
     assert_eq!(
-        store.prune_terminal(u64::MAX, /*limit*/ 10).await.expect("prune"),
+        store
+            .prune_terminal(u64::MAX, /*limit*/ 10)
+            .await
+            .expect("prune"),
         0,
         "retirement/GC must not erase an unresolved external effect",
     );
@@ -582,7 +594,13 @@ async fn retirement_never_discards_an_unreconciled_external_effect() {
         )
         .await
         .expect("reconcile before retirement");
-    assert_eq!(store.prune_terminal(u64::MAX, /*limit*/ 10).await.expect("prune"), 1);
+    assert_eq!(
+        store
+            .prune_terminal(u64::MAX, /*limit*/ 10)
+            .await
+            .expect("prune"),
+        1
+    );
     assert!(matches!(
         store.prepare_intent(&operation).await,
         Err(DurableOperationError::Retired(_))
@@ -652,7 +670,13 @@ async fn retirement_cutoff_range_never_retires_pending_work_or_relaxes_batch_lim
     let store = DurableOperationStore::open(&path).await.expect("open");
     store.prepare_intent(&operation).await.expect("prepare");
     for cutoff in [0, 1, i64::MAX as u64, (i64::MAX as u64) + 1, u64::MAX] {
-        assert_eq!(store.prune_terminal(cutoff, /*limit*/ 1).await.expect("cutoff"), 0);
+        assert_eq!(
+            store
+                .prune_terminal(cutoff, /*limit*/ 1)
+                .await
+                .expect("cutoff"),
+            0
+        );
         assert_eq!(
             store
                 .operation(&operation.scope_id, &operation.operation_id)

@@ -35,7 +35,10 @@ fn arithmetic_boundaries_reject_overflow_and_division_by_zero() {
         FixedQ32::ONE.checked_div(FixedQ32::ZERO),
         Err(FixedQ32Error::DivisionByZero)
     );
-    assert_eq!(ProbabilityQ32::from_raw(/*raw*/ 0), Ok(ProbabilityQ32::ZERO));
+    assert_eq!(
+        ProbabilityQ32::from_raw(/*raw*/ 0),
+        Ok(ProbabilityQ32::ZERO)
+    );
     assert_eq!(
         ProbabilityQ32::from_raw(1_u64 << 32),
         Ok(ProbabilityQ32::ONE)

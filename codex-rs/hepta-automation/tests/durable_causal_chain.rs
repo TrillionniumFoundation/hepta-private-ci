@@ -102,7 +102,13 @@ impl AutomationTurnQueue for UnknownQueue {
 }
 
 fn draft(id: &str, schedule: AutomationSchedule, due: u64) -> AutomationTaskDraft {
-    let mut draft = AutomationTaskDraft::new(THREAD_ID, "durable causal work", schedule, due, /*created_at_ms*/ 1);
+    let mut draft = AutomationTaskDraft::new(
+        THREAD_ID,
+        "durable causal work",
+        schedule,
+        due,
+        /*created_at_ms*/ 1,
+    );
     draft.task_id = AutomationTaskId::parse(id).expect("task id");
     draft
 }
@@ -119,7 +125,9 @@ async fn claim_freezes_schedule_revision_before_occurrence_materialization() {
     store.create_task(&task).await.expect("create task");
 
     let lease = store
-        .claim_due(/*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 30_000)
+        .claim_due(
+            /*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 30_000,
+        )
         .await
         .expect("claim")
         .expect("lease");
@@ -458,7 +466,10 @@ async fn terminal_observer_cursor_is_durable_bounded_progress() {
         Duration::from_secs(2),
     )
     .expect("scheduler");
-    scheduler.tick(/*now_ms*/ 100).await.expect("queue admission");
+    scheduler
+        .tick(/*now_ms*/ 100)
+        .await
+        .expect("queue admission");
 
     let occurrence = store
         .automation_occurrence(task.task_id, /*occurrence*/ 1)
@@ -481,7 +492,14 @@ async fn terminal_observer_cursor_is_durable_bounded_progress() {
 
     let cursor_one = r#"{"turn_id":"page-anchor-1600","include_anchor":false}"#;
     let advanced = store
-        .record_terminal_scan_cursor(task.task_id, /*occurrence*/ 1, "turn-known-but-old", /*expected_cursor*/ None, cursor_one, /*observed_at_ms*/ 102)
+        .record_terminal_scan_cursor(
+            task.task_id,
+            /*occurrence*/ 1,
+            "turn-known-but-old",
+            /*expected_cursor*/ None,
+            cursor_one,
+            /*observed_at_ms*/ 102,
+        )
         .await
         .expect("persist first bounded continuation");
     assert_eq!(advanced.terminal_scan_cursor.as_deref(), Some(cursor_one));
@@ -540,7 +558,12 @@ async fn terminal_observer_cursor_is_durable_bounded_progress() {
 
     let missing = Sha256Digest::for_bytes(b"full history exhausted");
     let indeterminate = reopened
-        .mark_occurrence_indeterminate(task.task_id, /*occurrence*/ 1, &missing, /*observed_at_ms*/ 106)
+        .mark_occurrence_indeterminate(
+            task.task_id,
+            /*occurrence*/ 1,
+            &missing,
+            /*observed_at_ms*/ 106,
+        )
         .await
         .expect("terminal scan exhaustion");
     assert_eq!(
@@ -691,7 +714,12 @@ async fn retired_schedule_with_proven_absence_terminalizes_taskflow_and_occurren
         AutomationTick::DispatchUncertain { occurrence: 1, .. }
     ));
     store
-        .set_enabled(task.task_id, /*enabled*/ false, /*resume_at_ms*/ None, /*now_ms*/ 101)
+        .set_enabled(
+            task.task_id,
+            /*enabled*/ false,
+            /*resume_at_ms*/ None,
+            /*now_ms*/ 101,
+        )
         .await
         .expect("disable while outcome is unknown");
     let uncertain = store
@@ -775,7 +803,9 @@ async fn stale_generation_between_taskflow_intent_and_uncertainty_recovers_same_
     );
     store.create_task(&task).await.expect("create task");
     let lease = store
-        .claim_due(/*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 30_000)
+        .claim_due(
+            /*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 30_000,
+        )
         .await
         .expect("claim")
         .expect("lease");
@@ -784,7 +814,12 @@ async fn stale_generation_between_taskflow_intent_and_uncertainty_recovers_same_
         .await
         .expect("materialize");
     store
-        .prepare_occurrence_taskflow(&occurrence, &lease, /*now_ms*/ 100, /*lease_duration_ms*/ 30_000)
+        .prepare_occurrence_taskflow(
+            &occurrence,
+            &lease,
+            /*now_ms*/ 100,
+            /*lease_duration_ms*/ 30_000,
+        )
         .await
         .expect("persist TaskFlow intent");
     // Simulate process loss before record_dispatch_uncertain().
@@ -805,7 +840,10 @@ async fn stale_generation_between_taskflow_intent_and_uncertainty_recovers_same_
     )
     .expect("replacement scheduler");
     assert!(matches!(
-        scheduler.tick(/*now_ms*/ 102).await.expect("replacement tick"),
+        scheduler
+            .tick(/*now_ms*/ 102)
+            .await
+            .expect("replacement tick"),
         AutomationTick::Submitted { occurrence: 1, .. }
     ));
     let recovered = store
@@ -834,7 +872,9 @@ async fn retired_stale_generation_before_uncertainty_closes_without_provider_con
     );
     store.create_task(&task).await.expect("create task");
     let lease = store
-        .claim_due(/*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 30_000)
+        .claim_due(
+            /*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 30_000,
+        )
         .await
         .expect("claim")
         .expect("lease");
@@ -843,11 +883,21 @@ async fn retired_stale_generation_before_uncertainty_closes_without_provider_con
         .await
         .expect("materialize");
     store
-        .prepare_occurrence_taskflow(&occurrence, &lease, /*now_ms*/ 100, /*lease_duration_ms*/ 30_000)
+        .prepare_occurrence_taskflow(
+            &occurrence,
+            &lease,
+            /*now_ms*/ 100,
+            /*lease_duration_ms*/ 30_000,
+        )
         .await
         .expect("persist TaskFlow intent");
     store
-        .set_enabled(task.task_id, /*enabled*/ false, /*resume_at_ms*/ None, /*now_ms*/ 101)
+        .set_enabled(
+            task.task_id,
+            /*enabled*/ false,
+            /*resume_at_ms*/ None,
+            /*now_ms*/ 101,
+        )
         .await
         .expect("retire schedule");
     assert_eq!(

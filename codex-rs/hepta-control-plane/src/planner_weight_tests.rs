@@ -457,7 +457,10 @@ fn evidence_words_and_full_conversion_intervals_remain_in_the_advisory_receipt()
     // Utility is derived from separately normalized absolute values in V3.
     // Keep the one-ULP source interval in both the paired difference and the
     // candidate absolute band; changing only gross_delta must not widen utility.
-    fixture.evidence.absolute_quality = Some([band(/*lower*/ 0.0, /*upper*/ 0.0), fixture.evidence.gross_delta]);
+    fixture.evidence.absolute_quality = Some([
+        band(/*lower*/ 0.0, /*upper*/ 0.0),
+        fixture.evidence.gross_delta,
+    ]);
     let source_words = fixture.evidence.gross_delta.words();
     assert!(encode_weight_evidence(&fixture.evidence).is_ok());
     let (evidence, context, costs, snapshot, prepared) = freeze(&fixture);
@@ -556,7 +559,10 @@ fn independent_absolute_clipping_can_remove_a_positive_gross_delta() {
         lower: FixedQ32::ZERO,
         upper: FixedQ32::ONE,
     };
-    fixture.evidence.absolute_quality = Some([band(/*lower*/ 2.0, /*upper*/ 2.0), band(/*lower*/ 2.25, /*upper*/ 2.25)]);
+    fixture.evidence.absolute_quality = Some([
+        band(/*lower*/ 2.0, /*upper*/ 2.0),
+        band(/*lower*/ 2.25, /*upper*/ 2.25),
+    ]);
     refresh_fixture(&mut fixture);
     let (evidence, context, costs, snapshot, prepared) = freeze(&fixture);
     let result = plan_weight_comparison(
@@ -602,7 +608,10 @@ fn negative_absolute_endpoints_clip_before_the_interval_difference() {
         lower: q(/*value*/ -1.0),
         upper: q(/*value*/ 1.0),
     };
-    fixture.evidence.absolute_quality = Some([band(/*lower*/ -0.8, /*upper*/ -0.7), band(/*lower*/ -0.6, /*upper*/ -0.4)]);
+    fixture.evidence.absolute_quality = Some([
+        band(/*lower*/ -0.8, /*upper*/ -0.7),
+        band(/*lower*/ -0.6, /*upper*/ -0.4),
+    ]);
     refresh_fixture(&mut fixture);
     let (evidence, context, costs, snapshot, prepared) = freeze(&fixture);
     let result = plan_weight_comparison(
@@ -618,8 +627,18 @@ fn negative_absolute_endpoints_clip_before_the_interval_difference() {
     // Baseline [-1,-.9], candidate [-.7,-.3] => outward [.2,.7].
     assert!(difference.lower() <= q(/*value*/ 0.2));
     assert!(difference.upper() >= q(/*value*/ 0.7));
-    assert!(difference.lower() >= q(/*value*/ 0.2).checked_sub(FixedQ32::from_raw(/*raw*/ 4)).unwrap());
-    assert!(difference.upper() <= q(/*value*/ 0.7).checked_add(FixedQ32::from_raw(/*raw*/ 4)).unwrap());
+    assert!(
+        difference.lower()
+            >= q(/*value*/ 0.2)
+                .checked_sub(FixedQ32::from_raw(/*raw*/ 4))
+                .unwrap()
+    );
+    assert!(
+        difference.upper()
+            <= q(/*value*/ 0.7)
+                .checked_add(FixedQ32::from_raw(/*raw*/ 4))
+                .unwrap()
+    );
 }
 
 #[test]

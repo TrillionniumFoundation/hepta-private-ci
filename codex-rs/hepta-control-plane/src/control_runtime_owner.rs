@@ -950,7 +950,10 @@ mod tests {
     fn signed_summary(signing: &SigningKey) -> AuthenticatedOwnerSummaryV1 {
         let summary = summary();
         let producer = id("planner-producer");
-        let bytes = owner_summary_signing_bytes_v1(&summary, &producer, /*key_epoch*/ 1, /*issued_at_micros*/ 80, /*expires_at_micros*/ 500);
+        let bytes = owner_summary_signing_bytes_v1(
+            &summary, &producer, /*key_epoch*/ 1, /*issued_at_micros*/ 80,
+            /*expires_at_micros*/ 500,
+        );
         AuthenticatedOwnerSummaryV1::new(
             summary,
             producer,
@@ -1066,7 +1069,13 @@ mod tests {
         })
         .expect("evaluation");
         let selected = owner
-            .finalize_selected_plan(&snapshot, &prepared, &evaluation, id("attempt-1"), /*attempt_deadline_micros*/ 300)
+            .finalize_selected_plan(
+                &snapshot,
+                &prepared,
+                &evaluation,
+                id("attempt-1"),
+                /*attempt_deadline_micros*/ 300,
+            )
             .expect("selected");
         assert_eq!(
             selected.attempt.phase(),
@@ -1077,9 +1086,15 @@ mod tests {
             .expect("authorization");
 
         let (clock, journal, publisher, auth) = owner.into_parts();
-        let recovered =
-            ControlRuntimeOwnerV1::open(id("control.runtime"), /*policy_epoch*/ 1, clock, journal, publisher, auth)
-                .expect("recover owner");
+        let recovered = ControlRuntimeOwnerV1::open(
+            id("control.runtime"),
+            /*policy_epoch*/ 1,
+            clock,
+            journal,
+            publisher,
+            auth,
+        )
+        .expect("recover owner");
         assert_eq!(
             recovered
                 .attempt(&id("attempt-1"))

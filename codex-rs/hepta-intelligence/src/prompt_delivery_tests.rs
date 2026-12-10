@@ -50,8 +50,8 @@ pub(crate) fn admitted_registry(
     SigningKey,
     u64,
 ) {
-    let mut registry =
-        DurablePromptRegistry::open_state_dir(root, /*maximum_records*/ 64).expect("open durable registry");
+    let mut registry = DurablePromptRegistry::open_state_dir(root, /*maximum_records*/ 64)
+        .expect("open durable registry");
     let factor = PromptFactor {
         factor_id: id("factor:verify"),
         proposer_id: id("proposer:1"),

@@ -35,7 +35,12 @@ fn append_episode(
         LearningEvidenceRoleV1::Generator,
         &decision_signing_payload_v2(&request)?,
     );
-    let first = writer.append_decision(writer.snapshot()?.head_digest, request, &evidence, /*now*/ 50)?;
+    let first = writer.append_decision(
+        writer.snapshot()?.head_digest,
+        request,
+        &evidence,
+        /*now*/ 50,
+    )?;
 
     let mut observed = outcome(
         &format!("outcome-record-{name}"),
@@ -156,7 +161,11 @@ fn product_receipt_rebinds_to_its_causal_ledger() -> TestResult {
     assert_eq!(receipt.snapshot.source_record_digests, expected);
     assert_eq!(receipt.snapshot.eligible_frontier, 2);
     assert_eq!(
-        verify_dataset_snapshot_receipt_against_ledger_v3(&receipt, &writer.snapshot()?, /*now*/ 50),
+        verify_dataset_snapshot_receipt_against_ledger_v3(
+            &receipt,
+            &writer.snapshot()?,
+            /*now*/ 50
+        ),
         Ok(())
     );
     Ok(())
@@ -197,15 +206,21 @@ fn product_receipts_rebind_each_objective_in_a_shared_ledger() -> TestResult {
     let other = freeze_current(&writer)?;
     assert_eq!(other.snapshot.source_record_digests, other_sources);
     assert_eq!(other.snapshot.eligible_frontier, 4);
-    let other_result =
-        verify_dataset_snapshot_receipt_against_ledger_v3(&other, &writer.snapshot()?, /*now*/ 50);
+    let other_result = verify_dataset_snapshot_receipt_against_ledger_v3(
+        &other,
+        &writer.snapshot()?,
+        /*now*/ 50,
+    );
 
     rotate_objective(&mut writer, original_objective)?;
     let original = freeze_current(&writer)?;
     assert_eq!(original.snapshot.source_record_digests, original_sources);
     assert_eq!(original.snapshot.eligible_frontier, 4);
-    let original_result =
-        verify_dataset_snapshot_receipt_against_ledger_v3(&original, &writer.snapshot()?, /*now*/ 50);
+    let original_result = verify_dataset_snapshot_receipt_against_ledger_v3(
+        &original,
+        &writer.snapshot()?,
+        /*now*/ 50,
+    );
     assert_eq!((other_result, original_result), (Ok(()), Ok(())));
     Ok(())
 }
@@ -295,8 +310,12 @@ fn ledger_binding_rejects_a_truncated_frontier_and_matching_prefix() -> TestResu
     let changed = freeze_dataset_receipt_v3(request, /*now*/ 50)?;
     verify_dataset_snapshot_receipt_v3(&changed, /*now*/ 50)?;
     assert!(
-        verify_dataset_snapshot_receipt_against_ledger_v3(&changed, &writer.snapshot()?, /*now*/ 50)
-            .is_err()
+        verify_dataset_snapshot_receipt_against_ledger_v3(
+            &changed,
+            &writer.snapshot()?,
+            /*now*/ 50
+        )
+        .is_err()
     );
     Ok(())
 }

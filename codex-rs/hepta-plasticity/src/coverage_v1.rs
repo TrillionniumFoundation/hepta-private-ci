@@ -475,14 +475,19 @@ mod tests {
 
     #[test]
     fn zero_signal_and_disabled_scale_are_distinct_terminals() -> Result<(), Box<dyn Error>> {
-        let zero = build_generator_coverage_receipt_v1(&profile(/*with_signal*/ false, /*with_scale*/ true)?, request(/*exclude_a*/ true)?)?;
+        let zero = build_generator_coverage_receipt_v1(
+            &profile(/*with_signal*/ false, /*with_scale*/ true)?,
+            request(/*exclude_a*/ true)?,
+        )?;
         assert_eq!(
             zero.disposition,
             GeneratorCoverageDispositionV1::ZeroEligibleSignals
         );
 
-        let disabled =
-            build_generator_coverage_receipt_v1(&profile(/*with_signal*/ true, /*with_scale*/ false)?, request(/*exclude_a*/ false)?)?;
+        let disabled = build_generator_coverage_receipt_v1(
+            &profile(/*with_signal*/ true, /*with_scale*/ false)?,
+            request(/*exclude_a*/ false)?,
+        )?;
         assert_eq!(
             disabled.disposition,
             GeneratorCoverageDispositionV1::PolicyDisabledUpdates
@@ -496,7 +501,10 @@ mod tests {
         let mut incomplete = request(/*exclude_a*/ false)?;
         incomplete.exclusions.clear();
         assert!(matches!(
-            build_generator_coverage_receipt_v1(&profile(/*with_signal*/ true, /*with_scale*/ true)?, incomplete),
+            build_generator_coverage_receipt_v1(
+                &profile(/*with_signal*/ true, /*with_scale*/ true)?,
+                incomplete
+            ),
             Err(GeneratorCoverageErrorV1::MissingCoverage(_))
         ));
         Ok(())
@@ -505,7 +513,8 @@ mod tests {
     #[test]
     fn receipt_digest_binds_frontier_grammar_scales_and_exclusions() -> Result<(), Box<dyn Error>> {
         let profile = profile(/*with_signal*/ true, /*with_scale*/ true)?;
-        let baseline = build_generator_coverage_receipt_v1(&profile, request(/*exclude_a*/ false)?)?;
+        let baseline =
+            build_generator_coverage_receipt_v1(&profile, request(/*exclude_a*/ false)?)?;
 
         let mut frontier = request(/*exclude_a*/ false)?;
         frontier.owner_frontier_digest = digest(b"other-frontier");
@@ -524,7 +533,8 @@ mod tests {
         )?;
         assert_ne!(
             baseline.coverage_digest,
-            build_generator_coverage_receipt_v1(&grammar, request(/*exclude_a*/ false)?)?.coverage_digest
+            build_generator_coverage_receipt_v1(&grammar, request(/*exclude_a*/ false)?)?
+                .coverage_digest
         );
 
         let mut exclusion = request(/*exclude_a*/ false)?;

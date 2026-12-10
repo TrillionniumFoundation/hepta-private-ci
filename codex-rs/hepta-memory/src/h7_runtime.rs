@@ -935,14 +935,21 @@ mod tests {
         assert!(evaluation.replay_only);
         assert!(!evaluation.production_effects);
         let artifact_v1 = runtime
-            .propose_artifact("artifact:h7:runtime:1", "trajectory:h7:runtime", /*generation*/ 1)
+            .propose_artifact(
+                "artifact:h7:runtime:1",
+                "trajectory:h7:runtime",
+                /*generation*/ 1,
+            )
             .expect("artifact v1");
         assert!(!artifact_v1.production_authority);
         runtime
             .approve_artifact(&artifact_v1.artifact_id, "qualification-operator")
             .expect("approval v1");
         let state_v1 = runtime
-            .reload(&artifact_v1.artifact_id, /*expected_runtime_generation*/ 0)
+            .reload(
+                &artifact_v1.artifact_id,
+                /*expected_runtime_generation*/ 0,
+            )
             .expect("reload v1");
         assert_eq!(state_v1.runtime_generation, 1);
         let snapshot = runtime.snapshot().expect("snapshot");
@@ -950,18 +957,28 @@ mod tests {
         assert_eq!(rehydrated.state, state_v1);
 
         let artifact_v2 = rehydrated
-            .propose_artifact("artifact:h7:runtime:2", "trajectory:h7:runtime", /*generation*/ 2)
+            .propose_artifact(
+                "artifact:h7:runtime:2",
+                "trajectory:h7:runtime",
+                /*generation*/ 2,
+            )
             .expect("artifact v2");
         rehydrated
             .approve_artifact(&artifact_v2.artifact_id, "qualification-operator")
             .expect("approval v2");
         let state_v2 = rehydrated
-            .reload(&artifact_v2.artifact_id, /*expected_runtime_generation*/ 1)
+            .reload(
+                &artifact_v2.artifact_id,
+                /*expected_runtime_generation*/ 1,
+            )
             .expect("reload v2");
         assert_eq!(state_v2.runtime_generation, 2);
         assert_eq!(state_v2.active_artifact_generation, 2);
         let rollback = rehydrated
-            .rollback(&artifact_v1.artifact_id, /*expected_runtime_generation*/ 2)
+            .rollback(
+                &artifact_v1.artifact_id,
+                /*expected_runtime_generation*/ 2,
+            )
             .expect("rollback v1");
         assert_eq!(rollback.runtime_generation, 3);
         assert_eq!(rollback.active_artifact_generation, 1);
@@ -971,7 +988,9 @@ mod tests {
     #[test]
     fn h7_runtime_rejects_tamper_external_effect_and_stale_fence() {
         let mut runtime = H7QualificationRuntime::new();
-        runtime.append_trajectory_event(event(/*seq*/ 1, /*generation*/ 1)).expect("event");
+        runtime
+            .append_trajectory_event(event(/*seq*/ 1, /*generation*/ 1))
+            .expect("event");
         let mut forged = event(/*seq*/ 2, /*generation*/ 1);
         forged.external_effect_executed = true;
         assert_eq!(
@@ -985,18 +1004,33 @@ mod tests {
             .evaluate_trajectory("trajectory:h7:runtime")
             .expect("evaluation");
         let artifact = runtime
-            .propose_artifact("artifact:h7:runtime:1", "trajectory:h7:runtime", /*generation*/ 1)
+            .propose_artifact(
+                "artifact:h7:runtime:1",
+                "trajectory:h7:runtime",
+                /*generation*/ 1,
+            )
             .expect("artifact");
         assert_eq!(
-            runtime.reload(&artifact.artifact_id, /*expected_runtime_generation*/ 0),
+            runtime.reload(
+                &artifact.artifact_id,
+                /*expected_runtime_generation*/ 0
+            ),
             Err(H7RuntimeError::UnapprovedArtifact)
         );
         runtime
             .approve_artifact(&artifact.artifact_id, "operator")
             .expect("approval");
-        runtime.reload(&artifact.artifact_id, /*expected_runtime_generation*/ 0).expect("reload");
+        runtime
+            .reload(
+                &artifact.artifact_id,
+                /*expected_runtime_generation*/ 0,
+            )
+            .expect("reload");
         assert_eq!(
-            runtime.reload(&artifact.artifact_id, /*expected_runtime_generation*/ 0),
+            runtime.reload(
+                &artifact.artifact_id,
+                /*expected_runtime_generation*/ 0
+            ),
             Err(H7RuntimeError::GenerationFence {
                 expected: 0,
                 actual: 1,

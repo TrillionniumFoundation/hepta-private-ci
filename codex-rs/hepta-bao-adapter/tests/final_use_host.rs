@@ -258,9 +258,10 @@ mod unix {
         let advance_clock = Arc::clone(&clock);
         let body = serde_json::json!({"data":{"data":{"value":SECRET},"metadata":{"version":1}}})
             .to_string();
-        let (endpoint, ca, task) = delayed_server(body, move || advance_clock.set(/*now_unix_ms*/ 11_000))
-            .await
-            .unwrap();
+        let (endpoint, ca, task) =
+            delayed_server(body, move || advance_clock.set(/*now_unix_ms*/ 11_000))
+                .await
+                .unwrap();
         let client = BaoClient::new(
             &endpoint,
             ca.as_bytes(),

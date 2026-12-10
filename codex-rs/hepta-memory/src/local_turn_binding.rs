@@ -329,7 +329,13 @@ mod tests {
         let store = CognitiveStore::open(&fleet.layout().agent(&owner))
             .await
             .expect("store");
-        let fence = CompactFence::new(/*authority_epoch*/ 11, /*owner_epoch*/ 13, /*generation*/ 1, "turn-binding-fence").expect("fence");
+        let fence = CompactFence::new(
+            /*authority_epoch*/ 11,
+            /*owner_epoch*/ 13,
+            /*generation*/ 1,
+            "turn-binding-fence",
+        )
+        .expect("fence");
         let lease = if bound {
             let expires = SystemTime::now()
                 .duration_since(UNIX_EPOCH)
@@ -372,7 +378,13 @@ mod tests {
             store
                 .open_local_compact_executor(
                     "journal:turn-binding",
-                    CompactFence::new(/*authority_epoch*/ 11, /*owner_epoch*/ 13, /*generation*/ 1, "turn-binding-fence").expect("fence"),
+                    CompactFence::new(
+                        /*authority_epoch*/ 11,
+                        /*owner_epoch*/ 13,
+                        /*generation*/ 1,
+                        "turn-binding-fence",
+                    )
+                    .expect("fence"),
                 )
                 .await
                 .expect("legacy executor")

@@ -110,13 +110,19 @@ async fn rejected_registration_never_invokes_factory_or_advances_fence() {
     );
     tokio::task::yield_now().await;
     assert_eq!(calls.load(Ordering::SeqCst), 0);
-    assert_eq!(host.service_generations["optional.timer"], generation(/*value*/ 1));
+    assert_eq!(
+        host.service_generations["optional.timer"],
+        generation(/*value*/ 1)
+    );
     host.retire_optional_generation("optional.timer", generation(/*value*/ 1))
         .await
         .unwrap();
     host.shutdown().await;
     assert!(start(&mut host, /*epoch*/ 2, Some(1)).is_err());
-    assert_eq!(host.service_generations["optional.timer"], generation(/*value*/ 1));
+    assert_eq!(
+        host.service_generations["optional.timer"],
+        generation(/*value*/ 1)
+    );
     assert!(host.retired_names.contains("optional.timer"));
     assert_eq!(host.admitted_names.len(), 1);
 }
@@ -174,7 +180,10 @@ async fn quarantined_failure_is_not_an_acknowledged_retirement() {
     assert_eq!(host.failures().len(), 1);
     assert!(!stop.is_cancelled());
     assert!(start(&mut host, /*epoch*/ 2, Some(1)).is_err());
-    assert_eq!(host.service_generations["optional.timer"], generation(/*value*/ 1));
+    assert_eq!(
+        host.service_generations["optional.timer"],
+        generation(/*value*/ 1)
+    );
     host.shutdown().await;
 }
 

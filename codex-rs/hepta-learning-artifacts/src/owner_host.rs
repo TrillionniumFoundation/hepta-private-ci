@@ -252,7 +252,11 @@ impl ArtifactOwnerVerifierV1 {
         signed_head: &SignedCurrentArtifactHeadV1,
         requirement: &RegistryHeadRequirementV1,
     ) -> Result<VerifiedCurrentRegistryViewV1, ArtifactOwnerHostError> {
-        let verified = self.verify_signed_head(signed_head, requirement, /*require_current_signer*/ true)?;
+        let verified = self.verify_signed_head(
+            signed_head,
+            requirement,
+            /*require_current_signer*/ true,
+        )?;
         if snapshot_receipt.binding != signed_head.binding
             || snapshot_receipt.head_digest != signed_head.witness.head_digest
         {
@@ -724,9 +728,11 @@ impl LearningArtifactOwnerHost {
             }
             Some(_) | None => return Err(ArtifactOwnerHostError::CurrentHeadConflict),
         };
-        let verified = self
-            .verifier
-            .verify_signed_head(signed, &requirement, /*require_current_signer*/ true)?;
+        let verified = self.verifier.verify_signed_head(
+            signed,
+            &requirement,
+            /*require_current_signer*/ true,
+        )?;
         let encoded = encode_head_witness(&signed.witness, signed.binding)?;
         let expected_receipt = RegistryHeadWitnessReceipt {
             binding: signed.binding,
@@ -1859,7 +1865,8 @@ mod tests {
         )
         .fixture("worker owner");
         let withdrawals = DatasetWithdrawalRegistry::new_scoped(scope);
-        let (registry, mut transaction) = deterministic_publication(&owner, &withdrawals, /*now*/ 20);
+        let (registry, mut transaction) =
+            deterministic_publication(&owner, &withdrawals, /*now*/ 20);
         let payload_relative = PathBuf::from("payloads").join(format!(
             "{}-{}.bin",
             id("candidate"),
@@ -1882,7 +1889,12 @@ mod tests {
             "payload-durable" | "registry-effect" | "registry-durable" | "head-effect"
             | "witness-durable" | "acknowledged" => {
                 owner
-                    .ensure_payload_durable(&mut transaction, &registry, b"payload", /*now*/ 20)
+                    .ensure_payload_durable(
+                        &mut transaction,
+                        &registry,
+                        b"payload",
+                        /*now*/ 20,
+                    )
                     .fixture("payload durable");
                 if stage == "payload-durable" {
                     durable_process_marker(root, stage);
@@ -1913,7 +1925,13 @@ mod tests {
                 }
 
                 owner
-                    .ensure_registry_durable(&mut transaction, &registry, &withdrawals, binding, /*now*/ 20)
+                    .ensure_registry_durable(
+                        &mut transaction,
+                        &registry,
+                        &withdrawals,
+                        binding,
+                        /*now*/ 20,
+                    )
                     .fixture("registry durable");
                 if stage == "registry-durable" {
                     durable_process_marker(root, stage);
@@ -1938,7 +1956,11 @@ mod tests {
                             head.witness.generation.get(),
                             owner
                                 .verifier
-                                .verify_signed_head(&head, &requirement, /*require_current_signer*/ true)
+                                .verify_signed_head(
+                                    &head,
+                                    &requirement,
+                                    /*require_current_signer*/ true
+                                )
                                 .fixture("verify head")
                                 .witness_digest
                         )),
@@ -2173,7 +2195,11 @@ mod tests {
         assert!(matches!(
             owner
                 .verifier
-                .verify_signed_head(&stale_epoch, &requirement, /*require_current_signer*/ true)
+                .verify_signed_head(
+                    &stale_epoch,
+                    &requirement,
+                    /*require_current_signer*/ true
+                )
                 .fixture_error("rotated signer cannot regress authority epoch"),
             ArtifactOwnerHostError::SignerContext
         ));

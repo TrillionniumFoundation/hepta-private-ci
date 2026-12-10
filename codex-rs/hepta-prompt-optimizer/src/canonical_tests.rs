@@ -169,7 +169,8 @@ fn priced(rows: Vec<(&str, &str, u32, i64)>) -> PricedPromptCandidatesV1 {
 fn support(label: &str) -> KnowledgeSupportV2 {
     KnowledgeSupportV2 {
         source_id: id(&format!("support:{label}")),
-        source_revision: Revision::new(/*value*/ 1).unwrap_or_else(|error| panic!("revision: {error}")),
+        source_revision: Revision::new(/*value*/ 1)
+            .unwrap_or_else(|error| panic!("revision: {error}")),
         source_fact_digest: digest(&format!("fact:{label}")),
         validity_digest: digest(&format!("validity:{label}")),
         valid_from_unix_seconds: None,
@@ -460,8 +461,8 @@ fn registry_fixture(
     u64,
 ) {
     let payload = b"payload";
-    let mut registry =
-        DurablePromptRegistry::open_state_dir(root, /*maximum_records*/ 64).expect("open durable registry");
+    let mut registry = DurablePromptRegistry::open_state_dir(root, /*maximum_records*/ 64)
+        .expect("open durable registry");
     let factor = PromptFactor {
         factor_id: id("factor:a"),
         proposer_id: id("proposer:1"),

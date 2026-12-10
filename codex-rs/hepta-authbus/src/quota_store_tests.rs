@@ -123,11 +123,19 @@ async fn exact_reservation_retry_is_idempotent_and_changed_amount_conflicts() {
         expires_at_ms: 5_000,
     };
     let first = store
-        .reserve(&decision, request.clone(), sample(/*revision*/ 4, /*wall_time_ms*/ 1_400))
+        .reserve(
+            &decision,
+            request.clone(),
+            sample(/*revision*/ 4, /*wall_time_ms*/ 1_400),
+        )
         .await
         .expect("reserve quota");
     let retry = store
-        .reserve(&decision, request.clone(), sample(/*revision*/ 5, /*wall_time_ms*/ 1_500))
+        .reserve(
+            &decision,
+            request.clone(),
+            sample(/*revision*/ 5, /*wall_time_ms*/ 1_500),
+        )
         .await
         .expect("idempotent retry");
     assert_eq!(retry, first);
@@ -135,7 +143,13 @@ async fn exact_reservation_retry_is_idempotent_and_changed_amount_conflicts() {
     let mut changed = request;
     changed.amount = 6;
     assert!(matches!(
-        store.reserve(&decision, changed, sample(/*revision*/ 6, /*wall_time_ms*/ 1_600)).await,
+        store
+            .reserve(
+                &decision,
+                changed,
+                sample(/*revision*/ 6, /*wall_time_ms*/ 1_600)
+            )
+            .await,
         Err(AuthBusAuthorityError::IdempotencyConflict)
     ));
     assert_eq!(

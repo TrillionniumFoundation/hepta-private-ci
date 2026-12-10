@@ -472,7 +472,14 @@ fn bound_preflight_rejects_mismatched_current_owner_or_decision() {
     let mut forged = decision.clone();
     forged.net_value_q32 += 1;
     assert_eq!(
-        preflight_bound_group_future_cost_v1(&subject, &trace, &candidates, binding, &forged, /*requested_future_micros*/ 1),
+        preflight_bound_group_future_cost_v1(
+            &subject,
+            &trace,
+            &candidates,
+            binding,
+            &forged,
+            /*requested_future_micros*/ 1
+        ),
         Err(GroupBudgetPreflightErrorV1::DecisionMismatch),
     );
     let mut different_trace = trace.clone();

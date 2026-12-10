@@ -114,7 +114,13 @@ fn snapshot(
 
 fn verified_snapshot() -> VerifiedAdmissionSnapshotV2 {
     verify_admission_snapshot_v2(
-        snapshot("snapshot:1", /*observed_unix_ms*/ 10, /*revocation_epoch*/ 1, /*predecessor*/ None, Vec::new()),
+        snapshot(
+            "snapshot:1",
+            /*observed_unix_ms*/ 10,
+            /*revocation_epoch*/ 1,
+            /*predecessor*/ None,
+            Vec::new(),
+        ),
         &AdmissionVerifier,
     )
     .unwrap_or_else(|error| panic!("verified snapshot: {error}"))
@@ -393,7 +399,12 @@ fn final_request_segment_map_rejects_gaps_duplicates_and_digest_tampering() {
     };
 
     let gap = vec![
-        segment(final_request, /*offset*/ 0, selected_start - 1, framing.clone()),
+        segment(
+            final_request,
+            /*offset*/ 0,
+            selected_start - 1,
+            framing.clone(),
+        ),
         segment(
             final_request,
             selected_start,
@@ -414,8 +425,18 @@ fn final_request_segment_map_rejects_gaps_duplicates_and_digest_tampering() {
 
     let duplicate = vec![
         segment(final_request, /*offset*/ 0, selected_start, framing),
-        segment(final_request, selected_start, /*length*/ 2, selected.clone()),
-        segment(final_request, selected_start + 2, /*length*/ 3, selected),
+        segment(
+            final_request,
+            selected_start,
+            /*length*/ 2,
+            selected.clone(),
+        ),
+        segment(
+            final_request,
+            selected_start + 2,
+            /*length*/ 3,
+            selected,
+        ),
         segment(
             final_request,
             suffix_start,
@@ -439,7 +460,13 @@ fn final_request_segment_map_rejects_gaps_duplicates_and_digest_tampering() {
 #[test]
 fn typed_snapshot_successor_rejects_reset_and_revocation_resurrection() {
     let predecessor = verified_snapshot();
-    let reset = snapshot("snapshot:reset", /*observed_unix_ms*/ 20, /*revocation_epoch*/ 2, /*predecessor*/ None, Vec::new());
+    let reset = snapshot(
+        "snapshot:reset",
+        /*observed_unix_ms*/ 20,
+        /*revocation_epoch*/ 2,
+        /*predecessor*/ None,
+        Vec::new(),
+    );
     assert!(
         verify_typed_admission_snapshot_successor_v2(reset, &predecessor, &AdmissionVerifier)
             .is_err()

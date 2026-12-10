@@ -83,7 +83,8 @@ impl RegistryDefinitionV1 {
                 value: CanonicalValueV1::U64(u64::from(version)),
             },
         ];
-        let digest = canonical_digest_v1(&type_id, /*schema_version*/ 1, &fields).map_err(RegistryError::Canonical)?;
+        let digest = canonical_digest_v1(&type_id, /*schema_version*/ 1, &fields)
+            .map_err(RegistryError::Canonical)?;
         Ok(Self {
             kind,
             id,

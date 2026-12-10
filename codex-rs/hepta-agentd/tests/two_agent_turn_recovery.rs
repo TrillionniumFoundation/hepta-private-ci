@@ -742,7 +742,9 @@ async fn killed_agent_recovers_same_turn_then_dispatches_queue_once_while_peer_s
         .restart(&agent_a.agent_id, Instant::now())?;
     // Restart acknowledges queued lifecycle work, not the next leased spawn.
     // Bind the client only after observing the actual successor process.
-    let (restarted_control_a, restarted_health_a) = fleet.wait_new_spawn(&agent_a, /*previous_generation*/ 1).await?;
+    let (restarted_control_a, restarted_health_a) = fleet
+        .wait_new_spawn(&agent_a, /*previous_generation*/ 1)
+        .await?;
     ensure!(restarted_health_a.process_id != initial_health_a.process_id);
 
     let b_after_restart = control_b.health().await?;

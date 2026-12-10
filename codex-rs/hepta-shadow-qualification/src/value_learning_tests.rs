@@ -185,7 +185,12 @@ fn objective_to_ndu_to_independent_learning_ledger_is_replayable_and_revocable()
             objective_digest,
             generation: must(Generation::new(/*value*/ 1)),
             contributions: vec![
-                contribution("abstain", objective_digest, /*success*/ 0, FeasibilityPosture::Feasible),
+                contribution(
+                    "abstain",
+                    objective_digest,
+                    /*success*/ 0,
+                    FeasibilityPosture::Feasible,
+                ),
                 contribution(
                     "policy-safe",
                     objective_digest,

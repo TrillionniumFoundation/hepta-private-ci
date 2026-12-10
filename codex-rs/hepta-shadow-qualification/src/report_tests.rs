@@ -64,8 +64,12 @@ fn inventories_import_semantic_duplicate_and_missing_failures() -> Result<(), Qu
     let manifest = QualificationManifest::write(&completed, &oracle)?;
     fs::remove_file(completed.run_root().join("mcp-02.raw.json"))?;
     let seal = TerminalSeal::create(ImportCheckpoint::create(&completed, &products)?)?;
-    let failed =
-        SemanticSampleReport::failed(Surface::AppServer, /*ordinal*/ 1, &oracle, "receipt artifact is absent")?;
+    let failed = SemanticSampleReport::failed(
+        Surface::AppServer,
+        /*ordinal*/ 1,
+        &oracle,
+        "receipt artifact is absent",
+    )?;
     let report =
         QualificationReport::write(&manifest, &seal, &oracle, vec![failed.clone(), failed])?;
     assert!(!report.exact_closure());

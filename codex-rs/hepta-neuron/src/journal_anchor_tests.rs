@@ -281,9 +281,11 @@ impl ChainFixture {
         let middle = root.root.join("middle");
         let final_path = root.root.join("final");
         let start = checked(root.open(root.anchor()));
-        let mut next = checked(start.start_successor(Self::create_segment(&middle), /*max_records*/ 1));
+        let mut next =
+            checked(start.start_successor(Self::create_segment(&middle), /*max_records*/ 1));
         let third = checked(next.commit(root.anchor().checkpoint_digest, &tick(/*sequence*/ 3)));
-        let mut active = checked(next.start_successor(Self::create_segment(&final_path), /*max_records*/ 2));
+        let mut active =
+            checked(next.start_successor(Self::create_segment(&final_path), /*max_records*/ 2));
         let fourth = checked(active.commit(third.checkpoint_after, &tick(/*sequence*/ 4)));
         let fifth = checked(active.commit(fourth.checkpoint_after, &tick(/*sequence*/ 5)));
         Self {

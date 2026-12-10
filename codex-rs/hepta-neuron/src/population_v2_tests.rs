@@ -96,7 +96,11 @@ fn tick(sequence: u64, micros: u64) -> PopulationSparseTickV2 {
 #[test]
 fn distinct_temporal_and_activation_dimensions_use_population_then_global_competition() {
     let config = config();
-    let (checkpoint, receipt) = checked(population_sparse_tick_v2(&config, &tick(/*sequence*/ 1, /*micros*/ 10), /*previous*/ None));
+    let (checkpoint, receipt) = checked(population_sparse_tick_v2(
+        &config,
+        &tick(/*sequence*/ 1, /*micros*/ 10),
+        /*previous*/ None,
+    ));
     assert_eq!(checkpoint.temporal_q24().len(), 2);
     assert_eq!(checkpoint.activation_q24().len(), 6);
     assert_eq!(receipt.population_candidate_counts, vec![1, 1]);
@@ -117,9 +121,17 @@ fn distinct_temporal_and_activation_dimensions_use_population_then_global_compet
 #[test]
 fn population_profile_is_deterministic_and_supports_recurrent_successors() {
     let config = config();
-    let first = checked(population_sparse_tick_v2(&config, &tick(/*sequence*/ 1, /*micros*/ 10), /*previous*/ None));
+    let first = checked(population_sparse_tick_v2(
+        &config,
+        &tick(/*sequence*/ 1, /*micros*/ 10),
+        /*previous*/ None,
+    ));
     assert_eq!(
-        checked(population_sparse_tick_v2(&config, &tick(/*sequence*/ 1, /*micros*/ 10), /*previous*/ None)),
+        checked(population_sparse_tick_v2(
+            &config,
+            &tick(/*sequence*/ 1, /*micros*/ 10),
+            /*previous*/ None
+        )),
         first
     );
     let second = checked(population_sparse_tick_v2(
@@ -181,8 +193,16 @@ fn projection_and_inhibition_parameters_have_distinct_identities() {
     let (projection, inhibition) = projection_and_inhibition_configs();
     let projection_digest = checked(projection.digest());
     let inhibition_digest = checked(inhibition.digest());
-    let projected = checked(population_sparse_tick_v2(&projection, &tick(/*sequence*/ 1, /*micros*/ 10), /*previous*/ None));
-    let inhibited = checked(population_sparse_tick_v2(&inhibition, &tick(/*sequence*/ 1, /*micros*/ 10), /*previous*/ None));
+    let projected = checked(population_sparse_tick_v2(
+        &projection,
+        &tick(/*sequence*/ 1, /*micros*/ 10),
+        /*previous*/ None,
+    ));
+    let inhibited = checked(population_sparse_tick_v2(
+        &inhibition,
+        &tick(/*sequence*/ 1, /*micros*/ 10),
+        /*previous*/ None,
+    ));
     assert_ne!(projected.1.activation_q24, inhibited.1.activation_q24);
     assert_ne!(projection_digest, inhibition_digest);
 }
@@ -190,9 +210,18 @@ fn projection_and_inhibition_parameters_have_distinct_identities() {
 #[test]
 fn a_projection_cannot_be_reinterpreted_as_inhibition_on_resume() {
     let (projection, inhibition) = projection_and_inhibition_configs();
-    let prior = checked(population_sparse_tick_v2(&projection, &tick(/*sequence*/ 1, /*micros*/ 10), /*previous*/ None)).0;
+    let prior = checked(population_sparse_tick_v2(
+        &projection,
+        &tick(/*sequence*/ 1, /*micros*/ 10),
+        /*previous*/ None,
+    ))
+    .0;
     assert_eq!(
-        population_sparse_tick_v2(&inhibition, &tick(/*sequence*/ 2, /*micros*/ 20), Some(&prior)),
+        population_sparse_tick_v2(
+            &inhibition,
+            &tick(/*sequence*/ 2, /*micros*/ 20),
+            Some(&prior)
+        ),
         Err(PopulationSparseError::ConfigDrift)
     );
 }
@@ -216,7 +245,12 @@ fn edge_order_does_not_change_parameter_identity_or_execution() {
     reordered.projection.reverse();
     reordered.inhibition.reverse();
     assert_eq!(checked(projection.digest()), checked(reordered.digest()));
-    let prior = checked(population_sparse_tick_v2(&projection, &tick(/*sequence*/ 1, /*micros*/ 10), /*previous*/ None)).0;
+    let prior = checked(population_sparse_tick_v2(
+        &projection,
+        &tick(/*sequence*/ 1, /*micros*/ 10),
+        /*previous*/ None,
+    ))
+    .0;
     assert_eq!(
         checked(population_sparse_tick_v2(
             &projection,
@@ -234,14 +268,23 @@ fn edge_order_does_not_change_parameter_identity_or_execution() {
 #[test]
 fn unframed_v2_checkpoint_requires_explicit_migration() {
     let (projection, _) = projection_and_inhibition_configs();
-    let mut old = checked(population_sparse_tick_v2(&projection, &tick(/*sequence*/ 1, /*micros*/ 10), /*previous*/ None)).0;
+    let mut old = checked(population_sparse_tick_v2(
+        &projection,
+        &tick(/*sequence*/ 1, /*micros*/ 10),
+        /*previous*/ None,
+    ))
+    .0;
     // This is the actual identity of both parameter configurations on the
     // unframed implementation. The numerical state is unchanged by framing.
     old.config =
         checked("8108423dcf9407431c342d50601065c43864520b88d6dfaa6272d8f51cb9fb67".parse());
     old.digest = checked(old.calculate_digest());
     assert_eq!(
-        population_sparse_tick_v2(&projection, &tick(/*sequence*/ 2, /*micros*/ 20), Some(&old)),
+        population_sparse_tick_v2(
+            &projection,
+            &tick(/*sequence*/ 2, /*micros*/ 20),
+            Some(&old)
+        ),
         Err(PopulationSparseError::ConfigDrift)
     );
 }

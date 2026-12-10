@@ -45,7 +45,10 @@ use crate::shadow_intuition_decide;
 use crate::shadow_neuron_propose;
 
 fn fence() -> CompactFence {
-    CompactFence::new(/*authority_epoch*/ 3, /*owner_epoch*/ 8, /*generation*/ 19, "fence:19").expect("valid fence")
+    CompactFence::new(
+        /*authority_epoch*/ 3, /*owner_epoch*/ 8, /*generation*/ 19, "fence:19",
+    )
+    .expect("valid fence")
 }
 
 fn snapshot() -> CompactParentSnapshot {
@@ -69,8 +72,13 @@ fn summary() -> CompactSummaryReceipt {
 }
 
 fn loss_report() -> CompactLossReport {
-    CompactLossReport::new(vec!["event:29".to_string()], /*omitted_span_count*/ 1, Vec::new(), /*semantic_loss_score_ppm*/ 0)
-        .expect("valid loss report")
+    CompactLossReport::new(
+        vec!["event:29".to_string()],
+        /*omitted_span_count*/ 1,
+        Vec::new(),
+        /*semantic_loss_score_ppm*/ 0,
+    )
+    .expect("valid loss report")
 }
 
 fn checkpoint() -> CompactCheckpoint {
@@ -257,17 +265,32 @@ async fn qualification_h5_h6_typed_handoff_rejects_stale_fenced_postcondition() 
         action.clone(),
         PolicyPhase::Admission,
         GovernanceMode::Shadow,
-        PolicyStamp::new("h5-h6-shadow-policy", /*revision*/ 1, b"no-runtime-effect:v1"),
+        PolicyStamp::new(
+            "h5-h6-shadow-policy",
+            /*revision*/ 1,
+            b"no-runtime-effect:v1",
+        ),
         GovernanceDecision::NotEvaluated,
     );
-    let receipt = GovernanceReceipt::new(admission, /*authorization*/ None, /*host_accepted*/ false, HandlerOutcome::Aborted);
+    let receipt = GovernanceReceipt::new(
+        admission,
+        /*authorization*/ None,
+        /*host_accepted*/ false,
+        HandlerOutcome::Aborted,
+    );
     assert_eq!(receipt.action_id, action.action_id);
     assert!(!receipt.host_accepted);
     assert!(matches!(receipt.outcome, HandlerOutcome::Aborted));
 
     // The H6 receipt digest is the summary/postcondition payload.  A matching
     // owner/generation fence accepts it; either rollover rejects it as stale.
-    let fence = CompactFence::new(/*authority_epoch*/ 11, /*owner_epoch*/ 23, /*generation*/ 7, "h5-h6-owner-fence").expect("fence");
+    let fence = CompactFence::new(
+        /*authority_epoch*/ 11,
+        /*owner_epoch*/ 23,
+        /*generation*/ 7,
+        "h5-h6-owner-fence",
+    )
+    .expect("fence");
     let parent = CompactParentSnapshot::new(
         "ctx:h5-h6-postcondition",
         /*parent_event_start*/ 1,
@@ -286,7 +309,13 @@ async fn qualification_h5_h6_typed_handoff_rejects_stale_fenced_postcondition() 
             Sha256Digest::for_bytes(b"h5-h6-model-receipt"),
             h5_input.policy_digest.clone(),
         ),
-        CompactLossReport::new(Vec::new(), /*omitted_span_count*/ 0, Vec::new(), /*semantic_loss_score_ppm*/ 0).expect("loss report"),
+        CompactLossReport::new(
+            Vec::new(),
+            /*omitted_span_count*/ 0,
+            Vec::new(),
+            /*semantic_loss_score_ppm*/ 0,
+        )
+        .expect("loss report"),
         /*checkpoint_revision*/ 4,
     )
     .expect("postcondition");
@@ -367,8 +396,13 @@ fn summary_fact_admission_and_protected_loss_are_rejected() {
         Err(CognitiveCompactError::SummaryFactAdmission)
     );
 
-    let lost_refs = CompactLossReport::new(Vec::new(), /*omitted_span_count*/ 0, vec!["approval:1".to_string()], /*semantic_loss_score_ppm*/ 0)
-        .expect("loss report is structurally valid");
+    let lost_refs = CompactLossReport::new(
+        Vec::new(),
+        /*omitted_span_count*/ 0,
+        vec!["approval:1".to_string()],
+        /*semantic_loss_score_ppm*/ 0,
+    )
+    .expect("loss report is structurally valid");
     assert_eq!(
         CompactCheckpoint::new(
             "ctxcp:lost-ref",
@@ -397,7 +431,9 @@ async fn available_runtime_hooks_are_read_only_for_the_cognitive_store() {
     let lease = runtime.pre_compact(snapshot()).expect("pre hook");
     let mut checkpoint = checkpoint();
     checkpoint.lease = lease;
-    let plan = runtime.post_compact(&checkpoint, /*expected_revision*/ 0).expect("post hook");
+    let plan = runtime
+        .post_compact(&checkpoint, /*expected_revision*/ 0)
+        .expect("post hook");
     assert_eq!(plan.status, RehydrationStatus::NotStarted);
     assert_eq!(
         runtime

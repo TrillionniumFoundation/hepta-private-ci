@@ -158,9 +158,17 @@ fn high_risk_contradiction_forces_abstention() {
     let cue = cue();
     let policy = policy();
     let group = digest("contradiction-group");
-    let mut first = candidate(record(/*number*/ 1), RetrievalChannelV1::Lexical, /*rank*/ 1);
+    let mut first = candidate(
+        record(/*number*/ 1),
+        RetrievalChannelV1::Lexical,
+        /*rank*/ 1,
+    );
     first.contradiction_group_digest = Some(group);
-    let mut second = candidate(record(/*number*/ 2), RetrievalChannelV1::Entity, /*rank*/ 1);
+    let mut second = candidate(
+        record(/*number*/ 2),
+        RetrievalChannelV1::Entity,
+        /*rank*/ 1,
+    );
     second.contradiction_group_digest = Some(group);
     let packet = recall(&cue, &policy, vec![first, second])
         .unwrap_or_else(|error| panic!("valid abstention: {error}"));
@@ -175,7 +183,11 @@ fn high_risk_contradiction_forces_abstention() {
 fn stale_generation_candidate_is_rejected_before_ranking() {
     let cue = cue();
     let policy = policy();
-    let mut stale = candidate(record(/*number*/ 1), RetrievalChannelV1::Lexical, /*rank*/ 1);
+    let mut stale = candidate(
+        record(/*number*/ 1),
+        RetrievalChannelV1::Lexical,
+        /*rank*/ 1,
+    );
     stale.generation_vector_digest = digest("stale-vector");
     assert_eq!(
         recall(&cue, &policy, vec![stale]),
@@ -189,7 +201,11 @@ fn stale_generation_candidate_is_rejected_before_ranking() {
 fn ood_and_insufficient_coverage_abstain_explicitly() {
     let cue = cue();
     let policy = policy();
-    let only_one_channel = candidate(record(/*number*/ 1), RetrievalChannelV1::Lexical, /*rank*/ 1);
+    let only_one_channel = candidate(
+        record(/*number*/ 1),
+        RetrievalChannelV1::Lexical,
+        /*rank*/ 1,
+    );
     let packet = recall(&cue, &policy, vec![only_one_channel])
         .unwrap_or_else(|error| panic!("coverage abstention: {error}"));
     assert_eq!(
@@ -197,8 +213,16 @@ fn ood_and_insufficient_coverage_abstain_explicitly() {
         RecallDispositionV1::Abstained(RecallAbstentionReasonV1::InsufficientChannelCoverage)
     );
 
-    let first = candidate(record(/*number*/ 1), RetrievalChannelV1::Lexical, /*rank*/ 1);
-    let mut second = candidate(record(/*number*/ 2), RetrievalChannelV1::Entity, /*rank*/ 1);
+    let first = candidate(
+        record(/*number*/ 1),
+        RetrievalChannelV1::Lexical,
+        /*rank*/ 1,
+    );
+    let mut second = candidate(
+        record(/*number*/ 2),
+        RetrievalChannelV1::Entity,
+        /*rank*/ 1,
+    );
     second.ood = ProbabilityQ32::ONE;
     let packet = recall(&cue, &policy, vec![first, second])
         .unwrap_or_else(|error| panic!("ood abstention: {error}"));
@@ -218,12 +242,20 @@ fn tombstones_and_duplicate_channel_candidates_fail_closed() {
         recall(
             &cue,
             &policy,
-            vec![candidate(deleted, RetrievalChannelV1::Lexical, /*rank*/ 1)]
+            vec![candidate(
+                deleted,
+                RetrievalChannelV1::Lexical,
+                /*rank*/ 1
+            )]
         ),
         Err(RecallErrorV1::TombstoneCandidate("memory:1".to_string()))
     );
 
-    let duplicate = candidate(record(/*number*/ 2), RetrievalChannelV1::Lexical, /*rank*/ 1);
+    let duplicate = candidate(
+        record(/*number*/ 2),
+        RetrievalChannelV1::Lexical,
+        /*rank*/ 1,
+    );
     assert_eq!(
         recall(&cue, &policy, vec![duplicate.clone(), duplicate]),
         Err(RecallErrorV1::DuplicateChannelCandidate(
@@ -266,8 +298,16 @@ fn score_floor_applies_to_every_returned_selection() {
         weight: FixedQ32::ONE,
         maximum_candidates: 16,
     }];
-    let high = candidate(record(/*number*/ 1), RetrievalChannelV1::Lexical, /*rank*/ 1);
-    let mut low = candidate(record(/*number*/ 2), RetrievalChannelV1::Lexical, /*rank*/ 2);
+    let high = candidate(
+        record(/*number*/ 1),
+        RetrievalChannelV1::Lexical,
+        /*rank*/ 1,
+    );
+    let mut low = candidate(
+        record(/*number*/ 2),
+        RetrievalChannelV1::Lexical,
+        /*rank*/ 2,
+    );
     low.normalized_score = FixedQ32::from_raw(/*raw*/ 1);
     let packet = recall(&cue, &policy, vec![high, low])
         .unwrap_or_else(|error| panic!("valid recall: {error}"));
@@ -318,8 +358,16 @@ fn public_packet_validator_rejects_impossible_counts_after_rehash() {
     let mut policy = policy();
     policy.minimum_distinct_channels = 1;
     let candidates = vec![
-        candidate(record(/*number*/ 1), RetrievalChannelV1::Lexical, /*rank*/ 1),
-        candidate(record(/*number*/ 2), RetrievalChannelV1::Entity, /*rank*/ 1),
+        candidate(
+            record(/*number*/ 1),
+            RetrievalChannelV1::Lexical,
+            /*rank*/ 1,
+        ),
+        candidate(
+            record(/*number*/ 2),
+            RetrievalChannelV1::Entity,
+            /*rank*/ 1,
+        ),
     ];
     let packet =
         recall(&cue, &policy, candidates).unwrap_or_else(|error| panic!("recall: {error}"));
@@ -348,9 +396,21 @@ fn property_all_candidate_permutations_have_one_union_and_recall() {
     let mut policy = policy();
     policy.minimum_distinct_channels = 1;
     let candidates = [
-        candidate(record(/*number*/ 1), RetrievalChannelV1::Lexical, /*rank*/ 1),
-        candidate(record(/*number*/ 2), RetrievalChannelV1::Entity, /*rank*/ 1),
-        candidate(record(/*number*/ 3), RetrievalChannelV1::ContradictionSupport, /*rank*/ 1),
+        candidate(
+            record(/*number*/ 1),
+            RetrievalChannelV1::Lexical,
+            /*rank*/ 1,
+        ),
+        candidate(
+            record(/*number*/ 2),
+            RetrievalChannelV1::Entity,
+            /*rank*/ 1,
+        ),
+        candidate(
+            record(/*number*/ 3),
+            RetrievalChannelV1::ContradictionSupport,
+            /*rank*/ 1,
+        ),
     ];
     let mut order = vec![0_usize, 1, 2];
     let mut expected_union = None;
@@ -488,7 +548,11 @@ fn legacy_abstention_maps_to_canonical_abstention_without_selected_events() {
     let legacy = recall(
         &cue,
         &policy,
-        vec![candidate(record(/*number*/ 1), RetrievalChannelV1::Lexical, /*rank*/ 1)],
+        vec![candidate(
+            record(/*number*/ 1),
+            RetrievalChannelV1::Lexical,
+            /*rank*/ 1,
+        )],
     )
     .unwrap_or_else(|error| panic!("legacy abstention: {error}"));
 
@@ -574,8 +638,16 @@ fn canonical_shadow_bridge_rejects_cross_packet_or_selection_drift() {
 #[test]
 fn recomputed_public_receipts_bound_nested_evidence_and_policy_omissions() {
     let candidates = vec![
-        candidate(record(/*number*/ 1), RetrievalChannelV1::Lexical, /*rank*/ 1),
-        candidate(record(/*number*/ 1), RetrievalChannelV1::Entity, /*rank*/ 1),
+        candidate(
+            record(/*number*/ 1),
+            RetrievalChannelV1::Lexical,
+            /*rank*/ 1,
+        ),
+        candidate(
+            record(/*number*/ 1),
+            RetrievalChannelV1::Entity,
+            /*rank*/ 1,
+        ),
     ];
     let original = build_candidate_union(&cue(), &policy(), candidates.clone()).expect("union");
     let mut union = original.clone();

@@ -126,10 +126,19 @@ fn independent_clocks_and_proportional_time_units() {
     let clocks = contract.clocks;
     let sample = |c| {
         (
-            good(discount_reward_q24(c, Q, /*decision_us*/ 0, /*reward_us*/ 100)),
-            good(respond_state_q24(c, /*previous_q24*/ 0, Q, /*elapsed_us*/ 100)),
-            good(update_time_due(c, /*last_update_us*/ 0, /*now_us*/ 300)),
-            good(real_time_decay_q24(/*elapsed_us*/ 200, c.eligibility_tau_us)),
+            good(discount_reward_q24(
+                c, Q, /*decision_us*/ 0, /*reward_us*/ 100,
+            )),
+            good(respond_state_q24(
+                c, /*previous_q24*/ 0, Q, /*elapsed_us*/ 100,
+            )),
+            good(update_time_due(
+                c, /*last_update_us*/ 0, /*now_us*/ 300,
+            )),
+            good(real_time_decay_q24(
+                /*elapsed_us*/ 200,
+                c.eligibility_tau_us,
+            )),
         )
     };
     let baseline = sample(clocks);
@@ -163,10 +172,19 @@ fn independent_clocks_and_proportional_time_units() {
     assert_eq!(
         baseline,
         (
-            good(discount_reward_q24(scaled, Q, /*decision_us*/ 0, /*reward_us*/ 100_000)),
-            good(respond_state_q24(scaled, /*previous_q24*/ 0, Q, /*elapsed_us*/ 100_000)),
-            good(update_time_due(scaled, /*last_update_us*/ 0, /*now_us*/ 300_000)),
-            good(real_time_decay_q24(/*elapsed_us*/ 200_000, scaled.eligibility_tau_us))
+            good(discount_reward_q24(
+                scaled, Q, /*decision_us*/ 0, /*reward_us*/ 100_000
+            )),
+            good(respond_state_q24(
+                scaled, /*previous_q24*/ 0, Q, /*elapsed_us*/ 100_000
+            )),
+            good(update_time_due(
+                scaled, /*last_update_us*/ 0, /*now_us*/ 300_000
+            )),
+            good(real_time_decay_q24(
+                /*elapsed_us*/ 200_000,
+                scaled.eligibility_tau_us
+            ))
         )
     );
 }
@@ -300,5 +318,9 @@ fn terminal_outcomes_and_full_integer_ranges_are_checked() {
     );
     assert!(discount_reward_q24(c.clocks, Q, /*decision_us*/ 1, /*reward_us*/ 0).is_err());
     assert!(update_time_due(c.clocks, u64::MAX, /*now_us*/ 0).is_err());
-    assert!(good(update_time_due(c.clocks, /*last_update_us*/ 0, u64::MAX)));
+    assert!(good(update_time_due(
+        c.clocks,
+        /*last_update_us*/ 0,
+        u64::MAX
+    )));
 }

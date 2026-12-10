@@ -143,10 +143,16 @@ fn linux_cpu_ticks() -> Option<u64> {
 #[ignore = "qualification: knowledge.graph PERF-LIBRARY capacity receipt"]
 async fn qualification_knowledge_graph_capacity_receipt() {
     let writes = configured_count("HEPTA_KG_BENCH_WRITES", DEFAULT_WRITES, DEFAULT_WRITES);
-    let query_samples =
-        configured_count("HEPTA_KG_BENCH_QUERY_SAMPLES", DEFAULT_QUERY_SAMPLES, /*maximum*/ 100);
-    let reopen_samples =
-        configured_count("HEPTA_KG_BENCH_REOPEN_SAMPLES", DEFAULT_REOPEN_SAMPLES, /*maximum*/ 20);
+    let query_samples = configured_count(
+        "HEPTA_KG_BENCH_QUERY_SAMPLES",
+        DEFAULT_QUERY_SAMPLES,
+        /*maximum*/ 100,
+    );
+    let reopen_samples = configured_count(
+        "HEPTA_KG_BENCH_REOPEN_SAMPLES",
+        DEFAULT_REOPEN_SAMPLES,
+        /*maximum*/ 20,
+    );
     let contention_readers = configured_count(
         "HEPTA_KG_BENCH_CONTENTION_READERS",
         DEFAULT_CONTENTION_READERS,
@@ -292,7 +298,10 @@ async fn qualification_knowledge_graph_capacity_receipt() {
     for _ in 0..query_samples {
         let started = Instant::now();
         let result = store
-            .retrieve_memory_candidates(&access, &RetrievalRequest::new("Benchmark Graph", /*now_unix_seconds*/ 200))
+            .retrieve_memory_candidates(
+                &access,
+                &RetrievalRequest::new("Benchmark Graph", /*now_unix_seconds*/ 200),
+            )
             .await
             .expect("KG benchmark retrieval");
         assert!(

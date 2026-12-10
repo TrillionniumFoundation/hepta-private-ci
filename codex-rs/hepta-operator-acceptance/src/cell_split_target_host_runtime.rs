@@ -108,11 +108,19 @@ where
         mut self,
     ) -> Result<CellSplitTargetHostEvidenceV1, CellSplitTargetHostLifecycleErrorV1> {
         let load = self.call(CellSplitTargetHostRuntimeV1::load_child_artifact)?;
-        self.append(CellSplitTargetHostEventKindV1::ArtifactLoaded, load, /*resource*/ None)?;
+        self.append(
+            CellSplitTargetHostEventKindV1::ArtifactLoaded,
+            load,
+            /*resource*/ None,
+        )?;
         self.append_resources()?;
 
         let route = self.call(CellSplitTargetHostRuntimeV1::route_cutover)?;
-        self.append(CellSplitTargetHostEventKindV1::RouteCutover, route, /*resource*/ None)?;
+        self.append(
+            CellSplitTargetHostEventKindV1::RouteCutover,
+            route,
+            /*resource*/ None,
+        )?;
         let restart = self.call(CellSplitTargetHostRuntimeV1::restart_recover)?;
         self.append(
             CellSplitTargetHostEventKindV1::RestartRecovered,

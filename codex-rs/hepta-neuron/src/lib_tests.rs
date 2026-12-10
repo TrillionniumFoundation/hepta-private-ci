@@ -30,7 +30,8 @@ fn step_is_deterministic_and_authority_free() {
     let Ok((left_state, left_receipt)) = step(request(/*generation*/ 1), /*previous*/ None) else {
         panic!("first deterministic step must succeed");
     };
-    let Ok((right_state, right_receipt)) = step(request(/*generation*/ 1), /*previous*/ None) else {
+    let Ok((right_state, right_receipt)) = step(request(/*generation*/ 1), /*previous*/ None)
+    else {
         panic!("second deterministic step must succeed");
     };
     assert_eq!(left_state, right_state);

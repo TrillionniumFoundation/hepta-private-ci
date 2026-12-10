@@ -209,10 +209,14 @@ async fn inactive_and_excluded_scopes_never_invoke_proposers() {
         Some(PathBuf::from(TEST_ABSOLUTE_CWD)),
     );
     assert!(
-        resolve_ephemeral_model_input(&inactive, &attempt(&inactive, /*generate*/ true), Some(128_000))
-            .await
-            .expect("inactive resolution")
-            .is_none()
+        resolve_ephemeral_model_input(
+            &inactive,
+            &attempt(&inactive, /*generate*/ true),
+            Some(128_000)
+        )
+        .await
+        .expect("inactive resolution")
+        .is_none()
     );
 
     let active_registry = registry(&[contributor], /*active_policy*/ true);
@@ -223,24 +227,36 @@ async fn inactive_and_excluded_scopes_never_invoke_proposers() {
         Some(PathBuf::from(TEST_ABSOLUTE_CWD)),
     );
     assert!(
-        resolve_ephemeral_model_input(&excluded, &attempt(&excluded, /*generate*/ true), Some(128_000))
-            .await
-            .expect("prewarm resolution")
-            .is_none()
+        resolve_ephemeral_model_input(
+            &excluded,
+            &attempt(&excluded, /*generate*/ true),
+            Some(128_000)
+        )
+        .await
+        .expect("prewarm resolution")
+        .is_none()
     );
     excluded.request_kind = ModelProviderRequestKind::Turn;
     assert!(
-        resolve_ephemeral_model_input(&excluded, &attempt(&excluded, /*generate*/ false), Some(128_000))
-            .await
-            .expect("non-generating resolution")
-            .is_none()
+        resolve_ephemeral_model_input(
+            &excluded,
+            &attempt(&excluded, /*generate*/ false),
+            Some(128_000)
+        )
+        .await
+        .expect("non-generating resolution")
+        .is_none()
     );
     excluded.ephemeral_input_cwd = None;
     assert!(
-        resolve_ephemeral_model_input(&excluded, &attempt(&excluded, /*generate*/ true), Some(128_000))
-            .await
-            .expect("non-local resolution")
-            .is_none()
+        resolve_ephemeral_model_input(
+            &excluded,
+            &attempt(&excluded, /*generate*/ true),
+            Some(128_000)
+        )
+        .await
+        .expect("non-local resolution")
+        .is_none()
     );
     assert_eq!(calls.load(Ordering::SeqCst), 0);
 }
@@ -275,10 +291,14 @@ async fn inactive_contributors_and_zero_claimants_return_none() {
     );
 
     assert!(
-        resolve_ephemeral_model_input(&context, &attempt(&context, /*generate*/ true), Some(128_000))
-            .await
-            .expect("zero-claim resolution")
-            .is_none()
+        resolve_ephemeral_model_input(
+            &context,
+            &attempt(&context, /*generate*/ true),
+            Some(128_000)
+        )
+        .await
+        .expect("zero-claim resolution")
+        .is_none()
     );
     assert_eq!(disabled_calls.load(Ordering::SeqCst), 0);
     assert_eq!(empty_calls.load(Ordering::SeqCst), 1);
@@ -341,8 +361,12 @@ async fn multiple_claimants_fail_before_request_finalization() {
         ModelProviderRequestKind::Turn,
         Some(PathBuf::from(TEST_ABSOLUTE_CWD)),
     );
-    let result =
-        resolve_ephemeral_model_input(&context, &attempt(&context, /*generate*/ true), Some(128_000)).await;
+    let result = resolve_ephemeral_model_input(
+        &context,
+        &attempt(&context, /*generate*/ true),
+        Some(128_000),
+    )
+    .await;
     let error = match result {
         Ok(_) => panic!("multiple claimants unexpectedly succeeded"),
         Err(error) => error,

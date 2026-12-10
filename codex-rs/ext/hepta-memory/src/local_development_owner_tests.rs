@@ -25,7 +25,13 @@ use tempfile::TempDir;
 use super::*;
 
 fn fence() -> CompactFence {
-    CompactFence::new(/*authority_epoch*/ 3, /*owner_epoch*/ 4, /*generation*/ 1, "e19-owner-fence").expect("fence")
+    CompactFence::new(
+        /*authority_epoch*/ 3,
+        /*owner_epoch*/ 4,
+        /*generation*/ 1,
+        "e19-owner-fence",
+    )
+    .expect("fence")
 }
 
 fn checkpoint(fence: CompactFence) -> CompactCheckpoint {
@@ -48,7 +54,13 @@ fn checkpoint(fence: CompactFence) -> CompactCheckpoint {
             Sha256Digest::for_bytes(b"model:e19-owner"),
             Sha256Digest::for_bytes(b"policy:e19-owner"),
         ),
-        CompactLossReport::new(Vec::new(), /*omitted_span_count*/ 0, Vec::new(), /*semantic_loss_score_ppm*/ 0).expect("loss report"),
+        CompactLossReport::new(
+            Vec::new(),
+            /*omitted_span_count*/ 0,
+            Vec::new(),
+            /*semantic_loss_score_ppm*/ 0,
+        )
+        .expect("loss report"),
         /*checkpoint_revision*/ 0,
     )
     .expect("checkpoint")
@@ -223,7 +235,13 @@ async fn explicit_owner_expires_bound_lease_and_fences_old_admission() {
     let store = CognitiveStore::open(&fleet.layout().agent(&owner_id))
         .await
         .expect("store");
-    let current_fence = CompactFence::new(/*authority_epoch*/ 7, /*owner_epoch*/ 8, /*generation*/ 1, "e21-owner-fence").expect("fence");
+    let current_fence = CompactFence::new(
+        /*authority_epoch*/ 7,
+        /*owner_epoch*/ 8,
+        /*generation*/ 1,
+        "e21-owner-fence",
+    )
+    .expect("fence");
     let checkpoint = checkpoint(current_fence.clone());
     let other_temp = TempDir::new().expect("other temp");
     let other_root = other_temp.path().join("fleet");
@@ -379,7 +397,11 @@ async fn explicit_owner_rejects_unbound_lease_expiry() {
         .await
         .expect("store");
     let lease = match store
-        .acquire_local_lease("lease:e21-unbound", /*generation*/ 1, "e21-unbound-fence")
+        .acquire_local_lease(
+            "lease:e21-unbound",
+            /*generation*/ 1,
+            "e21-unbound-fence",
+        )
         .await
         .expect("unbound lease")
     {

@@ -292,28 +292,34 @@ async fn reconstruct_history_ignores_unpaired_or_invalid_replay_applied_marker()
     };
 
     let unpaired = replay_applied_binding(turn_id, /*source_generation*/ 7, boundary.clone());
-    let wrong_turn_id = replay_applied_binding(turn_id, /*source_generation*/ 7, boundary.clone());
+    let wrong_turn_id =
+        replay_applied_binding(turn_id, /*source_generation*/ 7, boundary.clone());
 
-    let mut wrong_generation = replay_applied_binding(turn_id, /*source_generation*/ 7, boundary.clone());
+    let mut wrong_generation =
+        replay_applied_binding(turn_id, /*source_generation*/ 7, boundary.clone());
     wrong_generation.generation = 10;
 
     let mut overflow_generation = replay_applied_binding(turn_id, u64::MAX, boundary.clone());
     overflow_generation.generation = u64::MAX;
 
-    let mut empty_fingerprint = replay_applied_binding(turn_id, /*source_generation*/ 7, boundary.clone());
+    let mut empty_fingerprint =
+        replay_applied_binding(turn_id, /*source_generation*/ 7, boundary.clone());
     empty_fingerprint.fingerprint_sha256.clear();
 
-    let mut missing_top_level_boundary = replay_applied_binding(turn_id, /*source_generation*/ 7, boundary.clone());
+    let mut missing_top_level_boundary =
+        replay_applied_binding(turn_id, /*source_generation*/ 7, boundary.clone());
     missing_top_level_boundary.history_boundary = None;
 
-    let mut mismatched_top_level_boundary = replay_applied_binding(turn_id, /*source_generation*/ 7, boundary.clone());
+    let mut mismatched_top_level_boundary =
+        replay_applied_binding(turn_id, /*source_generation*/ 7, boundary.clone());
     mismatched_top_level_boundary
         .history_boundary
         .as_mut()
         .expect("test binding has top-level boundary")
         .prefix_sha256 = "different-top-level-prefix".to_string();
 
-    let mut wrong_digest = replay_applied_binding(turn_id, /*source_generation*/ 7, boundary.clone());
+    let mut wrong_digest =
+        replay_applied_binding(turn_id, /*source_generation*/ 7, boundary.clone());
     wrong_digest
         .replay
         .as_mut()
@@ -321,7 +327,8 @@ async fn reconstruct_history_ignores_unpaired_or_invalid_replay_applied_marker()
         .history_boundary
         .prefix_sha256 = "not-the-prefix-digest".to_string();
 
-    let mut empty_digest = replay_applied_binding(turn_id, /*source_generation*/ 7, boundary.clone());
+    let mut empty_digest =
+        replay_applied_binding(turn_id, /*source_generation*/ 7, boundary.clone());
     empty_digest
         .replay
         .as_mut()
@@ -330,7 +337,8 @@ async fn reconstruct_history_ignores_unpaired_or_invalid_replay_applied_marker()
         .prefix_sha256
         .clear();
 
-    let mut empty_context_digest = replay_applied_binding(turn_id, /*source_generation*/ 7, boundary.clone());
+    let mut empty_context_digest =
+        replay_applied_binding(turn_id, /*source_generation*/ 7, boundary.clone());
     empty_context_digest
         .replay
         .as_mut()
@@ -338,7 +346,8 @@ async fn reconstruct_history_ignores_unpaired_or_invalid_replay_applied_marker()
         .turn_context_sha256
         .clear();
 
-    let mut empty_environments = replay_applied_binding(turn_id, /*source_generation*/ 7, boundary.clone());
+    let mut empty_environments =
+        replay_applied_binding(turn_id, /*source_generation*/ 7, boundary.clone());
     empty_environments
         .replay
         .as_mut()
@@ -346,7 +355,8 @@ async fn reconstruct_history_ignores_unpaired_or_invalid_replay_applied_marker()
         .environments
         .clear();
 
-    let mut empty_environment_id = replay_applied_binding(turn_id, /*source_generation*/ 7, boundary.clone());
+    let mut empty_environment_id =
+        replay_applied_binding(turn_id, /*source_generation*/ 7, boundary.clone());
     empty_environment_id
         .replay
         .as_mut()
@@ -355,7 +365,8 @@ async fn reconstruct_history_ignores_unpaired_or_invalid_replay_applied_marker()
         .environment_id
         .clear();
 
-    let mut duplicate_environment_id = replay_applied_binding(turn_id, /*source_generation*/ 7, boundary.clone());
+    let mut duplicate_environment_id =
+        replay_applied_binding(turn_id, /*source_generation*/ 7, boundary.clone());
     let duplicate_environment = duplicate_environment_id
         .replay
         .as_ref()
@@ -369,7 +380,8 @@ async fn reconstruct_history_ignores_unpaired_or_invalid_replay_applied_marker()
         .environments
         .push(duplicate_environment);
 
-    let mut invalid_environment_cwd = replay_applied_binding(turn_id, /*source_generation*/ 7, boundary.clone());
+    let mut invalid_environment_cwd =
+        replay_applied_binding(turn_id, /*source_generation*/ 7, boundary.clone());
     invalid_environment_cwd
         .replay
         .as_mut()
@@ -377,7 +389,8 @@ async fn reconstruct_history_ignores_unpaired_or_invalid_replay_applied_marker()
         .environments[0]
         .cwd = "relative/path".to_string();
 
-    let mut invalid_workspace_root = replay_applied_binding(turn_id, /*source_generation*/ 7, boundary.clone());
+    let mut invalid_workspace_root =
+        replay_applied_binding(turn_id, /*source_generation*/ 7, boundary.clone());
     invalid_workspace_root
         .replay
         .as_mut()
@@ -385,7 +398,8 @@ async fn reconstruct_history_ignores_unpaired_or_invalid_replay_applied_marker()
         .environments[0]
         .workspace_roots[0] = "not-a-file-uri".to_string();
 
-    let mut missing_replay = replay_applied_binding(turn_id, /*source_generation*/ 7, boundary);
+    let mut missing_replay =
+        replay_applied_binding(turn_id, /*source_generation*/ 7, boundary);
     missing_replay.replay = None;
 
     let cases = [
@@ -565,7 +579,8 @@ async fn reconstruct_history_limits_replay_applied_pairing_to_next_lifecycle_sta
     invalid_binding_then_matching_start.push(RolloutItem::TurnRecoveryRequestBinding(
         replay_applied_binding(turn_id, /*source_generation*/ 7, boundary.clone()),
     ));
-    let mut invalid_successor = replay_applied_binding(turn_id, /*source_generation*/ 7, boundary);
+    let mut invalid_successor =
+        replay_applied_binding(turn_id, /*source_generation*/ 7, boundary);
     invalid_successor.replay = None;
     invalid_binding_then_matching_start
         .push(RolloutItem::TurnRecoveryRequestBinding(invalid_successor));

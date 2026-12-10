@@ -54,7 +54,10 @@ fn promote(registry: &mut RuntimeModuleRegistryV1, candidate: RuntimeModuleAbiV1
 fn thousand_upgrade_rollback_cycles_keep_payloads_bounded_and_epochs_fenced() {
     let mut registry = RuntimeModuleRegistryV1::new();
     let module = id("evolving.module");
-    promote(&mut registry, abi(module.as_str(), /*epoch*/ 1, /*predecessor*/ None));
+    promote(
+        &mut registry,
+        abi(module.as_str(), /*epoch*/ 1, /*predecessor*/ None),
+    );
     for _ in 0..1_000 {
         let epoch = registry
             .active_generation(&module)
@@ -92,7 +95,11 @@ fn thousand_upgrade_rollback_cycles_keep_payloads_bounded_and_epochs_fenced() {
     // A retained identity fence, not the discarded payload, rejects old epochs.
     let before = registry.clone();
     assert_eq!(
-        registry.register_candidate(abi(module.as_str(), /*epoch*/ 1, /*predecessor*/ None)),
+        registry.register_candidate(abi(
+            module.as_str(),
+            /*epoch*/ 1,
+            /*predecessor*/ None
+        )),
         Err(RuntimeModuleRegistryError::InvalidGeneration)
     );
     assert_eq!(registry.records, before.records);
@@ -124,7 +131,11 @@ fn full_pending_queue_does_not_starve_rollback_or_expand_selected_capacity() {
         MAX_PENDING_RUNTIME_MODULES
     );
     assert_eq!(
-        registry.register_candidate(abi("extra-module", /*epoch*/ 1, /*predecessor*/ None)),
+        registry.register_candidate(abi(
+            "extra-module",
+            /*epoch*/ 1,
+            /*predecessor*/ None
+        )),
         Err(RuntimeModuleRegistryError::Bounds)
     );
     registry
@@ -150,7 +161,14 @@ fn full_pending_queue_does_not_starve_rollback_or_expand_selected_capacity() {
 fn selected_capacity_counts_draining_and_quarantined_writers() {
     let mut registry = RuntimeModuleRegistryV1::new();
     for index in 0..MAX_RUNTIME_MODULES {
-        promote(&mut registry, abi(&format!("module-{index}"), /*epoch*/ 1, /*predecessor*/ None));
+        promote(
+            &mut registry,
+            abi(
+                &format!("module-{index}"),
+                /*epoch*/ 1,
+                /*predecessor*/ None,
+            ),
+        );
     }
     let candidate = abi("extra-module", /*epoch*/ 1, /*predecessor*/ None);
     registry
@@ -162,7 +180,9 @@ fn selected_capacity_counts_draining_and_quarantined_writers() {
     registry
         .enter_canary(&candidate.module_id, candidate.generation)
         .unwrap();
-    registry.quarantine(&id("module-0"), generation(/*value*/ 1)).unwrap();
+    registry
+        .quarantine(&id("module-0"), generation(/*value*/ 1))
+        .unwrap();
     assert_eq!(registry.snapshot().active.len(), MAX_RUNTIME_MODULES - 1);
     assert_eq!(
         registry.promote_after_handoff(&candidate.module_id, candidate.generation, witness()),
@@ -197,7 +217,11 @@ fn rejected_candidates_release_work_budget_but_not_their_epoch_fence() {
         assert_eq!(registry.records.len(), 1);
     }
     assert_eq!(
-        registry.register_candidate(abi("rejected.module", /*epoch*/ 1, /*predecessor*/ None)),
+        registry.register_candidate(abi(
+            "rejected.module",
+            /*epoch*/ 1,
+            /*predecessor*/ None
+        )),
         Err(RuntimeModuleRegistryError::InvalidGeneration)
     );
 }
@@ -205,7 +229,11 @@ fn rejected_candidates_release_work_budget_but_not_their_epoch_fence() {
 #[test]
 fn compaction_cannot_reopen_bootstrap_for_a_retired_identity() {
     let mut registry = RuntimeModuleRegistryV1::new();
-    let first = abi("retired.module", /*epoch*/ 1, /*predecessor*/ None);
+    let first = abi(
+        "retired.module",
+        /*epoch*/ 1,
+        /*predecessor*/ None,
+    );
     registry.register_candidate(first.clone()).unwrap();
     registry
         .activate_bootstrap(&first.module_id, first.generation)
@@ -216,7 +244,11 @@ fn compaction_cannot_reopen_bootstrap_for_a_retired_identity() {
     registry
         .finish_retire(&first.module_id, first.generation)
         .unwrap();
-    let replacement = abi("retired.module", /*epoch*/ 2, /*predecessor*/ None);
+    let replacement = abi(
+        "retired.module",
+        /*epoch*/ 2,
+        /*predecessor*/ None,
+    );
     registry.register_candidate(replacement.clone()).unwrap();
     assert!(
         registry
@@ -300,7 +332,10 @@ fn pending_candidate_pins_its_own_predecessor_payload() {
     registry.register_candidate(second.clone()).unwrap();
     let third = abi("pinned.module", /*epoch*/ 3, Some(&first));
     promote(&mut registry, third.clone());
-    promote(&mut registry, abi("pinned.module", /*epoch*/ 4, Some(&third)));
+    promote(
+        &mut registry,
+        abi("pinned.module", /*epoch*/ 4, Some(&third)),
+    );
     assert!(
         registry
             .record(&first.module_id, first.generation)
@@ -310,7 +345,11 @@ fn pending_candidate_pins_its_own_predecessor_payload() {
         .quarantine(&second.module_id, second.generation)
         .unwrap();
     registry
-        .register_candidate(abi("unrelated.module", /*epoch*/ 1, /*predecessor*/ None))
+        .register_candidate(abi(
+            "unrelated.module",
+            /*epoch*/ 1,
+            /*predecessor*/ None,
+        ))
         .unwrap();
     assert!(
         registry

@@ -233,7 +233,10 @@ async fn nested_redaction_and_missing_target_never_reenter_ingress() -> TestResu
 #[tokio::test]
 async fn incomplete_or_conflicting_response_leaves_all_rooms_and_cursor_unchanged() -> TestResult {
     let fixture = Fixture::new().await?;
-    let before = fixture.store.snapshot(/*now_ms*/ 100, /*queue_limit*/ 10).await?;
+    let before = fixture
+        .store
+        .snapshot(/*now_ms*/ 100, /*queue_limit*/ 10)
+        .await?;
     let mut limited = response(vec![message("$valid", "must rollback")])?;
     limited.rooms.joined.insert(
         SECOND_ROOM.try_into()?,
@@ -648,7 +651,10 @@ async fn redaction_room_version_and_decision_payload_identity_are_enforced() -> 
             |_| Some(RoomVersionRules::V11),
         )
         .await?;
-    let before = fixture.store.snapshot(/*now_ms*/ 100, /*queue_limit*/ 10).await?;
+    let before = fixture
+        .store
+        .snapshot(/*now_ms*/ 100, /*queue_limit*/ 10)
+        .await?;
     let changed = self::response(vec![message("$content", "changed")])?;
     assert_eq!(
         fixture
@@ -663,7 +669,10 @@ async fn redaction_room_version_and_decision_payload_identity_are_enforced() -> 
         Err(MatrixSdkError::Store)
     );
     assert_eq!(
-        fixture.store.snapshot(/*now_ms*/ 100, /*queue_limit*/ 10).await?,
+        fixture
+            .store
+            .snapshot(/*now_ms*/ 100, /*queue_limit*/ 10)
+            .await?,
         before
     );
     let mut changed_config = fixture.config.clone();

@@ -183,7 +183,9 @@ async fn real_tls_read_uses_headers_exact_version_and_secret_only_consumer() {
 
 #[tokio::test]
 async fn invalid_signature_and_provider_denial_do_not_release_secret() {
-    let (endpoint, ca, task) = server(/*status*/ 403, "{}".into(), || async {}).await.unwrap();
+    let (endpoint, ca, task) = server(/*status*/ 403, "{}".into(), || async {})
+        .await
+        .unwrap();
     let client = BaoClient::new(
         &endpoint,
         ca.as_bytes(),
@@ -281,9 +283,13 @@ async fn untrusted_tls_certificate_fails_before_secret_delivery() {
 
 #[tokio::test]
 async fn oversized_reply_fails_without_consumer_delivery() {
-    let (endpoint, ca, task) = server(/*status*/ 200, "x".repeat(MAX_RESPONSE_BYTES + 1), || async {})
-        .await
-        .unwrap();
+    let (endpoint, ca, task) = server(
+        /*status*/ 200,
+        "x".repeat(MAX_RESPONSE_BYTES + 1),
+        || async {},
+    )
+    .await
+    .unwrap();
     let client = BaoClient::new(
         &endpoint,
         ca.as_bytes(),
@@ -367,7 +373,13 @@ async fn consumer_failure_after_delivery_is_indeterminate() {
 
 #[tokio::test]
 async fn version_and_digest_mismatches_never_deliver() {
-    let (endpoint, ca, task) = server(/*status*/ 200, body_for(/*version*/ 1, SECRET), || async {}).await.unwrap();
+    let (endpoint, ca, task) = server(
+        /*status*/ 200,
+        body_for(/*version*/ 1, SECRET),
+        || async {},
+    )
+    .await
+    .unwrap();
     let client = BaoClient::new(
         &endpoint,
         ca.as_bytes(),
@@ -387,9 +399,13 @@ async fn version_and_digest_mismatches_never_deliver() {
     );
     task.await.unwrap().unwrap();
 
-    let (endpoint, ca, task) = server(/*status*/ 200, body_for(/*version*/ 2, "wrong-secret"), || async {})
-        .await
-        .unwrap();
+    let (endpoint, ca, task) = server(
+        /*status*/ 200,
+        body_for(/*version*/ 2, "wrong-secret"),
+        || async {},
+    )
+    .await
+    .unwrap();
     let client = BaoClient::new(
         &endpoint,
         ca.as_bytes(),
@@ -412,7 +428,9 @@ async fn version_and_digest_mismatches_never_deliver() {
 
 #[tokio::test]
 async fn provider_not_found_and_malformed_success_are_denied() {
-    let (endpoint, ca, task) = server(/*status*/ 404, "{}".into(), || async {}).await.unwrap();
+    let (endpoint, ca, task) = server(/*status*/ 404, "{}".into(), || async {})
+        .await
+        .unwrap();
     let client = BaoClient::new(
         &endpoint,
         ca.as_bytes(),

@@ -269,7 +269,12 @@ fn replace(
 
 fn core_still_serves(host: &mut OrganHostV1) {
     let delivered = host
-        .dispatch_once(host.generation(), &id("core.0"), /*output_port*/ 0, b"core-request")
+        .dispatch_once(
+            host.generation(),
+            &id("core.0"),
+            /*output_port*/ 0,
+            b"core-request",
+        )
         .expect("core remains available");
     assert_eq!(delivered.len(), 39);
     assert!(delivered.iter().all(|row| row.output == b"core-request"));
@@ -278,7 +283,12 @@ fn core_still_serves(host: &mut OrganHostV1) {
 
 fn feature_output(host: &mut OrganHostV1, payload: &[u8]) -> Vec<u8> {
     let delivered = host
-        .dispatch_once(host.generation(), &id("core.0"), /*output_port*/ 1, payload)
+        .dispatch_once(
+            host.generation(),
+            &id("core.0"),
+            /*output_port*/ 1,
+            payload,
+        )
         .expect("feature executes");
     assert_eq!(delivered.len(), 1);
     assert_eq!(delivered[0].target, id("feature.41"));
@@ -297,22 +307,40 @@ fn assert_fenced(host: &mut OrganHostV1, previous: Generation) {
 fn healthy_forty_first_component_add_replace_retire_preserves_core() {
     let registry = registry();
     let mut host = live_host(&registry, /*feature*/ false);
-    replace(&registry, &mut host, /*epoch*/ 2, /*feature*/ true, "reverse").expect("add reviewed component");
+    replace(
+        &registry, &mut host, /*epoch*/ 2, /*feature*/ true, "reverse",
+    )
+    .expect("add reviewed component");
     assert_eq!(feature_output(&mut host, b"abcd"), b"dcba");
     assert_fenced(&mut host, generation(/*value*/ 1));
     core_still_serves(&mut host);
 
-    replace(&registry, &mut host, /*epoch*/ 3, /*feature*/ true, "uppercase").expect("replace healthy component");
+    replace(
+        &registry,
+        &mut host,
+        /*epoch*/ 3,
+        /*feature*/ true,
+        "uppercase",
+    )
+    .expect("replace healthy component");
     assert_eq!(feature_output(&mut host, b"abcd"), b"ABCD");
     assert_fenced(&mut host, generation(/*value*/ 2));
     core_still_serves(&mut host);
 
-    replace(&registry, &mut host, /*epoch*/ 4, /*feature*/ false, "reverse").expect("retire healthy component");
+    replace(
+        &registry, &mut host, /*epoch*/ 4, /*feature*/ false, "reverse",
+    )
+    .expect("retire healthy component");
     assert_eq!(host.statuses().len(), 40);
     assert_fenced(&mut host, generation(/*value*/ 3));
     core_still_serves(&mut host);
     assert!(matches!(
-        host.dispatch_once(generation(/*value*/ 4), &id("core.0"), /*output_port*/ 1, b"retired"),
+        host.dispatch_once(
+            generation(/*value*/ 4),
+            &id("core.0"),
+            /*output_port*/ 1,
+            b"retired"
+        ),
         Err(OrganRuntimeError::InvalidOutputPort { .. })
     ));
 }
@@ -347,8 +375,10 @@ fn factory_and_start_panics_preserve_the_serving_generation() {
         let factories = FACTORY_CALLS.with(Cell::get);
         let drops = HANDLER_DROPS.with(Cell::get);
         let stops = STOP_CALLS.with(Cell::get);
-        let error =
-            replace(&registry, &mut host, /*epoch*/ 2, /*feature*/ true, driver).expect_err("candidate must fail");
+        let error = replace(
+            &registry, &mut host, /*epoch*/ 2, /*feature*/ true, driver,
+        )
+        .expect_err("candidate must fail");
         match driver {
             "factory-panic" => assert!(matches!(error, OrganHandlerRegistryError::Factory { .. })),
             _ => assert!(matches!(
@@ -430,7 +460,9 @@ fn stop_panic_is_not_retried_and_blocks_further_replacement() {
     host.start_all().expect("start");
     let registry = registry();
     assert!(matches!(
-        replace(&registry, &mut host, /*epoch*/ 2, /*feature*/ false, "reverse"),
+        replace(
+            &registry, &mut host, /*epoch*/ 2, /*feature*/ false, "reverse"
+        ),
         Err(OrganHandlerRegistryError::Runtime(
             OrganRuntimeError::ReplacementStopFailed { .. }
         ))
@@ -438,7 +470,13 @@ fn stop_panic_is_not_retried_and_blocks_further_replacement() {
     assert_eq!(host.generation(), generation(/*value*/ 1));
     assert_eq!(stops.load(Ordering::SeqCst), 1);
     assert!(matches!(
-        replace(&registry, &mut host, /*epoch*/ 2, /*feature*/ true, "factory-panic"),
+        replace(
+            &registry,
+            &mut host,
+            /*epoch*/ 2,
+            /*feature*/ true,
+            "factory-panic"
+        ),
         Err(OrganHandlerRegistryError::Runtime(
             OrganRuntimeError::OrganNotReady { .. }
         ))
@@ -452,13 +490,24 @@ fn quarantined_predecessor_rejects_before_factory_without_recovery() {
     let registry = registry();
     let mut host = live_host(&registry, /*feature*/ true);
     assert!(matches!(
-        host.dispatch_once(generation(/*value*/ 1), &id("core.0"), /*output_port*/ 1, b"fault"),
+        host.dispatch_once(
+            generation(/*value*/ 1),
+            &id("core.0"),
+            /*output_port*/ 1,
+            b"fault"
+        ),
         Err(OrganRuntimeError::HandleFailed { .. })
     ));
     let before = host.statuses();
     let factories = FACTORY_CALLS.with(Cell::get);
     assert!(matches!(
-        replace(&registry, &mut host, /*epoch*/ 2, /*feature*/ true, "factory-panic"),
+        replace(
+            &registry,
+            &mut host,
+            /*epoch*/ 2,
+            /*feature*/ true,
+            "factory-panic"
+        ),
         Err(OrganHandlerRegistryError::Runtime(
             OrganRuntimeError::OrganNotReady { .. }
         ))
@@ -474,8 +523,14 @@ fn start_panic_with_cleanup_panic_keeps_both_faults_and_old_host() {
     let registry = registry();
     let mut host = live_host(&registry, /*feature*/ false);
     let before = host.statuses();
-    let error = replace(&registry, &mut host, /*epoch*/ 2, /*feature*/ true, "start-stop-panic")
-        .expect_err("candidate cleanup is uncertain");
+    let error = replace(
+        &registry,
+        &mut host,
+        /*epoch*/ 2,
+        /*feature*/ true,
+        "start-stop-panic",
+    )
+    .expect_err("candidate cleanup is uncertain");
     let OrganHandlerRegistryError::Runtime(OrganRuntimeError::StartFailed {
         fault,
         cleanup_faults,
@@ -580,8 +635,14 @@ fn predecessor_and_candidate_cleanup_stop_panics_retain_both_errors_once() {
     let mut host = registry.create_host(initial, &selected).expect("construct");
     host.start_all().expect("initial startup");
     let stops = STOP_CALLS.with(Cell::get);
-    let error = replace(&registry, &mut host, /*epoch*/ 2, /*feature*/ true, "stop-panic")
-        .expect_err("neither cleanup failure can be discarded");
+    let error = replace(
+        &registry,
+        &mut host,
+        /*epoch*/ 2,
+        /*feature*/ true,
+        "stop-panic",
+    )
+    .expect_err("neither cleanup failure can be discarded");
     let fault = OrganFaultRecordV1 {
         organ: id("feature.41"),
         code: id("organ.callback.stop-panic"),
@@ -596,7 +657,12 @@ fn predecessor_and_candidate_cleanup_stop_panics_retain_both_errors_once() {
     assert_eq!(host.generation(), generation(/*value*/ 1));
     assert_eq!(STOP_CALLS.with(Cell::get) - stops, 82);
     assert!(matches!(
-        host.dispatch_once(generation(/*value*/ 1), &id("core.0"), /*output_port*/ 0, b"unavailable"),
+        host.dispatch_once(
+            generation(/*value*/ 1),
+            &id("core.0"),
+            /*output_port*/ 0,
+            b"unavailable"
+        ),
         Err(OrganRuntimeError::OrganNotReady { .. })
     ));
     drop(host);

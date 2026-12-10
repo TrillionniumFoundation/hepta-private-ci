@@ -107,7 +107,12 @@ async fn governance_summary_moves_from_pending_to_terminal() {
     assert_eq!(pending.governance.receipts, 0);
     assert_eq!(pending.governance.pending_actions, 1);
 
-    let receipt = GovernanceReceipt::new(decision, /*authorization*/ None, /*host_accepted*/ false, HandlerOutcome::Blocked);
+    let receipt = GovernanceReceipt::new(
+        decision,
+        /*authorization*/ None,
+        /*host_accepted*/ false,
+        HandlerOutcome::Blocked,
+    );
     assert_eq!(
         store.append_receipt(&receipt).await.expect("receipt"),
         AppendDisposition::Inserted

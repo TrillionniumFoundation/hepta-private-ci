@@ -159,9 +159,19 @@ async fn completed_settlement_is_conservative_and_idempotent() {
         .await
         .expect("mark dispatch");
     let key = SigningKey::from_bytes(&[9; 32]);
-    let signed = evidence(&key, &dispatched, SettlementStatus::Completed, /*observed_cost*/ 5, /*observed_at_ms*/ 1_600);
+    let signed = evidence(
+        &key,
+        &dispatched,
+        SettlementStatus::Completed,
+        /*observed_cost*/ 5,
+        /*observed_at_ms*/ 1_600,
+    );
     let settled = store
-        .settle(&issuer(&key), &signed, sample(/*revision*/ 6, /*wall_time_ms*/ 1_600))
+        .settle(
+            &issuer(&key),
+            &signed,
+            sample(/*revision*/ 6, /*wall_time_ms*/ 1_600),
+        )
         .await
         .expect("settle");
     assert_eq!(settled.state, ReservationState::Settled);
@@ -187,15 +197,29 @@ async fn completed_settlement_is_conservative_and_idempotent() {
     );
     assert_eq!(
         store
-            .settle(&issuer(&key), &signed, sample(/*revision*/ 7, /*wall_time_ms*/ 1_700))
+            .settle(
+                &issuer(&key),
+                &signed,
+                sample(/*revision*/ 7, /*wall_time_ms*/ 1_700)
+            )
             .await
             .expect("exact settlement retry"),
         settled
     );
-    let changed = evidence(&key, &dispatched, SettlementStatus::Completed, /*observed_cost*/ 4, /*observed_at_ms*/ 1_600);
+    let changed = evidence(
+        &key,
+        &dispatched,
+        SettlementStatus::Completed,
+        /*observed_cost*/ 4,
+        /*observed_at_ms*/ 1_600,
+    );
     assert!(matches!(
         store
-            .settle(&issuer(&key), &changed, sample(/*revision*/ 8, /*wall_time_ms*/ 1_800))
+            .settle(
+                &issuer(&key),
+                &changed,
+                sample(/*revision*/ 8, /*wall_time_ms*/ 1_800)
+            )
             .await,
         Err(AuthBusAuthorityError::IdempotencyConflict)
     ));
@@ -229,9 +253,19 @@ async fn unknown_expired_effect_keeps_reserve_until_signed_terminal_evidence() {
     assert_eq!((held.available, held.reserved, held.consumed), (3, 7, 0));
 
     let key = SigningKey::from_bytes(&[10; 32]);
-    let signed = evidence(&key, &dispatched, SettlementStatus::Completed, /*observed_cost*/ 5, /*observed_at_ms*/ 5_200);
+    let signed = evidence(
+        &key,
+        &dispatched,
+        SettlementStatus::Completed,
+        /*observed_cost*/ 5,
+        /*observed_at_ms*/ 5_200,
+    );
     store
-        .settle(&issuer(&key), &signed, sample(/*revision*/ 7, /*wall_time_ms*/ 5_200))
+        .settle(
+            &issuer(&key),
+            &signed,
+            sample(/*revision*/ 7, /*wall_time_ms*/ 5_200),
+        )
         .await
         .expect("late terminal settlement");
     let closed = store
@@ -350,9 +384,19 @@ async fn terminal_compaction_preserves_operation_idempotency_without_lifetime_ca
         .await
         .expect("mark dispatch");
     let key = SigningKey::from_bytes(&[33; 32]);
-    let signed = evidence(&key, &dispatched, SettlementStatus::Completed, /*observed_cost*/ 5, /*observed_at_ms*/ 1_600);
+    let signed = evidence(
+        &key,
+        &dispatched,
+        SettlementStatus::Completed,
+        /*observed_cost*/ 5,
+        /*observed_at_ms*/ 1_600,
+    );
     store
-        .settle(&issuer(&key), &signed, sample(/*revision*/ 6, /*wall_time_ms*/ 1_600))
+        .settle(
+            &issuer(&key),
+            &signed,
+            sample(/*revision*/ 6, /*wall_time_ms*/ 1_600),
+        )
         .await
         .expect("settle");
     assert_eq!(

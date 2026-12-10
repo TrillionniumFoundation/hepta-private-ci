@@ -29,7 +29,13 @@ use crate::cognitive_test_support::layout;
 use crate::write_local_rehydration_witness_with_fault;
 
 fn fence() -> CompactFence {
-    CompactFence::new(/*authority_epoch*/ 7, /*owner_epoch*/ 11, /*generation*/ 1, "e16-fence").expect("fence")
+    CompactFence::new(
+        /*authority_epoch*/ 7,
+        /*owner_epoch*/ 11,
+        /*generation*/ 1,
+        "e16-fence",
+    )
+    .expect("fence")
 }
 
 fn snapshot(fence: CompactFence) -> CompactParentSnapshot {
@@ -54,7 +60,13 @@ fn checkpoint(fence: CompactFence) -> CompactCheckpoint {
             Sha256Digest::for_bytes(b"e16-model"),
             Sha256Digest::for_bytes(b"e16-policy"),
         ),
-        CompactLossReport::new(Vec::new(), /*omitted_span_count*/ 0, Vec::new(), /*semantic_loss_score_ppm*/ 0).expect("loss report"),
+        CompactLossReport::new(
+            Vec::new(),
+            /*omitted_span_count*/ 0,
+            Vec::new(),
+            /*semantic_loss_score_ppm*/ 0,
+        )
+        .expect("loss report"),
         /*checkpoint_revision*/ 0,
     )
     .expect("checkpoint")
@@ -123,7 +135,13 @@ async fn writer_couples_lease_fence_and_compact_witness_idempotently() {
     let (_temp, store, lease, executor, checkpoint) = prepared(/*number*/ 201).await;
 
     let first = store
-        .write_local_rehydration_witness(&lease, &executor, "operation:e16", &checkpoint, /*expected_revision*/ 0)
+        .write_local_rehydration_witness(
+            &lease,
+            &executor,
+            "operation:e16",
+            &checkpoint,
+            /*expected_revision*/ 0,
+        )
         .await
         .expect("first witness");
     let LocalRehydrationWitnessWrite::Appended(first_receipt) = first else {
@@ -139,7 +157,13 @@ async fn writer_couples_lease_fence_and_compact_witness_idempotently() {
     assert!(first_receipt.lease_expiry_bound);
 
     let replay = store
-        .write_local_rehydration_witness(&lease, &executor, "operation:e16", &checkpoint, /*expected_revision*/ 0)
+        .write_local_rehydration_witness(
+            &lease,
+            &executor,
+            "operation:e16",
+            &checkpoint,
+            /*expected_revision*/ 0,
+        )
         .await
         .expect("replay witness");
     let LocalRehydrationWitnessWrite::Replay(replay_receipt) = replay else {
@@ -187,7 +211,13 @@ async fn writer_fault_rolls_back_compact_row_and_allows_exact_retry() {
     );
 
     let retry = store
-        .write_local_rehydration_witness(&lease, &executor, "operation:e16", &checkpoint, /*expected_revision*/ 0)
+        .write_local_rehydration_witness(
+            &lease,
+            &executor,
+            "operation:e16",
+            &checkpoint,
+            /*expected_revision*/ 0,
+        )
         .await
         .expect("retry");
     assert!(matches!(retry, LocalRehydrationWitnessWrite::Appended(_)));
@@ -198,19 +228,37 @@ async fn writer_rejects_stale_or_terminal_lease_and_fence_rebinding() {
     let (_temp, store, lease, executor, checkpoint) = prepared(/*number*/ 203).await;
     let released = lease.release().await.expect("release");
     let stale = store
-        .write_local_rehydration_witness(&lease, &executor, "operation:e16", &checkpoint, /*expected_revision*/ 0)
+        .write_local_rehydration_witness(
+            &lease,
+            &executor,
+            "operation:e16",
+            &checkpoint,
+            /*expected_revision*/ 0,
+        )
         .await;
     assert!(matches!(stale, Err(LocalAtomicWitnessError::Lease(_))));
     assert_eq!(released.state, crate::LocalLeaseState::Released);
 
     let (_temp2, store2, lease2, _executor2, checkpoint2) = prepared(/*number*/ 204).await;
-    let wrong_fence = CompactFence::new(/*authority_epoch*/ 7, /*owner_epoch*/ 11, /*generation*/ 1, "other-fence").expect("wrong fence");
+    let wrong_fence = CompactFence::new(
+        /*authority_epoch*/ 7,
+        /*owner_epoch*/ 11,
+        /*generation*/ 1,
+        "other-fence",
+    )
+    .expect("wrong fence");
     let wrong_executor = store2
         .open_local_compact_executor("journal:wrong", wrong_fence.clone())
         .await
         .expect("wrong executor");
     let mismatch = store2
-        .write_local_rehydration_witness(&lease2, &wrong_executor, "operation:e16", &checkpoint2, /*expected_revision*/ 0)
+        .write_local_rehydration_witness(
+            &lease2,
+            &wrong_executor,
+            "operation:e16",
+            &checkpoint2,
+            /*expected_revision*/ 0,
+        )
         .await;
     assert!(matches!(
         mismatch,
@@ -233,7 +281,13 @@ fn writer_boundary_flags_are_fail_closed() {
 async fn witness_receipt_validation_rejects_tampered_digest_and_identity() {
     let (_temp, store, lease, executor, checkpoint) = prepared(/*number*/ 205).await;
     let write = store
-        .write_local_rehydration_witness(&lease, &executor, "operation:e16", &checkpoint, /*expected_revision*/ 0)
+        .write_local_rehydration_witness(
+            &lease,
+            &executor,
+            "operation:e16",
+            &checkpoint,
+            /*expected_revision*/ 0,
+        )
         .await
         .expect("witness");
     let receipt = write.receipt().clone();

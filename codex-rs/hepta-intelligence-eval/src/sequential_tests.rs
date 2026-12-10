@@ -67,7 +67,11 @@ fn trajectory(name: &str) -> Trajectory {
             } else {
                 probability(/*numerator*/ 1, /*denominator*/ 2)
             };
-            let predicted_return = if depth == 0 { q(/*numerator*/ 1, /*denominator*/ 4) } else { q(/*numerator*/ 1, /*denominator*/ 2) };
+            let predicted_return = if depth == 0 {
+                q(/*numerator*/ 1, /*denominator*/ 4)
+            } else {
+                q(/*numerator*/ 1, /*denominator*/ 2)
+            };
             let complement = |p: ProbabilityQ32| {
                 must(
                     ProbabilityQ32::from_raw(ProbabilityQ32::ONE.raw() - p.raw()),
@@ -95,7 +99,11 @@ fn trajectory(name: &str) -> Trajectory {
                     },
                 ],
                 chosen_action: id("chosen"),
-                reward: Some(if depth == 0 { q(/*numerator*/ 1, /*denominator*/ 5) } else { FixedQ32::ONE }),
+                reward: Some(if depth == 0 {
+                    q(/*numerator*/ 1, /*denominator*/ 5)
+                } else {
+                    FixedQ32::ONE
+                }),
                 discount: if depth == 0 {
                     probability(/*numerator*/ 9, /*denominator*/ 10)
                 } else {
@@ -129,7 +137,10 @@ fn two_step_backward_dr_matches_nine_tenths_and_reports_depth_support() {
         estimate_sequential(&plan(), &[trajectory("episode")]),
         "estimate",
     );
-    assert_eq!(estimate.doubly_robust, q(/*numerator*/ 9, /*denominator*/ 10));
+    assert_eq!(
+        estimate.doubly_robust,
+        q(/*numerator*/ 9, /*denominator*/ 10)
+    );
     assert_eq!(estimate.per_decision_importance_sampling, FixedQ32::ONE);
     assert_eq!(
         estimate.trajectories,
@@ -218,7 +229,9 @@ fn incomplete_or_unobserved_trajectories_are_insufficient_not_zero_reward() {
             SequentialEvidenceGap::CensoredTrajectory,
         ),
         (
-            |r| r.steps[1].observation_generation = must(Generation::new(/*value*/ 2), "generation"),
+            |r| {
+                r.steps[1].observation_generation = must(Generation::new(/*value*/ 2), "generation")
+            },
             SequentialEvidenceGap::GenerationMismatch,
         ),
         (
@@ -258,7 +271,8 @@ fn zero_support_and_tiny_behavior_probability_reject_before_overflow() {
             SequentialEvidenceGap::UnsupportedAction
         ))
     );
-    row.steps[0].actions[0].behavior_probability = must(ProbabilityQ32::from_raw(/*raw*/ 1), "tiny");
+    row.steps[0].actions[0].behavior_probability =
+        must(ProbabilityQ32::from_raw(/*raw*/ 1), "tiny");
     row.steps[0].actions[1].behavior_probability = must(
         ProbabilityQ32::from_raw(ProbabilityQ32::ONE.raw() - 1),
         "complement",
@@ -386,7 +400,10 @@ fn tiny_cumulative_weights_keep_q64_ess_and_underflow_is_explicit() {
         );
     }
     let estimate = must(estimate_sequential(&p, &rows), "tiny but supported");
-    assert_eq!(estimate.depth_support[0].effective_sample_size, q(/*numerator*/ 2, /*denominator*/ 1));
+    assert_eq!(
+        estimate.depth_support[0].effective_sample_size,
+        q(/*numerator*/ 2, /*denominator*/ 1)
+    );
     p.estimand.horizon = 2;
     let mut row = trajectory("episode");
     for step in &mut row.steps {
@@ -510,6 +527,9 @@ fn full_pilot_horizon_preserves_the_undiscounted_terminal_return() {
             estimate.doubly_robust,
             estimate.per_decision_importance_sampling
         ),
-        (q(/*numerator*/ 128, /*denominator*/ 1), q(/*numerator*/ 128, /*denominator*/ 1))
+        (
+            q(/*numerator*/ 128, /*denominator*/ 1),
+            q(/*numerator*/ 128, /*denominator*/ 1)
+        )
     );
 }

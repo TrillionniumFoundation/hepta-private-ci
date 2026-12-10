@@ -70,9 +70,11 @@ fn two_agents_reload_with_isolated_paths_and_generations() -> Result<(), FleetRe
 
     let first_id = AgentId::parse(FIRST_AGENT_ID)
         .map_err(|error| FleetRegistryError::Invalid(error.to_string()))?;
-    fleet
-        .registry
-        .compare_and_transition(&first_id, /*expected_generation*/ 0, AgentLifecycle::Starting)?;
+    fleet.registry.compare_and_transition(
+        &first_id,
+        /*expected_generation*/ 0,
+        AgentLifecycle::Starting,
+    )?;
     let expected = fleet.registry.load()?;
     let reopened = FleetRegistry::open_existing(fleet.root)?;
     let actual = reopened.load()?;
@@ -105,13 +107,19 @@ fn stale_generation_is_rejected_without_appending_state() -> Result<(), FleetReg
     let manifest = fleet.manifest(FIRST_AGENT_ID, &fleet.first_workspace)?;
     let agent_id = manifest.agent_id.clone();
     fleet.registry.register(manifest)?;
-    let first = fleet
-        .registry
-        .compare_and_transition(&agent_id, /*expected_generation*/ 0, AgentLifecycle::Starting)?;
+    let first = fleet.registry.compare_and_transition(
+        &agent_id,
+        /*expected_generation*/ 0,
+        AgentLifecycle::Starting,
+    )?;
 
     let error = fleet
         .registry
-        .compare_and_transition(&agent_id, /*expected_generation*/ 0, AgentLifecycle::Starting)
+        .compare_and_transition(
+            &agent_id,
+            /*expected_generation*/ 0,
+            AgentLifecycle::Starting,
+        )
         .expect_err("stale generation must fail");
     assert!(matches!(
         error,

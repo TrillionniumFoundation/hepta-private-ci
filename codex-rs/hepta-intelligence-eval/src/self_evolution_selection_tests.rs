@@ -217,8 +217,9 @@ fn selector_and_rollback_are_opaque_independent_admissions() {
         LearningEvidenceRoleV1::Selector,
         &selector_payload,
     );
-    let selected = admit_self_evolution_selection_v1(prepared, &selector_evidence, &verifier, /*now*/ 50)
-        .unwrap_or_else(|error| panic!("independent selection: {error:?}"));
+    let selected =
+        admit_self_evolution_selection_v1(prepared, &selector_evidence, &verifier, /*now*/ 50)
+            .unwrap_or_else(|error| panic!("independent selection: {error:?}"));
     assert_eq!(selected.selector_id(), &id("selector"));
     assert!(selected.revalidate_current(&verifier, /*now*/ 50).is_ok());
     assert!(selected.revalidate_current(&verifier, /*now*/ 90).is_ok());
@@ -235,9 +236,14 @@ fn selector_and_rollback_are_opaque_independent_admissions() {
         LearningEvidenceRoleV1::Evaluator,
         &rollback_payload,
     );
-    let rollback =
-        admit_self_evolution_rollback_v1(&selected, regression, &rollback_evidence, &verifier, /*now*/ 50)
-            .unwrap_or_else(|error| panic!("independent rollback: {error:?}"));
+    let rollback = admit_self_evolution_rollback_v1(
+        &selected,
+        regression,
+        &rollback_evidence,
+        &verifier,
+        /*now*/ 50,
+    )
+    .unwrap_or_else(|error| panic!("independent rollback: {error:?}"));
     assert_eq!(rollback.rollback_generation(), generation(/*value*/ 9));
     assert_eq!(rollback.evaluator_id(), &id("evaluator"));
     assert!(!rollback.rollback_digest().is_zero());

@@ -172,7 +172,8 @@ fn trust_material_with_observer_controller(observer_controller: &str) -> Result<
         signature: [0; 64],
     };
     signed.signature = root_key.sign(&signed.signing_bytes()?).to_bytes();
-    let activated = activate_learning_trust(&root, signed, /*previous*/ None, /*now*/ 50)?;
+    let activated =
+        activate_learning_trust(&root, signed, /*previous*/ None, /*now*/ 50)?;
     let verifier = Arc::new(activated.verifier().clone());
     Ok((activated, verifier, keys, principals))
 }
@@ -348,7 +349,8 @@ fn v3_product_host_commits_once_replays_idempotently_and_reopens() -> Result<()>
     File::create(&ledger_path).expect("ledger file");
     File::create(&witness_path).expect("witness file");
     let binding = digest("binding:intuition-product-v3");
-    let ledger = DurableLedger::create(open_rw(&ledger_path)?, binding, /*max_records*/ 64).expect("ledger");
+    let ledger =
+        DurableLedger::create(open_rw(&ledger_path)?, binding, /*max_records*/ 64).expect("ledger");
     let witness = LedgerWitnessStore::create(open_rw(&witness_path)?, binding).expect("witness");
     let ledger_directory = open_directory_for_sync(directory.path())?;
     let witness_directory = open_directory_for_sync(directory.path())?;

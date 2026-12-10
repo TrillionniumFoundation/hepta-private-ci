@@ -327,7 +327,13 @@ mod tests {
                 Sha256Digest::for_bytes(b"model"),
                 Sha256Digest::for_bytes(b"policy"),
             ),
-            CompactLossReport::new(Vec::new(), /*omitted_span_count*/ 0, Vec::new(), /*semantic_loss_score_ppm*/ 0).expect("loss"),
+            CompactLossReport::new(
+                Vec::new(),
+                /*omitted_span_count*/ 0,
+                Vec::new(),
+                /*semantic_loss_score_ppm*/ 0,
+            )
+            .expect("loss"),
             /*checkpoint_revision*/ 0,
         )
         .expect("checkpoint")
@@ -344,7 +350,13 @@ mod tests {
     }
 
     fn fence() -> CompactFence {
-        CompactFence::new(/*authority_epoch*/ 3, /*owner_epoch*/ 4, /*generation*/ 5, "h13-fence").expect("fence")
+        CompactFence::new(
+            /*authority_epoch*/ 3,
+            /*owner_epoch*/ 4,
+            /*generation*/ 5,
+            "h13-fence",
+        )
+        .expect("fence")
     }
 
     #[tokio::test]
@@ -372,7 +384,12 @@ mod tests {
         let view = read_local_rehydration_for_turn(
             &turn_store,
             &executor,
-            LocalRehydrationHostInput::new("turn:h13", "op:h13", &checkpoint, /*expected_revision*/ 0),
+            LocalRehydrationHostInput::new(
+                "turn:h13",
+                "op:h13",
+                &checkpoint,
+                /*expected_revision*/ 0,
+            ),
         )
         .await
         .expect("host read");
@@ -416,7 +433,12 @@ mod tests {
         let view = read_local_rehydration_for_turn(
             &turn_store,
             &executor,
-            LocalRehydrationHostInput::new("turn:h13-complete", "op:h13-complete", &checkpoint, /*expected_revision*/ 0),
+            LocalRehydrationHostInput::new(
+                "turn:h13-complete",
+                "op:h13-complete",
+                &checkpoint,
+                /*expected_revision*/ 0,
+            ),
         )
         .await
         .expect("host read");
@@ -440,7 +462,12 @@ mod tests {
         let error = read_local_rehydration_for_turn(
             &turn_store,
             &executor,
-            LocalRehydrationHostInput::new("turn:other", "op:h13-mismatch", &checkpoint, /*expected_revision*/ 0),
+            LocalRehydrationHostInput::new(
+                "turn:other",
+                "op:h13-mismatch",
+                &checkpoint,
+                /*expected_revision*/ 0,
+            ),
         )
         .await
         .expect_err("mismatch");

@@ -31,8 +31,9 @@ fn router_is_deterministic_and_sorted() {
 
 #[test]
 fn stale_feature_generation_is_not_readable() {
-    let snapshot = ImmutableFeatureSnapshotV1::encode(generation(/*value*/ 2), digest("encoder"), b"input")
-        .expect("snapshot");
+    let snapshot =
+        ImmutableFeatureSnapshotV1::encode(generation(/*value*/ 2), digest("encoder"), b"input")
+            .expect("snapshot");
     let key = FeatureCacheKeyV1 {
         scope_id: id("scope:a"),
         encoder_digest: snapshot.encoder_digest(),
@@ -93,7 +94,8 @@ fn worker_microbatch_limit_matches_immutable_feature_batch() {
 #[test]
 fn shared_pool_reports_group_and_drop_metrics() {
     let mut pool = SharedWorkerPoolV1::new(/*maximum_queue*/ 1, /*maximum_batch*/ 1).expect("pool");
-    pool.submit(request(/*index*/ 1, "scope:a")).expect("submit");
+    pool.submit(request(/*index*/ 1, "scope:a"))
+        .expect("submit");
     assert_eq!(
         pool.submit(request(/*index*/ 2, "scope:b")),
         Err(CellWorkerError::Queue(CellBatchError::QueueFull))

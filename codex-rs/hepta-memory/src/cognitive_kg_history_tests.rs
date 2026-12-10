@@ -28,7 +28,11 @@ fn history_revision(content: String) -> MemoryRevisionDraft {
 #[ignore = "qualification: bounded KG history/reopen/deletion probe"]
 async fn qualification_kg_history_reopen_no_resurrection() {
     let probe_started = Instant::now();
-    let corrections = configured_count("HEPTA_KG_HISTORY_CORRECTIONS", /*default*/ 128, /*maximum*/ 4096);
+    let corrections = configured_count(
+        "HEPTA_KG_HISTORY_CORRECTIONS",
+        /*default*/ 128,
+        /*maximum*/ 4096,
+    );
     let temp = TempDir::new().expect("history directory");
     let owner = agent_id(/*suffix*/ 186);
     let owner_layout = layout(&temp, &owner);
@@ -182,7 +186,10 @@ async fn qualification_kg_history_reopen_no_resurrection() {
             elapsed_ns(probe_started)
         );
         let batch = store
-            .retrieve_memory_candidates(&access, &RetrievalRequest::new("Benchmark Graph", /*now_unix_seconds*/ 10_000))
+            .retrieve_memory_candidates(
+                &access,
+                &RetrievalRequest::new("Benchmark Graph", /*now_unix_seconds*/ 10_000),
+            )
             .await
             .expect("post-deletion query");
         assert!(

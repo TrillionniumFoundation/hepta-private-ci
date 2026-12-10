@@ -75,7 +75,11 @@ async fn context_reads_real_owner_content_and_removes_committed_tombstones() {
         )
         .await
         .unwrap();
-    let context = read(&store, &owner, /*body_generation*/ 1, "lemon", /*limit*/ 4, /*ranker*/ None).await.unwrap();
+    let context = read(
+        &store, &owner, /*body_generation*/ 1, "lemon", /*limit*/ 4, /*ranker*/ None,
+    )
+    .await
+    .unwrap();
     assert_eq!(context.items.len(), 1);
     assert!(context.plan.as_ref().unwrap().read_allowed);
     assert_eq!(context.items[0].memory_id, memory.id.memory_id.as_str());
@@ -159,12 +163,23 @@ async fn context_reads_real_owner_content_and_removes_committed_tombstones() {
         .is_err(),
         "a committed tombstone must invalidate the historical read receipt"
     );
-    let withdrawn = read(&store, &owner, /*body_generation*/ 1, "lemon", /*limit*/ 4, /*ranker*/ None).await.unwrap();
+    let withdrawn = read(
+        &store, &owner, /*body_generation*/ 1, "lemon", /*limit*/ 4, /*ranker*/ None,
+    )
+    .await
+    .unwrap();
     assert!(withdrawn.items.is_empty());
     assert!(!withdrawn.plan.as_ref().unwrap().read_allowed);
     assert_ne!(withdrawn.snapshot_digest, context.snapshot_digest);
     let other = AgentId::parse("00000000-0000-4000-8000-000000000120").unwrap();
-    assert!(read(&store, &other, /*body_generation*/ 1, "lemon", /*limit*/ 4, /*ranker*/ None).await.is_err());
+    assert!(
+        read(
+            &store, &other, /*body_generation*/ 1, "lemon", /*limit*/ 4,
+            /*ranker*/ None
+        )
+        .await
+        .is_err()
+    );
 }
 
 #[tokio::test]
@@ -210,11 +225,21 @@ async fn final_use_binds_complete_owner_cut_not_only_memory_snapshot() {
         .await
         .unwrap();
 
-    let context = read(&store, &owner, /*body_generation*/ 1, "binding marker", /*limit*/ 4, /*ranker*/ None)
+    let context = read(
+        &store,
+        &owner,
+        /*body_generation*/ 1,
+        "binding marker",
+        /*limit*/ 4,
+        /*ranker*/ None,
+    )
+    .await
+    .unwrap();
+    assert_eq!(context.items.len(), 1);
+    let before = store
+        .lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 200)
         .await
         .unwrap();
-    assert_eq!(context.items.len(), 1);
-    let before = store.lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 200).await.unwrap();
     assert_eq!(
         before.snapshot().snapshot_digest.to_string(),
         context.snapshot_digest
@@ -236,7 +261,10 @@ async fn final_use_binds_complete_owner_cut_not_only_memory_snapshot() {
         )
         .await
         .unwrap();
-    let after = store.lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 200).await.unwrap();
+    let after = store
+        .lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 200)
+        .await
+        .unwrap();
     assert_eq!(
         after.snapshot().snapshot_digest,
         before.snapshot().snapshot_digest,

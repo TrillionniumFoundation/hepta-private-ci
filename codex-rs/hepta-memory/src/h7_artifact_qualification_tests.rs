@@ -621,10 +621,15 @@ async fn qualification_h7_trajectory_eval_approved_artifact_reload_and_rollback_
     assert!(evaluation.replay_only);
     assert!(!evaluation.production_effects);
 
-    let artifact_v1 =
-        persist_artifact(&pool, "artifact:h7:001", &trajectory_digest, &evaluation, /*generation*/ 1)
-            .await
-            .expect("persist artifact v1");
+    let artifact_v1 = persist_artifact(
+        &pool,
+        "artifact:h7:001",
+        &trajectory_digest,
+        &evaluation,
+        /*generation*/ 1,
+    )
+    .await
+    .expect("persist artifact v1");
     assert_eq!(
         artifact_v1.body_digest,
         digest(&ArtifactForDigest::from(&artifact_v1)).expect("artifact digest")
@@ -634,17 +639,27 @@ async fn qualification_h7_trajectory_eval_approved_artifact_reload_and_rollback_
     assert!(!artifact_v1.production_authority);
     assert!(!artifact_v1.external_effects);
     assert_eq!(
-        transition_artifact(&pool, &artifact_v1.artifact_id, /*expected_runtime_generation*/ 0, Transition::Reload)
-            .await
-            .expect_err("unapproved artifact must be rejected"),
+        transition_artifact(
+            &pool,
+            &artifact_v1.artifact_id,
+            /*expected_runtime_generation*/ 0,
+            Transition::Reload
+        )
+        .await
+        .expect_err("unapproved artifact must be rejected"),
         LifecycleError::UnapprovedArtifact
     );
     approve_artifact(&pool, &artifact_v1)
         .await
         .expect("approve artifact v1");
-    let state_v1 = transition_artifact(&pool, &artifact_v1.artifact_id, /*expected_runtime_generation*/ 0, Transition::Reload)
-        .await
-        .expect("reload approved v1");
+    let state_v1 = transition_artifact(
+        &pool,
+        &artifact_v1.artifact_id,
+        /*expected_runtime_generation*/ 0,
+        Transition::Reload,
+    )
+    .await
+    .expect("reload approved v1");
     assert_eq!(state_v1.runtime_generation, 1);
     assert_eq!(
         state_v1.active_artifact_id.as_deref(),
@@ -660,16 +675,26 @@ async fn qualification_h7_trajectory_eval_approved_artifact_reload_and_rollback_
         state_v1
     );
 
-    let artifact_v2 =
-        persist_artifact(&pool, "artifact:h7:002", &trajectory_digest, &evaluation, /*generation*/ 2)
-            .await
-            .expect("persist artifact v2");
+    let artifact_v2 = persist_artifact(
+        &pool,
+        "artifact:h7:002",
+        &trajectory_digest,
+        &evaluation,
+        /*generation*/ 2,
+    )
+    .await
+    .expect("persist artifact v2");
     approve_artifact(&pool, &artifact_v2)
         .await
         .expect("approve artifact v2");
-    let state_v2 = transition_artifact(&pool, &artifact_v2.artifact_id, /*expected_runtime_generation*/ 1, Transition::Reload)
-        .await
-        .expect("reload approved v2");
+    let state_v2 = transition_artifact(
+        &pool,
+        &artifact_v2.artifact_id,
+        /*expected_runtime_generation*/ 1,
+        Transition::Reload,
+    )
+    .await
+    .expect("reload approved v2");
     assert_eq!(state_v2.runtime_generation, 2);
     assert_eq!(state_v2.active_artifact_generation, 2);
     assert_eq!(
@@ -679,18 +704,28 @@ async fn qualification_h7_trajectory_eval_approved_artifact_reload_and_rollback_
 
     for transition in [Transition::Reload, Transition::Rollback] {
         assert_eq!(
-            transition_artifact(&pool, &artifact_v1.artifact_id, /*expected_runtime_generation*/ 1, transition)
-                .await
-                .expect_err("stale fence must reject"),
+            transition_artifact(
+                &pool,
+                &artifact_v1.artifact_id,
+                /*expected_runtime_generation*/ 1,
+                transition
+            )
+            .await
+            .expect_err("stale fence must reject"),
             LifecycleError::GenerationFence {
                 expected: 1,
                 actual: 2,
             }
         );
     }
-    let rollback = transition_artifact(&pool, &artifact_v1.artifact_id, /*expected_runtime_generation*/ 2, Transition::Rollback)
-        .await
-        .expect("rollback approved v1");
+    let rollback = transition_artifact(
+        &pool,
+        &artifact_v1.artifact_id,
+        /*expected_runtime_generation*/ 2,
+        Transition::Rollback,
+    )
+    .await
+    .expect("rollback approved v1");
     assert_eq!(rollback.runtime_generation, 3);
     assert_eq!(rollback.active_artifact_generation, 1);
     assert_eq!(rollback.last_transition, "rollback");
@@ -700,9 +735,14 @@ async fn qualification_h7_trajectory_eval_approved_artifact_reload_and_rollback_
         state_v2.active_artifact_digest
     );
     assert_eq!(
-        transition_artifact(&pool, &artifact_v1.artifact_id, /*expected_runtime_generation*/ 3, Transition::Reload)
-            .await
-            .expect_err("active artifact reload must remain fenced"),
+        transition_artifact(
+            &pool,
+            &artifact_v1.artifact_id,
+            /*expected_runtime_generation*/ 3,
+            Transition::Reload
+        )
+        .await
+        .expect_err("active artifact reload must remain fenced"),
         LifecycleError::NonMonotonicReload {
             artifact: 1,
             active: 1,
@@ -750,9 +790,14 @@ async fn qualification_h7_artifact_digest_tamper_is_rejected_before_reload() {
     .await
     .expect("tamper test fixture");
     assert_eq!(
-        transition_artifact(&pool, &artifact.artifact_id, /*expected_runtime_generation*/ 0, Transition::Reload)
-            .await
-            .expect_err("tampered artifact must fail closed"),
+        transition_artifact(
+            &pool,
+            &artifact.artifact_id,
+            /*expected_runtime_generation*/ 0,
+            Transition::Reload
+        )
+        .await
+        .expect_err("tampered artifact must fail closed"),
         LifecycleError::ArtifactDigestMismatch
     );
 }

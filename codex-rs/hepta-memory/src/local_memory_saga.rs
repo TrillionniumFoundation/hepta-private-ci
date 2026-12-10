@@ -853,7 +853,11 @@ mod tests {
             .await
             .expect("store");
         let lease = match store
-            .acquire_local_lease("lease:memory-saga", /*generation*/ 1, "fence:memory-saga")
+            .acquire_local_lease(
+                "lease:memory-saga",
+                /*generation*/ 1,
+                "fence:memory-saga",
+            )
             .await
             .expect("lease")
         {
@@ -1070,7 +1074,11 @@ mod tests {
             .await
             .expect("reopen store");
         let reopened = match reopened_store
-            .acquire_local_lease("lease:memory-saga", /*generation*/ 1, "fence:memory-saga")
+            .acquire_local_lease(
+                "lease:memory-saga",
+                /*generation*/ 1,
+                "fence:memory-saga",
+            )
             .await
             .expect("replay lease")
         {

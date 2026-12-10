@@ -164,7 +164,12 @@ fn trust_epoch_revocation_scope_and_expiry_fail_closed() {
     }
     let rotated = must(LearningEvidenceVerifierV1::new(new_trust), "rotated trust");
     assert_eq!(
-        rotated.verify(LearningEvidenceRoleV1::Evaluator, &signed, b"metrics", /*now*/ 50),
+        rotated.verify(
+            LearningEvidenceRoleV1::Evaluator,
+            &signed,
+            b"metrics",
+            /*now*/ 50
+        ),
         Err(SignedEvidenceError::ContextMismatch)
     );
     let mut revoked_trust = trust();
@@ -181,11 +186,21 @@ fn trust_epoch_revocation_scope_and_expiry_fail_closed() {
         b"metrics",
     );
     assert_eq!(
-        revoked.verify(LearningEvidenceRoleV1::Evaluator, &resigned, b"metrics", /*now*/ 50),
+        revoked.verify(
+            LearningEvidenceRoleV1::Evaluator,
+            &resigned,
+            b"metrics",
+            /*now*/ 50
+        ),
         Err(SignedEvidenceError::Revoked)
     );
     let observer_before_revocation = must(
-        revoked.verify(LearningEvidenceRoleV1::Evaluator, &resigned, b"metrics", /*now*/ 30),
+        revoked.verify(
+            LearningEvidenceRoleV1::Evaluator,
+            &resigned,
+            b"metrics",
+            /*now*/ 30,
+        ),
         "not yet revoked",
     );
     let generator_before_revocation = must(
@@ -220,7 +235,12 @@ fn trust_epoch_revocation_scope_and_expiry_fail_closed() {
         Err(SignedEvidenceError::ValidityWindow)
     );
     assert_eq!(
-        verifier.verify(LearningEvidenceRoleV1::Evaluator, &signed, b"metrics", /*now*/ 91),
+        verifier.verify(
+            LearningEvidenceRoleV1::Evaluator,
+            &signed,
+            b"metrics",
+            /*now*/ 91
+        ),
         Err(SignedEvidenceError::ValidityWindow)
     );
     let mut wrong_scope = signed.clone();
@@ -235,7 +255,12 @@ fn trust_epoch_revocation_scope_and_expiry_fail_closed() {
         Err(SignedEvidenceError::ContextMismatch)
     );
     assert_eq!(
-        verifier.verify(LearningEvidenceRoleV1::Observer, &signed, b"metrics", /*now*/ 50),
+        verifier.verify(
+            LearningEvidenceRoleV1::Observer,
+            &signed,
+            b"metrics",
+            /*now*/ 50
+        ),
         Err(SignedEvidenceError::RoleMismatch)
     );
 }
@@ -427,7 +452,12 @@ fn verified_evidence_current_check_preserves_original_window_and_scheduled_revoc
         b"metrics",
     );
     let verified = must(
-        verifier.verify(LearningEvidenceRoleV1::Evaluator, &signed, b"metrics", /*now*/ 50),
+        verifier.verify(
+            LearningEvidenceRoleV1::Evaluator,
+            &signed,
+            b"metrics",
+            /*now*/ 50,
+        ),
         "actual signature before revocation",
     );
     let original = verified.clone();
@@ -450,7 +480,12 @@ fn verified_evidence_current_check_preserves_original_window_and_scheduled_revoc
         b"metrics",
     );
     let verified = must(
-        verifier.verify(LearningEvidenceRoleV1::Evaluator, &signed, b"metrics", /*now*/ 50),
+        verifier.verify(
+            LearningEvidenceRoleV1::Evaluator,
+            &signed,
+            b"metrics",
+            /*now*/ 50,
+        ),
         "actual signature",
     );
     assert_eq!(verified.revalidate_current(&verifier, /*now*/ 20), Ok(()));
@@ -479,7 +514,12 @@ fn verified_evidence_current_check_reads_current_key_role_credential_controller_
         b"metrics",
     );
     let original = must(
-        original_verifier.verify(LearningEvidenceRoleV1::Evaluator, &signed, b"metrics", /*now*/ 50),
+        original_verifier.verify(
+            LearningEvidenceRoleV1::Evaluator,
+            &signed,
+            b"metrics",
+            /*now*/ 50,
+        ),
         "actual original signature",
     );
     for change in 0..5 {

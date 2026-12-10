@@ -336,7 +336,11 @@ async fn worker(root: &Path, stage: &str) {
             );
             assert!(
                 store
-                    .claim_due(/*now_ms*/ 40_000, initial.writer_epoch, /*lease_duration_ms*/ 1_000)
+                    .claim_due(
+                        /*now_ms*/ 40_000,
+                        initial.writer_epoch,
+                        /*lease_duration_ms*/ 1_000
+                    )
                     .await
                     .expect("bounded scheduler read while draining")
                     .is_none()
@@ -415,7 +419,11 @@ async fn worker(root: &Path, stage: &str) {
         "optional lifecycle must not kill the required host"
     );
     let final_status = store.timer_status().await.expect("current durable state");
-    let count = store.list_tasks(/*limit*/ 10).await.expect("task count").len();
+    let count = store
+        .list_tasks(/*limit*/ 10)
+        .await
+        .expect("task count")
+        .len();
     host.shutdown().await;
     store.close().await;
     let report = serde_json::json!({
@@ -562,7 +570,8 @@ fn forty_first_service_survives_faults_replacement_retirement_and_real_process_r
     assert_eq!(recovered["task_count"], 2);
     for epoch in 6..=9 {
         assert!(run_process(&root, "crash-cutover", CRASH_EXIT).is_none());
-        let recovered = run_process(&root, "recover-draining", /*exit*/ 0).expect("recover cutover");
+        let recovered =
+            run_process(&root, "recover-draining", /*exit*/ 0).expect("recover cutover");
         assert_eq!(recovered["writer_epoch"], epoch);
         assert_eq!(recovered["task_count"], 2);
     }

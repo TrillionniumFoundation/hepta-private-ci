@@ -270,7 +270,9 @@ fn activated_trust() -> Result<codex_hepta_learning_ledger::ActivatedLearningTru
         signature: [0_u8; 64],
     };
     signed.signature = root_key.sign(&signed.signing_bytes()?).to_bytes();
-    Ok(activate_learning_trust(&root, signed, /*previous*/ None, NOW)?)
+    Ok(activate_learning_trust(
+        &root, signed, /*previous*/ None, NOW,
+    )?)
 }
 
 fn decision(index: usize) -> Result<ProductionDecisionV2, Box<dyn Error>> {

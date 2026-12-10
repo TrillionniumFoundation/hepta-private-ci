@@ -277,7 +277,13 @@ mod tests {
     use super::*;
 
     fn fence() -> CompactFence {
-        CompactFence::new(/*authority_epoch*/ 3, /*owner_epoch*/ 4, /*generation*/ 1, "e16-extension-fence").expect("fence")
+        CompactFence::new(
+            /*authority_epoch*/ 3,
+            /*owner_epoch*/ 4,
+            /*generation*/ 1,
+            "e16-extension-fence",
+        )
+        .expect("fence")
     }
 
     fn checkpoint(fence: CompactFence) -> CompactCheckpoint {
@@ -300,7 +306,13 @@ mod tests {
                 Sha256Digest::for_bytes(b"model:e16-extension"),
                 Sha256Digest::for_bytes(b"policy:e16-extension"),
             ),
-            CompactLossReport::new(Vec::new(), /*omitted_span_count*/ 0, Vec::new(), /*semantic_loss_score_ppm*/ 0).expect("loss report"),
+            CompactLossReport::new(
+                Vec::new(),
+                /*omitted_span_count*/ 0,
+                Vec::new(),
+                /*semantic_loss_score_ppm*/ 0,
+            )
+            .expect("loss report"),
             /*checkpoint_revision*/ 0,
         )
         .expect("checkpoint")

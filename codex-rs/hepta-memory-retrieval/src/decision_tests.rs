@@ -188,16 +188,32 @@ fn recalled(
         batch(
             RetrievalGeneratorOwnerV1::CognitiveLexical,
             vec![
-                candidate(/*number*/ 1, RetrievalChannelV1::Lexical, /*rank*/ 1),
-                candidate(/*number*/ 2, RetrievalChannelV1::Lexical, /*rank*/ 2),
+                candidate(
+                    /*number*/ 1,
+                    RetrievalChannelV1::Lexical,
+                    /*rank*/ 1,
+                ),
+                candidate(
+                    /*number*/ 2,
+                    RetrievalChannelV1::Lexical,
+                    /*rank*/ 2,
+                ),
             ],
             completeness,
         ),
         batch(
             RetrievalGeneratorOwnerV1::CognitiveEntity,
             vec![
-                candidate(/*number*/ 1, RetrievalChannelV1::Entity, /*rank*/ 1),
-                candidate(/*number*/ 2, RetrievalChannelV1::Entity, /*rank*/ 2),
+                candidate(
+                    /*number*/ 1,
+                    RetrievalChannelV1::Entity,
+                    /*rank*/ 1,
+                ),
+                candidate(
+                    /*number*/ 2,
+                    RetrievalChannelV1::Entity,
+                    /*rank*/ 2,
+                ),
             ],
             RetrievalSourceCompletenessV1::Exhausted,
         ),
@@ -243,14 +259,26 @@ fn policy_channel_limit_is_recorded_separately_from_source_completeness() {
         batch(
             RetrievalGeneratorOwnerV1::CognitiveLexical,
             vec![
-                candidate(/*number*/ 1, RetrievalChannelV1::Lexical, /*rank*/ 1),
-                candidate(/*number*/ 2, RetrievalChannelV1::Lexical, /*rank*/ 2),
+                candidate(
+                    /*number*/ 1,
+                    RetrievalChannelV1::Lexical,
+                    /*rank*/ 1,
+                ),
+                candidate(
+                    /*number*/ 2,
+                    RetrievalChannelV1::Lexical,
+                    /*rank*/ 2,
+                ),
             ],
             RetrievalSourceCompletenessV1::Exhausted,
         ),
         batch(
             RetrievalGeneratorOwnerV1::CognitiveEntity,
-            vec![candidate(/*number*/ 1, RetrievalChannelV1::Entity, /*rank*/ 1)],
+            vec![candidate(
+                /*number*/ 1,
+                RetrievalChannelV1::Entity,
+                /*rank*/ 1,
+            )],
             RetrievalSourceCompletenessV1::Exhausted,
         ),
     ])
