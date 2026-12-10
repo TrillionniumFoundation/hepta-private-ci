@@ -1,5 +1,24 @@
 # Hepta 去中心化 Cell 学习：研究原件与准入部件
 
+## V10 五教师迁移、批宽与查询收益
+
+[五教师原始数据和复核](integration_v8/general/README.zh-CN.md)覆盖两个公开模拟基准的历史代理输出。共同留出的 17 个档案共 744 条轨迹。剔除无用户输入的开场并同步调整历史后，冻结双教师头对新来源的动作得分为 62.49%。按五个来源统一评估，双教师为 64.03%，联合五教师为 66.27%，旧来源下降 1.41 个百分点。31 个非空子集、75 种单步扩充中有 14 种退步。每个教师训练试次数相同，总量不同。
+
+[第六个独立 Kaggle 结果](integration_v8/dyadic_scale/README.md)覆盖 32 条新序列和 48 种组合。96 个统计重解经整数复核。相对原生单例的扩展数值门通过，逐位差异另可定位到 9×9 增广矩阵。仅替换 6×6 的吸收列无法保证完整状态的逐位一致。
+
+[零售询价试验](integration_v8/closedloop2/README.zh-CN.md)中的 99 个留出询价，目录建议将总调用从 470 降至 459，节省全部来自一个模拟档案。遮蔽同款证据后，特征模型比预定静态排序多查 6 次。训练获取、复用边界和动态库存须单独计入效用。
+
+~~~sh
+python -B verify_sources.py
+python -B integration_v8/general/verify.py
+python -B integration_v8/dyadic_scale/verify.py
+python -B integration_v8/closedloop2/verify.py
+~~~
+
+保留 [V9 交付](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/a1963bd471cd4d9d8cb9af669ad54a702eb504f8) 和此前材料。下列记录中的文件数均与对应版本配套。
+
+
+
 ## V9 首次到达概率修复、真实教师状态和零售闭环
 
 本次在 integration_v8 下扩展同一组可复算脚本，并保留 V8 原件。固定 V8 提交为 0ab9d5387090ded24c1852412765f333b967bbb6。原生产代码、运行开关、链仓和其他分支保持原状。
