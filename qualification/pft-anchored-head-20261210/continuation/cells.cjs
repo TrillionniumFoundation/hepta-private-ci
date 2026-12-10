@@ -102,7 +102,7 @@ function run(a,g,meta,distract,projection=false){
  let j=0;
  const tasks=meta.targets.map(t=>t.map(()=>j++)),first=tasks.map(t=>t[0]),later=seq(85).filter(i=>!first.includes(i));
  const gate=train(a.h,seq(85).map(i=>i<61?1:-1),false);
- const start=train(first.map(i=>a.h[i]),first.map(i=>a.lab[i]),true,projection?a.h.slice(61):null);
+ const start=train(first.map(i=>a.h[i]),first.map(i=>a.lab[i]),true,projection==="both"?later.map(i=>a.h[i]):projection?a.h.slice(61):null);
  const next=train(later.map(i=>a.h[i]),later.map(i=>i<61?a.lab[i]:-1),false);
  const heads=[gate,start,next];
  const dist=(x,y)=>{const r=minus(x,y);return dot(r,r)};
@@ -166,7 +166,7 @@ if(require.main===module){
  const fs=require("fs"),root=process.argv[2]+"/",p=["data/","generalization/data/"].map(k=>root+k);
  const [q,a,g,f]=require("./cached.cjs").inputs(...p.map(d=>Uint8Array.from(fs.readFileSync(d+"cache.npz"))),...p.map(d=>fs.readFileSync(d+"acquisition.json","utf8")));
  const neg=require("./hidden.cjs").readNeg(Uint8Array.from(fs.readFileSync(process.argv[3])));
- const {stats,parameters,fixtures}=run(a,g,f,neg,process.argv[5]==="project");
+ const {stats,parameters,fixtures}=run(a,g,f,neg,process.argv[5]==="both"?"both":process.argv[5]==="project");
  console.log(JSON.stringify(stats,null,2));
  if(process.argv[4])fs.writeFileSync(process.argv[4],JSON.stringify({parameters,fixtures}),{flag:"wx"});
 }
