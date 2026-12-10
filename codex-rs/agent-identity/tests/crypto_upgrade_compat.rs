@@ -31,9 +31,9 @@ const LEGACY_SEALED_TASK: &str =
 fn fixture_bytes<const N: usize>(encoded: &str) -> [u8; N] {
     STANDARD
         .decode(encoded)
-        .expect("decode public fixture")
+        .unwrap_or_else(|error| panic!("decode public fixture: {error:?}"))
         .try_into()
-        .expect("fixture has the expected size")
+        .unwrap_or_else(|error| panic!("fixture has the expected size: {error:?}"))
 }
 
 #[test]

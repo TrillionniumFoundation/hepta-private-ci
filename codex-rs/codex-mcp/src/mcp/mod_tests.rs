@@ -585,7 +585,7 @@ fn effective_mcp_servers_use_only_exact_selected_environment_cwd() {
             remote.clone(),
             HashMap::from([
                 ("unrelated-remote".to_string(), unrelated_cwd.clone()),
-                (local.environment_id.clone(), unrelated_cwd.clone()),
+                (local.environment_id.clone(), unrelated_cwd),
             ]),
             remote,
         ),

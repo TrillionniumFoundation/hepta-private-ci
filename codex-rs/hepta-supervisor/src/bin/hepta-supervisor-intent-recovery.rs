@@ -98,7 +98,7 @@ fn diagnostic_context(
             {
                 context.current_admission_frontier_sha256 = Some(
                     Sha256Digest::parse(next_utf8(&mut args, "admission frontier")?)
-                        .map_err(|error| anyhow::anyhow!(error.to_string()))?,
+                        .map_err(|error| anyhow::anyhow!(error))?,
                 );
             }
             _ => bail!("{USAGE}"),
