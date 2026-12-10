@@ -20,7 +20,7 @@ use codex_hepta_types::StableId;
 
 const FEATURE_WIDTH: usize = 8;
 const MAX_FEATURE_WIDTH: usize = 256;
-const MAX_BATCH_ITEMS: usize = 1_024;
+pub(crate) const MAX_BATCH_ITEMS: usize = 1_024;
 const MAX_QUEUE_ITEMS: usize = 16_384;
 
 /// An immutable feature snapshot that may be shared by many cell heads.
@@ -370,8 +370,28 @@ impl FairCellQueueV1 {
     }
 
     pub fn drain_batch(&mut self, maximum: usize) -> Vec<QueuedCellRequestV1> {
+        self.drain_ready(maximum, |_| true)
+    }
+
+    /// Prepare at most one feature generation in this batch. Incompatible
+    /// heads remain queued without allowing later requests in the scope
+    /// to bypass them.
+    pub fn drain_batch_same_generation(&mut self, maximum: usize) -> Vec<QueuedCellRequestV1> {
+        let mut selected_generation = None;
+        self.drain_ready(maximum, |request| {
+            *selected_generation.get_or_insert(request.feature_generation)
+                == request.feature_generation
+        })
+    }
+
+    fn drain_ready(
+        &mut self,
+        maximum: usize,
+        mut accept: impl FnMut(&QueuedCellRequestV1) -> bool,
+    ) -> Vec<QueuedCellRequestV1> {
         let mut batch = Vec::with_capacity(maximum.min(self.length));
-        while batch.len() < maximum {
+        let mut deferred_scopes = 0;
+        while batch.len() < maximum && deferred_scopes < self.ready_scopes.len() {
             let Some(scope) = self.ready_scopes.pop_front() else {
                 break;
             };
@@ -381,9 +401,16 @@ impl FairCellQueueV1 {
             let Some(request) = queue.pop_front() else {
                 continue;
             };
+            if !accept(&request) {
+                queue.push_front(request);
+                self.ready_scopes.push_back(scope);
+                deferred_scopes += 1;
+                continue;
+            }
             self.request_ids.remove(&request.request_id);
             self.length -= 1;
             batch.push(request);
+            deferred_scopes = 0;
             if queue.is_empty() {
                 self.queues.remove(&scope);
             } else {
