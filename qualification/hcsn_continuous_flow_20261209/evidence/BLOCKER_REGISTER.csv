@@ -1,18 +1,18 @@
 id,blocker,status,evidence,remaining_acceptance,source_path
 B01,主线内容身份与相关历史线审计,限定范围已闭合,"11,653个文件对象全匹配；任务相关系列深入核对",全历史分支逐行正确性不在已完成声明内,evidence/repository_audit_summary.json
-B02,原HX与再生通道属于同一生成元,条件式构造已闭合,固定半线、原收益与边界下，U=E+H(sE(a)-K)/rho，N=H/rho；匹配K=sE(a),任意K的全局QVI、任意力改变drift后的自洽价格仍需另推,math/hx_same_generator_reset_review_v4.md
+B02,原HX与再生通道属于同一生成元,保守域的全策略最优性已闭合,固定完整HX现金流；matched K下的QVI、全策略loss恒等式、正性与统一tail界已证明,一般回收域、重新定价金融均衡与任意时变控制仍需各自理论,notes/hx_matched_reset_global_optimality.md
 B03,原价格贴边相消和固定V几何误差,预定数值域已闭合,v4 138 case/1242参数比较通过，保留旧失败与17个真负值,扩展输入域须新的精度与成本验证；当前为标量高精度参考,evidence/hx_price_gradient_v4_summary.json
-B04,HX停止边界全局可行域,开放，已建立反例与部分域,必要条件、保守充分域、未判定域分开；负equity根未clip,建立拟学习参数族的全局可行性及域保持参数化,notes/hx_admissibility_and_splice_review.md
+B04,HX停止边界全局可行域,充分域参数族已证明；全可行域开放,严格保守恢复域内的平滑N/P/alpha参数化已证明；保留原反例与未判定域,新参数化有限精度值/梯度资格，以及更大全可行域的判定,notes/hx_domain_preserving_parameterization.md
 B05,HX单cell完整参数与活动导数,正margin常系数范围已闭合,21标量模式与42活动点通过；九金融参数及a/tau/input/K语义明确,跨阈值初始原子、非平稳episode内控制和多层任务训练尚未实现,math/hx_regenerative_cell/FINDINGS.zh-CN.md
-B06,仅价值或仅静态b的可辨识性,结构问题已判明,匹配族U_a=U_tau=0；固定金融参数b与初始V无关,在实际网络中接入风险/通量/margin或条件化参数，并验证任务信号,math/hx_regenerative_cell/FINDINGS.zh-CN.md
+B06,仅价值或仅静态b的可辨识性,可辨识性、完整正成本域与反馈接口已证明,匹配族U_a=U_tau=0；0<K<Kmax唯一有限c，K>=Kmax无干预；cost-feedback压缩与implicit BP已证明,完成有限域成本反演/发放链资格；多层任务训练及非平稳控制仍开放,notes/hx_global_external_cost_phase.md
 B07,连续不应期的全出生历史导数,固定半线范围已闭合,28输入的五方向与80位oracle吻合；保留漏birth负控,可学习离散FIFO和任意时变域需要相容插值及连续极限,math/finite_renewal/THEORY.md
 B08,移动双壁的六物理参数flux导数,规定边界范围已闭合,Colab19/19；完整再生、独立谱/像核、JVP/adjoint检查,同一闭环模型的读出、控制器与全部物理参数链仍需集成,learnable_dynamics/THEORY.md
 B09,反射模型的六物理参数读出链,解析读出范围已闭合,v2 8991/8991，原27失败保留；age/release/ALE完整,反射population轨迹和age质量本身的全参数切向仍待实现,evidence/reflected_channel_parameter_jvp_v2_summary.json
 B10,任意零延迟正反馈都全局正则,一般命题已有反例,旧分支有集中发放反例；正延迟与有界反馈有相应局部/有限时域结果,选择满足已证条件的模型；不能继续沿用已被反例否定的全称断言,notes/hcsn_model_composition_review.md
 B11,任意初态的有限矩精确闭合,一般命题已有反例,不同分布可共享有限矩却产生不同未来发放流,发展带误差界的谱/相位型/密度压缩，而非声称一般精确低维闭合,notes/hcsn_model_composition_review.md
-B12,公平同目标CE分类头质量,18格及原生回归已完成,"三solver全收敛；validation选择H48=3306/3498,H96=3319/3498",质量来自冻结旧PenPhase特征；不归给尚未用于该任务的新cell,evidence/ce_v2_independent_fit_audit.json
+B12,公平同目标CE分类头质量,18格及原生回归已完成,18格全收敛；40候选/19校准/22panel独立核验；同lambda全argmax相同,质量来自冻结旧PenPhase特征；不归给尚未用于该任务的新cell,evidence/ce_quality_v3_independent_audit.json
 B13,解析头求解速度是否可复现,固定48次配对范围已闭合,全48收敛且同各自原F64/F32；24对CPU B/A GM1.12004628,共享CPU和小固定头；隐藏参数/总训练时间仍须同质量比较,evidence/PAIRED_SCIENTIFIC_SUMMARY_SANITIZED.json
 B14,全网络与编码器任务收益,开放,已有真实音频、边界网络、原生推理及负/正实验；部分强基线更优,同一完整模型上做机制消融、现代强基线及到达相同质量的时间曲线,notes/HCSN_VARIABLE_PROJECTION_NEXT_STEP.md
-B15,所有可训练参数免BP,受限架构可证，一般目标开放,固定首达字典+线性组合可一次ridge解且有经典稠密性,高维字典规模、条件数、学到有效表征、在线retention仍需实测,notes/HCSN_ANALYTIC_DICTIONARY_APPROXIMATION.md
+B15,所有可训练参数免BP,受限架构可证，一般目标开放,固定首达字典ridge有经典稠密性；已知内部边界target时可线性编辑完整cost controller并有误差界,有用内部target的学习、字典规模/条件数、在线retention与总训练时间实测,notes/HCSN_ANALYTIC_DICTIONARY_APPROXIMATION.md
 B16,全模态大模型与规模/能耗优势,开放,有stem/encoder/runtime接口及小型多模态实验资产,预训练、跨模态生成、检索/记忆、规模规律和同设备能耗验证,REPRODUCE.md
 B17,新数学内核的生产集成,开放,旧QVI/Rust/Agentd链已存在；本轮新参考内核可复现,矢量化/GPU、Rust物化、参数域守恒、端到端回归及性能验收,REPRODUCE.md

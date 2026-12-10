@@ -90,7 +90,7 @@ A_\eta=\eta X̃^TX̃/n+\lambda\operatorname{diag}(1,\ldots,1,0)
 
 匹配 autograd Newton 使用真正 backward 求梯度，并与解析版本共享 HVP、预条件和 line search。这隔离了导数求值实现的成本，不能把它包装为完全独立的神经架构基线。普通 autograd LBFGS 提供不同优化器的强对照。三者都应先满足相同目标和门，然后比较实际头与全成本。
 
-2026-12-10 UTC 的 Colab 原始资格已完成：有限差分 gradient/HVP 误差约3.87e−12/1.91e−12，独立 Torch gradient/HVP 误差均5.55e−17；intercept 已知全局最优、SciPy 数值 BFGS、两种实际 autograd 入口通过。这些是零真实模型/数据读取的小构造。原始依据为 `/workspace/scratch/c3542aaab89c/runtime_execution/colab_summary_v2.json`。
+2026-12-10 UTC 的 Colab 原始资格已完成：有限差分 gradient/HVP 误差约3.87e−12/1.91e−12，独立 Torch gradient/HVP 误差均5.55e−17；intercept 已知全局最优、SciPy 数值 BFGS、两种实际 autograd 入口通过。这些是零真实模型/数据读取的小构造。原始依据为 `runtime_execution/colab_summary_v2.json（随原始证据包保存）`。
 
 真实 v1 输入暴露了 PyTorch LBFGS 的非连续 stride 入口错误。两次均只执行一次 closure/backward 即抛出 RuntimeError；不能用这些失败宣称 BP 较差。v2 在新目录将参数张量显式 contiguous，保留所有数值/目标/预算，并增加 Fortran 起点回归。v1 已运行成本应计入最终总成本。
 

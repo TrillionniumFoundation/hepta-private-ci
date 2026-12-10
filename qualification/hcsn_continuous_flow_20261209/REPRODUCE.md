@@ -195,8 +195,11 @@ First run `python qualify_ce_newton.py --require-torch`. This requires Torch,
 NumPy and SciPy but reads no model or task data. Actual fits require Torch
 and NumPy only; the runner fixes single-thread CPU execution.
 
-The input directory must be an exact read-only copy of the original head-phase
-evidence. Its source, feature, label and preprocessing hashes are compiled into
+The input directory must contain byte-exact, read-only copies of the required
+original head-phase inputs. The archive's `inputs/head_phase/` preserves the
+required model, features, labels, raw inputs, coordinates, historical heads
+and native binary; its source reference restores the exact `common.py`.
+The source, feature, label and preprocessing hashes are compiled into
 the runner. An arbitrary replacement dataset will be rejected. The actual
 study uses 18 separate fit directories, one per structure/method/lambda:
 
@@ -258,6 +261,59 @@ ratio, all six cell ranges, warmup and main-process costs. A/B are two
 gradient implementations inside the same Newton-CG framework; the B arm
 also includes Torch-to-NumPy callback transfers. This is a frozen-feature
 CPU comparison, not a comparison of fully fused GPU training systems.
+
+## Independent audits of the recorded evidence
+
+The accompanying evidence archive carries original numerical arrays, inputs,
+execution receipts and file identities. Repository-backed files are identified
+in its `CODE_REFERENCES.json` instead of duplicating the repository. Check out
+the exact source commit recorded in the archive README. Extract the archive
+into a new working directory, then restore the byte-identified references:
+
+```bash
+python tools/restore_evidence_sources.py --repository REPOSITORY_ROOT --evidence EXTRACTED_EVIDENCE
+```
+
+Here the current directory is this qualification directory. The restoration
+tool checks every referenced byte count and SHA256 before creating any file.
+It refuses conflicting existing files and path traversal, and performs no
+model fitting or network operations. Keep the immutable archive unchanged.
+
+The three independent audit programs read the saved results. They do not
+train models, run the native evaluator or choose new candidates. Their output
+paths must be new. From this qualification directory:
+
+```bash
+python tools/audit_ce_evidence.py --data-dir EXTRACTED_EVIDENCE/inputs/head_phase --fits-dir EXTRACTED_EVIDENCE/runtime_execution/native_v2_evidence/fits --out NEW_CE_AUDIT.json
+python tools/audit_paired_evidence.py --paired EXTRACTED_EVIDENCE/runtime_execution/paired_v2_evidence --original EXTRACTED_EVIDENCE/runtime_execution/native_v2_evidence/fits --out NEW_PAIRED_AUDIT.json
+python tools/audit_quality_evidence.py --data EXTRACTED_EVIDENCE/inputs/head_phase --selection EXTRACTED_EVIDENCE/runtime_execution/quality_v3_evidence/quality_select_001 --quality EXTRACTED_EVIDENCE/runtime_execution/quality_v3_evidence/quality_evaluate_001 --expected-freeze-sha 8ffd1a32f5096282cee0865db48cbdf726a21a10a35bb14496aa94f261341d3d --out NEW_QUALITY_AUDIT.json
+```
+
+The CE audit needs NumPy. It independently reconstructs the frozen features,
+objective and terminal gradient from saved coefficients. The paired audit
+needs only the Python standard library and checks the 48 repeated heads
+against their own method's original fit. The quality audit needs NumPy and
+independently checks all 40 selection candidates, 19 calibrations, the fixed
+22-head native panel, validation-only selection and complete argmax vectors.
+It checks float32 calibration products with exact rational arithmetic and
+one round-to-nearest-even operation. Equal predictions are not reported as
+bit-identical logits or weights across methods.
+
+## Global verification and the cost-conditioned boundary
+
+`notes/hx_matched_reset_global_optimality.md` proves optimality over all
+allowed nonanticipating intervention policies in the declared conservative
+HX recovery domain, with the original cash flow and generator held fixed.
+It establishes the two nonnegative loss terms and a terminal estimate
+uniform over policies, beyond checking value matching and smooth fit.
+
+`notes/hx_external_cost_boundary_corollary.md` proves the locally invertible
+stationary cost-to-threshold map and the optimized-value identity
+`dU*/dK = -N`. Its stationary cost applies to all future episodes. The separate
+current-episode cost with a fixed next continuation value has a different
+threshold derivative; the renewal denominator appears only after including
+the future-value chain. A dynamically changing financial equilibrium or an
+arbitrary time-dependent network is outside these fixed-generator proofs.
 
 `history/ce_head_solver_v1/` retains the first source version and its
 Fortran-stride L-BFGS entry failure. The scientific source version used for

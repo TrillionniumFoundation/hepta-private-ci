@@ -13,10 +13,10 @@
     {
       "id": "B02",
       "blocker": "原HX与再生通道属于同一生成元",
-      "status": "条件式构造已闭合",
-      "evidence": "固定半线、原收益与边界下，U=E+H(sE(a)-K)/rho，N=H/rho；匹配K=sE(a)",
-      "remaining_acceptance": "任意K的全局QVI、任意力改变drift后的自洽价格仍需另推",
-      "source_path": "math/hx_same_generator_reset_review_v4.md"
+      "status": "保守域的全策略最优性已闭合",
+      "evidence": "固定完整HX现金流；matched K下的QVI、全策略loss恒等式、正性与统一tail界已证明",
+      "remaining_acceptance": "一般回收域、重新定价金融均衡与任意时变控制仍需各自理论",
+      "source_path": "notes/hx_matched_reset_global_optimality.md"
     },
     {
       "id": "B03",
@@ -29,10 +29,10 @@
     {
       "id": "B04",
       "blocker": "HX停止边界全局可行域",
-      "status": "开放，已建立反例与部分域",
-      "evidence": "必要条件、保守充分域、未判定域分开；负equity根未clip",
-      "remaining_acceptance": "建立拟学习参数族的全局可行性及域保持参数化",
-      "source_path": "notes/hx_admissibility_and_splice_review.md"
+      "status": "充分域参数族已证明；全可行域开放",
+      "evidence": "严格保守恢复域内的平滑N/P/alpha参数化已证明；保留原反例与未判定域",
+      "remaining_acceptance": "新参数化有限精度值/梯度资格，以及更大全可行域的判定",
+      "source_path": "notes/hx_domain_preserving_parameterization.md"
     },
     {
       "id": "B05",
@@ -45,10 +45,10 @@
     {
       "id": "B06",
       "blocker": "仅价值或仅静态b的可辨识性",
-      "status": "结构问题已判明",
-      "evidence": "匹配族U_a=U_tau=0；固定金融参数b与初始V无关",
-      "remaining_acceptance": "在实际网络中接入风险/通量/margin或条件化参数，并验证任务信号",
-      "source_path": "math/hx_regenerative_cell/FINDINGS.zh-CN.md"
+      "status": "可辨识性、完整正成本域与反馈接口已证明",
+      "evidence": "匹配族U_a=U_tau=0；0<K<Kmax唯一有限c，K>=Kmax无干预；cost-feedback压缩与implicit BP已证明",
+      "remaining_acceptance": "完成有限域成本反演/发放链资格；多层任务训练及非平稳控制仍开放",
+      "source_path": "notes/hx_global_external_cost_phase.md"
     },
     {
       "id": "B07",
@@ -94,9 +94,9 @@
       "id": "B12",
       "blocker": "公平同目标CE分类头质量",
       "status": "18格及原生回归已完成",
-      "evidence": "三solver全收敛；validation选择H48=3306/3498,H96=3319/3498",
+      "evidence": "18格全收敛；40候选/19校准/22panel独立核验；同lambda全argmax相同",
       "remaining_acceptance": "质量来自冻结旧PenPhase特征；不归给尚未用于该任务的新cell",
-      "source_path": "evidence/ce_v2_independent_fit_audit.json"
+      "source_path": "evidence/ce_quality_v3_independent_audit.json"
     },
     {
       "id": "B13",
@@ -118,8 +118,8 @@
       "id": "B15",
       "blocker": "所有可训练参数免BP",
       "status": "受限架构可证，一般目标开放",
-      "evidence": "固定首达字典+线性组合可一次ridge解且有经典稠密性",
-      "remaining_acceptance": "高维字典规模、条件数、学到有效表征、在线retention仍需实测",
+      "evidence": "固定首达字典ridge有经典稠密性；已知内部边界target时可线性编辑完整cost controller并有误差界",
+      "remaining_acceptance": "有用内部target的学习、字典规模/条件数、在线retention与总训练时间实测",
       "source_path": "notes/HCSN_ANALYTIC_DICTIONARY_APPROXIMATION.md"
     },
     {

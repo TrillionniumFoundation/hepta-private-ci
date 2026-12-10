@@ -25,9 +25,9 @@ Across all 24 pairs, CPU B/A geometric mean is **1.120046280870** and wall B/A g
 
 The B arm performed 264 real backward calls, while A performed zero. Warmups performed a further 20 backward calls. Original 18-fit solver wall cost was 99.315522066 seconds and its main-process cost was 337.900533430 seconds. The earlier six operational attempts cost 6.736737326 solver seconds and 21.777986642 main-process seconds; their two tensor-layout failures remain included. None of these is the total control-plane or session elapsed time.
 
-The selected H48 readout obtained 3306/3498 correct versus the historical 3307/3498. The selected H48+Q48 readout obtained 3319/3498, matching the historical correct count. All three solvers have equal correct counts at corresponding cells; complete argmax-vector comparisons are being audited separately and are not inferred from those counts.
+The independent complete-array audit has passed for all 40 candidates, 19 calibrations, 22 fixed-panel native heads and 18 matched-lambda solver pairs. Within every matched-lambda pair, all 3498 predicted labels are identical; the logit bits and float32 head coefficients differ between solvers. All 22 evaluated heads are unique, with no raw/calibrated head aliases or mismatched identity metadata. The selected H48 readout obtains 3306/3498 correct versus the historical 3307/3498: two predictions change, with a net loss of one correct example. The selected H48+Q48 readout obtains 3319/3498 and its full prediction vector matches the historical comparator. This verification used the retained arrays and performed no new fit, native forward, selection or test tuning.
 
-The experiment supports a modest measured cost reduction for this readout optimizer. It does not establish replacement of whole-network BP, benefits for multimodal encoders, large-model training speedups, energy savings, or superiority over trained Transformer/SNN baselines.
+The measured ratio compares the frozen NumPy explicit-gradient and Torch autograd implementations; it does not isolate BP overhead from framework, kernel or numerical-path differences. The experiment supports a modest measured cost reduction for this readout optimizer. It does not establish replacement of whole-network BP, benefits for multimodal encoders, large-model training speedups, energy savings, or superiority over trained Transformer/SNN baselines.
 
 ## Version identity
 
@@ -35,3 +35,10 @@ The experiment supports a modest measured cost reduction for this readout optimi
 - Frozen summarizer: `1e86239c648c56f1f803888ba34d0c0968be7b9a3cddb9cd6988cc8762feca98`.
 - Raw summary: `93bfefb3119214567ec8ffe7df471e9b786d8fb18423d155df451b2a7d9730fc`.
 - This sanitized document contains scientific scope, version hashes and metrics; infrastructure identities and control commands are excluded.
+
+## Completed quality audit and retrieval
+
+Quality selection took 7.981784150 seconds and evaluation took 12.754734273 seconds. The recorded counters are 299760 cached-head rows and 593568 native forward operations, including the declared native parity work. These costs are separate from solver timing. All 330 quality logical files plus the export manifest were retrieved and checked against their recorded hashes. The prior tensor-layout failures and the independent auditor’s corrected list-initialization attempt remain retained; neither was reclassified as a successful solver run.
+
+- Independent quality audit: `153bd426d91c2539c8dacd165dbc3b7fa60b85ef8a44db4357b9ea2aa748bead`.
+- Quality archive: `cf97209f5c883e85335247bdcd270bef2bc77843163078cb3b9b843f1d696f83`.
