@@ -7,6 +7,14 @@ pub(super) fn signed_fixture() -> (
     codex_hepta_learning_ledger::ActivatedLearningTrustV1,
 ) {
     let mut value = fixture();
+    value
+        .request
+        .legal_candidates
+        .candidates
+        .push(LegalActionCandidateV1 {
+            candidate_id: id("abstain"),
+            support_digest: digest("abstain-support"),
+        });
     let key = SigningKey::from_bytes(&[47; 32]);
     for owner in &mut value.owners {
         if owner.owner_id.as_str() == "learning.eval" {
