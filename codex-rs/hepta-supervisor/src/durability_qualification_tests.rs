@@ -22,7 +22,7 @@ use crate::release_transaction::read_release_transaction;
 use crate::release_transaction::write_release_transaction;
 use crate::restart_budget::claim_restart;
 use crate::restart_budget::complete_restart;
-use crate::restart_budget::pending_restart;
+use crate::restart_budget::recover_restart_budget;
 use crate::restart_journal::RESTART_JOURNAL_FILE;
 use crate::signed_intent::read_intent;
 use crate::signed_intent::write_intent;
@@ -160,7 +160,7 @@ fn release_transaction_and_restart_record_never_report_success_without_durabilit
         });
     assert!(disk_full.is_err());
     assert!(
-        pending_restart(restart_dir.path(), 3)
+        recover_restart_budget(restart_dir.path(), 3)
             .expect("read restart")
             .is_none()
     );
@@ -182,11 +182,11 @@ fn release_transaction_and_restart_record_never_report_success_without_durabilit
         )
     });
     assert!(rename.is_err());
-    assert!(
-        pending_restart(restart_dir.path(), 3)
-            .expect("read predecessor")
-            .is_none()
-    );
+    let recovered = recover_restart_budget(restart_dir.path(), 3)
+        .expect("read predecessor")
+        .expect("previously completed budget");
+    assert_eq!(recovered.attempts, 1);
+    assert!(recovered.pending.is_none());
 }
 
 #[test]
@@ -229,7 +229,7 @@ fn truncated_lease_restart_intent_and_transaction_are_rejected() {
             .expect("write truncated record");
         match file_name {
             "supervisor-process.json" => assert!(read_lease(dir.path()).is_err()),
-            RESTART_JOURNAL_FILE => assert!(pending_restart(dir.path(), 3).is_err()),
+            RESTART_JOURNAL_FILE => assert!(recover_restart_budget(dir.path(), 3).is_err()),
             crate::SIGNED_INTENT_FILE => assert!(read_intent(dir.path()).is_err()),
             RELEASE_TRANSACTION_FILE => assert!(read_release_transaction(dir.path()).is_err()),
             _ => unreachable!(),
