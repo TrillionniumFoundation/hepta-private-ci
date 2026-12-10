@@ -1,6 +1,6 @@
 --- /dev/null
 +++ b/codex-rs/hepta-neuron/examples/hcsn_rankone_shadow.rs
-@@ -0,0 +1,95 @@
+@@ -0,0 +1,159 @@
 +use std::error::Error;
 +use std::fs;
 +use std::io::Write;
@@ -22,13 +22,23 @@
 +#[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 +enum Scope {
 +    RankOneV2 {
-+        artifact: String, contract: String, candidate_source: String,
-+        epoch: String, source_manifest: String, base_checkpoint: String,
-+        support: String, feature_source: String, feature_profile: String,
++        artifact: String,
++        contract: String,
++        candidate_source: String,
++        epoch: String,
++        source_manifest: String,
++        base_checkpoint: String,
++        support: String,
++        feature_source: String,
++        feature_profile: String,
 +    },
 +    LegacyV1 {
-+        artifact: String, contract: String, graph: String,
-+        base_checkpoint: String, support: String, request: String,
++        artifact: String,
++        contract: String,
++        graph: String,
++        base_checkpoint: String,
++        support: String,
++        request: String,
 +    },
 +}
 +
@@ -40,47 +50,98 @@
 +    scope: Scope,
 +}
 +
-+fn pin(value: &str) -> Result<Digest32, Box<dyn Error>> { Ok(value.parse()?) }
++fn pin(value: &str) -> Result<Digest32, Box<dyn Error>> {
++    Ok(value.parse()?)
++}
 +
 +fn main() -> Result<(), Box<dyn Error>> {
 +    let args: Vec<_> = std::env::args_os().skip(1).collect();
-+    if args.len() != 2 { return Err("usage: hcsn_rankone_shadow REQUEST OUTPUT".into()); }
-+    if fs::metadata(&args[0])?.len() > 131072 { return Err("request exceeds 128 KiB".into()); }
++    if args.len() != 2 {
++        return Err("usage: hcsn_rankone_shadow REQUEST OUTPUT".into());
++    }
++    if fs::metadata(&args[0])?.len() > 131072 {
++        return Err("request exceeds 128 KiB".into());
++    }
 +    let raw = fs::read(&args[0])?;
 +    let request: Request = serde_json::from_slice(&raw)?;
 +    let artifact = request.artifact_utf8.as_bytes();
 +    let contract = request.contract_utf8.as_bytes();
 +    let mut output = match request.scope {
-+        Scope::RankOneV2 { artifact: artifact_pin, contract: contract_pin, candidate_source, epoch,
-+            source_manifest, base_checkpoint, support, feature_source, feature_profile } => {
++        Scope::RankOneV2 {
++            artifact: artifact_pin,
++            contract: contract_pin,
++            candidate_source,
++            epoch,
++            source_manifest,
++            base_checkpoint,
++            support,
++            feature_source,
++            feature_profile,
++        } => {
 +            let profile = match feature_profile.as_str() {
 +                "baseline-batch-2" => RecordedFeatureProfileV2::BaselineBatchTwo,
 +                "reset-episodes-batch-1" => RecordedFeatureProfileV2::ResetEpisodesBatchOne,
 +                _ => return Err("unknown feature execution profile".into()),
 +            };
-+            let scope = RankOneReadoutScopeV2 { artifact: pin(&artifact_pin)?, contract: pin(&contract_pin)?,
-+                candidate_source: pin(&candidate_source)?, origin: RankOneOriginV2 { epoch: pin(&epoch)?,
-+                    source_manifest: pin(&source_manifest)?, base_checkpoint: pin(&base_checkpoint)?,
-+                    support: pin(&support)?, feature_source: pin(&feature_source)?, feature_profile: profile } };
++            let scope = RankOneReadoutScopeV2 {
++                artifact: pin(&artifact_pin)?,
++                contract: pin(&contract_pin)?,
++                candidate_source: pin(&candidate_source)?,
++                origin: RankOneOriginV2 {
++                    epoch: pin(&epoch)?,
++                    source_manifest: pin(&source_manifest)?,
++                    base_checkpoint: pin(&base_checkpoint)?,
++                    support: pin(&support)?,
++                    feature_source: pin(&feature_source)?,
++                    feature_profile: profile,
++                },
++            };
 +            match HcsnOrderedRankOneReadoutV2::load(artifact, contract, scope) {
 +                Ok(head) => {
-+                    let predictions = head.predict_recorded(scope.origin)
++                    let predictions = head
++                        .predict_recorded(scope.origin)
 +                        .map_err(|error| std::io::Error::other(format!("{error:?}")))?;
-+                    let rows: Vec<_> = predictions.iter().map(|row| json!({"row_id":row.row_id,
-+                        "value_bits_hex":format!("{:016x}", row.value.to_bits()),"value":row.value})).collect();
++                    let rows: Vec<_> = predictions
++                        .iter()
++                        .map(|row| {
++                            json!({"row_id":row.row_id,
++                        "value_bits_hex":format!("{:016x}", row.value.to_bits()),"value":row.value})
++                        })
++                        .collect();
 +                    json!({"accepted":true,"profile":"rank_one_v2","deny_all":head.authority()==AuthorityPosture::DENY_ALL,
 +                        "feature_profile":feature_profile,"forward_evaluations":rows.len(),"rows":rows})
 +                }
-+                Err(error) => json!({"accepted":false,"profile":"rank_one_v2","error":format!("{error:?}"),"forward_evaluations":0}),
++                Err(error) => {
++                    json!({"accepted":false,"profile":"rank_one_v2","error":format!("{error:?}"),"forward_evaluations":0})
++                }
 +            }
 +        }
-+        Scope::LegacyV1 { artifact: artifact_pin, contract: contract_pin, graph, base_checkpoint, support, request } => {
-+            let scope = ReadoutScope { artifact: pin(&artifact_pin)?, contract: pin(&contract_pin)?,
-+                origin: FeatureOrigin { graph: pin(&graph)?, base_checkpoint: pin(&base_checkpoint)?,
-+                    observation_law:ObservationLaw::LegacyStepInitialActiveRisk }, support: pin(&support)?, request: pin(&request)? };
++        Scope::LegacyV1 {
++            artifact: artifact_pin,
++            contract: contract_pin,
++            graph,
++            base_checkpoint,
++            support,
++            request,
++        } => {
++            let scope = ReadoutScope {
++                artifact: pin(&artifact_pin)?,
++                contract: pin(&contract_pin)?,
++                origin: FeatureOrigin {
++                    graph: pin(&graph)?,
++                    base_checkpoint: pin(&base_checkpoint)?,
++                    observation_law: ObservationLaw::LegacyStepInitialActiveRisk,
++                },
++                support: pin(&support)?,
++                request: pin(&request)?,
++            };
 +            match HcsnShadowReadoutV1::load(artifact, contract, scope) {
-+                Ok(head) => json!({"accepted":true,"profile":"legacy_v1","deny_all":head.authority()==AuthorityPosture::DENY_ALL,"forward_evaluations":0}),
-+                Err(error) => json!({"accepted":false,"profile":"legacy_v1","error":format!("{error:?}"),"forward_evaluations":0}),
++                Ok(head) => {
++                    json!({"accepted":true,"profile":"legacy_v1","deny_all":head.authority()==AuthorityPosture::DENY_ALL,"forward_evaluations":0})
++                }
++                Err(error) => {
++                    json!({"accepted":false,"profile":"legacy_v1","error":format!("{error:?}"),"forward_evaluations":0})
++                }
 +            }
 +        }
 +    };
@@ -89,7 +150,10 @@
 +    output["artifact_sha256"] = json!(Digest32::of_bytes(artifact).to_string());
 +    output["contract_sha256"] = json!(Digest32::of_bytes(contract).to_string());
 +    output["production_adoption_claimed"] = json!(false);
-+    let mut file = fs::OpenOptions::new().write(true).create_new(true).open(&args[1])?;
++    let mut file = fs::OpenOptions::new()
++        .write(true)
++        .create_new(true)
++        .open(&args[1])?;
 +    file.write_all(&serde_json::to_vec_pretty(&output)?)?;
 +    file.write_all(b"\n")?;
 +    file.sync_all()?;
@@ -98,7 +162,7 @@
 +}
 --- /dev/null
 +++ b/codex-rs/hepta-neuron/src/hcsn_ordered_rankone_readout_v2.rs
-@@ -0,0 +1,244 @@
+@@ -0,0 +1,382 @@
 +//! A separate, pinned research profile for the ordered rank-one producer.
 +//! Only retained rows are evaluated. This API grants no source or adoption authority.
 +
@@ -118,14 +182,38 @@
 +
 +const RULE: &[u8] = b"hepta.hcsn.learning-rule.closed-form-readout.v2.ordered-rank-one";
 +const SOURCES: [(&str, &str); 8] = [
-+    ("qualification/hcsn_streaming/backend.py", "7bbaf5d43efaf7e73bb559e79915f481246295abd23c7950b0b091af187e9122"),
-+    ("qualification/hcsn_streaming/request.py", "641dda5e01dd4bbbf8cb0e3a8e7be710a34819ab26c60f0078712801980d88b8"),
-+    ("qualification/hcsn_adaptive/batched_flow.py", "6910d146a9138ae5a109285a5c68102c870a248b1f69fe93f0b55c7789348495"),
-+    ("qualification/hcsn_adaptive/budget.py", "5906df0d47ef07c415b7b8b3646c4964c85e7e27c0d5db8d58f311be8306e9c2"),
-+    ("qualification/hcsn_adaptive/finite_control.py", "5410243f27c886c332f53b7d36b50724044a15307dcd34f7fcca6c2dbce4dc4e"),
-+    ("qualification/hcsn_adaptive/flow_semantics.py", "7426362010c6eb808a5072ceda4531f6238c3ff3db8ca0cfe541c9ded5fc0a0b"),
-+    ("qualification/hcsn_adaptive/impulse_execution.py", "9762d40383607989b3f1af4e6468ab9b56703ee7e9a688d1208060c885fc6d88"),
-+    ("qualification/hcsn_training/population_generator.py", "a41e840088282586545b4f84cccbbf0fe22471dd158b45283cda8002fc25d876"),
++    (
++        "qualification/hcsn_streaming/backend.py",
++        "7bbaf5d43efaf7e73bb559e79915f481246295abd23c7950b0b091af187e9122",
++    ),
++    (
++        "qualification/hcsn_streaming/request.py",
++        "641dda5e01dd4bbbf8cb0e3a8e7be710a34819ab26c60f0078712801980d88b8",
++    ),
++    (
++        "qualification/hcsn_adaptive/batched_flow.py",
++        "6910d146a9138ae5a109285a5c68102c870a248b1f69fe93f0b55c7789348495",
++    ),
++    (
++        "qualification/hcsn_adaptive/budget.py",
++        "5906df0d47ef07c415b7b8b3646c4964c85e7e27c0d5db8d58f311be8306e9c2",
++    ),
++    (
++        "qualification/hcsn_adaptive/finite_control.py",
++        "5410243f27c886c332f53b7d36b50724044a15307dcd34f7fcca6c2dbce4dc4e",
++    ),
++    (
++        "qualification/hcsn_adaptive/flow_semantics.py",
++        "7426362010c6eb808a5072ceda4531f6238c3ff3db8ca0cfe541c9ded5fc0a0b",
++    ),
++    (
++        "qualification/hcsn_adaptive/impulse_execution.py",
++        "9762d40383607989b3f1af4e6468ab9b56703ee7e9a688d1208060c885fc6d88",
++    ),
++    (
++        "qualification/hcsn_training/population_generator.py",
++        "a41e840088282586545b4f84cccbbf0fe22471dd158b45283cda8002fc25d876",
++    ),
 +];
 +
 +/// Distinct retained feature domains; the original flow is not batch invariant.
@@ -197,7 +285,11 @@
 +}
 +
 +fn bits(text: &str) -> Result<u64, ReadoutError> {
-+    if text.len() != 16 || !text.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b)) {
++    if text.len() != 16
++        || !text
++            .bytes()
++            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
++    {
 +        return Err(ReadoutError::Schema);
 +    }
 +    u64::from_str_radix(text, 16).map_err(|_| ReadoutError::Schema)
@@ -205,14 +297,32 @@
 +
 +impl HcsnOrderedRankOneReadoutV2 {
 +    /// Load exact retained producer and feature records under a distinct V2 profile.
-+    pub fn load(artifact: &[u8], contract: &[u8], scope: RankOneReadoutScopeV2) -> Result<Self, ReadoutError> {
-+        if artifact.is_empty() || artifact.len() > 4096 || contract.is_empty() || contract.len() > 65536 {
++    pub fn load(
++        artifact: &[u8],
++        contract: &[u8],
++        scope: RankOneReadoutScopeV2,
++    ) -> Result<Self, ReadoutError> {
++        if artifact.is_empty()
++            || artifact.len() > 4096
++            || contract.is_empty()
++            || contract.len() > 65536
++        {
 +            return Err(ReadoutError::Size);
 +        }
 +        let origin = scope.origin;
-+        if [scope.artifact, scope.contract, scope.candidate_source, origin.epoch,
-+            origin.source_manifest, origin.base_checkpoint, origin.support, origin.feature_source]
-+            .iter().copied().any(Digest32::is_zero)
++        if [
++            scope.artifact,
++            scope.contract,
++            scope.candidate_source,
++            origin.epoch,
++            origin.source_manifest,
++            origin.base_checkpoint,
++            origin.support,
++            origin.feature_source,
++        ]
++        .iter()
++        .copied()
++        .any(Digest32::is_zero)
 +            || Digest32::of_bytes(artifact) != scope.artifact
 +            || Digest32::of_bytes(contract) != scope.contract
 +        {
@@ -221,7 +331,9 @@
 +        let c: Contract = serde_json::from_slice(contract).map_err(|_| ReadoutError::Schema)?;
 +        if c.schema != "hepta.hcsn.ordered-rank-one-shadow-contract.v2"
 +            || c.source_sha256.len() != SOURCES.len()
-+            || SOURCES.iter().any(|(path, pin)| c.source_sha256.get(*path).map(String::as_str) != Some(*pin))
++            || SOURCES
++                .iter()
++                .any(|(path, pin)| c.source_sha256.get(*path).map(String::as_str) != Some(*pin))
 +            || c.learning_rule_digest.parse::<Digest32>().ok() != Some(Digest32::of_bytes(RULE))
 +            || !matches(&c.epoch["learning_rule_digest"], Digest32::of_bytes(RULE))
 +        {
@@ -233,8 +345,12 @@
 +            _ => return Err(ReadoutError::Schema),
 +        };
 +        let mut epoch_body = c.epoch.clone();
-+        epoch_body.as_object_mut().ok_or(ReadoutError::Schema)?.remove("digest");
-+        if profile != origin.feature_profile || json_digest(epoch_body)? != origin.epoch
++        epoch_body
++            .as_object_mut()
++            .ok_or(ReadoutError::Schema)?
++            .remove("digest");
++        if profile != origin.feature_profile
++            || json_digest(epoch_body)? != origin.epoch
 +            || !matches(&c.epoch["digest"], origin.epoch)
 +            || !matches(&c.epoch["source_manifest_sha256"], origin.source_manifest)
 +            || !matches(&c.epoch["dataset_sha256"], origin.support)
@@ -244,27 +360,48 @@
 +        {
 +            return Err(ReadoutError::Identity);
 +        }
-+        let names = serde_json::json!(["event", "content_0", "content_1", "risk", "margin", "occupation", "call"]);
-+        let features: Value = serde_json::from_str(&c.feature_source_utf8).map_err(|_| ReadoutError::Schema)?;
-+        if c.epoch["feature_names"] != names || features["feature_names"] != names
++        let names = serde_json::json!([
++            "event",
++            "content_0",
++            "content_1",
++            "risk",
++            "margin",
++            "occupation",
++            "call"
++        ]);
++        let features: Value =
++            serde_json::from_str(&c.feature_source_utf8).map_err(|_| ReadoutError::Schema)?;
++        if c.epoch["feature_names"] != names
++            || features["feature_names"] != names
 +            || c.epoch["implementation_profile"] != "ordered-rank-one-repair-v2"
 +            || c.epoch["observation_law"] != "LegacyStepInitialActiveRisk"
-+            || c.epoch["loss"] != "sum_squared_error" || c.epoch["penalty"] != "diag(I_features,0_bias)"
++            || c.epoch["loss"] != "sum_squared_error"
++            || c.epoch["penalty"] != "diag(I_features,0_bias)"
 +            || c.epoch["mask"] != serde_json::json!(["readout.bias", "readout.weight"])
-+            || c.epoch["runtime"]["device"] != "cpu" || c.epoch["runtime"]["dtype"] != "float64"
-+            || c.epoch["flow_config"]["input_size"] != 2 || c.epoch["flow_config"]["content_size"] != 2
++            || c.epoch["runtime"]["device"] != "cpu"
++            || c.epoch["runtime"]["dtype"] != "float64"
++            || c.epoch["flow_config"]["input_size"] != 2
++            || c.epoch["flow_config"]["content_size"] != 2
 +            || c.epoch["flow_config"]["transport_precision"] != "float64"
 +            || c.epoch["source_authentication_claimed"] != false
 +            || features["schema"] != "hepta-streaming-ridge-fp64-cases-v1"
 +            || features["ridge_bits_hex"] != c.epoch["ridge_bits_hex"]
-+            || features["unit_fixture_only"] != true || features["source_authentication_claimed"] != false
++            || features["unit_fixture_only"] != true
++            || features["source_authentication_claimed"] != false
 +            || features["new_task_episodes"] != 0
 +        {
 +            return Err(ReadoutError::Geometry);
 +        }
-+        let ridge = f64::from_bits(bits(c.epoch["ridge_bits_hex"].as_str().ok_or(ReadoutError::Schema)?)?);
-+        if !ridge.is_finite() || ridge <= 0.0 { return Err(ReadoutError::NonFinite); }
-+        let source: Value = serde_json::from_str(&c.candidate_source_utf8).map_err(|_| ReadoutError::Schema)?;
++        let ridge = f64::from_bits(bits(
++            c.epoch["ridge_bits_hex"]
++                .as_str()
++                .ok_or(ReadoutError::Schema)?,
++        )?);
++        if !ridge.is_finite() || ridge <= 0.0 {
++            return Err(ReadoutError::NonFinite);
++        }
++        let source: Value =
++            serde_json::from_str(&c.candidate_source_utf8).map_err(|_| ReadoutError::Schema)?;
 +        match c.candidate_name.as_str() {
 +            "baseline_propose" | "episode-0_local_propose" | "episode-1_local_propose" => {
 +                let expected_name = match c.candidate_name.as_str() {
@@ -273,51 +410,90 @@
 +                    "episode-1_local_propose" => "episode-1",
 +                    _ => return Err(ReadoutError::Schema),
 +                };
-+                if source["name"] != expected_name || !matches(&source["epoch_digest"], origin.epoch)
++                if source["name"] != expected_name
++                    || !matches(&source["epoch_digest"], origin.epoch)
 +                    || !matches(&source["binding"]["code_digest"], origin.source_manifest)
-+                    || !matches(&source["binding"]["learning_rule_digest"], Digest32::of_bytes(RULE))
-+                    || !matches(&source["binding"]["base_checkpoint_digest"], origin.base_checkpoint)
++                    || !matches(
++                        &source["binding"]["learning_rule_digest"],
++                        Digest32::of_bytes(RULE),
++                    )
++                    || !matches(
++                        &source["binding"]["base_checkpoint_digest"],
++                        origin.base_checkpoint,
++                    )
 +                    || !matches(&source["binding"]["dataset_digest"], origin.support)
-+                    || source["active_readout_unchanged"] != true || source["source_authentication_claimed"] != false
-+                { return Err(ReadoutError::Identity); }
++                    || source["active_readout_unchanged"] != true
++                    || source["source_authentication_claimed"] != false
++                {
++                    return Err(ReadoutError::Identity);
++                }
 +            }
 +            "merged_normal_solve" => {
-+                if source["ridge_bits_hex"] != c.epoch["ridge_bits_hex"] || source["normalization"] != "sum"
-+                    || source["ridge_added_once"] != true || source["bias_regularized"] != false
++                if source["ridge_bits_hex"] != c.epoch["ridge_bits_hex"]
++                    || source["normalization"] != "sum"
++                    || source["ridge_added_once"] != true
++                    || source["bias_regularized"] != false
 +                    || source["candidate_owner_admission_claimed"] != false
-+                { return Err(ReadoutError::Identity); }
++                {
++                    return Err(ReadoutError::Identity);
++                }
 +            }
 +            _ => return Err(ReadoutError::Schema),
 +        }
-+        let candidate: Candidate = serde_json::from_value(source["candidate"].clone()).map_err(|_| ReadoutError::Schema)?;
-+        let recorded: Candidate = serde_json::from_value(features["proposals"][&c.candidate_name].clone()).map_err(|_| ReadoutError::Schema)?;
-+        if candidate != recorded { return Err(ReadoutError::Identity); }
-+        let payload: Artifact = serde_json::from_slice(artifact).map_err(|_| ReadoutError::Schema)?;
-+        let frozen: Flow = serde_json::from_value(c.epoch["frozen_parameters"]["flow"].clone()).map_err(|_| ReadoutError::Schema)?;
-+        if payload.flow != frozen { return Err(ReadoutError::FrozenFlow); }
++        let candidate: Candidate = serde_json::from_value(source["candidate"].clone())
++            .map_err(|_| ReadoutError::Schema)?;
++        let recorded: Candidate =
++            serde_json::from_value(features["proposals"][&c.candidate_name].clone())
++                .map_err(|_| ReadoutError::Schema)?;
++        if candidate != recorded {
++            return Err(ReadoutError::Identity);
++        }
++        let payload: Artifact =
++            serde_json::from_slice(artifact).map_err(|_| ReadoutError::Schema)?;
++        let frozen: Flow = serde_json::from_value(c.epoch["frozen_parameters"]["flow"].clone())
++            .map_err(|_| ReadoutError::Schema)?;
++        if payload.flow != frozen {
++            return Err(ReadoutError::FrozenFlow);
++        }
 +        payload.flow.validate()?;
 +        let weight = payload.readout.weight.values::<7>(&[1, 7])?;
 +        let bias = payload.readout.bias.values::<1>(&[1])?[0];
 +        for (hex, value) in candidate.weights_bits_hex[0].iter().zip(weight) {
-+            if bits(hex)? != value.to_bits() { return Err(ReadoutError::Identity); }
++            if bits(hex)? != value.to_bits() {
++                return Err(ReadoutError::Identity);
++            }
 +        }
-+        if bits(&candidate.bias_bits_hex[0])? != bias.to_bits() { return Err(ReadoutError::Identity); }
++        if bits(&candidate.bias_bits_hex[0])? != bias.to_bits() {
++            return Err(ReadoutError::Identity);
++        }
 +        let raw_rows = features["rows"].as_array().ok_or(ReadoutError::Schema)?;
-+        if raw_rows.is_empty() || raw_rows.len() > 32 { return Err(ReadoutError::Size); }
++        if raw_rows.is_empty() || raw_rows.len() > 32 {
++            return Err(ReadoutError::Size);
++        }
 +        let mut seen = BTreeSet::new();
 +        let mut rows = Vec::with_capacity(raw_rows.len());
 +        for row in raw_rows {
 +            let id = row["row_id"].as_str().ok_or(ReadoutError::Schema)?;
-+            if id.is_empty() || id.len() > 256 || !seen.insert(id) { return Err(ReadoutError::Identity); }
-+            let hex: [String; 7] = serde_json::from_value(row["features_bits_hex"].clone()).map_err(|_| ReadoutError::Geometry)?;
++            if id.is_empty() || id.len() > 256 || !seen.insert(id) {
++                return Err(ReadoutError::Identity);
++            }
++            let hex: [String; 7] = serde_json::from_value(row["features_bits_hex"].clone())
++                .map_err(|_| ReadoutError::Geometry)?;
 +            let mut values = [0.0; 7];
 +            for (target, value) in values.iter_mut().zip(hex) {
 +                *target = f64::from_bits(bits(&value)?);
-+                if !target.is_finite() { return Err(ReadoutError::NonFinite); }
++                if !target.is_finite() {
++                    return Err(ReadoutError::NonFinite);
++                }
 +            }
-+            rows.push(RecordedRow { id: id.to_owned(), features: values });
++            rows.push(RecordedRow {
++                id: id.to_owned(),
++                features: values,
++            });
 +        }
-+        let groups = c.epoch["source_rows"].as_array().ok_or(ReadoutError::Schema)?;
++        let groups = c.epoch["source_rows"]
++            .as_array()
++            .ok_or(ReadoutError::Schema)?;
 +        let mut expected_rows = BTreeSet::new();
 +        for group in groups {
 +            for id in group.as_array().ok_or(ReadoutError::Schema)? {
@@ -326,21 +502,47 @@
 +                }
 +            }
 +        }
-+        if seen != expected_rows { return Err(ReadoutError::Identity); }
-+        Ok(Self { origin, weight, bias, rows })
++        if seen != expected_rows {
++            return Err(ReadoutError::Identity);
++        }
++        Ok(Self {
++            origin,
++            weight,
++            bias,
++            rows,
++        })
 +    }
 +
-+    pub fn authority(&self) -> AuthorityPosture { AuthorityPosture::DENY_ALL }
++    pub fn authority(&self) -> AuthorityPosture {
++        AuthorityPosture::DENY_ALL
++    }
 +
 +    /// Score only the exact recorded rows sealed by the independent feature pin.
-+    pub fn predict_recorded(&self, origin: RankOneOriginV2) -> Result<Vec<RecordedPredictionV2>, ReadoutError> {
-+        if origin != self.origin { return Err(ReadoutError::Identity); }
-+        self.rows.iter().map(|row| {
-+            let value = self.weight.iter().zip(row.features).fold(self.bias, |acc, (w, x)| acc + w * x);
-+            if value.is_finite() {
-+                Ok(RecordedPredictionV2 { row_id: row.id.clone(), value })
-+            } else { Err(ReadoutError::NonFinite) }
-+        }).collect()
++    pub fn predict_recorded(
++        &self,
++        origin: RankOneOriginV2,
++    ) -> Result<Vec<RecordedPredictionV2>, ReadoutError> {
++        if origin != self.origin {
++            return Err(ReadoutError::Identity);
++        }
++        self.rows
++            .iter()
++            .map(|row| {
++                let value = self
++                    .weight
++                    .iter()
++                    .zip(row.features)
++                    .fold(self.bias, |acc, (w, x)| acc + w * x);
++                if value.is_finite() {
++                    Ok(RecordedPredictionV2 {
++                        row_id: row.id.clone(),
++                        value,
++                    })
++                } else {
++                    Err(ReadoutError::NonFinite)
++                }
++            })
++            .collect()
 +    }
 +}
 --- a/codex-rs/hepta-neuron/src/hcsn_shadow_readout.rs
@@ -354,7 +556,7 @@
 +pub mod ordered_rankone_v2;
 --- /dev/null
 +++ b/codex-rs/hepta-neuron/tests/hcsn_ordered_rankone_readout_v2.rs
-@@ -0,0 +1,116 @@
+@@ -0,0 +1,223 @@
 +use codex_hepta_neuron::hcsn_shadow_readout::FeatureOrigin;
 +use codex_hepta_neuron::hcsn_shadow_readout::HcsnShadowReadoutV1;
 +use codex_hepta_neuron::hcsn_shadow_readout::ObservationLaw;
@@ -373,101 +575,208 @@
 +    serde_json::from_slice(include_bytes!("fixtures/hcsn_rankone_v2_cases.json")).unwrap()
 +}
 +
-+fn pin(v: &Value) -> Digest32 { v.as_str().unwrap().parse().unwrap() }
++fn pin(v: &Value) -> Digest32 {
++    v.as_str().unwrap().parse().unwrap()
++}
 +
 +fn scope(request: &Value) -> RankOneReadoutScopeV2 {
 +    let v = &request["scope"];
-+    RankOneReadoutScopeV2 { artifact: pin(&v["artifact"]), contract: pin(&v["contract"]),
-+        candidate_source: pin(&v["candidate_source"]), origin: RankOneOriginV2 {
-+            epoch: pin(&v["epoch"]), source_manifest: pin(&v["source_manifest"]),
-+            base_checkpoint: pin(&v["base_checkpoint"]), support: pin(&v["support"]),
-+            feature_source: pin(&v["feature_source"]), feature_profile: match v["feature_profile"].as_str().unwrap() {
++    RankOneReadoutScopeV2 {
++        artifact: pin(&v["artifact"]),
++        contract: pin(&v["contract"]),
++        candidate_source: pin(&v["candidate_source"]),
++        origin: RankOneOriginV2 {
++            epoch: pin(&v["epoch"]),
++            source_manifest: pin(&v["source_manifest"]),
++            base_checkpoint: pin(&v["base_checkpoint"]),
++            support: pin(&v["support"]),
++            feature_source: pin(&v["feature_source"]),
++            feature_profile: match v["feature_profile"].as_str().unwrap() {
 +                "baseline-batch-2" => RecordedFeatureProfileV2::BaselineBatchTwo,
 +                "reset-episodes-batch-1" => RecordedFeatureProfileV2::ResetEpisodesBatchOne,
 +                _ => panic!("invalid retained fixture profile"),
-+            } } }
++            },
++        },
++    }
 +}
 +
 +fn legacy_scope(request: &Value) -> ReadoutScope {
 +    let v = &request["scope"];
-+    ReadoutScope { artifact:pin(&v["artifact"]),contract:pin(&v["contract"]),
-+        origin:FeatureOrigin { graph:pin(&v["graph"]),base_checkpoint:pin(&v["base_checkpoint"]),
-+            observation_law:ObservationLaw::LegacyStepInitialActiveRisk },support:pin(&v["support"]),request:pin(&v["request"]) }
++    ReadoutScope {
++        artifact: pin(&v["artifact"]),
++        contract: pin(&v["contract"]),
++        origin: FeatureOrigin {
++            graph: pin(&v["graph"]),
++            base_checkpoint: pin(&v["base_checkpoint"]),
++            observation_law: ObservationLaw::LegacyStepInitialActiveRisk,
++        },
++        support: pin(&v["support"]),
++        request: pin(&v["request"]),
++    }
 +}
 +
 +#[test]
 +fn loads_all_retained_candidate_and_feature_domains_with_deny_all() {
-+    for fixture in fixtures().into_iter().filter(|v| v["expected_accept"] == true) {
++    for fixture in fixtures()
++        .into_iter()
++        .filter(|v| v["expected_accept"] == true)
++    {
 +        let r = &fixture["request"];
-+        let head = HcsnOrderedRankOneReadoutV2::load(r["artifact_utf8"].as_str().unwrap().as_bytes(),
-+            r["contract_utf8"].as_str().unwrap().as_bytes(),scope(r)).unwrap();
-+        assert_eq!(head.authority(),AuthorityPosture::DENY_ALL);
++        let head = HcsnOrderedRankOneReadoutV2::load(
++            r["artifact_utf8"].as_str().unwrap().as_bytes(),
++            r["contract_utf8"].as_str().unwrap().as_bytes(),
++            scope(r),
++        )
++        .unwrap();
++        assert_eq!(head.authority(), AuthorityPosture::DENY_ALL);
 +    }
 +}
 +
 +#[test]
 +fn rejects_old_and_new_profile_mismatches() {
-+    let f = fixtures(); let v2 = &f[8]["request"]; let v1 = &f[9]["request"];
-+    assert_eq!(HcsnOrderedRankOneReadoutV2::load(v2["artifact_utf8"].as_str().unwrap().as_bytes(),
-+        v2["contract_utf8"].as_str().unwrap().as_bytes(),scope(v2)).unwrap_err(),ReadoutError::Schema);
-+    assert_eq!(HcsnShadowReadoutV1::load(v1["artifact_utf8"].as_str().unwrap().as_bytes(),
-+        v1["contract_utf8"].as_str().unwrap().as_bytes(),legacy_scope(v1)).unwrap_err(),ReadoutError::Identity);
++    let f = fixtures();
++    let v2 = &f[8]["request"];
++    let v1 = &f[9]["request"];
++    assert_eq!(
++        HcsnOrderedRankOneReadoutV2::load(
++            v2["artifact_utf8"].as_str().unwrap().as_bytes(),
++            v2["contract_utf8"].as_str().unwrap().as_bytes(),
++            scope(v2)
++        )
++        .unwrap_err(),
++        ReadoutError::Schema
++    );
++    assert_eq!(
++        HcsnShadowReadoutV1::load(
++            v1["artifact_utf8"].as_str().unwrap().as_bytes(),
++            v1["contract_utf8"].as_str().unwrap().as_bytes(),
++            legacy_scope(v1)
++        )
++        .unwrap_err(),
++        ReadoutError::Identity
++    );
 +}
 +
 +#[test]
 +fn rejects_old_source_or_old_rule_under_a_new_contract_pin() {
-+    let f = fixtures(); let r = &f[0]["request"];
-+    for (pointer,value) in [("/source_sha256/qualification~1hcsn_streaming~1backend.py",
-+        "da220cea8c907d041c86c001e56f4404a74d8121e089685661e7db8167735940"),
-+        ("/learning_rule_digest","831365a3bc276ff18fdc9f3f564f7cce2689b39e42fefa5800b83bf0fa133277")] {
-+        let mut c:Value=serde_json::from_str(r["contract_utf8"].as_str().unwrap()).unwrap();
-+        *c.pointer_mut(pointer).unwrap()=serde_json::json!(value);
-+        let raw=serde_json::to_vec(&c).unwrap();
-+        assert_eq!(HcsnOrderedRankOneReadoutV2::load(r["artifact_utf8"].as_str().unwrap().as_bytes(),&raw,
-+            RankOneReadoutScopeV2 { contract:Digest32::of_bytes(&raw),..scope(r) }).unwrap_err(),ReadoutError::Identity);
++    let f = fixtures();
++    let r = &f[0]["request"];
++    for (pointer, value) in [
++        (
++            "/source_sha256/qualification~1hcsn_streaming~1backend.py",
++            "da220cea8c907d041c86c001e56f4404a74d8121e089685661e7db8167735940",
++        ),
++        (
++            "/learning_rule_digest",
++            "831365a3bc276ff18fdc9f3f564f7cce2689b39e42fefa5800b83bf0fa133277",
++        ),
++    ] {
++        let mut c: Value = serde_json::from_str(r["contract_utf8"].as_str().unwrap()).unwrap();
++        *c.pointer_mut(pointer).unwrap() = serde_json::json!(value);
++        let raw = serde_json::to_vec(&c).unwrap();
++        assert_eq!(
++            HcsnOrderedRankOneReadoutV2::load(
++                r["artifact_utf8"].as_str().unwrap().as_bytes(),
++                &raw,
++                RankOneReadoutScopeV2 {
++                    contract: Digest32::of_bytes(&raw),
++                    ..scope(r)
++                }
++            )
++            .unwrap_err(),
++            ReadoutError::Identity
++        );
 +    }
 +}
 +
 +#[test]
 +fn candidate_and_retained_source_bytes_are_both_bound() {
-+    let f=fixtures();let r=&f[0]["request"];
-+    let mut artifact:Value=serde_json::from_str(r["artifact_utf8"].as_str().unwrap()).unwrap();
-+    artifact["readout"]["weight"]["bits"][0]=serde_json::json!(artifact["readout"]["weight"]["bits"][0].as_u64().unwrap()+1);
-+    let raw=serde_json::to_vec(&artifact).unwrap();
-+    assert_eq!(HcsnOrderedRankOneReadoutV2::load(&raw,r["contract_utf8"].as_str().unwrap().as_bytes(),
-+        RankOneReadoutScopeV2 { artifact:Digest32::of_bytes(&raw),..scope(r) }).unwrap_err(),ReadoutError::Identity);
-+    for field in ["candidate_source_utf8","feature_source_utf8"] {
-+        let mut c:Value=serde_json::from_str(r["contract_utf8"].as_str().unwrap()).unwrap();
-+        c[field]=serde_json::json!(format!("{} ",c[field].as_str().unwrap()));
-+        let raw=serde_json::to_vec(&c).unwrap();
-+        assert_eq!(HcsnOrderedRankOneReadoutV2::load(r["artifact_utf8"].as_str().unwrap().as_bytes(),&raw,
-+            RankOneReadoutScopeV2 { contract:Digest32::of_bytes(&raw),..scope(r) }).unwrap_err(),ReadoutError::Identity);
++    let f = fixtures();
++    let r = &f[0]["request"];
++    let mut artifact: Value = serde_json::from_str(r["artifact_utf8"].as_str().unwrap()).unwrap();
++    artifact["readout"]["weight"]["bits"][0] =
++        serde_json::json!(artifact["readout"]["weight"]["bits"][0].as_u64().unwrap() + 1);
++    let raw = serde_json::to_vec(&artifact).unwrap();
++    assert_eq!(
++        HcsnOrderedRankOneReadoutV2::load(
++            &raw,
++            r["contract_utf8"].as_str().unwrap().as_bytes(),
++            RankOneReadoutScopeV2 {
++                artifact: Digest32::of_bytes(&raw),
++                ..scope(r)
++            }
++        )
++        .unwrap_err(),
++        ReadoutError::Identity
++    );
++    for field in ["candidate_source_utf8", "feature_source_utf8"] {
++        let mut c: Value = serde_json::from_str(r["contract_utf8"].as_str().unwrap()).unwrap();
++        c[field] = serde_json::json!(format!("{} ", c[field].as_str().unwrap()));
++        let raw = serde_json::to_vec(&c).unwrap();
++        assert_eq!(
++            HcsnOrderedRankOneReadoutV2::load(
++                r["artifact_utf8"].as_str().unwrap().as_bytes(),
++                &raw,
++                RankOneReadoutScopeV2 {
++                    contract: Digest32::of_bytes(&raw),
++                    ..scope(r)
++                }
++            )
++            .unwrap_err(),
++            ReadoutError::Identity
++        );
 +    }
 +}
 +
 +#[test]
 +fn prediction_rejects_a_different_recorded_feature_domain() {
-+    let f=fixtures();let r=&f[0]["request"];let s=scope(r);
-+    let head=HcsnOrderedRankOneReadoutV2::load(r["artifact_utf8"].as_str().unwrap().as_bytes(),
-+        r["contract_utf8"].as_str().unwrap().as_bytes(),s).unwrap();
-+    assert_eq!(head.predict_recorded(RankOneOriginV2 { feature_source:scope(&f[4]["request"]).origin.feature_source,
-+        feature_profile:RecordedFeatureProfileV2::ResetEpisodesBatchOne,..s.origin }),Err(ReadoutError::Identity));
++    let f = fixtures();
++    let r = &f[0]["request"];
++    let s = scope(r);
++    let head = HcsnOrderedRankOneReadoutV2::load(
++        r["artifact_utf8"].as_str().unwrap().as_bytes(),
++        r["contract_utf8"].as_str().unwrap().as_bytes(),
++        s,
++    )
++    .unwrap();
++    assert_eq!(
++        head.predict_recorded(RankOneOriginV2 {
++            feature_source: scope(&f[4]["request"]).origin.feature_source,
++            feature_profile: RecordedFeatureProfileV2::ResetEpisodesBatchOne,
++            ..s.origin
++        }),
++        Err(ReadoutError::Identity)
++    );
 +}
 +
 +#[test]
 +fn legacy_backend_pin_remains_strict_under_rehashed_graph_scope() {
-+    let artifact=include_bytes!("fixtures/hcsn-readout-artifact.json");
-+    let mut c:Value=serde_json::from_slice(include_bytes!("fixtures/hcsn-readout-contract.json")).unwrap();
-+    c["graph"]["source_sha256"]["qualification/hcsn_streaming/backend.py"]=serde_json::json!(
-+        "7bbaf5d43efaf7e73bb559e79915f481246295abd23c7950b0b091af187e9122");
-+    c["graph"].sort_all_objects();let graph=Digest32::of_bytes(&serde_json::to_vec(&c["graph"]).unwrap());
-+    let mut base=serde_json::json!({"base":c["base"],"basis":c["graph"]});base.sort_all_objects();
-+    let base_checkpoint=Digest32::of_bytes(&serde_json::to_vec(&base).unwrap());
-+    c["graph_digest"]=serde_json::json!(graph.to_string());
-+    c["binding"]["base_checkpoint_digest"]=serde_json::json!(base_checkpoint.to_string());
-+    let raw=serde_json::to_vec(&c).unwrap();
-+    let s=ReadoutScope { artifact:Digest32::of_bytes(artifact),contract:Digest32::of_bytes(&raw),
-+        origin:FeatureOrigin { graph,base_checkpoint,observation_law:ObservationLaw::LegacyStepInitialActiveRisk },
-+        support:pin(&c["support"]),request:pin(&c["binding"]["request_digest"]) };
-+    assert_eq!(HcsnShadowReadoutV1::load(artifact,&raw,s).unwrap_err(),ReadoutError::Geometry);
++    let artifact = include_bytes!("fixtures/hcsn-readout-artifact.json");
++    let mut c: Value =
++        serde_json::from_slice(include_bytes!("fixtures/hcsn-readout-contract.json")).unwrap();
++    c["graph"]["source_sha256"]["qualification/hcsn_streaming/backend.py"] =
++        serde_json::json!("7bbaf5d43efaf7e73bb559e79915f481246295abd23c7950b0b091af187e9122");
++    c["graph"].sort_all_objects();
++    let graph = Digest32::of_bytes(&serde_json::to_vec(&c["graph"]).unwrap());
++    let mut base = serde_json::json!({"base":c["base"],"basis":c["graph"]});
++    base.sort_all_objects();
++    let base_checkpoint = Digest32::of_bytes(&serde_json::to_vec(&base).unwrap());
++    c["graph_digest"] = serde_json::json!(graph.to_string());
++    c["binding"]["base_checkpoint_digest"] = serde_json::json!(base_checkpoint.to_string());
++    let raw = serde_json::to_vec(&c).unwrap();
++    let s = ReadoutScope {
++        artifact: Digest32::of_bytes(artifact),
++        contract: Digest32::of_bytes(&raw),
++        origin: FeatureOrigin {
++            graph,
++            base_checkpoint,
++            observation_law: ObservationLaw::LegacyStepInitialActiveRisk,
++        },
++        support: pin(&c["support"]),
++        request: pin(&c["binding"]["request_digest"]),
++    };
++    assert_eq!(
++        HcsnShadowReadoutV1::load(artifact, &raw, s).unwrap_err(),
++        ReadoutError::Geometry
++    );
 +}
