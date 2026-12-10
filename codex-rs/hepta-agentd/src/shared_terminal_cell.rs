@@ -168,8 +168,12 @@ impl AgentdSharedReplayHostV1 {
         expected: &str,
     ) -> Result<(), SharedTerminalCellError> {
         match &self.purpose {
-            SharedExperiencePurposeV1::Replay { parameter_scope, artifact_consumer }
-                if parameter_scope == expected && artifact_consumer == self.consumer.agent_id() => Ok(()),
+            SharedExperiencePurposeV1::Replay {
+                parameter_scope,
+                artifact_consumer,
+            } if parameter_scope == expected && artifact_consumer == self.consumer.agent_id() => {
+                Ok(())
+            }
             _ => Err(SharedTerminalCellError::Binding("Replay parameter scope")),
         }
     }

@@ -72,55 +72,84 @@ pub(super) fn authority(path: &Path, now: u64) -> ResearchAuthority {
     let writer_key = SigningKey::from_bytes(&[41; 32]);
     let head_key = SigningKey::from_bytes(&[42; 32]);
     let selector_key = SigningKey::from_bytes(&[43; 32]);
-    let withdrawals = artifacts::DatasetWithdrawalRegistry::new_scoped(
-        artifacts::DatasetWithdrawalScopeV1 {
+    let withdrawals =
+        artifacts::DatasetWithdrawalRegistry::new_scoped(artifacts::DatasetWithdrawalScopeV1 {
             authority_domain_id: id("research-native24-source-domain"),
             registry_id: id("research-native24-withdrawals"),
             scope_id: id("research-native24-integration"),
-        },
-    );
+        });
     let scope = withdrawals.scope_digest().expect("research scope");
     let signer = |name: &str, key: &SigningKey| artifacts::TrustedArtifactSignerV1 {
-        signer_id: id(name), verifying_key: key.verifying_key().to_bytes(),
-        minimum_authority_epoch: 1, maximum_authority_epoch: 1,
-        valid_from: now - 1_000, expires_at: now + 120_000, revoked_at: None,
+        signer_id: id(name),
+        verifying_key: key.verifying_key().to_bytes(),
+        minimum_authority_epoch: 1,
+        maximum_authority_epoch: 1,
+        valid_from: now - 1_000,
+        expires_at: now + 120_000,
+        revoked_at: None,
     };
     let trust = artifacts::ArtifactOwnerTrustV1 {
-        registry_id: id("research-native24-registry"), withdrawal_scope_digest: scope,
+        registry_id: id("research-native24-registry"),
+        withdrawal_scope_digest: scope,
         minimum_registry_generation: Generation::new(1).expect("generation"),
-        genesis_predecessor_head_digest: Digest32::ZERO, minimum_authority_epoch: 1,
+        genesis_predecessor_head_digest: Digest32::ZERO,
+        minimum_authority_epoch: 1,
         writer_signers: vec![signer("research-native24-writer-authority", &writer_key)],
         head_signers: vec![signer("research-native24-head-authority", &head_key)],
     };
     let mut writer_lease = artifacts::SignedArtifactWriterLeaseV1 {
         lease_id: id("research-native24-import-lease"),
-        producer_id: id("research-native24-importer"), registry_id: trust.registry_id.clone(),
-        withdrawal_scope_digest: scope, signer_id: id("research-native24-writer-authority"),
+        producer_id: id("research-native24-importer"),
+        registry_id: trust.registry_id.clone(),
+        withdrawal_scope_digest: scope,
+        signer_id: id("research-native24-writer-authority"),
         signing_key_digest: Digest32::of_bytes(&writer_key.verifying_key().to_bytes()),
-        authority_epoch: 1, lease_generation: 1, issued_at: now - 100,
-        expires_at: now + 60_000, signature: [0; 64],
+        authority_epoch: 1,
+        lease_generation: 1,
+        issued_at: now - 100,
+        expires_at: now + 60_000,
+        signature: [0; 64],
     };
     writer_lease.signature = writer_key.sign(&writer_lease.signing_bytes()).to_bytes();
     let storage_binding = Digest32::of_bytes(path.to_string_lossy().as_bytes());
     let owner = artifacts::LearningArtifactOwnerService::open(
         artifacts::LearningArtifactOwnerServiceConfigV1 {
-            root: path.to_path_buf(), trust: trust.clone(), writer_lease,
-            required_current_head: None, withdrawal_registry: withdrawals, storage_binding, now,
+            root: path.to_path_buf(),
+            trust: trust.clone(),
+            writer_lease,
+            required_current_head: None,
+            withdrawal_registry: withdrawals,
+            storage_binding,
+            now,
         },
-    ).expect("new isolated research owner");
+    )
+    .expect("new isolated research owner");
     let verifier = artifacts::ArtifactSelectionVerifierV1::new(
         artifacts::ArtifactSelectionTrustV1 {
-            registry_id: trust.registry_id.clone(), withdrawal_scope_digest: scope,
+            registry_id: trust.registry_id.clone(),
+            withdrawal_scope_digest: scope,
             minimum_authority_epoch: 1,
             selectors: vec![artifacts::TrustedArtifactSelectorV1 {
                 selector_id: id("research-native24-selector"),
                 verifying_key: selector_key.verifying_key().to_bytes(),
-                minimum_authority_epoch: 1, maximum_authority_epoch: 1,
-                valid_from: now - 1_000, expires_at: now + 120_000, revoked_at: None,
+                minimum_authority_epoch: 1,
+                maximum_authority_epoch: 1,
+                valid_from: now - 1_000,
+                expires_at: now + 120_000,
+                revoked_at: None,
             }],
-        }, &trust,
-    ).expect("independent research selector");
-    ResearchAuthority { owner, verifier, trust, head_key, selector_key, storage_binding }
+        },
+        &trust,
+    )
+    .expect("independent research selector");
+    ResearchAuthority {
+        owner,
+        verifier,
+        trust,
+        head_key,
+        selector_key,
+        storage_binding,
+    }
 }
 
 pub(super) struct Publication {
@@ -136,22 +165,35 @@ pub(super) struct Publication {
 impl Publication {
     pub fn proposal(&self) -> HcsnNative24LoadV1 {
         HcsnNative24LoadV1 {
-            manifest: self.manifest.clone(), selection: self.selection.clone(),
-            scope: self.scope, policy_id: self.source.policy_id().clone(),
+            manifest: self.manifest.clone(),
+            selection: self.selection.clone(),
+            scope: self.scope,
+            policy_id: self.source.policy_id().clone(),
             snapshot: File::open(&self.snapshot).expect("research signed registry"),
             payload: File::open(&self.payload).expect("same physical payload"),
         }
     }
 
     pub fn resign(&self, selection: &mut artifacts::SignedArtifactSelectionV1) {
-        selection.signature = self.selector_key.sign(&selection.signing_bytes()).to_bytes();
+        selection.signature = self
+            .selector_key
+            .sign(&selection.signing_bytes())
+            .to_bytes();
     }
 }
 
-pub(super) async fn load(fixture: &Fixture, publication: &Publication) -> SharedTerminalRuntimeModelV1 {
-    let Reply::Loaded(model) = fixture.handle
+pub(super) async fn load(
+    fixture: &Fixture,
+    publication: &Publication,
+) -> SharedTerminalRuntimeModelV1 {
+    let Reply::Loaded(model) = fixture
+        .handle
         .call(Request::LoadNative24(Box::new(publication.proposal())))
-        .await.expect("actual research signed cold load") else { panic!("expected loaded model") };
+        .await
+        .expect("actual research signed cold load")
+    else {
+        panic!("expected loaded model")
+    };
     model
 }
 
@@ -175,16 +217,28 @@ pub(super) async fn prepare() -> (Fixture, Publication) {
             valid_from_unix_seconds: seconds, valid_to_unix_seconds: None, citations: vec![citation],
         },
     }).await.expect("research Memory");
-    let consumer = FederationConsumerAccess::new(fixture.identity.agent_id.clone(),
-        codex_hepta_memory::workspace_binding_digest(&fixture.identity.workspace));
-    let source = fixture.source.grant_shared_experience(&access, &SharedExperienceGrantV1 {
-        memory_id: memory.id.memory_id, memory_revision: memory.id.revision,
-        consumer: consumer.clone(),
-        purpose: SharedExperiencePurposeV1::Replay {
-            parameter_scope: HcsnNative24ModelProfileV1::parameter_scope().into(),
-            artifact_consumer: fixture.identity.agent_id.clone(),
-        }, expires_at_unix_seconds: seconds + 3_600,
-    }, /*expected_revision*/ 0).await.expect("actual isolated research grant");
+    let consumer = FederationConsumerAccess::new(
+        fixture.identity.agent_id.clone(),
+        codex_hepta_memory::workspace_binding_digest(&fixture.identity.workspace),
+    );
+    let source = fixture
+        .source
+        .grant_shared_experience(
+            &access,
+            &SharedExperienceGrantV1 {
+                memory_id: memory.id.memory_id,
+                memory_revision: memory.id.revision,
+                consumer: consumer.clone(),
+                purpose: SharedExperiencePurposeV1::Replay {
+                    parameter_scope: HcsnNative24ModelProfileV1::parameter_scope().into(),
+                    artifact_consumer: fixture.identity.agent_id.clone(),
+                },
+                expires_at_unix_seconds: seconds + 3_600,
+            },
+            /*expected_revision*/ 0,
+        )
+        .await
+        .expect("actual isolated research grant");
 
     let root = fixture.root.path().join("research-native24-artifacts");
     let mut authority = authority(&root, now);
@@ -195,98 +249,201 @@ pub(super) async fn prepare() -> (Fixture, Publication) {
         profile: HcsnNative24CyclicProfileV1::FixedUpwindHostF64,
         session: parse("69a19c7a3f2887913fae4dc855019e247b42d3130b3007019ad9572cb4fe55cd"),
         physical_source: parse("99e81f295460a79028bd1e26c6212258f513b23937c62a996ec5cc61f878de89"),
-        owner_results: [parse("b3e327d8e46e7bf2bbb317bedb2e82ede66e7395cce8c440989e4e891cefdf74"),
-            parse("608b3a769ed0ae8809713a73693fc3774c0ca3403e3ca6e0a5b938184f736ed7")],
+        owner_results: [
+            parse("b3e327d8e46e7bf2bbb317bedb2e82ede66e7395cce8c440989e4e891cefdf74"),
+            parse("608b3a769ed0ae8809713a73693fc3774c0ca3403e3ca6e0a5b938184f736ed7"),
+        ],
         boundary: parse("55e1309cb0f5da08c627c7b78a671e2fa914cf1d2fc3f0ffdf575eb4c049563e"),
     };
     assert_eq!(Digest32::of_bytes(PAYLOAD), scope.artifact);
     let manifest = artifacts::LearningArtifactManifestV2 {
-        artifact_id: id("research-native24-axis-import"), kind: artifacts::ArtifactKind::Model,
+        artifact_id: id("research-native24-axis-import"),
+        kind: artifacts::ArtifactKind::Model,
         generation: Generation::new(1).expect("generation"),
         provenance_mode: artifacts::ProvenanceModeV1::DatasetIndependent,
         source_dataset_digests: Vec::new(),
-        lineage_digests: vec![scope.session, scope.physical_source, scope.owner_results[0],
-            scope.owner_results[1], scope.boundary,
-            HcsnNative24ModelProfileV1::source_use_digest(&source).expect("research source binding")],
-        predecessor_ids: Vec::new(), rollback_predecessor: None,
-        bytes_digest: scope.artifact, encoded_size_bytes: PAYLOAD.len() as u64,
+        lineage_digests: vec![
+            scope.session,
+            scope.physical_source,
+            scope.owner_results[0],
+            scope.owner_results[1],
+            scope.boundary,
+            HcsnNative24ModelProfileV1::source_use_digest(&source)
+                .expect("research source binding"),
+        ],
+        predecessor_ids: Vec::new(),
+        rollback_predecessor: None,
+        bytes_digest: scope.artifact,
+        encoded_size_bytes: PAYLOAD.len() as u64,
         training_code_digest: digest("research-native24-immutable-import-not-training"),
-        runtime_tuple_digest: profile.runtime, device_profile_digest: profile.device,
-        objective_class_digest: profile.objective, compatibility_digest: profile.compatibility,
-        schema_profile_digest: profile.schema, normalization_digest: profile.normalization,
-        producer_id: id("research-native24-importer"), created_at: now, expires_at: now + 60_000,
+        runtime_tuple_digest: profile.runtime,
+        device_profile_digest: profile.device,
+        objective_class_digest: profile.objective,
+        compatibility_digest: profile.compatibility,
+        schema_profile_digest: profile.schema,
+        normalization_digest: profile.normalization,
+        producer_id: id("research-native24-importer"),
+        created_at: now,
+        expires_at: now + 60_000,
     };
     let withdrawals = authority.owner.withdrawal_registry();
     let registry = authority.owner.registry().clone();
     let predecessor = registry.snapshot().head_digest;
-    let admission = artifacts::admit_manifest_at_withdrawal_head_v3(withdrawals,
-        withdrawals.head_digest(), manifest, now).expect("research manifest admission");
+    let admission = artifacts::admit_manifest_at_withdrawal_head_v3(
+        withdrawals,
+        withdrawals.head_digest(),
+        manifest,
+        now,
+    )
+    .expect("research manifest admission");
     let manifest = admission.validated_manifest.manifest.clone();
     let operation_id = id("research-native24-import-operation");
-    let preview = artifacts::ArtifactPublicationTransactionV1::begin(operation_id.clone(),
-        admission.clone(), withdrawals, &registry, predecessor, now).expect("actual publication preview");
+    let preview = artifacts::ArtifactPublicationTransactionV1::begin(
+        operation_id.clone(),
+        admission.clone(),
+        withdrawals,
+        &registry,
+        predecessor,
+        now,
+    )
+    .expect("actual publication preview");
     let mut staged = registry;
-    staged.append(artifacts::ArtifactEvent::Register {
-        event_id: id(&format!("artifact-publication:{}", preview.intent().intent_digest)),
-        manifest: artifacts::ArtifactManifest {
-            artifact_id: manifest.artifact_id.clone(), kind: manifest.kind, generation: manifest.generation,
-            predecessor_id: None, content_digest: manifest.bytes_digest,
-            objective_digest: manifest.objective_class_digest,
-            support_digest: admission.validated_manifest.manifest_digest,
-            producer_id: manifest.producer_id.clone(), compatibility_digest: manifest.compatibility_digest,
-            encoded_size_bytes: manifest.encoded_size_bytes,
-        },
-    }).expect("signed CURRENT projection");
+    staged
+        .append(artifacts::ArtifactEvent::Register {
+            event_id: id(&format!(
+                "artifact-publication:{}",
+                preview.intent().intent_digest
+            )),
+            manifest: artifacts::ArtifactManifest {
+                artifact_id: manifest.artifact_id.clone(),
+                kind: manifest.kind,
+                generation: manifest.generation,
+                predecessor_id: None,
+                content_digest: manifest.bytes_digest,
+                objective_digest: manifest.objective_class_digest,
+                support_digest: admission.validated_manifest.manifest_digest,
+                producer_id: manifest.producer_id.clone(),
+                compatibility_digest: manifest.compatibility_digest,
+                encoded_size_bytes: manifest.encoded_size_bytes,
+            },
+        })
+        .expect("signed CURRENT projection");
     let mut signed_current_head = artifacts::SignedCurrentArtifactHeadV1 {
         withdrawal_scope_digest: authority.trust.withdrawal_scope_digest,
         binding: authority.storage_binding,
         witness: artifacts::RegistryHeadWitnessV1 {
-            registry_id: authority.trust.registry_id.clone(), generation: Generation::new(1).expect("generation"),
-            head_digest: staged.snapshot().head_digest, predecessor_head_digest: predecessor,
-            authority_epoch: 1, signer_id: id("research-native24-head-authority"),
+            registry_id: authority.trust.registry_id.clone(),
+            generation: Generation::new(1).expect("generation"),
+            head_digest: staged.snapshot().head_digest,
+            predecessor_head_digest: predecessor,
+            authority_epoch: 1,
+            signer_id: id("research-native24-head-authority"),
             signing_key_digest: Digest32::of_bytes(&authority.head_key.verifying_key().to_bytes()),
-            issued_at: now, expires_at: now + 60_000,
-        }, signature: [0; 64],
+            issued_at: now,
+            expires_at: now + 60_000,
+        },
+        signature: [0; 64],
     };
-    signed_current_head.signature = authority.head_key.sign(&signed_current_head.signing_bytes()).to_bytes();
-    let receipt = authority.owner.publish(artifacts::LearningArtifactPublishRequestV1 {
-        operation_id, admission, payload: PAYLOAD.to_vec(), signed_current_head,
-        expected_registry_predecessor_head: predecessor, now,
-    }).expect("durable publication only under research root");
-    let current = authority.owner.current_registry_view(now).expect("actual signed CURRENT");
-    let registered = current.registry().manifest(&manifest.artifact_id).expect("registered model");
+    signed_current_head.signature = authority
+        .head_key
+        .sign(&signed_current_head.signing_bytes())
+        .to_bytes();
+    let receipt = authority
+        .owner
+        .publish(artifacts::LearningArtifactPublishRequestV1 {
+            operation_id,
+            admission,
+            payload: PAYLOAD.to_vec(),
+            signed_current_head,
+            expected_registry_predecessor_head: predecessor,
+            now,
+        })
+        .expect("durable publication only under research root");
+    let current = authority
+        .owner
+        .current_registry_view(now)
+        .expect("actual signed CURRENT");
+    let registered = current
+        .registry()
+        .manifest(&manifest.artifact_id)
+        .expect("registered model");
     let mut selection = artifacts::SignedArtifactSelectionV1 {
-        selection_id: id("research-native24-read-only-selection"), artifact_id: registered.artifact_id.clone(),
-        registry_id: authority.trust.registry_id.clone(), withdrawal_scope_digest: authority.trust.withdrawal_scope_digest,
-        registry_head_digest: current.receipt().head_digest, current_witness_digest: current.witness_digest(),
-        current_trust_digest: current.trust_digest(), artifact_kind: registered.kind,
-        artifact_generation: registered.generation, predecessor_id: registered.predecessor_id.clone(),
-        content_digest: registered.content_digest, objective_digest: registered.objective_digest,
-        support_digest: registered.support_digest, compatibility_digest: registered.compatibility_digest,
-        encoded_size_bytes: registered.encoded_size_bytes, selector_id: id("research-native24-selector"),
+        selection_id: id("research-native24-read-only-selection"),
+        artifact_id: registered.artifact_id.clone(),
+        registry_id: authority.trust.registry_id.clone(),
+        withdrawal_scope_digest: authority.trust.withdrawal_scope_digest,
+        registry_head_digest: current.receipt().head_digest,
+        current_witness_digest: current.witness_digest(),
+        current_trust_digest: current.trust_digest(),
+        artifact_kind: registered.kind,
+        artifact_generation: registered.generation,
+        predecessor_id: registered.predecessor_id.clone(),
+        content_digest: registered.content_digest,
+        objective_digest: registered.objective_digest,
+        support_digest: registered.support_digest,
+        compatibility_digest: registered.compatibility_digest,
+        encoded_size_bytes: registered.encoded_size_bytes,
+        selector_id: id("research-native24-selector"),
         selector_credential_digest: digest("research-native24-selector-private-namespace"),
         signing_key_digest: Digest32::of_bytes(&authority.selector_key.verifying_key().to_bytes()),
-        authority_epoch: 1, issued_at: now, expires_at: now + 60_000, signature: [0; 64],
+        authority_epoch: 1,
+        issued_at: now,
+        expires_at: now + 60_000,
+        signature: [0; 64],
     };
-    selection.signature = authority.selector_key.sign(&selection.signing_bytes()).to_bytes();
-    let snapshot = std::fs::read_dir(root.join("registries")).expect("research registries")
+    selection.signature = authority
+        .selector_key
+        .sign(&selection.signing_bytes())
+        .to_bytes();
+    let snapshot = std::fs::read_dir(root.join("registries"))
+        .expect("research registries")
         .map(|entry| entry.expect("registry entry").path())
-        .find(|path| path.file_name().expect("file name").to_string_lossy()
-            .starts_with(&format!("{}-", receipt.registry_head_digest)))
+        .find(|path| {
+            path.file_name()
+                .expect("file name")
+                .to_string_lossy()
+                .starts_with(&format!("{}-", receipt.registry_head_digest))
+        })
         .expect("actual signed registry file");
-    let payload = root.join("payloads").join(format!("{}-{}.bin", manifest.artifact_id, manifest.bytes_digest));
-    let native24_replay = AgentdSharedReplayHostV1::new(Arc::clone(&fixture.source), consumer,
-        HcsnNative24ModelProfileV1::parameter_scope().into(), fixture.identity.agent_id.clone())
-        .expect("dedicated exact-scope Replay host");
+    let payload = root.join("payloads").join(format!(
+        "{}-{}.bin",
+        manifest.artifact_id, manifest.bytes_digest
+    ));
+    let native24_replay = AgentdSharedReplayHostV1::new(
+        Arc::clone(&fixture.source),
+        consumer,
+        HcsnNative24ModelProfileV1::parameter_scope().into(),
+        fixture.identity.agent_id.clone(),
+    )
+    .expect("dedicated exact-scope Replay host");
     let previous = fixture.owner.take().expect("unstarted fixture composition");
     let (bootstrap, handle) = SharedTerminalRuntimeBootstrapV1::new(
-        fixture.identity.agent_id.clone(), fixture.identity.spawn_generation,
-        previous.replay, Arc::clone(&fixture.learning), authority.owner, /*capacity*/ 1,
-    ).expect("public bootstrap");
-    let bootstrap = bootstrap.with_native24_family(native24_replay, authority.verifier)
+        fixture.identity.agent_id.clone(),
+        fixture.identity.spawn_generation,
+        previous.replay,
+        Arc::clone(&fixture.learning),
+        authority.owner,
+        /*capacity*/ 1,
+    )
+    .expect("public bootstrap");
+    let bootstrap = bootstrap
+        .with_native24_family(native24_replay, authority.verifier)
         .expect("public native24 configuration");
-    bootstrap.require_identity(&fixture.identity).expect("actual daemon consumer identity");
+    bootstrap
+        .require_identity(&fixture.identity)
+        .expect("actual daemon consumer identity");
     fixture.owner = Some(bootstrap.into_owner());
     fixture.handle = handle;
-    (fixture, Publication { manifest, source, scope, selection, selector_key: authority.selector_key, snapshot, payload })
+    (
+        fixture,
+        Publication {
+            manifest,
+            source,
+            scope,
+            selection,
+            selector_key: authority.selector_key,
+            snapshot,
+            payload,
+        },
+    )
 }

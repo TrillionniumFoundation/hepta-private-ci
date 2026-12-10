@@ -111,9 +111,7 @@ impl SharedTerminalRuntimeBootstrapV1 {
                 "native24 family already configured",
             ));
         }
-        replay.require_parameter_scope(
-            crate::HcsnNative24ModelProfileV1::parameter_scope(),
-        )?;
+        replay.require_parameter_scope(crate::HcsnNative24ModelProfileV1::parameter_scope())?;
         self.owner.native24 = Some(Native24Family { replay, verifier });
         Ok(self)
     }
@@ -178,7 +176,8 @@ impl SharedTerminalRuntimeOwnerV1 {
             .require_native_consumer(&identity.agent_id, &identity.workspace)
             .map_err(|error| AgentdError::Invalid(error.to_string()))?;
         if let Some(family) = &self.native24 {
-            family.replay
+            family
+                .replay
                 .require_native_consumer(&identity.agent_id, &identity.workspace)
                 .map_err(|error| AgentdError::Invalid(error.to_string()))?;
         }
@@ -538,7 +537,8 @@ impl SharedTerminalRuntimeOwnerV1 {
                 self.load_native24(*request, state, cancellation).await?
             }
             Request::PredictNative24 { model, selection } => {
-                self.predict_native24(&model, &selection, state, cancellation).await?
+                self.predict_native24(&model, &selection, state, cancellation)
+                    .await?
             }
         })
     }

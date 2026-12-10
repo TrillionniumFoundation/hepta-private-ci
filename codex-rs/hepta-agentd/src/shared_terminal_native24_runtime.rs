@@ -14,30 +14,46 @@ use super::ResidentValue;
 use super::SharedTerminalRuntimeOwnerV1;
 
 impl SharedTerminalRuntimeOwnerV1 {
-    pub(super) async fn load_native24(&mut self, request: HcsnNative24LoadV1,
-        state: &AgentdState, cancellation: &CancellationToken) -> Result<Reply, Error> {
+    pub(super) async fn load_native24(
+        &mut self,
+        request: HcsnNative24LoadV1,
+        state: &AgentdState,
+        cancellation: &CancellationToken,
+    ) -> Result<Reply, Error> {
         self.prune_models();
         if self.models.len() >= MAX_TERMINAL_RESIDENT_MODELS {
             return Err(Error::ModelCapacity);
         }
-        let family = self.native24.as_ref().ok_or(Error::Binding("native24 family not configured"))?;
+        let family = self
+            .native24
+            .as_ref()
+            .ok_or(Error::Binding("native24 family not configured"))?;
         let model = tokio::select! {
             biased;
             _ = cancellation.cancelled() => return Err(Error::NotReady),
             model = family.replay.load_native24_cyclic(&self.artifacts, &family.verifier, request) => model?,
         };
         Self::require_admission(state, cancellation)?;
-        Ok(Reply::Loaded(self.store_model(ResidentValue::Native24(Box::new(model)))?))
+        Ok(Reply::Loaded(
+            self.store_model(ResidentValue::Native24(Box::new(model)))?,
+        ))
     }
 
-    pub(super) async fn predict_native24(&mut self, model: &SharedTerminalRuntimeModelV1,
-        signed: &SignedArtifactSelectionV1, state: &AgentdState,
-        cancellation: &CancellationToken) -> Result<Reply, Error> {
+    pub(super) async fn predict_native24(
+        &mut self,
+        model: &SharedTerminalRuntimeModelV1,
+        signed: &SignedArtifactSelectionV1,
+        state: &AgentdState,
+        cancellation: &CancellationToken,
+    ) -> Result<Reply, Error> {
         let mut resident = self.take_model(model)?;
         let ResidentValue::Native24(native24) = &mut resident.model else {
             return Err(Error::Binding("model family"));
         };
-        let family = self.native24.as_ref().ok_or(Error::Binding("native24 family not configured"))?;
+        let family = self
+            .native24
+            .as_ref()
+            .ok_or(Error::Binding("native24 family not configured"))?;
         let prediction = tokio::select! {
             biased;
             _ = cancellation.cancelled() => return Err(Error::NotReady),

@@ -26,11 +26,11 @@ use tokio::sync::oneshot;
 
 use crate::AgentdError;
 use crate::AgentdIntuitionPolicyError;
-use crate::HcsnPenModelErrorV1;
-use crate::HcsnPenModelPredictionV1;
 use crate::HcsnNative24LoadV1;
 use crate::HcsnNative24ModelErrorV1;
 use crate::HcsnNative24ModelPredictionV1;
+use crate::HcsnPenModelErrorV1;
+use crate::HcsnPenModelPredictionV1;
 use crate::PublishedSharedTerminalCandidateV1;
 use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
@@ -257,7 +257,9 @@ impl SharedTerminalRuntimeHandleV1 {
                 || !(1..=1024).contains(&proposal.manifest.lineage_digests.len())
                 || proposal.manifest.predecessor_ids.len() > 1)
         {
-            return Err(SharedTerminalRuntimeErrorV1::Binding("native24 manifest bounds"));
+            return Err(SharedTerminalRuntimeErrorV1::Binding(
+                "native24 manifest bounds",
+            ));
         }
         if let SharedTerminalRuntimeRequestV1::TrainBound {
             source_bindings, ..
