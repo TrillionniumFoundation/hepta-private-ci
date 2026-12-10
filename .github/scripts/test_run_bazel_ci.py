@@ -404,33 +404,70 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
             "Bazel must not run without the MSVC library environment",
         )
 
-    def test_windows_argument_lint_uses_the_shared_split_abi_wrapper(self) -> None:
+    def test_windows_argument_lint_keeps_bootstrap_native_with_or_without_cache_key(
+        self,
+    ) -> None:
         self.env["BAZEL_PROBE_QUERY_CRLF"] = "1"
-        result = self.run_argument_lint()
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        calls = [
-            json.loads(line)
-            for line in self.log.read_text(encoding="utf-8").splitlines()
-        ]
-        self.assertEqual(len(calls), 2)
-        query, build = calls
-        self.assertIn("query", query)
-        self.assertNotIn("--host_platform=//:local_windows_msvc", query)
-        self.assertIn("build", build)
-        self.assertIn("--config=argument-comment-lint", build)
-        self.assertIn("--host_platform=//:local_windows_msvc", build)
-        self.assertIn("--platforms=//:windows_x86_64_gnullvm", build)
-        self.assertNotIn("--platforms=//:local_windows", build)
-        self.assertIn("--skip_incompatible_explicit_targets", build)
-        self.assertEqual(build[build.index("--") + 1 :], ["//codex-rs/fake:library"])
+        for key in ("", "test-only-token"):
+            with self.subTest(authenticated=bool(key)):
+                self.env["BUILDBUDDY_API_KEY"] = key
+                self.log.unlink(missing_ok=True)
+                result = self.run_argument_lint()
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                calls = [
+                    json.loads(line)
+                    for line in self.log.read_text(encoding="utf-8").splitlines()
+                ]
+                self.assertEqual(len(calls), 2)
+                query, build = calls
+                self.assertIn("query", query)
+                self.assertNotIn("--host_platform=//:local_windows_msvc", query)
+                self.assertIn("build", build)
+                self.assertIn("--config=argument-comment-lint", build)
+                self.assertIn("--host_platform=//:local_windows_msvc", build)
+                self.assertIn("--platforms=//:windows_x86_64_msvc", build)
+                self.assertNotIn("--platforms=//:local_windows", build)
+                self.assertNotIn("--config=ci-windows-cross", build)
+                self.assertNotIn("--config=buildbuddy-generic-rbe", build)
+                self.assertIn(
+                    "--extra_toolchains=//:local_windows_msvc_cc_toolchain", build
+                )
+                self.assertIn(
+                    f"--action_env=PATH={self.env['CODEX_BAZEL_WINDOWS_PATH']}",
+                    build,
+                )
+                self.assertIn("--skip_incompatible_explicit_targets", build)
+                self.assertEqual(
+                    build[build.index("--") + 1 :], ["//codex-rs/fake:library"]
+                )
+                if key:
+                    self.assertIn("--config=buildbuddy-generic", build)
 
-    def run_argument_lint(self) -> subprocess.CompletedProcess[str]:
+    def test_windows_argument_lint_preserves_explicit_target_platform(self) -> None:
+        for platform_args in (
+            ["--platforms=//:custom-target"],
+            ["--platforms", "//:custom-target"],
+        ):
+            with self.subTest(platform_args=platform_args):
+                self.log.unlink(missing_ok=True)
+                result = self.run_argument_lint(*platform_args)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                build = json.loads(
+                    self.log.read_text(encoding="utf-8").splitlines()[-1]
+                )
+                for arg in platform_args:
+                    self.assertIn(arg, build)
+                self.assertNotIn("--platforms=//:windows_x86_64_msvc", build)
+                self.assertIn("--host_platform=//:local_windows_msvc", build)
+
+    def run_argument_lint(self, *extra_args: str) -> subprocess.CompletedProcess[str]:
         return subprocess.run(
             [
                 self.bash,
                 str(SCRIPTS / "run-argument-comment-lint-bazel.sh"),
                 "--config=argument-comment-lint",
                 "--platforms=//:local_windows",
+                *extra_args,
             ],
             env=self.env,
             check=False,

@@ -1,0 +1,311 @@
+{
+  "head": "1f413091c9f5569832426855188c182c52af3309",
+  "status": " M codex-rs/hepta-infer-worker-host/src/native_app_server.rs\n M codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs\n M codex-rs/hepta-infer-worker-host/src/native_message_observation_tests.rs\n M codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs\n?? codex-rs/hepta-infer-worker-host/src/.hepta-lock-0c421f5223dc546d6a3968f8\n?? codex-rs/hepta-infer-worker-host/src/native_output.rs\n",
+  "paths": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "blob": "c91681bdfb117f01b2d4022ca747893baad1a2a8",
+      "bytes": 67449
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_output.rs",
+      "blob": "f3c7823448ac27d9994587f33b69eacabdf2605c",
+      "bytes": 5488
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+      "blob": "84e43b91b1099afd5b9c609f52ff7ed703ce45ad",
+      "bytes": 33821
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_message_observation_tests.rs",
+      "blob": "b78f219496082d67041a6845e0b3fa9e59ec940f",
+      "bytes": 7156
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs",
+      "blob": "fb1ee596cfe57773d9e104c9314d1828e8a75b40",
+      "bytes": 5291
+    }
+  ],
+  "final_clippy_tail": "   | --------------------------------------- methods in this implementation\n...\n32 |     pub(crate) async fn submit_parameter(\n   |                         ^^^^^^^^^^^^^^^^\n...\n40 |     pub(crate) async fn submit_topology(\n   |                         ^^^^^^^^^^^^^^^\n\nwarning: methods `submit_parameter_plasticity_v1` and `submit_topology_plasticity_v1` are never used\n   --> hepta-agentd/src/state.rs:245:25\n    |\n 79 | impl AgentdState {\n    | ---------------- methods in this implementation\n...\n245 |     pub(crate) async fn submit_parameter_plasticity_v1(\n    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n262 |     pub(crate) async fn submit_topology_plasticity_v1(\n    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: `codex-hepta-agentd` (lib) generated 5 warnings\n    Checking codex-hepta-infer-worker-host v0.0.0 (/home/qian-qi/hepta-native-output-fix-20261209-60d150e3/repo/codex-rs/hepta-infer-worker-host)\nwarning: this function has too many arguments (8/7)\n   --> hepta-infer-worker-host/src/native_app_server.rs:492:5\n    |\n492 | /     async fn run_once(\n493 | |         &self,\n494 | |         control: &mut DurableInferenceControl,\n495 | |         request_id: &str,\n...   |\n500 | |         pending_capture: &mut Option<PendingNativeTurn>,\n501 | |     ) -> Result<NativeRunOutput> {\n    | |________________________________^\n    |\n    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#too_many_arguments\n    = note: `#[warn(clippy::too_many_arguments)]` on by default\n\nwarning: `codex-hepta-infer-worker-host` (lib) generated 1 warning\nwarning: `codex-hepta-infer-worker-host` (lib test) generated 1 warning (1 duplicate)\n    Finished `dev` profile [unoptimized] target(s) in 18.72s",
+  "diffstat": " .../src/native_app_server.rs                       |  85 ++++++++++-----\n .../src/native_app_server_tests.rs                 |  20 ++--\n .../src/native_message_observation_tests.rs        | 120 +++++++++++++--------\n .../src/native_turn_capture_tests.rs               |  10 +-\n 4 files changed, 157 insertions(+), 78 deletions(-)\n",
+  "results": {
+    "native-output-clippy-result.json": {
+      "command": [
+        "just",
+        "fix",
+        "--locked",
+        "-p",
+        "codex-hepta-infer-worker-host"
+      ],
+      "exit": 0,
+      "started_at_utc": "2026-12-09T13:07:49.704262+00:00",
+      "finished_at_utc": "2026-12-09T13:12:48.657204+00:00",
+      "seconds": 299.0
+    },
+    "native-output-codex-build-result.json": {
+      "stage": "codex-build",
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex"
+      ],
+      "exit": 0,
+      "seconds": 448.5,
+      "started_at_utc": "2026-12-09T12:55:09.376817+00:00",
+      "finished_at_utc": "2026-12-09T13:02:37.848462+00:00"
+    },
+    "native-output-final-clippy-result.json": {
+      "stage": "final-clippy",
+      "command": [
+        "just",
+        "fix",
+        "--locked",
+        "-p",
+        "codex-hepta-infer-worker-host"
+      ],
+      "exit": 0,
+      "seconds": 19.2,
+      "started_at_utc": "2026-12-09T13:21:35.037326+00:00",
+      "finished_at_utc": "2026-12-09T13:21:54.203722+00:00",
+      "production_blob": "c91681bdfb117f01b2d4022ca747893baad1a2a8"
+    },
+    "native-output-final-fmt-result.json": {
+      "stage": "final-fmt",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "exit": 0,
+      "seconds": 0.9,
+      "started_at_utc": "2026-12-09T13:21:34.165802+00:00",
+      "finished_at_utc": "2026-12-09T13:21:35.032856+00:00",
+      "production_blob": "c91681bdfb117f01b2d4022ca747893baad1a2a8"
+    },
+    "native-output-final-full-lib-result.json": {
+      "stage": "final-full-lib",
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--lib",
+        "--test-threads",
+        "4",
+        "--retries",
+        "0"
+      ],
+      "exit": 100,
+      "seconds": 94.3,
+      "started_at_utc": "2026-12-09T13:21:54.208113+00:00",
+      "finished_at_utc": "2026-12-09T13:23:28.526767+00:00",
+      "production_blob": "c91681bdfb117f01b2d4022ca747893baad1a2a8"
+    },
+    "native-output-final-validation-results.json": [
+      {
+        "stage": "final-fmt",
+        "command": [
+          "just",
+          "fmt"
+        ],
+        "exit": 0,
+        "seconds": 0.9,
+        "started_at_utc": "2026-12-09T13:21:34.165802+00:00",
+        "finished_at_utc": "2026-12-09T13:21:35.032856+00:00",
+        "production_blob": "c91681bdfb117f01b2d4022ca747893baad1a2a8"
+      },
+      {
+        "stage": "final-clippy",
+        "command": [
+          "just",
+          "fix",
+          "--locked",
+          "-p",
+          "codex-hepta-infer-worker-host"
+        ],
+        "exit": 0,
+        "seconds": 19.2,
+        "started_at_utc": "2026-12-09T13:21:35.037326+00:00",
+        "finished_at_utc": "2026-12-09T13:21:54.203722+00:00",
+        "production_blob": "c91681bdfb117f01b2d4022ca747893baad1a2a8"
+      },
+      {
+        "stage": "final-full-lib",
+        "command": [
+          "just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-infer-worker-host",
+          "--lib",
+          "--test-threads",
+          "4",
+          "--retries",
+          "0"
+        ],
+        "exit": 100,
+        "seconds": 94.3,
+        "started_at_utc": "2026-12-09T13:21:54.208113+00:00",
+        "finished_at_utc": "2026-12-09T13:23:28.526767+00:00",
+        "production_blob": "c91681bdfb117f01b2d4022ca747893baad1a2a8"
+      }
+    ],
+    "native-output-full-lib-result.json": {
+      "stage": "full-lib",
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--lib"
+      ],
+      "exit": 0,
+      "seconds": 122.1,
+      "started_at_utc": "2026-12-09T13:02:37.856365+00:00",
+      "finished_at_utc": "2026-12-09T13:04:39.955349+00:00"
+    },
+    "native-output-green-result.json": {
+      "head_before_fix": "1f413091c9f5569832426855188c182c52af3309",
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--lib",
+        "native_app_server::tests::message_observation_tests"
+      ],
+      "exit": 101,
+      "seconds": 10.8,
+      "started_at_utc": "2026-12-09T12:44:32.204608+00:00",
+      "finished_at_utc": "2026-12-09T12:44:42.998545+00:00",
+      "production_blob": "7bd234343e8229e851145dd7c123552a68085599"
+    },
+    "native-output-green2-result.json": {
+      "stage": "green2",
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--lib",
+        "native_app_server::tests::message_observation_tests"
+      ],
+      "exit": 0,
+      "seconds": 33.4,
+      "started_at_utc": "2026-12-09T12:54:35.968746+00:00",
+      "finished_at_utc": "2026-12-09T12:55:09.376234+00:00"
+    },
+    "native-output-red-result.json": {
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--lib",
+        "native_app_server::tests::message_observation_tests"
+      ],
+      "exit": 101,
+      "seconds": 637.9,
+      "production_blob": "4c37a81ef2c1598d509de053cb4a95dfaea14464"
+    },
+    "native-output-red-second-result.json": {
+      "stage": "red_tests_only_after_sparse_input_fix",
+      "head": "9bd9a475a785db1b91e2c5ee7d7de59ed80f734b",
+      "production_blob_before": "4c37a81ef2c1598d509de053cb4a95dfaea14464",
+      "production_blob_after": "4c37a81ef2c1598d509de053cb4a95dfaea14464",
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--lib",
+        "native_app_server::tests::message_observation_tests"
+      ],
+      "started_at_utc": "2026-12-09T12:35:23.914902+00:00",
+      "finished_at_utc": "2026-12-09T12:37:16.705204+00:00",
+      "exit": 100,
+      "seconds": 112.8
+    },
+    "native-output-style-result.json": {
+      "command": [
+        "just",
+        "fix",
+        "--locked",
+        "-p",
+        "codex-hepta-infer-worker-host"
+      ],
+      "exit": 0,
+      "started_at_utc": "2026-12-09T13:07:49.704262+00:00",
+      "finished_at_utc": "2026-12-09T13:12:48.657204+00:00",
+      "seconds": 299.0,
+      "fmt_exit": 0,
+      "diff_stat": " .../src/native_app_server.rs                       |  70 +++++++-----\n .../src/native_app_server_tests.rs                 |  20 ++--\n .../src/native_message_observation_tests.rs        | 120 +++++++++++++--------\n .../src/native_turn_capture_tests.rs               |  10 +-\n 4 files changed, 145 insertions(+), 75 deletions(-)\n",
+      "changed_paths": [
+        "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_message_observation_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs"
+      ]
+    },
+    "native-output-validation-results.json": [
+      {
+        "stage": "green2",
+        "command": [
+          "just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-infer-worker-host",
+          "--lib",
+          "native_app_server::tests::message_observation_tests"
+        ],
+        "exit": 0,
+        "seconds": 33.4,
+        "started_at_utc": "2026-12-09T12:54:35.968746+00:00",
+        "finished_at_utc": "2026-12-09T12:55:09.376234+00:00"
+      },
+      {
+        "stage": "codex-build",
+        "command": [
+          "cargo",
+          "build",
+          "--locked",
+          "-p",
+          "codex-cli",
+          "--bin",
+          "codex"
+        ],
+        "exit": 0,
+        "seconds": 448.5,
+        "started_at_utc": "2026-12-09T12:55:09.376817+00:00",
+        "finished_at_utc": "2026-12-09T13:02:37.848462+00:00"
+      },
+      {
+        "stage": "full-lib",
+        "command": [
+          "just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-infer-worker-host",
+          "--lib"
+        ],
+        "exit": 0,
+        "seconds": 122.1,
+        "started_at_utc": "2026-12-09T13:02:37.856365+00:00",
+        "finished_at_utc": "2026-12-09T13:04:39.955349+00:00"
+      }
+    ]
+  }
+}

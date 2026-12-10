@@ -330,6 +330,37 @@ fn atomic_replace(path: &Path, bytes: &[u8]) -> Result<(), PlannerStoreError> {
 }
 
 fn sync_directory(path: &Path) -> Result<(), PlannerStoreError> {
-    File::open(path)?.sync_all()?;
+    #[cfg(not(windows))]
+    let directory = File::open(path)?;
+    #[cfg(windows)]
+    let directory = {
+        use std::os::windows::fs::OpenOptionsExt;
+
+        const FILE_FLAG_BACKUP_SEMANTICS: u32 = 0x0200_0000;
+        const FILE_FLAG_OPEN_REPARSE_POINT: u32 = 0x0020_0000;
+        OpenOptions::new()
+            .read(true)
+            .write(true)
+            .custom_flags(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT)
+            .open(path)?
+    };
+    let metadata = directory.metadata()?;
+    if !metadata.is_dir() {
+        return Err(PlannerStoreError::Corrupt);
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::MetadataExt;
+
+        const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x0400;
+        if metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
+            return Err(PlannerStoreError::Corrupt);
+        }
+    }
+    directory.sync_all()?;
     Ok(())
 }
+
+#[cfg(test)]
+#[path = "planner_store_fs_tests.rs"]
+mod tests;

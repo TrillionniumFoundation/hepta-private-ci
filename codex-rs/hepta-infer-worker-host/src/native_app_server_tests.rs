@@ -46,7 +46,12 @@ fn observe_for_test(
     notification: ServerNotification,
 ) -> std::result::Result<bool, String> {
     let binding = binding();
-    observe_event(output, &observed(notification), &binding)
+    observe_event(
+        output,
+        &observed(notification),
+        &binding,
+        &mut AgentMessageOutput::default(),
+    )
 }
 
 fn output() -> NativeRunOutput {
@@ -197,6 +202,11 @@ fn only_the_bound_turn_can_complete_the_native_request() {
 #[test]
 fn output_is_observed_bounded_and_never_predeclares_success() {
     let mut output = output();
+    let mut messages = AgentMessageOutput::default();
+    let binding = binding();
+    let mut observe_message = |output: &mut NativeRunOutput, notification| {
+        observe_event(output, &observed(notification), &binding, &mut messages)
+    };
     let delta = |thread: &str, text: String| {
         ServerNotification::AgentMessageDelta(AgentMessageDeltaNotification {
             thread_id: thread.to_string(),
@@ -205,13 +215,11 @@ fn output_is_observed_bounded_and_never_predeclares_success() {
             delta: text,
         })
     };
-    observe_for_test(&mut output, delta("unrelated", "discard".to_string())).unwrap();
-    observe_for_test(&mut output, delta("thread-a", "model output".to_string())).unwrap();
+    observe_message(&mut output, delta("unrelated", "discard".to_string())).unwrap();
+    observe_message(&mut output, delta("thread-a", "model output".to_string())).unwrap();
     assert_eq!(output.output, "model output");
     assert_eq!(output.status, NativeRunStatus::Indeterminate);
-    assert!(
-        observe_for_test(&mut output, delta("thread-a", "x".repeat(MAX_OUTPUT_BYTES))).is_err()
-    );
+    assert!(observe_message(&mut output, delta("thread-a", "x".repeat(MAX_OUTPUT_BYTES))).is_err());
     assert_eq!(output.output, "model output");
     assert!(!output.terminal_observed);
 }
@@ -993,3 +1001,6 @@ fn final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift() {
 
 #[path = "native_turn_capture_tests.rs"]
 mod capture_tests;
+
+#[path = "native_message_observation_tests.rs"]
+mod message_observation_tests;

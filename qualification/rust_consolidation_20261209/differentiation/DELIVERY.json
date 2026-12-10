@@ -1,0 +1,282 @@
+{
+  "base": "647cdf9bc57c8a08c09aaf338ed848998f9c55bf",
+  "commit": "f035a95c962f524574216444b85b03abb1ffec07",
+  "tree": "f400544abca2886a3f23bf38b5fc64ab5fd5af3a",
+  "source_only_candidate": true,
+  "donor_commit": "caf06e0d9c78ba2b8e2ab860ec1b37f049e30f1b",
+  "local_source_worktree_base": "2f2cd3168c20671b93b78ea7a125d9368e710e6e",
+  "candidate_and_native_validation_base": "647cdf9bc57c8a08c09aaf338ed848998f9c55bf",
+  "assembly": "Replace exactly ten plasticity source entries in base647 trees; every other direct entry at all four ancestor levels is identical. The older local worktree index was never used.",
+  "changed_paths": [
+    "codex-rs/hepta-plasticity/src/differentiation_demand.rs",
+    "codex-rs/hepta-plasticity/src/differentiation_demand_tests.rs",
+    "codex-rs/hepta-plasticity/src/differentiation_observations.rs",
+    "codex-rs/hepta-plasticity/src/differentiation_plan.rs",
+    "codex-rs/hepta-plasticity/src/differentiation_study.rs",
+    "codex-rs/hepta-plasticity/src/differentiation_study_tests.rs",
+    "codex-rs/hepta-plasticity/src/differentiation_test_support.rs",
+    "codex-rs/hepta-plasticity/src/differentiation_topology.rs",
+    "codex-rs/hepta-plasticity/src/differentiation_types.rs",
+    "codex-rs/hepta-plasticity/src/lib.rs"
+  ],
+  "source_blobs": {
+    "codex-rs/hepta-plasticity/src/differentiation_demand.rs": {
+      "blob": "2bf930c4731f0a6ffa9b442991e09e29993d2a6e",
+      "bytes": 7141,
+      "sha256": "ca0b5468b4a5603b8c8fe84a55657987982321aa8af9eb8f3f1419f33eebd206"
+    },
+    "codex-rs/hepta-plasticity/src/differentiation_demand_tests.rs": {
+      "blob": "08334993e443699e59a20d7c96cf3de3ad7b2cdb",
+      "bytes": 6336,
+      "sha256": "fcbdffa2e8537cfbe028bd6020858134ceba3624c8805ed985061a1d6588703d"
+    },
+    "codex-rs/hepta-plasticity/src/differentiation_observations.rs": {
+      "blob": "87d8968509765221c19df590218ade2edaf0746a",
+      "bytes": 3718,
+      "sha256": "ed5ead677670470d8c25612b47e38bbf9fe907a4500cf397deb580b68ab41bc3"
+    },
+    "codex-rs/hepta-plasticity/src/differentiation_plan.rs": {
+      "blob": "6090ea86556b0a9bb0b480febabf1784f3734be9",
+      "bytes": 7771,
+      "sha256": "cbb5033a7ab4eb5b5d2550880102936563568caeb5cef9430ff667df2af45cf8"
+    },
+    "codex-rs/hepta-plasticity/src/differentiation_study.rs": {
+      "blob": "441486e350246793391647a0c52f317f2a638432",
+      "bytes": 15959,
+      "sha256": "615b9ff52bc8ffcbc61e619006cdbadf74e4bac772060d2e053faa0afbc1eb2b"
+    },
+    "codex-rs/hepta-plasticity/src/differentiation_study_tests.rs": {
+      "blob": "8a132d863f3ea0c6902fbc61574cd2361b1fb0fe",
+      "bytes": 20711,
+      "sha256": "36232931ed5721309b4251ebd152f3a0ae5f1f228d23f91c366a8f1c94223c62"
+    },
+    "codex-rs/hepta-plasticity/src/differentiation_test_support.rs": {
+      "blob": "bf2a1fefdfac94c08570feb62767168abf5a3659",
+      "bytes": 4450,
+      "sha256": "c47d5ce8d9b03e79c63f00bf6eb55d26dd58725811dc9ad52b1a298ba000ad77"
+    },
+    "codex-rs/hepta-plasticity/src/differentiation_topology.rs": {
+      "blob": "ea16fc2cc401e69e23ac83c83c089bfcd5941838",
+      "bytes": 3574,
+      "sha256": "5db6b1750b4f9ef93c104c26d2c72f1a9304312b431e4e00001d16cbe16fb40f"
+    },
+    "codex-rs/hepta-plasticity/src/differentiation_types.rs": {
+      "blob": "e552de424f1b4d8f5bde13ef721576def26c6f2b",
+      "bytes": 8201,
+      "sha256": "d4e5390607677fa6074b974bc2db444262e2d55d97b7d585d682419ed3635845"
+    },
+    "codex-rs/hepta-plasticity/src/lib.rs": {
+      "blob": "8c5a143ab624b79e7f75ca5815238702287c18ae",
+      "bytes": 10405,
+      "sha256": "fa59902b53916a07ecdd87436a25dc5a2ab141b501a8722f96f33cad640f2338"
+    }
+  },
+  "all_existing_facade_bytes_preserved": true,
+  "explicit_reexports": [
+    "pub use differentiation_demand::DifferentiationDemandAssessmentV1;",
+    "pub use differentiation_demand::DifferentiationDemandCaseV1;",
+    "pub use differentiation_demand::DifferentiationDemandWindowV1;",
+    "pub use differentiation_demand::assess_differentiation_demand_v1;",
+    "pub use differentiation_observations::DifferentiationArmObservationV1;",
+    "pub use differentiation_observations::DifferentiationCandidateV1;",
+    "pub use differentiation_observations::DifferentiationCostReadingV1;",
+    "pub use differentiation_observations::DifferentiationCostsV1;",
+    "pub use differentiation_observations::DifferentiationMigrationObservationV1;",
+    "pub use differentiation_observations::DifferentiationStudyObservationV1;",
+    "pub use differentiation_observations::DifferentiationTaskObservationV1;",
+    "pub use differentiation_observations::DifferentiationTaskStatusV1;",
+    "pub use differentiation_plan::freeze_differentiation_plan_v1;",
+    "pub use differentiation_study::DifferentiationStudyReceiptV1;",
+    "pub use differentiation_study::evaluate_differentiation_study_v1;",
+    "pub use differentiation_topology::propose_differentiation_topology_v1;",
+    "pub use differentiation_topology::validate_differentiation_topology_binding_v1;",
+    "pub use differentiation_types::DifferentiationActorV1;",
+    "pub use differentiation_types::DifferentiationActorsV1;",
+    "pub use differentiation_types::DifferentiationArmV1;",
+    "pub use differentiation_types::DifferentiationConclusionV1;",
+    "pub use differentiation_types::DifferentiationDemandPolicyV1;",
+    "pub use differentiation_types::DifferentiationDiagnosisV1;",
+    "pub use differentiation_types::DifferentiationErrorV1;",
+    "pub use differentiation_types::DifferentiationHoldReasonV1;",
+    "pub use differentiation_types::DifferentiationParentV1;",
+    "pub use differentiation_types::DifferentiationPlanRequestV1;",
+    "pub use differentiation_types::DifferentiationPlanV1;",
+    "pub use differentiation_types::DifferentiationRetentionPanelV1;",
+    "pub use differentiation_types::DifferentiationStudyPolicyV1;",
+    "pub use differentiation_types::DifferentiationTriggerV1;"
+  ],
+  "trees": {
+    "src": {
+      "oid": "a44f02079d32f7259db0b7e836420848d6a6d4cf",
+      "changes": {
+        "differentiation_demand.rs": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "2bf930c4731f0a6ffa9b442991e09e29993d2a6e"
+        },
+        "differentiation_demand_tests.rs": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "08334993e443699e59a20d7c96cf3de3ad7b2cdb"
+        },
+        "differentiation_observations.rs": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "87d8968509765221c19df590218ade2edaf0746a"
+        },
+        "differentiation_plan.rs": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "6090ea86556b0a9bb0b480febabf1784f3734be9"
+        },
+        "differentiation_study.rs": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "441486e350246793391647a0c52f317f2a638432"
+        },
+        "differentiation_study_tests.rs": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "8a132d863f3ea0c6902fbc61574cd2361b1fb0fe"
+        },
+        "differentiation_test_support.rs": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "bf2a1fefdfac94c08570feb62767168abf5a3659"
+        },
+        "differentiation_topology.rs": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "ea16fc2cc401e69e23ac83c83c089bfcd5941838"
+        },
+        "differentiation_types.rs": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "e552de424f1b4d8f5bde13ef721576def26c6f2b"
+        },
+        "lib.rs": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "8c5a143ab624b79e7f75ca5815238702287c18ae"
+        }
+      },
+      "all_other_direct_entries_preserved": true
+    },
+    "package": {
+      "oid": "bc12fc36151930be823d282d747bf78e717237de",
+      "changes": {
+        "src": {
+          "mode": "040000",
+          "type": "tree",
+          "oid": "a44f02079d32f7259db0b7e836420848d6a6d4cf"
+        }
+      },
+      "all_other_direct_entries_preserved": true
+    },
+    "codex-rs": {
+      "oid": "906e207288abb0898487c07a05d6d42b5b0a7027",
+      "changes": {
+        "hepta-plasticity": {
+          "mode": "040000",
+          "type": "tree",
+          "oid": "bc12fc36151930be823d282d747bf78e717237de"
+        }
+      },
+      "all_other_direct_entries_preserved": true
+    },
+    "root": {
+      "oid": "f400544abca2886a3f23bf38b5fc64ab5fd5af3a",
+      "changes": {
+        "codex-rs": {
+          "mode": "040000",
+          "type": "tree",
+          "oid": "906e207288abb0898487c07a05d6d42b5b0a7027"
+        }
+      },
+      "all_other_direct_entries_preserved": true
+    }
+  },
+  "diff_stat": " .../hepta-plasticity/src/differentiation_demand.rs | 189 +++++++\n .../src/differentiation_demand_tests.rs            | 167 +++++++\n .../src/differentiation_observations.rs            | 103 ++++\n .../hepta-plasticity/src/differentiation_plan.rs   | 214 ++++++++\n .../hepta-plasticity/src/differentiation_study.rs  | 418 ++++++++++++++++\n .../src/differentiation_study_tests.rs             | 543 +++++++++++++++++++++\n .../src/differentiation_test_support.rs            | 110 +++++\n .../src/differentiation_topology.rs                |  78 +++\n .../hepta-plasticity/src/differentiation_types.rs  | 268 ++++++++++\n codex-rs/hepta-plasticity/src/lib.rs               |  40 ++\n 10 files changed, 2130 insertions(+)\n",
+  "pack": {
+    "path": "differentiation.pack",
+    "bytes": 28851,
+    "sha256": "6a38c33bb31187beb92a1fef0ec6ac4429bce6dd136faeca73aee5487945a880",
+    "objects": [
+      "f035a95c962f524574216444b85b03abb1ffec07",
+      "a44f02079d32f7259db0b7e836420848d6a6d4cf",
+      "bc12fc36151930be823d282d747bf78e717237de",
+      "906e207288abb0898487c07a05d6d42b5b0a7027",
+      "f400544abca2886a3f23bf38b5fc64ab5fd5af3a",
+      "2bf930c4731f0a6ffa9b442991e09e29993d2a6e",
+      "08334993e443699e59a20d7c96cf3de3ad7b2cdb",
+      "87d8968509765221c19df590218ade2edaf0746a",
+      "6090ea86556b0a9bb0b480febabf1784f3734be9",
+      "441486e350246793391647a0c52f317f2a638432",
+      "8a132d863f3ea0c6902fbc61574cd2361b1fb0fe",
+      "bf2a1fefdfac94c08570feb62767168abf5a3659",
+      "ea16fc2cc401e69e23ac83c83c089bfcd5941838",
+      "e552de424f1b4d8f5bde13ef721576def26c6f2b",
+      "8c5a143ab624b79e7f75ca5815238702287c18ae"
+    ],
+    "requires_base": "647cdf9bc57c8a08c09aaf338ed848998f9c55bf",
+    "strict_index_and_verify_passed": true
+  },
+  "diff": {
+    "path": "SOURCE_PATCH.diff",
+    "bytes": 85588,
+    "sha256": "aa7a8cbbcc427fb8b4c018ab284f65ce7a184ab751b75e2b0d4b304933b38103"
+  },
+  "validation": {
+    "passed": 98,
+    "failed": 0,
+    "skipped": 0,
+    "original_donor_tests": 19,
+    "just_fix_exit": 0,
+    "just_fmt_exit": 0,
+    "test_command_exit": 0,
+    "outer_runner_junit_locator_exit": 1,
+    "collector_followup_exit": 0,
+    "original_workspace_and_lock": true,
+    "source_matches_actual_native_tests": true
+  },
+  "mapping_summary": {
+    "paths": 9,
+    "exact": 5,
+    "mechanical": 4,
+    "functions": 55,
+    "tests": 19,
+    "api_compatibility_adaptation": false
+  },
+  "unknown_packaging_launch": {
+    "audit_recorded": true,
+    "business_effects_reverted": false,
+    "created_unix_ms": 1796832112617,
+    "current_process_quiescence_verified": false,
+    "directory_identity": {
+      "device": 2050,
+      "inode": 12724212,
+      "uid": 1000
+    },
+    "fence_bytes": 823,
+    "fence_sha256": "7ab7d5a1dad455d44d1979400a87054bb62f37088b938b9a6ff6b39de5a84e80",
+    "future_original_launch_fenced": true,
+    "historical_execution_outcome": "unknown",
+    "job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25b8376aa-e37d-23a70",
+    "job_id": "1a25b8376aa-e37d-23a70",
+    "launch_lock_identity": {
+      "device": 2050,
+      "inode": 12724213,
+      "uid": 1000
+    },
+    "old_start_helper_sha256": "b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec",
+    "original_request_must_not_be_replayed": true,
+    "request_digest": "66213c95b4f1a0c7571b903532f0eb085417f0cccfaea412f18966746aa77dff",
+    "retirement_observed_unix_ms": 1796832112670,
+    "retirement_publication_confirmed": true,
+    "reused_retirement": false,
+    "schema": "hepta.process-retire-unobserved-result.v1",
+    "state": "retired_unobserved",
+    "unit": "hepta-runtime-job-1a25b8376aa-e37d-23a70"
+  },
+  "refs": "Only hash-object, mktree and commit-tree wrote Git objects. No reference, HEAD or index was updated by this packaging script."
+}

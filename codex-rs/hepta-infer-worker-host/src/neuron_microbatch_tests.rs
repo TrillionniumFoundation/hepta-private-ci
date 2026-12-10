@@ -623,14 +623,15 @@ fn full_metrics_wal_rejects_batch_before_backend() {
     let mut metrics = NeuronMetricsGroupCommitWriterV1::open(fixture.open(), scope(), generation())
         .expect("metrics");
     let mut sequence = 0_u64;
+    let execution_digest = Digest32::of_bytes(b"capacity-test-observed-execution");
     // Fill the real ledger through its public, durable group-append API.
-    // Large groups keep fsync bounded; single events fill the final tail.
-    for group_size in [256_usize, 1] {
+    // Descending groups fill the same production limit without one fsync per tail event.
+    for group_size in [256_usize, 128, 64, 32, 16, 8, 4, 2, 1] {
         loop {
             let events = (0..group_size)
                 .map(|index| NeuronBatchMetricV1 {
                     plan_digest: Digest32::of_bytes(&(sequence + index as u64 + 1).to_be_bytes()),
-                    execution_digest: Digest32::of_bytes(b"capacity-test-observed-execution"),
+                    execution_digest,
                     request_count: 1,
                     elapsed_micros: 1,
                     observed_cpu_micros: 0,
@@ -656,7 +657,7 @@ fn full_metrics_wal_rejects_batch_before_backend() {
     // Release the ledger lock before reading the raw fixture through another handle.
     drop(metrics);
     let length_before = std::fs::metadata(&fixture.0).expect("metadata").len();
-    let digest_before = Digest32::of_bytes(&std::fs::read(&fixture.0).expect("durable bytes"));
+    let bytes_before = std::fs::read(&fixture.0).expect("durable bytes");
     let metrics = NeuronMetricsGroupCommitWriterV1::open(fixture.open(), scope(), generation())
         .expect("reopen metrics");
     assert_eq!(metrics.recorded_sequence(), sequence);
@@ -694,8 +695,8 @@ fn full_metrics_wal_rejects_batch_before_backend() {
         std::fs::metadata(&fixture.0).expect("metadata").len(),
         length_before
     );
-    assert_eq!(
-        Digest32::of_bytes(&std::fs::read(&fixture.0).expect("durable bytes")),
-        digest_before,
+    assert!(
+        std::fs::read(&fixture.0).expect("durable bytes") == bytes_before,
+        "capacity denial changed durable ledger bytes"
     );
 }

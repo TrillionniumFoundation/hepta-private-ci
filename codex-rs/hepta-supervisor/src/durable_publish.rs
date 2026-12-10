@@ -34,10 +34,6 @@ pub(crate) fn write_atomic(
 
 /// Replace one already-synchronized staging file within the same directory.
 /// Unix synchronizes the parent directory; Windows uses write-through replace.
-pub(crate) fn publish(staging: &Path, destination: &Path) -> io::Result<()> {
-    publish_at(staging, destination, "durable_publish")
-}
-
 pub(crate) fn publish_at(staging: &Path, destination: &Path, component: &str) -> io::Result<()> {
     let parent = staging.parent().ok_or_else(|| {
         io::Error::new(io::ErrorKind::InvalidInput, "durable staging has no parent")
@@ -48,7 +44,11 @@ pub(crate) fn publish_at(staging: &Path, destination: &Path, component: &str) ->
             "durable replacement must remain in the staging directory",
         ));
     }
-    publish_same_directory(staging, destination, component)
+    publish_same_directory(staging, destination, component)?;
+    // This hook represents a lost acknowledgment after the platform operation
+    // succeeded. Unix directory sync and Windows write-through replacement
+    // remain in the platform implementations below.
+    crate::durability::check(component, "publication_ack")
 }
 
 #[cfg(unix)]

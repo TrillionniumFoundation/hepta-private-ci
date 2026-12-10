@@ -1,0 +1,478 @@
+{
+  "base": "647cdf9bc57c8a08c09aaf338ed848998f9c55bf",
+  "donors": [
+    {
+      "donor_commit": "caf06e0d9c78ba2b8e2ab860ec1b37f049e30f1b",
+      "path": "codex-rs/hepta-plasticity/src/differentiation_demand.rs",
+      "donor_blob": "c7a8f607a74946b69b8b36f1ba8a1dc77c267886",
+      "target_blob": "2bf930c4731f0a6ffa9b442991e09e29993d2a6e",
+      "donor_bytes": 7014,
+      "target_bytes": 7141,
+      "exact_bytes": false,
+      "classification": "mechanically_adapted_and_validated",
+      "api_compatibility_adaptation": false,
+      "deterministic_reconstruction_matches_exact_target": true,
+      "reconstruction": [
+        {
+          "from": ".try_fold(0_usize,",
+          "to": ".try_fold(/*init*/ 0_usize,",
+          "count": 1
+        },
+        {
+          "operation": "Rustfmt 1.96.0 with original config; formatting also adds syntactic closure block/trailing comma where required by the formatter."
+        }
+      ],
+      "functions": [
+        {
+          "name": "digest",
+          "donor_line": 52,
+          "target_line": 52
+        },
+        {
+          "name": "supports_isolated_study",
+          "donor_line": 56,
+          "target_line": 56
+        },
+        {
+          "name": "authority",
+          "donor_line": 60,
+          "target_line": 60
+        },
+        {
+          "name": "task_ids",
+          "donor_line": 66,
+          "target_line": 66
+        },
+        {
+          "name": "assess_differentiation_demand_v1",
+          "donor_line": 76,
+          "target_line": 81
+        }
+      ],
+      "test_attributes": 0
+    },
+    {
+      "donor_commit": "caf06e0d9c78ba2b8e2ab860ec1b37f049e30f1b",
+      "path": "codex-rs/hepta-plasticity/src/differentiation_demand_tests.rs",
+      "donor_blob": "08334993e443699e59a20d7c96cf3de3ad7b2cdb",
+      "target_blob": "08334993e443699e59a20d7c96cf3de3ad7b2cdb",
+      "donor_bytes": 6336,
+      "target_bytes": 6336,
+      "exact_bytes": true,
+      "classification": "exact_retained",
+      "api_compatibility_adaptation": false,
+      "deterministic_reconstruction_matches_exact_target": true,
+      "reconstruction": [],
+      "functions": [
+        {
+          "name": "persistent_demand_is_order_independent_within_a_window_and_authority_free",
+          "donor_line": 6,
+          "target_line": 6
+        },
+        {
+          "name": "repeated_windows_tasks_or_source_observations_cannot_create_persistence",
+          "donor_line": 22,
+          "target_line": 22
+        },
+        {
+          "name": "a_transient_spike_or_underpowered_window_retains_the_parent",
+          "donor_line": 46,
+          "target_line": 46
+        },
+        {
+          "name": "a_persistent_partition_can_justify_a_study_even_with_low_error",
+          "donor_line": 65,
+          "target_line": 65
+        },
+        {
+          "name": "chronology_parent_partition_and_holdout_leakage_are_checked",
+          "donor_line": 95,
+          "target_line": 95
+        },
+        {
+          "name": "freeze_rejects_posthoc_policy_duplicate_panels_and_time_overflow",
+          "donor_line": 124,
+          "target_line": 124
+        },
+        {
+          "name": "distinct_labels_do_not_hide_shared_identity_key_credential_or_controller",
+          "donor_line": 146,
+          "target_line": 146
+        }
+      ],
+      "test_attributes": 7
+    },
+    {
+      "donor_commit": "caf06e0d9c78ba2b8e2ab860ec1b37f049e30f1b",
+      "path": "codex-rs/hepta-plasticity/src/differentiation_observations.rs",
+      "donor_blob": "87d8968509765221c19df590218ade2edaf0746a",
+      "target_blob": "87d8968509765221c19df590218ade2edaf0746a",
+      "donor_bytes": 3718,
+      "target_bytes": 3718,
+      "exact_bytes": true,
+      "classification": "exact_retained",
+      "api_compatibility_adaptation": false,
+      "deterministic_reconstruction_matches_exact_target": true,
+      "reconstruction": [],
+      "functions": [],
+      "test_attributes": 0
+    },
+    {
+      "donor_commit": "caf06e0d9c78ba2b8e2ab860ec1b37f049e30f1b",
+      "path": "codex-rs/hepta-plasticity/src/differentiation_plan.rs",
+      "donor_blob": "6090ea86556b0a9bb0b480febabf1784f3734be9",
+      "target_blob": "6090ea86556b0a9bb0b480febabf1784f3734be9",
+      "donor_bytes": 7771,
+      "target_bytes": 7771,
+      "exact_bytes": true,
+      "classification": "exact_retained",
+      "api_compatibility_adaptation": false,
+      "deterministic_reconstruction_matches_exact_target": true,
+      "reconstruction": [],
+      "functions": [
+        {
+          "name": "freeze_differentiation_plan_v1",
+          "donor_line": 17,
+          "target_line": 17
+        }
+      ],
+      "test_attributes": 0
+    },
+    {
+      "donor_commit": "caf06e0d9c78ba2b8e2ab860ec1b37f049e30f1b",
+      "path": "codex-rs/hepta-plasticity/src/differentiation_study.rs",
+      "donor_blob": "4ba99d2996a4ada2d993b007046cfef8f6f53e6e",
+      "target_blob": "441486e350246793391647a0c52f317f2a638432",
+      "donor_bytes": 15852,
+      "target_bytes": 15959,
+      "exact_bytes": false,
+      "classification": "mechanically_adapted_and_validated",
+      "api_compatibility_adaptation": false,
+      "deterministic_reconstruction_matches_exact_target": true,
+      "reconstruction": [
+        {
+          "from": ".try_fold(0_u64,",
+          "to": ".try_fold(/*init*/ 0_u64,",
+          "count": 1
+        },
+        {
+          "from": "binding.number(0)",
+          "to": "binding.number(/*number*/ 0)",
+          "count": 2
+        },
+        {
+          "from": "binding.number(1)",
+          "to": "binding.number(/*number*/ 1)",
+          "count": 1
+        },
+        {
+          "operation": "Rustfmt 1.96.0 with original config; formatting also adds syntactic closure block/trailing comma where required by the formatter."
+        }
+      ],
+      "functions": [
+        {
+          "name": "digest",
+          "donor_line": 38,
+          "target_line": 38
+        },
+        {
+          "name": "conclusion",
+          "donor_line": 42,
+          "target_line": 42
+        },
+        {
+          "name": "authority",
+          "donor_line": 46,
+          "target_line": 46
+        },
+        {
+          "name": "candidate_artifact_digest",
+          "donor_line": 50,
+          "target_line": 50
+        },
+        {
+          "name": "evaluate_differentiation_study_v1",
+          "donor_line": 55,
+          "target_line": 55
+        },
+        {
+          "name": "measure_panel",
+          "donor_line": 352,
+          "target_line": 357
+        },
+        {
+          "name": "sum_scores",
+          "donor_line": 388,
+          "target_line": 393
+        },
+        {
+          "name": "retains",
+          "donor_line": 399,
+          "target_line": 404
+        }
+      ],
+      "test_attributes": 0
+    },
+    {
+      "donor_commit": "caf06e0d9c78ba2b8e2ab860ec1b37f049e30f1b",
+      "path": "codex-rs/hepta-plasticity/src/differentiation_study_tests.rs",
+      "donor_blob": "cb492c74891e8717402c131860398d9f47104ab9",
+      "target_blob": "8a132d863f3ea0c6902fbc61574cd2361b1fb0fe",
+      "donor_bytes": 20739,
+      "target_bytes": 20711,
+      "exact_bytes": false,
+      "classification": "mechanically_adapted_and_validated",
+      "api_compatibility_adaptation": false,
+      "deterministic_reconstruction_matches_exact_target": true,
+      "reconstruction": [
+        {
+          "from": "let mut r = old_plan.request.clone();",
+          "to": "let mut r = old_plan.request;",
+          "count": 2,
+          "reason": "Clippy redundant_clone; old_plan is not used after moving request in either test."
+        },
+        {
+          "operation": "Rustfmt 1.96.0 with original config; formatting also adds syntactic closure block/trailing comma where required by the formatter."
+        }
+      ],
+      "functions": [
+        {
+          "name": "outcomes",
+          "donor_line": 15,
+          "target_line": 15
+        },
+        {
+          "name": "reading",
+          "donor_line": 39,
+          "target_line": 39
+        },
+        {
+          "name": "fixture",
+          "donor_line": 46,
+          "target_line": 46
+        },
+        {
+          "name": "proposal",
+          "donor_line": 128,
+          "target_line": 128
+        },
+        {
+          "name": "six_arm_study_recommends_only_owner_review_and_enters_existing_proposal_owner",
+          "donor_line": 165,
+          "target_line": 165
+        },
+        {
+          "name": "every_required_comparator_must_be_present_and_be_beaten",
+          "donor_line": 209,
+          "target_line": 208
+        },
+        {
+          "name": "failed_requests_stay_in_the_denominator_and_pending_is_not_failure_or_success",
+          "donor_line": 242,
+          "target_line": 241
+        },
+        {
+          "name": "retention_is_against_the_frozen_parent_even_if_continued_training_also_forgets",
+          "donor_line": 279,
+          "target_line": 278
+        },
+        {
+          "name": "migration_cannot_erase_newly_learned_old_task_improvements",
+          "donor_line": 302,
+          "target_line": 301
+        },
+        {
+          "name": "every_cost_category_is_required_bounded_and_included_in_checked_arithmetic",
+          "donor_line": 328,
+          "target_line": 327
+        },
+        {
+          "name": "costs_inside_the_budget_can_still_remove_the_candidates_net_benefit",
+          "donor_line": 377,
+          "target_line": 376
+        },
+        {
+          "name": "one_source_record_cannot_impersonate_multiple_costs_outcomes_training_or_demand",
+          "donor_line": 400,
+          "target_line": 399
+        },
+        {
+          "name": "parent_compatibility_isolation_and_chronology_cannot_be_changed_after_freeze",
+          "donor_line": 433,
+          "target_line": 432
+        },
+        {
+          "name": "migration_requires_quiescent_old_writers_known_effects_and_exact_rollback",
+          "donor_line": 474,
+          "target_line": 473
+        },
+        {
+          "name": "topology_bridge_rejects_parent_generation_actor_window_and_evidence_rebinding",
+          "donor_line": 493,
+          "target_line": 492
+        },
+        {
+          "name": "weak_demand_or_regressed_results_cannot_enter_the_topology_bridge",
+          "donor_line": 526,
+          "target_line": 525
+        }
+      ],
+      "test_attributes": 12
+    },
+    {
+      "donor_commit": "caf06e0d9c78ba2b8e2ab860ec1b37f049e30f1b",
+      "path": "codex-rs/hepta-plasticity/src/differentiation_test_support.rs",
+      "donor_blob": "20718d91dbf4851e9ae741d0b110a89d308c25ae",
+      "target_blob": "bf2a1fefdfac94c08570feb62767168abf5a3659",
+      "donor_bytes": 4440,
+      "target_bytes": 4450,
+      "exact_bytes": false,
+      "classification": "mechanically_adapted_and_validated",
+      "api_compatibility_adaptation": false,
+      "deterministic_reconstruction_matches_exact_target": true,
+      "reconstruction": [
+        {
+          "from": "Generation::new(5)",
+          "to": "Generation::new(/*value*/ 5)",
+          "count": 1
+        },
+        {
+          "operation": "Rustfmt 1.96.0 with original config; formatting also adds syntactic closure block/trailing comma where required by the formatter."
+        }
+      ],
+      "functions": [
+        {
+          "name": "id",
+          "donor_line": 8,
+          "target_line": 8
+        },
+        {
+          "name": "digest",
+          "donor_line": 12,
+          "target_line": 12
+        },
+        {
+          "name": "actor",
+          "donor_line": 16,
+          "target_line": 16
+        },
+        {
+          "name": "request",
+          "donor_line": 25,
+          "target_line": 25
+        },
+        {
+          "name": "windows",
+          "donor_line": 84,
+          "target_line": 84
+        }
+      ],
+      "test_attributes": 0
+    },
+    {
+      "donor_commit": "caf06e0d9c78ba2b8e2ab860ec1b37f049e30f1b",
+      "path": "codex-rs/hepta-plasticity/src/differentiation_topology.rs",
+      "donor_blob": "ea16fc2cc401e69e23ac83c83c089bfcd5941838",
+      "target_blob": "ea16fc2cc401e69e23ac83c83c089bfcd5941838",
+      "donor_bytes": 3574,
+      "target_bytes": 3574,
+      "exact_bytes": true,
+      "classification": "exact_retained",
+      "api_compatibility_adaptation": false,
+      "deterministic_reconstruction_matches_exact_target": true,
+      "reconstruction": [],
+      "functions": [
+        {
+          "name": "validate_differentiation_topology_binding_v1",
+          "donor_line": 18,
+          "target_line": 18
+        },
+        {
+          "name": "propose_differentiation_topology_v1",
+          "donor_line": 46,
+          "target_line": 46
+        }
+      ],
+      "test_attributes": 0
+    },
+    {
+      "donor_commit": "caf06e0d9c78ba2b8e2ab860ec1b37f049e30f1b",
+      "path": "codex-rs/hepta-plasticity/src/differentiation_types.rs",
+      "donor_blob": "e552de424f1b4d8f5bde13ef721576def26c6f2b",
+      "target_blob": "e552de424f1b4d8f5bde13ef721576def26c6f2b",
+      "donor_bytes": 8201,
+      "target_bytes": 8201,
+      "exact_bytes": true,
+      "classification": "exact_retained",
+      "api_compatibility_adaptation": false,
+      "deterministic_reconstruction_matches_exact_target": true,
+      "reconstruction": [],
+      "functions": [
+        {
+          "name": "digest",
+          "donor_line": 149,
+          "target_line": 149
+        },
+        {
+          "name": "demand_ends_at_ms",
+          "donor_line": 153,
+          "target_line": 153
+        },
+        {
+          "name": "specification",
+          "donor_line": 158,
+          "target_line": 158
+        },
+        {
+          "name": "fmt",
+          "donor_line": 201,
+          "target_line": 201
+        },
+        {
+          "name": "validate_actors",
+          "donor_line": 208,
+          "target_line": 208
+        },
+        {
+          "name": "require_digest",
+          "donor_line": 236,
+          "target_line": 236
+        },
+        {
+          "name": "new",
+          "donor_line": 248,
+          "target_line": 248
+        },
+        {
+          "name": "number",
+          "donor_line": 252,
+          "target_line": 252
+        },
+        {
+          "name": "id",
+          "donor_line": 256,
+          "target_line": 256
+        },
+        {
+          "name": "digest",
+          "donor_line": 261,
+          "target_line": 261
+        },
+        {
+          "name": "finish",
+          "donor_line": 265,
+          "target_line": 265
+        }
+      ],
+      "test_attributes": 0
+    }
+  ],
+  "source_paths": 9,
+  "exact_paths": 5,
+  "mechanical_paths": 4,
+  "tests": 19,
+  "functions": 55,
+  "proof": "Start from SHA-verified complete donor bytes, apply only the enumerated argument comments and two recorded Clippy clone elisions, run exact version/config formatter, compare full resulting bytes to the already-tested target. No name-only or ancestor-reachability preservation claim.",
+  "candidate_commit": "f035a95c962f524574216444b85b03abb1ffec07",
+  "candidate_tree": "f400544abca2886a3f23bf38b5fc64ab5fd5af3a"
+}

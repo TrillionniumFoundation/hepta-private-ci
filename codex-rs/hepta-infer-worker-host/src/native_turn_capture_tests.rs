@@ -46,7 +46,15 @@ fn pending() -> (PendingNativeTurn, NativeRunOutput) {
         .user_input_digest = Digest32::of_bytes(&serde_json::to_vec(&params.input).unwrap());
     let event = observed(terminal("thread-a", "turn-a", TurnStatus::Completed));
     let mut output = output();
-    assert!(observe_event(&mut output, &event, &binding).unwrap());
+    assert!(
+        observe_event(
+            &mut output,
+            &event,
+            &binding,
+            &mut AgentMessageOutput::default(),
+        )
+        .unwrap()
+    );
     output.owner_authority = NativeOwnerAuthority::ObservedReady;
     output.output = "fixture observed output".into();
     (

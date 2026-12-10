@@ -56,10 +56,10 @@ impl PlannerCheckpointAnchorV1 for FixtureAnchor {
         next: PlannerCheckpointV1,
     ) -> Result<SignedPlannerCheckpointV1, String> {
         let mut current = self.0.lock().map_err(|_| "fixture poisoned")?;
-        if let Some(existing) = current.as_ref() {
-            if existing.checkpoint == next {
-                return Ok(existing.clone());
-            }
+        if let Some(existing) = current.as_ref()
+            && existing.checkpoint == next
+        {
+            return Ok(existing.clone());
         }
         if current.as_ref().map(|value| value.checkpoint) != expected {
             return Err("fixture CAS conflict".to_string());
@@ -365,7 +365,7 @@ fn old_backup_cannot_resurrect_revoked_selection() -> Result<(), Box<dyn Error>>
             &backup,
             digest(b"store"),
             test_key().verifying_key(),
-            Box::new(fixture.anchor.clone()),
+            Box::new(fixture.anchor),
             PlannerStoreOptionsV1::default()
         ),
         Err(PlannerStoreError::Rollback)

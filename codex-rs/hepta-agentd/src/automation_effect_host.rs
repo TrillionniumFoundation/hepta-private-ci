@@ -961,7 +961,7 @@ mod tests {
             .apply_taskflow_command(
                 &TaskFlowCommand::new(
                     &intent.run_id,
-                    &format!("agentd-product-effect-start:{}", intent.run_id),
+                    format!("agentd-product-effect-start:{}", intent.run_id),
                     fence.clone(),
                     claimed.revision,
                     TaskFlowTransition::Start,
