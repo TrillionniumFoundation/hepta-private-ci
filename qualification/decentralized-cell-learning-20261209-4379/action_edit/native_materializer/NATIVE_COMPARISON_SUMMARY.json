@@ -1,9 +1,10 @@
 {
-  "schema": "hepta.native-cellhead-edit-comparison.v1",
-  "observed_native_success": true,
+  "schema": "hepta.native-cellhead-edit-comparison.v2",
+  "observed_native_point_contract_success": true,
   "new_task_episodes": 0,
   "fresh_encoder_forwards": 0,
   "generalization_claimed": false,
+  "global_optimality_and_feature_box_proofs_external": true,
   "runs": [
     {
       "name": "lp-native-v1",
@@ -11,6 +12,7 @@
       "candidate_file_sha256": "c4f32fabc74dcaa123c16a1c00a788647c4955193839d22d9949113d2472bdad",
       "candidate_head_digest": "0946d32269323c1ca0244f8ae58ddf2b9c1006d506e02d27c0a82cd4b5e664bd",
       "changed_parameters": 64,
+      "max_parameter_increment_q24": 11442277,
       "max_guard_logit_change_q24": 4194294,
       "score_tolerance_q24": 4194304,
       "target_margin_q24": [
@@ -117,6 +119,7 @@
       "candidate_file_sha256": "c7f2d145a9d8f15df97316ef585cc11cab2f8bd592ceef4118521d9f3af488b2",
       "candidate_head_digest": "7cdedcfdf19048a5b181d6191687bf31423eaa35e31423f9096a5b075dcbf246",
       "changed_parameters": 64,
+      "max_parameter_increment_q24": 11442292,
       "max_guard_logit_change_q24": 3055338,
       "score_tolerance_q24": 4194304,
       "target_margin_q24": [
@@ -214,6 +217,220 @@
           "exit": 0,
           "timed_out": false,
           "wall_ns": 294773304
+        }
+      }
+    },
+    {
+      "name": "integer-optimal-v1",
+      "request_sha256": "08fdaf7605b1cb3b8cf11f00e9c000e00c577b3805800f58d1f0f31f5c22841f",
+      "candidate_file_sha256": "a7fc24dc7d295c01e141af7c86c17ec3ce684e4e6eaeba8f620db550afc4920e",
+      "candidate_head_digest": "0148cfab853b8cdefadba843c7eb1cc695a8d01a16f96baaa34851a080954cbf",
+      "changed_parameters": 64,
+      "max_parameter_increment_q24": 11442199,
+      "max_guard_logit_change_q24": 4194304,
+      "score_tolerance_q24": 4194304,
+      "target_margin_q24": [
+        65536
+      ],
+      "required_target_margin_q24": 65536,
+      "split_historical_readout": {
+        "router_fit": {
+          "count": 8,
+          "parent_historical_success": 7,
+          "candidate_historical_success": 7
+        },
+        "router_select": {
+          "count": 8,
+          "parent_historical_success": 4,
+          "candidate_historical_success": 5
+        }
+      },
+      "processes": {
+        "edited.prepare.process.json": {
+          "binary_sha256": "c258627989653cf09d4bf4e08be40cb6141c8023f3d282d8147866fd13c39e1c",
+          "children_cpu_seconds": 0.8300000000000004,
+          "command": [
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/bin/native_driver",
+            "prepare",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/integer-optimal-v1/edited.profile.json",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/integer-optimal-v1/edited.native"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "wall_ns": 3278776157
+        },
+        "edited.resume.process.json": {
+          "binary_sha256": "c258627989653cf09d4bf4e08be40cb6141c8023f3d282d8147866fd13c39e1c",
+          "children_cpu_seconds": 0.9299999999999995,
+          "command": [
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/bin/native_driver",
+            "resume",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/integer-optimal-v1/edited.profile.json",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/integer-optimal-v1/edited.native"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "wall_ns": 4271524259
+        },
+        "materialize.process.json": {
+          "binary_sha256": "f4f2721a1405799d2188b03c0e9d3c0d99a1a19f09277f955f6312eb674dfca7",
+          "children_cpu_seconds": 0.26,
+          "command": [
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/bin/cell_head_edit",
+            "materialize",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/integer-optimal-v1/request.json",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/integer-optimal-v1/candidate.json"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "wall_ns": 398566283
+        },
+        "parent.prepare.process.json": {
+          "binary_sha256": "c258627989653cf09d4bf4e08be40cb6141c8023f3d282d8147866fd13c39e1c",
+          "children_cpu_seconds": 0.9000000000000001,
+          "command": [
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/bin/native_driver",
+            "prepare",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/integer-optimal-v1/parent.profile.json",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/integer-optimal-v1/parent.native"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "wall_ns": 3915139577
+        },
+        "parent.resume.process.json": {
+          "binary_sha256": "c258627989653cf09d4bf4e08be40cb6141c8023f3d282d8147866fd13c39e1c",
+          "children_cpu_seconds": 1.0699999999999996,
+          "command": [
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/bin/native_driver",
+            "resume",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/integer-optimal-v1/parent.profile.json",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/integer-optimal-v1/parent.native"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "wall_ns": 4745352363
+        },
+        "replay.process.json": {
+          "binary_sha256": "f4f2721a1405799d2188b03c0e9d3c0d99a1a19f09277f955f6312eb674dfca7",
+          "children_cpu_seconds": 0.24000000000000002,
+          "command": [
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/bin/cell_head_edit",
+            "replay",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/integer-optimal-v1/candidate.json",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/integer-optimal-v1/observations.json",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/integer-optimal-v1/replay.json"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "wall_ns": 346696936
+        }
+      }
+    },
+    {
+      "name": "robust-r32-v1",
+      "request_sha256": "7eb69086e259ce54a0a9f54d2191ac59123129d08d0e0ff7ef7fdca66cd1ba3e",
+      "candidate_file_sha256": "869174e33a295a13af097eeca8e8519746b4198f2b21f109fa2451aea8c73e50",
+      "candidate_head_digest": "0c598964df879a0132710e353cfc930f286ff2fcdd7196042c1b8f4e5ea58147",
+      "changed_parameters": 64,
+      "max_parameter_increment_q24": 11501740,
+      "max_guard_logit_change_q24": 4193614,
+      "score_tolerance_q24": 4194304,
+      "target_margin_q24": [
+        79835
+      ],
+      "required_target_margin_q24": 65536,
+      "split_historical_readout": {
+        "router_fit": {
+          "count": 8,
+          "parent_historical_success": 7,
+          "candidate_historical_success": 7
+        },
+        "router_select": {
+          "count": 8,
+          "parent_historical_success": 4,
+          "candidate_historical_success": 5
+        }
+      },
+      "processes": {
+        "edited.prepare.process.json": {
+          "binary_sha256": "c258627989653cf09d4bf4e08be40cb6141c8023f3d282d8147866fd13c39e1c",
+          "children_cpu_seconds": 0.8799999999999997,
+          "command": [
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/bin/native_driver",
+            "prepare",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/robust-r32-v1/edited.profile.json",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/robust-r32-v1/edited.native"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "wall_ns": 2723939215
+        },
+        "edited.resume.process.json": {
+          "binary_sha256": "c258627989653cf09d4bf4e08be40cb6141c8023f3d282d8147866fd13c39e1c",
+          "children_cpu_seconds": 1.0200000000000002,
+          "command": [
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/bin/native_driver",
+            "resume",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/robust-r32-v1/edited.profile.json",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/robust-r32-v1/edited.native"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "wall_ns": 2958063612
+        },
+        "materialize.process.json": {
+          "binary_sha256": "f4f2721a1405799d2188b03c0e9d3c0d99a1a19f09277f955f6312eb674dfca7",
+          "children_cpu_seconds": 0.27,
+          "command": [
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/bin/cell_head_edit",
+            "materialize",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/robust-r32-v1/request.json",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/robust-r32-v1/candidate.json"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "wall_ns": 395089307
+        },
+        "parent.prepare.process.json": {
+          "binary_sha256": "c258627989653cf09d4bf4e08be40cb6141c8023f3d282d8147866fd13c39e1c",
+          "children_cpu_seconds": 0.9100000000000001,
+          "command": [
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/bin/native_driver",
+            "prepare",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/robust-r32-v1/parent.profile.json",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/robust-r32-v1/parent.native"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "wall_ns": 3252139705
+        },
+        "parent.resume.process.json": {
+          "binary_sha256": "c258627989653cf09d4bf4e08be40cb6141c8023f3d282d8147866fd13c39e1c",
+          "children_cpu_seconds": 1.06,
+          "command": [
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/bin/native_driver",
+            "resume",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/robust-r32-v1/parent.profile.json",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/robust-r32-v1/parent.native"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "wall_ns": 3445292599
+        },
+        "replay.process.json": {
+          "binary_sha256": "f4f2721a1405799d2188b03c0e9d3c0d99a1a19f09277f955f6312eb674dfca7",
+          "children_cpu_seconds": 0.23,
+          "command": [
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/bin/cell_head_edit",
+            "replay",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/robust-r32-v1/candidate.json",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/robust-r32-v1/observations.json",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/robust-r32-v1/replay.json"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "wall_ns": 345413969
         }
       }
     }
