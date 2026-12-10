@@ -1,5 +1,20 @@
 # Mathematical reference packages
 
+## Regenerative boundary operators and composition
+
+| Package | Implemented object | Execution scope |
+|---|---|---|
+| [Complete HX cell](hx_regenerative_cell/FINDINGS.zh-CN.md) | Same-generator continuation, repeated first passage and parameter derivatives | Fixed half-line process and declared cost semantics |
+| [Cost-conditioned boundary](hx_cost_boundary/FINDINGS.zh-CN.md) | External stationary cost to optimal threshold and finite-time flow | Local strict active domain; 2,934 checks |
+| [Torch boundary network](hx_boundary_network/FINDINGS.zh-CN.md) | Four feedback cells, three affine maps and eight raw gains | Actual 26-parameter CPU F64 first-order graph; 912 numerical checks |
+| [Global cost phase](hx_global_cost_phase/FINDINGS.zh-CN.md) | Finite-threshold and no-intervention phases with independent log-cost input | Three physical shapes, 60 cases; values and derivatives have separate representation semantics |
+| [Direct gain editing](hx_direct_gain_edit/FINDINGS.zh-CN.md) | Joint controller and normalized-gain convex QP | Supplied internal thresholds, followed by actual physical fixed-point solves |
+
+The global feedback and long-run firing notes are under `../notes/`.
+Their mathematical constructions have separate scopes from the executed
+local Torch network. A scalar analytic readout is not, by itself, a trained
+temporal population or multimodal encoder.
+
 ## Sufficient-domain parameter maps
 
 The current results for the two new parameter-map packages are linked below.

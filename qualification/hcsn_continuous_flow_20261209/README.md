@@ -4,6 +4,13 @@ This study audits the existing HCSN lines and builds explicit links between
 the finite-maturity He–Xiong model, regenerative neuron dynamics, endogenous
 neural boundaries, differentiable composition and supplied-target editing.
 
+Source model: Zhiguo He and Wei Xiong, *Rollover Risk and Credit Risk*,
+Journal of Finance 67(2), 391–430 (2012),
+[published author copy](https://www.princeton.edu/~wxiong/papers/rollover.pdf),
+[DOI](https://doi.org/10.1111/j.1540-6261.2012.01721.x).
+The neural regeneration and communication constructions have their own
+stated boundary conditions and assumptions.
+
 Audited main: `7b19b2269f57776d464d0f5364dd601a2765ba2b`.
 Draft PR: <https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8336>.
 The work is a research qualification. The production checkpoint is unchanged.
@@ -26,6 +33,9 @@ The work is a research qualification. The production checkpoint is unchanged.
 | Original finite-maturity pricing and fixed-V conditioning | `math/hx_price_gradient_v4.py` | Stable boundary geometry and full financial-parameter reference derivatives |
 | Global matched-reset verification | `notes/hx_matched_reset_global_optimality.md` | Same-generator complete HX cash flow with all-policy verification in a sufficient domain |
 | Positive-cost phase | `notes/hx_global_external_cost_phase.md` | Unique finite threshold below Kmax and optimal nonintervention above Kmax |
+| Global scalar phase reference | `math/hx_global_cost_phase/FINDINGS.zh-CN.md` | Independent log-cost interface, three phase exponents, separate value/derivative representability |
+| Phase-regular feedback | `notes/hcsn_global_phase_feedback.md` | A sufficient globally C1 stationary block, with transformed risk when required |
+| Long-run firing | `notes/hcsn_long_run_activity.md` | Drift-dependent renewal classification; finite-time and stationary-rate phase limits differ |
 | Complete half-line regenerative cell | `math/hx_regenerative_cell/` | Matched/independent costs, event counts, finite-time activity and parameter semantics |
 | Cost to boundary to flow | `math/hx_cost_boundary/FINDINGS.zh-CN.md` | Qualified local inverse, state channels and complete reset-history cost derivatives |
 | Actual first-order BP network | `math/hx_boundary_network/FINDINGS.zh-CN.md` | Two boundary layers, 26 trainable coordinates, real Torch gain and affine chains |
@@ -33,6 +43,7 @@ The work is a research qualification. The production checkpoint is unchanged.
 | Continuous physical-time derivatives | `math/finite_renewal/` and `learnable_dynamics/` | Finite renewal and prescribed moving-corridor qualifications |
 | Reflected readout | `math/reflected_channel_parameter_jvp_v2.py` | A separate reflected-wall model, including age/release and supplied-mass tangents |
 | Supplied internal targets | `notes/hcsn_direct_edit_with_trainable_gains.md` | Direct constrained solve of controller weights and both gains |
+| Executed supplied-target edits | `math/hx_direct_gain_edit/FINDINGS.zh-CN.md` | Finite convex QP and actual edited fixed points, including numerical error accounting |
 | Composition of approximate edits | `notes/hcsn_boundary_edit_composition.md` | Layerwise error propagation and a convex sufficient domain for stationary circuits |
 | Fixed analytic dictionary | `notes/HCSN_ANALYTIC_DICTIONARY_APPROXIMATION.md` | Classical dense fixed features with a completely BP-free trainable linear combination |
 
@@ -62,6 +73,13 @@ head on a shared CPU; it does not measure full HCSN representation training.
 - Analytic global domains, finite numerical qualifications, stationary
   blocks, temporal population models and task-level training have distinct
   scopes throughout this directory.
+- The log-cost scalar reference retains natural underflows and nonzero
+  representable derivatives. Its smallest positive-branch cost can have a
+  reconstructed relative residual of about 5.29 despite passing the declared
+  absolute gate. It is not a uniform relative-accuracy inverse.
+- A finite threshold does not guarantee persistent firing. Positive drift
+  gives finitely many events almost surely; negative drift gives a positive
+  long-run rate whose cost derivative is singular at the no-intervention phase.
 
 Large raw arrays, immutable task inputs, full execution receipts and failed
 attempts accompany the Chinese research report. Repository-backed files are

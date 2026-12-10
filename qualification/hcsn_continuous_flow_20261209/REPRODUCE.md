@@ -433,6 +433,44 @@ It checks float32 calibration products with exact rational arithmetic and
 one round-to-nearest-even operation. Equal predictions are not reported as
 bit-identical logits or weights across methods.
 
+## Direct controller and gain editing
+
+The frozen `math/hx_direct_gain_edit/SOURCE_MANIFEST.json` has SHA256 `2ac11115442042969941212357cba069881ee84e843e67900b56cd7db51841c5` and pins 30 dependencies. Check this identity before starting a fresh reproduction from math:
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B hx_direct_gain_edit/qualify.py --output hx_direct_gain_edit/REPRODUCTION.json
+```
+
+The output must be absent. The module uses NumPy/SciPy/mpmath and no Torch. It tests eight geometry/rank QPs plus four supplied-internal-target edits and 24 actual fixed points. Physical states, targets, both lambdas and all gates are frozen. It exports finite gain logits but the executed controller uses normalized gains; a Torch gain adapter is not included in this qualification.
+
+Original RESULT.json: 3,575,971 bytes; SHA256 `1765a0756ab56d7f4e2b71db9e384f40e6679180e797f62750be108a070c846b`. Original 1,332 gates passed. Preserve the nonzero target errors, including 47.49% of the cost-window width in the worst record. Positive-ridge optimality and correct numerical realization are separate from exact target fitting. External-cost U can be negative and is not the original equity call. Full model/oracle timings and all discrepancy terms remain in the result. This is not a BP speed comparison.
+
+For the independent saved-evidence audit, restore original RESULT.json and RUN_RECEIPT.json under hx_direct_gain_edit in a fresh math copy, then run:
+
+```bash
+python hx_direct_gain_edit/audit_evidence.py --math-root . --result hx_direct_gain_edit/RESULT.json --receipt hx_direct_gain_edit/RUN_RECEIPT.json --output NEW_DIRECT_GAIN_AUDIT.json
+```
+
+The output must be absent. This reconstructs saved KKT systems and error budgets without candidate/oracle model calls. The module result README and review give the complete interpretation.
+
+## Global scalar cost phase
+
+From a fresh public `math/` copy (Python 3.12, NumPy 2.3.5, SciPy 1.17.0, mpmath 1.3.0):
+
+```bash
+python hx_global_cost_phase/qualify.py --expected-manifest-sha 07f834b42d252a5b9204dc90962532b1b647e20c9b8c8b400c1643d5071331b4 --out hx_global_cost_phase/reproduction_local.json
+```
+
+Both the output and its derived summary must be absent. The manifest pins 25 dependencies. This scalar module uses no Torch. Its authoritative input is ell=log(K/Kmax); separate logarithmic values and derivatives preserve their different representability. It cannot recover a critical distance already lost by rounding an external raw K.
+
+For the saved-data audit, restore original `hx_global_cost_phase/result_v1.json` (2,636,499 bytes, SHA256 `5f6c31718ac382b143dd2ac76b57c070cb6246324f462fbb77ccd348e656dbbf`) beside the source in a separate math copy. Use a new output:
+
+```bash
+python audit_hx_global_cost_phase_evidence.py --math-root . --out NEW_GLOBAL_PHASE_AUDIT.json
+```
+
+Explicit --result and --summary arguments also allow raw evidence to remain separate. The original 60 cases passed 1,797 numerical, 955 representation and 368 semantic checks with 13 refusals. The saved-data auditor reconstructed 384 differences and 528 generation geometries without model calls. It retains 143 natural underflows and the tiny-cost inverse residual of about 5.29 relative to K; that case passes the declared absolute gate, not uniform relative accuracy.
+
 ## Global verification and the cost-conditioned boundary
 
 `notes/hx_matched_reset_global_optimality.md` proves optimality over all
