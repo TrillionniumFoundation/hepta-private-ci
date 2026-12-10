@@ -70,7 +70,6 @@ use core_test_support::responses::start_mock_server;
 use core_test_support::streaming_sse::StreamingSseChunk;
 use core_test_support::streaming_sse::start_streaming_sse_server;
 use core_test_support::test_codex::TestCodex;
-use core_test_support::test_codex::TestCodexBuilder;
 use core_test_support::test_codex::test_codex;
 use core_test_support::wait_for_event_match;
 use core_test_support::wait_for_event_with_timeout;
@@ -162,10 +161,8 @@ fn install_registered_queue(
 fn queue_python_hook_command(script_path: &Path) -> String {
     #[cfg(windows)]
     {
-        let python = std::env::var_os("CODEX_BAZEL_WINDOWS_PATH")
-            .into_iter()
-            .chain(std::env::var_os("PATH"))
-            .flat_map(|paths| std::env::split_paths(&paths).collect::<Vec<_>>())
+        let search_path = std::env::var_os("PATH").unwrap_or_default();
+        let python = std::env::split_paths(&search_path)
             .map(|directory| directory.join("python.exe"))
             .find(|candidate| candidate.is_absolute() && candidate.is_file())
             .unwrap_or_else(|| panic!("queue hook tests require a real python.exe on PATH"));
@@ -175,28 +172,6 @@ fn queue_python_hook_command(script_path: &Path) -> String {
 
     #[cfg(not(windows))]
     format!("python3 \"{}\"", script_path.display())
-}
-
-fn queue_hook_shell() -> codex_core::shell::Shell {
-    #[cfg(windows)]
-    {
-        // Core's startup hooks can use cmd.exe before a shell is resolved.
-        // Use the same interpreter for both paths, as these fixtures test
-        // queue durability rather than host PowerShell detection.
-        codex_core::shell::get_shell(codex_core::shell::ShellType::Cmd)
-            .expect("queue hook tests require cmd.exe")
-    }
-    #[cfg(not(windows))]
-    codex_core::shell::default_user_shell()
-}
-
-fn queue_hook_test_codex() -> TestCodexBuilder {
-    #[cfg(windows)]
-    {
-        test_codex().with_user_shell(queue_hook_shell())
-    }
-    #[cfg(not(windows))]
-    test_codex()
 }
 
 fn write_queue_hook(home: &Path, command: String) {
@@ -274,7 +249,12 @@ fn rejecting_queue_hook_runs_through_its_configured_shell() -> anyhow::Result<()
         .and_then(serde_json::Value::as_str)
         .context("generated UserPromptSubmit command should exist")?;
 
-    let shell = queue_hook_shell();
+    // Use the same test-support shell selection, including Core's cmd.exe
+    // fallback when the Windows test environment does not expose PATHEXT.
+    #[cfg(windows)]
+    let shell = codex_core::shell::get_shell_by_model_provided_path(&"cmd.exe".into());
+    #[cfg(not(windows))]
+    let shell = codex_core::shell::default_user_shell();
     let mut argv = shell.derive_exec_args("", /*use_login_shell*/ false);
     let program = argv.remove(0);
     let _ = argv.pop();
@@ -929,7 +909,8 @@ async fn caller_abort_after_core_started_keeps_exact_authority_until_persistence
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("one-cancel-safe-owner")).await;
-    let test = queue_hook_test_codex()
+    let test = test_codex()
+        .with_windows_cmd_shell()
         .with_pre_build_hook(write_blocking_prompt_hook)
         .with_config(trust_discovered_hooks)
         .with_config(|config| config.include_environment_context = false)
@@ -1040,7 +1021,8 @@ async fn core_error_after_started_never_releases_ambiguous_dispatch() -> anyhow:
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("must-not-run")).await;
-    let test = queue_hook_test_codex()
+    let test = test_codex()
+        .with_windows_cmd_shell()
         .with_pre_build_hook(write_blocking_prompt_hook)
         .with_config(trust_discovered_hooks)
         .with_config(|config| config.include_environment_context = false)
@@ -2457,7 +2439,8 @@ async fn rejected_queue_messages_remain_durable_and_block_followups() -> anyhow:
     let responses =
         responses::mount_sse_once(&server, responses::sse_completed("initial-turn")).await;
     let (installed, extensions) = registered_queue_extensions();
-    let test = queue_hook_test_codex()
+    let test = test_codex()
+        .with_windows_cmd_shell()
         .with_extensions(extensions)
         .with_pre_build_hook(write_rejecting_prompt_hook)
         .with_config(trust_discovered_hooks)
@@ -2515,7 +2498,8 @@ async fn explicitly_started_rejected_queue_messages_remain_durable() -> anyhow::
     let server = start_mock_server().await;
     let responses =
         responses::mount_sse_once(&server, responses::sse_completed("unexpected-turn")).await;
-    let test = queue_hook_test_codex()
+    let test = test_codex()
+        .with_windows_cmd_shell()
         .with_pre_build_hook(write_rejecting_prompt_hook)
         .with_config(trust_discovered_hooks)
         .with_config(|config| config.include_environment_context = false)
