@@ -1,0 +1,52 @@
+name: Hepta Cell operation ports
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hepta-cell-operation-edges-${{ github.event.pull_request.head.ref || github.ref_name }}
+  cancel-in-progress: true
+
+env:
+  SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  TESTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  HEPTA_CI_LANE: source-head
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONPATH: scripts
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+
+jobs:
+  operation-ports:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - name: Check out exact candidate
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Prepare Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: "3.12"
+      - name: Install the pinned numerical dependency
+        run: python -m pip --disable-pip-version-check install --requirement scripts/hepta_cells/requirements.txt
+      - name: Exercise finite modes and original receipt sources
+        run: >-
+          python scripts/hepta_ci_exec.py
+          --output "${{ runner.temp }}/hepta-cell-operation-records/protocol.json"
+          --minimum-tests 16 --
+          python -B -m unittest hepta_cells.test_operation_edges -v
+      - name: Retain exact command record and diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hepta-cell-operation-protocol
+          path: ${{ runner.temp }}/hepta-cell-operation-records
+          if-no-files-found: warn

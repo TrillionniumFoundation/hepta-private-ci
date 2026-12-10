@@ -163,7 +163,7 @@ class RuleVerifier:
 
 class NumericAlgorithm:
     def __init__(self, operation, bundle_digest):
-        if operation not in {"mean_variance", "dot"}:
+        if operation not in {"mean_variance", "dot", "logit_margin_sum_decision"}:
             raise CellError("unsupported numeric algorithm")
         self.operation = operation
         self._bundle_digest = bundle_digest
@@ -188,7 +188,11 @@ class NumericAlgorithm:
 
     def step(self, payload, state, context):
         if not isinstance(payload, dict) or set(payload) != (
-            {"values"} if self.operation == "mean_variance" else {"left", "right"}
+            {"values"}
+            if self.operation == "mean_variance"
+            else {"mem_logits", "pred_logits"}
+            if self.operation == "logit_margin_sum_decision"
+            else {"left", "right"}
         ):
             raise CellError("invalid numeric arguments")
         if self.operation == "mean_variance":
@@ -201,6 +205,16 @@ class NumericAlgorithm:
                 / len(values),
             }
             work = 2 * len(values)
+        elif self.operation == "logit_margin_sum_decision":
+            mem, pred = (
+                self._vector(payload["mem_logits"]),
+                self._vector(payload["pred_logits"]),
+            )
+            if len(mem) != 2 or len(pred) != 2:
+                raise CellError("logit decision requires two binary logit vectors")
+            value = math.fsum((mem[1] - mem[0], pred[1] - pred[0]))
+            # Logical slots: four inputs, two margins, one decision; not FLOPs.
+            result, work = {"value": value, "action": int(value > 0)}, 7
         else:
             left, right = self._vector(payload["left"]), self._vector(payload["right"])
             if len(left) != len(right):
