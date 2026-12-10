@@ -6,6 +6,8 @@ use std::path::PathBuf;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
 
+use pretty_assertions::assert_eq;
+
 #[track_caller]
 fn must<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
     match result {
@@ -84,6 +86,30 @@ fn witness_advances_monotonically_and_recovers_exact_frontier() {
         sealed: false,
     };
     assert_eq!(must(recovered.advance(one, two)), two);
+}
+
+#[test]
+fn positioned_empty_file_initializes_a_recoverable_witness() {
+    let fixture = Fixture::new();
+    let mut file = fixture.file();
+    must(file.seek(SeekFrom::Start(4_096)));
+    let mut store = must(LedgerWitnessStore::create(file, binding()));
+    let next = LedgerWitnessFrontier {
+        anchor: LedgerAnchor {
+            sequence: 1,
+            chain_digest: digest("chain-1"),
+        },
+        segment: None,
+        sealed: false,
+    };
+    assert_eq!(
+        must(store.advance(LedgerWitnessFrontier::empty(), next)),
+        next
+    );
+    drop(store);
+
+    let recovered = must(LedgerWitnessStore::recover(fixture.file(), binding()));
+    assert_eq!(must(recovered.frontier()), next);
 }
 
 #[test]

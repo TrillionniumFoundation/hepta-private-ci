@@ -31,9 +31,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python3 -m unittest discover -v -s scripts -p 'test_hepta_branch_policy.py'
           python3 -m json.tool docs/branch-policy.json >/dev/null
           python3 - <<'PY'
+          import fnmatch
           import json
+          import re
           from pathlib import Path
           policy = json.loads(Path('docs/branch-policy.json').read_text())
           assert policy['defaultBranch'] == 'main'
@@ -44,11 +47,19 @@ jobs:
               if path.name == 'hepta-contract-gate.yml':
                   continue
               text = path.read_text()
+              # These are branch references anywhere in the workflow, including
+              # push filters and shell commands that could recreate old refs.
+              # Keep this check independent of optional YAML parser packages.
+              references = {
+                  value.removeprefix('refs/heads/')
+                  for value in re.findall(r'[A-Za-z0-9_.*?/-]+', text)
+              }
               for token in stale:
-                  if token in text:
-                      offenders.append(f'{path}: {token}')
+                  for reference in sorted(references):
+                      if fnmatch.fnmatchcase(reference, token):
+                          offenders.append(f'{path}: {reference} matches {token}')
           if offenders:
-              raise SystemExit('deprecated branch trigger(s):\n' + '\n'.join(offenders))
+              raise SystemExit('deprecated branch reference(s):\n' + '\n'.join(offenders))
           PY
       - name: Validate canonical contract and readiness documents
         env:
