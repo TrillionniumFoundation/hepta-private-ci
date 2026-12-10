@@ -11,6 +11,17 @@ runs:
     - name: Install DotSlash
       uses: facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a # v2
 
+    - name: Ensure unzip is available (Windows)
+      if: runner.os == 'Windows'
+      shell: bash
+      run: |
+        set -euo pipefail
+        # install-action uses unzip for its verified cargo-binstall archive.
+        if ! type -P unzip >/dev/null; then
+          choco install unzip --version=6.0.0.20250209 --yes --no-progress --limit-output
+        fi
+        unzip -v
+
     - name: Install just
       uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532 # v2.62.49
       with:
@@ -37,4 +48,3 @@ runs:
       if: runner.os == 'Windows'
       shell: pwsh
       run: git config --global core.longpaths true
-
