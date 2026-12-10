@@ -31,6 +31,63 @@ def git_blob(data: bytes) -> str:
     return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
 
 
+def rust_code(source: str) -> str:
+    """Mask comments/literals for bounded navigation, preserving brace positions."""
+    out = list(source)
+    raw = re.compile(r'(?:br|cr|r)(#{0,255})"')
+    char = re.compile(r"'(?:\\(?:u\{[0-9A-Fa-f_]+\}|x[0-9A-Fa-f]{2}|.)|[^'\\\n])'")
+    index = 0
+    while index < len(source):
+        end = None
+        if source.startswith("//", index):
+            end = source.find("\n", index)
+            if end < 0:
+                end = len(source)
+        elif source.startswith("/*", index):
+            end, depth = index + 2, 1
+            while end < len(source) and depth:
+                if source.startswith("/*", end):
+                    depth += 1
+                    end += 2
+                elif source.startswith("*/", end):
+                    depth -= 1
+                    end += 2
+                else:
+                    end += 1
+            if depth:
+                raise BindingError("unterminated Rust block comment")
+        else:
+            literal = raw.match(source, index)
+            if literal:
+                closing = '"' + literal.group(1)
+                finish = source.find(closing, literal.end())
+                if finish < 0:
+                    raise BindingError("unterminated Rust raw string")
+                end = finish + len(closing)
+            elif source[index] == '"':
+                end = index + 1
+                while end < len(source):
+                    if source[end] == "\\":
+                        end += 2
+                    elif source[end] == '"':
+                        end += 1
+                        break
+                    else:
+                        end += 1
+                else:
+                    raise BindingError("unterminated Rust string")
+            elif source[index] == "'":
+                literal = char.match(source, index)
+                if literal:
+                    end = literal.end()
+        if end is None:
+            index += 1
+        else:
+            out[index:end] = ["\n" if ch == "\n" else " " for ch in source[index:end]]
+            index = end
+    return "".join(out)
+
+
 def identifiers(path: Path, data: bytes) -> set[str]:
     source = data.decode("utf-8")
     if path.suffix == ".py":
@@ -39,6 +96,8 @@ def identifiers(path: Path, data: bytes) -> set[str]:
             for token in tokenize.generate_tokens(io.StringIO(source).readline)
             if token.type == tokenize.NAME
         }
+    if path.suffix == ".rs":
+        return set(re.findall(r"\b[A-Za-z_]\w*\b", rust_code(source)))
     # Exclude comments and quoted strings from observed-identifier checks.
     # Compiler/native tests, rather than this structural check, own API validity.
     quoted = r"'(?:\\.|[^'\\\n])*'" if path.suffix != ".rs" else r"'(?:\\.|[^'\\])'"
@@ -49,6 +108,43 @@ def identifiers(path: Path, data: bytes) -> set[str]:
         source,
     )
     return set(re.findall(r"\b[A-Za-z_]\w*\b", source))
+
+
+def entrypoint_exists(path: Path, data: bytes, symbol: str) -> bool:
+    """Observe atomic names or inherent Rust Owner::method declarations.
+
+    Qualified methods must occur directly inside the named inherent impl, not
+    merely as unrelated identifiers or nested helpers. This remains source
+    navigation; cfg selection, type checking and product execution need their
+    separate native tests.
+    """
+    if not isinstance(symbol, str):
+        return False
+    if symbol.isidentifier():
+        return symbol in identifiers(path, data)
+    qualified = re.fullmatch(r"([A-Za-z_]\w*)::([A-Za-z_]\w*)", symbol)
+    if path.suffix != ".rs" or qualified is None:
+        return False
+    owner, method = qualified.groups()
+    source = rust_code(data.decode("utf-8"))
+    pattern = (rf"\bimpl(?:\s*<[^{{}};]*>)?\s+{re.escape(owner)}\b"
+               r"(?:\s*<[^{};]*>)?(?:\s+where\b[^{};]*)?\s*\{")
+    for implementation in re.finditer(pattern, source):
+        direct, depth = [], 1
+        for token in source[implementation.end():]:
+            if token == "{":
+                depth += 1
+            elif token == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            direct.append(token if depth == 1 and token != "}" else " ")
+        if depth:
+            raise BindingError("unterminated Rust impl")
+        if re.search(rf"\bfn\s+{re.escape(method)}\b(?:\s*<[^{{}};]*>)?\s*\(",
+                     "".join(direct)):
+            return True
+    return False
 
 
 def observe_native_bindings(

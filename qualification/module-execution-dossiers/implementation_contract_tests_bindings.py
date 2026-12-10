@@ -9,6 +9,54 @@ from pathlib import Path
 import native_source_bindings as bindings
 
 
+class QualifiedEntrypointTests(unittest.TestCase):
+    def exists(self, source, symbol):
+        return bindings.entrypoint_exists(Path('source.rs'), source.encode(), symbol)
+
+    def test_inherent_and_generic_owners_bind_their_methods(self):
+        self.assertTrue(self.exists('impl Owner { pub fn act(&self) {} }', 'Owner::act'))
+        self.assertTrue(self.exists(
+            'impl<T: Bound> Owner<T> { pub(crate) async fn act(&self) {} }', 'Owner::act'))
+        self.assertTrue(self.exists(
+            'impl<T> Owner<T> where T: Bound { pub fn act<U>(&self, _: U) {} }', 'Owner::act'))
+
+    def test_another_owner_or_nested_helper_does_not_supply_the_method(self):
+        self.assertFalse(self.exists('struct Owner; impl Other { fn act() {} }', 'Owner::act'))
+        self.assertFalse(self.exists('impl Owner { fn wrapper() { fn act() {} } }', 'Owner::act'))
+        self.assertFalse(self.exists('impl Trait for Owner { fn act() {} }', 'Trait::act'))
+
+    def test_comments_and_literals_cannot_forge_an_impl(self):
+        fragments = [
+            '// impl Owner { fn act() {} }\n',
+            '/* outer /* inner */ impl Owner { fn act() {} } */',
+            'const TEXT: &str = r##"quoted \" impl Owner { fn act() {} }"##;',
+            'const TEXT: &str = "impl Owner { fn act() {} }";',
+        ]
+        for source in fragments:
+            with self.subTest(source=source):
+                self.assertFalse(self.exists(source, 'Owner::act'))
+                self.assertNotIn('act', bindings.identifiers(Path('source.rs'), source.encode()))
+
+    def test_literal_braces_do_not_change_method_ownership(self):
+        source = '''impl Owner {
+            fn first(&self) { let _ = '}'; let _ = "}"; let _ = r#"}"#; }
+            fn act(&self) {}
+        }'''
+        self.assertTrue(self.exists(source, 'Owner::act'))
+        self.assertFalse(self.exists(source, 'Other::act'))
+
+    def test_combined_or_malformed_names_are_not_entrypoints(self):
+        for symbol in ('first / second', 'Owner::', 'Owner::act::extra', 'Owner::missing'):
+            with self.subTest(symbol=symbol):
+                self.assertFalse(self.exists('impl Owner { fn act() {} }', symbol))
+
+    def test_unterminated_noncode_is_rejected(self):
+        for source in ('/* impl Owner { fn act() {} }', 'r#"impl Owner { fn act() {} }'):
+            with self.subTest(source=source):
+                with self.assertRaises(bindings.BindingError):
+                    self.exists(source, 'Owner::act')
+
+
 class CurrentNativeBindingTests(unittest.TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
