@@ -32,7 +32,8 @@ fn durable_evidence_url_options(database_url: &str) -> Result<SqliteConnectOptio
     Ok(SqliteConnectOptions::from_str(database_url)?
         .foreign_keys(true)
         .journal_mode(SqliteJournalMode::Wal)
-        .synchronous(SqliteSynchronous::Full))
+        .synchronous(SqliteSynchronous::Full)
+        .pragma("recursive_triggers", "ON"))
 }
 
 const LOGS_DB_FILENAME: &str = "logs_2.sqlite";
@@ -443,6 +444,35 @@ mod tests {
         }
         drop((first, second));
         pool.close().await;
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn durable_evidence_url_pools_enable_recursive_triggers_on_each_connection()
+    -> anyhow::Result<()> {
+        let home = unique_temp_dir();
+        std::fs::create_dir(&home)?;
+        let _cleanup = scopeguard::guard(home.clone(), |home| {
+            let _ = std::fs::remove_dir_all(home);
+        });
+        let database_url = format!("sqlite://{}", home.join("evidence-url.sqlite3").display());
+        let eager = SqliteConfig::open_durable_evidence_url(&database_url).await?;
+        let lazy = SqliteConfig::open_existing_lazy_durable_evidence_url(
+            &database_url,
+            sqlx::sqlite::SqlitePoolOptions::new().max_connections(2),
+        )?;
+        for (kind, pool) in [("eager", eager), ("lazy", lazy)] {
+            let mut first = pool.acquire().await?;
+            let mut second = pool.acquire().await?;
+            for connection in [&mut *first, &mut *second] {
+                let enabled: i64 = sqlx::query_scalar("PRAGMA recursive_triggers")
+                    .fetch_one(connection)
+                    .await?;
+                assert_eq!(enabled, 1, "{kind} durable URL pool connection");
+            }
+            drop((first, second));
+            pool.close().await;
+        }
         Ok(())
     }
 }
