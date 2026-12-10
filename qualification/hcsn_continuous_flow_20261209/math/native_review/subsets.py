@@ -41,10 +41,14 @@ def audit(v,t,y,steps):
             impossible=(top(x)!=y)&(t[rows,y]<=t[rows,top(x)])
             a=~allowed[rows,y]; b=~allowed[rows,exact]
             m=allowed.sum(1)
+            fixed=np.where(allowed,t,-np.inf).argmax(1)==top(x)
             data[n]=dict(locked=int(sum(m<10)),true_outside=int(a.sum()),target_winner_outside=int(b.sum()),
+                        fixed_winner=int(fixed.sum()),fixed_winner_wrong=int(sum(fixed&(top(x)!=y))),
+                        fixed_winner_correct=int(sum(fixed&(top(x)==y))),
                         width_counts=np.bincount(m,minlength=11).tolist(),excluded_true_union=int((impossible|a).sum()),
                         wrong=int(sum(top(x)!=y)),target_disagreement=int(sum(top(x)!=exact)),
                         tv_floor_mean=float(np.mean(.5*(np.sum(abs(p-q)*~allowed,1)+np.abs(np.sum((p-q)*allowed,1))))))
+            if n==17:data[n]['not_certified']=np.flatnonzero(~fixed).tolist()
         if n==17:break
         for j,pairs in enumerate(schedule()):
             for k,pair in enumerate(pairs):

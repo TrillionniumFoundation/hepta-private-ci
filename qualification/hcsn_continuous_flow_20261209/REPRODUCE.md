@@ -548,3 +548,46 @@ a copy without envelope_ad/RESULT.json. Its CPU graph uses the frozen loss
 functions in label_boundary/gpu/qualify.py, without importing the cloud harness.
 Use each module's protocol for its numerical domains. Wall time is hardware dependent.
 
+
+## December 10 update for sequences, fixed-flow controls and supervised edits
+
+Use [SEQUENCE.md](SEQUENCE.md) for mathematics, module purpose and interpretation. Keep this source tree intact, copy it to a working tree before running scripts that write their own results. Use Linux, Python 3.12, NumPy, SciPy, mpmath, scikit-learn, threadpoolctl, gcc/g++ and rustc. Some CPU replays were pinned to specific logical cores. Use an available core in an adapted copy to reproduce scores. Clock times depend on the machine.
+
+Supplement checksums (SHA-256)
+
+|Numerical file|Digest|
+|---|---|
+|HCSN_Sequence_Weights_20261210.zip|51c0e14ee84714f64f7df36b80739700c65129f94f0f70a5e1d772b9c09fdca6|
+|HCSN_Contact_Weights_20261210.zip|f8482baf81f80735c5535df71779db8193330113dd8ae950ba727e28705875f9|
+|HCSN_Boundary_Replication_20261210.zip|897542390c91ec4391388039b559e4cd5ccab2143584a34d83922ea50f5a0c73|
+
+Unpack the three numerical supplements to DATA. They retain the shared layout. Copy only the optical_review/*/HELD.npz arrays into their corresponding directories in the working math tree for the independent image reviews. The historical AV and audio tests use derived features from Hepta-HCSN-Replication.zip. See [language_flow](math/language_flow/README.zh-CN.md) for the exact three external text objects and their checksums. No text or media files were added to this branch. The per-study source manifests record the state before each of the corresponding experiments. Later reviews have separate inventories.
+
+Run in math with TMP set to a fresh temporary directory and ROOT at the repository top level.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -E -s -B -m temporal_flow.verify_artifacts
+python -E -s -B -m clocked_risk.verify
+python -E -s -B -m clocked_control.verify
+python -B native_contact/evaluate.py "$DATA" "$DATA/nativea.bin" "$TMP/native.json"
+python -B reset_channel/experiment.py "$DATA" "$TMP/r14.json" "$TMP/first.npz"
+python -B reset_channel/align.py "$DATA" "$TMP/r15.json" "$TMP/second.npz"
+python -B optical_study/replay_clock.py "$TMP/cpu.json"
+python -B optical_study/replay_clock.py "$TMP/clock.json" "$TMP/cpu.json" optical_study/CLOCK_GPU.json
+~~~
+
+Additional real forward and fit executions use the assembly instructions in [native_contact](math/native_contact/README.zh-CN.md) and [dual_contact](math/dual_contact/README.zh-CN.md). The sequence raw timing logs and fit results belong to the repeat run documented in [matched_baselines/recovered](math/matched_baselines/recovered/README.zh-CN.md).
+
+The self-contained image scripts can run from an empty directory on a PyTorch machine. R8 uses optical_study/r8.py, R9–R12 and R16–R17 use the corresponding builders. R13 is the independent Rust adapter. R14–R15 are the stationary reset studies. R7 needs a compatible GPU with Triton. The archived GPU results and provider receipts can also be checked without submitting a job.
+
+~~~sh
+python -B pulse_scan/make_exact_probe.py "$TMP/r7.py"
+for name in edit guard support mass clock joint
+do
+    python -B "optical_study/build_$name.py" "$TMP/$name.py"
+done
+~~~
+
+The builders only write new scripts. Inspect the resulting code and provide a separate empty working directory for each run. An available CUDA device is required for GPU timing. Some scripts support CPU replay, including the archived R12 Kaggle run. The R12 Colab replica was collected on Tesla T4.
+

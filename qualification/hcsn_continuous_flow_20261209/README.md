@@ -15,6 +15,10 @@ Audited main: `7b19b2269f57776d464d0f5364dd601a2765ba2b`.
 Draft PR: <https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8336>.
 The work is a research qualification. The production checkpoint is unchanged.
 
+## December 10 research update
+
+[Sequence, dual-contact, weight-editing and deployment results](SEQUENCE.md) includes the fixed-objective shared boundary, its dynamic counterexample, the native PenPhase comparison, the same-network training experiment and the latest reproducibility index. Historical tables below refer to their own snapshots.
+
 ## Read first
 
 - [Reproduction instructions](REPRODUCE.md) give the exact layouts, frozen
