@@ -1,0 +1,96 @@
+{
+  "command": [
+    "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools/just",
+    "test",
+    "-p",
+    "codex-hepta-infer-worker-host",
+    "--lib",
+    "--test",
+    "final_use_process",
+    "-E",
+    "test(=neuron_microbatch::readout::controlled_tests::envelope_delivery_tests::delivery_of_pinned_bytes_precedes_one_original_numeric_effect) | test(=neuron_microbatch::readout::controlled_tests::envelope_delivery_tests::delivery_never_extends_the_controlled_owners_live_window) | test(=neuron_microbatch::readout::controlled_tests::envelope_delivery_tests::delivery_requires_private_regular_source_and_exact_publication) | test(=neuron_microbatch::readout::controlled_tests::envelope_delivery_tests::delivery_requires_each_binding_field_and_version_before_releasing_bytes) | test(=neuron_microbatch::readout::controlled_tests::envelope_delivery_tests::delivery_enforces_connected_peer_and_bounded_frame) | test(=neuron_microbatch::readout::controlled_tests::envelope_delivery_tests::delivery_client_pin_and_server_timeout_never_claim) | test(=final_use_authorizer::neuron::tests::exact_neuron_operation_reaches_original_worker_once) | test(=final_use_authorizer::neuron::tests::timeout_does_not_fallback_or_claim) | test(=neuron_microbatch::readout::controlled_tests::controlled_reconstruction_uses_actual_kernel_and_original_cold_metrics) | test(=linux_connected_peer_is_bound_before_and_after_grant_exchange)",
+    "--test-threads",
+    "1",
+    "--retries",
+    "0",
+    "--success-output",
+    "immediate"
+  ],
+  "environment": {
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/tools:/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "CARGO_HOME": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/cargo-home",
+    "CARGO_TARGET_DIR": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/target",
+    "TMPDIR": "/home/qian-qi/hci5b043f",
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_INCREMENTAL": "0",
+    "RUSTY_V8_ARCHIVE": "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/v8/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+    "RUSTY_V8_SRC_BINDING_PATH": "/home/qian-qi/hepta-main494-fullsuite-d46ba1d741f5-20261208/v8/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs"
+  },
+  "cwd": "/home/qian-qi/.local/share/hepta-cell-audit-043f/preapproved-neuron-delivery-v1/source/codex-rs",
+  "plan_sha256": "6682875fad2f4d300bda86be7d5fd393016dd55662106223953b53da0497a903",
+  "manifest_sha256": "fbde11fa718778516bcd4e5bd63062191404cb3b07a575563ae9069f636be4b3",
+  "started_ns": 1796779787522530094,
+  "names": [
+    "neuron_microbatch::readout::controlled_tests::envelope_delivery_tests::delivery_of_pinned_bytes_precedes_one_original_numeric_effect",
+    "neuron_microbatch::readout::controlled_tests::envelope_delivery_tests::delivery_never_extends_the_controlled_owners_live_window",
+    "neuron_microbatch::readout::controlled_tests::envelope_delivery_tests::delivery_requires_private_regular_source_and_exact_publication",
+    "neuron_microbatch::readout::controlled_tests::envelope_delivery_tests::delivery_requires_each_binding_field_and_version_before_releasing_bytes",
+    "neuron_microbatch::readout::controlled_tests::envelope_delivery_tests::delivery_enforces_connected_peer_and_bounded_frame",
+    "neuron_microbatch::readout::controlled_tests::envelope_delivery_tests::delivery_client_pin_and_server_timeout_never_claim",
+    "final_use_authorizer::neuron::tests::exact_neuron_operation_reaches_original_worker_once",
+    "final_use_authorizer::neuron::tests::timeout_does_not_fallback_or_claim",
+    "neuron_microbatch::readout::controlled_tests::controlled_reconstruction_uses_actual_kernel_and_original_cold_metrics",
+    "linux_connected_peer_is_bound_before_and_after_grant_exchange"
+  ],
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "source_manifest_file": "SOURCE_MANIFEST_v2.json",
+  "prior_terminal_evidence": "V1_TERMINAL.json",
+  "exit_code": 0,
+  "seconds": 138.72110979497666,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "3f3bf1c3f5b049e1ed6cc6466ce987892d18d4a1ca8977308db82ef3063f932d",
+  "junit_exists": true,
+  "observed": [
+    "final_use_authorizer::neuron::tests::exact_neuron_operation_reaches_original_worker_once",
+    "final_use_authorizer::neuron::tests::timeout_does_not_fallback_or_claim",
+    "neuron_microbatch::readout::controlled_tests::controlled_reconstruction_uses_actual_kernel_and_original_cold_metrics",
+    "neuron_microbatch::readout::controlled_tests::envelope_delivery_tests::delivery_client_pin_and_server_timeout_never_claim",
+    "neuron_microbatch::readout::controlled_tests::envelope_delivery_tests::delivery_enforces_connected_peer_and_bounded_frame",
+    "neuron_microbatch::readout::controlled_tests::envelope_delivery_tests::delivery_never_extends_the_controlled_owners_live_window",
+    "neuron_microbatch::readout::controlled_tests::envelope_delivery_tests::delivery_of_pinned_bytes_precedes_one_original_numeric_effect",
+    "neuron_microbatch::readout::controlled_tests::envelope_delivery_tests::delivery_requires_each_binding_field_and_version_before_releasing_bytes",
+    "neuron_microbatch::readout::controlled_tests::envelope_delivery_tests::delivery_requires_private_regular_source_and_exact_publication",
+    "linux_connected_peer_is_bound_before_and_after_grant_exchange"
+  ],
+  "junit_sha256": "2e3dd623c03763bb7171a9f6c985166951814c4b9c474bb54634fb45ed289d81",
+  "missing": [],
+  "extra": [],
+  "not_passed": [],
+  "fresh_binaries": [
+    {
+      "path": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/target/debug/deps/codex_hepta_infer_worker_host-6e78bf3dcea09765",
+      "size": 498828736,
+      "mtime_ns": 1796779904646357986,
+      "sha256": "64d6c604c34c5a7d30d8d0e53136a01c2acc9fbfe8b864f969c5f96b8f6cfbd2",
+      "compiled_after_this_attempt": true
+    },
+    {
+      "path": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/target/debug/deps/final_use_process-7d9afc432ab56571",
+      "size": 65409320,
+      "mtime_ns": 1796779907955363748,
+      "sha256": "6cf995dd5a45e048bec33c358406d2b014b2c4402c165e8e7236ac215be257bd",
+      "compiled_after_this_attempt": true
+    },
+    {
+      "path": "/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/target/debug/test_final_use_issuer",
+      "size": 629144,
+      "mtime_ns": 1796779916312378338,
+      "sha256": "67a8bb6d8c4ace5d92ac52aeb06ccf93d8b8e782b7abc7cafa9d05debcd72e95",
+      "compiled_after_this_attempt": true
+    }
+  ]
+}

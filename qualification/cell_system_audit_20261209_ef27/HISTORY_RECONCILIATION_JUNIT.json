@@ -1,0 +1,97 @@
+{
+  "archive_ref": "3800b69c2a370761d305ebcacff9846ae24ef136",
+  "archive_path": "qualification/cell_chain49_20261208/native-49-originals.tar.xz",
+  "archive_sha256": "910e835ce47db17a059aacd099bde4b5638065240df204133f61d33d675e54d8",
+  "read_only": true,
+  "new_tests": 0,
+  "members": [
+    {
+      "archive_member": "seal-v2/actual.junit.xml",
+      "bytes": 848659,
+      "sha256": "e53b2a244adc96ed63a75424c69f8f6730b54716832f1b46e747f366e0a47f27",
+      "testcases": 4070,
+      "failures": [
+        {
+          "suite": "codex-hepta-agentd::native_terminal_capture_driver",
+          "name": "actual_driver_captures_censored_evidence_and_recovers_cancelled_reply",
+          "type": "failure"
+        },
+        {
+          "suite": "codex-hepta-agentd::native_terminal_capture_durable_driver",
+          "name": "actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends",
+          "type": "failure"
+        },
+        {
+          "suite": "codex-hepta-agentd::native_terminal_capture_durable_history",
+          "name": "cold_history_preserves_outcome_ack_without_claiming_relation_admission",
+          "type": "failure"
+        },
+        {
+          "suite": "codex-hepta-infer-worker-host",
+          "name": "native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+          "type": "failure"
+        },
+        {
+          "suite": "codex-hepta-infer-worker-host::native_final_answer_capture",
+          "name": "native_driver_captures_live_final_items_through_summary_and_refuses_unknown_or_ambiguous_turns",
+          "type": "failure"
+        },
+        {
+          "suite": "codex-hepta-infer-worker-host::native_observed_turn_export",
+          "name": "native_cli_exports_only_fresh_settled_turn_and_preserves_model_outcome",
+          "type": "failure"
+        },
+        {
+          "suite": "codex-hepta-infer-worker-host::native_operator_binary",
+          "name": "native_operator_executable_uses_formal_owners_and_refuses_endpoint_replay_and_ambiguous_final",
+          "type": "failure"
+        },
+        {
+          "suite": "codex-hepta-infer-worker-host::native_operator_binary",
+          "name": "native_operator_failed_terminal_preserves_original_output_without_capture_or_retry",
+          "type": "failure"
+        },
+        {
+          "suite": "codex-hepta-infer-worker-host::native_operator_binary",
+          "name": "native_operator_persists_each_private_sample_before_later_teacher_failure",
+          "type": "failure"
+        },
+        {
+          "suite": "codex-hepta-infer-worker-host::native_operator_training",
+          "name": "native_operator_private_pairs_enter_real_memory_and_model_consumers_then_cold_readback",
+          "type": "failure"
+        },
+        {
+          "suite": "codex-hepta-matrix-store::durable_core",
+          "name": "ten_thousand_deltas_are_bounded_and_final_is_exact",
+          "type": "failure"
+        },
+        {
+          "suite": "codex-hepta-matrixd",
+          "name": "control::tests::health_tracks_real_task_state_and_owner_uds_serves_exact_identity",
+          "type": "failure"
+        },
+        {
+          "suite": "codex-hepta-supervisor::paired_process_product",
+          "name": "five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash",
+          "type": "failure"
+        },
+        {
+          "suite": "codex-hepta-supervisor::paired_process_product",
+          "name": "two_real_pairs_restart_one_without_peer_pid_churn",
+          "type": "failure"
+        }
+      ],
+      "root_attributes": {
+        "name": "nextest-run",
+        "tests": "4070",
+        "skipped": "0",
+        "failures": "14",
+        "errors": "0",
+        "uuid": "eed6400e-ca6e-468d-9105-2c138f9d4f7c",
+        "timestamp": "2026-12-08T18:58:54.831-05:00",
+        "time": "721.129"
+      }
+    }
+  ]
+}

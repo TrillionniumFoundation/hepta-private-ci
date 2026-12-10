@@ -1,0 +1,147 @@
+"""Static-only deterministic candidate freeze; never import worker or model."""
+
+import ast
+import base64
+import gzip
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def json_bytes(value):
+    return (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
+
+
+def put(path, data):
+    if path.exists() and path.read_bytes() != data:
+        raise ValueError("Refuse to overwrite different frozen bytes: " + str(path))
+    path.write_bytes(data)
+
+
+def main():
+    protocol = json.loads((ROOT / "protocol.json").read_text())
+    manifest = json.loads((ROOT / "source_manifest.json").read_text())
+    if protocol["execution_status"] != "FROZEN_UNEXECUTED_CANDIDATE":
+        raise ValueError("Wrong protocol state")
+    names = ["protocol.json", "source_manifest.json", "README.zh-CN.md", "worker.draft.py", "verify_draft.py",
+             "intervals_draft.py", "DERIVATION.zh-CN.md", "INDEPENDENT_REVIEW.zh-CN.md",
+             "D4_FOUR_ARM_DESIGN_DRAFT.zh-CN.md", "review_interval_arithmetic.py", "INTERVAL_ARITHMETIC_REVIEW.json",
+             "FREEZE_STATIC_REVIEW.json"]
+    names.extend("vendor/" + item["path"] for item in manifest["files"])
+    worker_files = {}
+    for name in sorted(names):
+        data = (ROOT / name).read_bytes()
+        if name.endswith(".py"):
+            ast.parse(data, filename=name)
+        worker_files[name] = {"bytes": len(data), "sha256": sha(data)}
+    worker_registration = {
+        "schema": "hepta.diagonal-history-readout-worker-registration.v1",
+        "status": "frozen_unexecuted_candidate", "source_ref": protocol["source_ref"],
+        "files": worker_files, "source_call_budget": protocol["source_call_budget"],
+        "self_and_launcher_excluded_to_avoid_cycles": True,
+        "model_imports_during_build": 0, "model_calls_during_build": 0,
+        "remote_submissions": 0, "independent_scientific_confirmation_samples": 0,
+    }
+    worker_registration_bytes = json_bytes(worker_registration)
+    names.append("WORKER_REGISTRATION.json")
+    files, metadata = {}, []
+    for name in sorted(names):
+        data = worker_registration_bytes if name == "WORKER_REGISTRATION.json" else (ROOT / name).read_bytes()
+        files[name] = {"bytes": len(data), "sha256": sha(data), "base64": base64.b64encode(data).decode()}
+        metadata.append({"path": name, "bytes": len(data), "sha256": sha(data)})
+    payload = gzip.compress(json.dumps({"schema": "hepta.diagonal-history-readout-payload.v1", "files": files},
+                                       sort_keys=True, separators=(",", ":")).encode(), mtime=0)
+    encoded = base64.b85encode(payload).decode()
+    literal = "\n".join("    " + repr(encoded[i:i + 100]) for i in range(0, len(encoded), 100))
+    template_bytes = (ROOT / "launcher_template.py").read_bytes()
+    template = template_bytes.decode()
+    replacements = {"__PAYLOAD_SHA256__": sha(payload), "__PAYLOAD_LITERAL__": literal,
+                    "__WORKER_REGISTRATION_SHA256__": sha(worker_registration_bytes)}
+    for placeholder, value in replacements.items():
+        if template.count(placeholder) != 1:
+            raise ValueError("Unexpected launcher placeholder count: " + placeholder)
+        template = template.replace(placeholder, value)
+    source = template.encode()
+    tree = ast.parse(source, filename="source.py")
+    constants = {}
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            if node.targets[0].id in ("PAYLOAD_SHA256", "PAYLOAD_B85", "SOURCE_REF", "WORKER_REGISTRATION_SHA256", "ARCHIVE_ROOT"):
+                constants[node.targets[0].id] = ast.literal_eval(node.value)
+    decoded = base64.b85decode(constants["PAYLOAD_B85"])
+    if decoded != payload or sha(decoded) != constants["PAYLOAD_SHA256"] or constants["SOURCE_REF"] != protocol["source_ref"]:
+        raise ValueError("Static payload roundtrip failed")
+    if json.loads(gzip.decompress(decoded))["files"] != files:
+        raise ValueError("Static payload member roundtrip failed")
+    if constants["WORKER_REGISTRATION_SHA256"] != sha(worker_registration_bytes) or constants["ARCHIVE_ROOT"] != protocol["archive_root"]:
+        raise ValueError("Static worker registration/archive-root binding failed")
+    helper_names = {"git_oid", "verified_sources", "normalized_arguments"}
+    helpers = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name in helper_names]
+    if {node.name for node in helpers} != helper_names:
+        raise ValueError("Missing launcher validation helpers")
+    namespace = {"base64": base64, "hashlib": hashlib, "Path": Path, "SOURCE_REF": protocol["source_ref"]}
+    exec(compile(ast.Module(body=helpers, type_ignores=[]), "isolated_launcher_helpers", "exec"), namespace)
+    namespace["verified_sources"](manifest, {name: base64.b64decode(item["base64"], validate=True) for name, item in files.items()})
+    same_file = str((Path.cwd() / "code.py").resolve())
+    normalization_cases = [
+        ([same_file, "--attempt", "case"], (["--attempt", "case"], same_file)),
+        (["code.py", "--artifact", "result.tar.gz"], (["--artifact", "result.tar.gz"], "code.py")),
+        (["other.py"], (["other.py"], None)),
+        (["--attempt", "code.py"], (["--attempt", "code.py"], None)),
+        ([], ([], None)),
+        ([same_file, same_file], ([same_file], same_file)),
+    ]
+    for received, expected in normalization_cases:
+        if namespace["normalized_arguments"](received, same_file) != expected:
+            raise ValueError("Runner-supplied source-path normalization differs")
+    put(ROOT / "WORKER_REGISTRATION.json", worker_registration_bytes)
+    put(ROOT / "payload.json.gz", payload)
+    put(ROOT / "source.py", source)
+    external_registration = {
+        "schema": "hepta.diagonal-history-readout-preexecution-registration.v1",
+        "status": "frozen_unexecuted_candidate_pending_root_bundle_review",
+        "source_ref": protocol["source_ref"],
+        "worker_registration_sha256": sha(worker_registration_bytes), "worker_registration_bytes": len(worker_registration_bytes),
+        "launcher_sha256": sha(source), "launcher_bytes": len(source),
+        "payload_sha256": sha(payload), "payload_bytes": len(payload), "payload_files": metadata,
+        "expected_actual_Adam_steps": 4, "expected_source_BPTT_calls": 8,
+        "expected_source_forward_calls": 21, "expected_source_head_sample_evaluations": 300,
+        "expected_source_recurrent_event_sample_evaluations": 162,
+        "local_model_imports": 0, "local_model_calls": 0, "local_optimizer_steps": 0,
+        "remote_submissions": 0, "independent_scientific_confirmation_samples": 0,
+        "ci_approval_authority": False, "merge_authority": False, "adoption_authority": False,
+    }
+    external_registration_bytes = json_bytes(external_registration)
+    put(ROOT / "REGISTRATION.json", external_registration_bytes)
+    build = {
+        "schema": "hepta.diagonal-history-readout-static-build.v1", "executed": False,
+        "external_registration_sha256": sha(external_registration_bytes),
+        "worker_registration_sha256": sha(worker_registration_bytes),
+        "launcher_sha256": sha(source), "launcher_bytes": len(source),
+        "payload_sha256": sha(payload), "payload_bytes": len(payload),
+        "protocol_sha256": sha((ROOT / "protocol.json").read_bytes()),
+        "source_manifest_sha256": sha((ROOT / "source_manifest.json").read_bytes()),
+        "worker_sha256": sha((ROOT / "worker.draft.py").read_bytes()),
+        "verifier_sha256": sha((ROOT / "verify_draft.py").read_bytes()),
+        "interval_sha256": sha((ROOT / "intervals_draft.py").read_bytes()),
+        "launcher_template_sha256": sha(template_bytes), "build_script_sha256": sha(Path(__file__).read_bytes()),
+        "static_payload_roundtrip": True, "static_python_AST_files": sum(name.endswith(".py") for name in names) + 1,
+        "isolated_static_git_membership_files_verified": len(manifest["files"]),
+        "isolated_argument_normalization_cases": len(normalization_cases),
+        "launcher_main_executed": False, "worker_dispatched": False,
+        "root_retained_registration_required": True,
+        "original_draft_retained": True, "product_source_changes": 0,
+        "local_model_imports": 0, "local_model_calls": 0, "local_optimizer_steps": 0, "remote_submissions": 0,
+    }
+    put(ROOT / "BUILD_RECORD.json", json_bytes(build))
+    print(json.dumps(build, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

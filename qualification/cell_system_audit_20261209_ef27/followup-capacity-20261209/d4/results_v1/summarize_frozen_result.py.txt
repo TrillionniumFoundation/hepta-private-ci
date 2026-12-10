@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Summarize existing frozen evidence; never import a model or run a forward pass."""
+from __future__ import annotations
+import gzip
+import hashlib
+import json
+from fractions import Fraction
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+def digest(path):
+    body = path.read_bytes()
+    return {"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()}
+
+def number(value):
+    return value["approximation"] if isinstance(value, dict) and "approximation" in value else value
+
+def main():
+    review_path = ROOT / "readonly_verification_v1.json"
+    review = json.loads(review_path.read_text())
+    result_path = ROOT / "collected/recurrent-history-readout-attempt/output/RESULT.json"
+    result = json.loads(result_path.read_text())
+    receipt = json.loads((ROOT / "launch_receipt.json").read_text())
+    plan_files = json.loads((ROOT / "lifecycle/plan.original-files.json").read_text())
+    plan_files = json.loads(next(item["text"] for item in plan_files["content"] if item["type"] == "text"))["files"]
+    plan_cost = json.loads(next(item["text"] for item in plan_files if item["path"].endswith("/colab-plan.controller-cost.json")))
+    arms = []
+    metric_names = (
+        "history_sigma_lower", "history_sigma_upper", "history_condition_upper",
+        "history_source_FD_error_upper", "largest_negative_control_tail_bound",
+        "readout_sigma_lower", "readout_sigma_upper", "readout_condition_upper",
+        "composite_sigma_lower", "composite_source_FD_error_upper",
+        "largest_negative_composite_source_tail_bound", "structural_readout_rank_upper",
+        "REAL_REFERENCE_HISTORY_RANK_8", "REAL_REFERENCE_READOUT_RANK_8",
+        "SOURCE_RESOLVES_HISTORY_8", "SOURCE_RESOLVES_COMPOSITE_8",
+    )
+    for row in review["scientific_decisions"]:
+        entry = {"arm": row["arm"], **{key: number(row[key]) for key in metric_names}}
+        if row["arm"] == "D_plus_E":
+            ratios = {}
+            for label, lower_name, error_name in (
+                ("history_vs_own_four_error", "history_sigma_lower", "history_source_FD_error_upper"),
+                ("history_vs_control_four_error", "history_sigma_lower", "largest_negative_control_tail_bound"),
+                ("composite_vs_own_four_error", "composite_sigma_lower", "composite_source_FD_error_upper"),
+                ("composite_vs_control_four_error", "composite_sigma_lower", "largest_negative_composite_source_tail_bound"),
+            ):
+                ratio = Fraction(row[lower_name]["fraction"]) / (4 * Fraction(row[error_name]["fraction"]))
+                ratios[label] = {"fraction": str(ratio), "approximation": float(ratio)}
+            entry["pre_registered_gate_margin_ratios"] = ratios
+            entry["local_linear_noise_bounds"] = [
+                {key: number(value) for key, value in noise.items()}
+                for noise in row["state_noise_linear_inverse_bounds"]
+            ]
+        arms.append(entry)
+    summary = {
+        "schema": "hepta.diagonal-history-readout-result-summary.v1",
+        "status": review["status"],
+        "check_count": review["check_count"], "failure_count": review["failure_count"],
+        "evidence": {"raw_archive": digest(ROOT / "recurrent-history-readout-results.tar.gz"),
+                     "original_readonly_verification": digest(review_path),
+                     "worker_result": digest(result_path), "launch_receipt": digest(ROOT / "launch_receipt.json")},
+        "environment": {key: result[key] for key in ("python", "numpy", "platform", "repository_numpy_pin", "repository_numpy_pin_satisfied", "environment_scope")},
+        "source_call_totals": result["source_call_totals"],
+        "physical_optimizer_steps": result["physical_optimizer_steps"],
+        "arms": arms,
+        "cost": {"execution_receipt": receipt,
+                 "readonly_verifier_cpu_seconds": review["review_process_cpu_seconds"],
+                 "readonly_verifier_wall_seconds": review["review_wall_seconds"],
+                 "interval_cost_subset_of_verifier": review["interval_cost"],
+                 "rejected_colab_plan_controller_cpu_seconds": plan_cost["self_cpu_seconds"] + plan_cost["reaped_children_cpu_seconds"],
+                 "rejected_colab_plan_controller_wall_seconds": plan_cost["wall_seconds"],
+                 "unmeasured_costs": ["cloud evaluation and inspect process CPU", "UNKNOWN read-only Rog preflight historical execution", "transport and collection", "prior design, source construction and review"]},
+        "scope": {"independent_scientific_confirmation_samples": 0,
+                  "summary_source_model_imports": 0, "summary_source_model_calls": 0,
+                  "summary_optimizer_steps": 0,
+                  "task_utility_demonstrated": False, "RSI_demonstrated": False,
+                  "product_adopted": False, "global_reconstruction_demonstrated": False,
+                  "trainable_decoder_demonstrated": False,
+                  "notes": ["The geometric probe is fixed and parameter-conditioned, not an independent held-out task sample.",
+                            "A false history rank flag means no positive rank-8 certificate; it does not by itself prove exact rank at most four.",
+                            "All three negative readout/composite maps have separately witnessed reference rank at most four.",
+                            "Condition figures are certified upper bounds, not measured exact condition numbers.",
+                            "Saved source finite differences are distinguished from the real-reference Jacobian."]},
+    }
+    (ROOT / "RESULT_SUMMARY.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
+    compressed = gzip.compress(review_path.read_bytes(), compresslevel=9, mtime=0)
+    (ROOT / "readonly_verification_v1.json.gz").write_bytes(compressed)
+    print(json.dumps({"summary": digest(ROOT / "RESULT_SUMMARY.json"), "compressed_review": digest(ROOT / "readonly_verification_v1.json.gz"),
+                      "gate_ratios": {k: v["approximation"] for k, v in arms[-1]["pre_registered_gate_margin_ratios"].items()}}))
+
+if __name__ == "__main__":
+    main()

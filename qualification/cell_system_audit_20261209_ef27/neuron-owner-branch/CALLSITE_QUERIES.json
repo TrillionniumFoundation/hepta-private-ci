@@ -1,0 +1,68 @@
+{
+  "ref": "ec8844c4a4e7ad89dd8b26ecf22407c174db07db",
+  "scope": "Exact symbol searches over named source trees; absence claims limited to these symbols and inspected ordinary path, not arbitrary equivalently named code in every branch",
+  "queries": [
+    {
+      "command": [
+        "git",
+        "grep",
+        "-n",
+        "-e",
+        "AgentdNeuralStagePlanV1::Owned",
+        "-e",
+        "fn build_neural_plan",
+        "-e",
+        ".into_canonical(",
+        "ec8844c4a4e7ad89dd8b26ecf22407c174db07db",
+        "--",
+        "codex-rs"
+      ],
+      "exit_code": 0,
+      "stdout": "ec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-agentd/src/intelligence_neuron_bridge_test_support.rs:175:        .into_canonical(snapshot.clone())\nec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-agentd/src/intelligence_neuron_bridge_test_support.rs:213:    fn build_neural_plan(\nec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-agentd/src/intelligence_neuron_bridge_test_support.rs:235:        Ok(crate::AgentdNeuralStagePlanV1::Owned(self.owner.request(\nec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-agentd/src/intelligence_neuron_bridge_tests.rs:856:    .into_canonical(snapshot)\nec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-agentd/src/intelligence_staged.rs:75:    fn build_neural_plan(\nec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-agentd/src/intelligence_staged_ports.rs:58:            crate::AgentdNeuralStagePlanV1::Owned(request) => {\nec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-agentd/src/neuron_canonical_bridge.rs:229:    pub fn into_canonical(\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "grep",
+        "-n",
+        "-e",
+        "append_credit_batch",
+        "-e",
+        "append_outcome_credit_v2",
+        "-e",
+        "CreditAllocationBatchV1",
+        "-e",
+        "NduProjectionStoreV1",
+        "-e",
+        "committed_neuron()",
+        "-e",
+        "propose_parameter(",
+        "ec8844c4a4e7ad89dd8b26ecf22407c174db07db",
+        "--",
+        "codex-rs/hepta-agentd/src",
+        "codex-rs/hepta-intelligence/src"
+      ],
+      "exit_code": 0,
+      "stdout": "ec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-agentd/src/intelligence_neuron_bridge_tests.rs:97:    assert!(prepared.committed_neuron().is_none());\nec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-agentd/src/intelligence_neuron_bridge_tests.rs:111:    assert_eq!(prepared.committed_neuron(), Some(&receipt));\nec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-agentd/src/intelligence_neuron_bridge_tests.rs:275:        assert!(prepared.committed_neuron().is_none());\nec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-agentd/src/intelligence_neuron_bridge_tests.rs:484:    assert!(prepared.committed_neuron().is_none());\nec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-agentd/src/intelligence_neuron_bridge_tests.rs:543:    assert!(prepared.committed_neuron().is_none());\nec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-agentd/src/plasticity_learning_producer.rs:37:        self.handle.propose_parameter(request, now).await\nec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-agentd/src/plasticity_runtime.rs:79:    pub async fn propose_parameter(\nec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-intelligence/src/lib.rs:65:pub use outcome_credit_v2::append_outcome_credit_v2;\nec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-intelligence/src/outcome_credit_v2.rs:15:use codex_hepta_learning_ledger::CreditAllocationBatchV1;\nec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-intelligence/src/outcome_credit_v2.rs:35:    pub credit: CreditAllocationBatchV1,\nec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-intelligence/src/outcome_credit_v2.rs:106:pub fn append_outcome_credit_v2(\nec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-intelligence/src/outcome_credit_v2.rs:117:        .append_credit_batch(\nec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-intelligence/src/outcome_credit_v2.rs:503:    fn credit(outcome_id: &str, value: i64) -> CreditAllocationBatchV1 {\nec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-intelligence/src/outcome_credit_v2.rs:504:        CreditAllocationBatchV1 {\nec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-intelligence/src/outcome_credit_v2.rs:524:        credit: CreditAllocationBatchV1,\nec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-intelligence/src/outcome_credit_v2.rs:562:        let receipt = append_outcome_credit_v2(&mut writer, request.clone(), 50)\nec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-intelligence/src/outcome_credit_v2.rs:572:        let replay = append_outcome_credit_v2(&mut writer, request, 50).expect(\"replay\");\nec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-intelligence/src/outcome_credit_v2.rs:597:        let error = append_outcome_credit_v2(&mut writer, request.clone(), 50)\nec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-intelligence/src/outcome_credit_v2.rs:619:        let reconciled = append_outcome_credit_v2(&mut writer, request, 50)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "grep",
+        "-n",
+        "-e",
+        "submit_parameter",
+        "-e",
+        "submit_learning_parameter_plasticity",
+        "ec8844c4a4e7ad89dd8b26ecf22407c174db07db",
+        "--",
+        "codex-rs/hepta-agentd/src"
+      ],
+      "exit_code": 0,
+      "stdout": "ec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-agentd/src/plasticity_learning_producer.rs:32:    pub(crate) async fn submit_parameter(\nec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs:989:        .submit_parameter_plasticity_v1(request.clone(), 50)\nec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs:1065:        .submit_parameter_plasticity_v1(request, 50)\nec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-agentd/src/state.rs:257:    pub(crate) async fn submit_parameter_plasticity_v1(\nec8844c4a4e7ad89dd8b26ecf22407c174db07db:codex-rs/hepta-agentd/src/state.rs:269:        producer.submit_parameter(request, now).await\n",
+      "stderr": ""
+    }
+  ]
+}

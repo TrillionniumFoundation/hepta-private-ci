@@ -1,0 +1,13 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-c",
+    "import os,json,time,hashlib,stat,tarfile\nfrom pathlib import Path\nsrc=Path(\"/home/qian-qi/t-ef27-handoff/.tmppIxukM\")\nout=Path(\"/home/qian-qi/work/hepta-agentd-v3-dense-readonly-ef27-20261209\")\nout.mkdir(mode=0o700,exist_ok=False)\nstart=time.monotonic(); cpu=time.process_time()\ndef scan():\n    rows=[]\n    for base,dirs,files in os.walk(src,followlinks=False):\n        for name in sorted(dirs+files):\n            p=Path(base)/name; st=p.lstat()\n            if not (stat.S_ISREG(st.st_mode) or stat.S_ISDIR(st.st_mode)):\n                raise RuntimeError(\"non regular original: \"+str(p))\n            r={\"path\":str(p.relative_to(src)),\"kind\":\"file\" if stat.S_ISREG(st.st_mode) else \"directory\",\"bytes\":st.st_size,\"mode\":stat.S_IMODE(st.st_mode),\"mtime_ns\":st.st_mtime_ns,\"inode\":st.st_ino,\"device\":st.st_dev}\n            if r[\"kind\"]==\"file\":\n                r[\"sha256\"]=hashlib.sha256(p.read_bytes()).hexdigest()\n            rows.append(r)\n    return sorted(rows,key=lambda r:r[\"path\"])\nbefore=scan()\nfrozen=next(r for r in before if r[\"path\"]==\"frozen-inputs.json\")\nif frozen[\"sha256\"]!=\"41d83c059243958c36b51d8d3822e812d5b096bbeed713301092153df62e76ee\":\n    raise RuntimeError(\"different frozen inputs\")\narchive=out/\"dense-initialization-originals.tar.gz\"\nwith tarfile.open(archive,\"x:gz\",compresslevel=9) as tar:\n    tar.add(src,arcname=\"dense-initialization-originals\",recursive=True)\nafter=scan()\nif before!=after:\n    raise RuntimeError(\"original source changed during read\")\nresult={\"schema\":\"hepta.readonly-original-collection.v1\",\"original_root\":str(src),\"archive\":str(archive),\"archive_bytes\":archive.stat().st_size,\"archive_sha256\":hashlib.sha256(archive.read_bytes()).hexdigest(),\"originals_unchanged\":before==after,\"records\":before,\"regular_files\":sum(r[\"kind\"]==\"file\" for r in before),\"total_original_file_bytes\":sum(r[\"bytes\"] for r in before if r[\"kind\"]==\"file\"),\"wall_seconds_until_archive_hash\":time.monotonic()-start,\"cpu_seconds_until_archive_hash\":time.process_time()-cpu,\"new_behavior_tests\":0,\"new_model_runs\":0}\n(out/\"COLLECTION.json\").write_text(json.dumps(result,sort_keys=True,indent=2)+\"\\n\")\nprint(json.dumps(result,sort_keys=True))\n"
+  ],
+  "cwd": "/home/qian-qi/t-ef27-handoff/.tmppIxukM",
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 536870912,
+  "timeout_seconds": 30,
+  "idempotency_key": "ef27-handoff-v3-dense-originals-readonly-archive-v1"
+}

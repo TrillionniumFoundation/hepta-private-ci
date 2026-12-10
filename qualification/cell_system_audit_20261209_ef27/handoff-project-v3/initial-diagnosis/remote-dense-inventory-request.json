@@ -1,0 +1,13 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-c",
+    "import os,json,time,hashlib,stat\nfrom pathlib import Path\nroot=Path(\"/home/qian-qi/t-ef27-handoff\")\nstarted=time.monotonic()\nmatches=[]\nwith os.scandir(root) as scan:\n    children=list(scan)\nfor child in children:\n    if not child.is_dir(follow_symlinks=False):\n        continue\n    p=Path(child.path)\n    names=set()\n    with os.scandir(p) as scan:\n        items=list(scan)\n    for item in items:\n        if item.is_file(follow_symlinks=False):\n            names.add(item.name)\n    if \"frozen-inputs.json\" not in names and \"source-window.json\" not in names:\n        continue\n    files=[]\n    for item in sorted(items,key=lambda x:x.name):\n        st=item.stat(follow_symlinks=False)\n        row={\"name\":item.name,\"bytes\":st.st_size,\"mode\":stat.S_IMODE(st.st_mode),\"mtime_ns\":st.st_mtime_ns,\"regular\":stat.S_ISREG(st.st_mode),\"directory\":stat.S_ISDIR(st.st_mode)}\n        if row[\"regular\"] and st.st_size<=1048576:\n            row[\"sha256\"]=hashlib.sha256(Path(item.path).read_bytes()).hexdigest()\n        files.append(row)\n    matches.append({\"root\":str(p),\"files\":files})\nprint(json.dumps({\"scope\":str(root),\"child_count\":len(children),\"matches\":matches,\"wall_seconds\":time.monotonic()-started,\"behavior_tests\":0,\"model_runs\":0},sort_keys=True))\n"
+  ],
+  "cwd": "/home/qian-qi/t-ef27-handoff",
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 536870912,
+  "timeout_seconds": 30,
+  "idempotency_key": "ef27-handoff-v3-dense-retained-root-readonly-v1"
+}

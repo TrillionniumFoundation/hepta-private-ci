@@ -1,0 +1,10 @@
+{
+  "schema": "hepta.temporal-coordinate-build.v1",
+  "job": "state_migration_job.py",
+  "job_sha256": "73e8a4a79d01b5e2d6970284011e84506ef48609475425cb8e40ab6e56618539",
+  "bytes": 73814,
+  "source_count": 5,
+  "validation": "stdlib AST parsing and exact source hashes only; zero model imports or executions",
+  "command": "python state_migration_job.py --output-dir state_migration_output",
+  "postcollection_readonly_command": "python verify_evidence.py state_migration_output"
+}

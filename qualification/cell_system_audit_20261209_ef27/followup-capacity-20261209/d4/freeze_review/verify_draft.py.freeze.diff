@@ -1,0 +1,185 @@
+--- draft/verify_draft.py
++++ experiment_v1/verify_draft.py
+@@ -1,4 +1,4 @@
+-"""DRAFT independent archive-equation verifier, prepared but not executed.
++"""Frozen candidate independent archive-equation verifier; not executed on a model archive.
+ 
+ Uses standard-library NPY decoding and fixed-grid rational intervals only.
+ It never imports NumPy, the vendored model, or the experiment worker.
+@@ -6,6 +6,7 @@
+ 
+ import argparse
+ import ast
++import base64
+ from collections import Counter
+ from fractions import Fraction
+ import hashlib
+@@ -184,16 +185,29 @@
+     root = Path(arguments.root).resolve()
+     protocol_path = root / arguments.protocol
+     protocol = json.loads(protocol_path.read_text())
+-    if protocol["execution_status"] != "FROZEN_AFTER_INDEPENDENT_REVIEW":
++    if protocol["execution_status"] != "FROZEN_UNEXECUTED_CANDIDATE":
+         raise ValueError("Draft protocol cannot qualify an execution")
+     registration_path = Path(arguments.registration).resolve()
+-    registration = json.loads(registration_path.read_text())
++    worker_registration_path = Path(arguments.worker_registration).resolve()
++    launch_receipt_path = Path(arguments.launch_receipt).resolve()
++    if any(path.is_relative_to(root) for path in (registration_path, worker_registration_path, launch_receipt_path)):
++        raise ValueError("Use root-retained original registrations and external launch receipt, not collected self-reports")
++    outer_registration = json.loads(registration_path.read_text())
++    registration = json.loads(worker_registration_path.read_text())
++    if outer_registration.get("schema") != "hepta.diagonal-history-readout-preexecution-registration.v1":
++        raise ValueError("Unexpected original outer REGISTRATION schema")
++    if registration.get("schema") != "hepta.diagonal-history-readout-worker-registration.v1":
++        raise ValueError("Unexpected original WORKER_REGISTRATION schema")
++    if outer_registration["worker_registration_sha256"] != sha(worker_registration_path):
++        raise ValueError("Original outer registration does not bind the original worker registration")
++    if (root / "WORKER_REGISTRATION.json").read_bytes() != worker_registration_path.read_bytes():
++        raise ValueError("Collected WORKER_REGISTRATION differs from the root-retained original")
+     for relative, metadata in registration["files"].items():
+         path = (root / relative).resolve()
+         if not path.is_relative_to(root) or sha(path) != metadata["sha256"]:
+             raise ValueError("External registration hash mismatch: " + relative)
+-    mandatory = {arguments.protocol, "worker.draft.py", "verify_draft.py", "intervals_draft.py", "source_manifest.draft.json"}
+-    source_manifest = json.loads((root / "source_manifest.draft.json").read_text())
++    mandatory = {arguments.protocol, "worker.draft.py", "verify_draft.py", "intervals_draft.py", "source_manifest.json"}
++    source_manifest = json.loads((root / "source_manifest.json").read_text())
+     if source_manifest["source_ref"] != "60f4d38498221be8083edd5e7ab19b8c7fcc8de8":
+         raise ValueError("Wrong source commit")
+     for item in source_manifest["files"]:
+@@ -207,11 +221,32 @@
+         raise ValueError("Wrong original model bytes")
+     if not mandatory.issubset(registration["files"]):
+         raise ValueError("External registration omitted a required verifier/source file")
++    if sha(Path(__file__).resolve()) != registration["files"]["verify_draft.py"]["sha256"]:
++        raise ValueError("Running verifier differs from original worker registration")
++    if sha(Path(iv.__file__).resolve()) != registration["files"]["intervals_draft.py"]["sha256"]:
++        raise ValueError("Running interval module differs from original worker registration")
++    launcher = root / "launcher_source.py"
++    if sha(launcher) != outer_registration["launcher_sha256"]:
++        raise ValueError("Collected launcher differs from original outer registration")
++    constants = {}
++    for node in ast.parse(launcher.read_bytes(), filename="launcher_source.py").body:
++        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
++            if node.targets[0].id in ("PAYLOAD_SHA256", "PAYLOAD_B85", "WORKER_REGISTRATION_SHA256"):
++                constants[node.targets[0].id] = ast.literal_eval(node.value)
++    if constants["WORKER_REGISTRATION_SHA256"] != sha(worker_registration_path):
++        raise ValueError("Launcher pin differs from original worker registration")
++    if constants["PAYLOAD_SHA256"] != outer_registration["payload_sha256"]:
++        raise ValueError("Launcher payload identity differs from original outer registration")
++    if hashlib.sha256(base64.b85decode(constants["PAYLOAD_B85"])).hexdigest() != constants["PAYLOAD_SHA256"]:
++        raise ValueError("Embedded payload digest differs")
++    if arguments.tar_root != protocol["archive_root"]:
++        raise ValueError("Archive root differs from frozen protocol")
+     archive = Path(arguments.raw_archive)
+     if sha(archive) != arguments.archive_sha256:
+         raise ValueError("Raw archive differs from external provider receipt")
+     with tarfile.open(archive, "r:gz") as tar:
+         names = set()
++        regular_members = set()
+         for member in tar.getmembers():
+             if member.name in names:
+                 raise ValueError("Duplicate tar member")
+@@ -224,20 +259,34 @@
+             if pieces[0] != arguments.tar_root or ".." in pieces or Path(member.name).is_absolute():
+                 raise ValueError("Unexpected tar member path")
+             target = root.joinpath(*pieces[1:])
++            regular_members.add(Path(*pieces[1:]).as_posix())
+             if not target.is_file() or tar.extractfile(member).read() != target.read_bytes():
+                 raise ValueError("Local data differ from receipt-bound tar member")
+-        for required in mandatory | {"output/RESULT.json", "output/arrays.npz", "output/source_events.json", "output/training_ledger.json"}:
++        for required in mandatory | {"WORKER_REGISTRATION.json", "launcher_source.py", "LAUNCH.json", "ARCHIVE_MEMBERS.json", "output/RESULT.json", "output/arrays.npz", "output/source_events.json", "output/training_ledger.json"}:
+             if arguments.tar_root + "/" + required not in names:
+                 raise ValueError("Missing required raw archive member")
++    member_manifest = json.loads((root / "ARCHIVE_MEMBERS.json").read_text())
++    if member_manifest.get("excludes") != ["ARCHIVE_MEMBERS.json"]:
++        raise ValueError("Unexpected archive manifest exclusions")
++    member_paths = [item["path"] for item in member_manifest["files"]]
++    if len(member_paths) != len(set(member_paths)) or set(member_paths) != regular_members - {"ARCHIVE_MEMBERS.json"}:
++        raise ValueError("Archive member manifest has omissions, duplicates or extras")
++    for item in member_manifest["files"]:
++        path = (root / item["path"]).resolve()
++        if not path.is_relative_to(root) or path.stat().st_size != item["bytes"] or sha(path) != item["sha256"]:
++            raise ValueError("Archive member manifest binding differs")
+     output = root / "output"
+     saved = json.loads((output / "RESULT.json").read_text())
+     ledger = json.loads((output / "training_ledger.json").read_text())
+     events = json.loads((output / "source_events.json").read_text())
++    launch = json.loads((root / "LAUNCH.json").read_text())
++    launch_receipt = json.loads(launch_receipt_path.read_text())
+     arrays = Arrays(output / "arrays.npz")
+     checks, decisions = [], []
+     _partial_review.update(checks=checks, scientific_decisions=decisions,
+                            raw_archive_sha256=arguments.archive_sha256,
+-                           external_registration_sha256=sha(registration_path))
++                           external_registration_sha256=sha(registration_path),
++                           worker_registration_sha256=sha(worker_registration_path))
+ 
+     def check(name, condition, **detail):
+         checks.append({"name": name, "passed": bool(condition), **detail})
+@@ -245,7 +294,32 @@
+     check("worker_completed", saved["status"] == "completed_unverified")
+     check("worker_source_ref", saved["source_ref"] == source_manifest["source_ref"] == protocol["source_ref"])
+     check("protocol_binding", saved["protocol_sha256"] == sha(protocol_path))
+-    check("external_registration_binding", saved["external_registration_sha256"] == sha(registration_path))
++    check("worker_registration_binding", saved["worker_registration_sha256"] == saved["expected_worker_registration_sha256"] == sha(worker_registration_path))
++    check("launcher_registration_binding", launch["worker_registration_sha256"] == sha(worker_registration_path))
++    check("outer_execution_completed", launch["status"] == "completed_unverified" and launch["exit_code"] == 0
++          and launch["worker_dispatch_attempted"] and launch["execution"]["returncode"] == 0
++          and not launch["execution"]["timed_out"] and not launch["execution"]["output_limit_exceeded"])
++    check("one_dispatch_no_retry_reaped", launch["maximum_worker_dispatches"] == 1 and launch["automatic_retries"] == 0
++          and launch["direct_worker_reaped"] and launch_receipt["direct_worker_reaped"]
++          and launch_receipt["worker_dispatch_attempted"] and launch_receipt["automatic_retries"] == 0)
++    check("bounded_executor_log_binding", (root / "worker.stdout.log").stat().st_size == launch["execution"]["log_bytes"]
++          and sha(root / "worker.stdout.log") == launch["execution"]["log_sha256"])
++    check("external_receipt_archive_binding", launch_receipt["artifact_sha256"] == arguments.archive_sha256)
++    check("external_receipt_source_binding", launch_receipt["launcher_sha256"] == outer_registration["launcher_sha256"]
++          and launch_receipt["payload_sha256"] == outer_registration["payload_sha256"]
++          and launch_receipt["worker_registration_sha256"] == sha(worker_registration_path))
++    check("external_receipt_completed", launch_receipt["status"] == "completed_unverified" and launch_receipt["exit_code"] == 0)
++    self_cpu = launch_receipt["final_launcher_cpu_seconds"]
++    child_cpu = launch_receipt["fully_reaped_child_cpu_seconds"]
++    total_cpu = launch_receipt["final_total_cpu_seconds"]
++    check("complete_cost_values_finite", all(type(value) in (int, float) and math.isfinite(value) and value >= 0
++          for value in (self_cpu, child_cpu, total_cpu, launch_receipt["final_wall_including_archive_seconds"])))
++    check("complete_CPU_not_double_counted", total_cpu == self_cpu + child_cpu)
++    check("complete_wall_includes_archive", launch_receipt["final_wall_including_archive_seconds"] >= launch["launch_wall_seconds"])
++    check("nested_worker_cost_binding", launch_receipt["worker_reported_process_cpu_seconds"] == saved["worker_process_cpu_seconds"]
++          and launch_receipt["worker_reported_wall_seconds"] == saved["worker_wall_seconds"])
++    check("archive_cost_is_launcher_subset", 0 <= launch_receipt["archive_and_manifest_self_cpu_seconds"] <= self_cpu
++          and 0 <= launch_receipt["archive_and_manifest_wall_seconds"] <= launch_receipt["final_wall_including_archive_seconds"])
+     call_counts = Counter(row["function"] for row in events if row["event"] == "call")
+     return_counts = Counter(row["function"] for row in events if row["event"] == "return")
+     examples = Counter()
+@@ -463,7 +537,7 @@
+         expected = (1 - alpha.square()) * rho * Fraction(-1 if i < 4 else 1, 4)
+         check("D_E_preclip_interaction:" + str(i), interval_error(value, expected) <= 4 * gradient_tolerance)
+     return {
+-        "schema": "hepta.diagonal-history-readout-independent-review.v0",
++        "schema": "hepta.diagonal-history-readout-independent-review.v1",
+         "status": "execution_qualified_scientific_gates_separate" if all(row["passed"] for row in checks) else "qualification_failed",
+         "source_model_imports": 0, "source_model_calls": 0, "source_optimizer_steps": 0,
+         "independent_scientific_confirmation_samples": 0,
+@@ -472,6 +546,9 @@
+         "parent_exact_Wx_determinant": str(wx_determinant), "parent_exact_U_determinant": str(u_determinant),
+         "raw_archive_sha256": arguments.archive_sha256,
+         "external_registration_sha256": sha(registration_path), "protocol_sha256": sha(protocol_path),
++        "worker_registration_sha256": sha(worker_registration_path),
++        "external_launch_receipt_sha256": sha(launch_receipt_path),
++        "complete_cost_receipt": launch_receipt,
+         "result_sha256": sha(output / "RESULT.json"), "arrays_sha256": sha(output / "arrays.npz"),
+         "interval_cost": iv.cost(),
+         "scope": "strict intervals enclose real equations on archived dyadic operands; source-gradient/Adam agreement uses separately labelled prospective finite-operand acceptance budgets",
+@@ -481,8 +558,10 @@
+ def main():
+     parser = argparse.ArgumentParser()
+     parser.add_argument("--root", required=True)
+-    parser.add_argument("--protocol", default="protocol.draft.json")
++    parser.add_argument("--protocol", default="protocol.json")
+     parser.add_argument("--registration", required=True)
++    parser.add_argument("--worker-registration", required=True)
++    parser.add_argument("--launch-receipt", required=True)
+     parser.add_argument("--raw-archive", required=True)
+     parser.add_argument("--archive-sha256", required=True)
+     parser.add_argument("--tar-root", required=True)

@@ -1,0 +1,36 @@
+--- frozen_v1/launcher_template.py
++++ launcher_template.py
+@@ -75,11 +75,23 @@
+                 oid = entry[1]
+ 
+ 
++def normalized_arguments(arguments, source_path):
++    """Remove only a leading runner-supplied path to this very source file."""
++    arguments = list(arguments)
++    removed = None
++    if arguments and source_path is not None and not arguments[0].startswith("-"):
++        if Path(arguments[0]).resolve() == Path(source_path).resolve():
++            removed = arguments.pop(0)
++    return arguments, removed
++
++
+ def main(argv=None):
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--attempt", type=Path, default=Path("structural-widening-attempt"))
+     parser.add_argument("--artifact", type=Path, default=Path("structural-widening-results.tar.gz"))
+-    args = parser.parse_args(argv)
++    received_arguments = list(sys.argv[1:] if argv is None else argv)
++    effective_arguments, removed_source_argument = normalized_arguments(received_arguments, globals().get("__file__"))
++    args = parser.parse_args(effective_arguments)
+     attempt, artifact = args.attempt.resolve(), args.artifact.resolve()
+     if artifact.exists() or artifact.is_relative_to(attempt):
+         parser.error("artifact exists or lies inside the attempt")
+@@ -93,6 +105,8 @@
+         independent_scientific_tasks=0, ci_approval_authority=False, merge_authority=False,
+         adoption_authority=False, package_installation_attempted=False, package_download_attempted=False,
+         worker_dispatch_attempted=False,
++        launcher_arguments=dict(received=received_arguments, effective=effective_arguments,
++                                removed_runner_source_argument=removed_source_argument),
+         started_at=datetime.now(timezone.utc).isoformat(), python=sys.version,
+         python_executable=sys.executable, payload_sha256=PAYLOAD_SHA256)
+     code = 2

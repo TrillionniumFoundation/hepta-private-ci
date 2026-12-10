@@ -1,0 +1,444 @@
+{
+  "schema": "hepta.recurrent-release-independent-scope-review.v1",
+  "status": "passed",
+  "scope": "Read archived bytes, compare reported metrics, count saved source events, and perform exact Fraction elimination. No source/model/optimizer execution.",
+  "independent_scientific_confirmation_samples": 0,
+  "new_source_calls": 0,
+  "new_optimizer_steps": 0,
+  "new_remote_jobs": 0,
+  "source_ref": "60f4d38498221be8083edd5e7ab19b8c7fcc8de8",
+  "inputs": {
+    "recurrent-symmetry-release-results.tar.gz": {
+      "bytes": 272099,
+      "sha256": "5dd20f9f16f69b18c71e3f279561e506cff1d470739eed109a7333af8e7e54c5"
+    },
+    "collected/recurrent-symmetry-release-attempt/output/RESULT.json": {
+      "bytes": 146806,
+      "sha256": "3f48d8b11b51a3c0db2ab63279252fc95a10c2321805fa1d0ed439c876aeef14"
+    },
+    "collected/recurrent-symmetry-release-attempt/output/arrays.npz": {
+      "bytes": 635920,
+      "sha256": "8d7146f1a438e6734c958b66b0a138b7a1fb86a719374ef6ee84e69d13e136c3"
+    },
+    "collected/recurrent-symmetry-release-attempt/output/training_ledger.json": {
+      "bytes": 3761,
+      "sha256": "a14af7ca5b971ab132f7d1eb4905e2bd652b5c9fca0e694ce3aa9a0670f748d6"
+    },
+    "collected/recurrent-symmetry-release-attempt/output/source_call_events.json": {
+      "bytes": 102143,
+      "sha256": "c3e2eca0988ec7348757d6d1cc57878fd0823d1acd0b0f741e44693246885d3a"
+    },
+    "readonly_verification_v1.json": {
+      "bytes": 653179,
+      "sha256": "fad0c18e12abbf196b9faf031bfd732dabdd1c50206e9703fd0ebb955e0bebc3"
+    }
+  },
+  "archived_calls": {
+    "__init__": 6,
+    "forward": 51,
+    "initial_state": 75,
+    "_step": 117,
+    "_head": 66,
+    "predict_from_state": 15,
+    "loss_and_grads": 24,
+    "_coarsened_loss_and_gradient": 24,
+    "fit_step": 12,
+    "observe": 12
+  },
+  "archived_Adam_steps": 12,
+  "archived_verifier_check_count": 5816,
+  "archived_verifier_failure_count": 0,
+  "worker_python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "worker_numpy": "2.4.6",
+  "repository_numpy_pin_satisfied": false,
+  "arm_reviews": [
+    {
+      "name": "gru__zero",
+      "changed_parameters": [
+        "bn",
+        "bh",
+        "by"
+      ],
+      "fresh_state_gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bias_gaps": {
+        "bn": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "gru__active",
+      "changed_parameters": [
+        "bn",
+        "bh",
+        "by"
+      ],
+      "fresh_state_gaps": [
+        0.001613643439927522,
+        0.0016136434386259772,
+        0.001613643440779257,
+        0.0016136434366471638
+      ],
+      "bias_gaps": {
+        "bn": [
+          0.005999999080221573,
+          0.005999999075382019,
+          0.005999999083388592,
+          0.005999999068024167
+        ]
+      },
+      "actual_dyadic_state_head_rank": 4,
+      "paired_head_columns_exactly_identical": true,
+      "head_state_matrix_unchanged_bytes": true,
+      "after_Wh_npy_sha256": "7267d0429a42197ae159dc26b5f7ac5293a01e734edde32d321d347c57cbe620",
+      "rank_lower_witness": {
+        "rows_zero_based": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "columns_zero_based": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "determinant_numerator": "45019608438662209640075888143472382516445545257112947302466485",
+        "determinant_denominator": "822752278660603021077484591278675252491367932816789931674304512",
+        "determinant_approximation": 0.054718302952562754
+      },
+      "state_dependent_logit_columns": [
+        2
+      ],
+      "minimum_fresh_state_gap_to_frozen_worst_control_budget": 741.0930232092549,
+      "state_lower_bounds": [
+        0.001613643327221886,
+        0.001613643327221886,
+        0.001613643327221886,
+        0.001613643327221886
+      ],
+      "frozen_worst_control_state_budget": 2.1773831167096762e-06
+    },
+    {
+      "name": "gru__null",
+      "changed_parameters": [
+        "bn",
+        "bh",
+        "by"
+      ],
+      "fresh_state_gaps": [
+        1.0842021724855044e-19,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bias_gaps": {
+        "bn": [
+          4.336808689942018e-19,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "gru__balanced",
+      "changed_parameters": [
+        "bn",
+        "by"
+      ],
+      "fresh_state_gaps": [
+        0.0,
+        1.1196935927744993e-12,
+        1.1196935927744993e-12,
+        5.598467963872497e-13
+      ],
+      "bias_gaps": {
+        "bn": [
+          0.0,
+          4.1633363394554435e-12,
+          4.1633363394554435e-12,
+          2.0816681697277217e-12
+        ]
+      }
+    },
+    {
+      "name": "diag_ssm__zero",
+      "changed_parameters": [
+        "bx",
+        "bh",
+        "by"
+      ],
+      "fresh_state_gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bias_gaps": {
+        "bx": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "diag_ssm__active",
+      "changed_parameters": [
+        "bx",
+        "bh",
+        "by"
+      ],
+      "fresh_state_gaps": [
+        0.00299999074738696,
+        0.002039993628445793,
+        0.0010799965080376542,
+        0.00011999938841842854
+      ],
+      "bias_gaps": {
+        "bx": [
+          0.005999999494704573,
+          0.005999999260063227,
+          0.005999998600131794,
+          0.00599998742074341
+        ]
+      },
+      "actual_dyadic_state_head_rank": 4,
+      "paired_head_columns_exactly_identical": true,
+      "head_state_matrix_unchanged_bytes": true,
+      "after_Wh_npy_sha256": "aba2d5854c2a783cabc9b291400014b078f3c822c27d106f8da99275eb7b59eb",
+      "rank_lower_witness": {
+        "rows_zero_based": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "columns_zero_based": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "determinant_numerator": "28171809201496018342560686716233806760143078081003828452012423",
+        "determinant_denominator": "411376139330301510538742295639337626245683966408394965837152256",
+        "determinant_approximation": 0.06848187463511672
+      },
+      "state_dependent_logit_columns": [
+        2
+      ],
+      "minimum_fresh_state_gap_to_frozen_worst_control_budget": 59.11177369759897,
+      "state_lower_bounds": [
+        0.0029999906398680176,
+        0.0020399935199021868,
+        0.0010799963999363923,
+        0.00011999927997150166
+      ],
+      "frozen_worst_control_state_budget": 2.030042086578477e-06
+    },
+    {
+      "name": "diag_ssm__null",
+      "changed_parameters": [
+        "bx",
+        "bh",
+        "by"
+      ],
+      "fresh_state_gaps": [
+        2.168404344971009e-19,
+        0.0,
+        0.0,
+        6.776263578034403e-21
+      ],
+      "bias_gaps": {
+        "bx": [
+          4.336808689942018e-19,
+          0.0,
+          0.0,
+          4.336808689942018e-19
+        ]
+      }
+    },
+    {
+      "name": "diag_ssm__balanced",
+      "changed_parameters": [
+        "bx",
+        "by"
+      ],
+      "fresh_state_gaps": [
+        2.081668168283274e-12,
+        0.0,
+        3.747002705509898e-13,
+        0.0
+      ],
+      "bias_gaps": {
+        "bx": [
+          4.163336336566548e-12,
+          0.0,
+          2.0816681697277217e-12,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "cfc__zero",
+      "changed_parameters": [
+        "bf1",
+        "bf2",
+        "bh",
+        "by"
+      ],
+      "fresh_state_gaps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bias_gaps": {
+        "bf1": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bf2": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "cfc__active",
+      "changed_parameters": [
+        "bf1",
+        "bf2",
+        "bh",
+        "by"
+      ],
+      "fresh_state_gaps": [
+        0.005999981471605248,
+        0.005999981468569069,
+        0.005999981469740338,
+        0.0059999814713633075
+      ],
+      "bias_gaps": {
+        "bf1": [
+          0.005999999471535692,
+          0.005999999468499486,
+          0.005999999469670765,
+          0.0059999994712937495
+        ],
+        "bf2": [
+          0.005999999471535692,
+          0.005999999468499486,
+          0.005999999469670765,
+          0.0059999994712937495
+        ]
+      },
+      "actual_dyadic_state_head_rank": 4,
+      "paired_head_columns_exactly_identical": true,
+      "head_state_matrix_unchanged_bytes": true,
+      "after_Wh_npy_sha256": "8b4fc8c3a689d12961c9ccfc979fdd57932fe9bc49e015e13e0481b9c60251af",
+      "rank_lower_witness": {
+        "rows_zero_based": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "columns_zero_based": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "determinant_numerator": "56619412921834562177418618271243610007136198244048560113008675",
+        "determinant_denominator": "411376139330301510538742295639337626245683966408394965837152256",
+        "determinant_approximation": 0.13763416860785352
+      },
+      "state_dependent_logit_columns": [
+        2
+      ],
+      "minimum_fresh_state_gap_to_frozen_worst_control_budget": 3071.195352466926,
+      "state_lower_bounds": [
+        0.00599998127988775,
+        0.00599998127988775,
+        0.00599998127988775,
+        0.00599998127988775
+      ],
+      "frozen_worst_control_state_budget": 1.9536306812100396e-06
+    },
+    {
+      "name": "cfc__null",
+      "changed_parameters": [
+        "bf1",
+        "bf2",
+        "bh",
+        "by"
+      ],
+      "fresh_state_gaps": [
+        4.336808689942018e-19,
+        0.0,
+        4.336808689942018e-19,
+        4.336808689942018e-19
+      ],
+      "bias_gaps": {
+        "bf1": [
+          4.336808689942018e-19,
+          0.0,
+          4.336808689942018e-19,
+          4.336808689942018e-19
+        ],
+        "bf2": [
+          4.336808689942018e-19,
+          0.0,
+          4.336808689942018e-19,
+          4.336808689942018e-19
+        ]
+      }
+    },
+    {
+      "name": "cfc__balanced",
+      "changed_parameters": [
+        "bf1",
+        "bf2",
+        "by"
+      ],
+      "fresh_state_gaps": [
+        0.0,
+        4.163336336566548e-12,
+        0.0,
+        8.326672673133097e-12
+      ],
+      "bias_gaps": {
+        "bf1": [
+          0.0,
+          4.163336336566548e-12,
+          0.0,
+          8.326672673133097e-12
+        ],
+        "bf2": [
+          0.0,
+          4.163336336566548e-12,
+          0.0,
+          8.326672673133097e-12
+        ]
+      }
+    }
+  ],
+  "active_readout_conclusion": "For every archived active case U_actual=[B B] exactly and Fraction rank(U_actual)=4. Fixed/exogenous-action head queries therefore factor through four state coordinates in the real reference; generic rank(U)+rank(D)<=5 is valid but loose for this specific active D.",
+  "review_process_cpu_seconds": 0.029924980000000004,
+  "review_wall_seconds": 0.031634692997613456
+}

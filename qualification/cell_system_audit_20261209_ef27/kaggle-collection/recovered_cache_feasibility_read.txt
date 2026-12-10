@@ -1,0 +1,90 @@
+FUNCTION kaggle_create_only.py _artifact_catalog 236 274
+236:    def _artifact_catalog(self, record, manifest_name, max_bytes):
+237:        # Preserve the deployed targetless adapter's fixed-session full-path
+238:        # catalog authority. Ambiguous provider display basenames are warnings;
+239:        # only the exact output catalog plus fresh execution manifest bind files.
+240:        if not manifest_name:
+241:            return super()._artifact_catalog(record, manifest_name, max_bytes)
+242:        sizes, items, display_duplicates = {}, {}, set()
+243:        for page in self._pages(record, "files"):
+244:            for item in page.get("files") or []:
+245:                name = safe_name(item.get("name"))
+246:                if name == ".hepta-download-receipt.json":
+247:                    raise AdapterError("RESERVED_OUTPUT_NAME", "Provider output conflicts with the adapter's reserved receipt filename.")
+248:                if name in sizes: display_duplicates.add(name)
+249:                raw_size = item.get("size", 0)
+250:                size = int(raw_size) if isinstance(raw_size, (str, int)) and str(raw_size).isdigit() else None
+251:                if size is None: raise AdapterError("INVALID_OUTPUT_SIZE", "Provider returned an invalid file size.")
+252:                sizes[name] = None if name in display_duplicates else size
+253:        if not manifest_name and sum(sizes.values()) > max_bytes: raise AdapterError("ARTIFACT_BUDGET", "Provider output exceeds the download budget.")
+254:        for page in self._pages(record, "output"):
+255:            for item in page.get("files") or []:
+256:                name = safe_name(attr(item, "fileName", "file_name"))
+257:                if name in items: raise AdapterError("DUPLICATE_OUTPUT", "Provider lists the same output URL more than once.")
+258:                url = item.get("url")
+259:                if not isinstance(url, str): raise AdapterError("INVALID_OUTPUT_URL", "Provider omitted an output URL.")
+260:                items[name] = url
+261:        listing_warning = ([{"code":"PROVIDER_AMBIGUOUS_DISPLAY_BASENAMES",
+262:            "display_names":sorted(display_duplicates),
+263:            "verification_authority":"pinned_session_output_and_execution_manifest"}]
+264:            if display_duplicates else [])
+265:        if set(sizes) != set(items):
+266:            # ListKernelFiles loses parent paths and reports unreliable
+267:            # display sizes. Only explicit manifest mode can use the exact
+268:            # pinned-session URL catalog as the file identity authority.
+269:            listing_warning += [{"code": "PROVIDER_OUTPUT_CATALOG_CONFLICT",
+270:                "display_names": sorted(sizes), "pinned_output_names": sorted(items),
+271:                "verification_authority": "pinned_session_output_and_execution_manifest"}]
+272:            sizes = {name: sizes.get(name, sizes.get(Path(name).name)) for name in items}
+273:        if manifest_name and manifest_name not in items: raise AdapterError("REMOTE_MANIFEST_MISSING", "Execution did not produce the required hash manifest.")
+274:        return sizes, items, listing_warning
+FUNCTION kaggle_jobs.py copy_recovered_payload 138 173
+138:def copy_recovered_payload(root_fd, name, destination, expected, max_bytes):
+139:    """Copy exact declared bytes through pinned non-symlink descriptors."""
+140:    parts = safe_name(name).split("/")
+141:    parent_fd, source_fd = os.dup(root_fd), None
+142:    try:
+143:        for part in parts[:-1]:
+144:            nxt = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent_fd)
+145:            os.close(parent_fd); parent_fd = nxt
+146:        source_fd = os.open(parts[-1], os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent_fd)
+147:        before = os.fstat(source_fd)
+148:        if not stat.S_ISREG(before.st_mode) or before.st_uid != os.getuid() or before.st_nlink != 1:
+149:            raise AdapterError("UNSAFE_CACHE_PAYLOAD", "Recovered payload must be a regular, single-link owned file.")
+150:        if before.st_size != expected["bytes"] or before.st_size > max_bytes:
+151:            raise AdapterError("CACHE_PAYLOAD_SIZE", "Recovered payload size differs from the fixed-version manifest or budget.")
+152:        hashed, total = hashlib.sha256(), 0
+153:        fd = os.open(destination, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+154:        with os.fdopen(fd, "wb") as out:
+155:            while True:
+156:                chunk = os.read(source_fd, min(1024 * 1024, expected["bytes"] - total + 1))
+157:                if not chunk: break
+158:                total += len(chunk)
+159:                if total > expected["bytes"] or total > max_bytes:
+160:                    raise AdapterError("CACHE_PAYLOAD_SIZE", "Recovered payload grew beyond its declared size.")
+161:                hashed.update(chunk); out.write(chunk)
+162:            out.flush(); os.fsync(out.fileno())
+163:        after = os.fstat(source_fd)
+164:        identity = lambda x: (x.st_dev, x.st_ino, x.st_size, x.st_mtime_ns, x.st_ctime_ns)
+165:        actual = {"bytes": total, "sha256": hashed.hexdigest()}
+166:        if identity(before) != identity(after) or actual != expected:
+167:            raise AdapterError("CACHE_PAYLOAD_CHANGED_OR_HASH", "Recovered payload changed or differs from the fixed-version manifest.")
+168:        return actual
+169:    except OSError:
+170:        raise AdapterError("UNSAFE_CACHE_PAYLOAD", "Recovered payload is missing, unsafe or unavailable.") from None
+171:    finally:
+172:        if source_fd is not None: os.close(source_fd)
+173:        os.close(parent_fd)
+FUNCTION kaggle_jobs.py _verify_manifest 725 731
+725:    def _verify_manifest(folder, files, request_id, manifest_name):
+726:        if manifest_name not in {x["path"] for x in files}:
+727:            raise AdapterError("REMOTE_MANIFEST_MISSING", "Execution did not produce the required hash manifest.")
+728:        declared = KaggleAdapter._manifest_entries(folder, request_id, manifest_name)
+729:        actual_map = {x["path"]: {"bytes": x["bytes"], "sha256": x["sha256"]} for x in files if x["path"] != manifest_name}
+730:        if declared != actual_map:
+731:            raise AdapterError("REMOTE_MANIFEST_HASH", "Downloaded output does not match the complete remote hash manifest.")
+ADAPTER_RECORD_PROJECTION {"request_id": "hc-ef93589a693b701a4c4f3974e233f900ea3725b6", "input_digest": "b60ee7b58ebf17ea55c63f37fff4cbffe52cda187e5409bf10867d7298a35602", "kernel_id": 150745572, "notebook_version": 1, "remote_state": "COMPLETE", "submission_state": "ACCEPTED", "identity_verified": true, "artifacts": null}
+TAR_CHECK {"stage": ".download-j12jpzxx", "bytes": 639050, "sha256": "c25006f4dcd68ec0aa3140f63a7ab958ae706cc4813eb67f8f079b0ac83d834d", "matches_partial_manifest": true}
+CACHE_RECONSTRUCTION_FEASIBILITY {"stage": ".download-j12jpzxx", "declared_count": 895, "direct_path_and_hash_available": 894, "content_hash_available": 895, "missing_count": 0, "missing_first10": [], "tar_regular_count": 894, "tar_expanded_bytes": 2652200, "unsafe_archive_entries": [], "name_examples": ["feedback_budget_evidence.tar.gz", "feedback_budget_launch_receipt.json", "feedback_budget_job.py", "hepta-execution-manifest.json", "feedback_budget_job.stdout", "feedback_budget_launcher_source.py", "feedback_budget_job.stderr", "feedback_budget_output/FROZEN-GENERATIONS.json"]}
+TAR_CHECK {"stage": ".download-l06vh73z", "bytes": 639050, "sha256": "c25006f4dcd68ec0aa3140f63a7ab958ae706cc4813eb67f8f079b0ac83d834d", "matches_partial_manifest": true}
+CACHE_RECONSTRUCTION_FEASIBILITY {"stage": ".download-l06vh73z", "declared_count": 895, "direct_path_and_hash_available": 895, "content_hash_available": 895, "missing_count": 0, "missing_first10": [], "tar_regular_count": 894, "tar_expanded_bytes": 2652200, "unsafe_archive_entries": [], "name_examples": ["feedback_budget_evidence.tar.gz", "feedback_budget_launch_receipt.json", "feedback_budget_job.py", "hepta-execution-manifest.json", "feedback_budget_job.stdout", "feedback_budget_launcher_source.py", "feedback_budget_job.stderr", "feedback_budget_output/FROZEN-GENERATIONS.json"]}

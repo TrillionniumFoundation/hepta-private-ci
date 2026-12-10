@@ -1,0 +1,100 @@
+{
+  "diagnostic_read_jobs": [
+    {
+      "id": "1a25aaa491e-e37d-22c26",
+      "purpose": "router projection and wrapper source"
+    },
+    {
+      "id": "1a25aabb45e-e37d-22c46",
+      "purpose": "actual account wrapper and all-output envelope source"
+    },
+    {
+      "id": "1a25aacd4d1-e37d-22c61",
+      "launch_initially_unknown": true,
+      "purpose": "actual provider and CLI source",
+      "reconciled_same_job_exit_code": 0,
+      "reexecuted": false
+    },
+    {
+      "id": "1a25aaeaa22-e37d-22c85",
+      "purpose": "provider guards and partial manifests"
+    },
+    {
+      "id": "1a25ab0c4ef-e37d-22cb4",
+      "purpose": "read-only complete-cache feasibility"
+    }
+  ],
+  "evidence_tar_sha256": "c25006f4dcd68ec0aa3140f63a7ab958ae706cc4813eb67f8f079b0ac83d834d",
+  "files": [
+    {
+      "bytes": 631,
+      "path": "CACHE_BUILD_RESULT.json",
+      "sha256": "6a72952d61094808272012948e1426993e28dcc7b473605d4dfbf95059522bc8"
+    },
+    {
+      "bytes": 9338,
+      "path": "DIAGNOSIS.zh-CN.md",
+      "sha256": "63abd16b9be0bc13ee30bac2176a7999ad4e2cf2ac9eff55ccce53e8f66742d5"
+    },
+    {
+      "bytes": 1612,
+      "path": "OFFICIAL_ARTIFACTS_RESULT.json",
+      "sha256": "96e854d1e36a603f6ea75651524656290603749404e35bcedb775af7f781910b"
+    },
+    {
+      "bytes": 8181,
+      "path": "build_recovered_cache.py",
+      "sha256": "800f17d5546455752f23bc1c332a931dc915e81aa9fba08a338986e5ed3de790"
+    },
+    {
+      "bytes": 11867,
+      "path": "provider_guards_and_partial_manifest_read.txt",
+      "sha256": "f6edc1fb7c7c710d21a300692ef469d9bf9f4d0184126ff8e023322d9630f375"
+    },
+    {
+      "bytes": 27701,
+      "path": "provider_source_and_cli_read.txt",
+      "sha256": "d7b1ed3dd249d5049b6e0feb7cef19433d72a4704341f6eaec581a2953886f99"
+    },
+    {
+      "bytes": 8185,
+      "path": "recovered_cache_feasibility_read.txt",
+      "sha256": "2b55b2c369dea36ff4cc3212627b9cdfa865fcf5c54cb6818a8e5778d95edda0"
+    },
+    {
+      "bytes": 10660,
+      "path": "release_and_envelope_read.txt",
+      "sha256": "b941b47a2fe1b1439bdf0641437557f2aa360acb65442b6c6624867ea6d68133"
+    },
+    {
+      "bytes": 6903,
+      "path": "run_official_artifacts_recovery.py",
+      "sha256": "37f9f61c592f30e7ee2b886a6c93ec60e1994369f14783eb5a1869215a2c18ef"
+    }
+  ],
+  "live_release_or_guards_modified": false,
+  "manifest_pin": "5ddd24e84bdbc5dce991eac8a01b370545f4f6e75591b47aca241cb205945fa0",
+  "max_collection_bytes": 10485760,
+  "original_kernel_id": 150745572,
+  "original_notebook_version": 1,
+  "original_science_source_sha256": "3a7910c8cb27aa40ba3550280f4d877eb84ae3599c10c50d3f6206a22aae1278",
+  "original_scientific_executions_added": 0,
+  "provider_request_id": "hc-ef93589a693b701a4c4f3974e233f900ea3725b6",
+  "recovery_operations": [
+    {
+      "exit_code": 0,
+      "id": "1a25ab64a24-e37d-22d1f",
+      "idempotency_key": "hepta-feedback-cache-ef27-20261209-v1",
+      "purpose": "reconstruct only original retained payload bytes"
+    },
+    {
+      "exit_code": 0,
+      "id": "1a25ab85d9a-e37d-22d51",
+      "idempotency_key": "hepta-feedback-artifacts-ef27-20261209-v1",
+      "purpose": "official fixed-identity artifacts route with fresh manifest and recovered cache"
+    }
+  ],
+  "router_collection": "handed back to root; not invoked by this subtask",
+  "router_request_id": "hepta-cell-feedback-ef27-20261209-v1",
+  "schema": "hepta.kaggle-collect-recovery-review.v1"
+}

@@ -1,0 +1,18 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/source/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling codex-hepta-neuron v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/source/codex-rs/hepta-neuron)
+    Finished `test` profile [unoptimized] target(s) in 7.18s
+────────────
+ Nextest run ID ffd2d2d9-a928-41da-90a6-eb48e0f95785 with nextest profile: local
+    Starting 5 tests across 1 binary (432 tests skipped)
+        PASS [   0.007s] (1/5) codex-hepta-neuron runtime::tests::export_tests::pending_witness_blocks_export_until_original_tick_reconciles
+        PASS [   0.008s] (2/5) codex-hepta-neuron runtime::tests::bound_tests::bound_first_commit_reconciliation_uses_independent_intent_without_reexecuting_model
+        PASS [   0.005s] (3/5) codex-hepta-neuron runtime::tests::prepared_tests::witness_after_commit_retains_existing_exact_input_reconciliation
+        PASS [   0.006s] (4/5) codex-hepta-neuron runtime::tests::prepared_tests::explicit_pending_reconciliation_rejects_changed_input_anchor_and_repeat
+        PASS [   0.013s] (5/5) codex-hepta-neuron runtime::tests::witness_failure_after_commit_reconciles_without_reinvoking_model
+────────────
+     Summary [   0.030s] 5 tests run: 5 passed, 432 skipped

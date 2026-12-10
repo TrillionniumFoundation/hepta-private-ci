@@ -1,0 +1,161 @@
+"""Check original archived coefficients and certificate arithmetic without model imports."""
+from __future__ import annotations
+import ast
+import hashlib
+import io
+import itertools
+import json
+import math
+from fractions import Fraction
+from pathlib import Path
+import struct
+import tarfile
+import time
+import zipfile
+
+ROOT = Path(__file__).resolve().parent
+START_CPU, START_WALL = time.process_time(), time.perf_counter()
+PINS = {
+    "CD_ORIGINAL.tar.gz": "5dd20f9f16f69b18c71e3f279561e506cff1d470739eed109a7333af8e7e54c5",
+    "DERIVATION.zh-CN.md": "854937416287f5766f00b0af2e6108d605dca567b83844bd9b8c81fe7ff51b95",
+    "read_archived_algebra.py": "74f50799ba88a2b6ade4b25c7ebe9c740ec1f6c4391c72e77a979b2a2bd61a88",
+    "conditioning_bound.py": "9c5163d3e37c3d2609363bd24078ef8aa4b5f28dac381d7654a3a93ef0e4e748",
+    "ARCHIVED_ALGEBRA.json": "aa593ddd8cc7a4d82ffb82d932cf2eea1581882e7cbb872f088be5af2c782284",
+    "CONSERVATIVE_CONDITION.json": "98324f53b737889575453e0545e852ef58180a0c326bb3364dac2fc5630a60c7",
+}
+checks = []
+
+def check(name, passed):
+    checks.append({"name": name, "passed": bool(passed)})
+    if not passed:
+        raise AssertionError(name)
+
+def fraction(value):
+    return Fraction(int(value["numerator"]), int(value["denominator"]))
+
+def npy(data):
+    check("npy_magic", data[:6] == b"\x93NUMPY" and tuple(data[6:8]) in ((1, 0), (2, 0)))
+    width = 2 if data[6] == 1 else 4
+    length = int.from_bytes(data[8:8 + width], "little")
+    start = 8 + width + length
+    header = ast.literal_eval(data[8 + width:start].decode("latin1"))
+    check("npy_c_float64", header["descr"] == "<f8" and not header["fortran_order"])
+    values = tuple(item[0] for item in struct.iter_unpack("<d", data[start:]))
+    check("npy_exact_length", len(values) == math.prod(header["shape"]) and len(data) - start == 8 * len(values))
+    check("npy_finite", all(math.isfinite(x) for x in values))
+    return header["shape"], tuple(Fraction(x) for x in values)
+
+for name, expected in PINS.items():
+    check("input_sha256:" + name, hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == expected)
+algebra = json.loads((ROOT / "ARCHIVED_ALGEBRA.json").read_text())
+condition = json.loads((ROOT / "CONSERVATIVE_CONDITION.json").read_text())
+check("algebra_original_script_binding", algebra["review_script_sha256"] == PINS["read_archived_algebra.py"])
+check("condition_original_script_binding", condition["script_sha256"] == PINS["conditioning_bound.py"])
+check("condition_original_algebra_binding", condition["source_algebra_sha256"] == PINS["ARCHIVED_ALGEBRA.json"])
+check("original_archive_binding", algebra["raw_archive_sha256"] == PINS["CD_ORIGINAL.tar.gz"])
+
+with tarfile.open(ROOT / "CD_ORIGINAL.tar.gz", "r:gz") as archive:
+    npz_body = archive.extractfile("recurrent-symmetry-release-attempt/output/arrays.npz").read()
+    model_body = archive.extractfile("recurrent-symmetry-release-attempt/vendor/scripts/hepta_pred1/models.py").read()
+check("actual_arrays_binding", hashlib.sha256(npz_body).hexdigest() == algebra["arrays_npz_sha256"])
+check("actual_source_binding", hashlib.sha256(model_body).hexdigest() == algebra["source_model_sha256"] == "cc0ede61a20e7b37cfa45ce375068395670da2166c8a3aec7a3a9a27dbf993aa")
+source_ast = ast.parse(model_body)
+sigmoid_ast = next(node for node in source_ast.body if isinstance(node, ast.FunctionDef) and node.name == "sigmoid")
+expected_sigmoid = ast.parse("def sigmoid(x):\n    return np.exp(-np.logaddexp(0.0, -x))\n").body[0]
+check("actual_sigmoid_has_no_clip", ast.dump(sigmoid_ast, include_attributes=False) == ast.dump(expected_sigmoid, include_attributes=False))
+
+actual_arms = {}
+with zipfile.ZipFile(io.BytesIO(npz_body)) as archive:
+    check("npz_unique_members", len(archive.namelist()) == len(set(archive.namelist())))
+    for saved in algebra["arms"]:
+        name = saved["arm"]
+        prefix = "diag_ssm__" + name
+        wh_bytes = archive.read(prefix + "__after__p__Wh.npy")
+        decay_bytes = archive.read(prefix + "__after__p__decay.npy")
+        check(name + ":Wh_before_after_bytes", wh_bytes == archive.read(prefix + "__before__p__Wh.npy"))
+        check(name + ":decay_before_after_bytes", decay_bytes == archive.read(prefix + "__before__p__decay.npy"))
+        check(name + ":Wh_npy_sha", hashlib.sha256(wh_bytes).hexdigest() == saved["Wh_npy_sha256"])
+        check(name + ":decay_npy_sha", hashlib.sha256(decay_bytes).hexdigest() == saved["decay_npy_sha256"])
+        wh_shape, wh = npy(wh_bytes)
+        decay_shape, decay = npy(decay_bytes)
+        check(name + ":matrix_shapes", wh_shape == (10, 8) and decay_shape == (8,))
+        state_rows = [list(wh[8 * i:8 * i + 8]) for i in range(8)]
+        check(name + ":Wh_repeated_columns", all(row[:4] == row[4:] for row in state_rows))
+        B = [row[:4] for row in state_rows]
+        check(name + ":B_exact_record", B == [[fraction(x) for x in row] for row in saved["B_exact_dyadic_rows"]])
+        check(name + ":paired_distinct_decay", decay[:4] == decay[4:] and len(set(decay[:4])) == 4)
+        check(name + ":decay_exact_record", list(decay[:4]) == [fraction(x) for x in saved["decay_values_first_four"]])
+        ranks = []
+        for i, pair in enumerate(saved["eigenspace_pair_checks"]):
+            check(name + ":pair_index:" + str(i), pair["rows_zero_based"] == [i, i + 4])
+            minors = [(cols, B[i][cols[0]] * B[i + 4][cols[1]] - B[i][cols[1]] * B[i + 4][cols[0]])
+                      for cols in itertools.combinations(range(4), 2)]
+            nonzero = [(cols, value) for cols, value in minors if value != 0]
+            rank = 2 if nonzero else int(any(value for row in (B[i], B[i + 4]) for value in row))
+            ranks.append(rank)
+            check(name + ":pair_exact_rank:" + str(i), rank == pair["exact_pair_rank"])
+            check(name + ":pair_minor_count:" + str(i), len(nonzero) == pair["nonzero_minor_count"])
+            if nonzero:
+                check(name + ":first_minor_witness:" + str(i), list(nonzero[0][0]) == pair["first_nonzero_minor"]["columns_zero_based"] and nonzero[0][1] == fraction(pair["first_nonzero_minor"]["determinant"]))
+            else:
+                check(name + ":zero_equal_rows:" + str(i), B[i] == B[i + 4] and pair["first_nonzero_minor"] is None)
+        check(name + ":rank_sum", sum(ranks) == saved["real_reference_four_time_internal_preactivation_rank"])
+        actual_arms[name] = {"B": B, "decay": list(decay[:4]), "pair_ranks": ranks}
+
+decay = actual_arms["active"]["decay"]
+check("condition_decay_domain", all(0 <= value <= 4 for value in decay))
+gap = min(abs(a - b) for a, b in itertools.combinations(decay, 2))
+check("condition_minimum_decay_gap", gap == fraction(condition["minimum_decay_gap"]))
+partial_exp = sum((Fraction(1, math.factorial(i)) for i in range(5)), Fraction(0))
+tail_geometric_upper = Fraction(1, math.factorial(5)) / (1 - Fraction(1, 6))
+check("exact_exp_bound_arithmetic", partial_exp == Fraction(65, 24) and tail_geometric_upper == Fraction(1, 100) and partial_exp + tail_geometric_upper < Fraction(11, 4))
+derivative_lower = 1 / (Fraction(11, 4) ** 4 + 3)
+check("condition_derivative_lower", derivative_lower == fraction(condition["sigmoid_derivative_lower_on_zero_to_four"]))
+delta = gap * derivative_lower
+check("condition_alpha_gap", delta == fraction(condition["alpha_separation_lower"]))
+pair_lowers = []
+B = actual_arms["active"]["B"]
+grid_unit = Fraction(1, 1 << condition["square_root_upper_grid_bits"])
+check("condition_grid_bits", condition["square_root_upper_grid_bits"] == 128)
+for i, item in enumerate(condition["pair_bounds"]):
+    check("condition_pair_indices:" + str(i), item["rows"] == [i, i + 4] and item["columns"] == [0, 1])
+    determinant = B[i][0] * B[i + 4][1] - B[i][1] * B[i + 4][0]
+    norm_squared = sum((B[row][column] ** 2 for row in (i, i + 4) for column in (0, 1)), Fraction(0))
+    upper = fraction(item["minor_frobenius_upper"])
+    check("condition_sqrt_outward_and_minimal:" + str(i), upper > 0 and upper ** 2 >= norm_squared and (upper - grid_unit) ** 2 < norm_squared)
+    lower = abs(determinant) / upper
+    check("condition_pair_positive_lower:" + str(i), lower > 0 and lower == fraction(item["pair_minimum_singular_lower"]))
+    pair_lowers.append(lower)
+v_inverse_upper = 9 / delta ** 3
+check("lagrange_coefficient_norm_constant", 4 * (1 + 9 + 9 + 1) == 80 < 9 ** 2)
+check("condition_inverse_vandermonde", v_inverse_upper == fraction(condition["inverse_vandermonde_frobenius_upper"]))
+sigma_lower = min(pair_lowers) / v_inverse_upper
+check("condition_final_lower", sigma_lower > 0 and sigma_lower == fraction(condition["four_time_internal_observability_minimum_singular_lower"]))
+check("zero_and_active_rank_claims", actual_arms["zero"]["pair_ranks"] == [1] * 4 and actual_arms["active"]["pair_ranks"] == [2] * 4)
+
+record = {
+    "schema": "hepta.dynamic-observability-independent-review.v1",
+    "status": "passed_for_stated_real_reference_internal_preactivation_scope",
+    "reviewed_originals_sha256": PINS,
+    "reviewer_script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+    "checks": checks, "check_count": len(checks), "failure_count": sum(not x["passed"] for x in checks),
+    "real_reference_four_time_ranks": {name: sum(row["pair_ranks"]) for name, row in actual_arms.items()},
+    "sigma_lower_fraction": str(sigma_lower), "sigma_lower_approximation": float(sigma_lower),
+    "mathematical_review": [
+        "For row states, common known forcing cancels and the state difference obeys delta_h(t)=delta_h(0)Lambda^t with frozen parameters.",
+        "The 16x8 observation matrix factorization (V tensor I4) blockdiag(M1..M4) Pi is dimensionally correct; invertible Vandermonde gives rank equal to the sum of pair ranks.",
+        "The minor bound and Frobenius inverse Vandermonde bound multiply in the correct lower-bound direction.",
+        "The exponential tail after n=4 has first term 1/120 and successive ratios at most 1/6, with later strict inequality; therefore the tail is strictly less than 1/100.",
+        "Real alpha=sigmoid(exact saved decay) is intentionally distinct from a claim about saved rounded alpha or the complete IEEE source map.",
+        "The selected preactivations are internal, so no final-logit, reachable-history, source-roundoff or task-utility conclusion follows.",
+    ],
+    "nonblocking_wording_note": "The introductory phrase about real state progression is interpreted as progression under the source reference equation, not as an assertion that three future source observations were executed.",
+    "new_model_imports": 0, "new_model_calls": 0, "new_optimizer_steps": 0,
+    "new_independent_scientific_confirmation_samples": 0,
+    "review_cpu_seconds": time.process_time() - START_CPU,
+    "review_wall_seconds": time.perf_counter() - START_WALL,
+}
+with (ROOT / "INDEPENDENT_REVIEW.json").open("x") as stream:
+    json.dump(record, stream, ensure_ascii=False, indent=2)
+    stream.write("\n")
+print(json.dumps({"status": record["status"], "checks": len(checks), "failures": record["failure_count"], "rank": record["real_reference_four_time_ranks"], "sigma_lower": float(sigma_lower), "new_model_calls": 0}))

@@ -1,0 +1,503 @@
+"""DRAFT independent archive-equation verifier, prepared but not executed.
+
+Uses standard-library NPY decoding and fixed-grid rational intervals only.
+It never imports NumPy, the vendored model, or the experiment worker.
+"""
+
+import argparse
+import ast
+from collections import Counter
+from fractions import Fraction
+import hashlib
+import json
+import math
+from pathlib import Path
+import struct
+import tarfile
+import time
+import traceback
+import zipfile
+
+import intervals_draft as iv
+from intervals_draft import Interval as I
+
+_partial_review = {}
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def fraction_json(value):
+    value = Fraction(value)
+    return {"fraction": str(value), "approximation": float(value)}
+
+
+class Arrays:
+    def __init__(self, path):
+        self.zip = zipfile.ZipFile(path)
+        members = self.zip.infolist()
+        if len(members) > 4096 or len({item.filename for item in members}) != len(members):
+            raise ValueError("NPZ member count or uniqueness gate failed")
+        if sum(item.file_size for item in members) > 32 * 1024 * 1024:
+            raise ValueError("NPZ uncompressed byte cap exceeded")
+        self.cache = {}
+
+    def get(self, name):
+        if name in self.cache:
+            return self.cache[name]
+        raw = self.zip.read(name + ".npy")
+        if raw[:6] != b"\x93NUMPY" or raw[6] not in (1, 2):
+            raise ValueError("unsupported NPY format")
+        width = 2 if raw[6] == 1 else 4
+        length = struct.unpack("<H" if width == 2 else "<I", raw[8:8 + width])[0]
+        offset = 8 + width + length
+        header = ast.literal_eval(raw[8 + width:offset].decode("latin1"))
+        if header["fortran_order"]:
+            raise ValueError("Fortran-order array not allowed")
+        dtype = header["descr"]
+        format_, size = {"<f8": ("d", 8), "<i8": ("q", 8), "|b1": ("?", 1)}[dtype]
+        shape = header["shape"]
+        count = math.prod(shape)
+        if len(raw) - offset != size * count:
+            raise ValueError("NPY payload size differs from shape")
+        values = struct.unpack("<" + format_ * count, raw[offset:])
+        if dtype == "<f8":
+            if not all(math.isfinite(value) for value in values):
+                raise ValueError("nonfinite archived array")
+            values = tuple(Fraction(value) for value in values)
+        self.cache[name] = (shape, values)
+        return shape, values
+
+    def matrix(self, name):
+        shape, values = self.get(name)
+        if len(shape) != 2:
+            raise ValueError("matrix expected: " + name)
+        return [list(values[i * shape[1]:(i + 1) * shape[1]]) for i in range(shape[0])]
+
+    def vector(self, name):
+        shape, values = self.get(name)
+        if len(shape) != 1:
+            raise ValueError("vector expected: " + name)
+        return list(values)
+
+    def scalar(self, name):
+        shape, values = self.get(name)
+        if shape:
+            raise ValueError("scalar expected: " + name)
+        return values[0]
+
+    def history_batch(self, name):
+        shape, values = self.get(name)
+        if len(shape) != 3 or shape[1:] != (2, 4):
+            raise ValueError("two-event d4 history expected")
+        return [[[values[(b * 2 + t) * 4 + j] for j in range(4)] for t in range(2)]
+                for b in range(shape[0])]
+
+    def equal_bytes(self, left, right):
+        return self.zip.read(left + ".npy") == self.zip.read(right + ".npy")
+
+
+def params(arrays, prefix):
+    return {key: (arrays.matrix(prefix + "__p__" + key) if key in ("Wx", "Wh", "Wy")
+                  else arrays.vector(prefix + "__p__" + key))
+            for key in ("Wx", "bx", "decay", "Wh", "bh", "Wy", "by")}
+
+
+def interval_error(point, enclosure):
+    enclosure = iv.as_interval(enclosure)
+    return max(abs(Fraction(point) - enclosure.lower), abs(Fraction(point) - enclosure.upper))
+
+
+def log_three_interval():
+    # log(3)=2*atanh(1/2). The omitted positive tail is bounded using
+    # 1/(2n+1)<=1/257 for n>=128 and a geometric series in (1/2)^2.
+    y = Fraction(1, 2)
+    partial = 2 * sum((y ** (2 * n + 1) / (2 * n + 1) for n in range(128)), Fraction(0))
+    tail = 2 * y**257 / (257 * (1 - y*y))
+    return I(I.point(partial).lo, I.point(partial + tail).hi)
+
+
+def matrix_error_norm(points, reference):
+    errors = [[interval_error(value, reference[i][j]) for j, value in enumerate(row)]
+              for i, row in enumerate(points)]
+    return iv.frobenius(errors).upper
+
+
+def matrix_product(left, right):
+    return [[iv.dot(row, [right[k][j] for k in range(len(right))]) for j in range(len(right[0]))]
+            for row in left]
+
+
+def history_reference(p, history, derivatives=False):
+    width = len(p["bx"])
+    alpha = [I.point(value).sigmoid() for value in p["decay"]]
+    projected = [[iv.dot(history[t], [p["Wx"][j][i] for j in range(4)]) for i in range(width)]
+                 for t in range(2)]
+    hidden = [[(projected[t][i] + p["bx"][i]).tanh() for i in range(width)] for t in range(2)]
+    state = [(1 - alpha[i]) * (alpha[i] * hidden[0][i] + hidden[1][i]) for i in range(width)]
+    if not derivatives:
+        return state
+    slopes = [[(1 - hidden[t][i].square()).intersect(0, 1) for i in range(width)] for t in range(2)]
+    jacobian = [[(1 - alpha[i]) * (alpha[i] if t == 0 else 1) * slopes[t][i] * p["Wx"][j][i]
+                 for t in range(2) for j in range(4)] for i in range(width)]
+    blocks = []
+    for i in range(4):
+        blocks.append([[(1 - alpha[k]) * alpha[k] * slopes[0][k],
+                        (1 - alpha[k]) * slopes[1][k]] for k in (i, i + 4)])
+    return state, jacobian, blocks
+
+
+def head_reference(p, state, actions, derivatives=False):
+    contrasts, rows = [], []
+    for action in actions:
+        features = list(state) + list(action)
+        z = [iv.dot(features, [row[j] for row in p["Wh"]]) + p["bh"][j] for j in range(8)]
+        activation = [value.tanh() for value in z]
+        logits = [iv.dot(activation, [row[c] for row in p["Wy"]]) + p["by"][c] for c in range(3)]
+        contrasts.extend((logits[0] - logits[2], logits[1] - logits[2]))
+        if derivatives:
+            slopes = [(1 - value.square()).intersect(0, 1) for value in activation]
+            for c in (0, 1):
+                rows.append([sum(((p["Wy"][j][c] - p["Wy"][j][2]) * slopes[j] * p["Wh"][i][j]
+                                  for j in range(8)), I.point(0)) for i in range(8)])
+    return (contrasts, rows) if derivatives else contrasts
+
+
+def source_contrasts(arrays, arm, stencil):
+    if stencil:
+        first = arrays.matrix(arm + ".after.stencil__logits")
+        rest = arrays.matrix(arm + ".after.stencil_queries__logits")
+        groups = [first] + [rest[16 * i:16 * (i + 1)] for i in range(3)]
+        return [[group[s][c] - group[s][2] for group in groups for c in (0, 1)] for s in range(16)]
+    first = arrays.matrix(arm + ".after.base__logits")
+    rest = arrays.matrix(arm + ".after.queries__logits")
+    return [row[c] - row[2] for row in first + rest for c in (0, 1)]
+
+
+def centered_difference(samples, epsilon):
+    return [[(samples[2 * j][i] - samples[2 * j + 1][i]) / (2 * epsilon)
+             for j in range(8)] for i in range(len(samples[0]))]
+
+
+def verify(arguments):
+    root = Path(arguments.root).resolve()
+    protocol_path = root / arguments.protocol
+    protocol = json.loads(protocol_path.read_text())
+    if protocol["execution_status"] != "FROZEN_AFTER_INDEPENDENT_REVIEW":
+        raise ValueError("Draft protocol cannot qualify an execution")
+    registration_path = Path(arguments.registration).resolve()
+    registration = json.loads(registration_path.read_text())
+    for relative, metadata in registration["files"].items():
+        path = (root / relative).resolve()
+        if not path.is_relative_to(root) or sha(path) != metadata["sha256"]:
+            raise ValueError("External registration hash mismatch: " + relative)
+    mandatory = {arguments.protocol, "worker.draft.py", "verify_draft.py", "intervals_draft.py", "source_manifest.draft.json"}
+    source_manifest = json.loads((root / "source_manifest.draft.json").read_text())
+    if source_manifest["source_ref"] != "60f4d38498221be8083edd5e7ab19b8c7fcc8de8":
+        raise ValueError("Wrong source commit")
+    for item in source_manifest["files"]:
+        relative = "vendor/" + item["path"]
+        mandatory.add(relative)
+        data = (root / relative).read_bytes()
+        blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+        if sha(root / relative) != item["sha256"] or len(data) != item["bytes"] or blob != item["git_blob"]:
+            raise ValueError("Source manifest differs from vendor bytes")
+    if sha(root / "vendor/scripts/hepta_pred1/models.py") != "cc0ede61a20e7b37cfa45ce375068395670da2166c8a3aec7a3a9a27dbf993aa":
+        raise ValueError("Wrong original model bytes")
+    if not mandatory.issubset(registration["files"]):
+        raise ValueError("External registration omitted a required verifier/source file")
+    archive = Path(arguments.raw_archive)
+    if sha(archive) != arguments.archive_sha256:
+        raise ValueError("Raw archive differs from external provider receipt")
+    with tarfile.open(archive, "r:gz") as tar:
+        names = set()
+        for member in tar.getmembers():
+            if member.name in names:
+                raise ValueError("Duplicate tar member")
+            names.add(member.name)
+            if member.isdir():
+                continue
+            if not member.isfile():
+                raise ValueError("Non-regular archive member")
+            pieces = Path(member.name).parts
+            if pieces[0] != arguments.tar_root or ".." in pieces or Path(member.name).is_absolute():
+                raise ValueError("Unexpected tar member path")
+            target = root.joinpath(*pieces[1:])
+            if not target.is_file() or tar.extractfile(member).read() != target.read_bytes():
+                raise ValueError("Local data differ from receipt-bound tar member")
+        for required in mandatory | {"output/RESULT.json", "output/arrays.npz", "output/source_events.json", "output/training_ledger.json"}:
+            if arguments.tar_root + "/" + required not in names:
+                raise ValueError("Missing required raw archive member")
+    output = root / "output"
+    saved = json.loads((output / "RESULT.json").read_text())
+    ledger = json.loads((output / "training_ledger.json").read_text())
+    events = json.loads((output / "source_events.json").read_text())
+    arrays = Arrays(output / "arrays.npz")
+    checks, decisions = [], []
+    _partial_review.update(checks=checks, scientific_decisions=decisions,
+                           raw_archive_sha256=arguments.archive_sha256,
+                           external_registration_sha256=sha(registration_path))
+
+    def check(name, condition, **detail):
+        checks.append({"name": name, "passed": bool(condition), **detail})
+
+    check("worker_completed", saved["status"] == "completed_unverified")
+    check("worker_source_ref", saved["source_ref"] == source_manifest["source_ref"] == protocol["source_ref"])
+    check("protocol_binding", saved["protocol_sha256"] == sha(protocol_path))
+    check("external_registration_binding", saved["external_registration_sha256"] == sha(registration_path))
+    call_counts = Counter(row["function"] for row in events if row["event"] == "call")
+    return_counts = Counter(row["function"] for row in events if row["event"] == "return")
+    examples = Counter()
+    for row in events:
+        if row["event"] == "call":
+            examples[row["function"]] += row["examples"]
+    for name, budget in protocol["source_call_budget"].items():
+        check("source_call_budget:" + name,
+              call_counts[name] == return_counts[name] == budget["calls"] and examples[name] == budget["examples"])
+    check("four_physical_Adam_steps", len(ledger) == 4 and sum(row["physical_optimizer_step_delta"] for row in ledger) == 4)
+    parent = params(arrays, "parent")
+    for key in ("Wx", "bx", "decay", "Wh", "bh"):
+        check("parent_constructor_preserved:" + key, arrays.equal_bytes("constructor_parent__p__" + key, "parent__p__" + key))
+    check("parent_cold_bias_fixture", all(value == 0 for value in parent["bx"] + parent["bh"] + parent["by"]))
+    check("parent_Wy_fixture", all(row == [Fraction(0), Fraction(0), Fraction(1, 8)] for row in parent["Wy"]))
+    check("two_zero_training_events", arrays.history_batch("training_x") == [[[Fraction(0)] * 4, [Fraction(0)] * 4]])
+    check("zero_training_action", arrays.matrix("training_action") == [[Fraction(0), Fraction(0)]])
+    check("label_zero_training", arrays.matrix("allowed") == [[True, False, False]])
+    wx_inverse, wx_determinant = iv.fraction_inverse(parent["Wx"])
+    u_inverse, u_determinant = iv.fraction_inverse(parent["Wh"][:4])
+    check("actual_parent_Wx_nonsingular", wx_inverse is not None)
+    check("actual_parent_U_nonsingular", u_inverse is not None)
+    if wx_inverse is None or u_inverse is None:
+        raise ValueError("Fixed actual parent singular; no substitute seed")
+    wx_lower = Fraction(1) / iv.frobenius(wx_inverse).upper
+    wx_upper = iv.frobenius(parent["Wx"]).upper
+    rho = arrays.scalar("rho")
+    base_u = arrays.matrix("base_U")
+    check("base_U_exact_average_duplication", all(base_u[i][j] == parent["Wh"][i % 4][j % 4] / 2 for i in range(8) for j in range(8)))
+    largest = max(abs(value) for row in base_u for value in row)
+    check("rho_positive_margin", rho > largest and abs(rho - (1 + largest)) <= Fraction(2)**-53 * (1 + largest))
+    D, E = arrays.matrix("D"), arrays.matrix("E")
+    check("D_exact_declared_contrast", all(D[i][j] == (rho * (1 if (i < 4) == (j < 4) else -1) if i % 4 == j % 4 else 0) for i in range(8) for j in range(8)))
+    check("E_exact_declared_contrast", all(E[i][j] == Fraction(1 if i < 4 else -1, 8) * (1 if j == 0 else -1 if j == 1 else 0) for i in range(8) for j in range(3)))
+    base_history = arrays.history_batch("base_x")[0]
+    stencil_histories = arrays.history_batch("stencil_x")
+    actions = arrays.matrix("actions")
+    epsilon = Fraction(protocol["stencil"]["epsilon"])
+    grid = 1 << protocol["probe_factory"]["dyadic_grid_bits"]
+    projected_targets = [protocol["probe_factory"]["z1"], protocol["probe_factory"]["z2"]]
+    factory_history = [[Fraction(round(sum((Fraction(row[i]) * wx_inverse[i][j] for i in range(4)), Fraction(0)) * grid), grid)
+                        for j in range(4)] for row in projected_targets]
+    check("fixed_parameter_conditioned_probe_factory", base_history == factory_history)
+    check("fixed_probe_input_bounds", all(abs(value) <= 2**20 for row in base_history for value in row))
+    check("fixed_external_actions", actions == [[Fraction(value) for value in row] for row in protocol["actions"]])
+    projection = [[sum((base_history[t][j] * parent["Wx"][j][i] for j in range(4)), Fraction(0)) for i in range(4)] for t in range(2)]
+    check("probe_projection_bounds", all(abs(value) <= 1 for row in projection for value in row))
+    check("probe_projection_separation", all(abs(projection[0][i] - projection[1][i]) >= Fraction(1, 8) for i in range(4)))
+    for coordinate in range(8):
+        expected_plus, expected_minus = [row[:] for row in base_history], [row[:] for row in base_history]
+        t, j = divmod(coordinate, 4)
+        expected_plus[t][j] += epsilon
+        expected_minus[t][j] -= epsilon
+        check("source_stencil_exact_symmetry:" + str(coordinate), stencil_histories[2 * coordinate] == expected_plus and stencil_histories[2 * coordinate + 1] == expected_minus)
+    initial_tolerance = Fraction(protocol["numerical_acceptance"]["initial_probe_absolute_tolerance"])
+    gradient_tolerance = Fraction(protocol["numerical_acceptance"]["gradient_absolute_tolerance"])
+    optimizer_tolerance = Fraction(protocol["numerical_acceptance"]["optimizer_absolute_tolerance"])
+    log_three = log_three_interval()
+    parent_logits = arrays.matrix("parent.base__logits") + arrays.matrix("parent.queries__logits")
+    parent_state = arrays.matrix("parent.base__state")[0]
+    preclip_gradients = {}
+    for arm in protocol["arms"]:
+        name = arm["name"]
+        before, after = params(arrays, name + "__before"), params(arrays, name + "__after")
+        check(name + ":actual_Wx_mapping", all(before["Wx"][j][i] == parent["Wx"][j][i % 4] for j in range(4) for i in range(8)))
+        for key in ("bx", "decay", "bh"):
+            check(name + ":actual_duplication:" + key, before[key] == parent[key] + parent[key])
+        check(name + ":actual_by_mapping", before["by"] == parent["by"])
+        check(name + ":actual_action_Wh_mapping", all(before["Wh"][i + 8][j] == parent["Wh"][i + 4][j % 4] for i in range(2) for j in range(8)))
+        for key in ("Wx", "decay", "Wh", "Wy"):
+            check(name + ":unchanged:" + key, arrays.equal_bytes(name + "__before__p__" + key, name + "__after__p__" + key))
+        check(name + ":input_and_decay_clones", all(after["Wx"][j][i] == after["Wx"][j][i + 4] for j in range(4) for i in range(4)) and after["decay"][:4] == after["decay"][4:])
+        check(name + ":actual_Wh_mapping", all(abs(before["Wh"][i][j] - base_u[i][j] - (D[i][j] if arm["D"] else 0)) <= initial_tolerance for i in range(8) for j in range(8)))
+        check(name + ":actual_Wy_mapping", all(before["Wy"][i][j] == parent["Wy"][i % 4][j] / 2 + (E[i][j] if arm["E"] else 0) for i in range(8) for j in range(3)))
+        logits = arrays.matrix(name + ".before.base__logits") + arrays.matrix(name + ".before.queries__logits")
+        check(name + ":initial_saved_logits", max(abs(a - b) for row, old in zip(logits, parent_logits) for a, b in zip(row, old)) <= initial_tolerance)
+        initial_state = arrays.matrix(name + ".before.base__state")[0]
+        check(name + ":initial_saved_state", max(abs(initial_state[i] - parent_state[i % 4]) for i in range(8)) <= initial_tolerance)
+        delta = [Fraction(-2, 3), Fraction(1, 3), Fraction(1, 3)]
+        for key in ("logits", "features", "hidden"):
+            check(name + ":zero_training_" + key, all(value == 0 for value in arrays.get(name + "__training_" + key)[1]))
+        check(name + ":saved_source_delta", all(abs(value - delta[i]) <= gradient_tolerance for i, value in enumerate(arrays.matrix(name + "__training_delta")[0])))
+        q = [sum((delta[c] * before["Wy"][j][c] for c in range(3)), Fraction(0)) for j in range(8)]
+        lam = [sum((q[j] * before["Wh"][i][j] for j in range(8)), Fraction(0)) for i in range(8)]
+        alpha = [I.point(value).sigmoid() for value in before["decay"]]
+        expected_bx = [(1 - value.square()) * lam[i] for i, value in enumerate(alpha)]
+        actual_bx = arrays.vector(name + "__explicit_gradient__bx")
+        preclip_gradients[name] = actual_bx
+        check(name + ":two_event_bx_gradient", all(interval_error(value, expected_bx[i]) <= gradient_tolerance for i, value in enumerate(actual_bx)))
+        check(name + ":bh_gradient", all(abs(value - q[i]) <= gradient_tolerance for i, value in enumerate(arrays.vector(name + "__explicit_gradient__bh"))))
+        check(name + ":by_gradient", all(abs(value - delta[i]) <= gradient_tolerance for i, value in enumerate(arrays.vector(name + "__explicit_gradient__by"))))
+        for key in ("Wx", "decay", "Wh", "Wy"):
+            check(name + ":zero_gradient:" + key, all(value == 0 for value in arrays.get(name + "__explicit_gradient__" + key)[1]))
+        gradients = []
+        for key in before:
+            check(name + ":captured_source_BPTT_equal:" + key, arrays.equal_bytes(name + "__explicit_gradient__" + key, name + "__fit_gradient__" + key))
+            gradients.extend(arrays.get(name + "__fit_gradient__" + key)[1])
+            check(name + ":cold_m_v:" + key, all(value == 0 for value in arrays.get(name + "__before__m__" + key)[1] + arrays.get(name + "__before__v__" + key)[1]))
+        entry = next(row for row in ledger if row["arm"] == name)
+        check(name + ":nonzero_log3_loss", interval_error(arrays.scalar(name + "__training_loss"), log_three) <= gradient_tolerance and arrays.scalar(name + "__training_loss") > 1)
+        check(name + ":fit_loss_equals_explicit_loss", Fraction(entry["returned_loss"]) == arrays.scalar(name + "__training_loss") == Fraction(entry["captured_BPTT_loss"]))
+        norm = iv.frobenius([gradients])
+        check(name + ":source_gradient_norm", interval_error(Fraction(entry["fit_capture"]["norm"]), norm) <= optimizer_tolerance)
+        scale = Fraction(entry["fit_capture"]["scale"])
+        clip = Fraction(protocol["optimizer"]["clip"])
+        norm_floor = I(max(norm.lo, I.point(Fraction(1e-12)).lo), max(norm.hi, I.point(Fraction(1e-12)).hi))
+        expected_scale = clip / norm_floor
+        expected_scale = I(min(expected_scale.lo, iv.SCALE), min(expected_scale.hi, iv.SCALE))
+        check(name + ":source_clip", interval_error(scale, expected_scale) <= optimizer_tolerance)
+        check(name + ":one_cold_step", arrays.scalar(name + "__before__steps") == 0 and arrays.scalar(name + "__after__steps") == 1 and entry["physical_optimizer_step_delta"] == 1)
+        lr, eps = Fraction(protocol["optimizer"]["learning_rate"]), Fraction(1e-8)
+        for key in before:
+            old_values = arrays.get(name + "__before__p__" + key)[1]
+            actual_values = arrays.get(name + "__after__p__" + key)[1]
+            actual_m = arrays.get(name + "__after__m__" + key)[1]
+            actual_v = arrays.get(name + "__after__v__" + key)[1]
+            grads = arrays.get(name + "__fit_gradient__" + key)[1]
+            for i, value in enumerate(grads):
+                scaled = I.point(value) * scale
+                m = Fraction(0.1) * scaled
+                v = Fraction(0.001) * scaled.square()
+                expected = old_values[i] - lr * (m / Fraction(1 - 0.9)) / ((v / Fraction(1 - 0.999)).sqrt() + eps)
+                check(name + ":cold_Adam:" + key + ":" + str(i), interval_error(actual_m[i], m) <= optimizer_tolerance and interval_error(actual_v[i], v) <= optimizer_tolerance and interval_error(actual_values[i], expected) <= optimizer_tolerance)
+        state, J, blocks = history_reference(after, base_history, derivatives=True)
+        block_lowers, block_norms = [], []
+        for block in blocks:
+            determinant = block[0][0] * block[1][1] - block[0][1] * block[1][0]
+            norm_block = iv.frobenius(block)
+            block_lowers.append(determinant.abs_lower() / norm_block.upper)
+            block_norms.append(norm_block.upper)
+        history_lower = min(block_lowers) * wx_lower
+        history_upper = max(block_norms) * wx_upper
+        sym = [[(J[i % 4][j] + J[i % 4 + 4][j]) / 2 for j in range(8)] for i in range(8)]
+        tail_upper = iv.frobenius([[J[i][j] - sym[i][j] for j in range(8)] for i in range(8)]).upper
+        contrasts, R = head_reference(after, state, actions, derivatives=True)
+        readout_lower, inverse_details = iv.matrix_min_singular_lower(R)
+        readout_upper = iv.frobenius(R).upper
+        composite = matrix_product(R, J)
+        saved_states = arrays.matrix(name + ".after.stencil__state")
+        saved_contrasts = source_contrasts(arrays, name, stencil=True)
+        state_fd = centered_difference(saved_states, epsilon)
+        composite_fd = centered_difference(saved_contrasts, epsilon)
+        state_fd_error = matrix_error_norm(state_fd, J)
+        composite_fd_error = matrix_error_norm(composite_fd, composite)
+        reference_states = [history_reference(after, history) for history in stencil_histories]
+        reference_outputs = [head_reference(after, current_state, actions) for current_state in reference_states]
+        reference_state_fd = centered_difference(reference_states, epsilon)
+        reference_output_fd = centered_difference(reference_outputs, epsilon)
+        state_truncation = iv.frobenius([[reference_state_fd[i][j] - J[i][j] for j in range(8)] for i in range(8)]).upper
+        composite_truncation = iv.frobenius([[reference_output_fd[i][j] - composite[i][j] for j in range(8)] for i in range(8)]).upper
+        source_state_end_error = max(interval_error(saved_states[s][i], reference_states[s][i]) for s in range(16) for i in range(8))
+        source_output_end_error = max(interval_error(saved_contrasts[s][i], reference_outputs[s][i]) for s in range(16) for i in range(8))
+        u_actual_inverse, u_actual_det = iv.fraction_inverse(after["Wh"][:8])
+        structural_readout_rank_upper = None
+        if not arm["E"]:
+            check(name + ":no_E_single_state_dependent_logit", all(row[0] == row[1] == 0 for row in after["Wy"]))
+            check(name + ":no_E_repeated_readout_rows", all(R[2 * a] == R[2 * a + 1] for a in range(4)))
+            check(name + ":no_E_source_FD_repeated_contrast_rows", all(composite_fd[2 * a] == composite_fd[2 * a + 1] for a in range(4)))
+            structural_readout_rank_upper = 4
+        if not arm["D"]:
+            check(name + ":no_D_paired_state_rows", after["Wh"][:4] == after["Wh"][4:8])
+            structural_readout_rank_upper = 4
+        joint_lower = max(Fraction(0), readout_lower) * history_lower
+        decisions.append({
+            "arm": name, "history_sigma_lower": fraction_json(history_lower),
+            "history_sigma_upper": fraction_json(history_upper),
+            "history_condition_upper": None if history_lower <= 0 else fraction_json(history_upper / history_lower),
+            "history_control_tail_sigma_upper": fraction_json(tail_upper),
+            "readout_sigma_lower": fraction_json(readout_lower), "readout_inverse_bound": inverse_details,
+            "readout_sigma_upper": fraction_json(readout_upper),
+            "readout_condition_upper": None if readout_lower <= 0 else fraction_json(readout_upper / readout_lower),
+            "actual_state_head_determinant": str(u_actual_det), "actual_state_head_invertible": u_actual_inverse is not None,
+            "structural_readout_rank_upper": structural_readout_rank_upper,
+            "history_source_FD_error_upper": fraction_json(state_fd_error),
+            "composite_source_FD_error_upper": fraction_json(composite_fd_error),
+            "reference_history_stencil_truncation_upper": fraction_json(state_truncation),
+            "reference_composite_stencil_truncation_upper": fraction_json(composite_truncation),
+            "saved_state_endpoint_error_upper": fraction_json(source_state_end_error),
+            "saved_contrast_endpoint_error_upper": fraction_json(source_output_end_error),
+            "REAL_REFERENCE_HISTORY_RANK_8": history_lower > 0,
+            "REAL_REFERENCE_READOUT_RANK_8": readout_lower > 0,
+            "SOURCE_RESOLVES_COMPOSITE_8": joint_lower > 4 * composite_fd_error,
+            "history_source_resolution_without_control_gate": history_lower > 4 * state_fd_error,
+            "readout_interval_matrix": [[value.to_json() for value in row] for row in R],
+            "history_interval_matrix": [[value.to_json() for value in row] for row in J],
+        })
+    control_upper = max(Fraction(row["history_control_tail_sigma_upper"]["fraction"]) for row in decisions if row["arm"] != "D_plus_E")
+    for row in decisions:
+        lower = Fraction(row["history_sigma_lower"]["fraction"])
+        row["largest_negative_control_tail_bound"] = fraction_json(control_upper)
+        row["SOURCE_RESOLVES_HISTORY_8"] = row["history_source_resolution_without_control_gate"] and lower > 4 * control_upper
+        readout_lower = Fraction(row["readout_sigma_lower"]["fraction"])
+        readout_upper = Fraction(row["readout_sigma_upper"]["fraction"])
+        row["state_noise_linear_inverse_bounds"] = [
+            {"state_coordinate_noise": value,
+             "state_noise_l2_bound": fraction_json(I.point(8).sqrt().upper * Fraction(value)),
+             "linear_history_inverse_error_upper": None if lower <= 0 else fraction_json(I.point(8).sqrt().upper * Fraction(value) / lower),
+             "linear_forward_contrast_error_upper": fraction_json(readout_upper * I.point(8).sqrt().upper * Fraction(value)),
+             "contrast_noise_same_coordinate_scale_linear_state_inverse_error_upper": None if readout_lower <= 0 else fraction_json(I.point(8).sqrt().upper * Fraction(value) / readout_lower),
+             "readout_inverse_norm_upper": None if readout_lower <= 0 else fraction_json(1 / readout_lower),
+             "scope": "local linear bound only; no global nonlinear reconstruction or measured hardware-noise claim"}
+            for value in protocol["numerical_acceptance"]["state_coordinate_noise_bounds"]
+        ]
+    interaction = [preclip_gradients["D_plus_E"][i] - preclip_gradients["D_only"][i]
+                   - preclip_gradients["E_only"][i] + preclip_gradients["none"][i] for i in range(8)]
+    for i, value in enumerate(interaction):
+        alpha = I.point(parent["decay"][i % 4]).sigmoid()
+        expected = (1 - alpha.square()) * rho * Fraction(-1 if i < 4 else 1, 4)
+        check("D_E_preclip_interaction:" + str(i), interval_error(value, expected) <= 4 * gradient_tolerance)
+    return {
+        "schema": "hepta.diagonal-history-readout-independent-review.v0",
+        "status": "execution_qualified_scientific_gates_separate" if all(row["passed"] for row in checks) else "qualification_failed",
+        "source_model_imports": 0, "source_model_calls": 0, "source_optimizer_steps": 0,
+        "independent_scientific_confirmation_samples": 0,
+        "check_count": len(checks), "failure_count": sum(not row["passed"] for row in checks),
+        "checks": checks, "scientific_decisions": decisions,
+        "parent_exact_Wx_determinant": str(wx_determinant), "parent_exact_U_determinant": str(u_determinant),
+        "raw_archive_sha256": arguments.archive_sha256,
+        "external_registration_sha256": sha(registration_path), "protocol_sha256": sha(protocol_path),
+        "result_sha256": sha(output / "RESULT.json"), "arrays_sha256": sha(output / "arrays.npz"),
+        "interval_cost": iv.cost(),
+        "scope": "strict intervals enclose real equations on archived dyadic operands; source-gradient/Adam agreement uses separately labelled prospective finite-operand acceptance budgets",
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--root", required=True)
+    parser.add_argument("--protocol", default="protocol.draft.json")
+    parser.add_argument("--registration", required=True)
+    parser.add_argument("--raw-archive", required=True)
+    parser.add_argument("--archive-sha256", required=True)
+    parser.add_argument("--tar-root", required=True)
+    parser.add_argument("--output", required=True)
+    arguments = parser.parse_args()
+    started_cpu, started_wall = time.process_time(), time.perf_counter()
+    iv.reset_budget()
+    try:
+        report = verify(arguments)
+    except iv.IntervalBudgetExceeded:
+        report = {"status": "mathematical_budget_exceeded_incomplete", "exception": traceback.format_exc(),
+                  "source_model_imports": 0, "source_model_calls": 0, "source_optimizer_steps": 0, "interval_cost": iv.cost(),
+                  "partial_review": _partial_review}
+    except Exception:
+        report = {"status": "verification_failed_incomplete", "exception": traceback.format_exc(),
+                  "source_model_imports": 0, "source_model_calls": 0, "source_optimizer_steps": 0, "interval_cost": iv.cost(),
+                  "partial_review": _partial_review}
+    report.update(review_process_cpu_seconds=time.process_time() - started_cpu,
+                  review_wall_seconds=time.perf_counter() - started_wall)
+    Path(arguments.output).write_text(json.dumps(report, sort_keys=True, indent=2, allow_nan=False) + "\n")
+    return 0 if report["status"] == "execution_qualified_scientific_gates_separate" else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

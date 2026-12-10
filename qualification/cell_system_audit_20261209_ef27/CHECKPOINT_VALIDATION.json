@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.audit-checkpoint.validation.v1",
+  "checked_utc": "2026-12-09T13:38:14.338250+00:00",
+  "base_commit": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+  "tree_before_this_validation_record": "978c6fe85e3f59f361932007dcc7f5fff2ebc381",
+  "changed_files_before_record": 198,
+  "blob_check": {
+    "exit_code": 0,
+    "summary": "Checked 198 changed file(s) against the 512000-byte limit.",
+    "max_bytes": 512000,
+    "exact_fixed_artifact_allowlist_only": true
+  },
+  "new_authored_file_diff_check_exit": 0,
+  "full_diff_check_exit": 2,
+  "full_diff_check_output": "qualification/cell_system_audit_20261209_ef27/ci-queue/DIAGNOSIS.zh-CN.md:129: new blank line at EOF.\nqualification/cell_system_audit_20261209_ef27/head-symmetry-release/posthoc_functional_analysis/INDEPENDENT_REVIEW.zh-CN.md:155: new blank line at EOF.\nqualification/cell_system_audit_20261209_ef27/head-width-submission/OFFICIAL_RESUME.stdout.txt:5: trailing whitespace.\n+OFFICIAL_RESUME_STDERR \nqualification/cell_system_audit_20261209_ef27/kaggle-collection/provider_guards_and_partial_manifest_read.txt:89: trailing whitespace.\n+CLI_BLOCK 50 75 \nqualification/cell_system_audit_20261209_ef27/kaggle-collection/provider_guards_and_partial_manifest_read.txt:116: trailing whitespace.\n+CLI_BLOCK 110 134 \nqualification/cell_system_audit_20261209_ef27/structural-widening/ENTRY_v1_to_v2.patch:5: trailing whitespace.\n+ \nqualification/cell_system_audit_20261209_ef27/structural-widening/ENTRY_v1_to_v2.patch:6: trailing whitespace.\n+ \n",
+  "preserved_original_whitespace_paths": [
+    "qualification/cell_system_audit_20261209_ef27/ci-queue/DIAGNOSIS.zh-CN.md",
+    "qualification/cell_system_audit_20261209_ef27/head-symmetry-release/posthoc_functional_analysis/INDEPENDENT_REVIEW.zh-CN.md",
+    "qualification/cell_system_audit_20261209_ef27/head-width-submission/OFFICIAL_RESUME.stdout.txt",
+    "qualification/cell_system_audit_20261209_ef27/kaggle-collection/provider_guards_and_partial_manifest_read.txt",
+    "qualification/cell_system_audit_20261209_ef27/structural-widening/ENTRY_v1_to_v2.patch"
+  ],
+  "preserved_original_whitespace_note": "The original evidence copies preserve their bytes; full git diff --check warnings are reported rather than edited away.",
+  "authored_report_local_links_missing": [],
+  "formatter_entry": {
+    "command": [
+      "python3",
+      "scripts/format.py"
+    ],
+    "exit_code": 0,
+    "output": "No changed files need formatting. Use --all for a full repository check.",
+    "actual_just_fmt_on_remote_checkpoint": "exit 0 on exact published 22ed709e88e9502e098bb3a80c4c89a29b7e680a; source remained clean; see ACTUAL_FMT_22ed709.json"
+  },
+  "behavioral_tests_for_documentation_rerun": false
+}

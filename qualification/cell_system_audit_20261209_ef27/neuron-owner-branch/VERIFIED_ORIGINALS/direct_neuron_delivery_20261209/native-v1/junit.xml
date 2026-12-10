@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nextest-run" tests="11" skipped="0" failures="0" errors="0" uuid="83d941f7-c053-4e0d-97ca-314930e9cbca" timestamp="2026-12-08T21:26:49.328-05:00" time="48.375">
+    <testsuite name="codex-hepta-infer-worker-host" tests="7" skipped="0" errors="0" failures="0">
+        <testcase name="final_use_authorizer::neuron::tests::exact_neuron_operation_reaches_original_worker_once" classname="codex-hepta-infer-worker-host" timestamp="2026-12-08T21:26:49.413-05:00" time="0.919"/>
+        <testcase name="neuron_microbatch::readout::controlled_tests::direct_process_tests::changed_plan_fails_direct_delivery_before_handoff_or_claim" classname="codex-hepta-infer-worker-host" timestamp="2026-12-08T21:26:50.353-05:00" time="4.785"/>
+        <testcase name="neuron_microbatch::readout::controlled_tests::direct_process_tests::one_shot_service_preserves_an_occupied_name_and_cleans_up_after_accept_timeout" classname="codex-hepta-infer-worker-host" timestamp="2026-12-08T21:26:55.138-05:00" time="15.119"/>
+        <testcase name="neuron_microbatch::readout::controlled_tests::direct_process_tests::ordinary_worker_receives_from_the_actual_service_then_cold_owner_rejects_replay" classname="codex-hepta-infer-worker-host" timestamp="2026-12-08T21:27:10.258-05:00" time="19.186"/>
+        <testcase name="neuron_microbatch::readout::controlled_tests::envelope_delivery_tests::delivery_never_extends_the_controlled_owners_live_window" classname="codex-hepta-infer-worker-host" timestamp="2026-12-08T21:27:29.455-05:00" time="0.309"/>
+        <testcase name="neuron_microbatch::readout::controlled_tests::envelope_delivery_tests::delivery_of_pinned_bytes_precedes_one_original_numeric_effect" classname="codex-hepta-infer-worker-host" timestamp="2026-12-08T21:27:29.764-05:00" time="4.052"/>
+        <testcase name="neuron_microbatch::readout::controlled_tests::envelope_delivery_tests::delivery_requires_private_regular_source_and_exact_publication" classname="codex-hepta-infer-worker-host" timestamp="2026-12-08T21:27:33.817-05:00" time="0.225"/>
+    </testsuite>
+    <testsuite name="codex-hepta-infer-worker-host::final_use_process" tests="1" skipped="0" errors="0" failures="0">
+        <testcase name="linux_connected_peer_is_bound_before_and_after_grant_exchange" classname="codex-hepta-infer-worker-host::final_use_process" timestamp="2026-12-08T21:27:34.042-05:00" time="3.613"/>
+    </testsuite>
+    <testsuite name="codex-hepta-infer-worker-host::bin/hepta-infer-worker" tests="3" skipped="0" errors="0" failures="0">
+        <testcase name="cli::tests::complete_invocation_is_parsed_before_external_io" classname="codex-hepta-infer-worker-host::bin/hepta-infer-worker" timestamp="2026-12-08T21:27:37.669-05:00" time="0.004"/>
+        <testcase name="cli::tests::local_research_requires_its_own_absolute_task_config" classname="codex-hepta-infer-worker-host::bin/hepta-infer-worker" timestamp="2026-12-08T21:27:37.681-05:00" time="0.003"/>
+        <testcase name="cli::tests::missing_required_arguments_and_invalid_flags_fail_during_parsing" classname="codex-hepta-infer-worker-host::bin/hepta-infer-worker" timestamp="2026-12-08T21:27:37.696-05:00" time="0.004"/>
+    </testsuite>
+</testsuites>

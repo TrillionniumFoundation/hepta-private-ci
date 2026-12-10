@@ -1,0 +1,412 @@
+{
+  "adoption_authority": false,
+  "archive": {
+    "all_regular_members_equal_extracted_bytes": true,
+    "directory_count": 6,
+    "member_count": 43,
+    "regular_file_count": 37
+  },
+  "cases": [
+    {
+      "common_fresh_logits_max_abs_error": 5.551115123125783e-17,
+      "continuation": [
+        {
+          "T_moments_image_residual": 0.0,
+          "T_moments_logit_difference": 0.003098301953658289,
+          "T_moments_parameter_difference": 0.0011428205715988404,
+          "common_parameter_error": 2.7755575615628914e-17,
+          "raw_moments_image_residual": 0.0,
+          "raw_moments_logit_difference": 0.002673776994535304,
+          "raw_moments_parameter_difference": 0.0015316541079438417,
+          "step": 1
+        },
+        {
+          "T_moments_image_residual": 0.0,
+          "T_moments_logit_difference": 0.005764690731947797,
+          "T_moments_parameter_difference": 0.0022130898549907463,
+          "common_parameter_error": 2.7755575615628914e-17,
+          "raw_moments_image_residual": 0.0,
+          "raw_moments_logit_difference": 0.004923556725890954,
+          "raw_moments_parameter_difference": 0.0028978882208424983,
+          "step": 2
+        }
+      ],
+      "initial_logits_max_abs_error": 2.7755575615628914e-17,
+      "initial_state_max_abs_error": 0.0,
+      "kind": "gru",
+      "midstream_logits_max_abs_error": 2.7755575615628914e-17,
+      "midstream_state_max_abs_error": 0.0,
+      "negative_controls": {
+        "missing_Wy_average_compensation": 0.7109774531091219,
+        "wide_raw_copied_moments": 0.004923556725890954,
+        "wide_same_T_moments": 0.005764690731947797,
+        "zero_extra_hidden_coordinates": 0.13668856196611773
+      },
+      "parameter_counts": {
+        "constrained_independent": 139,
+        "narrow": 139,
+        "wide": 403
+      },
+      "seed": 41,
+      "status": "passed"
+    },
+    {
+      "common_fresh_logits_max_abs_error": 1.1102230246251565e-16,
+      "continuation": [
+        {
+          "T_moments_image_residual": 0.0,
+          "T_moments_logit_difference": 0.002706670730471268,
+          "T_moments_parameter_difference": 0.001101207433524612,
+          "common_parameter_error": 8.673617379884035e-19,
+          "raw_moments_image_residual": 0.0,
+          "raw_moments_logit_difference": 0.0034748013552953205,
+          "raw_moments_parameter_difference": 0.0015409883967767435,
+          "step": 1
+        },
+        {
+          "T_moments_image_residual": 0.0,
+          "T_moments_logit_difference": 0.0045504002669947,
+          "T_moments_parameter_difference": 0.0023059900987609846,
+          "common_parameter_error": 6.938893903907228e-18,
+          "raw_moments_image_residual": 0.0,
+          "raw_moments_logit_difference": 0.006551725544825984,
+          "raw_moments_parameter_difference": 0.002949493637325291,
+          "step": 2
+        }
+      ],
+      "initial_logits_max_abs_error": 1.1102230246251565e-16,
+      "initial_state_max_abs_error": 0.0,
+      "kind": "gru",
+      "midstream_logits_max_abs_error": 2.7755575615628914e-17,
+      "midstream_state_max_abs_error": 0.0,
+      "negative_controls": {
+        "missing_Wy_average_compensation": 0.4958031518110667,
+        "wide_raw_copied_moments": 0.006551725544825984,
+        "wide_same_T_moments": 0.0045504002669947,
+        "zero_extra_hidden_coordinates": 0.0489254753844964
+      },
+      "parameter_counts": {
+        "constrained_independent": 139,
+        "narrow": 139,
+        "wide": 403
+      },
+      "seed": 67,
+      "status": "passed"
+    },
+    {
+      "common_fresh_logits_max_abs_error": 5.551115123125783e-17,
+      "continuation": [
+        {
+          "T_moments_image_residual": 0.0,
+          "T_moments_logit_difference": 0.004506404332809577,
+          "T_moments_parameter_difference": 0.00101309459464273,
+          "common_parameter_error": 1.734723475976807e-18,
+          "raw_moments_image_residual": 0.0,
+          "raw_moments_logit_difference": 0.005626263936563292,
+          "raw_moments_parameter_difference": 0.0014780965607295166,
+          "step": 1
+        },
+        {
+          "T_moments_image_residual": 0.0,
+          "T_moments_logit_difference": 0.007897801598680254,
+          "T_moments_parameter_difference": 0.002156694656963741,
+          "common_parameter_error": 1.734723475976807e-18,
+          "raw_moments_image_residual": 0.0,
+          "raw_moments_logit_difference": 0.01008587549521811,
+          "raw_moments_parameter_difference": 0.0028554163330758754,
+          "step": 2
+        }
+      ],
+      "initial_logits_max_abs_error": 1.1102230246251565e-16,
+      "initial_state_max_abs_error": 0.0,
+      "kind": "diag_ssm",
+      "midstream_logits_max_abs_error": 1.1102230246251565e-16,
+      "midstream_state_max_abs_error": 0.0,
+      "negative_controls": {
+        "missing_Wy_average_compensation": 0.9275628415040537,
+        "wide_raw_copied_moments": 0.01008587549521811,
+        "wide_same_T_moments": 0.007897801598680254,
+        "zero_extra_hidden_coordinates": 0.07377085895469443
+      },
+      "parameter_counts": {
+        "constrained_independent": 63,
+        "narrow": 63,
+        "wide": 155
+      },
+      "seed": 41,
+      "status": "passed"
+    },
+    {
+      "common_fresh_logits_max_abs_error": 1.1102230246251565e-16,
+      "continuation": [
+        {
+          "T_moments_image_residual": 0.0,
+          "T_moments_logit_difference": 0.00584935968180525,
+          "T_moments_parameter_difference": 0.0011250563878416053,
+          "common_parameter_error": 1.3877787807814457e-17,
+          "raw_moments_image_residual": 0.0,
+          "raw_moments_logit_difference": 0.0064186474264290305,
+          "raw_moments_parameter_difference": 0.0015820071487878812,
+          "step": 1
+        },
+        {
+          "T_moments_image_residual": 0.0,
+          "T_moments_logit_difference": 0.012339494479480129,
+          "T_moments_parameter_difference": 0.0022848275668124196,
+          "common_parameter_error": 1.3877787807814457e-17,
+          "raw_moments_image_residual": 0.0,
+          "raw_moments_logit_difference": 0.013171200457612053,
+          "raw_moments_parameter_difference": 0.002934567350839301,
+          "step": 2
+        }
+      ],
+      "initial_logits_max_abs_error": 1.1102230246251565e-16,
+      "initial_state_max_abs_error": 0.0,
+      "kind": "diag_ssm",
+      "midstream_logits_max_abs_error": 1.1102230246251565e-16,
+      "midstream_state_max_abs_error": 0.0,
+      "negative_controls": {
+        "missing_Wy_average_compensation": 1.0296433931259865,
+        "wide_raw_copied_moments": 0.013171200457612053,
+        "wide_same_T_moments": 0.012339494479480129,
+        "zero_extra_hidden_coordinates": 0.10655166527428905
+      },
+      "parameter_counts": {
+        "constrained_independent": 63,
+        "narrow": 63,
+        "wide": 155
+      },
+      "seed": 67,
+      "status": "passed"
+    },
+    {
+      "common_fresh_logits_max_abs_error": 3.3306690738754696e-16,
+      "continuation": [
+        {
+          "T_moments_image_residual": 0.0,
+          "T_moments_logit_difference": 0.0034581936133774027,
+          "T_moments_parameter_difference": 0.0011342724825967945,
+          "common_parameter_error": 1.1102230246251565e-16,
+          "raw_moments_image_residual": 0.0,
+          "raw_moments_logit_difference": 0.004266598690004897,
+          "raw_moments_parameter_difference": 0.0015789205782935564,
+          "step": 1
+        },
+        {
+          "T_moments_image_residual": 0.0,
+          "T_moments_logit_difference": 0.006682226702119043,
+          "T_moments_parameter_difference": 0.002293776780008583,
+          "common_parameter_error": 1.1102230246251565e-16,
+          "raw_moments_image_residual": 0.0,
+          "raw_moments_logit_difference": 0.008477889625835067,
+          "raw_moments_parameter_difference": 0.0029857757731941714,
+          "step": 2
+        }
+      ],
+      "initial_logits_max_abs_error": 2.220446049250313e-16,
+      "initial_state_max_abs_error": 2.220446049250313e-16,
+      "kind": "cfc",
+      "midstream_logits_max_abs_error": 1.1102230246251565e-16,
+      "midstream_state_max_abs_error": 1.1102230246251565e-16,
+      "negative_controls": {
+        "missing_Wy_average_compensation": 0.7456606848433117,
+        "wide_raw_copied_moments": 0.008477889625835067,
+        "wide_same_T_moments": 0.006682226702119043,
+        "zero_extra_hidden_coordinates": 0.09243395928924092
+      },
+      "parameter_counts": {
+        "constrained_independent": 171,
+        "narrow": 171,
+        "wide": 499
+      },
+      "seed": 41,
+      "status": "passed"
+    },
+    {
+      "common_fresh_logits_max_abs_error": 2.220446049250313e-16,
+      "continuation": [
+        {
+          "T_moments_image_residual": 0.0,
+          "T_moments_logit_difference": 0.005025400608681091,
+          "T_moments_parameter_difference": 0.0010643416250464,
+          "common_parameter_error": 5.551115123125783e-17,
+          "raw_moments_image_residual": 0.0,
+          "raw_moments_logit_difference": 0.007558546226676233,
+          "raw_moments_parameter_difference": 0.0014868509849876588,
+          "step": 1
+        },
+        {
+          "T_moments_image_residual": 0.0,
+          "T_moments_logit_difference": 0.008900432683071835,
+          "T_moments_parameter_difference": 0.0021724562163719097,
+          "common_parameter_error": 5.551115123125783e-17,
+          "raw_moments_image_residual": 0.0,
+          "raw_moments_logit_difference": 0.01162176760127731,
+          "raw_moments_parameter_difference": 0.0027331307954426842,
+          "step": 2
+        }
+      ],
+      "initial_logits_max_abs_error": 1.1102230246251565e-16,
+      "initial_state_max_abs_error": 1.6653345369377348e-16,
+      "kind": "cfc",
+      "midstream_logits_max_abs_error": 2.220446049250313e-16,
+      "midstream_state_max_abs_error": 1.6653345369377348e-16,
+      "negative_controls": {
+        "missing_Wy_average_compensation": 1.09583136699868,
+        "wide_raw_copied_moments": 0.01162176760127731,
+        "wide_same_T_moments": 0.008900432683071835,
+        "zero_extra_hidden_coordinates": 0.14594826355190893
+      },
+      "parameter_counts": {
+        "constrained_independent": 171,
+        "narrow": 171,
+        "wide": 499
+      },
+      "seed": 67,
+      "status": "passed"
+    }
+  ],
+  "ci_approval_authority": false,
+  "cost": {
+    "launcher_plus_reaped_worker_cpu_seconds": "0.802379222",
+    "launcher_process_cpu_seconds": 0.114399222,
+    "launcher_wall_seconds": 0.8268817109999986,
+    "reaped_worker_system_cpu_seconds": 0.0469,
+    "reaped_worker_user_cpu_seconds": 0.64108,
+    "scope": "Launcher through child reap; worker CPU separately measured; excludes final outer tar creation and remote transport.",
+    "warning": "Worker process CPU is a nested measurement; do not add it to the launcher plus reaped-worker total.",
+    "worker_process_cpu_seconds": 0.622679288,
+    "worker_wall_seconds": 0.6279575749999822
+  },
+  "counts": {
+    "bptt_accounting_basis": "Every non-carrier step explicitly archives actual source loss_and_grads and fit_step recomputes it; each common narrow pullback step uses one actual wide BPTT, then GradientCarrier returns archived pulled gradients inside original narrow Adam.",
+    "direct_observe_calls": 876,
+    "direct_predict_calls": 954,
+    "direct_source_bptt": 60,
+    "independent_scientific_tasks": 0,
+    "narrow_adam_steps_including_gradient_carrier": 36,
+    "narrow_source_bptt": 48,
+    "nested_source_bptt_from_noncarrier_fit_steps": 48,
+    "owner_adoptions": 0,
+    "physical_adam_steps": 60,
+    "returned_loss_exact_equal": 60,
+    "saved_loss_matches_fit": 60,
+    "software_cell_splits": 0,
+    "total_source_bptt": 108,
+    "wide_adam_steps": 24,
+    "wide_source_bptt": 60,
+    "wrapper_state_rebindings": 0
+  },
+  "environment": {
+    "cpu_affinity": [
+      0
+    ],
+    "numpy": "2.4.6",
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "repository_numpy_pin": "2.3.5",
+    "repository_numpy_pin_satisfied": false
+  },
+  "files": [
+    {
+      "bytes": 737378,
+      "path": "colab-evidence-v2.tar.gz",
+      "sha256": "5b97b8ebdd269aa4b9f93c90154c8696891b586ea4c2caa46468eec48868ce7d"
+    },
+    {
+      "bytes": 804061,
+      "path": "READONLY_VERIFICATION_v2.json",
+      "sha256": "7cb6210ed9e7fba97a55232626c412e675a571e72bdac7919300ffd49bf67769"
+    },
+    {
+      "bytes": 107963,
+      "path": "colab_collected_v2/structural-widening-attempt/launcher_source.py",
+      "sha256": "bfe1f865142f97072a5919c9c18535cf44f1638cb9012a378eb9d634f80c56e4"
+    },
+    {
+      "bytes": 4762,
+      "path": "colab_collected_v2/structural-widening-attempt/protocol.json",
+      "sha256": "f56ea7c2967b5d41a20ce422f0d0838e33a6f5965feaa2802cdcfa8cdaa9f150"
+    },
+    {
+      "bytes": 23773,
+      "path": "colab_collected_v2/structural-widening-attempt/source_manifest.json",
+      "sha256": "62bbb1ef1b3dec44233423fc5889430730a536e07936038c5a9f5f12a7100b0e"
+    },
+    {
+      "bytes": 26076,
+      "path": "colab_collected_v2/structural-widening-attempt/run_job.py",
+      "sha256": "e9adc87e8d4428e3dd9cc06957e68f36c5b0cd0752e961763219c647e418023e"
+    },
+    {
+      "bytes": 19343,
+      "path": "colab_collected_v2/structural-widening-attempt/verify_artifacts.py",
+      "sha256": "ef8b03423ecd42adb1238066bb4f4e98002ecb9373075a1447a958193fff57eb"
+    },
+    {
+      "bytes": 2543,
+      "path": "colab_collected_v2/structural-widening-attempt/LAUNCH.json",
+      "sha256": "246c8fc573ce408d3469f97500452fbc84f5c9ca0c7fbe16508b410cb84fb2d4"
+    },
+    {
+      "bytes": 202268,
+      "path": "colab_collected_v2/structural-widening-attempt/output/RESULT.json",
+      "sha256": "505f563dce996490cb5bfe8a3b25f7b2b13c6f69b9fb7132e678a1669953f75d"
+    },
+    {
+      "bytes": 23583,
+      "path": "colab_collected_v2/structural-widening-attempt/output/training_ledger.json",
+      "sha256": "792380e1be5a0b64faaea4dd608dc8545a2e98cc3c505045a5200d1211cf1b1d"
+    },
+    {
+      "bytes": 1092,
+      "path": "colab_collected_v2/structural-widening-attempt/output/calls.json",
+      "sha256": "df1776484f5d284dcdf76cd7c6b22312387f1874184d298c1796082b0c867848"
+    }
+  ],
+  "independent_verifier": {
+    "check_count": 4015,
+    "decimal_adam_steps_verified": 60,
+    "decimal_precision": 70,
+    "environment": {
+      "numpy": "2.3.5",
+      "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+    },
+    "failure_count": 0,
+    "local_model_calls": 0,
+    "local_model_imports": 0,
+    "local_optimizer_executions": 0,
+    "maximum_absolute_errors": {
+      "clone_symmetry_record": 0.0,
+      "common_reference": 1.1102230246251565e-16,
+      "common_wide_map": 0.0,
+      "cutover_state": 0.0,
+      "decimal_adam": 2.220446049250313e-16,
+      "fresh_replay_logits": 3.3306690738754696e-16,
+      "initial_logits": 2.220446049250313e-16,
+      "initial_map": 0.0,
+      "initial_moment_arm": 0.0,
+      "initial_state": 2.220446049250313e-16,
+      "input_map": 0.0,
+      "midstream_logits": 2.220446049250313e-16,
+      "midstream_state": 1.6653345369377348e-16,
+      "negative_difference_record": 0.0,
+      "negative_max_record": 0.0,
+      "parent_unchanged": 0.0,
+      "parent_warm_link": 0.0,
+      "pullback_reference": 5.551115123125783e-17,
+      "pullback_scatter": 0.0
+    }
+  },
+  "merge_authority": false,
+  "ordinary_wide_adam_image_T_residual_max": 0.0,
+  "schema": "hepta.structural-widening-independent-summary.v1",
+  "scope": "Numerical kernel inheritance observation, not independent scientific task evidence or repository CI qualification. Read-only source/provenance and archived-array arithmetic; no new product model execution.",
+  "source_ref": "60f4d38498221be8083edd5e7ab19b8c7fcc8de8",
+  "status": "passed",
+  "worker": {
+    "case_count": 6,
+    "check_count": 654,
+    "failed_checks": 0,
+    "status": "passed"
+  }
+}

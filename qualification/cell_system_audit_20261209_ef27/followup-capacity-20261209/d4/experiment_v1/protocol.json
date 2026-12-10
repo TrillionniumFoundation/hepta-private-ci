@@ -1,0 +1,250 @@
+{
+  "actions": [
+    [
+      0,
+      0
+    ],
+    [
+      0.25,
+      0
+    ],
+    [
+      0,
+      0.25
+    ],
+    [
+      -0.25,
+      -0.25
+    ]
+  ],
+  "actual_finite_difference_method": "Strict interval enclosure of saved source FD minus the real-reference Jacobian; separately enclose reference endpoint FD minus Jacobian. The prose third-derivative inequality is a derivation, not an implemented acceptance gate.",
+  "analytic_third_derivative_gate_executed": false,
+  "archive_root": "recurrent-history-readout-attempt",
+  "arms": [
+    {
+      "D": false,
+      "E": false,
+      "name": "none"
+    },
+    {
+      "D": true,
+      "E": false,
+      "name": "D_only"
+    },
+    {
+      "D": false,
+      "E": true,
+      "name": "E_only"
+    },
+    {
+      "D": true,
+      "E": true,
+      "name": "D_plus_E"
+    }
+  ],
+  "cold_readout_fixture": {
+    "Wy_first_two_columns": 0,
+    "Wy_third_column": 0.125,
+    "by": 0
+  },
+  "dimensions": {
+    "action": 2,
+    "input": 4,
+    "output": 3,
+    "parent_hidden": 4,
+    "wide_hidden": 8
+  },
+  "environment": {
+    "gpu_required": false,
+    "numpy": "already provisioned; actual version/path recorded",
+    "numpy_pin_scope": "If versions differ, numerical mechanism observation only; no repository CI qualification",
+    "package_download": false,
+    "package_installation": false,
+    "python": ">=3.10",
+    "repository_numpy_pin": "2.3.5",
+    "threads": 1
+  },
+  "execution": {
+    "cleanup_scope": "POSIX new process group, timeout/output-limit/exception group kill and direct-child reap in source finally; escaped sessions are not claimed cleaned; worker creates no subprocess/session",
+    "executor": "unchanged scripts/hepta_ci_exec.py at source_ref",
+    "independent_verifier_remote_execution": false,
+    "maximum_stdout_bytes": 1048576,
+    "retry_policy": "none",
+    "worker_descendant_processes": 0,
+    "worker_dispatches": 1,
+    "worker_timeout_seconds": 60
+  },
+  "execution_status": "FROZEN_UNEXECUTED_CANDIDATE",
+  "forbidden_claims": [
+    "task utility improvement",
+    "RSI",
+    "full platform CI qualification",
+    "production adoption",
+    "warm optimizer migration",
+    "new independent scientific confirmation"
+  ],
+  "freeze_requirements": [
+    "independent interval implementation review",
+    "independent source and verifier review",
+    "external registration binding all final file hashes",
+    "outer launcher failure and full-cost accounting",
+    "root approval before execution"
+  ],
+  "independent_scientific_confirmation_samples": 0,
+  "kernel": "diag_ssm",
+  "numerical_acceptance": {
+    "budget_exhaustion": "report mathematical verification incomplete; never silently lower precision",
+    "composite_source_resolution_margin": 4,
+    "exp_reduced_abs_bound": 0.125,
+    "exp_taylor_order": 48,
+    "gradient_absolute_tolerance": 9.094947017729282e-13,
+    "initial_probe_absolute_tolerance": 1.4551915228366852e-11,
+    "interval_cpu_seconds_cap": 120,
+    "interval_grid_bits": 256,
+    "interval_operation_cap": 2000000,
+    "maximum_exp_argument_abs": 64,
+    "negative_control_margin": 4,
+    "optimizer_absolute_tolerance": 9.094947017729282e-13,
+    "qualification_tolerance_scope": "prospective finite-operand acceptance gates, not a global BLAS/libm error theorem",
+    "state_coordinate_noise_bounds": [
+      2.220446049250313e-16,
+      1.4551915228366852e-11,
+      5.960464477539063e-08
+    ],
+    "state_source_resolution_margin": 4,
+    "unit_roundoff": 1.1102230246251565e-16
+  },
+  "optimizer": {
+    "clip": 5.0,
+    "epsilon_in_unchanged_source": 1e-08,
+    "initial_m_v": 0,
+    "initial_steps": 0,
+    "learning_rate": 0.003
+  },
+  "perturbations": {
+    "A": "C.T/2",
+    "C": "[I4 I4]",
+    "D": "rho*K@K.T",
+    "E": "gamma*K@F",
+    "F_each_row": [
+      1,
+      -1,
+      0
+    ],
+    "K": "[I4;-I4]",
+    "gamma": 0.125,
+    "rho": "1+max_abs(A@U@C)"
+  },
+  "probe_factory": {
+    "dyadic_grid_bits": 24,
+    "maximum_abs_exact_projection": 1,
+    "maximum_abs_input": 1048576,
+    "minimum_exact_projection_pair_separation": 0.125,
+    "rule": "x=z*exact_Fraction_inverse(actual_parent_Wx); nearest dyadic grid, ties to even",
+    "singular_Wx_or_U_action": "archive failure; no seed, matrix or probe substitution",
+    "source_independent_samples": 0,
+    "z1": [
+      0.25,
+      0.5,
+      -0.25,
+      -0.5
+    ],
+    "z2": [
+      -0.25,
+      -0.5,
+      0.25,
+      0.5
+    ]
+  },
+  "registration_chain": {
+    "outer_registration": "REGISTRATION.json binds original WORKER_REGISTRATION SHA, source.py SHA and payload SHA after static generation",
+    "readonly_verifier_trust": "root-retained original WORKER_REGISTRATION and outer REGISTRATION, never collected self-report alone",
+    "worker_expected_registration_sha_source": "immutable launcher constant bound by original outer REGISTRATION",
+    "worker_registration": "WORKER_REGISTRATION.json binds worker/protocol/source projection/verifier/interval/docs; never binds itself or launcher"
+  },
+  "remote_execution_count": 0,
+  "schema": "hepta.diagonal-history-readout-protocol.v1",
+  "scientific_decisions": [
+    "EXECUTION_QUALIFIED: source identity, complete accounting, actual cold Adam, mappings and finite-operand gates",
+    "REAL_REFERENCE_HISTORY_RANK_8: strictly positive interval singular lower bound",
+    "SOURCE_RESOLVES_HISTORY_8: history lower >4*saved-stencil error norm and >4*largest control source-FD tail bound (reference tail plus its full FD error)",
+    "REAL_REFERENCE_READOUT_RANK_8: inverse midpoint bound minus interval radius is positive",
+    "SOURCE_RESOLVES_COMPOSITE_8: product of state/readout lower bounds >4*saved composite stencil error norm and >4*largest negative-control composite FD error norm",
+    "A valid negative or unresolved numerical result is collected, not retried with another seed or epsilon"
+  ],
+  "seed": 41,
+  "source_call_budget": {
+    "__init__": {
+      "calls": 2,
+      "examples": 0
+    },
+    "_coarsened_loss_and_gradient": {
+      "calls": 8,
+      "examples": 8
+    },
+    "_head": {
+      "calls": 34,
+      "examples": 300
+    },
+    "_step": {
+      "calls": 42,
+      "examples": 162
+    },
+    "fit_step": {
+      "calls": 4,
+      "examples": 0
+    },
+    "forward": {
+      "calls": 21,
+      "examples": 81
+    },
+    "initial_state": {
+      "calls": 21,
+      "examples": 0
+    },
+    "loss_and_grads": {
+      "calls": 8,
+      "examples": 8
+    },
+    "observe": {
+      "calls": 0,
+      "examples": 0
+    },
+    "predict_from_state": {
+      "calls": 13,
+      "examples": 219
+    }
+  },
+  "source_ref": "60f4d38498221be8083edd5e7ab19b8c7fcc8de8",
+  "stencil": {
+    "additional_head_queries": "one batch48 per arm: action1 all16 states, action2 all16, action3 all16",
+    "epsilon": 1.52587890625e-05,
+    "order": "history_coordinate_0_plus,0_minus,...,7_plus,7_minus",
+    "source_states_reused": true
+  },
+  "training": {
+    "action": [
+      0,
+      0
+    ],
+    "allowed": [
+      true,
+      false,
+      false
+    ],
+    "history": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  }
+}

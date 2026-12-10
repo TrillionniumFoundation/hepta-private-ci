@@ -1,0 +1,17 @@
+{
+  "schema": "hepta.audit-build-record-name.v1",
+  "original_copy_path": "qualification/cell_system_audit_20261209_ef27/state-migration/BUILD.json",
+  "curated_path": "qualification/cell_system_audit_20261209_ef27/state-migration/BUILD_RECORD.json",
+  "bytes": 483,
+  "sha256": "d7d5b7c386760462ad34d4846553f49ef2e7895b690261894e2727822e26f872",
+  "original_bytes_changed": false,
+  "reason": "Source formatter classifies all BUILD.* basenames as Bazel/Starlark; this artifact is JSON research build metadata. Give the curated copy an unambiguous metadata filename; original source and archive bytes remain unchanged.",
+  "first_format_entry": {
+    "command": [
+      "python3",
+      "scripts/format.py"
+    ],
+    "exit_code": 1,
+    "stderr": "==> Bazel/Starlark formatter failed\n$ dotslash /workspace/scratch/ef27b88c9cac/hepta-cell-audit-report/tools/buildifier -mode=fix -lint=off qualification/cell_system_audit_20261209_ef27/state-migration/BUILD.json\n[Errno 2] No such file or directory: 'dotslash'\nFormatting failed: Bazel/Starlark\n"
+  }
+}

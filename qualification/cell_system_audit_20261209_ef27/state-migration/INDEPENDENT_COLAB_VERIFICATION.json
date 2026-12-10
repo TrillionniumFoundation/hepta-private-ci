@@ -1,0 +1,527 @@
+{
+  "artifacts_modified": 0,
+  "checks": 2128,
+  "decimal_precision": 60,
+  "drift": {
+    "carry_bound_passed": true,
+    "head_bound_passed": true,
+    "head_lipschitz": 3.9804991700866132,
+    "identity_exact_equality": {
+      "bitwise_equal": false,
+      "numeric_exact_equal": false
+    },
+    "identity_maximum_absolute_error": 6.849447224677174e-17,
+    "maximum_carry_logit_error": 0.036456508309139934,
+    "maximum_carry_state_error": 0.057323565082431555,
+    "rho": 0.98,
+    "whole_replay_bound_passed": true
+  },
+  "exact_equality_reports": [
+    {
+      "checks": {
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": true,
+          "numeric_exact_equal": true
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": true,
+          "numeric_exact_equal": true
+        },
+        "state_equivariance": {
+          "bitwise_equal": true,
+          "numeric_exact_equal": true
+        }
+      },
+      "kind": "gru",
+      "seed": 41
+    },
+    {
+      "checks": {
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": true,
+          "numeric_exact_equal": true
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": true,
+          "numeric_exact_equal": true
+        },
+        "state_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        }
+      },
+      "kind": "gru",
+      "seed": 67
+    },
+    {
+      "checks": {
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": true,
+          "numeric_exact_equal": true
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        },
+        "state_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        }
+      },
+      "kind": "gru",
+      "seed": 101
+    },
+    {
+      "checks": {
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": true,
+          "numeric_exact_equal": true
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": true,
+          "numeric_exact_equal": true
+        },
+        "state_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        }
+      },
+      "kind": "gru",
+      "seed": 137
+    },
+    {
+      "checks": {
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        },
+        "state_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        }
+      },
+      "kind": "gru",
+      "seed": 173
+    },
+    {
+      "checks": {
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": true,
+          "numeric_exact_equal": true
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": true,
+          "numeric_exact_equal": true
+        },
+        "state_equivariance": {
+          "bitwise_equal": true,
+          "numeric_exact_equal": true
+        }
+      },
+      "kind": "diag_ssm",
+      "seed": 41
+    },
+    {
+      "checks": {
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": true,
+          "numeric_exact_equal": true
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": true,
+          "numeric_exact_equal": true
+        },
+        "state_equivariance": {
+          "bitwise_equal": true,
+          "numeric_exact_equal": true
+        }
+      },
+      "kind": "diag_ssm",
+      "seed": 67
+    },
+    {
+      "checks": {
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": true,
+          "numeric_exact_equal": true
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": true,
+          "numeric_exact_equal": true
+        },
+        "state_equivariance": {
+          "bitwise_equal": true,
+          "numeric_exact_equal": true
+        }
+      },
+      "kind": "diag_ssm",
+      "seed": 101
+    },
+    {
+      "checks": {
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": true,
+          "numeric_exact_equal": true
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": true,
+          "numeric_exact_equal": true
+        },
+        "state_equivariance": {
+          "bitwise_equal": true,
+          "numeric_exact_equal": true
+        }
+      },
+      "kind": "diag_ssm",
+      "seed": 137
+    },
+    {
+      "checks": {
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": true,
+          "numeric_exact_equal": true
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": true,
+          "numeric_exact_equal": true
+        },
+        "state_equivariance": {
+          "bitwise_equal": true,
+          "numeric_exact_equal": true
+        }
+      },
+      "kind": "diag_ssm",
+      "seed": 173
+    },
+    {
+      "checks": {
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        },
+        "state_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        }
+      },
+      "kind": "cfc",
+      "seed": 41
+    },
+    {
+      "checks": {
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": true,
+          "numeric_exact_equal": true
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": true,
+          "numeric_exact_equal": true
+        },
+        "state_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        }
+      },
+      "kind": "cfc",
+      "seed": 67
+    },
+    {
+      "checks": {
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        },
+        "state_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        }
+      },
+      "kind": "cfc",
+      "seed": 101
+    },
+    {
+      "checks": {
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        },
+        "state_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        }
+      },
+      "kind": "cfc",
+      "seed": 137
+    },
+    {
+      "checks": {
+        "output_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        },
+        "output_replay_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        },
+        "prefix_replay_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        },
+        "state_equivariance": {
+          "bitwise_equal": false,
+          "numeric_exact_equal": false
+        }
+      },
+      "kind": "cfc",
+      "seed": 173
+    }
+  ],
+  "failures": [],
+  "maximum_absolute_errors": {
+    "decimal_adam": 4.440892098500626e-16,
+    "gradient": 8.326672684688674e-17,
+    "parameter_mapping": 5.551115123125783e-17,
+    "trajectory": 1.6653345369377348e-16
+  },
+  "model_forward_calls": 0,
+  "model_imports": 0,
+  "negative_control_discrimination": {
+    "cfc": {
+      "reset_moments_and_step": {
+        "all_seeds_discriminating": true,
+        "maximum_absolute_difference": 0.005186466384431487,
+        "minimum_absolute_difference": 0.004444179889187716,
+        "predeclared_gate_passed": true,
+        "seeds_above_threshold": [
+          41,
+          67,
+          101,
+          137,
+          173
+        ]
+      },
+      "unmapped_hidden": {
+        "all_seeds_discriminating": true,
+        "maximum_absolute_difference": 0.8680581763409232,
+        "minimum_absolute_difference": 0.28667623968819644,
+        "predeclared_gate_passed": true,
+        "seeds_above_threshold": [
+          41,
+          67,
+          101,
+          137,
+          173
+        ]
+      },
+      "unmapped_moments": {
+        "all_seeds_discriminating": true,
+        "maximum_absolute_difference": 0.005435466751397722,
+        "minimum_absolute_difference": 0.005315755010904588,
+        "predeclared_gate_passed": true,
+        "seeds_above_threshold": [
+          41,
+          67,
+          101,
+          137,
+          173
+        ]
+      },
+      "zero_hidden": {
+        "all_seeds_discriminating": true,
+        "maximum_absolute_difference": 0.5002665707270647,
+        "minimum_absolute_difference": 0.1824105661808897,
+        "predeclared_gate_passed": true,
+        "seeds_above_threshold": [
+          41,
+          67,
+          101,
+          137,
+          173
+        ]
+      }
+    },
+    "diag_ssm": {
+      "reset_moments_and_step": {
+        "all_seeds_discriminating": true,
+        "maximum_absolute_difference": 0.004495039340505363,
+        "minimum_absolute_difference": 0.0003468487565996565,
+        "predeclared_gate_passed": true,
+        "seeds_above_threshold": [
+          41,
+          67,
+          101,
+          137,
+          173
+        ]
+      },
+      "unmapped_hidden": {
+        "all_seeds_discriminating": true,
+        "maximum_absolute_difference": 0.4276025815379646,
+        "minimum_absolute_difference": 0.053668713753812436,
+        "predeclared_gate_passed": true,
+        "seeds_above_threshold": [
+          41,
+          67,
+          101,
+          137,
+          173
+        ]
+      },
+      "unmapped_moments": {
+        "all_seeds_discriminating": true,
+        "maximum_absolute_difference": 0.005433686510900315,
+        "minimum_absolute_difference": 0.005117860026767618,
+        "predeclared_gate_passed": true,
+        "seeds_above_threshold": [
+          41,
+          67,
+          101,
+          137,
+          173
+        ]
+      },
+      "zero_hidden": {
+        "all_seeds_discriminating": true,
+        "maximum_absolute_difference": 0.2916280318383541,
+        "minimum_absolute_difference": 0.08297131072315767,
+        "predeclared_gate_passed": true,
+        "seeds_above_threshold": [
+          41,
+          67,
+          101,
+          137,
+          173
+        ]
+      }
+    },
+    "gru": {
+      "reset_moments_and_step": {
+        "all_seeds_discriminating": true,
+        "maximum_absolute_difference": 0.005108711741790062,
+        "minimum_absolute_difference": 0.0010366293997012554,
+        "predeclared_gate_passed": true,
+        "seeds_above_threshold": [
+          41,
+          67,
+          101,
+          137,
+          173
+        ]
+      },
+      "unmapped_hidden": {
+        "all_seeds_discriminating": true,
+        "maximum_absolute_difference": 0.5133165139018708,
+        "minimum_absolute_difference": 0.11583757443706844,
+        "predeclared_gate_passed": true,
+        "seeds_above_threshold": [
+          41,
+          67,
+          101,
+          137,
+          173
+        ]
+      },
+      "unmapped_moments": {
+        "all_seeds_discriminating": true,
+        "maximum_absolute_difference": 0.005440284539353857,
+        "minimum_absolute_difference": 0.005330141271365399,
+        "predeclared_gate_passed": true,
+        "seeds_above_threshold": [
+          41,
+          67,
+          101,
+          137,
+          173
+        ]
+      },
+      "zero_hidden": {
+        "all_seeds_discriminating": true,
+        "maximum_absolute_difference": 0.3790940183484567,
+        "minimum_absolute_difference": 0.05591472925256541,
+        "predeclared_gate_passed": true,
+        "seeds_above_threshold": [
+          41,
+          67,
+          101,
+          137,
+          173
+        ]
+      }
+    }
+  },
+  "optimizer_steps": 0,
+  "passed": true,
+  "schema": "hepta.temporal-coordinate-readonly-verification.v1"
+}

@@ -1,0 +1,109 @@
+"""Read archived CD NPY bytes and exact pair minors; no model imports or calls."""
+from pathlib import Path
+from fractions import Fraction
+import ast
+import hashlib
+import io
+import itertools
+import json
+import math
+import struct
+import tarfile
+import time
+import zipfile
+
+ROOT = Path(__file__).resolve().parent
+ARCHIVE_SHA = "5dd20f9f16f69b18c71e3f279561e506cff1d470739eed109a7333af8e7e54c5"
+MODEL_SHA = "cc0ede61a20e7b37cfa45ce375068395670da2166c8a3aec7a3a9a27dbf993aa"
+TAR_ROOT = "recurrent-symmetry-release-attempt"
+started_cpu, started_wall = time.process_time(), time.perf_counter()
+raw = (ROOT / "CD_ORIGINAL.tar.gz").read_bytes()
+assert hashlib.sha256(raw).hexdigest() == ARCHIVE_SHA
+with tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz") as tar:
+    arrays_bytes = tar.extractfile(TAR_ROOT + "/output/arrays.npz").read()
+    model_bytes = tar.extractfile(TAR_ROOT + "/vendor/scripts/hepta_pred1/models.py").read()
+assert hashlib.sha256(model_bytes).hexdigest() == MODEL_SHA
+
+def read_array(z, name):
+    data = z.read(name + ".npy")
+    assert data[:6] == b"\x93NUMPY" and data[6] in (1, 2)
+    width = 2 if data[6] == 1 else 4
+    size = struct.unpack("<H" if width == 2 else "<I", data[8:8+width])[0]
+    offset = 8 + width + size
+    header = ast.literal_eval(data[8+width:offset].decode("latin1"))
+    assert header["descr"] == "<f8" and not header["fortran_order"]
+    n = math.prod(header["shape"])
+    assert len(data) - offset == 8*n
+    values = struct.unpack("<" + "d"*n, data[offset:])
+    assert all(math.isfinite(x) for x in values)
+    return header["shape"], values, hashlib.sha256(data).hexdigest()
+
+def exact(v):
+    value = Fraction(v)
+    return {"numerator": str(value.numerator), "denominator": str(value.denominator)}
+
+arms = []
+with zipfile.ZipFile(io.BytesIO(arrays_bytes)) as z:
+    assert len(z.namelist()) == len(set(z.namelist()))
+    for arm in ("zero", "active"):
+        name = "diag_ssm__" + arm
+        before, after = name + "__before__p__", name + "__after__p__"
+        shape, wh, wh_sha = read_array(z, after + "Wh")
+        assert shape == (10, 8)
+        assert z.read(before+"Wh.npy") == z.read(after+"Wh.npy")
+        rows = [list(map(Fraction, wh[i*8:(i+1)*8])) for i in range(8)]
+        assert all(row[j] == row[j+4] for row in rows for j in range(4))
+        B = [row[:4] for row in rows]
+        shape, decay, decay_sha = read_array(z, after + "decay")
+        assert shape == (8,)
+        assert z.read(before+"decay.npy") == z.read(after+"decay.npy")
+        assert all(decay[i] == decay[i+4] for i in range(4))
+        assert len(set(decay[:4])) == 4
+        pairs = []
+        for i in range(4):
+            minors = []
+            for j, k in itertools.combinations(range(4), 2):
+                d = B[i][j]*B[i+4][k] - B[i][k]*B[i+4][j]
+                if d:
+                    minors.append({"columns_zero_based": [j,k], "determinant": exact(d),
+                                   "approximation": float(d)})
+            rank = 2 if minors else (1 if any(B[i]+B[i+4]) else 0)
+            pairs.append({"rows_zero_based":[i,i+4], "exact_pair_rank":rank,
+                          "nonzero_minor_count":len(minors),
+                          "first_nonzero_minor":minors[0] if minors else None})
+        arms.append({
+            "arm":arm, "Wh_npy_sha256":wh_sha, "decay_npy_sha256":decay_sha,
+            "Wh_and_decay_unchanged_after_original_training":True,
+            "paired_head_columns_equal":True, "decay_pairs_equal":True,
+            "distinct_decay_parameters":4,
+            "decay_values_first_four":[exact(x) for x in decay[:4]],
+            "B_exact_dyadic_rows":[[exact(x) for x in row] for row in B],
+            "eigenspace_pair_checks":pairs,
+            "real_reference_four_time_internal_preactivation_rank":sum(x["exact_pair_rank"] for x in pairs)
+        })
+record = {
+    "schema":"hepta.dynamic-observability-archived-algebra.v1",
+    "raw_archive_sha256":ARCHIVE_SHA,
+    "raw_archive_bytes":len(raw),
+    "arrays_npz_sha256":hashlib.sha256(arrays_bytes).hexdigest(),
+    "source_model_sha256":MODEL_SHA,
+    "review_script_sha256":hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+    "source_ref":"60f4d38498221be8083edd5e7ab19b8c7fcc8de8",
+    "arms":arms,
+    "mathematical_scope":"The archived dyadic decay values define alpha=sigmoid(decay) in the real reference. Strict monotonicity gives four distinct alpha values; no approximate exp/rank threshold is used. Four-time internal preactivation observability rank equals the sum of the four exact eigenspace pair ranks.",
+    "limits":[
+        "Not final logits or probabilities; no head-query inversion was evaluated.",
+        "Not a claim that all eight-dimensional states are reachable from the original three-dimensional history input.",
+        "No condition-number or finite-precision robustness bound was evaluated.",
+        "Four observation times are sufficient; this record makes no minimal-horizon claim.",
+        "Future inputs and actions must be known/common and their forced response removed, and weights must remain frozen."
+    ],
+    "new_model_imports":0,"new_model_calls":0,"new_optimizer_steps":0,
+    "independent_scientific_confirmation_samples":0,
+    "review_cpu_seconds":time.process_time()-started_cpu,
+    "review_wall_seconds":time.perf_counter()-started_wall
+}
+with (ROOT / "ARCHIVED_ALGEBRA.json").open("x") as handle:
+    json.dump(record, handle, ensure_ascii=False, indent=2)
+    handle.write("\n")
+print(json.dumps({"arms":[{"arm":a["arm"],"four_time_internal_rank":a["real_reference_four_time_internal_preactivation_rank"]} for a in arms],"model_calls":0,"optimizer_steps":0,"output":str(ROOT/"ARCHIVED_ALGEBRA.json")}))

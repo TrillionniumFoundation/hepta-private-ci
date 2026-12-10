@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.handoff-full-project-v3-originals.v1",
+  "files": [
+    {
+      "name": "native-agentd-project-v3.result.json",
+      "bytes": 134657,
+      "sha256": "270927d215c79f24898297b699fc25cc33a31c1be85c85d8754c2e56be073202"
+    },
+    {
+      "name": "native-agentd-project-v3.junit.xml",
+      "bytes": 91331,
+      "sha256": "f7481355ff676f7911c99f8330b5700a5daac25c27d542fafe68105b2c5be28c"
+    },
+    {
+      "name": "native-agentd-project-v3-tests.stderr",
+      "bytes": 246652,
+      "sha256": "7735063c50a5129eb58e48a5d08dacfeb685c3826dcb81afa37f2209b8e96b14"
+    },
+    {
+      "name": "native-agentd-project-v3-tests.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "native-agentd-project-v3-cli-build.stderr",
+      "bytes": 64255,
+      "sha256": "5c8dfa6658902ba8012d35b499b6e23c5d75f80ab936b9906917c4be4731cb2f"
+    },
+    {
+      "name": "native-agentd-project-v3-cli-build.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "junit_attributes": {
+    "name": "nextest-run",
+    "tests": "406",
+    "skipped": "0",
+    "failures": "3",
+    "errors": "0",
+    "uuid": "f5760d4f-bf74-433d-937f-c486fa9494aa",
+    "timestamp": "2026-12-09T09:23:35.025-05:00",
+    "time": "413.948"
+  },
+  "failed": [
+    {
+      "name": {
+        "name": "dense_cell_head_publication_one_fit_current_shadow_and_refusals",
+        "classname": "codex-hepta-agentd::cell_head_artifact_publication",
+        "timestamp": "2026-12-09T09:27:03.514-05:00",
+        "time": "6.329"
+      },
+      "failure": {
+        "message": "Error: Authority(\"Unavailable\")",
+        "type": "test failure with exit code 101"
+      },
+      "text": "Error: Authority(\"Unavailable\")"
+    },
+    {
+      "name": {
+        "name": "five_real_agents_survive_one_automation_store_failure_without_peer_stall",
+        "classname": "codex-hepta-agentd::cognitive_product_e2e",
+        "timestamp": "2026-12-09T09:27:18.590-05:00",
+        "time": "29.277"
+      },
+      "failure": {
+        "message": "Error: agentd protocol error: agentd returned an invalid bounded response frame",
+        "type": "test failure with exit code 101"
+      },
+      "text": "Error: agentd protocol error: agentd returned an invalid bounded response frame"
+    },
+    {
+      "name": {
+        "name": "five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_changes",
+        "classname": "codex-hepta-agentd::supervisord_product_e2e",
+        "timestamp": "2026-12-09T09:29:55.090-05:00",
+        "time": "33.882"
+      },
+      "failure": {
+        "message": "Error: invalid supervisor value: supervisord returned an invalid bounded response",
+        "type": "test failure with exit code 101"
+      },
+      "text": "Error: invalid supervisor value: supervisord returned an invalid bounded response"
+    }
+  ],
+  "reported_nextest_skips_outside_run": 9,
+  "worker_wrapper_exit_does_not_override_inner_test_exit": true
+}

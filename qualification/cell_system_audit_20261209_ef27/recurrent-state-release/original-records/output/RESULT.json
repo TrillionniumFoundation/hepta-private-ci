@@ -1,0 +1,5477 @@
+{
+  "actual_binary_literal_ratios": {
+    "R_m": 1.0000000000000002,
+    "R_v": 0.9999999999999991
+  },
+  "adoption_authority": false,
+  "arms": [
+    {
+      "arm": "zero",
+      "bias_bounds": {},
+      "budgets": {
+        "adam": 5.847105172164076e-14,
+        "gradient": 4.0851460558238565e-13,
+        "maximum": 1.054267240199491,
+        "maximum_matrix_column_abs_sum": 3.0694167061504753,
+        "probe": 6.147254541556774e-10,
+        "state_head_row_abs_sum": 2.194073308118286
+      },
+      "fresh_state_clone_gap": 0.0,
+      "kind": "gru",
+      "name": "gru__zero",
+      "negative_bias_budget": 2.4510888029153494e-07,
+      "negative_state_budget": 2.451089087985095e-07,
+      "rho": 1.4604617488507303,
+      "status": "completed"
+    },
+    {
+      "arm": "active",
+      "bias_bounds": {
+        "bn": {
+          "minimum_b_lower": 0.0029999993306263194,
+          "minimum_observed_gap": 0.005999999068024167
+        }
+      },
+      "budgets": {
+        "adam": 8.310290404840384e-14,
+        "gradient": 1.814485768330744e-12,
+        "maximum": 1.9209234977014606,
+        "maximum_matrix_column_abs_sum": 12.508060898271475,
+        "probe": 8.775358379710496e-08,
+        "state_head_row_abs_sum": 13.187009427296775
+      },
+      "fresh_state_clone_gap": 0.001613643440779257,
+      "kind": "gru",
+      "name": "gru__active",
+      "negative_bias_budget": 1.0886916272042547e-06,
+      "negative_state_budget": 1.0886916557112292e-06,
+      "rho": 1.4604617488507303,
+      "status": "completed",
+      "worst_control_state_budget": 2.1773831167096762e-06
+    },
+    {
+      "arm": "null",
+      "bias_bounds": {},
+      "budgets": {
+        "adam": 8.310290404840384e-14,
+        "gradient": 1.622215192998895e-12,
+        "maximum": 1.9209234977014606,
+        "maximum_matrix_column_abs_sum": 12.508060898271475,
+        "probe": 8.775358379710496e-08,
+        "state_head_row_abs_sum": 11.683693990805843
+      },
+      "fresh_state_clone_gap": 1.0842021724855044e-19,
+      "kind": "gru",
+      "name": "gru__null",
+      "negative_bias_budget": 9.733292820051453e-07,
+      "negative_state_budget": 9.733293105121198e-07,
+      "rho": 1.4604617488507303,
+      "status": "completed"
+    },
+    {
+      "arm": "balanced",
+      "bias_bounds": {},
+      "budgets": {
+        "adam": 8.310290404840384e-14,
+        "gradient": 3.628971536661488e-12,
+        "maximum": 1.9209234977014606,
+        "maximum_matrix_column_abs_sum": 12.508060898271475,
+        "probe": 8.775358379710496e-08,
+        "state_head_row_abs_sum": 13.187009427296775
+      },
+      "fresh_state_clone_gap": 1.1196935927744993e-12,
+      "kind": "gru",
+      "name": "gru__balanced",
+      "negative_bias_budget": 2.1773830882027015e-06,
+      "negative_state_budget": 2.1773831167096762e-06,
+      "rho": 1.4604617488507303,
+      "status": "completed"
+    },
+    {
+      "arm": "zero",
+      "bias_bounds": {},
+      "budgets": {
+        "adam": 1.3911916022694768e-13,
+        "gradient": 3.518123591189349e-13,
+        "maximum": 3.8918202981106256,
+        "maximum_matrix_column_abs_sum": 2.265916450602819,
+        "probe": 4.0182200469252425e-10,
+        "state_head_row_abs_sum": 1.7507326552643754
+      },
+      "fresh_state_clone_gap": 0.0,
+      "kind": "diag_ssm",
+      "name": "diag_ssm__zero",
+      "negative_bias_budget": 2.1108769370968143e-07,
+      "negative_state_budget": 2.1108772221665598e-07,
+      "rho": 1.4314689355768304,
+      "status": "completed"
+    },
+    {
+      "arm": "active",
+      "bias_bounds": {
+        "bx": {
+          "minimum_b_lower": 0.0029999909998878783,
+          "minimum_observed_gap": 0.00599998742074341
+        }
+      },
+      "budgets": {
+        "adam": 1.3911916022694768e-13,
+        "gradient": 1.691701483194318e-12,
+        "maximum": 3.8918202981106256,
+        "maximum_matrix_column_abs_sum": 12.591973508935764,
+        "probe": 1.2054342096292432e-07,
+        "state_head_row_abs_sum": 12.226989877318772
+      },
+      "fresh_state_clone_gap": 0.00299999074738696,
+      "kind": "diag_ssm",
+      "name": "diag_ssm__active",
+      "negative_bias_budget": 1.0150211681549115e-06,
+      "negative_state_budget": 1.015021196661886e-06,
+      "rho": 1.4314689355768304,
+      "status": "completed",
+      "worst_control_state_budget": 2.030042086578477e-06
+    },
+    {
+      "arm": "null",
+      "bias_bounds": {},
+      "budgets": {
+        "adam": 1.3911916022694768e-13,
+        "gradient": 1.5925502816790265e-12,
+        "maximum": 3.8918202981106256,
+        "maximum_matrix_column_abs_sum": 12.591973508935764,
+        "probe": 1.2054342096292432e-07,
+        "state_head_row_abs_sum": 11.451751484614643
+      },
+      "fresh_state_clone_gap": 2.168404344971009e-19,
+      "kind": "diag_ssm",
+      "name": "diag_ssm__null",
+      "negative_bias_budget": 9.555304472457368e-07,
+      "negative_state_budget": 9.555304757527113e-07,
+      "rho": 1.4314689355768304,
+      "status": "completed"
+    },
+    {
+      "arm": "balanced",
+      "bias_bounds": {},
+      "budgets": {
+        "adam": 1.3911916022694768e-13,
+        "gradient": 3.383402966388636e-12,
+        "maximum": 3.8918202981106256,
+        "maximum_matrix_column_abs_sum": 12.591973508935764,
+        "probe": 1.2054342096292432e-07,
+        "state_head_row_abs_sum": 12.226989877318772
+      },
+      "fresh_state_clone_gap": 2.081668168283274e-12,
+      "kind": "diag_ssm",
+      "name": "diag_ssm__balanced",
+      "negative_bias_budget": 2.0300420580715022e-06,
+      "negative_state_budget": 2.030042086578477e-06,
+      "rho": 1.4314689355768304,
+      "status": "completed"
+    },
+    {
+      "arm": "zero",
+      "bias_bounds": {},
+      "budgets": {
+        "adam": 5.346311418792298e-14,
+        "gradient": 3.7414846511578006e-13,
+        "maximum": 0.8780661026155422,
+        "maximum_matrix_column_abs_sum": 3.4122661711041276,
+        "probe": 8.192017020219058e-10,
+        "state_head_row_abs_sum": 1.925373069577386
+      },
+      "fresh_state_clone_gap": 0.0,
+      "kind": "cfc",
+      "name": "cfc__zero",
+      "negative_bias_budget": 2.2448918599569647e-07,
+      "negative_state_budget": 2.2448921450267102e-07,
+      "rho": 1.362533444759722,
+      "status": "completed"
+    },
+    {
+      "arm": "active",
+      "bias_bounds": {
+        "bf1": {
+          "minimum_b_lower": 0.0029999996399225092,
+          "minimum_observed_gap": 0.005999999468499486
+        },
+        "bf2": {
+          "minimum_b_lower": 0.0029999996399225092,
+          "minimum_observed_gap": 0.005999999468499486
+        }
+      },
+      "budgets": {
+        "adam": 7.753632444062992e-14,
+        "gradient": 1.6280254146920131e-12,
+        "maximum": 1.7250668895194439,
+        "maximum_matrix_column_abs_sum": 11.93776457171622,
+        "probe": 7.135104995935967e-08,
+        "state_head_row_abs_sum": 11.729122657910123
+      },
+      "fresh_state_clone_gap": 0.005999981471605248,
+      "kind": "cfc",
+      "name": "cfc__active",
+      "negative_bias_budget": 9.76815403887857e-07,
+      "negative_state_budget": 9.768154323948315e-07,
+      "rho": 1.362533444759722,
+      "status": "completed",
+      "worst_control_state_budget": 1.95363068121004e-06
+    },
+    {
+      "arm": "null",
+      "bias_bounds": {},
+      "budgets": {
+        "adam": 7.753632444062992e-14,
+        "gradient": 1.5220167600589615e-12,
+        "maximum": 1.7250668895194439,
+        "maximum_matrix_column_abs_sum": 11.93776457171622,
+        "probe": 7.135104995935967e-08,
+        "state_head_row_abs_sum": 10.900267558077775
+      },
+      "fresh_state_clone_gap": 4.336808689942018e-19,
+      "kind": "cfc",
+      "name": "cfc__null",
+      "negative_bias_budget": 9.13210211108026e-07,
+      "negative_state_budget": 9.132102396150005e-07,
+      "rho": 1.362533444759722,
+      "status": "completed"
+    },
+    {
+      "arm": "balanced",
+      "bias_bounds": {},
+      "budgets": {
+        "adam": 7.753632444062992e-14,
+        "gradient": 3.2560508293840263e-12,
+        "maximum": 1.7250668895194439,
+        "maximum_matrix_column_abs_sum": 11.93776457171622,
+        "probe": 7.135104995935967e-08,
+        "state_head_row_abs_sum": 11.729122657910123
+      },
+      "fresh_state_clone_gap": 8.326672673133097e-12,
+      "kind": "cfc",
+      "name": "cfc__balanced",
+      "negative_bias_budget": 1.9536306527030653e-06,
+      "negative_state_budget": 1.95363068121004e-06,
+      "rho": 1.362533444759722,
+      "status": "completed"
+    }
+  ],
+  "checks": [
+    {
+      "name": "gru:positive_exact_dyadic_rho_margin",
+      "passed": true,
+      "rho_gap_denominator": 9007199254740992,
+      "rho_gap_numerator": 9007199254740991,
+      "rounded_U_addition_budget": 1.2971506081267234e-15
+    },
+    {
+      "name": "gru:D_precedes_any_BPTT",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru:C_D:zero",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru:C_D:active",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru:C_D:null",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru:D_null_JT",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru:null_is_nonzero",
+      "passed": true
+    },
+    {
+      "name": "gru:parameter_counts",
+      "passed": true
+    },
+    {
+      "absolute_budget": 6.147254541556774e-10,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:initial_history_logits",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 6.147254541556774e-10,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:initial_history_states",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 6.147254541556774e-10,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:initial_embedded_logits",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__zero:gradient:cache_losses",
+      "passed": true
+    },
+    {
+      "name": "gru__zero:finite_eligible",
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.192922973512071e-13,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "name": "gru__zero:nonzero_loss",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "name": "gru__zero:nonzero_by_gradient",
+      "passed": true
+    },
+    {
+      "absolute_budget": 4.0851460558238565e-13,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:analytic_gradient:Wz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 4.0851460558238565e-13,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:analytic_gradient:Uz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 4.0851460558238565e-13,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:analytic_gradient:bz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 4.0851460558238565e-13,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:analytic_gradient:Wr",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 4.0851460558238565e-13,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:analytic_gradient:Ur",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 4.0851460558238565e-13,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:analytic_gradient:br",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 4.0851460558238565e-13,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:analytic_gradient:Wn",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 4.0851460558238565e-13,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:analytic_gradient:Un",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 4.0851460558238565e-13,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 1.734723475976807e-18,
+      "name": "gru__zero:analytic_gradient:bn",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 4.0851460558238565e-13,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:analytic_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 4.0851460558238565e-13,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:analytic_gradient:bh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 4.0851460558238565e-13,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:analytic_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 4.0851460558238565e-13,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:analytic_gradient:by",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__zero:fit:cache_losses",
+      "passed": true
+    },
+    {
+      "name": "gru__zero:physical_one_step",
+      "passed": true
+    },
+    {
+      "name": "gru__zero:same_actual_fit_loss",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:actual_fit_gradient:Wz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__zero:actual_fit_gradient_bytes:Wz",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:zero_other_gradient:Wz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__zero:unchanged_parameter_bytes:Wz",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:actual_fit_gradient:Uz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__zero:actual_fit_gradient_bytes:Uz",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:zero_other_gradient:Uz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__zero:unchanged_parameter_bytes:Uz",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:actual_fit_gradient:bz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__zero:actual_fit_gradient_bytes:bz",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:zero_other_gradient:bz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__zero:unchanged_parameter_bytes:bz",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:actual_fit_gradient:Wr",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__zero:actual_fit_gradient_bytes:Wr",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:zero_other_gradient:Wr",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__zero:unchanged_parameter_bytes:Wr",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:actual_fit_gradient:Ur",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__zero:actual_fit_gradient_bytes:Ur",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:zero_other_gradient:Ur",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__zero:unchanged_parameter_bytes:Ur",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:actual_fit_gradient:br",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__zero:actual_fit_gradient_bytes:br",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:zero_other_gradient:br",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__zero:unchanged_parameter_bytes:br",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:actual_fit_gradient:Wn",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__zero:actual_fit_gradient_bytes:Wn",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:zero_other_gradient:Wn",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__zero:unchanged_parameter_bytes:Wn",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:actual_fit_gradient:Un",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__zero:actual_fit_gradient_bytes:Un",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:zero_other_gradient:Un",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__zero:unchanged_parameter_bytes:Un",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:actual_fit_gradient:bn",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__zero:actual_fit_gradient_bytes:bn",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:actual_fit_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__zero:actual_fit_gradient_bytes:Wh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:zero_other_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__zero:unchanged_parameter_bytes:Wh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:actual_fit_gradient:bh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__zero:actual_fit_gradient_bytes:bh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:actual_fit_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__zero:actual_fit_gradient_bytes:Wy",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:zero_other_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__zero:unchanged_parameter_bytes:Wy",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:actual_fit_gradient:by",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__zero:actual_fit_gradient_bytes:by",
+      "passed": true
+    },
+    {
+      "absolute_budget": 2.4510888029153494e-07,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:negative_bias_clones:bn",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 2.451089087985095e-07,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__zero:negative_state_clones",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 8.775358379710496e-08,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 2.0816681711721685e-17,
+      "name": "gru__active:initial_history_logits",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 8.775358379710496e-08,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:initial_history_states",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 8.775358379710496e-08,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 2.7755575615628914e-17,
+      "name": "gru__active:initial_embedded_logits",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "name": "gru__active:gradient:cache_losses",
+      "passed": true
+    },
+    {
+      "name": "gru__active:finite_eligible",
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.192922973512071e-13,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "name": "gru__active:nonzero_loss",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "name": "gru__active:nonzero_by_gradient",
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.814485768330744e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:analytic_gradient:Wz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.814485768330744e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:analytic_gradient:Uz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.814485768330744e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:analytic_gradient:bz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.814485768330744e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:analytic_gradient:Wr",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.814485768330744e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:analytic_gradient:Ur",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.814485768330744e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:analytic_gradient:br",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.814485768330744e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:analytic_gradient:Wn",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.814485768330744e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:analytic_gradient:Un",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.814485768330744e-12,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 1.3877787807814457e-17,
+      "name": "gru__active:analytic_gradient:bn",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.814485768330744e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:analytic_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.814485768330744e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:analytic_gradient:bh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.814485768330744e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:analytic_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.814485768330744e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:analytic_gradient:by",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__active:fit:cache_losses",
+      "passed": true
+    },
+    {
+      "name": "gru__active:physical_one_step",
+      "passed": true
+    },
+    {
+      "name": "gru__active:same_actual_fit_loss",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:actual_fit_gradient:Wz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__active:actual_fit_gradient_bytes:Wz",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:zero_other_gradient:Wz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__active:unchanged_parameter_bytes:Wz",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:actual_fit_gradient:Uz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__active:actual_fit_gradient_bytes:Uz",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:zero_other_gradient:Uz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__active:unchanged_parameter_bytes:Uz",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:actual_fit_gradient:bz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__active:actual_fit_gradient_bytes:bz",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:zero_other_gradient:bz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__active:unchanged_parameter_bytes:bz",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:actual_fit_gradient:Wr",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__active:actual_fit_gradient_bytes:Wr",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:zero_other_gradient:Wr",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__active:unchanged_parameter_bytes:Wr",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:actual_fit_gradient:Ur",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__active:actual_fit_gradient_bytes:Ur",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:zero_other_gradient:Ur",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__active:unchanged_parameter_bytes:Ur",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:actual_fit_gradient:br",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__active:actual_fit_gradient_bytes:br",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:zero_other_gradient:br",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__active:unchanged_parameter_bytes:br",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:actual_fit_gradient:Wn",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__active:actual_fit_gradient_bytes:Wn",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:zero_other_gradient:Wn",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__active:unchanged_parameter_bytes:Wn",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:actual_fit_gradient:Un",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__active:actual_fit_gradient_bytes:Un",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:zero_other_gradient:Un",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__active:unchanged_parameter_bytes:Un",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:actual_fit_gradient:bn",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__active:actual_fit_gradient_bytes:bn",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:actual_fit_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__active:actual_fit_gradient_bytes:Wh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:zero_other_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__active:unchanged_parameter_bytes:Wh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:actual_fit_gradient:bh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__active:actual_fit_gradient_bytes:bh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:actual_fit_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__active:actual_fit_gradient_bytes:Wy",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:zero_other_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__active:unchanged_parameter_bytes:Wy",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__active:actual_fit_gradient:by",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__active:actual_fit_gradient_bytes:by",
+      "passed": true
+    },
+    {
+      "name": "gru__active:positive_gradient_margin:bn",
+      "passed": true
+    },
+    {
+      "name": "gru__active:positive_bias_margin:bn",
+      "passed": true
+    },
+    {
+      "name": "gru__active:positive_state_margin",
+      "passed": true
+    },
+    {
+      "name": "gru__active:margin_exceeds_control_budget",
+      "passed": true
+    },
+    {
+      "absolute_budget": 8.775358379710496e-08,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 2.0816681711721685e-17,
+      "name": "gru__null:initial_history_logits",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 8.775358379710496e-08,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:initial_history_states",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 8.775358379710496e-08,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 2.7755575615628914e-17,
+      "name": "gru__null:initial_embedded_logits",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "name": "gru__null:gradient:cache_losses",
+      "passed": true
+    },
+    {
+      "name": "gru__null:finite_eligible",
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.192922973512071e-13,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "name": "gru__null:nonzero_loss",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "name": "gru__null:nonzero_by_gradient",
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.622215192998895e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:analytic_gradient:Wz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.622215192998895e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:analytic_gradient:Uz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.622215192998895e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:analytic_gradient:bz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.622215192998895e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:analytic_gradient:Wr",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.622215192998895e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:analytic_gradient:Ur",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.622215192998895e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:analytic_gradient:br",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.622215192998895e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:analytic_gradient:Wn",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.622215192998895e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:analytic_gradient:Un",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.622215192998895e-12,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 7.806255641895632e-18,
+      "name": "gru__null:analytic_gradient:bn",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.622215192998895e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:analytic_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.622215192998895e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:analytic_gradient:bh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.622215192998895e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:analytic_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.622215192998895e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:analytic_gradient:by",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__null:fit:cache_losses",
+      "passed": true
+    },
+    {
+      "name": "gru__null:physical_one_step",
+      "passed": true
+    },
+    {
+      "name": "gru__null:same_actual_fit_loss",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:actual_fit_gradient:Wz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__null:actual_fit_gradient_bytes:Wz",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:zero_other_gradient:Wz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__null:unchanged_parameter_bytes:Wz",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:actual_fit_gradient:Uz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__null:actual_fit_gradient_bytes:Uz",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:zero_other_gradient:Uz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__null:unchanged_parameter_bytes:Uz",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:actual_fit_gradient:bz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__null:actual_fit_gradient_bytes:bz",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:zero_other_gradient:bz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__null:unchanged_parameter_bytes:bz",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:actual_fit_gradient:Wr",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__null:actual_fit_gradient_bytes:Wr",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:zero_other_gradient:Wr",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__null:unchanged_parameter_bytes:Wr",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:actual_fit_gradient:Ur",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__null:actual_fit_gradient_bytes:Ur",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:zero_other_gradient:Ur",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__null:unchanged_parameter_bytes:Ur",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:actual_fit_gradient:br",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__null:actual_fit_gradient_bytes:br",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:zero_other_gradient:br",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__null:unchanged_parameter_bytes:br",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:actual_fit_gradient:Wn",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__null:actual_fit_gradient_bytes:Wn",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:zero_other_gradient:Wn",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__null:unchanged_parameter_bytes:Wn",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:actual_fit_gradient:Un",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__null:actual_fit_gradient_bytes:Un",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:zero_other_gradient:Un",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__null:unchanged_parameter_bytes:Un",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:actual_fit_gradient:bn",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__null:actual_fit_gradient_bytes:bn",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:actual_fit_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__null:actual_fit_gradient_bytes:Wh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:zero_other_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__null:unchanged_parameter_bytes:Wh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:actual_fit_gradient:bh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__null:actual_fit_gradient_bytes:bh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:actual_fit_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__null:actual_fit_gradient_bytes:Wy",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:zero_other_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__null:unchanged_parameter_bytes:Wy",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__null:actual_fit_gradient:by",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__null:actual_fit_gradient_bytes:by",
+      "passed": true
+    },
+    {
+      "absolute_budget": 9.733292820051453e-07,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 4.336808689942018e-19,
+      "name": "gru__null:negative_bias_clones:bn",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 9.733293105121198e-07,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 1.0842021724855044e-19,
+      "name": "gru__null:negative_state_clones",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 8.775358379710496e-08,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 2.0816681711721685e-17,
+      "name": "gru__balanced:initial_history_logits",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 8.775358379710496e-08,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:initial_history_states",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 8.775358379710496e-08,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 2.7755575615628914e-17,
+      "name": "gru__balanced:initial_embedded_logits",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:gradient:cache_losses",
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:finite_eligible",
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.192922973512071e-13,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "name": "gru__balanced:nonzero_loss",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:nonzero_by_gradient",
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.628971536661488e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:analytic_gradient:Wz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.628971536661488e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:analytic_gradient:Uz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.628971536661488e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:analytic_gradient:bz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.628971536661488e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:analytic_gradient:Wr",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.628971536661488e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:analytic_gradient:Ur",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.628971536661488e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:analytic_gradient:br",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.628971536661488e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:analytic_gradient:Wn",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.628971536661488e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:analytic_gradient:Un",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.628971536661488e-12,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 6.938893903907228e-18,
+      "name": "gru__balanced:analytic_gradient:bn",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.628971536661488e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:analytic_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.628971536661488e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:analytic_gradient:bh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.628971536661488e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:analytic_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.628971536661488e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:analytic_gradient:by",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:fit:cache_losses",
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:physical_one_step",
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:same_actual_fit_loss",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:actual_fit_gradient:Wz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:actual_fit_gradient_bytes:Wz",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:zero_other_gradient:Wz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:unchanged_parameter_bytes:Wz",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:actual_fit_gradient:Uz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:actual_fit_gradient_bytes:Uz",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:zero_other_gradient:Uz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:unchanged_parameter_bytes:Uz",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:actual_fit_gradient:bz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:actual_fit_gradient_bytes:bz",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:zero_other_gradient:bz",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:unchanged_parameter_bytes:bz",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:actual_fit_gradient:Wr",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:actual_fit_gradient_bytes:Wr",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:zero_other_gradient:Wr",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:unchanged_parameter_bytes:Wr",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:actual_fit_gradient:Ur",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:actual_fit_gradient_bytes:Ur",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:zero_other_gradient:Ur",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:unchanged_parameter_bytes:Ur",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:actual_fit_gradient:br",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:actual_fit_gradient_bytes:br",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:zero_other_gradient:br",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:unchanged_parameter_bytes:br",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:actual_fit_gradient:Wn",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:actual_fit_gradient_bytes:Wn",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:zero_other_gradient:Wn",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:unchanged_parameter_bytes:Wn",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:actual_fit_gradient:Un",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:actual_fit_gradient_bytes:Un",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:zero_other_gradient:Un",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:unchanged_parameter_bytes:Un",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:actual_fit_gradient:bn",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:actual_fit_gradient_bytes:bn",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:actual_fit_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:actual_fit_gradient_bytes:Wh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:zero_other_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:unchanged_parameter_bytes:Wh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:actual_fit_gradient:bh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:actual_fit_gradient_bytes:bh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:actual_fit_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:actual_fit_gradient_bytes:Wy",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:zero_other_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:unchanged_parameter_bytes:Wy",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "gru__balanced:actual_fit_gradient:by",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "gru__balanced:actual_fit_gradient_bytes:by",
+      "passed": true
+    },
+    {
+      "absolute_budget": 2.1773830882027015e-06,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 4.1633363394554435e-12,
+      "name": "gru__balanced:negative_bias_clones:bn",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 2.1773831167096762e-06,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 1.1196935927744993e-12,
+      "name": "gru__balanced:negative_state_clones",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:p:Wz",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:p:Uz",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:p:bz",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:p:Wr",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:p:Ur",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:p:br",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:p:Wn",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:p:Un",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:p:bn",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:p:Wh",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:p:bh",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:p:Wy",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:p:by",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:m:Wz",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:m:Uz",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:m:bz",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:m:Wr",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:m:Ur",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:m:br",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:m:Wn",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:m:Un",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:m:bn",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:m:Wh",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:m:bh",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:m:Wy",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:m:by",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:v:Wz",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:v:Uz",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:v:bz",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:v:Wr",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:v:Ur",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:v:br",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:v:Wn",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:v:Un",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:v:bn",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:v:Wh",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:v:bh",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:v:Wy",
+      "passed": true
+    },
+    {
+      "name": "gru:parent_unchanged:v:by",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm:positive_exact_dyadic_rho_margin",
+      "passed": true,
+      "rho_gap_denominator": 18014398509481984,
+      "rho_gap_numerator": 18014398509481985,
+      "rounded_U_addition_budget": 1.2713998170504502e-15
+    },
+    {
+      "name": "diag_ssm:D_precedes_any_BPTT",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm:C_D:zero",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm:C_D:active",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm:C_D:null",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm:D_null_JT",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm:null_is_nonzero",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm:parameter_counts",
+      "passed": true
+    },
+    {
+      "absolute_budget": 4.0182200469252425e-10,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__zero:initial_history_logits",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 4.0182200469252425e-10,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__zero:initial_history_states",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 4.0182200469252425e-10,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__zero:initial_embedded_logits",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__zero:gradient:cache_losses",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__zero:finite_eligible",
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.192922973512071e-13,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "name": "diag_ssm__zero:nonzero_loss",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__zero:nonzero_by_gradient",
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.518123591189349e-13,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__zero:analytic_gradient:Wx",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.518123591189349e-13,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 1.734723475976807e-18,
+      "name": "diag_ssm__zero:analytic_gradient:bx",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.518123591189349e-13,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__zero:analytic_gradient:decay",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.518123591189349e-13,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__zero:analytic_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.518123591189349e-13,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__zero:analytic_gradient:bh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.518123591189349e-13,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__zero:analytic_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.518123591189349e-13,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__zero:analytic_gradient:by",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__zero:fit:cache_losses",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__zero:physical_one_step",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__zero:same_actual_fit_loss",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__zero:actual_fit_gradient:Wx",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__zero:actual_fit_gradient_bytes:Wx",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__zero:zero_other_gradient:Wx",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__zero:unchanged_parameter_bytes:Wx",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__zero:actual_fit_gradient:bx",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__zero:actual_fit_gradient_bytes:bx",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__zero:actual_fit_gradient:decay",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__zero:actual_fit_gradient_bytes:decay",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__zero:zero_other_gradient:decay",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__zero:unchanged_parameter_bytes:decay",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__zero:actual_fit_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__zero:actual_fit_gradient_bytes:Wh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__zero:zero_other_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__zero:unchanged_parameter_bytes:Wh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__zero:actual_fit_gradient:bh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__zero:actual_fit_gradient_bytes:bh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__zero:actual_fit_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__zero:actual_fit_gradient_bytes:Wy",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__zero:zero_other_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__zero:unchanged_parameter_bytes:Wy",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__zero:actual_fit_gradient:by",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__zero:actual_fit_gradient_bytes:by",
+      "passed": true
+    },
+    {
+      "absolute_budget": 2.1108769370968143e-07,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__zero:negative_bias_clones:bx",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 2.1108772221665598e-07,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__zero:negative_state_clones",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.2054342096292432e-07,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 6.938893903907228e-18,
+      "name": "diag_ssm__active:initial_history_logits",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.2054342096292432e-07,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__active:initial_history_states",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.2054342096292432e-07,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 1.3877787807814457e-17,
+      "name": "diag_ssm__active:initial_embedded_logits",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__active:gradient:cache_losses",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__active:finite_eligible",
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.192922973512071e-13,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "name": "diag_ssm__active:nonzero_loss",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__active:nonzero_by_gradient",
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.691701483194318e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__active:analytic_gradient:Wx",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.691701483194318e-12,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 1.3877787807814457e-17,
+      "name": "diag_ssm__active:analytic_gradient:bx",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.691701483194318e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__active:analytic_gradient:decay",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.691701483194318e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__active:analytic_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.691701483194318e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__active:analytic_gradient:bh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.691701483194318e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__active:analytic_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.691701483194318e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__active:analytic_gradient:by",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__active:fit:cache_losses",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__active:physical_one_step",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__active:same_actual_fit_loss",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__active:actual_fit_gradient:Wx",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__active:actual_fit_gradient_bytes:Wx",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__active:zero_other_gradient:Wx",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__active:unchanged_parameter_bytes:Wx",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__active:actual_fit_gradient:bx",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__active:actual_fit_gradient_bytes:bx",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__active:actual_fit_gradient:decay",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__active:actual_fit_gradient_bytes:decay",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__active:zero_other_gradient:decay",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__active:unchanged_parameter_bytes:decay",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__active:actual_fit_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__active:actual_fit_gradient_bytes:Wh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__active:zero_other_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__active:unchanged_parameter_bytes:Wh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__active:actual_fit_gradient:bh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__active:actual_fit_gradient_bytes:bh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__active:actual_fit_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__active:actual_fit_gradient_bytes:Wy",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__active:zero_other_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__active:unchanged_parameter_bytes:Wy",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__active:actual_fit_gradient:by",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__active:actual_fit_gradient_bytes:by",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__active:positive_gradient_margin:bx",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__active:positive_bias_margin:bx",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__active:positive_state_margin",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__active:margin_exceeds_control_budget",
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.2054342096292432e-07,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 6.938893903907228e-18,
+      "name": "diag_ssm__null:initial_history_logits",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.2054342096292432e-07,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__null:initial_history_states",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.2054342096292432e-07,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 1.3877787807814457e-17,
+      "name": "diag_ssm__null:initial_embedded_logits",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__null:gradient:cache_losses",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__null:finite_eligible",
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.192922973512071e-13,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "name": "diag_ssm__null:nonzero_loss",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__null:nonzero_by_gradient",
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.5925502816790265e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__null:analytic_gradient:Wx",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.5925502816790265e-12,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 1.5612511283791264e-17,
+      "name": "diag_ssm__null:analytic_gradient:bx",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.5925502816790265e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__null:analytic_gradient:decay",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.5925502816790265e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__null:analytic_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.5925502816790265e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__null:analytic_gradient:bh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.5925502816790265e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__null:analytic_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.5925502816790265e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__null:analytic_gradient:by",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__null:fit:cache_losses",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__null:physical_one_step",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__null:same_actual_fit_loss",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__null:actual_fit_gradient:Wx",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__null:actual_fit_gradient_bytes:Wx",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__null:zero_other_gradient:Wx",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__null:unchanged_parameter_bytes:Wx",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__null:actual_fit_gradient:bx",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__null:actual_fit_gradient_bytes:bx",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__null:actual_fit_gradient:decay",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__null:actual_fit_gradient_bytes:decay",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__null:zero_other_gradient:decay",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__null:unchanged_parameter_bytes:decay",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__null:actual_fit_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__null:actual_fit_gradient_bytes:Wh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__null:zero_other_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__null:unchanged_parameter_bytes:Wh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__null:actual_fit_gradient:bh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__null:actual_fit_gradient_bytes:bh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__null:actual_fit_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__null:actual_fit_gradient_bytes:Wy",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__null:zero_other_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__null:unchanged_parameter_bytes:Wy",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__null:actual_fit_gradient:by",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__null:actual_fit_gradient_bytes:by",
+      "passed": true
+    },
+    {
+      "absolute_budget": 9.555304472457368e-07,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 4.336808689942018e-19,
+      "name": "diag_ssm__null:negative_bias_clones:bx",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 9.555304757527113e-07,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 2.168404344971009e-19,
+      "name": "diag_ssm__null:negative_state_clones",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.2054342096292432e-07,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 6.938893903907228e-18,
+      "name": "diag_ssm__balanced:initial_history_logits",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.2054342096292432e-07,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__balanced:initial_history_states",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.2054342096292432e-07,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 1.3877787807814457e-17,
+      "name": "diag_ssm__balanced:initial_embedded_logits",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__balanced:gradient:cache_losses",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__balanced:finite_eligible",
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.192922973512071e-13,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "name": "diag_ssm__balanced:nonzero_loss",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__balanced:nonzero_by_gradient",
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.383402966388636e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__balanced:analytic_gradient:Wx",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.383402966388636e-12,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 1.3877787807814457e-17,
+      "name": "diag_ssm__balanced:analytic_gradient:bx",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.383402966388636e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__balanced:analytic_gradient:decay",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.383402966388636e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__balanced:analytic_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.383402966388636e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__balanced:analytic_gradient:bh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.383402966388636e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__balanced:analytic_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.383402966388636e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__balanced:analytic_gradient:by",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__balanced:fit:cache_losses",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__balanced:physical_one_step",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__balanced:same_actual_fit_loss",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__balanced:actual_fit_gradient:Wx",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__balanced:actual_fit_gradient_bytes:Wx",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__balanced:zero_other_gradient:Wx",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__balanced:unchanged_parameter_bytes:Wx",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__balanced:actual_fit_gradient:bx",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__balanced:actual_fit_gradient_bytes:bx",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__balanced:actual_fit_gradient:decay",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__balanced:actual_fit_gradient_bytes:decay",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__balanced:zero_other_gradient:decay",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__balanced:unchanged_parameter_bytes:decay",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__balanced:actual_fit_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__balanced:actual_fit_gradient_bytes:Wh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__balanced:zero_other_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__balanced:unchanged_parameter_bytes:Wh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__balanced:actual_fit_gradient:bh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__balanced:actual_fit_gradient_bytes:bh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__balanced:actual_fit_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__balanced:actual_fit_gradient_bytes:Wy",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__balanced:zero_other_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__balanced:unchanged_parameter_bytes:Wy",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "diag_ssm__balanced:actual_fit_gradient:by",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm__balanced:actual_fit_gradient_bytes:by",
+      "passed": true
+    },
+    {
+      "absolute_budget": 2.0300420580715022e-06,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 4.163336336566548e-12,
+      "name": "diag_ssm__balanced:negative_bias_clones:bx",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 2.030042086578477e-06,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 2.081668168283274e-12,
+      "name": "diag_ssm__balanced:negative_state_clones",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "name": "diag_ssm:parent_unchanged:p:Wx",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm:parent_unchanged:p:bx",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm:parent_unchanged:p:decay",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm:parent_unchanged:p:Wh",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm:parent_unchanged:p:bh",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm:parent_unchanged:p:Wy",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm:parent_unchanged:p:by",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm:parent_unchanged:m:Wx",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm:parent_unchanged:m:bx",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm:parent_unchanged:m:decay",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm:parent_unchanged:m:Wh",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm:parent_unchanged:m:bh",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm:parent_unchanged:m:Wy",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm:parent_unchanged:m:by",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm:parent_unchanged:v:Wx",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm:parent_unchanged:v:bx",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm:parent_unchanged:v:decay",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm:parent_unchanged:v:Wh",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm:parent_unchanged:v:bh",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm:parent_unchanged:v:Wy",
+      "passed": true
+    },
+    {
+      "name": "diag_ssm:parent_unchanged:v:by",
+      "passed": true
+    },
+    {
+      "name": "cfc:positive_exact_dyadic_rho_margin",
+      "passed": true,
+      "rho_gap_denominator": 9007199254740992,
+      "rho_gap_numerator": 9007199254740991,
+      "rounded_U_addition_budget": 1.2101728017552583e-15
+    },
+    {
+      "name": "cfc:D_precedes_any_BPTT",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc:C_D:zero",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc:C_D:active",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc:C_D:null",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc:D_null_JT",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc:null_is_nonzero",
+      "passed": true
+    },
+    {
+      "name": "cfc:parameter_counts",
+      "passed": true
+    },
+    {
+      "absolute_budget": 8.192017020219058e-10,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 8.673617379884035e-19,
+      "name": "cfc__zero:initial_history_logits",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 8.192017020219058e-10,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 8.326672684688674e-17,
+      "name": "cfc__zero:initial_history_states",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 8.192017020219058e-10,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:initial_embedded_logits",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__zero:gradient:cache_losses",
+      "passed": true
+    },
+    {
+      "name": "cfc__zero:finite_eligible",
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.192922973512071e-13,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "name": "cfc__zero:nonzero_loss",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "name": "cfc__zero:nonzero_by_gradient",
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.7414846511578006e-13,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:analytic_gradient:Wf1",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.7414846511578006e-13,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 2.168404344971009e-19,
+      "name": "cfc__zero:analytic_gradient:bf1",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.7414846511578006e-13,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:analytic_gradient:Wf2",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.7414846511578006e-13,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 2.168404344971009e-19,
+      "name": "cfc__zero:analytic_gradient:bf2",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.7414846511578006e-13,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:analytic_gradient:Wta",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.7414846511578006e-13,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:analytic_gradient:bta",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.7414846511578006e-13,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:analytic_gradient:Wtb",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.7414846511578006e-13,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:analytic_gradient:btb",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.7414846511578006e-13,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:analytic_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.7414846511578006e-13,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:analytic_gradient:bh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.7414846511578006e-13,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:analytic_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.7414846511578006e-13,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:analytic_gradient:by",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__zero:fit:cache_losses",
+      "passed": true
+    },
+    {
+      "name": "cfc__zero:physical_one_step",
+      "passed": true
+    },
+    {
+      "name": "cfc__zero:same_actual_fit_loss",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:actual_fit_gradient:Wf1",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__zero:actual_fit_gradient_bytes:Wf1",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:zero_other_gradient:Wf1",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__zero:unchanged_parameter_bytes:Wf1",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:actual_fit_gradient:bf1",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__zero:actual_fit_gradient_bytes:bf1",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:actual_fit_gradient:Wf2",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__zero:actual_fit_gradient_bytes:Wf2",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:zero_other_gradient:Wf2",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__zero:unchanged_parameter_bytes:Wf2",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:actual_fit_gradient:bf2",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__zero:actual_fit_gradient_bytes:bf2",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:actual_fit_gradient:Wta",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__zero:actual_fit_gradient_bytes:Wta",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:zero_other_gradient:Wta",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__zero:unchanged_parameter_bytes:Wta",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:actual_fit_gradient:bta",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__zero:actual_fit_gradient_bytes:bta",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:zero_other_gradient:bta",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__zero:unchanged_parameter_bytes:bta",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:actual_fit_gradient:Wtb",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__zero:actual_fit_gradient_bytes:Wtb",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:zero_other_gradient:Wtb",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__zero:unchanged_parameter_bytes:Wtb",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:actual_fit_gradient:btb",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__zero:actual_fit_gradient_bytes:btb",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:zero_other_gradient:btb",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__zero:unchanged_parameter_bytes:btb",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:actual_fit_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__zero:actual_fit_gradient_bytes:Wh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:zero_other_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__zero:unchanged_parameter_bytes:Wh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:actual_fit_gradient:bh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__zero:actual_fit_gradient_bytes:bh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:actual_fit_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__zero:actual_fit_gradient_bytes:Wy",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:zero_other_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__zero:unchanged_parameter_bytes:Wy",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:actual_fit_gradient:by",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__zero:actual_fit_gradient_bytes:by",
+      "passed": true
+    },
+    {
+      "absolute_budget": 2.2448918599569647e-07,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:negative_bias_clones:bf1",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 2.2448918599569647e-07,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:negative_bias_clones:bf2",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 2.2448921450267102e-07,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__zero:negative_state_clones",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 7.135104995935967e-08,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 3.469446951953614e-18,
+      "name": "cfc__active:initial_history_logits",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 7.135104995935967e-08,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 8.326672684688674e-17,
+      "name": "cfc__active:initial_history_states",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 7.135104995935967e-08,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 1.3877787807814457e-17,
+      "name": "cfc__active:initial_embedded_logits",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "name": "cfc__active:gradient:cache_losses",
+      "passed": true
+    },
+    {
+      "name": "cfc__active:finite_eligible",
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.192922973512071e-13,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "name": "cfc__active:nonzero_loss",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "name": "cfc__active:nonzero_by_gradient",
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.6280254146920131e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:analytic_gradient:Wf1",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.6280254146920131e-12,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 1.3877787807814457e-17,
+      "name": "cfc__active:analytic_gradient:bf1",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.6280254146920131e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:analytic_gradient:Wf2",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.6280254146920131e-12,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 1.3877787807814457e-17,
+      "name": "cfc__active:analytic_gradient:bf2",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.6280254146920131e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:analytic_gradient:Wta",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.6280254146920131e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:analytic_gradient:bta",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.6280254146920131e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:analytic_gradient:Wtb",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.6280254146920131e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:analytic_gradient:btb",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.6280254146920131e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:analytic_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.6280254146920131e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:analytic_gradient:bh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.6280254146920131e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:analytic_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.6280254146920131e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:analytic_gradient:by",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__active:fit:cache_losses",
+      "passed": true
+    },
+    {
+      "name": "cfc__active:physical_one_step",
+      "passed": true
+    },
+    {
+      "name": "cfc__active:same_actual_fit_loss",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:actual_fit_gradient:Wf1",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__active:actual_fit_gradient_bytes:Wf1",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:zero_other_gradient:Wf1",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__active:unchanged_parameter_bytes:Wf1",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:actual_fit_gradient:bf1",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__active:actual_fit_gradient_bytes:bf1",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:actual_fit_gradient:Wf2",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__active:actual_fit_gradient_bytes:Wf2",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:zero_other_gradient:Wf2",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__active:unchanged_parameter_bytes:Wf2",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:actual_fit_gradient:bf2",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__active:actual_fit_gradient_bytes:bf2",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:actual_fit_gradient:Wta",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__active:actual_fit_gradient_bytes:Wta",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:zero_other_gradient:Wta",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__active:unchanged_parameter_bytes:Wta",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:actual_fit_gradient:bta",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__active:actual_fit_gradient_bytes:bta",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:zero_other_gradient:bta",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__active:unchanged_parameter_bytes:bta",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:actual_fit_gradient:Wtb",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__active:actual_fit_gradient_bytes:Wtb",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:zero_other_gradient:Wtb",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__active:unchanged_parameter_bytes:Wtb",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:actual_fit_gradient:btb",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__active:actual_fit_gradient_bytes:btb",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:zero_other_gradient:btb",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__active:unchanged_parameter_bytes:btb",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:actual_fit_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__active:actual_fit_gradient_bytes:Wh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:zero_other_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__active:unchanged_parameter_bytes:Wh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:actual_fit_gradient:bh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__active:actual_fit_gradient_bytes:bh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:actual_fit_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__active:actual_fit_gradient_bytes:Wy",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:zero_other_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__active:unchanged_parameter_bytes:Wy",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__active:actual_fit_gradient:by",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__active:actual_fit_gradient_bytes:by",
+      "passed": true
+    },
+    {
+      "name": "cfc__active:positive_gradient_margin:bf1",
+      "passed": true
+    },
+    {
+      "name": "cfc__active:positive_bias_margin:bf1",
+      "passed": true
+    },
+    {
+      "name": "cfc__active:positive_gradient_margin:bf2",
+      "passed": true
+    },
+    {
+      "name": "cfc__active:positive_bias_margin:bf2",
+      "passed": true
+    },
+    {
+      "name": "cfc__active:positive_state_margin",
+      "passed": true
+    },
+    {
+      "name": "cfc__active:margin_exceeds_control_budget",
+      "passed": true
+    },
+    {
+      "absolute_budget": 7.135104995935967e-08,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 3.469446951953614e-18,
+      "name": "cfc__null:initial_history_logits",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 7.135104995935967e-08,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 8.326672684688674e-17,
+      "name": "cfc__null:initial_history_states",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 7.135104995935967e-08,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 1.3877787807814457e-17,
+      "name": "cfc__null:initial_embedded_logits",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "name": "cfc__null:gradient:cache_losses",
+      "passed": true
+    },
+    {
+      "name": "cfc__null:finite_eligible",
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.192922973512071e-13,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "name": "cfc__null:nonzero_loss",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "name": "cfc__null:nonzero_by_gradient",
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.5220167600589615e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:analytic_gradient:Wf1",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.5220167600589615e-12,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 1.214306433183765e-17,
+      "name": "cfc__null:analytic_gradient:bf1",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.5220167600589615e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:analytic_gradient:Wf2",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.5220167600589615e-12,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 1.214306433183765e-17,
+      "name": "cfc__null:analytic_gradient:bf2",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.5220167600589615e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:analytic_gradient:Wta",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.5220167600589615e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:analytic_gradient:bta",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.5220167600589615e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:analytic_gradient:Wtb",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.5220167600589615e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:analytic_gradient:btb",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.5220167600589615e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:analytic_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.5220167600589615e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:analytic_gradient:bh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.5220167600589615e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:analytic_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.5220167600589615e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:analytic_gradient:by",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__null:fit:cache_losses",
+      "passed": true
+    },
+    {
+      "name": "cfc__null:physical_one_step",
+      "passed": true
+    },
+    {
+      "name": "cfc__null:same_actual_fit_loss",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:actual_fit_gradient:Wf1",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__null:actual_fit_gradient_bytes:Wf1",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:zero_other_gradient:Wf1",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__null:unchanged_parameter_bytes:Wf1",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:actual_fit_gradient:bf1",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__null:actual_fit_gradient_bytes:bf1",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:actual_fit_gradient:Wf2",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__null:actual_fit_gradient_bytes:Wf2",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:zero_other_gradient:Wf2",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__null:unchanged_parameter_bytes:Wf2",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:actual_fit_gradient:bf2",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__null:actual_fit_gradient_bytes:bf2",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:actual_fit_gradient:Wta",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__null:actual_fit_gradient_bytes:Wta",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:zero_other_gradient:Wta",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__null:unchanged_parameter_bytes:Wta",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:actual_fit_gradient:bta",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__null:actual_fit_gradient_bytes:bta",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:zero_other_gradient:bta",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__null:unchanged_parameter_bytes:bta",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:actual_fit_gradient:Wtb",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__null:actual_fit_gradient_bytes:Wtb",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:zero_other_gradient:Wtb",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__null:unchanged_parameter_bytes:Wtb",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:actual_fit_gradient:btb",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__null:actual_fit_gradient_bytes:btb",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:zero_other_gradient:btb",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__null:unchanged_parameter_bytes:btb",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:actual_fit_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__null:actual_fit_gradient_bytes:Wh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:zero_other_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__null:unchanged_parameter_bytes:Wh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:actual_fit_gradient:bh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__null:actual_fit_gradient_bytes:bh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:actual_fit_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__null:actual_fit_gradient_bytes:Wy",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:zero_other_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__null:unchanged_parameter_bytes:Wy",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__null:actual_fit_gradient:by",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__null:actual_fit_gradient_bytes:by",
+      "passed": true
+    },
+    {
+      "absolute_budget": 9.13210211108026e-07,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 4.336808689942018e-19,
+      "name": "cfc__null:negative_bias_clones:bf1",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 9.13210211108026e-07,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 4.336808689942018e-19,
+      "name": "cfc__null:negative_bias_clones:bf2",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 9.132102396150005e-07,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 4.336808689942018e-19,
+      "name": "cfc__null:negative_state_clones",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 7.135104995935967e-08,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 3.469446951953614e-18,
+      "name": "cfc__balanced:initial_history_logits",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 7.135104995935967e-08,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 8.326672684688674e-17,
+      "name": "cfc__balanced:initial_history_states",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 7.135104995935967e-08,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 1.3877787807814457e-17,
+      "name": "cfc__balanced:initial_embedded_logits",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "name": "cfc__balanced:gradient:cache_losses",
+      "passed": true
+    },
+    {
+      "name": "cfc__balanced:finite_eligible",
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.192922973512071e-13,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 2.220446049250313e-16,
+      "name": "cfc__balanced:nonzero_loss",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "name": "cfc__balanced:nonzero_by_gradient",
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.2560508293840263e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:analytic_gradient:Wf1",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.2560508293840263e-12,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 1.3877787807814457e-17,
+      "name": "cfc__balanced:analytic_gradient:bf1",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.2560508293840263e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:analytic_gradient:Wf2",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.2560508293840263e-12,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 1.3877787807814457e-17,
+      "name": "cfc__balanced:analytic_gradient:bf2",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.2560508293840263e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:analytic_gradient:Wta",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.2560508293840263e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:analytic_gradient:bta",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.2560508293840263e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:analytic_gradient:Wtb",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.2560508293840263e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:analytic_gradient:btb",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.2560508293840263e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:analytic_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.2560508293840263e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:analytic_gradient:bh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.2560508293840263e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:analytic_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "absolute_budget": 3.2560508293840263e-12,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:analytic_gradient:by",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__balanced:fit:cache_losses",
+      "passed": true
+    },
+    {
+      "name": "cfc__balanced:physical_one_step",
+      "passed": true
+    },
+    {
+      "name": "cfc__balanced:same_actual_fit_loss",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:actual_fit_gradient:Wf1",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__balanced:actual_fit_gradient_bytes:Wf1",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:zero_other_gradient:Wf1",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__balanced:unchanged_parameter_bytes:Wf1",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:actual_fit_gradient:bf1",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__balanced:actual_fit_gradient_bytes:bf1",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:actual_fit_gradient:Wf2",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__balanced:actual_fit_gradient_bytes:Wf2",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:zero_other_gradient:Wf2",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__balanced:unchanged_parameter_bytes:Wf2",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:actual_fit_gradient:bf2",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__balanced:actual_fit_gradient_bytes:bf2",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:actual_fit_gradient:Wta",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__balanced:actual_fit_gradient_bytes:Wta",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:zero_other_gradient:Wta",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__balanced:unchanged_parameter_bytes:Wta",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:actual_fit_gradient:bta",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__balanced:actual_fit_gradient_bytes:bta",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:zero_other_gradient:bta",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__balanced:unchanged_parameter_bytes:bta",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:actual_fit_gradient:Wtb",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__balanced:actual_fit_gradient_bytes:Wtb",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:zero_other_gradient:Wtb",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__balanced:unchanged_parameter_bytes:Wtb",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:actual_fit_gradient:btb",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__balanced:actual_fit_gradient_bytes:btb",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:zero_other_gradient:btb",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__balanced:unchanged_parameter_bytes:btb",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:actual_fit_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__balanced:actual_fit_gradient_bytes:Wh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:zero_other_gradient:Wh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__balanced:unchanged_parameter_bytes:Wh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:actual_fit_gradient:bh",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__balanced:actual_fit_gradient_bytes:bh",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:actual_fit_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__balanced:actual_fit_gradient_bytes:Wy",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:zero_other_gradient:Wy",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__balanced:unchanged_parameter_bytes:Wy",
+      "passed": true
+    },
+    {
+      "absolute_budget": 0.0,
+      "bitwise_equal": true,
+      "maximum_absolute_error": 0.0,
+      "name": "cfc__balanced:actual_fit_gradient:by",
+      "numeric_exact_equal": true,
+      "passed": true
+    },
+    {
+      "name": "cfc__balanced:actual_fit_gradient_bytes:by",
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.9536306527030653e-06,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 8.326672673133097e-12,
+      "name": "cfc__balanced:negative_bias_clones:bf1",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.9536306527030653e-06,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 8.326672673133097e-12,
+      "name": "cfc__balanced:negative_bias_clones:bf2",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "absolute_budget": 1.95363068121004e-06,
+      "bitwise_equal": false,
+      "maximum_absolute_error": 8.326672673133097e-12,
+      "name": "cfc__balanced:negative_state_clones",
+      "numeric_exact_equal": false,
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:p:Wf1",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:p:bf1",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:p:Wf2",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:p:bf2",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:p:Wta",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:p:bta",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:p:Wtb",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:p:btb",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:p:Wh",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:p:bh",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:p:Wy",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:p:by",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:m:Wf1",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:m:bf1",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:m:Wf2",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:m:bf2",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:m:Wta",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:m:bta",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:m:Wtb",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:m:btb",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:m:Wh",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:m:bh",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:m:Wy",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:m:by",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:v:Wf1",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:v:bf1",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:v:Wf2",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:v:bf2",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:v:Wta",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:v:bta",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:v:Wtb",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:v:btb",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:v:Wh",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:v:bh",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:v:Wy",
+      "passed": true
+    },
+    {
+      "name": "cfc:parent_unchanged:v:by",
+      "passed": true
+    },
+    {
+      "actual": {
+        "__init__": {
+          "calls": 6,
+          "examples": 0,
+          "exits": 6
+        },
+        "_coarsened_loss_and_gradient": {
+          "calls": 24,
+          "examples": 36,
+          "exits": 24
+        },
+        "_head": {
+          "calls": 66,
+          "examples": 78,
+          "exits": 66
+        },
+        "_step": {
+          "calls": 117,
+          "examples": 129,
+          "exits": 117
+        },
+        "fit_step": {
+          "calls": 12,
+          "examples": 0,
+          "exits": 12
+        },
+        "forward": {
+          "calls": 51,
+          "examples": 63,
+          "exits": 51
+        },
+        "initial_state": {
+          "calls": 75,
+          "examples": 0,
+          "exits": 75
+        },
+        "loss_and_grads": {
+          "calls": 24,
+          "examples": 36,
+          "exits": 24
+        },
+        "observe": {
+          "calls": 12,
+          "examples": 0,
+          "exits": 12
+        },
+        "predict_from_state": {
+          "calls": 15,
+          "examples": 0,
+          "exits": 15
+        }
+      },
+      "name": "exact_source_call_counts",
+      "passed": true
+    },
+    {
+      "name": "exact_vectorized_work_counts",
+      "passed": true
+    },
+    {
+      "name": "all_prespecified_updates",
+      "passed": true
+    }
+  ],
+  "ci_approval_authority": false,
+  "efficacy_or_RSI_claim": false,
+  "environment_scope": "Numerical mechanism observation; no formal CI qualification",
+  "exit_code": 0,
+  "failed_checks": 0,
+  "finished_at": "2026-12-09T14:43:12.470142+00:00",
+  "imported_source_files": {
+    "hepta_cells": {
+      "path": "/content/hepta_jobs/11406eef-8ad3-402f-8006-46cf339658fa/work/recurrent-symmetry-release-attempt/vendor/scripts/hepta_cells/__init__.py",
+      "relative_path": "scripts/hepta_cells/__init__.py",
+      "sha256": "471b32b04b9cdd19a98294318d7e6be23c4737e0dc27ab646b5dc2fffe6cd2d1"
+    },
+    "hepta_cells.cfc": {
+      "path": "/content/hepta_jobs/11406eef-8ad3-402f-8006-46cf339658fa/work/recurrent-symmetry-release-attempt/vendor/scripts/hepta_cells/cfc.py",
+      "relative_path": "scripts/hepta_cells/cfc.py",
+      "sha256": "30ca5ef36cfdde4cd14f764bd04519127f4870d3f3eec0fb7c2f9f99afba5c84"
+    },
+    "hepta_pred1": {
+      "path": "/content/hepta_jobs/11406eef-8ad3-402f-8006-46cf339658fa/work/recurrent-symmetry-release-attempt/vendor/scripts/hepta_pred1/__init__.py",
+      "relative_path": "scripts/hepta_pred1/__init__.py",
+      "sha256": "38cec1b3caecce48bd2a710e2e527eed5204888f5cec8867aa2c7aaea8b59ca0"
+    },
+    "hepta_pred1.models": {
+      "path": "/content/hepta_jobs/11406eef-8ad3-402f-8006-46cf339658fa/work/recurrent-symmetry-release-attempt/vendor/scripts/hepta_pred1/models.py",
+      "relative_path": "scripts/hepta_pred1/models.py",
+      "sha256": "cc0ede61a20e7b37cfa45ce375068395670da2166c8a3aec7a3a9a27dbf993aa"
+    }
+  },
+  "independent_scientific_confirmation_samples": 0,
+  "merge_authority": false,
+  "numpy": "2.4.6",
+  "numpy_file": "/usr/local/lib/python3.13/dist-packages/numpy/__init__.py",
+  "owner_adoptions": 0,
+  "physical_optimizer_steps": 12,
+  "physical_optimizer_steps_scope": "Recorded source fit_step counter deltas; missing/unwound arms remain failed, not zero-cost success",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "product_source_changes": 0,
+  "protocol_sha256": "ed539106b2fcf2359f790659e4a4e24ceebb2fae0e026be58a23dca42b53de73",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "python_executable": "/usr/bin/python3",
+  "repository_numpy_pin": "2.3.5",
+  "repository_numpy_pin_satisfied": false,
+  "schema": "hepta.recurrent-release-result.v1",
+  "source_call_totals": {
+    "__init__": {
+      "calls": 6,
+      "examples": 0,
+      "exits": 6
+    },
+    "_coarsened_loss_and_gradient": {
+      "calls": 24,
+      "examples": 36,
+      "exits": 24
+    },
+    "_head": {
+      "calls": 66,
+      "examples": 78,
+      "exits": 66
+    },
+    "_step": {
+      "calls": 117,
+      "examples": 129,
+      "exits": 117
+    },
+    "fit_step": {
+      "calls": 12,
+      "examples": 0,
+      "exits": 12
+    },
+    "forward": {
+      "calls": 51,
+      "examples": 63,
+      "exits": 51
+    },
+    "initial_state": {
+      "calls": 75,
+      "examples": 0,
+      "exits": 75
+    },
+    "loss_and_grads": {
+      "calls": 24,
+      "examples": 36,
+      "exits": 24
+    },
+    "observe": {
+      "calls": 12,
+      "examples": 0,
+      "exits": 12
+    },
+    "predict_from_state": {
+      "calls": 15,
+      "examples": 0,
+      "exits": 15
+    }
+  },
+  "source_manifest_sha256": "97c6dd66911c9723f580ab7227b5ecea58527560254c08d99e14daeb34a0cc19",
+  "source_ref": "60f4d38498221be8083edd5e7ab19b8c7fcc8de8",
+  "started_at": "2026-12-09T14:43:03.550340+00:00",
+  "status": "passed",
+  "worker_cost_scope": "Worker through arrays/ledger/counter writes; excludes final RESULT write, outer launcher, tar, queue and transport",
+  "worker_process_cpu_seconds": 8.811925311,
+  "worker_wall_seconds": 8.919810083000016,
+  "wrapper_state_rebindings": 0
+}

@@ -1,0 +1,152 @@
+{
+  "checker_sha256": "83fafee3be2dde0d62db26465989a71f225e7b40cf292ccb67934a41cbbfb75c",
+  "gamma_mode_matched_moments": [
+    {
+      "mean_over_T": {
+        "denominator": 1,
+        "numerator": 2
+      },
+      "mse_about_T_over_T_squared": {
+        "denominator": 1,
+        "numerator": 3
+      },
+      "order": 2,
+      "variance_over_T_squared": {
+        "denominator": 1,
+        "numerator": 2
+      }
+    },
+    {
+      "mean_over_T": {
+        "denominator": 5,
+        "numerator": 6
+      },
+      "mse_about_T_over_T_squared": {
+        "denominator": 25,
+        "numerator": 7
+      },
+      "order": 6,
+      "variance_over_T_squared": {
+        "denominator": 25,
+        "numerator": 6
+      }
+    },
+    {
+      "mean_over_T": {
+        "denominator": 9,
+        "numerator": 10
+      },
+      "mse_about_T_over_T_squared": {
+        "denominator": 81,
+        "numerator": 11
+      },
+      "order": 10,
+      "variance_over_T_squared": {
+        "denominator": 81,
+        "numerator": 10
+      }
+    }
+  ],
+  "native_tests": 0,
+  "no_clipping_q24_error_bounds": {
+    "at_most_1024_steps_any_decay_in_unit_interval": {
+      "denominator": 16384,
+      "numerator": 1
+    },
+    "does_not_cover_clipping_or_model_derivative_error": true,
+    "half_decay_four_steps": {
+      "denominator": 134217728,
+      "numerator": 15
+    },
+    "per_step_bound": {
+      "denominator": 16777216,
+      "numerator": 1
+    },
+    "requires_same_exact_drives_activations_coefficients_and_zero_initial_error": true
+  },
+  "policy_version_example": {
+    "behavior_probability": {
+      "denominator": 4,
+      "numerator": 3
+    },
+    "correct_target_gradient": {
+      "denominator": 4,
+      "numerator": 1
+    },
+    "current_score_without_reweighting": {
+      "denominator": 8,
+      "numerator": 3
+    },
+    "importance_corrected_expectation": {
+      "denominator": 4,
+      "numerator": 1
+    },
+    "old_score_expectation": {
+      "denominator": 16,
+      "numerator": 3
+    },
+    "scope": "One-step fixed-context bandit; not a general recurrent off-policy correction",
+    "target_probability": {
+      "denominator": 2,
+      "numerator": 1
+    }
+  },
+  "rng_calls": 0,
+  "schema": "hepta.temporal-credit-exact-algebra.v1",
+  "scope": "Finite rational checks of proof examples and moments; not a model or native experiment",
+  "source_forward_calls": 0,
+  "source_model_calls": 0,
+  "task_data_generated": 0,
+  "two_state_trace": {
+    "history_a": [
+      {
+        "denominator": 8,
+        "numerator": 1
+      },
+      {
+        "denominator": 1,
+        "numerator": 0
+      },
+      {
+        "denominator": 1,
+        "numerator": 1
+      }
+    ],
+    "history_b": [
+      {
+        "denominator": 1,
+        "numerator": 0
+      },
+      {
+        "denominator": 4,
+        "numerator": 3
+      },
+      {
+        "denominator": 1,
+        "numerator": 0
+      }
+    ],
+    "not_claimed_as_executed_hepta_sparse_histories": true,
+    "oldest_values": [
+      {
+        "denominator": 1,
+        "numerator": 1
+      },
+      {
+        "denominator": 1,
+        "numerator": 0
+      }
+    ],
+    "same_observation": [
+      {
+        "denominator": 8,
+        "numerator": 3
+      },
+      {
+        "denominator": 16,
+        "numerator": 3
+      }
+    ],
+    "three_state_shift_register_recovers_both": true
+  }
+}

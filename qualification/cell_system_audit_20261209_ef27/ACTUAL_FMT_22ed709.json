@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.audit-checkpoint.actual-fmt.v1",
+  "commit": "22ed709e88e9502e098bb3a80c4c89a29b7e680a",
+  "base": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+  "expected_tree": "a1c679fb7b25858d1922f4ef0b053e60e8a424f0",
+  "stages": [
+    {
+      "stage": "local-shared-clone",
+      "exit_code": 0,
+      "wall_seconds": 0.6739208859507926,
+      "stdout": "",
+      "stderr": "Cloning into '/home/qian-qi/work/hepta-audit-format-ef27-20261209'...\n"
+    },
+    {
+      "stage": "set-configured-origin",
+      "exit_code": 0,
+      "wall_seconds": 0.0017148819752037525,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "stage": "fetch-exact-published-commit",
+      "exit_code": 0,
+      "wall_seconds": 9.723213721998036,
+      "stdout": "",
+      "stderr": "From https://github.com/TrillionniumFoundation/hepta-private-ci\n * branch            22ed709e88e9502e098bb3a80c4c89a29b7e680a -> FETCH_HEAD\n"
+    },
+    {
+      "stage": "sparse-scope",
+      "exit_code": 0,
+      "wall_seconds": 0.008063114015385509,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "stage": "checkout-exact-published-commit",
+      "exit_code": 0,
+      "wall_seconds": 0.5376283079967834,
+      "stdout": "",
+      "stderr": "HEAD is now at 22ed709 research(hepta): retain cell-system audit, mechanism tests, and RSI limits\n"
+    },
+    {
+      "stage": "actual-just-fmt",
+      "exit_code": 0,
+      "wall_seconds": 0.19389914203202352,
+      "stdout": "No changed files need formatting. Use --all for a full repository check.\n",
+      "stderr": ""
+    }
+  ],
+  "started_utc": "2026-12-09T13:42:29.273038+00:00",
+  "fmt_command": [
+    "/home/qian-qi/.cargo/bin/just",
+    "fmt",
+    "--base",
+    "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+  ],
+  "status_after": "",
+  "ended_utc": "2026-12-09T13:42:40.640345+00:00"
+}

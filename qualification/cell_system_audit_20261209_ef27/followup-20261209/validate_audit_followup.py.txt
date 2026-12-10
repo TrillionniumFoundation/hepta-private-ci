@@ -1,0 +1,99 @@
+"""Read-only integrity checks for the curated audit increment; no model work."""
+
+from pathlib import Path
+import ast
+import datetime
+import gzip
+import hashlib
+import json
+import re
+import subprocess
+
+
+ROOT = Path('/workspace/scratch/ef27b88c9cac/hepta-cell-audit-report')
+Q = ROOT / 'qualification/cell_system_audit_20261209_ef27'
+BASE = '22ed709e88e9502e098bb3a80c4c89a29b7e680a'
+
+
+def command(args):
+    result = subprocess.run(args, cwd=ROOT, text=True, capture_output=True)
+    return {'command': args, 'exit_code': result.returncode,
+            'stdout': result.stdout, 'stderr': result.stderr}
+
+
+def git(*args):
+    result = command(['git', *args])
+    assert result['exit_code'] == 0, result
+    return result['stdout']
+
+
+assert git('rev-parse', 'HEAD').strip() == BASE
+manifest = json.loads((Q / 'followup-20261209/CURATION.json').read_text())
+retained = set()
+for item in manifest['files']:
+    path = Q / item['destination']
+    data = path.read_bytes()
+    assert len(data) == item['stored_bytes']
+    assert hashlib.sha256(data).hexdigest() == item['stored_sha256']
+    original = gzip.decompress(data) if item['encoding'] == 'gzip' else data
+    assert len(original) == item['original_bytes']
+    assert hashlib.sha256(original).hexdigest() == item['original_sha256']
+    retained.add(str(path.relative_to(ROOT)))
+
+authored = [
+    'REPORT.zh-CN.md', 'SEVEN_CELL_DEVELOPMENT.zh-CN.md',
+    'followup-20261209/RESULT.zh-CN.md',
+    'recurrent-state-release/RESULT.zh-CN.md',
+    'followup-20261209/restore_original_layout.py',
+]
+missing_links = []
+for name in authored:
+    path = Q / name
+    if path.suffix == '.py':
+        ast.parse(path.read_text())
+        continue
+    for link in re.findall(r'\]\(([^)]+)\)', path.read_text()):
+        if '://' in link or link.startswith('#'):
+            continue
+        target = link.split('#', 1)[0]
+        if target and not (path.parent / target).exists():
+            missing_links.append({'file': name, 'link': link})
+assert not missing_links, missing_links
+authored_check = command(['git', 'diff', '--cached', '--check', BASE, '--',
+                          *[str((Q / name).relative_to(ROOT)) for name in authored]])
+assert authored_check['exit_code'] == 0, authored_check
+full_check = command(['git', 'diff', '--cached', '--check', BASE])
+warning_paths = sorted(set(re.findall(r'^(.*?):\d+: ', full_check['stdout'], re.M)))
+unclassified = [p for p in warning_paths if p not in retained]
+assert not unclassified, unclassified
+tree = git('write-tree').strip()
+blob_check = command(['python', 'scripts/check_blob_size.py', '--base', BASE,
+                      '--head', tree, '--allowlist', '.github/blob-size-allowlist.txt'])
+assert blob_check['exit_code'] == 0, blob_check
+record = {
+    'schema': 'hepta.audit-followup.validation.v1',
+    'checked_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+    'base_commit': BASE,
+    'tree_before_this_validation_record': tree,
+    'curation_files_verified': len(manifest['files']),
+    'curation_sha256': hashlib.sha256((Q / 'followup-20261209/CURATION.json').read_bytes()).hexdigest(),
+    'curated_max_stored_bytes': max(x['stored_bytes'] for x in manifest['files']),
+    'curated_stored_bytes': sum(x['stored_bytes'] for x in manifest['files']),
+    'compressed_originals': [x['destination'] for x in manifest['files'] if x['encoding'] == 'gzip'],
+    'authored_local_links_missing': missing_links,
+    'authored_diff_check': authored_check,
+    'full_diff_check': full_check,
+    'preserved_original_whitespace_paths': warning_paths,
+    'blob_check': {'command': blob_check['command'], 'exit_code': blob_check['exit_code'],
+                   'summary': blob_check['stdout'].splitlines()[0], 'stderr': blob_check['stderr']},
+    'actual_just_fmt_for_this_increment': 'PENDING; earlier ACTUAL_FMT_22ed709 applies only to the prior checkpoint',
+    'model_calls': 0, 'optimizer_steps': 0, 'behavioral_tests': 0,
+    'limitations': ['These checks bind retained bytes and authored links; they are not new scientific confirmation samples.',
+                    'Historical whitespace remains byte-for-byte and is reported, not edited away.',
+                    'The record binds the staged tree before its own publication.'],
+}
+(Q / 'followup-20261209/VALIDATION.json').write_text(json.dumps(record, ensure_ascii=False, indent=2) + '\n')
+print(json.dumps({'files': record['curation_files_verified'],
+                  'blob_check': record['blob_check']['summary'],
+                  'original_warning_files': len(warning_paths),
+                  'actual_just_fmt': record['actual_just_fmt_for_this_increment']}))

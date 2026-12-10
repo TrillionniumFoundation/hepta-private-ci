@@ -1,0 +1,14 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/source/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling codex-hepta-neuron v0.0.0 (/home/qian-qi/.local/share/hepta-cell-audit-043f/neuron-ready-bridge-v1/source/codex-rs/hepta-neuron)
+    Finished `test` profile [unoptimized] target(s) in 8.17s
+────────────
+ Nextest run ID b2acde52-5ab2-4000-9083-aae129cf9648 with nextest profile: local
+    Starting 1 test across 1 binary (435 tests skipped)
+        PASS [   0.015s] (1/1) codex-hepta-neuron runtime::tests::prepared_tests::invalid_request_or_witness_is_rejected_before_inference
+────────────
+     Summary [   0.018s] 1 test run: 1 passed, 435 skipped

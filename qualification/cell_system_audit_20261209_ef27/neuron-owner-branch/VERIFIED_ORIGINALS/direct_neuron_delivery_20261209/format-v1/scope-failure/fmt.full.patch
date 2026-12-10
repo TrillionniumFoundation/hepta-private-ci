@@ -1,0 +1,929 @@
+diff --git a/codex-rs/hepta-infer-worker-host/BUILD.bazel b/codex-rs/hepta-infer-worker-host/BUILD.bazel
+index 99c641f..7502b7f 100644
+--- a/codex-rs/hepta-infer-worker-host/BUILD.bazel
++++ b/codex-rs/hepta-infer-worker-host/BUILD.bazel
+@@ -11,6 +11,8 @@ codex_rust_crate(
+         "src/operator_sample_memory.rs",
+     ],
+     test_data_extra = [
++        ":hepta-infer-worker",
++        ":hepta-neuron-envelope-service",
+         ":test_final_use_issuer",
+         "//codex-rs/cli:codex",
+     ],
+diff --git a/codex-rs/hepta-infer-worker-host/Cargo.toml b/codex-rs/hepta-infer-worker-host/Cargo.toml
+index 73e7738..974570c 100644
+--- a/codex-rs/hepta-infer-worker-host/Cargo.toml
++++ b/codex-rs/hepta-infer-worker-host/Cargo.toml
+@@ -18,6 +18,10 @@ path = "src/bin/test_final_use_issuer.rs"
+ name = "hepta-operator-self-imitation"
+ path = "src/bin/hepta-operator-self-imitation.rs"
+ 
++[[bin]]
++name = "hepta-neuron-envelope-service"
++path = "src/bin/hepta-neuron-envelope-service.rs"
++
+ [lints]
+ workspace = true
+ 
+diff --git a/codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs b/codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs
+index 426e4c9..5839056 100644
+--- a/codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs
++++ b/codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs
+@@ -26,8 +26,22 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+             println!(
+                 "hepta-infer-worker --profile native-app-server --agentd-socket PATH --agent-id ID --generation N --model MODEL --journal PATH --request-id ID --maximum-in-flight N --final-use-authority-config ABSOLUTE_JSON [--intelligence-run-id ID --intelligence-revision N --intelligence-context-digest HEX --intelligence-envelope-digest HEX] [--context-query TEXT] [--timeout-ms N] [--observed-turn-output ABSOLUTE_NEW_PATH]\nReads one prompt from stdin; an independent final-use authority must sign the exact turn/start binding before model dispatch.\n--context-query and --intelligence-* are mutually exclusive until the owner provides a combined final-use port.\n--observed-turn-output opts into a private Unix file under an existing private owner directory with no symlink ancestors. Its capture status is reported separately on stderr; stdout remains the model result. Journal replay never creates a fresh capture. Export failure does not retry the model."
+             );
++            println!("hepta-infer-worker --profile local-research-neuron --task-config ABSOLUTE_JSON\nReceive the approved bytes for one frozen research plan into a new private file.");
+             return Ok(());
+         }
++        cli::Invocation::LocalResearchNeuron(path) => {
++            #[cfg(target_os="linux")]
++            {
++                let received=codex_hepta_infer_worker_host::final_use_authorizer::neuron_envelope_delivery::local::receive_local_research_task(&path).await?;
++                println!("{}",serde_json::to_string(&received)?);
++                return Ok(());
++            }
++            #[cfg(not(target_os="linux"))]
++            {
++                let _=path;
++                return Err("local research neuron tasks require Linux".into());
++            }
++        }
+         cli::Invocation::Run(options) => *options,
+     };
+     let intelligence = options
+diff --git a/codex-rs/hepta-infer-worker-host/src/bin/hepta-neuron-envelope-service.rs b/codex-rs/hepta-infer-worker-host/src/bin/hepta-neuron-envelope-service.rs
+new file mode 100644
+index 0000000..38d8c44
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/bin/hepta-neuron-envelope-service.rs
+@@ -0,0 +1,22 @@
++//! Explicit one-connection service for a host-selected local research plan.
++#![forbid(unsafe_code)]
++
++#[cfg(target_os="linux")]
++#[tokio::main(flavor="current_thread")]
++async fn main() -> Result<(),Box<dyn std::error::Error+Send+Sync>> {
++    let args:Vec<_>=std::env::args_os().skip(1).collect();
++    let [flag,path]=args.as_slice() else {return Err("usage: hepta-neuron-envelope-service --research-config ABSOLUTE_JSON".into());};
++    if flag!="--research-config" {return Err("expected --research-config ABSOLUTE_JSON".into());}
++    let report=codex_hepta_infer_worker_host::final_use_authorizer::neuron_envelope_delivery::local::serve_local_research_once(std::path::Path::new(path)).await?;
++    println!("{}",serde_json::to_string(&report)?);
++    if report.state!="response_flushed_peer_closed" {
++        return Err("selected bytes were flushed; peer close could not be confirmed".into());
++    }
++    Ok(())
++}
++
++#[cfg(not(target_os="linux"))]
++fn main() -> std::process::ExitCode {
++    eprintln!("local research envelope delivery requires Linux");
++    std::process::ExitCode::FAILURE
++}
+diff --git a/codex-rs/hepta-infer-worker-host/src/final_use_endpoint.rs b/codex-rs/hepta-infer-worker-host/src/final_use_endpoint.rs
+index 5b21b1f..a611450 100644
+--- a/codex-rs/hepta-infer-worker-host/src/final_use_endpoint.rs
++++ b/codex-rs/hepta-infer-worker-host/src/final_use_endpoint.rs
+@@ -9,6 +9,13 @@ pub(super) enum AuthorityOperationV1 {
+     NeuronMicrobatch,
+ }
+ 
++#[cfg(unix)]
++pub(super) struct BoundedReply {
++    pub(super) bytes: Vec<u8>,
++    #[cfg(target_os = "linux")]
++    pub(super) pinned_peer: Option<IssuerProcessSnapshot>,
++}
++
+ pub(super) struct UnixAuthorityEndpointV1 {
+     issuer_socket: PathBuf,
+     issuer_uid: u32,
+@@ -68,6 +75,11 @@ impl UnixAuthorityEndpointV1 {
+     /// Bounded private transport only. The typed callers own all operations and response schemas.
+     #[cfg(unix)]
+     pub(super) async fn exchange(&self, request: &IssuerRequest) -> Result<Vec<u8>> {
++        Ok(self.exchange_observed(request).await?.bytes)
++    }
++
++    #[cfg(unix)]
++    pub(super) async fn exchange_observed(&self, request: &IssuerRequest) -> Result<BoundedReply> {
+         validate_issuer_socket(&self.issuer_socket, self.issuer_uid)?;
+         #[cfg(target_os = "linux")]
+         if self.issuer_process_identity.is_some() {
+@@ -103,17 +115,22 @@ impl UnixAuthorityEndpointV1 {
+             stream.read_exact(&mut length).await?;
+             let response_len = usize::try_from(u32::from_be_bytes(length))?;
+             if response_len == 0 || response_len > MAX_RESPONSE_BYTES {
+-                return Err::<Vec<u8>, Box<dyn StdError + Send + Sync>>(
++                return Err::<BoundedReply, Box<dyn StdError + Send + Sync>>(
+                     "final-use authority response exceeds its bound".into(),
+                 );
+             }
+             let mut response = vec![0_u8; response_len];
+             stream.read_exact(&mut response).await?;
+             #[cfg(target_os = "linux")]
+-            if let Some(guard) = process_guard {
+-                tokio::task::spawn_blocking(move || guard.revalidate()).await??;
+-            }
+-            Ok(response)
++            let pinned_peer = if let Some(guard) = process_guard {
++                Some(tokio::task::spawn_blocking(move || {
++                    guard.revalidate()?;
++                    Ok::<_, Box<dyn StdError + Send + Sync>>(guard.initial)
++                }).await??)
++            } else {
++                None
++            };
++            Ok(BoundedReply { bytes: response, #[cfg(target_os = "linux")] pinned_peer })
+         };
+         let response = timeout(self.issuer_timeout, exchange)
+             .await
+diff --git a/codex-rs/hepta-infer-worker-host/src/native_cli.rs b/codex-rs/hepta-infer-worker-host/src/native_cli.rs
+index 6b30876..bcd95fd 100644
+--- a/codex-rs/hepta-infer-worker-host/src/native_cli.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_cli.rs
+@@ -9,6 +9,7 @@ type Result<T> = std::result::Result<T, Box<dyn StdError + Send + Sync>>;
+ #[derive(Debug, Eq, PartialEq)]
+ pub(super) enum Invocation {
+     Help,
++    LocalResearchNeuron(PathBuf),
+     Run(Box<NativeCliOptions>),
+ }
+ 
+@@ -37,6 +38,15 @@ pub(super) struct IntelligenceCliOptions {
+ }
+ 
+ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invocation> {
++    let arguments: Vec<_> = arguments.into_iter().collect();
++    if let [profile_flag, profile, config_flag, value] = arguments.as_slice()
++        && profile_flag == "--profile" && profile == "local-research-neuron"
++        && config_flag == "--task-config"
++    {
++        let path=PathBuf::from(value);
++        if !path.is_absolute() {return Err("local research task config must be absolute".into());}
++        return Ok(Invocation::LocalResearchNeuron(path));
++    }
+     let mut socket = None;
+     let mut agent_id = None;
+     let mut generation = None;
+diff --git a/codex-rs/hepta-infer-worker-host/src/native_cli_tests.rs b/codex-rs/hepta-infer-worker-host/src/native_cli_tests.rs
+index b79a660..d6c982c 100644
+--- a/codex-rs/hepta-infer-worker-host/src/native_cli_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_cli_tests.rs
+@@ -201,3 +201,13 @@ fn observed_turn_export_requires_one_explicit_absolute_path() {
+         "--observed-turn-output must be absolute"
+     );
+ }
++
++#[test]
++fn local_research_requires_its_own_absolute_task_config() {
++    let args = |items: &[&str]| items.iter().map(|v| (*v).to_owned()).collect::<Vec<_>>();
++    assert_eq!(parse(args(&["--profile", "local-research-neuron", "--task-config", ABSOLUTE_JOURNAL_PATH])).unwrap(),
++         Invocation::LocalResearchNeuron(PathBuf::from(ABSOLUTE_JOURNAL_PATH)));
++    assert!(parse(args(&["--profile", "local-research-neuron", "--task-config", "relative"])).is_err());
++    assert!(parse(args(&["--profile", "native-app-server", "--task-config", ABSOLUTE_JOURNAL_PATH])).is_err());
++    assert!(parse(args(&["--profile", "local-research-neuron", "--task-config", ABSOLUTE_JOURNAL_PATH, "--agent-id", "agent-1"])).is_err());
++}
+diff --git a/codex-rs/hepta-infer-worker-host/src/neuron_direct_process_tests.rs b/codex-rs/hepta-infer-worker-host/src/neuron_direct_process_tests.rs
+new file mode 100644
+index 0000000..61648c5
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/neuron_direct_process_tests.rs
+@@ -0,0 +1,235 @@
++//! Two real product executables on an owner-private Unix socket. The test
++//! prepares local synthetic controls. Neither executable receives signing keys.
++
++use std::fs;
++use std::fs::OpenOptions;
++use std::io::Write;
++use std::os::unix::fs::{FileTypeExt, MetadataExt, OpenOptionsExt, PermissionsExt};
++use std::path::{Path, PathBuf};
++use std::process::{Output, Stdio};
++use std::time::{Duration, Instant};
++
++use serde_json::{Value,json};
++use sha2::{Digest,Sha256};
++use tokio::process::{Child,Command};
++use tokio::time::{sleep,timeout};
++
++use crate::final_use_authorizer::IssuerProcessIdentityConfig;
++use crate::final_use_authorizer::neuron_envelope_delivery::PreapprovedNeuronPublicationV2;
++use super::{ControlledFixture, NeuronHostResourceSampleV1, NeuronMicrobatchErrorV1, Observation, Q, verify_neuron_feature_receipt_v1};
++
++type Check<T> = Result<T, Box<dyn std::error::Error + Send + Sync>>;
++const PROFILE: &str = "hepta.neuron.local-preapproved-research.v1";
++
++fn private_file(path: &Path, contents: &[u8]) -> Check<()> {
++    let mut file=OpenOptions::new().create_new(true).write(true).mode(0o600).open(path)?;
++    file.write_all(contents)?;
++    file.sync_all()?;
++    Ok(())
++}
++
++fn proc_hash(path: &str) -> Check<String> {
++    let mut value=fs::read(path)?;
++    while value.last().is_some_and(u8::is_ascii_whitespace) {value.pop();}
++    Ok(format!("{:x}",Sha256::digest(value)))
++}
++
++fn executable_pin(exe:&Path) -> Check<IssuerProcessIdentityConfig> {
++    let mut hash=Sha256::new();
++    std::io::copy(&mut fs::File::open(exe)?,&mut hash)?;
++    Ok(IssuerProcessIdentityConfig {
++        executable_sha256: format!("{:x}",hash.finalize()),
++        cgroup_sha256: proc_hash("/proc/self/cgroup")?,
++        boot_id_sha256: proc_hash("/proc/sys/kernel/random/boot_id")?,
++    })
++}
++
++struct DirectProcesses {
++    root:tempfile::TempDir,
++    worker:PathBuf,
++    service:PathBuf,
++    worker_pin:IssuerProcessIdentityConfig,
++    service_pin:IssuerProcessIdentityConfig,
++    bytes:Vec<u8>,
++}
++
++impl DirectProcesses {
++    fn prepare(f:&ControlledFixture, mismatch:bool, accept_ms:u64)->Check<Self> {
++        let root=tempfile::tempdir()?;
++        fs::set_permissions(root.path(),fs::Permissions::from_mode(0o700))?;
++        let (worker,service)=if codex_utils_cargo_bin::runfiles_available() {
++            (codex_utils_cargo_bin::find_resource!("hepta-infer-worker")?,
++             codex_utils_cargo_bin::find_resource!("hepta-neuron-envelope-service")?)
++        } else {
++            (codex_utils_cargo_bin::cargo_bin("hepta-infer-worker")?,
++             codex_utils_cargo_bin::cargo_bin("hepta-neuron-envelope-service")?)
++        };
++        let worker_pin=executable_pin(&worker)?;
++        let service_pin=executable_pin(&service)?;
++        assert_ne!(worker_pin.executable_sha256,service_pin.executable_sha256);
++        let bytes=serde_json::to_vec_pretty(&PreapprovedNeuronPublicationV2{
++            schema_version:2,operation:"neuron.microbatch.worker.v1".into(),envelope:f.envelope()
++        })?;
++        let digest:[u8;32]=Sha256::digest(&bytes).into();
++        let uid=rustix::process::geteuid().as_raw();
++        let path=|n:&str|root.path().join(n);
++        let plan=&f.base.plan;
++        let identity=plan.snapshot.identity();
++        let head=&plan.heads[0];
++        let socket=path("s");
++        let pub_path=path("source.json");
++        private_file(&pub_path,&bytes)?;
++        let service_config=json!({"profile":PROFILE,"socket":socket,"accept_timeout_ms":accept_ms,"close_timeout_ms":30000,
++            "delivery":{"publication_path":pub_path,"publication_owner_uid":uid,"publication_sha256":digest,
++            "caller_uid":uid,"caller_identity":worker_pin,"permitted_subject":identity.subject_id.as_str(),"timeout_ms":30000}});
++        let task=json!({"profile":PROFILE,"output":path("received.json"),
++          "client":{"socket":socket,"peer_uid":uid,"peer_identity":service_pin,"timeout_ms":30000,"publication_sha256":digest},
++          "plan":{"subject_id":identity.subject_id.as_str(),"scope_digest":identity.scope_digest.as_array(),
++            "ndu_snapshot_digest":identity.ndu_snapshot_digest.as_array(),"generation":identity.generation.get(),
++            "authority_epoch":identity.authority_epoch,"encoder_digest":identity.encoder_digest.as_array(),
++            "tokenizer_digest":identity.tokenizer_digest.as_array(),"normalizer_digest":identity.normalizer_digest.as_array(),
++            "source_digest":identity.source_digest.as_array(),"features_q24":plan.snapshot.features_q24(),
++            "worker_id":plan.worker_id.as_str(),"deadline_unix_ms":plan.deadline_unix_ms+u64::from(mismatch),
++            "request_id":head.request_id.as_str(),"reservation_id":head.reservation_id.as_str(),
++            "head_digest":head.head_digest.as_array(),"expected_width":head.expected_width}});
++        private_file(&path("service.json"),&serde_json::to_vec(&service_config)?)?;
++        private_file(&path("task.json"),&serde_json::to_vec(&task)?)?;
++        Ok(Self{root,worker,service,worker_pin,service_pin,bytes})
++    }
++
++    fn path(&self,name:&str)->PathBuf {self.root.path().join(name)}
++
++    fn start(&self,service:bool)->Check<Child> {
++        let mut c=Command::new(if service {&self.service} else {&self.worker});
++        if service {c.arg("--research-config").arg(self.path("service.json"));}
++        else {c.args(["--profile","local-research-neuron","--task-config"]).arg(self.path("task.json"));}
++        Ok(c.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped()).kill_on_drop(true).spawn()?)
++    }
++
++    async fn wait_listener(&self, service:&mut Child)->Check<()> {
++        timeout(Duration::from_secs(20), async {
++            loop {
++                if let Some(status)=service.try_wait()? {return Err(format!("service exited before bind: {status}").into());}
++                if let Ok(m)=fs::symlink_metadata(self.path("s")) && m.file_type().is_socket() && m.mode()&0o7777==0o600 {
++                    assert_eq!(m.uid(),rustix::process::geteuid().as_raw());
++                    return Ok::<_,Box<dyn std::error::Error+Send+Sync>>(());
++                }
++                sleep(Duration::from_millis(5)).await;
++            }
++        }).await?
++    }
++
++    async fn exchange(&self, replace_source:bool)->Check<(u32,u32,Output,Output)> {
++        let mut service=self.start(true)?;
++        let service_pid=service.id().ok_or("missing service PID")?;
++        self.wait_listener(&mut service).await?;
++        if replace_source {
++            fs::remove_file(self.path("source.json"))?;
++            private_file(&self.path("source.json"),b"source pathname replaced after listener readiness")?;
++        }
++        let worker=self.start(false)?;
++        let worker_pid=worker.id().ok_or("missing worker PID")?;
++        let (service,worker)=timeout(Duration::from_secs(75),async {
++            tokio::try_join!(service.wait_with_output(),worker.wait_with_output())
++        }).await??;
++        assert!(!self.path("s").exists());
++        Ok((service_pid,worker_pid,service,worker))
++    }
++}
++
++fn report(output: &Output)->Check<Value> {
++    assert!(output.status.success(),"process failed: {}",String::from_utf8_lossy(&output.stderr));
++    Ok(serde_json::from_slice(&output.stdout)?)
++}
++
++#[tokio::test]
++async fn ordinary_worker_receives_from_the_actual_service_then_cold_owner_rejects_replay()->Check<()> {
++    let start=Instant::now();
++    let f=ControlledFixture::new();
++    let proc=DirectProcesses::prepare(&f,false,30000)?;
++    let setup_us=start.elapsed().as_micros();
++    let exchange_start=Instant::now();
++    let (service_pid,worker_pid,service,worker)=proc.exchange(true).await?;
++    let exchange_us=exchange_start.elapsed().as_micros();
++    assert_ne!(service_pid,worker_pid);
++    let srv=report(&service)?;let cli=report(&worker)?;
++    assert_eq!(srv["state"],"response_flushed_peer_closed");
++    assert_eq!(cli["state"],"received_private_handoff");
++    let binding=serde_json::to_value(f.base.plan.final_use_binding())?;
++    let hash:[u8;32]=Sha256::digest(&proc.bytes).into();
++    let path=proc.path("received.json");
++    let bytes=fs::read(&path)?;
++    assert_eq!(bytes,proc.bytes);
++    let m=fs::symlink_metadata(&path)?;
++    assert!(m.is_file());assert_eq!(m.mode()&0o7777,0o600);assert_eq!(m.nlink(),1);
++    let publication:PreapprovedNeuronPublicationV2=serde_json::from_slice(&bytes)?;
++    for (r,me,peer,pin) in [(&srv,service_pid,worker_pid,&proc.worker_pin),(&cli,worker_pid,service_pid,&proc.service_pin)] {
++        assert_eq!(r["profile"],PROFILE);
++        assert_eq!(r["process_id"],me);assert_eq!(r["peer_process_id"],peer);
++        assert!(r["peer_start_time_ticks"].as_u64().is_some_and(|n|n>0));
++        assert_eq!(r["peer_executable_sha256"],pin.executable_sha256);
++        assert_eq!(r["peer_cgroup_sha256"],pin.cgroup_sha256);assert_eq!(r["peer_boot_id_sha256"],pin.boot_id_sha256);
++        assert_eq!(r["binding"],binding);assert_eq!(r["publication_sha256"],json!(hash));
++        assert_eq!(r["grant_id"],publication.envelope.grant.grant.grant_id);
++        assert!(r.get("envelope").is_none());
++    }
++    let dispatch_start=Instant::now();
++    let mut owner_worker=f.base.worker();
++    let (mut model,calls)=f.base.model(Observation::Success);
++    assert_eq!(owner_worker.metrics.recorded_sequence(),0);
++    assert_eq!(f.base.authority.capacity()?.used_nonces,0);
++    let output=model.execute_controlled(&mut owner_worker,f.base.now,&f.base.plan,&publication.envelope,NeuronHostResourceSampleV1::default()).expect("controlled numerical result");
++    verify_neuron_feature_receipt_v1(&f.base.request(),&output.feature_receipt).expect("exact feature binding");
++    assert_eq!(output.feature_receipt.drive_q24,vec![Q,-Q,Q/2,2*Q,-Q]);
++    assert_eq!(output.feature_receipt.prediction_q24,vec![Q/2,Q/2,Q/2,0,-Q/4]);
++    assert_eq!(output.execution.results[0].prediction_q24,output.feature_receipt.prediction_q24);
++    assert_eq!(output.execution.metric_sequence,2);assert_eq!(calls.get(),(1,1));
++    assert_eq!(f.base.authority.capacity()?.used_nonces,1);
++    let dispatch_us=dispatch_start.elapsed().as_micros();
++    drop(model);drop(owner_worker);drop(publication);
++    let cold_start=Instant::now();
++    let f=f.into_cold();
++    let cold_publication:PreapprovedNeuronPublicationV2=serde_json::from_slice(&fs::read(&path)?)?;
++    let mut reopened=f.base.worker();let (mut model,calls)=f.base.model(Observation::Success);
++    assert_eq!(model.execute_controlled(&mut reopened,f.base.now,&f.base.plan,&cold_publication.envelope,NeuronHostResourceSampleV1::default()),Err(NeuronMicrobatchErrorV1::PlanReplayed));
++    assert_eq!(calls.get(),(0,0));assert_eq!(reopened.metrics.recorded_sequence(),2);
++    assert_eq!(f.base.authority.capacity()?.used_nonces,1);
++    let cold_us=cold_start.elapsed().as_micros();
++    let retry=proc.start(false)?.wait_with_output().await?;
++    assert!(!retry.status.success());assert!(String::from_utf8_lossy(&retry.stderr).contains("already present"));
++    assert_eq!(fs::read(path)?,bytes);
++    let worker_size=fs::metadata(&proc.worker)?.len();let service_size=fs::metadata(&proc.service)?.len();
++    println!("DIRECT_NEURON_PROCESS {}",json!({"worker":cli,"service":srv,"worker_elf_bytes":worker_size,
++        "service_elf_bytes":service_size,"double_pin_hashed_elf_bytes":2*(worker_size+service_size),
++        "publication_bytes":bytes.len(),"setup_us":setup_us,"exchange_us":exchange_us,"dispatch_us":dispatch_us,
++        "cold_reopen_and_replay_us":cold_us,"total_us":start.elapsed().as_micros(),"numeric_forwards":1,"cold_forwards":0}));
++    Ok(())
++}
++
++#[tokio::test]
++async fn changed_plan_fails_direct_delivery_before_handoff_or_claim()->Check<()> {
++    let f=ControlledFixture::new();
++    let proc=DirectProcesses::prepare(&f,true,30000)?;
++    let (_,_,srv,cli)=proc.exchange(false).await?;
++    assert!(!srv.status.success());assert!(!cli.status.success());
++    assert!(String::from_utf8_lossy(&srv.stderr).contains("complete published plan binding"));
++    assert!(!proc.path("received.json").exists());assert_eq!(f.base.authority.capacity()?.used_nonces,0);
++    assert_eq!(f.base.worker().metrics.recorded_sequence(),0);
++    Ok(())
++}
++
++#[tokio::test]
++async fn one_shot_service_preserves_an_occupied_name_and_cleans_up_after_accept_timeout()->Check<()> {
++    let f=ControlledFixture::new();
++    let proc=DirectProcesses::prepare(&f,false,100)?;
++    let socket=proc.path("s");
++    private_file(&socket,b"existing research file")?;
++    let occupied=proc.start(true)?.wait_with_output().await?;assert!(!occupied.status.success());
++    assert_eq!(fs::read(&socket)?,b"existing research file");
++    fs::remove_file(&socket)?;
++    let expired=timeout(Duration::from_secs(10),proc.start(true)?.wait_with_output()).await??;
++    assert!(!expired.status.success());assert!(String::from_utf8_lossy(&expired.stderr).contains("accept timed out"));
++    assert!(!socket.exists());assert!(!proc.path("received.json").exists());
++    assert_eq!(f.base.authority.capacity()?.used_nonces,0);
++    Ok(())
++}
+diff --git a/codex-rs/hepta-infer-worker-host/src/neuron_envelope_delivery.rs b/codex-rs/hepta-infer-worker-host/src/neuron_envelope_delivery.rs
+index 55dd43a..3355c37 100644
+--- a/codex-rs/hepta-infer-worker-host/src/neuron_envelope_delivery.rs
++++ b/codex-rs/hepta-infer-worker-host/src/neuron_envelope_delivery.rs
+@@ -12,6 +12,9 @@ use tokio::net::UnixStream;
+ 
+ use super::*;
+ 
++#[path = "neuron_local_delivery.rs"]
++pub mod local;
++
+ const WIRE_VERSION: u32 = 2;
+ const OPERATION: &str = "neuron.microbatch.worker.v1";
+ 
+@@ -85,20 +88,20 @@ impl NeuronEnvelopeClientV2 {
+         &self,
+         plan: &NeuronMicrobatchPlanV1,
+     ) -> Result<FinalUseControlEnvelopeV1> {
++        Ok(self.acquire_exact(plan).await?.1)
++    }
++
++    async fn acquire_exact(&self, plan: &NeuronMicrobatchPlanV1) -> Result<(Vec<u8>, FinalUseControlEnvelopeV1, IssuerProcessSnapshot)> {
+         let binding = plan.final_use_binding();
+-        let response = self
+-            .endpoint
+-            .exchange(&IssuerRequest {
+-                schema_version: WIRE_VERSION,
+-                operation: OPERATION.into(),
+-                binding: binding.clone(),
+-            })
+-            .await?;
+-        let doc = decode_publication(&response, self.pin)?;
++        let response = self.endpoint.exchange_observed(&IssuerRequest {
++            schema_version: WIRE_VERSION, operation: OPERATION.into(), binding: binding.clone(),
++        }).await?;
++        let peer = response.pinned_peer.ok_or("missing direct neuron service process identity")?;
++        let doc = decode_publication(&response.bytes, self.pin)?;
+         if doc.envelope.grant.grant.binding != binding {
+             return Err("neuron publication does not bind the requested plan".into());
+         }
+-        Ok(doc.envelope)
++        Ok((response.bytes, doc.envelope, peer))
+     }
+ }
+ 
+@@ -122,6 +125,7 @@ pub struct NeuronEnvelopeDeliveryConfigV2 {
+ pub struct PreapprovedNeuronDeliveryV2 {
+     bytes: Vec<u8>,
+     binding: FinalUseBinding,
++    grant_id: String,
+     caller_uid: u32,
+     caller_identity: IssuerProcessIdentityConfig,
+     timeout: Duration,
+@@ -141,46 +145,50 @@ fn source_metadata(file: &File, uid: u32) -> Result<(u64, u64, i64, i64)> {
+     Ok((m.ino(), m.len(), m.ctime(), m.ctime_nsec()))
+ }
+ 
+-impl PreapprovedNeuronDeliveryV2 {
+-    pub fn open(config: NeuronEnvelopeDeliveryConfigV2) -> Result<Self> {
+-        let duration = Duration::from_millis(config.timeout_ms);
+-        if duration.is_zero()
+-            || duration > MAX_ISSUER_TIMEOUT
+-            || !config.publication_path.is_absolute()
+-        {
+-            return Err("invalid neuron publication path or delivery timeout".into());
+-        }
+-        validate_process_identity_config(&config.caller_identity)?;
+-        let parent = config
+-            .publication_path
++fn read_selected_private_file(path: &Path, owner_uid: u32) -> Result<Vec<u8>> {
++    if !path.is_absolute() { return Err("selected neuron file must be absolute".into()); }
++        let parent = path
+             .parent()
+             .ok_or("neuron publication has no parent")?;
+-        validate_pinned_issuer_ancestors(parent, config.publication_owner_uid)?;
++        validate_pinned_issuer_ancestors(parent, owner_uid)?;
+         let mut file = OpenOptions::new()
+             .read(true)
+             .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
+-            .open(&config.publication_path)?;
+-        let before = source_metadata(&file, config.publication_owner_uid)?;
++            .open(path)?;
++        let before = source_metadata(&file, owner_uid)?;
+         let mut bytes = Vec::new();
+         (&mut file)
+             .take(MAX_RESPONSE_BYTES as u64 + 1)
+             .read_to_end(&mut bytes)?;
+-        if before != source_metadata(&file, config.publication_owner_uid)?
++        if before != source_metadata(&file, owner_uid)?
+             || bytes.len() as u64 != before.1
+         {
+             return Err("neuron publication changed while reading".into());
+         }
+-        let binding = decode_publication(&bytes, config.publication_sha256)?
+-            .envelope
+-            .grant
+-            .grant
+-            .binding;
++    Ok(bytes)
++}
++
++impl PreapprovedNeuronDeliveryV2 {
++    pub fn open(config: NeuronEnvelopeDeliveryConfigV2) -> Result<Self> {
++        let duration = Duration::from_millis(config.timeout_ms);
++        if duration.is_zero()
++            || duration > MAX_ISSUER_TIMEOUT
++            || !config.publication_path.is_absolute()
++        {
++            return Err("invalid neuron publication path or delivery timeout".into());
++        }
++        validate_process_identity_config(&config.caller_identity)?;
++        let bytes = read_selected_private_file(&config.publication_path, config.publication_owner_uid)?;
++        let grant = decode_publication(&bytes, config.publication_sha256)?.envelope.grant.grant;
++        let binding = grant.binding;
++        let grant_id = grant.grant_id;
+         if config.permitted_subject.is_empty() || binding.subject_id != config.permitted_subject {
+             return Err("published neuron binding does not match host subject".into());
+         }
+         Ok(Self {
+             bytes,
+             binding,
++            grant_id,
+             caller_uid: config.caller_uid,
+             caller_identity: config.caller_identity,
+             timeout: duration,
+@@ -191,7 +199,11 @@ impl PreapprovedNeuronDeliveryV2 {
+     /// peer is checked before reading, then rechecked directly before release.
+     /// Failure closes the stream; no signing, fallback or alternate response.
+     /// The host owns socket permissions, accept limits and service lifecycle.
+-    pub async fn serve_one(self, mut stream: UnixStream) -> Result<()> {
++    pub async fn serve_one(self, stream: UnixStream) -> Result<()> {
++        self.serve_observed(stream).await.map(|_| ())
++    }
++
++    async fn serve_observed(self, mut stream: UnixStream) -> Result<IssuerProcessSnapshot> {
+         timeout(self.timeout, async move {
+             let peer = stream.peer_cred()?;
+             if peer.uid() != self.caller_uid {
+@@ -219,13 +231,16 @@ impl PreapprovedNeuronDeliveryV2 {
+             {
+                 return Err("neuron delivery requires the complete published plan binding".into());
+             }
+-            tokio::task::spawn_blocking(move || guard.revalidate()).await??;
++            let pinned_peer = tokio::task::spawn_blocking(move || {
++                guard.revalidate()?;
++                Ok::<_, Box<dyn StdError + Send + Sync>>(guard.initial)
++            }).await??;
+             stream
+                 .write_all(&u32::try_from(self.bytes.len())?.to_be_bytes())
+                 .await?;
+             stream.write_all(&self.bytes).await?;
+             stream.flush().await?;
+-            Ok::<(), Box<dyn StdError + Send + Sync>>(())
++            Ok::<_, Box<dyn StdError + Send + Sync>>(pinned_peer)
+         })
+         .await
+         .map_err(|_| "neuron envelope delivery timed out")?
+diff --git a/codex-rs/hepta-infer-worker-host/src/neuron_local_delivery.rs b/codex-rs/hepta-infer-worker-host/src/neuron_local_delivery.rs
+new file mode 100644
+index 0000000..7e01dce
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/neuron_local_delivery.rs
+@@ -0,0 +1,144 @@
++//! Explicit same-host research delivery. Each invocation accepts one plan and
++//! one publication. The two processes exchange strictly local bytes and emit
++//! descriptive identities. They leave the numerical claim to its existing owner.
++
++use std::fs;
++use std::io::Write;
++use std::os::unix::ffi::OsStrExt;
++use std::os::unix::fs::{FileTypeExt, PermissionsExt};
++use std::path::Component;
++
++use tokio::net::UnixListener;
++
++use super::*;
++
++#[path = "neuron_local_task.rs"]
++mod task;
++pub use task::receive_local_research_task;
++
++const PROFILE: &str = "hepta.neuron.local-preapproved-research.v1";
++
++#[derive(Deserialize)]
++#[serde(deny_unknown_fields)]
++struct LocalServiceConfig {
++    profile: String,
++    socket: PathBuf,
++    accept_timeout_ms: u64,
++    close_timeout_ms: u64,
++    delivery: NeuronEnvelopeDeliveryConfigV2,
++}
++
++/// The PIDs and executable identity come from the verified connected process.
++/// A flushed response, final client close and numerical effect are distinct events.
++#[derive(Serialize)]
++pub struct LocalResearchTransfer {
++    pub profile: &'static str,
++    pub state: &'static str,
++    pub process_id: u32,
++    pub peer_process_id: u32,
++    pub peer_start_time_ticks: u64,
++    pub peer_executable_sha256: String,
++    pub peer_cgroup_sha256: String,
++    pub peer_boot_id_sha256: String,
++    pub publication_sha256: [u8; 32],
++    pub binding: FinalUseBinding,
++    pub grant_id: String,
++}
++
++impl LocalResearchTransfer {
++    fn observed(state: &'static str, peer: IssuerProcessSnapshot, digest: [u8; 32], binding: FinalUseBinding, grant_id: String) -> Self {
++        Self {
++            profile: PROFILE, state, process_id: std::process::id(), peer_process_id: peer.pid,
++            peer_start_time_ticks: peer.start_time_ticks, peer_executable_sha256: peer.executable_sha256,
++            peer_cgroup_sha256: peer.cgroup_sha256, peer_boot_id_sha256: peer.boot_id_sha256,
++            publication_sha256: digest, binding, grant_id,
++        }
++    }
++}
++
++fn check_private_parent(path: &Path) -> Result<&Path> {
++    if !path.is_absolute() || path.file_name().is_none()
++        || path.components().any(|c| !matches!(c, Component::RootDir | Component::Normal(_))) {
++        return Err("expected an absolute owner-selected local research path".into());
++    }
++    let parent = path.parent().ok_or("missing research directory")?;
++    let uid = rustix::process::geteuid().as_raw();
++    validate_pinned_issuer_ancestors(parent, uid)?;
++    let meta = fs::symlink_metadata(parent)?;
++    if !meta.is_dir() || meta.uid() != uid || meta.mode() & 0o7777 != 0o700 {
++        return Err("local research directory must be owned by this user with mode 0700".into());
++    }
++    Ok(parent)
++}
++
++fn checked_interval(ms: u64) -> Result<Duration> {
++    let interval = Duration::from_millis(ms);
++    if interval.is_zero() || interval > MAX_ISSUER_TIMEOUT { return Err("local research timeout must be 1..=30000 ms".into()); }
++    Ok(interval)
++}
++
++struct OwnedSocket {
++    path: PathBuf,
++    device: u64,
++    inode: u64,
++}
++
++impl OwnedSocket {
++    fn bind(path: &Path) -> Result<(Self, UnixListener)> {
++        check_private_parent(path)?;
++        // Linux's sockaddr_un.sun_path is 108 bytes including the terminating NUL.
++        if path.as_os_str().as_bytes().len() >= 108 { return Err("local research socket path is too long".into()); }
++        // Binding, without removal, refuses an occupied name including a stale endpoint.
++        let listener = UnixListener::bind(path)?;
++        let meta = fs::symlink_metadata(path)?;
++        if !meta.file_type().is_socket() || meta.uid() != rustix::process::geteuid().as_raw() { return Err("unexpected local socket identity".into()); }
++        let guard = Self {path:path.to_owned(),device:meta.dev(),inode:meta.ino()};
++        fs::set_permissions(path, fs::Permissions::from_mode(0o600))?;
++        let after = fs::symlink_metadata(path)?;
++        if after.dev()!=guard.device || after.ino()!=guard.inode || after.mode() & 0o777 != 0o600 {
++            return Err("local research socket changed during binding".into());
++        }
++        Ok((guard,listener))
++    }
++}
++
++impl Drop for OwnedSocket {
++    fn drop(&mut self) {
++        if let Ok(m)=fs::symlink_metadata(&self.path)
++            && m.file_type().is_socket() && m.dev()==self.device && m.ino()==self.inode {
++            let _ = fs::remove_file(&self.path);
++        }
++    }
++}
++
++/// Serve exactly one previously selected publication from this process's own
++/// private listener. The worker's final peer check needs this process to remain
++/// alive until the client closes the connection or the bounded close wait ends.
++pub async fn serve_local_research_once(config_path: &Path) -> Result<LocalResearchTransfer> {
++    let uid=rustix::process::geteuid().as_raw();
++    check_private_parent(config_path)?;
++    let config:LocalServiceConfig=serde_json::from_slice(&read_selected_private_file(config_path,uid)?)?;
++    if config.profile != PROFILE || config.delivery.caller_uid != uid || config.delivery.publication_owner_uid != uid {
++        return Err("local research requires this user's publication and direct caller".into());
++    }
++    let accept=checked_interval(config.accept_timeout_ms)?;
++    let close=checked_interval(config.close_timeout_ms)?;
++    let digest=config.delivery.publication_sha256;
++    let service=PreapprovedNeuronDeliveryV2::open(config.delivery)?;
++    let binding=service.binding.clone();
++    let grant_id=service.grant_id.clone();
++    let (_socket,listener)=OwnedSocket::bind(&config.socket)?;
++    let (stream,_)=timeout(accept,listener.accept()).await.map_err(|_|"local research accept timed out")??;
++    drop(listener);
++    let connected=stream.into_std()?;
++    let mut lifetime=UnixStream::from_std(connected.try_clone()?)?;
++    let peer=service.serve_observed(UnixStream::from_std(connected)?).await?;
++    let mut trailing=[0u8;1];
++    let state=match timeout(close,lifetime.read(&mut trailing)).await {
++        Ok(Ok(0))=>"response_flushed_peer_closed",
++        Ok(Ok(_))=>"response_flushed_trailing_input",
++        Ok(Err(_))=>"response_flushed_close_error",
++        Err(_)=>"response_flushed_close_unconfirmed",
++    };
++    Ok(LocalResearchTransfer::observed(state,peer,digest,binding,grant_id))
++}
+diff --git a/codex-rs/hepta-infer-worker-host/src/neuron_local_task.rs b/codex-rs/hepta-infer-worker-host/src/neuron_local_task.rs
+new file mode 100644
+index 0000000..e05bb12
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/neuron_local_task.rs
+@@ -0,0 +1,109 @@
++//! Strict local task input. Each digest, feature and identifier is passed
++//! through the original frozen-feature and single-head plan constructors.
++
++use std::sync::Arc;
++use codex_hepta_types::{Digest32,Generation,StableId};
++use crate::neuron_microbatch::{NeuronBatchHeadV1,NeuronFrozenFeatureV1,NeuronSnapshotIdentityV1};
++use super::*;
++
++#[derive(Deserialize)]
++#[serde(deny_unknown_fields)]
++struct ResearchTask {
++    profile: String,
++    client: NeuronEnvelopeClientConfigV2,
++    output: PathBuf,
++    plan: LocalPlan,
++}
++
++#[derive(Deserialize)]
++#[serde(deny_unknown_fields)]
++struct LocalPlan {
++    subject_id: String,
++    scope_digest: [u8;32],
++    ndu_snapshot_digest: [u8;32],
++    generation: u64,
++    authority_epoch: u64,
++    encoder_digest: [u8;32],
++    tokenizer_digest: [u8;32],
++    normalizer_digest: [u8;32],
++    source_digest: [u8;32],
++    features_q24: Vec<i64>,
++    worker_id: String,
++    deadline_unix_ms: u64,
++    request_id: String,
++    reservation_id: String,
++    head_digest: [u8;32],
++    expected_width: usize,
++}
++
++impl LocalPlan {
++    fn freeze(self) -> Result<NeuronMicrobatchPlanV1> {
++        let id = |value: String| StableId::new(value).map_err(|_|"invalid local research plan identifier");
++        let identity=NeuronSnapshotIdentityV1 {
++            subject_id:id(self.subject_id)?,
++            scope_digest:Digest32::from_array(self.scope_digest),
++            ndu_snapshot_digest:Digest32::from_array(self.ndu_snapshot_digest),
++            generation:Generation::new(self.generation).map_err(|_|"invalid local research generation")?,
++            authority_epoch:self.authority_epoch,
++            encoder_digest:Digest32::from_array(self.encoder_digest),
++            tokenizer_digest:Digest32::from_array(self.tokenizer_digest),
++            normalizer_digest:Digest32::from_array(self.normalizer_digest),
++            source_digest:Digest32::from_array(self.source_digest),
++        };
++        let snapshot=NeuronFrozenFeatureV1::freeze(identity,self.features_q24)?;
++        Ok(NeuronMicrobatchPlanV1::freeze(id(self.worker_id)?,Arc::new(snapshot),self.deadline_unix_ms,vec![NeuronBatchHeadV1 {
++            request_id:id(self.request_id)?,reservation_id:id(self.reservation_id)?,
++            head_digest:Digest32::from_array(self.head_digest),expected_width:self.expected_width,
++        }])?)
++    }
++}
++
++fn ensure_absent(path:&Path) -> Result<()> {
++    match fs::symlink_metadata(path) {
++        Ok(_)=>Err("local research output is already present".into()),
++        Err(e) if e.kind()==std::io::ErrorKind::NotFound=>Ok(()),
++        Err(e)=>Err(e.into()),
++    }
++}
++
++fn persist_received(path:&Path,bytes:&[u8]) -> Result<()> {
++    let parent=check_private_parent(path)?;
++    let directory=OpenOptions::new().read(true).custom_flags(libc::O_DIRECTORY|libc::O_NOFOLLOW).open(parent)?;
++    let expected_dir=directory.metadata()?;
++    let mut pending=tempfile::NamedTempFile::new_in(parent)?;
++    pending.as_file_mut().write_all(bytes)?;
++    pending.as_file().sync_all()?;
++    let now=fs::symlink_metadata(parent)?;
++    if (now.dev(),now.ino())!=(expected_dir.dev(),expected_dir.ino()) || now.mode()&0o7777!=0o700 {
++        return Err("local research output directory changed".into());
++    }
++    let file=pending.persist_noclobber(path)?;
++    let named=fs::symlink_metadata(path)?;
++    let actual=file.metadata()?;
++    if !named.is_file() || named.uid()!=rustix::process::geteuid().as_raw() || named.nlink()!=1
++        || named.mode() & 0o7777 !=0o600 || (named.dev(),named.ino())!=(actual.dev(),actual.ino()) {
++        return Err("published research output identity is uncertain".into());
++    }
++    directory.sync_all().map_err(|_|"research output exists but its directory sync is uncertain")?;
++    Ok(())
++}
++
++/// Receive the exact bytes over the verified client connection. Publication to
++/// an absent 0600 path is atomic. A fresh worker can independently claim the
++/// signed evidence through its original owner after reading that handoff.
++pub async fn receive_local_research_task(config_path:&Path) -> Result<LocalResearchTransfer> {
++    let uid=rustix::process::geteuid().as_raw();
++    check_private_parent(config_path)?;
++    let task:ResearchTask=serde_json::from_slice(&read_selected_private_file(config_path,uid)?)?;
++    if task.profile!=PROFILE || task.client.peer_uid!=uid {return Err("invalid same-user local research task".into());}
++    check_private_parent(&task.output)?;
++    check_private_parent(&task.client.socket)?;
++    ensure_absent(&task.output)?;
++    let plan=task.plan.freeze()?;
++    let binding=plan.final_use_binding();
++    let pin=task.client.publication_sha256;
++    let client=NeuronEnvelopeClientV2::from_config(task.client)?;
++    let (bytes,envelope,peer)=client.acquire_exact(&plan).await?;
++    persist_received(&task.output,&bytes)?;
++    Ok(LocalResearchTransfer::observed("received_private_handoff",peer,pin,binding,envelope.grant.grant.grant_id))
++}
+diff --git a/codex-rs/hepta-infer-worker-host/src/neuron_readout_controlled_test_support.rs b/codex-rs/hepta-infer-worker-host/src/neuron_readout_controlled_test_support.rs
+index 8704768..ac3aab9 100644
+--- a/codex-rs/hepta-infer-worker-host/src/neuron_readout_controlled_test_support.rs
++++ b/codex-rs/hepta-infer-worker-host/src/neuron_readout_controlled_test_support.rs
+@@ -76,7 +76,9 @@ pub(super) struct ControlledFixture {
+     pub(super) frontier: Arc<Frontier>,
+     approver: SigningKey,
+     distributor: SigningKey,
+-    _root: tempfile::TempDir,
++    root: tempfile::TempDir,
++    profile: FinalUseControlProfileV1,
++    initial_head: FinalUseRevocations,
+ }
+ 
+ impl ControlledFixture {
+@@ -126,8 +128,8 @@ impl ControlledFixture {
+         });
+         base.authority = FinalUseAuthority::open_state_dir_with_control_profile(
+             &root.path().join("authority"),
+-            profile,
+-            head,
++            profile.clone(),
++            head.clone(),
+             clock.clone(),
+             frontier.clone(),
+         )
+@@ -138,10 +140,39 @@ impl ControlledFixture {
+             frontier,
+             approver,
+             distributor,
+-            _root: root,
++            root,
++            profile,
++            initial_head: head,
+         }
+     }
+ 
++    /// Drop both original owners, reopen the external frontier and the retained
++    /// claims file separately, then reopen the worker metrics through Fixture.
++    pub(super) fn into_cold(mut self) -> Self {
++        let retained = self.base.authority.frontier().unwrap();
++        drop(self.base.authority);
++        drop(self.frontier);
++        let actual = FileAuthorityFrontierStoreV1::open(
++            std::fs::File::open(self.root.path().join("external")).unwrap(),
++            ISSUER.into(),
++        ).unwrap();
++        assert_eq!(actual.load(ISSUER).unwrap(), retained);
++        self.frontier = Arc::new(Frontier {
++            actual,
++            clock: self.clock.clone(),
++            expire_after_cas: AtomicU64::new(0),
++        });
++        self.base.authority = FinalUseAuthority::open_state_dir_with_control_profile(
++            &self.root.path().join("authority"),
++            self.profile.clone(),
++            self.initial_head.clone(),
++            self.clock.clone(),
++            self.frontier.clone(),
++        ).unwrap();
++        assert_eq!(self.base.authority.frontier().unwrap(), retained);
++        self
++    }
++
+     pub(super) fn feed(
+         &self,
+         head: FinalUseRevocations,
+diff --git a/codex-rs/hepta-infer-worker-host/src/neuron_readout_controlled_tests.rs b/codex-rs/hepta-infer-worker-host/src/neuron_readout_controlled_tests.rs
+index 97646ce..c1d245b 100644
+--- a/codex-rs/hepta-infer-worker-host/src/neuron_readout_controlled_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/neuron_readout_controlled_tests.rs
+@@ -300,3 +300,7 @@ fn controlled_envelope_cannot_authorize_a_different_source_subject_or_vector() {
+ #[cfg(target_os = "linux")]
+ #[path = "neuron_envelope_delivery_tests.rs"]
+ mod envelope_delivery_tests;
++
++#[cfg(target_os = "linux")]
++#[path = "neuron_direct_process_tests.rs"]
++mod direct_process_tests;

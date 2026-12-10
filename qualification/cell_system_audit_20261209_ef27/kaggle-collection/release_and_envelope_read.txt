@@ -1,0 +1,160 @@
+SOURCE_ID /home/qian-qi/.hepta-kaggle-adoption-releases/ordinary-account-private-inputs-196d-20261203-v3/account_launcher.py 6490 ddcaeaea5f7d52c029962b0824ce6f8a29421af6d0a934964d3e40c620752bf2
+1:#!/usr/bin/env python3
+2:"""Explicit, OAuth-only Kaggle account routing for HeptaRuntime subprocesses."""
+3:import argparse,contextlib,datetime as dt,fcntl,io,json,logging,os
+4:from pathlib import Path
+5:import runpy,sys
+6:CONFIG=Path('/home/qian-qi/.config/hepta-kaggle/accounts.json')
+7:BASE=Path('/home/qian-qi/.local/share/hepta-kaggle')
+8:RELEASES={'batch':Path('/home/qian-qi/.hepta-kaggle-adoption-releases/batch-private-inputs-196d-20261203-v3'),'session':BASE/'releases/session-0.1.1','interactive':BASE/'releases/interactive-0.1.0'}
+9:SCRIPTS={'batch':'hepta_kaggle.py','session':'hepta_kaggle_session.py','interactive':'hepta_kaggle_interactive.py'}
+10:
+11:def isolated_oauth_load(self):
+12: """Use only the host-selected file, never ambient env/legacy/token fallback."""
+13: import kaggle_transport as t
+14: if self._loaded:return
+15: # Retry safely after a rejected/failed load within this short-lived process.
+16: if not self.oauth_path.exists():raise t.AdapterError('AUTH_REQUIRED','Authorize this explicit Kaggle account first.')
+17: fd=os.open(self.oauth_path.parent/'.hepta-credentials.lock',os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW,0o600)
+18: try:
+19:  try:fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+20:  except BlockingIOError:raise t.AdapterError('AUTH_REFRESH_BUSY','This account is refreshing its credential.') from None
+21:  try:data=json.loads(t.private_read(self.oauth_path))
+22:  except (json.JSONDecodeError,UnicodeError):raise t.AdapterError('INVALID_OAUTH_CREDENTIAL','Account OAuth file is invalid.') from None
+23:  if not isinstance(data,dict):raise t.AdapterError('INVALID_OAUTH_CREDENTIAL','Account OAuth file must be an object.')
+24:  if data.get('username')!=self.expected_username:raise t.AdapterError('AUTH_ACCOUNT_MISMATCH','Stored credential account differs from the selected account.')
+25:  refresh,access=data.get('refresh_token'),data.get('access_token')
+26:  if not isinstance(refresh,str) or not refresh:raise t.AdapterError('INVALID_OAUTH_CREDENTIAL','Selected account requires an OAuth refresh credential.')
+27:  t.remember_secret(refresh);t.remember_secret(access)
+28:  try:
+29:   expires=dt.datetime.fromisoformat(data.get('access_token_expiration','').replace('Z','+00:00'))
+30:   if expires.tzinfo is None:expires=expires.replace(tzinfo=dt.timezone.utc)
+31:  except (ValueError,TypeError):expires=dt.datetime.min.replace(tzinfo=dt.timezone.utc)
+32:  if not access or expires<=dt.datetime.now(dt.timezone.utc)+dt.timedelta(minutes=5):
+33:   result=self._request('refresh',{'refresh_token':refresh,'api_version':'API_VERSION_V1','expiration_duration':43200},mutation=True)
+34:   access,seconds=result.get('token'),result.get('expiresIn')
+35:   if isinstance(seconds,str) and seconds.isdigit():seconds=int(seconds)
+36:   if not isinstance(access,str) or not access or type(seconds) not in (int,float) or seconds<=0:raise t.AdapterError('INVALID_REFRESH_RESPONSE','No usable account refresh response.')
+37:   t.remember_secret(access);data['access_token']=access
+38:   data['access_token_expiration']=(dt.datetime.now(dt.timezone.utc)+dt.timedelta(seconds=seconds)).isoformat()
+39:   t.atomic_json(self.oauth_path,data)
+40:  if not isinstance(access,str) or any(c.isspace() for c in access):raise t.AdapterError('INVALID_CREDENTIAL','Selected account access credential is invalid.')
+41:  self.token,self.credential_method=access,'oauth';t.remember_secret(access);self._loaded=True
+42: finally:fcntl.flock(fd,fcntl.LOCK_UN);os.close(fd)
+43:
+44:def check_connection(path,entry):
+45: # The Jupyter protocol cannot introspect Kaggle identity: retain the private,
+46: # provider-originated notebook binding and refuse cross-account declarations.
+47: sys.path.insert(0,str(RELEASES['batch']))
+48: from kaggle_transport import private_read,AdapterError
+49: try:value=json.loads(private_read(Path(path)))
+50: except (ValueError,OSError):raise AdapterError('CONNECTION_FILE_INVALID','Cannot read a private account connection file.') from None
+51: if not isinstance(value,dict) or not str(value.get('notebook_ref','')).startswith(entry['username']+'/'):
+52:  raise AdapterError('AUTH_ACCOUNT_MISMATCH','Jupyter notebook binding belongs to a different account.')
+53:
+54:def invocation(alias,mode,args,config):
+55: entry=config['accounts'][alias]
+56: forbidden={'--credentials-file','--expected-username','--state-dir'}
+57: if any(a.split('=',1)[0] in forbidden for a in args):raise ValueError('ACCOUNT_IDENTITY_OVERRIDE_DENIED')
+58: statekey={'batch':'batch_state_dir','session':'session_state_dir','interactive':'interactive_state_dir'}[mode]
+59: argv=['--state-dir',entry[statekey]]
+60: if mode!='interactive':argv+=['--credentials-file',entry['credentials_file'],'--expected-username',entry['username']]
+61: return entry,[*argv,*args]
+62:
+63:def main():
+64: os.umask(0o077);logging.disable(logging.CRITICAL)
+65: p=argparse.ArgumentParser(description=__doc__);p.add_argument('account',choices=['qiqian','tomas','sunfo']);p.add_argument('mode',choices=['batch','session','interactive']);p.add_argument('args',nargs=argparse.REMAINDER)
+66: a=p.parse_args();config=json.loads(CONFIG.read_text())
+67: try:entry,argv=invocation(a.account,a.mode,a.args,config)
+68: except ValueError:
+69:  print(json.dumps({'ok':False,'error':{'code':'ACCOUNT_IDENTITY_OVERRIDE_DENIED'}}));return 2
+70: for key in ['KAGGLE_API_TOKEN','KAGGLE_USERNAME','KAGGLE_KEY','KAGGLE_CONFIG_DIR']:os.environ.pop(key,None)
+71: release=RELEASES[a.mode];sys.path.insert(0,str(release))
+72: if a.mode!='interactive':
+73:  import kaggle_transport
+74:  kaggle_transport.KaggleTransport._load_credentials=isolated_oauth_load
+75: else:
+76:  for i,arg in enumerate(a.args):
+77:   if arg=='--connection-file' and i+1<len(a.args):check_connection(a.args[i+1],entry)
+78:   elif arg.startswith('--connection-file='):check_connection(arg.split('=',1)[1],entry)
+79:  if a.args==['call']:
+80:   raw=sys.stdin.buffer.read(2*1024*1024+1)
+81:   try:
+82:    value=json.loads(raw);connection=value.get('arguments',{}).get('connection_file')
+83:    if connection:check_connection(connection,entry)
+84:   except (ValueError,AttributeError):pass # adapter returns its own fixed schema error
+85:   sys.stdin=io.TextIOWrapper(io.BytesIO(raw),encoding='utf-8')
+86: sys.argv=[str(release/SCRIPTS[a.mode]),*argv]
+87: runpy.run_path(sys.argv[0],run_name='__main__')
+88: return 0
+89:
+90:if __name__=='__main__':
+91: try:raise SystemExit(main())
+92: except SystemExit:raise
+93: except Exception as e:
+94:  # Only reviewed fixed adapter codes may cross the host boundary.
+95:  code=getattr(e,'code','ACCOUNT_LAUNCH_FAILED')
+96:  if not isinstance(code,str) or not code.replace('_','').isalnum():code='ACCOUNT_LAUNCH_FAILED'
+97:  print(json.dumps({'ok':False,'error':{'code':code}}));raise SystemExit(2)
+98:
+EXECUTION_ENVELOPE 615 673
+615:def kaggle_execution_source(payload, provider_request_id, artifacts):
+616:    # The original source is retained byte-for-byte. Its private temporary
+617:    # execution file is outside Kaggle's output root, with the same __file__
+618:    # bytes, argv and __main__ semantics as a normal standalone script.
+619:    import base64
+620:    values = repr((base64.b64encode(payload).decode(), provider_request_id, list(artifacts)))
+621:    return ("""import base64, hashlib, json, os, pathlib, runpy, stat, sys, tempfile
+622:_hepta_encoded, _hepta_request, _hepta_expected = """ + values + """
+623:_hepta_root = pathlib.Path.cwd().resolve()
+624:_hepta_manifest = _hepta_root / 'hepta-execution-manifest.json'
+625:if _hepta_manifest.exists() or _hepta_manifest.is_symlink():
+626:    raise RuntimeError('HEPTA_RESERVED_MANIFEST_EXISTS')
+627:with tempfile.TemporaryDirectory(prefix='hepta-source-') as _hepta_tmp:
+628:    _hepta_source = pathlib.Path(_hepta_tmp) / 'train.py'
+629:    _hepta_source.write_bytes(base64.b64decode(_hepta_encoded, validate=True))
+630:    os.chmod(_hepta_source, 0o600)
+631:    sys.argv = [str(_hepta_source)]
+632:    try:
+633:        runpy.run_path(str(_hepta_source), run_name='__main__')
+634:    except SystemExit as _hepta_exit:
+635:        if _hepta_exit.code not in (None, 0):
+636:            raise
+637:if pathlib.Path.cwd().resolve() != _hepta_root:
+638:    raise RuntimeError('HEPTA_OUTPUT_CWD_CHANGED')
+639:if _hepta_manifest.exists() or _hepta_manifest.is_symlink():
+640:    raise RuntimeError('HEPTA_RESERVED_MANIFEST_EXISTS')
+641:_hepta_files = []
+642:for _hepta_dir, _hepta_dirs, _hepta_names in os.walk(_hepta_root, followlinks=False):
+643:    for _hepta_name in _hepta_dirs:
+644:        if pathlib.Path(_hepta_dir, _hepta_name).is_symlink():
+645:            raise RuntimeError('HEPTA_OUTPUT_SYMLINK')
+646:    for _hepta_name in _hepta_names:
+647:        _hepta_path = pathlib.Path(_hepta_dir, _hepta_name)
+648:        _hepta_st = _hepta_path.lstat()
+649:        if not stat.S_ISREG(_hepta_st.st_mode):
+650:            raise RuntimeError('HEPTA_OUTPUT_NOT_REGULAR')
+651:        _hepta_rel = _hepta_path.relative_to(_hepta_root).as_posix()
+652:        if _hepta_rel in ('hepta-execution-manifest.json', '.hepta-download-receipt.json'):
+653:            raise RuntimeError('HEPTA_RESERVED_OUTPUT')
+654:        _hepta_hash = hashlib.sha256()
+655:        with _hepta_path.open('rb') as _hepta_stream:
+656:            while _hepta_chunk := _hepta_stream.read(1048576):
+657:                _hepta_hash.update(_hepta_chunk)
+658:        _hepta_after = _hepta_path.stat()
+659:        if any(getattr(_hepta_after, k) != getattr(_hepta_st, k) for k in ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns")):
+660:            raise RuntimeError('HEPTA_OUTPUT_CHANGED')
+661:        _hepta_files.append({'path': _hepta_rel, 'bytes': _hepta_st.st_size,
+662:                             'sha256': _hepta_hash.hexdigest()})
+663:if not set(_hepta_expected).issubset({_hepta_f['path'] for _hepta_f in _hepta_files}):
+664:    raise RuntimeError('HEPTA_EXPECTED_OUTPUT_MISSING')
+665:_hepta_body = json.dumps({'schema': 'hepta-artifact-manifest-v1',
+666:    'request_id': _hepta_request, 'files': sorted(_hepta_files, key=lambda f: f['path'])},
+667:    sort_keys=True, separators=(',', ':')).encode() + bytes([10])
+668:_hepta_fd = os.open(_hepta_manifest, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+669:with os.fdopen(_hepta_fd, 'wb') as _hepta_out:
+670:    _hepta_out.write(_hepta_body)
+671:    _hepta_out.flush()
+672:    os.fsync(_hepta_out.fileno())
+673:""").encode()
+ORDINARY_PYTHON_SOURCE_NAMES ["account_launcher.py"]

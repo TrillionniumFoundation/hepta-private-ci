@@ -1,0 +1,77 @@
+"""Read immutable Git blobs and build the research source projection; no imports."""
+
+import ast
+import base64
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+
+
+ROOT = Path(__file__).resolve().parent
+REPOSITORY = ROOT.parents[1] / "hepta-private-ci"
+REF = "60f4d38498221be8083edd5e7ab19b8c7fcc8de8"
+PATHS = {
+    "scripts/hepta_pred1/__init__.py": "runtime_source",
+    "scripts/hepta_pred1/models.py": "runtime_source",
+    "scripts/hepta_ci_exec.py": "bounded_executor_source",
+    "scripts/pyproject.toml": "environment_reference",
+    "scripts/hepta_cells/requirements.txt": "environment_reference",
+}
+
+
+def git(*args):
+    return subprocess.run(["git", "-C", str(REPOSITORY), *args], check=True,
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout
+
+
+def main():
+    objects, files = {}, []
+
+    def object_proof(oid, kind):
+        data = git("cat-file", kind, oid)
+        actual = hashlib.sha1(kind.encode() + b" " + str(len(data)).encode() + b"\0" + data).hexdigest()
+        if actual != oid:
+            raise ValueError("Git object identity differs")
+        objects[oid] = dict(type=kind, data_base64=base64.b64encode(data).decode())
+
+    object_proof(REF, "commit")
+    tree = git("rev-parse", REF + "^{tree}").decode().strip()
+    object_proof(tree, "tree")
+    for name, role in PATHS.items():
+        data = git("show", REF + ":" + name)
+        mode, kind, blob = git("ls-tree", REF, "--", name).decode().split(None, 3)[:3]
+        if kind != "blob":
+            raise ValueError("expected a regular source blob")
+        if name.endswith(".py"):
+            ast.parse(data, filename=name)
+        target = ROOT / "vendor" / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if target.exists() and target.read_bytes() != data:
+            raise ValueError("refusing to replace existing source bytes")
+        target.write_bytes(data)
+        parts = name.split("/")
+        for length in range(1, len(parts)):
+            oid = git("rev-parse", REF + ":" + "/".join(parts[:length])).decode().strip()
+            object_proof(oid, "tree")
+        files.append(dict(path=name, role=role, origin_commit=REF, mode=mode, git_blob=blob,
+                          bytes=len(data), sha256=hashlib.sha256(data).hexdigest()))
+    manifest = dict(schema="hepta.diagonal-history-readout-source-projection.v1", source_ref=REF,
+                    source_control_commit=None, source_ref_role="Exact vendored files, not a tested checkout",
+                    repository_tree=tree, files=files, git_objects=objects,
+                    source_file_count=len(files), source_total_bytes=sum(item["bytes"] for item in files),
+                    original_numerical_sources_modified=False, original_ci_executor_modified=False,
+                    model_imports=0, model_calls=0, ci_approval_authority=False, merge_authority=False,
+                    adoption_authority=False,
+                    source_proof_limits="Content/path membership only; does not establish execution, repository trust or admission.")
+    data = (json.dumps(manifest, sort_keys=True, indent=2) + "\n").encode()
+    target = ROOT / "source_manifest.json"
+    if target.exists() and target.read_bytes() != data:
+        raise ValueError("refusing to replace a different source manifest")
+    target.write_bytes(data)
+    print(json.dumps(dict(files=len(files), bytes=manifest["source_total_bytes"],
+                          manifest_sha256=hashlib.sha256(data).hexdigest(), model_calls=0)))
+
+
+if __name__ == "__main__":
+    main()

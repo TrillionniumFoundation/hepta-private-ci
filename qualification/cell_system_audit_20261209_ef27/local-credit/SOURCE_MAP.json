@@ -1,0 +1,610 @@
+{
+  "schema": "hepta.credit-identifiability.source-map.v1",
+  "fixed_main": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+  "fixed_integration": "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+  "scope": "Read-only source review; no claim these are latest remote heads. No old qualification result is relabelled as a current execution.",
+  "sources": [
+    {
+      "id": "S01",
+      "path": "codex-rs/hepta-neuron/src/sparse.rs",
+      "reviewed_ranges_main_1_based": [
+        [
+          1,
+          165
+        ],
+        [
+          230,
+          482
+        ]
+      ],
+      "review_note": "integration diff reviewed in full: frontier validator extraction and cfg(test) module, numerical recurrence unchanged",
+      "full_file_hash_is_provenance_not_a_claim_of_full_semantic_review": true,
+      "revisions": [
+        {
+          "commit": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+          "git_blob": "50869d89b95763adbb2731090c58c78ad0e6efae",
+          "sha256": "e71188888d0b49e2e2b42c25296d9a7e21c2544000fe7e65323af9de6468ff3e",
+          "bytes": 16724,
+          "lines": 482
+        },
+        {
+          "commit": "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+          "git_blob": "3c391f0c8a8ca3249f4e0028713ff15befbeeb28",
+          "sha256": "b5a5078f629a991da6323c364d434491fcd791ac1e108e5749b6df04b84bb04a",
+          "bytes": 17500,
+          "lines": 510
+        }
+      ],
+      "same_bytes_in_two_fixed_refs": false,
+      "integration_link": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3ade4c445f1994baae54ef4988320e32a5e3a98a/codex-rs/hepta-neuron/src/sparse.rs"
+    },
+    {
+      "id": "S02",
+      "path": "codex-rs/hepta-neuron/src/plasticity.rs",
+      "reviewed_ranges_main_1_based": [
+        [
+          1,
+          435
+        ]
+      ],
+      "review_note": "private modulator construction, mean aggregation, group projection and raw arithmetic",
+      "full_file_hash_is_provenance_not_a_claim_of_full_semantic_review": true,
+      "revisions": [
+        {
+          "commit": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+          "git_blob": "e8918cea2b8eee409bbdc122c0fa4fdd42a2edca",
+          "sha256": "2675fd4f54a24996e68635f305cfc3ba18bcdca2aab3d183c6b21ec97bbfdb4e",
+          "bytes": 15268,
+          "lines": 458
+        },
+        {
+          "commit": "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+          "git_blob": "e8918cea2b8eee409bbdc122c0fa4fdd42a2edca",
+          "sha256": "2675fd4f54a24996e68635f305cfc3ba18bcdca2aab3d183c6b21ec97bbfdb4e",
+          "bytes": 15268,
+          "lines": 458
+        }
+      ],
+      "same_bytes_in_two_fixed_refs": true,
+      "integration_link": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3ade4c445f1994baae54ef4988320e32a5e3a98a/codex-rs/hepta-neuron/src/plasticity.rs"
+    },
+    {
+      "id": "S03",
+      "path": "codex-rs/hepta-neuron/src/plasticity/temporal_credit.rs",
+      "reviewed_ranges_main_1_based": [
+        [
+          1,
+          547
+        ]
+      ],
+      "review_note": "action join, lag cutoff, scalar and routed controls, frozen wrapper",
+      "full_file_hash_is_provenance_not_a_claim_of_full_semantic_review": true,
+      "revisions": [
+        {
+          "commit": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+          "git_blob": "4fa8526ddc0de488366f243de065049d5e11c4aa",
+          "sha256": "6b075518a5821a2590dd230339be64a6fcde369d54af09dabfe24e25697186ae",
+          "bytes": 20772,
+          "lines": 547
+        },
+        {
+          "commit": "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+          "git_blob": "4fa8526ddc0de488366f243de065049d5e11c4aa",
+          "sha256": "6b075518a5821a2590dd230339be64a6fcde369d54af09dabfe24e25697186ae",
+          "bytes": 20772,
+          "lines": 547
+        }
+      ],
+      "same_bytes_in_two_fixed_refs": true,
+      "integration_link": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3ade4c445f1994baae54ef4988320e32a5e3a98a/codex-rs/hepta-neuron/src/plasticity/temporal_credit.rs"
+    },
+    {
+      "id": "S04",
+      "path": "codex-rs/hepta-neuron/src/plasticity/real_time_credit.rs",
+      "reviewed_ranges_main_1_based": [
+        [
+          1,
+          319
+        ]
+      ],
+      "review_note": "real elapsed clocks and bounded exponential comparator; not owner attestation",
+      "full_file_hash_is_provenance_not_a_claim_of_full_semantic_review": true,
+      "revisions": [
+        {
+          "commit": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+          "git_blob": "67bdf0779194abe5e56d394a61fb02a584bfc402",
+          "sha256": "2f93b90f5c104e25e2333ab1338c7068412811fe2057c1de384ce19a0e3ba767",
+          "bytes": 10700,
+          "lines": 319
+        },
+        {
+          "commit": "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+          "git_blob": "67bdf0779194abe5e56d394a61fb02a584bfc402",
+          "sha256": "2f93b90f5c104e25e2333ab1338c7068412811fe2057c1de384ce19a0e3ba767",
+          "bytes": 10700,
+          "lines": 319
+        }
+      ],
+      "same_bytes_in_two_fixed_refs": true,
+      "integration_link": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3ade4c445f1994baae54ef4988320e32a5e3a98a/codex-rs/hepta-neuron/src/plasticity/real_time_credit.rs"
+    },
+    {
+      "id": "S05",
+      "path": "codex-rs/hepta-agentd/src/plasticity_owner_evidence.rs",
+      "reviewed_ranges_main_1_based": [
+        [
+          1,
+          830
+        ],
+        [
+          1220,
+          1295
+        ]
+      ],
+      "review_note": "dynamic owner source binding, latest checkpoint projection, numerical recomputation; existing fixture-test name",
+      "full_file_hash_is_provenance_not_a_claim_of_full_semantic_review": true,
+      "revisions": [
+        {
+          "commit": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+          "git_blob": "c3db02b42db094556889774b40306198292dc27e",
+          "sha256": "19eb2ebf54becb6a7f3202d9354762a082e5a2c861137e3531876f4f817131dc",
+          "bytes": 52605,
+          "lines": 1438
+        },
+        {
+          "commit": "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+          "git_blob": "c3db02b42db094556889774b40306198292dc27e",
+          "sha256": "19eb2ebf54becb6a7f3202d9354762a082e5a2c861137e3531876f4f817131dc",
+          "bytes": 52605,
+          "lines": 1438
+        }
+      ],
+      "same_bytes_in_two_fixed_refs": true,
+      "integration_link": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3ade4c445f1994baae54ef4988320e32a5e3a98a/codex-rs/hepta-agentd/src/plasticity_owner_evidence.rs"
+    },
+    {
+      "id": "S06",
+      "path": "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs",
+      "reviewed_ranges_main_1_based": [
+        [
+          170,
+          170
+        ],
+        [
+          276,
+          410
+        ]
+      ],
+      "review_note": "descriptor vector and original journal reopen/composition",
+      "full_file_hash_is_provenance_not_a_claim_of_full_semantic_review": true,
+      "revisions": [
+        {
+          "commit": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+          "git_blob": "9916ec5ab7751b981738d993bd441480fd672b29",
+          "sha256": "af6719de095d777c5ea83552cb0db612127735fa7102c82f5cb15caba7f9bf60",
+          "bytes": 34348,
+          "lines": 936
+        },
+        {
+          "commit": "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+          "git_blob": "9916ec5ab7751b981738d993bd441480fd672b29",
+          "sha256": "af6719de095d777c5ea83552cb0db612127735fa7102c82f5cb15caba7f9bf60",
+          "bytes": 34348,
+          "lines": 936
+        }
+      ],
+      "same_bytes_in_two_fixed_refs": true,
+      "integration_link": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3ade4c445f1994baae54ef4988320e32a5e3a98a/codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs"
+    },
+    {
+      "id": "S07",
+      "path": "codex-rs/hepta-agentd/src/plasticity_host.rs",
+      "reviewed_ranges_main_1_based": [
+        [
+          1,
+          255
+        ],
+        [
+          280,
+          318
+        ],
+        [
+          525,
+          600
+        ],
+        [
+          725,
+          764
+        ]
+      ],
+      "review_note": "owner-policy validation and request admission; not entire host file semantic review",
+      "full_file_hash_is_provenance_not_a_claim_of_full_semantic_review": true,
+      "revisions": [
+        {
+          "commit": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+          "git_blob": "163677cb0b6320b7d027597d85bb8aa9dfbf232f",
+          "sha256": "f67ed155f498ea2a98126874c9fd12f07eb6b0a687569b4eccc4ba2ebffa4a6d",
+          "bytes": 49395,
+          "lines": 1272
+        },
+        {
+          "commit": "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+          "git_blob": "163677cb0b6320b7d027597d85bb8aa9dfbf232f",
+          "sha256": "f67ed155f498ea2a98126874c9fd12f07eb6b0a687569b4eccc4ba2ebffa4a6d",
+          "bytes": 49395,
+          "lines": 1272
+        }
+      ],
+      "same_bytes_in_two_fixed_refs": true,
+      "integration_link": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3ade4c445f1994baae54ef4988320e32a5e3a98a/codex-rs/hepta-agentd/src/plasticity_host.rs"
+    },
+    {
+      "id": "S08",
+      "path": "codex-rs/hepta-agentd/src/plasticity_runtime.rs",
+      "reviewed_ranges_main_1_based": [
+        [
+          25,
+          170
+        ],
+        [
+          232,
+          340
+        ]
+      ],
+      "review_note": "bounded parameter command and owner call",
+      "full_file_hash_is_provenance_not_a_claim_of_full_semantic_review": true,
+      "revisions": [
+        {
+          "commit": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+          "git_blob": "d1c57448d9c344171ae85d0abe888fe990e7a021",
+          "sha256": "925e2fc780b4dc7ba6b5188076e33ba0aabde1c18471d3098c559ca5d8133df9",
+          "bytes": 12753,
+          "lines": 354
+        },
+        {
+          "commit": "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+          "git_blob": "d1c57448d9c344171ae85d0abe888fe990e7a021",
+          "sha256": "925e2fc780b4dc7ba6b5188076e33ba0aabde1c18471d3098c559ca5d8133df9",
+          "bytes": 12753,
+          "lines": 354
+        }
+      ],
+      "same_bytes_in_two_fixed_refs": true,
+      "integration_link": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3ade4c445f1994baae54ef4988320e32a5e3a98a/codex-rs/hepta-agentd/src/plasticity_runtime.rs"
+    },
+    {
+      "id": "S09",
+      "path": "codex-rs/hepta-agentd/src/plasticity_learning_producer.rs",
+      "reviewed_ranges_main_1_based": [
+        [
+          1,
+          47
+        ]
+      ],
+      "review_note": "facade forwards already constructed request",
+      "full_file_hash_is_provenance_not_a_claim_of_full_semantic_review": true,
+      "revisions": [
+        {
+          "commit": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+          "git_blob": "507dc9a4e89399a3a67dc48c8f8b12f2a1a46a67",
+          "sha256": "edeaa5f185988dc4b33c6ebf9892b3fa0490d2fee09a4653dca857c6934af312",
+          "bytes": 1875,
+          "lines": 47
+        },
+        {
+          "commit": "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+          "git_blob": "507dc9a4e89399a3a67dc48c8f8b12f2a1a46a67",
+          "sha256": "edeaa5f185988dc4b33c6ebf9892b3fa0490d2fee09a4653dca857c6934af312",
+          "bytes": 1875,
+          "lines": 47
+        }
+      ],
+      "same_bytes_in_two_fixed_refs": true,
+      "integration_link": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3ade4c445f1994baae54ef4988320e32a5e3a98a/codex-rs/hepta-agentd/src/plasticity_learning_producer.rs"
+    },
+    {
+      "id": "S10",
+      "path": "codex-rs/hepta-agentd/src/state.rs",
+      "reviewed_ranges_main_1_based": [
+        [
+          238,
+          296
+        ]
+      ],
+      "review_note": "main wrapper inspected; integration exact function anchor separately located at257",
+      "full_file_hash_is_provenance_not_a_claim_of_full_semantic_review": true,
+      "revisions": [
+        {
+          "commit": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+          "git_blob": "7a95f606d1ee2f32a920fe719cc9108394a5e675",
+          "sha256": "452a49c3b692797931eabb72e2951c236f94bad67db6cb0cf3671ee477a8a86a",
+          "bytes": 38295,
+          "lines": 930
+        },
+        {
+          "commit": "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+          "git_blob": "1307069a9dfa72dc138154337893fcf64edc2e8c",
+          "sha256": "163de730e60a571b1bb910172425fa2da9f4735d47b33a08c8a77894667d1559",
+          "bytes": 41467,
+          "lines": 1001
+        }
+      ],
+      "same_bytes_in_two_fixed_refs": false,
+      "integration_link": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3ade4c445f1994baae54ef4988320e32a5e3a98a/codex-rs/hepta-agentd/src/state.rs"
+    },
+    {
+      "id": "S11",
+      "path": "codex-rs/hepta-plasticity/src/generator_v3.rs",
+      "reviewed_ranges_main_1_based": [
+        [
+          1,
+          72
+        ],
+        [
+          185,
+          273
+        ]
+      ],
+      "review_note": "typed signal, scales, deterministic numerical candidate generation",
+      "full_file_hash_is_provenance_not_a_claim_of_full_semantic_review": true,
+      "revisions": [
+        {
+          "commit": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+          "git_blob": "afb384276cc0b0deeed6d160e7c1390535d482ad",
+          "sha256": "fc8534e24299d4aaa3a3281e720ebe1764c6db4d2f3819a071c1e70e3a0a327e",
+          "bytes": 42388,
+          "lines": 1138
+        },
+        {
+          "commit": "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+          "git_blob": "afb384276cc0b0deeed6d160e7c1390535d482ad",
+          "sha256": "fc8534e24299d4aaa3a3281e720ebe1764c6db4d2f3819a071c1e70e3a0a327e",
+          "bytes": 42388,
+          "lines": 1138
+        }
+      ],
+      "same_bytes_in_two_fixed_refs": true,
+      "integration_link": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3ade4c445f1994baae54ef4988320e32a5e3a98a/codex-rs/hepta-plasticity/src/generator_v3.rs"
+    },
+    {
+      "id": "S12",
+      "path": "codex-rs/hepta-agentd/src/objective_frozen_credit.rs",
+      "reviewed_ranges_main_1_based": [
+        [
+          1,
+          194
+        ]
+      ],
+      "review_note": "signed row two-direction frozen preview",
+      "full_file_hash_is_provenance_not_a_claim_of_full_semantic_review": true,
+      "revisions": [
+        {
+          "commit": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+          "git_blob": "01b9fe97bd4fe77ac47c669e3fae41b8db8b8f28",
+          "sha256": "f13a749bf00e32e6acb2c7e1d9fc267a14194bad0d940f435364cc17d3670c06",
+          "bytes": 7655,
+          "lines": 194
+        },
+        {
+          "commit": "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+          "git_blob": "01b9fe97bd4fe77ac47c669e3fae41b8db8b8f28",
+          "sha256": "f13a749bf00e32e6acb2c7e1d9fc267a14194bad0d940f435364cc17d3670c06",
+          "bytes": 7655,
+          "lines": 194
+        }
+      ],
+      "same_bytes_in_two_fixed_refs": true,
+      "integration_link": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3ade4c445f1994baae54ef4988320e32a5e3a98a/codex-rs/hepta-agentd/src/objective_frozen_credit.rs"
+    },
+    {
+      "id": "S13",
+      "path": "codex-rs/hepta-agentd/src/objective_runtime.rs",
+      "reviewed_ranges_main_1_based": [
+        [
+          170,
+          245
+        ]
+      ],
+      "review_note": "signed body and opt-in preview feature guard",
+      "full_file_hash_is_provenance_not_a_claim_of_full_semantic_review": true,
+      "revisions": [
+        {
+          "commit": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+          "git_blob": "1bbc54f28975f1939e280148407cb366ef4408ff",
+          "sha256": "e4af7c80ead6152025df10e25032d26620f4fec85697ec46f683f952d6fc0780",
+          "bytes": 26298,
+          "lines": 652
+        },
+        {
+          "commit": "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+          "git_blob": "1bbc54f28975f1939e280148407cb366ef4408ff",
+          "sha256": "e4af7c80ead6152025df10e25032d26620f4fec85697ec46f683f952d6fc0780",
+          "bytes": 26298,
+          "lines": 652
+        }
+      ],
+      "same_bytes_in_two_fixed_refs": true,
+      "integration_link": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3ade4c445f1994baae54ef4988320e32a5e3a98a/codex-rs/hepta-agentd/src/objective_runtime.rs"
+    },
+    {
+      "id": "S14",
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "reviewed_ranges_main_1_based": [
+        [
+          1,
+          70
+        ]
+      ],
+      "review_note": "default feature excludes frozen-credit-preview",
+      "full_file_hash_is_provenance_not_a_claim_of_full_semantic_review": true,
+      "revisions": [
+        {
+          "commit": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+          "git_blob": "62071ab0c14f22e0aef3224efdcd5842ca599251",
+          "sha256": "1c28135ab6f032e422c83be5be66b5ab4d51ca22bca931e95f576813f70907e0",
+          "bytes": 4764,
+          "lines": 125
+        },
+        {
+          "commit": "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+          "git_blob": "62071ab0c14f22e0aef3224efdcd5842ca599251",
+          "sha256": "1c28135ab6f032e422c83be5be66b5ab4d51ca22bca931e95f576813f70907e0",
+          "bytes": 4764,
+          "lines": 125
+        }
+      ],
+      "same_bytes_in_two_fixed_refs": true,
+      "integration_link": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3ade4c445f1994baae54ef4988320e32a5e3a98a/codex-rs/hepta-agentd/Cargo.toml"
+    },
+    {
+      "id": "S15",
+      "path": "codex-rs/hepta-agentd/src/objective_frozen_credit_tests.rs",
+      "reviewed_ranges_main_1_based": [
+        [
+          1,
+          70
+        ]
+      ],
+      "review_note": "existing actual-source tests, inspected only, no execution",
+      "full_file_hash_is_provenance_not_a_claim_of_full_semantic_review": true,
+      "revisions": [
+        {
+          "commit": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+          "git_blob": "06bdbea7f4b137a0d58ef6f45fdc7901782f001a",
+          "sha256": "53f3ae38b5d70e36b34a3b98f04fa0787b3b4762527ad606e2b73bc56eac5ca4",
+          "bytes": 2292,
+          "lines": 70
+        },
+        {
+          "commit": "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+          "git_blob": "06bdbea7f4b137a0d58ef6f45fdc7901782f001a",
+          "sha256": "53f3ae38b5d70e36b34a3b98f04fa0787b3b4762527ad606e2b73bc56eac5ca4",
+          "bytes": 2292,
+          "lines": 70
+        }
+      ],
+      "same_bytes_in_two_fixed_refs": true,
+      "integration_link": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3ade4c445f1994baae54ef4988320e32a5e3a98a/codex-rs/hepta-agentd/src/objective_frozen_credit_tests.rs"
+    },
+    {
+      "id": "S16",
+      "path": "codex-rs/hepta-neuron/src/plasticity/temporal_credit_tests.rs",
+      "reviewed_ranges_main_1_based": [
+        [
+          1,
+          160
+        ]
+      ],
+      "review_note": "existing action/feedback fixture and exact routed/shuffled assertions",
+      "full_file_hash_is_provenance_not_a_claim_of_full_semantic_review": true,
+      "revisions": [
+        {
+          "commit": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+          "git_blob": "db3146900314f0ba5725b3f934c4d6c1a3c6672b",
+          "sha256": "b305cdf4dfe0527e8eb2803a626ce1dbfa1243b3bf2c3efda1a378a6a5291214",
+          "bytes": 18935,
+          "lines": 659
+        },
+        {
+          "commit": "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+          "git_blob": "db3146900314f0ba5725b3f934c4d6c1a3c6672b",
+          "sha256": "b305cdf4dfe0527e8eb2803a626ce1dbfa1243b3bf2c3efda1a378a6a5291214",
+          "bytes": 18935,
+          "lines": 659
+        }
+      ],
+      "same_bytes_in_two_fixed_refs": true,
+      "integration_link": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3ade4c445f1994baae54ef4988320e32a5e3a98a/codex-rs/hepta-neuron/src/plasticity/temporal_credit_tests.rs"
+    },
+    {
+      "id": "S17",
+      "path": "codex-rs/hepta-types/src/fixed.rs",
+      "reviewed_ranges_main_1_based": [
+        [
+          1,
+          125
+        ]
+      ],
+      "review_note": "Q32 toward-zero multiplication, distinct from Q24 ties-even",
+      "full_file_hash_is_provenance_not_a_claim_of_full_semantic_review": true,
+      "revisions": [
+        {
+          "commit": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+          "git_blob": "3c2674dce405fd20f254f5f1816654aae99d7c13",
+          "sha256": "38de891c6a9dd6a2889c0d6a83fd0bcecf6ed17e2b7090739df8d2effe0b2cff",
+          "bytes": 3717,
+          "lines": 125
+        },
+        {
+          "commit": "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+          "git_blob": "3c2674dce405fd20f254f5f1816654aae99d7c13",
+          "sha256": "38de891c6a9dd6a2889c0d6a83fd0bcecf6ed17e2b7090739df8d2effe0b2cff",
+          "bytes": 3717,
+          "lines": 125
+        }
+      ],
+      "same_bytes_in_two_fixed_refs": true,
+      "integration_link": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3ade4c445f1994baae54ef4988320e32a5e3a98a/codex-rs/hepta-types/src/fixed.rs"
+    },
+    {
+      "id": "S18",
+      "path": "codex-rs/hepta-intelligence/src/outcome_credit_v2.rs",
+      "reviewed_ranges_main_1_based": [
+        [
+          1,
+          620
+        ]
+      ],
+      "review_note": "durable Outcome/Credit join, no derivative computation",
+      "full_file_hash_is_provenance_not_a_claim_of_full_semantic_review": true,
+      "revisions": [
+        {
+          "commit": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+          "git_blob": "b46598498d827b7bff37c46fe50029c35d6bf77f",
+          "sha256": "decffe3e26007f4813e15aa00e2571912c6a7976de9a27662f4430ab55ae7349",
+          "bytes": 24177,
+          "lines": 652
+        },
+        {
+          "commit": "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+          "git_blob": "b46598498d827b7bff37c46fe50029c35d6bf77f",
+          "sha256": "decffe3e26007f4813e15aa00e2571912c6a7976de9a27662f4430ab55ae7349",
+          "bytes": 24177,
+          "lines": 652
+        }
+      ],
+      "same_bytes_in_two_fixed_refs": true,
+      "integration_link": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3ade4c445f1994baae54ef4988320e32a5e3a98a/codex-rs/hepta-intelligence/src/outcome_credit_v2.rs"
+    },
+    {
+      "id": "S19",
+      "path": "codex-rs/hepta-intelligence/src/plasticity_product.rs",
+      "reviewed_ranges_main_1_based": [
+        [
+          377,
+          440
+        ]
+      ],
+      "review_note": "generator recomputation and signed role checks",
+      "full_file_hash_is_provenance_not_a_claim_of_full_semantic_review": true,
+      "revisions": [
+        {
+          "commit": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+          "git_blob": "80a21bf5b5c235eaa3fd9230550b1ec4f36188b9",
+          "sha256": "c104e196ad70daf70577a8bf93551c7341539e68c752b94aff4e37ee32f5934f",
+          "bytes": 33201,
+          "lines": 804
+        },
+        {
+          "commit": "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+          "git_blob": "80a21bf5b5c235eaa3fd9230550b1ec4f36188b9",
+          "sha256": "c104e196ad70daf70577a8bf93551c7341539e68c752b94aff4e37ee32f5934f",
+          "bytes": 33201,
+          "lines": 804
+        }
+      ],
+      "same_bytes_in_two_fixed_refs": true,
+      "integration_link": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3ade4c445f1994baae54ef4988320e32a5e3a98a/codex-rs/hepta-intelligence/src/plasticity_product.rs"
+    }
+  ]
+}

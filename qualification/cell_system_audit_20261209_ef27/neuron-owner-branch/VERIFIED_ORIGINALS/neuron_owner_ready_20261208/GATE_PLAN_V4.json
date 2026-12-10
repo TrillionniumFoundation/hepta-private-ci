@@ -1,0 +1,52 @@
+{
+  "base": "99e6f229866c6291dd63bb34fa30d5ffb23a5ea5",
+  "patch_sha256": "204c98ca7b4666a85034f61bd8433d05dca5a4f6d0ad323688b8a0a4eaa48562",
+  "patch_bytes": 535362,
+  "commands": [
+    [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-neuron",
+      "--lib",
+      "-E",
+      "test(witness_after_commit_retains_existing_exact_input_reconciliation) | test(witness_failure_after_commit_reconciles_without_reinvoking_model) | test(pending_witness_blocks_export_until_original_tick_reconciles) | test(bound_first_commit_reconciliation_uses_independent_intent_without_reexecuting_model) | test(explicit_pending_reconciliation_rejects_changed_input_anchor_and_repeat)",
+      "--test-threads",
+      "2"
+    ],
+    [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--lib",
+      "-E",
+      "test(neuron_bridge_tests::)",
+      "--test-threads",
+      "2",
+      "--success-output",
+      "immediate"
+    ]
+  ],
+  "static_expected_tests": {
+    "neuron_affected_pending": 5,
+    "agentd_new": 10,
+    "v2": {
+      "selected": 104,
+      "passed": 103,
+      "failed": 1,
+      "filtered": 332
+    },
+    "v3": {
+      "neuron_single_test": 1,
+      "passed": 1,
+      "agentd_compile_only": "E0004 missing exhaustive NeuronBridge error-class arm, fixed here; no Agentd behavior ran"
+    }
+  },
+  "runtime_new": 7,
+  "existing_staged_19_rerun": false,
+  "source_files": 26,
+  "scope": "Real complete crates and scoped tests; fixture model/RunStart fence, no daemon boot or externally registered inference worker.",
+  "revision": "v4",
+  "change_reason": "Preserve pending/rollover lifecycle through current-authority maintenance; same-input/no-new-model CAS reconciliation and non-Clone recovery ticket; nonblocking owner lock; concurrent-clone and real downstream failure coverage; explicit exhaustive error classification."
+}

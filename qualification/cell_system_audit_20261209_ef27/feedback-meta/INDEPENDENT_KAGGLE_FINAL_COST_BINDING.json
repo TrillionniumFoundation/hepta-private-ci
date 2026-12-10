@@ -1,0 +1,70 @@
+{
+  "checks": {
+    "archive_sha256": true,
+    "archive_size": true,
+    "job_sha256": true,
+    "launcher_sha256": true,
+    "provider_log_sha256": true,
+    "success": true
+  },
+  "job_plus_launcher_cpu_seconds_including_archive_decimal": "20.357339195",
+  "model_fits": 0,
+  "native_owner_calls": 0,
+  "original_artifact_mutations": 0,
+  "parsed_final_launcher_record": {
+    "artifact": "feedback_budget_evidence.tar.gz",
+    "artifact_path": "/kaggle/working/feedback_budget_evidence.tar.gz",
+    "bytes": 639050,
+    "complete_reaped_child_cpu_seconds": 19.579571,
+    "final_launcher_cpu_seconds_since_process_start": 0.777768195,
+    "final_wall_seconds_including_archive": 22.418076893000006,
+    "job_returncode": 0,
+    "job_sha256": "8bfa8f25d53cbf7762240905ac8d0394afcfc51f74e8538b9a33531eb7d1a0b0",
+    "launcher_sha256": "3a7910c8cb27aa40ba3550280f4d877eb84ae3599c10c50d3f6206a22aae1278",
+    "sha256": "c25006f4dcd68ec0aa3140f63a7ab958ae706cc4813eb67f8f079b0ac83d834d",
+    "subprocess_status": "returned"
+  },
+  "passed": true,
+  "provider_final_stdout_event": {
+    "data": "{\"artifact\": \"feedback_budget_evidence.tar.gz\", \"artifact_path\": \"/kaggle/working/feedback_budget_evidence.tar.gz\", \"bytes\": 639050, \"complete_reaped_child_cpu_seconds\": 19.579571, \"final_launcher_cpu_seconds_since_process_start\": 0.777768195, \"final_wall_seconds_including_archive\": 22.418076893000006, \"job_returncode\": 0, \"job_sha256\": \"8bfa8f25d53cbf7762240905ac8d0394afcfc51f74e8538b9a33531eb7d1a0b0\", \"launcher_sha256\": \"3a7910c8cb27aa40ba3550280f4d877eb84ae3599c10c50d3f6206a22aae1278\", \"sha256\": \"c25006f4dcd68ec0aa3140f63a7ab958ae706cc4813eb67f8f079b0ac83d834d\", \"subprocess_status\": \"returned\"}\n",
+    "stream_name": "stdout",
+    "time": 23.757005545
+  },
+  "provider_log_bytes": 1500,
+  "provider_log_sha256": "ff3187cc0214e3d571b33b8a86dc764f8f159b82b3c1c4afbe7cd1a1f00de5f6",
+  "schema": "hepta.feedback-provider-final-cost-binding.v1",
+  "scope": "Final launcher line includes own process and reaped child CPU through archive generation. Later notebook rendering, provider allocation, upload, inspect/collect, transport, and independent local verification are outside this timing. Nested worker/factory totals must not be added.",
+  "source_imports": 0,
+  "subsequent_provider_events": [
+    {
+      "data": "/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n",
+      "stream_name": "stderr",
+      "time": 26.909639281
+    },
+    {
+      "data": "  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n",
+      "stream_name": "stderr",
+      "time": 26.909674287
+    },
+    {
+      "data": "/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n",
+      "stream_name": "stderr",
+      "time": 27.355656951
+    },
+    {
+      "data": "  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n",
+      "stream_name": "stderr",
+      "time": 27.355686521
+    },
+    {
+      "data": "[NbConvertApp] Converting notebook __script__.ipynb to html\n",
+      "stream_name": "stderr",
+      "time": 29.610145121
+    },
+    {
+      "data": "[NbConvertApp] Writing 396562 bytes to __results__.html\n",
+      "stream_name": "stderr",
+      "time": 30.970747286
+    }
+  ]
+}

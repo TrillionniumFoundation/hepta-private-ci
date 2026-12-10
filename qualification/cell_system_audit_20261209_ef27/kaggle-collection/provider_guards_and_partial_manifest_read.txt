@@ -1,0 +1,147 @@
+SOURCE_ID kaggle_jobs.py 66760 5d509f9dff6498aadae56527752f70aeede62388f67b5e43605ede88c5fb85ef
+FUNCTION kaggle_jobs.py open_recovered_cache 108 135
+108:def open_recovered_cache(root, forbidden_root):
+109:    """Pin untrusted input directories; cache content is never terminal evidence."""
+110:    if root is None:
+111:        yield None
+112:        return
+113:    path = Path(root)
+114:    if not path.is_absolute() or ".." in path.parts or path == Path("/"):
+115:        raise AdapterError("INVALID_CACHE_ROOT", "Recovered cache root must be an absolute directory.")
+116:    if path == forbidden_root or forbidden_root in path.parents:
+117:        raise AdapterError("INVALID_CACHE_ROOT", "External recovered input must not be adapter-owned state.")
+118:    fd = os.open("/", os.O_RDONLY | os.O_DIRECTORY)
+119:    try:
+120:        for part in path.parts[1:]:
+121:            nxt = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=fd)
+122:            os.close(fd); fd = nxt
+123:        info = os.fstat(fd)
+124:        if info.st_uid != os.getuid() or info.st_mode & 0o022:
+125:            raise AdapterError("UNSAFE_CACHE_ROOT", "Recovered cache root owner/write permissions are unsafe.")
+126:    except OSError:
+127:        os.close(fd)
+128:        raise AdapterError("UNSAFE_CACHE_ROOT", "Recovered cache root is unavailable or contains a symlink.") from None
+129:    except BaseException:
+130:        os.close(fd)
+131:        raise
+132:    try:
+133:        yield fd
+134:    finally:
+135:        os.close(fd)
+FUNCTION kaggle_jobs.py directory 294 301
+294:    def directory(self, request_id):
+295:        path = self.requests / checked_request_id(request_id)
+296:        if path.is_symlink(): raise AdapterError("UNSAFE_STATE_PATH", "Request directory cannot be a symlink.")
+297:        path.mkdir(mode=0o700, exist_ok=True)
+298:        s = path.stat()
+299:        if s.st_uid != os.getuid() or s.st_mode & 0o077:
+300:            raise AdapterError("UNSAFE_STATE_PATH", "Request directory is not private.")
+301:        return path
+FUNCTION kaggle_jobs.py _account_for 410 417
+410:    def _account_for(self, record):
+411:        active = self.transport.account()
+412:        if active.get("username") != record["account"].get("username"):
+413:            raise AdapterError("ACCOUNT_MISMATCH", "The active Kaggle account does not own this recorded request.")
+414:        old_id, new_id = record["account"].get("user_id"), active.get("user_id")
+415:        if old_id is not None and new_id is not None and old_id != new_id:
+416:            raise AdapterError("ACCOUNT_MISMATCH", "The active Kaggle account identity changed.")
+417:        return active
+FUNCTION kaggle_jobs.py _check_source_identity 548 559
+548:    def _check_source_identity(self, record, response):
+549:        metadata, blob = response.get("metadata", {}), response.get("blob", {})
+550:        if metadata.get("ref") != record["notebook_ref"]:
+551:            raise AdapterError("NOTEBOOK_IDENTITY_MISMATCH", "Kaggle notebook reference does not match the recorded request.")
+552:        if record.get("kernel_id") is not None and positive_int(metadata.get("id")) != record["kernel_id"]:
+553:            raise AdapterError("NOTEBOOK_IDENTITY_MISMATCH", "Kaggle notebook ID changed; a reused reference is not the original notebook.")
+554:        if attr(metadata, "isPrivate", "is_private") is not True:
+555:            raise AdapterError("PRIVACY_MISMATCH", "Kaggle did not confirm that this notebook is private.")
+556:        source = blob.get("source")
+557:        if not isinstance(source, str) or hashlib.sha256(source.encode()).hexdigest() != record["intent"]["source_sha256"]:
+558:            raise AdapterError("SOURCE_IDENTITY_MISMATCH", "Kaggle source does not exactly match the frozen request.")
+559:        record["identity_verified"] = True
+FUNCTION kaggle_jobs.py _artifact_catalog 809 831
+809:    def _artifact_catalog(self, record, manifest_name, max_bytes):
+810:        sizes, items = {}, {}
+811:        for page in self._pages(record, "files"):
+812:            for item in page.get("files") or []:
+813:                name = safe_name(item.get("name"))
+814:                if name == ".hepta-download-receipt.json":
+815:                    raise AdapterError("RESERVED_OUTPUT_NAME", "Provider output conflicts with the adapter's reserved receipt filename.")
+816:                if name in sizes: raise AdapterError("DUPLICATE_OUTPUT", "Provider lists the same output more than once.")
+817:                raw_size = item.get("size", 0)
+818:                size = int(raw_size) if isinstance(raw_size, (str, int)) and str(raw_size).isdigit() else None
+819:                if size is None: raise AdapterError("INVALID_OUTPUT_SIZE", "Provider returned an invalid file size.")
+820:                sizes[name] = size
+821:        if not manifest_name and sum(sizes.values()) > max_bytes: raise AdapterError("ARTIFACT_BUDGET", "Provider output exceeds the download budget.")
+822:        for page in self._pages(record, "output"):
+823:            for item in page.get("files") or []:
+824:                name = safe_name(attr(item, "fileName", "file_name"))
+825:                if name in items: raise AdapterError("DUPLICATE_OUTPUT", "Provider lists the same output URL more than once.")
+826:                url = item.get("url")
+827:                if not isinstance(url, str): raise AdapterError("INVALID_OUTPUT_URL", "Provider omitted an output URL.")
+828:                items[name] = url
+829:        if set(sizes) != set(items): raise AdapterError("OUTPUT_LIST_MISMATCH", "Provider size and URL listings do not name the same fixed-version outputs.")
+830:        if manifest_name and manifest_name not in items: raise AdapterError("REMOTE_MANIFEST_MISSING", "Execution did not produce the required hash manifest.")
+831:        return sizes, items, []
+SOURCE_ID kaggle_create_only.py 19000 cf47a57c22447a2b018d9613dc4b52a6b7bfa30eb76a6a0f930a8d5a11f7d5d1
+IMPORTS [(9, 'from kaggle_jobs import *')]
+CLASS_METHODS [{'line': 53, 'name': 'CreateOnlyKaggleAdapter', 'bases': ['KaggleAdapter'], 'methods': ['reservation_absence', 'receipt', 'resume', 'submit', '_artifact_catalog']}]
+CLI_BLOCK 50 75 
+50:    input_commands = [ip]
+51:    for label in ("input-advance", "input-observe"):
+52:        cmd = s.add_parser(label)
+53:        cmd.add_argument("--request-id", required=True)
+54:        input_commands.append(cmd)
+55:    for cmd in input_commands:
+56:        cmd.add_argument("--router-lease-context", type=Path, required=True)
+57:        cmd.add_argument("--router-lease-context-sha256", required=True)
+58:        cmd.add_argument("--router-lease-fd", type=int, required=True)
+59:    for label in ("status", "resume", "wait", "logs", "artifacts", "cancel", "inspect", "reservation-absence"):
+60:        cmd = s.add_parser(label); cmd.add_argument("--request-id", required=True)
+61:        if label in ("wait", "cancel"): cmd.add_argument("--wait-seconds", type=int, default=30)
+62:        if label == "logs": cmd.add_argument("--cursor"); cmd.add_argument("--limit", type=int, default=16384)
+63:        if label == "artifacts":
+64:            cmd.add_argument("--max-bytes", type=int, default=1024 ** 3)
+65:            cmd.add_argument("--manifest-name", help="Require and verify this execution-generated SHA-256 manifest")
+66:            cmd.add_argument("--cache-root", type=Path, help="Import recovered payload bytes only after fresh original-version manifest verification")
+67:            cmd.add_argument("--cache-manifest-sha256", help="Prior exact SHA-256 of the execution-generated manifest required with --cache-root")
+68:    try:
+69:        a = p.parse_args(argv)
+70:        if a.command == "call":
+71:            raw = sys.stdin.buffer.read(2 * 1024 * 1024 + 1)
+72:            if len(raw) > 2 * 1024 * 1024: raise AdapterError("TOOL_CALL_TOO_LARGE", "Tool call exceeds 2 MiB.")
+73:            try: data = json.loads(raw)
+74:            except (ValueError, UnicodeError): raise AdapterError("INVALID_TOOL_CALL", "Tool call must be a JSON object.") from None
+75:            cli = ["--state-dir", str(a.state_dir), "--http-timeout", str(a.http_timeout)]
+CLI_BLOCK 110 134 
+110:        elif a.command == "notebooks":
+111:            if not 1 <= a.page_size <= 200: raise AdapterError("INVALID_PAGE_SIZE", "Page size must be 1..200.")
+112:            vals = {"group": "PROFILE", "user": transport.account()["username"], "page_size": a.page_size}
+113:            if a.page_token: vals["page_token"] = a.page_token
+114:            out = {"account": transport.account(), "notebooks": transport.call("list", vals)}
+115:        else:
+116:            adapter = KaggleAdapter(transport, a.state_dir)
+117:            if a.command == "submit":
+118:                out = adapter.submit(request_id=a.request_id, source=a.source, timeout=a.timeout,
+119:                                     accelerator=a.accelerator, internet=a.internet, kernel_type=a.kernel_type,
+120:                                     dataset_sources=a.dataset_source, kernel_sources=a.kernel_source,
+121:                                     model_sources=a.model_source, competition_sources=a.competition_source)
+122:            elif a.command == "status": out = adapter.status(a.request_id)
+123:            elif a.command == "resume": out = adapter.resume(a.request_id)
+124:            elif a.command == "reservation-absence": out = adapter.reservation_absence(a.request_id)
+125:            elif a.command == "wait": out = adapter.wait(a.request_id, seconds=a.wait_seconds)
+126:            elif a.command == "logs": out = adapter.logs(a.request_id, cursor=a.cursor, limit=a.limit)
+127:            elif a.command == "artifacts": out = adapter.artifacts(a.request_id, max_bytes=a.max_bytes, manifest_name=a.manifest_name,
+128:                                                                 cache_root=a.cache_root, cache_manifest_sha256=a.cache_manifest_sha256)
+129:            elif a.command == "cancel": out = adapter.cancel(a.request_id, wait_seconds=a.wait_seconds)
+130:            else:
+131:                with adapter.ledger.locked(a.request_id):
+132:                    record = adapter.ledger.load(a.request_id)
+133:                    transport._verify_expected_account(record["account"])
+134:                    out = adapter.receipt(record, observation="local_ledger_only")
+MATCHED_REQUEST_DIRECTORY /home/qian-qi/.local/state/hepta-kaggle/requests/hc-ef93589a693b701a4c4f3974e233f900ea3725b6
+REQUEST_TOP_ENTRIES [('.download-j12jpzxx', True, None), ('.download-l06vh73z', True, None), ('.lock', False, 0), ('events', True, None), ('log-0.txt', False, 1500), ('request.json', False, 4504), ('source.txt', False, 112273)]
+PARTIAL_DOWNLOAD {"directory": ".download-j12jpzxx", "file_count": 12, "total_bytes": 1321717, "mtime_utc": "2026-12-09T11:26:30.788906+00:00"}
+PARTIAL_MANIFEST {"directory": ".download-j12jpzxx", "sha256": "5ddd24e84bdbc5dce991eac8a01b370545f4f6e75591b47aca241cb205945fa0", "bytes": 161107, "request_id": "hc-ef93589a693b701a4c4f3974e233f900ea3725b6", "declared_count": 895, "declared_bytes": 3291250, "git_path_count": 780, "evidence_tar": [{"bytes": 639050, "path": "feedback_budget_evidence.tar.gz", "sha256": "c25006f4dcd68ec0aa3140f63a7ab958ae706cc4813eb67f8f079b0ac83d834d"}]}
+PARTIAL_DOWNLOAD {"directory": ".download-l06vh73z", "file_count": 15, "total_bytes": 2315841, "mtime_utc": "2026-12-09T11:40:14.697855+00:00"}
+PARTIAL_MANIFEST {"directory": ".download-l06vh73z", "sha256": "5ddd24e84bdbc5dce991eac8a01b370545f4f6e75591b47aca241cb205945fa0", "bytes": 161107, "request_id": "hc-ef93589a693b701a4c4f3974e233f900ea3725b6", "declared_count": 895, "declared_bytes": 3291250, "git_path_count": 780, "evidence_tar": [{"bytes": 639050, "path": "feedback_budget_evidence.tar.gz", "sha256": "c25006f4dcd68ec0aa3140f63a7ab958ae706cc4813eb67f8f079b0ac83d834d"}]}
