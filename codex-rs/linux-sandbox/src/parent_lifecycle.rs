@@ -9,7 +9,14 @@ pub(crate) fn open_launcher_pidfd() -> io::Result<File> {
     // SAFETY: pidfd_open receives our own live PID and its defined zero flags.
     let fd = unsafe { libc::syscall(libc::SYS_pidfd_open, libc::getpid(), 0) };
     if fd < 0 {
-        return Err(io::Error::last_os_error());
+        let error = io::Error::last_os_error();
+        if error.raw_os_error() == Some(libc::ENOSYS) {
+            return Err(io::Error::new(
+                io::ErrorKind::Unsupported,
+                "Bubblewrap sandbox lifetime tracking requires pidfd_open (Linux 5.3 or newer)",
+            ));
+        }
+        return Err(error);
     }
     // SAFETY: the syscall returned a new owned descriptor.
     let file = unsafe { File::from_raw_fd(fd as libc::c_int) };
