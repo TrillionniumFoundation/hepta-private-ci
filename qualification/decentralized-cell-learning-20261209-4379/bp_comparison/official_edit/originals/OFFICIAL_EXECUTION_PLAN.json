@@ -1,0 +1,147 @@
+{
+  "source_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+  "recomputed_source_tree": "554c809685c73b0fad6467cc3ec28968e4b3ca67",
+  "source_directory": "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/source-snapshot",
+  "argv": [
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/venv/bin/python",
+    "-u",
+    "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/official_record_launcher.py"
+  ],
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/source-snapshot",
+  "launcher_sha256": "591f4a3ff6aef29bd91524c72034fed4695dc38e9d979b6bbdfd5864a71bc09e",
+  "outer_runner_sha256": "3ee5f180be4969517a8c7291267d617941f4fecd6b6d68861e8d0e78ea647a60",
+  "monkeypatch_points": [
+    "weightcode.examples.replay.run_update (record-only wrapper)"
+  ],
+  "program_sha256": "b003c6b9e7a03a3d367633b600cb2ca8cac11cde428ea12b55bdc60362fc5320",
+  "forward_sha256": "ea46799a4674ee314adccd652eb8417604347d4ec8fd4f4ca55ba70113a897f0",
+  "expected_child_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+  "expected_test_sha256": "32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a",
+  "test_new": 2568,
+  "test_old": 1000,
+  "program_wall_s": 300.0,
+  "outer_job_timeout_seconds": 1200,
+  "threads": 4,
+  "thread_environment": {
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "4",
+    "MKL_NUM_THREADS": "4"
+  },
+  "assets": [
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/downloads/hf/records/sessions/s9be29c2c302e4daa/final/centroid_meanrow_floor.py",
+      "sha256": "b003c6b9e7a03a3d367633b600cb2ca8cac11cde428ea12b55bdc60362fc5320",
+      "bytes": 6851
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/downloads/hf/records/sessions/s9be29c2c302e4daa/final/patch.json",
+      "sha256": "94f927f856464dbaa93d57fb73ad5e8ef1c58a2e53db17c99ac759291d64b44b",
+      "bytes": 2053
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/downloads/hf/records/sessions/s9be29c2c302e4daa/final/program_run.json",
+      "sha256": "7b4d62f2b4162767b447df16cbe515bffddcafbd45002c6c59fab15c75e9bafb",
+      "bytes": 3824
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/downloads/hf/records/sessions/s9be29c2c302e4daa/final/selection.json",
+      "sha256": "50e29b5f96e5f252fef20ae1dc94cd5c17f35e732c39498df681b9a9503201ad",
+      "bytes": 5106
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/downloads/hf/records/sessions/s9be29c2c302e4daa/run.json",
+      "sha256": "118bb98df45255513895edfb3a287b4c378a8b84682c93c26f303f0616cd95b6",
+      "bytes": 1910
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/downloads/hf/records/sessions/s9be29c2c302e4daa/session.json",
+      "sha256": "13b7c8c87def4fc2becf896ed6208624bf060b822285790b97c4281804070d13",
+      "bytes": 26537
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/downloads/hf/weights/instances/ncc5c260f/evidence.npz",
+      "sha256": "decf54ed4c76def059ae5c8482383476a34d86937a7e69db1fe74445f305e0eb",
+      "bytes": 97430
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/downloads/hf/weights/instances/ncc5c260f/forward.py",
+      "sha256": "ea46799a4674ee314adccd652eb8417604347d4ec8fd4f4ca55ba70113a897f0",
+      "bytes": 5919
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/downloads/hf/weights/instances/ncc5c260f/model.npz",
+      "sha256": "f19aa83484a31a61c13843ef736b9f2451a233e1ee6c53e7c7955d19099b25bf",
+      "bytes": 3234154
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/downloads/hf/weights/instances/ncc5c260f/model_spec.json",
+      "sha256": "817c54f5c87ad2fa362c900eb9c8dc4b578e73fd3997ee0655858e478b72b559",
+      "bytes": 15796
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/downloads/hf/weights/instances/ncc5c260f/private.json",
+      "sha256": "84221d868733d272904dd9bf3b3b36b617c22c36304345bf9e2f8a6cead36352",
+      "bytes": 6008
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/downloads/hf/weights/instances/ncc5c260f/task.json",
+      "sha256": "53fca4e143b055b506ad704c49b288ce7d0c4720363faa79fafa4179b677814c",
+      "bytes": 5769
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/downloads/scan/README.md",
+      "sha256": "a383edc2fcc023202b12cafcf937754a681637afbb4ac930ac577d2fa2036c53",
+      "bytes": 5429
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/downloads/scan/LICENSE",
+      "sha256": "5caff9408d400e1d9b271bf48b967154cdf6a37c16c965f91775da3af9291f67",
+      "bytes": 1532
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/downloads/scan/tasks.txt",
+      "sha256": "d824c7d9e9149ba497e25f701981dac79954e04bf670d22e5c209f076ac6c89f",
+      "bytes": 4080388
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/downloads/scan/add_prim_split/tasks_train_addprim_jump.txt",
+      "sha256": "e3c78485692e028eed4205e1b8b3fd0e785ef2c12d45b5b89204dadf5b239e23",
+      "bytes": 2579619
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/downloads/scan/add_prim_split/tasks_test_addprim_jump.txt",
+      "sha256": "8147ae2651422c701162e174d9d66158daa57858a26b30317ac61797118ac7a5",
+      "bytes": 1531555
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/downloads/scan/template_split/tasks_train_template_around_right.txt",
+      "sha256": "d5d35d174d557645fc61f289424afa0d95fde21422c59a9819e2d0fcfa9d419f",
+      "bytes": 2558693
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/weightcode-scan-reproduction-0910/downloads/scan/template_split/tasks_test_template_around_right.txt",
+      "sha256": "fc78a5d1077dc2c206d6c42ed89fb9022867618c3f331179bafd3ec1ca699474",
+      "bytes": 1243177
+    }
+  ],
+  "resources_before": {
+    "cpu.max": "400000 100000",
+    "cpu.stat": "usage_usec 286661\nuser_usec 210019\nsystem_usec 76642\nnice_usec 211000\ncore_sched.force_idle_usec 0\nnr_periods 4\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "memory.max": "8589934592",
+    "memory.current": "48369664",
+    "memory.peak": "48906240",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "pids.current": "4"
+  },
+  "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a25a6bc835-e37d-22783.service",
+  "nice": 10,
+  "load_average": [
+    15.265625,
+    8.46044921875,
+    9.38720703125
+  ],
+  "attempts_authorized": 1,
+  "automatic_scientific_retry": false,
+  "llm_calls": 0,
+  "model_api_keys_provided_or_used": false
+}
