@@ -14,6 +14,9 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
 mod candidate_bound;
+#[path = "provider_bound.rs"]
+mod provider_bound_impl;
+mod provider_delivery;
 mod provider_request;
 mod requirements;
 mod v2;
@@ -46,6 +49,40 @@ pub use provider_request::VerifiedAdmissionSnapshotSuccessorV2;
 pub use provider_request::prepare_provider_bound_delivery_v2;
 pub use provider_request::record_canonical_serialization_v2;
 pub use provider_request::verify_typed_admission_snapshot_successor_v2;
+
+/// Canonical-payload provider proofs with their own V2 digest domains.
+///
+/// These records are distinct from the provider-request proofs exported at the
+/// crate root. Keep serialization, tokenizer, successor and delivery records
+/// within one namespace; no conversion between the proof domains is implied.
+pub mod provider_bound {
+    pub use super::provider_bound_impl::CanonicalContextCoverageV2;
+    pub use super::provider_bound_impl::CanonicalContextPayloadV2;
+    pub use super::provider_bound_impl::CanonicalContextSegmentKindV2;
+    pub use super::provider_bound_impl::CanonicalContextSegmentV2;
+    pub use super::provider_bound_impl::CanonicalContextSerializerV2;
+    pub use super::provider_bound_impl::CanonicalSerializedContextProofV2;
+    pub use super::provider_bound_impl::ExactProviderRequestTokenizerV2;
+    pub use super::provider_bound_impl::FinalProviderRequestTokenizationV2;
+    pub use super::provider_bound_impl::MAX_PROVIDER_REQUEST_BYTES_V2;
+    pub use super::provider_bound_impl::MAX_PROVIDER_REQUEST_SEGMENTS_V2;
+    pub use super::provider_bound_impl::ProviderBoundContextErrorV2;
+    pub use super::provider_bound_impl::ProviderRequestFramingPolicyV2;
+    pub use super::provider_bound_impl::ProviderRequestSegmentKindV2;
+    pub use super::provider_bound_impl::ProviderRequestSegmentV2;
+    pub use super::provider_bound_impl::ProviderTokenizerIdentityV2;
+    pub use super::provider_bound_impl::VerifiedAdmissionSnapshotSuccessorV2;
+    pub use super::provider_bound_impl::VerifiedProviderRequestV2;
+    pub use super::provider_bound_impl::canonical_context_serializer_digest;
+    pub use super::provider_bound_impl::prepare_delivery_from_successor_v2;
+    pub use super::provider_bound_impl::record_canonical_serialization_v2;
+    pub use super::provider_bound_impl::tokenize_verified_provider_request_v2;
+    pub use super::provider_bound_impl::verify_provider_request_coverage_v2;
+    pub use super::provider_bound_impl::verify_typed_admission_snapshot_successor_v2;
+    pub use super::provider_delivery::ProviderBoundDeliveryErrorV2;
+    pub use super::provider_delivery::ProviderBoundDeliveryReceiptV2;
+    pub use super::provider_delivery::observe_provider_bound_delivery_v2;
+}
 pub use requirements::CompilationRequirementsV1;
 pub use requirements::MandatoryContextGroup;
 pub use requirements::compile_with_requirements;
