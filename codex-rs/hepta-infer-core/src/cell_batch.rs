@@ -390,8 +390,11 @@ impl FairCellQueueV1 {
         mut accept: impl FnMut(&QueuedCellRequestV1) -> bool,
     ) -> Vec<QueuedCellRequestV1> {
         let mut batch = Vec::with_capacity(maximum.min(self.length));
-        let mut deferred_scopes = 0;
-        while batch.len() < maximum && deferred_scopes < self.ready_scopes.len() {
+        // Keep incompatible heads out of this round. Leaving them in the
+        // active rotation can starve a generation when compatible scopes
+        // repeatedly fill every batch before the rotation advances.
+        let mut deferred_scopes = Vec::new();
+        while batch.len() < maximum {
             let Some(scope) = self.ready_scopes.pop_front() else {
                 break;
             };
@@ -403,19 +406,20 @@ impl FairCellQueueV1 {
             };
             if !accept(&request) {
                 queue.push_front(request);
-                self.ready_scopes.push_back(scope);
-                deferred_scopes += 1;
+                deferred_scopes.push(scope);
                 continue;
             }
             self.request_ids.remove(&request.request_id);
             self.length -= 1;
             batch.push(request);
-            deferred_scopes = 0;
             if queue.is_empty() {
                 self.queues.remove(&scope);
             } else {
                 self.ready_scopes.push_back(scope);
             }
+        }
+        for scope in deferred_scopes.into_iter().rev() {
+            self.ready_scopes.push_front(scope);
         }
         batch
     }

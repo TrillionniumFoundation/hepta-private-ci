@@ -131,9 +131,9 @@ impl FeatureCacheV1 {
                     .scope_high_watermarks
                     .get(&key.scope_id)
                     .is_some_and(|current| *current == expected_generation)
-                && !self
+                && self
                     .minimum_generation
-                    .is_some_and(|minimum| expected_generation.get() < minimum.get())
+                    .is_none_or(|minimum| expected_generation.get() >= minimum.get())
         })
     }
 
