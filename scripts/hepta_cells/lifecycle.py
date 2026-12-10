@@ -14,6 +14,7 @@ import time
 from typing import Callable
 
 from .population_owner import PopulationPolicy
+from .population_combination import CombinationPolicy
 
 from .component_types import (
     Budget as Budget,
@@ -57,38 +58,40 @@ class CellOwner:
         *,
         limits: OwnerLimits | None = None,
         population=None,
+        qualify_group=None,
     ):
         if limits is not None and not isinstance(limits, OwnerLimits):
             raise CellError("limits must be OwnerLimits")
         self.db = sqlite3.connect(str(database), isolation_level=None)
-        self.db.row_factory = sqlite3.Row
-        self.qualify = qualify
-        self.db.executescript("""
-            PRAGMA journal_mode=WAL;
-            PRAGMA synchronous=FULL;
-            CREATE TABLE IF NOT EXISTS cells(
-                partition TEXT PRIMARY KEY, identity TEXT NOT NULL, generation INTEGER NOT NULL,
-                sequence INTEGER NOT NULL, state TEXT NOT NULL, view TEXT NOT NULL,
-                budget TEXT NOT NULL, remaining INTEGER NOT NULL);
-            CREATE TABLE IF NOT EXISTS intents(
-                partition TEXT NOT NULL, request TEXT NOT NULL, fingerprint TEXT NOT NULL,
-                payload TEXT NOT NULL, generation INTEGER NOT NULL, status TEXT NOT NULL,
-                reserved INTEGER NOT NULL, identity TEXT NOT NULL, view TEXT NOT NULL,
-                budget TEXT NOT NULL, receipt TEXT,
-                PRIMARY KEY(partition,request));
-            CREATE TABLE IF NOT EXISTS attempts(
-                partition TEXT NOT NULL, request TEXT NOT NULL, phase TEXT NOT NULL,
-                elapsed_ns INTEGER, work_units INTEGER, outcome TEXT NOT NULL, readback_elapsed_ns INTEGER);
-            CREATE TABLE IF NOT EXISTS history(
-                partition TEXT NOT NULL, generation INTEGER NOT NULL, identity TEXT NOT NULL,
-                PRIMARY KEY(partition,generation));
-            CREATE TABLE IF NOT EXISTS checkpoints(
-                digest TEXT PRIMARY KEY, partition TEXT NOT NULL, snapshot TEXT NOT NULL);
-            CREATE TABLE IF NOT EXISTS owner_settings(
-                singleton INTEGER PRIMARY KEY CHECK(singleton=1), limits TEXT NOT NULL);
-        """)
-        self._begin()
         try:
+            self.db.row_factory = sqlite3.Row
+            self.qualify = qualify
+            self.qualify_group = qualify_group
+            self.db.executescript("""
+                PRAGMA journal_mode=WAL;
+                PRAGMA synchronous=FULL;
+                CREATE TABLE IF NOT EXISTS cells(
+                    partition TEXT PRIMARY KEY, identity TEXT NOT NULL, generation INTEGER NOT NULL,
+                    sequence INTEGER NOT NULL, state TEXT NOT NULL, view TEXT NOT NULL,
+                    budget TEXT NOT NULL, remaining INTEGER NOT NULL);
+                CREATE TABLE IF NOT EXISTS intents(
+                    partition TEXT NOT NULL, request TEXT NOT NULL, fingerprint TEXT NOT NULL,
+                    payload TEXT NOT NULL, generation INTEGER NOT NULL, status TEXT NOT NULL,
+                    reserved INTEGER NOT NULL, identity TEXT NOT NULL, view TEXT NOT NULL,
+                    budget TEXT NOT NULL, receipt TEXT,
+                    PRIMARY KEY(partition,request));
+                CREATE TABLE IF NOT EXISTS attempts(
+                    partition TEXT NOT NULL, request TEXT NOT NULL, phase TEXT NOT NULL,
+                    elapsed_ns INTEGER, work_units INTEGER, outcome TEXT NOT NULL, readback_elapsed_ns INTEGER);
+                CREATE TABLE IF NOT EXISTS history(
+                    partition TEXT NOT NULL, generation INTEGER NOT NULL, identity TEXT NOT NULL,
+                    PRIMARY KEY(partition,generation));
+                CREATE TABLE IF NOT EXISTS checkpoints(
+                    digest TEXT PRIMARY KEY, partition TEXT NOT NULL, snapshot TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS owner_settings(
+                    singleton INTEGER PRIMARY KEY CHECK(singleton=1), limits TEXT NOT NULL);
+            """)
+            self._begin()
             self._population = PopulationPolicy(self.db, population)
             saved = self.db.execute(
                 "SELECT limits FROM owner_settings WHERE singleton=1"
@@ -105,10 +108,13 @@ class CellOwner:
                     "INSERT INTO owner_settings VALUES(1,?)",
                     (_bounded_json(asdict(self.limits)),),
                 )
+            self._combination = CombinationPolicy(self)
             self.db.commit()
         except BaseException:
-            self.db.rollback()
-            self.db.close()
+            try:
+                self.db.rollback()
+            finally:
+                self.db.close()
             raise
 
     def close(self):
@@ -117,6 +123,18 @@ class CellOwner:
     @property
     def population_plan(self):
         return self._population.plan
+
+    def manage_composition(self, circuit_digest):
+        return self._combination.manage(circuit_digest)
+
+    def composition_snapshot(self):
+        return self._combination.snapshot()
+
+    def prepare_group(self, operation_id, parent_snapshot, candidates):
+        return self._combination.prepare(operation_id, parent_snapshot, candidates)
+
+    def adopt_group(self, proposal, candidates, qualification):
+        return self._combination.adopt(proposal, candidates, qualification)
 
     def _begin(self):
         self.db.execute("BEGIN IMMEDIATE")
@@ -212,6 +230,7 @@ class CellOwner:
                 )
             for resource in ("cells", "epochs", "checkpoints"):
                 self._capacity(resource, partition)
+            self._combination.admit_creation(partition)
             self._population.create(partition, component, budget, total_work_units)
             state = _bounded_json(
                 self._initial(component, identity), budget.max_state_bytes
@@ -274,6 +293,7 @@ class CellOwner:
                 return json.loads(prior["receipt"])
             if _bounded_json(asdict(identity)) != cell["identity"]:
                 raise CellError("component identity differs from the active bundle")
+            self._combination.require_current(partition, identity)
             if self._population.plan is not None:
                 self._population.describe(partition, component)
             self._idle(partition)
@@ -401,6 +421,7 @@ class CellOwner:
                 requires_recovery=exceeded and identity.effectful,
             )
             self._population.annotate(partition, receipt)
+            self._combination.annotate(partition, receipt)
             self.db.execute(
                 "UPDATE cells SET state=?,sequence=sequence+1,remaining=remaining+? WHERE partition=?",
                 (state, intent["reserved"] - result.work_units, partition.digest),
@@ -582,6 +603,7 @@ class CellOwner:
             remaining_work_units=cell["remaining"],
         )
         self._population.annotate(partition, snapshot)
+        self._combination.annotate(partition, snapshot)
         encoded = _bounded_json(snapshot, 1048576)
         checkpoint_id = hashlib.sha256(encoded.encode()).hexdigest()
         if not self.db.execute(
@@ -631,6 +653,75 @@ class CellOwner:
             self.db.rollback()
             raise
 
+    def _transition_row(
+        self,
+        partition,
+        component,
+        identity,
+        expected_identity,
+        mode,
+        checkpoint_id=None,
+    ):
+        """Apply one transition inside the caller's transaction; never commit."""
+        if self._identity(component) != identity:
+            raise CellError("target identity changed before transition")
+        cell = self._cell(partition)
+        self._idle(partition)
+        self._capacity("epochs", partition)
+        self._capacity("checkpoints", partition)
+        current = ComponentIdentity(**json.loads(cell["identity"]))
+        if current.digest != expected_identity:
+            raise CellError("stale active identity")
+        if (
+            mode == "rollback"
+            and not self.db.execute(
+                "SELECT 1 FROM history WHERE partition=? AND identity=?",
+                (partition.digest, identity.digest),
+            ).fetchone()
+        ):
+            raise CellError("rollback target was never admitted for this partition")
+        self._population.transition(partition, component, current, mode)
+        if mode == "restore":
+            row = self.db.execute(
+                "SELECT * FROM checkpoints WHERE digest=? AND partition=?",
+                (checkpoint_id, partition.digest),
+            ).fetchone()
+            if not row:
+                raise CellError("checkpoint is not retained by this owner")
+            if hashlib.sha256(row["snapshot"].encode()).hexdigest() != checkpoint_id:
+                raise CellError("retained checkpoint integrity check failed")
+            saved = json.loads(row["snapshot"])
+            if (
+                saved["identity"] != asdict(identity)
+                or saved["epoch"] != cell["generation"]
+                or identity != current
+            ):
+                raise CellError(
+                    "checkpoint hidden state belongs to a different bundle or epoch"
+                )
+            if identity.effectful and saved["sequence"] != cell["sequence"]:
+                raise CellError("cannot rewind external effect state")
+            state = saved["state"]
+        else:
+            state = self._initial(component, identity)
+        encoded = _bounded_json(
+            state, Budget(**json.loads(cell["budget"])).max_state_bytes
+        )
+        generation = cell["generation"] + 1
+        self.db.execute(
+            "UPDATE cells SET identity=?,generation=?,sequence=sequence+1,state=? WHERE partition=?",
+            (
+                _bounded_json(asdict(identity)),
+                generation,
+                encoded,
+                partition.digest,
+            ),
+        )
+        self.db.execute(
+            "INSERT INTO history VALUES(?,?,?)",
+            (partition.digest, generation, identity.digest),
+        )
+
     def _transition(
         self,
         partition,
@@ -640,68 +731,11 @@ class CellOwner:
         mode,
         checkpoint_id=None,
     ):
-        if self._identity(component) != identity:
-            raise CellError("target identity changed before transition")
         self._begin()
         try:
-            cell = self._cell(partition)
-            self._idle(partition)
-            self._capacity("epochs", partition)
-            self._capacity("checkpoints", partition)
-            current = ComponentIdentity(**json.loads(cell["identity"]))
-            if current.digest != expected_identity:
-                raise CellError("stale active identity")
-            if (
-                mode == "rollback"
-                and not self.db.execute(
-                    "SELECT 1 FROM history WHERE partition=? AND identity=?",
-                    (partition.digest, identity.digest),
-                ).fetchone()
-            ):
-                raise CellError("rollback target was never admitted for this partition")
-            self._population.transition(partition, component, current, mode)
-            if mode == "restore":
-                row = self.db.execute(
-                    "SELECT * FROM checkpoints WHERE digest=? AND partition=?",
-                    (checkpoint_id, partition.digest),
-                ).fetchone()
-                if not row:
-                    raise CellError("checkpoint is not retained by this owner")
-                if (
-                    hashlib.sha256(row["snapshot"].encode()).hexdigest()
-                    != checkpoint_id
-                ):
-                    raise CellError("retained checkpoint integrity check failed")
-                saved = json.loads(row["snapshot"])
-                if (
-                    saved["identity"] != asdict(identity)
-                    or saved["epoch"] != cell["generation"]
-                    or identity != current
-                ):
-                    raise CellError(
-                        "checkpoint hidden state belongs to a different bundle or epoch"
-                    )
-                if identity.effectful and saved["sequence"] != cell["sequence"]:
-                    raise CellError("cannot rewind external effect state")
-                state = saved["state"]
-            else:
-                state = self._initial(component, identity)
-            encoded = _bounded_json(
-                state, Budget(**json.loads(cell["budget"])).max_state_bytes
-            )
-            generation = cell["generation"] + 1
-            self.db.execute(
-                "UPDATE cells SET identity=?,generation=?,sequence=sequence+1,state=? WHERE partition=?",
-                (
-                    _bounded_json(asdict(identity)),
-                    generation,
-                    encoded,
-                    partition.digest,
-                ),
-            )
-            self.db.execute(
-                "INSERT INTO history VALUES(?,?,?)",
-                (partition.digest, generation, identity.digest),
+            self._combination.require_unmanaged_transition()
+            self._transition_row(
+                partition, component, identity, expected_identity, mode, checkpoint_id
             )
             checkpoint = self._checkpoint(partition, self._cell(partition))
             self.db.commit()
