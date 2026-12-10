@@ -298,6 +298,11 @@ class RetirementTests(unittest.TestCase):
         with patch.object(tool, "git", return_value=CompletedProcess([], 0, "\n".join(rows), "")):
             self.assertEqual(len(tool.remote_heads(self.root)), 8001)
 
+    def test_remote_inventory_bound_still_refuses_excessive_counts(self):
+        with patch.object(tool, "MAX_BRANCHES", 2):
+            with self.assertRaisesRegex(tool.RefSafetyError, "excessive branch count"):
+                tool.remote_heads(self.root)
+
     def test_deletion_uses_bounded_atomic_batches(self):
         for index in range(4):
             tool.git(self.root, "branch", f"merged-{index}")
