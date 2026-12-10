@@ -27,6 +27,11 @@
       "kind": "read_transport",
       "outcome": "parallel archive reads encountered closed SSH connection; retained successful version-pinned chunks and completed missing reads serially; full 1866172-byte archive SHA and all 95 logical files then verified",
       "receipt": "materializer_receipts/NATIVE_EVIDENCE_DOWNLOAD_TRANSPORT_FAILURE.json"
+    },
+    {
+      "kind": "repack_decoder_header",
+      "outcome": "first V2 restore helper still forced gzip and correctly rejected the xz header before writing any files; corrected to compression auto-detection, then both archive SHA and every logical file verified",
+      "receipt": "REPACK_VERIFY_V2.json"
     }
   ]
 }

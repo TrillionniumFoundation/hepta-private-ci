@@ -19,7 +19,7 @@
 | 已暴露 fit8 的历史结果查表 | 7/8 → 7/8 | 7/8 → 7/8 |
 | 已暴露 select8 的历史结果查表 | 4/8 → 5/8 | 4/8 → 5/8 |
 
-两个候选都只把 `router_select-sql_counts-01` 的实际路由从专家 A 改为 B，其他 15 个原动作保持。这个任务的既有记录是 A 失败、B 成功。native driver 确实执行了恢复后选中的 child，并核对其 cell id、head digest、logits 和 abstention；表中的成功率随后按**原有结果**查表，未重新运行任务控制器。[原始证据归档](NATIVE_EVIDENCE_V1.tar.gz)包含实际参数、输入、每个进程的 stdout/stderr、退出码、SQLite 数据、prepare/resume JSONL 和完整输出。
+两个候选都只把 `router_select-sql_counts-01` 的实际路由从专家 A 改为 B，其他 15 个原动作保持。这个任务的既有记录是 A 失败、B 成功。native driver 确实执行了恢复后选中的 child，并核对其 cell id、head digest、logits 和 abstention；表中的成功率随后按**原有结果**查表，未重新运行任务控制器。[原始证据归档](NATIVE_EVIDENCE_V2.tar.xz)包含实际参数、输入、每个进程的 stdout/stderr、退出码、SQLite 数据、prepare/resume JSONL 和完整输出。
 
 SLSQP 通过说明这个明确的受限问题也能由梯度约束方法求解。LP 的通过和另一些 Adam 配置的失败，都不能推导出 BP 普遍无效。这里没有改变编码器、训练基础模型或证明全网训练加速。
 
@@ -31,7 +31,7 @@ SLSQP 通过说明这个明确的受限问题也能由梯度约束方法求解�
 f4f2721a1405799d2188b03c0e9d3c0d99a1a19f09277f955f6312eb674dfca7
 ```
 
-它基于精确源码 `3ffe1e370c2759322f6598b1221e11e7521f4c8e` 加本包的 prebuild 源。完整基线的 10,398 个 source blobs 在 Linux 上逐个核验；合并构建同时包含 evaluator 的独立软件合同补丁。`just test -p codex-hepta-neuron` 为 **201/201 通过**，其中 7 个是本次 materializer 边界测试；共享构建中的 intelligence scope 为 94/94 通过。`just fix` 和 `just fmt` 均退出 0，materializer 没有 Clippy 语义修改；格式化只改变布局和尾逗号。原始日志、完整合并 prebuild 源和格式化源见 [PROVENANCE_AND_GATES_V1.tar.gz](PROVENANCE_AND_GATES_V1.tar.gz)。
+它基于精确源码 `3ffe1e370c2759322f6598b1221e11e7521f4c8e` 加本包的 prebuild 源。完整基线的 10,398 个 source blobs 在 Linux 上逐个核验；合并构建同时包含 evaluator 的独立软件合同补丁。`just test -p codex-hepta-neuron` 为 **201/201 通过**，其中 7 个是本次 materializer 边界测试；共享构建中的 intelligence scope 为 94/94 通过。`just fix` 和 `just fmt` 均退出 0，materializer 没有 Clippy 语义修改；格式化只改变布局和尾逗号。原始日志、完整合并 prebuild 源和格式化源见 [PROVENANCE_AND_GATES_V2.tar.xz](PROVENANCE_AND_GATES_V2.tar.xz)。
 
 实际数值验证运行的是上述 **pre-format binary**。最终 review patch 单独命名，未把格式化源码冒称为已重新编译出的同一二进制；没有为格式化重复执行测试。两个 patch 都经过以精确 `3ffe` 为基线的独立临时 Git index `apply --check` 及应用后逐文件 SHA 核对。[SOURCE_MANIFEST_FORMATTED.json](SOURCE_MANIFEST_FORMATTED.json)列出两套源码和不变 owner 文件的 Git blob 身份。
 
@@ -58,11 +58,11 @@ c258627989653cf09d4bf4e08be40cb6141c8023f3d282d8147866fd13c39e1c
 - [scripts/run_native_repair.py](scripts/run_native_repair.py)：create-only 的 materialize、replay、parent/edited Circuit 执行与独立整数校验。
 - [EVIDENCE_INDEX.json](EVIDENCE_INDEX.json)：本包文件大小与 SHA256。
 
-两份归档使用相同的 content-addressed 格式：`INDEX.json` 保存原路径到原始字节 SHA 的映射，`blobs/<sha>` 只存一份相同内容。没有打包两个大型可执行文件，也没有重复存储相同的 profile 或 dataset。下列命令会先完整验证，再恢复原始逻辑路径；目标目录必须不存在：
+两份归档现在直接使用 `tar.xz` 保存全部原始逻辑文件及路径，`REPACK_MANIFEST.json` 逐文件列出字节数与 SHA，并绑定旧 gzip 包的外层 SHA。LZMA 的跨文件压缩保留重复内容，未删文件或切块；没有打包两个大型可执行文件。95 份原始实验文件重封装为 256,932 字节，109 份源码和收据为 88,728 字节，均低于原 512,000 字节 blob 门。旧包保留在历史提交，本次外层 SHA 明确改变，所有逻辑文件字节不变。[LOSSLESS_REPACK_V2.json](LOSSLESS_REPACK_V2.json)记录转换身份。下列命令会先完整验证，再恢复原始逻辑路径；目标目录必须不存在：
 
 ```bash
-python3 scripts/restore_evidence.py NATIVE_EVIDENCE_V1.tar.gz \
-  --sha256 fced1acb8167142aa70237a1db5c346e89a2670bbc32f89d45a1a3b6433292b5 \
+python3 scripts/restore_evidence.py NATIVE_EVIDENCE_V2.tar.xz \
+  --sha256 4bdf86c12ae933f20a021b59b43390af150d9e84e117f4ab4e9cffc0064b13f7 \
   --output /tmp/cellhead-native-evidence-v1
 ```
 
