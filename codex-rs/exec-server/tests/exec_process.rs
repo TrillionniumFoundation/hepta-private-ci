@@ -737,7 +737,7 @@ async fn remote_process_preserves_empty_workspace_roots() -> Result<()> {
 
     let context = create_process_context(/*use_remote*/ true).await?;
     let tmp = TempDir::new()?;
-    let file = tmp.path().join("excluded.txt");
+    let file = tmp.path().join("withheld.txt");
     std::fs::write(&file, b"excluded")?;
     let cwd = PathUri::from_host_native_path(tmp.path())?;
     let policy = FileSystemSandboxPolicy::restricted(vec![FileSystemSandboxEntry {
@@ -771,10 +771,13 @@ async fn remote_process_preserves_empty_workspace_roots() -> Result<()> {
             network_proxy: None,
         })
         .await?;
-    let (stdout, _stderr, exit_code, closed) =
-        collect_process_output_from_events(session.process).await?;
+    // A denied command can exit before the event receiver attaches. Read
+    // the retained process state rather than relying on live notifications.
+    let wake_rx = session.process.subscribe_wake();
+    let (output, exit_code, closed) =
+        collect_process_output_from_reads(session.process, wake_rx).await?;
 
-    assert!(!stdout.contains("excluded"), "unexpected stdout: {stdout}");
+    assert!(!output.contains("excluded"), "unexpected output: {output}");
     assert_ne!(exit_code, Some(0));
     assert!(closed);
     Ok(())

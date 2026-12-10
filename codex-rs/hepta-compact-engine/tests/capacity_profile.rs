@@ -239,7 +239,8 @@ fn input(
         ),
         retention_reason_digest: digest(&format!("reason:{record_id}")),
         record,
-        retention_priority: u32::try_from(SOURCE_HEADS - index).expect("bounded priority"),
+        retention_priority: u32::try_from(SOURCE_HEADS - index)
+            .unwrap_or_else(|error| panic!("bounded priority: {error:?}")),
         encoded_bytes: 64,
         token_count: 8,
     }
@@ -250,7 +251,8 @@ fn memory_snapshot(inputs: &[CompactionInputRecordV2]) -> CognitiveSnapshot {
     for input in inputs {
         heads.insert(input.record.record_id.clone(), input.record.clone());
     }
-    build_snapshot(generation(21), heads.into_values().collect()).expect("capacity source snapshot")
+    build_snapshot(generation(21), heads.into_values().collect())
+        .unwrap_or_else(|error| panic!("capacity source snapshot: {error:?}"))
 }
 
 fn snapshot_key() -> CognitiveSnapshotKeyV1 {
@@ -272,7 +274,7 @@ fn snapshot_key() -> CognitiveSnapshotKeyV1 {
         template_digest: digest("template"),
         tool_schema_digest: digest("tool-schema"),
     })
-    .expect("capacity snapshot key")
+    .unwrap_or_else(|error| panic!("capacity snapshot key: {error:?}"))
 }
 
 fn token_receipt(
@@ -339,7 +341,7 @@ fn peak_rss_kib() -> u64 {
 }
 
 fn id(value: &str) -> StableId {
-    StableId::new(value).expect("valid stable id")
+    StableId::new(value).unwrap_or_else(|error| panic!("valid stable id: {error:?}"))
 }
 
 fn digest(value: &str) -> Digest32 {
@@ -347,9 +349,9 @@ fn digest(value: &str) -> Digest32 {
 }
 
 fn generation(value: u64) -> Generation {
-    Generation::new(value).expect("valid generation")
+    Generation::new(value).unwrap_or_else(|error| panic!("valid generation: {error:?}"))
 }
 
 fn revision(value: u64) -> Revision {
-    Revision::new(value).expect("valid revision")
+    Revision::new(value).unwrap_or_else(|error| panic!("valid revision: {error:?}"))
 }

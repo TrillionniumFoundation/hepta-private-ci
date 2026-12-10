@@ -5,6 +5,7 @@
 //! authority and it never accepts a raw candidate, proof or trust key.
 
 use std::sync::Arc;
+use std::sync::Mutex;
 
 use codex_hepta_compact_engine::durable_v2::CompactionPublicationReceiptV2;
 use codex_hepta_compact_engine::durable_v2::DurableCompactionOutboxEventV1;
@@ -12,8 +13,8 @@ use codex_hepta_compact_engine::durable_v2::MemoryCheckpointCoordinatorV2;
 use codex_hepta_compact_engine::durable_v2::VerifiedCompactionPublicationV1;
 use codex_hepta_compact_engine::durable_v2::VerifiedCompactionSelectionV2;
 use codex_hepta_types::Digest32;
-use tokio::sync::Mutex;
-use tokio::sync::MutexGuard;
+use tokio::sync::Semaphore;
+use tokio::sync::SemaphorePermit;
 
 use crate::AgentdError;
 use crate::AgentdProductionWriterHost;
@@ -24,7 +25,8 @@ pub const AGENTD_COMPACTION_SCHEDULER_CALLER_V1: &str = "agentd.runtime.compacti
 pub struct AgentdCompactionCheckpointHostV1 {
     production_writer: Arc<AgentdProductionWriterHost>,
     owner_id: String,
-    coordinator: Arc<Mutex<MemoryCheckpointCoordinatorV2>>,
+    coordinator: Arc<Mutex<Arc<MemoryCheckpointCoordinatorV2>>>,
+    operation: Arc<Semaphore>,
 }
 
 impl AgentdCompactionCheckpointHostV1 {
@@ -58,9 +60,16 @@ impl AgentdCompactionCheckpointHostV1 {
             lease_expires_at_unix_seconds,
             now_unix_seconds,
         )
-        .await?;
-        coordinator.verify_integrity(now_unix_seconds).await?;
-        coordinator.reconcile_claims(now_unix_seconds).await?;
+        .await
+        .map_err(AgentdError::from)?;
+        coordinator
+            .verify_integrity(now_unix_seconds)
+            .await
+            .map_err(AgentdError::from)?;
+        coordinator
+            .reconcile_claims(now_unix_seconds)
+            .await
+            .map_err(AgentdError::from)?;
         production_writer
             .writer()
             .verify_current_authority()
@@ -68,7 +77,8 @@ impl AgentdCompactionCheckpointHostV1 {
         Ok(Self {
             production_writer,
             owner_id,
-            coordinator: Arc::new(Mutex::new(coordinator)),
+            coordinator: Arc::new(Mutex::new(Arc::new(coordinator))),
+            operation: Arc::new(Semaphore::new(1)),
         })
     }
 
@@ -77,17 +87,18 @@ impl AgentdCompactionCheckpointHostV1 {
         &self.owner_id
     }
 
-    // Validate after the queue wait, not before it. The returned guard keeps
-    // one host operation serialized while its owner authority is checked.
+    // Serialize a complete host operation, then validate current authority after
+    // the wait. The state mutex only protects the in-memory manifest snapshot.
     async fn checked_coordinator(
         &self,
-    ) -> Result<MutexGuard<'_, MemoryCheckpointCoordinatorV2>, AgentdError> {
-        let coordinator = self.coordinator.lock().await;
+    ) -> Result<(SemaphorePermit<'_>, Arc<MemoryCheckpointCoordinatorV2>), AgentdError> {
+        let operation = self.operation.acquire().await.map_err(compaction_error)?;
         self.production_writer
             .writer()
             .verify_current_authority()
             .await?;
-        Ok(coordinator)
+        let coordinator = self.coordinator.lock().map_err(compaction_error)?.clone();
+        Ok((operation, coordinator))
     }
 
     pub async fn renew_owner_lease(
@@ -95,8 +106,8 @@ impl AgentdCompactionCheckpointHostV1 {
         lease_expires_at_unix_seconds: u64,
         now_unix_seconds: u64,
     ) -> Result<(), AgentdError> {
-        self.checked_coordinator()
-            .await?
+        let (_operation, coordinator) = self.checked_coordinator().await?;
+        coordinator
             .renew_lease(lease_expires_at_unix_seconds, now_unix_seconds)
             .await
             .map_err(AgentdError::from)
@@ -107,11 +118,14 @@ impl AgentdCompactionCheckpointHostV1 {
         manifest_bytes: &[u8],
         now_unix_seconds: u64,
     ) -> Result<Digest32, AgentdError> {
-        self.checked_coordinator()
-            .await?
+        let (_operation, coordinator) = self.checked_coordinator().await?;
+        let mut successor = (*coordinator).clone();
+        let digest = successor
             .install_successor_manifest(manifest_bytes, now_unix_seconds)
             .await
-            .map_err(AgentdError::from)
+            .map_err(AgentdError::from)?;
+        *self.coordinator.lock().map_err(compaction_error)? = Arc::new(successor);
+        Ok(digest)
     }
 
     pub async fn publish_checkpoint(
@@ -121,8 +135,8 @@ impl AgentdCompactionCheckpointHostV1 {
         retain_source_until_unix_seconds: u64,
         now_unix_seconds: u64,
     ) -> Result<CompactionPublicationReceiptV2, AgentdError> {
-        self.checked_coordinator()
-            .await?
+        let (_operation, coordinator) = self.checked_coordinator().await?;
+        coordinator
             .publish_verified_checkpoint(
                 idempotency_key,
                 publication,
@@ -139,10 +153,11 @@ impl AgentdCompactionCheckpointHostV1 {
         purpose_id: &str,
         now_unix_seconds: u64,
     ) -> Result<Option<VerifiedCompactionSelectionV2>, AgentdError> {
-        let coordinator = self.checked_coordinator().await?;
+        let (_operation, coordinator) = self.checked_coordinator().await?;
         let selection = coordinator
             .recover_current_checkpoint(scope_id, purpose_id, now_unix_seconds)
-            .await?;
+            .await
+            .map_err(AgentdError::from)?;
         // A historical signature does not outlive current writer authority.
         self.production_writer
             .writer()
@@ -157,8 +172,8 @@ impl AgentdCompactionCheckpointHostV1 {
         reason_digest: Digest32,
         revoked_at_unix_seconds: u64,
     ) -> Result<Digest32, AgentdError> {
-        self.checked_coordinator()
-            .await?
+        let (_operation, coordinator) = self.checked_coordinator().await?;
+        coordinator
             .revoke_checkpoint(checkpoint_digest, reason_digest, revoked_at_unix_seconds)
             .await
             .map_err(AgentdError::from)
@@ -169,8 +184,8 @@ impl AgentdCompactionCheckpointHostV1 {
         checkpoint_digest: Digest32,
         now_unix_seconds: u64,
     ) -> Result<(), AgentdError> {
-        self.checked_coordinator()
-            .await?
+        let (_operation, coordinator) = self.checked_coordinator().await?;
+        coordinator
             .release_source_retention(checkpoint_digest, now_unix_seconds)
             .await
             .map_err(AgentdError::from)
@@ -181,8 +196,8 @@ impl AgentdCompactionCheckpointHostV1 {
         now_unix_seconds: u64,
         claim_token: &str,
     ) -> Result<Option<DurableCompactionOutboxEventV1>, AgentdError> {
-        self.checked_coordinator()
-            .await?
+        let (_operation, coordinator) = self.checked_coordinator().await?;
+        coordinator
             .claim_next_outbox(now_unix_seconds, claim_token)
             .await
             .map_err(AgentdError::from)
@@ -193,19 +208,28 @@ impl AgentdCompactionCheckpointHostV1 {
         event: &DurableCompactionOutboxEventV1,
         delivered_at_unix_seconds: u64,
     ) -> Result<(), AgentdError> {
-        self.checked_coordinator()
-            .await?
+        let (_operation, coordinator) = self.checked_coordinator().await?;
+        coordinator
             .complete_outbox(event, delivered_at_unix_seconds)
             .await
             .map_err(AgentdError::from)
     }
 
     pub async fn reconcile_startup(&self, now_unix_seconds: u64) -> Result<u64, AgentdError> {
-        let coordinator = self.checked_coordinator().await?;
-        coordinator.verify_integrity(now_unix_seconds).await?;
+        let (_operation, coordinator) = self.checked_coordinator().await?;
+        coordinator
+            .verify_integrity(now_unix_seconds)
+            .await
+            .map_err(AgentdError::from)?;
         coordinator
             .reconcile_claims(now_unix_seconds)
             .await
             .map_err(AgentdError::from)
     }
+}
+
+fn compaction_error(error: impl std::fmt::Display) -> AgentdError {
+    AgentdError::Protocol(format!(
+        "compact.engine product boundary rejected the operation: {error}"
+    ))
 }

@@ -31,25 +31,24 @@ struct Fixture {
 }
 
 impl Fixture {
-    fn new() -> Self {
-        let temp = tempfile::tempdir().expect("temp root");
-        let root = temp.path().canonicalize().expect("canonical root");
-        let fleet_root = HeptaFleetRoot::parse(root.join("fleet")).expect("fleet root");
-        let registry = FleetRegistry::initialize(fleet_root.clone()).expect("fleet registry");
+    fn new() -> Result<Self, Box<dyn std::error::Error>> {
+        let temp = tempfile::tempdir()?;
+        let root = temp.path().canonicalize()?;
+        let fleet_root = HeptaFleetRoot::parse(root.join("fleet"))?;
+        let registry = FleetRegistry::initialize(fleet_root.clone())?;
         let workspace = root.join("workspace");
-        std::fs::create_dir(&workspace).expect("workspace");
-        let workspace = workspace.canonicalize().expect("canonical workspace");
+        std::fs::create_dir(&workspace)?;
+        let workspace = workspace.canonicalize()?;
         let manifest = AgentManifest::new(
-            AgentId::parse(AGENT_ID).expect("agent id"),
-            WorkspaceBinding::new(workspace, &fleet_root).expect("workspace binding"),
+            AgentId::parse(AGENT_ID)?,
+            WorkspaceBinding::new(workspace, &fleet_root)?,
             ResourceBudget::local_default(),
-        )
-        .expect("manifest");
-        let layout = registry.register(manifest).expect("register agent").layout;
-        Self {
+        )?;
+        let layout = registry.register(manifest)?.layout;
+        Ok(Self {
             _temp: temp,
             layout,
-        }
+        })
     }
 }
 
@@ -83,7 +82,7 @@ impl AutomationTurnQueue for UnknownQueue {
     }
 }
 
-fn task(id: &str) -> AutomationTaskDraft {
+fn task(id: &str) -> Result<AutomationTaskDraft, Box<dyn std::error::Error>> {
     let mut draft = AutomationTaskDraft::new(
         THREAD_ID,
         "bounded batch work",
@@ -91,13 +90,14 @@ fn task(id: &str) -> AutomationTaskDraft {
         100,
         1,
     );
-    draft.task_id = AutomationTaskId::parse(id).expect("task id");
-    draft
+    draft.task_id = AutomationTaskId::parse(id)?;
+    Ok(draft)
 }
 
 #[tokio::test]
-async fn bounded_batch_drains_only_its_admission_budget() {
-    let fixture = Fixture::new();
+async fn bounded_batch_drains_only_its_admission_budget() -> Result<(), Box<dyn std::error::Error>>
+{
+    let fixture = Fixture::new()?;
     let store = AutomationStore::open(&fixture.layout).await.expect("store");
     for id in [
         "019153a4-3088-7000-a56a-9b1964f76000",
@@ -106,7 +106,7 @@ async fn bounded_batch_drains_only_its_admission_budget() {
         "019153a4-3088-7000-a56a-9b1964f76003",
         "019153a4-3088-7000-a56a-9b1964f76004",
     ] {
-        store.create_task(&task(id)).await.expect("create task");
+        store.create_task(&task(id)?).await.expect("create task");
     }
     let mut scheduler = AutomationScheduler::new(
         store,
@@ -143,18 +143,20 @@ async fn bounded_batch_drains_only_its_admission_budget() {
         .expect("second batch");
     assert_eq!(second.ticks.len(), 2);
     assert_eq!(second.stop_reason, AutomationBatchStopReason::Idle);
+    Ok(())
 }
 
 #[tokio::test]
-async fn unknown_dispatch_stops_the_batch_before_a_second_identity_is_contacted() {
-    let fixture = Fixture::new();
+async fn unknown_dispatch_stops_the_batch_before_a_second_identity_is_contacted()
+-> Result<(), Box<dyn std::error::Error>> {
+    let fixture = Fixture::new()?;
     let store = AutomationStore::open(&fixture.layout).await.expect("store");
     store
-        .create_task(&task("019153a4-3088-7000-a56a-9b1964f76100"))
+        .create_task(&task("019153a4-3088-7000-a56a-9b1964f76100")?)
         .await
         .expect("first task");
     store
-        .create_task(&task("019153a4-3088-7000-a56a-9b1964f76101"))
+        .create_task(&task("019153a4-3088-7000-a56a-9b1964f76101")?)
         .await
         .expect("second task");
     let mut scheduler = AutomationScheduler::new(
@@ -179,4 +181,5 @@ async fn unknown_dispatch_stops_the_batch_before_a_second_identity_is_contacted(
         report.stop_reason,
         AutomationBatchStopReason::DispatchUncertain
     );
+    Ok(())
 }

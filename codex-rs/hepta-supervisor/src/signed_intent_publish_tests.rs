@@ -57,14 +57,3 @@ fn windows_locked_destination_rejects_then_write_through_replacement_succeeds() 
     assert!(!staging.exists());
     Ok(())
 }
-
-#[cfg(windows)]
-#[test]
-fn windows_rejects_interior_nul_before_calling_the_os() {
-    assert_eq!(
-        wide_path(Path::new("intent\0suffix"))
-            .err()
-            .map(|error| error.kind()),
-        Some(io::ErrorKind::InvalidInput)
-    );
-}

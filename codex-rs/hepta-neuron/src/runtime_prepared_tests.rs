@@ -74,13 +74,13 @@ fn prepare_has_no_durable_effect_and_commit_matches_actual_model_preview() {
     let fixture = Fixture::new();
     let witness = MemoryWitness::default();
     let mut runtime = start(&fixture, witness.clone());
-    let before = checked(fs::read(fixture.0.join("journal")));
+    let before = checked(runtime.journal.snapshot_bytes());
     let mut control = FeatureControl::default();
     let prepared = checked(runtime.prepare_model(
         &mut InferenceControlModelPort::new(&mut control),
         input(1, Digest32::ZERO),
     ));
-    assert_eq!(checked(fs::read(fixture.0.join("journal"))), before);
+    assert_eq!(checked(runtime.journal.snapshot_bytes()), before);
     assert_eq!(checked(runtime.current_anchor()), None);
     assert_eq!(checked(witness.current()), None);
     assert_eq!(prepared.input(), &input(1, Digest32::ZERO));
@@ -97,7 +97,7 @@ fn prepare_has_no_durable_effect_and_commit_matches_actual_model_preview() {
         checked(runtime.current_anchor())
     );
     assert_eq!(control.calls, 1);
-    assert_ne!(checked(fs::read(fixture.0.join("journal"))), before);
+    assert_ne!(checked(runtime.journal.snapshot_bytes()), before);
 }
 
 #[test]
@@ -105,13 +105,13 @@ fn dropped_preparation_does_not_publish() {
     let fixture = Fixture::new();
     let witness = MemoryWitness::default();
     let mut runtime = start(&fixture, witness.clone());
-    let before = checked(fs::read(fixture.0.join("journal")));
+    let before = checked(runtime.journal.snapshot_bytes());
     let mut control = FeatureControl::default();
     drop(checked(runtime.prepare_model(
         &mut InferenceControlModelPort::new(&mut control),
         input(1, Digest32::ZERO),
     )));
-    assert_eq!(checked(fs::read(fixture.0.join("journal"))), before);
+    assert_eq!(checked(runtime.journal.snapshot_bytes()), before);
     assert_eq!(
         (
             checked(runtime.current_anchor()),
@@ -147,12 +147,12 @@ fn foreign_owner_and_competing_preparation_cannot_advance_state() {
         input(1, Digest32::ZERO),
     ));
     checked(a.commit_prepared(pending));
-    let after = checked(fs::read(first.0.join("journal")));
+    let after = checked(a.journal.snapshot_bytes());
     assert_eq!(
         a.commit_prepared(competing),
         Err(NeuronRuntimeError::CheckpointMismatch)
     );
-    assert_eq!(checked(fs::read(first.0.join("journal"))), after);
+    assert_eq!(checked(a.journal.snapshot_bytes()), after);
     assert_eq!(control.calls, 3);
 }
 
@@ -161,7 +161,7 @@ fn invalid_request_or_witness_is_rejected_before_inference() {
     let fixture = Fixture::new();
     let witness = MemoryWitness::default();
     let mut runtime = start(&fixture, witness.clone());
-    let before = checked(fs::read(fixture.0.join("journal")));
+    let before = checked(runtime.journal.snapshot_bytes());
     let mut control = FeatureControl::default();
     let bad = input(2, Digest32::ZERO);
     assert!(matches!(
@@ -177,7 +177,7 @@ fn invalid_request_or_witness_is_rejected_before_inference() {
         Err(NeuronRuntimeError::Witness(WitnessStoreError::Unavailable))
     ));
     assert_eq!(control.calls, 0);
-    assert_eq!(checked(fs::read(fixture.0.join("journal"))), before);
+    assert_eq!(checked(runtime.journal.snapshot_bytes()), before);
 }
 
 #[test]
@@ -185,7 +185,7 @@ fn bad_model_receipt_or_changed_witness_cannot_publish_preparation() {
     let fixture = Fixture::new();
     let witness = MemoryWitness::default();
     let mut runtime = start(&fixture, witness.clone());
-    let before = checked(fs::read(fixture.0.join("journal")));
+    let before = checked(runtime.journal.snapshot_bytes());
     let mut control = FeatureControl {
         calls: 0,
         corrupt: true,
@@ -210,7 +210,7 @@ fn bad_model_receipt_or_changed_witness_cannot_publish_preparation() {
         runtime.commit_prepared(prepared),
         Err(NeuronRuntimeError::Witness(WitnessStoreError::Conflict))
     );
-    assert_eq!(checked(fs::read(fixture.0.join("journal"))), before);
+    assert_eq!(checked(runtime.journal.snapshot_bytes()), before);
     assert_eq!(checked(runtime.current_anchor()), None);
     assert_eq!(control.calls, 2);
 }
@@ -236,7 +236,7 @@ fn witness_after_commit_retains_existing_exact_input_reconciliation() {
     ));
     let committed = checked(runtime.current_anchor()).expect("journal already committed");
     assert_eq!(checked(witness.current()), None);
-    let bytes = checked(fs::read(fixture.0.join("journal")));
+    let bytes = checked(runtime.journal.snapshot_bytes());
     assert!(matches!(
         runtime.prepare_model(
             &mut InferenceControlModelPort::new(&mut control),
@@ -250,7 +250,7 @@ fn witness_after_commit_retains_existing_exact_input_reconciliation() {
     );
     assert_eq!(output.tick.checkpoint_after, committed.checkpoint_digest);
     assert_eq!(checked(witness.current()), Some(committed));
-    assert_eq!(checked(fs::read(fixture.0.join("journal"))), bytes);
+    assert_eq!(checked(runtime.journal.snapshot_bytes()), bytes);
     assert_eq!(control.calls, 1);
 }
 
@@ -271,7 +271,7 @@ fn explicit_pending_reconciliation_rejects_changed_input_anchor_and_repeat() {
         Err(NeuronRuntimeError::WitnessAfterCommit { .. })
     ));
     let anchor = checked(runtime.current_anchor()).unwrap();
-    let bytes = checked(fs::read(fixture.0.join("journal")));
+    let bytes = checked(runtime.journal.snapshot_bytes());
     let mut changed = tick.clone();
     changed.ndu_snapshot_digest = Digest32::of_bytes(b"other NDU");
     assert_eq!(
@@ -290,7 +290,7 @@ fn explicit_pending_reconciliation_rejects_changed_input_anchor_and_repeat() {
     );
     assert_eq!(witness.cas_calls.load(Ordering::SeqCst), 1);
     assert_eq!(control.calls, 1);
-    assert_eq!(checked(fs::read(fixture.0.join("journal"))), bytes);
+    assert_eq!(checked(runtime.journal.snapshot_bytes()), bytes);
     witness.fail_next_compare_and_swap();
     assert!(matches!(
         runtime.reconcile_pending_tick(&tick, anchor),
@@ -306,5 +306,5 @@ fn explicit_pending_reconciliation_rejects_changed_input_anchor_and_repeat() {
     );
     assert_eq!(witness.cas_calls.load(Ordering::SeqCst), 3);
     assert_eq!(control.calls, 1);
-    assert_eq!(checked(fs::read(fixture.0.join("journal"))), bytes);
+    assert_eq!(checked(runtime.journal.snapshot_bytes()), bytes);
 }

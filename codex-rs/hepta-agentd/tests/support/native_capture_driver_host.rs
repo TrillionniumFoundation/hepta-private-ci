@@ -51,11 +51,12 @@ impl DriverHost {
             .prefix("ncap")
             .permissions(Permissions::from_mode(0o700));
         let agent = AgentId::parse("00000000-0000-4000-8000-000000000032")?;
-        // Keep the short Darwin fixture root; elsewhere use the caller's temp
-        // filesystem unless the real App Server address would be too long.
-        #[cfg(target_os = "macos")]
+        // On Linux, Bazel may put TMPDIR under writable scratch ancestors
+        // that the production Observer correctly rejects. The root-owned
+        // sticky system directory also keeps the Darwin socket path short.
+        #[cfg(any(target_os = "linux", target_os = "macos"))]
         let root = fixture.tempdir_in("/tmp")?;
-        #[cfg(not(target_os = "macos"))]
+        #[cfg(not(any(target_os = "linux", target_os = "macos")))]
         let root = {
             let root = fixture.tempdir()?;
             let fleet = HeptaFleetRoot::parse(root.path().canonicalize()?.join("fleet"))?;

@@ -2,6 +2,7 @@ use super::*;
 use crate::durable_v2::product_e2e_tests::ProductTrustFixture;
 use crate::durable_v2::product_e2e_tests::sealed_publication;
 use ed25519_dalek::Signer;
+use sqlx::sqlite::SqlitePoolOptions;
 use std::sync::Arc;
 use std::time::Duration;
 use tempfile::TempDir;
@@ -88,15 +89,11 @@ impl Fixture {
     }
 
     fn single_connection_pool(&self) -> SqlitePool {
-        SqlitePoolOptions::new()
-            .max_connections(1)
-            .connect_lazy_with(
-                SqliteConnectOptions::from_str(&self.url)
-                    .expect("database URL")
-                    .foreign_keys(true)
-                    .journal_mode(SqliteJournalMode::Wal)
-                    .synchronous(SqliteSynchronous::Full),
-            )
+        codex_state::SqliteConfig::open_existing_lazy_durable_evidence_url(
+            &self.url,
+            SqlitePoolOptions::new().max_connections(1),
+        )
+        .expect("one test connection")
     }
 }
 
@@ -213,22 +210,20 @@ async fn fence_race(operation: Operation, replacement: Replacement) {
     // the old row has been read, before the separate write transaction can acquire its lock.
     let read_completed = Arc::new(Notify::new());
     let signal = read_completed.clone();
-    fixture.coordinator.metadata = SqlitePoolOptions::new()
-        .max_connections(1)
-        .after_release(move |_, _| {
-            let signal = signal.clone();
-            Box::pin(async move {
-                signal.notify_one();
-                Ok(true)
-            })
-        })
-        .connect_lazy_with(
-            SqliteConnectOptions::from_str(&fixture.url)
-                .expect("URL")
-                .foreign_keys(true)
-                .journal_mode(SqliteJournalMode::Wal)
-                .synchronous(SqliteSynchronous::Full),
-        );
+    fixture.coordinator.metadata =
+        codex_state::SqliteConfig::open_existing_lazy_durable_evidence_url(
+            &fixture.url,
+            SqlitePoolOptions::new()
+                .max_connections(1)
+                .after_release(move |_, _| {
+                    let signal = signal.clone();
+                    Box::pin(async move {
+                        signal.notify_one();
+                        Ok(true)
+                    })
+                }),
+        )
+        .expect("notification test connection");
 
     let mut coordinator = fixture.coordinator.clone();
     let checkpoint = fixture.checkpoint;

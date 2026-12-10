@@ -24,8 +24,16 @@ use sqlx::sqlite::SqlitePoolOptions;
 use sqlx::sqlite::SqliteSynchronous;
 use std::path::Path;
 use std::path::PathBuf;
+use std::str::FromStr;
 use std::time::Duration;
 use std::time::Instant;
+
+fn durable_evidence_url_options(database_url: &str) -> Result<SqliteConnectOptions, Error> {
+    Ok(SqliteConnectOptions::from_str(database_url)?
+        .foreign_keys(true)
+        .journal_mode(SqliteJournalMode::Wal)
+        .synchronous(SqliteSynchronous::Full))
+}
 
 const LOGS_DB_FILENAME: &str = "logs_2.sqlite";
 const GOALS_DB_FILENAME: &str = "goals_1.sqlite";
@@ -313,6 +321,26 @@ impl SqliteConfig {
             .max_connections(5)
             .connect_with(options)
             .await
+    }
+
+    /// Open an owner-scoped durable evidence database specified by a SQLite URL.
+    /// This preserves URI connection modes while enforcing WAL, full sync, and foreign keys.
+    pub async fn open_durable_evidence_url(database_url: &str) -> Result<SqlitePool, Error> {
+        let options = durable_evidence_url_options(database_url)?.create_if_missing(true);
+        SqlitePoolOptions::new()
+            .max_connections(4)
+            .connect_with(options)
+            .await
+    }
+
+    /// Configure a lazy pool for an existing owner database, preserving any
+    /// connection lifecycle callbacks supplied by the caller.
+    pub fn open_existing_lazy_durable_evidence_url(
+        database_url: &str,
+        pool_options: SqlitePoolOptions,
+    ) -> Result<SqlitePool, Error> {
+        let options = durable_evidence_url_options(database_url)?.create_if_missing(false);
+        Ok(pool_options.connect_lazy_with(options))
     }
 
     /// Checkpoint a private recovery candidate after all validation handles close.
