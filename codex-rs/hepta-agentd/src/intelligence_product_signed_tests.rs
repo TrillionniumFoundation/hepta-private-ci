@@ -7,20 +7,19 @@ pub(super) fn signed_fixture() -> (
     codex_hepta_learning_ledger::ActivatedLearningTrustV1,
 ) {
     let mut value = fixture();
-    value
-        .request
-        .legal_candidates
-        .candidates
-        .push(LegalActionCandidateV1 {
+    value.request.legal_candidates.candidates.insert(
+        /*index*/ 0,
+        LegalActionCandidateV1 {
             candidate_id: id("abstain"),
             support_digest: digest("abstain-support"),
-        });
+        },
+    );
     let intuition = &mut value.inputs.intuition_request;
     let mut abstain = intuition.candidates[0].clone();
     abstain.candidate_id = id("abstain");
     abstain.utility = FixedQ32::ZERO;
     abstain.support_digest = digest("abstain-support");
-    intuition.candidates.push(abstain);
+    intuition.candidates.insert(/*index*/ 0, abstain);
     intuition.completeness.candidate_set_digest =
         canonical_candidate_set_digest_v1(&intuition.candidates)
             .expect("complete candidate digest");
