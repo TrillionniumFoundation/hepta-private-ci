@@ -4242,7 +4242,13 @@ fn unavailable(_error: impl std::fmt::Display) -> MatrixDurableError {
 
 fn create_private_directory(path: &Path) -> Result<(), MatrixDurableError> {
     fs::create_dir_all(path).map_err(unavailable)?;
-    if path.canonicalize().map_err(unavailable)? != path {
+    let canonical = path.canonicalize().map_err(unavailable)?;
+    #[cfg(not(windows))]
+    if canonical != path {
+        return Err(MatrixDurableError::Invalid);
+    }
+    #[cfg(windows)]
+    if !windows_owner_path_matches(&canonical, path).map_err(unavailable)? {
         return Err(MatrixDurableError::Invalid);
     }
     #[cfg(unix)]
@@ -4260,4 +4266,75 @@ fn protect_database_file(_path: &Path) -> Result<(), MatrixDurableError> {
         fs::set_permissions(_path, fs::Permissions::from_mode(0o600)).map_err(unavailable)?;
     }
     Ok(())
+}
+
+#[cfg(windows)]
+fn windows_owner_path_matches(canonical: &Path, requested: &Path) -> std::io::Result<bool> {
+    use std::os::windows::fs::MetadataExt;
+
+    if !same_windows_owner_path_spelling(canonical, requested) {
+        return Ok(false);
+    }
+
+    const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x0400;
+    for ancestor in requested.ancestors().take_while(|path| path.is_absolute()) {
+        if fs::symlink_metadata(ancestor)?.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
+            return Ok(false);
+        }
+    }
+    Ok(true)
+}
+
+#[cfg(windows)]
+fn same_windows_owner_path_spelling(canonical: &Path, requested: &Path) -> bool {
+    use std::path::Component;
+    use std::path::Prefix;
+
+    if canonical == requested {
+        return true;
+    }
+
+    // Windows may add the verbatim prefix while resolving an ordinary drive
+    // path. Permit only that representation change, not a different owner.
+    let mut resolved = canonical.components();
+    let mut supplied = requested.components();
+    let (Some(Component::Prefix(resolved_drive)), Some(Component::Prefix(supplied_drive))) =
+        (resolved.next(), supplied.next())
+    else {
+        return false;
+    };
+    matches!(
+        (resolved_drive.kind(), supplied_drive.kind()),
+        (Prefix::VerbatimDisk(left), Prefix::Disk(right)) if left == right
+    ) && resolved.eq(supplied)
+}
+
+#[cfg(all(test, windows))]
+mod canonical_windows_tests {
+    use super::*;
+
+    #[test]
+    fn windows_owner_root_accepts_an_ordinary_drive_path() {
+        let temp = tempfile::tempdir().expect("matrix owner fixture");
+        let root = temp.path().join("matrix-owner");
+        create_private_directory(&root).expect("valid ordinary Windows owner root");
+        assert!(root.is_dir());
+    }
+
+    #[test]
+    fn windows_owner_spelling_allows_only_the_same_drive_and_components() {
+        let canonical = Path::new(r"\\?\C:\hepta\matrix");
+        assert!(same_windows_owner_path_spelling(
+            canonical,
+            Path::new(r"C:\hepta\matrix"),
+        ));
+        assert!(!same_windows_owner_path_spelling(
+            canonical,
+            Path::new(r"C:\hepta\different"),
+        ));
+        assert!(!same_windows_owner_path_spelling(
+            canonical,
+            Path::new(r"D:\hepta\matrix"),
+        ));
+    }
 }

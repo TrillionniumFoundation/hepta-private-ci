@@ -43,9 +43,15 @@ pub const MAX_RETRIEVAL_CHANNEL_CANDIDATES: usize = 32;
 pub const MAX_RETRIEVAL_RESULTS: usize = 4;
 pub(crate) const MAX_RETRIEVAL_OWNER_CHANNELS: usize = 7;
 
+struct RetrievalGeneration {
+    verified: VerifiedKnowledgeGenerationV2,
+    // Outer None is not yet loaded; Some(None) is a legacy projection.
+    compact_supports: Option<Option<BTreeMap<String, (String, i64)>>>,
+}
+
 // Scratch space for one SQLite read transaction, never shared across requests.
-// Each scope/generation is materialized and indexed once across relation channels.
-type RetrievalGenerations = BTreeMap<(String, i64), VerifiedKnowledgeGenerationV2>;
+// Each scope/generation and its support index are prepared once across channels.
+type RetrievalGenerations = BTreeMap<(String, i64), RetrievalGeneration>;
 
 const RRF_K: u64 = 60;
 const RRF_SCALE: u64 = 1_000_000;
@@ -211,7 +217,7 @@ impl CognitiveStore {
         Ok(citation)
     }
 
-    async fn read_citation_tx(
+    pub(crate) async fn read_citation_tx(
         &self,
         transaction: &mut Transaction<'_, Sqlite>,
         access: &CognitiveAccess,
@@ -843,7 +849,7 @@ impl CognitiveStore {
                 continue;
             };
 
-            let verified = match generations.entry((seed.projection_scope.clone(), seed.generation))
+            let prepared = match generations.entry((seed.projection_scope.clone(), seed.generation))
             {
                 std::collections::btree_map::Entry::Vacant(entry) => {
                     let generation = load_canonical_generation_tx(
@@ -858,11 +864,14 @@ impl CognitiveStore {
                                 "persisted KG generation failed canonical V2 validation: {error}"
                             ))
                         })?;
-                    entry.insert(verified)
+                    entry.insert(RetrievalGeneration {
+                        verified,
+                        compact_supports: None,
+                    })
                 }
                 std::collections::btree_map::Entry::Occupied(entry) => entry.into_mut(),
             };
-            let generation = verified.generation();
+            let generation = prepared.verified.generation();
             if generation.generation_digest.to_string() != generation_sha256.as_str() {
                 return Err(CognitiveStoreError::Corrupt(
                     "KG product query generation digest diverged from persisted semantics"
@@ -888,7 +897,8 @@ impl CognitiveStore {
                 Some(kind) => vec![crate::cognitive_kg_store::canonical_relation_kind(
                     kind.relation(),
                 )?],
-                None => verified
+                None => prepared
+                    .verified
                     .relation_kinds()
                     .iter()
                     .filter(|kind| !typed_kinds.contains(*kind))
@@ -900,7 +910,8 @@ impl CognitiveStore {
             if relation_kinds.is_empty() {
                 continue;
             }
-            let query_result = verified
+            let query_result = prepared
+                .verified
                 .query_relations(KnowledgeRelationQueryV2 {
                     query_id: StableId::new("query:cognitive-retrieval-graph-v2").map_err(
                         |error| {
@@ -928,12 +939,17 @@ impl CognitiveStore {
                 limit = RetrievalLimitObservation::LimitReached;
             }
 
-            let compact_supports = load_compact_edge_support_index_tx(
-                transaction,
-                &seed.projection_scope,
-                seed.generation,
-            )
-            .await?;
+            let compact_supports = match &mut prepared.compact_supports {
+                Some(index) => index,
+                unloaded @ None => unloaded.insert(
+                    load_compact_edge_support_index_tx(
+                        transaction,
+                        &seed.projection_scope,
+                        seed.generation,
+                    )
+                    .await?,
+                ),
+            };
             for edge in query_result.edges {
                 for support in edge.supports {
                     let (memory_id, revision) = if let Some(index) = compact_supports.as_ref() {

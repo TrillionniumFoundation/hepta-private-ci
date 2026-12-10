@@ -13,6 +13,7 @@ use std::fmt;
 
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
+use codex_hepta_types::Digest32Builder;
 use codex_hepta_types::Generation;
 use codex_hepta_types::ProbabilityQ32;
 use codex_hepta_types::Revision;
@@ -276,10 +277,14 @@ pub fn apply_incremental_delta(
         .map(|edge| (edge.identity.clone(), edge))
         .collect::<BTreeMap<_, _>>();
 
-    for node_id in delta.remove_node_ids {
-        nodes.remove(&node_id);
+    if !delta.remove_node_ids.is_empty() {
+        let removed_nodes: BTreeSet<_> = delta.remove_node_ids.iter().collect();
+        for node_id in &removed_nodes {
+            nodes.remove(*node_id);
+        }
         edges.retain(|identity, _| {
-            identity.source_node_id != node_id && identity.target_node_id != node_id
+            !removed_nodes.contains(&identity.source_node_id)
+                && !removed_nodes.contains(&identity.target_node_id)
         });
     }
     for node in delta.upsert_nodes {
@@ -396,24 +401,157 @@ pub struct KnowledgeRelationQueryWorkV2 {
     pub omitted_edges: u64,
 }
 
+/// Default support records inspected or copied by a bounded external query.
+pub const DEFAULT_QUERY_SUPPORT_WORK_V2: u64 = 1_000_000;
+/// Maximum support work an external caller can request.
+pub const MAX_QUERY_SUPPORT_WORK_V2: u64 = DEFAULT_QUERY_SUPPORT_WORK_V2;
+
+/// A bounded query either provides an exact result or fails without partial data.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum KnowledgeQueryAdmissionErrorV2 {
+    InvalidBudget {
+        requested_support_work: u64,
+        maximum_support_work: u64,
+    },
+    BudgetExceeded {
+        maximum_support_work: u64,
+        attempted_support_work: u64,
+    },
+    Query(KnowledgeGenerationErrorV2),
+}
+
+impl KnowledgeQueryAdmissionErrorV2 {
+    fn into_generation_error(self) -> KnowledgeGenerationErrorV2 {
+        match self {
+            Self::Query(error) => error,
+            Self::InvalidBudget { .. } | Self::BudgetExceeded { .. } => {
+                KnowledgeGenerationErrorV2::InvalidQueryLimit
+            }
+        }
+    }
+}
+
+impl From<KnowledgeGenerationErrorV2> for KnowledgeQueryAdmissionErrorV2 {
+    fn from(error: KnowledgeGenerationErrorV2) -> Self {
+        Self::Query(error)
+    }
+}
+
+impl fmt::Display for KnowledgeQueryAdmissionErrorV2 {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::InvalidBudget {
+                requested_support_work,
+                maximum_support_work,
+            } => write!(
+                formatter,
+                "invalid query support-work budget {requested_support_work}; maximum is {maximum_support_work}"
+            ),
+            Self::BudgetExceeded {
+                maximum_support_work,
+                attempted_support_work,
+            } => write!(
+                formatter,
+                "query support-work budget {maximum_support_work} exhausted at {attempted_support_work}"
+            ),
+            Self::Query(error) => error.fmt(formatter),
+        }
+    }
+}
+
+impl StdError for KnowledgeQueryAdmissionErrorV2 {
+    fn source(&self) -> Option<&(dyn StdError + 'static)> {
+        match self {
+            Self::Query(error) => Some(error),
+            Self::InvalidBudget { .. } | Self::BudgetExceeded { .. } => None,
+        }
+    }
+}
+
+#[derive(Default)]
+struct SupportWorkBudget {
+    maximum: Option<u64>,
+    used: u64,
+}
+
+impl SupportWorkBudget {
+    fn external(maximum: Option<u64>) -> Result<Self, KnowledgeQueryAdmissionErrorV2> {
+        let maximum = maximum.unwrap_or(DEFAULT_QUERY_SUPPORT_WORK_V2);
+        if maximum == 0 || maximum > MAX_QUERY_SUPPORT_WORK_V2 {
+            return Err(KnowledgeQueryAdmissionErrorV2::InvalidBudget {
+                requested_support_work: maximum,
+                maximum_support_work: MAX_QUERY_SUPPORT_WORK_V2,
+            });
+        }
+        Ok(Self {
+            maximum: Some(maximum),
+            used: 0,
+        })
+    }
+
+    fn charge(&mut self, amount: usize) -> Result<(), KnowledgeQueryAdmissionErrorV2> {
+        let Some(maximum) = self.maximum else {
+            return Ok(());
+        };
+        let attempted = self.used.saturating_add(saturating_u64(amount));
+        if attempted > maximum {
+            return Err(KnowledgeQueryAdmissionErrorV2::BudgetExceeded {
+                maximum_support_work: maximum,
+                attempted_support_work: attempted,
+            });
+        }
+        self.used = attempted;
+        Ok(())
+    }
+}
+
+/// Unbounded reference query for already trusted generation owners.
 pub fn query_relations(
     generation: &KnowledgeGenerationV2,
     query: KnowledgeRelationQueryV2,
 ) -> Result<KnowledgeRelationResultV2, KnowledgeGenerationErrorV2> {
-    query_relations_impl::<false>(generation, query).map(|(result, _work)| result)
+    query_relations_impl::<false>(generation, query, SupportWorkBudget::default())
+        .map(|(result, _work)| result)
+        .map_err(KnowledgeQueryAdmissionErrorV2::into_generation_error)
 }
 
 pub fn query_relations_with_work(
     generation: &KnowledgeGenerationV2,
     query: KnowledgeRelationQueryV2,
 ) -> Result<(KnowledgeRelationResultV2, KnowledgeRelationQueryWorkV2), KnowledgeGenerationErrorV2> {
-    query_relations_impl::<true>(generation, query)
+    query_relations_impl::<true>(generation, query, SupportWorkBudget::default())
+        .map_err(KnowledgeQueryAdmissionErrorV2::into_generation_error)
+}
+
+/// Bounded query for a borrowed source cut that does not retain an index.
+pub fn query_relations_external(
+    generation: &KnowledgeGenerationV2,
+    query: KnowledgeRelationQueryV2,
+    maximum_support_work: Option<u64>,
+) -> Result<(KnowledgeRelationResultV2, KnowledgeRelationQueryWorkV2), KnowledgeQueryAdmissionErrorV2>
+{
+    let budget = SupportWorkBudget::external(maximum_support_work)?;
+    admit_external_query_shape(&query)?;
+    query_relations_impl::<true>(generation, query, budget)
+}
+
+fn admit_external_query_shape(
+    query: &KnowledgeRelationQueryV2,
+) -> Result<(), KnowledgeGenerationErrorV2> {
+    if query.seed_node_ids.len() > MAX_KNOWLEDGE_NODES_V2
+        || query.relation_kinds.len() > MAX_KNOWLEDGE_EDGES_V2
+    {
+        return Err(KnowledgeGenerationErrorV2::InvalidQueryLimit);
+    }
+    Ok(())
 }
 
 fn query_relations_impl<const MEASURE_WORK: bool>(
     generation: &KnowledgeGenerationV2,
     query: KnowledgeRelationQueryV2,
-) -> Result<(KnowledgeRelationResultV2, KnowledgeRelationQueryWorkV2), KnowledgeGenerationErrorV2> {
+    mut budget: SupportWorkBudget,
+) -> Result<(KnowledgeRelationResultV2, KnowledgeRelationQueryWorkV2), KnowledgeQueryAdmissionErrorV2>
+{
     generation.validate()?;
     let mut work = KnowledgeRelationQueryWorkV2::default();
     if MEASURE_WORK {
@@ -432,7 +570,7 @@ fn query_relations_impl<const MEASURE_WORK: bool>(
             .fold(0_u64, u64::saturating_add);
     }
     let selection = select_relation_query(generation, &query)?;
-    let visible_nodes = query.valid_at_unix_seconds.map(|at| {
+    let visible_nodes = if let Some(at) = query.valid_at_unix_seconds {
         let mut visible = BTreeSet::new();
         for node in &generation.nodes {
             if MEASURE_WORK {
@@ -440,6 +578,7 @@ fn query_relations_impl<const MEASURE_WORK: bool>(
             }
             let mut node_is_visible = false;
             for support in &node.supports {
+                budget.charge(1)?;
                 if MEASURE_WORK {
                     work.visibility_supports_inspected =
                         work.visibility_supports_inspected.saturating_add(1);
@@ -453,24 +592,27 @@ fn query_relations_impl<const MEASURE_WORK: bool>(
                 visible.insert(node.node_id.clone());
             }
         }
-        visible
-    });
+        Some(visible)
+    } else {
+        None
+    };
     let (edges, omitted_count) = collect_relation_query_edges::<MEASURE_WORK>(
         generation.edges.iter(),
         query.valid_at_unix_seconds,
         selection.maximum_edges,
         &mut work,
-        |identity, _work| {
-            (selection.seeds.contains(&identity.source_node_id)
+        &mut budget,
+        |identity, _work, _budget| {
+            Ok((selection.seeds.contains(&identity.source_node_id)
                 || selection.seeds.contains(&identity.target_node_id))
                 && (selection.relation_kinds.is_empty()
                     || selection.relation_kinds.contains(&identity.relation))
                 && visible_nodes.as_ref().is_none_or(|visible| {
                     visible.contains(&identity.source_node_id)
                         && visible.contains(&identity.target_node_id)
-                })
+                }))
         },
-    );
+    )?;
     if MEASURE_WORK {
         debug_assert_eq!(work.omitted_edges, saturating_u64(omitted_count));
     }
@@ -540,15 +682,20 @@ fn collect_relation_query_edges<'edge, const MEASURE_WORK: bool>(
     valid_at_unix_seconds: Option<i64>,
     maximum_edges: usize,
     work: &mut KnowledgeRelationQueryWorkV2,
-    mut eligible: impl FnMut(&'edge KnowledgeEdgeIdentityV2, &mut KnowledgeRelationQueryWorkV2) -> bool,
-) -> (Vec<KnowledgeEdgeV2>, usize) {
+    budget: &mut SupportWorkBudget,
+    mut eligible: impl FnMut(
+        &'edge KnowledgeEdgeIdentityV2,
+        &mut KnowledgeRelationQueryWorkV2,
+        &mut SupportWorkBudget,
+    ) -> Result<bool, KnowledgeQueryAdmissionErrorV2>,
+) -> Result<(Vec<KnowledgeEdgeV2>, usize), KnowledgeQueryAdmissionErrorV2> {
     let mut selected_edges = Vec::with_capacity(maximum_edges.min(candidates.len()));
     let mut omitted_count = 0usize;
     for edge in candidates {
         if MEASURE_WORK {
             work.relation_edges_scanned = work.relation_edges_scanned.saturating_add(1);
         }
-        if !eligible(&edge.identity, work) {
+        if !eligible(&edge.identity, work, budget)? {
             continue;
         }
 
@@ -556,6 +703,7 @@ fn collect_relation_query_edges<'edge, const MEASURE_WORK: bool>(
             if let Some(at) = valid_at_unix_seconds {
                 let mut visible = false;
                 for support in &edge.supports {
+                    budget.charge(1)?;
                     if MEASURE_WORK {
                         work.relation_supports_inspected =
                             work.relation_supports_inspected.saturating_add(1);
@@ -580,11 +728,13 @@ fn collect_relation_query_edges<'edge, const MEASURE_WORK: bool>(
         let selected = if let Some(at) = valid_at_unix_seconds {
             let mut supports = Vec::new();
             for support in &edge.supports {
+                budget.charge(1)?;
                 if MEASURE_WORK {
                     work.relation_supports_inspected =
                         work.relation_supports_inspected.saturating_add(1);
                 }
                 if support.visible_at(at) {
+                    budget.charge(1)?;
                     supports.push(support.clone());
                 }
             }
@@ -603,6 +753,7 @@ fn collect_relation_query_edges<'edge, const MEASURE_WORK: bool>(
                 supports,
             }
         } else {
+            budget.charge(edge.supports.len())?;
             if MEASURE_WORK {
                 work.selected_supports_cloned = work
                     .selected_supports_cloned
@@ -616,7 +767,7 @@ fn collect_relation_query_edges<'edge, const MEASURE_WORK: bool>(
         }
         selected_edges.push(selected);
     }
-    (selected_edges, omitted_count)
+    Ok((selected_edges, omitted_count))
 }
 
 fn saturating_u64(value: usize) -> u64 {
@@ -792,47 +943,48 @@ fn validate_live_supports(
 }
 
 fn compute_generation_digest(generation: &KnowledgeGenerationV2) -> Digest32 {
-    let mut bytes = Vec::new();
-    bytes.extend_from_slice(GENERATION_DOMAIN);
-    push_u64(&mut bytes, generation.generation.get());
-    push_digest(&mut bytes, generation.source_snapshot_digest);
-    push_digest(&mut bytes, generation.generation_vector_digest);
-    push_digest(&mut bytes, generation.graph_profile_digest);
-    push_len(&mut bytes, generation.nodes.len());
+    // Keep the V2 byte framing without allocating a second copy of all lineage.
+    let mut digest = Digest32Builder::default();
+    digest.update(GENERATION_DOMAIN);
+    push_u64(&mut digest, generation.generation.get());
+    push_digest(&mut digest, generation.source_snapshot_digest);
+    push_digest(&mut digest, generation.generation_vector_digest);
+    push_digest(&mut digest, generation.graph_profile_digest);
+    push_len(&mut digest, generation.nodes.len());
     for node in &generation.nodes {
-        push_id(&mut bytes, &node.node_id);
-        push_id(&mut bytes, &node.node_kind_id);
-        push_digest(&mut bytes, node.payload_digest);
-        push_supports(&mut bytes, &node.supports);
+        push_id(&mut digest, &node.node_id);
+        push_id(&mut digest, &node.node_kind_id);
+        push_digest(&mut digest, node.payload_digest);
+        push_supports(&mut digest, &node.supports);
     }
-    push_len(&mut bytes, generation.edges.len());
+    push_len(&mut digest, generation.edges.len());
     for edge in &generation.edges {
-        push_edge_identity(&mut bytes, &edge.identity);
-        push_u64(&mut bytes, edge.confidence.raw());
-        push_digest(&mut bytes, edge.validity_digest);
-        push_supports(&mut bytes, &edge.supports);
+        push_edge_identity(&mut digest, &edge.identity);
+        push_u64(&mut digest, edge.confidence.raw());
+        push_digest(&mut digest, edge.validity_digest);
+        push_supports(&mut digest, &edge.supports);
     }
-    Digest32::of_bytes(&bytes)
+    digest.finish()
 }
 
 fn compute_publication_digest(receipt: &KnowledgePublicationReceiptV2) -> Digest32 {
-    let mut bytes = Vec::new();
-    bytes.extend_from_slice(PUBLICATION_DOMAIN);
-    push_u64(&mut bytes, receipt.generation.get());
+    let mut digest = Digest32Builder::default();
+    digest.update(PUBLICATION_DOMAIN);
+    push_u64(&mut digest, receipt.generation.get());
     match (receipt.predecessor_generation, receipt.predecessor_digest) {
-        (Some(generation), Some(digest)) => {
-            bytes.push(1);
-            push_u64(&mut bytes, generation.get());
-            push_digest(&mut bytes, digest);
+        (Some(generation), Some(predecessor_digest)) => {
+            digest.update(&[1]);
+            push_u64(&mut digest, generation.get());
+            push_digest(&mut digest, predecessor_digest);
         }
-        _ => bytes.push(0),
+        _ => digest.update(&[0]),
     }
-    push_digest(&mut bytes, receipt.generation_digest);
-    bytes.push(match receipt.disposition {
+    push_digest(&mut digest, receipt.generation_digest);
+    digest.update(&[match receipt.disposition {
         KnowledgePublicationDispositionV2::Published => 0,
         KnowledgePublicationDispositionV2::Unchanged => 1,
-    });
-    Digest32::of_bytes(&bytes)
+    }]);
+    digest.finish()
 }
 
 fn compute_query_request_digest(
@@ -840,79 +992,79 @@ fn compute_query_request_digest(
     seeds: &BTreeSet<StableId>,
     relation_kinds: &BTreeSet<KnowledgeRelationKindV2>,
 ) -> Digest32 {
-    let mut bytes = Vec::new();
-    bytes.extend_from_slice(QUERY_REQUEST_DOMAIN);
-    push_id(&mut bytes, &query.query_id);
-    push_digest(&mut bytes, query.generation_digest);
-    push_len(&mut bytes, seeds.len());
+    let mut digest = Digest32Builder::default();
+    digest.update(QUERY_REQUEST_DOMAIN);
+    push_id(&mut digest, &query.query_id);
+    push_digest(&mut digest, query.generation_digest);
+    push_len(&mut digest, seeds.len());
     for seed in seeds {
-        push_id(&mut bytes, seed);
+        push_id(&mut digest, seed);
     }
-    push_len(&mut bytes, relation_kinds.len());
+    push_len(&mut digest, relation_kinds.len());
     for relation in relation_kinds {
-        push_relation_kind(&mut bytes, relation);
+        push_relation_kind(&mut digest, relation);
     }
     match query.valid_at_unix_seconds {
         Some(valid_at) => {
-            bytes.push(1);
-            push_i64(&mut bytes, valid_at);
+            digest.update(&[1]);
+            push_i64(&mut digest, valid_at);
         }
-        None => bytes.push(0),
+        None => digest.update(&[0]),
     }
-    push_u64(&mut bytes, u64::from(query.maximum_edges));
-    Digest32::of_bytes(&bytes)
+    push_u64(&mut digest, u64::from(query.maximum_edges));
+    digest.finish()
 }
 
 fn compute_query_result_digest(result: &KnowledgeRelationResultV2) -> Digest32 {
-    let mut bytes = Vec::new();
-    bytes.extend_from_slice(QUERY_DOMAIN);
-    push_id(&mut bytes, &result.query_id);
-    push_digest(&mut bytes, result.generation_digest);
-    push_digest(&mut bytes, result.request_digest);
+    let mut digest = Digest32Builder::default();
+    digest.update(QUERY_DOMAIN);
+    push_id(&mut digest, &result.query_id);
+    push_digest(&mut digest, result.generation_digest);
+    push_digest(&mut digest, result.request_digest);
     match result.valid_at_unix_seconds {
         Some(valid_at) => {
-            bytes.push(1);
-            push_i64(&mut bytes, valid_at);
+            digest.update(&[1]);
+            push_i64(&mut digest, valid_at);
         }
-        None => bytes.push(0),
+        None => digest.update(&[0]),
     }
-    push_u64(&mut bytes, u64::from(result.omitted_count));
-    push_len(&mut bytes, result.edges.len());
+    push_u64(&mut digest, u64::from(result.omitted_count));
+    push_len(&mut digest, result.edges.len());
     for edge in &result.edges {
-        push_edge_identity(&mut bytes, &edge.identity);
-        push_u64(&mut bytes, edge.confidence.raw());
-        push_digest(&mut bytes, edge.validity_digest);
-        push_supports(&mut bytes, &edge.supports);
+        push_edge_identity(&mut digest, &edge.identity);
+        push_u64(&mut digest, edge.confidence.raw());
+        push_digest(&mut digest, edge.validity_digest);
+        push_supports(&mut digest, &edge.supports);
     }
-    Digest32::of_bytes(&bytes)
+    digest.finish()
 }
 
-fn push_edge_identity(bytes: &mut Vec<u8>, identity: &KnowledgeEdgeIdentityV2) {
-    push_id(bytes, &identity.source_node_id);
-    push_relation_kind(bytes, &identity.relation);
-    push_id(bytes, &identity.target_node_id);
+fn push_edge_identity(digest: &mut Digest32Builder, identity: &KnowledgeEdgeIdentityV2) {
+    push_id(digest, &identity.source_node_id);
+    push_relation_kind(digest, &identity.relation);
+    push_id(digest, &identity.target_node_id);
 }
 
-fn push_supports(bytes: &mut Vec<u8>, supports: &[KnowledgeSupportV2]) {
-    push_len(bytes, supports.len());
+fn push_supports(digest: &mut Digest32Builder, supports: &[KnowledgeSupportV2]) {
+    push_len(digest, supports.len());
     for support in supports {
-        push_id(bytes, &support.source_id);
-        push_u64(bytes, support.source_revision.get());
-        push_digest(bytes, support.source_fact_digest);
-        push_digest(bytes, support.validity_digest);
+        push_id(digest, &support.source_id);
+        push_u64(digest, support.source_revision.get());
+        push_digest(digest, support.source_fact_digest);
+        push_digest(digest, support.validity_digest);
         match support.valid_from_unix_seconds {
             Some(valid_from) => {
-                bytes.push(1);
-                push_i64(bytes, valid_from);
+                digest.update(&[1]);
+                push_i64(digest, valid_from);
             }
-            None => bytes.push(0),
+            None => digest.update(&[0]),
         }
         match support.valid_to_unix_seconds {
             Some(valid_to) => {
-                bytes.push(1);
-                push_i64(bytes, valid_to);
+                digest.update(&[1]);
+                push_i64(digest, valid_to);
             }
-            None => bytes.push(0),
+            None => digest.update(&[0]),
         }
     }
 }
@@ -984,48 +1136,48 @@ fn ensure_digest(name: &'static str, digest: Digest32) -> Result<(), KnowledgeGe
     Ok(())
 }
 
-fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
+fn push_id(digest: &mut Digest32Builder, value: &StableId) {
     let raw = value.as_str().as_bytes();
-    push_len(bytes, raw.len());
-    bytes.extend_from_slice(raw);
+    push_len(digest, raw.len());
+    digest.update(raw);
 }
 
-fn push_digest(bytes: &mut Vec<u8>, value: Digest32) {
-    bytes.extend_from_slice(value.as_array());
+fn push_digest(digest: &mut Digest32Builder, value: Digest32) {
+    digest.update(value.as_array());
 }
 
-fn push_len(bytes: &mut Vec<u8>, value: usize) {
-    push_u64(bytes, u64::try_from(value).unwrap_or(u64::MAX));
+fn push_len(digest: &mut Digest32Builder, value: usize) {
+    push_u64(digest, u64::try_from(value).unwrap_or(u64::MAX));
 }
 
-fn push_u64(bytes: &mut Vec<u8>, value: u64) {
-    bytes.extend_from_slice(&value.to_be_bytes());
+fn push_u64(digest: &mut Digest32Builder, value: u64) {
+    digest.update(&value.to_be_bytes());
 }
 
-fn push_i64(bytes: &mut Vec<u8>, value: i64) {
-    bytes.extend_from_slice(&value.to_be_bytes());
+fn push_i64(digest: &mut Digest32Builder, value: i64) {
+    digest.update(&value.to_be_bytes());
 }
 
-fn push_relation_kind(bytes: &mut Vec<u8>, value: &KnowledgeRelationKindV2) {
+fn push_relation_kind(digest: &mut Digest32Builder, value: &KnowledgeRelationKindV2) {
     match value {
-        KnowledgeRelationKindV2::Supports => bytes.push(0),
-        KnowledgeRelationKindV2::Contradicts => bytes.push(1),
-        KnowledgeRelationKindV2::TemporalBefore => bytes.push(2),
-        KnowledgeRelationKindV2::TemporalAfter => bytes.push(3),
-        KnowledgeRelationKindV2::Causes => bytes.push(4),
-        KnowledgeRelationKindV2::Enables => bytes.push(5),
-        KnowledgeRelationKindV2::ProcedureStep => bytes.push(6),
-        KnowledgeRelationKindV2::PromptComplements => bytes.push(7),
-        KnowledgeRelationKindV2::PromptSubstitutes => bytes.push(8),
-        KnowledgeRelationKindV2::PromptConflicts => bytes.push(9),
+        KnowledgeRelationKindV2::Supports => digest.update(&[0]),
+        KnowledgeRelationKindV2::Contradicts => digest.update(&[1]),
+        KnowledgeRelationKindV2::TemporalBefore => digest.update(&[2]),
+        KnowledgeRelationKindV2::TemporalAfter => digest.update(&[3]),
+        KnowledgeRelationKindV2::Causes => digest.update(&[4]),
+        KnowledgeRelationKindV2::Enables => digest.update(&[5]),
+        KnowledgeRelationKindV2::ProcedureStep => digest.update(&[6]),
+        KnowledgeRelationKindV2::PromptComplements => digest.update(&[7]),
+        KnowledgeRelationKindV2::PromptSubstitutes => digest.update(&[8]),
+        KnowledgeRelationKindV2::PromptConflicts => digest.update(&[9]),
         KnowledgeRelationKindV2::Custom(relation_id) => {
-            bytes.push(10);
-            push_id(bytes, relation_id);
+            digest.update(&[10]);
+            push_id(digest, relation_id);
         }
-        KnowledgeRelationKindV2::PromptRequires => bytes.push(11),
-        KnowledgeRelationKindV2::PromptDominates => bytes.push(12),
-        KnowledgeRelationKindV2::PromptRedundant => bytes.push(13),
-        KnowledgeRelationKindV2::PromptSupersedes => bytes.push(14),
+        KnowledgeRelationKindV2::PromptRequires => digest.update(&[11]),
+        KnowledgeRelationKindV2::PromptDominates => digest.update(&[12]),
+        KnowledgeRelationKindV2::PromptRedundant => digest.update(&[13]),
+        KnowledgeRelationKindV2::PromptSupersedes => digest.update(&[14]),
     }
 }
 

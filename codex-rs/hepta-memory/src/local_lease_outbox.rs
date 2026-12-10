@@ -33,6 +33,9 @@ use crate::CognitiveStore;
 use crate::CognitiveStoreError;
 use crate::framing::frame_part;
 
+#[path = "local_lease_outbox_readback.rs"]
+mod readback;
+
 pub const LOCAL_LEASE_OUTBOX_NAMESPACE: &str = "local_development_only";
 pub const LOCAL_LEASE_OUTBOX_SCHEMA_VERSION: u32 = 1;
 pub const LOCAL_LEASE_OUTBOX_EXTERNAL_EFFECTS: bool = false;

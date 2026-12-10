@@ -20,6 +20,13 @@ use codex_hepta_fleet::WorkspaceBinding;
 use codex_hepta_paths::HeptaFleetRoot;
 use pretty_assertions::assert_eq;
 
+#[path = "circuit_v2/recovery_boundary_tests.rs"]
+mod recovery_boundary_tests;
+#[path = "circuit_v2/recovery_replay_tests.rs"]
+mod recovery_replay_tests;
+#[path = "circuit_v2/recovery_tests.rs"]
+mod recovery_tests;
+
 const AGENT_ID: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c52";
 
 struct Fixture {
@@ -371,6 +378,13 @@ async fn circuit_v2_expired_authority_cannot_record_a_new_completion() {
             .expect("claim")
             .expect("activation");
         let persisted_run = store.circuit_run_v2("expired-run").await.expect("read run");
+        assert_eq!(
+            persisted_run
+                .as_ref()
+                .expect("persisted run")
+                .lease_expires_at_ms,
+            Some((102 + lease_duration_ms).min(lease.expires_at_ms)),
+        );
         let evidence = completion(
             "expired-completion",
             None,
@@ -387,11 +401,7 @@ async fn circuit_v2_expired_authority_cannot_record_a_new_completion() {
                 now_ms,
             )
             .await;
-        if lease_duration_ms == 10 {
-            assert!(matches!(result, Err(TaskFlowError::StaleFence)));
-        } else {
-            assert!(matches!(result, Err(TaskFlowError::Invalid(_))));
-        }
+        assert!(matches!(result, Err(TaskFlowError::StaleFence)));
         assert_eq!(
             store
                 .circuit_run_v2("expired-run")

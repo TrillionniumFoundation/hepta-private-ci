@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.cell-split-combined-native.v1",
+  "label": "fault",
+  "base_commit": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+  "source_patch_sha256": "f4625fc88727e64cdcb6316380033f044e07aea73e84b52ff6935ce69db1af2b",
+  "command": [
+    "/home/qian-qi/.cargo/bin/just",
+    "test",
+    "--locked",
+    "-p",
+    "codex-hepta-runtime",
+    "-E",
+    "test(cell_split::tests::audit_directory_sync_error_)",
+    "--run-ignored",
+    "only",
+    "--retries",
+    "0",
+    "--test-threads",
+    "1"
+  ],
+  "started_utc": "2026-12-09T11:23:49.111948+00:00",
+  "automatic_retry": false,
+  "exit_code": 0,
+  "elapsed_seconds": 3.367156462976709,
+  "reaped_children_cpu_seconds": 2.5753470000000003,
+  "ended_utc": "2026-12-09T11:23:52.479212+00:00",
+  "logs": {
+    "native-fault.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-fault.stderr": {
+      "bytes": 25448,
+      "sha256": "4769d6b2848635d36f5d9bd11c0b44d00151a5fa20b01fe369e07680fa60e061"
+    }
+  }
+}

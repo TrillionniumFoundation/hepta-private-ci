@@ -1003,4 +1003,129 @@ mod tests {
             Err(ProductionAuthorityError::DigestMismatch)
         );
     }
+
+    struct DistributionFixture {
+        envelope: H7SignedArtifactEnvelope,
+        agent: AgentId,
+    }
+
+    impl DistributionFixture {
+        fn new() -> Self {
+            Self {
+                envelope: h7(),
+                agent: AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").expect("agent"),
+            }
+        }
+
+        fn grant(
+            &self,
+            signer: &H7H89ProductionGrantSigner,
+            authority_epoch: u64,
+        ) -> H7H89ProductionGrant {
+            signer
+                .sign(
+                    &self.agent,
+                    "release-v2",
+                    "release-v3",
+                    H7H89ProductionTransition::Upgrade,
+                    &self.envelope,
+                    8,
+                    11,
+                    authority_epoch,
+                    100,
+                    180,
+                )
+                .expect("grant")
+        }
+
+        fn verify(
+            &self,
+            verifier: &H7H89ProductionGrantVerifier,
+            grant: &H7H89ProductionGrant,
+            authority_epoch: u64,
+            now: u64,
+        ) -> Result<(), ProductionAuthorityError> {
+            verifier.verify(
+                grant,
+                &self.envelope,
+                &self.agent,
+                "release-v2",
+                "release-v3",
+                8,
+                11,
+                authority_epoch,
+                now,
+            )
+        }
+    }
+
+    fn distribution_verifier(
+        identity: &str,
+        epoch: u64,
+        signer: &H7H89ProductionGrantSigner,
+    ) -> H7H89ProductionGrantVerifier {
+        H7H89ProductionGrantVerifier::new_with_h7_verifier(
+            identity,
+            epoch,
+            signer.verifying_key(),
+            h7_verifier(),
+        )
+        .expect("verifier")
+    }
+
+    #[test]
+    fn authority_distribution_rotation_requires_current_signer_epoch() {
+        let f = DistributionFixture::new();
+        let old = H7H89ProductionGrantSigner::from_seed("release-policy", 4, [9; 32]).expect("old");
+        let new =
+            H7H89ProductionGrantSigner::from_seed("release-policy", 5, [10; 32]).expect("new");
+        let verifier = distribution_verifier("release-policy", 5, &new);
+
+        assert_eq!(
+            f.verify(&verifier, &f.grant(&old, 3), 3, 150),
+            Err(ProductionAuthorityError::SignerEpochMismatch)
+        );
+        f.verify(&verifier, &f.grant(&new, 3), 3, 150)
+            .expect("fresh grant");
+    }
+
+    #[test]
+    fn authority_distribution_checks_identity_and_independent_grant_expiry() {
+        let f = DistributionFixture::new();
+        let signer =
+            H7H89ProductionGrantSigner::from_seed("release-policy", 7, [11; 32]).expect("signer");
+        let grant = f.grant(&signer, 8);
+        let wrong = distribution_verifier("other-policy", 7, &signer);
+        let correct = distribution_verifier("release-policy", 7, &signer);
+
+        assert_eq!(
+            f.verify(&wrong, &grant, 8, 150),
+            Err(ProductionAuthorityError::SignerMismatch)
+        );
+        f.verify(&correct, &grant, 8, 179)
+            .expect("grant before expiry");
+        // The H7 envelope expires at 200; this probes the grant's own boundary.
+        assert_eq!(
+            f.verify(&correct, &grant, 8, 180),
+            Err(ProductionAuthorityError::Expired)
+        );
+    }
+
+    #[test]
+    fn authority_distribution_rollover_requires_fresh_authority_epoch() {
+        let f = DistributionFixture::new();
+        let signer =
+            H7H89ProductionGrantSigner::from_seed("release-policy", 9, [12; 32]).expect("signer");
+        let verifier = distribution_verifier("release-policy", 9, &signer);
+
+        assert_eq!(
+            f.verify(&verifier, &f.grant(&signer, 12), 13, 150),
+            Err(ProductionAuthorityError::AuthorityEpochFence {
+                expected: 13,
+                actual: 12,
+            })
+        );
+        f.verify(&verifier, &f.grant(&signer, 13), 13, 150)
+            .expect("fresh epoch grant");
+    }
 }

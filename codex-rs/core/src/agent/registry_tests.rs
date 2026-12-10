@@ -82,6 +82,39 @@ fn reservation_drop_releases_slot() {
 }
 
 #[test]
+fn replacing_registrations_releases_displaced_spawn_slots() -> Result<()> {
+    let registry = Arc::new(AgentRegistry::default());
+    let first = ThreadId::new();
+    let second = ThreadId::new();
+    let first_path = agent_path("/root/first");
+    let second_path = agent_path("/root/second");
+    registry.reserve_spawn_slot(Some(2))?.commit(AgentMetadata {
+        agent_path: Some(first_path.clone()),
+        ..agent_metadata(first)
+    });
+    registry.reserve_spawn_slot(Some(2))?.commit(AgentMetadata {
+        agent_path: Some(second_path.clone()),
+        ..agent_metadata(second)
+    });
+
+    // The new registration takes the first ID and the second path. Both old
+    // registrations disappear, while the accepted replacement keeps one slot.
+    registry.reserve_spawn_slot(Some(3))?.commit(AgentMetadata {
+        agent_path: Some(second_path.clone()),
+        ..agent_metadata(first)
+    });
+    assert_eq!(registry.agent_id_for_path(&first_path), None);
+    assert_eq!(registry.agent_id_for_path(&second_path), Some(first));
+    assert!(registry.agent_metadata_for_thread(second).is_none());
+    assert!(registry.reserve_spawn_slot(Some(1)).is_err());
+    drop(registry.reserve_spawn_slot(Some(2))?);
+
+    registry.release_spawned_thread(first);
+    drop(registry.reserve_spawn_slot(Some(1))?);
+    Ok(())
+}
+
+#[test]
 fn commit_holds_slot_until_release() {
     let registry = Arc::new(AgentRegistry::default());
     let reservation = registry.reserve_spawn_slot(Some(1)).expect("reserve slot");

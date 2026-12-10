@@ -512,6 +512,12 @@ async fn canonical_fact_order_and_identity_are_bound_to_a_hard_coded_oracle() {
             .await
             .expect("oracle write");
         digests.push(receipt.projection.fact_set_sha256.as_str().to_string());
+        store.pool.close().await;
+        drop(store);
+        let reopened = CognitiveStore::open(&layout(&temp, &owner))
+            .await
+            .expect("cold verifier preserves the published fact-set oracle");
+        reopened.pool.close().await;
     }
     assert_eq!(digests[0], digests[1]);
     assert_eq!(

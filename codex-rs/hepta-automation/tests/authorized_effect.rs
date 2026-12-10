@@ -31,6 +31,7 @@ use codex_hepta_automation::ProviderEffectTaskFlowDriver;
 use codex_hepta_automation::TaskFlowCommand;
 use codex_hepta_automation::TaskFlowDefinition;
 use codex_hepta_automation::TaskFlowEdgeSpec;
+use codex_hepta_automation::TaskFlowError;
 use codex_hepta_automation::TaskFlowFence;
 use codex_hepta_automation::TaskFlowNodeKind;
 use codex_hepta_automation::TaskFlowNodeSpec;
@@ -1032,6 +1033,18 @@ async fn proven_pre_contact_failure_never_blindly_redispatches_same_attempt() {
     let (authority, signed, _authority_dir) = final_use(expected.clone(), "before-contact");
     let mut driver = RecordingDriver::before_provider_contact();
 
+    assert!(
+        store
+            .read_settled_authorized_taskflow_effect_absence(
+                &effect.run_id,
+                &effect.step_id,
+                effect.attempt
+            )
+            .await
+            .expect("absence lookup without a provider attempt")
+            .is_none()
+    );
+
     assert!(matches!(
         store
             .execute_authorized_taskflow_effect(
@@ -1061,6 +1074,64 @@ async fn proven_pre_contact_failure_never_blindly_redispatches_same_attempt() {
         TaskFlowRunState::Queued
     );
 
+    drop(store);
+    let store = AutomationStore::open(&fixture.layout)
+        .await
+        .expect("reopen the settled run");
+    let receipt = store
+        .read_settled_authorized_taskflow_effect_absence(
+            &effect.run_id,
+            &effect.step_id,
+            effect.attempt,
+        )
+        .await
+        .expect("read settled absence from immutable history")
+        .expect("settled receipt");
+    assert_eq!(
+        receipt.final_outcome,
+        Some(TaskFlowReconcileOutcome::Cancelled)
+    );
+    assert_eq!(receipt.fence, owner);
+    let mut new_owner = owner.clone();
+    new_owner.owner_epoch += 1;
+    new_owner.fencing_token = "settled-absence-next-owner".to_string();
+    let settled_run = store
+        .taskflow_run(&effect.run_id)
+        .await
+        .expect("read the settled run")
+        .expect("settled run");
+    assert!(matches!(
+        store
+            .claim_taskflow_run(&effect.run_id, &new_owner, 31, 1_000)
+            .await,
+        Err(TaskFlowError::StaleFence)
+    ));
+    assert_eq!(
+        store
+            .taskflow_run(&effect.run_id)
+            .await
+            .expect("stale claim leaves readable history")
+            .expect("settled run")
+            .state_digest,
+        settled_run.state_digest
+    );
+    new_owner.generation += 1;
+    store
+        .claim_taskflow_run(&effect.run_id, &new_owner, 32, 1_000)
+        .await
+        .expect("claim with the next owner epoch");
+    assert_eq!(
+        store
+            .read_settled_authorized_taskflow_effect_absence(
+                &effect.run_id,
+                &effect.step_id,
+                effect.attempt
+            )
+            .await
+            .expect("historical absence survives a new claim"),
+        Some(receipt)
+    );
+
     let replay = store
         .execute_authorized_taskflow_effect(
             &authority,
@@ -1071,7 +1142,7 @@ async fn proven_pre_contact_failure_never_blindly_redispatches_same_attempt() {
             &signed,
             &expected,
             "authorized-effect-dispatch",
-            31,
+            33,
         )
         .await;
     assert!(

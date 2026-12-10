@@ -2,10 +2,35 @@ load("//:defs.bzl", "codex_rust_crate")
 
 codex_rust_crate(
     name = "hepta-supervisor",
+    binary_rustc_flags_extra = {
+        "hepta-supervisor-paired-fixture": select({
+            "@platforms//os:linux": [
+                "-Clink-arg=-Wl,--compress-debug-sections=zlib",
+                "-Clink-arg=-Wl,--compress-sections=.debug_aranges=none",
+                "-Clink-arg=-Wl,--compress-sections=.debug_abbrev=zlib:9",
+                "-Clink-arg=-Wl,--compress-sections=.debug_info=zlib:9",
+                "-Clink-arg=-Wl,--compress-sections=.debug_ranges=zlib:9",
+                "-Clink-arg=-Wl,--compress-sections=.debug_str=zlib:9",
+                "-Clink-arg=-Wl,--compress-sections=.debug_line=zlib:9",
+                "-Clink-arg=-Wl,--compress-sections=.debug_rnglists=zlib:9",
+                "-Clink-arg=-Wl,--compress-sections=.debug_line_str=zlib:9",
+                "-Clink-arg=-Wl,--compress-sections=.debug_macro=zlib:9",
+            ],
+            "//conditions:default": [],
+        }),
+    },
+    # Cargo's build script only configures this fixture. Keep that target-only
+    # behavior explicit in Bazel; no sibling binary receives the link option.
+    build_script_enabled = False,
     crate_name = "codex_hepta_supervisor",
+    # The product test and its small binary share the exact child handlers.
+    integration_compile_data_extra = ["src/bin/paired_fixture_support/mod.rs"],
     # This target serially exercises two- and five-pair process fleets.
     # The five-minute default has cut off real adoption on macOS ARM.
-    integration_test_timeout_overrides = {"hepta-supervisor-paired_process_product-test": "long"},
+    integration_test_timeout_overrides = {
+        "hepta-supervisor-paired_process_product-test": "long",
+        "hepta-supervisor-supervisor_hol_qualification-test": "long",
+    },
     test_data_extra = glob(["fixtures/robrix-control-v2/**"]),
 )
 

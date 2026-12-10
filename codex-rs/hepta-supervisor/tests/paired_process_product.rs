@@ -3,9 +3,7 @@
 use std::io::BufRead;
 use std::io::BufReader;
 use std::io::Write;
-use std::os::unix::net::UnixListener;
 use std::os::unix::net::UnixStream;
-use std::path::Path;
 use std::path::PathBuf;
 use std::sync::Mutex;
 use std::time::Duration;
@@ -13,34 +11,24 @@ use std::time::Instant;
 
 use anyhow::Context;
 use anyhow::Result;
-use codex_hepta_agent_protocol::AGENTD_CONTROL_SCHEMA_VERSION;
-use codex_hepta_agent_protocol::AgentdMethod;
-use codex_hepta_agent_protocol::AgentdPayload;
-use codex_hepta_agent_protocol::AgentdRequest;
-use codex_hepta_agent_protocol::AgentdResponse;
-use codex_hepta_agent_protocol::DrainSnapshot;
-use codex_hepta_agent_protocol::HealthSnapshot;
 use codex_hepta_contracts::AgentId;
-use codex_hepta_contracts::Sha256Digest;
-use codex_hepta_fleet::AgentLifecycle;
-use codex_hepta_fleet::AgentLifecycleState;
 use codex_hepta_fleet::AgentManifest;
 use codex_hepta_fleet::FleetRegistry;
 use codex_hepta_fleet::ReleaseId;
 use codex_hepta_fleet::ResourceBudget;
 use codex_hepta_fleet::WorkspaceBinding;
-use codex_hepta_matrix_protocol::MATRIXD_CONTROL_SCHEMA_VERSION;
-use codex_hepta_matrix_protocol::MatrixdHealth;
-use codex_hepta_matrix_protocol::MatrixdLifecycle;
-use codex_hepta_matrix_protocol::MatrixdPayload;
-use codex_hepta_matrix_protocol::MatrixdRequest;
-use codex_hepta_matrix_protocol::MatrixdResponse;
 use codex_hepta_paths::HeptaFleetRoot;
 use codex_hepta_supervisor::AgentRelease;
 use codex_hepta_supervisor::AgentSupervisorSnapshot;
 use codex_hepta_supervisor::Supervisor;
 use codex_hepta_supervisor::SupervisorConfig;
 use codex_hepta_supervisor::UnixProcessDriver;
+
+#[path = "../src/bin/paired_fixture_support/mod.rs"]
+mod paired_fixture_support;
+
+use paired_fixture_support::read_fixture_request;
+use paired_fixture_support::write_fixture_response;
 
 const IDS: [&str; 5] = [
     "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12",
@@ -204,8 +192,41 @@ fn five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash() -> Resu
     Ok(())
 }
 
+fn paired_product_tempdir() -> Result<tempfile::TempDir> {
+    let mut builder = tempfile::Builder::new();
+    builder.prefix("hsup-pairs-");
+
+    if let Some(socket_tmp) = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR") {
+        let socket_tmp = PathBuf::from(socket_tmp);
+        anyhow::ensure!(
+            socket_tmp.is_absolute(),
+            "HEPTA_TEST_SOCKET_TMPDIR must be an absolute short writable directory"
+        );
+        return Ok(builder.tempdir_in(socket_tmp.canonicalize()?)?);
+    }
+
+    // Preserve Darwin's established short root. On other Unix platforms,
+    // prefer the caller's temporary filesystem for the executable copies
+    // when the production control socket still fits.
+    #[cfg(not(target_os = "macos"))]
+    {
+        let first = AgentId::parse(IDS[0])?;
+        if let Ok(candidate) = builder.tempdir()
+            && let Ok(root) = HeptaFleetRoot::parse(candidate.path().join("fleet"))
+            && std::os::unix::net::SocketAddr::from_pathname(
+                root.layout().agent(&first).agentd_control_socket(),
+            )
+            .is_ok()
+        {
+            return Ok(candidate);
+        }
+    }
+
+    Ok(builder.tempdir_in("/tmp")?)
+}
+
 struct PairFleet {
-    _temp: tempfile::TempDir,
+    _temp: Option<tempfile::TempDir>,
     registry: FleetRegistry,
     agents: Vec<AgentId>,
     release_id: ReleaseId,
@@ -214,37 +235,48 @@ struct PairFleet {
 
 impl PairFleet {
     fn new(count: usize) -> Result<Self> {
-        // The child fixtures bind the same compact control sockets as the
-        // product.  Keep the synthetic fleet under a short root so Darwin's
-        // SUN_LEN limit is exercised against production geometry, not the
-        // SSD harness's intentionally deep temporary directory.
-        let temp = tempfile::Builder::new()
-            .prefix("hsup-pairs-")
-            .tempdir_in("/tmp")?;
-        let root = HeptaFleetRoot::parse(temp.path().join("fleet"))?;
+        let temp = paired_product_tempdir()?;
+        let temp_root = temp.path().canonicalize()?;
+        let temp = if std::env::var_os("HEPTA_KEEP_SUPERVISOR_FIXTURE_ROOTS").is_some() {
+            eprintln!("SUPERVISOR_PAIRED_FIXTURE_ROOT={}", temp.keep().display());
+            None
+        } else {
+            Some(temp)
+        };
+        let root = HeptaFleetRoot::parse(temp_root.join("fleet"))?;
         let registry = FleetRegistry::initialize(root.clone())?;
         let mut agents = Vec::new();
         for (index, value) in IDS.iter().take(count).enumerate() {
-            let workspace = temp.path().join(format!("workspace-{index}"));
+            let workspace = temp_root.join(format!("workspace-{index}"));
             std::fs::create_dir(&workspace)?;
             let agent_id = AgentId::parse(*value)?;
-            registry.register(AgentManifest::new(
+            let record = registry.register(AgentManifest::new(
                 agent_id.clone(),
                 WorkspaceBinding::new(workspace.canonicalize()?, &root)?,
                 ResourceBudget::local_default(),
             )?)?;
+            // Bound the real paths, including the longest App Server suffix,
+            // before any pair starts. Darwin's 104-byte limit is the smaller one.
+            for socket in [
+                record.layout.agentd_control_socket(),
+                record.layout.matrixd_control_socket(),
+                record.layout.app_server_socket(),
+            ] {
+                anyhow::ensure!(
+                    socket.as_os_str().len() < 104,
+                    "test socket exceeds portable Unix limit; select a shorter HEPTA_TEST_SOCKET_TMPDIR: {}",
+                    socket.display()
+                );
+            }
             agents.push(agent_id);
         }
         let release_id = ReleaseId::parse("paired-process-fixture-v1")?;
-        // Bazel may launch this test through a runfiles symlink. The registry
-        // must still receive the real regular test executable.
-        let fixture_binary = std::env::current_exe()?.canonicalize()?;
-        let child_args = vec![
-            "--exact".to_string(),
-            "paired_child_process".to_string(),
-            "--ignored".to_string(),
-            "--nocapture".to_string(),
-        ];
+        // Register the small child fixture, not this parent test executable.
+        // Both installed programs still pass the production full-file hash,
+        // allowance and immutable-release checks at every existing boundary.
+        let fixture_binary =
+            codex_utils_cargo_bin::cargo_bin("hepta-supervisor-paired-fixture")?.canonicalize()?;
+        let child_args = vec!["--paired-process-fixture".to_string()];
         registry.install_release_bundle(
             release_id.clone(),
             &fixture_binary,
@@ -525,185 +557,10 @@ fn send_kill(pid: u64) -> Result<()> {
 #[test]
 #[ignore = "spawned only as a controlled process fixture"]
 fn paired_child_process() {
-    let result = if std::env::var_os("HEPTA_MATRIXD_CONTROL_SOCKET").is_some() {
-        run_matrix_child()
-    } else {
-        run_agent_child()
-    };
+    let result = paired_fixture_support::run();
     if let Err(error) = result {
         panic!("paired child failed: {error:#}");
     }
-}
-
-fn run_agent_child() -> Result<()> {
-    let fleet_root = HeptaFleetRoot::from_env()?;
-    let agent_id = AgentId::parse(std::env::var("HEPTA_AGENT_ID")?)?;
-    let spawn_generation = std::env::var("HEPTA_AGENT_GENERATION")?.parse::<u64>()?;
-    let layout = fleet_root.layout().agent(&agent_id);
-    let socket = layout.agentd_control_socket().to_path_buf();
-    prepare_fixture_socket(&socket)?;
-    let listener = UnixListener::bind(&socket)?;
-    let mut admission_closed = false;
-    for stream in listener.incoming() {
-        let Some((stream, request)) = read_fixture_request::<AgentdRequest>(stream?)? else {
-            continue;
-        };
-        let run_root = PathBuf::from(
-            std::env::var_os("HEPTA_AGENT_RUN_ROOT").context("HEPTA_AGENT_RUN_ROOT")?,
-        );
-        let home_root =
-            PathBuf::from(std::env::var_os("HEPTA_AGENT_HOME").context("HEPTA_AGENT_HOME")?);
-        let workspace = std::env::current_dir()?;
-        let lifecycle = latest_lifecycle(&run_root)?;
-        let payload = if request.schema_version != AGENTD_CONTROL_SCHEMA_VERSION
-            || request.spawn_generation != spawn_generation
-        {
-            AgentdPayload::Error {
-                code: "invalid_fixture_envelope".to_string(),
-                message: "fixture schema or spawn generation does not match".to_string(),
-            }
-        } else {
-            match request.method {
-                AgentdMethod::Health => AgentdPayload::Health(HealthSnapshot {
-                    promotion_ready: true,
-                    ready: lifecycle.lifecycle == AgentLifecycle::Running && !admission_closed,
-                    fenced: false,
-                    lifecycle: lifecycle.lifecycle,
-                    process_id: std::process::id(),
-                    workspace,
-                    home_root,
-                    run_root,
-                }),
-                AgentdMethod::Drain
-                    if lifecycle.lifecycle == AgentLifecycle::Draining
-                        && spawn_generation.checked_add(2) == Some(lifecycle.generation) =>
-                {
-                    // This child admits no work. Acknowledge only the persisted
-                    // draining generation, never a Health response.
-                    admission_closed = true;
-                    AgentdPayload::Drain(DrainSnapshot {
-                        admission_closed,
-                        running_turns: 0,
-                        drained: true,
-                        lifecycle: lifecycle.lifecycle,
-                        fenced: false,
-                    })
-                }
-                _ => AgentdPayload::Error {
-                    code: "invalid_fixture_method_or_lifecycle".to_string(),
-                    message: "fixture supports health and the exact drain transition".to_string(),
-                },
-            }
-        };
-        let response = AgentdResponse {
-            schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
-            request_id: request.request_id,
-            agent_id: agent_id.clone(),
-            spawn_generation,
-            current_generation: lifecycle.generation,
-            payload,
-        };
-        write_fixture_response(stream, &response)?;
-    }
-    Ok(())
-}
-
-fn latest_lifecycle(run_root: &Path) -> Result<AgentLifecycleState> {
-    let mut latest: Option<(u64, PathBuf)> = None;
-    for entry in std::fs::read_dir(run_root)? {
-        let entry = entry?;
-        let Some(name) = entry.file_name().to_str().map(str::to_owned) else {
-            continue;
-        };
-        let Some(value) = name
-            .strip_prefix("lifecycle-")
-            .and_then(|value| value.strip_suffix(".json"))
-        else {
-            continue;
-        };
-        let Ok(generation) = value.parse::<u64>() else {
-            continue;
-        };
-        if latest
-            .as_ref()
-            .is_none_or(|(current, _)| generation > *current)
-        {
-            latest = Some((generation, entry.path()));
-        }
-    }
-    let (_, path) = latest.context("fixture lifecycle state")?;
-    Ok(serde_json::from_slice(&std::fs::read(path)?)?)
-}
-
-fn run_matrix_child() -> Result<()> {
-    let agent_id = AgentId::parse(std::env::var("HEPTA_AGENT_ID")?)?;
-    let agent_generation = std::env::var("HEPTA_AGENT_GENERATION")?.parse::<u64>()?;
-    let binding_revision = std::env::var("HEPTA_MATRIX_BINDING_REVISION")?.parse::<u64>()?;
-    let binding_digest = Sha256Digest::parse(std::env::var("HEPTA_MATRIX_BINDING_DIGEST")?)
-        .map_err(anyhow::Error::msg)?;
-    let release_id = std::env::var("HEPTA_MATRIX_RELEASE_ID")?;
-    let process_incarnation = std::env::var("HEPTA_MATRIX_PROCESS_INCARNATION")?;
-    let plane_epoch = std::env::var("HEPTA_MATRIX_PLANE_EPOCH")?.parse::<u64>()?;
-    let socket = PathBuf::from(
-        std::env::var_os("HEPTA_MATRIXD_CONTROL_SOCKET").context("HEPTA_MATRIXD_CONTROL_SOCKET")?,
-    );
-    prepare_fixture_socket(&socket)?;
-    let listener = UnixListener::bind(&socket)?;
-    for stream in listener.incoming() {
-        let Some((stream, request)) = read_fixture_request::<MatrixdRequest>(stream?)? else {
-            continue;
-        };
-        let response = MatrixdResponse {
-            schema_version: MATRIXD_CONTROL_SCHEMA_VERSION,
-            request_id: request.request_id,
-            agent_id: agent_id.clone(),
-            release_id: release_id.clone(),
-            binding_revision,
-            binding_digest: binding_digest.clone(),
-            attached_agent_generation: agent_generation,
-            process_incarnation: process_incarnation.clone(),
-            plane_epoch,
-            payload: MatrixdPayload::Health(MatrixdHealth {
-                lifecycle: MatrixdLifecycle::Ready,
-                process_id: std::process::id(),
-                agentd_connected: true,
-                matrix_sync_connected: true,
-                fenced: false,
-            }),
-        };
-        write_fixture_response(stream, &response)?;
-    }
-    Ok(())
-}
-
-fn read_fixture_request<T: serde::de::DeserializeOwned>(
-    stream: UnixStream,
-) -> Result<Option<(UnixStream, T)>> {
-    let mut reader = BufReader::new(stream);
-    let mut frame = Vec::new();
-    match reader.read_until(b'\n', &mut frame) {
-        // An earlier probe can disconnect before delivering a full frame.
-        Ok(_) if !frame.ends_with(b"\n") => Ok(None),
-        Ok(_) => Ok(Some((reader.into_inner(), serde_json::from_slice(&frame)?))),
-        Err(error) if error.kind() == std::io::ErrorKind::ConnectionReset => Ok(None),
-        Err(error) => Err(error.into()),
-    }
-}
-
-fn write_fixture_response(mut stream: UnixStream, response: &impl serde::Serialize) -> Result<()> {
-    let mut payload = serde_json::to_vec(response)?;
-    payload.push(b'\n');
-    // A probe may time out and close its stream while the fixture is
-    // replying. Only that connection is gone, not the listening child.
-    if let Err(error) = stream.write_all(&payload)
-        && !matches!(
-            error.kind(),
-            std::io::ErrorKind::BrokenPipe | std::io::ErrorKind::ConnectionReset
-        )
-    {
-        return Err(error.into());
-    }
-    Ok(())
 }
 
 #[test]
@@ -724,17 +581,5 @@ fn paired_fixture_survives_a_closed_probe() -> Result<()> {
     let mut reply = String::new();
     BufReader::new(client).read_line(&mut reply)?;
     assert_eq!(reply, "{\"ready\":true}\n");
-    Ok(())
-}
-
-fn prepare_fixture_socket(path: &Path) -> Result<()> {
-    if let Some(parent) = path.parent() {
-        std::fs::create_dir_all(parent)?;
-    }
-    if let Err(error) = std::fs::remove_file(path)
-        && error.kind() != std::io::ErrorKind::NotFound
-    {
-        return Err(error.into());
-    }
     Ok(())
 }

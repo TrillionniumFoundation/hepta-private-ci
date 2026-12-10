@@ -3,6 +3,7 @@
 use std::io::Read;
 use std::io::Write;
 use std::os::unix::fs::PermissionsExt;
+use std::path::PathBuf;
 use std::process::Child;
 use std::process::Command;
 use std::process::Stdio;
@@ -24,16 +25,20 @@ const AGENT_ID: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn product_binary_is_single_instance_owner_only_and_bad_frames_are_isolated() -> Result<()> {
-    // The production fleet root is deliberately short enough for Darwin's
-    // Unix-domain socket limit.  The SSD build harness uses a much deeper TMP
-    // root, so keep this product test's synthetic fleet under a short root as
-    // well instead of testing an impossible deployment geometry.
-    let temp = tempfile::Builder::new()
-        .prefix("hsup-product-")
-        .tempdir_in("/tmp")?;
-    let root = temp.path().canonicalize()?;
+    let (temp, root) = daemon_product_tempdir()?;
+    let _temp = if std::env::var_os("HEPTA_KEEP_SUPERVISOR_FIXTURE_ROOTS").is_some() {
+        eprintln!("SUPERVISOR_DAEMON_FIXTURE_ROOT={}", temp.keep().display());
+        None
+    } else {
+        Some(temp)
+    };
     let fleet_root = HeptaFleetRoot::parse(root.join("fleet"))?;
     let registry = FleetRegistry::initialize(fleet_root.clone())?;
+    ensure!(
+        registry.layout().supervisor_socket().as_os_str().len() < 104,
+        "test socket exceeds portable Unix limit; select a shorter HEPTA_TEST_SOCKET_TMPDIR: {}",
+        registry.layout().supervisor_socket().display()
+    );
     let workspace = root.join("workspace");
     std::fs::create_dir(&workspace)?;
     let workspace = workspace.canonicalize()?;
@@ -131,6 +136,37 @@ async fn product_binary_is_single_instance_owner_only_and_bad_frames_are_isolate
     ensure!(roster.len() == 1 && roster[0].agent_id == agent_id);
     restarted.terminate()?;
     Ok(())
+}
+
+fn daemon_product_tempdir() -> Result<(tempfile::TempDir, PathBuf)> {
+    let mut builder = tempfile::Builder::new();
+    builder.prefix("hsup-product-");
+
+    if let Some(socket_tmp) = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR") {
+        let socket_tmp = PathBuf::from(socket_tmp);
+        ensure!(
+            socket_tmp.is_absolute(),
+            "HEPTA_TEST_SOCKET_TMPDIR must be an absolute short writable directory"
+        );
+        let candidate = builder.tempdir_in(socket_tmp.canonicalize()?)?;
+        let root = candidate.path().canonicalize()?;
+        return Ok((candidate, root));
+    }
+
+    // Keep Darwin's short root. Elsewhere prefer caller storage only when the
+    // real daemon socket fits after resolving any parent symlinks.
+    #[cfg(not(target_os = "macos"))]
+    if let Ok(candidate) = builder.tempdir()
+        && let Ok(root) = candidate.path().canonicalize()
+        && let Ok(fleet) = HeptaFleetRoot::parse(root.join("fleet"))
+        && std::os::unix::net::SocketAddr::from_pathname(fleet.layout().supervisor_socket()).is_ok()
+    {
+        return Ok((candidate, root));
+    }
+
+    let candidate = builder.tempdir_in("/tmp")?;
+    let root = candidate.path().canonicalize()?;
+    Ok((candidate, root))
 }
 
 fn send_bounded_frame(path: &std::path::Path, frame: &[u8]) -> Result<serde_json::Value> {
