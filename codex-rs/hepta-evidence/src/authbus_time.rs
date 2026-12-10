@@ -101,7 +101,7 @@ mod tests {
     use super::*;
 
     async fn pool() -> SqlitePool {
-        let pool = SqlitePool::connect("sqlite::memory:")
+        let pool = codex_state::SqliteConfig::open_durable_evidence_url("sqlite::memory:")
             .await
             .expect("in-memory SQLite");
         sqlx::query(

@@ -227,7 +227,7 @@ fn grant(
             110,
             190,
         )
-        .expect("grant")
+        .unwrap_or_else(|error| panic!("fixture grant: {error:?}"))
 }
 
 fn h7_envelope() -> H7SignedArtifactEnvelope {
@@ -243,22 +243,22 @@ fn h7_envelope() -> H7SignedArtifactEnvelope {
         1,
         Sha256Digest::for_bytes(b"authority-distribution-fence"),
     )
-    .expect("trajectory event");
+    .unwrap_or_else(|error| panic!("fixture trajectory event: {error:?}"));
     runtime
         .append_trajectory_event(event)
-        .expect("append event");
+        .unwrap_or_else(|error| panic!("fixture append event: {error:?}"));
     runtime
         .evaluate_trajectory("authority-distribution-trajectory")
-        .expect("evaluate trajectory");
+        .unwrap_or_else(|error| panic!("fixture evaluate trajectory: {error:?}"));
     let artifact = runtime
         .propose_artifact(
             "authority-distribution-artifact",
             "authority-distribution-trajectory",
             1,
         )
-        .expect("artifact");
+        .unwrap_or_else(|error| panic!("fixture artifact: {error:?}"));
     H7ArtifactSigner::from_seed("h7-policy", 9, [7; 32])
-        .expect("H7 signer")
+        .unwrap_or_else(|error| panic!("fixture H7 signer: {error:?}"))
         .sign(
             &artifact,
             None,
@@ -268,5 +268,5 @@ fn h7_envelope() -> H7SignedArtifactEnvelope {
             100,
             200,
         )
-        .expect("H7 envelope")
+        .unwrap_or_else(|error| panic!("fixture H7 envelope: {error:?}"))
 }

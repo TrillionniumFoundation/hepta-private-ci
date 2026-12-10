@@ -71,11 +71,17 @@ impl QualificationControl {
     }
 
     fn set_poll_delay(&self, delay: Duration) {
-        self.world.lock().expect("qualification world").poll_delay = delay;
+        self.world
+            .lock()
+            .unwrap_or_else(|error| panic!("qualification world: {error:?}"))
+            .poll_delay = delay;
     }
 
     fn crash_prefix(&self, agents: &[AgentId], count: usize) {
-        let mut world = self.world.lock().expect("qualification world");
+        let mut world = self
+            .world
+            .lock()
+            .unwrap_or_else(|error| panic!("qualification world: {error:?}"));
         for agent_id in agents.iter().take(count) {
             if let Some(state) = world
                 .processes
@@ -99,7 +105,10 @@ impl ProcessDriver for QualificationDriver {
         &mut self,
         spec: &SpawnSpec,
     ) -> Result<SpawnedProcess<Self::Process>, ProcessDriverError> {
-        let mut world = self.world.lock().expect("qualification world");
+        let mut world = self
+            .world
+            .lock()
+            .map_err(|error| ProcessDriverError::new(format!("qualification world: {error}")))?;
         world.next_id = world.next_id.saturating_add(1);
         let id = world.next_id;
         let identity = ProcessIdentity::new(id, format!("qualification-{id}-{}", spec.generation))
@@ -124,7 +133,10 @@ impl ProcessDriver for QualificationDriver {
     }
 
     fn adopt(&mut self, spec: &AdoptSpec) -> Result<Adoption<Self::Process>, ProcessDriverError> {
-        let world = self.world.lock().expect("qualification world");
+        let world = self
+            .world
+            .lock()
+            .map_err(|error| ProcessDriverError::new(format!("qualification world: {error}")))?;
         let Some((&id, _)) = world.processes.iter().find(|(_, state)| {
             state.agent_id == spec.agent_id
                 && state.identity == spec.identity
@@ -141,15 +153,22 @@ impl ProcessDriver for QualificationDriver {
 
 impl ManagedProcess for QualificationProcess {
     fn poll(&mut self, _max_logs: usize) -> Result<ProcessObservation, ProcessDriverError> {
-        let delay = self.world.lock().expect("qualification world").poll_delay;
+        let delay = self
+            .world
+            .lock()
+            .map_err(|error| ProcessDriverError::new(format!("qualification world: {error}")))?
+            .poll_delay;
         if !delay.is_zero() {
             std::thread::sleep(delay);
         }
-        let world = self.world.lock().expect("qualification world");
+        let world = self
+            .world
+            .lock()
+            .map_err(|error| ProcessDriverError::new(format!("qualification world: {error}")))?;
         let state = world
             .processes
             .get(&self.id)
-            .expect("qualification process");
+            .ok_or_else(|| ProcessDriverError::new("missing qualification process"))?;
         Ok(ProcessObservation {
             state: state.exit.map_or(
                 ProcessState::Running {
@@ -165,10 +184,10 @@ impl ManagedProcess for QualificationProcess {
     fn request_drain(&mut self) -> Result<(), ProcessDriverError> {
         self.world
             .lock()
-            .expect("qualification world")
+            .map_err(|error| ProcessDriverError::new(format!("qualification world: {error}")))?
             .processes
             .get_mut(&self.id)
-            .expect("qualification process")
+            .ok_or_else(|| ProcessDriverError::new("missing qualification process"))?
             .drained = true;
         Ok(())
     }
@@ -176,10 +195,10 @@ impl ManagedProcess for QualificationProcess {
     fn request_stop(&mut self) -> Result<(), ProcessDriverError> {
         self.world
             .lock()
-            .expect("qualification world")
+            .map_err(|error| ProcessDriverError::new(format!("qualification world: {error}")))?
             .processes
             .get_mut(&self.id)
-            .expect("qualification process")
+            .ok_or_else(|| ProcessDriverError::new("missing qualification process"))?
             .exit = Some(ProcessExit {
             success: true,
             code: Some(0),
@@ -190,10 +209,10 @@ impl ManagedProcess for QualificationProcess {
     fn kill(&mut self) -> Result<(), ProcessDriverError> {
         self.world
             .lock()
-            .expect("qualification world")
+            .map_err(|error| ProcessDriverError::new(format!("qualification world: {error}")))?
             .processes
             .get_mut(&self.id)
-            .expect("qualification process")
+            .ok_or_else(|| ProcessDriverError::new("missing qualification process"))?
             .exit = Some(ProcessExit {
             success: false,
             code: Some(137),
@@ -367,8 +386,12 @@ async fn run_concurrent_drain_status_mutation(
         (started.elapsed(), report.faults.len())
     });
     let reader_latencies = spawn_readers(supervisor, &agents[..64]).await;
-    let mutation_elapsed = mutation.await.expect("drain mutation task")?;
-    let (tick_elapsed, fault_count) = tick.await.expect("concurrent tick task");
+    let mutation_elapsed = mutation
+        .await
+        .unwrap_or_else(|error| panic!("drain mutation task: {error:?}"))?;
+    let (tick_elapsed, fault_count) = tick
+        .await
+        .unwrap_or_else(|error| panic!("concurrent tick task: {error:?}"));
     Ok(json!({
         "drain_mutation_elapsed_ns": duration_ns(mutation_elapsed),
         "tick_elapsed_ns": duration_ns(tick_elapsed),
@@ -392,7 +415,9 @@ async fn run_tick_with_readers(
     });
     tokio::task::yield_now().await;
     let reader_latencies = spawn_readers(supervisor, &agents[..64]).await;
-    let (tick_elapsed, fault_count) = tick.await.expect("tick task");
+    let (tick_elapsed, fault_count) = tick
+        .await
+        .unwrap_or_else(|error| panic!("tick task: {error:?}"));
     let delta = supervisor.telemetry().delta(before);
     json!({
         "tick_elapsed_ns": duration_ns(tick_elapsed),
@@ -419,7 +444,10 @@ async fn spawn_readers(
     }
     let mut latencies = Vec::with_capacity(tasks.len());
     for task in tasks {
-        latencies.push(task.await.expect("reader task"));
+        latencies.push(
+            task.await
+                .unwrap_or_else(|error| panic!("reader task: {error:?}")),
+        );
     }
     latencies
 }

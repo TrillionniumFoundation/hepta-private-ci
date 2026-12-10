@@ -144,6 +144,17 @@ fn publish_same_directory(
 mod tests {
     use super::*;
 
+    #[cfg(windows)]
+    #[test]
+    fn windows_rejects_interior_nul_before_calling_the_os() {
+        assert_eq!(
+            wide_path(Path::new("intent\0suffix"))
+                .err()
+                .map(|error| error.kind()),
+            Some(io::ErrorKind::InvalidInput)
+        );
+    }
+
     #[test]
     fn rename_failure_preserves_previous_destination() {
         let dir = tempfile::tempdir().expect("temporary directory");

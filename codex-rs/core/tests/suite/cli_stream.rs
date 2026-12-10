@@ -264,7 +264,7 @@ async fn responses_mode_stream_cli_supports_openai_base_url_config_override() {
     skip_if_no_network!();
 
     let server = MockServer::start().await;
-    let repo_root = repo_root();
+    let workspace = TempDir::new().unwrap();
     let sse = responses::sse(vec![
         responses::ev_response_created("resp-1"),
         responses::ev_assistant_message("msg-1", "hi"),
@@ -280,7 +280,7 @@ async fn responses_mode_stream_cli_supports_openai_base_url_config_override() {
         .arg("-c")
         .arg(format!("openai_base_url=\"{}/v1\"", server.uri()))
         .arg("-C")
-        .arg(&repo_root)
+        .arg(workspace.path())
         .arg("hello?");
     cmd.env("CODEX_HOME", home.path())
         .env("OPENAI_API_KEY", "dummy");

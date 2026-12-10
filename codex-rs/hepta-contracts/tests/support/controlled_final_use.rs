@@ -24,8 +24,10 @@ pub const EPOCH: u64 = 7;
 /// Match the durable owner's real Unix directory contract regardless of the
 /// runner's umask; never relax the product check to accommodate a fixture.
 pub fn private_tempdir() -> tempfile::TempDir {
-    let directory = tempfile::tempdir().unwrap();
-    std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(0o700)).unwrap();
+    let directory = tempfile::tempdir()
+        .unwrap_or_else(|error| panic!("failed to create the fixture directory: {error:?}"));
+    std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(0o700))
+        .unwrap_or_else(|error| panic!("failed to set fixture directory permissions: {error:?}"));
     directory
 }
 
@@ -154,23 +156,32 @@ impl Keys {
             DISTRIBUTOR.into(),
             vec![Self::control_key(&self.distributor, "feed-key")],
         )
-        .unwrap()
+        .unwrap_or_else(|error| panic!("failed to construct fixture authority profile: {error:?}"))
     }
 
     pub fn sign_grant(&self, grant: FinalUseGrant) -> SignedFinalUseGrant {
         let signature = self
             .issuer
-            .sign(&grant.signing_bytes().unwrap())
+            .sign(
+                &grant
+                    .signing_bytes()
+                    .unwrap_or_else(|error| panic!("failed to encode fixture grant: {error:?}")),
+            )
             .to_bytes()
             .to_vec();
         SignedFinalUseGrant { grant, signature }
     }
 
     pub fn approve(&self, grant: &SignedFinalUseGrant) -> SignedFinalUseApproval {
-        let approval = FinalUseApproval::for_grant(APPROVER.into(), &grant.grant).unwrap();
+        let approval = FinalUseApproval::for_grant(APPROVER.into(), &grant.grant)
+            .unwrap_or_else(|error| panic!("failed to construct fixture approval: {error:?}"));
         let signature = self
             .approver
-            .sign(&approval.signing_bytes().unwrap())
+            .sign(
+                &approval
+                    .signing_bytes()
+                    .unwrap_or_else(|error| panic!("failed to encode fixture approval: {error:?}")),
+            )
             .to_bytes()
             .to_vec();
         SignedFinalUseApproval {
@@ -181,11 +192,13 @@ impl Keys {
 
     pub fn feed(&self, head: FinalUseRevocations, expires: u64) -> SignedFinalUseRevocationUpdate {
         let update = FinalUseRevocationUpdate::new(DISTRIBUTOR.into(), head, NOW - 1_000, expires);
-        let signature = self
-            .distributor
-            .sign(&update.signing_bytes().unwrap())
-            .to_bytes()
-            .to_vec();
+        let signature =
+            self.distributor
+                .sign(&update.signing_bytes().unwrap_or_else(|error| {
+                    panic!("failed to encode fixture revocations: {error:?}")
+                }))
+                .to_bytes()
+                .to_vec();
         SignedFinalUseRevocationUpdate { update, signature }
     }
 
@@ -243,7 +256,9 @@ impl Fixture {
         let clock = Arc::new(Clock::default());
         clock.set(NOW);
         let frontier = Arc::new(Frontier::new(
-            profile.initial_frontier(&head()).unwrap(),
+            profile.initial_frontier(&head()).unwrap_or_else(|error| {
+                panic!("failed to construct initial fixture frontier: {error:?}")
+            }),
             clock.clone(),
         ));
         let authority = FinalUseAuthority::open_state_dir_with_control_profile(
@@ -253,7 +268,7 @@ impl Fixture {
             clock.clone(),
             frontier.clone(),
         )
-        .unwrap();
+        .unwrap_or_else(|error| panic!("failed to open fixture authority: {error:?}"));
         Self {
             authority,
             directory,
@@ -265,10 +280,17 @@ impl Fixture {
     }
 
     pub fn assert_unclaimed(&self) {
-        assert_eq!(self.authority.capacity().unwrap().used_nonces, 0);
+        assert_eq!(
+            self.authority
+                .capacity()
+                .unwrap_or_else(|error| panic!("failed to read fixture capacity: {error:?}"))
+                .used_nonces,
+            0
+        );
         assert_eq!(self.frontier.commits.load(Ordering::SeqCst), 0);
         assert_eq!(
-            std::fs::read(self.directory.path().join("authority.claims")).unwrap(),
+            std::fs::read(self.directory.path().join("authority.claims"))
+                .unwrap_or_else(|error| panic!("failed to read fixture claim journal: {error:?}")),
             Vec::<u8>::new()
         );
     }

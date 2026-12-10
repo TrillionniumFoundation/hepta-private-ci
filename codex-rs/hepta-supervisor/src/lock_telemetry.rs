@@ -181,13 +181,19 @@ impl<T> Deref for MeasuredMutexGuard<'_, T> {
     type Target = T;
 
     fn deref(&self) -> &Self::Target {
-        self.guard.as_deref().expect("measured mutex guard")
+        let Some(guard) = self.guard.as_deref() else {
+            unreachable!("a measured guard is only removed during drop");
+        };
+        guard
     }
 }
 
 impl<T> DerefMut for MeasuredMutexGuard<'_, T> {
     fn deref_mut(&mut self) -> &mut Self::Target {
-        self.guard.as_deref_mut().expect("measured mutex guard")
+        let Some(guard) = self.guard.as_deref_mut() else {
+            unreachable!("a measured guard is only removed during drop");
+        };
+        guard
     }
 }
 
