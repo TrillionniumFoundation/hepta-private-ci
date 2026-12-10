@@ -1,0 +1,221 @@
+{
+  "schema": "hepta.native-cellhead-edit-comparison.v1",
+  "observed_native_success": true,
+  "new_task_episodes": 0,
+  "fresh_encoder_forwards": 0,
+  "generalization_claimed": false,
+  "runs": [
+    {
+      "name": "lp-native-v1",
+      "request_sha256": "dd8bf07ba4bb99589b93f9fcf9ad8b4739e505e207535a5414bab096a74f06e1",
+      "candidate_file_sha256": "c4f32fabc74dcaa123c16a1c00a788647c4955193839d22d9949113d2472bdad",
+      "candidate_head_digest": "0946d32269323c1ca0244f8ae58ddf2b9c1006d506e02d27c0a82cd4b5e664bd",
+      "changed_parameters": 64,
+      "max_guard_logit_change_q24": 4194294,
+      "score_tolerance_q24": 4194304,
+      "target_margin_q24": [
+        65554
+      ],
+      "required_target_margin_q24": 65536,
+      "split_historical_readout": {
+        "router_fit": {
+          "count": 8,
+          "parent_historical_success": 7,
+          "candidate_historical_success": 7
+        },
+        "router_select": {
+          "count": 8,
+          "parent_historical_success": 4,
+          "candidate_historical_success": 5
+        }
+      },
+      "processes": {
+        "edited.prepare.process.json": {
+          "binary_sha256": "c258627989653cf09d4bf4e08be40cb6141c8023f3d282d8147866fd13c39e1c",
+          "children_cpu_seconds": 0.7199999999999999,
+          "command": [
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/bin/native_driver",
+            "prepare",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/lp-native-v1/edited.profile.json",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/lp-native-v1/edited.native"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "wall_ns": 1922654455
+        },
+        "edited.resume.process.json": {
+          "binary_sha256": "c258627989653cf09d4bf4e08be40cb6141c8023f3d282d8147866fd13c39e1c",
+          "children_cpu_seconds": 0.9000000000000004,
+          "command": [
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/bin/native_driver",
+            "resume",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/lp-native-v1/edited.profile.json",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/lp-native-v1/edited.native"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "wall_ns": 2195457600
+        },
+        "materialize.process.json": {
+          "binary_sha256": "f4f2721a1405799d2188b03c0e9d3c0d99a1a19f09277f955f6312eb674dfca7",
+          "children_cpu_seconds": 0.27,
+          "command": [
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/bin/cell_head_edit",
+            "materialize",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/lp-native-v1/request.json",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/lp-native-v1/candidate.json"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "wall_ns": 393343215
+        },
+        "parent.prepare.process.json": {
+          "binary_sha256": "c258627989653cf09d4bf4e08be40cb6141c8023f3d282d8147866fd13c39e1c",
+          "children_cpu_seconds": 0.8,
+          "command": [
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/bin/native_driver",
+            "prepare",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/lp-native-v1/parent.profile.json",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/lp-native-v1/parent.native"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "wall_ns": 2226398895
+        },
+        "parent.resume.process.json": {
+          "binary_sha256": "c258627989653cf09d4bf4e08be40cb6141c8023f3d282d8147866fd13c39e1c",
+          "children_cpu_seconds": 1.05,
+          "command": [
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/bin/native_driver",
+            "resume",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/lp-native-v1/parent.profile.json",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/lp-native-v1/parent.native"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "wall_ns": 2369820863
+        },
+        "replay.process.json": {
+          "binary_sha256": "f4f2721a1405799d2188b03c0e9d3c0d99a1a19f09277f955f6312eb674dfca7",
+          "children_cpu_seconds": 0.22999999999999998,
+          "command": [
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/bin/cell_head_edit",
+            "replay",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/lp-native-v1/candidate.json",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/lp-native-v1/observations.json",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/lp-native-v1/replay.json"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "wall_ns": 345340793
+        }
+      }
+    },
+    {
+      "name": "slsqp-native-v1",
+      "request_sha256": "d039506e61d206a0515092b85a1d8de3a0bc69e348beb29115baf9d1c52bc046",
+      "candidate_file_sha256": "c7f2d145a9d8f15df97316ef585cc11cab2f8bd592ceef4118521d9f3af488b2",
+      "candidate_head_digest": "7cdedcfdf19048a5b181d6191687bf31423eaa35e31423f9096a5b075dcbf246",
+      "changed_parameters": 64,
+      "max_guard_logit_change_q24": 3055338,
+      "score_tolerance_q24": 4194304,
+      "target_margin_q24": [
+        65551
+      ],
+      "required_target_margin_q24": 65536,
+      "split_historical_readout": {
+        "router_fit": {
+          "count": 8,
+          "parent_historical_success": 7,
+          "candidate_historical_success": 7
+        },
+        "router_select": {
+          "count": 8,
+          "parent_historical_success": 4,
+          "candidate_historical_success": 5
+        }
+      },
+      "processes": {
+        "edited.prepare.process.json": {
+          "binary_sha256": "c258627989653cf09d4bf4e08be40cb6141c8023f3d282d8147866fd13c39e1c",
+          "children_cpu_seconds": 0.7500000000000003,
+          "command": [
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/bin/native_driver",
+            "prepare",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/slsqp-native-v1/edited.profile.json",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/slsqp-native-v1/edited.native"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "wall_ns": 1970522929
+        },
+        "edited.resume.process.json": {
+          "binary_sha256": "c258627989653cf09d4bf4e08be40cb6141c8023f3d282d8147866fd13c39e1c",
+          "children_cpu_seconds": 1.0099999999999996,
+          "command": [
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/bin/native_driver",
+            "resume",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/slsqp-native-v1/edited.profile.json",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/slsqp-native-v1/edited.native"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "wall_ns": 2226176850
+        },
+        "materialize.process.json": {
+          "binary_sha256": "f4f2721a1405799d2188b03c0e9d3c0d99a1a19f09277f955f6312eb674dfca7",
+          "children_cpu_seconds": 0.26,
+          "command": [
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/bin/cell_head_edit",
+            "materialize",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/slsqp-native-v1/request.json",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/slsqp-native-v1/candidate.json"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "wall_ns": 395574134
+        },
+        "parent.prepare.process.json": {
+          "binary_sha256": "c258627989653cf09d4bf4e08be40cb6141c8023f3d282d8147866fd13c39e1c",
+          "children_cpu_seconds": 0.77,
+          "command": [
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/bin/native_driver",
+            "prepare",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/slsqp-native-v1/parent.profile.json",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/slsqp-native-v1/parent.native"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "wall_ns": 1987267296
+        },
+        "parent.resume.process.json": {
+          "binary_sha256": "c258627989653cf09d4bf4e08be40cb6141c8023f3d282d8147866fd13c39e1c",
+          "children_cpu_seconds": 0.9600000000000001,
+          "command": [
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/bin/native_driver",
+            "resume",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/slsqp-native-v1/parent.profile.json",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/slsqp-native-v1/parent.native"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "wall_ns": 2218404002
+        },
+        "replay.process.json": {
+          "binary_sha256": "f4f2721a1405799d2188b03c0e9d3c0d99a1a19f09277f955f6312eb674dfca7",
+          "children_cpu_seconds": 0.20000000000000004,
+          "command": [
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/bin/cell_head_edit",
+            "replay",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/slsqp-native-v1/candidate.json",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/slsqp-native-v1/observations.json",
+            "/home/qian-qi/HeptaRuntimeTasks/cellhead-exposed-repair-4379-v1/slsqp-native-v1/replay.json"
+          ],
+          "exit": 0,
+          "timed_out": false,
+          "wall_ns": 294773304
+        }
+      }
+    }
+  ]
+}

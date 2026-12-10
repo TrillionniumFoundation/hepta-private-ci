@@ -1,0 +1,1025 @@
+diff --git a/codex-rs/hepta-neuron/examples/cell_head_edit.rs b/codex-rs/hepta-neuron/examples/cell_head_edit.rs
+new file mode 100644
+index 0000000000..b799a89027
+--- /dev/null
++++ b/codex-rs/hepta-neuron/examples/cell_head_edit.rs
+@@ -0,0 +1,372 @@
++//! Research JSON bridge to the actual immutable Q24 CellHead implementation.
++//! Recorded features do not claim a fresh encoder forward or source authority.
++
++use std::error::Error;
++use std::fs::File;
++use std::io::Read;
++use std::io::Write;
++use std::path::Path;
++
++use codex_hepta_neuron::CellHeadEditCoordinateV1;
++use codex_hepta_neuron::CellHeadEditGuardV1;
++use codex_hepta_neuron::CellHeadEditPlanV1;
++use codex_hepta_neuron::CellHeadEditTargetV1;
++use codex_hepta_neuron::CellHeadOutputV1;
++use codex_hepta_neuron::CellHeadV1;
++use codex_hepta_neuron::ExactCellHeadDeltaV1;
++use codex_hepta_neuron::SharedEncoderDriver;
++use codex_hepta_neuron::SharedEncoderDriverError;
++use codex_hepta_neuron::SharedEncoderOutputV1;
++use codex_hepta_neuron::SharedEncoderOwnerV1;
++use codex_hepta_neuron::SharedEncoderRequestV1;
++use codex_hepta_neuron::SharedFeatureBatchV1;
++use codex_hepta_neuron::canonical_shared_encoder_feature_digest_v1;
++use codex_hepta_neuron::canonical_shared_encoder_input_digest_v1;
++use codex_hepta_neuron::materialize_cell_head_edit_v1;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
++use serde::Deserialize;
++use serde::Serialize;
++use serde_json::json;
++
++type Result<T> = std::result::Result<T, Box<dyn Error>>;
++
++#[derive(Deserialize, Serialize)]
++#[serde(deny_unknown_fields)]
++struct Head {
++    cell_id: String,
++    input_width: usize,
++    action_width: usize,
++    weights_q24: Vec<i64>,
++    bias_q24: Vec<i64>,
++    abstain_threshold_q24: i64,
++    expected_head_digest: String,
++}
++
++impl Head {
++    fn load(&self, encoder: Digest32, generation: Generation) -> Result<CellHeadV1> {
++        Ok(CellHeadV1::new(
++            StableId::new(&self.cell_id)?,
++            generation,
++            encoder,
++            self.expected_head_digest.parse()?,
++            self.input_width,
++            self.action_width,
++            self.weights_q24.clone(),
++            self.bias_q24.clone(),
++            self.abstain_threshold_q24,
++        )?)
++    }
++
++    fn from_native(head: &CellHeadV1) -> Self {
++        Self {
++            cell_id: head.cell_id().to_string(),
++            input_width: head.input_width(),
++            action_width: head.action_width(),
++            weights_q24: head.weights_q24().to_vec(),
++            bias_q24: head.bias_q24().to_vec(),
++            abstain_threshold_q24: head.abstain_threshold_q24(),
++            expected_head_digest: head.head_digest().to_string(),
++        }
++    }
++}
++
++#[derive(Deserialize)]
++#[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
++enum Coordinate {
++    Feature { index: usize },
++    Bias,
++}
++
++#[derive(Deserialize)]
++#[serde(deny_unknown_fields)]
++struct Delta {
++    numerator: String,
++    denominator: String,
++}
++
++#[derive(Deserialize)]
++#[serde(deny_unknown_fields)]
++struct Plan {
++    parent_head_digest: String,
++    mask: Vec<Coordinate>,
++    action_updates: Vec<Vec<Delta>>,
++}
++
++#[derive(Deserialize)]
++#[serde(deny_unknown_fields)]
++struct Guard {
++    request_id: String,
++    features_q24: Vec<i64>,
++    maximum_logit_change_q24: i64,
++}
++
++#[derive(Deserialize)]
++#[serde(deny_unknown_fields)]
++struct Target {
++    request_id: String,
++    features_q24: Vec<i64>,
++    action_index: usize,
++    minimum_margin_q24: i64,
++}
++
++#[derive(Deserialize)]
++#[serde(deny_unknown_fields)]
++struct Request {
++    schema: String,
++    encoder_digest: String,
++    generation: u64,
++    parent: Head,
++    plan: Plan,
++    guards: Vec<Guard>,
++    targets: Vec<Target>,
++}
++
++#[derive(Deserialize, Serialize)]
++#[serde(deny_unknown_fields)]
++struct Candidate {
++    schema: String,
++    source_request_digest: String,
++    parent_head_digest: String,
++    encoder_digest: String,
++    generation: u64,
++    changed_parameters: usize,
++    head: Head,
++    guard_outputs: Vec<serde_json::Value>,
++    target_outputs: Vec<serde_json::Value>,
++    authority_claimed: bool,
++    fresh_encoder_forwards: usize,
++}
++
++#[derive(Deserialize)]
++#[serde(deny_unknown_fields)]
++struct Observation {
++    request_id: String,
++    features_q24: Vec<i64>,
++}
++
++#[derive(Deserialize)]
++#[serde(deny_unknown_fields)]
++struct Replay {
++    schema: String,
++    expected_head_digest: String,
++    observations: Vec<Observation>,
++}
++
++struct RecordedFeatures;
++
++impl SharedEncoderDriver for RecordedFeatures {
++    fn encode(
++        &mut self,
++        request: &SharedEncoderRequestV1,
++    ) -> std::result::Result<SharedEncoderOutputV1, SharedEncoderDriverError> {
++        Ok(SharedEncoderOutputV1 {
++            request_id: request.request_id.clone(),
++            generation: request.generation,
++            encoder_digest: request.encoder_digest,
++            input_digest: request.input_digest,
++            feature_digest: canonical_shared_encoder_feature_digest_v1(&request.input_features_q24),
++            feature_vector_q24: request.input_features_q24.clone(),
++        })
++    }
++}
++
++fn batch(head: &CellHeadV1, id: &str, values: &[i64]) -> Result<SharedFeatureBatchV1> {
++    let mut owner =
++        SharedEncoderOwnerV1::new(head.encoder_digest(), head.generation(), RecordedFeatures)?;
++    Ok(owner.encode_for_cells(
++        &SharedEncoderRequestV1 {
++            request_id: StableId::new(id)?,
++            generation: head.generation(),
++            encoder_digest: head.encoder_digest(),
++            input_digest: canonical_shared_encoder_input_digest_v1(values),
++            input_features_q24: values.to_vec(),
++        },
++        std::slice::from_ref(head.cell_id()),
++    )?)
++}
++
++fn read(path: &str) -> Result<Vec<u8>> {
++    let file = File::open(path)?;
++    if !file.metadata()?.is_file() {
++        return Err("input must be a regular file".into());
++    }
++    let mut raw = Vec::new();
++    file.take(16 * 1024 * 1024 + 1).read_to_end(&mut raw)?;
++    if raw.len() > 16 * 1024 * 1024 {
++        return Err("input exceeds 16 MiB".into());
++    }
++    Ok(raw)
++}
++
++fn write_new(path: &str, value: &impl Serialize) -> Result<()> {
++    let mut file = File::options()
++        .write(true)
++        .create_new(true)
++        .open(Path::new(path))?;
++    serde_json::to_writer(&mut file, value)?;
++    file.write_all(b"\n")?;
++    file.sync_all()?;
++    Ok(())
++}
++
++fn decimal(value: &str) -> Result<i128> {
++    let digits = value.strip_prefix('-').unwrap_or(value);
++    if value.len() > 40
++        || digits.is_empty()
++        || !digits.bytes().all(|b| b.is_ascii_digit())
++        || (digits.len() > 1 && digits.starts_with('0'))
++        || value == "-0"
++    {
++        return Err("noncanonical signed i128 decimal".into());
++    }
++    Ok(value.parse()?)
++}
++
++fn output(head: &CellHeadOutputV1, batch: &SharedFeatureBatchV1) -> serde_json::Value {
++    json!({"request_id": batch.request_id().to_string(),
++        "input_digest": batch.input_digest().to_string(),
++        "feature_digest": batch.feature_digest().to_string(),
++        "head_digest": head.head_digest.to_string(), "action_digest": head.action_digest.to_string(),
++        "action_logits_q24": head.action_logits_q24.as_ref(), "value_q24": head.value_q24,
++        "uncertainty_q24": head.uncertainty_q24, "abstain": head.abstain})
++}
++
++fn materialize(input: &str, destination: &str) -> Result<()> {
++    let raw = read(input)?;
++    let request: Request = serde_json::from_slice(&raw)?;
++    if request.schema != "hepta.native.masked-cell-head-edit.v1" {
++        return Err("wrong materialization schema".into());
++    }
++    let parent = request.parent.load(
++        request.encoder_digest.parse()?,
++        Generation::new(request.generation)?,
++    )?;
++    let plan = CellHeadEditPlanV1 {
++        parent_head_digest: request.plan.parent_head_digest.parse()?,
++        coordinates: request
++            .plan
++            .mask
++            .into_iter()
++            .map(|x| match x {
++                Coordinate::Feature { index } => CellHeadEditCoordinateV1::Feature(index),
++                Coordinate::Bias => CellHeadEditCoordinateV1::Bias,
++            })
++            .collect(),
++        action_updates: request
++            .plan
++            .action_updates
++            .into_iter()
++            .map(|row| {
++                row.into_iter()
++                    .map(|x| {
++                        Ok(ExactCellHeadDeltaV1 {
++                            numerator: decimal(&x.numerator)?,
++                            denominator: decimal(&x.denominator)?,
++                        })
++                    })
++                    .collect::<Result<Vec<_>>>()
++            })
++            .collect::<Result<Vec<_>>>()?,
++    };
++    let guard_batches = request
++        .guards
++        .iter()
++        .map(|x| batch(&parent, &x.request_id, &x.features_q24))
++        .collect::<Result<Vec<_>>>()?;
++    let target_batches = request
++        .targets
++        .iter()
++        .map(|x| batch(&parent, &x.request_id, &x.features_q24))
++        .collect::<Result<Vec<_>>>()?;
++    let guards = request
++        .guards
++        .iter()
++        .zip(&guard_batches)
++        .map(|(x, batch)| CellHeadEditGuardV1 {
++            batch,
++            maximum_logit_change_q24: x.maximum_logit_change_q24,
++        })
++        .collect::<Vec<_>>();
++    let targets = request
++        .targets
++        .iter()
++        .zip(&target_batches)
++        .map(|(x, batch)| CellHeadEditTargetV1 {
++            batch,
++            action_index: x.action_index,
++            minimum_margin_q24: x.minimum_margin_q24,
++        })
++        .collect::<Vec<_>>();
++    let result = materialize_cell_head_edit_v1(&parent, &plan, &guards, &targets)?;
++    write_new(
++        destination,
++        &Candidate {
++            schema: "hepta.native.masked-cell-head-candidate.v1".to_owned(),
++            source_request_digest: Digest32::of_bytes(&raw).to_string(),
++            parent_head_digest: parent.head_digest().to_string(),
++            encoder_digest: parent.encoder_digest().to_string(),
++            generation: parent.generation().get(),
++            changed_parameters: result.changed_parameters,
++            head: Head::from_native(&result.head),
++            guard_outputs: result
++                .guard_outputs
++                .iter()
++                .zip(&guard_batches)
++                .map(|(x, b)| output(x, b))
++                .collect(),
++            target_outputs: result
++                .target_outputs
++                .iter()
++                .zip(&target_batches)
++                .map(|(x, b)| output(x, b))
++                .collect(),
++            authority_claimed: false,
++            fresh_encoder_forwards: 0,
++        },
++    )
++}
++
++fn replay(candidate: &str, observations: &str, destination: &str) -> Result<()> {
++    let raw = read(candidate)?;
++    let candidate: Candidate = serde_json::from_slice(&raw)?;
++    if candidate.schema != "hepta.native.masked-cell-head-candidate.v1" {
++        return Err("wrong candidate schema".into());
++    }
++    let head = candidate.head.load(
++        candidate.encoder_digest.parse()?,
++        Generation::new(candidate.generation)?,
++    )?;
++    let observation_raw = read(observations)?;
++    let request: Replay = serde_json::from_slice(&observation_raw)?;
++    if request.schema != "hepta.native.masked-cell-head-replay.v1"
++        || request.expected_head_digest != head.head_digest().to_string()
++        || request.observations.is_empty()
++        || request.observations.len() > 96
++    {
++        return Err("replay binding or observation count".into());
++    }
++    let mut outputs = Vec::new();
++    for observation in request.observations {
++        let batch = batch(&head, &observation.request_id, &observation.features_q24)?;
++        outputs.push(output(&head.evaluate(&batch)?, &batch));
++    }
++    write_new(
++        destination,
++        &json!({"schema": "hepta.native.masked-cell-head-replay-result.v1",
++        "candidate_bytes_digest": Digest32::of_bytes(&raw).to_string(),
++        "observation_bytes_digest": Digest32::of_bytes(&observation_raw).to_string(),
++        "head_digest": head.head_digest().to_string(), "outputs": outputs,
++        "authority_claimed": false, "fresh_encoder_forwards": 0}),
++    )
++}
++
++fn main() -> Result<()> {
++    let args = std::env::args().collect::<Vec<_>>();
++    match args.get(1).map(String::as_str) {
++        Some("materialize") if args.len() == 4 => materialize(&args[2], &args[3]),
++        Some("replay") if args.len() == 5 => replay(&args[2], &args[3], &args[4]),
++        _ => Err("usage: cell_head_edit materialize request.json output.json | replay candidate.json observations.json output.json".into()),
++    }
++}
+diff --git a/codex-rs/hepta-neuron/src/cell_head_edit.rs b/codex-rs/hepta-neuron/src/cell_head_edit.rs
+new file mode 100644
+index 0000000000..26f28d04cc
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_head_edit.rs
+@@ -0,0 +1,296 @@
++//! Materialize bounded, masked action-row edits into an actual immutable head.
++//!
++//! This mechanism evaluates final Q24 parameters. It does not authenticate
++//! observations, establish utility, publish a candidate, or grant adoption.
++
++use std::error::Error;
++use std::fmt;
++
++use codex_hepta_types::Digest32;
++
++use crate::CellHeadError;
++use crate::CellHeadOutputV1;
++use crate::CellHeadV1;
++use crate::MAX_CELL_HEAD_Q24_V1;
++use crate::SharedFeatureBatchV1;
++use crate::canonical_cell_head_digest_v1;
++
++const SCALE: i128 = 1_i128 << 24;
++const MAX_COORDINATES: usize = 32;
++const MAX_OBSERVATIONS: usize = 96;
++
++/// A shared action-row coordinate. Bias consumes one of the 32 mask entries.
++#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
++pub enum CellHeadEditCoordinateV1 {
++    Feature(usize),
++    Bias,
++}
++
++/// An exact increment in real weight units, not in Q24 integer units.
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub struct ExactCellHeadDeltaV1 {
++    pub numerator: i128,
++    pub denominator: i128,
++}
++
++/// A frozen parent and ordered coordinate mask; updates are action x mask.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellHeadEditPlanV1 {
++    pub parent_head_digest: Digest32,
++    pub coordinates: Vec<CellHeadEditCoordinateV1>,
++    pub action_updates: Vec<Vec<ExactCellHeadDeltaV1>>,
++}
++
++/// An actual shared-feature observation protected after quantization.
++///
++/// The strict unique winner (or abstention/tie), value, uncertainty and native
++/// abstention must be retained. Logit tolerance is an explicit Q24 integer.
++pub struct CellHeadEditGuardV1<'a> {
++    pub batch: &'a SharedFeatureBatchV1,
++    pub maximum_logit_change_q24: i64,
++}
++
++/// A required strict winner and positive margin on an actual final forward.
++pub struct CellHeadEditTargetV1<'a> {
++    pub batch: &'a SharedFeatureBatchV1,
++    pub action_index: usize,
++    pub minimum_margin_q24: i64,
++}
++
++/// A newly constructed head with actual post-quantization observations.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellHeadEditCandidateV1 {
++    pub head: CellHeadV1,
++    pub parent_head_digest: Digest32,
++    pub changed_parameters: usize,
++    pub guard_outputs: Vec<CellHeadOutputV1>,
++    pub target_outputs: Vec<CellHeadOutputV1>,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub enum CellHeadEditErrorV1 {
++    ParentIdentityMismatch,
++    InvalidMask,
++    UpdateShapeMismatch,
++    InvalidRational,
++    ArithmeticRange,
++    ParameterRange,
++    NoQuantizedChange,
++    ObservationCount,
++    InvalidGuardTolerance,
++    InvalidTarget,
++    GuardViolation(usize),
++    TargetViolation(usize),
++    Head(CellHeadError),
++}
++
++impl fmt::Display for CellHeadEditErrorV1 {
++    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
++        write!(formatter, "{self:?}")
++    }
++}
++
++impl Error for CellHeadEditErrorV1 {}
++
++impl From<CellHeadError> for CellHeadEditErrorV1 {
++    fn from(error: CellHeadError) -> Self {
++        Self::Head(error)
++    }
++}
++
++/// Construct and evaluate an action-only candidate against its exact parent.
++///
++/// Delta * 2^24 is rounded to the nearest integer, with half ties to even,
++/// before addition to the parent's integer parameter. All intermediates are
++/// checked; ArithmeticRange means no conclusion was obtained. The mask is
++/// strictly ordered (Feature indices ascending, optional Bias last). Encoder,
++/// generation, cell id, dimensions, value/U rows and threshold are preserved.
++///
++/// At least one target is required and at most 96 guards plus targets are
++/// allowed. Source validity, target quality and whole-Circuit adoption remain
++/// the caller's independently checked obligations.
++pub fn materialize_cell_head_edit_v1(
++    parent: &CellHeadV1,
++    plan: &CellHeadEditPlanV1,
++    guards: &[CellHeadEditGuardV1<'_>],
++    targets: &[CellHeadEditTargetV1<'_>],
++) -> Result<CellHeadEditCandidateV1, CellHeadEditErrorV1> {
++    validate_plan(parent, plan, guards, targets)?;
++    let mut weights = parent.weights_q24().to_vec();
++    let mut bias = parent.bias_q24().to_vec();
++    let mut changed_parameters = 0;
++    for (action, updates) in plan.action_updates.iter().enumerate() {
++        for (coordinate, delta) in plan.coordinates.iter().zip(updates) {
++            let increment = quantize_delta(*delta)?;
++            let parameter = match coordinate {
++                CellHeadEditCoordinateV1::Feature(index) => {
++                    &mut weights[action * parent.input_width() + index]
++                }
++                CellHeadEditCoordinateV1::Bias => &mut bias[action],
++            };
++            let next = parameter
++                .checked_add(increment)
++                .ok_or(CellHeadEditErrorV1::ArithmeticRange)?;
++            if !(-MAX_CELL_HEAD_Q24_V1..=MAX_CELL_HEAD_Q24_V1).contains(&next) {
++                return Err(CellHeadEditErrorV1::ParameterRange);
++            }
++            changed_parameters += usize::from(next != *parameter);
++            *parameter = next;
++        }
++    }
++    if changed_parameters == 0 {
++        return Err(CellHeadEditErrorV1::NoQuantizedChange);
++    }
++    let digest = canonical_cell_head_digest_v1(
++        parent.cell_id(),
++        parent.generation(),
++        parent.encoder_digest(),
++        parent.input_width(),
++        parent.action_width(),
++        &weights,
++        &bias,
++        parent.abstain_threshold_q24(),
++    );
++    let head = CellHeadV1::new(
++        parent.cell_id().clone(),
++        parent.generation(),
++        parent.encoder_digest(),
++        digest,
++        parent.input_width(),
++        parent.action_width(),
++        weights,
++        bias,
++        parent.abstain_threshold_q24(),
++    )?;
++    let mut guard_outputs = Vec::with_capacity(guards.len());
++    for (index, guard) in guards.iter().enumerate() {
++        let before = parent.evaluate(guard.batch)?;
++        let after = head.evaluate(guard.batch)?;
++        if before.value_q24 != after.value_q24
++            || before.uncertainty_q24 != after.uncertainty_q24
++            || before.abstain != after.abstain
++            || unique_action(&before) != unique_action(&after)
++            || before
++                .action_logits_q24
++                .iter()
++                .zip(after.action_logits_q24.iter())
++                .any(|(left, right)| (left - right).abs() > guard.maximum_logit_change_q24)
++        {
++            return Err(CellHeadEditErrorV1::GuardViolation(index));
++        }
++        guard_outputs.push(after);
++    }
++    let mut target_outputs = Vec::with_capacity(targets.len());
++    for (index, target) in targets.iter().enumerate() {
++        let output = head.evaluate(target.batch)?;
++        if unique_action(&output) != Some(target.action_index)
++            || output
++                .action_logits_q24
++                .iter()
++                .enumerate()
++                .any(|(other, score)| {
++                    other != target.action_index
++                        && output.action_logits_q24[target.action_index] - score
++                            < target.minimum_margin_q24
++                })
++        {
++            return Err(CellHeadEditErrorV1::TargetViolation(index));
++        }
++        target_outputs.push(output);
++    }
++    Ok(CellHeadEditCandidateV1 {
++        head,
++        parent_head_digest: parent.head_digest(),
++        changed_parameters,
++        guard_outputs,
++        target_outputs,
++    })
++}
++
++fn validate_plan(
++    parent: &CellHeadV1,
++    plan: &CellHeadEditPlanV1,
++    guards: &[CellHeadEditGuardV1<'_>],
++    targets: &[CellHeadEditTargetV1<'_>],
++) -> Result<(), CellHeadEditErrorV1> {
++    if parent.head_digest() != plan.parent_head_digest {
++        return Err(CellHeadEditErrorV1::ParentIdentityMismatch);
++    }
++    if plan.coordinates.is_empty()
++        || plan.coordinates.len() > MAX_COORDINATES
++        || plan.coordinates.windows(2).any(|pair| pair[0] >= pair[1])
++        || plan.coordinates.iter().any(|coordinate| {
++            matches!(coordinate, CellHeadEditCoordinateV1::Feature(index) if *index >= parent.input_width())
++        })
++    {
++        return Err(CellHeadEditErrorV1::InvalidMask);
++    }
++    if plan.action_updates.len() != parent.action_width()
++        || plan
++            .action_updates
++            .iter()
++            .any(|row| row.len() != plan.coordinates.len())
++    {
++        return Err(CellHeadEditErrorV1::UpdateShapeMismatch);
++    }
++    if targets.is_empty()
++        || guards.len() > MAX_OBSERVATIONS
++        || targets.len() > MAX_OBSERVATIONS - guards.len()
++    {
++        return Err(CellHeadEditErrorV1::ObservationCount);
++    }
++    if guards
++        .iter()
++        .any(|guard| !(0..=2 * MAX_CELL_HEAD_Q24_V1).contains(&guard.maximum_logit_change_q24))
++    {
++        return Err(CellHeadEditErrorV1::InvalidGuardTolerance);
++    }
++    if targets.iter().any(|target| {
++        target.action_index >= parent.action_width()
++            || !(1..=2 * MAX_CELL_HEAD_Q24_V1).contains(&target.minimum_margin_q24)
++    }) {
++        return Err(CellHeadEditErrorV1::InvalidTarget);
++    }
++    Ok(())
++}
++
++fn quantize_delta(delta: ExactCellHeadDeltaV1) -> Result<i64, CellHeadEditErrorV1> {
++    if delta.denominator <= 0 {
++        return Err(CellHeadEditErrorV1::InvalidRational);
++    }
++    let scaled = delta
++        .numerator
++        .checked_mul(SCALE)
++        .ok_or(CellHeadEditErrorV1::ArithmeticRange)?;
++    let quotient = scaled / delta.denominator;
++    let remainder = (scaled % delta.denominator).abs();
++    let complement = delta.denominator - remainder;
++    let round_away = remainder > complement || (remainder == complement && quotient % 2 != 0);
++    let rounded = if round_away {
++        quotient
++            .checked_add(scaled.signum())
++            .ok_or(CellHeadEditErrorV1::ArithmeticRange)?
++    } else {
++        quotient
++    };
++    i64::try_from(rounded).map_err(|_| CellHeadEditErrorV1::ArithmeticRange)
++}
++
++fn unique_action(output: &CellHeadOutputV1) -> Option<usize> {
++    if output.abstain {
++        return None;
++    }
++    let best = output.action_logits_q24.iter().max()?;
++    let mut winners = output
++        .action_logits_q24
++        .iter()
++        .enumerate()
++        .filter(|(_, score)| *score == best)
++        .map(|(index, _)| index);
++    let first = winners.next()?;
++    winners.next().is_none().then_some(first)
++}
++
++#[cfg(test)]
++#[path = "cell_head_edit_tests.rs"]
++mod tests;
+diff --git a/codex-rs/hepta-neuron/src/cell_head_edit_tests.rs b/codex-rs/hepta-neuron/src/cell_head_edit_tests.rs
+new file mode 100644
+index 0000000000..ec57f299d0
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_head_edit_tests.rs
+@@ -0,0 +1,312 @@
++use std::fmt::Debug;
++
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
++use pretty_assertions::assert_eq;
++
++use super::*;
++use crate::SharedEncoderDriver;
++use crate::SharedEncoderDriverError;
++use crate::SharedEncoderOutputV1;
++use crate::SharedEncoderOwnerV1;
++use crate::SharedEncoderRequestV1;
++use crate::canonical_shared_encoder_feature_digest_v1;
++use crate::canonical_shared_encoder_input_digest_v1;
++
++const Q: i64 = 1_i64 << 24;
++
++fn must<T, E: Debug>(result: Result<T, E>) -> T {
++    match result {
++        Ok(value) => value,
++        Err(error) => panic!("unexpected error: {error:?}"),
++    }
++}
++
++struct RecordedFeatures;
++
++impl SharedEncoderDriver for RecordedFeatures {
++    fn encode(
++        &mut self,
++        request: &SharedEncoderRequestV1,
++    ) -> Result<SharedEncoderOutputV1, SharedEncoderDriverError> {
++        Ok(SharedEncoderOutputV1 {
++            request_id: request.request_id.clone(),
++            generation: request.generation,
++            encoder_digest: request.encoder_digest,
++            input_digest: request.input_digest,
++            feature_digest: canonical_shared_encoder_feature_digest_v1(&request.input_features_q24),
++            feature_vector_q24: request.input_features_q24.clone(),
++        })
++    }
++}
++
++fn parent(width: usize, bias: Vec<i64>) -> CellHeadV1 {
++    let cell = must(StableId::new("cell:edited"));
++    let generation = must(Generation::new(7));
++    let encoder = Digest32::of_bytes(b"cell-head-edit-test-encoder");
++    let weights = vec![0; 4 * width];
++    let digest =
++        canonical_cell_head_digest_v1(&cell, generation, encoder, width, 2, &weights, &bias, Q / 2);
++    must(CellHeadV1::new(
++        cell,
++        generation,
++        encoder,
++        digest,
++        width,
++        2,
++        weights,
++        bias,
++        Q / 2,
++    ))
++}
++
++fn batch(head: &CellHeadV1, values: Vec<i64>) -> SharedFeatureBatchV1 {
++    let request = SharedEncoderRequestV1 {
++        request_id: must(StableId::new("request:edit-check")),
++        generation: head.generation(),
++        encoder_digest: head.encoder_digest(),
++        input_digest: canonical_shared_encoder_input_digest_v1(&values),
++        input_features_q24: values,
++    };
++    let mut owner = must(SharedEncoderOwnerV1::new(
++        head.encoder_digest(),
++        head.generation(),
++        RecordedFeatures,
++    ));
++    must(owner.encode_for_cells(&request, std::slice::from_ref(head.cell_id())))
++}
++
++fn delta(numerator: i128, denominator: i128) -> ExactCellHeadDeltaV1 {
++    ExactCellHeadDeltaV1 {
++        numerator,
++        denominator,
++    }
++}
++
++fn target(batch: &SharedFeatureBatchV1) -> CellHeadEditTargetV1<'_> {
++    CellHeadEditTargetV1 {
++        batch,
++        action_index: 0,
++        minimum_margin_q24: 1,
++    }
++}
++
++#[test]
++fn full_width_native_head_preserves_unedited_rows_and_reloads_exactly() {
++    let old = parent(3072, vec![Q, 0, Q / 4, Q / 8]);
++    let guard = batch(&old, vec![0; 3072]);
++    let mut features = vec![0; 3072];
++    features[3071] = Q;
++    let edit = batch(&old, features);
++    let plan = CellHeadEditPlanV1 {
++        parent_head_digest: old.head_digest(),
++        coordinates: vec![CellHeadEditCoordinateV1::Feature(3071)],
++        action_updates: vec![vec![delta(0, 1)], vec![delta(2, 1)]],
++    };
++    let result = must(materialize_cell_head_edit_v1(
++        &old,
++        &plan,
++        &[CellHeadEditGuardV1 {
++            batch: &guard,
++            maximum_logit_change_q24: 0,
++        }],
++        &[CellHeadEditTargetV1 {
++            batch: &edit,
++            action_index: 1,
++            minimum_margin_q24: Q,
++        }],
++    ));
++    let reloaded = must(CellHeadV1::new(
++        result.head.cell_id().clone(),
++        result.head.generation(),
++        result.head.encoder_digest(),
++        result.head.head_digest(),
++        3072,
++        2,
++        result.head.weights_q24().to_vec(),
++        result.head.bias_q24().to_vec(),
++        result.head.abstain_threshold_q24(),
++    ));
++    let mut expected_weights = old.weights_q24().to_vec();
++    expected_weights[6143] = 2 * Q;
++    assert_eq!(result.head.weights_q24(), expected_weights);
++    assert_eq!(result.head.bias_q24(), old.bias_q24());
++    assert_eq!(result.changed_parameters, 1);
++    assert_eq!(result.head, reloaded);
++    assert_eq!(result.target_outputs, vec![must(reloaded.evaluate(&edit))]);
++    assert_eq!(result.guard_outputs[0].action_logits_q24.as_ref(), &[Q, 0]);
++    assert_eq!(
++        result.target_outputs[0].action_logits_q24.as_ref(),
++        &[Q, 2 * Q]
++    );
++}
++
++#[test]
++fn quantization_uses_nearest_even_for_signed_half_ties() {
++    let observed =
++        [-7, -5, -3, -1, 1, 3, 5, 7].map(|n| must(quantize_delta(delta(n, 2 * i128::from(Q)))));
++    assert_eq!(observed, [-4, -2, -2, 0, 0, 2, 2, 4]);
++    assert_eq!(
++        quantize_delta(delta(1, 0)),
++        Err(CellHeadEditErrorV1::InvalidRational)
++    );
++    assert_eq!(
++        quantize_delta(delta(i128::MAX, 1)),
++        Err(CellHeadEditErrorV1::ArithmeticRange)
++    );
++}
++
++#[test]
++fn exact_real_guard_can_fail_after_quantization_and_must_be_rejected() {
++    let old = parent(2, vec![Q, 0, Q / 4, Q / 8]);
++    let observed = batch(&old, vec![Q, 2 * Q]);
++    // The exact guard change is 1/Q - 2/(2Q) = 0. The Q24
++    // increments round to (1, 0), which changes the native logit by 1.
++    let plan = CellHeadEditPlanV1 {
++        parent_head_digest: old.head_digest(),
++        coordinates: vec![
++            CellHeadEditCoordinateV1::Feature(0),
++            CellHeadEditCoordinateV1::Feature(1),
++        ],
++        action_updates: vec![
++            vec![delta(0, 1); 2],
++            vec![delta(1, i128::from(Q)), delta(-1, 2 * i128::from(Q))],
++        ],
++    };
++    assert_eq!(
++        materialize_cell_head_edit_v1(
++            &old,
++            &plan,
++            &[CellHeadEditGuardV1 {
++                batch: &observed,
++                maximum_logit_change_q24: 0
++            }],
++            &[target(&observed)],
++        ),
++        Err(CellHeadEditErrorV1::GuardViolation(0))
++    );
++    let accepted = must(materialize_cell_head_edit_v1(
++        &old,
++        &plan,
++        &[CellHeadEditGuardV1 {
++            batch: &observed,
++            maximum_logit_change_q24: 1,
++        }],
++        &[target(&observed)],
++    ));
++    assert_eq!(
++        accepted.guard_outputs[0].action_logits_q24.as_ref(),
++        &[Q, 1]
++    );
++}
++
++#[test]
++fn score_tolerance_cannot_override_a_changed_guard_action() {
++    let old = parent(1, vec![0, 0, 0, 0]);
++    let observed = batch(&old, vec![Q]);
++    let plan = CellHeadEditPlanV1 {
++        parent_head_digest: old.head_digest(),
++        coordinates: vec![CellHeadEditCoordinateV1::Bias],
++        action_updates: vec![vec![delta(1, i128::from(Q))], vec![delta(0, 1)]],
++    };
++    assert_eq!(
++        materialize_cell_head_edit_v1(
++            &old,
++            &plan,
++            &[CellHeadEditGuardV1 {
++                batch: &observed,
++                maximum_logit_change_q24: 1
++            }],
++            &[target(&observed)],
++        ),
++        Err(CellHeadEditErrorV1::GuardViolation(0))
++    );
++}
++
++#[test]
++fn parent_mask_and_shape_are_checked_before_candidate_construction() {
++    let old = parent(2, vec![Q, 0, 0, 0]);
++    let observed = batch(&old, vec![Q, 0]);
++    let mut plan = CellHeadEditPlanV1 {
++        parent_head_digest: Digest32::of_bytes(b"wrong-parent"),
++        coordinates: vec![CellHeadEditCoordinateV1::Bias],
++        action_updates: vec![vec![delta(1, i128::from(Q))], vec![delta(0, 1)]],
++    };
++    assert_eq!(
++        materialize_cell_head_edit_v1(&old, &plan, &[], &[target(&observed)]),
++        Err(CellHeadEditErrorV1::ParentIdentityMismatch)
++    );
++    plan.parent_head_digest = old.head_digest();
++    plan.coordinates = vec![CellHeadEditCoordinateV1::Feature(0); 2];
++    assert_eq!(
++        materialize_cell_head_edit_v1(&old, &plan, &[], &[target(&observed)]),
++        Err(CellHeadEditErrorV1::InvalidMask)
++    );
++    plan.coordinates = vec![CellHeadEditCoordinateV1::Feature(2)];
++    assert_eq!(
++        materialize_cell_head_edit_v1(&old, &plan, &[], &[target(&observed)]),
++        Err(CellHeadEditErrorV1::InvalidMask)
++    );
++    plan.coordinates = vec![CellHeadEditCoordinateV1::Bias];
++    plan.action_updates.pop();
++    assert_eq!(
++        materialize_cell_head_edit_v1(&old, &plan, &[], &[target(&observed)]),
++        Err(CellHeadEditErrorV1::UpdateShapeMismatch)
++    );
++}
++
++#[test]
++fn subquantum_change_parameter_overflow_and_output_overflow_fail_closed() {
++    let old = parent(1, vec![Q, 0, 0, 0]);
++    let observed = batch(&old, vec![2 * Q]);
++    let mut plan = CellHeadEditPlanV1 {
++        parent_head_digest: old.head_digest(),
++        coordinates: vec![CellHeadEditCoordinateV1::Feature(0)],
++        action_updates: vec![vec![delta(1, 4 * i128::from(Q))], vec![delta(0, 1)]],
++    };
++    assert_eq!(
++        materialize_cell_head_edit_v1(&old, &plan, &[], &[target(&observed)]),
++        Err(CellHeadEditErrorV1::NoQuantizedChange)
++    );
++    plan.action_updates[0][0] = delta(9, 1);
++    assert_eq!(
++        materialize_cell_head_edit_v1(&old, &plan, &[], &[target(&observed)]),
++        Err(CellHeadEditErrorV1::ParameterRange)
++    );
++    plan.action_updates[0][0] = delta(8, 1);
++    assert_eq!(
++        materialize_cell_head_edit_v1(&old, &plan, &[], &[target(&observed)]),
++        Err(CellHeadEditErrorV1::Head(
++            CellHeadError::OutputRangeViolation
++        ))
++    );
++}
++
++#[test]
++fn a_target_requires_actual_native_nonabstention_and_the_declared_margin() {
++    for (uncertainty, action_bias, expected) in [
++        (Q, Q, CellHeadEditErrorV1::TargetViolation(0)),
++        (0, 0, CellHeadEditErrorV1::TargetViolation(0)),
++    ] {
++        let old = parent(1, vec![action_bias, 0, 0, uncertainty]);
++        let observed = batch(&old, vec![Q]);
++        let plan = CellHeadEditPlanV1 {
++            parent_head_digest: old.head_digest(),
++            coordinates: vec![CellHeadEditCoordinateV1::Bias],
++            action_updates: vec![vec![delta(1, i128::from(Q))], vec![delta(0, 1)]],
++        };
++        assert_eq!(
++            materialize_cell_head_edit_v1(
++                &old,
++                &plan,
++                &[],
++                &[CellHeadEditTargetV1 {
++                    batch: &observed,
++                    action_index: 0,
++                    minimum_margin_q24: 2
++                }],
++            ),
++            Err(expected)
++        );
++    }
++}
+diff --git a/codex-rs/hepta-neuron/src/lib.rs b/codex-rs/hepta-neuron/src/lib.rs
+index b6fde72294..12fbaaa80c 100644
+--- a/codex-rs/hepta-neuron/src/lib.rs
++++ b/codex-rs/hepta-neuron/src/lib.rs
+@@ -17,6 +17,7 @@ use codex_hepta_types::StableId;
+ 
+ mod cell_evidence;
+ mod cell_head;
++mod cell_head_edit;
+ mod continuous_time;
+ mod deletion;
+ mod hcsn_pen_phase;
+@@ -50,6 +51,14 @@ pub use cell_head::MAX_CELL_HEAD_INPUT_WIDTH_V1;
+ pub use cell_head::MAX_CELL_HEAD_PARAMS_V1;
+ pub use cell_head::MAX_CELL_HEAD_Q24_V1;
+ pub use cell_head::canonical_cell_head_digest_v1;
++pub use cell_head_edit::CellHeadEditCandidateV1;
++pub use cell_head_edit::CellHeadEditCoordinateV1;
++pub use cell_head_edit::CellHeadEditErrorV1;
++pub use cell_head_edit::CellHeadEditGuardV1;
++pub use cell_head_edit::CellHeadEditPlanV1;
++pub use cell_head_edit::CellHeadEditTargetV1;
++pub use cell_head_edit::ExactCellHeadDeltaV1;
++pub use cell_head_edit::materialize_cell_head_edit_v1;
+ pub use continuous_time::HcsnClockCheckpointV1;
+ pub use continuous_time::HcsnClockIdentityV1;
+ pub use continuous_time::HcsnIntegrationV1;

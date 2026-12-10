@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.native-cellhead-qualification-incidents.v1",
+  "native_experiment_failures": 0,
+  "incidents": [
+    {
+      "kind": "bounded_inventory",
+      "outcome": "first read-only inventory exceeded 150-result guard and failed; narrower binary-only inventory succeeded",
+      "receipt": "materializer_receipts/SCHEMAFIX_INVENTORY_STATUS.json"
+    },
+    {
+      "kind": "local_disk_full",
+      "outcome": "initial archive packing and local receipt save failed with zero free space; two generated zero-byte files removed; only 15 reproducible derived profile copies removed, complete original archive and dataset retained",
+      "receipt_limitation": "the initial local stderr was not saved to disk because the disk was full; the tool transcript retained the failure",
+      "reconciliation": "the already-started remote mkdir job was reconciled with the original idempotency key; no duplicate job"
+    },
+    {
+      "kind": "upload_argument",
+      "outcome": "chunk attempt omitted required expected_version and returned INVALID_ARGUMENT; subsequent create-only binary_write used expected_version=absent and verified full SHA",
+      "receipt": "materializer_receipts/NATIVE_REPAIR_UPLOAD_ATTEMPT1_ERROR.json"
+    },
+    {
+      "kind": "announced_slsqp_size",
+      "outcome": "announced 441849-byte size caused an initial local assertion failure; actual 441841-byte file matched the exact announced SHA and all non-update fields; no upload/native call occurred before correction",
+      "receipt": "materializer_receipts/SLSQP_REQUEST_TRANSFER.json"
+    },
+    {
+      "kind": "read_transport",
+      "outcome": "parallel archive reads encountered closed SSH connection; retained successful version-pinned chunks and completed missing reads serially; full 1866172-byte archive SHA and all 95 logical files then verified",
+      "receipt": "materializer_receipts/NATIVE_EVIDENCE_DOWNLOAD_TRANSPORT_FAILURE.json"
+    }
+  ]
+}
