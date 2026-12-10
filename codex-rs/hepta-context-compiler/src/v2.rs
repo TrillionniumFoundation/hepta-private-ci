@@ -2015,6 +2015,13 @@ impl ContextDeliveryReceiptV2 {
     }
 }
 
+/// The stable identity and observation time for one delivery.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct ContextDeliveryStampV2 {
+    pub delivery_id: StableId,
+    pub observed_unix_ms: u64,
+}
+
 #[allow(
     clippy::too_many_arguments,
     reason = "preserves separate evidence inputs and the public API"
@@ -2029,6 +2036,33 @@ pub fn observe_delivery(
     delivery_verifier: &impl ContextProviderDeliveryVerifierV2,
     observed_unix_ms: u64,
 ) -> Result<ContextDeliveryReceiptV2, ContextCompilerV2Error> {
+    observe_delivery_with_stamp(
+        preparation,
+        attachment,
+        serialization,
+        profile,
+        ContextDeliveryStampV2 {
+            delivery_id,
+            observed_unix_ms,
+        },
+        provider_receipt,
+        delivery_verifier,
+    )
+}
+
+pub fn observe_delivery_with_stamp(
+    preparation: &ContextDeliveryPreparationV2,
+    attachment: &ContextAttachmentV2,
+    serialization: &SerializedContextV2,
+    profile: &ContextModelProfileV2,
+    stamp: ContextDeliveryStampV2,
+    provider_receipt: &ProviderInvocationReceipt,
+    delivery_verifier: &impl ContextProviderDeliveryVerifierV2,
+) -> Result<ContextDeliveryReceiptV2, ContextCompilerV2Error> {
+    let ContextDeliveryStampV2 {
+        delivery_id,
+        observed_unix_ms,
+    } = stamp;
     preparation.validate_for(attachment, serialization, profile)?;
     provider_receipt
         .validate()

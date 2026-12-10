@@ -842,6 +842,20 @@ fn provider_receipt_bound_to_exact_payload_and_pre_dispatch_witness_creates_deli
         25,
     )
     .unwrap_or_else(|error| panic!("valid delivery evidence: {error}"));
+    let typed_delivery = observe_delivery_with_stamp(
+        &preparation,
+        &attachment,
+        &serialization,
+        &profile(),
+        ContextDeliveryStampV2 {
+            delivery_id: id("delivery:1"),
+            observed_unix_ms: 25,
+        },
+        &provider,
+        &delivery_verifier(),
+    )
+    .unwrap_or_else(|error| panic!("valid typed delivery evidence: {error}"));
+    assert_eq!(delivery, typed_delivery);
 
     assert_eq!(
         delivery.disposition(),
