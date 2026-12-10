@@ -123,3 +123,28 @@ python -B -m temporal_flow.verify_artifacts
 
 除了固定的连续时间方程，第 14 节给出 $q'=(2\tanh(R/2)-q)/\tau$ 反馈下有限时域连续解及一阶变分的论证。其中使用有界速度、连续输入、固定初始等待原子、正复位间隙。固定严格正传输时延时可按时间区段延拓。第 14 节的结论独立于有限体积与积分求积器，尚未由独立审阅者复核。
 
+
+## 建议的时变反馈接口
+
+analytic.simulate 与 stream.simulate 的参数及结果相同。通常要一次前向再一次反向时，推荐 analytic.simulate。它复用纯时间与当前点的一维导数缓存，历史上真正依赖两端位置的项按解析公式重建。仅追求最低留存内存时可使用 stream.simulate。最慢的 knot_v2.simulate 保留为独立算法核对。重复对同一轨迹做大量方向变分时，缓存全部导数的代价应重新权衡。
+
+~~~python
+import numpy as np
+from temporal_flow import flow, history, analytic
+
+p = flow.DEFAULT.copy()
+p[5] = .16
+drive = .4 * np.sin(.12 * np.arange(80))
+a = analytic.simulate(p, history.DEFAULT_MASS, -.18, drive)
+seed = np.zeros_like(a.y)
+seed[-1, 2] = 1.
+gp, gw, gq, gx = a.vjp(seed, np.zeros_like(a.q))
+~~~
+
+完整的第 14 轮复现命令为
+
+~~~bash
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -B -m temporal_flow.analytic_qualify replay14.json
+~~~
+
