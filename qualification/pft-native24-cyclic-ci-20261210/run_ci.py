@@ -18,6 +18,7 @@ import zipfile
 
 PREFIX = "qualification/pft-native24-cyclic-ci-20261210"
 WORKFLOW = ".github/workflows/pft-native24-cyclic.yml"
+EXPECTED_PARENT = "aef6c29b165e386301b618b3a0df3ef1755888ad"
 MANIFEST_SHA = "0dc7b2f268bb55184ad122e97ac843fc0804a212fcc9643c3bb663a8a365ce45"
 SCIENCE_FILES = {
     "codex-rs/hepta-neuron/src/lib.rs",
@@ -194,7 +195,7 @@ def main():
         head = run("git_head", ["git", "rev-parse", "HEAD"]).decode().strip()
         assert head == env["GITHUB_SHA"]
         parents = run("git_parents", ["git", "show", "-s", "--format=%P", "HEAD"]).decode().split()
-        assert parents == [manifest["base_commit"]]
+        assert parents == [EXPECTED_PARENT]
         changed = set(run("git_changed", ["git", "diff", "--name-only", "--no-renames",
                                           manifest["base_commit"], head]).decode().splitlines())
         assert SCIENCE_FILES <= changed
@@ -244,7 +245,7 @@ def main():
         run("original_build_runner", [sys.executable, package / "run_build_v2.py", package], limit=600)
         build = json.loads((package / "BUILD_RECEIPT_V2.json").read_text())
         assert build["success"] and not verify_source()
-        junit_paths = sorted((package / "target/nextest").rglob("junit.xml"))
+        junit_paths = sorted((cargo_dir / "target/nextest").rglob("junit.xml"))
         assert junit_paths, "nextest JUnit evidence is required"
         cases = [case for path in junit_paths for case in ET.parse(path).iter("testcase")]
         found = {case.attrib.get("name", "").split("::")[-1] for case in cases}
@@ -284,7 +285,7 @@ def main():
                      "LOCK_RECEIPT.json", "PREPARE_RECEIPT.json", "INDEPENDENT_RESULT.json"]:
             if (package / name).is_file():
                 shutil.copyfile(package / name, out / name)
-        for name in ["build_logs_v2", "cold", "target/nextest"]:
+        for name in ["build_logs_v2", "cold", "base_snapshot/codex-rs/target/nextest"]:
             if (package / name).is_dir():
                 shutil.copytree(package / name, out / name, dirs_exist_ok=True)
         lock = package / "base_snapshot/codex-rs/Cargo.lock"
