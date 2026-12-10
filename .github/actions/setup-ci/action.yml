@@ -79,10 +79,45 @@ runs:
     - name: Install DotSlash
       uses: facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a # v2
 
-    - name: Install just
+    - name: Install just (Unix)
+      if: runner.os != 'Windows'
       uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532 # v2.62.49
       with:
         tool: just@1.51.0
+
+    # The Windows image does not always include unzip in Git Bash. Use the
+    # native extractor and keep the same pinned, verified just release.
+    - name: Install just (Windows)
+      if: runner.os == 'Windows'
+      shell: pwsh
+      run: |
+        $ErrorActionPreference = 'Stop'
+        $version = '1.51.0'
+        switch ($env:RUNNER_ARCH) {
+          X64 {
+            $target = 'x86_64-pc-windows-msvc'
+            $sha256 = '09d1138b6845e73f04bff5e26be3f57663bddca25e36fe6241d28a5aa310b64e'
+          }
+          ARM64 {
+            $target = 'aarch64-pc-windows-msvc'
+            $sha256 = '12bf56b5b3463e20a1dbb61e3d14748efaefb49231223ef465fbec4d442e2d20'
+          }
+          default { throw "Unsupported Windows runner architecture: $env:RUNNER_ARCH" }
+        }
+        $asset = "just-$version-$target.zip"
+        $destination = Join-Path $env:RUNNER_TEMP "just-$version-$target"
+        $archive = "$destination.zip"
+        Invoke-WebRequest -Uri "https://github.com/casey/just/releases/download/$version/$asset" -OutFile $archive
+        if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ine $sha256) {
+          throw "Unexpected SHA-256 for $asset"
+        }
+        Expand-Archive -LiteralPath $archive -DestinationPath $destination -Force
+        $executable = Join-Path $destination 'just.exe'
+        $installedVersion = & $executable --version
+        if ($LASTEXITCODE -ne 0 -or $installedVersion -ne "just $version") {
+          throw "Unexpected just version in $asset"
+        }
+        Add-Content -LiteralPath $env:GITHUB_PATH -Value $destination
 
     # Some integration tests spawn DotSlash from a stable system path rather
     # than inheriting the action-local PATH entry.
