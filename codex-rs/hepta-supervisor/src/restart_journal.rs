@@ -1,7 +1,6 @@
 use std::fs::File;
 use std::fs::OpenOptions;
 use std::io::ErrorKind;
-use std::io::Write;
 use std::path::Path;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
@@ -302,9 +301,12 @@ fn write_record(run_root: &Path, record: RestartRecord) -> Result<(), Supervisor
     write_record_with_io(
         run_root,
         record,
-        crate::durable_publish::publish,
+        |staging, destination| {
+            crate::durable_publish::publish_at(staging, destination, "restart_journal")
+        },
         |file, parent| {
-            file.sync_all()?;
+            crate::durability::sync_all(file, "restart_journal")?;
+            crate::durability::check("restart_journal", "directory_sync")?;
             parent.sync_all()
         },
     )
@@ -362,13 +364,16 @@ fn write_record_with_io(
         options.mode(0o600);
     }
     let mut file = options.open(&temp_path)?;
-    file.write_all(&bytes)?;
-    file.sync_all()?;
-    drop(file);
-    if let Err(error) = publish(&temp_path, &final_path) {
+    let result = (|| {
+        crate::durability::write_all(&mut file, &bytes, "restart_journal")?;
+        crate::durability::sync_all(&file, "restart_journal")?;
+        drop(file);
+        publish(&temp_path, &final_path)
+    })();
+    if result.is_err() {
         let _ = std::fs::remove_file(&temp_path);
-        return Err(error.into());
     }
+    result?;
     Ok(())
 }
 

@@ -165,6 +165,13 @@ fn release_transaction_and_restart_record_never_report_success_without_durabilit
             .is_none()
     );
 
+    assert_eq!(
+        std::fs::read_dir(restart_dir.path())
+            .expect("list failed initial restart")
+            .count(),
+        0
+    );
+
     claim_restart(
         restart_dir.path(),
         3,
@@ -187,6 +194,42 @@ fn release_transaction_and_restart_record_never_report_success_without_durabilit
         .expect("previously completed budget");
     assert_eq!(recovered.attempts, 1);
     assert!(recovered.pending.is_none());
+    assert_eq!(
+        std::fs::read_dir(restart_dir.path())
+            .expect("list preserved restart")
+            .count(),
+        1
+    );
+}
+
+#[test]
+fn release_transaction_write_failures_preserve_predecessor_and_remove_staging() {
+    for (point, kind) in [
+        ("release_transaction.file_write", ErrorKind::StorageFull),
+        ("release_transaction.file_sync", ErrorKind::Other),
+        ("release_transaction.rename", ErrorKind::Other),
+    ] {
+        let dir = tempfile::tempdir().expect("temporary transaction directory");
+        let prepared = transaction(ReleaseTransactionPhase::Prepared);
+        write_release_transaction(dir.path(), &prepared).expect("write predecessor");
+        let draining = prepared
+            .with_phase(ReleaseTransactionPhase::Draining)
+            .expect("draining");
+        let result = with_qualification_fault(point, kind, || {
+            write_release_transaction(dir.path(), &draining)
+        });
+        assert!(result.is_err(), "{point} must fail");
+        assert_eq!(
+            read_release_transaction(dir.path()).expect("read predecessor"),
+            Some(prepared)
+        );
+        assert_eq!(
+            std::fs::read_dir(dir.path())
+                .expect("list preserved transaction")
+                .count(),
+            1
+        );
+    }
 }
 
 #[test]
