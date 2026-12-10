@@ -5,6 +5,10 @@ name = "codex-hepta-infer-worker-host"
 version.workspace = true
 publish = false
 
+[features]
+# This driver boundary is not part of the default product runtime.
+experimental-local-model = []
+
 [lib]
 name = "codex_hepta_infer_worker_host"
 path = "src/lib.rs"

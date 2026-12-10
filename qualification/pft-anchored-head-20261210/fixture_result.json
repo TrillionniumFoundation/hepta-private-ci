@@ -1,0 +1,124 @@
+{
+  "schema": "pft.anchored-head-arithmetic-fixtures.v1",
+  "passed": true,
+  "counts": {
+    "oracle_cases": 8192,
+    "rounded_overflow_cases": 4,
+    "midpoint_ties": 1536,
+    "rejected_invalid_inputs": 13,
+    "exact_fixture_terms": 3584,
+    "partial_payload_bytes_simulated": 852
+  },
+  "original_saved_bound": {
+    "numerator": "18958680061",
+    "denominator": "4503599627370496",
+    "two_R_strictly_below_1e_4": true,
+    "R_strictly_below_two_to_minus_17": true
+  },
+  "demonstrated_sequential_float32_sum_of_zero_exact_sum": -1,
+  "extreme_local_integer_bits": 563,
+  "examples": [
+    {
+      "base_word": 0,
+      "sign": -1,
+      "linear_word": 3062710480,
+      "deadzone_word": 0
+    },
+    {
+      "base_word": 0,
+      "sign": 1,
+      "linear_word": 915226832,
+      "deadzone_word": 0
+    },
+    {
+      "base_word": 2147483648,
+      "sign": -1,
+      "linear_word": 3062710480,
+      "deadzone_word": 2147483648
+    },
+    {
+      "base_word": 2147483648,
+      "sign": 1,
+      "linear_word": 915226832,
+      "deadzone_word": 2147483648
+    },
+    {
+      "base_word": 1065353216,
+      "sign": -1,
+      "linear_word": 1065353145,
+      "deadzone_word": 1065353216
+    },
+    {
+      "base_word": 1065353216,
+      "sign": 1,
+      "linear_word": 1065353251,
+      "deadzone_word": 1065353216
+    },
+    {
+      "base_word": 3212836864,
+      "sign": -1,
+      "linear_word": 3212836899,
+      "deadzone_word": 3212836864
+    },
+    {
+      "base_word": 3212836864,
+      "sign": 1,
+      "linear_word": 3212836793,
+      "deadzone_word": 3212836864
+    },
+    {
+      "base_word": 1124073472,
+      "sign": -1,
+      "linear_word": 1124073471,
+      "deadzone_word": 1124073472
+    },
+    {
+      "base_word": 1124073472,
+      "sign": 1,
+      "linear_word": 1124073472,
+      "deadzone_word": 1124073472
+    },
+    {
+      "base_word": 3271557120,
+      "sign": -1,
+      "linear_word": 3271557120,
+      "deadzone_word": 3271557120
+    },
+    {
+      "base_word": 3271557120,
+      "sign": 1,
+      "linear_word": 3271557119,
+      "deadzone_word": 3271557120
+    },
+    {
+      "base_word": 1149681664,
+      "sign": -1,
+      "linear_word": 1149681664,
+      "deadzone_word": 1149681664
+    },
+    {
+      "base_word": 1149681664,
+      "sign": 1,
+      "linear_word": 1149681664,
+      "deadzone_word": 1149681664
+    },
+    {
+      "base_word": 3297165312,
+      "sign": -1,
+      "linear_word": 3297165312,
+      "deadzone_word": 3297165312
+    },
+    {
+      "base_word": 3297165312,
+      "sign": 1,
+      "linear_word": 3297165312,
+      "deadzone_word": 3297165312
+    }
+  ],
+  "new_models": 0,
+  "new_model_forwards": 0,
+  "new_qr_or_svd": 0,
+  "new_bp": 0,
+  "physical_transmissions": 0,
+  "scope": "Arithmetic fixtures only. The saved maximum is an input, not a replay of the original 36x36 arrays."
+}
