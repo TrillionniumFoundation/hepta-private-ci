@@ -4,6 +4,7 @@
 use std::path::PathBuf;
 use std::sync::Mutex as StdMutex;
 
+use anyhow::Context as _;
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
 use codex_hepta_fleet::AgentManifest;
@@ -119,7 +120,7 @@ impl ManagedProcess for ObservedProcess {
             .lifecycle;
         self.observed
             .lock()
-            .expect("drain evidence lock")
+            .map_err(|_| error("drain evidence lock poisoned".to_string()))?
             .push(DrainEvidence {
                 intent,
                 transaction,
@@ -153,39 +154,39 @@ struct Fixture {
 }
 
 impl Fixture {
-    async fn new(behavior: DrainBehavior) -> Self {
-        let temporary = tempfile::tempdir().expect("temporary fleet");
-        let root = HeptaFleetRoot::parse(temporary.path().join("fleet")).expect("fleet root");
-        let registry = FleetRegistry::initialize(root.clone()).expect("registry");
-        let instance =
-            SingleInstanceLock::acquire(registry.layout().supervisor_lock()).expect("fleet lock");
+    async fn new(behavior: DrainBehavior) -> anyhow::Result<Self> {
+        let temporary = tempfile::tempdir().context("temporary fleet")?;
+        let root = HeptaFleetRoot::parse(temporary.path().join("fleet")).context("fleet root")?;
+        let registry = FleetRegistry::initialize(root.clone()).context("registry")?;
+        let instance = SingleInstanceLock::acquire(registry.layout().supervisor_lock())
+            .context("fleet lock")?;
         let workspace = temporary.path().join("workspace");
-        std::fs::create_dir(&workspace).expect("workspace");
-        let agent_id = AgentId::parse(AGENT_ID).expect("AgentId");
+        std::fs::create_dir(&workspace).context("workspace")?;
+        let agent_id = AgentId::parse(AGENT_ID).context("AgentId")?;
         let record = registry
             .register(
                 AgentManifest::new(
                     agent_id.clone(),
-                    WorkspaceBinding::new(workspace.canonicalize().expect("workspace"), &root)
-                        .expect("binding"),
+                    WorkspaceBinding::new(workspace.canonicalize().context("workspace")?, &root)
+                        .context("binding")?,
                     ResourceBudget::local_default(),
                 )
-                .expect("manifest"),
+                .context("manifest")?,
             )
-            .expect("register");
+            .context("register")?;
         for (name, bytes) in [
             ("signed-source", b"#!/bin/sh\nexit 0\n".as_slice()),
             ("signed-target", b"#!/bin/sh\nexit 1\n".as_slice()),
         ] {
             let program = temporary.path().join(name);
-            std::fs::write(&program, bytes).expect("release source bytes");
-            let release_id = ReleaseId::parse(name).expect("release ID");
+            std::fs::write(&program, bytes).context("release source bytes")?;
+            let release_id = ReleaseId::parse(name).context("release ID")?;
             registry
                 .install_release(release_id.clone(), &program, Vec::new())
-                .expect("install immutable release");
+                .context("install immutable release")?;
             registry
                 .allow_release(&agent_id, &release_id)
-                .expect("admit release");
+                .context("admit release")?;
         }
         let observed = Arc::new(StdMutex::new(Vec::new()));
         let driver = ObservedDriver {
@@ -196,25 +197,25 @@ impl Fixture {
         let config = SupervisorConfig::local_default();
         let now = Instant::now();
         let (mut supervisor, recovered) =
-            Supervisor::recover(registry.clone(), driver, config, now).expect("recover");
+            Supervisor::recover(registry.clone(), driver, config, now).context("recover")?;
         assert_eq!(recovered, TickReport::default());
         let release = registry
             .resolve_release(
                 &agent_id,
-                &ReleaseId::parse("signed-source").expect("source"),
+                &ReleaseId::parse("signed-source").context("source")?,
             )
-            .expect("resolve current release");
+            .context("resolve current release")?;
         supervisor
             .start_release(
                 &agent_id,
-                AgentRelease::try_from(release).expect("release"),
+                AgentRelease::try_from(release).context("release")?,
                 now,
             )
-            .expect("start");
+            .context("start")?;
         assert_eq!(supervisor.tick(now), TickReport::default());
         let control_revision = supervisor
             .snapshot(&agent_id)
-            .expect("snapshot")
+            .context("snapshot")?
             .control_revision;
 
         let now_seconds = unix_seconds_now();
@@ -232,23 +233,23 @@ impl Fixture {
                     /*generation*/ 1,
                     codex_hepta_contracts::Sha256Digest::for_bytes(b"signed-outcome-fence"),
                 )
-                .expect("trajectory event"),
+                .context("trajectory event")?,
             )
-            .expect("trajectory append");
+            .context("trajectory append")?;
         qualification
             .evaluate_trajectory("signed-outcome-trajectory")
-            .expect("trajectory evaluation");
+            .context("trajectory evaluation")?;
         let artifact = qualification
             .propose_artifact(
                 "signed-outcome-artifact",
                 "signed-outcome-trajectory",
                 /*generation*/ 1,
             )
-            .expect("qualified artifact");
+            .context("qualified artifact")?;
         // Two independent fixture authorities are pinned out of band. The
         // supervisor receives verifiers, never either signing key.
         let h7 = H7ArtifactSigner::from_seed("fixture-h7", /*signer_epoch*/ 1, [7; 32])
-            .expect("H7 authority");
+            .context("H7 authority")?;
         let envelope = h7
             .sign(
                 &artifact,
@@ -259,31 +260,32 @@ impl Fixture {
                 now_seconds,
                 now_seconds + 600,
             )
-            .expect("H7 envelope");
+            .context("H7 envelope")?;
         let issuer = H7H89ProductionGrantSigner::from_seed(
             "fixture-operator",
             /*signer_epoch*/ 4,
             [9; 32],
         )
-        .expect("operator authority");
+        .context("operator authority")?;
         let verifier = H7H89ProductionGrantVerifier::new_with_h7_verifier(
             issuer.signer_id(),
             issuer.signer_epoch(),
             issuer.verifying_key(),
             h7.verifier(),
         )
-        .expect("pinned verifiers");
+        .context("pinned verifiers")?;
         let state = Arc::new(DaemonState {
             registry,
             supervisor: Mutex::new(supervisor),
-            supervisor_epoch: SupervisorEpoch::parse(EPOCH).expect("daemon epoch"),
+            supervisor_epoch: SupervisorEpoch::parse(EPOCH)
+                .map_err(|error| anyhow::anyhow!("daemon epoch: {error}"))?,
             production_grant_verifier: Some(verifier),
             observed_faults: AtomicU64::default(),
             _instance: instance,
         });
         let before = agent_status(&state, &agent_id)
             .await
-            .expect("current status");
+            .context("current status")?;
         assert_eq!(before.lifecycle, AgentLifecycle::Running);
         let grant = issuer
             .sign(
@@ -298,8 +300,8 @@ impl Fixture {
                 now_seconds,
                 now_seconds + 600,
             )
-            .expect("independent production grant");
-        Self {
+            .context("independent production grant")?;
+        Ok(Self {
             temporary: Some(temporary),
             state,
             before,
@@ -307,7 +309,7 @@ impl Fixture {
             envelope,
             run_root: record.layout.run_root().to_path_buf(),
             observed,
-        }
+        })
     }
 
     async fn invoke(&self, grant: H7H89ProductionGrant) -> SupervisordPayload {
@@ -322,9 +324,16 @@ impl Fixture {
         .await
     }
 
-    fn observe(&self, payload: &SupervisordPayload) -> Option<SignedSupervisorIntent> {
-        let intent = read_intent(&self.run_root).expect("read actual signed journal");
-        let calls = self.observed.lock().expect("drain evidence lock").len();
+    fn observe(
+        &self,
+        payload: &SupervisordPayload,
+    ) -> anyhow::Result<Option<SignedSupervisorIntent>> {
+        let intent = read_intent(&self.run_root).context("read actual signed journal")?;
+        let calls = self
+            .observed
+            .lock()
+            .map_err(|_| anyhow::anyhow!("drain evidence lock poisoned"))?
+            .len();
         let code = match payload {
             SupervisordPayload::Error { code, .. } => code.as_str(),
             SupervisordPayload::MutationAccepted { .. } => "mutation_accepted",
@@ -334,7 +343,7 @@ impl Fixture {
             "SIGNED_OUTCOME_OBSERVATION code={code} intent={:?} driver_calls={calls}",
             intent.as_ref().map(|value| value.status)
         );
-        intent
+        Ok(intent)
     }
 }
 
@@ -350,14 +359,16 @@ impl Drop for Fixture {
 }
 
 #[tokio::test]
-async fn signed_upgrade_reaches_durable_queue_with_current_borrowed_slot() {
-    let fixture = Fixture::new(DrainBehavior::Accept).await;
+async fn signed_upgrade_reaches_durable_queue_with_current_borrowed_slot() -> anyhow::Result<()> {
+    let fixture = Fixture::new(DrainBehavior::Accept).await?;
     let payload = fixture.invoke(fixture.grant.clone()).await;
-    let intent = fixture.observe(&payload).expect("durable queued intent");
+    let intent = fixture
+        .observe(&payload)?
+        .context("durable queued intent")?;
     let evidence = fixture
         .observed
         .lock()
-        .expect("drain evidence lock")
+        .map_err(|_| anyhow::anyhow!("drain evidence lock poisoned"))?
         .clone();
     assert_eq!(evidence.len(), 1);
     assert_eq!(
@@ -369,19 +380,19 @@ async fn signed_upgrade_reaches_durable_queue_with_current_borrowed_slot() {
         evidence[0]
             .intent
             .with_status(SignedIntentStatus::Queued)
-            .expect("queued expectation")
+            .context("queued expectation")?
     );
     let post = agent_status(&fixture.state, &fixture.before.agent_id)
         .await
-        .expect("post status");
+        .context("post status")?;
     let owner_state = fixture
         .state
         .supervisor
         .lock()
         .await
         .production_mutation_state(&fixture.before.agent_id)
-        .expect("owner state")
-        .expect("intent");
+        .context("owner state")?
+        .context("intent")?;
     assert_eq!(owner_state.receipt.status, ProductionMutationStatus::Queued);
     assert_eq!(
         payload,
@@ -392,17 +403,21 @@ async fn signed_upgrade_reaches_durable_queue_with_current_borrowed_slot() {
             production_receipt: Some(owner_state.receipt),
         }
     );
+    Ok(())
 }
 
 #[tokio::test]
-async fn signed_upgrade_driver_failure_after_prepared_reports_indeterminate() {
-    let fixture = Fixture::new(DrainBehavior::FailAfterDurableAdmission).await;
+async fn signed_upgrade_driver_failure_after_prepared_reports_indeterminate() -> anyhow::Result<()>
+{
+    let fixture = Fixture::new(DrainBehavior::FailAfterDurableAdmission).await?;
     let payload = fixture.invoke(fixture.grant.clone()).await;
-    let intent = fixture.observe(&payload).expect("durable failure intent");
+    let intent = fixture
+        .observe(&payload)?
+        .context("durable failure intent")?;
     let evidence = fixture
         .observed
         .lock()
-        .expect("drain evidence lock")
+        .map_err(|_| anyhow::anyhow!("drain evidence lock poisoned"))?
         .clone();
     assert_eq!(evidence.len(), 1);
     assert_eq!(
@@ -424,11 +439,11 @@ async fn signed_upgrade_driver_failure_after_prepared_reports_indeterminate() {
         evidence[0]
             .intent
             .with_status(SignedIntentStatus::RecoveryRequired)
-            .expect("recovery expectation")
+            .context("recovery expectation")?
     );
     let post = agent_status(&fixture.state, &fixture.before.agent_id)
         .await
-        .expect("post status");
+        .context("post status")?;
     assert_eq!(
         payload,
         SupervisordPayload::Error {
@@ -448,22 +463,27 @@ async fn signed_upgrade_driver_failure_after_prepared_reports_indeterminate() {
         }
     );
     assert_eq!(
-        fixture.observed.lock().expect("drain evidence lock").len(),
+        fixture
+            .observed
+            .lock()
+            .map_err(|_| anyhow::anyhow!("drain evidence lock poisoned"))?
+            .len(),
         1
     );
+    Ok(())
 }
 
 #[tokio::test]
-async fn rejected_signed_grant_does_not_publish_or_advance_control() {
-    let fixture = Fixture::new(DrainBehavior::FailAfterDurableAdmission).await;
+async fn rejected_signed_grant_does_not_publish_or_advance_control() -> anyhow::Result<()> {
+    let fixture = Fixture::new(DrainBehavior::FailAfterDurableAdmission).await?;
     let mut invalid = fixture.grant.clone();
     invalid.signature_base64 = STANDARD.encode([0_u8; 64]);
     let payload = fixture.invoke(invalid).await;
-    assert_eq!(fixture.observe(&payload), None);
+    assert_eq!(fixture.observe(&payload)?, None);
     assert_eq!(
         agent_status(&fixture.state, &fixture.before.agent_id)
             .await
-            .expect("status"),
+            .context("status")?,
         fixture.before
     );
     assert_eq!(
@@ -478,23 +498,24 @@ async fn rejected_signed_grant_does_not_publish_or_advance_control() {
         fixture
             .observed
             .lock()
-            .expect("drain evidence lock")
+            .map_err(|_| anyhow::anyhow!("drain evidence lock poisoned"))?
             .is_empty()
     );
+    Ok(())
 }
 
 #[tokio::test]
-async fn unreadable_existing_signed_intent_preserves_indeterminate_outcome() {
-    let fixture = Fixture::new(DrainBehavior::Accept).await;
+async fn unreadable_existing_signed_intent_preserves_indeterminate_outcome() -> anyhow::Result<()> {
+    let fixture = Fixture::new(DrainBehavior::Accept).await?;
     let path = fixture
         .run_root
         .join(crate::signed_intent::SIGNED_INTENT_FILE);
     let unavailable_history = b"incomplete existing signed intent";
-    std::fs::write(&path, unavailable_history).expect("inject unreadable prior witness");
+    std::fs::write(&path, unavailable_history).context("inject unreadable prior witness")?;
     let payload = fixture.invoke(fixture.grant.clone()).await;
     assert!(read_intent(&fixture.run_root).is_err());
     assert_eq!(
-        std::fs::read(&path).expect("retain prior witness"),
+        std::fs::read(&path).context("retain prior witness")?,
         unavailable_history
     );
     assert_eq!(
@@ -509,7 +530,8 @@ async fn unreadable_existing_signed_intent_preserves_indeterminate_outcome() {
         fixture
             .observed
             .lock()
-            .expect("drain evidence lock")
+            .map_err(|_| anyhow::anyhow!("drain evidence lock poisoned"))?
             .is_empty()
     );
+    Ok(())
 }
