@@ -141,10 +141,9 @@ fn signed_intent_directory_sync_failure_keeps_valid_published_head() {
     let queued = prepared
         .with_status(SignedIntentStatus::Queued)
         .expect("queued");
-    let result =
-        with_qualification_fault("signed_intent.directory_sync", ErrorKind::Other, || {
-            write_intent(dir.path(), &queued)
-        });
+    let result = with_qualification_fault("signed_intent.directory_sync", ErrorKind::Other, || {
+        write_intent(dir.path(), &queued)
+    });
     assert!(result.is_err());
     assert_eq!(
         read_intent(dir.path()).expect("read valid head"),
