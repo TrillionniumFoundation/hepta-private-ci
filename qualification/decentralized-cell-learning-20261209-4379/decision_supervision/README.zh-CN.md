@@ -2,11 +2,11 @@
 
 ## 当前资格范围
 
-本目录保存一个待实际编译验证的小型 Rust 组件。当前待运行的精确输入为 **`SOURCE_FREEZE_V2.json` 与 `INTEGRATION_V2.patch`**；`SOURCE_FREEZE.json`、`INTEGRATION.patch` 保留未执行初稿的完整身份，不是当前运行选择。此说明本身不报告测试成功。
+本目录的小型 Rust 组件已经在固定 Linux 源码工作区完成实际验证：**五个新测试全部通过，scoped fix 和原 just fmt 均 exit 0**。实际测试输入为 `SOURCE_FREEZE_V2.json` 与 `INTEGRATION_V2.patch`；当前格式化后的源码身份和回执见 `EXECUTED_QUALIFICATION.json`，可应用当前补丁为 `INTEGRATION_FORMATTED.patch`。`SOURCE_FREEZE.json`、`INTEGRATION.patch` 保留未执行初稿的完整身份。
 
 原 `LedgerWriter::freeze_dataset` 需要真实 outcome watermark。动作模仿的数据可以先于最终反馈存在，因此新增接口 `read_current_learning_decisions_v1(maximum_records)` 在同一个既有 owner 内构造有界的只读视图。它只选择当前 objective 下活跃的 `AuthenticatedDecisionV2`，按原 ledger sequence 排序，不制造 Outcome 或奖励数值，不更改任何 reward dataset 的准入条件。
 
-私有的 `OwnerLearningDecisionV1` 将输入承诺与教师标签分开。输入只有既有 run snapshot、objective、policy、candidate IDs 和完整性承诺；教师 chosen action、精确 chosen propensity、postdecision support 和事件身份留在标签或 lineage 一侧。这里没有构造未选择动作的概率，也没有把 digest 当成正文特征。
+私有的 `OwnerLearningDecisionV1` 将输入承诺与教师标签分开。输入只有既有 run snapshot、objective、policy、candidate IDs 和完整性承诺；教师 chosen action、精确 chosen propensity、postdecision support 和事件身份留在标签或 lineage 一侧。这里没有构造未选择动作的概率，也没有把 digest 当成正文特征。 原 V2 Decision 的准入仍要求一个经签名且非零的 chosen propensity 字段；它是否等于真实行为概率另由 producer/source 合同支持。这个只读视图没有新增外部 teacher 的 unknown-propensity 记录类型。无法取得外部 agent 的真实行为概率时，不得为了进入该 ledger 把它填成 1；一般纯 BC 采集仍需独立、明确表示 Unknown 的监督来源合同。
 
 私有的 `OwnerLearningDecisionProjectionV1` 绑定逻辑 ledger identity、trust distribution 与 generation、objective、完整 frontier / witness 以及最大历史记录数。所有历史记录都计入 1..4096 的上界，超出就拒绝，不取前若干条冒称完整数据集。任何 ledger 追加、信任分布变化或来源失活都使旧视图不能通过当前性复核。
 
@@ -18,7 +18,7 @@
 
 目录额外保存的三个 Cargo.toml 是已发布 Episode 包中相同的原始 workspace / crate 清单，只供原格式化脚本恢复 Rust 2024 edition 上下文；这份有限源码快照不是一个可以独立 cargo build 的完整 workspace，真实编译仍使用上述隔离工作区。身份见 FORMAT_CONTEXT_ORIGIN.json。
 
-改动不涉及 Cargo 依赖、锁文件、原 reward freeze、原签名角色或任何 HIA 分支。发布路径仍只有本 qualification 目录；实际验证在隔离的精确源码工作区完成，未来结果须另外保存输入身份、命令、退出码和原始日志。
+改动不涉及 Cargo 依赖、锁文件、原 reward freeze、原签名角色或任何 HIA 分支。发布路径仍只有本 qualification 目录；实际验证在隔离的精确源码工作区完成，实际输入身份、命令、退出码和原始日志已保存于完整执行归档与 execution_receipts/。
 
 ## 五个针对性验证
 
@@ -28,7 +28,7 @@
 4. 在一个合法混合反馈 fixture 中，原 unlearning owner 撤回 Decision 后，旧视图失效且重建视图不再包含它。该测试使用的真实 terminal fixture 只服务原 unlearning API 的合同，不用于让第一个纯 Decision 测试通过。
 5. 整个 ledger 超过指定上限时拒绝，即使 eligible Decision 的数量没有增加；不静默截断。
 
-计划只运行这五项新测试：`just test -p codex-hepta-learning-ledger -E 'test(decision_supervision)'`，随后按仓库要求执行该 crate 的 fix 和格式化。不会为此重复先前 438 项或新增的九项 Agentd 测试。
+实际只运行了这五项新测试：`just test -p codex-hepta-learning-ledger -E 'test(decision_supervision)'`，随后按仓库要求执行该 crate 的 fix 和格式化。nextest 共 5 passed、145 skipped，过滤跳过不记作通过；没有重复先前 438 项或新增的九项 Agentd 测试，也没有在 fix/fmt 后重跑测试。四份源字节全不变；仅测试文件由原 rustfmt 换行，字符串、注释与所有非空白 token 保持。23 份既有源码 SHA 护栏保持，没有无关文件改动。
 
 ## 与完整在线学习仍有的距离
 

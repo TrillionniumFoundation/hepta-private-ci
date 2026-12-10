@@ -44,7 +44,10 @@ fn decision_supervision_reads_before_any_outcome_without_faking_reward_receipt()
             .iter()
             .map(OwnerLearningDecisionV1::decision_event_digest)
             .collect::<Vec<_>>(),
-        records.iter().map(|record| record.event_digest).collect::<Vec<_>>()
+        records
+            .iter()
+            .map(|record| record.event_digest)
+            .collect::<Vec<_>>()
     );
     for (row, original) in projection.decisions().iter().zip(&records) {
         assert_eq!(
@@ -66,7 +69,10 @@ fn decision_supervision_keeps_teacher_action_and_support_out_of_input() -> TestR
     let rows = projection.decisions();
     assert_eq!(rows[0].input(), rows[1].input());
     assert_ne!(rows[0].teacher_decision(), rows[1].teacher_decision());
-    assert_ne!(rows[0].decision_event_digest(), rows[1].decision_event_digest());
+    assert_ne!(
+        rows[0].decision_event_digest(),
+        rows[1].decision_event_digest()
+    );
     Ok(())
 }
 
@@ -88,7 +94,11 @@ fn decision_supervision_invalidates_after_append_and_trust_rotation() -> TestRes
     assert_eq!(current.decisions(), old.decisions());
     rotate_objective(&mut writer, digest("different-objective"))?;
     assert!(current.revalidate(&writer).is_err());
-    assert!(writer.read_current_learning_decisions_v1(/*maximum_records*/ 64).is_err());
+    assert!(
+        writer
+            .read_current_learning_decisions_v1(/*maximum_records*/ 64)
+            .is_err()
+    );
     Ok(())
 }
 
@@ -135,14 +145,22 @@ fn decision_supervision_rebuild_omits_decision_revoked_by_original_owner() -> Te
 fn decision_supervision_bounds_the_complete_ledger_instead_of_truncating() -> TestResult {
     let fixture = Fixture::new();
     let mut writer = fixture.writer();
-    assert!(writer.read_current_learning_decisions_v1(/*maximum_records*/ 2).is_err());
+    assert!(
+        writer
+            .read_current_learning_decisions_v1(/*maximum_records*/ 2)
+            .is_err()
+    );
     append_only_decision(&mut writer, "a", "action")?;
     append_only_decision(&mut writer, "b", "abstain")?;
     let bounded = writer.read_current_learning_decisions_v1(/*maximum_records*/ 2)?;
     assert_eq!(bounded.decisions().len(), 2);
     append_retrieval(&mut writer)?;
     assert!(bounded.revalidate(&writer).is_err());
-    assert!(writer.read_current_learning_decisions_v1(/*maximum_records*/ 2).is_err());
+    assert!(
+        writer
+            .read_current_learning_decisions_v1(/*maximum_records*/ 2)
+            .is_err()
+    );
     let complete = writer.read_current_learning_decisions_v1(/*maximum_records*/ 3)?;
     assert_eq!(complete.decisions(), bounded.decisions());
     Ok(())
