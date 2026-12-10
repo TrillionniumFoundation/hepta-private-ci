@@ -44,6 +44,7 @@ mod runtime_types;
 mod shared_encoder;
 mod sparse;
 mod task_head_native;
+mod weight_edit;
 mod witness;
 
 pub use cell_evidence::CellEvidenceError;
@@ -232,6 +233,16 @@ pub use task_head_native::LoadedTaskHeadV1;
 pub use task_head_native::TaskFeatureIdentityV1;
 pub use task_head_native::TaskHeadError;
 pub use task_head_native::TaskPredictionV1;
+pub use weight_edit::AffineEditConstraintV1;
+pub use weight_edit::AffineEditGoalV1;
+pub use weight_edit::CompiledAffineEditV1;
+pub use weight_edit::FrozenAffineHeadV1;
+pub use weight_edit::WeightDecoderV1;
+pub use weight_edit::WeightEditBindingV1;
+pub use weight_edit::WeightEditErrorV1;
+pub use weight_edit::WeightOutputGroupV1;
+pub use weight_edit::WeightTargetV1;
+pub use weight_edit::compile_affine_weight_edit_v1;
 pub use witness::FileAnchorWitnessStore;
 
 const MAX_FEATURES: usize = 4_096;
