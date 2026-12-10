@@ -221,4 +221,3 @@ test("bridge requires a narrow module-port shape and does not expose the port", 
   const bridge = createAuthorityFreeAgentdBridge(fakePort());
   assert.equal(Object.keys(bridge).sort().join(","), "readRuntime,submitProposal");
 });
-
