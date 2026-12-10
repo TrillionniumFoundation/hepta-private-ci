@@ -35,6 +35,10 @@ function validate(assets,load){
  }
  insist(additions[1].guardMaxAbs<1e-6&&clip.trace.length===33&&clip.trace.every(s=>s.accepted>=s.required-1e-8),"protected response");
  insist(clip.results.pool.accepted.maximum<=clip.G&&clip.results.pool.accepted.positive>0,"clipping and residual error");
+ const field=data("field.json"),route=data("route.json"),calibration=data("calibrate.json");
+ insist(field.negative.pool.nonzero===0&&field.negative.pool.n===4608&&field.transfer.results.slice(1).every(x=>x.full===0),"field coverage");
+ insist(route.underruns===92&&route.secured===183&&route.wrong===0&&route.least>=1,"field writes");
+ insist(calibration[1].naive.failures===1&&calibration.every(z=>z.calibrated.failures===0&&z.safeUp24>=z.exactUp24),"cross-owner variation");
  const h64=data("preserve.json")[4].results;
  insist(h64.guard.maxRange<1e-7&&h64.repeatGuard.meanRange>0.0003&&h64.repeatGuard.meanRange<0.0004,"batch drift");
  const b=data("boundary.json");same(load("./boundary.cjs")(),b,"boundary");

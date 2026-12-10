@@ -61,6 +61,9 @@ node preserve.cjs "$rootA"
 node weighted.cjs "$rootA"
 node weighted_f32.cjs "$rootA" check
 node clip.cjs "$rootA"
+node field.cjs "$rootA"
+node calibrate.cjs "$pieces"
+node route.cjs "$rootA"
 ```
 
 - `archive.cjs` 会从头执行对偶求解。只复核已提交权重可以使用 `quant.cjs "$pieces" check`，其整数检验使用已保存的乘子与原始边界包。`weighted_f32.cjs` 重新计算协方差解，核对两份载荷和整数界。浮点路径的逐位相等需要相同求值环境。`clip.cjs` 评估条件输出，使用第二个 F32 工件和同一父模型的特征。
