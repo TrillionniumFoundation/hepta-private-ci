@@ -460,6 +460,85 @@ async fn replaced_manifest_cannot_extend_the_old_owner_lease() {
 }
 
 #[tokio::test]
+async fn committed_manifest_keeps_stale_snapshot_rejected_until_latest_chain_reopen() {
+    let fixture = Fixture::new().await;
+    let mut stale = crate::durable_v2::MemoryCheckpointCoordinatorV2::open_with_manifest_chain(
+        &fixture.url,
+        fixture.coordinator.owner_id(),
+        fixture.trust.root.verifying_key().to_bytes(),
+        std::slice::from_ref(&fixture.trust.manifest_bytes),
+        "lease:old",
+        1,
+        NOW + 600,
+        NOW,
+    )
+    .await
+    .expect("open the public coordinator");
+    let publication = sealed_publication(&fixture.trust, &["memory:a"], 1, 1, None, "first");
+    let checkpoint = publication.candidate().checkpoint();
+    let scope = checkpoint.source_snapshot.vector.scope_id.as_str();
+    let purpose = checkpoint.source_snapshot.vector.purpose_id.as_str();
+    let successor = fixture.successor(false);
+    let mut installer = stale.clone();
+    let committed_digest = installer
+        .install_successor_manifest(&successor, NOW + 1)
+        .await
+        .expect("commit the successor manifest");
+    drop(installer);
+
+    // Keep the old snapshot, as when a task is cancelled after the durable
+    // commit but before the host publishes its newly built in-memory snapshot.
+    let before = snapshot(&mut fixture.observer.acquire().await.expect("observer")).await;
+    assert_ne!(stale.active_registry_digest(), committed_digest);
+    assert!(matches!(
+        stale.verify_integrity(NOW + 2).await,
+        Err(CompactionCoordinatorErrorV2::Durable(
+            DurableCompactionError::Conflict(_)
+        ))
+    ));
+    assert!(matches!(
+        stale
+            .recover_current_checkpoint(scope, purpose, NOW + 2)
+            .await,
+        Err(CompactionCoordinatorErrorV2::Durable(
+            DurableCompactionError::Conflict(_)
+        ))
+    ));
+    assert!(matches!(
+        stale.install_successor_manifest(&successor, NOW + 2).await,
+        Err(CompactionCoordinatorErrorV2::Durable(
+            DurableCompactionError::Conflict(_)
+        ))
+    ));
+    let after = snapshot(&mut fixture.observer.acquire().await.expect("observer")).await;
+    assert_eq!(
+        after, before,
+        "the stale snapshot must not change durable state"
+    );
+
+    let reopened = crate::durable_v2::MemoryCheckpointCoordinatorV2::open_with_manifest_chain(
+        &fixture.url,
+        fixture.coordinator.owner_id(),
+        fixture.trust.root.verifying_key().to_bytes(),
+        &[fixture.trust.manifest_bytes.clone(), successor],
+        "lease:old",
+        1,
+        NOW + 600,
+        NOW + 2,
+    )
+    .await
+    .expect("reopen with the committed manifest chain");
+    assert_eq!(reopened.active_registry_digest(), committed_digest);
+    reopened.verify_integrity(NOW + 2).await.expect("integrity");
+    let selected = reopened
+        .recover_current_checkpoint(scope, purpose, NOW + 2)
+        .await
+        .expect("recover the committed checkpoint")
+        .expect("a checkpoint was published before rotation");
+    assert_eq!(selected.checkpoint_digest(), fixture.checkpoint);
+}
+
+#[tokio::test]
 async fn rejected_owner_open_cannot_install_a_successor_manifest() {
     let fixture = Fixture::new().await;
     let before = snapshot(&mut fixture.observer.acquire().await.expect("observer")).await;
