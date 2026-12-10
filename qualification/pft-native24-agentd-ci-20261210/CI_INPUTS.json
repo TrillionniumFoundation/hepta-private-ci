@@ -1,0 +1,196 @@
+{
+  "actual_axis_payload_sha256": "8654c5ce56069eea8042e8e5a00df705f43e2dc9d38f1a9a16f1a9386d321ec9",
+  "base_revision": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+  "branch": "research/native24-owner-adapter-20261210-local",
+  "counting_scope": "Ten native upper calls only when all four added tests pass without retry evidence and one successful prediction return log; retry/partial exact cost unknown; original suite cost retained.",
+  "fixed_tools": {
+    "cargo-nextest": "0.9.124",
+    "just": "1.58.0",
+    "rust": "1.96.0"
+  },
+  "new_inverse_jobs": 0,
+  "new_scientific_training_jobs": 0,
+  "original_commands": [
+    [
+      "just",
+      "fmt",
+      "--base",
+      "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+    ],
+    [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--locked",
+      "--success-output",
+      "final"
+    ],
+    [
+      "just",
+      "fix",
+      "-p",
+      "codex-hepta-agentd",
+      "--locked"
+    ]
+  ],
+  "production_scope": "bootstrap-fixed native.hcsn.native24-cyclic.v1 Replay host and selector; original native.terminal unchanged",
+  "protected_files": [
+    {
+      "bytes": 23462,
+      "path": "codex-rs/Cargo.toml",
+      "sha256": "f3a73c039bd5eabb86e4bd8cb526f06e196ba4d55aaed6f226522e6b825d8876",
+      "source_revision": "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+    },
+    {
+      "bytes": 421080,
+      "path": "codex-rs/Cargo.lock",
+      "sha256": "fb44c80635050e54d2afa5a6bef3412be804b7f83585c683f3c111cb45e0b1d2",
+      "source_revision": "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+    },
+    {
+      "bytes": 5086,
+      "path": "codex-rs/.config/nextest.toml",
+      "sha256": "21c130811b0127df646540429006b71dc802903e688e9a804efdd9f8e6d2ea85",
+      "source_revision": "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+    },
+    {
+      "bytes": 634,
+      "path": "codex-rs/.cargo/config.toml",
+      "sha256": "b8ae1cea341beb2d4a3c8fb81f97a96f4aee1fd53f769c57f140dfe949806a80",
+      "source_revision": "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+    },
+    {
+      "bytes": 78,
+      "path": "codex-rs/rust-toolchain.toml",
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+      "source_revision": "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+    },
+    {
+      "bytes": 164,
+      "path": "codex-rs/rustfmt.toml",
+      "sha256": "384d5d8a1366a86cd6fc01aecde2b0a5806a9e77073ff53abd97b4f6cad94d1c",
+      "source_revision": "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+    },
+    {
+      "bytes": 7838,
+      "path": "justfile",
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "source_revision": "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+    },
+    {
+      "bytes": 18117,
+      "path": "scripts/format.py",
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+      "source_revision": "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+    },
+    {
+      "bytes": 10206,
+      "path": "scripts/run-nextest.py",
+      "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+      "source_revision": "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+    },
+    {
+      "bytes": 2030,
+      "path": "scripts/just-shell.py",
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+      "source_revision": "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+    },
+    {
+      "bytes": 4764,
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "sha256": "1c28135ab6f032e422c83be5be66b5ab4d51ca22bca931e95f576813f70907e0",
+      "source_revision": "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+    },
+    {
+      "bytes": 495,
+      "path": "codex-rs/hepta-neuron/Cargo.toml",
+      "sha256": "1ebe7dcf2b82b8143aa298059afff3ea17ee76f7c6140aae41d099bed5031c48",
+      "source_revision": "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+    }
+  ],
+  "research_scope": "Real public Memory grant, owner publication and independent selection APIs in fresh synthetic research namespace; fixed 248B candidate unchanged; no production authorization or adoption.",
+  "schema": "native24-agentd-ci-inputs-v1",
+  "source_files": [
+    {
+      "base_sha256": null,
+      "bytes": 12384,
+      "path": "codex-rs/hepta-agentd/src/hcsn_native24_model.rs",
+      "sha256": "a01569b44a931c83e199bd0126c252151e5fb888dc5abc5388e6507f5ec51f68"
+    },
+    {
+      "base_sha256": null,
+      "bytes": 17762,
+      "path": "codex-rs/hepta-agentd/src/hcsn_native24_research_test_support.rs",
+      "sha256": "50fbfd2bd0b3d049e285a6409ff5d970a62eecc3ce3329abee09ddebd4fc629a"
+    },
+    {
+      "base_sha256": null,
+      "bytes": 9885,
+      "path": "codex-rs/hepta-agentd/src/hcsn_native24_research_tests.rs",
+      "sha256": "186f4a8ed5d159e0a5e47d646b5b4d75e8904d8c941c515fba775786ef46332a"
+    },
+    {
+      "base_sha256": null,
+      "bytes": 4744,
+      "path": "codex-rs/hepta-agentd/src/hcsn_native24_runtime_tests.rs",
+      "sha256": "350b1ca3a5473d2ea1854725e366c8a64b19c8d270699af33b88de5f04ce2cc8"
+    },
+    {
+      "base_sha256": "cd98f20e9b62cf5d48e53ea52924e2b9cdcaceb37f628714e42bf983db39c5ed",
+      "bytes": 16430,
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "sha256": "0f126a16ba45daac45f6313da9fa9cc051749a9d7b7382fc5d3551496bfb3978"
+    },
+    {
+      "base_sha256": "922161f7e21e82a2034423b5b20081dffa30e853086baaab4ec1e49b9b95bb66",
+      "bytes": 21626,
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+      "sha256": "23992f60c5477f0e5f64122284f05f05368a5b33a819a0a9331b2c71ea60a682"
+    },
+    {
+      "base_sha256": null,
+      "bytes": 2292,
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_native24_runtime.rs",
+      "sha256": "fdc4416e313c27f5b87276b4cbe122d8f0367b422899cb6556c6877ca8a83a54"
+    },
+    {
+      "base_sha256": "269458ee7bf70ce8232f177a72dab8dc28a177e3d3ef5b525ba3e684920f2f8e",
+      "bytes": 21269,
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "sha256": "296103ef94bc7035e5727accdf395388c3a623d0635ad6ab552d1f394f530de7"
+    },
+    {
+      "base_sha256": "a4c1d5835f0800fcfb7e1112a656002be0193b5849487370f3bfa013c1c1abeb",
+      "bytes": 10799,
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "sha256": "def4b104a13d49ca26e8d3ee8e7b638542e9011944631e160aa4ab2748666743"
+    },
+    {
+      "base_sha256": null,
+      "bytes": 3152,
+      "path": "codex-rs/hepta-neuron/examples/native24_cyclic_cold.rs",
+      "sha256": "5b9cf882ac2662b9210928a93b3a67e99fe18e2200f5bb5380aeeba750b30e4f"
+    },
+    {
+      "base_sha256": null,
+      "bytes": 8184,
+      "path": "codex-rs/hepta-neuron/src/hcsn_native24_cyclic.rs",
+      "sha256": "a62d20c2e8e08792a40c1f444158f4f0af06361afc5195cd4f0d41f954721012"
+    },
+    {
+      "base_sha256": null,
+      "bytes": 5290,
+      "path": "codex-rs/hepta-neuron/src/hcsn_native24_cyclic_tests.rs",
+      "sha256": "10e90ec985faf55aaa191479d90fb8c3d643d49af53a0b563244a40cc75c3d1f"
+    },
+    {
+      "base_sha256": "3c25b519c0c86665fdbbce976ea2f89b741731f319281eb63e436f14abbd1131",
+      "bytes": 13653,
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "sha256": "63b854bf18d640632e882c622e33c5f4b1a37941a5fb069390467698f981e910"
+    }
+  ],
+  "source_freeze_v4_sha256": "82eb56eb32b178537b6548e8626c3f89b73abc4981c9e9f4f2676b4e44600d78",
+  "supervision": "Actions execution step 120 minutes; total job 150 minutes, with always collection/upload. No promise of artifacts after provider hard kill."
+}
