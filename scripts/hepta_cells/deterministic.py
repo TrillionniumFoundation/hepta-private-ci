@@ -4,6 +4,7 @@ from dataclasses import dataclass
 import hashlib
 import json
 import math
+from types import MappingProxyType
 from typing import Any, Protocol
 
 from .lifecycle import (
@@ -49,17 +50,24 @@ class ExactRetriever:
     def __init__(self, records, bundle_digest):
         if not isinstance(records, dict) or len(records) > 2048:
             raise CellError("retrieval corpus must be a bounded mapping")
-        self._records = _bounded_json(records)
-        self._bundle_digest = bundle_digest
-        _hex(bundle_digest)
+        canonical = _bounded_json(records)
+        self._identity = ComponentIdentity(
+            "exact_retrieval",
+            bundle_digest,
+            configuration_digest=_configuration("exact_retrieval.v1", canonical),
+        )
+        # Each hit returns a fresh JSON value. The caller cannot mutate the corpus
+        # through either its input mapping or a value returned by an earlier hit.
+        self._values = MappingProxyType(
+            {
+                key: json.dumps(value, separators=(",", ":"), allow_nan=False)
+                for key, value in json.loads(canonical).items()
+            }
+        )
 
     @property
     def identity(self):
-        return ComponentIdentity(
-            "exact_retrieval",
-            self._bundle_digest,
-            configuration_digest=_configuration("exact_retrieval.v1", self._records),
-        )
+        return self._identity
 
     def initial_state(self):
         return {"queries": 0}
@@ -81,11 +89,11 @@ class ExactRetriever:
             raise CellError("retrieval view must declare a bounded keys list")
         if not all(isinstance(key, str) for key in view["keys"]):
             raise CellError("retrieval view keys must be strings")
-        records = json.loads(self._records)
-        allowed = payload["key"] in view["keys"]
-        found = allowed and payload["key"] in records
+        key = payload["key"]
+        encoded = self._values.get(key) if key in view["keys"] else None
+        found = encoded is not None
         return StepResult(
-            {"found": found, "value": records[payload["key"]] if found else None},
+            {"found": found, "value": json.loads(encoded) if found else None},
             _counter(state, "queries"),
             len(view["keys"]) + 1,
         )
