@@ -397,10 +397,10 @@ fn scoped_feature_cache_cutover_preserves_unrelated_scopes() {
         "stale cutover cannot lower scope A's watermark",
     );
     cache
-        .insert(scope_a.clone(), make_snapshot(3, "input:a"))
+        .insert(scope_a, make_snapshot(3, "input:a"))
         .expect("A successor remains admissible");
     cache
-        .insert(scope_b.clone(), make_snapshot(1, "input:b"))
+        .insert(scope_b, make_snapshot(1, "input:b"))
         .expect("B is unaffected by A's cutover");
     assert!(cache.get(&key_a, generation(3)).is_some());
     assert!(cache.get(&key_b, generation(1)).is_some());
@@ -521,5 +521,41 @@ fn shared_worker_does_not_mix_generations_or_skip_deferred_scope_heads() {
     // An empty drain and deferred incompatible heads are not dropped.
     assert_eq!(pool.metrics().groups_committed, 2);
     assert_eq!(pool.metrics().activations_committed, 5);
+    assert_eq!(pool.metrics().dropped_requests, 0);
+}
+
+#[test]
+fn shared_worker_prioritizes_deferred_generation_after_a_full_batch() {
+    let mut pool = SharedWorkerPoolV1::new(16, 2).expect("pool");
+    let mut minority = request(2, "scope:b");
+    minority.feature_generation = generation(2);
+    pool.submit(request(1, "scope:a")).expect("first scope");
+    pool.submit(minority).expect("deferred scope");
+    pool.submit(request(3, "scope:c")).expect("third scope");
+    for (index, scope) in [
+        (4, "scope:a"),
+        (5, "scope:c"),
+        (6, "scope:a"),
+        (7, "scope:c"),
+    ] {
+        pool.submit(request(index, scope))
+            .expect("compatible backlog");
+    }
+    let first = pool.drain();
+    assert_eq!(first.requests.len(), 2);
+    assert!(
+        first
+            .requests
+            .iter()
+            .all(|r| r.feature_generation == generation(1))
+    );
+    let next = pool.drain();
+    assert_eq!(next.requests.len(), 1);
+    assert_eq!(next.requests[0].request_id.as_str(), "request:2");
+    assert_eq!(next.requests[0].feature_generation, generation(2));
+    assert_eq!(pool.drain().requests.len(), 2);
+    assert_eq!(pool.drain().requests.len(), 2);
+    assert!(pool.drain().requests.is_empty());
+    assert_eq!(pool.metrics().activations_committed, 7);
     assert_eq!(pool.metrics().dropped_requests, 0);
 }

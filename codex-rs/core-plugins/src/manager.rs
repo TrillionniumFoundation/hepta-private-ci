@@ -316,6 +316,14 @@ struct RemoteCatalogCacheRefreshState {
 }
 
 impl RemoteCatalogCacheRefreshState {
+    // The single worker is the only caller. Keep the other scopes active so
+    // enqueues can still coalesce while this request moves between scopes.
+    fn complete_scope(&mut self, scope: RemotePluginScope) {
+        if let Some(active) = &mut self.active_request {
+            active.scopes.remove(&scope);
+        }
+    }
+
     // Coalesce stale scopes already being refreshed. Pending-only coalescing
     // cannot prevent a second fetch while the first has been dequeued and
     // its disk publication is still in progress.
@@ -3260,6 +3268,7 @@ impl PluginsManager {
                         scope,
                     )
                 {
+                    self.complete_remote_catalog_cache_refresh_scope(scope);
                     continue;
                 }
 
@@ -3284,8 +3293,17 @@ impl PluginsManager {
                         );
                     }
                 }
+                self.complete_remote_catalog_cache_refresh_scope(scope);
             }
         }
+    }
+
+    fn complete_remote_catalog_cache_refresh_scope(&self, scope: RemotePluginScope) {
+        let mut state = match self.remote_catalog_cache_refresh_state.write() {
+            Ok(state) => state,
+            Err(err) => err.into_inner(),
+        };
+        state.complete_scope(scope);
     }
 
     fn run_non_curated_plugin_cache_refresh_loop(self: Arc<Self>) {
