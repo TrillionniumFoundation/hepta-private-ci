@@ -85,3 +85,20 @@ Large raw arrays, immutable task inputs, full execution receipts and failed
 attempts accompany the Chinese research report. Repository-backed files are
 referenced there by exact path, size and SHA256 instead of duplicating a
 complete checkout. Public result summaries omit runtime account details.
+
+## Label-only readouts and mechanism ablations · 2026-12-10
+
+The follow-up derives a convex label loss from the actual normalized cost fixed
+point and implements both an explicit envelope gradient and direct QP readouts.
+See [theory](math/label_theory/THEORY.md), [target reachability](math/reachability/README.zh-CN.md),
+[enlarged basis](math/enriched_gain/FINDINGS.zh-CN.md), [independent task audit](math/label_audit/FINDINGS.zh-CN.md),
+[unequal observations](math/geometry_review/THEORY.md), [incremental updates](math/sequential_qp/README.zh-CN.md)
+and [compiled readout timing](math/native_rank/FINDINGS.zh-CN.md).
+
+On 32 PenDigits fits, equilibrium feedback has no consistent accuracy gain over
+matched static controls. The exact ordering reduction can save terminal
+top-1 work; it does not replace the continuous state in subsequent layers.
+The incremental sufficient-statistics speed comparison is against repeated
+prefix refits, not encoder BP. Use the accompanying raw evidence overlay for
+the saved-array replays. Prior failures and protocols remain traceable.
+

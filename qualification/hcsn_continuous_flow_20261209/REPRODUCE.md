@@ -519,3 +519,32 @@ attempt counts. The full collected numerical arrays, terminal receipts, model
 heads, native logits and source inventories are retained in the accompanying
 research evidence package. Runtime account and host identifiers are excluded
 from this public research directory.
+
+## Label study (December 10)
+
+Treat the checked-in tree and the accompanying evidence ZIP as separate layers.
+In a disposable checkout of this directory, overlay the ZIP's math/ on math/,
+keeping directory names, and place inputs/ next to math/. Verify SHA-256 with
+evidence/LABEL_SUPPLEMENT.json and evidence/LABEL_DEPENDENCIES.json. Enter math/
+and run these independent read-only scientific replays, using unused output names:
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -B label_audit/audit.py ../inputs --out label_audit/replay.json
+python -B label_audit/order.py ../inputs --out label_audit/replay_order.json
+python -B geometry_review/audit.py ../inputs --out replay.json
+python -B geometry_review/heterogeneous.py ../inputs > geometry_review/replay_heterogeneous.json
+python -B sequential_qp/audit.py ../inputs sequential_qp/run001 > sequential_qp/replay_audit.json
+python -B native_rank/run.py ../inputs --manifest 9e88c9a24d4e30330a4618d2cc649e0158b9b8b3a42c336d5df042eea241a8c1 --out native_rank/replay.json
+~~~
+
+For new fits use a second copy without the archived result files in label_boundary/
+and label_geometry/. Run python -B -m label_boundary.study ../inputs, then
+python -B -m label_geometry.run ../inputs from math/. The second study checks
+the original first-stage archive SHA; if versions or machine arithmetic differ,
+use the immutable supplied saved.npz for the published follow-up. Do not edit
+pins to reclaim the original evidence identity. Run envelope_ad/check.py from
+a copy without envelope_ad/RESULT.json. Its CPU graph uses the frozen loss
+functions in label_boundary/gpu/qualify.py, without importing the cloud harness.
+Use each module's protocol for its numerical domains. Wall time is hardware dependent.
+
