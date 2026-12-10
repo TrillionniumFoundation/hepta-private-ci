@@ -1,0 +1,42 @@
+{
+  "start": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"inspect\",\n      \"--request-id\",\n      \"hepta-objective-qwen-preinstalled-4379-v4\"\n    ],\n    \"created_unix_ms\": 1796889167960,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/.local/bin/hepta-compute\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a25ef0c858-10ced-1f1d\",\n    \"idempotency_key\": \"episode-qwen-managed-preinstalled-postplan-inspect-4379-v4\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25ef0c858-10ced-1f1d\",\n    \"request_digest\": \"cde5f046c0c115568b8acd9c601b58d581ade2782f44624076303fba86b82f84\",\n    \"request_fingerprint\": 14836528734114223446,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a25ef0c858-10ced-1f1d\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a25ef0c858-10ced-1f1d\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1796889169647,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 2,\n  \"job_id\": \"1a25ef0c858-10ced-1f1d\",\n  \"launch_nonce\": \"c9dc78c3a6d58859201f77c0380d518c\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 63,\n      \"stored\": 63\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "read": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a25ef0c858-10ced-1f1d\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226572726f72223a7b22636f6465223a22524551554553545f4e4f545f464f554e44222c2264657461696c73223a7b7d7d2c226f6b223a66616c73657d0a\",\n    \"eof\": true,\n    \"next_offset\": 63,\n    \"offset\": 0,\n    \"size\": 63,\n    \"text\": \"{\\\"error\\\":{\\\"code\\\":\\\"REQUEST_NOT_FOUND\\\",\\\"details\\\":{}},\\\"ok\\\":false}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  }
+}
+
