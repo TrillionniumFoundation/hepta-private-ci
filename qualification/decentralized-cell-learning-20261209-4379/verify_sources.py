@@ -10,11 +10,12 @@ import json
 from pathlib import Path, PurePosixPath
 import shutil
 import stat
+import tarfile
 import zipfile
 
 
 ARCHIVES = {
-    "BP_ORIGINAL_JSON_v2.zip": "v2",
+    "BP_ORIGINAL_JSON_v2.tar.xz": "v2",
     "BP_PREDICTIONS.zip": "predictions",
     "BP_SEALED_INPUT.zip": "sealed_input",
 }
@@ -61,6 +62,22 @@ def extract_bp(root, destination):
     plans = []
     for archive_name, subdir in ARCHIVES.items():
         archive = root / "bp_comparison" / "archives" / archive_name
+        if archive_name.endswith(".tar.xz"):
+            with tarfile.open(archive, mode="r:xz") as source:
+                names = set()
+                total = 0
+                members = []
+                for item in source.getmembers():
+                    relative_path(item.name)
+                    if item.name in names or not item.isfile() or item.issparse():
+                        raise ValueError("Duplicate or non-regular TAR member: " + item.name)
+                    names.add(item.name)
+                    total += item.size
+                    if total > 64 * 1024 * 1024:
+                        raise ValueError("TAR exceeds the evidence size limit")
+                    members.append(item.name)
+                plans.append((archive, subdir, members, total, True))
+            continue
         with zipfile.ZipFile(archive) as source:
             names = set()
             total = 0
@@ -78,15 +95,19 @@ def extract_bp(root, destination):
                     members.append(item.filename)
             if source.testzip() is not None:
                 raise ValueError("ZIP CRC mismatch: " + archive_name)
-            plans.append((archive, subdir, members, total))
+            plans.append((archive, subdir, members, total, False))
     destination.mkdir(parents=True, exist_ok=False)
     result = []
-    for archive, subdir, members, total in plans:
-        with zipfile.ZipFile(archive) as source:
+    for archive, subdir, members, total, is_tar in plans:
+        source = tarfile.open(archive, mode="r:xz") if is_tar else zipfile.ZipFile(archive)
+        with source:
             for name in members:
                 output = destination / subdir / name
                 output.parent.mkdir(parents=True, exist_ok=True)
-                with source.open(name) as input_file, output.open("xb") as output_file:
+                input_file = source.extractfile(name) if is_tar else source.open(name)
+                if input_file is None:
+                    raise ValueError("Missing regular archive member: " + name)
+                with input_file, output.open("xb") as output_file:
                     shutil.copyfileobj(input_file, output_file)
         result.append({"archive": archive.name, "directory": subdir,
                        "files": len(members), "uncompressed_bytes": total})

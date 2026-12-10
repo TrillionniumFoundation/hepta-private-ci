@@ -66,7 +66,7 @@
 python3 -B verify_sources.py
 ```
 
-原 BP 的 22 份 JSON、三个预测 NPZ 与原始 sealed input 各自封装在原 ZIP 中；归档 SHA 和 CRC 已核对。下面只解包固定原件并重算原数组，不调用模型或训练。选择一个尚不存在、位于本交付目录之外的输出目录：
+原 BP 的 22 份 JSON 以 `BP_ORIGINAL_JSON_v2.tar.xz` 无损封装，三个预测 NPZ 与原始 sealed input 保留原 ZIP；SHA、ZIP CRC 与成员原字节均已核对。原 629,799 B JSON ZIP 完整保留在原 `e02b7677…` Git 历史和用户审阅包中；当前 139,780 B TAR/XZ 的 22 个成员逐一与原 ZIP 相同，包装变化与两种身份见 `bp_comparison/archives/BP_ORIGINAL_JSON_v2_REPACK.json`。下面只解包固定原件并重算原数组，不调用模型或训练。选择一个尚不存在、位于本交付目录之外的输出目录：
 
 ```sh
 python3 -B verify_sources.py --extract-bp /tmp/hepta-bp-readback-4379
@@ -78,7 +78,7 @@ python3 -B bp_comparison/review_bp_evidence.py \
   --out /tmp/hepta-bp-readback-4379/BP_REVIEW.json
 ```
 
-预期 JSON 中 `all_checks_passed=true`、`checks_count=2199`、`raw_prediction_audit.performed=true`（终端摘要使用 `checks`）。输出含调用者的实际绝对路径，因此移动目录后的 JSON 字节摘要可以不同；原始输入摘要、数值结果与断言必须相同。`ASSEMBLY_VALIDATION.json` 记录一次对上述交付布局的实际只读复算。
+预期 JSON 中 `all_checks_passed=true`、`checks_count=2199`、`raw_prediction_audit.performed=true`（终端摘要使用 `checks`）。输出含调用者的实际绝对路径，因此移动目录后的 JSON 字节摘要可以不同；原始输入摘要、数值结果与断言必须相同。`ASSEMBLY_VALIDATION.json` 记录原 ZIP 布局的实际只读复算；`bp_comparison/archives/ARCHIVE_REPACK_VALIDATION.json` 记录当前 TAR/XZ 布局的成员等价与同一 2,199 项复算。两者均不新增模型实验。
 
 ### 独立内核的复现入口
 
@@ -105,3 +105,7 @@ HIA 正式资格依赖冻结的 installed checker、Safe Core/x86/ELF 模型、Z
 `SOURCE_MANIFEST.json` 是当前目录的最终身份清单；`INITIAL_COPY_MANIFEST.json` 与 `ASSEMBLY_COPY_RECORD.json` 记录历史复制事件，早期 destination 的摘要可能被后续明确记录的版本取代。原件中的绝对路径和旧状态保持原样，阅读时以本 README 的相对路径入口和各自 freeze 为准。
 
 后续应首先把一个真实固定特征 CellHead 接入候选生成、拒绝不可行编辑、完整 Circuit 回放、成本计量与采用事务，再验证共同输入与预算下的净效用。开放科学与协议条件保留为明确的后续验收对象；本目录中的 source artifacts 和准入部件不等同于去中心化 foundation model 已实现。
+
+## BP 归档体积修复
+
+原发布提交的 JSON ZIP 为 629,799 B，超过现有 512,000 B 单 blob 上限。后续提交将完整相同的 22 份 JSON 改用 139,780 B 的 TAR/XZ 容器；没有改动阈值、allowlist、原 10 个提交或数据成员。`verify_sources.py` 在创建新输出目录前检查 TAR 的相对路径、重复成员、普通文件类型和总展开大小，并按原 `v2/` 布局逐文件输出。原 ZIP 外层 SHA 不移植给新容器。
