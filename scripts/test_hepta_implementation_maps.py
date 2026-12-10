@@ -1113,6 +1113,38 @@ class PublicReexportInventoryTests(unittest.TestCase):
         )
         self.assertEqual(maps.public_rust_functions("owner-crate"), {"run"})
 
+    def test_documented_path_example_keeps_the_default_module(self):
+        self.write(
+            "lib.rs",
+            '#[doc = r#"Example: #[path = "documented.rs"]"#]\n'
+            "mod facade;\npub use facade::run;\n",
+        )
+        self.write("facade.rs", "pub fn run() {}\n")
+        self.assertEqual(maps.public_rust_functions("owner-crate"), {"run"})
+
+    def test_path_attribute_with_surrounding_comment_examples_resolves(self):
+        self.write(
+            "lib.rs",
+            '#[doc = "Module documentation"]\n'
+            '/* An alternative can use #[path = "commented.rs"]. */\n'
+            '#[path = "implementation.rs"]\n'
+            '/* A nested example uses #[path = "another.rs"]. */\n'
+            "mod facade;\npub use facade::run;\n",
+        )
+        self.write("implementation.rs", "pub fn run() {}\n")
+        self.assertEqual(maps.public_rust_functions("owner-crate"), {"run"})
+
+    def test_multiple_active_module_path_attributes_remain_ambiguous(self):
+        self.write(
+            "lib.rs",
+            '#[path = "first.rs"]\n#[path = "second.rs"]\n'
+            "mod facade;\npub use facade::run;\n",
+        )
+        self.write("first.rs", "pub fn run() {}\n")
+        self.write("second.rs", "pub fn run() {}\n")
+        with self.assertRaisesRegex(ValueError, "ambiguous Rust module path"):
+            maps.public_rust_functions("owner-crate")
+
 
 if __name__ == "__main__":
     unittest.main()

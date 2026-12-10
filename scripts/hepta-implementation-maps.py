@@ -1252,19 +1252,30 @@ def public_rust_functions(root: str) -> set[str]:
             if binding is None:
                 # External crate exports are outside this local source inventory.
                 continue
-            attributes = original[slice(*binding.span("attributes"))]
-            path_attributes = re.findall(
-                r'#\s*\[\s*path\s*=\s*"([^"\\\r\n]+)"\s*\]', attributes
-            )
+            path_attributes = []
+            attribute_offset = binding.start("attributes")
+            for attribute in re.finditer(
+                r"#\s*\[\s*path\s*=[^\]]*\]", binding.group("attributes")
+            ):
+                # Select active attribute spans before recovering their literal text.
+                # Comments and documentation may contain unrelated path examples.
+                literal = original[
+                    attribute_offset + attribute.start() : attribute_offset
+                    + attribute.end()
+                ]
+                path_attribute = re.fullmatch(
+                    r'#\s*\[\s*path\s*=\s*"([^"\\\r\n]+)"\s*\]', literal
+                )
+                if path_attribute is None:
+                    raise ValueError(
+                        f"unsupported Rust module path: {relative}::{module}"
+                    )
+                path_attributes.append(path_attribute.group(1))
             if len(path_attributes) > 1:
                 raise ValueError(f"ambiguous Rust module path: {relative}::{module}")
             if path_attributes:
                 candidates = [source.parent / path_attributes[0]]
             else:
-                if re.search(r"#\s*\[\s*path\s*=", binding.group("attributes")):
-                    raise ValueError(
-                        f"unsupported Rust module path: {relative}::{module}"
-                    )
                 directory = (
                     source.parent
                     if source.name in {"lib.rs", "main.rs", "mod.rs"}
