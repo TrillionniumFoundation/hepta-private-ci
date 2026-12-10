@@ -14,7 +14,7 @@
 
 ## 原始来源与当前资产存在性
 
-历史代码基于 `bd2442cc15755eb5c79178181706693a638e3a9d`，原 archive 为 953,306 bytes，SHA256 `c9f6fe82d19ef357801cda2c13d2dfaa7c2af44c133ed991edbf7d2019806cd4`。原 source archive、逐文件解包清单、已核 hash 的 ROG source / readout checkpoint 和原资产清单在 `historical_encoder/`。
+历史代码基于 `bd2442cc15755eb5c79178181706693a638e3a9d`，原 archive 为 953,306 bytes，SHA256 `c9f6fe82d19ef357801cda2c13d2dfaa7c2af44c133ed991edbf7d2019806cd4`。原容器超过仓库 512,000-byte blob 上限，因此按完整逻辑成员无损重封装为 native-binary 与 source-evidence 两个 tar.xz，未切分任何文件字节、未改变门限。172 份成员的完整 payload 与基本 metadata 已逐项复核相等；原容器 SHA 保留，压缩后的容器字节并不相同。`historical_encoder/LOSSLESS_REPACK_MANIFEST.json` 给出每一成员的身份、原/新容器 SHA；原容器另留历史原件。逐文件解包清单、已核 hash 的 ROG source / readout checkpoint 和原资产清单亦在 `historical_encoder/`。
 
 原 Qwen revision 固定为 `c1899de289a04d12100db370d81485cdf75e47ca`。权重文件 1,503,300,328 bytes，SHA256 `f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b`；九个文件总计 1,519,207,673 bytes。历史 source 还引用了 Smol，但本次恢复程序只恢复实际使用的 Qwen，不重搬另一个模型。
 

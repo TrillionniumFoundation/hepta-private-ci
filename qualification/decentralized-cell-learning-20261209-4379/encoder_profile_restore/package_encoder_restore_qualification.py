@@ -1,3 +1,6 @@
+# Initial staging script; resulting >512000-byte historical archive must be
+# replaced by the lossless member-level repack recorded in
+# historical_encoder/LOSSLESS_REPACK_MANIFEST.json before publication.
 from pathlib import Path
 import hashlib
 import json

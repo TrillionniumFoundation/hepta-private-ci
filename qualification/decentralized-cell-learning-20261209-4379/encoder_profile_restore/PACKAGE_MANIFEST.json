@@ -1,10 +1,10 @@
 {
-  "schema": "hepta.encoder-restore-qualification-package.v1",
+  "schema": "hepta.encoder-restore-qualification-package.v2",
   "files": [
     {
       "path": "README.zh-CN.md",
-      "bytes": 6147,
-      "sha256": "2b274b251c5d8c1684a3578db4fdec508a6c1205f3868d501070ebe02d51fbbc"
+      "bytes": 6589,
+      "sha256": "ea15de1b580386e9a29fd96c06079a511c0411b0a84ee05f94d7152da07386dc"
     },
     {
       "path": "SOURCE_AND_RESULT_PINS.json",
@@ -42,6 +42,11 @@
       "sha256": "0137567a86a1c66194ac06c2f68d2b2b2576ba560c8b0b30f8fefa8818c97af8"
     },
     {
+      "path": "historical_encoder/LOSSLESS_REPACK_MANIFEST.json",
+      "bytes": 61669,
+      "sha256": "4e153c92f522eaef897904ef1be2ba23c0207853b8252e75e7d1519254ff7bee"
+    },
+    {
       "path": "historical_encoder/ORIGINAL_PINNED_ASSETS.json",
       "bytes": 5523,
       "sha256": "f167c4103550d3f96d43e31ec95ae2f9e86e4dce980bcec9ca8182f56f5922a8"
@@ -62,14 +67,19 @@
       "sha256": "c32a5df018fc6216142bdde8c5c0d5ff4977f56dffcea1704c6a56ef59d5dc63"
     },
     {
-      "path": "historical_encoder/live-cold-originals.tar.gz",
-      "bytes": 953306,
-      "sha256": "c9f6fe82d19ef357801cda2c13d2dfaa7c2af44c133ed991edbf7d2019806cd4"
+      "path": "historical_encoder/live-cold-originals.native-binary.tar.xz",
+      "bytes": 275448,
+      "sha256": "0a28ca0aadca19728a7d484792981b6904dec5684c57772022e7f2b4490d1034"
+    },
+    {
+      "path": "historical_encoder/live-cold-originals.source-evidence.tar.xz",
+      "bytes": 332928,
+      "sha256": "ed14bc647b181037676c15bcd5bc033121605311561aed8168a6f90eb2b7fdba"
     },
     {
       "path": "package_encoder_restore_qualification.py",
-      "bytes": 3502,
-      "sha256": "79feb2b54701f8390f3ab622591b0a7b8a5779df40bae78cf94f51bac4595739"
+      "bytes": 3708,
+      "sha256": "d4dfb9ba832c8e20aba5f9af5dc88e6fbe2a9d1bd11d23ff12da4733236699db"
     },
     {
       "path": "runtime_receipts/COMPUTE_EVALUATE_V1_READ.json",
@@ -197,8 +207,9 @@
       "sha256": "c54d373604826204a32099143c24ca7225d9cff973e3b41bb53173876e990a86"
     }
   ],
-  "file_count_excluding_manifest": 39,
-  "total_bytes_excluding_manifest": 1287162,
+  "file_count_excluding_manifest": 41,
+  "total_bytes_excluding_manifest": 1004549,
   "new_actual_encoder_forwards": 0,
-  "new_user_episodes": 0
+  "new_user_episodes": 0,
+  "original_archive_repacked_by_complete_logical_members": true
 }
