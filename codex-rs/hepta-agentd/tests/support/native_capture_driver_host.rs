@@ -1,6 +1,8 @@
 //! Public AgentdConfig/run composition; no private AgentdState test export.
 use std::fs::Permissions;
 use std::os::unix::fs::PermissionsExt;
+#[cfg(target_os = "linux")]
+use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -44,20 +46,39 @@ pub(super) struct DriverHost {
 
 impl DriverHost {
     pub async fn start(base_url: &str) -> TestResult<Self> {
-        // Real Unix control and App Server sockets must fit sockaddr_un even
-        // when the build's TMPDIR contains a long workspace path. The Observer
-        // also requires protected socket ancestry under a group-writable umask.
-        let root = tempfile::Builder::new()
+        // The Observer requires protected socket ancestry even under a
+        // group-writable umask.
+        let mut fixture = tempfile::Builder::new();
+        fixture
             .prefix("ncap")
-            .permissions(Permissions::from_mode(0o700))
-            .tempdir_in("/tmp")?;
+            .permissions(Permissions::from_mode(0o700));
+        let agent = AgentId::parse("00000000-0000-4000-8000-000000000032")?;
+        // Use a short owned directory when Bazel has a private /tmp.
+        #[cfg(target_os = "linux")]
+        let root = fixture.tempdir_in(
+            std::env::var_os("CODEX_BAZEL_LINUX_SOCKET_TMPDIR")
+                .map_or_else(|| PathBuf::from("/tmp"), PathBuf::from),
+        )?;
+        // The root-owned sticky system directory keeps Darwin sockets short.
+        #[cfg(target_os = "macos")]
+        let root = fixture.tempdir_in("/tmp")?;
+        #[cfg(not(any(target_os = "linux", target_os = "macos")))]
+        let root = {
+            let root = fixture.tempdir()?;
+            let fleet = HeptaFleetRoot::parse(root.path().canonicalize()?.join("fleet"))?;
+            let layout = fleet.layout().agent(&agent);
+            if std::os::unix::net::SocketAddr::from_pathname(layout.app_server_socket()).is_ok() {
+                root
+            } else {
+                fixture.tempdir_in("/tmp")?
+            }
+        };
         let canonical = root.path().canonicalize()?;
         let fleet_path = canonical.join("fleet");
         let fleet = HeptaFleetRoot::parse(fleet_path.clone())?;
         let registry = FleetRegistry::initialize(fleet.clone())?;
         let workspace = canonical.join("workspace");
         std::fs::create_dir(&workspace)?;
-        let agent = AgentId::parse("00000000-0000-4000-8000-000000000032")?;
         let record = registry.register(AgentManifest::new(
             agent.clone(),
             WorkspaceBinding::new(&workspace, &fleet)?,
