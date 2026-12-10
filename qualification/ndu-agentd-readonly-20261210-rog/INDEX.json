@@ -1,0 +1,308 @@
+{
+  "schema": "hepta.ndu.agentd-request-local-readonly-execution.v1",
+  "status": "two_selected_native_control_rpc_cases_passed",
+  "metadataBaseCommit": "784898725ca72ddca3e53e471915c8eb74a5895a",
+  "sourceCommit": "f690ee358ef6d5ac53465b2c9e610ba23a3f5e5a",
+  "sourceTree": "e876b8582a750bf4afdc7e3169aa205013dd2c84",
+  "provider": "HeptaRuntime",
+  "hostId": "rog-linux-x86_64",
+  "githubHostedWorkflowExecuted": false,
+  "sourceBindingPolicy": "Existing exact_blob / candidate_or_exact_observation_v1; observedAtHead stays f690/e876, entire codex-rs tree and explicit tested inputs must remain byte-identical at the later metadata candidate.",
+  "profile": {
+    "state": "requalified_f690_rog_native_control_rpc_only",
+    "callChain": [
+      "codex-rs/hepta-agentd/src/client.rs::AgentdClient::cognitive_context",
+      "codex-rs/hepta-agentd/src/state_control.rs::AgentdMethod::CognitiveContext",
+      "codex-rs/hepta-agentd/src/cognitive_context.rs::read_with_retrieval_context_and_learning",
+      "codex-rs/hepta-agentd/src/cognitive_context_core.rs::read_with_retrieval_context_and_learning",
+      "codex-rs/hepta-control-plane/src/planner_context.rs::plan_observed_context",
+      "codex-rs/hepta-control-plane/src/planner_ndu.rs::evaluate_prepared_plan_with_ndu",
+      "codex_hepta_ndu::evaluate_candidates_with_policy"
+    ],
+    "authenticatedRequestBinding": "The same outer cognitive_context function derives exact records and request identity, calls plan_authenticated_observed_context, compares the resulting plan and registers a process-local lease before returning.",
+    "authority": "deny_all",
+    "nonClaim": "Actual native control-RPC context/final-use execution is not a model turn, physical provider request, restart test, independently authenticated production NDU owner, selected writer, efficacy or RSI.",
+    "evidenceRecord": "qualification/ndu-agentd-readonly-20261210-rog/INDEX.json"
+  },
+  "selectedCases": [
+    {
+      "scope": "--lib",
+      "filter": "test(cognitive_ranker::tests::running_socket_uses_launch_bound_model_and_isolates_ranker_revocation)",
+      "expected_count": 1,
+      "assertions": [
+        "real control socket dispatch returns fitted record order",
+        "launch generation substitution rejects",
+        "committed tombstone invalidates prior final-use binding",
+        "ranker revocation rejects without baseline fallback"
+      ]
+    },
+    {
+      "scope": "--test cognitive_product_e2e",
+      "filter": "test(real_agentd_final_use_revalidation_rejects_concurrent_tombstone)",
+      "expected_count": 1,
+      "assertions": [
+        "actual FleetHarness Agentd child returns seeded owner record",
+        "unchanged cut/read receipt validates",
+        "committed tombstone causes exact stale-context error",
+        "fresh read excludes removed record and changes snapshot"
+      ]
+    }
+  ],
+  "uniqueSelectedTestCases": 2,
+  "totalPassingTestExecutions": 2,
+  "successfulAttempt": {
+    "runtimeJob": "1a25e4c78c8-10ced-1025",
+    "exitCode": 0,
+    "wallSeconds": 26.85313712101197,
+    "cgroupCpuSeconds": 19.105776,
+    "cgroupMemoryPeakBytes": 5252239360,
+    "temporaryFilesystem": "tmpfs",
+    "temporaryDirectory": "/tmp/hpa-36b8-v2",
+    "actualPassBodiesSeconds": [
+      0.379,
+      0.322
+    ],
+    "perRequestNduObjectsSeparatelyExported": false,
+    "agentdBinaryProducerRecordOnly": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/hepta-ndu-f690-36b8/target/x86_64-unknown-linux-gnu/debug/codex-hepta-agentd",
+      "bytes": 493029840,
+      "sha256": "a0b02c37d9266aefd9940ca9c2a590ffb0ef9fc79e2dc09ee89dccbc6210b366"
+    }
+  },
+  "retainedFailedAttempt": {
+    "runtimeJob": "1a25e4595a8-10ced-f78",
+    "exitCode": 1,
+    "compilationSucceeded": true,
+    "passedTests": 0,
+    "distinctFailedTests": 1,
+    "nextestAttemptCount": 2,
+    "secondSelectedCaseExecuted": false,
+    "failure": "Agentd Unix control socket bind exceeded SUN_LEN before the tested socket path; setup direct reads may already have executed planner code, which grants no passed test qualification.",
+    "wallSeconds": 312.4578946410329,
+    "cgroupCpuSeconds": 593.210963,
+    "cgroupMemoryPeakBytes": 6023274496,
+    "temporaryFilesystem": "ext2/ext3",
+    "temporaryDirectory": "/home/qian-qi/HeptaRuntimeTasks/hepta-ndu-f690-36b8/tmp-agentd-readonly-v1",
+    "correction": "Only the runner evidence path and exclusive 0700 short TMPDIR changed. Moving to /tmp also changed the measured temporary filesystem to tmpfs. Source, selection, assertions, locked/offline build and nextest retry policy were unchanged."
+  },
+  "buildProfile": {
+    "locked": true,
+    "offline": true,
+    "build_jobs": 2,
+    "test_threads": 1,
+    "cpu_quota_percent": 400,
+    "memory_max_bytes": 8589934592,
+    "min_free_disk_bytes_before_phase": 21474836480,
+    "dev_test_debug_info": 0,
+    "incremental": false,
+    "debug_assertions": "unchanged",
+    "default_compile_features": "unchanged",
+    "qualification_cognitive_write_added": false,
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "just": "just 1.51.0",
+    "nextest": "cargo-nextest 0.9.103 (d2e7b879f 2025-08-25)\nrelease: 0.9.103\ncommit-hash: d2e7b879fb79975e8b47a8e3ce569b651e6381c0\ncommit-date: 2025-08-25\nhost: x86_64-unknown-linux-gnu",
+    "successfulRunReusedTaskBuildCache": true,
+    "globalCargoCacheWritten": false
+  },
+  "sourceBindings": [
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "object": "62071ab0c14f22e0aef3224efdcd5842ca599251",
+      "sha256": "1c28135ab6f032e422c83be5be66b5ab4d51ca22bca931e95f576813f70907e0"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/client.rs",
+      "object": "cbafcfb553ee8d7a2699878e12c7eda5f91a4a95",
+      "sha256": "e13456dc3678a7d0bf34614a4a69cfb430df425099ae7711b08a8e152b4b7cc6"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/state_control.rs",
+      "object": "e7c2f88a5dd4c4414ce13a3060b7b8ccea934e28",
+      "sha256": "08cac64fa29ee427e4dd49efce235a7ce9b7e0c1411c8778a29c07868d4be458"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+      "object": "1d1042dcec1e7dc0501f116c4e88c865264e70c1",
+      "sha256": "b558d5aca7fad33cd1b7adaa97df23fd4df90efcb8a2f0ecb797216a0a3730e3"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+      "object": "494043d2e03a7f738ad1de3a065766a4423cef0b",
+      "sha256": "6649bbd88ae6b589bad350f157c199866288af1622a1fed7d5ba323164e43b25"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+      "object": "cd0a1860b11c33c152b3d59ad331c3bb311924fc",
+      "sha256": "31ba564230f41353c4402155c6ea61e9be9f18fe1c1b851f38ba4befabdc920e"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_ranker_tests.rs",
+      "object": "eb4bb55f02209c7c52939e8004b9e1f560e632d3",
+      "sha256": "a2599ba40365a9ca0219400df68f11845b92b48792aedcdefca150665cb19996"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs",
+      "object": "f8c0ab649059308c6abb72be7a68b4d805075b1f",
+      "sha256": "6ddc991d7c31f15bbc863858a781789224faeebe34315406a870fdb8a103ae5c"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/fleet.rs",
+      "object": "5fbc27368d38672b0d0c884e73902c23395e93ad",
+      "sha256": "c3be71b48f7260c78b664f6395872b67839d61a297f4d28269f26cdc97ca9491"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_context.rs",
+      "object": "8526bf8b9afcd46c25c66fe173d341c222212999",
+      "sha256": "0bf73a10bbdaede9756361b66dd24323c2302d295b73855cd55e742ecb79834e"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_ndu.rs",
+      "object": "9ed0897a941bed8b1a688a7733271c9644bf40f9",
+      "sha256": "008c9c6b0393a03ea888b0e4cc5957b8953ed3fddd32322b6b69b7e7d8ae679a"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/authenticated_context.rs",
+      "object": "06521d306a2d0ba48326a07ddf71ef20ebaeb957",
+      "sha256": "575116dd18b44bcaa5d4c3b5a233d7be56f5d28932b14a2bc8bb1bd7dc14ec97"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/evaluator.rs",
+      "object": "072b84f7abd0cd4276092b0afd24af22a49f4032",
+      "sha256": "910644ee9c4e90e6859dc746c8a441424909fff68e55a070b7827724a0c3df81"
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "object": "3e7856fc44de06de3176d754197f39b0a7e4c8e9",
+      "sha256": "fb44c80635050e54d2afa5a6bef3412be804b7f83585c683f3c111cb45e0b1d2"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "object": "e8e5086b3f03d02f6bf3b7016e9509fd1ef23a26",
+      "sha256": "f3a73c039bd5eabb86e4bd8cb526f06e196ba4d55aaed6f226522e6b825d8876"
+    },
+    {
+      "path": "codex-rs/rust-toolchain.toml",
+      "object": "917d2492264a35bc9c0feaef41878d8825870866",
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380"
+    },
+    {
+      "path": "justfile",
+      "object": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"
+    },
+    {
+      "path": "scripts/run-nextest.py",
+      "object": "1ed63abe84267b320cbfb0123a70aac5507f4595",
+      "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127"
+    },
+    {
+      "path": "scripts/hepta_ci_exec.py",
+      "object": "c9434b3a4afb31f80e323d543936386a2fa738de",
+      "sha256": "9b2bfaa563fff018df4e4f10944f6fbc63d307fa4c4a7e167c392288edb5a5c1"
+    }
+  ],
+  "bundle": {
+    "path": "qualification/ndu-agentd-readonly-20261210-rog/RAW_EVIDENCE.tar.gz.b64",
+    "encoding": "base64(gzip(tar))",
+    "encodedSha256": "3b8b4062d759fe4abd29de28265c3603d82ee3418deac8e8fab4a31c70e9f466",
+    "decodedSha256": "e9f9d7c7835768102226b17a9af17245474ab5babda1f082c8f8d36bc48664da",
+    "decodedBytes": 94452,
+    "members": 17,
+    "inventory": [
+      {
+        "path": "attempts/agentd-readonly-v1-raw.tar.gz",
+        "bytes": 33376,
+        "sha256": "8157b6b32c2a174525c58d072640b06956f98fb396a5e23265c6778ce82c48c8"
+      },
+      {
+        "path": "manifests/v1-archive.json",
+        "bytes": 1529,
+        "sha256": "5cbebad5e5d643868e2d07daa917cda6f3e50c7c66b1a95fa4eb54e069b041cd"
+      },
+      {
+        "path": "manifests/v2-archive.json",
+        "bytes": 2082,
+        "sha256": "b2b7c07e669aa32054b60821e024f92cbe42761c9aefc12f50a8c39d8b642a7a"
+      },
+      {
+        "path": "provenance/IMPLEMENTATION_MAP.784.json",
+        "bytes": 33017,
+        "sha256": "e01baf3519b708a06989ffc5235ec7b99daf7c93ae377c0cdef893ca1da65763"
+      },
+      {
+        "path": "review/CALL_PATH_VERIFICATION.md",
+        "bytes": 9620,
+        "sha256": "1b9c6c65e9a22490fffe657f90c501d68fbdc2bf2f9bba5d8634aada16fb7869"
+      },
+      {
+        "path": "review/INDEPENDENT_REVIEW.json",
+        "bytes": 23435,
+        "sha256": "1ea4e594128ef6cad97944c8d809072d7c81acb8ac51b83f590d2d2819880113"
+      },
+      {
+        "path": "review/RAW_VERIFICATION.json",
+        "bytes": 5607,
+        "sha256": "94b7ac66a2088531945fec35faa1632c5fd25b22fdac432e7c438363b5acb3fc"
+      },
+      {
+        "path": "review/verify_raw.py",
+        "bytes": 7483,
+        "sha256": "4dd664ec711373d7e42d57369b4d952537563176daf5a787b920e61fc3795626"
+      },
+      {
+        "path": "runners/AGENTD_NATIVE_RUNNER.py",
+        "bytes": 11323,
+        "sha256": "bb80bfc44910bbb461aa0ba9ab7fdf290b3c5973bc96ae3a9f9d15eae9af32d0"
+      },
+      {
+        "path": "runners/AGENTD_NATIVE_RUNNER_V2.py",
+        "bytes": 11328,
+        "sha256": "de072cc60718f2c3cba3ac4a6d5cf99a17d6ea10132672ed35c997205fa809f1"
+      },
+      {
+        "path": "runners/FROZEN_MANIFEST.json",
+        "bytes": 5018,
+        "sha256": "25459bf004846a98423bb9daa5ec3add511c7ec6d44822e0c3054aea1ea3db7d"
+      },
+      {
+        "path": "runners/FROZEN_MANIFEST_V2.json",
+        "bytes": 5546,
+        "sha256": "72551b0ed4ab65f7d51334cb1dea7c6ad4d61d4e3560f829590fa130ee3c697d"
+      },
+      {
+        "path": "runs/agentd-readonly-v2-raw.tar.gz",
+        "bytes": 32239,
+        "sha256": "bdf846bc74a288d8afaa4ff43b30277f62ea2dcdc93f868855d49f9e2c634e67"
+      },
+      {
+        "path": "runtime/v1-start.json",
+        "bytes": 994,
+        "sha256": "adece91639f971abb88133c34602a2c6a8ca2ee2f733c64a1abecd74cf4cfc18"
+      },
+      {
+        "path": "runtime/v1-terminal-and-output.json",
+        "bytes": 3988,
+        "sha256": "fa5992ad2c3531d116af5e53e2504644b9628038effa847b0dd4f3870e039b14"
+      },
+      {
+        "path": "runtime/v2-start.json",
+        "bytes": 998,
+        "sha256": "0fbe82fc8b2e3dda349e6f2a8ee8d0c917b0b72dcdc571f9e9b44397b429125a"
+      },
+      {
+        "path": "runtime/v2-terminal-and-output.json",
+        "bytes": 5198,
+        "sha256": "00c4606fbaddd1607d009f6575d47ac7120a59c7e7ff07e80d488edf9fa2a1e5"
+      }
+    ]
+  },
+  "nonClaims": [
+    "The newer metadata commit/tree was not the native execution identity; exact unchanged source/dependency objects connect it to f690.",
+    "The unit case uses readiness and ranker fixtures; its independent-fixture-evaluator name does not establish independent evaluation.",
+    "The process case starts a real Agentd child and tests its control RPC but performs no ProductClient::run_turn, physical provider request or process restart.",
+    "The successful temporary owner stores use tmpfs; this is not production filesystem durability, crash or power-loss recovery qualification.",
+    "NDU and Control branch execution follows from actual successful nonempty response/assertions plus exact nonmock source; no separate per-request NDU trace was exported.",
+    "The native binary SHA is producer-recorded; the 493 MB binary was not downloaded or rebuilt independently.",
+    "All general production, authenticated NDU owner/writer, activation, release, independent acceptance, model efficacy and RSI claims remain unchanged and unproved."
+  ]
+}
