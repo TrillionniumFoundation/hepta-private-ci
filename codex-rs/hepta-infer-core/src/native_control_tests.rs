@@ -210,8 +210,10 @@ fn completed_after_durable_cancel_keeps_terminal_facts_without_authorizing_succe
         control.settle_native("r1", completed.clone()).unwrap(),
         settled
     );
+    drop(control);
     assert_eq!(std::fs::read(&path).unwrap(), historical);
 
+    let mut control = DurableInferenceControl::open(&path, 8).unwrap();
     start(&mut control, "r2");
     control.cancel_native("r2").unwrap();
     let live = control.settle_native("r2", completed).unwrap();

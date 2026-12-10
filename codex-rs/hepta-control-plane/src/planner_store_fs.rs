@@ -199,6 +199,7 @@ impl StoreFiles {
         self.active
             .set_len(u64::try_from(end).map_err(|_| PlannerStoreError::LimitExceeded)?)?;
         self.active.sync_all()?;
+        #[cfg(unix)]
         sync_directory(&self.root)?;
         Ok(Some(digest))
     }
@@ -259,6 +260,7 @@ pub(super) fn private_dir(path: &Path) -> Result<(), PlannerStoreError> {
             use std::os::unix::fs::PermissionsExt;
             fs::set_permissions(path, fs::Permissions::from_mode(0o700))?;
         }
+        #[cfg(unix)]
         if let Some(parent) = path.parent() {
             sync_directory(parent)?;
         }
@@ -314,7 +316,6 @@ pub(super) fn atomic_create(path: &Path, bytes: &[u8]) -> Result<(), PlannerStor
 
 fn atomic_replace(path: &Path, bytes: &[u8]) -> Result<(), PlannerStoreError> {
     reject_link(path)?;
-    let parent = path.parent().ok_or(PlannerStoreError::Corrupt)?;
     let temporary = path.with_extension("next");
     reject_link(&temporary)?;
     if temporary.exists() {
@@ -324,12 +325,70 @@ fn atomic_replace(path: &Path, bytes: &[u8]) -> Result<(), PlannerStoreError> {
     file.write_all(bytes)?;
     file.sync_all()?;
     drop(file);
-    fs::rename(&temporary, path)?;
+    publish_replacement(&temporary, path)?;
+    Ok(())
+}
+
+#[cfg(unix)]
+fn publish_replacement(temporary: &Path, path: &Path) -> Result<(), PlannerStoreError> {
+    let parent = path.parent().ok_or(PlannerStoreError::Corrupt)?;
+    fs::rename(temporary, path)?;
     sync_directory(parent)?;
     Ok(())
 }
 
+#[cfg(unix)]
 fn sync_directory(path: &Path) -> Result<(), PlannerStoreError> {
     File::open(path)?.sync_all()?;
     Ok(())
+}
+
+#[cfg(windows)]
+fn publish_replacement(temporary: &Path, path: &Path) -> Result<(), PlannerStoreError> {
+    use std::os::windows::ffi::OsStrExt;
+    use windows_sys::Win32::Storage::FileSystem::MOVEFILE_REPLACE_EXISTING;
+    use windows_sys::Win32::Storage::FileSystem::MOVEFILE_WRITE_THROUGH;
+    use windows_sys::Win32::Storage::FileSystem::MoveFileExW;
+
+    let parent = path
+        .parent()
+        .ok_or(PlannerStoreError::Corrupt)?
+        .canonicalize()?;
+    let wide_child = |child: &Path| {
+        let name = child.file_name().ok_or(PlannerStoreError::Corrupt)?;
+        let path = parent.join(name);
+        let mut units = Vec::new();
+        for unit in path.as_os_str().encode_wide() {
+            if unit == 0 || units.len() >= 32_766 {
+                return Err(PlannerStoreError::Corrupt);
+            }
+            units.push(unit);
+        }
+        units.push(/*value*/ 0);
+        Ok(units)
+    };
+    let source = wide_child(temporary)?;
+    let destination = wide_child(path)?;
+    // SAFETY: Both buffers are NUL-terminated UTF-16 paths with no interior
+    // NUL, and remain valid for the duration of the synchronous operation.
+    let replaced = unsafe {
+        MoveFileExW(
+            source.as_ptr(),
+            destination.as_ptr(),
+            MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH,
+        )
+    };
+    if replaced == 0 {
+        return Err(std::io::Error::last_os_error().into());
+    }
+    Ok(())
+}
+
+#[cfg(not(any(unix, windows)))]
+fn publish_replacement(_temporary: &Path, _path: &Path) -> Result<(), PlannerStoreError> {
+    Err(std::io::Error::new(
+        std::io::ErrorKind::Unsupported,
+        "durable planner publication is unsupported on this platform",
+    )
+    .into())
 }

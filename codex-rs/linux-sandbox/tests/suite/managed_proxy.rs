@@ -293,21 +293,28 @@ async fn namespace_reaper_collects_orphaned_descendants() {
 
 #[tokio::test]
 async fn unsupported_system_bwrap_falls_back_to_bundled_bwrap() {
-    if option_env!("CODEX_BWRAP_SHA256")
-        .is_some_and(|digest| digest.chars().any(|character| character != '0'))
-    {
-        eprintln!("skipping system bwrap fallback test: bundled binaries require a release digest");
-        return;
-    }
-
     if should_skip_bwrap_tests().await {
         eprintln!("skipping bwrap test: bubblewrap is unavailable");
         return;
     }
 
-    let Some(system_bwrap) = codex_sandboxing::find_system_bwrap_in_path() else {
-        eprintln!("skipping system bwrap fallback test: no system bubblewrap is available");
-        return;
+    // The Bazel binary is pinned to the digest of the accompanying Bazel
+    // artifact, not the independently installed host tool.
+    let bundled_bwrap = match option_env!("CARGO_BIN_EXE_bwrap") {
+        Some(path) => std::fs::canonicalize(path).expect("locate Bazel bubblewrap artifact"),
+        None => {
+            if option_env!("CODEX_BWRAP_SHA256")
+                .is_some_and(|digest| digest.chars().any(|character| character != '0'))
+            {
+                eprintln!("skipping fallback test: the pinned release bundle is unavailable");
+                return;
+            }
+            let Some(system_bwrap) = codex_sandboxing::find_system_bwrap_in_path() else {
+                eprintln!("skipping fallback test: no system bubblewrap is available");
+                return;
+            };
+            system_bwrap
+        }
     };
 
     let tempdir = tempfile::tempdir().expect("create isolated sandbox installation");
@@ -319,7 +326,7 @@ async fn unsupported_system_bwrap_falls_back_to_bundled_bwrap() {
 
     let resources_dir = tempdir.path().join("codex-resources");
     std::fs::create_dir(&resources_dir).expect("create bundled resource directory");
-    std::os::unix::fs::symlink(&system_bwrap, resources_dir.join("bwrap"))
+    std::os::unix::fs::symlink(&bundled_bwrap, resources_dir.join("bwrap"))
         .expect("install bundled bubblewrap");
 
     let system_dir = tempdir.path().join("system");
@@ -578,7 +585,9 @@ async fn managed_proxy_mode_routes_through_bridge_and_blocks_direct_egress() {
         format!("http://127.0.0.1:{proxy_port}"),
     );
 
-    let sandbox_helper_dir = std::path::Path::new(env!("CARGO_BIN_EXE_codex-linux-sandbox"))
+    let sandbox_helper = std::fs::canonicalize(env!("CARGO_BIN_EXE_codex-linux-sandbox"))
+        .expect("resolve the sandbox helper");
+    let sandbox_helper_dir = sandbox_helper
         .parent()
         .expect("sandbox helper should have a parent");
     let file_system_sandbox_policy =
