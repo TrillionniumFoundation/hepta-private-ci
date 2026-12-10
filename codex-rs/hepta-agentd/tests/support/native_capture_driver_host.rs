@@ -1,6 +1,8 @@
 //! Public AgentdConfig/run composition; no private AgentdState test export.
 use std::fs::Permissions;
 use std::os::unix::fs::PermissionsExt;
+#[cfg(target_os = "linux")]
+use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -51,10 +53,14 @@ impl DriverHost {
             .prefix("ncap")
             .permissions(Permissions::from_mode(0o700));
         let agent = AgentId::parse("00000000-0000-4000-8000-000000000032")?;
-        // On Linux, Bazel may put TMPDIR under writable scratch ancestors
-        // that the production Observer correctly rejects. The root-owned
-        // sticky system directory also keeps the Darwin socket path short.
-        #[cfg(any(target_os = "linux", target_os = "macos"))]
+        // Use a short owned directory when Bazel has a private /tmp.
+        #[cfg(target_os = "linux")]
+        let root = fixture.tempdir_in(
+            std::env::var_os("CODEX_BAZEL_LINUX_SOCKET_TMPDIR")
+                .map_or_else(|| PathBuf::from("/tmp"), PathBuf::from),
+        )?;
+        // The root-owned sticky system directory keeps Darwin sockets short.
+        #[cfg(target_os = "macos")]
         let root = fixture.tempdir_in("/tmp")?;
         #[cfg(not(any(target_os = "linux", target_os = "macos")))]
         let root = {

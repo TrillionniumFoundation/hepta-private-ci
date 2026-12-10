@@ -259,7 +259,7 @@ fn artifact_response_mismatch_keeps_durable_consumption_and_rejects_rebinding_af
         assert_eq!(adapter.original.release_count, 1);
         let anchor = runner.holdout_anchor();
         assert_eq!(anchor.record_count, 1);
-        let committed = fs::read(&path.0)?;
+        let committed = runner.holdout.store_mut().locked_file_bytes()?;
         drop(runner);
         let file = OpenOptions::new().read(true).write(true).open(&path.0)?;
         let store = LockedFileFinalHoldoutCasStoreV1::recover(
@@ -270,7 +270,7 @@ fn artifact_response_mismatch_keeps_durable_consumption_and_rejects_rebinding_af
         let owner = FencedFinalHoldoutOwnerV1::recover(store, digest("artifact-holdout"), fence())?;
         let mut runner = ProductEvaluationRunnerV1::new(owner);
         assert_eq!(runner.holdout_anchor(), anchor);
-        assert_eq!(fs::read(&path.0)?, committed);
+        assert_eq!(runner.holdout.store_mut().locked_file_bytes()?, committed);
         let replacement = ProductArtifactPairV1 {
             candidate: payload(
                 b"candidate model",
