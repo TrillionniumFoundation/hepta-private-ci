@@ -1,4 +1,6 @@
 use super::*;
+use base64::Engine as _;
+use base64::engine::general_purpose::STANDARD_NO_PAD;
 
 fn id(value: &str) -> StableId {
     StableId::new(value).unwrap_or_else(|error| panic!("valid stable id: {error}"))
@@ -24,7 +26,8 @@ fn stage(dispatch_id: &str, generation: u64, request: &[u8]) -> ProviderBoundPro
         tokenizer_identity_digest: digest(&format!("tokenizer-identity:{generation}")),
         tokenizer_attestation_digest: digest(&format!("tokenizer-attestation:{generation}")),
         exact_token_count: u64::try_from(request.len()).unwrap_or(u64::MAX),
-        exact_request_bytes: request.to_vec(),
+        exact_request_bytes_len: u64::try_from(request.len()).unwrap_or(u64::MAX),
+        exact_request_bytes: Some(request.to_vec()),
         stage_digest: Digest32::ZERO,
     };
     value.stage_digest = value.compute_digest();
@@ -33,22 +36,23 @@ fn stage(dispatch_id: &str, generation: u64, request: &[u8]) -> ProviderBoundPro
 }
 
 #[test]
-fn durable_claim_reopens_with_the_exact_same_request_bytes() {
+fn durable_claim_reopens_with_identity_and_no_request_material() {
     let temporary = tempfile::tempdir().expect("tempdir");
     let dispatch_id = id("dispatch:provider-bound:reopen");
     let attempt_id = id("attempt:provider-bound:one");
     let exact_request = b"provider-final-request\0with-framing\ncontext";
-    let stage = stage(dispatch_id.as_str(), 1, exact_request);
-    let original_stage_digest = stage.stage_digest();
-    let original_request_digest = stage.provider_request_digest();
-
+    let prepared_stage = stage(dispatch_id.as_str(), 1, exact_request);
+    let original_stage_digest = prepared_stage.stage_digest();
+    let original_request_digest = prepared_stage.provider_request_digest();
+    let original_claim_digest;
     {
         let runtime = AgentdProviderBoundPromptRuntimeV2::open_state_dir(temporary.path())
             .expect("open runtime");
         assert_eq!(
-            runtime.stage(stage.clone()).expect("stage"),
+            runtime.stage(prepared_stage.clone()).expect("stage"),
             ProviderBoundStageDispositionV2::Inserted
         );
+        assert_metadata_only_state(temporary.path(), exact_request);
         let lease = runtime
             .claim_dispatch(&dispatch_id, 1, attempt_id.clone(), 100)
             .expect("claim dispatch");
@@ -58,8 +62,17 @@ fn durable_claim_reopens_with_the_exact_same_request_bytes() {
         );
         assert_eq!(lease.exact_request_bytes(), exact_request);
         assert_eq!(lease.provider_request_digest(), original_request_digest);
+        original_claim_digest = lease.claim_digest();
+        assert_metadata_only_state(temporary.path(), exact_request);
+        assert_eq!(
+            runtime.claim_dispatch(&dispatch_id, 1, attempt_id.clone(), 101),
+            Err(AgentdProviderBoundPromptRuntimeErrorV2::IndeterminatePending)
+        );
+        assert_eq!(
+            runtime.stage(prepared_stage),
+            Err(AgentdProviderBoundPromptRuntimeErrorV2::IndeterminatePending)
+        );
     }
-
     let reopened = AgentdProviderBoundPromptRuntimeV2::open_state_dir(temporary.path())
         .expect("reopen runtime");
     let snapshot = reopened
@@ -67,15 +80,45 @@ fn durable_claim_reopens_with_the_exact_same_request_bytes() {
         .expect("snapshot")
         .expect("entry");
     assert_eq!(snapshot.stage_digest, original_stage_digest);
+    assert_eq!(snapshot.provider_request_digest, original_request_digest);
     assert_eq!(snapshot.dispatch_attempt_id, Some(attempt_id.clone()));
-    let lease = reopened
-        .claim_dispatch(&dispatch_id, 1, attempt_id, 999)
-        .expect("idempotent claim");
+    assert_eq!(snapshot.dispatch_claim_digest, Some(original_claim_digest));
     assert_eq!(
-        lease.disposition(),
-        ProviderBoundDispatchDispositionV2::ExistingClaim
+        reopened.claim_dispatch(&dispatch_id, 1, attempt_id.clone(), 999),
+        Err(AgentdProviderBoundPromptRuntimeErrorV2::IndeterminatePending)
     );
-    assert_eq!(lease.exact_request_bytes(), exact_request);
+    assert_eq!(
+        reopened
+            .record_terminal_for_test(
+                &dispatch_id,
+                1,
+                &attempt_id,
+                ContextDeliveryDispositionV2::Delivered,
+                1000,
+                digest("receipt:reopened:completed"),
+            )
+            .expect("settle recovered claim"),
+        ProviderBoundTerminalDispositionV2::Recorded
+    );
+    assert_metadata_only_state(temporary.path(), exact_request);
+    drop(reopened);
+    let settled = AgentdProviderBoundPromptRuntimeV2::open_state_dir(temporary.path())
+        .expect("reopen settled runtime");
+    let terminal = settled
+        .snapshot(&dispatch_id)
+        .expect("snapshot")
+        .expect("entry");
+    assert_eq!(terminal.dispatch_claim_digest, Some(original_claim_digest));
+    assert_eq!(
+        terminal.terminal_disposition,
+        Some(ContextDeliveryDispositionV2::Delivered)
+    );
+    assert_eq!(
+        settled
+            .stage(stage(dispatch_id.as_str(), 2, b"next-request"))
+            .expect("new generation"),
+        ProviderBoundStageDispositionV2::ReplacedGeneration
+    );
 }
 
 #[test]
@@ -335,4 +378,138 @@ fn synced_next_file_is_recovered_when_canonical_state_is_missing() {
     );
     assert!(state_path.exists());
     assert!(!next_path.exists());
+}
+
+fn assert_metadata_only_state(directory: &std::path::Path, request: &[u8]) {
+    let bytes = std::fs::read(directory.join(STATE_FILE)).expect("read durable state");
+    let value: serde_json::Value = serde_json::from_slice(&bytes).expect("decode durable state");
+    assert_eq!(value["schema"], serde_json::Value::from(RUNTIME_SCHEMA));
+    assert!(!bytes.windows(request.len()).any(|window| window == request));
+    let encoded = STANDARD_NO_PAD.encode(request);
+    assert!(!String::from_utf8_lossy(&bytes).contains(&encoded));
+    for entry in value["entries"].as_array().expect("entries") {
+        let stored_stage = entry["stage"].as_object().expect("stored stage");
+        assert!(!stored_stage.contains_key("exact_request_base64"));
+        assert!(!stored_stage.contains_key("exact_request_bytes"));
+        assert!(
+            stored_stage["exact_request_bytes_len"]
+                .as_u64()
+                .expect("length")
+                > 0
+        );
+        assert!(stored_stage.contains_key("provider_request_digest"));
+        assert!(stored_stage.contains_key("stage_digest"));
+    }
+}
+
+#[test]
+fn unclaimed_recovery_requires_the_same_prepared_identity() {
+    let temporary = tempfile::tempdir().expect("tempdir");
+    let dispatch_id = id("dispatch:provider-bound:restage");
+    let exact_request = b"ordinary-request-to-rehydrate";
+    let prepared_stage = stage(dispatch_id.as_str(), 11, exact_request);
+    {
+        let runtime = AgentdProviderBoundPromptRuntimeV2::open_state_dir(temporary.path())
+            .expect("open runtime");
+        runtime.stage(prepared_stage.clone()).expect("stage");
+        assert_metadata_only_state(temporary.path(), exact_request);
+    }
+    let reopened = AgentdProviderBoundPromptRuntimeV2::open_state_dir(temporary.path())
+        .expect("reopen runtime");
+    assert_eq!(
+        reopened.claim_dispatch(&dispatch_id, 11, id("attempt:restage"), 110),
+        Err(AgentdProviderBoundPromptRuntimeErrorV2::RecompileRequired)
+    );
+    assert!(
+        reopened
+            .snapshot(&dispatch_id)
+            .expect("snapshot")
+            .expect("entry")
+            .dispatch_attempt_id
+            .is_none()
+    );
+    assert_eq!(
+        reopened.stage(prepared_stage.clone()).expect("rehydrate"),
+        ProviderBoundStageDispositionV2::Rehydrated
+    );
+    assert_eq!(
+        reopened.stage(prepared_stage).expect("idempotent restage"),
+        ProviderBoundStageDispositionV2::Unchanged
+    );
+    let lease = reopened
+        .claim_dispatch(&dispatch_id, 11, id("attempt:restage"), 111)
+        .expect("claim rehydrated request");
+    assert_eq!(lease.exact_request_bytes(), exact_request);
+    assert_metadata_only_state(temporary.path(), exact_request);
+}
+
+#[test]
+fn valid_legacy_state_migrates_to_metadata_and_retains_request_identity() {
+    let temporary = tempfile::tempdir().expect("tempdir");
+    let dispatch_id = id("dispatch:provider-bound:migration");
+    let request = b"legacy-fixture-request";
+    let prepared = stage(dispatch_id.as_str(), 4, request);
+    {
+        let runtime = AgentdProviderBoundPromptRuntimeV2::open_state_dir(temporary.path())
+            .expect("open runtime");
+        runtime.stage(prepared.clone()).expect("stage");
+    }
+    let path = temporary.path().join(STATE_FILE);
+    let mut value: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(&path).expect("read")).expect("decode");
+    value["schema"] = serde_json::Value::from(1);
+    let stored = value["entries"][0]["stage"].as_object_mut().expect("stage");
+    stored.remove("exact_request_bytes_len");
+    stored.insert(
+        "exact_request_base64".to_owned(),
+        serde_json::Value::String(STANDARD_NO_PAD.encode(request)),
+    );
+    std::fs::write(&path, serde_json::to_vec(&value).expect("legacy encoding"))
+        .expect("legacy fixture");
+    let runtime = AgentdProviderBoundPromptRuntimeV2::open_state_dir(temporary.path())
+        .expect("migrate valid legacy record");
+    assert_metadata_only_state(temporary.path(), request);
+    let snapshot = runtime
+        .snapshot(&dispatch_id)
+        .expect("snapshot")
+        .expect("entry");
+    assert_eq!(snapshot.stage_digest, prepared.stage_digest());
+    assert_eq!(
+        snapshot.provider_request_digest,
+        prepared.provider_request_digest()
+    );
+    assert_eq!(
+        runtime
+            .stage(prepared)
+            .expect("supply validated request after migration"),
+        ProviderBoundStageDispositionV2::Rehydrated
+    );
+    let lease = runtime
+        .claim_dispatch(&dispatch_id, 4, id("attempt:migrated"), 400)
+        .expect("dispatch migrated stage");
+    assert_eq!(lease.exact_request_bytes(), request);
+}
+
+#[test]
+fn request_bearing_debug_values_expose_identity_and_lengths_only() {
+    let request = b"ordinary-request-debug-marker";
+    let prepared = stage("dispatch:provider-bound:debug", 1, request);
+    let rendered = format!("{prepared:?}");
+    assert!(!rendered.contains(&format!("{request:?}")));
+    assert!(!rendered.contains("ordinary-request-debug-marker"));
+    assert!(rendered.contains("provider_request_digest"));
+    let runtime = AgentdProviderBoundPromptRuntimeV2::new();
+    runtime.stage(prepared).expect("stage");
+    let lease = runtime
+        .claim_dispatch(
+            &id("dispatch:provider-bound:debug"),
+            1,
+            id("attempt:debug"),
+            1,
+        )
+        .expect("claim");
+    let rendered = format!("{lease:?}");
+    assert!(!rendered.contains(&format!("{request:?}")));
+    assert!(!rendered.contains("ordinary-request-debug-marker"));
+    assert!(rendered.contains("exact_request_bytes_len"));
 }

@@ -45,7 +45,7 @@ use crate::PromptRegistryCompiledContextV2;
 
 const PROVIDER_BOUND_PROMPT_DOMAIN: &[u8] = b"hepta.provider-bound-prompt.v2\0";
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Eq, PartialEq)]
 pub struct ProviderRequestMaterializationV2 {
     pub exact_request_bytes: Vec<u8>,
     pub segments: Vec<ProviderRequestSegmentV2>,
@@ -74,7 +74,7 @@ pub struct ProviderBoundPromptPrepareRequestV2 {
     pub pre_dispatch_snapshot: ContextAdmissionSnapshotV2,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Eq, PartialEq)]
 pub struct PreparedProviderBoundPromptV2 {
     realizations: Vec<ContextRealizedItemV2>,
     canonical_serialization: CanonicalSerializedContextProofV2,
@@ -189,13 +189,29 @@ impl PreparedProviderBoundPromptV2 {
     }
 }
 
-#[derive(Debug)]
 pub enum ProviderBoundPromptErrorV2 {
     Source(PromptRegistryCompilationErrorV2),
     Context(ContextCompilerV2Error),
     ProviderBound(ProviderBoundContextErrorV2),
     RequestBuilder(String),
     Integrity,
+}
+
+impl fmt::Debug for ProviderBoundPromptErrorV2 {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Source(error) => formatter.debug_tuple("Source").field(error).finish(),
+            Self::Context(error) => formatter.debug_tuple("Context").field(error).finish(),
+            Self::ProviderBound(error) => {
+                formatter.debug_tuple("ProviderBound").field(error).finish()
+            }
+            Self::RequestBuilder(_) => formatter
+                .debug_tuple("RequestBuilder")
+                .field(&"[redacted]")
+                .finish(),
+            Self::Integrity => formatter.write_str("Integrity"),
+        }
+    }
 }
 
 impl From<ContextCompilerV2Error> for ProviderBoundPromptErrorV2 {
@@ -349,6 +365,39 @@ where
         self.inner
             .count_tokens(bytes)
             .map_err(|_| ContextCompilerV2Error::InvalidSerializedTokenCount)
+    }
+}
+
+impl fmt::Debug for ProviderRequestMaterializationV2 {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter
+            .debug_struct("ProviderRequestMaterializationV2")
+            .field(
+                "exact_request_digest",
+                &Digest32::of_bytes(&self.exact_request_bytes),
+            )
+            .field("exact_request_bytes_len", &self.exact_request_bytes.len())
+            .field("segment_count", &self.segments.len())
+            .field("wire_semantic_digest", &self.wire_semantic_digest)
+            .finish()
+    }
+}
+impl fmt::Debug for PreparedProviderBoundPromptV2 {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter
+            .debug_struct("PreparedProviderBoundPromptV2")
+            .field("realization_count", &self.realizations.len())
+            .field(
+                "serialization_proof_digest",
+                &self.canonical_serialization.proof_digest(),
+            )
+            .field("preparation_digest", &self.preparation.preparation_digest())
+            .field(
+                "provider_request_digest",
+                &self.provider_request.request_digest(),
+            )
+            .field("bundle_digest", &self.bundle_digest)
+            .finish()
     }
 }
 

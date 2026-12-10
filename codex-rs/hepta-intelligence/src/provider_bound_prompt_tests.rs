@@ -54,6 +54,15 @@ fn register_strict_realization(
         .factor(&id("factor:verify"))
         .cloned()
         .expect("admitted factor");
+    let tokenizer = FixtureTokenizer {
+        identity: tokenizer_identity(&tuple),
+    };
+    let token_cost = u32::try_from(
+        tokenizer
+            .count_tokens(payload)
+            .expect("fixture tokenization"),
+    )
+    .expect("bounded fixture token count");
     let realization = PromptRealizationBindingV2 {
         realization_id: id("realization:verify:provider-bound"),
         factor_id: factor.factor_id.clone(),
@@ -67,7 +76,7 @@ fn register_strict_realization(
         locale_id: tuple.locale_id.clone(),
         role: PromptRoleV2::DeveloperInstruction,
         payload_digest: Digest32::of_bytes(payload),
-        token_cost: 4,
+        token_cost,
         expires_unix_ms: None,
     };
     let actor = id("publisher:prompt:provider-bound");
@@ -79,7 +88,7 @@ fn register_strict_realization(
         signer_id: "review-authority:prompt".to_owned(),
         authority_epoch: 1,
         grant_id: "realization:prompt:provider-bound:1".to_owned(),
-        nonce: [41; 32],
+        nonce: *digest("nonce:provider-bound:realization:1").as_array(),
         binding,
         not_before_unix_ms: grant_now.saturating_sub(1_000),
         expires_at_unix_ms: grant_now + 30_000,
@@ -276,6 +285,11 @@ fn compiled_source() -> (
             token_budget: 4_096,
             truncation_policy_digest: digest("truncation:provider-bound"),
         },
+        &ProviderTokenizerAsContext {
+            inner: &FixtureTokenizer {
+                identity: tokenizer_identity(&tuple),
+            },
+        },
     )
     .expect("compile provider-bound source");
     (temporary, tuple, output)
@@ -451,4 +465,11 @@ fn pre_dispatch_snapshot_reset_fails_closed() {
         error,
         ProviderBoundPromptErrorV2::ProviderBound(_) | ProviderBoundPromptErrorV2::Context(_)
     ));
+}
+
+#[test]
+fn request_builder_error_format_keeps_payload_private() {
+    let error = ProviderBoundPromptErrorV2::RequestBuilder("private provider payload".to_owned());
+    assert_eq!(format!("{error:?}"), "RequestBuilder(\"[redacted]\")");
+    assert_eq!(format!("{error}"), format!("{error:?}"));
 }

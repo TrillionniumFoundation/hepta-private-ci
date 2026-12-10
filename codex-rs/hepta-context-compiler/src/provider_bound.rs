@@ -197,7 +197,7 @@ impl CanonicalContextCoverageV2 {
     }
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Eq, PartialEq)]
 pub struct CanonicalContextPayloadV2 {
     payload: Vec<u8>,
     coverage: CanonicalContextCoverageV2,
@@ -290,7 +290,7 @@ pub fn canonical_context_serializer_digest(
     Digest32::of_bytes(&bytes)
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Eq, PartialEq)]
 pub struct CanonicalSerializedContextProofV2 {
     serialized_context: SerializedContextV2,
     canonical_payload: CanonicalContextPayloadV2,
@@ -501,13 +501,17 @@ impl ProviderRequestSegmentV2 {
     }
 }
 
+/// Host capability that authorizes each typed framing segment for this proof domain.
+///
+/// Coverage validation invokes this policy on the exact framing bytes and binds
+/// its stable identity into the resulting request proof.
 pub trait ProviderRequestFramingPolicyV2 {
     fn policy_digest(&self) -> Digest32;
 
     fn permits(&self, framing_kind: &StableId, bytes: &[u8]) -> bool;
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Eq, PartialEq)]
 pub struct VerifiedProviderRequestV2 {
     bytes: Vec<u8>,
     request_digest: Digest32,
@@ -712,6 +716,10 @@ impl ProviderTokenizerIdentityV2 {
     }
 }
 
+/// Host capability that tokenizes the exact materialized request bytes.
+///
+/// Implementations must execute the provider/model tokenizer identified by their
+/// identity; registry estimates are not evidence of final-request token count.
 pub trait ExactProviderRequestTokenizerV2 {
     fn identity(&self) -> ProviderTokenizerIdentityV2;
 
@@ -1048,6 +1056,43 @@ const fn role_code(role: ContextRoleV2) -> u8 {
         ContextRoleV2::TrustedInstruction => 0,
         ContextRoleV2::Schema => 1,
         ContextRoleV2::UntrustedEvidence => 2,
+    }
+}
+
+impl fmt::Debug for CanonicalContextPayloadV2 {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter
+            .debug_struct("CanonicalContextPayloadV2")
+            .field("payload_digest", &self.coverage.payload_digest)
+            .field("payload_bytes", &self.payload.len())
+            .field("segment_count", &self.coverage.segments.len())
+            .finish()
+    }
+}
+impl fmt::Debug for CanonicalSerializedContextProofV2 {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter
+            .debug_struct("CanonicalSerializedContextProofV2")
+            .field(
+                "serialization_receipt_digest",
+                &self.serialized_context.receipt().receipt_digest(),
+            )
+            .field(
+                "canonical_payload_digest",
+                &self.canonical_payload.coverage().payload_digest(),
+            )
+            .field("proof_digest", &self.proof_digest)
+            .finish()
+    }
+}
+impl fmt::Debug for VerifiedProviderRequestV2 {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter
+            .debug_struct("VerifiedProviderRequestV2")
+            .field("request_digest", &self.request_digest)
+            .field("request_bytes", &self.bytes.len())
+            .field("coverage_digest", &self.coverage_digest)
+            .finish()
     }
 }
 

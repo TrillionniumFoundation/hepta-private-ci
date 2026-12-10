@@ -8,7 +8,6 @@
 //! runtime.codex; this module prepares and observes the exact V2 compiler proof
 //! objects without minting provider authority.
 
-use std::collections::BTreeMap;
 use std::fmt;
 
 use codex_hepta_context_compiler::CompiledContextV2;
@@ -256,8 +255,8 @@ impl PromptRegistryCompiledContextV3 {
     }
 
     #[must_use]
-    pub const fn execution_profile_digest(&self) -> Digest32 {
-        self.source_binding_digest
+    pub fn execution_profile_digest(&self) -> Digest32 {
+        self.execution_profile.digest()
     }
 
     #[must_use]
@@ -288,6 +287,19 @@ impl PromptRegistryCompiledContextV3 {
         self.authority_snapshot
             .validate()
             .map_err(|error| PromptProductV3Error::Registry(error.to_string()))?;
+        if self.model_profile
+            != self
+                .execution_profile
+                .context_model_profile(&self.model_tuple)
+            || self.authority_snapshot.generation_vector_digest() != self.generation_vector_digest
+            || self.authority_snapshot.model_tuple() != &self.model_tuple
+            || self.verified_snapshot.snapshot_digest()
+                != context_snapshot(&self.authority_snapshot, None)?.snapshot_digest
+            || self.attachment.admission_snapshot_digest()
+                != self.verified_snapshot.snapshot_digest()
+        {
+            return Err(PromptProductV3Error::Integrity);
+        }
         if self.selected_deliveries.is_empty()
             || self.selected_deliveries.len() != self.compiled.receipt().selected_item_ids().len()
             || self.authority.grants_any()
@@ -355,6 +367,14 @@ impl PreparedPromptDeliveryV3 {
     #[must_use]
     pub const fn authority(&self) -> AuthorityPosture {
         self.authority
+    }
+
+    /// Verify this preparation against the source compilation and registry lineage.
+    pub fn validate_for(
+        &self,
+        compiled: &PromptRegistryCompiledContextV3,
+    ) -> Result<(), PromptProductV3Error> {
+        validation::validate_prepared(compiled, self)
     }
 }
 
@@ -452,12 +472,12 @@ impl ContextAdmissionVerifierV2 for RegistryAuthorityVerifier<'_> {
 
     fn verify_record(&self, record: &ContextAdmissionRecordV2) -> bool {
         self.authority.admissions().iter().any(|admission| {
+            let Ok(role) = context_role(admission.role()) else {
+                return false;
+            };
             record.admission_id == *admission.admission_id()
                 && record.item_id == *admission.realization_id()
-                && record.role
-                    == context_role(admission.role())
-                        .ok()
-                        .unwrap_or(ContextRoleV2::Schema)
+                && record.role == role
                 && record.content_digest == admission.content_digest()
                 && record.source_digest == admission.source_digest()
                 && record.generation_vector_digest == admission.generation_vector_digest()
@@ -815,13 +835,15 @@ pub fn prepare_prompt_delivery_v3(
         compiled.source_binding_digest,
         compiled.tokenization_proof_digest,
     );
-    Ok(PreparedPromptDeliveryV3 {
+    let prepared = PreparedPromptDeliveryV3 {
         preparation,
         authority_successor,
         verified_snapshot,
         preparation_binding_digest,
         authority: AuthorityPosture::DENY_ALL,
-    })
+    };
+    validation::validate_prepared(compiled, &prepared)?;
+    Ok(prepared)
 }
 
 pub fn observe_prompt_delivery_v3(
@@ -832,14 +854,7 @@ pub fn observe_prompt_delivery_v3(
     delivery_verifier: &impl ContextProviderDeliveryVerifierV2,
     observed_unix_ms: u64,
 ) -> Result<ContextDeliveryReceiptV2, PromptProductV3Error> {
-    compiled.validate()?;
-    if prepared.authority.grants_any()
-        || prepared.preparation_binding_digest.is_zero()
-        || prepared.verified_snapshot.snapshot_digest()
-            != prepared.authority_successor.current().snapshot_digest()
-    {
-        return Err(PromptProductV3Error::Integrity);
-    }
+    validation::validate_prepared(compiled, prepared)?;
     observe_delivery(
         &prepared.preparation,
         &compiled.attachment,
@@ -917,6 +932,7 @@ fn compute_source_binding_digest(output: &PromptRegistryCompiledContextV3) -> Di
     let mut bytes = SOURCE_BINDING_DOMAIN.to_vec();
     bytes.extend_from_slice(output.exercise_receipt_digest.as_array());
     bytes.extend_from_slice(output.portfolio_receipt_digest.as_array());
+    bytes.extend_from_slice(output.generation_vector_digest.as_array());
     bytes.extend_from_slice(output.authority_snapshot.snapshot_digest().as_array());
     bytes.extend_from_slice(output.execution_profile.digest().as_array());
     bytes.extend_from_slice(output.compiled.receipt().receipt_digest().as_array());
@@ -1002,172 +1018,9 @@ fn push_text(bytes: &mut Vec<u8>, value: &str) {
     bytes.extend_from_slice(value.as_bytes());
 }
 
+#[path = "prompt_product_v3_validation.rs"]
+mod validation;
+
 #[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::prompt_delivery::tests::admitted_registry;
-    use crate::prompt_delivery::tests::canonical_selection;
-    use crate::prompt_delivery::tests::revoke_registry;
-
-    struct ByteExactTokenizer {
-        identity: PromptTokenizerIdentityV3,
-    }
-
-    impl PromptExactTokenizerV3 for ByteExactTokenizer {
-        fn identity(&self) -> PromptTokenizerIdentityV3 {
-            self.identity.clone()
-        }
-
-        fn count_tokens(&self, bytes: &[u8]) -> Result<u64, String> {
-            u64::try_from(bytes.len()).map_err(|_| "token_count_overflow".to_owned())
-        }
-    }
-
-    fn id(value: &str) -> StableId {
-        StableId::new(value).unwrap_or_else(|error| panic!("valid id: {error}"))
-    }
-
-    fn digest(value: &str) -> Digest32 {
-        Digest32::of_bytes(value.as_bytes())
-    }
-
-    fn tokenizer(tuple: &PromptModelTupleV2) -> ByteExactTokenizer {
-        ByteExactTokenizer {
-            identity: PromptTokenizerIdentityV3 {
-                tokenizer_digest: tuple.tokenizer_digest,
-                binary_digest: digest("tokenizer-binary:v1"),
-                vocabulary_digest: digest("tokenizer-vocabulary:v1"),
-                normalization_policy_digest: digest("tokenizer-normalization:v1"),
-                version: "byte-exact-test-v1".to_owned(),
-            },
-        }
-    }
-
-    fn profile(tuple: &PromptModelTupleV2) -> PromptExecutionProfileV3 {
-        PromptExecutionProfileV3 {
-            provider_id: "provider:test".to_owned(),
-            provider_revision: "provider-revision:v1".to_owned(),
-            provider_model: tuple.model_id.as_str().to_owned(),
-            model_revision: tuple.model_version.clone(),
-            tokenizer: tokenizer(tuple).identity(),
-            serializer_revision: "canonical-json:v3".to_owned(),
-            template_digest: tuple.template_digest,
-            template_revision: "template:v1".to_owned(),
-            tool_schema_digest: tuple.tool_schema_digest,
-            tool_schema_revision: "tool-schema:v1".to_owned(),
-            maximum_context_tokens: 16_384,
-        }
-    }
-
-    fn request(
-        tuple: &PromptModelTupleV2,
-        token_budget: u64,
-    ) -> PromptRegistryCompilationRequestV3 {
-        PromptRegistryCompilationRequestV3 {
-            compilation_id: id("compilation:prompt:v3"),
-            serialization_id: id("serialization:prompt:v3"),
-            attachment_id: id("attachment:prompt:v3"),
-            registry_model_tuple: tuple.clone(),
-            execution_profile: profile(tuple),
-            now_unix_ms: 100,
-            token_budget,
-            truncation_policy_digest: digest("truncation:v3"),
-        }
-    }
-
-    #[test]
-    fn canonical_product_counts_actual_final_payload_bytes() {
-        let temporary = tempfile::tempdir().expect("tempdir");
-        let root = temporary.path().join("registry");
-        let raw = b"Inspect evidence before mutation.";
-        let (registry, tuple, _authority, _key, _grant_now) = admitted_registry(&root, raw);
-        let selected = canonical_selection(&registry, &tuple, 100);
-        let output = compile_prompt_registry_v3(
-            &registry,
-            &selected.portfolio,
-            &selected.exercise_request,
-            request(&tuple, 16_384),
-            &tokenizer(&tuple),
-        )
-        .expect("canonical V3 compilation");
-
-        assert_eq!(
-            output.serialized_context.receipt().serialized_token_count(),
-            u64::try_from(output.payload().len()).expect("payload length")
-        );
-        assert!(
-            output.serialized_context.receipt().serialized_token_count()
-                > u64::from(selected.portfolio.selected[0].realization.token_cost)
-        );
-        let text = std::str::from_utf8(output.payload()).expect("canonical UTF-8");
-        assert!(text.contains(CANONICAL_BUNDLE_SCHEMA));
-        assert!(text.contains("developer_instruction"));
-        assert!(text.contains("Inspect evidence before mutation."));
-        output.validate().expect("valid output");
-    }
-
-    #[test]
-    fn final_canonical_framing_must_fit_real_budget() {
-        let temporary = tempfile::tempdir().expect("tempdir");
-        let root = temporary.path().join("registry-budget");
-        let raw = b"Bound instruction";
-        let (registry, tuple, _authority, _key, _grant_now) = admitted_registry(&root, raw);
-        let selected = canonical_selection(&registry, &tuple, 100);
-        let error = compile_prompt_registry_v3(
-            &registry,
-            &selected.portfolio,
-            &selected.exercise_request,
-            request(&tuple, u64::try_from(raw.len()).expect("length")),
-            &tokenizer(&tuple),
-        )
-        .expect_err("canonical framing must exceed raw-only budget");
-        assert!(matches!(
-            error,
-            PromptProductV3Error::Context(
-                ContextCompilerV2Error::SerializedTokenBudgetExceeded { .. }
-            )
-        ));
-    }
-
-    #[test]
-    fn revocation_between_attachment_and_send_prevents_preparation() {
-        let temporary = tempfile::tempdir().expect("tempdir");
-        let root = temporary.path().join("registry-revoke");
-        let (mut registry, tuple, authority, key, grant_now) =
-            admitted_registry(&root, b"Bound instruction");
-        let selected = canonical_selection(&registry, &tuple, 100);
-        let output = compile_prompt_registry_v3(
-            &registry,
-            &selected.portfolio,
-            &selected.exercise_request,
-            request(&tuple, 16_384),
-            &tokenizer(&tuple),
-        )
-        .expect("canonical V3 compilation");
-        revoke_registry(&mut registry, &authority, &key, grant_now);
-
-        let error =
-            prepare_prompt_delivery_v3(&registry, &output, 200, id("preparation:prompt:v3"))
-                .expect_err("revoked selection must not prepare");
-        assert!(matches!(error, PromptProductV3Error::Registry(_)));
-    }
-
-    #[test]
-    fn debug_output_redacts_raw_prompt_bytes() {
-        let temporary = tempfile::tempdir().expect("tempdir");
-        let root = temporary.path().join("registry-debug");
-        let secret_marker = "DO_NOT_RENDER_RAW_PROMPT";
-        let (registry, tuple, _authority, _key, _grant_now) =
-            admitted_registry(&root, secret_marker.as_bytes());
-        let selected = canonical_selection(&registry, &tuple, 100);
-        let output = compile_prompt_registry_v3(
-            &registry,
-            &selected.portfolio,
-            &selected.exercise_request,
-            request(&tuple, 16_384),
-            &tokenizer(&tuple),
-        )
-        .expect("canonical V3 compilation");
-        assert!(!format!("{output:?}").contains(secret_marker));
-    }
-}
+#[path = "prompt_product_v3_tests.rs"]
+mod tests;

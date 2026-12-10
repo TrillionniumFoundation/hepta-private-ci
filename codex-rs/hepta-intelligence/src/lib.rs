@@ -141,6 +141,7 @@ pub use capability_snapshot::CapabilitySnapshotRequestV2;
 pub use capability_snapshot::CapabilitySnapshotV2;
 
 mod prompt_pipeline;
+mod prompt_product_v3;
 
 pub use prompt_pipeline::PreparedPromptContextV1;
 pub use prompt_pipeline::PreparedPromptDeliveryV1;
@@ -172,6 +173,17 @@ pub use provider_bound_prompt::ProviderBoundPromptPrepareRequestV2;
 pub use provider_bound_prompt::ProviderRequestBuilderV2;
 pub use provider_bound_prompt::ProviderRequestMaterializationV2;
 pub use provider_bound_prompt::prepare_provider_bound_prompt_v2;
+
+pub use prompt_product_v3::PreparedPromptDeliveryV3;
+pub use prompt_product_v3::PromptExactTokenizerV3;
+pub use prompt_product_v3::PromptExecutionProfileV3;
+pub use prompt_product_v3::PromptProductV3Error;
+pub use prompt_product_v3::PromptRegistryCompilationRequestV3;
+pub use prompt_product_v3::PromptRegistryCompiledContextV3;
+pub use prompt_product_v3::PromptTokenizerIdentityV3;
+pub use prompt_product_v3::compile_prompt_registry_v3;
+pub use prompt_product_v3::observe_prompt_delivery_v3;
+pub use prompt_product_v3::prepare_prompt_delivery_v3;
 
 mod pipeline;
 
