@@ -1,0 +1,139 @@
+"""Read-only Git/byte/log audit; does not import or execute repository programs."""
+
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import tarfile
+import xml.etree.ElementTree as ET
+
+
+ROOT = Path("/workspace/scratch/ef27b88c9cac/hepta-native-fixture-complete")
+OUT = Path(__file__).resolve().parent
+BASE = "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+DONOR = "211dee7384275f10d68d3e6bd084ce20dde3a17a"
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def git(*args):
+    return subprocess.check_output(["git", "-C", str(ROOT), *args])
+
+
+def top_function_body(source, name):
+    match = re.search(r"(?m)^(?:pub\(crate\) )?fn " + re.escape(name) + r"(?=[(<\s])", source)
+    if match is None:
+        raise ValueError(name)
+    start = source.index("{\n", match.start())
+    end = source.index("\n}", start) + 2
+    return source[start:end].encode()
+
+
+provenance = json.loads((ROOT / "qualification/native-fixture-complete-20261209/SOURCE_PROVENANCE.json").read_text())
+finalization = json.loads((ROOT / "qualification/native-fixture-complete-20261209/finalization/FINALIZATION.json").read_text())
+final_files = {row["path"]: row for row in finalization["published_source_files"]}
+source_rows = []
+for record in provenance["source_files"]:
+    relative = record["path"]
+    data = (ROOT / relative).read_bytes()
+    old = None if record["base_git_blob"] is None else git("show", BASE + ":" + relative)
+    source_rows.append({
+        "path": relative,
+        "bytes": len(data),
+        "sha256": sha(data),
+        "git_blob": git("hash-object", str(ROOT / relative)).decode().strip(),
+        "matches_source_provenance": sha(data) == record["sha256"],
+        "matches_finalization_as_run": sha(data) == final_files[relative]["sha256"],
+        "base_sha256": None if old is None else sha(old),
+        "donor_bytes_equal": None if record["donor_commit"] is None else data == git("show", DONOR + ":" + relative),
+    })
+
+pair_path = "codex-rs/hepta-supervisor/tests/paired_process_product.rs"
+old_pair = git("show", BASE + ":" + pair_path).decode()
+new_pair = (ROOT / pair_path).read_text()
+support = (ROOT / "codex-rs/hepta-supervisor/src/bin/paired_fixture_support/mod.rs").read_text()
+body_checks = []
+for name in (
+    "run_agent_child", "latest_lifecycle", "run_matrix_child",
+    "read_fixture_request", "write_fixture_response", "prepare_fixture_socket",
+):
+    before = top_function_body(old_pair, name)
+    after = top_function_body(support, name)
+    body_checks.append({"function": name, "body_bytes": len(before), "sha256": sha(before), "body_bytes_equal": before == after})
+
+assertion_checks = []
+for name in (
+    "two_real_pairs_restart_one_without_peer_pid_churn",
+    "five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash",
+    "paired_fixture_survives_a_closed_probe", "test_config", "write_binding", "send_kill",
+):
+    before = top_function_body(old_pair, name)
+    after = top_function_body(new_pair, name)
+    assertion_checks.append({"function": name, "body_bytes": len(before), "sha256": sha(before), "body_bytes_equal": before == after})
+
+helpers_start = "    fn start_all(&mut self)"
+helpers_end = "\n#[test]\n#[ignore = \"spawned only as a controlled process fixture\"]"
+old_helpers = old_pair[old_pair.index(helpers_start):old_pair.index(helpers_end)]
+new_helpers = new_pair[new_pair.index(helpers_start):new_pair.index(helpers_end)]
+
+matrix_path = "codex-rs/hepta-matrixd/src/control.rs"
+old_matrix = git("show", BASE + ":" + matrix_path)
+new_matrix = (ROOT / matrix_path).read_bytes()
+marker = b"\n#[cfg(test)]\nmod tests {"
+old_prefix = old_matrix.split(marker, 1)[0]
+new_prefix = new_matrix.split(marker, 1)[0]
+daemon_path = "codex-rs/hepta-supervisor/tests/daemon_product.rs"
+old_daemon = git("show", BASE + ":" + daemon_path)
+new_daemon = (ROOT / daemon_path).read_bytes()
+daemon_marker = b'    let workspace = root.join("workspace");'
+
+archive = ROOT / "qualification/native-fixture-complete-20261209/native-final-evidence.tar.gz"
+test_records = []
+with tarfile.open(archive) as tar:
+    for relative in ("native-selected.junit.xml", "native-pinned-resume.junit.xml"):
+        raw = tar.extractfile("native-fixture-complete/" + relative).read()
+        xml = ET.fromstring(raw)
+        test_records.append({
+            "archive_member": "native-fixture-complete/" + relative,
+            "sha256": sha(raw),
+            "attributes": xml.attrib,
+            "tests": [{
+                **case.attrib,
+                "passed": not any(case.find(tag) is not None for tag in ("failure", "error", "skipped")),
+                "failure_messages": [failure.get("message") for failure in case.findall("failure")],
+            } for case in xml.iter("testcase")],
+        })
+
+result = {
+    "schema": "hepta.native-fixture.independent-static-comparison.v1",
+    "base_commit": BASE,
+    "donor_commit": DONOR,
+    "actual_head": git("rev-parse", "HEAD").decode().strip(),
+    "scope": "read-only bytes, Git objects and existing JUnit; no build, product import, model, or test execution",
+    "candidate_files": source_rows,
+    "moved_handler_bodies": body_checks,
+    "unchanged_test_and_config_bodies": assertion_checks,
+    "all_pair_runtime_helpers_and_timeouts_bytes_equal": old_helpers == new_helpers,
+    "pair_runtime_helper_block_sha256": sha(old_helpers.encode()),
+    "production_matrix_control_prefix_bytes_equal": old_prefix == new_prefix,
+    "production_matrix_control_prefix_sha256": sha(old_prefix),
+    "daemon_assertion_and_runtime_suffix_bytes_equal": old_daemon[old_daemon.index(daemon_marker):] == new_daemon[new_daemon.index(daemon_marker):],
+    "baseline_already_installed_test_executable_as_both_roles": 'let fixture_binary = std::env::current_exe()?.canonicalize()?;' in old_pair and 'Some(&fixture_binary)' in old_pair,
+    "baseline_already_hardcoded_matrix_connections": 'agentd_connected: true' in old_pair and 'matrix_sync_connected: true' in old_pair,
+    "archive": {"path": str(archive), "bytes": archive.stat().st_size, "sha256": sha(archive.read_bytes())},
+    "original_junit_records": test_records,
+    "new_behavior_executions": 0,
+    "ci_or_adoption_authority": False,
+}
+(OUT / "SOURCE_COMPARISON.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+print(json.dumps({
+    "source_files": len(source_rows),
+    "all_files_match_original_manifest_and_final_as_run": all(row["matches_source_provenance"] and row["matches_finalization_as_run"] for row in source_rows),
+    "handler_bodies_equal": all(row["body_bytes_equal"] for row in body_checks),
+    "assertions_and_config_bodies_equal": all(row["body_bytes_equal"] for row in assertion_checks),
+    "helpers_equal": result["all_pair_runtime_helpers_and_timeouts_bytes_equal"],
+    "output_sha256": sha((OUT / "SOURCE_COMPARISON.json").read_bytes()),
+}, ensure_ascii=False))

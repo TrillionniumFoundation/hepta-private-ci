@@ -1,0 +1,92 @@
+diff --git a/codex-rs/hepta-matrixd/src/control.rs b/codex-rs/hepta-matrixd/src/control.rs
+index 6623442daebeab16ac26f0ee85e5999e7b59dd65..da1d9f917426fc776cef017ee6ddcce075d42e20 100644
+--- a/codex-rs/hepta-matrixd/src/control.rs
++++ b/codex-rs/hepta-matrixd/src/control.rs
+@@ -878,15 +878,42 @@ mod tests {
+     async fn health_tracks_real_task_state_and_owner_uds_serves_exact_identity() -> TestResult {
+         // The product fleet root deliberately leaves Darwin `sun_path`
+         // headroom. The SSD test harness uses a much deeper TMPDIR, so put
+-        // this socket-binding fixture under the canonical short temp root.
++        // this socket-binding fixture under a short root. An explicit override
++        // must be an existing absolute directory; invalid values never fall back.
++        let socket_tmp = match std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR") {
++            Some(path) => {
++                let path = PathBuf::from(path);
++                if !path.is_absolute() {
++                    return Err(
++                        "HEPTA_TEST_SOCKET_TMPDIR must be an absolute short writable directory"
++                            .into(),
++                    );
++                }
++                path
++            }
++            None => PathBuf::from("/tmp"),
++        };
++        let socket_tmp = socket_tmp.canonicalize()?;
++        if !socket_tmp.is_dir() {
++            return Err("HEPTA_TEST_SOCKET_TMPDIR must name an existing directory".into());
++        }
+         let temp = tempfile::Builder::new()
+             .prefix("hmx-control-")
+-            .tempdir_in("/tmp")?;
++            .tempdir_in(&socket_tmp)?;
+         let fake = Arc::new(FakeTransport::default());
+         let (state, connections) = state(&temp, fake).await?;
+         let socket = layout(&temp, &agent_id()?)?
+             .matrixd_control_socket()
+             .to_path_buf();
++        // Bound the actual canonical socket path before starting the listener.
++        // Keep room for the terminator under Darwin's smaller sun_path limit.
++        if socket.as_os_str().len() >= 104 {
++            return Err(format!(
++                "test socket exceeds portable Unix limit; select a shorter HEPTA_TEST_SOCKET_TMPDIR: {}",
++                socket.display()
++            )
++            .into());
++        }
+         let cancel = CancellationToken::new();
+         let server =
+             MatrixdControlServer::bind(socket.clone(), Arc::clone(&state), cancel.clone()).await?;
+diff --git a/codex-rs/hepta-supervisor/tests/daemon_product.rs b/codex-rs/hepta-supervisor/tests/daemon_product.rs
+index c6196e50c9a90fec1b9b04713dd71e3f55958b66..e138553b95a9aaf4ae64dff2d815b0203eb5d67e 100644
+--- a/codex-rs/hepta-supervisor/tests/daemon_product.rs
++++ b/codex-rs/hepta-supervisor/tests/daemon_product.rs
+@@ -3,6 +3,7 @@
+ use std::io::Read;
+ use std::io::Write;
+ use std::os::unix::fs::PermissionsExt;
++use std::path::PathBuf;
+ use std::process::Child;
+ use std::process::Command;
+ use std::process::Stdio;
+@@ -28,12 +29,29 @@ async fn product_binary_is_single_instance_owner_only_and_bad_frames_are_isolate
+     // Unix-domain socket limit.  The SSD build harness uses a much deeper TMP
+     // root, so keep this product test's synthetic fleet under a short root as
+     // well instead of testing an impossible deployment geometry.
++    let socket_tmp = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR")
++        .map(PathBuf::from)
++        .unwrap_or_else(|| PathBuf::from("/tmp"));
++    ensure!(
++        socket_tmp.is_absolute(),
++        "HEPTA_TEST_SOCKET_TMPDIR must be an absolute short writable directory"
++    );
++    let socket_tmp = socket_tmp.canonicalize()?;
++    ensure!(
++        socket_tmp.is_dir(),
++        "HEPTA_TEST_SOCKET_TMPDIR must name an existing directory"
++    );
+     let temp = tempfile::Builder::new()
+         .prefix("hsup-product-")
+-        .tempdir_in("/tmp")?;
++        .tempdir_in(&socket_tmp)?;
+     let root = temp.path().canonicalize()?;
+     let fleet_root = HeptaFleetRoot::parse(root.join("fleet"))?;
+     let registry = FleetRegistry::initialize(fleet_root.clone())?;
++    ensure!(
++        registry.layout().supervisor_socket().as_os_str().len() < 104,
++        "test socket exceeds portable Unix limit; select a shorter HEPTA_TEST_SOCKET_TMPDIR: {}",
++        registry.layout().supervisor_socket().display()
++    );
+     let workspace = root.join("workspace");
+     std::fs::create_dir(&workspace)?;
+     let workspace = workspace.canonicalize()?;

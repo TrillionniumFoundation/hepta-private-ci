@@ -3,6 +3,7 @@
 use std::io::Read;
 use std::io::Write;
 use std::os::unix::fs::PermissionsExt;
+use std::path::PathBuf;
 use std::process::Child;
 use std::process::Command;
 use std::process::Stdio;
@@ -28,12 +29,29 @@ async fn product_binary_is_single_instance_owner_only_and_bad_frames_are_isolate
     // Unix-domain socket limit.  The SSD build harness uses a much deeper TMP
     // root, so keep this product test's synthetic fleet under a short root as
     // well instead of testing an impossible deployment geometry.
+    let socket_tmp = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from("/tmp"));
+    ensure!(
+        socket_tmp.is_absolute(),
+        "HEPTA_TEST_SOCKET_TMPDIR must be an absolute short writable directory"
+    );
+    let socket_tmp = socket_tmp.canonicalize()?;
+    ensure!(
+        socket_tmp.is_dir(),
+        "HEPTA_TEST_SOCKET_TMPDIR must name an existing directory"
+    );
     let temp = tempfile::Builder::new()
         .prefix("hsup-product-")
-        .tempdir_in("/tmp")?;
+        .tempdir_in(&socket_tmp)?;
     let root = temp.path().canonicalize()?;
     let fleet_root = HeptaFleetRoot::parse(root.join("fleet"))?;
     let registry = FleetRegistry::initialize(fleet_root.clone())?;
+    ensure!(
+        registry.layout().supervisor_socket().as_os_str().len() < 104,
+        "test socket exceeds portable Unix limit; select a shorter HEPTA_TEST_SOCKET_TMPDIR: {}",
+        registry.layout().supervisor_socket().display()
+    );
     let workspace = root.join("workspace");
     std::fs::create_dir(&workspace)?;
     let workspace = workspace.canonicalize()?;

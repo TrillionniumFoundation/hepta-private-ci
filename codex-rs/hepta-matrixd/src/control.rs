@@ -878,15 +878,42 @@ mod tests {
     async fn health_tracks_real_task_state_and_owner_uds_serves_exact_identity() -> TestResult {
         // The product fleet root deliberately leaves Darwin `sun_path`
         // headroom. The SSD test harness uses a much deeper TMPDIR, so put
-        // this socket-binding fixture under the canonical short temp root.
+        // this socket-binding fixture under a short root. An explicit override
+        // must be an existing absolute directory; invalid values never fall back.
+        let socket_tmp = match std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR") {
+            Some(path) => {
+                let path = PathBuf::from(path);
+                if !path.is_absolute() {
+                    return Err(
+                        "HEPTA_TEST_SOCKET_TMPDIR must be an absolute short writable directory"
+                            .into(),
+                    );
+                }
+                path
+            }
+            None => PathBuf::from("/tmp"),
+        };
+        let socket_tmp = socket_tmp.canonicalize()?;
+        if !socket_tmp.is_dir() {
+            return Err("HEPTA_TEST_SOCKET_TMPDIR must name an existing directory".into());
+        }
         let temp = tempfile::Builder::new()
             .prefix("hmx-control-")
-            .tempdir_in("/tmp")?;
+            .tempdir_in(&socket_tmp)?;
         let fake = Arc::new(FakeTransport::default());
         let (state, connections) = state(&temp, fake).await?;
         let socket = layout(&temp, &agent_id()?)?
             .matrixd_control_socket()
             .to_path_buf();
+        // Bound the actual canonical socket path before starting the listener.
+        // Keep room for the terminator under Darwin's smaller sun_path limit.
+        if socket.as_os_str().len() >= 104 {
+            return Err(format!(
+                "test socket exceeds portable Unix limit; select a shorter HEPTA_TEST_SOCKET_TMPDIR: {}",
+                socket.display()
+            )
+            .into());
+        }
         let cancel = CancellationToken::new();
         let server =
             MatrixdControlServer::bind(socket.clone(), Arc::clone(&state), cancel.clone()).await?;
