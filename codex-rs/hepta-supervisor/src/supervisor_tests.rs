@@ -821,6 +821,54 @@ fn recovered_running_restart_settles_pending_budget_before_next_claim()
 }
 
 #[test]
+fn recovered_running_agent_reports_completed_restart_attempt_without_requeue()
+-> Result<(), SupervisorError> {
+    let fleet = TestFleet::new()?;
+    let control = FakeControl::default();
+    let now = Instant::now();
+    let (mut supervisor, _) =
+        Supervisor::recover(fleet.registry.clone(), control.driver(), config(), now)?;
+    supervisor.start_release(
+        &fleet.first,
+        admitted_release(&fleet, &fleet.first, "recoverable-v1")?,
+        now,
+    )?;
+    control.set_healthy(&fleet.first);
+    assert_eq!(supervisor.tick(now), TickReport::default());
+
+    let record = fleet
+        .registry
+        .load()?
+        .agent(&fleet.first)
+        .expect("registered agent")
+        .clone();
+    let run_root = record.layout.run_root();
+    let claim = crate::restart_budget::claim_restart(
+        run_root,
+        config().restart_max_attempts,
+        config().restart_window,
+        config().restart_backoff_base,
+    )
+    .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+    crate::restart_budget::complete_restart(run_root)
+        .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+    let journal = run_root.join(crate::restart_journal::RESTART_JOURNAL_FILE);
+    let before = std::fs::read(&journal)?;
+    drop(supervisor);
+
+    let (recovered, report) =
+        Supervisor::recover(fleet.registry.clone(), control.driver(), config(), now)?;
+    assert_eq!(report, TickReport::default());
+    let snapshot = recovered.snapshot(&fleet.first).expect("recovered agent");
+    assert!(snapshot.active);
+    assert!(!snapshot.restart_pending);
+    assert_eq!(snapshot.restart_attempt, claim.attempt);
+    assert_eq!(std::fs::read(&journal)?, before);
+    assert_eq!(control.spawn_count(&fleet.first), 1);
+    Ok(())
+}
+
+#[test]
 fn failed_restart_spawn_does_not_retry_forever_on_one_budget_claim() -> Result<(), SupervisorError>
 {
     let fleet = TestFleet::new()?;

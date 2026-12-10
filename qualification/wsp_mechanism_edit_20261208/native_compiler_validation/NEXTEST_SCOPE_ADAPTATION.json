@@ -1,0 +1,54 @@
+{
+  "reason": "Original nextest config refuses dependency-closed workspace before build because its package filters mention absent workspace packages. Remove only override blocks mentioning absent packages; preserve all applicable limits and retries.",
+  "original_job": "1a2550244b4-e37d-1b7f3",
+  "removed_blocks": [
+    {
+      "packages": [
+        "codex-app-server-protocol"
+      ],
+      "block": "[[profile.default.overrides]]\nfilter = 'package(codex-app-server-protocol) & (test(typescript_schema_fixtures_match_generated) | test(json_schema_fixtures_match_generated) | test(generate_ts_with_experimental_api_retains_experimental_entries) | test(generated_ts_optional_nullable_fields_only_in_params) | test(generate_json_filters_experimental_fields_and_methods))'\ntest-group = 'app_server_protocol_codegen'\n\n"
+    },
+    {
+      "packages": [
+        "codex-app-server"
+      ],
+      "block": "[[profile.default.overrides]]\n# These integration tests spawn a fresh app-server subprocess per case.\n# Keep the library unit tests parallel.\nfilter = 'package(codex-app-server) & kind(test)'\ntest-group = 'app_server_integration'\n\n"
+    },
+    {
+      "packages": [
+        "codex-app-server"
+      ],
+      "block": "[[profile.local.overrides]]\n# Use up to four app-server subprocesses locally. The global nextest pool still\n# limits this to the machine's logical CPU count.\nfilter = 'package(codex-app-server) & kind(test)'\ntest-group = 'app_server_integration_local'\n\n"
+    },
+    {
+      "packages": [
+        "codex-core"
+      ],
+      "block": "[[profile.default.overrides]]\n# These tests exercise full Codex turns and apply_patch execution, and they are\n# sensitive to Windows runner process-startup stalls when many cases launch at once.\nfilter = 'package(codex-core) & kind(test) & test(apply_patch_cli)'\ntest-group = 'core_apply_patch_cli_integration'\n\n"
+    },
+    {
+      "packages": [
+        "codex-windows-sandbox"
+      ],
+      "block": "[[profile.default.overrides]]\n# These tests create restricted-token Windows child processes and private desktops.\n# Serialize them to avoid exhausting Windows session/global desktop resources in CI.\nfilter = 'package(codex-windows-sandbox) & test(legacy_)'\ntest-group = 'windows_sandbox_legacy_sessions'\n\n"
+    },
+    {
+      "packages": [
+        "codex-hepta-learning-ledger"
+      ],
+      "block": "[[profile.default.overrides]]\nfilter = 'package(codex-hepta-learning-ledger) & test(history_exceeds_v1_record_capacity_without_resetting_chain_or_limits)'\ntest-group = 'hepta_durable_capacity'\nslow-timeout = { period = \"30s\", terminate-after = 6 }\n\n"
+    },
+    {
+      "packages": [
+        "codex-hepta-learning-ledger"
+      ],
+      "block": "[[profile.default.overrides]]\nfilter = 'package(codex-hepta-learning-ledger) & test(signed_product_history_curve_append_lookup_reopen_and_exact_retry)'\ntest-group = 'hepta_durable_capacity'\nslow-timeout = { period = \"30s\", terminate-after = 20 }\nretries = 0\n\n# Measure all four growth/reopen points and 256 real atomic domain commits.\n# This full storage experiment preserves operation leases, child deadlines and\n# the product latency acceptance threshold.\n"
+    },
+    {
+      "packages": [
+        "codex-hepta-operations"
+      ],
+      "block": "[[profile.default.overrides]]\nfilter = 'package(codex-hepta-operations) & test(growing_history_keeps_early_identity_and_domain_count_after_restart)'\ntest-group = 'hepta_durable_capacity'\nslow-timeout = { period = \"30s\", terminate-after = 20 }\nretries = 0\n"
+    }
+  ]
+}

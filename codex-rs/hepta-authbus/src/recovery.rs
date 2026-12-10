@@ -17,7 +17,77 @@ pub struct AuthorityCheckpoint {
     pub digest: Digest32,
 }
 
+/// Read-only status of one local authority database snapshot.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct AuthorityOperationalSnapshot {
+    pub checkpoint: AuthorityCheckpoint,
+    pub checkpoint_dirty: bool,
+    pub recovery_required: bool,
+    pub active_reservations: u64,
+    pub expired_active_reservations: u64,
+    pub indeterminate_reservations: u64,
+    pub oldest_expired_at_ms: Option<u64>,
+    pub frontier_digest: Digest32,
+}
+
 impl AuthBusAuthorityStore {
+    pub(crate) async fn operational_snapshot(
+        &self,
+        expiry_cutoff_ms: u64,
+    ) -> Result<AuthorityOperationalSnapshot, AuthBusAuthorityError> {
+        // The checkpoint, counters, and frontier must describe the same
+        // transaction even if another connection commits between queries.
+        let mut tx = self.pool.begin().await.map_err(storage)?;
+        let checkpoint = load_checkpoint(&mut tx)
+            .await?
+            .ok_or(AuthBusAuthorityError::RollbackDetected)?;
+        let checkpoint_dirty = is_dirty(&mut tx).await?;
+        let recovery_required: i64 = sqlx::query_scalar(
+            "SELECT recovery_required FROM authbus_recovery_state WHERE singleton = 1",
+        )
+        .fetch_one(&mut *tx)
+        .await
+        .map_err(storage)?;
+        let (active, expired, indeterminate, oldest): (i64, i64, i64, Option<Vec<u8>>) =
+            sqlx::query_as(
+                "SELECT COUNT(*),
+                        COUNT(*) FILTER (WHERE state != 'indeterminate' AND expires_at_ms <= ?1),
+                        COUNT(*) FILTER (WHERE state = 'indeterminate'),
+                        MIN(expires_at_ms) FILTER
+                            (WHERE state != 'indeterminate' AND expires_at_ms <= ?1)
+                 FROM authbus_quota_reservation
+                 WHERE state IN ('held', 'dispatch_attempted', 'indeterminate')",
+            )
+            .bind(u64_bytes(expiry_cutoff_ms).as_slice())
+            .fetch_one(&mut *tx)
+            .await
+            .map_err(storage)?;
+        let oldest_expired_at_ms = oldest
+            .map(|bytes| {
+                bytes.try_into().map(u64::from_be_bytes).map_err(|_| {
+                    AuthBusAuthorityError::CorruptState("invalid reservation expiry width")
+                })
+            })
+            .transpose()?;
+        let frontier_digest = authority_frontier_digest_tx(&mut tx).await?;
+        tx.commit().await.map_err(storage)?;
+
+        let count = |value| {
+            u64::try_from(value)
+                .map_err(|_| AuthBusAuthorityError::CorruptState("negative reservation count"))
+        };
+        Ok(AuthorityOperationalSnapshot {
+            checkpoint,
+            checkpoint_dirty,
+            recovery_required: recovery_required != 0,
+            active_reservations: count(active)?,
+            expired_active_reservations: count(expired)?,
+            indeterminate_reservations: count(indeterminate)?,
+            oldest_expired_at_ms,
+            frontier_digest,
+        })
+    }
+
     pub async fn authority_frontier_digest(&self) -> Result<Digest32, AuthBusAuthorityError> {
         let mut tx = begin(&self.pool).await?;
         let digest = authority_frontier_digest_tx(&mut tx).await?;

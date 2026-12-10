@@ -1266,11 +1266,22 @@ pub fn compile_v2(
     Ok(compiled)
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Eq, PartialEq)]
 pub struct ContextRealizedItemV2 {
     pub item_id: StableId,
     pub role: ContextRoleV2,
     pub content: Vec<u8>,
+}
+
+impl fmt::Debug for ContextRealizedItemV2 {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter
+            .debug_struct("ContextRealizedItemV2")
+            .field("item_id", &self.item_id)
+            .field("role", &self.role)
+            .field("content_bytes", &self.content.len())
+            .finish()
+    }
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -1404,10 +1415,24 @@ impl ContextSerializationReceiptV2 {
     }
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Eq, PartialEq)]
 pub struct SerializedContextV2 {
     receipt: ContextSerializationReceiptV2,
     payload: Vec<u8>,
+}
+
+impl fmt::Debug for SerializedContextV2 {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter
+            .debug_struct("SerializedContextV2")
+            .field("payload_bytes", &self.payload.len())
+            .field(
+                "serialized_token_count",
+                &self.receipt.serialized_token_count(),
+            )
+            .field("receipt_digest", &self.receipt.receipt_digest())
+            .finish()
+    }
 }
 
 impl SerializedContextV2 {
@@ -2015,6 +2040,13 @@ impl ContextDeliveryReceiptV2 {
     }
 }
 
+/// The stable identity and observation time for one delivery.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct ContextDeliveryStampV2 {
+    pub delivery_id: StableId,
+    pub observed_unix_ms: u64,
+}
+
 #[allow(
     clippy::too_many_arguments,
     reason = "preserves separate evidence inputs and the public API"
@@ -2029,6 +2061,33 @@ pub fn observe_delivery(
     delivery_verifier: &impl ContextProviderDeliveryVerifierV2,
     observed_unix_ms: u64,
 ) -> Result<ContextDeliveryReceiptV2, ContextCompilerV2Error> {
+    observe_delivery_with_stamp(
+        preparation,
+        attachment,
+        serialization,
+        profile,
+        ContextDeliveryStampV2 {
+            delivery_id,
+            observed_unix_ms,
+        },
+        provider_receipt,
+        delivery_verifier,
+    )
+}
+
+pub fn observe_delivery_with_stamp(
+    preparation: &ContextDeliveryPreparationV2,
+    attachment: &ContextAttachmentV2,
+    serialization: &SerializedContextV2,
+    profile: &ContextModelProfileV2,
+    stamp: ContextDeliveryStampV2,
+    provider_receipt: &ProviderInvocationReceipt,
+    delivery_verifier: &impl ContextProviderDeliveryVerifierV2,
+) -> Result<ContextDeliveryReceiptV2, ContextCompilerV2Error> {
+    let ContextDeliveryStampV2 {
+        delivery_id,
+        observed_unix_ms,
+    } = stamp;
     preparation.validate_for(attachment, serialization, profile)?;
     provider_receipt
         .validate()

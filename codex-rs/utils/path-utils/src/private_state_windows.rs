@@ -240,8 +240,45 @@ pub fn replace_private_state_child(
             HandleKind::File,
         )?;
     }
-    let source = wide_path(&source)?;
-    let destination = wide_path(&destination)?;
+    replace_write_through(&source, &destination)
+}
+
+/// Replaces a file with a synchronized staging file in the same directory.
+/// The caller must control the directory; use `replace_private_state_child`
+/// instead when the directory and files must pass private-state validation.
+pub fn replace_synced_file(staging: &Path, destination: &Path) -> io::Result<()> {
+    let parent = staging
+        .parent()
+        .filter(|parent| destination.parent() == Some(*parent))
+        .ok_or_else(|| {
+            io::Error::new(
+                io::ErrorKind::InvalidInput,
+                "durable replacement must remain in the staging directory",
+            )
+        })?;
+    let parent = if parent.as_os_str().is_empty() {
+        Path::new(".")
+    } else {
+        parent
+    }
+    .canonicalize()?;
+    let staged_name = staging.file_name().ok_or_else(|| {
+        io::Error::new(io::ErrorKind::InvalidInput, "staging path has no file name")
+    })?;
+    let destination_name = destination.file_name().ok_or_else(|| {
+        io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "destination path has no file name",
+        )
+    })?;
+    replace_write_through(&parent.join(staged_name), &parent.join(destination_name))
+}
+
+fn replace_write_through(source: &Path, destination: &Path) -> io::Result<()> {
+    let source = wide_path(source)?;
+    let destination = wide_path(destination)?;
+    // SAFETY: Both buffers hold NUL-terminated paths with no interior NUL
+    // and remain valid for the synchronous call.
     let replaced = unsafe {
         MoveFileExW(
             source.as_ptr(),

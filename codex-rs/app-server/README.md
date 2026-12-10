@@ -2708,3 +2708,34 @@ For server-initiated request payloads, annotate the field the same way so schema
    ```bash
    just test -p codex-app-server-protocol
    ```
+
+### Embedding-owned external session observations
+
+An embedding may explicitly install `AppServerRuntimeOptions.external_session_observation`
+with an `ExternalSessionObservationHost`. Ordinary runtimes leave this capability absent;
+the existing external-agent import RPC remains a display import. The embedding's owner
+must obtain current consent for the selected source and this specific import before
+invoking the capture callback. Installing the capability or requesting display import
+does not supply that consent.
+
+The owner sees the original connection and RPC request IDs, the generated import ID,
+the configured runtime home, selected migration and canonical source path, and parser
+mode. It binds the authorized SHA-256, byte count and display timestamp fallback to
+that request. Capture
+checks that binding, reads the bounded source once, and gives its original observation
+to the owner. The existing importer persists the display projection from the same
+captured bytes. A declined request follows the original display preparation; mismatched
+revisions, changed context, repeated capture and inconsistent owner replies are rejected.
+
+Raw observation material is not added to RPC responses, progress notifications, analytics
+or model context. Owner errors are sanitized before entering the existing import error
+path. This capture interface provides no training, retention, model-update or reward
+grant, and does not authenticate a teacher. Those uses still need their existing owners
+and permissions. No network protocol field or schema is added by this embedding API.
+
+Each host is scoped to its embedding. An owner reused by multiple runtimes must check
+the configured home through a scoped wrapper. Import jobs retain their existing
+background behavior after a connection closes; connection IDs do not establish a live
+lease. The owner remains responsible for current consent and revocation. Fixed errors
+protect the import progress/analytics path; this interface does not change the process's
+panic hook or claim to suppress its stderr.

@@ -472,6 +472,7 @@ impl AppServerModelDriver {
                     .to_string(),
             ),
         };
+        retain_reconciled_native_facts(&mut output, record.observation.as_ref());
         let _ =
             verify_owner_health(&mut output, owner.health(), Instant::now() + RPC_TIMEOUT).await;
         downgrade_for_owner_loss(&mut output);
@@ -1432,6 +1433,40 @@ async fn commit_intelligence_terminal(
         return Err("Agentd terminal receipt lost the intelligence handoff binding".into());
     }
     Ok(())
+}
+
+fn retain_reconciled_native_facts(
+    recovered: &mut NativeRunOutput,
+    previous: Option<&NativeRunOutput>,
+) {
+    let Some(previous) = previous else {
+        return;
+    };
+    // A thread read contains terminal truth but not turn-local token usage.
+    recovered.observed_output_tokens = recovered
+        .observed_output_tokens
+        .max(previous.observed_output_tokens);
+    if matches!(previous.owner_authority, NativeOwnerAuthority::Lost { .. }) {
+        recovered
+            .owner_authority
+            .clone_from(&previous.owner_authority);
+    }
+    if matches!(
+        previous.boundary_status,
+        NativeBoundaryStatus::Cancelled
+            | NativeBoundaryStatus::TimedOut
+            | NativeBoundaryStatus::Quarantined
+    ) {
+        recovered.boundary_status = previous.boundary_status;
+        if let Some(reason) = &previous.stop_reason
+            && recovered.stop_reason.as_ref() != Some(reason)
+        {
+            recovered.stop_reason = Some(append_stop_reason(
+                recovered.stop_reason.take(),
+                reason.clone(),
+            ));
+        }
+    }
 }
 
 async fn verify_owner_health(

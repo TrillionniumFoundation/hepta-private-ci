@@ -27,6 +27,9 @@ mod bound_tests;
 #[path = "runtime_export_tests.rs"]
 mod export_tests;
 
+#[path = "runtime_prepared_tests.rs"]
+mod prepared_tests;
+
 const Q: i64 = 1 << 24;
 static NEXT: AtomicU64 = AtomicU64::new(0);
 
@@ -77,6 +80,7 @@ struct MemoryWitness {
     current: Arc<Mutex<Option<JournalAnchor>>>,
     fail_next: Arc<AtomicBool>,
     fail_current: Arc<AtomicBool>,
+    cas_calls: Arc<AtomicU64>,
 }
 
 impl MemoryWitness {
@@ -101,6 +105,7 @@ impl AnchorWitnessStore for MemoryWitness {
         expected: Option<JournalAnchor>,
         next: JournalAnchor,
     ) -> Result<(), WitnessStoreError> {
+        self.cas_calls.fetch_add(1, Ordering::SeqCst);
         if self.fail_next.swap(false, Ordering::SeqCst) {
             return Err(WitnessStoreError::Unavailable);
         }
@@ -905,6 +910,7 @@ fn witness_preflight_partial_cold_chain_never_reexecutes_an_acknowledged_tick() 
     ));
     assert_eq!(checked(recovered.current_anchor()), Some(partial_anchor));
     drop(recovered);
+    assert_eq!(checked(fs::read(fixture.0.join("witness"))), witness_before);
 
     // Reopening and recovering the real chain still permits its next tick.
     let mut recovered = checked(NeuronRuntime::recover_chain_root(

@@ -627,7 +627,7 @@ impl FinalUseRevocationFeedVerifier {
         Ok(receipt)
     }
 
-    fn authenticated_receipt(
+    pub(crate) fn authenticated_receipt(
         &self,
         signed: &SignedFinalUseRevocationUpdate,
         now_unix_ms: u64,
@@ -1084,7 +1084,7 @@ mod tests {
                 &feed_verifier,
                 &signed_update,
                 std::slice::from_ref(&signed_a),
-                2_100,
+                /*now_unix_ms*/ 2_100,
             )
             .unwrap();
         assert!(!partial.converged());
@@ -1204,7 +1204,7 @@ mod tests {
                 &feed_verifier,
                 &signed_update,
                 std::slice::from_ref(&signed),
-                2_000
+                /*now_unix_ms*/ 2_000
             ),
             Err(FinalUseControlError::RevocationFeedStale)
         );

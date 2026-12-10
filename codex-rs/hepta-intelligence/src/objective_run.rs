@@ -31,6 +31,7 @@ use codex_hepta_objective::ObjectiveSourceEnvelopeV1;
 use codex_hepta_objective::admit_objective_v1;
 use codex_hepta_objective::canonical_native_objective_conflict_bytes_v1;
 use codex_hepta_objective::canonical_native_objective_semantic_bytes_v1;
+use codex_hepta_objective::compile_admitted_objective_for_replay_v1;
 use codex_hepta_objective::compile_admitted_objective_v1;
 use codex_hepta_objective::encode_objective_function_v1;
 use codex_hepta_types::AuthorityPosture;
@@ -111,7 +112,10 @@ pub fn compile_and_publish_objective_run_v1(
     journal: &mut dyn RunStartJournal,
 ) -> Result<PublishedObjectiveRunV1, ObjectiveRunError> {
     let admitted = admit_objective_v1(envelope, profile, context)?;
-    let outcome = compile_admitted_objective_v1(admitted)?;
+    let outcome = match journal.published_objective_conflict_digest(&bindings.run_id)? {
+        Some(prior_digest) => compile_admitted_objective_for_replay_v1(admitted, prior_digest)?,
+        None => compile_admitted_objective_v1(admitted)?,
+    };
     let receipt = outcome.receipt;
     let deadline_unix_micros = receipt
         .deadline_unix_micros
