@@ -21,6 +21,20 @@ Linux bubblewrap path. WSL1 is not supported for bubblewrap sandboxing because
 it cannot create the required user namespaces, so Codex rejects sandboxed shell
 commands that would enter the bubblewrap path.
 
+## Kernel and process lifetime requirements
+
+The Bubblewrap path requires `pidfd_open`, introduced in Linux 5.3, and the
+host policy must permit that system call. See the
+[Linux pidfd_open manual](https://man7.org/linux/man-pages/man2/pidfd_open.2.html).
+A kernel without this support receives an explicit startup error. Failure to
+obtain the lifetime handle stops sandbox startup.
+
+The permanent namespace reaper verifies its capabilities, restores its parent
+death signal after the inner exec transition, and checks a stable handle to the
+outer Bubblewrap monitor. This also detects a monitor that exited during
+initialization. The handle is closed before user code is forked. The reaper
+retains its existing orphan collection and main-command exit behavior.
+
 **Current Behavior**
 - Legacy `SandboxPolicy` / `sandbox_mode` configs remain supported.
 - Bubblewrap is the default filesystem sandbox.

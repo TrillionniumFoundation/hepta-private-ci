@@ -1317,11 +1317,15 @@ async fn failed_network_policy_amendment_denies_request_and_does_not_approve_hos
     let server = start_mock_server().await;
     let test = managed_network_unified_exec_test(&server).await?;
     let environments = vec![local(test.config.cwd.clone())];
+    // These responses assert the final policy result, not the intermediate
+    // session handle returned if the command yields while approval is pending.
+    let mut request_args = network_fetch_args(LOCAL_ENVIRONMENT_ID);
+    request_args["yield_time_ms"] = json!(10_000);
     let first_responses = mount_exec_network_turn(
         &server,
         "resp-network-failed-amendment-1",
         "network-failed-amendment-1",
-        network_fetch_args(LOCAL_ENVIRONMENT_ID),
+        request_args.clone(),
     )
     .await?;
     submit_managed_network_turn(
@@ -1357,7 +1361,7 @@ async fn failed_network_policy_amendment_denies_request_and_does_not_approve_hos
         &server,
         "resp-network-failed-amendment-2",
         "network-failed-amendment-2",
-        network_fetch_args(LOCAL_ENVIRONMENT_ID),
+        request_args,
     )
     .await?;
     submit_managed_network_turn(
@@ -1712,6 +1716,8 @@ async fn guardian_receives_exact_trigger_for_single_network_request() -> Result<
     let server = start_mock_server().await;
     let test = managed_network_unified_exec_test(&server).await?;
     let command = "python3 -c \"import urllib.request; opener = urllib.request.build_opener(urllib.request.ProxyHandler()); print('OK:' + opener.open('http://1.1.1.1', timeout=10).read().decode(errors='replace'))\"".to_string();
+    let mut request_args = network_exec_args(&command);
+    request_args["yield_time_ms"] = json!(10_000);
     let responses = mount_sse_sequence(
         &server,
         vec![
@@ -1720,7 +1726,7 @@ async fn guardian_receives_exact_trigger_for_single_network_request() -> Result<
                 ev_function_call(
                     "exec-network-single",
                     "exec_command",
-                    &serde_json::to_string(&network_exec_args(&command))?,
+                    &serde_json::to_string(&request_args)?,
                 ),
                 ev_completed("resp-network-single"),
             ]),
