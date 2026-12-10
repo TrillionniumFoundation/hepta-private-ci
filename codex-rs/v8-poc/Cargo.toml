@@ -10,6 +10,8 @@ path = "src/lib.rs"
 doctest = false
 
 [features]
+# Match the sandbox-enabled V8 used by the runtime and Bazel by default.
+default = ["sandbox"]
 sandbox = ["v8/v8_enable_sandbox"]
 
 [lints]
