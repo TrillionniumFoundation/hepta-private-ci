@@ -189,7 +189,7 @@ impl HcsnNative24CyclicV1 {
 
 // Port of prior research task_bridge::native_upper. Operation order and the
 // half-cell boundary correction are retained; this is newly added crate code.
-fn native_upper(mu: f64) -> Result<f64, HcsnNative24CyclicErrorV1> {
+pub(super) fn native_upper(mu: f64) -> Result<f64, HcsnNative24CyclicErrorV1> {
     let dx = 4.0 / 24.0;
     let diffusion = 0.65_f64.powi(/*n*/ 2) / (2.0 * dx * dx);
     let left = diffusion + (-mu).max(0.0) / dx;
