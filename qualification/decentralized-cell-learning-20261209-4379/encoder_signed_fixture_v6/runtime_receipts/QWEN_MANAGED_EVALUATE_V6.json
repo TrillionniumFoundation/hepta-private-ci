@@ -1,0 +1,88 @@
+{
+  "start": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"evaluate\",\n      \"--accelerator\",\n      \"cpu\",\n      \"--timeout\",\n      \"60\",\n      \"--json\"\n    ],\n    \"created_unix_ms\": 1796891784796,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/.local/bin/hepta-compute\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a25f18b65c-10ced-2408\",\n    \"idempotency_key\": \"episode-qwen-managed-cpu-v6-signed-fixture-preflight-4379\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25f18b65c-10ced-2408\",\n    \"request_digest\": \"ee68c9368c42536add94a5a74228a35e2c3bf85fdd440f2d34d3501d314c32fd\",\n    \"request_fingerprint\": 17179202014723330922,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a25f18b65c-10ced-2408\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a25f18b65c-10ced-2408\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1796891816194,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a25f18b65c-10ced-2408\",\n  \"launch_nonce\": \"cb819f9f0db8c5bb915630d7051308d1\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 3029,\n      \"stored\": 3029\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "read": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a25f18b65c-10ced-2408\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226f6b223a747275652c22726573756c74223a7b226175746f6d617469635f6163636f756e745f726f746174696f6e223a66616c73652c2263616e64696461746573223a5b7b226163636f756e74223a2271697169616e222c226163636f756e745f6964656e746974795f736861323536223a2234666362346639376237643239383033663835383164663832653837326637363733393930373736626137316131353166666638613061363839376336333235222c2261757468656e74696361746564223a747275652c22626c6f636b657273223a5b5d2c22636f6d706c657465645f6174223a22323032362d31322d31305430383a33363a33372e3932323032312b30303a3030222c226e6f7465626f6f6b5f73636f70655f7265616479223a66616c73652c226f627365727665645f6174223a22323032362d31322d31305430383a33363a32372e3032333638352b30303a3030222c2270726f7669646572223a226b6167676c65222c227265616479223a747275652c227265736f75726365223a7b22616363656c657261746f72223a22637075222c22656c696769626c65223a747275652c2272656d61696e696e675f7365636f6e6473223a39373331392e3535337d2c227375626d697373696f6e5f7265616479223a747275652c227375626d697373696f6e5f726f757465223a22536176654b65726e656c2e7461726765746c6573732d6e65772d7469746c652e7631227d2c7b226163636f756e74223a2273756e666f222c226163636f756e745f6964656e746974795f736861323536223a2232396362623835356535616666316138633962663635616661643537666364636531366261373133613561316361356462656335386265646638393032363836222c2261757468656e74696361746564223a747275652c22626c6f636b657273223a5b5d2c22636f6d706c657465645f6174223a22323032362d31322d31305430383a33363a33382e3435343538362b30303a3030222c226e6f7465626f6f6b5f73636f70655f7265616479223a66616c73652c226f627365727665645f6174223a22323032362d31322d31305430383a33363a32372e3032333935372b30303a3030222c2270726f7669646572223a226b6167676c65222c227265616479223a747275652c227265736f75726365223a7b22616363656c657261746f72223a22637075222c22656c696769626c65223a747275652c2272656d61696e696e675f7365636f6e6473223a3130383030302e307d2c227375626d697373696f6e5f7265616479223a747275652c227375626d697373696f6e5f726f757465223a22536176654b65726e656c2e7461726765746c6573732d6e65772d7469746c652e7631227d2c7b226163636f756e74223a22746f6d6173222c226163636f756e745f6964656e746974795f736861323536223a2234633531373265343333386565323235613461363534663161366236306634396639333930626533376530343638303832366639303137623732376137363832222c2261757468656e74696361746564223a747275652c22626c6f636b657273223a5b5d2c22636f6d706c657465645f6174223a22323032362d31322d31305430383a33363a34302e3137393431302b30303a3030222c226e6f7465626f6f6b5f73636f70655f7265616479223a66616c73652c226f627365727665645f6174223a22323032362d31322d31305430383a33363a32372e3032343139312b30303a3030222c2270726f7669646572223a226b6167676c65222c227265616479223a747275652c227265736f75726365223a7b22616363656c657261746f72223a22637075222c22656c696769626c65223a747275652c2272656d61696e696e675f7365636f6e6473223a3130383030302e307d2c227375626d697373696f6e5f7265616479223a747275652c227375626d697373696f6e5f726f757465223a22536176654b65726e656c2e7461726765746c6573732d6e65772d7469746c652e7631227d2c7b226163636f756e74223a2271697169616e222c226163636f756e745f6964656e746974795f736861323536223a2261643831326466386365306531353634613433643563653931636237323235353362663038306234393334653834346365636262376435613061646665663031222c226163746976655f72756e74696d655f636f756e74223a302c22616c6c6f636174696f6e5f626c6f636b657273223a5b5d2c2261757468656e74696361746564223a747275652c22626c6f636b657273223a5b5d2c22636f6d706c657465645f6174223a22323032362d31322d31305430383a33363a35332e3233323338322b30303a3030222c226f627365727665645f6174223a22323032362d31322d31305430383a33363a32372e3032343335382b30303a3030222c2270726f66696c655f62696e64696e675f7265616479223a747275652c2270726f7669646572223a22636f6c6162222c227265616479223a747275652c227265736f75726365223a7b22616363656c657261746f72223a22637075222c22656c69676962696c6974795f65766964656e6365223a227075626c69635f72756e74696d655f73706563735f656c696769626c655f74727565222c22656c696769626c65223a747275657d7d2c7b226163636f756e74223a2273756e666f222c226163636f756e745f6964656e746974795f736861323536223a2231666436343131363235303831343133666461623930353138653336333662613965396138333063343132303861613839356431336133313637663432636139222c226163746976655f72756e74696d655f636f756e74223a302c22616c6c6f636174696f6e5f626c6f636b657273223a5b5d2c2261757468656e74696361746564223a747275652c22626c6f636b657273223a5b5d2c22636f6d706c657465645f6174223a22323032362d31322d31305430383a33363a35362e3133333537302b30303a3030222c226f627365727665645f6174223a22323032362d31322d31305430383a33363a32372e3032343530332b30303a3030222c2270726f66696c655f62696e64696e675f7265616479223a747275652c2270726f7669646572223a22636f6c6162222c227265616479223a747275652c227265736f75726365223a7b22616363656c657261746f72223a22637075222c22656c69676962696c6974795f65766964656e6365223a227075626c69635f72756e74696d655f73706563735f656c696769626c655f74727565222c22656c696769626c65223a747275657d7d2c7b226163636f756e74223a22746f6d6173222c226163636f756e745f6964656e746974795f736861323536223a2262373939323564363435376262633439333863353961666437333665386464343462343239353530303666346466613861393734663937346632663435636330222c226163746976655f72756e74696d655f636f756e74223a302c22616c6c6f636174696f6e5f626c6f636b657273223a5b5d2c2261757468656e74696361746564223a747275652c22626c6f636b657273223a5b5d2c22636f6d706c657465645f6174223a22323032362d31322d31305430383a33363a35312e3439383632352b30303a3030222c226f627365727665645f6174223a22323032362d31322d31305430383a33363a32372e3032353335362b30303a3030222c2270726f66696c655f62696e64696e675f7265616479223a747275652c2270726f7669646572223a22636f6c6162222c227265616479223a747275652c227265736f75726365223a7b22616363656c657261746f72223a22637075222c22656c69676962696c6974795f65766964656e6365223a227075626c69635f72756e74696d655f73706563735f656c696769626c655f74727565222c22656c696769626c65223a747275657d7d5d2c22656c61707365645f7365636f6e6473223a32392e3131312c226f627365727665645f6174223a22323032362d31322d31305430383a33363a35362e3133343132382b30303a3030222c2271756f74615f69735f616c6c6f636174696f6e5f67756172616e746565223a66616c73652c22736368656d61223a2268657074612d636f6d707574652d6576616c756174696f6e2d7631227d7d0a\",\n    \"eof\": true,\n    \"next_offset\": 3029,\n    \"offset\": 0,\n    \"size\": 3029,\n    \"text\": \"{\\\"ok\\\":true,\\\"result\\\":{\\\"automatic_account_rotation\\\":false,\\\"candidates\\\":[{\\\"account\\\":\\\"qiqian\\\",\\\"account_identity_sha256\\\":\\\"4fcb4f97b7d29803f8581df82e872f7673990776ba71a151fff8a0a6897c6325\\\",\\\"authenticated\\\":true,\\\"blockers\\\":[],\\\"completed_at\\\":\\\"2026-12-10T08:36:37.922021+00:00\\\",\\\"notebook_scope_ready\\\":false,\\\"observed_at\\\":\\\"2026-12-10T08:36:27.023685+00:00\\\",\\\"provider\\\":\\\"kaggle\\\",\\\"ready\\\":true,\\\"resource\\\":{\\\"accelerator\\\":\\\"cpu\\\",\\\"eligible\\\":true,\\\"remaining_seconds\\\":97319.553},\\\"submission_ready\\\":true,\\\"submission_route\\\":\\\"SaveKernel.targetless-new-title.v1\\\"},{\\\"account\\\":\\\"sunfo\\\",\\\"account_identity_sha256\\\":\\\"29cbb855e5aff1a8c9bf65afad57fcdce16ba713a5a1ca5dbec58bedf8902686\\\",\\\"authenticated\\\":true,\\\"blockers\\\":[],\\\"completed_at\\\":\\\"2026-12-10T08:36:38.454586+00:00\\\",\\\"notebook_scope_ready\\\":false,\\\"observed_at\\\":\\\"2026-12-10T08:36:27.023957+00:00\\\",\\\"provider\\\":\\\"kaggle\\\",\\\"ready\\\":true,\\\"resource\\\":{\\\"accelerator\\\":\\\"cpu\\\",\\\"eligible\\\":true,\\\"remaining_seconds\\\":108000.0},\\\"submission_ready\\\":true,\\\"submission_route\\\":\\\"SaveKernel.targetless-new-title.v1\\\"},{\\\"account\\\":\\\"tomas\\\",\\\"account_identity_sha256\\\":\\\"4c5172e4338ee225a4a654f1a6b60f49f9390be37e04680826f9017b727a7682\\\",\\\"authenticated\\\":true,\\\"blockers\\\":[],\\\"completed_at\\\":\\\"2026-12-10T08:36:40.179410+00:00\\\",\\\"notebook_scope_ready\\\":false,\\\"observed_at\\\":\\\"2026-12-10T08:36:27.024191+00:00\\\",\\\"provider\\\":\\\"kaggle\\\",\\\"ready\\\":true,\\\"resource\\\":{\\\"accelerator\\\":\\\"cpu\\\",\\\"eligible\\\":true,\\\"remaining_seconds\\\":108000.0},\\\"submission_ready\\\":true,\\\"submission_route\\\":\\\"SaveKernel.targetless-new-title.v1\\\"},{\\\"account\\\":\\\"qiqian\\\",\\\"account_identity_sha256\\\":\\\"ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01\\\",\\\"active_runtime_count\\\":0,\\\"allocation_blockers\\\":[],\\\"authenticated\\\":true,\\\"blockers\\\":[],\\\"completed_at\\\":\\\"2026-12-10T08:36:53.232382+00:00\\\",\\\"observed_at\\\":\\\"2026-12-10T08:36:27.024358+00:00\\\",\\\"profile_binding_ready\\\":true,\\\"provider\\\":\\\"colab\\\",\\\"ready\\\":true,\\\"resource\\\":{\\\"accelerator\\\":\\\"cpu\\\",\\\"eligibility_evidence\\\":\\\"public_runtime_specs_eligible_true\\\",\\\"eligible\\\":true}},{\\\"account\\\":\\\"sunfo\\\",\\\"account_identity_sha256\\\":\\\"1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9\\\",\\\"active_runtime_count\\\":0,\\\"allocation_blockers\\\":[],\\\"authenticated\\\":true,\\\"blockers\\\":[],\\\"completed_at\\\":\\\"2026-12-10T08:36:56.133570+00:00\\\",\\\"observed_at\\\":\\\"2026-12-10T08:36:27.024503+00:00\\\",\\\"profile_binding_ready\\\":true,\\\"provider\\\":\\\"colab\\\",\\\"ready\\\":true,\\\"resource\\\":{\\\"accelerator\\\":\\\"cpu\\\",\\\"eligibility_evidence\\\":\\\"public_runtime_specs_eligible_true\\\",\\\"eligible\\\":true}},{\\\"account\\\":\\\"tomas\\\",\\\"account_identity_sha256\\\":\\\"b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0\\\",\\\"active_runtime_count\\\":0,\\\"allocation_blockers\\\":[],\\\"authenticated\\\":true,\\\"blockers\\\":[],\\\"completed_at\\\":\\\"2026-12-10T08:36:51.498625+00:00\\\",\\\"observed_at\\\":\\\"2026-12-10T08:36:27.025356+00:00\\\",\\\"profile_binding_ready\\\":true,\\\"provider\\\":\\\"colab\\\",\\\"ready\\\":true,\\\"resource\\\":{\\\"accelerator\\\":\\\"cpu\\\",\\\"eligibility_evidence\\\":\\\"public_runtime_specs_eligible_true\\\",\\\"eligible\\\":true}}],\\\"elapsed_seconds\\\":29.111,\\\"observed_at\\\":\\\"2026-12-10T08:36:56.134128+00:00\\\",\\\"quota_is_allocation_guarantee\\\":false,\\\"schema\\\":\\\"hepta-compute-evaluation-v1\\\"}}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "read_transport_errors": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 192.168.0.10 port 22"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 192.168.0.10 port 22"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 192.168.0.10 port 22"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    }
+  ]
+}

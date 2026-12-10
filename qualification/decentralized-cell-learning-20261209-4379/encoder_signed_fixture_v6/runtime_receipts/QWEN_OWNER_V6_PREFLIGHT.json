@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.agentd-qwen-signed-fixture-owner-check.v6",
+  "cpu_source_sha256": "1d6a6c0e54c33996c8aecf72b2036315232f744f58066acee4684ac0b5753093",
+  "input_bytes": 2576,
+  "body_sha256": "8b3e8c8228263c0281cfdd2b76b0dac2e4234c776ed747c83c14e394d2be2159",
+  "expected_ordered_actions": [
+    "abstain",
+    "action.read"
+  ],
+  "tests": [
+    "freshly signed FeatureFixture::new(0), semantic and protocol pins, actual native SharedEncoderOwner single recorded response to two registered cells; two independently identified untrained CellHeadV1 objects use opposite exact coordinate-0 linear probes ±x0, unadjusted bias/value/U=0. Refuse tie at x0=0, never substitute another coordinate or report performance.",
+    "one independent owner rejection of changed canonical body under same request identity; first fixture post-revocation read/forward refused, no extra acceptance"
+  ],
+  "precommitted_coordinate": 0,
+  "weights_q24": [
+    16777216,
+    -16777216
+  ],
+  "registration": "test-only",
+  "external_teacher_probabilities": 0,
+  "training_updates": 0,
+  "allowed_new_model_passes_in_rust": 0
+}
