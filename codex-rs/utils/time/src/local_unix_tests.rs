@@ -6,9 +6,9 @@ use pretty_assertions::assert_eq;
 
 #[test]
 fn explicit_utc_and_posix_offsets_do_not_depend_on_host_zone() {
-    assert_eq!(configured_zone(Some("")).expect("UTC").offset(0), Ok(0));
+    assert_eq!(configured_zone(Some("")).expect("UTC").offset(/*seconds*/ 0), Ok(0));
     assert_eq!(
-        configured_zone(Some("XYZ-5:45")).expect("POSIX").offset(0),
+        configured_zone(Some("XYZ-5:45")).expect("POSIX").offset(/*seconds*/ 0),
         Ok(20_700)
     );
 }
@@ -23,7 +23,7 @@ fn invalid_configuration_can_use_original_system_discovery_fallback() {
     assert!(
         discover(Some(path))
             .expect("IANA or UTC fallback")
-            .offset(0)
+            .offset(/*seconds*/ 0)
             .is_ok()
     );
 }
@@ -43,7 +43,7 @@ fn absolute_tzif_configuration_is_read_and_retains_offset() {
     std::fs::write(&path, bytes).expect("write zone");
     let name = format!(":{}", path.display());
     assert_eq!(
-        configured_zone(Some(&name)).expect("file zone").offset(0),
+        configured_zone(Some(&name)).expect("file zone").offset(/*seconds*/ 0),
         Ok(-20_700)
     );
 }

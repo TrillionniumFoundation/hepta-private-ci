@@ -1494,7 +1494,7 @@ mod product_nonce_tests {
     #[test]
     fn host_profile_accepts_narrow_limits_and_rejects_widening() {
         let profile =
-            MemoryFederationHostProfile::try_new(Duration::from_millis(250), 8, 4, 2, 2, 2)
+            MemoryFederationHostProfile::try_new(Duration::from_millis(250), /*max_owner_candidates*/ 8, /*max_admitted_peers*/ 4, /*discovery_concurrency*/ 2, /*attempt_concurrency*/ 2, /*revalidation_concurrency*/ 2)
                 .expect("narrow host profile");
         assert_eq!(profile.total_budget(), Duration::from_millis(250));
         assert_eq!(profile.discovery_budget(), Duration::from_millis(125));
@@ -1507,11 +1507,11 @@ mod product_nonce_tests {
         assert!(
             MemoryFederationHostProfile::try_new(
                 MAX_PRODUCT_FEDERATION_TOTAL_BUDGET + Duration::from_millis(1),
-                8,
-                4,
-                2,
-                2,
-                2,
+                /*max_owner_candidates*/ 8,
+                /*max_admitted_peers*/ 4,
+                /*discovery_concurrency*/ 2,
+                /*attempt_concurrency*/ 2,
+                /*revalidation_concurrency*/ 2,
             )
             .is_err()
         );
@@ -1519,21 +1519,21 @@ mod product_nonce_tests {
             MemoryFederationHostProfile::try_new(
                 Duration::from_millis(250),
                 MAX_PRODUCT_FEDERATION_OWNER_LAYOUTS + 1,
-                4,
-                2,
-                2,
-                2,
+                /*max_admitted_peers*/ 4,
+                /*discovery_concurrency*/ 2,
+                /*attempt_concurrency*/ 2,
+                /*revalidation_concurrency*/ 2,
             )
             .is_err()
         );
         assert!(
             MemoryFederationHostProfile::try_new(
                 Duration::from_millis(250),
-                8,
+                /*max_owner_candidates*/ 8,
                 MAX_FEDERATION_SOURCES_PER_AGENT + 1,
-                2,
-                2,
-                2,
+                /*discovery_concurrency*/ 2,
+                /*attempt_concurrency*/ 2,
+                /*revalidation_concurrency*/ 2,
             )
             .is_err()
         );
@@ -1544,7 +1544,7 @@ mod product_nonce_tests {
         use futures::future::BoxFuture;
 
         let profile =
-            MemoryFederationHostProfile::try_new(Duration::from_millis(200), 2, 2, 2, 2, 2)
+            MemoryFederationHostProfile::try_new(Duration::from_millis(200), /*max_owner_candidates*/ 2, /*max_admitted_peers*/ 2, /*discovery_concurrency*/ 2, /*attempt_concurrency*/ 2, /*revalidation_concurrency*/ 2)
                 .expect("profile");
         let discoveries: Vec<BoxFuture<'static, u8>> = vec![
             Box::pin(async { 7 }),
@@ -1554,7 +1554,7 @@ mod product_nonce_tests {
         let started = Instant::now();
         let (outcomes, timed_out) = collect_discovery_outcomes(
             discovery,
-            2,
+            /*expected_outcomes*/ 2,
             tokio::time::Instant::now() + profile.discovery_budget(),
         )
         .await;
@@ -1581,7 +1581,7 @@ mod product_nonce_tests {
             Duration::from_millis(100),
             collect_discovery_outcomes(
                 discovery,
-                3,
+                /*expected_outcomes*/ 3,
                 tokio::time::Instant::now() + Duration::from_secs(60),
             ),
         )
@@ -1593,9 +1593,9 @@ mod product_nonce_tests {
     #[test]
     fn repeated_product_attempts_receive_distinct_nonce_digests() {
         let query_digest = Digest32::of_bytes(b"same-query");
-        let first = product_attempt_nonce_digest(query_digest, "federation:v1:test", 123_000)
+        let first = product_attempt_nonce_digest(query_digest, "federation:v1:test", /*logical_start_ms*/ 123_000)
             .expect("first nonce");
-        let second = product_attempt_nonce_digest(query_digest, "federation:v1:test", 123_000)
+        let second = product_attempt_nonce_digest(query_digest, "federation:v1:test", /*logical_start_ms*/ 123_000)
             .expect("second nonce");
         assert_ne!(first, second);
     }

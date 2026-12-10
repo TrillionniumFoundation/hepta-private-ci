@@ -95,7 +95,7 @@ impl HmiEventsV1 {
                                         == Some(delta.turn_id.as_str()) =>
                             {
                                 let bounded =
-                                    update_text(&mut state, &delta.item_id, &delta.delta, true);
+                                    update_text(&mut state, &delta.item_id, &delta.delta, /*append*/ true);
                                 if let Err(error) = bounded {
                                     let scope = output_scope(&self.shared, &state);
                                     return Ok(Some(terminal(
@@ -121,7 +121,7 @@ impl HmiEventsV1 {
                                         == Some(completed.turn_id.as_str()) =>
                             {
                                 if let ThreadItem::AgentMessage { id, text, .. } = &completed.item {
-                                    let bounded = update_text(&mut state, id, text, false);
+                                    let bounded = update_text(&mut state, id, text, /*append*/ false);
                                     if let Err(error) = bounded {
                                         let scope = output_scope(&self.shared, &state);
                                         return Ok(Some(terminal(

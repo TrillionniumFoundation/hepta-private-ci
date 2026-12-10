@@ -47,7 +47,7 @@ async fn configured() -> (
                 not_before_ms: 1_000,
                 expires_at_ms: 10_000,
             },
-            sample(1, 1_100),
+            sample(/*revision*/ 1, /*wall_time_ms*/ 1_100),
         )
         .await
         .expect("create policy");
@@ -57,7 +57,7 @@ async fn configured() -> (
             &policy.action,
             scope,
             /*policy_revision*/ 1,
-            sample(2, 1_200),
+            sample(/*revision*/ 2, /*wall_time_ms*/ 1_200),
         )
         .await
         .expect("authorize");
@@ -71,7 +71,7 @@ async fn configured() -> (
                 period_id: id("period:one"),
                 limit: 10,
             },
-            sample(3, 1_300),
+            sample(/*revision*/ 3, /*wall_time_ms*/ 1_300),
         )
         .await
         .expect("create quota");
@@ -86,7 +86,7 @@ async fn configured() -> (
                 expected_quota_revision: 1,
                 expires_at_ms: 5_000,
             },
-            sample(4, 1_400),
+            sample(/*revision*/ 4, /*wall_time_ms*/ 1_400),
         )
         .await
         .expect("reserve");
@@ -96,7 +96,7 @@ async fn configured() -> (
 fn issuer(key: &SigningKey) -> SettlementIssuerRegistration {
     SettlementIssuerRegistration {
         issuer_id: id("issuer:settlement"),
-        key_epoch: Generation::new(1).expect("generation"),
+        key_epoch: Generation::new(/*value*/ 1).expect("generation"),
         verifying_key: key.verifying_key(),
         revoked: false,
     }
@@ -111,7 +111,7 @@ fn evidence(
 ) -> SignedSettlementEvidence {
     let claims = SettlementEvidenceClaims {
         issuer_id: id("issuer:settlement"),
-        key_epoch: Generation::new(1).expect("generation"),
+        key_epoch: Generation::new(/*value*/ 1).expect("generation"),
         reservation_id: reservation.reservation_id.clone(),
         operation_id: reservation.operation_id.clone(),
         status,
@@ -133,7 +133,7 @@ async fn dispatch_rejects_effect_digest_drift_before_crossing_the_boundary() {
                 &reservation.reservation_id,
                 /*expected_revision*/ 1,
                 Digest32::of_bytes(b"other-effect"),
-                sample(5, 1_500),
+                sample(/*revision*/ 5, /*wall_time_ms*/ 1_500),
             )
             .await,
         Err(AuthBusAuthorityError::InvalidTransition)
@@ -154,14 +154,14 @@ async fn completed_settlement_is_conservative_and_idempotent() {
             &reservation.reservation_id,
             /*expected_revision*/ 1,
             Digest32::of_bytes(b"dispatch"),
-            sample(5, 1_500),
+            sample(/*revision*/ 5, /*wall_time_ms*/ 1_500),
         )
         .await
         .expect("mark dispatch");
     let key = SigningKey::from_bytes(&[9; 32]);
-    let signed = evidence(&key, &dispatched, SettlementStatus::Completed, 5, 1_600);
+    let signed = evidence(&key, &dispatched, SettlementStatus::Completed, /*observed_cost*/ 5, /*observed_at_ms*/ 1_600);
     let settled = store
-        .settle(&issuer(&key), &signed, sample(6, 1_600))
+        .settle(&issuer(&key), &signed, sample(/*revision*/ 6, /*wall_time_ms*/ 1_600))
         .await
         .expect("settle");
     assert_eq!(settled.state, ReservationState::Settled);
@@ -187,15 +187,15 @@ async fn completed_settlement_is_conservative_and_idempotent() {
     );
     assert_eq!(
         store
-            .settle(&issuer(&key), &signed, sample(7, 1_700))
+            .settle(&issuer(&key), &signed, sample(/*revision*/ 7, /*wall_time_ms*/ 1_700))
             .await
             .expect("exact settlement retry"),
         settled
     );
-    let changed = evidence(&key, &dispatched, SettlementStatus::Completed, 4, 1_600);
+    let changed = evidence(&key, &dispatched, SettlementStatus::Completed, /*observed_cost*/ 4, /*observed_at_ms*/ 1_600);
     assert!(matches!(
         store
-            .settle(&issuer(&key), &changed, sample(8, 1_800))
+            .settle(&issuer(&key), &changed, sample(/*revision*/ 8, /*wall_time_ms*/ 1_800))
             .await,
         Err(AuthBusAuthorityError::IdempotencyConflict)
     ));
@@ -209,7 +209,7 @@ async fn unknown_expired_effect_keeps_reserve_until_signed_terminal_evidence() {
             &reservation.reservation_id,
             /*expected_revision*/ 1,
             Digest32::of_bytes(b"dispatch"),
-            sample(5, 1_500),
+            sample(/*revision*/ 5, /*wall_time_ms*/ 1_500),
         )
         .await
         .expect("mark dispatch");
@@ -217,7 +217,7 @@ async fn unknown_expired_effect_keeps_reserve_until_signed_terminal_evidence() {
         .reconcile_expired_reservation(
             &reservation.reservation_id,
             /*expected_revision*/ 2,
-            sample(6, 5_100),
+            sample(/*revision*/ 6, /*wall_time_ms*/ 5_100),
         )
         .await
         .expect("expire after dispatch");
@@ -229,9 +229,9 @@ async fn unknown_expired_effect_keeps_reserve_until_signed_terminal_evidence() {
     assert_eq!((held.available, held.reserved, held.consumed), (3, 7, 0));
 
     let key = SigningKey::from_bytes(&[10; 32]);
-    let signed = evidence(&key, &dispatched, SettlementStatus::Completed, 5, 5_200);
+    let signed = evidence(&key, &dispatched, SettlementStatus::Completed, /*observed_cost*/ 5, /*observed_at_ms*/ 5_200);
     store
-        .settle(&issuer(&key), &signed, sample(7, 5_200))
+        .settle(&issuer(&key), &signed, sample(/*revision*/ 7, /*wall_time_ms*/ 5_200))
         .await
         .expect("late terminal settlement");
     let closed = store
@@ -251,7 +251,7 @@ async fn revoked_policy_blocks_dispatch_and_held_expiry_refunds() {
         .revoke_policy(
             decision.policy_id(),
             /*expected_revision*/ 1,
-            sample(5, 1_500),
+            sample(/*revision*/ 5, /*wall_time_ms*/ 1_500),
         )
         .await
         .expect("revoke policy");
@@ -261,7 +261,7 @@ async fn revoked_policy_blocks_dispatch_and_held_expiry_refunds() {
                 &reservation.reservation_id,
                 /*expected_revision*/ 1,
                 Digest32::of_bytes(b"dispatch"),
-                sample(6, 1_600),
+                sample(/*revision*/ 6, /*wall_time_ms*/ 1_600),
             )
             .await,
         Err(AuthBusAuthorityError::PolicyUnavailable)
@@ -270,7 +270,7 @@ async fn revoked_policy_blocks_dispatch_and_held_expiry_refunds() {
         .reconcile_expired_reservation(
             &reservation.reservation_id,
             /*expected_revision*/ 1,
-            sample(7, 5_100),
+            sample(/*revision*/ 7, /*wall_time_ms*/ 5_100),
         )
         .await
         .expect("refund undispatched expiry");
@@ -292,7 +292,7 @@ async fn explicit_cancel_refunds_only_undispatched_reservation() {
         .cancel_reservation(
             &reservation.reservation_id,
             reservation.revision,
-            sample(5, 1_500),
+            sample(/*revision*/ 5, /*wall_time_ms*/ 1_500),
         )
         .await
         .expect("cancel held reservation");
@@ -310,7 +310,7 @@ async fn explicit_cancel_refunds_only_undispatched_reservation() {
             .cancel_reservation(
                 &reservation.reservation_id,
                 reservation.revision,
-                sample(6, 1_600),
+                sample(/*revision*/ 6, /*wall_time_ms*/ 1_600),
             )
             .await
             .expect("cancel retry"),
@@ -345,14 +345,14 @@ async fn terminal_compaction_preserves_operation_idempotency_without_lifetime_ca
             &reservation.reservation_id,
             reservation.revision,
             reservation.effect_digest,
-            sample(5, 1_500),
+            sample(/*revision*/ 5, /*wall_time_ms*/ 1_500),
         )
         .await
         .expect("mark dispatch");
     let key = SigningKey::from_bytes(&[33; 32]);
-    let signed = evidence(&key, &dispatched, SettlementStatus::Completed, 5, 1_600);
+    let signed = evidence(&key, &dispatched, SettlementStatus::Completed, /*observed_cost*/ 5, /*observed_at_ms*/ 1_600);
     store
-        .settle(&issuer(&key), &signed, sample(6, 1_600))
+        .settle(&issuer(&key), &signed, sample(/*revision*/ 6, /*wall_time_ms*/ 1_600))
         .await
         .expect("settle");
     assert_eq!(
@@ -373,7 +373,7 @@ async fn terminal_compaction_preserves_operation_idempotency_without_lifetime_ca
                 expected_quota_revision: 1,
                 expires_at_ms: reservation.expires_at_ms,
             },
-            sample(7, 1_700),
+            sample(/*revision*/ 7, /*wall_time_ms*/ 1_700),
         )
         .await
         .expect("archived exact retry");

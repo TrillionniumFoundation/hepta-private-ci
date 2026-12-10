@@ -70,7 +70,7 @@ fn unix_seconds() -> u64 {
 #[tokio::test]
 async fn inspect_local_lease_head_is_read_only_and_classifies_fences() {
     let temp = TempDir::new().expect("temp dir");
-    let store = opened_store(&temp, 100).await;
+    let store = opened_store(&temp, /*number*/ 100).await;
     let missing = store
         .inspect_local_lease_head("lease:missing")
         .await
@@ -80,7 +80,7 @@ async fn inspect_local_lease_head_is_read_only_and_classifies_fences() {
 
     let active = acquired(
         store
-            .acquire_local_lease("lease:inspect-active", 1, "fence:inspect-active")
+            .acquire_local_lease("lease:inspect-active", /*generation*/ 1, "fence:inspect-active")
             .await
             .expect("active acquire"),
     );
@@ -115,7 +115,7 @@ async fn inspect_local_lease_head_is_read_only_and_classifies_fences() {
 
     let expired = acquired(
         store
-            .acquire_host_bound_lease("lease:inspect-expired", 1, 1, 1, "fence:inspect-expired", 1)
+            .acquire_host_bound_lease("lease:inspect-expired", /*authority_epoch*/ 1, /*owner_epoch*/ 1, /*generation*/ 1, "fence:inspect-expired", /*lease_expires_at_unix_seconds*/ 1)
             .await
             .expect("expired active acquire"),
     );
@@ -128,7 +128,7 @@ async fn inspect_local_lease_head_is_read_only_and_classifies_fences() {
         LocalLeaseHeadDisposition::ExpiredActive
     );
     expired
-        .expire_lease_at_unix_seconds(2)
+        .expire_lease_at_unix_seconds(/*now*/ 2)
         .await
         .expect("expire active");
     let rolled_back = store
@@ -144,14 +144,14 @@ async fn inspect_local_lease_head_is_read_only_and_classifies_fences() {
 #[tokio::test]
 async fn acquire_replay_and_atomic_admission_are_idempotent() {
     let temp = TempDir::new().expect("temp dir");
-    let store = opened_store(&temp, 101).await;
+    let store = opened_store(&temp, /*number*/ 101).await;
     let first = store
-        .acquire_local_lease("lease:admission", 1, "fence:1")
+        .acquire_local_lease("lease:admission", /*generation*/ 1, "fence:1")
         .await
         .expect("acquire");
     assert!(matches!(first, LocalLeaseAcquire::Acquired(_)));
     let replay = store
-        .acquire_local_lease("lease:admission", 1, "fence:1")
+        .acquire_local_lease("lease:admission", /*generation*/ 1, "fence:1")
         .await
         .expect("replay acquire");
     assert!(matches!(replay, LocalLeaseAcquire::Replay(_)));
@@ -175,16 +175,16 @@ async fn acquire_replay_and_atomic_admission_are_idempotent() {
 #[tokio::test]
 async fn generation_cas_release_and_stale_handle_fail_closed() {
     let temp = TempDir::new().expect("temp dir");
-    let store = opened_store(&temp, 102).await;
+    let store = opened_store(&temp, /*number*/ 102).await;
     let old = acquired(
         store
-            .acquire_local_lease("lease:generation", 1, "fence:1")
+            .acquire_local_lease("lease:generation", /*generation*/ 1, "fence:1")
             .await
             .expect("acquire"),
     );
     assert!(matches!(
         store
-            .acquire_local_lease_after("lease:generation", 1, 2, "fence:2")
+            .acquire_local_lease_after("lease:generation", /*expected_generation*/ 1, /*generation*/ 2, "fence:2")
             .await,
         Err(LocalLeaseOutboxError::CasConflict(message))
             if message.contains("exact lease head")
@@ -192,20 +192,20 @@ async fn generation_cas_release_and_stale_handle_fail_closed() {
     let released = old.release().await.expect("release");
     assert!(
         store
-            .acquire_local_lease_after("lease:generation", 1, 2, "fence:1")
+            .acquire_local_lease_after("lease:generation", /*expected_generation*/ 1, /*generation*/ 2, "fence:1")
             .await
             .is_err()
     );
     assert!(matches!(
         store
-            .acquire_local_lease_after("lease:generation", 1, 2, "fence:2")
+            .acquire_local_lease_after("lease:generation", /*expected_generation*/ 1, /*generation*/ 2, "fence:2")
             .await,
         Err(LocalLeaseOutboxError::CasConflict(message))
             if message.contains("exact lease head")
     ));
     let next = acquired(
         store
-            .acquire_local_lease_after_head("lease:generation", released, 2, "fence:2")
+            .acquire_local_lease_after_head("lease:generation", released, /*generation*/ 2, "fence:2")
             .await
             .expect("next generation"),
     );
@@ -221,7 +221,7 @@ async fn generation_cas_release_and_stale_handle_fail_closed() {
     );
     assert!(
         store
-            .acquire_local_lease_after("lease:generation", 1, 3, "fence:3")
+            .acquire_local_lease_after("lease:generation", /*expected_generation*/ 1, /*generation*/ 3, "fence:3")
             .await
             .is_err()
     );
@@ -230,15 +230,15 @@ async fn generation_cas_release_and_stale_handle_fail_closed() {
 #[tokio::test]
 async fn bound_expiry_is_explicit_timeout_rollback_and_exact_head_reopens_generation() {
     let temp = TempDir::new().expect("temp dir");
-    let store = opened_store(&temp, 113).await;
+    let store = opened_store(&temp, /*number*/ 113).await;
     let expires_at = unix_seconds() + 3_600;
     let old = acquired(
         store
             .acquire_local_lease_bound(
                 "lease:expiry-terminal",
-                3,
-                8,
-                1,
+                /*authority_epoch*/ 3,
+                /*owner_epoch*/ 8,
+                /*generation*/ 1,
                 "fence:expiry-1",
                 expires_at,
             )
@@ -264,9 +264,9 @@ async fn bound_expiry_is_explicit_timeout_rollback_and_exact_head_reopens_genera
         store
             .acquire_local_lease_bound(
                 "lease:expired-host-transition",
-                3,
-                8,
-                1,
+                /*authority_epoch*/ 3,
+                /*owner_epoch*/ 8,
+                /*generation*/ 1,
                 "fence:expired-host-transition",
                 unix_seconds().saturating_sub(1),
             )
@@ -324,9 +324,9 @@ async fn bound_expiry_is_explicit_timeout_rollback_and_exact_head_reopens_genera
             .acquire_local_lease_after_head_bound(
                 "lease:expiry-terminal",
                 expired.clone(),
-                3,
-                8,
-                2,
+                /*authority_epoch*/ 3,
+                /*owner_epoch*/ 8,
+                /*generation*/ 2,
                 "fence:expiry-2",
                 next_expires_at,
             )
@@ -351,15 +351,15 @@ async fn bound_expiry_is_explicit_timeout_rollback_and_exact_head_reopens_genera
 #[tokio::test]
 async fn verify_current_rejects_expired_active_head_but_reopen_allows_explicit_expiry() {
     let temp = TempDir::new().expect("temp dir");
-    let store = opened_store(&temp, 116).await;
+    let store = opened_store(&temp, /*number*/ 116).await;
     let expires_at = unix_seconds().saturating_sub(1);
     let lease = acquired(
         store
             .acquire_local_lease_bound(
                 "lease:verify-expired",
-                3,
-                8,
-                1,
+                /*authority_epoch*/ 3,
+                /*owner_epoch*/ 8,
+                /*generation*/ 1,
                 "fence:verify-expired",
                 expires_at,
             )
@@ -376,7 +376,7 @@ async fn verify_current_rejects_expired_active_head_but_reopen_allows_explicit_e
     // Restart recovery intentionally remains available: a host can reopen
     // the expired active head and make the explicit timeout decision itself.
     let reopened = store
-        .reopen_local_lease("lease:verify-expired", 1, "fence:verify-expired")
+        .reopen_local_lease("lease:verify-expired", /*generation*/ 1, "fence:verify-expired")
         .await
         .expect("reopen expired head for explicit expiry");
     let terminal = reopened
@@ -390,10 +390,10 @@ async fn verify_current_rejects_expired_active_head_but_reopen_allows_explicit_e
 #[tokio::test]
 async fn expiry_rejects_legacy_unbound_leases() {
     let temp = TempDir::new().expect("temp dir");
-    let store = opened_store(&temp, 114).await;
+    let store = opened_store(&temp, /*number*/ 114).await;
     let legacy = acquired(
         store
-            .acquire_local_lease("lease:unbound-expiry", 1, "fence:legacy")
+            .acquire_local_lease("lease:unbound-expiry", /*generation*/ 1, "fence:legacy")
             .await
             .expect("legacy acquire"),
     );
@@ -407,15 +407,15 @@ async fn expiry_rejects_legacy_unbound_leases() {
 #[tokio::test]
 async fn host_bound_reopen_requires_exact_head_and_binding() {
     let temp = TempDir::new().expect("temp dir");
-    let store = opened_store(&temp, 141).await;
+    let store = opened_store(&temp, /*number*/ 141).await;
     let expires_at = unix_seconds() + 3_600;
     let lease = acquired(
         store
             .acquire_host_bound_lease(
                 "lease:host-reopen",
-                10,
-                20,
-                1,
+                /*authority_epoch*/ 10,
+                /*owner_epoch*/ 20,
+                /*generation*/ 1,
                 "fence:host-reopen-1",
                 expires_at,
             )
@@ -428,7 +428,7 @@ async fn host_bound_reopen_requires_exact_head_and_binding() {
     assert_eq!(head.owner_epoch, Some(20));
 
     let reopened = store
-        .reopen_host_bound_lease(head.clone(), 10, 20, expires_at)
+        .reopen_host_bound_lease(head.clone(), /*authority_epoch*/ 10, /*owner_epoch*/ 20, expires_at)
         .await
         .expect("exact host-bound reopen");
     assert_eq!(reopened.head_witness().await.expect("reopened head"), head);
@@ -439,7 +439,7 @@ async fn host_bound_reopen_requires_exact_head_and_binding() {
         .expect("counts before rejects");
     assert!(matches!(
         store
-            .reopen_host_bound_lease(head.clone(), 10, 21, expires_at)
+            .reopen_host_bound_lease(head.clone(), /*authority_epoch*/ 10, /*owner_epoch*/ 21, expires_at)
             .await,
         Err(LocalLeaseOutboxError::StaleFence(message))
             if message.contains("binding")
@@ -449,7 +449,7 @@ async fn host_bound_reopen_requires_exact_head_and_binding() {
     tampered_head.lease_sha256 = Sha256Digest::for_bytes(b"tampered-host-head");
     assert!(matches!(
         store
-            .reopen_host_bound_lease(tampered_head, 10, 20, expires_at)
+            .reopen_host_bound_lease(tampered_head, /*authority_epoch*/ 10, /*owner_epoch*/ 20, expires_at)
             .await,
         Err(LocalLeaseOutboxError::StaleFence(message))
             if message.contains("no longer matches")
@@ -462,14 +462,14 @@ async fn host_bound_reopen_requires_exact_head_and_binding() {
 
     let legacy = acquired(
         store
-            .acquire_local_lease("lease:host-reopen-legacy", 1, "fence:legacy")
+            .acquire_local_lease("lease:host-reopen-legacy", /*generation*/ 1, "fence:legacy")
             .await
             .expect("legacy acquire"),
     );
     let legacy_head = legacy.head_witness().await.expect("legacy head witness");
     assert!(matches!(
         store
-            .reopen_host_bound_lease(legacy_head, 1, 1, expires_at)
+            .reopen_host_bound_lease(legacy_head, /*authority_epoch*/ 1, /*owner_epoch*/ 1, expires_at)
             .await,
         Err(LocalLeaseOutboxError::StaleFence(message))
             if message.contains("binding")
@@ -479,14 +479,14 @@ async fn host_bound_reopen_requires_exact_head_and_binding() {
 #[tokio::test]
 async fn host_bound_successor_cas_requires_lexicographically_newer_epochs() {
     let temp = TempDir::new().expect("temp dir");
-    let store = opened_store(&temp, 142).await;
+    let store = opened_store(&temp, /*number*/ 142).await;
     let first = acquired(
         store
             .acquire_host_bound_lease(
                 "lease:host-epochs",
-                4,
-                8,
-                1,
+                /*authority_epoch*/ 4,
+                /*owner_epoch*/ 8,
+                /*generation*/ 1,
                 "fence:host-epochs-1",
                 unix_seconds() + 3_600,
             )
@@ -504,9 +504,9 @@ async fn host_bound_successor_cas_requires_lexicographically_newer_epochs() {
             .acquire_host_bound_lease_after_head(
                 "lease:host-epochs",
                 terminal.clone(),
-                4,
-                8,
-                2,
+                /*authority_epoch*/ 4,
+                /*owner_epoch*/ 8,
+                /*generation*/ 2,
                 "fence:host-epochs-replay",
                 unix_seconds() + 3_600,
             )
@@ -519,9 +519,9 @@ async fn host_bound_successor_cas_requires_lexicographically_newer_epochs() {
             .acquire_host_bound_lease_after_head(
                 "lease:host-epochs",
                 terminal.clone(),
-                3,
-                99,
-                2,
+                /*authority_epoch*/ 3,
+                /*owner_epoch*/ 99,
+                /*generation*/ 2,
                 "fence:host-epochs-regressed-authority",
                 unix_seconds() + 3_600,
             )
@@ -542,9 +542,9 @@ async fn host_bound_successor_cas_requires_lexicographically_newer_epochs() {
             .acquire_host_bound_lease_after_head(
                 "lease:host-epochs",
                 terminal.clone(),
-                4,
-                9,
-                2,
+                /*authority_epoch*/ 4,
+                /*owner_epoch*/ 9,
+                /*generation*/ 2,
                 "fence:host-epochs-2",
                 unix_seconds() + 3_600,
             )
@@ -569,9 +569,9 @@ async fn host_bound_successor_cas_requires_lexicographically_newer_epochs() {
         .acquire_host_bound_lease_after_head(
             "lease:host-epochs",
             terminal,
-            5,
-            1,
-            2,
+            /*authority_epoch*/ 5,
+            /*owner_epoch*/ 1,
+            /*generation*/ 2,
             "fence:host-epochs-stale-head",
             unix_seconds() + 3_600,
         )
@@ -597,9 +597,9 @@ async fn host_bound_successor_cas_requires_lexicographically_newer_epochs() {
             .acquire_host_bound_lease_after_head(
                 "lease:host-epochs",
                 next_terminal,
-                5,
-                1,
-                3,
+                /*authority_epoch*/ 5,
+                /*owner_epoch*/ 1,
+                /*generation*/ 3,
                 "fence:host-epochs-3",
                 unix_seconds() + 3_600,
             )
@@ -618,10 +618,10 @@ async fn host_bound_successor_cas_requires_lexicographically_newer_epochs() {
 #[tokio::test]
 async fn terminal_or_indeterminate_occurrence_never_replays_as_queued() {
     let temp = TempDir::new().expect("temp dir");
-    let store = opened_store(&temp, 106).await;
+    let store = opened_store(&temp, /*number*/ 106).await;
     let handle = acquired(
         store
-            .acquire_local_lease("lease:terminal-replay", 1, "fence:1")
+            .acquire_local_lease("lease:terminal-replay", /*generation*/ 1, "fence:1")
             .await
             .expect("acquire"),
     );
@@ -694,7 +694,7 @@ async fn lease_terminalization_rejects_unresolved_outbox_until_occurrence_is_set
             store
                 .acquire_local_lease(
                     format!("lease:unresolved-terminal-{transition}"),
-                    1,
+                    /*generation*/ 1,
                     format!("fence:unresolved-terminal-{transition}"),
                 )
                 .await
@@ -813,16 +813,16 @@ async fn successor_terminalization_ignores_unresolved_expired_generation() {
     // occurrences are settled, while still rejecting a queued occurrence
     // belonging to that current generation.
     let temp = TempDir::new().expect("temp dir");
-    let store = opened_store(&temp, 117).await;
+    let store = opened_store(&temp, /*number*/ 117).await;
     let now = unix_seconds();
     let old_expires_at = now.saturating_add(3_600);
     let old = acquired(
         store
             .acquire_local_lease_bound(
                 "lease:expired-unresolved-successor",
-                3,
-                8,
-                1,
+                /*authority_epoch*/ 3,
+                /*owner_epoch*/ 8,
+                /*generation*/ 1,
                 "fence:expired-unresolved-1",
                 old_expires_at,
             )
@@ -842,9 +842,9 @@ async fn successor_terminalization_ignores_unresolved_expired_generation() {
             .acquire_local_lease_after_head_bound(
                 "lease:expired-unresolved-successor",
                 expired,
-                3,
-                8,
-                2,
+                /*authority_epoch*/ 3,
+                /*owner_epoch*/ 8,
+                /*generation*/ 2,
                 "fence:expired-unresolved-2",
                 old_expires_at.saturating_add(3_600),
             )
@@ -889,10 +889,10 @@ async fn successor_terminalization_ignores_unresolved_expired_generation() {
 #[tokio::test]
 async fn new_generation_retry_of_old_occurrence_is_stale_not_corrupt() {
     let temp = TempDir::new().expect("temp dir");
-    let store = opened_store(&temp, 107).await;
+    let store = opened_store(&temp, /*number*/ 107).await;
     let old = acquired(
         store
-            .acquire_local_lease("lease:cross-generation", 1, "fence:1")
+            .acquire_local_lease("lease:cross-generation", /*generation*/ 1, "fence:1")
             .await
             .expect("acquire"),
     );
@@ -905,7 +905,7 @@ async fn new_generation_retry_of_old_occurrence_is_stale_not_corrupt() {
     let released = old.release().await.expect("release");
     let next = acquired(
         store
-            .acquire_local_lease_after_head("lease:cross-generation", released, 2, "fence:2")
+            .acquire_local_lease_after_head("lease:cross-generation", released, /*generation*/ 2, "fence:2")
             .await
             .expect("next generation"),
     );
@@ -945,17 +945,17 @@ async fn new_generation_retry_of_old_occurrence_is_stale_not_corrupt() {
 #[tokio::test]
 async fn lease_head_cas_rejects_stale_terminal_head_and_digest_mismatch() {
     let temp = TempDir::new().expect("temp dir");
-    let store = opened_store(&temp, 108).await;
+    let store = opened_store(&temp, /*number*/ 108).await;
     let first = acquired(
         store
-            .acquire_local_lease("lease:head-cas", 1, "fence:1")
+            .acquire_local_lease("lease:head-cas", /*generation*/ 1, "fence:1")
             .await
             .expect("acquire"),
     );
     let first_terminal = first.release().await.expect("release first");
     let second = acquired(
         store
-            .acquire_local_lease_after_head("lease:head-cas", first_terminal.clone(), 2, "fence:2")
+            .acquire_local_lease_after_head("lease:head-cas", first_terminal.clone(), /*generation*/ 2, "fence:2")
             .await
             .expect("acquire second"),
     );
@@ -966,7 +966,7 @@ async fn lease_head_cas_rejects_stale_terminal_head_and_digest_mismatch() {
     // the requested next generation.
     assert!(matches!(
         store
-            .acquire_local_lease_after_head("lease:head-cas", first_terminal.clone(), 2, "fence:3",)
+            .acquire_local_lease_after_head("lease:head-cas", first_terminal.clone(), /*generation*/ 2, "fence:3",)
             .await,
         Err(LocalLeaseOutboxError::CasConflict(_))
     ));
@@ -975,7 +975,7 @@ async fn lease_head_cas_rejects_stale_terminal_head_and_digest_mismatch() {
     forged.lease_sha256 = Sha256Digest::for_bytes(b"forged head");
     assert!(matches!(
         store
-            .acquire_local_lease_after_head("lease:head-cas", forged, 3, "fence:3")
+            .acquire_local_lease_after_head("lease:head-cas", forged, /*generation*/ 3, "fence:3")
             .await,
         Err(LocalLeaseOutboxError::CasConflict(_))
     ));
@@ -984,11 +984,11 @@ async fn lease_head_cas_rejects_stale_terminal_head_and_digest_mismatch() {
 #[tokio::test]
 async fn maximum_length_lease_id_keeps_generated_row_ids_bounded() {
     let temp = TempDir::new().expect("temp dir");
-    let store = opened_store(&temp, 109).await;
+    let store = opened_store(&temp, /*number*/ 109).await;
     let lease_id = "l".repeat(512);
     let handle = acquired(
         store
-            .acquire_local_lease(&lease_id, 1, "fence:1")
+            .acquire_local_lease(&lease_id, /*generation*/ 1, "fence:1")
             .await
             .expect("acquire"),
     );
@@ -1006,10 +1006,10 @@ async fn maximum_length_lease_id_keeps_generated_row_ids_bounded() {
 #[tokio::test]
 async fn event_and_outbox_faults_leave_no_partial_rows() {
     let temp = TempDir::new().expect("temp dir");
-    let store = opened_store(&temp, 103).await;
+    let store = opened_store(&temp, /*number*/ 103).await;
     let handle = acquired(
         store
-            .acquire_local_lease("lease:atomic", 1, "fence:1")
+            .acquire_local_lease("lease:atomic", /*generation*/ 1, "fence:1")
             .await
             .expect("acquire"),
     );
@@ -1063,13 +1063,13 @@ async fn event_and_outbox_faults_leave_no_partial_rows() {
 #[tokio::test]
 async fn unknown_reconcile_survives_reopen_and_never_claims_effect() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(104);
+    let owner = agent_id(/*suffix*/ 104);
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("store");
     let handle = acquired(
         store
-            .acquire_local_lease("lease:unknown", 1, "fence:1")
+            .acquire_local_lease("lease:unknown", /*generation*/ 1, "fence:1")
             .await
             .expect("acquire"),
     );
@@ -1097,7 +1097,7 @@ async fn unknown_reconcile_survives_reopen_and_never_claims_effect() {
         .await
         .expect("reopen store");
     let reopened = reopened_store
-        .reopen_local_lease("lease:unknown", 1, "fence:1")
+        .reopen_local_lease("lease:unknown", /*generation*/ 1, "fence:1")
         .await
         .expect("reopen lease");
     let outcome = reopened
@@ -1114,13 +1114,13 @@ async fn unknown_reconcile_survives_reopen_and_never_claims_effect() {
 #[tokio::test]
 async fn indeterminate_replay_is_status_aware_and_releases_without_dispatch() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(110);
+    let owner = agent_id(/*suffix*/ 110);
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("store");
     let first = acquired(
         store
-            .acquire_local_lease("lease:replay-recovery", 1, "fence:1")
+            .acquire_local_lease("lease:replay-recovery", /*generation*/ 1, "fence:1")
             .await
             .expect("acquire"),
     );
@@ -1147,7 +1147,7 @@ async fn indeterminate_replay_is_status_aware_and_releases_without_dispatch() {
         .await
         .expect("reopen store");
     let replay = match reopened_store
-        .acquire_local_lease("lease:replay-recovery", 1, "fence:1")
+        .acquire_local_lease("lease:replay-recovery", /*generation*/ 1, "fence:1")
         .await
         .expect("replay acquire")
     {
@@ -1178,7 +1178,7 @@ async fn indeterminate_replay_is_status_aware_and_releases_without_dispatch() {
     );
     assert!(
         reopened_store
-            .acquire_local_lease("lease:replay-recovery", 1, "fence:1")
+            .acquire_local_lease("lease:replay-recovery", /*generation*/ 1, "fence:1")
             .await
             .is_err()
     );
@@ -1187,10 +1187,10 @@ async fn indeterminate_replay_is_status_aware_and_releases_without_dispatch() {
 #[tokio::test]
 async fn replay_finalization_keeps_lease_active_when_another_occurrence_is_unresolved() {
     let temp = TempDir::new().expect("temp dir");
-    let store = opened_store(&temp, 113).await;
+    let store = opened_store(&temp, /*number*/ 113).await;
     let first = acquired(
         store
-            .acquire_local_lease("lease:replay-multiple", 1, "fence:1")
+            .acquire_local_lease("lease:replay-multiple", /*generation*/ 1, "fence:1")
             .await
             .expect("acquire"),
     );
@@ -1219,7 +1219,7 @@ async fn replay_finalization_keeps_lease_active_when_another_occurrence_is_unres
 
     let replay = acquired(
         store
-            .acquire_local_lease("lease:replay-multiple", 1, "fence:1")
+            .acquire_local_lease("lease:replay-multiple", /*generation*/ 1, "fence:1")
             .await
             .expect("replay acquire"),
     );
@@ -1269,7 +1269,7 @@ async fn replay_finalization_keeps_lease_active_when_another_occurrence_is_unres
     assert!(!external_effect);
     assert!(
         store
-            .acquire_local_lease("lease:replay-multiple", 1, "fence:1")
+            .acquire_local_lease("lease:replay-multiple", /*generation*/ 1, "fence:1")
             .await
             .is_err()
     );
@@ -1278,10 +1278,10 @@ async fn replay_finalization_keeps_lease_active_when_another_occurrence_is_unres
 #[tokio::test]
 async fn queued_replay_returns_original_receipt_and_keeps_lease_active() {
     let temp = TempDir::new().expect("temp dir");
-    let store = opened_store(&temp, 111).await;
+    let store = opened_store(&temp, /*number*/ 111).await;
     let first = acquired(
         store
-            .acquire_local_lease("lease:queued-replay", 1, "fence:1")
+            .acquire_local_lease("lease:queued-replay", /*generation*/ 1, "fence:1")
             .await
             .expect("acquire"),
     );
@@ -1294,7 +1294,7 @@ async fn queued_replay_returns_original_receipt_and_keeps_lease_active() {
     };
     let replay = acquired(
         store
-            .acquire_local_lease("lease:queued-replay", 1, "fence:1")
+            .acquire_local_lease("lease:queued-replay", /*generation*/ 1, "fence:1")
             .await
             .expect("replay"),
     );
@@ -1316,10 +1316,10 @@ async fn queued_replay_returns_original_receipt_and_keeps_lease_active() {
 #[tokio::test]
 async fn replay_without_admission_is_explicit_and_keeps_lease_writable() {
     let temp = TempDir::new().expect("temp dir");
-    let store = opened_store(&temp, 112).await;
+    let store = opened_store(&temp, /*number*/ 112).await;
     let replay = acquired(
         store
-            .acquire_local_lease("lease:admit-crash-window", 1, "fence:1")
+            .acquire_local_lease("lease:admit-crash-window", /*generation*/ 1, "fence:1")
             .await
             .expect("initial acquire"),
     );
@@ -1361,10 +1361,10 @@ async fn replay_without_admission_is_explicit_and_keeps_lease_writable() {
 #[tokio::test]
 async fn tampered_event_chain_is_rejected_on_reopen() {
     let temp = TempDir::new().expect("temp dir");
-    let store = opened_store(&temp, 105).await;
+    let store = opened_store(&temp, /*number*/ 105).await;
     let handle = acquired(
         store
-            .acquire_local_lease("lease:tamper", 1, "fence:1")
+            .acquire_local_lease("lease:tamper", /*generation*/ 1, "fence:1")
             .await
             .expect("acquire"),
     );
@@ -1384,7 +1384,7 @@ async fn tampered_event_chain_is_rejected_on_reopen() {
     .expect("tamper");
     assert!(
         store
-            .reopen_local_lease("lease:tamper", 1, "fence:1")
+            .reopen_local_lease("lease:tamper", /*generation*/ 1, "fence:1")
             .await
             .is_err()
     );
@@ -1393,12 +1393,12 @@ async fn tampered_event_chain_is_rejected_on_reopen() {
 #[tokio::test]
 async fn replay_acquisition_rejects_corrupt_child_chain_before_returning_handle() {
     let temp = TempDir::new().expect("temp dir");
-    let store = opened_store(&temp, 106).await;
+    let store = opened_store(&temp, /*number*/ 106).await;
     let handle = acquired(
         store
             .acquire_local_lease(
                 "lease:replay-child-corrupt",
-                1,
+                /*generation*/ 1,
                 "fence:replay-child-corrupt",
             )
             .await
@@ -1428,7 +1428,7 @@ async fn replay_acquisition_rejects_corrupt_child_chain_before_returning_handle(
     let replay = store
         .acquire_local_lease(
             "lease:replay-child-corrupt",
-            1,
+            /*generation*/ 1,
             "fence:replay-child-corrupt",
         )
         .await;
@@ -1467,7 +1467,7 @@ async fn tampered_child_chain_cannot_be_terminalized_by_release_or_rollback() {
         let lease_id = format!("lease:terminal-tamper-{transition}-{child}");
         let handle = acquired(
             store
-                .acquire_local_lease(&lease_id, 1, "fence:tamper")
+                .acquire_local_lease(&lease_id, /*generation*/ 1, "fence:tamper")
                 .await
                 .expect("acquire"),
         );
@@ -1538,7 +1538,7 @@ async fn terminal_recovery_rejects_missing_event_outbox_pair_without_appending_l
             store
                 .acquire_local_lease(
                     format!("lease:pairing-{transition}"),
-                    1,
+                    /*generation*/ 1,
                     format!("fence:pairing-{transition}"),
                 )
                 .await
@@ -1597,9 +1597,9 @@ async fn expiry_and_replay_finalization_reject_missing_outbox_pair() {
                 store
                     .acquire_host_bound_lease(
                         "lease:pairing-expiry",
-                        1,
-                        1,
-                        1,
+                        /*authority_epoch*/ 1,
+                        /*owner_epoch*/ 1,
+                        /*generation*/ 1,
                         "fence:pairing-expiry",
                         expiry_deadline,
                     )
@@ -1609,7 +1609,7 @@ async fn expiry_and_replay_finalization_reject_missing_outbox_pair() {
         } else {
             acquired(
                 store
-                    .acquire_local_lease("lease:pairing-replay", 1, "fence:pairing-replay")
+                    .acquire_local_lease("lease:pairing-replay", /*generation*/ 1, "fence:pairing-replay")
                     .await
                     .expect("acquire"),
             )
@@ -1666,13 +1666,13 @@ async fn expiry_and_replay_finalization_reject_missing_outbox_pair() {
 #[tokio::test]
 async fn reopen_rejects_late_reconcile_after_terminal_outcome() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(117);
+    let owner = agent_id(/*suffix*/ 117);
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("store");
     let handle = acquired(
         store
-            .acquire_local_lease("lease:late-reconcile", 1, "fence:late-reconcile")
+            .acquire_local_lease("lease:late-reconcile", /*generation*/ 1, "fence:late-reconcile")
             .await
             .expect("acquire"),
     );
@@ -1765,13 +1765,13 @@ async fn reopen_rejects_late_reconcile_after_terminal_outcome() {
 #[tokio::test]
 async fn verifier_accepts_direct_queued_apply_and_reject_after_reopen() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(118);
+    let owner = agent_id(/*suffix*/ 118);
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("store");
     let handle = acquired(
         store
-            .acquire_local_lease("lease:direct-terminal", 1, "fence:direct-terminal")
+            .acquire_local_lease("lease:direct-terminal", /*generation*/ 1, "fence:direct-terminal")
             .await
             .expect("acquire"),
     );
@@ -1857,7 +1857,7 @@ async fn verifier_accepts_direct_queued_apply_and_reject_after_reopen() {
         .expect("reopen store");
     let reopened = acquired(
         reopened_store
-            .acquire_local_lease("lease:direct-terminal", 1, "fence:direct-terminal")
+            .acquire_local_lease("lease:direct-terminal", /*generation*/ 1, "fence:direct-terminal")
             .await
             .expect("replay lease"),
     );
@@ -2711,7 +2711,7 @@ fn durable_operation_v1(
         StableId::new(destination).expect("destination"),
         Digest32::of_bytes(payload.as_bytes()),
         Digest32::of_bytes(b"scope:durable-operation-test"),
-        Generation::new(1).expect("policy generation"),
+        Generation::new(/*value*/ 1).expect("policy generation"),
         Some(Digest32::of_bytes(b"predecessor")),
     )
     .expect("durable operation intent")
@@ -2728,15 +2728,15 @@ async fn operation_rows(store: &CognitiveStore, lease_id: &str) -> i64 {
 #[tokio::test]
 async fn operation_event_and_outbox_are_one_atomic_transaction_across_every_fault_boundary() {
     let temp = TempDir::new().expect("temp dir");
-    let store = opened_store(&temp, 153).await;
+    let store = opened_store(&temp, /*number*/ 153).await;
     let lease_id = "lease:atomic-operation-v1";
     let handle = acquired(
         store
             .acquire_host_bound_lease(
                 lease_id,
-                21,
-                31,
-                1,
+                /*authority_epoch*/ 21,
+                /*owner_epoch*/ 31,
+                /*generation*/ 1,
                 "fence:atomic-operation-v1",
                 unix_seconds() + 3_600,
             )
@@ -2796,15 +2796,15 @@ async fn operation_event_and_outbox_are_one_atomic_transaction_across_every_faul
 #[tokio::test]
 async fn sqlite_full_aborts_operation_event_and_outbox_atomically_and_reopens_cleanly() {
     let temp = TempDir::new().expect("temp dir");
-    let store = opened_store(&temp, 155).await;
+    let store = opened_store(&temp, /*number*/ 155).await;
     let lease_id = "lease:sqlite-full-operation-v1";
     let handle = acquired(
         store
             .acquire_host_bound_lease(
                 lease_id,
-                23,
-                33,
-                1,
+                /*authority_epoch*/ 23,
+                /*owner_epoch*/ 33,
+                /*generation*/ 1,
                 "fence:sqlite-full-operation-v1",
                 unix_seconds() + 3_600,
             )
@@ -2867,7 +2867,7 @@ async fn sqlite_full_aborts_operation_event_and_outbox_atomically_and_reopens_cl
 
     drop(handle);
     store.pool.close().await;
-    let reopened = opened_store(&temp, 155).await;
+    let reopened = opened_store(&temp, /*number*/ 155).await;
     assert_eq!(operation_rows(&reopened, lease_id).await, before_operations);
     let integrity: String = sqlx::query_scalar("PRAGMA quick_check")
         .fetch_one(&reopened.pool)
@@ -2884,7 +2884,7 @@ async fn lease_history_read_accepts_limit_and_rejects_overflow() {
     use crate::local_lease_outbox::load_lease_chain;
 
     let temp = TempDir::new().expect("temp dir");
-    let store = opened_store(&temp, 111).await;
+    let store = opened_store(&temp, /*number*/ 111).await;
     let lease_id = "lease:bounded-history";
     let mut transaction = store.pool.begin().await.expect("begin fixture");
     let mut previous = None;
@@ -2904,7 +2904,7 @@ async fn lease_history_read_accepts_limit_and_rejects_overflow() {
                 &format!("fence:{generation}"),
                 state,
                 previous.as_ref(),
-                None,
+                /*binding*/ None,
             )
             .await
             .expect("append authentic lease history"),
@@ -2930,7 +2930,7 @@ async fn lease_history_read_accepts_limit_and_rejects_overflow() {
                 &format!("fence:{generation}"),
                 state,
                 previous.as_ref(),
-                None,
+                /*binding*/ None,
             )
             .await
             .expect("append valid overflow rows"),

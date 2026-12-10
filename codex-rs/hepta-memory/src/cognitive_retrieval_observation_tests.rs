@@ -205,13 +205,13 @@ async fn typed_kg_relations_feed_only_their_declared_retrieval_channels() {
         .await
         .expect("typed KG memory");
 
-    let request = RetrievalRequest::new("Beacon", 200);
+    let request = RetrievalRequest::new("Beacon", /*now_unix_seconds*/ 200);
     let fts = store
         .validate_retrieval_request(&access, &request)
         .expect("query");
     let mut transaction = store.pool.begin().await.expect("read transaction");
     let mut seeds = store
-        .entity_fts_channel_tx(&mut transaction, &access, &fts, 200)
+        .entity_fts_channel_tx(&mut transaction, &access, &fts, /*now*/ 200)
         .await
         .expect("seeds")
         .values;
@@ -223,7 +223,7 @@ async fn typed_kg_relations_feed_only_their_declared_retrieval_channels() {
         KgRelationSemanticV1::Contradicts,
     ] {
         let channel = store
-            .typed_relation_channel_tx(&mut transaction, &seeds, &mut generations, 200, kind)
+            .typed_relation_channel_tx(&mut transaction, &seeds, &mut generations, /*now*/ 200, kind)
             .await
             .expect("canonical relation channel");
         assert!(!channel.values.is_empty());
@@ -242,7 +242,7 @@ async fn typed_kg_relations_feed_only_their_declared_retrieval_channels() {
         KgRelationSemanticV1::Contradicts,
     ] {
         let channel = store
-            .typed_relation_channel_tx(&mut transaction, &seeds, &mut generations, 99, kind)
+            .typed_relation_channel_tx(&mut transaction, &seeds, &mut generations, /*now*/ 99, kind)
             .await
             .expect("fresh temporal visibility from cached generation");
         assert_eq!(channel.values, Vec::new());
@@ -252,7 +252,7 @@ async fn typed_kg_relations_feed_only_their_declared_retrieval_channels() {
     assert!(
         matches!(
             store
-                .graph_channel_tx(&mut transaction, &seeds, &mut generations, 200,)
+                .graph_channel_tx(&mut transaction, &seeds, &mut generations, /*now*/ 200,)
                 .await,
             Err(CognitiveStoreError::Corrupt(_))
         ),
@@ -342,7 +342,7 @@ async fn typed_kg_relations_feed_only_their_declared_retrieval_channels() {
         .await
         .expect("replace typed support after cached queries");
     let corrected_observation = store
-        .observe_memory_retrieval(&access, &RetrievalRequest::new("Beacon", 200))
+        .observe_memory_retrieval(&access, &RetrievalRequest::new("Beacon", /*now_unix_seconds*/ 200))
         .await
         .expect("new transaction reads corrected generation");
     let typed_counts = corrected_observation
@@ -391,7 +391,7 @@ async fn typed_kg_relations_feed_only_their_declared_retrieval_channels() {
         .await
         .expect("reopen after withdrawal");
     let withdrawn = reopened
-        .observe_memory_retrieval(&access, &RetrievalRequest::new("Beacon", 200))
+        .observe_memory_retrieval(&access, &RetrievalRequest::new("Beacon", /*now_unix_seconds*/ 200))
         .await
         .expect("withdrawn support cannot survive cache or reopen");
     assert!(withdrawn.candidates().is_empty());
@@ -583,7 +583,7 @@ async fn target_host_owner_retrieval_reports_latency_percentiles() {
         )
         .await;
     }
-    let request = RetrievalRequest::new("Qualification Beacon", 200);
+    let request = RetrievalRequest::new("Qualification Beacon", /*now_unix_seconds*/ 200);
     let mut retrieval_micros = Vec::with_capacity(200);
     let mut revalidation_micros = Vec::with_capacity(200);
     for _ in 0..200 {
@@ -601,7 +601,7 @@ async fn target_host_owner_retrieval_reports_latency_percentiles() {
             .collect::<Vec<_>>();
         let started = std::time::Instant::now();
         let statuses = store
-            .revalidate_memory_candidates(&access, &bindings, 200)
+            .revalidate_memory_candidates(&access, &bindings, /*now_unix_seconds*/ 200)
             .await
             .expect("revalidation");
         assert!(
@@ -615,11 +615,11 @@ async fn target_host_owner_retrieval_reports_latency_percentiles() {
     revalidation_micros.sort_unstable();
     eprintln!(
         "{{\"schema\":\"hepta.memory-retrieval.target-host.v1\",\"phase\":\"sqlite-owner\",\"records\":1024,\"iterations\":200,\"retrieval_p50_us\":{},\"retrieval_p95_us\":{},\"retrieval_p99_us\":{},\"revalidation_p50_us\":{},\"revalidation_p95_us\":{},\"revalidation_p99_us\":{}}}",
-        percentile(&retrieval_micros, 50, 100),
-        percentile(&retrieval_micros, 95, 100),
-        percentile(&retrieval_micros, 99, 100),
-        percentile(&revalidation_micros, 50, 100),
-        percentile(&revalidation_micros, 95, 100),
-        percentile(&revalidation_micros, 99, 100),
+        percentile(&retrieval_micros, /*numerator*/ 50, /*denominator*/ 100),
+        percentile(&retrieval_micros, /*numerator*/ 95, /*denominator*/ 100),
+        percentile(&retrieval_micros, /*numerator*/ 99, /*denominator*/ 100),
+        percentile(&revalidation_micros, /*numerator*/ 50, /*denominator*/ 100),
+        percentile(&revalidation_micros, /*numerator*/ 95, /*denominator*/ 100),
+        percentile(&revalidation_micros, /*numerator*/ 99, /*denominator*/ 100),
     );
 }

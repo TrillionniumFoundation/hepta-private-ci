@@ -295,7 +295,7 @@ impl NeuronMetricsGroupCommitWriterV1 {
         &mut self,
         events: &[NeuronBatchMetricV1],
     ) -> Result<NeuronMetricsCommitV1, NeuronMetricsErrorV1> {
-        self.append_records(events, false)
+        self.append_records(events, /*dispatch_intent*/ false)
     }
 
     /// Fsync a dispatch witness before invoking a backend. An unresolved
@@ -317,7 +317,7 @@ impl NeuronMetricsGroupCommitWriterV1 {
             lock_wait_micros: 0,
             measurements_mask: 0,
         };
-        self.append_records(&[event], true)
+        self.append_records(&[event], /*dispatch_intent*/ true)
     }
 
     fn append_records(

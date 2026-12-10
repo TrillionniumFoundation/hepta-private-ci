@@ -29,7 +29,7 @@ fn id(value: &str) -> StableId {
 }
 
 fn generation() -> Generation {
-    Generation::new(1).expect("fixture generation")
+    Generation::new(/*value*/ 1).expect("fixture generation")
 }
 
 fn encoder() -> Digest32 {
@@ -81,8 +81,8 @@ fn batch_for_cells(request: &str, values: Vec<i64>, cells: &[StableId]) -> Share
 #[test]
 fn equal_features_do_not_rebind_a_decision_to_a_different_cell_roster() {
     let route = policy(
-        head("cell:router", [Q, 0, 0, Q], 0),
-        head("cell:b", [0; 4], 0),
+        head("cell:router", [Q, 0, 0, Q], /*uncertainty*/ 0),
+        head("cell:b", [0; 4], /*uncertainty*/ 0),
     );
     let original = batch("request:roster", vec![Q, 0]);
     let changed = batch_for_cells(
@@ -142,7 +142,7 @@ fn policy(router: CellHeadV1, child_b: CellHeadV1) -> CellCircuitRoutePolicyV1 {
         vec![
             CellCircuitBranchV1 {
                 edge_id: id("route:a"),
-                head: head("cell:a", [Q, 0, 0, 0], 0),
+                head: head("cell:a", [Q, 0, 0, 0], /*uncertainty*/ 0),
             },
             CellCircuitBranchV1 {
                 edge_id: id("route:b"),
@@ -160,8 +160,8 @@ fn policy(router: CellHeadV1, child_b: CellHeadV1) -> CellCircuitRoutePolicyV1 {
 #[test]
 fn native_logits_select_distinct_children_and_preserve_the_input_binding() {
     let route = policy(
-        head("cell:router", [Q, 0, 0, Q], 0),
-        head("cell:b", [0, 0, 0, Q], 0),
+        head("cell:router", [Q, 0, 0, Q], /*uncertainty*/ 0),
+        head("cell:b", [0, 0, 0, Q], /*uncertainty*/ 0),
     );
     for (request, values, edge, cell, logits) in [
         ("request:a", vec![Q, 0], "route:a", "cell:a", vec![Q, 0]),
@@ -208,7 +208,7 @@ fn a_tie_or_uncertainty_selects_the_abstention_edge_without_a_child_call() {
     for (uncertainty, values) in [(0, vec![Q, Q]), (2 * Q, vec![Q, 0])] {
         let route = policy(
             head("cell:router", [Q, 0, 0, Q], uncertainty),
-            head("cell:b", [0; 4], 0),
+            head("cell:b", [0; 4], /*uncertainty*/ 0),
         );
         let features = batch("request:abstain", values);
         let decision = route.evaluate_route(&features).expect("route");
@@ -226,11 +226,11 @@ fn greedy_utility_ties_choose_the_frozen_first_child_without_overriding_native_u
             vec![
                 CellCircuitBranchV1 {
                     edge_id: id("route:a"),
-                    head: head("cell:a", [Q, 0, 0, 0], 0),
+                    head: head("cell:a", [Q, 0, 0, 0], /*uncertainty*/ 0),
                 },
                 CellCircuitBranchV1 {
                     edge_id: id("route:b"),
-                    head: head("cell:b", [0, 0, 0, Q], 0),
+                    head: head("cell:b", [0, 0, 0, Q], /*uncertainty*/ 0),
                 },
             ],
             id("route:abstain"),
@@ -251,10 +251,10 @@ fn greedy_utility_ties_choose_the_frozen_first_child_without_overriding_native_u
 
 #[test]
 fn unselected_child_is_not_evaluated_and_selected_child_failure_is_preserved() {
-    let invalid_output = head("cell:b", [8 * Q; 4], 0);
+    let invalid_output = head("cell:b", [8 * Q; 4], /*uncertainty*/ 0);
     let features = batch("request:bounded", vec![8 * Q, 8 * Q]);
     let route_a = policy(
-        head("cell:router", [Q / 8, 0, 0, 0], 0),
+        head("cell:router", [Q / 8, 0, 0, 0], /*uncertainty*/ 0),
         invalid_output.clone(),
     );
     let decision = route_a.evaluate_route(&features).expect("route a");
@@ -264,7 +264,7 @@ fn unselected_child_is_not_evaluated_and_selected_child_failure_is_preserved() {
             .expect("only child a")
             .is_some()
     );
-    let route_b = policy(head("cell:router", [0, 0, Q / 8, 0], 0), invalid_output);
+    let route_b = policy(head("cell:router", [0, 0, Q / 8, 0], /*uncertainty*/ 0), invalid_output);
     assert_eq!(
         route_b.evaluate_selected(&decision, &features),
         Err(CellCircuitRouteErrorV1::DecisionBinding)
@@ -280,9 +280,9 @@ fn unselected_child_is_not_evaluated_and_selected_child_failure_is_preserved() {
 
 #[test]
 fn route_definition_rejects_duplicate_ids_and_incompatible_children() {
-    let router = head("cell:router", [Q, 0, 0, Q], 0);
-    let a = head("cell:a", [Q, 0, 0, 0], 0);
-    let b = head("cell:b", [0, 0, 0, Q], 0);
+    let router = head("cell:router", [Q, 0, 0, Q], /*uncertainty*/ 0);
+    let a = head("cell:a", [Q, 0, 0, 0], /*uncertainty*/ 0);
+    let b = head("cell:b", [0, 0, 0, Q], /*uncertainty*/ 0);
     let make = |branches, margin| {
         CellCircuitRoutePolicyV1::new(
             router.clone(),

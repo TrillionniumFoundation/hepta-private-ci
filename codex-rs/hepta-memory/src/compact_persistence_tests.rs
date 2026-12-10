@@ -19,15 +19,15 @@ use crate::CompactSummaryReceipt;
 use crate::checkpoint_digest;
 
 fn fence() -> CompactFence {
-    CompactFence::new(3, 8, 19, "fence:19").expect("fence")
+    CompactFence::new(/*authority_epoch*/ 3, /*owner_epoch*/ 8, /*generation*/ 19, "fence:19").expect("fence")
 }
 
 fn snapshot() -> CompactParentSnapshot {
     CompactParentSnapshot::new(
         "ctx:local-development",
-        20,
-        30,
-        7,
+        /*parent_event_start*/ 20,
+        /*parent_event_end*/ 30,
+        /*expected_parent_revision*/ 7,
         Sha256Digest::for_bytes(b"parent-state"),
         fence(),
     )
@@ -38,14 +38,14 @@ fn checkpoint() -> CompactCheckpoint {
     CompactCheckpoint::new(
         "ctxcp:local-development",
         CompactLease::from_snapshot(snapshot()),
-        vec![CompactProtectedRef::new("approval:1", "approval", true).expect("ref")],
+        vec![CompactProtectedRef::new("approval:1", "approval", /*required*/ true).expect("ref")],
         CompactSummaryReceipt::new(
             Sha256Digest::for_bytes(b"summary"),
             Sha256Digest::for_bytes(b"model"),
             Sha256Digest::for_bytes(b"policy"),
         ),
-        CompactLossReport::new(vec!["event:29".to_string()], 1, Vec::new(), 0).expect("loss"),
-        0,
+        CompactLossReport::new(vec!["event:29".to_string()], /*omitted_span_count*/ 1, Vec::new(), /*semantic_loss_score_ppm*/ 0).expect("loss"),
+        /*checkpoint_revision*/ 0,
     )
     .expect("checkpoint")
 }
@@ -85,11 +85,11 @@ fn rehydration_witness_is_append_only_idempotent_and_replayable() {
         .commit_checkpoint("op:rehydrate", &digest)
         .expect("commit");
     assert_eq!(
-        journal.record_rehydration("op:rehydrate", &digest, 0),
+        journal.record_rehydration("op:rehydrate", &digest, /*expected_revision*/ 0),
         Ok(CompactPersistenceAppend::Appended { sequence: 3 })
     );
     assert_eq!(
-        journal.record_rehydration("op:rehydrate", &digest, 0),
+        journal.record_rehydration("op:rehydrate", &digest, /*expected_revision*/ 0),
         Ok(CompactPersistenceAppend::Replay { sequence: 3 })
     );
     assert_eq!(
@@ -102,11 +102,11 @@ fn rehydration_witness_is_append_only_idempotent_and_replayable() {
 
     let mut reopened = CompactPersistenceJournal::reopen(journal.snapshot()).expect("reopen");
     assert_eq!(
-        reopened.record_rehydration("op:rehydrate", &digest, 0),
+        reopened.record_rehydration("op:rehydrate", &digest, /*expected_revision*/ 0),
         Ok(CompactPersistenceAppend::Replay { sequence: 3 })
     );
     assert!(matches!(
-        reopened.record_rehydration("op:rehydrate", &Sha256Digest::for_bytes(b"changed"), 0),
+        reopened.record_rehydration("op:rehydrate", &Sha256Digest::for_bytes(b"changed"), /*expected_revision*/ 0),
         Err(CompactPersistenceError::CasConflict(_))
     ));
 }
@@ -120,14 +120,14 @@ fn rehydration_requires_committed_intent_and_exact_revision() {
         .append_intent("op:pending", &cp, &snapshot())
         .expect("intent");
     assert!(matches!(
-        journal.record_rehydration("op:pending", &digest, 0),
+        journal.record_rehydration("op:pending", &digest, /*expected_revision*/ 0),
         Err(CompactPersistenceError::IllegalTransition { .. })
     ));
     journal
         .commit_checkpoint("op:pending", &digest)
         .expect("commit");
     assert!(matches!(
-        journal.record_rehydration("op:pending", &digest, 1),
+        journal.record_rehydration("op:pending", &digest, /*expected_revision*/ 1),
         Err(CompactPersistenceError::CasConflict(_))
     ));
 }
@@ -143,7 +143,7 @@ fn stale_parent_and_fence_are_rejected_before_append() {
         Err(CompactPersistenceError::CasConflict(_))
     ));
     let mut next = snapshot();
-    next.fence = CompactFence::new(3, 8, 20, "fence:20").expect("next fence");
+    next.fence = CompactFence::new(/*authority_epoch*/ 3, /*owner_epoch*/ 8, /*generation*/ 20, "fence:20").expect("next fence");
     assert_eq!(
         journal.append_intent("op:fenced", &cp, &next),
         Err(CompactPersistenceError::StaleFence)

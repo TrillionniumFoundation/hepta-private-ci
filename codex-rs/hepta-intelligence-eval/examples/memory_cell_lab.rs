@@ -39,7 +39,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     if args.first().map(String::as_str) == Some("infer-transfer") {
         return match args.as_slice() {
             [_, input, output] => {
-                transfer::infer(Path::new(input), Path::new(output), None).map_err(Into::into)
+                transfer::infer(Path::new(input), Path::new(output), /*revocations*/ None).map_err(Into::into)
             }
             [_, input, output, revoked] => transfer::infer(
                 Path::new(input),

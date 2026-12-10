@@ -627,7 +627,7 @@ mod tests {
             principal_id: id("principal.a"),
             purpose_id: id("purpose.prediction"),
             scope_id: id("scope.feature"),
-            generation: Generation::new(3).expect("generation"),
+            generation: Generation::new(/*value*/ 3).expect("generation"),
             authority_epoch: epoch,
             encoder_digest: Digest32::of_bytes(b"encoder"),
             tokenizer_digest: Digest32::of_bytes(b"tokenizer"),
@@ -637,9 +637,9 @@ mod tests {
             source_frontier_digest: Digest32::of_bytes(b"frontier"),
             input_digest: Digest32::of_bytes(b"full question, options and state"),
         };
-        let mut cache = SharedFeatureCacheV2::new(8, 4096).expect("cache");
+        let mut cache = SharedFeatureCacheV2::new(/*maximum_entries*/ 8, /*maximum_bytes*/ 4096).expect("cache");
         cache
-            .insert(1, identity, 1000, Arc::from([1_i64 << 23, -(1_i64 << 22)]))
+            .insert(/*now_ms*/ 1, identity, /*expires_at_ms*/ 1000, Arc::from([1_i64 << 23, -(1_i64 << 22)]))
             .expect("frame")
     }
 
@@ -678,7 +678,7 @@ mod tests {
 
     #[test]
     fn batch_output_memory_floor_counts_each_cell_without_cloning_shared_input() {
-        let shared = frame(2);
+        let shared = frame(/*epoch*/ 2);
         let a = req("cell.a", "request.a", Arc::clone(&shared));
         let b = req("cell.b", "request.b", Arc::clone(&shared));
         assert!(Arc::ptr_eq(&a.snapshot, &b.snapshot));
@@ -708,7 +708,7 @@ mod tests {
 
     #[test]
     fn content_sha256_is_deduplicated_only_for_the_same_physical_arc() {
-        let frame = frame(2);
+        let frame = frame(/*epoch*/ 2);
         let a = req("cell.a", "request.a", Arc::clone(&frame));
         let b = req("cell.b", "request.b", Arc::clone(&frame));
         assert_eq!(
@@ -741,7 +741,7 @@ mod tests {
 
     #[test]
     fn zero_copy_shared_arc_and_cell_binding_are_in_digest() {
-        let shared = frame(2);
+        let shared = frame(/*epoch*/ 2);
         let a = req("cell.a", "request.a", Arc::clone(&shared));
         let b = req("cell.b", "request.b", Arc::clone(&shared));
         assert!(Arc::ptr_eq(&a.snapshot, &b.snapshot));
@@ -757,7 +757,7 @@ mod tests {
 
     #[test]
     fn v3_payload_binds_each_caller_and_cell_identity() {
-        let base = req("cell.a", "request.identity", frame(2));
+        let base = req("cell.a", "request.identity", frame(/*epoch*/ 2));
         let base_digest = canonical_shared_neuron_payload_digest_v3(&base).expect("base");
         for field in 0..4 {
             let mut changed = base.clone();
@@ -777,7 +777,7 @@ mod tests {
 
     #[test]
     fn v3_observation_digest_retains_caller_and_cell_identity() {
-        let base = req("cell.a", "request.observation", frame(2));
+        let base = req("cell.a", "request.observation", frame(/*epoch*/ 2));
         let identity_digest = base.snapshot.identity.digest().expect("identity");
         let observation = DriverNeuronFeatureObservation {
             terminal_observed: true,
@@ -795,7 +795,7 @@ mod tests {
             &base,
             &observation,
             ExecutionStatus::Succeeded,
-            3,
+            /*generation*/ 3,
             identity_digest,
         );
         for field in 0..4 {
@@ -812,7 +812,7 @@ mod tests {
                     &changed,
                     &observation,
                     ExecutionStatus::Succeeded,
-                    3,
+                    /*generation*/ 3,
                     identity_digest,
                 ),
                 base_digest
@@ -822,7 +822,7 @@ mod tests {
 
     #[test]
     fn all_provenance_and_policy_controls_fail_closed() {
-        let a = req("cell.a", "req.1", frame(2));
+        let a = req("cell.a", "req.1", frame(/*epoch*/ 2));
         let mut manifest = super::super::ModelManifest {
             model_id: "model".into(),
             model_digest: "b".repeat(64),
@@ -835,21 +835,21 @@ mod tests {
             maximum_tokens: 64,
         };
         let normalizer_digest = a.snapshot.identity.normalizer_digest;
-        assert!(validate_item(&a, 10, 3, 2, &manifest, normalizer_digest).is_ok());
+        assert!(validate_item(&a, /*now_ms*/ 10, /*worker_generation*/ 3, /*authority_epoch*/ 2, &manifest, normalizer_digest).is_ok());
         assert_eq!(
             validate_item(
                 &a,
-                10,
-                3,
-                2,
+                /*now_ms*/ 10,
+                /*worker_generation*/ 3,
+                /*authority_epoch*/ 2,
                 &manifest,
                 Digest32::of_bytes(b"different normalizer")
             ),
             Err(Error::ModelMismatch)
         );
-        let same_partition = req("cell.b", "req.2", frame(2));
+        let same_partition = req("cell.b", "req.2", frame(/*epoch*/ 2));
         assert!(validate_batch_partition_v2(&[a.clone(), same_partition.clone()]).is_ok());
-        let duplicate_cell = req("cell.a", "req.3", frame(2));
+        let duplicate_cell = req("cell.a", "req.3", frame(/*epoch*/ 2));
         assert_eq!(
             validate_batch_partition_v2(&[a.clone(), duplicate_cell]),
             Err(Error::FeatureContract)
@@ -872,7 +872,7 @@ mod tests {
             let payload = canonical_shared_neuron_payload_digest_v3(&mixed).expect("mixed payload");
             mixed.authorization.payload_digest = payload.clone();
             mixed.authorization.lease_payload_digest = payload;
-            assert!(validate_item(&mixed, 10, 3, 2, &manifest, normalizer_digest).is_ok());
+            assert!(validate_item(&mixed, /*now_ms*/ 10, /*worker_generation*/ 3, /*authority_epoch*/ 2, &manifest, normalizer_digest).is_ok());
             assert_eq!(
                 validate_batch_partition_v2(&[a.clone(), mixed]),
                 Err(Error::FeatureContract)
@@ -888,49 +888,49 @@ mod tests {
             canonical_shared_neuron_payload_digest_v3(&other_scope).expect("scope digest");
         other_scope.authorization.payload_digest = scope_digest.clone();
         other_scope.authorization.lease_payload_digest = scope_digest;
-        assert!(validate_item(&other_scope, 10, 3, 2, &manifest, normalizer_digest).is_ok());
+        assert!(validate_item(&other_scope, /*now_ms*/ 10, /*worker_generation*/ 3, /*authority_epoch*/ 2, &manifest, normalizer_digest).is_ok());
         assert_eq!(
             validate_batch_partition_v2(&[a.clone(), other_scope]),
             Err(Error::FeatureContract)
         );
         assert_eq!(
-            validate_item(&a, 1000, 3, 2, &manifest, normalizer_digest),
+            validate_item(&a, /*now_ms*/ 1000, /*worker_generation*/ 3, /*authority_epoch*/ 2, &manifest, normalizer_digest),
             Err(Error::FeatureContract)
         );
         assert_eq!(
-            validate_item(&a, 10, 4, 2, &manifest, normalizer_digest),
+            validate_item(&a, /*now_ms*/ 10, /*worker_generation*/ 4, /*authority_epoch*/ 2, &manifest, normalizer_digest),
             Err(Error::FeatureContract)
         );
         assert_eq!(
-            validate_item(&a, 10, 3, 3, &manifest, normalizer_digest),
+            validate_item(&a, /*now_ms*/ 10, /*worker_generation*/ 3, /*authority_epoch*/ 3, &manifest, normalizer_digest),
             Err(Error::FeatureContract)
         );
         manifest.preprocessor_digest = "f".repeat(64);
         assert_eq!(
-            validate_item(&a, 10, 3, 2, &manifest, normalizer_digest),
+            validate_item(&a, /*now_ms*/ 10, /*worker_generation*/ 3, /*authority_epoch*/ 2, &manifest, normalizer_digest),
             Err(Error::ModelMismatch)
         );
         let mut changed = a.clone();
         changed.cell_id = id("cell.b");
         assert_eq!(
-            validate_item(&changed, 10, 3, 2, &manifest, normalizer_digest),
+            validate_item(&changed, /*now_ms*/ 10, /*worker_generation*/ 3, /*authority_epoch*/ 2, &manifest, normalizer_digest),
             Err(Error::ModelMismatch)
         );
         manifest.preprocessor_digest = a.snapshot.identity.preprocessor_digest.to_string();
         assert_eq!(
-            validate_item(&changed, 10, 3, 2, &manifest, normalizer_digest),
+            validate_item(&changed, /*now_ms*/ 10, /*worker_generation*/ 3, /*authority_epoch*/ 2, &manifest, normalizer_digest),
             Err(Error::PayloadMismatch)
         );
         changed = a.clone();
         changed.principal_id = id("other");
         assert_eq!(
-            validate_item(&changed, 10, 3, 2, &manifest, normalizer_digest),
+            validate_item(&changed, /*now_ms*/ 10, /*worker_generation*/ 3, /*authority_epoch*/ 2, &manifest, normalizer_digest),
             Err(Error::FeatureContract)
         );
         changed = a.clone();
         changed.authorization.maximum_tokens = 65;
         assert_eq!(
-            validate_item(&changed, 10, 3, 2, &manifest, normalizer_digest),
+            validate_item(&changed, /*now_ms*/ 10, /*worker_generation*/ 3, /*authority_epoch*/ 2, &manifest, normalizer_digest),
             Err(Error::TokenLimit)
         );
         let mut altered_snapshot = (*a.snapshot).clone();
@@ -938,7 +938,7 @@ mod tests {
         changed = a.clone();
         changed.snapshot = Arc::new(altered_snapshot);
         assert_eq!(
-            validate_item(&changed, 10, 3, 2, &manifest, normalizer_digest),
+            validate_item(&changed, /*now_ms*/ 10, /*worker_generation*/ 3, /*authority_epoch*/ 2, &manifest, normalizer_digest),
             Err(Error::FeatureContract)
         );
 
@@ -953,7 +953,7 @@ mod tests {
             a.authorization.payload_digest
         );
         assert_eq!(
-            validate_item(&changed, 1_000, 3, 2, &manifest, normalizer_digest),
+            validate_item(&changed, /*now_ms*/ 1_000, /*worker_generation*/ 3, /*authority_epoch*/ 2, &manifest, normalizer_digest),
             Err(Error::PayloadMismatch)
         );
 
@@ -1033,7 +1033,7 @@ mod tests {
 
     #[test]
     fn shared_arc_cohort_memory_fences_without_double_charging_input() {
-        let shared = frame(2);
+        let shared = frame(/*epoch*/ 2);
         let requests = vec![
             req("cell.a", "request.cohort.a", Arc::clone(&shared)),
             req("cell.b", "request.cohort.b", Arc::clone(&shared)),
@@ -1070,9 +1070,9 @@ mod tests {
                 semantic_digest: "1".repeat(64),
             };
             let mut worker = InferenceWorker::new(
-                1,
+                /*now_ms*/ 1,
                 "worker.shared".into(),
-                3,
+                /*generation*/ 3,
                 grant,
                 OverreportedSharedTransient {
                     transient,
@@ -1081,10 +1081,10 @@ mod tests {
             )
             .expect("worker");
             worker
-                .load_model_for_batch(1, manifest.clone(), identity.normalizer_digest)
+                .load_model_for_batch(/*now_ms*/ 1, manifest.clone(), identity.normalizer_digest)
                 .expect("load");
             let result =
-                worker.run_shared_neuron_features_batch_v2(100, "model.shared", requests.clone());
+                worker.run_shared_neuron_features_batch_v2(/*now_ms*/ 100, "model.shared", requests.clone());
             assert_eq!(worker.driver.calls, 1);
             assert!(worker.active_requests.is_empty());
             assert_eq!(worker.models["model.shared"].active_requests, 0);
@@ -1096,7 +1096,7 @@ mod tests {
                 assert!(worker.poisoned);
                 assert_eq!(
                     worker.run_shared_neuron_features_batch_v2(
-                        100,
+                        /*now_ms*/ 100,
                         "model.shared",
                         requests.clone(),
                     ),
@@ -1109,7 +1109,7 @@ mod tests {
 
     #[test]
     fn post_dispatch_shared_transient_overgrant_or_overflow_poison_worker() {
-        let snapshot = frame(2);
+        let snapshot = frame(/*epoch*/ 2);
         let request = req("cell.a", "request.overgrant", snapshot);
         let identity = &request.snapshot.identity;
         let manifest = super::super::ModelManifest {
@@ -1136,9 +1136,9 @@ mod tests {
                 semantic_digest: "1".repeat(64),
             };
             let mut worker = InferenceWorker::new(
-                1,
+                /*now_ms*/ 1,
                 "worker.shared".into(),
-                3,
+                /*generation*/ 3,
                 grant,
                 OverreportedSharedTransient {
                     transient,
@@ -1147,11 +1147,11 @@ mod tests {
             )
             .expect("worker");
             worker
-                .load_model_for_batch(1, manifest.clone(), identity.normalizer_digest)
+                .load_model_for_batch(/*now_ms*/ 1, manifest.clone(), identity.normalizer_digest)
                 .expect("load");
             assert_eq!(
                 worker.run_shared_neuron_features_batch_v2(
-                    100,
+                    /*now_ms*/ 100,
                     "model.shared",
                     vec![request.clone()],
                 ),
@@ -1163,7 +1163,7 @@ mod tests {
             assert_eq!(worker.models["model.shared"].active_requests, 0);
             assert_eq!(
                 worker.run_shared_neuron_features_batch_v2(
-                    100,
+                    /*now_ms*/ 100,
                     "model.shared",
                     vec![request.clone()],
                 ),

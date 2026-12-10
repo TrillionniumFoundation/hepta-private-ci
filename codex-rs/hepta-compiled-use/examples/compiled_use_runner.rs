@@ -34,7 +34,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             y: 1,
         },
     };
-    let mut queue = SharedMemoryQueueV1::new(verifier, 8)?;
+    let mut queue = SharedMemoryQueueV1::new(verifier, /*capacity*/ 8)?;
     queue.push(action.clone())?;
     let verified = queue.pop()?;
     let mut sandbox = DenyByDefaultSandboxV1;

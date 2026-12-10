@@ -5,7 +5,7 @@ use super::*;
 fn contract() -> CellCapabilityContractV1 {
     CellCapabilityContractV1 {
         type_id: StableId::new("memory.code.association").expect("type"),
-        generation: Generation::new(1).expect("generation"),
+        generation: Generation::new(/*value*/ 1).expect("generation"),
         role: CellFunctionalRoleV1::MemoryAssociation,
         input_schema_digest: Digest32::of_bytes(b"input schema"),
         output_schema_digest: Digest32::of_bytes(b"output schema"),

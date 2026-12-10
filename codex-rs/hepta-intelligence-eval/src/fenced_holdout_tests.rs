@@ -156,12 +156,12 @@ fn newer_generation_fences_out_the_old_writer() {
         FencedFinalHoldoutOwnerV1::initialize(
             store.clone(),
             binding,
-            fence("owner-a", 1, "lease-a"),
+            fence("owner-a", /*generation*/ 1, "lease-a"),
         ),
         "initialize",
     );
     let mut current = must(
-        FencedFinalHoldoutOwnerV1::recover(store, binding, fence("owner-b", 2, "lease-b")),
+        FencedFinalHoldoutOwnerV1::recover(store, binding, fence("owner-b", /*generation*/ 2, "lease-b")),
         "take over",
     );
 
@@ -181,17 +181,17 @@ fn stale_or_same_generation_different_fence_cannot_take_over() {
         FencedFinalHoldoutOwnerV1::initialize(
             store.clone(),
             binding,
-            fence("owner-a", 3, "lease-a"),
+            fence("owner-a", /*generation*/ 3, "lease-a"),
         ),
         "initialize",
     );
 
     assert!(matches!(
-        FencedFinalHoldoutOwnerV1::recover(store.clone(), binding, fence("owner-b", 2, "lease-b"),),
+        FencedFinalHoldoutOwnerV1::recover(store.clone(), binding, fence("owner-b", /*generation*/ 2, "lease-b"),),
         Err(FencedHoldoutError::StaleFence)
     ));
     assert!(matches!(
-        FencedFinalHoldoutOwnerV1::recover(store, binding, fence("owner-b", 3, "lease-b"),),
+        FencedFinalHoldoutOwnerV1::recover(store, binding, fence("owner-b", /*generation*/ 3, "lease-b"),),
         Err(FencedHoldoutError::StaleFence)
     ));
 }
@@ -204,7 +204,7 @@ fn indeterminate_write_poison_requires_recovery_and_preserves_history() {
         FencedFinalHoldoutOwnerV1::initialize(
             store.clone(),
             binding,
-            fence("owner-a", 1, "lease-a"),
+            fence("owner-a", /*generation*/ 1, "lease-a"),
         ),
         "initialize",
     );
@@ -219,7 +219,7 @@ fn indeterminate_write_poison_requires_recovery_and_preserves_history() {
     assert_eq!(owner.consume(&intended), Err(FencedHoldoutError::Poisoned));
 
     let mut recovered = must(
-        FencedFinalHoldoutOwnerV1::recover(store, binding, fence("owner-b", 2, "lease-b")),
+        FencedFinalHoldoutOwnerV1::recover(store, binding, fence("owner-b", /*generation*/ 2, "lease-b")),
         "reconcile accepted unknown",
     );
     let head = recovered.head_digest();
@@ -236,7 +236,7 @@ fn state_digest_changes_on_fence_takeover_without_rewriting_journal_head() {
         FencedFinalHoldoutOwnerV1::initialize(
             store.clone(),
             binding,
-            fence("owner-a", 1, "lease-a"),
+            fence("owner-a", /*generation*/ 1, "lease-a"),
         ),
         "initialize",
     );
@@ -245,7 +245,7 @@ fn state_digest_changes_on_fence_takeover_without_rewriting_journal_head() {
     let old_head = first.head_digest();
 
     let second = must(
-        FencedFinalHoldoutOwnerV1::recover(store, binding, fence("owner-b", 2, "lease-b")),
+        FencedFinalHoldoutOwnerV1::recover(store, binding, fence("owner-b", /*generation*/ 2, "lease-b")),
         "take over",
     );
     assert_ne!(second.state_digest(), old_state);

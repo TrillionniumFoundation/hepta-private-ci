@@ -117,7 +117,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         EvidenceClaimClassV1::ExactSource,
         EvidenceIssuerRoleV1::Architecture,
         observed,
-        None,
+        /*expires_unix_ms*/ None,
         json!({"exact_head": true, "tree_bound": true}),
     )?;
     let exact_request = signed_request(
@@ -177,7 +177,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         EvidenceClaimClassV1::RegistrySnapshot,
         EvidenceIssuerRoleV1::Security,
         observed,
-        None,
+        /*expires_unix_ms*/ None,
         json!({"must_not_commit": "wrong-role"}),
     )?;
     let wrong_role_rejection = control
@@ -201,7 +201,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         EvidenceClaimClassV1::RegistrySnapshot,
         EvidenceIssuerRoleV1::Architecture,
         observed,
-        None,
+        /*expires_unix_ms*/ None,
         json!({"must_not_commit": "replay"}),
     )?;
     let replay_rejection = control
@@ -225,7 +225,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         EvidenceClaimClassV1::RegistrySnapshot,
         EvidenceIssuerRoleV1::Architecture,
         observed,
-        None,
+        /*expires_unix_ms*/ None,
         json!({"must_not_commit": "expired"}),
     )?;
     let expired_rejection = control
@@ -250,7 +250,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         EvidenceClaimClassV1::RegistrySnapshot,
         EvidenceIssuerRoleV1::Architecture,
         observed,
-        None,
+        /*expires_unix_ms*/ None,
         json!({
             "registry_digest": Sha256Digest::for_bytes(b"kernel-evidence-registry-v1").as_str()
         }),
@@ -270,7 +270,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         EvidenceClaimClassV1::MandatoryTests,
         EvidenceIssuerRoleV1::Security,
         observed,
-        None,
+        /*expires_unix_ms*/ None,
         json!({
             "test_evidence_digest": Sha256Digest::for_bytes(b"kernel-evidence-tests-v1").as_str(),
             "passed": true
@@ -364,7 +364,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         EvidenceClaimClassV1::ProviderEffect,
         EvidenceIssuerRoleV1::TerminalObserver,
         observed,
-        None,
+        /*expires_unix_ms*/ None,
         json!({
             "provider_operation_digest": Sha256Digest::for_bytes(b"provider-operation").as_str(),
             "terminal_state": "completed"
@@ -441,7 +441,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         EvidenceClaimClassV1::RegistrySnapshot,
         EvidenceIssuerRoleV1::Architecture,
         observed,
-        None,
+        /*expires_unix_ms*/ None,
         json!({"must_not_commit": "stale-key"}),
     )?;
     let stale_key_rejection = control
@@ -489,7 +489,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         EvidenceClaimClassV1::RegistrySnapshot,
         EvidenceIssuerRoleV1::Architecture,
         observed,
-        None,
+        /*expires_unix_ms*/ None,
         json!({"must_not_commit": "revoked"}),
     )?;
     let revoked_rejection = control
@@ -548,10 +548,10 @@ async fn signed_recovery_frontier_allows_exact_current_database() -> Result<()> 
         EvidenceClaimClassV1::ExactSource,
         EvidenceIssuerRoleV1::Architecture,
         now_ms()?,
-        None,
+        /*expires_unix_ms*/ None,
         json!({"frontier": "current"}),
     )?;
-    append_direct_evidence(&store, ARCHITECTURE_ISSUER, &architecture_key, 1, &envelope).await?;
+    append_direct_evidence(&store, ARCHITECTURE_ISSUER, &architecture_key, /*sequence*/ 1, &envelope).await?;
     let snapshot = store.recovery_snapshot().await?;
     store.close().await;
 
@@ -568,7 +568,7 @@ async fn signed_recovery_frontier_allows_exact_current_database() -> Result<()> 
         &frontier_file,
         &frontier_trust_file,
     )?;
-    let (control, _) = fleet.wait_ready(&agent, 1).await?;
+    let (control, _) = fleet.wait_ready(&agent, /*generation*/ 1).await?;
     ensure!(
         matches!(
             control
@@ -631,14 +631,14 @@ async fn signed_recovery_frontier_rejects_valid_older_database_image() -> Result
         EvidenceClaimClassV1::ExactSource,
         EvidenceIssuerRoleV1::Architecture,
         now_ms()?,
-        None,
+        /*expires_unix_ms*/ None,
         json!({"frontier": "newer"}),
     )?;
     append_direct_evidence(
         &current_store,
         ARCHITECTURE_ISSUER,
         &architecture_key,
-        1,
+        /*sequence*/ 1,
         &envelope,
     )
     .await?;
@@ -660,7 +660,7 @@ async fn signed_recovery_frontier_rejects_valid_older_database_image() -> Result
         &frontier_trust_file,
     )?;
     let failure = fleet
-        .wait_ready(&agent, 1)
+        .wait_ready(&agent, /*generation*/ 1)
         .await
         .err()
         .context("older evidence database unexpectedly reached readiness")?;
@@ -754,7 +754,7 @@ fn signed_request_with_expiry(
 ) -> Result<KernelEvidenceAppendIngress> {
     let message_id = format!("message:kernel-evidence:{issuer_id}:{sequence}");
     let claims =
-        kernel_evidence_claims(issuer_id, 1, &message_id, sequence, expires_at_ms, envelope)?;
+        kernel_evidence_claims(issuer_id, /*key_epoch*/ 1, &message_id, sequence, expires_at_ms, envelope)?;
     Ok(KernelEvidenceAppendIngress {
         issuer_id: issuer_id.to_string(),
         key_epoch: 1,
@@ -775,7 +775,7 @@ async fn append_direct_evidence(
 ) -> Result<()> {
     let claims = kernel_evidence_claims(
         issuer_id,
-        1,
+        /*key_epoch*/ 1,
         &format!("message:recovery:{issuer_id}:{sequence}"),
         sequence,
         now_ms()?.saturating_add(120_000),
@@ -787,7 +787,7 @@ async fn append_direct_evidence(
     };
     let issuer = IssuerRegistration {
         issuer_id: StableId::new(issuer_id.to_string()).map_err(anyhow::Error::msg)?,
-        key_epoch: Generation::new(1).map_err(anyhow::Error::msg)?,
+        key_epoch: Generation::new(/*value*/ 1).map_err(anyhow::Error::msg)?,
         verifying_key: key.verifying_key(),
         revoked: false,
     };

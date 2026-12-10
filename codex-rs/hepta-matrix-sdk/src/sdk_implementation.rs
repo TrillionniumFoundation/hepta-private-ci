@@ -765,22 +765,22 @@ mod tests {
         fn assert_send_sync<T: Send + Sync>() {}
 
         assert_send_sync::<MatrixSdkClient>();
-        assert_eq!(classify_http_status(403), MatrixTransportError::Permanent);
-        assert_eq!(classify_http_status(404), MatrixTransportError::Permanent);
+        assert_eq!(classify_http_status(/*status*/ 403), MatrixTransportError::Permanent);
+        assert_eq!(classify_http_status(/*status*/ 404), MatrixTransportError::Permanent);
         assert_eq!(
-            classify_http_status(408),
+            classify_http_status(/*status*/ 408),
             MatrixTransportError::ReadTimeout
         );
         assert_eq!(
-            classify_http_status(429),
+            classify_http_status(/*status*/ 429),
             MatrixTransportError::RateLimited { retry_after_ms: 0 }
         );
         assert_eq!(
-            classify_http_status(500),
+            classify_http_status(/*status*/ 500),
             MatrixTransportError::ServerUnavailable
         );
         assert_eq!(
-            classify_http_status(503),
+            classify_http_status(/*status*/ 503),
             MatrixTransportError::ServerUnavailable
         );
     }
@@ -818,19 +818,19 @@ mod tests {
     #[test]
     fn connect_error_chain_separates_dns_tls_and_timeout() {
         assert_eq!(
-            classify_connect_error(&TestConnectError("dns error: no such host"), false),
+            classify_connect_error(&TestConnectError("dns error: no such host"), /*timed_out*/ false),
             MatrixTransportError::Dns
         );
         assert_eq!(
-            classify_connect_error(&TestConnectError("rustls certificate failure"), false),
+            classify_connect_error(&TestConnectError("rustls certificate failure"), /*timed_out*/ false),
             MatrixTransportError::Tls
         );
         assert_eq!(
-            classify_connect_error(&TestConnectError("connection timed out"), true),
+            classify_connect_error(&TestConnectError("connection timed out"), /*timed_out*/ true),
             MatrixTransportError::ConnectTimeout
         );
         assert_eq!(
-            classify_connect_error(&TestConnectError("connection refused"), false),
+            classify_connect_error(&TestConnectError("connection refused"), /*timed_out*/ false),
             MatrixTransportError::ConnectFailure
         );
     }
@@ -843,13 +843,13 @@ mod tests {
         assert_eq!(content["m.new_content"]["body"], "complete response");
         assert_eq!(content["m.relates_to"]["rel_type"], "m.replace");
         assert_eq!(content["m.relates_to"]["event_id"], root.as_str());
-        let root_content = outbound_message_content("first response", None);
+        let root_content = outbound_message_content("first response", /*replaces_event_id*/ None);
         assert!(root_content.get("m.relates_to").is_none());
     }
 
     #[test]
     fn missing_hepta_checkpoint_never_reuses_the_sdk_cursor() {
-        assert!(matches!(hepta_sync_token(None), SyncToken::NoToken));
+        assert!(matches!(hepta_sync_token(/*checkpoint*/ None), SyncToken::NoToken));
     }
 
     #[test]

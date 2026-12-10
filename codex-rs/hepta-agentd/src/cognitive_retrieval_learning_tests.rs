@@ -69,31 +69,31 @@ fn activated_trust() -> ActivatedLearningTrustV1 {
             trusted(
                 "generator",
                 "generator-controller",
-                1,
+                /*seed*/ 1,
                 LearningEvidenceRoleV1::Generator,
             ),
             trusted(
                 "observer",
                 "observer-controller",
-                2,
+                /*seed*/ 2,
                 LearningEvidenceRoleV1::Observer,
             ),
             trusted(
                 "allocator",
                 "allocator-controller",
-                3,
+                /*seed*/ 3,
                 LearningEvidenceRoleV1::CreditAllocator,
             ),
             trusted(
                 "evaluator",
                 "evaluator-controller",
-                4,
+                /*seed*/ 4,
                 LearningEvidenceRoleV1::Evaluator,
             ),
             trusted(
                 "privacy-owner",
                 "privacy-controller",
-                5,
+                /*seed*/ 5,
                 LearningEvidenceRoleV1::UnlearningAuthority,
             ),
         ],
@@ -122,13 +122,13 @@ fn activated_trust() -> ActivatedLearningTrustV1 {
     signed.signature = key
         .sign(&signed.signing_bytes().expect("signing bytes"))
         .to_bytes();
-    activate_learning_trust(&root, signed, None, 50).expect("activate trust")
+    activate_learning_trust(&root, signed, /*previous*/ None, /*now*/ 50).expect("activate trust")
 }
 
 fn observation(label: &str) -> RetrievalAssignmentObservationV1 {
     let candidate = RetrievalCandidateIdentityV1 {
         record_id: id("memory:1"),
-        record_revision: Revision::new(1).expect("revision"),
+        record_revision: Revision::new(/*value*/ 1).expect("revision"),
         record_digest: digest("record"),
     };
     let mut value = RetrievalAssignmentObservationV1 {
@@ -190,7 +190,7 @@ fn sink() -> (tempfile::TempDir, CognitiveRetrievalLearningSink) {
         .write(true)
         .open(&witness_path)
         .expect("witness file");
-    let ledger = DurableLedger::create(ledger_file, binding, 128).expect("ledger");
+    let ledger = DurableLedger::create(ledger_file, binding, /*max_records*/ 128).expect("ledger");
     let witness = LedgerWitnessStore::create(witness_file, binding).expect("witness");
     let ledger_directory = open_directory_for_sync(temp.path()).expect("ledger directory");
     let witness_directory = open_directory_for_sync(temp.path()).expect("witness directory");
@@ -210,9 +210,9 @@ fn same_rpc_and_observation_replays_idempotently() {
     let (_temp, sink) = sink();
     let observation = observation("packet");
     let first = sink
-        .append(&owner(), 1, 77, &observation)
+        .append(&owner(), /*body_generation*/ 1, /*request_id*/ 77, &observation)
         .expect("first append");
-    let second = sink.append(&owner(), 1, 77, &observation).expect("replay");
+    let second = sink.append(&owner(), /*body_generation*/ 1, /*request_id*/ 77, &observation).expect("replay");
     assert_eq!(first.disposition, AppendDisposition::Appended);
     assert_eq!(second.disposition, AppendDisposition::IdempotentReplay);
     assert_eq!(first.event_digest, second.event_digest);
@@ -228,10 +228,10 @@ fn same_rpc_and_observation_replays_idempotently() {
 #[test]
 fn same_rpc_with_different_assignment_is_identity_conflict() {
     let (_temp, sink) = sink();
-    sink.append(&owner(), 1, 88, &observation("packet-a"))
+    sink.append(&owner(), /*body_generation*/ 1, /*request_id*/ 88, &observation("packet-a"))
         .expect("first append");
     assert!(
-        sink.append(&owner(), 1, 88, &observation("packet-b"))
+        sink.append(&owner(), /*body_generation*/ 1, /*request_id*/ 88, &observation("packet-b"))
             .is_err()
     );
     let snapshot = sink
@@ -247,8 +247,8 @@ fn same_rpc_with_different_assignment_is_identity_conflict() {
 fn different_rpc_ids_create_distinct_assignment_records() {
     let (_temp, sink) = sink();
     let observation = observation("packet");
-    sink.append(&owner(), 1, 1, &observation).expect("first");
-    sink.append(&owner(), 1, 2, &observation).expect("second");
+    sink.append(&owner(), /*body_generation*/ 1, /*request_id*/ 1, &observation).expect("first");
+    sink.append(&owner(), /*body_generation*/ 1, /*request_id*/ 2, &observation).expect("second");
     let snapshot = sink
         .writer
         .lock()
@@ -262,9 +262,9 @@ fn different_rpc_ids_create_distinct_assignment_records() {
 fn historical_assignment_retry_keeps_original_predecessor_after_later_appends() {
     let (_temp, sink) = sink();
     let observation = observation("packet");
-    let first = sink.append(&owner(), 1, 1, &observation).expect("first");
+    let first = sink.append(&owner(), /*body_generation*/ 1, /*request_id*/ 1, &observation).expect("first");
     for request in 2..=64 {
-        sink.append(&owner(), 1, request, &observation)
+        sink.append(&owner(), /*body_generation*/ 1, request, &observation)
             .expect("later");
     }
     let before = sink
@@ -274,7 +274,7 @@ fn historical_assignment_retry_keeps_original_predecessor_after_later_appends() 
         .witness_frontier()
         .expect("frontier");
     let retry = sink
-        .append(&owner(), 1, 1, &observation)
+        .append(&owner(), /*body_generation*/ 1, /*request_id*/ 1, &observation)
         .expect("historical retry");
     assert_eq!(retry.disposition, AppendDisposition::IdempotentReplay);
     assert_eq!(retry.sequence, first.sequence);
@@ -288,9 +288,9 @@ fn historical_assignment_retry_keeps_original_predecessor_after_later_appends() 
 #[test]
 fn indexed_historical_identity_does_not_accept_changed_assignment() {
     let (_temp, sink) = sink();
-    sink.append(&owner(), 1, 1, &observation("packet-a"))
+    sink.append(&owner(), /*body_generation*/ 1, /*request_id*/ 1, &observation("packet-a"))
         .expect("first");
-    sink.append(&owner(), 1, 2, &observation("packet-b"))
+    sink.append(&owner(), /*body_generation*/ 1, /*request_id*/ 2, &observation("packet-b"))
         .expect("later");
     let before = sink
         .writer
@@ -299,7 +299,7 @@ fn indexed_historical_identity_does_not_accept_changed_assignment() {
         .witness_frontier()
         .expect("frontier");
     assert!(
-        sink.append(&owner(), 1, 1, &observation("replacement"))
+        sink.append(&owner(), /*body_generation*/ 1, /*request_id*/ 1, &observation("replacement"))
             .is_err()
     );
     let writer = sink.writer.lock().expect("lock");

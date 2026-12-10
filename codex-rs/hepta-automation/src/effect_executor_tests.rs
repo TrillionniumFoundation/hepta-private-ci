@@ -63,13 +63,13 @@ fn current_fence_executes_once() {
     executor
         .register_occurrence(occurrence())
         .expect("occurrence");
-    executor.claim_occurrence(100, claim(7)).expect("claim");
+    executor.claim_occurrence(/*now_ms*/ 100, claim(/*fence*/ 7)).expect("claim");
     let first = executor
-        .execute_step(100, "occurrence.1", 7, intent("operation.1", "step.1"))
+        .execute_step(/*now_ms*/ 100, "occurrence.1", /*expected_fence*/ 7, intent("operation.1", "step.1"))
         .expect("execute");
     assert_eq!(first.state, StepState::Succeeded);
     let second = executor
-        .execute_step(100, "occurrence.1", 7, intent("operation.1", "step.1"))
+        .execute_step(/*now_ms*/ 100, "occurrence.1", /*expected_fence*/ 7, intent("operation.1", "step.1"))
         .expect("idempotent");
     assert!(second.idempotent);
 }
@@ -83,19 +83,19 @@ fn stale_fence_and_unknown_effect_fail_closed() {
     executor
         .register_occurrence(occurrence())
         .expect("occurrence");
-    executor.claim_occurrence(100, claim(3)).expect("claim");
+    executor.claim_occurrence(/*now_ms*/ 100, claim(/*fence*/ 3)).expect("claim");
     assert_eq!(
-        executor.execute_step(100, "occurrence.1", 2, intent("operation.1", "step.1")),
+        executor.execute_step(/*now_ms*/ 100, "occurrence.1", /*expected_fence*/ 2, intent("operation.1", "step.1")),
         Err(Error::StaleFence)
     );
     let result = executor
-        .execute_step(100, "occurrence.1", 3, intent("operation.1", "step.1"))
+        .execute_step(/*now_ms*/ 100, "occurrence.1", /*expected_fence*/ 3, intent("operation.1", "step.1"))
         .expect("execute");
     assert_eq!(result.state, StepState::Indeterminate);
     let mut dependent = intent("operation.2", "step.2");
     dependent.dependencies.push("step.1".to_string());
     assert_eq!(
-        executor.execute_step(100, "occurrence.1", 3, dependent),
+        executor.execute_step(/*now_ms*/ 100, "occurrence.1", /*expected_fence*/ 3, dependent),
         Err(Error::DependencyNotTerminal)
     );
 }

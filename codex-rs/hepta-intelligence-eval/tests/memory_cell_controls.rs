@@ -65,7 +65,7 @@ fn split_and_merge_preserve_budget_lineage_and_reject_wrong_generation() {
     let rows = data::parse(&data::smoke_corpus()).unwrap();
     let mut parent = model::Bundle::new("lab-public".into(), &[8]).unwrap();
     parent
-        .train(&rows, &mut model::Meter::default(), 500_000)
+        .train(&rows, &mut model::Meter::default(), /*ceiling*/ 500_000)
         .unwrap();
     let children = controls::split(&parent).unwrap();
     assert_eq!(children.parameters(), parent.parameters());
@@ -82,11 +82,11 @@ fn split_and_merge_preserve_budget_lineage_and_reject_wrong_generation() {
 fn retrieval_excludes_future_and_cross_scope_and_reports_actual_scans() {
     let rows = data::parse(&data::smoke_corpus()).unwrap();
     let q = &rows[128].query;
-    let p = retrieval::recall(&rows, q, 16).unwrap();
+    let p = retrieval::recall(&rows, q, /*scan_limit*/ 16).unwrap();
     assert_eq!(p.scanned, 16);
     assert!(p.evidence.iter().all(|e| e.starts_with("fixture:0:")));
     let mut denied = q.clone();
     denied.scope = "unrelated-private-scope".into();
-    assert!(retrieval::recall(&rows, &denied, 16).is_err());
-    assert!(retrieval::recall(&rows, q, 0).is_err());
+    assert!(retrieval::recall(&rows, &denied, /*scan_limit*/ 16).is_err());
+    assert!(retrieval::recall(&rows, q, /*scan_limit*/ 0).is_err());
 }

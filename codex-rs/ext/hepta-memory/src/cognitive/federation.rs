@@ -940,15 +940,15 @@ mod tests {
 
     #[test]
     fn final_use_capability_window_rejects_expiry_and_clock_regression() {
-        assert!(final_use_capability_window_current(100, 100, 99, 101));
-        assert!(!final_use_capability_window_current(100, 101, 99, 101));
-        assert!(!final_use_capability_window_current(100, 99, 99, 101));
-        assert!(!final_use_capability_window_current(100, 100, 101, 102));
+        assert!(final_use_capability_window_current(/*revalidation_started_at*/ 100, /*final_use_now*/ 100, /*effective_at*/ 99, /*expires_at*/ 101));
+        assert!(!final_use_capability_window_current(/*revalidation_started_at*/ 100, /*final_use_now*/ 101, /*effective_at*/ 99, /*expires_at*/ 101));
+        assert!(!final_use_capability_window_current(/*revalidation_started_at*/ 100, /*final_use_now*/ 99, /*effective_at*/ 99, /*expires_at*/ 101));
+        assert!(!final_use_capability_window_current(/*revalidation_started_at*/ 100, /*final_use_now*/ 100, /*effective_at*/ 101, /*expires_at*/ 102));
 
-        assert!(final_use_memory_window_current(100, 99, None));
-        assert!(final_use_memory_window_current(100, 100, Some(101)));
-        assert!(!final_use_memory_window_current(101, 100, Some(101)));
-        assert!(!final_use_memory_window_current(99, 100, None));
+        assert!(final_use_memory_window_current(/*final_use_now*/ 100, /*valid_from*/ 99, /*valid_to*/ None));
+        assert!(final_use_memory_window_current(/*final_use_now*/ 100, /*valid_from*/ 100, Some(101)));
+        assert!(!final_use_memory_window_current(/*final_use_now*/ 101, /*valid_from*/ 100, Some(101)));
+        assert!(!final_use_memory_window_current(/*final_use_now*/ 99, /*valid_from*/ 100, /*valid_to*/ None));
     }
 
     #[test]
@@ -1001,7 +1001,7 @@ mod tests {
         let workspace = temp.path().canonicalize().expect("workspace");
         let session_store = ExtensionData::new("combined-session");
         let thread_store = ExtensionData::new(THREAD_ID);
-        thread_store.insert(HeptaMemoryThreadState::for_cognitive_test(true));
+        thread_store.insert(HeptaMemoryThreadState::for_cognitive_test(/*attachment_proposal_enabled*/ true));
         let turn_store = ExtensionData::new("combined-turn");
         let base_logical_request_sha256 =
             ModelProviderSha256Digest::parse("11".repeat(32)).expect("base digest");
@@ -1124,7 +1124,7 @@ mod tests {
         let workspace = temp.path().canonicalize().expect("workspace");
         let session_store = ExtensionData::new("combined-v4-session");
         let thread_store = ExtensionData::new(THREAD_ID);
-        thread_store.insert(HeptaMemoryThreadState::for_cognitive_test(true));
+        thread_store.insert(HeptaMemoryThreadState::for_cognitive_test(/*attachment_proposal_enabled*/ true));
         let turn_store = ExtensionData::new("combined-v4-turn");
         let base_logical_request_sha256 =
             ModelProviderSha256Digest::parse("11".repeat(32)).expect("base digest");
@@ -1150,8 +1150,8 @@ mod tests {
 
         let combined = combine_cognitive_materials(
             &input,
-            local_material(0),
-            compact_federated_material_v4(1),
+            local_material(/*padding*/ 0),
+            compact_federated_material_v4(/*partial_peers*/ 1),
         )
         .expect("V4 federated material must remain combinable");
         assert_eq!(combined.source, COMBINED_COGNITIVE_SOURCE);
@@ -1162,7 +1162,7 @@ mod tests {
 
     #[test]
     fn v3_compact_memory_preserves_v2_combined_fields_and_coverage_source() {
-        let legacy = federated_material(OWNER_ID, "federation:v1:example", 0);
+        let legacy = federated_material(OWNER_ID, "federation:v1:example", /*padding*/ 0);
         let value: serde_json::Value = serde_json::from_str(&legacy.content).expect("legacy");
         let record = &value["memories"][0];
         let compact = super::compact_federated_memory(record).expect("V2 projection");
@@ -1403,7 +1403,7 @@ mod tests {
         let extension = FederatedCognitiveExtension::from_runtime(runtime);
         let session_store = ExtensionData::new("session-federation");
         let thread_store = ExtensionData::new(THREAD_ID);
-        thread_store.insert(HeptaMemoryThreadState::for_cognitive_test(true));
+        thread_store.insert(HeptaMemoryThreadState::for_cognitive_test(/*attachment_proposal_enabled*/ true));
         let turn_store = ExtensionData::new("turn-federation-revoke");
         let step_store = ExtensionData::new(turn_store.level_id());
         let fragments = TurnInputContributor::contribute(
@@ -1420,7 +1420,7 @@ mod tests {
                     is_primary: true,
                 }],
             },
-            None,
+            /*extension_metrics*/ None,
             &session_store,
             &thread_store,
             &turn_store,

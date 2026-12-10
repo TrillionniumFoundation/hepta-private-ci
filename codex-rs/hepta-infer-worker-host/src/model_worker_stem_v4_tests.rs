@@ -32,7 +32,7 @@ fn source(model: &FrozenQ24ProjectionStemV4, modality: FeatureModalityV3) -> Ste
             principal_id: StableId::new("principal:a").expect("principal"),
             purpose_id: StableId::new("reasoning").expect("purpose"),
             scope_id: StableId::new("scope:stem-research".to_owned()).expect("scope"),
-            generation: Generation::new(7).expect("generation"),
+            generation: Generation::new(/*value*/ 7).expect("generation"),
             authority_epoch: 4,
             encoder_digest: model.digest(),
             tokenizer_digest: model.profile.tokenizer_digest,
@@ -101,11 +101,11 @@ fn actual_single_projection_forward_feeds_two_independently_weighted_cells() {
         FrozenQ24ProjectionStemV4::new(profile(FeatureModalityV3::Text)).expect("fixed weights");
     let input = source(&model, FeatureModalityV3::Text);
     let heads = vec![
-        head(&model, "cell:1", true, vec![Q24, 0]),
-        head(&model, "cell:2", true, vec![0, Q24]),
+        head(&model, "cell:1", /*causal*/ true, vec![Q24, 0]),
+        head(&model, "cell:2", /*causal*/ true, vec![0, Q24]),
     ];
     let result = model
-        .encode_and_read(&input, &heads, 10, 50)
+        .encode_and_read(&input, &heads, /*now_ms*/ 10, /*attention_pairs_cap*/ 50)
         .expect("physical batch");
     assert_eq!(result.encoder_forwards_this_batch, 1);
     assert_eq!(result.encoder_macs_this_batch, 8);
@@ -122,7 +122,7 @@ fn actual_single_projection_forward_feeds_two_independently_weighted_cells() {
     assert!(!result.receipt_digest.is_zero());
     assert_eq!(model.completed_forwards(), 1);
     let repeated = model
-        .encode_and_read(&input, &heads, 10, 50)
+        .encode_and_read(&input, &heads, /*now_ms*/ 10, /*attention_pairs_cap*/ 50)
         .expect("repeated");
     assert_eq!(repeated.cumulative_encoder_forwards, 2);
     assert_eq!(model.completed_macs(), 16);
@@ -133,15 +133,15 @@ fn actual_single_projection_forward_feeds_two_independently_weighted_cells() {
 fn reversed_source_changes_full_digest_and_causal_reader_prediction() {
     let mut model =
         FrozenQ24ProjectionStemV4::new(profile(FeatureModalityV3::Text)).expect("model");
-    let cell = head(&model, "cell:1", true, vec![Q24, 0]);
+    let cell = head(&model, "cell:1", /*causal*/ true, vec![Q24, 0]);
     let a = source(&model, FeatureModalityV3::Text);
     let mut b = a.clone();
     b.values_q24 = vec![0, Q24, Q24, 0];
     b.identity.base.input_digest = canonical_stem_source_digest_v4(&b).expect("new input");
     let first = model
-        .encode_and_read(&a, &[Arc::clone(&cell)], 10, 20)
+        .encode_and_read(&a, &[Arc::clone(&cell)], /*now_ms*/ 10, /*attention_pairs_cap*/ 20)
         .expect("first");
-    let second = model.encode_and_read(&b, &[cell], 10, 20).expect("second");
+    let second = model.encode_and_read(&b, &[cell], /*now_ms*/ 10, /*attention_pairs_cap*/ 20).expect("second");
     assert_eq!(first.reader.cells[0].score_q24, 10_485_760);
     assert_eq!(second.reader.cells[0].score_q24, 5_592_405);
     assert_ne!(first.source_digest, second.source_digest);
@@ -153,17 +153,17 @@ fn altered_original_source_bytes_or_numeric_rows_cannot_reuse_digest() {
     let mut model =
         FrozenQ24ProjectionStemV4::new(profile(FeatureModalityV3::Text)).expect("model");
     let reference = source(&model, FeatureModalityV3::Text);
-    let cell = head(&model, "cell:1", true, vec![Q24, 0]);
+    let cell = head(&model, "cell:1", /*causal*/ true, vec![Q24, 0]);
     let mut altered = reference.clone();
     altered.source_bytes.extend_from_slice(b" plus one word");
     assert_eq!(
-        model.encode_and_read(&altered, &[Arc::clone(&cell)], 10, 20),
+        model.encode_and_read(&altered, &[Arc::clone(&cell)], /*now_ms*/ 10, /*attention_pairs_cap*/ 20),
         Err(StemPhysicalErrorV4::SourceIdentityMismatch),
     );
     altered = reference.clone();
     altered.values_q24[0] += 1;
     assert_eq!(
-        model.encode_and_read(&altered, &[cell], 10, 20),
+        model.encode_and_read(&altered, &[cell], /*now_ms*/ 10, /*attention_pairs_cap*/ 20),
         Err(StemPhysicalErrorV4::SourceIdentityMismatch),
     );
     assert_eq!(model.completed_forwards(), 0);
@@ -177,9 +177,9 @@ fn new_preprocessor_or_model_parameters_are_not_interchangeable() {
     let mut other = FrozenQ24ProjectionStemV4::new(changed).expect("new weights");
     assert_ne!(original.digest(), other.digest());
     let input = source(&original, FeatureModalityV3::Text);
-    let cell = head(&other, "cell:1", true, vec![Q24, 0]);
+    let cell = head(&other, "cell:1", /*causal*/ true, vec![Q24, 0]);
     assert_eq!(
-        other.encode_and_read(&input, &[cell], 10, 20),
+        other.encode_and_read(&input, &[cell], /*now_ms*/ 10, /*attention_pairs_cap*/ 20),
         Err(StemPhysicalErrorV4::IncompatibleModel),
     );
     assert_eq!(other.completed_forwards(), 0);
@@ -187,9 +187,9 @@ fn new_preprocessor_or_model_parameters_are_not_interchangeable() {
         FrozenQ24ProjectionStemV4::new(profile(FeatureModalityV3::Text)).expect("original");
     let mut invalid = input.clone();
     invalid.identity.preprocessing_digest = nonzero(b"changed feature profile");
-    let cell = head(&old, "cell:a", true, vec![Q24, 0]);
+    let cell = head(&old, "cell:a", /*causal*/ true, vec![Q24, 0]);
     assert_eq!(
-        old.encode_and_read(&invalid, &[cell], 10, 20),
+        old.encode_and_read(&invalid, &[cell], /*now_ms*/ 10, /*attention_pairs_cap*/ 20),
         Err(StemPhysicalErrorV4::IncompatibleModel),
     );
     assert_eq!(old.completed_forwards(), 0);
@@ -204,12 +204,12 @@ fn temporal_coordinates_are_used_by_reader_and_bound_to_original_source() {
     delayed.coordinates[1].time_micros = 500_000;
     delayed.identity.base.input_digest =
         canonical_stem_source_digest_v4(&delayed).expect("coordinate-bound");
-    let head = head(&model, "cell:audio", false, vec![Q24, 0]);
+    let head = head(&model, "cell:audio", /*causal*/ false, vec![Q24, 0]);
     let a = model
-        .encode_and_read(&original, &[Arc::clone(&head)], 10, 20)
+        .encode_and_read(&original, &[Arc::clone(&head)], /*now_ms*/ 10, /*attention_pairs_cap*/ 20)
         .expect("audio original");
     let b = model
-        .encode_and_read(&delayed, &[head], 10, 20)
+        .encode_and_read(&delayed, &[head], /*now_ms*/ 10, /*attention_pairs_cap*/ 20)
         .expect("audio delayed");
     assert_ne!(a.reader.cells[0].score_q24, b.reader.cells[0].score_q24);
     assert_eq!(a.encoder_macs_this_batch, b.encoder_macs_this_batch);
@@ -220,13 +220,13 @@ fn masked_source_and_invalid_time_order_fail_before_first_forward() {
     let mut model =
         FrozenQ24ProjectionStemV4::new(profile(FeatureModalityV3::Audio)).expect("audio model");
     let initial = source(&model, FeatureModalityV3::Audio);
-    let head = head(&model, "cell:audio", true, vec![Q24, 0]);
+    let head = head(&model, "cell:audio", /*causal*/ true, vec![Q24, 0]);
     let mut bad_mask = initial.clone();
     bad_mask.mask[1] = 0;
     bad_mask.identity.base.input_digest =
         canonical_stem_source_digest_v4(&bad_mask).expect("rehashed");
     assert_eq!(
-        model.encode_and_read(&bad_mask, &[Arc::clone(&head)], 10, 20),
+        model.encode_and_read(&bad_mask, &[Arc::clone(&head)], /*now_ms*/ 10, /*attention_pairs_cap*/ 20),
         Err(StemPhysicalErrorV4::InvalidSource),
     );
     let mut bad_time = initial.clone();
@@ -235,7 +235,7 @@ fn masked_source_and_invalid_time_order_fail_before_first_forward() {
     bad_time.identity.base.input_digest =
         canonical_stem_source_digest_v4(&bad_time).expect("rehashed");
     assert_eq!(
-        model.encode_and_read(&bad_time, &[head], 10, 20),
+        model.encode_and_read(&bad_time, &[head], /*now_ms*/ 10, /*attention_pairs_cap*/ 20),
         Err(StemPhysicalErrorV4::InvalidSource),
     );
     assert_eq!(model.completed_forwards(), 0);
@@ -246,13 +246,13 @@ fn expired_and_overbudget_inputs_cannot_run_the_encoder() {
     let mut model =
         FrozenQ24ProjectionStemV4::new(profile(FeatureModalityV3::Text)).expect("model");
     let input = source(&model, FeatureModalityV3::Text);
-    let cell = head(&model, "cell:1", true, vec![Q24, 0]);
+    let cell = head(&model, "cell:1", /*causal*/ true, vec![Q24, 0]);
     assert_eq!(
-        model.encode_and_read(&input, &[Arc::clone(&cell)], 1000, 20),
+        model.encode_and_read(&input, &[Arc::clone(&cell)], /*now_ms*/ 1000, /*attention_pairs_cap*/ 20),
         Err(StemPhysicalErrorV4::Expired),
     );
     assert_eq!(
-        model.encode_and_read(&input, &[], 10, 20),
+        model.encode_and_read(&input, &[], /*now_ms*/ 10, /*attention_pairs_cap*/ 20),
         Err(StemPhysicalErrorV4::BudgetExceeded),
     );
     assert_eq!(model.completed_forwards(), 0);
@@ -272,7 +272,7 @@ fn q24_ties_to_even_and_saturation_run_on_real_cpu_arithmetic() {
     src.mask = vec![1, 1, 1];
     src.coordinates = vec![FeatureCoordinatesV3::default(); 3];
     src.identity.base.input_digest = canonical_stem_source_digest_v4(&src).expect("rows");
-    let (snapshot, _, macs) = model.encode(&src, 10).expect("real Q24 forward");
+    let (snapshot, _, macs) = model.encode(&src, /*now_ms*/ 10).expect("real Q24 forward");
     assert_eq!(snapshot.values_q24(), &[0, 2, -2]);
     assert_eq!(macs, 3);
     assert_eq!(model.completed_forwards(), 1);
@@ -288,7 +288,7 @@ fn q24_ties_to_even_and_saturation_run_on_real_cpu_arithmetic() {
     src.values_q24 = vec![MAX_Q24, -MAX_Q24];
     src.identity.base.input_digest =
         canonical_stem_source_digest_v4(&src).expect("saturation source");
-    let (features, _, _) = saturated.encode(&src, 10).expect("saturating forward");
+    let (features, _, _) = saturated.encode(&src, /*now_ms*/ 10).expect("saturating forward");
     assert_eq!(features.values_q24(), &[MAX_Q24, -7 * Q24]);
 }
 
@@ -297,26 +297,26 @@ fn invalid_head_duplicate_and_work_budget_preflight_spend_zero_encoder_forwards(
     let mut model =
         FrozenQ24ProjectionStemV4::new(profile(FeatureModalityV3::Text)).expect("frozen model");
     let input = source(&model, FeatureModalityV3::Text);
-    let matched = head(&model, "cell:1", true, vec![Q24, 0]);
+    let matched = head(&model, "cell:1", /*causal*/ true, vec![Q24, 0]);
     assert_eq!(
-        model.encode_and_read(&input, &[Arc::clone(&matched)], 10, 2),
+        model.encode_and_read(&input, &[Arc::clone(&matched)], /*now_ms*/ 10, /*attention_pairs_cap*/ 2),
         Err(StemPhysicalErrorV4::BudgetExceeded),
     );
     assert_eq!(
         model.encode_and_read(
             &input,
             &[Arc::clone(&matched), Arc::clone(&matched)],
-            10,
-            20,
+            /*now_ms*/ 10,
+            /*attention_pairs_cap*/ 20,
         ),
         Err(StemPhysicalErrorV4::ReaderRejected),
     );
     let mut altered = profile(FeatureModalityV3::Text);
     altered.adapter_digest = nonzero(b"another adapter");
     let second_model = FrozenQ24ProjectionStemV4::new(altered).expect("other");
-    let foreign = head(&second_model, "cell:foreign", true, vec![Q24, 0]);
+    let foreign = head(&second_model, "cell:foreign", /*causal*/ true, vec![Q24, 0]);
     assert_eq!(
-        model.encode_and_read(&input, &[foreign], 10, 20),
+        model.encode_and_read(&input, &[foreign], /*now_ms*/ 10, /*attention_pairs_cap*/ 20),
         Err(StemPhysicalErrorV4::ReaderRejected),
     );
     assert_eq!(model.completed_forwards(), 0);

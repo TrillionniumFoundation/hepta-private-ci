@@ -21,7 +21,7 @@ fn digest(value: &str) -> Digest32 {
 
 fn intent() -> RuntimeToolIntentV1 {
     let organ = id("organ:build");
-    let generation = generation(3);
+    let generation = generation(/*value*/ 3);
     RuntimeToolIntentV1 {
         cell: CellExecutionIntentV1 {
             operation_id: id("operation:1"),
@@ -53,8 +53,8 @@ fn intent_digest_is_deterministic_and_generation_bound() {
     assert_eq!(first.cell.intent_digest(), second.cell.intent_digest());
 
     let mut successor = second;
-    successor.cell.generation = generation(4);
-    successor.cell.final_payload.generation = generation(4);
+    successor.cell.generation = generation(/*value*/ 4);
+    successor.cell.final_payload.generation = generation(/*value*/ 4);
     assert_ne!(first.cell.intent_digest(), successor.cell.intent_digest());
 }
 
@@ -73,7 +73,7 @@ fn codex_cell_intent_enters_existing_adapter_spine() {
         codex_home_digest: digest("codex-home"),
         connection_id: 1,
     });
-    let receipt = adapt_codex_cell_intent(1, value.cell).expect("cell admission");
+    let receipt = adapt_codex_cell_intent(/*now_ms*/ 1, value.cell).expect("cell admission");
     assert_eq!(receipt.status, AdapterStatus::Indeterminate);
 }
 
@@ -162,8 +162,8 @@ fn runtime_receipt_rechecks_tool_outcome_digest() {
 fn fence_requires_old_writer_and_route_cutover() {
     let base = GenerationFenceWitnessV1 {
         scope_id: id("organ:build"),
-        generation: generation(3),
-        predecessor_generation: Some(generation(2)),
+        generation: generation(/*value*/ 3),
+        predecessor_generation: Some(generation(/*value*/ 2)),
         old_writer_id: id("writer:old"),
         new_writer_id: id("writer:new"),
         fence_digest: digest("fence"),

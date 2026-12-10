@@ -86,7 +86,7 @@ impl EphemeralModelInputContributor for ProposalContributor {
                 bytes_sha256(b"source-binding")?,
                 bytes_sha256(content.as_bytes())?,
                 content,
-                3,
+                /*claimed_token_count*/ 3,
             )?))
         })();
         Box::pin(std::future::ready(result))
@@ -144,7 +144,7 @@ fn attempt(
         ModelProviderTransport::Http,
         "https://example.test/v1/responses",
         &serde_json::json!({ "input": ["base"], "model": "model-1" }),
-        None,
+        /*previous_response_id*/ None,
         generate,
     )
     .expect("attempt envelope")
@@ -169,7 +169,7 @@ async fn active_local_turn_resolves_one_fresh_attempt_input() {
         enabled: None,
         disable_on_contribute: None,
     });
-    let registry = registry(&[contributor], true);
+    let registry = registry(&[contributor], /*active_policy*/ true);
     let stores = stores();
     let context = context(
         &registry,
@@ -177,7 +177,7 @@ async fn active_local_turn_resolves_one_fresh_attempt_input() {
         ModelProviderRequestKind::Turn,
         Some(PathBuf::from(TEST_ABSOLUTE_CWD)),
     );
-    let attempt = attempt(&context, true);
+    let attempt = attempt(&context, /*generate*/ true);
 
     let prepared = resolve_ephemeral_model_input(&context, &attempt, Some(128_000))
         .await
@@ -201,7 +201,7 @@ async fn inactive_and_excluded_scopes_never_invoke_proposers() {
         disable_on_contribute: None,
     });
     let stores = stores();
-    let inactive_registry = registry(&[Arc::clone(&contributor)], false);
+    let inactive_registry = registry(&[Arc::clone(&contributor)], /*active_policy*/ false);
     let inactive = context(
         &inactive_registry,
         (&stores.0, &stores.1, &stores.2),
@@ -209,13 +209,13 @@ async fn inactive_and_excluded_scopes_never_invoke_proposers() {
         Some(PathBuf::from(TEST_ABSOLUTE_CWD)),
     );
     assert!(
-        resolve_ephemeral_model_input(&inactive, &attempt(&inactive, true), Some(128_000))
+        resolve_ephemeral_model_input(&inactive, &attempt(&inactive, /*generate*/ true), Some(128_000))
             .await
             .expect("inactive resolution")
             .is_none()
     );
 
-    let active_registry = registry(&[contributor], true);
+    let active_registry = registry(&[contributor], /*active_policy*/ true);
     let mut excluded = context(
         &active_registry,
         (&stores.0, &stores.1, &stores.2),
@@ -223,21 +223,21 @@ async fn inactive_and_excluded_scopes_never_invoke_proposers() {
         Some(PathBuf::from(TEST_ABSOLUTE_CWD)),
     );
     assert!(
-        resolve_ephemeral_model_input(&excluded, &attempt(&excluded, true), Some(128_000))
+        resolve_ephemeral_model_input(&excluded, &attempt(&excluded, /*generate*/ true), Some(128_000))
             .await
             .expect("prewarm resolution")
             .is_none()
     );
     excluded.request_kind = ModelProviderRequestKind::Turn;
     assert!(
-        resolve_ephemeral_model_input(&excluded, &attempt(&excluded, false), Some(128_000))
+        resolve_ephemeral_model_input(&excluded, &attempt(&excluded, /*generate*/ false), Some(128_000))
             .await
             .expect("non-generating resolution")
             .is_none()
     );
     excluded.ephemeral_input_cwd = None;
     assert!(
-        resolve_ephemeral_model_input(&excluded, &attempt(&excluded, true), Some(128_000))
+        resolve_ephemeral_model_input(&excluded, &attempt(&excluded, /*generate*/ true), Some(128_000))
             .await
             .expect("non-local resolution")
             .is_none()
@@ -264,7 +264,7 @@ async fn inactive_contributors_and_zero_claimants_return_none() {
                 disable_on_contribute: None,
             }),
         ],
-        true,
+        /*active_policy*/ true,
     );
     let stores = stores();
     let context = context(
@@ -275,7 +275,7 @@ async fn inactive_contributors_and_zero_claimants_return_none() {
     );
 
     assert!(
-        resolve_ephemeral_model_input(&context, &attempt(&context, true), Some(128_000))
+        resolve_ephemeral_model_input(&context, &attempt(&context, /*generate*/ true), Some(128_000))
             .await
             .expect("zero-claim resolution")
             .is_none()
@@ -293,7 +293,7 @@ async fn context_drift_fails_before_invoking_contributors() {
         enabled: None,
         disable_on_contribute: None,
     });
-    let registry = registry(&[contributor], true);
+    let registry = registry(&[contributor], /*active_policy*/ true);
     let stores = stores();
     let mut context = context(
         &registry,
@@ -301,7 +301,7 @@ async fn context_drift_fails_before_invoking_contributors() {
         ModelProviderRequestKind::Turn,
         Some(PathBuf::from(TEST_ABSOLUTE_CWD)),
     );
-    let attempt = attempt(&context, true);
+    let attempt = attempt(&context, /*generate*/ true);
     context.turn_id = "drifted-turn".to_string();
 
     let error = match resolve_ephemeral_model_input(&context, &attempt, Some(128_000)).await {
@@ -332,7 +332,7 @@ async fn multiple_claimants_fail_before_request_finalization() {
                 disable_on_contribute: None,
             }),
         ],
-        true,
+        /*active_policy*/ true,
     );
     let stores = stores();
     let context = context(
@@ -342,7 +342,7 @@ async fn multiple_claimants_fail_before_request_finalization() {
         Some(PathBuf::from(TEST_ABSOLUTE_CWD)),
     );
     let result =
-        resolve_ephemeral_model_input(&context, &attempt(&context, true), Some(128_000)).await;
+        resolve_ephemeral_model_input(&context, &attempt(&context, /*generate*/ true), Some(128_000)).await;
     let error = match result {
         Ok(_) => panic!("multiple claimants unexpectedly succeeded"),
         Err(error) => error,

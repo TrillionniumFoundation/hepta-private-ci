@@ -21,7 +21,7 @@ fn digest(label: &str) -> Sha256Digest {
 }
 
 fn scope(attempt_id: &str) -> H7AttemptLeaseScope {
-    H7AttemptLeaseScope::new(attempt_id, "lease-1", 7, 3, digest("fence-1")).unwrap()
+    H7AttemptLeaseScope::new(attempt_id, "lease-1", /*owner_epoch*/ 7, /*generation*/ 3, digest("fence-1")).unwrap()
 }
 
 fn action(attempt_id: &str) -> H7PolicyAction {
@@ -60,8 +60,8 @@ fn record(
         H7Support::new(in_support, digest("support-1")).unwrap(),
         reward_bps,
         credit_units,
-        true,
-        false,
+        /*safety_ok*/ true,
+        /*terminal*/ false,
     )
     .unwrap()
 }
@@ -70,28 +70,28 @@ fn record(
 fn append_and_fixed_point_evaluation_are_deterministic() {
     let mut oracle = H7FeedbackOracle::new("trajectory-1").unwrap();
     let first = record(
-        2,
+        /*seq*/ 2,
         "feedback-1",
-        1,
+        /*parent_seq*/ 1,
         digest("turn-start"),
         "attempt-1",
-        1_000,
-        20,
-        500_000,
-        1_000_000,
-        true,
+        /*reward_bps*/ 1_000,
+        /*credit_units*/ 20,
+        /*behavior_scaled*/ 500_000,
+        /*target_scaled*/ 1_000_000,
+        /*in_support*/ true,
     );
     let second = record(
-        3,
+        /*seq*/ 3,
         "feedback-2",
-        2,
+        /*parent_seq*/ 2,
         first.feedback_digest.clone(),
         "attempt-1",
-        -500,
-        -7,
-        1_000_000,
-        500_000,
-        true,
+        /*reward_bps*/ -500,
+        /*credit_units*/ -7,
+        /*behavior_scaled*/ 1_000_000,
+        /*target_scaled*/ 500_000,
+        /*in_support*/ true,
     );
     oracle.append(first).unwrap();
     oracle.append(second).unwrap();
@@ -123,16 +123,16 @@ fn append_and_fixed_point_evaluation_are_deterministic() {
 fn duplicate_is_replay_and_different_content_is_conflict() {
     let mut oracle = H7FeedbackOracle::new("trajectory-1").unwrap();
     let first = record(
-        2,
+        /*seq*/ 2,
         "feedback-1",
-        1,
+        /*parent_seq*/ 1,
         digest("turn-start"),
         "attempt-1",
-        100,
-        4,
-        1_000_000,
-        1_000_000,
-        true,
+        /*reward_bps*/ 100,
+        /*credit_units*/ 4,
+        /*behavior_scaled*/ 1_000_000,
+        /*target_scaled*/ 1_000_000,
+        /*in_support*/ true,
     );
     let replay_digest = first.feedback_digest.clone();
     assert!(matches!(
@@ -152,16 +152,16 @@ fn duplicate_is_replay_and_different_content_is_conflict() {
     );
 
     let conflicting = record(
-        2,
+        /*seq*/ 2,
         "feedback-1",
-        1,
+        /*parent_seq*/ 1,
         digest("turn-start"),
         "attempt-1",
-        101,
-        4,
-        1_000_000,
-        1_000_000,
-        true,
+        /*reward_bps*/ 101,
+        /*credit_units*/ 4,
+        /*behavior_scaled*/ 1_000_000,
+        /*target_scaled*/ 1_000_000,
+        /*in_support*/ true,
     );
     assert!(matches!(
         oracle.append(conflicting),
@@ -174,30 +174,30 @@ fn duplicate_is_replay_and_different_content_is_conflict() {
 fn attempt_scope_and_causal_parent_digest_are_fenced() {
     let mut oracle = H7FeedbackOracle::new("trajectory-1").unwrap();
     let first = record(
-        2,
+        /*seq*/ 2,
         "feedback-1",
-        1,
+        /*parent_seq*/ 1,
         digest("turn-start"),
         "attempt-1",
-        100,
-        1,
-        1_000_000,
-        1_000_000,
-        true,
+        /*reward_bps*/ 100,
+        /*credit_units*/ 1,
+        /*behavior_scaled*/ 1_000_000,
+        /*target_scaled*/ 1_000_000,
+        /*in_support*/ true,
     );
     oracle.append(first.clone()).unwrap();
 
     let bad_parent = record(
-        3,
+        /*seq*/ 3,
         "feedback-2",
-        2,
+        /*parent_seq*/ 2,
         digest("wrong-parent"),
         "attempt-1",
-        100,
-        1,
-        1_000_000,
-        1_000_000,
-        true,
+        /*reward_bps*/ 100,
+        /*credit_units*/ 1,
+        /*behavior_scaled*/ 1_000_000,
+        /*target_scaled*/ 1_000_000,
+        /*in_support*/ true,
     );
     assert!(matches!(
         oracle.append(bad_parent),
@@ -206,16 +206,16 @@ fn attempt_scope_and_causal_parent_digest_are_fenced() {
     assert_eq!(oracle.records().len(), 1);
 
     let stale_attempt = record(
-        3,
+        /*seq*/ 3,
         "feedback-2",
-        2,
+        /*parent_seq*/ 2,
         first.feedback_digest,
         "attempt-2",
-        100,
-        1,
-        1_000_000,
-        1_000_000,
-        true,
+        /*reward_bps*/ 100,
+        /*credit_units*/ 1,
+        /*behavior_scaled*/ 1_000_000,
+        /*target_scaled*/ 1_000_000,
+        /*in_support*/ true,
     );
     assert!(matches!(
         oracle.append(stale_attempt),
@@ -227,22 +227,22 @@ fn attempt_scope_and_causal_parent_digest_are_fenced() {
 #[test]
 fn unsupported_and_zero_behavior_fail_closed() {
     assert!(matches!(
-        H7Propensity::new(0, 1),
+        H7Propensity::new(/*behavior_scaled*/ 0, /*target_scaled*/ 1),
         Err(H7FeedbackError::Invalid(_))
     ));
     let mut oracle = H7FeedbackOracle::new("trajectory-1").unwrap();
     oracle
         .append(record(
-            2,
+            /*seq*/ 2,
             "feedback-1",
-            1,
+            /*parent_seq*/ 1,
             digest("turn-start"),
             "attempt-1",
-            100,
-            1,
-            1_000_000,
-            1_000_000,
-            false,
+            /*reward_bps*/ 100,
+            /*credit_units*/ 1,
+            /*behavior_scaled*/ 1_000_000,
+            /*target_scaled*/ 1_000_000,
+            /*in_support*/ false,
         ))
         .unwrap();
     assert!(matches!(
@@ -259,16 +259,16 @@ fn authority_flags_and_digest_tampering_are_rejected() {
     assert_eq!(effectful.validate(), Err(H7FeedbackError::ExternalEffect));
 
     let record = record(
-        2,
+        /*seq*/ 2,
         "feedback-1",
-        1,
+        /*parent_seq*/ 1,
         digest("turn-start"),
         "attempt-1",
-        100,
-        1,
-        1_000_000,
-        1_000_000,
-        true,
+        /*reward_bps*/ 100,
+        /*credit_units*/ 1,
+        /*behavior_scaled*/ 1_000_000,
+        /*target_scaled*/ 1_000_000,
+        /*in_support*/ true,
     );
     let mut tampered = record.clone();
     tampered.feedback_digest = digest("tampered");
@@ -294,16 +294,16 @@ fn serde_round_trip_preserves_digests_and_credit_conservation() {
     let mut oracle = H7FeedbackOracle::new("trajectory-1").unwrap();
     oracle
         .append(record(
-            2,
+            /*seq*/ 2,
             "feedback-1",
-            1,
+            /*parent_seq*/ 1,
             digest("turn-start"),
             "attempt-1",
-            100,
-            9,
-            1_000_000,
-            1_000_000,
-            true,
+            /*reward_bps*/ 100,
+            /*credit_units*/ 9,
+            /*behavior_scaled*/ 1_000_000,
+            /*target_scaled*/ 1_000_000,
+            /*in_support*/ true,
         ))
         .unwrap();
     let encoded = serde_json::to_string(&oracle).unwrap();
@@ -321,11 +321,11 @@ fn ledger_and_oracle_cardinality_are_fail_closed_and_atomic() {
         event_seq: 2,
         event_id: "feedback-1".to_string(),
     };
-    ledger.append(key.clone(), 3).unwrap();
+    ledger.append(key.clone(), /*credit_units*/ 3).unwrap();
     ledger.total_credit_units = 99;
     let before_entries = ledger.entries.clone();
     assert_eq!(
-        ledger.append(key, 3),
+        ledger.append(key, /*credit_units*/ 3),
         Err(H7FeedbackError::BindingMismatch("credit conservation"))
     );
     assert_eq!(ledger.entries, before_entries);
@@ -333,16 +333,16 @@ fn ledger_and_oracle_cardinality_are_fail_closed_and_atomic() {
 
     let mut oracle = H7FeedbackOracle::new("trajectory-1").unwrap();
     let first = record(
-        2,
+        /*seq*/ 2,
         "feedback-1",
-        1,
+        /*parent_seq*/ 1,
         digest("turn-start"),
         "attempt-1",
-        100,
-        1,
-        1_000_000,
-        1_000_000,
-        true,
+        /*reward_bps*/ 100,
+        /*credit_units*/ 1,
+        /*behavior_scaled*/ 1_000_000,
+        /*target_scaled*/ 1_000_000,
+        /*in_support*/ true,
     );
     oracle.append(first.clone()).unwrap();
     oracle
@@ -353,21 +353,21 @@ fn ledger_and_oracle_cardinality_are_fail_closed_and_atomic() {
                 event_seq: 99,
                 event_id: "orphan-credit".to_string(),
             },
-            5,
+            /*credit_units*/ 5,
         )
         .unwrap();
     let before = oracle.clone();
     let second = record(
-        3,
+        /*seq*/ 3,
         "feedback-2",
-        2,
+        /*parent_seq*/ 2,
         first.feedback_digest,
         "attempt-1",
-        100,
-        1,
-        1_000_000,
-        1_000_000,
-        true,
+        /*reward_bps*/ 100,
+        /*credit_units*/ 1,
+        /*behavior_scaled*/ 1_000_000,
+        /*target_scaled*/ 1_000_000,
+        /*in_support*/ true,
     );
     assert_eq!(
         oracle.append(second),
@@ -382,30 +382,30 @@ fn ledger_and_oracle_cardinality_are_fail_closed_and_atomic() {
 fn feedback_sequence_gaps_fail_closed_and_leave_oracle_unchanged() {
     let mut oracle = H7FeedbackOracle::new("trajectory-1").unwrap();
     let first = record(
-        2,
+        /*seq*/ 2,
         "feedback-1",
-        1,
+        /*parent_seq*/ 1,
         digest("turn-start"),
         "attempt-1",
-        100,
-        1,
-        1_000_000,
-        1_000_000,
-        true,
+        /*reward_bps*/ 100,
+        /*credit_units*/ 1,
+        /*behavior_scaled*/ 1_000_000,
+        /*target_scaled*/ 1_000_000,
+        /*in_support*/ true,
     );
     oracle.append(first).unwrap();
     let before = oracle.clone();
     let gap = record(
-        4,
+        /*seq*/ 4,
         "feedback-3",
-        3,
+        /*parent_seq*/ 3,
         digest("missing-feedback-2"),
         "attempt-1",
-        100,
-        1,
-        1_000_000,
-        1_000_000,
-        true,
+        /*reward_bps*/ 100,
+        /*credit_units*/ 1,
+        /*behavior_scaled*/ 1_000_000,
+        /*target_scaled*/ 1_000_000,
+        /*in_support*/ true,
     );
     assert_eq!(
         oracle.append(gap),
@@ -421,16 +421,16 @@ fn feedback_sequence_gaps_fail_closed_and_leave_oracle_unchanged() {
 fn feedback_causal_parent_must_be_immediate_predecessor() {
     let mut oracle = H7FeedbackOracle::new("trajectory-1").unwrap();
     let first = record(
-        2,
+        /*seq*/ 2,
         "feedback-1",
-        1,
+        /*parent_seq*/ 1,
         digest("turn-start"),
         "attempt-1",
-        100,
-        1,
-        1_000_000,
-        1_000_000,
-        true,
+        /*reward_bps*/ 100,
+        /*credit_units*/ 1,
+        /*behavior_scaled*/ 1_000_000,
+        /*target_scaled*/ 1_000_000,
+        /*in_support*/ true,
     );
     oracle.append(first).unwrap();
     let before = oracle.clone();
@@ -439,16 +439,16 @@ fn feedback_causal_parent_must_be_immediate_predecessor() {
     // turn-start row rather than the immutable sequence-two record.  This
     // must not be accepted as a valid replay chain.
     let forged_parent = record(
-        3,
+        /*seq*/ 3,
         "feedback-2",
-        1,
+        /*parent_seq*/ 1,
         digest("turn-start"),
         "attempt-1",
-        100,
-        1,
-        1_000_000,
-        1_000_000,
-        true,
+        /*reward_bps*/ 100,
+        /*credit_units*/ 1,
+        /*behavior_scaled*/ 1_000_000,
+        /*target_scaled*/ 1_000_000,
+        /*in_support*/ true,
     );
     assert_eq!(
         oracle.append(forged_parent),

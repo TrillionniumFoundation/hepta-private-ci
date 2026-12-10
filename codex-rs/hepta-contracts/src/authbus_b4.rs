@@ -982,8 +982,8 @@ mod tests {
             owner_epoch: scheduler.resource.owner_epoch,
             generation,
             fencing_token_sha256: scheduler.resource.fencing_token_sha256.clone(),
-            estimate: QuotaVector::new(1, 1, 1, 1, 1),
-            safety_margin: QuotaVector::new(0, 0, 0, 0, 0),
+            estimate: QuotaVector::new(/*rpm*/ 1, /*tpm*/ 1, /*concurrency*/ 1, /*day_budget*/ 1, /*context*/ 1),
+            safety_margin: QuotaVector::new(/*rpm*/ 0, /*tpm*/ 0, /*concurrency*/ 0, /*day_budget*/ 0, /*context*/ 0),
             enqueued_at_ms: 1,
             deadline_ms,
             weight: 1,
@@ -993,14 +993,14 @@ mod tests {
     #[test]
     fn b4_default_denies_unknown_quota_without_mutating_head() {
         let mut scheduler = LocalScheduler::new(resource(QuotaLimits::unknown_rpm(
-            QuotaVector::new(10, 10, 2, 10, 10),
+            QuotaVector::new(/*rpm*/ 10, /*tpm*/ 10, /*concurrency*/ 2, /*day_budget*/ 10, /*context*/ 10),
         )))
         .expect("scheduler");
         assert_eq!(scheduler.resource().resource_id, "synthetic-resource");
         let revision = scheduler.revision();
         let held = scheduler.held();
         assert_eq!(
-            scheduler.enqueue(request(&scheduler, "unknown", "agent", 100)),
+            scheduler.enqueue(request(&scheduler, "unknown", "agent", /*deadline_ms*/ 100)),
             Err(SchedulerError::UnknownQuota)
         );
         assert_eq!(scheduler.revision(), revision);
@@ -1011,23 +1011,23 @@ mod tests {
     #[test]
     fn b4_atomic_hold_and_release_prevent_oversell() {
         let mut scheduler = LocalScheduler::new(resource(QuotaLimits::known(QuotaVector::new(
-            2, 2, 1, 2, 2,
+            /*rpm*/ 2, /*tpm*/ 2, /*concurrency*/ 1, /*day_budget*/ 2, /*context*/ 2,
         ))))
         .expect("scheduler");
         scheduler
-            .enqueue(request(&scheduler, "a", "a", 100))
+            .enqueue(request(&scheduler, "a", "a", /*deadline_ms*/ 100))
             .expect("enqueue a");
-        let permit = scheduler.grant_next(2).expect("tick").expect("permit");
+        let permit = scheduler.grant_next(/*now_ms*/ 2).expect("tick").expect("permit");
         assert_eq!(scheduler.active_permit_count(), 1);
-        assert_eq!(scheduler.held(), QuotaVector::new(1, 1, 1, 1, 1));
-        let mut second = request(&scheduler, "b", "b", 100);
+        assert_eq!(scheduler.held(), QuotaVector::new(/*rpm*/ 1, /*tpm*/ 1, /*concurrency*/ 1, /*day_budget*/ 1, /*context*/ 1));
+        let mut second = request(&scheduler, "b", "b", /*deadline_ms*/ 100);
         second.expected_revision = scheduler.revision();
         assert_eq!(scheduler.enqueue(second), Ok(()));
-        assert_eq!(scheduler.grant_next(3).expect("tick"), None);
+        assert_eq!(scheduler.grant_next(/*now_ms*/ 3).expect("tick"), None);
         assert_eq!(scheduler.active_permit_count(), 1);
         scheduler.release(&permit).expect("release");
         let next = scheduler
-            .grant_next(4)
+            .grant_next(/*now_ms*/ 4)
             .expect("tick")
             .expect("second permit");
         assert_ne!(next.permit_id, permit.permit_id);
@@ -1037,18 +1037,18 @@ mod tests {
     #[test]
     fn b4_safety_margin_is_counted_once_and_payload_conflict_is_non_mutating() {
         let mut scheduler = LocalScheduler::new(resource(QuotaLimits::known(QuotaVector::new(
-            10, 10, 2, 10, 10,
+            /*rpm*/ 10, /*tpm*/ 10, /*concurrency*/ 2, /*day_budget*/ 10, /*context*/ 10,
         ))))
         .expect("scheduler");
-        let mut first = request(&scheduler, "margin-a", "a", 100);
-        first.estimate = QuotaVector::new(5, 5, 1, 5, 5);
-        first.safety_margin = QuotaVector::new(2, 2, 0, 2, 2);
+        let mut first = request(&scheduler, "margin-a", "a", /*deadline_ms*/ 100);
+        first.estimate = QuotaVector::new(/*rpm*/ 5, /*tpm*/ 5, /*concurrency*/ 1, /*day_budget*/ 5, /*context*/ 5);
+        first.safety_margin = QuotaVector::new(/*rpm*/ 2, /*tpm*/ 2, /*concurrency*/ 0, /*day_budget*/ 2, /*context*/ 2);
         scheduler.enqueue(first).expect("enqueue margin");
-        let permit = scheduler.grant_next(2).expect("tick").expect("permit");
-        assert_eq!(permit.reserved, QuotaVector::new(7, 7, 1, 7, 7));
+        let permit = scheduler.grant_next(/*now_ms*/ 2).expect("tick").expect("permit");
+        assert_eq!(permit.reserved, QuotaVector::new(/*rpm*/ 7, /*tpm*/ 7, /*concurrency*/ 1, /*day_budget*/ 7, /*context*/ 7));
         let held_before_conflict = scheduler.held();
         let revision_before_conflict = scheduler.revision();
-        let mut conflict = request(&scheduler, "margin-b", "b", 100);
+        let mut conflict = request(&scheduler, "margin-b", "b", /*deadline_ms*/ 100);
         conflict.expected_revision = scheduler.revision();
         conflict.idempotency_key = permit.idempotency_key.clone();
         assert_eq!(
@@ -1058,20 +1058,20 @@ mod tests {
         assert_eq!(scheduler.held(), held_before_conflict);
         assert_eq!(scheduler.revision(), revision_before_conflict);
         scheduler.release(&permit).expect("release");
-        let mut second = request(&scheduler, "margin-c", "c", 100);
+        let mut second = request(&scheduler, "margin-c", "c", /*deadline_ms*/ 100);
         second.expected_revision = scheduler.revision();
-        second.estimate = QuotaVector::new(8, 8, 1, 8, 8);
-        second.safety_margin = QuotaVector::new(2, 2, 0, 2, 2);
+        second.estimate = QuotaVector::new(/*rpm*/ 8, /*tpm*/ 8, /*concurrency*/ 1, /*day_budget*/ 8, /*context*/ 8);
+        second.safety_margin = QuotaVector::new(/*rpm*/ 2, /*tpm*/ 2, /*concurrency*/ 0, /*day_budget*/ 2, /*context*/ 2);
         assert_eq!(scheduler.enqueue(second), Ok(()));
     }
 
     #[test]
     fn b4_duplicate_and_stale_callbacks_are_side_effect_free() {
         let mut scheduler = LocalScheduler::new(resource(QuotaLimits::known(QuotaVector::new(
-            10, 10, 2, 10, 10,
+            /*rpm*/ 10, /*tpm*/ 10, /*concurrency*/ 2, /*day_budget*/ 10, /*context*/ 10,
         ))))
         .expect("scheduler");
-        let first = request(&scheduler, "same", "a", 100);
+        let first = request(&scheduler, "same", "a", /*deadline_ms*/ 100);
         scheduler.enqueue(first.clone()).expect("enqueue");
         let mut duplicate = first;
         duplicate.expected_revision = scheduler.revision();
@@ -1079,10 +1079,10 @@ mod tests {
             scheduler.enqueue(duplicate),
             Err(SchedulerError::DuplicateRequest)
         );
-        let permit = scheduler.grant_next(2).expect("tick").expect("permit");
+        let permit = scheduler.grant_next(/*now_ms*/ 2).expect("tick").expect("permit");
         let held_before = scheduler.held();
         scheduler
-            .rebind(3, 8, 12, digest("fence-8"))
+            .rebind(/*authority_epoch*/ 3, /*owner_epoch*/ 8, /*generation*/ 12, digest("fence-8"))
             .expect("rebind");
         assert_eq!(scheduler.release(&permit), Err(SchedulerError::StaleFence));
         assert_eq!(scheduler.held(), held_before);
@@ -1093,7 +1093,7 @@ mod tests {
     #[test]
     fn b4_edf_within_subject_and_jain_fairness_are_deterministic() {
         let mut scheduler = LocalScheduler::new(resource(QuotaLimits::known(QuotaVector::new(
-            32, 32, 1, 32, 32,
+            /*rpm*/ 32, /*tpm*/ 32, /*concurrency*/ 1, /*day_budget*/ 32, /*context*/ 32,
         ))))
         .expect("scheduler");
         for index in 0..12 {
@@ -1108,7 +1108,7 @@ mod tests {
         for now in 2..14 {
             let permit = scheduler.grant_next(now).expect("tick").expect("permit");
             grants.push(permit);
-            let actual = QuotaVector::new(1, 1, 1, 1, 1);
+            let actual = QuotaVector::new(/*rpm*/ 1, /*tpm*/ 1, /*concurrency*/ 1, /*day_budget*/ 1, /*context*/ 1);
             scheduler
                 .complete(&grants[grants.len() - 1], actual)
                 .expect("complete");
@@ -1134,31 +1134,31 @@ mod tests {
         assert!(jain_fairness_ppm(counts) >= 950_000);
         assert!(scheduler.max_wait_quanta() <= 3);
         assert_eq!(scheduler.held(), QuotaVector::default());
-        assert_eq!(scheduler.used(), QuotaVector::new(12, 12, 0, 12, 12));
+        assert_eq!(scheduler.used(), QuotaVector::new(/*rpm*/ 12, /*tpm*/ 12, /*concurrency*/ 0, /*day_budget*/ 12, /*context*/ 12));
     }
 
     #[test]
     fn b4_cooldown_deadline_and_unavailable_states_fail_closed() {
         let mut scheduler = LocalScheduler::new(resource(QuotaLimits::known(QuotaVector::new(
-            10, 10, 2, 10, 10,
+            /*rpm*/ 10, /*tpm*/ 10, /*concurrency*/ 2, /*day_budget*/ 10, /*context*/ 10,
         ))))
         .expect("scheduler");
-        scheduler.set_cooldown(10);
+        scheduler.set_cooldown(/*cooldown_until_ms*/ 10);
         scheduler
-            .enqueue(request(&scheduler, "cooldown", "a", 100))
+            .enqueue(request(&scheduler, "cooldown", "a", /*deadline_ms*/ 100))
             .expect("enqueue");
-        assert_eq!(scheduler.grant_next(9).expect("tick"), None);
-        assert!(scheduler.grant_next(10).expect("tick").is_some());
+        assert_eq!(scheduler.grant_next(/*now_ms*/ 9).expect("tick"), None);
+        assert!(scheduler.grant_next(/*now_ms*/ 10).expect("tick").is_some());
 
-        let mut expired = request(&scheduler, "expired", "b", 20);
+        let mut expired = request(&scheduler, "expired", "b", /*deadline_ms*/ 20);
         expired.expected_revision = scheduler.revision();
         expired.enqueued_at_ms = 11;
         scheduler.enqueue(expired).expect("enqueue expired");
-        assert_eq!(scheduler.grant_next(20).expect("tick"), None);
+        assert_eq!(scheduler.grant_next(/*now_ms*/ 20).expect("tick"), None);
         assert_eq!(scheduler.expired_rejections(), 1);
 
         scheduler.resource.state = ResourceState::Draining;
-        let mut denied = request(&scheduler, "draining", "c", 100);
+        let mut denied = request(&scheduler, "draining", "c", /*deadline_ms*/ 100);
         denied.expected_revision = scheduler.revision();
         assert_eq!(
             scheduler.enqueue(denied),
@@ -1169,11 +1169,11 @@ mod tests {
     #[test]
     fn b4_enqueue_counter_overflow_is_transactional() {
         let mut revision_exhausted = LocalScheduler::new(resource(QuotaLimits::known(
-            QuotaVector::new(10, 10, 2, 10, 10),
+            QuotaVector::new(/*rpm*/ 10, /*tpm*/ 10, /*concurrency*/ 2, /*day_budget*/ 10, /*context*/ 10),
         )))
         .expect("scheduler");
         revision_exhausted.revision = u64::MAX;
-        let revision_request = request(&revision_exhausted, "revision-max", "a", 100);
+        let revision_request = request(&revision_exhausted, "revision-max", "a", /*deadline_ms*/ 100);
         let before_revision = revision_exhausted.clone();
         assert_eq!(
             revision_exhausted.enqueue(revision_request),
@@ -1182,11 +1182,11 @@ mod tests {
         assert_eq!(revision_exhausted, before_revision);
 
         let mut sequence_exhausted = LocalScheduler::new(resource(QuotaLimits::known(
-            QuotaVector::new(10, 10, 2, 10, 10),
+            QuotaVector::new(/*rpm*/ 10, /*tpm*/ 10, /*concurrency*/ 2, /*day_budget*/ 10, /*context*/ 10),
         )))
         .expect("scheduler");
         sequence_exhausted.next_sequence = u64::MAX;
-        let sequence_request = request(&sequence_exhausted, "sequence-max", "a", 100);
+        let sequence_request = request(&sequence_exhausted, "sequence-max", "a", /*deadline_ms*/ 100);
         let before_sequence = sequence_exhausted.clone();
         assert_eq!(
             sequence_exhausted.enqueue(sequence_request),
@@ -1198,40 +1198,40 @@ mod tests {
     #[test]
     fn b4_grant_counter_overflow_is_transactional() {
         let mut nonce_exhausted = LocalScheduler::new(resource(QuotaLimits::known(
-            QuotaVector::new(10, 10, 2, 10, 10),
+            QuotaVector::new(/*rpm*/ 10, /*tpm*/ 10, /*concurrency*/ 2, /*day_budget*/ 10, /*context*/ 10),
         )))
         .expect("scheduler");
         nonce_exhausted
-            .enqueue(request(&nonce_exhausted, "nonce-max", "a", 100))
+            .enqueue(request(&nonce_exhausted, "nonce-max", "a", /*deadline_ms*/ 100))
             .expect("enqueue");
         nonce_exhausted.next_permit_nonce = u64::MAX;
         let before_nonce = nonce_exhausted.clone();
         assert_eq!(
-            nonce_exhausted.grant_next(2),
+            nonce_exhausted.grant_next(/*now_ms*/ 2),
             Err(SchedulerError::InvalidRequest)
         );
         assert_eq!(nonce_exhausted, before_nonce);
 
         let mut revision_exhausted = LocalScheduler::new(resource(QuotaLimits::known(
-            QuotaVector::new(10, 10, 2, 10, 10),
+            QuotaVector::new(/*rpm*/ 10, /*tpm*/ 10, /*concurrency*/ 2, /*day_budget*/ 10, /*context*/ 10),
         )))
         .expect("scheduler");
         revision_exhausted
-            .enqueue(request(&revision_exhausted, "grant-revision-max", "a", 100))
+            .enqueue(request(&revision_exhausted, "grant-revision-max", "a", /*deadline_ms*/ 100))
             .expect("enqueue");
         revision_exhausted.revision = u64::MAX;
         let before_revision = revision_exhausted.clone();
         assert_eq!(
-            revision_exhausted.grant_next(2),
+            revision_exhausted.grant_next(/*now_ms*/ 2),
             Err(SchedulerError::InvalidRequest)
         );
         assert_eq!(revision_exhausted, before_revision);
 
         let mut grants_exhausted = LocalScheduler::new(resource(QuotaLimits::known(
-            QuotaVector::new(10, 10, 2, 10, 10),
+            QuotaVector::new(/*rpm*/ 10, /*tpm*/ 10, /*concurrency*/ 2, /*day_budget*/ 10, /*context*/ 10),
         )))
         .expect("scheduler");
-        let grant_request = request(&grants_exhausted, "grant-count-max", "a", 100);
+        let grant_request = request(&grants_exhausted, "grant-count-max", "a", /*deadline_ms*/ 100);
         let subject_key = grant_request.subject_key();
         grants_exhausted.enqueue(grant_request).expect("enqueue");
         grants_exhausted
@@ -1239,7 +1239,7 @@ mod tests {
             .insert(subject_key, u64::MAX);
         let before_grants = grants_exhausted.clone();
         assert_eq!(
-            grants_exhausted.grant_next(2),
+            grants_exhausted.grant_next(/*now_ms*/ 2),
             Err(SchedulerError::InvalidRequest)
         );
         assert_eq!(grants_exhausted, before_grants);
@@ -1248,26 +1248,26 @@ mod tests {
     #[test]
     fn b4_completion_and_release_overflow_are_transactional() {
         let mut usage_exhausted = LocalScheduler::new(resource(QuotaLimits::known(
-            QuotaVector::new(10, 10, 2, 10, 10),
+            QuotaVector::new(/*rpm*/ 10, /*tpm*/ 10, /*concurrency*/ 2, /*day_budget*/ 10, /*context*/ 10),
         )))
         .expect("scheduler");
         usage_exhausted
-            .enqueue(request(&usage_exhausted, "usage-max", "a", 100))
+            .enqueue(request(&usage_exhausted, "usage-max", "a", /*deadline_ms*/ 100))
             .expect("enqueue");
         let usage_permit = usage_exhausted
-            .grant_next(2)
+            .grant_next(/*now_ms*/ 2)
             .expect("tick")
             .expect("permit");
         usage_exhausted.used.rpm = u64::MAX;
         let before_usage = usage_exhausted.clone();
         assert_eq!(
-            usage_exhausted.complete(&usage_permit, QuotaVector::new(1, 0, 0, 0, 0),),
+            usage_exhausted.complete(&usage_permit, QuotaVector::new(/*rpm*/ 1, /*tpm*/ 0, /*concurrency*/ 0, /*day_budget*/ 0, /*context*/ 0),),
             Err(SchedulerError::QuotaExceeded)
         );
         assert_eq!(usage_exhausted, before_usage);
 
         let mut completion_revision_exhausted = LocalScheduler::new(resource(QuotaLimits::known(
-            QuotaVector::new(10, 10, 2, 10, 10),
+            QuotaVector::new(/*rpm*/ 10, /*tpm*/ 10, /*concurrency*/ 2, /*day_budget*/ 10, /*context*/ 10),
         )))
         .expect("scheduler");
         completion_revision_exhausted
@@ -1275,11 +1275,11 @@ mod tests {
                 &completion_revision_exhausted,
                 "completion-revision-max",
                 "a",
-                100,
+                /*deadline_ms*/ 100,
             ))
             .expect("enqueue");
         let completion_permit = completion_revision_exhausted
-            .grant_next(2)
+            .grant_next(/*now_ms*/ 2)
             .expect("tick")
             .expect("permit");
         completion_revision_exhausted.revision = u64::MAX;
@@ -1291,7 +1291,7 @@ mod tests {
         assert_eq!(completion_revision_exhausted, before_completion_revision);
 
         let mut release_revision_exhausted = LocalScheduler::new(resource(QuotaLimits::known(
-            QuotaVector::new(10, 10, 2, 10, 10),
+            QuotaVector::new(/*rpm*/ 10, /*tpm*/ 10, /*concurrency*/ 2, /*day_budget*/ 10, /*context*/ 10),
         )))
         .expect("scheduler");
         release_revision_exhausted
@@ -1299,11 +1299,11 @@ mod tests {
                 &release_revision_exhausted,
                 "release-revision-max",
                 "a",
-                100,
+                /*deadline_ms*/ 100,
             ))
             .expect("enqueue");
         let release_permit = release_revision_exhausted
-            .grant_next(2)
+            .grant_next(/*now_ms*/ 2)
             .expect("tick")
             .expect("permit");
         release_revision_exhausted.revision = u64::MAX;
@@ -1323,11 +1323,11 @@ mod tests {
             ResourceState::Unknown,
         ] {
             let mut scheduler = LocalScheduler::new(resource(QuotaLimits::known(
-                QuotaVector::new(1, 1, 1, 1, 1),
+                QuotaVector::new(/*rpm*/ 1, /*tpm*/ 1, /*concurrency*/ 1, /*day_budget*/ 1, /*context*/ 1),
             )))
             .expect("scheduler");
             scheduler.resource.state = state;
-            let request = request(&scheduler, "state", "agent", 100);
+            let request = request(&scheduler, "state", "agent", /*deadline_ms*/ 100);
             assert_eq!(
                 scheduler.enqueue(request),
                 Err(SchedulerError::ResourceUnavailable)

@@ -61,15 +61,15 @@ async fn replacements_reuse_one_slot_even_at_full_identity_capacity() {
 async fn stale_and_unversioned_requests_cannot_stop_or_resurrect_a_successor() {
     let stop = CancellationToken::new();
     let mut host = RuntimeTasks::new(stop.clone(), Duration::from_secs(2)).unwrap();
-    start(&mut host, 1, None).unwrap();
-    assert!(start(&mut host, 2, Some(1)).is_err());
-    host.retire_optional_generation("optional.timer", generation(1))
+    start(&mut host, /*epoch*/ 1, /*previous*/ None).unwrap();
+    assert!(start(&mut host, /*epoch*/ 2, Some(1)).is_err());
+    host.retire_optional_generation("optional.timer", generation(/*value*/ 1))
         .await
         .unwrap();
-    assert!(start(&mut host, 1, Some(1)).is_err());
-    start(&mut host, 2, Some(1)).unwrap();
+    assert!(start(&mut host, /*epoch*/ 1, Some(1)).is_err());
+    start(&mut host, /*epoch*/ 2, Some(1)).unwrap();
     assert!(
-        host.retire_optional_generation("optional.timer", generation(1))
+        host.retire_optional_generation("optional.timer", generation(/*value*/ 1))
             .await
             .is_err()
     );
@@ -78,10 +78,10 @@ async fn stale_and_unversioned_requests_cannot_stop_or_resurrect_a_successor() {
         host.spawn_optional_service("optional.timer", |_| async { Ok(()) }, || Ok(()), || Ok(()),)
             .is_err()
     );
-    assert!(start(&mut host, 3, Some(1)).is_err());
+    assert!(start(&mut host, /*epoch*/ 3, Some(1)).is_err());
     assert_eq!(host.active_count(), 1);
     assert!(!stop.is_cancelled());
-    host.retire_optional_generation("optional.timer", generation(2))
+    host.retire_optional_generation("optional.timer", generation(/*value*/ 2))
         .await
         .unwrap();
     host.shutdown().await;
@@ -91,14 +91,14 @@ async fn stale_and_unversioned_requests_cannot_stop_or_resurrect_a_successor() {
 async fn rejected_registration_never_invokes_factory_or_advances_fence() {
     let stop = CancellationToken::new();
     let mut host = RuntimeTasks::new(stop, Duration::from_secs(2)).unwrap();
-    start(&mut host, 1, None).unwrap();
+    start(&mut host, /*epoch*/ 1, /*previous*/ None).unwrap();
     let calls = Arc::new(AtomicUsize::new(0));
     let observed = Arc::clone(&calls);
     assert!(
         host.spawn_optional_service_generation(
             "optional.timer",
-            generation(2),
-            Some(generation(1)),
+            generation(/*value*/ 2),
+            Some(generation(/*value*/ 1)),
             move |_| {
                 observed.fetch_add(1, Ordering::SeqCst);
                 async { Ok(()) }
@@ -110,13 +110,13 @@ async fn rejected_registration_never_invokes_factory_or_advances_fence() {
     );
     tokio::task::yield_now().await;
     assert_eq!(calls.load(Ordering::SeqCst), 0);
-    assert_eq!(host.service_generations["optional.timer"], generation(1));
-    host.retire_optional_generation("optional.timer", generation(1))
+    assert_eq!(host.service_generations["optional.timer"], generation(/*value*/ 1));
+    host.retire_optional_generation("optional.timer", generation(/*value*/ 1))
         .await
         .unwrap();
     host.shutdown().await;
-    assert!(start(&mut host, 2, Some(1)).is_err());
-    assert_eq!(host.service_generations["optional.timer"], generation(1));
+    assert!(start(&mut host, /*epoch*/ 2, Some(1)).is_err());
+    assert_eq!(host.service_generations["optional.timer"], generation(/*value*/ 1));
     assert!(host.retired_names.contains("optional.timer"));
     assert_eq!(host.admitted_names.len(), 1);
 }
@@ -128,8 +128,8 @@ async fn a_drain_timeout_does_not_free_the_slot_or_acknowledge_retirement() {
     let (release, released) = oneshot::channel::<()>();
     host.spawn_optional_service_generation(
         "optional.timer",
-        generation(1),
-        None,
+        generation(/*value*/ 1),
+        /*expected_predecessor*/ None,
         |stop| async move {
             stop.cancelled().await;
             released.await.unwrap();
@@ -140,19 +140,19 @@ async fn a_drain_timeout_does_not_free_the_slot_or_acknowledge_retirement() {
     )
     .unwrap();
     assert!(
-        host.retire_optional_generation("optional.timer", generation(1))
+        host.retire_optional_generation("optional.timer", generation(/*value*/ 1))
             .await
             .is_err()
     );
-    assert!(start(&mut host, 2, Some(1)).is_err());
+    assert!(start(&mut host, /*epoch*/ 2, Some(1)).is_err());
     assert!(!host.retired_names.contains("optional.timer"));
     assert_eq!(host.active_count(), 1);
     assert!(!stop.is_cancelled());
     release.send(()).unwrap();
-    host.retire_optional_generation("optional.timer", generation(1))
+    host.retire_optional_generation("optional.timer", generation(/*value*/ 1))
         .await
         .unwrap();
-    start(&mut host, 2, Some(1)).unwrap();
+    start(&mut host, /*epoch*/ 2, Some(1)).unwrap();
     host.shutdown().await;
 }
 
@@ -162,8 +162,8 @@ async fn quarantined_failure_is_not_an_acknowledged_retirement() {
     let mut host = RuntimeTasks::new(stop.clone(), Duration::from_secs(2)).unwrap();
     host.spawn_optional_service_generation(
         "optional.timer",
-        generation(1),
-        None,
+        generation(/*value*/ 1),
+        /*expected_predecessor*/ None,
         |_| async { Err(AgentdError::Protocol("injected owner failure".to_string())) },
         || Ok(()),
         || Ok(()),
@@ -173,8 +173,8 @@ async fn quarantined_failure_is_not_an_acknowledged_retirement() {
     assert_eq!(host.active_count(), 0);
     assert_eq!(host.failures().len(), 1);
     assert!(!stop.is_cancelled());
-    assert!(start(&mut host, 2, Some(1)).is_err());
-    assert_eq!(host.service_generations["optional.timer"], generation(1));
+    assert!(start(&mut host, /*epoch*/ 2, Some(1)).is_err());
+    assert_eq!(host.service_generations["optional.timer"], generation(/*value*/ 1));
     host.shutdown().await;
 }
 
@@ -184,8 +184,8 @@ async fn failed_retirement_callback_fences_host_without_releasing_identity() {
     let mut host = RuntimeTasks::new(stop.clone(), Duration::from_secs(2)).unwrap();
     host.spawn_optional_service_generation(
         "optional.timer",
-        generation(1),
-        None,
+        generation(/*value*/ 1),
+        /*expected_predecessor*/ None,
         |stop| async move {
             stop.cancelled().await;
             Ok(())
@@ -199,13 +199,13 @@ async fn failed_retirement_callback_fences_host_without_releasing_identity() {
     )
     .unwrap();
     assert!(
-        host.retire_optional_generation("optional.timer", generation(1))
+        host.retire_optional_generation("optional.timer", generation(/*value*/ 1))
             .await
             .is_err()
     );
     assert!(stop.is_cancelled());
     assert!(!host.retired_names.contains("optional.timer"));
-    assert!(start(&mut host, 2, Some(1)).is_err());
+    assert!(start(&mut host, /*epoch*/ 2, Some(1)).is_err());
     assert!(host.run_until(async { Ok(()) }).await.is_err());
 }
 
@@ -223,7 +223,7 @@ async fn retired_legacy_name_cannot_bypass_its_single_use_contract() {
     )
     .unwrap();
     host.retire_optional("optional.timer").await.unwrap();
-    assert!(start(&mut host, 1, None).is_err());
+    assert!(start(&mut host, /*epoch*/ 1, /*previous*/ None).is_err());
     assert!(host.service_generations.is_empty());
     assert!(host.retired_names.contains("optional.timer"));
     host.shutdown().await;

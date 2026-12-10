@@ -339,7 +339,7 @@ mod tests {
         let hint_b = ProviderRoutingHint::from_header(Some(&HeaderValue::from_static("route-b")))
             .expect("valid hint")
             .expect("present hint");
-        let base = canonical_sha256(&ProviderWireSemantic::new(&request, Some(&hint_a), false))
+        let base = canonical_sha256(&ProviderWireSemantic::new(&request, Some(&hint_a), /*responses_lite*/ false))
             .expect("base wire digest");
 
         assert_ne!(
@@ -347,18 +347,18 @@ mod tests {
             canonical_sha256(&ProviderWireSemantic::new(
                 &changed_cache,
                 Some(&hint_a),
-                false,
+                /*responses_lite*/ false,
             ))
             .expect("cache wire digest")
         );
         assert_ne!(
             base,
-            canonical_sha256(&ProviderWireSemantic::new(&request, Some(&hint_b), false))
+            canonical_sha256(&ProviderWireSemantic::new(&request, Some(&hint_b), /*responses_lite*/ false))
                 .expect("routing wire digest")
         );
         assert_ne!(
             base,
-            canonical_sha256(&ProviderWireSemantic::new(&request, Some(&hint_a), true))
+            canonical_sha256(&ProviderWireSemantic::new(&request, Some(&hint_a), /*responses_lite*/ true))
                 .expect("responses-lite wire digest")
         );
     }
@@ -377,16 +377,16 @@ mod tests {
         .expect("valid hint")
         .expect("present hint");
 
-        let base = canonical_sha256(&ProviderWireSemantic::new(&request, Some(&hint_a), false))
+        let base = canonical_sha256(&ProviderWireSemantic::new(&request, Some(&hint_a), /*responses_lite*/ false))
             .expect("base wire digest");
         assert_ne!(
             base,
-            canonical_sha256(&ProviderWireSemantic::new(&request, Some(&hint_b), false,))
+            canonical_sha256(&ProviderWireSemantic::new(&request, Some(&hint_b), /*responses_lite*/ false,))
                 .expect("routing wire digest")
         );
         assert_ne!(
             base,
-            canonical_sha256(&ProviderWireSemantic::new(&request, Some(&hint_a), true,))
+            canonical_sha256(&ProviderWireSemantic::new(&request, Some(&hint_a), /*responses_lite*/ true,))
                 .expect("responses-lite wire digest")
         );
         assert_eq!(hint_a.as_str(), "model=gpt-test;tier=priority");
@@ -405,7 +405,7 @@ mod tests {
 
     #[test]
     fn responses_lite_is_derived_from_exact_transport_carriers() {
-        assert!(!responses_lite_from_http_header(None).expect("absent HTTP marker"));
+        assert!(!responses_lite_from_http_header(/*value*/ None).expect("absent HTTP marker"));
         assert!(
             responses_lite_from_http_header(Some(&HeaderValue::from_static("true")))
                 .expect("enabled HTTP marker")
@@ -417,7 +417,7 @@ mod tests {
             responses_lite_from_ws_metadata(Some(&metadata), key)
                 .expect("enabled websocket marker")
         );
-        assert!(!responses_lite_from_ws_metadata(None, key).expect("absent websocket marker"));
+        assert!(!responses_lite_from_ws_metadata(/*client_metadata*/ None, key).expect("absent websocket marker"));
     }
 
     #[test]

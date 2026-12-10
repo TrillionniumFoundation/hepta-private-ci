@@ -60,7 +60,7 @@ fn authority(agent: AgentId, owner_epoch: u64, label: &str) -> ProductionAuthori
     ProductionAuthorityLease::from_verified_parts(
         agent,
         Sha256Digest::for_bytes(format!("signed-grant:{label}").as_bytes()),
-        9,
+        /*authority_epoch*/ 9,
         owner_epoch,
         now_unix_seconds() + 3_600,
         ProductionAuthorityToken::from_verified_bytes(
@@ -110,9 +110,9 @@ async fn recovered_handoff_physically_fences_old_writer_before_successor_admissi
     let store = store(&temp).await;
     let owner = store.owner_agent_id().clone();
     let lease_id = "production:handoff:memory";
-    let old_authority = authority(owner.clone(), 4, "old");
+    let old_authority = authority(owner.clone(), /*owner_epoch*/ 4, "old");
     let old =
-        ProductionDurableWriter::open(store.clone(), old_authority, &AllowVerifier, lease_id, 1)
+        ProductionDurableWriter::open(store.clone(), old_authority, &AllowVerifier, lease_id, /*generation*/ 1)
             .await
             .expect("old writer");
 
@@ -128,8 +128,8 @@ async fn recovered_handoff_physically_fences_old_writer_before_successor_admissi
         domain_id: id("memory.cognitive"),
         source_writer: id("memory.writer.old"),
         target_writer: id("memory.writer.new"),
-        old_generation: Generation::new(1).expect("old generation"),
-        new_generation: Generation::new(2).expect("new generation"),
+        old_generation: Generation::new(/*value*/ 1).expect("old generation"),
+        new_generation: Generation::new(/*value*/ 2).expect("new generation"),
         authority_epoch: 9,
         migration_plan_digest: digest("migration-plan"),
         schema_digest: digest("schema"),
@@ -141,7 +141,7 @@ async fn recovered_handoff_physically_fences_old_writer_before_successor_admissi
         .advance(step(
             WriterHandoffPhaseV1::AdmissionStopped,
             "admission-stopped",
-            None,
+            /*outbox_watermark*/ None,
         ))
         .expect("stop admission");
     journal
@@ -153,7 +153,7 @@ async fn recovered_handoff_physically_fences_old_writer_before_successor_admissi
         .advance(step(
             WriterHandoffPhaseV1::OldWriterFenced,
             "old-writer-fenced",
-            None,
+            /*outbox_watermark*/ None,
         ))
         .expect("record old fence");
 
@@ -179,21 +179,21 @@ async fn recovered_handoff_physically_fences_old_writer_before_successor_admissi
     assert!(!recovered.checkpoint().new_writer_admission_open());
 
     recovered
-        .advance(step(WriterHandoffPhaseV1::Snapshotted, "snapshot", None))
+        .advance(step(WriterHandoffPhaseV1::Snapshotted, "snapshot", /*outbox_watermark*/ None))
         .expect("snapshot");
     recovered
-        .advance(step(WriterHandoffPhaseV1::Migrated, "migrated", None))
+        .advance(step(WriterHandoffPhaseV1::Migrated, "migrated", /*outbox_watermark*/ None))
         .expect("migrate");
     recovered
-        .advance(step(WriterHandoffPhaseV1::Validated, "validated", None))
+        .advance(step(WriterHandoffPhaseV1::Validated, "validated", /*outbox_watermark*/ None))
         .expect("validate");
 
     let successor = ProductionDurableWriter::open(
         store,
-        authority(owner, 5, "successor"),
+        authority(owner, /*owner_epoch*/ 5, "successor"),
         &AllowVerifier,
         lease_id,
-        2,
+        /*generation*/ 2,
     )
     .await
     .expect("successor writer after durable predecessor release");
@@ -201,7 +201,7 @@ async fn recovered_handoff_physically_fences_old_writer_before_successor_admissi
         .advance(step(
             WriterHandoffPhaseV1::NewWriterFenced,
             "new-writer-fenced",
-            None,
+            /*outbox_watermark*/ None,
         ))
         .expect("record successor fence");
     assert!(!recovered.checkpoint().new_writer_admission_open());
@@ -210,7 +210,7 @@ async fn recovered_handoff_physically_fences_old_writer_before_successor_admissi
         .advance(step(
             WriterHandoffPhaseV1::RoutePublished,
             "route-published",
-            None,
+            /*outbox_watermark*/ None,
         ))
         .expect("publish route");
     assert!(recovered.checkpoint().new_writer_admission_open());
@@ -219,6 +219,6 @@ async fn recovered_handoff_physically_fences_old_writer_before_successor_admissi
         .await
         .expect("successor admission after route publication");
     recovered
-        .advance(step(WriterHandoffPhaseV1::Retired, "retired", None))
+        .advance(step(WriterHandoffPhaseV1::Retired, "retired", /*outbox_watermark*/ None))
         .expect("retire old writer");
 }

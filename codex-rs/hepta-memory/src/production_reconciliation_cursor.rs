@@ -253,7 +253,7 @@ mod tests {
         );
         let stale = cursor.snapshot()?;
         assert_eq!(
-            cursor.publish(&stale, scope(&second, "second"), None)?,
+            cursor.publish(&stale, scope(&second, "second"), /*next*/ None)?,
             None
         );
         assert_eq!(
@@ -269,7 +269,7 @@ mod tests {
         assert_eq!(retained.destination, "second");
         assert!(retained.writer.ptr_eq(&Arc::downgrade(&second)));
         assert_eq!(
-            cursor.publish(&before_wrap, scope(&second, "second"), None)?,
+            cursor.publish(&before_wrap, scope(&second, "second"), /*next*/ None)?,
             None
         );
         assert_eq!(
@@ -302,7 +302,7 @@ mod tests {
         assert!(cursor.snapshot().is_err());
         assert!(
             cursor
-                .publish(&initial, scope(&identity_fixture()?, "destination"), None)
+                .publish(&initial, scope(&identity_fixture()?, "destination"), /*next*/ None)
                 .is_err()
         );
         Ok(())

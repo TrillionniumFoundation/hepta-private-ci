@@ -91,7 +91,7 @@ impl QualificationClient {
         let inner = connect_app_server(
             &ingress.socket_path,
             "hepta-two-agent-turn-recovery-e2e",
-            512,
+            /*channel_capacity*/ 512,
         )
         .await?;
         let codex_home = inner
@@ -327,7 +327,7 @@ impl QueueAdapter {
         let inner = connect_app_server_with_experimental(
             &ingress.socket_path,
             "hepta-agent-local-durable-queue-e2e",
-            64,
+            /*channel_capacity*/ 64,
             /*experimental_api*/ true,
         )
         .await?;
@@ -633,8 +633,8 @@ async fn killed_agent_recovers_same_turn_then_dispatches_queue_once_while_peer_s
 
     fleet.start(&agent_a)?;
     fleet.start(&agent_b)?;
-    let (control_a, initial_health_a) = fleet.wait_ready(&agent_a, 1).await?;
-    let (control_b, initial_health_b) = fleet.wait_ready(&agent_b, 1).await?;
+    let (control_a, initial_health_a) = fleet.wait_ready(&agent_a, /*generation*/ 1).await?;
+    let (control_b, initial_health_b) = fleet.wait_ready(&agent_b, /*generation*/ 1).await?;
     let initial_generation_b = generation(&fleet, &agent_b.agent_id)?;
 
     let mut client_a = QualificationClient::connect(&agent_a, &control_a).await?;
@@ -652,7 +652,7 @@ async fn killed_agent_recovers_same_turn_then_dispatches_queue_once_while_peer_s
         .await?;
     let original_turn_id = original.turn.id.clone();
     ensure!(original.turn.status == TurnStatus::InProgress);
-    wait_for_request_count(&model_a_state, 1).await?;
+    wait_for_request_count(&model_a_state, /*expected*/ 1).await?;
 
     let queued = queue_a
         .add(&thread_a.id, QUEUED_CLIENT_ID, QUEUED_TEXT)
@@ -690,7 +690,7 @@ async fn killed_agent_recovers_same_turn_then_dispatches_queue_once_while_peer_s
             .start_turn(&b_thread_id, B_CLIENT_ID, B_TEXT)
             .await
     });
-    wait_for_request_count(&model_b_state, 1).await?;
+    wait_for_request_count(&model_b_state, /*expected*/ 1).await?;
     let b_turn_id = client_b
         .wait_for_user_turn(&thread_b.id, B_CLIENT_ID, B_TEXT)
         .await?;
@@ -742,7 +742,7 @@ async fn killed_agent_recovers_same_turn_then_dispatches_queue_once_while_peer_s
         .restart(&agent_a.agent_id, Instant::now())?;
     // Restart acknowledges queued lifecycle work, not the next leased spawn.
     // Bind the client only after observing the actual successor process.
-    let (restarted_control_a, restarted_health_a) = fleet.wait_new_spawn(&agent_a, 1).await?;
+    let (restarted_control_a, restarted_health_a) = fleet.wait_new_spawn(&agent_a, /*previous_generation*/ 1).await?;
     ensure!(restarted_health_a.process_id != initial_health_a.process_id);
 
     let b_after_restart = control_b.health().await?;
@@ -828,7 +828,7 @@ async fn killed_agent_recovers_same_turn_then_dispatches_queue_once_while_peer_s
         TurnStatus::Completed,
     )?;
 
-    wait_for_request_count(&model_a_state, 3).await?;
+    wait_for_request_count(&model_a_state, /*expected*/ 3).await?;
     let b_before_release = control_b.health().await?;
     ensure!(b_before_release.ready);
     ensure!(b_before_release.process_id == initial_health_b.process_id);
@@ -855,7 +855,7 @@ async fn killed_agent_recovers_same_turn_then_dispatches_queue_once_while_peer_s
         .wait_turn_then_queue(&thread_b.id, &b_turn_id, B_QUEUED_CLIENT_ID)
         .await?;
     ensure!(b_queued_turn_id != b_turn_id);
-    wait_for_request_count(&model_b_state, 2).await?;
+    wait_for_request_count(&model_b_state, /*expected*/ 2).await?;
 
     let final_health_b = control_b.health().await?;
     ensure!(final_health_b.ready);
@@ -872,8 +872,8 @@ async fn killed_agent_recovers_same_turn_then_dispatches_queue_once_while_peer_s
     assert_user_item_once(&persisted_b.thread.turns, B_CLIENT_ID, B_TEXT)?;
     assert_user_item_once(&persisted_b.thread.turns, B_QUEUED_CLIENT_ID, B_QUEUED_TEXT)?;
 
-    assert_request_count_stable(&model_a_state, 3, "Agent A").await?;
-    assert_request_count_stable(&model_b_state, 2, "Agent B").await?;
+    assert_request_count_stable(&model_a_state, /*expected*/ 3, "Agent A").await?;
+    assert_request_count_stable(&model_b_state, /*expected*/ 2, "Agent B").await?;
     let requests_a = model_a_state
         .requests
         .lock()

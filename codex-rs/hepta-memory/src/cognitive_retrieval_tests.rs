@@ -44,7 +44,7 @@ fn revision(scope: CognitiveScope, content: &str) -> MemoryRevisionDraft {
 #[tokio::test]
 async fn retrieval_rrf_is_deterministic_explainable_and_revalidated() {
     let temp = TempDir::new().expect("temp dir");
-    let agent_id = agent_id(5);
+    let agent_id = agent_id(/*suffix*/ 5);
     let store = CognitiveStore::open(&layout(&temp, &agent_id))
         .await
         .expect("store");
@@ -100,7 +100,7 @@ async fn retrieval_rrf_is_deterministic_explainable_and_revalidated() {
         .await
         .expect("Charles memory");
 
-    let request = RetrievalRequest::new("Ada", 200);
+    let request = RetrievalRequest::new("Ada", /*now_unix_seconds*/ 200);
     let first = store
         .retrieve_memory_candidates(&access, &request)
         .await
@@ -130,7 +130,7 @@ async fn retrieval_rrf_is_deterministic_explainable_and_revalidated() {
     );
     assert!(matches!(
         store
-            .revalidate_memory_candidate(&access, &first.candidates[0].revalidation, 200,)
+            .revalidate_memory_candidate(&access, &first.candidates[0].revalidation, /*now_unix_seconds*/ 200,)
             .await
             .expect("revalidation"),
         RevalidationStatus::Current(_)
@@ -140,7 +140,7 @@ async fn retrieval_rrf_is_deterministic_explainable_and_revalidated() {
     source_drift.citations[0].content_sha256 = Sha256Digest::for_bytes(b"different source");
     assert_eq!(
         store
-            .revalidate_memory_candidate(&access, &source_drift, 200)
+            .revalidate_memory_candidate(&access, &source_drift, /*now_unix_seconds*/ 200)
             .await
             .expect("source drift"),
         RevalidationStatus::Stale(RevalidationDrift::SourceHash)
@@ -165,7 +165,7 @@ async fn retrieval_rrf_is_deterministic_explainable_and_revalidated() {
         .expect("generation advance");
     assert_eq!(
         store
-            .revalidate_memory_candidate(&access, &first.candidates[0].revalidation, 200,)
+            .revalidate_memory_candidate(&access, &first.candidates[0].revalidation, /*now_unix_seconds*/ 200,)
             .await
             .expect("generation drift"),
         RevalidationStatus::Stale(RevalidationDrift::KgProjectionGeneration)
@@ -176,7 +176,7 @@ async fn retrieval_rrf_is_deterministic_explainable_and_revalidated() {
         .correct_with_kg(
             &access,
             &ada_memory.id.memory_id,
-            1,
+            /*expected_revision*/ 1,
             &source(
                 CognitiveScope::AgentPrivate,
                 "ada-correction",
@@ -189,7 +189,7 @@ async fn retrieval_rrf_is_deterministic_explainable_and_revalidated() {
         .expect("correction");
     assert_eq!(
         store
-            .revalidate_memory_candidate(&access, &first.candidates[0].revalidation, 200,)
+            .revalidate_memory_candidate(&access, &first.candidates[0].revalidation, /*now_unix_seconds*/ 200,)
             .await
             .expect("head drift"),
         RevalidationStatus::Stale(RevalidationDrift::HeadRevision)
@@ -199,7 +199,7 @@ async fn retrieval_rrf_is_deterministic_explainable_and_revalidated() {
 #[tokio::test]
 async fn retrieval_fails_closed_across_agent_and_workspace_scope() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(6);
+    let owner = agent_id(/*suffix*/ 6);
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("store");
@@ -227,7 +227,7 @@ async fn retrieval_fails_closed_across_agent_and_workspace_scope() {
     let denied = CognitiveAccess::workspace_private(owner, denied_workspace);
     assert!(
         store
-            .retrieve_memory_candidates(&denied, &RetrievalRequest::new("astronomy", 200))
+            .retrieve_memory_candidates(&denied, &RetrievalRequest::new("astronomy", /*now_unix_seconds*/ 200))
             .await
             .expect("scoped retrieval")
             .candidates
@@ -237,10 +237,10 @@ async fn retrieval_fails_closed_across_agent_and_workspace_scope() {
         store.read_memory_head(&denied, &memory.id.memory_id).await,
         Err(CognitiveStoreError::AccessDenied(_))
     ));
-    let other_agent = CognitiveAccess::agent_private(agent_id(7));
+    let other_agent = CognitiveAccess::agent_private(agent_id(/*suffix*/ 7));
     assert!(matches!(
         store
-            .retrieve_memory_candidates(&other_agent, &RetrievalRequest::new("astronomy", 200),)
+            .retrieve_memory_candidates(&other_agent, &RetrievalRequest::new("astronomy", /*now_unix_seconds*/ 200),)
             .await,
         Err(CognitiveStoreError::AccessDenied(_))
     ));
@@ -249,7 +249,7 @@ async fn retrieval_fails_closed_across_agent_and_workspace_scope() {
 #[tokio::test]
 async fn batch_revalidation_is_ordered_and_uses_one_read_snapshot_across_generation_drift() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(8);
+    let owner = agent_id(/*suffix*/ 8);
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("store");
@@ -283,7 +283,7 @@ async fn batch_revalidation_is_ordered_and_uses_one_read_snapshot_across_generat
             .expect("seed snapshot memory");
     }
     let retrieved = store
-        .retrieve_memory_candidates(&access, &RetrievalRequest::new("Snapshot beacon", 200))
+        .retrieve_memory_candidates(&access, &RetrievalRequest::new("Snapshot beacon", /*now_unix_seconds*/ 200))
         .await
         .expect("retrieve both memories");
     assert_eq!(retrieved.candidates.len(), 2);
@@ -305,7 +305,7 @@ async fn batch_revalidation_is_ordered_and_uses_one_read_snapshot_across_generat
             .revalidate_memory_candidates_with_test_hook(
                 &batch_access,
                 &batch_bindings,
-                200,
+                /*now_unix_seconds*/ 200,
                 move |index| {
                     let after_first = Arc::clone(&batch_after_first);
                     let after_write = Arc::clone(&batch_after_write);
@@ -378,7 +378,7 @@ async fn batch_revalidation_is_ordered_and_uses_one_read_snapshot_across_generat
 
     assert!(
         store
-            .revalidate_memory_candidates(&access, &bindings, 200)
+            .revalidate_memory_candidates(&access, &bindings, /*now_unix_seconds*/ 200)
             .await
             .expect("fresh revalidation")
             .iter()
@@ -391,7 +391,7 @@ async fn batch_revalidation_is_ordered_and_uses_one_read_snapshot_across_generat
 #[tokio::test]
 async fn shared_canonical_entity_keeps_surviving_support_after_peer_correction_and_forget() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(9);
+    let owner = agent_id(/*suffix*/ 9);
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("store");
@@ -450,7 +450,7 @@ async fn shared_canonical_entity_keeps_surviving_support_after_peer_correction_a
         .memory;
 
     let initial = store
-        .retrieve_memory_candidates(&access, &RetrievalRequest::new("Shared Beacon", 200))
+        .retrieve_memory_candidates(&access, &RetrievalRequest::new("Shared Beacon", /*now_unix_seconds*/ 200))
         .await
         .expect("initial shared retrieval");
     for memory in [&first, &second] {
@@ -468,7 +468,7 @@ async fn shared_canonical_entity_keeps_surviving_support_after_peer_correction_a
         .correct_with_kg(
             &access,
             &first.id.memory_id,
-            1,
+            /*expected_revision*/ 1,
             &source(
                 CognitiveScope::AgentPrivate,
                 "shared-first-correction",
@@ -480,7 +480,7 @@ async fn shared_canonical_entity_keeps_surviving_support_after_peer_correction_a
         .await
         .expect("correct first support");
     let after_correction = store
-        .retrieve_memory_candidates(&access, &RetrievalRequest::new("Shared Beacon", 200))
+        .retrieve_memory_candidates(&access, &RetrievalRequest::new("Shared Beacon", /*now_unix_seconds*/ 200))
         .await
         .expect("shared retrieval after correction");
     let surviving = after_correction
@@ -504,7 +504,7 @@ async fn shared_canonical_entity_keeps_surviving_support_after_peer_correction_a
         .forget_with_kg(
             &access,
             &first.id.memory_id,
-            2,
+            /*expected_revision*/ 2,
             &source(
                 CognitiveScope::AgentPrivate,
                 "shared-first-forget",
@@ -520,7 +520,7 @@ async fn shared_canonical_entity_keeps_surviving_support_after_peer_correction_a
         .await
         .expect("forget first support");
     let after_forget = store
-        .retrieve_memory_candidates(&access, &RetrievalRequest::new("Shared Beacon", 200))
+        .retrieve_memory_candidates(&access, &RetrievalRequest::new("Shared Beacon", /*now_unix_seconds*/ 200))
         .await
         .expect("shared retrieval after forget");
     let surviving = after_forget
@@ -541,7 +541,7 @@ async fn shared_canonical_entity_keeps_surviving_support_after_peer_correction_a
 #[tokio::test]
 async fn graph_channel_has_one_global_bound_across_deduplicated_canonical_seeds() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(10);
+    let owner = agent_id(/*suffix*/ 10);
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("store");
@@ -622,11 +622,11 @@ async fn graph_channel_has_one_global_bound_across_deduplicated_canonical_seeds(
                     beta[0].clone(),
                 ),
             ],
-            200,
+            /*now*/ 200,
         )
         .await
         .expect("forward bounded graph channel");
-    assert_graph_bound_distribution(&forward, &alpha, &beta, 20, 12);
+    assert_graph_bound_distribution(&forward, &alpha, &beta, /*expected_first*/ 20, /*expected_second*/ 12);
 
     let reverse = store
         .graph_channel_for_test(
@@ -640,11 +640,11 @@ async fn graph_channel_has_one_global_bound_across_deduplicated_canonical_seeds(
                 (scope.clone(), generation, beta_entity, beta[1].clone()),
                 (scope, generation, alpha_entity, alpha[0].clone()),
             ],
-            200,
+            /*now*/ 200,
         )
         .await
         .expect("reverse bounded graph channel");
-    assert_graph_bound_distribution(&reverse, &beta, &alpha, 20, 12);
+    assert_graph_bound_distribution(&reverse, &beta, &alpha, /*expected_first*/ 20, /*expected_second*/ 12);
 }
 
 fn assert_graph_bound_distribution(

@@ -255,7 +255,7 @@ async fn assert_full_publication_history(store: &CognitiveStore, scope: &Cogniti
 #[tokio::test]
 async fn canonical_v2_sqlite_restart_query_correction_and_tombstone_are_one_chain() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(94);
+    let owner = agent_id(/*suffix*/ 94);
     let owner_layout = layout(&temp, &owner);
     let access = CognitiveAccess::agent_private(owner.clone());
     let scope = CognitiveScope::AgentPrivate;
@@ -268,7 +268,7 @@ async fn canonical_v2_sqlite_restart_query_correction_and_tombstone_are_one_chai
             &source(scope.clone(), "kg-oracle-first", first_content),
             &MemoryDraft {
                 stable_key: "kg-oracle-memory".to_string(),
-                revision: active_revision(scope.clone(), first_content, 100),
+                revision: active_revision(scope.clone(), first_content, /*valid_from*/ 100),
             },
             &KgFactSetDraft {
                 entities: vec![
@@ -329,7 +329,7 @@ async fn canonical_v2_sqlite_restart_query_correction_and_tombstone_are_one_chai
                 ada_id.clone(),
                 first.memory.id.clone(),
             )],
-            150,
+            /*now*/ 150,
         )
         .await
         .expect("SQLite graph query one");
@@ -340,9 +340,9 @@ async fn canonical_v2_sqlite_restart_query_correction_and_tombstone_are_one_chai
         .correct_with_kg(
             &access,
             &first.memory.id.memory_id,
-            1,
+            /*expected_revision*/ 1,
             &source(scope.clone(), "kg-oracle-correction", second_content),
-            &active_revision(scope.clone(), second_content, 200),
+            &active_revision(scope.clone(), second_content, /*valid_from*/ 200),
             &KgFactSetDraft {
                 entities: vec![
                     KgEntityFactDraft {
@@ -414,7 +414,7 @@ async fn canonical_v2_sqlite_restart_query_correction_and_tombstone_are_one_chai
                 ada_id.clone(),
                 second.memory.id.clone(),
             )],
-            250,
+            /*now*/ 250,
         )
         .await
         .expect("SQLite graph query two");
@@ -439,7 +439,7 @@ async fn canonical_v2_sqlite_restart_query_correction_and_tombstone_are_one_chai
         .forget_with_kg(
             &access,
             &second.memory.id.memory_id,
-            2,
+            /*expected_revision*/ 2,
             &source(
                 scope.clone(),
                 "kg-oracle-forget",
@@ -500,7 +500,7 @@ async fn canonical_v2_sqlite_restart_query_correction_and_tombstone_are_one_chai
                     revision: forgotten.memory.id.revision,
                 },
             )],
-            350,
+            /*now*/ 350,
         )
         .await
         .expect("SQLite graph query after tombstone");
@@ -510,7 +510,7 @@ async fn canonical_v2_sqlite_restart_query_correction_and_tombstone_are_one_chai
 #[tokio::test]
 async fn canonical_entity_shape_conflicts_while_live_and_evolves_after_correction() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(95);
+    let owner = agent_id(/*suffix*/ 95);
     let owner_layout = layout(&temp, &owner);
     let access = CognitiveAccess::agent_private(owner.clone());
     let scope = CognitiveScope::AgentPrivate;
@@ -522,7 +522,7 @@ async fn canonical_entity_shape_conflicts_while_live_and_evolves_after_correctio
             &source(scope.clone(), "kg-shape-first", "Ada shape v1"),
             &MemoryDraft {
                 stable_key: "kg-shape-primary".to_string(),
-                revision: active_revision(scope.clone(), "Ada shape v1", 100),
+                revision: active_revision(scope.clone(), "Ada shape v1", /*valid_from*/ 100),
             },
             &KgFactSetDraft {
                 entities: vec![KgEntityFactDraft {
@@ -542,7 +542,7 @@ async fn canonical_entity_shape_conflicts_while_live_and_evolves_after_correctio
             &source(scope.clone(), "kg-shape-conflict", "Ada conflicting shape"),
             &MemoryDraft {
                 stable_key: "kg-shape-secondary".to_string(),
-                revision: active_revision(scope.clone(), "Ada conflicting shape", 110),
+                revision: active_revision(scope.clone(), "Ada conflicting shape", /*valid_from*/ 110),
             },
             &KgFactSetDraft {
                 entities: vec![KgEntityFactDraft {
@@ -564,9 +564,9 @@ async fn canonical_entity_shape_conflicts_while_live_and_evolves_after_correctio
         .correct_with_kg(
             &access,
             &first.memory.id.memory_id,
-            1,
+            /*expected_revision*/ 1,
             &source(scope.clone(), "kg-shape-correction", "Ada shape v2"),
-            &active_revision(scope.clone(), "Ada shape v2", 120),
+            &active_revision(scope.clone(), "Ada shape v2", /*valid_from*/ 120),
             &KgFactSetDraft {
                 entities: vec![KgEntityFactDraft {
                     key: "ada".to_string(),

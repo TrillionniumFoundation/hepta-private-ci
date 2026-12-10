@@ -49,7 +49,7 @@ fn decision() -> GovernanceDecisionRecord {
         },
         PolicyPhase::Admission,
         GovernanceMode::Shadow,
-        PolicyStamp::new("hepta.summary.test.v1", 1, b"allow"),
+        PolicyStamp::new("hepta.summary.test.v1", /*revision*/ 1, b"allow"),
         GovernanceDecision::Allow,
     )
 }
@@ -107,7 +107,7 @@ async fn governance_summary_moves_from_pending_to_terminal() {
     assert_eq!(pending.governance.receipts, 0);
     assert_eq!(pending.governance.pending_actions, 1);
 
-    let receipt = GovernanceReceipt::new(decision, None, false, HandlerOutcome::Blocked);
+    let receipt = GovernanceReceipt::new(decision, /*authorization*/ None, /*host_accepted*/ false, HandlerOutcome::Blocked);
     assert_eq!(
         store.append_receipt(&receipt).await.expect("receipt"),
         AppendDisposition::Inserted

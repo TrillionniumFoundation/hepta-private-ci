@@ -33,13 +33,13 @@ fn wire_v2_can_only_produce_indeterminate_authority_free_request() -> Result<(),
 {
     let intent = unbound();
     let envelope =
-        encode_codex_operation_intent_wire_v2(&intent, id("runtime.agentd"), Generation::new(3)?)?;
-    let receipt = adapt_wire_v2(1, &envelope)?;
+        encode_codex_operation_intent_wire_v2(&intent, id("runtime.agentd"), Generation::new(/*value*/ 3)?)?;
+    let receipt = adapt_wire_v2(/*now_ms*/ 1, &envelope)?;
     assert_eq!(receipt.status, AdapterStatus::Indeterminate);
     assert!(!receipt.model_authority);
     assert!(!receipt.provider_authority);
     assert!(matches!(
-        encode_codex_operation_intent_wire_v2(&intent, id("context.compiler"), Generation::new(4)?,),
+        encode_codex_operation_intent_wire_v2(&intent, id("context.compiler"), Generation::new(/*value*/ 4)?,),
         Err(WireAdapterError::UnexpectedProducer(_))
     ));
     Ok(())
@@ -50,7 +50,7 @@ fn wire_v2_refuses_to_drop_product_binding() {
     let mut intent = unbound();
     intent.app_server_binding = Some(AppServerRequestBinding {
         source_admission_digest: Digest32::of_bytes(b"source"),
-        agent_generation: Generation::new(3).unwrap(),
+        agent_generation: Generation::new(/*value*/ 3).unwrap(),
         session_id: id("session.1"),
         client_user_message_id: id("request.1"),
         user_input_digest: Digest32::of_bytes(b"user-input"),
@@ -63,7 +63,7 @@ fn wire_v2_refuses_to_drop_product_binding() {
         encode_codex_operation_intent_wire_v2(
             &intent,
             id("runtime.agentd"),
-            Generation::new(3).unwrap()
+            Generation::new(/*value*/ 3).unwrap()
         ),
         Err(WireAdapterError::ProductBindingUnsupported)
     ));
@@ -75,14 +75,14 @@ fn wire_v2_rejects_unknown_fields_and_payload_drift() -> Result<(), Box<dyn StdE
     let invalid = WireEnvelopeV2::new(
         id(CODEX_OPERATION_INTENT_WIRE_SCHEMA_V2),
         id("runtime.agentd"),
-        Generation::new(3)?,
+        Generation::new(/*value*/ 3)?,
         format!(
             "{{\"operation_id\":\"operation.1\",\"thread_id\":\"thread.1\",\"method_id\":\"turn.start\",\"payload_digest\":\"{digest}\",\"lease_payload_digest\":\"{digest}\",\"deadline_ms\":100,\"unknown\":true}}"
         )
         .into_bytes(),
     )?;
     assert!(matches!(
-        adapt_wire_v2(1, &invalid),
+        adapt_wire_v2(/*now_ms*/ 1, &invalid),
         Err(WireAdapterError::Payload(SchemaCodecError::Rejected(
             "codex operation intent schema rejected"
         )))
@@ -92,14 +92,14 @@ fn wire_v2_rejects_unknown_fields_and_payload_drift() -> Result<(), Box<dyn StdE
     let drift = WireEnvelopeV2::new(
         id(CODEX_OPERATION_INTENT_WIRE_SCHEMA_V2),
         id("runtime.agentd"),
-        Generation::new(3)?,
+        Generation::new(/*value*/ 3)?,
         format!(
             "{{\"operation_id\":\"operation.1\",\"thread_id\":\"thread.1\",\"method_id\":\"turn.start\",\"payload_digest\":\"{digest}\",\"lease_payload_digest\":\"{other}\",\"deadline_ms\":100}}"
         )
         .into_bytes(),
     )?;
     assert!(matches!(
-        adapt_wire_v2(1, &drift),
+        adapt_wire_v2(/*now_ms*/ 1, &drift),
         Err(WireAdapterError::Payload(SchemaCodecError::Rejected(
             "payload binding mismatch"
         )))
@@ -108,14 +108,14 @@ fn wire_v2_rejects_unknown_fields_and_payload_drift() -> Result<(), Box<dyn StdE
     let wrong_producer = WireEnvelopeV2::new(
         id(CODEX_OPERATION_INTENT_WIRE_SCHEMA_V2),
         id("context.compiler"),
-        Generation::new(3)?,
+        Generation::new(/*value*/ 3)?,
         format!(
             "{{\"operation_id\":\"operation.1\",\"thread_id\":\"thread.1\",\"method_id\":\"turn.start\",\"payload_digest\":\"{digest}\",\"lease_payload_digest\":\"{digest}\",\"deadline_ms\":100}}"
         )
         .into_bytes(),
     )?;
     assert!(matches!(
-        adapt_wire_v2(1, &wrong_producer),
+        adapt_wire_v2(/*now_ms*/ 1, &wrong_producer),
         Err(WireAdapterError::UnexpectedProducer(_))
     ));
     Ok(())

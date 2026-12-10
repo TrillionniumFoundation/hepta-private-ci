@@ -122,7 +122,7 @@ async fn serving_agent_survives_unrelated_registry_corruption() {
 async fn configured_intelligence_runner_is_not_advertised_without_daemon_ingress() {
     let (temp, _registry, state) = fixture().expect("runtime fixture");
     let before = state
-        .response(1, 1, crate::AgentdMethod::Capabilities)
+        .response(/*request_id*/ 1, /*spawn_generation*/ 1, crate::AgentdMethod::Capabilities)
         .await
         .expect("initial capabilities");
     let signer = ed25519_dalek::SigningKey::from_bytes(&[41; 32]);
@@ -244,7 +244,7 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
         artifact_set_digest: digest('4'),
         authority_epoch: 7,
         generation: 2,
-        fence_digest: run_fence(&state, 2),
+        fence_digest: run_fence(&state, /*current_generation*/ 2),
         deadline_ms: u64::MAX - 1,
     };
     let mut stale_generation = snapshot.clone();
@@ -253,8 +253,8 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
     assert!(
         state
             .response(
-                11,
-                1,
+                /*request_id*/ 11,
+                /*spawn_generation*/ 1,
                 crate::AgentdMethod::RunStart {
                     snapshot: stale_generation,
                 },
@@ -269,8 +269,8 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
     assert!(
         state
             .response(
-                11,
-                1,
+                /*request_id*/ 11,
+                /*spawn_generation*/ 1,
                 crate::AgentdMethod::RunStart {
                     snapshot: stale_fence,
                 },
@@ -281,8 +281,8 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
 
     let started = state
         .response(
-            11,
-            1,
+            /*request_id*/ 11,
+            /*spawn_generation*/ 1,
             crate::AgentdMethod::RunStart {
                 snapshot: snapshot.clone(),
             },
@@ -297,8 +297,8 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
 
     let attached = state
         .response(
-            12,
-            1,
+            /*request_id*/ 12,
+            /*spawn_generation*/ 1,
             crate::AgentdMethod::RunAttachContext {
                 expected_revision: started.revision,
                 attachment: crate::AgentContextAttachment {
@@ -326,8 +326,8 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
 
     let dispatched = state
         .response(
-            13,
-            1,
+            /*request_id*/ 13,
+            /*spawn_generation*/ 1,
             crate::AgentdMethod::RunMarkDispatched {
                 run_id: snapshot.run_id.clone(),
                 expected_revision: attached.revision,
@@ -345,8 +345,8 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
     assert!(
         state
             .response(
-                14,
-                1,
+                /*request_id*/ 14,
+                /*spawn_generation*/ 1,
                 crate::AgentdMethod::RunStart {
                     snapshot: crate::AgentRunSnapshot {
                         run_id: "run.control.2".to_string(),
@@ -360,8 +360,8 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
 
     let status = state
         .response(
-            15,
-            1,
+            /*request_id*/ 15,
+            /*spawn_generation*/ 1,
             crate::AgentdMethod::RunStatus {
                 run_id: snapshot.run_id.clone(),
             },
@@ -379,8 +379,8 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
 
     let terminal = state
         .response(
-            16,
-            1,
+            /*request_id*/ 16,
+            /*spawn_generation*/ 1,
             crate::AgentdMethod::RunObserveTerminal {
                 run_id: snapshot.run_id,
                 expected_revision: draining.revision,
@@ -399,8 +399,8 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
 
     let released = state
         .response(
-            17,
-            1,
+            /*request_id*/ 17,
+            /*spawn_generation*/ 1,
             crate::AgentdMethod::RunReleaseClosed {
                 run_id: terminal.run_id.clone(),
                 expected_revision: terminal.revision,
@@ -415,8 +415,8 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
 
     let status = state
         .response(
-            18,
-            1,
+            /*request_id*/ 18,
+            /*spawn_generation*/ 1,
             crate::AgentdMethod::RunStatus {
                 run_id: released.run_id,
             },
@@ -435,7 +435,7 @@ async fn current_durable_run_start_requires_live_owner_trust() {
     let (temp, registry, previous) = fixture().expect("runtime fixture");
     let identity = previous.identity.clone();
     drop(previous);
-    let state = AgentdState::new(identity, registry, 16).expect("restarted owner");
+    let state = AgentdState::new(identity, registry, /*event_capacity*/ 16).expect("restarted owner");
     state.refresh_generation().expect("current generation");
     fs::set_permissions(&state.identity.home_root, fs::Permissions::from_mode(0o700))
         .expect("private home");
@@ -530,7 +530,7 @@ async fn current_durable_run_start_requires_live_owner_trust() {
     let signed_body_digest = Digest32::of_bytes(b"signed objective body");
     let claims = SignedMessageClaims {
         issuer_id: StableId::new("issuer:run-start").expect("issuer"),
-        key_epoch: Generation::new(1).expect("key epoch"),
+        key_epoch: Generation::new(/*value*/ 1).expect("key epoch"),
         message_id: StableId::new("message:run-start:1").expect("message"),
         subject_id: StableId::new(state.identity.agent_id.as_str()).expect("subject"),
         scope_digest: scope,
@@ -574,7 +574,7 @@ async fn current_durable_run_start_requires_live_owner_trust() {
             artifact_set_digest: Digest32::of_bytes(b"artifacts"),
             authority_epoch: 7,
             generation: 2,
-            fence_digest: objective_run_fence(state.identity(), 2)
+            fence_digest: objective_run_fence(state.identity(), /*current_generation*/ 2)
                 .parse()
                 .expect("fence digest"),
         },
@@ -591,7 +591,7 @@ async fn current_durable_run_start_requires_live_owner_trust() {
         .open(&journal_path)
         .expect("journal file");
     let mut journal =
-        DurableRunStartJournal::create(file, Digest32::of_bytes(b"agentd run-start owner"), 4)
+        DurableRunStartJournal::create(file, Digest32::of_bytes(b"agentd run-start owner"), /*max_records*/ 4)
             .expect("create journal");
     journal
         .append(Digest32::ZERO, record)
@@ -645,7 +645,7 @@ async fn final_use_revalidation_rejects_stale_spawn_generation_before_store_acce
     let result = state
         .response(
             /*request_id*/ 9,
-            /*stale spawn_generation*/ 0,
+            /*stale spawn_generation*/ /*spawn_generation*/ 0,
             crate::AgentdMethod::CognitiveContextRevalidate {
                 snapshot_digest: "11".repeat(32),
                 read_digest: "22".repeat(32),

@@ -761,7 +761,7 @@ mod tests {
         file.write_all(b"history").expect("write");
         file.seek(SeekFrom::Start(0)).expect("seek");
         let result =
-            AnchoredPlasticityWriterV1::bootstrap_new(file, Digest32::of_bytes(b"scope"), 1, 8);
+            AnchoredPlasticityWriterV1::bootstrap_new(file, Digest32::of_bytes(b"scope"), /*writer_fence*/ 1, /*maximum_records*/ 8);
         assert!(matches!(
             result,
             Err(AnchoredPlasticityWriterErrorV1::Registry(

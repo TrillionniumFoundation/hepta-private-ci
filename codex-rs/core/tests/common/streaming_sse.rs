@@ -505,7 +505,7 @@ mod tests {
             "POST /v1/responses HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Length: 4\r\n\r\nbody";
         let mut first_stream = connect(server.uri()).await;
         send_request(&mut first_stream, request).await;
-        timeout(Duration::from_secs(5), server.wait_for_request_count(1))
+        timeout(Duration::from_secs(5), server.wait_for_request_count(/*count*/ 1))
             .await
             .expect("physical request recorded before headers");
         assert_eq!(server.requests().await, vec![b"body".to_vec()]);

@@ -42,7 +42,7 @@ async fn provider_policy_block_prevents_local_compaction_send_and_retry() -> Res
     skip_if_no_network!(Ok(()));
 
     let server = start_mock_server().await;
-    let state = ProviderPolicyState::new(true, TestDecision::Block);
+    let state = ProviderPolicyState::new(/*active*/ true, TestDecision::Block);
     let mut provider = non_openai_model_provider(&server);
     provider.stream_max_retries = Some(3);
     let mut builder = test_codex()
@@ -95,7 +95,7 @@ async fn provider_policy_terminal_precedes_local_compaction_replacement() -> Res
         ]),
     )
     .await;
-    let state = ProviderPolicyState::new(true, TestDecision::Allow);
+    let state = ProviderPolicyState::new(/*active*/ true, TestDecision::Allow);
     let provider = non_openai_model_provider(&server);
     let mut builder = test_codex()
         .with_config(move |config| {
@@ -106,7 +106,7 @@ async fn provider_policy_terminal_precedes_local_compaction_replacement() -> Res
     let test = builder.build(&server).await?;
 
     test.codex.submit(Op::Compact).await?;
-    timeout(Duration::from_secs(5), state.wait_for_terminal_count(1)).await?;
+    timeout(Duration::from_secs(5), state.wait_for_terminal_count(/*expected*/ 1)).await?;
     assert_eq!(response_mock.requests().len(), 1);
     assert_eq!(state.begin_count.load(Ordering::SeqCst), 1);
     assert_eq!(state.completed_count.load(Ordering::SeqCst), 1);
@@ -157,7 +157,7 @@ async fn provider_policy_claims_each_remote_v2_compaction_retry() -> Result<()> 
         ],
     )
     .await;
-    let state = ProviderPolicyState::new(true, TestDecision::Allow);
+    let state = ProviderPolicyState::new(/*active*/ true, TestDecision::Allow);
     let provider = openai_model_provider(&server);
     let mut builder = test_codex()
         .with_auth(CodexAuth::create_dummy_chatgpt_auth_for_testing())
@@ -173,7 +173,7 @@ async fn provider_policy_claims_each_remote_v2_compaction_retry() -> Result<()> 
     let test = builder.build(&server).await?;
 
     test.codex.submit(Op::Compact).await?;
-    timeout(Duration::from_secs(5), state.wait_for_terminal_count(1)).await?;
+    timeout(Duration::from_secs(5), state.wait_for_terminal_count(/*expected*/ 1)).await?;
     assert_eq!(state.begin_count.load(Ordering::SeqCst), 1);
     assert_eq!(response_mock.requests().len(), 1);
     assert!(matches!(
@@ -185,7 +185,7 @@ async fn provider_policy_claims_each_remote_v2_compaction_retry() -> Result<()> 
     ));
 
     state.terminal_release.add_permits(1);
-    timeout(Duration::from_secs(5), state.wait_for_terminal_count(2)).await?;
+    timeout(Duration::from_secs(5), state.wait_for_terminal_count(/*expected*/ 2)).await?;
     assert_eq!(state.begin_count.load(Ordering::SeqCst), 2);
     assert_eq!(response_mock.requests().len(), 2);
     assert_eq!(state.completed_count.load(Ordering::SeqCst), 1);
@@ -252,7 +252,7 @@ async fn provider_policy_block_prevents_remote_v1_compaction_send() -> Result<()
         ],
     )
     .await;
-    let state = ProviderPolicyState::new(false, TestDecision::Block);
+    let state = ProviderPolicyState::new(/*active*/ false, TestDecision::Block);
     let mut provider = openai_model_provider(&server);
     provider.request_max_retries = Some(1);
     let mut builder = test_codex()
@@ -276,7 +276,7 @@ async fn provider_policy_block_prevents_remote_v1_compaction_send() -> Result<()
     assert_eq!(compact_mock.requests().len(), 2);
     assert_eq!(state.begin_count.load(Ordering::SeqCst), 0);
 
-    state.set_active(true);
+    state.set_active(/*active*/ true);
     test.codex.submit(Op::Compact).await?;
 
     let error = wait_for_event(&test.codex, |event| matches!(event, EventMsg::Error(_))).await;
@@ -331,7 +331,7 @@ async fn provider_policy_claims_each_remote_v1_compaction_retry() -> Result<()> 
         ],
     )
     .await;
-    let state = ProviderPolicyState::new(false, TestDecision::Allow);
+    let state = ProviderPolicyState::new(/*active*/ false, TestDecision::Allow);
     let mut provider = openai_model_provider(&server);
     provider.request_max_retries = Some(1);
     let mut builder = test_codex()
@@ -347,10 +347,10 @@ async fn provider_policy_claims_each_remote_v1_compaction_retry() -> Result<()> 
     test.submit_turn("seed history before governed compaction")
         .await?;
     assert_eq!(state.begin_count.load(Ordering::SeqCst), 0);
-    state.set_active(true);
+    state.set_active(/*active*/ true);
     test.codex.submit(Op::Compact).await?;
 
-    timeout(Duration::from_secs(5), state.wait_for_terminal_count(1)).await?;
+    timeout(Duration::from_secs(5), state.wait_for_terminal_count(/*expected*/ 1)).await?;
     assert_eq!(state.begin_count.load(Ordering::SeqCst), 1);
     assert_eq!(compact_mock.requests().len(), 1);
     assert!(matches!(
@@ -363,7 +363,7 @@ async fn provider_policy_claims_each_remote_v1_compaction_retry() -> Result<()> 
     assert_compaction_replacement_pending(&test.codex).await;
 
     state.terminal_release.add_permits(1);
-    timeout(Duration::from_secs(5), state.wait_for_terminal_count(2)).await?;
+    timeout(Duration::from_secs(5), state.wait_for_terminal_count(/*expected*/ 2)).await?;
     assert_eq!(state.begin_count.load(Ordering::SeqCst), 2);
     assert_eq!(compact_mock.requests().len(), 2);
     assert_eq!(state.completed_count.load(Ordering::SeqCst), 1);

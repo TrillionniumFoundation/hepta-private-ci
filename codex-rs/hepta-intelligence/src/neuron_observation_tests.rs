@@ -19,7 +19,7 @@ fn digest(raw: &str) -> Digest32 {
 fn evidence() -> CellEvidenceV1 {
     CellEvidenceV1 {
         cell_id: id("cell:adapter"),
-        generation: Generation::new(4).unwrap_or_else(|error| panic!("{error:?}")),
+        generation: Generation::new(/*value*/ 4).unwrap_or_else(|error| panic!("{error:?}")),
         encoder_digest: digest("encoder"),
         head_digest: digest("head"),
         action_digest: digest("action"),

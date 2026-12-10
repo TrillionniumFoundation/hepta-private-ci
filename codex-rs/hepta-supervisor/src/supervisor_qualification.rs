@@ -773,25 +773,25 @@ mod tests {
     #[test]
     fn rollback_cas_stale_owner_duplicate_and_power_loss_are_fail_closed() {
         let mut machine =
-            H8H9ShadowSupervisor::new("agent-a", "owner-a", 1, "release-v2").expect("machine");
+            H8H9ShadowSupervisor::new("agent-a", "owner-a", /*authority_epoch*/ 1, "release-v2").expect("machine");
         let prepared = machine
-            .prepare_rollback(0, 1, "owner-a", "release-v1")
+            .prepare_rollback(/*expected_revision*/ 0, /*expected_authority_epoch*/ 1, "owner-a", "release-v1")
             .expect("prepare");
         assert_eq!(prepared.status, QualificationReceiptStatus::Prepared);
         let operation = machine.pending_operation_id().cloned().expect("operation");
         assert_eq!(
-            machine.commit_rollback(1, 1, "stale-owner", &operation, 1),
+            machine.commit_rollback(/*expected_revision*/ 1, /*expected_authority_epoch*/ 1, "stale-owner", &operation, /*callback_seq*/ 1),
             Err(H8H9SupervisorError::StaleOwner)
         );
         assert_eq!(
-            machine.commit_rollback(0, 1, "owner-a", &operation, 1),
+            machine.commit_rollback(/*expected_revision*/ 0, /*expected_authority_epoch*/ 1, "owner-a", &operation, /*callback_seq*/ 1),
             Err(H8H9SupervisorError::RevisionFence {
                 expected: 0,
                 actual: 1,
             })
         );
         assert_eq!(
-            machine.commit_rollback(1, 0, "owner-a", &operation, 1),
+            machine.commit_rollback(/*expected_revision*/ 1, /*expected_authority_epoch*/ 0, "owner-a", &operation, /*callback_seq*/ 1),
             Err(H8H9SupervisorError::AuthorityEpochFence {
                 expected: 0,
                 actual: 1,
@@ -800,12 +800,12 @@ mod tests {
         let snapshot = machine.snapshot().expect("snapshot");
         let mut recovered = H8H9ShadowSupervisor::rehydrate(&snapshot).expect("rehydrate");
         let outcome = recovered
-            .recover_after_power_loss(2, Some("release-v1"))
+            .recover_after_power_loss(/*new_authority_epoch*/ 2, Some("release-v1"))
             .expect("recover target");
         assert!(matches!(outcome, H8H9RecoveryOutcome::Recovered(_)));
         assert_eq!(recovered.state().active_release, "release-v1");
         assert_eq!(
-            recovered.commit_rollback(2, 2, "owner-a", &operation, 1),
+            recovered.commit_rollback(/*expected_revision*/ 2, /*expected_authority_epoch*/ 2, "owner-a", &operation, /*callback_seq*/ 1),
             Err(H8H9SupervisorError::DuplicateCallback)
         );
     }
@@ -813,31 +813,31 @@ mod tests {
     #[test]
     fn owner_transfer_is_revision_and_owner_cas_bound() {
         let mut machine =
-            H8H9ShadowSupervisor::new("agent-owner", "owner-a", 4, "release-v2").expect("machine");
+            H8H9ShadowSupervisor::new("agent-owner", "owner-a", /*authority_epoch*/ 4, "release-v2").expect("machine");
         let receipt = machine
-            .transfer_owner(0, 4, "owner-a", "owner-b")
+            .transfer_owner(/*expected_revision*/ 0, /*expected_authority_epoch*/ 4, "owner-a", "owner-b")
             .expect("transfer");
         assert_eq!(receipt.operation, "owner_transfer");
         assert_eq!(machine.state().owner_id, "owner-b");
         assert_eq!(machine.revision(), 1);
         assert_eq!(
-            machine.prepare_rollback(1, 4, "owner-a", "release-v1"),
+            machine.prepare_rollback(/*expected_revision*/ 1, /*expected_authority_epoch*/ 4, "owner-a", "release-v1"),
             Err(H8H9SupervisorError::StaleOwner)
         );
         machine
-            .prepare_rollback(1, 4, "owner-b", "release-v1")
+            .prepare_rollback(/*expected_revision*/ 1, /*expected_authority_epoch*/ 4, "owner-b", "release-v1")
             .expect("new owner prepare");
     }
 
     #[test]
     fn ambiguous_power_loss_requires_operator_and_does_not_promote() {
         let mut machine =
-            H8H9ShadowSupervisor::new("agent-a", "owner-a", 1, "release-v2").expect("machine");
+            H8H9ShadowSupervisor::new("agent-a", "owner-a", /*authority_epoch*/ 1, "release-v2").expect("machine");
         machine
-            .prepare_rollback(0, 1, "owner-a", "release-v1")
+            .prepare_rollback(/*expected_revision*/ 0, /*expected_authority_epoch*/ 1, "owner-a", "release-v1")
             .expect("prepare");
         let outcome = machine
-            .recover_after_power_loss(2, Some("unknown-release"))
+            .recover_after_power_loss(/*new_authority_epoch*/ 2, Some("unknown-release"))
             .expect("recover");
         assert!(matches!(outcome, H8H9RecoveryOutcome::NeedsOperator(_)));
         assert_eq!(machine.state().phase, H8H9RollbackPhase::RecoveryRequired);

@@ -144,7 +144,7 @@ impl ActiveState {
 fn make_configs(width: usize) -> Result<Configs, String> {
     let model_digest = Digest32::of_bytes(b"fixture-untrained-mechanism-model");
     let normalization_digest = Digest32::of_bytes(b"fixture-q24-normalization");
-    let generation = Generation::new(1).map_err(|error| format!("{error:?}"))?;
+    let generation = Generation::new(/*value*/ 1).map_err(|error| format!("{error:?}"))?;
     let global_top_k = (width / 10).max(1);
     let v1 = SparseConfig {
         model_digest,
@@ -395,12 +395,12 @@ fn run() -> Result<(), String> {
         "trace_sha256": trace_digest.to_string(),
         "logical_tick_count": total_ticks,
         "process_wall_micros": wall_ns / 1_000,
-        "p50_tick_nanos": percentile(&samples, 50),
-        "p95_tick_nanos": percentile(&samples, 95),
-        "p99_tick_nanos": percentile(&samples, 99),
-        "p50_tick_micros": (percentile(&samples, 50) as f64) / 1000.0,
-        "p95_tick_micros": (percentile(&samples, 95) as f64) / 1000.0,
-        "p99_tick_micros": (percentile(&samples, 99) as f64) / 1000.0,
+        "p50_tick_nanos": percentile(&samples, /*pct*/ 50),
+        "p95_tick_nanos": percentile(&samples, /*pct*/ 95),
+        "p99_tick_nanos": percentile(&samples, /*pct*/ 99),
+        "p50_tick_micros": (percentile(&samples, /*pct*/ 50) as f64) / 1000.0,
+        "p95_tick_micros": (percentile(&samples, /*pct*/ 95) as f64) / 1000.0,
+        "p99_tick_micros": (percentile(&samples, /*pct*/ 99) as f64) / 1000.0,
         "process_peak_rss_bytes": process_peak_rss_bytes(),
         "mechanism_tick_throughput_per_second_milli": total_ticks
             .saturating_mul(1_000_000_000_000)
@@ -475,11 +475,11 @@ mod tests {
         assert_eq!(configs.v2.populations.len(), 2);
         assert_eq!(configs.v2.global_top_k, 3);
         for arm in ["v1", "v2", "v3", "ssm", "min_gru"] {
-            let mut states = ActiveState::new(arm, 64).expect("valid arm");
+            let mut states = ActiveState::new(arm, /*cells*/ 64).expect("valid arm");
             for row in &trace.events {
-                let input = request_for(row, 7);
+                let input = request_for(row, /*cell*/ 7);
                 let frontier = states
-                    .apply(7, &input, &configs)
+                    .apply(/*cell*/ 7, &input, &configs)
                     .expect("arm must process same Q24 trace");
                 assert!(!frontier.is_zero());
             }
@@ -511,7 +511,7 @@ mod tests {
         for n in ALLOWED_CELLS {
             assert!(ActiveState::new("v1", *n).is_ok());
         }
-        assert!(ActiveState::new("unknown", 64).is_err());
+        assert!(ActiveState::new("unknown", /*cells*/ 64).is_err());
         assert_eq!(ALLOWED_CELLS, &[64, 256, 1024, 4096]);
     }
 }

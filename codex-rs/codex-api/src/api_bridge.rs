@@ -130,7 +130,7 @@ pub fn map_api_error(err: ApiError) -> CodexErr {
                                     snapshot
                                 });
                             let resets_at = err.error.resets_at.and_then(|seconds| {
-                                codex_utils_time::Timestamp::from_timestamp(seconds, 0)
+                                codex_utils_time::Timestamp::from_timestamp(seconds, /*nanoseconds*/ 0)
                             });
                             return CodexErr::UsageLimitReached(UsageLimitReachedError {
                                 plan_type: err.error.plan_type,

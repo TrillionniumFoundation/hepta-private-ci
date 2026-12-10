@@ -1,7 +1,7 @@
 #[test]
 fn granted_request_reaches_executor_and_persists_complete_evidence_chain() {
     let root = TempRoot::new("success");
-    let (receipt, requests) = request_set(1);
+    let (receipt, requests) = request_set(/*payloads*/ 1);
     let mut store = open_store_with_decision(&root, &receipt);
     let authority = GrantAuthority::default();
     let executor = FixtureExecutor::new(vec![TerminalDispositionV1::Succeeded]);
@@ -43,7 +43,7 @@ fn granted_request_reaches_executor_and_persists_complete_evidence_chain() {
 #[test]
 fn denial_is_terminal_and_executor_is_never_called() {
     let root = TempRoot::new("denied");
-    let (receipt, requests) = request_set(1);
+    let (receipt, requests) = request_set(/*payloads*/ 1);
     let mut store = open_store_with_decision(&root, &receipt);
     let executor = FixtureExecutor::new(vec![TerminalDispositionV1::Succeeded]);
     let mut coordinator = PlannerExecutionCoordinatorV1::new(
@@ -70,7 +70,7 @@ fn denial_is_terminal_and_executor_is_never_called() {
 #[test]
 fn final_payload_drift_is_rejected_before_executor_dispatch() {
     let root = TempRoot::new("payload-drift");
-    let (receipt, requests) = request_set(1);
+    let (receipt, requests) = request_set(/*payloads*/ 1);
     let mut store = open_store_with_decision(&root, &receipt);
     let mut coordinator = PlannerExecutionCoordinatorV1::new(
         &mut store,
@@ -97,7 +97,7 @@ fn final_payload_drift_is_rejected_before_executor_dispatch() {
 #[test]
 fn indeterminate_effect_requires_signed_reconciliation() {
     let root = TempRoot::new("reconcile");
-    let (receipt, requests) = request_set(1);
+    let (receipt, requests) = request_set(/*payloads*/ 1);
     let mut store = open_store_with_decision(&root, &receipt);
     let mut coordinator = PlannerExecutionCoordinatorV1::new(
         &mut store,
@@ -115,7 +115,7 @@ fn indeterminate_effect_requires_signed_reconciliation() {
         [PlannerRequestOutcomeV1::Indeterminate(value)] => value.clone(),
         other => panic!("unexpected outcomes: {other:?}"),
     };
-    let reconciled = must(coordinator.reconcile(&pending, 1_300));
+    let reconciled = must(coordinator.reconcile(&pending, /*now_micros*/ 1_300));
     assert_eq!(
         reconciled.disposition,
         ReconciliationDispositionV1::Succeeded
@@ -128,7 +128,7 @@ fn indeterminate_effect_requires_signed_reconciliation() {
 #[test]
 fn batch_stops_after_indeterminate_and_reports_prior_partial_execution() {
     let root = TempRoot::new("partial");
-    let (receipt, requests) = request_set(2);
+    let (receipt, requests) = request_set(/*payloads*/ 2);
     let mut store = open_store_with_decision(&root, &receipt);
     let mut coordinator = PlannerExecutionCoordinatorV1::new(
         &mut store,
@@ -153,7 +153,7 @@ fn batch_stops_after_indeterminate_and_reports_prior_partial_execution() {
 #[test]
 fn authority_indeterminate_never_dispatches_effect() {
     let root = TempRoot::new("authority-indeterminate");
-    let (receipt, requests) = request_set(1);
+    let (receipt, requests) = request_set(/*payloads*/ 1);
     let mut store = open_store_with_decision(&root, &receipt);
     let mut coordinator = PlannerExecutionCoordinatorV1::new(
         &mut store,

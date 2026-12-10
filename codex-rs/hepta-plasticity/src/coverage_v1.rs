@@ -393,8 +393,8 @@ mod tests {
                     parameter_id: id(parameter)?,
                     layer_id: id("layer:a")?,
                     surface: ParameterMutationSurfaceV1::LearnableParameter,
-                    minimum_delta: FixedQ32::from_raw(-100),
-                    maximum_delta: FixedQ32::from_raw(100),
+                    minimum_delta: FixedQ32::from_raw(/*raw*/ -100),
+                    maximum_delta: FixedQ32::from_raw(/*raw*/ 100),
                 })
             })
             .collect::<Result<Vec<_>, Box<dyn Error>>>()?;
@@ -413,7 +413,7 @@ mod tests {
                 rules,
             )?,
             update_scales: if with_scale {
-                vec![FixedQ32::from_raw(1)]
+                vec![FixedQ32::from_raw(/*raw*/ 1)]
             } else {
                 Vec::new()
             },
@@ -421,11 +421,11 @@ mod tests {
                 vec![ParameterPlasticitySignalV3 {
                     layer_id: id("layer:a")?,
                     parameter_id: id("parameter:a")?,
-                    eligibility: FixedQ32::from_raw(1),
-                    modulator: FixedQ32::from_raw(1),
-                    learning_rate: FixedQ32::from_raw(1),
-                    lower_bound: FixedQ32::from_raw(-10),
-                    upper_bound: FixedQ32::from_raw(10),
+                    eligibility: FixedQ32::from_raw(/*raw*/ 1),
+                    modulator: FixedQ32::from_raw(/*raw*/ 1),
+                    learning_rate: FixedQ32::from_raw(/*raw*/ 1),
+                    lower_bound: FixedQ32::from_raw(/*raw*/ -10),
+                    upper_bound: FixedQ32::from_raw(/*raw*/ 10),
                     evidence_digest: digest(b"signal"),
                 }]
             } else {
@@ -455,8 +455,8 @@ mod tests {
 
     #[test]
     fn complete_coverage_is_canonical_and_verifiable() -> Result<(), Box<dyn Error>> {
-        let profile = profile(true, true)?;
-        let receipt = build_generator_coverage_receipt_v1(&profile, request(false)?)?;
+        let profile = profile(/*with_signal*/ true, /*with_scale*/ true)?;
+        let receipt = build_generator_coverage_receipt_v1(&profile, request(/*exclude_a*/ false)?)?;
         assert_eq!(
             receipt.disposition,
             GeneratorCoverageDispositionV1::Complete
@@ -464,9 +464,9 @@ mod tests {
         assert_eq!(receipt.expected_parameter_count, 2);
         assert_eq!(receipt.signal_parameter_count, 1);
         assert_eq!(receipt.excluded_parameter_count, 1);
-        verify_generator_coverage_receipt_v1(&profile, request(false)?, &receipt)?;
+        verify_generator_coverage_receipt_v1(&profile, request(/*exclude_a*/ false)?, &receipt)?;
 
-        let mut reordered = request(false)?;
+        let mut reordered = request(/*exclude_a*/ false)?;
         reordered.expected_parameter_ids.reverse();
         let reordered = build_generator_coverage_receipt_v1(&profile, reordered)?;
         assert_eq!(receipt, reordered);
@@ -475,14 +475,14 @@ mod tests {
 
     #[test]
     fn zero_signal_and_disabled_scale_are_distinct_terminals() -> Result<(), Box<dyn Error>> {
-        let zero = build_generator_coverage_receipt_v1(&profile(false, true)?, request(true)?)?;
+        let zero = build_generator_coverage_receipt_v1(&profile(/*with_signal*/ false, /*with_scale*/ true)?, request(/*exclude_a*/ true)?)?;
         assert_eq!(
             zero.disposition,
             GeneratorCoverageDispositionV1::ZeroEligibleSignals
         );
 
         let disabled =
-            build_generator_coverage_receipt_v1(&profile(true, false)?, request(false)?)?;
+            build_generator_coverage_receipt_v1(&profile(/*with_signal*/ true, /*with_scale*/ false)?, request(/*exclude_a*/ false)?)?;
         assert_eq!(
             disabled.disposition,
             GeneratorCoverageDispositionV1::PolicyDisabledUpdates
@@ -493,10 +493,10 @@ mod tests {
 
     #[test]
     fn every_expected_parameter_must_be_accounted_for() -> Result<(), Box<dyn Error>> {
-        let mut incomplete = request(false)?;
+        let mut incomplete = request(/*exclude_a*/ false)?;
         incomplete.exclusions.clear();
         assert!(matches!(
-            build_generator_coverage_receipt_v1(&profile(true, true)?, incomplete),
+            build_generator_coverage_receipt_v1(&profile(/*with_signal*/ true, /*with_scale*/ true)?, incomplete),
             Err(GeneratorCoverageErrorV1::MissingCoverage(_))
         ));
         Ok(())
@@ -504,10 +504,10 @@ mod tests {
 
     #[test]
     fn receipt_digest_binds_frontier_grammar_scales_and_exclusions() -> Result<(), Box<dyn Error>> {
-        let profile = profile(true, true)?;
-        let baseline = build_generator_coverage_receipt_v1(&profile, request(false)?)?;
+        let profile = profile(/*with_signal*/ true, /*with_scale*/ true)?;
+        let baseline = build_generator_coverage_receipt_v1(&profile, request(/*exclude_a*/ false)?)?;
 
-        let mut frontier = request(false)?;
+        let mut frontier = request(/*exclude_a*/ false)?;
         frontier.owner_frontier_digest = digest(b"other-frontier");
         assert_ne!(
             baseline.coverage_digest,
@@ -524,10 +524,10 @@ mod tests {
         )?;
         assert_ne!(
             baseline.coverage_digest,
-            build_generator_coverage_receipt_v1(&grammar, request(false)?)?.coverage_digest
+            build_generator_coverage_receipt_v1(&grammar, request(/*exclude_a*/ false)?)?.coverage_digest
         );
 
-        let mut exclusion = request(false)?;
+        let mut exclusion = request(/*exclude_a*/ false)?;
         exclusion.exclusions[0].reason_id = id("reason:security-hold")?;
         assert_ne!(
             baseline.coverage_digest,

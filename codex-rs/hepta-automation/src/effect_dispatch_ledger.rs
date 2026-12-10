@@ -495,14 +495,14 @@ mod tests {
         let fence = TaskFlowFence::new(
             AgentId::parse(AGENT_ID).expect("agent id"),
             "effect-owner",
-            1,
-            1,
+            /*owner_epoch*/ 1,
+            /*generation*/ 1,
             "effect-fence-1",
         )
         .expect("fence");
         let definition = TaskFlowDefinition::new(
             "effect-recovery",
-            1,
+            /*version*/ 1,
             "work",
             vec![
                 TaskFlowNodeSpec::new("work", TaskFlowNodeKind::Activity),
@@ -518,7 +518,7 @@ mod tests {
         )
         .expect("definition");
         store
-            .register_taskflow_definition(&definition, &fence, 10)
+            .register_taskflow_definition(&definition, &fence, /*registered_at_ms*/ 10)
             .await
             .expect("register definition");
         store
@@ -528,12 +528,12 @@ mod tests {
                 definition.version,
                 definition.definition_digest(),
                 "effect-thread",
-                10,
+                /*created_at_ms*/ 10,
             )
             .await
             .expect("create run");
         store
-            .claim_taskflow_run("effect-run", &fence, 20, 10_000)
+            .claim_taskflow_run("effect-run", &fence, /*now_ms*/ 20, /*lease_duration_ms*/ 10_000)
             .await
             .expect("claim run");
         (temp, layout, store, fence)
@@ -552,17 +552,17 @@ mod tests {
             .begin_effect_dispatch_attempt(
                 "effect-run",
                 "work",
-                1,
+                /*attempt*/ 1,
                 &intent,
                 &payload,
                 Some(&provider_effect_key),
                 &binding,
                 "provider:test",
-                7,
+                /*authority_epoch*/ 7,
                 "grant-1",
                 &nonce,
                 "record-effect",
-                21,
+                /*started_at_ms*/ 21,
             )
             .await
             .expect("begin attempt");
@@ -579,10 +579,10 @@ mod tests {
             .record_effect_dispatch_observation(
                 "effect-run",
                 "work",
-                1,
+                /*attempt*/ 1,
                 EffectDispatchObservationKind::Indeterminate,
                 &unknown,
-                22,
+                /*observed_at_ms*/ 22,
             )
             .await
             .expect("record indeterminate");
@@ -592,7 +592,7 @@ mod tests {
         );
         assert_eq!(
             store
-                .pending_effect_dispatch_attempts(10)
+                .pending_effect_dispatch_attempts(/*limit*/ 10)
                 .await
                 .expect("pending")
                 .len(),
@@ -602,7 +602,7 @@ mod tests {
         store.close().await;
         let reopened = AutomationStore::open(&layout).await.expect("reopen store");
         let pending = reopened
-            .pending_effect_dispatch_attempts(10)
+            .pending_effect_dispatch_attempts(/*limit*/ 10)
             .await
             .expect("pending after reopen");
         assert_eq!(pending.len(), 1);
@@ -617,10 +617,10 @@ mod tests {
             .record_effect_dispatch_observation(
                 "effect-run",
                 "work",
-                1,
+                /*attempt*/ 1,
                 EffectDispatchObservationKind::Succeeded,
                 &terminal,
-                30,
+                /*observed_at_ms*/ 30,
             )
             .await
             .expect("terminal reconciliation");
@@ -637,7 +637,7 @@ mod tests {
         );
         assert!(
             reopened
-                .pending_effect_dispatch_attempts(10)
+                .pending_effect_dispatch_attempts(/*limit*/ 10)
                 .await
                 .expect("no pending after terminal")
                 .is_empty()
@@ -647,10 +647,10 @@ mod tests {
             .record_effect_dispatch_observation(
                 "effect-run",
                 "work",
-                1,
+                /*attempt*/ 1,
                 EffectDispatchObservationKind::Succeeded,
                 &terminal,
-                31,
+                /*observed_at_ms*/ 31,
             )
             .await
             .expect("terminal replay");
@@ -660,10 +660,10 @@ mod tests {
                 .record_effect_dispatch_observation(
                     "effect-run",
                     "work",
-                    1,
+                    /*attempt*/ 1,
                     EffectDispatchObservationKind::Failed,
                     &Sha256Digest::for_bytes(b"different-terminal"),
-                    32,
+                    /*observed_at_ms*/ 32,
                 )
                 .await,
             Err(TaskFlowError::Conflict(_))

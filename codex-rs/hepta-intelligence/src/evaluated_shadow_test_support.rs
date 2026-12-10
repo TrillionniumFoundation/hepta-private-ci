@@ -118,7 +118,7 @@ impl Fixture {
                 pending_outcomes: 0,
                 censored_outcomes: 0,
             },
-            50,
+            /*now*/ 50,
         )
         .unwrap();
 
@@ -258,7 +258,7 @@ impl Fixture {
                 &evidence,
                 ProductTimingEvidenceV1::Qualification,
                 &verifier,
-                50,
+                /*now*/ 50,
                 &mut sink,
             )
             .unwrap();
@@ -364,7 +364,7 @@ impl Fixture {
             &principals[1],
             &keys[1],
             LearningEvidenceRoleV1::Evaluator,
-            &evaluated_candidate_signing_payload_v2(&qualification, &bytes, 1).unwrap(),
+            &evaluated_candidate_signing_payload_v2(&qualification, &bytes, /*generation*/ 1).unwrap(),
         );
         let production_decision = evaluated_shadow_production_decision_v2(
             &run,
@@ -418,7 +418,7 @@ impl Fixture {
             signature: [0; 64],
         };
         signed.signature = root_key.sign(&signed.signing_bytes().unwrap()).to_bytes();
-        activate_learning_trust(&root, signed, None, 50).unwrap()
+        activate_learning_trust(&root, signed, /*previous*/ None, /*now*/ 50).unwrap()
     }
 
     pub fn decision_evidence_for(

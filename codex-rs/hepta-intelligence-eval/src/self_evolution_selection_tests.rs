@@ -18,10 +18,10 @@ pub(super) fn receipt() -> SelfEvolutionSelectionReceiptV1 {
         selection_id: id("selection"),
         objective_digest: digest("objective"),
         predecessor_id: id("baseline"),
-        predecessor_generation: generation(7),
+        predecessor_generation: generation(/*value*/ 7),
         predecessor_artifact_digest: digest("baseline-bytes"),
         candidate_id: id("candidate"),
-        candidate_generation: generation(8),
+        candidate_generation: generation(/*value*/ 8),
         candidate_artifact_digest: digest("candidate-bytes"),
         no_change_baseline_id: id("baseline"),
         no_change_baseline_digest: digest("baseline-bytes"),
@@ -156,7 +156,7 @@ fn selector_and_rollback_are_opaque_independent_admissions() {
                 b"generator",
             ),
             b"generator",
-            50,
+            /*now*/ 50,
         )
         .unwrap_or_else(|error| panic!("generator: {error:?}"));
     let evaluator = verifier
@@ -170,7 +170,7 @@ fn selector_and_rollback_are_opaque_independent_admissions() {
                 b"evaluator",
             ),
             b"evaluator",
-            50,
+            /*now*/ 50,
         )
         .unwrap_or_else(|error| panic!("evaluator: {error:?}"));
     let observer = verifier
@@ -184,7 +184,7 @@ fn selector_and_rollback_are_opaque_independent_admissions() {
                 b"observer",
             ),
             b"observer",
-            50,
+            /*now*/ 50,
         )
         .unwrap_or_else(|error| panic!("observer: {error:?}"));
 
@@ -217,13 +217,13 @@ fn selector_and_rollback_are_opaque_independent_admissions() {
         LearningEvidenceRoleV1::Selector,
         &selector_payload,
     );
-    let selected = admit_self_evolution_selection_v1(prepared, &selector_evidence, &verifier, 50)
+    let selected = admit_self_evolution_selection_v1(prepared, &selector_evidence, &verifier, /*now*/ 50)
         .unwrap_or_else(|error| panic!("independent selection: {error:?}"));
     assert_eq!(selected.selector_id(), &id("selector"));
-    assert!(selected.revalidate_current(&verifier, 50).is_ok());
-    assert!(selected.revalidate_current(&verifier, 90).is_ok());
-    assert!(selected.revalidate_current(&verifier, 49).is_err());
-    assert!(selected.revalidate_current(&verifier, 91).is_err());
+    assert!(selected.revalidate_current(&verifier, /*now*/ 50).is_ok());
+    assert!(selected.revalidate_current(&verifier, /*now*/ 90).is_ok());
+    assert!(selected.revalidate_current(&verifier, /*now*/ 49).is_err());
+    assert!(selected.revalidate_current(&verifier, /*now*/ 91).is_err());
 
     let regression = digest("observed-regression");
     let rollback_payload = rollback_signing_payload_v1(&selected, regression)
@@ -236,20 +236,20 @@ fn selector_and_rollback_are_opaque_independent_admissions() {
         &rollback_payload,
     );
     let rollback =
-        admit_self_evolution_rollback_v1(&selected, regression, &rollback_evidence, &verifier, 50)
+        admit_self_evolution_rollback_v1(&selected, regression, &rollback_evidence, &verifier, /*now*/ 50)
             .unwrap_or_else(|error| panic!("independent rollback: {error:?}"));
-    assert_eq!(rollback.rollback_generation(), generation(9));
+    assert_eq!(rollback.rollback_generation(), generation(/*value*/ 9));
     assert_eq!(rollback.evaluator_id(), &id("evaluator"));
     assert!(!rollback.rollback_digest().is_zero());
-    assert!(rollback.revalidate_current(&verifier, 50).is_ok());
-    assert!(rollback.revalidate_current(&verifier, 49).is_err());
-    assert!(rollback.revalidate_current(&verifier, 91).is_err());
+    assert!(rollback.revalidate_current(&verifier, /*now*/ 50).is_ok());
+    assert!(rollback.revalidate_current(&verifier, /*now*/ 49).is_err());
+    assert!(rollback.revalidate_current(&verifier, /*now*/ 91).is_err());
 }
 
 #[test]
 fn receipt_rejects_generation_rewind_and_baseline_drift() {
     let mut changed = receipt();
-    changed.candidate_generation = generation(9);
+    changed.candidate_generation = generation(/*value*/ 9);
     assert_eq!(
         selection_signing_payload_v1(&changed),
         Err(SelfEvolutionSelectionError::BindingMismatch)

@@ -484,7 +484,7 @@ where
             ControlRuntimePublicationKindV1::SnapshotAdmitted,
             payload,
             now,
-            None,
+            /*attempt*/ None,
         )?;
         Ok(AuthenticatedGlobalStateSnapshotV1 {
             snapshot,
@@ -935,9 +935,9 @@ mod tests {
     fn summary() -> OwnerSummaryV1 {
         OwnerSummaryV1 {
             owner_id: id("planner"),
-            revision: Revision::new(1).expect("revision"),
+            revision: Revision::new(/*value*/ 1).expect("revision"),
             objective_digest: digest("objective"),
-            body_generation: Generation::new(1).expect("generation"),
+            body_generation: Generation::new(/*value*/ 1).expect("generation"),
             configuration_digest: digest("configuration"),
             observed_at_micros: 90,
             expires_at_micros: 500,
@@ -950,13 +950,13 @@ mod tests {
     fn signed_summary(signing: &SigningKey) -> AuthenticatedOwnerSummaryV1 {
         let summary = summary();
         let producer = id("planner-producer");
-        let bytes = owner_summary_signing_bytes_v1(&summary, &producer, 1, 80, 500);
+        let bytes = owner_summary_signing_bytes_v1(&summary, &producer, /*key_epoch*/ 1, /*issued_at_micros*/ 80, /*expires_at_micros*/ 500);
         AuthenticatedOwnerSummaryV1::new(
             summary,
             producer,
-            1,
-            80,
-            500,
+            /*key_epoch*/ 1,
+            /*issued_at_micros*/ 80,
+            /*expires_at_micros*/ 500,
             signing.sign(&bytes).to_bytes(),
         )
         .expect("envelope")
@@ -965,7 +965,7 @@ mod tests {
     fn snapshot_request() -> SnapshotRequestV1 {
         SnapshotRequestV1 {
             objective_digest: digest("objective"),
-            body_generation: Generation::new(1).expect("generation"),
+            body_generation: Generation::new(/*value*/ 1).expect("generation"),
             configuration_digest: digest("configuration"),
             revocation_frontier_digest: digest("revocations"),
             snapshot_policy_digest: digest("snapshot-policy"),
@@ -1035,8 +1035,8 @@ mod tests {
         .expect("journal");
         let mut owner = ControlRuntimeOwnerV1::open(
             id("control.runtime"),
-            1,
-            ManualTrustedClockV1::new(100),
+            /*policy_epoch*/ 1,
+            ManualTrustedClockV1::new(/*observed*/ 100),
             journal,
             InMemoryControlRuntimeDecisionPublisherV1::default(),
             authenticator(&signing),
@@ -1066,7 +1066,7 @@ mod tests {
         })
         .expect("evaluation");
         let selected = owner
-            .finalize_selected_plan(&snapshot, &prepared, &evaluation, id("attempt-1"), 300)
+            .finalize_selected_plan(&snapshot, &prepared, &evaluation, id("attempt-1"), /*attempt_deadline_micros*/ 300)
             .expect("selected");
         assert_eq!(
             selected.attempt.phase(),
@@ -1078,7 +1078,7 @@ mod tests {
 
         let (clock, journal, publisher, auth) = owner.into_parts();
         let recovered =
-            ControlRuntimeOwnerV1::open(id("control.runtime"), 1, clock, journal, publisher, auth)
+            ControlRuntimeOwnerV1::open(id("control.runtime"), /*policy_epoch*/ 1, clock, journal, publisher, auth)
                 .expect("recover owner");
         assert_eq!(
             recovered
@@ -1100,8 +1100,8 @@ mod tests {
         .expect("journal");
         let mut owner = ControlRuntimeOwnerV1::open(
             id("control.runtime"),
-            1,
-            ManualTrustedClockV1::new(100),
+            /*policy_epoch*/ 1,
+            ManualTrustedClockV1::new(/*observed*/ 100),
             journal,
             InMemoryControlRuntimeDecisionPublisherV1::default(),
             authenticator(&signing),

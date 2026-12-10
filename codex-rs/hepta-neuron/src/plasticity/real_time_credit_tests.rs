@@ -117,7 +117,7 @@ fn integer_exp_matches_independent_decimal90_round_half_even_vectors() {
         println!("REAL_TIME_Q24 dt_us={dt} tau_us={tau} actual={actual} decimal90={reference}");
         assert!((actual - reference).abs() <= 1);
     }
-    assert!(real_time_decay_q24(1, 0).is_err());
+    assert!(real_time_decay_q24(/*elapsed_us*/ 1, /*tau_us*/ 0).is_err());
 }
 
 #[test]
@@ -126,10 +126,10 @@ fn independent_clocks_and_proportional_time_units() {
     let clocks = contract.clocks;
     let sample = |c| {
         (
-            good(discount_reward_q24(c, Q, 0, 100)),
-            good(respond_state_q24(c, 0, Q, 100)),
-            good(update_time_due(c, 0, 300)),
-            good(real_time_decay_q24(200, c.eligibility_tau_us)),
+            good(discount_reward_q24(c, Q, /*decision_us*/ 0, /*reward_us*/ 100)),
+            good(respond_state_q24(c, /*previous_q24*/ 0, Q, /*elapsed_us*/ 100)),
+            good(update_time_due(c, /*last_update_us*/ 0, /*now_us*/ 300)),
+            good(real_time_decay_q24(/*elapsed_us*/ 200, c.eligibility_tau_us)),
         )
     };
     let baseline = sample(clocks);
@@ -163,10 +163,10 @@ fn independent_clocks_and_proportional_time_units() {
     assert_eq!(
         baseline,
         (
-            good(discount_reward_q24(scaled, Q, 0, 100_000)),
-            good(respond_state_q24(scaled, 0, Q, 100_000)),
-            good(update_time_due(scaled, 0, 300_000)),
-            good(real_time_decay_q24(200_000, scaled.eligibility_tau_us))
+            good(discount_reward_q24(scaled, Q, /*decision_us*/ 0, /*reward_us*/ 100_000)),
+            good(respond_state_q24(scaled, /*previous_q24*/ 0, Q, /*elapsed_us*/ 100_000)),
+            good(update_time_due(scaled, /*last_update_us*/ 0, /*now_us*/ 300_000)),
+            good(real_time_decay_q24(/*elapsed_us*/ 200_000, scaled.eligibility_tau_us))
         )
     );
 }
@@ -298,7 +298,7 @@ fn terminal_outcomes_and_full_integer_ranges_are_checked() {
         good(respond_state_q24(c.clocks, i64::MAX, i64::MIN, u64::MAX)),
         i64::MIN
     );
-    assert!(discount_reward_q24(c.clocks, Q, 1, 0).is_err());
-    assert!(update_time_due(c.clocks, u64::MAX, 0).is_err());
-    assert!(good(update_time_due(c.clocks, 0, u64::MAX)));
+    assert!(discount_reward_q24(c.clocks, Q, /*decision_us*/ 1, /*reward_us*/ 0).is_err());
+    assert!(update_time_due(c.clocks, u64::MAX, /*now_us*/ 0).is_err());
+    assert!(good(update_time_due(c.clocks, /*last_update_us*/ 0, u64::MAX)));
 }

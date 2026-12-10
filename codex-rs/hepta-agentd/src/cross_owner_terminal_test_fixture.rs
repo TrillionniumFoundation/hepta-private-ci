@@ -207,11 +207,11 @@ impl Fixture {
             }
         };
         let grant_a = source
-            .grant_shared_experience(&access, &make_grant(consumer_a.clone(), a_id.clone()), 0)
+            .grant_shared_experience(&access, &make_grant(consumer_a.clone(), a_id.clone()), /*expected_revision*/ 0)
             .await
             .expect("explicit test A grant");
         let grant_b = source
-            .grant_shared_experience(&access, &make_grant(consumer_b.clone(), b_id.clone()), 0)
+            .grant_shared_experience(&access, &make_grant(consumer_b.clone(), b_id.clone()), /*expected_revision*/ 0)
             .await
             .expect("independent explicit test B grant");
         let host_a = Arc::new(
@@ -232,16 +232,16 @@ impl Fixture {
             )
             .expect("B host"),
         );
-        let (a, sign_a) = owners::learning(&root.path().join("a-ledger"), now, 1);
+        let (a, sign_a) = owners::learning(&root.path().join("a-ledger"), now, /*unit*/ 1);
         let (b, sign_b) = owners::learning(
             &root.path().join("b-evaluation-ledger"),
             super::super::now_pair()
                 .expect("actual B microsecond clock")
                 .1,
-            1_000,
+            /*unit*/ 1_000,
         );
-        let dataset_a = populate(&a, &sign_a, "training-a", 1);
-        let dataset_b = populate(&b, &sign_b, "evaluation-b", 1_000);
+        let dataset_a = populate(&a, &sign_a, "training-a", /*unit*/ 1);
+        let dataset_b = populate(&b, &sign_b, "evaluation-b", /*unit*/ 1_000);
         assert_ne!(
             dataset_a.snapshot.dataset_digest,
             dataset_b.snapshot.dataset_digest
@@ -291,7 +291,7 @@ impl Fixture {
         let profile = TerminalCellProfileV1 {
             artifact_id: id("cross-owner-terminal"),
             producer_id: id("generator"),
-            generation: Generation::new(2).expect("candidate generation"),
+            generation: Generation::new(/*value*/ 2).expect("candidate generation"),
             sensor_id: id("native-qualified-state"),
             objective_digest: digest("native-objective"),
             run_snapshot_digest: digest("native-run-snapshot"),

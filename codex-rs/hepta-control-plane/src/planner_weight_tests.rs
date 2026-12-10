@@ -457,7 +457,7 @@ fn evidence_words_and_full_conversion_intervals_remain_in_the_advisory_receipt()
     // Utility is derived from separately normalized absolute values in V3.
     // Keep the one-ULP source interval in both the paired difference and the
     // candidate absolute band; changing only gross_delta must not widen utility.
-    fixture.evidence.absolute_quality = Some([band(0.0, 0.0), fixture.evidence.gross_delta]);
+    fixture.evidence.absolute_quality = Some([band(/*lower*/ 0.0, /*upper*/ 0.0), fixture.evidence.gross_delta]);
     let source_words = fixture.evidence.gross_delta.words();
     assert!(encode_weight_evidence(&fixture.evidence).is_ok());
     let (evidence, context, costs, snapshot, prepared) = freeze(&fixture);
@@ -497,7 +497,7 @@ fn evidence_words_and_full_conversion_intervals_remain_in_the_advisory_receipt()
 fn every_measure_dimension_is_checked_against_the_registered_host_contract() {
     use crate::wsp_measure::*;
     for dimension in 0..10 {
-        let mut fixture = full_fixture(false);
+        let mut fixture = full_fixture(/*extra_axis*/ false);
         match dimension {
             0 => {
                 fixture.evidence.binding.measure.metric =
@@ -539,7 +539,7 @@ fn every_measure_dimension_is_checked_against_the_registered_host_contract() {
                 Some(&costs),
                 &snapshot,
                 &prepared,
-                110
+                /*now_micros*/ 110
             )
             .unwrap_err(),
             WeightNduError::BindingMismatch
@@ -549,14 +549,14 @@ fn every_measure_dimension_is_checked_against_the_registered_host_contract() {
 
 #[test]
 fn independent_absolute_clipping_can_remove_a_positive_gross_delta() {
-    let mut fixture = full_fixture(false);
+    let mut fixture = full_fixture(/*extra_axis*/ false);
     fixture.context.normalizations[0].rule = WeightNormalization::ClippedAffineAbsolute {
         scale: FixedQ32::ONE,
         offset: FixedQ32::ZERO,
         lower: FixedQ32::ZERO,
         upper: FixedQ32::ONE,
     };
-    fixture.evidence.absolute_quality = Some([band(2.0, 2.0), band(2.25, 2.25)]);
+    fixture.evidence.absolute_quality = Some([band(/*lower*/ 2.0, /*upper*/ 2.0), band(/*lower*/ 2.25, /*upper*/ 2.25)]);
     refresh_fixture(&mut fixture);
     let (evidence, context, costs, snapshot, prepared) = freeze(&fixture);
     let result = plan_weight_comparison(
@@ -565,7 +565,7 @@ fn independent_absolute_clipping_can_remove_a_positive_gross_delta() {
         Some(&costs),
         &snapshot,
         &prepared,
-        110,
+        /*now_micros*/ 110,
     )
     .unwrap();
     assert_eq!(
@@ -595,14 +595,14 @@ fn independent_absolute_clipping_can_remove_a_positive_gross_delta() {
 
 #[test]
 fn negative_absolute_endpoints_clip_before_the_interval_difference() {
-    let mut fixture = full_fixture(false);
+    let mut fixture = full_fixture(/*extra_axis*/ false);
     fixture.context.normalizations[0].rule = WeightNormalization::ClippedAffineAbsolute {
-        scale: q(2.0),
-        offset: q(0.5),
-        lower: q(-1.0),
-        upper: q(1.0),
+        scale: q(/*value*/ 2.0),
+        offset: q(/*value*/ 0.5),
+        lower: q(/*value*/ -1.0),
+        upper: q(/*value*/ 1.0),
     };
-    fixture.evidence.absolute_quality = Some([band(-0.8, -0.7), band(-0.6, -0.4)]);
+    fixture.evidence.absolute_quality = Some([band(/*lower*/ -0.8, /*upper*/ -0.7), band(/*lower*/ -0.6, /*upper*/ -0.4)]);
     refresh_fixture(&mut fixture);
     let (evidence, context, costs, snapshot, prepared) = freeze(&fixture);
     let result = plan_weight_comparison(
@@ -611,22 +611,22 @@ fn negative_absolute_endpoints_clip_before_the_interval_difference() {
         Some(&costs),
         &snapshot,
         &prepared,
-        110,
+        /*now_micros*/ 110,
     )
     .unwrap();
     let difference = result.normalized_quality_difference.unwrap();
     // Baseline [-1,-.9], candidate [-.7,-.3] => outward [.2,.7].
-    assert!(difference.lower() <= q(0.2));
-    assert!(difference.upper() >= q(0.7));
-    assert!(difference.lower() >= q(0.2).checked_sub(FixedQ32::from_raw(4)).unwrap());
-    assert!(difference.upper() <= q(0.7).checked_add(FixedQ32::from_raw(4)).unwrap());
+    assert!(difference.lower() <= q(/*value*/ 0.2));
+    assert!(difference.upper() >= q(/*value*/ 0.7));
+    assert!(difference.lower() >= q(/*value*/ 0.2).checked_sub(FixedQ32::from_raw(/*raw*/ 4)).unwrap());
+    assert!(difference.upper() <= q(/*value*/ 0.7).checked_add(FixedQ32::from_raw(/*raw*/ 4)).unwrap());
 }
 
 #[test]
 fn relative_quality_per_world_clipping_and_other_semantics_fail_closed() {
     use crate::wsp_measure::*;
     for unsupported in 0..6 {
-        let mut fixture = full_fixture(false);
+        let mut fixture = full_fixture(/*extra_axis*/ false);
         match unsupported {
             0 => {
                 fixture.context.normalizations[0].rule = WeightNormalization::AffineRelative {
@@ -637,10 +637,10 @@ fn relative_quality_per_world_clipping_and_other_semantics_fail_closed() {
             1 => {
                 fixture.context.normalizations[0].rule =
                     WeightNormalization::ClippedAffineAbsolute {
-                        scale: q(-1.0),
+                        scale: q(/*value*/ -1.0),
                         offset: FixedQ32::ZERO,
-                        lower: q(-1.0),
-                        upper: q(1.0),
+                        lower: q(/*value*/ -1.0),
+                        upper: q(/*value*/ 1.0),
                     }
             }
             2 => {
@@ -665,7 +665,7 @@ fn relative_quality_per_world_clipping_and_other_semantics_fail_closed() {
             &ContextSource(fixture.context.clone()),
             &fixture.context.scope,
             context_policy(&fixture.context),
-            101,
+            /*now_micros*/ 101,
         )
         .unwrap_err();
         assert_eq!(

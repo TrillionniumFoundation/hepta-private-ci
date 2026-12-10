@@ -26,7 +26,7 @@ fn prepared() -> RuntimeModuleSupervisorV1 {
     let mut abi = RuntimeModuleAbiV1 {
         module_id: id("writer"),
         owner_id: id("owner"),
-        generation: generation(1),
+        generation: generation(/*value*/ 1),
         implementation_digest: digest("old"),
         candidate_artifact_digest: digest("old"),
         predecessor_generation: None,
@@ -41,16 +41,16 @@ fn prepared() -> RuntimeModuleSupervisorV1 {
     supervisor
         .register_bootstrap(abi.clone())
         .expect("bootstrap");
-    abi.generation = generation(2);
+    abi.generation = generation(/*value*/ 2);
     abi.implementation_digest = digest("new");
     abi.candidate_artifact_digest = digest("new");
-    abi.predecessor_generation = Some(generation(1));
+    abi.predecessor_generation = Some(generation(/*value*/ 1));
     abi.rollback_predecessor_digest = digest("old");
     supervisor
         .register_shadow_for_test(abi, digest("selection"))
         .expect("shadow");
     supervisor
-        .enter_canary(&id("writer"), generation(2))
+        .enter_canary(&id("writer"), generation(/*value*/ 2))
         .expect("canary");
     supervisor
 }
@@ -69,8 +69,8 @@ fn checkpoint(root: &std::path::Path, domain: &str) -> WriterHandoffCheckpointV1
             domain_id: id(domain),
             source_writer: id("writer"),
             target_writer: id("writer"),
-            old_generation: generation(1),
-            new_generation: generation(2),
+            old_generation: generation(/*value*/ 1),
+            new_generation: generation(/*value*/ 2),
             authority_epoch: 7,
             migration_plan_digest: digest("migration"),
             schema_digest: digest("schema"),
@@ -110,7 +110,7 @@ fn all_domains_must_be_handed_off_before_replacement_becomes_active() {
     assert_eq!(
         supervisor.promote_after_writer_handoff(
             &id("writer"),
-            generation(2),
+            generation(/*value*/ 2),
             digest("canary"),
             &data
         ),
@@ -120,7 +120,7 @@ fn all_domains_must_be_handed_off_before_replacement_becomes_active() {
     assert_eq!(
         supervisor.promote_after_writer_handoffs(
             &id("writer"),
-            generation(2),
+            generation(/*value*/ 2),
             digest("canary"),
             &[data.clone(), data.clone()]
         ),
@@ -130,12 +130,12 @@ fn all_domains_must_be_handed_off_before_replacement_becomes_active() {
     let new = supervisor
         .promote_after_writer_handoffs(
             &id("writer"),
-            generation(2),
+            generation(/*value*/ 2),
             digest("canary"),
             &[index, data],
         )
         .expect("all domains ready");
-    assert_eq!(new.active[0].generation, generation(2));
+    assert_eq!(new.active[0].generation, generation(/*value*/ 2));
 }
 
 #[test]
@@ -150,7 +150,7 @@ fn foreign_source_writer_or_unknown_effect_leaves_topology_unchanged() {
     assert_eq!(
         supervisor.promote_after_writer_handoffs(
             &id("writer"),
-            generation(2),
+            generation(/*value*/ 2),
             digest("canary"),
             &[foreign, index.clone()]
         ),
@@ -161,7 +161,7 @@ fn foreign_source_writer_or_unknown_effect_leaves_topology_unchanged() {
     assert_eq!(
         supervisor.promote_after_writer_handoffs(
             &id("writer"),
-            generation(2),
+            generation(/*value*/ 2),
             digest("canary"),
             &[uncertain, index]
         ),
@@ -204,8 +204,8 @@ fn topology_candidate(
         proposal_digest: digest("proposal"),
         candidate_id: id("candidate"),
         candidate_digest,
-        baseline_generation: generation(1),
-        candidate_generation: generation(2),
+        baseline_generation: generation(/*value*/ 1),
+        candidate_generation: generation(/*value*/ 2),
         selected_topology_digest,
         evaluation_digest: digest("evaluation"),
         rollback_predecessor_digest: selected_topology_digest,
@@ -220,20 +220,20 @@ fn projected_topology_rejects_retiring_a_still_required_dependency() {
     supervisor
         .register_bootstrap(stateless_abi(
             "foundation",
-            1,
+            /*epoch*/ 1,
             "foundation-v1",
             digest("foundation-v1"),
-            None,
+            /*predecessor*/ None,
             &[],
         ))
         .expect("foundation");
     supervisor
         .register_bootstrap(stateless_abi(
             "consumer",
-            1,
+            /*epoch*/ 1,
             "consumer-v1",
             digest("consumer-v1"),
-            None,
+            /*predecessor*/ None,
             &["foundation"],
         ))
         .expect("consumer");
@@ -265,10 +265,10 @@ fn projected_topology_rejects_unmaterialized_dependency() {
     supervisor
         .register_bootstrap(stateless_abi(
             "foundation",
-            1,
+            /*epoch*/ 1,
             "foundation-v1",
             digest("foundation-v1"),
-            None,
+            /*predecessor*/ None,
             &[],
         ))
         .expect("foundation");
@@ -276,10 +276,10 @@ fn projected_topology_rejects_unmaterialized_dependency() {
     let candidate_digest = digest("dangling-candidate");
     let extension = stateless_abi(
         "extension",
-        2,
+        /*epoch*/ 2,
         "extension-v1",
         candidate_digest,
-        None,
+        /*predecessor*/ None,
         &["missing.module"],
     );
     let candidate = topology_candidate(
@@ -309,10 +309,10 @@ fn projected_topology_rejects_new_dependency_cycles() {
     supervisor
         .register_bootstrap(stateless_abi(
             "alpha",
-            1,
+            /*epoch*/ 1,
             "alpha-v1",
             digest("alpha-v1"),
-            None,
+            /*predecessor*/ None,
             &[],
         ))
         .expect("alpha");
@@ -320,13 +320,13 @@ fn projected_topology_rejects_new_dependency_cycles() {
     let candidate_digest = digest("cycle-candidate");
     let alpha = stateless_abi(
         "alpha",
-        2,
+        /*epoch*/ 2,
         "alpha-v2",
         candidate_digest,
         Some((1, "alpha-v1")),
         &["beta"],
     );
-    let beta = stateless_abi("beta", 2, "beta-v1", candidate_digest, None, &["alpha"]);
+    let beta = stateless_abi("beta", /*epoch*/ 2, "beta-v1", candidate_digest, /*predecessor*/ None, &["alpha"]);
     let candidate = topology_candidate(
         candidate_digest,
         baseline.digest,
@@ -361,10 +361,10 @@ fn topology_candidate_is_not_serving_until_atomic_finalize() {
     supervisor
         .register_bootstrap(stateless_abi(
             "foundation",
-            1,
+            /*epoch*/ 1,
             "foundation-v1",
             digest("foundation-v1"),
-            None,
+            /*predecessor*/ None,
             &[],
         ))
         .expect("foundation");
@@ -372,17 +372,17 @@ fn topology_candidate_is_not_serving_until_atomic_finalize() {
     let candidate_digest = digest("atomic-candidate");
     let extension = stateless_abi(
         "extension",
-        2,
+        /*epoch*/ 2,
         "extension-v1",
         candidate_digest,
-        None,
+        /*predecessor*/ None,
         &["foundation"],
     );
     supervisor
         .register_shadow_for_test(extension, digest("selection"))
         .expect("shadow");
     supervisor
-        .enter_canary(&id("extension"), generation(2))
+        .enter_canary(&id("extension"), generation(/*value*/ 2))
         .expect("canary");
     let candidate = topology_candidate(
         candidate_digest,
@@ -401,7 +401,7 @@ fn topology_candidate_is_not_serving_until_atomic_finalize() {
         .insert(candidate_digest, candidate);
 
     let staged = supervisor
-        .promote_stateless(&id("extension"), generation(2), digest("canary"))
+        .promote_stateless(&id("extension"), generation(/*value*/ 2), digest("canary"))
         .expect("promotion evidence staged");
     assert_eq!(staged, baseline);
     assert_eq!(supervisor.topology(), baseline);
@@ -426,7 +426,7 @@ fn pending_extension(supervisor: &mut RuntimeModuleSupervisorV1) -> Digest32 {
     let baseline = supervisor.topology();
     supervisor
         .register_shadow_for_test(
-            stateless_abi("extension", 2, "extension-v1", candidate_digest, None, &[]),
+            stateless_abi("extension", /*epoch*/ 2, "extension-v1", candidate_digest, /*predecessor*/ None, &[]),
             digest("selection"),
         )
         .expect("shadow");
@@ -462,15 +462,15 @@ fn finalization_rechecks_the_exact_selected_baseline_without_consuming_evidence(
     let candidate_digest = pending_extension(&mut supervisor);
     supervisor.enter_topology_canary(candidate_digest).unwrap();
     supervisor
-        .promote_stateless(&id("extension"), generation(2), digest("canary"))
+        .promote_stateless(&id("extension"), generation(/*value*/ 2), digest("canary"))
         .unwrap();
     supervisor
         .register_bootstrap(stateless_abi(
             "unrelated",
-            1,
+            /*epoch*/ 1,
             "unrelated-v1",
             digest("unrelated-v1"),
-            None,
+            /*predecessor*/ None,
             &[],
         ))
         .unwrap();
@@ -497,7 +497,7 @@ fn shadow_only_candidate_cannot_preload_canary_promotion_evidence() {
     pending_extension(&mut supervisor);
     let before = supervisor.topology();
     assert_eq!(
-        supervisor.promote_stateless(&id("extension"), generation(2), digest("canary")),
+        supervisor.promote_stateless(&id("extension"), generation(/*value*/ 2), digest("canary")),
         Err(RuntimeModuleSupervisorErrorV1::Registry(
             RuntimeModuleRegistryError::InvalidLifecycleTransition
         ))
@@ -513,21 +513,21 @@ fn single_module_publication_cannot_bypass_dependency_validation() {
         .register_shadow_for_test(
             stateless_abi(
                 "consumer",
-                1,
+                /*epoch*/ 1,
                 "consumer-v1",
                 digest("consumer-v1"),
-                None,
+                /*predecessor*/ None,
                 &["missing"],
             ),
             digest("selection"),
         )
         .unwrap();
     supervisor
-        .enter_canary(&id("consumer"), generation(1))
+        .enter_canary(&id("consumer"), generation(/*value*/ 1))
         .unwrap();
     let before = supervisor.topology();
     assert_eq!(
-        supervisor.promote_stateless(&id("consumer"), generation(1), digest("canary")),
+        supervisor.promote_stateless(&id("consumer"), generation(/*value*/ 1), digest("canary")),
         Err(RuntimeModuleSupervisorErrorV1::TopologyDependencyMissing {
             module_id: id("consumer"),
             dependency_id: id("missing"),
@@ -537,7 +537,7 @@ fn single_module_publication_cannot_bypass_dependency_validation() {
     assert_eq!(
         supervisor
             .registry
-            .record(&id("consumer"), generation(1))
+            .record(&id("consumer"), generation(/*value*/ 1))
             .unwrap()
             .lifecycle,
         RuntimeModuleLifecycleV1::Canary
@@ -551,10 +551,10 @@ fn single_module_replacement_cannot_publish_a_dependency_cycle() {
         supervisor
             .register_bootstrap(stateless_abi(
                 module,
-                1,
+                /*epoch*/ 1,
                 module,
                 digest(module),
-                None,
+                /*predecessor*/ None,
                 &dependencies,
             ))
             .unwrap();
@@ -563,7 +563,7 @@ fn single_module_replacement_cannot_publish_a_dependency_cycle() {
         .register_shadow_for_test(
             stateless_abi(
                 "alpha",
-                2,
+                /*epoch*/ 2,
                 "alpha-v2",
                 digest("alpha-v2"),
                 Some((1, "alpha")),
@@ -573,17 +573,17 @@ fn single_module_replacement_cannot_publish_a_dependency_cycle() {
         )
         .unwrap();
     supervisor
-        .enter_canary(&id("alpha"), generation(2))
+        .enter_canary(&id("alpha"), generation(/*value*/ 2))
         .unwrap();
     let before = supervisor.topology();
     assert!(matches!(
-        supervisor.promote_stateless(&id("alpha"), generation(2), digest("canary")),
+        supervisor.promote_stateless(&id("alpha"), generation(/*value*/ 2), digest("canary")),
         Err(RuntimeModuleSupervisorErrorV1::TopologyDependencyCycle(_))
     ));
     assert_eq!(supervisor.topology(), before);
     assert_eq!(
         supervisor.registry.active_generation(&id("alpha")),
-        Some(generation(1))
+        Some(generation(/*value*/ 1))
     );
 }
 
@@ -593,7 +593,7 @@ fn discarded_candidate_releases_work_but_cannot_be_promoted_or_replayed() {
     let candidate_digest = pending_extension(&mut supervisor);
     supervisor.enter_topology_canary(candidate_digest).unwrap();
     supervisor
-        .promote_stateless(&id("extension"), generation(2), digest("canary"))
+        .promote_stateless(&id("extension"), generation(/*value*/ 2), digest("canary"))
         .unwrap();
     let before = supervisor.topology();
     supervisor
@@ -604,7 +604,7 @@ fn discarded_candidate_releases_work_but_cannot_be_promoted_or_replayed() {
     assert!(supervisor.pending_promotions.is_empty());
     assert!(supervisor.pending_topologies.is_empty());
     assert_eq!(
-        supervisor.promote_stateless(&id("extension"), generation(2), digest("canary")),
+        supervisor.promote_stateless(&id("extension"), generation(/*value*/ 2), digest("canary")),
         Err(RuntimeModuleSupervisorErrorV1::MissingVerifiedSelection)
     );
     assert!(
@@ -612,10 +612,10 @@ fn discarded_candidate_releases_work_but_cannot_be_promoted_or_replayed() {
             .registry
             .register_candidate(stateless_abi(
                 "extension",
-                2,
+                /*epoch*/ 2,
                 "extension-v1",
                 candidate_digest,
-                None,
+                /*predecessor*/ None,
                 &[],
             ))
             .is_err()
@@ -626,7 +626,7 @@ fn discarded_candidate_releases_work_but_cannot_be_promoted_or_replayed() {
 fn thousand_upgrades_keep_supervisor_selection_and_retirement_metadata_bounded() {
     let mut supervisor = RuntimeModuleSupervisorV1::new();
     supervisor
-        .register_bootstrap(stateless_abi("module", 1, "v1", digest("v1"), None, &[]))
+        .register_bootstrap(stateless_abi("module", /*epoch*/ 1, "v1", digest("v1"), /*predecessor*/ None, &[]))
         .unwrap();
     for epoch in 2..=1_001 {
         let implementation = format!("v{epoch}");
@@ -705,10 +705,10 @@ fn blocked_retirement_does_not_leave_a_ready_marker() {
         supervisor
             .register_bootstrap(stateless_abi(
                 module,
-                1,
+                /*epoch*/ 1,
                 module,
                 digest(module),
-                None,
+                /*predecessor*/ None,
                 &dependencies,
             ))
             .unwrap();
@@ -717,7 +717,7 @@ fn blocked_retirement_does_not_leave_a_ready_marker() {
     assert!(matches!(
         supervisor.retire_after_reconciliation(
             &id("foundation"),
-            generation(1),
+            generation(/*value*/ 1),
             retirement_witness()
         ),
         Err(RuntimeModuleSupervisorErrorV1::Registry(
@@ -736,15 +736,15 @@ fn topology_retires_dependents_before_providers_regardless_of_delta_order() {
         supervisor
             .register_bootstrap(stateless_abi(
                 module,
-                1,
+                /*epoch*/ 1,
                 module,
                 digest(module),
-                None,
+                /*predecessor*/ None,
                 &dependencies,
             ))
             .unwrap();
         supervisor
-            .record_retirement_ready(&id(module), generation(1), retirement_witness())
+            .record_retirement_ready(&id(module), generation(/*value*/ 1), retirement_witness())
             .unwrap();
         deltas.push(RuntimeTopologyDeltaV1 {
             module_id: id(module),
@@ -775,10 +775,10 @@ fn topology_can_rewire_a_consumer_and_retire_its_old_provider_atomically() {
         supervisor
             .register_bootstrap(stateless_abi(
                 module,
-                1,
+                /*epoch*/ 1,
                 module,
                 digest(module),
-                None,
+                /*predecessor*/ None,
                 &dependencies,
             ))
             .unwrap();
@@ -789,7 +789,7 @@ fn topology_can_rewire_a_consumer_and_retire_its_old_provider_atomically() {
         .register_shadow_for_test(
             stateless_abi(
                 "consumer",
-                2,
+                /*epoch*/ 2,
                 "consumer-v2",
                 candidate_digest,
                 Some((1, "consumer")),
@@ -799,7 +799,7 @@ fn topology_can_rewire_a_consumer_and_retire_its_old_provider_atomically() {
         )
         .unwrap();
     supervisor
-        .enter_canary(&id("consumer"), generation(2))
+        .enter_canary(&id("consumer"), generation(/*value*/ 2))
         .unwrap();
     supervisor.pending_topologies.insert(
         candidate_digest,
@@ -827,10 +827,10 @@ fn topology_can_rewire_a_consumer_and_retire_its_old_provider_atomically() {
         ),
     );
     supervisor
-        .record_retirement_ready(&id("foundation"), generation(1), retirement_witness())
+        .record_retirement_ready(&id("foundation"), generation(/*value*/ 1), retirement_witness())
         .unwrap();
     let staged = supervisor
-        .promote_stateless(&id("consumer"), generation(2), digest("canary"))
+        .promote_stateless(&id("consumer"), generation(/*value*/ 2), digest("canary"))
         .unwrap();
     assert_eq!(staged, before);
     let result = supervisor
@@ -838,6 +838,6 @@ fn topology_can_rewire_a_consumer_and_retire_its_old_provider_atomically() {
         .unwrap();
     assert_eq!(result.active.len(), 1);
     assert_eq!(result.active[0].module_id, id("consumer"));
-    assert_eq!(result.active[0].generation, generation(2));
+    assert_eq!(result.active[0].generation, generation(/*value*/ 2));
     assert!(result.active[0].dependencies.is_empty());
 }

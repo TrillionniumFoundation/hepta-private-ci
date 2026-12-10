@@ -116,8 +116,8 @@ impl Fixture {
         j: &CitationAuditJudgementV1,
     ) -> [SignedLearningEvidenceV1; 2] {
         [
-            self.sign(0, &citation_request_payload_v1(r).expect("request")),
-            self.sign(1, &citation_judgement_payload_v1(r, j).expect("judgement")),
+            self.sign(/*index*/ 0, &citation_request_payload_v1(r).expect("request")),
+            self.sign(/*index*/ 1, &citation_judgement_payload_v1(r, j).expect("judgement")),
         ]
     }
 }
@@ -143,7 +143,7 @@ fn independent_signed_judgement_returns_counts_not_authority() {
     let (r, j) = (request(), judgement());
     let [g, e] = fixture.signatures(&r, &j);
     let receipt =
-        verify_signed_citation_audit_v1(&r, &j, &g, &e, &fixture.verifier, &BTreeSet::new(), 30)
+        verify_signed_citation_audit_v1(&r, &j, &g, &e, &fixture.verifier, &BTreeSet::new(), /*now*/ 30)
             .expect("verified audit");
     assert_eq!(receipt.counts().precision_ppm(), Some(1_000_000));
     assert_eq!(receipt.authority(), AuthorityPosture::DENY_ALL);
@@ -157,7 +157,7 @@ fn independent_signed_judgement_returns_counts_not_authority() {
             &e,
             &fixture.verifier,
             &BTreeSet::new(),
-            30
+            /*now*/ 30
         )
         .is_err()
     );
@@ -178,7 +178,7 @@ fn same_controller_forgery_and_expiry_are_not_independent_acceptance() {
                     &e,
                     &fixture.verifier,
                     &BTreeSet::new(),
-                    30
+                    /*now*/ 30
                 ),
                 Err(CitationAuditError::Authentication(
                     SignedEvidenceError::ControllerCollision
@@ -193,7 +193,7 @@ fn same_controller_forgery_and_expiry_are_not_independent_acceptance() {
                     &e,
                     &fixture.verifier,
                     &BTreeSet::new(),
-                    91
+                    /*now*/ 91
                 )
                 .is_err()
             );
@@ -206,7 +206,7 @@ fn same_controller_forgery_and_expiry_are_not_independent_acceptance() {
                     &e,
                     &fixture.verifier,
                     &BTreeSet::new(),
-                    30
+                    /*now*/ 30
                 )
                 .is_err()
             );
@@ -280,14 +280,14 @@ fn revocation_and_undelivered_citations_reject_even_signed_positive_verdicts() {
             &e,
             &fixture.verifier,
             &BTreeSet::from([d("root")]),
-            30
+            /*now*/ 30
         )
         .is_err()
     );
     r.sources.clear();
     let [g, e] = fixture.signatures(&r, &j);
     assert!(
-        verify_signed_citation_audit_v1(&r, &j, &g, &e, &fixture.verifier, &BTreeSet::new(), 30)
+        verify_signed_citation_audit_v1(&r, &j, &g, &e, &fixture.verifier, &BTreeSet::new(), /*now*/ 30)
             .is_err()
     );
 }

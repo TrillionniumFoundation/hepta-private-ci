@@ -36,7 +36,7 @@ fn bindings(label: &str) -> ModelReceiptBindings {
 }
 
 fn root_receipt() -> Result<ModelReceipt, ModelReceiptError> {
-    ModelReceipt::qualification("attempt-1", 1, None, None, bindings("attempt-1"))
+    ModelReceipt::qualification("attempt-1", /*attempt_seq*/ 1, /*parent_attempt_id*/ None, /*parent_receipt_sha256*/ None, bindings("attempt-1"))
 }
 
 fn child_receipt(
@@ -107,7 +107,7 @@ fn model_receipt_round_trips_with_explicit_shadow_claim_status() -> Result<(), B
 fn model_receipt_requires_root_and_child_parent_shapes() {
     let root_with_parent = ModelReceipt::qualification(
         "attempt-1",
-        1,
+        /*attempt_seq*/ 1,
         Some("attempt-0".to_string()),
         Some(digest("attempt-0:receipt")),
         bindings("attempt-1"),
@@ -115,14 +115,14 @@ fn model_receipt_requires_root_and_child_parent_shapes() {
     assert_eq!(root_with_parent, Err(ModelReceiptError::ParentMismatch));
 
     let child_without_parent =
-        ModelReceipt::qualification("attempt-2", 2, None, None, bindings("attempt-2"));
+        ModelReceipt::qualification("attempt-2", /*attempt_seq*/ 2, /*parent_attempt_id*/ None, /*parent_receipt_sha256*/ None, bindings("attempt-2"));
     assert_eq!(child_without_parent, Err(ModelReceiptError::ParentBinding));
 
     let child_with_half_parent = ModelReceipt::qualification(
         "attempt-2",
-        2,
+        /*attempt_seq*/ 2,
         Some("attempt-1".to_string()),
-        None,
+        /*parent_receipt_sha256*/ None,
         bindings("attempt-2"),
     );
     assert_eq!(
@@ -161,7 +161,7 @@ fn model_receipt_chain_round_trips_and_binds_exact_predecessor() -> Result<(), B
     let root = root_receipt()?;
     let child = child_receipt(
         "attempt-2",
-        2,
+        /*attempt_seq*/ 2,
         &root.attempt_id,
         root.receipt_sha256.clone(),
     )?;
@@ -189,7 +189,7 @@ fn model_receipt_chain_gap_and_parent_rejections_are_atomic() -> Result<(), Box<
     let before_gap = chain.clone();
     let gap = child_receipt(
         "attempt-3",
-        3,
+        /*attempt_seq*/ 3,
         &root.attempt_id,
         root.receipt_sha256.clone(),
     )?;
@@ -203,7 +203,7 @@ fn model_receipt_chain_gap_and_parent_rejections_are_atomic() -> Result<(), Box<
     assert_eq!(chain, before_gap);
 
     let before_parent = chain.clone();
-    let wrong_parent = child_receipt("attempt-2", 2, "other-attempt", root.receipt_sha256)?;
+    let wrong_parent = child_receipt("attempt-2", /*attempt_seq*/ 2, "other-attempt", root.receipt_sha256)?;
     assert_eq!(
         chain.append(wrong_parent),
         Err(ModelReceiptError::ParentMismatch)

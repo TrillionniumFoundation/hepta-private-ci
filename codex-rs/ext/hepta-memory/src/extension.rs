@@ -192,7 +192,7 @@ impl HeptaMemoryThreadState {
 
     #[cfg(test)]
     pub(crate) fn for_cognitive_test(attachment_proposal_enabled: bool) -> Self {
-        Self::for_cognitive_test_with_write(attachment_proposal_enabled, true)
+        Self::for_cognitive_test_with_write(attachment_proposal_enabled, /*write_enabled*/ true)
     }
 
     #[cfg(test)]

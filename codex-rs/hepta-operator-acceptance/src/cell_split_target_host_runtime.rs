@@ -108,40 +108,40 @@ where
         mut self,
     ) -> Result<CellSplitTargetHostEvidenceV1, CellSplitTargetHostLifecycleErrorV1> {
         let load = self.call(CellSplitTargetHostRuntimeV1::load_child_artifact)?;
-        self.append(CellSplitTargetHostEventKindV1::ArtifactLoaded, load, None)?;
+        self.append(CellSplitTargetHostEventKindV1::ArtifactLoaded, load, /*resource*/ None)?;
         self.append_resources()?;
 
         let route = self.call(CellSplitTargetHostRuntimeV1::route_cutover)?;
-        self.append(CellSplitTargetHostEventKindV1::RouteCutover, route, None)?;
+        self.append(CellSplitTargetHostEventKindV1::RouteCutover, route, /*resource*/ None)?;
         let restart = self.call(CellSplitTargetHostRuntimeV1::restart_recover)?;
         self.append(
             CellSplitTargetHostEventKindV1::RestartRecovered,
             restart,
-            None,
+            /*resource*/ None,
         )?;
         let power_loss = self.call(CellSplitTargetHostRuntimeV1::power_loss_recover)?;
         self.append(
             CellSplitTargetHostEventKindV1::PowerLossRecovered,
             power_loss,
-            None,
+            /*resource*/ None,
         )?;
         let rollback = self.call(CellSplitTargetHostRuntimeV1::rollback)?;
         self.append(
             CellSplitTargetHostEventKindV1::RollbackCompleted,
             rollback,
-            None,
+            /*resource*/ None,
         )?;
         let tombstone = self.call(CellSplitTargetHostRuntimeV1::commit_tombstone)?;
         self.append(
             CellSplitTargetHostEventKindV1::TombstoneCommitted,
             tombstone,
-            None,
+            /*resource*/ None,
         )?;
         let no_resurrection = self.call(CellSplitTargetHostRuntimeV1::verify_no_resurrection)?;
         self.append(
             CellSplitTargetHostEventKindV1::NoResurrectionVerified,
             no_resurrection,
-            None,
+            /*resource*/ None,
         )?;
 
         self.recorder.finish().map_err(Into::into)

@@ -42,13 +42,13 @@ fn writer(
     bounds: LedgerSegmentLimits,
 ) -> LedgerWriter {
     let journal = SegmentedLedger::create(
-        open(root, "owner", true),
-        open(root, "0", true),
+        open(root, "owner", /*create*/ true),
+        open(root, "0", /*create*/ true),
         binding,
         bounds,
     )
     .unwrap();
-    let witness = LedgerWitnessStore::create(open(root, "witness", true), binding).unwrap();
+    let witness = LedgerWitnessStore::create(open(root, "witness", /*create*/ true), binding).unwrap();
     let segment_directory = directory(root);
     let witness_directory = directory(root);
     LedgerWriter::from_segmented(
@@ -84,7 +84,7 @@ fn existing_consumer_continues_after_rotation_and_replays_old_run_after_recovery
     let anchor = journal.witness_frontier().unwrap().anchor;
     let segment_directory = directory(root);
     let rotated = journal
-        .rotate_segment(open(root, "1", true), anchor, &segment_directory)
+        .rotate_segment(open(root, "1", /*create*/ true), anchor, &segment_directory)
         .unwrap();
     assert_eq!(rotated.segment, 1);
     assert!(!rotated.sealed);
@@ -117,14 +117,14 @@ fn existing_consumer_continues_after_rotation_and_replays_old_run_after_recovery
 
     let before = fs::read(root.join("1")).unwrap();
     let recovered = SegmentedLedger::recover(
-        open(root, "owner", false),
-        vec![open(root, "0", false), open(root, "1", false)],
+        open(root, "owner", /*create*/ false),
+        vec![open(root, "0", /*create*/ false), open(root, "1", /*create*/ false)],
         binding,
         bounds,
         checkpoint,
     )
     .unwrap();
-    let witness = LedgerWitnessStore::recover(open(root, "witness", false), binding).unwrap();
+    let witness = LedgerWitnessStore::recover(open(root, "witness", /*create*/ false), binding).unwrap();
     let segment_directory = directory(root);
     let witness_directory = directory(root);
     let mut recovered = LedgerWriter::from_segmented(

@@ -395,7 +395,7 @@ fn public_host_payload_and_ack_cannot_bypass_typed_guard_or_expired_lease() {
         &fixture.root,
         config.trust.clone(),
         config.writer_lease.clone(),
-        10,
+        /*now*/ 10,
     )
     .fixture("host");
     let mut staged = ArtifactRegistry::new();
@@ -405,17 +405,17 @@ fn public_host_payload_and_ack_cannot_bypass_typed_guard_or_expired_lease() {
         &config.withdrawal_registry,
         &staged,
         Digest32::ZERO,
-        10,
+        /*now*/ 10,
     )
     .fixture("pure preview");
-    host.stage_compatibility_registration(&preview, &mut staged, 10)
+    host.stage_compatibility_registration(&preview, &mut staged, /*now*/ 10)
         .fixture("live lease preview");
     host.record_pft_contract(
         &preview,
         &fixture.request.payload,
         &proof,
         &full_payloads(),
-        10,
+        /*now*/ 10,
     )
     .fixture("private live contract");
     let mut transaction = host
@@ -425,7 +425,7 @@ fn public_host_payload_and_ack_cannot_bypass_typed_guard_or_expired_lease() {
             &config.withdrawal_registry,
             &ArtifactRegistry::new(),
             Digest32::ZERO,
-            10,
+            /*now*/ 10,
         )
         .fixture("Prepared");
     let mut drifted = transaction.clone();
@@ -439,7 +439,7 @@ fn public_host_payload_and_ack_cannot_bypass_typed_guard_or_expired_lease() {
             &fixture.request.payload,
             &proof,
             &full_payloads(),
-            10
+            /*now*/ 10
         )
         .is_err()
     );
@@ -450,11 +450,11 @@ fn public_host_payload_and_ack_cannot_bypass_typed_guard_or_expired_lease() {
             &fixture.request.payload,
             &proof,
             &full_payloads(),
-            10,
+            /*now*/ 10,
         )
         .fixture("private live durability guard");
     assert!(matches!(
-        host.ensure_payload_durable(&mut transaction, &staged, &fixture.request.payload, 10),
+        host.ensure_payload_durable(&mut transaction, &staged, &fixture.request.payload, /*now*/ 10),
         Err(ArtifactOwnerHostError::ShardedPayloadRequired)
     ));
     assert!(
@@ -463,7 +463,7 @@ fn public_host_payload_and_ack_cannot_bypass_typed_guard_or_expired_lease() {
             &staged,
             &fixture.request.payload,
             &guard,
-            1001
+            /*now*/ 1001
         )
         .is_err()
     );
@@ -473,7 +473,7 @@ fn public_host_payload_and_ack_cannot_bypass_typed_guard_or_expired_lease() {
         &staged,
         &fixture.request.payload,
         &guard,
-        10,
+        /*now*/ 10,
     )
     .fixture("guarded payload");
     assert!(matches!(
@@ -482,7 +482,7 @@ fn public_host_payload_and_ack_cannot_bypass_typed_guard_or_expired_lease() {
             &staged,
             &config.withdrawal_registry,
             config.storage_binding,
-            10
+            /*now*/ 10
         ),
         Err(ArtifactOwnerHostError::ShardedPayloadRequired)
     ));
@@ -493,7 +493,7 @@ fn public_host_payload_and_ack_cannot_bypass_typed_guard_or_expired_lease() {
             &config.withdrawal_registry,
             config.storage_binding,
             &guard,
-            1001
+            /*now*/ 1001
         )
         .is_err()
     );
@@ -505,7 +505,7 @@ fn public_host_payload_and_ack_cannot_bypass_typed_guard_or_expired_lease() {
             &config.withdrawal_registry,
             config.storage_binding,
             &guard,
-            10
+            /*now*/ 10
         )
         .is_err()
     );
@@ -526,7 +526,7 @@ fn public_host_payload_and_ack_cannot_bypass_typed_guard_or_expired_lease() {
         &config.withdrawal_registry,
         config.storage_binding,
         &guard,
-        10,
+        /*now*/ 10,
     )
     .fixture("registry");
     assert!(matches!(
@@ -534,7 +534,7 @@ fn public_host_payload_and_ack_cannot_bypass_typed_guard_or_expired_lease() {
             &mut transaction,
             &fixture.request.signed_current_head,
             &config.withdrawal_registry,
-            10
+            /*now*/ 10
         ),
         Err(ArtifactOwnerHostError::ShardedPayloadRequired)
     ));
@@ -544,7 +544,7 @@ fn public_host_payload_and_ack_cannot_bypass_typed_guard_or_expired_lease() {
             &fixture.request.signed_current_head,
             &config.withdrawal_registry,
             &guard,
-            1001
+            /*now*/ 1001
         )
         .is_err()
     );
@@ -555,7 +555,7 @@ fn public_host_payload_and_ack_cannot_bypass_typed_guard_or_expired_lease() {
             &fixture.request.signed_current_head,
             &config.withdrawal_registry,
             &guard,
-            10
+            /*now*/ 10
         )
         .is_err()
     );
@@ -564,7 +564,7 @@ fn public_host_payload_and_ack_cannot_bypass_typed_guard_or_expired_lease() {
         ArtifactPublicationPhaseV1::RegistryDurable
     );
     assert_eq!(
-        host.discover_current_head(10)
+        host.discover_current_head(/*now*/ 10)
             .fixture("no premature current head"),
         None
     );
@@ -580,22 +580,22 @@ fn public_host_payload_and_ack_cannot_bypass_typed_guard_or_expired_lease() {
         &fixture.request.signed_current_head,
         &config.withdrawal_registry,
         &guard,
-        10,
+        /*now*/ 10,
     )
     .fixture("witness");
     assert!(matches!(
-        host.acknowledge(&mut transaction, &config.withdrawal_registry, 10),
+        host.acknowledge(&mut transaction, &config.withdrawal_registry, /*now*/ 10),
         Err(ArtifactOwnerHostError::ShardedPayloadRequired)
     ));
     assert!(
-        host.acknowledge_pft(&mut transaction, &guard, &config.withdrawal_registry, 1001)
+        host.acknowledge_pft(&mut transaction, &guard, &config.withdrawal_registry, /*now*/ 1001)
             .is_err()
     );
     assert_eq!(
         transaction.phase(),
         ArtifactPublicationPhaseV1::WitnessDurable
     );
-    host.acknowledge_pft(&mut transaction, &guard, &config.withdrawal_registry, 10)
+    host.acknowledge_pft(&mut transaction, &guard, &config.withdrawal_registry, /*now*/ 10)
         .fixture("guarded ACK");
 }
 
@@ -607,7 +607,7 @@ fn public_host_rejects_memory_only_phases_before_registry_witness_or_ack_writes(
         &fixture.root,
         config.trust.clone(),
         config.writer_lease.clone(),
-        10,
+        /*now*/ 10,
     )
     .fixture("host");
     let mut transaction = host
@@ -617,11 +617,11 @@ fn public_host_rejects_memory_only_phases_before_registry_witness_or_ack_writes(
             &config.withdrawal_registry,
             &ArtifactRegistry::new(),
             Digest32::ZERO,
-            10,
+            /*now*/ 10,
         )
         .fixture("Prepared");
     let mut staged = ArtifactRegistry::new();
-    host.stage_compatibility_registration(&transaction, &mut staged, 10)
+    host.stage_compatibility_registration(&transaction, &mut staged, /*now*/ 10)
         .fixture("stage");
     let manifest = &fixture.request.admission.validated_manifest.manifest;
     // An old manifest-only store and a pure, caller-advanced transaction must
@@ -640,7 +640,7 @@ fn public_host_rejects_memory_only_phases_before_registry_witness_or_ack_writes(
             &staged,
             &config.withdrawal_registry,
             config.storage_binding,
-            10
+            /*now*/ 10
         ),
         Err(ArtifactOwnerHostError::ShardedPayloadRequired)
     ));
@@ -654,14 +654,14 @@ fn public_host_rejects_memory_only_phases_before_registry_witness_or_ack_writes(
         encoded_bytes: encoded.len(),
     };
     transaction
-        .record_registry_durable(&staged, receipt, &config.withdrawal_registry, 10)
+        .record_registry_durable(&staged, receipt, &config.withdrawal_registry, /*now*/ 10)
         .fixture("memory-only registry phase");
     assert!(matches!(
         host.ensure_witness_durable(
             &mut transaction,
             &fixture.request.signed_current_head,
             &config.withdrawal_registry,
-            10
+            /*now*/ 10
         ),
         Err(ArtifactOwnerHostError::ShardedPayloadRequired)
     ));
@@ -690,11 +690,11 @@ fn public_host_rejects_memory_only_phases_before_registry_witness_or_ack_writes(
             &requirement,
             receipt,
             &config.withdrawal_registry,
-            10,
+            /*now*/ 10,
         )
         .fixture("memory-only witness phase");
     assert!(matches!(
-        host.acknowledge(&mut transaction, &config.withdrawal_registry, 10),
+        host.acknowledge(&mut transaction, &config.withdrawal_registry, /*now*/ 10),
         Err(ArtifactOwnerHostError::ShardedPayloadRequired)
     ));
     for directory in ["registries", "witnesses", "heads"] {
@@ -706,7 +706,7 @@ fn public_host_rejects_memory_only_phases_before_registry_witness_or_ack_writes(
         );
     }
     assert_eq!(
-        host.discover_current_head(10).fixture("no current head"),
+        host.discover_current_head(/*now*/ 10).fixture("no current head"),
         None
     );
     assert_eq!(

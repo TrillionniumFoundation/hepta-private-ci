@@ -42,8 +42,8 @@ fn checkpoint(phase: WriterHandoffPhaseV1) -> WriterHandoffCheckpointV1 {
             domain_id: id("organ.isolated.domain"),
             source_writer: id("organ.writer.old"),
             target_writer: id("organ.writer.new"),
-            old_generation: Generation::new(1).expect("old generation"),
-            new_generation: Generation::new(2).expect("new generation"),
+            old_generation: Generation::new(/*value*/ 1).expect("old generation"),
+            new_generation: Generation::new(/*value*/ 2).expect("new generation"),
             authority_epoch: 11,
             migration_plan_digest: Digest32::of_bytes(b"migration"),
             schema_digest: Digest32::of_bytes(b"schema"),
@@ -77,9 +77,9 @@ fn repeated_hanging_isolated_generations_are_killed_and_old_results_stay_fenced(
         .expect("old generation admits work before drain");
 
     let policy =
-        ProcessDeadlinePolicyV1::new(Duration::from_millis(25), Duration::from_millis(2), 8)
+        ProcessDeadlinePolicyV1::new(Duration::from_millis(25), Duration::from_millis(2), /*max_logs_per_poll*/ 8)
             .expect("deadline policy");
-    let mut driver = UnixProcessDriver::new(8).expect("unix driver");
+    let mut driver = UnixProcessDriver::new(/*log_channel_capacity*/ 8).expect("unix driver");
 
     for generation in 1..=3 {
         let generation_run_root = run_root.join(format!("generation-{generation}"));
@@ -107,7 +107,7 @@ fn repeated_hanging_isolated_generations_are_killed_and_old_results_stay_fenced(
         let mut exited = false;
         for _ in 0..100 {
             if matches!(
-                process.poll(8).expect("poll after kill").state,
+                process.poll(/*max_logs*/ 8).expect("poll after kill").state,
                 ProcessState::Exited(_)
             ) {
                 exited = true;

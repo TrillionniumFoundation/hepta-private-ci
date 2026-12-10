@@ -286,7 +286,7 @@ impl RuntimeModuleRegistryV1 {
         if self.active.len() >= MAX_RUNTIME_MODULES {
             return Err(RuntimeModuleRegistryError::Bounds);
         }
-        self.ensure_writer_domains_available(&candidate.abi, None)?;
+        self.ensure_writer_domains_available(&candidate.abi, /*predecessor*/ None)?;
         self.records
             .get_mut(&key)
             .ok_or(RuntimeModuleRegistryError::UnknownCandidate)?
@@ -769,18 +769,18 @@ mod tests {
     #[test]
     fn replacement_is_shadow_canary_promote_with_single_writer() {
         let mut registry = RuntimeModuleRegistryV1::new();
-        registry.register_candidate(abi(1, "v1", None)).expect("v1");
-        promote(&mut registry, 1);
+        registry.register_candidate(abi(/*generation*/ 1, "v1", /*predecessor*/ None)).expect("v1");
+        promote(&mut registry, /*generation*/ 1);
 
         registry
-            .register_candidate(abi(2, "v2", Some((1, "v1"))))
+            .register_candidate(abi(/*generation*/ 2, "v2", Some((1, "v1"))))
             .expect("v2");
-        let snapshot = promote(&mut registry, 2);
+        let snapshot = promote(&mut registry, /*generation*/ 2);
         assert_eq!(snapshot.active.len(), 1);
         assert_eq!(snapshot.active[0].generation.get(), 2);
         assert_eq!(
             registry
-                .record(&id("memory.retrieval"), Generation::new(1).unwrap())
+                .record(&id("memory.retrieval"), Generation::new(/*value*/ 1).unwrap())
                 .unwrap()
                 .lifecycle,
             RuntimeModuleLifecycleV1::Retired
@@ -790,29 +790,29 @@ mod tests {
     #[test]
     fn rollback_uses_fresh_generation_instead_of_resurrection() {
         let mut registry = RuntimeModuleRegistryV1::new();
-        let mut first = abi(1, "v1", None);
+        let mut first = abi(/*generation*/ 1, "v1", /*predecessor*/ None);
         first.state_class = RuntimeModuleStateClassV1::Stateless;
         first.authoritative_domains.clear();
-        let mut second = abi(2, "v2", Some((1, "v1")));
+        let mut second = abi(/*generation*/ 2, "v2", Some((1, "v1")));
         second.state_class = RuntimeModuleStateClassV1::Stateless;
         second.authoritative_domains.clear();
         registry.register_candidate(first).expect("v1");
-        promote(&mut registry, 1);
+        promote(&mut registry, /*generation*/ 1);
         registry.register_candidate(second).expect("v2");
-        promote(&mut registry, 2);
+        promote(&mut registry, /*generation*/ 2);
 
         let snapshot = registry
             .rollback_active_to_predecessor_content(
                 &id("memory.retrieval"),
-                Generation::new(2).unwrap(),
-                Generation::new(3).unwrap(),
+                Generation::new(/*value*/ 2).unwrap(),
+                Generation::new(/*value*/ 3).unwrap(),
                 digest("rollback-evidence"),
             )
             .expect("rollback");
         assert_eq!(snapshot.active[0].generation.get(), 3);
         assert_eq!(snapshot.active[0].implementation_digest, digest("v1"));
         let record = registry
-            .record(&id("memory.retrieval"), Generation::new(3).unwrap())
+            .record(&id("memory.retrieval"), Generation::new(/*value*/ 3).unwrap())
             .expect("new rollback record");
         assert!(record.handoff_digest.is_none());
     }
@@ -820,23 +820,23 @@ mod tests {
     #[test]
     fn second_active_writer_for_same_domain_is_rejected() {
         let mut registry = RuntimeModuleRegistryV1::new();
-        registry.register_candidate(abi(1, "v1", None)).expect("v1");
-        promote(&mut registry, 1);
+        registry.register_candidate(abi(/*generation*/ 1, "v1", /*predecessor*/ None)).expect("v1");
+        promote(&mut registry, /*generation*/ 1);
 
-        let mut other = abi(1, "other", None);
+        let mut other = abi(/*generation*/ 1, "other", /*predecessor*/ None);
         other.module_id = id("other.module");
         registry.register_candidate(other).expect("other");
         let other_id = id("other.module");
         registry
-            .enter_shadow(&other_id, Generation::new(1).unwrap())
+            .enter_shadow(&other_id, Generation::new(/*value*/ 1).unwrap())
             .expect("shadow");
         registry
-            .enter_canary(&other_id, Generation::new(1).unwrap())
+            .enter_canary(&other_id, Generation::new(/*value*/ 1).unwrap())
             .expect("canary");
         assert!(matches!(
             registry.promote_after_handoff(
                 &other_id,
-                Generation::new(1).unwrap(),
+                Generation::new(/*value*/ 1).unwrap(),
                 RuntimeModulePromotionWitnessV1 {
                     selection_digest: digest("selection"),
                     canary_digest: digest("canary"),

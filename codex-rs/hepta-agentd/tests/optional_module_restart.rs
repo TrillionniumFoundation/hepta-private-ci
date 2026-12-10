@@ -65,7 +65,7 @@ async fn apply(store: &AutomationStore, request: Request) {
     let intent = automation_task_operation_intent(
         store.owner_agent_id(),
         &request.draft,
-        Generation::new(1).expect("stable original operation generation"),
+        Generation::new(/*value*/ 1).expect("stable original operation generation"),
     )
     .expect("exact task intent");
     let result = store
@@ -214,7 +214,7 @@ async fn worker(root: &Path, stage: &str) {
             assert_eq!(host.active_count(), 40);
             assert!(!stop.is_cancelled());
             let tasks = store
-                .list_tasks(10)
+                .list_tasks(/*limit*/ 10)
                 .await
                 .expect("committed despite ACK loss");
             assert_eq!(tasks.len(), 1);
@@ -251,7 +251,7 @@ async fn worker(root: &Path, stage: &str) {
             let intent = automation_task_operation_intent(
                 store.owner_agent_id(),
                 &fresh,
-                Generation::new(1).expect("original generation"),
+                Generation::new(/*value*/ 1).expect("original generation"),
             )
             .expect("intent");
             assert_eq!(
@@ -274,7 +274,7 @@ async fn worker(root: &Path, stage: &str) {
                 DestinationApplyDisposition::AlreadyApplied
             );
             assert_eq!(
-                next.list_tasks(10)
+                next.list_tasks(/*limit*/ 10)
                     .await
                     .expect("no duplicate effects")
                     .len(),
@@ -310,7 +310,7 @@ async fn worker(root: &Path, stage: &str) {
             let intent = automation_task_operation_intent(
                 store.owner_agent_id(),
                 &fresh,
-                Generation::new(1).expect("original generation"),
+                Generation::new(/*value*/ 1).expect("original generation"),
             )
             .expect("intent");
             assert_eq!(
@@ -336,7 +336,7 @@ async fn worker(root: &Path, stage: &str) {
             );
             assert!(
                 store
-                    .claim_due(40_000, initial.writer_epoch, 1_000)
+                    .claim_due(/*now_ms*/ 40_000, initial.writer_epoch, /*lease_duration_ms*/ 1_000)
                     .await
                     .expect("bounded scheduler read while draining")
                     .is_none()
@@ -353,7 +353,7 @@ async fn worker(root: &Path, stage: &str) {
             }
             assert_eq!(
                 store
-                    .list_tasks(10)
+                    .list_tasks(/*limit*/ 10)
                     .await
                     .expect("exact retained tasks")
                     .len(),
@@ -415,7 +415,7 @@ async fn worker(root: &Path, stage: &str) {
         "optional lifecycle must not kill the required host"
     );
     let final_status = store.timer_status().await.expect("current durable state");
-    let count = store.list_tasks(10).await.expect("task count").len();
+    let count = store.list_tasks(/*limit*/ 10).await.expect("task count").len();
     host.shutdown().await;
     store.close().await;
     let report = serde_json::json!({
@@ -548,27 +548,27 @@ fn forty_first_service_survives_faults_replacement_retirement_and_real_process_r
         )
         .expect("draft file");
     }
-    let isolated = run_process(&root, "isolate", 0).expect("isolated");
+    let isolated = run_process(&root, "isolate", /*exit*/ 0).expect("isolated");
     assert_eq!(isolated["task_count"], 1);
     assert!(run_process(&root, "crash", CRASH_EXIT).is_none());
     for epoch in 2..=5 {
-        let result = run_process(&root, "replace", 0).expect("replaced");
+        let result = run_process(&root, "replace", /*exit*/ 0).expect("replaced");
         assert_eq!(result["writer_epoch"], epoch);
         assert_eq!(result["task_count"], 2);
     }
     assert!(run_process(&root, "crash-quiesced", CRASH_EXIT).is_none());
-    let recovered = run_process(&root, "recover-draining", 0).expect("recover quiesce");
+    let recovered = run_process(&root, "recover-draining", /*exit*/ 0).expect("recover quiesce");
     assert_eq!(recovered["writer_epoch"], 5);
     assert_eq!(recovered["task_count"], 2);
     for epoch in 6..=9 {
         assert!(run_process(&root, "crash-cutover", CRASH_EXIT).is_none());
-        let recovered = run_process(&root, "recover-draining", 0).expect("recover cutover");
+        let recovered = run_process(&root, "recover-draining", /*exit*/ 0).expect("recover cutover");
         assert_eq!(recovered["writer_epoch"], epoch);
         assert_eq!(recovered["task_count"], 2);
     }
-    let retired = run_process(&root, "retire", 0).expect("retired");
+    let retired = run_process(&root, "retire", /*exit*/ 0).expect("retired");
     assert_eq!(retired["writer_epoch"], 10);
-    let recovered = run_process(&root, "reopen-retired", 0).expect("recovered retirement");
+    let recovered = run_process(&root, "reopen-retired", /*exit*/ 0).expect("recovered retirement");
     assert_eq!(recovered["writer_epoch"], 10);
     assert_eq!(recovered["task_count"], 2);
     assert_eq!(recovered["retired"], true);

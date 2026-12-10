@@ -110,9 +110,9 @@ fn definition() -> CircuitDefinitionV2 {
     ];
     CircuitDefinitionV2::new(
         "retrieval-delivery-circuit",
-        2,
-        None,
-        None,
+        /*version*/ 2,
+        /*predecessor_digest*/ None,
+        /*compatibility_source_digest*/ None,
         "observe",
         nodes,
         edges,
@@ -123,8 +123,8 @@ fn definition() -> CircuitDefinitionV2 {
         digest("route-policy-v2"),
         digest("parameter-bundle-v2"),
         digest("resource-profile-v2"),
-        4,
-        32,
+        /*max_rounds*/ 4,
+        /*max_activations*/ 32,
     )
     .unwrap_or_else(|error| panic!("definition: {error:?}"))
 }
@@ -148,8 +148,8 @@ fn fence() -> TaskFlowFence {
     TaskFlowFence::new(
         AgentId::parse(AGENT_ID).unwrap_or_else(|error| panic!("agent id: {error:?}")),
         "circuit-v2-owner",
-        1,
-        1,
+        /*owner_epoch*/ 1,
+        /*generation*/ 1,
         "circuit-v2-fence",
     )
     .unwrap_or_else(|error| panic!("fence: {error:?}"))
@@ -201,9 +201,9 @@ fn completion(
 fn terminal_definition(role: CircuitNodeRoleV2) -> Result<CircuitDefinitionV2, TaskFlowError> {
     CircuitDefinitionV2::new(
         "terminal-replay-circuit",
-        1,
-        None,
-        None,
+        /*version*/ 1,
+        /*predecessor_digest*/ None,
+        /*compatibility_source_digest*/ None,
         "exit",
         vec![CircuitNodeV2::new("exit", role)],
         Vec::new(),
@@ -211,8 +211,8 @@ fn terminal_definition(role: CircuitNodeRoleV2) -> Result<CircuitDefinitionV2, T
         digest("terminal-route-policy"),
         digest("terminal-parameter-bundle"),
         digest("terminal-resource-profile"),
-        1,
-        1,
+        /*max_rounds*/ 1,
+        /*max_activations*/ 1,
     )
 }
 
@@ -233,21 +233,21 @@ async fn circuit_v2_terminal_completion_replays_after_reopen_without_mutation() 
             let lease = fleet_lease(&definition);
             let owner = fence();
             store
-                .register_circuit_definition_v2(&definition, 100)
+                .register_circuit_definition_v2(&definition, /*registered_at_ms*/ 100)
                 .await
                 .expect("register terminal definition");
             store
-                .start_circuit_run_v2("terminal-run", &definition, &digest("input"), &lease, 101)
+                .start_circuit_run_v2("terminal-run", &definition, &digest("input"), &lease, /*now_ms*/ 101)
                 .await
                 .expect("start terminal run");
             let activation = store
-                .claim_next_circuit_activation_v2("terminal-run", &owner, 102, lease_duration_ms)
+                .claim_next_circuit_activation_v2("terminal-run", &owner, /*now_ms*/ 102, lease_duration_ms)
                 .await
                 .expect("claim terminal activation")
                 .expect("terminal activation");
             let evidence = completion(
                 "terminal-completion",
-                None,
+                /*selected*/ None,
                 role,
                 &definition.route_policy_digest,
             );
@@ -257,7 +257,7 @@ async fn circuit_v2_terminal_completion_replays_after_reopen_without_mutation() 
                     activation.activation_id,
                     &owner,
                     &evidence,
-                    103,
+                    /*now_ms*/ 103,
                 )
                 .await
                 .expect("persist terminal completion");
@@ -343,7 +343,7 @@ async fn circuit_v2_terminal_completion_replays_after_reopen_without_mutation() 
             );
             assert_eq!(
                 reopened
-                    .circuit_activation_v2("terminal-run", 2)
+                    .circuit_activation_v2("terminal-run", /*activation_id*/ 2)
                     .await
                     .expect("no successor"),
                 None,
@@ -365,15 +365,15 @@ async fn circuit_v2_expired_authority_cannot_record_a_new_completion() {
         let lease = fleet_lease(&definition);
         let owner = fence();
         store
-            .register_circuit_definition_v2(&definition, 100)
+            .register_circuit_definition_v2(&definition, /*registered_at_ms*/ 100)
             .await
             .expect("register");
         store
-            .start_circuit_run_v2("expired-run", &definition, &digest("input"), &lease, 101)
+            .start_circuit_run_v2("expired-run", &definition, &digest("input"), &lease, /*now_ms*/ 101)
             .await
             .expect("start run");
         let activation = store
-            .claim_next_circuit_activation_v2("expired-run", &owner, 102, lease_duration_ms)
+            .claim_next_circuit_activation_v2("expired-run", &owner, /*now_ms*/ 102, lease_duration_ms)
             .await
             .expect("claim")
             .expect("activation");
@@ -387,7 +387,7 @@ async fn circuit_v2_expired_authority_cannot_record_a_new_completion() {
         );
         let evidence = completion(
             "expired-completion",
-            None,
+            /*selected*/ None,
             CircuitNodeRoleV2::ExitSuccess,
             &definition.route_policy_digest,
         );
@@ -436,17 +436,17 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
         ]
     );
     store
-        .register_circuit_definition_v2(&definition, 100)
+        .register_circuit_definition_v2(&definition, /*registered_at_ms*/ 100)
         .await
         .expect("register V2");
     let initial_signal = digest("initial-signal");
     let lease = fleet_lease(&definition);
     let original = store
-        .start_circuit_run_v2("circuit-run-1", &definition, &initial_signal, &lease, 101)
+        .start_circuit_run_v2("circuit-run-1", &definition, &initial_signal, &lease, /*now_ms*/ 101)
         .await
         .expect("start V2 run");
     let replay = store
-        .start_circuit_run_v2("circuit-run-1", &definition, &initial_signal, &lease, 101)
+        .start_circuit_run_v2("circuit-run-1", &definition, &initial_signal, &lease, /*now_ms*/ 101)
         .await
         .expect("exact input replay");
     assert_eq!(original, replay);
@@ -457,7 +457,7 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
                 &definition,
                 &digest("different-initial-signal"),
                 &lease,
-                101,
+                /*now_ms*/ 101,
             )
             .await,
         Err(TaskFlowError::Conflict(_))
@@ -465,7 +465,7 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
     let owner = fence();
 
     let observe = store
-        .claim_next_circuit_activation_v2("circuit-run-1", &owner, 102, 10_000)
+        .claim_next_circuit_activation_v2("circuit-run-1", &owner, /*now_ms*/ 102, /*lease_duration_ms*/ 10_000)
         .await
         .expect("claim observe")
         .expect("observe activation");
@@ -482,7 +482,7 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
             observe.activation_id,
             &owner,
             &observe_completion,
-            103,
+            /*now_ms*/ 103,
         )
         .await
         .expect("complete observe");
@@ -496,7 +496,7 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
             observe.activation_id,
             &owner,
             &observe_completion,
-            104,
+            /*now_ms*/ 104,
         )
         .await
         .expect("replay nonterminal completion");
@@ -512,21 +512,21 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
     );
     assert_eq!(
         store
-            .circuit_activation_v2("circuit-run-1", 2)
+            .circuit_activation_v2("circuit-run-1", /*activation_id*/ 2)
             .await
             .expect("same successor"),
         observed.next_activation,
     );
     assert_eq!(
         store
-            .circuit_activation_v2("circuit-run-1", 3)
+            .circuit_activation_v2("circuit-run-1", /*activation_id*/ 3)
             .await
             .expect("no duplicate successor"),
         None,
     );
 
     let decide = store
-        .claim_next_circuit_activation_v2("circuit-run-1", &owner, 104, 10_000)
+        .claim_next_circuit_activation_v2("circuit-run-1", &owner, /*now_ms*/ 104, /*lease_duration_ms*/ 10_000)
         .await
         .expect("claim decide")
         .expect("decide activation");
@@ -541,7 +541,7 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
                 CircuitNodeRoleV2::Decide,
                 &definition.route_policy_digest,
             ),
-            105,
+            /*now_ms*/ 105,
         )
         .await
         .expect("commit durable decision");
@@ -556,7 +556,7 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
     );
 
     let guard = store
-        .claim_next_circuit_activation_v2("circuit-run-1", &owner, 106, 10_000)
+        .claim_next_circuit_activation_v2("circuit-run-1", &owner, /*now_ms*/ 106, /*lease_duration_ms*/ 10_000)
         .await
         .expect("claim guard")
         .expect("guard activation");
@@ -571,13 +571,13 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
                 CircuitNodeRoleV2::TransformGuard,
                 &definition.route_policy_digest,
             ),
-            107,
+            /*now_ms*/ 107,
         )
         .await
         .expect("complete guard");
 
     let child = store
-        .claim_next_circuit_activation_v2("circuit-run-1", &owner, 108, 10_000)
+        .claim_next_circuit_activation_v2("circuit-run-1", &owner, /*now_ms*/ 108, /*lease_duration_ms*/ 10_000)
         .await
         .expect("claim child")
         .expect("child activation");
@@ -592,7 +592,7 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
                 CircuitNodeRoleV2::OrganCall,
                 &definition.route_policy_digest,
             ),
-            109,
+            /*now_ms*/ 109,
         )
         .await
         .expect("complete child");
@@ -605,7 +605,7 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
         .await
         .expect("reopen automation store");
     let effect = reopened
-        .claim_next_circuit_activation_v2("circuit-run-1", &owner, 110, 10_000)
+        .claim_next_circuit_activation_v2("circuit-run-1", &owner, /*now_ms*/ 110, /*lease_duration_ms*/ 10_000)
         .await
         .expect("claim effect after reopen")
         .expect("effect activation");
@@ -626,13 +626,13 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
                 CircuitNodeRoleV2::Effect,
                 &definition.route_policy_digest,
             ),
-            111,
+            /*now_ms*/ 111,
         )
         .await
         .expect("effect advances only with a referenced TaskFlow step receipt");
 
     let wait = reopened
-        .claim_next_circuit_activation_v2("circuit-run-1", &owner, 112, 10_000)
+        .claim_next_circuit_activation_v2("circuit-run-1", &owner, /*now_ms*/ 112, /*lease_duration_ms*/ 10_000)
         .await
         .expect("claim wait")
         .expect("wait activation");
@@ -647,13 +647,13 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
                 CircuitNodeRoleV2::Wait,
                 &definition.route_policy_digest,
             ),
-            113,
+            /*now_ms*/ 113,
         )
         .await
         .expect("complete wait");
 
     let join = reopened
-        .claim_next_circuit_activation_v2("circuit-run-1", &owner, 114, 10_000)
+        .claim_next_circuit_activation_v2("circuit-run-1", &owner, /*now_ms*/ 114, /*lease_duration_ms*/ 10_000)
         .await
         .expect("claim join")
         .expect("join activation");
@@ -668,13 +668,13 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
                 CircuitNodeRoleV2::Join,
                 &definition.route_policy_digest,
             ),
-            115,
+            /*now_ms*/ 115,
         )
         .await
         .expect("complete join");
 
     let exit = reopened
-        .claim_next_circuit_activation_v2("circuit-run-1", &owner, 116, 10_000)
+        .claim_next_circuit_activation_v2("circuit-run-1", &owner, /*now_ms*/ 116, /*lease_duration_ms*/ 10_000)
         .await
         .expect("claim exit")
         .expect("exit activation");
@@ -685,11 +685,11 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
             &owner,
             &completion(
                 "exit-success",
-                None,
+                /*selected*/ None,
                 CircuitNodeRoleV2::ExitSuccess,
                 &definition.route_policy_digest,
             ),
-            117,
+            /*now_ms*/ 117,
         )
         .await
         .expect("complete exit");
@@ -699,7 +699,7 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
         .await
         .expect("terminal run");
     let completed_decide = reopened
-        .circuit_activation_v2("circuit-run-1", 2)
+        .circuit_activation_v2("circuit-run-1", /*activation_id*/ 2)
         .await
         .expect("completed successor");
     let repeated_observe = reopened
@@ -724,14 +724,14 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
     );
     assert_eq!(
         reopened
-            .circuit_activation_v2("circuit-run-1", 2)
+            .circuit_activation_v2("circuit-run-1", /*activation_id*/ 2)
             .await
             .expect("unchanged successor"),
         completed_decide,
     );
     assert_eq!(
         reopened
-            .circuit_activation_v2("circuit-run-1", 9)
+            .circuit_activation_v2("circuit-run-1", /*activation_id*/ 9)
             .await
             .expect("no extra activation"),
         None,

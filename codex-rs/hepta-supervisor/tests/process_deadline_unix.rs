@@ -36,7 +36,7 @@ fn real_hanging_child_is_killed_and_observed_exited() {
         std::fs::create_dir_all(path).expect("create process root");
     }
 
-    let mut driver = UnixProcessDriver::new(8).expect("unix driver");
+    let mut driver = UnixProcessDriver::new(/*log_channel_capacity*/ 8).expect("unix driver");
     let spawned = driver
         .spawn(&SpawnSpec {
             agent_id: owner(),
@@ -55,7 +55,7 @@ fn real_hanging_child_is_killed_and_observed_exited() {
 
     let outcome = enforce_process_deadline_v1(
         &mut process,
-        ProcessDeadlinePolicyV1::new(Duration::from_millis(25), Duration::from_millis(2), 8)
+        ProcessDeadlinePolicyV1::new(Duration::from_millis(25), Duration::from_millis(2), /*max_logs_per_poll*/ 8)
             .expect("deadline policy"),
     )
     .expect("deadline enforcement");
@@ -64,7 +64,7 @@ fn real_hanging_child_is_killed_and_observed_exited() {
     let mut exited = false;
     for _ in 0..100 {
         if matches!(
-            process.poll(8).expect("poll after kill").state,
+            process.poll(/*max_logs*/ 8).expect("poll after kill").state,
             ProcessState::Exited(_)
         ) {
             exited = true;

@@ -50,7 +50,7 @@ async fn actual_driver_captures_censored_evidence_and_recovers_cancelled_reply()
     let server = responses::start_mock_server().await;
     let first_mock = mount_response(&server, "capture-first").await;
     let mut host = DriverHost::start(&server.uri()).await?;
-    let mut control = DurableInferenceControl::open(host.root.path().join("native.journal"), 8)?;
+    let mut control = DurableInferenceControl::open(host.root.path().join("native.journal"), /*capacity*/ 8)?;
     let observer = Observer::new(Arc::clone(&host.signing), ObserverMode::Censored);
     let learning = host.learning(Arc::clone(&observer), Duration::from_secs(5))?;
     let owner_client = AgentdClient::new(
@@ -163,7 +163,7 @@ async fn actual_driver_captures_censored_evidence_and_recovers_cancelled_reply()
         .run_intelligence_with_learning(
             &mut control,
             host.request(),
-            None,
+            /*learning*/ None,
             &CancellationToken::new(),
         )
         .await?;

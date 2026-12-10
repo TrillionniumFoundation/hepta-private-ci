@@ -441,14 +441,14 @@ mod tests {
         ];
         for (family, record_id, state, expected) in fixtures {
             assert_eq!(
-                historical_record_sha256(1, family, &record_id, state, &evidence)
+                historical_record_sha256(/*schema_version*/ 1, family, &record_id, state, &evidence)
                     .expect("record digest"),
                 Sha256Digest::parse(expected.to_string()).expect("fixture digest")
             );
         }
 
         let baseline = historical_record_sha256(
-            1,
+            /*schema_version*/ 1,
             HistoricalEvidenceFamily::ProviderAttempt,
             &id("provider-attempt:v1:", 'a'),
             HistoricalEvidenceState::Completed,
@@ -457,35 +457,35 @@ mod tests {
         .expect("baseline");
         for changed in [
             historical_record_sha256(
-                2,
+                /*schema_version*/ 2,
                 HistoricalEvidenceFamily::ProviderAttempt,
                 &id("provider-attempt:v1:", 'a'),
                 HistoricalEvidenceState::Completed,
                 &evidence,
             ),
             historical_record_sha256(
-                1,
+                /*schema_version*/ 1,
                 HistoricalEvidenceFamily::GovernanceAction,
                 &id("provider-attempt:v1:", 'a'),
                 HistoricalEvidenceState::Completed,
                 &evidence,
             ),
             historical_record_sha256(
-                1,
+                /*schema_version*/ 1,
                 HistoricalEvidenceFamily::ProviderAttempt,
                 &id("provider-attempt:v1:", 'b'),
                 HistoricalEvidenceState::Completed,
                 &evidence,
             ),
             historical_record_sha256(
-                1,
+                /*schema_version*/ 1,
                 HistoricalEvidenceFamily::ProviderAttempt,
                 &id("provider-attempt:v1:", 'a'),
                 HistoricalEvidenceState::Rejected,
                 &evidence,
             ),
             historical_record_sha256(
-                1,
+                /*schema_version*/ 1,
                 HistoricalEvidenceFamily::ProviderAttempt,
                 &id("provider-attempt:v1:", 'a'),
                 HistoricalEvidenceState::Completed,

@@ -54,7 +54,7 @@ fn cost(p: &UtilityProfile, c: &InformationContextV1, fee: FixedQ32) -> Informat
     }
 }
 fn ledger() -> InformationCostJournalV1 {
-    InformationCostJournalV1::new(context().owner_epoch_digest, hash("accounting"), amount(10))
+    InformationCostJournalV1::new(context().owner_epoch_digest, hash("accounting"), amount(/*value*/ 10))
         .unwrap()
 }
 fn law(name: &str, gain: i128) -> InformationLawValueV1 {
@@ -71,16 +71,16 @@ fn certain_fee_is_not_scaled_by_stored_branch_mass() {
     let branches = [
         InformationBranchV1 {
             weight: ProbabilityQ32::from_raw(1_u64 << 31).unwrap(),
-            continuation: amount(8),
-            outcome_fee: amount(2),
+            continuation: amount(/*value*/ 8),
+            outcome_fee: amount(/*value*/ 2),
         },
         InformationBranchV1 {
             weight: ProbabilityQ32::from_raw(1_u64 << 30).unwrap(),
-            continuation: amount(4),
+            continuation: amount(/*value*/ 4),
             outcome_fee: FixedQ32::ZERO,
         },
     ];
-    let value = information_backup_v1(&branches, amount(2)).unwrap();
+    let value = information_backup_v1(&branches, amount(/*value*/ 2)).unwrap();
     assert_eq!(
         value,
         InformationBackupV1 {
@@ -133,18 +133,18 @@ fn original_graph_solver_agrees_on_fee_placement() {
     let branches = [
         InformationBranchV1 {
             weight: ProbabilityQ32::from_raw(1_u64 << 30).unwrap(),
-            continuation: amount(4),
+            continuation: amount(/*value*/ 4),
             outcome_fee: FixedQ32::ZERO,
         },
         InformationBranchV1 {
             weight: ProbabilityQ32::from_raw(3_u64 << 30).unwrap(),
-            continuation: amount(8),
+            continuation: amount(/*value*/ 8),
             outcome_fee: FixedQ32::ZERO,
         },
     ];
     assert_eq!(actual.root_utility, 5.0);
     assert_eq!(
-        information_backup_v1(&branches, amount(2))
+        information_backup_v1(&branches, amount(/*value*/ 2))
             .unwrap()
             .value_q64,
         5 * Q
@@ -156,7 +156,7 @@ fn original_graph_solver_agrees_on_fee_placement() {
 fn exact_backup_does_not_round_away_half_a_q32_unit() {
     let branch = InformationBranchV1 {
         weight: ProbabilityQ32::from_raw(1_u64 << 31).unwrap(),
-        continuation: FixedQ32::from_raw(-1),
+        continuation: FixedQ32::from_raw(/*raw*/ -1),
         outcome_fee: FixedQ32::ZERO,
     };
     assert_eq!(
@@ -166,7 +166,7 @@ fn exact_backup_does_not_round_away_half_a_q32_unit() {
         -(1_i128 << 31)
     );
     assert_eq!(
-        FixedQ32::from_raw(-1)
+        FixedQ32::from_raw(/*raw*/ -1)
             .checked_mul(FixedQ32::from_raw(1_i64 << 31))
             .unwrap(),
         FixedQ32::ZERO
@@ -177,12 +177,12 @@ fn exact_backup_does_not_round_away_half_a_q32_unit() {
 fn positive_planning_fee_breaks_single_state_free_keep_guarantee() {
     let c = context();
     let p = profile();
-    let q = [law("one-law", 0)];
+    let q = [law("one-law", /*gain*/ 0)];
     assert_eq!(
         gross_common_keep_choice_v1(&q),
         Ok(GrossKeepChoiceV1::Proposed)
     );
-    let fee = cost(&p, &c, FixedQ32::from_raw(1));
+    let fee = cost(&p, &c, FixedQ32::from_raw(/*raw*/ 1));
     assert_eq!(
         information_pre_spend_v1(
             &p,
@@ -238,7 +238,7 @@ fn missing_units_normalization_or_price_never_becomes_zero_cost() {
 fn same_policy_two_law_keep_is_gross_only_and_gain_must_cover_every_law() {
     let c = context();
     let p = profile();
-    let fee = cost(&p, &c, amount(1));
+    let fee = cost(&p, &c, amount(/*value*/ 1));
     let conflict = [law("own", 2 * Q), law("external", -Q)];
     assert_eq!(
         gross_common_keep_choice_v1(&conflict),
@@ -275,7 +275,7 @@ fn same_policy_two_law_keep_is_gross_only_and_gain_must_cover_every_law() {
 fn stale_theta_or_accounting_contract_abstains_before_spending() {
     let c = context();
     let p = profile();
-    let quote = cost(&p, &c, amount(1));
+    let quote = cost(&p, &c, amount(/*value*/ 1));
     let mut changed = c.clone();
     changed.theta_digest = hash("different-theta");
     assert_eq!(
@@ -307,7 +307,7 @@ fn no_implicit_multi_axis_scalarization_or_law_average() {
     let c = context();
     let mut p = profile();
     p.dimensions.push((id("other"), AxisDirection::Maximize));
-    let quote = cost(&p, &c, amount(1));
+    let quote = cost(&p, &c, amount(/*value*/ 1));
     assert_eq!(
         information_pre_spend_v1(
             &p,
@@ -330,16 +330,16 @@ fn no_implicit_multi_axis_scalarization_or_law_average() {
 fn unknown_outcome_is_not_refunded_replayed_or_called_free_abstain() {
     let c = context();
     let p = profile();
-    let quote = cost(&p, &c, amount(1));
+    let quote = cost(&p, &c, amount(/*value*/ 1));
     let mut journal = ledger();
     let event = journal
-        .reserve_phase(&c, InformationPhaseV1::Plan, hash("accounting"), amount(1))
+        .reserve_phase(&c, InformationPhaseV1::Plan, hash("accounting"), amount(/*value*/ 1))
         .unwrap();
     journal
         .observe(event, InformationCostObservationV1::Unknown)
         .unwrap();
     assert_eq!(journal.observed_total(), Ok(None));
-    assert_eq!(journal.reserved_total(), amount(1));
+    assert_eq!(journal.reserved_total(), amount(/*value*/ 1));
     assert_eq!(
         journal.reserve_phase(
             &c,
@@ -373,24 +373,24 @@ fn successful_inverse_adds_its_cost_and_does_not_erase_failed_plan() {
     let c = context();
     let mut journal = ledger();
     let plan = journal
-        .reserve_phase(&c, InformationPhaseV1::Plan, hash("accounting"), amount(2))
+        .reserve_phase(&c, InformationPhaseV1::Plan, hash("accounting"), amount(/*value*/ 2))
         .unwrap();
     journal
-        .observe(plan, InformationCostObservationV1::Measured(amount(1)))
+        .observe(plan, InformationCostObservationV1::Measured(amount(/*value*/ 1)))
         .unwrap();
     let inverse = journal
         .reserve_phase(
             &c,
             InformationPhaseV1::Inverse,
             hash("accounting"),
-            amount(1),
+            amount(/*value*/ 1),
         )
         .unwrap();
     journal
-        .observe(inverse, InformationCostObservationV1::Measured(amount(1)))
+        .observe(inverse, InformationCostObservationV1::Measured(amount(/*value*/ 1)))
         .unwrap();
-    assert_eq!(journal.observed_total(), Ok(Some(amount(2))));
-    assert_eq!(journal.reserved_total(), amount(3));
+    assert_eq!(journal.observed_total(), Ok(Some(amount(/*value*/ 2))));
+    assert_eq!(journal.reserved_total(), amount(/*value*/ 3));
     assert_eq!(journal.entries().count(), 2);
 }
 
@@ -399,7 +399,7 @@ fn phase_cannot_mix_new_model_or_units_under_the_original_intent() {
     let c = context();
     let mut journal = ledger();
     journal
-        .reserve_phase(&c, InformationPhaseV1::Plan, hash("accounting"), amount(1))
+        .reserve_phase(&c, InformationPhaseV1::Plan, hash("accounting"), amount(/*value*/ 1))
         .unwrap();
     let mut changed = c.clone();
     changed.model_snapshot_digest = hash("another-model");
@@ -408,7 +408,7 @@ fn phase_cannot_mix_new_model_or_units_under_the_original_intent() {
             &changed,
             InformationPhaseV1::Validate,
             hash("accounting"),
-            amount(1)
+            amount(/*value*/ 1)
         ),
         Err(InformationCostErrorV1::SnapshotMismatch)
     );
@@ -417,7 +417,7 @@ fn phase_cannot_mix_new_model_or_units_under_the_original_intent() {
             &c,
             InformationPhaseV1::Validate,
             hash("another-price"),
-            amount(1)
+            amount(/*value*/ 1)
         ),
         Err(InformationCostErrorV1::SnapshotMismatch)
     );
@@ -428,19 +428,19 @@ fn cost_overrun_is_observed_not_clipped_and_fences_new_reservations() {
     let c = context();
     let mut journal = ledger();
     let event = journal
-        .reserve_phase(&c, InformationPhaseV1::Plan, hash("accounting"), amount(1))
+        .reserve_phase(&c, InformationPhaseV1::Plan, hash("accounting"), amount(/*value*/ 1))
         .unwrap();
     journal
-        .observe(event, InformationCostObservationV1::Measured(amount(2)))
+        .observe(event, InformationCostObservationV1::Measured(amount(/*value*/ 2)))
         .unwrap();
     assert!(journal.observed_overrun());
-    assert_eq!(journal.observed_total(), Ok(Some(amount(2))));
+    assert_eq!(journal.observed_total(), Ok(Some(amount(/*value*/ 2))));
     assert_eq!(
         journal.reserve_phase(
             &c,
             InformationPhaseV1::Execute,
             hash("accounting"),
-            amount(1)
+            amount(/*value*/ 1)
         ),
         Err(InformationCostErrorV1::ReservationExceeded)
     );

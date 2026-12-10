@@ -31,7 +31,7 @@ async fn matching_domain_generic_terminal_and_legacy_upgrade_remain_unproven() {
     let temp = TempDir::new().unwrap();
     let verifier: Arc<dyn ProductionAuthorityVerifier> =
         Arc::new(TestVerifier(Arc::new(AtomicBool::new(false))));
-    let auth = authority(1);
+    let auth = authority(/*generation*/ 1);
     let (access, source, draft, facts) = drafts();
     let fleet_path = temp.path().join("fleet");
     std::fs::create_dir_all(&fleet_path).unwrap();
@@ -50,7 +50,7 @@ async fn matching_domain_generic_terminal_and_legacy_upgrade_remain_unproven() {
             auth.clone(),
             Arc::clone(&verifier),
             "marker-generic",
-            1,
+            /*generation*/ 1,
         )
         .await
         .unwrap(),
@@ -61,7 +61,7 @@ async fn matching_domain_generic_terminal_and_legacy_upgrade_remain_unproven() {
         .await
         .unwrap();
     let prepared = capability
-        .prepare_semantic_mutation("remember", &source, None, &(&draft, &facts))
+        .prepare_semantic_mutation("remember", &source, /*expected_predecessor_revision*/ None, &(&draft, &facts))
         .unwrap();
     writer
         .admit(
@@ -123,7 +123,7 @@ async fn matching_domain_generic_terminal_and_legacy_upgrade_remain_unproven() {
     );
     drop(capability);
     drop(writer);
-    let writer = open(&temp, auth, verifier, "marker-generic", 1).await;
+    let writer = open(&temp, auth, verifier, "marker-generic", /*generation*/ 1).await;
     let capability = writer.cognitive_mutation_capability().unwrap();
     assert_eq!(domain_counts(&writer).await, counts);
     assert_eq!(
@@ -173,7 +173,7 @@ async fn marker_insert_failure_rolls_back_domain_journal_and_allows_explicit_ret
     let temp = TempDir::new().unwrap();
     let verifier: Arc<dyn ProductionAuthorityVerifier> =
         Arc::new(TestVerifier(Arc::new(AtomicBool::new(false))));
-    let writer = open(&temp, authority(1), verifier, "marker-rollback", 1).await;
+    let writer = open(&temp, authority(/*generation*/ 1), verifier, "marker-rollback", /*generation*/ 1).await;
     let capability = writer.cognitive_mutation_capability().unwrap();
     let (access, source, draft, facts) = drafts();
     let query = capability
@@ -231,13 +231,13 @@ async fn immutable_marker_rejects_changes_and_corrupt_binding_is_not_repaired() 
     let temp = TempDir::new().unwrap();
     let verifier: Arc<dyn ProductionAuthorityVerifier> =
         Arc::new(TestVerifier(Arc::new(AtomicBool::new(false))));
-    let auth = authority(1);
+    let auth = authority(/*generation*/ 1);
     let writer = open(
         &temp,
         auth.clone(),
         Arc::clone(&verifier),
         "marker-tamper",
-        1,
+        /*generation*/ 1,
     )
     .await;
     let capability = writer.cognitive_mutation_capability().unwrap();
@@ -313,7 +313,7 @@ END";
     guard_tx.commit().await.unwrap();
     drop(capability);
     drop(writer);
-    let writer = open(&temp, auth, verifier, "marker-tamper", 1).await;
+    let writer = open(&temp, auth, verifier, "marker-tamper", /*generation*/ 1).await;
     let capability = writer.cognitive_mutation_capability().unwrap();
     let before = writer.recovery_anchor().await.unwrap();
     assert!(matches!(

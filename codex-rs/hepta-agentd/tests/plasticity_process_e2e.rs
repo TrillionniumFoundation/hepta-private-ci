@@ -84,7 +84,7 @@ fn policy_manifest(
     Ok(ArtifactManifest {
         artifact_id: id(artifact_id)?,
         kind: ArtifactKind::Policy,
-        generation: generation(1)?,
+        generation: generation(/*value*/ 1)?,
         predecessor_id: None,
         content_digest,
         objective_digest,
@@ -170,8 +170,8 @@ async fn supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descri
         signature: [0; 64],
     };
     distribution.signature = root_key.sign(&distribution.signing_bytes()?).to_bytes();
-    let activated_trust = activate_learning_trust(&trust_root, distribution, None, 50)?;
-    let ledger = DurableLedger::create(new_rw(&ledger_path)?, ledger_binding, 32)?;
+    let activated_trust = activate_learning_trust(&trust_root, distribution, /*previous*/ None, /*now*/ 50)?;
+    let ledger = DurableLedger::create(new_rw(&ledger_path)?, ledger_binding, /*max_records*/ 32)?;
     let witness_path = root.join("learning-ledger.witness");
     let witness = LedgerWitnessStore::create(new_rw(&witness_path)?, ledger_binding)?;
     let containing_directory = std::fs::File::open(&root)?;
@@ -229,7 +229,7 @@ async fn supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descri
     tampered_evidence.signature[0] ^= 1;
     assert!(
         writer
-            .append_decision(Digest32::ZERO, decision.clone(), &tampered_evidence, 50)
+            .append_decision(Digest32::ZERO, decision.clone(), &tampered_evidence, /*now*/ 50)
             .is_err(),
         "tampered generator signature must be rejected",
     );
@@ -238,7 +238,7 @@ async fn supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descri
         "rejected evidence must not advance the durable ledger",
     );
 
-    writer.append_decision(Digest32::ZERO, decision, &evidence, 50)?;
+    writer.append_decision(Digest32::ZERO, decision, &evidence, /*now*/ 50)?;
     let ledger_snapshot = writer.snapshot()?;
     let ledger_head = ledger_snapshot.head_digest;
     let ledger_records = u64::try_from(ledger_snapshot.records().len())?;
@@ -272,7 +272,7 @@ async fn supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descri
             pending_outcomes: 0,
             censored_outcomes: 0,
         },
-        50,
+        /*now*/ 50,
     )?;
 
     let signal_binding = PlasticityDynamicSignalBindingV1 {
@@ -293,7 +293,7 @@ async fn supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descri
             ArtifactManifest {
                 artifact_id: id("artifact:baseline")?,
                 kind: ArtifactKind::Model,
-                generation: generation(1)?,
+                generation: generation(/*value*/ 1)?,
                 predecessor_id: None,
                 content_digest: selected_artifact_digest,
                 objective_digest,
@@ -370,7 +370,7 @@ async fn supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descri
     let neuron_config = SparseConfig {
         model_digest: selected_artifact_digest,
         normalization_digest: digest("plasticity-process-normalization"),
-        generation: generation(1)?,
+        generation: generation(/*value*/ 1)?,
         width: 5,
         top_k: 1,
         temporal_decay_q24: Q24 / 2,
@@ -390,7 +390,7 @@ async fn supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descri
             scope_digest: neuron_scope_digest,
             objective_digest,
         },
-        16,
+        /*max_records*/ 16,
     )?;
     neuron.commit(
         Digest32::ZERO,
@@ -576,7 +576,7 @@ async fn supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descri
         &descriptor_path,
         &descriptor_digest,
     )?;
-    let (_control, health) = harness.wait_ready(&agent, 1).await?;
+    let (_control, health) = harness.wait_ready(&agent, /*generation*/ 1).await?;
     assert!(health.ready);
     assert!(!health.fenced);
 

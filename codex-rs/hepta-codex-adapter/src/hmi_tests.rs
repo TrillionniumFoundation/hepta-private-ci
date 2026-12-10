@@ -172,7 +172,7 @@ async fn real_socket_stream_preserves_failure_and_reconciles_same_request() {
         initialize(&mut socket).await;
         let first = read(&mut socket).await;
         assert_eq!(first["method"], "thread/queue/reconcile");
-        reply(&mut socket, &first, admission(&first, false)).await;
+        reply(&mut socket, &first, admission(&first, /*persisted*/ false)).await;
         started(&mut socket, &first).await;
         delta(&mut socket, "other-thread", "must not leak").await;
         delta(&mut socket, "thread:test", "你好").await;
@@ -183,18 +183,18 @@ async fn real_socket_stream_preserves_failure_and_reconciles_same_request() {
             replay["params"]["clientUserMessageId"],
             first["params"]["clientUserMessageId"]
         );
-        reply(&mut socket, &replay, admission(&replay, true)).await;
+        reply(&mut socket, &replay, admission(&replay, /*persisted*/ true)).await;
         let _ = socket.close(None).await;
     });
     let mut connection =
-        HmiConnectionV1::connect(args(&url), binding(), 16, TEST_CONNECTION_DEADLINE)
+        HmiConnectionV1::connect(args(&url), binding(), /*event_capacity*/ 16, TEST_CONNECTION_DEADLINE)
             .await
             .unwrap();
     connection
         .requests
         .submit_text(
-            7,
-            1,
+            /*current_generation*/ 7,
+            /*sequence*/ 1,
             "utterance:one",
             "用户输入",
             ThreadQueueReconcileMode::AllowIfAbsent,
@@ -247,8 +247,8 @@ async fn real_socket_stream_preserves_failure_and_reconciles_same_request() {
         connection
             .requests
             .submit_text(
-                8,
-                1,
+                /*current_generation*/ 8,
+                /*sequence*/ 1,
                 "utterance:one",
                 "用户输入",
                 ThreadQueueReconcileMode::ReconcileOnly
@@ -260,15 +260,15 @@ async fn real_socket_stream_preserves_failure_and_reconciles_same_request() {
     connection
         .requests
         .submit_text(
-            7,
-            1,
+            /*current_generation*/ 7,
+            /*sequence*/ 1,
             "utterance:one",
             "用户输入",
             ThreadQueueReconcileMode::ReconcileOnly,
         )
         .await
         .unwrap();
-    connection.requests.stop_output(7).unwrap();
+    connection.requests.stop_output(/*current_generation*/ 7).unwrap();
     assert!(!connection.requests.permits_output(&delta.scope).unwrap());
     connection.events.shutdown().await.unwrap();
     finish_peer(peer, "after shutdown").await;
@@ -290,7 +290,7 @@ async fn cancellation_before_admission_interrupts_late_turn_without_presenting_i
         reply(
             &mut socket,
             &admission_request,
-            admission(&admission_request, false),
+            admission(&admission_request, /*persisted*/ false),
         )
         .await;
         started(&mut socket, &admission_request).await;
@@ -317,15 +317,15 @@ async fn cancellation_before_admission_interrupts_late_turn_without_presenting_i
         let _ = socket.close(None).await;
     });
     let mut connection =
-        HmiConnectionV1::connect(args(&url), binding(), 16, TEST_CONNECTION_DEADLINE)
+        HmiConnectionV1::connect(args(&url), binding(), /*event_capacity*/ 16, TEST_CONNECTION_DEADLINE)
             .await
             .unwrap();
     let requests = connection.requests.clone();
     let submit = tokio::spawn(async move {
         requests
             .submit_text(
-                7,
-                1,
+                /*current_generation*/ 7,
+                /*sequence*/ 1,
                 "cancel:one",
                 "input",
                 ThreadQueueReconcileMode::AllowIfAbsent,
@@ -336,7 +336,7 @@ async fn cancellation_before_admission_interrupts_late_turn_without_presenting_i
         .await
         .expect("fixture peer observes admission in time")
         .expect("fixture peer publishes admission");
-    connection.requests.interrupt(7).await.unwrap();
+    connection.requests.interrupt(/*current_generation*/ 7).await.unwrap();
     release_tx.send(()).unwrap();
     let result = tokio::time::timeout(Duration::from_secs(3), connection.events.next())
         .await
@@ -371,7 +371,7 @@ async fn revocation_blocks_a_submission_waiting_for_transport_admission() {
             None | Some(Ok(Message::Close(_)))
         ));
     });
-    let connection = HmiConnectionV1::connect(args(&url), binding(), 16, TEST_CONNECTION_DEADLINE)
+    let connection = HmiConnectionV1::connect(args(&url), binding(), /*event_capacity*/ 16, TEST_CONNECTION_DEADLINE)
         .await
         .unwrap();
     let requests = &connection.requests;
@@ -382,8 +382,8 @@ async fn revocation_blocks_a_submission_waiting_for_transport_admission() {
         .await
         .unwrap();
     let mut submit = std::pin::pin!(requests.submit_text(
-        7,
-        1,
+        /*current_generation*/ 7,
+        /*sequence*/ 1,
         "fence:one",
         "input",
         ThreadQueueReconcileMode::AllowIfAbsent,
@@ -414,28 +414,28 @@ async fn real_socket_reconnect_resumes_exact_thread_and_revokes_old_handle() {
             let request = read(&mut socket).await;
             assert_eq!(request["method"], "thread/queue/reconcile");
             assert_eq!(request["params"]["mode"], "reconcileOnly");
-            reply(&mut socket, &request, admission(&request, true)).await;
+            reply(&mut socket, &request, admission(&request, /*persisted*/ true)).await;
             let _ = socket.next().await;
         }
     });
-    let connection = HmiConnectionV1::connect(args(&url), binding(), 16, TEST_CONNECTION_DEADLINE)
+    let connection = HmiConnectionV1::connect(args(&url), binding(), /*event_capacity*/ 16, TEST_CONNECTION_DEADLINE)
         .await
         .unwrap();
     let old = connection.requests.clone();
     old.submit_text(
-        7,
-        1,
+        /*current_generation*/ 7,
+        /*sequence*/ 1,
         "recover:one",
         "input",
         ThreadQueueReconcileMode::ReconcileOnly,
     )
     .await
     .unwrap();
-    let reattached = connection.reconnect(args(&url), 16).await.unwrap();
+    let reattached = connection.reconnect(args(&url), /*event_capacity*/ 16).await.unwrap();
     assert_eq!(
         old.submit_text(
-            7,
-            1,
+            /*current_generation*/ 7,
+            /*sequence*/ 1,
             "recover:one",
             "input",
             ThreadQueueReconcileMode::ReconcileOnly
@@ -454,8 +454,8 @@ async fn real_socket_reconnect_resumes_exact_thread_and_revokes_old_handle() {
     reattached
         .requests
         .submit_text(
-            7,
-            1,
+            /*current_generation*/ 7,
+            /*sequence*/ 1,
             "recover:one",
             "input",
             ThreadQueueReconcileMode::ReconcileOnly,

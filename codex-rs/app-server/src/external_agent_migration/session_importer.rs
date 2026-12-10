@@ -524,8 +524,8 @@ impl ExternalAgentSessionImporter {
             })
             .and_then(|(created_at, updated_at)| {
                 Some((
-                    codex_utils_time::Timestamp::from_timestamp(created_at, /*nsecs*/ 0)?,
-                    codex_utils_time::Timestamp::from_timestamp(updated_at, /*nsecs*/ 0)?,
+                    codex_utils_time::Timestamp::from_timestamp(created_at, /*nanoseconds*/ 0)?,
+                    codex_utils_time::Timestamp::from_timestamp(updated_at, /*nanoseconds*/ 0)?,
                 ))
             })
             .unwrap_or((now, now));

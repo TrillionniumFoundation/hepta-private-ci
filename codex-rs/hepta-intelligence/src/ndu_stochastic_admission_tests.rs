@@ -166,7 +166,7 @@ fn fixture() -> Fixture {
     let v1_manifest = ArtifactManifest {
         artifact_id: artifact_id.clone(),
         kind: ArtifactKind::Parameters,
-        generation: Generation::new(1).expect("generation"),
+        generation: Generation::new(/*value*/ 1).expect("generation"),
         predecessor_id: None,
         content_digest: Digest32::of_bytes(payload),
         objective_digest: digest("objective-exact"),
@@ -217,7 +217,7 @@ fn fixture() -> Fixture {
     let v2_manifest = LearningArtifactManifestV2 {
         artifact_id,
         kind: ArtifactKind::Parameters,
-        generation: Generation::new(1).expect("generation"),
+        generation: Generation::new(/*value*/ 1).expect("generation"),
         provenance_mode: ProvenanceModeV1::DatasetDerived,
         source_dataset_digests: vec![dataset_digest],
         lineage_digests: vec![digest("dataset-lineage")],
@@ -240,7 +240,7 @@ fn fixture() -> Fixture {
         &withdrawal_registry,
         withdrawal_registry.snapshot().head_digest,
         v2_manifest,
-        50,
+        /*now*/ 50,
     )
     .expect("artifact admission");
 
@@ -291,7 +291,7 @@ fn fixture() -> Fixture {
         authority: AuthorityPosture::DENY_ALL,
     };
     let projection =
-        project_z_estimate_to_coefficient_q24(&estimate, &coefficient_profile, &z_conversion, 50)
+        project_z_estimate_to_coefficient_q24(&estimate, &coefficient_profile, &z_conversion, /*now_unix_ms*/ 50)
             .expect("q24 projection");
     let solver_digest =
         canonical_ndu_stochastic_solver_digest_v1(&coefficient_profile, &projection)
@@ -371,7 +371,7 @@ fn fixture() -> Fixture {
         &convergence_producer,
         &convergence_evaluator,
         &verifier,
-        50,
+        /*now*/ 50,
     )
     .expect("convergence");
 
@@ -396,7 +396,7 @@ fn fixture() -> Fixture {
         &well_producer,
         &well_evaluator,
         &verifier,
-        50,
+        /*now*/ 50,
     )
     .expect("well posedness");
 
@@ -434,7 +434,7 @@ fn verified_current_view(fixture: &Fixture, now: u64) -> VerifiedCurrentRegistry
     let verifier = ArtifactOwnerVerifierV1::new(ArtifactOwnerTrustV1 {
         registry_id: id("artifact-registry"),
         withdrawal_scope_digest: scope,
-        minimum_registry_generation: Generation::new(1).expect("generation"),
+        minimum_registry_generation: Generation::new(/*value*/ 1).expect("generation"),
         genesis_predecessor_head_digest: Digest32::ZERO,
         minimum_authority_epoch: 1,
         writer_signers: vec![signer.clone()],
@@ -443,7 +443,7 @@ fn verified_current_view(fixture: &Fixture, now: u64) -> VerifiedCurrentRegistry
     .expect("artifact owner verifier");
     let witness = RegistryHeadWitnessV1 {
         registry_id: id("artifact-registry"),
-        generation: Generation::new(1).expect("generation"),
+        generation: Generation::new(/*value*/ 1).expect("generation"),
         head_digest: fixture.snapshot_receipt.head_digest,
         predecessor_head_digest: Digest32::ZERO,
         authority_epoch: 1,
@@ -466,7 +466,7 @@ fn verified_current_view(fixture: &Fixture, now: u64) -> VerifiedCurrentRegistry
             &signed,
             &RegistryHeadRequirementV1 {
                 registry_id: id("artifact-registry"),
-                minimum_generation: Generation::new(1).expect("generation"),
+                minimum_generation: Generation::new(/*value*/ 1).expect("generation"),
                 expected_predecessor_head_digest: Digest32::ZERO,
                 minimum_authority_epoch: 1,
                 now,
@@ -478,7 +478,7 @@ fn verified_current_view(fixture: &Fixture, now: u64) -> VerifiedCurrentRegistry
 #[test]
 fn current_artifact_and_independent_evidence_compose_to_deny_all_admission() {
     let mut fixture = fixture();
-    let current_view = verified_current_view(&fixture, 50);
+    let current_view = verified_current_view(&fixture, /*now*/ 50);
     let request = NduStochasticAdmissionRequestV1 {
         artifact_admission: &fixture.artifact_admission,
         current_withdrawal_head: fixture.withdrawal_registry.snapshot().head_digest,
@@ -491,7 +491,7 @@ fn current_artifact_and_independent_evidence_compose_to_deny_all_admission() {
         expected_compatibility_digest: digest("ndu-runtime-compatibility"),
     };
     let candidate = &mut fixture.candidate;
-    let receipt = admit_ndu_stochastic_candidate_v1(candidate, current_view, request, 50)
+    let receipt = admit_ndu_stochastic_candidate_v1(candidate, current_view, request, /*now*/ 50)
         .expect("stochastic admission");
 
     assert_eq!(
@@ -527,7 +527,7 @@ fn withdrawal_frontier_change_invalidates_previously_admitted_artifact() {
         })
         .expect("withdrawal");
 
-    let current_view = verified_current_view(&fixture, 52);
+    let current_view = verified_current_view(&fixture, /*now*/ 52);
     let request = NduStochasticAdmissionRequestV1 {
         artifact_admission: &fixture.artifact_admission,
         current_withdrawal_head: fixture.withdrawal_registry.snapshot().head_digest,
@@ -541,7 +541,7 @@ fn withdrawal_frontier_change_invalidates_previously_admitted_artifact() {
     };
     let candidate = &mut fixture.candidate;
     assert!(matches!(
-        admit_ndu_stochastic_candidate_v1(candidate, current_view, request, 52),
+        admit_ndu_stochastic_candidate_v1(candidate, current_view, request, /*now*/ 52),
         Err(NduStochasticAdmissionError::ArtifactAdmission(
             codex_hepta_learning_artifacts::ArtifactAdmissionError::WithdrawalHeadChanged
         ))

@@ -382,7 +382,7 @@ impl CircuitDefinitionV2 {
             source.route_policy_digest.clone(),
             source.parameter_bundle_digest.clone(),
             source.resource_profile_digest.clone(),
-            1,
+            /*max_rounds*/ 1,
             u32::try_from(source.nodes.len())
                 .unwrap_or(u32::MAX)
                 .saturating_mul(32)
@@ -1805,8 +1805,8 @@ mod tests {
     fn v1() -> NeuralCircuitCandidateV1 {
         NeuralCircuitCandidateV1::new(
             "compat",
-            1,
-            None,
+            /*version*/ 1,
+            /*predecessor_digest*/ None,
             "observe",
             vec![
                 CircuitNodeV1::new("observe", CircuitNodeRoleV1::Observe),
@@ -1857,13 +1857,13 @@ mod tests {
         let edges = vec![
             CircuitEdgeV2::new("forward", "observe", "out", "decide", "in"),
             CircuitEdgeV2::new("exit", "decide", "out", "success", "in"),
-            CircuitEdgeV2::new("feedback", "decide", "out", "decide", "in").feedback(1),
+            CircuitEdgeV2::new("feedback", "decide", "out", "decide", "in").feedback(/*round_delay*/ 1),
         ];
         let definition = CircuitDefinitionV2::new(
             "feedback",
-            1,
-            None,
-            None,
+            /*version*/ 1,
+            /*predecessor_digest*/ None,
+            /*compatibility_source_digest*/ None,
             "observe",
             nodes,
             edges,
@@ -1871,8 +1871,8 @@ mod tests {
             digest("route"),
             digest("parameters"),
             digest("resources"),
-            8,
-            64,
+            /*max_rounds*/ 8,
+            /*max_activations*/ 64,
         )
         .expect("definition");
         let plan = definition.compile_plan().expect("plan");

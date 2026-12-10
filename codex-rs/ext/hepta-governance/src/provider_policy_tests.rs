@@ -246,7 +246,7 @@ fn unary_completed() -> ModelProviderTerminal {
 #[test]
 fn installing_governance_registers_one_shared_provider_policy_extension() {
     let mut builder = ExtensionRegistryBuilder::<()>::new();
-    install_with_mode(&mut builder, None, GovernanceMode::Shadow, |_: &()| true);
+    install_with_mode(&mut builder, /*state_db*/ None, GovernanceMode::Shadow, |_: &()| true);
     let registry = builder.build();
 
     assert_eq!(registry.thread_lifecycle_contributors().len(), 1);

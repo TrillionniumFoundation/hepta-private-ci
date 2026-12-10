@@ -124,12 +124,12 @@ impl Fixture {
             )
             .expect("register");
         registry
-            .compare_and_transition(&agent_id, 0, AgentLifecycle::Starting)
+            .compare_and_transition(&agent_id, /*expected_generation*/ 0, AgentLifecycle::Starting)
             .expect("starting");
         let config = AgentdConfig::load(
             fleet_path,
             agent_id.clone(),
-            1,
+            /*spawn_generation*/ 1,
             record.layout.home_root().to_path_buf(),
             record.layout.run_root().to_path_buf(),
             record.layout.home_root().to_path_buf(),
@@ -142,7 +142,7 @@ impl Fixture {
         let pins = AgentdIntuitionPolicyPinsV2 {
             policy_profile_digest: digest("native-policy-profile"),
             policy_digest: digest("native-policy"),
-            policy_generation: codex_hepta_intuition::PolicyGeneration::new(1)
+            policy_generation: codex_hepta_intuition::PolicyGeneration::new(/*value*/ 1)
                 .expect("policy generation"),
             objective_class_digest: digest("native-objective-class"),
             model_artifact_digest: digest("native-model"),
@@ -155,7 +155,7 @@ impl Fixture {
         let host = Arc::new(
             AgentdIntuitionPolicyHostV1::new_product(
                 agent_id.clone(),
-                1,
+                /*spawn_generation*/ 1,
                 Arc::clone(&signing.verifier),
                 pins,
                 Arc::clone(&learning),
@@ -186,11 +186,11 @@ impl Fixture {
         .expect("Replay host");
         let (bootstrap, handle) = SharedTerminalRuntimeBootstrapV1::new(
             identity.agent_id.clone(),
-            1,
+            /*spawn_generation*/ 1,
             replay,
             Arc::clone(&learning),
             artifact_owner(&canonical.join("artifacts"), now),
-            1,
+            /*capacity*/ 1,
         )
         .expect("native bootstrap");
         let mut config = config
@@ -203,7 +203,7 @@ impl Fixture {
             .expect("one owner transfer");
         assert!(config.take_shared_terminal_runtime().is_none());
         let state = Arc::new(
-            AgentdState::new(identity.clone(), registry.clone(), 16).expect("actual Agentd state"),
+            AgentdState::new(identity.clone(), registry.clone(), /*event_capacity*/ 16).expect("actual Agentd state"),
         );
         state
             .intuition_policy
@@ -217,7 +217,7 @@ impl Fixture {
             .mark_runtime_prerequisites_ready()
             .expect("runtime stores and revocation baseline");
         registry
-            .compare_and_transition(&identity.agent_id, 1, AgentLifecycle::Running)
+            .compare_and_transition(&identity.agent_id, /*expected_generation*/ 1, AgentLifecycle::Running)
             .expect("running");
         state.refresh_generation().expect("current generation");
         Self {

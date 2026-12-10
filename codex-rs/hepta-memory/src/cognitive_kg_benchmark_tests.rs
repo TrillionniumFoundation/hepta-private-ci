@@ -144,18 +144,18 @@ fn linux_cpu_ticks() -> Option<u64> {
 async fn qualification_knowledge_graph_capacity_receipt() {
     let writes = configured_count("HEPTA_KG_BENCH_WRITES", DEFAULT_WRITES, DEFAULT_WRITES);
     let query_samples =
-        configured_count("HEPTA_KG_BENCH_QUERY_SAMPLES", DEFAULT_QUERY_SAMPLES, 100);
+        configured_count("HEPTA_KG_BENCH_QUERY_SAMPLES", DEFAULT_QUERY_SAMPLES, /*maximum*/ 100);
     let reopen_samples =
-        configured_count("HEPTA_KG_BENCH_REOPEN_SAMPLES", DEFAULT_REOPEN_SAMPLES, 20);
+        configured_count("HEPTA_KG_BENCH_REOPEN_SAMPLES", DEFAULT_REOPEN_SAMPLES, /*maximum*/ 20);
     let contention_readers = configured_count(
         "HEPTA_KG_BENCH_CONTENTION_READERS",
         DEFAULT_CONTENTION_READERS,
-        16,
+        /*maximum*/ 16,
     );
     let contention_rounds = configured_count(
         "HEPTA_KG_BENCH_CONTENTION_ROUNDS",
         DEFAULT_CONTENTION_ROUNDS,
-        50,
+        /*maximum*/ 50,
     );
     let host_profile_id = std::env::var("HEPTA_KG_TARGET_PROFILE_ID")
         .unwrap_or_else(|_| "unidentified-host".to_string());
@@ -166,7 +166,7 @@ async fn qualification_knowledge_graph_capacity_receipt() {
     );
     let benchmark_started = Instant::now();
     let temp = TempDir::new().expect("KG benchmark temp dir");
-    let owner = agent_id(185);
+    let owner = agent_id(/*suffix*/ 185);
     let owner_layout = layout(&temp, &owner);
     let access = CognitiveAccess::agent_private(owner.clone());
     let scope = CognitiveScope::AgentPrivate;
@@ -292,7 +292,7 @@ async fn qualification_knowledge_graph_capacity_receipt() {
     for _ in 0..query_samples {
         let started = Instant::now();
         let result = store
-            .retrieve_memory_candidates(&access, &RetrievalRequest::new("Benchmark Graph", 200))
+            .retrieve_memory_candidates(&access, &RetrievalRequest::new("Benchmark Graph", /*now_unix_seconds*/ 200))
             .await
             .expect("KG benchmark retrieval");
         assert!(
@@ -395,7 +395,7 @@ async fn qualification_knowledge_graph_capacity_receipt() {
                         &reader_access,
                         &RetrievalRequest::new(
                             format!("Benchmark Graph contention {round} reader {reader_index}"),
-                            200,
+                            /*now_unix_seconds*/ 200,
                         ),
                     )
                     .await
@@ -476,9 +476,9 @@ async fn qualification_knowledge_graph_capacity_receipt() {
         "querySamples": query_samples,
         "reopenSamples": reopen_samples,
         "mutationNs": {
-            "p50": percentile_ns(&mutation_ns, 50),
-            "p95": percentile_ns(&mutation_ns, 95),
-            "p99": percentile_ns(&mutation_ns, 99),
+            "p50": percentile_ns(&mutation_ns, /*percentile*/ 50),
+            "p95": percentile_ns(&mutation_ns, /*percentile*/ 95),
+            "p99": percentile_ns(&mutation_ns, /*percentile*/ 99),
             "total": total_write_ns,
             "throughputMilliOpsPerSecond": u64::try_from(writes)
                 .unwrap_or(u64::MAX)
@@ -486,9 +486,9 @@ async fn qualification_knowledge_graph_capacity_receipt() {
                 / total_write_ns.max(1),
         },
         "queryNs": {
-            "p50": percentile_ns(&query_ns, 50),
-            "p95": percentile_ns(&query_ns, 95),
-            "p99": percentile_ns(&query_ns, 99),
+            "p50": percentile_ns(&query_ns, /*percentile*/ 50),
+            "p95": percentile_ns(&query_ns, /*percentile*/ 95),
+            "p99": percentile_ns(&query_ns, /*percentile*/ 99),
         },
         "boundedQueryWork": {
             "returnedEdges": bounded_query_result.edges.len(),
@@ -508,25 +508,25 @@ async fn qualification_knowledge_graph_capacity_receipt() {
             "rounds": contention_rounds,
             "readersPerRound": contention_readers,
             "writerNs": {
-                "p50": percentile_ns(&contention_writer_ns, 50),
-                "p95": percentile_ns(&contention_writer_ns, 95),
-                "p99": percentile_ns(&contention_writer_ns, 99),
+                "p50": percentile_ns(&contention_writer_ns, /*percentile*/ 50),
+                "p95": percentile_ns(&contention_writer_ns, /*percentile*/ 95),
+                "p99": percentile_ns(&contention_writer_ns, /*percentile*/ 99),
             },
             "readerNs": {
-                "p50": percentile_ns(&contention_reader_ns, 50),
-                "p95": percentile_ns(&contention_reader_ns, 95),
-                "p99": percentile_ns(&contention_reader_ns, 99),
+                "p50": percentile_ns(&contention_reader_ns, /*percentile*/ 50),
+                "p95": percentile_ns(&contention_reader_ns, /*percentile*/ 95),
+                "p99": percentile_ns(&contention_reader_ns, /*percentile*/ 99),
             },
             "roundNs": {
-                "p50": percentile_ns(&contention_round_ns, 50),
-                "p95": percentile_ns(&contention_round_ns, 95),
-                "p99": percentile_ns(&contention_round_ns, 99),
+                "p50": percentile_ns(&contention_round_ns, /*percentile*/ 50),
+                "p95": percentile_ns(&contention_round_ns, /*percentile*/ 95),
+                "p99": percentile_ns(&contention_round_ns, /*percentile*/ 99),
             },
         },
         "reopenNs": {
-            "p50": percentile_ns(&reopen_ns, 50),
-            "p95": percentile_ns(&reopen_ns, 95),
-            "p99": percentile_ns(&reopen_ns, 99),
+            "p50": percentile_ns(&reopen_ns, /*percentile*/ 50),
+            "p95": percentile_ns(&reopen_ns, /*percentile*/ 95),
+            "p99": percentile_ns(&reopen_ns, /*percentile*/ 99),
         },
         "storage": {
             "databaseBytes": database_bytes,

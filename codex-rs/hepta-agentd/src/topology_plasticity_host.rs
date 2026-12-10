@@ -435,8 +435,8 @@ mod tests {
             module_id.clone(),
             StableId::new("owner:topology-old").expect("id"),
             StableId::new("owner:topology-new").expect("id"),
-            10,
-            11,
+            /*predecessor_writer_fence*/ 10,
+            /*successor_writer_fence*/ 11,
             digest(b"topology-rollback-source-store"),
             migration,
             rollback,
@@ -454,8 +454,8 @@ mod tests {
                     window_id: StableId::new("window:topology-rollback").expect("id"),
                     window_digest: digest(b"topology-rollback-window"),
                 },
-                baseline_generation: Generation::new(10).expect("generation"),
-                candidate_generation: Generation::new(11).expect("generation"),
+                baseline_generation: Generation::new(/*value*/ 10).expect("generation"),
+                candidate_generation: Generation::new(/*value*/ 11).expect("generation"),
                 evaluation_digest: digest(b"topology-rollback-evaluation"),
                 rollback_predecessor_digest: artifact,
                 changes: vec![codex_hepta_plasticity::TopologyChangeV2 {
@@ -503,7 +503,7 @@ mod tests {
             registry_file.try_clone().expect("registry clone"),
             scope,
             fence,
-            8,
+            /*maximum_records*/ 8,
         )
         .expect("bootstrap registry");
         let mut header_reader = registry_file.try_clone().expect("header clone");
@@ -544,7 +544,7 @@ mod tests {
         rollback_writer.sync_all().expect("sync rollback");
         drop(rollback_writer);
 
-        let result = reopen_agentd_topology_writer_v1(registry_file, anchor_file, scope, 8);
+        let result = reopen_agentd_topology_writer_v1(registry_file, anchor_file, scope, /*maximum_records*/ 8);
         assert!(matches!(
             result,
             Err(AgentdTopologyHostErrorV1::Registry(

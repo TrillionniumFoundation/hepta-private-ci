@@ -127,7 +127,7 @@ fn exact_digest_abort_terminalizes_unresolved_intent() -> Result<(), SupervisorE
     let starting =
         fleet
             .registry
-            .compare_and_transition(&fleet.agent_id, 0, AgentLifecycle::Starting)?;
+            .compare_and_transition(&fleet.agent_id, /*expected_generation*/ 0, AgentLifecycle::Starting)?;
     let failed = fleet.registry.compare_and_transition(
         &fleet.agent_id,
         starting.generation,
@@ -145,9 +145,9 @@ fn exact_digest_abort_terminalizes_unresolved_intent() -> Result<(), SupervisorE
         H7H89ProductionTransition::Upgrade,
         "source-release",
         "target-release",
-        4,
+        /*expected_control_revision*/ 4,
         failed.generation,
-        9,
+        /*authority_epoch*/ 9,
         SignedIntentStatus::RecoveryRequired,
     )
     .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
@@ -209,7 +209,7 @@ fn stale_abort_directive_cannot_terminalize_another_intent() -> Result<(), Super
     let starting =
         fleet
             .registry
-            .compare_and_transition(&fleet.agent_id, 0, AgentLifecycle::Starting)?;
+            .compare_and_transition(&fleet.agent_id, /*expected_generation*/ 0, AgentLifecycle::Starting)?;
     let failed = fleet.registry.compare_and_transition(
         &fleet.agent_id,
         starting.generation,
@@ -227,9 +227,9 @@ fn stale_abort_directive_cannot_terminalize_another_intent() -> Result<(), Super
         H7H89ProductionTransition::Upgrade,
         "source-release",
         "target-release",
-        4,
+        /*expected_control_revision*/ 4,
         failed.generation,
-        9,
+        /*authority_epoch*/ 9,
         SignedIntentStatus::RecoveryRequired,
     )
     .map_err(|error| SupervisorError::Invalid(error.to_string()))?;

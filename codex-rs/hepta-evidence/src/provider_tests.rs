@@ -207,19 +207,19 @@ async fn migration_0006_backfills_ephemeral_projection_without_rewriting_evidenc
         .open_durable_evidence_pool(&path)
         .await
         .expect("open pre-0006 evidence");
-    migrator_through(5)
+    migrator_through(/*version*/ 5)
         .run(&pre_0006)
         .await
         .expect("apply lineage through 0005");
 
-    let attached = ephemeral_intent(81, "thread-attached");
+    let attached = ephemeral_intent(/*nonce*/ 81, "thread-attached");
     let receipt = completed(attached.clone(), b"attached-output");
     let mut plain_binding = binding("thread-plain", b"plain-logical", b"plain-wire");
     plain_binding.host_request_binding_id_sha256 = Sha256Digest::for_bytes(b"plain-host-binding");
     let plain = ProviderInvocationIntent::new([82; 16], plain_binding);
-    insert_pre_0006_intent(&pre_0006, &attached, 8_100).await;
-    insert_pre_0006_receipt(&pre_0006, &receipt, 8_101).await;
-    insert_pre_0006_intent(&pre_0006, &plain, 8_200).await;
+    insert_pre_0006_intent(&pre_0006, &attached, /*recorded_at_ms*/ 8_100).await;
+    insert_pre_0006_receipt(&pre_0006, &receipt, /*recorded_at_ms*/ 8_101).await;
+    insert_pre_0006_intent(&pre_0006, &plain, /*recorded_at_ms*/ 8_200).await;
     let intent_before = sqlx::query_as::<_, (String, String, String, String, i64)>(
         "SELECT attempt_id, request_binding_id, payload_json, payload_sha256, recorded_at_ms
          FROM provider_invocation_intents WHERE attempt_id = ?",
@@ -321,7 +321,7 @@ async fn migration_0006_backfills_ephemeral_projection_without_rewriting_evidenc
     );
     assert_eq!(
         store
-            .list_pending_provider_intents("thread-plain", 0, 10)
+            .list_pending_provider_intents("thread-plain", /*after_seq*/ 0, /*limit*/ 10)
             .await
             .expect("read migrated pending intents")[0]
             .intent,
@@ -348,14 +348,14 @@ async fn ephemeral_projection_round_trips_and_detects_projection_corruption() {
     let store = HeptaEvidenceStore::open(&sqlite)
         .await
         .expect("open evidence");
-    let intent = ephemeral_intent(84, "thread-ephemeral");
+    let intent = ephemeral_intent(/*nonce*/ 84, "thread-ephemeral");
     store
         .append_provider_intent(&intent)
         .await
         .expect("append ephemeral intent");
     assert_eq!(
         store
-            .list_pending_provider_intents("thread-ephemeral", 0, 10)
+            .list_pending_provider_intents("thread-ephemeral", /*after_seq*/ 0, /*limit*/ 10)
             .await
             .expect("read ephemeral pending intent")[0]
             .intent,
@@ -442,7 +442,7 @@ async fn migration_0006_rejects_invalid_payload_shapes_and_rolls_back() {
             .open_durable_evidence_pool(&path)
             .await
             .expect("open pre-0006 evidence");
-        migrator_through(5)
+        migrator_through(/*version*/ 5)
             .run(&pre_0006)
             .await
             .expect("apply lineage through 0005");
@@ -560,7 +560,7 @@ async fn provider_records_are_idempotent_pending_and_persistent() {
     let store = HeptaEvidenceStore::open(&sqlite)
         .await
         .expect("open evidence");
-    let intent = intent(1);
+    let intent = intent(/*nonce*/ 1);
     let receipt = completed(intent.clone(), b"output");
 
     assert_eq!(
@@ -582,7 +582,7 @@ async fn provider_records_are_idempotent_pending_and_persistent() {
         1
     );
     let pending = store
-        .list_pending_provider_intents("thread-1", 0, 10)
+        .list_pending_provider_intents("thread-1", /*after_seq*/ 0, /*limit*/ 10)
         .await
         .expect("pending intents");
     assert_eq!(pending.len(), 1);
@@ -629,7 +629,7 @@ async fn provider_terminal_conflict_never_overwrites_original() {
     let store = HeptaEvidenceStore::open(&sqlite_config(&temp))
         .await
         .expect("open evidence");
-    let intent = intent(2);
+    let intent = intent(/*nonce*/ 2);
     let completed = completed(intent.clone(), b"first-output");
     let rejected = ProviderInvocationReceipt::new(
         intent.clone(),
@@ -665,7 +665,7 @@ async fn unary_completion_persists_without_synthetic_provider_fields() {
     let store = HeptaEvidenceStore::open(&sqlite)
         .await
         .expect("open evidence");
-    let intent = intent(21);
+    let intent = intent(/*nonce*/ 21);
     let receipt = ProviderInvocationReceipt::new(
         intent.clone(),
         ProviderTerminal::CompletedUnary {
@@ -706,7 +706,7 @@ async fn concurrent_provider_intent_replay_inserts_exactly_once() {
     let second = HeptaEvidenceStore::open(&sqlite)
         .await
         .expect("second pool");
-    let intent = intent(3);
+    let intent = intent(/*nonce*/ 3);
 
     let (left, right) = tokio::join!(
         first.append_provider_intent(&intent),
@@ -732,7 +732,7 @@ async fn concurrent_provider_terminal_conflict_preserves_one_terminal() {
     let second = HeptaEvidenceStore::open(&sqlite)
         .await
         .expect("second pool");
-    let intent = intent(4);
+    let intent = intent(/*nonce*/ 4);
     first.append_provider_intent(&intent).await.expect("intent");
     let completed = completed(intent.clone(), b"completed-output");
     let indeterminate = ProviderInvocationReceipt::new(
@@ -773,7 +773,7 @@ async fn provider_terminal_requires_exact_durable_intent() {
     let store = HeptaEvidenceStore::open(&sqlite_config(&temp))
         .await
         .expect("open evidence");
-    let receipt = completed(intent(5), b"output");
+    let receipt = completed(intent(/*nonce*/ 5), b"output");
 
     assert!(matches!(
         store
@@ -798,7 +798,7 @@ async fn provider_tables_are_immutable_and_foreign_key_bound() {
     let store = HeptaEvidenceStore::open(&sqlite)
         .await
         .expect("open evidence");
-    let intent = intent(6);
+    let intent = intent(/*nonce*/ 6);
     let receipt = completed(intent.clone(), b"output");
     store.append_provider_intent(&intent).await.expect("intent");
     store

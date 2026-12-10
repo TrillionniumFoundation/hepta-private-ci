@@ -272,7 +272,7 @@ fn websocket_transport_gate_uses_exact_active_turn_contributors() {
     );
     let active = transport_selection_registry(Some(true));
     let inactive = transport_selection_registry(Some(false));
-    let empty = transport_selection_registry(None);
+    let empty = transport_selection_registry(/*active*/ None);
 
     assert!(has_active_ephemeral_model_input_contributor(
         &transport_selection_context(
@@ -1012,18 +1012,18 @@ fn ephemeral_provider_errors_remove_untrusted_diagnostics() {
     ];
 
     for error in errors {
-        let redacted = super::redact_ephemeral_provider_error(error, true);
+        let redacted = super::redact_ephemeral_provider_error(error, /*redact*/ true);
         assert!(!redacted.to_string().contains(SENTINEL));
         assert!(!format!("{redacted:?}").contains(SENTINEL));
         assert!(!format!("{redacted:?}").contains("safe-request"));
         assert!(!format!("{redacted:?}").contains("safe-ray"));
-        assert!(!redacted.to_error_event(None).message.contains(SENTINEL));
+        assert!(!redacted.to_error_event(/*message_prefix*/ None).message.contains(SENTINEL));
     }
 
     let redacted = super::redact_ephemeral_provider_error(
         codex_protocol::error::CodexErr::Stream(SENTINEL.to_string())
             .with_retry_delay(Duration::from_secs(3)),
-        true,
+        /*redact*/ true,
     );
     assert_eq!(redacted.retry_delay(), Some(Duration::from_secs(3)));
 }

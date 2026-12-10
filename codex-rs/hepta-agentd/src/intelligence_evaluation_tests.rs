@@ -126,7 +126,7 @@ fn activate(trust: LearningEvidenceTrustV1, now: u64) -> ActivatedLearningTrustV
     distribution.signature = root_key
         .sign(&distribution.signing_bytes().unwrap())
         .to_bytes();
-    activate_learning_trust(&root, distribution, None, now).unwrap()
+    activate_learning_trust(&root, distribution, /*previous*/ None, now).unwrap()
 }
 
 fn fixture_evaluator_key() -> SigningKey {
@@ -165,7 +165,7 @@ pub(super) fn evidence_fixture(
     let roles = vec![MetricRoleContractV2 {
         metric_id: id("task-utility"),
         role: MetricRoleV2::PrimarySuperiority {
-            minimum_improvement: FixedQ32::from_raw(5),
+            minimum_improvement: FixedQ32::from_raw(/*raw*/ 5),
         },
     }];
     let frozen_plan = freeze_cross_fold_plan_v2(
@@ -180,11 +180,11 @@ pub(super) fn evidence_fixture(
             metric_contracts: vec![MetricContractV1 {
                 metric_id: id("task-utility"),
                 direction: EvaluationDirectionV1::Maximize,
-                safety_floor: Some(FixedQ32::from_raw(80)),
+                safety_floor: Some(FixedQ32::from_raw(/*raw*/ 80)),
             }],
             family_alpha_ppm: 50_000,
             simultaneous_comparisons: 1,
-            folds: vec![fold(1), fold(2)],
+            folds: vec![fold(/*index*/ 1), fold(/*index*/ 2)],
             final_holdout_window_id: id("holdout-window-2"),
             final_holdout_digest: digest("final-holdout"),
         },
@@ -218,14 +218,14 @@ pub(super) fn evidence_fixture(
             metric_id: id("task-utility"),
             direction: EvaluationDirectionV1::Maximize,
             candidate: EvaluationIntervalV1 {
-                lower: FixedQ32::from_raw(100),
-                upper: FixedQ32::from_raw(110),
+                lower: FixedQ32::from_raw(/*raw*/ 100),
+                upper: FixedQ32::from_raw(/*raw*/ 110),
             },
             baseline: EvaluationIntervalV1 {
-                lower: FixedQ32::from_raw(80),
-                upper: FixedQ32::from_raw(90),
+                lower: FixedQ32::from_raw(/*raw*/ 80),
+                upper: FixedQ32::from_raw(/*raw*/ 90),
             },
-            safety_floor: Some(FixedQ32::from_raw(80)),
+            safety_floor: Some(FixedQ32::from_raw(/*raw*/ 80)),
             support_digest: digest("metric-support"),
         }],
     };
@@ -323,7 +323,7 @@ fn session(binding: &AgentdEvaluationBindingV1, now: u64) -> AgentdEvaluationSes
         run_id: binding.run_id.clone(),
         current_owner: CurrentOwnerStateV1 {
             owner_id: id("learning.eval"),
-            generation: Generation::new(7).unwrap(),
+            generation: Generation::new(/*value*/ 7).unwrap(),
             implementation_digest: digest("eval-code"),
             key_digest: signed.bundle.evaluator.signing_key_digest,
             key_epoch: 1,
@@ -338,8 +338,8 @@ fn session(binding: &AgentdEvaluationBindingV1, now: u64) -> AgentdEvaluationSes
 #[test]
 fn signed_candidate_passes_only_with_bound_owner_run_context_and_root_trust() {
     let binding = binding();
-    let receipt = session(&binding, 1_000)
-        .evaluate(&input(&binding), &binding.selected_candidate_id, 1_000)
+    let receipt = session(&binding, /*now*/ 1_000)
+        .evaluate(&input(&binding), &binding.selected_candidate_id, /*now*/ 1_000)
         .unwrap();
     assert!(!receipt.is_zero());
 }
@@ -357,14 +357,14 @@ fn signed_use_rejects_context_snapshot_candidate_set_and_run_substitution() {
             _ => changed.objective_digest = digest("other-objective"),
         }
         assert!(
-            session(&binding, 1_000)
-                .evaluate(&changed, &binding.selected_candidate_id, 1_000)
+            session(&binding, /*now*/ 1_000)
+                .evaluate(&changed, &binding.selected_candidate_id, /*now*/ 1_000)
                 .is_err()
         );
     }
     assert!(
-        session(&binding, 1_000)
-            .evaluate(&input(&binding), &id("other-action"), 1_000)
+        session(&binding, /*now*/ 1_000)
+            .evaluate(&input(&binding), &id("other-action"), /*now*/ 1_000)
             .is_err()
     );
 }
@@ -372,37 +372,37 @@ fn signed_use_rejects_context_snapshot_candidate_set_and_run_substitution() {
 #[test]
 fn evaluator_key_epoch_expiry_and_signed_metrics_are_not_self_asserted() {
     let binding = binding();
-    let mut changed = session(&binding, 1_000);
+    let mut changed = session(&binding, /*now*/ 1_000);
     changed.current_owner.key_digest = digest("different-key");
     assert!(
         changed
-            .evaluate(&input(&binding), &binding.selected_candidate_id, 1_000)
+            .evaluate(&input(&binding), &binding.selected_candidate_id, /*now*/ 1_000)
             .is_err()
     );
-    let mut changed = session(&binding, 1_000);
+    let mut changed = session(&binding, /*now*/ 1_000);
     changed.current_owner.authority_epoch += 1;
     assert!(
         changed
-            .evaluate(&input(&binding), &binding.selected_candidate_id, 1_000)
+            .evaluate(&input(&binding), &binding.selected_candidate_id, /*now*/ 1_000)
             .is_err()
     );
     assert!(
-        session(&binding, 1_000)
-            .evaluate(&input(&binding), &binding.selected_candidate_id, 62_000)
+        session(&binding, /*now*/ 1_000)
+            .evaluate(&input(&binding), &binding.selected_candidate_id, /*now*/ 62_000)
             .is_err()
     );
-    let mut changed = session(&binding, 1_000);
+    let mut changed = session(&binding, /*now*/ 1_000);
     changed.signed.bundle.metrics[0].candidate.lower = FixedQ32::ZERO;
     assert!(
         changed
-            .evaluate(&input(&binding), &binding.selected_candidate_id, 1_000)
+            .evaluate(&input(&binding), &binding.selected_candidate_id, /*now*/ 1_000)
             .is_err()
     );
-    let mut changed = session(&binding, 1_000);
+    let mut changed = session(&binding, /*now*/ 1_000);
     changed.signed.use_attestation.signature[0] ^= 1;
     assert!(
         changed
-            .evaluate(&input(&binding), &binding.selected_candidate_id, 1_000)
+            .evaluate(&input(&binding), &binding.selected_candidate_id, /*now*/ 1_000)
             .is_err()
     );
 }

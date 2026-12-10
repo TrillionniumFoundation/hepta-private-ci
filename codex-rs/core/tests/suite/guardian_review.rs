@@ -113,7 +113,7 @@ impl TimeProvider for RecordingTimeProvider {
             .push(thread_id);
         Box::pin(async {
             Ok(
-                codex_utils_time::Timestamp::from_timestamp(CURRENT_TIME_AT, 0)
+                codex_utils_time::Timestamp::from_timestamp(CURRENT_TIME_AT, /*nanoseconds*/ 0)
                     .expect("test timestamp should be valid"),
             )
         })
@@ -416,7 +416,7 @@ async fn guardian_session_prewarms_and_is_reused_for_first_review(
     assert!(guardian_review_text.contains("tokens truncated"));
     assert!(guardian_review_text.contains("policy-justification-end"));
     assert!(!guardian_review_text.contains(&"x".repeat(4_096)));
-    let current_date = codex_utils_time::Timestamp::from_timestamp(CURRENT_TIME_AT, 0)
+    let current_date = codex_utils_time::Timestamp::from_timestamp(CURRENT_TIME_AT, /*nanoseconds*/ 0)
         .expect("test timestamp should be valid")
         .format_local(codex_utils_time::LocalFormat::Date);
     assert!(

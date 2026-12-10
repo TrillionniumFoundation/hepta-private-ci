@@ -51,7 +51,7 @@ fn signed_product_history_curve_append_lookup_reopen_and_exact_retry() {
     let ledger = must(DurableLedger::create(
         fixture.file("ledger"),
         binding(),
-        8192,
+        /*max_records*/ 8192,
     ));
     let witness = must(LedgerWitnessStore::create(
         fixture.file("witness"),
@@ -71,7 +71,7 @@ fn signed_product_history_curve_append_lookup_reopen_and_exact_retry() {
         LearningEvidenceRoleV1::Generator,
         &must(decision_signing_payload_v2(&first)),
     );
-    let original = must(writer.append_decision(Digest32::ZERO, first.clone(), &signed, 50));
+    let original = must(writer.append_decision(Digest32::ZERO, first.clone(), &signed, /*now*/ 50));
     let mut predecessor = original.chain_digest;
     let mut committed = 1;
     for records in [64_usize, 256, 1024, 4096] {
@@ -89,7 +89,7 @@ fn signed_product_history_curve_append_lookup_reopen_and_exact_retry() {
                 &must(decision_signing_payload_v2(&last)),
             );
             let started = Instant::now();
-            let receipt = must(writer.append_decision(predecessor, last.clone(), &evidence, 50));
+            let receipt = must(writer.append_decision(predecessor, last.clone(), &evidence, /*now*/ 50));
             append_samples.push(started.elapsed().as_nanos());
             predecessor = receipt.chain_digest;
         }
@@ -110,7 +110,7 @@ fn signed_product_history_curve_append_lookup_reopen_and_exact_retry() {
         let mut retry_samples = Vec::with_capacity(32);
         for _ in 0..32 {
             let started = Instant::now();
-            let retry = must(writer.append_decision(Digest32::ZERO, first.clone(), &signed, 50));
+            let retry = must(writer.append_decision(Digest32::ZERO, first.clone(), &signed, /*now*/ 50));
             retry_samples.push(started.elapsed().as_nanos());
             assert_eq!(retry.disposition, AppendDisposition::IdempotentReplay);
             assert_eq!(retry.chain_digest, original.chain_digest);
@@ -128,7 +128,7 @@ fn signed_product_history_curve_append_lookup_reopen_and_exact_retry() {
         let ledger = must(DurableLedger::recover(
             fixture.file("ledger"),
             binding(),
-            8192,
+            /*max_records*/ 8192,
             LedgerRecovery::Acknowledged(frontier.anchor),
         ));
         let witness = must(LedgerWitnessStore::recover(
@@ -141,7 +141,7 @@ fn signed_product_history_curve_append_lookup_reopen_and_exact_retry() {
         let reopen_ns = started.elapsed().as_nanos();
         assert_eq!(must(writer.witness_frontier()), frontier);
         must(writer.verify_active_decision_binding(&first.record_id, &first.episode_id));
-        let retry = must(writer.append_decision(Digest32::ZERO, first.clone(), &signed, 50));
+        let retry = must(writer.append_decision(Digest32::ZERO, first.clone(), &signed, /*now*/ 50));
         assert_eq!(retry.chain_digest, original.chain_digest);
         // A recovered cache must not admit a same-ID, different-body replay.
         let mut changed = first.clone();
@@ -154,7 +154,7 @@ fn signed_product_history_curve_append_lookup_reopen_and_exact_retry() {
         );
         assert!(
             writer
-                .append_decision(Digest32::ZERO, changed, &changed_evidence, 50)
+                .append_decision(Digest32::ZERO, changed, &changed_evidence, /*now*/ 50)
                 .is_err()
         );
         assert_eq!(must(writer.witness_frontier()), frontier);
@@ -168,12 +168,12 @@ fn signed_product_history_curve_append_lookup_reopen_and_exact_retry() {
             ),
             records,
             append_samples.len(),
-            percentile_ns(&mut append_samples, 50),
-            percentile_ns(&mut append_samples, 95),
-            percentile_ns(&mut append_samples, 99),
-            percentile_ns(&mut lookup_samples, 50),
-            percentile_ns(&mut lookup_samples, 99),
-            percentile_ns(&mut retry_samples, 99),
+            percentile_ns(&mut append_samples, /*percentile*/ 50),
+            percentile_ns(&mut append_samples, /*percentile*/ 95),
+            percentile_ns(&mut append_samples, /*percentile*/ 99),
+            percentile_ns(&mut lookup_samples, /*percentile*/ 50),
+            percentile_ns(&mut lookup_samples, /*percentile*/ 99),
+            percentile_ns(&mut retry_samples, /*percentile*/ 99),
             reopen_ns,
             before_disk,
             before_witness,

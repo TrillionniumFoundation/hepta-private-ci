@@ -54,7 +54,7 @@ fn promote(registry: &mut RuntimeModuleRegistryV1, candidate: RuntimeModuleAbiV1
 fn thousand_upgrade_rollback_cycles_keep_payloads_bounded_and_epochs_fenced() {
     let mut registry = RuntimeModuleRegistryV1::new();
     let module = id("evolving.module");
-    promote(&mut registry, abi(module.as_str(), 1, None));
+    promote(&mut registry, abi(module.as_str(), /*epoch*/ 1, /*predecessor*/ None));
     for _ in 0..1_000 {
         let epoch = registry
             .active_generation(&module)
@@ -88,11 +88,11 @@ fn thousand_upgrade_rollback_cycles_keep_payloads_bounded_and_epochs_fenced() {
         );
         assert_eq!(registry.generation_fences.len(), 1);
     }
-    assert!(registry.record(&module, generation(1)).is_none());
+    assert!(registry.record(&module, generation(/*value*/ 1)).is_none());
     // A retained identity fence, not the discarded payload, rejects old epochs.
     let before = registry.clone();
     assert_eq!(
-        registry.register_candidate(abi(module.as_str(), 1, None)),
+        registry.register_candidate(abi(module.as_str(), /*epoch*/ 1, /*predecessor*/ None)),
         Err(RuntimeModuleRegistryError::InvalidGeneration)
     );
     assert_eq!(registry.records, before.records);
@@ -104,19 +104,19 @@ fn full_pending_queue_does_not_starve_rollback_or_expand_selected_capacity() {
     let mut registry = RuntimeModuleRegistryV1::new();
     for index in 0..MAX_RUNTIME_MODULES {
         let name = format!("module-{index}");
-        let first = abi(&name, 1, None);
+        let first = abi(&name, /*epoch*/ 1, /*predecessor*/ None);
         promote(&mut registry, first.clone());
-        promote(&mut registry, abi(&name, 2, Some(&first)));
+        promote(&mut registry, abi(&name, /*epoch*/ 2, Some(&first)));
     }
     for index in 0..MAX_PENDING_RUNTIME_MODULES {
         let name = format!("module-{index}");
         let active = registry
-            .record(&id(&name), generation(2))
+            .record(&id(&name), generation(/*value*/ 2))
             .expect("active")
             .abi
             .clone();
         registry
-            .register_candidate(abi(&name, 3, Some(&active)))
+            .register_candidate(abi(&name, /*epoch*/ 3, Some(&active)))
             .expect("pending candidate");
     }
     assert_eq!(
@@ -124,14 +124,14 @@ fn full_pending_queue_does_not_starve_rollback_or_expand_selected_capacity() {
         MAX_PENDING_RUNTIME_MODULES
     );
     assert_eq!(
-        registry.register_candidate(abi("extra-module", 1, None)),
+        registry.register_candidate(abi("extra-module", /*epoch*/ 1, /*predecessor*/ None)),
         Err(RuntimeModuleRegistryError::Bounds)
     );
     registry
         .rollback_active_to_predecessor_content(
             &id("module-0"),
-            generation(2),
-            generation(4),
+            generation(/*value*/ 2),
+            generation(/*value*/ 4),
             Digest32::of_bytes(b"rollback"),
         )
         .expect("reserved transactional rollback slot");
@@ -142,7 +142,7 @@ fn full_pending_queue_does_not_starve_rollback_or_expand_selected_capacity() {
     );
     assert_eq!(
         registry.active_generation(&id("module-0")),
-        Some(generation(4))
+        Some(generation(/*value*/ 4))
     );
 }
 
@@ -150,9 +150,9 @@ fn full_pending_queue_does_not_starve_rollback_or_expand_selected_capacity() {
 fn selected_capacity_counts_draining_and_quarantined_writers() {
     let mut registry = RuntimeModuleRegistryV1::new();
     for index in 0..MAX_RUNTIME_MODULES {
-        promote(&mut registry, abi(&format!("module-{index}"), 1, None));
+        promote(&mut registry, abi(&format!("module-{index}"), /*epoch*/ 1, /*predecessor*/ None));
     }
-    let candidate = abi("extra-module", 1, None);
+    let candidate = abi("extra-module", /*epoch*/ 1, /*predecessor*/ None);
     registry
         .register_candidate(candidate.clone())
         .expect("pending is a separate budget");
@@ -162,21 +162,21 @@ fn selected_capacity_counts_draining_and_quarantined_writers() {
     registry
         .enter_canary(&candidate.module_id, candidate.generation)
         .unwrap();
-    registry.quarantine(&id("module-0"), generation(1)).unwrap();
+    registry.quarantine(&id("module-0"), generation(/*value*/ 1)).unwrap();
     assert_eq!(registry.snapshot().active.len(), MAX_RUNTIME_MODULES - 1);
     assert_eq!(
         registry.promote_after_handoff(&candidate.module_id, candidate.generation, witness()),
         Err(RuntimeModuleRegistryError::Bounds)
     );
     registry
-        .begin_retire(&id("module-0"), generation(1))
+        .begin_retire(&id("module-0"), generation(/*value*/ 1))
         .unwrap();
     assert_eq!(
         registry.promote_after_handoff(&candidate.module_id, candidate.generation, witness()),
         Err(RuntimeModuleRegistryError::Bounds)
     );
     registry
-        .finish_retire(&id("module-0"), generation(1))
+        .finish_retire(&id("module-0"), generation(/*value*/ 1))
         .unwrap();
     registry
         .promote_after_handoff(&candidate.module_id, candidate.generation, witness())
@@ -188,7 +188,7 @@ fn selected_capacity_counts_draining_and_quarantined_writers() {
 fn rejected_candidates_release_work_budget_but_not_their_epoch_fence() {
     let mut registry = RuntimeModuleRegistryV1::new();
     for epoch in 1..=1_000 {
-        let candidate = abi("rejected.module", epoch, None);
+        let candidate = abi("rejected.module", epoch, /*predecessor*/ None);
         registry.register_candidate(candidate.clone()).unwrap();
         registry
             .quarantine(&candidate.module_id, candidate.generation)
@@ -197,7 +197,7 @@ fn rejected_candidates_release_work_budget_but_not_their_epoch_fence() {
         assert_eq!(registry.records.len(), 1);
     }
     assert_eq!(
-        registry.register_candidate(abi("rejected.module", 1, None)),
+        registry.register_candidate(abi("rejected.module", /*epoch*/ 1, /*predecessor*/ None)),
         Err(RuntimeModuleRegistryError::InvalidGeneration)
     );
 }
@@ -205,7 +205,7 @@ fn rejected_candidates_release_work_budget_but_not_their_epoch_fence() {
 #[test]
 fn compaction_cannot_reopen_bootstrap_for_a_retired_identity() {
     let mut registry = RuntimeModuleRegistryV1::new();
-    let first = abi("retired.module", 1, None);
+    let first = abi("retired.module", /*epoch*/ 1, /*predecessor*/ None);
     registry.register_candidate(first.clone()).unwrap();
     registry
         .activate_bootstrap(&first.module_id, first.generation)
@@ -216,7 +216,7 @@ fn compaction_cannot_reopen_bootstrap_for_a_retired_identity() {
     registry
         .finish_retire(&first.module_id, first.generation)
         .unwrap();
-    let replacement = abi("retired.module", 2, None);
+    let replacement = abi("retired.module", /*epoch*/ 2, /*predecessor*/ None);
     registry.register_candidate(replacement.clone()).unwrap();
     assert!(
         registry
@@ -261,8 +261,8 @@ fn rollback_without_handoff_leaves_both_generations_and_the_next_epoch_unchanged
     for mark in needs_handoff {
         for mark_predecessor in [true, false] {
             let mut registry = RuntimeModuleRegistryV1::new();
-            let mut first = abi("writer", 1, None);
-            let mut second = abi("writer", 2, Some(&first));
+            let mut first = abi("writer", /*epoch*/ 1, /*predecessor*/ None);
+            let mut second = abi("writer", /*epoch*/ 2, Some(&first));
             mark(if mark_predecessor {
                 &mut first
             } else {
@@ -276,7 +276,7 @@ fn rollback_without_handoff_leaves_both_generations_and_the_next_epoch_unchanged
                 registry.rollback_active_to_predecessor_content(
                     &second.module_id,
                     second.generation,
-                    generation(3),
+                    generation(/*value*/ 3),
                     Digest32::of_bytes(b"regression"),
                 ),
                 Err(RuntimeModuleRegistryError::MissingWriterHandoff)
@@ -285,7 +285,7 @@ fn rollback_without_handoff_leaves_both_generations_and_the_next_epoch_unchanged
             assert_eq!(registry.active, before.active);
             assert_eq!(registry.generation_fences, before.generation_fences);
             registry
-                .register_candidate(abi("writer", 3, Some(&second)))
+                .register_candidate(abi("writer", /*epoch*/ 3, Some(&second)))
                 .expect("the next generation remains available");
         }
     }
@@ -294,13 +294,13 @@ fn rollback_without_handoff_leaves_both_generations_and_the_next_epoch_unchanged
 #[test]
 fn pending_candidate_pins_its_own_predecessor_payload() {
     let mut registry = RuntimeModuleRegistryV1::new();
-    let first = abi("pinned.module", 1, None);
+    let first = abi("pinned.module", /*epoch*/ 1, /*predecessor*/ None);
     promote(&mut registry, first.clone());
-    let second = abi("pinned.module", 2, Some(&first));
+    let second = abi("pinned.module", /*epoch*/ 2, Some(&first));
     registry.register_candidate(second.clone()).unwrap();
-    let third = abi("pinned.module", 3, Some(&first));
+    let third = abi("pinned.module", /*epoch*/ 3, Some(&first));
     promote(&mut registry, third.clone());
-    promote(&mut registry, abi("pinned.module", 4, Some(&third)));
+    promote(&mut registry, abi("pinned.module", /*epoch*/ 4, Some(&third)));
     assert!(
         registry
             .record(&first.module_id, first.generation)
@@ -310,7 +310,7 @@ fn pending_candidate_pins_its_own_predecessor_payload() {
         .quarantine(&second.module_id, second.generation)
         .unwrap();
     registry
-        .register_candidate(abi("unrelated.module", 1, None))
+        .register_candidate(abi("unrelated.module", /*epoch*/ 1, /*predecessor*/ None))
         .unwrap();
     assert!(
         registry

@@ -487,7 +487,7 @@ mod tests {
         let (lease_id, fence, occurrence_key) =
             LocalTurnLifecycleContributor::turn_binding(input).expect("durable binding");
         let acquired = store
-            .acquire_local_lease(lease_id, 1, fence)
+            .acquire_local_lease(lease_id, /*generation*/ 1, fence)
             .await
             .expect("acquire fixture lease");
         let codex_hepta_memory::LocalLeaseAcquire::Acquired(lease) = acquired else {
@@ -573,7 +573,7 @@ mod tests {
             .await;
         assert!(
             store
-                .acquire_local_lease(active.lease.lease_id(), 1, active.lease.fencing_token(),)
+                .acquire_local_lease(active.lease.lease_id(), /*generation*/ 1, active.lease.fencing_token(),)
                 .await
                 .is_err()
         );
@@ -640,7 +640,7 @@ mod tests {
         let (lease_id, fence, _) =
             LocalTurnLifecycleContributor::turn_binding(&input).expect("durable binding");
         let acquired = store
-            .acquire_local_lease(lease_id, 1, fence)
+            .acquire_local_lease(lease_id, /*generation*/ 1, fence)
             .await
             .expect("acquire before admission");
         assert!(matches!(
@@ -729,7 +729,7 @@ mod tests {
         );
         assert!(
             store
-                .acquire_local_lease(active.lease.lease_id(), 1, active.lease.fencing_token())
+                .acquire_local_lease(active.lease.lease_id(), /*generation*/ 1, active.lease.fencing_token())
                 .await
                 .is_err()
         );

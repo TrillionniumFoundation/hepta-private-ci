@@ -60,15 +60,15 @@ const PROCESS_SOAK_HELPER_TEST: &str =
     "local_compact_executor_tests::host_restart_replay_process_helper";
 
 fn fence(generation: u64, token: &str) -> CompactFence {
-    CompactFence::new(3, 8, generation, token).expect("fence")
+    CompactFence::new(/*authority_epoch*/ 3, /*owner_epoch*/ 8, generation, token).expect("fence")
 }
 
 fn snapshot(fence: CompactFence) -> CompactParentSnapshot {
     CompactParentSnapshot::new(
         "ctx:local-authoritative",
-        20,
-        30,
-        7,
+        /*parent_event_start*/ 20,
+        /*parent_event_end*/ 30,
+        /*expected_parent_revision*/ 7,
         Sha256Digest::for_bytes(b"parent-state"),
         fence,
     )
@@ -79,14 +79,14 @@ fn checkpoint(fence: CompactFence) -> CompactCheckpoint {
     CompactCheckpoint::new(
         "ctxcp:local-authoritative",
         CompactLease::from_snapshot(snapshot(fence)),
-        vec![CompactProtectedRef::new("approval:1", "approval", true).expect("ref")],
+        vec![CompactProtectedRef::new("approval:1", "approval", /*required*/ true).expect("ref")],
         CompactSummaryReceipt::new(
             Sha256Digest::for_bytes(b"summary"),
             Sha256Digest::for_bytes(b"model"),
             Sha256Digest::for_bytes(b"policy"),
         ),
-        CompactLossReport::new(vec!["event:29".to_string()], 1, Vec::new(), 0).expect("loss"),
-        0,
+        CompactLossReport::new(vec!["event:29".to_string()], /*omitted_span_count*/ 1, Vec::new(), /*semantic_loss_score_ppm*/ 0).expect("loss"),
+        /*checkpoint_revision*/ 0,
     )
     .expect("checkpoint")
 }
@@ -114,7 +114,7 @@ async fn open_bound_executor(
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("store");
-    let current_fence = fence(1, "bound-fence");
+    let current_fence = fence(/*generation*/ 1, "bound-fence");
     let expires_at = unix_seconds() + expiry_offset_seconds;
     let lease = match store
         .acquire_local_lease_bound(
@@ -198,7 +198,7 @@ async fn open_process_soak_executor(
     let store = CognitiveStore::open(&layout)
         .await
         .expect("process soak store");
-    let current_fence = fence(77, "fence:host-process-soak");
+    let current_fence = fence(/*generation*/ 77, "fence:host-process-soak");
     let current = snapshot(current_fence.clone());
     let checkpoint = checkpoint(current_fence.clone());
     let checkpoint_sha256 = checkpoint_digest(&checkpoint).expect("process soak checkpoint digest");
@@ -395,7 +395,7 @@ async fn restart_unbound_executor(
 #[tokio::test]
 async fn bound_compact_replay_is_idempotent_while_lease_active() {
     let (_temp, store, lease, executor, current_fence, checkpoint) =
-        open_bound_executor(201, 3_600).await;
+        open_bound_executor(/*owner_number*/ 201, /*expiry_offset_seconds*/ 3_600).await;
     assert!(executor.is_bound());
     let current = snapshot(current_fence);
     let operation_id = "op:bound-replay";
@@ -416,12 +416,12 @@ async fn bound_compact_replay_is_idempotent_while_lease_active() {
     );
 
     let first = executor
-        .rehydrate(operation_id, &checkpoint, 0)
+        .rehydrate(operation_id, &checkpoint, /*expected_revision*/ 0)
         .await
         .expect("bound rehydrate");
     assert_eq!(first.status, crate::RehydrationStatus::Complete);
     let replay = executor
-        .rehydrate(operation_id, &checkpoint, 0)
+        .rehydrate(operation_id, &checkpoint, /*expected_revision*/ 0)
         .await
         .expect("bound rehydrate replay");
     assert_eq!(replay.status, crate::RehydrationStatus::Complete);
@@ -441,7 +441,7 @@ async fn bound_compact_replay_is_idempotent_while_lease_active() {
 #[tokio::test]
 async fn bound_compact_mutations_reject_released_lease_without_compact_rows() {
     let (_temp, store, lease, executor, current_fence, checkpoint) =
-        open_bound_executor(202, 3_600).await;
+        open_bound_executor(/*owner_number*/ 202, /*expiry_offset_seconds*/ 3_600).await;
     assert!(executor.is_bound());
     let current = snapshot(current_fence);
     let operation_id = "op:bound-release";
@@ -495,7 +495,7 @@ async fn bound_compact_mutations_reject_released_lease_without_compact_rows() {
         ))
     ));
     assert!(matches!(
-        executor.rehydrate(operation_id, &checkpoint, 0).await,
+        executor.rehydrate(operation_id, &checkpoint, /*expected_revision*/ 0).await,
         Err(crate::LocalCompactExecutorError::Lease(
             crate::LocalLeaseOutboxError::StaleFence(_)
         ))
@@ -517,7 +517,7 @@ async fn bound_compact_mutations_reject_released_lease_without_compact_rows() {
 #[tokio::test]
 async fn bound_lease_terminalization_without_compact_journal_is_allowed() {
     let (_temp, store, lease, _executor, _fence, _checkpoint) =
-        open_bound_executor(129, 3_600).await;
+        open_bound_executor(/*owner_number*/ 129, /*expiry_offset_seconds*/ 3_600).await;
     // Opening a bound executor does not create a journal row.  The lifecycle
     // audit must treat that empty case as valid rather than requiring a
     // compact witness that was never started.
@@ -539,7 +539,7 @@ async fn terminal_bound_lease_transitions_audit_compact_journal_atomically() {
     // still leave the lease row count and compact row count unchanged.
     for (index, transition) in ["release", "rollback", "expire"].into_iter().enumerate() {
         let (_temp, store, lease, executor, current_fence, checkpoint) =
-            open_bound_executor(130 + index as u8, 3_600).await;
+            open_bound_executor(130 + index as u8, /*expiry_offset_seconds*/ 3_600).await;
         let current = snapshot(current_fence);
         executor
             .append_intent("op:terminal-compact-tamper", &checkpoint, &current)
@@ -637,7 +637,7 @@ async fn terminal_bound_lease_transitions_audit_compact_journal_atomically() {
 #[tokio::test]
 async fn terminal_bound_lease_transition_rejects_foreign_compact_row() {
     let (_temp, store, lease, executor, current_fence, checkpoint) =
-        open_bound_executor(133, 3_600).await;
+        open_bound_executor(/*owner_number*/ 133, /*expiry_offset_seconds*/ 3_600).await;
     let current = snapshot(current_fence);
     executor
         .append_intent("op:foreign-terminal", &checkpoint, &current)
@@ -668,7 +668,7 @@ async fn terminal_bound_lease_transition_rejects_foreign_compact_row() {
          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
     )
     .bind(executor.journal_id())
-    .bind(agent_id(134).as_str())
+    .bind(agent_id(/*suffix*/ 134).as_str())
     .bind(3_i64)
     .bind(8_i64)
     .bind(2_i64)
@@ -758,7 +758,7 @@ async fn explicit_expiry_fences_bound_executor() -> Result<(), Box<dyn std::erro
 #[tokio::test]
 async fn bound_compact_mutation_rejects_lease_expiry_after_open() {
     let (_temp, store, lease, executor, current_fence, checkpoint) =
-        open_bound_executor(203, 3).await;
+        open_bound_executor(/*owner_number*/ 203, /*expiry_offset_seconds*/ 3).await;
     assert!(executor.is_bound());
     let current = snapshot(current_fence);
     let operation_id = "op:bound-expiry";
@@ -827,7 +827,7 @@ async fn bound_compact_mutation_rejects_lease_expiry_after_open() {
 #[tokio::test]
 async fn compact_rotation_rejects_old_journal_and_accepts_new_journal_id() {
     let (_temp, store, lease, old_executor, old_fence, old_checkpoint) =
-        open_bound_executor(205, 10).await;
+        open_bound_executor(/*owner_number*/ 205, /*expiry_offset_seconds*/ 10).await;
     let old_current = snapshot(old_fence.clone());
     old_executor
         .append_intent("op:rotation-old", &old_checkpoint, &old_current)
@@ -850,7 +850,7 @@ async fn compact_rotation_rejects_old_journal_and_accepts_new_journal_id() {
         .await
         .expect("old timeout terminalization");
 
-    let next_fence = fence(2, "bound-fence-next");
+    let next_fence = fence(/*generation*/ 2, "bound-fence-next");
     let next_expiry = unix_seconds() + 3_600;
     let next = match store
         .acquire_local_lease_after_head_bound(
@@ -901,11 +901,11 @@ async fn compact_rotation_rejects_old_journal_and_accepts_new_journal_id() {
 #[tokio::test]
 async fn sqlite_checkpoint_commit_reopen_and_rehydrate_replay() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(91);
+    let owner = agent_id(/*suffix*/ 91);
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("store");
-    let current_fence = fence(19, "fence:19");
+    let current_fence = fence(/*generation*/ 19, "fence:19");
     let current = snapshot(current_fence.clone());
     let checkpoint = checkpoint(current_fence.clone());
     let executor = store
@@ -944,7 +944,7 @@ async fn sqlite_checkpoint_commit_reopen_and_rehydrate_replay() {
         Some(CompactPersistenceState::Committed)
     );
     let plan = reopened
-        .rehydrate("op:commit", &checkpoint, 0)
+        .rehydrate("op:commit", &checkpoint, /*expected_revision*/ 0)
         .await
         .expect("rehydration");
     assert_eq!(plan.status, crate::RehydrationStatus::Complete);
@@ -968,7 +968,7 @@ async fn sqlite_checkpoint_commit_reopen_and_rehydrate_replay() {
         3
     );
     let replay_plan = reopened
-        .rehydrate("op:commit", &checkpoint, 0)
+        .rehydrate("op:commit", &checkpoint, /*expected_revision*/ 0)
         .await
         .expect("idempotent rehydration replay");
     assert_eq!(replay_plan.status, crate::RehydrationStatus::Complete);
@@ -996,11 +996,11 @@ async fn sqlite_checkpoint_commit_reopen_and_rehydrate_replay() {
         .await
         .expect("restart store");
     let restarted = restarted_store
-        .open_local_compact_executor("journal:local-authoritative", fence(19, "fence:19"))
+        .open_local_compact_executor("journal:local-authoritative", fence(/*generation*/ 19, "fence:19"))
         .await
         .expect("restart executor");
     restarted
-        .rehydrate("op:commit", &checkpoint, 0)
+        .rehydrate("op:commit", &checkpoint, /*expected_revision*/ 0)
         .await
         .expect("restart rehydration replay");
     assert_eq!(
@@ -1040,8 +1040,8 @@ async fn sqlite_1000_operation_seeded_reopen_replay_stress() {
     const JOURNAL_ID: &str = "journal:seeded-1000-reopen-replay";
 
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(96);
-    let current_fence = fence(77, "fence:seeded-1000");
+    let owner = agent_id(/*suffix*/ 96);
+    let current_fence = fence(/*generation*/ 77, "fence:seeded-1000");
     let current = snapshot(current_fence.clone());
     let checkpoint = checkpoint(current_fence.clone());
     let checkpoint_sha256 = checkpoint_digest(&checkpoint).expect("checkpoint digest");
@@ -1193,7 +1193,7 @@ async fn sqlite_1000_operation_seeded_reopen_replay_stress() {
         );
         assert_eq!(
             executor
-                .rehydrate(&operation_id, &checkpoint, 0)
+                .rehydrate(&operation_id, &checkpoint, /*expected_revision*/ 0)
                 .await
                 .expect("rehydrate seeded operation")
                 .status,
@@ -1242,7 +1242,7 @@ async fn sqlite_1000_operation_seeded_reopen_replay_stress() {
         );
         assert_eq!(
             executor
-                .rehydrate(&replay_operation_id, &checkpoint, 0)
+                .rehydrate(&replay_operation_id, &checkpoint, /*expected_revision*/ 0)
                 .await
                 .expect("replay historical rehydration")
                 .status,
@@ -1373,7 +1373,7 @@ async fn host_restart_replay_process_helper() {
 
             assert_eq!(
                 executor
-                    .rehydrate(&operation_id, &checkpoint, 0)
+                    .rehydrate(&operation_id, &checkpoint, /*expected_revision*/ 0)
                     .await
                     .expect("process soak rehydrate")
                     .status,
@@ -1432,7 +1432,7 @@ async fn host_restart_replay_process_helper() {
             }
             assert_eq!(
                 executor
-                    .rehydrate(&operation_id, &checkpoint, 0)
+                    .rehydrate(&operation_id, &checkpoint, /*expected_revision*/ 0)
                     .await
                     .expect("process soak recovery rehydrate")
                     .status,
@@ -1457,7 +1457,7 @@ async fn host_restart_replay_process_helper() {
             ));
             assert_eq!(
                 executor
-                    .rehydrate(&operation_id, &checkpoint, 0)
+                    .rehydrate(&operation_id, &checkpoint, /*expected_revision*/ 0)
                     .await
                     .expect("process soak second rehydrate replay")
                     .status,
@@ -1560,7 +1560,7 @@ fn host_restart_reopen_replay_process_soak() {
             &marker_dir,
             Some(operation_index),
             Some(stage),
-            None,
+            /*expected_state*/ None,
             operations,
         ));
         if stage == 0 {
@@ -1624,9 +1624,9 @@ fn host_restart_reopen_replay_process_soak() {
         "audit",
         &fleet_root,
         &marker_dir,
-        None,
-        None,
-        None,
+        /*operation_index*/ None,
+        /*stage*/ None,
+        /*expected_state*/ None,
         operations,
     ));
     let audit_status = audit.wait(child_timeout);
@@ -1647,11 +1647,11 @@ fn host_restart_reopen_replay_process_soak() {
 #[tokio::test]
 async fn read_rehydration_is_pure_until_explicit_rehydrate() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(95);
+    let owner = agent_id(/*suffix*/ 95);
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("store");
-    let current_fence = fence(35, "fence:35");
+    let current_fence = fence(/*generation*/ 35, "fence:35");
     let current = snapshot(current_fence.clone());
     let checkpoint = checkpoint(current_fence.clone());
     let executor = store
@@ -1670,7 +1670,7 @@ async fn read_rehydration_is_pure_until_explicit_rehydrate() {
 
     let before = executor.snapshot().await.expect("before snapshot");
     let read = executor
-        .read_rehydration("op:read-only", &checkpoint, 0)
+        .read_rehydration("op:read-only", &checkpoint, /*expected_revision*/ 0)
         .await
         .expect("read-only plan");
     assert_eq!(read.plan.status, crate::RehydrationStatus::NotStarted);
@@ -1681,11 +1681,11 @@ async fn read_rehydration_is_pure_until_explicit_rehydrate() {
     assert_eq!(after.head_sha256, before.head_sha256);
 
     executor
-        .rehydrate("op:read-only", &checkpoint, 0)
+        .rehydrate("op:read-only", &checkpoint, /*expected_revision*/ 0)
         .await
         .expect("explicit rehydrate");
     let complete = executor
-        .read_rehydration("op:read-only", &checkpoint, 0)
+        .read_rehydration("op:read-only", &checkpoint, /*expected_revision*/ 0)
         .await
         .expect("completed read-only plan");
     assert_eq!(complete.plan.status, crate::RehydrationStatus::Complete);
@@ -1698,7 +1698,7 @@ async fn read_rehydration_is_pure_until_explicit_rehydrate() {
         digest
     );
     let complete_again = executor
-        .read_rehydration("op:read-only", &checkpoint, 0)
+        .read_rehydration("op:read-only", &checkpoint, /*expected_revision*/ 0)
         .await
         .expect("replay read-only plan");
     assert_eq!(complete_again, complete);
@@ -1707,11 +1707,11 @@ async fn read_rehydration_is_pure_until_explicit_rehydrate() {
 #[tokio::test]
 async fn unknown_outcome_survives_reopen_until_explicit_reconcile() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(92);
+    let owner = agent_id(/*suffix*/ 92);
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("store");
-    let current_fence = fence(21, "fence:21");
+    let current_fence = fence(/*generation*/ 21, "fence:21");
     let current = snapshot(current_fence.clone());
     let checkpoint = checkpoint(current_fence.clone());
     let executor = store
@@ -1743,7 +1743,7 @@ async fn unknown_outcome_survives_reopen_until_explicit_reconcile() {
         .expect("reopen executor");
     assert!(
         reopened
-            .rehydrate("op:unknown", &checkpoint, 0)
+            .rehydrate("op:unknown", &checkpoint, /*expected_revision*/ 0)
             .await
             .is_err()
     );
@@ -1757,7 +1757,7 @@ async fn unknown_outcome_survives_reopen_until_explicit_reconcile() {
     );
     assert_eq!(
         reopened
-            .rehydrate("op:unknown", &checkpoint, 0)
+            .rehydrate("op:unknown", &checkpoint, /*expected_revision*/ 0)
             .await
             .expect("rehydrate after reconcile")
             .status,
@@ -1768,11 +1768,11 @@ async fn unknown_outcome_survives_reopen_until_explicit_reconcile() {
 #[tokio::test]
 async fn stale_fence_and_sqlite_tamper_fail_closed() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(93);
+    let owner = agent_id(/*suffix*/ 93);
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("store");
-    let old_fence = fence(31, "fence:31");
+    let old_fence = fence(/*generation*/ 31, "fence:31");
     let current = snapshot(old_fence.clone());
     let checkpoint = checkpoint(old_fence.clone());
     let executor = store
@@ -1785,7 +1785,7 @@ async fn stale_fence_and_sqlite_tamper_fail_closed() {
         .expect("intent");
 
     let stale = store
-        .open_local_compact_executor("journal:tamper", fence(32, "fence:32"))
+        .open_local_compact_executor("journal:tamper", fence(/*generation*/ 32, "fence:32"))
         .await;
     assert!(matches!(
         stale,
@@ -1820,11 +1820,11 @@ async fn stale_fence_and_sqlite_tamper_fail_closed() {
 #[tokio::test]
 async fn compact_reopen_rejects_foreign_owner_row_sharing_journal_id() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(97);
+    let owner = agent_id(/*suffix*/ 97);
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("store");
-    let current_fence = fence(43, "fence:foreign-owner");
+    let current_fence = fence(/*generation*/ 43, "fence:foreign-owner");
     let current = snapshot(current_fence.clone());
     let checkpoint = checkpoint(current_fence.clone());
     let executor = store
@@ -1854,7 +1854,7 @@ async fn compact_reopen_rejects_foreign_owner_row_sharing_journal_id() {
     .fetch_one(&store.pool)
     .await
     .expect("previous digest");
-    let foreign_owner = agent_id(98);
+    let foreign_owner = agent_id(/*suffix*/ 98);
     sqlx::query(
         "INSERT INTO cognitive_compact_events (
             journal_id, owner_agent_id, authority_epoch, owner_epoch,
@@ -1898,7 +1898,7 @@ async fn compact_reopen_rejects_foreign_owner_row_sharing_journal_id() {
 #[tokio::test]
 async fn compact_reopen_rejects_orphan_bound_lease_head() {
     let (_temp, store, _lease, executor, current_fence, checkpoint) =
-        open_bound_executor(99, 3_600).await;
+        open_bound_executor(/*owner_number*/ 99, /*expiry_offset_seconds*/ 3_600).await;
     let current = snapshot(current_fence);
     executor
         .append_intent("op:orphan-bound", &checkpoint, &current)
@@ -1934,7 +1934,7 @@ async fn compact_reopen_rejects_orphan_bound_lease_head() {
 #[tokio::test]
 async fn bound_compact_journal_survives_terminal_lease_and_store_reopen() {
     let (temp, store, lease, executor, current_fence, checkpoint) =
-        open_bound_executor(100, 3_600).await;
+        open_bound_executor(/*owner_number*/ 100, /*expiry_offset_seconds*/ 3_600).await;
     let current = snapshot(current_fence);
     executor
         .append_intent("op:terminal-reopen", &checkpoint, &current)
@@ -1949,7 +1949,7 @@ async fn bound_compact_journal_survives_terminal_lease_and_store_reopen() {
     // The compact event remains valid historical evidence after the host has
     // explicitly terminalized the lease; reopening must not require an
     // active lease or silently discard the bound journal.
-    let reopened_store = CognitiveStore::open(&layout(&temp, &agent_id(100)))
+    let reopened_store = CognitiveStore::open(&layout(&temp, &agent_id(/*suffix*/ 100)))
         .await
         .expect("reopen store with terminal lease");
     let audit = crate::local_compact_executor::verify_local_compact_events(
@@ -1963,11 +1963,11 @@ async fn bound_compact_journal_survives_terminal_lease_and_store_reopen() {
 #[tokio::test]
 async fn compact_reopen_binds_authority_and_owner_epochs_and_rejects_legacy_nulls() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(96);
+    let owner = agent_id(/*suffix*/ 96);
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("store");
-    let current_fence = fence(41, "fence:41");
+    let current_fence = fence(/*generation*/ 41, "fence:41");
     let current = snapshot(current_fence.clone());
     let checkpoint = checkpoint(current_fence.clone());
     let executor = store
@@ -2001,7 +2001,7 @@ async fn compact_reopen_binds_authority_and_owner_epochs_and_rejects_legacy_null
     let authority_changed = store
         .open_local_compact_executor(
             "journal:fence-epochs",
-            CompactFence::new(4, 8, 41, "fence:41").expect("authority-changed fence"),
+            CompactFence::new(/*authority_epoch*/ 4, /*owner_epoch*/ 8, /*generation*/ 41, "fence:41").expect("authority-changed fence"),
         )
         .await;
     assert!(matches!(
@@ -2011,7 +2011,7 @@ async fn compact_reopen_binds_authority_and_owner_epochs_and_rejects_legacy_null
     let owner_changed = store
         .open_local_compact_executor(
             "journal:fence-epochs",
-            CompactFence::new(3, 9, 41, "fence:41").expect("owner-changed fence"),
+            CompactFence::new(/*authority_epoch*/ 3, /*owner_epoch*/ 9, /*generation*/ 41, "fence:41").expect("owner-changed fence"),
         )
         .await;
     assert!(matches!(
@@ -2045,11 +2045,11 @@ async fn compact_reopen_binds_authority_and_owner_epochs_and_rejects_legacy_null
 #[tokio::test]
 async fn rehydration_marker_tamper_fails_closed_on_restart() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(94);
+    let owner = agent_id(/*suffix*/ 94);
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("store");
-    let current_fence = fence(33, "fence:33");
+    let current_fence = fence(/*generation*/ 33, "fence:33");
     let current = snapshot(current_fence.clone());
     let checkpoint = checkpoint(current_fence.clone());
     let executor = store
@@ -2066,7 +2066,7 @@ async fn rehydration_marker_tamper_fails_closed_on_restart() {
         .await
         .expect("commit");
     executor
-        .rehydrate("op:rehydration-tamper", &checkpoint, 0)
+        .rehydrate("op:rehydration-tamper", &checkpoint, /*expected_revision*/ 0)
         .await
         .expect("rehydrate");
 

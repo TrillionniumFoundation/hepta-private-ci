@@ -112,9 +112,9 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
             .start(before.control_fence.clone(), release_v1.clone())
             .await?;
         assert_mutation_accepted(SupervisordMutation::Start, &before.control_fence, &accepted)?;
-        wait_for_release(&client, agent, &release_v1, None, &mut process_guard).await?;
+        wait_for_release(&client, agent, &release_v1, /*previous*/ None, &mut process_guard).await?;
     }
-    let dual = client.roster(16).await?;
+    let dual = client.roster(/*limit*/ 16).await?;
     ensure!(
         dual.iter().filter(|status| status.healthy).count() == 2,
         "the initial two independent agents did not become healthy: {dual:?}"
@@ -158,9 +158,9 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
             .start(before.control_fence.clone(), release_v1.clone())
             .await?;
         assert_mutation_accepted(SupervisordMutation::Start, &before.control_fence, &accepted)?;
-        wait_for_release(&client, agent, &release_v1, None, &mut process_guard).await?;
+        wait_for_release(&client, agent, &release_v1, /*previous*/ None, &mut process_guard).await?;
     }
-    let five = client.roster(16).await?;
+    let five = client.roster(/*limit*/ 16).await?;
     ensure!(
         five.len() == 5 && five.iter().all(|status| status.healthy),
         "the five-Agent fleet did not become independently healthy: {five:?}"
@@ -189,7 +189,7 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
         &stopped.control_fence,
         &accepted,
     )?;
-    wait_for_release(&client, &agents[4], &release_v1, None, &mut process_guard).await?;
+    wait_for_release(&client, &agents[4], &release_v1, /*previous*/ None, &mut process_guard).await?;
 
     let before_stop = client.snapshot(agents[3].agent_id.clone()).await?;
     let accepted = client.stop(before_stop.control_fence.clone()).await?;
@@ -206,7 +206,7 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
         &stopped.control_fence,
         &accepted,
     )?;
-    wait_for_release(&client, &agents[3], &release_v1, None, &mut process_guard).await?;
+    wait_for_release(&client, &agents[3], &release_v1, /*previous*/ None, &mut process_guard).await?;
 
     let mut peer_status_baseline =
         peer_baseline(&client, &agents[1..], "after peer stop/restart", &log_path).await?;
@@ -239,7 +239,7 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
         &accepted,
     )?;
     let mut restarted_a =
-        wait_for_release(&client, &agents[0], &release_v1, None, &mut process_guard).await?;
+        wait_for_release(&client, &agents[0], &release_v1, /*previous*/ None, &mut process_guard).await?;
     ensure!(
         require_pid(&restarted_a)? != initial_a_pid,
         "Agent A restart reused its killed process"
@@ -271,7 +271,7 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
         &concurrent_accepted,
     )?;
     restarted_a =
-        wait_for_release(&client, &agents[0], &release_v1, None, &mut process_guard).await?;
+        wait_for_release(&client, &agents[0], &release_v1, /*previous*/ None, &mut process_guard).await?;
     assert_peers_unchanged(&client, &agents[1..], &peer_status_baseline).await?;
 
     let accepted = client

@@ -670,12 +670,12 @@ mod tests {
         MemoryRevision {
             schema_version: MEMORY_CONTRACT_SCHEMA_VERSION,
             memory_id: MemoryId::for_content(&candidate_scope, b"reviewed summary"),
-            revision: RevisionStamp::new(1, b"reviewed summary"),
+            revision: RevisionStamp::new(/*revision*/ 1, b"reviewed summary"),
             scope: candidate_scope,
             provenance: MemoryProvenance {
                 source_kind: MemorySourceKind::CodexStage1Summary,
                 source_id_sha256: digest("source"),
-                source_revision: RevisionStamp::new(1, b"stage1"),
+                source_revision: RevisionStamp::new(/*revision*/ 1, b"stage1"),
                 observed_at_unix_seconds: 100,
             },
             lifecycle,
@@ -687,7 +687,7 @@ mod tests {
     fn cross_thread_recall_stays_disabled_without_an_execution_witness() {
         let candidate = revision(scope("thread-2"), MemoryLifecycle::Active);
         assert_eq!(
-            candidate.recall_eligibility(&request(RecallAuthority::SameThread), 150),
+            candidate.recall_eligibility(&request(RecallAuthority::SameThread), /*now_unix_seconds*/ 150),
             RecallEligibility::ScopeDenied
         );
 
@@ -731,23 +731,23 @@ mod tests {
             },
         );
         assert_eq!(
-            tombstoned.recall_eligibility(&same_thread, 150),
+            tombstoned.recall_eligibility(&same_thread, /*now_unix_seconds*/ 150),
             RecallEligibility::Inactive
         );
 
         let expired = revision(scope("thread-1"), MemoryLifecycle::Active);
         assert_eq!(
-            expired.recall_eligibility(&same_thread, 200),
+            expired.recall_eligibility(&same_thread, /*now_unix_seconds*/ 200),
             RecallEligibility::Expired
         );
     }
 
     #[test]
     fn limits_reject_zero_unbounded_and_incoherent_values() {
-        assert!(RecallLimits::new(0, 1, 1, 1, 1, 1, 1).is_err());
-        assert!(RecallLimits::new(1, MAX_CANDIDATES_SCANNED + 1, 1, 1, 1, 1, 1).is_err());
-        assert!(RecallLimits::new(1, 1, 2, 1, 1, 1, 1).is_err());
-        assert!(RecallLimits::new(1, 1, 1, 1, 2, 1, 1).is_err());
+        assert!(RecallLimits::new(/*max_query_bytes*/ 0, /*max_candidates_scanned*/ 1, /*max_items_per_source*/ 1, /*max_items*/ 1, /*max_item_tokens*/ 1, /*max_total_tokens*/ 1, /*max_context_window_ppm*/ 1).is_err());
+        assert!(RecallLimits::new(/*max_query_bytes*/ 1, MAX_CANDIDATES_SCANNED + 1, /*max_items_per_source*/ 1, /*max_items*/ 1, /*max_item_tokens*/ 1, /*max_total_tokens*/ 1, /*max_context_window_ppm*/ 1).is_err());
+        assert!(RecallLimits::new(/*max_query_bytes*/ 1, /*max_candidates_scanned*/ 1, /*max_items_per_source*/ 2, /*max_items*/ 1, /*max_item_tokens*/ 1, /*max_total_tokens*/ 1, /*max_context_window_ppm*/ 1).is_err());
+        assert!(RecallLimits::new(/*max_query_bytes*/ 1, /*max_candidates_scanned*/ 1, /*max_items_per_source*/ 1, /*max_items*/ 1, /*max_item_tokens*/ 2, /*max_total_tokens*/ 1, /*max_context_window_ppm*/ 1).is_err());
         assert!(RecallScorePpm::new(SCORE_SCALE_PPM + 1).is_err());
     }
 
@@ -860,20 +860,20 @@ mod tests {
         let mut ranked = [
             RankedMemoryRef {
                 memory_id: MemoryId::for_content(&candidate_scope, b"b"),
-                revision: RevisionStamp::new(1, b"b"),
-                score_ppm: RecallScorePpm::new(700_000).expect("score"),
+                revision: RevisionStamp::new(/*revision*/ 1, b"b"),
+                score_ppm: RecallScorePpm::new(/*value*/ 700_000).expect("score"),
                 source_updated_at_unix_seconds: 20,
             },
             RankedMemoryRef {
                 memory_id: MemoryId::for_content(&candidate_scope, b"high"),
-                revision: RevisionStamp::new(1, b"high"),
-                score_ppm: RecallScorePpm::new(800_000).expect("score"),
+                revision: RevisionStamp::new(/*revision*/ 1, b"high"),
+                score_ppm: RecallScorePpm::new(/*value*/ 800_000).expect("score"),
                 source_updated_at_unix_seconds: 10,
             },
             RankedMemoryRef {
                 memory_id: MemoryId::for_content(&candidate_scope, b"a"),
-                revision: RevisionStamp::new(1, b"a"),
-                score_ppm: RecallScorePpm::new(700_000).expect("score"),
+                revision: RevisionStamp::new(/*revision*/ 1, b"a"),
+                score_ppm: RecallScorePpm::new(/*value*/ 700_000).expect("score"),
                 source_updated_at_unix_seconds: 20,
             },
         ];
@@ -891,7 +891,7 @@ mod tests {
             schema_version: MEMORY_CONTRACT_SCHEMA_VERSION,
             request_id: request(RecallAuthority::SameThread).request_id,
             memory_id: memory_id.clone(),
-            revision: RevisionStamp::new(1, b"reviewed summary"),
+            revision: RevisionStamp::new(/*revision*/ 1, b"reviewed summary"),
             provenance: revision(candidate_scope, MemoryLifecycle::Active).provenance,
             rendered_content_sha256: digest("quoted content"),
             rendered_tokens: 10,

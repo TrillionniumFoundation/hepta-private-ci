@@ -94,7 +94,7 @@ async fn source(owner_id: &str) -> Source {
         expires_at_unix_seconds: now + 3600,
     };
     let current = store
-        .grant_shared_experience(&owner, &grant, 0)
+        .grant_shared_experience(&owner, &grant, /*expected_revision*/ 0)
         .await
         .unwrap();
     Source {
@@ -119,7 +119,7 @@ fn freeze(owner: &LedgerWriter, name: &str) -> DatasetSnapshotReceiptV3 {
         LearningEvidenceRoleV1::Evaluator,
         &payload,
     );
-    owner.freeze_dataset(plan, &evidence, 50).unwrap()
+    owner.freeze_dataset(plan, &evidence, /*now*/ 50).unwrap()
 }
 
 struct Experiment {
@@ -145,12 +145,12 @@ impl Experiment {
                 &decision_signing_payload_v2(&request).unwrap(),
             );
             let head = owner.witness_frontier().unwrap().anchor.chain_digest;
-            let receipt = owner.append_decision(head, request, &evidence, 50).unwrap();
+            let receipt = owner.append_decision(head, request, &evidence, /*now*/ 50).unwrap();
             let mut result = outcome(
                 &format!("{label}.result"),
                 &format!("{label}.outcome"),
-                None,
-                0,
+                /*predecessor*/ None,
+                /*value*/ 0,
             );
             result.episode_id = id(&format!("{label}.episode"));
             let evidence = sign(
@@ -160,12 +160,12 @@ impl Experiment {
                 &outcome_signing_payload_v2(&result),
             );
             owner
-                .append_outcome(receipt.chain_digest, result, &evidence, 50)
+                .append_outcome(receipt.chain_digest, result, &evidence, /*now*/ 50)
                 .unwrap();
         }
         let dataset = freeze(&owner, "frozen.training");
         let records = owner
-            .read_dataset_records(&dataset, 50)
+            .read_dataset_records(&dataset, /*now*/ 50)
             .unwrap()
             .into_iter()
             .cloned()
@@ -210,7 +210,7 @@ impl Experiment {
             &self.records,
             self.owner.verifier(),
             signed,
-            50,
+            /*now*/ 50,
         )
     }
 }
@@ -318,14 +318,14 @@ async fn actual_replay_revision_scope_consumer_and_owner_are_exact() {
             &experiment.records,
             experiment.owner.verifier(),
             &experiment.signed,
-            50
+            /*now*/ 50
         )
         .is_err()
     );
     source.grant.expires_at_unix_seconds -= 10;
     let renewed = source
         .store
-        .grant_shared_experience(&source.owner, &source.grant, 1)
+        .grant_shared_experience(&source.owner, &source.grant, /*expected_revision*/ 1)
         .await
         .unwrap();
     assert!(
@@ -343,7 +343,7 @@ async fn actual_replay_revision_scope_consumer_and_owner_are_exact() {
     };
     let other = source
         .store
-        .grant_shared_experience(&source.owner, &other_scope, 0)
+        .grant_shared_experience(&source.owner, &other_scope, /*expected_revision*/ 0)
         .await
         .unwrap();
     assert!(experiment.verify(&other, &experiment.signed).is_err());
@@ -351,7 +351,7 @@ async fn actual_replay_revision_scope_consumer_and_owner_are_exact() {
     recall.purpose = SharedExperiencePurposeV1::Recall;
     let recall = source
         .store
-        .grant_shared_experience(&source.owner, &recall, 0)
+        .grant_shared_experience(&source.owner, &recall, /*expected_revision*/ 0)
         .await
         .unwrap();
     assert!(experiment.verify(&recall, &experiment.signed).is_err());
@@ -484,7 +484,7 @@ async fn valid_signatures_cannot_borrow_a_changed_generator_identity() {
                         LearningEvidenceRoleV1::Generator,
                         &row.evidence,
                         &decision_replay_binding_payload_v1(&row.binding).unwrap(),
-                        50,
+                        /*now*/ 50,
                     )
                     .unwrap();
             }
@@ -497,7 +497,7 @@ async fn valid_signatures_cannot_borrow_a_changed_generator_identity() {
                 &experiment.records,
                 &verifier,
                 &signed,
-                50
+                /*now*/ 50
             )
             .is_err()
         );

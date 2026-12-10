@@ -56,7 +56,7 @@ fn thread(wrong_scope: bool) -> Value {
     json!({"id":"thread-1","sessionId":"tree-1","preview":"fixture chat","ephemeral":false,"projectId":if wrong_scope {"other"} else {"project-1"},"modelProvider":"fixture","createdAt":1,"updatedAt":1,"status":{"type":"idle"},"cwd":"/fixture","cliVersion":"fixture","source":"appServer","threadSource":"hepta-ui-chat","turns":[]})
 }
 fn resumed() -> Value {
-    json!({"thread":thread(false),"model":"fixture","modelProvider":"fixture","cwd":"/fixture","approvalPolicy":"on-request","approvalsReviewer":"user","sandbox":{"type":"readOnly","networkAccess":false}})
+    json!({"thread":thread(/*wrong_scope*/ false),"model":"fixture","modelProvider":"fixture","cwd":"/fixture","approvalPolicy":"on-request","approvalsReviewer":"user","sandbox":{"type":"readOnly","networkAccess":false}})
 }
 fn turn() -> Value {
     json!({"id":"turn-1","items":[],"status":"inProgress"})
@@ -216,11 +216,11 @@ impl Fixture {
     }
     async fn connect(&self, session: &str) -> Result<AgentChatSession> {
         AgentChatSession::connect(
-            MatrixAgentdConnectArgs::new(self.socket.clone(), agent(), 7, "fixture"),
+            MatrixAgentdConnectArgs::new(self.socket.clone(), agent(), /*spawn_generation*/ 7, "fixture"),
             "project-1".into(),
             AbsolutePathBuf::from_absolute_path("/fixture").unwrap(),
             session.into(),
-            11,
+            /*connection_generation*/ 11,
         )
         .await
     }

@@ -550,33 +550,33 @@ mod tests {
             schema_version: 1,
             quarantine_revision: 11,
             operation_id: "operation:original".to_string(),
-            source_admission_sha256: digest(1),
-            request_sha256: digest(2),
-            payload_sha256: digest(3),
-            local_dispatch_sha256: digest(4),
+            source_admission_sha256: digest(/*byte*/ 1),
+            request_sha256: digest(/*byte*/ 2),
+            payload_sha256: digest(/*byte*/ 3),
+            local_dispatch_sha256: digest(/*byte*/ 4),
             local_dispatch_revision: 7,
             agent_run_id: "run:one".to_string(),
             agent_revision: 9,
-            agent_dispatch_sha256: digest(4),
+            agent_dispatch_sha256: digest(/*byte*/ 4),
             authority_epoch: 12,
             revocation_revision: 18,
-            revocation_head_sha256: digest(5),
-            authority_witness_sha256: digest(6),
+            revocation_head_sha256: digest(/*byte*/ 5),
+            authority_witness_sha256: digest(/*byte*/ 6),
             agent_generation: 3,
             app_server_session_id: "session:one".to_string(),
             app_server_version: "app-server-test".to_string(),
-            codex_home_sha256: digest(7),
+            codex_home_sha256: digest(/*byte*/ 7),
             connection_id: 55,
             thread_id: "thread:one".to_string(),
             turn_id: Some("turn:one".to_string()),
             client_user_message_id: "message:one".to_string(),
-            user_input_sha256: digest(8),
+            user_input_sha256: digest(/*byte*/ 8),
             model_id: "model:test".to_string(),
             provider_id: "provider:test".to_string(),
             first_unknown_unix_ms: 1_000,
             last_reconciled_unix_ms: 2_000,
             reconciliation_attempts: 4,
-            evidence_sha256: BTreeSet::from([digest(9), digest(10)]),
+            evidence_sha256: BTreeSet::from([digest(/*byte*/ 9), digest(/*byte*/ 10)]),
             reason_code: "HISTORY_UNAVAILABLE".to_string(),
             redacted_diagnostic: "original App Server history unavailable".to_string(),
         }
@@ -590,8 +590,8 @@ mod tests {
             QuarantineResolutionDispositionV1::TerminalObserved => (
                 Some(QuarantineTerminalEvidenceV1 {
                     outcome: QuarantineTerminalOutcomeV1::Succeeded,
-                    response_sha256: digest(11),
-                    correlation_sha256: digest(12),
+                    response_sha256: digest(/*byte*/ 11),
+                    correlation_sha256: digest(/*byte*/ 12),
                 }),
                 None,
             ),
@@ -600,11 +600,11 @@ mod tests {
                 None,
                 Some(NewOperationConstraintsV1 {
                     operation_id: "operation:new".to_string(),
-                    request_sha256: digest(13),
+                    request_sha256: digest(/*byte*/ 13),
                     not_before_unix_ms: 1_100,
                     maximum_attempts: 1,
-                    provider_idempotency_key_sha256: digest(14),
-                    compensation_prerequisite_sha256: Some(digest(15)),
+                    provider_idempotency_key_sha256: digest(/*byte*/ 14),
+                    compensation_prerequisite_sha256: Some(digest(/*byte*/ 15)),
                 }),
             ),
         };
@@ -620,7 +620,7 @@ mod tests {
             evidence_set_sha256: quarantine.evidence_set_sha256().unwrap(),
             authority_epoch: quarantine.authority_epoch,
             resolution_sequence: 1042,
-            nonce: digest(16),
+            nonce: digest(/*byte*/ 16),
             not_before_unix_ms: 1_000,
             expires_at_unix_ms: 60_000,
             disposition,
@@ -648,8 +648,8 @@ mod tests {
         QuarantineResolutionVerifier::new(
             "independent-quarantine-authority".to_string(),
             key.verifying_key().to_bytes(),
-            12,
-            1000,
+            /*authority_epoch*/ 12,
+            /*resolution_sequence*/ 1000,
             BTreeSet::new(),
         )
         .unwrap()
@@ -667,14 +667,14 @@ mod tests {
             ),
         );
         let mut verifier = verifier(&key);
-        let verified = verifier.verify(&signed, &quarantine, 2_000).unwrap();
+        let verified = verifier.verify(&signed, &quarantine, /*now_unix_ms*/ 2_000).unwrap();
         assert_eq!(
             verified.resolution().disposition,
             QuarantineResolutionDispositionV1::TerminalObserved
         );
         assert_eq!(verifier.frontier().resolution_sequence, 1042);
         assert!(matches!(
-            verifier.verify(&signed, &quarantine, 2_000),
+            verifier.verify(&signed, &quarantine, /*now_unix_ms*/ 2_000),
             Err(QuarantineProtocolError::ResolutionRollback)
         ));
     }
@@ -690,7 +690,7 @@ mod tests {
         proposal.quarantine_revision += 1;
         let wrong_revision = signed(&key, proposal);
         assert!(matches!(
-            verifier(&key).verify(&wrong_revision, &quarantine, 2_000),
+            verifier(&key).verify(&wrong_revision, &quarantine, /*now_unix_ms*/ 2_000),
             Err(QuarantineProtocolError::QuarantineBindingMismatch)
         ));
 
@@ -703,7 +703,7 @@ mod tests {
             ),
         );
         assert!(matches!(
-            verifier(&key).verify(&forged, &quarantine, 2_000),
+            verifier(&key).verify(&forged, &quarantine, /*now_unix_ms*/ 2_000),
             Err(QuarantineProtocolError::InvalidSignature)
         ));
     }
@@ -720,7 +720,7 @@ mod tests {
             ),
         );
         let mut verifier = verifier(&key);
-        verifier.verify(&first, &quarantine, 2_000).unwrap();
+        verifier.verify(&first, &quarantine, /*now_unix_ms*/ 2_000).unwrap();
         let mut second = resolution(
             &quarantine,
             QuarantineResolutionDispositionV1::AbandonWithoutReplay,
@@ -729,7 +729,7 @@ mod tests {
         second.resolution_sequence = 1043;
         let second = signed(&key, second);
         assert!(matches!(
-            verifier.verify(&second, &quarantine, 2_000),
+            verifier.verify(&second, &quarantine, /*now_unix_ms*/ 2_000),
             Err(QuarantineProtocolError::NonceReplay)
         ));
     }

@@ -51,7 +51,7 @@ pub(crate) fn admitted_registry(
     u64,
 ) {
     let mut registry =
-        DurablePromptRegistry::open_state_dir(root, 64).expect("open durable registry");
+        DurablePromptRegistry::open_state_dir(root, /*maximum_records*/ 64).expect("open durable registry");
     let factor = PromptFactor {
         factor_id: id("factor:verify"),
         proposer_id: id("proposer:1"),
@@ -152,7 +152,7 @@ pub(crate) fn admitted_registry(
         &realization_actor,
         realization_scope,
         &realization,
-        None,
+        /*supersedes_realization_id*/ None,
     )
     .expect("realization authority binding");
     let realization_grant = FinalUseGrant {
@@ -184,7 +184,7 @@ pub(crate) fn admitted_registry(
             realization_scope,
             realization,
             payload.to_vec(),
-            None,
+            /*supersedes_realization_id*/ None,
         )
         .expect("register actual payload through final-use authority");
     (registry, tuple, authority, signing_key, now)
@@ -263,7 +263,7 @@ fn exercised_registry_payload_is_the_exact_context_attachment_input() {
     let root = temporary.path().join("prompt-registry");
     let payload = b"Inspect evidence before mutation.";
     let (registry, tuple, _authority, _signing_key, _grant_now) = admitted_registry(&root, payload);
-    let selected = canonical_selection(&registry, &tuple, 100);
+    let selected = canonical_selection(&registry, &tuple, /*now*/ 100);
 
     let output = compile_prompt_registry_v2(
         &registry,
@@ -358,7 +358,7 @@ fn revocation_after_exercise_prevents_delivery_of_the_selected_realization() {
     let root = temporary.path().join("prompt-registry-revocation");
     let (mut registry, tuple, authority, signing_key, grant_now) =
         admitted_registry(&root, b"Bound instruction");
-    let selected = canonical_selection(&registry, &tuple, 100);
+    let selected = canonical_selection(&registry, &tuple, /*now*/ 100);
 
     let factor = registry
         .registry()
@@ -439,7 +439,7 @@ fn compiler_rejects_registry_and_context_model_drift() {
     let root = temporary.path().join("prompt-registry-model-drift");
     let (registry, tuple, _authority, _signing_key, _grant_now) =
         admitted_registry(&root, b"Bound instruction");
-    let selected = canonical_selection(&registry, &tuple, 100);
+    let selected = canonical_selection(&registry, &tuple, /*now*/ 100);
 
     let error = compile_prompt_registry_v2(
         &registry,

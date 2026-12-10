@@ -151,8 +151,8 @@ impl Fixture {
             owner_evidence_set_digest,
             generator_coverage_digest: coverage.coverage_digest,
             window,
-            baseline_generation: generation(10),
-            candidate_generation: generation(11),
+            baseline_generation: generation(/*value*/ 10),
+            candidate_generation: generation(/*value*/ 11),
             dataset_digest,
             update_rule_digest: digest("update-rule"),
             modulator_digest: digest("modulator"),
@@ -280,27 +280,27 @@ impl Fixture {
 
     fn request(&self) -> ParameterPlasticityProductRequestV1 {
         let generator_attestation = self.sign(
-            0,
+            /*signer*/ 0,
             LearningEvidenceRoleV1::Generator,
             &parameter_generator_signing_payload_v3(&self.generated),
         );
         let admission_attestation = self.sign(
-            1,
+            /*signer*/ 1,
             LearningEvidenceRoleV1::Observer,
             &plasticity_admission_signing_payload_v1(&self.admission),
         );
         let coverage_attestation = self.sign(
-            1,
+            /*signer*/ 1,
             LearningEvidenceRoleV1::Observer,
             &generator_coverage_signing_payload_v1(&self.coverage),
         );
         let generator_plan = self.sign(
-            0,
+            /*signer*/ 0,
             LearningEvidenceRoleV1::Generator,
             self.bundle.frozen_plan.plan_digest.as_array(),
         );
         let evaluator_bundle = self.sign(
-            2,
+            /*signer*/ 2,
             LearningEvidenceRoleV1::Evaluator,
             &evaluation_signing_payload_v2(&self.bundle, &self.roles).expect("evaluation payload"),
         );
@@ -350,17 +350,17 @@ impl Fixture {
         admission.generator_digest = generated.generator_digest;
         admission.generator_coverage_digest = coverage.coverage_digest;
         let generator_attestation = self.sign(
-            0,
+            /*signer*/ 0,
             LearningEvidenceRoleV1::Generator,
             &parameter_generator_signing_payload_v3(&generated),
         );
         let admission_attestation = self.sign(
-            1,
+            /*signer*/ 1,
             LearningEvidenceRoleV1::Observer,
             &plasticity_admission_signing_payload_v1(&admission),
         );
         let coverage_attestation = self.sign(
-            1,
+            /*signer*/ 1,
             LearningEvidenceRoleV1::Observer,
             &generator_coverage_signing_payload_v1(&coverage),
         );
@@ -371,7 +371,7 @@ impl Fixture {
         )
         .expect("terminal payload");
         let no_change_attestation =
-            self.sign(2, LearningEvidenceRoleV1::Evaluator, &terminal_payload);
+            self.sign(/*signer*/ 2, LearningEvidenceRoleV1::Evaluator, &terminal_payload);
 
         ParameterPlasticityProductRequestV1 {
             proposal_id: id("plasticity-proposal:no-change"),
@@ -417,15 +417,15 @@ fn writer() -> AnchoredPlasticityWriterV1 {
     AnchoredPlasticityWriterV1::bootstrap_new(
         tempfile().expect("tempfile"),
         digest("plasticity-registry-scope"),
-        17,
-        32,
+        /*writer_fence*/ 17,
+        /*maximum_records*/ 32,
     )
     .expect("writer")
 }
 
 #[test]
 fn authenticated_product_path_generates_evaluates_appends_and_commits_anchor() {
-    let fixture = Fixture::new(false);
+    let fixture = Fixture::new(/*evaluator_controller_collision*/ false);
     let mut writer = writer();
     let mut anchor_committer = AnchorCommitter {
         accept: true,
@@ -436,7 +436,7 @@ fn authenticated_product_path_generates_evaluates_appends_and_commits_anchor() {
         &fixture.verifier,
         &mut writer,
         &mut anchor_committer,
-        50,
+        /*now*/ 50,
     )
     .expect("authenticated proposal");
 
@@ -467,7 +467,7 @@ fn authenticated_product_path_generates_evaluates_appends_and_commits_anchor() {
 
 #[test]
 fn no_admissible_update_is_independently_attested_and_durably_recorded() {
-    let fixture = Fixture::new(false);
+    let fixture = Fixture::new(/*evaluator_controller_collision*/ false);
     let mut writer = writer();
     let mut anchor_committer = AnchorCommitter {
         accept: true,
@@ -478,7 +478,7 @@ fn no_admissible_update_is_independently_attested_and_durably_recorded() {
         &fixture.verifier,
         &mut writer,
         &mut anchor_committer,
-        50,
+        /*now*/ 50,
     )
     .expect("durable no-change disposition");
 
@@ -504,7 +504,7 @@ fn no_admissible_update_is_independently_attested_and_durably_recorded() {
 
 #[test]
 fn durable_v2_evaluation_digest_binds_governed_admission_context() {
-    let fixture = Fixture::new(false);
+    let fixture = Fixture::new(/*evaluator_controller_collision*/ false);
 
     let mut first_writer = writer();
     let mut first_anchor = AnchorCommitter {
@@ -516,7 +516,7 @@ fn durable_v2_evaluation_digest_binds_governed_admission_context() {
         &fixture.verifier,
         &mut first_writer,
         &mut first_anchor,
-        50,
+        /*now*/ 50,
     )
     .expect("first governed proposal");
 
@@ -532,12 +532,12 @@ fn durable_v2_evaluation_digest_binds_governed_admission_context() {
     .expect("changed coverage");
     changed_request.admission.generator_coverage_digest = changed_request.coverage.coverage_digest;
     changed_request.coverage_attestation = fixture.sign(
-        1,
+        /*signer*/ 1,
         LearningEvidenceRoleV1::Observer,
         &generator_coverage_signing_payload_v1(&changed_request.coverage),
     );
     changed_request.admission_attestation = fixture.sign(
-        1,
+        /*signer*/ 1,
         LearningEvidenceRoleV1::Observer,
         &plasticity_admission_signing_payload_v1(&changed_request.admission),
     );
@@ -551,7 +551,7 @@ fn durable_v2_evaluation_digest_binds_governed_admission_context() {
         &fixture.verifier,
         &mut second_writer,
         &mut second_anchor,
-        50,
+        /*now*/ 50,
     )
     .expect("second governed proposal");
 
@@ -562,7 +562,7 @@ fn durable_v2_evaluation_digest_binds_governed_admission_context() {
 
 #[test]
 fn product_path_rejects_tampered_frontier_witness() {
-    let fixture = Fixture::new(false);
+    let fixture = Fixture::new(/*evaluator_controller_collision*/ false);
     let mut request = fixture.request();
     request.admission.artifact_registry_head_digest = digest("tampered-head");
     let mut writer = writer();
@@ -575,7 +575,7 @@ fn product_path_rejects_tampered_frontier_witness() {
         &fixture.verifier,
         &mut writer,
         &mut anchor_committer,
-        50,
+        /*now*/ 50,
     );
     assert!(matches!(
         result,
@@ -588,7 +588,7 @@ fn product_path_rejects_tampered_frontier_witness() {
 
 #[test]
 fn product_path_rejects_generator_evaluator_controller_collision() {
-    let fixture = Fixture::new(true);
+    let fixture = Fixture::new(/*evaluator_controller_collision*/ true);
     let mut writer = writer();
     let mut anchor_committer = AnchorCommitter {
         accept: true,
@@ -599,7 +599,7 @@ fn product_path_rejects_generator_evaluator_controller_collision() {
         &fixture.verifier,
         &mut writer,
         &mut anchor_committer,
-        50,
+        /*now*/ 50,
     );
     assert!(matches!(
         result,
@@ -623,7 +623,7 @@ fn product_path_rejects_observer_evaluator_controller_collision() {
         &fixture.verifier,
         &mut writer,
         &mut anchor_committer,
-        50,
+        /*now*/ 50,
     );
     assert!(matches!(
         result,
@@ -636,7 +636,7 @@ fn product_path_rejects_observer_evaluator_controller_collision() {
 
 #[test]
 fn anchor_commit_failure_poison_writer_after_durable_append() {
-    let fixture = Fixture::new(false);
+    let fixture = Fixture::new(/*evaluator_controller_collision*/ false);
     let mut writer = writer();
     let mut anchor_committer = AnchorCommitter::default();
     let result = propose_authenticated_parameter_plasticity_v1(
@@ -644,7 +644,7 @@ fn anchor_commit_failure_poison_writer_after_durable_append() {
         &fixture.verifier,
         &mut writer,
         &mut anchor_committer,
-        50,
+        /*now*/ 50,
     );
     assert!(matches!(
         result,

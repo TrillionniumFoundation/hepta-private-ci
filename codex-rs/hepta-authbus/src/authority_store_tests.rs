@@ -40,7 +40,7 @@ async fn store() -> (TempDir, AuthBusAuthorityStore) {
 async fn authorization_is_revision_bound_and_explicit_deny_grants_no_authority() {
     let (_root, store) = store().await;
     let created = store
-        .create_policy(policy(PolicyEffect::Allow), sample(1, 1_100))
+        .create_policy(policy(PolicyEffect::Allow), sample(/*revision*/ 1, /*wall_time_ms*/ 1_100))
         .await
         .expect("create policy");
     assert_eq!(created.revision, 1);
@@ -51,7 +51,7 @@ async fn authorization_is_revision_bound_and_explicit_deny_grants_no_authority()
             &created.action,
             created.scope_digest,
             /*policy_revision*/ 1,
-            sample(2, 1_200),
+            sample(/*revision*/ 2, /*wall_time_ms*/ 1_200),
         )
         .await
         .expect("allow decision");
@@ -62,7 +62,7 @@ async fn authorization_is_revision_bound_and_explicit_deny_grants_no_authority()
         .replace_policy(
             policy(PolicyEffect::Deny),
             /*expected_revision*/ 1,
-            sample(3, 1_300),
+            sample(/*revision*/ 3, /*wall_time_ms*/ 1_300),
         )
         .await
         .expect("replace policy");
@@ -74,7 +74,7 @@ async fn authorization_is_revision_bound_and_explicit_deny_grants_no_authority()
                 &replaced.action,
                 replaced.scope_digest,
                 /*policy_revision*/ 1,
-                sample(4, 1_400),
+                sample(/*revision*/ 4, /*wall_time_ms*/ 1_400),
             )
             .await,
         Err(AuthBusAuthorityError::StalePolicyRevision)
@@ -85,7 +85,7 @@ async fn authorization_is_revision_bound_and_explicit_deny_grants_no_authority()
             &replaced.action,
             replaced.scope_digest,
             /*policy_revision*/ 2,
-            sample(4, 1_400),
+            sample(/*revision*/ 4, /*wall_time_ms*/ 1_400),
         )
         .await
         .expect("deny decision");
@@ -97,7 +97,7 @@ async fn authorization_is_revision_bound_and_explicit_deny_grants_no_authority()
         .revoke_policy(
             &replaced.policy_id,
             /*expected_revision*/ 2,
-            sample(5, 1_500),
+            sample(/*revision*/ 5, /*wall_time_ms*/ 1_500),
         )
         .await
         .expect("revoke policy");
@@ -110,7 +110,7 @@ async fn authorization_is_revision_bound_and_explicit_deny_grants_no_authority()
                 &revoked.action,
                 revoked.scope_digest,
                 /*policy_revision*/ 3,
-                sample(6, 1_600),
+                sample(/*revision*/ 6, /*wall_time_ms*/ 1_600),
             )
             .await,
         Err(AuthBusAuthorityError::PolicyUnavailable)
@@ -124,7 +124,7 @@ async fn trusted_time_floor_survives_reopen_and_failed_authorization() {
     let store = AuthBusAuthorityStore::open(&path)
         .await
         .expect("open authority store");
-    let first = sample(10, 2_000);
+    let first = sample(/*revision*/ 10, /*wall_time_ms*/ 2_000);
     store
         .observe_time(first.clone())
         .await
@@ -138,7 +138,7 @@ async fn trusted_time_floor_survives_reopen_and_failed_authorization() {
         store.last_trusted_time().await.expect("read time"),
         Some(first)
     );
-    let missing = sample(11, 2_100);
+    let missing = sample(/*revision*/ 11, /*wall_time_ms*/ 2_100);
     assert!(matches!(
         store
             .authorize(
@@ -156,7 +156,7 @@ async fn trusted_time_floor_survives_reopen_and_failed_authorization() {
         Some(missing)
     );
     assert!(matches!(
-        store.observe_time(sample(12, 2_099)).await,
+        store.observe_time(sample(/*revision*/ 12, /*wall_time_ms*/ 2_099)).await,
         Err(AuthBusAuthorityError::ClockRollback)
     ));
 }

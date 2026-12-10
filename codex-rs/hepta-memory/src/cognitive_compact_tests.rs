@@ -45,15 +45,15 @@ use crate::shadow_intuition_decide;
 use crate::shadow_neuron_propose;
 
 fn fence() -> CompactFence {
-    CompactFence::new(3, 8, 19, "fence:19").expect("valid fence")
+    CompactFence::new(/*authority_epoch*/ 3, /*owner_epoch*/ 8, /*generation*/ 19, "fence:19").expect("valid fence")
 }
 
 fn snapshot() -> CompactParentSnapshot {
     CompactParentSnapshot::new(
         "ctx:local-development",
-        20,
-        30,
-        7,
+        /*parent_event_start*/ 20,
+        /*parent_event_end*/ 30,
+        /*expected_parent_revision*/ 7,
         Sha256Digest::for_bytes(b"parent-state"),
         fence(),
     )
@@ -69,12 +69,12 @@ fn summary() -> CompactSummaryReceipt {
 }
 
 fn loss_report() -> CompactLossReport {
-    CompactLossReport::new(vec!["event:29".to_string()], 1, Vec::new(), 0)
+    CompactLossReport::new(vec!["event:29".to_string()], /*omitted_span_count*/ 1, Vec::new(), /*semantic_loss_score_ppm*/ 0)
         .expect("valid loss report")
 }
 
 fn checkpoint() -> CompactCheckpoint {
-    let protected = CompactProtectedRef::new("approval:1", "approval", true)
+    let protected = CompactProtectedRef::new("approval:1", "approval", /*required*/ true)
         .expect("valid protected reference");
     CompactCheckpoint::new(
         "ctxcp:local-development",
@@ -82,7 +82,7 @@ fn checkpoint() -> CompactCheckpoint {
         vec![protected],
         summary(),
         loss_report(),
-        0,
+        /*checkpoint_revision*/ 0,
     )
     .expect("valid checkpoint")
 }
@@ -108,7 +108,7 @@ fn deserialized_lease_identity_is_recomputed_before_compact_use() {
     let mut digest_tampered = checkpoint();
     digest_tampered.lease.lease_sha256 = Sha256Digest::for_bytes(b"tampered");
     assert!(matches!(
-        digest_tampered.rehydration_plan(0),
+        digest_tampered.rehydration_plan(/*expected_revision*/ 0),
         Err(CognitiveCompactError::Invalid { message })
             if message.contains("lease digest")
     ));
@@ -116,7 +116,7 @@ fn deserialized_lease_identity_is_recomputed_before_compact_use() {
     let mut id_tampered = checkpoint();
     id_tampered.lease.lease_id.push_str(":tampered");
     assert!(matches!(
-        id_tampered.rehydration_plan(0),
+        id_tampered.rehydration_plan(/*expected_revision*/ 0),
         Err(CognitiveCompactError::Invalid { message })
             if message.contains("lease id")
     ));
@@ -168,7 +168,7 @@ fn compact_commit_validation_fences_parent_cas_and_generation() {
 #[tokio::test]
 async fn qualification_h5_h6_typed_handoff_rejects_stale_fenced_postcondition() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(92);
+    let owner = agent_id(/*suffix*/ 92);
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("open Agent-local store");
@@ -188,8 +188,8 @@ async fn qualification_h5_h6_typed_handoff_rejects_stale_fenced_postcondition() 
         sample_count: 2,
         baseline_bps: 6_500,
         features: vec![
-            NeuronFeature::new("retrieval_signal", 8_000).expect("feature"),
-            NeuronFeature::new("freshness_signal", 9_000).expect("feature"),
+            NeuronFeature::new("retrieval_signal", /*value_bps*/ 8_000).expect("feature"),
+            NeuronFeature::new("freshness_signal", /*value_bps*/ 9_000).expect("feature"),
         ],
     };
     let h5_proposal = match shadow_neuron_propose(&h5_input, NeuronParameter::RetrievalWeightBps)
@@ -217,9 +217,9 @@ async fn qualification_h5_h6_typed_handoff_rejects_stale_fenced_postcondition() 
             IntuitionCandidate::new(
                 h5_proposal.proposal_id.as_str(),
                 h5_proposal.confidence_bps,
-                1_000,
+                /*risk_bps*/ 1_000,
                 vec![IntuitionMode::SuggestOnly],
-                true,
+                /*evidence_ready*/ true,
             )
             .expect("H6 candidate"),
         ],
@@ -257,22 +257,22 @@ async fn qualification_h5_h6_typed_handoff_rejects_stale_fenced_postcondition() 
         action.clone(),
         PolicyPhase::Admission,
         GovernanceMode::Shadow,
-        PolicyStamp::new("h5-h6-shadow-policy", 1, b"no-runtime-effect:v1"),
+        PolicyStamp::new("h5-h6-shadow-policy", /*revision*/ 1, b"no-runtime-effect:v1"),
         GovernanceDecision::NotEvaluated,
     );
-    let receipt = GovernanceReceipt::new(admission, None, false, HandlerOutcome::Aborted);
+    let receipt = GovernanceReceipt::new(admission, /*authorization*/ None, /*host_accepted*/ false, HandlerOutcome::Aborted);
     assert_eq!(receipt.action_id, action.action_id);
     assert!(!receipt.host_accepted);
     assert!(matches!(receipt.outcome, HandlerOutcome::Aborted));
 
     // The H6 receipt digest is the summary/postcondition payload.  A matching
     // owner/generation fence accepts it; either rollover rejects it as stale.
-    let fence = CompactFence::new(11, 23, 7, "h5-h6-owner-fence").expect("fence");
+    let fence = CompactFence::new(/*authority_epoch*/ 11, /*owner_epoch*/ 23, /*generation*/ 7, "h5-h6-owner-fence").expect("fence");
     let parent = CompactParentSnapshot::new(
         "ctx:h5-h6-postcondition",
-        1,
-        2,
-        4,
+        /*parent_event_start*/ 1,
+        /*parent_event_end*/ 2,
+        /*expected_parent_revision*/ 4,
         Sha256Digest::for_bytes(&handoff_bytes),
         fence,
     )
@@ -286,8 +286,8 @@ async fn qualification_h5_h6_typed_handoff_rejects_stale_fenced_postcondition() 
             Sha256Digest::for_bytes(b"h5-h6-model-receipt"),
             h5_input.policy_digest.clone(),
         ),
-        CompactLossReport::new(Vec::new(), 0, Vec::new(), 0).expect("loss report"),
-        4,
+        CompactLossReport::new(Vec::new(), /*omitted_span_count*/ 0, Vec::new(), /*semantic_loss_score_ppm*/ 0).expect("loss report"),
+        /*checkpoint_revision*/ 4,
     )
     .expect("postcondition");
     assert_eq!(
@@ -301,7 +301,7 @@ async fn qualification_h5_h6_typed_handoff_rejects_stale_fenced_postcondition() 
     );
     assert_eq!(
         runtime
-            .post_compact(&checkpoint, 4)
+            .post_compact(&checkpoint, /*expected_revision*/ 4)
             .expect("visible postcondition plan")
             .status,
         RehydrationStatus::NotStarted
@@ -335,13 +335,13 @@ async fn qualification_h5_h6_typed_handoff_rejects_stale_fenced_postcondition() 
 fn post_hook_returns_visible_rehydration_plan_and_checks_revision() {
     let checkpoint = checkpoint();
     let plan = checkpoint
-        .rehydration_plan(0)
+        .rehydration_plan(/*expected_revision*/ 0)
         .expect("matching checkpoint revision");
     assert_eq!(plan.checkpoint_id, "ctxcp:local-development");
     assert_eq!(plan.protected_refs.len(), 1);
     assert_eq!(plan.status, RehydrationStatus::NotStarted);
     assert_eq!(
-        checkpoint.rehydration_plan(1),
+        checkpoint.rehydration_plan(/*expected_revision*/ 1),
         Err(CognitiveCompactError::RevisionMismatch {
             expected: 1,
             actual: 0,
@@ -362,12 +362,12 @@ fn summary_fact_admission_and_protected_loss_are_rejected() {
             Vec::new(),
             fact_admitting_summary,
             loss_report(),
-            0,
+            /*checkpoint_revision*/ 0,
         ),
         Err(CognitiveCompactError::SummaryFactAdmission)
     );
 
-    let lost_refs = CompactLossReport::new(Vec::new(), 0, vec!["approval:1".to_string()], 0)
+    let lost_refs = CompactLossReport::new(Vec::new(), /*omitted_span_count*/ 0, vec!["approval:1".to_string()], /*semantic_loss_score_ppm*/ 0)
         .expect("loss report is structurally valid");
     assert_eq!(
         CompactCheckpoint::new(
@@ -376,7 +376,7 @@ fn summary_fact_admission_and_protected_loss_are_rejected() {
             Vec::new(),
             summary(),
             lost_refs,
-            0,
+            /*checkpoint_revision*/ 0,
         ),
         Err(CognitiveCompactError::ProtectedReferenceLoss)
     );
@@ -385,7 +385,7 @@ fn summary_fact_admission_and_protected_loss_are_rejected() {
 #[tokio::test]
 async fn available_runtime_hooks_are_read_only_for_the_cognitive_store() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(91);
+    let owner = agent_id(/*suffix*/ 91);
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("open cognitive store");
@@ -397,7 +397,7 @@ async fn available_runtime_hooks_are_read_only_for_the_cognitive_store() {
     let lease = runtime.pre_compact(snapshot()).expect("pre hook");
     let mut checkpoint = checkpoint();
     checkpoint.lease = lease;
-    let plan = runtime.post_compact(&checkpoint, 0).expect("post hook");
+    let plan = runtime.post_compact(&checkpoint, /*expected_revision*/ 0).expect("post hook");
     assert_eq!(plan.status, RehydrationStatus::NotStarted);
     assert_eq!(
         runtime
@@ -425,7 +425,7 @@ async fn available_runtime_hooks_are_read_only_for_the_cognitive_store() {
 fn unavailable_runtime_keeps_hook_error_sanitized() {
     let runtime = CognitiveRuntime::Unavailable(CognitiveUnavailableReason::StorageUnavailable);
     assert_eq!(
-        runtime.post_compact(&checkpoint(), 0),
+        runtime.post_compact(&checkpoint(), /*expected_revision*/ 0),
         Err(CognitiveCompactError::RuntimeUnavailable {
             reason: CognitiveUnavailableReason::StorageUnavailable,
         })

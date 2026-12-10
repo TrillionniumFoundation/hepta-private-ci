@@ -32,7 +32,7 @@ fn intent(payload: &[u8]) -> OperationIntentV1 {
         expected_predecessor: None,
         destination: stable_id("automation.taskflow"),
         payload_digest: Digest32::of_bytes(payload),
-        owner_generation: generation(1),
+        owner_generation: generation(/*value*/ 1),
     }
 }
 
@@ -117,7 +117,7 @@ async fn expired_safe_lease_can_be_taken_over_by_higher_generation() {
         .claim_next(
             &operation.destination,
             &stable_id("worker:one"),
-            generation(1),
+            generation(/*value*/ 1),
             Duration::from_millis(1),
         )
         .await
@@ -128,14 +128,14 @@ async fn expired_safe_lease_can_be_taken_over_by_higher_generation() {
         .claim_next(
             &operation.destination,
             &stable_id("worker:two"),
-            generation(2),
+            generation(/*value*/ 2),
             Duration::from_secs(1),
         )
         .await
         .expect("takeover")
         .expect("current claim");
     assert!(current.fence > stale.fence);
-    assert_eq!(current.owner_generation, generation(2));
+    assert_eq!(current.owner_generation, generation(/*value*/ 2));
     assert!(matches!(
         first.renew_claim(&stale, Duration::from_secs(1)).await,
         Err(DurableOperationError::StaleLease)
@@ -209,13 +209,13 @@ async fn crash_after_dispatch_admission_recovers_as_indeterminate_not_retryable(
         .claim_next(
             &operation.destination,
             &stable_id("worker:one"),
-            generation(1),
+            generation(/*value*/ 1),
             Duration::from_secs(30),
         )
         .await
         .expect("claim")
         .expect("row");
-    let (authority, signed, _authority_dir) = authority_fixture(&claim.intent, 5);
+    let (authority, signed, _authority_dir) = authority_fixture(&claim.intent, /*nonce*/ 5);
     let authorized = store
         .authorize_dispatch(&authority, &signed, &claim)
         .await
@@ -248,7 +248,7 @@ async fn crash_after_dispatch_admission_recovers_as_indeterminate_not_retryable(
             .claim_next(
                 &operation.destination,
                 &stable_id("worker:two"),
-                generation(2),
+                generation(/*value*/ 2),
                 Duration::from_secs(1),
             )
             .await
@@ -265,12 +265,12 @@ async fn acknowledgement_loss_stays_indeterminate_until_terminal_observer() {
     let operation = intent(b"payload");
     let store = DurableOperationStore::open(&path).await.expect("open");
     store.prepare_intent(&operation).await.expect("prepare");
-    let (authority, signed, _authority_dir) = authority_fixture(&operation, 6);
+    let (authority, signed, _authority_dir) = authority_fixture(&operation, /*nonce*/ 6);
     let claim = store
         .claim_next(
             &operation.destination,
             &stable_id("worker:one"),
-            generation(1),
+            generation(/*value*/ 1),
             Duration::from_secs(30),
         )
         .await
@@ -303,7 +303,7 @@ async fn acknowledgement_loss_stays_indeterminate_until_terminal_observer() {
                 outcome: ReconciliationOutcome::Applied,
                 evidence_digest: Digest32::of_bytes(b"destination-observed"),
                 observer_id: stable_id("observer:automation"),
-                observer_generation: generation(1),
+                observer_generation: generation(/*value*/ 1),
             },
         )
         .await
@@ -333,13 +333,13 @@ async fn newer_generation_adopts_unsettled_dispatch_and_fences_predecessor() {
         .claim_next(
             &operation.destination,
             &stable_id("worker:old-generation"),
-            generation(1),
+            generation(/*value*/ 1),
             Duration::from_secs(30),
         )
         .await
         .expect("claim")
         .expect("row");
-    let (authority, signed, _authority_dir) = authority_fixture(&stale_claim.intent, 17);
+    let (authority, signed, _authority_dir) = authority_fixture(&stale_claim.intent, /*nonce*/ 17);
     let authorized = store
         .authorize_dispatch(&authority, &signed, &stale_claim)
         .await
@@ -359,13 +359,13 @@ async fn newer_generation_adopts_unsettled_dispatch_and_fences_predecessor() {
         .expect("lookup")
         .expect("operation");
     assert_eq!(before.state, DurableOperationState::Dispatched);
-    assert_eq!(before.intent.owner_generation, generation(1));
+    assert_eq!(before.intent.owner_generation, generation(/*value*/ 1));
 
     let adopted = store
-        .adopt_unsettled_generation(&operation.scope_id, &operation.operation_id, generation(2))
+        .adopt_unsettled_generation(&operation.scope_id, &operation.operation_id, generation(/*value*/ 2))
         .await
         .expect("adopt newer generation");
-    assert_eq!(adopted.intent.owner_generation, generation(2));
+    assert_eq!(adopted.intent.owner_generation, generation(/*value*/ 2));
     assert_eq!(adopted.state, DurableOperationState::Indeterminate);
     assert!(adopted.writer_fence > stale_claim.fence);
     let outbox = store
@@ -377,7 +377,7 @@ async fn newer_generation_adopts_unsettled_dispatch_and_fences_predecessor() {
         .await
         .expect("outbox")
         .expect("row");
-    assert_eq!(outbox.intent.owner_generation, generation(2));
+    assert_eq!(outbox.intent.owner_generation, generation(/*value*/ 2));
     assert_eq!(outbox.state, DurableOutboxState::Acknowledged);
     assert_eq!(outbox.fence, adopted.writer_fence);
 
@@ -390,7 +390,7 @@ async fn newer_generation_adopts_unsettled_dispatch_and_fences_predecessor() {
                     outcome: ReconciliationOutcome::Applied,
                     evidence_digest: Digest32::of_bytes(b"stale-terminal-evidence"),
                     observer_id: stable_id("observer:old-generation"),
-                    observer_generation: generation(1),
+                    observer_generation: generation(/*value*/ 1),
                 },
             )
             .await,
@@ -398,7 +398,7 @@ async fn newer_generation_adopts_unsettled_dispatch_and_fences_predecessor() {
     ));
 
     let replay = store
-        .adopt_unsettled_generation(&operation.scope_id, &operation.operation_id, generation(2))
+        .adopt_unsettled_generation(&operation.scope_id, &operation.operation_id, generation(/*value*/ 2))
         .await
         .expect("same generation replay");
     assert_eq!(replay, adopted);
@@ -411,7 +411,7 @@ async fn newer_generation_adopts_unsettled_dispatch_and_fences_predecessor() {
                 outcome: ReconciliationOutcome::Applied,
                 evidence_digest: Digest32::of_bytes(b"destination-terminal-evidence"),
                 observer_id: stable_id("observer:new-generation"),
-                observer_generation: generation(2),
+                observer_generation: generation(/*value*/ 2),
             },
         )
         .await
@@ -427,12 +427,12 @@ async fn proven_not_dispatched_requeues_with_a_new_fence() {
     let operation = intent(b"payload");
     let store = DurableOperationStore::open(&path).await.expect("open");
     store.prepare_intent(&operation).await.expect("prepare");
-    let (authority, signed, _authority_dir) = authority_fixture(&operation, 7);
+    let (authority, signed, _authority_dir) = authority_fixture(&operation, /*nonce*/ 7);
     let claim = store
         .claim_next(
             &operation.destination,
             &stable_id("worker:one"),
-            generation(1),
+            generation(/*value*/ 1),
             Duration::from_secs(30),
         )
         .await
@@ -454,7 +454,7 @@ async fn proven_not_dispatched_requeues_with_a_new_fence() {
         .claim_next(
             &operation.destination,
             &stable_id("worker:two"),
-            generation(1),
+            generation(/*value*/ 1),
             Duration::from_secs(30),
         )
         .await
@@ -475,7 +475,7 @@ async fn terminal_gc_writes_tombstone_and_prevents_resurrection() {
         .claim_next(
             &operation.destination,
             &stable_id("worker:one"),
-            generation(1),
+            generation(/*value*/ 1),
             Duration::from_secs(1),
         )
         .await
@@ -508,13 +508,13 @@ async fn terminal_gc_writes_tombstone_and_prevents_resurrection() {
     assert!(settled_at > 0);
     assert_eq!(
         store
-            .prune_terminal(settled_at - 1, 10)
+            .prune_terminal(settled_at - 1, /*limit*/ 10)
             .await
             .expect("before inclusive cutoff"),
         0
     );
     let pruned = store
-        .prune_terminal(settled_at, 10)
+        .prune_terminal(settled_at, /*limit*/ 10)
         .await
         .expect("prune at inclusive cutoff");
     assert_eq!(pruned, 1);
@@ -535,7 +535,7 @@ async fn retirement_never_discards_an_unreconciled_external_effect() {
         .claim_next(
             &operation.destination,
             &stable_id("worker:retirement"),
-            generation(1),
+            generation(/*value*/ 1),
             Duration::from_secs(1),
         )
         .await
@@ -558,7 +558,7 @@ async fn retirement_never_discards_an_unreconciled_external_effect() {
     .expect("fixture indeterminate");
 
     assert_eq!(
-        store.prune_terminal(u64::MAX, 10).await.expect("prune"),
+        store.prune_terminal(u64::MAX, /*limit*/ 10).await.expect("prune"),
         0,
         "retirement/GC must not erase an unresolved external effect",
     );
@@ -582,7 +582,7 @@ async fn retirement_never_discards_an_unreconciled_external_effect() {
         )
         .await
         .expect("reconcile before retirement");
-    assert_eq!(store.prune_terminal(u64::MAX, 10).await.expect("prune"), 1);
+    assert_eq!(store.prune_terminal(u64::MAX, /*limit*/ 10).await.expect("prune"), 1);
     assert!(matches!(
         store.prepare_intent(&operation).await,
         Err(DurableOperationError::Retired(_))
@@ -652,7 +652,7 @@ async fn retirement_cutoff_range_never_retires_pending_work_or_relaxes_batch_lim
     let store = DurableOperationStore::open(&path).await.expect("open");
     store.prepare_intent(&operation).await.expect("prepare");
     for cutoff in [0, 1, i64::MAX as u64, (i64::MAX as u64) + 1, u64::MAX] {
-        assert_eq!(store.prune_terminal(cutoff, 1).await.expect("cutoff"), 0);
+        assert_eq!(store.prune_terminal(cutoff, /*limit*/ 1).await.expect("cutoff"), 0);
         assert_eq!(
             store
                 .operation(&operation.scope_id, &operation.operation_id)

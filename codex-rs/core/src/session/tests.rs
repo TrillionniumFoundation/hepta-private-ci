@@ -1584,7 +1584,7 @@ async fn stale_runtime_start_transition_drop_retains_witness_for_shutdown_drain(
         turn_state,
         Arc::clone(&transition_identity),
         Arc::clone(&completion),
-        None,
+        /*recovery_history_restore*/ None,
     ))));
     session
         .pending_start_transition_completions
@@ -1686,7 +1686,7 @@ async fn queued_start_transition_cleanup_not_polled_before_runtime_shutdown_reta
         turn_state,
         Arc::clone(&transition_identity),
         Arc::clone(&completion),
-        None,
+        /*recovery_history_restore*/ None,
     ))));
     session
         .pending_start_transition_completions
@@ -1832,7 +1832,7 @@ async fn cancelled_start_transition_terminalizer_retains_failed_closed_witness()
         turn_state,
         Arc::clone(&transition_identity),
         Arc::clone(&completion),
-        None,
+        /*recovery_history_restore*/ None,
     ))));
     session
         .pending_start_transition_completions
@@ -12235,7 +12235,7 @@ async fn panicking_finish_terminalizer_retains_fence() {
     assert!(
         timeout(
             StdDuration::from_millis(100),
-            session.drain_task_terminalizations_for_shutdown_except(None),
+            session.drain_task_terminalizations_for_shutdown_except(/*excluded_identity*/ None),
         )
         .await
         .is_err(),
@@ -12669,7 +12669,7 @@ async fn stale_runtime_abort_after_claim_take_retains_fail_closed_fence() {
     assert!(
         timeout(
             StdDuration::from_millis(100),
-            session.drain_task_terminalizations_for_shutdown_except(None),
+            session.drain_task_terminalizations_for_shutdown_except(/*excluded_identity*/ None),
         )
         .await
         .is_err(),
@@ -12892,7 +12892,7 @@ async fn shutdown_adopts_queued_finish_handoff_before_first_poll() {
 
     session.begin_shutdown();
     session
-        .drain_task_terminalizations_for_shutdown_except(None)
+        .drain_task_terminalizations_for_shutdown_except(/*excluded_identity*/ None)
         .await;
 
     let event = recv_terminal_event(&rx, TerminalEventKind::TurnComplete).await;

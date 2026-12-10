@@ -53,7 +53,7 @@ async fn configured(
         .await
         .expect("open authority store");
     let created_policy = store
-        .create_policy(policy(), sample(1, 1_100))
+        .create_policy(policy(), sample(/*revision*/ 1, /*wall_time_ms*/ 1_100))
         .await
         .expect("create policy");
     let decision = store
@@ -62,12 +62,12 @@ async fn configured(
             &created_policy.action,
             created_policy.scope_digest,
             /*policy_revision*/ 1,
-            sample(2, 1_200),
+            sample(/*revision*/ 2, /*wall_time_ms*/ 1_200),
         )
         .await
         .expect("authorize");
     let quota = store
-        .create_quota(quota(limit), sample(3, 1_300))
+        .create_quota(quota(limit), sample(/*revision*/ 3, /*wall_time_ms*/ 1_300))
         .await
         .expect("create quota");
     (root, store, decision, quota)
@@ -75,7 +75,7 @@ async fn configured(
 
 #[tokio::test]
 async fn simultaneous_last_unit_reservations_cannot_both_succeed() {
-    let (_root, store, decision, quota) = configured(1).await;
+    let (_root, store, decision, quota) = configured(/*limit*/ 1).await;
     let request = |operation: &str| ReservationRequest {
         quota_key: quota.quota_key.clone(),
         operation_id: id(operation),
@@ -84,7 +84,7 @@ async fn simultaneous_last_unit_reservations_cannot_both_succeed() {
         expected_quota_revision: 1,
         expires_at_ms: 5_000,
     };
-    let time = sample(4, 1_400);
+    let time = sample(/*revision*/ 4, /*wall_time_ms*/ 1_400);
     let left_store = store.clone();
     let right_store = store.clone();
     let (left, right) = tokio::join!(
@@ -113,7 +113,7 @@ async fn simultaneous_last_unit_reservations_cannot_both_succeed() {
 
 #[tokio::test]
 async fn exact_reservation_retry_is_idempotent_and_changed_amount_conflicts() {
-    let (_root, store, decision, quota) = configured(10).await;
+    let (_root, store, decision, quota) = configured(/*limit*/ 10).await;
     let request = ReservationRequest {
         quota_key: quota.quota_key.clone(),
         operation_id: id("operation:one"),
@@ -123,11 +123,11 @@ async fn exact_reservation_retry_is_idempotent_and_changed_amount_conflicts() {
         expires_at_ms: 5_000,
     };
     let first = store
-        .reserve(&decision, request.clone(), sample(4, 1_400))
+        .reserve(&decision, request.clone(), sample(/*revision*/ 4, /*wall_time_ms*/ 1_400))
         .await
         .expect("reserve quota");
     let retry = store
-        .reserve(&decision, request.clone(), sample(5, 1_500))
+        .reserve(&decision, request.clone(), sample(/*revision*/ 5, /*wall_time_ms*/ 1_500))
         .await
         .expect("idempotent retry");
     assert_eq!(retry, first);
@@ -135,7 +135,7 @@ async fn exact_reservation_retry_is_idempotent_and_changed_amount_conflicts() {
     let mut changed = request;
     changed.amount = 6;
     assert!(matches!(
-        store.reserve(&decision, changed, sample(6, 1_600)).await,
+        store.reserve(&decision, changed, sample(/*revision*/ 6, /*wall_time_ms*/ 1_600)).await,
         Err(AuthBusAuthorityError::IdempotencyConflict)
     ));
     assert_eq!(

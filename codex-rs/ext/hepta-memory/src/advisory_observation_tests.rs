@@ -37,7 +37,7 @@ fn host_input(turn_id: &str) -> ShadowAdvisoryObservationInput {
             authority_epoch: 11,
             sample_count: 12,
             baseline_bps: 7_000,
-            features: vec![NeuronFeature::new("host-success", 9_000).expect("feature")],
+            features: vec![NeuronFeature::new("host-success", /*value_bps*/ 9_000).expect("feature")],
         },
         neuron_parameter: NeuronParameter::RetrievalWeightBps,
         intuition: codex_hepta_memory::IntuitionShadowInput {
@@ -52,10 +52,10 @@ fn host_input(turn_id: &str) -> ShadowAdvisoryObservationInput {
             candidates: vec![
                 IntuitionCandidate::new(
                     "host-candidate",
-                    8_000,
-                    1_000,
+                    /*score_bps*/ 8_000,
+                    /*risk_bps*/ 1_000,
                     vec![IntuitionMode::SuggestOnly],
-                    true,
+                    /*evidence_ready*/ true,
                 )
                 .expect("candidate"),
             ],

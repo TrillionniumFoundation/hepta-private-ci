@@ -141,7 +141,7 @@ fn outbox_draft(
     };
     let logical_outbox_id =
         protocol_outbox_id(agent_id, room_id, "thread-1", "turn-1", item_id, kind_name);
-    let txn_id = transaction_id(&logical_outbox_id, 1)?;
+    let txn_id = transaction_id(&logical_outbox_id, /*revision*/ 1)?;
     Ok(OutboxDraft {
         logical_outbox_id,
         revision: 1,
@@ -200,14 +200,14 @@ async fn two_agents_never_share_stream_or_owner_database() -> TestResult {
         &first_store,
         &first_room,
         &user("@first-agent:example.test")?,
-        10,
+        /*at_ms*/ 10,
     )
     .await?;
     bind_room(
         &second_store,
         &second_room,
         &user("@second-agent:example.test")?,
-        10,
+        /*at_ms*/ 10,
     )
     .await?;
     let first_event = event("$first-event")?;
@@ -216,12 +216,12 @@ async fn two_agents_never_share_stream_or_owner_database() -> TestResult {
             first_event.clone(),
             first_room.clone(),
             b"only first",
-            20,
+            /*at_ms*/ 20,
         )?)
         .await?;
 
-    assert_eq!(first_store.pending_inbox(10).await?.len(), 1);
-    assert!(second_store.pending_inbox(10).await?.is_empty());
+    assert_eq!(first_store.pending_inbox(/*limit*/ 10).await?.len(), 1);
+    assert!(second_store.pending_inbox(/*limit*/ 10).await?.is_empty());
     assert!(second_store.room_binding(&first_room).await?.is_none());
     assert!(first_store.room_binding(&second_room).await?.is_none());
 
@@ -246,9 +246,9 @@ async fn duplicate_event_and_transaction_are_exact_or_conflict() -> TestResult {
     let layout = layout(&temp, &agent_id)?;
     let store = MatrixDurableStore::open(&layout, MatrixDurableConfig::default()).await?;
     let room_id = room("!idempotent:example.test")?;
-    bind_room(&store, &room_id, &user("@agent:example.test")?, 10).await?;
+    bind_room(&store, &room_id, &user("@agent:example.test")?, /*at_ms*/ 10).await?;
     let event_id = event("$same-event")?;
-    let inbox = inbox_draft(event_id, room_id.clone(), b"SECRET-INBOX", 20)?;
+    let inbox = inbox_draft(event_id, room_id.clone(), b"SECRET-INBOX", /*at_ms*/ 20)?;
     assert!(matches!(
         store.ingest_inbox(&inbox).await?,
         InboxDisposition::Accepted(_)
@@ -270,7 +270,7 @@ async fn duplicate_event_and_transaction_are_exact_or_conflict() -> TestResult {
         "same-item",
         OutboxKind::Final,
         b"SECRET-OUTBOX",
-        30,
+        /*created_at_ms*/ 30,
     )?;
     assert!(matches!(
         store.enqueue_outbox(&outbox).await?,
@@ -300,12 +300,12 @@ async fn sync_checkpoint_and_inbox_batch_commit_atomically_with_exact_replay() -
     let layout = layout(&temp, &agent_id)?;
     let room_id = room("!sync-checkpoint:example.test")?;
     let store = MatrixDurableStore::open(&layout, MatrixDurableConfig::default()).await?;
-    bind_room(&store, &room_id, &user("@agent:example.test")?, 10).await?;
+    bind_room(&store, &room_id, &user("@agent:example.test")?, /*at_ms*/ 10).await?;
 
-    let first = inbox_draft(event("$sync-first")?, room_id.clone(), b"first", 20)?;
-    let second = inbox_draft(event("$sync-second")?, room_id.clone(), b"second", 21)?;
+    let first = inbox_draft(event("$sync-first")?, room_id.clone(), b"first", /*at_ms*/ 20)?;
+    let second = inbox_draft(event("$sync-second")?, room_id.clone(), b"second", /*at_ms*/ 21)?;
     let initial = store
-        .commit_sync_batch(1, 1, None, "s-first", &[first.clone(), second], 22)
+        .commit_sync_batch(/*binding_revision*/ 1, /*generation*/ 1, /*expected_next_batch*/ None, "s-first", &[first.clone(), second], /*updated_at_ms*/ 22)
         .await?;
     assert_eq!(initial.accepted, 2);
     assert_eq!(initial.duplicates, 0);
@@ -313,45 +313,45 @@ async fn sync_checkpoint_and_inbox_batch_commit_atomically_with_exact_replay() -
 
     let replay = store
         .commit_sync_batch(
-            1,
-            1,
+            /*binding_revision*/ 1,
+            /*generation*/ 1,
             Some("s-first"),
             "s-second",
             std::slice::from_ref(&first),
-            23,
+            /*updated_at_ms*/ 23,
         )
         .await?;
     assert_eq!(replay.accepted, 0);
     assert_eq!(replay.duplicates, 1);
-    assert_eq!(store.pending_inbox(10).await?.len(), 2);
+    assert_eq!(store.pending_inbox(/*limit*/ 10).await?.len(), 2);
     assert_eq!(
         store
-            .sync_checkpoint(1, 1)
+            .sync_checkpoint(/*binding_revision*/ 1, /*generation*/ 1)
             .await?
             .ok_or("missing sync checkpoint")?
             .next_batch,
         "s-second"
     );
     let idle = store
-        .commit_sync_batch(1, 1, Some("s-second"), "s-second", &[], 24)
+        .commit_sync_batch(/*binding_revision*/ 1, /*generation*/ 1, Some("s-second"), "s-second", &[], /*updated_at_ms*/ 24)
         .await?;
     assert_eq!(idle.accepted, 0);
     assert_eq!(idle.duplicates, 0);
     assert_eq!(idle.checkpoint.next_batch, "s-second");
     let same_token_replay = store
-        .commit_sync_batch(1, 1, Some("s-second"), "s-second", &[first], 25)
+        .commit_sync_batch(/*binding_revision*/ 1, /*generation*/ 1, Some("s-second"), "s-second", &[first], /*updated_at_ms*/ 25)
         .await?;
     assert_eq!(same_token_replay.accepted, 0);
     assert_eq!(same_token_replay.duplicates, 1);
     assert_eq!(
         store
-            .commit_sync_batch(1, 1, Some("s-first"), "s-third", &[], 26)
+            .commit_sync_batch(/*binding_revision*/ 1, /*generation*/ 1, Some("s-first"), "s-third", &[], /*updated_at_ms*/ 26)
             .await,
         Err(MatrixDurableError::Conflict),
         "a stale sync worker must not advance the cursor"
     );
     assert_eq!(
-        store.sync_checkpoint(1, 2).await,
+        store.sync_checkpoint(/*binding_revision*/ 1, /*generation*/ 2).await,
         Err(MatrixDurableError::AccessDenied)
     );
     store.close().await;
@@ -359,7 +359,7 @@ async fn sync_checkpoint_and_inbox_batch_commit_atomically_with_exact_replay() -
     let reopened = MatrixDurableStore::open(&layout, MatrixDurableConfig::default()).await?;
     assert_eq!(
         reopened
-            .sync_checkpoint(1, 1)
+            .sync_checkpoint(/*binding_revision*/ 1, /*generation*/ 1)
             .await?
             .ok_or("missing reopened sync checkpoint")?
             .next_batch,
@@ -375,7 +375,7 @@ async fn token_burst_is_one_bounded_final_and_later_updates_replace_the_root() -
     let layout = layout(&temp, &agent_id)?;
     let store = MatrixDurableStore::open(&layout, MatrixDurableConfig::default()).await?;
     let room_id = room("!stream:example.test")?;
-    bind_room(&store, &room_id, &user("@agent:example.test")?, 10).await?;
+    bind_room(&store, &room_id, &user("@agent:example.test")?, /*at_ms*/ 10).await?;
     let logical_stream = protocol_outbox_id(
         &agent_id,
         &room_id,
@@ -420,9 +420,9 @@ async fn token_burst_is_one_bounded_final_and_later_updates_replace_the_root() -
     assert_eq!(finalized.kind, OutboxKind::Final);
     assert_eq!(finalized.payload, b"EXACT-BURST-FINAL");
     assert_eq!(finalized.logical_txn_count, 129);
-    assert_eq!(store.pending_outbox(10).await?.len(), 1);
+    assert_eq!(store.pending_outbox(/*limit*/ 10).await?.len(), 1);
 
-    let claimed = store.claim_outbox(149, 30, 10).await?;
+    let claimed = store.claim_outbox(/*now_ms*/ 149, /*lease_ms*/ 30, /*limit*/ 10).await?;
     assert_eq!(claimed.len(), 1);
     assert!(claimed[0].replaces_event_id.is_none());
     let root_event = event("$matrix-stream-root")?;
@@ -431,7 +431,7 @@ async fn token_burst_is_one_bounded_final_and_later_updates_replace_the_root() -
             &claimed[0].stable_txn_id,
             claimed[0].attempts,
             &root_event,
-            150,
+            /*now_ms*/ 150,
         )
         .await?;
 
@@ -449,7 +449,7 @@ async fn token_burst_is_one_bounded_final_and_later_updates_replace_the_root() -
             created_at_ms: 160,
         })
         .await?;
-    let edit = store.claim_outbox(160, 30, 10).await?;
+    let edit = store.claim_outbox(/*now_ms*/ 160, /*lease_ms*/ 30, /*limit*/ 10).await?;
     assert_eq!(edit.len(), 1);
     assert_eq!(edit[0].payload, b"EXACT-CORRECTED-FINAL");
     assert_eq!(edit[0].replaces_event_id.as_ref(), Some(&root_event));
@@ -471,7 +471,7 @@ async fn ten_thousand_deltas_are_bounded_and_final_is_exact() -> TestResult {
     )
     .await?;
     let room_id = room("!bounded:example.test")?;
-    bind_room(&store, &room_id, &user("@agent:example.test")?, 10).await?;
+    bind_room(&store, &room_id, &user("@agent:example.test")?, /*at_ms*/ 10).await?;
 
     let logical_delta = protocol_outbox_id(
         &agent_id,
@@ -502,11 +502,11 @@ async fn ten_thousand_deltas_are_bounded_and_final_is_exact() -> TestResult {
         "final",
         OutboxKind::Final,
         b"EXACT-FINAL",
-        21,
+        /*created_at_ms*/ 21,
     )?;
     store.enqueue_outbox(&final_draft).await?;
 
-    let records = store.pending_outbox(100).await?;
+    let records = store.pending_outbox(/*limit*/ 100).await?;
     let deltas: Vec<_> = records
         .iter()
         .filter(|record| record.kind == OutboxKind::TextDelta)
@@ -549,7 +549,7 @@ async fn capped_delta_replacement_renders_the_complete_prefix() -> TestResult {
     )
     .await?;
     let room_id = room("!complete-prefix:example.test")?;
-    bind_room(&store, &room_id, &user("@agent:example.test")?, 10).await?;
+    bind_room(&store, &room_id, &user("@agent:example.test")?, /*at_ms*/ 10).await?;
     let logical_delta = protocol_outbox_id(
         &agent_id,
         &room_id,
@@ -575,14 +575,14 @@ async fn capped_delta_replacement_renders_the_complete_prefix() -> TestResult {
             .await?;
     }
 
-    let pending = store.pending_outbox(10).await?;
+    let pending = store.pending_outbox(/*limit*/ 10).await?;
     assert_eq!(pending.len(), 2);
     assert_eq!(pending[0].payload, vec![b'x'; 256]);
     assert_eq!(pending[0].logical_txn_count, 256);
     assert_eq!(pending[1].payload, vec![b'x'; 300]);
     assert_eq!(pending[1].logical_txn_count, 44);
 
-    let root = store.claim_outbox(170, 30, 10).await?;
+    let root = store.claim_outbox(/*now_ms*/ 170, /*lease_ms*/ 30, /*limit*/ 10).await?;
     assert_eq!(root.len(), 1);
     assert!(root[0].replaces_event_id.is_none());
     let root_event_id = event("$complete-prefix-root")?;
@@ -591,11 +591,11 @@ async fn capped_delta_replacement_renders_the_complete_prefix() -> TestResult {
             &root[0].stable_txn_id,
             root[0].attempts,
             &root_event_id,
-            171,
+            /*now_ms*/ 171,
         )
         .await?;
 
-    let replacement = store.claim_outbox(171, 30, 10).await?;
+    let replacement = store.claim_outbox(/*now_ms*/ 171, /*lease_ms*/ 30, /*limit*/ 10).await?;
     assert_eq!(replacement.len(), 1);
     assert_eq!(replacement[0].payload, vec![b'x'; 300]);
     assert_eq!(
@@ -613,7 +613,7 @@ async fn stable_matrix_plane_recovers_across_agentd_generation_rollover() -> Tes
     let room_id = room("!rollover:example.test")?;
     let committed_event = event("$committed-before-dispatch")?;
     let store = MatrixDurableStore::open(&layout, MatrixDurableConfig::default()).await?;
-    bind_room(&store, &room_id, &user("@agent:example.test")?, 10).await?;
+    bind_room(&store, &room_id, &user("@agent:example.test")?, /*at_ms*/ 10).await?;
 
     // agentd spawn generation 1 dies after Matrix commit but before Core
     // dispatch. The Matrix plane remains generation 1 by design.
@@ -622,7 +622,7 @@ async fn stable_matrix_plane_recovers_across_agentd_generation_rollover() -> Tes
             committed_event.clone(),
             room_id.clone(),
             b"committed before dispatch",
-            20,
+            /*at_ms*/ 20,
         )?)
         .await?;
 
@@ -634,10 +634,10 @@ async fn stable_matrix_plane_recovers_across_agentd_generation_rollover() -> Tes
         "rollover-outbox",
         OutboxKind::Terminal,
         b"terminal survives rollover",
-        22,
+        /*created_at_ms*/ 22,
     )?;
     store.enqueue_outbox(&outbox).await?;
-    let first_claim = store.claim_outbox(23, 5, 10).await?;
+    let first_claim = store.claim_outbox(/*now_ms*/ 23, /*lease_ms*/ 5, /*limit*/ 10).await?;
     assert_eq!(first_claim.len(), 1);
     let stable_txn_id = first_claim[0].stable_txn_id.clone();
     store.close().await;
@@ -645,11 +645,11 @@ async fn stable_matrix_plane_recovers_across_agentd_generation_rollover() -> Tes
     // agentd spawn generation 2 attaches to the same stable Matrix plane.
     // Neither cursor nor durable work is rebound to the execution lease.
     let reopened = MatrixDurableStore::open(&layout, MatrixDurableConfig::default()).await?;
-    let pending = reopened.pending_inbox(10).await?;
+    let pending = reopened.pending_inbox(/*limit*/ 10).await?;
     assert_eq!(pending.len(), 1);
     assert_eq!(pending[0].event_id, committed_event);
     assert_eq!(pending[0].generation, 1);
-    let retry = reopened.claim_outbox(28, 5, 10).await?;
+    let retry = reopened.claim_outbox(/*now_ms*/ 28, /*lease_ms*/ 5, /*limit*/ 10).await?;
     assert_eq!(retry.len(), 1);
     assert_eq!(retry[0].stable_txn_id, stable_txn_id);
     assert_eq!(retry[0].attempts, 2);
@@ -665,17 +665,17 @@ async fn crash_reopen_reconciles_dispatch_and_expired_outbox_lease() -> TestResu
     let room_id = room("!recovery:example.test")?;
     let event_id = event("$recover-event")?;
     let store = MatrixDurableStore::open(&layout, MatrixDurableConfig::default()).await?;
-    bind_room(&store, &room_id, &user("@agent:example.test")?, 10).await?;
-    let project_id = prepare_room_project(&store, &agent_id, &room_id, None, 11).await?;
+    bind_room(&store, &room_id, &user("@agent:example.test")?, /*at_ms*/ 10).await?;
+    let project_id = prepare_room_project(&store, &agent_id, &room_id, /*thread_id*/ None, /*at_ms*/ 11).await?;
     store
         .ingest_inbox(&inbox_draft(
             event_id.clone(),
             room_id.clone(),
             b"recover me",
-            20,
+            /*at_ms*/ 20,
         )?)
         .await?;
-    let begun = store.begin_inbox_dispatch(&event_id, 22).await?;
+    let begun = store.begin_inbox_dispatch(&event_id, /*begun_at_ms*/ 22).await?;
     assert_eq!(
         begun.client_user_message_id,
         client_user_message_id(&agent_id, &room_id, &event_id)
@@ -690,16 +690,16 @@ async fn crash_reopen_reconciles_dispatch_and_expired_outbox_lease() -> TestResu
         "recover-outbox",
         OutboxKind::Terminal,
         b"terminal",
-        23,
+        /*created_at_ms*/ 23,
     )?;
     store.enqueue_outbox(&outbox).await?;
-    let first_claim = store.claim_outbox(24, 5, 10).await?;
+    let first_claim = store.claim_outbox(/*now_ms*/ 24, /*lease_ms*/ 5, /*limit*/ 10).await?;
     assert_eq!(first_claim.len(), 1);
     assert_eq!(first_claim[0].attempts, 1);
     store.close().await;
 
     let reopened = MatrixDurableStore::open(&layout, MatrixDurableConfig::default()).await?;
-    let pending = reopened.pending_dispatches(10).await?;
+    let pending = reopened.pending_dispatches(/*limit*/ 10).await?;
     assert_eq!(pending.len(), 1);
     assert_eq!(pending[0], begun);
     let queued = InboxQueuedDraft {
@@ -726,7 +726,7 @@ async fn crash_reopen_reconciles_dispatch_and_expired_outbox_lease() -> TestResu
         admitted_at_ms: 40,
     };
     assert_eq!(
-        reopened.complete_inbox_dispatch(&admission, 41).await,
+        reopened.complete_inbox_dispatch(&admission, /*completed_at_ms*/ 41).await,
         Err(MatrixDurableError::Conflict),
         "queued work must never masquerade as an admitted turn"
     );
@@ -738,24 +738,24 @@ async fn crash_reopen_reconciles_dispatch_and_expired_outbox_lease() -> TestResu
     );
     assert_eq!(
         reopened
-            .room_thread(&room_id, 1, 1)
+            .room_thread(&room_id, /*binding_revision*/ 1, /*generation*/ 1)
             .await?
             .ok_or("missing room thread")?
             .thread_id
             .as_deref(),
         Some("thread-recovered")
     );
-    let second_claim = reopened.claim_outbox(30, 5, 10).await?;
+    let second_claim = reopened.claim_outbox(/*now_ms*/ 30, /*lease_ms*/ 5, /*limit*/ 10).await?;
     assert_eq!(second_claim.len(), 1);
     assert_eq!(second_claim[0].attempts, 2);
     reopened
-        .mark_outbox_retry(&outbox.txn_id, 2, 31, 40)
+        .mark_outbox_retry(&outbox.txn_id, /*expected_attempt*/ 2, /*now_ms*/ 31, /*next_attempt_at_ms*/ 40)
         .await?;
     reopened.close().await;
 
     let reopened = MatrixDurableStore::open(&layout, MatrixDurableConfig::default()).await?;
     assert_eq!(
-        reopened.pending_dispatches(10).await?[0].state,
+        reopened.pending_dispatches(/*limit*/ 10).await?[0].state,
         InboxDispatchState::Queued
     );
     let admitted = reopened.record_inbox_admitted(&admission).await?;
@@ -764,13 +764,13 @@ async fn crash_reopen_reconciles_dispatch_and_expired_outbox_lease() -> TestResu
 
     let reopened = MatrixDurableStore::open(&layout, MatrixDurableConfig::default()).await?;
     assert_eq!(
-        reopened.pending_dispatches(10).await?[0].state,
+        reopened.pending_dispatches(/*limit*/ 10).await?[0].state,
         InboxDispatchState::Admitted
     );
-    let completed = reopened.complete_inbox_dispatch(&admission, 42).await?;
+    let completed = reopened.complete_inbox_dispatch(&admission, /*completed_at_ms*/ 42).await?;
     assert_eq!(completed.state, InboxDispatchState::Completed);
-    assert!(reopened.pending_dispatches(10).await?.is_empty());
-    assert!(reopened.pending_inbox(10).await?.is_empty());
+    assert!(reopened.pending_dispatches(/*limit*/ 10).await?.is_empty());
+    assert!(reopened.pending_inbox(/*limit*/ 10).await?.is_empty());
     let persisted = reopened
         .inbox_dispatch(&event_id)
         .await?
@@ -782,7 +782,7 @@ async fn crash_reopen_reconciles_dispatch_and_expired_outbox_lease() -> TestResu
         .ok_or("missing retry outbox")?;
     assert_eq!(retried.state, OutboxState::RetryScheduled);
     assert_eq!(retried.attempts, 2);
-    let metrics = reopened.queue_metrics(50).await?;
+    let metrics = reopened.queue_metrics(/*now_ms*/ 50).await?;
     assert_eq!(metrics.pending_dispatch_depth, 0);
     assert_eq!(metrics.pending_outbox_depth, 1);
     assert_eq!(metrics.oldest_outbox_age_ms, Some(27));
@@ -804,8 +804,8 @@ async fn cursor_gap_requires_snapshot_then_resumes_exactly() -> TestResult {
     )
     .await?;
     let room_id = room("!cursor:example.test")?;
-    bind_room(&store, &room_id, &user("@agent:example.test")?, 10).await?;
-    prepare_room_project(&store, &agent_id, &room_id, Some("thread-1"), 11).await?;
+    bind_room(&store, &room_id, &user("@agent:example.test")?, /*at_ms*/ 10).await?;
+    prepare_room_project(&store, &agent_id, &room_id, Some("thread-1"), /*at_ms*/ 11).await?;
     for index in 0..5_u64 {
         store
             .ingest_inbox(&inbox_draft(
@@ -816,11 +816,11 @@ async fn cursor_gap_requires_snapshot_then_resumes_exactly() -> TestResult {
             )?)
             .await?;
     }
-    let gap = store.read_changes(0, 100).await?;
+    let gap = store.read_changes(/*after_cursor*/ 0, /*limit*/ 100).await?;
     assert!(gap.gap);
     assert!(gap.events.is_empty());
 
-    let snapshot = store.snapshot(100, 100).await?;
+    let snapshot = store.snapshot(/*now_ms*/ 100, /*queue_limit*/ 100).await?;
     assert_eq!(snapshot.pending_inbox.len(), 5);
     assert_eq!(snapshot.room_threads.len(), 1);
     let final_draft = outbox_draft(
@@ -829,10 +829,10 @@ async fn cursor_gap_requires_snapshot_then_resumes_exactly() -> TestResult {
         "after-snapshot",
         OutboxKind::Final,
         b"after",
-        101,
+        /*created_at_ms*/ 101,
     )?;
     store.enqueue_outbox(&final_draft).await?;
-    let resumed = store.read_changes(snapshot.cursor, 100).await?;
+    let resumed = store.read_changes(snapshot.cursor, /*limit*/ 100).await?;
     assert!(!resumed.gap);
     assert_eq!(resumed.events.len(), 1);
     assert_eq!(resumed.events[0].txn_id, Some(final_draft.txn_id));
@@ -848,7 +848,7 @@ async fn pending_approval_is_owner_local_fenced_and_restart_safe() -> TestResult
         MatrixDurableStore::open(&layout(&temp, &first)?, MatrixDurableConfig::default()).await?;
     let second_store =
         MatrixDurableStore::open(&layout(&temp, &second)?, MatrixDurableConfig::default()).await?;
-    let draft = pending_approval_draft("approval-control", 7, "matrixd-incarnation-1", 100);
+    let draft = pending_approval_draft("approval-control", /*generation*/ 7, "matrixd-incarnation-1", /*created_at_ms*/ 100);
     let stored = first_store.store_pending_approval(&draft).await?;
     assert_eq!(stored.approval, draft.approval);
     assert_eq!(
@@ -868,10 +868,10 @@ async fn pending_approval_is_owner_local_fenced_and_restart_safe() -> TestResult
         first_store
             .begin_pending_approval_resolution(
                 "approval-control",
-                8,
+                /*attached_agent_generation*/ 8,
                 "matrixd-incarnation-1",
                 LocalApprovalDecision::Accept,
-                101,
+                /*resolving_at_ms*/ 101,
             )
             .await,
         Err(MatrixDurableError::Conflict),
@@ -880,10 +880,10 @@ async fn pending_approval_is_owner_local_fenced_and_restart_safe() -> TestResult
     let resolving = first_store
         .begin_pending_approval_resolution(
             "approval-control",
-            7,
+            /*attached_agent_generation*/ 7,
             "matrixd-incarnation-1",
             LocalApprovalDecision::Accept,
-            101,
+            /*resolving_at_ms*/ 101,
         )
         .await?;
     assert_eq!(
@@ -904,10 +904,10 @@ async fn pending_approval_is_owner_local_fenced_and_restart_safe() -> TestResult
         first_store
             .begin_pending_approval_resolution(
                 "approval-control",
-                7,
+                /*attached_agent_generation*/ 7,
                 "matrixd-incarnation-1",
                 LocalApprovalDecision::Accept,
-                102,
+                /*resolving_at_ms*/ 102,
             )
             .await?,
         resolving,
@@ -917,10 +917,10 @@ async fn pending_approval_is_owner_local_fenced_and_restart_safe() -> TestResult
         first_store
             .begin_pending_approval_resolution(
                 "approval-control",
-                7,
+                /*attached_agent_generation*/ 7,
                 "matrixd-incarnation-1",
                 LocalApprovalDecision::Decline,
-                102,
+                /*resolving_at_ms*/ 102,
             )
             .await,
         Err(MatrixDurableError::Conflict)
@@ -928,26 +928,26 @@ async fn pending_approval_is_owner_local_fenced_and_restart_safe() -> TestResult
     first_store
         .complete_pending_approval_resolution(
             "approval-control",
-            7,
+            /*attached_agent_generation*/ 7,
             "matrixd-incarnation-1",
             LocalApprovalDecision::Accept,
-            102,
+            /*resolved_at_ms*/ 102,
         )
         .await?;
-    let stale = pending_approval_draft("approval-stale", 7, "matrixd-incarnation-1", 103);
+    let stale = pending_approval_draft("approval-stale", /*generation*/ 7, "matrixd-incarnation-1", /*created_at_ms*/ 103);
     first_store.store_pending_approval(&stale).await?;
     first_store
         .begin_pending_approval_resolution(
             "approval-stale",
-            7,
+            /*attached_agent_generation*/ 7,
             "matrixd-incarnation-1",
             LocalApprovalDecision::Accept,
-            103,
+            /*resolving_at_ms*/ 103,
         )
         .await?;
     assert_eq!(
         first_store
-            .fence_stale_pending_approvals(7, "matrixd-incarnation-2", 104)
+            .fence_stale_pending_approvals(/*attached_agent_generation*/ 7, "matrixd-incarnation-2", /*fenced_at_ms*/ 104)
             .await?,
         0,
         "same-generation restart must transfer rather than discard pending authority"
@@ -966,10 +966,10 @@ async fn pending_approval_is_owner_local_fenced_and_restart_safe() -> TestResult
         first_store
             .begin_pending_approval_resolution(
                 "approval-stale",
-                7,
+                /*attached_agent_generation*/ 7,
                 "matrixd-incarnation-1",
                 LocalApprovalDecision::Accept,
-                105,
+                /*resolving_at_ms*/ 105,
             )
             .await,
         Err(MatrixDurableError::Conflict),
@@ -979,10 +979,10 @@ async fn pending_approval_is_owner_local_fenced_and_restart_safe() -> TestResult
         first_store
             .begin_pending_approval_resolution(
                 "approval-stale",
-                7,
+                /*attached_agent_generation*/ 7,
                 "matrixd-incarnation-2",
                 LocalApprovalDecision::Decline,
-                105,
+                /*resolving_at_ms*/ 105,
             )
             .await,
         Err(MatrixDurableError::Conflict),
@@ -991,19 +991,19 @@ async fn pending_approval_is_owner_local_fenced_and_restart_safe() -> TestResult
     first_store
         .complete_pending_approval_resolution(
             "approval-stale",
-            7,
+            /*attached_agent_generation*/ 7,
             "matrixd-incarnation-2",
             LocalApprovalDecision::Accept,
-            105,
+            /*resolved_at_ms*/ 105,
         )
         .await?;
 
     let old_generation =
-        pending_approval_draft("approval-old-generation", 6, "matrixd-incarnation-old", 106);
+        pending_approval_draft("approval-old-generation", /*generation*/ 6, "matrixd-incarnation-old", /*created_at_ms*/ 106);
     first_store.store_pending_approval(&old_generation).await?;
     assert_eq!(
         first_store
-            .fence_stale_pending_approvals(7, "matrixd-incarnation-2", 107)
+            .fence_stale_pending_approvals(/*attached_agent_generation*/ 7, "matrixd-incarnation-2", /*fenced_at_ms*/ 107)
             .await?,
         1,
         "a request attached to another Agent generation must be terminated"
@@ -1014,7 +1014,7 @@ async fn pending_approval_is_owner_local_fenced_and_restart_safe() -> TestResult
             .await?
             .is_none()
     );
-    let events = first_store.read_control_events(0, 16).await?.batch;
+    let events = first_store.read_control_events(/*after_cursor*/ 0, /*limit*/ 16).await?.batch;
     assert_eq!(events.events.len(), 7);
     assert!(matches!(
         events.events[0].kind,
@@ -1055,21 +1055,21 @@ async fn server_resolved_notification_closes_local_completion_crash_window() -> 
         MatrixDurableStore::open(&layout(&temp, &agent_id)?, MatrixDurableConfig::default())
             .await?;
     let mut draft =
-        pending_approval_draft("approval-server-resolved", 7, "matrixd-incarnation-1", 100);
+        pending_approval_draft("approval-server-resolved", /*generation*/ 7, "matrixd-incarnation-1", /*created_at_ms*/ 100);
     draft.request_id_json = "18".to_string();
     store.store_pending_approval(&draft).await?;
     store
         .begin_pending_approval_resolution(
             "approval-server-resolved",
-            7,
+            /*attached_agent_generation*/ 7,
             "matrixd-incarnation-1",
             LocalApprovalDecision::Accept,
-            101,
+            /*resolving_at_ms*/ 101,
         )
         .await?;
     assert_eq!(
         store
-            .fence_stale_pending_approvals(7, "matrixd-incarnation-2", 102)
+            .fence_stale_pending_approvals(/*attached_agent_generation*/ 7, "matrixd-incarnation-2", /*fenced_at_ms*/ 102)
             .await?,
         0,
         "same-generation restart must inherit remote-success reconciliation state"
@@ -1080,9 +1080,9 @@ async fn server_resolved_notification_closes_local_completion_crash_window() -> 
             .reconcile_server_request_resolved(
                 "18",
                 "wrong-thread",
-                7,
+                /*attached_agent_generation*/ 7,
                 "matrixd-incarnation-2",
-                103,
+                /*resolved_at_ms*/ 103,
             )
             .await,
         Err(MatrixDurableError::Conflict),
@@ -1093,16 +1093,16 @@ async fn server_resolved_notification_closes_local_completion_crash_window() -> 
             .reconcile_server_request_resolved(
                 "18",
                 "thread-control",
-                7,
+                /*attached_agent_generation*/ 7,
                 "matrixd-incarnation-1",
-                103,
+                /*resolved_at_ms*/ 103,
             )
             .await,
         Err(MatrixDurableError::Conflict),
         "the crashed incarnation cannot reconcile after authority transfer"
     );
     let reconciled = store
-        .reconcile_server_request_resolved("18", "thread-control", 7, "matrixd-incarnation-2", 104)
+        .reconcile_server_request_resolved("18", "thread-control", /*attached_agent_generation*/ 7, "matrixd-incarnation-2", /*resolved_at_ms*/ 104)
         .await?
         .ok_or("resolved notification did not find pending request")?;
     assert_eq!(
@@ -1120,9 +1120,9 @@ async fn server_resolved_notification_closes_local_completion_crash_window() -> 
             .reconcile_server_request_resolved(
                 "18",
                 "thread-control",
-                7,
+                /*attached_agent_generation*/ 7,
                 "matrixd-incarnation-2",
-                105,
+                /*resolved_at_ms*/ 105,
             )
             .await?
             .is_none(),
@@ -1143,12 +1143,12 @@ async fn control_cursor_gap_resets_to_snapshot_and_active_turn_is_paired() -> Te
         },
     )
     .await?;
-    store.record_turn_started("thread-1", "turn-1", 10).await?;
+    store.record_turn_started("thread-1", "turn-1", /*recorded_at_ms*/ 10).await?;
     store
-        .record_turn_completed("thread-1", "turn-1", 11)
+        .record_turn_completed("thread-1", "turn-1", /*recorded_at_ms*/ 11)
         .await?;
-    store.record_turn_started("thread-2", "turn-2", 12).await?;
-    let gap = store.read_control_events(0, 16).await?.batch;
+    store.record_turn_started("thread-2", "turn-2", /*recorded_at_ms*/ 12).await?;
+    let gap = store.read_control_events(/*after_cursor*/ 0, /*limit*/ 16).await?.batch;
     assert!(gap.gap);
     assert!(gap.events.is_empty());
     assert_eq!(gap.next_cursor, 0);
@@ -1158,9 +1158,9 @@ async fn control_cursor_gap_resets_to_snapshot_and_active_turn_is_paired() -> Te
     assert_eq!(snapshot.active_thread_id.as_deref(), Some("thread-2"));
     assert_eq!(snapshot.active_turn_id.as_deref(), Some("turn-2"));
     store
-        .record_turn_completed("thread-2", "turn-2", 13)
+        .record_turn_completed("thread-2", "turn-2", /*recorded_at_ms*/ 13)
         .await?;
-    let resumed = store.read_control_events(snapshot.cursor, 16).await?.batch;
+    let resumed = store.read_control_events(snapshot.cursor, /*limit*/ 16).await?.batch;
     assert!(!resumed.gap);
     assert_eq!(resumed.events.len(), 1);
     assert_eq!(resumed.events[0].cursor, 4);

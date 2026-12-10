@@ -775,13 +775,13 @@ mod tests {
         let statement = HttpProviderEffectContractAttestation::statement_for(
             "provider-contract-v1",
             &digest,
-            3,
+            /*authority_epoch*/ 3,
         );
         let signature = signing_key.sign(&statement);
         let attestation = HttpProviderEffectContractAttestation::verify_signed(
             "provider-contract-v1",
             digest.clone(),
-            3,
+            /*authority_epoch*/ 3,
             &signature.to_bytes(),
             &verifying_key.to_bytes(),
         )
@@ -798,7 +798,7 @@ mod tests {
             HttpProviderEffectContractAttestation::verify_signed(
                 "provider-contract-v1",
                 digest,
-                3,
+                /*authority_epoch*/ 3,
                 &tampered_signature.to_bytes(),
                 &[8_u8; 32],
             )
@@ -808,7 +808,7 @@ mod tests {
 
     #[test]
     fn attested_http_adapter_rejects_config_drift_after_signature() {
-        let mut config = attested_fixture_config("http://127.0.0.1:9", "drift-contract", 1, 13);
+        let mut config = attested_fixture_config("http://127.0.0.1:9", "drift-contract", /*authority_epoch*/ 1, /*signing_seed*/ 13);
         config.dispatch_url = "http://127.0.0.1:9/different-dispatch".to_string();
         assert_eq!(
             HttpProviderEffectAdapter::new(config).unwrap_err(),
@@ -816,7 +816,7 @@ mod tests {
         );
 
         let mut config =
-            attested_fixture_config("http://127.0.0.1:9", "header-drift-contract", 1, 14);
+            attested_fixture_config("http://127.0.0.1:9", "header-drift-contract", /*authority_epoch*/ 1, /*signing_seed*/ 14);
         config.headers.insert(
             HeaderName::from_static("x-provider-mode"),
             HeaderValue::from_static("changed-after-signature"),
@@ -865,8 +865,8 @@ mod tests {
         let adapter = HttpProviderEffectAdapter::new(attested_fixture_config(
             &server.uri(),
             "fixture-contract",
-            1,
-            9,
+            /*authority_epoch*/ 1,
+            /*signing_seed*/ 9,
         ))
         .expect("fixture adapter");
         assert_eq!(
@@ -927,8 +927,8 @@ mod tests {
         let adapter = HttpProviderEffectAdapter::new(attested_fixture_config(
             &server.uri(),
             "sandbox-reconcile-contract",
-            2,
-            10,
+            /*authority_epoch*/ 2,
+            /*signing_seed*/ 10,
         ))
         .expect("fixture adapter");
 
@@ -976,8 +976,8 @@ mod tests {
         let adapter = HttpProviderEffectAdapter::new(attested_fixture_config(
             &server.uri(),
             "sandbox-wrong-key-contract",
-            3,
-            11,
+            /*authority_epoch*/ 3,
+            /*signing_seed*/ 11,
         ))
         .expect("fixture adapter");
 
@@ -1018,8 +1018,8 @@ mod tests {
         let adapter = HttpProviderEffectAdapter::new(attested_fixture_config(
             &server.uri(),
             "sandbox-wrong-payload-contract",
-            4,
-            12,
+            /*authority_epoch*/ 4,
+            /*signing_seed*/ 12,
         ))
         .expect("fixture adapter");
 

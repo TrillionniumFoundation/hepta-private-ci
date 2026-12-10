@@ -34,7 +34,7 @@ fn identity(file: &File) -> std::io::Result<(u64, u64, i64, i64, u64)> {
 fn identical_canonical_records_preserve_inode_and_mtime_without_losing_main_state()
 -> Result<(), Box<dyn std::error::Error>> {
     let dir = tempfile::tempdir()?;
-    let journal = companion(0)?;
+    let journal = companion(/*attempts*/ 0)?;
     write_restart_journal(dir.path(), &journal)?;
     let path = dir.path().join(RESTART_JOURNAL_FILE);
     let original = File::open(&path)?;
@@ -59,7 +59,7 @@ fn identical_canonical_records_preserve_inode_and_mtime_without_losing_main_stat
     assert_eq!(identity(&File::open(&path)?)?, with_main_identity);
     assert_eq!(read_main_restart_budget(dir.path())?, Some(main));
 
-    let changed = companion(1)?;
+    let changed = companion(/*attempts*/ 1)?;
     write_restart_journal(dir.path(), &changed)?;
     assert_ne!(identity(&File::open(&path)?)?.1, with_main_identity.1);
     assert_eq!(read_restart_journal(dir.path())?, Some(changed));
@@ -70,7 +70,7 @@ fn identical_canonical_records_preserve_inode_and_mtime_without_losing_main_stat
 fn legacy_equivalent_projection_is_still_migrated_to_canonical_bytes()
 -> Result<(), Box<dyn std::error::Error>> {
     let dir = tempfile::tempdir()?;
-    let journal = companion(1)?;
+    let journal = companion(/*attempts*/ 1)?;
     let path = dir.path().join(RESTART_JOURNAL_FILE);
     std::fs::write(&path, serde_json::to_vec(&journal)?)?;
     std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o600))?;
@@ -87,7 +87,7 @@ fn legacy_equivalent_projection_is_still_migrated_to_canonical_bytes()
 fn corrupt_existing_record_is_not_repaired_by_an_unchanged_write()
 -> Result<(), Box<dyn std::error::Error>> {
     let dir = tempfile::tempdir()?;
-    let journal = companion(0)?;
+    let journal = companion(/*attempts*/ 0)?;
     write_restart_journal(dir.path(), &journal)?;
     let path = dir.path().join(RESTART_JOURNAL_FILE);
     let corrupt = b"{\"schema_version\":2,\"record_sha256\":\"invalid\"}";
@@ -101,7 +101,7 @@ fn corrupt_existing_record_is_not_repaired_by_an_unchanged_write()
 fn descriptor_binding_rejects_a_file_replaced_after_path_validation()
 -> Result<(), Box<dyn std::error::Error>> {
     let dir = tempfile::tempdir()?;
-    write_restart_journal(dir.path(), &companion(0)?)?;
+    write_restart_journal(dir.path(), &companion(/*attempts*/ 0)?)?;
     let path = dir.path().join(RESTART_JOURNAL_FILE);
     let validated = std::fs::symlink_metadata(&path)?;
     let original = File::open(&path)?;
@@ -120,7 +120,7 @@ fn descriptor_binding_rejects_a_file_replaced_after_path_validation()
 fn descriptor_binding_rejects_symlink_to_identical_canonical_bytes()
 -> Result<(), Box<dyn std::error::Error>> {
     let dir = tempfile::tempdir()?;
-    let journal = companion(0)?;
+    let journal = companion(/*attempts*/ 0)?;
     write_restart_journal(dir.path(), &journal)?;
     let path = dir.path().join(RESTART_JOURNAL_FILE);
     let validated = std::fs::symlink_metadata(&path)?;
@@ -141,10 +141,10 @@ fn descriptor_binding_rejects_symlink_to_identical_canonical_bytes()
 fn visible_rename_after_directory_sync_failure_is_not_a_durable_acknowledgement()
 -> Result<(), Box<dyn std::error::Error>> {
     let dir = tempfile::tempdir()?;
-    let journal = companion(0)?;
+    let journal = companion(/*attempts*/ 0)?;
     write_restart_journal(dir.path(), &journal)?;
     let mut changed = read_record(dir.path())?.ok_or("missing restart record")?;
-    changed.companion = Some(companion(1)?);
+    changed.companion = Some(companion(/*attempts*/ 1)?);
 
     let unknown = write_record_with_io(
         dir.path(),
@@ -161,7 +161,7 @@ fn visible_rename_after_directory_sync_failure_is_not_a_durable_acknowledgement(
     let path = dir.path().join(RESTART_JOURNAL_FILE);
     let visible = File::open(&path)?;
     let visible_identity = identity(&visible)?;
-    assert_eq!(read_restart_journal(dir.path())?, Some(companion(1)?));
+    assert_eq!(read_restart_journal(dir.path())?, Some(companion(/*attempts*/ 1)?));
 
     let sync_attempted = Cell::new(false);
     let still_unknown = write_record_with_io(

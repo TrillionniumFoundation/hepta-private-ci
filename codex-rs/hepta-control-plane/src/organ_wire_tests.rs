@@ -431,7 +431,7 @@ fn registry_admission_is_required_before_native_handoff_host_construction()
         receipt.payload_digest,
         compiled_body_graph_digest_v2(&bytes).unwrap()
     );
-    assert_eq!(receipt.generation, generation(7));
+    assert_eq!(receipt.generation, generation(/*value*/ 7));
     assert_eq!(receipt.authority, AuthorityPosture::DENY_ALL);
     let callbacks = Arc::new(AtomicUsize::new(0));
     let mut host = verified
@@ -440,7 +440,7 @@ fn registry_admission_is_required_before_native_handoff_host_construction()
     host.start_all()
         .unwrap_or_else(|error| panic!("start: {error:?}"));
     let deliveries = host
-        .dispatch_once(generation(7), &id("organ:0"), 0, b"ping")
+        .dispatch_once(generation(/*value*/ 7), &id("organ:0"), /*output_port*/ 0, b"ping")
         .unwrap_or_else(|error| panic!("dispatch: {error:?}"));
     assert_eq!(deliveries[0].authority, AuthorityPosture::DENY_ALL);
 

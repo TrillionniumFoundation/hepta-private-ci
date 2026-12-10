@@ -59,7 +59,7 @@ fn manifest(artifact_id: &str, objective_digest: Digest32) -> ArtifactManifest {
     ArtifactManifest {
         artifact_id: id(artifact_id),
         kind: ArtifactKind::Policy,
-        generation: must(Generation::new(1)),
+        generation: must(Generation::new(/*value*/ 1)),
         predecessor_id: None,
         content_digest: Digest32::of_bytes(artifact_id.as_bytes()),
         objective_digest,
@@ -80,7 +80,7 @@ fn contribution(
         candidate_id: id(candidate_id),
         organ_id: id("planner"),
         objective_digest,
-        generation: must(Generation::new(1)),
+        generation: must(Generation::new(/*value*/ 1)),
         feasibility,
         utility: vec![AxisValue {
             axis: id("success"),
@@ -108,7 +108,7 @@ fn objective_to_ndu_to_independent_learning_ledger_is_replayable_and_revocable()
         ObjectiveSourceEnvelope {
             request_id: id("request-value-learning-1"),
             principal_scope: id("principal:alpha"),
-            revision: must(Revision::new(1)),
+            revision: must(Revision::new(/*value*/ 1)),
             source_trust: SourceTrust::PrincipalStructured,
             source_digest: Digest32::of_bytes(b"structured-request"),
             schema_digest: Digest32::of_bytes(b"objective-schema-v1"),
@@ -183,25 +183,25 @@ fn objective_to_ndu_to_independent_learning_ledger_is_replayable_and_revocable()
     let evaluation = must(evaluate_candidates_with_policy(
         ContributionSet {
             objective_digest,
-            generation: must(Generation::new(1)),
+            generation: must(Generation::new(/*value*/ 1)),
             contributions: vec![
-                contribution("abstain", objective_digest, 0, FeasibilityPosture::Feasible),
+                contribution("abstain", objective_digest, /*success*/ 0, FeasibilityPosture::Feasible),
                 contribution(
                     "policy-safe",
                     objective_digest,
-                    1,
+                    /*success*/ 1,
                     FeasibilityPosture::Feasible,
                 ),
                 contribution(
                     "policy-unsafe",
                     objective_digest,
-                    100,
+                    /*success*/ 100,
                     FeasibilityPosture::HardConstraintViolation,
                 ),
             ],
         },
         utility_profile,
-        None,
+        /*scalarization*/ None,
         evaluation_policy,
     ));
     assert_eq!(

@@ -329,7 +329,7 @@ mod tests {
         let store = CognitiveStore::open(&fleet.layout().agent(&owner))
             .await
             .expect("store");
-        let fence = CompactFence::new(11, 13, 1, "turn-binding-fence").expect("fence");
+        let fence = CompactFence::new(/*authority_epoch*/ 11, /*owner_epoch*/ 13, /*generation*/ 1, "turn-binding-fence").expect("fence");
         let lease = if bound {
             let expires = SystemTime::now()
                 .duration_since(UNIX_EPOCH)
@@ -372,7 +372,7 @@ mod tests {
             store
                 .open_local_compact_executor(
                     "journal:turn-binding",
-                    CompactFence::new(11, 13, 1, "turn-binding-fence").expect("fence"),
+                    CompactFence::new(/*authority_epoch*/ 11, /*owner_epoch*/ 13, /*generation*/ 1, "turn-binding-fence").expect("fence"),
                 )
                 .await
                 .expect("legacy executor")
@@ -383,7 +383,7 @@ mod tests {
     #[tokio::test]
     async fn exact_bound_handles_form_a_local_only_contract() {
         let temp = TempDir::new().expect("temp");
-        let (lease, executor) = prepared(&temp, true).await;
+        let (lease, executor) = prepared(&temp, /*bound*/ true).await;
         let binding = LocalTurnLifecycleBinding::from_handles("turn:931", &lease, &executor)
             .expect("binding");
         binding.validate().expect("valid binding");
@@ -400,7 +400,7 @@ mod tests {
     #[tokio::test]
     async fn legacy_lease_or_executor_is_rejected_fail_closed() {
         let temp = TempDir::new().expect("temp");
-        let (lease, executor) = prepared(&temp, false).await;
+        let (lease, executor) = prepared(&temp, /*bound*/ false).await;
         assert!(matches!(
             LocalTurnLifecycleBinding::from_handles("turn:931", &lease, &executor),
             Err(LocalTurnLifecycleBindingError::ExecutorUnbound)
@@ -411,9 +411,9 @@ mod tests {
     #[tokio::test]
     async fn mismatched_store_or_fence_is_rejected() {
         let temp = TempDir::new().expect("temp");
-        let (lease, executor) = prepared(&temp, true).await;
+        let (lease, executor) = prepared(&temp, /*bound*/ true).await;
         let other_temp = TempDir::new().expect("other temp");
-        let (other_lease, _other_executor) = prepared(&other_temp, true).await;
+        let (other_lease, _other_executor) = prepared(&other_temp, /*bound*/ true).await;
         assert!(matches!(
             LocalTurnLifecycleBinding::from_handles("turn:931", &other_lease, &executor),
             Err(LocalTurnLifecycleBindingError::LeaseMismatch(_))
@@ -431,7 +431,7 @@ mod tests {
     #[tokio::test]
     async fn turn_identity_and_digest_tampering_fail_closed() {
         let temp = TempDir::new().expect("temp");
-        let (lease, executor) = prepared(&temp, true).await;
+        let (lease, executor) = prepared(&temp, /*bound*/ true).await;
         let mut binding = LocalTurnLifecycleBinding::from_handles("turn:931", &lease, &executor)
             .expect("binding");
         binding.turn_id_sha256 = Sha256Digest::for_bytes(b"other-turn");

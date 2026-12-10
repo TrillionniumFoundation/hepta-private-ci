@@ -95,7 +95,7 @@ fn b1_profile_is_exact_default_deny_and_key_generation_forbidden() {
             .allows_static_route("/basil.broker.v1.FutureService/New")
             .is_err()
     );
-    assert!(profile.require_registered_key(None).is_err());
+    assert!(profile.require_registered_key(/*registration*/ None).is_err());
     profile
         .require_registered_key(Some(&registration()))
         .expect("registered key");

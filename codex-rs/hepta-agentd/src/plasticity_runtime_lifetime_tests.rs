@@ -134,7 +134,7 @@ fn policy_manifest(
     ArtifactManifest {
         artifact_id: id(artifact_id),
         kind: ArtifactKind::Policy,
-        generation: generation(1),
+        generation: generation(/*value*/ 1),
         predecessor_id: None,
         content_digest,
         objective_digest,
@@ -149,7 +149,7 @@ fn sparse_config(selected_artifact_digest: Digest32) -> SparseConfig {
     SparseConfig {
         model_digest: selected_artifact_digest,
         normalization_digest: digest("normalization"),
-        generation: generation(1),
+        generation: generation(/*value*/ 1),
         width: 5,
         top_k: 1,
         temporal_decay_q24: Q24 / 2,
@@ -223,10 +223,10 @@ impl AgentdFixture {
         .expect("manifest");
         let record = registry.register(manifest).expect("register");
         registry
-            .compare_and_transition(&agent_id, 0, AgentLifecycle::Starting)
+            .compare_and_transition(&agent_id, /*expected_generation*/ 0, AgentLifecycle::Starting)
             .expect("starting");
         registry
-            .compare_and_transition(&agent_id, 1, AgentLifecycle::Running)
+            .compare_and_transition(&agent_id, /*expected_generation*/ 1, AgentLifecycle::Running)
             .expect("running");
         let identity = AgentdIdentity {
             agent_id,
@@ -249,7 +249,7 @@ impl AgentdFixture {
 
     fn state(&self) -> Arc<AgentdState> {
         let state =
-            AgentdState::new(self.identity.clone(), self.registry.clone(), 16).expect("state");
+            AgentdState::new(self.identity.clone(), self.registry.clone(), /*event_capacity*/ 16).expect("state");
         state.refresh_generation().expect("refresh running");
         state.mark_app_server_ready().expect("app ready");
         Arc::new(state)
@@ -398,7 +398,7 @@ fn build_owner_sources(
         new_file(&neuron_path),
         sparse_config(selected_artifact_digest),
         sparse_scope(objective_digest),
-        16,
+        /*max_records*/ 16,
     )
     .expect("neuron journal");
     neuron_journal
@@ -468,7 +468,7 @@ fn build_owner_sources(
             ArtifactManifest {
                 artifact_id: id("artifact:baseline"),
                 kind: ArtifactKind::Model,
-                generation: generation(1),
+                generation: generation(/*value*/ 1),
                 predecessor_id: None,
                 content_digest: selected_artifact_digest,
                 objective_digest,
@@ -538,7 +538,7 @@ fn build_owner_sources(
             pending_outcomes: 0,
             censored_outcomes: 0,
         },
-        50,
+        /*now*/ 50,
     )
     .expect("dataset freeze");
     let dataset_digest = dataset.snapshot.dataset_digest;
@@ -638,15 +638,15 @@ fn resolver(sources: &OwnerSources) -> ConcretePlasticityOwnerEvidenceResolverV1
         sources.artifacts.clone(),
         id("policy:broadcast"),
         vec![sources.binding.clone()],
-        40,
-        60,
+        /*observed_at*/ 40,
+        /*expires_at*/ 60,
     )
     .expect("dynamic resolver");
     ConcretePlasticityOwnerEvidenceResolverV1::new(
         sources.dataset.clone(),
         sources.artifacts.clone(),
-        40,
-        60,
+        /*artifact_observed_at*/ 40,
+        /*artifact_expires_at*/ 60,
         vec![
             PlasticityArtifactOwnerBindingV1 {
                 kind: PlasticityOwnerEvidenceKindV1::UpdateRule,
@@ -673,8 +673,8 @@ fn signed_request(
         objective_digest: sources.objective_digest,
         generator_profile: sources.profile.clone(),
         generated: sources.generated.clone(),
-        baseline_generation: generation(1),
-        candidate_generation: generation(2),
+        baseline_generation: generation(/*value*/ 1),
+        candidate_generation: generation(/*value*/ 2),
         dataset_digest: sources.dataset_digest,
         update_rule_digest: sources.update_rule_digest,
         modulator_digest: sources.modulator_digest,
@@ -690,7 +690,7 @@ fn signed_request(
         &sources.owner_policy,
         artifact_head,
         ledger_head,
-        50,
+        /*now*/ 50,
     )
     .expect("owner frontier");
     let coverage = build_generator_coverage_receipt_v1(
@@ -714,28 +714,28 @@ fn signed_request(
         ledger,
         &owner_evidence_resolver,
         &sources.owner_policy,
-        50,
+        /*now*/ 50,
     )
     .expect("resolve admission");
 
     let generator_attestation = signing.sign(
         verifier,
         sources.objective_digest,
-        0,
+        /*signer*/ 0,
         LearningEvidenceRoleV1::Generator,
         &parameter_generator_signing_payload_v3(&sources.generated),
     );
     let admission_attestation = signing.sign(
         verifier,
         sources.objective_digest,
-        1,
+        /*signer*/ 1,
         LearningEvidenceRoleV1::Observer,
         &plasticity_admission_signing_payload_v1(&admission),
     );
     let coverage_attestation = signing.sign(
         verifier,
         sources.objective_digest,
-        1,
+        /*signer*/ 1,
         LearningEvidenceRoleV1::Observer,
         &generator_coverage_signing_payload_v1(&coverage),
     );
@@ -748,7 +748,7 @@ fn signed_request(
     let no_change_attestation = signing.sign(
         verifier,
         sources.objective_digest,
-        2,
+        /*signer*/ 2,
         LearningEvidenceRoleV1::Evaluator,
         &no_change_payload,
     );
@@ -783,8 +783,8 @@ fn signed_topology_request(
         id("module:topology:lifetime"),
         id("owner:topology:current"),
         id("owner:topology:next"),
-        1,
-        2,
+        /*predecessor_writer_fence*/ 1,
+        /*successor_writer_fence*/ 2,
         digest("topology:source-store:lifetime"),
         digest("topology:migration:lifetime"),
         digest("topology:rollback:lifetime"),
@@ -811,8 +811,8 @@ fn signed_topology_request(
         proposer_generation_id: signing.principals[0].principal_id.clone(),
         selected_artifact_digest,
         window: window.clone(),
-        baseline_generation: generation(1),
-        candidate_generation: generation(2),
+        baseline_generation: generation(/*value*/ 1),
+        candidate_generation: generation(/*value*/ 2),
         rollback_predecessor_digest: selected_artifact_digest,
         changes: vec![change],
         handoffs: vec![handoff],
@@ -823,29 +823,29 @@ fn signed_topology_request(
             artifact_registry_head_digest: Digest32::ZERO,
             qualification_evidence_head_digest: Digest32::ZERO,
             window: window.clone(),
-            baseline_generation: generation(1),
-            candidate_generation: generation(2),
+            baseline_generation: generation(/*value*/ 1),
+            candidate_generation: generation(/*value*/ 2),
             generation_digest: Digest32::ZERO,
             evaluation_receipt_digest: digest("topology:evaluation:lifetime"),
         },
         generator_attestation: signing.sign(
             verifier,
             sources.objective_digest,
-            0,
+            /*signer*/ 0,
             LearningEvidenceRoleV1::Generator,
             b"topology-placeholder",
         ),
         observer_attestation: signing.sign(
             verifier,
             sources.objective_digest,
-            1,
+            /*signer*/ 1,
             LearningEvidenceRoleV1::Observer,
             b"topology-placeholder",
         ),
         evaluator_attestation: signing.sign(
             verifier,
             sources.objective_digest,
-            2,
+            /*signer*/ 2,
             LearningEvidenceRoleV1::Evaluator,
             b"topology-placeholder",
         ),
@@ -861,8 +861,8 @@ fn signed_topology_request(
             objective_digest: sources.objective_digest,
             selected_artifact_digest,
             window,
-            baseline_generation: generation(1),
-            candidate_generation: generation(2),
+            baseline_generation: generation(/*value*/ 1),
+            candidate_generation: generation(/*value*/ 2),
             generation_digest,
             evaluation_receipt_digest: request.admission.evaluation_receipt_digest,
         },
@@ -873,21 +873,21 @@ fn signed_topology_request(
     request.generator_attestation = signing.sign(
         verifier,
         sources.objective_digest,
-        0,
+        /*signer*/ 0,
         LearningEvidenceRoleV1::Generator,
         &generation_payload,
     );
     request.observer_attestation = signing.sign(
         verifier,
         sources.objective_digest,
-        1,
+        /*signer*/ 1,
         LearningEvidenceRoleV1::Observer,
         &topology_admission_signing_payload_v1(&request.admission),
     );
     request.evaluator_attestation = signing.sign(
         verifier,
         sources.objective_digest,
-        2,
+        /*signer*/ 2,
         LearningEvidenceRoleV1::Evaluator,
         &topology_evaluation_signing_payload_v1(&request.admission),
     );
@@ -920,7 +920,7 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
     let ledger_binding = digest("ledger:binding");
 
     let mut ledger =
-        DurableLedger::create(new_file(&files.ledger), ledger_binding, 32).expect("ledger create");
+        DurableLedger::create(new_file(&files.ledger), ledger_binding, /*max_records*/ 32).expect("ledger create");
     ledger
         .append_qualification(
             Digest32::ZERO,
@@ -951,19 +951,19 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
         new_file(&files.parameter_registry),
         new_file(&files.parameter_anchor),
         parameter_scope,
-        32,
+        /*maximum_records*/ 32,
     )
     .expect("parameter writer");
     let (topology_writer, topology_anchor_store) = bootstrap_agentd_topology_writer_v1(
         new_file(&files.topology_registry),
         new_file(&files.topology_anchor),
         topology_scope,
-        32,
+        /*maximum_records*/ 32,
     )
     .expect("topology writer");
 
     let bootstrap = PlasticityRuntimeBootstrapV1::new(
-        8,
+        /*capacity*/ 8,
         sources.artifacts.clone(),
         ledger,
         Box::new(resolver(&sources)),
@@ -986,7 +986,7 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
     );
 
     let first = state
-        .submit_parameter_plasticity_v1(request.clone(), 50)
+        .submit_parameter_plasticity_v1(request.clone(), /*now*/ 50)
         .await
         .expect("first product proposal");
     assert_eq!(
@@ -997,7 +997,7 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
     assert_eq!(first.registry.disposition, AppendDisposition::Inserted);
 
     let first_topology = state
-        .submit_topology_plasticity_v1(topology_request.clone(), 50)
+        .submit_topology_plasticity_v1(topology_request.clone(), /*now*/ 50)
         .await
         .expect("first topology product proposal");
     assert_eq!(first_topology.durable.sequence, 1);
@@ -1016,7 +1016,7 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
     let recovered_ledger = DurableLedger::recover(
         existing_file(&files.ledger),
         ledger_binding,
-        32,
+        /*max_records*/ 32,
         LedgerRecovery::Acknowledged(ledger_anchor),
     )
     .expect("recover ledger");
@@ -1024,20 +1024,20 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
         existing_file(&files.parameter_registry),
         existing_file(&files.parameter_anchor),
         parameter_scope,
-        32,
+        /*maximum_records*/ 32,
     )
     .expect("reopen parameter writer");
     let (topology_writer, topology_anchor_store) = reopen_agentd_topology_writer_v1(
         existing_file(&files.topology_registry),
         existing_file(&files.topology_anchor),
         topology_scope,
-        32,
+        /*maximum_records*/ 32,
     )
     .expect("reopen acknowledged topology writer");
 
     let restarted_state = daemon.state();
     let restarted_bootstrap = PlasticityRuntimeBootstrapV1::new(
-        8,
+        /*capacity*/ 8,
         sources.artifacts.clone(),
         recovered_ledger,
         Box::new(resolver(&sources)),
@@ -1062,7 +1062,7 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
     );
 
     let second = restarted_state
-        .submit_parameter_plasticity_v1(request, 50)
+        .submit_parameter_plasticity_v1(request, /*now*/ 50)
         .await
         .expect("idempotent replay after restart");
     assert_eq!(second.registry.sequence, 1);
@@ -1073,7 +1073,7 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
     );
 
     let second_topology = restarted_state
-        .submit_topology_plasticity_v1(topology_request, 50)
+        .submit_topology_plasticity_v1(topology_request, /*now*/ 50)
         .await
         .expect("idempotent topology replay after restart");
     assert_eq!(second_topology.durable.sequence, 1);
@@ -1100,7 +1100,7 @@ async fn agentd_lifetime_owner_submits_restarts_and_reconciles_idempotently() {
         existing_file(&files.parameter_registry),
         existing_file(&files.parameter_anchor),
         parameter_scope,
-        32,
+        /*maximum_records*/ 32,
     )
     .expect("final reconcile");
     assert_eq!(reconciled.record_count().expect("record count"), 1);

@@ -28,7 +28,7 @@ fn legacy_indicator_values_keep_original_acceptance_boundary() {
         for standard in 0..=255 {
             for universal in 0..=255 {
                 let bytes = fixed_fixture(version, (standard, universal));
-                let actual = Zone::tzif(&bytes).ok().and_then(|zone| zone.offset(0).ok());
+                let actual = Zone::tzif(&bytes).ok().and_then(|zone| zone.offset(/*seconds*/ 0).ok());
                 let expected = if (standard, universal) == (0, 1) {
                     None
                 } else {
@@ -50,7 +50,7 @@ fn incomplete_blocks_and_invalid_dst_flags_remain_rejected() {
         for length in 0..bytes.len() {
             let actual = Zone::tzif(&bytes[..length])
                 .ok()
-                .and_then(|zone| zone.offset(0).ok());
+                .and_then(|zone| zone.offset(/*seconds*/ 0).ok());
             // One newline is a valid empty footer in both readers.
             let expected = if version != 0 && length == bytes.len() - 1 {
                 Some(3_600)
@@ -90,9 +90,9 @@ fn absent_extrapolation_footer_keeps_last_real_offset() {
     let zone = Zone::tzif(&bytes).expect("transition without footer");
     assert_eq!(
         [
-            zone.offset(-1),
-            zone.offset(0),
-            zone.offset(8_210_266_876_799)
+            zone.offset(/*seconds*/ -1),
+            zone.offset(/*seconds*/ 0),
+            zone.offset(/*seconds*/ 8_210_266_876_799)
         ],
         [Ok(0), Ok(3_600), Ok(3_600)]
     );
@@ -103,7 +103,7 @@ fn invalid_offsets_do_not_silently_select_utc() {
     let mut bytes = fixed_fixture(/*version*/ 0, (2, 255));
     bytes[44..48].copy_from_slice(&86_400_i32.to_be_bytes());
     let zone = Zone::tzif(&bytes).expect("structurally valid zone");
-    assert_eq!(zone.offset(0), Err(LocalTimeError::InvalidOffset));
+    assert_eq!(zone.offset(/*seconds*/ 0), Err(LocalTimeError::InvalidOffset));
 }
 
 #[test]
@@ -148,13 +148,13 @@ fn explicit_posix_offset_hours_retain_configuration_rejection() {
     assert_eq!(
         Zone::posix("XYZ-23:59:59")
             .expect("positive maximum")
-            .offset(0),
+            .offset(/*seconds*/ 0),
         Ok(86_399)
     );
     assert_eq!(
         Zone::posix("XYZ23:59:59")
             .expect("negative maximum")
-            .offset(0),
+            .offset(/*seconds*/ 0),
         Ok(-86_399)
     );
 }

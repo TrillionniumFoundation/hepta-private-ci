@@ -1030,7 +1030,7 @@ mod tests {
 
     #[test]
     fn capabilities_endpoint_is_additive_and_bounded() {
-        let request = AgentdRequest::capabilities(1, 1);
+        let request = AgentdRequest::capabilities(/*request_id*/ 1, /*spawn_generation*/ 1);
         let bytes = serde_json::to_vec(&request).expect("serialize capabilities request");
         assert!(bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(
@@ -1086,7 +1086,7 @@ mod tests {
 
     #[test]
     fn health_wire_round_trip_is_strict_and_bounded() {
-        let request = AgentdRequest::health(7, 11);
+        let request = AgentdRequest::health(/*request_id*/ 7, /*spawn_generation*/ 11);
         let request_bytes = serde_json::to_vec(&request).expect("serialize request");
         assert!(request_bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(
@@ -1125,12 +1125,12 @@ mod tests {
             "019153a4-3088-7e03-a56a-9b1964f75ddd",
             "x".repeat(32 * 1024),
             codex_hepta_automation::AutomationSchedule::Once,
-            123,
-            100,
+            /*first_run_at_ms*/ 123,
+            /*created_at_ms*/ 100,
         );
         draft.task_id =
             AutomationTaskId::parse("019153a4-3088-7000-a56a-9b1964f75001").expect("task id");
-        let request = AgentdRequest::automation_create(9, 3, draft);
+        let request = AgentdRequest::automation_create(/*request_id*/ 9, /*spawn_generation*/ 3, draft);
         let bytes = serde_json::to_vec(&request).expect("serialize request");
         assert!(bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(
@@ -1157,14 +1157,14 @@ mod tests {
             },
         };
         let calendar = AgentdRequest::automation_create_calendar_v2(
-            10,
-            3,
+            /*request_id*/ 10,
+            /*spawn_generation*/ 3,
             AutomationTaskDraft::new(
                 "019153a4-3088-7e03-a56a-9b1964f75ddd",
                 "calendar task",
                 codex_hepta_automation::AutomationSchedule::Once,
-                123,
-                100,
+                /*first_run_at_ms*/ 123,
+                /*created_at_ms*/ 100,
             ),
             schedule,
             codex_hepta_automation::AutomationMissedRunPolicy::Coalesce,
@@ -1216,8 +1216,8 @@ mod tests {
             .flat_map(|byte| format!("{byte:02x}").chars().collect::<Vec<_>>())
             .collect::<String>();
         let request = AgentdRequest::automation_execute_effect(
-            11,
-            3,
+            /*request_id*/ 11,
+            /*spawn_generation*/ 3,
             intent,
             wire_payload_hex,
             signed_grant,
@@ -1269,11 +1269,11 @@ mod tests {
     fn memory_federation_control_is_typed_strict_and_bounded() {
         let consumer = AgentId::parse("019153a4-3088-7e03-a56a-9b1964f75dd3").expect("consumer id");
         let grant = AgentdRequest::memory_federation_grant(
-            10,
-            3,
+            /*request_id*/ 10,
+            /*spawn_generation*/ 3,
             consumer,
             MemoryFederationScopeKind::WorkspacePrivate,
-            3_600,
+            /*lifetime_seconds*/ 3_600,
         );
         let grant_bytes = serde_json::to_vec(&grant).expect("serialize grant");
         assert!(grant_bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
@@ -1285,7 +1285,7 @@ mod tests {
         let capability_id =
             MemoryFederationCapabilityId::parse(format!("federation:v1:{}", "a".repeat(64)))
                 .expect("capability id");
-        let revoke = AgentdRequest::memory_federation_revoke(11, 3, capability_id);
+        let revoke = AgentdRequest::memory_federation_revoke(/*request_id*/ 11, /*spawn_generation*/ 3, capability_id);
         let revoke_bytes = serde_json::to_vec(&revoke).expect("serialize revoke");
         assert!(revoke_bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(
@@ -1312,7 +1312,7 @@ mod tests {
             fence_digest: "7".repeat(64),
             deadline_ms: 9_999,
         };
-        let start = AgentdRequest::run_start(12, 3, snapshot.clone());
+        let start = AgentdRequest::run_start(/*request_id*/ 12, /*spawn_generation*/ 3, snapshot.clone());
         let start_bytes = serde_json::to_vec(&start).expect("serialize run start");
         assert!(start_bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(
@@ -1333,7 +1333,7 @@ mod tests {
             context_digest: "5".repeat(64),
             compilation_receipt_digest: "6".repeat(64),
         };
-        let attach = AgentdRequest::run_attach_context(13, 3, 1, attachment);
+        let attach = AgentdRequest::run_attach_context(/*request_id*/ 13, /*spawn_generation*/ 3, /*expected_revision*/ 1, attachment);
         let attach_bytes = serde_json::to_vec(&attach).expect("serialize attachment");
         assert!(attach_bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(
@@ -1342,10 +1342,10 @@ mod tests {
         );
 
         let cancel = AgentdRequest::run_cancel(
-            14,
-            3,
+            /*request_id*/ 14,
+            /*spawn_generation*/ 3,
             snapshot.run_id.clone(),
-            2,
+            /*expected_revision*/ 2,
             "operator_request".to_string(),
         );
         let cancel_bytes = serde_json::to_vec(&cancel).expect("serialize cancellation");
@@ -1355,7 +1355,7 @@ mod tests {
             cancel
         );
 
-        let release = AgentdRequest::run_release_closed(16, 4, "run.1".to_string(), 10);
+        let release = AgentdRequest::run_release_closed(/*request_id*/ 16, /*spawn_generation*/ 4, "run.1".to_string(), /*expected_revision*/ 10);
         let release_bytes = serde_json::to_vec(&release).expect("serialize release");
         assert!(release_bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(
@@ -1370,11 +1370,11 @@ mod tests {
         let binding = HostTurnAuthorityBinding::new(
             owner,
             "lease:transport-witness",
-            7,
-            11,
-            3,
+            /*authority_epoch*/ 7,
+            /*owner_epoch*/ 11,
+            /*generation*/ 3,
             "fence:transport-witness",
-            1_900_000_000,
+            /*lease_expires_at_unix_seconds*/ 1_900_000_000,
             Sha256Digest::for_bytes(b"transport-head"),
         )
         .expect("valid host authority binding");

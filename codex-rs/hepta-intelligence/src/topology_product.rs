@@ -412,8 +412,8 @@ mod tests {
             id("module:adapter"),
             id("owner:old"),
             id("owner:new"),
-            3,
-            4,
+            /*predecessor_writer_fence*/ 3,
+            /*successor_writer_fence*/ 4,
             digest(b"source-store"),
             digest(b"migration"),
             digest(b"rollback"),
@@ -454,8 +454,8 @@ mod tests {
             proposer_generation_id: principals[0].principal_id.clone(),
             selected_artifact_digest: artifact,
             window: window.clone(),
-            baseline_generation: generation(4),
-            candidate_generation: generation(5),
+            baseline_generation: generation(/*value*/ 4),
+            candidate_generation: generation(/*value*/ 5),
             rollback_predecessor_digest: artifact,
             changes: vec![change],
             handoffs: vec![handoff],
@@ -466,8 +466,8 @@ mod tests {
                 artifact_registry_head_digest: digest(b"artifact-head"),
                 qualification_evidence_head_digest: digest(b"evidence-head"),
                 window,
-                baseline_generation: generation(4),
-                candidate_generation: generation(5),
+                baseline_generation: generation(/*value*/ 4),
+                candidate_generation: generation(/*value*/ 5),
                 generation_digest: Digest32::ZERO,
                 evaluation_receipt_digest: digest(b"evaluation-receipt"),
             },
@@ -502,12 +502,12 @@ mod tests {
         let mut registry = DurableTopologyProposalRegistryV1::bootstrap_empty(
             tempfile().expect("registry"),
             digest(b"registry-scope"),
-            9,
-            8,
+            /*writer_fence*/ 9,
+            /*maximum_records*/ 8,
         )
         .expect("registry");
         let receipt =
-            propose_authenticated_topology_plasticity_v1(request, &verifier, &mut registry, 50)
+            propose_authenticated_topology_plasticity_v1(request, &verifier, &mut registry, /*now*/ 50)
                 .expect("topology product");
         assert_eq!(
             receipt.governed.proposal.proposer_id,

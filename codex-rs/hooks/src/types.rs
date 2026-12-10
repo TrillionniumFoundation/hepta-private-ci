@@ -84,7 +84,7 @@ fn serialize_triggered_at<S>(
 where
     S: Serializer,
 {
-    serializer.serialize_str(&value.to_rfc3339_opts(SecondsFormat::Secs, true))
+    serializer.serialize_str(&value.to_rfc3339_opts(SecondsFormat::Secs, /*use_z*/ true))
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -117,7 +117,7 @@ mod tests {
             session_id,
             cwd: cwd.clone(),
             client: None,
-            triggered_at: codex_utils_time::Timestamp::from_ymd_hms(2025, 1, 1, 0, 0, 0)
+            triggered_at: codex_utils_time::Timestamp::from_ymd_hms(/*year*/ 2025, /*month*/ 1, /*day*/ 1, /*hour*/ 0, /*minute*/ 0, /*second*/ 0)
                 .expect("valid timestamp"),
             hook_event: HookEvent::AfterAgent {
                 event: HookEventAfterAgent {

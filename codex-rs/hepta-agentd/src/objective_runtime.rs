@@ -82,7 +82,7 @@ impl ObjectiveRuntimeHost {
         identity: &AgentdIdentity,
         profile_file: &Path,
     ) -> Result<Self, AgentdError> {
-        let bytes = read_private_owner_file(profile_file, identity, 262_144)?;
+        let bytes = read_private_owner_file(profile_file, identity, /*maximum_bytes*/ 262_144)?;
         let profile = decode_admission_profile_json_v1(&bytes)
             .map_err(|error| invalid(&format!("objective profile: {error}")))?;
         if profile.allowed_trusted_source_identities.is_empty() {

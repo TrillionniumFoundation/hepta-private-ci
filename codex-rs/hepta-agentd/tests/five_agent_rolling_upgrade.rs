@@ -117,7 +117,7 @@ async fn five_real_agentd_processes_roll_one_agent_without_stopping_peers() -> R
         )?;
         eprintln!("FLEET_STAGE start agent={index}");
         fleet.start_release(agent, initial)?;
-        let (control, health) = fleet.wait_ready(agent, 1).await?;
+        let (control, health) = fleet.wait_ready(agent, /*generation*/ 1).await?;
         eprintln!("FLEET_STAGE ready agent={index}");
         ensure!(health.ready, "agent {index} did not become ready");
         ensure!(control.session_ingress().await?.socket_path == agent.layout.app_server_socket());
@@ -160,7 +160,7 @@ async fn five_real_agentd_processes_roll_one_agent_without_stopping_peers() -> R
     let now_ms = unix_time_ms()?;
     let mut peer_tasks = Vec::new();
     for ((agent, thread_id), index) in agents[1..].iter().zip(thread_ids.iter()).zip(1_u64..) {
-        let control = fleet.control_client(agent, 1)?;
+        let control = fleet.control_client(agent, /*generation*/ 1)?;
         let draft = AutomationTaskDraft::new(
             thread_id,
             format!("peer {index} automation continues while Agent A is stopped"),
@@ -307,7 +307,7 @@ async fn five_real_agentd_processes_roll_one_agent_without_stopping_peers() -> R
     ensure!(!final_a.release_change_pending);
     assert_peers_healthy_and_unchanged(&fleet, &agents[1..], &peer_baseline).await?;
     for (control, task_id) in &peer_tasks {
-        let tasks = control.automation_list(32).await?;
+        let tasks = control.automation_list(/*limit*/ 32).await?;
         ensure!(
             tasks
                 .iter()
@@ -369,7 +369,7 @@ async fn six_agent_fleet_lifecycle_keeps_peers_fair_and_isolated() -> Result<()>
         eprintln!("FLEET_STAGE start agent={index}");
         fleet.start_release(agent, initial)?;
         let (control, health) = fleet
-            .wait_ready(agent, 1)
+            .wait_ready(agent, /*generation*/ 1)
             .await
             .with_context(|| format!("six-agent {index} readiness/control handshake"))?;
         eprintln!("FLEET_STAGE ready six-agent={index}");
@@ -408,7 +408,7 @@ async fn six_agent_fleet_lifecycle_keeps_peers_fair_and_isolated() -> Result<()>
     let now_ms = unix_time_ms()?;
     let mut peer_tasks = Vec::new();
     for ((agent, thread_id), index) in agents[1..].iter().zip(thread_ids.iter()).zip(1_u64..) {
-        let control = fleet.control_client(agent, 1)?;
+        let control = fleet.control_client(agent, /*generation*/ 1)?;
         let task = control
             .automation_create(AutomationTaskDraft::new(
                 thread_id,
@@ -705,7 +705,7 @@ async fn assert_peers_healthy_and_unchanged(
 async fn raw_health_response(agent: &AgentFixture, generation: u64) -> Result<String> {
     let stream = UnixStream::connect(agent.layout.agentd_control_socket()).await?;
     let (reader, mut writer) = tokio::io::split(stream);
-    let mut request = serde_json::to_vec(&AgentdRequest::health(9001, generation))?;
+    let mut request = serde_json::to_vec(&AgentdRequest::health(/*request_id*/ 9001, generation))?;
     request.push(b'\n');
     writer.write_all(&request).await?;
     writer.shutdown().await?;
@@ -718,9 +718,9 @@ async fn raw_health_response(agent: &AgentFixture, generation: u64) -> Result<St
 async fn create_peer_threads(fleet: &FleetHarness, peers: &[AgentFixture]) -> Result<Vec<String>> {
     let mut thread_ids = Vec::new();
     for peer in peers {
-        let control = fleet.control_client(peer, 1)?;
+        let control = fleet.control_client(peer, /*generation*/ 1)?;
         let ingress = control.session_ingress().await?;
-        let client = connect_app_server(&ingress.socket_path, "hepta-five-agent-e2e", 64).await?;
+        let client = connect_app_server(&ingress.socket_path, "hepta-five-agent-e2e", /*channel_capacity*/ 64).await?;
         let response: ThreadStartResponse = client
             .request_typed(ClientRequest::ThreadStart {
                 request_id: RequestId::Integer(1),
@@ -744,7 +744,7 @@ async fn wait_peer_automation_materialized(
         loop {
             let mut materialized = true;
             for (control, task_id) in tasks {
-                let tasks = control.automation_list(32).await?;
+                let tasks = control.automation_list(/*limit*/ 32).await?;
                 // For a one-shot schedule, materialization consumes the future
                 // schedule frontier. App Server queue admission and TaskFlow
                 // terminality are intentionally separate from this condition.

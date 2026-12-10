@@ -510,18 +510,18 @@ mod tests {
         let policy = codex_hepta_memory::LocalDevelopmentLifecyclePolicy::qualification_only();
         let absent = codex_hepta_memory::CognitiveRuntime::Absent;
         assert!(qualification_turn_writer_capability(
-            false,
+            /*enabled*/ false,
             Some(&policy),
             &absent,
             Some(host.clone()),
         )
         .is_none());
         assert!(
-            qualification_turn_writer_capability(true, None, &absent, Some(host.clone()),)
+            qualification_turn_writer_capability(/*enabled*/ true, /*policy*/ None, &absent, Some(host.clone()),)
                 .is_none()
         );
         assert!(
-            qualification_turn_writer_capability(true, Some(&policy), &absent, Some(host),)
+            qualification_turn_writer_capability(/*enabled*/ true, Some(&policy), &absent, Some(host),)
                 .is_none()
         );
     }

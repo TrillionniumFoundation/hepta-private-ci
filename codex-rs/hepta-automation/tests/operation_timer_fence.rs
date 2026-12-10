@@ -65,7 +65,7 @@ async fn kernel_destination_rejects_new_schedule_while_timer_is_draining() {
     let intent = automation_task_operation_intent(
         store.owner_agent_id(),
         &draft,
-        Generation::new(1).expect("epoch"),
+        Generation::new(/*value*/ 1).expect("epoch"),
     )
     .expect("intent");
     store.quiesce_timer().await.expect("quiesce");
@@ -99,7 +99,7 @@ async fn predecessor_kernel_destination_cannot_write_after_timer_handoff() {
     let intent = automation_task_operation_intent(
         old.owner_agent_id(),
         &draft,
-        Generation::new(1).expect("epoch"),
+        Generation::new(/*value*/ 1).expect("epoch"),
     )
     .expect("intent");
     old.quiesce_timer().await.expect("quiesce");
@@ -133,7 +133,7 @@ async fn retirement_blocks_new_effects_after_restart_but_preserves_old_receipts(
     let intent = automation_task_operation_intent(
         store.owner_agent_id(),
         &original,
-        Generation::new(1).expect("epoch"),
+        Generation::new(/*value*/ 1).expect("epoch"),
     )
     .expect("intent");
     let first = store
@@ -150,7 +150,7 @@ async fn retirement_blocks_new_effects_after_restart_but_preserves_old_receipts(
     let next = automation_task_operation_intent(
         recovered.owner_agent_id(),
         &new,
-        Generation::new(2).expect("epoch"),
+        Generation::new(/*value*/ 2).expect("epoch"),
     )
     .expect("new intent");
     assert_eq!(
@@ -173,7 +173,7 @@ async fn retirement_blocks_new_effects_after_restart_but_preserves_old_receipts(
         DestinationApplyDisposition::AlreadyApplied
     );
     assert_eq!(replay.destination_receipt, first.destination_receipt);
-    assert_eq!(recovered.list_tasks(10).await.expect("tasks").len(), 1);
+    assert_eq!(recovered.list_tasks(/*limit*/ 10).await.expect("tasks").len(), 1);
     assert_eq!(
         recovered.resume_timer().await,
         Err(AutomationError::TimerFenced)

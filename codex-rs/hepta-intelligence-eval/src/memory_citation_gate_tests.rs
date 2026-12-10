@@ -84,10 +84,10 @@ impl Fixture {
             selection_id: id("s"),
             objective_digest: d("objective"),
             predecessor_id: id("old"),
-            predecessor_generation: Generation::new(1).expect("generation"),
+            predecessor_generation: Generation::new(/*value*/ 1).expect("generation"),
             predecessor_artifact_digest: d("old"),
             candidate_id: id("new"),
-            candidate_generation: Generation::new(2).expect("generation"),
+            candidate_generation: Generation::new(/*value*/ 2).expect("generation"),
             candidate_artifact_digest: d("new"),
             no_change_baseline_id: id("baseline"),
             no_change_baseline_digest: d("baseline"),
@@ -209,11 +209,11 @@ impl Fixture {
                     verify_signed_citation_audit_v1(
                         &request,
                         &judgement,
-                        &f.sign(0, &request_bytes),
-                        &f.sign(1, &judged_bytes),
+                        &f.sign(/*index*/ 0, &request_bytes),
+                        &f.sign(/*index*/ 1, &judged_bytes),
                         &f.verifier,
                         &BTreeSet::new(),
-                        85,
+                        /*now*/ 85,
                     )
                     .expect("signed fixture audit"),
                 );
@@ -266,7 +266,7 @@ impl Fixture {
         signed
     }
     fn check(&self) -> Result<VerifiedMemoryCitationGateV1, CitationAuditError> {
-        let signed = self.sign(2, &memory_citation_census_payload_v1(&self.census)?);
+        let signed = self.sign(/*index*/ 2, &memory_citation_census_payload_v1(&self.census)?);
         verify_census(
             CensusContext {
                 selection: &self.selection,
@@ -312,7 +312,7 @@ fn an_old_census_cannot_outlive_trust_source_withdrawal_or_clock() {
     let f = Fixture::new(Data::Valid);
     let gate = f.check().expect("complete census");
     assert!(
-        gate.revalidate_current(&f.verifier, &BTreeSet::new(), 86)
+        gate.revalidate_current(&f.verifier, &BTreeSet::new(), /*now*/ 86)
             .is_ok()
     );
     for now in [84, 191] {
@@ -322,7 +322,7 @@ fn an_old_census_cannot_outlive_trust_source_withdrawal_or_clock() {
         );
     }
     assert!(
-        gate.revalidate_current(&f.verifier, &BTreeSet::from([d("root-0")]), 86)
+        gate.revalidate_current(&f.verifier, &BTreeSet::from([d("root-0")]), /*now*/ 86)
             .is_err()
     );
 }
@@ -372,9 +372,9 @@ fn changed_time_count_and_unobserved_intervals_reject() {
 fn forged_signature_and_generator_as_census_observer_are_rejected() {
     let f = Fixture::new(Data::Valid);
     let payload = memory_citation_census_payload_v1(&f.census).expect("payload");
-    let mut forged = f.sign(2, &payload);
+    let mut forged = f.sign(/*index*/ 2, &payload);
     forged.signature[0] ^= 1;
-    for signed in [forged, f.sign(0, &payload)] {
+    for signed in [forged, f.sign(/*index*/ 0, &payload)] {
         assert!(
             verify_census(
                 CensusContext {

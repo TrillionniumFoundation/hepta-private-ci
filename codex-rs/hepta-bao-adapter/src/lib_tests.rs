@@ -90,7 +90,7 @@ fn fixture() -> (SecretRequest, SecretLease) {
 #[test]
 fn exact_reference_returns_only_opaque_digest() {
     let (request, lease) = fixture();
-    let Ok(receipt) = resolve(1_000, request, lease) else {
+    let Ok(receipt) = resolve(/*now_ms*/ 1_000, request, lease) else {
         panic!("exact secret reference must resolve");
     };
     assert!(!receipt.contains_raw_secret);
@@ -105,21 +105,21 @@ fn exact_reference_returns_only_opaque_digest() {
 fn revoked_lease_is_rejected() {
     let (request, mut lease) = fixture();
     lease.revoked = true;
-    assert_eq!(resolve(1_000, request, lease), Err(Error::LeaseRevoked));
+    assert_eq!(resolve(/*now_ms*/ 1_000, request, lease), Err(Error::LeaseRevoked));
 }
 
 #[test]
 fn scope_drift_is_rejected() {
     let (request, mut lease) = fixture();
     lease.scope_digest = digest(b"other");
-    assert_eq!(resolve(1_000, request, lease), Err(Error::ScopeMismatch));
+    assert_eq!(resolve(/*now_ms*/ 1_000, request, lease), Err(Error::ScopeMismatch));
 }
 
 #[test]
 fn version_drift_is_rejected() {
     let (request, mut lease) = fixture();
     lease.version = 4;
-    assert_eq!(resolve(1_000, request, lease), Err(Error::VersionMismatch));
+    assert_eq!(resolve(/*now_ms*/ 1_000, request, lease), Err(Error::VersionMismatch));
 }
 
 #[test]
@@ -163,7 +163,7 @@ fn unknown_schema_and_expired_request_are_rejected() {
     let (mut request, permission) = boundary_fixture(SecretPermissionStatusV1::Denied);
     request.schema_version = 2;
     assert_eq!(
-        assess_secret_boundary_v1(1_000, &request, &permission),
+        assess_secret_boundary_v1(/*now_ms*/ 1_000, &request, &permission),
         Err(SecretBoundaryErrorV1::UnsupportedSchemaVersion("request"))
     );
 
@@ -177,7 +177,7 @@ fn unknown_schema_and_expired_request_are_rejected() {
 #[test]
 fn current_permission_still_cannot_self_mint_provider_authority() {
     let (request, permission) = boundary_fixture(SecretPermissionStatusV1::Granted);
-    let Ok(decision) = assess_secret_boundary_v1(1_000, &request, &permission) else {
+    let Ok(decision) = assess_secret_boundary_v1(/*now_ms*/ 1_000, &request, &permission) else {
         panic!("bounded assessment must be representable");
     };
     assert_eq!(
@@ -209,7 +209,7 @@ fn denied_unavailable_and_indeterminate_remain_distinct() {
         ),
     ] {
         let (request, permission) = boundary_fixture(status);
-        let Ok(decision) = assess_secret_boundary_v1(1_000, &request, &permission) else {
+        let Ok(decision) = assess_secret_boundary_v1(/*now_ms*/ 1_000, &request, &permission) else {
             panic!("negative authority state must be represented");
         };
         assert_eq!(decision.disposition(), expected);
@@ -221,7 +221,7 @@ fn denied_unavailable_and_indeterminate_remain_distinct() {
 fn revoked_and_stale_grants_fail_before_any_effect() {
     let (request, mut permission) = boundary_fixture(SecretPermissionStatusV1::Granted);
     permission.revoked = true;
-    let Ok(revoked) = assess_secret_boundary_v1(1_000, &request, &permission) else {
+    let Ok(revoked) = assess_secret_boundary_v1(/*now_ms*/ 1_000, &request, &permission) else {
         panic!("revocation must produce a decision");
     };
     assert_eq!(
@@ -232,7 +232,7 @@ fn revoked_and_stale_grants_fail_before_any_effect() {
 
     permission.revoked = false;
     permission.expires_at_ms = 1_500;
-    let Ok(expired) = assess_secret_boundary_v1(1_600, &request, &permission) else {
+    let Ok(expired) = assess_secret_boundary_v1(/*now_ms*/ 1_600, &request, &permission) else {
         panic!("expired grant must produce a decision");
     };
     assert_eq!(
@@ -247,14 +247,14 @@ fn producer_principal_and_payload_bindings_are_exact() {
     let (request, mut permission) = boundary_fixture(SecretPermissionStatusV1::Granted);
     permission.authority_producer_id = id("attacker.authority");
     assert_eq!(
-        assess_secret_boundary_v1(1_000, &request, &permission),
+        assess_secret_boundary_v1(/*now_ms*/ 1_000, &request, &permission),
         Err(SecretBoundaryErrorV1::ProducerIdentityMismatch("authority"))
     );
 
     let (request, mut permission) = boundary_fixture(SecretPermissionStatusV1::Granted);
     permission.principal_id = id("principal:other");
     assert_eq!(
-        assess_secret_boundary_v1(1_000, &request, &permission),
+        assess_secret_boundary_v1(/*now_ms*/ 1_000, &request, &permission),
         Err(SecretBoundaryErrorV1::BindingMismatch("principal"))
     );
 
@@ -263,7 +263,7 @@ fn producer_principal_and_payload_bindings_are_exact() {
     permission.request_digest = secret_boundary_request_digest_v1(&request)
         .unwrap_or_else(|error| panic!("changed request must remain valid: {error}"));
     assert_eq!(
-        assess_secret_boundary_v1(1_000, &request, &permission),
+        assess_secret_boundary_v1(/*now_ms*/ 1_000, &request, &permission),
         Err(SecretBoundaryErrorV1::BindingMismatch("payload"))
     );
 }
@@ -273,7 +273,7 @@ fn incomplete_or_overlong_grant_metadata_never_degrades_to_success() {
     let (request, mut permission) = boundary_fixture(SecretPermissionStatusV1::Granted);
     permission.quota_reservation_id = None;
     assert_eq!(
-        assess_secret_boundary_v1(1_000, &request, &permission),
+        assess_secret_boundary_v1(/*now_ms*/ 1_000, &request, &permission),
         Err(SecretBoundaryErrorV1::IncompleteGrant)
     );
 

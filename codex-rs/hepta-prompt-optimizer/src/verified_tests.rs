@@ -66,14 +66,14 @@ fn candidate(index: usize) -> PromptCandidateBindingV1 {
 fn enumerated() -> EnumeratedPromptCandidatesV1 {
     let tuple = model_tuple();
     let generation_vector = digest("generation-vector");
-    let candidates = vec![candidate(0), candidate(1)];
+    let candidates = vec![candidate(/*index*/ 0), candidate(/*index*/ 1)];
     let factor_ids = candidates
         .iter()
         .map(|candidate| candidate.factor_id.clone())
         .collect::<Vec<_>>();
     let mut value = EnumeratedPromptCandidatesV1 {
         registry_snapshot: PromptRegistrySnapshotV2 {
-            revision: Revision::new(1).unwrap_or_else(|error| panic!("revision: {error}")),
+            revision: Revision::new(/*value*/ 1).unwrap_or_else(|error| panic!("revision: {error}")),
             registry_digest: digest("registry"),
             lifecycle_frontier: 1,
             revocation_frontier: 0,
@@ -110,7 +110,7 @@ fn enumerated() -> EnumeratedPromptCandidatesV1 {
 }
 
 fn priced() -> PricedPromptCandidatesV1 {
-    priced_for_test([FixedQ32::from_raw(100), FixedQ32::from_raw(99)])
+    priced_for_test([FixedQ32::from_raw(/*raw*/ 100), FixedQ32::from_raw(/*raw*/ 99)])
 }
 
 pub(crate) fn priced_for_test(utilities: [FixedQ32; 2]) -> PricedPromptCandidatesV1 {
@@ -251,8 +251,8 @@ fn rejects_noncanonical_candidate_order() {
 #[test]
 fn rejects_changed_pricing_utility() {
     let mut value = priced();
-    value.rows[0].pricing.expected_utility_q32 = FixedQ32::from_raw(9_999);
-    value.rows[0].net_utility_q32 = FixedQ32::from_raw(9_999);
+    value.rows[0].pricing.expected_utility_q32 = FixedQ32::from_raw(/*raw*/ 9_999);
+    value.rows[0].net_utility_q32 = FixedQ32::from_raw(/*raw*/ 9_999);
     assert_eq!(
         validate_priced(&value),
         Err(VerifiedPromptErrorV2::DigestMismatch("pricing receipt"))
@@ -262,7 +262,7 @@ fn rejects_changed_pricing_utility() {
 #[test]
 fn rejects_changed_portfolio_utility() {
     let (mut value, context) = selected("portfolio:test");
-    value.receipt.expected_utility_q32 = FixedQ32::from_raw(9_999);
+    value.receipt.expected_utility_q32 = FixedQ32::from_raw(/*raw*/ 9_999);
     assert_eq!(
         verify_selected_prompt_portfolio_v2(value, context),
         Err(VerifiedPromptErrorV2::DigestMismatch("portfolio receipt"))
