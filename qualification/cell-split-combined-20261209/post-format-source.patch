@@ -1,0 +1,819 @@
+diff --git a/codex-rs/hepta-runtime/CELL_SPLIT_MIGRATION.md b/codex-rs/hepta-runtime/CELL_SPLIT_MIGRATION.md
+index 4b714f6..c232581 100644
+--- a/codex-rs/hepta-runtime/CELL_SPLIT_MIGRATION.md
++++ b/codex-rs/hepta-runtime/CELL_SPLIT_MIGRATION.md
+@@ -22,5 +22,43 @@ have committed. Child failure leaves the predecessor available for the seam's
+ rollback callback. Rollback restores the complete parent state, while an
+ uncertain rollback quarantines the owner.
+ 
++Journal V2 binds the complete ordered split plan and the independently supplied
++writer-handoff identity in both the hash-chain record and the envelope witness.
++Reopen and every journal compare-and-swap verify those identities before using
++the retained state. A different child transform, candidate weight, migration,
++rollback, child order or handoff cannot reinterpret an existing journal.
++Parent generations must have a representable strict successor; the final
++transition from `u64::MAX - 1` to `u64::MAX` is valid, but a saturated self-transition
++is rejected.
++
++Journal V1 has no retained plan/handoff identity and is rejected without changing
++its bytes. It cannot be automatically upgraded from caller-supplied identities.
++Recovery requires independently established original state and a separately
++authorized new generation, while preserving the original journal. The transient
++in-memory snapshot format remains V1.
++
++On Unix, a successful persistent write also synchronizes the containing
++directory. Creation and reopening synchronize its full ancestry to cover
++directories that `lock_journal` creates automatically. Once this directory
++chain is established, later writes by the same live owner synchronize only
++the parent changed by the rename. Sequence 1 is acknowledged only after the
++initial full synchronization; reopening establishes the full chain before
++returning an owner regardless of the retained sequence. The state directory
++and the path to it must remain stable while an owner is live; adjacent file
++locks also require this to identify the same writer domain. The filesystem and device must
++honor their synchronization contract. Non-Unix publication retains its existing
++atomic-file behavior; this implementation does not claim directory durability
++on those platforms.
++
++If synchronization fails after rename, publication is indeterminate: the new
++envelope may already be visible. `JournalDurabilityUnknown` refuses the success
++acknowledgement, quarantines an existing in-memory owner, and prevents its
++error/rollback path from rewriting the uncertain result. Reopening holds the
++journal lock and synchronizes the visible entry before returning. A remaining
++storage error refuses reopening; a successful reopen reads the same complete
++envelope without creating a second attempt. Prepared and migrating envelopes
++still reopen quarantined. An already committed visible envelope can be
++reconciled as committed once synchronization succeeds.
++
+ This is a deterministic state-transfer reference. It does not execute a model,
+ publish topology, select candidates, or provide target-host durability evidence.
+diff --git a/codex-rs/hepta-runtime/src/cell_split.rs b/codex-rs/hepta-runtime/src/cell_split.rs
+index 0db3f07..c05e009 100644
+--- a/codex-rs/hepta-runtime/src/cell_split.rs
++++ b/codex-rs/hepta-runtime/src/cell_split.rs
+@@ -21,15 +21,18 @@ use codex_hepta_types::Digest32;
+ #[path = "cell_split_persistence.rs"]
+ mod persistence;
+ use persistence::JOURNAL_VERSION;
++use persistence::JournalDirectorySync;
+ use persistence::JournalState;
+ use persistence::PersistedEnvelope;
+ use persistence::PersistedSnapshot;
++use persistence::SNAPSHOT_VERSION;
+ use persistence::decode_phase;
+ use persistence::decode_state;
+ use persistence::encode_state;
+ use persistence::lock_journal;
+ use persistence::parse_digest;
+ use persistence::phase_name;
++use persistence::sync_journal_directory;
+ use persistence::validate_envelope;
+ use persistence::write_atomic;
+ 
+@@ -185,7 +188,10 @@ pub enum CellSplitMigrationError {
+     CacheGenerationMismatch { child_id: String },
+     CompareAndSwap,
+     JournalCorrupt,
++    JournalBinding,
++    UnsupportedJournalVersion { version: u64 },
+     JournalIo,
++    JournalDurabilityUnknown,
+     Quarantined,
+     RollbackFailed,
+     InjectedCrash,
+@@ -243,9 +249,9 @@ impl CellSplitMigrationOwnerV1 {
+         })
+     }
+ 
+-    /// Create a durable owner. The journal is written with temp-file + fsync +
+-    /// rename, so a restart sees either the old envelope or the complete new
+-    /// envelope.
++    /// Create a persistent owner. The journal is atomically replaced after
++    /// synchronizing its temporary file. Unix also synchronizes the directory
++    /// ancestry before acknowledging the new envelope.
+     pub fn create_persistent(
+         path: impl AsRef<Path>,
+         plan: CellSplitPlanV1,
+@@ -269,10 +275,16 @@ impl CellSplitMigrationOwnerV1 {
+         children: Vec<Box<dyn CellSplitChildMigrationV1>>,
+     ) -> Result<Self, CellSplitMigrationError> {
+         let path = path.as_ref();
++        let _lock = lock_journal(path)?;
+         let bytes = fs::read(path).map_err(|_| CellSplitMigrationError::JournalIo)?;
+         let envelope: PersistedEnvelope =
+             serde_json::from_slice(&bytes).map_err(|_| CellSplitMigrationError::JournalCorrupt)?;
+         validate_envelope(&envelope)?;
++        if parse_digest(&envelope.plan_digest)? != plan_digest(&plan)
++            || parse_digest(&envelope.handoff_plan_digest)? != handoff_plan_digest
++        {
++            return Err(CellSplitMigrationError::JournalBinding);
++        }
+         let state = decode_state(&envelope.state)?;
+         validate_plan(&plan, &state.parent, &children)?;
+         if envelope.writer_fence != plan.predecessor_writer_fence
+@@ -287,6 +299,10 @@ impl CellSplitMigrationOwnerV1 {
+                 | CellSplitPhaseV1::Migrating
+                 | CellSplitPhaseV1::Quarantined
+         );
++        // A previous writer may have renamed this envelope and then failed to
++        // synchronize its directory. Reconcile the visible entry under the
++        // same lock before returning it as a persistent owner.
++        sync_journal_directory(path, JournalDirectorySync::Ancestry)?;
+         Ok(Self {
+             plan,
+             handoff_plan_digest,
+@@ -355,8 +371,15 @@ impl CellSplitMigrationOwnerV1 {
+             .sequence
+             .checked_add(1)
+             .ok_or(CellSplitMigrationError::CompareAndSwap)?;
+-        let record = serde_json::to_vec(&(&next_sequence, phase_name(phase), &persisted))
+-            .map_err(|_| CellSplitMigrationError::JournalCorrupt)?;
++        let bound_plan = plan_digest(&self.plan);
++        let record = serde_json::to_vec(&(
++            &next_sequence,
++            phase_name(phase),
++            bound_plan.as_array(),
++            self.handoff_plan_digest.as_array(),
++            &persisted,
++        ))
++        .map_err(|_| CellSplitMigrationError::JournalCorrupt)?;
+         let next_head = Digest32::of_parts(&[self.journal.head.as_array(), &record]);
+         let mut envelope = PersistedEnvelope {
+             version: JOURNAL_VERSION,
+@@ -367,6 +390,8 @@ impl CellSplitMigrationOwnerV1 {
+                 _ => self.plan.predecessor_writer_fence,
+             },
+             head: next_head.to_string(),
++            plan_digest: bound_plan.to_string(),
++            handoff_plan_digest: self.handoff_plan_digest.to_string(),
+             state: persisted,
+             witness: String::new(),
+         };
+@@ -381,6 +406,11 @@ impl CellSplitMigrationOwnerV1 {
+                     let current: PersistedEnvelope = serde_json::from_slice(&current)
+                         .map_err(|_| CellSplitMigrationError::JournalCorrupt)?;
+                     validate_envelope(&current)?;
++                    if parse_digest(&current.plan_digest)? != bound_plan
++                        || parse_digest(&current.handoff_plan_digest)? != self.handoff_plan_digest
++                    {
++                        return Err(CellSplitMigrationError::JournalBinding);
++                    }
+                     if parse_digest(&current.head)? != self.journal.head {
+                         return Err(CellSplitMigrationError::CompareAndSwap);
+                     }
+@@ -394,7 +424,23 @@ impl CellSplitMigrationOwnerV1 {
+                     return Err(CellSplitMigrationError::JournalIo);
+                 }
+             }
+-            write_atomic(path, &envelope)?;
++            // Creation reaches sequence 1 only after synchronizing the whole
++            // directory chain. Reopen also establishes that invariant before
++            // returning an owner. Later replaces change only the parent entry.
++            let directory_sync = if self.journal.sequence == 0 {
++                JournalDirectorySync::Ancestry
++            } else {
++                JournalDirectorySync::Parent
++            };
++            if let Err(error) = write_atomic(path, &envelope, directory_sync) {
++                if error == CellSplitMigrationError::JournalDurabilityUnknown {
++                    // Do not retry or roll back an indeterminate publication
++                    // from this stale in-memory journal. A locked reopen must
++                    // reconcile the visible envelope first.
++                    self.phase = CellSplitPhaseV1::Quarantined;
++                }
++                return Err(error);
++            }
+         }
+         self.journal.sequence = next_sequence;
+         self.journal.head = next_head;
+@@ -403,6 +449,9 @@ impl CellSplitMigrationOwnerV1 {
+     }
+ 
+     fn quarantine(&mut self) {
++        if self.is_quarantined() {
++            return;
++        }
+         self.phase = CellSplitPhaseV1::Quarantined;
+         let _ = self.persist(CellSplitPhaseV1::Quarantined);
+     }
+@@ -448,7 +497,7 @@ impl OrganStateMigrationV1 for CellSplitMigrationOwnerV1 {
+                 }
+                 let persisted = encode_state(&self.state)?;
+                 let snapshot = PersistedSnapshot {
+-                    version: JOURNAL_VERSION,
++                    version: SNAPSHOT_VERSION,
+                     plan_digest: plan_digest(&self.plan).to_string(),
+                     predecessor_generation: predecessor,
+                     candidate_generation: self.plan.candidate_generation,
+@@ -540,10 +589,11 @@ impl OrganStateMigrationV1 for CellSplitMigrationOwnerV1 {
+                 Ok(())
+             })();
+         result.map_err(|error| {
+-            // Keep the in-memory predecessor available for the seam's
+-            // rollback callback. The journal remains in a non-terminal phase;
+-            // a restart will quarantine it rather than guessing success.
+-            if !matches!(&error, CellSplitMigrationError::InjectedCrash) {
++            // Known pre-publication failures keep the predecessor available
++            // for rollback and leave a non-terminal journal. An uncertain
++            // publication has already quarantined this owner and must be
++            // reconciled by a locked reopen without another write here.
++            if !matches!(&error, CellSplitMigrationError::InjectedCrash) && !self.is_quarantined() {
+                 let _ = self.persist(CellSplitPhaseV1::Migrating);
+             }
+             to_organ_error(error)
+@@ -604,7 +654,7 @@ fn validate_plan(
+     children: &[Box<dyn CellSplitChildMigrationV1>],
+ ) -> Result<(), CellSplitMigrationError> {
+     if plan.parent_generation == 0
+-        || plan.candidate_generation != plan.parent_generation.saturating_add(1)
++        || plan.parent_generation.checked_add(1) != Some(plan.candidate_generation)
+         || plan.predecessor_writer_fence != plan.parent_generation
+         || plan.successor_writer_fence != plan.candidate_generation
+     {
+diff --git a/codex-rs/hepta-runtime/src/cell_split_persistence.rs b/codex-rs/hepta-runtime/src/cell_split_persistence.rs
+index baf9fe7..6aaf389 100644
+--- a/codex-rs/hepta-runtime/src/cell_split_persistence.rs
++++ b/codex-rs/hepta-runtime/src/cell_split_persistence.rs
+@@ -16,7 +16,8 @@ use super::CellSplitMigrationError;
+ use super::CellSplitParentStateV1;
+ use super::CellSplitPhaseV1;
+ 
+-pub(super) const JOURNAL_VERSION: u64 = 1;
++pub(super) const JOURNAL_VERSION: u64 = 2;
++pub(super) const SNAPSHOT_VERSION: u64 = 1;
+ 
+ #[derive(Clone, Debug)]
+ pub(super) struct JournalState {
+@@ -25,6 +26,14 @@ pub(super) struct JournalState {
+     pub(super) witness: Digest32,
+ }
+ 
++/// The directory chain is established on create/reopen. Later replacements
++/// change only the immediate parent's entry while that namespace stays stable.
++#[derive(Clone, Copy, Debug)]
++pub(super) enum JournalDirectorySync {
++    Parent,
++    Ancestry,
++}
++
+ #[derive(Clone, Debug, Serialize, Deserialize)]
+ pub(super) struct PersistedEnvelope {
+     pub(super) version: u64,
+@@ -32,6 +41,12 @@ pub(super) struct PersistedEnvelope {
+     pub(super) phase: String,
+     pub(super) writer_fence: u64,
+     pub(super) head: String,
++    // Defaults permit an old header to report its unsupported version. They
++    // never authorize an unbound journal: V2 requires both parsed identities.
++    #[serde(default)]
++    pub(super) plan_digest: String,
++    #[serde(default)]
++    pub(super) handoff_plan_digest: String,
+     pub(super) state: PersistedCommittedState,
+     pub(super) witness: String,
+ }
+@@ -118,7 +133,9 @@ pub(super) fn validate_envelope(
+     envelope: &PersistedEnvelope,
+ ) -> Result<(), CellSplitMigrationError> {
+     if envelope.version != JOURNAL_VERSION {
+-        return Err(CellSplitMigrationError::JournalCorrupt);
++        return Err(CellSplitMigrationError::UnsupportedJournalVersion {
++            version: envelope.version,
++        });
+     }
+     let witness = envelope.witness.clone();
+     let mut unsigned = envelope.clone();
+@@ -131,6 +148,8 @@ pub(super) fn validate_envelope(
+     }
+     parse_digest(&envelope.head)?;
+     parse_digest(&envelope.witness)?;
++    parse_digest(&envelope.plan_digest)?;
++    parse_digest(&envelope.handoff_plan_digest)?;
+     decode_phase(&envelope.phase)?;
+     Ok(())
+ }
+@@ -170,6 +189,7 @@ pub(super) fn lock_journal(path: &Path) -> Result<File, CellSplitMigrationError>
+ pub(super) fn write_atomic(
+     path: &Path,
+     envelope: &PersistedEnvelope,
++    directory_sync: JournalDirectorySync,
+ ) -> Result<(), CellSplitMigrationError> {
+     let parent = path
+         .parent()
+@@ -183,6 +203,36 @@ pub(super) fn write_atomic(
+         .map_err(|_| CellSplitMigrationError::JournalIo)?;
+     file.persist(path)
+         .map_err(|_| CellSplitMigrationError::JournalIo)?;
++    sync_journal_directory(path, directory_sync)?;
++    Ok(())
++}
++
++/// On Unix, synchronize the directory entries required by this owner state.
++/// Failure is indeterminate: the new envelope may already be visible.
++pub(super) fn sync_journal_directory(
++    path: &Path,
++    directory_sync: JournalDirectorySync,
++) -> Result<(), CellSplitMigrationError> {
++    #[cfg(unix)]
++    {
++        let parent = path
++            .parent()
++            .filter(|parent| !parent.as_os_str().is_empty())
++            .unwrap_or_else(|| Path::new("."));
++        let parent = fs::canonicalize(parent)
++            .map_err(|_| CellSplitMigrationError::JournalDurabilityUnknown)?;
++        let limit = match directory_sync {
++            JournalDirectorySync::Parent => 1,
++            JournalDirectorySync::Ancestry => usize::MAX,
++        };
++        for directory in parent.ancestors().take(limit) {
++            File::open(directory)
++                .and_then(|directory| directory.sync_all())
++                .map_err(|_| CellSplitMigrationError::JournalDurabilityUnknown)?;
++        }
++    }
++    #[cfg(not(unix))]
++    let _ = (path, directory_sync);
+     Ok(())
+ }
+ 
+diff --git a/codex-rs/hepta-runtime/src/cell_split_tests.rs b/codex-rs/hepta-runtime/src/cell_split_tests.rs
+index 92d0e87..abbe275 100644
+--- a/codex-rs/hepta-runtime/src/cell_split_tests.rs
++++ b/codex-rs/hepta-runtime/src/cell_split_tests.rs
+@@ -405,3 +405,476 @@ fn missing_child_is_rejected_before_any_snapshot() {
+         Err(CellSplitMigrationError::PartialChild { child_id }) if child_id == "child-b"
+     ));
+ }
++
++#[test]
++fn retained_journal_rejects_changed_plan_or_handoff_before_and_after_commit() {
++    type PlanMutation = fn(&mut CellSplitPlanV1);
++    let changes: [(&str, PlanMutation); 5] = [
++        ("migration", |value| {
++            value.migration_digest = digest("other-migration")
++        }),
++        ("rollback", |value| {
++            value.rollback_digest = digest("other-rollback")
++        }),
++        ("candidate", |value| {
++            value.children[0].candidate_weights = digest("other-candidate");
++        }),
++        ("transform", |value| {
++            value.children[0].transform_digest = digest("other-transform");
++        }),
++        ("child order", |value| value.children.reverse()),
++    ];
++    for committed in [false, true] {
++        let directory = tempdir().expect("tempdir");
++        let path = directory.path().join("bound-split.journal");
++        let initial = parent();
++        let original_plan = plan(&initial);
++        let mut owner = CellSplitMigrationOwnerV1::create_persistent(
++            &path,
++            original_plan.clone(),
++            digest("handoff"),
++            initial,
++            children(),
++        )
++        .expect("owner");
++        if committed {
++            let snapshot = owner.snapshot(generation(7)).expect("snapshot");
++            owner
++                .migrate(&snapshot, generation(7), generation(8))
++                .expect("migration");
++        }
++        let expected_state = owner.state().clone();
++        drop(owner);
++        let original_bytes = std::fs::read(&path).expect("journal");
++        for (name, change) in changes {
++            let mut changed = original_plan.clone();
++            change(&mut changed);
++            assert_eq!(
++                CellSplitMigrationOwnerV1::reopen_persistent(
++                    &path,
++                    changed,
++                    digest("handoff"),
++                    children(),
++                )
++                .map(|_| ()),
++                Err(CellSplitMigrationError::JournalBinding),
++                "changed {name}; committed={committed}",
++            );
++        }
++        assert_eq!(
++            CellSplitMigrationOwnerV1::reopen_persistent(
++                &path,
++                original_plan.clone(),
++                digest("other-handoff"),
++                children(),
++            )
++            .map(|_| ()),
++            Err(CellSplitMigrationError::JournalBinding),
++        );
++        assert_eq!(
++            std::fs::read(&path).expect("unchanged journal"),
++            original_bytes
++        );
++        let mut reopened = CellSplitMigrationOwnerV1::reopen_persistent(
++            &path,
++            original_plan,
++            digest("handoff"),
++            children(),
++        )
++        .expect("original binding remains usable");
++        assert_eq!(reopened.state(), &expected_state);
++        if !committed {
++            let snapshot = reopened.snapshot(generation(7)).expect("cold snapshot");
++            reopened
++                .migrate(&snapshot, generation(7), generation(8))
++                .expect("cold migration");
++            reopened
++                .rollback(&snapshot, generation(7), generation(8))
++                .expect("cold rollback");
++            assert_eq!(reopened.state(), &expected_state);
++        }
++    }
++}
++
++#[test]
++fn writer_rechecks_handoff_binding_even_when_journal_head_is_unchanged() {
++    let directory = tempdir().expect("tempdir");
++    let path = directory.path().join("bound-cas.journal");
++    let initial = parent();
++    let mut owner = CellSplitMigrationOwnerV1::create_persistent(
++        &path,
++        plan(&initial),
++        digest("handoff"),
++        initial,
++        children(),
++    )
++    .expect("owner");
++    let mut changed: PersistedEnvelope =
++        serde_json::from_slice(&std::fs::read(&path).expect("journal")).expect("envelope");
++    changed.handoff_plan_digest = digest("other-handoff").to_string();
++    changed.witness.clear();
++    changed.witness =
++        Digest32::of_bytes(&serde_json::to_vec(&changed).expect("unsigned")).to_string();
++    let changed_bytes = serde_json::to_vec(&changed).expect("changed envelope");
++    std::fs::write(&path, &changed_bytes).expect("replace fixture journal");
++    assert!(owner.snapshot(generation(7)).is_err());
++    assert_eq!(
++        std::fs::read(&path).expect("retained journal"),
++        changed_bytes
++    );
++}
++
++#[test]
++fn legacy_journal_without_plan_identity_is_preserved_and_refused() {
++    #[derive(serde::Serialize)]
++    struct LegacyEnvelopeV1 {
++        version: u64,
++        sequence: u64,
++        phase: String,
++        writer_fence: u64,
++        head: String,
++        state: persistence::PersistedCommittedState,
++        witness: String,
++    }
++
++    let directory = tempdir().expect("tempdir");
++    let path = directory.path().join("legacy.journal");
++    let initial = parent();
++    let original_plan = plan(&initial);
++    let persisted = encode_state(&CellSplitCommittedStateV1 {
++        parent: initial,
++        children: Vec::new(),
++    })
++    .expect("legacy state");
++    let record = serde_json::to_vec(&(1_u64, "empty", &persisted)).expect("legacy record");
++    let mut legacy = LegacyEnvelopeV1 {
++        version: 1,
++        sequence: 1,
++        phase: "empty".to_owned(),
++        writer_fence: 7,
++        head: Digest32::of_parts(&[Digest32::ZERO.as_array(), &record]).to_string(),
++        state: persisted,
++        witness: String::new(),
++    };
++    legacy.witness =
++        Digest32::of_bytes(&serde_json::to_vec(&legacy).expect("legacy unsigned")).to_string();
++    let bytes = serde_json::to_vec(&legacy).expect("legacy bytes");
++    std::fs::write(&path, &bytes).expect("legacy journal");
++    assert_eq!(
++        CellSplitMigrationOwnerV1::reopen_persistent(
++            &path,
++            original_plan,
++            digest("handoff"),
++            children(),
++        )
++        .map(|_| ()),
++        Err(CellSplitMigrationError::UnsupportedJournalVersion { version: 1 }),
++    );
++    assert_eq!(std::fs::read(&path).expect("legacy retained"), bytes);
++}
++
++#[test]
++fn generation_exhaustion_refuses_a_saturated_split() {
++    let mut initial = parent();
++    initial.checkpoint.generation = u64::MAX;
++    initial.cache_generation = u64::MAX;
++    let mut exhausted = plan(&initial);
++    exhausted.parent_generation = u64::MAX;
++    exhausted.candidate_generation = u64::MAX;
++    exhausted.predecessor_writer_fence = u64::MAX;
++    exhausted.successor_writer_fence = u64::MAX;
++    assert_eq!(
++        CellSplitMigrationOwnerV1::new_in_memory(
++            exhausted,
++            digest("handoff"),
++            initial,
++            children(),
++        )
++        .map(|_| ()),
++        Err(CellSplitMigrationError::InvalidPlan("generation/fence")),
++    );
++}
++
++#[test]
++fn final_representable_generation_still_migrates_and_rolls_back() {
++    let mut initial = parent();
++    initial.checkpoint.generation = u64::MAX - 1;
++    initial.cache_generation = u64::MAX - 1;
++    let mut last = plan(&initial);
++    last.parent_generation = u64::MAX - 1;
++    last.candidate_generation = u64::MAX;
++    last.predecessor_writer_fence = u64::MAX - 1;
++    last.successor_writer_fence = u64::MAX;
++    let mut owner =
++        CellSplitMigrationOwnerV1::new_in_memory(last, digest("handoff"), initial, children())
++            .expect("last successor");
++    let original = owner.state().clone();
++    let predecessor = generation(u64::MAX - 1);
++    let candidate = generation(u64::MAX);
++    let snapshot = owner.snapshot(predecessor).expect("snapshot");
++    owner
++        .migrate(&snapshot, predecessor, candidate)
++        .expect("last migration");
++    assert_eq!(owner.writer_fence(), u64::MAX);
++    owner
++        .rollback(&snapshot, predecessor, candidate)
++        .expect("rollback");
++    assert_eq!(owner.state(), &original);
++}
++
++#[test]
++fn persistent_split_creates_nested_directories_and_reopens_committed() {
++    let directory = tempdir().expect("tempdir");
++    let path = directory.path().join("new/owner/cell-split.journal");
++    let parent = parent();
++    let plan = plan(&parent);
++    let mut owner = CellSplitMigrationOwnerV1::create_persistent(
++        &path,
++        plan.clone(),
++        digest("handoff"),
++        parent,
++        children(),
++    )
++    .expect("owner in new directories");
++    let snapshot = owner.snapshot(generation(7)).expect("snapshot");
++    owner
++        .migrate(&snapshot, generation(7), generation(8))
++        .expect("migration");
++    let bytes = fs::read(&path).expect("committed bytes");
++    let reopened =
++        CellSplitMigrationOwnerV1::reopen_persistent(&path, plan, digest("handoff"), children())
++            .expect("reopen");
++    assert_eq!(reopened.state(), owner.state());
++    assert_eq!(reopened.phase(), CellSplitPhaseV1::Committed);
++    assert_eq!(reopened.journal_head(), owner.journal_head());
++    assert_eq!(fs::read(&path).expect("unchanged journal"), bytes);
++}
++
++#[cfg(target_os = "linux")]
++fn directory_sync_fault(directory: &Path, phase: &str) -> PathBuf {
++    let marker = directory.join(".hepta-cell-split-fsync-fault");
++    fs::write(&marker, phase).expect("arm filesystem fault");
++    marker
++}
++
++#[cfg(target_os = "linux")]
++#[test]
++#[ignore = "requires the qualification directory-fsync fault interposer"]
++fn audit_directory_sync_error_refuses_create_and_reopen() {
++    let directory = tempdir().expect("tempdir");
++    let path = directory.path().join("cell-split.journal");
++    let marker = directory_sync_fault(directory.path(), "empty");
++    let parent = parent();
++    let plan = plan(&parent);
++    let result = CellSplitMigrationOwnerV1::create_persistent(
++        &path,
++        plan.clone(),
++        digest("handoff"),
++        parent,
++        children(),
++    );
++    assert!(
++        result.is_err(),
++        "failed directory sync cannot acknowledge create"
++    );
++    let bytes = fs::read(&path).expect("rename completed before the failure");
++    assert!(
++        CellSplitMigrationOwnerV1::reopen_persistent(
++            &path,
++            plan.clone(),
++            digest("handoff"),
++            children(),
++        )
++        .is_err()
++    );
++    fs::remove_file(marker).expect("clear filesystem fault");
++    let reopened =
++        CellSplitMigrationOwnerV1::reopen_persistent(&path, plan, digest("handoff"), children())
++            .expect("reconcile the same visible envelope");
++    assert_eq!(reopened.phase(), CellSplitPhaseV1::Empty);
++    assert_eq!(fs::read(&path).expect("unchanged journal"), bytes);
++    assert!(
++        directory
++            .path()
++            .join(".hepta-cell-split-fsync-observed")
++            .exists()
++    );
++}
++
++#[cfg(target_os = "linux")]
++#[test]
++#[ignore = "requires the qualification directory-fsync fault interposer"]
++fn audit_directory_sync_error_quarantines_prepare() {
++    let directory = tempdir().expect("tempdir");
++    let path = directory.path().join("cell-split.journal");
++    let parent = parent();
++    let plan = plan(&parent);
++    let mut owner = CellSplitMigrationOwnerV1::create_persistent(
++        &path,
++        plan.clone(),
++        digest("handoff"),
++        parent,
++        children(),
++    )
++    .expect("owner");
++    let acknowledged_head = owner.journal_head();
++    let marker = directory_sync_fault(directory.path(), "prepared");
++    assert!(
++        owner.snapshot(generation(7)).is_err(),
++        "failed directory sync cannot acknowledge prepare"
++    );
++    assert!(owner.is_quarantined());
++    assert_eq!(owner.journal_head(), acknowledged_head);
++    let bytes = fs::read(&path).expect("published prepared envelope");
++    assert!(owner.migrate(&[], generation(7), generation(8)).is_err());
++    assert!(owner.rollback(&[], generation(7), generation(8)).is_err());
++    assert_eq!(
++        fs::read(&path).expect("no retry from uncertain owner"),
++        bytes
++    );
++    fs::remove_file(marker).expect("clear filesystem fault");
++    let reopened =
++        CellSplitMigrationOwnerV1::reopen_persistent(&path, plan, digest("handoff"), children())
++            .expect("reopen prepared envelope");
++    assert!(reopened.is_quarantined());
++    assert_eq!(fs::read(&path).expect("unchanged journal"), bytes);
++    assert!(
++        directory
++            .path()
++            .join(".hepta-cell-split-fsync-observed")
++            .exists()
++    );
++}
++
++#[cfg(target_os = "linux")]
++#[test]
++#[ignore = "requires the qualification directory-fsync fault interposer"]
++fn audit_directory_sync_error_quarantines_commit() {
++    let directory = tempdir().expect("tempdir");
++    let path = directory.path().join("cell-split.journal");
++    let parent = parent();
++    let plan = plan(&parent);
++    let mut owner = CellSplitMigrationOwnerV1::create_persistent(
++        &path,
++        plan.clone(),
++        digest("handoff"),
++        parent,
++        children(),
++    )
++    .expect("owner");
++    let snapshot = owner.snapshot(generation(7)).expect("snapshot");
++    let marker = directory_sync_fault(directory.path(), "committed");
++    assert!(
++        owner
++            .migrate(&snapshot, generation(7), generation(8))
++            .is_err(),
++        "failed directory sync cannot acknowledge commit"
++    );
++    assert!(owner.is_quarantined());
++    let bytes = fs::read(&path).expect("published committed envelope");
++    let envelope: PersistedEnvelope = serde_json::from_slice(&bytes).expect("envelope");
++    validate_envelope(&envelope).expect("complete renamed envelope");
++    assert_eq!(
++        decode_phase(&envelope.phase),
++        Ok(CellSplitPhaseV1::Committed)
++    );
++    assert_eq!(
++        decode_state(&envelope.state).expect("state"),
++        *owner.state()
++    );
++    assert!(
++        owner
++            .migrate(&snapshot, generation(7), generation(8))
++            .is_err()
++    );
++    assert!(
++        owner
++            .rollback(&snapshot, generation(7), generation(8))
++            .is_err()
++    );
++    assert_eq!(fs::read(&path).expect("no uncertain-owner rewrite"), bytes);
++    assert!(
++        CellSplitMigrationOwnerV1::reopen_persistent(
++            &path,
++            plan.clone(),
++            digest("handoff"),
++            children(),
++        )
++        .is_err()
++    );
++    fs::remove_file(marker).expect("clear filesystem fault");
++    let reopened =
++        CellSplitMigrationOwnerV1::reopen_persistent(&path, plan, digest("handoff"), children())
++            .expect("reconcile committed envelope");
++    assert_eq!(reopened.phase(), CellSplitPhaseV1::Committed);
++    assert_eq!(reopened.state(), owner.state());
++    assert_eq!(fs::read(&path).expect("unchanged journal"), bytes);
++    assert!(
++        directory
++            .path()
++            .join(".hepta-cell-split-fsync-observed")
++            .exists()
++    );
++}
++
++#[cfg(target_os = "linux")]
++#[test]
++#[ignore = "requires the qualification directory-fsync fault interposer"]
++fn audit_directory_sync_error_checks_ancestry_on_create_and_reopen() {
++    let directory = tempdir().expect("tempdir");
++    let path = directory.path().join("new/owner/cell-split.journal");
++    let parent = parent();
++    let plan = plan(&parent);
++    let marker = directory_sync_fault(directory.path(), "any");
++    assert!(
++        CellSplitMigrationOwnerV1::create_persistent(
++            &path,
++            plan.clone(),
++            digest("handoff"),
++            parent,
++            children(),
++        )
++        .is_err(),
++        "a new directory chain cannot be acknowledged before ancestor sync"
++    );
++    fs::remove_file(marker).expect("clear ancestor fault");
++    let mut owner = CellSplitMigrationOwnerV1::reopen_persistent(
++        &path,
++        plan.clone(),
++        digest("handoff"),
++        children(),
++    )
++    .expect("reconcile and establish the existing directory chain");
++
++    let marker = directory_sync_fault(directory.path(), "any");
++    let snapshot = owner
++        .snapshot(generation(7))
++        .expect("only the already established immediate parent changes");
++    owner
++        .migrate(&snapshot, generation(7), generation(8))
++        .expect("candidate commit after immediate-parent synchronization");
++    let state = owner.state().clone();
++    let bytes = fs::read(&path).expect("committed envelope");
++    drop(owner);
++    assert!(
++        CellSplitMigrationOwnerV1::reopen_persistent(
++            &path,
++            plan.clone(),
++            digest("handoff"),
++            children(),
++        )
++        .is_err(),
++        "reopen must establish ancestry again instead of trusting sequence"
++    );
++    assert_eq!(fs::read(&path).expect("unchanged journal"), bytes);
++    fs::remove_file(marker).expect("clear ancestor fault");
++    let reopened =
++        CellSplitMigrationOwnerV1::reopen_persistent(&path, plan, digest("handoff"), children())
++            .expect("reconcile the same committed envelope");
++    assert_eq!(reopened.state(), &state);
++    assert_eq!(reopened.phase(), CellSplitPhaseV1::Committed);
++    assert_eq!(fs::read(&path).expect("unchanged journal"), bytes);
++    let observed = fs::read_to_string(directory.path().join(".hepta-cell-split-fsync-observed"))
++        .expect("ancestor sync faults were reached");
++    assert_eq!(observed.lines().count(), 2);
++}

@@ -175,7 +175,7 @@ impl GatedHeadCpuDriverV2 {
             &request.encoder_digest,
             &request.feature_vector_q24,
             request.expected_output_width,
-            None,
+            /*cell_id*/ None,
         )
     }
 
@@ -630,12 +630,20 @@ mod tests {
             maximum_memory_bytes: 1024,
             semantic_digest: "1".repeat(64),
         };
-        let mut worker =
-            InferenceWorker::new(1, "worker.heads".into(), 3, grant, driver).expect("worker");
-        worker.load_model(1, selected.clone()).expect("load");
+        let mut worker = InferenceWorker::new(
+            /*now_ms*/ 1,
+            "worker.heads".into(),
+            /*generation*/ 3,
+            grant,
+            driver,
+        )
+        .expect("worker");
+        worker
+            .load_model(/*now_ms*/ 1, selected.clone())
+            .expect("load");
         let rows = worker
             .run_neuron_features_batch(
-                100,
+                /*now_ms*/ 100,
                 "model.gated",
                 vec![
                     feature("req.a", ha, selected.weights_digest.clone()),
@@ -706,7 +714,7 @@ mod tests {
             principal_id: id("principal.a"),
             purpose_id: id("purpose.decision"),
             scope_id: id("scope.decision"),
-            generation: Generation::new(1).expect("generation"),
+            generation: Generation::new(/*value*/ 1).expect("generation"),
             authority_epoch: 1,
             encoder_digest: encoder,
             tokenizer_digest: Digest32::of_bytes(b"tokenizer"),
@@ -716,9 +724,15 @@ mod tests {
             source_frontier_digest: Digest32::of_bytes(b"frontier"),
             input_digest: Digest32::of_bytes(b"state plus ordered options"),
         };
-        let mut cache = SharedFeatureCacheV2::new(2, 256).expect("cache");
+        let mut cache =
+            SharedFeatureCacheV2::new(/*maximum_entries*/ 2, /*maximum_bytes*/ 256).expect("cache");
         let snapshot = cache
-            .insert(1, identity, 1000, Arc::from([Q24 / 2, Q24 / 4]))
+            .insert(
+                /*now_ms*/ 1,
+                identity,
+                /*expires_at_ms*/ 1000,
+                Arc::from([Q24 / 2, Q24 / 4]),
+            )
             .expect("feature");
         let valid = SharedNeuronFeatureRequestV2 {
             authorization: WorkerRequest {
@@ -839,12 +853,13 @@ mod tests {
         let mut driver = GatedHeadCpuDriverV2::new(selected.clone()).expect("driver");
         let h_first = driver.register_head(first.clone()).expect("head a");
         let h_second = driver.register_head(second.clone()).expect("head b");
-        let mut cache = SharedFeatureCacheV2::new(2, 512).expect("cache");
+        let mut cache =
+            SharedFeatureCacheV2::new(/*maximum_entries*/ 2, /*maximum_bytes*/ 512).expect("cache");
         let identity = SharedFeatureIdentityV2 {
             principal_id: id("principal.a"),
             purpose_id: id("purpose.prediction"),
             scope_id: id("scope.prediction"),
-            generation: Generation::new(3).expect("generation"),
+            generation: Generation::new(/*value*/ 3).expect("generation"),
             authority_epoch: 2,
             encoder_digest: encoder,
             tokenizer_digest: Digest32::of_bytes(b"tokenizer"),
@@ -855,7 +870,12 @@ mod tests {
             input_digest: Digest32::of_bytes(b"complete question and choices"),
         };
         let snapshot = cache
-            .insert(1, identity, 1000, std::sync::Arc::from([Q24 / 2, -Q24 / 4]))
+            .insert(
+                /*now_ms*/ 1,
+                identity,
+                /*expires_at_ms*/ 1000,
+                std::sync::Arc::from([Q24 / 2, -Q24 / 4]),
+            )
             .expect("snapshot");
 
         let mk = |cell: &str, token: &str, head_digest: String| {
@@ -913,15 +933,24 @@ mod tests {
             maximum_memory_bytes: resident + 16,
             semantic_digest: "1".repeat(64),
         };
-        let mut bounded_worker =
-            InferenceWorker::new(1, "worker.bounded".into(), 3, bounded_grant, bounded_driver)
-                .expect("bounded worker");
+        let mut bounded_worker = InferenceWorker::new(
+            /*now_ms*/ 1,
+            "worker.bounded".into(),
+            /*generation*/ 3,
+            bounded_grant,
+            bounded_driver,
+        )
+        .expect("bounded worker");
         bounded_worker
-            .load_model_for_batch(1, selected.clone(), Digest32::of_bytes(b"normalizer"))
+            .load_model_for_batch(
+                /*now_ms*/ 1,
+                selected.clone(),
+                Digest32::of_bytes(b"normalizer"),
+            )
             .expect("bounded model load");
         assert_eq!(
             bounded_worker.run_shared_neuron_features_batch_v2(
-                100,
+                /*now_ms*/ 100,
                 "model.gated",
                 vec![a.clone(), b.clone()],
             ),
@@ -929,9 +958,9 @@ mod tests {
         );
         assert_eq!(bounded_worker.driver.batch_calls(), 0);
 
-        // The same two Cells can reuse one immutable Arc under a tight grant.
-        // Two equal-content but physically distinct Arc allocations cannot
-        // exploit that grant to bypass memory admission before driver entry.
+        // The two Cells share one immutable source Arc, but each gated
+        // intermediate is separate. Duplicating the source fits the initial
+        // floor here but must fail the full cohort budget before publication.
         let mut memory_driver = GatedHeadCpuDriverV2::new(selected.clone()).expect("memory driver");
         memory_driver.register_head(first).expect("memory head a");
         memory_driver
@@ -945,20 +974,24 @@ mod tests {
             revoked: false,
             maximum_models: 1,
             maximum_active_requests: 4,
-            // Head tensors + two independent outputs + one shared 16-byte Arc.
-            maximum_memory_bytes: resident + 48,
+            // Head tensors + 32 output bytes + 16 shared input bytes + 32 scratch bytes.
+            maximum_memory_bytes: resident + 80,
             semantic_digest: "1".repeat(64),
         };
         let mut memory_worker = InferenceWorker::new(
-            1,
+            /*now_ms*/ 1,
             "worker.shared-memory".into(),
-            3,
+            /*generation*/ 3,
             memory_grant,
             memory_driver,
         )
         .expect("memory worker");
         memory_worker
-            .load_model_for_batch(1, selected.clone(), Digest32::of_bytes(b"normalizer"))
+            .load_model_for_batch(
+                /*now_ms*/ 1,
+                selected.clone(),
+                Digest32::of_bytes(b"normalizer"),
+            )
             .expect("memory model load");
         let mut duplicated = b.clone();
         let mut duplicate_snapshot = (*duplicated.snapshot).clone();
@@ -970,26 +1003,37 @@ mod tests {
             &duplicated.snapshot.features_q24
         ));
         assert_eq!(
+            memory_worker
+                .run_shared_neuron_features_batch_v2(
+                    /*now_ms*/ 100,
+                    "model.gated",
+                    vec![a.clone(), b.clone()],
+                )
+                .expect("shared Arc and separate gated scratch within budget")
+                .len(),
+            2
+        );
+        assert_eq!(memory_worker.driver.batch_calls(), 1);
+        assert_eq!(
             memory_worker.run_shared_neuron_features_batch_v2(
-                100,
+                /*now_ms*/ 100,
                 "model.gated",
                 vec![a.clone(), duplicated],
             ),
             Err(Error::ModelCapacity)
         );
-        assert_eq!(memory_worker.driver.batch_calls(), 0);
+        assert_eq!(memory_worker.driver.batch_calls(), 2);
+        assert!(memory_worker.active_requests.is_empty());
+        assert!(memory_worker.poisoned);
         assert_eq!(
-            memory_worker
-                .run_shared_neuron_features_batch_v2(
-                    100,
-                    "model.gated",
-                    vec![a.clone(), b.clone()],
-                )
-                .expect("shared Arc within budget")
-                .len(),
-            2
+            memory_worker.run_shared_neuron_features_batch_v2(
+                /*now_ms*/ 100,
+                "model.gated",
+                vec![a.clone(), b.clone()],
+            ),
+            Err(Error::IndeterminateLifecycle)
         );
-        assert_eq!(memory_worker.driver.batch_calls(), 1);
+        assert_eq!(memory_worker.driver.batch_calls(), 2);
 
         let grant = ResourceGrant {
             grant_id: "grant.ref".into(),
@@ -1002,10 +1046,20 @@ mod tests {
             maximum_memory_bytes: 4096,
             semantic_digest: "1".repeat(64),
         };
-        let mut worker =
-            InferenceWorker::new(1, "worker.reference".into(), 3, grant, driver).expect("worker");
+        let mut worker = InferenceWorker::new(
+            /*now_ms*/ 1,
+            "worker.reference".into(),
+            /*generation*/ 3,
+            grant,
+            driver,
+        )
+        .expect("worker");
         worker
-            .load_model_for_batch(1, selected, Digest32::of_bytes(b"normalizer"))
+            .load_model_for_batch(
+                /*now_ms*/ 1,
+                selected,
+                Digest32::of_bytes(b"normalizer"),
+            )
             .expect("load");
         let mut aliased = b.clone();
         aliased.authorization.reservation_id = a.authorization.reservation_id.clone();
@@ -1015,7 +1069,7 @@ mod tests {
         aliased.authorization.lease_payload_digest = alias_digest;
         assert!(matches!(
             worker.run_shared_neuron_features_batch_v2(
-                100,
+                /*now_ms*/ 100,
                 "model.gated",
                 vec![a.clone(), aliased],
             ),
@@ -1042,7 +1096,7 @@ mod tests {
             mixed.authorization.lease_payload_digest = mixed_digest;
             assert_eq!(
                 worker.run_shared_neuron_features_batch_v2(
-                    100,
+                    /*now_ms*/ 100,
                     "model.gated",
                     vec![a.clone(), mixed],
                 ),
@@ -1061,15 +1115,22 @@ mod tests {
         forged.authorization.payload_digest = forged_payload.clone();
         forged.authorization.lease_payload_digest = forged_payload;
         assert_eq!(
-            worker
-                .run_shared_neuron_features_batch_v2(100, "model.gated", vec![a.clone(), forged],),
+            worker.run_shared_neuron_features_batch_v2(
+                /*now_ms*/ 100,
+                "model.gated",
+                vec![a.clone(), forged],
+            ),
             Err(Error::FeatureContract)
         );
         assert_eq!(worker.driver.batch_calls(), 0);
         assert!(worker.active_requests.is_empty());
 
         let results = worker
-            .run_shared_neuron_features_batch_v2(100, "model.gated", vec![a.clone(), b.clone()])
+            .run_shared_neuron_features_batch_v2(
+                /*now_ms*/ 100,
+                "model.gated",
+                vec![a.clone(), b.clone()],
+            )
             .expect("batched references");
         assert_eq!(results.len(), 2);
         assert_eq!(results[0].drive_q24, vec![Q24 / 2]);
@@ -1097,7 +1158,7 @@ mod tests {
         wrong_head.authorization.lease_payload_digest = payload;
         assert_eq!(
             worker.run_shared_neuron_features_batch_v2(
-                100,
+                /*now_ms*/ 100,
                 "model.gated",
                 vec![a.clone(), wrong_head],
             ),
@@ -1110,7 +1171,7 @@ mod tests {
         assert!(worker.poisoned);
         assert!(worker.active_requests.is_empty());
         assert_eq!(
-            worker.run_shared_neuron_features_batch_v2(100, "model.gated", vec![a]),
+            worker.run_shared_neuron_features_batch_v2(/*now_ms*/ 100, "model.gated", vec![a]),
             Err(Error::IndeterminateLifecycle)
         );
         // A poisoned worker never starts another physical batch.
@@ -1130,7 +1191,7 @@ mod tests {
             &ha,
             "a".repeat(64).as_str(),
             &[Q24 / 2, Q24 / 4],
-            1,
+            /*output_width*/ 1,
             Some("cell.b"),
         );
         assert_eq!(mismatch, Err(Error::FeatureOutputMismatch));
@@ -1196,16 +1257,22 @@ mod tests {
                 maximum_memory_bytes: 16 * 1024 * 1024,
                 semantic_digest: "1".repeat(64),
             };
-            let mut worker = InferenceWorker::new(1, "worker.scale".into(), 3, grant, driver)
-                .expect("reference worker");
+            let mut worker = InferenceWorker::new(
+                /*now_ms*/ 1,
+                "worker.scale".into(),
+                /*generation*/ 3,
+                grant,
+                driver,
+            )
+            .expect("reference worker");
             worker
-                .load_model_for_batch(1, manifest.clone(), normalizer)
+                .load_model_for_batch(/*now_ms*/ 1, manifest.clone(), normalizer)
                 .expect("exact catalog");
             let identity = SharedFeatureIdentityV2 {
                 principal_id: id("principal.synthetic"),
                 purpose_id: id("purpose.prediction"),
                 scope_id: id("scope.prediction"),
-                generation: Generation::new(3).expect("generation"),
+                generation: Generation::new(/*value*/ 3).expect("generation"),
                 authority_epoch: 2,
                 encoder_digest: encoder,
                 tokenizer_digest: tokenizer,
@@ -1215,9 +1282,16 @@ mod tests {
                 source_frontier_digest: Digest32::of_bytes(b"source-frontier"),
                 input_digest: Digest32::of_bytes(b"synthetic feature input"),
             };
-            let mut cache = SharedFeatureCacheV2::new(1, 256).expect("feature cache");
+            let mut cache =
+                SharedFeatureCacheV2::new(/*maximum_entries*/ 1, /*maximum_bytes*/ 256)
+                    .expect("feature cache");
             let snapshot = cache
-                .insert(1, identity, 100_000, Arc::from([Q24 / 2, -Q24 / 4]))
+                .insert(
+                    /*now_ms*/ 1,
+                    identity,
+                    /*expires_at_ms*/ 100_000,
+                    Arc::from([Q24 / 2, -Q24 / 4]),
+                )
                 .expect("one physical feature pair");
             let mut latency_us = Vec::with_capacity(cells / 32);
             for (batch_index, batch) in head_digests.chunks_exact(32).enumerate() {
@@ -1259,7 +1333,11 @@ mod tests {
                     .collect();
                 let start = Instant::now();
                 let receipts = worker
-                    .run_shared_neuron_features_batch_v2(100, "model.gated", requests)
+                    .run_shared_neuron_features_batch_v2(
+                        /*now_ms*/ 100,
+                        "model.gated",
+                        requests,
+                    )
                     .expect("reference driver batch");
                 latency_us.push(start.elapsed().as_micros());
                 assert_eq!(receipts.len(), batch.len());

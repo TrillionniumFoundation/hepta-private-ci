@@ -51,9 +51,9 @@ fn q32(value: i64) -> FixedQ32 {
 fn summary() -> OwnerSummaryV1 {
     OwnerSummaryV1 {
         owner_id: id("planner"),
-        revision: must(Revision::new(1)),
+        revision: must(Revision::new(/*value*/ 1)),
         objective_digest: digest("objective"),
-        body_generation: must(Generation::new(1)),
+        body_generation: must(Generation::new(/*value*/ 1)),
         configuration_digest: digest("configuration"),
         observed_at_micros: 90,
         expires_at_micros: 500,
@@ -66,7 +66,7 @@ fn summary() -> OwnerSummaryV1 {
 fn snapshot_request() -> SnapshotRequestV1 {
     SnapshotRequestV1 {
         objective_digest: digest("objective"),
-        body_generation: must(Generation::new(1)),
+        body_generation: must(Generation::new(/*value*/ 1)),
         configuration_digest: digest("configuration"),
         revocation_frontier_digest: digest("revocations"),
         snapshot_policy_digest: digest("snapshot-policy"),
@@ -92,7 +92,7 @@ fn candidate(name: &str) -> PlanCandidateV1 {
             value: if name == "abstain" {
                 FixedQ32::ZERO
             } else {
-                q32(1)
+                q32(/*value*/ 1)
             },
         }],
     }
@@ -108,7 +108,7 @@ fn planning_request() -> PlanningRequestV1 {
         candidates: vec![candidate("abstain"), candidate("work")],
         resource_reservations: vec![ResourceReservationV1 {
             axis: id("compute"),
-            endowment: q32(10),
+            endowment: q32(/*value*/ 10),
             essential_floor: FixedQ32::ZERO,
         }],
     }
@@ -137,7 +137,12 @@ fn snapshot_and_receipt() -> (GlobalStateSnapshotV1, FeasiblePlanReceiptV1) {
     let snapshot = must(collect_snapshot(snapshot_request(), vec![summary()]));
     let prepared = must(prepare_plan(&snapshot, planning_request()));
     let evaluation = evaluation(&prepared);
-    let receipt = must(finalize_plan(&snapshot, &prepared, &evaluation, 110));
+    let receipt = must(finalize_plan(
+        &snapshot,
+        &prepared,
+        &evaluation,
+        /*now_micros*/ 110,
+    ));
     (snapshot, receipt)
 }
 

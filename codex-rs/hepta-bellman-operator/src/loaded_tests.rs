@@ -2,6 +2,7 @@ use super::*;
 use crate::TabularOperatorPlanV1;
 use crate::TabularOperatorSampleV1;
 use crate::fit_tabular_operator_strict_v2;
+use std::collections::BTreeSet;
 use std::fs::OpenOptions;
 use std::fs::{self};
 use std::io::Write;
@@ -60,7 +61,7 @@ fn pin(artifact: &TabularOperatorArtifactV1, bytes: &[u8]) -> TabularPayloadPinV
 
 #[test]
 fn actual_fit_serializes_and_predicts_with_no_mutable_loaded_surface() {
-    let artifact = fitted(2, 7);
+    let artifact = fitted(/*generation*/ 2, /*target*/ 7);
     let bytes = encode_tabular_payload_v1(&artifact).expect("encode");
     let loaded = LoadedTabularOperatorV1::from_pinned_payload(&bytes, &pin(&artifact, &bytes))
         .expect("admit");
@@ -77,7 +78,7 @@ fn actual_fit_serializes_and_predicts_with_no_mutable_loaded_surface() {
 
 #[test]
 fn independent_pin_and_all_truncations_are_checked() {
-    let artifact = fitted(2, 7);
+    let artifact = fitted(/*generation*/ 2, /*target*/ 7);
     let bytes = encode_tabular_payload_v1(&artifact).expect("encode");
     let original = pin(&artifact, &bytes);
     for index in 0..bytes.len() {
@@ -89,12 +90,23 @@ fn independent_pin_and_all_truncations_are_checked() {
         matching.payload_digest = Digest32::of_bytes(truncated);
         assert!(LoadedTabularOperatorV1::from_pinned_payload(truncated, &matching).is_err());
     }
-    let mut stale = original;
-    stale.dataset_digest = hash("other-dataset");
-    assert_eq!(
-        LoadedTabularOperatorV1::from_pinned_payload(&bytes, &stale),
-        Err(TabularPayloadError::Binding)
-    );
+    for operation in 0..7 {
+        let mut stale = original.clone();
+        match operation {
+            0 => stale.artifact_digest = hash("other-artifact"),
+            1 => stale.objective_digest = hash("other-objective"),
+            2 => stale.dataset_digest = hash("other-dataset"),
+            3 => stale.sensor_core_digest = hash("other-core"),
+            4 => stale.training_profile_digest = hash("other-profile"),
+            5 => stale.generation = Generation::new(/*value*/ 3).expect("other generation"),
+            6 => stale.artifact_digest = Digest32::ZERO,
+            _ => unreachable!(),
+        }
+        assert_eq!(
+            LoadedTabularOperatorV1::from_pinned_payload(&bytes, &stale),
+            Err(TabularPayloadError::Binding)
+        );
+    }
     let mut trailing = bytes;
     trailing.push(0);
     assert!(
@@ -105,12 +117,12 @@ fn independent_pin_and_all_truncations_are_checked() {
 
 #[test]
 fn invalid_statistics_grid_and_authority_cannot_be_encoded() {
-    let artifact = fitted(2, 7);
+    let artifact = fitted(/*generation*/ 2, /*target*/ 7);
     for operation in 0..4 {
         let mut invalid = artifact.clone();
         match operation {
             0 => invalid.cells[0].sample_count = 0,
-            1 => invalid.cells[0].minimum_target = FixedQ32::from_raw(20),
+            1 => invalid.cells[0].minimum_target = FixedQ32::from_raw(/*raw*/ 20),
             2 => invalid.cells.push(invalid.cells[0].clone()),
             3 => invalid.cells[0].evidence_digest = Digest32::ZERO,
             _ => unreachable!(),
@@ -123,6 +135,23 @@ fn invalid_statistics_grid_and_authority_cannot_be_encoded() {
         encode_tabular_payload_v1(&empty),
         Err(TabularPayloadError::Bounds)
     );
+}
+
+#[test]
+fn host_pinning_cannot_admit_impossible_sample_statistics() {
+    let artifact = fitted(/*generation*/ 2, /*target*/ 7);
+    let bytes = encode_tabular_payload_v1(&artifact).expect("encode");
+    // This one-cell fixture ends with count, mean, min, max, evidence digest.
+    let statistics = bytes.len() - (4 + 3 * 8 + 32);
+    for (count, mean) in [(1_u32, 7_i64), (2, 5)] {
+        let mut malformed = bytes.clone();
+        malformed[statistics..statistics + 4].copy_from_slice(&count.to_be_bytes());
+        malformed[statistics + 4..statistics + 12].copy_from_slice(&mean.to_be_bytes());
+        assert_eq!(
+            LoadedTabularOperatorV1::from_pinned_payload(&malformed, &pin(&artifact, &malformed)),
+            Err(TabularPayloadError::Grid)
+        );
+    }
 }
 
 #[test]
@@ -149,7 +178,7 @@ fn loaded_process_predicts_only_the_host_pinned_candidate() {
         // Public source values cannot mutate the already-loaded private value.
         let loaded =
             LoadedTabularOperatorV1::from_pinned_payload(&bytes, &admission).expect("pinned load");
-        decoded.cells[0].mean_target = FixedQ32::from_raw(999);
+        decoded.cells[0].mean_target = FixedQ32::from_raw(/*raw*/ 999);
         let actual = loaded
             .predict(&id("state"), &id("read"))
             .expect("predict")
@@ -174,8 +203,8 @@ fn distinct_process_load_changes_prediction_and_rolls_back_without_retraining() 
     ));
     fs::create_dir(&root).expect("private fixture directory");
     let mut pids = BTreeSet::new();
-    let baseline = fitted(1, 1);
-    let candidate = fitted(2, 7);
+    let baseline = fitted(/*generation*/ 1, /*target*/ 1);
+    let candidate = fitted(/*generation*/ 2, /*target*/ 7);
     let mut persisted = Vec::new();
     for artifact in [&baseline, &candidate] {
         let bytes = encode_tabular_payload_v1(artifact).expect("encode");

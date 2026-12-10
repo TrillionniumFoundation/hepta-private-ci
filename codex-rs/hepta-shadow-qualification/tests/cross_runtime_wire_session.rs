@@ -124,7 +124,7 @@ fn rust_python_live_v2_session_negotiates_and_loads_typed_payload() -> Result<()
     let envelope = WireEnvelopeV2::new(
         StableId::new("hepta.integration.v2")?,
         StableId::new("hepta-shadow-qualification")?,
-        Generation::new(7)?,
+        Generation::new(/*value*/ 7)?,
         payload,
     )?;
 

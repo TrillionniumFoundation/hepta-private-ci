@@ -272,7 +272,7 @@ fn websocket_transport_gate_uses_exact_active_turn_contributors() {
     );
     let active = transport_selection_registry(Some(true));
     let inactive = transport_selection_registry(Some(false));
-    let empty = transport_selection_registry(None);
+    let empty = transport_selection_registry(/*active*/ None);
 
     assert!(has_active_ephemeral_model_input_contributor(
         &transport_selection_context(
@@ -871,14 +871,16 @@ async fn dropped_response_stream_traces_cancelled_partial_output() -> anyhow::Re
     let api_stream = futures::stream::iter([Ok(ResponseEvent::OutputItemDone(item))])
         .chain(futures::stream::pending());
     let (mut stream, _) = super::map_response_events(
-        /*upstream_request_id*/ None,
         api_stream,
-        test_session_telemetry(),
-        attempt,
-        test_model_provider(),
-        /*provider_attempt*/ None,
-        /*redact_provider_errors*/ false,
-        /*encoded_request_observer*/ None,
+        super::ResponseEventMapContext {
+            upstream_request_id: None,
+            session_telemetry: test_session_telemetry(),
+            inference_trace_attempt: attempt,
+            provider: test_model_provider(),
+            provider_attempt: None,
+            redact_provider_errors: false,
+            encoded_request_observer: None,
+        },
     );
 
     let observed = stream
@@ -924,14 +926,16 @@ async fn response_stream_records_last_model_feedback_ids() {
         }),
     ]);
     let (mut stream, _) = super::map_response_events(
-        Some("req-123".to_string()),
         api_stream,
-        test_session_telemetry(),
-        InferenceTraceAttempt::disabled(),
-        test_model_provider(),
-        /*provider_attempt*/ None,
-        /*redact_provider_errors*/ false,
-        /*encoded_request_observer*/ None,
+        super::ResponseEventMapContext {
+            upstream_request_id: Some("req-123".to_string()),
+            session_telemetry: test_session_telemetry(),
+            inference_trace_attempt: InferenceTraceAttempt::disabled(),
+            provider: test_model_provider(),
+            provider_attempt: None,
+            redact_provider_errors: false,
+            encoded_request_observer: None,
+        },
     );
 
     while stream.next().await.is_some() {}
@@ -1008,18 +1012,23 @@ fn ephemeral_provider_errors_remove_untrusted_diagnostics() {
     ];
 
     for error in errors {
-        let redacted = super::redact_ephemeral_provider_error(error, true);
+        let redacted = super::redact_ephemeral_provider_error(error, /*redact*/ true);
         assert!(!redacted.to_string().contains(SENTINEL));
         assert!(!format!("{redacted:?}").contains(SENTINEL));
         assert!(!format!("{redacted:?}").contains("safe-request"));
         assert!(!format!("{redacted:?}").contains("safe-ray"));
-        assert!(!redacted.to_error_event(None).message.contains(SENTINEL));
+        assert!(
+            !redacted
+                .to_error_event(/*message_prefix*/ None)
+                .message
+                .contains(SENTINEL)
+        );
     }
 
     let redacted = super::redact_ephemeral_provider_error(
         codex_protocol::error::CodexErr::Stream(SENTINEL.to_string())
             .with_retry_delay(Duration::from_secs(3)),
-        true,
+        /*redact*/ true,
     );
     assert_eq!(redacted.retry_delay(), Some(Duration::from_secs(3)));
 }
@@ -1060,14 +1069,16 @@ async fn ephemeral_unauthorized_and_stream_errors_are_redacted() -> anyhow::Resu
         message: SENTINEL.to_string(),
     })]);
     let (mut stream, _) = super::map_response_events(
-        /*upstream_request_id*/ None,
         api_stream,
-        test_session_telemetry(),
-        attempt,
-        provider,
-        /*provider_attempt*/ None,
-        /*redact_provider_errors*/ true,
-        /*encoded_request_observer*/ None,
+        super::ResponseEventMapContext {
+            upstream_request_id: None,
+            session_telemetry: test_session_telemetry(),
+            inference_trace_attempt: attempt,
+            provider,
+            provider_attempt: None,
+            redact_provider_errors: true,
+            encoded_request_observer: None,
+        },
     );
     let error = stream
         .next()
@@ -1244,14 +1255,16 @@ async fn dropped_backpressured_response_stream_traces_cancelled_partial_output()
     };
 
     let (stream, _) = super::map_response_events(
-        /*upstream_request_id*/ None,
         api_stream,
-        test_session_telemetry(),
-        attempt,
-        test_model_provider(),
-        /*provider_attempt*/ None,
-        /*redact_provider_errors*/ false,
-        /*encoded_request_observer*/ None,
+        super::ResponseEventMapContext {
+            upstream_request_id: None,
+            session_telemetry: test_session_telemetry(),
+            inference_trace_attempt: attempt,
+            provider: test_model_provider(),
+            provider_attempt: None,
+            redact_provider_errors: false,
+            encoded_request_observer: None,
+        },
     );
 
     // Fill the mapper channel with non-terminal events, then yield one output

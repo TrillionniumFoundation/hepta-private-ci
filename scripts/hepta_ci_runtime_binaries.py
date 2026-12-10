@@ -20,6 +20,7 @@ REQUIREMENTS = {
     "codex-rmcp-client": ("codex",),
     "codex-tui": ("codex",),
     "codex-hepta-infer-worker-host": ("codex",),
+    "codex-hepta-agentd": ("codex",),
 }
 OWNERS = {
     "codex": ("codex-cli", "cli"),

@@ -139,9 +139,9 @@ fn run_gate(gate: Gate) -> Result<(), Box<dyn std::error::Error>> {
         latencies.push(u64::try_from(elapsed.as_nanos()).unwrap_or(u64::MAX));
     }
     latencies.sort_unstable();
-    let p50 = percentile(&latencies, 50);
-    let p95 = percentile(&latencies, 95);
-    let p99 = percentile(&latencies, 99);
+    let p50 = percentile(&latencies, /*percentile*/ 50);
+    let p95 = percentile(&latencies, /*percentile*/ 95);
+    let p99 = percentile(&latencies, /*percentile*/ 99);
     let total_ns = latencies
         .iter()
         .map(|value| u128::from(*value))
@@ -231,7 +231,7 @@ fn fixture(
         policy_digest,
         policy_generation: 1,
         sequence: 1,
-        minimum_confidence: probability_ppm(500_000)?,
+        minimum_confidence: probability_ppm(/*ppm*/ 500_000)?,
         maximum_ece_ppm: 50_000,
         maximum_ood_false_acceptance_ppm: 5_000,
         risk_class: RiskClass::Low,
@@ -264,7 +264,7 @@ fn fixture(
             generation: 1,
             valid_from_sequence: 1,
             expires_after_sequence: 1,
-            maximum_in_domain_score: probability_ppm(250_000)?,
+            maximum_in_domain_score: probability_ppm(/*ppm*/ 250_000)?,
             measured_false_acceptance_ppm: 0,
         },
         assignment: AssignmentModeV1::Deterministic,
@@ -277,10 +277,10 @@ fn fixture(
         generation: 1,
         valid_from_sequence: 1,
         expires_after_sequence: 1,
-        minimum_confidence: probability_ppm(500_000)?,
+        minimum_confidence: probability_ppm(/*ppm*/ 500_000)?,
         maximum_ece_ppm: 50_000,
         maximum_ood_false_acceptance_ppm: 5_000,
-        maximum_in_domain_score: probability_ppm(250_000)?,
+        maximum_in_domain_score: probability_ppm(/*ppm*/ 250_000)?,
         risk_rule: CanonicalRiskRuleV1::HighOnlySlowPath,
         scorer: LearnedScorerContractV1 {
             model_digest: policy_digest,

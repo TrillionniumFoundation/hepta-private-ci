@@ -164,14 +164,8 @@ pub(crate) async fn verify_evidence_recovery_frontier(
         ));
     }
 
-    let actual = store.recovery_snapshot().await.map_err(evidence_error)?;
-    if actual != frontier.snapshot {
-        return Err(recovery_required(
-            "local evidence/replay frontier does not match the signed checkpoint",
-        ));
-    }
     store
-        .bind_recovery_store_id(&frontier.store_id)
+        .bind_recovery_store_id_at_snapshot(&frontier.store_id, &frontier.snapshot)
         .await
         .map_err(evidence_error)?;
     Ok(())

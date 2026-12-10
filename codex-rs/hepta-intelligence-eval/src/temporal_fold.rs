@@ -16,7 +16,7 @@ use codex_hepta_types::StableId;
 
 use crate::push_id;
 
-const MAX_ROWS: usize = 100_000;
+pub(super) const MAX_ROWS: usize = 100_000;
 const MAX_ACTIONS: usize = 128;
 
 #[derive(Clone, Debug, Eq, PartialEq)]

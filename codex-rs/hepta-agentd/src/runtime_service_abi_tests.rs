@@ -54,7 +54,7 @@ fn binding(epoch: u64) -> (ActiveRuntimeModuleV1, RuntimeModuleAbiV1) {
 
 #[tokio::test]
 async fn incompatible_abi_never_starts_factory_or_consumes_a_slot() {
-    let (selected, implementation) = binding(1);
+    let (selected, implementation) = binding(/*epoch*/ 1);
     let mut invalid = Vec::new();
     let mut changed = implementation.clone();
     changed.input_ports = vec![id("request.v2")];
@@ -66,7 +66,7 @@ async fn incompatible_abi_never_starts_factory_or_consumes_a_slot() {
     changed.owner_id = id("another.owner");
     invalid.push(changed);
     let mut changed = implementation.clone();
-    changed.generation = Generation::new(2).expect("generation");
+    changed.generation = Generation::new(/*value*/ 2).expect("generation");
     invalid.push(changed);
     let mut changed = implementation.clone();
     changed.candidate_artifact_digest = Digest32::of_bytes(b"unevaluated");

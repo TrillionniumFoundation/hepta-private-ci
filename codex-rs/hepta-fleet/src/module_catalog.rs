@@ -132,8 +132,9 @@ impl RuntimeModuleCatalogV1 {
             }
             let encoded =
                 serde_json::to_vec(&row).map_err(|_| RuntimeModuleCatalogErrorV1::Decode)?;
-            let dependencies = canonical_ids(&row.id, row.uses, true)?;
-            let authoritative_domains = canonical_ids(&row.id, row.writes, false)?;
+            let dependencies = canonical_ids(&row.id, row.uses, /*dependencies*/ true)?;
+            let authoritative_domains =
+                canonical_ids(&row.id, row.writes, /*dependencies*/ false)?;
             let definition = RuntimeModuleDefinitionV1 {
                 id: row.id.clone(),
                 owner: row.owner,
@@ -279,12 +280,26 @@ fn sha256_hex(bytes: &[u8]) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::fmt::Debug;
+
+    fn must<T, E: Debug>(result: Result<T, E>) -> T {
+        match result {
+            Ok(value) => value,
+            Err(error) => panic!("canonical module fixture failed: {error:?}"),
+        }
+    }
+
+    fn present<T>(value: Option<T>) -> T {
+        match value {
+            Some(value) => value,
+            None => panic!("expected canonical module fixture component"),
+        }
+    }
 
     #[test]
     fn canonical_catalog_is_bounded_and_acyclic() {
-        let catalog = RuntimeModuleCatalogV1::canonical().expect("canonical module catalog");
-        let source: SourceCatalogV1 =
-            serde_json::from_str(CANONICAL_MODULES_JSON).expect("canonical source");
+        let catalog = must(RuntimeModuleCatalogV1::canonical());
+        let source: SourceCatalogV1 = must(serde_json::from_str(CANONICAL_MODULES_JSON));
         assert_eq!(catalog.len(), source.modules.len());
         assert_eq!(
             catalog.module_ids().collect::<BTreeSet<_>>(),
@@ -316,14 +331,16 @@ mod tests {
 
     #[test]
     fn forty_first_optional_module_can_be_added_and_removed() {
-        let mut value = fixture(41);
-        let added = RuntimeModuleCatalogV1::from_reviewed_json(&value.to_string())
-            .expect("extension inside the resource bound");
+        let mut value = fixture(/*count*/ 41);
+        let added = must(RuntimeModuleCatalogV1::from_reviewed_json(
+            &value.to_string(),
+        ));
         assert_eq!(added.len(), 41);
         assert!(added.module("module-40").is_some());
-        value["modules"].as_array_mut().expect("modules").pop();
-        let removed = RuntimeModuleCatalogV1::from_reviewed_json(&value.to_string())
-            .expect("removal of an unreferenced optional module");
+        present(value["modules"].as_array_mut()).pop();
+        let removed = must(RuntimeModuleCatalogV1::from_reviewed_json(
+            &value.to_string(),
+        ));
         assert_eq!(removed.len(), 40);
         assert!(removed.module("module-40").is_none());
         assert_ne!(added.digest(), removed.digest());
@@ -331,10 +348,12 @@ mod tests {
 
     #[test]
     fn removing_a_dependency_is_not_mistaken_for_safe_optional_removal() {
-        let mut value = fixture(2);
+        let mut value = fixture(/*count*/ 2);
         value["modules"][0]["uses"] = serde_json::json!(["module-1"]);
-        RuntimeModuleCatalogV1::from_reviewed_json(&value.to_string()).expect("valid dependency");
-        value["modules"].as_array_mut().expect("modules").pop();
+        must(RuntimeModuleCatalogV1::from_reviewed_json(
+            &value.to_string(),
+        ));
+        present(value["modules"].as_array_mut()).pop();
         assert!(matches!(
             RuntimeModuleCatalogV1::from_reviewed_json(&value.to_string()),
             Err(RuntimeModuleCatalogErrorV1::UnknownDependency { .. })
@@ -343,14 +362,14 @@ mod tests {
 
     #[test]
     fn dynamic_manifests_keep_cycle_duplicate_and_resource_checks() {
-        let mut cycle = fixture(2);
+        let mut cycle = fixture(/*count*/ 2);
         cycle["modules"][0]["uses"] = serde_json::json!(["module-1"]);
         cycle["modules"][1]["uses"] = serde_json::json!(["module-0"]);
         assert!(matches!(
             RuntimeModuleCatalogV1::from_reviewed_json(&cycle.to_string()),
             Err(RuntimeModuleCatalogErrorV1::DependencyCycle)
         ));
-        let mut duplicate = fixture(2);
+        let mut duplicate = fixture(/*count*/ 2);
         duplicate["modules"][1]["id"] = serde_json::json!("module-0");
         assert!(matches!(
             RuntimeModuleCatalogV1::from_reviewed_json(&duplicate.to_string()),
@@ -378,7 +397,7 @@ mod tests {
             "unknown",
             "stateless ",
         ] {
-            let mut value = fixture(1);
+            let mut value = fixture(/*count*/ 1);
             value["modules"][0]["state"] = serde_json::json!(state);
             assert!(matches!(
                 RuntimeModuleCatalogV1::from_reviewed_json(&value.to_string()),
@@ -390,18 +409,19 @@ mod tests {
     #[test]
     fn every_explicit_state_spelling_remains_readable() {
         for state in ADMITTED_STATES {
-            let mut value = fixture(1);
+            let mut value = fixture(/*count*/ 1);
             value["modules"][0]["state"] = serde_json::json!(state);
-            let catalog = RuntimeModuleCatalogV1::from_reviewed_json(&value.to_string())
-                .expect("explicit supported state");
-            assert_eq!(catalog.module("module-0").expect("module").state, *state);
+            let catalog = must(RuntimeModuleCatalogV1::from_reviewed_json(
+                &value.to_string(),
+            ));
+            assert_eq!(present(catalog.module("module-0")).state, *state);
         }
     }
 
     #[test]
     fn two_modules_cannot_claim_one_domain_even_with_the_same_team_owner() {
-        let mut value = fixture(2);
-        for row in value["modules"].as_array_mut().expect("modules") {
+        let mut value = fixture(/*count*/ 2);
+        for row in present(value["modules"].as_array_mut()) {
             row["state"] = serde_json::json!("stateful");
             row["writes"] = serde_json::json!(["owned-ledger"]);
         }
@@ -410,7 +430,8 @@ mod tests {
             Err(RuntimeModuleCatalogErrorV1::DuplicateDomainOwner { .. })
         ));
         value["modules"][1]["writes"] = serde_json::json!(["another-ledger"]);
-        RuntimeModuleCatalogV1::from_reviewed_json(&value.to_string())
-            .expect("different domains retain independent owners");
+        must(RuntimeModuleCatalogV1::from_reviewed_json(
+            &value.to_string(),
+        ));
     }
 }

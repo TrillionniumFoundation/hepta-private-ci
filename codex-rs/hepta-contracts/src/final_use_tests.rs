@@ -264,7 +264,7 @@ fn capacity_snapshot_tracks_claims_revocations_and_epoch_rollover() {
     assert_eq!(empty.used_nonces, 0);
     assert_eq!(empty.revoked_grants, 0);
     assert_eq!(empty.remaining_claims(), empty.max_claims);
-    assert!(!empty.rollover_required_with_reserve(0));
+    assert!(!empty.rollover_required_with_reserve(/*reserve*/ 0));
 
     let token = authority.claim(&signed, &signed.grant.binding).unwrap();
     drop(token);
@@ -294,6 +294,28 @@ fn capacity_snapshot_tracks_claims_revocations_and_epoch_rollover() {
     assert_eq!(rolled.authority_epoch, 10);
     assert_eq!(rolled.used_nonces, 0);
     assert_eq!(rolled.revoked_grants, 0);
+    assert_eq!(
+        (
+            [
+                empty.remaining_revocations(),
+                revoked.remaining_revocations(),
+                rolled.remaining_revocations(),
+            ],
+            [
+                revoked.rollover_required_with_reserve(MAX_REVOKED_GRANTS - 2),
+                revoked.rollover_required_with_reserve(MAX_REVOKED_GRANTS - 1),
+                rolled.rollover_required_with_reserve(MAX_REVOKED_GRANTS - 1),
+            ],
+        ),
+        (
+            [
+                MAX_REVOKED_GRANTS,
+                MAX_REVOKED_GRANTS - 1,
+                MAX_REVOKED_GRANTS,
+            ],
+            [false, true, false],
+        ),
+    );
 }
 
 #[test]

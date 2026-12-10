@@ -102,7 +102,13 @@ impl AutomationTurnQueue for UnknownQueue {
 }
 
 fn draft(id: &str, schedule: AutomationSchedule, due: u64) -> AutomationTaskDraft {
-    let mut draft = AutomationTaskDraft::new(THREAD_ID, "durable causal work", schedule, due, 1);
+    let mut draft = AutomationTaskDraft::new(
+        THREAD_ID,
+        "durable causal work",
+        schedule,
+        due,
+        /*created_at_ms*/ 1,
+    );
     draft.task_id = AutomationTaskId::parse(id).expect("task id");
     draft
 }
@@ -114,12 +120,14 @@ async fn claim_freezes_schedule_revision_before_occurrence_materialization() {
     let task = draft(
         "019153a4-3088-7000-a56a-9b1964f75100",
         AutomationSchedule::Once,
-        100,
+        /*due*/ 100,
     );
     store.create_task(&task).await.expect("create task");
 
     let lease = store
-        .claim_due(100, 1, 30_000)
+        .claim_due(
+            /*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 30_000,
+        )
         .await
         .expect("claim")
         .expect("lease");
@@ -129,17 +137,17 @@ async fn claim_freezes_schedule_revision_before_occurrence_materialization() {
         store
             .set_schedule_policy(
                 task.task_id,
-                1,
+                /*expected_revision*/ 1,
                 AutomationMissedRunPolicy::Coalesce,
                 AutomationOverlapPolicy::Forbid,
-                101,
+                /*now_ms*/ 101,
             )
             .await,
         Err(AutomationError::Conflict)
     ));
 
     let occurrence = store
-        .materialize_occurrence(&lease, 102)
+        .materialize_occurrence(&lease, /*now_ms*/ 102)
         .await
         .expect("materialize frozen revision");
     assert_eq!(occurrence.schedule_revision, lease.schedule_revision);
@@ -153,7 +161,7 @@ async fn queue_submission_is_not_occurrence_or_taskflow_success() {
     let task = draft(
         "019153a4-3088-7000-a56a-9b1964f75101",
         AutomationSchedule::Once,
-        100,
+        /*due*/ 100,
     );
     store.create_task(&task).await.expect("create task");
     let policy = store.schedule_policy(task.task_id).await.expect("policy");
@@ -163,13 +171,13 @@ async fn queue_submission_is_not_occurrence_or_taskflow_success() {
     let scheduler = AutomationScheduler::new(
         store.clone(),
         Arc::new(SuccessQueue),
-        1,
+        /*generation*/ 1,
         Duration::from_secs(30),
         Duration::from_secs(2),
     )
     .expect("scheduler");
     assert!(matches!(
-        scheduler.tick(100).await.expect("tick"),
+        scheduler.tick(/*now_ms*/ 100).await.expect("tick"),
         AutomationTick::Submitted { occurrence: 1, .. }
     ));
 
@@ -180,7 +188,7 @@ async fn queue_submission_is_not_occurrence_or_taskflow_success() {
         AutomationTaskState::Completed
     );
     let occurrence = store
-        .automation_occurrence(task.task_id, 1)
+        .automation_occurrence(task.task_id, /*occurrence*/ 1)
         .await
         .expect("occurrence")
         .expect("materialized");
@@ -198,17 +206,17 @@ async fn queue_submission_is_not_occurrence_or_taskflow_success() {
         store
             .complete_occurrence(
                 task.task_id,
-                1,
+                /*occurrence*/ 1,
                 AutomationOccurrenceTerminalState::Succeeded,
                 &terminal,
-                190,
+                /*completed_at_ms*/ 190,
             )
             .await,
         Err(AutomationError::Conflict)
     ));
 
     let work = store
-        .pending_occurrence_work(1)
+        .pending_occurrence_work(/*limit*/ 1)
         .await
         .expect("work")
         .pop()
@@ -218,17 +226,17 @@ async fn queue_submission_is_not_occurrence_or_taskflow_success() {
             &work,
             AutomationOccurrenceTerminalState::Succeeded,
             &terminal,
-            200,
+            /*now_ms*/ 200,
         )
         .await
         .expect("taskflow terminal");
     let occurrence = store
         .complete_occurrence(
             task.task_id,
-            1,
+            /*occurrence*/ 1,
             AutomationOccurrenceTerminalState::Succeeded,
             &terminal,
-            200,
+            /*completed_at_ms*/ 200,
         )
         .await
         .expect("occurrence terminal");
@@ -243,7 +251,7 @@ async fn allow_overlap_advances_recurrence_without_terminalizing_prior_occurrenc
     let task = draft(
         "019153a4-3088-7000-a56a-9b1964f75104",
         AutomationSchedule::FixedInterval { interval_ms: 1_000 },
-        100,
+        /*due*/ 100,
     );
     store.create_task(&task).await.expect("create task");
     let policy = store.schedule_policy(task.task_id).await.expect("policy");
@@ -252,13 +260,13 @@ async fn allow_overlap_advances_recurrence_without_terminalizing_prior_occurrenc
     let scheduler = AutomationScheduler::new(
         store.clone(),
         Arc::new(SuccessQueue),
-        1,
+        /*generation*/ 1,
         Duration::from_secs(30),
         Duration::from_secs(2),
     )
     .expect("scheduler");
     assert!(matches!(
-        scheduler.tick(100).await.expect("first tick"),
+        scheduler.tick(/*now_ms*/ 100).await.expect("first tick"),
         AutomationTick::Submitted { occurrence: 1, .. }
     ));
     assert_eq!(
@@ -273,7 +281,7 @@ async fn allow_overlap_advances_recurrence_without_terminalizing_prior_occurrenc
     );
 
     let first = store
-        .automation_occurrence(task.task_id, 1)
+        .automation_occurrence(task.task_id, /*occurrence*/ 1)
         .await
         .expect("first occurrence")
         .expect("first materialized");
@@ -281,16 +289,16 @@ async fn allow_overlap_advances_recurrence_without_terminalizing_prior_occurrenc
     assert!(first.terminal_at_ms.is_none());
 
     assert!(matches!(
-        scheduler.tick(1_100).await.expect("second tick"),
+        scheduler.tick(/*now_ms*/ 1_100).await.expect("second tick"),
         AutomationTick::Submitted { occurrence: 2, .. }
     ));
     let first_after = store
-        .automation_occurrence(task.task_id, 1)
+        .automation_occurrence(task.task_id, /*occurrence*/ 1)
         .await
         .expect("first occurrence after overlap")
         .expect("first remains materialized");
     let second = store
-        .automation_occurrence(task.task_id, 2)
+        .automation_occurrence(task.task_id, /*occurrence*/ 2)
         .await
         .expect("second occurrence")
         .expect("second materialized");
@@ -301,22 +309,82 @@ async fn allow_overlap_advances_recurrence_without_terminalizing_prior_occurrenc
 }
 
 #[tokio::test]
+async fn observation_rotates_pending_occurrences_without_changing_execution_state() {
+    let fixture = Fixture::new();
+    let store = AutomationStore::open(&fixture.layout).await.expect("store");
+    let task = draft(
+        "019153a4-3088-7000-a56a-9b1964f7510a",
+        AutomationSchedule::FixedInterval { interval_ms: 1_000 },
+        /*due*/ 100,
+    );
+    store.create_task(&task).await.expect("create task");
+    let scheduler = AutomationScheduler::new(
+        store.clone(),
+        Arc::new(SuccessQueue),
+        /*generation*/ 1,
+        Duration::from_secs(30),
+        Duration::from_secs(2),
+    )
+    .expect("scheduler");
+    scheduler.tick(/*now_ms*/ 100).await.expect("first tick");
+    scheduler.tick(/*now_ms*/ 1_100).await.expect("second tick");
+    let pending = store
+        .pending_occurrence_work(/*limit*/ 2)
+        .await
+        .expect("two pending rows");
+    assert_eq!(pending.len(), 2);
+    let first = &pending[0].occurrence;
+    let second = &pending[1].occurrence;
+    assert_eq!((first.occurrence, second.occurrence), (1, 2));
+    assert!(
+        store
+            .defer_occurrence_observation(first, /*observed_at_ms*/ 1_200)
+            .await
+            .expect("rotate observed row")
+    );
+    assert!(
+        !store
+            .defer_occurrence_observation(first, /*observed_at_ms*/ 1_300)
+            .await
+            .expect("stale snapshot leaves the sort key unchanged")
+    );
+    store.close().await;
+
+    let reopened = AutomationStore::open(&fixture.layout)
+        .await
+        .expect("reopen store");
+    let mut deferred = first.clone();
+    deferred.updated_at_ms = 1_200;
+    let after = reopened
+        .pending_occurrence_work(/*limit*/ 2)
+        .await
+        .expect("read rotated history");
+    assert_eq!(
+        after
+            .into_iter()
+            .map(|work| work.occurrence)
+            .collect::<Vec<_>>(),
+        vec![second.clone(), deferred],
+    );
+}
+
+#[tokio::test]
 async fn forbid_overlap_parks_recurrence_until_terminal_observation() {
     let fixture = Fixture::new();
     let store = AutomationStore::open(&fixture.layout).await.expect("store");
     let task = draft(
         "019153a4-3088-7000-a56a-9b1964f75102",
         AutomationSchedule::FixedInterval { interval_ms: 1_000 },
-        100,
+        /*due*/ 100,
     );
     store.create_task(&task).await.expect("create task");
     let policy = store
         .set_schedule_policy(
             task.task_id,
-            1,
+            /*expected_revision*/ 1,
             AutomationMissedRunPolicy::Skip,
             AutomationOverlapPolicy::Forbid,
-            2,
+            /*now_ms*/ 2,
         )
         .await
         .expect("set policy");
@@ -325,12 +393,12 @@ async fn forbid_overlap_parks_recurrence_until_terminal_observation() {
     let scheduler = AutomationScheduler::new(
         store.clone(),
         Arc::new(SuccessQueue),
-        1,
+        /*generation*/ 1,
         Duration::from_secs(30),
         Duration::from_secs(2),
     )
     .expect("scheduler");
-    scheduler.tick(100).await.expect("tick");
+    scheduler.tick(/*now_ms*/ 100).await.expect("tick");
     assert_eq!(
         store
             .task(task.task_id)
@@ -343,7 +411,7 @@ async fn forbid_overlap_parks_recurrence_until_terminal_observation() {
     );
 
     let work = store
-        .pending_occurrence_work(1)
+        .pending_occurrence_work(/*limit*/ 1)
         .await
         .expect("work")
         .pop()
@@ -355,17 +423,17 @@ async fn forbid_overlap_parks_recurrence_until_terminal_observation() {
             &work,
             AutomationOccurrenceTerminalState::Succeeded,
             &receipt,
-            500,
+            /*now_ms*/ 500,
         )
         .await
         .expect("taskflow terminal");
     store
         .complete_occurrence(
             task.task_id,
-            1,
+            /*occurrence*/ 1,
             AutomationOccurrenceTerminalState::Succeeded,
             &receipt,
-            500,
+            /*completed_at_ms*/ 500,
         )
         .await
         .expect("occurrence terminal");
@@ -387,21 +455,24 @@ async fn terminal_observer_cursor_is_durable_bounded_progress() {
     let task = draft(
         "019153a4-3088-7000-a56a-9b1964f75108",
         AutomationSchedule::Once,
-        100,
+        /*due*/ 100,
     );
     store.create_task(&task).await.expect("create task");
     let scheduler = AutomationScheduler::new(
         store.clone(),
         Arc::new(SuccessQueue),
-        1,
+        /*generation*/ 1,
         Duration::from_secs(30),
         Duration::from_secs(2),
     )
     .expect("scheduler");
-    scheduler.tick(100).await.expect("queue admission");
+    scheduler
+        .tick(/*now_ms*/ 100)
+        .await
+        .expect("queue admission");
 
     let occurrence = store
-        .automation_occurrence(task.task_id, 1)
+        .automation_occurrence(task.task_id, /*occurrence*/ 1)
         .await
         .expect("occurrence")
         .expect("materialized");
@@ -409,11 +480,11 @@ async fn terminal_observer_cursor_is_durable_bounded_progress() {
     let running = store
         .record_occurrence_turn(
             task.task_id,
-            1,
+            /*occurrence*/ 1,
             &occurrence.client_user_message_id,
             "turn-known-but-old",
             payload.as_str(),
-            101,
+            /*observed_at_ms*/ 101,
         )
         .await
         .expect("record turn");
@@ -421,7 +492,14 @@ async fn terminal_observer_cursor_is_durable_bounded_progress() {
 
     let cursor_one = r#"{"turn_id":"page-anchor-1600","include_anchor":false}"#;
     let advanced = store
-        .record_terminal_scan_cursor(task.task_id, 1, "turn-known-but-old", None, cursor_one, 102)
+        .record_terminal_scan_cursor(
+            task.task_id,
+            /*occurrence*/ 1,
+            "turn-known-but-old",
+            /*expected_cursor*/ None,
+            cursor_one,
+            /*observed_at_ms*/ 102,
+        )
         .await
         .expect("persist first bounded continuation");
     assert_eq!(advanced.terminal_scan_cursor.as_deref(), Some(cursor_one));
@@ -430,11 +508,11 @@ async fn terminal_observer_cursor_is_durable_bounded_progress() {
         store
             .record_terminal_scan_cursor(
                 task.task_id,
-                1,
+                /*occurrence*/ 1,
                 "turn-known-but-old",
                 Some(cursor_one),
                 cursor_one,
-                103,
+                /*observed_at_ms*/ 103,
             )
             .await,
         Err(AutomationError::Invalid)
@@ -445,7 +523,7 @@ async fn terminal_observer_cursor_is_durable_bounded_progress() {
         .await
         .expect("reopen cursor state");
     let durable = reopened
-        .automation_occurrence(task.task_id, 1)
+        .automation_occurrence(task.task_id, /*occurrence*/ 1)
         .await
         .expect("read reopened occurrence")
         .expect("reopened materialized occurrence");
@@ -456,11 +534,11 @@ async fn terminal_observer_cursor_is_durable_bounded_progress() {
         reopened
             .record_terminal_scan_cursor(
                 task.task_id,
-                1,
+                /*occurrence*/ 1,
                 "turn-known-but-old",
-                None,
+                /*expected_cursor*/ None,
                 cursor_two,
-                104,
+                /*observed_at_ms*/ 104,
             )
             .await,
         Err(AutomationError::Conflict)
@@ -468,11 +546,11 @@ async fn terminal_observer_cursor_is_durable_bounded_progress() {
     let advanced = reopened
         .record_terminal_scan_cursor(
             task.task_id,
-            1,
+            /*occurrence*/ 1,
             "turn-known-but-old",
             Some(cursor_one),
             cursor_two,
-            105,
+            /*observed_at_ms*/ 105,
         )
         .await
         .expect("advance exact cursor");
@@ -480,7 +558,12 @@ async fn terminal_observer_cursor_is_durable_bounded_progress() {
 
     let missing = Sha256Digest::for_bytes(b"full history exhausted");
     let indeterminate = reopened
-        .mark_occurrence_indeterminate(task.task_id, 1, &missing, 106)
+        .mark_occurrence_indeterminate(
+            task.task_id,
+            /*occurrence*/ 1,
+            &missing,
+            /*observed_at_ms*/ 106,
+        )
         .await
         .expect("terminal scan exhaustion");
     assert_eq!(
@@ -497,32 +580,32 @@ async fn proven_absent_unknown_dispatch_reuses_same_occurrence_identity() {
     let task = draft(
         "019153a4-3088-7000-a56a-9b1964f75103",
         AutomationSchedule::Once,
-        100,
+        /*due*/ 100,
     );
     store.create_task(&task).await.expect("create task");
     let scheduler = AutomationScheduler::new(
         store.clone(),
         Arc::new(UnknownQueue),
-        1,
+        /*generation*/ 1,
         Duration::from_secs(30),
         Duration::from_secs(2),
     )
     .expect("scheduler");
     assert_eq!(
-        scheduler.tick(100).await.expect("unknown tick"),
+        scheduler.tick(/*now_ms*/ 100).await.expect("unknown tick"),
         AutomationTick::DispatchUncertain {
             task_id: task.task_id,
             occurrence: 1,
         }
     );
     let first = store
-        .automation_occurrence(task.task_id, 1)
+        .automation_occurrence(task.task_id, /*occurrence*/ 1)
         .await
         .expect("occurrence")
         .expect("materialized");
     assert_eq!(first.state, AutomationOccurrenceState::Claimed);
     let uncertain = store
-        .uncertain_dispatches(1)
+        .uncertain_dispatches(/*limit*/ 1)
         .await
         .expect("uncertain")
         .pop()
@@ -549,10 +632,10 @@ async fn proven_absent_unknown_dispatch_reuses_same_occurrence_identity() {
     store
         .reconcile_uncertain_occurrence_absent(
             task.task_id,
-            1,
+            /*occurrence*/ 1,
             &uncertain.client_user_message_id,
             &proof_digest,
-            101,
+            /*observed_at_ms*/ 101,
         )
         .await
         .expect("release after absence proof");
@@ -579,13 +662,13 @@ async fn proven_absent_unknown_dispatch_reuses_same_occurrence_identity() {
     let retry_scheduler = AutomationScheduler::new(
         store.clone(),
         Arc::new(SuccessQueue),
-        1,
+        /*generation*/ 1,
         Duration::from_secs(30),
         Duration::from_secs(2),
     )
     .expect("retry scheduler");
     assert!(matches!(
-        retry_scheduler.tick(102).await.expect("retry tick"),
+        retry_scheduler.tick(/*now_ms*/ 102).await.expect("retry tick"),
         AutomationTick::Submitted {
             task_id,
             occurrence: 1,
@@ -593,7 +676,7 @@ async fn proven_absent_unknown_dispatch_reuses_same_occurrence_identity() {
         } if task_id == task.task_id
     ));
     let second = store
-        .automation_occurrence(task.task_id, 1)
+        .automation_occurrence(task.task_id, /*occurrence*/ 1)
         .await
         .expect("occurrence")
         .expect("same occurrence after retry");
@@ -615,27 +698,32 @@ async fn retired_schedule_with_proven_absence_terminalizes_taskflow_and_occurren
     let task = draft(
         "019153a4-3088-7000-a56a-9b1964f75105",
         AutomationSchedule::Once,
-        100,
+        /*due*/ 100,
     );
     store.create_task(&task).await.expect("create task");
     let scheduler = AutomationScheduler::new(
         store.clone(),
         Arc::new(UnknownQueue),
-        1,
+        /*generation*/ 1,
         Duration::from_secs(30),
         Duration::from_secs(2),
     )
     .expect("scheduler");
     assert!(matches!(
-        scheduler.tick(100).await.expect("unknown tick"),
+        scheduler.tick(/*now_ms*/ 100).await.expect("unknown tick"),
         AutomationTick::DispatchUncertain { occurrence: 1, .. }
     ));
     store
-        .set_enabled(task.task_id, false, None, 101)
+        .set_enabled(
+            task.task_id,
+            /*enabled*/ false,
+            /*resume_at_ms*/ None,
+            /*now_ms*/ 101,
+        )
         .await
         .expect("disable while outcome is unknown");
     let uncertain = store
-        .uncertain_dispatches(1)
+        .uncertain_dispatches(/*limit*/ 1)
         .await
         .expect("uncertain")
         .pop()
@@ -644,16 +732,16 @@ async fn retired_schedule_with_proven_absence_terminalizes_taskflow_and_occurren
     store
         .reconcile_uncertain_occurrence_absent(
             task.task_id,
-            1,
+            /*occurrence*/ 1,
             &uncertain.client_user_message_id,
             &proof,
-            102,
+            /*observed_at_ms*/ 102,
         )
         .await
         .expect("terminalize retired absence");
 
     let occurrence = store
-        .automation_occurrence(task.task_id, 1)
+        .automation_occurrence(task.task_id, /*occurrence*/ 1)
         .await
         .expect("occurrence")
         .expect("materialized");
@@ -667,7 +755,7 @@ async fn retired_schedule_with_proven_absence_terminalizes_taskflow_and_occurren
     assert_eq!(run.state, TaskFlowRunState::Cancelled);
     assert!(
         store
-            .uncertain_dispatches(1)
+            .uncertain_dispatches(/*limit*/ 1)
             .await
             .expect("uncertain scan")
             .is_empty()
@@ -683,7 +771,7 @@ async fn retired_schedule_with_proven_absence_terminalizes_taskflow_and_occurren
         .await
         .expect("reopen after provider-absence cancellation");
     let reopened_occurrence = reopened
-        .automation_occurrence(task.task_id, 1)
+        .automation_occurrence(task.task_id, /*occurrence*/ 1)
         .await
         .expect("reopened occurrence")
         .expect("reopened materialized occurrence");
@@ -711,26 +799,33 @@ async fn stale_generation_between_taskflow_intent_and_uncertainty_recovers_same_
     let task = draft(
         "019153a4-3088-7000-a56a-9b1964f75106",
         AutomationSchedule::Once,
-        100,
+        /*due*/ 100,
     );
     store.create_task(&task).await.expect("create task");
     let lease = store
-        .claim_due(100, 1, 30_000)
+        .claim_due(
+            /*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 30_000,
+        )
         .await
         .expect("claim")
         .expect("lease");
     let occurrence = store
-        .materialize_occurrence(&lease, 100)
+        .materialize_occurrence(&lease, /*now_ms*/ 100)
         .await
         .expect("materialize");
     store
-        .prepare_occurrence_taskflow(&occurrence, &lease, 100, 30_000)
+        .prepare_occurrence_taskflow(
+            &occurrence,
+            &lease,
+            /*now_ms*/ 100,
+            /*lease_duration_ms*/ 30_000,
+        )
         .await
         .expect("persist TaskFlow intent");
     // Simulate process loss before record_dispatch_uncertain().
     assert_eq!(
         store
-            .recover_stale_generation(2, 101)
+            .recover_stale_generation(/*current_generation*/ 2, /*now_ms*/ 101)
             .await
             .expect("causal stale recovery"),
         1
@@ -739,17 +834,20 @@ async fn stale_generation_between_taskflow_intent_and_uncertainty_recovers_same_
     let scheduler = AutomationScheduler::new(
         store.clone(),
         Arc::new(SuccessQueue),
-        2,
+        /*generation*/ 2,
         Duration::from_secs(30),
         Duration::from_secs(2),
     )
     .expect("replacement scheduler");
     assert!(matches!(
-        scheduler.tick(102).await.expect("replacement tick"),
+        scheduler
+            .tick(/*now_ms*/ 102)
+            .await
+            .expect("replacement tick"),
         AutomationTick::Submitted { occurrence: 1, .. }
     ));
     let recovered = store
-        .automation_occurrence(task.task_id, 1)
+        .automation_occurrence(task.task_id, /*occurrence*/ 1)
         .await
         .expect("occurrence")
         .expect("same occurrence");
@@ -770,35 +868,47 @@ async fn retired_stale_generation_before_uncertainty_closes_without_provider_con
     let task = draft(
         "019153a4-3088-7000-a56a-9b1964f75107",
         AutomationSchedule::Once,
-        100,
+        /*due*/ 100,
     );
     store.create_task(&task).await.expect("create task");
     let lease = store
-        .claim_due(100, 1, 30_000)
+        .claim_due(
+            /*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 30_000,
+        )
         .await
         .expect("claim")
         .expect("lease");
     let occurrence = store
-        .materialize_occurrence(&lease, 100)
+        .materialize_occurrence(&lease, /*now_ms*/ 100)
         .await
         .expect("materialize");
     store
-        .prepare_occurrence_taskflow(&occurrence, &lease, 100, 30_000)
+        .prepare_occurrence_taskflow(
+            &occurrence,
+            &lease,
+            /*now_ms*/ 100,
+            /*lease_duration_ms*/ 30_000,
+        )
         .await
         .expect("persist TaskFlow intent");
     store
-        .set_enabled(task.task_id, false, None, 101)
+        .set_enabled(
+            task.task_id,
+            /*enabled*/ false,
+            /*resume_at_ms*/ None,
+            /*now_ms*/ 101,
+        )
         .await
         .expect("retire schedule");
     assert_eq!(
         store
-            .recover_stale_generation(2, 102)
+            .recover_stale_generation(/*current_generation*/ 2, /*now_ms*/ 102)
             .await
             .expect("retired stale recovery"),
         1
     );
     let terminal = store
-        .automation_occurrence(task.task_id, 1)
+        .automation_occurrence(task.task_id, /*occurrence*/ 1)
         .await
         .expect("occurrence")
         .expect("terminal occurrence");
@@ -816,26 +926,52 @@ async fn retired_stale_generation_before_uncertainty_closes_without_provider_con
 }
 
 #[tokio::test]
-async fn reopen_rejects_tampered_canonical_occurrence_identity() {
+async fn reopen_rejects_tampered_canonical_occurrence_identity_after_first_page() {
     let fixture = Fixture::new();
     let store = AutomationStore::open(&fixture.layout).await.expect("store");
+    let interval_ms = 1_000;
+    let first_due_ms = 100;
+    let last_occurrence = 257;
     let task = draft(
         "019153a4-3088-7000-a56a-9b1964f75107",
-        AutomationSchedule::Once,
-        100,
+        AutomationSchedule::FixedInterval { interval_ms },
+        first_due_ms,
     );
     store.create_task(&task).await.expect("create task");
-    let lease = store
-        .claim_due(100, 1, 30_000)
-        .await
-        .expect("claim")
-        .expect("lease");
+    let scheduler = AutomationScheduler::new(
+        store.clone(),
+        Arc::new(SuccessQueue),
+        /*generation*/ 1,
+        Duration::from_secs(30),
+        Duration::from_secs(2),
+    )
+    .expect("scheduler");
+    for expected in 1..=last_occurrence {
+        let due = first_due_ms + (expected - 1) * interval_ms;
+        assert!(matches!(
+            scheduler.tick(due).await.expect("scheduled tick"),
+            AutomationTick::Submitted { occurrence, .. } if occurrence == expected
+        ));
+    }
     let occurrence = store
-        .materialize_occurrence(&lease, 100)
+        .automation_occurrence(task.task_id, last_occurrence)
         .await
-        .expect("materialize");
+        .expect("read last occurrence")
+        .expect("last occurrence exists");
     let database_path = store.path().to_path_buf();
     store.close().await;
+
+    let reopened = AutomationStore::open(&fixture.layout)
+        .await
+        .expect("valid history reopens across the page boundary");
+    assert_eq!(
+        reopened
+            .automation_occurrence(task.task_id, last_occurrence)
+            .await
+            .expect("read reopened last occurrence"),
+        Some(occurrence.clone())
+    );
+    reopened.close().await;
 
     let sqlite_home =
         AbsolutePathBuf::from_absolute_path(fixture.layout.automation_root()).expect("sqlite home");
@@ -856,7 +992,7 @@ async fn reopen_rejects_tampered_canonical_occurrence_identity() {
     )
     .bind(forged)
     .bind(task.task_id.to_string())
-    .bind(1_i64)
+    .bind(i64::try_from(last_occurrence).expect("SQLite occurrence"))
     .execute(&pool)
     .await
     .expect("tamper occurrence identity");

@@ -46,7 +46,15 @@ fn pending() -> (PendingNativeTurn, NativeRunOutput) {
         .user_input_digest = Digest32::of_bytes(&serde_json::to_vec(&params.input).unwrap());
     let event = observed(terminal("thread-a", "turn-a", TurnStatus::Completed));
     let mut output = output();
-    assert!(observe_event(&mut output, &event, &binding).unwrap());
+    assert!(
+        observe_event(
+            &mut output,
+            &event,
+            &binding,
+            &mut AgentMessageOutput::default(),
+        )
+        .unwrap()
+    );
     output.owner_authority = NativeOwnerAuthority::ObservedReady;
     output.output = "fixture observed output".into();
     (
@@ -78,7 +86,7 @@ fn capture_rejects_changed_payload_identity_transport_and_terminal() {
                         "turn-a",
                         TurnStatus::Completed,
                     ))),
-                    8,
+                    /*connection_id*/ 8,
                     Some("test-app-server".into()),
                     Some("/home/agent".into()),
                 )
@@ -96,7 +104,7 @@ fn capture_rejects_changed_payload_identity_transport_and_terminal() {
     assert!(
         AppServerModelDriver::new(wrong)
             .unwrap()
-            .with_observation_owner(Arc::new(owner(1024)))
+            .with_observation_owner(Arc::new(owner(/*maximum_payload_bytes*/ 1024)))
             .is_err()
     );
 }
@@ -121,7 +129,7 @@ fn unsuccessful_settlement_and_capacity_never_publish_a_success_sample() {
             .unwrap();
         assert!(owner.get("message-a").unwrap().is_none());
     }
-    let bounded = owner(1);
+    let bounded = owner(/*maximum_payload_bytes*/ 1);
     let (pending, output) = pending();
     bounded
         .publish(&config(), "message-a", pending, &output)

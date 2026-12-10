@@ -71,11 +71,12 @@ pub(crate) async fn read(
         query,
         limit,
         ranker,
-        None,
-        None,
-        None,
+        /*current_retrieval*/ None,
+        /*learning_sink*/ None,
+        /*request_id*/ None,
     )
     .await
+    .map(|(response, _cut)| response)
 }
 
 #[cfg(test)]
@@ -96,13 +97,14 @@ pub(crate) async fn read_with_retrieval_context(
         limit,
         ranker,
         current_retrieval,
-        None,
-        None,
+        /*learning_sink*/ None,
+        /*request_id*/ None,
     )
     .await
+    .map(|(response, _cut)| response)
 }
 
-pub(crate) async fn read_with_retrieval_context_and_learning(
+pub(super) async fn read_with_retrieval_context_and_learning(
     store: &CognitiveStore,
     owner: &AgentId,
     body_generation: u64,
@@ -112,7 +114,7 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
     current_retrieval: Option<&std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
     learning_sink: Option<&std::sync::Arc<crate::CognitiveRetrievalLearningSink>>,
     request_id: Option<u64>,
-) -> Result<CognitiveContextSnapshot, CognitiveContextError> {
+) -> Result<(CognitiveContextSnapshot, DurableCognitiveSnapshot), CognitiveContextError> {
     if query.is_empty() || query.len() > 2048 || !(1..=4).contains(&limit) {
         return Err(CognitiveStoreError::Invalid(
             "context requires a 1..2048 byte query and a 1..4 result limit".to_string(),
@@ -400,11 +402,6 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
         .into());
     }
 
-    // A concurrent correction, deletion, changed citation, expiry or restored
-    // older database must not leak a stale projection into the response.
-    store
-        .revalidate_lane_c_snapshot(&access, &scope, &cut, now_seconds()?)
-        .await?;
     if let Some(ranker) = ranker {
         let ranker = std::sync::Arc::clone(ranker);
         tokio::task::spawn_blocking(move || ranker.revalidate())
@@ -421,6 +418,8 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
             return Err(CognitiveContextError::RetrievalContextUnavailable);
         }
     }
+    // Recheck after the awaited providers, before recording a learning delivery.
+    revalidate_owner_cut(store, owner, &cut).await?;
     if let Some(sink) = learning_sink {
         let assignment =
             pending_assignment.ok_or(CognitiveContextError::RetrievalLearningUnavailable)?;
@@ -475,7 +474,7 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
         .map_err(|_| CognitiveContextError::RetrievalLearningUnavailable)?
         .map_err(|_| CognitiveContextError::RetrievalLearningUnavailable)?;
     }
-    Ok(response)
+    Ok((response, cut))
 }
 
 #[cfg(test)]
@@ -498,8 +497,8 @@ pub(crate) async fn revalidate(
         items,
         plan,
         ranker,
-        1,
-        None,
+        /*body_generation*/ 1,
+        /*current_retrieval*/ None,
     )
     .await
 }
@@ -629,6 +628,8 @@ pub(crate) async fn revalidate_with_retrieval_context(
             .map_err(|_| CognitiveContextError::RankerUnavailable)?;
     }
 
+    revalidate_owner_cut(store, owner, &cut).await?;
+
     Ok(CognitiveContextRevalidation {
         snapshot_digest: expected_snapshot.to_string(),
         read_digest: current_read_binding.to_string(),
@@ -636,6 +637,18 @@ pub(crate) async fn revalidate_with_retrieval_context(
             CognitiveStoreError::Invalid(format!("invalid context item count: {error}"))
         })?,
     })
+}
+
+pub(super) async fn revalidate_owner_cut(
+    store: &CognitiveStore,
+    owner: &AgentId,
+    cut: &DurableCognitiveSnapshot,
+) -> Result<(), CognitiveContextError> {
+    let access = CognitiveAccess::agent_private(owner.clone());
+    store
+        .revalidate_lane_c_snapshot(&access, &CognitiveScope::AgentPrivate, cut, now_seconds()?)
+        .await?;
+    Ok(())
 }
 
 /// Bind the selected exact-ID receipt to the complete durable owner cut.

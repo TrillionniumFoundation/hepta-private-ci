@@ -11,6 +11,7 @@ use std::time::Duration;
 use codex_hepta_automation::AutomationAdmission;
 use codex_hepta_automation::AutomationError;
 use codex_hepta_automation::AutomationFuture;
+use codex_hepta_automation::AutomationOccurrenceState;
 use codex_hepta_automation::AutomationQueueReceipt;
 use codex_hepta_automation::AutomationSchedule;
 use codex_hepta_automation::AutomationScheduler;
@@ -63,7 +64,11 @@ async fn fixture() -> Fixture {
         )
         .expect("register");
     registry
-        .compare_and_transition(&agent_id, 0, AgentLifecycle::Starting)
+        .compare_and_transition(
+            &agent_id,
+            /*expected_generation*/ 0,
+            AgentLifecycle::Starting,
+        )
         .expect("starting");
     let identity = AgentdIdentity {
         agent_id,
@@ -77,8 +82,14 @@ async fn fixture() -> Fixture {
         control_socket: record.layout.agentd_control_socket().to_path_buf(),
         app_server_socket: record.layout.app_server_socket().to_path_buf(),
     };
-    let state =
-        Arc::new(AgentdState::new(identity.clone(), registry.clone(), 128).expect("Agentd state"));
+    let state = Arc::new(
+        AgentdState::new(
+            identity.clone(),
+            registry.clone(),
+            /*event_capacity*/ 128,
+        )
+        .expect("Agentd state"),
+    );
     let store = AutomationStore::open(&record.layout).await.expect("owner");
     state
         .attach_automation_store(store.clone())
@@ -115,8 +126,8 @@ fn draft() -> AutomationTaskDraft {
         "019153a4-3088-7e03-a56a-9b1964f75ddd",
         "preserve the existing owner result",
         AutomationSchedule::FixedInterval { interval_ms: 5_000 },
-        100,
-        1,
+        /*first_run_at_ms*/ 100,
+        /*created_at_ms*/ 1,
     )
 }
 
@@ -151,7 +162,7 @@ async fn production_service_retirement_drains_owner_then_unpublishes_only_automa
     tasks
         .retire_optional_generation(
             "automation.taskflow",
-            Generation::new(1).expect("generation"),
+            Generation::new(/*value*/ 1).expect("generation"),
         )
         .await
         .expect("owner-confirmed retirement");
@@ -199,7 +210,7 @@ async fn process_shutdown_does_not_turn_into_durable_timer_retirement() {
         tasks
             .retire_optional_generation(
                 "automation.taskflow",
-                Generation::new(1).expect("generation"),
+                Generation::new(/*value*/ 1).expect("generation"),
             )
             .await
             .is_err()
@@ -213,23 +224,30 @@ async fn unknown_owner_dispatch_prevents_retirement_and_replacement_after_reopen
     fixture.store.create_task(&draft()).await.expect("task");
     let lease = fixture
         .store
-        .claim_due(100, 1, 60_000)
+        .claim_due(
+            /*now_ms*/ 100, /*generation*/ 1, /*lease_duration_ms*/ 60_000,
+        )
         .await
         .expect("claim")
         .expect("lease");
     let occurrence = fixture
         .store
-        .materialize_occurrence(&lease, 100)
+        .materialize_occurrence(&lease, /*now_ms*/ 100)
         .await
         .expect("durable occurrence");
     fixture
         .store
-        .prepare_occurrence_taskflow(&occurrence, &lease, 100, 60_000)
+        .prepare_occurrence_taskflow(
+            &occurrence,
+            &lease,
+            /*now_ms*/ 100,
+            /*lease_duration_ms*/ 60_000,
+        )
         .await
         .expect("durable step claim");
     fixture
         .store
-        .record_dispatch_uncertain(&lease, 101)
+        .record_dispatch_uncertain(&lease, /*observed_at_ms*/ 101)
         .await
         .expect("durable unknown");
     let (mut tasks, stop) = host();
@@ -239,7 +257,7 @@ async fn unknown_owner_dispatch_prevents_retirement_and_replacement_after_reopen
         tasks
             .retire_optional_generation(
                 "automation.taskflow",
-                Generation::new(1).expect("generation"),
+                Generation::new(/*value*/ 1).expect("generation"),
             )
             .await
             .is_err()
@@ -249,8 +267,8 @@ async fn unknown_owner_dispatch_prevents_retirement_and_replacement_after_reopen
         tasks
             .spawn_optional_service_generation(
                 "automation.taskflow",
-                Generation::new(2).expect("successor"),
-                Some(Generation::new(1).expect("predecessor")),
+                Generation::new(/*value*/ 2).expect("successor"),
+                Some(Generation::new(/*value*/ 1).expect("predecessor")),
                 |_| pending(),
                 || Ok(()),
                 || Ok(()),
@@ -297,7 +315,11 @@ async fn cancellation_preserves_in_flight_queue_ack_before_scheduler_exit() {
     let fixture = fixture().await;
     fixture
         .registry
-        .compare_and_transition(&fixture.identity.agent_id, 1, AgentLifecycle::Running)
+        .compare_and_transition(
+            &fixture.identity.agent_id,
+            /*expected_generation*/ 1,
+            AgentLifecycle::Running,
+        )
         .expect("running");
     fixture.state.refresh_generation().expect("generation");
     let cognitive =
@@ -319,7 +341,17 @@ async fn cancellation_preserves_in_flight_queue_ack_before_scheduler_exit() {
             .automation_admission_ready()
             .expect("admission readiness")
     );
-    fixture.store.create_task(&draft()).await.expect("task");
+    let mut first = draft();
+    first.schedule = AutomationSchedule::Once;
+    let mut second = draft();
+    second.schedule = AutomationSchedule::Once;
+    second.first_run_at_ms = first.first_run_at_ms + 1;
+    fixture.store.create_task(&first).await.expect("first task");
+    fixture
+        .store
+        .create_task(&second)
+        .await
+        .expect("second due task");
     let queue = Arc::new(DelayedQueue {
         entered: Notify::new(),
         release: Notify::new(),
@@ -328,7 +360,7 @@ async fn cancellation_preserves_in_flight_queue_ack_before_scheduler_exit() {
     let scheduler = AutomationScheduler::new(
         fixture.store.clone(),
         Arc::clone(&queue),
-        1,
+        /*generation*/ 1,
         Duration::from_secs(30),
         Duration::from_secs(2),
     )
@@ -364,6 +396,23 @@ async fn cancellation_preserves_in_flight_queue_ack_before_scheduler_exit() {
     assert_eq!(status.uncertain_dispatches, 0);
     assert_eq!(status.leased_occurrences, 0);
     fixture.store.close().await;
+    let reopened = AutomationStore::open(&fixture.identity.layout)
+        .await
+        .expect("reopen owner");
+    let admitted = reopened
+        .automation_occurrence(first.task_id, /*occurrence*/ 1)
+        .await
+        .expect("first occurrence")
+        .expect("durable acknowledgement");
+    assert_eq!(admitted.state, AutomationOccurrenceState::Admitted);
+    assert!(
+        reopened
+            .automation_occurrence(second.task_id, /*occurrence*/ 1)
+            .await
+            .expect("second occurrence")
+            .is_none()
+    );
+    reopened.close().await;
 }
 
 #[tokio::test]
@@ -381,8 +430,12 @@ async fn production_constructor_keeps_retired_timer_absent_after_reopen() {
         .await
         .expect("reopen retired owner");
     let state = Arc::new(
-        AgentdState::new(fixture.identity.clone(), fixture.registry.clone(), 128)
-            .expect("restarted host"),
+        AgentdState::new(
+            fixture.identity.clone(),
+            fixture.registry.clone(),
+            /*event_capacity*/ 128,
+        )
+        .expect("restarted host"),
     );
     state
         .attach_automation_store(reopened.clone())

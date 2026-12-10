@@ -3,6 +3,7 @@
 use std::io::Read;
 use std::io::Write;
 use std::os::unix::fs::PermissionsExt;
+use std::path::PathBuf;
 use std::process::Child;
 use std::process::Command;
 use std::process::Stdio;
@@ -24,14 +25,7 @@ const AGENT_ID: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn product_binary_is_single_instance_owner_only_and_bad_frames_are_isolated() -> Result<()> {
-    // The production fleet root is deliberately short enough for Darwin's
-    // Unix-domain socket limit.  The SSD build harness uses a much deeper TMP
-    // root, so keep this product test's synthetic fleet under a short root as
-    // well instead of testing an impossible deployment geometry.
-    let temp = tempfile::Builder::new()
-        .prefix("hsup-product-")
-        .tempdir_in("/tmp")?;
-    let root = temp.path().canonicalize()?;
+    let (_temp, root) = daemon_product_tempdir()?;
     let fleet_root = HeptaFleetRoot::parse(root.join("fleet"))?;
     let registry = FleetRegistry::initialize(fleet_root.clone())?;
     let workspace = root.join("workspace");
@@ -74,25 +68,25 @@ async fn product_binary_is_single_instance_owner_only_and_bad_frames_are_isolate
     );
 
     let malformed = send_bounded_frame(registry.layout().supervisor_socket(), b"{bad json}\n")?;
-    assert_wire_error(&malformed, 0, "invalid_frame")?;
+    assert_wire_error(&malformed, /*request_id*/ 0, "invalid_frame")?;
     let old_schema = send_bounded_frame(
         registry.layout().supervisor_socket(),
         br#"{"schema_version":1,"request_id":9,"method":{"type":"health"}}
 "#,
     )?;
-    assert_wire_error(&old_schema, 9, "unsupported_schema")?;
+    assert_wire_error(&old_schema, /*request_id*/ 9, "unsupported_schema")?;
     let zero_request = send_bounded_frame(
         registry.layout().supervisor_socket(),
         br#"{"schema_version":2,"request_id":0,"method":{"type":"health"}}
 "#,
     )?;
-    assert_wire_error(&zero_request, 0, "invalid_frame")?;
+    assert_wire_error(&zero_request, /*request_id*/ 0, "invalid_frame")?;
     let unknown_field = send_bounded_frame(
         registry.layout().supervisor_socket(),
         br#"{"schema_version":2,"request_id":10,"method":{"type":"health"},"program":"/secret/agentd"}
 "#,
     )?;
-    assert_wire_error(&unknown_field, 0, "invalid_frame")?;
+    assert_wire_error(&unknown_field, /*request_id*/ 0, "invalid_frame")?;
     ensure!(
         !unknown_field.to_string().contains("/secret/agentd"),
         "invalid frame reflected private request content"
@@ -127,10 +121,30 @@ async fn product_binary_is_single_instance_owner_only_and_bad_frames_are_isolate
         restarted_health.supervisor_epoch != initial_epoch,
         "supervisord reused its authority epoch after daemon restart"
     );
-    let roster = restarted_client.roster(16).await?;
+    let roster = restarted_client.roster(/*limit*/ 16).await?;
     ensure!(roster.len() == 1 && roster[0].agent_id == agent_id);
     restarted.terminate()?;
     Ok(())
+}
+
+fn daemon_product_tempdir() -> Result<(tempfile::TempDir, PathBuf)> {
+    let mut builder = tempfile::Builder::new();
+    builder.prefix("hsup-product-");
+
+    // Keep Darwin's short root. Elsewhere prefer caller storage only when the
+    // real daemon socket fits after resolving any parent symlinks.
+    #[cfg(not(target_os = "macos"))]
+    if let Ok(candidate) = builder.tempdir()
+        && let Ok(root) = candidate.path().canonicalize()
+        && let Ok(fleet) = HeptaFleetRoot::parse(root.join("fleet"))
+        && std::os::unix::net::SocketAddr::from_pathname(fleet.layout().supervisor_socket()).is_ok()
+    {
+        return Ok((candidate, root));
+    }
+
+    let candidate = builder.tempdir_in("/tmp")?;
+    let root = candidate.path().canonicalize()?;
+    Ok((candidate, root))
 }
 
 fn send_bounded_frame(path: &std::path::Path, frame: &[u8]) -> Result<serde_json::Value> {

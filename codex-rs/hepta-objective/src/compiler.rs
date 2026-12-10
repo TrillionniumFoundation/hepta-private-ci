@@ -32,7 +32,14 @@ const CONSTRAINT_DIGEST_DOMAIN: &[u8] = b"hepta.objective.constraints.v1";
 /// include it explicitly, but cannot forbid it or consume its reserved slot
 /// with another action.
 pub(crate) fn compile(
+    source: ObjectiveSourceEnvelope,
+) -> Result<Result<ObjectiveCompileReceipt, ObjectiveConflictReceipt>, ObjectiveError> {
+    compile_with_published_conflict(source, /*published_conflict_digest*/ None)
+}
+
+pub(crate) fn compile_with_published_conflict(
     mut source: ObjectiveSourceEnvelope,
+    published_conflict_digest: Option<Digest32>,
 ) -> Result<Result<ObjectiveCompileReceipt, ObjectiveConflictReceipt>, ObjectiveError> {
     validate_source(&source)?;
 
@@ -48,22 +55,34 @@ pub(crate) fn compile(
     }
 
     let forbidden: BTreeSet<_> = source.forbidden_actions.iter().cloned().collect();
-    let mut removed_action_ids = Vec::new();
-    let mut legal_actions = Vec::new();
-    let mut requested_forbidden = Vec::new();
-    let allowed_actions = std::mem::take(&mut source.allowed_actions);
-    for action in allowed_actions {
-        if forbidden.contains(&action.id) {
-            removed_action_ids.push(action.id.clone());
-            requested_forbidden.push(action.id);
-        } else {
-            legal_actions.push(action);
+    // Each allowed/forbidden overlap is independently sufficient to prove that
+    // the requested action set is inconsistent. Because allowed actions were
+    // canonically sorted above, selecting the first overlap produces a stable
+    // inclusion-minimal singleton rather than publishing every independent
+    // overlap as one non-minimal conflict core.
+    let mut overlaps = source
+        .allowed_actions
+        .iter()
+        .filter(|action| forbidden.contains(&action.id))
+        .map(|action| action.id.clone());
+    if let Some(first) = overlaps.next() {
+        let minimal = conflict_receipt(&source, vec![first.clone()]);
+        if let Some(published) = published_conflict_digest
+            && published != minimal.conflict_digest
+        {
+            // Older journals retained every overlap. Rebuild those exact bytes
+            // from the admitted source, rather than trusting a stored receipt.
+            let previous =
+                conflict_receipt(&source, std::iter::once(first).chain(overlaps).collect());
+            if previous.conflict_digest == published {
+                return Ok(Err(previous));
+            }
         }
-    }
-    if !requested_forbidden.is_empty() {
-        return Ok(Err(conflict_receipt(&source, requested_forbidden)));
+        return Ok(Err(minimal));
     }
 
+    let removed_action_ids = Vec::new();
+    let mut legal_actions = std::mem::take(&mut source.allowed_actions);
     let abstain = abstain_id()?;
     if !legal_actions.iter().any(|action| action.id == abstain) {
         legal_actions.push(ActionClass {

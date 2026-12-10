@@ -29,7 +29,9 @@ fn real_gradient_updates_and_loss_falls_without_test_labels() {
     };
     let before = loss(&bundle);
     let mut meter = Meter::default();
-    bundle.train(&rows, &mut meter, 8_000_000).unwrap();
+    bundle
+        .train(&rows, &mut meter, /*ceiling*/ 8_000_000)
+        .unwrap();
     assert!(loss(&bundle) < before);
     assert_ne!(bundle, original);
     assert!(meter.train_ops <= 8_000_000 && meter.updates > 0);
@@ -41,7 +43,7 @@ fn real_gradient_updates_and_loss_falls_without_test_labels() {
     }
     let mut other = original;
     other
-        .train(&poisoned, &mut Meter::default(), 8_000_000)
+        .train(&poisoned, &mut Meter::default(), /*ceiling*/ 8_000_000)
         .unwrap();
     assert_eq!(bundle, other);
 }
@@ -60,7 +62,9 @@ fn source_groups_and_chronology_cannot_cross_holdout() {
 fn clean_bundle_has_no_events_and_rejects_wrong_scope_or_encoder() {
     let rows = corpus();
     let mut bundle = Bundle::new("lab-public".into(), &[8]).unwrap();
-    bundle.train(&rows, &mut Meter::default(), 100_000).unwrap();
+    bundle
+        .train(&rows, &mut Meter::default(), /*ceiling*/ 100_000)
+        .unwrap();
     let encoded = bundle.encode();
     assert!(!encoded.contains("ownership moved value"));
     let clean = Bundle::decode(&encoded).unwrap();
@@ -78,7 +82,7 @@ fn static_and_shared_capacity_are_exactly_equal() {
     let static_cells = Bundle::new("lab-public".into(), &[4, 4]).unwrap();
     assert_eq!(shared.parameters(), static_cells.parameters());
     assert_eq!(model::argmax(&[0.1, 0.9]), 1);
-    assert!(model::Cell::new(0).is_err());
+    assert!(model::Cell::new(/*rank*/ 0).is_err());
 }
 
 #[test]

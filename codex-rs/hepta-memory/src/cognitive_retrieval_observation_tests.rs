@@ -155,12 +155,11 @@ async fn saturated_channels_observe_limits_before_dedup_and_preserve_top_four() 
 async fn typed_kg_relations_feed_only_their_declared_retrieval_channels() {
     let temp = TempDir::new().expect("temp");
     let owner = agent_id(/*suffix*/ 91);
-    let store = CognitiveStore::open(&layout(&temp, &owner))
-        .await
-        .expect("store");
+    let owner_layout = layout(&temp, &owner);
+    let store = CognitiveStore::open(&owner_layout).await.expect("store");
     let access = CognitiveAccess::agent_private(owner);
     let content = "Beacon cause procedure contradiction.";
-    store
+    let first = store
         .remember_with_kg(
             &access,
             &source(CognitiveScope::AgentPrivate, "typed-relations", content),
@@ -206,13 +205,13 @@ async fn typed_kg_relations_feed_only_their_declared_retrieval_channels() {
         .await
         .expect("typed KG memory");
 
-    let request = RetrievalRequest::new("Beacon", 200);
+    let request = RetrievalRequest::new("Beacon", /*now_unix_seconds*/ 200);
     let fts = store
         .validate_retrieval_request(&access, &request)
         .expect("query");
     let mut transaction = store.pool.begin().await.expect("read transaction");
     let mut seeds = store
-        .entity_fts_channel_tx(&mut transaction, &access, &fts, 200)
+        .entity_fts_channel_tx(&mut transaction, &access, &fts, /*now*/ 200)
         .await
         .expect("seeds")
         .values;
@@ -224,7 +223,13 @@ async fn typed_kg_relations_feed_only_their_declared_retrieval_channels() {
         KgRelationSemanticV1::Contradicts,
     ] {
         let channel = store
-            .typed_relation_channel_tx(&mut transaction, &seeds, &mut generations, 200, kind)
+            .typed_relation_channel_tx(
+                &mut transaction,
+                &seeds,
+                &mut generations,
+                /*now*/ 200,
+                kind,
+            )
             .await
             .expect("canonical relation channel");
         assert!(!channel.values.is_empty());
@@ -234,11 +239,32 @@ async fn typed_kg_relations_feed_only_their_declared_retrieval_channels() {
             "all channels reuse one exact generation"
         );
     }
+    // A prepared generation retains no temporal visibility decision between
+    // queries. Querying before its live support starts must stay empty even
+    // after all relation channels populated the same transaction-local cache.
+    for kind in [
+        KgRelationSemanticV1::Causes,
+        KgRelationSemanticV1::ProcedureStep,
+        KgRelationSemanticV1::Contradicts,
+    ] {
+        let channel = store
+            .typed_relation_channel_tx(
+                &mut transaction,
+                &seeds,
+                &mut generations,
+                /*now*/ 99,
+                kind,
+            )
+            .await
+            .expect("fresh temporal visibility from cached generation");
+        assert_eq!(channel.values, Vec::new());
+        assert_eq!(generations.len(), 1);
+    }
     seeds[0].generation_sha256 = Some(Sha256Digest::for_bytes(b"wrong-seed-generation"));
     assert!(
         matches!(
             store
-                .graph_channel_tx(&mut transaction, &seeds, &mut generations, 200,)
+                .graph_channel_tx(&mut transaction, &seeds, &mut generations, /*now*/ 200,)
                 .await,
             Err(CognitiveStoreError::Corrupt(_))
         ),
@@ -291,6 +317,108 @@ async fn typed_kg_relations_feed_only_their_declared_retrieval_channels() {
             .iter()
             .any(|rank| rank.channel == RetrievalChannel::ContradictionSupport)
     }));
+
+    let corrected_content = "Beacon updated procedure.";
+    let corrected = store
+        .correct_with_kg(
+            &access,
+            &first.memory.id.memory_id,
+            first.memory.id.revision,
+            &source(
+                CognitiveScope::AgentPrivate,
+                "typed-correction",
+                corrected_content,
+            ),
+            &revision(CognitiveScope::AgentPrivate, corrected_content),
+            &KgFactSetDraft {
+                entities: vec![
+                    KgEntityFactDraft {
+                        key: "beacon".to_string(),
+                        entity_type: "topic".to_string(),
+                        label: "Beacon".to_string(),
+                    },
+                    KgEntityFactDraft {
+                        key: "target".to_string(),
+                        entity_type: "topic".to_string(),
+                        label: "Target".to_string(),
+                    },
+                ],
+                relations: vec![KgRelationFactDraft {
+                    key: "procedure".to_string(),
+                    from_entity_key: "beacon".to_string(),
+                    to_entity_key: "target".to_string(),
+                    relation: KgRelationSemanticV1::ProcedureStep.relation().to_string(),
+                }],
+            },
+        )
+        .await
+        .expect("replace typed support after cached queries");
+    let corrected_observation = store
+        .observe_memory_retrieval(
+            &access,
+            &RetrievalRequest::new("Beacon", /*now_unix_seconds*/ 200),
+        )
+        .await
+        .expect("new transaction reads corrected generation");
+    let typed_counts = corrected_observation
+        .channels()
+        .iter()
+        .filter(|row| {
+            matches!(
+                row.channel,
+                RetrievalChannel::Causal
+                    | RetrievalChannel::Procedural
+                    | RetrievalChannel::ContradictionSupport
+            )
+        })
+        .map(|row| (row.channel, row.candidate_count))
+        .collect::<Vec<_>>();
+    assert_eq!(
+        typed_counts,
+        vec![
+            (RetrievalChannel::Causal, 0),
+            (RetrievalChannel::Procedural, 1),
+            (RetrievalChannel::ContradictionSupport, 0),
+        ]
+    );
+    assert_eq!(
+        corrected_observation.batch().candidates[0].memory,
+        corrected.memory
+    );
+
+    store
+        .forget_with_kg(
+            &access,
+            &first.memory.id.memory_id,
+            corrected.memory.id.revision,
+            &source(CognitiveScope::AgentPrivate, "typed-withdrawal", "withdraw"),
+            &ForgetMemoryDraft {
+                scope: CognitiveScope::AgentPrivate,
+                reason: "withdraw".to_string(),
+                valid_from_unix_seconds: 100,
+                citations: Vec::new(),
+            },
+        )
+        .await
+        .expect("withdraw previously cached typed support");
+    store.pool.close().await;
+    let reopened = CognitiveStore::open(&owner_layout)
+        .await
+        .expect("reopen after withdrawal");
+    let withdrawn = reopened
+        .observe_memory_retrieval(
+            &access,
+            &RetrievalRequest::new("Beacon", /*now_unix_seconds*/ 200),
+        )
+        .await
+        .expect("withdrawn support cannot survive cache or reopen");
+    assert!(withdrawn.candidates().is_empty());
+    assert!(
+        withdrawn
+            .channels()
+            .iter()
+            .all(|row| row.candidate_count == 0)
+    );
 }
 
 #[tokio::test]
@@ -473,7 +601,7 @@ async fn target_host_owner_retrieval_reports_latency_percentiles() {
         )
         .await;
     }
-    let request = RetrievalRequest::new("Qualification Beacon", 200);
+    let request = RetrievalRequest::new("Qualification Beacon", /*now_unix_seconds*/ 200);
     let mut retrieval_micros = Vec::with_capacity(200);
     let mut revalidation_micros = Vec::with_capacity(200);
     for _ in 0..200 {
@@ -491,7 +619,7 @@ async fn target_host_owner_retrieval_reports_latency_percentiles() {
             .collect::<Vec<_>>();
         let started = std::time::Instant::now();
         let statuses = store
-            .revalidate_memory_candidates(&access, &bindings, 200)
+            .revalidate_memory_candidates(&access, &bindings, /*now_unix_seconds*/ 200)
             .await
             .expect("revalidation");
         assert!(
@@ -505,11 +633,35 @@ async fn target_host_owner_retrieval_reports_latency_percentiles() {
     revalidation_micros.sort_unstable();
     eprintln!(
         "{{\"schema\":\"hepta.memory-retrieval.target-host.v1\",\"phase\":\"sqlite-owner\",\"records\":1024,\"iterations\":200,\"retrieval_p50_us\":{},\"retrieval_p95_us\":{},\"retrieval_p99_us\":{},\"revalidation_p50_us\":{},\"revalidation_p95_us\":{},\"revalidation_p99_us\":{}}}",
-        percentile(&retrieval_micros, 50, 100),
-        percentile(&retrieval_micros, 95, 100),
-        percentile(&retrieval_micros, 99, 100),
-        percentile(&revalidation_micros, 50, 100),
-        percentile(&revalidation_micros, 95, 100),
-        percentile(&revalidation_micros, 99, 100),
+        percentile(
+            &retrieval_micros,
+            /*numerator*/ 50,
+            /*denominator*/ 100
+        ),
+        percentile(
+            &retrieval_micros,
+            /*numerator*/ 95,
+            /*denominator*/ 100
+        ),
+        percentile(
+            &retrieval_micros,
+            /*numerator*/ 99,
+            /*denominator*/ 100
+        ),
+        percentile(
+            &revalidation_micros,
+            /*numerator*/ 50,
+            /*denominator*/ 100
+        ),
+        percentile(
+            &revalidation_micros,
+            /*numerator*/ 95,
+            /*denominator*/ 100
+        ),
+        percentile(
+            &revalidation_micros,
+            /*numerator*/ 99,
+            /*denominator*/ 100
+        ),
     );
 }

@@ -150,7 +150,7 @@ mod tests {
 
     fn profile() -> CartSensorProfileV1 {
         CartSensorProfileV1 {
-            generation: Generation::new(1).expect("generation"),
+            generation: Generation::new(/*value*/ 1).expect("generation"),
             clock: Digest32::of_bytes(b"io.clock"),
             synthetic_calibration: Digest32::of_bytes(b"io.calibration"),
             valid_until_tick: 100,
@@ -180,7 +180,7 @@ mod tests {
     fn typed_sensor_controller_actuator_slice_returns_terminal_receipt() {
         let mut io = adapter();
         let profile = io.profile();
-        let reading = io.read_sensor(0).expect("sensor read");
+        let reading = io.read_sensor(/*now_tick*/ 0).expect("sensor read");
         assert_eq!(reading.sensor_id.as_str(), "sensor.cart");
         assert_eq!(
             reading.payload_digest,
@@ -192,7 +192,7 @@ mod tests {
         let command = controller
             .command(
                 &reading.observation,
-                0,
+                /*now_tick*/ 0,
                 super::super::CartControlMode::TrackOrigin,
             )
             .expect("controller command");
@@ -215,22 +215,25 @@ mod tests {
     #[test]
     fn raw_authority_grants_and_wrong_actuator_are_rejected_without_mutation() {
         let mut io = adapter();
-        let reading = io.read_sensor(0).expect("sensor read");
+        let reading = io.read_sensor(/*now_tick*/ 0).expect("sensor read");
         let mut controller = super::super::CartControllerV1::new(io.profile());
         let command = controller
             .command(
                 &reading.observation,
-                0,
+                /*now_tick*/ 0,
                 super::super::CartControlMode::TrackOrigin,
             )
             .expect("controller command");
-        let before = io.read_sensor(0).expect("sensor reread");
+        let before = io.read_sensor(/*now_tick*/ 0).expect("sensor reread");
 
         assert_eq!(
             AuthorityPosture::try_from_wire_bytes(&[0x01]),
             Err(codex_hepta_types::AuthorityPostureError::GrantRequested)
         );
-        assert_eq!(io.read_sensor(0).expect("sensor reread"), before);
+        assert_eq!(
+            io.read_sensor(/*now_tick*/ 0).expect("sensor reread"),
+            before
+        );
 
         assert_eq!(
             io.dispatch(TypedActuatorDispatchV1 {
@@ -240,14 +243,17 @@ mod tests {
             }),
             Err(EmbodimentIoError::ActuatorIdentityMismatch)
         );
-        assert_eq!(io.read_sensor(0).expect("sensor reread"), before);
+        assert_eq!(
+            io.read_sensor(/*now_tick*/ 0).expect("sensor reread"),
+            before
+        );
     }
 
     #[test]
     fn sensor_age_and_calibration_expiry_fail_closed() {
         let io = adapter();
         assert_eq!(
-            io.read_sensor(3),
+            io.read_sensor(/*now_tick*/ 3),
             Err(EmbodimentIoError::Cart(CartError::StaleOrFutureSample))
         );
         let profile = io.profile();

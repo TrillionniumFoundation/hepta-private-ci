@@ -1,0 +1,2209 @@
+diff --git a/codex-rs/hepta-plasticity/src/differentiation_demand.rs b/codex-rs/hepta-plasticity/src/differentiation_demand.rs
+new file mode 100644
+index 00000000000..2bf930c4731
+--- /dev/null
++++ b/codex-rs/hepta-plasticity/src/differentiation_demand.rs
+@@ -0,0 +1,189 @@
++//! Persistent demand checks. A positive assessment supports isolated research;
++//! it is not independent acceptance or a runtime admission token.
++
++use std::collections::BTreeSet;
++
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
++
++use crate::differentiation_types::DifferentiationDiagnosisV1;
++use crate::differentiation_types::DifferentiationErrorV1;
++use crate::differentiation_types::DifferentiationPlanV1;
++use crate::differentiation_types::DifferentiationTriggerV1;
++use crate::differentiation_types::DigestTranscript;
++use crate::differentiation_types::MAX_TASKS;
++use crate::differentiation_types::PPM;
++use crate::differentiation_types::require_digest;
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct DifferentiationDemandCaseV1 {
++    pub task_id: StableId,
++    pub error_ppm: u32,
++    /// The registered diagnosis protocol defines this bounded diagnostic score.
++    pub diagnosis_ppm: u32,
++    pub observation_digest: Digest32,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct DifferentiationDemandWindowV1 {
++    pub window_id: StableId,
++    pub starts_at_ms: u64,
++    pub ends_at_ms: u64,
++    pub parent_artifact_digest: Digest32,
++    pub parent_generation: Generation,
++    pub partition_id: StableId,
++    pub diagnosis: DifferentiationDiagnosisV1,
++    pub measurement_protocol_digest: Digest32,
++    pub cases: Vec<DifferentiationDemandCaseV1>,
++    pub evidence_digest: Digest32,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct DifferentiationDemandAssessmentV1 {
++    pub(super) plan_digest: Digest32,
++    pub(super) receipt_digest: Digest32,
++    pub(super) persistent: bool,
++    pub(super) source_evidence: BTreeSet<Digest32>,
++}
++
++impl DifferentiationDemandAssessmentV1 {
++    pub const fn digest(&self) -> Digest32 {
++        self.receipt_digest
++    }
++
++    pub const fn supports_isolated_study(&self) -> bool {
++        self.persistent
++    }
++
++    pub const fn authority(&self) -> AuthorityPosture {
++        AuthorityPosture::DENY_ALL
++    }
++}
++
++impl DifferentiationPlanV1 {
++    pub(super) fn task_ids(&self) -> BTreeSet<StableId> {
++        self.request
++            .new_task_ids
++            .iter()
++            .chain(
++                self.request
++                    .retention_panels
++                    .iter()
++                    .flat_map(|p| &p.task_ids),
++            )
++            .cloned()
++            .collect()
++    }
++}
++
++pub fn assess_differentiation_demand_v1(
++    plan: &DifferentiationPlanV1,
++    windows: &[DifferentiationDemandWindowV1],
++) -> Result<DifferentiationDemandAssessmentV1, DifferentiationErrorV1> {
++    let policy = &plan.request.demand;
++    if windows.len() != usize::from(policy.required_windows) {
++        return Err(DifferentiationErrorV1::WindowSequence);
++    }
++    let total_tasks = windows
++        .iter()
++        .try_fold(/*init*/ 0_usize, |count, window| {
++            count.checked_add(window.cases.len())
++        })
++        .ok_or(DifferentiationErrorV1::Arithmetic)?;
++    if total_tasks > MAX_TASKS {
++        return Err(DifferentiationErrorV1::Bounds);
++    }
++    let evaluation_tasks = plan.task_ids();
++    let mut task_ids = BTreeSet::new();
++    let mut window_ids = BTreeSet::new();
++    let mut evidence_ids = BTreeSet::new();
++    let mut persistent = true;
++    let mut starts_at_ms = policy.starts_at_ms;
++    let mut binding = DigestTranscript::new(b"hepta.differentiation.demand.v1\0");
++    binding.digest(plan.plan_digest);
++    binding.number(windows.len() as u64);
++    for window in windows {
++        let ends_at_ms = starts_at_ms
++            .checked_add(policy.window_width_ms)
++            .ok_or(DifferentiationErrorV1::Arithmetic)?;
++        if window.starts_at_ms != starts_at_ms || window.ends_at_ms != ends_at_ms {
++            return Err(DifferentiationErrorV1::WindowSequence);
++        }
++        if window.parent_artifact_digest != plan.request.parent.artifact_digest
++            || window.parent_generation != plan.request.parent.generation
++        {
++            return Err(DifferentiationErrorV1::ParentBinding);
++        }
++        if window.partition_id != plan.request.partition_id
++            || window.diagnosis != policy.diagnosis
++            || window.measurement_protocol_digest != policy.measurement_protocol_digest
++        {
++            return Err(DifferentiationErrorV1::PlanBinding);
++        }
++        require_digest(window.evidence_digest)?;
++        if !window_ids.insert(&window.window_id) || !evidence_ids.insert(window.evidence_digest) {
++            return Err(DifferentiationErrorV1::DuplicateIdentity);
++        }
++        binding.id(&window.window_id);
++        binding.id(&window.partition_id);
++        binding.digest(window.parent_artifact_digest);
++        binding.digest(window.measurement_protocol_digest);
++        binding.digest(window.evidence_digest);
++        for value in [
++            window.starts_at_ms,
++            window.ends_at_ms,
++            window.parent_generation.get(),
++            window.diagnosis as u64,
++            window.cases.len() as u64,
++        ] {
++            binding.number(value);
++        }
++        let mut cases: Vec<_> = window.cases.iter().collect();
++        cases.sort_by(|a, b| a.task_id.cmp(&b.task_id));
++        let mut error_sum = 0_u64;
++        let mut diagnosis_sum = 0_u64;
++        for case in cases {
++            if u64::from(case.error_ppm) > PPM || u64::from(case.diagnosis_ppm) > PPM {
++                return Err(DifferentiationErrorV1::Observation);
++            }
++            require_digest(case.observation_digest)?;
++            if !task_ids.insert(case.task_id.clone())
++                || !evidence_ids.insert(case.observation_digest)
++            {
++                return Err(DifferentiationErrorV1::DuplicateIdentity);
++            }
++            if evaluation_tasks.contains(&case.task_id) {
++                return Err(DifferentiationErrorV1::DataLeakage);
++            }
++            error_sum = error_sum
++                .checked_add(u64::from(case.error_ppm))
++                .ok_or(DifferentiationErrorV1::Arithmetic)?;
++            diagnosis_sum = diagnosis_sum
++                .checked_add(u64::from(case.diagnosis_ppm))
++                .ok_or(DifferentiationErrorV1::Arithmetic)?;
++            binding.id(&case.task_id);
++            binding.number(u64::from(case.error_ppm));
++            binding.number(u64::from(case.diagnosis_ppm));
++            binding.digest(case.observation_digest);
++        }
++        let count = window.cases.len() as u64;
++        persistent &= count >= u64::from(policy.minimum_tasks_per_window)
++            && (policy.trigger == DifferentiationTriggerV1::PersistentTaskPartition
++                || error_sum >= u64::from(policy.minimum_error_ppm) * count)
++            && diagnosis_sum >= u64::from(policy.minimum_diagnosis_ppm) * count;
++        starts_at_ms = ends_at_ms;
++    }
++    binding.number(u64::from(u8::from(persistent)));
++    Ok(DifferentiationDemandAssessmentV1 {
++        plan_digest: plan.plan_digest,
++        receipt_digest: binding.finish(),
++        persistent,
++        source_evidence: evidence_ids,
++    })
++}
++
++#[cfg(test)]
++#[path = "differentiation_demand_tests.rs"]
++mod tests;
+diff --git a/codex-rs/hepta-plasticity/src/differentiation_demand_tests.rs b/codex-rs/hepta-plasticity/src/differentiation_demand_tests.rs
+new file mode 100644
+index 00000000000..08334993e44
+--- /dev/null
++++ b/codex-rs/hepta-plasticity/src/differentiation_demand_tests.rs
+@@ -0,0 +1,167 @@
++use super::*;
++use crate::differentiation_plan::freeze_differentiation_plan_v1;
++use crate::differentiation_test_support::*;
++
++#[test]
++fn persistent_demand_is_order_independent_within_a_window_and_authority_free() {
++    let plan = freeze_differentiation_plan_v1(request()).expect("plan");
++    let mut observations = windows(&plan);
++    let receipt = assess_differentiation_demand_v1(&plan, &observations).expect("demand");
++    assert!(receipt.supports_isolated_study());
++    assert_eq!(receipt.authority(), AuthorityPosture::DENY_ALL);
++    for window in &mut observations {
++        window.cases.reverse();
++    }
++    assert_eq!(
++        assess_differentiation_demand_v1(&plan, &observations),
++        Ok(receipt)
++    );
++}
++
++#[test]
++fn repeated_windows_tasks_or_source_observations_cannot_create_persistence() {
++    let plan = freeze_differentiation_plan_v1(request()).expect("plan");
++    let original = windows(&plan);
++    let mut duplicate_window = original.clone();
++    duplicate_window[1] = original[0].clone();
++    assert_eq!(
++        assess_differentiation_demand_v1(&plan, &duplicate_window),
++        Err(DifferentiationErrorV1::WindowSequence)
++    );
++    let mut duplicate_task = original.clone();
++    duplicate_task[1].cases[0].task_id = original[0].cases[0].task_id.clone();
++    assert_eq!(
++        assess_differentiation_demand_v1(&plan, &duplicate_task),
++        Err(DifferentiationErrorV1::DuplicateIdentity)
++    );
++    let mut duplicate_source = original.clone();
++    duplicate_source[1].cases[0].observation_digest = original[0].cases[0].observation_digest;
++    assert_eq!(
++        assess_differentiation_demand_v1(&plan, &duplicate_source),
++        Err(DifferentiationErrorV1::DuplicateIdentity)
++    );
++}
++
++#[test]
++fn a_transient_spike_or_underpowered_window_retains_the_parent() {
++    let plan = freeze_differentiation_plan_v1(request()).expect("plan");
++    let mut observations = windows(&plan);
++    observations[1].cases[0].error_ppm = 0;
++    assert!(
++        !assess_differentiation_demand_v1(&plan, &observations)
++            .expect("transient")
++            .supports_isolated_study()
++    );
++    let mut observations = windows(&plan);
++    observations[1].cases.pop();
++    assert!(
++        !assess_differentiation_demand_v1(&plan, &observations)
++            .expect("few samples")
++            .supports_isolated_study()
++    );
++}
++
++#[test]
++fn a_persistent_partition_can_justify_a_study_even_with_low_error() {
++    let mut partition_request = request();
++    partition_request.demand.trigger = DifferentiationTriggerV1::PersistentTaskPartition;
++    partition_request.demand.minimum_error_ppm = 0;
++    partition_request.demand.diagnosis = DifferentiationDiagnosisV1::CapacityShortfall;
++    let partition_plan =
++        freeze_differentiation_plan_v1(partition_request.clone()).expect("partition plan");
++    let mut observations = windows(&partition_plan);
++    for window in &mut observations {
++        for case in &mut window.cases {
++            case.error_ppm = 10;
++        }
++    }
++    assert!(
++        assess_differentiation_demand_v1(&partition_plan, &observations)
++            .expect("partition demand")
++            .supports_isolated_study()
++    );
++    partition_request.demand.trigger = DifferentiationTriggerV1::PersistentError;
++    partition_request.demand.minimum_error_ppm = 500_000;
++    let error_plan = freeze_differentiation_plan_v1(partition_request).expect("error plan");
++    assert!(
++        !assess_differentiation_demand_v1(&error_plan, &observations)
++            .expect("low error")
++            .supports_isolated_study()
++    );
++    assert_ne!(partition_plan.digest(), error_plan.digest());
++}
++
++#[test]
++fn chronology_parent_partition_and_holdout_leakage_are_checked() {
++    let plan = freeze_differentiation_plan_v1(request()).expect("plan");
++    let mut observations = windows(&plan);
++    observations[1].starts_at_ms += 1;
++    assert_eq!(
++        assess_differentiation_demand_v1(&plan, &observations),
++        Err(DifferentiationErrorV1::WindowSequence)
++    );
++    let mut observations = windows(&plan);
++    observations[0].parent_artifact_digest = digest("other-parent");
++    assert_eq!(
++        assess_differentiation_demand_v1(&plan, &observations),
++        Err(DifferentiationErrorV1::ParentBinding)
++    );
++    let mut observations = windows(&plan);
++    observations[0].partition_id = id("partition:other");
++    assert_eq!(
++        assess_differentiation_demand_v1(&plan, &observations),
++        Err(DifferentiationErrorV1::PlanBinding)
++    );
++    let mut observations = windows(&plan);
++    observations[0].cases[0].task_id = id("new:1");
++    assert_eq!(
++        assess_differentiation_demand_v1(&plan, &observations),
++        Err(DifferentiationErrorV1::DataLeakage)
++    );
++}
++
++#[test]
++fn freeze_rejects_posthoc_policy_duplicate_panels_and_time_overflow() {
++    let mut r = request();
++    r.frozen_at_ms = r.demand.starts_at_ms;
++    assert_eq!(
++        freeze_differentiation_plan_v1(r),
++        Err(DifferentiationErrorV1::InvalidPlan)
++    );
++    let mut r = request();
++    r.retention_panels[0].task_ids.push(id("new:1"));
++    assert_eq!(
++        freeze_differentiation_plan_v1(r),
++        Err(DifferentiationErrorV1::DuplicateIdentity)
++    );
++    let mut r = request();
++    r.demand.window_width_ms = u64::MAX;
++    assert_eq!(
++        freeze_differentiation_plan_v1(r),
++        Err(DifferentiationErrorV1::Arithmetic)
++    );
++}
++
++#[test]
++fn distinct_labels_do_not_hide_shared_identity_key_credential_or_controller() {
++    for pair in 0..3 {
++        for field in 0..4 {
++            let mut r = request();
++            let (source, target) = match pair {
++                0 => (&r.actors.generator, &mut r.actors.evaluator),
++                1 => (&r.actors.generator, &mut r.actors.outcome_observer),
++                _ => (&r.actors.evaluator, &mut r.actors.outcome_observer),
++            };
++            match field {
++                0 => target.principal = source.principal.clone(),
++                1 => target.signing_key_digest = source.signing_key_digest,
++                2 => target.credential_chain_digest = source.credential_chain_digest,
++                _ => target.controller_digest = source.controller_digest,
++            }
++            assert_eq!(
++                freeze_differentiation_plan_v1(r),
++                Err(DifferentiationErrorV1::SourceCollision)
++            );
++        }
++    }
++}
+diff --git a/codex-rs/hepta-plasticity/src/differentiation_observations.rs b/codex-rs/hepta-plasticity/src/differentiation_observations.rs
+new file mode 100644
+index 00000000000..87d89685097
+--- /dev/null
++++ b/codex-rs/hepta-plasticity/src/differentiation_observations.rs
+@@ -0,0 +1,103 @@
++//! Owner-supplied research observations. Integer ppm scores cannot represent
++//! NaN, and costs cannot silently omit a category. Source identity, measurement
++//! truth and physical isolation still require verification by their real owners.
++
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
++
++use crate::differentiation_types::DifferentiationActorsV1;
++use crate::differentiation_types::DifferentiationArmV1;
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++#[repr(u8)]
++pub enum DifferentiationTaskStatusV1 {
++    Completed = 0,
++    Failed = 1,
++    Pending = 2,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct DifferentiationTaskObservationV1 {
++    pub task_id: StableId,
++    pub status: DifferentiationTaskStatusV1,
++    pub score_ppm: u32,
++    pub evidence_digest: Digest32,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct DifferentiationCostReadingV1 {
++    pub units: u64,
++    /// Required even for measured zero or a justified non-applicable category.
++    /// Each arm/category uses its own source record; a shared report must expose
++    /// distinct bound readings instead of repeating the report's bare digest.
++    pub evidence_digest: Digest32,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct DifferentiationCostsV1 {
++    pub training: DifferentiationCostReadingV1,
++    pub evaluation: DifferentiationCostReadingV1,
++    pub inference: DifferentiationCostReadingV1,
++    pub routing: DifferentiationCostReadingV1,
++    pub storage: DifferentiationCostReadingV1,
++    pub migration: DifferentiationCostReadingV1,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct DifferentiationCandidateV1 {
++    pub parent_artifact_digest: Digest32,
++    pub parent_generation: Generation,
++    pub artifact_digest: Digest32,
++    pub topology_digest: Digest32,
++    pub generation: Generation,
++    pub capability_digest: Digest32,
++    pub state_schema_digest: Digest32,
++    pub namespace: StableId,
++    pub training_started_at_ms: u64,
++    pub training_finished_at_ms: u64,
++    pub training_task_ids: Vec<StableId>,
++    pub training_evidence_digest: Digest32,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct DifferentiationArmObservationV1 {
++    pub arm: DifferentiationArmV1,
++    pub protocol_digest: Digest32,
++    pub parent_artifact_digest: Digest32,
++    pub artifact_digest: Digest32,
++    /// Every registered new and old task appears, including failed requests.
++    pub outcomes: Vec<DifferentiationTaskObservationV1>,
++    pub costs: DifferentiationCostsV1,
++    pub evidence_digest: Digest32,
++}
++
++/// Isolated migration rehearsal. Writer/effect counts describe that rehearsal,
++/// not a request to stop the serving parent or mutate the live topology.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct DifferentiationMigrationObservationV1 {
++    pub candidate_artifact_digest: Digest32,
++    pub migration_plan_digest: Digest32,
++    pub rollback_plan_digest: Digest32,
++    pub predecessor_checkpoint_digest: Digest32,
++    pub restored_checkpoint_digest: Digest32,
++    pub remaining_predecessor_writers: u32,
++    pub unresolved_effects: u32,
++    pub replayed_external_effects: u32,
++    pub outcomes: Vec<DifferentiationTaskObservationV1>,
++    pub evidence_digest: Digest32,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct DifferentiationStudyObservationV1 {
++    pub plan_digest: Digest32,
++    pub demand_digest: Digest32,
++    pub cost_profile_digest: Digest32,
++    pub outcome_protocol_digest: Digest32,
++    pub actors: DifferentiationActorsV1,
++    pub candidate: DifferentiationCandidateV1,
++    pub started_at_ms: u64,
++    pub finished_at_ms: u64,
++    pub arms: Vec<DifferentiationArmObservationV1>,
++    pub migration: DifferentiationMigrationObservationV1,
++}
+diff --git a/codex-rs/hepta-plasticity/src/differentiation_plan.rs b/codex-rs/hepta-plasticity/src/differentiation_plan.rs
+new file mode 100644
+index 00000000000..6090ea86556
+--- /dev/null
++++ b/codex-rs/hepta-plasticity/src/differentiation_plan.rs
+@@ -0,0 +1,214 @@
++//! Plan normalization and content binding before any demand, training or study
++//! observation. All fields, including diagnostic and scoring protocols, are bound.
++
++use std::collections::BTreeSet;
++
++use crate::differentiation_types::ARMS;
++use crate::differentiation_types::DifferentiationErrorV1;
++use crate::differentiation_types::DifferentiationPlanRequestV1;
++use crate::differentiation_types::DifferentiationPlanV1;
++use crate::differentiation_types::DifferentiationTriggerV1;
++use crate::differentiation_types::DigestTranscript;
++use crate::differentiation_types::MAX_TASKS;
++use crate::differentiation_types::PPM;
++use crate::differentiation_types::require_digest;
++use crate::differentiation_types::validate_actors;
++
++pub fn freeze_differentiation_plan_v1(
++    mut request: DifferentiationPlanRequestV1,
++) -> Result<DifferentiationPlanV1, DifferentiationErrorV1> {
++    let demand = &request.demand;
++    let study = &request.study;
++    let demand_ends_at_ms = demand
++        .window_width_ms
++        .checked_mul(u64::from(demand.required_windows))
++        .and_then(|width| demand.starts_at_ms.checked_add(width))
++        .ok_or(DifferentiationErrorV1::Arithmetic)?;
++    request
++        .parent
++        .generation
++        .next()
++        .map_err(|_| DifferentiationErrorV1::Arithmetic)?;
++    if !(2..=64).contains(&demand.required_windows)
++        || demand.minimum_tasks_per_window == 0
++        || usize::from(demand.required_windows) * usize::from(demand.minimum_tasks_per_window)
++            > MAX_TASKS
++        || demand.window_width_ms == 0
++        || request.frozen_at_ms >= demand.starts_at_ms
++        || demand_ends_at_ms >= study.opens_at_ms
++        || study.opens_at_ms >= study.deadline_at_ms
++        || request.parent.namespace == request.candidate_namespace
++        || study.maximum_cost_per_arm == 0
++        || study.maximum_cost_per_arm > study.maximum_total_study_cost
++        || (demand.trigger == DifferentiationTriggerV1::PersistentError
++            && demand.minimum_error_ppm == 0)
++        || (demand.trigger == DifferentiationTriggerV1::PersistentTaskPartition
++            && demand.minimum_error_ppm != 0)
++        || demand.minimum_diagnosis_ppm == 0
++        || study.minimum_net_gain_ppm_per_task == 0
++    {
++        return Err(DifferentiationErrorV1::InvalidPlan);
++    }
++    for value in [
++        demand.minimum_error_ppm,
++        demand.minimum_diagnosis_ppm,
++        study.cost_penalty_ppm_per_unit,
++        study.minimum_net_gain_ppm_per_task,
++        study.maximum_retention_regression_ppm,
++        study.maximum_migration_regression_ppm,
++    ] {
++        if u64::from(value) > PPM {
++            return Err(DifferentiationErrorV1::InvalidPlan);
++        }
++    }
++    for digest in [
++        request.parent.artifact_digest,
++        request.parent.topology_digest,
++        request.parent.capability_digest,
++        request.parent.state_schema_digest,
++        request.parent.checkpoint_digest,
++        study.cost_profile_digest,
++        study.outcome_protocol_digest,
++        demand.measurement_protocol_digest,
++        request.compatibility_plan_digest,
++        request.migration_plan_digest,
++        request.rollback_plan_digest,
++    ] {
++        require_digest(digest)?;
++    }
++    validate_actors(&request.actors)?;
++    if request.arm_protocols.len() != ARMS.len()
++        || ARMS
++            .iter()
++            .any(|arm| !request.arm_protocols.contains_key(arm))
++    {
++        return Err(DifferentiationErrorV1::MissingComparator);
++    }
++    let mut protocols = BTreeSet::new();
++    for digest in request.arm_protocols.values() {
++        require_digest(*digest)?;
++        if !protocols.insert(*digest) {
++            return Err(DifferentiationErrorV1::DuplicateIdentity);
++        }
++    }
++    if request.new_task_ids.is_empty()
++        || request.new_task_ids.len() > MAX_TASKS
++        || request.retention_panels.is_empty()
++        || request.retention_panels.len() > 64
++    {
++        return Err(DifferentiationErrorV1::Bounds);
++    }
++    let total_tasks = request
++        .retention_panels
++        .iter()
++        .try_fold(request.new_task_ids.len(), |count, panel| {
++            count.checked_add(panel.task_ids.len())
++        })
++        .ok_or(DifferentiationErrorV1::Arithmetic)?;
++    if total_tasks > MAX_TASKS {
++        return Err(DifferentiationErrorV1::Bounds);
++    }
++    request.new_task_ids.sort();
++    request
++        .retention_panels
++        .sort_by(|a, b| a.slice_id.cmp(&b.slice_id));
++    let mut tasks = BTreeSet::new();
++    let mut slices = BTreeSet::new();
++    for task in &request.new_task_ids {
++        if !tasks.insert(task.clone()) {
++            return Err(DifferentiationErrorV1::DuplicateIdentity);
++        }
++    }
++    for panel in &mut request.retention_panels {
++        if panel.task_ids.is_empty() {
++            return Err(DifferentiationErrorV1::Bounds);
++        }
++        if !slices.insert(panel.slice_id.clone()) {
++            return Err(DifferentiationErrorV1::DuplicateIdentity);
++        }
++        panel.task_ids.sort();
++        for task in &panel.task_ids {
++            if !tasks.insert(task.clone()) {
++                return Err(DifferentiationErrorV1::DuplicateIdentity);
++            }
++        }
++    }
++    let mut binding = DigestTranscript::new(b"hepta.differentiation.plan.v1\0");
++    for id in [
++        &request.study_id,
++        &request.module_id,
++        &request.partition_id,
++        &request.parent.namespace,
++        &request.candidate_namespace,
++    ] {
++        binding.id(id);
++    }
++    for digest in [
++        request.parent.artifact_digest,
++        request.parent.topology_digest,
++        request.parent.capability_digest,
++        request.parent.state_schema_digest,
++        request.parent.checkpoint_digest,
++        study.cost_profile_digest,
++        study.outcome_protocol_digest,
++        demand.measurement_protocol_digest,
++        request.compatibility_plan_digest,
++        request.migration_plan_digest,
++        request.rollback_plan_digest,
++    ] {
++        binding.digest(digest);
++    }
++    for value in [
++        request.parent.generation.get(),
++        request.frozen_at_ms,
++        demand.starts_at_ms,
++        demand.window_width_ms,
++        u64::from(demand.required_windows),
++        u64::from(demand.minimum_tasks_per_window),
++        u64::from(demand.minimum_error_ppm),
++        u64::from(demand.minimum_diagnosis_ppm),
++        demand.diagnosis as u64,
++        demand.trigger as u64,
++        study.opens_at_ms,
++        study.deadline_at_ms,
++        study.maximum_cost_per_arm,
++        study.maximum_total_study_cost,
++        u64::from(study.cost_penalty_ppm_per_unit),
++        u64::from(study.minimum_net_gain_ppm_per_task),
++        u64::from(study.maximum_retention_regression_ppm),
++        u64::from(study.maximum_migration_regression_ppm),
++    ] {
++        binding.number(value);
++    }
++    for (arm, digest) in &request.arm_protocols {
++        binding.number(*arm as u64);
++        binding.digest(*digest);
++    }
++    binding.number(request.new_task_ids.len() as u64);
++    for task in &request.new_task_ids {
++        binding.id(task);
++    }
++    binding.number(request.retention_panels.len() as u64);
++    for panel in &request.retention_panels {
++        binding.id(&panel.slice_id);
++        binding.number(panel.task_ids.len() as u64);
++        for task in &panel.task_ids {
++            binding.id(task);
++        }
++    }
++    for actor in [
++        &request.actors.generator,
++        &request.actors.evaluator,
++        &request.actors.outcome_observer,
++    ] {
++        binding.id(&actor.principal);
++        binding.digest(actor.signing_key_digest);
++        binding.digest(actor.credential_chain_digest);
++        binding.digest(actor.controller_digest);
++    }
++    Ok(DifferentiationPlanV1 {
++        request,
++        plan_digest: binding.finish(),
++        demand_ends_at_ms,
++    })
++}
+diff --git a/codex-rs/hepta-plasticity/src/differentiation_study.rs b/codex-rs/hepta-plasticity/src/differentiation_study.rs
+new file mode 100644
+index 00000000000..441486e3502
+--- /dev/null
++++ b/codex-rs/hepta-plasticity/src/differentiation_study.rs
+@@ -0,0 +1,418 @@
++//! Deterministic comparison on a fixed measured panel. Recommendations are
++//! research inputs to owner review, not statistical efficacy, authenticated
++//! independent acceptance, final holdout consumption or adoption.
++
++use std::collections::BTreeMap;
++use std::collections::BTreeSet;
++
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::StableId;
++
++use crate::differentiation_demand::DifferentiationDemandAssessmentV1;
++use crate::differentiation_observations::DifferentiationStudyObservationV1;
++use crate::differentiation_observations::DifferentiationTaskObservationV1;
++use crate::differentiation_observations::DifferentiationTaskStatusV1;
++use crate::differentiation_types::ARMS;
++use crate::differentiation_types::DifferentiationArmV1;
++use crate::differentiation_types::DifferentiationConclusionV1;
++use crate::differentiation_types::DifferentiationErrorV1;
++use crate::differentiation_types::DifferentiationHoldReasonV1;
++use crate::differentiation_types::DifferentiationPlanV1;
++use crate::differentiation_types::DigestTranscript;
++use crate::differentiation_types::MAX_TASKS;
++use crate::differentiation_types::PPM;
++use crate::differentiation_types::require_digest;
++use crate::differentiation_types::validate_actors;
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct DifferentiationStudyReceiptV1 {
++    pub(super) plan_digest: Digest32,
++    pub(super) candidate_artifact_digest: Digest32,
++    pub(super) candidate_topology_digest: Digest32,
++    pub(super) conclusion: DifferentiationConclusionV1,
++    pub(super) receipt_digest: Digest32,
++}
++
++impl DifferentiationStudyReceiptV1 {
++    pub const fn digest(&self) -> Digest32 {
++        self.receipt_digest
++    }
++
++    pub const fn conclusion(&self) -> DifferentiationConclusionV1 {
++        self.conclusion
++    }
++
++    pub const fn authority(&self) -> AuthorityPosture {
++        AuthorityPosture::DENY_ALL
++    }
++
++    pub const fn candidate_artifact_digest(&self) -> Digest32 {
++        self.candidate_artifact_digest
++    }
++}
++
++pub fn evaluate_differentiation_study_v1(
++    plan: &DifferentiationPlanV1,
++    demand: &DifferentiationDemandAssessmentV1,
++    observation: &DifferentiationStudyObservationV1,
++) -> Result<DifferentiationStudyReceiptV1, DifferentiationErrorV1> {
++    let request = &plan.request;
++    let policy = &request.study;
++    let candidate = &observation.candidate;
++    if observation.plan_digest != plan.plan_digest
++        || demand.plan_digest != plan.plan_digest
++        || observation.demand_digest != demand.receipt_digest
++        || observation.cost_profile_digest != policy.cost_profile_digest
++        || observation.outcome_protocol_digest != policy.outcome_protocol_digest
++    {
++        return Err(DifferentiationErrorV1::PlanBinding);
++    }
++    validate_actors(&observation.actors)?;
++    if observation.actors != request.actors {
++        return Err(DifferentiationErrorV1::PlanBinding);
++    }
++    if candidate.parent_artifact_digest != request.parent.artifact_digest
++        || candidate.parent_generation != request.parent.generation
++    {
++        return Err(DifferentiationErrorV1::ParentBinding);
++    }
++    let next_generation = request
++        .parent
++        .generation
++        .next()
++        .map_err(|_| DifferentiationErrorV1::Arithmetic)?;
++    if candidate.generation != next_generation
++        || candidate.capability_digest != request.parent.capability_digest
++        || candidate.state_schema_digest != request.parent.state_schema_digest
++        || candidate.namespace != request.candidate_namespace
++        || candidate.artifact_digest == request.parent.artifact_digest
++        || candidate.topology_digest == request.parent.topology_digest
++    {
++        return Err(DifferentiationErrorV1::CandidateCompatibility);
++    }
++    if candidate.training_started_at_ms < plan.demand_ends_at_ms
++        || candidate.training_started_at_ms >= candidate.training_finished_at_ms
++        || candidate.training_finished_at_ms >= observation.started_at_ms
++        || observation.started_at_ms < policy.opens_at_ms
++        || observation.started_at_ms >= observation.finished_at_ms
++        || observation.finished_at_ms > policy.deadline_at_ms
++    {
++        return Err(DifferentiationErrorV1::Chronology);
++    }
++    if observation.arms.len() != ARMS.len() {
++        return Err(DifferentiationErrorV1::MissingComparator);
++    }
++    if candidate.training_task_ids.is_empty()
++        || candidate.training_task_ids.len() > MAX_TASKS
++        || observation
++            .arms
++            .iter()
++            .any(|arm| arm.outcomes.len() > MAX_TASKS)
++        || observation.migration.outcomes.len() > MAX_TASKS
++    {
++        return Err(DifferentiationErrorV1::Bounds);
++    }
++    let expected = plan.task_ids();
++    let mut binding = DigestTranscript::new(b"hepta.differentiation.study.v1\0");
++    binding.digest(plan.plan_digest);
++    binding.digest(demand.receipt_digest);
++    binding.id(&candidate.namespace);
++    for digest in [
++        candidate.parent_artifact_digest,
++        candidate.artifact_digest,
++        candidate.topology_digest,
++        candidate.capability_digest,
++        candidate.state_schema_digest,
++        candidate.training_evidence_digest,
++    ] {
++        require_digest(digest)?;
++        binding.digest(digest);
++    }
++    for value in [
++        candidate.parent_generation.get(),
++        candidate.generation.get(),
++        candidate.training_started_at_ms,
++        candidate.training_finished_at_ms,
++        observation.started_at_ms,
++        observation.finished_at_ms,
++        candidate.training_task_ids.len() as u64,
++    ] {
++        binding.number(value);
++    }
++    let mut training_tasks = BTreeSet::new();
++    for task in &candidate.training_task_ids {
++        if !training_tasks.insert(task) {
++            return Err(DifferentiationErrorV1::DuplicateIdentity);
++        }
++        if expected.contains(task) {
++            return Err(DifferentiationErrorV1::DataLeakage);
++        }
++    }
++    for task in training_tasks {
++        binding.id(task);
++    }
++    let mut arms = BTreeMap::new();
++    for arm in &observation.arms {
++        if arms.insert(arm.arm, arm).is_some() {
++            return Err(DifferentiationErrorV1::DuplicateIdentity);
++        }
++    }
++    let mut evidence = demand.source_evidence.clone();
++    for source in [
++        plan.plan_digest,
++        demand.receipt_digest,
++        candidate.training_evidence_digest,
++    ] {
++        if !evidence.insert(source) {
++            return Err(DifferentiationErrorV1::DuplicateIdentity);
++        }
++    }
++    let mut scores = BTreeMap::new();
++    let mut net_scores = BTreeMap::new();
++    let mut pending = false;
++    let mut over_budget = false;
++    let mut total_cost = 0_u64;
++    for kind in ARMS {
++        let arm = arms
++            .get(&kind)
++            .ok_or(DifferentiationErrorV1::MissingComparator)?;
++        if arm.parent_artifact_digest != request.parent.artifact_digest
++            || (kind == DifferentiationArmV1::UnchangedParent
++                && arm.artifact_digest != request.parent.artifact_digest)
++            || (kind == DifferentiationArmV1::Candidate
++                && arm.artifact_digest != candidate.artifact_digest)
++            || request.arm_protocols.get(&kind) != Some(&arm.protocol_digest)
++        {
++            return Err(DifferentiationErrorV1::ParentBinding);
++        }
++        binding.number(kind as u64);
++        for digest in [
++            arm.protocol_digest,
++            arm.parent_artifact_digest,
++            arm.artifact_digest,
++            arm.evidence_digest,
++        ] {
++            require_digest(digest)?;
++            binding.digest(digest);
++        }
++        if !evidence.insert(arm.evidence_digest) {
++            return Err(DifferentiationErrorV1::DuplicateIdentity);
++        }
++        let (panel, has_pending) =
++            measure_panel(&expected, &arm.outcomes, &mut evidence, &mut binding)?;
++        pending |= has_pending;
++        let mut cost = 0_u64;
++        for reading in [
++            &arm.costs.training,
++            &arm.costs.evaluation,
++            &arm.costs.inference,
++            &arm.costs.routing,
++            &arm.costs.storage,
++            &arm.costs.migration,
++        ] {
++            require_digest(reading.evidence_digest)?;
++            if !evidence.insert(reading.evidence_digest) {
++                return Err(DifferentiationErrorV1::DuplicateIdentity);
++            }
++            cost = cost
++                .checked_add(reading.units)
++                .ok_or(DifferentiationErrorV1::Arithmetic)?;
++            binding.number(reading.units);
++            binding.digest(reading.evidence_digest);
++        }
++        total_cost = total_cost
++            .checked_add(cost)
++            .ok_or(DifferentiationErrorV1::Arithmetic)?;
++        over_budget |= cost > policy.maximum_cost_per_arm;
++        let penalty = i128::from(cost)
++            .checked_mul(i128::from(policy.cost_penalty_ppm_per_unit))
++            .ok_or(DifferentiationErrorV1::Arithmetic)?;
++        let net = i128::from(sum_scores(&request.new_task_ids, &panel)?)
++            .checked_sub(penalty)
++            .ok_or(DifferentiationErrorV1::Arithmetic)?;
++        net_scores.insert(kind, net);
++        scores.insert(kind, panel);
++    }
++    let migration = &observation.migration;
++    if migration.candidate_artifact_digest != candidate.artifact_digest
++        || migration.migration_plan_digest != request.migration_plan_digest
++        || migration.rollback_plan_digest != request.rollback_plan_digest
++    {
++        return Err(DifferentiationErrorV1::PlanBinding);
++    }
++    for digest in [
++        migration.candidate_artifact_digest,
++        migration.migration_plan_digest,
++        migration.rollback_plan_digest,
++        migration.predecessor_checkpoint_digest,
++        migration.restored_checkpoint_digest,
++        migration.evidence_digest,
++    ] {
++        require_digest(digest)?;
++        binding.digest(digest);
++    }
++    for value in [
++        migration.remaining_predecessor_writers,
++        migration.unresolved_effects,
++        migration.replayed_external_effects,
++    ] {
++        binding.number(u64::from(value));
++    }
++    if !evidence.insert(migration.evidence_digest) {
++        return Err(DifferentiationErrorV1::DuplicateIdentity);
++    }
++    let (migrated, migration_pending) =
++        measure_panel(&expected, &migration.outcomes, &mut evidence, &mut binding)?;
++    pending |= migration_pending;
++    let parent_scores = scores
++        .get(&DifferentiationArmV1::UnchangedParent)
++        .ok_or(DifferentiationErrorV1::MissingComparator)?;
++    let candidate_scores = scores
++        .get(&DifferentiationArmV1::Candidate)
++        .ok_or(DifferentiationErrorV1::MissingComparator)?;
++    let mut retention_ok = true;
++    let mut migration_quality_ok = retains(
++        &request.new_task_ids,
++        &migrated,
++        candidate_scores,
++        policy.maximum_migration_regression_ppm,
++    )?;
++    for panel in &request.retention_panels {
++        retention_ok &= retains(
++            &panel.task_ids,
++            candidate_scores,
++            parent_scores,
++            policy.maximum_retention_regression_ppm,
++        )? && retains(
++            &panel.task_ids,
++            &migrated,
++            parent_scores,
++            policy.maximum_retention_regression_ppm,
++        )?;
++        migration_quality_ok &= retains(
++            &panel.task_ids,
++            &migrated,
++            candidate_scores,
++            policy.maximum_migration_regression_ppm,
++        )?;
++    }
++    let migration_ok = migration.predecessor_checkpoint_digest == request.parent.checkpoint_digest
++        && migration.restored_checkpoint_digest == request.parent.checkpoint_digest
++        && migration.remaining_predecessor_writers == 0
++        && migration.unresolved_effects == 0
++        && migration.replayed_external_effects == 0
++        && migration_quality_ok;
++    let required_gain = i128::from(policy.minimum_net_gain_ppm_per_task)
++        .checked_mul(request.new_task_ids.len() as i128)
++        .ok_or(DifferentiationErrorV1::Arithmetic)?;
++    let candidate_net = net_scores
++        .get(&DifferentiationArmV1::Candidate)
++        .ok_or(DifferentiationErrorV1::MissingComparator)?;
++    let mut improves = true;
++    for (kind, net) in &net_scores {
++        if *kind != DifferentiationArmV1::Candidate {
++            improves &= candidate_net
++                .checked_sub(*net)
++                .ok_or(DifferentiationErrorV1::Arithmetic)?
++                >= required_gain;
++        }
++    }
++    use DifferentiationConclusionV1::Hold;
++    use DifferentiationHoldReasonV1 as Reason;
++    let conclusion = if !demand.persistent {
++        Hold(Reason::InsufficientPersistentDemand)
++    } else if pending {
++        Hold(Reason::PendingOutcomes)
++    } else if over_budget || total_cost > policy.maximum_total_study_cost {
++        Hold(Reason::BudgetExceeded)
++    } else if !retention_ok {
++        Hold(Reason::RetentionRegression)
++    } else if !migration_ok {
++        Hold(Reason::MigrationUnverified)
++    } else if !improves {
++        Hold(Reason::NoMeasuredNetGain)
++    } else {
++        DifferentiationConclusionV1::RecommendForOwnerReview
++    };
++    match conclusion {
++        Hold(reason) => {
++            binding.number(/*number*/ 0);
++            binding.number(reason as u64);
++        }
++        DifferentiationConclusionV1::RecommendForOwnerReview => {
++            binding.number(/*number*/ 1);
++        }
++    }
++    binding.number(/*number*/ 0); // DENY_ALL; a study receipt is never adoption authority.
++    Ok(DifferentiationStudyReceiptV1 {
++        plan_digest: plan.plan_digest,
++        candidate_artifact_digest: candidate.artifact_digest,
++        candidate_topology_digest: candidate.topology_digest,
++        conclusion,
++        receipt_digest: binding.finish(),
++    })
++}
++
++fn measure_panel(
++    expected: &BTreeSet<StableId>,
++    outcomes: &[DifferentiationTaskObservationV1],
++    evidence: &mut BTreeSet<Digest32>,
++    binding: &mut DigestTranscript,
++) -> Result<(BTreeMap<StableId, u32>, bool), DifferentiationErrorV1> {
++    if outcomes.len() != expected.len() {
++        return Err(DifferentiationErrorV1::Observation);
++    }
++    let mut rows: Vec<_> = outcomes.iter().collect();
++    rows.sort_by(|a, b| a.task_id.cmp(&b.task_id));
++    let mut scores = BTreeMap::new();
++    let mut pending = false;
++    binding.number(outcomes.len() as u64);
++    for row in rows {
++        if !expected.contains(&row.task_id)
++            || u64::from(row.score_ppm) > PPM
++            || (row.status != DifferentiationTaskStatusV1::Completed && row.score_ppm != 0)
++        {
++            return Err(DifferentiationErrorV1::Observation);
++        }
++        require_digest(row.evidence_digest)?;
++        if scores.insert(row.task_id.clone(), row.score_ppm).is_some()
++            || !evidence.insert(row.evidence_digest)
++        {
++            return Err(DifferentiationErrorV1::DuplicateIdentity);
++        }
++        pending |= row.status == DifferentiationTaskStatusV1::Pending;
++        binding.id(&row.task_id);
++        binding.number(row.status as u64);
++        binding.number(u64::from(row.score_ppm));
++        binding.digest(row.evidence_digest);
++    }
++    Ok((scores, pending))
++}
++
++fn sum_scores(
++    ids: &[StableId],
++    scores: &BTreeMap<StableId, u32>,
++) -> Result<u64, DifferentiationErrorV1> {
++    ids.iter().try_fold(/*init*/ 0_u64, |sum, id| {
++        let score = scores.get(id).ok_or(DifferentiationErrorV1::Observation)?;
++        sum.checked_add(u64::from(*score))
++            .ok_or(DifferentiationErrorV1::Arithmetic)
++    })
++}
++
++fn retains(
++    ids: &[StableId],
++    scores: &BTreeMap<StableId, u32>,
++    baseline: &BTreeMap<StableId, u32>,
++    maximum_regression_ppm: u32,
++) -> Result<bool, DifferentiationErrorV1> {
++    // At most MAX_TASKS bounded ppm scores: both products fit u128 exactly.
++    Ok(u128::from(sum_scores(ids, scores)?) * u128::from(PPM)
++        >= u128::from(sum_scores(ids, baseline)?)
++            * u128::from(PPM - u64::from(maximum_regression_ppm)))
++}
++
++#[cfg(test)]
++#[path = "differentiation_study_tests.rs"]
++mod tests;
+diff --git a/codex-rs/hepta-plasticity/src/differentiation_study_tests.rs b/codex-rs/hepta-plasticity/src/differentiation_study_tests.rs
+new file mode 100644
+index 00000000000..8a132d863f3
+--- /dev/null
++++ b/codex-rs/hepta-plasticity/src/differentiation_study_tests.rs
+@@ -0,0 +1,543 @@
++use super::*;
++use crate::ProposalStatus;
++use crate::ProposalWindowV2;
++use crate::TopologyCandidateKindV2;
++use crate::TopologyChangeV2;
++use crate::TopologyOperationV2;
++use crate::TopologyProposalRequestV2;
++use crate::differentiation_demand::assess_differentiation_demand_v1;
++use crate::differentiation_observations::*;
++use crate::differentiation_plan::freeze_differentiation_plan_v1;
++use crate::differentiation_test_support::*;
++use crate::differentiation_topology::propose_differentiation_topology_v1;
++use crate::differentiation_topology::validate_differentiation_topology_binding_v1;
++
++fn outcomes(
++    plan: &DifferentiationPlanV1,
++    label: &str,
++    new_score: u32,
++) -> Vec<DifferentiationTaskObservationV1> {
++    plan.task_ids()
++        .into_iter()
++        .map(|task_id| {
++            let score_ppm = if plan.request.new_task_ids.contains(&task_id) {
++                new_score
++            } else {
++                900_000
++            };
++            let evidence_digest = digest(&format!("{label}:{task_id}"));
++            DifferentiationTaskObservationV1 {
++                task_id,
++                status: DifferentiationTaskStatusV1::Completed,
++                score_ppm,
++                evidence_digest,
++            }
++        })
++        .collect()
++}
++
++fn reading(label: &str, category: &str) -> DifferentiationCostReadingV1 {
++    DifferentiationCostReadingV1 {
++        units: 1,
++        evidence_digest: digest(&format!("cost:{label}:{category}")),
++    }
++}
++
++fn fixture() -> (
++    DifferentiationPlanV1,
++    DifferentiationDemandAssessmentV1,
++    DifferentiationStudyObservationV1,
++) {
++    let plan = freeze_differentiation_plan_v1(request()).expect("plan");
++    let demand = assess_differentiation_demand_v1(&plan, &windows(&plan)).expect("demand");
++    let candidate = DifferentiationCandidateV1 {
++        parent_artifact_digest: plan.request.parent.artifact_digest,
++        parent_generation: plan.request.parent.generation,
++        artifact_digest: digest("trained-child"),
++        topology_digest: digest("child-topology"),
++        generation: plan.request.parent.generation.next().expect("generation"),
++        capability_digest: plan.request.parent.capability_digest,
++        state_schema_digest: plan.request.parent.state_schema_digest,
++        namespace: plan.request.candidate_namespace.clone(),
++        training_started_at_ms: 50,
++        training_finished_at_ms: 60,
++        training_task_ids: vec![id("training:1"), id("training:2")],
++        training_evidence_digest: digest("isolated-training"),
++    };
++    let arms = ARMS
++        .into_iter()
++        .map(|arm| {
++            let label = format!("arm:{arm:?}");
++            let artifact_digest = match arm {
++                DifferentiationArmV1::UnchangedParent => plan.request.parent.artifact_digest,
++                DifferentiationArmV1::Candidate => candidate.artifact_digest,
++                DifferentiationArmV1::ContinueParent
++                | DifferentiationArmV1::ExpandedSingleModel
++                | DifferentiationArmV1::FixedExperts
++                | DifferentiationArmV1::RandomGrouping => digest(&label),
++            };
++            let new_score = if arm == DifferentiationArmV1::Candidate {
++                900_000
++            } else {
++                500_000
++            };
++            DifferentiationArmObservationV1 {
++                arm,
++                protocol_digest: plan.request.arm_protocols[&arm],
++                parent_artifact_digest: plan.request.parent.artifact_digest,
++                artifact_digest,
++                outcomes: outcomes(&plan, &label, new_score),
++                evidence_digest: digest(&format!("summary:{label}")),
++                costs: DifferentiationCostsV1 {
++                    training: reading(&label, "training"),
++                    evaluation: reading(&label, "evaluation"),
++                    inference: reading(&label, "inference"),
++                    routing: reading(&label, "routing"),
++                    storage: reading(&label, "storage"),
++                    migration: reading(&label, "migration"),
++                },
++            }
++        })
++        .collect();
++    let observation = DifferentiationStudyObservationV1 {
++        plan_digest: plan.digest(),
++        demand_digest: demand.digest(),
++        cost_profile_digest: plan.request.study.cost_profile_digest,
++        outcome_protocol_digest: plan.request.study.outcome_protocol_digest,
++        actors: plan.request.actors.clone(),
++        arms,
++        started_at_ms: 80,
++        finished_at_ms: 90,
++        migration: DifferentiationMigrationObservationV1 {
++            candidate_artifact_digest: candidate.artifact_digest,
++            migration_plan_digest: plan.request.migration_plan_digest,
++            rollback_plan_digest: plan.request.rollback_plan_digest,
++            predecessor_checkpoint_digest: plan.request.parent.checkpoint_digest,
++            restored_checkpoint_digest: plan.request.parent.checkpoint_digest,
++            remaining_predecessor_writers: 0,
++            unresolved_effects: 0,
++            replayed_external_effects: 0,
++            outcomes: outcomes(&plan, "migration", /*new_score*/ 900_000),
++            evidence_digest: digest("migration-observation"),
++        },
++        candidate,
++    };
++    (plan, demand, observation)
++}
++
++fn proposal(
++    plan: &DifferentiationPlanV1,
++    receipt: &DifferentiationStudyReceiptV1,
++) -> TopologyProposalRequestV2 {
++    let r = &plan.request;
++    TopologyProposalRequestV2 {
++        proposal_id: r.study_id.clone(),
++        proposer_id: r.actors.generator.principal.clone(),
++        evaluator_id: r.actors.evaluator.principal.clone(),
++        selected_artifact_digest: r.parent.artifact_digest,
++        window: ProposalWindowV2 {
++            window_id: r.study_id.clone(),
++            window_digest: plan.digest(),
++        },
++        baseline_generation: r.parent.generation,
++        candidate_generation: r.parent.generation.next().expect("next"),
++        evaluation_digest: receipt.digest(),
++        rollback_predecessor_digest: r.parent.artifact_digest,
++        changes: vec![TopologyChangeV2 {
++            module_id: r.module_id.clone(),
++            operation: TopologyOperationV2::Split,
++            predecessor_digest: Some(r.parent.topology_digest),
++            candidate_digest: Some(receipt.candidate_topology_digest),
++            capability_typing_digest: r.parent.capability_digest,
++            compatibility_plan_digest: r.compatibility_plan_digest,
++            lesion_ablation_digest: receipt.digest(),
++            resource_review_digest: receipt.digest(),
++            security_review_digest: digest("security-review"),
++            migration_digest: r.migration_plan_digest,
++            rollback_digest: r.rollback_plan_digest,
++            writer_handoff_digest: digest("owner-handoff"),
++            evidence_digest: receipt.digest(),
++        }],
++    }
++}
++
++#[test]
++fn six_arm_study_recommends_only_owner_review_and_enters_existing_proposal_owner() {
++    let (plan, demand, mut study) = fixture();
++    let receipt =
++        evaluate_differentiation_study_v1(&plan, &demand, &study).expect("measured study");
++    assert_eq!(
++        receipt.conclusion(),
++        DifferentiationConclusionV1::RecommendForOwnerReview
++    );
++    assert_eq!(receipt.authority(), AuthorityPosture::DENY_ALL);
++    assert_eq!(
++        receipt.candidate_artifact_digest(),
++        study.candidate.artifact_digest
++    );
++    study.arms.reverse();
++    study.candidate.training_task_ids.reverse();
++    for arm in &mut study.arms {
++        arm.outcomes.reverse();
++    }
++    study.migration.outcomes.reverse();
++    assert_eq!(
++        evaluate_differentiation_study_v1(&plan, &demand, &study),
++        Ok(receipt.clone())
++    );
++    let proposed = propose_differentiation_topology_v1(&plan, &receipt, proposal(&plan, &receipt))
++        .expect("proposal");
++    assert_eq!(
++        (proposed.status, proposed.authority),
++        (
++            ProposalStatus::RequiresIndependentAcceptance,
++            AuthorityPosture::DENY_ALL
++        )
++    );
++    assert_eq!(
++        proposed
++            .candidates
++            .iter()
++            .filter(|c| c.kind == TopologyCandidateKindV2::NoChange)
++            .count(),
++        1
++    );
++}
++
++#[test]
++fn every_required_comparator_must_be_present_and_be_beaten() {
++    for arm in ARMS
++        .into_iter()
++        .filter(|a| *a != DifferentiationArmV1::Candidate)
++    {
++        let (plan, demand, mut study) = fixture();
++        study.arms.retain(|a| a.arm != arm);
++        assert_eq!(
++            evaluate_differentiation_study_v1(&plan, &demand, &study),
++            Err(DifferentiationErrorV1::MissingComparator)
++        );
++        let (plan, demand, mut study) = fixture();
++        for row in &mut study
++            .arms
++            .iter_mut()
++            .find(|a| a.arm == arm)
++            .expect("arm")
++            .outcomes
++        {
++            if plan.request.new_task_ids.contains(&row.task_id) {
++                row.score_ppm = 900_000;
++            }
++        }
++        assert_eq!(
++            evaluate_differentiation_study_v1(&plan, &demand, &study)
++                .expect("comparison")
++                .conclusion(),
++            DifferentiationConclusionV1::Hold(DifferentiationHoldReasonV1::NoMeasuredNetGain)
++        );
++    }
++}
++
++#[test]
++fn failed_requests_stay_in_the_denominator_and_pending_is_not_failure_or_success() {
++    let (plan, demand, mut study) = fixture();
++    let candidate = study
++        .arms
++        .iter_mut()
++        .find(|a| a.arm == DifferentiationArmV1::Candidate)
++        .expect("candidate");
++    candidate.outcomes[0].status = DifferentiationTaskStatusV1::Failed;
++    candidate.outcomes[0].score_ppm = 0;
++    study.migration.outcomes[0].status = DifferentiationTaskStatusV1::Failed;
++    study.migration.outcomes[0].score_ppm = 0;
++    assert_eq!(
++        evaluate_differentiation_study_v1(&plan, &demand, &study)
++            .expect("failed request")
++            .conclusion(),
++        DifferentiationConclusionV1::Hold(DifferentiationHoldReasonV1::NoMeasuredNetGain)
++    );
++    let candidate = study
++        .arms
++        .iter_mut()
++        .find(|a| a.arm == DifferentiationArmV1::Candidate)
++        .expect("candidate");
++    candidate.outcomes[0].status = DifferentiationTaskStatusV1::Pending;
++    assert_eq!(
++        evaluate_differentiation_study_v1(&plan, &demand, &study)
++            .expect("pending")
++            .conclusion(),
++        DifferentiationConclusionV1::Hold(DifferentiationHoldReasonV1::PendingOutcomes)
++    );
++    study.arms[0].outcomes.pop();
++    assert_eq!(
++        evaluate_differentiation_study_v1(&plan, &demand, &study),
++        Err(DifferentiationErrorV1::Observation)
++    );
++}
++
++#[test]
++fn retention_is_against_the_frozen_parent_even_if_continued_training_also_forgets() {
++    let (plan, demand, mut study) = fixture();
++    for arm in &mut study.arms {
++        if matches!(
++            arm.arm,
++            DifferentiationArmV1::Candidate | DifferentiationArmV1::ContinueParent
++        ) {
++            for row in &mut arm.outcomes {
++                if row.task_id.as_str().starts_with("old:") {
++                    row.score_ppm = 500_000;
++                }
++            }
++        }
++    }
++    assert_eq!(
++        evaluate_differentiation_study_v1(&plan, &demand, &study)
++            .expect("retention")
++            .conclusion(),
++        DifferentiationConclusionV1::Hold(DifferentiationHoldReasonV1::RetentionRegression)
++    );
++}
++
++#[test]
++fn migration_cannot_erase_newly_learned_old_task_improvements() {
++    let (plan, demand, mut study) = fixture();
++    let original = study
++        .arms
++        .iter_mut()
++        .find(|a| a.arm == DifferentiationArmV1::UnchangedParent)
++        .expect("parent");
++    for row in &mut original.outcomes {
++        if row.task_id.as_str().starts_with("old:") {
++            row.score_ppm = 600_000;
++        }
++    }
++    for row in &mut study.migration.outcomes {
++        if row.task_id.as_str().starts_with("old:") {
++            row.score_ppm = 700_000;
++        }
++    }
++    assert_eq!(
++        evaluate_differentiation_study_v1(&plan, &demand, &study)
++            .expect("migration regression")
++            .conclusion(),
++        DifferentiationConclusionV1::Hold(DifferentiationHoldReasonV1::MigrationUnverified)
++    );
++}
++
++#[test]
++fn every_cost_category_is_required_bounded_and_included_in_checked_arithmetic() {
++    for category in 0..6 {
++        let (plan, demand, mut study) = fixture();
++        let cost = &mut study.arms[0].costs;
++        let reading = match category {
++            0 => &mut cost.training,
++            1 => &mut cost.evaluation,
++            2 => &mut cost.inference,
++            3 => &mut cost.routing,
++            4 => &mut cost.storage,
++            _ => &mut cost.migration,
++        };
++        reading.units = 1_001;
++        assert_eq!(
++            evaluate_differentiation_study_v1(&plan, &demand, &study)
++                .expect("budget")
++                .conclusion(),
++            DifferentiationConclusionV1::Hold(DifferentiationHoldReasonV1::BudgetExceeded)
++        );
++    }
++    let (plan, demand, mut study) = fixture();
++    study.arms[0].costs.training.units = u64::MAX;
++    assert_eq!(
++        evaluate_differentiation_study_v1(&plan, &demand, &study),
++        Err(DifferentiationErrorV1::Arithmetic)
++    );
++    let (plan, demand, mut study) = fixture();
++    study.arms[0].costs.storage.evidence_digest = Digest32::ZERO;
++    assert_eq!(
++        evaluate_differentiation_study_v1(&plan, &demand, &study),
++        Err(DifferentiationErrorV1::EmptyEvidence)
++    );
++    let (old_plan, _, mut study) = fixture();
++    let mut r = old_plan.request;
++    r.study.maximum_cost_per_arm = 10;
++    r.study.maximum_total_study_cost = 35;
++    let plan = freeze_differentiation_plan_v1(r).expect("aggregate budget");
++    let demand = assess_differentiation_demand_v1(&plan, &windows(&plan)).expect("demand");
++    study.plan_digest = plan.digest();
++    study.demand_digest = demand.digest();
++    assert_eq!(
++        evaluate_differentiation_study_v1(&plan, &demand, &study)
++            .expect("aggregate cost")
++            .conclusion(),
++        DifferentiationConclusionV1::Hold(DifferentiationHoldReasonV1::BudgetExceeded)
++    );
++}
++
++#[test]
++fn costs_inside_the_budget_can_still_remove_the_candidates_net_benefit() {
++    let (old_plan, _, mut study) = fixture();
++    let mut r = old_plan.request;
++    r.study.cost_penalty_ppm_per_unit = 50_000;
++    let plan = freeze_differentiation_plan_v1(r).expect("cost-weighted policy");
++    let demand = assess_differentiation_demand_v1(&plan, &windows(&plan)).expect("demand");
++    study.plan_digest = plan.digest();
++    study.demand_digest = demand.digest();
++    let candidate = study
++        .arms
++        .iter_mut()
++        .find(|a| a.arm == DifferentiationArmV1::Candidate)
++        .expect("candidate");
++    candidate.costs.training.units = 16; // Total 21; each control costs 6.
++    assert_eq!(
++        evaluate_differentiation_study_v1(&plan, &demand, &study)
++            .expect("net comparison")
++            .conclusion(),
++        DifferentiationConclusionV1::Hold(DifferentiationHoldReasonV1::NoMeasuredNetGain)
++    );
++}
++
++#[test]
++fn one_source_record_cannot_impersonate_multiple_costs_outcomes_training_or_demand() {
++    for mutation in 0..5 {
++        let (plan, demand, mut study) = fixture();
++        match mutation {
++            0 => {
++                study.arms[0].costs.routing.evidence_digest =
++                    study.arms[0].costs.training.evidence_digest;
++            }
++            1 => {
++                study.arms[1].costs.training.evidence_digest =
++                    study.arms[0].costs.training.evidence_digest;
++            }
++            2 => {
++                study.arms[0].costs.training.evidence_digest =
++                    study.arms[0].outcomes[0].evidence_digest;
++            }
++            3 => {
++                study.arms[0].outcomes[0].evidence_digest =
++                    study.candidate.training_evidence_digest;
++            }
++            _ => {
++                study.arms[0].outcomes[0].evidence_digest =
++                    windows(&plan)[0].cases[0].observation_digest;
++            }
++        }
++        assert_eq!(
++            evaluate_differentiation_study_v1(&plan, &demand, &study),
++            Err(DifferentiationErrorV1::DuplicateIdentity)
++        );
++    }
++}
++
++#[test]
++fn parent_compatibility_isolation_and_chronology_cannot_be_changed_after_freeze() {
++    for mutation in 0..7 {
++        let (plan, demand, mut study) = fixture();
++        let expected = match mutation {
++            0 => {
++                study.candidate.parent_artifact_digest = digest("other-parent");
++                DifferentiationErrorV1::ParentBinding
++            }
++            1 => {
++                study.candidate.namespace = plan.request.parent.namespace.clone();
++                DifferentiationErrorV1::CandidateCompatibility
++            }
++            2 => {
++                study.candidate.state_schema_digest = digest("other-schema");
++                DifferentiationErrorV1::CandidateCompatibility
++            }
++            3 => {
++                study.candidate.training_task_ids[0] = id("new:1");
++                DifferentiationErrorV1::DataLeakage
++            }
++            4 => {
++                study.candidate.training_started_at_ms = 49;
++                DifferentiationErrorV1::Chronology
++            }
++            5 => {
++                study.outcome_protocol_digest = digest("posthoc-outcome");
++                DifferentiationErrorV1::PlanBinding
++            }
++            _ => {
++                study.plan_digest = digest("other-plan");
++                DifferentiationErrorV1::PlanBinding
++            }
++        };
++        assert_eq!(
++            evaluate_differentiation_study_v1(&plan, &demand, &study),
++            Err(expected)
++        );
++    }
++}
++
++#[test]
++fn migration_requires_quiescent_old_writers_known_effects_and_exact_rollback() {
++    for mutation in 0..4 {
++        let (plan, demand, mut study) = fixture();
++        match mutation {
++            0 => study.migration.remaining_predecessor_writers = 1,
++            1 => study.migration.unresolved_effects = 1,
++            2 => study.migration.replayed_external_effects = 1,
++            _ => study.migration.restored_checkpoint_digest = digest("other-checkpoint"),
++        }
++        assert_eq!(
++            evaluate_differentiation_study_v1(&plan, &demand, &study)
++                .expect("migration")
++                .conclusion(),
++            DifferentiationConclusionV1::Hold(DifferentiationHoldReasonV1::MigrationUnverified)
++        );
++    }
++}
++
++#[test]
++fn topology_bridge_rejects_parent_generation_actor_window_and_evidence_rebinding() {
++    let (plan, demand, study) = fixture();
++    let receipt = evaluate_differentiation_study_v1(&plan, &demand, &study).expect("study");
++    for mutation in 0..9 {
++        let mut r = proposal(&plan, &receipt);
++        match mutation {
++            0 => r.selected_artifact_digest = digest("other-parent"),
++            1 => r.baseline_generation = r.baseline_generation.next().expect("next"),
++            2 => r.candidate_generation = r.candidate_generation.next().expect("next"),
++            3 => r.proposer_id = id("other-generator"),
++            4 => r.evaluator_id = id("other-evaluator"),
++            5 => r.window.window_digest = digest("other-plan"),
++            6 => r.rollback_predecessor_digest = digest("other-rollback"),
++            7 => r.changes[0].candidate_digest = Some(digest("other-topology")),
++            _ => r.evaluation_digest = digest("other-evaluation"),
++        }
++        assert_eq!(
++            propose_differentiation_topology_v1(&plan, &receipt, r),
++            Err(DifferentiationErrorV1::TopologyBinding)
++        );
++    }
++    assert_eq!(
++        validate_differentiation_topology_binding_v1(
++            &plan,
++            &receipt,
++            digest("other-weights"),
++            &proposal(&plan, &receipt).changes[0],
++        ),
++        Err(DifferentiationErrorV1::TopologyBinding)
++    );
++}
++
++#[test]
++fn weak_demand_or_regressed_results_cannot_enter_the_topology_bridge() {
++    let (plan, _, mut study) = fixture();
++    let mut demand_rows = windows(&plan);
++    demand_rows[0].cases.clear();
++    let demand =
++        assess_differentiation_demand_v1(&plan, &demand_rows).expect("insufficient demand");
++    study.demand_digest = demand.digest();
++    let receipt = evaluate_differentiation_study_v1(&plan, &demand, &study).expect("hold");
++    assert_eq!(
++        receipt.conclusion(),
++        DifferentiationConclusionV1::Hold(
++            DifferentiationHoldReasonV1::InsufficientPersistentDemand
++        )
++    );
++    assert_eq!(
++        propose_differentiation_topology_v1(&plan, &receipt, proposal(&plan, &receipt)),
++        Err(DifferentiationErrorV1::TopologyBinding)
++    );
++}
+diff --git a/codex-rs/hepta-plasticity/src/differentiation_test_support.rs b/codex-rs/hepta-plasticity/src/differentiation_test_support.rs
+new file mode 100644
+index 00000000000..bf2a1fefdfa
+--- /dev/null
++++ b/codex-rs/hepta-plasticity/src/differentiation_test_support.rs
+@@ -0,0 +1,110 @@
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
++
++use crate::differentiation_demand::*;
++use crate::differentiation_types::*;
++
++pub(super) fn id(value: &str) -> StableId {
++    StableId::new(value).expect("id")
++}
++
++pub(super) fn digest(value: &str) -> Digest32 {
++    Digest32::of_bytes(value.as_bytes())
++}
++
++pub(super) fn actor(name: &str) -> DifferentiationActorV1 {
++    DifferentiationActorV1 {
++        principal: id(name),
++        signing_key_digest: digest(&format!("key:{name}")),
++        credential_chain_digest: digest(&format!("credential:{name}")),
++        controller_digest: digest(&format!("controller:{name}")),
++    }
++}
++
++pub(super) fn request() -> DifferentiationPlanRequestV1 {
++    DifferentiationPlanRequestV1 {
++        study_id: id("study:1"),
++        module_id: id("module:memory"),
++        partition_id: id("partition:code"),
++        parent: DifferentiationParentV1 {
++            artifact_digest: digest("parent"),
++            topology_digest: digest("parent-topology"),
++            capability_digest: digest("capability"),
++            state_schema_digest: digest("state-schema"),
++            checkpoint_digest: digest("checkpoint"),
++            generation: Generation::new(/*value*/ 5).expect("generation"),
++            namespace: id("parent:shared"),
++        },
++        candidate_namespace: id("nursery:child"),
++        frozen_at_ms: 10,
++        demand: DifferentiationDemandPolicyV1 {
++            starts_at_ms: 20,
++            window_width_ms: 10,
++            required_windows: 3,
++            minimum_tasks_per_window: 2,
++            minimum_error_ppm: 500_000,
++            minimum_diagnosis_ppm: 500_000,
++            diagnosis: DifferentiationDiagnosisV1::NegativeTransfer,
++            trigger: DifferentiationTriggerV1::PersistentError,
++            measurement_protocol_digest: digest("diagnosis-protocol"),
++        },
++        study: DifferentiationStudyPolicyV1 {
++            opens_at_ms: 70,
++            deadline_at_ms: 100,
++            cost_profile_digest: digest("cost-profile"),
++            outcome_protocol_digest: digest("outcome-protocol"),
++            maximum_cost_per_arm: 1_000,
++            maximum_total_study_cost: 6_000,
++            cost_penalty_ppm_per_unit: 1,
++            minimum_net_gain_ppm_per_task: 50_000,
++            maximum_retention_regression_ppm: 20_000,
++            maximum_migration_regression_ppm: 10_000,
++        },
++        arm_protocols: ARMS
++            .into_iter()
++            .map(|arm| (arm, digest(&format!("protocol:{arm:?}"))))
++            .collect(),
++        new_task_ids: vec![id("new:1"), id("new:2")],
++        retention_panels: vec![DifferentiationRetentionPanelV1 {
++            slice_id: id("retention:old"),
++            task_ids: vec![id("old:1"), id("old:2")],
++        }],
++        actors: DifferentiationActorsV1 {
++            generator: actor("generator"),
++            evaluator: actor("evaluator"),
++            outcome_observer: actor("observer"),
++        },
++        compatibility_plan_digest: digest("compatibility"),
++        migration_plan_digest: digest("migration"),
++        rollback_plan_digest: digest("rollback"),
++    }
++}
++
++pub(super) fn windows(plan: &DifferentiationPlanV1) -> Vec<DifferentiationDemandWindowV1> {
++    let r = &plan.request;
++    (0..r.demand.required_windows)
++        .map(|i| {
++            let starts_at_ms = r.demand.starts_at_ms + u64::from(i) * r.demand.window_width_ms;
++            DifferentiationDemandWindowV1 {
++                window_id: id(&format!("window:{i}")),
++                starts_at_ms,
++                ends_at_ms: starts_at_ms + r.demand.window_width_ms,
++                parent_artifact_digest: r.parent.artifact_digest,
++                parent_generation: r.parent.generation,
++                partition_id: r.partition_id.clone(),
++                diagnosis: r.demand.diagnosis,
++                measurement_protocol_digest: r.demand.measurement_protocol_digest,
++                cases: (0..r.demand.minimum_tasks_per_window)
++                    .map(|j| DifferentiationDemandCaseV1 {
++                        task_id: id(&format!("demand:{i}:{j}")),
++                        error_ppm: 900_000,
++                        diagnosis_ppm: 800_000,
++                        observation_digest: digest(&format!("observation:{i}:{j}")),
++                    })
++                    .collect(),
++                evidence_digest: digest(&format!("window:{i}")),
++            }
++        })
++        .collect()
++}
+diff --git a/codex-rs/hepta-plasticity/src/differentiation_topology.rs b/codex-rs/hepta-plasticity/src/differentiation_topology.rs
+new file mode 100644
+index 00000000000..ea16fc2cc40
+--- /dev/null
++++ b/codex-rs/hepta-plasticity/src/differentiation_topology.rs
+@@ -0,0 +1,78 @@
++//! Exact binding into the existing topology proposal owner. Research comparison
++//! evidence never substitutes for that owner's independent acceptance.
++
++use codex_hepta_types::Digest32;
++
++use crate::TopologyChangeV2;
++use crate::TopologyOperationV2;
++use crate::TopologyProposalRequestV2;
++use crate::TopologyProposalV2;
++use crate::differentiation_study::DifferentiationStudyReceiptV1;
++use crate::differentiation_types::DifferentiationConclusionV1;
++use crate::differentiation_types::DifferentiationErrorV1;
++use crate::differentiation_types::DifferentiationPlanV1;
++use crate::propose_topology_v2;
++
++/// Check the proposed split and the actual child artifact together. This does
++/// not authenticate the study or replace writer handoff and owner admission.
++pub fn validate_differentiation_topology_binding_v1(
++    plan: &DifferentiationPlanV1,
++    receipt: &DifferentiationStudyReceiptV1,
++    candidate_artifact_digest: Digest32,
++    change: &TopologyChangeV2,
++) -> Result<(), DifferentiationErrorV1> {
++    let request = &plan.request;
++    if receipt.plan_digest != plan.plan_digest
++        || receipt.candidate_artifact_digest != candidate_artifact_digest
++        || receipt.conclusion != DifferentiationConclusionV1::RecommendForOwnerReview
++        || change.operation != TopologyOperationV2::Split
++        || change.module_id != request.module_id
++        || change.predecessor_digest != Some(request.parent.topology_digest)
++        || change.candidate_digest != Some(receipt.candidate_topology_digest)
++        || change.capability_typing_digest != request.parent.capability_digest
++        || change.compatibility_plan_digest != request.compatibility_plan_digest
++        || change.migration_digest != request.migration_plan_digest
++        || change.rollback_digest != request.rollback_plan_digest
++        || change.evidence_digest != receipt.receipt_digest
++    {
++        return Err(DifferentiationErrorV1::TopologyBinding);
++    }
++    Ok(())
++}
++
++/// The study ID also identifies the proposal and window. The comparison digest
++/// is research evidence: the existing proposal still requires independent
++/// acceptance and grants no runtime, writer, selection or deployment authority.
++pub fn propose_differentiation_topology_v1(
++    plan: &DifferentiationPlanV1,
++    receipt: &DifferentiationStudyReceiptV1,
++    request: TopologyProposalRequestV2,
++) -> Result<TopologyProposalV2, DifferentiationErrorV1> {
++    let frozen = &plan.request;
++    let next_generation = frozen
++        .parent
++        .generation
++        .next()
++        .map_err(|_| DifferentiationErrorV1::Arithmetic)?;
++    if request.proposal_id != frozen.study_id
++        || request.window.window_id != frozen.study_id
++        || request.window.window_digest != plan.plan_digest
++        || request.selected_artifact_digest != frozen.parent.artifact_digest
++        || request.rollback_predecessor_digest != frozen.parent.artifact_digest
++        || request.baseline_generation != frozen.parent.generation
++        || request.candidate_generation != next_generation
++        || request.proposer_id != frozen.actors.generator.principal
++        || request.evaluator_id != frozen.actors.evaluator.principal
++        || request.evaluation_digest != receipt.receipt_digest
++        || request.changes.len() != 1
++    {
++        return Err(DifferentiationErrorV1::TopologyBinding);
++    }
++    validate_differentiation_topology_binding_v1(
++        plan,
++        receipt,
++        receipt.candidate_artifact_digest,
++        &request.changes[0],
++    )?;
++    propose_topology_v2(request).map_err(DifferentiationErrorV1::TopologyProposal)
++}
+diff --git a/codex-rs/hepta-plasticity/src/differentiation_types.rs b/codex-rs/hepta-plasticity/src/differentiation_types.rs
+new file mode 100644
+index 00000000000..e552de424f1
+--- /dev/null
++++ b/codex-rs/hepta-plasticity/src/differentiation_types.rs
+@@ -0,0 +1,268 @@
++//! Frozen research policy for demand-driven specialization.
++//!
++//! Inputs are owner-supplied observations, not authenticated capabilities. A
++//! digest binds content; neither a digest nor different role labels establishes
++//! independent evaluation. Existing product evaluation and lifecycle owners
++//! retain authentication, final holdout consumption and adoption.
++
++use std::collections::BTreeMap;
++use std::error::Error as StdError;
++use std::fmt;
++
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
++
++pub(super) const PPM: u64 = 1_000_000;
++pub(super) const MAX_TASKS: usize = 4_096;
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++#[repr(u8)]
++pub enum DifferentiationDiagnosisV1 {
++    NegativeTransfer = 0,
++    CapacityShortfall = 1,
++    RoutingConfusion = 2,
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++#[repr(u8)]
++pub enum DifferentiationTriggerV1 {
++    PersistentTaskPartition = 0,
++    PersistentError = 1,
++}
++
++#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
++#[repr(u8)]
++pub enum DifferentiationArmV1 {
++    UnchangedParent = 0,
++    ContinueParent = 1,
++    ExpandedSingleModel = 2,
++    FixedExperts = 3,
++    RandomGrouping = 4,
++    Candidate = 5,
++}
++
++pub(super) const ARMS: [DifferentiationArmV1; 6] = [
++    DifferentiationArmV1::UnchangedParent,
++    DifferentiationArmV1::ContinueParent,
++    DifferentiationArmV1::ExpandedSingleModel,
++    DifferentiationArmV1::FixedExperts,
++    DifferentiationArmV1::RandomGrouping,
++    DifferentiationArmV1::Candidate,
++];
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct DifferentiationParentV1 {
++    pub artifact_digest: Digest32,
++    pub topology_digest: Digest32,
++    pub capability_digest: Digest32,
++    pub state_schema_digest: Digest32,
++    pub checkpoint_digest: Digest32,
++    pub generation: Generation,
++    pub namespace: StableId,
++}
++
++/// Host-provided identity observations. Collision checks do not verify signatures.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct DifferentiationActorV1 {
++    pub principal: StableId,
++    pub signing_key_digest: Digest32,
++    /// Credential identity/chain binding, not a shared trust anchor or CA root.
++    pub credential_chain_digest: Digest32,
++    pub controller_digest: Digest32,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct DifferentiationActorsV1 {
++    pub generator: DifferentiationActorV1,
++    pub evaluator: DifferentiationActorV1,
++    pub outcome_observer: DifferentiationActorV1,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct DifferentiationDemandPolicyV1 {
++    /// Half-open windows are exactly adjacent and begin after plan freeze.
++    pub starts_at_ms: u64,
++    pub window_width_ms: u64,
++    pub required_windows: u16,
++    pub minimum_tasks_per_window: u16,
++    /// Positive for PersistentError; exactly zero for PersistentTaskPartition.
++    pub minimum_error_ppm: u32,
++    pub minimum_diagnosis_ppm: u32,
++    pub diagnosis: DifferentiationDiagnosisV1,
++    pub trigger: DifferentiationTriggerV1,
++    pub measurement_protocol_digest: Digest32,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct DifferentiationStudyPolicyV1 {
++    pub opens_at_ms: u64,
++    pub deadline_at_ms: u64,
++    /// Common metering units and scope of all six cost categories.
++    pub cost_profile_digest: Digest32,
++    pub outcome_protocol_digest: Digest32,
++    pub maximum_cost_per_arm: u64,
++    pub maximum_total_study_cost: u64,
++    /// Net score is summed new-task score minus this coefficient times cost.
++    pub cost_penalty_ppm_per_unit: u32,
++    pub minimum_net_gain_ppm_per_task: u32,
++    pub maximum_retention_regression_ppm: u32,
++    pub maximum_migration_regression_ppm: u32,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct DifferentiationRetentionPanelV1 {
++    pub slice_id: StableId,
++    pub task_ids: Vec<StableId>,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct DifferentiationPlanRequestV1 {
++    pub study_id: StableId,
++    pub module_id: StableId,
++    pub partition_id: StableId,
++    pub parent: DifferentiationParentV1,
++    pub candidate_namespace: StableId,
++    pub frozen_at_ms: u64,
++    pub demand: DifferentiationDemandPolicyV1,
++    pub study: DifferentiationStudyPolicyV1,
++    /// All six protocols, including the unchanged-parent baseline.
++    pub arm_protocols: BTreeMap<DifferentiationArmV1, Digest32>,
++    pub new_task_ids: Vec<StableId>,
++    pub retention_panels: Vec<DifferentiationRetentionPanelV1>,
++    pub actors: DifferentiationActorsV1,
++    pub compatibility_plan_digest: Digest32,
++    pub migration_plan_digest: Digest32,
++    pub rollback_plan_digest: Digest32,
++}
++
++/// Immutable in-memory preregistration. The host must establish actual chronology
++/// and durable custody; a caller-supplied timestamp is not proof.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct DifferentiationPlanV1 {
++    pub(super) request: DifferentiationPlanRequestV1,
++    pub(super) plan_digest: Digest32,
++    pub(super) demand_ends_at_ms: u64,
++}
++
++impl DifferentiationPlanV1 {
++    pub const fn digest(&self) -> Digest32 {
++        self.plan_digest
++    }
++
++    pub const fn demand_ends_at_ms(&self) -> u64 {
++        self.demand_ends_at_ms
++    }
++
++    /// Read-only access does not permit changing the frozen policy.
++    pub fn specification(&self) -> &DifferentiationPlanRequestV1 {
++        &self.request
++    }
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++#[repr(u8)]
++pub enum DifferentiationHoldReasonV1 {
++    InsufficientPersistentDemand = 0,
++    PendingOutcomes = 1,
++    BudgetExceeded = 2,
++    RetentionRegression = 3,
++    NoMeasuredNetGain = 4,
++    MigrationUnverified = 5,
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum DifferentiationConclusionV1 {
++    Hold(DifferentiationHoldReasonV1),
++    RecommendForOwnerReview,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub enum DifferentiationErrorV1 {
++    InvalidPlan,
++    Bounds,
++    EmptyEvidence,
++    SourceCollision,
++    PlanBinding,
++    ParentBinding,
++    WindowSequence,
++    DuplicateIdentity,
++    DataLeakage,
++    CandidateCompatibility,
++    Chronology,
++    MissingComparator,
++    Observation,
++    TopologyBinding,
++    TopologyProposal(crate::TopologyProposalErrorV2),
++    Arithmetic,
++}
++
++impl fmt::Display for DifferentiationErrorV1 {
++    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
++        write!(formatter, "{self:?}")
++    }
++}
++
++impl StdError for DifferentiationErrorV1 {}
++
++pub(super) fn validate_actors(
++    actors: &DifferentiationActorsV1,
++) -> Result<(), DifferentiationErrorV1> {
++    for actor in [
++        &actors.generator,
++        &actors.evaluator,
++        &actors.outcome_observer,
++    ] {
++        require_digest(actor.signing_key_digest)?;
++        require_digest(actor.credential_chain_digest)?;
++        require_digest(actor.controller_digest)?;
++    }
++    for (left, right) in [
++        (&actors.generator, &actors.evaluator),
++        (&actors.generator, &actors.outcome_observer),
++        (&actors.evaluator, &actors.outcome_observer),
++    ] {
++        if left.principal == right.principal
++            || left.signing_key_digest == right.signing_key_digest
++            || left.credential_chain_digest == right.credential_chain_digest
++            || left.controller_digest == right.controller_digest
++        {
++            return Err(DifferentiationErrorV1::SourceCollision);
++        }
++    }
++    Ok(())
++}
++
++pub(super) fn require_digest(digest: Digest32) -> Result<(), DifferentiationErrorV1> {
++    if digest.is_zero() {
++        Err(DifferentiationErrorV1::EmptyEvidence)
++    } else {
++        Ok(())
++    }
++}
++
++/// Fixed-order, length-delimited encoding, without Debug or platform-width values.
++pub(super) struct DigestTranscript(Vec<u8>);
++
++impl DigestTranscript {
++    pub(super) fn new(domain: &[u8]) -> Self {
++        Self(domain.to_vec())
++    }
++
++    pub(super) fn number(&mut self, number: u64) {
++        self.0.extend_from_slice(&number.to_be_bytes());
++    }
++
++    pub(super) fn id(&mut self, id: &StableId) {
++        self.number(id.as_str().len() as u64);
++        self.0.extend_from_slice(id.as_str().as_bytes());
++    }
++
++    pub(super) fn digest(&mut self, digest: Digest32) {
++        self.0.extend_from_slice(digest.as_array());
++    }
++
++    pub(super) fn finish(self) -> Digest32 {
++        Digest32::of_bytes(&self.0)
++    }
++}
+diff --git a/codex-rs/hepta-plasticity/src/lib.rs b/codex-rs/hepta-plasticity/src/lib.rs
+index c59a02a27bc..8c5a143ab62 100644
+--- a/codex-rs/hepta-plasticity/src/lib.rs
++++ b/codex-rs/hepta-plasticity/src/lib.rs
+@@ -11,6 +11,12 @@
+ mod cell_split;
+ mod cell_split_candidate;
+ pub mod coverage_v1;
++mod differentiation_demand;
++mod differentiation_observations;
++mod differentiation_plan;
++mod differentiation_study;
++mod differentiation_topology;
++mod differentiation_types;
+ mod durable_registry;
+ mod generator_v3;
+ mod legacy;
+@@ -50,6 +56,37 @@ pub use cell_split_candidate::CellSplitEvidenceV1;
+ pub use cell_split_candidate::CellSplitStateMappingV1;
+ pub use cell_split_candidate::propose_cell_split_candidate_v1;
+ pub use cell_split_candidate::verify_cell_split_candidate_v1;
++pub use differentiation_demand::DifferentiationDemandAssessmentV1;
++pub use differentiation_demand::DifferentiationDemandCaseV1;
++pub use differentiation_demand::DifferentiationDemandWindowV1;
++pub use differentiation_demand::assess_differentiation_demand_v1;
++pub use differentiation_observations::DifferentiationArmObservationV1;
++pub use differentiation_observations::DifferentiationCandidateV1;
++pub use differentiation_observations::DifferentiationCostReadingV1;
++pub use differentiation_observations::DifferentiationCostsV1;
++pub use differentiation_observations::DifferentiationMigrationObservationV1;
++pub use differentiation_observations::DifferentiationStudyObservationV1;
++pub use differentiation_observations::DifferentiationTaskObservationV1;
++pub use differentiation_observations::DifferentiationTaskStatusV1;
++pub use differentiation_plan::freeze_differentiation_plan_v1;
++pub use differentiation_study::DifferentiationStudyReceiptV1;
++pub use differentiation_study::evaluate_differentiation_study_v1;
++pub use differentiation_topology::propose_differentiation_topology_v1;
++pub use differentiation_topology::validate_differentiation_topology_binding_v1;
++pub use differentiation_types::DifferentiationActorV1;
++pub use differentiation_types::DifferentiationActorsV1;
++pub use differentiation_types::DifferentiationArmV1;
++pub use differentiation_types::DifferentiationConclusionV1;
++pub use differentiation_types::DifferentiationDemandPolicyV1;
++pub use differentiation_types::DifferentiationDiagnosisV1;
++pub use differentiation_types::DifferentiationErrorV1;
++pub use differentiation_types::DifferentiationHoldReasonV1;
++pub use differentiation_types::DifferentiationParentV1;
++pub use differentiation_types::DifferentiationPlanRequestV1;
++pub use differentiation_types::DifferentiationPlanV1;
++pub use differentiation_types::DifferentiationRetentionPanelV1;
++pub use differentiation_types::DifferentiationStudyPolicyV1;
++pub use differentiation_types::DifferentiationTriggerV1;
+ pub use durable_registry::DurableProposalAppendReceiptV1;
+ pub use durable_registry::DurableProposalRegistry;
+ pub use durable_registry::DurableProposalRegistryError;
+@@ -198,6 +235,9 @@ pub fn read_versioned_proposal(
+     })
+ }
+ 
++#[cfg(test)]
++mod differentiation_test_support;
++
+ #[cfg(test)]
+ #[path = "lib_tests.rs"]
+ mod tests;

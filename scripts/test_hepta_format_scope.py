@@ -551,6 +551,41 @@ class FormatterScopeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "workspace edition missing"):
             FMT.rust_file_command("codex-rs/member/src/lib.rs", check=True)
 
+    def test_build_json_receipts_are_not_sent_to_full_or_scoped_buildifier(self):
+        build_names = (
+            "BUILD",
+            "BUILD.bazel",
+            "BUILD.custom",
+            "WORKSPACE",
+            "WORKSPACE.bazel",
+            "WORKSPACE.custom",
+            "MODULE.bazel",
+            "overlay.BUILD.bazel",
+            "overlay.MODULE.bazel",
+            "rules.bzl",
+            "rules.bzl.template",
+            "rules.sky",
+            "rules.sky.template",
+        )
+        expected = sorted("build-fixture/" + name for name in build_names)
+        for path in expected:
+            self.write(path, 'filegroup(name = "fixture")\n')
+        receipts = [
+            self.write("build-fixture/" + name, '{"exit_code": 0, "verified": true}\n')
+            for name in ("BUILD.json", "WORKSPACE.json")
+        ]
+        before = {path: path.read_bytes() for path in receipts}
+        paths = FMT.changed_paths()
+        for check in (False, True):
+            with self.subTest(check=check, scope="all"):
+                group = FMT.buildifier_formatter_group(check=check)
+                self.assertEqual(list(group.commands[0].args[4:]), expected)
+            with self.subTest(check=check, scope="changed"):
+                (group,) = FMT.scoped_formatter_groups(paths, check=check)
+                self.assertEqual(group.name, "Bazel/Starlark")
+                self.assertEqual(list(group.commands[0].args[4:]), expected)
+        self.assertEqual({path: path.read_bytes() for path in receipts}, before)
+
 
 if __name__ == "__main__":
     unittest.main()

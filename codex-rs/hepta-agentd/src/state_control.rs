@@ -88,8 +88,8 @@ impl AgentdState {
                 let mut capabilities = vec![
                     crate::AgentdCapability::new(
                         crate::AGENTD_CAPABILITY_AUTOMATION_CALENDAR_V2,
-                        1,
-                        0,
+                        /*major*/ 1,
+                        /*minor*/ 0,
                     )
                     .map_err(AgentdError::Protocol)?,
                 ];
@@ -97,23 +97,27 @@ impl AgentdState {
                     capabilities.push(
                         crate::AgentdCapability::new(
                             crate::AGENTD_CAPABILITY_AUTOMATION_EXTERNAL_EFFECT,
-                            1,
-                            0,
+                            /*major*/ 1,
+                            /*minor*/ 0,
                         )
                         .map_err(AgentdError::Protocol)?,
                     );
                 }
                 if self.evidence.get().is_some() {
                     capabilities.push(
-                        crate::AgentdCapability::new("kernel.evidence", 1, 0)
-                            .map_err(AgentdError::Protocol)?,
+                        crate::AgentdCapability::new(
+                            "kernel.evidence",
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
                     );
                 }
                 capabilities.push(
                     crate::AgentdCapability::new(
                         crate::COGNITIVE_CONTEXT_REVALIDATION_CAPABILITY,
-                        1,
-                        0,
+                        /*major*/ 1,
+                        /*minor*/ 0,
                     )
                     .map_err(AgentdError::Protocol)?,
                 );
@@ -127,16 +131,20 @@ impl AgentdState {
                 );
                 if self.objective_runtime.get().is_some() {
                     capabilities.push(
-                        crate::AgentdCapability::new("objective.start", 1, 0)
-                            .map_err(AgentdError::Protocol)?,
+                        crate::AgentdCapability::new(
+                            "objective.start",
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
                     );
                 }
                 if self.canonical_intelligence_enabled() {
                     capabilities.push(
                         crate::AgentdCapability::new(
                             crate::AGENTD_CAPABILITY_CANONICAL_INTELLIGENCE_V1,
-                            1,
-                            0,
+                            /*major*/ 1,
+                            /*minor*/ 0,
                         )
                         .map_err(AgentdError::Protocol)?,
                     );
@@ -270,6 +278,7 @@ impl AgentdState {
                 // The model and context plan bind to the body that was launched.
                 // Current lifecycle authority remains fenced before and after I/O.
                 let result = crate::cognitive_context::read_with_retrieval_context_and_learning(
+                    &self.context_plans,
                     &store,
                     &self.identity.agent_id,
                     self.identity.spawn_generation,
@@ -350,6 +359,7 @@ impl AgentdState {
                     );
                 };
                 let result = crate::cognitive_context::revalidate_with_retrieval_context(
+                    &self.context_plans,
                     store.as_ref(),
                     &self.identity.agent_id,
                     &snapshot_digest,
@@ -666,7 +676,7 @@ impl AgentdState {
                         receipt,
                     ) => crate::AutomationEffectReconcileSnapshot {
                         state: crate::AutomationEffectReconcileState::Terminal,
-                        effect: Some(effect_snapshot(receipt)?),
+                        effect: Some(effect_snapshot(*receipt)?),
                     },
                     crate::automation_effect_host::AgentdAutomationEffectReconcileOutcome::Indeterminate => {
                         crate::AutomationEffectReconcileSnapshot {

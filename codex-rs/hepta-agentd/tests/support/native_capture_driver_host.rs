@@ -44,30 +44,48 @@ pub(super) struct DriverHost {
 
 impl DriverHost {
     pub async fn start(base_url: &str) -> TestResult<Self> {
-        // Real Unix control and App Server sockets must fit sockaddr_un even
-        // when the build's TMPDIR contains a long workspace path. The Observer
-        // also requires protected socket ancestry under a group-writable umask.
-        let root = tempfile::Builder::new()
+        // The Observer requires protected socket ancestry even under a
+        // group-writable umask.
+        let mut fixture = tempfile::Builder::new();
+        fixture
             .prefix("ncap")
-            .permissions(Permissions::from_mode(0o700))
-            .tempdir_in("/tmp")?;
+            .permissions(Permissions::from_mode(0o700));
+        let agent = AgentId::parse("00000000-0000-4000-8000-000000000032")?;
+        // Keep the short Darwin fixture root; elsewhere use the caller's temp
+        // filesystem unless the real App Server address would be too long.
+        #[cfg(target_os = "macos")]
+        let root = fixture.tempdir_in("/tmp")?;
+        #[cfg(not(target_os = "macos"))]
+        let root = {
+            let root = fixture.tempdir()?;
+            let fleet = HeptaFleetRoot::parse(root.path().canonicalize()?.join("fleet"))?;
+            let layout = fleet.layout().agent(&agent);
+            if std::os::unix::net::SocketAddr::from_pathname(layout.app_server_socket()).is_ok() {
+                root
+            } else {
+                fixture.tempdir_in("/tmp")?
+            }
+        };
         let canonical = root.path().canonicalize()?;
         let fleet_path = canonical.join("fleet");
         let fleet = HeptaFleetRoot::parse(fleet_path.clone())?;
         let registry = FleetRegistry::initialize(fleet.clone())?;
         let workspace = canonical.join("workspace");
         std::fs::create_dir(&workspace)?;
-        let agent = AgentId::parse("00000000-0000-4000-8000-000000000032")?;
         let record = registry.register(AgentManifest::new(
             agent.clone(),
             WorkspaceBinding::new(&workspace, &fleet)?,
             ResourceBudget::local_default(),
         )?)?;
-        registry.compare_and_transition(&agent, 0, AgentLifecycle::Starting)?;
+        registry.compare_and_transition(
+            &agent,
+            /*expected_generation*/ 0,
+            AgentLifecycle::Starting,
+        )?;
         let config = AgentdConfig::load(
             fleet_path,
             agent.clone(),
-            1,
+            /*spawn_generation*/ 1,
             record.layout.home_root().to_path_buf(),
             record.layout.run_root().to_path_buf(),
             record.layout.home_root().to_path_buf(),
@@ -84,12 +102,12 @@ impl DriverHost {
         let signing = Arc::new(signing);
         let policy_host = Arc::new(AgentdIntuitionPolicyHostV1::new_product(
             agent.clone(),
-            1,
+            /*spawn_generation*/ 1,
             Arc::clone(&signing.verifier),
             AgentdIntuitionPolicyPinsV2 {
                 policy_profile_digest: digest("native-policy-profile"),
                 policy_digest: digest("native-policy"),
-                policy_generation: codex_hepta_intuition::PolicyGeneration::new(1)?,
+                policy_generation: codex_hepta_intuition::PolicyGeneration::new(/*value*/ 1)?,
                 objective_class_digest: digest("native-objective-class"),
                 model_artifact_digest: digest("native-model"),
                 scorer_contract_digest: digest("native-scorer"),
@@ -123,11 +141,11 @@ impl DriverHost {
         )?;
         let (bootstrap, handle) = SharedTerminalRuntimeBootstrapV1::new(
             agent.clone(),
-            1,
+            /*spawn_generation*/ 1,
             replay,
             learning,
             owners::artifact_owner(&canonical.join("artifacts"), now)?,
-            4,
+            /*capacity*/ 4,
         )?;
         let config = config
             .with_intuition_policy_host(policy_host)?
@@ -162,7 +180,11 @@ impl DriverHost {
                 ..Arg0DispatchPaths::default()
             },
         ));
-        let client = AgentdClient::new(identity.control_socket.clone(), agent.clone(), 1)?;
+        let client = AgentdClient::new(
+            identity.control_socket.clone(),
+            agent.clone(),
+            /*spawn_generation*/ 1,
+        )?;
         tokio::time::timeout(Duration::from_secs(10), async {
             let mut promoted = false;
             loop {
@@ -175,7 +197,11 @@ impl DriverHost {
                 }
                 if let Ok(health) = client.health().await {
                     if health.promotion_ready && !promoted {
-                        registry.compare_and_transition(&agent, 1, AgentLifecycle::Running)?;
+                        registry.compare_and_transition(
+                            &agent,
+                            /*expected_generation*/ 1,
+                            AgentLifecycle::Running,
+                        )?;
                         promoted = true;
                     }
                     if health.ready {
@@ -186,8 +212,12 @@ impl DriverHost {
             }
         })
         .await??;
-        let (authorizer, issuer) =
-            effect::start(&canonical.join("effect"), agent.clone().to_string(), 2).await?;
+        let (authorizer, issuer) = effect::start(
+            &canonical.join("effect"),
+            agent.clone().to_string(),
+            /*expected_claims*/ 2,
+        )
+        .await?;
         let driver = AppServerModelDriver::new(NativeWorkerConfig {
             agentd_socket: identity.control_socket.clone(),
             agent_id: agent,
@@ -328,7 +358,7 @@ async fn admit(
     let client = AgentdClient::new(
         identity.control_socket.clone(),
         identity.agent_id.clone(),
-        1,
+        /*spawn_generation*/ 1,
     )?;
     let admitted = client.run_start(run.clone()).await?;
     let attached = client
@@ -408,7 +438,7 @@ async fn seed_replay(
                 },
                 expires_at_unix_seconds: seconds + 3_600,
             },
-            0,
+            /*expected_revision*/ 0,
         )
         .await?;
     Ok(granted.policy_id().clone())

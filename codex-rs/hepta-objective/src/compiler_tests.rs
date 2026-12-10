@@ -51,7 +51,7 @@ fn envelope() -> ObjectiveSourceEnvelope {
     ObjectiveSourceEnvelope {
         request_id: id("request-1"),
         principal_scope: id("principal:alpha"),
-        revision: must(Revision::new(1)),
+        revision: must(Revision::new(/*value*/ 1)),
         source_trust: SourceTrust::PrincipalStructured,
         source_digest: Digest32::of_bytes(b"source"),
         schema_digest: Digest32::of_bytes(b"schema"),
@@ -117,6 +117,25 @@ fn forbidden_requested_action_returns_conflict() {
 
     let conflict = must_err(must(compile(source)));
     assert_eq!(conflict.conflicting_ids, vec![id("network-connect")]);
+}
+
+#[test]
+fn multiple_action_overlaps_return_one_canonical_minimal_conflict() {
+    let mut source = envelope();
+    source
+        .allowed_actions
+        .extend([action("zeta-effect"), action("alpha-effect")]);
+    source
+        .forbidden_actions
+        .extend([id("zeta-effect"), id("alpha-effect")]);
+
+    let first = must_err(must(compile(source.clone())));
+    source.allowed_actions.reverse();
+    source.forbidden_actions.reverse();
+    let second = must_err(must(compile(source)));
+
+    assert_eq!(first, second);
+    assert_eq!(first.conflicting_ids, vec![id("alpha-effect")]);
 }
 
 #[test]

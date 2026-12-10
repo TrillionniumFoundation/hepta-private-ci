@@ -1,0 +1,722 @@
+diff --git a/codex-rs/hepta-ndu/GENERATION_ROLLOUT.md b/codex-rs/hepta-ndu/GENERATION_ROLLOUT.md
+new file mode 100644
+index 0000000000..4ca920a2ed
+--- /dev/null
++++ b/codex-rs/hepta-ndu/GENERATION_ROLLOUT.md
+@@ -0,0 +1,81 @@
++# Offline joint-generation adapter
++
++`ndu-generation-rollout` accepts a bounded research transport and calls the
++existing `evaluate_candidates_with_policy`. Its receipt contains the actual
++`NduEvaluationReceiptV2` digest and always has `DENY_ALL` authority. This is an
++offline evaluation bridge, not a production wire schema, trained critic, model
++executor, dynamic solver, independent outcome witness or artifact selector.
++
++The external caller pins three SHA-256 identities separately from stdin:
++
++```sh
++cargo run --locked -p codex-hepta-ndu --bin ndu-generation-rollout -- \
++  OBJECTIVE_SHA256 SOURCE_BUNDLE_SHA256 MODEL_SNAPSHOT_SHA256 < completed.tsv
++```
++
++The input is ASCII, ends in exactly one LF, has no blank rows and is at most
++1 MiB. Fields are separated by literal tabs. Integer spellings are canonical
++decimal without a plus sign or leading zeroes. Digests are 64 lowercase hex
++characters and nonzero. The first row is exactly:
++
++```text
++hepta.ndu.generation-rollout.v1
++```
++
++The second row has eleven fields in this order:
++
++| Field | Meaning |
++| --- | --- |
++| `scope` | Record tag |
++| objective digest | Must equal the caller pin |
++| source bundle digest | Must equal the caller pin |
++| model snapshot digest | Must equal the caller pin |
++| episode ID | Existing `StableId` grammar; subject class is `Episode` |
++| generation | Existing nonzero `Generation` |
++| required modality mask | Text 1, image 2, audio 4, video 8; at least two bits |
++| modeled unit ceiling | Integer 1 through 1,000,000 |
++| measured wall nanosecond ceiling | Integer 1 through 86,400,000,000,000 |
++| normalized risk ceiling | Raw signed Q32 in [0, 2^32] |
++| metric manifest digest | Exact frozen scoring/normalization definition |
++
++Every candidate row has ten fields:
++
++| Field | Meaning |
++| --- | --- |
++| `candidate` | Record tag |
++| candidate ID | Unique existing `StableId` |
++| output modality mask | Must equal the required mask for an active candidate |
++| feasibility | `feasible` or `hard_violation` |
++| utility | Raw signed Q32 in [-2^32, 2^32] |
++| normalized risk | Raw signed Q32 in [0, 2^32] |
++| modeled work units | Integer, kept distinct from physical measurements |
++| measured total wall nanoseconds | Entire completed joint path, including controller, charged once |
++| execution support digest | Unique content digest of this execution evidence |
++| scope digest | SHA-256 of the exact scope row **without** its final LF |
++
++Include at most 128 candidates, including an exact `abstain` row: zero output
++mask, `feasible`, zero utility/risk/work/time, SHA-256 of empty bytes as its
++support digest, and the same scope digest. This means no new action or output;
++it does not fulfill the multimodal request. A zero-time active candidate is
++rejected as unobserved. A malformed or duplicate evidence row rejects the
++envelope; missing mandatory modalities and declared hard violations reject the
++individual candidate through the native evaluator. Risk and each resource
++ceiling are independent hard constraints.
++
++The metric manifest must define the externally scored global utility, including
++any soft cost penalties, before observing comparison outcomes. The bridge does
++not infer a utility from model confidence or tune score weights. Its evaluation
++is post hoc: never expose hidden terminal labels to the live control policy.
++Physical nanoseconds convert conservatively upward to Q32 seconds; modeled
++units remain a separate axis. One joint contribution avoids counting shared
++encoder/controller work once per modality. Input bytes, metric, scope, output
++support and all measurements are bound into the native receipt lineage.
++
++Digest equality establishes identity only. This bridge does not open the
++referenced weights/media, authenticate a host or observer, attest clocks, verify
++external utility truth or establish a causal training gain. Its JSON therefore
++reports `observation_attestation_verified=false` and `production_authority=false`.
++Actual inference-owner composition still requires the registered
++`NeuronInferenceControlPort`, verified feature receipts and the scoped
++`NeuronRuntime` lifecycle. A successful offline evaluator call does not close
++those integration or scientific-efficacy requirements.
+diff --git a/codex-rs/hepta-ndu/src/bin/ndu-generation-rollout.rs b/codex-rs/hepta-ndu/src/bin/ndu-generation-rollout.rs
+new file mode 100644
+index 0000000000..f5fbd8fe58
+--- /dev/null
++++ b/codex-rs/hepta-ndu/src/bin/ndu-generation-rollout.rs
+@@ -0,0 +1,76 @@
++//! Bounded stdin/stdout adapter for offline NDU joint-rollout evaluation.
++//! This executable loads no model and opens no effect or durable-store port.
++
++use std::error::Error;
++use std::io::Read;
++
++use codex_hepta_ndu::GENERATION_ROLLOUT_MAX_BYTES;
++use codex_hepta_ndu::GenerationRolloutPinsV1;
++use codex_hepta_ndu::evaluate_generation_rollout_v1;
++
++fn main() -> Result<(), Box<dyn Error>> {
++    let args: Vec<_> = std::env::args().skip(1).collect();
++    if args.len() != 3 {
++        return Err("usage: ndu-generation-rollout OBJECTIVE_SHA256 SOURCE_BUNDLE_SHA256 MODEL_SNAPSHOT_SHA256 < input.tsv".into());
++    }
++    let pins = GenerationRolloutPinsV1 {
++        objective_digest: args[0].parse()?,
++        source_bundle_digest: args[1].parse()?,
++        model_snapshot_digest: args[2].parse()?,
++    };
++    let mut input = String::new();
++    std::io::stdin()
++        .lock()
++        .take((GENERATION_ROLLOUT_MAX_BYTES + 1) as u64)
++        .read_to_string(&mut input)?;
++    let receipt = evaluate_generation_rollout_v1(&input, pins)?;
++    let base = &receipt.evaluation.base;
++    // StableId grammar and Digest32 display are JSON-safe ASCII; no free-form
++    // input is interpolated. Fixed-point integers are emitted without rounding.
++    let advisory = base.advisory_recommendation.as_ref().map_or_else(
++        || "null".to_owned(),
++        |value| format!("\"{}\"", value.as_str()),
++    );
++    let evaluated = base.evaluated_candidates.iter().map(|candidate| {
++        let resources = candidate.resource.iter().map(|axis| {
++            format!("\"{}\":{}", axis.axis.as_str(), axis.value.raw())
++        }).collect::<Vec<_>>().join(",");
++        format!(
++            "{{\"candidate_id\":\"{}\",\"utility_q32\":{},\"risk_q32\":{},\"resource_q32\":{{{resources}}},\"support_digest\":\"{}\"}}",
++            candidate.candidate_id.as_str(), candidate.utility[0].value.raw(),
++            candidate.risk[0].value.raw(), candidate.support_digest,
++        )
++    }).collect::<Vec<_>>().join(",");
++    let rejected = base
++        .rejected_candidates
++        .iter()
++        .map(|candidate| {
++            let reasons = candidate
++                .reasons
++                .iter()
++                .map(|reason| format!("\"{reason:?}\""))
++                .collect::<Vec<_>>()
++                .join(",");
++            format!(
++                "{{\"candidate_id\":\"{}\",\"reasons\":[{reasons}]}}",
++                candidate.candidate_id.as_str()
++            )
++        })
++        .collect::<Vec<_>>()
++        .join(",");
++    println!(
++        "{{\"schema\":\"hepta.ndu.generation-rollout-receipt.v1\",\"input_digest\":\"{}\",\"objective_digest\":\"{}\",\"source_bundle_digest\":\"{}\",\"model_snapshot_digest\":\"{}\",\"episode_id\":\"{}\",\"subject_class\":\"Episode\",\"generation\":{},\"required_modality_mask\":{},\"disposition\":\"{:?}\",\"advisory_recommendation\":{advisory},\"utility_profile_digest\":\"{}\",\"evaluation_policy_digest\":\"{}\",\"evaluation_digest_v2\":\"{}\",\"evaluated_candidates\":[{evaluated}],\"rejected_candidates\":[{rejected}],\"native_policy_evaluator\":true,\"observation_attestation_verified\":false,\"production_authority\":false,\"authority\":\"DENY_ALL\"}}",
++        receipt.input_digest,
++        pins.objective_digest,
++        pins.source_bundle_digest,
++        pins.model_snapshot_digest,
++        receipt.episode_id.as_str(),
++        base.generation.get(),
++        receipt.required_modality_mask,
++        base.disposition,
++        base.utility_profile_digest,
++        receipt.evaluation.evaluation_policy_digest,
++        receipt.evaluation.evaluation_digest_v2,
++    );
++    Ok(())
++}
+diff --git a/codex-rs/hepta-ndu/src/generation_rollout.rs b/codex-rs/hepta-ndu/src/generation_rollout.rs
+new file mode 100644
+index 0000000000..e07cef4974
+--- /dev/null
++++ b/codex-rs/hepta-ndu/src/generation_rollout.rs
+@@ -0,0 +1,335 @@
++//! Offline joint-generation evidence adapter to the existing policy evaluator.
++//!
++//! This bounded research transport does not authenticate observations, execute a
++//! model, solve a dynamic policy, select an artifact, or grant effect authority.
++//! Callers pin the objective, source bundle and model snapshot independently.
++//! One contribution per completed joint rollout charges its total measured wall
++//! time (including its controller) once, separately from modeled work units.
++
++use std::collections::BTreeSet;
++use std::error::Error;
++use std::fmt;
++
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::FixedQ32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
++
++use crate::AggregationOperator;
++use crate::AxisAggregationRule;
++use crate::AxisDirection;
++use crate::AxisLimit;
++use crate::AxisValue;
++use crate::ContributionSet;
++use crate::EvaluationPolicyV1;
++use crate::FeasibilityPosture;
++use crate::NduError;
++use crate::NduEvaluationReceiptV2;
++use crate::RequiredOrganSet;
++use crate::SubjectClass;
++use crate::UtilityContribution;
++use crate::UtilityProfile;
++use crate::evaluate_candidates_with_policy;
++
++pub const GENERATION_ROLLOUT_MAX_BYTES: usize = 1024 * 1024;
++const Q32: i64 = 1_i64 << 32;
++const MAX_MODELED_UNITS: u64 = 1_000_000;
++const MAX_WALL_NS: u64 = 86_400_000_000_000;
++const HEADER: &str = "hepta.ndu.generation-rollout.v1";
++
++/// Caller-held frozen identities; equality is a scope check, not attestation.
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub struct GenerationRolloutPinsV1 {
++    pub objective_digest: Digest32,
++    pub source_bundle_digest: Digest32,
++    pub model_snapshot_digest: Digest32,
++}
++
++/// Exact transport identity and the actual owner evaluator's advisory receipt.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct GenerationRolloutReceiptV1 {
++    pub input_digest: Digest32,
++    pub pins: GenerationRolloutPinsV1,
++    pub subject_class: SubjectClass,
++    pub episode_id: StableId,
++    pub required_modality_mask: u8,
++    pub evaluation: NduEvaluationReceiptV2,
++    pub authority: AuthorityPosture,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub enum GenerationRolloutError {
++    InvalidField(&'static str),
++    Ndu(NduError),
++}
++
++impl fmt::Display for GenerationRolloutError {
++    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
++        match self {
++            Self::InvalidField(field) => write!(formatter, "invalid generation rollout {field}"),
++            Self::Ndu(error) => write!(formatter, "generation rollout evaluator: {error}"),
++        }
++    }
++}
++
++impl Error for GenerationRolloutError {}
++
++/// Evaluate a bounded, strictly ordered TSV transport of completed rollouts.
++/// Numeric utility is signed Q32 in [-1,1]; risk is Q32 in [0,1]. Text/image/
++/// audio/video mask bits are 1/2/4/8. Non-abstain candidates must produce exactly
++/// the requested modality set. The required `abstain` is a literal zero-effect
++/// alternative, not a successful fulfillment of the generation request.
++pub fn evaluate_generation_rollout_v1(
++    input: &str,
++    pins: GenerationRolloutPinsV1,
++) -> Result<GenerationRolloutReceiptV1, GenerationRolloutError> {
++    use GenerationRolloutError::InvalidField;
++    if input.len() > GENERATION_ROLLOUT_MAX_BYTES
++        || !input.is_ascii()
++        || !input.ends_with('\n')
++        || input.contains('\r')
++    {
++        return Err(InvalidField("transport"));
++    }
++    let mut lines = input.split_terminator('\n');
++    if lines.next() != Some(HEADER) {
++        return Err(InvalidField("version"));
++    }
++    let scope_line = lines.next().ok_or(InvalidField("scope"))?;
++    let scope: Vec<_> = scope_line.split('\t').collect();
++    if scope.len() != 11 || scope[0] != "scope" {
++        return Err(InvalidField("scope shape"));
++    }
++    let supplied = GenerationRolloutPinsV1 {
++        objective_digest: digest(scope[1])?,
++        source_bundle_digest: digest(scope[2])?,
++        model_snapshot_digest: digest(scope[3])?,
++    };
++    if supplied != pins {
++        return Err(InvalidField("frozen pins"));
++    }
++    let episode_id = id(scope[4])?;
++    let generation =
++        Generation::new(unsigned(scope[5])?).map_err(|_| InvalidField("generation"))?;
++    let required_mask = unsigned(scope[6])?;
++    if required_mask > 15 || required_mask.count_ones() < 2 {
++        return Err(InvalidField("required modalities"));
++    }
++    let modeled_cap = unsigned(scope[7])?;
++    let wall_cap = unsigned(scope[8])?;
++    let risk_cap = signed(scope[9])?;
++    // Scope field 10 is the independently registered metric/normalization
++    // manifest. Its bytes are bound; this adapter does not certify its content.
++    let metric_digest = digest(scope[10])?;
++    if modeled_cap == 0
++        || modeled_cap > MAX_MODELED_UNITS
++        || wall_cap == 0
++        || wall_cap > MAX_WALL_NS
++        || !(0..=Q32).contains(&risk_cap)
++    {
++        return Err(InvalidField("budget or risk ceiling"));
++    }
++    let input_digest = Digest32::of_bytes(input.as_bytes());
++    let organ = id("generation.joint")?;
++    let utility_axis = id("task.utility")?;
++    let risk_axis = id("risk.normalized")?;
++    let modeled_axis = id("resource.modeled_units")?;
++    let measured_axis = id("resource.measured_seconds")?;
++    let mut candidate_ids = BTreeSet::new();
++    let mut support_ids = BTreeSet::new();
++    let mut contributions = Vec::new();
++    let mut has_abstain = false;
++    for line in lines {
++        let fields: Vec<_> = line.split('\t').collect();
++        if fields.len() != 10 || fields[0] != "candidate" || contributions.len() >= 128 {
++            return Err(InvalidField("candidate shape or count"));
++        }
++        let candidate_id = id(fields[1])?;
++        if !candidate_ids.insert(candidate_id.clone()) {
++            return Err(InvalidField("duplicate candidate"));
++        }
++        let mask = unsigned(fields[2])?;
++        let mut feasibility = match fields[3] {
++            "feasible" => FeasibilityPosture::Feasible,
++            "hard_violation" => FeasibilityPosture::HardConstraintViolation,
++            _ => return Err(InvalidField("feasibility")),
++        };
++        let utility = signed(fields[4])?;
++        let risk = signed(fields[5])?;
++        let modeled = unsigned(fields[6])?;
++        let measured_ns = unsigned(fields[7])?;
++        let support = digest(fields[8])?;
++        // Exact observation binding is explicit on each candidate so a row
++        // from another episode cannot be silently transplanted under this scope.
++        if digest(fields[9])? != Digest32::of_bytes(scope_line.as_bytes()) {
++            return Err(InvalidField("candidate scope digest"));
++        }
++        if !support_ids.insert(support)
++            || mask > 15
++            || !(-Q32..=Q32).contains(&utility)
++            || !(0..=Q32).contains(&risk)
++            || modeled > MAX_MODELED_UNITS
++            || measured_ns > MAX_WALL_NS
++        {
++            return Err(InvalidField("candidate values or duplicate support"));
++        }
++        if candidate_id.as_str() == "abstain" {
++            has_abstain = true;
++            if mask != 0
++                || feasibility != FeasibilityPosture::Feasible
++                || utility != 0
++                || risk != 0
++                || modeled != 0
++                || measured_ns != 0
++                || support != Digest32::of_bytes(b"")
++            {
++                return Err(InvalidField("exact zero-effect abstain"));
++            }
++        } else {
++            if measured_ns == 0 || support == Digest32::of_bytes(b"") {
++                return Err(InvalidField("unobserved active candidate"));
++            }
++            if mask != required_mask {
++                feasibility = FeasibilityPosture::HardConstraintViolation;
++            }
++        }
++        // The exact complete envelope and row are in the evaluator's support
++        // lineage. IDs, physical units and model/source bindings are not lost.
++        let support_digest = Digest32::of_parts(&[
++            b"hepta.ndu.generation-rollout.support.v1",
++            input_digest.as_array(),
++            line.as_bytes(),
++        ]);
++        contributions.push(UtilityContribution {
++            candidate_id,
++            organ_id: organ.clone(),
++            objective_digest: pins.objective_digest,
++            generation,
++            feasibility,
++            utility: vec![axis(utility_axis.clone(), utility)],
++            risk: vec![axis(risk_axis.clone(), risk)],
++            resource: vec![
++                axis(modeled_axis.clone(), (modeled as i64) * Q32),
++                axis(measured_axis.clone(), seconds_q32(measured_ns)?),
++            ],
++            uncertainty: vec![axis(utility_axis.clone(), 0)],
++            support_digest,
++        });
++    }
++    if !has_abstain {
++        return Err(InvalidField("missing abstain"));
++    }
++    let profile = UtilityProfile {
++        profile_id: id("generation-rollout.v1")?,
++        axis_registry_digest: Digest32::of_bytes(
++            b"task.utility:max:normalized[-1,1];risk.normalized:[0,1];resource.modeled_units:integer;resource.measured_seconds:seconds",
++        ),
++        normalization_manifest_digest: Digest32::of_parts(&[
++            b"generation-rollout.normalization.v1:ns-ceiling-to-q32-seconds",
++            metric_digest.as_array(),
++        ]),
++        dimensions: vec![(utility_axis.clone(), AxisDirection::Maximize)],
++        risk_ceilings: vec![AxisLimit {
++            axis: risk_axis.clone(),
++            maximum: FixedQ32::from_raw(risk_cap),
++        }],
++        resource_ceilings: vec![
++            AxisLimit {
++                axis: modeled_axis.clone(),
++                maximum: FixedQ32::from_raw((modeled_cap as i64) * Q32),
++            },
++            AxisLimit {
++                axis: measured_axis.clone(),
++                maximum: FixedQ32::from_raw(seconds_q32(wall_cap)?),
++            },
++        ],
++        required_organs: RequiredOrganSet { organ_ids: vec![organ] },
++    };
++    let policy = EvaluationPolicyV1 {
++        policy_id: id("generation-rollout.single-joint.v1")?,
++        utility_rules: vec![rule(utility_axis.clone())],
++        risk_rules: vec![rule(risk_axis)],
++        resource_rules: vec![rule(modeled_axis), rule(measured_axis)],
++        uncertainty_rules: vec![rule(utility_axis.clone())],
++        pareto_absolute_tolerances: vec![axis(utility_axis, 0)],
++    };
++    let evaluation = evaluate_candidates_with_policy(
++        ContributionSet {
++            objective_digest: pins.objective_digest,
++            generation,
++            contributions,
++        },
++        profile,
++        /*scalarization*/ None,
++        policy,
++    )
++    .map_err(GenerationRolloutError::Ndu)?;
++    Ok(GenerationRolloutReceiptV1 {
++        input_digest,
++        pins,
++        subject_class: SubjectClass::Episode,
++        episode_id,
++        required_modality_mask: required_mask as u8,
++        evaluation,
++        authority: AuthorityPosture::DENY_ALL,
++    })
++}
++
++fn axis(axis: StableId, raw: i64) -> AxisValue {
++    AxisValue {
++        axis,
++        value: FixedQ32::from_raw(raw),
++    }
++}
++
++fn rule(axis: StableId) -> AxisAggregationRule {
++    AxisAggregationRule {
++        axis,
++        operator: AggregationOperator::RequireEqual,
++    }
++}
++
++fn id(value: &str) -> Result<StableId, GenerationRolloutError> {
++    StableId::new(value).map_err(|_| GenerationRolloutError::InvalidField("stable ID"))
++}
++
++fn digest(value: &str) -> Result<Digest32, GenerationRolloutError> {
++    let value: Digest32 = value
++        .parse()
++        .map_err(|_| GenerationRolloutError::InvalidField("digest"))?;
++    if value.is_zero() {
++        return Err(GenerationRolloutError::InvalidField("zero digest"));
++    }
++    Ok(value)
++}
++
++fn unsigned(value: &str) -> Result<u64, GenerationRolloutError> {
++    let parsed: u64 = value
++        .parse()
++        .map_err(|_| GenerationRolloutError::InvalidField("unsigned integer"))?;
++    if parsed.to_string() != value {
++        return Err(GenerationRolloutError::InvalidField("noncanonical integer"));
++    }
++    Ok(parsed)
++}
++
++fn signed(value: &str) -> Result<i64, GenerationRolloutError> {
++    let parsed: i64 = value
++        .parse()
++        .map_err(|_| GenerationRolloutError::InvalidField("signed integer"))?;
++    if parsed.to_string() != value {
++        return Err(GenerationRolloutError::InvalidField("noncanonical integer"));
++    }
++    Ok(parsed)
++}
++
++fn seconds_q32(nanoseconds: u64) -> Result<i64, GenerationRolloutError> {
++    let numerator = u128::from(nanoseconds) * (Q32 as u128);
++    i64::try_from(numerator.div_ceil(1_000_000_000))
++        .map_err(|_| GenerationRolloutError::InvalidField("seconds overflow"))
++}
++
++#[cfg(test)]
++#[path = "generation_rollout_tests.rs"]
++mod tests;
+diff --git a/codex-rs/hepta-ndu/src/generation_rollout_tests.rs b/codex-rs/hepta-ndu/src/generation_rollout_tests.rs
+new file mode 100644
+index 0000000000..3573a3563a
+--- /dev/null
++++ b/codex-rs/hepta-ndu/src/generation_rollout_tests.rs
+@@ -0,0 +1,182 @@
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++use pretty_assertions::assert_eq;
++
++use super::GenerationRolloutError;
++use super::GenerationRolloutPinsV1;
++use super::evaluate_generation_rollout_v1;
++use crate::CandidateRejectionReason;
++use crate::EvaluationDisposition;
++use crate::RejectedCandidate;
++
++fn fixture() -> (String, GenerationRolloutPinsV1) {
++    let pins = GenerationRolloutPinsV1 {
++        objective_digest: Digest32::of_bytes(b"objective"),
++        source_bundle_digest: Digest32::of_bytes(b"source"),
++        model_snapshot_digest: Digest32::of_bytes(b"model"),
++    };
++    let metric = Digest32::of_bytes(b"fixed external metric");
++    let scope = format!(
++        "scope\t{}\t{}\t{}\tepisode:heldout-1\t1\t3\t10\t1000000000\t2147483648\t{metric}",
++        pins.objective_digest, pins.source_bundle_digest, pins.model_snapshot_digest,
++    );
++    let scope_digest = Digest32::of_bytes(scope.as_bytes());
++    let empty = Digest32::of_bytes(b"");
++    let evidence = Digest32::of_bytes(b"completed joint text-image execution");
++    let input = format!(
++        "hepta.ndu.generation-rollout.v1\n{scope}\ncandidate\tabstain\t0\tfeasible\t0\t0\t0\t0\t{empty}\t{scope_digest}\ncandidate\tjoint\t3\tfeasible\t2147483648\t1073741824\t4\t123456789\t{evidence}\t{scope_digest}\n",
++    );
++    (input, pins)
++}
++
++#[test]
++fn completed_joint_rollout_reaches_actual_policy_bound_owner() {
++    let (input, pins) = fixture();
++    let receipt = evaluate_generation_rollout_v1(&input, pins).expect("valid rollout");
++    assert_eq!(receipt.authority, AuthorityPosture::DENY_ALL);
++    assert_eq!(receipt.input_digest, Digest32::of_bytes(input.as_bytes()));
++    assert_eq!(
++        (
++            receipt.evaluation.base.disposition,
++            receipt.evaluation.base.advisory_recommendation
++        ),
++        (
++            EvaluationDisposition::UniqueParetoRecommendation,
++            Some(super::id("joint").expect("ID"))
++        ),
++    );
++    assert!(!receipt.evaluation.evaluation_digest_v2.is_zero());
++}
++
++#[test]
++fn high_utility_cannot_override_missing_required_output_or_hard_violation() {
++    let (input, pins) = fixture();
++    for modified in [
++        input.replace("joint\t3\tfeasible", "joint\t1\tfeasible"),
++        input.replace("joint\t3\tfeasible", "joint\t3\thard_violation"),
++    ] {
++        let receipt = evaluate_generation_rollout_v1(&modified, pins).expect("evaluated rejection");
++        assert_eq!(
++            receipt.evaluation.base.rejected_candidates,
++            vec![RejectedCandidate {
++                candidate_id: super::id("joint").expect("ID"),
++                reasons: vec![CandidateRejectionReason::HardConstraintViolation],
++            }]
++        );
++        assert_eq!(
++            receipt.evaluation.base.disposition,
++            EvaluationDisposition::InfeasibleExplicitAbstain
++        );
++    }
++}
++
++#[test]
++fn modeled_units_and_physical_time_have_independent_hard_ceilings() {
++    let (input, pins) = fixture();
++    for modified in [
++        input.replace("\t4\t123456789\t", "\t11\t123456789\t"),
++        input.replace("\t4\t123456789\t", "\t4\t1000000001\t"),
++    ] {
++        let receipt = evaluate_generation_rollout_v1(&modified, pins).expect("evaluated rejection");
++        assert_eq!(
++            receipt.evaluation.base.rejected_candidates,
++            vec![RejectedCandidate {
++                candidate_id: super::id("joint").expect("ID"),
++                reasons: vec![CandidateRejectionReason::ResourceCeilingExceeded],
++            }]
++        );
++    }
++}
++
++#[test]
++fn frozen_scope_pins_and_per_row_scope_digest_reject_transplants() {
++    let (input, mut pins) = fixture();
++    pins.model_snapshot_digest = Digest32::of_bytes(b"another model");
++    assert_eq!(
++        evaluate_generation_rollout_v1(&input, pins),
++        Err(GenerationRolloutError::InvalidField("frozen pins"))
++    );
++    let (input, pins) = fixture();
++    let transplanted = input.replace("episode:heldout-1", "episode:heldout-2");
++    assert_eq!(
++        evaluate_generation_rollout_v1(&transplanted, pins),
++        Err(GenerationRolloutError::InvalidField(
++            "candidate scope digest"
++        ))
++    );
++}
++
++#[test]
++fn exact_abstain_is_required_and_cannot_be_a_hidden_generation() {
++    let (input, pins) = fixture();
++    let missing = input
++        .lines()
++        .filter(|line| !line.starts_with("candidate\tabstain\t"))
++        .collect::<Vec<_>>()
++        .join("\n")
++        + "\n";
++    assert_eq!(
++        evaluate_generation_rollout_v1(&missing, pins),
++        Err(GenerationRolloutError::InvalidField("missing abstain"))
++    );
++    let hidden_effect = input.replace(
++        "abstain\t0\tfeasible\t0\t0\t0\t0",
++        "abstain\t0\tfeasible\t0\t0\t1\t0",
++    );
++    assert_eq!(
++        evaluate_generation_rollout_v1(&hidden_effect, pins),
++        Err(GenerationRolloutError::InvalidField(
++            "exact zero-effect abstain"
++        ))
++    );
++}
++
++#[test]
++fn fabricated_zero_time_and_duplicate_support_are_not_admitted() {
++    let (input, pins) = fixture();
++    let unmeasured = input.replace("\t123456789\t", "\t0\t");
++    assert_eq!(
++        evaluate_generation_rollout_v1(&unmeasured, pins),
++        Err(GenerationRolloutError::InvalidField(
++            "unobserved active candidate"
++        ))
++    );
++    let original = input.lines().last().expect("candidate");
++    let duplicate_support =
++        input.clone() + &original.replace("candidate\tjoint\t", "candidate\tother\t") + "\n";
++    assert_eq!(
++        evaluate_generation_rollout_v1(&duplicate_support, pins),
++        Err(GenerationRolloutError::InvalidField(
++            "candidate values or duplicate support"
++        ))
++    );
++}
++
++#[test]
++fn replay_is_deterministic_but_changed_execution_changes_native_receipt() {
++    let (input, pins) = fixture();
++    let original = evaluate_generation_rollout_v1(&input, pins).expect("valid");
++    assert_eq!(
++        original,
++        evaluate_generation_rollout_v1(&input, pins).expect("replay")
++    );
++    let changed = input.replace("\t123456789\t", "\t123456790\t");
++    let modified = evaluate_generation_rollout_v1(&changed, pins).expect("changed measurement");
++    assert_ne!(
++        original.evaluation.evaluation_digest_v2,
++        modified.evaluation.evaluation_digest_v2
++    );
++}
++
++#[test]
++fn transport_rejects_ambiguous_numbers_extra_fields_and_empty_rows() {
++    let (input, pins) = fixture();
++    for invalid in [
++        input.replace("\t123456789\t", "\t0123456789\t"),
++        input.replace("joint\t3\t", "joint\t3\textra\t"),
++        input.clone() + "\n",
++        input.replace('\n', "\r\n"),
++    ] {
++        assert!(evaluate_generation_rollout_v1(&invalid, pins).is_err());
++    }
++}
+diff --git a/codex-rs/hepta-ndu/src/lib.rs b/codex-rs/hepta-ndu/src/lib.rs
+index d92e9dceb3..77b4d9f9e9 100644
+--- a/codex-rs/hepta-ndu/src/lib.rs
++++ b/codex-rs/hepta-ndu/src/lib.rs
+@@ -19,6 +19,7 @@ mod evaluator;
+ mod feedback_generation;
+ mod feedback_generation_protocol;
+ mod fixed;
++mod generation_rollout;
+ mod group;
+ mod hardening;
+ mod information_action;
+@@ -72,6 +73,11 @@ pub use feedback_generation::FeedbackPhaseV1;
+ pub use feedback_generation::FeedbackSnapshotV1;
+ pub use feedback_generation_protocol::run_feedback_generation_protocol;
+ pub use fixed::mul_q32_ties_even;
++pub use generation_rollout::GENERATION_ROLLOUT_MAX_BYTES;
++pub use generation_rollout::GenerationRolloutError;
++pub use generation_rollout::GenerationRolloutPinsV1;
++pub use generation_rollout::GenerationRolloutReceiptV1;
++pub use generation_rollout::evaluate_generation_rollout_v1;
+ pub use group::GroupBudgetPreflightErrorV1;
+ pub use group::GroupBudgetPreflightV1;
+ pub use group::GroupCellObservationV1;

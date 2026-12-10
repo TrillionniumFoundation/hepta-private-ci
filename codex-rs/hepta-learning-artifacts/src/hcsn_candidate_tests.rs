@@ -21,7 +21,7 @@ fn digest(text: &str) -> Digest32 {
 }
 
 fn generation() -> Generation {
-    Generation::new(1).fixture("generation")
+    Generation::new(/*value*/ 1).fixture("generation")
 }
 
 fn handoff(outcome: &HcsnTrainingOutcomeV1) -> Vec<u8> {
@@ -181,11 +181,12 @@ impl Fixture {
             &withdrawals,
             withdrawals.head_digest(),
             manifest,
-            10,
+            /*now*/ 10,
         )
         .fixture("manifest admission");
-        let host = LearningArtifactOwnerHost::open(&root, trust.clone(), lease.clone(), 10)
-            .fixture("preview owner");
+        let host =
+            LearningArtifactOwnerHost::open(&root, trust.clone(), lease.clone(), /*now*/ 10)
+                .fixture("preview owner");
         let mut registry = ArtifactRegistry::new();
         let transaction = ArtifactPublicationTransactionV1::begin(
             binding.operation_id.clone(),
@@ -193,10 +194,10 @@ impl Fixture {
             &withdrawals,
             &registry,
             Digest32::ZERO,
-            10,
+            /*now*/ 10,
         )
         .fixture("preview transaction");
-        host.stage_compatibility_registration(&transaction, &mut registry, 10)
+        host.stage_compatibility_registration(&transaction, &mut registry, /*now*/ 10)
             .fixture("preview registry");
         drop(host);
         let mut signed = SignedCurrentArtifactHeadV1 {

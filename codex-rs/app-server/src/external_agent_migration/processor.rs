@@ -57,6 +57,8 @@ use super::protocol::detect_response;
 use super::protocol::protocol_import_history;
 use super::protocol::protocol_import_type_result;
 use super::session_importer::ExternalAgentSessionImporter;
+use super::session_observation::ExternalSessionObservationHost;
+use super::session_observation::SessionObservationImportContext;
 use uuid::Uuid;
 
 #[derive(Clone)]
@@ -81,6 +83,7 @@ pub(crate) struct ExternalAgentConfigRequestProcessorArgs {
     pub(crate) analytics_events_client: AnalyticsEventsClient,
     pub(crate) arg0_paths: Arg0DispatchPaths,
     pub(crate) codex_home: PathBuf,
+    pub(crate) external_session_observation: Option<ExternalSessionObservationHost>,
 }
 
 impl ExternalAgentConfigRequestProcessor {
@@ -95,6 +98,7 @@ impl ExternalAgentConfigRequestProcessor {
             analytics_events_client,
             arg0_paths,
             codex_home,
+            external_session_observation,
         } = args;
         let migration_service = ExternalAgentConfigService::new(
             codex_home.clone(),
@@ -109,6 +113,7 @@ impl ExternalAgentConfigRequestProcessor {
             thread_store,
             config_manager.clone(),
             arg0_paths,
+            external_session_observation,
         );
         Self {
             outgoing,
@@ -195,6 +200,11 @@ impl ExternalAgentConfigRequestProcessor {
             ));
         }
         let import_id = Uuid::new_v4().to_string();
+        let observation_context = SessionObservationImportContext {
+            import_id: import_id.clone(),
+            connection_id: request_id.connection_id.0,
+            request_id: request_id.request_id.clone(),
+        };
         let analytics_source = params.source.clone().unwrap_or_default();
         let provider_id = params.provider_id.clone();
         let migration_service = self
@@ -283,6 +293,7 @@ impl ExternalAgentConfigRequestProcessor {
                         session_import_result,
                         session_metadata_mode,
                         connector_names_by_source_path,
+                        observation_context,
                     )
                     .await;
                 send_import_progress(&session_progress_outgoing, &session_import_id, &item_result)

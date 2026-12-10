@@ -26,9 +26,9 @@ fn vector() -> LaneCGenerationVectorV1 {
         knowledge_fact_frontier: 8,
         tombstone_frontier: 3,
         source_ledger_frontier: 12,
-        knowledge_graph_generation: generation(4),
-        compact_checkpoint_generation: generation(2),
-        prompt_registry_revision: revision(7),
+        knowledge_graph_generation: generation(/*value*/ 4),
+        compact_checkpoint_generation: generation(/*value*/ 2),
+        prompt_registry_revision: revision(/*value*/ 7),
         retrieval_profile_digest: digest("retrieval-profile"),
         encoder_preprocessor_digest: digest("encoder-profile"),
         authority_epoch: 9,
@@ -68,7 +68,7 @@ fn generation_vector_digest_binds_every_generation() {
 #[test]
 fn snapshot_key_rejects_digest_drift() {
     let mut key = snapshot_key();
-    key.vector.prompt_registry_revision = revision(8);
+    key.vector.prompt_registry_revision = revision(/*value*/ 8);
     assert_eq!(
         key.validate(),
         Err(LaneCContractError::DigestMismatch("generation_vector"))
@@ -117,7 +117,7 @@ fn federation_result_binds_coverage_snapshot_and_items() {
         items: vec![FederatedEvidenceItemV1 {
             source_owner_id: id("owner:1"),
             record_id: id("record:1"),
-            record_revision: revision(2),
+            record_revision: revision(/*value*/ 2),
             record_digest: digest("record"),
             support_digest: digest("support"),
             validity_digest: digest("validity"),
@@ -149,7 +149,7 @@ fn federation_result_binds_coverage_snapshot_and_items() {
 #[test]
 fn projection_publication_requires_exact_predecessor() {
     let generation_record = KnowledgeGraphGenerationV1 {
-        generation: generation(2),
+        generation: generation(/*value*/ 2),
         source_snapshot: snapshot_key(),
         source_manifest_digest: digest("manifest"),
         graph_profile_digest: digest("profile"),
@@ -159,7 +159,7 @@ fn projection_publication_requires_exact_predecessor() {
     };
     let mut receipt = ProjectionReceiptV1 {
         projection_id: id("projection:1"),
-        predecessor_generation: Some(generation(1)),
+        predecessor_generation: Some(generation(/*value*/ 1)),
         generation: generation_record,
         publication_digest: Digest32::ZERO,
         disposition: ProjectionDispositionV1::Published,
@@ -170,7 +170,7 @@ fn projection_publication_requires_exact_predecessor() {
         .validate()
         .unwrap_or_else(|error| panic!("valid projection: {error}"));
 
-    receipt.predecessor_generation = Some(generation(3));
+    receipt.predecessor_generation = Some(generation(/*value*/ 3));
     assert_eq!(
         receipt.validate(),
         Err(LaneCContractError::InvalidState(
@@ -183,7 +183,7 @@ fn projection_publication_requires_exact_predecessor() {
 fn compact_checkpoint_and_proof_are_non_authoritative() {
     let mut checkpoint = CompactCheckpointV1 {
         checkpoint_id: id("checkpoint:1"),
-        generation: generation(1),
+        generation: generation(/*value*/ 1),
         source_snapshot: snapshot_key(),
         support_manifest_digest: digest("support-manifest"),
         algorithm_digest: digest("algorithm"),
@@ -216,6 +216,88 @@ fn compact_checkpoint_and_proof_are_non_authoritative() {
         .validate()
         .unwrap_or_else(|error| panic!("valid proof: {error}"));
 
+    let mut proof_v2 = CompactionProofV2 {
+        checkpoint_digest: checkpoint.checkpoint_digest,
+        candidate_digest: digest("candidate"),
+        tokenizer_implementation_digest: digest("tokenizer-implementation"),
+        tokenizer_attestation_digest: digest("tokenizer-attestation"),
+        tokenizer_key_digest: digest("tokenizer-key"),
+        evaluator_id: id("evaluator:independent"),
+        evaluator_implementation_digest: digest("evaluator-implementation"),
+        evaluation_artifact_digest: digest("evaluation-artifact"),
+        attestation_digest: digest("attestation"),
+        attestation_signature_digest: digest("attestation-signature"),
+        signature_verification_receipt_digest: digest("signature-verification-receipt"),
+        retained_query_suite_digest: digest("queries"),
+        reconstruction_obligation_digest: digest("reconstruction"),
+        contradiction_holdout_digest: digest("contradictions"),
+        deletion_cutoff: 3,
+        source_count: 100,
+        retained_count: 30,
+        proof_digest: Digest32::ZERO,
+        authority: AuthorityPosture::DENY_ALL,
+    };
+    proof_v2.proof_digest = proof_v2.compute_proof_digest();
+    proof_v2
+        .validate()
+        .unwrap_or_else(|error| panic!("valid proof v2: {error}"));
+    let signing_key = ed25519_dalek::SigningKey::from_bytes(&[13; 32]);
+    let mut qualification = b"hepta.compaction-qualification.v3".to_vec();
+    for digest in [
+        proof_v2.candidate_digest,
+        proof_v2.tokenizer_implementation_digest,
+        proof_v2.tokenizer_attestation_digest,
+        proof_v2.tokenizer_key_digest,
+    ] {
+        push_digest(&mut qualification, digest);
+    }
+    push_id(&mut qualification, &proof_v2.evaluator_id);
+    for digest in [
+        proof_v2.evaluator_implementation_digest,
+        proof_v2.evaluation_artifact_digest,
+        proof_v2.attestation_digest,
+        proof_v2.retained_query_suite_digest,
+        proof_v2.reconstruction_obligation_digest,
+        proof_v2.contradiction_holdout_digest,
+    ] {
+        push_digest(&mut qualification, digest);
+    }
+    qualification.extend_from_slice(&[1; 4]);
+    let witness = CompactionProofWitnessV1 {
+        evaluator_verifying_key: signing_key.verifying_key().to_bytes(),
+        qualification_signature: ed25519_dalek::Signer::sign(&signing_key, &qualification)
+            .to_bytes(),
+    };
+    proof_v2.attestation_signature_digest = Digest32::of_bytes(&witness.qualification_signature);
+    proof_v2.signature_verification_receipt_digest = witness.verification_receipt_digest(
+        proof_v2.candidate_digest,
+        proof_v2.evaluator_implementation_digest,
+        proof_v2.attestation_digest,
+    );
+    proof_v2.proof_digest = proof_v2.compute_proof_digest();
+    witness
+        .verify_proof(&proof_v2)
+        .expect("exact qualification signature");
+
+    let mut invalid_receipt = proof_v2.clone();
+    invalid_receipt.signature_verification_receipt_digest =
+        digest("different-verification-receipt");
+    invalid_receipt.proof_digest = invalid_receipt.compute_proof_digest();
+    assert_eq!(
+        witness.verify_proof(&invalid_receipt),
+        Err(LaneCContractError::DigestMismatch(
+            "compaction_signature_verification_receipt"
+        ))
+    );
+
+    let original = proof_v2.proof_digest;
+    proof_v2.evaluation_artifact_digest = digest("different-evaluation-artifact");
+    assert_ne!(proof_v2.compute_proof_digest(), original);
+    assert_eq!(
+        proof_v2.validate(),
+        Err(LaneCContractError::DigestMismatch("compaction_proof_v2"))
+    );
+
     assert_eq!(
         AuthorityPosture::try_from_flags(AuthorityFlagsV1 {
             runtime: true,
@@ -228,7 +310,7 @@ fn compact_checkpoint_and_proof_are_non_authoritative() {
 #[test]
 fn prompt_snapshot_and_delivery_observation_reject_stale_semantics() {
     let mut prompt = PromptRegistrySnapshotV1 {
-        revision: revision(4),
+        revision: revision(/*value*/ 4),
         registry_digest: digest("registry"),
         lifecycle_frontier: 10,
         revocation_frontier: 8,

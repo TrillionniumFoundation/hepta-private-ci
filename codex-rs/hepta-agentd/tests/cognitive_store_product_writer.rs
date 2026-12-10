@@ -155,12 +155,16 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
     let binding = WorkspaceBinding::new(workspace.clone(), &fleet_root)?;
     let manifest = AgentManifest::new(owner.clone(), binding, ResourceBudget::local_default())?;
     let record = registry.register(manifest)?;
-    registry.compare_and_transition(&owner, 0, AgentLifecycle::Starting)?;
+    registry.compare_and_transition(
+        &owner,
+        /*expected_generation*/ 0,
+        AgentLifecycle::Starting,
+    )?;
 
     let config = AgentdConfig::load(
         fleet_path,
         owner.clone(),
-        1,
+        /*spawn_generation*/ 1,
         record.layout.home_root().to_path_buf(),
         record.layout.run_root().to_path_buf(),
         record.layout.home_root().to_path_buf(),
@@ -173,8 +177,8 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
     let authority = ProductionAuthorityLease::from_verified_parts(
         owner.clone(),
         Sha256Digest::for_bytes(b"agentd-product-recovery-test-grant"),
-        13,
-        17,
+        /*authority_epoch*/ 13,
+        /*owner_epoch*/ 17,
         now_unix_seconds()?.saturating_add(300),
         ProductionAuthorityToken::from_verified_bytes(
             b"agentd-product-recovery-test-fence".to_vec(),
@@ -203,7 +207,7 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
         authority.clone(),
         Arc::clone(&verifier),
         "agentd-product-recovery-test",
-        1,
+        /*generation*/ 1,
     )
     .await?;
     let expected = predecessor.recovery_anchor().await?;
@@ -223,7 +227,7 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
         authority.clone(),
         Arc::clone(&verifier),
         "agentd-product-recovery-test",
-        1,
+        /*lease_generation*/ 1,
     )
     .await;
     let stale_error = stale.err().ok_or("pre-acquisition cut was accepted")?;
@@ -241,7 +245,7 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
         authority,
         Arc::clone(&verifier),
         "agentd-product-recovery-test",
-        1,
+        /*lease_generation*/ 1,
     )
     .await?;
     let recovered_anchor = host.writer().recovery_anchor().await?;
@@ -409,7 +413,7 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
         .correct_with_kg(
             &access,
             &written.write.memory.id.memory_id,
-            1,
+            /*expected_revision*/ 1,
             &correction_source,
             &correction,
             &KgFactSetDraft::default(),
@@ -436,7 +440,7 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
         .forget_with_kg(
             &access,
             &written.write.memory.id.memory_id,
-            2,
+            /*expected_revision*/ 2,
             &forget_source,
             &forget,
         )

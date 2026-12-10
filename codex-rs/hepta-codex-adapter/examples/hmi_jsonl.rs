@@ -125,7 +125,7 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
     let mut connection = HmiConnectionV1::connect(
         config.args()?,
         config.binding.clone(),
-        128,
+        /*event_capacity*/ 128,
         Duration::from_secs(10),
     )
     .await?;
@@ -210,7 +210,7 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
                     }
                     Command::Reconnect => {
                         if !submissions.is_empty() { output.emit(&connection.requests,json!({"type":"busy"})).await?; continue; }
-                        connection = connection.reconnect(config.args()?,128).await?;
+                        connection = connection.reconnect(config.args()?,/*event_capacity*/ 128).await?;
                         event_stream_ended = false;
                         output.emit(&connection.requests,json!({"type":"reattached","threadId":config.binding.thread_id,"replayedAudio":false})).await?;
                     }

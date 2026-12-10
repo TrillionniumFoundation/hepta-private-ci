@@ -11,11 +11,13 @@ use codex_hepta_types::FixedQ32;
 use codex_hepta_types::ProbabilityQ32;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
+use pretty_assertions::assert_eq;
 
 use crate::ClusterConfidencePlan;
 use crate::CrossFoldPartitionV1;
 use crate::EvaluationDirectionV1;
 use crate::HoldoutWriterFenceV1;
+use crate::IndependentEvaluationDispositionV1 as Disposition;
 use crate::MetricContractV1;
 use crate::OpeAction;
 use crate::OpePlan;
@@ -162,7 +164,7 @@ fn fixture() -> Fixture {
     let manifest = digest("final-holdout");
     let candidate_plan = temporal_plan("candidate-evaluation", objective);
     let baseline_plan = temporal_plan("baseline-evaluation", objective);
-    let cross_fold = CrossFoldPlanV1 {
+    let mut cross_fold = CrossFoldPlanV1 {
         plan_id: id("product-plan"),
         claim_scope: EvaluationClaimScopeV1::Qualification,
         candidate_id: id("candidate"),
@@ -299,6 +301,24 @@ fn fixture() -> Fixture {
             cluster_id: id(&format!("cluster-{index}")),
         });
     }
+    let final_fold = &mut cross_fold.folds[0];
+    final_fold.training_principals = training
+        .iter()
+        .map(|row| row.principal_lineage.clone())
+        .collect();
+    final_fold.training_episodes = training
+        .iter()
+        .map(|row| row.episode_lineage.clone())
+        .collect();
+    final_fold.training_windows = training.iter().map(|row| row.window_id.clone()).collect();
+    final_fold.holdout_principals = targets
+        .iter()
+        .map(|row| row.principal_lineage.clone())
+        .collect();
+    final_fold.holdout_episodes = targets
+        .iter()
+        .map(|row| row.episode_lineage.clone())
+        .collect();
     Fixture {
         cross_fold,
         roles,
@@ -502,7 +522,7 @@ fn product_runner_binds_estimator_receipts_and_persists_signed_decision() {
         &evidence,
         ProductTimingEvidenceV1::Qualification,
         &verifier,
-        50,
+        /*now*/ 50,
         &mut sink,
     ) {
         Ok(value) => value,
@@ -511,6 +531,33 @@ fn product_runner_binds_estimator_receipts_and_persists_signed_decision() {
     assert!(!qualified.evidence_digest.is_zero());
     assert_eq!(sink.persisted, vec![qualified.publication_digest]);
     assert!(!qualified.authority.grants_any());
+    assert!(qualified.validate_integrity().is_ok());
+
+    let mut changed_decision = qualified.clone();
+    changed_decision.decision.decision.evaluation_id = id("substituted-evaluation");
+    assert!(changed_decision.validate_integrity().is_err());
+
+    let mut changed_baseline = qualified.clone();
+    changed_baseline.decision.decision.baseline_id = id("substituted-baseline");
+    assert!(changed_baseline.validate_integrity().is_err());
+
+    let mut changed_disposition = qualified.clone();
+    let disposition = &mut changed_disposition.decision.decision.disposition;
+    *disposition = match *disposition {
+        Disposition::EligibleForIndependentSelection => Disposition::Ineligible,
+        Disposition::Ineligible | Disposition::InsufficientEvidence => {
+            Disposition::EligibleForIndependentSelection
+        }
+    };
+    assert!(changed_disposition.validate_integrity().is_err());
+
+    let mut changed_metrics = qualified.clone();
+    changed_metrics
+        .decision
+        .decision
+        .failed_metrics
+        .push(id("substituted-metric"));
+    assert!(changed_metrics.validate_integrity().is_err());
 
     let mut changed_generator = qualified;
     changed_generator.generator.principal_id = id("substituted-generator");
@@ -559,4 +606,159 @@ fn product_runner_never_releases_holdout_before_fenced_consumption() {
             .is_err()
     );
     assert_eq!(fixture.provider.release_count, 0);
+}
+
+#[test]
+fn product_runner_rejects_substitution_of_frozen_final_cohort() {
+    let mut rejected = Vec::new();
+    for change in [
+        "training principal",
+        "training episode",
+        "training window",
+        "holdout principal",
+        "holdout episode",
+        "holdout window",
+        "removed target",
+    ] {
+        let mut fixture = fixture();
+        let frozen = freeze_product_evaluation_plan_v1(
+            fixture.cross_fold,
+            fixture.roles,
+            fixture.sources,
+            &fixture.candidate_plan,
+            &fixture.baseline_plan,
+        )
+        .expect("frozen original cohort");
+        let inputs = fixture.provider.inputs.as_mut().expect("unreleased data");
+        match change {
+            "training principal" => {
+                inputs.training[0].principal_lineage = id("substitute-principal")
+            }
+            "training episode" => inputs.training[0].episode_lineage = id("substitute-episode"),
+            "training window" => inputs.training[0].window_id = id("substitute-window"),
+            "holdout principal" => inputs.targets[0].principal_lineage = id("substitute-principal"),
+            "holdout episode" => inputs.targets[0].episode_lineage = id("substitute-episode"),
+            "holdout window" => inputs.targets[0].window_id = id("substitute-window"),
+            "removed target" => {
+                inputs.targets.remove(/*index*/ 0);
+                inputs.candidate_observations.remove(/*index*/ 0);
+                inputs.baseline_observations.remove(/*index*/ 0);
+                inputs.assignments.remove(/*index*/ 0);
+            }
+            _ => unreachable!("enumerated mutation"),
+        }
+        let owner = FencedFinalHoldoutOwnerV1::initialize(
+            MemoryCas::default(),
+            digest("cohort-regression-owner"),
+            HoldoutWriterFenceV1 {
+                owner_id: id("evaluation-owner"),
+                generation: 1,
+                lease_digest: digest("cohort-regression-lease"),
+            },
+        )
+        .expect("fresh fenced owner");
+        let mut runner = ProductEvaluationRunnerV1::new(owner);
+        let result = runner.evaluate_temporal_comparison(
+            &frozen,
+            &fixture.candidate_plan,
+            &fixture.baseline_plan,
+            &mut fixture.provider,
+        );
+        eprintln!(
+            "cohort_mutation={change}; frozen_plan={:?}; result={:?}",
+            frozen.frozen_plan.plan_digest,
+            result.as_ref().map(|receipt| receipt.execution_digest)
+        );
+        rejected.push(result.is_err());
+        assert_eq!(fixture.provider.release_count, 1);
+    }
+    assert_eq!(rejected, vec![true; 7]);
+}
+
+#[test]
+fn product_runner_accepts_reordered_frozen_cohort() {
+    let mut fixture = fixture();
+    for fold in &mut fixture.cross_fold.folds {
+        fold.training_principals.reverse();
+        fold.training_episodes.reverse();
+        fold.training_windows.reverse();
+        fold.holdout_principals.reverse();
+        fold.holdout_episodes.reverse();
+        fold.holdout_windows.reverse();
+    }
+    let frozen = freeze_product_evaluation_plan_v1(
+        fixture.cross_fold,
+        fixture.roles,
+        fixture.sources,
+        &fixture.candidate_plan,
+        &fixture.baseline_plan,
+    )
+    .expect("frozen reordered cohort");
+    let inputs = fixture.provider.inputs.as_mut().expect("unreleased data");
+    inputs.training.reverse();
+    inputs.targets.reverse();
+    inputs.candidate_observations.reverse();
+    inputs.baseline_observations.reverse();
+    inputs.assignments.reverse();
+    let owner = FencedFinalHoldoutOwnerV1::initialize(
+        MemoryCas::default(),
+        digest("reordered-cohort-owner"),
+        HoldoutWriterFenceV1 {
+            owner_id: id("evaluation-owner"),
+            generation: 1,
+            lease_digest: digest("reordered-cohort-lease"),
+        },
+    )
+    .expect("fresh fenced owner");
+    let result = ProductEvaluationRunnerV1::new(owner).evaluate_temporal_comparison(
+        &frozen,
+        &fixture.candidate_plan,
+        &fixture.baseline_plan,
+        &mut fixture.provider,
+    );
+    assert!(result.is_ok(), "{result:?}");
+}
+
+#[test]
+fn product_freeze_rejects_a_multiwindow_final_fold() {
+    let mut fixture = fixture();
+    fixture.cross_fold.folds[0]
+        .holdout_windows
+        .push(id("third-window"));
+    let result = freeze_product_evaluation_plan_v1(
+        fixture.cross_fold,
+        fixture.roles,
+        fixture.sources,
+        &fixture.candidate_plan,
+        &fixture.baseline_plan,
+    );
+    assert!(matches!(
+        result,
+        Err(ProductEvaluationError::Binding(
+            "final holdout cohort window"
+        ))
+    ));
+}
+
+#[test]
+fn product_cohort_respects_the_existing_temporal_row_limit() {
+    let mut fixture = fixture();
+    let frozen = freeze_product_evaluation_plan_v1(
+        fixture.cross_fold,
+        fixture.roles,
+        fixture.sources,
+        &fixture.candidate_plan,
+        &fixture.baseline_plan,
+    )
+    .expect("frozen product cohort");
+    let inputs = fixture.provider.inputs.as_mut().expect("unreleased data");
+    inputs
+        .training
+        .resize(MAX_TEMPORAL_ROWS + 1, inputs.training[0].clone());
+    assert!(matches!(
+        validate_released_inputs(&frozen, inputs),
+        Err(ProductEvaluationError::Temporal(
+            TemporalEvaluationError::Fold(crate::TemporalFoldError::RowLimit)
+        ))
+    ));
 }

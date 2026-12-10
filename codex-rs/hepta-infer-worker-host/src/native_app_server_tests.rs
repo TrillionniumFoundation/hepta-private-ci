@@ -18,7 +18,7 @@ fn binding() -> CodexTurnBinding {
             deadline_ms: 10_000,
             app_server_binding: Some(AppServerRequestBinding {
                 source_admission_digest: Digest32::of_bytes(b"test-durable-admission"),
-                agent_generation: Generation::new(1).unwrap(),
+                agent_generation: Generation::new(/*value*/ 1).unwrap(),
                 session_id: StableId::new("session-a").unwrap(),
                 client_user_message_id: StableId::new("message-a").unwrap(),
                 user_input_digest: Digest32::of_bytes(b"test-user-input"),
@@ -35,7 +35,7 @@ fn binding() -> CodexTurnBinding {
 fn observed(notification: ServerNotification) -> RemoteAppServerObservedEvent {
     RemoteAppServerObservedEvent::from_test_event(
         AppServerEvent::ServerNotification(Box::new(notification)),
-        7,
+        /*connection_id*/ 7,
         Some("test-app-server".to_string()),
         Some("/home/agent".to_string()),
     )
@@ -46,7 +46,12 @@ fn observe_for_test(
     notification: ServerNotification,
 ) -> std::result::Result<bool, String> {
     let binding = binding();
-    observe_event(output, &observed(notification), &binding)
+    observe_event(
+        output,
+        &observed(notification),
+        &binding,
+        &mut AgentMessageOutput::default(),
+    )
 }
 
 fn output() -> NativeRunOutput {
@@ -70,19 +75,35 @@ fn output() -> NativeRunOutput {
 fn native_turn_budget_cannot_be_extended_by_wall_clock_rollback() {
     let signed_deadline_ms = 10_000;
     assert_eq!(
-        remaining_budget(7_500, signed_deadline_ms, Duration::from_secs(1)),
+        remaining_budget(
+            /*wall_now_ms*/ 7_500,
+            signed_deadline_ms,
+            Duration::from_secs(1)
+        ),
         Duration::from_secs(1)
     );
     assert_eq!(
-        remaining_budget(7_500, signed_deadline_ms, Duration::ZERO),
+        remaining_budget(
+            /*wall_now_ms*/ 7_500,
+            signed_deadline_ms,
+            Duration::ZERO
+        ),
         Duration::ZERO
     );
     assert_eq!(
-        remaining_budget(9_750, signed_deadline_ms, Duration::from_secs(1)),
+        remaining_budget(
+            /*wall_now_ms*/ 9_750,
+            signed_deadline_ms,
+            Duration::from_secs(1)
+        ),
         Duration::from_millis(250)
     );
     assert_eq!(
-        remaining_budget(10_001, signed_deadline_ms, Duration::from_secs(1)),
+        remaining_budget(
+            /*wall_now_ms*/ 10_001,
+            signed_deadline_ms,
+            Duration::from_secs(1)
+        ),
         Duration::ZERO
     );
 }
@@ -197,6 +218,11 @@ fn only_the_bound_turn_can_complete_the_native_request() {
 #[test]
 fn output_is_observed_bounded_and_never_predeclares_success() {
     let mut output = output();
+    let mut messages = AgentMessageOutput::default();
+    let binding = binding();
+    let mut observe_message = |output: &mut NativeRunOutput, notification| {
+        observe_event(output, &observed(notification), &binding, &mut messages)
+    };
     let delta = |thread: &str, text: String| {
         ServerNotification::AgentMessageDelta(AgentMessageDeltaNotification {
             thread_id: thread.to_string(),
@@ -205,13 +231,11 @@ fn output_is_observed_bounded_and_never_predeclares_success() {
             delta: text,
         })
     };
-    observe_for_test(&mut output, delta("unrelated", "discard".to_string())).unwrap();
-    observe_for_test(&mut output, delta("thread-a", "model output".to_string())).unwrap();
+    observe_message(&mut output, delta("unrelated", "discard".to_string())).unwrap();
+    observe_message(&mut output, delta("thread-a", "model output".to_string())).unwrap();
     assert_eq!(output.output, "model output");
     assert_eq!(output.status, NativeRunStatus::Indeterminate);
-    assert!(
-        observe_for_test(&mut output, delta("thread-a", "x".repeat(MAX_OUTPUT_BYTES))).is_err()
-    );
+    assert!(observe_message(&mut output, delta("thread-a", "x".repeat(MAX_OUTPUT_BYTES))).is_err());
     assert_eq!(output.output, "model output");
     assert!(!output.terminal_observed);
 }
@@ -410,6 +434,53 @@ async fn owner_timeout_and_terminal_first_selection_cannot_authorize_success() {
 }
 
 #[tokio::test]
+async fn late_reconciliation_preserves_usage_and_durable_restrictions() {
+    let mut completed = output();
+    observe_for_test(
+        &mut completed,
+        terminal("thread-a", "turn-a", TurnStatus::Completed),
+    )
+    .unwrap();
+    let mut previous = output();
+    previous.observed_output_tokens = Some(19);
+    previous.boundary_status = NativeBoundaryStatus::TimedOut;
+    previous.stop_reason = Some("request deadline elapsed".to_string());
+    let mut timed_out = completed.clone();
+    retain_reconciled_native_facts(&mut timed_out, Some(&previous));
+    verify_owner_health(
+        &mut timed_out,
+        async { Ok(ready_owner()) },
+        Instant::now() + RPC_TIMEOUT,
+    )
+    .await
+    .unwrap();
+    assert!(timed_out.terminal_observed);
+    assert_eq!(timed_out.status, NativeRunStatus::Completed);
+    assert_eq!(timed_out.observed_output_tokens, Some(19));
+    assert_eq!(timed_out.boundary_status, NativeBoundaryStatus::TimedOut);
+    assert_eq!(timed_out.stop_reason, previous.stop_reason);
+    assert!(!timed_out.succeeded());
+
+    previous.boundary_status = NativeBoundaryStatus::Quarantined;
+    previous.owner_authority = NativeOwnerAuthority::Lost {
+        reason: "original owner was fenced".to_string(),
+    };
+    retain_reconciled_native_facts(&mut completed, Some(&previous));
+    assert_eq!(
+        verify_owner_health(
+            &mut completed,
+            async { Ok(ready_owner()) },
+            Instant::now() + RPC_TIMEOUT,
+        )
+        .await,
+        Err("original owner was fenced".to_string())
+    );
+    assert_eq!(completed.owner_authority, previous.owner_authority);
+    assert_eq!(completed.boundary_status, NativeBoundaryStatus::Quarantined);
+    assert!(!completed.succeeded());
+}
+
+#[tokio::test]
 async fn success_requires_both_matching_completion_and_final_ready_owner() {
     let mut output = output();
     observe_for_test(
@@ -526,12 +597,12 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     let authority_directory = tempfile::tempdir()?;
     let (authorizer, issuer) = crate::final_use_authorizer::tests::independent_test_authorizer(
         authority_directory.path(),
-        4,
+        /*expected_claims*/ 4,
     )
     .await?;
     let capture = Arc::new(NativeTurnObservationOwnerV1::new(
         host.agent_id().clone(),
-        1,
+        /*generation*/ 1,
         MODEL.to_string(),
         NativeTurnCaptureCapacityV1 {
             maximum_records: 1,
@@ -548,7 +619,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     .with_turn_start_authorizer(Arc::new(authorizer))
     .with_observation_owner(Arc::clone(&capture))?;
     let journal = temporary.path().join("journal");
-    let mut durable = DurableInferenceControl::open(&journal, 8)
+    let mut durable = DurableInferenceControl::open(&journal, /*capacity*/ 8)
         .map_err(|error| format!("open physical worker journal: {error}"))?;
 
     let accepted = driver
@@ -757,7 +828,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     );
 
     drop(durable);
-    let mut reopened = DurableInferenceControl::open(&journal, 8)
+    let mut reopened = DurableInferenceControl::open(&journal, /*capacity*/ 8)
         .map_err(|error| format!("reopen journal after physical worker checks: {error}"))?;
     assert_eq!(
         reopened.native_record(ACCEPT_REQUEST_ID),
@@ -791,7 +862,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
                 maximum_in_flight: 1,
             },
             "a separately authorized second turn".into(),
-            None,
+            /*context_query*/ None,
             &CancellationToken::new(),
         )
         .await?;
@@ -814,7 +885,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
                 maximum_in_flight: 1,
             },
             "a separately authorized second turn".into(),
-            None,
+            /*context_query*/ None,
             &CancellationToken::new(),
         )
         .await?;
@@ -889,9 +960,9 @@ fn final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift() {
             &ready,
             Path::new("/tmp/hepta-app.sock"),
             Path::new("/tmp/hepta-app.sock"),
-            false,
-            99,
-            100,
+            /*cancelled*/ false,
+            /*now_ms*/ 99,
+            /*deadline_ms*/ 100,
         )
         .is_ok()
     );
@@ -903,9 +974,9 @@ fn final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift() {
             &fenced,
             Path::new("/tmp/hepta-app.sock"),
             Path::new("/tmp/hepta-app.sock"),
-            false,
-            99,
-            100,
+            /*cancelled*/ false,
+            /*now_ms*/ 99,
+            /*deadline_ms*/ 100,
         )
         .is_err()
     );
@@ -914,9 +985,9 @@ fn final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift() {
             &ready,
             Path::new("/tmp/hepta-app.sock"),
             Path::new("/tmp/other.sock"),
-            false,
-            99,
-            100,
+            /*cancelled*/ false,
+            /*now_ms*/ 99,
+            /*deadline_ms*/ 100,
         )
         .is_err()
     );
@@ -925,9 +996,9 @@ fn final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift() {
             &ready,
             Path::new("/tmp/hepta-app.sock"),
             Path::new("/tmp/hepta-app.sock"),
-            true,
-            99,
-            100,
+            /*cancelled*/ true,
+            /*now_ms*/ 99,
+            /*deadline_ms*/ 100,
         )
         .is_err()
     );
@@ -936,9 +1007,9 @@ fn final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift() {
             &ready,
             Path::new("/tmp/hepta-app.sock"),
             Path::new("/tmp/hepta-app.sock"),
-            false,
-            100,
-            100,
+            /*cancelled*/ false,
+            /*now_ms*/ 100,
+            /*deadline_ms*/ 100,
         )
         .is_err()
     );
@@ -946,3 +1017,6 @@ fn final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift() {
 
 #[path = "native_turn_capture_tests.rs"]
 mod capture_tests;
+
+#[path = "native_message_observation_tests.rs"]
+mod message_observation_tests;

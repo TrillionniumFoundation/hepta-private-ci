@@ -2,8 +2,8 @@
 //!
 //! The original V1 functions remain available. This additive surface rejects
 //! duplicate underlying evidence even when callers relabel samples, and uses
-//! the artifact's canonical cell ordering for binary lookup after an O(n)
-//! validation on every call. Use LoadedTabularOperatorV1 for once-validated
+//! the artifact's canonical cell ordering for binary lookup after bounded
+//! structural validation on every call. Use LoadedTabularOperatorV1 for once-validated
 //! persisted candidates and O(log n) repeated lookups.
 
 use std::error::Error as StdError;
@@ -18,6 +18,7 @@ use crate::TabularOperatorPredictionV1;
 use crate::WorkControlV1;
 use crate::fit_tabular_operator;
 use crate::fit_tabular_operator_controlled_v3;
+use crate::learned::validate_tabular_artifact;
 
 pub fn fit_tabular_operator_strict_v2(
     plan: TabularOperatorPlanV1,
@@ -57,12 +58,8 @@ pub fn predict_tabular_operator_indexed_v2(
     sensor_id: &StableId,
     action_id: &StableId,
 ) -> Result<TabularOperatorPredictionV1, StrictLearnedOperatorError> {
-    if artifact.cells.windows(2).any(|adjacent| {
-        (&adjacent[0].sensor_id, &adjacent[0].action_id)
-            >= (&adjacent[1].sensor_id, &adjacent[1].action_id)
-    }) {
-        return Err(StrictLearnedOperatorError::NonCanonicalArtifact);
-    }
+    validate_tabular_artifact(artifact)
+        .map_err(|_| StrictLearnedOperatorError::NonCanonicalArtifact)?;
     let index = artifact
         .cells
         .binary_search_by(|cell| (&cell.sensor_id, &cell.action_id).cmp(&(sensor_id, action_id)))
@@ -130,7 +127,7 @@ mod tests {
         TabularOperatorPlanV1 {
             artifact_id: id("artifact"),
             producer_id: id("producer"),
-            generation: Generation::new(1).expect("valid generation"),
+            generation: Generation::new(/*value*/ 1).expect("valid generation"),
             objective_digest: digest("objective"),
             dataset_digest: digest("dataset"),
             sensor_core_digest: digest("sensor-core"),
@@ -139,10 +136,10 @@ mod tests {
             sensor_ids: vec![id("sensor-b"), id("sensor-a")],
             action_ids: vec![id("action-b"), id("action-a")],
             samples: vec![
-                sample("s-aa", "sensor-a", "action-a", 10, "e-aa"),
-                sample("s-ab", "sensor-a", "action-b", 20, "e-ab"),
-                sample("s-ba", "sensor-b", "action-a", 30, "e-ba"),
-                sample("s-bb", "sensor-b", "action-b", 40, "e-bb"),
+                sample("s-aa", "sensor-a", "action-a", /*value*/ 10, "e-aa"),
+                sample("s-ab", "sensor-a", "action-b", /*value*/ 20, "e-ab"),
+                sample("s-ba", "sensor-b", "action-a", /*value*/ 30, "e-ba"),
+                sample("s-bb", "sensor-b", "action-b", /*value*/ 40, "e-bb"),
             ],
         }
     }
@@ -175,7 +172,10 @@ mod tests {
 
     #[test]
     fn op_05_controlled_fit_honors_cancellation() {
-        let (control, cancellation) = crate::WorkControlV1::new(1_000, 100).unwrap();
+        let (control, cancellation) = crate::WorkControlV1::new(
+            /*max_duration_millis*/ 1_000, /*max_operations*/ 100,
+        )
+        .unwrap();
         cancellation.cancel();
         assert!(matches!(
             fit_tabular_operator_strict_controlled_v3(plan(), &control),
@@ -191,7 +191,7 @@ mod tests {
         let prediction =
             predict_tabular_operator_indexed_v2(&artifact, &id("sensor-b"), &id("action-a"))
                 .expect("supported cell");
-        assert_eq!(prediction.value, FixedQ32::from_raw(30));
+        assert_eq!(prediction.value, FixedQ32::from_raw(/*raw*/ 30));
         assert!(prediction.synthetic);
         assert!(!prediction.authority.grants_any());
     }

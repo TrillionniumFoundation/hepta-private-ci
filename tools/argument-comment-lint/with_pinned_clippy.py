@@ -43,6 +43,7 @@ def git_environment(environment: dict[str, str], mirror: Path | None = None) -> 
     ]
     if mirror is not None:
         entries.append((f"url.{mirror.resolve().as_uri()}.insteadOf", CLIPPY_URL))
+        child["DYLINT_CLIPPY_REPO"] = str(mirror.resolve())
     child.update(
         GIT_CONFIG_NOSYSTEM="1",
         GIT_CONFIG_GLOBAL=os.devnull,
@@ -69,14 +70,14 @@ def prepare_mirror(
         return completed.stdout.strip()
 
     git("init", "--bare", "--quiet", str(mirror))
-    # Dylint 5.0.0 hardcodes this local name. It is an alias for the manifest's
-    # immutable commit, never a claim that upstream still has a master branch.
-    git("-C", str(mirror), "symbolic-ref", "HEAD", "refs/heads/master")
+    # Dylint 6.3.2 uses this local name. It is an alias for the manifest's
+    # immutable commit, never a claim that upstream main still points at this revision.
+    git("-C", str(mirror), "symbolic-ref", "HEAD", "refs/heads/main")
     git(
         "-C", str(mirror), "fetch", "--quiet", "--no-tags", source,
-        f"{revision}:refs/heads/master",
+        f"{revision}:refs/heads/main",
     )
-    if git("-C", str(mirror), "rev-parse", "refs/heads/master") != revision:
+    if git("-C", str(mirror), "rev-parse", "refs/heads/main") != revision:
         raise ValueError("the Clippy mirror does not match the pinned commit")
     if git("-C", str(mirror), "rev-parse", "--is-shallow-repository") != "false":
         raise ValueError("Dylint's historical channel lookup requires complete ancestry")
@@ -85,18 +86,22 @@ def prepare_mirror(
         raise ValueError("the pinned Clippy commit uses a different nightly")
 
 
-def main(argv: list[str]) -> int:
-    if not argv or argv[0] != "--" or len(argv) == 1:
-        raise ValueError("usage: with_pinned_clippy.py -- ORIGINAL_COMMAND [ARG ...]")
+def run_command_with_pinned_clippy(command: list[str], environment: dict[str, str]) -> int:
     revision, channel = pinned_inputs(Path(__file__).resolve().parent)
     # Keep the mirror alive until the original command and its Dylint build
     # finish. No checkout, lockfile, Rust flags, test selector or tool is changed.
     with tempfile.TemporaryDirectory(prefix="dylint-pinned-clippy-") as temporary:
         mirror = Path(temporary) / "clippy.git"
-        prepare_mirror(CLIPPY_URL, revision, channel, mirror, dict(os.environ))
+        prepare_mirror(CLIPPY_URL, revision, channel, mirror, environment)
         print(f"Dylint Clippy input: {revision} ({channel})", flush=True)
-        completed = subprocess.run(argv[1:], env=git_environment(dict(os.environ), mirror))
+        completed = subprocess.run(command, env=git_environment(environment, mirror))
         return completed.returncode
+
+
+def main(argv: list[str]) -> int:
+    if not argv or argv[0] != "--" or len(argv) == 1:
+        raise ValueError("usage: with_pinned_clippy.py -- ORIGINAL_COMMAND [ARG ...]")
+    return run_command_with_pinned_clippy(argv[1:], dict(os.environ))
 
 
 if __name__ == "__main__":

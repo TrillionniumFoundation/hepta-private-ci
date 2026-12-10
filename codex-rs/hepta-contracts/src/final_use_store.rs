@@ -75,6 +75,7 @@ struct StoredV3 {
 enum StoreTrust {
     SingleKey([u8; 32]),
     IssuerKeyRing([u8; 32]),
+    ControlledProfileV1([u8; 32]),
 }
 
 pub(super) struct Store {
@@ -96,7 +97,7 @@ impl Store {
             signer_id,
             StoreTrust::SingleKey(verifying_key),
             initial,
-            true,
+            /*allow_startup_head_advance*/ true,
         )
     }
 
@@ -111,7 +112,7 @@ impl Store {
             signer_id,
             StoreTrust::SingleKey(verifying_key),
             initial,
-            false,
+            /*allow_startup_head_advance*/ false,
         )
     }
 
@@ -126,7 +127,22 @@ impl Store {
             signer_id,
             StoreTrust::IssuerKeyRing(issuer_trust_sha256),
             initial,
-            false,
+            /*allow_startup_head_advance*/ false,
+        )
+    }
+
+    pub(super) fn open_control_profile_exact(
+        root: &Path,
+        signer_id: &str,
+        profile_sha256: [u8; 32],
+        initial: FinalUseRevocations,
+    ) -> Result<(Self, State), FinalUseError> {
+        Self::open_inner(
+            root,
+            signer_id,
+            StoreTrust::ControlledProfileV1(profile_sha256),
+            initial,
+            /*allow_startup_head_advance*/ false,
         )
     }
 

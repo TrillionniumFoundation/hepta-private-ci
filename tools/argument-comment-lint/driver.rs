@@ -6,11 +6,12 @@ extern crate rustc_interface;
 use std::env;
 use std::ffi::OsString;
 use std::path::Path;
+use std::process::ExitCode;
 
-fn main() {
+fn main() -> ExitCode {
     let mut callbacks = Callbacks;
     let args = rustc_args(env::args_os().skip(1).collect());
-    rustc_driver::run_compiler(&args, &mut callbacks);
+    rustc_driver::catch_with_exit_code(|| rustc_driver::run_compiler(&args, &mut callbacks))
 }
 
 struct Callbacks;

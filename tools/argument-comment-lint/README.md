@@ -59,11 +59,11 @@ create_openai_url(None, 3);
 Install the required tooling once:
 
 ```bash
-cargo install --locked cargo-dylint dylint-link
-rustup toolchain install nightly-2025-09-18 \
+rustup toolchain install nightly-2026-04-16 \
   --component llvm-tools-preview \
   --component rustc-dev \
   --component rust-src
+cargo +nightly-2026-04-16 install --locked --version 6.3.2 cargo-dylint dylint-link
 ```
 
 Run the lint crate tests:
@@ -82,7 +82,7 @@ The package is not a full Rust toolchain. Running the prebuilt path still
 requires the pinned nightly toolchain to be installed via `rustup`:
 
 ```bash
-rustup toolchain install nightly-2025-09-18 \
+rustup toolchain install nightly-2026-04-16 \
   --component llvm-tools-preview \
   --component rustc-dev \
   --component rust-src
@@ -91,6 +91,10 @@ rustup toolchain install nightly-2025-09-18 \
 The checked-in DotSlash file lives at `tools/argument-comment-lint/argument-comment-lint`.
 `run-prebuilt-linter.py` resolves that file via `dotslash` and is the path used by
 targeted package runs such as `just argument-comment-lint -p codex-core`.
+When the published library uses an older nightly than the checked-in lint, the
+wrapper builds the checked-in source with the pinned tooling above. This keeps
+targeted runs on the same toolchain as the Bazel checks until a matching release
+artifact is published.
 Repo-wide runs now go through a native Bazel aspect that invokes a custom
 `rustc_driver` and reuses Bazel-managed Rust dependency metadata instead of
 spawning `cargo dylint` once per crate. The source-build path remains available
@@ -104,7 +108,7 @@ argument-comment-lint/
     argument-comment-lint
     cargo-dylint
   lib/
-    libargument_comment_lint@nightly-2025-09-18-<target>.dylib|so
+    libargument_comment_lint@nightly-2026-04-16-<target>.dylib|so
 ```
 
 On Windows the same layout is published as a `.zip`, with `.exe` and `.dll`
@@ -113,7 +117,7 @@ filenames instead.
 DotSlash resolves the package entrypoint to `argument-comment-lint/bin/argument-comment-lint`
 (or `.exe` on Windows). That runner finds the sibling bundled `cargo-dylint`
 binary and the single packaged Dylint library under `lib/`, normalizes the
-host-qualified nightly filename to the plain `nightly-2025-09-18` channel when
+host-qualified nightly filename to the plain `nightly-2026-04-16` channel when
 needed, and then invokes `cargo-dylint dylint --lib-path <that-library>` with
 the repo's default `DYLINT_RUSTFLAGS` and `CARGO_INCREMENTAL=0` settings.
 

@@ -141,7 +141,7 @@ async fn attestation_generate_round_trip_adds_header_to_responses_websocket_hand
     .await??;
     timeout(
         DEFAULT_READ_TIMEOUT,
-        websocket_server.wait_for_request(0, 0),
+        websocket_server.wait_for_request(/*connection_index*/ 0, /*request_index*/ 0),
     )
     .await?;
 

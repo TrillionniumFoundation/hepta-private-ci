@@ -49,7 +49,7 @@ fn id(s: &str) -> StableId {
 }
 
 fn generation() -> Generation {
-    Generation::new(1).expect("generation")
+    Generation::new(/*value*/ 1).expect("generation")
 }
 
 fn scope() -> Digest32 {
@@ -88,7 +88,13 @@ fn heads() -> Vec<NeuronBatchHeadV1> {
 }
 
 fn plan() -> NeuronMicrobatchPlanV1 {
-    NeuronMicrobatchPlanV1::freeze(id("worker.1"), snapshot(), 2_000, heads()).expect("plan")
+    NeuronMicrobatchPlanV1::freeze(
+        id("worker.1"),
+        snapshot(),
+        /*deadline_unix_ms*/ 2_000,
+        heads(),
+    )
+    .expect("plan")
 }
 
 fn make_worker(fixture: &Fixture) -> NeuronMicrobatchWorkerV1 {
@@ -125,7 +131,7 @@ fn reference_worker_executes_exactly_one_batch_and_commits_metrics() {
     let plan = plan();
     let result = worker
         .run_reference(
-            1_000,
+            /*now_unix_ms*/ 1_000,
             &plan,
             &mut backend,
             NeuronHostResourceSampleV1::default(),
@@ -137,7 +143,7 @@ fn reference_worker_executes_exactly_one_batch_and_commits_metrics() {
     assert!(!result.authority.grants_any());
     assert!(matches!(
         worker.run_reference(
-            1_000,
+            /*now_unix_ms*/ 1_000,
             &plan,
             &mut backend,
             NeuronHostResourceSampleV1::default()
@@ -150,7 +156,7 @@ fn reference_worker_executes_exactly_one_batch_and_commits_metrics() {
     let mut after_restart_backend = ReferenceNeuronBatchBackendV1::default();
     assert!(matches!(
         reopened.run_reference(
-            1_000,
+            /*now_unix_ms*/ 1_000,
             &plan,
             &mut after_restart_backend,
             NeuronHostResourceSampleV1::default()
@@ -168,7 +174,7 @@ fn rejects_generation_deadline_and_duplicate_reservations_before_backend() {
     let p = plan();
     assert!(matches!(
         worker.run_reference(
-            2_000,
+            /*now_unix_ms*/ 2_000,
             &p,
             &mut backend,
             NeuronHostResourceSampleV1::default()
@@ -179,19 +185,28 @@ fn rejects_generation_deadline_and_duplicate_reservations_before_backend() {
     let mut duplicate = heads();
     duplicate[1].reservation_id = duplicate[0].reservation_id.clone();
     assert!(matches!(
-        NeuronMicrobatchPlanV1::freeze(id("worker.1"), snapshot(), 3_000, duplicate),
+        NeuronMicrobatchPlanV1::freeze(
+            id("worker.1"),
+            snapshot(),
+            /*deadline_unix_ms*/ 3_000,
+            duplicate
+        ),
         Err(NeuronMicrobatchErrorV1::DuplicateReservation)
     ));
     let mut other_identity = snapshot().identity().clone();
-    other_identity.generation = Generation::new(2).expect("gen2");
+    other_identity.generation = Generation::new(/*value*/ 2).expect("gen2");
     let different = NeuronFrozenFeatureV1::freeze(other_identity, vec![11, 22, 33])
         .expect("new generation snapshot");
-    let alternate =
-        NeuronMicrobatchPlanV1::freeze(id("worker.1"), Arc::new(different), 3_000, heads())
-            .expect("plan");
+    let alternate = NeuronMicrobatchPlanV1::freeze(
+        id("worker.1"),
+        Arc::new(different),
+        /*deadline_unix_ms*/ 3_000,
+        heads(),
+    )
+    .expect("plan");
     assert!(matches!(
         worker.run_reference(
-            1_000,
+            /*now_unix_ms*/ 1_000,
             &alternate,
             &mut backend,
             NeuronHostResourceSampleV1::default()
@@ -234,7 +249,7 @@ fn adversarial_backend_reordering_fails_closed_and_never_commits_metric() {
     let p = plan();
     assert!(matches!(
         worker.execute(
-            1_000,
+            /*now_unix_ms*/ 1_000,
             &p,
             &mut backend,
             NeuronHostResourceSampleV1::default()
@@ -244,7 +259,7 @@ fn adversarial_backend_reordering_fails_closed_and_never_commits_metric() {
     assert_eq!(backend.invocations, 1);
     assert!(matches!(
         worker.execute(
-            1_000,
+            /*now_unix_ms*/ 1_000,
             &p,
             &mut backend,
             NeuronHostResourceSampleV1::default()
@@ -257,7 +272,7 @@ fn adversarial_backend_reordering_fails_closed_and_never_commits_metric() {
     assert_eq!(
         reopened
             .run_reference(
-                1_000,
+                /*now_unix_ms*/ 1_000,
                 &p,
                 &mut fixture_backend,
                 NeuronHostResourceSampleV1::default()
@@ -595,7 +610,7 @@ fn backend_output_extremes_fail_closed_without_metrics_ack() {
         let frozen = plan();
         assert!(matches!(
             worker.execute(
-                1_000,
+                /*now_unix_ms*/ 1_000,
                 &frozen,
                 &mut backend,
                 NeuronHostResourceSampleV1::default(),
@@ -606,7 +621,7 @@ fn backend_output_extremes_fail_closed_without_metrics_ack() {
         assert_eq!(worker.metrics.recorded_sequence(), 0);
         assert!(matches!(
             worker.execute(
-                1_000,
+                /*now_unix_ms*/ 1_000,
                 &frozen,
                 &mut backend,
                 NeuronHostResourceSampleV1::default(),
@@ -623,14 +638,15 @@ fn full_metrics_wal_rejects_batch_before_backend() {
     let mut metrics = NeuronMetricsGroupCommitWriterV1::open(fixture.open(), scope(), generation())
         .expect("metrics");
     let mut sequence = 0_u64;
+    let execution_digest = Digest32::of_bytes(b"capacity-test-observed-execution");
     // Fill the real ledger through its public, durable group-append API.
-    // Large groups keep fsync bounded; single events fill the final tail.
-    for group_size in [256_usize, 1] {
+    // Descending groups fill the same production limit without one fsync per tail event.
+    for group_size in [256_usize, 128, 64, 32, 16, 8, 4, 2, 1] {
         loop {
             let events = (0..group_size)
                 .map(|index| NeuronBatchMetricV1 {
                     plan_digest: Digest32::of_bytes(&(sequence + index as u64 + 1).to_be_bytes()),
-                    execution_digest: Digest32::of_bytes(b"capacity-test-observed-execution"),
+                    execution_digest,
                     request_count: 1,
                     elapsed_micros: 1,
                     observed_cpu_micros: 0,
@@ -656,7 +672,7 @@ fn full_metrics_wal_rejects_batch_before_backend() {
     // Release the ledger lock before reading the raw fixture through another handle.
     drop(metrics);
     let length_before = std::fs::metadata(&fixture.0).expect("metadata").len();
-    let digest_before = Digest32::of_bytes(&std::fs::read(&fixture.0).expect("durable bytes"));
+    let bytes_before = std::fs::read(&fixture.0).expect("durable bytes");
     let metrics = NeuronMetricsGroupCommitWriterV1::open(fixture.open(), scope(), generation())
         .expect("reopen metrics");
     assert_eq!(metrics.recorded_sequence(), sequence);
@@ -664,7 +680,7 @@ fn full_metrics_wal_rejects_batch_before_backend() {
         .expect("worker");
     let mut backend = ReferenceNeuronBatchBackendV1::default();
     let rejected = worker.run_reference(
-        1_000,
+        /*now_unix_ms*/ 1_000,
         &plan(),
         &mut backend,
         NeuronHostResourceSampleV1::default(),
@@ -694,8 +710,8 @@ fn full_metrics_wal_rejects_batch_before_backend() {
         std::fs::metadata(&fixture.0).expect("metadata").len(),
         length_before
     );
-    assert_eq!(
-        Digest32::of_bytes(&std::fs::read(&fixture.0).expect("durable bytes")),
-        digest_before,
+    assert!(
+        std::fs::read(&fixture.0).expect("durable bytes") == bytes_before,
+        "capacity denial changed durable ledger bytes"
     );
 }

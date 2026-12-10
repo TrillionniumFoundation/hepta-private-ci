@@ -5,7 +5,7 @@ use super::*;
 fn observed() -> ObservedContextV1<'static> {
     ObservedContextV1 {
         owner_id: StableId::new("actual-state-owner").expect("owner id"),
-        body_generation: Generation::new(7).expect("owner generation"),
+        body_generation: Generation::new(/*value*/ 7).expect("owner generation"),
         source_snapshot_digest: Digest32::of_bytes(b"canonical-read-cut"),
         read_digest: Digest32::of_bytes(b"verified-read"),
         verified_item_count: 2,
@@ -72,7 +72,7 @@ fn receipt_binds_actual_bytes_source_and_generation() {
     let mut source = observed();
     source.source_snapshot_digest = Digest32::of_bytes(b"other-read-cut");
     let mut generation = observed();
-    generation.body_generation = Generation::new(8).expect("next generation");
+    generation.body_generation = Generation::new(/*value*/ 8).expect("next generation");
     for changed in [bytes, source, generation] {
         let changed = plan_observed_context(changed).expect("changed plan");
         assert_ne!(

@@ -1,0 +1,90 @@
+{
+  "raw_members": 59,
+  "source_blobs_verified": 6,
+  "final": {
+    "tests": 125,
+    "passed": 125,
+    "failed": 0,
+    "skipped": 0,
+    "retries": 0,
+    "slow": 1,
+    "test_seconds": 49.734,
+    "capacity_test_seconds": 48.607,
+    "watchdog_seconds": 60,
+    "commands": [
+      {
+        "stage": "capacity-fmt",
+        "command": [
+          "just",
+          "fmt"
+        ],
+        "exit": 0,
+        "seconds": 0.7,
+        "started_at_utc": "2026-12-09T13:42:37.999809+00:00",
+        "finished_at_utc": "2026-12-09T13:42:38.717406+00:00",
+        "test_blob": "1dd5daad1fd3d869d0f1a7e629b16317c5f94f99",
+        "production_blob": "c91681bdfb117f01b2d4022ca747893baad1a2a8"
+      },
+      {
+        "stage": "capacity-clippy",
+        "command": [
+          "just",
+          "fix",
+          "--locked",
+          "-p",
+          "codex-hepta-infer-worker-host"
+        ],
+        "exit": 0,
+        "seconds": 17.3,
+        "started_at_utc": "2026-12-09T13:42:38.724672+00:00",
+        "finished_at_utc": "2026-12-09T13:42:56.032017+00:00",
+        "test_blob": "1dd5daad1fd3d869d0f1a7e629b16317c5f94f99",
+        "production_blob": "c91681bdfb117f01b2d4022ca747893baad1a2a8"
+      },
+      {
+        "stage": "capacity-full-lib",
+        "command": [
+          "just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-infer-worker-host",
+          "--lib",
+          "--test-threads",
+          "4",
+          "--retries",
+          "0"
+        ],
+        "exit": 0,
+        "seconds": 85.4,
+        "started_at_utc": "2026-12-09T13:42:56.040123+00:00",
+        "finished_at_utc": "2026-12-09T13:44:21.423656+00:00",
+        "test_blob": "1dd5daad1fd3d869d0f1a7e629b16317c5f94f99",
+        "production_blob": "c91681bdfb117f01b2d4022ca747893baad1a2a8"
+      }
+    ]
+  },
+  "pack": {
+    "tip": "2fb8273ec9ba868a6ae78ed5e09010cba23c19c3",
+    "source_tip": "d3eb3cc609791a5271a9e710ec13fc2a746119f6",
+    "native_fix_commit": "9dedcd65f6508fc8e8a7a999e2f581cdf0d8ebbd",
+    "red_commit": "1f413091c9f5569832426855188c182c52af3309",
+    "base": "9bd9a475a785db1b91e2c5ee7d7de59ed80f734b",
+    "pack": "/home/qian-qi/hepta-native-output-fix-20261209-60d150e3/native-output-object-validation.pack",
+    "pack_sha256": "0aa7c598a6d808792f5372e363be94197341c0a6f498acd8864fcd8c010406da",
+    "pack_bytes": 182372,
+    "evidence_files": 61,
+    "source_blobs": {
+      "codex-rs/hepta-infer-worker-host/src/native_app_server.rs": "c91681bdfb117f01b2d4022ca747893baad1a2a8",
+      "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs": "84e43b91b1099afd5b9c609f52ff7ed703ce45ad",
+      "codex-rs/hepta-infer-worker-host/src/native_message_observation_tests.rs": "b78f219496082d67041a6845e0b3fa9e59ec940f",
+      "codex-rs/hepta-infer-worker-host/src/native_output.rs": "f3c7823448ac27d9994587f33b69eacabdf2605c",
+      "codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs": "fb1ee596cfe57773d9e104c9314d1828e8a75b40",
+      "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs": "1dd5daad1fd3d869d0f1a7e629b16317c5f94f99"
+    },
+    "tree": "9573b585fe1f9317f8162f7faa9e788f805d0a4a",
+    "tracked_status": "M codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs",
+    "raw_evidence_bytes": 288558,
+    "local_pack": "/workspace/scratch/60d150e34ecd/audit-state/native-output/native-output-object-validation.pack"
+  }
+}

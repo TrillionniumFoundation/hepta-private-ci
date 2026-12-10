@@ -22,24 +22,29 @@ fn immutable_registry_resolves_exact_definition_and_numeric_profile() {
     let normalization = definition(
         RegistryKindV1::Normalization,
         "normalization:unit-range",
-        1,
+        /*version*/ 1,
         "clamp=none;scale=identity;range=-1..1",
     );
     let schema = definition(
         RegistryKindV1::Schema,
         "schema:numeric-signal",
-        1,
+        /*version*/ 1,
         "row-major;i64;rank<=4;elements<=4096",
     );
+    let schema_id = schema.id().clone();
     let profile = NumericProfileDefinitionV1::canonical(NumericProfileV1::HnmfPpmTowardZero)
         .unwrap_or_else(|error| panic!("numeric profile fixture: {error}"));
     let normalization_digest = normalization.digest();
     let registry = ContractRegistryV1::new_with_numeric_profiles(
-        vec![schema, normalization.clone()],
+        vec![schema.clone(), normalization.clone()],
         vec![profile.clone()],
     )
     .unwrap_or_else(|error| panic!("registry fixture: {error}"));
 
+    assert_eq!(
+        registry.resolve(RegistryKindV1::Schema, &schema_id, /*version*/ 1),
+        Some(&schema)
+    );
     assert_eq!(
         registry.require_normalization(normalization_digest),
         Ok(&normalization)
@@ -58,11 +63,16 @@ fn immutable_registry_resolves_exact_definition_and_numeric_profile() {
 
 #[test]
 fn registry_digest_is_insertion_order_independent_and_definition_sensitive() {
-    let left = definition(RegistryKindV1::Schema, "schema:a", 1, "field=a:u64");
+    let left = definition(
+        RegistryKindV1::Schema,
+        "schema:a",
+        /*version*/ 1,
+        "field=a:u64",
+    );
     let right = definition(
         RegistryKindV1::Normalization,
         "normalization:b",
-        1,
+        /*version*/ 1,
         "identity",
     );
     let p1 = NumericProfileDefinitionV1::canonical(NumericProfileV1::HnmfPpmTowardZero)
@@ -78,8 +88,86 @@ fn registry_digest_is_insertion_order_independent_and_definition_sensitive() {
         .unwrap_or_else(|error| panic!("second fixture: {error}"));
     assert_eq!(first.registry_digest(), second.registry_digest());
 
-    let changed = definition(RegistryKindV1::Schema, "schema:a", 2, "field=a:u64");
+    let expected = first
+        .registry_digest()
+        .unwrap_or_else(|error| panic!("cached registry digest: {error}"));
+    for _ in 0..128 {
+        assert_eq!(first.registry_digest(), Ok(expected));
+    }
+
+    let changed = definition(
+        RegistryKindV1::Schema,
+        "schema:a",
+        /*version*/ 2,
+        "field=a:u64",
+    );
     assert_ne!(changed.digest(), first.entries()[0].digest());
+}
+
+#[test]
+fn exact_identity_lookup_respects_kind_id_and_version_after_canonical_sorting() {
+    let schema_v2 = definition(
+        RegistryKindV1::Schema,
+        "schema:z",
+        /*version*/ 2,
+        "field=z:u64;v=2",
+    );
+    let schema_a = definition(
+        RegistryKindV1::Schema,
+        "schema:a",
+        /*version*/ 1,
+        "field=a:u64",
+    );
+    let schema_v1 = definition(
+        RegistryKindV1::Schema,
+        "schema:z",
+        /*version*/ 1,
+        "field=z:u64;v=1",
+    );
+    let normalization = definition(
+        RegistryKindV1::Normalization,
+        "normalization:z",
+        /*version*/ 1,
+        "identity",
+    );
+    let schema_z_id = schema_v1.id().clone();
+    let normalization_z_id = normalization.id().clone();
+    let registry = ContractRegistryV1::new(vec![
+        schema_v2.clone(),
+        normalization.clone(),
+        schema_a,
+        schema_v1.clone(),
+    ])
+    .unwrap_or_else(|error| panic!("registry fixture: {error}"));
+
+    assert_eq!(
+        registry.resolve(RegistryKindV1::Schema, &schema_z_id, /*version*/ 1),
+        Some(&schema_v1)
+    );
+    assert_eq!(
+        registry.resolve(RegistryKindV1::Schema, &schema_z_id, /*version*/ 2),
+        Some(&schema_v2)
+    );
+    assert_eq!(
+        registry.resolve(
+            RegistryKindV1::Normalization,
+            &normalization_z_id,
+            /*version*/ 1
+        ),
+        Some(&normalization)
+    );
+    assert_eq!(
+        registry.resolve(
+            RegistryKindV1::Normalization,
+            &schema_z_id,
+            /*version*/ 1
+        ),
+        None
+    );
+    assert_eq!(
+        registry.resolve(RegistryKindV1::Schema, &schema_z_id, /*version*/ 3),
+        None
+    );
 }
 
 #[test]
@@ -87,7 +175,7 @@ fn definition_kind_is_bound_to_identifier_namespace() {
     let wrong = StableId::new("normalization:a")
         .unwrap_or_else(|error| panic!("stable id fixture: {error}"));
     assert_eq!(
-        RegistryDefinitionV1::new(RegistryKindV1::Schema, wrong, 1, "x"),
+        RegistryDefinitionV1::new(RegistryKindV1::Schema, wrong, /*version*/ 1, "x"),
         Err(RegistryError::Identity(IdentityError::NonCanonical))
     );
 }
@@ -98,13 +186,18 @@ fn registry_rejects_duplicate_identity_profile_version_capacity_and_aggregate_by
         RegistryDefinitionV1::new(
             RegistryKindV1::Schema,
             id("schema:a", IdProfileV1::Schema),
-            0,
+            /*version*/ 0,
             "definition",
         ),
         Err(RegistryError::InvalidVersion)
     );
 
-    let entry = definition(RegistryKindV1::Schema, "schema:a", 1, "definition");
+    let entry = definition(
+        RegistryKindV1::Schema,
+        "schema:a",
+        /*version*/ 1,
+        "definition",
+    );
     assert_eq!(
         ContractRegistryV1::new(vec![entry.clone(), entry.clone()]),
         Err(RegistryError::DuplicateDefinition)
@@ -128,7 +221,7 @@ fn registry_rejects_duplicate_identity_profile_version_capacity_and_aggregate_by
         definitions.push(definition(
             RegistryKindV1::Schema,
             &format!("schema:item-{index}"),
-            1,
+            /*version*/ 1,
             &chunk,
         ));
     }

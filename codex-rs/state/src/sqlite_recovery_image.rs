@@ -27,7 +27,9 @@ impl SqliteConfig {
     /// and rollback-journal bytes are read from the retained descriptors into a
     /// bounded immutable bundle, the guard is revalidated, and only then are
     /// new files created. SHM is deliberately not copied: SQLite rebuilds it
-    /// from the copied database/WAL. The caller must open and authenticate the
+    /// from the copied database/WAL. The actual copied buffers must match the
+    /// bound digests, and the full retained set (including SHM) must separately
+    /// satisfy the guard's fingerprint budget. The caller must authenticate the
     /// copy against an independent current-cut witness before it can become an
     /// authoritative writer.
     pub fn materialize_identity_bound_recovery_copy(
@@ -43,9 +45,9 @@ impl SqliteConfig {
             use std::os::unix::fs::FileExt;
             use std::os::unix::fs::OpenOptionsExt;
 
-            const MAX_DATABASE_BYTES: u64 = 128 * 1024 * 1024;
-            const MAX_SIDECAR_BYTES: u64 = 128 * 1024 * 1024;
-            const MAX_BUNDLE_BYTES: u64 = 256 * 1024 * 1024;
+            const MAX_DATABASE_BYTES: u64 = super::content::MAX_FILE_BYTES;
+            const MAX_SIDECAR_BYTES: u64 = super::content::MAX_FILE_BYTES;
+            const MAX_BUNDLE_BYTES: u64 = super::content::MAX_COPY_BUNDLE_BYTES;
 
             if target.parent() != Some(self.home())
                 || target == guard.inner.database_path
@@ -76,6 +78,7 @@ impl SqliteConfig {
                         .read_exact_at(&mut bytes, 0)
                         .map_err(super::indeterminate)?;
                 }
+                object.verify_copied_bytes(&bytes)?;
                 Ok(bytes)
             }
 
@@ -85,12 +88,16 @@ impl SqliteConfig {
                 match object {
                     RetainedOptionalObject::Absent(_) => Ok(None),
                     RetainedOptionalObject::Present(object) => {
-                        retained_bytes(object, MAX_SIDECAR_BYTES, true).map(Some)
+                        retained_bytes(object, MAX_SIDECAR_BYTES, /*allow_empty*/ true).map(Some)
                     }
                 }
             }
 
-            let database = retained_bytes(&guard.inner.database, MAX_DATABASE_BYTES, false)?;
+            let database = retained_bytes(
+                &guard.inner.database,
+                MAX_DATABASE_BYTES,
+                /*allow_empty*/ false,
+            )?;
             let wal = optional_bytes(&guard.inner.sidecars[0])?;
             // sidecars[1] is SHM and is intentionally not copied.
             let journal = optional_bytes(&guard.inner.sidecars[2])?;
@@ -179,7 +186,7 @@ impl SqliteConfig {
             use std::os::unix::fs::FileExt;
             use std::sync::Arc;
 
-            guard.revalidate_for(self)?;
+            guard.revalidate_metadata_for(self)?;
             if guard
                 .inner
                 .sidecars
@@ -195,9 +202,12 @@ impl SqliteConfig {
                 .metadata()
                 .map_err(super::indeterminate)?
                 .len();
-            if !(100..=128 * 1024 * 1024).contains(&size) {
+            if !(100..=super::content::MAX_FILE_BYTES).contains(&size) {
                 return Err(SqliteRecoveryError::Indeterminate);
             }
+            // Keep the original size/sidecar rejection contract before asking
+            // an identity-only guard for bounded content qualification.
+            guard.revalidate_for(self)?;
             let mut bytes = vec![0; size as usize];
             guard
                 .inner
@@ -205,6 +215,7 @@ impl SqliteConfig {
                 .descriptor
                 .read_exact_at(&mut bytes, 0)
                 .map_err(super::indeterminate)?;
+            guard.inner.database.verify_copied_bytes(&bytes)?;
             guard.revalidate_for(self)?;
             if &bytes[..16] != b"SQLite format 3\0"
                 || !matches!((bytes[18], bytes[19]), (1, 1) | (2, 2))

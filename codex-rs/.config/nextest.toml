@@ -96,6 +96,17 @@ slow-timeout = { period = "45s", terminate-after = 2 }
 max-threads = 1
 
 [[profile.default.overrides]]
+# This capacity case acknowledges 10,000 individual FULL SQLite commits.
+# Reserve the global test pool so unrelated test I/O cannot contend with those
+# flushes. Keep every acknowledgement and assertion. The six-minute watchdog
+# accommodates measured real-disk runs; it is not a product latency SLO.
+filter = 'package(=codex-hepta-matrix-store) & binary(=durable_core) & test(=ten_thousand_deltas_are_bounded_and_final_is_exact)'
+test-group = 'hepta_durable_capacity'
+threads-required = "num-test-threads"
+slow-timeout = { period = "30s", terminate-after = 12 }
+retries = 0
+
+[[profile.default.overrides]]
 filter = 'package(codex-hepta-learning-ledger) & test(history_exceeds_v1_record_capacity_without_resetting_chain_or_limits)'
 test-group = 'hepta_durable_capacity'
 slow-timeout = { period = "30s", terminate-after = 6 }
@@ -114,3 +125,16 @@ filter = 'package(codex-hepta-operations) & test(growing_history_keeps_early_ide
 test-group = 'hepta_durable_capacity'
 slow-timeout = { period = "30s", terminate-after = 20 }
 retries = 0
+
+# The 256-instance workload registers real durable state and competes with
+# the paired-process fixture for the same filesystem and subprocess budget.
+[[profile.default.overrides]]
+filter = 'package(codex-hepta-supervisor) & test(qualifies_256_instances_fault_waves_and_global_lock_hol)'
+test-group = 'hepta_durable_capacity'
+slow-timeout = { period = "30s", terminate-after = 20 }
+retries = 0
+
+[[profile.default.overrides]]
+filter = 'package(codex-hepta-supervisor) & binary(paired_process_product)'
+test-group = 'hepta_durable_capacity'
+slow-timeout = { period = "30s", terminate-after = 6 }

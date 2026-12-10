@@ -1,5 +1,12 @@
 use std::fmt::Debug;
 
+pub(crate) fn artifact_test_dir() -> tempfile::TempDir {
+    tempfile::Builder::new()
+        .prefix("hepta-a-")
+        .tempdir()
+        .fixture("create isolated artifact test directory")
+}
+
 pub(crate) trait FixtureValue<T> {
     fn fixture(self, context: &str) -> T;
 }

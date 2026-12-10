@@ -13,12 +13,14 @@ import sys
 import tempfile
 from typing import MutableMapping, Sequence
 
+from with_pinned_clippy import run_command_with_pinned_clippy
+
 STRICT_LINTS = [
     "argument-comment-mismatch",
     "uncommented-anonymous-literal-argument",
 ]
 NOISE_LINT = "unknown_lints"
-TOOLCHAIN_CHANNEL = "nightly-2025-09-18"
+TOOLCHAIN_CHANNEL = "nightly-2026-04-16"
 
 _TARGET_SELECTION_ARGS = {
     "--all-targets",
@@ -178,13 +180,13 @@ def ensure_source_prerequisites(env: MutableMapping[str, str]) -> None:
         "cargo-dylint",
         "argument-comment-lint source wrapper requires cargo-dylint and dylint-link.\n"
         "Install them with:\n"
-        "  cargo install --locked cargo-dylint dylint-link",
+        f"  cargo +{TOOLCHAIN_CHANNEL} install --locked --version 6.3.2 cargo-dylint dylint-link",
     )
     require_command(
         "dylint-link",
         "argument-comment-lint source wrapper requires cargo-dylint and dylint-link.\n"
         "Install them with:\n"
-        "  cargo install --locked cargo-dylint dylint-link",
+        f"  cargo +{TOOLCHAIN_CHANNEL} install --locked --version 6.3.2 cargo-dylint dylint-link",
     )
     require_command(
         "rustup",
@@ -272,7 +274,12 @@ def normalize_packaged_library(package_entrypoint: Path) -> Path:
 
 def exec_command(command: Sequence[str], env: MutableMapping[str, str]) -> "Never":
     try:
-        completed = subprocess.run(list(command), env=dict(env), check=False)
-    except FileNotFoundError:
-        die(f"{command[0]} is required but was not found on PATH.")
-    raise SystemExit(completed.returncode)
+        exit_code = run_command_with_pinned_clippy(list(command), dict(env))
+    except FileNotFoundError as error:
+        die(f"{error.filename or command[0]} is required but was not found on PATH.")
+    except (KeyError, ValueError, subprocess.CalledProcessError) as error:
+        message = f"pinned Clippy preparation failed: {error}"
+        if isinstance(error, subprocess.CalledProcessError) and error.stderr:
+            message += f"\n{error.stderr[-8192:]}"
+        die(message)
+    raise SystemExit(exit_code)

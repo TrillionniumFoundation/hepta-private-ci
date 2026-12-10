@@ -3,11 +3,13 @@
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
 from with_pinned_clippy import CLIPPY_URL, git_environment, main, pinned_inputs, prepare_mirror
+from wrapper_common import exec_command, set_default_lint_env
 
 
 class PinnedClippyTests(unittest.TestCase):
@@ -36,7 +38,7 @@ class PinnedClippyTests(unittest.TestCase):
         self.git("-C", str(source), "commit", "--quiet", "-am", "new upstream main")
         return source, revision
 
-    def test_original_clone_and_master_lookup_resolve_the_pinned_commit(self):
+    def test_original_clone_and_main_lookup_resolve_the_pinned_commit(self):
         source, revision = self.source_history()
         head = self.git("-C", str(source), "rev-parse", "HEAD")
         mirror = self.root / "mirror.git"
@@ -44,7 +46,7 @@ class PinnedClippyTests(unittest.TestCase):
         clone = self.root / "dylint-clone"
         child = git_environment(self.env, mirror)
         self.git("clone", "--quiet", CLIPPY_URL, str(clone), env=child)
-        self.assertEqual(self.git("-C", str(clone), "rev-parse", "master"), revision)
+        self.assertEqual(self.git("-C", str(clone), "rev-parse", "main"), revision)
         self.assertEqual(self.git("-C", str(clone), "rev-parse", "HEAD"), revision)
         self.assertEqual(self.git("-C", str(source), "rev-parse", "HEAD"), head)
         self.assertNotEqual(head, revision)
@@ -84,6 +86,7 @@ class PinnedClippyTests(unittest.TestCase):
             "PATH": os.environ["PATH"], "KEEP_ME": "unchanged",
             "GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "credential.helper",
             "GIT_CONFIG_VALUE_0": "unexpected-helper",
+            "DYLINT_CLIPPY_REPO": "unexpected-source",
         }
         saved = original.copy()
         child = git_environment(original, self.root / "mirror.git")
@@ -93,6 +96,7 @@ class PinnedClippyTests(unittest.TestCase):
         self.assertNotIn("unexpected-helper", values)
         self.assertEqual(values[-1], CLIPPY_URL)
         self.assertEqual(child["GIT_CONFIG_GLOBAL"], os.devnull)
+        self.assertEqual(child["DYLINT_CLIPPY_REPO"], str((self.root / "mirror.git").resolve()))
 
     def test_original_command_arguments_and_failure_exit_are_preserved(self):
         command = ["cargo", "test", "--", "unchanged fixture"]
@@ -103,6 +107,44 @@ class PinnedClippyTests(unittest.TestCase):
         ):
             self.assertEqual(main(["--", *command]), 37)
         self.assertEqual(run.call_args.args[0], command)
+
+    def test_local_lint_entrypoint_supports_main_only_upstream_and_preserves_policy(self):
+        source, revision = self.source_history()
+        clone = self.root / "cold-driver-clone"
+        env = git_environment(self.env, source)
+        set_default_lint_env(env)
+        saved = env.copy()
+        command = [
+            sys.executable,
+            "-c",
+            "import os, subprocess, sys; "
+            "url, clone, revision, flags, argument = sys.argv[1:]; "
+            "subprocess.run(['git', 'clone', '--quiet', url, clone], check=True); "
+            "actual = subprocess.check_output(['git', '-C', clone, 'rev-parse', 'main'], text=True).strip(); "
+            "assert actual == revision; "
+            "assert os.environ['DYLINT_RUSTFLAGS'] == flags; "
+            "assert os.environ['CARGO_INCREMENTAL'] == '0'; "
+            "assert argument == 'unchanged argument with spaces'; "
+            "sys.exit(37)",
+            CLIPPY_URL,
+            str(clone),
+            revision,
+            env["DYLINT_RUSTFLAGS"],
+            "unchanged argument with spaces",
+        ]
+        with (
+            patch("with_pinned_clippy.pinned_inputs", return_value=(revision, "nightly-2025-09-18")),
+            patch(
+                "with_pinned_clippy.prepare_mirror",
+                side_effect=lambda _source, commit, channel, mirror, environment: prepare_mirror(
+                    source.as_uri(), commit, channel, mirror, environment
+                ),
+            ),
+            self.assertRaises(SystemExit) as raised,
+        ):
+            exec_command(command, env)
+        self.assertEqual(raised.exception.code, 37)
+        self.assertEqual(env, saved)
 
 
 if __name__ == "__main__":

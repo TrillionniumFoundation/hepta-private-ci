@@ -590,9 +590,9 @@ mod tests {
                     .reconcile_server_request_resolved(
                         &request_id_json,
                         "thread-1",
-                        7,
+                        /*attached_agent_generation*/ 7,
                         "matrixd-incarnation-1",
-                        12,
+                        /*resolved_at_ms*/ 12,
                     )
                     .await
                     .map_err(|error| MatrixBridgeError::Protocol(error.to_string()))?;
@@ -726,7 +726,7 @@ mod tests {
 
         state
             .store
-            .record_turn_started("thread-1", "turn-1", 10)
+            .record_turn_started("thread-1", "turn-1", /*recorded_at_ms*/ 10)
             .await?;
         for request_id in [2, 3] {
             let mut request = fenced_request(MatrixdMethod::CancelTurn {
@@ -779,10 +779,10 @@ mod tests {
             .store
             .begin_pending_approval_resolution(
                 "approval-1",
-                7,
+                /*attached_agent_generation*/ 7,
                 "matrixd-incarnation-1",
                 LocalApprovalDecision::Accept,
-                11,
+                /*resolving_at_ms*/ 11,
             )
             .await?;
 
@@ -876,12 +876,28 @@ mod tests {
 
     #[tokio::test]
     async fn health_tracks_real_task_state_and_owner_uds_serves_exact_identity() -> TestResult {
-        // The product fleet root deliberately leaves Darwin `sun_path`
-        // headroom. The SSD test harness uses a much deeper TMPDIR, so put
-        // this socket-binding fixture under the canonical short temp root.
-        let temp = tempfile::Builder::new()
-            .prefix("hmx-control-")
-            .tempdir_in("/tmp")?;
+        let mut builder = tempfile::Builder::new();
+        builder.prefix("hmx-");
+        // Keep the fixture on the caller's private filesystem when the real
+        // socket fits. Retain the short root on Darwin and for long Linux TMPDIRs.
+        #[cfg(target_os = "linux")]
+        let temp = {
+            let candidate = builder.tempdir()?;
+            let layout = layout(&candidate, &agent_id()?)?;
+            if layout
+                .matrixd_control_socket()
+                .as_os_str()
+                .as_encoded_bytes()
+                .len()
+                < 108
+            {
+                candidate
+            } else {
+                builder.tempdir_in("/tmp")?
+            }
+        };
+        #[cfg(not(target_os = "linux"))]
+        let temp = builder.tempdir_in("/tmp")?;
         let fake = Arc::new(FakeTransport::default());
         let (state, connections) = state(&temp, fake).await?;
         let socket = layout(&temp, &agent_id()?)?
@@ -940,8 +956,8 @@ mod tests {
             ));
         }
 
-        connections.set_agentd_connected(true);
-        connections.set_matrix_sync_connected(true);
+        connections.set_agentd_connected(/*connected*/ true);
+        connections.set_matrix_sync_connected(/*connected*/ true);
         assert_eq!(connections.health().lifecycle, MatrixdLifecycle::Ready);
         connections.set_fenced();
         assert_eq!(connections.health().lifecycle, MatrixdLifecycle::Fenced);

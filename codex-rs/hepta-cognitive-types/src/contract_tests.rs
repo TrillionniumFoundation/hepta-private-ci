@@ -88,7 +88,7 @@ fn engram_node() -> EngramNodeV1 {
         confidence_ppm: 900_000,
         valid_from_unix_ms: 1,
         valid_to_unix_ms: None,
-        snapshot_generation: generation(1),
+        snapshot_generation: generation(/*value*/ 1),
     }
 }
 
@@ -102,7 +102,7 @@ fn synapse() -> SynapseV1 {
         plasticity_class: PlasticityClassV1::EligibilityGated,
         eligibility_ppm: 0,
         support_manifest_sha256: digest('2'),
-        snapshot_generation: generation(1),
+        snapshot_generation: generation(/*value*/ 1),
     }
 }
 
@@ -181,8 +181,8 @@ fn replay_receipt() -> ReplaySelectionReceiptV1 {
 
 fn plasticity() -> PlasticityBatchV1 {
     PlasticityBatchV1 {
-        predecessor_generation: generation(1),
-        next_generation: generation(2),
+        predecessor_generation: generation(/*value*/ 1),
+        next_generation: generation(/*value*/ 2),
         outcome_signal_digest: digest('c'),
         weight_proposals: vec![WeightProposalV1 {
             source_node_id: id("node:1"),
@@ -232,8 +232,8 @@ fn topology() -> TopologyProposalV1 {
 fn forget() -> ForgetPropagationReceiptV1 {
     ForgetPropagationReceiptV1 {
         event_id: id("event:1"),
-        predecessor_generation: generation(1),
-        next_generation: generation(2),
+        predecessor_generation: generation(/*value*/ 1),
+        next_generation: generation(/*value*/ 2),
         retired_node_ids: vec![id("node:1")],
         retired_synapses: Vec::new(),
         projection_rebuild_required: true,
@@ -304,6 +304,37 @@ fn ctype_02_asset_extent_and_identity_fail_closed() {
 }
 
 #[test]
+fn structured_selector_admission_checks_escapes_without_changing_wire_v1() {
+    let mut span = text_span();
+    span.modality = ModalityKindV1::StructuredData;
+    let manifest = AssetManifestV1 {
+        asset_sha256: span.asset_sha256,
+        modality: span.modality,
+        extent: AssetExtentV1::StructuredData,
+        preprocessor_manifest_sha256: span.preprocessor_manifest_sha256,
+    };
+
+    for pointer in ["", "/", "/field~0name/~1part", "/é~01"] {
+        span.range = SpanRangeV1::JsonPointer {
+            pointer: pointer.to_owned(),
+        };
+        assert_eq!(validate_span_against_manifest_v1(&manifest, &span), Ok(()));
+    }
+    for pointer in ["/field~", "/field~2", "/é~~0"] {
+        span.range = SpanRangeV1::JsonPointer {
+            pointer: pointer.to_owned(),
+        };
+        let wire = encode_wire_v1(&span).expect("legacy wire remains encodable");
+        let historical = decode_wire_v1::<ModalitySpanRefV1>(&wire).expect("read historical wire");
+        assert_eq!(historical, span);
+        assert_eq!(
+            validate_span_against_manifest_v1(&manifest, &historical),
+            Err(HnmfContractError::Invalid("JSON pointer escape"))
+        );
+    }
+}
+
+#[test]
 fn ctype_03_lifecycle_states_are_semantically_distinct() {
     let active = event();
     let mut superseded = active.clone();
@@ -340,6 +371,12 @@ fn ctype_04_canonical_wire_vector_is_exact() {
             .expect("canonical digest")
             .to_string(),
         "1e1c8f2232a1f6ddfea98400f3c2ae9d29ecd39ae2a2ff0e0bac70f91f0ad273"
+    );
+    assert_eq!(
+        canonical_contract_digest_bound_v1(&text_span())
+            .expect("bound digest")
+            .to_string(),
+        "3b26fc9684c21992c2a1740a1b2521b9297579f48a9c9cc2d4d9ee574afcfcb3",
     );
     assert_eq!(
         canonical_contract_digest_v1(&event())

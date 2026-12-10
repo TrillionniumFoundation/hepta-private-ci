@@ -34,7 +34,7 @@ fn snapshot(scope: &str, generation: u64) -> Result<CognitiveSnapshotKeyV1, Box<
         source_ledger_frontier: generation,
         knowledge_graph_generation: Generation::new(generation)?,
         compact_checkpoint_generation: Generation::new(generation)?,
-        prompt_registry_revision: Revision::new(1)?,
+        prompt_registry_revision: Revision::new(/*value*/ 1)?,
         retrieval_profile_digest: digest("mem1-fixed-profile-v1"),
         encoder_preprocessor_digest: digest("mem1-fixed-features-v1"),
         authority_epoch: generation,

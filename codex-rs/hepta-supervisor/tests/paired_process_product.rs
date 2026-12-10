@@ -91,7 +91,7 @@ fn two_real_pairs_restart_one_without_peer_pid_churn() -> Result<()> {
     let _pair_product_test_guard = PAIR_PRODUCT_TEST_LOCK
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
-    let mut fixture = PairFleet::new(2)?;
+    let mut fixture = PairFleet::new(/*count*/ 2)?;
     fixture.start_all()?;
     fixture.wait_ready(Duration::from_secs(60))?;
     let target = fixture.agents[0].clone();
@@ -135,7 +135,7 @@ fn five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash() -> Resu
     let _pair_product_test_guard = PAIR_PRODUCT_TEST_LOCK
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
-    let mut fixture = PairFleet::new(5)?;
+    let mut fixture = PairFleet::new(/*count*/ 5)?;
     let started = Instant::now();
     fixture.warm_first_pair()?;
     eprintln!(
@@ -164,7 +164,7 @@ fn five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash() -> Resu
     drop(old);
     let (recovered, report) = Supervisor::recover(
         fixture.registry.clone(),
-        UnixProcessDriver::new(64).map_err(anyhow::Error::msg)?,
+        UnixProcessDriver::new(/*log_channel_capacity*/ 64).map_err(anyhow::Error::msg)?,
         test_config(),
         Instant::now(),
     )?;
@@ -204,6 +204,30 @@ fn five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash() -> Resu
     Ok(())
 }
 
+fn paired_product_tempdir() -> Result<tempfile::TempDir> {
+    let mut builder = tempfile::Builder::new();
+    builder.prefix("hsup-pairs-");
+
+    // Preserve Darwin's established short root. On other Unix platforms,
+    // prefer the caller's temporary filesystem for the executable copies
+    // when the production control socket still fits.
+    #[cfg(not(target_os = "macos"))]
+    {
+        let first = AgentId::parse(IDS[0])?;
+        if let Ok(candidate) = builder.tempdir()
+            && let Ok(root) = HeptaFleetRoot::parse(candidate.path().join("fleet"))
+            && std::os::unix::net::SocketAddr::from_pathname(
+                root.layout().agent(&first).agentd_control_socket(),
+            )
+            .is_ok()
+        {
+            return Ok(candidate);
+        }
+    }
+
+    Ok(builder.tempdir_in("/tmp")?)
+}
+
 struct PairFleet {
     _temp: tempfile::TempDir,
     registry: FleetRegistry,
@@ -214,13 +238,7 @@ struct PairFleet {
 
 impl PairFleet {
     fn new(count: usize) -> Result<Self> {
-        // The child fixtures bind the same compact control sockets as the
-        // product.  Keep the synthetic fleet under a short root so Darwin's
-        // SUN_LEN limit is exercised against production geometry, not the
-        // SSD harness's intentionally deep temporary directory.
-        let temp = tempfile::Builder::new()
-            .prefix("hsup-pairs-")
-            .tempdir_in("/tmp")?;
+        let temp = paired_product_tempdir()?;
         let root = HeptaFleetRoot::parse(temp.path().join("fleet"))?;
         let registry = FleetRegistry::initialize(root.clone())?;
         let mut agents = Vec::new();
@@ -258,7 +276,7 @@ impl PairFleet {
         }
         let (supervisor, report) = Supervisor::recover(
             registry.clone(),
-            UnixProcessDriver::new(64).map_err(anyhow::Error::msg)?,
+            UnixProcessDriver::new(/*log_channel_capacity*/ 64).map_err(anyhow::Error::msg)?,
             test_config(),
             Instant::now(),
         )?;

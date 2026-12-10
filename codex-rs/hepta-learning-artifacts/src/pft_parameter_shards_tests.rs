@@ -20,7 +20,7 @@ fn binding(owners: u32, parameters: u64) -> PftBoundaryBindingV1 {
         base_checkpoint_digest: digest,
         dataset_digest: digest,
         boundary_digest: digest,
-        target_generation: Generation::new(1).fixture("generation"),
+        target_generation: Generation::new(/*value*/ 1).fixture("generation"),
         outer_step_budget: 2,
         logical_owners: owners,
         trainable_parameters: parameters,
@@ -45,7 +45,7 @@ fn fixture() -> (PftBoundaryBindingV1, Vec<PftParameterShardV1>, Vec<Vec<u8>>) {
         bytes_digest: Digest32::of_bytes(&data[owner]),
     })
     .collect();
-    (binding(2, 5), shards, data)
+    (binding(/*owners*/ 2, /*parameters*/ 5), shards, data)
 }
 
 fn layouts(shards: &[PftParameterShardV1]) -> Vec<PftParameterShardSpecV1> {
@@ -205,7 +205,7 @@ impl Read for GeneratedReader {
 fn verifies_full_pythia_shard_sizes_with_bounded_streaming_space() {
     let parameters = 6_304_768;
     let size = parameters * 8;
-    let binding = binding(3, 3 * parameters);
+    let binding = binding(/*owners*/ 3, 3 * parameters);
     let zero_hash = Digest32::of_reader(io::repeat(0).take(size), size).fixture("reference stream");
     let shards: Vec<_> = (0..3)
         .map(|owner| PftParameterShardV1 {

@@ -33,9 +33,9 @@ fn digest(label: &str) -> Sha256Digest {
 fn compact_checkpoint(fence: CompactFence) -> (CompactCheckpoint, CompactParentSnapshot) {
     let snapshot = CompactParentSnapshot::new(
         "ctx:h7-recovery",
-        1,
-        2,
-        1,
+        /*parent_event_start*/ 1,
+        /*parent_event_end*/ 2,
+        /*expected_parent_revision*/ 1,
         digest("h7-recovery-parent"),
         fence,
     )
@@ -43,14 +43,23 @@ fn compact_checkpoint(fence: CompactFence) -> (CompactCheckpoint, CompactParentS
     let checkpoint = CompactCheckpoint::new(
         "checkpoint:h7-recovery",
         CompactLease::from_snapshot(snapshot.clone()),
-        vec![CompactProtectedRef::new("ref:h7-recovery", "approval", true).expect("protected ref")],
+        vec![
+            CompactProtectedRef::new("ref:h7-recovery", "approval", /*required*/ true)
+                .expect("protected ref"),
+        ],
         CompactSummaryReceipt::new(
             digest("summary:h7-recovery"),
             digest("model:h7-recovery"),
             digest("policy:h7-recovery"),
         ),
-        CompactLossReport::new(Vec::new(), 0, Vec::new(), 0).expect("loss report"),
-        0,
+        CompactLossReport::new(
+            Vec::new(),
+            /*omitted_span_count*/ 0,
+            Vec::new(),
+            /*semantic_loss_score_ppm*/ 0,
+        )
+        .expect("loss report"),
+        /*checkpoint_revision*/ 0,
     )
     .expect("compact checkpoint");
     (checkpoint, snapshot)
@@ -66,12 +75,19 @@ async fn prepared() -> (
     let temp = TempDir::new().expect("temp");
     let root = temp.path().join("fleet");
     fs::create_dir_all(&root).expect("fleet root");
+    let root = root.canonicalize().expect("canonical fleet root");
     let fleet = HeptaFleetRoot::parse(root).expect("fleet");
     let owner = AgentId::parse("00000000-0000-4000-8000-000000000971").expect("owner");
     let store = CognitiveStore::open(&fleet.layout().agent(&owner))
         .await
         .expect("store");
-    let fence = CompactFence::new(31, 37, 1, "h7-trajectory-fence").expect("fence");
+    let fence = CompactFence::new(
+        /*authority_epoch*/ 31,
+        /*owner_epoch*/ 37,
+        /*generation*/ 1,
+        "h7-trajectory-fence",
+    )
+    .expect("fence");
     let lease = store
         .acquire_host_bound_lease(
             "lease:h7-trajectory",
@@ -109,12 +125,19 @@ async fn prepared_with_ttl(
     let temp = TempDir::new().expect("temp");
     let root = temp.path().join("fleet");
     fs::create_dir_all(&root).expect("fleet root");
+    let root = root.canonicalize().expect("canonical fleet root");
     let fleet = HeptaFleetRoot::parse(root).expect("fleet");
     let owner = AgentId::parse("00000000-0000-4000-8000-000000000972").expect("owner");
     let store = CognitiveStore::open(&fleet.layout().agent(&owner))
         .await
         .expect("store");
-    let fence = CompactFence::new(31, 37, 1, "h7-trajectory-expiring-fence").expect("fence");
+    let fence = CompactFence::new(
+        /*authority_epoch*/ 31,
+        /*owner_epoch*/ 37,
+        /*generation*/ 1,
+        "h7-trajectory-expiring-fence",
+    )
+    .expect("fence");
     let expires_at = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .expect("clock")
@@ -178,11 +201,11 @@ fn qualification_terminal_shape_is_exact_and_occurrence_bound() {
     let start = start_record_for(trajectory_id, turn_id, start_occurrence_key);
     let terminal = H7TrajectoryRecord::terminal(
         trajectory_id,
-        2,
+        /*event_seq*/ 2,
         "event:h7-shape:2",
         turn_id,
         terminal_occurrence_key,
-        1,
+        /*causal_parent_seq*/ 1,
         digest("shape-parent"),
         digest("shape-state:2"),
         digest("shape-policy"),
@@ -274,11 +297,11 @@ async fn bound_trajectory_is_append_only_causal_and_reopenable() {
     };
     let terminal = H7TrajectoryRecord::terminal(
         "trajectory:h7-trajectory",
-        2,
+        /*event_seq*/ 2,
         "event:h7-trajectory:2",
         "turn:h7-trajectory",
         "occurrence:h7-trajectory:terminal",
-        1,
+        /*causal_parent_seq*/ 1,
         parent,
         digest("state:2"),
         digest("policy:none"),
@@ -308,11 +331,11 @@ async fn bound_trajectory_is_append_only_causal_and_reopenable() {
     };
     let after_terminal = H7TrajectoryRecord::terminal(
         "trajectory:h7-trajectory",
-        3,
+        /*event_seq*/ 3,
         "event:h7-trajectory:3",
         "turn:h7-trajectory",
         "occurrence:h7-trajectory:after-terminal",
-        2,
+        /*causal_parent_seq*/ 2,
         replay_hash,
         digest("state:3"),
         digest("policy:none"),
@@ -342,7 +365,12 @@ async fn bound_trajectory_is_append_only_causal_and_reopenable() {
     drop(lease);
     drop(store);
     let owner = AgentId::parse("00000000-0000-4000-8000-000000000971").expect("owner");
-    let fleet = HeptaFleetRoot::parse(temp.path().join("fleet")).expect("fleet reopen");
+    let fleet_root = temp
+        .path()
+        .join("fleet")
+        .canonicalize()
+        .expect("canonical fleet root");
+    let fleet = HeptaFleetRoot::parse(fleet_root).expect("fleet reopen");
     let reopened = CognitiveStore::open(&fleet.layout().agent(&owner))
         .await
         .expect("reopen store");
@@ -356,7 +384,7 @@ async fn bound_trajectory_is_append_only_causal_and_reopenable() {
 
 #[tokio::test]
 async fn recovery_read_observes_expired_terminal_without_appending_h7_rows() {
-    let (_temp, _store, lease, executor, binding) = prepared_with_ttl(5).await;
+    let (_temp, _store, lease, executor, binding) = prepared_with_ttl(/*ttl_seconds*/ 5).await;
     let trajectory_id = "trajectory:h7-trajectory-expiring";
     let turn_id = "turn:h7-trajectory-expiring";
     let occurrence_key = "occurrence:h7-trajectory-expiring:start";
@@ -372,11 +400,11 @@ async fn recovery_read_observes_expired_terminal_without_appending_h7_rows() {
     };
     let terminal = H7TrajectoryRecord::terminal(
         trajectory_id,
-        2,
+        /*event_seq*/ 2,
         format!("event:{trajectory_id}:2"),
         turn_id,
         format!("{occurrence_key}:terminal"),
-        1,
+        /*causal_parent_seq*/ 1,
         parent,
         digest("state:2"),
         digest("policy:none"),
@@ -424,7 +452,7 @@ async fn recovery_read_observes_expired_terminal_without_appending_h7_rows() {
 
 #[tokio::test]
 async fn head_scoped_expired_terminal_gate_survives_store_reopen() {
-    let (temp, store, lease, executor, binding) = prepared_with_ttl(5).await;
+    let (temp, store, lease, executor, binding) = prepared_with_ttl(/*ttl_seconds*/ 5).await;
     let trajectory_id = "trajectory:h7-trajectory-expiring";
     let turn_id = "turn:h7-trajectory-expiring";
     let occurrence_key = "occurrence:h7-trajectory-expiring:start";
@@ -437,20 +465,20 @@ async fn head_scoped_expired_terminal_gate_survives_store_reopen() {
     };
     let start = H7TrajectoryRecord::new(
         trajectory_id,
-        1,
+        /*event_seq*/ 1,
         format!("event:{trajectory_id}:1"),
         crate::H7TrajectoryEventKind::TurnStart,
         turn_id,
         occurrence_key,
-        None,
-        None,
+        /*causal_parent_seq*/ None,
+        /*causal_parent_sha256*/ None,
         digest("state:1"),
         digest("policy:none"),
         digest("model:none"),
         crate::h7_trajectory_local_receipt_digest(&receipt),
         "turn_started",
-        0,
-        true,
+        /*reward_bps*/ 0,
+        /*safety_ok*/ true,
         "{}",
         "not_applicable",
     )
@@ -466,11 +494,11 @@ async fn head_scoped_expired_terminal_gate_survives_store_reopen() {
     };
     let terminal = H7TrajectoryRecord::terminal(
         trajectory_id,
-        2,
+        /*event_seq*/ 2,
         format!("event:{trajectory_id}:2"),
         turn_id,
         format!("{occurrence_key}:terminal"),
-        1,
+        /*causal_parent_seq*/ 1,
         parent,
         digest("state:2"),
         digest("policy:none"),
@@ -500,7 +528,12 @@ async fn head_scoped_expired_terminal_gate_survives_store_reopen() {
     tokio::time::sleep(Duration::from_secs(6)).await;
 
     let owner = AgentId::parse("00000000-0000-4000-8000-000000000972").expect("owner");
-    let fleet = HeptaFleetRoot::parse(temp.path().join("fleet")).expect("reopen fleet");
+    let fleet_root = temp
+        .path()
+        .join("fleet")
+        .canonicalize()
+        .expect("canonical fleet root");
+    let fleet = HeptaFleetRoot::parse(fleet_root).expect("reopen fleet");
     let reopened = CognitiveStore::open(&fleet.layout().agent(&owner))
         .await
         .expect("reopen store");
@@ -542,7 +575,9 @@ async fn head_scoped_expired_terminal_gate_survives_store_reopen() {
     .expect("complete terminal witness");
     assert_eq!(witness.terminal_event_seq, 2);
     let recovered = reopened
-        .reopen_host_bound_lease(head, 31, 37, expiry)
+        .reopen_host_bound_lease(
+            head, /*authority_epoch*/ 31, /*owner_epoch*/ 37, expiry,
+        )
         .await
         .expect("reopen expired head for timeout CAS");
     let rolled_back = recovered.expire_lease().await.expect("timeout CAS");
@@ -564,11 +599,11 @@ async fn bound_read_rejects_terminal_trajectory_from_prior_lease_head() {
     };
     let terminal = H7TrajectoryRecord::terminal(
         "trajectory:h7-trajectory",
-        2,
+        /*event_seq*/ 2,
         "event:h7-trajectory:2",
         "turn:h7-trajectory",
         "occurrence:h7-trajectory:terminal",
-        1,
+        /*causal_parent_seq*/ 1,
         parent,
         digest("state:2"),
         digest("policy:none"),
@@ -588,9 +623,9 @@ async fn bound_read_rejects_terminal_trajectory_from_prior_lease_head() {
         .acquire_host_bound_lease_after_head(
             "lease:h7-trajectory",
             released,
-            31,
-            38,
-            2,
+            /*authority_epoch*/ 31,
+            /*owner_epoch*/ 38,
+            /*generation*/ 2,
             "h7-trajectory-fence-2",
             SystemTime::now()
                 .duration_since(UNIX_EPOCH)
@@ -601,7 +636,13 @@ async fn bound_read_rejects_terminal_trajectory_from_prior_lease_head() {
         .await
         .expect("acquire generation two")
         .into_handle();
-    let fence = CompactFence::new(31, 38, 2, "h7-trajectory-fence-2").expect("fence");
+    let fence = CompactFence::new(
+        /*authority_epoch*/ 31,
+        /*owner_epoch*/ 38,
+        /*generation*/ 2,
+        "h7-trajectory-fence-2",
+    )
+    .expect("fence");
     let next_executor = store
         .open_local_compact_executor_bound("journal:h7-trajectory-2", fence, &next)
         .await
@@ -642,9 +683,9 @@ async fn trajectory_rejects_mixed_generation_event_chain() {
         .acquire_host_bound_lease_after_head(
             "lease:h7-trajectory",
             released,
-            31,
-            38,
-            2,
+            /*authority_epoch*/ 31,
+            /*owner_epoch*/ 38,
+            /*generation*/ 2,
             "h7-trajectory-fence-2",
             SystemTime::now()
                 .duration_since(UNIX_EPOCH)
@@ -655,7 +696,13 @@ async fn trajectory_rejects_mixed_generation_event_chain() {
         .await
         .expect("acquire generation two")
         .into_handle();
-    let fence = CompactFence::new(31, 38, 2, "h7-trajectory-fence-2").expect("fence");
+    let fence = CompactFence::new(
+        /*authority_epoch*/ 31,
+        /*owner_epoch*/ 38,
+        /*generation*/ 2,
+        "h7-trajectory-fence-2",
+    )
+    .expect("fence");
     let next_executor = store
         .open_local_compact_executor_bound("journal:h7-trajectory-2", fence, &next)
         .await
@@ -665,11 +712,11 @@ async fn trajectory_rejects_mixed_generation_event_chain() {
             .expect("binding generation two");
     let terminal = H7TrajectoryRecord::terminal(
         "trajectory:h7-trajectory",
-        2,
+        /*event_seq*/ 2,
         "event:h7-trajectory:2",
         "turn:h7-trajectory",
         "occurrence:h7-trajectory:terminal",
-        1,
+        /*causal_parent_seq*/ 1,
         parent,
         digest("state:2"),
         digest("policy:none"),
@@ -700,11 +747,11 @@ async fn trajectory_rejects_gap_parent_policy_and_stale_binding() {
         .expect("start");
     let mut gap = H7TrajectoryRecord::terminal(
         "trajectory:h7-trajectory",
-        3,
+        /*event_seq*/ 3,
         "event:h7-trajectory:3",
         "turn:h7-trajectory",
         "occurrence:h7-trajectory:gap",
-        2,
+        /*causal_parent_seq*/ 2,
         digest("wrong-parent"),
         digest("state:3"),
         digest("policy:none"),
@@ -727,11 +774,11 @@ async fn trajectory_rejects_gap_parent_policy_and_stale_binding() {
     lease.release().await.expect("release");
     let stale = H7TrajectoryRecord::terminal(
         "trajectory:h7-trajectory",
-        2,
+        /*event_seq*/ 2,
         "event:h7-trajectory:2",
         "turn:h7-trajectory",
         "occurrence:h7-trajectory:stale",
-        1,
+        /*causal_parent_seq*/ 1,
         digest("parent"),
         digest("state:2"),
         digest("policy:none"),
@@ -768,7 +815,7 @@ fn trajectory_record_rejects_non_observation_flags() {
 
     let feedback = H7TrajectoryRecord::new(
         "trajectory:h7-feedback",
-        2,
+        /*event_seq*/ 2,
         "event:h7-feedback:2",
         crate::H7TrajectoryEventKind::Feedback,
         "turn:h7-feedback",
@@ -780,8 +827,8 @@ fn trajectory_record_rejects_non_observation_flags() {
         digest("model:feedback"),
         digest("receipt:feedback"),
         "feedback",
-        0,
-        true,
+        /*reward_bps*/ 0,
+        /*safety_ok*/ true,
         "{}",
         "not_applicable",
     )

@@ -130,7 +130,7 @@ fn fixture(
     let manifest = digest("final-holdout");
     let candidate_plan = temporal_plan("candidate-evaluation", objective);
     let baseline_plan = temporal_plan("baseline-evaluation", objective);
-    let cross_fold = CrossFoldPlanV1 {
+    let mut cross_fold = CrossFoldPlanV1 {
         plan_id: id("product-plan"),
         claim_scope: EvaluationClaimScopeV1::SystemLongitudinal,
         candidate_id: artifact.artifact_id.clone(),
@@ -274,6 +274,24 @@ fn fixture(
             cluster_id: id(&format!("cluster-{index}")),
         });
     }
+    let final_fold = &mut cross_fold.folds[0];
+    final_fold.training_principals = training
+        .iter()
+        .map(|row| row.principal_lineage.clone())
+        .collect();
+    final_fold.training_episodes = training
+        .iter()
+        .map(|row| row.episode_lineage.clone())
+        .collect();
+    final_fold.training_windows = training.iter().map(|row| row.window_id.clone()).collect();
+    final_fold.holdout_principals = targets
+        .iter()
+        .map(|row| row.principal_lineage.clone())
+        .collect();
+    final_fold.holdout_episodes = targets
+        .iter()
+        .map(|row| row.episode_lineage.clone())
+        .collect();
     Fixture {
         cross_fold,
         roles,
@@ -327,6 +345,14 @@ fn additional_observation(
     }
     inputs.snapshot_ids = vec![id("snapshot-2")];
     inputs.future_window_ids = vec![id("other-window")];
+    // Keep this separately frozen final fold aligned with its actual cohort.
+    data.cross_fold.folds[0].holdout_windows = vec![id("other-window")];
+    data.cross_fold.folds[0].holdout_episodes = inputs
+        .targets
+        .iter()
+        .map(|row| row.episode_lineage.clone())
+        .collect();
+    data.cross_fold.folds[1].holdout_windows = vec![id("final-window")];
     let frozen = freeze_product_evaluation_plan_v1(
         data.cross_fold,
         data.roles,
@@ -514,7 +540,8 @@ pub(super) fn qualify(
     let selected_request = SelfEvolutionSelectionRequestV1 {
         selection_id: id("recipient-independent-selection"),
         predecessor_id: id("baseline"),
-        predecessor_generation: codex_hepta_types::Generation::new(1).expect("generation"),
+        predecessor_generation: codex_hepta_types::Generation::new(/*value*/ 1)
+            .expect("generation"),
         predecessor_artifact_digest: digest("baseline-model"),
         candidate_id: candidate.artifact().artifact_id.clone(),
         candidate_generation: candidate.artifact().generation,

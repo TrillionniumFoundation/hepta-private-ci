@@ -1,7 +1,4 @@
 //! Deterministic product-qualification fixtures only; no measured learning evidence.
-use std::sync::Arc;
-use std::sync::Mutex;
-
 use super::*;
 use codex_hepta_intelligence_eval::*;
 use codex_hepta_intuition::*;
@@ -10,51 +7,13 @@ use codex_hepta_types::FixedQ32;
 use codex_hepta_types::ProbabilityQ32;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
+use pretty_assertions::assert_eq;
 
 pub(super) fn id(text: &str) -> StableId {
     StableId::new(text).unwrap()
 }
 pub(super) fn digest(text: &str) -> Digest32 {
     Digest32::of_bytes(text.as_bytes())
-}
-
-#[derive(Clone, Default)]
-struct MemoryCas(Arc<Mutex<Option<FinalHoldoutCasRecordV1>>>);
-
-impl FinalHoldoutCasStoreV1 for MemoryCas {
-    fn load(
-        &mut self,
-        binding: Digest32,
-    ) -> Result<Option<FinalHoldoutCasRecordV1>, FinalHoldoutCasStoreError> {
-        let state = self
-            .0
-            .lock()
-            .map_err(|_| FinalHoldoutCasStoreError::Indeterminate)?;
-        if state
-            .as_ref()
-            .is_some_and(|record| record.binding != binding)
-        {
-            return Err(FinalHoldoutCasStoreError::Conflict);
-        }
-        Ok(state.clone())
-    }
-
-    fn compare_and_swap(
-        &mut self,
-        binding: Digest32,
-        expected: Option<Digest32>,
-        next: &FinalHoldoutCasRecordV1,
-    ) -> Result<(), FinalHoldoutCasStoreError> {
-        let mut state = self
-            .0
-            .lock()
-            .map_err(|_| FinalHoldoutCasStoreError::Indeterminate)?;
-        if next.binding != binding || state.as_ref().map(|record| record.state_digest) != expected {
-            return Err(FinalHoldoutCasStoreError::Conflict);
-        }
-        *state = Some(next.clone());
-        Ok(())
-    }
 }
 
 struct Provider {
@@ -159,7 +118,7 @@ impl Fixture {
                 pending_outcomes: 0,
                 censored_outcomes: 0,
             },
-            50,
+            /*now*/ 50,
         )
         .unwrap();
 
@@ -175,6 +134,8 @@ impl Fixture {
         }];
         let candidate_plan = temporal_plan("candidate", digest("objective"));
         let baseline_plan = temporal_plan("baseline", digest("objective"));
+        let mut provider = provider_inputs(dataset.snapshot.snapshot_id.clone());
+        let inputs = provider.inputs.as_ref().expect("unreleased fixture cohort");
         let frozen = freeze_product_evaluation_plan_v1(
             CrossFoldPlanV1 {
                 plan_id: id("plan"),
@@ -205,11 +166,31 @@ impl Fixture {
                     },
                     CrossFoldPartitionV1 {
                         fold_id: id("fold-1"),
-                        training_principals: vec![id("training-person-1")],
-                        training_episodes: vec![id("training-episode-1")],
-                        training_windows: vec![id("training-window-1")],
-                        holdout_principals: vec![id("person-1")],
-                        holdout_episodes: vec![id("episode-1")],
+                        training_principals: inputs
+                            .training
+                            .iter()
+                            .map(|row| row.principal_lineage.clone())
+                            .collect(),
+                        training_episodes: inputs
+                            .training
+                            .iter()
+                            .map(|row| row.episode_lineage.clone())
+                            .collect(),
+                        training_windows: inputs
+                            .training
+                            .iter()
+                            .map(|row| row.window_id.clone())
+                            .collect(),
+                        holdout_principals: inputs
+                            .targets
+                            .iter()
+                            .map(|row| row.principal_lineage.clone())
+                            .collect(),
+                        holdout_episodes: inputs
+                            .targets
+                            .iter()
+                            .map(|row| row.episode_lineage.clone())
+                            .collect(),
                         holdout_windows: vec![id("window-1")],
                         model_digest: digest("test-fold-model-1"),
                         predictions_digest: digest("test-predictions-1"),
@@ -225,10 +206,16 @@ impl Fixture {
         )
         .unwrap();
 
-        let store = MemoryCas::default();
+        let holdout_file = tempfile::NamedTempFile::new().unwrap();
+        let holdout_binding = digest("test-holdout-owner");
+        let store = LockedFileFinalHoldoutCasStoreV1::create(
+            holdout_file.reopen().unwrap(),
+            holdout_binding,
+        )
+        .unwrap();
         let owner = FencedFinalHoldoutOwnerV1::initialize(
             store,
-            digest("test-holdout-owner"),
+            holdout_binding,
             HoldoutWriterFenceV1 {
                 owner_id: id("learning-eval-owner"),
                 generation: 1,
@@ -237,7 +224,6 @@ impl Fixture {
         )
         .unwrap();
         let mut runner = ProductEvaluationRunnerV1::new(owner);
-        let mut provider = provider_inputs(dataset.snapshot.snapshot_id.clone());
         let temporal = runner
             .evaluate_temporal_comparison(&frozen, &candidate_plan, &baseline_plan, &mut provider)
             .unwrap();
@@ -272,10 +258,21 @@ impl Fixture {
                 &evidence,
                 ProductTimingEvidenceV1::Qualification,
                 &verifier,
-                50,
+                /*now*/ 50,
                 &mut sink,
             )
             .unwrap();
+
+        let committed_holdout = runner.holdout_anchor();
+        assert_eq!(committed_holdout.record_count, 1);
+        drop(runner);
+        let recovered_holdout = LockedFileFinalHoldoutCasStoreV1::recover(
+            holdout_file.reopen().unwrap(),
+            holdout_binding,
+            Some(committed_holdout),
+        )
+        .unwrap();
+        assert_eq!(recovered_holdout.anchor(), Some(committed_holdout));
 
         let bytes = b"opaque test policy bytes, never an actual model".to_vec();
         let policy = Digest32::of_bytes(&bytes);
@@ -367,7 +364,8 @@ impl Fixture {
             &principals[1],
             &keys[1],
             LearningEvidenceRoleV1::Evaluator,
-            &evaluated_candidate_signing_payload_v2(&qualification, &bytes, 1).unwrap(),
+            &evaluated_candidate_signing_payload_v2(&qualification, &bytes, /*generation*/ 1)
+                .unwrap(),
         );
         let production_decision = evaluated_shadow_production_decision_v2(
             &run,
@@ -421,7 +419,7 @@ impl Fixture {
             signature: [0; 64],
         };
         signed.signature = root_key.sign(&signed.signing_bytes().unwrap()).to_bytes();
-        activate_learning_trust(&root, signed, None, 50).unwrap()
+        activate_learning_trust(&root, signed, /*previous*/ None, /*now*/ 50).unwrap()
     }
 
     pub fn decision_evidence_for(

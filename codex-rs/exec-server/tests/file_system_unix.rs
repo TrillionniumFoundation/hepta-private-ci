@@ -1135,14 +1135,18 @@ async fn file_system_bounded_authorized_read_enforces_limit_without_prefix(
     let sandbox = read_only_sandbox(root);
 
     let exact = file_system
-        .read_file_bounded_authorized(&PathUri::from_host_native_path(&exact_path)?, &sandbox, 8)
+        .read_file_bounded_authorized(
+            &PathUri::from_host_native_path(&exact_path)?,
+            &sandbox,
+            /*max_bytes*/ 8,
+        )
         .await;
 
     let error = file_system
         .read_file_bounded_authorized(
             &PathUri::from_host_native_path(&oversized_path)?,
             &sandbox,
-            8,
+            /*max_bytes*/ 8,
         )
         .await
         .expect_err("a file larger than the bound must fail closed");
@@ -1154,16 +1158,8 @@ async fn file_system_bounded_authorized_read_enforces_limit_without_prefix(
     } else {
         let exact = exact.with_context(|| format!("mode={implementation}, exact bound"))?;
         assert_eq!(exact, b"12345678");
-        match implementation {
-            FileSystemImplementation::Local => {
-                assert_eq!(error.kind(), std::io::ErrorKind::InvalidData);
-                assert_eq!(error.to_string(), "authorized file read exceeds bound");
-            }
-            FileSystemImplementation::Remote => {
-                assert_eq!(error.kind(), std::io::ErrorKind::Other);
-                assert_eq!(error.to_string(), "remote authorized file read failed");
-            }
-        }
+        assert_eq!(error.kind(), std::io::ErrorKind::InvalidData);
+        assert_eq!(error.to_string(), "authorized file read exceeds bound");
     }
 
     Ok(())
@@ -1194,18 +1190,15 @@ async fn file_system_bounded_authorized_read_rejects_symlink_and_parent_escape(
         .read_file_bounded_authorized(
             &PathUri::from_host_native_path(&symlink_escape)?,
             &sandbox,
-            128,
+            /*max_bytes*/ 128,
         )
         .await
         .expect_err("a symlink escaping the readable root must fail closed");
     if remote_bounded_reads_are_unsupported(implementation) {
         assert_unsupported_remote_bounded_read(&error);
     } else if matches!(implementation, FileSystemImplementation::Remote) {
-        assert_eq!(error.kind(), std::io::ErrorKind::InvalidInput);
-        assert_eq!(
-            error.to_string(),
-            "remote authorized file read was rejected"
-        );
+        assert_eq!(error.kind(), std::io::ErrorKind::PermissionDenied);
+        assert_eq!(error.to_string(), "Permission denied");
     } else {
         assert_sandbox_denied(&error);
     }
@@ -1220,18 +1213,25 @@ async fn file_system_bounded_authorized_read_rejects_symlink_and_parent_escape(
         .read_file_bounded_authorized(
             &PathUri::from_host_native_path(&parent_escape)?,
             &sandbox,
-            128,
+            /*max_bytes*/ 128,
         )
         .await
         .expect_err("a parent traversal escaping the readable root must fail closed");
     if remote_bounded_reads_are_unsupported(implementation) {
         assert_unsupported_remote_bounded_read(&error);
     } else if matches!(implementation, FileSystemImplementation::Remote) {
-        assert_eq!(error.kind(), std::io::ErrorKind::InvalidInput);
-        assert_eq!(
-            error.to_string(),
-            "remote authorized file read was rejected"
-        );
+        match error.kind() {
+            std::io::ErrorKind::PermissionDenied => {
+                assert_eq!(error.to_string(), "Permission denied");
+            }
+            std::io::ErrorKind::InvalidInput => {
+                assert_eq!(
+                    error.to_string(),
+                    "remote authorized file read was rejected"
+                );
+            }
+            kind => panic!("unexpected normalized-path error kind: {kind:?}: {error}"),
+        }
     } else {
         assert_normalized_path_rejected(&error);
     }

@@ -75,12 +75,15 @@ use codex_utils_absolute_path::AbsolutePathBuf;
 mod capture;
 #[path = "native_run_control.rs"]
 mod control;
+#[path = "native_output.rs"]
+mod message_output;
 pub use capture::NativeObservedTurnV1;
 pub use capture::NativeTurnCaptureCapacityV1;
 pub use capture::NativeTurnObservationOwnerV1;
 use capture::PendingNativeTurn;
 pub use control::NativeAdmission;
 pub use control::NativeIntelligenceRunBinding;
+use message_output::AgentMessageOutput;
 
 #[path = "native_terminal_learning.rs"]
 mod learning;
@@ -122,6 +125,11 @@ const INTERRUPT_GRACE: Duration = Duration::from_secs(3);
 const TURN_START_RECONCILE_GRACE: Duration = Duration::from_secs(2);
 const LOCAL_CANCELLED: &str = "cancelled";
 const LOCAL_DEADLINE_ELAPSED: &str = "deadline elapsed";
+
+struct NativeObservation<'a> {
+    output: &'a mut NativeRunOutput,
+    messages: &'a mut AgentMessageOutput,
+}
 
 fn truncate_utf8(value: &str, maximum_bytes: usize) -> &str {
     let mut end = value.len().min(maximum_bytes);
@@ -472,6 +480,7 @@ impl AppServerModelDriver {
                     .to_string(),
             ),
         };
+        retain_reconciled_native_facts(&mut output, record.observation.as_ref());
         let _ =
             verify_owner_health(&mut output, owner.health(), Instant::now() + RPC_TIMEOUT).await;
         downgrade_for_owner_loss(&mut output);
@@ -970,10 +979,14 @@ impl AppServerModelDriver {
                 binding.intent.deadline_ms,
                 monotonic_deadline.saturating_duration_since(now),
             );
+        let mut messages = AgentMessageOutput::default();
         let result = self
             .observe(
                 &mut client,
-                &mut output,
+                NativeObservation {
+                    output: &mut output,
+                    messages: &mut messages,
+                },
                 deadline,
                 cancellation,
                 Some(&owner),
@@ -1012,7 +1025,10 @@ impl AppServerModelDriver {
             let _ = self
                 .observe(
                     &mut client,
-                    &mut output,
+                    NativeObservation {
+                        output: &mut output,
+                        messages: &mut messages,
+                    },
                     Instant::now() + INTERRUPT_GRACE,
                     &grace,
                     /*owner*/ None,
@@ -1081,12 +1097,13 @@ impl AppServerModelDriver {
     async fn observe(
         &self,
         client: &mut RemoteAppServerClient,
-        output: &mut NativeRunOutput,
+        observation: NativeObservation<'_>,
         deadline: Instant,
         cancellation: &CancellationToken,
         owner: Option<&AgentdClient>,
         binding: &CodexTurnBinding,
     ) -> std::result::Result<Option<RemoteAppServerObservedEvent>, String> {
+        let NativeObservation { output, messages } = observation;
         let mut health_tick = tokio::time::interval(Duration::from_millis(500));
         loop {
             let event = tokio::select! {
@@ -1103,7 +1120,7 @@ impl AppServerModelDriver {
             };
             match event.event() {
                 AppServerEvent::ServerNotification(_) => {
-                    if observe_event(output, &event, binding)? {
+                    if observe_event(output, &event, binding, messages)? {
                         return Ok(self.observation_owner.as_ref().map(|_| event));
                     }
                 }
@@ -1340,7 +1357,7 @@ async fn reconcile_intelligence_start_unknown(
                 binding.run_id.clone(),
                 revision,
                 AgentRunPhase::Indeterminate,
-                false,
+                /*terminal_observed*/ false,
             )
             .await
     {
@@ -1434,6 +1451,40 @@ async fn commit_intelligence_terminal(
     Ok(())
 }
 
+fn retain_reconciled_native_facts(
+    recovered: &mut NativeRunOutput,
+    previous: Option<&NativeRunOutput>,
+) {
+    let Some(previous) = previous else {
+        return;
+    };
+    // A thread read contains terminal truth but not turn-local token usage.
+    recovered.observed_output_tokens = recovered
+        .observed_output_tokens
+        .max(previous.observed_output_tokens);
+    if matches!(previous.owner_authority, NativeOwnerAuthority::Lost { .. }) {
+        recovered
+            .owner_authority
+            .clone_from(&previous.owner_authority);
+    }
+    if matches!(
+        previous.boundary_status,
+        NativeBoundaryStatus::Cancelled
+            | NativeBoundaryStatus::TimedOut
+            | NativeBoundaryStatus::Quarantined
+    ) {
+        recovered.boundary_status = previous.boundary_status;
+        if let Some(reason) = &previous.stop_reason
+            && recovered.stop_reason.as_ref() != Some(reason)
+        {
+            recovered.stop_reason = Some(append_stop_reason(
+                recovered.stop_reason.take(),
+                reason.clone(),
+            ));
+        }
+    }
+}
+
 async fn verify_owner_health(
     output: &mut NativeRunOutput,
     health: impl Future<Output = std::result::Result<HealthSnapshot, AgentdError>>,
@@ -1485,19 +1536,34 @@ fn observe_event(
     output: &mut NativeRunOutput,
     observed: &RemoteAppServerObservedEvent,
     binding: &CodexTurnBinding,
+    messages: &mut AgentMessageOutput,
 ) -> std::result::Result<bool, String> {
     let AppServerEvent::ServerNotification(notification) = observed.event() else {
         return Ok(false);
     };
-    match notification.as_ref() {
-        ServerNotification::AgentMessageDelta(delta)
-            if delta.thread_id == output.thread_id && delta.turn_id == output.turn_id =>
-        {
-            if delta.delta.len() > MAX_OUTPUT_BYTES.saturating_sub(output.output.len()) {
-                return Err("output byte limit exceeded".to_string());
-            }
-            output.output.push_str(&delta.delta);
+    let bound_message = match notification.as_ref() {
+        ServerNotification::AgentMessageDelta(delta) => {
+            delta.thread_id == output.thread_id && delta.turn_id == output.turn_id
         }
+        ServerNotification::ItemStarted(started) => {
+            started.thread_id == output.thread_id
+                && started.turn_id == output.turn_id
+                && matches!(started.item, ThreadItem::AgentMessage { .. })
+        }
+        ServerNotification::ItemCompleted(completed) => {
+            completed.thread_id == output.thread_id
+                && completed.turn_id == output.turn_id
+                && matches!(completed.item, ThreadItem::AgentMessage { .. })
+        }
+        _ => false,
+    };
+    if bound_message {
+        adapt_observed_event(&binding.intent, &binding.turn_id, observed)
+            .map_err(|error| format!("invalid App Server message witness: {error}"))?;
+        messages.observe(notification, output)?;
+        return Ok(false);
+    }
+    match notification.as_ref() {
         ServerNotification::ThreadTokenUsageUpdated(usage)
             if usage.thread_id == output.thread_id && usage.turn_id == output.turn_id =>
         {
@@ -1517,30 +1583,26 @@ fn observe_event(
             let receipt = adapt_observed_event(&binding.intent, &binding.turn_id, observed)
                 .map_err(|error| format!("invalid App Server terminal witness: {error}"))?
                 .ok_or_else(|| "turn/completed did not produce terminal receipt".to_string())?;
-            let physical_boundary = match receipt.status {
+            let (status, physical_boundary) = match receipt.status {
                 AdapterStatus::Succeeded => {
-                    output.status = NativeRunStatus::Completed;
-                    NativeBoundaryStatus::Succeeded
+                    (NativeRunStatus::Completed, NativeBoundaryStatus::Succeeded)
                 }
-                AdapterStatus::Failed => {
-                    output.status = NativeRunStatus::Failed;
-                    NativeBoundaryStatus::Failed
-                }
-                AdapterStatus::Interrupted => {
-                    output.status = NativeRunStatus::Interrupted;
-                    NativeBoundaryStatus::Interrupted
-                }
+                AdapterStatus::Failed => (NativeRunStatus::Failed, NativeBoundaryStatus::Failed),
+                AdapterStatus::Interrupted => (
+                    NativeRunStatus::Interrupted,
+                    NativeBoundaryStatus::Interrupted,
+                ),
                 _ => return Err("nonterminal adapter status for turn/completed".to_string()),
             };
+            let correlation_digest = receipt
+                .correlation_digest
+                .ok_or_else(|| "terminal receipt omitted correlation digest".to_string())?;
+            messages.complete_turn(&completed.turn.items, output)?;
+            output.status = status;
             if output.boundary_status == NativeBoundaryStatus::Indeterminate {
                 output.boundary_status = physical_boundary;
             }
-            output.codex_terminal_correlation_digest = Some(
-                receipt
-                    .correlation_digest
-                    .ok_or_else(|| "terminal receipt omitted correlation digest".to_string())?
-                    .to_string(),
-            );
+            output.codex_terminal_correlation_digest = Some(correlation_digest.to_string());
             if let Some(error) = &completed.turn.error {
                 output.stop_reason = Some(error.message.chars().take(1024).collect());
             }

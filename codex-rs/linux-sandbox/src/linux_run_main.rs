@@ -122,6 +122,10 @@ pub struct LandlockCommand {
     #[arg(long = "apply-seccomp-then-exec", hide = true, default_value_t = false)]
     pub apply_seccomp_then_exec: bool,
 
+    /// Inherited procfs status descriptor for the original bubblewrap launcher.
+    #[arg(long = "sandbox-parent-status-fd", hide = true)]
+    pub sandbox_parent_status_fd: Option<libc::c_int>,
+
     /// Internal compatibility flag.
     ///
     /// By default, restricted-network sandboxing uses isolated networking.
@@ -163,6 +167,7 @@ pub fn run_main() -> ! {
         permission_profile,
         use_legacy_landlock,
         apply_seccomp_then_exec,
+        sandbox_parent_status_fd,
         allow_network_for_proxy,
         proxy_route_spec,
         verify_fd_mounts,
@@ -175,6 +180,9 @@ pub fn run_main() -> ! {
     }
     if !apply_seccomp_then_exec && !verify_fd_mounts.is_empty() {
         panic!("--verify-fd-mount is only supported in the inner sandbox stage");
+    }
+    if !apply_seccomp_then_exec && sandbox_parent_status_fd.is_some() {
+        panic!("--sandbox-parent-status-fd is only supported in the inner sandbox stage");
     }
     ensure_inner_stage_mode_is_valid(apply_seccomp_then_exec, use_legacy_landlock);
     let EffectivePermissions {
@@ -219,6 +227,12 @@ pub fn run_main() -> ! {
         {
             panic!("Linux sandbox retained effective or permitted capabilities");
         }
+
+        let parent_status_fd = sandbox_parent_status_fd.unwrap_or_else(|| {
+            panic!("inner sandbox stage is missing its launcher status descriptor")
+        });
+        crate::parent_lifecycle::restore_parent_lifetime(parent_status_fd)
+            .unwrap_or_else(|error| panic!("failed to bind sandbox init to its launcher: {error}"));
 
         if allow_network_for_proxy {
             let spec = proxy_route_spec

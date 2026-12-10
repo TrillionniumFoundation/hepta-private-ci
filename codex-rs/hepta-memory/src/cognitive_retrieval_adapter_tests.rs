@@ -40,8 +40,8 @@ fn vector(cut: &DurableCognitiveSnapshot) -> LaneCGenerationVectorV1 {
         tombstone_frontier: cut.frontiers().tombstone,
         knowledge_fact_frontier: cut.frontiers().knowledge_facts,
         knowledge_graph_generation: cut.frontiers().knowledge_graph,
-        compact_checkpoint_generation: Generation::new(1).unwrap(),
-        prompt_registry_revision: Revision::new(1).unwrap(),
+        compact_checkpoint_generation: Generation::new(/*value*/ 1).unwrap(),
+        prompt_registry_revision: Revision::new(/*value*/ 1).unwrap(),
         retrieval_profile_digest: digest,
         encoder_preprocessor_digest: digest,
         authority_epoch: 1,
@@ -67,14 +67,14 @@ fn revision(content: &str) -> MemoryRevisionDraft {
 #[tokio::test]
 async fn execution_context_rejects_retrieval_profile_drift() {
     let temp = TempDir::new().expect("temp");
-    let owner = agent_id(60);
+    let owner = agent_id(/*suffix*/ 60);
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("store");
     let access = CognitiveAccess::agent_private(owner);
     let scope = CognitiveScope::AgentPrivate;
     let cut = store
-        .lane_c_snapshot(&access, &scope, 200)
+        .lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 200)
         .await
         .expect("cut");
     let generation_vector = vector(&cut);
@@ -103,7 +103,7 @@ async fn execution_context_rejects_retrieval_profile_drift() {
 #[tokio::test]
 async fn owner_adapter_exposes_pre_top_four_bounded_candidates() {
     let temp = TempDir::new().expect("temp");
-    let owner = agent_id(61);
+    let owner = agent_id(/*suffix*/ 61);
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("store");
@@ -130,12 +130,15 @@ async fn owner_adapter_exposes_pre_top_four_bounded_candidates() {
 
     let scope = CognitiveScope::AgentPrivate;
     let cut = store
-        .lane_c_snapshot(&access, &scope, 200)
+        .lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 200)
         .await
         .expect("cut");
     let snapshot_key = CognitiveSnapshotKeyV1::new(vector(&cut)).expect("snapshot key");
     let observation = store
-        .observe_memory_retrieval(&access, &RetrievalRequest::new("Beacon", 200))
+        .observe_memory_retrieval(
+            &access,
+            &RetrievalRequest::new("Beacon", /*now_unix_seconds*/ 200),
+        )
         .await
         .expect("observation");
     assert_eq!(observation.batch().candidates.len(), 4);
@@ -177,7 +180,7 @@ async fn owner_adapter_exposes_pre_top_four_bounded_candidates() {
 #[tokio::test]
 async fn typed_kg_relations_route_to_exact_owner_channels_without_generic_relabelling() {
     let temp = TempDir::new().expect("temp");
-    let owner = agent_id(64);
+    let owner = agent_id(/*suffix*/ 64);
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("store");
@@ -245,12 +248,15 @@ async fn typed_kg_relations_route_to_exact_owner_channels_without_generic_relabe
 
     let scope = CognitiveScope::AgentPrivate;
     let cut = store
-        .lane_c_snapshot(&access, &scope, 200)
+        .lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 200)
         .await
         .expect("cut");
     let snapshot_key = CognitiveSnapshotKeyV1::new(vector(&cut)).expect("snapshot key");
     let observation = store
-        .observe_memory_retrieval(&access, &RetrievalRequest::new("Alpha", 200))
+        .observe_memory_retrieval(
+            &access,
+            &RetrievalRequest::new("Alpha", /*now_unix_seconds*/ 200),
+        )
         .await
         .expect("observation");
 
@@ -316,7 +322,7 @@ async fn typed_kg_relations_route_to_exact_owner_channels_without_generic_relabe
 #[tokio::test]
 async fn owner_adapter_rejects_observation_from_a_different_cut() {
     let temp = TempDir::new().expect("temp");
-    let owner = agent_id(62);
+    let owner = agent_id(/*suffix*/ 62);
     let store = CognitiveStore::open(&layout(&temp, &owner))
         .await
         .expect("store");
@@ -336,7 +342,7 @@ async fn owner_adapter_rejects_observation_from_a_different_cut() {
         .expect("seed");
     let scope = CognitiveScope::AgentPrivate;
     let cut = store
-        .lane_c_snapshot(&access, &scope, 200)
+        .lane_c_snapshot(&access, &scope, /*now_unix_seconds*/ 200)
         .await
         .expect("cut");
 
@@ -358,7 +364,10 @@ async fn owner_adapter_rejects_observation_from_a_different_cut() {
         .expect("correct");
 
     let observation = store
-        .observe_memory_retrieval(&access, &RetrievalRequest::new("Beacon", 200))
+        .observe_memory_retrieval(
+            &access,
+            &RetrievalRequest::new("Beacon", /*now_unix_seconds*/ 200),
+        )
         .await
         .expect("new observation");
     let snapshot_key = CognitiveSnapshotKeyV1::new(vector(&cut)).expect("old snapshot key");
