@@ -1,0 +1,36 @@
+{
+  "when": "2026-12-10 12:08:16 UTC",
+  "repository": "https://github.com/sierra-research/tau2-bench",
+  "commit": "d92229001ad574251e4696545abcae1e74c3edaf",
+  "files": {
+    "c": {
+      "path": "data/tau2/results/final/claude-3-7-sonnet-20250219_telecom_default_gpt-4.1-2025-04-14_4trials.json",
+      "oid": "25242a9374cc025c219fbd7b8eec94d48acd8ac5"
+    },
+    "fw": {
+      "path": "data/tau2/results/final/gpt-4.1-2025-04-14_telecom-workflow_default_gpt-4.1-2025-04-14_4trials.json",
+      "oid": "8d04499576a660637f15dfbaf90e90106da6c014"
+    },
+    "f": {
+      "path": "data/tau2/results/final/gpt-4.1-2025-04-14_telecom_default_gpt-4.1-2025-04-14_4trials.json",
+      "oid": "bce33ce98057cb58d22815d328396d41bf9ef1ba"
+    },
+    "m": {
+      "path": "data/tau2/results/final/gpt-4.1-mini-2025-04-14_telecom_base_gpt-4.1-2025-04-14_4trials.json",
+      "oid": "dbf2417f7878315b80fc9c9605a9dbf93fe04fd6"
+    },
+    "ow": {
+      "path": "data/tau2/results/final/o4-mini-2025-04-16_telecom-workflow_default_gpt-4.1-2025-04-14_4trials.json",
+      "oid": "502833b9fac89307a5d2d151bf4377b0cb215082"
+    },
+    "o": {
+      "path": "data/tau2/results/final/o4-mini-2025-04-16_telecom_default_gpt-4.1-2025-04-14_4trials.json",
+      "oid": "17d091253fb096b00dfa62a1e8858cdbdae1e007"
+    }
+  },
+  "goal": "New domain with user-side actions invisible to the agent. New family and tool names. 3 sources in training c f o, 3 shifted sources held out entirely (additional m model and two workflow variants fw and ow of f and o). Historical synthetic records only. Known archive sizes and assistant pattern before any scores. Measure prediction not task outcome.",
+  "groups": "114 task IDs under 15 user scenario templates across 3 issue purposes. Shared tasks and simulated support conditions. Primary grouped by scenario: SHA256 of canonical JSON sorted within purpose. Hold first out for test and second for dev, remaining for train (3,3,9). Sensitivity by sorted task ID hash within purpose, first ceil(20%) test next ceil(20%) dev. No identities or initialization used in features. Equal tasks and sources, equal trials and action mass per episode. Also report test by independent template. No user-level confidence claims.",
+  "visible": "Ignore initial unsolicited reply. Entire current ordered assistant tool bundle as target, reply separate. User tool calls and responses requested by user are hidden entirely. User natural language and previous assistant-visible result kind and action names usable. No personal fields, agent reasoning, answer content, current arguments or future scores. Learner labels from training only. Unseen targets counted incorrect.",
+  "methods": "Fixed V1 design. Compare majority reply, single c,f,o, pooled analytic full bundle and multiclass logistic. Dev selection only c f o. Ridge [.3,3,30,300], CE [.3,3,30], first maximum wins. Compare bundle exact versus first tool metric. Hurdle: first respond or call then tool bundle conditional. Stage 1 binary gate with old domains at a constant weighted prior (0, .1,.5,1,3) in shared action-blind representation. Select on dev 3 sources only. Report full panel, shifted only, m only and pre-action held-out gate accuracy separately. Observational evaluation.",
+  "scope": "Template labels and actor names do not enter features. The same simulated customer may occur under different task IDs. Repeated results are descriptive."
+}

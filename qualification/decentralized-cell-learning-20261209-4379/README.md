@@ -1,5 +1,19 @@
 # Hepta 去中心化 Cell 学习：研究原件与准入部件
 
+## V12 离线 SDK 接入、第三域在线更新与完整数值界
+
+- [官方 SDK 接入](integration_v8/agent_live/README.zh-CN.md)使用本地确定性教师，真实调用 Runner、审批和回调。14 个教师会话中 7 条样本生效。学生实际选择工具，4 项测试撤回前全对、撤回一组后 2 项正确，参数与独立冷训一致。两个在途会话授权撤回后，迟到结果没有新增事实。
+- [电信实验](integration_v8/telecom/README.zh-CN.md)从六组公开归档得到 50,819 次可见决策。训练新教师使用 300 条轨迹的实际开闭时刻，峰值重叠 57 条。六种更新和 11 个快照对 705,540 次冷解预测完全一致。新来源的有序元组得分从 58.06% 提至 66.39%，原三来源共用新头会退步。按已知来源分派可保持旧输出。隐藏来源后，首次出错才切换的保留规则能保持整轨迹命中，代价见[推导](integration_v8/telecom/PROOF.md)。
+- [HCSN 整轨与岭头误差](integration_v8/dyadic_bounds/README.md)从冻结参数和新序列重建实数参考。在原正则 0.01 下，粗上界只保证 18 个布局，投影上界与直接区间均覆盖 32 个布局。更弱正则与更严格门槛有反例。
+
+~~~sh
+python -B verify_sources.py
+python -B integration_v8/telecom/verify.py
+~~~
+
+SDK 和整轨数值复算请在临时副本中按各自说明运行。真实账号、生产模型和链端采用均未启用。以下为[上次提交](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/500ea20f969f9d3370726597c0b9d75193e2bfe5)及历史批次。
+
+
 ## V11 从可见轨迹到有向分派与自主增边
 
 1. [固定每轮 204 条轨迹](integration_v8/interaction/README.zh-CN.md)后，五来源轮换比原双教师均分高 2.52 个百分点。开发集对所有分组和有向边的选择在共同留出集上的优势有限。知道教师来源时，独立交叉熵头 68.38%，定向共享岭头 68.82%，差值区间跨零。
