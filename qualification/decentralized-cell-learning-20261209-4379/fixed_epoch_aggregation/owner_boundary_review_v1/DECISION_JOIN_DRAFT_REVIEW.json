@@ -1,0 +1,61 @@
+{
+  "compiler_runs_for_this_draft": 0,
+  "findings": [
+    {
+      "detail": "Signature verification uses the current Ledger verifier and Generator role; original principal, controller, credential chain, signing key, scope and authority epoch are compared to the owner-read Decision.",
+      "id": "original_generator",
+      "result": "PASS_STATIC"
+    },
+    {
+      "detail": "Separate signing domain binds logical Ledger, private projection digest, exact Decision record/event/support and actual Memory owner/policy revision/source support/consumer workspace/Replay parameter scope/artifact consumer. Equality is checked against derived owner fields.",
+      "id": "signed_domain_and_relation",
+      "result": "PASS_STATIC"
+    },
+    {
+      "detail": "Projection and actual Memory source are checked before/after source I/O; Generator signature is checked again with a fresh host time after the final source wait. These are source/Ledger checks, not a cross-owner transaction or current live Encoder-adoption check.",
+      "id": "currentness",
+      "result": "PASS_STATIC_WITH_EXPLICIT_LIMIT"
+    },
+    {
+      "detail": "Source member digest uses logical Ledger binding plus immutable Decision event, excluding request ID/current cut/policy revision. Invocation binding separately includes private feature witness/profile/input/features/relation/current projection.",
+      "id": "identity_vs_invocation",
+      "result": "PASS_STATIC"
+    },
+    {
+      "detail": "The stable member is one authenticated Decision. It does not define a whole trajectory, multiple HCSN temporal rows, or deduplication across all Cell/feature/target epochs. Aggregate membership still requires an explicit domain.",
+      "id": "source_unit_scope",
+      "result": "LIMIT_MUST_REMAIN"
+    },
+    {
+      "detail": "Joined view has private construction and DENY_ALL; no signature generation, Decision append, unknown probability imputation, training effect, consume fact, candidate adoption or utility assertion was found in this draft.",
+      "id": "authority",
+      "result": "PASS_STATIC"
+    }
+  ],
+  "input": {
+    "bytes": 13973,
+    "sha256": "595fc0fe8a0f7262fcd6bfe424f1a4c7a80895e3040f0a1e68538f386c65f0ec",
+    "snapshot_path": "draft_review_inputs/objective_input_decision.unqualified.rs",
+    "source_path": "/workspace/scratch/4379076ac21a/hepta_action_edit_work/qualification/decentralized-cell-learning-20261209-4379/decision_feature_join/source/objective_input_decision.rs"
+  },
+  "native_tests_executed_for_this_draft": 0,
+  "pending_dependencies": [
+    {
+      "id": "projection_getters",
+      "requirement": "ledger_binding_digest must expose the actual private owner binding; binding_digest must canonically encode private Ledger/trust distribution generation/objective/full frontier including segment and sealed state, bound and member event order. No caller-provided digest."
+    },
+    {
+      "id": "private_witness_hooks",
+      "requirement": "Both byte/JSON hooks must first validate their exact expected profile and pass only their own private replay, batch and witness digest to the restricted helper. This review has not seen those hooks yet."
+    },
+    {
+      "id": "qualified_integration",
+      "requirement": "Source module/export topology, type compilation, actual tests for no Outcome, wrong original Generator/current cut/permission and same member across different encoding requests remain future gates, not covered by static review."
+    }
+  ],
+  "recommended_tests_status": "proposed by parent, not executed here",
+  "reviewer": "cellhead_materializer",
+  "schema": "hepta.decision-feature-join-draft-independent-review.v1",
+  "source_snapshot_not_added_to_runtime_tree": true,
+  "status": "STATIC_SOURCE_REVIEW_PASS_CONDITIONAL_ON_PRIVATE_HOOKS_AND_CANONICAL_PROJECTION_DIGEST"
+}
