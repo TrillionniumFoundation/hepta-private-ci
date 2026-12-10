@@ -51,14 +51,14 @@ def ancestor(root: Path, older: str, newer: str) -> bool:
     return result.returncode == 0
 
 
-def remote_heads(root: Path) -> dict[str, str]:
+def remote_heads(root: Path, *, require_main: bool = True) -> dict[str, str]:
     result: dict[str, str] = {}
     for line in git(root, "ls-remote", "--heads", "origin").stdout.splitlines():
         sha, ref = line.split("\t", 1)
         if not ref.startswith("refs/heads/") or not SHA.fullmatch(sha):
             raise RefSafetyError("Unexpected remote ref encoding")
         result[ref.removeprefix("refs/heads/")] = sha
-    if "main" not in result or len(result) > MAX_BRANCHES:
+    if (require_main and "main" not in result) or len(result) > MAX_BRANCHES:
         raise RefSafetyError("Missing main or excessive branch count")
     return result
 
@@ -99,13 +99,18 @@ def validate_selection(selection: Any) -> dict[str, Any]:
 def hia_protection(root: Path, name: str, sha: str, baseline: str) -> bool:
     if "hia" in name.casefold():
         return True
+    entries = git(root, "ls-tree", "-r", "-t", "--name-only", "-z", sha).stdout.split("\0")
+    if any("hia" in entry.casefold() or entry.casefold().endswith((".hepta", ".hia"))
+           for entry in entries):
+        return True
     # Keep the premerge base: comparing against current main after integration
     # would erase the evidence. History also catches added-then-deleted files.
     # Disable rename detection so moves out of HIA retain their source paths.
     paths = git(root, "log", "--format=", "--name-only", "--no-renames", "-z",
                 "--full-history", "--root", "--diff-merges=first-parent", sha,
                 "--not", baseline, "--").stdout
-    return any(HIA_PATH.search(path) for path in paths.split("\0") if path)
+    return any(HIA_PATH.search(path) or path.casefold().endswith(".hepta")
+               for path in paths.split("\0") if path)
 
 
 def write_receipt(output: Path, receipt: dict[str, Any]) -> None:
@@ -194,6 +199,74 @@ def plan_retirement(root: Path, output: Path, selection: Any = None) -> dict[str
     return plan
 
 
+def verify_post_push_main(
+    root: Path, previous_main: str, deletions: list[tuple[str, str]], heads: dict[str, str],
+) -> None:
+    live_main = heads.get("main")
+    if live_main is None:
+        raise RefSafetyError("Main disappeared during deletion")
+    if git(root, "cat-file", "-e", f"{live_main}^{{commit}}", check=False).returncode:
+        # Fetch the observed commit, not a moving branch or a no-op push refspec.
+        git(root, "fetch", "--no-tags", "origin", live_main)
+    if not ancestor(root, previous_main, live_main):
+        raise RefSafetyError("Main history was replaced during deletion")
+    for name, sha in deletions:
+        if not ancestor(root, sha, live_main):
+            raise RefSafetyError(f"Deleted head is not retained by observed main: {name}")
+
+
+def restore_original_heads(
+    root: Path, deletions: list[tuple[str, str]], before: dict[str, str] | None,
+    receipt: dict[str, Any],
+) -> dict[str, str] | None:
+    """Recover absent original refs without replacing any concurrently recreated ref."""
+    attempts: list[dict[str, Any]] = []
+    receipt["restorationAttempts"] = attempts
+    for name, sha in deletions:
+        attempt: dict[str, Any] = {"branch": name, "expectedSha": sha}
+        attempts.append(attempt)
+        if before is not None and name in before:
+            attempt["observedSha"] = before[name]
+            attempt["skipped"] = (
+                "original_head_present" if before[name] == sha else "concurrent_head_preserved"
+            )
+            continue
+        try:
+            result = git(
+                root, "push", "--porcelain", f"--force-with-lease=refs/heads/{name}:",
+                "origin", f"{sha}:refs/heads/{name}", check=False,
+            )
+            attempt["pushExitCode"] = result.returncode
+            attempt["pushOutput"] = result.stdout + result.stderr
+        except (RefSafetyError, OSError, subprocess.TimeoutExpired) as error:
+            attempt["error"] = str(error)
+    after = None
+    try:
+        after = remote_heads(root, require_main=False)
+    except (RefSafetyError, OSError, subprocess.TimeoutExpired) as error:
+        receipt["restorationObservationError"] = str(error)
+    receipt["originalHeadsPresent"] = [
+        name for name, sha in deletions if after is not None and after.get(name) == sha
+    ]
+    receipt["branchesRestored"] = [
+        attempt["branch"] for attempt in attempts
+        if attempt.get("pushExitCode") == 0
+        and after is not None and after.get(attempt["branch"]) == attempt["expectedSha"]
+    ]
+    receipt["branchesUnrestored"] = [
+        {
+            "branch": name, "expectedSha": sha,
+            "observedSha": None if after is None else after.get(name),
+            "reason": "remote_state_unavailable" if after is None else (
+                "ref_absent_after_restore" if name not in after else "concurrent_head_preserved"
+            ),
+        }
+        for name, sha in deletions if after is None or after.get(name) != sha
+    ]
+    receipt["recoveryComplete"] = not receipt["branchesUnrestored"]
+    return after
+
+
 def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dict[str, Any]:
     path = output / "plan.json"
     if sha256(path) != expected_plan_sha256:
@@ -235,6 +308,11 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
             raise RefSafetyError("Candidate no longer retained by main")
         else:
             deletions.append((name, sha))
+    deletion_names = {name for name, _ in deletions}
+    preserved_heads = {
+        name: sha for name, sha in current.items()
+        if name != "main" and name not in deletion_names
+    }
     receipt: dict[str, Any] = {
         "schema": "hepta.branch-retirement-receipt.v2", "planSha256": expected_plan_sha256,
         "main": current["main"], "defaultBranch": default,
@@ -242,60 +320,102 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
         "branchesDeleted": [], "batches": [], "sourceChangesMade": False,
         "singleMainRefVerified": False,
     }
-    after = current
+    after: dict[str, str] | None = current
+    attempted: list[tuple[str, str]] = []
+    last_verified_main = current["main"]
+    batch_receipt: dict[str, Any] | None = None
     write_receipt(output, receipt)
-    for offset in range(0, len(deletions), DELETE_BATCH_SIZE):
-        fetch_heads(root)
-        current = remote_heads(root)
-        default = remote_default(root)
-        if not ancestor(root, plan["main"], current["main"]):
-            receipt["error"] = "Main history was replaced; stopped remaining batches"
+    try:
+        for offset in range(0, len(deletions), DELETE_BATCH_SIZE):
+            after = None
+            fetch_heads(root)
+            current = remote_heads(root, require_main=False)
             after = current
-            break
-        batch = []
-        for name, sha in deletions[offset:offset + DELETE_BATCH_SIZE]:
-            if name == default or current.get(name) != sha:
-                skipped.append({"branch": name, "reason": "changed_before_batch"})
-            elif not ancestor(root, sha, current["main"]):
-                receipt["error"] = "Candidate no longer retained by main"
+            default = remote_default(root)
+            verify_post_push_main(root, last_verified_main, attempted, current)
+            last_verified_main = current["main"]
+            batch = []
+            for name, sha in deletions[offset:offset + DELETE_BATCH_SIZE]:
+                if name == default or current.get(name) != sha:
+                    skipped.append({"branch": name, "reason": "changed_before_batch"})
+                elif not ancestor(root, sha, current["main"]):
+                    raise RefSafetyError("Candidate no longer retained by main")
+                else:
+                    batch.append((name, sha))
+            if not batch:
+                continue
+            args = ["push", "--atomic", "--porcelain"]
+            args += [f"--force-with-lease=refs/heads/{name}:{sha}" for name, sha in batch]
+            args += ["origin"] + [f":refs/heads/{name}" for name, _ in batch]
+            batch_receipt = {"requested": [name for name, _ in batch],
+                             "main": current["main"], "defaultBranch": default,
+                             "status": "pending", "deleted": []}
+            receipt["batches"].append(batch_receipt)
+            attempted.extend(batch)
+            write_receipt(output, receipt)
+            try:
+                result = git(root, *args, check=False)
+                receipt["pushExitCode"] = result.returncode
+                receipt["pushOutput"] = result.stdout + result.stderr
+                batch_receipt.update({"exitCode": result.returncode,
+                                      "pushOutput": receipt["pushOutput"], "status": "sent"})
+                if result.returncode:
+                    receipt["error"] = "Atomic batch rejected; stopped remaining batches"
+            except (RefSafetyError, OSError, subprocess.TimeoutExpired) as error:
+                receipt.pop("pushExitCode", None)
+                receipt.pop("pushOutput", None)
+                batch_receipt.update({"status": "outcome_unknown", "error": str(error)})
+                receipt["error"] = f"Deletion push outcome could not be confirmed: {error}"
+            write_receipt(output, receipt)
+            after = None
+            after = remote_heads(root, require_main=False)
+            receipt["observedMainAfterPush"] = after.get("main")
+            verify_post_push_main(root, current["main"], attempted, after)
+            receipt["retentionVerifiedAfterPush"] = True
+            last_verified_main = after["main"]
+            removed = [name for name, _ in batch if name not in after]
+            batch_receipt.update({"absentAfter": removed, "retentionVerifiedAfterPush": True})
+            if "exitCode" in batch_receipt:
+                batch_receipt["status"] = "verified"
+            if batch_receipt.get("exitCode") == 0:
+                batch_receipt["deleted"] = removed
+            receipt["branchesDeleted"] = [name for name, _ in attempted if name not in after]
+            write_receipt(output, receipt)
+            if receipt.get("error"):
                 break
-            else:
-                batch.append((name, sha))
-        if receipt.get("error"):
-            after = current
-            break
-        if not batch:
-            after = current
-            continue
-        args = ["push", "--atomic", "--porcelain"]
-        args += [f"--force-with-lease=refs/heads/{name}:{sha}" for name, sha in batch]
-        args += ["origin"] + [f":refs/heads/{name}" for name, _ in batch]
-        batch_receipt = {"requested": [name for name, _ in batch],
-                         "main": current["main"], "defaultBranch": default,
-                         "status": "pending", "deleted": []}
-        receipt["batches"].append(batch_receipt)
-        write_receipt(output, receipt)
-        result = git(root, *args, check=False)
-        receipt["pushExitCode"] = result.returncode
-        receipt["pushOutput"] = result.stdout + result.stderr
-        batch_receipt.update({"exitCode": result.returncode,
-                              "pushOutput": receipt["pushOutput"], "status": "sent"})
-        write_receipt(output, receipt)
-        after = remote_heads(root)
-        removed = [name for name, _ in batch if name not in after]
-        batch_receipt.update({"absentAfter": removed, "status": "verified"})
-        if result.returncode == 0:
-            batch_receipt["deleted"] = removed
-            receipt["branchesDeleted"].extend(removed)
-        write_receipt(output, receipt)
-        if result.returncode:
-            receipt["error"] = "Atomic batch rejected; stopped remaining batches"
-            break
-        if after["main"] != current["main"] or remote_default(root) != default:
-            receipt["error"] = "Main or default changed during deletion; stopped remaining batches"
-            break
+            if remote_default(root) != default:
+                receipt["error"] = "Default changed during deletion; stopped remaining batches"
+                break
+            batch_receipt = None
+    except (RefSafetyError, OSError, subprocess.TimeoutExpired) as error:
+        receipt["retentionVerifiedAfterPush"] = False
+        receipt["mainVerificationError"] = str(error)
+        receipt["error"] = "Main retention verification failed; original-ref recovery attempted"
+        receipt["branchesDeletedBeforeRecovery"] = (
+            None if after is None else [name for name, _ in attempted if name not in after]
+        )
+        receipt["recoveryBundle"] = {
+            "path": str(bundle.resolve()), "sha256": plan["bundleSha256"],
+            "refPrefix": "refs/remotes/origin/",
+        }
+        if batch_receipt is not None:
+            batch_receipt["status"] = "verification_failed"
+        after = restore_original_heads(root, attempted, after, receipt)
+        if receipt["branchesUnrestored"]:
+            receipt["error"] += "; some original heads remain unrestored; use the verified bundle"
+    receipt["deletionStateKnown"] = after is not None
+    receipt["branchesDeleted"] = (
+        [] if after is None else [name for name, _ in attempted if name not in after]
+    )
     receipt["remainingHeads"] = after
-    receipt["singleMainRefVerified"] = list(after) == ["main"] and remote_default(root) == "main"
+    if not receipt.get("error") and after is not None and list(after) == ["main"]:
+        try:
+            receipt["singleMainRefVerified"] = remote_default(root) == "main"
+        except (RefSafetyError, OSError, subprocess.TimeoutExpired) as error:
+            receipt["error"] = f"Cannot verify the final default branch: {error}"
+    receipt["preservedHeadsUnchanged"] = after is not None and all(
+        after.get(name) == sha for name, sha in preserved_heads.items()
+    )
     write_receipt(output, receipt)
     if receipt.get("error"):
         raise RefSafetyError(receipt["error"])

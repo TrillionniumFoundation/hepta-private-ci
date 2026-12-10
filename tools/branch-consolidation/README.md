@@ -47,10 +47,12 @@ Selection and exclusion maps must not overlap. Every selected branch must still
 match its frozen SHA when planning. Unselected names are never eligible; an
 explicit exclusion protects the name even if its head later moves. HIA in a
 branch name is always protected, case-insensitively. For selected branches, both
-planning and applying also inspect branch-exclusive history against the frozen
-classification base for HIA path components and `.hia` files. This includes
-merge changes and files that were subsequently removed. Shared HIA paths already
-present in the baseline do not disqualify unrelated Rust work.
+planning and applying inspect the complete current tree, including nested and
+empty tree entries, for HIA names and `.hia` or `.hepta` files. This conservatively
+preserves a branch whose current tree inherits HIA source from the shared baseline.
+They also inspect branch-exclusive history against the frozen classification
+base for HIA path components and `.hia` or `.hepta` files. This includes merge
+changes, renamed paths and files that were subsequently removed.
 
 Path/name checks cannot establish every branch's purpose. Include unnamed HIA
 work and any other excluded work in the explicit exclusion map after content
@@ -60,6 +62,25 @@ selection is a scope declaration, not a source qualification certificate.
 The tool supports up to 100,000 live heads. It previews merges only for selected,
 non-HIA unmerged branches and retains the verified full backup requirement.
 Candidate-head leases do not lock concurrent main rewrites or repository-default
-settings changes. A detected change stops further batches; server-side branch
-protections or a coordinated maintenance window are needed to prevent those
-separate administrative races. No branch protection is bypassed by this tool.
+settings changes. A detected default change stops further batches. No branch
+protection is bypassed by this tool.
+
+## Main retention and recovery
+
+Before each batch and after each deletion push, the observed live `main` must
+descend from the previous verified main and retain every attempted candidate.
+A verified fast-forward is allowed. Main disappearance, replacement or unavailable
+verification fails the operation and attempts to restore all original submitted
+heads, including names removed by earlier batches.
+
+Each restoration uses an explicit absent-ref lease. Concurrently recreated or
+advanced refs are preserved, and a refusal for one name does not block restoration
+of the remaining names. The tool never rewrites main or changes protection.
+Receipts distinguish observed deletions, restoration attempts, exact restored
+and unrestored heads, unknown final state, and the verified recovery bundle.
+A successful recovery does not turn the failed retirement into a successful result.
+The final receipt also reports whether the initially preserved heads are unchanged;
+it never overwrites an independently advanced excluded branch to make that true.
+
+These are observed retention checks, not a compare-and-swap on main. Future
+remote changes after the final observation remain outside the receipt's claim.
