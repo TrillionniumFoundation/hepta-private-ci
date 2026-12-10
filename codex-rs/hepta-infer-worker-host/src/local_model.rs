@@ -5,6 +5,12 @@
 //! grants, manifests, deadlines and handles have private construction paths.
 //! The profile remains non-production until target hardware and independent
 //! acceptance are recorded.
+//!
+//! Accounting belongs to this worker generation. Once a driver call may have
+//! started, dropping its future does not prove that the effect stopped. Unknown
+//! operations retain their reservations and fence new dispatch. Exact terminal
+//! reconciliation releases their charge; a fenced generation still requires
+//! owner-controlled repair, including after process restart.
 
 use std::collections::BTreeMap;
 use std::collections::BTreeSet;
@@ -550,6 +556,7 @@ pub struct DriverLoadedModel {
 #[derive(Clone, Debug)]
 pub struct AttestedModelHandle {
     handle_id: String,
+    load_instance: u64,
     manifest: VerifiedModelManifest,
     worker_generation: u64,
     device_id: String,
@@ -707,6 +714,7 @@ pub struct ResourceManager {
 #[derive(Debug)]
 struct ResourceState {
     worker_generation: u64,
+    last_load_instance: u64,
     fenced: bool,
     maximum_aggregate_memory_bytes: u64,
     maximum_transient_memory_bytes: u64,
@@ -716,10 +724,20 @@ struct ResourceState {
     reserved_transient_bytes: u64,
     active_requests: usize,
     models: BTreeMap<String, ModelResourceRecord>,
+    runs: BTreeMap<String, RunResourceRecord>,
+}
+
+#[derive(Clone, Debug)]
+struct RunResourceRecord {
+    model_id: String,
+    load_instance: u64,
+    transient_bytes: u64,
+    charge_reserved: bool,
 }
 
 #[derive(Clone, Debug)]
 struct ModelResourceRecord {
+    load_instance: u64,
     state: ModelResourceState,
     resident_bytes: u64,
 }
@@ -730,6 +748,7 @@ impl ResourceManager {
         Self {
             inner: Arc::new(Mutex::new(ResourceState {
                 worker_generation: claims.worker_generation,
+                last_load_instance: 0,
                 fenced: false,
                 maximum_aggregate_memory_bytes: claims.maximum_aggregate_memory_bytes,
                 maximum_transient_memory_bytes: claims.maximum_transient_memory_bytes,
@@ -739,6 +758,7 @@ impl ResourceManager {
                 reserved_transient_bytes: 0,
                 active_requests: 0,
                 models: BTreeMap::new(),
+                runs: BTreeMap::new(),
             })),
         }
     }
@@ -790,13 +810,19 @@ impl ResourceManager {
         if total > state.maximum_aggregate_memory_bytes {
             return Err(LocalModelError::ResourceCapacity);
         }
+        let load_instance = state
+            .last_load_instance
+            .checked_add(1)
+            .ok_or(LocalModelError::ArithmeticOverflow)?;
         state.reserved_load_bytes = state
             .reserved_load_bytes
             .checked_add(declared_bytes)
             .ok_or(LocalModelError::ArithmeticOverflow)?;
+        state.last_load_instance = load_instance;
         state.models.insert(
             model_id.to_string(),
             ModelResourceRecord {
+                load_instance,
                 state: ModelResourceState::Loading,
                 resident_bytes: 0,
             },
@@ -805,17 +831,35 @@ impl ResourceManager {
         Ok(LoadReservation {
             manager: self.clone(),
             model_id: model_id.to_string(),
+            load_instance,
             declared_bytes,
             active: true,
+            dispatched: false,
         })
     }
 
-    fn begin_run(&self, transient_bytes: u64) -> Result<RunReservation, LocalModelError> {
+    fn begin_run(
+        &self,
+        model_id: &str,
+        load_instance: u64,
+        operation_id: &str,
+        transient_bytes: u64,
+    ) -> Result<RunReservation, LocalModelError> {
         let mut state = self
             .inner
             .lock()
             .map_err(|_| LocalModelError::LockPoisoned)?;
         require_live(&state)?;
+        let model = state
+            .models
+            .get(model_id)
+            .ok_or(LocalModelError::ModelNotLoaded)?;
+        if model.state != ModelResourceState::Ready
+            || model.load_instance != load_instance
+            || state.runs.contains_key(operation_id)
+        {
+            return Err(LocalModelError::ResourceState);
+        }
         if transient_bytes > state.maximum_transient_memory_bytes
             || state.active_requests >= state.maximum_concurrent_requests
         {
@@ -827,39 +871,67 @@ impl ResourceManager {
         if total > state.maximum_aggregate_memory_bytes {
             return Err(LocalModelError::ResourceCapacity);
         }
-        state.reserved_transient_bytes = state
+        let memory = state
             .reserved_transient_bytes
             .checked_add(transient_bytes)
             .ok_or(LocalModelError::ArithmeticOverflow)?;
-        state.active_requests = state
+        let active = state
             .active_requests
             .checked_add(1)
             .ok_or(LocalModelError::ArithmeticOverflow)?;
+        state.reserved_transient_bytes = memory;
+        state.active_requests = active;
+        state.runs.insert(
+            operation_id.to_string(),
+            RunResourceRecord {
+                model_id: model_id.to_string(),
+                load_instance,
+                transient_bytes,
+                charge_reserved: true,
+            },
+        );
         drop(state);
         Ok(RunReservation {
             manager: self.clone(),
-            transient_bytes,
+            operation_id: operation_id.to_string(),
+            dispatched: false,
         })
     }
 
-    fn begin_unload(&self, model_id: &str) -> Result<(), LocalModelError> {
+    fn release_run(&self, operation_id: &str, settled: bool) -> Result<(), LocalModelError> {
+        let mut state = self
+            .inner
+            .lock()
+            .map_err(|_| LocalModelError::LockPoisoned)?;
+        release_run_locked(&mut state, operation_id, settled)
+    }
+
+    fn begin_unload(&self, model_id: &str, load_instance: u64) -> Result<(), LocalModelError> {
         let mut state = self
             .inner
             .lock()
             .map_err(|_| LocalModelError::LockPoisoned)?;
         require_live(&state)?;
+        if state.runs.values().any(|run| run.model_id == model_id) {
+            return Err(LocalModelError::ResourceState);
+        }
         let record = state
             .models
             .get_mut(model_id)
             .ok_or(LocalModelError::ModelNotLoaded)?;
-        if record.state != ModelResourceState::Ready {
+        if record.state != ModelResourceState::Ready || record.load_instance != load_instance {
             return Err(LocalModelError::ResourceState);
         }
         record.state = ModelResourceState::Draining;
         Ok(())
     }
 
-    fn mark_model(&self, model_id: &str, next: ModelResourceState) -> Result<(), LocalModelError> {
+    fn mark_model(
+        &self,
+        model_id: &str,
+        load_instance: u64,
+        next: ModelResourceState,
+    ) -> Result<(), LocalModelError> {
         let mut state = self
             .inner
             .lock()
@@ -868,20 +940,26 @@ impl ResourceManager {
             .models
             .get_mut(model_id)
             .ok_or(LocalModelError::ModelNotLoaded)?;
+        if record.load_instance != load_instance {
+            return Err(LocalModelError::ResourceState);
+        }
         record.state = next;
         Ok(())
     }
 
-    fn complete_unload(&self, model_id: &str) -> Result<(), LocalModelError> {
+    fn complete_unload(&self, model_id: &str, load_instance: u64) -> Result<(), LocalModelError> {
         let mut state = self
             .inner
             .lock()
             .map_err(|_| LocalModelError::LockPoisoned)?;
-        let resident_bytes = state
+        let model = state
             .models
             .get(model_id)
-            .ok_or(LocalModelError::ModelNotLoaded)?
-            .resident_bytes;
+            .ok_or(LocalModelError::ModelNotLoaded)?;
+        if model.load_instance != load_instance || model.state != ModelResourceState::Draining {
+            return Err(LocalModelError::ResourceState);
+        }
+        let resident_bytes = model.resident_bytes;
         let next_loaded = state
             .loaded_bytes
             .checked_sub(resident_bytes)
@@ -894,17 +972,34 @@ impl ResourceManager {
     fn reconcile_resident(
         &self,
         model_id: &str,
+        load_instance: u64,
+        operation_id: &str,
         resident_bytes: u64,
     ) -> Result<(), LocalModelError> {
         let mut state = self
             .inner
             .lock()
             .map_err(|_| LocalModelError::LockPoisoned)?;
-        let previous = state
+        let Some(run) = state.runs.get(operation_id) else {
+            // An earlier exact terminal observation already released this operation.
+            // A late callback must not change a subsequently loaded model instance.
+            return Ok(());
+        };
+        if run.model_id != model_id || run.load_instance != load_instance {
+            return Err(LocalModelError::ResourceState);
+        }
+        if !run.charge_reserved {
+            // Usage settlement retains the original instance after physical execution.
+            return Ok(());
+        }
+        let model = state
             .models
             .get(model_id)
-            .ok_or(LocalModelError::ModelNotLoaded)?
-            .resident_bytes;
+            .ok_or(LocalModelError::ModelNotLoaded)?;
+        if model.load_instance != load_instance {
+            return Err(LocalModelError::ResourceState);
+        }
+        let previous = model.resident_bytes;
         let next_loaded = state
             .loaded_bytes
             .checked_sub(previous)
@@ -932,17 +1027,24 @@ impl ResourceManager {
 struct LoadReservation {
     manager: ResourceManager,
     model_id: String,
+    load_instance: u64,
     declared_bytes: u64,
     active: bool,
+    dispatched: bool,
 }
 
 impl LoadReservation {
+    fn mark_dispatched(&mut self) {
+        self.dispatched = true;
+    }
+
     fn commit(mut self, resident_bytes: u64) -> Result<(), LocalModelError> {
         let mut state = self
             .manager
             .inner
             .lock()
             .map_err(|_| LocalModelError::LockPoisoned)?;
+        require_live(&state)?;
         let remaining_reserved = state
             .reserved_load_bytes
             .checked_sub(self.declared_bytes)
@@ -960,6 +1062,10 @@ impl LoadReservation {
             .models
             .get_mut(&self.model_id)
             .ok_or(LocalModelError::ResourceState)?;
+        if record.load_instance != self.load_instance || record.state != ModelResourceState::Loading
+        {
+            return Err(LocalModelError::ResourceState);
+        }
         record.resident_bytes = resident_bytes;
         record.state = if over_capacity {
             ModelResourceState::RepairRequired
@@ -1006,6 +1112,13 @@ impl Drop for LoadReservation {
             return;
         }
         if let Ok(mut state) = self.manager.inner.lock() {
+            if self.dispatched {
+                state.fenced = true;
+                if let Some(model) = state.models.get_mut(&self.model_id) {
+                    model.state = ModelResourceState::RepairRequired;
+                }
+                return;
+            }
             if let Some(next) = state.reserved_load_bytes.checked_sub(self.declared_bytes) {
                 state.reserved_load_bytes = next;
                 state.models.remove(&self.model_id);
@@ -1016,28 +1129,75 @@ impl Drop for LoadReservation {
     }
 }
 
+#[derive(Debug)]
 struct RunReservation {
     manager: ResourceManager,
-    transient_bytes: u64,
+    operation_id: String,
+    dispatched: bool,
+}
+
+impl RunReservation {
+    fn mark_dispatched(&mut self) {
+        self.dispatched = true;
+    }
+
+    fn release(self, settled: bool) -> Result<(), LocalModelError> {
+        self.manager.release_run(&self.operation_id, settled)
+    }
 }
 
 impl Drop for RunReservation {
     fn drop(&mut self) {
         if let Ok(mut state) = self.manager.inner.lock() {
-            match (
-                state
-                    .reserved_transient_bytes
-                    .checked_sub(self.transient_bytes),
-                state.active_requests.checked_sub(1),
-            ) {
-                (Some(memory), Some(active)) => {
-                    state.reserved_transient_bytes = memory;
-                    state.active_requests = active;
+            let Some(run) = state.runs.get(&self.operation_id).cloned() else {
+                // An exact terminal reconciliation already released this operation.
+                return;
+            };
+            if !run.charge_reserved {
+                // The effect is terminal; only durable usage settlement is pending.
+                return;
+            }
+            if self.dispatched {
+                state.fenced = true;
+                if let Some(model) = state.models.get_mut(&run.model_id) {
+                    model.state = ModelResourceState::RepairRequired;
                 }
-                _ => state.fenced = true,
+            } else if release_run_locked(&mut state, &self.operation_id, true).is_err() {
+                state.fenced = true;
             }
         }
     }
+}
+
+fn release_run_locked(
+    state: &mut ResourceState,
+    operation_id: &str,
+    settled: bool,
+) -> Result<(), LocalModelError> {
+    let Some(run) = state.runs.get(operation_id) else {
+        return Ok(());
+    };
+    if run.charge_reserved {
+        let (Some(memory), Some(active)) = (
+            state
+                .reserved_transient_bytes
+                .checked_sub(run.transient_bytes),
+            state.active_requests.checked_sub(1),
+        ) else {
+            state.fenced = true;
+            return Err(LocalModelError::ArithmeticOverflow);
+        };
+        state.reserved_transient_bytes = memory;
+        state.active_requests = active;
+    }
+    if settled {
+        state.runs.remove(operation_id);
+    } else if let Some(run) = state.runs.get_mut(operation_id) {
+        // Keep the original handle available for inspection until usage is durable.
+        // This prevents unloading/reloading from losing the operation's identity.
+        run.charge_reserved = false;
+    }
+    Ok(())
 }
 
 fn aggregate_bytes(state: &ResourceState) -> Result<u64, LocalModelError> {
@@ -1152,9 +1312,11 @@ impl LocalModelWorker {
         if self.models.lock().await.contains_key(&model_id) {
             return Err(LocalModelError::ModelAlreadyLoaded);
         }
-        let reservation = self
+        self.validate_grant_now()?;
+        let mut reservation = self
             .resources
             .reserve_load(&model_id, manifest.manifest().declared_weight_bytes)?;
+        reservation.mark_dispatched();
         let loaded = match self.driver.load(&manifest, &self.grant).await {
             Ok(value) => value,
             Err(error) => {
@@ -1184,6 +1346,7 @@ impl LocalModelWorker {
         }
         let handle = AttestedModelHandle {
             handle_id: loaded.handle_id,
+            load_instance: reservation.load_instance,
             manifest,
             worker_generation: self.generation,
             device_id: trusted.device_id,
@@ -1191,8 +1354,10 @@ impl LocalModelWorker {
             resident_bytes: trusted.resident_bytes,
             attestation_digest: trusted.evidence_digest,
         };
+        let mut models = self.models.lock().await;
+        self.validate_grant_now()?;
         reservation.commit(handle.resident_bytes)?;
-        self.models.lock().await.insert(model_id, handle.clone());
+        models.insert(model_id, handle.clone());
         Ok(handle)
     }
 
@@ -1206,30 +1371,46 @@ impl LocalModelWorker {
             .get(model_id)
             .cloned()
             .ok_or(LocalModelError::ModelNotLoaded)?;
-        self.resources.begin_unload(model_id)?;
+        self.validate_grant_now()?;
+        self.resources
+            .begin_unload(model_id, handle.load_instance)?;
         let observed = match self.driver.unload(&handle).await {
             Ok(value) => value,
             Err(error) => {
-                self.resources
-                    .mark_model(model_id, ModelResourceState::Zombie)?;
+                self.resources.mark_model(
+                    model_id,
+                    handle.load_instance,
+                    ModelResourceState::Zombie,
+                )?;
                 return Err(error);
             }
         };
         if !observed.terminal_observed || !observed.released {
-            self.resources
-                .mark_model(model_id, ModelResourceState::Zombie)?;
+            self.resources.mark_model(
+                model_id,
+                handle.load_instance,
+                ModelResourceState::Zombie,
+            )?;
             return Err(LocalModelError::ResourceState);
         }
         let trusted = self.observer.observe_handle(&handle)?;
         validate_resource_observation(&handle, &trusted)?;
         if trusted.generation_fenced || trusted.resident_bytes != 0 {
-            self.resources
-                .mark_model(model_id, ModelResourceState::RepairRequired)?;
+            self.resources.mark_model(
+                model_id,
+                handle.load_instance,
+                ModelResourceState::RepairRequired,
+            )?;
             self.resources.fence_generation()?;
             return Err(LocalModelError::ResourceFenced);
         }
-        self.resources.complete_unload(model_id)?;
-        self.models.lock().await.remove(model_id);
+        let mut models = self.models.lock().await;
+        if models.get(model_id).map(|model| model.load_instance) != Some(handle.load_instance) {
+            return Err(LocalModelError::ResourceState);
+        }
+        self.resources
+            .complete_unload(model_id, handle.load_instance)?;
+        models.remove(model_id);
         Ok(())
     }
 
@@ -1268,17 +1449,36 @@ impl LocalModelWorker {
             )
             .await?;
         match prepared {
-            PreparedRun::Terminal(record) => Ok(result_from_record(&record)),
+            PreparedRun::Terminal(record) => {
+                let result = result_from_record(&record);
+                if result.terminal_observed {
+                    self.resources.release_run(
+                        &request.request_id,
+                        result.state != LocalExecutionState::UsagePending,
+                    )?;
+                }
+                Ok(result)
+            }
             PreparedRun::InspectOnly => {
                 let inspected = self.driver.inspect(&request.request_id).await?;
-                self.finish_reconciliation(&request, &handle, inspected)
-                    .await
+                let result = self
+                    .finish_reconciliation(&request, &handle, inspected)
+                    .await?;
+                if result.terminal_observed {
+                    self.resources.release_run(
+                        &request.request_id,
+                        result.state != LocalExecutionState::UsagePending,
+                    )?;
+                }
+                Ok(result)
             }
-            PreparedRun::Dispatch => {
-                let _reservation = self
-                    .resources
-                    .begin_run(request.maximum_transient_memory_bytes)?;
-                match self
+            PreparedRun::Dispatch(mut reservation) => {
+                self.validate_grant_now()?;
+                if Instant::now() >= deadline.instant() {
+                    return Err(LocalModelError::InvalidDeadline);
+                }
+                reservation.mark_dispatched();
+                let result = match self
                     .driver
                     .run(
                         &request.request_id,
@@ -1307,7 +1507,13 @@ impl LocalModelWorker {
                             "driver returned after durable assignment: {error}"
                         ))),
                     }),
+                };
+                if let Ok(value) = &result
+                    && value.terminal_observed
+                {
+                    reservation.release(value.state != LocalExecutionState::UsagePending)?;
                 }
+                result
             }
         }
     }
@@ -1320,7 +1526,6 @@ impl LocalModelWorker {
         assignment_digest: &str,
         cancelled: bool,
     ) -> Result<PreparedRun, LocalModelError> {
-        let now_ms = self.validate_grant_now()?;
         let semantic_digest = local_semantic_digest(request, &self.grant, handle);
         let control_request = ControlRequest {
             request_id: request.request_id.clone(),
@@ -1347,6 +1552,7 @@ impl LocalModelWorker {
             assignment_digest: assignment_digest.to_string(),
         };
         let mut control = self.control.lock().await;
+        let now_ms = self.validate_grant_now()?;
         control.submit(now_ms, control_request)?;
         let mut record = control
             .get(&request.request_id)
@@ -1379,8 +1585,14 @@ impl LocalModelWorker {
                     "reservation identity conflict".to_string(),
                 ));
             }
+            let resources = self.resources.begin_run(
+                &handle.manifest().manifest().model_id,
+                handle.load_instance,
+                &request.request_id,
+                request.maximum_transient_memory_bytes,
+            )?;
             control.assign(&request.request_id, record.revision, assignment.clone())?;
-            return Ok(PreparedRun::Dispatch);
+            return Ok(PreparedRun::Dispatch(resources));
         }
         if matches!(
             record.state,
@@ -1438,6 +1650,14 @@ impl LocalModelWorker {
         observation: DriverExecutionObservation,
         reconciled: bool,
     ) -> Result<LocalExecutionResult, LocalModelError> {
+        let mut control = self.control.lock().await;
+        let record = control
+            .get(&request.request_id)
+            .cloned()
+            .ok_or_else(|| LocalModelError::Control("assigned record disappeared".to_string()))?;
+        if is_terminal(record.state) {
+            return Ok(result_from_record(&record));
+        }
         validate_execution_observation(request, handle, &observation)?;
         let trusted = self.observer.observe_handle(handle)?;
         validate_resource_observation(handle, &trusted)?;
@@ -1447,6 +1667,8 @@ impl LocalModelWorker {
         }
         self.resources.reconcile_resident(
             &handle.manifest().manifest().model_id,
+            handle.load_instance,
+            &request.request_id,
             trusted.resident_bytes,
         )?;
         if !observation.terminal_observed {
@@ -1495,14 +1717,6 @@ impl LocalModelWorker {
             return Err(LocalModelError::ObservationMismatch);
         }
         let observation_digest = local_observation_digest(&observation);
-        let mut control = self.control.lock().await;
-        let record = control
-            .get(&request.request_id)
-            .cloned()
-            .ok_or_else(|| LocalModelError::Control("assigned record disappeared".to_string()))?;
-        if is_terminal(record.state) {
-            return Ok(result_from_record(&record));
-        }
         let reservation_id = record
             .reservation
             .as_ref()
@@ -1546,9 +1760,9 @@ impl LocalModelWorker {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Debug)]
 enum PreparedRun {
-    Dispatch,
+    Dispatch(RunReservation),
     InspectOnly,
     Terminal(RequestRecord),
 }
@@ -1737,15 +1951,15 @@ fn validate_execution_observation(
     {
         return Err(LocalModelError::ObservationMismatch);
     }
-    if let Some(tokens) = observed.consumed_tokens {
-        if tokens > request.maximum_tokens {
-            return Err(LocalModelError::UsageExceeded);
-        }
+    if let Some(tokens) = observed.consumed_tokens
+        && tokens > request.maximum_tokens
+    {
+        return Err(LocalModelError::UsageExceeded);
     }
-    if let Some(units) = observed.usage_units {
-        if units > request.maximum_usage_units {
-            return Err(LocalModelError::UsageExceeded);
-        }
+    if let Some(units) = observed.usage_units
+        && units > request.maximum_usage_units
+    {
+        return Err(LocalModelError::UsageExceeded);
     }
     if let Some(output) = &observed.output_digest {
         validate_digest(output, "output")?;

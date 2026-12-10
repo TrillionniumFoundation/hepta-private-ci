@@ -22,6 +22,12 @@ impl TrustedClock for FixedClock {
 struct FakeDriver {
     resident_bytes: Arc<AtomicU64>,
     run_calls: AtomicUsize,
+    load_calls: AtomicUsize,
+    unload_calls: AtomicUsize,
+    load_pending: AtomicBool,
+    run_pending: AtomicBool,
+    unload_pending: AtomicBool,
+    terminal_unknown: AtomicBool,
     inspect_calls: AtomicUsize,
     unload_fails: AtomicBool,
     missing_usage: AtomicBool,
@@ -34,6 +40,12 @@ impl FakeDriver {
         Self {
             resident_bytes,
             run_calls: AtomicUsize::new(0),
+            load_calls: AtomicUsize::new(0),
+            unload_calls: AtomicUsize::new(0),
+            load_pending: AtomicBool::new(false),
+            run_pending: AtomicBool::new(false),
+            unload_pending: AtomicBool::new(false),
+            terminal_unknown: AtomicBool::new(false),
             inspect_calls: AtomicUsize::new(0),
             unload_fails: AtomicBool::new(false),
             missing_usage: AtomicBool::new(false),
@@ -50,7 +62,7 @@ impl FakeDriver {
         cancellation: &CancellationToken,
     ) -> DriverExecutionObservation {
         let cancelled = cancellation.is_cancelled();
-        DriverExecutionObservation {
+        let mut observed = DriverExecutionObservation {
             operation_id: operation_id.to_string(),
             handle_id: handle.handle_id().to_string(),
             model_digest: handle.manifest().manifest().model_digest.clone(),
@@ -73,7 +85,13 @@ impl FakeDriver {
                 Some(if cancelled { 0 } else { 7 })
             },
             observed_transient_bytes: 128,
+        };
+        if self.terminal_unknown.load(Ordering::SeqCst) {
+            observed.terminal_observed = false;
+            observed.terminal_status = None;
+            observed.output_digest = None;
         }
+        observed
     }
 }
 
@@ -83,6 +101,7 @@ impl LocalModelDriver for FakeDriver {
         manifest: &'a VerifiedModelManifest,
         _grant: &'a VerifiedResourceGrant,
     ) -> DriverFuture<'a, DriverLoadedModel> {
+        self.load_calls.fetch_add(1, Ordering::SeqCst);
         self.resident_bytes.store(1_024, Ordering::SeqCst);
         let result = DriverLoadedModel {
             handle_id: "handle.1".to_string(),
@@ -91,7 +110,13 @@ impl LocalModelDriver for FakeDriver {
             device_lease_id: manifest.manifest().device_lease_id.clone(),
             observed_loaded_bytes: 1_024,
         };
-        Box::pin(async move { Ok(result) })
+        let pending = self.load_pending.load(Ordering::SeqCst);
+        Box::pin(async move {
+            if pending {
+                std::future::pending::<()>().await;
+            }
+            Ok(result)
+        })
     }
 
     fn run<'a>(
@@ -112,7 +137,11 @@ impl LocalModelDriver for FakeDriver {
         let fail = self
             .fail_run_after_effect_once
             .swap(false, Ordering::SeqCst);
+        let pending = self.run_pending.load(Ordering::SeqCst);
         Box::pin(async move {
+            if pending {
+                std::future::pending::<()>().await;
+            }
             if fail {
                 Err(LocalModelError::Driver(
                     "lost acknowledgement after effect entry".to_string(),
@@ -142,11 +171,16 @@ impl LocalModelDriver for FakeDriver {
         &'a self,
         _handle: &'a AttestedModelHandle,
     ) -> DriverFuture<'a, DriverUnloadObservation> {
+        self.unload_calls.fetch_add(1, Ordering::SeqCst);
         let fails = self.unload_fails.load(Ordering::SeqCst);
         if !fails {
             self.resident_bytes.store(0, Ordering::SeqCst);
         }
+        let pending = self.unload_pending.load(Ordering::SeqCst);
         Box::pin(async move {
+            if pending {
+                std::future::pending::<()>().await;
+            }
             if fails {
                 Err(LocalModelError::Driver("unload failed".to_string()))
             } else {
@@ -474,13 +508,54 @@ async fn missing_usage_stays_pending_and_is_never_inferred_as_zero() {
     assert_eq!(first.state, LocalExecutionState::UsagePending);
     assert_eq!(first.usage_units, None);
     let second = worker
-        .run("model.1", run_request, input, &CancellationToken::new())
+        .run(
+            "model.1",
+            run_request.clone(),
+            input.clone(),
+            &CancellationToken::new(),
+        )
         .await
         .expect("reconcile");
     assert_eq!(second.state, LocalExecutionState::UsagePending);
     assert_eq!(second.usage_units, None);
     assert_eq!(driver.run_calls.load(Ordering::SeqCst), 1);
     assert_eq!(driver.inspect_calls.load(Ordering::SeqCst), 1);
+    let snapshot = worker.resources().snapshot().expect("snapshot");
+    assert_eq!(snapshot.active_requests, 0);
+    assert_eq!(snapshot.reserved_transient_bytes, 0);
+    assert!(!snapshot.fenced);
+    assert!(matches!(
+        worker.unload_model("model.1").await,
+        Err(LocalModelError::ResourceState)
+    ));
+    assert_eq!(driver.unload_calls.load(Ordering::SeqCst), 0);
+    driver
+        .terminal
+        .lock()
+        .expect("observations")
+        .get_mut(&run_request.request_id)
+        .expect("original operation")
+        .usage_units = Some(7);
+    let settled = worker
+        .run("model.1", run_request, input, &CancellationToken::new())
+        .await
+        .expect("settle exact delayed usage");
+    assert_eq!(settled.state, LocalExecutionState::Completed);
+    assert_eq!(settled.usage_units, Some(7));
+    assert_eq!(driver.run_calls.load(Ordering::SeqCst), 1);
+    assert_eq!(driver.inspect_calls.load(Ordering::SeqCst), 2);
+    worker
+        .unload_model("model.1")
+        .await
+        .expect("unload after settlement");
+    assert_eq!(
+        worker
+            .resources()
+            .snapshot()
+            .expect("snapshot")
+            .loaded_bytes,
+        0
+    );
 }
 
 #[tokio::test]
@@ -536,7 +611,7 @@ async fn unload_failure_retains_handle_as_zombie() {
     let driver = Arc::new(FakeDriver::new(Arc::clone(&resident)));
     driver.unload_fails.store(true, Ordering::SeqCst);
     let observer = Arc::new(FakeObserver::new(resident));
-    let worker = worker(&path, grant, driver, observer);
+    let worker = worker(&path, grant, Arc::clone(&driver), observer);
     worker.load_model(manifest()).await.expect("load");
     assert!(worker.unload_model("model.1").await.is_err());
     let snapshot = worker.resources().snapshot().expect("snapshot");
@@ -545,4 +620,380 @@ async fn unload_failure_retains_handle_as_zombie() {
         Some(&ModelResourceState::Zombie)
     );
     assert_eq!(snapshot.loaded_bytes, 1_024);
+    let input = verified_input();
+    assert!(matches!(
+        worker
+            .run(
+                "model.1",
+                request("request.zombie", &input),
+                input,
+                &CancellationToken::new(),
+            )
+            .await,
+        Err(LocalModelError::ResourceState)
+    ));
+    assert_eq!(driver.run_calls.load(Ordering::SeqCst), 0);
+}
+
+fn lifecycle_worker(path: &Path, capacity: u64) -> (LocalModelWorker, Arc<FakeDriver>) {
+    let (_verifier, grant) = signed_grant(capacity);
+    let resident = Arc::new(AtomicU64::new(0));
+    let driver = Arc::new(FakeDriver::new(Arc::clone(&resident)));
+    let observer = Arc::new(FakeObserver::new(resident));
+    (worker(path, grant, Arc::clone(&driver), observer), driver)
+}
+
+fn poll_once_pending<F: Future>(future: Pin<&mut F>) {
+    let mut context = std::task::Context::from_waker(std::task::Waker::noop());
+    assert!(future.poll(&mut context).is_pending());
+}
+
+#[tokio::test]
+async fn cancelled_load_future_keeps_unknown_reservation_and_fences_generation() {
+    let directory = tempfile::tempdir().expect("tempdir");
+    let (worker, driver) = lifecycle_worker(&directory.path().join("load-cancel.journal"), 8_192);
+    driver.load_pending.store(true, Ordering::SeqCst);
+    let mut loading = Box::pin(worker.load_model(manifest()));
+    poll_once_pending(loading.as_mut());
+    assert_eq!(driver.load_calls.load(Ordering::SeqCst), 1);
+    drop(loading);
+    let snapshot = worker.resources().snapshot().expect("snapshot");
+    assert!(snapshot.fenced);
+    assert_eq!(snapshot.reserved_load_bytes, 1_024);
+    assert_eq!(
+        snapshot.models.get("model.1"),
+        Some(&ModelResourceState::RepairRequired)
+    );
+    assert!(matches!(
+        worker.load_model(manifest()).await,
+        Err(LocalModelError::ResourceFenced)
+    ));
+    assert_eq!(driver.load_calls.load(Ordering::SeqCst), 1);
+}
+
+#[tokio::test]
+async fn cancelled_run_future_keeps_charge_until_exact_terminal_reconciliation() {
+    let directory = tempfile::tempdir().expect("tempdir");
+    let (worker, driver) = lifecycle_worker(&directory.path().join("run-cancel.journal"), 8_192);
+    worker.load_model(manifest()).await.expect("load");
+    driver.run_pending.store(true, Ordering::SeqCst);
+    let input = verified_input();
+    let run_request = request("request.cancelled-future", &input);
+    let cancellation = CancellationToken::new();
+    let mut running =
+        Box::pin(worker.run("model.1", run_request.clone(), input.clone(), &cancellation));
+    poll_once_pending(running.as_mut());
+    assert_eq!(driver.run_calls.load(Ordering::SeqCst), 1);
+    drop(running);
+    let snapshot = worker.resources().snapshot().expect("snapshot");
+    assert!(snapshot.fenced);
+    assert_eq!(snapshot.active_requests, 1);
+    assert_eq!(snapshot.reserved_transient_bytes, 256);
+    let terminal = worker
+        .run("model.1", run_request, input, &cancellation)
+        .await
+        .expect("inspect exact terminal observation");
+    assert_eq!(terminal.state, LocalExecutionState::Completed);
+    assert!(terminal.replayed_from_journal);
+    assert_eq!(driver.run_calls.load(Ordering::SeqCst), 1);
+    assert_eq!(driver.inspect_calls.load(Ordering::SeqCst), 1);
+    let snapshot = worker.resources().snapshot().expect("snapshot");
+    assert_eq!(snapshot.active_requests, 0);
+    assert_eq!(snapshot.reserved_transient_bytes, 0);
+    assert!(
+        snapshot.fenced,
+        "terminal accounting does not authorize a repaired generation"
+    );
+}
+
+#[tokio::test]
+async fn unknown_run_observation_does_not_release_resources() {
+    let directory = tempfile::tempdir().expect("tempdir");
+    let (worker, driver) = lifecycle_worker(&directory.path().join("unknown.journal"), 8_192);
+    worker.load_model(manifest()).await.expect("load");
+    driver.terminal_unknown.store(true, Ordering::SeqCst);
+    let input = verified_input();
+    let run_request = request("request.unknown", &input);
+    let result = worker
+        .run(
+            "model.1",
+            run_request.clone(),
+            input.clone(),
+            &CancellationToken::new(),
+        )
+        .await
+        .expect("unknown terminality");
+    assert_eq!(result.state, LocalExecutionState::Quarantined);
+    assert!(!result.terminal_observed);
+    let snapshot = worker.resources().snapshot().expect("snapshot");
+    assert!(snapshot.fenced);
+    assert_eq!(snapshot.active_requests, 1);
+    assert_eq!(snapshot.reserved_transient_bytes, 256);
+    {
+        let mut observations = driver.terminal.lock().expect("observations");
+        let observation = observations
+            .get_mut(&run_request.request_id)
+            .expect("operation");
+        observation.terminal_observed = true;
+        observation.terminal_status = Some(DriverTerminalStatus::Succeeded);
+        observation.output_digest = Some("c".repeat(64));
+    }
+    let terminal = worker
+        .run("model.1", run_request, input, &CancellationToken::new())
+        .await
+        .expect("terminal reconciliation");
+    assert_eq!(terminal.state, LocalExecutionState::Completed);
+    assert_eq!(
+        worker
+            .resources()
+            .snapshot()
+            .expect("snapshot")
+            .active_requests,
+        0
+    );
+    assert_eq!(driver.run_calls.load(Ordering::SeqCst), 1);
+}
+
+#[tokio::test]
+async fn active_model_execution_blocks_unload_before_driver_entry() {
+    let directory = tempfile::tempdir().expect("tempdir");
+    let (worker, driver) = lifecycle_worker(&directory.path().join("busy-unload.journal"), 8_192);
+    worker.load_model(manifest()).await.expect("load");
+    driver.run_pending.store(true, Ordering::SeqCst);
+    let input = verified_input();
+    let cancellation = CancellationToken::new();
+    let mut running = Box::pin(worker.run(
+        "model.1",
+        request("request.busy", &input),
+        input,
+        &cancellation,
+    ));
+    poll_once_pending(running.as_mut());
+    assert!(matches!(
+        worker.unload_model("model.1").await,
+        Err(LocalModelError::ResourceState)
+    ));
+    assert_eq!(driver.unload_calls.load(Ordering::SeqCst), 0);
+    drop(running);
+}
+
+#[tokio::test]
+async fn draining_model_rejects_new_execution_before_driver_entry() {
+    let directory = tempfile::tempdir().expect("tempdir");
+    let (worker, driver) = lifecycle_worker(&directory.path().join("draining.journal"), 8_192);
+    worker.load_model(manifest()).await.expect("load");
+    driver.unload_pending.store(true, Ordering::SeqCst);
+    let mut unloading = Box::pin(worker.unload_model("model.1"));
+    poll_once_pending(unloading.as_mut());
+    assert_eq!(driver.unload_calls.load(Ordering::SeqCst), 1);
+    let input = verified_input();
+    assert!(matches!(
+        worker
+            .run(
+                "model.1",
+                request("request.draining", &input),
+                input,
+                &CancellationToken::new(),
+            )
+            .await,
+        Err(LocalModelError::ResourceState)
+    ));
+    assert_eq!(driver.run_calls.load(Ordering::SeqCst), 0);
+    assert_eq!(
+        worker
+            .resources()
+            .snapshot()
+            .expect("snapshot")
+            .models
+            .get("model.1"),
+        Some(&ModelResourceState::Draining),
+    );
+    drop(unloading);
+}
+
+#[tokio::test]
+async fn resource_rejection_does_not_persist_an_unstarted_assignment() {
+    let directory = tempfile::tempdir().expect("tempdir");
+    let (worker, driver) = lifecycle_worker(&directory.path().join("capacity.journal"), 1_200);
+    worker.load_model(manifest()).await.expect("load");
+    let input = verified_input();
+    let run_request = request("request.capacity", &input);
+    assert!(matches!(
+        worker
+            .run(
+                "model.1",
+                run_request.clone(),
+                input,
+                &CancellationToken::new(),
+            )
+            .await,
+        Err(LocalModelError::ResourceCapacity)
+    ));
+    assert_eq!(driver.run_calls.load(Ordering::SeqCst), 0);
+    let control = worker.control.lock().await;
+    assert_eq!(
+        control
+            .get(&run_request.request_id)
+            .expect("reserved request")
+            .state,
+        RequestState::Reserved
+    );
+    assert_eq!(
+        worker
+            .resources()
+            .snapshot()
+            .expect("snapshot")
+            .active_requests,
+        0
+    );
+}
+
+#[tokio::test]
+async fn old_completed_callback_keeps_reloaded_instance_accounting() {
+    let directory = tempfile::tempdir().expect("tempdir");
+    let (worker, driver) = lifecycle_worker(&directory.path().join("late-callback.journal"), 8_192);
+    let original = worker.load_model(manifest()).await.expect("original load");
+    let input = verified_input();
+    let run_request = request("request.late-callback", &input);
+    let first = worker
+        .run(
+            "model.1",
+            run_request.clone(),
+            input,
+            &CancellationToken::new(),
+        )
+        .await
+        .expect("complete original operation");
+    assert_eq!(first.state, LocalExecutionState::Completed);
+    let observed = driver
+        .terminal
+        .lock()
+        .expect("observations")
+        .get(&run_request.request_id)
+        .expect("original terminal observation")
+        .clone();
+    worker
+        .unload_model("model.1")
+        .await
+        .expect("original unload");
+    let replacement = worker
+        .load_model(manifest())
+        .await
+        .expect("replacement load");
+    assert_eq!(original.handle_id(), replacement.handle_id());
+    assert_ne!(original.load_instance, replacement.load_instance);
+    driver.resident_bytes.store(0, Ordering::SeqCst);
+    let late = worker
+        .finish_observation(&run_request, &original, observed, true)
+        .await
+        .expect("return previously settled operation");
+    assert_eq!(late.state, LocalExecutionState::Completed);
+    assert!(late.replayed_from_journal);
+    let snapshot = worker.resources().snapshot().expect("snapshot");
+    assert_eq!(snapshot.loaded_bytes, 1_024);
+    assert_eq!(snapshot.active_requests, 0);
+    assert!(!snapshot.fenced);
+}
+
+#[tokio::test]
+async fn model_reloads_have_distinct_resource_instances_with_reused_driver_names() {
+    let directory = tempfile::tempdir().expect("tempdir");
+    let (worker, driver) = lifecycle_worker(&directory.path().join("instance.journal"), 8_192);
+    let old = worker.load_model(manifest()).await.expect("load");
+    worker.unload_model("model.1").await.expect("unload");
+    let new = worker.load_model(manifest()).await.expect("reload");
+    assert_eq!(old.handle_id(), new.handle_id());
+    assert_ne!(old.load_instance, new.load_instance);
+    assert!(matches!(
+        worker
+            .resources()
+            .begin_run("model.1", old.load_instance, "request.old-instance", 256),
+        Err(LocalModelError::ResourceState)
+    ));
+    assert!(matches!(
+        worker
+            .resources()
+            .begin_unload("model.1", old.load_instance),
+        Err(LocalModelError::ResourceState)
+    ));
+    let snapshot = worker.resources().snapshot().expect("snapshot");
+    assert_eq!(snapshot.loaded_bytes, 1_024);
+    assert_eq!(snapshot.active_requests, 0);
+    assert_eq!(
+        snapshot.models.get("model.1"),
+        Some(&ModelResourceState::Ready)
+    );
+    assert_eq!(driver.run_calls.load(Ordering::SeqCst), 0);
+    assert_eq!(driver.unload_calls.load(Ordering::SeqCst), 1);
+}
+
+#[tokio::test]
+async fn load_revalidates_grant_after_waiting_for_model_lock() {
+    let directory = tempfile::tempdir().expect("tempdir");
+    let (verifier, grant) = signed_grant(8_192);
+    let resident = Arc::new(AtomicU64::new(0));
+    let driver = Arc::new(FakeDriver::new(Arc::clone(&resident)));
+    let observer = Arc::new(FakeObserver::new(resident));
+    let worker = worker(
+        &directory.path().join("load-revoke.journal"),
+        grant,
+        Arc::clone(&driver),
+        observer,
+    );
+    let guard = worker.models.lock().await;
+    let mut loading = Box::pin(worker.load_model(manifest()));
+    poll_once_pending(loading.as_mut());
+    verifier
+        .update_revocations(
+            9,
+            2,
+            "f".repeat(64),
+            BTreeSet::from(["grant.1".to_string()]),
+        )
+        .expect("revoke");
+    drop(guard);
+    assert!(matches!(loading.await, Err(LocalModelError::GrantRevoked)));
+    let snapshot = worker.resources().snapshot().expect("snapshot");
+    assert_eq!(snapshot.reserved_load_bytes, 0);
+    assert!(snapshot.models.is_empty());
+    assert_eq!(driver.load_calls.load(Ordering::SeqCst), 0);
+}
+
+#[tokio::test]
+async fn unload_revalidates_grant_after_waiting_for_model_lock() {
+    let directory = tempfile::tempdir().expect("tempdir");
+    let (verifier, grant) = signed_grant(8_192);
+    let resident = Arc::new(AtomicU64::new(0));
+    let driver = Arc::new(FakeDriver::new(Arc::clone(&resident)));
+    let observer = Arc::new(FakeObserver::new(resident));
+    let worker = worker(
+        &directory.path().join("unload-revoke.journal"),
+        grant,
+        Arc::clone(&driver),
+        observer,
+    );
+    worker.load_model(manifest()).await.expect("load");
+    let guard = worker.models.lock().await;
+    let mut unloading = Box::pin(worker.unload_model("model.1"));
+    poll_once_pending(unloading.as_mut());
+    verifier
+        .update_revocations(
+            9,
+            2,
+            "f".repeat(64),
+            BTreeSet::from(["grant.1".to_string()]),
+        )
+        .expect("revoke");
+    drop(guard);
+    assert!(matches!(
+        unloading.await,
+        Err(LocalModelError::GrantRevoked)
+    ));
+    let snapshot = worker.resources().snapshot().expect("snapshot");
+    assert_eq!(snapshot.loaded_bytes, 1_024);
+    assert_eq!(
+        snapshot.models.get("model.1"),
+        Some(&ModelResourceState::Ready)
+    );
+    assert_eq!(driver.unload_calls.load(Ordering::SeqCst), 0);
 }
