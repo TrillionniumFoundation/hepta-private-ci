@@ -1,0 +1,48 @@
+{
+  "schema": "independent-weight-verifier-recheck-v1",
+  "source_sha256": "8cf30f796dab1ba46551b019ad3156f85b44ac69933774336243ed2a9d28c940",
+  "counterexamples": [
+    {
+      "case": "ragged_edit_key",
+      "verifier_accepted": false
+    },
+    {
+      "case": "empty_guard_erases_witness_coordinates",
+      "verifier_accepted": false
+    },
+    {
+      "case": "zero_output_width",
+      "verifier_accepted": false
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "test_edit_admissibility",
+        "-v"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_dependent_consistent_targets_are_allowed (test_edit_admissibility.EditAdmissibilityTests.test_dependent_consistent_targets_are_allowed) ... ok\ntest_dependent_new_targets_can_be_inconsistent (test_edit_admissibility.EditAdmissibilityTests.test_dependent_new_targets_can_be_inconsistent) ... ok\ntest_exact_input_validation (test_edit_admissibility.EditAdmissibilityTests.test_exact_input_validation) ... ok\ntest_feature_expansion_can_resolve_exact_obstruction (test_edit_admissibility.EditAdmissibilityTests.test_feature_expansion_can_resolve_exact_obstruction) ... ok\ntest_finite_panel_is_not_nonlinear_global_preservation (test_edit_admissibility.EditAdmissibilityTests.test_finite_panel_is_not_nonlinear_global_preservation) ... ok\ntest_guard_retention_and_multiple_outputs (test_edit_admissibility.EditAdmissibilityTests.test_guard_retention_and_multiple_outputs) ... ok\ntest_guard_rows_do_not_preserve_unseen_keys (test_edit_admissibility.EditAdmissibilityTests.test_guard_rows_do_not_preserve_unseen_keys) ... ok\ntest_independently_found_malformed_input_witnesses_are_rejected (test_edit_admissibility.EditAdmissibilityTests.test_independently_found_malformed_input_witnesses_are_rejected) ... ok\ntest_near_guard_direction_forces_amplification (test_edit_admissibility.EditAdmissibilityTests.test_near_guard_direction_forces_amplification) ... ok\ntest_new_key_in_retained_span_rejects_with_witness (test_edit_admissibility.EditAdmissibilityTests.test_new_key_in_retained_span_rejects_with_witness) ... ok\ntest_reordering_and_redundant_duplication_do_not_change_edit (test_edit_admissibility.EditAdmissibilityTests.test_reordering_and_redundant_duplication_do_not_change_edit) ... ok\ntest_underdetermined_minimum_norm (test_edit_admissibility.EditAdmissibilityTests.test_underdetermined_minimum_norm) ... ok\ntest_zero_keys (test_edit_admissibility.EditAdmissibilityTests.test_zero_keys) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.002s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "run_native_controls.py",
+        "--out",
+        "/workspace/scratch/4379076ac21a/chain_delivery/WEIGHT_ORACLE_REVIEW.json"
+      ],
+      "returncode": 0,
+      "stdout": "{\"backward_calls\": 0, \"case_freeze_sha256\": \"41df75ec9e658c350834cf85c5196b34e9f67f8d7be49477faf346cdc853467b\", \"cases\": 153, \"elapsed_wall_s\": 0.037506421000216505, \"model_calls\": 0, \"native_executed\": false, \"scope\": \"finite exact algebra controls; no model training or speed comparison\"}\n",
+      "stderr": ""
+    }
+  ],
+  "all_passed": true,
+  "native_executed_by_this_review": false,
+  "theorem_review": "linear feasibility/minimum norm proof correct for fixed feature coordinates; parameter freedom not functional capacity; finite-key guards not global retention"
+}

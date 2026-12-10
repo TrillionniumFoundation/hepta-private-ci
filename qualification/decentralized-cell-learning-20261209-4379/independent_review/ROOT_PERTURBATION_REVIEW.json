@@ -1,0 +1,21 @@
+{
+  "schema": "hepta-root-circuit-perturbation-review-v1",
+  "document": "/workspace/scratch/4379076ac21a/cells_work/edit_circuit_perturbation.zh-CN.md",
+  "sha256": "6da6f72eb68a70d7c2aa2981570c21cf02cc9e5af9fbcbc0d82e242749b03dde",
+  "result": "PASS_UNDER_EXPLICIT_ASSUMPTIONS",
+  "proofs_reviewed": [
+    "fixed-DAG finite nilpotent path sum",
+    "common-domain contraction fixed-point sensitivity",
+    "strict argmax half-margin"
+  ],
+  "findings": [
+    "Both trajectories and mixed local arguments must remain in the domain where uniform gains and edits are bounded.",
+    "The F-prime fixed point must exist; a uniformly small functional edit alone does not establish stability.",
+    "The source correctly includes all paths rather than only a single longest path.",
+    "Finite guard equalities do not imply a uniform perturbation bound on future keys.",
+    "The strict half-gap bound is necessary to exclude ties in general."
+  ],
+  "new_model_calls": 0,
+  "new_numerical_tests": 0,
+  "production_contract_verified": false
+}

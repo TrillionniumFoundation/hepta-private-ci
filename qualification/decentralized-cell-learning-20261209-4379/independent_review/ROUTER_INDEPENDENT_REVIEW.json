@@ -1,0 +1,52 @@
+{
+  "schema": "hepta-softmax-router-independent-theory-review-v3",
+  "reviewer": "weight_editing",
+  "source_path": "/workspace/scratch/4379076ac21a/cells_work/router_gain_derivation.zh-CN.md",
+  "source_bytes": 10904,
+  "source_sha256": "65c26f27c321f03c5e4d4f75e0062d9a4d0270a1af3887b1fd641ab68de76d13",
+  "result": "pass_under_explicit_assumptions",
+  "reviewed": [
+    "Finite-dimensional dual-norm Gruss covariance bound with sharp 1/4 constant",
+    "Finite-difference softmax gain including pairwise logit gaps, expert diameter and temperature",
+    "Fixed roster and hard top-k discontinuity boundary",
+    "Common reference residual epsilon and a common positive weighted norm",
+    "Bounded-delay B-fair schedule using the complete retained history envelope",
+    "History-window B+D contraction and epoch reference drift",
+    "Nonnegative gains; integer B>=1, D>=0 and K>=1",
+    "Recurrent output/state space identification Y_i=X_i and invariant mixed-read domain",
+    "Constructive 0.5*tanh(2Gx) softmax identity and row inequalities for v=(2,1), q=3/4",
+    "Section 8 mass-preserving cloning with nonnegative priors summing to one; zero mass needs a zero prior, not a finite logit",
+    "Section 8 deletion identity F-F_minus=p_i(f_i-F_minus), p_i<1, and uniform expert diameter bound p_i D"
+  ],
+  "counterexamples_checked": [
+    "Hard top-1 sign(x) from constant experts",
+    "Alternating contractive maps with different fixed points produce a two-cycle",
+    "Individually nilpotent G1 and G2 have a product with eigenvalue four",
+    "A current-only error bound fails for delay-one history (1,0); including the entire history resolves the bound"
+  ],
+  "required_clarifications_added": [
+    "State/output space identification",
+    "Nonnegative coefficients and integer schedule bounds",
+    "Invariant domain including disturbances"
+  ],
+  "not_claimed": [
+    "Global gain bounds estimated only from sampled Jacobians",
+    "Current Hepta hard router implements this continuous operator",
+    "HIA runtime qualification",
+    "Model training or generalization results"
+  ],
+  "model_calls": 0,
+  "native_calls": 0,
+  "previous_source_sha256": "2f0250ad234a05e325e2f9061ab7690f9e946cf50cf41dbe556130d6103c00bc",
+  "delta_only_followup": "Original theorems unchanged; the final section 8 was independently checked by exact algebra.",
+  "clone_and_deletion_addendum": {
+    "clone_identity": "Replace unnormalized mass w_i by alpha_j*w_i for identical outputs f_i, with alpha_j>=0 and sum(alpha_j)=1. Both the normalizer and weighted numerator are unchanged pointwise; F is unchanged.",
+    "deletion_identity": "For p_i<1, F=(1-p_i)F_minus+p_i f_i, so ||F-F_minus||=p_i||f_i-F_minus||<=p_i D. This uses convexity of the norm and a common output diameter.",
+    "qualifications": [
+      "All clone outputs must actually be identical at the point/domain where equality is claimed. Training them differently ends that equality.",
+      "A pointwise observed p_i is not a global perturbation bound. Uniform use requires a uniform p_max.",
+      "Cloning preserves this mixture function, not compute cost, representation novelty, or reward entitlement.",
+      "Removing an expert still requires checking the new routing gains and recurrent domain."
+    ]
+  }
+}

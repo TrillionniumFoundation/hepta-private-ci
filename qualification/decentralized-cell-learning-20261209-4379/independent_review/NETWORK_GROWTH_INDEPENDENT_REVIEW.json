@@ -1,0 +1,50 @@
+{
+  "schema": "hepta-network-growth-independent-math-review-v1",
+  "reviewer": "weight_editing",
+  "document": {
+    "path": "/workspace/scratch/4379076ac21a/research/NETWORK_GROWTH_AND_POUW.zh-CN.md",
+    "sha256": "660a2c4d60ed6d33c363e91b2e9963467cf8a6e73c0e2f133848eb144e2182f9"
+  },
+  "result": "PASS_UNDER_EXPLICIT_ASSUMPTIONS",
+  "reviewed_sections": [
+    "2",
+    "3",
+    "4",
+    "6",
+    "6.1"
+  ],
+  "conditions_verified": {
+    "fixed_existing_expert_function_and_direct_cost": true,
+    "closed_L2_space_and_optimal_old_projection": true,
+    "normalized_ridge_uses_N_lambda": true,
+    "explicit_positive_N_and_lambda": true,
+    "atomic_A_B_n_dedup": true,
+    "non_IID_empirical_vs_population": true,
+    "PSD_is_not_Byzantine_authentication": true,
+    "global_history_conditional_validity": true,
+    "predictable_alpha_expectation_budget": true,
+    "global_parent_CAS": true,
+    "implemented_capability_not_claimed": true
+  },
+  "derivations": {
+    "observational_nonidentifiability": "The same deterministic a0, reward 0 observation law arises under a1 rewards +1 and -1; regrets 1-p and p imply max regret >=1/2 for any log-only learner. This is an information lower bound for that support gap, not a general prohibition on improvement.",
+    "oracle_gain": "For fixed old expert pointwise net utilities, max(V_old,v_j)-V_old=(v_j-V_old)_+ pointwise; expectation gives the gain. Net realized gain subtracts router regret and coordination-cost changes. Existing expert function/cost changes require evaluation as a new full candidate.",
+    "novel_feature": "With r orthogonal to S and z_perp orthogonal to S, minimize E[(r-a z_perp)^2]; a*=E[r z_perp]/E[z_perp^2]. The decrease is the displayed squared correlation over residual energy. Nonzero new direction alone is insufficient when correlation is zero.",
+    "federated_ridge": "Expanding J gives H=sum(A)/N+lambda I, Q=sum(B)/N. With lambda>0, W*=H^-1 Q and J(What)-J(W*)=tr((What-W*)^T H (What-W*))=tr(E^T H^-1 E)<=||E||F^2/lambda. Equivalently solve (sum(A)+N lambda I)W=sum(B). Order invariance is mathematical; floating-point summation requires a separate tolerance or deterministic reduction contract.",
+    "conditional_monotone_adoption": "For each predictable candidate risk alpha_j, conditional type-I error on the full global history implies P(false adoption j)<=E[alpha_j]. Countable union and Tonelli give total <=E[sum alpha_j]<=beta. On its complement, every atomically adopted exact-parent successor has positive true U gain at the same distribution; telescoping establishes monotonicity. No rate, universal cell acceptance, unbounded gain or runtime implementation follows."
+  },
+  "implementation_additions": [
+    "Atomically deduplicate (A,B,n) under one batch identity and epoch binding; fix coordinate, target, feature version and sample weights. A duplicate must not modify any statistic.",
+    "For a target population different from pooled sample frequency, define nonnegative sample/client weights before learning; aggregate weighted X^T X, X^T Y and total weight consistently. Do not average local optimal weights.",
+    "PSD and dimension checks cannot establish Byzantine validity: d=1, A=1 with arbitrary B changes the minimizer arbitrarily. Bind source/labels/counts and enforce common contribution bounds; robust aggregation needs its own objective and guarantees.",
+    "Use fixed support bounds and a valid gain-to-betting transformation. Arbitrary clipping does not by itself transfer a nonpositive mean-net-gain null to E[X|history]<=0.",
+    "Before adopting, bind complete Circuit semantics and full costs, unique global risk spending, unchanged tested parent, and rollout version. Any stale parent requires a new valid comparison or an explicit composition theorem."
+  ],
+  "not_established": [
+    "Production integration",
+    "Distribution-free learning of unobserved actions",
+    "Byzantine robustness of raw additive ridge statistics",
+    "Global population generalization from empirical objective residual",
+    "Any universal growth or speed guarantee"
+  ]
+}
