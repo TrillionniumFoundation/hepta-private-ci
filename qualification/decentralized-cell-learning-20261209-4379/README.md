@@ -4,7 +4,25 @@
 
 仓库基线为 `7b19b2269f57776d464d0f5364dd601a2765ba2b`。所有修改限于本目录。相邻的链侧研究改动在 [Trillionnium-Chain draft PR #1090](https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1090)，其准入与共识边界应单独审阅；[原发布回读](audit/chain_publication/PUBLISH_DELIVERY.json) 固定 head `e88f40b549bc7ed5c27157279fb11ee54b516926`、tree `48166a8ad5eb9c712826829a11cdadc969d7a839`，该 PR 的目标是已有研究分支，未激活 main。
 
-## 当前进度 V6：真实编码、已观察动作与可验证的批次边界
+## 当前进度 V7：在线读出、角色耦合和有成本的验收
+
+| 问题 | 实验或证明 | 边界 |
+|---|---|---|
+| 每个前缀都交付一次线性头 | 首版三角追加慢于重解；小样本重写后，3072 维首提议 / 公开正例的 8 前缀总中位时间 263.422 / 294.611 μs，较两种批量布局中更快者约 1.865× / 1.705×；无 top-1 差异 | 8 个已曝光拟合入口、同精度、同交付次数。若只交付最终模型，不应向批量法收取额外 7 次求解费 |
+| 重复键和撤销 | 固定 8 键、每条模拟流 4096 个带号事件；保留首次正则化写入副本的失败。修复后 168 个检查点中 162 非空过原门、6 个全空返回空值 | 仅 8×4 个计数不足以证明真实来源、授权或去重；重复事件不能代替新任务 |
+| 内容与跨键连接 | 13 个实际旧探查，4 个单例在任务内中心化后全部消失。改用绝对反馈后出手且公开通过从 5 次升至 7 次，去单例又降至 5 次。三组切断跨键块均未改变动作 | 有非零计算边、拟合目标改善，没有证据说明边本身新增成功。共享全候选头的 8 个已曝光选择各可被某个单次错标改变，同一次错标最多改变其中两个 |
+| 按整组或任意子集放行 | 固定六角色全过才放行，与按角色分别放行是不同合同。M=32、每角色 2 错的固定模式下，事前一次抽齐、首次失败停止，按角色查完再换的期望净值由预付 −41.993 改为 +14.291 ticks。任意子集的旧 9 簇例可在读标签前免掉 8 ticks | 要求未执行费用可取消、不可重抽。无望筛查只允许早拒。检验不能代替真实收益、诚实来源与长期结算 |
+| 真实输入边界 | 固定代码中终态通知仅有最后消息摘要或空，不能恢复完整工具轨迹。签名 fixture 的后续托管提交遇 HTTP 499，状态 MAY_HAVE_BEEN_SENT，回收 0 件 | 本次调用数与费用未知，未重复提交，也未把上一批向量套到新的签名输入 |
+
+[映射](CURRENT_PROGRESS_V7.json)和[台账](integration_v7/BLOCKERS_CURRENT_V7.csv) 为当前入口。57 项为 **16 CLOSED_LOCAL、11 QUALIFIED_COMPONENT、7 OPEN_INTEGRATION、17 OPEN_PROTOCOL、6 OPEN_SCIENCE**。7 行更新证据或剩余条件，状态未提升。219 个引用、150 个不同 SHA-256 已核实原件与包内位置。
+
+### 审阅入口
+
+- 在线读出：[每步变化](matched_head/PREFIX_RESULTS.zh-CN.md)、[字典压缩](matched_head/COMPRESSED.zh-CN.md)、[错标敏感度](matched_head/CONTENT_COUNTERS_AND_SENSITIVITY.zh-CN.md)、[仅观察过的候选](matched_head/observed_edges/OBSERVED_EDGE.zh-CN.md)、[单例消融](matched_head/SINGLETON.zh-CN.md)。两份审计脚本的实际运行字节保留为完整 .py.xz，文本副本各去掉一个末尾空行。
+- 费用与边界：[必须全过](mandatory_cohort/README.zh-CN.md)、[同质与单个未知高错角色的调度](mandatory_cohort/SCHEDULING.zh-CN.md)、[无望时提前拒绝](semantic_circuit/stratified_queue_v1/FUTILITY.zh-CN.md)。
+- [终态事件覆盖](native_turn_item_coverage/README.zh-CN.md)、[签名输入提交状态](encoder_signed_fixture_v6/README.zh-CN.md)。上批 V6 的本地完整提交 `694de414…` 与本次新增的 10 个组件提交分开固定；V6 初次远端身份查询遇 API 限流，仅完成只读查询，未写入分支或 PR。本目录保留 [本地 V6 复建清单及原回执](integration_v7/ASSEMBLY_ORIGINALS_V7.tar.xz)，增量 Git 对象不递归装入所提交的树。原 `just fmt` 对本次 14 份 Python 源所在范围执行，退出 0、字节不变；它没有为这些路径注册 Python 格式化器。
+
+## V6 历史证据：真实编码、已观察动作与可验证的批次边界
 
 | 证据 | 结果 | 适用范围 |
 |---|---|---|
@@ -14,7 +32,7 @@
 | 配平固定头 | 同精度、输入和标签，12 组直接法、GD、CG 均达相同残差门。全 3072 维 λ=2、公开通过标签，中位微秒 148.639 / 739.772 / 587.252。另用手写语义键做内容对照，1152 个换位控制保持选择内容 | 局部更新时间排除编码、通信、验收等成本。该主组位置输出为恒定 D；内容法已更换表示，不能套用计时或外推普遍替代 BP |
 | 整轨迹簇分层抽查 | 同一抽签给出任意已承诺子集、角色与池的同时下界。9 簇穷举 512 个固定错误布局，每布局 60 种抽签，32 个子集：最坏下界失效 3/60 | 小例没有任何正的池下界，联合规则始终拒绝。另一个手算例池下界 +12、角色各 −6；不能只凭池的正收益分配个人信用 |
 
-[证据映射](CURRENT_PROGRESS_V6.json) 及 [台账](integration_v6/BLOCKERS_CURRENT_V6.csv) 为当前入口。57 项为 **16 CLOSED_LOCAL、11 QUALIFIED_COMPONENT、7 OPEN_INTEGRATION、17 OPEN_PROTOCOL、6 OPEN_SCIENCE**。10 行补证或更新条件，状态未提升。202 个引用、133 个不同身份全部对应包内原件。原 CSV 和 LF 可读副本逐记录相同，SHA 分列。
+[证据映射](CURRENT_PROGRESS_V6.json) 及 [台账](integration_v6/BLOCKERS_CURRENT_V6.csv) 是上一批的入口。57 项为 **16 CLOSED_LOCAL、11 QUALIFIED_COMPONENT、7 OPEN_INTEGRATION、17 OPEN_PROTOCOL、6 OPEN_SCIENCE**。10 行补证或更新条件，状态未提升。202 个引用、133 个不同身份全部对应包内原件。原 CSV 和 LF 可读副本逐记录相同，SHA 分列。
 
 ### 如何核对本批结果
 
@@ -96,7 +114,7 @@ V4 的 Rust 消费记录对应格式化前实际 binary，后续 scoped fix/fmt 
 - [学习增长、验证成本与持续共识信用](protocol_math/LEARNING_PROGRESS_AND_CREDIT.zh-CN.md)、[固定 Chain 配置原件](protocol_math/CHAIN_JOINT_CONSENSUS_SNAPSHOT.json)。
 - [实际 HCSN 与原参数门失败](fixed_epoch_aggregation/ordered_rankone_v2/RESULTS.zh-CN.md)、[两个数值域的精确目标](fixed_epoch_aggregation/ordered_rankone_analysis/README.zh-CN.md)、[仿射 epoch 迁移推导](fixed_epoch_aggregation/AFFINE_EPOCH_MIGRATION.zh-CN.md)、[全部候选的独立输出差异界](fixed_epoch_aggregation/independent_discrepancy_v2/README.zh-CN.md)、[原 feature/state 定位](fixed_epoch_aggregation/batch_feature_diagnosis_v1/README.zh-CN.md)。
 - [Objective feature 与签名 Episode 入口](objective_feature_producer/README.zh-CN.md)、[Outcome 前 Decision 视图](decision_supervision/README.zh-CN.md)、[真实 encoder 恢复记录](encoder_profile_restore/README.zh-CN.md)、[序列模仿与外部恢复条件](protocol_math/SEQUENTIAL_IMITATION_AND_RESET.zh-CN.md)。
-- [当前 57 项进度与完整引用映射](CURRENT_PROGRESS_V6.json)、[原冻结权重编辑清单](weight_space/component_blockers.json)、[原冻结 Circuit 清单](circuit/component_blockers.json)、[独立审阅](independent_review/)。旧组件清单保留历史时点，当前剩余条件以 V6 台账及各具体合同为准。
+- [当前 57 项进度与完整引用映射](CURRENT_PROGRESS_V7.json)、[原冻结权重编辑清单](weight_space/component_blockers.json)、[原冻结 Circuit 清单](circuit/component_blockers.json)、[独立审阅](independent_review/)。旧组件清单保留历史时点，当前剩余条件以 V7 台账及各具体合同为准。
 
 ## 当前源码与历史执行身份
 
