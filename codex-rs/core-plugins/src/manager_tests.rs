@@ -7333,3 +7333,166 @@ fn remote_catalog_in_flight_stale_refresh_preserves_auth_mode_boundary() {
         "different auth modes must not share in-flight stale refresh requests"
     );
 }
+
+#[test]
+fn remote_catalog_in_flight_stale_refresh_retries_completed_scope_before_batch_ends() {
+    let config = RemotePluginServiceConfig::new(
+        "https://plugins.example/".to_string(),
+        test_http_client_factory(),
+    );
+    let request = |scopes: &[RemotePluginScope]| RemoteCatalogCacheRefreshRequest {
+        service_config: config.clone(),
+        auth: None,
+        scopes: scopes.iter().copied().collect(),
+        mode: RemoteCatalogCacheRefreshMode::OnlyIfStale,
+    };
+    let mut state = RemoteCatalogCacheRefreshState {
+        active_request: Some(request(&[
+            RemotePluginScope::Global,
+            RemotePluginScope::User,
+        ])),
+        in_flight: true,
+        ..Default::default()
+    };
+    assert!(
+        state
+            .without_in_flight_stale_scopes(request(&[RemotePluginScope::Global]))
+            .is_none()
+    );
+
+    // The Global attempt finished without a fresh cache entry. User still
+    // belongs to the same active batch, but only User should be coalesced.
+    state.complete_scope(RemotePluginScope::Global);
+    let retry = state
+        .without_in_flight_stale_scopes(request(&[
+            RemotePluginScope::Global,
+            RemotePluginScope::User,
+        ]))
+        .expect("the completed Global attempt may be retried immediately");
+    assert_eq!(retry.scopes, BTreeSet::from([RemotePluginScope::Global]));
+    assert!(
+        state
+            .without_in_flight_stale_scopes(request(&[RemotePluginScope::User]))
+            .is_none()
+    );
+    assert!(state.in_flight);
+}
+
+#[tokio::test]
+async fn remote_catalog_in_flight_stale_refresh_retries_failed_scope_over_http() {
+    use tokio::io::AsyncBufReadExt;
+    use tokio::io::AsyncWriteExt;
+    use tokio::io::BufReader;
+    use tokio::net::TcpListener;
+    use tokio::sync::oneshot;
+
+    let home = TempDir::new().expect("temporary cache home");
+    let listener = TcpListener::bind("127.0.0.1:0")
+        .await
+        .expect("bind test catalog");
+    let config = RemotePluginServiceConfig::new(
+        format!("http://{}", listener.local_addr().expect("catalog address")),
+        test_http_client_factory(),
+    );
+    let auth = CodexAuth::create_dummy_chatgpt_auth_for_testing();
+    let manager = Arc::new(test_plugins_manager(home.path().to_path_buf()));
+    let request = || RemoteCatalogCacheRefreshRequest {
+        service_config: config.clone(),
+        auth: Some(auth.clone()),
+        scopes: BTreeSet::from([RemotePluginScope::Global, RemotePluginScope::User]),
+        mode: RemoteCatalogCacheRefreshMode::OnlyIfStale,
+    };
+    let (user_reached, user_request) = oneshot::channel();
+    let (release_user, user_gate) = oneshot::channel();
+    let server = tokio::spawn(async move {
+        let mut user_reached = Some(user_reached);
+        let mut user_gate = Some(user_gate);
+        for (scope, status) in [
+            ("GLOBAL", "400 Bad Request"),
+            ("USER", "200 OK"),
+            ("GLOBAL", "200 OK"),
+        ] {
+            let (socket, _) = listener.accept().await.expect("physical catalog request");
+            let mut socket = BufReader::new(socket);
+            let mut line = String::new();
+            socket.read_line(&mut line).await.expect("request line");
+            assert!(line.starts_with(&format!("GET /ps/plugins/list?scope={scope}&")));
+            loop {
+                line.clear();
+                assert_ne!(
+                    socket.read_line(&mut line).await.expect("request header"),
+                    0
+                );
+                if line == "\r\n" {
+                    break;
+                }
+            }
+            if scope == "USER" {
+                user_reached
+                    .take()
+                    .expect("one User request")
+                    .send(())
+                    .expect("waiter alive");
+                user_gate
+                    .take()
+                    .expect("one User gate")
+                    .await
+                    .expect("release User request");
+            }
+            let body = r#"{"plugins":[],"pagination":{"next_page_token":null}}"#;
+            let response = format!(
+                "HTTP/1.1 {status}\r\nContent-Type: application/json\r\nConnection: close\r\nContent-Length: {}\r\n\r\n{body}",
+                body.len()
+            );
+            socket
+                .get_mut()
+                .write_all(response.as_bytes())
+                .await
+                .expect("write response");
+        }
+    });
+    manager.schedule_remote_catalog_cache_refresh(request());
+    tokio::time::timeout(Duration::from_secs(5), user_request)
+        .await
+        .expect("first Global failed and User started")
+        .expect("live fixture");
+    manager.schedule_remote_catalog_cache_refresh(request());
+    {
+        let state = manager
+            .remote_catalog_cache_refresh_state
+            .read()
+            .expect("catalog queue");
+        assert!(state.in_flight);
+        assert_eq!(state.requests.len(), 1, "failed Global should be pending");
+        assert_eq!(
+            state.requests[0].scopes,
+            BTreeSet::from([RemotePluginScope::Global])
+        );
+    }
+    release_user.send(()).expect("release User");
+    tokio::time::timeout(Duration::from_secs(5), server)
+        .await
+        .expect("physical Global retry")
+        .expect("catalog worker received expected requests");
+    tokio::time::timeout(Duration::from_secs(5), async {
+        loop {
+            if !manager
+                .remote_catalog_cache_refresh_state
+                .read()
+                .expect("catalog queue")
+                .in_flight
+            {
+                break;
+            }
+            tokio::time::sleep(Duration::from_millis(10)).await;
+        }
+    })
+    .await
+    .expect("refresh worker settled");
+    assert!(crate::remote::has_fresh_cached_remote_plugin_catalog(
+        home.path(),
+        &config,
+        Some(&auth),
+        RemotePluginScope::Global,
+    ));
+}
