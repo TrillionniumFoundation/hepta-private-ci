@@ -120,6 +120,20 @@ def command_specs() -> list[dict[str, Any]]:
             ],
         },
         {
+            "name": "implementation-map-tests",
+            "cwd": ROOT,
+            "argv": [
+                sys.executable,
+                "-m",
+                "unittest",
+                "discover",
+                "-s",
+                "scripts",
+                "-p",
+                "test_hepta_implementation_maps.py",
+            ],
+        },
+        {
             "name": "rustfmt",
             "cwd": CODEX_RS,
             "argv": ["cargo", "fmt", "--all", "--", "--check"],
@@ -191,6 +205,7 @@ def command_specs() -> list[dict[str, Any]]:
             "argv": [
                 "bazel",
                 "test",
+                "--jobs=2",
                 "//codex-rs/hepta-context-compiler:all",
                 "//codex-rs/ext/hepta-prompt:all",
                 "//codex-rs/hepta-codex-adapter:all",

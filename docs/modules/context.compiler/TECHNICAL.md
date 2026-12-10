@@ -7,7 +7,7 @@
 - Reviewed base SHA: `78ad401a54d2da53a27ac9190553244e3d76caf4`
 - Working branch: `integration/context-compiler-six-heads-20261210`
 - Source manifest: `docs/modules/context.compiler/MODULE_MANIFEST.json`
-- Canonical manifest SHA-256: `41eb3bffa1d2f2296079dc05bf401ad3aa5b14387e29c34ff7455a8d394177e2`
+- Canonical manifest SHA-256: `28867990754dc01531dbb82f5ebbc0c79a7b4e238b06e71e3c0b623c362c01ac`
 - Source fingerprint SHA-256: `c48de9e7580dc7bffd639bf0630b507aa2a12a2956c7669612ee5798bf130e51`
 - Work package: `CTX-1-CONTEXT-COMPILER` / `integration_in_progress`
 - Generator: `scripts/generate_context_compiler_module_docs.py`
@@ -244,16 +244,17 @@ Qualification commands:
 1. `python3 scripts/generate_context_compiler_module_docs.py --check`
 2. `python3 scripts/verify-context-compiler-truth.py`
 3. `python3 -m unittest discover -s scripts -p context_compiler_qualification_tests.py`
-4. `cargo fmt --all -- --check`
-5. `just test --locked -p codex-hepta-context-compiler -p codex-hepta-prompt-registry -p codex-hepta-intelligence -p codex-hepta-agentd -p codex-hepta-prompt-extension -p codex-hepta-codex-adapter -p codex-api -p codex-extension-api -p codex-core --lib -E '(package(codex-core) & test(model_provider_policy::)) | !package(codex-core)' --test-threads 2 --retries 0`
-6. `cargo clippy --locked -p codex-hepta-context-compiler --all-targets -- -D warnings`
-7. `cargo clippy --locked -p codex-hepta-context-compiler -p codex-hepta-prompt-registry -p codex-hepta-intelligence -p codex-hepta-agentd -p codex-hepta-prompt-extension -p codex-hepta-codex-adapter -p codex-api -p codex-extension-api -p codex-core --lib`
-8. `cargo deny --locked check bans licenses sources`
-9. `cargo deny --locked check advisories`
-10. `just bazel-lock-check`
-11. `bazel test //codex-rs/hepta-context-compiler:all //codex-rs/ext/hepta-prompt:all //codex-rs/hepta-codex-adapter:all --test_output=errors`
-12. `python3 scripts/hepta-readiness.py verify`
-13. `python3 scripts/hepta-docs.py verify`
+4. `python3 -m unittest discover -s scripts -p test_hepta_implementation_maps.py`
+5. `cargo fmt --all -- --check`
+6. `just test --locked -p codex-hepta-context-compiler -p codex-hepta-prompt-registry -p codex-hepta-intelligence -p codex-hepta-agentd -p codex-hepta-prompt-extension -p codex-hepta-codex-adapter -p codex-api -p codex-extension-api -p codex-core --lib -E '(package(codex-core) & test(model_provider_policy::)) | !package(codex-core)' --test-threads 2 --retries 0`
+7. `cargo clippy --locked -p codex-hepta-context-compiler --all-targets -- -D warnings`
+8. `cargo clippy --locked -p codex-hepta-context-compiler -p codex-hepta-prompt-registry -p codex-hepta-intelligence -p codex-hepta-agentd -p codex-hepta-prompt-extension -p codex-hepta-codex-adapter -p codex-api -p codex-extension-api -p codex-core --lib`
+9. `cargo deny --locked check bans licenses sources`
+10. `cargo deny --locked check advisories`
+11. `just bazel-lock-check`
+12. `bazel test --jobs=2 //codex-rs/hepta-context-compiler:all //codex-rs/ext/hepta-prompt:all //codex-rs/hepta-codex-adapter:all --test_output=errors`
+13. `python3 scripts/hepta-readiness.py verify`
+14. `python3 scripts/hepta-docs.py verify`
 
 The workflow writes a JSON receipt that is bound to `GITHUB_SHA`, records every command and exit
 status, hashes the generated truth set, and uploads the receipt even on failure. Documentation must

@@ -117,6 +117,7 @@
       "python3 scripts/generate_context_compiler_module_docs.py --check",
       "python3 scripts/verify-context-compiler-truth.py",
       "python3 -m unittest discover -s scripts -p context_compiler_qualification_tests.py",
+      "python3 -m unittest discover -s scripts -p test_hepta_implementation_maps.py",
       "cargo fmt --all -- --check",
       "just test --locked -p codex-hepta-context-compiler -p codex-hepta-prompt-registry -p codex-hepta-intelligence -p codex-hepta-agentd -p codex-hepta-prompt-extension -p codex-hepta-codex-adapter -p codex-api -p codex-extension-api -p codex-core --lib -E '(package(codex-core) & test(model_provider_policy::)) | !package(codex-core)' --test-threads 2 --retries 0",
       "cargo clippy --locked -p codex-hepta-context-compiler --all-targets -- -D warnings",
@@ -124,7 +125,7 @@
       "cargo deny --locked check bans licenses sources",
       "cargo deny --locked check advisories",
       "just bazel-lock-check",
-      "bazel test //codex-rs/hepta-context-compiler:all //codex-rs/ext/hepta-prompt:all //codex-rs/hepta-codex-adapter:all --test_output=errors",
+      "bazel test --jobs=2 //codex-rs/hepta-context-compiler:all //codex-rs/ext/hepta-prompt:all //codex-rs/hepta-codex-adapter:all --test_output=errors",
       "python3 scripts/hepta-readiness.py verify",
       "python3 scripts/hepta-docs.py verify"
     ]

@@ -1029,6 +1029,90 @@ const TEXT: &str = r##"} pub fn raw_decoy() {}"##;
             self.migrate()
         self.assertEqual(before, self.map_bytes())
 
+    def test_custom_execution_claims_cannot_be_migrated_across_source_drift(self):
+        self.write("src/alpha/lib.rs", "pub fn calculate() { let revision = 1; }\n")
+        self.commit("owner source changed")
+        for claim in (
+            "requestLocalReadOnlyProductExecutionProved",
+            "authenticatedProductionProductExecutionProved",
+            "productionWriterActivated",
+            "independentDecisionEvidenceProved",
+            "namedHostQualificationReceiptProved",
+        ):
+            with self.subTest(claim=claim):
+                self.rows["alpha"]["claimBoundary"][claim] = True
+                self.change_maps()
+                path = self.root / "docs/modules/alpha/IMPLEMENTATION_MAP.json"
+                before = path.read_bytes()
+                with (
+                    self.assertRaises(ValueError),
+                    contextlib.redirect_stdout(io.StringIO()),
+                ):
+                    maps.migrate(["alpha"])
+                self.assertEqual(path.read_bytes(), before)
+                self.rows["alpha"]["claimBoundary"][claim] = False
+                self.change_maps()
+
+
+class PublicReexportInventoryTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.source = self.root / "owner-crate" / "src"
+        self.source.mkdir(parents=True)
+        patcher = patch.object(maps, "ROOT", self.root)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def write(self, relative, text):
+        path = self.source / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+    def test_source_split_preserves_transitive_public_functions(self):
+        self.write(
+            "lib.rs",
+            "mod canonical;\npub use canonical::prepare;\n"
+            "pub use canonical::suspend;\n",
+        )
+        self.write(
+            "canonical.rs",
+            '#[path = "canonical_continuation.rs"]\nmod continuation;\n'
+            "pub use continuation::prepare;\npub use continuation::suspend;\n",
+        )
+        self.write(
+            "canonical_continuation.rs",
+            "pub fn prepare<T>() {}\npub fn suspend<'a>() {}\nfn private() {}\n",
+        )
+        self.assertEqual(
+            maps.public_rust_functions("owner-crate"), {"prepare", "suspend"}
+        )
+
+    def test_default_nested_modules_and_aliases_keep_the_public_name(self):
+        self.write("lib.rs", "mod facade;\npub use facade::run as execute;\n")
+        self.write("facade/mod.rs", "mod inner;\npub use inner::run;\n")
+        self.write("facade/inner.rs", "pub fn run() {}\n")
+        self.assertEqual(maps.public_rust_functions("owner-crate"), {"execute"})
+
+    def test_transitive_scan_excludes_private_functions_methods_and_types(self):
+        self.write(
+            "lib.rs",
+            "mod facade;\npub use facade::run;\npub use facade::Record;\n",
+        )
+        self.write(
+            "facade.rs",
+            '#[path = "implementation.rs"]\nmod implementation;\n'
+            "pub use implementation::run;\npub use implementation::Record;\n",
+        )
+        self.write(
+            "implementation.rs",
+            "pub struct Record;\nimpl Record { pub fn method() {} }\n"
+            'const TEXT: &str = "pub fn quoted() {}";\n'
+            "fn private() {}\npub fn run() {}\n",
+        )
+        self.assertEqual(maps.public_rust_functions("owner-crate"), {"run"})
+
 
 if __name__ == "__main__":
     unittest.main()

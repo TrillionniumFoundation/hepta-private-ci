@@ -578,6 +578,11 @@ EXECUTION_CLAIMS = frozenset(
     {
         "productionImplementation",
         "productExecutionProved",
+        "requestLocalReadOnlyProductExecutionProved",
+        "authenticatedProductionProductExecutionProved",
+        "productionWriterActivated",
+        "independentDecisionEvidenceProved",
+        "namedHostQualificationReceiptProved",
         "independentAcceptance",
         "activation",
         "release",
@@ -1204,27 +1209,83 @@ def top_level_rust_source(text: str) -> str:
 
 
 def public_rust_functions(root: str) -> set[str]:
-    """Root public free functions and explicit single-name re-exports.
+    """Root free functions, following explicit local single-name re-exports.
 
-    The inventoried surface is source-level, including cfg-qualified exports;
-    associated methods and private helpers are not independent operations.
+    Resolve file modules transitively, including literal path attributes.
+    A source split must not hide an existing public function.
+    Associated methods, private helpers and type re-exports remain excluded.
+    This bounded source inventory does not replace compiler qualification.
     """
     src = checked_source_path(ROOT, root) / "src"
     lib = src / "lib.rs"
     if not lib.is_file():
         return set()
-    text = top_level_rust_source(lib.read_text(encoding="utf-8"))
     declaration = r"\bpub\s+(?:(?:async|const|unsafe)\s+)*(?:extern\s+)?fn\s+([A-Za-z_][A-Za-z0-9_]*)\b"
-    functions = set(re.findall(declaration, text))
-    for module, name in re.findall(
-        r"\bpub\s+use\s+([A-Za-z_][A-Za-z0-9_]*)::([A-Za-z_][A-Za-z0-9_]*)\s*;", text
-    ):
-        source = src / f"{module}.rs"
-        if source.is_file() and name in re.findall(
-            declaration, top_level_rust_source(source.read_text(encoding="utf-8"))
-        ):
-            functions.add(name)
-    return functions
+    module_declaration = re.compile(
+        r"(?P<attributes>(?:#\s*\[[^\]]*\]\s*)*)"
+        r"(?:pub(?:\s*\([^)]*\))?\s+)?mod\s+"
+        r"(?P<name>[A-Za-z_][A-Za-z0-9_]*)\s*;"
+    )
+    reexport = re.compile(
+        r"\bpub\s+use\s+(?:self::)?([A-Za-z_][A-Za-z0-9_]*)::"
+        r"([A-Za-z_][A-Za-z0-9_]*)(?:\s+as\s+([A-Za-z_][A-Za-z0-9_]*))?\s*;"
+    )
+    cache: dict[Path, set[str]] = {}
+    visiting: set[Path] = set()
+
+    def exported(source: Path) -> set[str]:
+        relative = source.resolve().relative_to(ROOT.resolve())
+        source = checked_source_path(ROOT, str(relative))
+        if source in cache:
+            return cache[source]
+        if source in visiting:
+            raise ValueError(f"cyclic local Rust re-export: {relative}")
+        visiting.add(source)
+        original = source.read_text(encoding="utf-8")
+        text = top_level_rust_source(original)
+        functions = set(re.findall(declaration, text))
+        modules = {
+            match.group("name"): match for match in module_declaration.finditer(text)
+        }
+        for module, name, alias in reexport.findall(text):
+            binding = modules.get(module)
+            if binding is None:
+                # External crate exports are outside this local source inventory.
+                continue
+            attributes = original[slice(*binding.span("attributes"))]
+            path_attributes = re.findall(
+                r'#\s*\[\s*path\s*=\s*"([^"\\\r\n]+)"\s*\]', attributes
+            )
+            if len(path_attributes) > 1:
+                raise ValueError(f"ambiguous Rust module path: {relative}::{module}")
+            if path_attributes:
+                candidates = [source.parent / path_attributes[0]]
+            else:
+                if re.search(r"#\s*\[\s*path\s*=", binding.group("attributes")):
+                    raise ValueError(
+                        f"unsupported Rust module path: {relative}::{module}"
+                    )
+                directory = (
+                    source.parent
+                    if source.name in {"lib.rs", "main.rs", "mod.rs"}
+                    else source.with_suffix("")
+                )
+                candidates = [
+                    directory / f"{module}.rs",
+                    directory / module / "mod.rs",
+                ]
+            found = [path for path in candidates if path.is_file()]
+            if len(found) != 1:
+                raise ValueError(
+                    f"missing or ambiguous Rust module: {relative}::{module}"
+                )
+            if name in exported(found[0]):
+                functions.add(alias or name)
+        visiting.remove(source)
+        cache[source] = functions
+        return functions
+
+    return exported(lib)
 
 
 def verify(
