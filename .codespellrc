@@ -4,5 +4,6 @@ skip = .git*,vendor,third_party,*-lock.yaml,*.lock,.codespellrc,*test.ts,*.jsonl
 check-hidden = true
 # The R19 artifact manifest binds this exact quotation in ERRATA.json.
 # PFT qualification stores checksummed F32/Q22 arrays and Python bytes as base64.
-ignore-regex = ^\s*"image/\S+": ".*|\b(afterAll)\b|\bdoesnot(?= qualify all8fit population",$)|^[A-Za-z0-9+/]{64171}=$|(?<="payload": ")(?:[A-Za-z0-9+/]{207531}|[A-Za-z0-9+/]{51883})=(?=")|^    b"[A-Za-z0-9+/]{80,120}={0,2}"$
+# localL denotes the archived mathematical L bound in the PFT evidence.
+ignore-regex = ^\s*"image/\S+": ".*|\b(afterAll)\b|\bdoesnot(?= qualify all8fit population",$)|^[A-Za-z0-9+/]{64171}=$|(?<="payload": ")(?:[A-Za-z0-9+/]{207531}|[A-Za-z0-9+/]{51883})=(?=")|^    b"[A-Za-z0-9+/]{80,120}={0,2}"$|(?<=const )localL(?==\[A,B\])|(?<=length,)localL(?=,naive:trial)|(?<=Math.max\(\.\.\.)localL(?=\)\))|(?<=")localL(?=": \[)
 ignore-words-list = ratatui,ser,iTerm,iterm2,iterm,te,TE,PASE,SEH,disjointness

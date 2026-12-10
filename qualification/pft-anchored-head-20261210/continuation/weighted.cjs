@@ -2,7 +2,7 @@
 const {sha256,bytes64}=require("./arrays.cjs");
 const {seq,dot}=require("./geometry.cjs");
 const {cholesky}=require("./cached.cjs");
-function run(src,q,old,guard,panels){
+function run(src,q,old,guard,panels,extract=false){
  const {H,gap,ids}=src,n=H.length,d=512,c=q.labels.length,y=ids.map(x=>q.labels.indexOf(x));
  const bytes=bytes64(q.payload),view=new DataView(bytes.buffer);
  if(sha256(bytes)!==q.sha||bytes.length!==4*c*d)throw Error("update");
@@ -43,6 +43,7 @@ function run(src,q,old,guard,panels){
  }
  const context=panels.library;
  const all=guard.concat(old);
+ if(extract)return [weighted(context,.01),weighted(context,.01,all)];
  const variants={};
  for(const mult of [1,0.01,0.0001]){
     const tag=String(mult);
