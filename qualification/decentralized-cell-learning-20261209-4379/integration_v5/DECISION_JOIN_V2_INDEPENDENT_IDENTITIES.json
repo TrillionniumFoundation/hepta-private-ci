@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.decision_join.retained_recheck.v1",
+  "assembly_sha256": "44962215a48ea1dfae0323c17f28ede120f0e3856e25118d33875f7ed41ab2ed",
+  "archives": {
+    "decision-feature-join-v1-originals.tar.xz": {
+      "sha256": "ff9cc8d12ff897c3976b2dfcb409234dccb3d8bb6fc5943b10416642207ddb97",
+      "files": {
+        "EXCLUDED_UNRELATED_CHANGES.json": {
+          "bytes": 3,
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        "FINAL_SOURCE.json": {
+          "bytes": 199891,
+          "sha256": "061c3ed932367c5c02a7c51bee4dc1845a23ea83e79a20dc51f3e67ba4ec7e56"
+        },
+        "RESULT.json": {
+          "bytes": 7434,
+          "sha256": "ea3c5a7cd32768747e835956b35715964e26c992d87a389862dea9665dab5203"
+        },
+        "SOURCE_INPUT.json": {
+          "bytes": 205923,
+          "sha256": "25cb0a0ed3c2fa63a32237acad89b8e552e029a459ba914cef31ae2a2d4de0c8"
+        },
+        "join-test.log": {
+          "bytes": 63101,
+          "sha256": "23a4f5533940f9b0db807271b34ff75280e6c6a471866335fc0d8ba4ba198493"
+        }
+      }
+    },
+    "decision-feature-join-v2-originals.tar.xz": {
+      "sha256": "f37cdd58cfcd8009e1c694042b0227be30b29d8e0781548fca5f3b9a371b13ca",
+      "files": {
+        "EXCLUDED_UNRELATED_CHANGES.json": {
+          "bytes": 124280,
+          "sha256": "630e032175fea3e2dda073086c7b87c78647051c36a771e993aa9c15c8ebd4f3"
+        },
+        "FINAL_SOURCE.json": {
+          "bytes": 208148,
+          "sha256": "a8636de2afd70e7676ac3adc33085dbd826070b63365246383ad2cf169047417"
+        },
+        "POST_FIX_SOURCE.json": {
+          "bytes": 198187,
+          "sha256": "4e7bf9df0974d23a2b52665863c759cb9f84508266000bd5998231dbaa220ed4"
+        },
+        "RESULT.json": {
+          "bytes": 8058,
+          "sha256": "824a95d296318d8d16bd6e774f08423fff8cce315609ed12b2994cf29b9b0caa"
+        },
+        "SOURCE_INPUT.json": {
+          "bytes": 205625,
+          "sha256": "3c94b21782da4a61bfda948c64a54a6c7fecf05b4a2966f6f9a4b7c543b913a4"
+        },
+        "fmt.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "join-fix-agentd.log": {
+          "bytes": 61706,
+          "sha256": "2d2ee381b5f7503744aff0b8f14c2c002b059cc07c1df52cba9e3a66e044f826"
+        },
+        "join-fix-ledger.log": {
+          "bytes": 13515,
+          "sha256": "5c96be1d2a0950297fe9d13dc99f0ebd0f98f7c0734d1d7b94a6d4510deed083"
+        },
+        "join-test.log": {
+          "bytes": 56961,
+          "sha256": "c0fd9b84395000c3a44b79cfe0ce0bfc7a36587ec1950e01b822f9669e5d70e6"
+        }
+      }
+    }
+  },
+  "verified_included_source_files_across_five_stages": 65,
+  "prior_sources": 6,
+  "delivered_sources": 13,
+  "stage_changes": {
+    "test_v1->test_v2": [
+      "codex-rs/hepta-agentd/src/objective_input_decision_test_support.rs",
+      "codex-rs/hepta-agentd/src/objective_input_decision_tests.rs"
+    ],
+    "test_v2->postfix": [
+      "codex-rs/hepta-agentd/src/objective_input_decision_numeric_tests.rs"
+    ],
+    "postfix->delivered": [
+      "codex-rs/hepta-agentd/src/lib.rs",
+      "codex-rs/hepta-agentd/src/objective_input_decision.rs",
+      "codex-rs/hepta-agentd/src/objective_input_decision_numeric_tests.rs",
+      "codex-rs/hepta-agentd/src/objective_input_decision_statistics.rs",
+      "codex-rs/hepta-agentd/src/objective_input_decision_statistics_tests.rs",
+      "codex-rs/hepta-agentd/src/objective_input_decision_test_support.rs",
+      "codex-rs/hepta-agentd/src/objective_input_decision_tests.rs",
+      "codex-rs/hepta-agentd/src/objective_input_decision_two_run_tests.rs"
+    ]
+  },
+  "final_patch_sha256": "86088e99544dd9a612a380e9f146196cccccfbed2f0ce54ce680b890d19ba806",
+  "tests_not_rerun_after_fix_or_fmt": true,
+  "no_new_build_or_test": true,
+  "scope": "Identity of retained source, log and execution records. V1 exit 100 and V2 focused correction remain distinct. No replay of prior git apply check or test jobs."
+}
