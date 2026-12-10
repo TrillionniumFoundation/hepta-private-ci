@@ -1,0 +1,15 @@
+{
+  "reason": "Independent review found squared-norm underflow at zero edit radius and signed-zero no-op changes. Replace norms by hypot folds, preserve unchanged words, add three regressions.",
+  "changed_files": [
+    {
+      "path": "codex-rs/hepta-neuron/src/weight_edit.rs",
+      "before_sha256": "ca0c61a3c9ebfa0413b757b4e37357c56a75cf995c90b1eb45be19748893f806",
+      "after_sha256": "7e30c06a330ad472efedb1a51b891f99ef0dc8e4791b17a42e17a0a52bb2d2cf"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/weight_edit_tests.rs",
+      "before_sha256": "33978ab4330b14e6445a44d1e8b715d41125a1f72aa114b8485b5da78d610cf7",
+      "after_sha256": "24898b09a89849ed52add2db20d6709f0775494fffa3dcb15374d73731d6b29d"
+    }
+  ]
+}
