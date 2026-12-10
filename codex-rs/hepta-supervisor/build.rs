@@ -6,7 +6,7 @@ fn main() {
         println!(
             "cargo:rustc-link-arg-bin=hepta-supervisor-paired-fixture=-Wl,--compress-debug-sections=zlib"
         );
-        // LLD normalizes compressed-section alignment. Keep aranges uncompressed
+        // LLD normalizes compressed-section alignment. Keep address ranges uncompressed
         // so its original 16-byte DWARF alignment is preserved as well as its bytes.
         println!(
             "cargo:rustc-link-arg-bin=hepta-supervisor-paired-fixture=-Wl,--compress-sections=.debug_aranges=none"
