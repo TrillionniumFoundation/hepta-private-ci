@@ -1,0 +1,93 @@
+name: Frozen native24 cyclic crate validation
+
+on:
+  push:
+    branches: [research/native24-cyclic-20261210-local]
+    paths:
+      - codex-rs/hepta-neuron/src/lib.rs
+      - codex-rs/hepta-neuron/src/hcsn_native24_cyclic.rs
+      - codex-rs/hepta-neuron/src/hcsn_native24_cyclic_tests.rs
+      - codex-rs/hepta-neuron/examples/native24_cyclic_cold.rs
+      - qualification/pft-native24-cyclic-ci-20261210/**
+      - .github/workflows/pft-native24-cyclic.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pft-native24-cyclic-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  frozen-crate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out the exact candidate and original three crate sources
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        timeout-minutes: 2
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/pft-native24-cyclic.yml
+            /qualification/pft-native24-cyclic-ci-20261210/
+            /AGENTS.md
+            /justfile
+            /scripts/format.py
+            /scripts/just-shell.py
+            /scripts/run-nextest.py
+            /codex-rs/Cargo.toml
+            /codex-rs/Cargo.lock
+            /codex-rs/.cargo/config.toml
+            /codex-rs/.config/nextest.toml
+            /codex-rs/clippy.toml
+            /codex-rs/rust-toolchain.toml
+            /codex-rs/rustfmt.toml
+            /codex-rs/hepta-neuron/
+            /codex-rs/hepta-infer-core/
+            /codex-rs/hepta-types/
+
+      - name: Run the frozen original test, fix, and cold consumption gates
+        id: execute
+        timeout-minutes: 16
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: >-
+          python3 qualification/pft-native24-cyclic-ci-20261210/run_ci.py
+          --checkout "$GITHUB_WORKSPACE"
+          --work-dir "$RUNNER_TEMP/native24-package"
+          --out "$RUNNER_TEMP/native24-evidence"
+
+      - name: Preserve platform status even when preparation fails
+        if: always()
+        timeout-minutes: 1
+        env:
+          STEPS_JSON: ${{ toJSON(steps) }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"]) / "native24-evidence"
+          out.mkdir(exist_ok=True)
+          record = {key: os.environ.get(key) for key in
+                    ("GITHUB_SHA", "GITHUB_REF", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_REPOSITORY")}
+          record["steps"] = json.loads(os.environ["STEPS_JSON"])
+          (out / "PLATFORM_STEP_STATUS.json").write_text(json.dumps(record, indent=2) + "\n")
+          files = [{"path": str(p.relative_to(out)), "bytes": p.stat().st_size,
+                    "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+                   for p in sorted(out.rglob("*")) if p.is_file() and p.name != "OUTPUT_SHA256.json"]
+          (out / "OUTPUT_SHA256.json").write_text(json.dumps(files, indent=2) + "\n")
+          PY
+
+      - name: Retain complete success or failure evidence
+        if: always()
+        timeout-minutes: 1
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native24-cyclic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/native24-evidence
+          if-no-files-found: error
+          retention-days: 7

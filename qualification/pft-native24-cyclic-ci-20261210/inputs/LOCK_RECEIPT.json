@@ -1,0 +1,36 @@
+{
+  "schema": "pft-native24-lock-resolution-v1",
+  "commands": [
+    {
+      "label": "cargo_metadata",
+      "argv": [
+        "cargo",
+        "metadata",
+        "--offline",
+        "--format-version=1"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.06429315696004778,
+      "stdout_sha256": "4c18baf7531679080c4458b024ee1865f3889de5f01c96a76fd10367e274f5c7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "validate_resolved_lock",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/qian-qi/pft-native24-port-fdb818f4-v1/validate_resolved_lock.py",
+        "--lock",
+        "/home/qian-qi/pft-native24-port-fdb818f4-v1/base_snapshot/codex-rs/Cargo.lock",
+        "--upstream",
+        "/home/qian-qi/pft-native24-port-fdb818f4-v1/UPSTREAM_Cargo.lock"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.12415107595734298,
+      "stdout_sha256": "d8c72e69b7b468fbfd615e82205f6b14f3df5c063ae3eb6ba7c5b3959c9b232d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "success": true,
+  "resolved_lock_sha256": "34f9e79814d6385e2fe2fc80e42e3466f581b948d5c22e9c6d4fd97f424b4d55",
+  "lock_validation": "{\n  \"passed\": true,\n  \"resolved_packages\": 27,\n  \"actual_lock_sha256\": \"34f9e79814d6385e2fe2fc80e42e3466f581b948d5c22e9c6d4fd97f424b4d55\",\n  \"upstream_lock_sha256\": \"fb44c80635050e54d2afa5a6bef3412be804b7f83585c683f3c111cb45e0b1d2\",\n  \"all_package_versions_sources_and_checksums_match_upstream\": true\n}\n"
+}

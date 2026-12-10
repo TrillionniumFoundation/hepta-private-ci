@@ -1,0 +1,243 @@
+{
+  "schema": "hepta.native24-cyclic.nextest-domain-restriction.v1",
+  "original_sha256": "21c130811b0127df646540429006b71dc802903e688e9a804efdd9f8e6d2ea85",
+  "derived_sha256": "6035f7c9db0d3418f3eaa34377c6dd7793d24d5b302e6b9902c94c44ab0c9372",
+  "present_workspace_packages": [
+    "codex-hepta-infer-core",
+    "codex-hepta-neuron",
+    "codex-hepta-types"
+  ],
+  "removed_override_count": 8,
+  "retained_override_count": 4,
+  "removed_overrides": [
+    {
+      "profile": "default",
+      "original_index": 2,
+      "absent_literal_package": "codex-app-server-protocol",
+      "top_level_conjuncts": [
+        "package(codex-app-server-protocol)",
+        "(test(typescript_schema_fixtures_match_generated) | test(json_schema_fixtures_match_generated) | test(generate_ts_with_experimental_api_retains_experimental_entries) | test(generated_ts_optional_nullable_fields_only_in_params) | test(generate_json_filters_experimental_fields_and_methods))"
+      ],
+      "matches_for_each_present_package": {
+        "codex-hepta-infer-core": false,
+        "codex-hepta-neuron": false,
+        "codex-hepta-types": false
+      },
+      "reason": "Literal package glob has no wildcard and matches no present package; it is a necessary top-level AND conjunct, so the entire rule is false for every test in the domain.",
+      "rule": {
+        "filter": "package(codex-app-server-protocol) & (test(typescript_schema_fixtures_match_generated) | test(json_schema_fixtures_match_generated) | test(generate_ts_with_experimental_api_retains_experimental_entries) | test(generated_ts_optional_nullable_fields_only_in_params) | test(generate_json_filters_experimental_fields_and_methods))",
+        "test-group": "app_server_protocol_codegen"
+      }
+    },
+    {
+      "profile": "default",
+      "original_index": 3,
+      "absent_literal_package": "codex-app-server",
+      "top_level_conjuncts": [
+        "package(codex-app-server)",
+        "kind(test)"
+      ],
+      "matches_for_each_present_package": {
+        "codex-hepta-infer-core": false,
+        "codex-hepta-neuron": false,
+        "codex-hepta-types": false
+      },
+      "reason": "Literal package glob has no wildcard and matches no present package; it is a necessary top-level AND conjunct, so the entire rule is false for every test in the domain.",
+      "rule": {
+        "filter": "package(codex-app-server) & kind(test)",
+        "test-group": "app_server_integration"
+      }
+    },
+    {
+      "profile": "default",
+      "original_index": 4,
+      "absent_literal_package": "codex-core",
+      "top_level_conjuncts": [
+        "package(codex-core)",
+        "kind(test)",
+        "test(apply_patch_cli)"
+      ],
+      "matches_for_each_present_package": {
+        "codex-hepta-infer-core": false,
+        "codex-hepta-neuron": false,
+        "codex-hepta-types": false
+      },
+      "reason": "Literal package glob has no wildcard and matches no present package; it is a necessary top-level AND conjunct, so the entire rule is false for every test in the domain.",
+      "rule": {
+        "filter": "package(codex-core) & kind(test) & test(apply_patch_cli)",
+        "test-group": "core_apply_patch_cli_integration"
+      }
+    },
+    {
+      "profile": "default",
+      "original_index": 5,
+      "absent_literal_package": "codex-windows-sandbox",
+      "top_level_conjuncts": [
+        "package(codex-windows-sandbox)",
+        "test(legacy_)"
+      ],
+      "matches_for_each_present_package": {
+        "codex-hepta-infer-core": false,
+        "codex-hepta-neuron": false,
+        "codex-hepta-types": false
+      },
+      "reason": "Literal package glob has no wildcard and matches no present package; it is a necessary top-level AND conjunct, so the entire rule is false for every test in the domain.",
+      "rule": {
+        "filter": "package(codex-windows-sandbox) & test(legacy_)",
+        "test-group": "windows_sandbox_legacy_sessions"
+      }
+    },
+    {
+      "profile": "default",
+      "original_index": 8,
+      "absent_literal_package": "codex-hepta-learning-ledger",
+      "top_level_conjuncts": [
+        "package(codex-hepta-learning-ledger)",
+        "test(history_exceeds_v1_record_capacity_without_resetting_chain_or_limits)"
+      ],
+      "matches_for_each_present_package": {
+        "codex-hepta-infer-core": false,
+        "codex-hepta-neuron": false,
+        "codex-hepta-types": false
+      },
+      "reason": "Literal package glob has no wildcard and matches no present package; it is a necessary top-level AND conjunct, so the entire rule is false for every test in the domain.",
+      "rule": {
+        "filter": "package(codex-hepta-learning-ledger) & test(history_exceeds_v1_record_capacity_without_resetting_chain_or_limits)",
+        "test-group": "hepta_durable_capacity",
+        "slow-timeout": {
+          "period": "30s",
+          "terminate-after": 6
+        }
+      }
+    },
+    {
+      "profile": "default",
+      "original_index": 9,
+      "absent_literal_package": "codex-hepta-learning-ledger",
+      "top_level_conjuncts": [
+        "package(codex-hepta-learning-ledger)",
+        "test(signed_product_history_curve_append_lookup_reopen_and_exact_retry)"
+      ],
+      "matches_for_each_present_package": {
+        "codex-hepta-infer-core": false,
+        "codex-hepta-neuron": false,
+        "codex-hepta-types": false
+      },
+      "reason": "Literal package glob has no wildcard and matches no present package; it is a necessary top-level AND conjunct, so the entire rule is false for every test in the domain.",
+      "rule": {
+        "filter": "package(codex-hepta-learning-ledger) & test(signed_product_history_curve_append_lookup_reopen_and_exact_retry)",
+        "test-group": "hepta_durable_capacity",
+        "slow-timeout": {
+          "period": "30s",
+          "terminate-after": 20
+        },
+        "retries": 0
+      }
+    },
+    {
+      "profile": "default",
+      "original_index": 10,
+      "absent_literal_package": "codex-hepta-operations",
+      "top_level_conjuncts": [
+        "package(codex-hepta-operations)",
+        "test(growing_history_keeps_early_identity_and_domain_count_after_restart)"
+      ],
+      "matches_for_each_present_package": {
+        "codex-hepta-infer-core": false,
+        "codex-hepta-neuron": false,
+        "codex-hepta-types": false
+      },
+      "reason": "Literal package glob has no wildcard and matches no present package; it is a necessary top-level AND conjunct, so the entire rule is false for every test in the domain.",
+      "rule": {
+        "filter": "package(codex-hepta-operations) & test(growing_history_keeps_early_identity_and_domain_count_after_restart)",
+        "test-group": "hepta_durable_capacity",
+        "slow-timeout": {
+          "period": "30s",
+          "terminate-after": 20
+        },
+        "retries": 0
+      }
+    },
+    {
+      "profile": "local",
+      "original_index": 0,
+      "absent_literal_package": "codex-app-server",
+      "top_level_conjuncts": [
+        "package(codex-app-server)",
+        "kind(test)"
+      ],
+      "matches_for_each_present_package": {
+        "codex-hepta-infer-core": false,
+        "codex-hepta-neuron": false,
+        "codex-hepta-types": false
+      },
+      "reason": "Literal package glob has no wildcard and matches no present package; it is a necessary top-level AND conjunct, so the entire rule is false for every test in the domain.",
+      "rule": {
+        "filter": "package(codex-app-server) & kind(test)",
+        "test-group": "app_server_integration_local"
+      }
+    }
+  ],
+  "retained_overrides": [
+    {
+      "profile": "default",
+      "original_index": 0,
+      "rule": {
+        "filter": "test(rmcp_client) | test(humanlike_typing_1000_chars_appears_live_no_placeholder)",
+        "slow-timeout": {
+          "period": "1m",
+          "terminate-after": 4
+        }
+      }
+    },
+    {
+      "profile": "default",
+      "original_index": 1,
+      "rule": {
+        "filter": "test(approval_matrix_covers_all_modes)",
+        "slow-timeout": {
+          "period": "30s",
+          "terminate-after": 2
+        }
+      }
+    },
+    {
+      "profile": "default",
+      "original_index": 6,
+      "rule": {
+        "platform": "cfg(windows)",
+        "filter": "test(start_thread_uses_all_default_environments_from_codex_home)",
+        "slow-timeout": {
+          "period": "1m",
+          "terminate-after": 2
+        }
+      }
+    },
+    {
+      "profile": "default",
+      "original_index": 7,
+      "rule": {
+        "platform": "cfg(windows)",
+        "filter": "test(suite::resume::) | test(suite::cli_stream::) | test(suite::auth_env::) | test(start_thread_uses_all_default_environments_from_codex_home) | test(connect_stdio_command_initializes_json_rpc_client_on_windows)",
+        "test-group": "windows_process_heavy",
+        "slow-timeout": {
+          "period": "45s",
+          "terminate-after": 2
+        }
+      }
+    }
+  ],
+  "all_default_profile_settings_unchanged": true,
+  "all_local_profile_settings_unchanged_except_empty_override_array": true,
+  "all_seven_test_groups_unchanged": true,
+  "all_retained_overrides_and_relative_order_unchanged": true,
+  "structural_comparison_equals_original_minus_only_proven_false_rules": true,
+  "test_selection_filter_added": false,
+  "tests_skipped_by_derivation": 0,
+  "new_packages_or_stubs_added": false,
+  "original_config_modified": false,
+  "original_just_and_nextest_wrapper_modified": false,
+  "semantic_reference": "https://nexte.st/docs/filtersets/reference/",
+  "proof_scope": "For every test whose package is one of the three actual workspace members, the ordered matching overrides and all inherited settings are unchanged. No claim about tests in excluded workspace packages.",
+  "execution": "Use the original just test recipe with explicit --config-file; it selects the original wrapper's normal full-metadata path for this isolated workspace."
+}

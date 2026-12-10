@@ -1,0 +1,67 @@
+{
+  "schema": "pft-native24-actual-crate-build-v1",
+  "formatted_source_freeze_sha256": "99d06857c96fb4da3b024f0cc139d7b2f76174fd9988cac1ce403dcebb859a59",
+  "toolchain": "1.96.0",
+  "commands": [
+    {
+      "label": "rustc_version",
+      "argv": [
+        "rustc",
+        "-Vv"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.007986265991348773,
+      "stdout": {
+        "bytes": 196,
+        "sha256": "f64c55ed9f210d80a9b248206104a47175faf5ec94a093e4ad132549209089fc"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "nextest_version",
+      "argv": [
+        "cargo",
+        "nextest",
+        "--version"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.03214631899027154,
+      "stdout": {
+        "bytes": 171,
+        "sha256": "773b882158a4fa0867df1f4c67bf88e22109e696ca67d9dace8d538b449fbafa"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "just_test",
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--offline",
+        "--locked"
+      ],
+      "exit_code": 96,
+      "wall_seconds": 0.1643846050137654,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 4122,
+        "sha256": "e7e6afe3dad540889942dbc7401a3e6a008d36101240a0c05fe86d0a15e6cd2b"
+      }
+    }
+  ],
+  "success": false,
+  "started_unix": 1796867202.960204,
+  "failure": "just_test failed: RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py \"$@\"\nerror: for config file `/home/qian-qi/pft-native24-port-fdb818f4-v1/base_snapshot/codex-rs/.config/nextest.toml`, failed to parse profile.default.overrides at index 2\n  error: operator didn't match any packages\n   \u256d\u2500\u2500\u2500\u2500\n 1 \u2502 package(codex-app-server-protocol) & (test(typescript_schema_fixtures_match_generated) | test(json_schema_fixtures_match_generated) | test(generate_ts_with_experimental_api_retains_experimental_entries) | test(generated_ts_optional_nullable_fields_only_in_params) | test(generate_json_filters_experimental_fields_and_methods))\n   \u00b7         \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n   \u00b7                     \u2570\u2500\u2500 no packages matched this\n   \u2570\u2500\u2500\u2500\u2500\n\nerror: for config file `/home/qian-qi/pft-native24-port-fdb818f4-v1/base_snapshot/codex-rs/.config/nextest.toml`, failed to parse profile.default.overrides at index 3\n  error: operator didn't match any packages\n   \u256d\u2500\u2500\u2500\u2500\n 1 \u2502 package(codex-app-server) & kind(test)\n   \u00b7         \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n   \u00b7                 \u2570\u2500\u2500 no packages matched this\n   \u2570\u2500\u2500\u2500\u2500\n\nerror: for config file `/home/qian-qi/pft-native24-port-fdb818f4-v1/base_snapshot/codex-rs/.config/nextest.toml`, failed to parse profile.default.overrides at index 4\n  error: operator didn't match any packages\n   \u256d\u2500\u2500\u2500\u2500\n 1 \u2502 package(codex-core) & kind(test) & test(apply_patch_cli)\n   \u00b7         \u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\n   \u00b7              \u2570\u2500\u2500 no packages matched this\n   \u2570\u2500\u2500\u2500\u2500\n\nerror: for config file `/home/qian-qi/pft-native24-port-fdb818f4-v1/base_snapshot/codex-rs/.config/nextest.toml`, failed to parse profile.default.overrides at index 5\n  error: operator didn't match any packages\n   \u256d\u2500\u2500\u2500\u2500\n 1 \u2502 package(codex-windows-sandbox) & test(legacy_)\n   \u00b7         \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n   \u00b7                   \u2570\u2500\u2500 no packages matched this\n   \u2570\u2500\u2500\u2500\u2500\n\nerror: for config file `/home/qian-qi/pft-native24-port-fdb818f4-v1/base_snapshot/codex-rs/.config/nextest.toml`, failed to parse profile.default.overrides at index 8\n  error: operator didn't match any packages\n   \u256d\u2500\u2500\u2500\u2500\n 1 \u2502 package(codex-hepta-learning-ledger) & test(history_exceeds_v1_record_capacity_without_resetting_chain_or_limits)\n   \u00b7         \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n   \u00b7                      \u2570\u2500\u2500 no packages matched this\n   \u2570\u2500\u2500\u2500\u2500\n\nerror: for config file `/home/qian-qi/pft-native24-port-fdb818f4-v1/base_snapshot/codex-rs/.config/nextest.toml`, failed to parse profile.default.overrides at index 9\n  error: operator didn't match any packages\n   \u256d\u2500\u2500\u2500\u2500\n 1 \u2502 package(codex-hepta-learning-ledger) & test(signed_product_history_curve_append_lookup_reopen_and_exact_retry)\n   \u00b7         \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n   \u00b7                      \u2570\u2500\u2500 no packages matched this\n   \u2570\u2500\u2500\u2500\u2500\n\nerror: for config file `/home/qian-qi/pft-native24-port-fdb818f4-v1/base_snapshot/codex-rs/.config/nextest.toml`, failed to parse profile.default.overrides at index 10\n  error: operator didn't match any packages\n   \u256d\u2500\u2500\u2500\u2500\n 1 \u2502 package(codex-hepta-operations) & test(growing_history_keeps_early_identity_and_domain_count_after_restart)\n   \u00b7         \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n   \u00b7                    \u2570\u2500\u2500 no packages matched this\n   \u2570\u2500\u2500\u2500\u2500\n\nerror: for config file `/home/qian-qi/pft-native24-port-fdb818f4-v1/base_snapshot/codex-rs/.config/nextest.toml`, failed to parse profile.local.overrides at index 0\n  error: operator didn't match any packages\n   \u256d\u2500\u2500\u2500\u2500\n 1 \u2502 package(codex-app-server) & kind(test)\n   \u00b7         \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n   \u00b7                 \u2570\u2500\u2500 no packages matched this\n   \u2570\u2500\u2500\u2500\u2500\n\nerror: recipe `test` failed on line 89 with exit code 96\n",
+  "elapsed_seconds": 0.20568108558654785
+}

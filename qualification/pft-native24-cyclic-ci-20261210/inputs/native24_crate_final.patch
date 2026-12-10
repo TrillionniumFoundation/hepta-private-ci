@@ -1,0 +1,515 @@
+diff --git a/codex-rs/hepta-neuron/src/lib.rs b/codex-rs/hepta-neuron/src/lib.rs
+index b6fde72..ef19d2e 100644
+--- a/codex-rs/hepta-neuron/src/lib.rs
++++ b/codex-rs/hepta-neuron/src/lib.rs
+@@ -19,6 +19,7 @@ mod cell_evidence;
+ mod cell_head;
+ mod continuous_time;
+ mod deletion;
++mod hcsn_native24_cyclic;
+ mod hcsn_pen_phase;
+ pub mod hcsn_shadow_readout;
+ mod inference_control;
+@@ -64,6 +65,12 @@ pub use deletion::DeletionRebuildError;
+ pub use deletion::NeuronDeletionRebuildPlanV1;
+ pub use deletion::NeuronDeletionRebuildReceiptV1;
+ pub use deletion::validate_deletion_rebuild;
++pub use hcsn_native24_cyclic::HcsnNative24CellOutputV1;
++pub use hcsn_native24_cyclic::HcsnNative24CyclicErrorV1;
++pub use hcsn_native24_cyclic::HcsnNative24CyclicOutputV1;
++pub use hcsn_native24_cyclic::HcsnNative24CyclicProfileV1;
++pub use hcsn_native24_cyclic::HcsnNative24CyclicScopeV1;
++pub use hcsn_native24_cyclic::HcsnNative24CyclicV1;
+ pub use hcsn_pen_phase::HcsnPenPhaseErrorV1;
+ pub use hcsn_pen_phase::HcsnPenPhaseV1;
+ pub use hcsn_pen_phase::HcsnPenPredictionV1;
+diff --git a/codex-rs/hepta-neuron/src/hcsn_native24_cyclic.rs b/codex-rs/hepta-neuron/src/hcsn_native24_cyclic.rs
+new file mode 100644
+index 0000000..edd0e0c
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/hcsn_native24_cyclic.rs
+@@ -0,0 +1,227 @@
++//! Fixed two-cell, five-context finite-volume qualification model.
++//!
++//! This is a new read-only port of the research native24 resolver, whose model
++//! origin is Python qualification blob fc0322aa90a51c4c5a491d30dc8d1bd2dd7a0957.
++//! Host F64 tanh and arithmetic are not the exact rational interval oracle.
++//! Loading grants no publication, selection, journal, consensus or effect authority.
++
++use std::error::Error as StdError;
++use std::fmt;
++
++use codex_hepta_types::Digest32;
++
++const MAGIC: &[u8; 8] = b"HCSNCY01";
++const MODEL_BYTES: usize = 8 + 6 * 32 + 6 * 8;
++const CONTEXTS: [[f64; 2]; 5] = [[0.0, 0.0], [1.0, 0.0], [0.0, 1.0], [1.0, 1.0], [2.0, 0.0]];
++const PROFILE_BYTES: &[u8] = b"hepta.neuron.native24-cyclic-f64.v1\0bins=24;length=4;center=11;half-cell-absorbing;discount=0;owners=2;parameters=bias,w0,w1;contexts=0,0|1,0|0,1|1,1|2,0;eta=(bias+w0*x0)+w1*x1;tanh=host-f64;mu=-0.15+0.8*tanh;variance=0.65_f64.powi(2);upwind-tridiagonal-left-elimination;product=a*b;denominator=(1-a)+product;terminal=product/denominator;max-abs-weight=3";
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum HcsnNative24CyclicProfileV1 {
++    FixedUpwindHostF64,
++}
++
++impl HcsnNative24CyclicProfileV1 {
++    /// Canonical identity of the fixed geometry, arithmetic order and contexts.
++    pub fn digest(self) -> Digest32 {
++        match self {
++            Self::FixedUpwindHostF64 => Digest32::of_bytes(PROFILE_BYTES),
++        }
++    }
++}
++
++/// Independently retained caller pins; artifact-supplied identities are insufficient.
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub struct HcsnNative24CyclicScopeV1 {
++    pub artifact: Digest32,
++    pub profile: HcsnNative24CyclicProfileV1,
++    pub session: Digest32,
++    pub physical_source: Digest32,
++    pub owner_results: [Digest32; 2],
++    pub boundary: Digest32,
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum HcsnNative24CyclicErrorV1 {
++    ModelSize,
++    Identity,
++    Profile,
++    Format,
++    NonFinite,
++    ParameterRange,
++    Arithmetic,
++}
++
++impl fmt::Display for HcsnNative24CyclicErrorV1 {
++    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
++        write!(formatter, "{self:?}")
++    }
++}
++
++impl StdError for HcsnNative24CyclicErrorV1 {}
++
++/// The full F64 cell lowering, retained so callers can audit numerical drift.
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub struct HcsnNative24CellOutputV1 {
++    pub eta: f64,
++    pub tanh: f64,
++    pub drift: f64,
++    pub upper_probability: f64,
++}
++
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub struct HcsnNative24CyclicOutputV1 {
++    pub context: [f64; 2],
++    pub cells: [HcsnNative24CellOutputV1; 2],
++    pub terminal: f64,
++}
++
++/// Immutable six-parameter model. The boundary pin binds provenance, not fitness.
++pub struct HcsnNative24CyclicV1 {
++    scope: HcsnNative24CyclicScopeV1,
++    weights: [[u64; 3]; 2],
++}
++
++impl HcsnNative24CyclicV1 {
++    /// Decode 248 bytes: magic; profile, session, source, two owner and boundary
++    /// digests; six big-endian F64 bit patterns in owner-major order.
++    pub fn load(
++        bytes: &[u8],
++        scope: HcsnNative24CyclicScopeV1,
++    ) -> Result<Self, HcsnNative24CyclicErrorV1> {
++        if bytes.len() != MODEL_BYTES {
++            return Err(HcsnNative24CyclicErrorV1::ModelSize);
++        }
++        if scope.artifact.is_zero() || Digest32::of_bytes(bytes) != scope.artifact {
++            return Err(HcsnNative24CyclicErrorV1::Identity);
++        }
++        if &bytes[..8] != MAGIC {
++            return Err(HcsnNative24CyclicErrorV1::Format);
++        }
++        let pins = [
++            scope.profile.digest(),
++            scope.session,
++            scope.physical_source,
++            scope.owner_results[0],
++            scope.owner_results[1],
++            scope.boundary,
++        ];
++        for (index, pin) in pins.into_iter().enumerate() {
++            if pin.is_zero() || &bytes[8 + index * 32..40 + index * 32] != pin.as_array() {
++                return Err(if index == 0 {
++                    HcsnNative24CyclicErrorV1::Profile
++                } else {
++                    HcsnNative24CyclicErrorV1::Identity
++                });
++            }
++        }
++        let mut weights = [[0; 3]; 2];
++        for (slot, chunk) in weights
++            .iter_mut()
++            .flatten()
++            .zip(bytes[200..].chunks_exact(8))
++        {
++            let mut bits = [0; 8];
++            bits.copy_from_slice(chunk);
++            *slot = u64::from_be_bytes(bits);
++            let value = f64::from_bits(*slot);
++            if !value.is_finite() {
++                return Err(HcsnNative24CyclicErrorV1::NonFinite);
++            }
++            if value.abs() > 3.0 {
++                return Err(HcsnNative24CyclicErrorV1::ParameterRange);
++            }
++        }
++        Ok(Self { scope, weights })
++    }
++
++    pub fn scope(&self) -> HcsnNative24CyclicScopeV1 {
++        self.scope
++    }
++
++    pub fn parameter_bits(&self) -> [[u64; 3]; 2] {
++        self.weights
++    }
++
++    /// Ten bounded cell resolvents, five cyclic outputs, no parameter mutation.
++    /// F64 outputs require independent tolerance checks against exact targets.
++    pub fn predict_fixed_contexts(
++        &self,
++    ) -> Result<[HcsnNative24CyclicOutputV1; 5], HcsnNative24CyclicErrorV1> {
++        let empty = HcsnNative24CellOutputV1 {
++            eta: 0.0,
++            tanh: 0.0,
++            drift: 0.0,
++            upper_probability: 0.0,
++        };
++        let mut outputs = [HcsnNative24CyclicOutputV1 {
++            context: [0.0; 2],
++            cells: [empty; 2],
++            terminal: 0.0,
++        }; 5];
++        for (output, context) in outputs.iter_mut().zip(CONTEXTS) {
++            output.context = context;
++            for (cell, bits) in output.cells.iter_mut().zip(self.weights) {
++                let w = bits.map(f64::from_bits);
++                let eta = (w[0] + w[1] * context[0]) + w[2] * context[1];
++                let tanh = eta.tanh();
++                let drift = -0.15 + 0.8 * tanh;
++                *cell = HcsnNative24CellOutputV1 {
++                    eta,
++                    tanh,
++                    drift,
++                    upper_probability: native_upper(drift)?,
++                };
++            }
++            let [a, b] = output.cells.map(|cell| cell.upper_probability);
++            let product = a * b;
++            let denominator = (1.0 - a) + product;
++            if !denominator.is_finite() || denominator <= 0.0 {
++                return Err(HcsnNative24CyclicErrorV1::Arithmetic);
++            }
++            output.terminal = product / denominator;
++            if !output.terminal.is_finite() || !(0.0..=1.0).contains(&output.terminal) {
++                return Err(HcsnNative24CyclicErrorV1::Arithmetic);
++            }
++        }
++        Ok(outputs)
++    }
++}
++
++// Port of prior research task_bridge::native_upper. Operation order and the
++// half-cell boundary correction are retained; this is newly added crate code.
++fn native_upper(mu: f64) -> Result<f64, HcsnNative24CyclicErrorV1> {
++    let dx = 4.0 / 24.0;
++    let diffusion = 0.65_f64.powi(/*n*/ 2) / (2.0 * dx * dx);
++    let left = diffusion + (-mu).max(0.0) / dx;
++    let right = diffusion + mu.max(0.0) / dx;
++    if !mu.is_finite() || !left.is_finite() || !right.is_finite() {
++        return Err(HcsnNative24CyclicErrorV1::Arithmetic);
++    }
++    let mut diagonal = [left + right; 24];
++    diagonal[0] += diffusion;
++    diagonal[23] += diffusion;
++    let mut rhs = [0.0; 24];
++    rhs[23] = right + diffusion;
++    for i in 1..24 {
++        if !diagonal[i - 1].is_finite() || diagonal[i - 1] <= 0.0 {
++            return Err(HcsnNative24CyclicErrorV1::Arithmetic);
++        }
++        let ratio = -left / diagonal[i - 1];
++        diagonal[i] += ratio * right;
++        rhs[i] -= ratio * rhs[i - 1];
++    }
++    for i in (0..24).rev() {
++        if !diagonal[i].is_finite() || diagonal[i] <= 0.0 {
++            return Err(HcsnNative24CyclicErrorV1::Arithmetic);
++        }
++        rhs[i] = (rhs[i] + if i < 23 { right * rhs[i + 1] } else { 0.0 }) / diagonal[i];
++        if !rhs[i].is_finite() || !(0.0..=1.0).contains(&rhs[i]) {
++            return Err(HcsnNative24CyclicErrorV1::Arithmetic);
++        }
++    }
++    Ok(rhs[11])
++}
++
++#[cfg(test)]
++#[path = "hcsn_native24_cyclic_tests.rs"]
++mod tests;
+diff --git a/codex-rs/hepta-neuron/src/hcsn_native24_cyclic_tests.rs b/codex-rs/hepta-neuron/src/hcsn_native24_cyclic_tests.rs
+new file mode 100644
+index 0000000..90daaa7
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/hcsn_native24_cyclic_tests.rs
+@@ -0,0 +1,153 @@
++use pretty_assertions::assert_eq;
++
++use super::*;
++
++fn artifact(weights: [[u64; 3]; 2]) -> (Vec<u8>, HcsnNative24CyclicScopeV1) {
++    let mut scope = HcsnNative24CyclicScopeV1 {
++        artifact: Digest32::ZERO,
++        profile: HcsnNative24CyclicProfileV1::FixedUpwindHostF64,
++        session: Digest32::of_bytes(b"independently retained session"),
++        physical_source: Digest32::of_bytes(b"independently retained source"),
++        owner_results: [
++            Digest32::of_bytes(b"owner 0"),
++            Digest32::of_bytes(b"owner 1"),
++        ],
++        boundary: Digest32::of_bytes(b"independently retained boundary"),
++    };
++    let mut bytes = MAGIC.to_vec();
++    for pin in [
++        scope.profile.digest(),
++        scope.session,
++        scope.physical_source,
++        scope.owner_results[0],
++        scope.owner_results[1],
++        scope.boundary,
++    ] {
++        bytes.extend_from_slice(pin.as_array());
++    }
++    for value in weights.into_iter().flatten() {
++        bytes.extend_from_slice(&value.to_be_bytes());
++    }
++    scope.artifact = Digest32::of_bytes(&bytes);
++    (bytes, scope)
++}
++
++#[test]
++fn half_cell_boundaries_match_zero_drift_harmonic_solution() -> Result<(), HcsnNative24CyclicErrorV1>
++{
++    // An unbiased first exit at the center of bin 11 has coordinate 23/48.
++    // This catches missing/doubled half-cell boundary terms independently of
++    // the copied tridiagonal implementation and its qualification fixtures.
++    let center = native_upper(/*mu*/ 0.0)?;
++    assert!((center - 23.0 / 48.0).abs() < 1e-14);
++    assert!(native_upper(/*mu*/ -0.2)? < center && center < native_upper(/*mu*/ 0.2)?);
++    Ok(())
++}
++
++#[test]
++fn physical_final_parameters_preserve_all_three_fixed_boundary_targets()
++-> Result<(), HcsnNative24CyclicErrorV1> {
++    // Actual final F64 values and target bits from the fixed two-host session
++    // 69a19c7a3f2887913fae4dc855019e247b42d3130b3007019ad9572cb4fe55cd.
++    let cases: [([[u64; 3]; 2], [u64; 5]); 3] = [
++        (
++            [
++                [0x3fe62e42eaa11b24, 0x3e5198b35728a82f, 0x3e53c94d15a7a443],
++                [0x3fe62e4776435122, 0x3fd9f322d2592a9b, 0x3fcc8fecdda5ddb3],
++            ],
++            [
++                0x3fedc1496e101a35,
++                0x3fedd8fc25868353,
++                0x3fedd31b3dc289d3,
++                0x3feddc6d81dc08eb,
++                0x3feddde4d18a5006,
++            ],
++        ),
++        (
++            [
++                [0x3fe62e42bd8858ea, 0x3e77e7068256fab7, 0xbe64ef2912aabd9b],
++                [0x3fe62e482eaae216, 0x3fd9f31606502fa2, 0x3fcc902b7e48df24],
++            ],
++            [
++                0x3fedc149660284a0,
++                0x3fedd8fc20281f9b,
++                0x3fedd31b4320ed8b,
++                0x3feddc6d7c7da533,
++                0x3feddde4d6e8b3be,
++            ],
++        ),
++        (
++            [
++                [0x3fe62e42be3050aa, 0x3e7ea92cc07c0926, 0xbe7b0b66ad0148cb],
++                [0x3fe62e475c7c32b7, 0x3fd9f311282a4d5c, 0x3fcc904763ad9ecb],
++            ],
++            [
++                0x3fedc14962c9e264,
++                0x3fedd8fc213b0059,
++                0x3fedd31b4433ce4a,
++                0x3feddc6d794502f7,
++                0x3feddde4dc471777,
++            ],
++        ),
++    ];
++    for (weights, targets) in cases {
++        let (bytes, scope) = artifact(weights);
++        let model = HcsnNative24CyclicV1::load(&bytes, scope)?;
++        let outputs = model.predict_fixed_contexts()?;
++        let squared: f64 = outputs
++            .iter()
++            .zip(targets)
++            .map(|(row, target)| {
++                (row.terminal - f64::from_bits(target)).powi(/*n*/ 2)
++            })
++            .sum();
++        assert!(squared <= 1e-26);
++        assert_eq!((model.scope(), model.parameter_bits()), (scope, weights));
++    }
++    Ok(())
++}
++
++#[test]
++fn rejects_stale_hash_profile_provenance_and_invalid_scalar_domain() {
++    let (bytes, scope) = artifact([[0; 3]; 2]);
++    assert_eq!(
++        HcsnNative24CyclicV1::load(&bytes[..247], scope).err(),
++        Some(HcsnNative24CyclicErrorV1::ModelSize)
++    );
++    let mut changed = bytes.clone();
++    changed[207] ^= 1;
++    assert_eq!(
++        HcsnNative24CyclicV1::load(&changed, scope).err(),
++        Some(HcsnNative24CyclicErrorV1::Identity)
++    );
++    let mut wrong_scope = scope;
++    wrong_scope.owner_results.swap(/*a*/ 0, /*b*/ 1);
++    assert_eq!(
++        HcsnNative24CyclicV1::load(&bytes, wrong_scope).err(),
++        Some(HcsnNative24CyclicErrorV1::Identity)
++    );
++    for (offset, error) in [
++        (0, HcsnNative24CyclicErrorV1::Format),
++        (8, HcsnNative24CyclicErrorV1::Profile),
++        (40, HcsnNative24CyclicErrorV1::Identity),
++    ] {
++        let mut candidate = bytes.clone();
++        candidate[offset] ^= 1;
++        let mut repinned = scope;
++        repinned.artifact = Digest32::of_bytes(&candidate);
++        assert_eq!(
++            HcsnNative24CyclicV1::load(&candidate, repinned).err(),
++            Some(error)
++        );
++    }
++    for (value, error) in [
++        (f64::NAN, HcsnNative24CyclicErrorV1::NonFinite),
++        (4.0, HcsnNative24CyclicErrorV1::ParameterRange),
++    ] {
++        let (candidate, pin) = artifact([[value.to_bits(); 3]; 2]);
++        assert_eq!(
++            HcsnNative24CyclicV1::load(&candidate, pin).err(),
++            Some(error)
++        );
++    }
++}
+diff --git a/codex-rs/hepta-neuron/examples/native24_cyclic_cold.rs b/codex-rs/hepta-neuron/examples/native24_cyclic_cold.rs
+new file mode 100644
+index 0000000..9f6bd85
+--- /dev/null
++++ b/codex-rs/hepta-neuron/examples/native24_cyclic_cold.rs
+@@ -0,0 +1,92 @@
++//! Cold qualification consumer of the actual exported neuron crate API.
++use std::error::Error;
++use std::fs::File;
++use std::io::Read;
++
++use codex_hepta_neuron::HcsnNative24CyclicProfileV1;
++use codex_hepta_neuron::HcsnNative24CyclicScopeV1;
++use codex_hepta_neuron::HcsnNative24CyclicV1;
++use serde_json::json;
++
++fn bit(value: f64) -> String {
++    format!("{:016x}", value.to_bits())
++}
++
++fn run() -> Result<(), Box<dyn Error>> {
++    let args: Vec<String> = std::env::args().collect();
++    if args.len() != 8 {
++        return Err(
++            "usage: native24_cyclic_cold ARTIFACT PIN SESSION SOURCE OWNER0 OWNER1 BOUNDARY".into(),
++        );
++    }
++    let scope = HcsnNative24CyclicScopeV1 {
++        artifact: args[2].parse()?,
++        profile: HcsnNative24CyclicProfileV1::FixedUpwindHostF64,
++        session: args[3].parse()?,
++        physical_source: args[4].parse()?,
++        owner_results: [args[5].parse()?, args[6].parse()?],
++        boundary: args[7].parse()?,
++    };
++    let mut bytes = Vec::new();
++    File::open(&args[1])?
++        .take(/*limit*/ 249)
++        .read_to_end(&mut bytes)?;
++    let model = HcsnNative24CyclicV1::load(&bytes, scope)?;
++    let predictions = model.predict_fixed_contexts()?;
++    let contexts: Vec<_> = predictions
++        .iter()
++        .enumerate()
++        .map(|(i, row)| {
++            let cells: Vec<_> = row
++                .cells
++                .iter()
++                .enumerate()
++                .map(|(owner, cell)| {
++                    json!({
++                        "owner": owner,
++                        "eta_bits": bit(cell.eta),
++                        "tanh_bits": bit(cell.tanh),
++                        "drift_bits": bit(cell.drift),
++                        "probability_bits": bit(cell.upper_probability),
++                    })
++                })
++                .collect();
++            json!({"context_index": i, "context": row.context,
++            "cells": cells, "output_bits": bit(row.terminal)})
++        })
++        .collect();
++    let weights: Vec<_> = model
++        .parameter_bits()
++        .into_iter()
++        .flatten()
++        .map(|value| format!("{value:016x}"))
++        .collect();
++    println!(
++        "{}",
++        json!({
++            "schema": "hepta.neuron.native24-cyclic.cold.v1",
++            "artifact_sha256": scope.artifact.to_string(),
++            "profile_sha256": scope.profile.digest().to_string(),
++            "session_id": scope.session.to_string(),
++            "physical_source_sha256": scope.physical_source.to_string(),
++            "owner_result_sha256": scope.owner_results.map(|value| value.to_string()),
++            "boundary_sha256": scope.boundary.to_string(),
++            "loaded_weight_bits": weights,
++            "contexts": contexts,
++            "process_id": std::process::id(),
++            "new_native_upper_calls": 10,
++            "new_cyclic_outputs": 5,
++            "new_inverse_solves": 0,
++            "new_weight_updates": 0,
++            "production_adoption": false,
++        })
++    );
++    Ok(())
++}
++
++fn main() {
++    if let Err(error) = run() {
++        eprintln!("native24 cyclic consumer rejected: {error}");
++        std::process::exit(2);
++    }
++}
