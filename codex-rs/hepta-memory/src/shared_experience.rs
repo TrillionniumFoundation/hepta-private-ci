@@ -425,6 +425,9 @@ impl CognitiveStore {
     }
 }
 
+#[path = "shared_experience_control.rs"]
+mod control;
+
 #[cfg(test)]
 #[path = "shared_experience_tests.rs"]
 mod tests;

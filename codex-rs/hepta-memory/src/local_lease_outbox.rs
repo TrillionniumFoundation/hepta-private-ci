@@ -33,6 +33,9 @@ use crate::CognitiveStore;
 use crate::CognitiveStoreError;
 use crate::framing::frame_part;
 
+#[path = "local_lease_outbox_readback.rs"]
+mod readback;
+
 pub const LOCAL_LEASE_OUTBOX_NAMESPACE: &str = "local_development_only";
 pub const LOCAL_LEASE_OUTBOX_SCHEMA_VERSION: u32 = 1;
 pub const LOCAL_LEASE_OUTBOX_EXTERNAL_EFFECTS: bool = false;
@@ -3508,9 +3511,12 @@ pub(crate) async fn load_lease_chain(
                 lease_expires_at_unix_seconds, previous_sha256, lease_sha256
          FROM cognitive_local_leases
          WHERE lease_id = ?
-         ORDER BY lease_sequence",
+         ORDER BY lease_sequence
+         LIMIT ?",
     )
     .bind(lease_id)
+    // Fetch only one sentinel row beyond the accepted journal length.
+    .bind(i64::try_from(MAX_LEASE_ROWS + 1).map_err(|_| corrupt("lease row limit overflow"))?)
     .fetch_all(&mut **transaction)
     .await
     .map_err(crate::cognitive_store::unavailable)?;

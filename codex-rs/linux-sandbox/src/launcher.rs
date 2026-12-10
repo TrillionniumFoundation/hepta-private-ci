@@ -1,6 +1,7 @@
 use std::ffi::CStr;
 use std::ffi::CString;
 use std::fs::File;
+use std::os::fd::AsRawFd;
 use std::os::raw::c_char;
 use std::os::unix::ffi::OsStrExt;
 use std::path::Path;
@@ -35,7 +36,29 @@ struct SystemBwrapCapabilities {
     supports_ro_bind_fd: bool,
 }
 
-pub(crate) fn exec_bwrap(mut argv: Vec<String>, preserved_files: Vec<File>) -> ! {
+pub(crate) fn exec_bwrap(mut argv: Vec<String>, mut preserved_files: Vec<File>) -> ! {
+    // This PID remains the outer Bubblewrap monitor across exec. Pass a stable
+    // identity into the namespace so its reaper can close the exec-time
+    // parent-death-signal race without relying on getppid(), which is zero
+    // when the parent is outside the PID namespace.
+    let launcher_pidfd = crate::parent_lifecycle::open_launcher_pidfd()
+        .unwrap_or_else(|error| panic!("failed to pin bubblewrap launcher lifetime: {error}"));
+    let command_separator = argv
+        .iter()
+        .position(|argument| argument == "--")
+        .unwrap_or_else(|| panic!("bubblewrap argv is missing its command separator"));
+    let inner_options = command_separator + 2;
+    if inner_options > argv.len() {
+        panic!("bubblewrap argv is missing its inner command");
+    }
+    argv.splice(
+        inner_options..inner_options,
+        [
+            "--launcher-pidfd".to_string(),
+            launcher_pidfd.as_raw_fd().to_string(),
+        ],
+    );
+    preserved_files.push(launcher_pidfd);
     argv.insert(1, "--as-pid-1".to_string());
 
     match preferred_bwrap_launcher() {

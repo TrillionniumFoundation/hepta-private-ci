@@ -89,6 +89,7 @@ const MATRIX_DISPATCH_SCHEMA_SOURCES: &[&str] = &[
     include_str!("../migrations/0011_matrix_legacy_hold_remediation.sql"),
     include_str!("../migrations/0012_matrix_terminal_any_entered_attempt.sql"),
     include_str!("../migrations/0013_matrix_inbox_recovery.sql"),
+    include_str!("../migrations/0016_outbox_fragment_length_index.sql"),
 ];
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, thiserror::Error)]
@@ -1583,6 +1584,9 @@ impl MatrixDurableStore {
             .max_delta_batch_bytes
             .checked_sub(draft.payload.len())
             .ok_or(MatrixDurableError::Invalid)?;
+        // These identity parameters already have fixed Rust types. Explicit SQL
+        // types keep SQLite from replanning the cached query every time SQLx
+        // clears and rebinds its parameters for another stream fragment.
         sqlx::query(
             "SELECT outbox_messages.outbox_id, outbox_messages.stable_txn_id,
                     outbox_messages.room_id, outbox_messages.kind,
@@ -1594,12 +1598,12 @@ impl MatrixDurableStore {
                     outbox_messages.created_at_ms, outbox_messages.updated_at_ms,
                     outbox_messages.sent_event_id
              FROM matrix_sendable_outbox_v2 AS outbox_messages
-             WHERE outbox_messages.logical_outbox_id = ?
-               AND outbox_messages.room_id = ?
+             WHERE outbox_messages.logical_outbox_id = CAST(? AS TEXT)
+               AND outbox_messages.room_id = CAST(? AS TEXT)
                AND outbox_messages.kind = 'text_delta'
                AND outbox_messages.state = 'pending'
-               AND outbox_messages.binding_revision = ?
-               AND outbox_messages.generation = ?
+               AND outbox_messages.binding_revision = CAST(? AS INTEGER)
+               AND outbox_messages.generation = CAST(? AS INTEGER)
                AND outbox_messages.created_at_ms BETWEEN ? AND ?
                AND (
                    SELECT COALESCE(SUM(length(fragment)), 0)
@@ -3086,6 +3090,8 @@ async fn outbox_by_logical_txn_tx(
     transaction: &mut Transaction<'_, Sqlite>,
     txn_id: &MatrixTransactionId,
 ) -> Result<Option<(OutboxRecord, OutboxFragment)>, MatrixDurableError> {
+    // Preserve the bound text type while avoiding value-dependent replanning
+    // of this cached join when SQLx clears and rebinds the lookup key.
     let row = sqlx::query(
         "SELECT
             message.outbox_id, message.stable_txn_id, message.room_id, message.kind,
@@ -3100,7 +3106,7 @@ async fn outbox_by_logical_txn_tx(
             txn.binding_revision AS txn_binding_revision, txn.generation AS txn_generation
          FROM outbox_txns AS txn
          JOIN outbox_messages AS message ON message.outbox_id = txn.outbox_id
-         WHERE txn.txn_id = ?",
+         WHERE txn.txn_id = CAST(? AS TEXT)",
     )
     .bind(txn_id.as_str())
     .fetch_optional(&mut **transaction)
@@ -4236,7 +4242,13 @@ fn unavailable(_error: impl std::fmt::Display) -> MatrixDurableError {
 
 fn create_private_directory(path: &Path) -> Result<(), MatrixDurableError> {
     fs::create_dir_all(path).map_err(unavailable)?;
-    if path.canonicalize().map_err(unavailable)? != path {
+    let canonical = path.canonicalize().map_err(unavailable)?;
+    #[cfg(not(windows))]
+    if canonical != path {
+        return Err(MatrixDurableError::Invalid);
+    }
+    #[cfg(windows)]
+    if !windows_owner_path_matches(&canonical, path).map_err(unavailable)? {
         return Err(MatrixDurableError::Invalid);
     }
     #[cfg(unix)]
@@ -4254,4 +4266,75 @@ fn protect_database_file(_path: &Path) -> Result<(), MatrixDurableError> {
         fs::set_permissions(_path, fs::Permissions::from_mode(0o600)).map_err(unavailable)?;
     }
     Ok(())
+}
+
+#[cfg(windows)]
+fn windows_owner_path_matches(canonical: &Path, requested: &Path) -> std::io::Result<bool> {
+    use std::os::windows::fs::MetadataExt;
+
+    if !same_windows_owner_path_spelling(canonical, requested) {
+        return Ok(false);
+    }
+
+    const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x0400;
+    for ancestor in requested.ancestors().take_while(|path| path.is_absolute()) {
+        if fs::symlink_metadata(ancestor)?.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {
+            return Ok(false);
+        }
+    }
+    Ok(true)
+}
+
+#[cfg(windows)]
+fn same_windows_owner_path_spelling(canonical: &Path, requested: &Path) -> bool {
+    use std::path::Component;
+    use std::path::Prefix;
+
+    if canonical == requested {
+        return true;
+    }
+
+    // Windows may add the verbatim prefix while resolving an ordinary drive
+    // path. Permit only that representation change, not a different owner.
+    let mut resolved = canonical.components();
+    let mut supplied = requested.components();
+    let (Some(Component::Prefix(resolved_drive)), Some(Component::Prefix(supplied_drive))) =
+        (resolved.next(), supplied.next())
+    else {
+        return false;
+    };
+    matches!(
+        (resolved_drive.kind(), supplied_drive.kind()),
+        (Prefix::VerbatimDisk(left), Prefix::Disk(right)) if left == right
+    ) && resolved.eq(supplied)
+}
+
+#[cfg(all(test, windows))]
+mod canonical_windows_tests {
+    use super::*;
+
+    #[test]
+    fn windows_owner_root_accepts_an_ordinary_drive_path() {
+        let temp = tempfile::tempdir().expect("matrix owner fixture");
+        let root = temp.path().join("matrix-owner");
+        create_private_directory(&root).expect("valid ordinary Windows owner root");
+        assert!(root.is_dir());
+    }
+
+    #[test]
+    fn windows_owner_spelling_allows_only_the_same_drive_and_components() {
+        let canonical = Path::new(r"\\?\C:\hepta\matrix");
+        assert!(same_windows_owner_path_spelling(
+            canonical,
+            Path::new(r"C:\hepta\matrix"),
+        ));
+        assert!(!same_windows_owner_path_spelling(
+            canonical,
+            Path::new(r"C:\hepta\different"),
+        ));
+        assert!(!same_windows_owner_path_spelling(
+            canonical,
+            Path::new(r"D:\hepta\matrix"),
+        ));
+    }
 }

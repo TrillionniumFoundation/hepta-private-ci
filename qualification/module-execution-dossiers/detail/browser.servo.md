@@ -76,6 +76,7 @@ These source tests establish repository semantics only. The real Servo artifact,
 - **Durability:** [apps/hepta-browser/src/journal.js](../../../apps/hepta-browser/src/journal.js) provides memory and private file journals; persisted indeterminate effects can be reconciled after host loss.
 - **Worker boundary:** [apps/hepta-browser/src/worker-protocol.js](../../../apps/hepta-browser/src/worker-protocol.js) and [apps/hepta-browser/src/worker-driver.js](../../../apps/hepta-browser/src/worker-driver.js) provide private framed transport, artifact binding and the Linux Bubblewrap host path.
 - **Focused tests:** `apps/hepta-browser/test/browser.test.js`, `action.test.js`, `bridge.test.js`, `runtime.test.js`, `journal.test.js`, `worker-protocol.test.js`, `worker-driver.test.js`.
+- **Rust product caller:** [hepta-agentd-browser](../../../codex-rs/hepta-agentd/src/bin/hepta-agentd-browser.rs) is a configured, non-test one-shot entrypoint. It opens the durable FinalUse authority, pins the Node service and worker artifact digests, starts `ChildBrowserTransport`, and invokes `BrowserServoPort::call`. An effect still requires an independently signed grant and its exact binding; this entrypoint does not mint authority or establish current-pin Servo qualification.
 - **Operating references:** [apps/hepta-browser/README.md](../../../apps/hepta-browser/README.md), [docs/modules/browser.servo/SERVO_WORKER.md](../../../docs/modules/browser.servo/SERVO_WORKER.md), [docs/modules/browser.servo/IMPLEMENTATION_MAP.json](../../../docs/modules/browser.servo/IMPLEMENTATION_MAP.json).
 
 ### Remaining implementation and external evidence
@@ -89,4 +90,4 @@ The following are still open and must not be represented as completed by this so
 5. qualify real Linux namespace/no-egress/listener/descendant cleanup behavior, then provide equivalent macOS and Windows isolation;
 6. prove real cross-profile cookie/cache/storage isolation;
 7. prove real stale-element behavior and terminal navigation/download/business reconciliation;
-8. compose a named non-test `runtime.agentd`/product caller and obtain the separate activation/deployment/independent-acceptance evidence.
+8. qualify the existing configured `hepta-agentd-browser` product entrypoint with the current worker and independent authority inputs; complete the intended long-lived daemon/current-revocation composition and obtain separate activation/deployment/independent-acceptance evidence.

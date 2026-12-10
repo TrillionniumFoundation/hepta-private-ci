@@ -1555,8 +1555,6 @@ mod tests {
 
     use std::process::Command;
     use std::process::Stdio;
-    use std::sync::atomic::AtomicU64;
-    use std::sync::atomic::Ordering;
     use std::thread;
     use std::time::Duration;
 
@@ -1569,29 +1567,7 @@ mod tests {
     use crate::admit_manifest_at_withdrawal_head_v3;
     use crate::test_support::FixtureError;
     use crate::test_support::FixtureValue;
-
-    static NEXT_TEST_DIR: AtomicU64 = AtomicU64::new(1);
-
-    pub(super) struct TestDir(pub(super) PathBuf);
-
-    impl TestDir {
-        pub(super) fn new() -> Self {
-            let id = NEXT_TEST_DIR.fetch_add(1, Ordering::Relaxed);
-            let path = std::env::temp_dir().join(format!(
-                "hepta-learning-artifact-owner-{}-{id}",
-                std::process::id()
-            ));
-            let _ = fs::remove_dir_all(&path);
-            fs::create_dir_all(&path).fixture("create test owner dir");
-            Self(path)
-        }
-    }
-
-    impl Drop for TestDir {
-        fn drop(&mut self) {
-            let _ = fs::remove_dir_all(&self.0);
-        }
-    }
+    use crate::test_support::artifact_test_dir;
 
     pub(super) fn id(value: &str) -> StableId {
         StableId::new(value.to_owned()).fixture("valid test id")
@@ -1707,11 +1683,11 @@ mod tests {
 
     #[test]
     fn owner_host_exclusively_fences_writer_lease() {
-        let directory = TestDir::new();
+        let directory = artifact_test_dir();
         let key = signer();
         let scope_digest = withdrawal_scope().digest();
         let owner = LearningArtifactOwnerHost::open(
-            &directory.0,
+            directory.path(),
             trust(&key, scope_digest),
             lease(&key, scope_digest),
             20,
@@ -1719,7 +1695,7 @@ mod tests {
         .fixture("first owner");
         assert!(matches!(
             LearningArtifactOwnerHost::open(
-                &directory.0,
+                directory.path(),
                 trust(&key, scope_digest),
                 lease(&key, scope_digest),
                 20,
@@ -1729,7 +1705,7 @@ mod tests {
         ));
         drop(owner);
         LearningArtifactOwnerHost::open(
-            &directory.0,
+            directory.path(),
             trust(&key, scope_digest),
             lease(&key, scope_digest),
             20,
@@ -1739,12 +1715,12 @@ mod tests {
 
     #[test]
     fn owner_host_checkpoint_recovery_requires_exact_snapshot() {
-        let directory = TestDir::new();
+        let directory = artifact_test_dir();
         let key = signer();
         let scope = withdrawal_scope();
         let scope_digest = scope.digest();
         let owner = LearningArtifactOwnerHost::open(
-            &directory.0,
+            directory.path(),
             trust(&key, scope_digest),
             lease(&key, scope_digest),
             20,
@@ -1779,7 +1755,7 @@ mod tests {
         drop(owner);
 
         let reopened = LearningArtifactOwnerHost::open(
-            &directory.0,
+            directory.path(),
             trust(&key, scope_digest),
             lease(&key, scope_digest),
             21,
@@ -1802,13 +1778,13 @@ mod tests {
 
     #[test]
     fn independent_current_head_anchor_rejects_restored_old_backup() {
-        let current_directory = TestDir::new();
-        let old_backup = TestDir::new();
+        let current_directory = artifact_test_dir();
+        let old_backup = artifact_test_dir();
         let key = signer();
         let scope_digest = withdrawal_scope().digest();
 
         let current = LearningArtifactOwnerHost::open(
-            &current_directory.0,
+            current_directory.path(),
             trust(&key, scope_digest),
             lease(&key, scope_digest),
             20,
@@ -1821,7 +1797,7 @@ mod tests {
         drop(current);
 
         let failure = LearningArtifactOwnerHost::open_with_required_current_head(
-            &old_backup.0,
+            old_backup.path(),
             trust(&key, scope_digest),
             lease(&key, scope_digest),
             head,
@@ -2055,28 +2031,28 @@ mod tests {
             ),
             ("acknowledged", ArtifactPublicationPhaseV1::Acknowledged),
         ] {
-            let directory = TestDir::new();
+            let directory = artifact_test_dir();
             let mut child = Command::new(&executable)
                 .arg("--ignored")
                 .arg("--exact")
                 .arg("owner_host::tests::owner_host_process_fault_worker")
                 .arg("--nocapture")
                 .env("HEPTA_ARTIFACT_OWNER_WORKER", "1")
-                .env("HEPTA_ARTIFACT_OWNER_ROOT", &directory.0)
+                .env("HEPTA_ARTIFACT_OWNER_ROOT", directory.path())
                 .env("HEPTA_ARTIFACT_OWNER_STAGE", stage)
                 .stdin(Stdio::null())
                 .stdout(Stdio::null())
                 .stderr(Stdio::null())
                 .spawn()
                 .fixture("spawn owner worker");
-            wait_for_worker_marker(&mut child, &directory.0, stage);
+            wait_for_worker_marker(&mut child, directory.path(), stage);
             child.kill().fixture("kill owner worker");
             child.wait().fixture("reap owner worker");
 
             let key = signer();
             let scope_digest = withdrawal_scope().digest();
             let reopened = LearningArtifactOwnerHost::open(
-                &directory.0,
+                directory.path(),
                 trust(&key, scope_digest),
                 lease(&key, scope_digest),
                 21,
@@ -2107,8 +2083,8 @@ mod tests {
 
     #[test]
     fn current_head_rotation_preserves_history_and_requires_current_key_epoch() {
-        let directory = TestDir::new();
-        let old_only_directory = TestDir::new();
+        let directory = artifact_test_dir();
+        let old_only_directory = artifact_test_dir();
         let old_key = signer();
         let new_key = SigningKey::from_bytes(&[9u8; 32]);
         let scope_digest = withdrawal_scope().digest();
@@ -2128,7 +2104,7 @@ mod tests {
         rotated_trust.head_signers = vec![historical_signer, current_signer];
 
         let owner = LearningArtifactOwnerHost::open(
-            &directory.0,
+            directory.path(),
             rotated_trust.clone(),
             lease(&old_key, scope_digest),
             40,
@@ -2168,7 +2144,7 @@ mod tests {
         assert_eq!(latest.signed, head_two);
 
         let old_only_owner = LearningArtifactOwnerHost::open(
-            &old_only_directory.0,
+            old_only_directory.path(),
             rotated_trust,
             lease(&old_key, scope_digest),
             40,
@@ -2205,11 +2181,11 @@ mod tests {
 
     #[test]
     fn authenticated_current_head_is_discovered_and_signature_drift_rejects() {
-        let directory = TestDir::new();
+        let directory = artifact_test_dir();
         let key = signer();
         let scope_digest = withdrawal_scope().digest();
         let owner = LearningArtifactOwnerHost::open(
-            &directory.0,
+            directory.path(),
             trust(&key, scope_digest),
             lease(&key, scope_digest),
             20,

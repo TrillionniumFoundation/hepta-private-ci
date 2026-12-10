@@ -173,6 +173,7 @@ impl NeuronMetricsGroupCommitWriterV1 {
             header.extend_from_slice(MAGIC);
             header.extend_from_slice(scope_digest.as_array());
             header.extend_from_slice(&generation.get().to_be_bytes());
+            file.seek(SeekFrom::Start(0))?;
             file.write_all(&header)?;
             file.sync_data()?;
             return Ok(Self {

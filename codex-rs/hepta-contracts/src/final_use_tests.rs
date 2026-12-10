@@ -294,6 +294,28 @@ fn capacity_snapshot_tracks_claims_revocations_and_epoch_rollover() {
     assert_eq!(rolled.authority_epoch, 10);
     assert_eq!(rolled.used_nonces, 0);
     assert_eq!(rolled.revoked_grants, 0);
+    assert_eq!(
+        (
+            [
+                empty.remaining_revocations(),
+                revoked.remaining_revocations(),
+                rolled.remaining_revocations(),
+            ],
+            [
+                revoked.rollover_required_with_reserve(MAX_REVOKED_GRANTS - 2),
+                revoked.rollover_required_with_reserve(MAX_REVOKED_GRANTS - 1),
+                rolled.rollover_required_with_reserve(MAX_REVOKED_GRANTS - 1),
+            ],
+        ),
+        (
+            [
+                MAX_REVOKED_GRANTS,
+                MAX_REVOKED_GRANTS - 1,
+                MAX_REVOKED_GRANTS,
+            ],
+            [false, true, false],
+        ),
+    );
 }
 
 #[test]

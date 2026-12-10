@@ -77,6 +77,31 @@ fn supplied_resource_samples_have_deterministic_percentiles_without_claiming_aut
 }
 
 #[test]
+fn resource_summary_is_invariant_under_permutations_of_tied_samples() {
+    let mut samples = vec![sample(/*index*/ 0); 7];
+    samples[1].receipt.transient_allocation_bytes += 1;
+    samples[2].receipt.checkpoint_bytes += 1;
+    samples[3].receipt.journal_bytes_written += 1;
+    samples[4].receipt.write_amplification_ppm += 1;
+    samples[5].receipt.saturation_count += 1;
+    samples[6].receipt.queue_age_micros += 1;
+
+    let expected = checked(summarize_resource_samples(&samples, &envelope()));
+    for _ in 0..samples.len() {
+        samples.rotate_left(/*mid*/ 1);
+        assert_eq!(
+            checked(summarize_resource_samples(&samples, &envelope())),
+            expected
+        );
+    }
+    samples.reverse();
+    assert_eq!(
+        checked(summarize_resource_samples(&samples, &envelope())),
+        expected
+    );
+}
+
+#[test]
 fn resource_summary_rejects_mixed_host_profiles() {
     let mut samples = vec![sample(0), sample(1)];
     samples[1].host_profile_digest = Digest32::of_bytes(b"other-host");

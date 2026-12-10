@@ -22,6 +22,7 @@ const ZERO_DIGEST: &str = "00000000000000000000000000000000000000000000000000000
 const MAX_CATCH_UP: u16 = 1_024;
 const MAX_RECOVERY_SCAN: usize = 1_024;
 const MAX_TERMINAL_SCAN_CURSOR_BYTES: usize = 2_048;
+const OCCURRENCE_VERIFY_PAGE_ROWS: usize = 256;
 
 #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -995,6 +996,50 @@ impl AutomationStore {
         Ok(row)
     }
 
+    /// Move successfully observed work behind older pending work without
+    /// changing its execution state. Changes since observation make this a no-op.
+    pub async fn defer_occurrence_observation(
+        &self,
+        observed: &AutomationOccurrence,
+        observed_at_ms: u64,
+    ) -> Result<bool, AutomationError> {
+        if !matches!(
+            observed.state,
+            AutomationOccurrenceState::Admitted
+                | AutomationOccurrenceState::Running
+                | AutomationOccurrenceState::Indeterminate
+        ) {
+            return Err(AutomationError::Invalid);
+        }
+        let (mut tx, _) = self.begin_timer_write().await?;
+        // The timer writer reservation prevents a turn, cursor, or fence change
+        // between comparing the retained snapshot and changing the sort key.
+        let current =
+            load_occurrence_row(&mut tx, self, observed.task_id, observed.occurrence).await?;
+        if current.as_ref() != Some(observed) {
+            tx.commit().await.map_err(unavailable)?;
+            return Ok(false);
+        }
+        let next_observation_order = observed
+            .updated_at_ms
+            .checked_add(1)
+            .ok_or(AutomationError::Invalid)?
+            .max(observed_at_ms);
+        let changed = sqlx::query(
+            "UPDATE automation_occurrence_lifecycle SET updated_at_ms = ?
+             WHERE task_id = ? AND occurrence = ? AND owner_agent_id = ?",
+        )
+        .bind(to_i64(next_observation_order)?)
+        .bind(observed.task_id.to_string())
+        .bind(to_i64(observed.occurrence)?)
+        .bind(self.taskflow_owner_agent_id().as_str())
+        .execute(&mut *tx)
+        .await
+        .map_err(unavailable)?;
+        tx.commit().await.map_err(unavailable)?;
+        Ok(changed.rows_affected() == 1)
+    }
+
     /// Return a bounded set of non-terminal occurrences that already crossed
     /// Core admission or need explicit reconciliation. Claimed pre-admission
     /// work remains owned by the scheduler lease/uncertainty path.
@@ -1156,15 +1201,43 @@ pub(crate) async fn verify_occurrence_store(
     pool: &sqlx::SqlitePool,
     expected_owner: &str,
 ) -> Result<(), AutomationError> {
-    let rows =
-        sqlx::query("SELECT * FROM automation_occurrence_lifecycle ORDER BY task_id, occurrence")
-            .fetch_all(pool)
+    let mut tx = pool.begin().await.map_err(unavailable)?;
+    let mut after: Option<(String, i64)> = None;
+    loop {
+        // Do not filter by owner: the verifier must reject foreign rows.
+        let query = match &after {
+            Some((task_id, occurrence)) => sqlx::query(
+                "SELECT * FROM automation_occurrence_lifecycle
+                 WHERE (task_id, occurrence) > (?, ?)
+                 ORDER BY task_id, occurrence LIMIT ?",
+            )
+            .bind(task_id)
+            .bind(*occurrence),
+            None => sqlx::query(
+                "SELECT * FROM automation_occurrence_lifecycle
+                 ORDER BY task_id, occurrence LIMIT ?",
+            ),
+        };
+        let rows = query
+            .bind(OCCURRENCE_VERIFY_PAGE_ROWS as i64)
+            .fetch_all(&mut *tx)
             .await
             .map_err(unavailable)?;
-    for row in &rows {
-        occurrence_from_row(row, expected_owner)?;
+        for row in &rows {
+            occurrence_from_row(row, expected_owner)?;
+        }
+        if rows.len() < OCCURRENCE_VERIFY_PAGE_ROWS {
+            break;
+        }
+        let last = rows.last().ok_or(AutomationError::Corrupt)?;
+        after = Some((
+            last.try_get("task_id")
+                .map_err(|_| AutomationError::Corrupt)?,
+            last.try_get("occurrence")
+                .map_err(|_| AutomationError::Corrupt)?,
+        ));
     }
-    Ok(())
+    tx.commit().await.map_err(unavailable)
 }
 
 fn occurrence_from_row(

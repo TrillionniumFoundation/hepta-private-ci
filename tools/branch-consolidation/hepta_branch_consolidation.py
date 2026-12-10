@@ -14,6 +14,7 @@ from typing import Any
 REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
 REMOTE_URL = f"https://github.com/{REPOSITORY}.git"
 SCHEMA = "hepta.branch-retirement.v1"
+MAX_REMOTE_HEADS = 20_000
 
 
 class RefSafetyError(RuntimeError):
@@ -45,16 +46,29 @@ def ancestor(root: Path, older: str, newer: str) -> bool:
     return result.returncode == 0
 
 
-def remote_heads(root: Path) -> dict[str, str]:
+def remote_heads(root: Path, *, require_main: bool = True) -> dict[str, str]:
     result: dict[str, str] = {}
     for line in git(root, "ls-remote", "--heads", "origin").stdout.splitlines():
         sha, ref = line.split("\t", 1)
         if not ref.startswith("refs/heads/") or len(sha) != 40:
             raise RefSafetyError("Unexpected remote ref encoding")
         result[ref.removeprefix("refs/heads/")] = sha
-    if "main" not in result or len(result) > 1000:
+    if (require_main and "main" not in result) or len(result) > MAX_REMOTE_HEADS:
         raise RefSafetyError("Missing main or excessive branch count")
     return result
+
+
+def preservation_reason(root: Path, name: str, sha: str, preserved: set[str]) -> str | None:
+    """Keep HIA work even when its head has already been merged into main."""
+    if name in preserved:
+        return "explicit_preservation"
+    if "hia" in name.casefold():
+        return "hia_branch_name"
+    entries = git(root, "ls-tree", "--name-only", "-z", sha).stdout.split("\0")
+    if any("hia" in entry.casefold() or entry.casefold().endswith((".hepta", ".hia"))
+           for entry in entries):
+        return "hia_source_tree"
+    return None
 
 
 def remote_default(root: Path) -> str:
@@ -68,11 +82,17 @@ def fetch_heads(root: Path) -> None:
     git(root, "fetch", "--no-tags", "origin", "+refs/heads/*:refs/remotes/origin/*")
 
 
-def plan_retirement(root: Path, output: Path) -> dict[str, Any]:
+def plan_retirement(
+    root: Path, output: Path, *, preserve_branches: tuple[str, ...] = (),
+) -> dict[str, Any]:
     output.mkdir(parents=True, exist_ok=False)
     fetch_heads(root)
     heads = remote_heads(root)
     default = remote_default(root)
+    preserved = set(preserve_branches)
+    unknown = preserved.difference(heads)
+    if unknown:
+        raise RefSafetyError(f"Preserved branches are absent from the inventory: {sorted(unknown)}")
     rows = []
     for name, sha in sorted(heads.items()):
         local_ref = f"refs/remotes/origin/{name}"
@@ -80,16 +100,21 @@ def plan_retirement(root: Path, output: Path) -> dict[str, Any]:
             raise RefSafetyError("Remote changed during inventory; create a new plan")
         git(root, "cat-file", "-e", f"{sha}^{{commit}}")
         included = ancestor(root, sha, heads["main"])
+        keep = preservation_reason(root, name, sha, preserved)
         row: dict[str, Any] = {
             "branch": name, "sha": sha,
             "tree": git(root, "rev-parse", f"{sha}^{{tree}}").stdout.strip(),
             "ancestorOfMain": included,
             "disposition": "keep_main" if name == "main" else (
                 "keep_default" if name == default else (
-                    "eligible_merged" if included else "keep_unmerged"
+                    "keep_preserved" if keep else (
+                        "eligible_merged" if included else "keep_unmerged"
+                    )
                 )
             ),
         }
+        if keep:
+            row["preservationReason"] = keep
         if not included:
             bases = git(root, "merge-base", "--all", heads["main"], sha, check=False)
             if bases.returncode not in (0, 1):
@@ -121,6 +146,7 @@ def plan_retirement(root: Path, output: Path) -> dict[str, Any]:
         "schema": SCHEMA, "repository": REPOSITORY,
         "remoteUrl": git(root, "remote", "get-url", "origin").stdout.strip(),
         "main": heads["main"], "defaultBranch": default, "branches": rows,
+        "preserveBranches": sorted(preserved),
         "bundleSha256": sha256(bundle), "backupVerified": True,
         "allHeadsRetainedByMain": all(row["ancestorOfMain"] for row in rows),
         "sourceChangesMade": False, "branchesDeleted": [],
@@ -130,6 +156,74 @@ def plan_retirement(root: Path, output: Path) -> dict[str, Any]:
         f"{sha256(bundle)}  all-branches.bundle\n{sha256(output / 'plan.json')}  plan.json\n"
     )
     return plan
+
+
+def verify_post_push_main(
+    root: Path, previous_main: str, deletions: list[tuple[str, str]], heads: dict[str, str],
+) -> None:
+    live_main = heads.get("main")
+    if live_main is None:
+        raise RefSafetyError("Main disappeared during deletion")
+    if git(root, "cat-file", "-e", f"{live_main}^{{commit}}", check=False).returncode:
+        # Fetch the observed commit, not a moving branch or a no-op push refspec.
+        git(root, "fetch", "--no-tags", "origin", live_main)
+    if not ancestor(root, previous_main, live_main):
+        raise RefSafetyError("Main history was replaced during deletion")
+    for name, sha in deletions:
+        if not ancestor(root, sha, live_main):
+            raise RefSafetyError(f"Deleted head is not retained by observed main: {name}")
+
+
+def restore_original_heads(
+    root: Path, deletions: list[tuple[str, str]], before: dict[str, str] | None,
+    receipt: dict[str, Any],
+) -> dict[str, str] | None:
+    """Recover absent original refs without replacing any concurrently recreated ref."""
+    attempts: list[dict[str, Any]] = []
+    receipt["restorationAttempts"] = attempts
+    for name, sha in deletions:
+        attempt: dict[str, Any] = {"branch": name, "expectedSha": sha}
+        attempts.append(attempt)
+        if before is not None and name in before:
+            attempt["observedSha"] = before[name]
+            attempt["skipped"] = (
+                "original_head_present" if before[name] == sha else "concurrent_head_preserved"
+            )
+            continue
+        try:
+            result = git(
+                root, "push", "--porcelain", f"--force-with-lease=refs/heads/{name}:",
+                "origin", f"{sha}:refs/heads/{name}", check=False,
+            )
+            attempt["pushExitCode"] = result.returncode
+            attempt["pushOutput"] = result.stdout + result.stderr
+        except (RefSafetyError, OSError, subprocess.TimeoutExpired) as error:
+            attempt["error"] = str(error)
+    after = None
+    try:
+        after = remote_heads(root, require_main=False)
+    except (RefSafetyError, OSError, subprocess.TimeoutExpired) as error:
+        receipt["restorationObservationError"] = str(error)
+    receipt["originalHeadsPresent"] = [
+        name for name, sha in deletions if after is not None and after.get(name) == sha
+    ]
+    receipt["branchesRestored"] = [
+        attempt["branch"] for attempt in attempts
+        if attempt.get("pushExitCode") == 0
+        and after is not None and after.get(attempt["branch"]) == attempt["expectedSha"]
+    ]
+    receipt["branchesUnrestored"] = [
+        {
+            "branch": name, "expectedSha": sha,
+            "observedSha": None if after is None else after.get(name),
+            "reason": "remote_state_unavailable" if after is None else (
+                "ref_absent_after_restore" if name not in after else "concurrent_head_preserved"
+            ),
+        }
+        for name, sha in deletions if after is None or after.get(name) != sha
+    ]
+    receipt["recoveryComplete"] = not receipt["branchesUnrestored"]
+    return after
 
 
 def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dict[str, Any]:
@@ -148,6 +242,7 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
     fetch_heads(root)
     current = remote_heads(root)
     default = remote_default(root)
+    preserved = set(plan.get("preserveBranches", []))
     if not ancestor(root, plan["main"], current["main"]):
         raise RefSafetyError("Main history was replaced; abort all deletions")
     deletions = []
@@ -156,6 +251,8 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
         name, sha = row["branch"], row["sha"]
         if name in ("main", default):
             skipped.append({"branch": name, "reason": "main_or_live_default"})
+        elif preservation_reason(root, name, sha, preserved):
+            skipped.append({"branch": name, "reason": "preserved_branch"})
         elif row["disposition"] != "eligible_merged":
             skipped.append({"branch": name, "reason": "not_approved_in_frozen_plan"})
         elif current.get(name) != sha:
@@ -174,17 +271,51 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
         args = ["push", "--atomic", "--porcelain"]
         args += [f"--force-with-lease=refs/heads/{name}:{sha}" for name, sha in deletions]
         args += ["origin"] + [f":refs/heads/{name}" for name, _ in deletions]
-        result = git(root, *args, check=False)
-        receipt["pushExitCode"] = result.returncode
-        receipt["pushOutput"] = result.stdout + result.stderr
-        after = remote_heads(root)
-        receipt["branchesDeleted"] = [name for name, _ in deletions if name not in after]
-        if result.returncode:
-            receipt["error"] = "Atomic deletion rejected; no permissions or protection bypass attempted"
+        try:
+            result = git(root, *args, check=False)
+            receipt["pushExitCode"] = result.returncode
+            receipt["pushOutput"] = result.stdout + result.stderr
+            if result.returncode:
+                receipt["error"] = "Atomic deletion rejected; no permissions or protection bypass attempted"
+        except (RefSafetyError, OSError, subprocess.TimeoutExpired) as error:
+            receipt["error"] = f"Deletion push outcome could not be confirmed: {error}"
+        after = None
+        try:
+            after = remote_heads(root, require_main=False)
+            receipt["observedMainAfterPush"] = after.get("main")
+            verify_post_push_main(root, current["main"], deletions, after)
+            receipt["retentionVerifiedAfterPush"] = True
+        except (RefSafetyError, OSError, subprocess.TimeoutExpired) as error:
+            receipt["retentionVerifiedAfterPush"] = False
+            receipt["mainVerificationError"] = str(error)
+            receipt["error"] = "Post-push main retention verification failed; original-ref recovery attempted"
+            receipt["branchesDeletedBeforeRecovery"] = (
+                None if after is None else [name for name, _ in deletions if name not in after]
+            )
+            receipt["recoveryBundle"] = {
+                "path": str(bundle.resolve()), "sha256": plan["bundleSha256"],
+                "refPrefix": "refs/remotes/origin/",
+            }
+            after = restore_original_heads(root, deletions, after, receipt)
+            if receipt["branchesUnrestored"]:
+                receipt["error"] += "; some original heads remain unrestored; use the verified bundle"
     else:
         after = current
+    receipt["deletionStateKnown"] = after is not None
+    receipt["branchesDeleted"] = (
+        [] if after is None else [name for name, _ in deletions if name not in after]
+    )
     receipt["remainingHeads"] = after
-    receipt["singleMainRefVerified"] = list(after) == ["main"] and remote_default(root) == "main"
+    if not receipt.get("error") and after is not None and list(after) == ["main"]:
+        try:
+            receipt["singleMainRefVerified"] = remote_default(root) == "main"
+        except (RefSafetyError, OSError, subprocess.TimeoutExpired) as error:
+            receipt["error"] = f"Cannot verify the final default branch: {error}"
+    receipt["preservedHeadsUnchanged"] = after is not None and all(
+        after.get(row["branch"]) == current.get(row["branch"])
+        for row in plan["branches"]
+        if row.get("preservationReason")
+    )
     (output / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     if receipt.get("error"):
         raise RefSafetyError(receipt["error"])
@@ -197,11 +328,17 @@ def main() -> int:
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--expected-plan-sha256")
+    parser.add_argument(
+        "--preserve-branch", action="append", default=[],
+        help="Additional exact branch to preserve; HIA names and source trees are always preserved",
+    )
     args = parser.parse_args()
     if git(args.root, "remote", "get-url", "origin").stdout.strip() not in (REMOTE_URL, REMOTE_URL.removesuffix(".git")):
         raise RefSafetyError("CLI is restricted to the user-selected repository")
     if args.action == "plan":
-        result = plan_retirement(args.root, args.output)
+        result = plan_retirement(
+            args.root, args.output, preserve_branches=tuple(args.preserve_branch),
+        )
         print(json.dumps({"branches": len(result["branches"]), "main": result["main"]}))
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a") as stream:
@@ -209,6 +346,8 @@ def main() -> int:
     else:
         if not args.expected_plan_sha256:
             raise RefSafetyError("An independently retained plan digest is required")
+        if args.preserve_branch:
+            raise RefSafetyError("Additional preservation rules must be frozen when creating the plan")
         result = apply_retirement(args.root, args.output, args.expected_plan_sha256)
         print(json.dumps(result))
     return 0

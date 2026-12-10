@@ -97,8 +97,9 @@ The following are not established by this candidate:
 
 - a production deployment of independently governed trusted-time/checkpoint and
   issuer-key services;
-- a production-durable `kernel.operations` transaction owner. AuthBus binds the
-  supplied stable operation ID but does not replace that owner;
+- production qualification of the existing SQLite `kernel.operations` owner and
+  its composition with the Bao caller. AuthBus binds the supplied stable
+  operation ID but does not replace that owner;
 - generic provider/effect coverage beyond the registered Agentd signed-text and
   Bao KV-v2 read paths;
 - distributed multi-host AuthBus ownership or consensus;
@@ -112,10 +113,22 @@ owner construction; production mutation is expected to pass through
 The external checkpoint file hardening currently relies on Unix ownership,
 single-link, private-directory and fsync semantics.
 
-The Bao path consumes a caller-provided stable operation identity because the
-repository's current `kernel.operations` implementation is still a bounded
-in-memory reference model. This candidate therefore proves AuthBus binding to
-that identity, not durable cross-owner operation-ledger closure.
+The Bao path still consumes a caller-provided stable operation identity.
+`codex-rs/hepta-operations` contains the bounded reference semantics; the durable
+SQLite implementation is in `codex-rs/hepta-memory/src/production_writer.rs`,
+using the local lease/outbox journal and `operation_claims.rs`.
+`production_cognitive_source_target.rs` implements the explicit cognitive-source
+destination. The lower-level `local_lease_outbox.rs` development API does not
+itself grant production authority.
+
+The named Agentd caller is `AgentdProductionWriterHost` in
+`codex-rs/hepta-agentd/src/production_writer_host.rs`; `runtime.rs` starts its
+observer-only `run_production_operation_reconciler` when explicitly configured.
+`config.rs` defaults both `production_writer_host` and `production_operations`
+to `None`. A host must supply the recovered writer, current authority, registered
+destination and grant provider. These source paths do not establish a default
+writer bootstrap, a Bao-to-operation-owner composition, or completed
+cross-owner and target-host production qualification.
 
 Queue acceptance is not provider/model terminality. AuthBus receipts and policy
 decisions do not grant final-use authority. An indeterminate reservation is not

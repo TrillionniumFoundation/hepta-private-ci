@@ -5,8 +5,8 @@ use std::io::Read;
 use crate::DecodeFrameError;
 use crate::DecodedEnvelope;
 use crate::MAX_WIRE_PAYLOAD_BYTES;
-use crate::WireVersion;
 use crate::decode_frame;
+use crate::frame::read_frame_version;
 
 pub const WIRE_HEADER_BYTES: usize = 54;
 pub const MAX_WIRE_FRAME_BYTES: usize = WIRE_HEADER_BYTES + 128 + 128 + MAX_WIRE_PAYLOAD_BYTES;
@@ -81,21 +81,29 @@ impl StreamingDecoder {
         }
         self.buffer.extend_from_slice(chunk);
 
-        let mut decoded = Vec::new();
-        loop {
-            if self.buffer.len() < WIRE_HEADER_BYTES {
-                break;
+        let mut consumed = 0;
+        let result = (|| {
+            let mut decoded = Vec::new();
+            loop {
+                let unread = &self.buffer[consumed..];
+                if unread.len() < WIRE_HEADER_BYTES {
+                    break;
+                }
+                let header = inspect_header(&unread[..WIRE_HEADER_BYTES])?;
+                if unread.len() < header.frame_length {
+                    break;
+                }
+                let envelope = decode_frame(&unread[..header.frame_length])
+                    .map_err(StreamDecodeError::Frame)?;
+                consumed += header.frame_length;
+                decoded.push(envelope);
             }
-            let header = inspect_header(&self.buffer[..WIRE_HEADER_BYTES])?;
-            if self.buffer.len() < header.frame_length {
-                break;
-            }
-            let envelope = decode_frame(&self.buffer[..header.frame_length])
-                .map_err(StreamDecodeError::Frame)?;
-            self.buffer.drain(..header.frame_length);
-            decoded.push(envelope);
-        }
-        Ok(decoded)
+            Ok(decoded)
+        })();
+        // Advance past the decoded prefix even if a later frame failed, as
+        // before, but move the unread tail at most once per call.
+        self.buffer.drain(..consumed);
+        result
     }
 }
 
@@ -147,15 +155,12 @@ fn inspect_header(header: &[u8]) -> Result<FrameHeader, StreamDecodeError> {
     if header.len() < WIRE_HEADER_BYTES {
         return Err(StreamDecodeError::TruncatedHeader);
     }
-    if header[..4] != *b"HPTA" {
-        return Err(StreamDecodeError::Magic);
-    }
-    let raw_version = read_u16(header, 4)?;
-    let _version = match raw_version {
-        1 => WireVersion::V1,
-        2 => WireVersion::V2,
-        other => return Err(StreamDecodeError::Version(other)),
-    };
+    read_frame_version(header).map_err(|error| match error {
+        DecodeFrameError::Truncated => StreamDecodeError::TruncatedHeader,
+        DecodeFrameError::Magic => StreamDecodeError::Magic,
+        DecodeFrameError::Version(version) => StreamDecodeError::Version(version),
+        error => StreamDecodeError::Frame(error),
+    })?;
     let schema_length = usize::from(read_u16(header, 6)?);
     let producer_length = usize::from(read_u16(header, 8)?);
     if !(1..=128).contains(&schema_length) || !(1..=128).contains(&producer_length) {

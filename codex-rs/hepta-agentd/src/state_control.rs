@@ -270,6 +270,7 @@ impl AgentdState {
                 // The model and context plan bind to the body that was launched.
                 // Current lifecycle authority remains fenced before and after I/O.
                 let result = crate::cognitive_context::read_with_retrieval_context_and_learning(
+                    &self.context_plans,
                     &store,
                     &self.identity.agent_id,
                     self.identity.spawn_generation,
@@ -350,6 +351,7 @@ impl AgentdState {
                     );
                 };
                 let result = crate::cognitive_context::revalidate_with_retrieval_context(
+                    &self.context_plans,
                     store.as_ref(),
                     &self.identity.agent_id,
                     &snapshot_digest,
@@ -666,7 +668,7 @@ impl AgentdState {
                         receipt,
                     ) => crate::AutomationEffectReconcileSnapshot {
                         state: crate::AutomationEffectReconcileState::Terminal,
-                        effect: Some(effect_snapshot(receipt)?),
+                        effect: Some(effect_snapshot(*receipt)?),
                     },
                     crate::automation_effect_host::AgentdAutomationEffectReconcileOutcome::Indeterminate => {
                         crate::AutomationEffectReconcileSnapshot {

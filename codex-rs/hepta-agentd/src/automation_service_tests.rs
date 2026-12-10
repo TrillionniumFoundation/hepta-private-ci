@@ -11,6 +11,7 @@ use std::time::Duration;
 use codex_hepta_automation::AutomationAdmission;
 use codex_hepta_automation::AutomationError;
 use codex_hepta_automation::AutomationFuture;
+use codex_hepta_automation::AutomationOccurrenceState;
 use codex_hepta_automation::AutomationQueueReceipt;
 use codex_hepta_automation::AutomationSchedule;
 use codex_hepta_automation::AutomationScheduler;
@@ -319,7 +320,17 @@ async fn cancellation_preserves_in_flight_queue_ack_before_scheduler_exit() {
             .automation_admission_ready()
             .expect("admission readiness")
     );
-    fixture.store.create_task(&draft()).await.expect("task");
+    let mut first = draft();
+    first.schedule = AutomationSchedule::Once;
+    let mut second = draft();
+    second.schedule = AutomationSchedule::Once;
+    second.first_run_at_ms = first.first_run_at_ms + 1;
+    fixture.store.create_task(&first).await.expect("first task");
+    fixture
+        .store
+        .create_task(&second)
+        .await
+        .expect("second due task");
     let queue = Arc::new(DelayedQueue {
         entered: Notify::new(),
         release: Notify::new(),
@@ -364,6 +375,23 @@ async fn cancellation_preserves_in_flight_queue_ack_before_scheduler_exit() {
     assert_eq!(status.uncertain_dispatches, 0);
     assert_eq!(status.leased_occurrences, 0);
     fixture.store.close().await;
+    let reopened = AutomationStore::open(&fixture.identity.layout)
+        .await
+        .expect("reopen owner");
+    let admitted = reopened
+        .automation_occurrence(first.task_id, 1)
+        .await
+        .expect("first occurrence")
+        .expect("durable acknowledgement");
+    assert_eq!(admitted.state, AutomationOccurrenceState::Admitted);
+    assert!(
+        reopened
+            .automation_occurrence(second.task_id, 1)
+            .await
+            .expect("second occurrence")
+            .is_none()
+    );
+    reopened.close().await;
 }
 
 #[tokio::test]
