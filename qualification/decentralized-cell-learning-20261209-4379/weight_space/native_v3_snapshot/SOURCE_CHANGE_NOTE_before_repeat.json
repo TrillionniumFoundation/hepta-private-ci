@@ -1,0 +1,29 @@
+{
+  "schema": "hepta-wsp-admissibility-oracle-verifier-delta-v3",
+  "native_v1_oracle_sha256": "ec1249ca4cc4ed466ce66e5d4ae51b4264bd9f32539ca806864a6e303957a9ff",
+  "oracle_v2_sha256": "af354f34e7c036acaf08a19cc3305d124e78b7976e91b35653f94897aab26f29",
+  "current_oracle_sha256": "8cf30f796dab1ba46551b019ad3156f85b44ac69933774336243ed2a9d28c940",
+  "current_test_sha256": "70dc4c827463a88ef9493707a83c4a2e52b91895d13d496901fed9c3a3d34911",
+  "v2_change": "Result shape checks; old tests still passed",
+  "v3_change": "Independent review found ragged-input/empty-output accepts. Validate complete exact input matrices and nonzero dimensions before any zip/column operation; return False on malformed input. Added four subcase regressions.",
+  "unchanged": [
+    "solve_edit",
+    "153 frozen case inputs",
+    "Rust kernel",
+    "Rust tests",
+    "Rust CLI",
+    "crosslanguage runner"
+  ],
+  "current_python_controls": "13 analytic tests and153 finite controls passed locally",
+  "native_current_source_status": "pending same-binary crosslanguage rerun; original Rust8tests+153validcases already passed withv1 oracle",
+  "remote_repeat_status": "not dispatched; h transport timed out on read-only pin stage",
+  "read_only_pin_job_id": "1a25dabd6e0-e37d-24c46",
+  "independent_v3_review": {
+    "reviewer": "chain_pouw_audit",
+    "source_sha256": "8cf30f796dab1ba46551b019ad3156f85b44ac69933774336243ed2a9d28c940",
+    "original_counterexamples_rejected": 3,
+    "python_tests_passed": 13,
+    "frozen_cases_passed": 153,
+    "receipt": "../chain_delivery/WEIGHT_REVIEW_V3.json"
+  }
+}
