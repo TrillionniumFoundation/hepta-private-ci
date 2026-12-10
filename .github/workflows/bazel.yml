@@ -25,8 +25,8 @@ jobs:
     # is available, the Windows-cross shards exercise the source-built V8 path.
     # Hosted macOS runs the full suite with bounded native test parallelism.
     # Intel can exceed 90 minutes. On private CI, cold native builds on
-    # xcode-27 also need time to compile the unchanged dependency graph.
-    timeout-minutes: ${{ matrix.os == 'macos-15-intel' && (github.repository == 'TrillionniumFoundation/hepta-private-ci' && 210 || 150) || (matrix.os == 'xcode-27' && github.repository == 'TrillionniumFoundation/hepta-private-ci') && 120 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
+    # xcode-27 and Linux also need time to finish cold full-graph builds.
+    timeout-minutes: ${{ matrix.os == 'macos-15-intel' && (github.repository == 'TrillionniumFoundation/hepta-private-ci' && 210 || 150) || ((matrix.os == 'xcode-27' || matrix.os == 'ubuntu-24.04') && github.repository == 'TrillionniumFoundation/hepta-private-ci') && 120 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -129,9 +129,9 @@ jobs:
             --build_metadata=COMMIT_SHA=${GITHUB_SHA}
           )
           if [[ "${RUNNER_OS}" == "Linux" ]]; then
-            # Bazel's private /tmp need not have trusted socket ancestry.
-            # Keep these fixtures sandboxed, using a short owned directory.
-            linux_socket_tmpdir="$(mktemp -d "${HOME}/.bz.XXXXXX")"
+            # Bazel can replace /tmp, and runner homes need not have protected
+            # ancestry. Keep the short private fixture below system /var/tmp.
+            linux_socket_tmpdir="$(mktemp -d /var/tmp/cbz.XXXXXX)"
             trap 'rmdir -- "$linux_socket_tmpdir"' EXIT
             bazel_test_args+=(
               "--test_env=CODEX_BAZEL_LINUX_SOCKET_TMPDIR=${linux_socket_tmpdir}"
@@ -537,7 +537,7 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   verify-release-build:
-    timeout-minutes: ${{ matrix.os == 'xcode-27' && github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || 60 }}
+    timeout-minutes: ${{ (matrix.os == 'xcode-27' || matrix.os == 'ubuntu-24.04') && github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || 60 }}
     strategy:
       fail-fast: false
       matrix:
