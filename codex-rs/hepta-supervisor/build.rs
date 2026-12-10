@@ -1,31 +1,10 @@
-// Preserve complete DWARF while reducing the private fixture's repeated full-file
-// release digest cost. This link option never applies to a production binary.
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("linux") {
+        // Keep DWARF for the private fixture without requiring Bazel's pinned
+        // linker. Some Cargo hosts only support whole-debug-section compression.
         println!(
             "cargo:rustc-link-arg-bin=hepta-supervisor-paired-fixture=-Wl,--compress-debug-sections=zlib"
         );
-        // LLD normalizes compressed-section alignment. Keep address ranges uncompressed
-        // so its original 16-byte DWARF alignment is preserved as well as its bytes.
-        println!(
-            "cargo:rustc-link-arg-bin=hepta-supervisor-paired-fixture=-Wl,--compress-sections=.debug_aranges=none"
-        );
-        // Only these eight non-ALLOC DWARF sections use level 9. Do not glob
-        // .debug_*: .debug_gdb_scripts is an allocated runtime section.
-        for section in [
-            ".debug_abbrev",
-            ".debug_info",
-            ".debug_ranges",
-            ".debug_str",
-            ".debug_line",
-            ".debug_rnglists",
-            ".debug_line_str",
-            ".debug_macro",
-        ] {
-            println!(
-                "cargo:rustc-link-arg-bin=hepta-supervisor-paired-fixture=-Wl,--compress-sections={section}=zlib:9"
-            );
-        }
     }
 }
