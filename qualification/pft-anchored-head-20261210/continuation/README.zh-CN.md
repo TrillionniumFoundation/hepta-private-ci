@@ -2,6 +2,10 @@
 
 2026-12-10。代码与本次结果集中在本目录。数学证明见 [THEORY.zh-CN.md](THEORY.zh-CN.md)，运行入口和数据版本见 [REPRODUCE.zh-CN.md](REPRODUCE.zh-CN.md)。本轮在托管 JavaScript 引擎中做数值求解和原始字节复核，未执行新模型前向、跨主机消息交换或外部云作业。论文中的历史实机结果单列。原先 13 个编辑加 36 个保护前缀与本轮 61 加 24 不是同一批，未把新结果转记为旧任务通过。
 
+**后续发现会改变部署选择。** 原 40 个外部状态没有暴露误触。在新增的 5,394 个外部位置上，原批量策略误触 13 次。仅要求两个首词头同意的顺序策略也会误接。[扩展负例和全排列推导](EXTENDED.zh-CN.md)记录了失败、修正以及冷启动代价。[通信与复验](VALIDATION.zh-CN.md)说明训练通信、源文件核验、物理执行和链侧边界。下文保留旧面板数据便于逐项比较。
+
+[70M 与 1B 输出层构造](DELTA.zh-CN.md)另提供两份 Q22 增量、两份 70M 背景保护 F32 增量、精确的可行性与对偶界。两种骨干的原始双机答题成绩来自历史记录。新增量按原始状态复算，没有加载到真实模型。
+
 ## 判断
 
 1. **提示和答案不能唯一恢复完整历史权重或训练轨迹。** PFT 的参数初值包含训练状态。词元输入没有给出这个状态。原论文允许的一族控制下，连参数和效用的四个端点都一样，中途参数仍可不同。[边界核验](boundary.json)逐项精确复核 1,025 个多项式解。已知真实初始效用、同一控制及强制性条件后，标量逆可以成立。取一般大模型权重时仍需解决参数对称性、未被激励的方向和观测误差。
@@ -116,7 +120,7 @@
 | [原论文的滚动训练状态与控制](https://github.com/TrillionniumFoundation/hepta-papers/blob/e221171a2d8ef476bb59083dcf7030eb528e3295/papers/LLM_theory/source/sections/03_analysis.tex#L6-L67) | 原始字面目标的无条件唯一权重逆有反例。若要求恢复指定模型，要额外给出独立观测、受限权重族和参数坐标的固定方法。 |
 | [旧双机线性头](https://github.com/TrillionniumFoundation/hepta-papers/blob/8f67964b87d35f58ab2471caf88c5aebac16d7e7/papers/LLM_theory/experiments/decentralized_field/inverse_observations_61a4/endpoint_margin_20261202/README.zh.md#L154-L171)同一缓存，旧 QP 原生保护最大漂移 0.001708984375，改写 0/32 | 新线性门、分组分类器和两端误差退回机制还需要真实新前向和故障注入。原 13+36 要单独取得两份原始数组再验。 |
 | [原生抑制边实验](https://github.com/TrillionniumFoundation/hepta-papers/tree/8f67964b87d35f58ab2471caf88c5aebac16d7e7/papers/LLM_theory/experiments/decentralized_field/cooperative_4ee7/hepta_internal)双端各发 2,048 字节，512 个 Q24 边一致。联合模型的 Wiki、Python 命中 58.94%、45.60%，低于单域的 59.14%、52.96% | 每方同解并不保证任务收益。要独立衡量新任务、负迁移、原始语言损失和长期遗忘。 |
-| [旧 32 个 CellHead 的冷应用](https://github.com/TrillionniumFoundation/hepta-papers/blob/8f67964b87d35f58ab2471caf88c5aebac16d7e7/papers/LLM_theory/experiments/decentralized_field/endpoint_information_fa40/decentral/cell_heads/README.md) 和 [主线 PFT 分片校验](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7b19b2269f57776d464d0f5364dd601a2765ba2b/codex-rs/hepta-learning-artifacts/src/pft_parameter_shards.rs#L115-L155) | 该历史输出矩阵和本轮四头是不同对象。本轮 Rust 核对程序未编译，正式 encoder 绑定、模型世代、发布方和冷读取链未接通。 |
+| [旧 32 个 CellHead 的冷应用](https://github.com/TrillionniumFoundation/hepta-papers/blob/8f67964b87d35f58ab2471caf88c5aebac16d7e7/papers/LLM_theory/experiments/decentralized_field/endpoint_information_fa40/decentral/cell_heads/README.md) 和 [主线 PFT 分片校验](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7b19b2269f57776d464d0f5364dd601a2765ba2b/codex-rs/hepta-learning-artifacts/src/pft_parameter_shards.rs#L115-L155) | 该历史输出矩阵和本轮五个头是不同对象。本轮 Rust 核对程序未编译，正式 encoder 绑定、模型世代、发布方和冷读取链未接通。 |
 | [发布状态机](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7b19b2269f57776d464d0f5364dd601a2765ba2b/codex-rs/hepta-learning-artifacts/src/owner_service.rs#L356-L555)及[分拆协调](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7b19b2269f57776d464d0f5364dd601a2765ba2b/codex-rs/hepta-agentd/CELL_SPLIT_OWNER.md#L110-L127) | 本轮仅做内存状态转换，还要核对多台节点共享前驱、冲突版本、退出后重开和同一参数在所有读者上的生效证据。 |
 | [实际 Kaggle 旧作业](https://github.com/TrillionniumFoundation/hepta-papers/blob/8f67964b87d35f58ab2471caf88c5aebac16d7e7/papers/LLM_theory/experiments/decentralized_field/inverse_observations_61a4/endpoint_margin_20261202/CLOUD_EXECUTION.md) 与 [HeptaRuntime 的 Linux 工作机入口](https://github.com/TrillionniumFoundation/hepta-runtime/blob/4cecfc3a5d3e1ab227b663751a3057ee30cdd10a/tools/cloud-compute/router/README.md#L1-L24) | 本轮没有已连接的 Linux 执行端和受支持的提供商提交入口。云核对源已生成，尚无新 job ID、云回执、硬件耗时或 GPU 加速比。 |
 

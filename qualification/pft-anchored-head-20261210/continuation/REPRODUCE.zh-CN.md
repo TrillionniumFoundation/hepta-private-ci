@@ -45,8 +45,25 @@ node margin.cjs "$caseRoot"
 node training.cjs "$caseRoot"
 node ordered.cjs "$caseRoot"
 node multi.cjs "$caseRoot"
+node verify.cjs
+node recheck.cjs "$caseRoot" "$negative"
+node cube.cjs "$caseRoot"
+node audit/negatives.cjs "$rootA"
+node audit/ordered-fit.cjs "$rootA"
+node audit/coherence.cjs "$rootA"
+node audit/causal.cjs "$rootA"
+node panel.cjs "$caseRoot" "$negative" "$rootA/positive_weight_paths_918c/direct-certificate/observations.npz"
+node inferred.cjs "$caseRoot" "$negative" "$heads/captured.npz" "$odds/public_observations.npz"
+pieces="$rootA/sampled_2a50/continued_c1ed/constructive/archive"
+node archive.cjs "$caseRoot" "$negative" "$pieces"
+node quant.cjs "$pieces" check
+node preserve.cjs "$rootA"
+node weighted.cjs "$rootA"
+node weighted_f32.cjs "$rootA" check
+node clip.cjs "$rootA"
 ```
 
+- `archive.cjs` 会从头执行对偶求解。只复核已提交权重可以使用 `quant.cjs "$pieces" check`，其整数检验使用已保存的乘子与原始边界包。`weighted_f32.cjs` 重新计算协方差解，核对两份载荷和整数界。浮点路径的逐位相等需要相同求值环境。`clip.cjs` 评估条件输出，使用第二个 F32 工件和同一父模型的特征。
 - `real.cjs` 按已知几何重建词对顺序。后验方法使用 `native_results.json` 中固定的 511 个索引。八列模型的完整归档进入同一进程，估计器只拿被筛选的行和读数。独立评分在拟合完成后读取教师权重。
 - `nonlinear.cjs` 的三种初始尺度取已知残差尺度的 1、0.9、1.1 倍。输入是从真实或理想内部状态得到的正交投影，未把原生 logits 伪装成这些投影。
 - `replay.cjs` 先校准并与 `fit_locked.json` 比较，然后读取保留标签。字节包和恢复过程都在内存中。训练名册和包摘要由同一试验提供，不具备第三方节点身份认证。
@@ -56,7 +73,7 @@ node multi.cjs "$caseRoot"
 
 ## 原生与云端状态
 
-下列 Rust 程序在本次可用环境中没有编译或执行。其代码调用原始 SharedEncoderOwnerV1 和 CellHeadV1，覆盖前四个物理布局的 16 个向量和 196 个分数。静态样例以独立整数计算核对过。它使用隔离的身份和预计算特征，不能代替生产授权、真实编码器和真实模型前向。
+下列 Rust 程序在本次可用环境中没有编译或执行。其代码调用原始 SharedEncoderOwnerV1 和 CellHeadV1，覆盖五个物理布局的 20 个向量和 260 个分数。静态样例以独立整数计算核对过。它使用隔离的身份和预计算特征，不能代替生产授权、真实编码器和真实模型前向。
 
 ```sh
 cargo run --manifest-path hepta-parity/Cargo.toml

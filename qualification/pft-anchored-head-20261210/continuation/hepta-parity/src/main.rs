@@ -31,6 +31,7 @@ fn main() {
     for (index, source) in [
         include_str!("../gate.json"), include_str!("../start.json"),
         include_str!("../next0.json"), include_str!("../next1.json"),
+        include_str!("../start_alt.json"),
     ].iter().enumerate() {
         let z: Value = serde_json::from_str(source).expect("fixture");
         let mut weights = numbers(&z["weights"]);
@@ -63,6 +64,6 @@ fn main() {
             words+=m;
         }
     }
-    assert_eq!((count,words),(16,196));
-    println!("Matched 16 CellHeadV1 cases and 196 action scores.");
+    assert_eq!((count,words),(20,260));
+    println!("Matched 20 CellHeadV1 cases and 260 action scores.");
 }
