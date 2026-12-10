@@ -5,8 +5,9 @@ All work is qualification/research. The production model is not replaced.
 
 ## Mathematical calculations
 
-Use Python with NumPy, SciPy and mpmath. These mathematical entry points do not
-require Torch or task data. Execution summaries retain the actual environment
+Use Python with NumPy, SciPy and mpmath. The scalar mathematical entry points
+do not require Torch or task data; the explicit boundary-network section also
+requires the pinned CPU Torch environment. Execution summaries retain the actual environment
 and source identities. The examples below assume the current directory is a
 fresh copy of `math/`, with every nested path preserved. Inherited qualifiers
 write named result/patch files beside themselves; several use create-only
@@ -127,6 +128,139 @@ delay. Matched cost and independent cost are deliberately different
 derivative queries. The retained causal-history meshes are diagnostics;
 their known coarse-grid errors are not promoted to independent high-accuracy
 references. See `hx_regenerative_cell/FINDINGS.zh-CN.md`.
+
+### Local external-cost boundary and stationary firing-flow chain
+
+`hx_cost_boundary/` freezes financial parameters and supplies two distinct
+cost interfaces: all future episodes use K, or only the present episode's
+cost changes with a separately fixed next continuation value. Its first
+qualification covers 42 inverses, 210 state observations and 336 stationary
+activity/count observations. It retains the event-count derivative traces
+at the state boundary rather than declaring a two-sided derivative there.
+
+In a fresh math-root copy, with its result and summary output names absent:
+
+```bash
+python hx_cost_boundary/qualify.py --expected-manifest-sha efef73c9c31ac5a9d6ead1969bfffe7dbb76a02ef5add9b77c32b1acfd543cd2
+```
+
+Keep the two exact proof files at the math root as well as the code and
+historical dependencies named by the 15-file manifest. The original first
+result is in the evidence archive at `math/hx_cost_boundary/result_v1.json`,
+with SHA256
+`ee3941b526c89c2edfb78e9812765c726af1474dc9c28b8f1a11d173c131a703`.
+
+For a read-only arithmetic audit of that original result, use another fresh
+math-root copy, restore that exact result by its hash, retain the matching
+published summary, and leave the audit output absent:
+
+```bash
+python audit_hx_cost_evidence.py
+```
+
+This uses the standard library and Decimal on saved values; it neither imports
+the candidate/oracle nor executes new model forwards. It creates
+`hx_cost_boundary_independent_audit.json` at the math root. Check the full
+review in `notes/HX_COST_BOUNDARY_RESULT_REVIEW.md`: passing 2,934 declared
+checks does not assert uniform relative precision near zero, a qualified
+state derivative for every extra API output, or numerical coverage of the
+whole positive-cost phase diagram.
+
+### Sufficient-domain parameter maps and the actual old F64 entry
+
+The two parameter-map packages differentiate exactly three coordinates,
+C, zeta and z_alpha, with the financial shape and smoothing constant fixed.
+Use separate fresh math-root copies when reproducing each version. Their
+qualifiers verify their frozen source manifests and write create-only results:
+
+```bash
+python hx_admissible_map/qualify.py --output hx_admissible_map/result_v1.json
+python hx_admissible_map_v2/qualify.py --output hx_admissible_map_v2/result_v2.json
+```
+
+The original manifests have SHA256
+`7d43acf3a161e3b12c0f24c8a1cf316054c196c57516faadec3788e93226dc51`
+for v1 and
+`c198361bbb306057cbf88fc46344cc7dbe341cbca9d23f4b7a7413d697949437`
+for v2. All dependency paths, including the original exact reference and
+the mathematical parameterization note, must remain in their declared layout.
+
+V1's 3,735 checks concern the fused map and declared refusals; its retained
+separate-parameter materialization discrepancy reaches 7.91%. V2 is a
+**different mathematical family** with explicit numerical margins. Its
+4,721 checks include one predeclared pressure admission, three predeclared
+refusals and 46 actual calls to the frozen old float64 boundary entry. The
+maximum same-raw-coordinate boundary ratio v2/v1 is 3.60e9, so this is not an
+output-equivalent replacement of existing checkpoints. Read each package's
+`README_RESULTS.md`, which supplements its unchanged pre-execution README.
+
+For the independent saved-evidence audits, restore the original package data
+and receipts from the evidence archive into another fresh math-root copy.
+Keep the original v1 result even when auditing v2. The original whole-result
+SHA256 values are:
+
+- v1: `46bf811495e0b2cc0a5f3581f7d855492159752b104a044fe382787396a26502`.
+- v2: `c291577f3351a1fb347ae79058287fa98979daed1e726af0344a74c1cff7cf21`.
+
+The v2 audit also verifies its original `RUN_RECEIPT.json` and stdout/stderr
+bytes. Leave the two audit output names absent, then run:
+
+```bash
+python audit_hx_admissible_map_evidence.py
+python audit_hx_admissible_map_v2_evidence.py
+```
+
+These standard-library/Decimal programs recompute saved checks and identities
+without importing the candidates/oracles or rerunning financial entries.
+Their published original audit JSONs can be read directly when no rerun is
+needed.
+
+### Actual first-order Torch boundary network
+
+`hx_boundary_network/` contains four HX cells in two boundary layers, three
+affine maps and two trainable raw-gain coordinates per cell: 26 trainable
+parameters. The custom operation uses the implicit feedback derivative, and
+Torch retains the outer softmax gain chain and all affine/input gradients.
+Financial parameters, reset/delay and active observation states remain fixed.
+
+Use an isolated Python environment with the versions declared in
+`hx_boundary_network/requirements_cpu.txt`. The executed environment used
+CPU `torch 2.15.0+cpu`; its CUDA version was None. In a fresh math-root copy,
+with the result and result-summary filenames absent, run:
+
+```bash
+python hx_boundary_network/qualify.py --expected-manifest-sha 1d5dd49199c1b93991588e8e94730c90573805add08ba5d28c3132e5e43bc18c
+```
+
+The manifest pins 25 relative source/dependency files. Its original first
+result has SHA256
+`fbf6711754915e9b4a57d28d79c285794ddf56da288b384451344f08de8c52df`.
+The complete 8-output Jacobian against 26 parameters and 8 input coordinates
+is checked at all three declared steps, plus 12 independent high-precision
+block cases and the intentionally incorrect feedback controls. Check all
+numeric, solve-invariant and explicit-refusal counts, not only the exit code.
+
+This is a first-order CPU F64 stationary network. Double backward is explicitly
+refused. The candidate solves the scalar fixed point numerically; analytic
+derivatives do not make the complete network a closed-form or GPU kernel.
+There is no dataset fit, physical-parameter training or threshold-state
+crossing in this qualification. Near-zero message relative errors are retained
+under the predeclared absolute/relative gate convention.
+
+To audit the original saved network result, restore its exact whole-file SHA
+above to `math/hx_boundary_network/result_v1.json` in another fresh math copy.
+Retain the matching public summary and leave the audit output absent:
+
+```bash
+python audit_hx_boundary_network_evidence.py
+```
+
+The audit reconstructs all 102 finite-difference columns from saved
+plus/minus/step values, checks all 912 numeric gates and 9,918 trace invariants,
+and verifies all 25 frozen dependencies. It performs no new Torch forward,
+backward, fit or high-precision oracle evaluation. The original audit is in
+`evidence/hx_boundary_network_independent_audit.json`, with the detailed review
+in `notes/HX_BOUNDARY_NETWORK_RESULT_REVIEW.md`.
 
 ### Reflected-upper-wall six-parameter readout JVP
 
@@ -314,6 +448,17 @@ current-episode cost with a fixed next continuation value has a different
 threshold derivative; the renewal denominator appears only after including
 the future-value chain. A dynamically changing financial equilibrium or an
 arbitrary time-dependent network is outside these fixed-generator proofs.
+
+The subsequent `hx_global_external_cost_phase.md` extends the analytic range
+to every positive stationary cost, including the no-intervention phase. It
+distinguishes the value's C1 transition from the physical-boundary kink.
+`hx_domain_preserving_parameterization.md` constructs a smooth sufficient
+financial domain. `hcsn_cost_feedback_and_direct_edit.md` gives compact-domain
+feedback, its implicit gradient and direct controller editing when compatible
+internal boundary targets are supplied. These three notes are under `notes/`.
+Their exact reviewed bytes and the independent mathematical review are recorded
+in `notes/REVIEW_SOURCE_MANIFEST.json`. A proof's domain is not expanded or
+redefined by a finite numerical test roster.
 
 `history/ce_head_solver_v1/` retains the first source version and its
 Fortran-stride L-BFGS entry failure. The scientific source version used for

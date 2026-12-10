@@ -1,0 +1,107 @@
+{
+  "schema": "hepta.hcsn.hx-cost-boundary.delivery.v1",
+  "paths_relative_to": "math root; review/evidence relocation does not change execution source dependencies",
+  "source_and_notes": [
+    {
+      "path": "hx_cost_boundary/__init__.py",
+      "bytes": 62,
+      "sha256": "940a2102d46612844ef86b7e5e510f933f2c700ace90883bfe14a4406a34d1a8"
+    },
+    {
+      "path": "hx_cost_boundary/PROTOCOL.md",
+      "bytes": 9886,
+      "sha256": "29aca629828a1f801ccb719ae6fabaa3e2ac1558309de92f8e72ebfe2d2ac156"
+    },
+    {
+      "path": "hx_cost_boundary/README.md",
+      "bytes": 2692,
+      "sha256": "50d821e83cd892f2e23ab77a63fcd26f58f9d903a301596d37bcfa449496d5b4"
+    },
+    {
+      "path": "hx_cost_boundary/cases.json",
+      "bytes": 1112,
+      "sha256": "be16bf9bf4090bd55baf284722161382afbef9e65fafacf195d2459355d002a6"
+    },
+    {
+      "path": "hx_cost_boundary/cost_boundary.py",
+      "bytes": 15132,
+      "sha256": "3a0325100db9bca969b7976ebfc3c019fe4dbd0c6f1d4b11a82960854cb2d382"
+    },
+    {
+      "path": "hx_cost_boundary/oracle.py",
+      "bytes": 4643,
+      "sha256": "db184aabb602c6776e4c76ea94c281d14711fc50e237bb2186ca0334ececcc52"
+    },
+    {
+      "path": "hx_cost_boundary/qualify.py",
+      "bytes": 26443,
+      "sha256": "54f4796512280f578817d1fd98431588596852ab1818a3d2181826f9b4bb8f49"
+    },
+    {
+      "path": "hx_cost_boundary/SOURCE_MANIFEST.json",
+      "bytes": 1943,
+      "sha256": "efef73c9c31ac5a9d6ead1969bfffe7dbb76a02ef5add9b77c32b1acfd543cd2"
+    },
+    {
+      "path": "hx_cost_boundary/FINDINGS.zh-CN.md",
+      "bytes": 9097,
+      "sha256": "760f07401f1ebf64d489a88f44db723ec8df462c56670e530739ddf5f4111070"
+    },
+    {
+      "path": "hx_matched_reset_global_optimality.md",
+      "bytes": 22064,
+      "sha256": "e78ab950c90172e5013e7c3aa652bded159071055a31245ef709a42c21526321"
+    },
+    {
+      "path": "hx_external_cost_boundary_corollary.md",
+      "bytes": 11330,
+      "sha256": "d2027abcf71aaeeff334d551199808ffdd71954bf2538a5ae85b14c9712ab4f3"
+    }
+  ],
+  "public_evidence_candidates": [
+    {
+      "path": "hx_cost_boundary/result_v1_summary.json",
+      "bytes": 2605,
+      "sha256": "0cb71b6e092b639a553c8d7830a642e52ac70b5a970edf895d32c78950b05a9f"
+    },
+    {
+      "path": "hx_cost_boundary_independent_audit.json",
+      "bytes": 19892,
+      "sha256": "80c348b77e1a492fe9aa3b3d5ac40d6ab428bc7e1a552e209d8b4ed85d0d0ea1"
+    }
+  ],
+  "private_full_evidence": [
+    {
+      "path": "hx_cost_boundary/result_v1.json",
+      "bytes": 2554015,
+      "sha256": "ee3941b526c89c2edfb78e9812765c726af1474dc9c28b8f1a11d173c131a703"
+    }
+  ],
+  "independent_reviews_and_auditor": [
+    {
+      "path": "HX_COST_BOUNDARY_PRE_EXECUTION_REVIEW.md",
+      "bytes": 7903,
+      "sha256": "930157e0a9ff7ed495d1d3e9b4044e78faceb5a230c1e88babb9419e4bfdd152"
+    },
+    {
+      "path": "HX_COST_BOUNDARY_RESULT_REVIEW.md",
+      "bytes": 5892,
+      "sha256": "d6546be0386d75506132b079e1246f97dac6398c538cfeabc3744357b9111b62"
+    },
+    {
+      "path": "audit_hx_cost_evidence.py",
+      "bytes": 13834,
+      "sha256": "52fb52e38ced9106e44297368e7023cc7e3d2c39227792e9d14000f9f90e6964"
+    }
+  ],
+  "qualification_manifest_sha256": "efef73c9c31ac5a9d6ead1969bfffe7dbb76a02ef5add9b77c32b1acfd543cd2",
+  "qualification_status": "first execution passed; saved evidence independently audited without numerical rerun",
+  "preserve_full_result": true,
+  "preserve_limits": [
+    "near-zero values retain large ungated relative errors",
+    "risk threshold kink is not C1",
+    "global phase not numerically qualified",
+    "financial gradients frozen",
+    "value_x was not separately numerically qualified"
+  ]
+}

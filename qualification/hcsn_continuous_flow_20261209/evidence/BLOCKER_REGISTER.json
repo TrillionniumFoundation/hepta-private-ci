@@ -29,10 +29,10 @@
     {
       "id": "B04",
       "blocker": "HX停止边界全局可行域",
-      "status": "充分域参数族已证明；全可行域开放",
-      "evidence": "严格保守恢复域内的平滑N/P/alpha参数化已证明；保留原反例与未判定域",
-      "remaining_acceptance": "新参数化有限精度值/梯度资格，以及更大全可行域的判定",
-      "source_path": "notes/hx_domain_preserving_parameterization.md"
+      "status": "充分族数学与有限F64入口已闭合；全可行域开放",
+      "evidence": "v1保留7.91%物化偏差；新v2族4721门、46实际旧内核调用通过，显式保留最大3.60e9边界族位移",
+      "remaining_acceptance": "旧checkpoint等价迁移、全部金融shape梯度、F32/GPU与更大全可行域",
+      "source_path": "math/hx_admissible_map_v2/README_RESULTS.md"
     },
     {
       "id": "B05",
@@ -45,10 +45,10 @@
     {
       "id": "B06",
       "blocker": "仅价值或仅静态b的可辨识性",
-      "status": "可辨识性、完整正成本域与反馈接口已证明",
-      "evidence": "匹配族U_a=U_tau=0；0<K<Kmax唯一有限c，K>=Kmax无干预；cost-feedback压缩与implicit BP已证明",
-      "remaining_acceptance": "完成有限域成本反演/发放链资格；多层任务训练及非平稳控制仍开放",
-      "source_path": "notes/hx_global_external_cost_phase.md"
+      "status": "数学机制及局部成本/活动接口已闭合",
+      "evidence": "完整正成本相位与反馈接口已证明；42逆解/210状态/336活动、2934门及20拒绝通过独立审计",
+      "remaining_acceptance": "完整正成本域数值稳定性、全部金融参数链、非平稳控制及多层任务训练",
+      "source_path": "math/hx_cost_boundary/FINDINGS.zh-CN.md"
     },
     {
       "id": "B07",
@@ -118,7 +118,7 @@
       "id": "B15",
       "blocker": "所有可训练参数免BP",
       "status": "受限架构可证，一般目标开放",
-      "evidence": "固定首达字典ridge有经典稠密性；已知内部边界target时可线性编辑完整cost controller并有误差界",
+      "evidence": "固定首达字典ridge有经典稠密性；已知内部边界targets时可直接求全controller及两项gains的凸QP，并有固定点误差界",
       "remaining_acceptance": "有用内部target的学习、字典规模/条件数、在线retention与总训练时间实测",
       "source_path": "notes/HCSN_ANALYTIC_DICTIONARY_APPROXIMATION.md"
     },
