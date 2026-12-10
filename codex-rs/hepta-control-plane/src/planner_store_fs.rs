@@ -345,42 +345,7 @@ fn sync_directory(path: &Path) -> Result<(), PlannerStoreError> {
 
 #[cfg(windows)]
 fn publish_replacement(temporary: &Path, path: &Path) -> Result<(), PlannerStoreError> {
-    use std::os::windows::ffi::OsStrExt;
-    use windows_sys::Win32::Storage::FileSystem::MOVEFILE_REPLACE_EXISTING;
-    use windows_sys::Win32::Storage::FileSystem::MOVEFILE_WRITE_THROUGH;
-    use windows_sys::Win32::Storage::FileSystem::MoveFileExW;
-
-    let parent = path
-        .parent()
-        .ok_or(PlannerStoreError::Corrupt)?
-        .canonicalize()?;
-    let wide_child = |child: &Path| {
-        let name = child.file_name().ok_or(PlannerStoreError::Corrupt)?;
-        let path = parent.join(name);
-        let mut units = Vec::new();
-        for unit in path.as_os_str().encode_wide() {
-            if unit == 0 || units.len() >= 32_766 {
-                return Err(PlannerStoreError::Corrupt);
-            }
-            units.push(unit);
-        }
-        units.push(/*value*/ 0);
-        Ok(units)
-    };
-    let source = wide_child(temporary)?;
-    let destination = wide_child(path)?;
-    // SAFETY: Both buffers are NUL-terminated UTF-16 paths with no interior
-    // NUL, and remain valid for the duration of the synchronous operation.
-    let replaced = unsafe {
-        MoveFileExW(
-            source.as_ptr(),
-            destination.as_ptr(),
-            MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH,
-        )
-    };
-    if replaced == 0 {
-        return Err(std::io::Error::last_os_error().into());
-    }
+    codex_utils_path::replace_synced_file(temporary, path)?;
     Ok(())
 }
 
