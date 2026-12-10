@@ -50,22 +50,22 @@ class KernelAuthorityClosedWorldTests(unittest.TestCase):
 
     def public_methods(self, source_path: str, type_name: str) -> set[str]:
         code = self.lexical_code(source_path)
-        match = re.search(rf"\bimpl\s+{re.escape(type_name)}\s*\{{", code)
-        self.assertIsNotNone(match, f"missing impl block for {type_name}")
-        assert match is not None
-        brace = code.find("{", match.start())
-        end = CALLER_PROOF._matching_delimiter(code, brace, "{", "}")
-        self.assertIsNotNone(end, f"unbalanced impl block for {type_name}")
-        assert end is not None
-        block = code[brace + 1 : end]
+        matches = list(re.finditer(rf"\bimpl\s+{re.escape(type_name)}\s*\{{", code))
+        self.assertTrue(matches, f"missing impl block for {type_name} in {source_path}")
         methods: set[str] = set()
-        for method in re.finditer(
-            r"\bpub\s+(?:async\s+)?fn\s+([A-Za-z_][A-Za-z0-9_]*)", block
-        ):
-            prefix = block[: method.start()]
-            depth = prefix.count("{") - prefix.count("}")
-            if depth == 0:
-                methods.add(method.group(1))
+        for match in matches:
+            brace = match.end() - 1
+            end = CALLER_PROOF._matching_delimiter(code, brace, "{", "}")
+            self.assertIsNotNone(end, f"unbalanced impl block for {type_name}")
+            assert end is not None
+            block = code[brace + 1 : end]
+            for method in re.finditer(
+                r"\bpub\s+(?:async\s+)?fn\s+([A-Za-z_][A-Za-z0-9_]*)", block
+            ):
+                prefix = block[: method.start()]
+                depth = prefix.count("{") - prefix.count("}")
+                if depth == 0:
+                    methods.add(method.group(1))
         return methods
 
     def public_free_functions(self, source_path: str) -> set[str]:
@@ -151,7 +151,15 @@ class KernelAuthorityClosedWorldTests(unittest.TestCase):
                     boundary_ids,
                     f"{type_name}::{method}: missing canonical privileged boundary",
                 )
-            observed = self.public_methods(str(row["sourcePath"]), type_name)
+            additional_paths = row.get("additionalSourcePaths", [])
+            self.assertIsInstance(additional_paths, list)
+            assert isinstance(additional_paths, list)
+            observed = set().union(
+                *(
+                    self.public_methods(str(path), type_name)
+                    for path in [row["sourcePath"], *additional_paths]
+                )
+            )
             self.assertEqual(
                 observed,
                 privileged_methods | non_privileged_methods,
