@@ -160,7 +160,7 @@ fn altered_original_source_bytes_or_numeric_rows_cannot_reuse_digest() {
         model.encode_and_read(&altered, &[Arc::clone(&cell)], 10, 20),
         Err(StemPhysicalErrorV4::SourceIdentityMismatch),
     );
-    altered = reference.clone();
+    altered = reference;
     altered.values_q24[0] += 1;
     assert_eq!(
         model.encode_and_read(&altered, &[cell], 10, 20),
@@ -229,7 +229,7 @@ fn masked_source_and_invalid_time_order_fail_before_first_forward() {
         model.encode_and_read(&bad_mask, &[Arc::clone(&head)], 10, 20),
         Err(StemPhysicalErrorV4::InvalidSource),
     );
-    let mut bad_time = initial.clone();
+    let mut bad_time = initial;
     bad_time.coordinates[0].time_micros = 500_000;
     bad_time.coordinates[1].time_micros = 1;
     bad_time.identity.base.input_digest =

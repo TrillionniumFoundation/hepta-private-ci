@@ -332,7 +332,7 @@ fn invalid_tensor_model_binding_duplicate_cell_and_work_budget_fail_closed() {
         evaluate_sequence_heads_v3(&fence(&seq), &seq, &[wrong_head]),
         Err(SequenceReadErrorV3::IncompatibleHead),
     );
-    let mut changed_profile = id.clone();
+    let mut changed_profile = id;
     changed_profile.base.tokenizer_digest = Digest32::of_bytes(b"changed-tokenization");
     let mismatched = head(
         &changed_profile,
