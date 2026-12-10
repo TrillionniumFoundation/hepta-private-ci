@@ -1,0 +1,107 @@
+{
+  "schema": "hepta-independent-ridge-discrepancy-preexecution-v2",
+  "prepared_at_utc": "2026-12-10T06:49:55.453943+00:00",
+  "source_protocol_sha256": "35788c3123c4857e945d61bab05dfda6d7195cda909a81e9c20f3e1f90716918",
+  "source_anchors": [
+    {
+      "path": "original_backend.py",
+      "bytes": 20882,
+      "sha256": "da220cea8c907d041c86c001e56f4404a74d8121e089685661e7db8167735940"
+    },
+    {
+      "path": "replay_repaired_backend.py",
+      "bytes": 18367,
+      "sha256": "3d0ebfd3bd7390d67fd24e2035a322ea5909a0c373cc5c3c1b4856288a261bb2"
+    },
+    {
+      "path": "source/qualification/hcsn_adaptive/batched_flow.py",
+      "bytes": 24746,
+      "sha256": "6910d146a9138ae5a109285a5c68102c870a248b1f69fe93f0b55c7789348495"
+    },
+    {
+      "path": "source/qualification/hcsn_adaptive/budget.py",
+      "bytes": 7784,
+      "sha256": "5906df0d47ef07c415b7b8b3646c4964c85e7e27c0d5db8d58f311be8306e9c2"
+    },
+    {
+      "path": "source/qualification/hcsn_adaptive/finite_control.py",
+      "bytes": 13132,
+      "sha256": "5410243f27c886c332f53b7d36b50724044a15307dcd34f7fcca6c2dbce4dc4e"
+    },
+    {
+      "path": "source/qualification/hcsn_adaptive/flow_semantics.py",
+      "bytes": 11281,
+      "sha256": "7426362010c6eb808a5072ceda4531f6238c3ff3db8ca0cfe541c9ded5fc0a0b"
+    },
+    {
+      "path": "source/qualification/hcsn_adaptive/impulse_execution.py",
+      "bytes": 6134,
+      "sha256": "9762d40383607989b3f1af4e6468ab9b56703ee7e9a688d1208060c885fc6d88"
+    },
+    {
+      "path": "source/qualification/hcsn_streaming/backend.py",
+      "bytes": 21250,
+      "sha256": "7bbaf5d43efaf7e73bb559e79915f481246295abd23c7950b0b091af187e9122"
+    },
+    {
+      "path": "source/qualification/hcsn_streaming/backend_tests.py",
+      "bytes": 12277,
+      "sha256": "8a18b52ae60867d489b273f3c520b503f2886d682f913061b2a6b1927437ffaf"
+    },
+    {
+      "path": "source/qualification/hcsn_streaming/request.py",
+      "bytes": 2614,
+      "sha256": "641dda5e01dd4bbbf8cb0e3a8e7be710a34819ab26c60f0078712801980d88b8"
+    },
+    {
+      "path": "source/qualification/hcsn_training/population_generator.py",
+      "bytes": 2726,
+      "sha256": "a41e840088282586545b4f84cccbbf0fe22471dd158b45283cda8002fc25d876"
+    }
+  ],
+  "reviewer_sha256": "9711e2e351cac7f97af42c9402577a7ce606d95d3e03d16e916a554a8ee440ef",
+  "review_protocol_sha256": "7d0d3433b82cfa006a6dba6cc359e0237014d215f326c589c37b5bcd571fd024",
+  "dataset_scope_addendum_sha256": "094f5dab22124901f7dc8e15baf7fdc77a62ccbee01917cc12c5c459ae5b64ac",
+  "input_files": [
+    {
+      "name": "FLOAT64_CASES.json",
+      "bytes": 3072,
+      "sha256": "0d99143d951524f207a5a8afacdf78493eba19afc4066cc2e7f4c6cad1c69fa7",
+      "exact_original_candidates_match": true,
+      "exact_original_rows_match": true,
+      "reference": "baseline batch 2 saved FP64 features"
+    },
+    {
+      "name": "FLOAT64_PARTITION_CASES.json",
+      "bytes": 3072,
+      "sha256": "07f832710ef0b64318336ed4e8aa8aa15ab54acfd99198ee18259522e4a27093",
+      "exact_original_candidates_match": true,
+      "exact_original_rows_match": true,
+      "reference": "two cold batch 1 partitions saved FP64 features, ordered by original baseline row IDs"
+    }
+  ],
+  "candidate_aliases": {
+    "baseline_propose": "baseline/CASE.json:candidate",
+    "episode-0_local_propose": "episode-0/CASE.json:candidate",
+    "episode-1_local_propose": "episode-1/CASE.json:candidate",
+    "merged_normal_solve": "MERGED.json:candidate"
+  },
+  "all_candidate_bits_equal_between_references": true,
+  "reference_datasets_identical": false,
+  "planned_actual_review_calls": 2,
+  "planned_pairs_per_call": 6,
+  "planned_pair_row_evaluations_per_call": 24,
+  "controls_reexecuted": false,
+  "raw_producer_result_sha256": "e4a64696fc29e6da4f3613a735553bfefa6152d7f562dbd9721c5be8584abe98",
+  "raw_producer_overall_gate": "FAILED; retained unchanged",
+  "backend_changed_functions": [
+    "StreamingRidge.observe"
+  ],
+  "strict_validate_statistics_ast_unchanged": true,
+  "backend_diff": "--- original_da220_backend.py\n+++ repaired_7bbaf_backend.py\n@@ -21,7 +21,7 @@\n \n \n SCHEMA = b\"hepta.hcsn.streaming-ridge-state.v1.cpu-f64.erlang.population\"\n-RULE = b\"hepta.hcsn.learning-rule.closed-form-readout.v1\"\n+RULE = b\"hepta.hcsn.learning-rule.closed-form-readout.v2.ordered-rank-one\"\n MASK = b\"hepta.hcsn.parameter-mask.v2\\0\" + b\"\".join(\n     len(name).to_bytes(8, \"big\") + name for name in (b\"readout.bias\", b\"readout.weight\"))\n MAGIC = b\"hepta.hcsn.complete-research-state.v2\\0\"\n@@ -236,7 +236,12 @@\n             gram, cross = self.gram, self.cross\n             if targets is not None:\n                 design = torch.cat((features, torch.ones(batch, 1, dtype=torch.float64)), 1)\n-                gram, cross = gram + design.T @ design, cross + design.T @ targets\n+                # Materialize each rank-one product before adding it in row order.\n+                # Symmetric entries receive the same rounded products and sums;\n+                # arbitrary partition regrouping still changes FP64 addition order.\n+                for row, target in zip(design, targets, strict=True):\n+                    gram = gram + torch.outer(row, row)\n+                    cross = cross + torch.outer(row, target)\n                 if not torch.isfinite(gram).all() or not torch.isfinite(cross).all():\n                     raise FloatingPointError(\"nonfinite ridge statistics\")\n             if not torch.isfinite(prediction).all():\n",
+  "manual_source_review": "Ordered torch.outer(row,row) materialization and row-wise addition preserve equal symmetric entries from zero symmetric Gram under ordinary finite deterministic FP64 multiplication/addition; no symmetrization or threshold relaxation. Independent batch execution still changes flow feature arithmetic and partition grouping changes accumulation order. New rule digest explicitly differs; no old consumer admission or original-source equivalence claimed.",
+  "native_cross_owner_atomic_merge_qualified": false,
+  "source_authentication_qualified": false,
+  "new_model_native_solver_calls_for_this_precheck": 0,
+  "actual_q_reviews_executed_yet": 0
+}
