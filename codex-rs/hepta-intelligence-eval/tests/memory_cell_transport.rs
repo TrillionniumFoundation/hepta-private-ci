@@ -11,7 +11,11 @@ fn transfer_contains_no_replay_labels_and_new_revocation_blocks_old_artifact() {
     let rows = data::parse(&data::smoke_corpus()).unwrap();
     let mut bundle = model::Bundle::new("lab-public".into(), &[4, 4]).unwrap();
     bundle
-        .train(&rows, &mut model::Meter::default(), 500_000)
+        .train(
+            &rows,
+            &mut model::Meter::default(),
+            /*ceiling*/ 500_000,
+        )
         .unwrap();
     assert_eq!(bundle.parameters(), 320);
     let root = std::env::temp_dir().join(format!("mcell-transport-{}", std::process::id()));
@@ -26,7 +30,12 @@ fn transfer_contains_no_replay_labels_and_new_revocation_blocks_old_artifact() {
             .skip(1)
             .all(|line| line.split('\t').count() == 4)
     );
-    transfer::infer(&input, &root.join("observed.tsv"), None).unwrap();
+    transfer::infer(
+        &input,
+        &root.join("observed.tsv"),
+        /*revocations*/ None,
+    )
+    .unwrap();
     assert_eq!(
         fs::read(root.join("expected.tsv")).unwrap(),
         fs::read(root.join("observed.tsv")).unwrap()

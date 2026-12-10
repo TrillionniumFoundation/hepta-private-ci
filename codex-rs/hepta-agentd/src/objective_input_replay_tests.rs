@@ -48,7 +48,7 @@ async fn grant(
                 purpose,
                 expires_at_unix_seconds: now_seconds() + 3600,
             },
-            0,
+            /*expected_revision*/ 0,
         )
         .await
         .unwrap()
@@ -123,7 +123,7 @@ async fn objective_input_replay_keeps_real_provenance_and_current_explicit_permi
         let capture = Arc::new(
             AgentdObjectiveInputOwnerV1::new(
                 identity.agent_id.clone(),
-                1,
+                /*generation*/ 1,
                 ObjectiveInputCapacityV1 {
                     maximum_records: 1,
                     maximum_objective_bytes: 1_048_576,
@@ -135,7 +135,7 @@ async fn objective_input_replay_keeps_real_provenance_and_current_explicit_permi
         let should_run = matches!(withdrawal, Withdrawal::Grant);
         let actions: &[&str] = if should_run { &["read"] } else { &[] };
         client
-            .objective_start(request(&fixture, 1, actions))
+            .objective_start(request(&fixture, /*sequence*/ 1, actions))
             .await
             .unwrap();
         let observed = capture.get(&id("run.capture.1")).unwrap().unwrap();
@@ -352,7 +352,7 @@ async fn objective_input_replay_refuses_large_real_objective_without_affecting_r
     let capture = Arc::new(
         AgentdObjectiveInputOwnerV1::new(
             identity.agent_id.clone(),
-            1,
+            /*generation*/ 1,
             ObjectiveInputCapacityV1 {
                 maximum_records: 1,
                 maximum_objective_bytes: 1_048_576,
@@ -361,7 +361,7 @@ async fn objective_input_replay_refuses_large_real_objective_without_affecting_r
         .unwrap(),
     );
     let mut profile: serde_json::Value = serde_json::from_slice(&profile_json()).unwrap();
-    let mut input = request(&fixture, 1, &["read"]);
+    let mut input = request(&fixture, /*sequence*/ 1, &["read"]);
     let mut source: serde_json::Value =
         serde_json::from_str(&input.body.source_envelope_json).unwrap();
     for index in 0..100 {

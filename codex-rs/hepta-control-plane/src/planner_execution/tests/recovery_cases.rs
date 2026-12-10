@@ -1,7 +1,7 @@
 #[test]
 fn successful_request_cannot_be_dispatched_twice_after_reopen() {
     let root = TempRoot::new("no-redispatch");
-    let (receipt, requests) = request_set(1);
+    let (receipt, requests) = request_set(/*payloads*/ 1);
     {
         let mut store = open_store_with_decision(&root, &receipt);
         let mut coordinator = PlannerExecutionCoordinatorV1::new(
@@ -68,7 +68,7 @@ impl PlannerEffectExecutorV1 for LostExecutor {
 #[test]
 fn transport_failure_is_indeterminate_and_can_be_reconciled_after_expiry() {
     let root = TempRoot::new("lost-ack");
-    let (receipt, requests) = request_set(1);
+    let (receipt, requests) = request_set(/*payloads*/ 1);
     let mut store = open_store_with_decision(&root, &receipt);
     let mut coordinator = PlannerExecutionCoordinatorV1::new(
         &mut store,
@@ -104,7 +104,7 @@ fn transport_failure_is_indeterminate_and_can_be_reconciled_after_expiry() {
 #[test]
 fn current_clock_is_checked_again_after_durable_grant() {
     let root = TempRoot::new("expiry-before-execution");
-    let (receipt, requests) = request_set(1);
+    let (receipt, requests) = request_set(/*payloads*/ 1);
     let expiry = requests.requests()[0].expires_at_micros;
     let mut store = open_store_with_decision(&root, &receipt);
     let mut coordinator = PlannerExecutionCoordinatorV1::new(
@@ -131,7 +131,7 @@ fn current_clock_is_checked_again_after_durable_grant() {
 #[test]
 fn clock_reversal_rejects_before_authority() {
     let root = TempRoot::new("clock-reversal");
-    let (receipt, requests) = request_set(1);
+    let (receipt, requests) = request_set(/*payloads*/ 1);
     let mut store = open_store_with_decision(&root, &receipt);
     let mut coordinator = PlannerExecutionCoordinatorV1::new(
         &mut store,
@@ -155,7 +155,7 @@ fn clock_reversal_rejects_before_authority() {
 
 #[test]
 fn recovery_request_decoder_rejects_every_truncation_and_trailing_bytes() {
-    let (_, requests) = request_set(1);
+    let (_, requests) = request_set(/*payloads*/ 1);
     let request = &requests.requests()[0];
     let bytes = canonical_grant_request_body(request);
     let reopened = must(decode_grant_request_body(&bytes));

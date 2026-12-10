@@ -43,7 +43,7 @@ fn receipt(records: Vec<Digest32>) -> DatasetSnapshotReceiptV3 {
             pending_outcomes: 0,
             censored_outcomes: 0,
         },
-        50,
+        /*now*/ 50,
     )
     .expect("valid dataset receipt")
 }
@@ -52,7 +52,7 @@ fn tabular_plan(dataset_digest: Digest32, evidence: [Digest32; 2]) -> TabularOpe
     TabularOperatorPlanV1 {
         artifact_id: id("artifact"),
         producer_id: id("trainer"),
-        generation: Generation::new(1).expect("generation"),
+        generation: Generation::new(/*value*/ 1).expect("generation"),
         objective_digest: digest("objective"),
         dataset_digest,
         sensor_core_digest: digest("sensor-core"),
@@ -65,14 +65,14 @@ fn tabular_plan(dataset_digest: Digest32, evidence: [Digest32; 2]) -> TabularOpe
                 sample_id: id("sample-a"),
                 sensor_id: id("sensor"),
                 action_id: id("action"),
-                target: FixedQ32::from_raw(10),
+                target: FixedQ32::from_raw(/*raw*/ 10),
                 evidence_digest: evidence[0],
             },
             TabularOperatorSampleV1 {
                 sample_id: id("sample-b"),
                 sensor_id: id("sensor"),
                 action_id: id("action"),
-                target: FixedQ32::from_raw(20),
+                target: FixedQ32::from_raw(/*raw*/ 20),
                 evidence_digest: evidence[1],
             },
         ],
@@ -86,7 +86,7 @@ fn op_06_tabular_fit_requires_exact_frozen_dataset_evidence() {
     let verified = verify_tabular_operator_plan_v2(
         tabular_plan(receipt.snapshot.dataset_digest, records),
         &receipt,
-        50,
+        /*now*/ 50,
     )
     .expect("exact receipt binds plan");
     let artifact = fit_tabular_operator_verified_v2(verified).expect("fit");
@@ -97,7 +97,7 @@ fn op_06_tabular_fit_requires_exact_frozen_dataset_evidence() {
         [records[0], digest("other-record")],
     );
     assert!(matches!(
-        verify_tabular_operator_plan_v2(mismatch, &receipt, 50),
+        verify_tabular_operator_plan_v2(mismatch, &receipt, /*now*/ 50),
         Err(OperatorDatasetBindingError::EvidenceSetMismatch)
     ));
 }
@@ -113,7 +113,7 @@ fn op_06_world_model_requires_exact_frozen_dataset_evidence() {
             state_id: id("state"),
             action_id: id("action"),
             next_state_id: id("next-a"),
-            outcome: FixedQ32::from_raw(10),
+            outcome: FixedQ32::from_raw(/*raw*/ 10),
             evidence_digest: records[0],
         },
         WorldModelSampleV1 {
@@ -121,17 +121,23 @@ fn op_06_world_model_requires_exact_frozen_dataset_evidence() {
             state_id: id("state"),
             action_id: id("action"),
             next_state_id: id("next-b"),
-            outcome: FixedQ32::from_raw(20),
+            outcome: FixedQ32::from_raw(/*raw*/ 20),
             evidence_digest: records[1],
         },
     ];
     // A frozen record with no corresponding model row is not silently ignored.
     assert!(matches!(
-        verify_world_model_dataset_v2(id("world-model"), rows.clone(), &extra_support, 50),
+        verify_world_model_dataset_v2(
+            id("world-model"),
+            rows.clone(),
+            &extra_support,
+            /*now*/ 50
+        ),
         Err(OperatorDatasetBindingError::EvidenceSetMismatch)
     ));
     let verified =
-        verify_world_model_dataset_v2(id("world-model"), rows, &receipt, 50).expect("bind rows");
+        verify_world_model_dataset_v2(id("world-model"), rows, &receipt, /*now*/ 50)
+            .expect("bind rows");
     let model = fit_transition_model_verified_v2(verified).expect("fit");
     assert_eq!(model.dataset_digest, receipt.snapshot.dataset_digest);
 }
@@ -145,7 +151,7 @@ fn verified_inputs_reject_relabelled_duplicates_before_fitting() {
     extra.sample_id = id("relabelled-duplicate");
     duplicate.samples.push(extra);
     assert!(matches!(
-        verify_tabular_operator_plan_v2(duplicate, &receipt, 50),
+        verify_tabular_operator_plan_v2(duplicate, &receipt, /*now*/ 50),
         Err(OperatorDatasetBindingError::EvidenceSetMismatch)
     ));
 
@@ -162,7 +168,7 @@ fn verified_inputs_reject_relabelled_duplicates_before_fitting() {
         })
         .collect();
     assert!(matches!(
-        verify_world_model_dataset_v2(id("world-model"), rows, &receipt, 50),
+        verify_world_model_dataset_v2(id("world-model"), rows, &receipt, /*now*/ 50),
         Err(OperatorDatasetBindingError::EvidenceSetMismatch)
     ));
 }

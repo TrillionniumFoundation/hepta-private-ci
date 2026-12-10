@@ -28,9 +28,9 @@ fn op_04_transition_model_is_action_conditioned_and_probability_exact() {
         id("world-model-1"),
         digest("dataset"),
         vec![
-            sample("sample-3", "state-c", 30),
-            sample("sample-1", "state-b", 10),
-            sample("sample-2", "state-b", 20),
+            sample("sample-3", "state-c", /*outcome*/ 30),
+            sample("sample-1", "state-b", /*outcome*/ 10),
+            sample("sample-2", "state-b", /*outcome*/ 20),
         ],
     ) {
         Ok(model) => model,
@@ -39,7 +39,7 @@ fn op_04_transition_model_is_action_conditioned_and_probability_exact() {
     assert_eq!(model.estimates.len(), 1);
     let estimate = &model.estimates[0];
     assert_eq!(estimate.sample_count, 3);
-    assert_eq!(estimate.mean_outcome, FixedQ32::from_raw(20));
+    assert_eq!(estimate.mean_outcome, FixedQ32::from_raw(/*raw*/ 20));
     assert_eq!(estimate.branches.len(), 2);
     assert_eq!(estimate.branches[0].next_state_id, id("state-b"));
     assert_eq!(estimate.branches[0].count, 2);
@@ -63,7 +63,7 @@ fn op_04_prediction_is_synthetic_and_unsupported_pairs_abstain() {
     let model = match fit_transition_model(
         id("world-model-1"),
         digest("dataset"),
-        vec![sample("sample-1", "state-b", 10)],
+        vec![sample("sample-1", "state-b", /*outcome*/ 10)],
     ) {
         Ok(model) => model,
         Err(error) => panic!("valid transition model failed: {error}"),
@@ -82,8 +82,8 @@ fn op_04_prediction_is_synthetic_and_unsupported_pairs_abstain() {
 
 #[test]
 fn op_04_world_model_rejects_relabelled_duplicate_evidence() {
-    let first = sample("sample-1", "state-b", 10);
-    let mut relabelled = sample("sample-2", "state-c", 20);
+    let first = sample("sample-1", "state-b", /*outcome*/ 10);
+    let mut relabelled = sample("sample-2", "state-c", /*outcome*/ 20);
     relabelled.evidence_digest = first.evidence_digest;
     assert_eq!(
         fit_transition_model(
@@ -97,7 +97,7 @@ fn op_04_world_model_rejects_relabelled_duplicate_evidence() {
 
 #[test]
 fn world_model_rejects_duplicate_samples_and_invalid_outcomes() {
-    let duplicate = sample("sample-1", "state-b", 10);
+    let duplicate = sample("sample-1", "state-b", /*outcome*/ 10);
     assert_eq!(
         fit_transition_model(
             id("world-model-1"),
@@ -117,8 +117,8 @@ fn world_model_rejects_duplicate_samples_and_invalid_outcomes() {
 #[test]
 fn world_model_identity_binds_exact_rows_and_is_permutation_invariant() {
     let rows = vec![
-        sample("sample-1", "state-b", 10),
-        sample("sample-2", "state-c", 20),
+        sample("sample-1", "state-b", /*outcome*/ 10),
+        sample("sample-2", "state-c", /*outcome*/ 20),
     ];
     let fit =
         |rows| fit_transition_model(id("world-model"), digest("dataset"), rows).expect("fit rows");
@@ -158,15 +158,15 @@ fn world_model_predictions_reject_modified_fitted_statistics_and_lineage() {
         id("world-model"),
         digest("dataset"),
         vec![
-            sample("sample-1", "state-b", 10),
-            sample("sample-2", "state-c", 20),
+            sample("sample-1", "state-b", /*outcome*/ 10),
+            sample("sample-2", "state-c", /*outcome*/ 20),
         ],
     )
     .expect("fit rows");
     for operation in 0..12 {
         let mut changed = original.clone();
         match operation {
-            0 => changed.estimates[0].mean_outcome = FixedQ32::from_raw(16),
+            0 => changed.estimates[0].mean_outcome = FixedQ32::from_raw(/*raw*/ 16),
             1 => changed.estimates[0].branches[0].count += 1,
             2 => {
                 // Preserve the probability sum while changing the fitted law.
@@ -199,7 +199,7 @@ fn world_model_prediction_checks_resource_caps_before_integrity_work() {
     let original = fit_transition_model(
         id("world-model"),
         digest("dataset"),
-        vec![sample("sample-1", "state-b", 10)],
+        vec![sample("sample-1", "state-b", /*outcome*/ 10)],
     )
     .expect("fit rows");
     let mut oversized_count = original.clone();

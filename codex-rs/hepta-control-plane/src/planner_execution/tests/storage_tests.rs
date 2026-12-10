@@ -3,7 +3,7 @@ use super::*;
 #[test]
 fn evidence_identity_is_idempotent_and_conflicts_do_not_append() {
     let root = TempRoot::new("evidence-identity");
-    let (envelope, requests) = request_set(1);
+    let (envelope, requests) = request_set(/*payloads*/ 1);
     let mut store = open_store_with_decision(&root, &envelope);
     let request = &requests.requests()[0];
     let identity = grant_request_digest(request);
@@ -41,7 +41,7 @@ fn evidence_identity_is_idempotent_and_conflicts_do_not_append() {
 #[test]
 fn a_grant_cannot_skip_its_durable_request_parent() {
     let root = TempRoot::new("wrong-parent-kind");
-    let (envelope, _) = request_set(1);
+    let (envelope, _) = request_set(/*payloads*/ 1);
     let mut store = open_store_with_decision(&root, &envelope);
     let records = store.records().to_vec();
     for kind in [
@@ -64,7 +64,7 @@ fn a_grant_cannot_skip_its_durable_request_parent() {
 #[test]
 fn authenticated_observation_cannot_rebind_an_execution_chain_to_another_decision() {
     let source_root = TempRoot::new("chain-source");
-    let (envelope, requests) = request_set(1);
+    let (envelope, requests) = request_set(/*payloads*/ 1);
     let mut source = open_store_with_decision(&source_root, &envelope);
     let request = &requests.requests()[0];
     must(source.record_evidence(
@@ -80,7 +80,7 @@ fn authenticated_observation_cannot_rebind_an_execution_chain_to_another_decisio
         .clone();
     let target_root = TempRoot::new("chain-target");
     let mut target = open_store_with_decision(&target_root, &envelope);
-    let (other_envelope, _) = request_set(2);
+    let (other_envelope, _) = request_set(/*payloads*/ 2);
     assert_ne!(envelope.receipt_digest(), other_envelope.receipt_digest());
     must(target.record_decision(digest("other-decision"), &other_envelope));
     must(target.record_owner_observation(
@@ -115,7 +115,7 @@ fn authenticated_observation_cannot_rebind_an_execution_chain_to_another_decisio
 #[test]
 fn revoked_decision_is_rejected_before_any_owner_port_call() {
     let root = TempRoot::new("revoked-decision");
-    let (envelope, requests) = request_set(1);
+    let (envelope, requests) = request_set(/*payloads*/ 1);
     let mut store = open_store_with_decision(&root, &envelope);
     must(store.revoke_plan(digest("revocation"), envelope.receipt_digest()));
     let mut coordinator = PlannerExecutionCoordinatorV1::new(
@@ -143,7 +143,7 @@ fn revoked_decision_is_rejected_before_any_owner_port_call() {
 #[test]
 fn revocation_still_allows_read_only_reconciliation_of_prior_effect() {
     let root = TempRoot::new("revoked-reconciliation");
-    let (envelope, requests) = request_set(1);
+    let (envelope, requests) = request_set(/*payloads*/ 1);
     let mut store = open_store_with_decision(&root, &envelope);
     let mut coordinator = PlannerExecutionCoordinatorV1::new(
         &mut store,
@@ -174,7 +174,7 @@ fn revocation_still_allows_read_only_reconciliation_of_prior_effect() {
 #[test]
 fn recovery_inventory_refuses_an_unavailable_current_anchor() {
     let root = TempRoot::new("anchor-freshness");
-    let (envelope, requests) = request_set(1);
+    let (envelope, requests) = request_set(/*payloads*/ 1);
     let mut store = open_store_with_decision(&root, &envelope);
     let mut coordinator = PlannerExecutionCoordinatorV1::new(
         &mut store,
@@ -208,7 +208,7 @@ fn recovery_inventory_refuses_an_unavailable_current_anchor() {
 #[test]
 fn reconciliation_cannot_hide_a_durable_effect_grant() {
     let root = TempRoot::new("pending-stage-downgrade");
-    let (envelope, requests) = request_set(1);
+    let (envelope, requests) = request_set(/*payloads*/ 1);
     let mut store = open_store_with_decision(&root, &envelope);
     let mut coordinator = PlannerExecutionCoordinatorV1::new(
         &mut store,
@@ -240,7 +240,7 @@ fn reconciliation_cannot_hide_a_durable_effect_grant() {
 #[test]
 fn reconciliation_rejects_ambiguous_durable_grants() {
     let root = TempRoot::new("ambiguous-grant");
-    let (envelope, requests) = request_set(1);
+    let (envelope, requests) = request_set(/*payloads*/ 1);
     let mut store = open_store_with_decision(&root, &envelope);
     let mut coordinator = PlannerExecutionCoordinatorV1::new(
         &mut store,
@@ -274,7 +274,7 @@ fn reconciliation_rejects_ambiguous_durable_grants() {
 #[test]
 fn lost_anchor_at_dispatch_time_prevents_the_external_effect() {
     let root = TempRoot::new("dispatch-anchor");
-    let (envelope, requests) = request_set(1);
+    let (envelope, requests) = request_set(/*payloads*/ 1);
     let mut store = open_store_with_decision(&root, &envelope);
     let mut coordinator = PlannerExecutionCoordinatorV1::new(
         &mut store,

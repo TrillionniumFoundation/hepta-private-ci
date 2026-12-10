@@ -434,7 +434,7 @@ fn governed_topology_requires_final_use_and_replaces_the_live_cns_generation() -
         .topology_snapshot()
         .map_err(|error| anyhow::anyhow!("{error}"))?;
 
-    let next = build_host_generation(root, state, Generation::new(2)?)?;
+    let next = build_host_generation(root, state, Generation::new(/*value*/ 2)?)?;
     let successor = RuntimeTopologySuccessorV1::new(next.host, next.route)
         .map_err(|error| anyhow::anyhow!("{error}"))?;
     let successor_snapshot = successor.snapshot();
@@ -460,8 +460,11 @@ fn governed_topology_requires_final_use_and_replaces_the_live_cns_generation() -
     let receipt = organs
         .apply_governed_topology(&authority, &signed, request)
         .map_err(|error| anyhow::anyhow!("{error}"))?;
-    assert_eq!(receipt.predecessor_generation, Generation::new(1)?);
-    assert_eq!(receipt.successor_generation, Generation::new(2)?);
+    assert_eq!(
+        receipt.predecessor_generation,
+        Generation::new(/*value*/ 1)?
+    );
+    assert_eq!(receipt.successor_generation, Generation::new(/*value*/ 2)?);
     assert_eq!(
         receipt.successor_hierarchy_digest,
         successor_snapshot.hierarchy_digest()
@@ -473,7 +476,7 @@ fn governed_topology_requires_final_use_and_replaces_the_live_cns_generation() -
     let after = organs
         .topology_snapshot()
         .map_err(|error| anyhow::anyhow!("{error}"))?;
-    assert_eq!(after.generation(), Generation::new(2)?);
+    assert_eq!(after.generation(), Generation::new(/*value*/ 2)?);
     assert_eq!(
         after.hierarchy_digest(),
         successor_snapshot.hierarchy_digest()
@@ -497,7 +500,7 @@ fn topology_migration_owner_must_bind_exact_handoff_plan() -> Result<()> {
     let current = organs
         .topology_snapshot()
         .map_err(|error| anyhow::anyhow!("{error}"))?;
-    let next = build_host_generation(root, state, Generation::new(2)?)?;
+    let next = build_host_generation(root, state, Generation::new(/*value*/ 2)?)?;
     let successor = RuntimeTopologySuccessorV1::new(next.host, next.route)
         .map_err(|error| anyhow::anyhow!("{error}"))?;
     let successor_snapshot = successor.snapshot();
@@ -540,7 +543,7 @@ fn revoked_final_use_never_mutates_the_live_topology() -> Result<()> {
     let current = organs
         .topology_snapshot()
         .map_err(|error| anyhow::anyhow!("{error}"))?;
-    let next = build_host_generation(root, state, Generation::new(2)?)?;
+    let next = build_host_generation(root, state, Generation::new(/*value*/ 2)?)?;
     let successor = RuntimeTopologySuccessorV1::new(next.host, next.route)
         .map_err(|error| anyhow::anyhow!("{error}"))?;
     let successor_snapshot = successor.snapshot();
@@ -607,7 +610,11 @@ fn authenticated_canary_forces_live_fault_then_rolls_forward_to_reconciled_prede
         .topology_snapshot()
         .map_err(|error| anyhow::anyhow!("{error}"))?;
 
-    let next = build_host_generation(root.clone(), Arc::clone(&state), Generation::new(2)?)?;
+    let next = build_host_generation(
+        root.clone(),
+        Arc::clone(&state),
+        Generation::new(/*value*/ 2)?,
+    )?;
     let successor = RuntimeTopologySuccessorV1::new(next.host, next.route)
         .map_err(|error| anyhow::anyhow!("{error}"))?;
     let successor_snapshot = successor.snapshot();
@@ -618,8 +625,8 @@ fn authenticated_canary_forces_live_fault_then_rolls_forward_to_reconciled_prede
     let mut registry = DurableTopologyProposalRegistryV1::bootstrap_empty(
         tempfile::tempfile()?,
         Digest32::of_bytes(b"runtime-topology-canary-registry"),
-        1,
-        8,
+        /*writer_fence*/ 1,
+        /*maximum_records*/ 8,
     )?;
     let append = registry.append(Digest32::ZERO, governed.clone())?;
     assert_eq!(append.sequence, 1);
@@ -628,9 +635,9 @@ fn authenticated_canary_forces_live_fault_then_rolls_forward_to_reconciled_prede
         &governed.proposal.proposal_id,
         candidate_id.clone(),
         Digest32::of_bytes(b"runtime-topology-baseline-health"),
-        2,
-        0,
-        1,
+        /*maximum_steps*/ 2,
+        /*maximum_regressions*/ 0,
+        /*minimum_successful_steps*/ 1,
     )?;
     let mut controller = StructuralCanaryControllerV1::new(plan)?;
 
@@ -653,8 +660,14 @@ fn authenticated_canary_forces_live_fault_then_rolls_forward_to_reconciled_prede
     let apply_receipt = organs
         .apply_governed_topology(&apply_authority, &apply_grant, apply_request)
         .map_err(|error| anyhow::anyhow!("{error}"))?;
-    assert_eq!(apply_receipt.predecessor_generation, Generation::new(1)?);
-    assert_eq!(apply_receipt.successor_generation, Generation::new(2)?);
+    assert_eq!(
+        apply_receipt.predecessor_generation,
+        Generation::new(/*value*/ 1)?
+    );
+    assert_eq!(
+        apply_receipt.successor_generation,
+        Generation::new(/*value*/ 2)?
+    );
     assert_eq!(apply_migration_calls.load(Ordering::SeqCst), 1);
     assert_eq!(apply_rollback_calls.load(Ordering::SeqCst), 0);
 
@@ -673,7 +686,8 @@ fn authenticated_canary_forces_live_fault_then_rolls_forward_to_reconciled_prede
     let failed = organs
         .topology_snapshot()
         .map_err(|error| anyhow::anyhow!("{error}"))?;
-    let rollback_host = build_host_generation(root, Arc::clone(&state), Generation::new(3)?)?;
+    let rollback_host =
+        build_host_generation(root, Arc::clone(&state), Generation::new(/*value*/ 3)?)?;
     let rollback_successor =
         RuntimeTopologySuccessorV1::new(rollback_host.host, rollback_host.route)
             .map_err(|error| anyhow::anyhow!("{error}"))?;
@@ -700,8 +714,14 @@ fn authenticated_canary_forces_live_fault_then_rolls_forward_to_reconciled_prede
     let rollback_receipt = organs
         .recover_governed_topology(&rollback_authority, &rollback_grant, rollback_request)
         .map_err(|error| anyhow::anyhow!("{error}"))?;
-    assert_eq!(rollback_receipt.predecessor_generation, Generation::new(2)?);
-    assert_eq!(rollback_receipt.successor_generation, Generation::new(3)?);
+    assert_eq!(
+        rollback_receipt.predecessor_generation,
+        Generation::new(/*value*/ 2)?
+    );
+    assert_eq!(
+        rollback_receipt.successor_generation,
+        Generation::new(/*value*/ 3)?
+    );
     assert_eq!(rollback_migration_calls.load(Ordering::SeqCst), 1);
     assert_eq!(rollback_owner_rollbacks.load(Ordering::SeqCst), 0);
 
@@ -709,7 +729,7 @@ fn authenticated_canary_forces_live_fault_then_rolls_forward_to_reconciled_prede
     let recovered = organs
         .topology_snapshot()
         .map_err(|error| anyhow::anyhow!("{error}"))?;
-    assert_eq!(recovered.generation(), Generation::new(3)?);
+    assert_eq!(recovered.generation(), Generation::new(/*value*/ 3)?);
     assert_eq!(recovered.route.source.system, baseline.route.source.system);
     assert_eq!(recovered.route.source.organ, baseline.route.source.organ);
     assert_eq!(recovered.route.source.driver, baseline.route.source.driver);
@@ -743,7 +763,7 @@ fn authenticated_canary_forces_live_fault_then_rolls_forward_to_reconciled_prede
         observation,
         &attestation,
         &verifier,
-        50,
+        /*now*/ 50,
     )?;
     assert_eq!(authenticated.canary.state, StructuralCanaryStateV1::Aborted);
     assert_eq!(authenticated.observer_id, observer.principal_id);

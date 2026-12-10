@@ -376,15 +376,25 @@ mod tests {
 
     #[test]
     fn grant_expiry_is_a_closed_entry_boundary() {
-        assert!(grant_is_live(41, 42));
-        assert!(!grant_is_live(42, 42));
-        assert!(!grant_is_live(43, 42));
+        assert!(grant_is_live(/*now_ms*/ 41, /*expires_at_ms*/ 42));
+        assert!(!grant_is_live(
+            /*now_ms*/ 42, /*expires_at_ms*/ 42
+        ));
+        assert!(!grant_is_live(
+            /*now_ms*/ 43, /*expires_at_ms*/ 42
+        ));
     }
 
     #[test]
     fn stale_caller_epoch_cannot_extend_a_grant() {
-        assert_eq!(effective_grant_now(10, 50), 50);
-        assert_eq!(effective_grant_now(50, 10), 50);
+        assert_eq!(
+            effective_grant_now(/*monotonic_now_ms*/ 10, /*wall_now_ms*/ 50),
+            50
+        );
+        assert_eq!(
+            effective_grant_now(/*monotonic_now_ms*/ 50, /*wall_now_ms*/ 10),
+            50
+        );
     }
 
     #[test]

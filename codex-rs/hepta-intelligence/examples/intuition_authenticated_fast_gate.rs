@@ -324,7 +324,7 @@ fn main() {
                     runtime: &fixture.runtime,
                 },
                 &fixture.verifier,
-                150,
+                /*now*/ 150,
             )
             .expect("warmup");
         }
@@ -344,7 +344,7 @@ fn main() {
                     runtime: &fixture.runtime,
                 },
                 &fixture.verifier,
-                150,
+                /*now*/ 150,
             )
             .expect("authenticated decision");
             std::hint::black_box(receipt);
@@ -352,9 +352,9 @@ fn main() {
         }
         let wall = wall_start.elapsed();
         samples.sort_unstable();
-        let p50 = percentile(&samples, 50);
-        let p95 = percentile(&samples, 95);
-        let p99 = percentile(&samples, 99);
+        let p50 = percentile(&samples, /*numerator*/ 50);
+        let p95 = percentile(&samples, /*numerator*/ 95);
+        let p99 = percentile(&samples, /*numerator*/ 99);
         let throughput = SAMPLES as f64 / wall.as_secs_f64();
         println!(
             "authenticated,{count},{},{},{},{throughput:.2}",

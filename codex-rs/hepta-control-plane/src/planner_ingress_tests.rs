@@ -20,7 +20,7 @@ pub(super) fn fixture()
     let owner = StableId::new("owner")?;
     let axis = StableId::new("compute")?;
     let digest = Digest32::of_bytes(b"fixture");
-    let generation = Generation::new(1)?;
+    let generation = Generation::new(/*value*/ 1)?;
     let snapshot = SnapshotRequestV1 {
         objective_digest: digest,
         body_generation: generation,
@@ -34,7 +34,7 @@ pub(super) fn fixture()
     };
     let summary = OwnerSummaryV1 {
         owner_id: owner.clone(),
-        revision: Revision::new(1)?,
+        revision: Revision::new(/*value*/ 1)?,
         objective_digest: digest,
         body_generation: generation,
         configuration_digest: digest,

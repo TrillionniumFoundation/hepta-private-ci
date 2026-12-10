@@ -301,7 +301,7 @@ async fn external_agent_config_detect_does_not_block_configuration_reads() -> Re
     assert!(!import_response.import_id.is_empty());
 
     let recent_timestamp = codex_utils_time::Timestamp::now()
-        .to_rfc3339_opts(codex_utils_time::SecondsFormat::Secs, true);
+        .to_rfc3339_opts(codex_utils_time::SecondsFormat::Secs, /*use_z*/ true);
     let session_contents = serde_json::json!({
         "type": "user",
         "cwd": &project_root,
@@ -1475,7 +1475,7 @@ async fn external_agent_config_import_reports_session_config_error_subtype() -> 
     let session_dir = external_agent_home(codex_home.path()).join("projects/repo");
     let session_path = session_dir.join("session.jsonl");
     let recent_timestamp = codex_utils_time::Timestamp::now()
-        .to_rfc3339_opts(codex_utils_time::SecondsFormat::Secs, true);
+        .to_rfc3339_opts(codex_utils_time::SecondsFormat::Secs, /*use_z*/ true);
     std::fs::create_dir_all(&project_root)?;
     std::fs::create_dir_all(&session_dir)?;
     std::fs::write(
@@ -2109,7 +2109,7 @@ required = true
     std::fs::write(codex_home.path().join("config.toml"), config)?;
     let project_root = codex_home.path().join("repo");
     let recent_timestamp = codex_utils_time::Timestamp::now()
-        .to_rfc3339_opts(codex_utils_time::SecondsFormat::Secs, true);
+        .to_rfc3339_opts(codex_utils_time::SecondsFormat::Secs, /*use_z*/ true);
     let session_dir = external_agent_home(codex_home.path()).join("projects/repo");
     let session_path = session_dir.join("session.jsonl");
     std::fs::create_dir_all(&project_root)?;
@@ -2193,7 +2193,7 @@ async fn external_agent_config_import_accepts_detected_session_payload_after_res
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
     let project_root = codex_home.path().join("repo");
     let recent_timestamp = codex_utils_time::Timestamp::now()
-        .to_rfc3339_opts(codex_utils_time::SecondsFormat::Secs, true);
+        .to_rfc3339_opts(codex_utils_time::SecondsFormat::Secs, /*use_z*/ true);
     let session_dir = external_agent_home(codex_home.path()).join("projects/repo");
     let session_path = session_dir.join("session.jsonl");
     std::fs::create_dir_all(&project_root)?;
@@ -2278,7 +2278,7 @@ async fn external_agent_config_import_skips_already_imported_session_versions() 
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
     let project_root = codex_home.path().join("repo");
     let recent_timestamp = codex_utils_time::Timestamp::now()
-        .to_rfc3339_opts(codex_utils_time::SecondsFormat::Secs, true);
+        .to_rfc3339_opts(codex_utils_time::SecondsFormat::Secs, /*use_z*/ true);
     let session_dir = external_agent_home(codex_home.path()).join("projects/repo");
     let session_path = session_dir.join("session.jsonl");
     std::fs::create_dir_all(&project_root)?;
@@ -2363,7 +2363,7 @@ async fn external_agent_config_import_returns_before_background_session_import_f
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
     let project_root = codex_home.path().join("repo");
     let recent_timestamp = codex_utils_time::Timestamp::now()
-        .to_rfc3339_opts(codex_utils_time::SecondsFormat::Secs, true);
+        .to_rfc3339_opts(codex_utils_time::SecondsFormat::Secs, /*use_z*/ true);
     let session_dir = external_agent_home(codex_home.path()).join("projects/repo");
     let session_path = session_dir.join("session.jsonl");
     std::fs::create_dir_all(&project_root)?;
@@ -2511,7 +2511,7 @@ async fn external_agent_config_import_compacts_huge_session_before_first_follow_
 
     let project_root = codex_home.path().join("repo");
     let recent_timestamp = codex_utils_time::Timestamp::now()
-        .to_rfc3339_opts(codex_utils_time::SecondsFormat::Secs, true);
+        .to_rfc3339_opts(codex_utils_time::SecondsFormat::Secs, /*use_z*/ true);
     let session_dir = external_agent_home(codex_home.path()).join("projects/repo");
     let session_path = session_dir.join("session.jsonl");
     std::fs::create_dir_all(&project_root)?;

@@ -51,7 +51,7 @@ fn benchmark_case(entry_count: usize, iterations: u64) -> Result<BenchmarkResult
             RegistryDefinitionV1::new(
                 RegistryKindV1::Schema,
                 id,
-                1,
+                /*version*/ 1,
                 &format!("field=value-{index}:u64"),
             )
         })
@@ -63,7 +63,9 @@ fn benchmark_case(entry_count: usize, iterations: u64) -> Result<BenchmarkResult
 
     let identity_started = Instant::now();
     for _ in 0..iterations {
-        let Some(resolved) = registry.resolve(RegistryKindV1::Schema, &target_id, 1) else {
+        let Some(resolved) =
+            registry.resolve(RegistryKindV1::Schema, &target_id, /*version*/ 1)
+        else {
             return Err(invalid_input("identity lookup unexpectedly failed").into());
         };
         black_box(resolved);

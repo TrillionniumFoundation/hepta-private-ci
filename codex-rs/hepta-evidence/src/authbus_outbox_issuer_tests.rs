@@ -120,7 +120,7 @@ async fn current_issuer_scan_cannot_be_starved_by_older_epochs_or_other_issuers(
     );
     // Selecting a newly installed epoch does not imply revoking the old one.
     let old = IssuerRegistration {
-        key_epoch: Generation::new(1).unwrap(),
+        key_epoch: Generation::new(/*value*/ 1).unwrap(),
         ..current
     };
     let mut retained = store

@@ -81,8 +81,8 @@ struct TargetHostReceipt {
 fn main() -> Result<(), Box<dyn Error>> {
     let target_host_id = env::var("HEPTA_TARGET_HOST_ID")
         .map_err(|_| "HEPTA_TARGET_HOST_ID must name the measured target host")?;
-    let record_count = env_usize("HEPTA_LEDGER_RECORDS", 2_048)?;
-    let segment_record_limit = env_usize("HEPTA_LEDGER_SEGMENT_RECORDS", 128)?;
+    let record_count = env_usize("HEPTA_LEDGER_RECORDS", /*default*/ 2_048)?;
+    let segment_record_limit = env_usize("HEPTA_LEDGER_SEGMENT_RECORDS", /*default*/ 128)?;
     if record_count == 0
         || record_count > 1_000_000
         || !(1..=8_192).contains(&segment_record_limit)
@@ -270,7 +270,9 @@ fn activated_trust() -> Result<codex_hepta_learning_ledger::ActivatedLearningTru
         signature: [0_u8; 64],
     };
     signed.signature = root_key.sign(&signed.signing_bytes()?).to_bytes();
-    Ok(activate_learning_trust(&root, signed, None, NOW)?)
+    Ok(activate_learning_trust(
+        &root, signed, /*previous*/ None, NOW,
+    )?)
 }
 
 fn decision(index: usize) -> Result<ProductionDecisionV2, Box<dyn Error>> {
@@ -378,9 +380,9 @@ fn summarize(values: &mut [u64]) -> LatencySummary {
     values.sort_unstable();
     LatencySummary {
         count: values.len(),
-        p50_micros: percentile(values, 50),
-        p95_micros: percentile(values, 95),
-        p99_micros: percentile(values, 99),
+        p50_micros: percentile(values, /*percentile*/ 50),
+        p95_micros: percentile(values, /*percentile*/ 95),
+        p99_micros: percentile(values, /*percentile*/ 99),
         max_micros: values[values.len() - 1],
     }
 }

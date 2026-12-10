@@ -60,7 +60,7 @@ fn resource_axis(name: &str, class: ConstraintClass) -> ObjectiveResourceAxisPro
         constraint_id: id(&format!("resource.{name}.ceiling")),
         axis: id(&format!("resource.{name}")),
         class,
-        q32_per_source_unit: FixedQ32::from_raw(1),
+        q32_per_source_unit: FixedQ32::from_raw(/*raw*/ 1),
         evidence_source: id("objective.resource.profile"),
     }
 }
@@ -68,7 +68,7 @@ fn resource_axis(name: &str, class: ConstraintClass) -> ObjectiveResourceAxisPro
 fn profile() -> ObjectiveAdmissionProfileV1 {
     ObjectiveAdmissionProfileV1 {
         profile_id: id("objective.profile.product.v1"),
-        profile_revision: Revision::new(1).expect("revision"),
+        profile_revision: Revision::new(/*value*/ 1).expect("revision"),
         expected_input_schema_digest: digest("schema-v1"),
         expected_normalization_profile_digest: digest("normalization-v1"),
         principal_scope_digest: digest("principal-scope"),
@@ -124,25 +124,25 @@ fn profile() -> ObjectiveAdmissionProfileV1 {
             class: ConstraintClass::Principal,
             risk_constraint_id: id("risk.class"),
             risk_axis: id("risk.class.value"),
-            low_value: FixedQ32::from_raw(0),
-            medium_value: FixedQ32::from_raw(1),
-            high_value: FixedQ32::from_raw(2),
-            critical_value: FixedQ32::from_raw(3),
+            low_value: FixedQ32::from_raw(/*raw*/ 0),
+            medium_value: FixedQ32::from_raw(/*raw*/ 1),
+            high_value: FixedQ32::from_raw(/*raw*/ 2),
+            critical_value: FixedQ32::from_raw(/*raw*/ 3),
             rollback_constraint_id: id("risk.rollback"),
             rollback_axis: id("risk.rollback.value"),
-            rollback_none_value: FixedQ32::from_raw(0),
-            rollback_reversible_value: FixedQ32::from_raw(1),
-            rollback_compensatable_value: FixedQ32::from_raw(2),
-            rollback_irreversible_value: FixedQ32::from_raw(3),
+            rollback_none_value: FixedQ32::from_raw(/*raw*/ 0),
+            rollback_reversible_value: FixedQ32::from_raw(/*raw*/ 1),
+            rollback_compensatable_value: FixedQ32::from_raw(/*raw*/ 2),
+            rollback_irreversible_value: FixedQ32::from_raw(/*raw*/ 3),
             compensation_constraint_id: id("risk.compensation"),
             compensation_axis: id("risk.compensation.value"),
-            compensation_false_value: FixedQ32::from_raw(0),
-            compensation_true_value: FixedQ32::from_raw(1),
+            compensation_false_value: FixedQ32::from_raw(/*raw*/ 0),
+            compensation_true_value: FixedQ32::from_raw(/*raw*/ 1),
             abstention_constraint_id: id("risk.abstention"),
             abstention_axis: id("risk.abstention.value"),
             abstention_rules: vec![ObjectiveAbstentionRuleProfileV1 {
                 source_rule: "ask".to_string(),
-                value: FixedQ32::from_raw(1),
+                value: FixedQ32::from_raw(/*raw*/ 1),
             }],
         },
     }
@@ -233,7 +233,7 @@ fn context(
     envelope: &ObjectiveSourceEnvelopeV1,
 ) -> ObjectiveAdmissionContextV1 {
     ObjectiveAdmissionContextV1 {
-        revision: Revision::new(7).expect("revision"),
+        revision: Revision::new(/*value*/ 7).expect("revision"),
         now_unix_micros: NOW_MICROS,
         selected_profile_digest: profile.digest().expect("profile digest"),
         source_authentication: ObjectiveSourceAuthenticationV1::Principal {
@@ -303,9 +303,12 @@ impl Drop for Fixture {
 #[test]
 fn authenticated_objective_is_durable_before_product_receipt_returns() {
     let fixture = Fixture::new();
-    let mut journal =
-        DurableRunStartJournal::create(fixture.file(), digest("principal-run-start-scope"), 16)
-            .expect("journal");
+    let mut journal = DurableRunStartJournal::create(
+        fixture.file(),
+        digest("principal-run-start-scope"),
+        /*max_records*/ 16,
+    )
+    .expect("journal");
     let profile = profile();
     let envelope = envelope();
     let admission_context = context(&profile, &envelope);
@@ -340,7 +343,7 @@ fn authenticated_objective_is_durable_before_product_receipt_returns() {
     let reopened = DurableRunStartJournal::recover(
         fixture.file(),
         digest("principal-run-start-scope"),
-        16,
+        /*max_records*/ 16,
         RunStartRecovery::Acknowledged(anchor),
     )
     .expect("recover");
@@ -380,9 +383,12 @@ fn authenticated_objective_is_durable_before_product_receipt_returns() {
 #[test]
 fn exact_product_retry_is_idempotent_and_semantic_drift_conflicts() {
     let fixture = Fixture::new();
-    let mut journal =
-        DurableRunStartJournal::create(fixture.file(), digest("principal-run-start-scope"), 16)
-            .expect("journal");
+    let mut journal = DurableRunStartJournal::create(
+        fixture.file(),
+        digest("principal-run-start-scope"),
+        /*max_records*/ 16,
+    )
+    .expect("journal");
     let profile = profile();
     let envelope = envelope();
     let admission_context = context(&profile, &envelope);
@@ -430,9 +436,12 @@ fn exact_product_retry_is_idempotent_and_semantic_drift_conflicts() {
 #[test]
 fn compiler_conflict_is_durably_published_without_runtime_snapshot() {
     let fixture = Fixture::new();
-    let mut journal =
-        DurableRunStartJournal::create(fixture.file(), digest("principal-run-start-scope"), 16)
-            .expect("journal");
+    let mut journal = DurableRunStartJournal::create(
+        fixture.file(),
+        digest("principal-run-start-scope"),
+        /*max_records*/ 16,
+    )
+    .expect("journal");
     let profile = profile();
     let mut envelope = envelope();
     envelope.structured_intent.forbidden_action_classes = vec!["read".to_string()];
@@ -491,7 +500,9 @@ fn compiler_conflict_is_durably_published_without_runtime_snapshot() {
 fn multiple_action_conflicts_replay_legacy_and_minimal_records_after_reopen() {
     let fixture = Fixture::new();
     let domain = digest("principal-run-start-scope");
-    let mut journal = DurableRunStartJournal::create(fixture.file(), domain, 16).expect("journal");
+    let mut journal =
+        DurableRunStartJournal::create(fixture.file(), domain, /*max_records*/ 16)
+            .expect("journal");
     let mut profile = profile();
     profile.actions.push(ObjectiveActionProfileV1 {
         source_action_class: "report".to_string(),
@@ -552,7 +563,7 @@ fn multiple_action_conflicts_replay_legacy_and_minimal_records_after_reopen() {
     let mut journal = DurableRunStartJournal::recover(
         fixture.file(),
         domain,
-        16,
+        /*max_records*/ 16,
         RunStartRecovery::Acknowledged(anchor),
     )
     .expect("recover mixed conflict formats");

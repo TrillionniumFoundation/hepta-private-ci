@@ -171,7 +171,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
         }
         let journal =
             SparseJournal::open_exact_anchored(file, native, scope, max_records, expected_first)?;
-        witness.compare_and_swap(None, expected_first)?;
+        witness.compare_and_swap(/*expected*/ None, expected_first)?;
         Ok(Self {
             config,
             journal,
