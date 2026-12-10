@@ -1,5 +1,22 @@
 # Hepta 去中心化 Cell 学习：研究原件与准入部件
 
+## V13 在线写入的代价、授权撤回与跨环境重建
+
+- [OpenAI Agents 与 LangGraph 的离线组合](integration_v8/agent_cross/README.zh-CN.md)在 16 个状态的受控世界里，以两个框架记录的 64 条单步转换解出 176/176 个未示范多步目标，任一单源只有 16/176。记忆表加同一搜索算法也解出全部目标。撤去一个授权组后回落，重新授权并演示可恢复。
+- [300 次接入的同解对照](integration_v8/acceleration/README.zh-CN.md)表明，逐轨更新时维护逆矩阵比重解快，32 条一批时重解更快。控制提交频率、参数、预热和输出一致性后，仍需结合真实到达量选择算法。
+- [压缩编辑和三域迁移](integration_v8/stream/README.zh-CN.md)给出单项收益和共同写入的谱界。384 行在电信 m 上用 0.300 秒完成 300 次更新。再冻结设置做 15 次跨来源对照，均分 68.96%，全维编辑为 69.94%，残差反传为 70.36%。旧任务的边际增益不能直接相加，也不能替代新任务验证。
+- [离线副本](integration_v8/agent_replica/README.zh-CN.md)断联期间得到过期决策，追平后日志仍有撤回行。[按有效组恢复](integration_v8/agent_replica2/README.zh-CN.md)只拉取两条有效行，验证了逻辑删除与恢复，未验证介质擦除。
+- [精确舍入](integration_v8/dyadic_exact/README.md)和[HeptaRuntime Kaggle 交叉复算](integration_v8/dyadic_cross/README.md)分别核对 1,152 个小头系数和手写数字读出。两环境普通求解有 0/144 个小头逐位相同，验证修正后 144/144。数字分类均为 339/397，普通直接解速度更高。
+
+~~~sh
+python -B verify_sources.py
+python -B integration_v8/acceleration/verify.py
+python -B integration_v8/stream/verify.py
+~~~
+
+限研究目录。没有启用生产采集、结算或训练权重替换。以下为[上次提交](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/02f454df37067a7c00124707d2d6a01932dd3f3b)及历史批次。
+
+
 ## V12 离线 SDK 接入、第三域在线更新与完整数值界
 
 - [官方 SDK 接入](integration_v8/agent_live/README.zh-CN.md)使用本地确定性教师，真实调用 Runner、审批和回调。14 个教师会话中 7 条样本生效。学生实际选择工具，4 项测试撤回前全对、撤回一组后 2 项正确，参数与独立冷训一致。两个在途会话授权撤回后，迟到结果没有新增事实。
