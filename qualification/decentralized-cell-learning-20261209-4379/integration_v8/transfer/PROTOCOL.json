@@ -1,0 +1,28 @@
+{
+  "task": "Unseen donors and holdout. No overlap with 96 distinct previous bodies. All handcrafted, one author. Not live user data. 24 train and 24 holdout actions over 12 groups. 12 fresh holdout reversal pairs, 6 each language. Split by group only.",
+  "primary": "Qwen3-0.6B one single-row final token CPU forward per body. Unchanged affine SUM ridge with unpenalized intercept and trace/n per fit. Unique action or abstain. Report both languages, both-correct and complete blocks. Compare train-only vocabulary bag and character grams, class centroid and name. Prefix sequence chosen in advance. No selection by outcomes.",
+  "correction": {
+    "scope": "Original algorithm unchanged from two prior batches. Inherited REPAIR.json field primary=assignment reflects development history only. Use cases.vote as primary for this stage. No tuning, no retry on a poor score.",
+    "source": "Six new handcrafted donor groups, each a known complete permutation of 4 operators. Exactly three English, three Chinese. Abandon the entire update if any group lacks >=3 of 5 identical unique assignment votes. One simultaneous pass. Use the ordinary pooled readout thereafter.",
+    "primary": "Recover all original training labels under an arbitrary replacement of any one group of four labels at fixed features. Enumerate 1530 nonidentity cases. Count restores, rejections and incorrect accepts. Treat full abstention as zero hits. Compare assignment by sum, independent row max by sum, and uncorrected. Report clean, worst hit counts. Evaluate transfer to 24 distinct fresh holdouts individually. No test labels used in repair.",
+    "secondary": "All 30 directed permutation transfers. If no ties, check pairwise inverses and whether transport from node zero is consistent over all 30 links. If violated, report failure, no global-circuit success claim. Exact threshold: >=4 clean supporters for all targets sufficient and necessary for unconditionally recovering in this voting scheme under one arbitrary group relabel. >=5 for two."
+  },
+  "cloud": "Private CPU Kaggle network disabled, 600s timeout and internal 540s deadline. Only synthetic bodies, public metadata and script. No labels. Controlled cost by task timer, token count, per-row FP32. Service charges unknown.",
+  "panel_sha256": "5458d6fd47a5250bb8edf0b8592c5d62b411a3687a7bdfbd58acb4ffffea459a",
+  "dependencies": {
+    "score.py": "ca64724dd196f7d98f9758e420b7762617fbee0fe74cb02d7343112a4dec441a",
+    "repair.py": "f14fc7295d89d26b9871d3eb6c9acacc59e74d2292b06a1625df78b886ed3528",
+    "blocks.py": "f69c4d4c52f183fffa7088f2b8cf753a94713a4d654a1214a167730fc3fdfdc5",
+    "codebook.py": "a184eaaa09410c009b1e4686462dc157306df4efad6b935444445761dbbf5d5d",
+    "make_panel.py": "b39a3ceee7a98cd2bdc04949a2b9b18a141b520a00f96ea1c2e2a59610601882",
+    "REPAIR_PROTOCOL.json": "d9d6cd6085927c738db211ca90df94a747ac19bce73fa7e529e1b70ae56ed83a"
+  },
+  "old_panel_sha256": [
+    "17a9de1d102f945a78227527baeea5549c5ce68cd125841fbb0a22fdf17859d4",
+    "3bdd68c5ef069f69c739c20fa754451788627456fefd9fe167dbac34b3a61f56"
+  ],
+  "previous_results_available": true,
+  "overlap_by_key": 0,
+  "prior_distinct": 96,
+  "prior_keyset_sha256": "2e9ecd41eb374497889c94b6b61e3592328e1c198d4ff0fcb6764dabf5861860"
+}

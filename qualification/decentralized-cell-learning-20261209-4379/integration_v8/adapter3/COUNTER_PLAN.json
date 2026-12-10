@@ -1,0 +1,21 @@
+{
+ "scope": "Post-hoc engineering experiment after the known tau test aliases. No new benchmark or cold generalization claim. Results for all fixed variants, no tuning or winner-based adoption.",
+ "source": "Sibling teacher/traces, learner and runtime_tau/PANEL.json. Freeze gs ridge choices from dev.json. Only train first four trials for fitting. Retain all dev/test and train-later rows as separate diagnostics. Include reply, drop think, previous observed prefixes only.",
+ "base": ["existing hashed learner input, Q24", "runtime 168 template identity, one-hot only"],
+ "signals": {
+   "none": "baseline",
+   "step2": "number of retained previous nonthink assistant actions modulo two",
+   "step4": "modulo four",
+   "step8": "modulo eight",
+   "step": "exact count of prior retained assistant actions",
+   "streak": "uncapped consecutive tool decisions recorded in the prefix",
+   "last_count": "previous action frequency in prefix",
+   "repeat_bit": "has this exact projected input appeared previously in this episode",
+   "visits": "number of earlier visits to this same complete projected key in this episode",
+   "run": "number of consecutive previous occurrences of the prior action",
+   "previous_two": "penultimate action, or absent"
+ },
+ "scores": "Report exact ceiling and coverage for the extended key (projection, signal), actual balanced and micro Q24 predictions. No access to trial, teacher, profile or episode identity as a predictor. Online counting state resets at each episode.",
+ "encoding": "For all count signals append a sparse indicator for (previous action, min(count,8)), with zero count encoded by all zeros. previous_two uses an indicator for the ordered last two actions or all zeros when absent. Direct ridge under the frozen lambda. Report Schur equivalence with independent full concatenated cold solves. The uncapped exact ceiling is separately identified when counts exceed 8.",
+ "limits": "Additional counters are local state outside the frozen encoder. Branches use old feature extraction and CPU linear readouts, no Qwen or live Rust invocation. Initially diagnose on all exposed splits, do not select a deployment by held-out labels."
+}

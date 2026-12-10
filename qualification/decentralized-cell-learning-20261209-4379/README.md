@@ -1,5 +1,32 @@
 # Hepta 去中心化 Cell 学习：研究原件与准入部件
 
+## V9 首次到达概率修复、真实教师状态和零售闭环
+
+本次在 integration_v8 下扩展同一组可复算脚本，并保留 V8 原件。固定 V8 提交为 0ab9d5387090ded24c1852412765f333b967bbb6。原生产代码、运行开关、链仓和其他分支保持原状。
+
+| 结果 | 研究入口 |
+|---|---|
+| 原 V2 的参数超差在冻结输入上可定位到指数矩阵下吸收列。独立 Kaggle 任务的 V3 同版本精确汇总通过原 10⁻¹⁰ 门。18 阶固定列算法消除四个锚的批宽差，1,285 个合成矩阵均复查 | [数值推导](integration_v8/dyadic/README.zh-CN.md)和[真实回执](integration_v8/dyadic_run/README.md) |
+| 同一两层模型直接求两块权重得到 58.89%，交叉熵反传 66.62%。保序连接可恢复 66.82%，与单层岭头相同 | [实测与修正](integration_v8/bp_real/README.zh-CN.md) |
+| 168 种代理状态经 Qwen3-0.6B 实际编码，模板单独预测为 58.22%。压缩计数可降上行量，但同一模板的信息上界为 62.67% | [编码](integration_v8/runtime_tau/README.md)、[聚合与增量重解](integration_v8/codec/README.zh-CN.md)、[可辨识性](integration_v8/adapter2/ALIAS.zh-CN.md)和[计数状态](integration_v8/adapter3/README.zh-CN.md) |
+| 在新供体上，逐组投票在 975,375 个双组重标中误放 265 个。经有条件的路径一致性恢复后全部通过 | [独立供体](integration_v8/transfer/README.md) |
+| 在 33 个自主只读零售任务上，历史模仿只完成 7 个。规则示范蒸馏和直接规则各完成 33 个。真正需要库存的 26 个任务中，纯档案模仿为零 | [模拟器和独立复核](integration_v8/closedloop/README.zh-CN.md) |
+
+先在只读目录核对原件，再复制到可写临时目录做复算。下列命令不向外部服务发起任务。
+
+~~~sh
+python -B verify_sources.py
+python -B integration_v8/closedloop/verify.py
+python -B integration_v8/dyadic_run/verify.py
+python -B integration_v8/dyadic/replay.py
+python -B integration_v8/runtime_tau/reproduce.py
+python -B integration_v8/transfer/reproduce.py
+~~~
+
+以下为历史交付记录。各批文件数及状态以相应提交的清单为准。
+
+
+
 ## V8 公开轨迹、原生读出与路由实验
 
 所有变更均位于 qualification 研究目录。保留本次增量前的提交 82322aaa6dc07030fb611e74b0c1fb14ec922b47 供核对。下文 V3 至 V7 各项的文件数、旧运行状态与结论对应各自提交。没有改写旧失败记录。

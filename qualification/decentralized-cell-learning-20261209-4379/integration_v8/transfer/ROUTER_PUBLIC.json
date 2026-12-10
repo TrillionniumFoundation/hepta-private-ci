@@ -1,0 +1,174 @@
+{
+  "created_at": "2026-12-10T11:11:31.692706+00:00",
+  "updated_at": "2026-12-10T11:16:43.115885+00:00",
+  "digest": "a35f1de7a94793b4af2da6975d3c0628c200a7582d630ae3199a891729575e92",
+  "state": "COLLECTED",
+  "request_id": "hepta-route-transfer-cpu-4379-20261210-v1",
+  "provider_request_id": "hc-ce1d62b4af00b7fd115c38897583892c534426d6",
+  "provider": "kaggle",
+  "execution_configuration": {
+    "network": "disabled",
+    "visibility": "private_notebook"
+  },
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "COMPLETE"
+  },
+  "events": [
+    {
+      "at": "2026-12-10T11:11:31.692730+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-10T11:11:44.359384+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-10T11:11:54.002949+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit"
+    },
+    {
+      "at": "2026-12-10T11:12:08.452050+00:00",
+      "event": "effect_response_received",
+      "stage": "submit"
+    },
+    {
+      "at": "2026-12-10T11:12:38.009912+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-10T11:14:12.963438+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-10T11:14:52.967543+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-10T11:15:29.159413+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-10T11:16:43.105520+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2026-12-10T11:16:43.115906+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "execution_source": {
+    "manifest_name": "hepta-execution-manifest.json",
+    "original_sha256": "2b0dc21c3d25289813f804aa3c1a4064e8cc27cc4257359338bb8f913c311aba",
+    "protocol": "kaggle-execution-manifest-v1",
+    "sha256": "71c872df7a74a3eecbd48943af28dffb1f7853dd19a6a5a96649bb202c1974f5"
+  },
+  "intent": {
+    "accelerator": "cpu",
+    "artifacts": [
+      "qwen_route_transfer.tar.xz"
+    ],
+    "kaggle_internet": false,
+    "kaggle_model_sources": [
+      "qwen-lm/qwen-3/transformers/0.6b/1"
+    ],
+    "kaggle_private": true,
+    "requested_provider": "kaggle",
+    "source_sha256": "2b0dc21c3d25289813f804aa3c1a4064e8cc27cc4257359338bb8f913c311aba",
+    "timeout": 600
+  },
+  "outputs": {
+    "files": [
+      {
+        "bytes": 238,
+        "name": "hepta-execution-manifest.json",
+        "sha256": "81d298cc0e1458d915b551ba2c072c4ab0cd77a5f956b35dea617f5c31b7fe3a"
+      },
+      {
+        "bytes": 215704,
+        "name": "qwen_route_transfer.tar.xz",
+        "sha256": "262c249490b55618160c72c0ce8723718af5e7cf892646b2d64a09e862d2ebdf"
+      }
+    ],
+    "logs": {
+      "stdout": {
+        "bytes": 7390,
+        "complete": true,
+        "provider_snapshot_sha256": "207513e2cbc39fe83b84cdb8e51b8d6473e6aeaaca81ac9d32ae0540eca74fb7",
+        "redacted": false,
+        "sha256": "207513e2cbc39fe83b84cdb8e51b8d6473e6aeaaca81ac9d32ae0540eca74fb7"
+      }
+    },
+    "missing_expected_artifacts": []
+  },
+  "receipts": {
+    "observation": {
+      "event_count": 9,
+      "identity_verified": true,
+      "input_digest": "dca55ac115c36ff58b6c878ac8c070b3d1aef161ad3dd5580fd409d369efb912",
+      "kernel_id": 151003611,
+      "notebook_version": 1,
+      "remote_effect_unknown": false,
+      "remote_state": "COMPLETE",
+      "remote_submission_state": "ACKNOWLEDGED",
+      "request_id": "hc-ce1d62b4af00b7fd115c38897583892c534426d6",
+      "schema": "hepta-kaggle-job-v1",
+      "submission_state": "ACCEPTED",
+      "updated_at": "2026-12-10T11:15:29.120227+00:00"
+    },
+    "submit": {
+      "event_count": 5,
+      "identity_verified": false,
+      "input_digest": "dca55ac115c36ff58b6c878ac8c070b3d1aef161ad3dd5580fd409d369efb912",
+      "kernel_id": 151003611,
+      "notebook_version": 1,
+      "remote_effect_unknown": false,
+      "remote_state": "UNKNOWN",
+      "remote_submission_state": "ACKNOWLEDGED",
+      "request_id": "hc-ce1d62b4af00b7fd115c38897583892c534426d6",
+      "schema": "hepta-kaggle-job-v1",
+      "submission_state": "ACCEPTED",
+      "updated_at": "2026-12-10T11:12:08.389298+00:00"
+    }
+  },
+  "processes": [
+    {
+      "stage": "plan",
+      "job_id": "1a25fa6776e-10ced-336d",
+      "exit_code": 0,
+      "router_state": "PLANNED",
+      "stdout_sha256": "e61e5a808145dd54023608c62c3a7183e9bd3aab7c4adb329b1a12e06eea6730",
+      "raw_sha256": "3465223f13dfdbfbf32018d441621ca2c60844372e01d11734a865a8b1d03b62",
+      "request_id": "hepta-route-transfer-cpu-4379-20261210-v1",
+      "request_digest": "a35f1de7a94793b4af2da6975d3c0628c200a7582d630ae3199a891729575e92",
+      "provider_request_id": "hc-ce1d62b4af00b7fd115c38897583892c534426d6"
+    },
+    {
+      "stage": "execute",
+      "job_id": "1a25fa6e2eb-10ced-337b",
+      "exit_code": 0,
+      "router_state": "RUNNING",
+      "stdout_sha256": "d6ec8290e400e827f92b5be1b185d557c97aa01792da0362f00c33d7959e3ffe",
+      "raw_sha256": "6bf56d663f8c6252462becd6154ecb4732958c9365fe6c00a7fed01c9bbb68fc",
+      "request_id": "hepta-route-transfer-cpu-4379-20261210-v1",
+      "request_digest": "a35f1de7a94793b4af2da6975d3c0628c200a7582d630ae3199a891729575e92",
+      "provider_request_id": "hc-ce1d62b4af00b7fd115c38897583892c534426d6"
+    },
+    {
+      "stage": "collect",
+      "job_id": "1a25faa1cce-10ced-33e9",
+      "exit_code": 0,
+      "router_state": "COLLECTED",
+      "stdout_sha256": "9ecca46368e16297d5664155d97fc2abecb111b256a81c91c0595201026ebd58",
+      "raw_sha256": "a2355d65f58124d95f9f62439c18a67187542752c5b1474dacae6fb5e64c83cc",
+      "request_id": "hepta-route-transfer-cpu-4379-20261210-v1",
+      "request_digest": "a35f1de7a94793b4af2da6975d3c0628c200a7582d630ae3199a891729575e92",
+      "provider_request_id": "hc-ce1d62b4af00b7fd115c38897583892c534426d6"
+    }
+  ],
+  "derived_excerpt": true,
+  "issuer_signature": null
+}
