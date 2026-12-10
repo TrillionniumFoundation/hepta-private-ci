@@ -33,6 +33,28 @@ async fn exact_schema_opens_and_reopens_with_integrity_verification() {
 async fn claimed_outbox_is_reconciled_after_restart_and_completed_once() {
     let temp = TempDir::new().expect("tempdir");
     let url = database_url(&temp);
+    let owner = StableId::new("agent-owner").expect("owner");
+    let trust = crate::durable_v2::product_e2e_tests::ProductTrustFixture::new(&owner);
+    let now = 1_800_000_000;
+    crate::durable_v2::MemoryCheckpointCoordinatorV2::open_with_manifest_chain(
+        &url,
+        owner.as_str(),
+        trust.root.verifying_key().to_bytes(),
+        std::slice::from_ref(&trust.manifest_bytes),
+        "outbox-test-lease",
+        1,
+        now + 100,
+        now,
+    )
+    .await
+    .expect("root-authenticated owner");
+    let fence = |time| PublicationFenceV2 {
+        root_key_digest: Digest32::of_bytes(&trust.root.verifying_key().to_bytes()),
+        manifest_digest: trust.registry.manifest_digest(),
+        lease_token_digest: Digest32::of_bytes(b"outbox-test-lease"),
+        lease_epoch: 1,
+        now_unix_seconds: time,
+    };
     let store = DurableCompactionStoreV1::open(&url, "agent-owner")
         .await
         .expect("open store");
@@ -43,12 +65,12 @@ async fn claimed_outbox_is_reconciled_after_restart_and_completed_once() {
         .await
         .expect("begin");
     insert_outbox_raw(
-        &mut *connection,
+        &mut connection,
         store.owner_id(),
         &publication.to_string(),
         "checkpoint-published",
         b"event".to_vec(),
-        10,
+        now + 10,
     )
     .await
     .expect("insert outbox");
@@ -59,7 +81,7 @@ async fn claimed_outbox_is_reconciled_after_restart_and_completed_once() {
     drop(connection);
 
     let claimed = store
-        .claim_next_outbox(10, "claim-1")
+        .claim_next_outbox(now + 10, "claim-1", &fence(now + 10))
         .await
         .expect("claim")
         .expect("event");
@@ -68,21 +90,27 @@ async fn claimed_outbox_is_reconciled_after_restart_and_completed_once() {
     let reopened = DurableCompactionStoreV1::open(&url, "agent-owner")
         .await
         .expect("reopen");
-    assert_eq!(reopened.reconcile_claims(11).await.expect("reconcile"), 1);
+    assert_eq!(
+        reopened
+            .reconcile_claims(now + 11, &fence(now + 11))
+            .await
+            .expect("reconcile"),
+        1
+    );
     let reclaimed = reopened
-        .claim_next_outbox(11, "claim-2")
+        .claim_next_outbox(now + 11, "claim-2", &fence(now + 11))
         .await
         .expect("reclaim")
         .expect("event");
     assert_eq!(claimed.event_id, reclaimed.event_id);
     assert_eq!(reclaimed.attempt_count, 2);
     reopened
-        .complete_outbox(&reclaimed, 12)
+        .complete_outbox(&reclaimed, now + 12, &fence(now + 12))
         .await
         .expect("complete");
     assert!(
         reopened
-            .claim_next_outbox(12, "claim-3")
+            .claim_next_outbox(now + 12, "claim-3", &fence(now + 12))
             .await
             .expect("empty claim")
             .is_none()

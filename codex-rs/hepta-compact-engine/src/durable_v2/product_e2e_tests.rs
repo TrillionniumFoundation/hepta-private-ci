@@ -54,8 +54,8 @@ fn enrollment(
     }
 }
 
-struct ProductTrustFixture {
-    root: SigningKey,
+pub(super) struct ProductTrustFixture {
+    pub(super) root: SigningKey,
     selector_key: SigningKey,
     generator_key: SigningKey,
     tokenizer_key: SigningKey,
@@ -64,12 +64,12 @@ struct ProductTrustFixture {
     generator: TrustedSemanticGeneratorV1,
     tokenizer: TrustedTokenizerV1,
     evaluator: TrustedCompactionEvaluatorV1,
-    registry: VerifiedCompactionTrustRegistryV1,
-    manifest_bytes: Vec<u8>,
+    pub(super) registry: VerifiedCompactionTrustRegistryV1,
+    pub(super) manifest_bytes: Vec<u8>,
 }
 
 impl ProductTrustFixture {
-    fn new(owner_id: &StableId) -> Self {
+    pub(super) fn new(owner_id: &StableId) -> Self {
         let root = SigningKey::from_bytes(&[29_u8; 32]);
         let selector_key = SigningKey::from_bytes(&[31_u8; 32]);
         let generator_key = SigningKey::from_bytes(&[37_u8; 32]);
@@ -220,7 +220,7 @@ fn tokenization_receipt(
     receipt
 }
 
-fn sealed_publication(
+pub(super) fn sealed_publication(
     fixture: &ProductTrustFixture,
     record_ids: &[&str],
     compact_generation: u64,

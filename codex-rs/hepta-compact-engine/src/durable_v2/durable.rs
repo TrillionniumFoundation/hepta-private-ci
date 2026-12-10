@@ -328,12 +328,46 @@ pub struct DurableCompactionStoreV1 {
     pool: SqlitePool,
 }
 
+#[derive(Clone, Copy)]
 pub(super) struct PublicationFenceV2 {
     pub root_key_digest: Digest32,
     pub manifest_digest: Digest32,
     pub lease_token_digest: Digest32,
     pub lease_epoch: u64,
     pub now_unix_seconds: u64,
+}
+
+pub(super) async fn verify_publication_fence(
+    connection: &mut SqliteConnection,
+    owner_id: &str,
+    fence: &PublicationFenceV2,
+) -> Result<(), DurableCompactionError> {
+    let authorized: bool = sqlx::query_scalar(
+        "SELECT EXISTS(
+            SELECT 1 FROM compaction_owner_fence_v2 AS f
+            JOIN active_compaction_manifest_v2 AS a ON a.owner_id = f.owner_id
+            JOIN compaction_manifest_log_v2 AS m
+              ON m.owner_id = a.owner_id AND m.manifest_digest = a.manifest_digest
+             AND m.root_key_digest = f.root_key_digest
+            WHERE f.owner_id = ? AND f.root_key_digest = ? AND a.manifest_digest = ?
+              AND f.lease_token_digest = ? AND f.lease_epoch = ?
+              AND f.lease_expires_at_unix_seconds > ?
+         )",
+    )
+    .bind(owner_id)
+    .bind(fence.root_key_digest.to_string())
+    .bind(fence.manifest_digest.to_string())
+    .bind(fence.lease_token_digest.to_string())
+    .bind(to_i64(fence.lease_epoch, "lease epoch")?)
+    .bind(to_i64(fence.now_unix_seconds, "publication time")?)
+    .fetch_one(&mut *connection)
+    .await?;
+    if !authorized {
+        return Err(conflict(
+            "durable operation lost its owner lease or active manifest",
+        ));
+    }
+    Ok(())
 }
 
 impl DurableCompactionStoreV1 {
@@ -376,31 +410,7 @@ impl DurableCompactionStoreV1 {
             return Err(invalid("publication owner does not match the opened store"));
         }
         let mut transaction = self.pool.begin_with("BEGIN IMMEDIATE").await?;
-        let authorized: bool = sqlx::query_scalar(
-            "SELECT EXISTS(
-                SELECT 1 FROM compaction_owner_fence_v2 AS f
-                JOIN active_compaction_manifest_v2 AS a ON a.owner_id = f.owner_id
-                JOIN compaction_manifest_log_v2 AS m
-                  ON m.owner_id = a.owner_id AND m.manifest_digest = a.manifest_digest
-                 AND m.root_key_digest = f.root_key_digest
-                WHERE f.owner_id = ? AND f.root_key_digest = ? AND a.manifest_digest = ?
-                  AND f.lease_token_digest = ? AND f.lease_epoch = ?
-                  AND f.lease_expires_at_unix_seconds > ?
-             )",
-        )
-        .bind(&self.owner_id)
-        .bind(fence.root_key_digest.to_string())
-        .bind(fence.manifest_digest.to_string())
-        .bind(fence.lease_token_digest.to_string())
-        .bind(to_i64(fence.lease_epoch, "lease epoch")?)
-        .bind(to_i64(fence.now_unix_seconds, "publication time")?)
-        .fetch_one(&mut *transaction)
-        .await?;
-        if !authorized {
-            return Err(conflict(
-                "publication lost its owner lease or active manifest",
-            ));
-        }
+        verify_publication_fence(&mut transaction, &self.owner_id, &fence).await?;
         let receipt = self.publish_tx(&mut transaction, bundle).await?;
         transaction.commit().await?;
         Ok(receipt)
@@ -528,6 +538,7 @@ impl DurableCompactionStoreV1 {
         checkpoint_digest: Digest32,
         reason_digest: Digest32,
         revoked_at_unix_seconds: u64,
+        fence: &PublicationFenceV2,
     ) -> Result<Digest32, DurableCompactionError> {
         ensure_digest(checkpoint_digest, "checkpoint")?;
         ensure_digest(reason_digest, "revocation reason")?;
@@ -540,10 +551,8 @@ impl DurableCompactionStoreV1 {
                 &revoked_at_unix_seconds.to_be_bytes(),
             ],
         );
-        let mut connection = self.pool.acquire().await?;
-        sqlx::query("BEGIN IMMEDIATE")
-            .execute(&mut *connection)
-            .await?;
+        let mut connection = self.pool.begin_with("BEGIN IMMEDIATE").await?;
+        verify_publication_fence(&mut connection, &self.owner_id, fence).await?;
         let result = async {
             let inserted = sqlx::query(
                 "INSERT OR IGNORE INTO compaction_checkpoint_revocations
@@ -592,28 +601,20 @@ impl DurableCompactionStoreV1 {
             Ok::<_, DurableCompactionError>(revocation_digest)
         }
         .await;
-        match result {
-            Ok(value) => {
-                sqlx::query("COMMIT").execute(&mut *connection).await?;
-                Ok(value)
-            }
-            Err(error) => {
-                let _ = sqlx::query("ROLLBACK").execute(&mut *connection).await;
-                Err(error)
-            }
-        }
+        let value = result?;
+        connection.commit().await?;
+        Ok(value)
     }
 
     pub async fn claim_next_outbox(
         &self,
         now_unix_seconds: u64,
         claim_token: &str,
+        fence: &PublicationFenceV2,
     ) -> Result<Option<DurableCompactionOutboxEventV1>, DurableCompactionError> {
         validate_text_identity("outbox claim token", claim_token)?;
-        let mut connection = self.pool.acquire().await?;
-        sqlx::query("BEGIN IMMEDIATE")
-            .execute(&mut *connection)
-            .await?;
+        let mut connection = self.pool.begin_with("BEGIN IMMEDIATE").await?;
+        verify_publication_fence(&mut connection, &self.owner_id, fence).await?;
         let result = async {
             let row = sqlx::query(
                 "SELECT event_id, publication_digest, event_kind, payload, attempt_count
@@ -657,23 +658,19 @@ impl DurableCompactionStoreV1 {
             }))
         }
         .await;
-        match result {
-            Ok(value) => {
-                sqlx::query("COMMIT").execute(&mut *connection).await?;
-                Ok(value)
-            }
-            Err(error) => {
-                let _ = sqlx::query("ROLLBACK").execute(&mut *connection).await;
-                Err(error)
-            }
-        }
+        let value = result?;
+        connection.commit().await?;
+        Ok(value)
     }
 
     pub async fn complete_outbox(
         &self,
         event: &DurableCompactionOutboxEventV1,
         delivered_at_unix_seconds: u64,
+        fence: &PublicationFenceV2,
     ) -> Result<(), DurableCompactionError> {
+        let mut transaction = self.pool.begin_with("BEGIN IMMEDIATE").await?;
+        verify_publication_fence(&mut transaction, &self.owner_id, fence).await?;
         let updated = sqlx::query(
             "UPDATE compaction_outbox SET state = 'delivered', delivered_at_unix_seconds = ?,
                     claim_token = NULL
@@ -683,18 +680,22 @@ impl DurableCompactionStoreV1 {
         .bind(&self.owner_id)
         .bind(event.event_id.to_string())
         .bind(&event.claim_token)
-        .execute(&self.pool)
+        .execute(&mut *transaction)
         .await?;
         if updated.rows_affected() != 1 {
             return Err(conflict("outbox completion lost its claim fence"));
         }
+        transaction.commit().await?;
         Ok(())
     }
 
     pub async fn reconcile_claims(
         &self,
         retry_at_unix_seconds: u64,
+        fence: &PublicationFenceV2,
     ) -> Result<u64, DurableCompactionError> {
+        let mut transaction = self.pool.begin_with("BEGIN IMMEDIATE").await?;
+        verify_publication_fence(&mut transaction, &self.owner_id, fence).await?;
         let result = sqlx::query(
             "UPDATE compaction_outbox SET state = 'pending', claim_token = NULL,
                     next_attempt_at_unix_seconds = ?
@@ -702,8 +703,9 @@ impl DurableCompactionStoreV1 {
         )
         .bind(to_i64(retry_at_unix_seconds, "retry time")?)
         .bind(&self.owner_id)
-        .execute(&self.pool)
+        .execute(&mut *transaction)
         .await?;
+        transaction.commit().await?;
         Ok(result.rows_affected())
     }
 
@@ -1468,7 +1470,10 @@ fn digest_parts(domain: &[u8], parts: &[&[u8]]) -> Digest32 {
     Digest32::from_array(digest)
 }
 
-fn validate_text_identity(name: &str, value: &str) -> Result<(), DurableCompactionError> {
+pub(super) fn validate_text_identity(
+    name: &str,
+    value: &str,
+) -> Result<(), DurableCompactionError> {
     if value.trim() != value
         || value.is_empty()
         || value.len() > 128

@@ -23,6 +23,8 @@ use crate::durable_v2::coordinator::VerifiedCompactionSelectionV2;
 use crate::durable_v2::durable::DurableCompactionError;
 use crate::durable_v2::durable::DurableCompactionOutboxEventV1;
 use crate::durable_v2::durable::PublicationFenceV2;
+use crate::durable_v2::durable::validate_text_identity;
+use crate::durable_v2::durable::verify_publication_fence;
 
 pub const MEMORY_CHECKPOINT_COORDINATOR_CALLER_V2: &str = "memory.checkpoint-coordinator.v2";
 
@@ -165,28 +167,16 @@ impl MemoryCheckpointCoordinatorV2 {
         let root_key_digest = Digest32::of_bytes(&pinned_root_key);
         let lease_token_digest = Digest32::of_bytes(lease_token.as_bytes());
         let metadata = open_pool(database_url).await?;
-        sqlx::raw_sql(FENCE_SCHEMA)
-            .execute(&metadata)
+        let mut schema = metadata
+            .begin_with("BEGIN IMMEDIATE")
             .await
             .map_err(sql_error)?;
-        persist_manifest_chain(
-            &metadata,
-            owner_id,
-            pinned_root_key,
-            manifest_chain,
-            now_unix_seconds,
-        )
-        .await?;
-        acquire_fence(
-            &metadata,
-            owner_id,
-            root_key_digest,
-            lease_token_digest,
-            lease_epoch,
-            lease_expires_at_unix_seconds,
-            now_unix_seconds,
-        )
-        .await?;
+        sqlx::raw_sql(FENCE_SCHEMA)
+            .execute(&mut *schema)
+            .await
+            .map_err(sql_error)?;
+        schema.commit().await.map_err(sql_error)?;
+        // Verify the whole signed chain before changing the durable owner or manifest.
         let inner = CoreCoordinator::open_with_manifest_chain(
             database_url,
             owner_id,
@@ -195,6 +185,41 @@ impl MemoryCheckpointCoordinatorV2 {
             now_unix_seconds,
         )
         .await?;
+        let mut transaction = metadata
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .map_err(sql_error)?;
+        acquire_fence_tx(
+            &mut transaction,
+            owner_id,
+            root_key_digest,
+            lease_token_digest,
+            lease_epoch,
+            lease_expires_at_unix_seconds,
+            now_unix_seconds,
+        )
+        .await?;
+        persist_manifest_chain_tx(
+            &mut transaction,
+            owner_id,
+            pinned_root_key,
+            manifest_chain,
+            now_unix_seconds,
+        )
+        .await?;
+        verify_publication_fence(
+            &mut transaction,
+            owner_id,
+            &PublicationFenceV2 {
+                root_key_digest,
+                manifest_digest: inner.active_registry_digest(),
+                lease_token_digest,
+                lease_epoch,
+                now_unix_seconds,
+            },
+        )
+        .await?;
+        transaction.commit().await.map_err(sql_error)?;
         let value = Self {
             inner,
             metadata,
@@ -227,6 +252,18 @@ impl MemoryCheckpointCoordinatorV2 {
                 "renewed owner lease must expire in the future",
             ));
         }
+        self.verify_fence(now_unix_seconds).await?;
+        let mut transaction = self
+            .metadata
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .map_err(sql_error)?;
+        verify_publication_fence(
+            &mut transaction,
+            self.owner_id(),
+            &self.publication_fence(now_unix_seconds),
+        )
+        .await?;
         let changed = sqlx::query(
             "UPDATE compaction_owner_fence_v2
              SET lease_expires_at_unix_seconds = ?, updated_at_unix_seconds = ?
@@ -243,13 +280,14 @@ impl MemoryCheckpointCoordinatorV2 {
         .bind(to_i64(self.lease_epoch, "lease epoch")?)
         .bind(to_i64(now_unix_seconds, "lease verification time")?)
         .bind(to_i64(lease_expires_at_unix_seconds, "lease expiry")?)
-        .execute(&self.metadata)
+        .execute(&mut *transaction)
         .await
         .map_err(sql_error)?
         .rows_affected();
         if changed != 1 {
             return Err(fenced("owner lease renewal lost its durable fence"));
         }
+        transaction.commit().await.map_err(sql_error)?;
         Ok(())
     }
 
@@ -263,14 +301,26 @@ impl MemoryCheckpointCoordinatorV2 {
         let digest = candidate.install_successor_manifest(manifest_bytes, now_unix_seconds)?;
         let registry =
             VerifiedCompactionTrustRegistryV1::verify(self.pinned_root_key, manifest_bytes)?;
-        persist_one_manifest(
-            &self.metadata,
+        let mut transaction = self
+            .metadata
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .map_err(sql_error)?;
+        verify_publication_fence(
+            &mut transaction,
+            self.owner_id(),
+            &self.publication_fence(now_unix_seconds),
+        )
+        .await?;
+        persist_one_manifest_tx(
+            &mut transaction,
             self.owner_id(),
             &registry,
             manifest_bytes,
             now_unix_seconds,
         )
         .await?;
+        transaction.commit().await.map_err(sql_error)?;
         self.inner = candidate;
         Ok(digest)
     }
@@ -283,6 +333,11 @@ impl MemoryCheckpointCoordinatorV2 {
         now_unix_seconds: u64,
     ) -> Result<CompactionPublicationReceiptV2, CompactionCoordinatorErrorV2> {
         self.verify_fence(now_unix_seconds).await?;
+        self.inner.validate_publication(
+            publication,
+            retain_source_until_unix_seconds,
+            now_unix_seconds,
+        )?;
         reserve_publication(
             &self.metadata,
             self.owner_id(),
@@ -302,13 +357,7 @@ impl MemoryCheckpointCoordinatorV2 {
                 idempotency_key,
                 publication,
                 retain_source_until_unix_seconds,
-                PublicationFenceV2 {
-                    root_key_digest: self.root_key_digest,
-                    manifest_digest: self.active_registry_digest(),
-                    lease_token_digest: self.lease_token_digest,
-                    lease_epoch: self.lease_epoch,
-                    now_unix_seconds,
-                },
+                self.publication_fence(now_unix_seconds),
             )
             .await?;
         finalize_publication(
@@ -317,6 +366,7 @@ impl MemoryCheckpointCoordinatorV2 {
             idempotency_key,
             receipt.publication_digest,
             now_unix_seconds,
+            &self.publication_fence(now_unix_seconds),
         )
         .await?;
         Ok(receipt)
@@ -331,7 +381,12 @@ impl MemoryCheckpointCoordinatorV2 {
         self.verify_fence(now_unix_seconds).await?;
         let Some(selection) = self
             .inner
-            .recover_current_checkpoint(scope_id, purpose_id, now_unix_seconds)
+            .recover_current_checkpoint(
+                scope_id,
+                purpose_id,
+                now_unix_seconds,
+                self.publication_fence(now_unix_seconds),
+            )
             .await?
         else {
             return Ok(None);
@@ -342,6 +397,7 @@ impl MemoryCheckpointCoordinatorV2 {
             selection.checkpoint_digest(),
             selection.publication_digest(),
             now_unix_seconds,
+            &self.publication_fence(now_unix_seconds),
         )
         .await?;
         Ok(Some(selection))
@@ -355,7 +411,12 @@ impl MemoryCheckpointCoordinatorV2 {
     ) -> Result<Digest32, CompactionCoordinatorErrorV2> {
         self.verify_fence(revoked_at_unix_seconds).await?;
         self.inner
-            .revoke_checkpoint(checkpoint_digest, reason_digest, revoked_at_unix_seconds)
+            .revoke_checkpoint(
+                checkpoint_digest,
+                reason_digest,
+                revoked_at_unix_seconds,
+                self.publication_fence(revoked_at_unix_seconds),
+            )
             .await
     }
 
@@ -368,16 +429,26 @@ impl MemoryCheckpointCoordinatorV2 {
         now_unix_seconds: u64,
     ) -> Result<(), CompactionCoordinatorErrorV2> {
         self.verify_fence(now_unix_seconds).await?;
-        let mut connection = self.metadata.acquire().await.map_err(sql_error)?;
-        begin_immediate(&mut connection).await?;
-        let result = release_source_retention_tx(
+        let mut connection = self
+            .metadata
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .map_err(sql_error)?;
+        verify_publication_fence(
+            &mut connection,
+            self.owner_id(),
+            &self.publication_fence(now_unix_seconds),
+        )
+        .await?;
+        release_source_retention_tx(
             &mut connection,
             self.owner_id(),
             checkpoint_digest,
             now_unix_seconds,
         )
-        .await;
-        finish_transaction(&mut connection, result).await
+        .await?;
+        connection.commit().await.map_err(sql_error)?;
+        Ok(())
     }
 
     pub async fn claim_next_outbox(
@@ -387,7 +458,11 @@ impl MemoryCheckpointCoordinatorV2 {
     ) -> Result<Option<DurableCompactionOutboxEventV1>, CompactionCoordinatorErrorV2> {
         self.verify_fence(now_unix_seconds).await?;
         self.inner
-            .claim_next_outbox(now_unix_seconds, claim_token)
+            .claim_next_outbox(
+                now_unix_seconds,
+                claim_token,
+                self.publication_fence(now_unix_seconds),
+            )
             .await
     }
 
@@ -398,7 +473,11 @@ impl MemoryCheckpointCoordinatorV2 {
     ) -> Result<(), CompactionCoordinatorErrorV2> {
         self.verify_fence(delivered_at_unix_seconds).await?;
         self.inner
-            .complete_outbox(event, delivered_at_unix_seconds)
+            .complete_outbox(
+                event,
+                delivered_at_unix_seconds,
+                self.publication_fence(delivered_at_unix_seconds),
+            )
             .await
     }
 
@@ -407,7 +486,12 @@ impl MemoryCheckpointCoordinatorV2 {
         retry_at_unix_seconds: u64,
     ) -> Result<u64, CompactionCoordinatorErrorV2> {
         self.verify_fence(retry_at_unix_seconds).await?;
-        self.inner.reconcile_claims(retry_at_unix_seconds).await
+        self.inner
+            .reconcile_claims(
+                retry_at_unix_seconds,
+                self.publication_fence(retry_at_unix_seconds),
+            )
+            .await
     }
 
     pub async fn verify_integrity(
@@ -428,35 +512,27 @@ impl MemoryCheckpointCoordinatorV2 {
         Ok(())
     }
 
+    fn publication_fence(&self, now_unix_seconds: u64) -> PublicationFenceV2 {
+        PublicationFenceV2 {
+            root_key_digest: self.root_key_digest,
+            manifest_digest: self.active_registry_digest(),
+            lease_token_digest: self.lease_token_digest,
+            lease_epoch: self.lease_epoch,
+            now_unix_seconds,
+        }
+    }
+
     async fn verify_fence(
         &self,
         now_unix_seconds: u64,
     ) -> Result<(), CompactionCoordinatorErrorV2> {
-        let row = sqlx::query(
-            "SELECT root_key_digest, lease_token_digest, lease_epoch,
-                    lease_expires_at_unix_seconds
-             FROM compaction_owner_fence_v2 WHERE owner_id = ?",
+        let mut connection = self.metadata.acquire().await.map_err(sql_error)?;
+        verify_publication_fence(
+            &mut connection,
+            self.owner_id(),
+            &self.publication_fence(now_unix_seconds),
         )
-        .bind(self.owner_id())
-        .fetch_optional(&self.metadata)
-        .await
-        .map_err(sql_error)?
-        .ok_or_else(|| fenced("durable owner fence is absent"))?;
-        let root: String = row.try_get("root_key_digest").map_err(sql_error)?;
-        let token: String = row.try_get("lease_token_digest").map_err(sql_error)?;
-        let epoch: i64 = row.try_get("lease_epoch").map_err(sql_error)?;
-        let expires: i64 = row
-            .try_get("lease_expires_at_unix_seconds")
-            .map_err(sql_error)?;
-        if root != self.root_key_digest.to_string()
-            || token != self.lease_token_digest.to_string()
-            || u64::try_from(epoch).ok() != Some(self.lease_epoch)
-            || u64::try_from(expires)
-                .ok()
-                .is_none_or(|value| value <= now_unix_seconds)
-        {
-            return Err(fenced("durable owner lease is stale, replaced or expired"));
-        }
+        .await?;
         Ok(())
     }
 }
@@ -475,8 +551,8 @@ async fn open_pool(database_url: &str) -> Result<SqlitePool, CompactionCoordinat
         .map_err(sql_error)
 }
 
-async fn persist_manifest_chain(
-    pool: &SqlitePool,
+async fn persist_manifest_chain_tx(
+    connection: &mut SqliteConnection,
     owner_id: &str,
     pinned_root_key: [u8; 32],
     chain: &[Vec<u8>],
@@ -493,158 +569,152 @@ async fn persist_manifest_chain(
         if let Some(prior) = &previous {
             registry.validate_successor_of(prior)?;
         }
-        persist_one_manifest(pool, owner_id, &registry, bytes, now).await?;
+        persist_one_manifest_tx(connection, owner_id, &registry, bytes, now).await?;
         previous = Some(registry);
     }
     Ok(())
 }
 
-async fn persist_one_manifest(
-    pool: &SqlitePool,
+async fn persist_one_manifest_tx(
+    connection: &mut SqliteConnection,
     owner_id: &str,
     registry: &VerifiedCompactionTrustRegistryV1,
     bytes: &[u8],
     now: u64,
 ) -> Result<(), CompactionCoordinatorErrorV2> {
-    let mut connection = pool.acquire().await.map_err(sql_error)?;
-    begin_immediate(&mut connection).await?;
-    let result = async {
-        let existing = sqlx::query(
-            "SELECT manifest_bytes, sequence, predecessor_manifest_digest,
-                    root_key_digest
-             FROM compaction_manifest_log_v2
-             WHERE owner_id = ? AND manifest_digest = ?",
+    let existing = sqlx::query(
+        "SELECT manifest_bytes, sequence, predecessor_manifest_digest,
+                root_key_digest
+         FROM compaction_manifest_log_v2
+         WHERE owner_id = ? AND manifest_digest = ?",
+    )
+    .bind(owner_id)
+    .bind(registry.manifest_digest().to_string())
+    .fetch_optional(&mut *connection)
+    .await
+    .map_err(sql_error)?;
+    if let Some(row) = existing {
+        let stored: Vec<u8> = row.try_get("manifest_bytes").map_err(sql_error)?;
+        let sequence: i64 = row.try_get("sequence").map_err(sql_error)?;
+        let predecessor: Option<String> = row
+            .try_get("predecessor_manifest_digest")
+            .map_err(sql_error)?;
+        let root: String = row.try_get("root_key_digest").map_err(sql_error)?;
+        if stored != bytes
+            || u64::try_from(sequence).ok() != Some(registry.manifest().sequence)
+            || predecessor
+                != registry
+                    .manifest()
+                    .predecessor_manifest_digest
+                    .map(|value| value.to_string())
+            || root != registry.root_key_digest().to_string()
+        {
+            return Err(corrupt("signed manifest identity drift"));
+        }
+    } else {
+        sqlx::query(
+            "INSERT INTO compaction_manifest_log_v2
+             (owner_id, manifest_digest, sequence,
+              predecessor_manifest_digest, root_key_digest, manifest_bytes,
+              activated_at_unix_seconds)
+             VALUES (?, ?, ?, ?, ?, ?, ?)",
         )
         .bind(owner_id)
         .bind(registry.manifest_digest().to_string())
-        .fetch_optional(&mut *connection)
+        .bind(to_i64(registry.manifest().sequence, "manifest sequence")?)
+        .bind(
+            registry
+                .manifest()
+                .predecessor_manifest_digest
+                .map(|value| value.to_string()),
+        )
+        .bind(registry.root_key_digest().to_string())
+        .bind(bytes)
+        .bind(to_i64(now, "manifest activation time")?)
+        .execute(&mut *connection)
         .await
         .map_err(sql_error)?;
-        if let Some(row) = existing {
-            let stored: Vec<u8> = row.try_get("manifest_bytes").map_err(sql_error)?;
-            let sequence: i64 = row.try_get("sequence").map_err(sql_error)?;
-            let predecessor: Option<String> = row
-                .try_get("predecessor_manifest_digest")
-                .map_err(sql_error)?;
-            let root: String = row.try_get("root_key_digest").map_err(sql_error)?;
-            if stored != bytes
-                || u64::try_from(sequence).ok() != Some(registry.manifest().sequence)
-                || predecessor
-                    != registry
-                        .manifest()
-                        .predecessor_manifest_digest
-                        .map(|value| value.to_string())
-                || root != registry.root_key_digest().to_string()
+    }
+
+    let active = sqlx::query(
+        "SELECT manifest_digest, sequence FROM active_compaction_manifest_v2
+         WHERE owner_id = ?",
+    )
+    .bind(owner_id)
+    .fetch_optional(&mut *connection)
+    .await
+    .map_err(sql_error)?;
+    match active {
+        None => {
+            if registry.manifest().sequence != 1
+                || registry.manifest().predecessor_manifest_digest.is_some()
             {
-                return Err(corrupt("signed manifest identity drift"));
+                return Err(corrupt(
+                    "active manifest history does not begin at sequence one",
+                ));
             }
-        } else {
             sqlx::query(
-                "INSERT INTO compaction_manifest_log_v2
-                 (owner_id, manifest_digest, sequence,
-                  predecessor_manifest_digest, root_key_digest, manifest_bytes,
-                  activated_at_unix_seconds)
-                 VALUES (?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO active_compaction_manifest_v2
+                 (owner_id, manifest_digest, sequence, updated_at_unix_seconds)
+                 VALUES (?, ?, 1, ?)",
             )
             .bind(owner_id)
             .bind(registry.manifest_digest().to_string())
-            .bind(to_i64(registry.manifest().sequence, "manifest sequence")?)
-            .bind(
-                registry
-                    .manifest()
-                    .predecessor_manifest_digest
-                    .map(|value| value.to_string()),
-            )
-            .bind(registry.root_key_digest().to_string())
-            .bind(bytes)
             .bind(to_i64(now, "manifest activation time")?)
             .execute(&mut *connection)
             .await
             .map_err(sql_error)?;
         }
-
-        let active = sqlx::query(
-            "SELECT manifest_digest, sequence FROM active_compaction_manifest_v2
-             WHERE owner_id = ?",
-        )
-        .bind(owner_id)
-        .fetch_optional(&mut *connection)
-        .await
-        .map_err(sql_error)?;
-        match active {
-            None => {
-                if registry.manifest().sequence != 1
-                    || registry.manifest().predecessor_manifest_digest.is_some()
-                {
-                    return Err(corrupt(
-                        "active manifest history does not begin at sequence one",
-                    ));
+        Some(row) => {
+            let active_digest: String = row.try_get("manifest_digest").map_err(sql_error)?;
+            let active_sequence: i64 = row.try_get("sequence").map_err(sql_error)?;
+            let active_sequence = u64::try_from(active_sequence)
+                .map_err(|_| corrupt("negative active manifest sequence"))?;
+            if active_digest == registry.manifest_digest().to_string() {
+                if active_sequence != registry.manifest().sequence {
+                    return Err(corrupt("active manifest sequence drift"));
                 }
-                sqlx::query(
-                    "INSERT INTO active_compaction_manifest_v2
-                     (owner_id, manifest_digest, sequence, updated_at_unix_seconds)
-                     VALUES (?, ?, 1, ?)",
-                )
-                .bind(owner_id)
-                .bind(registry.manifest_digest().to_string())
-                .bind(to_i64(now, "manifest activation time")?)
-                .execute(&mut *connection)
-                .await
-                .map_err(sql_error)?;
-            }
-            Some(row) => {
-                let active_digest: String = row.try_get("manifest_digest").map_err(sql_error)?;
-                let active_sequence: i64 = row.try_get("sequence").map_err(sql_error)?;
-                let active_sequence = u64::try_from(active_sequence)
-                    .map_err(|_| corrupt("negative active manifest sequence"))?;
-                if active_digest == registry.manifest_digest().to_string() {
-                    if active_sequence != registry.manifest().sequence {
-                        return Err(corrupt("active manifest sequence drift"));
+            } else {
+                let predecessor_matches = registry
+                    .manifest()
+                    .predecessor_manifest_digest
+                    .map(|value| value.to_string())
+                    .is_some_and(|value| value == active_digest);
+                if active_sequence.checked_add(1) == Some(registry.manifest().sequence)
+                    && predecessor_matches
+                {
+                    let changed = sqlx::query(
+                        "UPDATE active_compaction_manifest_v2
+                         SET manifest_digest = ?, sequence = ?,
+                             updated_at_unix_seconds = ?
+                         WHERE owner_id = ? AND manifest_digest = ?
+                           AND sequence = ?",
+                    )
+                    .bind(registry.manifest_digest().to_string())
+                    .bind(to_i64(registry.manifest().sequence, "manifest sequence")?)
+                    .bind(to_i64(now, "manifest activation time")?)
+                    .bind(owner_id)
+                    .bind(active_digest)
+                    .bind(to_i64(active_sequence, "active manifest sequence")?)
+                    .execute(&mut *connection)
+                    .await
+                    .map_err(sql_error)?
+                    .rows_affected();
+                    if changed != 1 {
+                        return Err(fenced("active manifest CAS lost"));
                     }
-                } else {
-                    let predecessor_matches = registry
-                        .manifest()
-                        .predecessor_manifest_digest
-                        .map(|value| value.to_string())
-                        .is_some_and(|value| value == active_digest);
-                    if active_sequence.checked_add(1) == Some(registry.manifest().sequence)
-                        && predecessor_matches
-                    {
-                        let changed = sqlx::query(
-                            "UPDATE active_compaction_manifest_v2
-                             SET manifest_digest = ?, sequence = ?,
-                                 updated_at_unix_seconds = ?
-                             WHERE owner_id = ? AND manifest_digest = ?
-                               AND sequence = ?",
-                        )
-                        .bind(registry.manifest_digest().to_string())
-                        .bind(to_i64(registry.manifest().sequence, "manifest sequence")?)
-                        .bind(to_i64(now, "manifest activation time")?)
-                        .bind(owner_id)
-                        .bind(active_digest)
-                        .bind(to_i64(active_sequence, "active manifest sequence")?)
-                        .execute(&mut *connection)
-                        .await
-                        .map_err(sql_error)?
-                        .rows_affected();
-                        if changed != 1 {
-                            return Err(fenced("active manifest CAS lost"));
-                        }
-                    } else if registry.manifest().sequence > active_sequence {
-                        return Err(corrupt("signed manifest history contains a gap or fork"));
-                    }
+                } else if registry.manifest().sequence > active_sequence {
+                    return Err(corrupt("signed manifest history contains a gap or fork"));
                 }
             }
         }
-        Ok(())
     }
-    .await;
-    finish_transaction(&mut connection, result).await
+    Ok(())
 }
 
 #[allow(clippy::too_many_arguments)]
-async fn acquire_fence(
-    pool: &SqlitePool,
+async fn acquire_fence_tx(
+    connection: &mut SqliteConnection,
     owner_id: &str,
     root: Digest32,
     token: Digest32,
@@ -652,91 +722,88 @@ async fn acquire_fence(
     expires: u64,
     now: u64,
 ) -> Result<(), CompactionCoordinatorErrorV2> {
-    let mut connection = pool.acquire().await.map_err(sql_error)?;
-    begin_immediate(&mut connection).await?;
-    let result = async {
-        let existing = sqlx::query(
-            "SELECT root_key_digest, lease_token_digest, lease_epoch,
-                    lease_expires_at_unix_seconds
-             FROM compaction_owner_fence_v2 WHERE owner_id = ?",
-        )
-        .bind(owner_id)
-        .fetch_optional(&mut *connection)
-        .await
-        .map_err(sql_error)?;
-        match existing {
-            None => {
-                if epoch != 1 {
-                    return Err(fenced("first owner lease must use epoch one"));
-                }
-                sqlx::query(
-                    "INSERT INTO compaction_owner_fence_v2
-                     (owner_id, root_key_digest, lease_token_digest, lease_epoch,
-                      lease_expires_at_unix_seconds, updated_at_unix_seconds)
-                     VALUES (?, ?, ?, ?, ?, ?)",
-                )
-                .bind(owner_id)
-                .bind(root.to_string())
-                .bind(token.to_string())
-                .bind(to_i64(epoch, "lease epoch")?)
-                .bind(to_i64(expires, "lease expiry")?)
-                .bind(to_i64(now, "lease activation time")?)
-                .execute(&mut *connection)
-                .await
-                .map_err(sql_error)?;
+    let existing = sqlx::query(
+        "SELECT root_key_digest, lease_token_digest, lease_epoch,
+                lease_expires_at_unix_seconds
+         FROM compaction_owner_fence_v2 WHERE owner_id = ?",
+    )
+    .bind(owner_id)
+    .fetch_optional(&mut *connection)
+    .await
+    .map_err(sql_error)?;
+    match existing {
+        None => {
+            if epoch != 1 {
+                return Err(fenced("first owner lease must use epoch one"));
             }
-            Some(row) => {
-                let old_root: String = row.try_get("root_key_digest").map_err(sql_error)?;
-                let old_token: String = row.try_get("lease_token_digest").map_err(sql_error)?;
-                let old_epoch: i64 = row.try_get("lease_epoch").map_err(sql_error)?;
-                let old_expires: i64 = row
-                    .try_get("lease_expires_at_unix_seconds")
-                    .map_err(sql_error)?;
-                let old_epoch =
-                    u64::try_from(old_epoch).map_err(|_| corrupt("negative owner lease epoch"))?;
-                let old_expires = u64::try_from(old_expires)
-                    .map_err(|_| corrupt("negative owner lease expiry"))?;
-                if old_root != root.to_string() {
-                    return Err(fenced("root pin substitution at durable owner"));
+            sqlx::query(
+                "INSERT INTO compaction_owner_fence_v2
+                 (owner_id, root_key_digest, lease_token_digest, lease_epoch,
+                  lease_expires_at_unix_seconds, updated_at_unix_seconds)
+                 VALUES (?, ?, ?, ?, ?, ?)",
+            )
+            .bind(owner_id)
+            .bind(root.to_string())
+            .bind(token.to_string())
+            .bind(to_i64(epoch, "lease epoch")?)
+            .bind(to_i64(expires, "lease expiry")?)
+            .bind(to_i64(now, "lease activation time")?)
+            .execute(&mut *connection)
+            .await
+            .map_err(sql_error)?;
+        }
+        Some(row) => {
+            let old_root: String = row.try_get("root_key_digest").map_err(sql_error)?;
+            let old_token: String = row.try_get("lease_token_digest").map_err(sql_error)?;
+            let old_epoch: i64 = row.try_get("lease_epoch").map_err(sql_error)?;
+            let old_expires: i64 = row
+                .try_get("lease_expires_at_unix_seconds")
+                .map_err(sql_error)?;
+            let old_epoch =
+                u64::try_from(old_epoch).map_err(|_| corrupt("negative owner lease epoch"))?;
+            let old_expires =
+                u64::try_from(old_expires).map_err(|_| corrupt("negative owner lease expiry"))?;
+            if old_root != root.to_string() {
+                return Err(fenced("root pin substitution at durable owner"));
+            }
+            if old_token == token.to_string() && old_epoch == epoch {
+                if old_expires <= now {
+                    return Err(fenced("expired owner lease requires a new epoch"));
                 }
-                if old_token == token.to_string() && old_epoch == epoch {
-                    if expires < old_expires {
-                        return Err(fenced("owner lease expiry cannot move backwards"));
-                    }
-                } else if old_expires > now || old_epoch.checked_add(1) != Some(epoch) {
-                    return Err(fenced("live owner lease cannot be replaced"));
+                if expires < old_expires {
+                    return Err(fenced("owner lease expiry cannot move backwards"));
                 }
-                let changed = sqlx::query(
-                    "UPDATE compaction_owner_fence_v2
-                     SET lease_token_digest = ?, lease_epoch = ?,
-                         lease_expires_at_unix_seconds = ?,
-                         updated_at_unix_seconds = ?
-                     WHERE owner_id = ? AND root_key_digest = ?
-                       AND lease_token_digest = ? AND lease_epoch = ?
-                       AND lease_expires_at_unix_seconds = ?",
-                )
-                .bind(token.to_string())
-                .bind(to_i64(epoch, "lease epoch")?)
-                .bind(to_i64(expires, "lease expiry")?)
-                .bind(to_i64(now, "lease activation time")?)
-                .bind(owner_id)
-                .bind(old_root)
-                .bind(old_token)
-                .bind(to_i64(old_epoch, "old lease epoch")?)
-                .bind(to_i64(old_expires, "old lease expiry")?)
-                .execute(&mut *connection)
-                .await
-                .map_err(sql_error)?
-                .rows_affected();
-                if changed != 1 {
-                    return Err(fenced("owner lease CAS lost"));
-                }
+            } else if old_expires > now || old_epoch.checked_add(1) != Some(epoch) {
+                return Err(fenced("live owner lease cannot be replaced"));
+            }
+            let changed = sqlx::query(
+                "UPDATE compaction_owner_fence_v2
+                 SET lease_token_digest = ?, lease_epoch = ?,
+                     lease_expires_at_unix_seconds = ?,
+                     updated_at_unix_seconds = ?
+                 WHERE owner_id = ? AND root_key_digest = ?
+                   AND lease_token_digest = ? AND lease_epoch = ?
+                   AND lease_expires_at_unix_seconds = ?",
+            )
+            .bind(token.to_string())
+            .bind(to_i64(epoch, "lease epoch")?)
+            .bind(to_i64(expires, "lease expiry")?)
+            .bind(to_i64(now, "lease activation time")?)
+            .bind(owner_id)
+            .bind(old_root)
+            .bind(old_token)
+            .bind(to_i64(old_epoch, "old lease epoch")?)
+            .bind(to_i64(old_expires, "old lease expiry")?)
+            .execute(&mut *connection)
+            .await
+            .map_err(sql_error)?
+            .rows_affected();
+            if changed != 1 {
+                return Err(fenced("owner lease CAS lost"));
             }
         }
-        Ok(())
     }
-    .await;
-    finish_transaction(&mut connection, result).await
+    Ok(())
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -752,21 +819,22 @@ async fn reserve_publication(
     retain_source_until: u64,
     now: u64,
 ) -> Result<(), CompactionCoordinatorErrorV2> {
-    if idempotency_key.trim().is_empty() || idempotency_key.len() > 128 {
-        return Err(CompactionCoordinatorErrorV2::Invalid(
-            "idempotency key must contain 1..=128 bytes",
-        ));
-    }
-    let mut connection = pool.acquire().await.map_err(sql_error)?;
-    begin_immediate(&mut connection).await?;
+    validate_text_identity("idempotency key", idempotency_key)?;
+    let mut connection = pool
+        .begin_with("BEGIN IMMEDIATE")
+        .await
+        .map_err(sql_error)?;
     let result = async {
-        verify_fence_tx(
+        verify_publication_fence(
             &mut connection,
             owner_id,
-            root,
-            lease_token,
-            lease_epoch,
-            now,
+            &PublicationFenceV2 {
+                root_key_digest: root,
+                manifest_digest: manifest,
+                lease_token_digest: lease_token,
+                lease_epoch,
+                now_unix_seconds: now,
+            },
         )
         .await?;
         let checkpoint_digest = publication.candidate().checkpoint().checkpoint_digest;
@@ -871,11 +939,38 @@ async fn reserve_publication(
         Ok(())
     }
     .await;
-    finish_transaction(&mut connection, result).await
+    result?;
+    connection.commit().await.map_err(sql_error)?;
+    Ok(())
 }
 
 async fn finalize_publication(
     pool: &SqlitePool,
+    owner_id: &str,
+    idempotency_key: &str,
+    publication_digest: Digest32,
+    now: u64,
+    fence: &PublicationFenceV2,
+) -> Result<(), CompactionCoordinatorErrorV2> {
+    let mut transaction = pool
+        .begin_with("BEGIN IMMEDIATE")
+        .await
+        .map_err(sql_error)?;
+    verify_publication_fence(&mut transaction, owner_id, fence).await?;
+    finalize_publication_tx(
+        &mut transaction,
+        owner_id,
+        idempotency_key,
+        publication_digest,
+        now,
+    )
+    .await?;
+    transaction.commit().await.map_err(sql_error)?;
+    Ok(())
+}
+
+async fn finalize_publication_tx(
+    connection: &mut SqliteConnection,
     owner_id: &str,
     idempotency_key: &str,
     publication_digest: Digest32,
@@ -893,7 +988,7 @@ async fn finalize_publication(
     .bind(owner_id)
     .bind(idempotency_key)
     .bind(publication_digest.to_string())
-    .execute(pool)
+    .execute(&mut *connection)
     .await
     .map_err(sql_error)?
     .rows_affected();
@@ -911,7 +1006,13 @@ async fn reconcile_admission(
     checkpoint_digest: Digest32,
     publication_digest: Digest32,
     now: u64,
+    fence: &PublicationFenceV2,
 ) -> Result<(), CompactionCoordinatorErrorV2> {
+    let mut transaction = pool
+        .begin_with("BEGIN IMMEDIATE")
+        .await
+        .map_err(sql_error)?;
+    verify_publication_fence(&mut transaction, owner_id, fence).await?;
     let row = sqlx::query(
         "SELECT idempotency_key, publication_digest, state
          FROM compaction_publication_admissions_v2
@@ -919,7 +1020,7 @@ async fn reconcile_admission(
     )
     .bind(owner_id)
     .bind(checkpoint_digest.to_string())
-    .fetch_optional(pool)
+    .fetch_optional(&mut *transaction)
     .await
     .map_err(sql_error)?
     .ok_or_else(|| corrupt("checkpoint has no root-bound publication admission"))?;
@@ -935,10 +1036,11 @@ async fn reconcile_admission(
         ));
     }
     if state == "reserved" {
-        finalize_publication(pool, owner_id, &key, publication_digest, now).await?;
+        finalize_publication_tx(&mut transaction, owner_id, &key, publication_digest, now).await?;
     } else if state != "committed" {
         return Err(corrupt("unknown publication admission state"));
     }
+    transaction.commit().await.map_err(sql_error)?;
     Ok(())
 }
 
@@ -1039,63 +1141,6 @@ async fn release_source_retention_tx(
     Ok(())
 }
 
-async fn verify_fence_tx(
-    connection: &mut SqliteConnection,
-    owner_id: &str,
-    root: Digest32,
-    token: Digest32,
-    epoch: u64,
-    now: u64,
-) -> Result<(), CompactionCoordinatorErrorV2> {
-    let count: i64 = sqlx::query_scalar(
-        "SELECT COUNT(*) FROM compaction_owner_fence_v2
-         WHERE owner_id = ? AND root_key_digest = ?
-           AND lease_token_digest = ? AND lease_epoch = ?
-           AND lease_expires_at_unix_seconds > ?",
-    )
-    .bind(owner_id)
-    .bind(root.to_string())
-    .bind(token.to_string())
-    .bind(to_i64(epoch, "lease epoch")?)
-    .bind(to_i64(now, "lease verification time")?)
-    .fetch_one(&mut *connection)
-    .await
-    .map_err(sql_error)?;
-    if count != 1 {
-        return Err(fenced("publication lost its durable owner fence"));
-    }
-    Ok(())
-}
-
-async fn begin_immediate(
-    connection: &mut SqliteConnection,
-) -> Result<(), CompactionCoordinatorErrorV2> {
-    sqlx::query("BEGIN IMMEDIATE")
-        .execute(&mut *connection)
-        .await
-        .map_err(sql_error)?;
-    Ok(())
-}
-
-async fn finish_transaction<T>(
-    connection: &mut SqliteConnection,
-    result: Result<T, CompactionCoordinatorErrorV2>,
-) -> Result<T, CompactionCoordinatorErrorV2> {
-    match result {
-        Ok(value) => {
-            sqlx::query("COMMIT")
-                .execute(&mut *connection)
-                .await
-                .map_err(sql_error)?;
-            Ok(value)
-        }
-        Err(error) => {
-            let _ = sqlx::query("ROLLBACK").execute(&mut *connection).await;
-            Err(error)
-        }
-    }
-}
-
 fn validate_lease(
     token: &str,
     epoch: u64,
@@ -1134,3 +1179,7 @@ fn fenced(message: &'static str) -> CompactionCoordinatorErrorV2 {
 fn corrupt(message: &'static str) -> CompactionCoordinatorErrorV2 {
     CompactionCoordinatorErrorV2::Durable(DurableCompactionError::Corrupt(message.to_string()))
 }
+
+#[cfg(test)]
+#[path = "fenced_coordinator_tests.rs"]
+mod concurrency_tests;

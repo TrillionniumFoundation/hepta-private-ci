@@ -230,14 +230,12 @@ impl MemoryCheckpointCoordinatorV2 {
         Ok(digest)
     }
 
-    pub async fn publish_verified_checkpoint(
+    pub(super) fn validate_publication(
         &self,
-        idempotency_key: &str,
         publication: &VerifiedCompactionPublicationV1,
         retain_source_until_unix_seconds: u64,
-        fence: PublicationFenceV2,
-    ) -> Result<CompactionPublicationReceiptV2, CompactionCoordinatorErrorV2> {
-        let now_unix_seconds = fence.now_unix_seconds;
+        now_unix_seconds: u64,
+    ) -> Result<&VerifiedCompactionTrustRegistryV1, CompactionCoordinatorErrorV2> {
         let registry = self.active_registry()?;
         registry.validate_current_at(now_unix_seconds)?;
         if publication.owner_id() != registry.owner_id()
@@ -254,6 +252,23 @@ impl MemoryCheckpointCoordinatorV2 {
                 "source-retention deadline precedes publication acceptance",
             ));
         }
+
+        Ok(registry)
+    }
+
+    pub async fn publish_verified_checkpoint(
+        &self,
+        idempotency_key: &str,
+        publication: &VerifiedCompactionPublicationV1,
+        retain_source_until_unix_seconds: u64,
+        fence: PublicationFenceV2,
+    ) -> Result<CompactionPublicationReceiptV2, CompactionCoordinatorErrorV2> {
+        let now_unix_seconds = fence.now_unix_seconds;
+        let registry = self.validate_publication(
+            publication,
+            retain_source_until_unix_seconds,
+            now_unix_seconds,
+        )?;
 
         let selector = principal_for(
             registry,
@@ -335,9 +350,12 @@ impl MemoryCheckpointCoordinatorV2 {
         scope_id: &str,
         purpose_id: &str,
         now_unix_seconds: u64,
+        fence: PublicationFenceV2,
     ) -> Result<Option<VerifiedCompactionSelectionV2>, CompactionCoordinatorErrorV2> {
         self.store.verify_integrity().await?;
-        self.store.reconcile_claims(now_unix_seconds).await?;
+        self.store
+            .reconcile_claims(now_unix_seconds, &fence)
+            .await?;
         let Some(selection) = self.store.select_current(scope_id, purpose_id).await? else {
             return Ok(None);
         };
@@ -399,10 +417,16 @@ impl MemoryCheckpointCoordinatorV2 {
         checkpoint_digest: Digest32,
         reason_digest: Digest32,
         revoked_at_unix_seconds: u64,
+        fence: PublicationFenceV2,
     ) -> Result<Digest32, CompactionCoordinatorErrorV2> {
         Ok(self
             .store
-            .revoke_checkpoint(checkpoint_digest, reason_digest, revoked_at_unix_seconds)
+            .revoke_checkpoint(
+                checkpoint_digest,
+                reason_digest,
+                revoked_at_unix_seconds,
+                &fence,
+            )
             .await?)
     }
 
@@ -410,10 +434,11 @@ impl MemoryCheckpointCoordinatorV2 {
         &self,
         now_unix_seconds: u64,
         claim_token: &str,
+        fence: PublicationFenceV2,
     ) -> Result<Option<DurableCompactionOutboxEventV1>, CompactionCoordinatorErrorV2> {
         Ok(self
             .store
-            .claim_next_outbox(now_unix_seconds, claim_token)
+            .claim_next_outbox(now_unix_seconds, claim_token, &fence)
             .await?)
     }
 
@@ -421,18 +446,23 @@ impl MemoryCheckpointCoordinatorV2 {
         &self,
         event: &DurableCompactionOutboxEventV1,
         delivered_at_unix_seconds: u64,
+        fence: PublicationFenceV2,
     ) -> Result<(), CompactionCoordinatorErrorV2> {
         Ok(self
             .store
-            .complete_outbox(event, delivered_at_unix_seconds)
+            .complete_outbox(event, delivered_at_unix_seconds, &fence)
             .await?)
     }
 
     pub async fn reconcile_claims(
         &self,
         retry_at_unix_seconds: u64,
+        fence: PublicationFenceV2,
     ) -> Result<u64, CompactionCoordinatorErrorV2> {
-        Ok(self.store.reconcile_claims(retry_at_unix_seconds).await?)
+        Ok(self
+            .store
+            .reconcile_claims(retry_at_unix_seconds, &fence)
+            .await?)
     }
 
     pub async fn verify_integrity(&self) -> Result<(), CompactionCoordinatorErrorV2> {
