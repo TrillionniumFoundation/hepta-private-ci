@@ -173,10 +173,18 @@ class LocalObjective:
         shifted = logits - np.max(logits, axis=1, keepdims=True)
         exp = np.exp(shifted)
         total = np.sum(exp, axis=1, keepdims=True)
-        loss = np.mean(np.log(total[:, 0]) - shifted[np.arange(len(targets)), targets])
+        rows = np.arange(len(targets))
+        target_shift = shifted[rows, targets]
+        # Keep the non-target mass directly: 1 + a representable tiny tail can
+        # round to 1, losing both log(total) and the target's probability - 1.
+        exp[rows, targets] = 0
+        other_mass = np.sum(exp, axis=1)
+        losses = np.log(total[:, 0]) - target_shift
+        target_is_max = target_shift == 0
+        losses[target_is_max] = np.log1p(other_mass[target_is_max])
         grad = exp / total
-        grad[np.arange(len(targets)), targets] -= 1
-        return float(loss), grad / len(targets)
+        grad[rows, targets] = -other_mass / total[:, 0]
+        return float(np.mean(losses)), grad / len(targets)
 
 
 @dataclass(frozen=True)

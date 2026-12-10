@@ -120,30 +120,41 @@ process RSS and host-array accounting. Its MLX memory setting is a guideline, no
 a strict operating-system memory limit. Full parameter fingerprints are checked
 around each encode, and their cost is retained separately from forward latency.
 
-`qualify_hepta_semantic_serving.py` compares four separate Cell requests with one
-compatible batch using the same loaded model, then trains four private candidate
-heads. It preserves raw features, nonzero logits, candidate arrays, complete
-bundles, failures and source identities. This is an optional serving measurement,
-not a language-quality evaluation or a comparison against four resident models.
+The supplied serving implementation is [`MLXLlamaFeatureProvider`](mlx_provider.py),
+which plugs into [`SharedSemanticPool.predict_batch`](semantic.py). Candidate
+training uses [`SemanticComponent.propose`](semantic_component.py). A model-serving
+comparison needs a host runner that loads verified artifacts, invokes these
+entry points, and records actual provider costs. The reproducible numerical
+reference below uses a deterministic feature provider and measures its own
+declared scope; it does not measure LLM/VLM serving or language quality.
 
 ## Reproduction
 
 ```sh
 python3 -m pip install -r scripts/hepta_cells/requirements.txt
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
-  python3 -m unittest discover -s scripts -p 'test_hepta_cells_*.py' -v
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
-  python3 scripts/qualify_hepta_cells.py --output /absolute/new/attempt-directory
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=scripts \
+  python3 -B -m unittest hepta_pred1.test_models \
+  hepta_cells.test_dependency_integration hepta_cells.test_semantic_numerics -v
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=scripts \
+  python3 -m hepta_cells.differentiation_reference \
+  --output /absolute/new/attempt-directory
 ```
 
-The probe freezes protocol and source hashes before execution, preserves all
-seed-level results and failures, and refuses to overwrite an earlier attempt.
-It checks real local gradients, checkpoint/optimizer recovery and next-task
-consumption through a real SQLite owner. The exact first-cue rule is retained as
-a control. High scores on this small synthetic probe do not establish a
-real-task advantage over rules, retrieval, stronger trained temporal baselines
-or a production readiness gate.
+The explicit unittest command runs 16 tests covering recurrent gradients and
+optimizer recovery, seven-lineage owner execution and receipt replay, and
+semantic loss/gradient accuracy through actual dense and low-rank training.
+Listing each module makes a missing module fail instead of silently discovering
+zero tests. CI runs the same modules with a minimum count of 16.
+
+The differentiation reference freezes protocol and source hashes, preserves
+training receipts, parameters, owner journals and failures, and refuses to
+overwrite an earlier attempt. It compares separately stored heads with an
+equivalent task-conditioned parameter bank through actual candidate production
+and SQLite owner inference. Its synthetic layout-equivalence result retains
+`HOLD / NoUpdate`; it does not establish useful differentiation or real-task
+advantage. See [`POPULATION.md`](POPULATION.md) for the full comparison boundary.
 
 The original PRED-1 files are copied without changing their bytes from commit
 `3959aac6829a345ef674b7901cbdd62316305d89`. Engineering evidence and source identities
-are recorded in `qualification/stem-cell-routes-20261108`.
+for the restored dependency are recorded in
+[`qualification/cell_repairs_20261208`](../../qualification/cell_repairs_20261208/README.md).
