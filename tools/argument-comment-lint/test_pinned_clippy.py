@@ -38,7 +38,7 @@ class PinnedClippyTests(unittest.TestCase):
         self.git("-C", str(source), "commit", "--quiet", "-am", "new upstream main")
         return source, revision
 
-    def test_original_clone_and_master_lookup_resolve_the_pinned_commit(self):
+    def test_original_clone_and_main_lookup_resolve_the_pinned_commit(self):
         source, revision = self.source_history()
         head = self.git("-C", str(source), "rev-parse", "HEAD")
         mirror = self.root / "mirror.git"
@@ -46,7 +46,7 @@ class PinnedClippyTests(unittest.TestCase):
         clone = self.root / "dylint-clone"
         child = git_environment(self.env, mirror)
         self.git("clone", "--quiet", CLIPPY_URL, str(clone), env=child)
-        self.assertEqual(self.git("-C", str(clone), "rev-parse", "master"), revision)
+        self.assertEqual(self.git("-C", str(clone), "rev-parse", "main"), revision)
         self.assertEqual(self.git("-C", str(clone), "rev-parse", "HEAD"), revision)
         self.assertEqual(self.git("-C", str(source), "rev-parse", "HEAD"), head)
         self.assertNotEqual(head, revision)
@@ -86,6 +86,7 @@ class PinnedClippyTests(unittest.TestCase):
             "PATH": os.environ["PATH"], "KEEP_ME": "unchanged",
             "GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "credential.helper",
             "GIT_CONFIG_VALUE_0": "unexpected-helper",
+            "DYLINT_CLIPPY_REPO": "unexpected-source",
         }
         saved = original.copy()
         child = git_environment(original, self.root / "mirror.git")
@@ -95,6 +96,7 @@ class PinnedClippyTests(unittest.TestCase):
         self.assertNotIn("unexpected-helper", values)
         self.assertEqual(values[-1], CLIPPY_URL)
         self.assertEqual(child["GIT_CONFIG_GLOBAL"], os.devnull)
+        self.assertEqual(child["DYLINT_CLIPPY_REPO"], str((self.root / "mirror.git").resolve()))
 
     def test_original_command_arguments_and_failure_exit_are_preserved(self):
         command = ["cargo", "test", "--", "unchanged fixture"]
@@ -118,7 +120,7 @@ class PinnedClippyTests(unittest.TestCase):
             "import os, subprocess, sys; "
             "url, clone, revision, flags, argument = sys.argv[1:]; "
             "subprocess.run(['git', 'clone', '--quiet', url, clone], check=True); "
-            "actual = subprocess.check_output(['git', '-C', clone, 'rev-parse', 'master'], text=True).strip(); "
+            "actual = subprocess.check_output(['git', '-C', clone, 'rev-parse', 'main'], text=True).strip(); "
             "assert actual == revision; "
             "assert os.environ['DYLINT_RUSTFLAGS'] == flags; "
             "assert os.environ['CARGO_INCREMENTAL'] == '0'; "
