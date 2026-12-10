@@ -85,18 +85,22 @@ def prepare_mirror(
         raise ValueError("the pinned Clippy commit uses a different nightly")
 
 
-def main(argv: list[str]) -> int:
-    if not argv or argv[0] != "--" or len(argv) == 1:
-        raise ValueError("usage: with_pinned_clippy.py -- ORIGINAL_COMMAND [ARG ...]")
+def run_command_with_pinned_clippy(command: list[str], environment: dict[str, str]) -> int:
     revision, channel = pinned_inputs(Path(__file__).resolve().parent)
     # Keep the mirror alive until the original command and its Dylint build
     # finish. No checkout, lockfile, Rust flags, test selector or tool is changed.
     with tempfile.TemporaryDirectory(prefix="dylint-pinned-clippy-") as temporary:
         mirror = Path(temporary) / "clippy.git"
-        prepare_mirror(CLIPPY_URL, revision, channel, mirror, dict(os.environ))
+        prepare_mirror(CLIPPY_URL, revision, channel, mirror, environment)
         print(f"Dylint Clippy input: {revision} ({channel})", flush=True)
-        completed = subprocess.run(argv[1:], env=git_environment(dict(os.environ), mirror))
+        completed = subprocess.run(command, env=git_environment(environment, mirror))
         return completed.returncode
+
+
+def main(argv: list[str]) -> int:
+    if not argv or argv[0] != "--" or len(argv) == 1:
+        raise ValueError("usage: with_pinned_clippy.py -- ORIGINAL_COMMAND [ARG ...]")
+    return run_command_with_pinned_clippy(argv[1:], dict(os.environ))
 
 
 if __name__ == "__main__":
