@@ -387,6 +387,11 @@ impl SequenceFeatureCacheV3 {
     }
 
     #[must_use]
+    pub fn is_empty(&self) -> bool {
+        self.snapshots.is_empty()
+    }
+
+    #[must_use]
     pub fn resident_payload_bytes(&self) -> usize {
         self.resident_payload_bytes
     }
