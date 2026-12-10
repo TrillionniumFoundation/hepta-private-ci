@@ -58,7 +58,7 @@ function plan(n,d,h){
   if(n%3)throw Error("group count");
   return seq(d).map(j=>j<h?rows:rows.filter(i=>Math.floor(i*3/n)!==(j-h)%3));
 }
-// Eliminate the field from each oversampled direction with an exact left null space.
+// Eliminate the field from each oversampled direction with a floating-point basis for the left null space.
 // Only the selected (row, direction) values are copied into this solve.
 function linear(A,observations){
  const n=A.length,p=A[0].length,systems=new Map(),T=[],rhs=[];
