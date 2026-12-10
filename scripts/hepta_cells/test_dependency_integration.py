@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import json
+import sqlite3
 import tempfile
 import unittest
 
@@ -24,6 +25,169 @@ from .semantic_component import SemanticComponent, semantic_bundle
 
 
 class DependencyIntegrationTests(unittest.TestCase):
+    def test_default_plastic_points_adopt_then_serve_in_new_process(self):
+        from .component_types import CellError, PendingExecution
+        from .population_closure import (
+            BUDGET,
+            TOTAL,
+            PROTOCOL,
+            components,
+            load_model,
+            partition,
+            run,
+        )
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "closure"
+            report = run(root)
+            resumed = report["resume"]
+            self.assertEqual(
+                (report["max_plastic_cells"], report["plastic_cells"]),
+                (2, ["mem", "pred"]),
+            )
+            self.assertEqual(
+                {
+                    "old_new_run_rejected": resumed["old_new_run_rejected"],
+                    "consumed": resumed["consumed_original_observations"],
+                    "tool_invocations": resumed["tool_invocations"],
+                    "replays": resumed["receipt_replays_without_new_tool_invocation"],
+                    "external_effects": resumed["external_effects"],
+                },
+                {
+                    "old_new_run_rejected": ["mem", "pred"],
+                    "consumed": 24,
+                    "tool_invocations": {"learn": 2, "act": 1},
+                    "replays": 3,
+                    "external_effects": 0,
+                },
+            )
+            self.assertEqual(
+                len(
+                    {
+                        report["parent_pid"],
+                        resumed["pid"],
+                        report["evaluation"]["mem"]["evaluator_pid"],
+                    }
+                ),
+                3,
+            )
+            self.assertEqual(
+                {
+                    name: current["epoch"]
+                    for name, current in resumed["current"].items()
+                },
+                {"mem": 3, "pred": 1},
+            )
+            negative = report["adoption"]["negative_controls"]
+            self.assertEqual(
+                negative,
+                {
+                    "mem:unbound_qualification": True,
+                    "pred:unbound_qualification": True,
+                    "mem:stale_run": "another run has already changed the logical-cell version",
+                    "pred:stale_run": "another run has already changed the logical-cell version",
+                    "mem:consumed_observations_after_rollback": "not enough unused committed observations for an update",
+                },
+            )
+            attempts = report["adoption"]["learn_attempts"]["mem"]
+            self.assertEqual(
+                [row["phase"] for row in attempts],
+                ["invocation", "readback", "settled"],
+            )
+            self.assertEqual(
+                [row["elapsed_ns"] for row in attempts], [attempts[0]["elapsed_ns"]] * 3
+            )
+            self.assertEqual(
+                resumed["receipts"]["act"]["output"]["recorded_local_action"],
+                int(PROTOCOL["fresh_cue"] > 0),
+            )
+            with sqlite3.connect(root / "owner.sqlite") as db:
+                self.assertEqual(
+                    db.execute(
+                        "SELECT count(*) FROM intents WHERE status='pending'"
+                    ).fetchone()[0],
+                    0,
+                )
+                expected_consumed = set()
+                for name in ("mem", "pred"):
+                    evaluation = report["evaluation"][name]
+                    self.assertTrue(evaluation["accepted"])
+                    self.assertLess(
+                        evaluation["candidate_nll"], evaluation["parent_nll"]
+                    )
+                    current = load_model(root, name, "candidate", "fresh:one")
+                    self.assertEqual(
+                        resumed["receipts"][name]["bundle_digest"],
+                        current.bundle.digest(),
+                    )
+                    training = json.loads((root / f"{name}-training.json").read_text())
+                    self.assertEqual(
+                        current.bundle.training_lineage["dataset"],
+                        training["producer_dataset_sha256"],
+                    )
+                    self.assertTrue(training["source_unchanged"])
+                    for row in training["rows"]:
+                        expected_consumed.add((row["partition"], row["request_id"]))
+                        original = db.execute(
+                            "SELECT payload,receipt FROM intents WHERE partition=? AND request=?",
+                            (row["partition"], row["request_id"]),
+                        ).fetchone()
+                        self.assertEqual(
+                            (
+                                row["payload"],
+                                row["payload_sha256"],
+                                row["receipt_sha256"],
+                            ),
+                            (
+                                json.loads(original[0]),
+                                digest(json.loads(original[0])),
+                                digest(json.loads(original[1])),
+                            ),
+                        )
+                    if name == "pred":
+                        self.assertEqual(
+                            current.kernel.optimizer_sha256,
+                            training["training_receipt"]["candidate_optimizer_sha256"],
+                        )
+                self.assertEqual(
+                    set(
+                        db.execute("SELECT partition,request FROM population_consumed")
+                    ),
+                    expected_consumed,
+                )
+            owner = CellOwner(root / "owner.sqlite")
+            try:
+                for run_id, request in (
+                    ("fresh:one", "different:request"),
+                    ("different:run", "fresh"),
+                ):
+                    with self.subTest(run=run_id, request=request):
+                        act = components(root, run_id, "candidate")["act"]
+                        target = partition("act", run_id)
+                        if run_id != "fresh:one":
+                            owner.create(
+                                target, act, budget=BUDGET, total_work_units=TOTAL
+                            )
+                        arguments = {
+                            "action": 1,
+                            "verify_partition": partition("verify", "fresh:one").digest,
+                            "verify_request": "fresh",
+                        }
+                        with self.assertRaises(PendingExecution) as caught:
+                            owner.step(target, act, request, arguments)
+                        self.assertIsInstance(caught.exception.__cause__, CellError)
+                        self.assertEqual(
+                            str(caught.exception.__cause__),
+                            "verification is bound to another action operation",
+                        )
+                with sqlite3.connect(root / "tools.sqlite") as tools:
+                    self.assertEqual(
+                        tools.execute("SELECT count(*) FROM operations").fetchone()[0],
+                        3,
+                    )
+            finally:
+                owner.close()
+
     def exercise_population(self, *, temporal):
         binding = SemanticBinding(*(digest(name) for name in REQUIRED[:5]))
         calls = []
