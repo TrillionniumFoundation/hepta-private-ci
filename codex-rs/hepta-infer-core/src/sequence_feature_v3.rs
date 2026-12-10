@@ -476,7 +476,7 @@ mod tests {
         b = a.clone();
         b.base.input_digest = Digest32::of_bytes(b"changed answer choices");
         assert_ne!(a.digest().expect("a"), b.digest().expect("b"));
-        b = a.clone();
+        b = a;
         b.preprocessing_digest = Digest32::ZERO;
         assert_eq!(b.digest(), Err(SequenceFeatureErrorV3::InvalidIdentity));
     }
@@ -610,7 +610,7 @@ mod tests {
         let mut cache = SequenceFeatureCacheV3::new(1, 100).expect("cache");
         let a = identity("a", FeatureModalityV3::Text);
         let b = identity("b", FeatureModalityV3::Text);
-        cache.insert(1, make(a.clone())).expect("a");
+        cache.insert(1, make(a)).expect("a");
         assert_eq!(
             cache.insert(1, make(b)),
             Err(SequenceFeatureErrorV3::CapacityExceeded)

@@ -94,7 +94,7 @@ fn parse_options() -> anyhow::Result<Options> {
                 .into_string()
                 .map_err(|_| anyhow::anyhow!("authority bundle digest is not UTF-8"))?,
         )
-        .map_err(|error| anyhow::anyhow!(error.to_string()))?;
+        .map_err(|error| anyhow::anyhow!(error))?;
         let (_, verifier) = ProductionAuthorityBundle::load_pinned(&path, &expected_sha256)?;
         Some(verifier)
     } else {
