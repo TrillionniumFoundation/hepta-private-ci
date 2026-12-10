@@ -144,7 +144,10 @@ impl ExternalSessionObservationOwner for FixtureOwner {
     ) -> io::Result<ExternalSessionObservationDisposition> {
         // This mutex protects explicit test-fixture grants through capture. These
         // fixtures do not claim real user consent or any training authority.
-        let mut state = self.state.lock().expect("fixture authorization boundary");
+        let mut state = self
+            .state
+            .lock()
+            .unwrap_or_else(|error| panic!("fixture authorization boundary: {error:?}"));
         assert_eq!(request.codex_home(), self.codex_home);
         assert_eq!(request.metadata_mode(), SessionMetadataMode::Embedded);
         let grant = state.grants[request.canonical_source_path()].clone();
