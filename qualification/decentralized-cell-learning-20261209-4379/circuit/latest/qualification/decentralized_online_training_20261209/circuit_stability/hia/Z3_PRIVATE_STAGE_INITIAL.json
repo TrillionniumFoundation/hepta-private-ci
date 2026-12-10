@@ -1,0 +1,34 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import sys,hashlib,json,os\nfrom pathlib import Path\nraw=sys.stdin.buffer.read(65537)\nassert len(raw)==6023 and hashlib.sha256(raw).hexdigest()=='a129d559d0feffb6dea5b77977959b0b690d7fffd4b1a06282e6cfb01b0a507f'\np=Path('/home/qian/hepta-circuit-stability-0910-20261209-v1/z3-private-preparation-001/prepare_z3_private.py')\np.parent.mkdir(parents=True,exist_ok=False)\nwith p.open('xb') as f:f.write(raw);f.flush();os.fsync(f.fileno())\nassert p.read_bytes()==raw\nprint(json.dumps({'path':str(p),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'downloads':0,'solver_calls':0,'model_calls':0}))\n"
+    ],
+    "created_unix_ms": 1796820196642,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "x230",
+    "id": "1a25ad45d22-e37d-22f30",
+    "idempotency_key": "hepta-row-gain-z3-private-stage-0910-001",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian/.local/state/hepta-runtime-mac-worker/jobs/1a25ad45d22-e37d-22f30",
+    "request_digest": "b1fe375d8f6018d85eeb3e9553774e34739446f9f502b74af048ff4d393414cd",
+    "request_fingerprint": 12825749663774677000,
+    "ssh_target": "x230-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a25ad45d22-e37d-22f30"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a25ad45d22-e37d-22f30"
+  },
+  "local_record_pending": false,
+  "reused": false
+}
