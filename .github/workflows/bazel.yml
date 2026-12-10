@@ -26,7 +26,8 @@ jobs:
     # Hosted macOS runs the full suite with bounded native test parallelism.
     # Intel can exceed 90 minutes while running the unchanged full suite.
     # Allow the job to finish and upload its Bazel diagnostics.
-    timeout-minutes: ${{ matrix.os == 'macos-15-intel' && 150 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
+    # Private Linux cold runs need enough time to finish the same full suite.
+    timeout-minutes: ${{ matrix.os == 'macos-15-intel' && 150 || (matrix.os == 'ubuntu-24.04' && github.repository == 'TrillionniumFoundation/hepta-private-ci') && 120 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -129,9 +130,9 @@ jobs:
             --build_metadata=COMMIT_SHA=${GITHUB_SHA}
           )
           if [[ "${RUNNER_OS}" == "Linux" ]]; then
-            # Bazel's private /tmp need not have trusted socket ancestry.
-            # Keep these fixtures sandboxed, using a short owned directory.
-            linux_socket_tmpdir="$(mktemp -d "${HOME}/.bz.XXXXXX")"
+            # Bazel can replace /tmp, and runner homes need not have protected
+            # ancestry. Keep the short private fixture below system /var/tmp.
+            linux_socket_tmpdir="$(mktemp -d /var/tmp/cbz.XXXXXX)"
             trap 'rmdir -- "$linux_socket_tmpdir"' EXIT
             bazel_test_args+=(
               "--test_env=CODEX_BAZEL_LINUX_SOCKET_TMPDIR=${linux_socket_tmpdir}"
@@ -537,7 +538,7 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   verify-release-build:
-    timeout-minutes: 60
+    timeout-minutes: ${{ matrix.os == 'ubuntu-24.04' && github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || 60 }}
     strategy:
       fail-fast: false
       matrix:
