@@ -2,11 +2,82 @@
 import json
 import re
 import unittest
+from copy import deepcopy
 from fractions import Fraction as F
 from pathlib import Path
+from unittest.mock import patch
 import implementation_contracts as c
 
 BASE=Path(__file__).resolve().parent
+class PendingSourceProfileTests(unittest.TestCase):
+    def profiles(self):
+        return c.read_json(BASE / 'IMPLEMENTATION_PROFILES.json')
+
+    def assert_profile_rejected(self, profiles, message):
+        read = c.read_json
+        def substituted(path):
+            return profiles if path == BASE / 'IMPLEMENTATION_PROFILES.json' else read(path)
+        with patch.object(c, 'read_json', side_effect=substituted):
+            with self.assertRaisesRegex(c.Invalid, message):
+                c.verify_bundle(c.ROOT)
+
+    def test_current_pending_source_profiles_are_not_product_evidence(self):
+        report = c.verify_bundle(c.ROOT)
+        self.assertFalse(report['nativeProductTestsExecuted'])
+        self.assertFalse(report['independentReview'])
+        self.assertFalse(report['allGapsClosed'])
+
+    def test_pending_state_cannot_be_borrowed_by_another_module(self):
+        for owner in ('kernel.operations', 'neuron.runtime'):
+            profiles = self.profiles()
+            source = next(row for row in profiles['modules'] if row['module'] == owner)
+            other = next(row for row in profiles['modules'] if row['module'] == 'platform.types')
+            other['implementationState'] = source['implementationState']
+            with self.subTest(owner=owner):
+                self.assert_profile_rejected(profiles, 'platform.types: false source or deployment closure')
+
+    def test_pending_state_rejects_product_and_deployment_claims(self):
+        for owner in ('kernel.operations', 'neuron.runtime'):
+            for field in ('productTestsExecuted', 'deploymentQualified'):
+                for value in (True, 'false', 0):
+                    profiles = self.profiles()
+                    row = next(row for row in profiles['modules'] if row['module'] == owner)
+                    row[field] = value
+                    with self.subTest(owner=owner, field=field, value=value):
+                        self.assert_profile_rejected(profiles, 'false source or deployment closure')
+            profiles = self.profiles()
+            row = next(row for row in profiles['modules'] if row['module'] == owner)
+            row['productionImplementation'] = True
+            with self.subTest(owner=owner, field='productionImplementation'):
+                self.assert_profile_rejected(profiles, 'cannot claim execution authority')
+
+    def test_pending_state_rejects_activated_or_qualified_mapping(self):
+        read = c.read_json
+        mutations = [
+            ('productionImplementation', None, True),
+            ('claimBoundary', 'productExecutionProved', True),
+            ('claimBoundary', 'activation', True),
+            ('claimBoundary', 'release', True),
+            ('claimBoundary', 'independentAcceptance', True),
+            ('productCallerState', None, 'activated'),
+            ('productionWriterState', None, 'activated'),
+        ]
+        for owner in ('kernel.operations', 'neuron.runtime'):
+            path = c.ROOT / 'docs/modules' / owner / 'IMPLEMENTATION_MAP.json'
+            original = read(path)
+            for field, nested, value in mutations:
+                mapping = deepcopy(original)
+                if nested is None:
+                    mapping[field] = value
+                else:
+                    mapping[field][nested] = value
+                def substituted(candidate):
+                    return mapping if candidate == path else read(candidate)
+                with self.subTest(owner=owner, field=field, nested=nested):
+                    with patch.object(c, 'read_json', side_effect=substituted):
+                        with self.assertRaisesRegex(c.Invalid, 'cannot grant product/activation authority'):
+                            c.verify_repository(c.ROOT)
+
 class NumericTests(unittest.TestCase):
     def test_signed_half_ties(self):
         self.assertEqual([c.rescale(v,2,1) for v in (5,7,-5,-7)],[2,4,-2,-4])
