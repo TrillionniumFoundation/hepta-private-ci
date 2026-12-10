@@ -54,8 +54,11 @@ pub enum CompactionCoordinatorErrorV2 {
 pub struct CompactionPublicationMetricsV2 {
     pub payload_bytes: u64,
     pub durable_archive_bytes: u64,
+    /// Legacy name for the modeled byte copies, not measured process I/O.
     pub observed_clone_bytes: u64,
+    /// Legacy name for modeled work; not an instrumented hash count.
     pub observed_content_hashes: u32,
+    /// Wall time of the durable publish call, excluding request preparation.
     pub publish_latency_micros: u64,
 }
 
@@ -79,7 +82,9 @@ pub struct CompactionPublicationReceiptV2 {
 pub struct CompactionReopenMetricsV2 {
     pub payload_bytes: u64,
     pub durable_archive_bytes: u64,
+    /// Legacy name for modeled work; not an instrumented hash count.
     pub observed_content_hashes: u32,
+    /// Wall time for reconstruction after the durable selection was read.
     pub reopen_latency_micros: u64,
 }
 
