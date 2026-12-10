@@ -300,21 +300,22 @@ async fn unsupported_system_bwrap_falls_back_to_bundled_bwrap() {
 
     // The Bazel binary is pinned to the digest of the accompanying Bazel
     // artifact, not the independently installed host tool.
-    let bundled_bwrap = match option_env!("CARGO_BIN_EXE_bwrap") {
-        Some(path) => std::fs::canonicalize(path).expect("locate Bazel bubblewrap artifact"),
-        None => {
-            if option_env!("CODEX_BWRAP_SHA256")
-                .is_some_and(|digest| digest.chars().any(|character| character != '0'))
-            {
-                eprintln!("skipping fallback test: the pinned release bundle is unavailable");
-                return;
-            }
-            let Some(system_bwrap) = codex_sandboxing::find_system_bwrap_in_path() else {
-                eprintln!("skipping fallback test: no system bubblewrap is available");
-                return;
-            };
-            system_bwrap
+    let bundled_bwrap = if std::env::var_os("CARGO_BIN_EXE_bwrap").is_some() {
+        let path = codex_utils_cargo_bin::cargo_bin("bwrap").expect("resolve Bazel bubblewrap");
+        path.canonicalize()
+            .expect("locate Bazel bubblewrap artifact")
+    } else {
+        if option_env!("CODEX_BWRAP_SHA256")
+            .is_some_and(|digest| digest.chars().any(|character| character != '0'))
+        {
+            eprintln!("skipping fallback test: the pinned release bundle is unavailable");
+            return;
         }
+        let Some(system_bwrap) = codex_sandboxing::find_system_bwrap_in_path() else {
+            eprintln!("skipping fallback test: no system bubblewrap is available");
+            return;
+        };
+        system_bwrap
     };
 
     let tempdir = tempfile::tempdir().expect("create isolated sandbox installation");
