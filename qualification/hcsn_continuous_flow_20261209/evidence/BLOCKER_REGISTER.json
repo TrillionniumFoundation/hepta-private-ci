@@ -1,0 +1,143 @@
+{
+  "audited_main": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+  "all_original_goals_closed": false,
+  "entries": [
+    {
+      "id": "B01",
+      "blocker": "主线内容身份与相关历史线审计",
+      "status": "限定范围已闭合",
+      "evidence": "11,653个文件对象全匹配；任务相关系列深入核对",
+      "remaining_acceptance": "全历史分支逐行正确性不在已完成声明内",
+      "source_path": "evidence/repository_audit_summary.json"
+    },
+    {
+      "id": "B02",
+      "blocker": "原HX与再生通道属于同一生成元",
+      "status": "条件式构造已闭合",
+      "evidence": "固定半线、原收益与边界下，U=E+H(sE(a)-K)/rho，N=H/rho；匹配K=sE(a)",
+      "remaining_acceptance": "任意K的全局QVI、任意力改变drift后的自洽价格仍需另推",
+      "source_path": "math/hx_same_generator_reset_review_v4.md"
+    },
+    {
+      "id": "B03",
+      "blocker": "原价格贴边相消和固定V几何误差",
+      "status": "预定数值域已闭合",
+      "evidence": "v4 138 case/1242参数比较通过，保留旧失败与17个真负值",
+      "remaining_acceptance": "扩展输入域须新的精度与成本验证；当前为标量高精度参考",
+      "source_path": "evidence/hx_price_gradient_v4_summary.json"
+    },
+    {
+      "id": "B04",
+      "blocker": "HX停止边界全局可行域",
+      "status": "开放，已建立反例与部分域",
+      "evidence": "必要条件、保守充分域、未判定域分开；负equity根未clip",
+      "remaining_acceptance": "建立拟学习参数族的全局可行性及域保持参数化",
+      "source_path": "notes/hx_admissibility_and_splice_review.md"
+    },
+    {
+      "id": "B05",
+      "blocker": "HX单cell完整参数与活动导数",
+      "status": "正margin常系数范围已闭合",
+      "evidence": "21标量模式与42活动点通过；九金融参数及a/tau/input/K语义明确",
+      "remaining_acceptance": "跨阈值初始原子、非平稳episode内控制和多层任务训练尚未实现",
+      "source_path": "math/hx_regenerative_cell/FINDINGS.zh-CN.md"
+    },
+    {
+      "id": "B06",
+      "blocker": "仅价值或仅静态b的可辨识性",
+      "status": "结构问题已判明",
+      "evidence": "匹配族U_a=U_tau=0；固定金融参数b与初始V无关",
+      "remaining_acceptance": "在实际网络中接入风险/通量/margin或条件化参数，并验证任务信号",
+      "source_path": "math/hx_regenerative_cell/FINDINGS.zh-CN.md"
+    },
+    {
+      "id": "B07",
+      "blocker": "连续不应期的全出生历史导数",
+      "status": "固定半线范围已闭合",
+      "evidence": "28输入的五方向与80位oracle吻合；保留漏birth负控",
+      "remaining_acceptance": "可学习离散FIFO和任意时变域需要相容插值及连续极限",
+      "source_path": "math/finite_renewal/THEORY.md"
+    },
+    {
+      "id": "B08",
+      "blocker": "移动双壁的六物理参数flux导数",
+      "status": "规定边界范围已闭合",
+      "evidence": "Colab19/19；完整再生、独立谱/像核、JVP/adjoint检查",
+      "remaining_acceptance": "同一闭环模型的读出、控制器与全部物理参数链仍需集成",
+      "source_path": "learnable_dynamics/THEORY.md"
+    },
+    {
+      "id": "B09",
+      "blocker": "反射模型的六物理参数读出链",
+      "status": "解析读出范围已闭合",
+      "evidence": "v2 8991/8991，原27失败保留；age/release/ALE完整",
+      "remaining_acceptance": "反射population轨迹和age质量本身的全参数切向仍待实现",
+      "source_path": "evidence/reflected_channel_parameter_jvp_v2_summary.json"
+    },
+    {
+      "id": "B10",
+      "blocker": "任意零延迟正反馈都全局正则",
+      "status": "一般命题已有反例",
+      "evidence": "旧分支有集中发放反例；正延迟与有界反馈有相应局部/有限时域结果",
+      "remaining_acceptance": "选择满足已证条件的模型；不能继续沿用已被反例否定的全称断言",
+      "source_path": "notes/hcsn_model_composition_review.md"
+    },
+    {
+      "id": "B11",
+      "blocker": "任意初态的有限矩精确闭合",
+      "status": "一般命题已有反例",
+      "evidence": "不同分布可共享有限矩却产生不同未来发放流",
+      "remaining_acceptance": "发展带误差界的谱/相位型/密度压缩，而非声称一般精确低维闭合",
+      "source_path": "notes/hcsn_model_composition_review.md"
+    },
+    {
+      "id": "B12",
+      "blocker": "公平同目标CE分类头质量",
+      "status": "18格及原生回归已完成",
+      "evidence": "三solver全收敛；validation选择H48=3306/3498,H96=3319/3498",
+      "remaining_acceptance": "质量来自冻结旧PenPhase特征；不归给尚未用于该任务的新cell",
+      "source_path": "evidence/ce_v2_independent_fit_audit.json"
+    },
+    {
+      "id": "B13",
+      "blocker": "解析头求解速度是否可复现",
+      "status": "固定48次配对范围已闭合",
+      "evidence": "全48收敛且同各自原F64/F32；24对CPU B/A GM1.12004628",
+      "remaining_acceptance": "共享CPU和小固定头；隐藏参数/总训练时间仍须同质量比较",
+      "source_path": "evidence/PAIRED_SCIENTIFIC_SUMMARY_SANITIZED.json"
+    },
+    {
+      "id": "B14",
+      "blocker": "全网络与编码器任务收益",
+      "status": "开放",
+      "evidence": "已有真实音频、边界网络、原生推理及负/正实验；部分强基线更优",
+      "remaining_acceptance": "同一完整模型上做机制消融、现代强基线及到达相同质量的时间曲线",
+      "source_path": "notes/HCSN_VARIABLE_PROJECTION_NEXT_STEP.md"
+    },
+    {
+      "id": "B15",
+      "blocker": "所有可训练参数免BP",
+      "status": "受限架构可证，一般目标开放",
+      "evidence": "固定首达字典+线性组合可一次ridge解且有经典稠密性",
+      "remaining_acceptance": "高维字典规模、条件数、学到有效表征、在线retention仍需实测",
+      "source_path": "notes/HCSN_ANALYTIC_DICTIONARY_APPROXIMATION.md"
+    },
+    {
+      "id": "B16",
+      "blocker": "全模态大模型与规模/能耗优势",
+      "status": "开放",
+      "evidence": "有stem/encoder/runtime接口及小型多模态实验资产",
+      "remaining_acceptance": "预训练、跨模态生成、检索/记忆、规模规律和同设备能耗验证",
+      "source_path": "REPRODUCE.md"
+    },
+    {
+      "id": "B17",
+      "blocker": "新数学内核的生产集成",
+      "status": "开放",
+      "evidence": "旧QVI/Rust/Agentd链已存在；本轮新参考内核可复现",
+      "remaining_acceptance": "矢量化/GPU、Rust物化、参数域守恒、端到端回归及性能验收",
+      "source_path": "REPRODUCE.md"
+    }
+  ],
+  "scope_rule": "Closed means only the stated mathematical domain or fixed experiment; no aggregate completion percentage."
+}
