@@ -11,7 +11,7 @@ use anyhow::Context;
 use anyhow::Result;
 use app_test_support::MockResponsesConfig;
 use app_test_support::TestAppServer;
-use app_test_support::create_command_execution_sse_response;
+use app_test_support::create_escalated_command_execution_sse_response;
 use app_test_support::create_final_assistant_message_sse_response;
 use app_test_support::create_mock_responses_server_sequence_unchecked;
 use codex_app_server_protocol::ClientRequest;
@@ -369,6 +369,15 @@ async fn cold_sigkill_recovery_preserves_turn_and_deduplicates_stable_queue_inpu
 
 #[tokio::test]
 async fn cold_resume_explicit_workspace_roots_override_is_fail_closed_for_recovery() -> Result<()> {
+    check_cold_resume_workspace_root_override(/*raw_override*/ false).await
+}
+
+#[tokio::test]
+async fn cold_resume_raw_workspace_roots_override_is_fail_closed_for_recovery() -> Result<()> {
+    check_cold_resume_workspace_root_override(/*raw_override*/ true).await
+}
+
+async fn check_cold_resume_workspace_root_override(raw_override: bool) -> Result<()> {
     skip_if_remote!(
         Ok(()),
         "kills a host-local app-server child before testing recovery context drift"
@@ -415,13 +424,51 @@ async fn cold_resume_explicit_workspace_roots_override_is_fail_closed_for_recove
         .without_managed_config()
         .build_initialized_with_timeout(STARTUP_TIMEOUT)
         .await?;
-    let resume_id = restarted
-        .send_thread_resume_request(ThreadResumeParams {
-            thread_id: thread_id.clone(),
-            runtime_workspace_roots: Some(vec![override_root.clone()]),
-            ..Default::default()
-        })
-        .await?;
+    let mut resume = ThreadResumeParams {
+        thread_id: thread_id.clone(),
+        ..Default::default()
+    };
+    if raw_override {
+        const INVALID_PARAMS: i64 = -32602;
+        for (workspace_roots, typed, expected_error) in [
+            (
+                serde_json::json!("not-an-array"),
+                None,
+                "invalid `workspace_roots` config override",
+            ),
+            (
+                serde_json::json!([override_root]),
+                Some(original_runtime_workspace_roots.clone()),
+                "conflicting `runtimeWorkspaceRoots` and `workspace_roots` overrides",
+            ),
+        ] {
+            let request_id = restarted
+                .send_thread_resume_request(ThreadResumeParams {
+                    thread_id: thread_id.clone(),
+                    runtime_workspace_roots: typed,
+                    config: Some(HashMap::from([(
+                        "workspace_roots".to_string(),
+                        workspace_roots,
+                    )])),
+                    ..Default::default()
+                })
+                .await?;
+            let error = timeout(
+                READ_TIMEOUT,
+                restarted.read_stream_until_error_message(RequestId::Integer(request_id)),
+            )
+            .await??;
+            assert_eq!(error.error.code, INVALID_PARAMS);
+            assert!(error.error.message.contains(expected_error));
+        }
+        resume.config = Some(HashMap::from([(
+            "workspace_roots".to_string(),
+            serde_json::json!([override_root]),
+        )]));
+    } else {
+        resume.runtime_workspace_roots = Some(vec![override_root.clone()]);
+    }
+    let resume_id = restarted.send_thread_resume_request(resume).await?;
     let resumed: ThreadResumeResponse =
         timeout(READ_TIMEOUT, restarted.read_response(resume_id)).await??;
     assert_eq!(
@@ -976,7 +1023,8 @@ async fn model_requests(server: &MockServer) -> Result<Vec<wiremock::Request>> {
 }
 
 fn blocked_turn_response(call_id: &str) -> Result<String> {
-    create_command_execution_sse_response(
+    // An explicit escalation keeps this fixture approval-blocked under on-request.
+    create_escalated_command_execution_sse_response(
         vec![
             "python3".to_string(),
             "-c".to_string(),
