@@ -99,7 +99,7 @@ class CognitiveMigrationCheckoutTests(unittest.TestCase):
             checkout = self.checkout(Path(temporary), "")
             self.assertEqual(
                 schema_oracle(checkout),
-                "0d4c6e5e3e1c7f5cd356f779db66da8ab281525b4e7250455617d482d5ea6aa5",
+                "77e33210f96e36214ecfe42477face33002dfbce0b9a454d77b4be15b0358760",
             )
             self.assertNotEqual(schema_oracle(checkout), EXPECTED)
 

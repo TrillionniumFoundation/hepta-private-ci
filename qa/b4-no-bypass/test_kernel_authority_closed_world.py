@@ -3,10 +3,13 @@ from __future__ import annotations
 import importlib.util
 import json
 import re
+import shutil
 import sys
+import tempfile
 import tomllib
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -49,24 +52,93 @@ class KernelAuthorityClosedWorldTests(unittest.TestCase):
         )
 
     def public_methods(self, source_path: str, type_name: str) -> set[str]:
-        code = self.lexical_code(source_path)
-        match = re.search(rf"\bimpl\s+{re.escape(type_name)}\s*\{{", code)
-        self.assertIsNotNone(match, f"missing impl block for {type_name}")
-        assert match is not None
-        brace = code.find("{", match.start())
-        end = CALLER_PROOF._matching_delimiter(code, brace, "{", "}")
-        self.assertIsNotNone(end, f"unbalanced impl block for {type_name}")
-        assert end is not None
-        block = code[brace + 1 : end]
+        definition = ROOT / source_path
+        self.assertTrue(definition.is_file(), f"missing type source: {source_path}")
+        crate = next(
+            (
+                parent
+                for parent in definition.parents
+                if (parent / "Cargo.toml").is_file()
+            ),
+            None,
+        )
+        self.assertIsNotNone(crate, f"missing owning crate for {type_name}")
+        assert crate is not None
         methods: set[str] = set()
-        for method in re.finditer(
-            r"\bpub\s+(?:async\s+)?fn\s+([A-Za-z_][A-Za-z0-9_]*)", block
-        ):
-            prefix = block[: method.start()]
-            depth = prefix.count("{") - prefix.count("}")
-            if depth == 0:
-                methods.add(method.group(1))
+        found_impl = False
+        # An inherent impl may live in another production module or a later
+        # block. Classify all of them instead of silently truncating the API.
+        for path in sorted((crate / "src").rglob("*.rs")):
+            code = self.lexical_code(path.relative_to(ROOT).as_posix())
+            for match in re.finditer(rf"\bimpl\s+{re.escape(type_name)}\s*\{{", code):
+                found_impl = True
+                brace = code.find("{", match.start())
+                end = CALLER_PROOF._matching_delimiter(code, brace, "{", "}")
+                self.assertIsNotNone(end, f"unbalanced impl block for {type_name}")
+                assert end is not None
+                block = code[brace + 1 : end]
+                for method in re.finditer(
+                    r"\bpub\s+(?:async\s+)?fn\s+([A-Za-z_][A-Za-z0-9_]*)", block
+                ):
+                    prefix = block[: method.start()]
+                    depth = prefix.count("{") - prefix.count("}")
+                    if depth == 0:
+                        methods.add(method.group(1))
+        self.assertTrue(found_impl, f"missing impl block for {type_name}")
         return methods
+
+    def assert_public_methods_registered(
+        self, source_path: str, type_name: str, expected: set[str]
+    ) -> None:
+        self.assertEqual(
+            self.public_methods(source_path, type_name),
+            expected,
+            f"{type_name}: public method classification drifted",
+        )
+
+    def test_unknown_method_in_later_or_split_impl_is_rejected(self) -> None:
+        row = next(
+            row
+            for row in self.data()["types"]
+            if row["typeName"] == "FinalUseAuthority"
+        )
+        expected = set(row["privilegedMethods"]) | set(row["nonPrivilegedMethods"])
+        relative_crate = Path("codex-rs/hepta-contracts")
+        original_crate = ROOT / relative_crate
+        for location in ("later_block", "separate_module"):
+            with (
+                self.subTest(location=location),
+                tempfile.TemporaryDirectory() as temporary,
+            ):
+                fixture_root = Path(temporary)
+                fixture_crate = fixture_root / relative_crate
+                shutil.copytree(original_crate / "src", fixture_crate / "src")
+                shutil.copyfile(
+                    original_crate / "Cargo.toml", fixture_crate / "Cargo.toml"
+                )
+                with patch.object(sys.modules[__name__], "ROOT", fixture_root):
+                    self.assert_public_methods_registered(
+                        row["sourcePath"], row["typeName"], expected
+                    )
+                    definition = fixture_root / row["sourcePath"]
+                    unknown_impl = "\nimpl FinalUseAuthority { pub fn unreviewed_public_entry(&self) {} }\n"
+                    if location == "later_block":
+                        with definition.open("a") as handle:
+                            handle.write(unknown_impl)
+                    else:
+                        (fixture_crate / "src/unreviewed_extension.rs").write_text(
+                            "use super::FinalUseAuthority;\n" + unknown_impl
+                        )
+                        with definition.open("a") as handle:
+                            handle.write(
+                                '\n#[path = "unreviewed_extension.rs"] mod unreviewed_extension;\n'
+                            )
+                    with self.assertRaisesRegex(
+                        AssertionError, "classification drifted"
+                    ):
+                        self.assert_public_methods_registered(
+                            row["sourcePath"], row["typeName"], expected
+                        )
 
     def public_free_functions(self, source_path: str) -> set[str]:
         code = self.lexical_code(source_path)
@@ -80,7 +152,9 @@ class KernelAuthorityClosedWorldTests(unittest.TestCase):
                 functions.add(function.group(1))
         return functions
 
-    def test_every_public_authority_free_function_is_explicitly_classified(self) -> None:
+    def test_every_public_authority_free_function_is_explicitly_classified(
+        self,
+    ) -> None:
         data = self.data()
         rows = data.get("freeFunctions")
         self.assertIsInstance(rows, list)
@@ -92,7 +166,9 @@ class KernelAuthorityClosedWorldTests(unittest.TestCase):
             assert isinstance(row, dict)
             source_path = str(row["sourcePath"])
             self.assertNotIn(
-                source_path, seen_paths, f"duplicate free-function policy: {source_path}"
+                source_path,
+                seen_paths,
+                f"duplicate free-function policy: {source_path}",
             )
             seen_paths.add(source_path)
             privileged = row.get("privilegedFunctions")
@@ -131,7 +207,9 @@ class KernelAuthorityClosedWorldTests(unittest.TestCase):
             self.assertIsInstance(row, dict)
             assert isinstance(row, dict)
             type_name = str(row["typeName"])
-            self.assertNotIn(type_name, seen_types, f"duplicate type policy: {type_name}")
+            self.assertNotIn(
+                type_name, seen_types, f"duplicate type policy: {type_name}"
+            )
             seen_types.add(type_name)
             privileged = row.get("privilegedMethods")
             non_privileged = row.get("nonPrivilegedMethods")
@@ -151,14 +229,15 @@ class KernelAuthorityClosedWorldTests(unittest.TestCase):
                     boundary_ids,
                     f"{type_name}::{method}: missing canonical privileged boundary",
                 )
-            observed = self.public_methods(str(row["sourcePath"]), type_name)
-            self.assertEqual(
-                observed,
+            self.assert_public_methods_registered(
+                str(row["sourcePath"]),
+                type_name,
                 privileged_methods | non_privileged_methods,
-                f"{type_name}: public method classification drifted",
             )
 
-    def test_canonical_kernel_authority_inventory_is_declared_in_callers_manifest(self) -> None:
+    def test_canonical_kernel_authority_inventory_is_declared_in_callers_manifest(
+        self,
+    ) -> None:
         data = tomllib.loads(MANIFEST.read_text(encoding="utf-8"))
         declared_rows = data.get("boundary")
         self.assertIsInstance(declared_rows, list)
