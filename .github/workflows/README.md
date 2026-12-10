@@ -4,18 +4,26 @@ The workflows in this directory are split so that pull requests get fast, review
 
 ## Pull Requests
 
-- Required checks run against GitHub's synthetic merge commit, not the pull
-  request head alone. This includes changes already on `main` and catches
-  conflicts before they reach the branch.
+- `blocking-ci.yml` selects scope at the exact pull request head. Its scoped
+  Hepta native tests also run at that source head, so their result does not
+  establish that a merge with a later `main` has been tested.
+- Full-repository Bazel and Cargo checks use GitHub's synthetic merge checkout.
+  Deep Hepta qualifications that require both source and merge identities
+  construct a separate merge candidate with `hepta-synthetic-merge`.
 - `bazel.yml` is the main pre-merge verification path for Rust code.
   It runs Bazel `test` and Bazel `clippy` on the supported Bazel targets,
   including the generated Rust test binaries needed to lint inline `#[cfg(test)]`
   code.
 - `rust-ci.yml` keeps the Cargo-native PR checks intentionally small:
+  - Cargo workspace manifest validation
   - `cargo fmt --check`
   - `cargo shear`
-  - `argument-comment-lint` on Linux, macOS, and Windows
+  - Rust benchmark smoke tests
   - `tools/argument-comment-lint` package tests when the lint or its workflow wiring changes
+
+Canonical branch policy rejects concrete references matching deprecated branch
+patterns, including commands that would recreate an old integration branch.
+Completed one-time consolidation workflows are not retained as live automation.
 
 ## Post-Merge On `main`
 
