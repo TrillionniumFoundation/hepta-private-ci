@@ -15,6 +15,20 @@ pub(super) fn signed_fixture() -> (
             candidate_id: id("abstain"),
             support_digest: digest("abstain-support"),
         });
+    let intuition = &mut value.inputs.intuition_request;
+    let mut abstain = intuition.candidates[0].clone();
+    abstain.candidate_id = id("abstain");
+    abstain.utility = FixedQ32::ZERO;
+    abstain.support_digest = digest("abstain-support");
+    intuition.candidates.push(abstain);
+    intuition.completeness.candidate_set_digest =
+        canonical_candidate_set_digest_v1(&intuition.candidates)
+            .expect("complete candidate digest");
+    intuition.completeness.canonical_order_digest =
+        canonical_candidate_order_digest_v1(&intuition.candidates)
+            .expect("complete candidate order");
+    intuition.completeness.candidate_count =
+        u32::try_from(intuition.candidates.len()).expect("candidate count");
     let key = SigningKey::from_bytes(&[47; 32]);
     for owner in &mut value.owners {
         if owner.owner_id.as_str() == "learning.eval" {
