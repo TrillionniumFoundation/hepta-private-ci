@@ -10,9 +10,9 @@
 | V2 provider closure | **incomplete** | Core enforces the exact encoded-body callback, while the explicit developer-payload runtime has its own identity and lifecycle. A host-pinned authority, qualified concrete tokenizer and sole-path full-request preparation/terminal composition remain open. |
 | Current-head qualification | **absent** | No immutable qualification receipt for the exact branch head may be claimed before the qualification workflow completes. |
 
-- Manifest SHA-256: `9c7bf80bdae98699c312569a922ea984f74f8c7cebb002a763b640c9c90c2621`
-- Source fingerprint SHA-256: `dec9877847d9c412751b37baa0ae37a12a4ddc644f03acf4c6ece14a67fc14c4`
-- Source objects in fingerprint: `108`
+- Manifest SHA-256: `62e32451fe28f69fd9b214a42fff42d53b19b1d5d13ddfbedee2d543cde4ee0d`
+- Source fingerprint SHA-256: `0099685c9fee6fe8f8ecc25753dd23669fea4cbb387c65aebdf16d462e52b5cb`
+- Source objects in fingerprint: `111`
 - Work package: `CTX-1-CONTEXT-COMPILER` / `integration_in_progress`
 
 ## Actual product callers
