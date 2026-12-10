@@ -1,0 +1,154 @@
+{
+  "schema": "hepta-semantic-circuit-independent-source-and-record-review-v1",
+  "reviewed_at": "2026-12-10T08:08:52.186842+00:00",
+  "review_scope": "Read-only source, archived input and retained execution output. No imports of slots/evaluate, no replay, no new probes, no semantic grading.",
+  "files": [
+    {
+      "path": "slots.py",
+      "bytes": 4674,
+      "sha256": "53295b1c5c9d7b64e35b02f43106a77f603bb5d34372cea674369acdd6dd3591"
+    },
+    {
+      "path": "evaluate.py",
+      "bytes": 7413,
+      "sha256": "63b962a0f98400be8834dc64e25078eaf148319b613ca7ea48ee84cca6b5bd7c"
+    },
+    {
+      "path": "PROTOCOL.json",
+      "bytes": 1910,
+      "sha256": "da96636bd269bf5d63875366a688a96c201974b5f2e873d74221b3342a4de913"
+    },
+    {
+      "path": "EXECUTION.json",
+      "bytes": 836,
+      "sha256": "91261df92e62a41a83b2a7a7c546506f84b0762a5ddcad9c7fc7e1f927e09155"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 15388,
+      "sha256": "35a2826ffb17687bdbefb5521ce3afd3734bb08eccf2b6dfe043ff94fbdc293e"
+    },
+    {
+      "path": "STDERR.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "input_archive_member": "action_edit/study_artifacts.tar.xz:frozen_inputs/dataset.json",
+  "input_sha256": "f2747bda8f716d4ad374aa83b16dbbefb97dfc6efb93cfc391a3faa6399b77c1",
+  "input_bytes": 681010,
+  "observation_digests_matched": 16,
+  "distinct_observation_digests": 16,
+  "initial_action_budget_and_controller_checked": 16,
+  "controller_rule": "A separate deterministic controller runs E after every patch and F only after an actual public pass on the current revision. When the model is queried, choose exactly one patch A, B, C, or D. Failed tests remain visible and the six-action total budget includes both controller and model actions.",
+  "fit_observations": 8,
+  "exposed_select_observations": 8,
+  "select_indices_with_fit_contract_text_overlap_zero_based": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "reported_fit_offline_candidate_probes": 32,
+  "reported_fit_public_cases": 64,
+  "reported_only_unique_pass_fit_sources": 8,
+  "retained_arm_metrics_recounted_without_execution": {
+    "whole": {
+      "attempted": 5,
+      "public_pass": 5,
+      "abstained": 3,
+      "reported_public_case_checks": 10,
+      "reported_relabeling_assertions": 192,
+      "select_indices_with_action": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "factorized": {
+      "attempted": 6,
+      "public_pass": 6,
+      "abstained": 2,
+      "reported_public_case_checks": 12,
+      "reported_relabeling_assertions": 192,
+      "select_indices_with_action": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "shared": {
+      "attempted": 8,
+      "public_pass": 8,
+      "abstained": 0,
+      "reported_public_case_checks": 16,
+      "reported_relabeling_assertions": 192,
+      "select_indices_with_action": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  },
+  "retained_total_select_public_case_checks": 38,
+  "retained_relabel_assertion_count": 576,
+  "retained_active_weight_retraction_checks": 8,
+  "retained_changed_choices_for_each_removal": [
+    0,
+    2,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "pregrade_digest_reconstructed_from_retained_choices": "1cb0e667cc3d8a1f43e1f04b7046eebb59902960cf23393a1457383d6968c6db",
+  "frozen_digest_reconstructed_from_retained_snapshot": "fe418dbc25c2491cb08138f1e406f9239ce7bd872aae3410cd01b7cc1cfe297d",
+  "scope_findings": [
+    {
+      "topic": "select score flow",
+      "finding": "No select grade, historical success, prior expert outcome, public test input/expected, schema, or label position is used as a score feature in Circuit.choose. visible supplies the contract and four replacement texts. All 24 choices are made before select run_public. Earlier fit labels do come from public expected outputs and are supervision, not user trajectory evidence."
+    },
+    {
+      "topic": "visibility vs prospective blindness",
+      "finding": "The evaluator process reads the entire historical dataset including previously exposed select rows and public expected outputs. Handwritten task grammar/role topology were specified with this task family known. This is source-level separation, not a blinded independent evaluator or prospective held-out generalization. In-process digest sealing is not an external timestamp or a cryptographically isolated commitment."
+    },
+    {
+      "topic": "original six-action budget",
+      "finding": "All entries begin with six actions remaining. The original controller runs E after each patch and submits F only after a pass. Four patch+test probes require at least eight actions before submission and conflict with stopping on a pass. Under six actions, at most three patch+test pairs fit; at most two such pairs can precede a submitted F. Actual original submissions here are zero. A successful one-choice public check could fit as patch,E,F, but this script did not execute that official rollout or hidden grader."
+    },
+    {
+      "topic": "coverage, not observed conditional accuracy gain",
+      "finding": "All attempted choices passed the two stored public cases: 5/5, 6/6, 8/8. The 5/8, 6/8 and 8/8 comparison treats abstention as no successful choice. Relative to whole, factorization newly covers select index 2 (unique recombination); endpoint sharing adds indices 0 and 1 (unseen upper include). Select index 3 and all four SQL contract strings already occur in fit. SQL normalization deliberately abstracts table suffixes."
+    },
+    {
+      "topic": "handwritten structure and semantic evaluator",
+      "finding": "The two Python repair templates are interpreted by handwritten logic after patch_semantics parsing, not run as arbitrary Python. The same parser feeds admission and choice semantics; shared parser assumptions are not an independent implementation check. SQL is executed on fresh in-memory SQLite over the pinned schema. No parser-learning, topology-discovery or native Cell/HIA execution is demonstrated."
+    },
+    {
+      "topic": "controls and state",
+      "finding": "The 576 reported checks are 24 content relabelings × 8 rows × 3 arms, not extra tasks. Retractions check nonzero active integer counts against fresh rebuilding and selected actions; zero-valued Counter keys and roster entries may remain. This is neither physical deletion nor cross-owner revocation. The final frozen digest check hashes the previously copied snapshot, not a fresh model.active() for every arm; choose is read-only by source inspection, and the shared arm is actively checked after restoration."
+    },
+    {
+      "topic": "noncomparable binary oracle",
+      "finding": "The earlier oracle is over the outcomes of two fixed experts. Here action choices are four implementation patches, trained with additional offline public probes and scored only on visible tests. The 8/8 public result is not evidence that a binary-expert oracle was exceeded under the same action, information or evaluator contract."
+    }
+  ],
+  "new_evaluator_invocations": 0,
+  "new_teacher_or_model_calls": 0,
+  "new_native_or_hidden_grader_calls": 0,
+  "new_task_episodes": 0,
+  "status": "PASS_SCOPED_SOURCE_AND_RECORD_REVIEW_WITH_EXPLICIT_LIMITS"
+}
