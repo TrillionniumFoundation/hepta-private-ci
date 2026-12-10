@@ -177,6 +177,9 @@ not accepted as proof of the final provider request token count.
 
 ### Proof namespaces
 
+The canonical IMPLEMENTATION_MAP.json retains the repository-wide inventory schema.
+CONTRACT_MAP.json records the component-specific proof contracts and source identities.
+
 {render_proof_namespaces(manifest)}
 
 These contracts are not interchangeable aliases. The explicit developer-payload mode does not
@@ -184,6 +187,11 @@ claim complete provider-request coverage. Cargo and Bazel both compile the same 
 extension entry; the unchanged prior runtime remains in its private compatibility module.
 
 ## 3. Authoritative source locations
+
+The canonical operation inventory remains in IMPLEMENTATION_MAP.json, maintained by
+scripts/hepta-implementation-maps.py. This generator owns CONTRACT_MAP.json, which records
+the distinct proof contracts, caller bindings, source fingerprint and partial product boundary.
+Neither map issues execution or activation authority.
 
 {roots}
 
@@ -313,11 +321,11 @@ command succeeded.
 """
 
 
-def implementation_map(manifest: dict[str, Any], digest: str) -> dict[str, Any]:
+def contract_map(manifest: dict[str, Any], digest: str) -> dict[str, Any]:
     anchor = source_anchor(manifest)
     return {
-        "schema": "hepta.module-implementation-map.v3",
-        "schemaVersion": 3,
+        "schema": "hepta.context-compiler-contract-map.v1",
+        "schemaVersion": 1,
         "module": manifest["module"],
         "productionImplementation": manifest["productionImplementation"],
         "sourceBase": {
@@ -480,6 +488,9 @@ V2 terminal receipt are not yet both resolved inside the same provider-attempt l
 
 ## Proof namespaces
 
+The canonical IMPLEMENTATION_MAP.json retains the repository-wide inventory schema.
+CONTRACT_MAP.json records the component-specific proof contracts and source identities.
+
 {render_proof_namespaces(manifest)}
 
 `productionImplementation: false` remains explicit: prepare_delivery_v2 and the canonical
@@ -516,9 +527,9 @@ def render_all(manifest: dict[str, Any]) -> dict[Path, str]:
     digest = manifest_digest(manifest)
     return {
         ROOT / manifest["artifacts"]["technical"]: render_technical(manifest, digest),
-        ROOT / manifest["artifacts"]["implementationMap"]: (
+        ROOT / manifest["artifacts"]["contractMap"]: (
             json.dumps(
-                implementation_map(manifest, digest),
+                contract_map(manifest, digest),
                 ensure_ascii=False,
                 indent=2,
             )

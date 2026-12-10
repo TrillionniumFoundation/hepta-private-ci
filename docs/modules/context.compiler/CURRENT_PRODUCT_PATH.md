@@ -10,7 +10,7 @@
 | V2 provider closure | **incomplete** | Core enforces the exact encoded-body callback, while the explicit developer-payload runtime has its own identity and lifecycle. A host-pinned authority, qualified concrete tokenizer and sole-path full-request preparation/terminal composition remain open. |
 | Current-head qualification | **absent** | No immutable qualification receipt for the exact branch head may be claimed before the qualification workflow completes. |
 
-- Manifest SHA-256: `2bdb081cd8ab7275db0bf6d8d82bfee514621927d5932e524dfcde86ef92740c`
+- Manifest SHA-256: `41eb3bffa1d2f2296079dc05bf401ad3aa5b14387e29c34ff7455a8d394177e2`
 - Source fingerprint SHA-256: `b47464fc7cbe0f8696d3f5211cd3024f9553c414ece6d4f764d8a287bcfced8c`
 - Source objects in fingerprint: `104`
 - Work package: `CTX-1-CONTEXT-COMPILER` / `integration_in_progress`
@@ -74,6 +74,9 @@ strict compilation/staging is not yet the default sole path and the current admi
 V2 terminal receipt are not yet both resolved inside the same provider-attempt lifecycle.
 
 ## Proof namespaces
+
+The canonical IMPLEMENTATION_MAP.json retains the repository-wide inventory schema.
+CONTRACT_MAP.json records the component-specific proof contracts and source identities.
 
 | Namespace | Source | Contract |
 |---|---|---|

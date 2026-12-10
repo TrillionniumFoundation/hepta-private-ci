@@ -5,7 +5,7 @@
 
 - Reviewed base: `78ad401a54d2da53a27ac9190553244e3d76caf4`
 - Working branch: `integration/context-compiler-six-heads-20261210`
-- Manifest SHA-256: `2bdb081cd8ab7275db0bf6d8d82bfee514621927d5932e524dfcde86ef92740c`
+- Manifest SHA-256: `41eb3bffa1d2f2296079dc05bf401ad3aa5b14387e29c34ff7455a8d394177e2`
 - Generator: `scripts/generate_context_compiler_module_docs.py`
 - Qualification workflow: `.github/workflows/context-compiler-qualification.yml`
 - Receipt artifact: `context-compiler-qualification-receipt`

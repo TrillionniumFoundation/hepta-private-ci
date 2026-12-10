@@ -89,3 +89,15 @@ continue to mark product closure partial and do not claim a qualified concrete
 production tokenizer or sole-path provider terminal accounting. After any
 combination with another source or dependency candidate, regenerate the truth
 set and obtain qualification for the resulting commit.
+
+## Canonical inventory compatibility
+
+The repository-wide IMPLEMENTATION_MAP.json retains its canonical module/lane,
+root, operation, source-observation and claim-boundary schema. The incoming
+component generator no longer overwrites that inventory with a different shape.
+Its proof namespaces and detailed partial-composition state live in CONTRACT_MAP.json,
+which the dedicated truth verifier and qualification receipt both bind.
+
+The canonical inventory is refreshed against the fixed combined source commit
+through the repository's existing source-observation checks. Refreshing a source
+map does not mint executable qualification or transfer an old result to changed code.

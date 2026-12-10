@@ -7,7 +7,7 @@
 - Reviewed base SHA: `78ad401a54d2da53a27ac9190553244e3d76caf4`
 - Working branch: `integration/context-compiler-six-heads-20261210`
 - Source manifest: `docs/modules/context.compiler/MODULE_MANIFEST.json`
-- Canonical manifest SHA-256: `2bdb081cd8ab7275db0bf6d8d82bfee514621927d5932e524dfcde86ef92740c`
+- Canonical manifest SHA-256: `41eb3bffa1d2f2296079dc05bf401ad3aa5b14387e29c34ff7455a8d394177e2`
 - Source fingerprint SHA-256: `b47464fc7cbe0f8696d3f5211cd3024f9553c414ece6d4f764d8a287bcfced8c`
 - Work package: `CTX-1-CONTEXT-COMPILER` / `integration_in_progress`
 - Generator: `scripts/generate_context_compiler_module_docs.py`
@@ -37,6 +37,9 @@ not accepted as proof of the final provider request token count.
 
 ### Proof namespaces
 
+The canonical IMPLEMENTATION_MAP.json retains the repository-wide inventory schema.
+CONTRACT_MAP.json records the component-specific proof contracts and source identities.
+
 | Namespace | Source | Contract |
 |---|---|---|
 | `crate root` | `codex-rs/hepta-context-compiler/src/provider_request.rs` | Existing provider-request encoding, proof domains, limits and public exports remain unchanged. |
@@ -48,6 +51,11 @@ claim complete provider-request coverage. Cargo and Bazel both compile the same 
 extension entry; the unchanged prior runtime remains in its private compatibility module.
 
 ## 3. Authoritative source locations
+
+The canonical operation inventory remains in IMPLEMENTATION_MAP.json, maintained by
+scripts/hepta-implementation-maps.py. This generator owns CONTRACT_MAP.json, which records
+the distinct proof contracts, caller bindings, source fingerprint and partial product boundary.
+Neither map issues execution or activation authority.
 
 - `codex-rs/hepta-context-compiler`
 - `codex-rs/hepta-intelligence/src/prompt_pipeline.rs`

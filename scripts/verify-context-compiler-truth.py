@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-MAP = ROOT / "docs/modules/context.compiler/IMPLEMENTATION_MAP.json"
+MAP = ROOT / "docs/modules/context.compiler/CONTRACT_MAP.json"
 CURRENT_PATH = ROOT / "docs/modules/context.compiler/CURRENT_PRODUCT_PATH.md"
 HEX40 = re.compile(r"[0-9a-f]{40}")
 HEX64 = re.compile(r"[0-9a-f]{64}")
@@ -66,8 +66,8 @@ def main() -> None:
     need(MAP.is_file(), "missing implementation map")
     need(CURRENT_PATH.is_file(), "missing current product path")
     row = json.loads(MAP.read_text(), object_pairs_hook=unique_pairs)
-    need(row.get("schema") == "hepta.module-implementation-map.v3", "map schema")
-    need(row.get("schemaVersion") == 3, "map schema version")
+    need(row.get("schema") == "hepta.context-compiler-contract-map.v1", "map schema")
+    need(row.get("schemaVersion") == 1, "map schema version")
     need(row.get("module") == "context.compiler", "map module")
     need(
         row.get("productionImplementation") is False,
