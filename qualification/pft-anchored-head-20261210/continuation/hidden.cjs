@@ -182,3 +182,5 @@ if(require.main===module){
  const [q,a,g,f]=require("./cached.cjs").inputs(...p.map(d=>Uint8Array.from(fs.readFileSync(d+"cache.npz"))),...p.map(d=>fs.readFileSync(d+"acquisition.json","utf8")));
  console.log(JSON.stringify(run(a,g,f,Uint8Array.from(fs.readFileSync(process.argv[3]))),null,2));
 }
+
+module.exports.readNeg=readNeg;
