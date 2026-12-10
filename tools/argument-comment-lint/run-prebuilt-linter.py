@@ -9,7 +9,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from wrapper_common import (
+    TOOLCHAIN_CHANNEL,
     build_final_args,
+    ensure_source_prerequisites,
     exec_command,
     fetch_packaged_entrypoint,
     find_packaged_cargo_dylint,
@@ -37,7 +39,17 @@ def main() -> "Never":
     cargo_dylint = find_packaged_cargo_dylint(package_entrypoint)
     library_path = normalize_packaged_library(package_entrypoint)
 
-    command = [str(cargo_dylint), "dylint", "--lib-path", str(library_path)]
+    packaged_channel = library_path.stem.rsplit("@", 1)[-1]
+    if packaged_channel != TOOLCHAIN_CHANNEL:
+        print(
+            f"The packaged lint uses {packaged_channel}; building the checked-in "
+            f"lint for {TOOLCHAIN_CHANNEL}.",
+            file=sys.stderr,
+        )
+        ensure_source_prerequisites(env)
+        command = ["cargo", "dylint", "--path", str(root / "tools" / "argument-comment-lint")]
+    else:
+        command = [str(cargo_dylint), "dylint", "--lib-path", str(library_path)]
     if not parsed.has_library_selection:
         command.append("--all")
     command.extend(final_args)

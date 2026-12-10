@@ -43,6 +43,7 @@ def git_environment(environment: dict[str, str], mirror: Path | None = None) -> 
     ]
     if mirror is not None:
         entries.append((f"url.{mirror.resolve().as_uri()}.insteadOf", CLIPPY_URL))
+        child["DYLINT_CLIPPY_REPO"] = str(mirror.resolve())
     child.update(
         GIT_CONFIG_NOSYSTEM="1",
         GIT_CONFIG_GLOBAL=os.devnull,
@@ -69,14 +70,14 @@ def prepare_mirror(
         return completed.stdout.strip()
 
     git("init", "--bare", "--quiet", str(mirror))
-    # Dylint 5.0.0 hardcodes this local name. It is an alias for the manifest's
-    # immutable commit, never a claim that upstream still has a master branch.
-    git("-C", str(mirror), "symbolic-ref", "HEAD", "refs/heads/master")
+    # Dylint 6.3.2 uses this local name. It is an alias for the manifest's
+    # immutable commit, never a claim that upstream main still points at this revision.
+    git("-C", str(mirror), "symbolic-ref", "HEAD", "refs/heads/main")
     git(
         "-C", str(mirror), "fetch", "--quiet", "--no-tags", source,
-        f"{revision}:refs/heads/master",
+        f"{revision}:refs/heads/main",
     )
-    if git("-C", str(mirror), "rev-parse", "refs/heads/master") != revision:
+    if git("-C", str(mirror), "rev-parse", "refs/heads/main") != revision:
         raise ValueError("the Clippy mirror does not match the pinned commit")
     if git("-C", str(mirror), "rev-parse", "--is-shallow-repository") != "false":
         raise ValueError("Dylint's historical channel lookup requires complete ancestry")
