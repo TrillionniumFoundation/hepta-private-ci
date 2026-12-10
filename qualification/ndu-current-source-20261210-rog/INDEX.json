@@ -1,0 +1,246 @@
+{
+  "schema": "hepta.ndu.retained-scoped-execution.v1",
+  "status": "retained_source_observation_not_production_qualification",
+  "sourceCommit": "f690ee358ef6d5ac53465b2c9e610ba23a3f5e5a",
+  "sourceTree": "e876b8582a750bf4afdc7e3169aa205013dd2c84",
+  "baseCommit": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+  "syntheticCommit": "c13432da22fcbae5c0e27a1bfc55da4a76759e4f",
+  "syntheticTree": "e876b8582a750bf4afdc7e3169aa205013dd2c84",
+  "syntheticParents": [
+    "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+    "f690ee358ef6d5ac53465b2c9e610ba23a3f5e5a"
+  ],
+  "baseIsAncestor": true,
+  "provider": "HeptaRuntime",
+  "hostId": "rog-linux-x86_64",
+  "githubHostedWorkflowExecuted": false,
+  "uniqueSelectedTestCases": 313,
+  "totalPassingTestExecutions": 626,
+  "runs": [
+    {
+      "run": "source-head-native",
+      "testedCommit": "f690ee358ef6d5ac53465b2c9e610ba23a3f5e5a",
+      "testedTree": "e876b8582a750bf4afdc7e3169aa205013dd2c84",
+      "runtimeJob": "1a25e04b227-10ced-740",
+      "exitCode": 0,
+      "passedTestExecutions": 154,
+      "wallSeconds": 185.68791730003431,
+      "cgroupMemoryPeakBytes": 4378804224
+    },
+    {
+      "run": "source-head-extended",
+      "testedCommit": "f690ee358ef6d5ac53465b2c9e610ba23a3f5e5a",
+      "testedTree": "e876b8582a750bf4afdc7e3169aa205013dd2c84",
+      "runtimeJob": "1a25e10f917-10ced-91f",
+      "exitCode": 0,
+      "passedTestExecutions": 159,
+      "wallSeconds": 118.79775176296243,
+      "cgroupMemoryPeakBytes": 1653821440
+    },
+    {
+      "run": "synthetic-merge",
+      "testedCommit": "c13432da22fcbae5c0e27a1bfc55da4a76759e4f",
+      "testedTree": "e876b8582a750bf4afdc7e3169aa205013dd2c84",
+      "runtimeJob": "1a25e1fdfea-10ced-b53",
+      "exitCode": 0,
+      "passedTestExecutions": 313,
+      "wallSeconds": 361.30305718199816,
+      "cgroupMemoryPeakBytes": 3441266688
+    }
+  ],
+  "selection": {
+    "ndu": 147,
+    "intelligenceEvalLibrary": 140,
+    "intelligenceStochasticAdmission": 2,
+    "artifactsPinned": 10,
+    "ledgerSignedEvidence": 6,
+    "shadowValueLearning": 1,
+    "controlPlannerContext": 3,
+    "controlPlannerNdu": 4,
+    "allTargetCheckPackages": [
+      "codex-hepta-ndu",
+      "codex-hepta-intelligence-eval",
+      "codex-hepta-intelligence",
+      "codex-hepta-learning-artifacts",
+      "codex-hepta-learning-ledger",
+      "codex-hepta-shadow-qualification"
+    ],
+    "clippyDeniedLints": [
+      "clippy::correctness",
+      "clippy::await_holding_lock",
+      "clippy::await_holding_invalid_type"
+    ]
+  },
+  "buildProfile": {
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "just": "1.51.0",
+    "nextest": "0.9.103",
+    "cargoLocked": true,
+    "cargoOffline": true,
+    "target": "x86_64-unknown-linux-gnu",
+    "buildJobs": 2,
+    "cpuQuotaPercent": 400,
+    "memoryMaxBytes": 8589934592,
+    "incremental": false,
+    "devDebugInfo": 0,
+    "testDebugInfo": 0,
+    "debugAssertions": "unchanged repository profile defaults",
+    "releaseProfile": "unchanged repository release profile",
+    "globalCargoCacheWritten": false
+  },
+  "namedHostReceipts": [
+    {
+      "lane": "source-head",
+      "testedCommit": "f690ee358ef6d5ac53465b2c9e610ba23a3f5e5a",
+      "receiptSha256": "caea760f6e7237cf8e037e131663be66540d1ae73a69f455a85e197203d24606",
+      "binarySha256ProducerRecordedOnly": "cb5c86f4806624b8762e0f788a261e0d6a734e7ad65122ec261b28b65dc9cf98",
+      "p95Micros": 354,
+      "p99Micros": 635
+    },
+    {
+      "lane": "synthetic-merge",
+      "testedCommit": "c13432da22fcbae5c0e27a1bfc55da4a76759e4f",
+      "receiptSha256": "2883d1e2abd2f1194a05f4d20347f26c196ee365ace766108ff8be67aef37c4f",
+      "binarySha256ProducerRecordedOnly": "c8e9902ab5d55dde5e9c5159bcc07308100d846912e65db4dd97014265773357",
+      "p95Micros": 389,
+      "p99Micros": 562
+    }
+  ],
+  "bundle": {
+    "path": "qualification/ndu-current-source-20261210-rog/RAW_EVIDENCE.tar.gz.b64",
+    "encoding": "base64(gzip(tar))",
+    "encodedSha256": "81d538c2c1061fb1362b672422a00c2a82d8021a24ecc5af1edd76b719d23f4b",
+    "decodedSha256": "46da80341d2217058b02cd54cb956ad5077825a63ec6cfeee3b944c351f1fd9b",
+    "decodedBytes": 313772,
+    "members": 23,
+    "inventory": [
+      {
+        "path": "attempts/ndu-native-v1-network-failure.tar.gz",
+        "bytes": 16858,
+        "sha256": "402cd87a7d34e85cb7fcfb7a9d64c734177a3c8fac0b3f73700c75be5ebf074e"
+      },
+      {
+        "path": "provenance/EXECUTED_SOURCE_OBJECTS.json",
+        "bytes": 11601,
+        "sha256": "2e470bda4932f4addf510ad07b7de39b92584078dfe5e5efb7f30654d4f30894"
+      },
+      {
+        "path": "provenance/IMPLEMENTATION_MAP.f690.json",
+        "bytes": 27695,
+        "sha256": "8ebba1c13db0520051d77f75a1dde3f47bec39f344e0e50fe3371b5533aab554"
+      },
+      {
+        "path": "review/NDU_NATIVE_V1_OBSERVED_TERMINAL.json",
+        "bytes": 6570,
+        "sha256": "4bb3c14ec02fa4058c4e2aecfc8b92f02e2e05e04571815d3dfb6ab574274de8"
+      },
+      {
+        "path": "review/NDU_NATIVE_V2_INDEPENDENT_REVIEW.json",
+        "bytes": 6049,
+        "sha256": "fd4d3b1574077bf9387d70f08a8688cc23aa94d6c52555fd6d98590b35d73a01"
+      },
+      {
+        "path": "review/NDU_NATIVE_V2_VERIFICATION.json",
+        "bytes": 7035,
+        "sha256": "227908dd4126952d6efb712cefe06f1c2ec4c8ea0f5921e2cd24a31cebe0dace"
+      },
+      {
+        "path": "review/NDU_SOURCE_HEAD_EXTENDED_INDEPENDENT_REVIEW.json",
+        "bytes": 7956,
+        "sha256": "cc66c444cf520e1d9d4dcabd06da4bc25faa91f90026f00d797d8986b7932092"
+      },
+      {
+        "path": "review/NDU_SOURCE_HEAD_EXTENDED_VERIFICATION.json",
+        "bytes": 4077,
+        "sha256": "d4f93ad196b7ef62a39b0598e1fc320cccfc08f0b4b4096bae87feccd18eadb3"
+      },
+      {
+        "path": "review/NDU_SYNTHETIC_ARCHIVE_MANIFEST.json",
+        "bytes": 15466,
+        "sha256": "317cf1bdc5081a1d623cf14de003c92ce63fbfa4fa50b83a3ed64330e3a88f4e"
+      },
+      {
+        "path": "review/NDU_SYNTHETIC_INDEPENDENT_RAW_REVIEW.json",
+        "bytes": 23609,
+        "sha256": "39ae3ba061036bf2abee38f91b8a2f251b57c454236d7b701fa7a88c7c0aa3e6"
+      },
+      {
+        "path": "review/NDU_SYNTHETIC_MERGE_IDENTITY.json",
+        "bytes": 1523,
+        "sha256": "bbc57924df3b3824dd9def704cad95047c2b4745b1cc5e1debceea91b3d93e32"
+      },
+      {
+        "path": "review/NDU_SYNTHETIC_RUNNER_INDEPENDENT_REVIEW.json",
+        "bytes": 2031,
+        "sha256": "e89211ad0f2ae32f98fd0cf1454945c94811ae0f18bc8e8937abb5544fc7a55f"
+      },
+      {
+        "path": "review/NDU_SYNTHETIC_SOURCE_REVIEW.json",
+        "bytes": 2892,
+        "sha256": "08dfbf1509dc81ff84e4a552cbe867b5b2eca94551657949f021fd455270ac6a"
+      },
+      {
+        "path": "review/NDU_SYNTHETIC_VERIFICATION.json",
+        "bytes": 8617,
+        "sha256": "3fe86c03548a37a35491d337e183a6c0e884838cc30a95fcf0ed3d6296c06417"
+      },
+      {
+        "path": "runners/ndu_native_runner.py",
+        "bytes": 8892,
+        "sha256": "2d00e4a41062abfd02c4c15b84fc75373647333e0d1c11009169102a9ef63446"
+      },
+      {
+        "path": "runners/ndu_source_head_extended_runner.py",
+        "bytes": 9657,
+        "sha256": "c35ce160e4a8734a5db218ee3c0ff0910becd2359877c6c8c54c2b8de2a51c74"
+      },
+      {
+        "path": "runners/ndu_synthetic_gate_runner.py",
+        "bytes": 15065,
+        "sha256": "496e1911f6c854e5c2752793d1e5574d28db9b69377a84f37769c7838cc908a0"
+      },
+      {
+        "path": "runs/ndu-source-head-extended.tar.gz",
+        "bytes": 41892,
+        "sha256": "b1b3332fa9437326bf2d73d39523bbbdf575aa2c4745f60aaafe67ab8b173d9c"
+      },
+      {
+        "path": "runs/ndu-source-head-v2.tar.gz",
+        "bytes": 129537,
+        "sha256": "e99dc6700c9558fa3bf3873b621e2d623d7032d68d7cae07fff61dbb84313f57"
+      },
+      {
+        "path": "runs/ndu-synthetic-v1.tar.gz",
+        "bytes": 96239,
+        "sha256": "e8716930eaa18c714b22ae14be386e93c24a7700214149e2b9497c0b8884f547"
+      },
+      {
+        "path": "runtime/source-head-extended.json",
+        "bytes": 732,
+        "sha256": "3d27d1e49b0c12a1eec7818918838cba230dac9080ef2a18172878e9a024c13f"
+      },
+      {
+        "path": "runtime/source-head-native.json",
+        "bytes": 732,
+        "sha256": "c134226d3a059c261af47644cdfa2d6e7857704c9000c0e4977b12c57ee410a0"
+      },
+      {
+        "path": "runtime/synthetic-merge.json",
+        "bytes": 734,
+        "sha256": "bc698f2397f0f89b46b76674e39c0e2db36469bf63a0ccbf73dfd088e0063388"
+      }
+    ]
+  },
+  "nonClaims": [
+    "The future metadata commit is not the native tested commit; currentness requires unchanged exact mapped source objects.",
+    "The synthetic tree equals the source tree because the fixed base is an ancestor; this is not cross-divergent compatibility evidence.",
+    "The 313 selected cases ran once per lane; 626 executions are not 626 distinct tests.",
+    "The mandated just/nextest selections cover the workflow library and substring scopes, but are not literally the GitHub workflow commands.",
+    "Six-package all-target check is compilation coverage, not execution of every target or the complete workspace.",
+    "The named-host restartReopen and backupRestore fields describe same-process operations, not process-kill or power-loss recovery.",
+    "The native binary hashes are producer records; binaries were not independently downloaded or rebuilt reproducibly.",
+    "The previous request-local Agentd-to-Control execution claim remains historical; seven Control tests do not renew its complete chain.",
+    "The selected production host/filesystem, authenticated production owner/writer, independent convergence, learned efficacy, RSI, activation and release remain unproved.",
+    "The first native attempt failed on network dependency fetch with zero executed tests; its original evidence is retained."
+  ]
+}

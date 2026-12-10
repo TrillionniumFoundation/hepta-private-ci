@@ -13,7 +13,7 @@
     "codex-rs/hepta-ndu"
   ],
   "authorityDelta": "none",
-  "productCallerState": "request_local_read_only_established_authenticated_owner_source_candidate_not_product_composed",
+  "productCallerState": "request_local_read_only_source_pending_current_requalification_authenticated_owner_source_candidate_not_product_composed",
   "productionWriterState": "durable_writer_source_candidate_not_selected_or_activated",
   "operations": [
     {
@@ -195,7 +195,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "6740841eebb1c4a540971989cf1e6dcf0db3deb6"
+      "sourceBlob": "d00981d06b3cc5242cd8220109b240dd8d32a090"
     },
     {
       "operation": "solve_backward_regression",
@@ -263,7 +263,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "91e51909b9231686e8218e1f5564c3025859418b"
+      "sourceBlob": "23e9ef7089e59b5e7fdeafd1a8a8d26751deebc6"
     },
     {
       "operation": "NduProjectionJournalV1",
@@ -313,7 +313,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "3cc7db74bac5014b1ed5a8c50c4e8da7f98bc75f"
+      "sourceBlob": "4e71c9bb2a127d356994ac1bb82740bd8489e59f"
     },
     {
       "operation": "NduProjectionStoreV1",
@@ -362,7 +362,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "7ffa8e5f0e4dff4ae6031e3c3d3bf9b1d391ad7e"
+      "sourceBlob": "4fb64e91b45e3653b77a59f6f5ed3e2650929b0e"
     },
     {
       "operation": "admit_ndu_coefficient_profile",
@@ -509,11 +509,12 @@
     "canonicalExternalV2Admission": "not_established_as_external_wire_protocol",
     "productionWriter": "not_established",
     "exactHeadQualification": "pending_current_candidate_workflows",
-    "namedHostQualification": "pending_current_candidate_receipts",
-    "requestLocalReadOnlyCaller": "established",
+    "namedHostQualification": "rog_linux_candidate_receipts_retained_production_target_qualification_pending",
+    "requestLocalReadOnlyCaller": "pending_current_execution_requalification",
     "authenticatedProductionCaller": "not_established",
     "activationState": "not_established",
-    "releaseState": "not_established"
+    "releaseState": "not_established",
+    "currentSourceValidation": "rog_linux_scoped_source_head_and_same_tree_synthetic_checks_passed"
   },
   "laneId": "LANE-D-OBJECTIVE-VALUE",
   "declaredRoots": [
@@ -532,7 +533,7 @@
     "independentAcceptance": false,
     "activation": false,
     "release": false,
-    "requestLocalReadOnlyProductExecutionProved": true,
+    "requestLocalReadOnlyProductExecutionProved": false,
     "authenticatedOwnerSourceImplemented": true,
     "authenticatedProductionProductExecutionProved": false,
     "productionWriterSourceImplemented": true,
@@ -552,7 +553,7 @@
     "Compose NduAuthenticatedOwnerV1 in a named authenticated product bootstrap with a selected NduProjectionStoreV1 and host-managed current fence/revocation feed before changing authenticated production product execution or writer activation claims.",
     "Execute the learning.eval signed convergence and well-posedness paths with real independently controlled producer/evaluator trust and retained evidence; source tests do not establish real independent acceptance.",
     "Select a production stochastic coefficient artifact and exercise the intelligence stochastic admission path against real current artifact and withdrawal frontiers; source composition is not artifact selection or activation.",
-    "Retain passing named-host source-head and synthetic-merge receipts for durability/reopen/capacity/p50/p95/p99/CPU/RSS/filesystem; a GitHub-hosted runner is only the selected target host if separately designated."
+    "Qualify a selected production host/filesystem for crash recovery; retained rog Linux candidate receipts cover bounded evaluator latency, capacity and same-process reopen only."
   ],
   "externalEvidenceGates": [
     "independent semantic/security review",
@@ -564,7 +565,7 @@
   "productionProductCallerState": "not_established",
   "productCallerProfiles": {
     "requestLocalReadOnly": {
-      "state": "established",
+      "state": "pending_current_execution_requalification",
       "callChain": [
         "codex-rs/hepta-agentd/src/cognitive_context.rs::read",
         "codex-rs/hepta-control-plane/src/planner_context.rs::plan_observed_context",
@@ -588,12 +589,17 @@
   },
   "selectedProductionWriterState": "not_established",
   "currentSourceEvidence": {
-    "baselineMainCommit": "331b81d385a88837e252bd80fda8b8ac35ea4191",
-    "implementationCommit": "de5f600d5f644d6ce9030d04b350fc27239063ec",
-    "branch": "fix/ndu-current-main-convergence-20260920",
-    "scope": "current-main NDU correctness, bounded preference invariants, real persistence fault cuts, authenticated owner/frozen policy, stochastic provenance/current-artifact chain, signed independent learning.eval decisions and named-host qualification runner",
-    "exactHeadQualification": "pending_current_candidate_workflows",
-    "namedHostQualification": "pending_current_candidate_receipts"
+    "sourceCommit": "f690ee358ef6d5ac53465b2c9e610ba23a3f5e5a",
+    "sourceTree": "e876b8582a750bf4afdc7e3169aa205013dd2c84",
+    "syntheticCommit": "c13432da22fcbae5c0e27a1bfc55da4a76759e4f",
+    "syntheticTree": "e876b8582a750bf4afdc7e3169aa205013dd2c84",
+    "hostId": "rog-linux-x86_64",
+    "record": "qualification/ndu-current-source-20261210-rog/INDEX.json",
+    "recordSha256": "e6d0ceb4b00e6360361cea957c308fcd5ed6a76be5640f12caed0b93e2e37fc9",
+    "scope": "Retained bounded native regressions, selected compilation/lint checks and named-host fixture; source navigation is rebound only to byte-identical executed methods and dependencies.",
+    "exactHeadQualification": "formal_current_candidate_workflow_pending",
+    "requestLocalReadOnlyProductExecution": "pending_full_agentd_chain_requalification",
+    "namedHostQualification": "bounded_rog_candidate_fixture_only_production_filesystem_not_qualified"
   },
   "productCallers": [
     {
@@ -604,6 +610,22 @@
   ],
   "sourceObjects": [
     {
+      "path": ".github/workflows/hepta-ndu-recursion.yml",
+      "object": "2d4d44b3e920bc0e025704ddae82054103a8688f"
+    },
+    {
+      "path": "codex-rs",
+      "object": "da1b31d2d57c70cdd59e0b6ea9847071aee9edc8"
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "object": "3e7856fc44de06de3176d754197f39b0a7e4c8e9"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "object": "e8e5086b3f03d02f6bf3b7016e9509fd1ef23a26"
+    },
+    {
       "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
       "object": "1781996175ec7f16f44b9f58ac3e2c2bd41358af"
     },
@@ -613,7 +635,7 @@
     },
     {
       "path": "codex-rs/hepta-ndu",
-      "object": "bb334a5a301a5d3988b0b5c660d914f5d1c7d01a"
+      "object": "13a6e0e863971b449d44c3f8456ec4ffbafd15cc"
     },
     {
       "path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
@@ -657,11 +679,11 @@
     },
     {
       "path": "codex-rs/hepta-ndu/src/projection_journal.rs",
-      "object": "3cc7db74bac5014b1ed5a8c50c4e8da7f98bc75f"
+      "object": "4e71c9bb2a127d356994ac1bb82740bd8489e59f"
     },
     {
       "path": "codex-rs/hepta-ndu/src/projection_journal_tests.rs",
-      "object": "d14f039e8cf68191b393a37ead95f114c29f7ee1"
+      "object": "7f5bd279f4f3553947bc29b13132e1798453081c"
     },
     {
       "path": "codex-rs/hepta-ndu/src/projection_store.rs",
@@ -673,23 +695,120 @@
     },
     {
       "path": "codex-rs/hepta-ndu/src/protocol.rs",
-      "object": "6740841eebb1c4a540971989cf1e6dcf0db3deb6"
+      "object": "d00981d06b3cc5242cd8220109b240dd8d32a090"
     },
     {
       "path": "codex-rs/hepta-ndu/src/protocol_tests.rs",
-      "object": "8e58a93aea0a93fb15d7e83922219c51fee93489"
+      "object": "95194b4741f82d5c5732c69a70e1d69b847c4c75"
     },
     {
       "path": "codex-rs/hepta-ndu/src/z_conversion.rs",
-      "object": "91e51909b9231686e8218e1f5564c3025859418b"
+      "object": "23e9ef7089e59b5e7fdeafd1a8a8d26751deebc6"
     },
     {
       "path": "codex-rs/hepta-ndu/src/z_conversion_tests.rs",
       "object": "69664c267c19eb7c0204367a949e45e66b033f1b"
     },
     {
+      "path": "codex-rs/rust-toolchain.toml",
+      "object": "917d2492264a35bc9c0feaef41878d8825870866"
+    },
+    {
       "path": "docs/modules/utility.ndu/TECHNICAL.md",
       "object": "ad0623f414e9ef4e53a5f431b9fe4a0625c09001"
+    },
+    {
+      "path": "justfile",
+      "object": "a215a76cf407ace9715bca39c20497014e7dd4dc"
+    },
+    {
+      "path": "scripts/hepta-ndu-source-policy.py",
+      "object": "6806f4c07f3009bc3f44b6110e7ffb022b7bed2c"
+    },
+    {
+      "path": "scripts/hepta_ci_exec.py",
+      "object": "c9434b3a4afb31f80e323d543936386a2fa738de"
+    },
+    {
+      "path": "scripts/run-nextest.py",
+      "object": "1ed63abe84267b320cbfb0123a70aac5507f4595"
     }
+  ],
+  "historicalSourceEvidence": [
+    {
+      "recordedMap": {
+        "commit": "f690ee358ef6d5ac53465b2c9e610ba23a3f5e5a",
+        "path": "docs/modules/utility.ndu/IMPLEMENTATION_MAP.json",
+        "blob": "0e8b30848604c045e2cb7b1e89bae008d4772e32",
+        "sha256": "8ebba1c13db0520051d77f75a1dde3f47bec39f344e0e50fe3371b5533aab554"
+      },
+      "retainedOriginalMap": "provenance/IMPLEMENTATION_MAP.f690.json in the evidence bundle",
+      "sourceBase": {
+        "commit": "8914a46dfc5984532f03dd2d559bf547ca4f1e69",
+        "tree": "1bd6444d2d980a9fdf06358dbee973b34722f0e1"
+      },
+      "currentSourceEvidence": {
+        "baselineMainCommit": "331b81d385a88837e252bd80fda8b8ac35ea4191",
+        "implementationCommit": "de5f600d5f644d6ce9030d04b350fc27239063ec",
+        "branch": "fix/ndu-current-main-convergence-20260920",
+        "scope": "current-main NDU correctness, bounded preference invariants, real persistence fault cuts, authenticated owner/frozen policy, stochastic provenance/current-artifact chain, signed independent learning.eval decisions and named-host qualification runner",
+        "exactHeadQualification": "pending_current_candidate_workflows",
+        "namedHostQualification": "pending_current_candidate_receipts"
+      },
+      "requestLocalReadOnlyProductExecutionProved": true,
+      "productCallerState": "request_local_read_only_established_authenticated_owner_source_candidate_not_product_composed",
+      "requestLocalReadOnlyCaller": "established",
+      "requestLocalReadOnlyProfile": {
+        "state": "established",
+        "callChain": [
+          "codex-rs/hepta-agentd/src/cognitive_context.rs::read",
+          "codex-rs/hepta-control-plane/src/planner_context.rs::plan_observed_context",
+          "codex-rs/hepta-control-plane/src/planner_ndu.rs::evaluate_prepared_plan_with_ndu",
+          "codex_hepta_ndu::evaluate_candidates_with_policy"
+        ],
+        "authority": "deny_all",
+        "nonClaim": "request-local read-only/planning composition is not the authenticated production NDU owner/caller"
+      },
+      "scope": "Historical declaration retained without renewing it for the current source observation."
+    }
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "f690ee358ef6d5ac53465b2c9e610ba23a3f5e5a",
+    "tree": "e876b8582a750bf4afdc7e3169aa205013dd2c84"
+  },
+  "observedSourcePaths": [
+    ".github/workflows/hepta-ndu-recursion.yml",
+    "codex-rs",
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-agentd/src/intelligence_product.rs",
+    "codex-rs/hepta-contracts/src/final_use.rs",
+    "codex-rs/hepta-ndu",
+    "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+    "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+    "codex-rs/hepta-ndu/src/covariance.rs",
+    "codex-rs/hepta-ndu/src/covariance_tests.rs",
+    "codex-rs/hepta-ndu/src/evaluator.rs",
+    "codex-rs/hepta-ndu/src/evaluator_tests.rs",
+    "codex-rs/hepta-ndu/src/owner.rs",
+    "codex-rs/hepta-ndu/src/owner_tests.rs",
+    "codex-rs/hepta-ndu/src/preference.rs",
+    "codex-rs/hepta-ndu/src/preference_tests.rs",
+    "codex-rs/hepta-ndu/src/projection_journal.rs",
+    "codex-rs/hepta-ndu/src/projection_journal_tests.rs",
+    "codex-rs/hepta-ndu/src/projection_store.rs",
+    "codex-rs/hepta-ndu/src/projection_store_tests.rs",
+    "codex-rs/hepta-ndu/src/protocol.rs",
+    "codex-rs/hepta-ndu/src/protocol_tests.rs",
+    "codex-rs/hepta-ndu/src/z_conversion.rs",
+    "codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+    "codex-rs/rust-toolchain.toml",
+    "docs/modules/utility.ndu/TECHNICAL.md",
+    "justfile",
+    "scripts/hepta-ndu-source-policy.py",
+    "scripts/hepta_ci_exec.py",
+    "scripts/run-nextest.py"
   ]
 }
