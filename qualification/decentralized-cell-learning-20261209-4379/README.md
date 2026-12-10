@@ -1,5 +1,23 @@
 # Hepta 去中心化 Cell 学习：研究原件与准入部件
 
+## V11 从可见轨迹到有向分派与自主增边
+
+1. [固定每轮 204 条轨迹](integration_v8/interaction/README.zh-CN.md)后，五来源轮换比原双教师均分高 2.52 个百分点。开发集对所有分组和有向边的选择在共同留出集上的优势有限。知道教师来源时，独立交叉熵头 68.38%，定向共享岭头 68.82%，差值区间跨零。
+2. [HIA 分派](integration_v8/hia_graph/README.zh-CN.md)将有向选择编译为不同的两个产物。服务比较通过 64 个例子，字节数相同。两份原生函数各遍历全部 65,536 种输入，九个槽位在 9,659 个留出前缀上量化预测无变更。未启用服务采用。
+3. [航空闭环](integration_v8/closedloop3/README.zh-CN.md)的硬图在扩展档案中缺一条边，丢失 144 个任务。开放回退恢复 1,398 个任务。空图也能长出 14 条边，减少提议但增加工具读取。另对旧航线面板做勘误。跨夜中转旧实现使用首日库存。按第二程实际日期修正后，5,320 组中的 588 组最低价或可用性变化。历史 V8 结果只对应旧模拟器。
+4. [第七次私有 Kaggle 复核](integration_v8/dyadic_kernel/README.md)采用新 33 条序列，动态分组和奇数批。原生仅 1/8 种布局与自身单例全字段位同。补齐、拆单和固定序稀疏计算各自 8/8 位同，三个版本的基准值有别。
+
+~~~sh
+python -B verify_sources.py
+python -B integration_v8/interaction/verify.py
+python -B integration_v8/hia_graph/verify.py
+python -B integration_v8/closedloop3/verify.py
+python -B integration_v8/dyadic_kernel/verify.py
+~~~
+
+[上一版提交](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/65e025b5011bc38d07425476f28f5285062cf8fe)及各批原始结果继续保留。
+
+
 ## V10 五教师迁移、批宽与查询收益
 
 [五教师原始数据和复核](integration_v8/general/README.zh-CN.md)覆盖两个公开模拟基准的历史代理输出。共同留出的 17 个档案共 744 条轨迹。剔除无用户输入的开场并同步调整历史后，冻结双教师头对新来源的动作得分为 62.49%。按五个来源统一评估，双教师为 64.03%，联合五教师为 66.27%，旧来源下降 1.41 个百分点。31 个非空子集、75 种单步扩充中有 14 种退步。每个教师训练试次数相同，总量不同。
