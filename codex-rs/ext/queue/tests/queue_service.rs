@@ -70,6 +70,7 @@ use core_test_support::responses::start_mock_server;
 use core_test_support::streaming_sse::StreamingSseChunk;
 use core_test_support::streaming_sse::start_streaming_sse_server;
 use core_test_support::test_codex::TestCodex;
+use core_test_support::test_codex::TestCodexBuilder;
 use core_test_support::test_codex::test_codex;
 use core_test_support::wait_for_event_match;
 use core_test_support::wait_for_event_with_timeout;
@@ -176,9 +177,26 @@ fn queue_python_hook_command(script_path: &Path) -> String {
     format!("python3 \"{}\"", script_path.display())
 }
 
-#[cfg(windows)]
-fn powershell_path(path: &Path) -> String {
-    format!("'{}'", path.to_string_lossy().replace('\'', "''"))
+fn queue_hook_shell() -> codex_core::shell::Shell {
+    #[cfg(windows)]
+    {
+        // Core's startup hooks can use cmd.exe before a shell is resolved.
+        // Use the same interpreter for both paths, as these fixtures test
+        // queue durability rather than host PowerShell detection.
+        codex_core::shell::get_shell(codex_core::shell::ShellType::Cmd)
+            .expect("queue hook tests require cmd.exe")
+    }
+    #[cfg(not(windows))]
+    codex_core::shell::default_user_shell()
+}
+
+fn queue_hook_test_codex() -> TestCodexBuilder {
+    #[cfg(windows)]
+    {
+        test_codex().with_user_shell(queue_hook_shell())
+    }
+    #[cfg(not(windows))]
+    test_codex()
 }
 
 fn write_queue_hook(home: &Path, command: String) {
@@ -195,23 +213,6 @@ fn write_queue_hook(home: &Path, command: String) {
 
 fn write_rejecting_prompt_hook(home: &Path) {
     let log_path = home.join("queue_prompt_hook.log");
-    #[cfg(windows)]
-    if codex_core::shell::default_user_shell().name() == "powershell" {
-        let log = powershell_path(&log_path);
-        // Exercise the actual command hook even when the child PATH differs.
-        // Do not introduce a second interpreter beneath the Windows shell.
-        return write_queue_hook(
-            home,
-            format!(
-                r#"$ErrorActionPreference = 'Stop'
-$payload = [Console]::In.ReadToEnd() | ConvertFrom-Json
-[IO.File]::AppendAllText({log}, [string]$payload.prompt + [char]10)
-if ($payload.prompt -ceq 'blocked') {{
-    @{{ decision = 'block'; reason = 'blocked by queue hook' }} | ConvertTo-Json -Compress
-}}"#
-            ),
-        );
-    }
     let script_path = home.join("queue_prompt_hook.py");
     let script = format!(
         r#"import json
@@ -234,31 +235,6 @@ if payload["prompt"] == "blocked":
 fn write_blocking_prompt_hook(home: &Path) {
     let entered_path = home.join("queue_blocking_prompt_hook.entered");
     let release_path = home.join("queue_blocking_prompt_hook.release");
-    #[cfg(windows)]
-    if codex_core::shell::default_user_shell().name() == "powershell" {
-        let entered = powershell_path(&entered_path);
-        let release = powershell_path(&release_path);
-        return write_queue_hook(
-            home,
-            format!(
-                r#"$ErrorActionPreference = 'Stop'
-$payload = [Console]::In.ReadToEnd() | ConvertFrom-Json
-if (@('delay exact persistence', 'delay exact rejection') -ccontains $payload.prompt) {{
-    [IO.File]::WriteAllText({entered}, 'entered')
-    $clock = [Diagnostics.Stopwatch]::StartNew()
-    while (![IO.File]::Exists({release})) {{
-        if ($clock.Elapsed.TotalSeconds -ge 20) {{
-            throw 'timed out waiting to release queue persistence hook'
-        }}
-        [Threading.Thread]::Sleep(10)
-    }}
-    if ($payload.prompt -ceq 'delay exact rejection') {{
-        @{{ decision = 'block'; reason = 'delayed queue rejection' }} | ConvertTo-Json -Compress
-    }}
-}}"#
-            ),
-        );
-    }
     let script_path = home.join("queue_blocking_prompt_hook.py");
     let script = format!(
         r#"import json
@@ -298,7 +274,7 @@ fn rejecting_queue_hook_runs_through_its_configured_shell() -> anyhow::Result<()
         .and_then(serde_json::Value::as_str)
         .context("generated UserPromptSubmit command should exist")?;
 
-    let shell = codex_core::shell::default_user_shell();
+    let shell = queue_hook_shell();
     let mut argv = shell.derive_exec_args("", /*use_login_shell*/ false);
     let program = argv.remove(0);
     let _ = argv.pop();
@@ -953,7 +929,7 @@ async fn caller_abort_after_core_started_keeps_exact_authority_until_persistence
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("one-cancel-safe-owner")).await;
-    let test = test_codex()
+    let test = queue_hook_test_codex()
         .with_pre_build_hook(write_blocking_prompt_hook)
         .with_config(trust_discovered_hooks)
         .with_config(|config| config.include_environment_context = false)
@@ -1064,7 +1040,7 @@ async fn core_error_after_started_never_releases_ambiguous_dispatch() -> anyhow:
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("must-not-run")).await;
-    let test = test_codex()
+    let test = queue_hook_test_codex()
         .with_pre_build_hook(write_blocking_prompt_hook)
         .with_config(trust_discovered_hooks)
         .with_config(|config| config.include_environment_context = false)
@@ -2481,7 +2457,7 @@ async fn rejected_queue_messages_remain_durable_and_block_followups() -> anyhow:
     let responses =
         responses::mount_sse_once(&server, responses::sse_completed("initial-turn")).await;
     let (installed, extensions) = registered_queue_extensions();
-    let test = test_codex()
+    let test = queue_hook_test_codex()
         .with_extensions(extensions)
         .with_pre_build_hook(write_rejecting_prompt_hook)
         .with_config(trust_discovered_hooks)
@@ -2539,7 +2515,7 @@ async fn explicitly_started_rejected_queue_messages_remain_durable() -> anyhow::
     let server = start_mock_server().await;
     let responses =
         responses::mount_sse_once(&server, responses::sse_completed("unexpected-turn")).await;
-    let test = test_codex()
+    let test = queue_hook_test_codex()
         .with_pre_build_hook(write_rejecting_prompt_hook)
         .with_config(trust_discovered_hooks)
         .with_config(|config| config.include_environment_context = false)
