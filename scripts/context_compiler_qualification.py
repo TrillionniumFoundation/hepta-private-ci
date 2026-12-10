@@ -71,7 +71,24 @@ def git_output(*args: str) -> str:
     ).strip()
 
 
+NATIVE_PACKAGES = (
+    "codex-hepta-context-compiler",
+    "codex-hepta-prompt-registry",
+    "codex-hepta-intelligence",
+    "codex-hepta-agentd",
+    "codex-hepta-prompt-extension",
+    "codex-hepta-codex-adapter",
+    "codex-api",
+    "codex-extension-api",
+    "codex-core",
+)
+NATIVE_FILTER = (
+    "(package(codex-core) & test(model_provider_policy::)) | !package(codex-core)"
+)
+
+
 def command_specs() -> list[dict[str, Any]]:
+    packages = [arg for name in NATIVE_PACKAGES for arg in ("-p", name)]
     return [
         {
             "name": "generated-docs",
@@ -80,6 +97,25 @@ def command_specs() -> list[dict[str, Any]]:
                 sys.executable,
                 "scripts/generate_context_compiler_module_docs.py",
                 "--check",
+            ],
+        },
+        {
+            "name": "source-truth",
+            "cwd": ROOT,
+            "argv": [sys.executable, "scripts/verify-context-compiler-truth.py"],
+        },
+        {
+            "name": "qualification-gate-tests",
+            "cwd": ROOT,
+            "argv": [
+                sys.executable,
+                "-m",
+                "unittest",
+                "discover",
+                "-s",
+                "scripts",
+                "-p",
+                "context_compiler_qualification_tests.py",
             ],
         },
         {
@@ -94,8 +130,14 @@ def command_specs() -> list[dict[str, Any]]:
                 "just",
                 "test",
                 "--locked",
-                "-p",
-                "codex-hepta-context-compiler",
+                *packages,
+                "--lib",
+                "-E",
+                NATIVE_FILTER,
+                "--test-threads",
+                "2",
+                "--retries",
+                "0",
             ],
         },
         {
@@ -112,6 +154,11 @@ def command_specs() -> list[dict[str, Any]]:
                 "-D",
                 "warnings",
             ],
+        },
+        {
+            "name": "composition-clippy",
+            "cwd": CODEX_RS,
+            "argv": ["cargo", "clippy", "--locked", *packages, "--lib"],
         },
         {
             "name": "cargo-deny-policy",
@@ -133,12 +180,19 @@ def command_specs() -> list[dict[str, Any]]:
             "required": True,
         },
         {
+            "name": "bazel-lock",
+            "cwd": ROOT,
+            "argv": ["just", "bazel-lock-check"],
+        },
+        {
             "name": "bazel",
             "cwd": ROOT,
             "argv": [
                 "bazel",
                 "test",
                 "//codex-rs/hepta-context-compiler:all",
+                "//codex-rs/ext/hepta-prompt:all",
+                "//codex-rs/hepta-codex-adapter:all",
                 "--test_output=errors",
             ],
         },
@@ -294,7 +348,9 @@ def main() -> int:
             }
         )
 
-    commands_succeeded = all(result["succeeded"] for result in command_results)
+    commands_succeeded = bool(command_results) and all(
+        result["succeeded"] for result in command_results
+    )
     succeeded = head_matches and worktree_clean and commands_succeeded
     receipt: dict[str, Any] = {
         "schema": "hepta.context-compiler-qualification-receipt.v1",
@@ -317,6 +373,8 @@ def main() -> int:
             "python": tool_version([sys.executable, "--version"]),
             "rustc": tool_version(["rustc", "--version"]),
             "cargo": tool_version(["cargo", "--version"]),
+            "just": tool_version(["just", "--version"]),
+            "nextest": tool_version(["cargo", "nextest", "--version"], CODEX_RS),
             "cargoDeny": tool_version(["cargo", "deny", "--version"], CODEX_RS),
             "bazel": tool_version(["bazel", "--version"]),
         },

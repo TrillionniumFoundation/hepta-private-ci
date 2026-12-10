@@ -410,7 +410,7 @@ impl AgentdProviderBoundPromptRuntimeV2 {
             if entry
                 .terminal
                 .as_ref()
-                .is_some_and(|value| value.is_final())
+                .is_some_and(ProviderBoundTerminalRecordV2::is_final)
             {
                 return Err(AgentdProviderBoundPromptRuntimeErrorV2::TerminalAlreadyRecorded);
             }
@@ -537,7 +537,7 @@ impl AgentdProviderBoundPromptRuntimeV2 {
                 && !existing
                     .terminal
                     .as_ref()
-                    .is_some_and(|value| value.is_final())
+                    .is_some_and(ProviderBoundTerminalRecordV2::is_final)
             {
                 return Err(AgentdProviderBoundPromptRuntimeErrorV2::IndeterminatePending);
             }

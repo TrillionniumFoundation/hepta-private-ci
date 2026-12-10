@@ -45,7 +45,6 @@ use codex_hepta_prompt_optimizer::canonical::PromptExerciseRequestV1;
 use codex_hepta_prompt_optimizer::canonical::SelectedPromptPortfolioV1;
 use codex_hepta_prompt_optimizer::canonical::exercise_v1;
 use codex_hepta_prompt_registry::DurablePromptRegistry;
-use codex_hepta_prompt_registry::PromptContextAuthorityAdmissionV3;
 use codex_hepta_prompt_registry::PromptContextAuthoritySnapshotV3;
 use codex_hepta_prompt_registry::PromptContextAuthoritySuccessorV3;
 use codex_hepta_prompt_registry::PromptModelTupleV2;

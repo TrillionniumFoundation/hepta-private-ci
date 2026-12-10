@@ -4,20 +4,66 @@ on:
   pull_request:
     paths:
       - .github/workflows/context-compiler-qualification.yml
+      - .github/workflows/context-compiler-truth.yml
+      - .github/actions/setup-ci-build/**
+      - .github/actions/prepare-bazel-ci/**
+      - codex-rs/Cargo.toml
+      - codex-rs/Cargo.lock
+      - codex-rs/rust-toolchain.toml
       - codex-rs/hepta-context-compiler/**
+      - codex-rs/hepta-prompt-registry/**
       - codex-rs/hepta-intelligence/**
-      - codex-rs/hepta-agentd/src/prompt_runtime.rs
-      - codex-rs/hepta-agentd/src/provider_bound_prompt_runtime.rs
-      - codex-rs/hepta-agentd/src/provider_bound_prompt_runtime_tests.rs
+      - codex-rs/hepta-agentd/**
       - codex-rs/ext/hepta-prompt/**
-      - codex-rs/ext/extension-api/src/contributors/model_provider_policy.rs
+      - codex-rs/hepta-codex-adapter/**
+      - codex-rs/ext/extension-api/**
       - codex-rs/core/src/model_provider_policy/**
-      - codex-rs/codex-api/src/dispatch_metadata.rs
-      - codex-rs/codex-api/src/endpoint/responses.rs
+      - codex-rs/core/Cargo.toml
+      - codex-rs/codex-api/**
+      - MODULE.bazel
+      - MODULE.bazel.lock
+      - defs.bzl
+      - justfile
       - docs/modules/context.compiler/**
       - qualification/module-execution-dossiers/detail/context.compiler.md
       - scripts/context_compiler_qualification.py
+      - scripts/context_compiler_qualification_tests.py
+      - scripts/verify-context-compiler-truth.py
       - scripts/generate_context_compiler_module_docs.py
+      - scripts/run-nextest.py
+      - scripts/hepta_ci_v8.py
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/context-compiler-qualification.yml
+      - .github/workflows/context-compiler-truth.yml
+      - .github/actions/setup-ci-build/**
+      - .github/actions/prepare-bazel-ci/**
+      - codex-rs/Cargo.toml
+      - codex-rs/Cargo.lock
+      - codex-rs/rust-toolchain.toml
+      - codex-rs/hepta-context-compiler/**
+      - codex-rs/hepta-prompt-registry/**
+      - codex-rs/hepta-intelligence/**
+      - codex-rs/hepta-agentd/**
+      - codex-rs/ext/hepta-prompt/**
+      - codex-rs/hepta-codex-adapter/**
+      - codex-rs/ext/extension-api/**
+      - codex-rs/core/src/model_provider_policy/**
+      - codex-rs/core/Cargo.toml
+      - codex-rs/codex-api/**
+      - MODULE.bazel
+      - MODULE.bazel.lock
+      - defs.bzl
+      - justfile
+      - docs/modules/context.compiler/**
+      - qualification/module-execution-dossiers/detail/context.compiler.md
+      - scripts/context_compiler_qualification.py
+      - scripts/context_compiler_qualification_tests.py
+      - scripts/verify-context-compiler-truth.py
+      - scripts/generate_context_compiler_module_docs.py
+      - scripts/run-nextest.py
+      - scripts/hepta_ci_v8.py
   workflow_dispatch:
 
 permissions:
@@ -62,14 +108,20 @@ jobs:
           sudo apt-get install -y build-essential libcap-dev pkg-config
 
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@e081816240890017053eacbb1bdf337761dc5582 # 1.95.0
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
         with:
           components: clippy,rustfmt
 
-      - name: Install cargo-deny
+      - name: Install qualification tools
         uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         with:
-          tool: cargo-deny@0.19.0
+          tool: cargo-deny@0.19.0,just@1.51.0,nextest@0.9.103
+
+      - name: Resolve verified V8 artifacts for native compilation
+        env:
+          CODEX_REPO_ROOT: ${{ github.workspace }}
+          PYTHONPATH: scripts
+        run: python3 scripts/hepta_ci_v8.py
 
       - name: Prepare Bazel
         uses: ./.github/actions/prepare-bazel-ci

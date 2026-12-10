@@ -7,16 +7,16 @@
 - Reviewed base SHA: `78ad401a54d2da53a27ac9190553244e3d76caf4`
 - Working branch: `integration/context-compiler-six-heads-20261210`
 - Source manifest: `docs/modules/context.compiler/MODULE_MANIFEST.json`
-- Canonical manifest SHA-256: `4047e0f37cc55e4274412c4c707b9d88a67bae0ce4669f67cee3402ea84f7975`
-- Source fingerprint SHA-256: `9fdd7f432d66b97ba0b6703332a5d252573d6f975af2a40ae6c661e89875c7e7`
+- Canonical manifest SHA-256: `2bdb081cd8ab7275db0bf6d8d82bfee514621927d5932e524dfcde86ef92740c`
+- Source fingerprint SHA-256: `b47464fc7cbe0f8696d3f5211cd3024f9553c414ece6d4f764d8a287bcfced8c`
 - Work package: `CTX-1-CONTEXT-COMPILER` / `integration_in_progress`
 - Generator: `scripts/generate_context_compiler_module_docs.py`
 
 | Dimension | State | Evidence-based interpretation |
 |---|---|---|
 | Core implementation | **complete** | V2 compilation, verified admission, canonical byte coverage, typed snapshot successor, attachment, delivery preparation and provider evidence observation are implemented. |
-| Product composition | **partial** | The named registry/intelligence/Agentd path, durable stage owner and Core exact-encoded-body observer are composed in source. Strict preparation and V2 terminal accounting are not yet the sole default serving path. |
-| V2 provider closure | **incomplete** | Core can now fail closed on the exact encoded request body, while the strict compiler owns canonical serialization and exact-tokenizer attestations. A qualified concrete tokenizer, authoritative admission owner and sole-path preparation/terminal composition remain open. |
+| Product composition | **partial** | The registry/intelligence/Agentd path, durable stage owner, exact encoded-body observer, signed-source compiler and explicitly selected runtime callbacks are connected in source. These separate contracts are not yet one default serving and terminal path. |
+| V2 provider closure | **incomplete** | Core enforces the exact encoded-body callback, while the explicit developer-payload runtime has its own identity and lifecycle. A host-pinned authority, qualified concrete tokenizer and sole-path full-request preparation/terminal composition remain open. |
 | Current-head qualification | **absent** | No immutable qualification receipt for the exact branch head may be claimed before the qualification workflow completes. |
 
 The state words above are deliberately independent. A complete core library does not imply that
@@ -35,13 +35,24 @@ provider evidence verifiers as qualified host capabilities. Missing capabilities
 mismatches fail closed. Candidate-level registered token costs may guide preselection, but they are
 not accepted as proof of the final provider request token count.
 
+### Proof namespaces
+
+| Namespace | Source | Contract |
+|---|---|---|
+| `crate root` | `codex-rs/hepta-context-compiler/src/provider_request.rs` | Existing provider-request encoding, proof domains, limits and public exports remain unchanged. |
+| `provider_bound` | `codex-rs/hepta-context-compiler/src/provider_bound.rs` | Canonical context and full provider-request coverage have distinct proofs; consumers bind this namespace explicitly. |
+| `qualified_codec` | `codex-rs/hepta-context-compiler/src/qualified_codec.rs` | Signed-source developer-payload compilation uses its own codec identities; its payload digest does not attest a full provider body. |
+
+These contracts are not interchangeable aliases. The explicit developer-payload mode does not
+claim complete provider-request coverage. Cargo and Bazel both compile the same `src/lib.rs`
+extension entry; the unchanged prior runtime remains in its private compatibility module.
+
 ## 3. Authoritative source locations
 
 - `codex-rs/hepta-context-compiler`
 - `codex-rs/hepta-intelligence/src/prompt_pipeline.rs`
 - `codex-rs/hepta-intelligence/src/prompt_delivery.rs`
 - `codex-rs/hepta-agentd/src/prompt_runtime.rs`
-- `codex-rs/ext/hepta-prompt/src/lib.rs`
 - `codex-rs/core/src/model_provider_policy`
 - `codex-rs/hepta-context-compiler/src/provider_bound.rs`
 - `codex-rs/hepta-context-compiler/src/provider_delivery.rs`
@@ -58,6 +69,13 @@ not accepted as proof of the final provider request token count.
 - `codex-rs/hepta-intelligence/src/prompt_product_v3_validation.rs`
 - `codex-rs/hepta-intelligence/src/prompt_product_v3_tests.rs`
 - `codex-rs/hepta-intelligence/Cargo.toml`
+- `codex-rs/ext/hepta-prompt`
+- `codex-rs/hepta-codex-adapter`
+- `codex-rs/hepta-intelligence/src/qualified_prompt_context.rs`
+- `codex-rs/hepta-intelligence/src/qualified_prompt_context_tests.rs`
+- `codex-rs/hepta-agentd/src/provider_bound_prompt_runtime_tests.rs`
+- `codex-rs/Cargo.lock`
+- `MODULE.bazel.lock`
 
 Public strict-path surface:
 
@@ -216,14 +234,18 @@ Artifact: `context-compiler-qualification-receipt`
 Qualification commands:
 
 1. `python3 scripts/generate_context_compiler_module_docs.py --check`
-2. `cargo fmt --all -- --check`
-3. `just test --locked -p codex-hepta-context-compiler`
-4. `cargo clippy --locked -p codex-hepta-context-compiler --all-targets -- -D warnings`
-5. `cargo deny --locked check bans licenses sources`
-6. `cargo deny --locked check advisories`
-7. `bazel test //codex-rs/hepta-context-compiler:all --test_output=errors`
-8. `python3 scripts/hepta-readiness.py verify`
-9. `python3 scripts/hepta-docs.py verify`
+2. `python3 scripts/verify-context-compiler-truth.py`
+3. `python3 -m unittest discover -s scripts -p context_compiler_qualification_tests.py`
+4. `cargo fmt --all -- --check`
+5. `just test --locked -p codex-hepta-context-compiler -p codex-hepta-prompt-registry -p codex-hepta-intelligence -p codex-hepta-agentd -p codex-hepta-prompt-extension -p codex-hepta-codex-adapter -p codex-api -p codex-extension-api -p codex-core --lib -E '(package(codex-core) & test(model_provider_policy::)) | !package(codex-core)' --test-threads 2 --retries 0`
+6. `cargo clippy --locked -p codex-hepta-context-compiler --all-targets -- -D warnings`
+7. `cargo clippy --locked -p codex-hepta-context-compiler -p codex-hepta-prompt-registry -p codex-hepta-intelligence -p codex-hepta-agentd -p codex-hepta-prompt-extension -p codex-hepta-codex-adapter -p codex-api -p codex-extension-api -p codex-core --lib`
+8. `cargo deny --locked check bans licenses sources`
+9. `cargo deny --locked check advisories`
+10. `just bazel-lock-check`
+11. `bazel test //codex-rs/hepta-context-compiler:all //codex-rs/ext/hepta-prompt:all //codex-rs/hepta-codex-adapter:all --test_output=errors`
+12. `python3 scripts/hepta-readiness.py verify`
+13. `python3 scripts/hepta-docs.py verify`
 
 The workflow writes a JSON receipt that is bound to `GITHUB_SHA`, records every command and exit
 status, hashes the generated truth set, and uploads the receipt even on failure. Documentation must

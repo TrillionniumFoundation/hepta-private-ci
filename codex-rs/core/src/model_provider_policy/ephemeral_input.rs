@@ -23,6 +23,9 @@ const HEPTA_MEMORY_SAME_THREAD_SOURCE: &str = "hepta_memory_same_thread_v1";
 const HEPTA_COGNITIVE_PLANE_SOURCE: &str = "hepta_cognitive_plane_v1";
 const HEPTA_COGNITIVE_FEDERATION_SOURCE: &str = "hepta_cognitive_federation_v1";
 const HEPTA_COGNITIVE_COMBINED_SOURCE: &str = "hepta_cognitive_combined_v1";
+const HEPTA_CONTEXT_COMPILER_SOURCE: &str = "hepta_context_compiler_v2";
+const CONTEXT_COMPILER_MAX_CONTENT_BYTES: u32 = 16 * 1024 * 1024;
+const CONTEXT_COMPILER_MAX_CONTENT_TOKENS: u32 = 1_000_000;
 
 /// Digest-only binding consumed by the final provider-attempt envelope.
 pub(crate) struct EphemeralModelInputBinding {
@@ -153,14 +156,18 @@ pub(super) fn prepare_ephemeral_model_input(
     proposal: EphemeralModelInputProposal,
 ) -> Result<PreparedEphemeralModelInput, ModelProviderPolicyError> {
     validate_host_context(context)?;
+    let developer_policy = proposal.is_developer_policy();
+    let source = proposal.source().as_str();
+    let valid_source_and_slot = match source {
+        HEPTA_CONTEXT_COMPILER_SOURCE => developer_policy,
+        HEPTA_MEMORY_SAME_THREAD_SOURCE
+        | HEPTA_COGNITIVE_PLANE_SOURCE
+        | HEPTA_COGNITIVE_FEDERATION_SOURCE
+        | HEPTA_COGNITIVE_COMBINED_SOURCE => !developer_policy,
+        _ => false,
+    };
     if proposal.schema_version() != context.schema_version
-        || !matches!(
-            proposal.source().as_str(),
-            HEPTA_MEMORY_SAME_THREAD_SOURCE
-                | HEPTA_COGNITIVE_PLANE_SOURCE
-                | HEPTA_COGNITIVE_FEDERATION_SOURCE
-                | HEPTA_COGNITIVE_COMBINED_SOURCE
-        )
+        || !valid_source_and_slot
         || proposal.attempt_id() != context.attempt_id
         || proposal.base_logical_request_sha256() != context.base_logical_request_sha256
         || proposal.thread_id() != context.thread_id
@@ -169,14 +176,25 @@ pub(super) fn prepare_ephemeral_model_input(
         return Err(invalid_binding());
     }
 
-    let source = proposal.source().as_str().to_string();
+    let source = source.to_string();
     let source_binding_sha256 = proposal.source_binding_sha256().clone();
     let claimed_token_count = proposal.claimed_token_count();
     let claimed_content_sha256 = proposal.content_sha256().clone();
     let (content, final_use_guard) = proposal.into_content_and_final_use_guard();
-    if content.len() > context.max_content_bytes as usize
+    if developer_policy && final_use_guard.is_none() {
+        return Err(invalid_binding());
+    }
+    let (max_content_bytes, max_content_tokens) = if developer_policy {
+        (
+            CONTEXT_COMPILER_MAX_CONTENT_BYTES,
+            CONTEXT_COMPILER_MAX_CONTENT_TOKENS,
+        )
+    } else {
+        (context.max_content_bytes, context.max_content_tokens)
+    };
+    if content.len() > max_content_bytes as usize
         || claimed_token_count == 0
-        || claimed_token_count > context.max_content_tokens
+        || claimed_token_count > max_content_tokens
         || context
             .model_context_window
             .is_some_and(|window| window <= 0 || i64::from(claimed_token_count) > window)
@@ -189,26 +207,50 @@ pub(super) fn prepare_ephemeral_model_input(
         return Err(content_digest_mismatch());
     }
 
-    let item = render_quoted_reference(&content)?;
-    let input_sha256 = canonical_sha256(&[&item])?;
     let cwd_sha256 = bytes_sha256(context.cwd.as_os_str().as_encoded_bytes())?;
-    let claimed_token_count = claimed_token_count.to_string();
-    let max_content_bytes = context.max_content_bytes.to_string();
-    let max_content_tokens = context.max_content_tokens.to_string();
-    let authority_sha256 = digest_parts_sha256([
-        "codex:ephemeral-model-input-authority:v2",
-        source.as_str(),
-        source_binding_sha256.as_str(),
-        context.attempt_id,
-        context.thread_id,
-        context.turn_id,
-        cwd_sha256.as_str(),
-        content_sha256.as_str(),
-        input_sha256.as_str(),
-        claimed_token_count.as_str(),
-        max_content_bytes.as_str(),
-        max_content_tokens.as_str(),
-    ])?;
+    let claimed_token_count_text = claimed_token_count.to_string();
+    let max_content_bytes_text = max_content_bytes.to_string();
+    let max_content_tokens_text = max_content_tokens.to_string();
+    let (item, input_sha256, authority_sha256) = if developer_policy {
+        let item = render_developer_policy(content);
+        let input_sha256 = content_sha256.clone();
+        let authority_sha256 = digest_parts_sha256([
+            "codex:context-compiler-input-authority:v1",
+            source.as_str(),
+            source_binding_sha256.as_str(),
+            context.attempt_id,
+            context.thread_id,
+            context.turn_id,
+            context.provider_id,
+            context.model,
+            cwd_sha256.as_str(),
+            content_sha256.as_str(),
+            input_sha256.as_str(),
+            claimed_token_count_text.as_str(),
+            max_content_bytes_text.as_str(),
+            max_content_tokens_text.as_str(),
+            "developer_policy",
+        ])?;
+        (item, input_sha256, authority_sha256)
+    } else {
+        let item = render_quoted_reference(&content)?;
+        let input_sha256 = canonical_sha256(&[&item])?;
+        let authority_sha256 = digest_parts_sha256([
+            "codex:ephemeral-model-input-authority:v2",
+            source.as_str(),
+            source_binding_sha256.as_str(),
+            context.attempt_id,
+            context.thread_id,
+            context.turn_id,
+            cwd_sha256.as_str(),
+            content_sha256.as_str(),
+            input_sha256.as_str(),
+            claimed_token_count_text.as_str(),
+            max_content_bytes_text.as_str(),
+            max_content_tokens_text.as_str(),
+        ])?;
+        (item, input_sha256, authority_sha256)
+    };
 
     Ok(PreparedEphemeralModelInput {
         item,
@@ -240,6 +282,16 @@ fn validate_host_context(
         return Err(budget_exceeded());
     }
     Ok(())
+}
+
+fn render_developer_policy(content: String) -> ResponseItem {
+    ResponseItem::Message {
+        id: None,
+        role: "developer".to_string(),
+        content: vec![ContentItem::InputText { text: content }],
+        phase: None,
+        internal_chat_message_metadata_passthrough: None,
+    }
 }
 
 fn render_quoted_reference(content: &str) -> Result<ResponseItem, ModelProviderPolicyError> {
@@ -275,7 +327,7 @@ fn invalid_scope() -> ModelProviderPolicyError {
 fn invalid_binding() -> ModelProviderPolicyError {
     ModelProviderPolicyError::new(
         "ephemeral_model_input_binding_mismatch",
-        "ephemeral model input does not match the exact physical send",
+        "ephemeral model input does not match the exact physical send and role slot",
     )
 }
 
@@ -650,3 +702,7 @@ mod tests {
 #[cfg(test)]
 #[path = "ephemeral_input_resolver_tests.rs"]
 mod resolver_tests;
+
+#[cfg(test)]
+#[path = "ephemeral_input_v2_tests.rs"]
+mod developer_policy_tests;

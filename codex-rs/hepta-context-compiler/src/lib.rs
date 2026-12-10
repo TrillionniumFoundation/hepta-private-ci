@@ -14,11 +14,18 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
 mod candidate_bound;
+mod developer_serializer;
+mod error_code;
 #[path = "provider_bound.rs"]
 mod provider_bound_impl;
 mod provider_delivery;
 mod provider_request;
+#[path = "qualified_codec.rs"]
+mod qualified_codec_impl;
+mod redacted;
 mod requirements;
+mod signed_admission;
+mod snapshot_lineage;
 mod v2;
 mod wire;
 
@@ -83,6 +90,39 @@ pub mod provider_bound {
     pub use super::provider_delivery::ProviderBoundDeliveryReceiptV2;
     pub use super::provider_delivery::observe_provider_bound_delivery_v2;
 }
+pub use developer_serializer::CanonicalDeveloperPolicySerializerV2;
+pub use developer_serializer::DeveloperPolicyPayloadV2;
+pub use developer_serializer::DeveloperPolicySegmentKindV2;
+pub use developer_serializer::DeveloperPolicySegmentV2;
+pub use developer_serializer::developer_policy_framing_digest_v2;
+pub use error_code::ContextCompilerV2ErrorExt;
+pub use error_code::ContextCompilerV2RetryClass;
+pub use redacted::RedactedRealizedItemV2;
+pub use redacted::RedactedSerializedContextV2;
+pub use signed_admission::SignedAdmissionAuthorityErrorV2;
+pub use signed_admission::SignedAdmissionRecordV2;
+pub use signed_admission::SignedAdmissionSnapshotV2;
+pub use signed_admission::SignedAdmissionVerifierV2;
+pub use signed_admission::admission_record_signing_payload_v2;
+pub use signed_admission::admission_snapshot_signing_payload_v2;
+pub use snapshot_lineage::VerifiedSnapshotLineageV2;
+
+/// Canonical context codecs with explicit tokenizer and serializer identities.
+///
+/// These framing and digest domains differ from the root provider-request and
+/// provider_bound contracts; their segment records are not interchangeable.
+pub mod qualified_codec {
+    pub use super::qualified_codec_impl::CanonicalContextSegmentKindV2;
+    pub use super::qualified_codec_impl::CanonicalContextSegmentV2;
+    pub use super::qualified_codec_impl::CanonicalContextSerializerV2;
+    pub use super::qualified_codec_impl::CanonicalSerializedPayloadV2;
+    pub use super::qualified_codec_impl::CanonicalSerializerIdentityV2;
+    pub use super::qualified_codec_impl::ExactTokenCounterV2;
+    pub use super::qualified_codec_impl::QualifiedContextProfileV2;
+    pub use super::qualified_codec_impl::QualifiedExactTokenizerV2;
+    pub use super::qualified_codec_impl::TokenizerIdentityV2;
+}
+
 pub use requirements::CompilationRequirementsV1;
 pub use requirements::MandatoryContextGroup;
 pub use requirements::compile_with_requirements;

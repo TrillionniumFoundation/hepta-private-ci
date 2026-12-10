@@ -126,6 +126,15 @@ def render_byte_table(manifest: dict[str, Any]) -> str:
     return "\n".join(rows)
 
 
+def render_proof_namespaces(manifest: dict[str, Any]) -> str:
+    rows = ["| Namespace | Source | Contract |", "|---|---|---|"]
+    for entry in manifest["proofNamespaces"]:
+        rows.append(
+            f"| `{entry['namespace']}` | `{entry['sourcePath']}` | {entry['contract']} |"
+        )
+    return "\n".join(rows)
+
+
 def render_technical(manifest: dict[str, Any], digest: str) -> str:
     surface = "\n".join(f"- `{entry}`" for entry in manifest["publicSurface"])
     roots = "\n".join(f"- `{entry}`" for entry in manifest["sourceRoots"])
@@ -165,6 +174,14 @@ The strict V2 boundary treats admission verifiers, provider framing policies, ex
 provider evidence verifiers as qualified host capabilities. Missing capabilities and identity
 mismatches fail closed. Candidate-level registered token costs may guide preselection, but they are
 not accepted as proof of the final provider request token count.
+
+### Proof namespaces
+
+{render_proof_namespaces(manifest)}
+
+These contracts are not interchangeable aliases. The explicit developer-payload mode does not
+claim complete provider-request coverage. Cargo and Bazel both compile the same `src/lib.rs`
+extension entry; the unchanged prior runtime remains in its private compatibility module.
 
 ## 3. Authoritative source locations
 
@@ -299,13 +316,22 @@ command succeeded.
 def implementation_map(manifest: dict[str, Any], digest: str) -> dict[str, Any]:
     anchor = source_anchor(manifest)
     return {
+        "schema": "hepta.module-implementation-map.v3",
         "schemaVersion": 3,
         "module": manifest["module"],
+        "productionImplementation": manifest["productionImplementation"],
+        "sourceBase": {
+            "commit": manifest["reviewedBaseSha"],
+            "tree": manifest["reviewedBaseTree"],
+        },
+        "nativeOperations": manifest["nativeOperations"],
+        "proofNamespaces": manifest["proofNamespaces"],
         "generated": {
             "manifest": "docs/modules/context.compiler/MODULE_MANIFEST.json",
             "manifestSha256": digest,
             "generator": manifest["generatedBy"],
             "reviewedBaseSha": manifest["reviewedBaseSha"],
+            "reviewedBaseTree": manifest["reviewedBaseTree"],
             "branch": manifest["branch"],
         },
         "status": manifest["status"],
@@ -451,6 +477,14 @@ def render_current_product_path(manifest: dict[str, Any], digest: str) -> str:
 The physical exact-body observer is now present. The remaining architectural distinction is that
 strict compilation/staging is not yet the default sole path and the current admission snapshot plus
 V2 terminal receipt are not yet both resolved inside the same provider-attempt lifecycle.
+
+## Proof namespaces
+
+{render_proof_namespaces(manifest)}
+
+`productionImplementation: false` remains explicit: prepare_delivery_v2 and the canonical
+ProviderInvocationReceipt/observe_delivery chain are implemented APIs, but their sole-path
+composition in the physical pre-send callback and durable terminal owner is not claimed here.
 
 ## Concrete adapter truth
 

@@ -6,13 +6,13 @@
 | Dimension | State | Evidence-based interpretation |
 |---|---|---|
 | Core implementation | **complete** | V2 compilation, verified admission, canonical byte coverage, typed snapshot successor, attachment, delivery preparation and provider evidence observation are implemented. |
-| Product composition | **partial** | The named registry/intelligence/Agentd path, durable stage owner and Core exact-encoded-body observer are composed in source. Strict preparation and V2 terminal accounting are not yet the sole default serving path. |
-| V2 provider closure | **incomplete** | Core can now fail closed on the exact encoded request body, while the strict compiler owns canonical serialization and exact-tokenizer attestations. A qualified concrete tokenizer, authoritative admission owner and sole-path preparation/terminal composition remain open. |
+| Product composition | **partial** | The registry/intelligence/Agentd path, durable stage owner, exact encoded-body observer, signed-source compiler and explicitly selected runtime callbacks are connected in source. These separate contracts are not yet one default serving and terminal path. |
+| V2 provider closure | **incomplete** | Core enforces the exact encoded-body callback, while the explicit developer-payload runtime has its own identity and lifecycle. A host-pinned authority, qualified concrete tokenizer and sole-path full-request preparation/terminal composition remain open. |
 | Current-head qualification | **absent** | No immutable qualification receipt for the exact branch head may be claimed before the qualification workflow completes. |
 
-- Manifest SHA-256: `4047e0f37cc55e4274412c4c707b9d88a67bae0ce4669f67cee3402ea84f7975`
-- Source fingerprint SHA-256: `9fdd7f432d66b97ba0b6703332a5d252573d6f975af2a40ae6c661e89875c7e7`
-- Source objects in fingerprint: `62`
+- Manifest SHA-256: `2bdb081cd8ab7275db0bf6d8d82bfee514621927d5932e524dfcde86ef92740c`
+- Source fingerprint SHA-256: `b47464fc7cbe0f8696d3f5211cd3024f9553c414ece6d4f764d8a287bcfced8c`
+- Source objects in fingerprint: `104`
 - Work package: `CTX-1-CONTEXT-COMPILER` / `integration_in_progress`
 
 ## Actual product callers
@@ -26,6 +26,11 @@
 | exact encoded body | `codex-rs/core/src/model_provider_policy/attempt_owner.rs` | `LeaseFinalRequestObserver` | physical pre-transport gate composed |
 | provider lease ABI | `codex-rs/ext/extension-api/src/contributors/model_provider_policy.rs` | `observe_final_request` | exact-body callback composed |
 | V2 terminal observation | `codex-rs/hepta-context-compiler/src/provider_delivery.rs` | `observe_provider_bound_delivery_v2` | source composed; terminal product adapter remains partial |
+| legacy compile and stage | `codex-rs/hepta-agentd/src/prompt_runtime.rs` | `compile_and_stage` | existing product path retained |
+| qualified signed-source compile | `codex-rs/hepta-intelligence/src/qualified_prompt_context.rs` | `compile_qualified_v3` | explicit public path; requires host-pinned authority and tokenizer capabilities |
+| explicit runtime selection | `codex-rs/ext/hepta-prompt/src/lib.rs` | `new_context_compiler_v2` | opt-in per-host mode; legacy constructor retains existing behavior |
+| qualified runtime lifecycle | `codex-rs/ext/hepta-prompt/src/context_runtime_v2_extension.rs` | `install_context_compiler_runtime_v2` | prepare, final-use, dispatch-claim and terminal callbacks connected |
+| developer payload final use | `codex-rs/core/src/model_provider_policy/ephemeral_input.rs` | `prepare_ephemeral_model_input` | new developer-policy source requires a final-use guard; existing source limits retained |
 
 ## Actual call graph
 
@@ -68,13 +73,27 @@ The physical exact-body observer is now present. The remaining architectural dis
 strict compilation/staging is not yet the default sole path and the current admission snapshot plus
 V2 terminal receipt are not yet both resolved inside the same provider-attempt lifecycle.
 
+## Proof namespaces
+
+| Namespace | Source | Contract |
+|---|---|---|
+| `crate root` | `codex-rs/hepta-context-compiler/src/provider_request.rs` | Existing provider-request encoding, proof domains, limits and public exports remain unchanged. |
+| `provider_bound` | `codex-rs/hepta-context-compiler/src/provider_bound.rs` | Canonical context and full provider-request coverage have distinct proofs; consumers bind this namespace explicitly. |
+| `qualified_codec` | `codex-rs/hepta-context-compiler/src/qualified_codec.rs` | Signed-source developer-payload compilation uses its own codec identities; its payload digest does not attest a full provider body. |
+
+`productionImplementation: false` remains explicit: prepare_delivery_v2 and the canonical
+ProviderInvocationReceipt/observe_delivery chain are implemented APIs, but their sole-path
+composition in the physical pre-send callback and durable terminal owner is not claimed here.
+
 ## Concrete adapter truth
 
-- **admissionVerifier:** Strict APIs require a verifier identity, but the current named product path still constructs provisional registry-bound admissions inside the same trust domain.
+- **admissionVerifier:** SignedAdmissionVerifierV2 verifies record and snapshot signatures with the official Ed25519 verifier. The qualified host must pin the issuer key; the verifier does not create an independent authority owner.
 - **tokenizer:** Strict APIs tokenize actual canonical/final bytes and bind provider/model/binary/version/vocabulary/normalization identities; a concrete independently qualified production executable is not yet selected.
-- **serializer:** CanonicalContextSerializerV2 is compiler-owned and does not accept caller-supplied final payload bytes.
+- **serializer:** The existing root provider-request codec, provider_bound canonical full-request family, and qualified_codec developer-payload family retain separate identities and digest domains.
 - **providerRequest:** Core observes the exact encoded body immediately before transport and fails closed when a required observer is absent.
 - **deliveryEvidence:** Canonical provider receipt validation exists; Agentd has not yet made the V2 receipt the sole durable terminal record.
+- **runtimeMode:** PromptRuntimeHost::new preserves the legacy path. new_context_compiler_v2 explicitly selects a developer-payload lifecycle; it does not itself establish full provider-body coverage or default activation.
+- **durablePayload:** Provider-bound durable schema 2 stores identities, digest and length, claims, and terminal state. Raw provider bytes remain in controlled memory; unclaimed recovery requires exact identity revalidation and claimed attempts require reconciliation.
 
 ## Supported roles
 
