@@ -111,3 +111,7 @@ fn validate_clock(snapshot: &GlobalStateSnapshotV1, now: u64) -> Result<(), Plan
 #[cfg(test)]
 #[path = "planner_ingress_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "planner_freshness_tests.rs"]
+mod freshness_tests;

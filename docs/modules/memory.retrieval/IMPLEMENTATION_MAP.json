@@ -33,7 +33,8 @@
       "sourcePathExists": true,
       "designOperation": "retrieve_v2",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "40f8cbb4bd96c840b117f5dedace3ffc9fef3d69"
     },
     {
       "operation": "compile_cue",
@@ -47,7 +48,8 @@
       "sourcePathExists": true,
       "designOperation": "compile_cue",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "037e52babe09881033016db753e8c9b7b7f77c0d"
     },
     {
       "operation": "build_candidate_union_from_generated",
@@ -62,7 +64,8 @@
       "sourcePathExists": true,
       "designOperation": "retrieve",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "037e52babe09881033016db753e8c9b7b7f77c0d"
     },
     {
       "operation": "settle_engram",
@@ -76,7 +79,8 @@
       "sourcePathExists": true,
       "designOperation": "engram_settle",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "44724ae8a1a39619a57be5b719f69939673906fd"
     },
     {
       "operation": "recall_generated_with_engram",
@@ -91,7 +95,8 @@
       "sourcePathExists": true,
       "designOperation": "recall",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "037e52babe09881033016db753e8c9b7b7f77c0d"
     },
     {
       "operation": "observe_retrieval_assignment",
@@ -105,7 +110,8 @@
       "sourcePathExists": true,
       "designOperation": "assignment_observation",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "925855a2db50dcca1db1608d9acd6de98463c2db"
     },
     {
       "operation": "build_candidate_union",
@@ -117,7 +123,8 @@
       "sourcePathExists": true,
       "designOperation": "build_candidate_union",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "d4eb7b1e36621113bf31ba60a20c72fc2a3497c5"
     },
     {
       "operation": "recall",
@@ -129,7 +136,8 @@
       "sourcePathExists": true,
       "designOperation": "recall",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "d4eb7b1e36621113bf31ba60a20c72fc2a3497c5"
     },
     {
       "operation": "adapt_generation_bound_recall_to_canonical_shadow_v1",
@@ -143,7 +151,8 @@
       "sourcePathExists": true,
       "designOperation": "canonical_recall_shadow_adapter",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "d4eb7b1e36621113bf31ba60a20c72fc2a3497c5"
     }
   ],
   "repositoryControlledGaps": [
@@ -191,8 +200,8 @@
   ],
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "4c2fe474101d4756202edd6d44e24588de144654",
-    "tree": "a8ad7887e95fc6693040ece09f32e7c38c3a4320"
+    "commit": "4a02fab70bb100e393d1f50c3761cc3489052293",
+    "tree": "15052274a08d666e61bfcd84ab22fdab0c310714"
   },
   "observedSourcePaths": [
     ".github/workflows/hepta-memory-retrieval-qualification-host.yml",
@@ -217,6 +226,16 @@
     "codex-rs/hepta-learning-ledger/src/retrieval_assignment.rs",
     "codex-rs/hepta-learning-ledger/src/retrieval_assignment_tests.rs",
     "codex-rs/hepta-memory-retrieval",
+    "codex-rs/hepta-memory-retrieval/src/decision.rs",
+    "codex-rs/hepta-memory-retrieval/src/decision_tests.rs",
+    "codex-rs/hepta-memory-retrieval/src/engram.rs",
+    "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
+    "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+    "codex-rs/hepta-memory-retrieval/src/generation_bound_tests.rs",
+    "codex-rs/hepta-memory-retrieval/src/generator.rs",
+    "codex-rs/hepta-memory-retrieval/src/generator_tests.rs",
+    "codex-rs/hepta-memory-retrieval/src/v2.rs",
+    "codex-rs/hepta-memory-retrieval/src/v2_tests.rs",
     "codex-rs/hepta-memory/Cargo.toml",
     "codex-rs/hepta-memory/src/cognitive_intelligence_writer.rs",
     "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
@@ -226,6 +245,7 @@
     "codex-rs/hepta-memory/src/cognitive_retrieval_adapter_tests.rs",
     "codex-rs/hepta-memory/src/cognitive_retrieval_observation.rs",
     "codex-rs/hepta-memory/src/cognitive_retrieval_observation_tests.rs",
+    "docs/modules/memory.retrieval/TECHNICAL.md",
     "qualification/memory-retrieval/TARGET_HOST.md"
   ],
   "canonicalCognitiveRecallMigration": {
@@ -248,11 +268,11 @@
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
-      "object": "3fc00b99c1f4a63e35712b4307f782179c815471"
+      "object": "354d12ae300e7b339e70110ba76b219a06862f54"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval",
-      "object": "29bd07a8119f0d538319570fef1a6bb7068607d0"
+      "object": "442ace646dcf5e21027b6a9c3accddc2baa53d03"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/decision.rs",
@@ -264,7 +284,7 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
-      "object": "afbb4ec7961849d9baaf40a9759584aaccfee334"
+      "object": "44724ae8a1a39619a57be5b719f69939673906fd"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
@@ -276,7 +296,7 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_tests.rs",
-      "object": "494ca119d75c7a6c2b92b07538e2c1e0d665c317"
+      "object": "52b2c5917701e65179e9ddbdd89cc93ad4748aa7"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generator.rs",
@@ -284,7 +304,7 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generator_tests.rs",
-      "object": "8a01ef3466120c5b93333dec6ebd83e26b5ae6a1"
+      "object": "2cefabe2d46b24b4383d1815af23b39519e1186a"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/v2.rs",
@@ -298,5 +318,6 @@
       "path": "docs/modules/memory.retrieval/TECHNICAL.md",
       "object": "5b04a2e04f9a20d3337cc460b17cc0814a7e9bc4"
     }
-  ]
+  ],
+  "mappingSourceIdentityMode": "exact_blob"
 }

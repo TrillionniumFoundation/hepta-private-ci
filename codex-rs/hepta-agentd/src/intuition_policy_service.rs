@@ -35,12 +35,12 @@ pub enum AgentdIntuitionServiceErrorV1 {
     Agentd(AgentdError),
     Policy(AgentdIntuitionPolicyError),
     GenerationChangedAfterCommit {
-        receipt: AgentdIntuitionDecisionReceiptV2,
+        receipt: Box<AgentdIntuitionDecisionReceiptV2>,
     },
     /// The policy phase succeeded, but a later canonical admission boundary
     /// failed. Preserve both facts; an error must not imply that no append ran.
     AdmissionFailedAfterPolicy {
-        receipt: AgentdIntuitionDecisionReceiptV2,
+        receipt: Box<AgentdIntuitionDecisionReceiptV2>,
         source: Box<AgentdError>,
     },
 }
@@ -68,7 +68,7 @@ impl AgentdIntuitionServiceErrorV1 {
     pub fn acknowledged_policy_receipt(&self) -> Option<&AgentdIntuitionDecisionReceiptV2> {
         match self {
             Self::GenerationChangedAfterCommit { receipt }
-            | Self::AdmissionFailedAfterPolicy { receipt, .. } => Some(receipt),
+            | Self::AdmissionFailedAfterPolicy { receipt, .. } => Some(receipt.as_ref()),
             Self::NotConfigured | Self::NotReady | Self::Agentd(_) | Self::Policy(_) => None,
         }
     }
@@ -173,7 +173,9 @@ impl AgentdState {
             || crate::authbus_ingress::now_ms().map_err(AgentdIntuitionPolicyError::FinalClock),
         )?;
         retain_committed_receipt(self.automation_admission_ready(), receipt).map_err(|receipt| {
-            AgentdIntuitionServiceErrorV1::GenerationChangedAfterCommit { receipt }
+            AgentdIntuitionServiceErrorV1::GenerationChangedAfterCommit {
+                receipt: Box::new(receipt),
+            }
         })
     }
 }

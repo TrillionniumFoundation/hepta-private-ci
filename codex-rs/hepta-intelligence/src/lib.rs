@@ -148,6 +148,7 @@ pub use capability_snapshot::CapabilitySnapshotRequestV2;
 pub use capability_snapshot::CapabilitySnapshotV2;
 
 mod prompt_pipeline;
+mod prompt_product_v3;
 
 pub use prompt_pipeline::PreparedPromptContextV1;
 pub use prompt_pipeline::PreparedPromptDeliveryV1;
@@ -165,6 +166,7 @@ mod ndu_snapshot;
 mod pipeline_v2;
 mod pipeline_v3;
 mod prompt_delivery;
+mod provider_bound_prompt;
 
 pub use ndu_snapshot::NduSnapshotRefError;
 pub use ndu_snapshot::NduSnapshotRefV1;
@@ -180,6 +182,23 @@ pub use prompt_delivery::PromptRegistryCompilationErrorV2;
 pub use prompt_delivery::PromptRegistryCompilationRequestV2;
 pub use prompt_delivery::PromptRegistryCompiledContextV2;
 pub use prompt_delivery::compile_prompt_registry_v2;
+pub use provider_bound_prompt::PreparedProviderBoundPromptV2;
+pub use provider_bound_prompt::ProviderBoundPromptErrorV2;
+pub use provider_bound_prompt::ProviderBoundPromptPrepareRequestV2;
+pub use provider_bound_prompt::ProviderRequestBuilderV2;
+pub use provider_bound_prompt::ProviderRequestMaterializationV2;
+pub use provider_bound_prompt::prepare_provider_bound_prompt_v2;
+
+pub use prompt_product_v3::PreparedPromptDeliveryV3;
+pub use prompt_product_v3::PromptExactTokenizerV3;
+pub use prompt_product_v3::PromptExecutionProfileV3;
+pub use prompt_product_v3::PromptProductV3Error;
+pub use prompt_product_v3::PromptRegistryCompilationRequestV3;
+pub use prompt_product_v3::PromptRegistryCompiledContextV3;
+pub use prompt_product_v3::PromptTokenizerIdentityV3;
+pub use prompt_product_v3::compile_prompt_registry_v3;
+pub use prompt_product_v3::observe_prompt_delivery_v3;
+pub use prompt_product_v3::prepare_prompt_delivery_v3;
 
 mod pipeline;
 

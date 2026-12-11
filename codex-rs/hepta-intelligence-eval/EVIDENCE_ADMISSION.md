@@ -10,14 +10,24 @@ The normative production surface is [`PRODUCTION_CONTRACT.md`](PRODUCTION_CONTRA
 
 ## Authenticated evidence boundary
 
-`AuthenticatedPrincipalV1::validate`, the legacy evaluator and the V1/V2 dataset
-receipt APIs validate supplied structure and digests. They do not authenticate an
+`AuthenticatedPrincipalV1::validate` and the V1/V2 dataset receipt APIs validate
+supplied structure and digests. They do not authenticate an
 external caller or prove that an estimate was produced by an independent actor.
-They are available only through the explicit `trusted-inprocess-eval`
-compatibility feature. Default builds do not expose direct evaluator entrypoints.
+The unsigned legacy evaluation entrypoints in this crate are available only
+through the explicit `trusted-inprocess-eval` compatibility feature. Default
+builds also expose `decide_with_signed_evidence_v2`, which verifies actual
+signatures and role separation but accepts caller-supplied metric evidence.
 
-Qualification-scoped product evaluation enters through `ProductEvaluationRunnerV1::qualify_and_persist`. The runner derives the exact bundle from sealed estimator receipts and invokes signed V2 verification internally. A `SystemLongitudinal` request uses the same runner with V3 observed-time evidence. The low-level `decide_with_signed_evidence_v2` and `decide_with_signed_longitudinal_evidence_v3` functions are crate-internal verification primitives, not default cross-crate ingress; signed window names alone are insufficient. V1/V2 authenticate the submitted bytes, then reject that stronger
-claim with `MissingLongitudinalTiming`. The host constructs `LearningEvidenceVerifierV1`
+Qualification-scoped product evaluation enters through
+`ProductEvaluationRunnerV1::qualify_and_persist`. The runner derives the exact
+bundle from sealed estimator receipts, invokes signed V2 verification and
+requires durable qualification publication. A `SystemLongitudinal` product
+request uses the same runner with the crate-internal V3 verifier and observed
+time evidence. The public signed V2 verifier is a weaker attested-decision
+surface: it does not require the runner's sealed estimator, authoritative
+holdout owner or publication receipt. Signed window names alone are insufficient;
+V1/V2 reject the stronger longitudinal claim with `MissingLongitudinalTiming`.
+The host constructs `LearningEvidenceVerifierV1`
 from its authority store and distributes the resulting trust digest to signers.
 Never construct that verifier from the same remote request being evaluated.
 
@@ -44,6 +54,14 @@ estimation and selection/promotion authorization remain separate host duties.
 Exact signed-request replay is read-only evaluation; one-use holdouts remain the
 registry/journal's responsibility. This does not replace AuthBus execution replay
 protection or authorize effects.
+
+Ordinary Agentd action evaluation and plasticity still consume the public signed
+V2 surface; current-owner/run binding does not supply missing product provenance.
+The evaluated-shadow and cross-owner-terminal consumers already require sealed
+product qualification and additional actual-artifact bindings. Their guarantees
+must be retained when ordinary action/proposal consumers are migrated; see
+the production contract's consumer guarantees. This distinction grants no new
+authority and does not equate an action ID with a qualified policy artifact.
 
 ## Preregistered metric roles
 

@@ -676,10 +676,12 @@ async fn oversized_initial_response_does_not_close_the_shared_host() {
         .create_session(Arc::new(RecordingDelegate::default()))
         .await
         .expect("create remote session");
+    let mut request = execute_request(&format!(r#"text("x".repeat({MAX_FRAME_BYTES}));"#));
+    // Keep the oversized result on the initial-response path even when a busy
+    // worker needs longer than the default yield interval to produce it.
+    request.yield_time_ms = Some(60_000);
     let started = session
-        .execute(execute_request(&format!(
-            r#"text("x".repeat({MAX_FRAME_BYTES}));"#
-        )))
+        .execute(request)
         .await
         .expect("start oversized response");
     let error = started
