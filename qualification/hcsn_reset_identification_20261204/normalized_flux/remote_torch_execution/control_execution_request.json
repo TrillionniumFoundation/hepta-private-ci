@@ -1,0 +1,20 @@
+{
+  "host": "rog",
+  "executable": "/home/qian-qi/.venvs/rocm10/bin/python",
+  "args": [
+    "-B",
+    "/home/qian-qi/HeptaRuntimeTasks/hcsn-normalized-flux-cpu-20261204-v1/qualify_torch.py"
+  ],
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks/hcsn-normalized-flux-cpu-20261204-v1",
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "HIP_VISIBLE_DEVICES": "",
+    "ROCR_VISIBLE_DEVICES": "",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "timeout_seconds": 180,
+  "idempotency_key": "hcsn-normalized-flux-cpu-qualify-20261204-v1"
+}

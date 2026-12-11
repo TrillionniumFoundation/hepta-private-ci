@@ -1,0 +1,106 @@
+--- a/he_xiong_reference.py
++++ b/he_xiong_reference.py
+@@ -5,7 +5,7 @@
+ an instantaneous state reset, and an absolute refractory duration.
+ """
+ from dataclasses import dataclass
+-from math import exp, expm1, isfinite, pi, sqrt
++from math import exp, expm1, isfinite, pi, sqrt, fsum
+ 
+ from scipy.special import log_ndtr, ndtr
+ 
+@@ -165,7 +165,94 @@
+             lower -= factor * cdf_laplace(self.neg - power, center - x, self.width)
+         return self.pos * upper + self.neg * lower if derivative else upper + lower
+ 
++    def _passage_margin_derivative(self, margin, horizon, discount):
++        """Derivative of the same finite-horizon discounted hitting transform."""
++        width = self.params.volatility * sqrt(horizon)
++        terms = []
++        for power, center in self._terms(discount, horizon):
++            point = (center - margin) / width
++            value = exp(power * margin + log_ndtr(point))
++            density = exp(power * margin - point * point / 2) / sqrt(2 * pi)
++            terms.append(power * value - density / width)
++        return fsum(terms)
++
++    def _equity_local_quadrature(self, x, derivative):
++        """Eight-node local Volterra rule; derivative of that numerical rule.
++
++        Differentiating the mapped quadrature propagates its moving nodes,
++        the integration scale, the kernel and the cash source. This keeps
++        value and x-gradient on the same finite-dimensional numerical map.
++        """
++        nodes = (
++            (-0.9602898564975363, 0.1012285362903763),
++            (-0.7966664774136267, 0.2223810344533745),
++            (-0.5255324099163290, 0.3137066458778873),
++            (-0.1834346424956498, 0.3626837833783620),
++            ( 0.1834346424956498, 0.3626837833783620),
++            ( 0.5255324099163290, 0.3137066458778873),
++            ( 0.7966664774136267, 0.2223810344533745),
++            ( 0.9602898564975363, 0.1012285362903763),
++        )
++        boundary_cash = (
++            self.params.dividend * self.boundary
++            + self.recovery_value - self.overhead
++        )
++        terms = []
++        for node, weight in nodes:
++            fraction = 0.5 * (1.0 + node)
++            y, distance = x * fraction, x * (1.0 - fraction)
++            cash = (
++                boundary_cash
++                + self.params.dividend * self.boundary * expm1(y)
++                + self.terminal * (1.0 - self.passage(y, self.params.maturity))
++                + (self.recovery_value - self.amortized)
++                * (self.passage(y, self.params.maturity, self.q) - 1.0)
++            )
++            kernel = -exp(self.neg * distance) * expm1((self.pos - self.neg) * distance)
++            if derivative:
++                kernel_x = (
++                    self.neg * exp(self.neg * distance)
++                    - self.pos * exp(self.pos * distance)
++                )
++                cash_x = (
++                    self.params.dividend * self.boundary * exp(y)
++                    - self.terminal * self._passage_margin_derivative(y, self.params.maturity, 0.0)
++                    + (self.recovery_value - self.amortized)
++                    * self._passage_margin_derivative(y, self.params.maturity, self.q)
++                )
++                terms.append(weight * (
++                    (kernel + x * (1.0 - fraction) * kernel_x) * cash
++                    + x * fraction * kernel * cash_x
++                ))
++            else:
++                terms.append(weight * x * kernel * cash)
++        return 0.5 * fsum(terms) / self.scale
++
+     def _equity_resolvent(self, x, derivative):
++        """Smooth splice; no negative-value clipping or parameter changes."""
++        if x <= 0:
++            return 0.0
++        cutoff = 1.0 / (50.0 + 10.0 / self.width + 10.0 * (self.pos - self.neg))
++        lower = 0.5 * cutoff
++        if x <= lower:
++            return self._equity_local_quadrature(x, derivative)
++        if x >= cutoff:
++            return self._equity_closed_resolvent(x, derivative)
++        fraction = (x - lower) / (cutoff - lower)
++        weight = fraction**3 * (10.0 + fraction * (-15.0 + 6.0 * fraction))
++        local_value = self._equity_local_quadrature(x, False)
++        closed_value = self._equity_closed_resolvent(x, False)
++        if not derivative:
++            return local_value + weight * (closed_value - local_value)
++        local_gradient = self._equity_local_quadrature(x, True)
++        closed_gradient = self._equity_closed_resolvent(x, True)
++        weight_gradient = 30.0 * fraction**2 * (1.0 - fraction)**2 / (cutoff - lower)
++        return (
++            local_gradient + weight * (closed_gradient - local_gradient)
++            + weight_gradient * (closed_value - local_value)
++        )
++
++    def _equity_closed_resolvent(self, x, derivative):
+         if x <= 0:
+             return 0.0
+         return (

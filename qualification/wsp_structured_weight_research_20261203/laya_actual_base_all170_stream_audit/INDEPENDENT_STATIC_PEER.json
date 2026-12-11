@@ -1,0 +1,80 @@
+{
+  "complete_input_pins": {
+    "DESCRIPTIVE_SUMMARY.json": {
+      "bytes": 234941,
+      "sha256": "432fd2a14e13682ce9312b12683527b3650e5b5336ced93e11fde84d7b2ed6aa"
+    },
+    "PROTOCOL_FROZEN.json": {
+      "bytes": 2781,
+      "sha256": "ae04a8b1798aaa1df1a2fdaeea55fc5d996dcade69b8d9f7a13a4bf43ab54eae"
+    },
+    "actual_v1/ACT_FIRST_LAYER_GROUPS.json": {
+      "bytes": 747710,
+      "sha256": "70b3eda9dddf083f94c3cbe33e9788b7c6067b695d44308e0cf39ef52e9a5cac"
+    },
+    "actual_v1/RESULT.json": {
+      "bytes": 310545,
+      "sha256": "691d4ef3818aa202918d5e83db43ee624b9d86e7d6336c4bf645930cb466f506"
+    },
+    "derive_descriptive_statistics.py": {
+      "bytes": 6914,
+      "sha256": "cf16c35115fab854f5d823dc47af9343a757eb1be64b16e9de1a836c930283dc"
+    },
+    "scan_weights.py": {
+      "bytes": 14855,
+      "sha256": "fe6a9548f86453cbffed9b173b8ea6e9732941df6f01f2490a5a107a5fd1ecc9"
+    }
+  },
+  "findings": [
+    {
+      "conclusion": "For F16 normal x=(1024+m)2^(e-25), integer coefficient at2^-24 is(1024+m)2^(e-1); for F32 the analogous grid2^-149 uses(2^23+m)2^(e-1). Subnormals use m and sign; NaN/Inf are separately counted, not zero-filled.",
+      "topic": "IEEE exact decoder"
+    },
+    {
+      "conclusion": "Each 1MiB chunk has at most524288 F16 words. All321908998 elements fit signed64 counts; bincount without weights and int64 accumulation do not use floating weight reduction. Pinned header, no gaps/overlaps, exact shapes/dtypes, EOF, full SHA and same opened-file version bind the actual scanned original file.",
+      "topic": "Integer histogram and complete byte extent"
+    },
+    {
+      "conclusion": "Finite signed sum, absolute sum, squared sum and extrema are integer sums on the declared dyadic grid. Population variance is(n*sum_squares-sum^2)/n^2 with doubled grid exponent. Zero sign remains explicitly counted; nonfinite summaries are separated. Nothing asserts downstream activations finite.",
+      "topic": "Exact moments"
+    },
+    {
+      "conclusion": "256 rows each split into768 pooled and4 confidence coefficients. Confidence statistic C/(P+C) is squared-Frobenius-norm share. Per-parameter RMS ratio sqrt((C/(256*4))/(P/(256*768)))=sqrt(192*C/P); row formula identical. Exact all-group squared-sum reconstruction is checked by producer.",
+      "topic": "ACT group and RMS units"
+    },
+    {
+      "conclusion": "Decimal25-digit sqrt/RMS are descriptive approximations; exact Fraction sums/ratios remain saved. About0.00411147 squared-norm share and0.890315 RMS ratio do not prove confidence suppression, activation contribution, defective circuits, prediction quality or economic utility. Input scale/covariance, downstream nonlinearities, parameter gauge and current adapter remain separate.",
+      "topic": "Display and inference"
+    },
+    {
+      "conclusion": "This is only original643835514-byte base SHA9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204,170tensors/321908998parameters. The current small9988-byte adapter requires its separate binding; no merged-effective model assertion.",
+      "topic": "Original vs current model"
+    },
+    {
+      "conclusion": "Scan actual2.562843selfCPU/10.197193041036371main-entrywall includes full payload and ACT group writes before snapshot; excludes final bounded RESULT serialization/readback/fsync/stdout as declared. Initial/final child totals are compared, not absolute-zero inherited-counter logic.",
+      "topic": "Recorded resource scope"
+    }
+  ],
+  "input_root": "/tmp/wsp-20a6-root-recovery/laya_base_stream_audit_v1",
+  "new_checkpoint_bytes_read": 0,
+  "new_numpy_torch_model_NN_DP_optimizer": 0,
+  "new_scanner_or_derivation_function_calls": 0,
+  "nonblocking_receipt_note": {
+    "location": "derive_descriptive_statistics.py final DESCRIPTIVE_SUMMARY write",
+    "observation": "Actual source does write+close, but no os.fsync/readback. Its cost.scope mentions an excluded fsync tail that was not called. Treat the stored source/output and independently persistent full SHA as evidence; do not assert this helper itself provided fsync durability. No math rerun or source mutation requested."
+  },
+  "observed_producer_claims_not_independently_recomputed": {
+    "complete_tensor_count": 170,
+    "confidence_squared_norm_share": "0.004111471635938313592524211",
+    "confidence_vs_pooled_per_parameter_RMS_ratio": "0.8903154270366374614249384",
+    "nonfinite": {
+      "infinity": 0,
+      "nan": 0
+    },
+    "status": "COMPLETE_ALL170_TENSORS",
+    "total_parameters": 321908998
+  },
+  "schema": "hepta.laya-base.weight-audit.independent-static-peer.v1",
+  "scope": "Complete scan and descriptive-source static review, protocol and retained identity/schema inspection only; not a second scan or an independent recomputation of 321908998 weight values or all summaries.",
+  "status": "PASS_STATIC_MATHEMATICS_AND_SCOPE"
+}
