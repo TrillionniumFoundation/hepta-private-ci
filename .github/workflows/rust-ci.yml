@@ -242,7 +242,7 @@ jobs:
         cargo_shear,
         argument_comment_lint_package,
       ]
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     steps:
       - name: Summarize
