@@ -9,6 +9,8 @@
 
 #![forbid(unsafe_code)]
 
+mod provider_bound;
+
 use std::fmt;
 use std::future::Future;
 use std::pin::Pin;
@@ -25,6 +27,7 @@ use codex_extension_api::ExtensionData;
 use codex_extension_api::ExtensionFuture;
 use codex_extension_api::ExtensionRegistryBuilder;
 use codex_extension_api::ModelProviderAttemptLease;
+use codex_extension_api::ModelProviderExactTokenizerHost;
 use codex_extension_api::ModelProviderInvocationInput;
 use codex_extension_api::ModelProviderPolicyContributor;
 use codex_extension_api::ModelProviderPolicyDecision;
@@ -244,6 +247,7 @@ pub struct PromptRuntimeHost {
     prepare: Arc<PromptRuntimePrepareFn>,
     dispatch: Arc<PromptRuntimeDispatchFn>,
     record: Arc<PromptRuntimeRecordFn>,
+    exact_tokenizer: Option<ModelProviderExactTokenizerHost>,
 }
 
 impl PromptRuntimeHost {
@@ -266,7 +270,40 @@ impl PromptRuntimeHost {
             prepare: Arc::new(prepare),
             dispatch: Arc::new(dispatch),
             record: Arc::new(record),
+            exact_tokenizer: None,
         })
+    }
+
+    pub fn new_provider_bound<P, D, R>(
+        capability_id: impl Into<String>,
+        prepare: P,
+        dispatch: D,
+        record: R,
+        exact_tokenizer: ModelProviderExactTokenizerHost,
+    ) -> Result<Self, PromptRuntimeError>
+    where
+        P: Fn(PromptRuntimePrepareRequest) -> PromptRuntimePrepareFuture + Send + Sync + 'static,
+        D: Fn(PromptRuntimeDispatchRecordV1) -> PromptRuntimeDispatchFuture + Send + Sync + 'static,
+        R: Fn(PromptRuntimeTerminalRecordV1) -> PromptRuntimeRecordFuture + Send + Sync + 'static,
+    {
+        Ok(Self::new(capability_id, prepare, dispatch, record)?
+            .with_exact_tokenizer(exact_tokenizer))
+    }
+
+    #[must_use]
+    pub fn with_exact_tokenizer(
+        mut self,
+        exact_tokenizer: ModelProviderExactTokenizerHost,
+    ) -> Self {
+        self.exact_tokenizer = Some(exact_tokenizer);
+        self
+    }
+
+    #[must_use]
+    pub fn exact_tokenizer_capability_id(&self) -> Option<&str> {
+        self.exact_tokenizer
+            .as_ref()
+            .map(ModelProviderExactTokenizerHost::capability_id)
     }
 
     async fn prepare(
@@ -306,6 +343,7 @@ impl PartialEq for PromptRuntimeHost {
             && Arc::ptr_eq(&self.prepare, &other.prepare)
             && Arc::ptr_eq(&self.dispatch, &other.dispatch)
             && Arc::ptr_eq(&self.record, &other.record)
+            && self.exact_tokenizer == other.exact_tokenizer
     }
 }
 
@@ -534,6 +572,9 @@ impl ContextContributor for PromptRuntimeExtension {
         input: TurnContextContributionInput<'a>,
     ) -> ExtensionFuture<'a, Vec<PromptFragment>> {
         Box::pin(async move {
+            if let Some(tokenizer) = &self.host.exact_tokenizer {
+                provider_bound::install_turn_tokenizer(input.turn_store, tokenizer);
+            }
             let resolved = self
                 .resolve(
                     input.thread_id.to_string(),
@@ -580,6 +621,11 @@ impl ModelProviderPolicyContributor for PromptRuntimeExtension {
                 return Ok(ModelProviderPolicyDecision::Allow {
                     lease: Box::new(PromptRuntimeNoopLease),
                 });
+            }
+            if let Some(tokenizer) = &self.host.exact_tokenizer
+                && let Some(blocked) = provider_bound::check_tokenization(&input, tokenizer)
+            {
+                return Ok(blocked);
             }
             let resolved = self
                 .resolve(

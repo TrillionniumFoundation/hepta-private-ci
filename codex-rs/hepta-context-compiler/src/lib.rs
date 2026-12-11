@@ -14,6 +14,7 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
 mod candidate_bound;
+mod provider_bound_delivery;
 mod provider_request;
 mod requirements;
 mod v2;
@@ -22,6 +23,8 @@ mod wire;
 pub use candidate_bound::CandidateBoundContextCompilationReceipt;
 pub use candidate_bound::compile_candidate_bound;
 pub use candidate_bound::compile_candidate_bound_with_requirements;
+pub use provider_bound_delivery::VerifiedProviderBoundDeliveryReceiptV2;
+pub use provider_bound_delivery::observe_provider_bound_delivery_v2;
 pub use provider_request::CanonicalContextSegmentKindV2;
 pub use provider_request::CanonicalContextSegmentV2;
 pub use provider_request::CanonicalSerializedContextV2;
