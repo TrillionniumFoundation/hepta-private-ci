@@ -26,8 +26,9 @@ jobs:
     # Hosted macOS runs the full suite with bounded native test parallelism.
     # Intel can exceed 90 minutes while running the unchanged full suite.
     # Allow the job to finish and upload its Bazel diagnostics.
-    # Private cache-fallback runs compile LLVM and V8 before the full suite.
-    timeout-minutes: ${{ matrix.os == 'macos-15-intel' && 150 || github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
+    # Linux and xcode retain main's cold-toolchain allowance.
+    # Preserve Intel and private cache-fallback budgets for the other hosts.
+    timeout-minutes: ${{ (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || matrix.os == 'macos-15-intel' && 150 || github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -246,7 +247,8 @@ jobs:
     # Split the native Windows Bazel test leg across separate Windows hosts.
     # Build actions and host-loaded proc macros use the same MSVC ABI as the
     # test binaries, avoiding cross-ABI native archive linkage.
-    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || 60 }}
+    # Preserve private cache-fallback headroom and main's shard 3/4 allowance.
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || (matrix.shard == 3 || matrix.shard == 4) && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -403,7 +405,9 @@ jobs:
     # 30-minute PR budget. Run this only for post-merge commits to main and give
     # it a larger timeout.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    timeout-minutes: 40
+    # The observed native main run was still compiling at its former 40-minute cap.
+    # Preserve the complete target set and each test's original timeout.
+    timeout-minutes: 90
     runs-on: windows-latest
     name: Bazel test on windows-latest for x86_64-pc-windows-msvc (native main)
     environment:
@@ -497,8 +501,8 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   clippy:
-    # Cold native builds must finish before the complete lint target set runs.
-    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || 60 }}
+    # Retain each platform's reviewed cold-build budget and the complete lint graph.
+    timeout-minutes: ${{ (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || matrix.os == 'windows-latest' && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -608,8 +612,8 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   verify-release-build:
-    # Preserve release-mode compile coverage when the remote cache is unavailable.
-    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || 60 }}
+    # Retain each platform's reviewed cold-build budget and every release target.
+    timeout-minutes: ${{ (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || matrix.os == 'windows-latest' && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:

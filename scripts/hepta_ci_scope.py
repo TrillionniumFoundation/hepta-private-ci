@@ -82,6 +82,19 @@ BAZEL_SENSITIVE_TESTS = frozenset(
 )
 
 
+# WAL recovery depends on Windows file-handle rights. Keep a native check
+# for its implementation, fixtures and crate entry/manifest, even when the
+# affected Hepta package otherwise stays on the scoped Linux path.
+WINDOWS_WAL_INPUTS = frozenset(
+    {
+        "codex-rs/hepta-control-plane/src/scope_lane_wal.rs",
+        "codex-rs/hepta-control-plane/src/scope_lane_wal_tests.rs",
+        "codex-rs/hepta-control-plane/src/lib.rs",
+        "codex-rs/hepta-control-plane/Cargo.toml",
+    }
+)
+
+
 CANONICAL_DOC_GROUPS = {
     "docs/modules/MODULES.json": {"lifecycle"},
     "docs/architecture/ARCHITECTURE.json": set(GROUPS),
@@ -94,6 +107,7 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
     selected = set(GROUPS) if force_full else set()
     derived = force_full
     full_repo = force_full
+    windows_wal = force_full
 
     for path in paths:
         parts = PurePosixPath(path).parts
@@ -105,6 +119,9 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
             or any(ord(char) < 32 or ord(char) == 127 for char in path)
         ):
             raise ValueError(f"invalid repository path: {path!r}")
+
+        if path in WINDOWS_WAL_INPUTS:
+            windows_wal = True
 
         if path in DERIVED_ONLY_DOCS:
             derived = True
@@ -216,6 +233,7 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
         "native": bool(selected),
         "derived": derived,
         "full_repo": full_repo,
+        "windows_wal": windows_wal or full_repo,
     }
 
 

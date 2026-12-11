@@ -108,6 +108,97 @@ class SourceStatTests(unittest.TestCase):
                     capture.source_bytes(root, "fixture.txt")
 
 
+class SourceReadTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name).resolve()
+        self.path = self.root / "fixture.lock"
+        self.data = b"ordinary lock fixture\n"
+        self.path.write_bytes(self.data)
+        # Select Windows stat semantics without changing the host os module.
+        real_os = capture.os
+        windows_os = SimpleNamespace(
+            name="nt",
+            O_RDONLY=real_os.O_RDONLY,
+            O_NOFOLLOW=getattr(real_os, "O_NOFOLLOW", 0),
+            open=real_os.open,
+            fdopen=real_os.fdopen,
+            fstat=real_os.fstat,
+        )
+        operating_system = patch.object(capture, "os", windows_os)
+        operating_system.start()
+        self.addCleanup(operating_system.stop)
+
+    def metadata(self, ctime, *, inode_offset=0):
+        value = self.path.stat()
+        return SimpleNamespace(
+            st_mode=value.st_mode,
+            st_dev=value.st_dev,
+            st_ino=value.st_ino + inode_offset,
+            st_size=value.st_size,
+            st_mtime_ns=value.st_mtime_ns,
+            st_ctime_ns=ctime,
+            st_birthtime_ns=100,
+        )
+
+    def test_stable_path_and_descriptor_times_preserve_exact_bytes(self):
+        path_stat = self.metadata(100)
+        descriptor_stat = self.metadata(200)
+        with (
+            patch.object(capture, "plain", side_effect=[path_stat, path_stat]),
+            patch.object(
+                capture.os, "fstat", side_effect=[descriptor_stat, descriptor_stat]
+            ),
+        ):
+            self.assertEqual(capture.source_bytes(self.root, self.path.name), self.data)
+        self.assertEqual(self.path.read_bytes(), self.data)
+
+    def test_path_metadata_change_is_still_rejected(self):
+        descriptor_stat = self.metadata(200)
+        with (
+            patch.object(
+                capture, "plain", side_effect=[self.metadata(100), self.metadata(101)]
+            ),
+            patch.object(
+                capture.os, "fstat", side_effect=[descriptor_stat, descriptor_stat]
+            ),
+            self.assertRaisesRegex(
+                capture.CaptureError, "^source_changed_during_read$"
+            ),
+        ):
+            capture.source_bytes(self.root, self.path.name)
+
+    def test_descriptor_metadata_change_is_still_rejected(self):
+        path_stat = self.metadata(100)
+        with (
+            patch.object(capture, "plain", side_effect=[path_stat, path_stat]),
+            patch.object(
+                capture.os,
+                "fstat",
+                side_effect=[self.metadata(200), self.metadata(201)],
+            ),
+            self.assertRaisesRegex(
+                capture.CaptureError, "^source_changed_during_read$"
+            ),
+        ):
+            capture.source_bytes(self.root, self.path.name)
+
+    def test_path_and_descriptor_identity_must_still_match(self):
+        path_stat = self.metadata(100)
+        descriptor_stat = self.metadata(200, inode_offset=1)
+        with (
+            patch.object(capture, "plain", side_effect=[path_stat, path_stat]),
+            patch.object(
+                capture.os, "fstat", side_effect=[descriptor_stat, descriptor_stat]
+            ),
+            self.assertRaisesRegex(
+                capture.CaptureError, "^source_changed_during_read$"
+            ),
+        ):
+            capture.source_bytes(self.root, self.path.name)
+
+
 class CaptureTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()

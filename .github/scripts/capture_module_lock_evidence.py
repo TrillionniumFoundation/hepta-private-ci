@@ -308,7 +308,13 @@ def capture(root, runner_temp, build_outcome, prior_status):
         "manifest.json",
         (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode(),
     )
-    return 0 if manifest["capture_status"] == "COMPLETE" else 1
+    if manifest["capture_status"] != "COMPLETE":
+        print(
+            f"Module lock evidence capture failed: {manifest['error']}.",
+            file=sys.stderr,
+        )
+        return 1
+    return 0
 
 
 def main():

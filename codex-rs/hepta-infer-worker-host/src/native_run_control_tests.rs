@@ -376,7 +376,10 @@ async fn changing_history_mode_rejects_before_connecting_or_mutating_journal() {
         let record = journal
             .reserve_native(original, /*maximum_in_flight*/ 1)
             .unwrap();
+        // Release the journal's exclusive file lock before inspecting its bytes.
+        drop(journal);
         let before = std::fs::read(&path).unwrap();
+        let mut journal = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
         let changed = if original_persistent {
             driver
         } else {
@@ -397,8 +400,8 @@ async fn changing_history_mode_rejects_before_connecting_or_mutating_journal() {
             Some(&ControlError::Conflict)
         );
         assert_eq!(journal.native_record("r1"), Some(&record));
-        assert_eq!(std::fs::read(&path).unwrap(), before);
         drop(journal);
+        assert_eq!(std::fs::read(&path).unwrap(), before);
         std::fs::remove_file(path).unwrap();
     }
 }
