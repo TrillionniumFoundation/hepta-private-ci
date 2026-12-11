@@ -52,12 +52,20 @@ mod shared_encoder;
 mod sparse;
 mod task_head_native;
 mod weight_edit;
+mod weight_edit_barrier;
 mod witness;
 
 pub use barrier_event::BarrierEventErrorV1;
 pub use barrier_event::BarrierEventLawV1;
 pub use barrier_event::BarrierToleranceV1;
 pub use barrier_event::validate_joint_barrier_events_v1;
+pub use weight_edit_barrier::BarrierEditConstraintV1;
+pub use weight_edit_barrier::BarrierEditErrorV1;
+pub use weight_edit_barrier::BarrierEventScopeV1;
+pub use weight_edit_barrier::BarrierOutputGroupsV1;
+pub use weight_edit_barrier::CompiledBarrierEditV1;
+pub use weight_edit_barrier::compile_joint_barrier_weight_edit_v1;
+pub use weight_edit_barrier::joint_barrier_decoder_digest_v1;
 
 pub use cell::commit_cell_step;
 pub use cell::decide_cell;
