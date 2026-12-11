@@ -455,13 +455,18 @@ impl ContextCompilerRuntimeHostV2 {
         })
     }
 
-    pub(crate) fn with_exact_tokenizer(mut self, exact_tokenizer: ModelProviderExactTokenizerHost) -> Self {
+    pub(crate) fn with_exact_tokenizer(
+        mut self,
+        exact_tokenizer: ModelProviderExactTokenizerHost,
+    ) -> Self {
         self.exact_tokenizer = Some(exact_tokenizer);
         self
     }
 
     pub(crate) fn exact_tokenizer_capability_id(&self) -> Option<&str> {
-        self.exact_tokenizer.as_ref().map(ModelProviderExactTokenizerHost::capability_id)
+        self.exact_tokenizer
+            .as_ref()
+            .map(ModelProviderExactTokenizerHost::capability_id)
     }
 
     async fn prepare(

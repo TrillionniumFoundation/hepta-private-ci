@@ -26,6 +26,10 @@ fn fixture_digest(value: &[u8]) -> Result<ModelProviderSha256Digest, ModelProvid
     ModelProviderSha256Digest::parse(Digest32::of_bytes(value).to_string())
 }
 
+fn policy_fixture_error(error: ModelProviderPolicyError) -> Box<dyn std::error::Error> {
+    format!("{error:?}").into()
+}
+
 struct FixtureTokenizer {
     calls: Arc<AtomicUsize>,
 }
@@ -36,7 +40,10 @@ impl ModelProviderExactTokenizer for FixtureTokenizer {
         request: ModelProviderExactTokenizerRequest<'_>,
     ) -> Result<ModelProviderExactTokenizationReceipt, ModelProviderPolicyError> {
         self.calls.fetch_add(1, Ordering::SeqCst);
-        assert_eq!(request.canonical_final_request, br#"{"fixture":"canonical provider request"}"#);
+        assert_eq!(
+            request.canonical_final_request,
+            br#"{"fixture":"canonical provider request"}"#
+        );
         let tokenizer_version = "fixture-v1";
         let descriptor = ModelProviderExactTokenizerDescriptor::new(
             request.provider_id,
@@ -68,7 +75,9 @@ struct Calls {
     terminal: AtomicUsize,
 }
 
-fn runtime_host(calls: Arc<Calls>) -> Result<ContextCompilerRuntimeHostV2, Box<dyn std::error::Error>> {
+fn runtime_host(
+    calls: Arc<Calls>,
+) -> Result<ContextCompilerRuntimeHostV2, Box<dyn std::error::Error>> {
     let compilation_id = StableId::new("v2-tokenizer-compilation")?;
     let deadline_ms = current_unix_ms()? + 30_000;
     let prepare_calls = Arc::clone(&calls);
@@ -136,19 +145,23 @@ impl Fixture {
             FixtureTokenizer {
                 calls: Arc::clone(&tokenizer_calls),
             },
-        )?;
+        )
+        .map_err(policy_fixture_error)?;
         let host = PromptRuntimeHost::new_context_compiler_v2(runtime_host(Arc::clone(&calls))?)
             .with_exact_tokenizer(tokenizer.clone());
         let mut builder = ExtensionRegistryBuilder::<()>::new();
         install_prompt_runtime(&mut builder, host);
         let turn = ExtensionData::new("v2-tokenizer-turn");
         if scenario == Scenario::OtherInstance {
-            turn.insert(ModelProviderExactTokenizerHost::new(
-                CAPABILITY_ID,
-                FixtureTokenizer {
-                    calls: Arc::clone(&tokenizer_calls),
-                },
-            )?);
+            turn.insert(
+                ModelProviderExactTokenizerHost::new(
+                    CAPABILITY_ID,
+                    FixtureTokenizer {
+                        calls: Arc::clone(&tokenizer_calls),
+                    },
+                )
+                .map_err(policy_fixture_error)?,
+            );
         }
         Ok(Self {
             registry: builder.build(),
@@ -161,7 +174,9 @@ impl Fixture {
         })
     }
 
-    async fn contribute_before_attempt_capture(&self) -> Result<Arc<ModelProviderExactTokenizerHost>, Box<dyn std::error::Error>> {
+    async fn contribute_before_attempt_capture(
+        &self,
+    ) -> Result<Arc<ModelProviderExactTokenizerHost>, Box<dyn std::error::Error>> {
         assert_eq!(self.registry.context_contributors().len(), 1);
         let fragments = self.registry.context_contributors()[0]
             .contribute_turn_context(TurnContextContributionInput {
@@ -175,14 +190,22 @@ impl Fixture {
             .await;
         assert!(fragments.is_empty());
         // Core captures this capability before the ephemeral contributor runs.
-        Ok(self.turn.get::<ModelProviderExactTokenizerHost>().ok_or(
-            "the opt-in capability must already be available at attempt preparation",
-        )?)
+        Ok(self
+            .turn
+            .get::<ModelProviderExactTokenizerHost>()
+            .ok_or("the opt-in capability must already be available at attempt preparation")?)
     }
 
-    async fn prepare_input(&self, base: &ModelProviderSha256Digest) -> Result<ModelProviderSha256Digest, Box<dyn std::error::Error>> {
+    async fn prepare_input(
+        &self,
+        base: &ModelProviderSha256Digest,
+    ) -> Result<ModelProviderSha256Digest, Box<dyn std::error::Error>> {
         assert_eq!(self.registry.ephemeral_model_input_contributors().len(), 1);
-        let cwd = if cfg!(windows) { r"C:\workspace" } else { "/workspace" };
+        let cwd = if cfg!(windows) {
+            r"C:\workspace"
+        } else {
+            "/workspace"
+        };
         let proposal = self.registry.ephemeral_model_input_contributors()[0]
             .contribute(EphemeralModelInputContext {
                 schema_version: codex_extension_api::EPHEMERAL_MODEL_INPUT_SCHEMA_VERSION,
@@ -203,12 +226,17 @@ impl Fixture {
                 max_content_bytes: codex_extension_api::EPHEMERAL_MODEL_INPUT_MAX_CONTENT_BYTES,
                 max_content_tokens: codex_extension_api::EPHEMERAL_MODEL_INPUT_MAX_CONTENT_TOKENS,
             })
-            .await?
+            .await
+            .map_err(policy_fixture_error)?
             .ok_or("runtime attachment")?;
         let digest = proposal.content_sha256().clone();
         let (content, guard) = proposal.into_content_and_final_use_guard();
         assert_eq!(content, PAYLOAD);
-        guard.ok_or("runtime final-use guard")?.revalidate().await?;
+        guard
+            .ok_or("runtime final-use guard")?
+            .revalidate()
+            .await
+            .map_err(policy_fixture_error)?;
         Ok(digest)
     }
 }
@@ -221,23 +249,32 @@ async fn exercise_provider_bound_runtime(scenario: Scenario) -> TestResult {
     } else {
         assert_eq!(captured.as_ref(), &fixture.tokenizer);
     }
-    let base = fixture_digest(b"base request")?;
+    let base = fixture_digest(b"base request").map_err(policy_fixture_error)?;
     let payload_digest = fixture.prepare_input(&base).await?;
     let canonical_request = br#"{"fixture":"canonical provider request"}"#;
-    let wire = fixture_digest(canonical_request)?;
+    let wire = fixture_digest(canonical_request).map_err(policy_fixture_error)?;
     if scenario != Scenario::MissingReceipt {
-        let receipt = captured.tokenize(ModelProviderExactTokenizerRequest {
-            schema_version: MODEL_PROVIDER_EXACT_TOKENIZER_SCHEMA_VERSION,
-            attempt_id: ATTEMPT_ID,
-            provider_id: PROVIDER_ID,
-            model: MODEL,
-            wire_semantic_sha256: &wire,
-            canonical_final_request: canonical_request,
-        })?;
-        fixture.turn.get_or_init(ModelProviderExactTokenizationState::default).record(receipt)?;
+        let receipt = captured
+            .tokenize(ModelProviderExactTokenizerRequest {
+                schema_version: MODEL_PROVIDER_EXACT_TOKENIZER_SCHEMA_VERSION,
+                attempt_id: ATTEMPT_ID,
+                provider_id: PROVIDER_ID,
+                model: MODEL,
+                wire_semantic_sha256: &wire,
+                canonical_final_request: canonical_request,
+            })
+            .map_err(policy_fixture_error)?;
+        fixture
+            .turn
+            .get_or_init(ModelProviderExactTokenizationState::default)
+            .record(receipt)
+            .map_err(policy_fixture_error)?;
     }
-    let witness = fixture_digest(b"host witness")?;
-    assert_eq!(fixture.registry.model_provider_policy_contributors().len(), 1);
+    let witness = fixture_digest(b"host witness").map_err(policy_fixture_error)?;
+    assert_eq!(
+        fixture.registry.model_provider_policy_contributors().len(),
+        1
+    );
     let decision = fixture.registry.model_provider_policy_contributors()[0]
         .begin(ModelProviderInvocationInput {
             schema_version: MODEL_PROVIDER_POLICY_INPUT_SCHEMA_VERSION,
@@ -261,31 +298,41 @@ async fn exercise_provider_bound_runtime(scenario: Scenario) -> TestResult {
             previous_response_id_sha256: None,
             generate: true,
         })
-        .await?;
+        .await
+        .map_err(policy_fixture_error)?;
     if scenario == Scenario::Bound {
         let ModelProviderPolicyDecision::Allow { lease } = decision else {
             return Err("the captured matching tokenizer must permit normal dispatch".into());
         };
         assert_eq!(fixture.calls.dispatch.load(Ordering::SeqCst), 1);
-        lease.finish(ApiTerminal::NotDispatched {
-            reason_code: "fixture_completed_without_transport".to_owned(),
-        }).await?;
+        lease
+            .finish(ApiTerminal::NotDispatched {
+                reason_code: "fixture_completed_without_transport".to_owned(),
+            })
+            .await
+            .map_err(policy_fixture_error)?;
         assert_eq!(fixture.calls.terminal.load(Ordering::SeqCst), 1);
     } else {
         let ModelProviderPolicyDecision::Block { reason_code, .. } = decision else {
             return Err("invalid tokenization must block before owner dispatch".into());
         };
-        assert_eq!(reason_code, if scenario == Scenario::MissingReceipt {
-            "prompt_runtime_exact_tokenization_missing"
-        } else {
-            "prompt_runtime_exact_tokenizer_conflict"
-        });
+        assert_eq!(
+            reason_code,
+            if scenario == Scenario::MissingReceipt {
+                "prompt_runtime_exact_tokenization_missing"
+            } else {
+                "prompt_runtime_exact_tokenizer_conflict"
+            }
+        );
         assert_eq!(fixture.calls.dispatch.load(Ordering::SeqCst), 0);
         assert_eq!(fixture.calls.terminal.load(Ordering::SeqCst), 0);
     }
     assert_eq!(fixture.calls.prepare.load(Ordering::SeqCst), 1);
     assert_eq!(fixture.calls.final_use.load(Ordering::SeqCst), 1);
-    assert_eq!(fixture.tokenizer_calls.load(Ordering::SeqCst), usize::from(scenario != Scenario::MissingReceipt));
+    assert_eq!(
+        fixture.tokenizer_calls.load(Ordering::SeqCst),
+        usize::from(scenario != Scenario::MissingReceipt)
+    );
     Ok(())
 }
 

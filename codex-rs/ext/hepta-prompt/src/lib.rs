@@ -87,17 +87,31 @@ impl PromptRuntimeHost {
         R: Fn(PromptRuntimeTerminalRecordV1) -> PromptRuntimeRecordFuture + Send + Sync + 'static,
     {
         legacy::PromptRuntimeHost::new_provider_bound(
-            capability_id, prepare, dispatch, record, exact_tokenizer,
-        ).map(|host| Self { inner: PromptRuntimeHostInner::Legacy(host) })
+            capability_id,
+            prepare,
+            dispatch,
+            record,
+            exact_tokenizer,
+        )
+        .map(|host| Self {
+            inner: PromptRuntimeHostInner::Legacy(host),
+        })
     }
 
     #[must_use]
-    pub fn with_exact_tokenizer(mut self, exact_tokenizer: ModelProviderExactTokenizerHost) -> Self {
+    pub fn with_exact_tokenizer(
+        mut self,
+        exact_tokenizer: ModelProviderExactTokenizerHost,
+    ) -> Self {
         self.inner = match self.inner {
-            PromptRuntimeHostInner::Legacy(host) =>
-                PromptRuntimeHostInner::Legacy(host.with_exact_tokenizer(exact_tokenizer)),
-            PromptRuntimeHostInner::ContextCompilerV2(host) =>
-                PromptRuntimeHostInner::ContextCompilerV2(host.with_exact_tokenizer(exact_tokenizer)),
+            PromptRuntimeHostInner::Legacy(host) => {
+                PromptRuntimeHostInner::Legacy(host.with_exact_tokenizer(exact_tokenizer))
+            }
+            PromptRuntimeHostInner::ContextCompilerV2(host) => {
+                PromptRuntimeHostInner::ContextCompilerV2(
+                    host.with_exact_tokenizer(exact_tokenizer),
+                )
+            }
         };
         self
     }
