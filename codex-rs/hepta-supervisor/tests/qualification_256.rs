@@ -98,6 +98,7 @@ async fn two_hundred_fifty_six_agent_control_plane_records_lock_latency() -> any
         }
     }
 
+    let mut rejection_classes = std::collections::BTreeMap::new();
     for chunk in agents[..64].chunks(16) {
         let mut mutations = JoinSet::new();
         for agent_id in chunk {
@@ -106,19 +107,34 @@ async fn two_hundred_fifty_six_agent_control_plane_records_lock_latency() -> any
             mutations.spawn(async move {
                 let client = SupervisordClient::new(socket)?;
                 let fence = client.snapshot(agent_id).await?.control_fence;
-                assert!(client.restart(fence).await.is_err());
-                Ok::<(), codex_hepta_supervisor::SupervisorError>(())
+                let outcome = client.restart(fence).await;
+                assert!(outcome.is_err());
+                let classification = match outcome {
+                    Err(error) => rejection_class(&error),
+                    Ok(_) => "unexpected:accepted".to_string(),
+                };
+                Ok::<String, codex_hepta_supervisor::SupervisorError>(classification)
             });
         }
         while let Some(result) = mutations.join_next().await {
-            result??;
+            *rejection_classes.entry(result??).or_insert(0_u64) += 1;
         }
     }
+    eprintln!("64 normal restart outcomes by category: {rejection_classes:?}");
 
     tokio::time::sleep(Duration::from_millis(100)).await;
     cancellation.cancel();
     daemon.await??;
     let snapshot: SupervisorLockMetricsSnapshot = serde_json::from_slice(&std::fs::read(metrics)?)?;
+    eprintln!(
+        "final lock counts: tick wait={} hold={}, read wait={} hold={}, mutation wait={} hold={}",
+        snapshot.tick.wait.count,
+        snapshot.tick.hold.count,
+        snapshot.read.wait.count,
+        snapshot.read.hold.count,
+        snapshot.mutation.wait.count,
+        snapshot.mutation.hold.count,
+    );
     assert!(snapshot.tick.hold.count > 0);
     assert!(snapshot.read.hold.count >= 258);
     assert!(snapshot.mutation.hold.count >= 64);
@@ -138,4 +154,36 @@ async fn wait_for_path(path: &Path) -> anyhow::Result<()> {
         tokio::time::sleep(Duration::from_millis(10)).await;
     }
     anyhow::bail!("supervisord socket did not appear at {}", path.display())
+}
+
+fn rejection_class(error: &codex_hepta_supervisor::SupervisorError) -> String {
+    match error {
+        codex_hepta_supervisor::SupervisorError::Invalid(message) => {
+            if let Some((code, _)) = message
+                .strip_prefix("supervisord rejected request (")
+                .and_then(|value| value.split_once("): "))
+            {
+                if !code.is_empty()
+                    && code.len() <= 64
+                    && code.bytes().all(|byte| {
+                        byte.is_ascii_lowercase() || byte.is_ascii_digit() || byte == b'_'
+                    })
+                {
+                    format!("daemon:{code}")
+                } else {
+                    "daemon:noncanonical_code".to_string()
+                }
+            } else if message.contains("timed out") {
+                "transport:timeout".to_string()
+            } else if message.contains("invalid bounded response") {
+                "transport:invalid_frame".to_string()
+            } else {
+                "invalid:other".to_string()
+            }
+        }
+        codex_hepta_supervisor::SupervisorError::Io(error) => {
+            format!("transport:io:{:?}", error.kind())
+        }
+        _ => "other:error".to_string(),
+    }
 }
