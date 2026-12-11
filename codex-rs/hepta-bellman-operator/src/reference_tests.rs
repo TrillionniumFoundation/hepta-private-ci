@@ -129,9 +129,9 @@ fn op_02_regularity_admission_enforces_gain_shape_ood_and_error_budget() {
         reconstruction_gain_q32: FixedQ32::ONE,
         monotonicity_violations: 0,
         positivity_violations: 0,
-        holder_residual_q32: FixedQ32::from_raw(10),
-        action_lipschitz_residual_q32: FixedQ32::from_raw(10),
-        ood_false_acceptance_q32: FixedQ32::from_raw(10),
+        holder_residual_q32: FixedQ32::from_raw(/*raw*/ 10),
+        action_lipschitz_residual_q32: FixedQ32::from_raw(/*raw*/ 10),
+        ood_false_acceptance_q32: FixedQ32::from_raw(/*raw*/ 10),
         error_components: vec![
             OperatorErrorComponentV1 {
                 component_id: id("model"),
@@ -287,8 +287,8 @@ fn reference_receipt_binds_source_evidence_and_equal_output_inputs() {
     let mut altered_evidence = plan.clone();
     altered_evidence.cells[0].evidence_digest = digest("replacement-evidence");
     let mut altered_decomposition = plan.clone();
-    altered_decomposition.cells[0].reward = FixedQ32::from_raw(1);
-    altered_decomposition.cells[0].continuation_value = FixedQ32::from_raw(9);
+    altered_decomposition.cells[0].reward = FixedQ32::from_raw(/*raw*/ 1);
+    altered_decomposition.cells[0].continuation_value = FixedQ32::from_raw(/*raw*/ 9);
     let mut altered_terminal = plan;
     altered_terminal.cells[0].terminal = true;
     for altered_plan in [altered_evidence, altered_decomposition, altered_terminal] {

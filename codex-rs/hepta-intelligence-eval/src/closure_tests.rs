@@ -28,14 +28,14 @@ fn metric() -> MetricGateV1 {
         metric_id: id("task-utility"),
         direction: EvaluationDirectionV1::Maximize,
         candidate: EvaluationIntervalV1 {
-            lower: FixedQ32::from_raw(80),
-            upper: FixedQ32::from_raw(90),
+            lower: FixedQ32::from_raw(/*raw*/ 80),
+            upper: FixedQ32::from_raw(/*raw*/ 90),
         },
         baseline: EvaluationIntervalV1 {
-            lower: FixedQ32::from_raw(50),
-            upper: FixedQ32::from_raw(70),
+            lower: FixedQ32::from_raw(/*raw*/ 50),
+            upper: FixedQ32::from_raw(/*raw*/ 70),
         },
-        safety_floor: Some(FixedQ32::from_raw(75)),
+        safety_floor: Some(FixedQ32::from_raw(/*raw*/ 75)),
         support_digest: digest("metric-support"),
     }
 }
@@ -44,7 +44,7 @@ fn metric_contract() -> MetricContractV1 {
     MetricContractV1 {
         metric_id: id("task-utility"),
         direction: EvaluationDirectionV1::Maximize,
-        safety_floor: Some(FixedQ32::from_raw(75)),
+        safety_floor: Some(FixedQ32::from_raw(/*raw*/ 75)),
     }
 }
 
@@ -171,7 +171,7 @@ fn eval_04_rejects_role_collision_and_missing_future_windows() {
 #[test]
 fn evaluation_fails_candidate_when_interval_or_floor_does_not_pass() {
     let mut value = bundle();
-    value.metrics[0].candidate.lower = FixedQ32::from_raw(69);
+    value.metrics[0].candidate.lower = FixedQ32::from_raw(/*raw*/ 69);
     let decision = match decide_independently(value, 50) {
         Ok(decision) => decision,
         Err(error) => panic!("failed metric should produce an ineligible decision: {error}"),
@@ -254,7 +254,7 @@ fn final_holdout_registry_allows_exact_retry_but_blocks_adaptive_reuse() {
     assert_identity_conflict(&mut registry, changed_objective);
 
     let mut changed_threshold = original.clone();
-    changed_threshold.metric_contracts[0].safety_floor = Some(FixedQ32::from_raw(76));
+    changed_threshold.metric_contracts[0].safety_floor = Some(FixedQ32::from_raw(/*raw*/ 76));
     assert_identity_conflict(&mut registry, changed_threshold);
 
     let mut different_plan = original.clone();
@@ -338,7 +338,7 @@ fn independent_decision_consumes_bound_holdout_receipt() {
     );
 
     let mut changed_contract = bundle();
-    changed_contract.metrics[0].safety_floor = Some(FixedQ32::from_raw(76));
+    changed_contract.metrics[0].safety_floor = Some(FixedQ32::from_raw(/*raw*/ 76));
     assert_eq!(
         decide_independently(changed_contract, 50),
         Err(EvaluationClosureError::FrozenPlanBindingMismatch(
@@ -390,14 +390,14 @@ fn mixed_role_bundle()
             metric_id: id("resource-cost"),
             direction: EvaluationDirectionV1::Minimize,
             candidate: EvaluationIntervalV1 {
-                lower: FixedQ32::from_raw(95),
-                upper: FixedQ32::from_raw(100),
+                lower: FixedQ32::from_raw(/*raw*/ 95),
+                upper: FixedQ32::from_raw(/*raw*/ 100),
             },
             baseline: EvaluationIntervalV1 {
-                lower: FixedQ32::from_raw(80),
-                upper: FixedQ32::from_raw(90),
+                lower: FixedQ32::from_raw(/*raw*/ 80),
+                upper: FixedQ32::from_raw(/*raw*/ 90),
             },
-            safety_floor: Some(FixedQ32::from_raw(100)),
+            safety_floor: Some(FixedQ32::from_raw(/*raw*/ 100)),
             support_digest: digest("resource-support"),
         },
     ]);
@@ -449,8 +449,8 @@ fn preregistered_roles_allow_unchanged_safety_and_cost_within_budget()
     );
 
     let mut no_improvement = value.clone();
-    no_improvement.metrics[0].candidate.lower = FixedQ32::from_raw(75);
-    no_improvement.metrics[0].baseline.upper = FixedQ32::from_raw(75);
+    no_improvement.metrics[0].candidate.lower = FixedQ32::from_raw(/*raw*/ 75);
+    no_improvement.metrics[0].baseline.upper = FixedQ32::from_raw(/*raw*/ 75);
     let failed = decide_independently_v2(no_improvement, roles.clone(), 50)?;
     assert_eq!(
         (failed.disposition, failed.failed_metrics),
@@ -461,7 +461,7 @@ fn preregistered_roles_allow_unchanged_safety_and_cost_within_budget()
     );
 
     let mut over_budget = value.clone();
-    over_budget.metrics[2].candidate.upper = FixedQ32::from_raw(101);
+    over_budget.metrics[2].candidate.upper = FixedQ32::from_raw(/*raw*/ 101);
     let failed = decide_independently_v2(over_budget, roles.clone(), 50)?;
     assert_eq!(
         (failed.disposition, failed.failed_metrics),
@@ -489,13 +489,13 @@ fn noninferiority_uses_direction_and_includes_the_registered_margin()
     ] {
         let (mut value, mut roles) = mixed_role_bundle()?;
         roles[1].role = MetricRoleV2::NonInferiority {
-            maximum_regression: FixedQ32::from_raw(5),
+            maximum_regression: FixedQ32::from_raw(/*raw*/ 5),
         };
         value.metrics[1].direction = direction;
         value.metrics[1].safety_floor = None;
         value.metrics[1].baseline = EvaluationIntervalV1 {
-            lower: FixedQ32::from_raw(50),
-            upper: FixedQ32::from_raw(50),
+            lower: FixedQ32::from_raw(/*raw*/ 50),
+            upper: FixedQ32::from_raw(/*raw*/ 50),
         };
         let boundary = match direction {
             EvaluationDirectionV1::Maximize => 45,
@@ -512,10 +512,10 @@ fn noninferiority_uses_direction_and_includes_the_registered_margin()
         );
         match direction {
             EvaluationDirectionV1::Maximize => {
-                value.metrics[1].candidate.lower = FixedQ32::from_raw(44)
+                value.metrics[1].candidate.lower = FixedQ32::from_raw(/*raw*/ 44)
             }
             EvaluationDirectionV1::Minimize => {
-                value.metrics[1].candidate.upper = FixedQ32::from_raw(56)
+                value.metrics[1].candidate.upper = FixedQ32::from_raw(/*raw*/ 56)
             }
         }
         assert_eq!(
@@ -601,13 +601,13 @@ fn freezing_rejects_vacuous_or_invalid_metric_roles() -> Result<(), EvaluationCl
     for (role, label) in [
         (
             MetricRoleV2::PrimarySuperiority {
-                minimum_improvement: FixedQ32::from_raw(-1),
+                minimum_improvement: FixedQ32::from_raw(/*raw*/ -1),
             },
             "negative superiority margin",
         ),
         (
             MetricRoleV2::NonInferiority {
-                maximum_regression: FixedQ32::from_raw(-1),
+                maximum_regression: FixedQ32::from_raw(/*raw*/ -1),
             },
             "negative noninferiority margin",
         ),
@@ -648,8 +648,8 @@ fn primary_superiority_has_strict_margins_without_q32_subtraction_overflow()
         value.metrics[0].direction = direction;
         value.metrics[0].safety_floor = None;
         value.metrics[0].baseline = EvaluationIntervalV1 {
-            lower: FixedQ32::from_raw(50),
-            upper: FixedQ32::from_raw(50),
+            lower: FixedQ32::from_raw(/*raw*/ 50),
+            upper: FixedQ32::from_raw(/*raw*/ 50),
         };
         let boundary = match direction {
             EvaluationDirectionV1::Maximize => 60,
@@ -795,7 +795,7 @@ fn signed_evaluation_binds_metrics_roles_and_host_identities() {
         Err(SignedEvaluationError::MissingLongitudinalTiming)
     );
     let mut edited = value.clone();
-    edited.metrics[0].candidate.upper = FixedQ32::from_raw(95);
+    edited.metrics[0].candidate.upper = FixedQ32::from_raw(/*raw*/ 95);
     assert_eq!(
         decide_with_signed_evidence_v2(edited, roles, &evidence, &verifier, 50),
         Err(SignedEvaluationError::Evidence(

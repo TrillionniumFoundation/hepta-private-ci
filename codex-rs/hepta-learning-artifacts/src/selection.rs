@@ -499,7 +499,7 @@ mod tests {
         ArtifactManifest {
             artifact_id: id("candidate"),
             kind: ArtifactKind::Model,
-            generation: must(Generation::new(2)),
+            generation: must(Generation::new(/*value*/ 2)),
             predecessor_id: None,
             content_digest: digest("payload"),
             objective_digest: digest("objective"),
@@ -523,7 +523,7 @@ mod tests {
         ArtifactOwnerTrustV1 {
             registry_id: id("registry"),
             withdrawal_scope_digest: digest("scope"),
-            minimum_registry_generation: must(Generation::new(1)),
+            minimum_registry_generation: must(Generation::new(/*value*/ 1)),
             genesis_predecessor_head_digest: Digest32::ZERO,
             minimum_authority_epoch: 1,
             writer_signers: vec![signer.clone()],

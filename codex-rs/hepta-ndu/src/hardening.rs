@@ -1349,7 +1349,7 @@ mod tests {
     #[test]
     fn authoritative_hierarchy_rejects_non_adjacent_ancestor_updates() {
         let snapshot = digest("snapshot");
-        let generation = Generation::new(7).expect("generation");
+        let generation = Generation::new(/*value*/ 7).expect("generation");
         let system = NduAuthoritativeUpdateV1::new(
             generation,
             id("system"),
@@ -1392,7 +1392,7 @@ mod tests {
     #[test]
     fn authoritative_hierarchy_allows_siblings_from_one_snapshot() {
         let snapshot = digest("snapshot");
-        let generation = Generation::new(9).expect("generation");
+        let generation = Generation::new(/*value*/ 9).expect("generation");
         let left = NduAuthoritativeUpdateV1::new(
             generation,
             id("left"),

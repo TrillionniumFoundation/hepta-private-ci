@@ -393,8 +393,8 @@ mod tests {
                     parameter_id: id(parameter)?,
                     layer_id: id("layer:a")?,
                     surface: ParameterMutationSurfaceV1::LearnableParameter,
-                    minimum_delta: FixedQ32::from_raw(-100),
-                    maximum_delta: FixedQ32::from_raw(100),
+                    minimum_delta: FixedQ32::from_raw(/*raw*/ -100),
+                    maximum_delta: FixedQ32::from_raw(/*raw*/ 100),
                 })
             })
             .collect::<Result<Vec<_>, Box<dyn Error>>>()?;

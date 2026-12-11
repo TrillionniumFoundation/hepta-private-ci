@@ -52,7 +52,7 @@ fn tabular_plan(dataset_digest: Digest32, evidence: [Digest32; 2]) -> TabularOpe
     TabularOperatorPlanV1 {
         artifact_id: id("artifact"),
         producer_id: id("trainer"),
-        generation: Generation::new(1).expect("generation"),
+        generation: Generation::new(/*value*/ 1).expect("generation"),
         objective_digest: digest("objective"),
         dataset_digest,
         sensor_core_digest: digest("sensor-core"),

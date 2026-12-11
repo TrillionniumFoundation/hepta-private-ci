@@ -75,7 +75,7 @@ fn contribution_from(
         candidate_id: id(candidate),
         organ_id: id(organ),
         objective_digest: Digest32::of_bytes(b"objective"),
-        generation: must(Generation::new(1)),
+        generation: must(Generation::new(/*value*/ 1)),
         feasibility: FeasibilityPosture::Feasible,
         utility: vec![
             AxisValue {
@@ -139,7 +139,7 @@ fn profile() -> UtilityProfile {
 fn set(contributions: Vec<UtilityContribution>) -> ContributionSet {
     ContributionSet {
         objective_digest: Digest32::of_bytes(b"objective"),
-        generation: must(Generation::new(1)),
+        generation: must(Generation::new(/*value*/ 1)),
         contributions,
     }
 }
