@@ -131,7 +131,7 @@ jobs:
   hepta-scoped:
     name: Hepta scoped native checks / shard ${{ matrix.shard }}
     needs: scope
-    if: needs.scope.outputs.native == 'true' && needs.scope.outputs.full_repo != 'true'
+    if: needs.scope.outputs.native == 'true'
     strategy:
       fail-fast: false
       matrix:

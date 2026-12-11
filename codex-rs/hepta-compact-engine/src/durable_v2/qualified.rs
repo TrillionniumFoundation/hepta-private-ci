@@ -29,7 +29,8 @@ use ed25519_dalek::VerifyingKey;
 
 pub const MAX_QUALIFIED_COMPACTION_INPUTS: usize = 65_536;
 pub const MAX_PROTECTED_COMPACTION_REFS: usize = 4_096;
-pub const MAX_QUALIFIED_COMPACTION_BYTES: u64 = 64 * 1024 * 1024;
+pub const MAX_QUALIFIED_COMPACTION_BYTES: u64 =
+    crate::operational_contract::MAX_COMPACTION_SEMANTIC_PAYLOAD_BYTES_V2 as u64;
 pub const MAX_QUALIFIED_COMPACTION_TOKENS: u64 = 8_000_000;
 const POLICY_DOMAIN: &[u8] = b"hepta.compaction-policy.v2";
 const CANDIDATE_DOMAIN: &[u8] = b"hepta.compaction-candidate.v2";
