@@ -67,6 +67,8 @@ pub use cell_evidence::bind_cell_evidence_v1;
 pub use cell_evidence::canonical_cell_evidence_digest_v1;
 pub use cell_head::CellHeadColumnShardV1;
 pub use cell_head::CellHeadError;
+pub use cell_head::CellHeadFeatureSliceV1;
+pub use cell_head::CellHeadMergeContextV1;
 pub use cell_head::CellHeadMergePlanV1;
 pub use cell_head::CellHeadOutputV1;
 pub use cell_head::CellHeadPartialErrorV1;

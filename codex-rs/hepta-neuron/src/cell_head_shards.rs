@@ -19,6 +19,11 @@ use super::CellHeadV1;
 use super::MAX_CELL_HEAD_Q24_V1;
 use crate::SharedFeatureBatchV1;
 
+#[path = "cell_head_feature_shards.rs"]
+mod features;
+pub use features::CellHeadFeatureSliceV1;
+pub use features::CellHeadMergeContextV1;
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 struct OwnedHeader {
     cell_id: StableId,
@@ -152,7 +157,9 @@ impl CellHeadMergePlanV1 {
         batch: &SharedFeatureBatchV1,
         partials: &[CellHeadPartialV1],
     ) -> Result<CellHeadOutputV1, CellHeadPartialErrorV1> {
-        merge(&self.header.view(), &self.bias_q24, batch, partials)
+        let header = self.header.view();
+        header.features_for_batch(batch)?;
+        merge(&header, &self.bias_q24, &binding(&header, batch), partials)
     }
 }
 
@@ -269,27 +276,27 @@ impl CellHeadV1 {
         batch: &SharedFeatureBatchV1,
         partials: &[CellHeadPartialV1],
     ) -> Result<CellHeadOutputV1, CellHeadPartialErrorV1> {
-        merge(&self.header(), &self.bias_q24, batch, partials)
+        let header = self.header();
+        header.features_for_batch(batch)?;
+        merge(&header, &self.bias_q24, &binding(&header, batch), partials)
     }
 }
 
 fn merge(
     header: &CellHeadHeaderV1<'_>,
     bias: &[i64],
-    batch: &SharedFeatureBatchV1,
+    expected: &PartialBinding,
     partials: &[CellHeadPartialV1],
 ) -> Result<CellHeadOutputV1, CellHeadPartialErrorV1> {
-    header.features_for_batch(batch)?;
     if partials.is_empty() || partials.len() > header.input_width {
         return Err(CellHeadPartialErrorV1::MissingCoverage);
     }
-    let expected = binding(header, batch);
     let mut ordered: Vec<_> = partials.iter().collect();
     ordered.sort_by_key(|partial| partial.columns.start);
     let mut next = 0;
     let mut sums = vec![0_i128; header.action_width + 2];
     for partial in ordered {
-        if partial.binding != expected {
+        if &partial.binding != expected {
             return Err(CellHeadPartialErrorV1::BindingMismatch);
         }
         validate_columns(header, &partial.columns)?;
@@ -329,7 +336,9 @@ fn merge(
         }
         scores.push(score);
     }
-    header.finish_output(batch, scores).map_err(Into::into)
+    header
+        .finish_output(expected.input, expected.feature, scores)
+        .map_err(Into::into)
 }
 
 #[cfg(test)]

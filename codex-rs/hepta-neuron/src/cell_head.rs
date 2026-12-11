@@ -11,6 +11,8 @@ use crate::SharedFeatureBatchV1;
 #[path = "cell_head_shards.rs"]
 mod shards;
 pub use shards::CellHeadColumnShardV1;
+pub use shards::CellHeadFeatureSliceV1;
+pub use shards::CellHeadMergeContextV1;
 pub use shards::CellHeadMergePlanV1;
 pub use shards::CellHeadPartialErrorV1;
 pub use shards::CellHeadPartialV1;
@@ -192,7 +194,7 @@ impl CellHeadV1 {
             }
             scores.push(score);
         }
-        header.finish_output(batch, scores)
+        header.finish_output(batch.input_digest(), batch.feature_digest(), scores)
     }
 
     fn header(&self) -> CellHeadHeaderV1<'_> {
@@ -231,7 +233,8 @@ impl CellHeadHeaderV1<'_> {
 
     fn finish_output(
         &self,
-        batch: &SharedFeatureBatchV1,
+        input_digest: Digest32,
+        feature_digest: Digest32,
         scores: Vec<i64>,
     ) -> Result<CellHeadOutputV1, CellHeadError> {
         let value_q24 = scores[self.action_width];
@@ -244,7 +247,8 @@ impl CellHeadHeaderV1<'_> {
         let abstain = uncertainty_q24 > self.abstain_threshold_q24;
         let action_digest = canonical_cell_head_action_digest_v1(
             self,
-            batch,
+            input_digest,
+            feature_digest,
             action_logits_q24.as_ref(),
             value_q24,
             uncertainty_q24,
@@ -327,7 +331,8 @@ pub fn canonical_cell_head_digest_v1(
 
 fn canonical_cell_head_action_digest_v1(
     head: &CellHeadHeaderV1<'_>,
-    batch: &SharedFeatureBatchV1,
+    input_digest: Digest32,
+    feature_digest: Digest32,
     action_logits_q24: &[i64],
     value_q24: i64,
     uncertainty_q24: i64,
@@ -339,8 +344,8 @@ fn canonical_cell_head_action_digest_v1(
     bytes.extend_from_slice(&head.generation.get().to_be_bytes());
     bytes.extend_from_slice(head.encoder_digest.as_array());
     bytes.extend_from_slice(head.head_digest.as_array());
-    bytes.extend_from_slice(batch.input_digest().as_array());
-    bytes.extend_from_slice(batch.feature_digest().as_array());
+    bytes.extend_from_slice(input_digest.as_array());
+    bytes.extend_from_slice(feature_digest.as_array());
     push_q24_vector(&mut bytes, action_logits_q24);
     bytes.extend_from_slice(&value_q24.to_be_bytes());
     bytes.extend_from_slice(&uncertainty_q24.to_be_bytes());

@@ -12,7 +12,7 @@ use crate::canonical_cell_head_digest_v1;
 use crate::canonical_shared_encoder_feature_digest_v1;
 use crate::canonical_shared_encoder_input_digest_v1;
 
-fn must<T, E: Debug>(result: Result<T, E>) -> T {
+pub(super) fn must<T, E: Debug>(result: Result<T, E>) -> T {
     result.unwrap_or_else(|error| panic!("fixture failed: {error:?}"))
 }
 
@@ -33,7 +33,12 @@ impl SharedEncoderDriver for FixtureEncoder {
     }
 }
 
-fn batch(head: &CellHeadV1, request: &str, input: i64, features: Vec<i64>) -> SharedFeatureBatchV1 {
+pub(super) fn batch(
+    head: &CellHeadV1,
+    request: &str,
+    input: i64,
+    features: Vec<i64>,
+) -> SharedFeatureBatchV1 {
     let mut owner = must(SharedEncoderOwnerV1::new(
         head.encoder_digest(),
         head.generation(),
@@ -49,7 +54,7 @@ fn batch(head: &CellHeadV1, request: &str, input: i64, features: Vec<i64>) -> Sh
     must(owner.encode_for_cells(&request, std::slice::from_ref(head.cell_id())))
 }
 
-fn head(width: usize, actions: usize, weights: Vec<i64>, bias: Vec<i64>) -> CellHeadV1 {
+pub(super) fn head(width: usize, actions: usize, weights: Vec<i64>, bias: Vec<i64>) -> CellHeadV1 {
     let cell = must(StableId::new("cell:partial"));
     let generation = must(Generation::new(7));
     let encoder = Digest32::of_bytes(b"partial-encoder");
@@ -87,23 +92,31 @@ fn partitions_preserve_the_entire_native_output_and_action_digest() {
         let expected = head.evaluate(&batch).map_err(Into::into);
         let full_weights = Arc::downgrade(&head.weights_q24);
         let plan = head.merge_plan();
+        let context = must(plan.merge_context(&batch));
         let mut shards = Vec::new();
         let mut start = 0;
         while start < width {
             let end = (start + 1 + (next() % 113) as usize).min(width);
             let shard = must(head.column_shard(start..end));
             assert_eq!(shard.weights_q24().len(), (end - start) * (actions + 2));
-            shards.push(shard);
+            let slice = must(shard.feature_slice(&batch));
+            assert_eq!(
+                slice.features_q24(),
+                &batch.feature_vector_q24()[start..end]
+            );
+            shards.push((shard, slice));
             start = end;
         }
         drop(head);
+        drop(batch);
         assert!(full_weights.upgrade().is_none());
+        drop(full_weights);
         let mut parts: Vec<_> = shards
             .iter()
-            .map(|shard| must(shard.evaluate_partial(&batch)))
+            .map(|(shard, slice)| must(shard.evaluate_feature_slice(slice)))
             .collect();
         parts.reverse();
-        assert_eq!(plan.merge_partials(&batch, &parts), expected);
+        assert_eq!(plan.merge_with_context(&context, &parts), expected);
     }
 }
 
@@ -304,20 +317,24 @@ fn owned_workers_execute_after_full_head_drop() {
     let expected = head.evaluate(&batch).map_err(Into::into);
     let full_weights = Arc::downgrade(&head.weights_q24);
     let plan = head.merge_plan();
+    let context = must(plan.merge_context(&batch));
     let shards = [
         must(head.column_shard(0..1)),
         must(head.column_shard(1..129)),
         must(head.column_shard(129..width)),
     ];
+    let workers = shards.map(|shard| {
+        let slice = must(shard.feature_slice(&batch));
+        (shard, slice)
+    });
     drop(head);
+    drop(batch);
     assert!(full_weights.upgrade().is_none());
+    drop(full_weights);
     let parts = std::thread::scope(|scope| {
-        let handles: Vec<_> = shards
+        let handles: Vec<_> = workers
             .into_iter()
-            .map(|shard| {
-                let batch = &batch;
-                scope.spawn(move || shard.evaluate_partial(batch))
-            })
+            .map(|(shard, slice)| scope.spawn(move || shard.evaluate_feature_slice(&slice)))
             .collect();
         handles
             .into_iter()
@@ -325,5 +342,5 @@ fn owned_workers_execute_after_full_head_drop() {
             .map(|handle| must(must(handle.join())))
             .collect::<Vec<_>>()
     });
-    assert_eq!(plan.merge_partials(&batch, &parts), expected);
+    assert_eq!(plan.merge_with_context(&context, &parts), expected);
 }
