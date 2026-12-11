@@ -26,6 +26,10 @@ use std::time::Duration;
 #[cfg(unix)]
 use std::time::Instant;
 
+#[cfg(unix)]
+use crate::lock_metrics::InstrumentedMutex as Mutex;
+#[cfg(unix)]
+use crate::lock_metrics::SupervisorLockClass;
 #[cfg(any(unix, test))]
 use codex_hepta_contracts::AgentId;
 #[cfg(any(unix, test))]
@@ -57,8 +61,6 @@ use tokio::io::AsyncReadExt;
 use tokio::io::AsyncWriteExt;
 #[cfg(unix)]
 use tokio::io::BufReader;
-#[cfg(unix)]
-use tokio::sync::Mutex;
 #[cfg(unix)]
 use tokio::sync::Semaphore;
 #[cfg(unix)]
@@ -184,6 +186,43 @@ async fn run_supervisord_inner(
     cancellation: CancellationToken,
     production_grant_verifier: Option<H7H89ProductionGrantVerifier>,
 ) -> Result<(), SupervisorError> {
+    run_supervisord_inner_with_metrics(fleet_root, cancellation, production_grant_verifier, None)
+        .await
+}
+
+/// Runs the same daemon with advisory, classified lock snapshots.
+/// This explicit qualification entry does not enable signed mutation authority.
+#[cfg(all(feature = "qualification", unix))]
+pub async fn run_supervisord_qualification(
+    fleet_root: HeptaFleetRoot,
+    cancellation: CancellationToken,
+    production_grant_verifier: Option<H7H89ProductionGrantVerifier>,
+    lock_metrics_output: PathBuf,
+) -> Result<(), SupervisorError> {
+    if production_grant_verifier.is_some() && !PRODUCTION_AUTHORITY_FEATURE_ENABLED {
+        return Err(SupervisorError::ProductionAuthorityFeatureDisabled);
+    }
+    if !lock_metrics_output.is_absolute() {
+        return Err(SupervisorError::Invalid(
+            "qualification lock metrics output path must be absolute".to_string(),
+        ));
+    }
+    run_supervisord_inner_with_metrics(
+        fleet_root,
+        cancellation,
+        production_grant_verifier,
+        Some(lock_metrics_output),
+    )
+    .await
+}
+
+#[cfg(unix)]
+async fn run_supervisord_inner_with_metrics(
+    fleet_root: HeptaFleetRoot,
+    cancellation: CancellationToken,
+    production_grant_verifier: Option<H7H89ProductionGrantVerifier>,
+    lock_metrics_output: Option<PathBuf>,
+) -> Result<(), SupervisorError> {
     let registry = FleetRegistry::open_existing(fleet_root)?;
     let snapshot = registry.load()?;
     if snapshot.agents.len() > usize::from(MAX_SUPERVISORD_ROSTER) {
@@ -224,16 +263,70 @@ async fn run_supervisord_inner(
             tokio::select! {
                 _ = tick_cancellation.cancelled() => return,
                 _ = interval.tick() => {
-                    let faults = tick_state.supervisor.lock().await.tick(Instant::now()).faults;
+                    let faults = tick_state.supervisor.lock(SupervisorLockClass::Tick).await.tick(Instant::now()).faults;
                     tick_state.observed_faults.fetch_add(faults.len() as u64, Ordering::Relaxed);
                 }
             }
         }
     });
+    let reporter = lock_metrics_output.as_ref().map(|path| {
+        tokio::spawn(report_lock_metrics(
+            Arc::clone(&state),
+            path.clone(),
+            cancellation.clone(),
+        ))
+    });
     let result = server.run().await;
     cancellation.cancel();
     let _ = ticker.await;
-    result
+    let report_result = match reporter {
+        Some(reporter) => reporter
+            .await
+            .map_err(|error| SupervisorError::Invalid(format!("lock metrics reporter: {error}")))?,
+        None => Ok(()),
+    };
+    result?;
+    report_result?;
+    if let Some(path) = lock_metrics_output {
+        publish_lock_metrics(path, state.supervisor.snapshot()).await?;
+    }
+    Ok(())
+}
+
+#[cfg(unix)]
+async fn report_lock_metrics(
+    state: Arc<DaemonState<UnixProcessDriver>>,
+    path: PathBuf,
+    cancellation: CancellationToken,
+) -> Result<(), SupervisorError> {
+    let mut interval = tokio::time::interval(Duration::from_millis(250));
+    interval.set_missed_tick_behavior(MissedTickBehavior::Skip);
+    loop {
+        tokio::select! {
+            biased;
+            _ = cancellation.cancelled() => return Ok(()),
+            _ = interval.tick() => {
+                let snapshot = state.supervisor.snapshot();
+                if let Err(error) = publish_lock_metrics(path.clone(), snapshot).await {
+                    cancellation.cancel();
+                    return Err(error);
+                }
+            }
+        }
+    }
+}
+
+#[cfg(unix)]
+async fn publish_lock_metrics(
+    path: PathBuf,
+    snapshot: crate::lock_metrics::SupervisorLockMetricsSnapshot,
+) -> Result<(), SupervisorError> {
+    tokio::task::spawn_blocking(move || {
+        crate::lock_metrics::write_lock_metrics_snapshot(&path, &snapshot)
+    })
+    .await
+    .map_err(|error| SupervisorError::Invalid(format!("lock metrics writer: {error}")))??;
+    Ok(())
 }
 
 #[cfg(not(unix))]
@@ -408,7 +501,7 @@ async fn handle_request<D: ProcessDriver>(
             };
             let recovery_required = state
                 .supervisor
-                .lock()
+                .lock(SupervisorLockClass::Read)
                 .await
                 .any_production_recovery_required();
             SupervisordPayload::Health(SupervisordHealth {
@@ -427,7 +520,7 @@ async fn handle_request<D: ProcessDriver>(
                     /*actual*/ None,
                 );
             }
-            let supervisor = state.supervisor.lock().await;
+            let supervisor = state.supervisor.lock(SupervisorLockClass::Read).await;
             let records = match state.registry.load() {
                 Ok(snapshot) => snapshot.agents,
                 Err(error) => {
@@ -466,7 +559,7 @@ async fn handle_request<D: ProcessDriver>(
             }
         },
         SupervisordMethod::ReleaseSelection { agent_id } => {
-            let supervisor = state.supervisor.lock().await;
+            let supervisor = state.supervisor.lock(SupervisorLockClass::Read).await;
             match supervisor.release_selection_snapshot(&agent_id) {
                 Ok(selection) => SupervisordPayload::ReleaseSelection { selection },
                 Err(error) => {
@@ -475,7 +568,7 @@ async fn handle_request<D: ProcessDriver>(
             }
         }
         SupervisordMethod::ProductionMutationStatus { agent_id } => {
-            let supervisor = state.supervisor.lock().await;
+            let supervisor = state.supervisor.lock(SupervisorLockClass::Read).await;
             match supervisor.production_mutation_state(&agent_id) {
                 Ok(state) => SupervisordPayload::ProductionMutationStatus { state },
                 Err(error) => {
@@ -615,7 +708,7 @@ async fn handle_recovery_resolution<D: ProcessDriver>(
         );
     };
     let agent_id = fence.agent_id.clone();
-    let mut supervisor = state.supervisor.lock().await;
+    let mut supervisor = state.supervisor.lock(SupervisorLockClass::Mutation).await;
     let actual = match agent_status_locked(&state, &supervisor, &agent_id) {
         Ok(actual) => actual,
         Err(error) => {
@@ -681,7 +774,7 @@ async fn handle_signed_mutation<D: ProcessDriver>(
     }
     let agent_id = fence.agent_id.clone();
     let accepted_state_digest = fence.state_digest.clone();
-    let mut supervisor = state.supervisor.lock().await;
+    let mut supervisor = state.supervisor.lock(SupervisorLockClass::Mutation).await;
     let actual = match agent_status_locked(&state, &supervisor, &agent_id) {
         Ok(actual) => actual,
         Err(error) => {
@@ -764,7 +857,7 @@ async fn handle_mutation<D: ProcessDriver>(
 ) -> SupervisordPayload {
     let agent_id = fence.agent_id.clone();
     let accepted_state_digest = fence.state_digest.clone();
-    let mut supervisor = state.supervisor.lock().await;
+    let mut supervisor = state.supervisor.lock(SupervisorLockClass::Mutation).await;
     let actual = match agent_status_locked(&state, &supervisor, &agent_id) {
         Ok(actual) => actual,
         Err(error) => {
@@ -926,7 +1019,7 @@ async fn agent_status<D: ProcessDriver>(
     state: &DaemonState<D>,
     agent_id: &AgentId,
 ) -> Result<SupervisordAgentStatus, SupervisorError> {
-    let supervisor = state.supervisor.lock().await;
+    let supervisor = state.supervisor.lock(SupervisorLockClass::Read).await;
     agent_status_locked(state, &supervisor, agent_id)
 }
 

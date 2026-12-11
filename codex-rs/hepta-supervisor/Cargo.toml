@@ -40,6 +40,12 @@ path = "src/bin/hepta-supervisor-recovery-diagnose.rs"
 test = false
 
 [[bin]]
+name = "hepta-supervisor-production-caller"
+path = "src/bin/hepta-supervisor-production-caller.rs"
+test = false
+required-features = ["production-authority"]
+
+[[bin]]
 name = "hepta-authority-signer"
 path = "src/bin/hepta-authority-signer.rs"
 test = false

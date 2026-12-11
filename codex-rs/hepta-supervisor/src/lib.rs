@@ -13,11 +13,15 @@ mod durability;
 mod durable_publish;
 mod error;
 mod lease;
+#[cfg(unix)]
+mod lock_metrics;
 mod lock_telemetry;
 mod matrix;
 mod model;
 mod module_runtime;
 mod process_deadline;
+#[cfg(feature = "production-authority")]
+mod production_caller;
 #[cfg(feature = "qualification")]
 mod qualification_faults;
 mod recovery;
@@ -60,6 +64,8 @@ pub use authority_signer::read_request;
 pub use authority_signer::sign_request;
 pub use daemon::PRODUCTION_AUTHORITY_FEATURE_ENABLED;
 pub use daemon::run_supervisord;
+#[cfg(all(feature = "qualification", unix))]
+pub use daemon::run_supervisord_qualification;
 pub use daemon::run_supervisord_with_grant_verifier;
 pub use daemon_client::SupervisordClient;
 pub use daemon_protocol::ControlStateDigest;
@@ -89,6 +95,12 @@ pub use driver::SpawnSpec;
 pub use driver::SpawnedProcess;
 pub use error::ProcessDriverError;
 pub use error::SupervisorError;
+#[cfg(unix)]
+pub use lock_metrics::SupervisorLockClassSnapshot;
+#[cfg(unix)]
+pub use lock_metrics::SupervisorLockLatencySnapshot;
+#[cfg(unix)]
+pub use lock_metrics::SupervisorLockMetricsSnapshot;
 pub use lock_telemetry::LockTelemetrySnapshot;
 pub use lock_telemetry::MeasuredMutex;
 pub use model::AgentCommand;
@@ -117,6 +129,10 @@ pub use process_deadline::ProcessDeadlinePolicyV1;
 pub use process_deadline::ProcessTerminationOutcomeV1;
 pub use process_deadline::enforce_process_deadline_v1;
 pub use process_deadline::enforce_process_termination_deadline_v1;
+#[cfg(feature = "production-authority")]
+pub use production_caller::ProductionCallerRequest;
+#[cfg(feature = "production-authority")]
+pub use production_caller::execute_production_caller;
 #[cfg(feature = "qualification")]
 pub use qualification_faults::QualificationCrashProbeError;
 #[cfg(feature = "qualification")]
